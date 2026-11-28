@@ -340,31 +340,65 @@ title: Supported Resources
 | FactoriesCredential                                   | 2018-06-01  | v20180601   | v0.1.0         | -      |
 | FactoriesDataflow                                     | 2018-06-01  | v20180601   | v0.1.0         | -      |
 | FactoriesDatasetAvro                                  | 2018-06-01  | v20180601   | v0.1.0         | -      |
+| FactoriesDatasetAzureDataExplorerTable                | 2018-06-01  | v20180601   | v0.1.0         | -      |
 | FactoriesDatasetAzureDatabricksDeltaLakeDataset       | 2018-06-01  | v20180601   | v0.1.0         | -      |
+| FactoriesDatasetAzureMySqlTable                       | 2018-06-01  | v20180601   | v0.1.0         | -      |
+| FactoriesDatasetAzurePostgreSqlTable                  | 2018-06-01  | v20180601   | v0.1.0         | -      |
+| FactoriesDatasetAzureSearchIndex                      | 2018-06-01  | v20180601   | v0.1.0         | -      |
 | FactoriesDatasetAzureSqlDWTable                       | 2018-06-01  | v20180601   | v0.1.0         | -      |
+| FactoriesDatasetAzureSqlMITable                       | 2018-06-01  | v20180601   | v0.1.0         | -      |
 | FactoriesDatasetAzureSqlTable                         | 2018-06-01  | v20180601   | v0.1.0         | -      |
+| FactoriesDatasetAzureTable                            | 2018-06-01  | v20180601   | v0.1.0         | -      |
 | FactoriesDatasetBinary                                | 2018-06-01  | v20180601   | v0.1.0         | -      |
 | FactoriesDatasetCosmosDbSqlApiCollection              | 2018-06-01  | v20180601   | v0.1.0         | -      |
 | FactoriesDatasetDelimitedText                         | 2018-06-01  | v20180601   | v0.1.0         | -      |
 | FactoriesDatasetExcel                                 | 2018-06-01  | v20180601   | v0.1.0         | -      |
 | FactoriesDatasetHttpFile                              | 2018-06-01  | v20180601   | v0.1.0         | -      |
 | FactoriesDatasetJson                                  | 2018-06-01  | v20180601   | v0.1.0         | -      |
+| FactoriesDatasetMySqlTable                            | 2018-06-01  | v20180601   | v0.1.0         | -      |
+| FactoriesDatasetOdbcTable                             | 2018-06-01  | v20180601   | v0.1.0         | -      |
+| FactoriesDatasetOffice365Table                        | 2018-06-01  | v20180601   | v0.1.0         | -      |
 | FactoriesDatasetOrc                                   | 2018-06-01  | v20180601   | v0.1.0         | -      |
 | FactoriesDatasetParquet                               | 2018-06-01  | v20180601   | v0.1.0         | -      |
+| FactoriesDatasetPostgreSqlV2Table                     | 2018-06-01  | v20180601   | v0.1.0         | -      |
 | FactoriesDatasetRestResource                          | 2018-06-01  | v20180601   | v0.1.0         | -      |
+| FactoriesDatasetSalesforceV2Object                    | 2018-06-01  | v20180601   | v0.1.0         | -      |
+| FactoriesDatasetSnowflakeV2Table                      | 2018-06-01  | v20180601   | v0.1.0         | -      |
+| FactoriesDatasetSqlServerTable                        | 2018-06-01  | v20180601   | v0.1.0         | -      |
 | FactoriesDatasetXml                                   | 2018-06-01  | v20180601   | v0.1.0         | -      |
 | FactoriesGlobalParameter                              | 2018-06-01  | v20180601   | v0.1.0         | -      |
 | FactoriesIntegrationRuntime                           | 2018-06-01  | v20180601   | v0.1.0         | -      |
+| FactoriesLinkedServiceAmazonS3                        | 2018-06-01  | v20180601   | v0.1.0         | -      |
+| FactoriesLinkedServiceAzureBatch                      | 2018-06-01  | v20180601   | v0.1.0         | -      |
 | FactoriesLinkedServiceAzureBlobFS                     | 2018-06-01  | v20180601   | v0.1.0         | -      |
 | FactoriesLinkedServiceAzureBlobStorage                | 2018-06-01  | v20180601   | v0.1.0         | -      |
+| FactoriesLinkedServiceAzureDataExplorer               | 2018-06-01  | v20180601   | v0.1.0         | -      |
 | FactoriesLinkedServiceAzureDatabricks                 | 2018-06-01  | v20180601   | v0.1.0         | -      |
+| FactoriesLinkedServiceAzureFileStorage                | 2018-06-01  | v20180601   | v0.1.0         | -      |
+| FactoriesLinkedServiceAzureFunction                   | 2018-06-01  | v20180601   | v0.1.0         | -      |
 | FactoriesLinkedServiceAzureKeyVault                   | 2018-06-01  | v20180601   | v0.1.0         | -      |
+| FactoriesLinkedServiceAzureMLService                  | 2018-06-01  | v20180601   | v0.1.0         | -      |
+| FactoriesLinkedServiceAzureMySql                      | 2018-06-01  | v20180601   | v0.1.0         | -      |
+| FactoriesLinkedServiceAzurePostgreSql                 | 2018-06-01  | v20180601   | v0.1.0         | -      |
+| FactoriesLinkedServiceAzureSearch                     | 2018-06-01  | v20180601   | v0.1.0         | -      |
 | FactoriesLinkedServiceAzureSqlDW                      | 2018-06-01  | v20180601   | v0.1.0         | -      |
 | FactoriesLinkedServiceAzureSqlDatabase                | 2018-06-01  | v20180601   | v0.1.0         | -      |
+| FactoriesLinkedServiceAzureSqlMI                      | 2018-06-01  | v20180601   | v0.1.0         | -      |
 | FactoriesLinkedServiceAzureSynapseArtifacts           | 2018-06-01  | v20180601   | v0.1.0         | -      |
+| FactoriesLinkedServiceAzureTableStorage               | 2018-06-01  | v20180601   | v0.1.0         | -      |
 | FactoriesLinkedServiceCosmosDb                        | 2018-06-01  | v20180601   | v0.1.0         | -      |
+| FactoriesLinkedServiceFileServer                      | 2018-06-01  | v20180601   | v0.1.0         | -      |
+| FactoriesLinkedServiceGoogleCloudStorage              | 2018-06-01  | v20180601   | v0.1.0         | -      |
 | FactoriesLinkedServiceHttpServer                      | 2018-06-01  | v20180601   | v0.1.0         | -      |
+| FactoriesLinkedServiceMySql                           | 2018-06-01  | v20180601   | v0.1.0         | -      |
+| FactoriesLinkedServiceOdbc                            | 2018-06-01  | v20180601   | v0.1.0         | -      |
+| FactoriesLinkedServiceOffice365                       | 2018-06-01  | v20180601   | v0.1.0         | -      |
+| FactoriesLinkedServicePostgreSqlV2                    | 2018-06-01  | v20180601   | v0.1.0         | -      |
 | FactoriesLinkedServiceRestService                     | 2018-06-01  | v20180601   | v0.1.0         | -      |
+| FactoriesLinkedServiceSalesforceV2                    | 2018-06-01  | v20180601   | v0.1.0         | -      |
+| FactoriesLinkedServiceSftp                            | 2018-06-01  | v20180601   | v0.1.0         | -      |
+| FactoriesLinkedServiceSnowflakeV2                     | 2018-06-01  | v20180601   | v0.1.0         | -      |
+| FactoriesLinkedServiceSqlServer                       | 2018-06-01  | v20180601   | v0.1.0         | -      |
 | FactoriesManagedVirtualNetwork                        | 2018-06-01  | v20180601   | v0.1.0         | -      |
 | FactoriesManagedVirtualNetworksManagedPrivateEndpoint | 2018-06-01  | v20180601   | v0.1.0         | -      |
 | FactoriesPipeline                                     | 2018-06-01  | v20180601   | v0.1.0         | -      |
@@ -702,6 +736,27 @@ title: Supported Resources
 |---------------|-------------|-------------|----------------|--------|
 | PipelineGroup | 2026-04-01  | v20260401   | v0.1.0         | -      |
 
+## NetApp
+
+<!-- Documentation generated by azure-service-operator-codegen. DO NOT EDIT. -->
+
+### Released
+
+| Resource                                          | ARM Version | CRD Version | Supported From | Sample |
+|---------------------------------------------------|-------------|-------------|----------------|--------|
+| NetAppAccount                                     | 2026-08-01  | v20260801   | v0.1.0         | -      |
+| NetAppAccountsBackupPolicy                        | 2026-08-01  | v20260801   | v0.1.0         | -      |
+| NetAppAccountsBackupVault                         | 2026-08-01  | v20260801   | v0.1.0         | -      |
+| NetAppAccountsBackupVaultsBackup                  | 2026-08-01  | v20260801   | v0.1.0         | -      |
+| NetAppAccountsCapacityPool                        | 2026-08-01  | v20260801   | v0.1.0         | -      |
+| NetAppAccountsCapacityPoolsVolume                 | 2026-08-01  | v20260801   | v0.1.0         | -      |
+| NetAppAccountsCapacityPoolsVolumesBucket          | 2026-08-01  | v20260801   | v0.1.0         | -      |
+| NetAppAccountsCapacityPoolsVolumesSnapshot        | 2026-08-01  | v20260801   | v0.1.0         | -      |
+| NetAppAccountsCapacityPoolsVolumesSubvolume       | 2026-08-01  | v20260801   | v0.1.0         | -      |
+| NetAppAccountsCapacityPoolsVolumesVolumeQuotaRule | 2026-08-01  | v20260801   | v0.1.0         | -      |
+| NetAppAccountsSnapshotPolicy                      | 2026-08-01  | v20260801   | v0.1.0         | -      |
+| NetAppAccountsVolumeGroup                         | 2026-08-01  | v20260801   | v0.1.0         | -      |
+
 ## Network
 
 <!-- Documentation generated by azure-service-operator-codegen. DO NOT EDIT. -->
@@ -756,6 +811,7 @@ title: Supported Resources
 | NetworkManagersSecurityUserRule                        | 2026-03-01  | v20260301   | v0.1.0         | -      |
 | NetworkManagersSecurityUserRuleCollection              | 2026-03-01  | v20260301   | v0.1.0         | -      |
 | NetworkManagersVerifierWorkspace                       | 2026-03-01  | v20260301   | v0.1.0         | -      |
+| NetworkProfile                                         | 2026-03-01  | v20260301   | v0.1.0         | -      |
 | NetworkSecurityPerimeter                               | 2025-05-01  | v20250501   | v0.1.0         | -      |
 | NetworkSecurityPerimetersLink                          | 2025-05-01  | v20250501   | v0.1.0         | -      |
 | NetworkSecurityPerimetersLoggingConfiguration          | 2025-05-01  | v20250501   | v0.1.0         | -      |

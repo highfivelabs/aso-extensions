@@ -1038,6 +1038,75 @@ FactoriesDatasetAvro: Resource
     │   └── PropertyBag: genruntime.PropertyBag
     └── Type: *string
 
+FactoriesDatasetAzureDataExplorerTable: Resource
+├── Owner: datafactory/v20180601.Factory
+├── Spec: Object (6 properties)
+│   ├── AzureName: string
+│   ├── OperatorSpec: *Object (3 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── OriginalVersion: string
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── Properties: *Object (11 properties)
+│   │   ├── AdditionalProperties: map[string]v1.JSON
+│   │   ├── Annotations: v1.JSON[]
+│   │   ├── Description: *string
+│   │   ├── Folder: *Object (2 properties)
+│   │   │   ├── Name: *string
+│   │   │   └── PropertyBag: genruntime.PropertyBag
+│   │   ├── LinkedServiceName: *Object (4 properties)
+│   │   │   ├── Parameters: map[string]v1.JSON
+│   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   ├── ReferenceName: *string
+│   │   │   └── Type: *string
+│   │   ├── Parameters: map[string]Object (3 properties)
+│   │   │   ├── DefaultValue: *v1.JSON
+│   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   └── Type: *string
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   ├── Schema: *v1.JSON
+│   │   ├── Structure: *v1.JSON
+│   │   ├── Table: *v1.JSON
+│   │   └── Type: *string
+│   └── PropertyBag: genruntime.PropertyBag
+└── Status: Object (8 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── Etag: *string
+    ├── Id: *string
+    ├── Name: *string
+    ├── Properties: *Object (11 properties)
+    │   ├── AdditionalProperties: map[string]v1.JSON
+    │   ├── Annotations: v1.JSON[]
+    │   ├── Description: *string
+    │   ├── Folder: *Object (2 properties)
+    │   │   ├── Name: *string
+    │   │   └── PropertyBag: genruntime.PropertyBag
+    │   ├── LinkedServiceName: *Object (4 properties)
+    │   │   ├── Parameters: map[string]v1.JSON
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   ├── ReferenceName: *string
+    │   │   └── Type: *string
+    │   ├── Parameters: map[string]Object (3 properties)
+    │   │   ├── DefaultValue: *v1.JSON
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   └── Type: *string
+    │   ├── PropertyBag: genruntime.PropertyBag
+    │   ├── Schema: *v1.JSON
+    │   ├── Structure: *v1.JSON
+    │   ├── Table: *v1.JSON
+    │   └── Type: *string
+    ├── PropertyBag: genruntime.PropertyBag
+    ├── SystemData: *Object (7 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *string
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   ├── LastModifiedByType: *string
+    │   └── PropertyBag: genruntime.PropertyBag
+    └── Type: *string
+
 FactoriesDatasetAzureDatabricksDeltaLakeDataset: Resource
 ├── Owner: datafactory/v20180601.Factory
 ├── Spec: Object (6 properties)
@@ -1109,7 +1178,293 @@ FactoriesDatasetAzureDatabricksDeltaLakeDataset: Resource
     │   └── PropertyBag: genruntime.PropertyBag
     └── Type: *string
 
+FactoriesDatasetAzureMySqlTable: Resource
+├── Owner: datafactory/v20180601.Factory
+├── Spec: Object (6 properties)
+│   ├── AzureName: string
+│   ├── OperatorSpec: *Object (3 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── OriginalVersion: string
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── Properties: *Object (12 properties)
+│   │   ├── AdditionalProperties: map[string]v1.JSON
+│   │   ├── Annotations: v1.JSON[]
+│   │   ├── Description: *string
+│   │   ├── Folder: *Object (2 properties)
+│   │   │   ├── Name: *string
+│   │   │   └── PropertyBag: genruntime.PropertyBag
+│   │   ├── LinkedServiceName: *Object (4 properties)
+│   │   │   ├── Parameters: map[string]v1.JSON
+│   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   ├── ReferenceName: *string
+│   │   │   └── Type: *string
+│   │   ├── Parameters: map[string]Object (3 properties)
+│   │   │   ├── DefaultValue: *v1.JSON
+│   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   └── Type: *string
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   ├── Schema: *v1.JSON
+│   │   ├── Structure: *v1.JSON
+│   │   ├── Table: *v1.JSON
+│   │   ├── TableName: *v1.JSON
+│   │   └── Type: *string
+│   └── PropertyBag: genruntime.PropertyBag
+└── Status: Object (8 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── Etag: *string
+    ├── Id: *string
+    ├── Name: *string
+    ├── Properties: *Object (12 properties)
+    │   ├── AdditionalProperties: map[string]v1.JSON
+    │   ├── Annotations: v1.JSON[]
+    │   ├── Description: *string
+    │   ├── Folder: *Object (2 properties)
+    │   │   ├── Name: *string
+    │   │   └── PropertyBag: genruntime.PropertyBag
+    │   ├── LinkedServiceName: *Object (4 properties)
+    │   │   ├── Parameters: map[string]v1.JSON
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   ├── ReferenceName: *string
+    │   │   └── Type: *string
+    │   ├── Parameters: map[string]Object (3 properties)
+    │   │   ├── DefaultValue: *v1.JSON
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   └── Type: *string
+    │   ├── PropertyBag: genruntime.PropertyBag
+    │   ├── Schema: *v1.JSON
+    │   ├── Structure: *v1.JSON
+    │   ├── Table: *v1.JSON
+    │   ├── TableName: *v1.JSON
+    │   └── Type: *string
+    ├── PropertyBag: genruntime.PropertyBag
+    ├── SystemData: *Object (7 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *string
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   ├── LastModifiedByType: *string
+    │   └── PropertyBag: genruntime.PropertyBag
+    └── Type: *string
+
+FactoriesDatasetAzurePostgreSqlTable: Resource
+├── Owner: datafactory/v20180601.Factory
+├── Spec: Object (6 properties)
+│   ├── AzureName: string
+│   ├── OperatorSpec: *Object (3 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── OriginalVersion: string
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── Properties: *Object (13 properties)
+│   │   ├── AdditionalProperties: map[string]v1.JSON
+│   │   ├── Annotations: v1.JSON[]
+│   │   ├── Description: *string
+│   │   ├── Folder: *Object (2 properties)
+│   │   │   ├── Name: *string
+│   │   │   └── PropertyBag: genruntime.PropertyBag
+│   │   ├── LinkedServiceName: *Object (4 properties)
+│   │   │   ├── Parameters: map[string]v1.JSON
+│   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   ├── ReferenceName: *string
+│   │   │   └── Type: *string
+│   │   ├── Parameters: map[string]Object (3 properties)
+│   │   │   ├── DefaultValue: *v1.JSON
+│   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   └── Type: *string
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   ├── Schema: *v1.JSON
+│   │   ├── Structure: *v1.JSON
+│   │   ├── Table: *v1.JSON
+│   │   ├── TableName: *v1.JSON
+│   │   ├── Type: *string
+│   │   └── TypePropertiesSchema: *v1.JSON
+│   └── PropertyBag: genruntime.PropertyBag
+└── Status: Object (8 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── Etag: *string
+    ├── Id: *string
+    ├── Name: *string
+    ├── Properties: *Object (13 properties)
+    │   ├── AdditionalProperties: map[string]v1.JSON
+    │   ├── Annotations: v1.JSON[]
+    │   ├── Description: *string
+    │   ├── Folder: *Object (2 properties)
+    │   │   ├── Name: *string
+    │   │   └── PropertyBag: genruntime.PropertyBag
+    │   ├── LinkedServiceName: *Object (4 properties)
+    │   │   ├── Parameters: map[string]v1.JSON
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   ├── ReferenceName: *string
+    │   │   └── Type: *string
+    │   ├── Parameters: map[string]Object (3 properties)
+    │   │   ├── DefaultValue: *v1.JSON
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   └── Type: *string
+    │   ├── PropertyBag: genruntime.PropertyBag
+    │   ├── Schema: *v1.JSON
+    │   ├── Structure: *v1.JSON
+    │   ├── Table: *v1.JSON
+    │   ├── TableName: *v1.JSON
+    │   ├── Type: *string
+    │   └── TypePropertiesSchema: *v1.JSON
+    ├── PropertyBag: genruntime.PropertyBag
+    ├── SystemData: *Object (7 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *string
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   ├── LastModifiedByType: *string
+    │   └── PropertyBag: genruntime.PropertyBag
+    └── Type: *string
+
+FactoriesDatasetAzureSearchIndex: Resource
+├── Owner: datafactory/v20180601.Factory
+├── Spec: Object (6 properties)
+│   ├── AzureName: string
+│   ├── OperatorSpec: *Object (3 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── OriginalVersion: string
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── Properties: *Object (11 properties)
+│   │   ├── AdditionalProperties: map[string]v1.JSON
+│   │   ├── Annotations: v1.JSON[]
+│   │   ├── Description: *string
+│   │   ├── Folder: *Object (2 properties)
+│   │   │   ├── Name: *string
+│   │   │   └── PropertyBag: genruntime.PropertyBag
+│   │   ├── IndexName: *v1.JSON
+│   │   ├── LinkedServiceName: *Object (4 properties)
+│   │   │   ├── Parameters: map[string]v1.JSON
+│   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   ├── ReferenceName: *string
+│   │   │   └── Type: *string
+│   │   ├── Parameters: map[string]Object (3 properties)
+│   │   │   ├── DefaultValue: *v1.JSON
+│   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   └── Type: *string
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   ├── Schema: *v1.JSON
+│   │   ├── Structure: *v1.JSON
+│   │   └── Type: *string
+│   └── PropertyBag: genruntime.PropertyBag
+└── Status: Object (8 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── Etag: *string
+    ├── Id: *string
+    ├── Name: *string
+    ├── Properties: *Object (11 properties)
+    │   ├── AdditionalProperties: map[string]v1.JSON
+    │   ├── Annotations: v1.JSON[]
+    │   ├── Description: *string
+    │   ├── Folder: *Object (2 properties)
+    │   │   ├── Name: *string
+    │   │   └── PropertyBag: genruntime.PropertyBag
+    │   ├── IndexName: *v1.JSON
+    │   ├── LinkedServiceName: *Object (4 properties)
+    │   │   ├── Parameters: map[string]v1.JSON
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   ├── ReferenceName: *string
+    │   │   └── Type: *string
+    │   ├── Parameters: map[string]Object (3 properties)
+    │   │   ├── DefaultValue: *v1.JSON
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   └── Type: *string
+    │   ├── PropertyBag: genruntime.PropertyBag
+    │   ├── Schema: *v1.JSON
+    │   ├── Structure: *v1.JSON
+    │   └── Type: *string
+    ├── PropertyBag: genruntime.PropertyBag
+    ├── SystemData: *Object (7 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *string
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   ├── LastModifiedByType: *string
+    │   └── PropertyBag: genruntime.PropertyBag
+    └── Type: *string
+
 FactoriesDatasetAzureSqlDWTable: Resource
+├── Owner: datafactory/v20180601.Factory
+├── Spec: Object (6 properties)
+│   ├── AzureName: string
+│   ├── OperatorSpec: *Object (3 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── OriginalVersion: string
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── Properties: *Object (13 properties)
+│   │   ├── AdditionalProperties: map[string]v1.JSON
+│   │   ├── Annotations: v1.JSON[]
+│   │   ├── Description: *string
+│   │   ├── Folder: *Object (2 properties)
+│   │   │   ├── Name: *string
+│   │   │   └── PropertyBag: genruntime.PropertyBag
+│   │   ├── LinkedServiceName: *Object (4 properties)
+│   │   │   ├── Parameters: map[string]v1.JSON
+│   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   ├── ReferenceName: *string
+│   │   │   └── Type: *string
+│   │   ├── Parameters: map[string]Object (3 properties)
+│   │   │   ├── DefaultValue: *v1.JSON
+│   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   └── Type: *string
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   ├── Schema: *v1.JSON
+│   │   ├── Structure: *v1.JSON
+│   │   ├── Table: *v1.JSON
+│   │   ├── TableName: *v1.JSON
+│   │   ├── Type: *string
+│   │   └── TypePropertiesSchema: *v1.JSON
+│   └── PropertyBag: genruntime.PropertyBag
+└── Status: Object (8 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── Etag: *string
+    ├── Id: *string
+    ├── Name: *string
+    ├── Properties: *Object (13 properties)
+    │   ├── AdditionalProperties: map[string]v1.JSON
+    │   ├── Annotations: v1.JSON[]
+    │   ├── Description: *string
+    │   ├── Folder: *Object (2 properties)
+    │   │   ├── Name: *string
+    │   │   └── PropertyBag: genruntime.PropertyBag
+    │   ├── LinkedServiceName: *Object (4 properties)
+    │   │   ├── Parameters: map[string]v1.JSON
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   ├── ReferenceName: *string
+    │   │   └── Type: *string
+    │   ├── Parameters: map[string]Object (3 properties)
+    │   │   ├── DefaultValue: *v1.JSON
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   └── Type: *string
+    │   ├── PropertyBag: genruntime.PropertyBag
+    │   ├── Schema: *v1.JSON
+    │   ├── Structure: *v1.JSON
+    │   ├── Table: *v1.JSON
+    │   ├── TableName: *v1.JSON
+    │   ├── Type: *string
+    │   └── TypePropertiesSchema: *v1.JSON
+    ├── PropertyBag: genruntime.PropertyBag
+    ├── SystemData: *Object (7 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *string
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   ├── LastModifiedByType: *string
+    │   └── PropertyBag: genruntime.PropertyBag
+    └── Type: *string
+
+FactoriesDatasetAzureSqlMITable: Resource
 ├── Owner: datafactory/v20180601.Factory
 ├── Spec: Object (6 properties)
 │   ├── AzureName: string
@@ -1244,6 +1599,75 @@ FactoriesDatasetAzureSqlTable: Resource
     │   ├── TableName: *v1.JSON
     │   ├── Type: *string
     │   └── TypePropertiesSchema: *v1.JSON
+    ├── PropertyBag: genruntime.PropertyBag
+    ├── SystemData: *Object (7 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *string
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   ├── LastModifiedByType: *string
+    │   └── PropertyBag: genruntime.PropertyBag
+    └── Type: *string
+
+FactoriesDatasetAzureTable: Resource
+├── Owner: datafactory/v20180601.Factory
+├── Spec: Object (6 properties)
+│   ├── AzureName: string
+│   ├── OperatorSpec: *Object (3 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── OriginalVersion: string
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── Properties: *Object (11 properties)
+│   │   ├── AdditionalProperties: map[string]v1.JSON
+│   │   ├── Annotations: v1.JSON[]
+│   │   ├── Description: *string
+│   │   ├── Folder: *Object (2 properties)
+│   │   │   ├── Name: *string
+│   │   │   └── PropertyBag: genruntime.PropertyBag
+│   │   ├── LinkedServiceName: *Object (4 properties)
+│   │   │   ├── Parameters: map[string]v1.JSON
+│   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   ├── ReferenceName: *string
+│   │   │   └── Type: *string
+│   │   ├── Parameters: map[string]Object (3 properties)
+│   │   │   ├── DefaultValue: *v1.JSON
+│   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   └── Type: *string
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   ├── Schema: *v1.JSON
+│   │   ├── Structure: *v1.JSON
+│   │   ├── TableName: *v1.JSON
+│   │   └── Type: *string
+│   └── PropertyBag: genruntime.PropertyBag
+└── Status: Object (8 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── Etag: *string
+    ├── Id: *string
+    ├── Name: *string
+    ├── Properties: *Object (11 properties)
+    │   ├── AdditionalProperties: map[string]v1.JSON
+    │   ├── Annotations: v1.JSON[]
+    │   ├── Description: *string
+    │   ├── Folder: *Object (2 properties)
+    │   │   ├── Name: *string
+    │   │   └── PropertyBag: genruntime.PropertyBag
+    │   ├── LinkedServiceName: *Object (4 properties)
+    │   │   ├── Parameters: map[string]v1.JSON
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   ├── ReferenceName: *string
+    │   │   └── Type: *string
+    │   ├── Parameters: map[string]Object (3 properties)
+    │   │   ├── DefaultValue: *v1.JSON
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   └── Type: *string
+    │   ├── PropertyBag: genruntime.PropertyBag
+    │   ├── Schema: *v1.JSON
+    │   ├── Structure: *v1.JSON
+    │   ├── TableName: *v1.JSON
+    │   └── Type: *string
     ├── PropertyBag: genruntime.PropertyBag
     ├── SystemData: *Object (7 properties)
     │   ├── CreatedAt: *string
@@ -2604,6 +3028,215 @@ FactoriesDatasetJson: Resource
     │   └── PropertyBag: genruntime.PropertyBag
     └── Type: *string
 
+FactoriesDatasetMySqlTable: Resource
+├── Owner: datafactory/v20180601.Factory
+├── Spec: Object (6 properties)
+│   ├── AzureName: string
+│   ├── OperatorSpec: *Object (3 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── OriginalVersion: string
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── Properties: *Object (11 properties)
+│   │   ├── AdditionalProperties: map[string]v1.JSON
+│   │   ├── Annotations: v1.JSON[]
+│   │   ├── Description: *string
+│   │   ├── Folder: *Object (2 properties)
+│   │   │   ├── Name: *string
+│   │   │   └── PropertyBag: genruntime.PropertyBag
+│   │   ├── LinkedServiceName: *Object (4 properties)
+│   │   │   ├── Parameters: map[string]v1.JSON
+│   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   ├── ReferenceName: *string
+│   │   │   └── Type: *string
+│   │   ├── Parameters: map[string]Object (3 properties)
+│   │   │   ├── DefaultValue: *v1.JSON
+│   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   └── Type: *string
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   ├── Schema: *v1.JSON
+│   │   ├── Structure: *v1.JSON
+│   │   ├── TableName: *v1.JSON
+│   │   └── Type: *string
+│   └── PropertyBag: genruntime.PropertyBag
+└── Status: Object (8 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── Etag: *string
+    ├── Id: *string
+    ├── Name: *string
+    ├── Properties: *Object (11 properties)
+    │   ├── AdditionalProperties: map[string]v1.JSON
+    │   ├── Annotations: v1.JSON[]
+    │   ├── Description: *string
+    │   ├── Folder: *Object (2 properties)
+    │   │   ├── Name: *string
+    │   │   └── PropertyBag: genruntime.PropertyBag
+    │   ├── LinkedServiceName: *Object (4 properties)
+    │   │   ├── Parameters: map[string]v1.JSON
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   ├── ReferenceName: *string
+    │   │   └── Type: *string
+    │   ├── Parameters: map[string]Object (3 properties)
+    │   │   ├── DefaultValue: *v1.JSON
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   └── Type: *string
+    │   ├── PropertyBag: genruntime.PropertyBag
+    │   ├── Schema: *v1.JSON
+    │   ├── Structure: *v1.JSON
+    │   ├── TableName: *v1.JSON
+    │   └── Type: *string
+    ├── PropertyBag: genruntime.PropertyBag
+    ├── SystemData: *Object (7 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *string
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   ├── LastModifiedByType: *string
+    │   └── PropertyBag: genruntime.PropertyBag
+    └── Type: *string
+
+FactoriesDatasetOdbcTable: Resource
+├── Owner: datafactory/v20180601.Factory
+├── Spec: Object (6 properties)
+│   ├── AzureName: string
+│   ├── OperatorSpec: *Object (3 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── OriginalVersion: string
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── Properties: *Object (11 properties)
+│   │   ├── AdditionalProperties: map[string]v1.JSON
+│   │   ├── Annotations: v1.JSON[]
+│   │   ├── Description: *string
+│   │   ├── Folder: *Object (2 properties)
+│   │   │   ├── Name: *string
+│   │   │   └── PropertyBag: genruntime.PropertyBag
+│   │   ├── LinkedServiceName: *Object (4 properties)
+│   │   │   ├── Parameters: map[string]v1.JSON
+│   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   ├── ReferenceName: *string
+│   │   │   └── Type: *string
+│   │   ├── Parameters: map[string]Object (3 properties)
+│   │   │   ├── DefaultValue: *v1.JSON
+│   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   └── Type: *string
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   ├── Schema: *v1.JSON
+│   │   ├── Structure: *v1.JSON
+│   │   ├── TableName: *v1.JSON
+│   │   └── Type: *string
+│   └── PropertyBag: genruntime.PropertyBag
+└── Status: Object (8 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── Etag: *string
+    ├── Id: *string
+    ├── Name: *string
+    ├── Properties: *Object (11 properties)
+    │   ├── AdditionalProperties: map[string]v1.JSON
+    │   ├── Annotations: v1.JSON[]
+    │   ├── Description: *string
+    │   ├── Folder: *Object (2 properties)
+    │   │   ├── Name: *string
+    │   │   └── PropertyBag: genruntime.PropertyBag
+    │   ├── LinkedServiceName: *Object (4 properties)
+    │   │   ├── Parameters: map[string]v1.JSON
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   ├── ReferenceName: *string
+    │   │   └── Type: *string
+    │   ├── Parameters: map[string]Object (3 properties)
+    │   │   ├── DefaultValue: *v1.JSON
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   └── Type: *string
+    │   ├── PropertyBag: genruntime.PropertyBag
+    │   ├── Schema: *v1.JSON
+    │   ├── Structure: *v1.JSON
+    │   ├── TableName: *v1.JSON
+    │   └── Type: *string
+    ├── PropertyBag: genruntime.PropertyBag
+    ├── SystemData: *Object (7 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *string
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   ├── LastModifiedByType: *string
+    │   └── PropertyBag: genruntime.PropertyBag
+    └── Type: *string
+
+FactoriesDatasetOffice365Table: Resource
+├── Owner: datafactory/v20180601.Factory
+├── Spec: Object (6 properties)
+│   ├── AzureName: string
+│   ├── OperatorSpec: *Object (3 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── OriginalVersion: string
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── Properties: *Object (12 properties)
+│   │   ├── AdditionalProperties: map[string]v1.JSON
+│   │   ├── Annotations: v1.JSON[]
+│   │   ├── Description: *string
+│   │   ├── Folder: *Object (2 properties)
+│   │   │   ├── Name: *string
+│   │   │   └── PropertyBag: genruntime.PropertyBag
+│   │   ├── LinkedServiceName: *Object (4 properties)
+│   │   │   ├── Parameters: map[string]v1.JSON
+│   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   ├── ReferenceName: *string
+│   │   │   └── Type: *string
+│   │   ├── Parameters: map[string]Object (3 properties)
+│   │   │   ├── DefaultValue: *v1.JSON
+│   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   └── Type: *string
+│   │   ├── Predicate: *v1.JSON
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   ├── Schema: *v1.JSON
+│   │   ├── Structure: *v1.JSON
+│   │   ├── TableName: *v1.JSON
+│   │   └── Type: *string
+│   └── PropertyBag: genruntime.PropertyBag
+└── Status: Object (8 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── Etag: *string
+    ├── Id: *string
+    ├── Name: *string
+    ├── Properties: *Object (12 properties)
+    │   ├── AdditionalProperties: map[string]v1.JSON
+    │   ├── Annotations: v1.JSON[]
+    │   ├── Description: *string
+    │   ├── Folder: *Object (2 properties)
+    │   │   ├── Name: *string
+    │   │   └── PropertyBag: genruntime.PropertyBag
+    │   ├── LinkedServiceName: *Object (4 properties)
+    │   │   ├── Parameters: map[string]v1.JSON
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   ├── ReferenceName: *string
+    │   │   └── Type: *string
+    │   ├── Parameters: map[string]Object (3 properties)
+    │   │   ├── DefaultValue: *v1.JSON
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   └── Type: *string
+    │   ├── Predicate: *v1.JSON
+    │   ├── PropertyBag: genruntime.PropertyBag
+    │   ├── Schema: *v1.JSON
+    │   ├── Structure: *v1.JSON
+    │   ├── TableName: *v1.JSON
+    │   └── Type: *string
+    ├── PropertyBag: genruntime.PropertyBag
+    ├── SystemData: *Object (7 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *string
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   ├── LastModifiedByType: *string
+    │   └── PropertyBag: genruntime.PropertyBag
+    └── Type: *string
+
 FactoriesDatasetOrc: Resource
 ├── Owner: datafactory/v20180601.Factory
 ├── Spec: Object (6 properties)
@@ -3130,6 +3763,77 @@ FactoriesDatasetParquet: Resource
     │   └── PropertyBag: genruntime.PropertyBag
     └── Type: *string
 
+FactoriesDatasetPostgreSqlV2Table: Resource
+├── Owner: datafactory/v20180601.Factory
+├── Spec: Object (6 properties)
+│   ├── AzureName: string
+│   ├── OperatorSpec: *Object (3 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── OriginalVersion: string
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── Properties: *Object (12 properties)
+│   │   ├── AdditionalProperties: map[string]v1.JSON
+│   │   ├── Annotations: v1.JSON[]
+│   │   ├── Description: *string
+│   │   ├── Folder: *Object (2 properties)
+│   │   │   ├── Name: *string
+│   │   │   └── PropertyBag: genruntime.PropertyBag
+│   │   ├── LinkedServiceName: *Object (4 properties)
+│   │   │   ├── Parameters: map[string]v1.JSON
+│   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   ├── ReferenceName: *string
+│   │   │   └── Type: *string
+│   │   ├── Parameters: map[string]Object (3 properties)
+│   │   │   ├── DefaultValue: *v1.JSON
+│   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   └── Type: *string
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   ├── Schema: *v1.JSON
+│   │   ├── Structure: *v1.JSON
+│   │   ├── Table: *v1.JSON
+│   │   ├── Type: *string
+│   │   └── TypePropertiesSchema: *v1.JSON
+│   └── PropertyBag: genruntime.PropertyBag
+└── Status: Object (8 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── Etag: *string
+    ├── Id: *string
+    ├── Name: *string
+    ├── Properties: *Object (12 properties)
+    │   ├── AdditionalProperties: map[string]v1.JSON
+    │   ├── Annotations: v1.JSON[]
+    │   ├── Description: *string
+    │   ├── Folder: *Object (2 properties)
+    │   │   ├── Name: *string
+    │   │   └── PropertyBag: genruntime.PropertyBag
+    │   ├── LinkedServiceName: *Object (4 properties)
+    │   │   ├── Parameters: map[string]v1.JSON
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   ├── ReferenceName: *string
+    │   │   └── Type: *string
+    │   ├── Parameters: map[string]Object (3 properties)
+    │   │   ├── DefaultValue: *v1.JSON
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   └── Type: *string
+    │   ├── PropertyBag: genruntime.PropertyBag
+    │   ├── Schema: *v1.JSON
+    │   ├── Structure: *v1.JSON
+    │   ├── Table: *v1.JSON
+    │   ├── Type: *string
+    │   └── TypePropertiesSchema: *v1.JSON
+    ├── PropertyBag: genruntime.PropertyBag
+    ├── SystemData: *Object (7 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *string
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   ├── LastModifiedByType: *string
+    │   └── PropertyBag: genruntime.PropertyBag
+    └── Type: *string
+
 FactoriesDatasetRestResource: Resource
 ├── Owner: datafactory/v20180601.Factory
 ├── Spec: Object (6 properties)
@@ -3195,6 +3899,221 @@ FactoriesDatasetRestResource: Resource
     │   ├── Schema: *v1.JSON
     │   ├── Structure: *v1.JSON
     │   └── Type: *string
+    ├── PropertyBag: genruntime.PropertyBag
+    ├── SystemData: *Object (7 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *string
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   ├── LastModifiedByType: *string
+    │   └── PropertyBag: genruntime.PropertyBag
+    └── Type: *string
+
+FactoriesDatasetSalesforceV2Object: Resource
+├── Owner: datafactory/v20180601.Factory
+├── Spec: Object (6 properties)
+│   ├── AzureName: string
+│   ├── OperatorSpec: *Object (3 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── OriginalVersion: string
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── Properties: *Object (12 properties)
+│   │   ├── AdditionalProperties: map[string]v1.JSON
+│   │   ├── Annotations: v1.JSON[]
+│   │   ├── Description: *string
+│   │   ├── Folder: *Object (2 properties)
+│   │   │   ├── Name: *string
+│   │   │   └── PropertyBag: genruntime.PropertyBag
+│   │   ├── LinkedServiceName: *Object (4 properties)
+│   │   │   ├── Parameters: map[string]v1.JSON
+│   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   ├── ReferenceName: *string
+│   │   │   └── Type: *string
+│   │   ├── ObjectApiName: *v1.JSON
+│   │   ├── Parameters: map[string]Object (3 properties)
+│   │   │   ├── DefaultValue: *v1.JSON
+│   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   └── Type: *string
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   ├── ReportId: *v1.JSON
+│   │   ├── Schema: *v1.JSON
+│   │   ├── Structure: *v1.JSON
+│   │   └── Type: *string
+│   └── PropertyBag: genruntime.PropertyBag
+└── Status: Object (8 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── Etag: *string
+    ├── Id: *string
+    ├── Name: *string
+    ├── Properties: *Object (12 properties)
+    │   ├── AdditionalProperties: map[string]v1.JSON
+    │   ├── Annotations: v1.JSON[]
+    │   ├── Description: *string
+    │   ├── Folder: *Object (2 properties)
+    │   │   ├── Name: *string
+    │   │   └── PropertyBag: genruntime.PropertyBag
+    │   ├── LinkedServiceName: *Object (4 properties)
+    │   │   ├── Parameters: map[string]v1.JSON
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   ├── ReferenceName: *string
+    │   │   └── Type: *string
+    │   ├── ObjectApiName: *v1.JSON
+    │   ├── Parameters: map[string]Object (3 properties)
+    │   │   ├── DefaultValue: *v1.JSON
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   └── Type: *string
+    │   ├── PropertyBag: genruntime.PropertyBag
+    │   ├── ReportId: *v1.JSON
+    │   ├── Schema: *v1.JSON
+    │   ├── Structure: *v1.JSON
+    │   └── Type: *string
+    ├── PropertyBag: genruntime.PropertyBag
+    ├── SystemData: *Object (7 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *string
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   ├── LastModifiedByType: *string
+    │   └── PropertyBag: genruntime.PropertyBag
+    └── Type: *string
+
+FactoriesDatasetSnowflakeV2Table: Resource
+├── Owner: datafactory/v20180601.Factory
+├── Spec: Object (6 properties)
+│   ├── AzureName: string
+│   ├── OperatorSpec: *Object (3 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── OriginalVersion: string
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── Properties: *Object (12 properties)
+│   │   ├── AdditionalProperties: map[string]v1.JSON
+│   │   ├── Annotations: v1.JSON[]
+│   │   ├── Description: *string
+│   │   ├── Folder: *Object (2 properties)
+│   │   │   ├── Name: *string
+│   │   │   └── PropertyBag: genruntime.PropertyBag
+│   │   ├── LinkedServiceName: *Object (4 properties)
+│   │   │   ├── Parameters: map[string]v1.JSON
+│   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   ├── ReferenceName: *string
+│   │   │   └── Type: *string
+│   │   ├── Parameters: map[string]Object (3 properties)
+│   │   │   ├── DefaultValue: *v1.JSON
+│   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   └── Type: *string
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   ├── Schema: *v1.JSON
+│   │   ├── Structure: *v1.JSON
+│   │   ├── Table: *v1.JSON
+│   │   ├── Type: *string
+│   │   └── TypePropertiesSchema: *v1.JSON
+│   └── PropertyBag: genruntime.PropertyBag
+└── Status: Object (8 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── Etag: *string
+    ├── Id: *string
+    ├── Name: *string
+    ├── Properties: *Object (12 properties)
+    │   ├── AdditionalProperties: map[string]v1.JSON
+    │   ├── Annotations: v1.JSON[]
+    │   ├── Description: *string
+    │   ├── Folder: *Object (2 properties)
+    │   │   ├── Name: *string
+    │   │   └── PropertyBag: genruntime.PropertyBag
+    │   ├── LinkedServiceName: *Object (4 properties)
+    │   │   ├── Parameters: map[string]v1.JSON
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   ├── ReferenceName: *string
+    │   │   └── Type: *string
+    │   ├── Parameters: map[string]Object (3 properties)
+    │   │   ├── DefaultValue: *v1.JSON
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   └── Type: *string
+    │   ├── PropertyBag: genruntime.PropertyBag
+    │   ├── Schema: *v1.JSON
+    │   ├── Structure: *v1.JSON
+    │   ├── Table: *v1.JSON
+    │   ├── Type: *string
+    │   └── TypePropertiesSchema: *v1.JSON
+    ├── PropertyBag: genruntime.PropertyBag
+    ├── SystemData: *Object (7 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *string
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   ├── LastModifiedByType: *string
+    │   └── PropertyBag: genruntime.PropertyBag
+    └── Type: *string
+
+FactoriesDatasetSqlServerTable: Resource
+├── Owner: datafactory/v20180601.Factory
+├── Spec: Object (6 properties)
+│   ├── AzureName: string
+│   ├── OperatorSpec: *Object (3 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── OriginalVersion: string
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── Properties: *Object (13 properties)
+│   │   ├── AdditionalProperties: map[string]v1.JSON
+│   │   ├── Annotations: v1.JSON[]
+│   │   ├── Description: *string
+│   │   ├── Folder: *Object (2 properties)
+│   │   │   ├── Name: *string
+│   │   │   └── PropertyBag: genruntime.PropertyBag
+│   │   ├── LinkedServiceName: *Object (4 properties)
+│   │   │   ├── Parameters: map[string]v1.JSON
+│   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   ├── ReferenceName: *string
+│   │   │   └── Type: *string
+│   │   ├── Parameters: map[string]Object (3 properties)
+│   │   │   ├── DefaultValue: *v1.JSON
+│   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   └── Type: *string
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   ├── Schema: *v1.JSON
+│   │   ├── Structure: *v1.JSON
+│   │   ├── Table: *v1.JSON
+│   │   ├── TableName: *v1.JSON
+│   │   ├── Type: *string
+│   │   └── TypePropertiesSchema: *v1.JSON
+│   └── PropertyBag: genruntime.PropertyBag
+└── Status: Object (8 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── Etag: *string
+    ├── Id: *string
+    ├── Name: *string
+    ├── Properties: *Object (13 properties)
+    │   ├── AdditionalProperties: map[string]v1.JSON
+    │   ├── Annotations: v1.JSON[]
+    │   ├── Description: *string
+    │   ├── Folder: *Object (2 properties)
+    │   │   ├── Name: *string
+    │   │   └── PropertyBag: genruntime.PropertyBag
+    │   ├── LinkedServiceName: *Object (4 properties)
+    │   │   ├── Parameters: map[string]v1.JSON
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   ├── ReferenceName: *string
+    │   │   └── Type: *string
+    │   ├── Parameters: map[string]Object (3 properties)
+    │   │   ├── DefaultValue: *v1.JSON
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   └── Type: *string
+    │   ├── PropertyBag: genruntime.PropertyBag
+    │   ├── Schema: *v1.JSON
+    │   ├── Structure: *v1.JSON
+    │   ├── Table: *v1.JSON
+    │   ├── TableName: *v1.JSON
+    │   ├── Type: *string
+    │   └── TypePropertiesSchema: *v1.JSON
     ├── PropertyBag: genruntime.PropertyBag
     ├── SystemData: *Object (7 properties)
     │   ├── CreatedAt: *string
@@ -3887,6 +4806,253 @@ FactoriesIntegrationRuntime: Resource
     │   └── PropertyBag: genruntime.PropertyBag
     └── Type: *string
 
+FactoriesLinkedServiceAmazonS3: Resource
+├── Owner: datafactory/v20180601.Factory
+├── Spec: Object (6 properties)
+│   ├── AzureName: string
+│   ├── OperatorSpec: *Object (3 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── OriginalVersion: string
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── Properties: *Object (14 properties)
+│   │   ├── AccessKeyId: *v1.JSON
+│   │   ├── AdditionalProperties: map[string]v1.JSON
+│   │   ├── Annotations: v1.JSON[]
+│   │   ├── AuthenticationType: *v1.JSON
+│   │   ├── ConnectVia: *Object (4 properties)
+│   │   │   ├── Parameters: map[string]v1.JSON
+│   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   ├── ReferenceName: *string
+│   │   │   └── Type: *string
+│   │   ├── Description: *string
+│   │   ├── EncryptedCredential: *string
+│   │   ├── Parameters: map[string]Object (3 properties)
+│   │   │   ├── DefaultValue: *v1.JSON
+│   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   └── Type: *string
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   ├── SecretAccessKey: *Object (3 properties)
+│   │   │   ├── AzureKeyVaultSecret: *Object (5 properties)
+│   │   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   │   ├── SecretName: *v1.JSON
+│   │   │   │   ├── SecretVersion: *v1.JSON
+│   │   │   │   ├── Store: *Object (4 properties)
+│   │   │   │   │   ├── Parameters: map[string]v1.JSON
+│   │   │   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   │   │   ├── ReferenceName: *string
+│   │   │   │   │   └── Type: *string
+│   │   │   │   └── Type: *string
+│   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   └── SecureString: *Object (3 properties)
+│   │   │       ├── PropertyBag: genruntime.PropertyBag
+│   │   │       ├── Type: *string
+│   │   │       └── Value: *genruntime.SecretReference
+│   │   ├── ServiceUrl: *v1.JSON
+│   │   ├── SessionToken: *Object (3 properties)
+│   │   │   ├── AzureKeyVaultSecret: *Object (5 properties)
+│   │   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   │   ├── SecretName: *v1.JSON
+│   │   │   │   ├── SecretVersion: *v1.JSON
+│   │   │   │   ├── Store: *Object (4 properties)
+│   │   │   │   │   ├── Parameters: map[string]v1.JSON
+│   │   │   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   │   │   ├── ReferenceName: *string
+│   │   │   │   │   └── Type: *string
+│   │   │   │   └── Type: *string
+│   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   └── SecureString: *Object (3 properties)
+│   │   │       ├── PropertyBag: genruntime.PropertyBag
+│   │   │       ├── Type: *string
+│   │   │       └── Value: *genruntime.SecretReference
+│   │   ├── Type: *string
+│   │   └── Version: *string
+│   └── PropertyBag: genruntime.PropertyBag
+└── Status: Object (8 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── Etag: *string
+    ├── Id: *string
+    ├── Name: *string
+    ├── Properties: *Object (14 properties)
+    │   ├── AccessKeyId: *v1.JSON
+    │   ├── AdditionalProperties: map[string]v1.JSON
+    │   ├── Annotations: v1.JSON[]
+    │   ├── AuthenticationType: *v1.JSON
+    │   ├── ConnectVia: *Object (4 properties)
+    │   │   ├── Parameters: map[string]v1.JSON
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   ├── ReferenceName: *string
+    │   │   └── Type: *string
+    │   ├── Description: *string
+    │   ├── EncryptedCredential: *string
+    │   ├── Parameters: map[string]Object (3 properties)
+    │   │   ├── DefaultValue: *v1.JSON
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   └── Type: *string
+    │   ├── PropertyBag: genruntime.PropertyBag
+    │   ├── SecretAccessKey: *Object (3 properties)
+    │   │   ├── AzureKeyVaultSecret: *Object (5 properties)
+    │   │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   │   ├── SecretName: *v1.JSON
+    │   │   │   ├── SecretVersion: *v1.JSON
+    │   │   │   ├── Store: *Object (4 properties)
+    │   │   │   │   ├── Parameters: map[string]v1.JSON
+    │   │   │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   │   │   ├── ReferenceName: *string
+    │   │   │   │   └── Type: *string
+    │   │   │   └── Type: *string
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   └── SecureString: *Object (2 properties)
+    │   │       ├── PropertyBag: genruntime.PropertyBag
+    │   │       └── Type: *string
+    │   ├── ServiceUrl: *v1.JSON
+    │   ├── SessionToken: *Object (3 properties)
+    │   │   ├── AzureKeyVaultSecret: *Object (5 properties)
+    │   │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   │   ├── SecretName: *v1.JSON
+    │   │   │   ├── SecretVersion: *v1.JSON
+    │   │   │   ├── Store: *Object (4 properties)
+    │   │   │   │   ├── Parameters: map[string]v1.JSON
+    │   │   │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   │   │   ├── ReferenceName: *string
+    │   │   │   │   └── Type: *string
+    │   │   │   └── Type: *string
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   └── SecureString: *Object (2 properties)
+    │   │       ├── PropertyBag: genruntime.PropertyBag
+    │   │       └── Type: *string
+    │   ├── Type: *string
+    │   └── Version: *string
+    ├── PropertyBag: genruntime.PropertyBag
+    ├── SystemData: *Object (7 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *string
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   ├── LastModifiedByType: *string
+    │   └── PropertyBag: genruntime.PropertyBag
+    └── Type: *string
+
+FactoriesLinkedServiceAzureBatch: Resource
+├── Owner: datafactory/v20180601.Factory
+├── Spec: Object (6 properties)
+│   ├── AzureName: string
+│   ├── OperatorSpec: *Object (3 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── OriginalVersion: string
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── Properties: *Object (15 properties)
+│   │   ├── AccessKey: *Object (3 properties)
+│   │   │   ├── AzureKeyVaultSecret: *Object (5 properties)
+│   │   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   │   ├── SecretName: *v1.JSON
+│   │   │   │   ├── SecretVersion: *v1.JSON
+│   │   │   │   ├── Store: *Object (4 properties)
+│   │   │   │   │   ├── Parameters: map[string]v1.JSON
+│   │   │   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   │   │   ├── ReferenceName: *string
+│   │   │   │   │   └── Type: *string
+│   │   │   │   └── Type: *string
+│   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   └── SecureString: *Object (3 properties)
+│   │   │       ├── PropertyBag: genruntime.PropertyBag
+│   │   │       ├── Type: *string
+│   │   │       └── Value: *genruntime.SecretReference
+│   │   ├── AccountName: *v1.JSON
+│   │   ├── AdditionalProperties: map[string]v1.JSON
+│   │   ├── Annotations: v1.JSON[]
+│   │   ├── BatchUri: *v1.JSON
+│   │   ├── ConnectVia: *Object (4 properties)
+│   │   │   ├── Parameters: map[string]v1.JSON
+│   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   ├── ReferenceName: *string
+│   │   │   └── Type: *string
+│   │   ├── Credential: *Object (4 properties)
+│   │   │   ├── AdditionalProperties: map[string]v1.JSON
+│   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   ├── ReferenceName: *string
+│   │   │   └── Type: *string
+│   │   ├── Description: *string
+│   │   ├── EncryptedCredential: *string
+│   │   ├── LinkedServiceName: *Object (4 properties)
+│   │   │   ├── Parameters: map[string]v1.JSON
+│   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   ├── ReferenceName: *string
+│   │   │   └── Type: *string
+│   │   ├── Parameters: map[string]Object (3 properties)
+│   │   │   ├── DefaultValue: *v1.JSON
+│   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   └── Type: *string
+│   │   ├── PoolName: *v1.JSON
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   ├── Type: *string
+│   │   └── Version: *string
+│   └── PropertyBag: genruntime.PropertyBag
+└── Status: Object (8 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── Etag: *string
+    ├── Id: *string
+    ├── Name: *string
+    ├── Properties: *Object (15 properties)
+    │   ├── AccessKey: *Object (3 properties)
+    │   │   ├── AzureKeyVaultSecret: *Object (5 properties)
+    │   │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   │   ├── SecretName: *v1.JSON
+    │   │   │   ├── SecretVersion: *v1.JSON
+    │   │   │   ├── Store: *Object (4 properties)
+    │   │   │   │   ├── Parameters: map[string]v1.JSON
+    │   │   │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   │   │   ├── ReferenceName: *string
+    │   │   │   │   └── Type: *string
+    │   │   │   └── Type: *string
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   └── SecureString: *Object (2 properties)
+    │   │       ├── PropertyBag: genruntime.PropertyBag
+    │   │       └── Type: *string
+    │   ├── AccountName: *v1.JSON
+    │   ├── AdditionalProperties: map[string]v1.JSON
+    │   ├── Annotations: v1.JSON[]
+    │   ├── BatchUri: *v1.JSON
+    │   ├── ConnectVia: *Object (4 properties)
+    │   │   ├── Parameters: map[string]v1.JSON
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   ├── ReferenceName: *string
+    │   │   └── Type: *string
+    │   ├── Credential: *Object (4 properties)
+    │   │   ├── AdditionalProperties: map[string]v1.JSON
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   ├── ReferenceName: *string
+    │   │   └── Type: *string
+    │   ├── Description: *string
+    │   ├── EncryptedCredential: *string
+    │   ├── LinkedServiceName: *Object (4 properties)
+    │   │   ├── Parameters: map[string]v1.JSON
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   ├── ReferenceName: *string
+    │   │   └── Type: *string
+    │   ├── Parameters: map[string]Object (3 properties)
+    │   │   ├── DefaultValue: *v1.JSON
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   └── Type: *string
+    │   ├── PoolName: *v1.JSON
+    │   ├── PropertyBag: genruntime.PropertyBag
+    │   ├── Type: *string
+    │   └── Version: *string
+    ├── PropertyBag: genruntime.PropertyBag
+    ├── SystemData: *Object (7 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *string
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   ├── LastModifiedByType: *string
+    │   └── PropertyBag: genruntime.PropertyBag
+    └── Type: *string
+
 FactoriesLinkedServiceAzureBlobFS: Resource
 ├── Owner: datafactory/v20180601.Factory
 ├── Spec: Object (6 properties)
@@ -4281,6 +5447,114 @@ FactoriesLinkedServiceAzureBlobStorage: Resource
     │   └── PropertyBag: genruntime.PropertyBag
     └── Type: *string
 
+FactoriesLinkedServiceAzureDataExplorer: Resource
+├── Owner: datafactory/v20180601.Factory
+├── Spec: Object (6 properties)
+│   ├── AzureName: string
+│   ├── OperatorSpec: *Object (3 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── OriginalVersion: string
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── Properties: *Object (14 properties)
+│   │   ├── AdditionalProperties: map[string]v1.JSON
+│   │   ├── Annotations: v1.JSON[]
+│   │   ├── ConnectVia: *Object (4 properties)
+│   │   │   ├── Parameters: map[string]v1.JSON
+│   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   ├── ReferenceName: *string
+│   │   │   └── Type: *string
+│   │   ├── Credential: *Object (4 properties)
+│   │   │   ├── AdditionalProperties: map[string]v1.JSON
+│   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   ├── ReferenceName: *string
+│   │   │   └── Type: *string
+│   │   ├── Database: *v1.JSON
+│   │   ├── Description: *string
+│   │   ├── Endpoint: *v1.JSON
+│   │   ├── Parameters: map[string]Object (3 properties)
+│   │   │   ├── DefaultValue: *v1.JSON
+│   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   └── Type: *string
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   ├── ServicePrincipalId: *v1.JSON
+│   │   ├── ServicePrincipalKey: *Object (3 properties)
+│   │   │   ├── AzureKeyVaultSecret: *Object (5 properties)
+│   │   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   │   ├── SecretName: *v1.JSON
+│   │   │   │   ├── SecretVersion: *v1.JSON
+│   │   │   │   ├── Store: *Object (4 properties)
+│   │   │   │   │   ├── Parameters: map[string]v1.JSON
+│   │   │   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   │   │   ├── ReferenceName: *string
+│   │   │   │   │   └── Type: *string
+│   │   │   │   └── Type: *string
+│   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   └── SecureString: *Object (3 properties)
+│   │   │       ├── PropertyBag: genruntime.PropertyBag
+│   │   │       ├── Type: *string
+│   │   │       └── Value: *genruntime.SecretReference
+│   │   ├── Tenant: *v1.JSON
+│   │   ├── Type: *string
+│   │   └── Version: *string
+│   └── PropertyBag: genruntime.PropertyBag
+└── Status: Object (8 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── Etag: *string
+    ├── Id: *string
+    ├── Name: *string
+    ├── Properties: *Object (14 properties)
+    │   ├── AdditionalProperties: map[string]v1.JSON
+    │   ├── Annotations: v1.JSON[]
+    │   ├── ConnectVia: *Object (4 properties)
+    │   │   ├── Parameters: map[string]v1.JSON
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   ├── ReferenceName: *string
+    │   │   └── Type: *string
+    │   ├── Credential: *Object (4 properties)
+    │   │   ├── AdditionalProperties: map[string]v1.JSON
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   ├── ReferenceName: *string
+    │   │   └── Type: *string
+    │   ├── Database: *v1.JSON
+    │   ├── Description: *string
+    │   ├── Endpoint: *v1.JSON
+    │   ├── Parameters: map[string]Object (3 properties)
+    │   │   ├── DefaultValue: *v1.JSON
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   └── Type: *string
+    │   ├── PropertyBag: genruntime.PropertyBag
+    │   ├── ServicePrincipalId: *v1.JSON
+    │   ├── ServicePrincipalKey: *Object (3 properties)
+    │   │   ├── AzureKeyVaultSecret: *Object (5 properties)
+    │   │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   │   ├── SecretName: *v1.JSON
+    │   │   │   ├── SecretVersion: *v1.JSON
+    │   │   │   ├── Store: *Object (4 properties)
+    │   │   │   │   ├── Parameters: map[string]v1.JSON
+    │   │   │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   │   │   ├── ReferenceName: *string
+    │   │   │   │   └── Type: *string
+    │   │   │   └── Type: *string
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   └── SecureString: *Object (2 properties)
+    │   │       ├── PropertyBag: genruntime.PropertyBag
+    │   │       └── Type: *string
+    │   ├── Tenant: *v1.JSON
+    │   ├── Type: *string
+    │   └── Version: *string
+    ├── PropertyBag: genruntime.PropertyBag
+    ├── SystemData: *Object (7 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *string
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   ├── LastModifiedByType: *string
+    │   └── PropertyBag: genruntime.PropertyBag
+    └── Type: *string
+
 FactoriesLinkedServiceAzureDatabricks: Resource
 ├── Owner: datafactory/v20180601.Factory
 ├── Spec: Object (6 properties)
@@ -4417,6 +5691,298 @@ FactoriesLinkedServiceAzureDatabricks: Resource
     │   └── PropertyBag: genruntime.PropertyBag
     └── Type: *string
 
+FactoriesLinkedServiceAzureFileStorage: Resource
+├── Owner: datafactory/v20180601.Factory
+├── Spec: Object (6 properties)
+│   ├── AzureName: string
+│   ├── OperatorSpec: *Object (3 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── OriginalVersion: string
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── Properties: *Object (20 properties)
+│   │   ├── AccountKey: *Object (5 properties)
+│   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   ├── SecretName: *v1.JSON
+│   │   │   ├── SecretVersion: *v1.JSON
+│   │   │   ├── Store: *Object (4 properties)
+│   │   │   │   ├── Parameters: map[string]v1.JSON
+│   │   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   │   ├── ReferenceName: *string
+│   │   │   │   └── Type: *string
+│   │   │   └── Type: *string
+│   │   ├── AdditionalProperties: map[string]v1.JSON
+│   │   ├── Annotations: v1.JSON[]
+│   │   ├── ConnectVia: *Object (4 properties)
+│   │   │   ├── Parameters: map[string]v1.JSON
+│   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   ├── ReferenceName: *string
+│   │   │   └── Type: *string
+│   │   ├── ConnectionString: *Object (3 properties)
+│   │   │   ├── AzureKeyVaultSecret: *Object (5 properties)
+│   │   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   │   ├── SecretName: *v1.JSON
+│   │   │   │   ├── SecretVersion: *v1.JSON
+│   │   │   │   ├── Store: *Object (4 properties)
+│   │   │   │   │   ├── Parameters: map[string]v1.JSON
+│   │   │   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   │   │   ├── ReferenceName: *string
+│   │   │   │   │   └── Type: *string
+│   │   │   │   └── Type: *string
+│   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   └── SecureString: *Object (3 properties)
+│   │   │       ├── PropertyBag: genruntime.PropertyBag
+│   │   │       ├── Type: *string
+│   │   │       └── Value: *genruntime.SecretReference
+│   │   ├── Credential: *Object (4 properties)
+│   │   │   ├── AdditionalProperties: map[string]v1.JSON
+│   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   ├── ReferenceName: *string
+│   │   │   └── Type: *string
+│   │   ├── Description: *string
+│   │   ├── EncryptedCredential: *string
+│   │   ├── FileShare: *v1.JSON
+│   │   ├── Host: *v1.JSON
+│   │   ├── Parameters: map[string]Object (3 properties)
+│   │   │   ├── DefaultValue: *v1.JSON
+│   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   └── Type: *string
+│   │   ├── Password: *Object (3 properties)
+│   │   │   ├── AzureKeyVaultSecret: *Object (5 properties)
+│   │   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   │   ├── SecretName: *v1.JSON
+│   │   │   │   ├── SecretVersion: *v1.JSON
+│   │   │   │   ├── Store: *Object (4 properties)
+│   │   │   │   │   ├── Parameters: map[string]v1.JSON
+│   │   │   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   │   │   ├── ReferenceName: *string
+│   │   │   │   │   └── Type: *string
+│   │   │   │   └── Type: *string
+│   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   └── SecureString: *Object (3 properties)
+│   │   │       ├── PropertyBag: genruntime.PropertyBag
+│   │   │       ├── Type: *string
+│   │   │       └── Value: *genruntime.SecretReference
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   ├── SasToken: *Object (5 properties)
+│   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   ├── SecretName: *v1.JSON
+│   │   │   ├── SecretVersion: *v1.JSON
+│   │   │   ├── Store: *Object (4 properties)
+│   │   │   │   ├── Parameters: map[string]v1.JSON
+│   │   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   │   ├── ReferenceName: *string
+│   │   │   │   └── Type: *string
+│   │   │   └── Type: *string
+│   │   ├── SasUri: *Object (3 properties)
+│   │   │   ├── AzureKeyVaultSecret: *Object (5 properties)
+│   │   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   │   ├── SecretName: *v1.JSON
+│   │   │   │   ├── SecretVersion: *v1.JSON
+│   │   │   │   ├── Store: *Object (4 properties)
+│   │   │   │   │   ├── Parameters: map[string]v1.JSON
+│   │   │   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   │   │   ├── ReferenceName: *string
+│   │   │   │   │   └── Type: *string
+│   │   │   │   └── Type: *string
+│   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   └── SecureString: *Object (3 properties)
+│   │   │       ├── PropertyBag: genruntime.PropertyBag
+│   │   │       ├── Type: *string
+│   │   │       └── Value: *genruntime.SecretReference
+│   │   ├── ServiceEndpoint: *v1.JSON
+│   │   ├── Snapshot: *v1.JSON
+│   │   ├── Type: *string
+│   │   ├── UserId: *v1.JSON
+│   │   └── Version: *string
+│   └── PropertyBag: genruntime.PropertyBag
+└── Status: Object (8 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── Etag: *string
+    ├── Id: *string
+    ├── Name: *string
+    ├── Properties: *Object (18 properties)
+    │   ├── AccountKey: *Object (5 properties)
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   ├── SecretName: *v1.JSON
+    │   │   ├── SecretVersion: *v1.JSON
+    │   │   ├── Store: *Object (4 properties)
+    │   │   │   ├── Parameters: map[string]v1.JSON
+    │   │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   │   ├── ReferenceName: *string
+    │   │   │   └── Type: *string
+    │   │   └── Type: *string
+    │   ├── AdditionalProperties: map[string]v1.JSON
+    │   ├── Annotations: v1.JSON[]
+    │   ├── ConnectVia: *Object (4 properties)
+    │   │   ├── Parameters: map[string]v1.JSON
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   ├── ReferenceName: *string
+    │   │   └── Type: *string
+    │   ├── Credential: *Object (4 properties)
+    │   │   ├── AdditionalProperties: map[string]v1.JSON
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   ├── ReferenceName: *string
+    │   │   └── Type: *string
+    │   ├── Description: *string
+    │   ├── EncryptedCredential: *string
+    │   ├── FileShare: *v1.JSON
+    │   ├── Host: *v1.JSON
+    │   ├── Parameters: map[string]Object (3 properties)
+    │   │   ├── DefaultValue: *v1.JSON
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   └── Type: *string
+    │   ├── Password: *Object (3 properties)
+    │   │   ├── AzureKeyVaultSecret: *Object (5 properties)
+    │   │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   │   ├── SecretName: *v1.JSON
+    │   │   │   ├── SecretVersion: *v1.JSON
+    │   │   │   ├── Store: *Object (4 properties)
+    │   │   │   │   ├── Parameters: map[string]v1.JSON
+    │   │   │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   │   │   ├── ReferenceName: *string
+    │   │   │   │   └── Type: *string
+    │   │   │   └── Type: *string
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   └── SecureString: *Object (2 properties)
+    │   │       ├── PropertyBag: genruntime.PropertyBag
+    │   │       └── Type: *string
+    │   ├── PropertyBag: genruntime.PropertyBag
+    │   ├── SasToken: *Object (5 properties)
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   ├── SecretName: *v1.JSON
+    │   │   ├── SecretVersion: *v1.JSON
+    │   │   ├── Store: *Object (4 properties)
+    │   │   │   ├── Parameters: map[string]v1.JSON
+    │   │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   │   ├── ReferenceName: *string
+    │   │   │   └── Type: *string
+    │   │   └── Type: *string
+    │   ├── ServiceEndpoint: *v1.JSON
+    │   ├── Snapshot: *v1.JSON
+    │   ├── Type: *string
+    │   ├── UserId: *v1.JSON
+    │   └── Version: *string
+    ├── PropertyBag: genruntime.PropertyBag
+    ├── SystemData: *Object (7 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *string
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   ├── LastModifiedByType: *string
+    │   └── PropertyBag: genruntime.PropertyBag
+    └── Type: *string
+
+FactoriesLinkedServiceAzureFunction: Resource
+├── Owner: datafactory/v20180601.Factory
+├── Spec: Object (6 properties)
+│   ├── AzureName: string
+│   ├── OperatorSpec: *Object (3 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── OriginalVersion: string
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── Properties: *Object (14 properties)
+│   │   ├── AdditionalProperties: map[string]v1.JSON
+│   │   ├── Annotations: v1.JSON[]
+│   │   ├── Authentication: *v1.JSON
+│   │   ├── ConnectVia: *Object (4 properties)
+│   │   │   ├── Parameters: map[string]v1.JSON
+│   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   ├── ReferenceName: *string
+│   │   │   └── Type: *string
+│   │   ├── Credential: *Object (4 properties)
+│   │   │   ├── AdditionalProperties: map[string]v1.JSON
+│   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   ├── ReferenceName: *string
+│   │   │   └── Type: *string
+│   │   ├── Description: *string
+│   │   ├── EncryptedCredential: *string
+│   │   ├── FunctionAppUrl: *v1.JSON
+│   │   ├── FunctionKey: *Object (3 properties)
+│   │   │   ├── AzureKeyVaultSecret: *Object (5 properties)
+│   │   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   │   ├── SecretName: *v1.JSON
+│   │   │   │   ├── SecretVersion: *v1.JSON
+│   │   │   │   ├── Store: *Object (4 properties)
+│   │   │   │   │   ├── Parameters: map[string]v1.JSON
+│   │   │   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   │   │   ├── ReferenceName: *string
+│   │   │   │   │   └── Type: *string
+│   │   │   │   └── Type: *string
+│   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   └── SecureString: *Object (3 properties)
+│   │   │       ├── PropertyBag: genruntime.PropertyBag
+│   │   │       ├── Type: *string
+│   │   │       └── Value: *genruntime.SecretReference
+│   │   ├── Parameters: map[string]Object (3 properties)
+│   │   │   ├── DefaultValue: *v1.JSON
+│   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   └── Type: *string
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   ├── ResourceId: *v1.JSON
+│   │   ├── Type: *string
+│   │   └── Version: *string
+│   └── PropertyBag: genruntime.PropertyBag
+└── Status: Object (8 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── Etag: *string
+    ├── Id: *string
+    ├── Name: *string
+    ├── Properties: *Object (14 properties)
+    │   ├── AdditionalProperties: map[string]v1.JSON
+    │   ├── Annotations: v1.JSON[]
+    │   ├── Authentication: *v1.JSON
+    │   ├── ConnectVia: *Object (4 properties)
+    │   │   ├── Parameters: map[string]v1.JSON
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   ├── ReferenceName: *string
+    │   │   └── Type: *string
+    │   ├── Credential: *Object (4 properties)
+    │   │   ├── AdditionalProperties: map[string]v1.JSON
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   ├── ReferenceName: *string
+    │   │   └── Type: *string
+    │   ├── Description: *string
+    │   ├── EncryptedCredential: *string
+    │   ├── FunctionAppUrl: *v1.JSON
+    │   ├── FunctionKey: *Object (3 properties)
+    │   │   ├── AzureKeyVaultSecret: *Object (5 properties)
+    │   │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   │   ├── SecretName: *v1.JSON
+    │   │   │   ├── SecretVersion: *v1.JSON
+    │   │   │   ├── Store: *Object (4 properties)
+    │   │   │   │   ├── Parameters: map[string]v1.JSON
+    │   │   │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   │   │   ├── ReferenceName: *string
+    │   │   │   │   └── Type: *string
+    │   │   │   └── Type: *string
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   └── SecureString: *Object (2 properties)
+    │   │       ├── PropertyBag: genruntime.PropertyBag
+    │   │       └── Type: *string
+    │   ├── Parameters: map[string]Object (3 properties)
+    │   │   ├── DefaultValue: *v1.JSON
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   └── Type: *string
+    │   ├── PropertyBag: genruntime.PropertyBag
+    │   ├── ResourceId: *v1.JSON
+    │   ├── Type: *string
+    │   └── Version: *string
+    ├── PropertyBag: genruntime.PropertyBag
+    ├── SystemData: *Object (7 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *string
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   ├── LastModifiedByType: *string
+    │   └── PropertyBag: genruntime.PropertyBag
+    └── Type: *string
+
 FactoriesLinkedServiceAzureKeyVault: Resource
 ├── Owner: datafactory/v20180601.Factory
 ├── Spec: Object (6 properties)
@@ -4476,6 +6042,531 @@ FactoriesLinkedServiceAzureKeyVault: Resource
     │   │   └── Type: *string
     │   ├── PropertyBag: genruntime.PropertyBag
     │   ├── Type: *string
+    │   └── Version: *string
+    ├── PropertyBag: genruntime.PropertyBag
+    ├── SystemData: *Object (7 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *string
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   ├── LastModifiedByType: *string
+    │   └── PropertyBag: genruntime.PropertyBag
+    └── Type: *string
+
+FactoriesLinkedServiceAzureMLService: Resource
+├── Owner: datafactory/v20180601.Factory
+├── Spec: Object (6 properties)
+│   ├── AzureName: string
+│   ├── OperatorSpec: *Object (3 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── OriginalVersion: string
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── Properties: *Object (16 properties)
+│   │   ├── AdditionalProperties: map[string]v1.JSON
+│   │   ├── Annotations: v1.JSON[]
+│   │   ├── Authentication: *v1.JSON
+│   │   ├── ConnectVia: *Object (4 properties)
+│   │   │   ├── Parameters: map[string]v1.JSON
+│   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   ├── ReferenceName: *string
+│   │   │   └── Type: *string
+│   │   ├── Description: *string
+│   │   ├── EncryptedCredential: *string
+│   │   ├── MlWorkspaceName: *v1.JSON
+│   │   ├── Parameters: map[string]Object (3 properties)
+│   │   │   ├── DefaultValue: *v1.JSON
+│   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   └── Type: *string
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   ├── ResourceGroupName: *v1.JSON
+│   │   ├── ServicePrincipalId: *v1.JSON
+│   │   ├── ServicePrincipalKey: *Object (3 properties)
+│   │   │   ├── AzureKeyVaultSecret: *Object (5 properties)
+│   │   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   │   ├── SecretName: *v1.JSON
+│   │   │   │   ├── SecretVersion: *v1.JSON
+│   │   │   │   ├── Store: *Object (4 properties)
+│   │   │   │   │   ├── Parameters: map[string]v1.JSON
+│   │   │   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   │   │   ├── ReferenceName: *string
+│   │   │   │   │   └── Type: *string
+│   │   │   │   └── Type: *string
+│   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   └── SecureString: *Object (3 properties)
+│   │   │       ├── PropertyBag: genruntime.PropertyBag
+│   │   │       ├── Type: *string
+│   │   │       └── Value: *genruntime.SecretReference
+│   │   ├── SubscriptionId: *v1.JSON
+│   │   ├── Tenant: *v1.JSON
+│   │   ├── Type: *string
+│   │   └── Version: *string
+│   └── PropertyBag: genruntime.PropertyBag
+└── Status: Object (8 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── Etag: *string
+    ├── Id: *string
+    ├── Name: *string
+    ├── Properties: *Object (16 properties)
+    │   ├── AdditionalProperties: map[string]v1.JSON
+    │   ├── Annotations: v1.JSON[]
+    │   ├── Authentication: *v1.JSON
+    │   ├── ConnectVia: *Object (4 properties)
+    │   │   ├── Parameters: map[string]v1.JSON
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   ├── ReferenceName: *string
+    │   │   └── Type: *string
+    │   ├── Description: *string
+    │   ├── EncryptedCredential: *string
+    │   ├── MlWorkspaceName: *v1.JSON
+    │   ├── Parameters: map[string]Object (3 properties)
+    │   │   ├── DefaultValue: *v1.JSON
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   └── Type: *string
+    │   ├── PropertyBag: genruntime.PropertyBag
+    │   ├── ResourceGroupName: *v1.JSON
+    │   ├── ServicePrincipalId: *v1.JSON
+    │   ├── ServicePrincipalKey: *Object (3 properties)
+    │   │   ├── AzureKeyVaultSecret: *Object (5 properties)
+    │   │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   │   ├── SecretName: *v1.JSON
+    │   │   │   ├── SecretVersion: *v1.JSON
+    │   │   │   ├── Store: *Object (4 properties)
+    │   │   │   │   ├── Parameters: map[string]v1.JSON
+    │   │   │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   │   │   ├── ReferenceName: *string
+    │   │   │   │   └── Type: *string
+    │   │   │   └── Type: *string
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   └── SecureString: *Object (2 properties)
+    │   │       ├── PropertyBag: genruntime.PropertyBag
+    │   │       └── Type: *string
+    │   ├── SubscriptionId: *v1.JSON
+    │   ├── Tenant: *v1.JSON
+    │   ├── Type: *string
+    │   └── Version: *string
+    ├── PropertyBag: genruntime.PropertyBag
+    ├── SystemData: *Object (7 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *string
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   ├── LastModifiedByType: *string
+    │   └── PropertyBag: genruntime.PropertyBag
+    └── Type: *string
+
+FactoriesLinkedServiceAzureMySql: Resource
+├── Owner: datafactory/v20180601.Factory
+├── Spec: Object (6 properties)
+│   ├── AzureName: string
+│   ├── OperatorSpec: *Object (3 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── OriginalVersion: string
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── Properties: *Object (11 properties)
+│   │   ├── AdditionalProperties: map[string]v1.JSON
+│   │   ├── Annotations: v1.JSON[]
+│   │   ├── ConnectVia: *Object (4 properties)
+│   │   │   ├── Parameters: map[string]v1.JSON
+│   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   ├── ReferenceName: *string
+│   │   │   └── Type: *string
+│   │   ├── ConnectionString: *Object (3 properties)
+│   │   │   ├── AzureKeyVaultSecret: *Object (5 properties)
+│   │   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   │   ├── SecretName: *v1.JSON
+│   │   │   │   ├── SecretVersion: *v1.JSON
+│   │   │   │   ├── Store: *Object (4 properties)
+│   │   │   │   │   ├── Parameters: map[string]v1.JSON
+│   │   │   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   │   │   ├── ReferenceName: *string
+│   │   │   │   │   └── Type: *string
+│   │   │   │   └── Type: *string
+│   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   └── SecureString: *Object (3 properties)
+│   │   │       ├── PropertyBag: genruntime.PropertyBag
+│   │   │       ├── Type: *string
+│   │   │       └── Value: *genruntime.SecretReference
+│   │   ├── Description: *string
+│   │   ├── EncryptedCredential: *string
+│   │   ├── Parameters: map[string]Object (3 properties)
+│   │   │   ├── DefaultValue: *v1.JSON
+│   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   └── Type: *string
+│   │   ├── Password: *Object (5 properties)
+│   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   ├── SecretName: *v1.JSON
+│   │   │   ├── SecretVersion: *v1.JSON
+│   │   │   ├── Store: *Object (4 properties)
+│   │   │   │   ├── Parameters: map[string]v1.JSON
+│   │   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   │   ├── ReferenceName: *string
+│   │   │   │   └── Type: *string
+│   │   │   └── Type: *string
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   ├── Type: *string
+│   │   └── Version: *string
+│   └── PropertyBag: genruntime.PropertyBag
+└── Status: Object (8 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── Etag: *string
+    ├── Id: *string
+    ├── Name: *string
+    ├── Properties: *Object (10 properties)
+    │   ├── AdditionalProperties: map[string]v1.JSON
+    │   ├── Annotations: v1.JSON[]
+    │   ├── ConnectVia: *Object (4 properties)
+    │   │   ├── Parameters: map[string]v1.JSON
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   ├── ReferenceName: *string
+    │   │   └── Type: *string
+    │   ├── Description: *string
+    │   ├── EncryptedCredential: *string
+    │   ├── Parameters: map[string]Object (3 properties)
+    │   │   ├── DefaultValue: *v1.JSON
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   └── Type: *string
+    │   ├── Password: *Object (5 properties)
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   ├── SecretName: *v1.JSON
+    │   │   ├── SecretVersion: *v1.JSON
+    │   │   ├── Store: *Object (4 properties)
+    │   │   │   ├── Parameters: map[string]v1.JSON
+    │   │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   │   ├── ReferenceName: *string
+    │   │   │   └── Type: *string
+    │   │   └── Type: *string
+    │   ├── PropertyBag: genruntime.PropertyBag
+    │   ├── Type: *string
+    │   └── Version: *string
+    ├── PropertyBag: genruntime.PropertyBag
+    ├── SystemData: *Object (7 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *string
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   ├── LastModifiedByType: *string
+    │   └── PropertyBag: genruntime.PropertyBag
+    └── Type: *string
+
+FactoriesLinkedServiceAzurePostgreSql: Resource
+├── Owner: datafactory/v20180601.Factory
+├── Spec: Object (6 properties)
+│   ├── AzureName: string
+│   ├── OperatorSpec: *Object (3 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── OriginalVersion: string
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── Properties: *Object (30 properties)
+│   │   ├── AdditionalProperties: map[string]v1.JSON
+│   │   ├── Annotations: v1.JSON[]
+│   │   ├── AzureCloudType: *v1.JSON
+│   │   ├── CommandTimeout: *v1.JSON
+│   │   ├── ConnectVia: *Object (4 properties)
+│   │   │   ├── Parameters: map[string]v1.JSON
+│   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   ├── ReferenceName: *string
+│   │   │   └── Type: *string
+│   │   ├── ConnectionString: *Object (3 properties)
+│   │   │   ├── AzureKeyVaultSecret: *Object (5 properties)
+│   │   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   │   ├── SecretName: *v1.JSON
+│   │   │   │   ├── SecretVersion: *v1.JSON
+│   │   │   │   ├── Store: *Object (4 properties)
+│   │   │   │   │   ├── Parameters: map[string]v1.JSON
+│   │   │   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   │   │   ├── ReferenceName: *string
+│   │   │   │   │   └── Type: *string
+│   │   │   │   └── Type: *string
+│   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   └── SecureString: *Object (3 properties)
+│   │   │       ├── PropertyBag: genruntime.PropertyBag
+│   │   │       ├── Type: *string
+│   │   │       └── Value: *genruntime.SecretReference
+│   │   ├── Credential: *Object (4 properties)
+│   │   │   ├── AdditionalProperties: map[string]v1.JSON
+│   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   ├── ReferenceName: *string
+│   │   │   └── Type: *string
+│   │   ├── Database: *v1.JSON
+│   │   ├── Description: *string
+│   │   ├── Encoding: *v1.JSON
+│   │   ├── EncryptedCredential: *string
+│   │   ├── Parameters: map[string]Object (3 properties)
+│   │   │   ├── DefaultValue: *v1.JSON
+│   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   └── Type: *string
+│   │   ├── Password: *Object (5 properties)
+│   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   ├── SecretName: *v1.JSON
+│   │   │   ├── SecretVersion: *v1.JSON
+│   │   │   ├── Store: *Object (4 properties)
+│   │   │   │   ├── Parameters: map[string]v1.JSON
+│   │   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   │   ├── ReferenceName: *string
+│   │   │   │   └── Type: *string
+│   │   │   └── Type: *string
+│   │   ├── Port: *v1.JSON
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   ├── ReadBufferSize: *v1.JSON
+│   │   ├── Server: *v1.JSON
+│   │   ├── ServicePrincipalCredentialType: *v1.JSON
+│   │   ├── ServicePrincipalEmbeddedCert: *Object (3 properties)
+│   │   │   ├── AzureKeyVaultSecret: *Object (5 properties)
+│   │   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   │   ├── SecretName: *v1.JSON
+│   │   │   │   ├── SecretVersion: *v1.JSON
+│   │   │   │   ├── Store: *Object (4 properties)
+│   │   │   │   │   ├── Parameters: map[string]v1.JSON
+│   │   │   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   │   │   ├── ReferenceName: *string
+│   │   │   │   │   └── Type: *string
+│   │   │   │   └── Type: *string
+│   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   └── SecureString: *Object (3 properties)
+│   │   │       ├── PropertyBag: genruntime.PropertyBag
+│   │   │       ├── Type: *string
+│   │   │       └── Value: *genruntime.SecretReference
+│   │   ├── ServicePrincipalEmbeddedCertPassword: *Object (3 properties)
+│   │   │   ├── AzureKeyVaultSecret: *Object (5 properties)
+│   │   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   │   ├── SecretName: *v1.JSON
+│   │   │   │   ├── SecretVersion: *v1.JSON
+│   │   │   │   ├── Store: *Object (4 properties)
+│   │   │   │   │   ├── Parameters: map[string]v1.JSON
+│   │   │   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   │   │   ├── ReferenceName: *string
+│   │   │   │   │   └── Type: *string
+│   │   │   │   └── Type: *string
+│   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   └── SecureString: *Object (3 properties)
+│   │   │       ├── PropertyBag: genruntime.PropertyBag
+│   │   │       ├── Type: *string
+│   │   │       └── Value: *genruntime.SecretReference
+│   │   ├── ServicePrincipalId: *v1.JSON
+│   │   ├── ServicePrincipalKey: *Object (3 properties)
+│   │   │   ├── AzureKeyVaultSecret: *Object (5 properties)
+│   │   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   │   ├── SecretName: *v1.JSON
+│   │   │   │   ├── SecretVersion: *v1.JSON
+│   │   │   │   ├── Store: *Object (4 properties)
+│   │   │   │   │   ├── Parameters: map[string]v1.JSON
+│   │   │   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   │   │   ├── ReferenceName: *string
+│   │   │   │   │   └── Type: *string
+│   │   │   │   └── Type: *string
+│   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   └── SecureString: *Object (3 properties)
+│   │   │       ├── PropertyBag: genruntime.PropertyBag
+│   │   │       ├── Type: *string
+│   │   │       └── Value: *genruntime.SecretReference
+│   │   ├── SslMode: *v1.JSON
+│   │   ├── Tenant: *v1.JSON
+│   │   ├── Timeout: *v1.JSON
+│   │   ├── Timezone: *v1.JSON
+│   │   ├── TrustServerCertificate: *v1.JSON
+│   │   ├── Type: *string
+│   │   ├── Username: *v1.JSON
+│   │   └── Version: *string
+│   └── PropertyBag: genruntime.PropertyBag
+└── Status: Object (8 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── Etag: *string
+    ├── Id: *string
+    ├── Name: *string
+    ├── Properties: *Object (29 properties)
+    │   ├── AdditionalProperties: map[string]v1.JSON
+    │   ├── Annotations: v1.JSON[]
+    │   ├── AzureCloudType: *v1.JSON
+    │   ├── CommandTimeout: *v1.JSON
+    │   ├── ConnectVia: *Object (4 properties)
+    │   │   ├── Parameters: map[string]v1.JSON
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   ├── ReferenceName: *string
+    │   │   └── Type: *string
+    │   ├── Credential: *Object (4 properties)
+    │   │   ├── AdditionalProperties: map[string]v1.JSON
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   ├── ReferenceName: *string
+    │   │   └── Type: *string
+    │   ├── Database: *v1.JSON
+    │   ├── Description: *string
+    │   ├── Encoding: *v1.JSON
+    │   ├── EncryptedCredential: *string
+    │   ├── Parameters: map[string]Object (3 properties)
+    │   │   ├── DefaultValue: *v1.JSON
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   └── Type: *string
+    │   ├── Password: *Object (5 properties)
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   ├── SecretName: *v1.JSON
+    │   │   ├── SecretVersion: *v1.JSON
+    │   │   ├── Store: *Object (4 properties)
+    │   │   │   ├── Parameters: map[string]v1.JSON
+    │   │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   │   ├── ReferenceName: *string
+    │   │   │   └── Type: *string
+    │   │   └── Type: *string
+    │   ├── Port: *v1.JSON
+    │   ├── PropertyBag: genruntime.PropertyBag
+    │   ├── ReadBufferSize: *v1.JSON
+    │   ├── Server: *v1.JSON
+    │   ├── ServicePrincipalCredentialType: *v1.JSON
+    │   ├── ServicePrincipalEmbeddedCert: *Object (3 properties)
+    │   │   ├── AzureKeyVaultSecret: *Object (5 properties)
+    │   │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   │   ├── SecretName: *v1.JSON
+    │   │   │   ├── SecretVersion: *v1.JSON
+    │   │   │   ├── Store: *Object (4 properties)
+    │   │   │   │   ├── Parameters: map[string]v1.JSON
+    │   │   │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   │   │   ├── ReferenceName: *string
+    │   │   │   │   └── Type: *string
+    │   │   │   └── Type: *string
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   └── SecureString: *Object (2 properties)
+    │   │       ├── PropertyBag: genruntime.PropertyBag
+    │   │       └── Type: *string
+    │   ├── ServicePrincipalEmbeddedCertPassword: *Object (3 properties)
+    │   │   ├── AzureKeyVaultSecret: *Object (5 properties)
+    │   │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   │   ├── SecretName: *v1.JSON
+    │   │   │   ├── SecretVersion: *v1.JSON
+    │   │   │   ├── Store: *Object (4 properties)
+    │   │   │   │   ├── Parameters: map[string]v1.JSON
+    │   │   │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   │   │   ├── ReferenceName: *string
+    │   │   │   │   └── Type: *string
+    │   │   │   └── Type: *string
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   └── SecureString: *Object (2 properties)
+    │   │       ├── PropertyBag: genruntime.PropertyBag
+    │   │       └── Type: *string
+    │   ├── ServicePrincipalId: *v1.JSON
+    │   ├── ServicePrincipalKey: *Object (3 properties)
+    │   │   ├── AzureKeyVaultSecret: *Object (5 properties)
+    │   │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   │   ├── SecretName: *v1.JSON
+    │   │   │   ├── SecretVersion: *v1.JSON
+    │   │   │   ├── Store: *Object (4 properties)
+    │   │   │   │   ├── Parameters: map[string]v1.JSON
+    │   │   │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   │   │   ├── ReferenceName: *string
+    │   │   │   │   └── Type: *string
+    │   │   │   └── Type: *string
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   └── SecureString: *Object (2 properties)
+    │   │       ├── PropertyBag: genruntime.PropertyBag
+    │   │       └── Type: *string
+    │   ├── SslMode: *v1.JSON
+    │   ├── Tenant: *v1.JSON
+    │   ├── Timeout: *v1.JSON
+    │   ├── Timezone: *v1.JSON
+    │   ├── TrustServerCertificate: *v1.JSON
+    │   ├── Type: *string
+    │   ├── Username: *v1.JSON
+    │   └── Version: *string
+    ├── PropertyBag: genruntime.PropertyBag
+    ├── SystemData: *Object (7 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *string
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   ├── LastModifiedByType: *string
+    │   └── PropertyBag: genruntime.PropertyBag
+    └── Type: *string
+
+FactoriesLinkedServiceAzureSearch: Resource
+├── Owner: datafactory/v20180601.Factory
+├── Spec: Object (6 properties)
+│   ├── AzureName: string
+│   ├── OperatorSpec: *Object (3 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── OriginalVersion: string
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── Properties: *Object (11 properties)
+│   │   ├── AdditionalProperties: map[string]v1.JSON
+│   │   ├── Annotations: v1.JSON[]
+│   │   ├── ConnectVia: *Object (4 properties)
+│   │   │   ├── Parameters: map[string]v1.JSON
+│   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   ├── ReferenceName: *string
+│   │   │   └── Type: *string
+│   │   ├── Description: *string
+│   │   ├── EncryptedCredential: *string
+│   │   ├── Key: *Object (3 properties)
+│   │   │   ├── AzureKeyVaultSecret: *Object (5 properties)
+│   │   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   │   ├── SecretName: *v1.JSON
+│   │   │   │   ├── SecretVersion: *v1.JSON
+│   │   │   │   ├── Store: *Object (4 properties)
+│   │   │   │   │   ├── Parameters: map[string]v1.JSON
+│   │   │   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   │   │   ├── ReferenceName: *string
+│   │   │   │   │   └── Type: *string
+│   │   │   │   └── Type: *string
+│   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   └── SecureString: *Object (3 properties)
+│   │   │       ├── PropertyBag: genruntime.PropertyBag
+│   │   │       ├── Type: *string
+│   │   │       └── Value: *genruntime.SecretReference
+│   │   ├── Parameters: map[string]Object (3 properties)
+│   │   │   ├── DefaultValue: *v1.JSON
+│   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   └── Type: *string
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   ├── Type: *string
+│   │   ├── Url: *v1.JSON
+│   │   └── Version: *string
+│   └── PropertyBag: genruntime.PropertyBag
+└── Status: Object (8 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── Etag: *string
+    ├── Id: *string
+    ├── Name: *string
+    ├── Properties: *Object (11 properties)
+    │   ├── AdditionalProperties: map[string]v1.JSON
+    │   ├── Annotations: v1.JSON[]
+    │   ├── ConnectVia: *Object (4 properties)
+    │   │   ├── Parameters: map[string]v1.JSON
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   ├── ReferenceName: *string
+    │   │   └── Type: *string
+    │   ├── Description: *string
+    │   ├── EncryptedCredential: *string
+    │   ├── Key: *Object (3 properties)
+    │   │   ├── AzureKeyVaultSecret: *Object (5 properties)
+    │   │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   │   ├── SecretName: *v1.JSON
+    │   │   │   ├── SecretVersion: *v1.JSON
+    │   │   │   ├── Store: *Object (4 properties)
+    │   │   │   │   ├── Parameters: map[string]v1.JSON
+    │   │   │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   │   │   ├── ReferenceName: *string
+    │   │   │   │   └── Type: *string
+    │   │   │   └── Type: *string
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   └── SecureString: *Object (2 properties)
+    │   │       ├── PropertyBag: genruntime.PropertyBag
+    │   │       └── Type: *string
+    │   ├── Parameters: map[string]Object (3 properties)
+    │   │   ├── DefaultValue: *v1.JSON
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   └── Type: *string
+    │   ├── PropertyBag: genruntime.PropertyBag
+    │   ├── Type: *string
+    │   ├── Url: *v1.JSON
     │   └── Version: *string
     ├── PropertyBag: genruntime.PropertyBag
     ├── SystemData: *Object (7 properties)
@@ -4975,6 +7066,274 @@ FactoriesLinkedServiceAzureSqlDatabase: Resource
     │   └── PropertyBag: genruntime.PropertyBag
     └── Type: *string
 
+FactoriesLinkedServiceAzureSqlMI: Resource
+├── Owner: datafactory/v20180601.Factory
+├── Spec: Object (6 properties)
+│   ├── AzureName: string
+│   ├── OperatorSpec: *Object (3 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── OriginalVersion: string
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── Properties: *Object (40 properties)
+│   │   ├── AdditionalProperties: map[string]v1.JSON
+│   │   ├── AlwaysEncryptedSettings: *Object (5 properties)
+│   │   │   ├── AlwaysEncryptedAkvAuthType: *string
+│   │   │   ├── Credential: *Object (4 properties)
+│   │   │   │   ├── AdditionalProperties: map[string]v1.JSON
+│   │   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   │   ├── ReferenceName: *string
+│   │   │   │   └── Type: *string
+│   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   ├── ServicePrincipalId: *v1.JSON
+│   │   │   └── ServicePrincipalKey: *Object (3 properties)
+│   │   │       ├── AzureKeyVaultSecret: *Object (5 properties)
+│   │   │       │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │       │   ├── SecretName: *v1.JSON
+│   │   │       │   ├── SecretVersion: *v1.JSON
+│   │   │       │   ├── Store: *Object (4 properties)
+│   │   │       │   │   ├── Parameters: map[string]v1.JSON
+│   │   │       │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │       │   │   ├── ReferenceName: *string
+│   │   │       │   │   └── Type: *string
+│   │   │       │   └── Type: *string
+│   │   │       ├── PropertyBag: genruntime.PropertyBag
+│   │   │       └── SecureString: *Object (3 properties)
+│   │   │           ├── PropertyBag: genruntime.PropertyBag
+│   │   │           ├── Type: *string
+│   │   │           └── Value: *genruntime.SecretReference
+│   │   ├── Annotations: v1.JSON[]
+│   │   ├── ApplicationIntent: *v1.JSON
+│   │   ├── AuthenticationType: *string
+│   │   ├── AzureCloudType: *v1.JSON
+│   │   ├── CommandTimeout: *v1.JSON
+│   │   ├── ConnectRetryCount: *v1.JSON
+│   │   ├── ConnectRetryInterval: *v1.JSON
+│   │   ├── ConnectTimeout: *v1.JSON
+│   │   ├── ConnectVia: *Object (4 properties)
+│   │   │   ├── Parameters: map[string]v1.JSON
+│   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   ├── ReferenceName: *string
+│   │   │   └── Type: *string
+│   │   ├── ConnectionString: *Object (3 properties)
+│   │   │   ├── AzureKeyVaultSecret: *Object (5 properties)
+│   │   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   │   ├── SecretName: *v1.JSON
+│   │   │   │   ├── SecretVersion: *v1.JSON
+│   │   │   │   ├── Store: *Object (4 properties)
+│   │   │   │   │   ├── Parameters: map[string]v1.JSON
+│   │   │   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   │   │   ├── ReferenceName: *string
+│   │   │   │   │   └── Type: *string
+│   │   │   │   └── Type: *string
+│   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   └── SecureString: *Object (3 properties)
+│   │   │       ├── PropertyBag: genruntime.PropertyBag
+│   │   │       ├── Type: *string
+│   │   │       └── Value: *genruntime.SecretReference
+│   │   ├── Credential: *Object (4 properties)
+│   │   │   ├── AdditionalProperties: map[string]v1.JSON
+│   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   ├── ReferenceName: *string
+│   │   │   └── Type: *string
+│   │   ├── Database: *v1.JSON
+│   │   ├── Description: *string
+│   │   ├── Encrypt: *v1.JSON
+│   │   ├── EncryptedCredential: *string
+│   │   ├── FailoverPartner: *v1.JSON
+│   │   ├── HostNameInCertificate: *v1.JSON
+│   │   ├── IntegratedSecurity: *v1.JSON
+│   │   ├── LoadBalanceTimeout: *v1.JSON
+│   │   ├── MaxPoolSize: *v1.JSON
+│   │   ├── MinPoolSize: *v1.JSON
+│   │   ├── MultiSubnetFailover: *v1.JSON
+│   │   ├── MultipleActiveResultSets: *v1.JSON
+│   │   ├── PacketSize: *v1.JSON
+│   │   ├── Parameters: map[string]Object (3 properties)
+│   │   │   ├── DefaultValue: *v1.JSON
+│   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   └── Type: *string
+│   │   ├── Password: *Object (5 properties)
+│   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   ├── SecretName: *v1.JSON
+│   │   │   ├── SecretVersion: *v1.JSON
+│   │   │   ├── Store: *Object (4 properties)
+│   │   │   │   ├── Parameters: map[string]v1.JSON
+│   │   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   │   ├── ReferenceName: *string
+│   │   │   │   └── Type: *string
+│   │   │   └── Type: *string
+│   │   ├── Pooling: *v1.JSON
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   ├── Server: *v1.JSON
+│   │   ├── ServicePrincipalCredential: *Object (3 properties)
+│   │   │   ├── AzureKeyVaultSecret: *Object (5 properties)
+│   │   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   │   ├── SecretName: *v1.JSON
+│   │   │   │   ├── SecretVersion: *v1.JSON
+│   │   │   │   ├── Store: *Object (4 properties)
+│   │   │   │   │   ├── Parameters: map[string]v1.JSON
+│   │   │   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   │   │   ├── ReferenceName: *string
+│   │   │   │   │   └── Type: *string
+│   │   │   │   └── Type: *string
+│   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   └── SecureString: *Object (3 properties)
+│   │   │       ├── PropertyBag: genruntime.PropertyBag
+│   │   │       ├── Type: *string
+│   │   │       └── Value: *genruntime.SecretReference
+│   │   ├── ServicePrincipalCredentialType: *v1.JSON
+│   │   ├── ServicePrincipalId: *v1.JSON
+│   │   ├── ServicePrincipalKey: *Object (3 properties)
+│   │   │   ├── AzureKeyVaultSecret: *Object (5 properties)
+│   │   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   │   ├── SecretName: *v1.JSON
+│   │   │   │   ├── SecretVersion: *v1.JSON
+│   │   │   │   ├── Store: *Object (4 properties)
+│   │   │   │   │   ├── Parameters: map[string]v1.JSON
+│   │   │   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   │   │   ├── ReferenceName: *string
+│   │   │   │   │   └── Type: *string
+│   │   │   │   └── Type: *string
+│   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   └── SecureString: *Object (3 properties)
+│   │   │       ├── PropertyBag: genruntime.PropertyBag
+│   │   │       ├── Type: *string
+│   │   │       └── Value: *genruntime.SecretReference
+│   │   ├── Tenant: *v1.JSON
+│   │   ├── TrustServerCertificate: *v1.JSON
+│   │   ├── Type: *string
+│   │   ├── UserName: *v1.JSON
+│   │   └── Version: *string
+│   └── PropertyBag: genruntime.PropertyBag
+└── Status: Object (8 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── Etag: *string
+    ├── Id: *string
+    ├── Name: *string
+    ├── Properties: *Object (39 properties)
+    │   ├── AdditionalProperties: map[string]v1.JSON
+    │   ├── AlwaysEncryptedSettings: *Object (5 properties)
+    │   │   ├── AlwaysEncryptedAkvAuthType: *string
+    │   │   ├── Credential: *Object (4 properties)
+    │   │   │   ├── AdditionalProperties: map[string]v1.JSON
+    │   │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   │   ├── ReferenceName: *string
+    │   │   │   └── Type: *string
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   ├── ServicePrincipalId: *v1.JSON
+    │   │   └── ServicePrincipalKey: *Object (3 properties)
+    │   │       ├── AzureKeyVaultSecret: *Object (5 properties)
+    │   │       │   ├── PropertyBag: genruntime.PropertyBag
+    │   │       │   ├── SecretName: *v1.JSON
+    │   │       │   ├── SecretVersion: *v1.JSON
+    │   │       │   ├── Store: *Object (4 properties)
+    │   │       │   │   ├── Parameters: map[string]v1.JSON
+    │   │       │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │       │   │   ├── ReferenceName: *string
+    │   │       │   │   └── Type: *string
+    │   │       │   └── Type: *string
+    │   │       ├── PropertyBag: genruntime.PropertyBag
+    │   │       └── SecureString: *Object (2 properties)
+    │   │           ├── PropertyBag: genruntime.PropertyBag
+    │   │           └── Type: *string
+    │   ├── Annotations: v1.JSON[]
+    │   ├── ApplicationIntent: *v1.JSON
+    │   ├── AuthenticationType: *string
+    │   ├── AzureCloudType: *v1.JSON
+    │   ├── CommandTimeout: *v1.JSON
+    │   ├── ConnectRetryCount: *v1.JSON
+    │   ├── ConnectRetryInterval: *v1.JSON
+    │   ├── ConnectTimeout: *v1.JSON
+    │   ├── ConnectVia: *Object (4 properties)
+    │   │   ├── Parameters: map[string]v1.JSON
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   ├── ReferenceName: *string
+    │   │   └── Type: *string
+    │   ├── Credential: *Object (4 properties)
+    │   │   ├── AdditionalProperties: map[string]v1.JSON
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   ├── ReferenceName: *string
+    │   │   └── Type: *string
+    │   ├── Database: *v1.JSON
+    │   ├── Description: *string
+    │   ├── Encrypt: *v1.JSON
+    │   ├── EncryptedCredential: *string
+    │   ├── FailoverPartner: *v1.JSON
+    │   ├── HostNameInCertificate: *v1.JSON
+    │   ├── IntegratedSecurity: *v1.JSON
+    │   ├── LoadBalanceTimeout: *v1.JSON
+    │   ├── MaxPoolSize: *v1.JSON
+    │   ├── MinPoolSize: *v1.JSON
+    │   ├── MultiSubnetFailover: *v1.JSON
+    │   ├── MultipleActiveResultSets: *v1.JSON
+    │   ├── PacketSize: *v1.JSON
+    │   ├── Parameters: map[string]Object (3 properties)
+    │   │   ├── DefaultValue: *v1.JSON
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   └── Type: *string
+    │   ├── Password: *Object (5 properties)
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   ├── SecretName: *v1.JSON
+    │   │   ├── SecretVersion: *v1.JSON
+    │   │   ├── Store: *Object (4 properties)
+    │   │   │   ├── Parameters: map[string]v1.JSON
+    │   │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   │   ├── ReferenceName: *string
+    │   │   │   └── Type: *string
+    │   │   └── Type: *string
+    │   ├── Pooling: *v1.JSON
+    │   ├── PropertyBag: genruntime.PropertyBag
+    │   ├── Server: *v1.JSON
+    │   ├── ServicePrincipalCredential: *Object (3 properties)
+    │   │   ├── AzureKeyVaultSecret: *Object (5 properties)
+    │   │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   │   ├── SecretName: *v1.JSON
+    │   │   │   ├── SecretVersion: *v1.JSON
+    │   │   │   ├── Store: *Object (4 properties)
+    │   │   │   │   ├── Parameters: map[string]v1.JSON
+    │   │   │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   │   │   ├── ReferenceName: *string
+    │   │   │   │   └── Type: *string
+    │   │   │   └── Type: *string
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   └── SecureString: *Object (2 properties)
+    │   │       ├── PropertyBag: genruntime.PropertyBag
+    │   │       └── Type: *string
+    │   ├── ServicePrincipalCredentialType: *v1.JSON
+    │   ├── ServicePrincipalId: *v1.JSON
+    │   ├── ServicePrincipalKey: *Object (3 properties)
+    │   │   ├── AzureKeyVaultSecret: *Object (5 properties)
+    │   │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   │   ├── SecretName: *v1.JSON
+    │   │   │   ├── SecretVersion: *v1.JSON
+    │   │   │   ├── Store: *Object (4 properties)
+    │   │   │   │   ├── Parameters: map[string]v1.JSON
+    │   │   │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   │   │   ├── ReferenceName: *string
+    │   │   │   │   └── Type: *string
+    │   │   │   └── Type: *string
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   └── SecureString: *Object (2 properties)
+    │   │       ├── PropertyBag: genruntime.PropertyBag
+    │   │       └── Type: *string
+    │   ├── Tenant: *v1.JSON
+    │   ├── TrustServerCertificate: *v1.JSON
+    │   ├── Type: *string
+    │   ├── UserName: *v1.JSON
+    │   └── Version: *string
+    ├── PropertyBag: genruntime.PropertyBag
+    ├── SystemData: *Object (7 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *string
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   ├── LastModifiedByType: *string
+    │   └── PropertyBag: genruntime.PropertyBag
+    └── Type: *string
+
 FactoriesLinkedServiceAzureSynapseArtifacts: Resource
 ├── Owner: datafactory/v20180601.Factory
 ├── Spec: Object (6 properties)
@@ -5029,6 +7388,151 @@ FactoriesLinkedServiceAzureSynapseArtifacts: Resource
     │   ├── Type: *string
     │   ├── Version: *string
     │   └── WorkspaceResourceId: *v1.JSON
+    ├── PropertyBag: genruntime.PropertyBag
+    ├── SystemData: *Object (7 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *string
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   ├── LastModifiedByType: *string
+    │   └── PropertyBag: genruntime.PropertyBag
+    └── Type: *string
+
+FactoriesLinkedServiceAzureTableStorage: Resource
+├── Owner: datafactory/v20180601.Factory
+├── Spec: Object (6 properties)
+│   ├── AzureName: string
+│   ├── OperatorSpec: *Object (3 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── OriginalVersion: string
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── Properties: *Object (15 properties)
+│   │   ├── AccountKey: *Object (5 properties)
+│   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   ├── SecretName: *v1.JSON
+│   │   │   ├── SecretVersion: *v1.JSON
+│   │   │   ├── Store: *Object (4 properties)
+│   │   │   │   ├── Parameters: map[string]v1.JSON
+│   │   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   │   ├── ReferenceName: *string
+│   │   │   │   └── Type: *string
+│   │   │   └── Type: *string
+│   │   ├── AdditionalProperties: map[string]v1.JSON
+│   │   ├── Annotations: v1.JSON[]
+│   │   ├── ConnectVia: *Object (4 properties)
+│   │   │   ├── Parameters: map[string]v1.JSON
+│   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   ├── ReferenceName: *string
+│   │   │   └── Type: *string
+│   │   ├── ConnectionString: *Object (3 properties)
+│   │   │   ├── AzureKeyVaultSecret: *Object (5 properties)
+│   │   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   │   ├── SecretName: *v1.JSON
+│   │   │   │   ├── SecretVersion: *v1.JSON
+│   │   │   │   ├── Store: *Object (4 properties)
+│   │   │   │   │   ├── Parameters: map[string]v1.JSON
+│   │   │   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   │   │   ├── ReferenceName: *string
+│   │   │   │   │   └── Type: *string
+│   │   │   │   └── Type: *string
+│   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   └── SecureString: *Object (3 properties)
+│   │   │       ├── PropertyBag: genruntime.PropertyBag
+│   │   │       ├── Type: *string
+│   │   │       └── Value: *genruntime.SecretReference
+│   │   ├── Credential: *Object (4 properties)
+│   │   │   ├── AdditionalProperties: map[string]v1.JSON
+│   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   ├── ReferenceName: *string
+│   │   │   └── Type: *string
+│   │   ├── Description: *string
+│   │   ├── EncryptedCredential: *string
+│   │   ├── Parameters: map[string]Object (3 properties)
+│   │   │   ├── DefaultValue: *v1.JSON
+│   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   └── Type: *string
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   ├── SasToken: *Object (5 properties)
+│   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   ├── SecretName: *v1.JSON
+│   │   │   ├── SecretVersion: *v1.JSON
+│   │   │   ├── Store: *Object (4 properties)
+│   │   │   │   ├── Parameters: map[string]v1.JSON
+│   │   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   │   ├── ReferenceName: *string
+│   │   │   │   └── Type: *string
+│   │   │   └── Type: *string
+│   │   ├── SasUri: *Object (3 properties)
+│   │   │   ├── AzureKeyVaultSecret: *Object (5 properties)
+│   │   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   │   ├── SecretName: *v1.JSON
+│   │   │   │   ├── SecretVersion: *v1.JSON
+│   │   │   │   ├── Store: *Object (4 properties)
+│   │   │   │   │   ├── Parameters: map[string]v1.JSON
+│   │   │   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   │   │   ├── ReferenceName: *string
+│   │   │   │   │   └── Type: *string
+│   │   │   │   └── Type: *string
+│   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   └── SecureString: *Object (3 properties)
+│   │   │       ├── PropertyBag: genruntime.PropertyBag
+│   │   │       ├── Type: *string
+│   │   │       └── Value: *genruntime.SecretReference
+│   │   ├── ServiceEndpoint: *v1.JSON
+│   │   ├── Type: *string
+│   │   └── Version: *string
+│   └── PropertyBag: genruntime.PropertyBag
+└── Status: Object (8 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── Etag: *string
+    ├── Id: *string
+    ├── Name: *string
+    ├── Properties: *Object (13 properties)
+    │   ├── AccountKey: *Object (5 properties)
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   ├── SecretName: *v1.JSON
+    │   │   ├── SecretVersion: *v1.JSON
+    │   │   ├── Store: *Object (4 properties)
+    │   │   │   ├── Parameters: map[string]v1.JSON
+    │   │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   │   ├── ReferenceName: *string
+    │   │   │   └── Type: *string
+    │   │   └── Type: *string
+    │   ├── AdditionalProperties: map[string]v1.JSON
+    │   ├── Annotations: v1.JSON[]
+    │   ├── ConnectVia: *Object (4 properties)
+    │   │   ├── Parameters: map[string]v1.JSON
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   ├── ReferenceName: *string
+    │   │   └── Type: *string
+    │   ├── Credential: *Object (4 properties)
+    │   │   ├── AdditionalProperties: map[string]v1.JSON
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   ├── ReferenceName: *string
+    │   │   └── Type: *string
+    │   ├── Description: *string
+    │   ├── EncryptedCredential: *string
+    │   ├── Parameters: map[string]Object (3 properties)
+    │   │   ├── DefaultValue: *v1.JSON
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   └── Type: *string
+    │   ├── PropertyBag: genruntime.PropertyBag
+    │   ├── SasToken: *Object (5 properties)
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   ├── SecretName: *v1.JSON
+    │   │   ├── SecretVersion: *v1.JSON
+    │   │   ├── Store: *Object (4 properties)
+    │   │   │   ├── Parameters: map[string]v1.JSON
+    │   │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   │   ├── ReferenceName: *string
+    │   │   │   └── Type: *string
+    │   │   └── Type: *string
+    │   ├── ServiceEndpoint: *v1.JSON
+    │   ├── Type: *string
+    │   └── Version: *string
     ├── PropertyBag: genruntime.PropertyBag
     ├── SystemData: *Object (7 properties)
     │   ├── CreatedAt: *string
@@ -5203,6 +7707,198 @@ FactoriesLinkedServiceCosmosDb: Resource
     │   └── PropertyBag: genruntime.PropertyBag
     └── Type: *string
 
+FactoriesLinkedServiceFileServer: Resource
+├── Owner: datafactory/v20180601.Factory
+├── Spec: Object (6 properties)
+│   ├── AzureName: string
+│   ├── OperatorSpec: *Object (3 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── OriginalVersion: string
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── Properties: *Object (12 properties)
+│   │   ├── AdditionalProperties: map[string]v1.JSON
+│   │   ├── Annotations: v1.JSON[]
+│   │   ├── ConnectVia: *Object (4 properties)
+│   │   │   ├── Parameters: map[string]v1.JSON
+│   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   ├── ReferenceName: *string
+│   │   │   └── Type: *string
+│   │   ├── Description: *string
+│   │   ├── EncryptedCredential: *string
+│   │   ├── Host: *v1.JSON
+│   │   ├── Parameters: map[string]Object (3 properties)
+│   │   │   ├── DefaultValue: *v1.JSON
+│   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   └── Type: *string
+│   │   ├── Password: *Object (3 properties)
+│   │   │   ├── AzureKeyVaultSecret: *Object (5 properties)
+│   │   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   │   ├── SecretName: *v1.JSON
+│   │   │   │   ├── SecretVersion: *v1.JSON
+│   │   │   │   ├── Store: *Object (4 properties)
+│   │   │   │   │   ├── Parameters: map[string]v1.JSON
+│   │   │   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   │   │   ├── ReferenceName: *string
+│   │   │   │   │   └── Type: *string
+│   │   │   │   └── Type: *string
+│   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   └── SecureString: *Object (3 properties)
+│   │   │       ├── PropertyBag: genruntime.PropertyBag
+│   │   │       ├── Type: *string
+│   │   │       └── Value: *genruntime.SecretReference
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   ├── Type: *string
+│   │   ├── UserId: *v1.JSON
+│   │   └── Version: *string
+│   └── PropertyBag: genruntime.PropertyBag
+└── Status: Object (8 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── Etag: *string
+    ├── Id: *string
+    ├── Name: *string
+    ├── Properties: *Object (12 properties)
+    │   ├── AdditionalProperties: map[string]v1.JSON
+    │   ├── Annotations: v1.JSON[]
+    │   ├── ConnectVia: *Object (4 properties)
+    │   │   ├── Parameters: map[string]v1.JSON
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   ├── ReferenceName: *string
+    │   │   └── Type: *string
+    │   ├── Description: *string
+    │   ├── EncryptedCredential: *string
+    │   ├── Host: *v1.JSON
+    │   ├── Parameters: map[string]Object (3 properties)
+    │   │   ├── DefaultValue: *v1.JSON
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   └── Type: *string
+    │   ├── Password: *Object (3 properties)
+    │   │   ├── AzureKeyVaultSecret: *Object (5 properties)
+    │   │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   │   ├── SecretName: *v1.JSON
+    │   │   │   ├── SecretVersion: *v1.JSON
+    │   │   │   ├── Store: *Object (4 properties)
+    │   │   │   │   ├── Parameters: map[string]v1.JSON
+    │   │   │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   │   │   ├── ReferenceName: *string
+    │   │   │   │   └── Type: *string
+    │   │   │   └── Type: *string
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   └── SecureString: *Object (2 properties)
+    │   │       ├── PropertyBag: genruntime.PropertyBag
+    │   │       └── Type: *string
+    │   ├── PropertyBag: genruntime.PropertyBag
+    │   ├── Type: *string
+    │   ├── UserId: *v1.JSON
+    │   └── Version: *string
+    ├── PropertyBag: genruntime.PropertyBag
+    ├── SystemData: *Object (7 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *string
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   ├── LastModifiedByType: *string
+    │   └── PropertyBag: genruntime.PropertyBag
+    └── Type: *string
+
+FactoriesLinkedServiceGoogleCloudStorage: Resource
+├── Owner: datafactory/v20180601.Factory
+├── Spec: Object (6 properties)
+│   ├── AzureName: string
+│   ├── OperatorSpec: *Object (3 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── OriginalVersion: string
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── Properties: *Object (12 properties)
+│   │   ├── AccessKeyId: *v1.JSON
+│   │   ├── AdditionalProperties: map[string]v1.JSON
+│   │   ├── Annotations: v1.JSON[]
+│   │   ├── ConnectVia: *Object (4 properties)
+│   │   │   ├── Parameters: map[string]v1.JSON
+│   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   ├── ReferenceName: *string
+│   │   │   └── Type: *string
+│   │   ├── Description: *string
+│   │   ├── EncryptedCredential: *string
+│   │   ├── Parameters: map[string]Object (3 properties)
+│   │   │   ├── DefaultValue: *v1.JSON
+│   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   └── Type: *string
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   ├── SecretAccessKey: *Object (3 properties)
+│   │   │   ├── AzureKeyVaultSecret: *Object (5 properties)
+│   │   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   │   ├── SecretName: *v1.JSON
+│   │   │   │   ├── SecretVersion: *v1.JSON
+│   │   │   │   ├── Store: *Object (4 properties)
+│   │   │   │   │   ├── Parameters: map[string]v1.JSON
+│   │   │   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   │   │   ├── ReferenceName: *string
+│   │   │   │   │   └── Type: *string
+│   │   │   │   └── Type: *string
+│   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   └── SecureString: *Object (3 properties)
+│   │   │       ├── PropertyBag: genruntime.PropertyBag
+│   │   │       ├── Type: *string
+│   │   │       └── Value: *genruntime.SecretReference
+│   │   ├── ServiceUrl: *v1.JSON
+│   │   ├── Type: *string
+│   │   └── Version: *string
+│   └── PropertyBag: genruntime.PropertyBag
+└── Status: Object (8 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── Etag: *string
+    ├── Id: *string
+    ├── Name: *string
+    ├── Properties: *Object (12 properties)
+    │   ├── AccessKeyId: *v1.JSON
+    │   ├── AdditionalProperties: map[string]v1.JSON
+    │   ├── Annotations: v1.JSON[]
+    │   ├── ConnectVia: *Object (4 properties)
+    │   │   ├── Parameters: map[string]v1.JSON
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   ├── ReferenceName: *string
+    │   │   └── Type: *string
+    │   ├── Description: *string
+    │   ├── EncryptedCredential: *string
+    │   ├── Parameters: map[string]Object (3 properties)
+    │   │   ├── DefaultValue: *v1.JSON
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   └── Type: *string
+    │   ├── PropertyBag: genruntime.PropertyBag
+    │   ├── SecretAccessKey: *Object (3 properties)
+    │   │   ├── AzureKeyVaultSecret: *Object (5 properties)
+    │   │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   │   ├── SecretName: *v1.JSON
+    │   │   │   ├── SecretVersion: *v1.JSON
+    │   │   │   ├── Store: *Object (4 properties)
+    │   │   │   │   ├── Parameters: map[string]v1.JSON
+    │   │   │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   │   │   ├── ReferenceName: *string
+    │   │   │   │   └── Type: *string
+    │   │   │   └── Type: *string
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   └── SecureString: *Object (2 properties)
+    │   │       ├── PropertyBag: genruntime.PropertyBag
+    │   │       └── Type: *string
+    │   ├── ServiceUrl: *v1.JSON
+    │   ├── Type: *string
+    │   └── Version: *string
+    ├── PropertyBag: genruntime.PropertyBag
+    ├── SystemData: *Object (7 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *string
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   ├── LastModifiedByType: *string
+    │   └── PropertyBag: genruntime.PropertyBag
+    └── Type: *string
+
 FactoriesLinkedServiceHttpServer: Resource
 ├── Owner: datafactory/v20180601.Factory
 ├── Spec: Object (6 properties)
@@ -5310,6 +8006,551 @@ FactoriesLinkedServiceHttpServer: Resource
     │   ├── Type: *string
     │   ├── Url: *v1.JSON
     │   ├── UserName: *v1.JSON
+    │   └── Version: *string
+    ├── PropertyBag: genruntime.PropertyBag
+    ├── SystemData: *Object (7 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *string
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   ├── LastModifiedByType: *string
+    │   └── PropertyBag: genruntime.PropertyBag
+    └── Type: *string
+
+FactoriesLinkedServiceMySql: Resource
+├── Owner: datafactory/v20180601.Factory
+├── Spec: Object (6 properties)
+│   ├── AzureName: string
+│   ├── OperatorSpec: *Object (3 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── OriginalVersion: string
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── Properties: *Object (25 properties)
+│   │   ├── AdditionalProperties: map[string]v1.JSON
+│   │   ├── AllowZeroDateTime: *v1.JSON
+│   │   ├── Annotations: v1.JSON[]
+│   │   ├── ConnectVia: *Object (4 properties)
+│   │   │   ├── Parameters: map[string]v1.JSON
+│   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   ├── ReferenceName: *string
+│   │   │   └── Type: *string
+│   │   ├── ConnectionString: *Object (3 properties)
+│   │   │   ├── AzureKeyVaultSecret: *Object (5 properties)
+│   │   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   │   ├── SecretName: *v1.JSON
+│   │   │   │   ├── SecretVersion: *v1.JSON
+│   │   │   │   ├── Store: *Object (4 properties)
+│   │   │   │   │   ├── Parameters: map[string]v1.JSON
+│   │   │   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   │   │   ├── ReferenceName: *string
+│   │   │   │   │   └── Type: *string
+│   │   │   │   └── Type: *string
+│   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   └── SecureString: *Object (3 properties)
+│   │   │       ├── PropertyBag: genruntime.PropertyBag
+│   │   │       ├── Type: *string
+│   │   │       └── Value: *genruntime.SecretReference
+│   │   ├── ConnectionTimeout: *v1.JSON
+│   │   ├── ConvertZeroDateTime: *v1.JSON
+│   │   ├── Database: *v1.JSON
+│   │   ├── Description: *string
+│   │   ├── DriverVersion: *v1.JSON
+│   │   ├── EncryptedCredential: *string
+│   │   ├── GuidFormat: *v1.JSON
+│   │   ├── Parameters: map[string]Object (3 properties)
+│   │   │   ├── DefaultValue: *v1.JSON
+│   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   └── Type: *string
+│   │   ├── Password: *Object (5 properties)
+│   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   ├── SecretName: *v1.JSON
+│   │   │   ├── SecretVersion: *v1.JSON
+│   │   │   ├── Store: *Object (4 properties)
+│   │   │   │   ├── Parameters: map[string]v1.JSON
+│   │   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   │   ├── ReferenceName: *string
+│   │   │   │   └── Type: *string
+│   │   │   └── Type: *string
+│   │   ├── Port: *v1.JSON
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   ├── Server: *v1.JSON
+│   │   ├── SslCert: *v1.JSON
+│   │   ├── SslKey: *v1.JSON
+│   │   ├── SslMode: *v1.JSON
+│   │   ├── TreatTinyAsBoolean: *v1.JSON
+│   │   ├── Type: *string
+│   │   ├── UseSystemTrustStore: *v1.JSON
+│   │   ├── Username: *v1.JSON
+│   │   └── Version: *string
+│   └── PropertyBag: genruntime.PropertyBag
+└── Status: Object (8 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── Etag: *string
+    ├── Id: *string
+    ├── Name: *string
+    ├── Properties: *Object (24 properties)
+    │   ├── AdditionalProperties: map[string]v1.JSON
+    │   ├── AllowZeroDateTime: *v1.JSON
+    │   ├── Annotations: v1.JSON[]
+    │   ├── ConnectVia: *Object (4 properties)
+    │   │   ├── Parameters: map[string]v1.JSON
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   ├── ReferenceName: *string
+    │   │   └── Type: *string
+    │   ├── ConnectionTimeout: *v1.JSON
+    │   ├── ConvertZeroDateTime: *v1.JSON
+    │   ├── Database: *v1.JSON
+    │   ├── Description: *string
+    │   ├── DriverVersion: *v1.JSON
+    │   ├── EncryptedCredential: *string
+    │   ├── GuidFormat: *v1.JSON
+    │   ├── Parameters: map[string]Object (3 properties)
+    │   │   ├── DefaultValue: *v1.JSON
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   └── Type: *string
+    │   ├── Password: *Object (5 properties)
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   ├── SecretName: *v1.JSON
+    │   │   ├── SecretVersion: *v1.JSON
+    │   │   ├── Store: *Object (4 properties)
+    │   │   │   ├── Parameters: map[string]v1.JSON
+    │   │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   │   ├── ReferenceName: *string
+    │   │   │   └── Type: *string
+    │   │   └── Type: *string
+    │   ├── Port: *v1.JSON
+    │   ├── PropertyBag: genruntime.PropertyBag
+    │   ├── Server: *v1.JSON
+    │   ├── SslCert: *v1.JSON
+    │   ├── SslKey: *v1.JSON
+    │   ├── SslMode: *v1.JSON
+    │   ├── TreatTinyAsBoolean: *v1.JSON
+    │   ├── Type: *string
+    │   ├── UseSystemTrustStore: *v1.JSON
+    │   ├── Username: *v1.JSON
+    │   └── Version: *string
+    ├── PropertyBag: genruntime.PropertyBag
+    ├── SystemData: *Object (7 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *string
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   ├── LastModifiedByType: *string
+    │   └── PropertyBag: genruntime.PropertyBag
+    └── Type: *string
+
+FactoriesLinkedServiceOdbc: Resource
+├── Owner: datafactory/v20180601.Factory
+├── Spec: Object (6 properties)
+│   ├── AzureName: string
+│   ├── OperatorSpec: *Object (3 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── OriginalVersion: string
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── Properties: *Object (14 properties)
+│   │   ├── AdditionalProperties: map[string]v1.JSON
+│   │   ├── Annotations: v1.JSON[]
+│   │   ├── AuthenticationType: *v1.JSON
+│   │   ├── ConnectVia: *Object (4 properties)
+│   │   │   ├── Parameters: map[string]v1.JSON
+│   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   ├── ReferenceName: *string
+│   │   │   └── Type: *string
+│   │   ├── ConnectionString: *Object (3 properties)
+│   │   │   ├── AzureKeyVaultSecret: *Object (5 properties)
+│   │   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   │   ├── SecretName: *v1.JSON
+│   │   │   │   ├── SecretVersion: *v1.JSON
+│   │   │   │   ├── Store: *Object (4 properties)
+│   │   │   │   │   ├── Parameters: map[string]v1.JSON
+│   │   │   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   │   │   ├── ReferenceName: *string
+│   │   │   │   │   └── Type: *string
+│   │   │   │   └── Type: *string
+│   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   └── SecureString: *Object (3 properties)
+│   │   │       ├── PropertyBag: genruntime.PropertyBag
+│   │   │       ├── Type: *string
+│   │   │       └── Value: *genruntime.SecretReference
+│   │   ├── Credential: *Object (3 properties)
+│   │   │   ├── AzureKeyVaultSecret: *Object (5 properties)
+│   │   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   │   ├── SecretName: *v1.JSON
+│   │   │   │   ├── SecretVersion: *v1.JSON
+│   │   │   │   ├── Store: *Object (4 properties)
+│   │   │   │   │   ├── Parameters: map[string]v1.JSON
+│   │   │   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   │   │   ├── ReferenceName: *string
+│   │   │   │   │   └── Type: *string
+│   │   │   │   └── Type: *string
+│   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   └── SecureString: *Object (3 properties)
+│   │   │       ├── PropertyBag: genruntime.PropertyBag
+│   │   │       ├── Type: *string
+│   │   │       └── Value: *genruntime.SecretReference
+│   │   ├── Description: *string
+│   │   ├── EncryptedCredential: *string
+│   │   ├── Parameters: map[string]Object (3 properties)
+│   │   │   ├── DefaultValue: *v1.JSON
+│   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   └── Type: *string
+│   │   ├── Password: *Object (3 properties)
+│   │   │   ├── AzureKeyVaultSecret: *Object (5 properties)
+│   │   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   │   ├── SecretName: *v1.JSON
+│   │   │   │   ├── SecretVersion: *v1.JSON
+│   │   │   │   ├── Store: *Object (4 properties)
+│   │   │   │   │   ├── Parameters: map[string]v1.JSON
+│   │   │   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   │   │   ├── ReferenceName: *string
+│   │   │   │   │   └── Type: *string
+│   │   │   │   └── Type: *string
+│   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   └── SecureString: *Object (3 properties)
+│   │   │       ├── PropertyBag: genruntime.PropertyBag
+│   │   │       ├── Type: *string
+│   │   │       └── Value: *genruntime.SecretReference
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   ├── Type: *string
+│   │   ├── UserName: *v1.JSON
+│   │   └── Version: *string
+│   └── PropertyBag: genruntime.PropertyBag
+└── Status: Object (8 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── Etag: *string
+    ├── Id: *string
+    ├── Name: *string
+    ├── Properties: *Object (13 properties)
+    │   ├── AdditionalProperties: map[string]v1.JSON
+    │   ├── Annotations: v1.JSON[]
+    │   ├── AuthenticationType: *v1.JSON
+    │   ├── ConnectVia: *Object (4 properties)
+    │   │   ├── Parameters: map[string]v1.JSON
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   ├── ReferenceName: *string
+    │   │   └── Type: *string
+    │   ├── Credential: *Object (3 properties)
+    │   │   ├── AzureKeyVaultSecret: *Object (5 properties)
+    │   │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   │   ├── SecretName: *v1.JSON
+    │   │   │   ├── SecretVersion: *v1.JSON
+    │   │   │   ├── Store: *Object (4 properties)
+    │   │   │   │   ├── Parameters: map[string]v1.JSON
+    │   │   │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   │   │   ├── ReferenceName: *string
+    │   │   │   │   └── Type: *string
+    │   │   │   └── Type: *string
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   └── SecureString: *Object (2 properties)
+    │   │       ├── PropertyBag: genruntime.PropertyBag
+    │   │       └── Type: *string
+    │   ├── Description: *string
+    │   ├── EncryptedCredential: *string
+    │   ├── Parameters: map[string]Object (3 properties)
+    │   │   ├── DefaultValue: *v1.JSON
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   └── Type: *string
+    │   ├── Password: *Object (3 properties)
+    │   │   ├── AzureKeyVaultSecret: *Object (5 properties)
+    │   │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   │   ├── SecretName: *v1.JSON
+    │   │   │   ├── SecretVersion: *v1.JSON
+    │   │   │   ├── Store: *Object (4 properties)
+    │   │   │   │   ├── Parameters: map[string]v1.JSON
+    │   │   │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   │   │   ├── ReferenceName: *string
+    │   │   │   │   └── Type: *string
+    │   │   │   └── Type: *string
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   └── SecureString: *Object (2 properties)
+    │   │       ├── PropertyBag: genruntime.PropertyBag
+    │   │       └── Type: *string
+    │   ├── PropertyBag: genruntime.PropertyBag
+    │   ├── Type: *string
+    │   ├── UserName: *v1.JSON
+    │   └── Version: *string
+    ├── PropertyBag: genruntime.PropertyBag
+    ├── SystemData: *Object (7 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *string
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   ├── LastModifiedByType: *string
+    │   └── PropertyBag: genruntime.PropertyBag
+    └── Type: *string
+
+FactoriesLinkedServiceOffice365: Resource
+├── Owner: datafactory/v20180601.Factory
+├── Spec: Object (6 properties)
+│   ├── AzureName: string
+│   ├── OperatorSpec: *Object (3 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── OriginalVersion: string
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── Properties: *Object (16 properties)
+│   │   ├── AdditionalProperties: map[string]v1.JSON
+│   │   ├── Annotations: v1.JSON[]
+│   │   ├── ConnectVia: *Object (4 properties)
+│   │   │   ├── Parameters: map[string]v1.JSON
+│   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   ├── ReferenceName: *string
+│   │   │   └── Type: *string
+│   │   ├── Description: *string
+│   │   ├── EncryptedCredential: *string
+│   │   ├── Office365TenantId: *v1.JSON
+│   │   ├── Parameters: map[string]Object (3 properties)
+│   │   │   ├── DefaultValue: *v1.JSON
+│   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   └── Type: *string
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   ├── ServicePrincipalCredentialType: *v1.JSON
+│   │   ├── ServicePrincipalEmbeddedCert: *Object (3 properties)
+│   │   │   ├── AzureKeyVaultSecret: *Object (5 properties)
+│   │   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   │   ├── SecretName: *v1.JSON
+│   │   │   │   ├── SecretVersion: *v1.JSON
+│   │   │   │   ├── Store: *Object (4 properties)
+│   │   │   │   │   ├── Parameters: map[string]v1.JSON
+│   │   │   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   │   │   ├── ReferenceName: *string
+│   │   │   │   │   └── Type: *string
+│   │   │   │   └── Type: *string
+│   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   └── SecureString: *Object (3 properties)
+│   │   │       ├── PropertyBag: genruntime.PropertyBag
+│   │   │       ├── Type: *string
+│   │   │       └── Value: *genruntime.SecretReference
+│   │   ├── ServicePrincipalEmbeddedCertPassword: *Object (3 properties)
+│   │   │   ├── AzureKeyVaultSecret: *Object (5 properties)
+│   │   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   │   ├── SecretName: *v1.JSON
+│   │   │   │   ├── SecretVersion: *v1.JSON
+│   │   │   │   ├── Store: *Object (4 properties)
+│   │   │   │   │   ├── Parameters: map[string]v1.JSON
+│   │   │   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   │   │   ├── ReferenceName: *string
+│   │   │   │   │   └── Type: *string
+│   │   │   │   └── Type: *string
+│   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   └── SecureString: *Object (3 properties)
+│   │   │       ├── PropertyBag: genruntime.PropertyBag
+│   │   │       ├── Type: *string
+│   │   │       └── Value: *genruntime.SecretReference
+│   │   ├── ServicePrincipalId: *v1.JSON
+│   │   ├── ServicePrincipalKey: *Object (3 properties)
+│   │   │   ├── AzureKeyVaultSecret: *Object (5 properties)
+│   │   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   │   ├── SecretName: *v1.JSON
+│   │   │   │   ├── SecretVersion: *v1.JSON
+│   │   │   │   ├── Store: *Object (4 properties)
+│   │   │   │   │   ├── Parameters: map[string]v1.JSON
+│   │   │   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   │   │   ├── ReferenceName: *string
+│   │   │   │   │   └── Type: *string
+│   │   │   │   └── Type: *string
+│   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   └── SecureString: *Object (3 properties)
+│   │   │       ├── PropertyBag: genruntime.PropertyBag
+│   │   │       ├── Type: *string
+│   │   │       └── Value: *genruntime.SecretReference
+│   │   ├── ServicePrincipalTenantId: *v1.JSON
+│   │   ├── Type: *string
+│   │   └── Version: *string
+│   └── PropertyBag: genruntime.PropertyBag
+└── Status: Object (8 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── Etag: *string
+    ├── Id: *string
+    ├── Name: *string
+    ├── Properties: *Object (16 properties)
+    │   ├── AdditionalProperties: map[string]v1.JSON
+    │   ├── Annotations: v1.JSON[]
+    │   ├── ConnectVia: *Object (4 properties)
+    │   │   ├── Parameters: map[string]v1.JSON
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   ├── ReferenceName: *string
+    │   │   └── Type: *string
+    │   ├── Description: *string
+    │   ├── EncryptedCredential: *string
+    │   ├── Office365TenantId: *v1.JSON
+    │   ├── Parameters: map[string]Object (3 properties)
+    │   │   ├── DefaultValue: *v1.JSON
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   └── Type: *string
+    │   ├── PropertyBag: genruntime.PropertyBag
+    │   ├── ServicePrincipalCredentialType: *v1.JSON
+    │   ├── ServicePrincipalEmbeddedCert: *Object (3 properties)
+    │   │   ├── AzureKeyVaultSecret: *Object (5 properties)
+    │   │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   │   ├── SecretName: *v1.JSON
+    │   │   │   ├── SecretVersion: *v1.JSON
+    │   │   │   ├── Store: *Object (4 properties)
+    │   │   │   │   ├── Parameters: map[string]v1.JSON
+    │   │   │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   │   │   ├── ReferenceName: *string
+    │   │   │   │   └── Type: *string
+    │   │   │   └── Type: *string
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   └── SecureString: *Object (2 properties)
+    │   │       ├── PropertyBag: genruntime.PropertyBag
+    │   │       └── Type: *string
+    │   ├── ServicePrincipalEmbeddedCertPassword: *Object (3 properties)
+    │   │   ├── AzureKeyVaultSecret: *Object (5 properties)
+    │   │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   │   ├── SecretName: *v1.JSON
+    │   │   │   ├── SecretVersion: *v1.JSON
+    │   │   │   ├── Store: *Object (4 properties)
+    │   │   │   │   ├── Parameters: map[string]v1.JSON
+    │   │   │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   │   │   ├── ReferenceName: *string
+    │   │   │   │   └── Type: *string
+    │   │   │   └── Type: *string
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   └── SecureString: *Object (2 properties)
+    │   │       ├── PropertyBag: genruntime.PropertyBag
+    │   │       └── Type: *string
+    │   ├── ServicePrincipalId: *v1.JSON
+    │   ├── ServicePrincipalKey: *Object (3 properties)
+    │   │   ├── AzureKeyVaultSecret: *Object (5 properties)
+    │   │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   │   ├── SecretName: *v1.JSON
+    │   │   │   ├── SecretVersion: *v1.JSON
+    │   │   │   ├── Store: *Object (4 properties)
+    │   │   │   │   ├── Parameters: map[string]v1.JSON
+    │   │   │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   │   │   ├── ReferenceName: *string
+    │   │   │   │   └── Type: *string
+    │   │   │   └── Type: *string
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   └── SecureString: *Object (2 properties)
+    │   │       ├── PropertyBag: genruntime.PropertyBag
+    │   │       └── Type: *string
+    │   ├── ServicePrincipalTenantId: *v1.JSON
+    │   ├── Type: *string
+    │   └── Version: *string
+    ├── PropertyBag: genruntime.PropertyBag
+    ├── SystemData: *Object (7 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *string
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   ├── LastModifiedByType: *string
+    │   └── PropertyBag: genruntime.PropertyBag
+    └── Type: *string
+
+FactoriesLinkedServicePostgreSqlV2: Resource
+├── Owner: datafactory/v20180601.Factory
+├── Spec: Object (6 properties)
+│   ├── AzureName: string
+│   ├── OperatorSpec: *Object (3 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── OriginalVersion: string
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── Properties: *Object (27 properties)
+│   │   ├── AdditionalProperties: map[string]v1.JSON
+│   │   ├── Annotations: v1.JSON[]
+│   │   ├── AuthenticationType: *v1.JSON
+│   │   ├── CommandTimeout: *v1.JSON
+│   │   ├── ConnectVia: *Object (4 properties)
+│   │   │   ├── Parameters: map[string]v1.JSON
+│   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   ├── ReferenceName: *string
+│   │   │   └── Type: *string
+│   │   ├── ConnectionTimeout: *v1.JSON
+│   │   ├── Database: *v1.JSON
+│   │   ├── Description: *string
+│   │   ├── Encoding: *v1.JSON
+│   │   ├── EncryptedCredential: *string
+│   │   ├── LogParameters: *v1.JSON
+│   │   ├── Parameters: map[string]Object (3 properties)
+│   │   │   ├── DefaultValue: *v1.JSON
+│   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   └── Type: *string
+│   │   ├── Password: *Object (5 properties)
+│   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   ├── SecretName: *v1.JSON
+│   │   │   ├── SecretVersion: *v1.JSON
+│   │   │   ├── Store: *Object (4 properties)
+│   │   │   │   ├── Parameters: map[string]v1.JSON
+│   │   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   │   ├── ReferenceName: *string
+│   │   │   │   └── Type: *string
+│   │   │   └── Type: *string
+│   │   ├── Pooling: *v1.JSON
+│   │   ├── Port: *v1.JSON
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   ├── ReadBufferSize: *v1.JSON
+│   │   ├── Schema: *v1.JSON
+│   │   ├── Server: *v1.JSON
+│   │   ├── SslCertificate: *v1.JSON
+│   │   ├── SslKey: *v1.JSON
+│   │   ├── SslMode: *v1.JSON
+│   │   ├── Timezone: *v1.JSON
+│   │   ├── TrustServerCertificate: *v1.JSON
+│   │   ├── Type: *string
+│   │   ├── Username: *v1.JSON
+│   │   └── Version: *string
+│   └── PropertyBag: genruntime.PropertyBag
+└── Status: Object (8 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── Etag: *string
+    ├── Id: *string
+    ├── Name: *string
+    ├── Properties: *Object (27 properties)
+    │   ├── AdditionalProperties: map[string]v1.JSON
+    │   ├── Annotations: v1.JSON[]
+    │   ├── AuthenticationType: *v1.JSON
+    │   ├── CommandTimeout: *v1.JSON
+    │   ├── ConnectVia: *Object (4 properties)
+    │   │   ├── Parameters: map[string]v1.JSON
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   ├── ReferenceName: *string
+    │   │   └── Type: *string
+    │   ├── ConnectionTimeout: *v1.JSON
+    │   ├── Database: *v1.JSON
+    │   ├── Description: *string
+    │   ├── Encoding: *v1.JSON
+    │   ├── EncryptedCredential: *string
+    │   ├── LogParameters: *v1.JSON
+    │   ├── Parameters: map[string]Object (3 properties)
+    │   │   ├── DefaultValue: *v1.JSON
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   └── Type: *string
+    │   ├── Password: *Object (5 properties)
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   ├── SecretName: *v1.JSON
+    │   │   ├── SecretVersion: *v1.JSON
+    │   │   ├── Store: *Object (4 properties)
+    │   │   │   ├── Parameters: map[string]v1.JSON
+    │   │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   │   ├── ReferenceName: *string
+    │   │   │   └── Type: *string
+    │   │   └── Type: *string
+    │   ├── Pooling: *v1.JSON
+    │   ├── Port: *v1.JSON
+    │   ├── PropertyBag: genruntime.PropertyBag
+    │   ├── ReadBufferSize: *v1.JSON
+    │   ├── Schema: *v1.JSON
+    │   ├── Server: *v1.JSON
+    │   ├── SslCertificate: *v1.JSON
+    │   ├── SslKey: *v1.JSON
+    │   ├── SslMode: *v1.JSON
+    │   ├── Timezone: *v1.JSON
+    │   ├── TrustServerCertificate: *v1.JSON
+    │   ├── Type: *string
+    │   ├── Username: *v1.JSON
     │   └── Version: *string
     ├── PropertyBag: genruntime.PropertyBag
     ├── SystemData: *Object (7 properties)
@@ -5562,6 +8803,692 @@ FactoriesLinkedServiceRestService: Resource
     │   ├── TokenEndpoint: *v1.JSON
     │   ├── Type: *string
     │   ├── Url: *v1.JSON
+    │   ├── UserName: *v1.JSON
+    │   └── Version: *string
+    ├── PropertyBag: genruntime.PropertyBag
+    ├── SystemData: *Object (7 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *string
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   ├── LastModifiedByType: *string
+    │   └── PropertyBag: genruntime.PropertyBag
+    └── Type: *string
+
+FactoriesLinkedServiceSalesforceV2: Resource
+├── Owner: datafactory/v20180601.Factory
+├── Spec: Object (6 properties)
+│   ├── AzureName: string
+│   ├── OperatorSpec: *Object (3 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── OriginalVersion: string
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── Properties: *Object (14 properties)
+│   │   ├── APIVersion: *v1.JSON
+│   │   ├── AdditionalProperties: map[string]v1.JSON
+│   │   ├── Annotations: v1.JSON[]
+│   │   ├── AuthenticationType: *v1.JSON
+│   │   ├── ClientId: *v1.JSON
+│   │   ├── ClientSecret: *Object (3 properties)
+│   │   │   ├── AzureKeyVaultSecret: *Object (5 properties)
+│   │   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   │   ├── SecretName: *v1.JSON
+│   │   │   │   ├── SecretVersion: *v1.JSON
+│   │   │   │   ├── Store: *Object (4 properties)
+│   │   │   │   │   ├── Parameters: map[string]v1.JSON
+│   │   │   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   │   │   ├── ReferenceName: *string
+│   │   │   │   │   └── Type: *string
+│   │   │   │   └── Type: *string
+│   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   └── SecureString: *Object (3 properties)
+│   │   │       ├── PropertyBag: genruntime.PropertyBag
+│   │   │       ├── Type: *string
+│   │   │       └── Value: *genruntime.SecretReference
+│   │   ├── ConnectVia: *Object (4 properties)
+│   │   │   ├── Parameters: map[string]v1.JSON
+│   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   ├── ReferenceName: *string
+│   │   │   └── Type: *string
+│   │   ├── Description: *string
+│   │   ├── EncryptedCredential: *string
+│   │   ├── EnvironmentUrl: *v1.JSON
+│   │   ├── Parameters: map[string]Object (3 properties)
+│   │   │   ├── DefaultValue: *v1.JSON
+│   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   └── Type: *string
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   ├── Type: *string
+│   │   └── Version: *string
+│   └── PropertyBag: genruntime.PropertyBag
+└── Status: Object (8 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── Etag: *string
+    ├── Id: *string
+    ├── Name: *string
+    ├── Properties: *Object (14 properties)
+    │   ├── APIVersion: *v1.JSON
+    │   ├── AdditionalProperties: map[string]v1.JSON
+    │   ├── Annotations: v1.JSON[]
+    │   ├── AuthenticationType: *v1.JSON
+    │   ├── ClientId: *v1.JSON
+    │   ├── ClientSecret: *Object (3 properties)
+    │   │   ├── AzureKeyVaultSecret: *Object (5 properties)
+    │   │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   │   ├── SecretName: *v1.JSON
+    │   │   │   ├── SecretVersion: *v1.JSON
+    │   │   │   ├── Store: *Object (4 properties)
+    │   │   │   │   ├── Parameters: map[string]v1.JSON
+    │   │   │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   │   │   ├── ReferenceName: *string
+    │   │   │   │   └── Type: *string
+    │   │   │   └── Type: *string
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   └── SecureString: *Object (2 properties)
+    │   │       ├── PropertyBag: genruntime.PropertyBag
+    │   │       └── Type: *string
+    │   ├── ConnectVia: *Object (4 properties)
+    │   │   ├── Parameters: map[string]v1.JSON
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   ├── ReferenceName: *string
+    │   │   └── Type: *string
+    │   ├── Description: *string
+    │   ├── EncryptedCredential: *string
+    │   ├── EnvironmentUrl: *v1.JSON
+    │   ├── Parameters: map[string]Object (3 properties)
+    │   │   ├── DefaultValue: *v1.JSON
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   └── Type: *string
+    │   ├── PropertyBag: genruntime.PropertyBag
+    │   ├── Type: *string
+    │   └── Version: *string
+    ├── PropertyBag: genruntime.PropertyBag
+    ├── SystemData: *Object (7 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *string
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   ├── LastModifiedByType: *string
+    │   └── PropertyBag: genruntime.PropertyBag
+    └── Type: *string
+
+FactoriesLinkedServiceSftp: Resource
+├── Owner: datafactory/v20180601.Factory
+├── Spec: Object (6 properties)
+│   ├── AzureName: string
+│   ├── OperatorSpec: *Object (3 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── OriginalVersion: string
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── Properties: *Object (19 properties)
+│   │   ├── AdditionalProperties: map[string]v1.JSON
+│   │   ├── Annotations: v1.JSON[]
+│   │   ├── AuthenticationType: *string
+│   │   ├── ConnectVia: *Object (4 properties)
+│   │   │   ├── Parameters: map[string]v1.JSON
+│   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   ├── ReferenceName: *string
+│   │   │   └── Type: *string
+│   │   ├── Description: *string
+│   │   ├── EncryptedCredential: *string
+│   │   ├── Host: *v1.JSON
+│   │   ├── HostKeyFingerprint: *v1.JSON
+│   │   ├── Parameters: map[string]Object (3 properties)
+│   │   │   ├── DefaultValue: *v1.JSON
+│   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   └── Type: *string
+│   │   ├── PassPhrase: *Object (3 properties)
+│   │   │   ├── AzureKeyVaultSecret: *Object (5 properties)
+│   │   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   │   ├── SecretName: *v1.JSON
+│   │   │   │   ├── SecretVersion: *v1.JSON
+│   │   │   │   ├── Store: *Object (4 properties)
+│   │   │   │   │   ├── Parameters: map[string]v1.JSON
+│   │   │   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   │   │   ├── ReferenceName: *string
+│   │   │   │   │   └── Type: *string
+│   │   │   │   └── Type: *string
+│   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   └── SecureString: *Object (3 properties)
+│   │   │       ├── PropertyBag: genruntime.PropertyBag
+│   │   │       ├── Type: *string
+│   │   │       └── Value: *genruntime.SecretReference
+│   │   ├── Password: *Object (3 properties)
+│   │   │   ├── AzureKeyVaultSecret: *Object (5 properties)
+│   │   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   │   ├── SecretName: *v1.JSON
+│   │   │   │   ├── SecretVersion: *v1.JSON
+│   │   │   │   ├── Store: *Object (4 properties)
+│   │   │   │   │   ├── Parameters: map[string]v1.JSON
+│   │   │   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   │   │   ├── ReferenceName: *string
+│   │   │   │   │   └── Type: *string
+│   │   │   │   └── Type: *string
+│   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   └── SecureString: *Object (3 properties)
+│   │   │       ├── PropertyBag: genruntime.PropertyBag
+│   │   │       ├── Type: *string
+│   │   │       └── Value: *genruntime.SecretReference
+│   │   ├── Port: *v1.JSON
+│   │   ├── PrivateKeyContent: *Object (3 properties)
+│   │   │   ├── AzureKeyVaultSecret: *Object (5 properties)
+│   │   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   │   ├── SecretName: *v1.JSON
+│   │   │   │   ├── SecretVersion: *v1.JSON
+│   │   │   │   ├── Store: *Object (4 properties)
+│   │   │   │   │   ├── Parameters: map[string]v1.JSON
+│   │   │   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   │   │   ├── ReferenceName: *string
+│   │   │   │   │   └── Type: *string
+│   │   │   │   └── Type: *string
+│   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   └── SecureString: *Object (3 properties)
+│   │   │       ├── PropertyBag: genruntime.PropertyBag
+│   │   │       ├── Type: *string
+│   │   │       └── Value: *genruntime.SecretReference
+│   │   ├── PrivateKeyPath: *v1.JSON
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   ├── SkipHostKeyValidation: *v1.JSON
+│   │   ├── Type: *string
+│   │   ├── UserName: *v1.JSON
+│   │   └── Version: *string
+│   └── PropertyBag: genruntime.PropertyBag
+└── Status: Object (8 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── Etag: *string
+    ├── Id: *string
+    ├── Name: *string
+    ├── Properties: *Object (19 properties)
+    │   ├── AdditionalProperties: map[string]v1.JSON
+    │   ├── Annotations: v1.JSON[]
+    │   ├── AuthenticationType: *string
+    │   ├── ConnectVia: *Object (4 properties)
+    │   │   ├── Parameters: map[string]v1.JSON
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   ├── ReferenceName: *string
+    │   │   └── Type: *string
+    │   ├── Description: *string
+    │   ├── EncryptedCredential: *string
+    │   ├── Host: *v1.JSON
+    │   ├── HostKeyFingerprint: *v1.JSON
+    │   ├── Parameters: map[string]Object (3 properties)
+    │   │   ├── DefaultValue: *v1.JSON
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   └── Type: *string
+    │   ├── PassPhrase: *Object (3 properties)
+    │   │   ├── AzureKeyVaultSecret: *Object (5 properties)
+    │   │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   │   ├── SecretName: *v1.JSON
+    │   │   │   ├── SecretVersion: *v1.JSON
+    │   │   │   ├── Store: *Object (4 properties)
+    │   │   │   │   ├── Parameters: map[string]v1.JSON
+    │   │   │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   │   │   ├── ReferenceName: *string
+    │   │   │   │   └── Type: *string
+    │   │   │   └── Type: *string
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   └── SecureString: *Object (2 properties)
+    │   │       ├── PropertyBag: genruntime.PropertyBag
+    │   │       └── Type: *string
+    │   ├── Password: *Object (3 properties)
+    │   │   ├── AzureKeyVaultSecret: *Object (5 properties)
+    │   │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   │   ├── SecretName: *v1.JSON
+    │   │   │   ├── SecretVersion: *v1.JSON
+    │   │   │   ├── Store: *Object (4 properties)
+    │   │   │   │   ├── Parameters: map[string]v1.JSON
+    │   │   │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   │   │   ├── ReferenceName: *string
+    │   │   │   │   └── Type: *string
+    │   │   │   └── Type: *string
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   └── SecureString: *Object (2 properties)
+    │   │       ├── PropertyBag: genruntime.PropertyBag
+    │   │       └── Type: *string
+    │   ├── Port: *v1.JSON
+    │   ├── PrivateKeyContent: *Object (3 properties)
+    │   │   ├── AzureKeyVaultSecret: *Object (5 properties)
+    │   │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   │   ├── SecretName: *v1.JSON
+    │   │   │   ├── SecretVersion: *v1.JSON
+    │   │   │   ├── Store: *Object (4 properties)
+    │   │   │   │   ├── Parameters: map[string]v1.JSON
+    │   │   │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   │   │   ├── ReferenceName: *string
+    │   │   │   │   └── Type: *string
+    │   │   │   └── Type: *string
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   └── SecureString: *Object (2 properties)
+    │   │       ├── PropertyBag: genruntime.PropertyBag
+    │   │       └── Type: *string
+    │   ├── PrivateKeyPath: *v1.JSON
+    │   ├── PropertyBag: genruntime.PropertyBag
+    │   ├── SkipHostKeyValidation: *v1.JSON
+    │   ├── Type: *string
+    │   ├── UserName: *v1.JSON
+    │   └── Version: *string
+    ├── PropertyBag: genruntime.PropertyBag
+    ├── SystemData: *Object (7 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *string
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   ├── LastModifiedByType: *string
+    │   └── PropertyBag: genruntime.PropertyBag
+    └── Type: *string
+
+FactoriesLinkedServiceSnowflakeV2: Resource
+├── Owner: datafactory/v20180601.Factory
+├── Spec: Object (6 properties)
+│   ├── AzureName: string
+│   ├── OperatorSpec: *Object (3 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── OriginalVersion: string
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── Properties: *Object (25 properties)
+│   │   ├── AccountIdentifier: *v1.JSON
+│   │   ├── AdditionalProperties: map[string]v1.JSON
+│   │   ├── Annotations: v1.JSON[]
+│   │   ├── AuthenticationType: *string
+│   │   ├── ClientId: *v1.JSON
+│   │   ├── ClientSecret: *Object (3 properties)
+│   │   │   ├── AzureKeyVaultSecret: *Object (5 properties)
+│   │   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   │   ├── SecretName: *v1.JSON
+│   │   │   │   ├── SecretVersion: *v1.JSON
+│   │   │   │   ├── Store: *Object (4 properties)
+│   │   │   │   │   ├── Parameters: map[string]v1.JSON
+│   │   │   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   │   │   ├── ReferenceName: *string
+│   │   │   │   │   └── Type: *string
+│   │   │   │   └── Type: *string
+│   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   └── SecureString: *Object (3 properties)
+│   │   │       ├── PropertyBag: genruntime.PropertyBag
+│   │   │       ├── Type: *string
+│   │   │       └── Value: *genruntime.SecretReference
+│   │   ├── ConnectVia: *Object (4 properties)
+│   │   │   ├── Parameters: map[string]v1.JSON
+│   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   ├── ReferenceName: *string
+│   │   │   └── Type: *string
+│   │   ├── Database: *v1.JSON
+│   │   ├── Description: *string
+│   │   ├── EncryptedCredential: *string
+│   │   ├── Host: *v1.JSON
+│   │   ├── Parameters: map[string]Object (3 properties)
+│   │   │   ├── DefaultValue: *v1.JSON
+│   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   └── Type: *string
+│   │   ├── Password: *Object (3 properties)
+│   │   │   ├── AzureKeyVaultSecret: *Object (5 properties)
+│   │   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   │   ├── SecretName: *v1.JSON
+│   │   │   │   ├── SecretVersion: *v1.JSON
+│   │   │   │   ├── Store: *Object (4 properties)
+│   │   │   │   │   ├── Parameters: map[string]v1.JSON
+│   │   │   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   │   │   ├── ReferenceName: *string
+│   │   │   │   │   └── Type: *string
+│   │   │   │   └── Type: *string
+│   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   └── SecureString: *Object (3 properties)
+│   │   │       ├── PropertyBag: genruntime.PropertyBag
+│   │   │       ├── Type: *string
+│   │   │       └── Value: *genruntime.SecretReference
+│   │   ├── PrivateKey: *Object (3 properties)
+│   │   │   ├── AzureKeyVaultSecret: *Object (5 properties)
+│   │   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   │   ├── SecretName: *v1.JSON
+│   │   │   │   ├── SecretVersion: *v1.JSON
+│   │   │   │   ├── Store: *Object (4 properties)
+│   │   │   │   │   ├── Parameters: map[string]v1.JSON
+│   │   │   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   │   │   ├── ReferenceName: *string
+│   │   │   │   │   └── Type: *string
+│   │   │   │   └── Type: *string
+│   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   └── SecureString: *Object (3 properties)
+│   │   │       ├── PropertyBag: genruntime.PropertyBag
+│   │   │       ├── Type: *string
+│   │   │       └── Value: *genruntime.SecretReference
+│   │   ├── PrivateKeyPassphrase: *Object (3 properties)
+│   │   │   ├── AzureKeyVaultSecret: *Object (5 properties)
+│   │   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   │   ├── SecretName: *v1.JSON
+│   │   │   │   ├── SecretVersion: *v1.JSON
+│   │   │   │   ├── Store: *Object (4 properties)
+│   │   │   │   │   ├── Parameters: map[string]v1.JSON
+│   │   │   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   │   │   ├── ReferenceName: *string
+│   │   │   │   │   └── Type: *string
+│   │   │   │   └── Type: *string
+│   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   └── SecureString: *Object (3 properties)
+│   │   │       ├── PropertyBag: genruntime.PropertyBag
+│   │   │       ├── Type: *string
+│   │   │       └── Value: *genruntime.SecretReference
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   ├── Role: *v1.JSON
+│   │   ├── Schema: *v1.JSON
+│   │   ├── Scope: *v1.JSON
+│   │   ├── TenantId: *v1.JSON
+│   │   ├── Type: *string
+│   │   ├── UseUtcTimestamps: *v1.JSON
+│   │   ├── User: *v1.JSON
+│   │   ├── Version: *string
+│   │   └── Warehouse: *v1.JSON
+│   └── PropertyBag: genruntime.PropertyBag
+└── Status: Object (8 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── Etag: *string
+    ├── Id: *string
+    ├── Name: *string
+    ├── Properties: *Object (25 properties)
+    │   ├── AccountIdentifier: *v1.JSON
+    │   ├── AdditionalProperties: map[string]v1.JSON
+    │   ├── Annotations: v1.JSON[]
+    │   ├── AuthenticationType: *string
+    │   ├── ClientId: *v1.JSON
+    │   ├── ClientSecret: *Object (3 properties)
+    │   │   ├── AzureKeyVaultSecret: *Object (5 properties)
+    │   │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   │   ├── SecretName: *v1.JSON
+    │   │   │   ├── SecretVersion: *v1.JSON
+    │   │   │   ├── Store: *Object (4 properties)
+    │   │   │   │   ├── Parameters: map[string]v1.JSON
+    │   │   │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   │   │   ├── ReferenceName: *string
+    │   │   │   │   └── Type: *string
+    │   │   │   └── Type: *string
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   └── SecureString: *Object (2 properties)
+    │   │       ├── PropertyBag: genruntime.PropertyBag
+    │   │       └── Type: *string
+    │   ├── ConnectVia: *Object (4 properties)
+    │   │   ├── Parameters: map[string]v1.JSON
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   ├── ReferenceName: *string
+    │   │   └── Type: *string
+    │   ├── Database: *v1.JSON
+    │   ├── Description: *string
+    │   ├── EncryptedCredential: *string
+    │   ├── Host: *v1.JSON
+    │   ├── Parameters: map[string]Object (3 properties)
+    │   │   ├── DefaultValue: *v1.JSON
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   └── Type: *string
+    │   ├── Password: *Object (3 properties)
+    │   │   ├── AzureKeyVaultSecret: *Object (5 properties)
+    │   │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   │   ├── SecretName: *v1.JSON
+    │   │   │   ├── SecretVersion: *v1.JSON
+    │   │   │   ├── Store: *Object (4 properties)
+    │   │   │   │   ├── Parameters: map[string]v1.JSON
+    │   │   │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   │   │   ├── ReferenceName: *string
+    │   │   │   │   └── Type: *string
+    │   │   │   └── Type: *string
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   └── SecureString: *Object (2 properties)
+    │   │       ├── PropertyBag: genruntime.PropertyBag
+    │   │       └── Type: *string
+    │   ├── PrivateKey: *Object (3 properties)
+    │   │   ├── AzureKeyVaultSecret: *Object (5 properties)
+    │   │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   │   ├── SecretName: *v1.JSON
+    │   │   │   ├── SecretVersion: *v1.JSON
+    │   │   │   ├── Store: *Object (4 properties)
+    │   │   │   │   ├── Parameters: map[string]v1.JSON
+    │   │   │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   │   │   ├── ReferenceName: *string
+    │   │   │   │   └── Type: *string
+    │   │   │   └── Type: *string
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   └── SecureString: *Object (2 properties)
+    │   │       ├── PropertyBag: genruntime.PropertyBag
+    │   │       └── Type: *string
+    │   ├── PrivateKeyPassphrase: *Object (3 properties)
+    │   │   ├── AzureKeyVaultSecret: *Object (5 properties)
+    │   │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   │   ├── SecretName: *v1.JSON
+    │   │   │   ├── SecretVersion: *v1.JSON
+    │   │   │   ├── Store: *Object (4 properties)
+    │   │   │   │   ├── Parameters: map[string]v1.JSON
+    │   │   │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   │   │   ├── ReferenceName: *string
+    │   │   │   │   └── Type: *string
+    │   │   │   └── Type: *string
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   └── SecureString: *Object (2 properties)
+    │   │       ├── PropertyBag: genruntime.PropertyBag
+    │   │       └── Type: *string
+    │   ├── PropertyBag: genruntime.PropertyBag
+    │   ├── Role: *v1.JSON
+    │   ├── Schema: *v1.JSON
+    │   ├── Scope: *v1.JSON
+    │   ├── TenantId: *v1.JSON
+    │   ├── Type: *string
+    │   ├── UseUtcTimestamps: *v1.JSON
+    │   ├── User: *v1.JSON
+    │   ├── Version: *string
+    │   └── Warehouse: *v1.JSON
+    ├── PropertyBag: genruntime.PropertyBag
+    ├── SystemData: *Object (7 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *string
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   ├── LastModifiedByType: *string
+    │   └── PropertyBag: genruntime.PropertyBag
+    └── Type: *string
+
+FactoriesLinkedServiceSqlServer: Resource
+├── Owner: datafactory/v20180601.Factory
+├── Spec: Object (6 properties)
+│   ├── AzureName: string
+│   ├── OperatorSpec: *Object (3 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── OriginalVersion: string
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── Properties: *Object (34 properties)
+│   │   ├── AdditionalProperties: map[string]v1.JSON
+│   │   ├── AlwaysEncryptedSettings: *Object (5 properties)
+│   │   │   ├── AlwaysEncryptedAkvAuthType: *string
+│   │   │   ├── Credential: *Object (4 properties)
+│   │   │   │   ├── AdditionalProperties: map[string]v1.JSON
+│   │   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   │   ├── ReferenceName: *string
+│   │   │   │   └── Type: *string
+│   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   ├── ServicePrincipalId: *v1.JSON
+│   │   │   └── ServicePrincipalKey: *Object (3 properties)
+│   │   │       ├── AzureKeyVaultSecret: *Object (5 properties)
+│   │   │       │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │       │   ├── SecretName: *v1.JSON
+│   │   │       │   ├── SecretVersion: *v1.JSON
+│   │   │       │   ├── Store: *Object (4 properties)
+│   │   │       │   │   ├── Parameters: map[string]v1.JSON
+│   │   │       │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │       │   │   ├── ReferenceName: *string
+│   │   │       │   │   └── Type: *string
+│   │   │       │   └── Type: *string
+│   │   │       ├── PropertyBag: genruntime.PropertyBag
+│   │   │       └── SecureString: *Object (3 properties)
+│   │   │           ├── PropertyBag: genruntime.PropertyBag
+│   │   │           ├── Type: *string
+│   │   │           └── Value: *genruntime.SecretReference
+│   │   ├── Annotations: v1.JSON[]
+│   │   ├── ApplicationIntent: *v1.JSON
+│   │   ├── AuthenticationType: *string
+│   │   ├── CommandTimeout: *v1.JSON
+│   │   ├── ConnectRetryCount: *v1.JSON
+│   │   ├── ConnectRetryInterval: *v1.JSON
+│   │   ├── ConnectTimeout: *v1.JSON
+│   │   ├── ConnectVia: *Object (4 properties)
+│   │   │   ├── Parameters: map[string]v1.JSON
+│   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   ├── ReferenceName: *string
+│   │   │   └── Type: *string
+│   │   ├── ConnectionString: *Object (3 properties)
+│   │   │   ├── AzureKeyVaultSecret: *Object (5 properties)
+│   │   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   │   ├── SecretName: *v1.JSON
+│   │   │   │   ├── SecretVersion: *v1.JSON
+│   │   │   │   ├── Store: *Object (4 properties)
+│   │   │   │   │   ├── Parameters: map[string]v1.JSON
+│   │   │   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   │   │   ├── ReferenceName: *string
+│   │   │   │   │   └── Type: *string
+│   │   │   │   └── Type: *string
+│   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   └── SecureString: *Object (3 properties)
+│   │   │       ├── PropertyBag: genruntime.PropertyBag
+│   │   │       ├── Type: *string
+│   │   │       └── Value: *genruntime.SecretReference
+│   │   ├── Credential: *Object (4 properties)
+│   │   │   ├── AdditionalProperties: map[string]v1.JSON
+│   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   ├── ReferenceName: *string
+│   │   │   └── Type: *string
+│   │   ├── Database: *v1.JSON
+│   │   ├── Description: *string
+│   │   ├── Encrypt: *v1.JSON
+│   │   ├── EncryptedCredential: *string
+│   │   ├── FailoverPartner: *v1.JSON
+│   │   ├── HostNameInCertificate: *v1.JSON
+│   │   ├── IntegratedSecurity: *v1.JSON
+│   │   ├── LoadBalanceTimeout: *v1.JSON
+│   │   ├── MaxPoolSize: *v1.JSON
+│   │   ├── MinPoolSize: *v1.JSON
+│   │   ├── MultiSubnetFailover: *v1.JSON
+│   │   ├── MultipleActiveResultSets: *v1.JSON
+│   │   ├── PacketSize: *v1.JSON
+│   │   ├── Parameters: map[string]Object (3 properties)
+│   │   │   ├── DefaultValue: *v1.JSON
+│   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   └── Type: *string
+│   │   ├── Password: *Object (3 properties)
+│   │   │   ├── AzureKeyVaultSecret: *Object (5 properties)
+│   │   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   │   ├── SecretName: *v1.JSON
+│   │   │   │   ├── SecretVersion: *v1.JSON
+│   │   │   │   ├── Store: *Object (4 properties)
+│   │   │   │   │   ├── Parameters: map[string]v1.JSON
+│   │   │   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   │   │   ├── ReferenceName: *string
+│   │   │   │   │   └── Type: *string
+│   │   │   │   └── Type: *string
+│   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   └── SecureString: *Object (3 properties)
+│   │   │       ├── PropertyBag: genruntime.PropertyBag
+│   │   │       ├── Type: *string
+│   │   │       └── Value: *genruntime.SecretReference
+│   │   ├── Pooling: *v1.JSON
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   ├── Server: *v1.JSON
+│   │   ├── TrustServerCertificate: *v1.JSON
+│   │   ├── Type: *string
+│   │   ├── UserName: *v1.JSON
+│   │   └── Version: *string
+│   └── PropertyBag: genruntime.PropertyBag
+└── Status: Object (8 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── Etag: *string
+    ├── Id: *string
+    ├── Name: *string
+    ├── Properties: *Object (33 properties)
+    │   ├── AdditionalProperties: map[string]v1.JSON
+    │   ├── AlwaysEncryptedSettings: *Object (5 properties)
+    │   │   ├── AlwaysEncryptedAkvAuthType: *string
+    │   │   ├── Credential: *Object (4 properties)
+    │   │   │   ├── AdditionalProperties: map[string]v1.JSON
+    │   │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   │   ├── ReferenceName: *string
+    │   │   │   └── Type: *string
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   ├── ServicePrincipalId: *v1.JSON
+    │   │   └── ServicePrincipalKey: *Object (3 properties)
+    │   │       ├── AzureKeyVaultSecret: *Object (5 properties)
+    │   │       │   ├── PropertyBag: genruntime.PropertyBag
+    │   │       │   ├── SecretName: *v1.JSON
+    │   │       │   ├── SecretVersion: *v1.JSON
+    │   │       │   ├── Store: *Object (4 properties)
+    │   │       │   │   ├── Parameters: map[string]v1.JSON
+    │   │       │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │       │   │   ├── ReferenceName: *string
+    │   │       │   │   └── Type: *string
+    │   │       │   └── Type: *string
+    │   │       ├── PropertyBag: genruntime.PropertyBag
+    │   │       └── SecureString: *Object (2 properties)
+    │   │           ├── PropertyBag: genruntime.PropertyBag
+    │   │           └── Type: *string
+    │   ├── Annotations: v1.JSON[]
+    │   ├── ApplicationIntent: *v1.JSON
+    │   ├── AuthenticationType: *string
+    │   ├── CommandTimeout: *v1.JSON
+    │   ├── ConnectRetryCount: *v1.JSON
+    │   ├── ConnectRetryInterval: *v1.JSON
+    │   ├── ConnectTimeout: *v1.JSON
+    │   ├── ConnectVia: *Object (4 properties)
+    │   │   ├── Parameters: map[string]v1.JSON
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   ├── ReferenceName: *string
+    │   │   └── Type: *string
+    │   ├── Credential: *Object (4 properties)
+    │   │   ├── AdditionalProperties: map[string]v1.JSON
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   ├── ReferenceName: *string
+    │   │   └── Type: *string
+    │   ├── Database: *v1.JSON
+    │   ├── Description: *string
+    │   ├── Encrypt: *v1.JSON
+    │   ├── EncryptedCredential: *string
+    │   ├── FailoverPartner: *v1.JSON
+    │   ├── HostNameInCertificate: *v1.JSON
+    │   ├── IntegratedSecurity: *v1.JSON
+    │   ├── LoadBalanceTimeout: *v1.JSON
+    │   ├── MaxPoolSize: *v1.JSON
+    │   ├── MinPoolSize: *v1.JSON
+    │   ├── MultiSubnetFailover: *v1.JSON
+    │   ├── MultipleActiveResultSets: *v1.JSON
+    │   ├── PacketSize: *v1.JSON
+    │   ├── Parameters: map[string]Object (3 properties)
+    │   │   ├── DefaultValue: *v1.JSON
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   └── Type: *string
+    │   ├── Password: *Object (3 properties)
+    │   │   ├── AzureKeyVaultSecret: *Object (5 properties)
+    │   │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   │   ├── SecretName: *v1.JSON
+    │   │   │   ├── SecretVersion: *v1.JSON
+    │   │   │   ├── Store: *Object (4 properties)
+    │   │   │   │   ├── Parameters: map[string]v1.JSON
+    │   │   │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   │   │   ├── ReferenceName: *string
+    │   │   │   │   └── Type: *string
+    │   │   │   └── Type: *string
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   └── SecureString: *Object (2 properties)
+    │   │       ├── PropertyBag: genruntime.PropertyBag
+    │   │       └── Type: *string
+    │   ├── Pooling: *v1.JSON
+    │   ├── PropertyBag: genruntime.PropertyBag
+    │   ├── Server: *v1.JSON
+    │   ├── TrustServerCertificate: *v1.JSON
+    │   ├── Type: *string
     │   ├── UserName: *v1.JSON
     │   └── Version: *string
     ├── PropertyBag: genruntime.PropertyBag

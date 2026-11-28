@@ -64,3 +64,4 @@ specification/notificationhubs
 specification/datafactory
 specification/synapse
 specification/machinelearningservices
+specification/netapp

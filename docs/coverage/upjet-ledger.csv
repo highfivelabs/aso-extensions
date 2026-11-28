@@ -185,31 +185,65 @@ datafactory.azure.hfl.dev/FactoriesAdfcdc,Microsoft.DataFactory/factories/adfcdc
 datafactory.azure.hfl.dev/FactoriesCredential,Microsoft.DataFactory/factories/credentials,conformance,,no Upjet resource,,,,,,,,
 datafactory.azure.hfl.dev/FactoriesDataflow,Microsoft.DataFactory/factories/dataflows,conformance,,no Upjet resource,,,,,,,,
 datafactory.azure.hfl.dev/FactoriesDatasetAvro,Microsoft.DataFactory/factories/datasets,conformance,azurerm_data_factory_custom_dataset,true,0,1,0,0,1,2,0,n/a (no provider path)
+datafactory.azure.hfl.dev/FactoriesDatasetAzureDataExplorerTable,Microsoft.DataFactory/factories/datasets,conformance,azurerm_data_factory_custom_dataset,true,0,1,0,0,1,2,0,n/a (no provider path)
 datafactory.azure.hfl.dev/FactoriesDatasetAzureDatabricksDeltaLakeDataset,Microsoft.DataFactory/factories/datasets,conformance,azurerm_data_factory_custom_dataset,true,0,1,0,0,1,2,0,n/a (no provider path)
+datafactory.azure.hfl.dev/FactoriesDatasetAzureMySqlTable,Microsoft.DataFactory/factories/datasets,conformance,azurerm_data_factory_custom_dataset,true,0,1,0,0,1,2,0,n/a (no provider path)
+datafactory.azure.hfl.dev/FactoriesDatasetAzurePostgreSqlTable,Microsoft.DataFactory/factories/datasets,conformance,azurerm_data_factory_custom_dataset,true,0,1,0,0,1,2,0,n/a (no provider path)
+datafactory.azure.hfl.dev/FactoriesDatasetAzureSearchIndex,Microsoft.DataFactory/factories/datasets,conformance,azurerm_data_factory_custom_dataset,true,0,1,0,0,1,2,0,n/a (no provider path)
 datafactory.azure.hfl.dev/FactoriesDatasetAzureSqlDWTable,Microsoft.DataFactory/factories/datasets,conformance,azurerm_data_factory_custom_dataset,true,0,1,0,0,1,2,0,n/a (no provider path)
+datafactory.azure.hfl.dev/FactoriesDatasetAzureSqlMITable,Microsoft.DataFactory/factories/datasets,conformance,azurerm_data_factory_custom_dataset,true,0,1,0,0,1,2,0,n/a (no provider path)
 datafactory.azure.hfl.dev/FactoriesDatasetAzureSqlTable,Microsoft.DataFactory/factories/datasets,conformance,azurerm_data_factory_custom_dataset,true,0,1,0,0,1,2,0,n/a (no provider path)
+datafactory.azure.hfl.dev/FactoriesDatasetAzureTable,Microsoft.DataFactory/factories/datasets,conformance,azurerm_data_factory_custom_dataset,true,0,1,0,0,1,2,0,n/a (no provider path)
 datafactory.azure.hfl.dev/FactoriesDatasetBinary,Microsoft.DataFactory/factories/datasets,conformance,azurerm_data_factory_custom_dataset,true,0,1,0,0,1,2,0,n/a (no provider path)
 datafactory.azure.hfl.dev/FactoriesDatasetCosmosDbSqlApiCollection,Microsoft.DataFactory/factories/datasets,conformance,azurerm_data_factory_custom_dataset,true,0,1,0,0,1,2,0,n/a (no provider path)
 datafactory.azure.hfl.dev/FactoriesDatasetDelimitedText,Microsoft.DataFactory/factories/datasets,conformance,azurerm_data_factory_custom_dataset,true,0,1,0,0,1,2,0,n/a (no provider path)
 datafactory.azure.hfl.dev/FactoriesDatasetExcel,Microsoft.DataFactory/factories/datasets,conformance,azurerm_data_factory_custom_dataset,true,0,1,0,0,1,2,0,n/a (no provider path)
 datafactory.azure.hfl.dev/FactoriesDatasetHttpFile,Microsoft.DataFactory/factories/datasets,conformance,azurerm_data_factory_custom_dataset,true,0,1,0,0,1,2,0,n/a (no provider path)
 datafactory.azure.hfl.dev/FactoriesDatasetJson,Microsoft.DataFactory/factories/datasets,conformance,azurerm_data_factory_custom_dataset,true,0,1,0,0,1,2,0,n/a (no provider path)
+datafactory.azure.hfl.dev/FactoriesDatasetMySqlTable,Microsoft.DataFactory/factories/datasets,conformance,azurerm_data_factory_custom_dataset,true,0,1,0,0,1,2,0,n/a (no provider path)
+datafactory.azure.hfl.dev/FactoriesDatasetOdbcTable,Microsoft.DataFactory/factories/datasets,conformance,azurerm_data_factory_custom_dataset,true,0,1,0,0,1,2,0,n/a (no provider path)
+datafactory.azure.hfl.dev/FactoriesDatasetOffice365Table,Microsoft.DataFactory/factories/datasets,conformance,azurerm_data_factory_custom_dataset,true,0,1,0,0,1,2,0,n/a (no provider path)
 datafactory.azure.hfl.dev/FactoriesDatasetOrc,Microsoft.DataFactory/factories/datasets,conformance,azurerm_data_factory_custom_dataset,true,0,1,0,0,1,2,0,n/a (no provider path)
 datafactory.azure.hfl.dev/FactoriesDatasetParquet,Microsoft.DataFactory/factories/datasets,conformance,azurerm_data_factory_custom_dataset,true,0,1,0,0,1,2,0,n/a (no provider path)
+datafactory.azure.hfl.dev/FactoriesDatasetPostgreSqlV2Table,Microsoft.DataFactory/factories/datasets,conformance,azurerm_data_factory_custom_dataset,true,0,1,0,0,1,2,0,n/a (no provider path)
 datafactory.azure.hfl.dev/FactoriesDatasetRestResource,Microsoft.DataFactory/factories/datasets,conformance,azurerm_data_factory_custom_dataset,true,0,1,0,0,1,2,0,n/a (no provider path)
+datafactory.azure.hfl.dev/FactoriesDatasetSalesforceV2Object,Microsoft.DataFactory/factories/datasets,conformance,azurerm_data_factory_custom_dataset,true,0,1,0,0,1,2,0,n/a (no provider path)
+datafactory.azure.hfl.dev/FactoriesDatasetSnowflakeV2Table,Microsoft.DataFactory/factories/datasets,conformance,azurerm_data_factory_custom_dataset,true,0,1,0,0,1,2,0,n/a (no provider path)
+datafactory.azure.hfl.dev/FactoriesDatasetSqlServerTable,Microsoft.DataFactory/factories/datasets,conformance,azurerm_data_factory_custom_dataset,true,0,1,0,0,1,2,0,n/a (no provider path)
 datafactory.azure.hfl.dev/FactoriesDatasetXml,Microsoft.DataFactory/factories/datasets,conformance,azurerm_data_factory_custom_dataset,true,0,1,0,0,1,2,0,n/a (no provider path)
 datafactory.azure.hfl.dev/FactoriesGlobalParameter,Microsoft.DataFactory/factories/globalParameters,conformance,,no Upjet resource,,,,,,,,
 datafactory.azure.hfl.dev/FactoriesIntegrationRuntime,Microsoft.DataFactory/factories/integrationRuntimes,conformance,,no Upjet resource,,,,,,,,
+datafactory.azure.hfl.dev/FactoriesLinkedServiceAmazonS3,Microsoft.DataFactory/factories/linkedservices,conformance,,no Upjet resource,,,,,,,,
+datafactory.azure.hfl.dev/FactoriesLinkedServiceAzureBatch,Microsoft.DataFactory/factories/linkedservices,conformance,,no Upjet resource,,,,,,,,
 datafactory.azure.hfl.dev/FactoriesLinkedServiceAzureBlobFS,Microsoft.DataFactory/factories/linkedservices,conformance,,no Upjet resource,,,,,,,,
 datafactory.azure.hfl.dev/FactoriesLinkedServiceAzureBlobStorage,Microsoft.DataFactory/factories/linkedservices,conformance,,no Upjet resource,,,,,,,,
+datafactory.azure.hfl.dev/FactoriesLinkedServiceAzureDataExplorer,Microsoft.DataFactory/factories/linkedservices,conformance,,no Upjet resource,,,,,,,,
 datafactory.azure.hfl.dev/FactoriesLinkedServiceAzureDatabricks,Microsoft.DataFactory/factories/linkedservices,conformance,,no Upjet resource,,,,,,,,
+datafactory.azure.hfl.dev/FactoriesLinkedServiceAzureFileStorage,Microsoft.DataFactory/factories/linkedservices,conformance,,no Upjet resource,,,,,,,,
+datafactory.azure.hfl.dev/FactoriesLinkedServiceAzureFunction,Microsoft.DataFactory/factories/linkedservices,conformance,,no Upjet resource,,,,,,,,
 datafactory.azure.hfl.dev/FactoriesLinkedServiceAzureKeyVault,Microsoft.DataFactory/factories/linkedservices,conformance,,no Upjet resource,,,,,,,,
+datafactory.azure.hfl.dev/FactoriesLinkedServiceAzureMLService,Microsoft.DataFactory/factories/linkedservices,conformance,,no Upjet resource,,,,,,,,
+datafactory.azure.hfl.dev/FactoriesLinkedServiceAzureMySql,Microsoft.DataFactory/factories/linkedservices,conformance,,no Upjet resource,,,,,,,,
+datafactory.azure.hfl.dev/FactoriesLinkedServiceAzurePostgreSql,Microsoft.DataFactory/factories/linkedservices,conformance,,no Upjet resource,,,,,,,,
+datafactory.azure.hfl.dev/FactoriesLinkedServiceAzureSearch,Microsoft.DataFactory/factories/linkedservices,conformance,,no Upjet resource,,,,,,,,
 datafactory.azure.hfl.dev/FactoriesLinkedServiceAzureSqlDW,Microsoft.DataFactory/factories/linkedservices,conformance,,no Upjet resource,,,,,,,,
 datafactory.azure.hfl.dev/FactoriesLinkedServiceAzureSqlDatabase,Microsoft.DataFactory/factories/linkedservices,conformance,,no Upjet resource,,,,,,,,
+datafactory.azure.hfl.dev/FactoriesLinkedServiceAzureSqlMI,Microsoft.DataFactory/factories/linkedservices,conformance,,no Upjet resource,,,,,,,,
 datafactory.azure.hfl.dev/FactoriesLinkedServiceAzureSynapseArtifacts,Microsoft.DataFactory/factories/linkedservices,conformance,,no Upjet resource,,,,,,,,
+datafactory.azure.hfl.dev/FactoriesLinkedServiceAzureTableStorage,Microsoft.DataFactory/factories/linkedservices,conformance,,no Upjet resource,,,,,,,,
 datafactory.azure.hfl.dev/FactoriesLinkedServiceCosmosDb,Microsoft.DataFactory/factories/linkedservices,conformance,,no Upjet resource,,,,,,,,
+datafactory.azure.hfl.dev/FactoriesLinkedServiceFileServer,Microsoft.DataFactory/factories/linkedservices,conformance,,no Upjet resource,,,,,,,,
+datafactory.azure.hfl.dev/FactoriesLinkedServiceGoogleCloudStorage,Microsoft.DataFactory/factories/linkedservices,conformance,,no Upjet resource,,,,,,,,
 datafactory.azure.hfl.dev/FactoriesLinkedServiceHttpServer,Microsoft.DataFactory/factories/linkedservices,conformance,,no Upjet resource,,,,,,,,
+datafactory.azure.hfl.dev/FactoriesLinkedServiceMySql,Microsoft.DataFactory/factories/linkedservices,conformance,,no Upjet resource,,,,,,,,
+datafactory.azure.hfl.dev/FactoriesLinkedServiceOdbc,Microsoft.DataFactory/factories/linkedservices,conformance,,no Upjet resource,,,,,,,,
+datafactory.azure.hfl.dev/FactoriesLinkedServiceOffice365,Microsoft.DataFactory/factories/linkedservices,conformance,,no Upjet resource,,,,,,,,
+datafactory.azure.hfl.dev/FactoriesLinkedServicePostgreSqlV2,Microsoft.DataFactory/factories/linkedservices,conformance,,no Upjet resource,,,,,,,,
 datafactory.azure.hfl.dev/FactoriesLinkedServiceRestService,Microsoft.DataFactory/factories/linkedservices,conformance,,no Upjet resource,,,,,,,,
+datafactory.azure.hfl.dev/FactoriesLinkedServiceSalesforceV2,Microsoft.DataFactory/factories/linkedservices,conformance,,no Upjet resource,,,,,,,,
+datafactory.azure.hfl.dev/FactoriesLinkedServiceSftp,Microsoft.DataFactory/factories/linkedservices,conformance,,no Upjet resource,,,,,,,,
+datafactory.azure.hfl.dev/FactoriesLinkedServiceSnowflakeV2,Microsoft.DataFactory/factories/linkedservices,conformance,,no Upjet resource,,,,,,,,
+datafactory.azure.hfl.dev/FactoriesLinkedServiceSqlServer,Microsoft.DataFactory/factories/linkedservices,conformance,,no Upjet resource,,,,,,,,
 datafactory.azure.hfl.dev/FactoriesManagedVirtualNetwork,Microsoft.DataFactory/factories/managedVirtualNetworks,conformance,,no Upjet resource,,,,,,,,
 datafactory.azure.hfl.dev/FactoriesManagedVirtualNetworksManagedPrivateEndpoint,Microsoft.DataFactory/factories/managedVirtualNetworks/managedPrivateEndpoints,conformance,azurerm_data_factory_managed_private_endpoint,true,1,1,0,0,0,1,0,n/a (provider)
 datafactory.azure.hfl.dev/FactoriesPipeline,Microsoft.DataFactory/factories/pipelines,conformance,azurerm_data_factory_pipeline,true,0,1,0,0,0,1,0,n/a (no provider path)
@@ -375,6 +409,18 @@ management.azure.hfl.dev/ManagementGroupsSetting,Microsoft.Management/management
 management.azure.hfl.dev/ManagementGroupsSubscription,Microsoft.Management/managementGroups/subscriptions,conformance,azurerm_management_group_subscription_association,true,0,2,0,0,0,1,0,n/a (custom)
 management.azure.hfl.dev/ServiceGroup,Microsoft.Management/serviceGroups,conformance,,no Upjet resource,,,,,,,,
 monitor.azure.hfl.dev/PipelineGroup,Microsoft.Monitor/pipelineGroups,kind test (TestMonitorPipelineGroup),,no Upjet resource,,,,,,,,
+netapp.azure.hfl.dev/NetAppAccount,Microsoft.NetApp/netAppAccounts,conformance,azurerm_netapp_account,true,1,1,0,0,0,2,0,agrees
+netapp.azure.hfl.dev/NetAppAccountsBackupPolicy,Microsoft.NetApp/netAppAccounts/backupPolicies,conformance,azurerm_netapp_backup_policy,false,0,0,0,0,0,0,0,agrees
+netapp.azure.hfl.dev/NetAppAccountsBackupVault,Microsoft.NetApp/netAppAccounts/backupVaults,conformance,azurerm_netapp_backup_vault,false,0,0,0,0,0,0,0,agrees
+netapp.azure.hfl.dev/NetAppAccountsBackupVaultsBackup,Microsoft.NetApp/netAppAccounts/backupVaults/backups,conformance,,no Upjet resource,,,,,,,,
+netapp.azure.hfl.dev/NetAppAccountsCapacityPool,Microsoft.NetApp/netAppAccounts/capacityPools,conformance,azurerm_netapp_pool,true,0,2,0,0,0,1,1,agrees
+netapp.azure.hfl.dev/NetAppAccountsCapacityPoolsVolume,Microsoft.NetApp/netAppAccounts/capacityPools/volumes,conformance,,no Upjet resource,,,,,,,,
+netapp.azure.hfl.dev/NetAppAccountsCapacityPoolsVolumesBucket,Microsoft.NetApp/netAppAccounts/capacityPools/volumes/buckets,conformance,,no Upjet resource,,,,,,,,
+netapp.azure.hfl.dev/NetAppAccountsCapacityPoolsVolumesSnapshot,Microsoft.NetApp/netAppAccounts/capacityPools/volumes/snapshots,conformance,azurerm_netapp_snapshot;azurerm_netapp_volume,true,0,4,0,0,7,3,0,differs
+netapp.azure.hfl.dev/NetAppAccountsCapacityPoolsVolumesSubvolume,Microsoft.NetApp/netAppAccounts/capacityPools/volumes/subvolumes,conformance,,no Upjet resource,,,,,,,,
+netapp.azure.hfl.dev/NetAppAccountsCapacityPoolsVolumesVolumeQuotaRule,Microsoft.NetApp/netAppAccounts/capacityPools/volumes/volumeQuotaRules,conformance,,no Upjet resource,,,,,,,,
+netapp.azure.hfl.dev/NetAppAccountsSnapshotPolicy,Microsoft.NetApp/netAppAccounts/snapshotPolicies,conformance,azurerm_netapp_snapshot_policy,true,0,2,0,0,0,2,1,agrees
+netapp.azure.hfl.dev/NetAppAccountsVolumeGroup,Microsoft.NetApp/netAppAccounts/volumeGroups,conformance,azurerm_netapp_volume_group_oracle,false,0,0,0,0,0,0,0,agrees
 network.azure.hfl.dev/ApplicationGateway,Microsoft.Network/applicationGateways,conformance,azurerm_application_gateway,true,4,1,0,0,0,2,1,agrees
 network.azure.hfl.dev/ApplicationSecurityGroupsAddressPrefixSet,Microsoft.Network/applicationSecurityGroups/addressPrefixSets,conformance,,no Upjet resource,,,,,,,,
 network.azure.hfl.dev/DdosCustomPolicy,Microsoft.Network/ddosCustomPolicies,conformance,,no Upjet resource,,,,,,,,
@@ -421,6 +467,7 @@ network.azure.hfl.dev/NetworkManagersSecurityUserConfiguration,Microsoft.Network
 network.azure.hfl.dev/NetworkManagersSecurityUserRule,Microsoft.Network/networkManagers/securityUserConfigurations/ruleCollections/rules,conformance,,no Upjet resource,,,,,,,,
 network.azure.hfl.dev/NetworkManagersSecurityUserRuleCollection,Microsoft.Network/networkManagers/securityUserConfigurations/ruleCollections,conformance,,no Upjet resource,,,,,,,,
 network.azure.hfl.dev/NetworkManagersVerifierWorkspace,Microsoft.Network/networkManagers/verifierWorkspaces,conformance,azurerm_network_manager_verifier_workspace,true,0,1,0,0,0,1,0,n/a (no provider path)
+network.azure.hfl.dev/NetworkProfile,Microsoft.Network/networkProfiles,conformance,azurerm_network_profile,true,1,1,0,0,0,2,0,agrees
 network.azure.hfl.dev/NetworkSecurityPerimeter,Microsoft.Network/networkSecurityPerimeters,conformance,,no Upjet resource,,,,,,,,
 network.azure.hfl.dev/NetworkSecurityPerimetersLink,Microsoft.Network/networkSecurityPerimeters/links,conformance,,no Upjet resource,,,,,,,,
 network.azure.hfl.dev/NetworkSecurityPerimetersLoggingConfiguration,Microsoft.Network/networkSecurityPerimeters/loggingConfigurations,conformance,,no Upjet resource,,,,,,,,

@@ -9,11 +9,23 @@ FactoriesDataflowExtension: Object (0 properties)
 
 FactoriesDatasetAvroExtension: Object (0 properties)
 
+FactoriesDatasetAzureDataExplorerTableExtension: Object (0 properties)
+
 FactoriesDatasetAzureDatabricksDeltaLakeDatasetExtension: Object (0 properties)
+
+FactoriesDatasetAzureMySqlTableExtension: Object (0 properties)
+
+FactoriesDatasetAzurePostgreSqlTableExtension: Object (0 properties)
+
+FactoriesDatasetAzureSearchIndexExtension: Object (0 properties)
 
 FactoriesDatasetAzureSqlDWTableExtension: Object (0 properties)
 
+FactoriesDatasetAzureSqlMITableExtension: Object (0 properties)
+
 FactoriesDatasetAzureSqlTableExtension: Object (0 properties)
+
+FactoriesDatasetAzureTableExtension: Object (0 properties)
 
 FactoriesDatasetBinaryExtension: Object (0 properties)
 
@@ -27,11 +39,25 @@ FactoriesDatasetHttpFileExtension: Object (0 properties)
 
 FactoriesDatasetJsonExtension: Object (0 properties)
 
+FactoriesDatasetMySqlTableExtension: Object (0 properties)
+
+FactoriesDatasetOdbcTableExtension: Object (0 properties)
+
+FactoriesDatasetOffice365TableExtension: Object (0 properties)
+
 FactoriesDatasetOrcExtension: Object (0 properties)
 
 FactoriesDatasetParquetExtension: Object (0 properties)
 
+FactoriesDatasetPostgreSqlV2TableExtension: Object (0 properties)
+
 FactoriesDatasetRestResourceExtension: Object (0 properties)
+
+FactoriesDatasetSalesforceV2ObjectExtension: Object (0 properties)
+
+FactoriesDatasetSnowflakeV2TableExtension: Object (0 properties)
+
+FactoriesDatasetSqlServerTableExtension: Object (0 properties)
 
 FactoriesDatasetXmlExtension: Object (0 properties)
 
@@ -39,25 +65,67 @@ FactoriesGlobalParameterExtension: Object (0 properties)
 
 FactoriesIntegrationRuntimeExtension: Object (0 properties)
 
+FactoriesLinkedServiceAmazonS3Extension: Object (0 properties)
+
+FactoriesLinkedServiceAzureBatchExtension: Object (0 properties)
+
 FactoriesLinkedServiceAzureBlobFSExtension: Object (0 properties)
 
 FactoriesLinkedServiceAzureBlobStorageExtension: Object (0 properties)
 
+FactoriesLinkedServiceAzureDataExplorerExtension: Object (0 properties)
+
 FactoriesLinkedServiceAzureDatabricksExtension: Object (0 properties)
 
+FactoriesLinkedServiceAzureFileStorageExtension: Object (0 properties)
+
+FactoriesLinkedServiceAzureFunctionExtension: Object (0 properties)
+
 FactoriesLinkedServiceAzureKeyVaultExtension: Object (0 properties)
+
+FactoriesLinkedServiceAzureMLServiceExtension: Object (0 properties)
+
+FactoriesLinkedServiceAzureMySqlExtension: Object (0 properties)
+
+FactoriesLinkedServiceAzurePostgreSqlExtension: Object (0 properties)
+
+FactoriesLinkedServiceAzureSearchExtension: Object (0 properties)
 
 FactoriesLinkedServiceAzureSqlDWExtension: Object (0 properties)
 
 FactoriesLinkedServiceAzureSqlDatabaseExtension: Object (0 properties)
 
+FactoriesLinkedServiceAzureSqlMIExtension: Object (0 properties)
+
 FactoriesLinkedServiceAzureSynapseArtifactsExtension: Object (0 properties)
+
+FactoriesLinkedServiceAzureTableStorageExtension: Object (0 properties)
 
 FactoriesLinkedServiceCosmosDbExtension: Object (0 properties)
 
+FactoriesLinkedServiceFileServerExtension: Object (0 properties)
+
+FactoriesLinkedServiceGoogleCloudStorageExtension: Object (0 properties)
+
 FactoriesLinkedServiceHttpServerExtension: Object (0 properties)
 
+FactoriesLinkedServiceMySqlExtension: Object (0 properties)
+
+FactoriesLinkedServiceOdbcExtension: Object (0 properties)
+
+FactoriesLinkedServiceOffice365Extension: Object (0 properties)
+
+FactoriesLinkedServicePostgreSqlV2Extension: Object (0 properties)
+
 FactoriesLinkedServiceRestServiceExtension: Object (0 properties)
+
+FactoriesLinkedServiceSalesforceV2Extension: Object (0 properties)
+
+FactoriesLinkedServiceSftpExtension: Object (0 properties)
+
+FactoriesLinkedServiceSnowflakeV2Extension: Object (0 properties)
+
+FactoriesLinkedServiceSqlServerExtension: Object (0 properties)
 
 FactoriesManagedVirtualNetworkExtension: Object (0 properties)
 

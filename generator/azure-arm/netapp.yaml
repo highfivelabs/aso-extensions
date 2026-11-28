@@ -1,0 +1,76 @@
+# Azure NetApp Files (Microsoft.NetApp, 2026-08-01, the newest stable
+# version; docs/coverage/foundation.md row t21a, docs/plan.md f93): ASO has
+# no netapp group. An account (its Active Directory connections and
+# encryption), capacity pools, volumes and their snapshots, subvolumes,
+# quota rules and buckets, snapshot and backup policies, backup vaults and
+# their backups, and volume groups. Owned by ASO's ResourceGroup, then by
+# each other.
+#
+# Not exported: capacityPools/caches (new: a cache of an on-premises ONTAP
+# volume, its peering made by POSTs; later in the row).
+typeFilters:
+  - action: include
+    group: netapp
+    version: v20260801
+    because: the newest stable version (ASO has no netapp group)
+  - action: prune
+    group: netapp
+    because: every other version is left alone
+groupModelConfiguration:
+  2026-08-01:
+    NetAppAccount:
+      $exportAs: NetAppAccount
+      $supportedFrom: v0.1.0
+    NetAppAccounts_CapacityPool:
+      $exportAs: NetAppAccountsCapacityPool
+      $supportedFrom: v0.1.0
+    NetAppAccounts_CapacityPools_Volume:
+      $exportAs: NetAppAccountsCapacityPoolsVolume
+      $supportedFrom: v0.1.0
+    NetAppAccounts_CapacityPools_Volumes_Snapshot:
+      $exportAs: NetAppAccountsCapacityPoolsVolumesSnapshot
+      $supportedFrom: v0.1.0
+    NetAppAccounts_CapacityPools_Volumes_Subvolume:
+      $exportAs: NetAppAccountsCapacityPoolsVolumesSubvolume
+      $supportedFrom: v0.1.0
+    NetAppAccounts_CapacityPools_Volumes_VolumeQuotaRule:
+      $exportAs: NetAppAccountsCapacityPoolsVolumesVolumeQuotaRule
+      $supportedFrom: v0.1.0
+    NetAppAccounts_CapacityPools_Volumes_Bucket:
+      $exportAs: NetAppAccountsCapacityPoolsVolumesBucket
+      $supportedFrom: v0.1.0
+    NetAppAccounts_SnapshotPolicy:
+      $exportAs: NetAppAccountsSnapshotPolicy
+      $supportedFrom: v0.1.0
+    NetAppAccounts_BackupPolicy:
+      $exportAs: NetAppAccountsBackupPolicy
+      $supportedFrom: v0.1.0
+    NetAppAccounts_BackupVault:
+      $exportAs: NetAppAccountsBackupVault
+      $supportedFrom: v0.1.0
+    NetAppAccounts_BackupVaults_Backup:
+      $exportAs: NetAppAccountsBackupVaultsBackup
+      $supportedFrom: v0.1.0
+    NetAppAccounts_VolumeGroup:
+      $exportAs: NetAppAccountsVolumeGroup
+      $supportedFrom: v0.1.0
+    VolumeSnapshotProperties:
+      SnapshotPolicyId:
+        $referenceType: arm # a volume's snapshot policy (our NetAppAccountsSnapshotPolicy, or an ARM ID; autolabel wrote simple, reviewed)
+    ReplicationObject:
+      RemoteVolumeResourceId:
+        $referenceType: arm # the source volume a replica follows (autolabel, reviewed)
+    VolumeProperties:
+      CapacityPoolResourceId:
+        $referenceType: arm # the pool of a volume made in a volume group (autolabel, reviewed)
+      KeyVaultPrivateEndpointResourceId:
+        $referenceType: arm # the private endpoint a volume reaches its customer-managed key's vault through (autolabel, reviewed)
+      SubnetId:
+        $referenceType: arm # the delegated subnet a volume is in (ASO's VirtualNetworksSubnet, or an ARM ID; Upjet's azurerm_netapp_volume subnet_id)
+      ProximityPlacementGroup:
+        $referenceType: arm # the proximity placement group of an application volume group's volume (our ProximityPlacementGroup, or an ARM ID)
+      CreationToken:
+        $importSecretMode: never # the volume's export path, not a secret (autolabel wrote required, reviewed)
+    EncryptionIdentity:
+      UserAssignedIdentity:
+        $referenceType: arm # the user-assigned identity an account reaches its key vault as (as ASO's storage account encryption identity; autolabel wrote simple, reviewed)

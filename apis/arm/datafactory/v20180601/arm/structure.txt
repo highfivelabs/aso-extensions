@@ -1001,6 +1001,84 @@ FactoriesDatasetAvro_Spec: Object (2 properties)
                 └── Type: Enum (1 value)
                     └── "SftpLocation"
 
+FactoriesDatasetAzureDataExplorerTable_STATUS: Object (6 properties)
+├── Etag: *string
+├── Id: *string
+├── Name: *string
+├── Properties: *Object (10 properties)
+│   ├── AdditionalProperties: map[string]v1.JSON
+│   ├── Annotations: v1.JSON[]
+│   ├── Description: *string
+│   ├── Folder: *Object (1 property)
+│   │   └── Name: *string
+│   ├── LinkedServiceName: *Object (3 properties)
+│   │   ├── Parameters: map[string]v1.JSON
+│   │   ├── ReferenceName: *string
+│   │   └── Type: *Enum (1 value)
+│   │       └── "LinkedServiceReference"
+│   ├── Parameters: map[string]Object (2 properties)
+│   │   ├── DefaultValue: *v1.JSON
+│   │   └── Type: *Enum (7 values)
+│   │       ├── "Array"
+│   │       ├── "Bool"
+│   │       ├── "Float"
+│   │       ├── "Int"
+│   │       ├── "Object"
+│   │       ├── "SecureString"
+│   │       └── "String"
+│   ├── Schema: *v1.JSON
+│   ├── Structure: *v1.JSON
+│   ├── Type: *Enum (1 value)
+│   │   └── "AzureDataExplorerTable"
+│   └── TypeProperties: *Object (1 property)
+│       └── Table: *v1.JSON
+├── SystemData: *Object (6 properties)
+│   ├── CreatedAt: *string
+│   ├── CreatedBy: *string
+│   ├── CreatedByType: *Enum (4 values)
+│   │   ├── "Application"
+│   │   ├── "Key"
+│   │   ├── "ManagedIdentity"
+│   │   └── "User"
+│   ├── LastModifiedAt: *string
+│   ├── LastModifiedBy: *string
+│   └── LastModifiedByType: *Enum (4 values)
+│       ├── "Application"
+│       ├── "Key"
+│       ├── "ManagedIdentity"
+│       └── "User"
+└── Type: *string
+
+FactoriesDatasetAzureDataExplorerTable_Spec: Object (2 properties)
+├── Name: string
+└── Properties: *Object (10 properties)
+    ├── AdditionalProperties: map[string]v1.JSON
+    ├── Annotations: v1.JSON[]
+    ├── Description: *string
+    ├── Folder: *Object (1 property)
+    │   └── Name: *string
+    ├── LinkedServiceName: *Object (3 properties)
+    │   ├── Parameters: map[string]v1.JSON
+    │   ├── ReferenceName: *string
+    │   └── Type: *Enum (1 value)
+    │       └── "LinkedServiceReference"
+    ├── Parameters: map[string]Object (2 properties)
+    │   ├── DefaultValue: *v1.JSON
+    │   └── Type: *Enum (7 values)
+    │       ├── "Array"
+    │       ├── "Bool"
+    │       ├── "Float"
+    │       ├── "Int"
+    │       ├── "Object"
+    │       ├── "SecureString"
+    │       └── "String"
+    ├── Schema: *v1.JSON
+    ├── Structure: *v1.JSON
+    ├── Type: *Enum (1 value)
+    │   └── "AzureDataExplorerTable"
+    └── TypeProperties: *Object (1 property)
+        └── Table: *v1.JSON
+
 FactoriesDatasetAzureDatabricksDeltaLakeDataset_STATUS: Object (6 properties)
 ├── Etag: *string
 ├── Id: *string
@@ -1081,6 +1159,246 @@ FactoriesDatasetAzureDatabricksDeltaLakeDataset_Spec: Object (2 properties)
         ├── Database: *v1.JSON
         └── Table: *v1.JSON
 
+FactoriesDatasetAzureMySqlTable_STATUS: Object (6 properties)
+├── Etag: *string
+├── Id: *string
+├── Name: *string
+├── Properties: *Object (10 properties)
+│   ├── AdditionalProperties: map[string]v1.JSON
+│   ├── Annotations: v1.JSON[]
+│   ├── Description: *string
+│   ├── Folder: *Object (1 property)
+│   │   └── Name: *string
+│   ├── LinkedServiceName: *Object (3 properties)
+│   │   ├── Parameters: map[string]v1.JSON
+│   │   ├── ReferenceName: *string
+│   │   └── Type: *Enum (1 value)
+│   │       └── "LinkedServiceReference"
+│   ├── Parameters: map[string]Object (2 properties)
+│   │   ├── DefaultValue: *v1.JSON
+│   │   └── Type: *Enum (7 values)
+│   │       ├── "Array"
+│   │       ├── "Bool"
+│   │       ├── "Float"
+│   │       ├── "Int"
+│   │       ├── "Object"
+│   │       ├── "SecureString"
+│   │       └── "String"
+│   ├── Schema: *v1.JSON
+│   ├── Structure: *v1.JSON
+│   ├── Type: *Enum (1 value)
+│   │   └── "AzureMySqlTable"
+│   └── TypeProperties: *Object (2 properties)
+│       ├── Table: *v1.JSON
+│       └── TableName: *v1.JSON
+├── SystemData: *Object (6 properties)
+│   ├── CreatedAt: *string
+│   ├── CreatedBy: *string
+│   ├── CreatedByType: *Enum (4 values)
+│   │   ├── "Application"
+│   │   ├── "Key"
+│   │   ├── "ManagedIdentity"
+│   │   └── "User"
+│   ├── LastModifiedAt: *string
+│   ├── LastModifiedBy: *string
+│   └── LastModifiedByType: *Enum (4 values)
+│       ├── "Application"
+│       ├── "Key"
+│       ├── "ManagedIdentity"
+│       └── "User"
+└── Type: *string
+
+FactoriesDatasetAzureMySqlTable_Spec: Object (2 properties)
+├── Name: string
+└── Properties: *Object (10 properties)
+    ├── AdditionalProperties: map[string]v1.JSON
+    ├── Annotations: v1.JSON[]
+    ├── Description: *string
+    ├── Folder: *Object (1 property)
+    │   └── Name: *string
+    ├── LinkedServiceName: *Object (3 properties)
+    │   ├── Parameters: map[string]v1.JSON
+    │   ├── ReferenceName: *string
+    │   └── Type: *Enum (1 value)
+    │       └── "LinkedServiceReference"
+    ├── Parameters: map[string]Object (2 properties)
+    │   ├── DefaultValue: *v1.JSON
+    │   └── Type: *Enum (7 values)
+    │       ├── "Array"
+    │       ├── "Bool"
+    │       ├── "Float"
+    │       ├── "Int"
+    │       ├── "Object"
+    │       ├── "SecureString"
+    │       └── "String"
+    ├── Schema: *v1.JSON
+    ├── Structure: *v1.JSON
+    ├── Type: *Enum (1 value)
+    │   └── "AzureMySqlTable"
+    └── TypeProperties: *Object (2 properties)
+        ├── Table: *v1.JSON
+        └── TableName: *v1.JSON
+
+FactoriesDatasetAzurePostgreSqlTable_STATUS: Object (6 properties)
+├── Etag: *string
+├── Id: *string
+├── Name: *string
+├── Properties: *Object (10 properties)
+│   ├── AdditionalProperties: map[string]v1.JSON
+│   ├── Annotations: v1.JSON[]
+│   ├── Description: *string
+│   ├── Folder: *Object (1 property)
+│   │   └── Name: *string
+│   ├── LinkedServiceName: *Object (3 properties)
+│   │   ├── Parameters: map[string]v1.JSON
+│   │   ├── ReferenceName: *string
+│   │   └── Type: *Enum (1 value)
+│   │       └── "LinkedServiceReference"
+│   ├── Parameters: map[string]Object (2 properties)
+│   │   ├── DefaultValue: *v1.JSON
+│   │   └── Type: *Enum (7 values)
+│   │       ├── "Array"
+│   │       ├── "Bool"
+│   │       ├── "Float"
+│   │       ├── "Int"
+│   │       ├── "Object"
+│   │       ├── "SecureString"
+│   │       └── "String"
+│   ├── Schema: *v1.JSON
+│   ├── Structure: *v1.JSON
+│   ├── Type: *Enum (1 value)
+│   │   └── "AzurePostgreSqlTable"
+│   └── TypeProperties: *Object (3 properties)
+│       ├── Schema: *v1.JSON
+│       ├── Table: *v1.JSON
+│       └── TableName: *v1.JSON
+├── SystemData: *Object (6 properties)
+│   ├── CreatedAt: *string
+│   ├── CreatedBy: *string
+│   ├── CreatedByType: *Enum (4 values)
+│   │   ├── "Application"
+│   │   ├── "Key"
+│   │   ├── "ManagedIdentity"
+│   │   └── "User"
+│   ├── LastModifiedAt: *string
+│   ├── LastModifiedBy: *string
+│   └── LastModifiedByType: *Enum (4 values)
+│       ├── "Application"
+│       ├── "Key"
+│       ├── "ManagedIdentity"
+│       └── "User"
+└── Type: *string
+
+FactoriesDatasetAzurePostgreSqlTable_Spec: Object (2 properties)
+├── Name: string
+└── Properties: *Object (10 properties)
+    ├── AdditionalProperties: map[string]v1.JSON
+    ├── Annotations: v1.JSON[]
+    ├── Description: *string
+    ├── Folder: *Object (1 property)
+    │   └── Name: *string
+    ├── LinkedServiceName: *Object (3 properties)
+    │   ├── Parameters: map[string]v1.JSON
+    │   ├── ReferenceName: *string
+    │   └── Type: *Enum (1 value)
+    │       └── "LinkedServiceReference"
+    ├── Parameters: map[string]Object (2 properties)
+    │   ├── DefaultValue: *v1.JSON
+    │   └── Type: *Enum (7 values)
+    │       ├── "Array"
+    │       ├── "Bool"
+    │       ├── "Float"
+    │       ├── "Int"
+    │       ├── "Object"
+    │       ├── "SecureString"
+    │       └── "String"
+    ├── Schema: *v1.JSON
+    ├── Structure: *v1.JSON
+    ├── Type: *Enum (1 value)
+    │   └── "AzurePostgreSqlTable"
+    └── TypeProperties: *Object (3 properties)
+        ├── Schema: *v1.JSON
+        ├── Table: *v1.JSON
+        └── TableName: *v1.JSON
+
+FactoriesDatasetAzureSearchIndex_STATUS: Object (6 properties)
+├── Etag: *string
+├── Id: *string
+├── Name: *string
+├── Properties: *Object (10 properties)
+│   ├── AdditionalProperties: map[string]v1.JSON
+│   ├── Annotations: v1.JSON[]
+│   ├── Description: *string
+│   ├── Folder: *Object (1 property)
+│   │   └── Name: *string
+│   ├── LinkedServiceName: *Object (3 properties)
+│   │   ├── Parameters: map[string]v1.JSON
+│   │   ├── ReferenceName: *string
+│   │   └── Type: *Enum (1 value)
+│   │       └── "LinkedServiceReference"
+│   ├── Parameters: map[string]Object (2 properties)
+│   │   ├── DefaultValue: *v1.JSON
+│   │   └── Type: *Enum (7 values)
+│   │       ├── "Array"
+│   │       ├── "Bool"
+│   │       ├── "Float"
+│   │       ├── "Int"
+│   │       ├── "Object"
+│   │       ├── "SecureString"
+│   │       └── "String"
+│   ├── Schema: *v1.JSON
+│   ├── Structure: *v1.JSON
+│   ├── Type: *Enum (1 value)
+│   │   └── "AzureSearchIndex"
+│   └── TypeProperties: *Object (1 property)
+│       └── IndexName: *v1.JSON
+├── SystemData: *Object (6 properties)
+│   ├── CreatedAt: *string
+│   ├── CreatedBy: *string
+│   ├── CreatedByType: *Enum (4 values)
+│   │   ├── "Application"
+│   │   ├── "Key"
+│   │   ├── "ManagedIdentity"
+│   │   └── "User"
+│   ├── LastModifiedAt: *string
+│   ├── LastModifiedBy: *string
+│   └── LastModifiedByType: *Enum (4 values)
+│       ├── "Application"
+│       ├── "Key"
+│       ├── "ManagedIdentity"
+│       └── "User"
+└── Type: *string
+
+FactoriesDatasetAzureSearchIndex_Spec: Object (2 properties)
+├── Name: string
+└── Properties: *Object (10 properties)
+    ├── AdditionalProperties: map[string]v1.JSON
+    ├── Annotations: v1.JSON[]
+    ├── Description: *string
+    ├── Folder: *Object (1 property)
+    │   └── Name: *string
+    ├── LinkedServiceName: *Object (3 properties)
+    │   ├── Parameters: map[string]v1.JSON
+    │   ├── ReferenceName: *string
+    │   └── Type: *Enum (1 value)
+    │       └── "LinkedServiceReference"
+    ├── Parameters: map[string]Object (2 properties)
+    │   ├── DefaultValue: *v1.JSON
+    │   └── Type: *Enum (7 values)
+    │       ├── "Array"
+    │       ├── "Bool"
+    │       ├── "Float"
+    │       ├── "Int"
+    │       ├── "Object"
+    │       ├── "SecureString"
+    │       └── "String"
+    ├── Schema: *v1.JSON
+    ├── Structure: *v1.JSON
+    ├── Type: *Enum (1 value)
+    │   └── "AzureSearchIndex"
+    └── TypeProperties: *Object (1 property)
+        └── IndexName: *v1.JSON
+
 FactoriesDatasetAzureSqlDWTable_STATUS: Object (6 properties)
 ├── Etag: *string
 ├── Id: *string
@@ -1158,6 +1476,88 @@ FactoriesDatasetAzureSqlDWTable_Spec: Object (2 properties)
     ├── Structure: *v1.JSON
     ├── Type: *Enum (1 value)
     │   └── "AzureSqlDWTable"
+    └── TypeProperties: *Object (3 properties)
+        ├── Schema: *v1.JSON
+        ├── Table: *v1.JSON
+        └── TableName: *v1.JSON
+
+FactoriesDatasetAzureSqlMITable_STATUS: Object (6 properties)
+├── Etag: *string
+├── Id: *string
+├── Name: *string
+├── Properties: *Object (10 properties)
+│   ├── AdditionalProperties: map[string]v1.JSON
+│   ├── Annotations: v1.JSON[]
+│   ├── Description: *string
+│   ├── Folder: *Object (1 property)
+│   │   └── Name: *string
+│   ├── LinkedServiceName: *Object (3 properties)
+│   │   ├── Parameters: map[string]v1.JSON
+│   │   ├── ReferenceName: *string
+│   │   └── Type: *Enum (1 value)
+│   │       └── "LinkedServiceReference"
+│   ├── Parameters: map[string]Object (2 properties)
+│   │   ├── DefaultValue: *v1.JSON
+│   │   └── Type: *Enum (7 values)
+│   │       ├── "Array"
+│   │       ├── "Bool"
+│   │       ├── "Float"
+│   │       ├── "Int"
+│   │       ├── "Object"
+│   │       ├── "SecureString"
+│   │       └── "String"
+│   ├── Schema: *v1.JSON
+│   ├── Structure: *v1.JSON
+│   ├── Type: *Enum (1 value)
+│   │   └── "AzureSqlMITable"
+│   └── TypeProperties: *Object (3 properties)
+│       ├── Schema: *v1.JSON
+│       ├── Table: *v1.JSON
+│       └── TableName: *v1.JSON
+├── SystemData: *Object (6 properties)
+│   ├── CreatedAt: *string
+│   ├── CreatedBy: *string
+│   ├── CreatedByType: *Enum (4 values)
+│   │   ├── "Application"
+│   │   ├── "Key"
+│   │   ├── "ManagedIdentity"
+│   │   └── "User"
+│   ├── LastModifiedAt: *string
+│   ├── LastModifiedBy: *string
+│   └── LastModifiedByType: *Enum (4 values)
+│       ├── "Application"
+│       ├── "Key"
+│       ├── "ManagedIdentity"
+│       └── "User"
+└── Type: *string
+
+FactoriesDatasetAzureSqlMITable_Spec: Object (2 properties)
+├── Name: string
+└── Properties: *Object (10 properties)
+    ├── AdditionalProperties: map[string]v1.JSON
+    ├── Annotations: v1.JSON[]
+    ├── Description: *string
+    ├── Folder: *Object (1 property)
+    │   └── Name: *string
+    ├── LinkedServiceName: *Object (3 properties)
+    │   ├── Parameters: map[string]v1.JSON
+    │   ├── ReferenceName: *string
+    │   └── Type: *Enum (1 value)
+    │       └── "LinkedServiceReference"
+    ├── Parameters: map[string]Object (2 properties)
+    │   ├── DefaultValue: *v1.JSON
+    │   └── Type: *Enum (7 values)
+    │       ├── "Array"
+    │       ├── "Bool"
+    │       ├── "Float"
+    │       ├── "Int"
+    │       ├── "Object"
+    │       ├── "SecureString"
+    │       └── "String"
+    ├── Schema: *v1.JSON
+    ├── Structure: *v1.JSON
+    ├── Type: *Enum (1 value)
+    │   └── "AzureSqlMITable"
     └── TypeProperties: *Object (3 properties)
         ├── Schema: *v1.JSON
         ├── Table: *v1.JSON
@@ -1243,6 +1643,84 @@ FactoriesDatasetAzureSqlTable_Spec: Object (2 properties)
     └── TypeProperties: *Object (3 properties)
         ├── Schema: *v1.JSON
         ├── Table: *v1.JSON
+        └── TableName: *v1.JSON
+
+FactoriesDatasetAzureTable_STATUS: Object (6 properties)
+├── Etag: *string
+├── Id: *string
+├── Name: *string
+├── Properties: *Object (10 properties)
+│   ├── AdditionalProperties: map[string]v1.JSON
+│   ├── Annotations: v1.JSON[]
+│   ├── Description: *string
+│   ├── Folder: *Object (1 property)
+│   │   └── Name: *string
+│   ├── LinkedServiceName: *Object (3 properties)
+│   │   ├── Parameters: map[string]v1.JSON
+│   │   ├── ReferenceName: *string
+│   │   └── Type: *Enum (1 value)
+│   │       └── "LinkedServiceReference"
+│   ├── Parameters: map[string]Object (2 properties)
+│   │   ├── DefaultValue: *v1.JSON
+│   │   └── Type: *Enum (7 values)
+│   │       ├── "Array"
+│   │       ├── "Bool"
+│   │       ├── "Float"
+│   │       ├── "Int"
+│   │       ├── "Object"
+│   │       ├── "SecureString"
+│   │       └── "String"
+│   ├── Schema: *v1.JSON
+│   ├── Structure: *v1.JSON
+│   ├── Type: *Enum (1 value)
+│   │   └── "AzureTable"
+│   └── TypeProperties: *Object (1 property)
+│       └── TableName: *v1.JSON
+├── SystemData: *Object (6 properties)
+│   ├── CreatedAt: *string
+│   ├── CreatedBy: *string
+│   ├── CreatedByType: *Enum (4 values)
+│   │   ├── "Application"
+│   │   ├── "Key"
+│   │   ├── "ManagedIdentity"
+│   │   └── "User"
+│   ├── LastModifiedAt: *string
+│   ├── LastModifiedBy: *string
+│   └── LastModifiedByType: *Enum (4 values)
+│       ├── "Application"
+│       ├── "Key"
+│       ├── "ManagedIdentity"
+│       └── "User"
+└── Type: *string
+
+FactoriesDatasetAzureTable_Spec: Object (2 properties)
+├── Name: string
+└── Properties: *Object (10 properties)
+    ├── AdditionalProperties: map[string]v1.JSON
+    ├── Annotations: v1.JSON[]
+    ├── Description: *string
+    ├── Folder: *Object (1 property)
+    │   └── Name: *string
+    ├── LinkedServiceName: *Object (3 properties)
+    │   ├── Parameters: map[string]v1.JSON
+    │   ├── ReferenceName: *string
+    │   └── Type: *Enum (1 value)
+    │       └── "LinkedServiceReference"
+    ├── Parameters: map[string]Object (2 properties)
+    │   ├── DefaultValue: *v1.JSON
+    │   └── Type: *Enum (7 values)
+    │       ├── "Array"
+    │       ├── "Bool"
+    │       ├── "Float"
+    │       ├── "Int"
+    │       ├── "Object"
+    │       ├── "SecureString"
+    │       └── "String"
+    ├── Schema: *v1.JSON
+    ├── Structure: *v1.JSON
+    ├── Type: *Enum (1 value)
+    │   └── "AzureTable"
+    └── TypeProperties: *Object (1 property)
         └── TableName: *v1.JSON
 
 FactoriesDatasetBinary_STATUS: Object (6 properties)
@@ -2630,6 +3108,242 @@ FactoriesDatasetJson_Spec: Object (2 properties)
                 └── Type: Enum (1 value)
                     └── "SftpLocation"
 
+FactoriesDatasetMySqlTable_STATUS: Object (6 properties)
+├── Etag: *string
+├── Id: *string
+├── Name: *string
+├── Properties: *Object (10 properties)
+│   ├── AdditionalProperties: map[string]v1.JSON
+│   ├── Annotations: v1.JSON[]
+│   ├── Description: *string
+│   ├── Folder: *Object (1 property)
+│   │   └── Name: *string
+│   ├── LinkedServiceName: *Object (3 properties)
+│   │   ├── Parameters: map[string]v1.JSON
+│   │   ├── ReferenceName: *string
+│   │   └── Type: *Enum (1 value)
+│   │       └── "LinkedServiceReference"
+│   ├── Parameters: map[string]Object (2 properties)
+│   │   ├── DefaultValue: *v1.JSON
+│   │   └── Type: *Enum (7 values)
+│   │       ├── "Array"
+│   │       ├── "Bool"
+│   │       ├── "Float"
+│   │       ├── "Int"
+│   │       ├── "Object"
+│   │       ├── "SecureString"
+│   │       └── "String"
+│   ├── Schema: *v1.JSON
+│   ├── Structure: *v1.JSON
+│   ├── Type: *Enum (1 value)
+│   │   └── "MySqlTable"
+│   └── TypeProperties: *Object (1 property)
+│       └── TableName: *v1.JSON
+├── SystemData: *Object (6 properties)
+│   ├── CreatedAt: *string
+│   ├── CreatedBy: *string
+│   ├── CreatedByType: *Enum (4 values)
+│   │   ├── "Application"
+│   │   ├── "Key"
+│   │   ├── "ManagedIdentity"
+│   │   └── "User"
+│   ├── LastModifiedAt: *string
+│   ├── LastModifiedBy: *string
+│   └── LastModifiedByType: *Enum (4 values)
+│       ├── "Application"
+│       ├── "Key"
+│       ├── "ManagedIdentity"
+│       └── "User"
+└── Type: *string
+
+FactoriesDatasetMySqlTable_Spec: Object (2 properties)
+├── Name: string
+└── Properties: *Object (10 properties)
+    ├── AdditionalProperties: map[string]v1.JSON
+    ├── Annotations: v1.JSON[]
+    ├── Description: *string
+    ├── Folder: *Object (1 property)
+    │   └── Name: *string
+    ├── LinkedServiceName: *Object (3 properties)
+    │   ├── Parameters: map[string]v1.JSON
+    │   ├── ReferenceName: *string
+    │   └── Type: *Enum (1 value)
+    │       └── "LinkedServiceReference"
+    ├── Parameters: map[string]Object (2 properties)
+    │   ├── DefaultValue: *v1.JSON
+    │   └── Type: *Enum (7 values)
+    │       ├── "Array"
+    │       ├── "Bool"
+    │       ├── "Float"
+    │       ├── "Int"
+    │       ├── "Object"
+    │       ├── "SecureString"
+    │       └── "String"
+    ├── Schema: *v1.JSON
+    ├── Structure: *v1.JSON
+    ├── Type: *Enum (1 value)
+    │   └── "MySqlTable"
+    └── TypeProperties: *Object (1 property)
+        └── TableName: *v1.JSON
+
+FactoriesDatasetOdbcTable_STATUS: Object (6 properties)
+├── Etag: *string
+├── Id: *string
+├── Name: *string
+├── Properties: *Object (10 properties)
+│   ├── AdditionalProperties: map[string]v1.JSON
+│   ├── Annotations: v1.JSON[]
+│   ├── Description: *string
+│   ├── Folder: *Object (1 property)
+│   │   └── Name: *string
+│   ├── LinkedServiceName: *Object (3 properties)
+│   │   ├── Parameters: map[string]v1.JSON
+│   │   ├── ReferenceName: *string
+│   │   └── Type: *Enum (1 value)
+│   │       └── "LinkedServiceReference"
+│   ├── Parameters: map[string]Object (2 properties)
+│   │   ├── DefaultValue: *v1.JSON
+│   │   └── Type: *Enum (7 values)
+│   │       ├── "Array"
+│   │       ├── "Bool"
+│   │       ├── "Float"
+│   │       ├── "Int"
+│   │       ├── "Object"
+│   │       ├── "SecureString"
+│   │       └── "String"
+│   ├── Schema: *v1.JSON
+│   ├── Structure: *v1.JSON
+│   ├── Type: *Enum (1 value)
+│   │   └── "OdbcTable"
+│   └── TypeProperties: *Object (1 property)
+│       └── TableName: *v1.JSON
+├── SystemData: *Object (6 properties)
+│   ├── CreatedAt: *string
+│   ├── CreatedBy: *string
+│   ├── CreatedByType: *Enum (4 values)
+│   │   ├── "Application"
+│   │   ├── "Key"
+│   │   ├── "ManagedIdentity"
+│   │   └── "User"
+│   ├── LastModifiedAt: *string
+│   ├── LastModifiedBy: *string
+│   └── LastModifiedByType: *Enum (4 values)
+│       ├── "Application"
+│       ├── "Key"
+│       ├── "ManagedIdentity"
+│       └── "User"
+└── Type: *string
+
+FactoriesDatasetOdbcTable_Spec: Object (2 properties)
+├── Name: string
+└── Properties: *Object (10 properties)
+    ├── AdditionalProperties: map[string]v1.JSON
+    ├── Annotations: v1.JSON[]
+    ├── Description: *string
+    ├── Folder: *Object (1 property)
+    │   └── Name: *string
+    ├── LinkedServiceName: *Object (3 properties)
+    │   ├── Parameters: map[string]v1.JSON
+    │   ├── ReferenceName: *string
+    │   └── Type: *Enum (1 value)
+    │       └── "LinkedServiceReference"
+    ├── Parameters: map[string]Object (2 properties)
+    │   ├── DefaultValue: *v1.JSON
+    │   └── Type: *Enum (7 values)
+    │       ├── "Array"
+    │       ├── "Bool"
+    │       ├── "Float"
+    │       ├── "Int"
+    │       ├── "Object"
+    │       ├── "SecureString"
+    │       └── "String"
+    ├── Schema: *v1.JSON
+    ├── Structure: *v1.JSON
+    ├── Type: *Enum (1 value)
+    │   └── "OdbcTable"
+    └── TypeProperties: *Object (1 property)
+        └── TableName: *v1.JSON
+
+FactoriesDatasetOffice365Table_STATUS: Object (6 properties)
+├── Etag: *string
+├── Id: *string
+├── Name: *string
+├── Properties: *Object (10 properties)
+│   ├── AdditionalProperties: map[string]v1.JSON
+│   ├── Annotations: v1.JSON[]
+│   ├── Description: *string
+│   ├── Folder: *Object (1 property)
+│   │   └── Name: *string
+│   ├── LinkedServiceName: *Object (3 properties)
+│   │   ├── Parameters: map[string]v1.JSON
+│   │   ├── ReferenceName: *string
+│   │   └── Type: *Enum (1 value)
+│   │       └── "LinkedServiceReference"
+│   ├── Parameters: map[string]Object (2 properties)
+│   │   ├── DefaultValue: *v1.JSON
+│   │   └── Type: *Enum (7 values)
+│   │       ├── "Array"
+│   │       ├── "Bool"
+│   │       ├── "Float"
+│   │       ├── "Int"
+│   │       ├── "Object"
+│   │       ├── "SecureString"
+│   │       └── "String"
+│   ├── Schema: *v1.JSON
+│   ├── Structure: *v1.JSON
+│   ├── Type: *Enum (1 value)
+│   │   └── "Office365Table"
+│   └── TypeProperties: *Object (2 properties)
+│       ├── Predicate: *v1.JSON
+│       └── TableName: *v1.JSON
+├── SystemData: *Object (6 properties)
+│   ├── CreatedAt: *string
+│   ├── CreatedBy: *string
+│   ├── CreatedByType: *Enum (4 values)
+│   │   ├── "Application"
+│   │   ├── "Key"
+│   │   ├── "ManagedIdentity"
+│   │   └── "User"
+│   ├── LastModifiedAt: *string
+│   ├── LastModifiedBy: *string
+│   └── LastModifiedByType: *Enum (4 values)
+│       ├── "Application"
+│       ├── "Key"
+│       ├── "ManagedIdentity"
+│       └── "User"
+└── Type: *string
+
+FactoriesDatasetOffice365Table_Spec: Object (2 properties)
+├── Name: string
+└── Properties: *Object (10 properties)
+    ├── AdditionalProperties: map[string]v1.JSON
+    ├── Annotations: v1.JSON[]
+    ├── Description: *string
+    ├── Folder: *Object (1 property)
+    │   └── Name: *string
+    ├── LinkedServiceName: *Object (3 properties)
+    │   ├── Parameters: map[string]v1.JSON
+    │   ├── ReferenceName: *string
+    │   └── Type: *Enum (1 value)
+    │       └── "LinkedServiceReference"
+    ├── Parameters: map[string]Object (2 properties)
+    │   ├── DefaultValue: *v1.JSON
+    │   └── Type: *Enum (7 values)
+    │       ├── "Array"
+    │       ├── "Bool"
+    │       ├── "Float"
+    │       ├── "Int"
+    │       ├── "Object"
+    │       ├── "SecureString"
+    │       └── "String"
+    ├── Schema: *v1.JSON
+    ├── Structure: *v1.JSON
+    ├── Type: *Enum (1 value)
+    │   └── "Office365Table"
+    └── TypeProperties: *Object (2 properties)
+        ├── Predicate: *v1.JSON
+        └── TableName: *v1.JSON
+
 FactoriesDatasetOrc_STATUS: Object (6 properties)
 ├── Etag: *string
 ├── Id: *string
@@ -3170,6 +3884,86 @@ FactoriesDatasetParquet_Spec: Object (2 properties)
                 └── Type: Enum (1 value)
                     └── "SftpLocation"
 
+FactoriesDatasetPostgreSqlV2Table_STATUS: Object (6 properties)
+├── Etag: *string
+├── Id: *string
+├── Name: *string
+├── Properties: *Object (10 properties)
+│   ├── AdditionalProperties: map[string]v1.JSON
+│   ├── Annotations: v1.JSON[]
+│   ├── Description: *string
+│   ├── Folder: *Object (1 property)
+│   │   └── Name: *string
+│   ├── LinkedServiceName: *Object (3 properties)
+│   │   ├── Parameters: map[string]v1.JSON
+│   │   ├── ReferenceName: *string
+│   │   └── Type: *Enum (1 value)
+│   │       └── "LinkedServiceReference"
+│   ├── Parameters: map[string]Object (2 properties)
+│   │   ├── DefaultValue: *v1.JSON
+│   │   └── Type: *Enum (7 values)
+│   │       ├── "Array"
+│   │       ├── "Bool"
+│   │       ├── "Float"
+│   │       ├── "Int"
+│   │       ├── "Object"
+│   │       ├── "SecureString"
+│   │       └── "String"
+│   ├── Schema: *v1.JSON
+│   ├── Structure: *v1.JSON
+│   ├── Type: *Enum (1 value)
+│   │   └── "PostgreSqlV2Table"
+│   └── TypeProperties: *Object (2 properties)
+│       ├── Schema: *v1.JSON
+│       └── Table: *v1.JSON
+├── SystemData: *Object (6 properties)
+│   ├── CreatedAt: *string
+│   ├── CreatedBy: *string
+│   ├── CreatedByType: *Enum (4 values)
+│   │   ├── "Application"
+│   │   ├── "Key"
+│   │   ├── "ManagedIdentity"
+│   │   └── "User"
+│   ├── LastModifiedAt: *string
+│   ├── LastModifiedBy: *string
+│   └── LastModifiedByType: *Enum (4 values)
+│       ├── "Application"
+│       ├── "Key"
+│       ├── "ManagedIdentity"
+│       └── "User"
+└── Type: *string
+
+FactoriesDatasetPostgreSqlV2Table_Spec: Object (2 properties)
+├── Name: string
+└── Properties: *Object (10 properties)
+    ├── AdditionalProperties: map[string]v1.JSON
+    ├── Annotations: v1.JSON[]
+    ├── Description: *string
+    ├── Folder: *Object (1 property)
+    │   └── Name: *string
+    ├── LinkedServiceName: *Object (3 properties)
+    │   ├── Parameters: map[string]v1.JSON
+    │   ├── ReferenceName: *string
+    │   └── Type: *Enum (1 value)
+    │       └── "LinkedServiceReference"
+    ├── Parameters: map[string]Object (2 properties)
+    │   ├── DefaultValue: *v1.JSON
+    │   └── Type: *Enum (7 values)
+    │       ├── "Array"
+    │       ├── "Bool"
+    │       ├── "Float"
+    │       ├── "Int"
+    │       ├── "Object"
+    │       ├── "SecureString"
+    │       └── "String"
+    ├── Schema: *v1.JSON
+    ├── Structure: *v1.JSON
+    ├── Type: *Enum (1 value)
+    │   └── "PostgreSqlV2Table"
+    └── TypeProperties: *Object (2 properties)
+        ├── Schema: *v1.JSON
+        └── Table: *v1.JSON
+
 FactoriesDatasetRestResource_STATUS: Object (6 properties)
 ├── Etag: *string
 ├── Id: *string
@@ -3254,6 +4048,248 @@ FactoriesDatasetRestResource_Spec: Object (2 properties)
         ├── RelativeUrl: *v1.JSON
         ├── RequestBody: *v1.JSON
         └── RequestMethod: *v1.JSON
+
+FactoriesDatasetSalesforceV2Object_STATUS: Object (6 properties)
+├── Etag: *string
+├── Id: *string
+├── Name: *string
+├── Properties: *Object (10 properties)
+│   ├── AdditionalProperties: map[string]v1.JSON
+│   ├── Annotations: v1.JSON[]
+│   ├── Description: *string
+│   ├── Folder: *Object (1 property)
+│   │   └── Name: *string
+│   ├── LinkedServiceName: *Object (3 properties)
+│   │   ├── Parameters: map[string]v1.JSON
+│   │   ├── ReferenceName: *string
+│   │   └── Type: *Enum (1 value)
+│   │       └── "LinkedServiceReference"
+│   ├── Parameters: map[string]Object (2 properties)
+│   │   ├── DefaultValue: *v1.JSON
+│   │   └── Type: *Enum (7 values)
+│   │       ├── "Array"
+│   │       ├── "Bool"
+│   │       ├── "Float"
+│   │       ├── "Int"
+│   │       ├── "Object"
+│   │       ├── "SecureString"
+│   │       └── "String"
+│   ├── Schema: *v1.JSON
+│   ├── Structure: *v1.JSON
+│   ├── Type: *Enum (1 value)
+│   │   └── "SalesforceV2Object"
+│   └── TypeProperties: *Object (2 properties)
+│       ├── ObjectApiName: *v1.JSON
+│       └── ReportId: *v1.JSON
+├── SystemData: *Object (6 properties)
+│   ├── CreatedAt: *string
+│   ├── CreatedBy: *string
+│   ├── CreatedByType: *Enum (4 values)
+│   │   ├── "Application"
+│   │   ├── "Key"
+│   │   ├── "ManagedIdentity"
+│   │   └── "User"
+│   ├── LastModifiedAt: *string
+│   ├── LastModifiedBy: *string
+│   └── LastModifiedByType: *Enum (4 values)
+│       ├── "Application"
+│       ├── "Key"
+│       ├── "ManagedIdentity"
+│       └── "User"
+└── Type: *string
+
+FactoriesDatasetSalesforceV2Object_Spec: Object (2 properties)
+├── Name: string
+└── Properties: *Object (10 properties)
+    ├── AdditionalProperties: map[string]v1.JSON
+    ├── Annotations: v1.JSON[]
+    ├── Description: *string
+    ├── Folder: *Object (1 property)
+    │   └── Name: *string
+    ├── LinkedServiceName: *Object (3 properties)
+    │   ├── Parameters: map[string]v1.JSON
+    │   ├── ReferenceName: *string
+    │   └── Type: *Enum (1 value)
+    │       └── "LinkedServiceReference"
+    ├── Parameters: map[string]Object (2 properties)
+    │   ├── DefaultValue: *v1.JSON
+    │   └── Type: *Enum (7 values)
+    │       ├── "Array"
+    │       ├── "Bool"
+    │       ├── "Float"
+    │       ├── "Int"
+    │       ├── "Object"
+    │       ├── "SecureString"
+    │       └── "String"
+    ├── Schema: *v1.JSON
+    ├── Structure: *v1.JSON
+    ├── Type: *Enum (1 value)
+    │   └── "SalesforceV2Object"
+    └── TypeProperties: *Object (2 properties)
+        ├── ObjectApiName: *v1.JSON
+        └── ReportId: *v1.JSON
+
+FactoriesDatasetSnowflakeV2Table_STATUS: Object (6 properties)
+├── Etag: *string
+├── Id: *string
+├── Name: *string
+├── Properties: *Object (10 properties)
+│   ├── AdditionalProperties: map[string]v1.JSON
+│   ├── Annotations: v1.JSON[]
+│   ├── Description: *string
+│   ├── Folder: *Object (1 property)
+│   │   └── Name: *string
+│   ├── LinkedServiceName: *Object (3 properties)
+│   │   ├── Parameters: map[string]v1.JSON
+│   │   ├── ReferenceName: *string
+│   │   └── Type: *Enum (1 value)
+│   │       └── "LinkedServiceReference"
+│   ├── Parameters: map[string]Object (2 properties)
+│   │   ├── DefaultValue: *v1.JSON
+│   │   └── Type: *Enum (7 values)
+│   │       ├── "Array"
+│   │       ├── "Bool"
+│   │       ├── "Float"
+│   │       ├── "Int"
+│   │       ├── "Object"
+│   │       ├── "SecureString"
+│   │       └── "String"
+│   ├── Schema: *v1.JSON
+│   ├── Structure: *v1.JSON
+│   ├── Type: *Enum (1 value)
+│   │   └── "SnowflakeV2Table"
+│   └── TypeProperties: *Object (2 properties)
+│       ├── Schema: *v1.JSON
+│       └── Table: *v1.JSON
+├── SystemData: *Object (6 properties)
+│   ├── CreatedAt: *string
+│   ├── CreatedBy: *string
+│   ├── CreatedByType: *Enum (4 values)
+│   │   ├── "Application"
+│   │   ├── "Key"
+│   │   ├── "ManagedIdentity"
+│   │   └── "User"
+│   ├── LastModifiedAt: *string
+│   ├── LastModifiedBy: *string
+│   └── LastModifiedByType: *Enum (4 values)
+│       ├── "Application"
+│       ├── "Key"
+│       ├── "ManagedIdentity"
+│       └── "User"
+└── Type: *string
+
+FactoriesDatasetSnowflakeV2Table_Spec: Object (2 properties)
+├── Name: string
+└── Properties: *Object (10 properties)
+    ├── AdditionalProperties: map[string]v1.JSON
+    ├── Annotations: v1.JSON[]
+    ├── Description: *string
+    ├── Folder: *Object (1 property)
+    │   └── Name: *string
+    ├── LinkedServiceName: *Object (3 properties)
+    │   ├── Parameters: map[string]v1.JSON
+    │   ├── ReferenceName: *string
+    │   └── Type: *Enum (1 value)
+    │       └── "LinkedServiceReference"
+    ├── Parameters: map[string]Object (2 properties)
+    │   ├── DefaultValue: *v1.JSON
+    │   └── Type: *Enum (7 values)
+    │       ├── "Array"
+    │       ├── "Bool"
+    │       ├── "Float"
+    │       ├── "Int"
+    │       ├── "Object"
+    │       ├── "SecureString"
+    │       └── "String"
+    ├── Schema: *v1.JSON
+    ├── Structure: *v1.JSON
+    ├── Type: *Enum (1 value)
+    │   └── "SnowflakeV2Table"
+    └── TypeProperties: *Object (2 properties)
+        ├── Schema: *v1.JSON
+        └── Table: *v1.JSON
+
+FactoriesDatasetSqlServerTable_STATUS: Object (6 properties)
+├── Etag: *string
+├── Id: *string
+├── Name: *string
+├── Properties: *Object (10 properties)
+│   ├── AdditionalProperties: map[string]v1.JSON
+│   ├── Annotations: v1.JSON[]
+│   ├── Description: *string
+│   ├── Folder: *Object (1 property)
+│   │   └── Name: *string
+│   ├── LinkedServiceName: *Object (3 properties)
+│   │   ├── Parameters: map[string]v1.JSON
+│   │   ├── ReferenceName: *string
+│   │   └── Type: *Enum (1 value)
+│   │       └── "LinkedServiceReference"
+│   ├── Parameters: map[string]Object (2 properties)
+│   │   ├── DefaultValue: *v1.JSON
+│   │   └── Type: *Enum (7 values)
+│   │       ├── "Array"
+│   │       ├── "Bool"
+│   │       ├── "Float"
+│   │       ├── "Int"
+│   │       ├── "Object"
+│   │       ├── "SecureString"
+│   │       └── "String"
+│   ├── Schema: *v1.JSON
+│   ├── Structure: *v1.JSON
+│   ├── Type: *Enum (1 value)
+│   │   └── "SqlServerTable"
+│   └── TypeProperties: *Object (3 properties)
+│       ├── Schema: *v1.JSON
+│       ├── Table: *v1.JSON
+│       └── TableName: *v1.JSON
+├── SystemData: *Object (6 properties)
+│   ├── CreatedAt: *string
+│   ├── CreatedBy: *string
+│   ├── CreatedByType: *Enum (4 values)
+│   │   ├── "Application"
+│   │   ├── "Key"
+│   │   ├── "ManagedIdentity"
+│   │   └── "User"
+│   ├── LastModifiedAt: *string
+│   ├── LastModifiedBy: *string
+│   └── LastModifiedByType: *Enum (4 values)
+│       ├── "Application"
+│       ├── "Key"
+│       ├── "ManagedIdentity"
+│       └── "User"
+└── Type: *string
+
+FactoriesDatasetSqlServerTable_Spec: Object (2 properties)
+├── Name: string
+└── Properties: *Object (10 properties)
+    ├── AdditionalProperties: map[string]v1.JSON
+    ├── Annotations: v1.JSON[]
+    ├── Description: *string
+    ├── Folder: *Object (1 property)
+    │   └── Name: *string
+    ├── LinkedServiceName: *Object (3 properties)
+    │   ├── Parameters: map[string]v1.JSON
+    │   ├── ReferenceName: *string
+    │   └── Type: *Enum (1 value)
+    │       └── "LinkedServiceReference"
+    ├── Parameters: map[string]Object (2 properties)
+    │   ├── DefaultValue: *v1.JSON
+    │   └── Type: *Enum (7 values)
+    │       ├── "Array"
+    │       ├── "Bool"
+    │       ├── "Float"
+    │       ├── "Int"
+    │       ├── "Object"
+    │       ├── "SecureString"
+    │       └── "String"
+    ├── Schema: *v1.JSON
+    ├── Structure: *v1.JSON
+    ├── Type: *Enum (1 value)
+    │   └── "SqlServerTable"
+    └── TypeProperties: *Object (3 properties)
+        ├── Schema: *v1.JSON
+        ├── Table: *v1.JSON
+        └── TableName: *v1.JSON
 
 FactoriesDatasetXml_STATUS: Object (6 properties)
 ├── Etag: *string
@@ -3964,6 +5000,269 @@ FactoriesIntegrationRuntime_Spec: Object (2 properties)
             │       └── ResourceId: *string
             └── SelfContainedInteractiveAuthoringEnabled: *bool
 
+FactoriesLinkedServiceAmazonS3_STATUS: Object (6 properties)
+├── Etag: *string
+├── Id: *string
+├── Name: *string
+├── Properties: *Object (8 properties)
+│   ├── AdditionalProperties: map[string]v1.JSON
+│   ├── Annotations: v1.JSON[]
+│   ├── ConnectVia: *Object (3 properties)
+│   │   ├── Parameters: map[string]v1.JSON
+│   │   ├── ReferenceName: *string
+│   │   └── Type: *Enum (1 value)
+│   │       └── "IntegrationRuntimeReference"
+│   ├── Description: *string
+│   ├── Parameters: map[string]Object (2 properties)
+│   │   ├── DefaultValue: *v1.JSON
+│   │   └── Type: *Enum (7 values)
+│   │       ├── "Array"
+│   │       ├── "Bool"
+│   │       ├── "Float"
+│   │       ├── "Int"
+│   │       ├── "Object"
+│   │       ├── "SecureString"
+│   │       └── "String"
+│   ├── Type: *Enum (1 value)
+│   │   └── "AmazonS3"
+│   ├── TypeProperties: *Object (6 properties)
+│   │   ├── AccessKeyId: *v1.JSON
+│   │   ├── AuthenticationType: *v1.JSON
+│   │   ├── EncryptedCredential: *string
+│   │   ├── SecretAccessKey: *Object (2 properties)
+│   │   │   ├── AzureKeyVaultSecret: *Object (4 properties)
+│   │   │   │   ├── SecretName: *v1.JSON
+│   │   │   │   ├── SecretVersion: *v1.JSON
+│   │   │   │   ├── Store: *Object (3 properties)
+│   │   │   │   │   ├── Parameters: map[string]v1.JSON
+│   │   │   │   │   ├── ReferenceName: *string
+│   │   │   │   │   └── Type: *Enum (1 value)
+│   │   │   │   │       └── "LinkedServiceReference"
+│   │   │   │   └── Type: Enum (1 value)
+│   │   │   │       └── "AzureKeyVaultSecret"
+│   │   │   └── SecureString: *Object (1 property)
+│   │   │       └── Type: Enum (1 value)
+│   │   │           └── "SecureString"
+│   │   ├── ServiceUrl: *v1.JSON
+│   │   └── SessionToken: *Object (2 properties)
+│   │       ├── AzureKeyVaultSecret: *Object (4 properties)
+│   │       │   ├── SecretName: *v1.JSON
+│   │       │   ├── SecretVersion: *v1.JSON
+│   │       │   ├── Store: *Object (3 properties)
+│   │       │   │   ├── Parameters: map[string]v1.JSON
+│   │       │   │   ├── ReferenceName: *string
+│   │       │   │   └── Type: *Enum (1 value)
+│   │       │   │       └── "LinkedServiceReference"
+│   │       │   └── Type: Enum (1 value)
+│   │       │       └── "AzureKeyVaultSecret"
+│   │       └── SecureString: *Object (1 property)
+│   │           └── Type: Enum (1 value)
+│   │               └── "SecureString"
+│   └── Version: *string
+├── SystemData: *Object (6 properties)
+│   ├── CreatedAt: *string
+│   ├── CreatedBy: *string
+│   ├── CreatedByType: *Enum (4 values)
+│   │   ├── "Application"
+│   │   ├── "Key"
+│   │   ├── "ManagedIdentity"
+│   │   └── "User"
+│   ├── LastModifiedAt: *string
+│   ├── LastModifiedBy: *string
+│   └── LastModifiedByType: *Enum (4 values)
+│       ├── "Application"
+│       ├── "Key"
+│       ├── "ManagedIdentity"
+│       └── "User"
+└── Type: *string
+
+FactoriesLinkedServiceAmazonS3_Spec: Object (2 properties)
+├── Name: string
+└── Properties: *Object (8 properties)
+    ├── AdditionalProperties: map[string]v1.JSON
+    ├── Annotations: v1.JSON[]
+    ├── ConnectVia: *Object (3 properties)
+    │   ├── Parameters: map[string]v1.JSON
+    │   ├── ReferenceName: *string
+    │   └── Type: *Enum (1 value)
+    │       └── "IntegrationRuntimeReference"
+    ├── Description: *string
+    ├── Parameters: map[string]Object (2 properties)
+    │   ├── DefaultValue: *v1.JSON
+    │   └── Type: *Enum (7 values)
+    │       ├── "Array"
+    │       ├── "Bool"
+    │       ├── "Float"
+    │       ├── "Int"
+    │       ├── "Object"
+    │       ├── "SecureString"
+    │       └── "String"
+    ├── Type: *Enum (1 value)
+    │   └── "AmazonS3"
+    ├── TypeProperties: *Object (6 properties)
+    │   ├── AccessKeyId: *v1.JSON
+    │   ├── AuthenticationType: *v1.JSON
+    │   ├── EncryptedCredential: *string
+    │   ├── SecretAccessKey: *Object (2 properties)
+    │   │   ├── AzureKeyVaultSecret: *Object (4 properties)
+    │   │   │   ├── SecretName: *v1.JSON
+    │   │   │   ├── SecretVersion: *v1.JSON
+    │   │   │   ├── Store: *Object (3 properties)
+    │   │   │   │   ├── Parameters: map[string]v1.JSON
+    │   │   │   │   ├── ReferenceName: *string
+    │   │   │   │   └── Type: *Enum (1 value)
+    │   │   │   │       └── "LinkedServiceReference"
+    │   │   │   └── Type: Enum (1 value)
+    │   │   │       └── "AzureKeyVaultSecret"
+    │   │   └── SecureString: *Object (2 properties)
+    │   │       ├── Type: Enum (1 value)
+    │   │       │   └── "SecureString"
+    │   │       └── Value: *string
+    │   ├── ServiceUrl: *v1.JSON
+    │   └── SessionToken: *Object (2 properties)
+    │       ├── AzureKeyVaultSecret: *Object (4 properties)
+    │       │   ├── SecretName: *v1.JSON
+    │       │   ├── SecretVersion: *v1.JSON
+    │       │   ├── Store: *Object (3 properties)
+    │       │   │   ├── Parameters: map[string]v1.JSON
+    │       │   │   ├── ReferenceName: *string
+    │       │   │   └── Type: *Enum (1 value)
+    │       │   │       └── "LinkedServiceReference"
+    │       │   └── Type: Enum (1 value)
+    │       │       └── "AzureKeyVaultSecret"
+    │       └── SecureString: *Object (2 properties)
+    │           ├── Type: Enum (1 value)
+    │           │   └── "SecureString"
+    │           └── Value: *string
+    └── Version: *string
+
+FactoriesLinkedServiceAzureBatch_STATUS: Object (6 properties)
+├── Etag: *string
+├── Id: *string
+├── Name: *string
+├── Properties: *Object (8 properties)
+│   ├── AdditionalProperties: map[string]v1.JSON
+│   ├── Annotations: v1.JSON[]
+│   ├── ConnectVia: *Object (3 properties)
+│   │   ├── Parameters: map[string]v1.JSON
+│   │   ├── ReferenceName: *string
+│   │   └── Type: *Enum (1 value)
+│   │       └── "IntegrationRuntimeReference"
+│   ├── Description: *string
+│   ├── Parameters: map[string]Object (2 properties)
+│   │   ├── DefaultValue: *v1.JSON
+│   │   └── Type: *Enum (7 values)
+│   │       ├── "Array"
+│   │       ├── "Bool"
+│   │       ├── "Float"
+│   │       ├── "Int"
+│   │       ├── "Object"
+│   │       ├── "SecureString"
+│   │       └── "String"
+│   ├── Type: *Enum (1 value)
+│   │   └── "AzureBatch"
+│   ├── TypeProperties: *Object (7 properties)
+│   │   ├── AccessKey: *Object (2 properties)
+│   │   │   ├── AzureKeyVaultSecret: *Object (4 properties)
+│   │   │   │   ├── SecretName: *v1.JSON
+│   │   │   │   ├── SecretVersion: *v1.JSON
+│   │   │   │   ├── Store: *Object (3 properties)
+│   │   │   │   │   ├── Parameters: map[string]v1.JSON
+│   │   │   │   │   ├── ReferenceName: *string
+│   │   │   │   │   └── Type: *Enum (1 value)
+│   │   │   │   │       └── "LinkedServiceReference"
+│   │   │   │   └── Type: Enum (1 value)
+│   │   │   │       └── "AzureKeyVaultSecret"
+│   │   │   └── SecureString: *Object (1 property)
+│   │   │       └── Type: Enum (1 value)
+│   │   │           └── "SecureString"
+│   │   ├── AccountName: *v1.JSON
+│   │   ├── BatchUri: *v1.JSON
+│   │   ├── Credential: *Object (3 properties)
+│   │   │   ├── AdditionalProperties: map[string]v1.JSON
+│   │   │   ├── ReferenceName: *string
+│   │   │   └── Type: *Enum (1 value)
+│   │   │       └── "CredentialReference"
+│   │   ├── EncryptedCredential: *string
+│   │   ├── LinkedServiceName: *Object (3 properties)
+│   │   │   ├── Parameters: map[string]v1.JSON
+│   │   │   ├── ReferenceName: *string
+│   │   │   └── Type: *Enum (1 value)
+│   │   │       └── "LinkedServiceReference"
+│   │   └── PoolName: *v1.JSON
+│   └── Version: *string
+├── SystemData: *Object (6 properties)
+│   ├── CreatedAt: *string
+│   ├── CreatedBy: *string
+│   ├── CreatedByType: *Enum (4 values)
+│   │   ├── "Application"
+│   │   ├── "Key"
+│   │   ├── "ManagedIdentity"
+│   │   └── "User"
+│   ├── LastModifiedAt: *string
+│   ├── LastModifiedBy: *string
+│   └── LastModifiedByType: *Enum (4 values)
+│       ├── "Application"
+│       ├── "Key"
+│       ├── "ManagedIdentity"
+│       └── "User"
+└── Type: *string
+
+FactoriesLinkedServiceAzureBatch_Spec: Object (2 properties)
+├── Name: string
+└── Properties: *Object (8 properties)
+    ├── AdditionalProperties: map[string]v1.JSON
+    ├── Annotations: v1.JSON[]
+    ├── ConnectVia: *Object (3 properties)
+    │   ├── Parameters: map[string]v1.JSON
+    │   ├── ReferenceName: *string
+    │   └── Type: *Enum (1 value)
+    │       └── "IntegrationRuntimeReference"
+    ├── Description: *string
+    ├── Parameters: map[string]Object (2 properties)
+    │   ├── DefaultValue: *v1.JSON
+    │   └── Type: *Enum (7 values)
+    │       ├── "Array"
+    │       ├── "Bool"
+    │       ├── "Float"
+    │       ├── "Int"
+    │       ├── "Object"
+    │       ├── "SecureString"
+    │       └── "String"
+    ├── Type: *Enum (1 value)
+    │   └── "AzureBatch"
+    ├── TypeProperties: *Object (7 properties)
+    │   ├── AccessKey: *Object (2 properties)
+    │   │   ├── AzureKeyVaultSecret: *Object (4 properties)
+    │   │   │   ├── SecretName: *v1.JSON
+    │   │   │   ├── SecretVersion: *v1.JSON
+    │   │   │   ├── Store: *Object (3 properties)
+    │   │   │   │   ├── Parameters: map[string]v1.JSON
+    │   │   │   │   ├── ReferenceName: *string
+    │   │   │   │   └── Type: *Enum (1 value)
+    │   │   │   │       └── "LinkedServiceReference"
+    │   │   │   └── Type: Enum (1 value)
+    │   │   │       └── "AzureKeyVaultSecret"
+    │   │   └── SecureString: *Object (2 properties)
+    │   │       ├── Type: Enum (1 value)
+    │   │       │   └── "SecureString"
+    │   │       └── Value: *string
+    │   ├── AccountName: *v1.JSON
+    │   ├── BatchUri: *v1.JSON
+    │   ├── Credential: *Object (3 properties)
+    │   │   ├── AdditionalProperties: map[string]v1.JSON
+    │   │   ├── ReferenceName: *string
+    │   │   └── Type: *Enum (1 value)
+    │   │       └── "CredentialReference"
+    │   ├── EncryptedCredential: *string
+    │   ├── LinkedServiceName: *Object (3 properties)
+    │   │   ├── Parameters: map[string]v1.JSON
+    │   │   ├── ReferenceName: *string
+    │   │   └── Type: *Enum (1 value)
+    │   │       └── "LinkedServiceReference"
+    │   └── PoolName: *v1.JSON
+    └── Version: *string
+
 FactoriesLinkedServiceAzureBlobFS_STATUS: Object (6 properties)
 ├── Etag: *string
 ├── Id: *string
@@ -4378,6 +5677,123 @@ FactoriesLinkedServiceAzureBlobStorage_Spec: Object (2 properties)
     │   └── Tenant: *v1.JSON
     └── Version: *string
 
+FactoriesLinkedServiceAzureDataExplorer_STATUS: Object (6 properties)
+├── Etag: *string
+├── Id: *string
+├── Name: *string
+├── Properties: *Object (8 properties)
+│   ├── AdditionalProperties: map[string]v1.JSON
+│   ├── Annotations: v1.JSON[]
+│   ├── ConnectVia: *Object (3 properties)
+│   │   ├── Parameters: map[string]v1.JSON
+│   │   ├── ReferenceName: *string
+│   │   └── Type: *Enum (1 value)
+│   │       └── "IntegrationRuntimeReference"
+│   ├── Description: *string
+│   ├── Parameters: map[string]Object (2 properties)
+│   │   ├── DefaultValue: *v1.JSON
+│   │   └── Type: *Enum (7 values)
+│   │       ├── "Array"
+│   │       ├── "Bool"
+│   │       ├── "Float"
+│   │       ├── "Int"
+│   │       ├── "Object"
+│   │       ├── "SecureString"
+│   │       └── "String"
+│   ├── Type: *Enum (1 value)
+│   │   └── "AzureDataExplorer"
+│   ├── TypeProperties: *Object (6 properties)
+│   │   ├── Credential: *Object (3 properties)
+│   │   │   ├── AdditionalProperties: map[string]v1.JSON
+│   │   │   ├── ReferenceName: *string
+│   │   │   └── Type: *Enum (1 value)
+│   │   │       └── "CredentialReference"
+│   │   ├── Database: *v1.JSON
+│   │   ├── Endpoint: *v1.JSON
+│   │   ├── ServicePrincipalId: *v1.JSON
+│   │   ├── ServicePrincipalKey: *Object (2 properties)
+│   │   │   ├── AzureKeyVaultSecret: *Object (4 properties)
+│   │   │   │   ├── SecretName: *v1.JSON
+│   │   │   │   ├── SecretVersion: *v1.JSON
+│   │   │   │   ├── Store: *Object (3 properties)
+│   │   │   │   │   ├── Parameters: map[string]v1.JSON
+│   │   │   │   │   ├── ReferenceName: *string
+│   │   │   │   │   └── Type: *Enum (1 value)
+│   │   │   │   │       └── "LinkedServiceReference"
+│   │   │   │   └── Type: Enum (1 value)
+│   │   │   │       └── "AzureKeyVaultSecret"
+│   │   │   └── SecureString: *Object (1 property)
+│   │   │       └── Type: Enum (1 value)
+│   │   │           └── "SecureString"
+│   │   └── Tenant: *v1.JSON
+│   └── Version: *string
+├── SystemData: *Object (6 properties)
+│   ├── CreatedAt: *string
+│   ├── CreatedBy: *string
+│   ├── CreatedByType: *Enum (4 values)
+│   │   ├── "Application"
+│   │   ├── "Key"
+│   │   ├── "ManagedIdentity"
+│   │   └── "User"
+│   ├── LastModifiedAt: *string
+│   ├── LastModifiedBy: *string
+│   └── LastModifiedByType: *Enum (4 values)
+│       ├── "Application"
+│       ├── "Key"
+│       ├── "ManagedIdentity"
+│       └── "User"
+└── Type: *string
+
+FactoriesLinkedServiceAzureDataExplorer_Spec: Object (2 properties)
+├── Name: string
+└── Properties: *Object (8 properties)
+    ├── AdditionalProperties: map[string]v1.JSON
+    ├── Annotations: v1.JSON[]
+    ├── ConnectVia: *Object (3 properties)
+    │   ├── Parameters: map[string]v1.JSON
+    │   ├── ReferenceName: *string
+    │   └── Type: *Enum (1 value)
+    │       └── "IntegrationRuntimeReference"
+    ├── Description: *string
+    ├── Parameters: map[string]Object (2 properties)
+    │   ├── DefaultValue: *v1.JSON
+    │   └── Type: *Enum (7 values)
+    │       ├── "Array"
+    │       ├── "Bool"
+    │       ├── "Float"
+    │       ├── "Int"
+    │       ├── "Object"
+    │       ├── "SecureString"
+    │       └── "String"
+    ├── Type: *Enum (1 value)
+    │   └── "AzureDataExplorer"
+    ├── TypeProperties: *Object (6 properties)
+    │   ├── Credential: *Object (3 properties)
+    │   │   ├── AdditionalProperties: map[string]v1.JSON
+    │   │   ├── ReferenceName: *string
+    │   │   └── Type: *Enum (1 value)
+    │   │       └── "CredentialReference"
+    │   ├── Database: *v1.JSON
+    │   ├── Endpoint: *v1.JSON
+    │   ├── ServicePrincipalId: *v1.JSON
+    │   ├── ServicePrincipalKey: *Object (2 properties)
+    │   │   ├── AzureKeyVaultSecret: *Object (4 properties)
+    │   │   │   ├── SecretName: *v1.JSON
+    │   │   │   ├── SecretVersion: *v1.JSON
+    │   │   │   ├── Store: *Object (3 properties)
+    │   │   │   │   ├── Parameters: map[string]v1.JSON
+    │   │   │   │   ├── ReferenceName: *string
+    │   │   │   │   └── Type: *Enum (1 value)
+    │   │   │   │       └── "LinkedServiceReference"
+    │   │   │   └── Type: Enum (1 value)
+    │   │   │       └── "AzureKeyVaultSecret"
+    │   │   └── SecureString: *Object (2 properties)
+    │   │       ├── Type: Enum (1 value)
+    │   │       │   └── "SecureString"
+    │   │       └── Value: *string
+    │   └── Tenant: *v1.JSON
+    └── Version: *string
+
 FactoriesLinkedServiceAzureDatabricks_STATUS: Object (6 properties)
 ├── Etag: *string
 ├── Id: *string
@@ -4523,6 +5939,314 @@ FactoriesLinkedServiceAzureDatabricks_Spec: Object (2 properties)
     │   └── WorkspaceResourceId: *v1.JSON
     └── Version: *string
 
+FactoriesLinkedServiceAzureFileStorage_STATUS: Object (6 properties)
+├── Etag: *string
+├── Id: *string
+├── Name: *string
+├── Properties: *Object (8 properties)
+│   ├── AdditionalProperties: map[string]v1.JSON
+│   ├── Annotations: v1.JSON[]
+│   ├── ConnectVia: *Object (3 properties)
+│   │   ├── Parameters: map[string]v1.JSON
+│   │   ├── ReferenceName: *string
+│   │   └── Type: *Enum (1 value)
+│   │       └── "IntegrationRuntimeReference"
+│   ├── Description: *string
+│   ├── Parameters: map[string]Object (2 properties)
+│   │   ├── DefaultValue: *v1.JSON
+│   │   └── Type: *Enum (7 values)
+│   │       ├── "Array"
+│   │       ├── "Bool"
+│   │       ├── "Float"
+│   │       ├── "Int"
+│   │       ├── "Object"
+│   │       ├── "SecureString"
+│   │       └── "String"
+│   ├── Type: *Enum (1 value)
+│   │   └── "AzureFileStorage"
+│   ├── TypeProperties: *Object (10 properties)
+│   │   ├── AccountKey: *Object (4 properties)
+│   │   │   ├── SecretName: *v1.JSON
+│   │   │   ├── SecretVersion: *v1.JSON
+│   │   │   ├── Store: *Object (3 properties)
+│   │   │   │   ├── Parameters: map[string]v1.JSON
+│   │   │   │   ├── ReferenceName: *string
+│   │   │   │   └── Type: *Enum (1 value)
+│   │   │   │       └── "LinkedServiceReference"
+│   │   │   └── Type: Enum (1 value)
+│   │   │       └── "AzureKeyVaultSecret"
+│   │   ├── Credential: *Object (3 properties)
+│   │   │   ├── AdditionalProperties: map[string]v1.JSON
+│   │   │   ├── ReferenceName: *string
+│   │   │   └── Type: *Enum (1 value)
+│   │   │       └── "CredentialReference"
+│   │   ├── EncryptedCredential: *string
+│   │   ├── FileShare: *v1.JSON
+│   │   ├── Host: *v1.JSON
+│   │   ├── Password: *Object (2 properties)
+│   │   │   ├── AzureKeyVaultSecret: *Object (4 properties)
+│   │   │   │   ├── SecretName: *v1.JSON
+│   │   │   │   ├── SecretVersion: *v1.JSON
+│   │   │   │   ├── Store: *Object (3 properties)
+│   │   │   │   │   ├── Parameters: map[string]v1.JSON
+│   │   │   │   │   ├── ReferenceName: *string
+│   │   │   │   │   └── Type: *Enum (1 value)
+│   │   │   │   │       └── "LinkedServiceReference"
+│   │   │   │   └── Type: Enum (1 value)
+│   │   │   │       └── "AzureKeyVaultSecret"
+│   │   │   └── SecureString: *Object (1 property)
+│   │   │       └── Type: Enum (1 value)
+│   │   │           └── "SecureString"
+│   │   ├── SasToken: *Object (4 properties)
+│   │   │   ├── SecretName: *v1.JSON
+│   │   │   ├── SecretVersion: *v1.JSON
+│   │   │   ├── Store: *Object (3 properties)
+│   │   │   │   ├── Parameters: map[string]v1.JSON
+│   │   │   │   ├── ReferenceName: *string
+│   │   │   │   └── Type: *Enum (1 value)
+│   │   │   │       └── "LinkedServiceReference"
+│   │   │   └── Type: Enum (1 value)
+│   │   │       └── "AzureKeyVaultSecret"
+│   │   ├── ServiceEndpoint: *v1.JSON
+│   │   ├── Snapshot: *v1.JSON
+│   │   └── UserId: *v1.JSON
+│   └── Version: *string
+├── SystemData: *Object (6 properties)
+│   ├── CreatedAt: *string
+│   ├── CreatedBy: *string
+│   ├── CreatedByType: *Enum (4 values)
+│   │   ├── "Application"
+│   │   ├── "Key"
+│   │   ├── "ManagedIdentity"
+│   │   └── "User"
+│   ├── LastModifiedAt: *string
+│   ├── LastModifiedBy: *string
+│   └── LastModifiedByType: *Enum (4 values)
+│       ├── "Application"
+│       ├── "Key"
+│       ├── "ManagedIdentity"
+│       └── "User"
+└── Type: *string
+
+FactoriesLinkedServiceAzureFileStorage_Spec: Object (2 properties)
+├── Name: string
+└── Properties: *Object (8 properties)
+    ├── AdditionalProperties: map[string]v1.JSON
+    ├── Annotations: v1.JSON[]
+    ├── ConnectVia: *Object (3 properties)
+    │   ├── Parameters: map[string]v1.JSON
+    │   ├── ReferenceName: *string
+    │   └── Type: *Enum (1 value)
+    │       └── "IntegrationRuntimeReference"
+    ├── Description: *string
+    ├── Parameters: map[string]Object (2 properties)
+    │   ├── DefaultValue: *v1.JSON
+    │   └── Type: *Enum (7 values)
+    │       ├── "Array"
+    │       ├── "Bool"
+    │       ├── "Float"
+    │       ├── "Int"
+    │       ├── "Object"
+    │       ├── "SecureString"
+    │       └── "String"
+    ├── Type: *Enum (1 value)
+    │   └── "AzureFileStorage"
+    ├── TypeProperties: *Object (12 properties)
+    │   ├── AccountKey: *Object (4 properties)
+    │   │   ├── SecretName: *v1.JSON
+    │   │   ├── SecretVersion: *v1.JSON
+    │   │   ├── Store: *Object (3 properties)
+    │   │   │   ├── Parameters: map[string]v1.JSON
+    │   │   │   ├── ReferenceName: *string
+    │   │   │   └── Type: *Enum (1 value)
+    │   │   │       └── "LinkedServiceReference"
+    │   │   └── Type: Enum (1 value)
+    │   │       └── "AzureKeyVaultSecret"
+    │   ├── ConnectionString: *Object (2 properties)
+    │   │   ├── AzureKeyVaultSecret: *Object (4 properties)
+    │   │   │   ├── SecretName: *v1.JSON
+    │   │   │   ├── SecretVersion: *v1.JSON
+    │   │   │   ├── Store: *Object (3 properties)
+    │   │   │   │   ├── Parameters: map[string]v1.JSON
+    │   │   │   │   ├── ReferenceName: *string
+    │   │   │   │   └── Type: *Enum (1 value)
+    │   │   │   │       └── "LinkedServiceReference"
+    │   │   │   └── Type: Enum (1 value)
+    │   │   │       └── "AzureKeyVaultSecret"
+    │   │   └── SecureString: *Object (2 properties)
+    │   │       ├── Type: Enum (1 value)
+    │   │       │   └── "SecureString"
+    │   │       └── Value: *string
+    │   ├── Credential: *Object (3 properties)
+    │   │   ├── AdditionalProperties: map[string]v1.JSON
+    │   │   ├── ReferenceName: *string
+    │   │   └── Type: *Enum (1 value)
+    │   │       └── "CredentialReference"
+    │   ├── EncryptedCredential: *string
+    │   ├── FileShare: *v1.JSON
+    │   ├── Host: *v1.JSON
+    │   ├── Password: *Object (2 properties)
+    │   │   ├── AzureKeyVaultSecret: *Object (4 properties)
+    │   │   │   ├── SecretName: *v1.JSON
+    │   │   │   ├── SecretVersion: *v1.JSON
+    │   │   │   ├── Store: *Object (3 properties)
+    │   │   │   │   ├── Parameters: map[string]v1.JSON
+    │   │   │   │   ├── ReferenceName: *string
+    │   │   │   │   └── Type: *Enum (1 value)
+    │   │   │   │       └── "LinkedServiceReference"
+    │   │   │   └── Type: Enum (1 value)
+    │   │   │       └── "AzureKeyVaultSecret"
+    │   │   └── SecureString: *Object (2 properties)
+    │   │       ├── Type: Enum (1 value)
+    │   │       │   └── "SecureString"
+    │   │       └── Value: *string
+    │   ├── SasToken: *Object (4 properties)
+    │   │   ├── SecretName: *v1.JSON
+    │   │   ├── SecretVersion: *v1.JSON
+    │   │   ├── Store: *Object (3 properties)
+    │   │   │   ├── Parameters: map[string]v1.JSON
+    │   │   │   ├── ReferenceName: *string
+    │   │   │   └── Type: *Enum (1 value)
+    │   │   │       └── "LinkedServiceReference"
+    │   │   └── Type: Enum (1 value)
+    │   │       └── "AzureKeyVaultSecret"
+    │   ├── SasUri: *Object (2 properties)
+    │   │   ├── AzureKeyVaultSecret: *Object (4 properties)
+    │   │   │   ├── SecretName: *v1.JSON
+    │   │   │   ├── SecretVersion: *v1.JSON
+    │   │   │   ├── Store: *Object (3 properties)
+    │   │   │   │   ├── Parameters: map[string]v1.JSON
+    │   │   │   │   ├── ReferenceName: *string
+    │   │   │   │   └── Type: *Enum (1 value)
+    │   │   │   │       └── "LinkedServiceReference"
+    │   │   │   └── Type: Enum (1 value)
+    │   │   │       └── "AzureKeyVaultSecret"
+    │   │   └── SecureString: *Object (2 properties)
+    │   │       ├── Type: Enum (1 value)
+    │   │       │   └── "SecureString"
+    │   │       └── Value: *string
+    │   ├── ServiceEndpoint: *v1.JSON
+    │   ├── Snapshot: *v1.JSON
+    │   └── UserId: *v1.JSON
+    └── Version: *string
+
+FactoriesLinkedServiceAzureFunction_STATUS: Object (6 properties)
+├── Etag: *string
+├── Id: *string
+├── Name: *string
+├── Properties: *Object (8 properties)
+│   ├── AdditionalProperties: map[string]v1.JSON
+│   ├── Annotations: v1.JSON[]
+│   ├── ConnectVia: *Object (3 properties)
+│   │   ├── Parameters: map[string]v1.JSON
+│   │   ├── ReferenceName: *string
+│   │   └── Type: *Enum (1 value)
+│   │       └── "IntegrationRuntimeReference"
+│   ├── Description: *string
+│   ├── Parameters: map[string]Object (2 properties)
+│   │   ├── DefaultValue: *v1.JSON
+│   │   └── Type: *Enum (7 values)
+│   │       ├── "Array"
+│   │       ├── "Bool"
+│   │       ├── "Float"
+│   │       ├── "Int"
+│   │       ├── "Object"
+│   │       ├── "SecureString"
+│   │       └── "String"
+│   ├── Type: *Enum (1 value)
+│   │   └── "AzureFunction"
+│   ├── TypeProperties: *Object (6 properties)
+│   │   ├── Authentication: *v1.JSON
+│   │   ├── Credential: *Object (3 properties)
+│   │   │   ├── AdditionalProperties: map[string]v1.JSON
+│   │   │   ├── ReferenceName: *string
+│   │   │   └── Type: *Enum (1 value)
+│   │   │       └── "CredentialReference"
+│   │   ├── EncryptedCredential: *string
+│   │   ├── FunctionAppUrl: *v1.JSON
+│   │   ├── FunctionKey: *Object (2 properties)
+│   │   │   ├── AzureKeyVaultSecret: *Object (4 properties)
+│   │   │   │   ├── SecretName: *v1.JSON
+│   │   │   │   ├── SecretVersion: *v1.JSON
+│   │   │   │   ├── Store: *Object (3 properties)
+│   │   │   │   │   ├── Parameters: map[string]v1.JSON
+│   │   │   │   │   ├── ReferenceName: *string
+│   │   │   │   │   └── Type: *Enum (1 value)
+│   │   │   │   │       └── "LinkedServiceReference"
+│   │   │   │   └── Type: Enum (1 value)
+│   │   │   │       └── "AzureKeyVaultSecret"
+│   │   │   └── SecureString: *Object (1 property)
+│   │   │       └── Type: Enum (1 value)
+│   │   │           └── "SecureString"
+│   │   └── ResourceId: *v1.JSON
+│   └── Version: *string
+├── SystemData: *Object (6 properties)
+│   ├── CreatedAt: *string
+│   ├── CreatedBy: *string
+│   ├── CreatedByType: *Enum (4 values)
+│   │   ├── "Application"
+│   │   ├── "Key"
+│   │   ├── "ManagedIdentity"
+│   │   └── "User"
+│   ├── LastModifiedAt: *string
+│   ├── LastModifiedBy: *string
+│   └── LastModifiedByType: *Enum (4 values)
+│       ├── "Application"
+│       ├── "Key"
+│       ├── "ManagedIdentity"
+│       └── "User"
+└── Type: *string
+
+FactoriesLinkedServiceAzureFunction_Spec: Object (2 properties)
+├── Name: string
+└── Properties: *Object (8 properties)
+    ├── AdditionalProperties: map[string]v1.JSON
+    ├── Annotations: v1.JSON[]
+    ├── ConnectVia: *Object (3 properties)
+    │   ├── Parameters: map[string]v1.JSON
+    │   ├── ReferenceName: *string
+    │   └── Type: *Enum (1 value)
+    │       └── "IntegrationRuntimeReference"
+    ├── Description: *string
+    ├── Parameters: map[string]Object (2 properties)
+    │   ├── DefaultValue: *v1.JSON
+    │   └── Type: *Enum (7 values)
+    │       ├── "Array"
+    │       ├── "Bool"
+    │       ├── "Float"
+    │       ├── "Int"
+    │       ├── "Object"
+    │       ├── "SecureString"
+    │       └── "String"
+    ├── Type: *Enum (1 value)
+    │   └── "AzureFunction"
+    ├── TypeProperties: *Object (6 properties)
+    │   ├── Authentication: *v1.JSON
+    │   ├── Credential: *Object (3 properties)
+    │   │   ├── AdditionalProperties: map[string]v1.JSON
+    │   │   ├── ReferenceName: *string
+    │   │   └── Type: *Enum (1 value)
+    │   │       └── "CredentialReference"
+    │   ├── EncryptedCredential: *string
+    │   ├── FunctionAppUrl: *v1.JSON
+    │   ├── FunctionKey: *Object (2 properties)
+    │   │   ├── AzureKeyVaultSecret: *Object (4 properties)
+    │   │   │   ├── SecretName: *v1.JSON
+    │   │   │   ├── SecretVersion: *v1.JSON
+    │   │   │   ├── Store: *Object (3 properties)
+    │   │   │   │   ├── Parameters: map[string]v1.JSON
+    │   │   │   │   ├── ReferenceName: *string
+    │   │   │   │   └── Type: *Enum (1 value)
+    │   │   │   │       └── "LinkedServiceReference"
+    │   │   │   └── Type: Enum (1 value)
+    │   │   │       └── "AzureKeyVaultSecret"
+    │   │   └── SecureString: *Object (2 properties)
+    │   │       ├── Type: Enum (1 value)
+    │   │       │   └── "SecureString"
+    │   │       └── Value: *string
+    │   └── ResourceId: *v1.JSON
+    └── Version: *string
+
 FactoriesLinkedServiceAzureKeyVault_STATUS: Object (6 properties)
 ├── Etag: *string
 ├── Id: *string
@@ -4603,6 +6327,563 @@ FactoriesLinkedServiceAzureKeyVault_Spec: Object (2 properties)
     │       ├── ReferenceName: *string
     │       └── Type: *Enum (1 value)
     │           └── "CredentialReference"
+    └── Version: *string
+
+FactoriesLinkedServiceAzureMLService_STATUS: Object (6 properties)
+├── Etag: *string
+├── Id: *string
+├── Name: *string
+├── Properties: *Object (8 properties)
+│   ├── AdditionalProperties: map[string]v1.JSON
+│   ├── Annotations: v1.JSON[]
+│   ├── ConnectVia: *Object (3 properties)
+│   │   ├── Parameters: map[string]v1.JSON
+│   │   ├── ReferenceName: *string
+│   │   └── Type: *Enum (1 value)
+│   │       └── "IntegrationRuntimeReference"
+│   ├── Description: *string
+│   ├── Parameters: map[string]Object (2 properties)
+│   │   ├── DefaultValue: *v1.JSON
+│   │   └── Type: *Enum (7 values)
+│   │       ├── "Array"
+│   │       ├── "Bool"
+│   │       ├── "Float"
+│   │       ├── "Int"
+│   │       ├── "Object"
+│   │       ├── "SecureString"
+│   │       └── "String"
+│   ├── Type: *Enum (1 value)
+│   │   └── "AzureMLService"
+│   ├── TypeProperties: *Object (8 properties)
+│   │   ├── Authentication: *v1.JSON
+│   │   ├── EncryptedCredential: *string
+│   │   ├── MlWorkspaceName: *v1.JSON
+│   │   ├── ResourceGroupName: *v1.JSON
+│   │   ├── ServicePrincipalId: *v1.JSON
+│   │   ├── ServicePrincipalKey: *Object (2 properties)
+│   │   │   ├── AzureKeyVaultSecret: *Object (4 properties)
+│   │   │   │   ├── SecretName: *v1.JSON
+│   │   │   │   ├── SecretVersion: *v1.JSON
+│   │   │   │   ├── Store: *Object (3 properties)
+│   │   │   │   │   ├── Parameters: map[string]v1.JSON
+│   │   │   │   │   ├── ReferenceName: *string
+│   │   │   │   │   └── Type: *Enum (1 value)
+│   │   │   │   │       └── "LinkedServiceReference"
+│   │   │   │   └── Type: Enum (1 value)
+│   │   │   │       └── "AzureKeyVaultSecret"
+│   │   │   └── SecureString: *Object (1 property)
+│   │   │       └── Type: Enum (1 value)
+│   │   │           └── "SecureString"
+│   │   ├── SubscriptionId: *v1.JSON
+│   │   └── Tenant: *v1.JSON
+│   └── Version: *string
+├── SystemData: *Object (6 properties)
+│   ├── CreatedAt: *string
+│   ├── CreatedBy: *string
+│   ├── CreatedByType: *Enum (4 values)
+│   │   ├── "Application"
+│   │   ├── "Key"
+│   │   ├── "ManagedIdentity"
+│   │   └── "User"
+│   ├── LastModifiedAt: *string
+│   ├── LastModifiedBy: *string
+│   └── LastModifiedByType: *Enum (4 values)
+│       ├── "Application"
+│       ├── "Key"
+│       ├── "ManagedIdentity"
+│       └── "User"
+└── Type: *string
+
+FactoriesLinkedServiceAzureMLService_Spec: Object (2 properties)
+├── Name: string
+└── Properties: *Object (8 properties)
+    ├── AdditionalProperties: map[string]v1.JSON
+    ├── Annotations: v1.JSON[]
+    ├── ConnectVia: *Object (3 properties)
+    │   ├── Parameters: map[string]v1.JSON
+    │   ├── ReferenceName: *string
+    │   └── Type: *Enum (1 value)
+    │       └── "IntegrationRuntimeReference"
+    ├── Description: *string
+    ├── Parameters: map[string]Object (2 properties)
+    │   ├── DefaultValue: *v1.JSON
+    │   └── Type: *Enum (7 values)
+    │       ├── "Array"
+    │       ├── "Bool"
+    │       ├── "Float"
+    │       ├── "Int"
+    │       ├── "Object"
+    │       ├── "SecureString"
+    │       └── "String"
+    ├── Type: *Enum (1 value)
+    │   └── "AzureMLService"
+    ├── TypeProperties: *Object (8 properties)
+    │   ├── Authentication: *v1.JSON
+    │   ├── EncryptedCredential: *string
+    │   ├── MlWorkspaceName: *v1.JSON
+    │   ├── ResourceGroupName: *v1.JSON
+    │   ├── ServicePrincipalId: *v1.JSON
+    │   ├── ServicePrincipalKey: *Object (2 properties)
+    │   │   ├── AzureKeyVaultSecret: *Object (4 properties)
+    │   │   │   ├── SecretName: *v1.JSON
+    │   │   │   ├── SecretVersion: *v1.JSON
+    │   │   │   ├── Store: *Object (3 properties)
+    │   │   │   │   ├── Parameters: map[string]v1.JSON
+    │   │   │   │   ├── ReferenceName: *string
+    │   │   │   │   └── Type: *Enum (1 value)
+    │   │   │   │       └── "LinkedServiceReference"
+    │   │   │   └── Type: Enum (1 value)
+    │   │   │       └── "AzureKeyVaultSecret"
+    │   │   └── SecureString: *Object (2 properties)
+    │   │       ├── Type: Enum (1 value)
+    │   │       │   └── "SecureString"
+    │   │       └── Value: *string
+    │   ├── SubscriptionId: *v1.JSON
+    │   └── Tenant: *v1.JSON
+    └── Version: *string
+
+FactoriesLinkedServiceAzureMySql_STATUS: Object (6 properties)
+├── Etag: *string
+├── Id: *string
+├── Name: *string
+├── Properties: *Object (8 properties)
+│   ├── AdditionalProperties: map[string]v1.JSON
+│   ├── Annotations: v1.JSON[]
+│   ├── ConnectVia: *Object (3 properties)
+│   │   ├── Parameters: map[string]v1.JSON
+│   │   ├── ReferenceName: *string
+│   │   └── Type: *Enum (1 value)
+│   │       └── "IntegrationRuntimeReference"
+│   ├── Description: *string
+│   ├── Parameters: map[string]Object (2 properties)
+│   │   ├── DefaultValue: *v1.JSON
+│   │   └── Type: *Enum (7 values)
+│   │       ├── "Array"
+│   │       ├── "Bool"
+│   │       ├── "Float"
+│   │       ├── "Int"
+│   │       ├── "Object"
+│   │       ├── "SecureString"
+│   │       └── "String"
+│   ├── Type: *Enum (1 value)
+│   │   └── "AzureMySql"
+│   ├── TypeProperties: *Object (2 properties)
+│   │   ├── EncryptedCredential: *string
+│   │   └── Password: *Object (4 properties)
+│   │       ├── SecretName: *v1.JSON
+│   │       ├── SecretVersion: *v1.JSON
+│   │       ├── Store: *Object (3 properties)
+│   │       │   ├── Parameters: map[string]v1.JSON
+│   │       │   ├── ReferenceName: *string
+│   │       │   └── Type: *Enum (1 value)
+│   │       │       └── "LinkedServiceReference"
+│   │       └── Type: Enum (1 value)
+│   │           └── "AzureKeyVaultSecret"
+│   └── Version: *string
+├── SystemData: *Object (6 properties)
+│   ├── CreatedAt: *string
+│   ├── CreatedBy: *string
+│   ├── CreatedByType: *Enum (4 values)
+│   │   ├── "Application"
+│   │   ├── "Key"
+│   │   ├── "ManagedIdentity"
+│   │   └── "User"
+│   ├── LastModifiedAt: *string
+│   ├── LastModifiedBy: *string
+│   └── LastModifiedByType: *Enum (4 values)
+│       ├── "Application"
+│       ├── "Key"
+│       ├── "ManagedIdentity"
+│       └── "User"
+└── Type: *string
+
+FactoriesLinkedServiceAzureMySql_Spec: Object (2 properties)
+├── Name: string
+└── Properties: *Object (8 properties)
+    ├── AdditionalProperties: map[string]v1.JSON
+    ├── Annotations: v1.JSON[]
+    ├── ConnectVia: *Object (3 properties)
+    │   ├── Parameters: map[string]v1.JSON
+    │   ├── ReferenceName: *string
+    │   └── Type: *Enum (1 value)
+    │       └── "IntegrationRuntimeReference"
+    ├── Description: *string
+    ├── Parameters: map[string]Object (2 properties)
+    │   ├── DefaultValue: *v1.JSON
+    │   └── Type: *Enum (7 values)
+    │       ├── "Array"
+    │       ├── "Bool"
+    │       ├── "Float"
+    │       ├── "Int"
+    │       ├── "Object"
+    │       ├── "SecureString"
+    │       └── "String"
+    ├── Type: *Enum (1 value)
+    │   └── "AzureMySql"
+    ├── TypeProperties: *Object (3 properties)
+    │   ├── ConnectionString: *Object (2 properties)
+    │   │   ├── AzureKeyVaultSecret: *Object (4 properties)
+    │   │   │   ├── SecretName: *v1.JSON
+    │   │   │   ├── SecretVersion: *v1.JSON
+    │   │   │   ├── Store: *Object (3 properties)
+    │   │   │   │   ├── Parameters: map[string]v1.JSON
+    │   │   │   │   ├── ReferenceName: *string
+    │   │   │   │   └── Type: *Enum (1 value)
+    │   │   │   │       └── "LinkedServiceReference"
+    │   │   │   └── Type: Enum (1 value)
+    │   │   │       └── "AzureKeyVaultSecret"
+    │   │   └── SecureString: *Object (2 properties)
+    │   │       ├── Type: Enum (1 value)
+    │   │       │   └── "SecureString"
+    │   │       └── Value: *string
+    │   ├── EncryptedCredential: *string
+    │   └── Password: *Object (4 properties)
+    │       ├── SecretName: *v1.JSON
+    │       ├── SecretVersion: *v1.JSON
+    │       ├── Store: *Object (3 properties)
+    │       │   ├── Parameters: map[string]v1.JSON
+    │       │   ├── ReferenceName: *string
+    │       │   └── Type: *Enum (1 value)
+    │       │       └── "LinkedServiceReference"
+    │       └── Type: Enum (1 value)
+    │           └── "AzureKeyVaultSecret"
+    └── Version: *string
+
+FactoriesLinkedServiceAzurePostgreSql_STATUS: Object (6 properties)
+├── Etag: *string
+├── Id: *string
+├── Name: *string
+├── Properties: *Object (8 properties)
+│   ├── AdditionalProperties: map[string]v1.JSON
+│   ├── Annotations: v1.JSON[]
+│   ├── ConnectVia: *Object (3 properties)
+│   │   ├── Parameters: map[string]v1.JSON
+│   │   ├── ReferenceName: *string
+│   │   └── Type: *Enum (1 value)
+│   │       └── "IntegrationRuntimeReference"
+│   ├── Description: *string
+│   ├── Parameters: map[string]Object (2 properties)
+│   │   ├── DefaultValue: *v1.JSON
+│   │   └── Type: *Enum (7 values)
+│   │       ├── "Array"
+│   │       ├── "Bool"
+│   │       ├── "Float"
+│   │       ├── "Int"
+│   │       ├── "Object"
+│   │       ├── "SecureString"
+│   │       └── "String"
+│   ├── Type: *Enum (1 value)
+│   │   └── "AzurePostgreSql"
+│   ├── TypeProperties: *Object (21 properties)
+│   │   ├── AzureCloudType: *v1.JSON
+│   │   ├── CommandTimeout: *v1.JSON
+│   │   ├── Credential: *Object (3 properties)
+│   │   │   ├── AdditionalProperties: map[string]v1.JSON
+│   │   │   ├── ReferenceName: *string
+│   │   │   └── Type: *Enum (1 value)
+│   │   │       └── "CredentialReference"
+│   │   ├── Database: *v1.JSON
+│   │   ├── Encoding: *v1.JSON
+│   │   ├── EncryptedCredential: *string
+│   │   ├── Password: *Object (4 properties)
+│   │   │   ├── SecretName: *v1.JSON
+│   │   │   ├── SecretVersion: *v1.JSON
+│   │   │   ├── Store: *Object (3 properties)
+│   │   │   │   ├── Parameters: map[string]v1.JSON
+│   │   │   │   ├── ReferenceName: *string
+│   │   │   │   └── Type: *Enum (1 value)
+│   │   │   │       └── "LinkedServiceReference"
+│   │   │   └── Type: Enum (1 value)
+│   │   │       └── "AzureKeyVaultSecret"
+│   │   ├── Port: *v1.JSON
+│   │   ├── ReadBufferSize: *v1.JSON
+│   │   ├── Server: *v1.JSON
+│   │   ├── ServicePrincipalCredentialType: *v1.JSON
+│   │   ├── ServicePrincipalEmbeddedCert: *Object (2 properties)
+│   │   │   ├── AzureKeyVaultSecret: *Object (4 properties)
+│   │   │   │   ├── SecretName: *v1.JSON
+│   │   │   │   ├── SecretVersion: *v1.JSON
+│   │   │   │   ├── Store: *Object (3 properties)
+│   │   │   │   │   ├── Parameters: map[string]v1.JSON
+│   │   │   │   │   ├── ReferenceName: *string
+│   │   │   │   │   └── Type: *Enum (1 value)
+│   │   │   │   │       └── "LinkedServiceReference"
+│   │   │   │   └── Type: Enum (1 value)
+│   │   │   │       └── "AzureKeyVaultSecret"
+│   │   │   └── SecureString: *Object (1 property)
+│   │   │       └── Type: Enum (1 value)
+│   │   │           └── "SecureString"
+│   │   ├── ServicePrincipalEmbeddedCertPassword: *Object (2 properties)
+│   │   │   ├── AzureKeyVaultSecret: *Object (4 properties)
+│   │   │   │   ├── SecretName: *v1.JSON
+│   │   │   │   ├── SecretVersion: *v1.JSON
+│   │   │   │   ├── Store: *Object (3 properties)
+│   │   │   │   │   ├── Parameters: map[string]v1.JSON
+│   │   │   │   │   ├── ReferenceName: *string
+│   │   │   │   │   └── Type: *Enum (1 value)
+│   │   │   │   │       └── "LinkedServiceReference"
+│   │   │   │   └── Type: Enum (1 value)
+│   │   │   │       └── "AzureKeyVaultSecret"
+│   │   │   └── SecureString: *Object (1 property)
+│   │   │       └── Type: Enum (1 value)
+│   │   │           └── "SecureString"
+│   │   ├── ServicePrincipalId: *v1.JSON
+│   │   ├── ServicePrincipalKey: *Object (2 properties)
+│   │   │   ├── AzureKeyVaultSecret: *Object (4 properties)
+│   │   │   │   ├── SecretName: *v1.JSON
+│   │   │   │   ├── SecretVersion: *v1.JSON
+│   │   │   │   ├── Store: *Object (3 properties)
+│   │   │   │   │   ├── Parameters: map[string]v1.JSON
+│   │   │   │   │   ├── ReferenceName: *string
+│   │   │   │   │   └── Type: *Enum (1 value)
+│   │   │   │   │       └── "LinkedServiceReference"
+│   │   │   │   └── Type: Enum (1 value)
+│   │   │   │       └── "AzureKeyVaultSecret"
+│   │   │   └── SecureString: *Object (1 property)
+│   │   │       └── Type: Enum (1 value)
+│   │   │           └── "SecureString"
+│   │   ├── SslMode: *v1.JSON
+│   │   ├── Tenant: *v1.JSON
+│   │   ├── Timeout: *v1.JSON
+│   │   ├── Timezone: *v1.JSON
+│   │   ├── TrustServerCertificate: *v1.JSON
+│   │   └── Username: *v1.JSON
+│   └── Version: *string
+├── SystemData: *Object (6 properties)
+│   ├── CreatedAt: *string
+│   ├── CreatedBy: *string
+│   ├── CreatedByType: *Enum (4 values)
+│   │   ├── "Application"
+│   │   ├── "Key"
+│   │   ├── "ManagedIdentity"
+│   │   └── "User"
+│   ├── LastModifiedAt: *string
+│   ├── LastModifiedBy: *string
+│   └── LastModifiedByType: *Enum (4 values)
+│       ├── "Application"
+│       ├── "Key"
+│       ├── "ManagedIdentity"
+│       └── "User"
+└── Type: *string
+
+FactoriesLinkedServiceAzurePostgreSql_Spec: Object (2 properties)
+├── Name: string
+└── Properties: *Object (8 properties)
+    ├── AdditionalProperties: map[string]v1.JSON
+    ├── Annotations: v1.JSON[]
+    ├── ConnectVia: *Object (3 properties)
+    │   ├── Parameters: map[string]v1.JSON
+    │   ├── ReferenceName: *string
+    │   └── Type: *Enum (1 value)
+    │       └── "IntegrationRuntimeReference"
+    ├── Description: *string
+    ├── Parameters: map[string]Object (2 properties)
+    │   ├── DefaultValue: *v1.JSON
+    │   └── Type: *Enum (7 values)
+    │       ├── "Array"
+    │       ├── "Bool"
+    │       ├── "Float"
+    │       ├── "Int"
+    │       ├── "Object"
+    │       ├── "SecureString"
+    │       └── "String"
+    ├── Type: *Enum (1 value)
+    │   └── "AzurePostgreSql"
+    ├── TypeProperties: *Object (22 properties)
+    │   ├── AzureCloudType: *v1.JSON
+    │   ├── CommandTimeout: *v1.JSON
+    │   ├── ConnectionString: *Object (2 properties)
+    │   │   ├── AzureKeyVaultSecret: *Object (4 properties)
+    │   │   │   ├── SecretName: *v1.JSON
+    │   │   │   ├── SecretVersion: *v1.JSON
+    │   │   │   ├── Store: *Object (3 properties)
+    │   │   │   │   ├── Parameters: map[string]v1.JSON
+    │   │   │   │   ├── ReferenceName: *string
+    │   │   │   │   └── Type: *Enum (1 value)
+    │   │   │   │       └── "LinkedServiceReference"
+    │   │   │   └── Type: Enum (1 value)
+    │   │   │       └── "AzureKeyVaultSecret"
+    │   │   └── SecureString: *Object (2 properties)
+    │   │       ├── Type: Enum (1 value)
+    │   │       │   └── "SecureString"
+    │   │       └── Value: *string
+    │   ├── Credential: *Object (3 properties)
+    │   │   ├── AdditionalProperties: map[string]v1.JSON
+    │   │   ├── ReferenceName: *string
+    │   │   └── Type: *Enum (1 value)
+    │   │       └── "CredentialReference"
+    │   ├── Database: *v1.JSON
+    │   ├── Encoding: *v1.JSON
+    │   ├── EncryptedCredential: *string
+    │   ├── Password: *Object (4 properties)
+    │   │   ├── SecretName: *v1.JSON
+    │   │   ├── SecretVersion: *v1.JSON
+    │   │   ├── Store: *Object (3 properties)
+    │   │   │   ├── Parameters: map[string]v1.JSON
+    │   │   │   ├── ReferenceName: *string
+    │   │   │   └── Type: *Enum (1 value)
+    │   │   │       └── "LinkedServiceReference"
+    │   │   └── Type: Enum (1 value)
+    │   │       └── "AzureKeyVaultSecret"
+    │   ├── Port: *v1.JSON
+    │   ├── ReadBufferSize: *v1.JSON
+    │   ├── Server: *v1.JSON
+    │   ├── ServicePrincipalCredentialType: *v1.JSON
+    │   ├── ServicePrincipalEmbeddedCert: *Object (2 properties)
+    │   │   ├── AzureKeyVaultSecret: *Object (4 properties)
+    │   │   │   ├── SecretName: *v1.JSON
+    │   │   │   ├── SecretVersion: *v1.JSON
+    │   │   │   ├── Store: *Object (3 properties)
+    │   │   │   │   ├── Parameters: map[string]v1.JSON
+    │   │   │   │   ├── ReferenceName: *string
+    │   │   │   │   └── Type: *Enum (1 value)
+    │   │   │   │       └── "LinkedServiceReference"
+    │   │   │   └── Type: Enum (1 value)
+    │   │   │       └── "AzureKeyVaultSecret"
+    │   │   └── SecureString: *Object (2 properties)
+    │   │       ├── Type: Enum (1 value)
+    │   │       │   └── "SecureString"
+    │   │       └── Value: *string
+    │   ├── ServicePrincipalEmbeddedCertPassword: *Object (2 properties)
+    │   │   ├── AzureKeyVaultSecret: *Object (4 properties)
+    │   │   │   ├── SecretName: *v1.JSON
+    │   │   │   ├── SecretVersion: *v1.JSON
+    │   │   │   ├── Store: *Object (3 properties)
+    │   │   │   │   ├── Parameters: map[string]v1.JSON
+    │   │   │   │   ├── ReferenceName: *string
+    │   │   │   │   └── Type: *Enum (1 value)
+    │   │   │   │       └── "LinkedServiceReference"
+    │   │   │   └── Type: Enum (1 value)
+    │   │   │       └── "AzureKeyVaultSecret"
+    │   │   └── SecureString: *Object (2 properties)
+    │   │       ├── Type: Enum (1 value)
+    │   │       │   └── "SecureString"
+    │   │       └── Value: *string
+    │   ├── ServicePrincipalId: *v1.JSON
+    │   ├── ServicePrincipalKey: *Object (2 properties)
+    │   │   ├── AzureKeyVaultSecret: *Object (4 properties)
+    │   │   │   ├── SecretName: *v1.JSON
+    │   │   │   ├── SecretVersion: *v1.JSON
+    │   │   │   ├── Store: *Object (3 properties)
+    │   │   │   │   ├── Parameters: map[string]v1.JSON
+    │   │   │   │   ├── ReferenceName: *string
+    │   │   │   │   └── Type: *Enum (1 value)
+    │   │   │   │       └── "LinkedServiceReference"
+    │   │   │   └── Type: Enum (1 value)
+    │   │   │       └── "AzureKeyVaultSecret"
+    │   │   └── SecureString: *Object (2 properties)
+    │   │       ├── Type: Enum (1 value)
+    │   │       │   └── "SecureString"
+    │   │       └── Value: *string
+    │   ├── SslMode: *v1.JSON
+    │   ├── Tenant: *v1.JSON
+    │   ├── Timeout: *v1.JSON
+    │   ├── Timezone: *v1.JSON
+    │   ├── TrustServerCertificate: *v1.JSON
+    │   └── Username: *v1.JSON
+    └── Version: *string
+
+FactoriesLinkedServiceAzureSearch_STATUS: Object (6 properties)
+├── Etag: *string
+├── Id: *string
+├── Name: *string
+├── Properties: *Object (8 properties)
+│   ├── AdditionalProperties: map[string]v1.JSON
+│   ├── Annotations: v1.JSON[]
+│   ├── ConnectVia: *Object (3 properties)
+│   │   ├── Parameters: map[string]v1.JSON
+│   │   ├── ReferenceName: *string
+│   │   └── Type: *Enum (1 value)
+│   │       └── "IntegrationRuntimeReference"
+│   ├── Description: *string
+│   ├── Parameters: map[string]Object (2 properties)
+│   │   ├── DefaultValue: *v1.JSON
+│   │   └── Type: *Enum (7 values)
+│   │       ├── "Array"
+│   │       ├── "Bool"
+│   │       ├── "Float"
+│   │       ├── "Int"
+│   │       ├── "Object"
+│   │       ├── "SecureString"
+│   │       └── "String"
+│   ├── Type: *Enum (1 value)
+│   │   └── "AzureSearch"
+│   ├── TypeProperties: *Object (3 properties)
+│   │   ├── EncryptedCredential: *string
+│   │   ├── Key: *Object (2 properties)
+│   │   │   ├── AzureKeyVaultSecret: *Object (4 properties)
+│   │   │   │   ├── SecretName: *v1.JSON
+│   │   │   │   ├── SecretVersion: *v1.JSON
+│   │   │   │   ├── Store: *Object (3 properties)
+│   │   │   │   │   ├── Parameters: map[string]v1.JSON
+│   │   │   │   │   ├── ReferenceName: *string
+│   │   │   │   │   └── Type: *Enum (1 value)
+│   │   │   │   │       └── "LinkedServiceReference"
+│   │   │   │   └── Type: Enum (1 value)
+│   │   │   │       └── "AzureKeyVaultSecret"
+│   │   │   └── SecureString: *Object (1 property)
+│   │   │       └── Type: Enum (1 value)
+│   │   │           └── "SecureString"
+│   │   └── Url: *v1.JSON
+│   └── Version: *string
+├── SystemData: *Object (6 properties)
+│   ├── CreatedAt: *string
+│   ├── CreatedBy: *string
+│   ├── CreatedByType: *Enum (4 values)
+│   │   ├── "Application"
+│   │   ├── "Key"
+│   │   ├── "ManagedIdentity"
+│   │   └── "User"
+│   ├── LastModifiedAt: *string
+│   ├── LastModifiedBy: *string
+│   └── LastModifiedByType: *Enum (4 values)
+│       ├── "Application"
+│       ├── "Key"
+│       ├── "ManagedIdentity"
+│       └── "User"
+└── Type: *string
+
+FactoriesLinkedServiceAzureSearch_Spec: Object (2 properties)
+├── Name: string
+└── Properties: *Object (8 properties)
+    ├── AdditionalProperties: map[string]v1.JSON
+    ├── Annotations: v1.JSON[]
+    ├── ConnectVia: *Object (3 properties)
+    │   ├── Parameters: map[string]v1.JSON
+    │   ├── ReferenceName: *string
+    │   └── Type: *Enum (1 value)
+    │       └── "IntegrationRuntimeReference"
+    ├── Description: *string
+    ├── Parameters: map[string]Object (2 properties)
+    │   ├── DefaultValue: *v1.JSON
+    │   └── Type: *Enum (7 values)
+    │       ├── "Array"
+    │       ├── "Bool"
+    │       ├── "Float"
+    │       ├── "Int"
+    │       ├── "Object"
+    │       ├── "SecureString"
+    │       └── "String"
+    ├── Type: *Enum (1 value)
+    │   └── "AzureSearch"
+    ├── TypeProperties: *Object (3 properties)
+    │   ├── EncryptedCredential: *string
+    │   ├── Key: *Object (2 properties)
+    │   │   ├── AzureKeyVaultSecret: *Object (4 properties)
+    │   │   │   ├── SecretName: *v1.JSON
+    │   │   │   ├── SecretVersion: *v1.JSON
+    │   │   │   ├── Store: *Object (3 properties)
+    │   │   │   │   ├── Parameters: map[string]v1.JSON
+    │   │   │   │   ├── ReferenceName: *string
+    │   │   │   │   └── Type: *Enum (1 value)
+    │   │   │   │       └── "LinkedServiceReference"
+    │   │   │   └── Type: Enum (1 value)
+    │   │   │       └── "AzureKeyVaultSecret"
+    │   │   └── SecureString: *Object (2 properties)
+    │   │       ├── Type: Enum (1 value)
+    │   │       │   └── "SecureString"
+    │   │       └── Value: *string
+    │   └── Url: *v1.JSON
     └── Version: *string
 
 FactoriesLinkedServiceAzureSqlDW_STATUS: Object (6 properties)
@@ -5122,6 +7403,290 @@ FactoriesLinkedServiceAzureSqlDatabase_Spec: Object (2 properties)
     │   └── UserName: *v1.JSON
     └── Version: *string
 
+FactoriesLinkedServiceAzureSqlMI_STATUS: Object (6 properties)
+├── Etag: *string
+├── Id: *string
+├── Name: *string
+├── Properties: *Object (8 properties)
+│   ├── AdditionalProperties: map[string]v1.JSON
+│   ├── Annotations: v1.JSON[]
+│   ├── ConnectVia: *Object (3 properties)
+│   │   ├── Parameters: map[string]v1.JSON
+│   │   ├── ReferenceName: *string
+│   │   └── Type: *Enum (1 value)
+│   │       └── "IntegrationRuntimeReference"
+│   ├── Description: *string
+│   ├── Parameters: map[string]Object (2 properties)
+│   │   ├── DefaultValue: *v1.JSON
+│   │   └── Type: *Enum (7 values)
+│   │       ├── "Array"
+│   │       ├── "Bool"
+│   │       ├── "Float"
+│   │       ├── "Int"
+│   │       ├── "Object"
+│   │       ├── "SecureString"
+│   │       └── "String"
+│   ├── Type: *Enum (1 value)
+│   │   └── "AzureSqlMI"
+│   ├── TypeProperties: *Object (31 properties)
+│   │   ├── AlwaysEncryptedSettings: *Object (4 properties)
+│   │   │   ├── AlwaysEncryptedAkvAuthType: *Enum (3 values)
+│   │   │   │   ├── "ManagedIdentity"
+│   │   │   │   ├── "ServicePrincipal"
+│   │   │   │   └── "UserAssignedManagedIdentity"
+│   │   │   ├── Credential: *Object (3 properties)
+│   │   │   │   ├── AdditionalProperties: map[string]v1.JSON
+│   │   │   │   ├── ReferenceName: *string
+│   │   │   │   └── Type: *Enum (1 value)
+│   │   │   │       └── "CredentialReference"
+│   │   │   ├── ServicePrincipalId: *v1.JSON
+│   │   │   └── ServicePrincipalKey: *Object (2 properties)
+│   │   │       ├── AzureKeyVaultSecret: *Object (4 properties)
+│   │   │       │   ├── SecretName: *v1.JSON
+│   │   │       │   ├── SecretVersion: *v1.JSON
+│   │   │       │   ├── Store: *Object (3 properties)
+│   │   │       │   │   ├── Parameters: map[string]v1.JSON
+│   │   │       │   │   ├── ReferenceName: *string
+│   │   │       │   │   └── Type: *Enum (1 value)
+│   │   │       │   │       └── "LinkedServiceReference"
+│   │   │       │   └── Type: Enum (1 value)
+│   │   │       │       └── "AzureKeyVaultSecret"
+│   │   │       └── SecureString: *Object (1 property)
+│   │   │           └── Type: Enum (1 value)
+│   │   │               └── "SecureString"
+│   │   ├── ApplicationIntent: *v1.JSON
+│   │   ├── AuthenticationType: *Enum (4 values)
+│   │   │   ├── "SQL"
+│   │   │   ├── "ServicePrincipal"
+│   │   │   ├── "SystemAssignedManagedIdentity"
+│   │   │   └── "UserAssignedManagedIdentity"
+│   │   ├── AzureCloudType: *v1.JSON
+│   │   ├── CommandTimeout: *v1.JSON
+│   │   ├── ConnectRetryCount: *v1.JSON
+│   │   ├── ConnectRetryInterval: *v1.JSON
+│   │   ├── ConnectTimeout: *v1.JSON
+│   │   ├── Credential: *Object (3 properties)
+│   │   │   ├── AdditionalProperties: map[string]v1.JSON
+│   │   │   ├── ReferenceName: *string
+│   │   │   └── Type: *Enum (1 value)
+│   │   │       └── "CredentialReference"
+│   │   ├── Database: *v1.JSON
+│   │   ├── Encrypt: *v1.JSON
+│   │   ├── EncryptedCredential: *string
+│   │   ├── FailoverPartner: *v1.JSON
+│   │   ├── HostNameInCertificate: *v1.JSON
+│   │   ├── IntegratedSecurity: *v1.JSON
+│   │   ├── LoadBalanceTimeout: *v1.JSON
+│   │   ├── MaxPoolSize: *v1.JSON
+│   │   ├── MinPoolSize: *v1.JSON
+│   │   ├── MultiSubnetFailover: *v1.JSON
+│   │   ├── MultipleActiveResultSets: *v1.JSON
+│   │   ├── PacketSize: *v1.JSON
+│   │   ├── Password: *Object (4 properties)
+│   │   │   ├── SecretName: *v1.JSON
+│   │   │   ├── SecretVersion: *v1.JSON
+│   │   │   ├── Store: *Object (3 properties)
+│   │   │   │   ├── Parameters: map[string]v1.JSON
+│   │   │   │   ├── ReferenceName: *string
+│   │   │   │   └── Type: *Enum (1 value)
+│   │   │   │       └── "LinkedServiceReference"
+│   │   │   └── Type: Enum (1 value)
+│   │   │       └── "AzureKeyVaultSecret"
+│   │   ├── Pooling: *v1.JSON
+│   │   ├── Server: *v1.JSON
+│   │   ├── ServicePrincipalCredential: *Object (2 properties)
+│   │   │   ├── AzureKeyVaultSecret: *Object (4 properties)
+│   │   │   │   ├── SecretName: *v1.JSON
+│   │   │   │   ├── SecretVersion: *v1.JSON
+│   │   │   │   ├── Store: *Object (3 properties)
+│   │   │   │   │   ├── Parameters: map[string]v1.JSON
+│   │   │   │   │   ├── ReferenceName: *string
+│   │   │   │   │   └── Type: *Enum (1 value)
+│   │   │   │   │       └── "LinkedServiceReference"
+│   │   │   │   └── Type: Enum (1 value)
+│   │   │   │       └── "AzureKeyVaultSecret"
+│   │   │   └── SecureString: *Object (1 property)
+│   │   │       └── Type: Enum (1 value)
+│   │   │           └── "SecureString"
+│   │   ├── ServicePrincipalCredentialType: *v1.JSON
+│   │   ├── ServicePrincipalId: *v1.JSON
+│   │   ├── ServicePrincipalKey: *Object (2 properties)
+│   │   │   ├── AzureKeyVaultSecret: *Object (4 properties)
+│   │   │   │   ├── SecretName: *v1.JSON
+│   │   │   │   ├── SecretVersion: *v1.JSON
+│   │   │   │   ├── Store: *Object (3 properties)
+│   │   │   │   │   ├── Parameters: map[string]v1.JSON
+│   │   │   │   │   ├── ReferenceName: *string
+│   │   │   │   │   └── Type: *Enum (1 value)
+│   │   │   │   │       └── "LinkedServiceReference"
+│   │   │   │   └── Type: Enum (1 value)
+│   │   │   │       └── "AzureKeyVaultSecret"
+│   │   │   └── SecureString: *Object (1 property)
+│   │   │       └── Type: Enum (1 value)
+│   │   │           └── "SecureString"
+│   │   ├── Tenant: *v1.JSON
+│   │   ├── TrustServerCertificate: *v1.JSON
+│   │   └── UserName: *v1.JSON
+│   └── Version: *string
+├── SystemData: *Object (6 properties)
+│   ├── CreatedAt: *string
+│   ├── CreatedBy: *string
+│   ├── CreatedByType: *Enum (4 values)
+│   │   ├── "Application"
+│   │   ├── "Key"
+│   │   ├── "ManagedIdentity"
+│   │   └── "User"
+│   ├── LastModifiedAt: *string
+│   ├── LastModifiedBy: *string
+│   └── LastModifiedByType: *Enum (4 values)
+│       ├── "Application"
+│       ├── "Key"
+│       ├── "ManagedIdentity"
+│       └── "User"
+└── Type: *string
+
+FactoriesLinkedServiceAzureSqlMI_Spec: Object (2 properties)
+├── Name: string
+└── Properties: *Object (8 properties)
+    ├── AdditionalProperties: map[string]v1.JSON
+    ├── Annotations: v1.JSON[]
+    ├── ConnectVia: *Object (3 properties)
+    │   ├── Parameters: map[string]v1.JSON
+    │   ├── ReferenceName: *string
+    │   └── Type: *Enum (1 value)
+    │       └── "IntegrationRuntimeReference"
+    ├── Description: *string
+    ├── Parameters: map[string]Object (2 properties)
+    │   ├── DefaultValue: *v1.JSON
+    │   └── Type: *Enum (7 values)
+    │       ├── "Array"
+    │       ├── "Bool"
+    │       ├── "Float"
+    │       ├── "Int"
+    │       ├── "Object"
+    │       ├── "SecureString"
+    │       └── "String"
+    ├── Type: *Enum (1 value)
+    │   └── "AzureSqlMI"
+    ├── TypeProperties: *Object (32 properties)
+    │   ├── AlwaysEncryptedSettings: *Object (4 properties)
+    │   │   ├── AlwaysEncryptedAkvAuthType: *Enum (3 values)
+    │   │   │   ├── "ManagedIdentity"
+    │   │   │   ├── "ServicePrincipal"
+    │   │   │   └── "UserAssignedManagedIdentity"
+    │   │   ├── Credential: *Object (3 properties)
+    │   │   │   ├── AdditionalProperties: map[string]v1.JSON
+    │   │   │   ├── ReferenceName: *string
+    │   │   │   └── Type: *Enum (1 value)
+    │   │   │       └── "CredentialReference"
+    │   │   ├── ServicePrincipalId: *v1.JSON
+    │   │   └── ServicePrincipalKey: *Object (2 properties)
+    │   │       ├── AzureKeyVaultSecret: *Object (4 properties)
+    │   │       │   ├── SecretName: *v1.JSON
+    │   │       │   ├── SecretVersion: *v1.JSON
+    │   │       │   ├── Store: *Object (3 properties)
+    │   │       │   │   ├── Parameters: map[string]v1.JSON
+    │   │       │   │   ├── ReferenceName: *string
+    │   │       │   │   └── Type: *Enum (1 value)
+    │   │       │   │       └── "LinkedServiceReference"
+    │   │       │   └── Type: Enum (1 value)
+    │   │       │       └── "AzureKeyVaultSecret"
+    │   │       └── SecureString: *Object (2 properties)
+    │   │           ├── Type: Enum (1 value)
+    │   │           │   └── "SecureString"
+    │   │           └── Value: *string
+    │   ├── ApplicationIntent: *v1.JSON
+    │   ├── AuthenticationType: *Enum (4 values)
+    │   │   ├── "SQL"
+    │   │   ├── "ServicePrincipal"
+    │   │   ├── "SystemAssignedManagedIdentity"
+    │   │   └── "UserAssignedManagedIdentity"
+    │   ├── AzureCloudType: *v1.JSON
+    │   ├── CommandTimeout: *v1.JSON
+    │   ├── ConnectRetryCount: *v1.JSON
+    │   ├── ConnectRetryInterval: *v1.JSON
+    │   ├── ConnectTimeout: *v1.JSON
+    │   ├── ConnectionString: *Object (2 properties)
+    │   │   ├── AzureKeyVaultSecret: *Object (4 properties)
+    │   │   │   ├── SecretName: *v1.JSON
+    │   │   │   ├── SecretVersion: *v1.JSON
+    │   │   │   ├── Store: *Object (3 properties)
+    │   │   │   │   ├── Parameters: map[string]v1.JSON
+    │   │   │   │   ├── ReferenceName: *string
+    │   │   │   │   └── Type: *Enum (1 value)
+    │   │   │   │       └── "LinkedServiceReference"
+    │   │   │   └── Type: Enum (1 value)
+    │   │   │       └── "AzureKeyVaultSecret"
+    │   │   └── SecureString: *Object (2 properties)
+    │   │       ├── Type: Enum (1 value)
+    │   │       │   └── "SecureString"
+    │   │       └── Value: *string
+    │   ├── Credential: *Object (3 properties)
+    │   │   ├── AdditionalProperties: map[string]v1.JSON
+    │   │   ├── ReferenceName: *string
+    │   │   └── Type: *Enum (1 value)
+    │   │       └── "CredentialReference"
+    │   ├── Database: *v1.JSON
+    │   ├── Encrypt: *v1.JSON
+    │   ├── EncryptedCredential: *string
+    │   ├── FailoverPartner: *v1.JSON
+    │   ├── HostNameInCertificate: *v1.JSON
+    │   ├── IntegratedSecurity: *v1.JSON
+    │   ├── LoadBalanceTimeout: *v1.JSON
+    │   ├── MaxPoolSize: *v1.JSON
+    │   ├── MinPoolSize: *v1.JSON
+    │   ├── MultiSubnetFailover: *v1.JSON
+    │   ├── MultipleActiveResultSets: *v1.JSON
+    │   ├── PacketSize: *v1.JSON
+    │   ├── Password: *Object (4 properties)
+    │   │   ├── SecretName: *v1.JSON
+    │   │   ├── SecretVersion: *v1.JSON
+    │   │   ├── Store: *Object (3 properties)
+    │   │   │   ├── Parameters: map[string]v1.JSON
+    │   │   │   ├── ReferenceName: *string
+    │   │   │   └── Type: *Enum (1 value)
+    │   │   │       └── "LinkedServiceReference"
+    │   │   └── Type: Enum (1 value)
+    │   │       └── "AzureKeyVaultSecret"
+    │   ├── Pooling: *v1.JSON
+    │   ├── Server: *v1.JSON
+    │   ├── ServicePrincipalCredential: *Object (2 properties)
+    │   │   ├── AzureKeyVaultSecret: *Object (4 properties)
+    │   │   │   ├── SecretName: *v1.JSON
+    │   │   │   ├── SecretVersion: *v1.JSON
+    │   │   │   ├── Store: *Object (3 properties)
+    │   │   │   │   ├── Parameters: map[string]v1.JSON
+    │   │   │   │   ├── ReferenceName: *string
+    │   │   │   │   └── Type: *Enum (1 value)
+    │   │   │   │       └── "LinkedServiceReference"
+    │   │   │   └── Type: Enum (1 value)
+    │   │   │       └── "AzureKeyVaultSecret"
+    │   │   └── SecureString: *Object (2 properties)
+    │   │       ├── Type: Enum (1 value)
+    │   │       │   └── "SecureString"
+    │   │       └── Value: *string
+    │   ├── ServicePrincipalCredentialType: *v1.JSON
+    │   ├── ServicePrincipalId: *v1.JSON
+    │   ├── ServicePrincipalKey: *Object (2 properties)
+    │   │   ├── AzureKeyVaultSecret: *Object (4 properties)
+    │   │   │   ├── SecretName: *v1.JSON
+    │   │   │   ├── SecretVersion: *v1.JSON
+    │   │   │   ├── Store: *Object (3 properties)
+    │   │   │   │   ├── Parameters: map[string]v1.JSON
+    │   │   │   │   ├── ReferenceName: *string
+    │   │   │   │   └── Type: *Enum (1 value)
+    │   │   │   │       └── "LinkedServiceReference"
+    │   │   │   └── Type: Enum (1 value)
+    │   │   │       └── "AzureKeyVaultSecret"
+    │   │   └── SecureString: *Object (2 properties)
+    │   │       ├── Type: Enum (1 value)
+    │   │       │   └── "SecureString"
+    │   │       └── Value: *string
+    │   ├── Tenant: *v1.JSON
+    │   ├── TrustServerCertificate: *v1.JSON
+    │   └── UserName: *v1.JSON
+    └── Version: *string
+
 FactoriesLinkedServiceAzureSynapseArtifacts_STATUS: Object (6 properties)
 ├── Etag: *string
 ├── Id: *string
@@ -5196,6 +7761,160 @@ FactoriesLinkedServiceAzureSynapseArtifacts_Spec: Object (2 properties)
     │   ├── Authentication: *v1.JSON
     │   ├── Endpoint: *v1.JSON
     │   └── WorkspaceResourceId: *v1.JSON
+    └── Version: *string
+
+FactoriesLinkedServiceAzureTableStorage_STATUS: Object (6 properties)
+├── Etag: *string
+├── Id: *string
+├── Name: *string
+├── Properties: *Object (8 properties)
+│   ├── AdditionalProperties: map[string]v1.JSON
+│   ├── Annotations: v1.JSON[]
+│   ├── ConnectVia: *Object (3 properties)
+│   │   ├── Parameters: map[string]v1.JSON
+│   │   ├── ReferenceName: *string
+│   │   └── Type: *Enum (1 value)
+│   │       └── "IntegrationRuntimeReference"
+│   ├── Description: *string
+│   ├── Parameters: map[string]Object (2 properties)
+│   │   ├── DefaultValue: *v1.JSON
+│   │   └── Type: *Enum (7 values)
+│   │       ├── "Array"
+│   │       ├── "Bool"
+│   │       ├── "Float"
+│   │       ├── "Int"
+│   │       ├── "Object"
+│   │       ├── "SecureString"
+│   │       └── "String"
+│   ├── Type: *Enum (1 value)
+│   │   └── "AzureTableStorage"
+│   ├── TypeProperties: *Object (5 properties)
+│   │   ├── AccountKey: *Object (4 properties)
+│   │   │   ├── SecretName: *v1.JSON
+│   │   │   ├── SecretVersion: *v1.JSON
+│   │   │   ├── Store: *Object (3 properties)
+│   │   │   │   ├── Parameters: map[string]v1.JSON
+│   │   │   │   ├── ReferenceName: *string
+│   │   │   │   └── Type: *Enum (1 value)
+│   │   │   │       └── "LinkedServiceReference"
+│   │   │   └── Type: Enum (1 value)
+│   │   │       └── "AzureKeyVaultSecret"
+│   │   ├── Credential: *Object (3 properties)
+│   │   │   ├── AdditionalProperties: map[string]v1.JSON
+│   │   │   ├── ReferenceName: *string
+│   │   │   └── Type: *Enum (1 value)
+│   │   │       └── "CredentialReference"
+│   │   ├── EncryptedCredential: *string
+│   │   ├── SasToken: *Object (4 properties)
+│   │   │   ├── SecretName: *v1.JSON
+│   │   │   ├── SecretVersion: *v1.JSON
+│   │   │   ├── Store: *Object (3 properties)
+│   │   │   │   ├── Parameters: map[string]v1.JSON
+│   │   │   │   ├── ReferenceName: *string
+│   │   │   │   └── Type: *Enum (1 value)
+│   │   │   │       └── "LinkedServiceReference"
+│   │   │   └── Type: Enum (1 value)
+│   │   │       └── "AzureKeyVaultSecret"
+│   │   └── ServiceEndpoint: *v1.JSON
+│   └── Version: *string
+├── SystemData: *Object (6 properties)
+│   ├── CreatedAt: *string
+│   ├── CreatedBy: *string
+│   ├── CreatedByType: *Enum (4 values)
+│   │   ├── "Application"
+│   │   ├── "Key"
+│   │   ├── "ManagedIdentity"
+│   │   └── "User"
+│   ├── LastModifiedAt: *string
+│   ├── LastModifiedBy: *string
+│   └── LastModifiedByType: *Enum (4 values)
+│       ├── "Application"
+│       ├── "Key"
+│       ├── "ManagedIdentity"
+│       └── "User"
+└── Type: *string
+
+FactoriesLinkedServiceAzureTableStorage_Spec: Object (2 properties)
+├── Name: string
+└── Properties: *Object (8 properties)
+    ├── AdditionalProperties: map[string]v1.JSON
+    ├── Annotations: v1.JSON[]
+    ├── ConnectVia: *Object (3 properties)
+    │   ├── Parameters: map[string]v1.JSON
+    │   ├── ReferenceName: *string
+    │   └── Type: *Enum (1 value)
+    │       └── "IntegrationRuntimeReference"
+    ├── Description: *string
+    ├── Parameters: map[string]Object (2 properties)
+    │   ├── DefaultValue: *v1.JSON
+    │   └── Type: *Enum (7 values)
+    │       ├── "Array"
+    │       ├── "Bool"
+    │       ├── "Float"
+    │       ├── "Int"
+    │       ├── "Object"
+    │       ├── "SecureString"
+    │       └── "String"
+    ├── Type: *Enum (1 value)
+    │   └── "AzureTableStorage"
+    ├── TypeProperties: *Object (7 properties)
+    │   ├── AccountKey: *Object (4 properties)
+    │   │   ├── SecretName: *v1.JSON
+    │   │   ├── SecretVersion: *v1.JSON
+    │   │   ├── Store: *Object (3 properties)
+    │   │   │   ├── Parameters: map[string]v1.JSON
+    │   │   │   ├── ReferenceName: *string
+    │   │   │   └── Type: *Enum (1 value)
+    │   │   │       └── "LinkedServiceReference"
+    │   │   └── Type: Enum (1 value)
+    │   │       └── "AzureKeyVaultSecret"
+    │   ├── ConnectionString: *Object (2 properties)
+    │   │   ├── AzureKeyVaultSecret: *Object (4 properties)
+    │   │   │   ├── SecretName: *v1.JSON
+    │   │   │   ├── SecretVersion: *v1.JSON
+    │   │   │   ├── Store: *Object (3 properties)
+    │   │   │   │   ├── Parameters: map[string]v1.JSON
+    │   │   │   │   ├── ReferenceName: *string
+    │   │   │   │   └── Type: *Enum (1 value)
+    │   │   │   │       └── "LinkedServiceReference"
+    │   │   │   └── Type: Enum (1 value)
+    │   │   │       └── "AzureKeyVaultSecret"
+    │   │   └── SecureString: *Object (2 properties)
+    │   │       ├── Type: Enum (1 value)
+    │   │       │   └── "SecureString"
+    │   │       └── Value: *string
+    │   ├── Credential: *Object (3 properties)
+    │   │   ├── AdditionalProperties: map[string]v1.JSON
+    │   │   ├── ReferenceName: *string
+    │   │   └── Type: *Enum (1 value)
+    │   │       └── "CredentialReference"
+    │   ├── EncryptedCredential: *string
+    │   ├── SasToken: *Object (4 properties)
+    │   │   ├── SecretName: *v1.JSON
+    │   │   ├── SecretVersion: *v1.JSON
+    │   │   ├── Store: *Object (3 properties)
+    │   │   │   ├── Parameters: map[string]v1.JSON
+    │   │   │   ├── ReferenceName: *string
+    │   │   │   └── Type: *Enum (1 value)
+    │   │   │       └── "LinkedServiceReference"
+    │   │   └── Type: Enum (1 value)
+    │   │       └── "AzureKeyVaultSecret"
+    │   ├── SasUri: *Object (2 properties)
+    │   │   ├── AzureKeyVaultSecret: *Object (4 properties)
+    │   │   │   ├── SecretName: *v1.JSON
+    │   │   │   ├── SecretVersion: *v1.JSON
+    │   │   │   ├── Store: *Object (3 properties)
+    │   │   │   │   ├── Parameters: map[string]v1.JSON
+    │   │   │   │   ├── ReferenceName: *string
+    │   │   │   │   └── Type: *Enum (1 value)
+    │   │   │   │       └── "LinkedServiceReference"
+    │   │   │   └── Type: Enum (1 value)
+    │   │   │       └── "AzureKeyVaultSecret"
+    │   │   └── SecureString: *Object (2 properties)
+    │   │       ├── Type: Enum (1 value)
+    │   │       │   └── "SecureString"
+    │   │       └── Value: *string
+    │   └── ServiceEndpoint: *v1.JSON
     └── Version: *string
 
 FactoriesLinkedServiceCosmosDb_STATUS: Object (6 properties)
@@ -5371,6 +8090,216 @@ FactoriesLinkedServiceCosmosDb_Spec: Object (2 properties)
     │   └── Tenant: *v1.JSON
     └── Version: *string
 
+FactoriesLinkedServiceFileServer_STATUS: Object (6 properties)
+├── Etag: *string
+├── Id: *string
+├── Name: *string
+├── Properties: *Object (8 properties)
+│   ├── AdditionalProperties: map[string]v1.JSON
+│   ├── Annotations: v1.JSON[]
+│   ├── ConnectVia: *Object (3 properties)
+│   │   ├── Parameters: map[string]v1.JSON
+│   │   ├── ReferenceName: *string
+│   │   └── Type: *Enum (1 value)
+│   │       └── "IntegrationRuntimeReference"
+│   ├── Description: *string
+│   ├── Parameters: map[string]Object (2 properties)
+│   │   ├── DefaultValue: *v1.JSON
+│   │   └── Type: *Enum (7 values)
+│   │       ├── "Array"
+│   │       ├── "Bool"
+│   │       ├── "Float"
+│   │       ├── "Int"
+│   │       ├── "Object"
+│   │       ├── "SecureString"
+│   │       └── "String"
+│   ├── Type: *Enum (1 value)
+│   │   └── "FileServer"
+│   ├── TypeProperties: *Object (4 properties)
+│   │   ├── EncryptedCredential: *string
+│   │   ├── Host: *v1.JSON
+│   │   ├── Password: *Object (2 properties)
+│   │   │   ├── AzureKeyVaultSecret: *Object (4 properties)
+│   │   │   │   ├── SecretName: *v1.JSON
+│   │   │   │   ├── SecretVersion: *v1.JSON
+│   │   │   │   ├── Store: *Object (3 properties)
+│   │   │   │   │   ├── Parameters: map[string]v1.JSON
+│   │   │   │   │   ├── ReferenceName: *string
+│   │   │   │   │   └── Type: *Enum (1 value)
+│   │   │   │   │       └── "LinkedServiceReference"
+│   │   │   │   └── Type: Enum (1 value)
+│   │   │   │       └── "AzureKeyVaultSecret"
+│   │   │   └── SecureString: *Object (1 property)
+│   │   │       └── Type: Enum (1 value)
+│   │   │           └── "SecureString"
+│   │   └── UserId: *v1.JSON
+│   └── Version: *string
+├── SystemData: *Object (6 properties)
+│   ├── CreatedAt: *string
+│   ├── CreatedBy: *string
+│   ├── CreatedByType: *Enum (4 values)
+│   │   ├── "Application"
+│   │   ├── "Key"
+│   │   ├── "ManagedIdentity"
+│   │   └── "User"
+│   ├── LastModifiedAt: *string
+│   ├── LastModifiedBy: *string
+│   └── LastModifiedByType: *Enum (4 values)
+│       ├── "Application"
+│       ├── "Key"
+│       ├── "ManagedIdentity"
+│       └── "User"
+└── Type: *string
+
+FactoriesLinkedServiceFileServer_Spec: Object (2 properties)
+├── Name: string
+└── Properties: *Object (8 properties)
+    ├── AdditionalProperties: map[string]v1.JSON
+    ├── Annotations: v1.JSON[]
+    ├── ConnectVia: *Object (3 properties)
+    │   ├── Parameters: map[string]v1.JSON
+    │   ├── ReferenceName: *string
+    │   └── Type: *Enum (1 value)
+    │       └── "IntegrationRuntimeReference"
+    ├── Description: *string
+    ├── Parameters: map[string]Object (2 properties)
+    │   ├── DefaultValue: *v1.JSON
+    │   └── Type: *Enum (7 values)
+    │       ├── "Array"
+    │       ├── "Bool"
+    │       ├── "Float"
+    │       ├── "Int"
+    │       ├── "Object"
+    │       ├── "SecureString"
+    │       └── "String"
+    ├── Type: *Enum (1 value)
+    │   └── "FileServer"
+    ├── TypeProperties: *Object (4 properties)
+    │   ├── EncryptedCredential: *string
+    │   ├── Host: *v1.JSON
+    │   ├── Password: *Object (2 properties)
+    │   │   ├── AzureKeyVaultSecret: *Object (4 properties)
+    │   │   │   ├── SecretName: *v1.JSON
+    │   │   │   ├── SecretVersion: *v1.JSON
+    │   │   │   ├── Store: *Object (3 properties)
+    │   │   │   │   ├── Parameters: map[string]v1.JSON
+    │   │   │   │   ├── ReferenceName: *string
+    │   │   │   │   └── Type: *Enum (1 value)
+    │   │   │   │       └── "LinkedServiceReference"
+    │   │   │   └── Type: Enum (1 value)
+    │   │   │       └── "AzureKeyVaultSecret"
+    │   │   └── SecureString: *Object (2 properties)
+    │   │       ├── Type: Enum (1 value)
+    │   │       │   └── "SecureString"
+    │   │       └── Value: *string
+    │   └── UserId: *v1.JSON
+    └── Version: *string
+
+FactoriesLinkedServiceGoogleCloudStorage_STATUS: Object (6 properties)
+├── Etag: *string
+├── Id: *string
+├── Name: *string
+├── Properties: *Object (8 properties)
+│   ├── AdditionalProperties: map[string]v1.JSON
+│   ├── Annotations: v1.JSON[]
+│   ├── ConnectVia: *Object (3 properties)
+│   │   ├── Parameters: map[string]v1.JSON
+│   │   ├── ReferenceName: *string
+│   │   └── Type: *Enum (1 value)
+│   │       └── "IntegrationRuntimeReference"
+│   ├── Description: *string
+│   ├── Parameters: map[string]Object (2 properties)
+│   │   ├── DefaultValue: *v1.JSON
+│   │   └── Type: *Enum (7 values)
+│   │       ├── "Array"
+│   │       ├── "Bool"
+│   │       ├── "Float"
+│   │       ├── "Int"
+│   │       ├── "Object"
+│   │       ├── "SecureString"
+│   │       └── "String"
+│   ├── Type: *Enum (1 value)
+│   │   └── "GoogleCloudStorage"
+│   ├── TypeProperties: *Object (4 properties)
+│   │   ├── AccessKeyId: *v1.JSON
+│   │   ├── EncryptedCredential: *string
+│   │   ├── SecretAccessKey: *Object (2 properties)
+│   │   │   ├── AzureKeyVaultSecret: *Object (4 properties)
+│   │   │   │   ├── SecretName: *v1.JSON
+│   │   │   │   ├── SecretVersion: *v1.JSON
+│   │   │   │   ├── Store: *Object (3 properties)
+│   │   │   │   │   ├── Parameters: map[string]v1.JSON
+│   │   │   │   │   ├── ReferenceName: *string
+│   │   │   │   │   └── Type: *Enum (1 value)
+│   │   │   │   │       └── "LinkedServiceReference"
+│   │   │   │   └── Type: Enum (1 value)
+│   │   │   │       └── "AzureKeyVaultSecret"
+│   │   │   └── SecureString: *Object (1 property)
+│   │   │       └── Type: Enum (1 value)
+│   │   │           └── "SecureString"
+│   │   └── ServiceUrl: *v1.JSON
+│   └── Version: *string
+├── SystemData: *Object (6 properties)
+│   ├── CreatedAt: *string
+│   ├── CreatedBy: *string
+│   ├── CreatedByType: *Enum (4 values)
+│   │   ├── "Application"
+│   │   ├── "Key"
+│   │   ├── "ManagedIdentity"
+│   │   └── "User"
+│   ├── LastModifiedAt: *string
+│   ├── LastModifiedBy: *string
+│   └── LastModifiedByType: *Enum (4 values)
+│       ├── "Application"
+│       ├── "Key"
+│       ├── "ManagedIdentity"
+│       └── "User"
+└── Type: *string
+
+FactoriesLinkedServiceGoogleCloudStorage_Spec: Object (2 properties)
+├── Name: string
+└── Properties: *Object (8 properties)
+    ├── AdditionalProperties: map[string]v1.JSON
+    ├── Annotations: v1.JSON[]
+    ├── ConnectVia: *Object (3 properties)
+    │   ├── Parameters: map[string]v1.JSON
+    │   ├── ReferenceName: *string
+    │   └── Type: *Enum (1 value)
+    │       └── "IntegrationRuntimeReference"
+    ├── Description: *string
+    ├── Parameters: map[string]Object (2 properties)
+    │   ├── DefaultValue: *v1.JSON
+    │   └── Type: *Enum (7 values)
+    │       ├── "Array"
+    │       ├── "Bool"
+    │       ├── "Float"
+    │       ├── "Int"
+    │       ├── "Object"
+    │       ├── "SecureString"
+    │       └── "String"
+    ├── Type: *Enum (1 value)
+    │   └── "GoogleCloudStorage"
+    ├── TypeProperties: *Object (4 properties)
+    │   ├── AccessKeyId: *v1.JSON
+    │   ├── EncryptedCredential: *string
+    │   ├── SecretAccessKey: *Object (2 properties)
+    │   │   ├── AzureKeyVaultSecret: *Object (4 properties)
+    │   │   │   ├── SecretName: *v1.JSON
+    │   │   │   ├── SecretVersion: *v1.JSON
+    │   │   │   ├── Store: *Object (3 properties)
+    │   │   │   │   ├── Parameters: map[string]v1.JSON
+    │   │   │   │   ├── ReferenceName: *string
+    │   │   │   │   └── Type: *Enum (1 value)
+    │   │   │   │       └── "LinkedServiceReference"
+    │   │   │   └── Type: Enum (1 value)
+    │   │   │       └── "AzureKeyVaultSecret"
+    │   │   └── SecureString: *Object (2 properties)
+    │   │       ├── Type: Enum (1 value)
+    │   │       │   └── "SecureString"
+    │   │       └── Value: *string
+    │   └── ServiceUrl: *v1.JSON
+    └── Version: *string
+
 FactoriesLinkedServiceHttpServer_STATUS: Object (6 properties)
 ├── Etag: *string
 ├── Id: *string
@@ -5506,6 +8435,583 @@ FactoriesLinkedServiceHttpServer_Spec: Object (2 properties)
     │   │       └── Value: *string
     │   ├── Url: *v1.JSON
     │   └── UserName: *v1.JSON
+    └── Version: *string
+
+FactoriesLinkedServiceMySql_STATUS: Object (6 properties)
+├── Etag: *string
+├── Id: *string
+├── Name: *string
+├── Properties: *Object (8 properties)
+│   ├── AdditionalProperties: map[string]v1.JSON
+│   ├── Annotations: v1.JSON[]
+│   ├── ConnectVia: *Object (3 properties)
+│   │   ├── Parameters: map[string]v1.JSON
+│   │   ├── ReferenceName: *string
+│   │   └── Type: *Enum (1 value)
+│   │       └── "IntegrationRuntimeReference"
+│   ├── Description: *string
+│   ├── Parameters: map[string]Object (2 properties)
+│   │   ├── DefaultValue: *v1.JSON
+│   │   └── Type: *Enum (7 values)
+│   │       ├── "Array"
+│   │       ├── "Bool"
+│   │       ├── "Float"
+│   │       ├── "Int"
+│   │       ├── "Object"
+│   │       ├── "SecureString"
+│   │       └── "String"
+│   ├── Type: *Enum (1 value)
+│   │   └── "MySql"
+│   ├── TypeProperties: *Object (16 properties)
+│   │   ├── AllowZeroDateTime: *v1.JSON
+│   │   ├── ConnectionTimeout: *v1.JSON
+│   │   ├── ConvertZeroDateTime: *v1.JSON
+│   │   ├── Database: *v1.JSON
+│   │   ├── DriverVersion: *v1.JSON
+│   │   ├── EncryptedCredential: *string
+│   │   ├── GuidFormat: *v1.JSON
+│   │   ├── Password: *Object (4 properties)
+│   │   │   ├── SecretName: *v1.JSON
+│   │   │   ├── SecretVersion: *v1.JSON
+│   │   │   ├── Store: *Object (3 properties)
+│   │   │   │   ├── Parameters: map[string]v1.JSON
+│   │   │   │   ├── ReferenceName: *string
+│   │   │   │   └── Type: *Enum (1 value)
+│   │   │   │       └── "LinkedServiceReference"
+│   │   │   └── Type: Enum (1 value)
+│   │   │       └── "AzureKeyVaultSecret"
+│   │   ├── Port: *v1.JSON
+│   │   ├── Server: *v1.JSON
+│   │   ├── SslCert: *v1.JSON
+│   │   ├── SslKey: *v1.JSON
+│   │   ├── SslMode: *v1.JSON
+│   │   ├── TreatTinyAsBoolean: *v1.JSON
+│   │   ├── UseSystemTrustStore: *v1.JSON
+│   │   └── Username: *v1.JSON
+│   └── Version: *string
+├── SystemData: *Object (6 properties)
+│   ├── CreatedAt: *string
+│   ├── CreatedBy: *string
+│   ├── CreatedByType: *Enum (4 values)
+│   │   ├── "Application"
+│   │   ├── "Key"
+│   │   ├── "ManagedIdentity"
+│   │   └── "User"
+│   ├── LastModifiedAt: *string
+│   ├── LastModifiedBy: *string
+│   └── LastModifiedByType: *Enum (4 values)
+│       ├── "Application"
+│       ├── "Key"
+│       ├── "ManagedIdentity"
+│       └── "User"
+└── Type: *string
+
+FactoriesLinkedServiceMySql_Spec: Object (2 properties)
+├── Name: string
+└── Properties: *Object (8 properties)
+    ├── AdditionalProperties: map[string]v1.JSON
+    ├── Annotations: v1.JSON[]
+    ├── ConnectVia: *Object (3 properties)
+    │   ├── Parameters: map[string]v1.JSON
+    │   ├── ReferenceName: *string
+    │   └── Type: *Enum (1 value)
+    │       └── "IntegrationRuntimeReference"
+    ├── Description: *string
+    ├── Parameters: map[string]Object (2 properties)
+    │   ├── DefaultValue: *v1.JSON
+    │   └── Type: *Enum (7 values)
+    │       ├── "Array"
+    │       ├── "Bool"
+    │       ├── "Float"
+    │       ├── "Int"
+    │       ├── "Object"
+    │       ├── "SecureString"
+    │       └── "String"
+    ├── Type: *Enum (1 value)
+    │   └── "MySql"
+    ├── TypeProperties: *Object (17 properties)
+    │   ├── AllowZeroDateTime: *v1.JSON
+    │   ├── ConnectionString: *Object (2 properties)
+    │   │   ├── AzureKeyVaultSecret: *Object (4 properties)
+    │   │   │   ├── SecretName: *v1.JSON
+    │   │   │   ├── SecretVersion: *v1.JSON
+    │   │   │   ├── Store: *Object (3 properties)
+    │   │   │   │   ├── Parameters: map[string]v1.JSON
+    │   │   │   │   ├── ReferenceName: *string
+    │   │   │   │   └── Type: *Enum (1 value)
+    │   │   │   │       └── "LinkedServiceReference"
+    │   │   │   └── Type: Enum (1 value)
+    │   │   │       └── "AzureKeyVaultSecret"
+    │   │   └── SecureString: *Object (2 properties)
+    │   │       ├── Type: Enum (1 value)
+    │   │       │   └── "SecureString"
+    │   │       └── Value: *string
+    │   ├── ConnectionTimeout: *v1.JSON
+    │   ├── ConvertZeroDateTime: *v1.JSON
+    │   ├── Database: *v1.JSON
+    │   ├── DriverVersion: *v1.JSON
+    │   ├── EncryptedCredential: *string
+    │   ├── GuidFormat: *v1.JSON
+    │   ├── Password: *Object (4 properties)
+    │   │   ├── SecretName: *v1.JSON
+    │   │   ├── SecretVersion: *v1.JSON
+    │   │   ├── Store: *Object (3 properties)
+    │   │   │   ├── Parameters: map[string]v1.JSON
+    │   │   │   ├── ReferenceName: *string
+    │   │   │   └── Type: *Enum (1 value)
+    │   │   │       └── "LinkedServiceReference"
+    │   │   └── Type: Enum (1 value)
+    │   │       └── "AzureKeyVaultSecret"
+    │   ├── Port: *v1.JSON
+    │   ├── Server: *v1.JSON
+    │   ├── SslCert: *v1.JSON
+    │   ├── SslKey: *v1.JSON
+    │   ├── SslMode: *v1.JSON
+    │   ├── TreatTinyAsBoolean: *v1.JSON
+    │   ├── UseSystemTrustStore: *v1.JSON
+    │   └── Username: *v1.JSON
+    └── Version: *string
+
+FactoriesLinkedServiceOdbc_STATUS: Object (6 properties)
+├── Etag: *string
+├── Id: *string
+├── Name: *string
+├── Properties: *Object (8 properties)
+│   ├── AdditionalProperties: map[string]v1.JSON
+│   ├── Annotations: v1.JSON[]
+│   ├── ConnectVia: *Object (3 properties)
+│   │   ├── Parameters: map[string]v1.JSON
+│   │   ├── ReferenceName: *string
+│   │   └── Type: *Enum (1 value)
+│   │       └── "IntegrationRuntimeReference"
+│   ├── Description: *string
+│   ├── Parameters: map[string]Object (2 properties)
+│   │   ├── DefaultValue: *v1.JSON
+│   │   └── Type: *Enum (7 values)
+│   │       ├── "Array"
+│   │       ├── "Bool"
+│   │       ├── "Float"
+│   │       ├── "Int"
+│   │       ├── "Object"
+│   │       ├── "SecureString"
+│   │       └── "String"
+│   ├── Type: *Enum (1 value)
+│   │   └── "Odbc"
+│   ├── TypeProperties: *Object (5 properties)
+│   │   ├── AuthenticationType: *v1.JSON
+│   │   ├── Credential: *Object (2 properties)
+│   │   │   ├── AzureKeyVaultSecret: *Object (4 properties)
+│   │   │   │   ├── SecretName: *v1.JSON
+│   │   │   │   ├── SecretVersion: *v1.JSON
+│   │   │   │   ├── Store: *Object (3 properties)
+│   │   │   │   │   ├── Parameters: map[string]v1.JSON
+│   │   │   │   │   ├── ReferenceName: *string
+│   │   │   │   │   └── Type: *Enum (1 value)
+│   │   │   │   │       └── "LinkedServiceReference"
+│   │   │   │   └── Type: Enum (1 value)
+│   │   │   │       └── "AzureKeyVaultSecret"
+│   │   │   └── SecureString: *Object (1 property)
+│   │   │       └── Type: Enum (1 value)
+│   │   │           └── "SecureString"
+│   │   ├── EncryptedCredential: *string
+│   │   ├── Password: *Object (2 properties)
+│   │   │   ├── AzureKeyVaultSecret: *Object (4 properties)
+│   │   │   │   ├── SecretName: *v1.JSON
+│   │   │   │   ├── SecretVersion: *v1.JSON
+│   │   │   │   ├── Store: *Object (3 properties)
+│   │   │   │   │   ├── Parameters: map[string]v1.JSON
+│   │   │   │   │   ├── ReferenceName: *string
+│   │   │   │   │   └── Type: *Enum (1 value)
+│   │   │   │   │       └── "LinkedServiceReference"
+│   │   │   │   └── Type: Enum (1 value)
+│   │   │   │       └── "AzureKeyVaultSecret"
+│   │   │   └── SecureString: *Object (1 property)
+│   │   │       └── Type: Enum (1 value)
+│   │   │           └── "SecureString"
+│   │   └── UserName: *v1.JSON
+│   └── Version: *string
+├── SystemData: *Object (6 properties)
+│   ├── CreatedAt: *string
+│   ├── CreatedBy: *string
+│   ├── CreatedByType: *Enum (4 values)
+│   │   ├── "Application"
+│   │   ├── "Key"
+│   │   ├── "ManagedIdentity"
+│   │   └── "User"
+│   ├── LastModifiedAt: *string
+│   ├── LastModifiedBy: *string
+│   └── LastModifiedByType: *Enum (4 values)
+│       ├── "Application"
+│       ├── "Key"
+│       ├── "ManagedIdentity"
+│       └── "User"
+└── Type: *string
+
+FactoriesLinkedServiceOdbc_Spec: Object (2 properties)
+├── Name: string
+└── Properties: *Object (8 properties)
+    ├── AdditionalProperties: map[string]v1.JSON
+    ├── Annotations: v1.JSON[]
+    ├── ConnectVia: *Object (3 properties)
+    │   ├── Parameters: map[string]v1.JSON
+    │   ├── ReferenceName: *string
+    │   └── Type: *Enum (1 value)
+    │       └── "IntegrationRuntimeReference"
+    ├── Description: *string
+    ├── Parameters: map[string]Object (2 properties)
+    │   ├── DefaultValue: *v1.JSON
+    │   └── Type: *Enum (7 values)
+    │       ├── "Array"
+    │       ├── "Bool"
+    │       ├── "Float"
+    │       ├── "Int"
+    │       ├── "Object"
+    │       ├── "SecureString"
+    │       └── "String"
+    ├── Type: *Enum (1 value)
+    │   └── "Odbc"
+    ├── TypeProperties: *Object (6 properties)
+    │   ├── AuthenticationType: *v1.JSON
+    │   ├── ConnectionString: *Object (2 properties)
+    │   │   ├── AzureKeyVaultSecret: *Object (4 properties)
+    │   │   │   ├── SecretName: *v1.JSON
+    │   │   │   ├── SecretVersion: *v1.JSON
+    │   │   │   ├── Store: *Object (3 properties)
+    │   │   │   │   ├── Parameters: map[string]v1.JSON
+    │   │   │   │   ├── ReferenceName: *string
+    │   │   │   │   └── Type: *Enum (1 value)
+    │   │   │   │       └── "LinkedServiceReference"
+    │   │   │   └── Type: Enum (1 value)
+    │   │   │       └── "AzureKeyVaultSecret"
+    │   │   └── SecureString: *Object (2 properties)
+    │   │       ├── Type: Enum (1 value)
+    │   │       │   └── "SecureString"
+    │   │       └── Value: *string
+    │   ├── Credential: *Object (2 properties)
+    │   │   ├── AzureKeyVaultSecret: *Object (4 properties)
+    │   │   │   ├── SecretName: *v1.JSON
+    │   │   │   ├── SecretVersion: *v1.JSON
+    │   │   │   ├── Store: *Object (3 properties)
+    │   │   │   │   ├── Parameters: map[string]v1.JSON
+    │   │   │   │   ├── ReferenceName: *string
+    │   │   │   │   └── Type: *Enum (1 value)
+    │   │   │   │       └── "LinkedServiceReference"
+    │   │   │   └── Type: Enum (1 value)
+    │   │   │       └── "AzureKeyVaultSecret"
+    │   │   └── SecureString: *Object (2 properties)
+    │   │       ├── Type: Enum (1 value)
+    │   │       │   └── "SecureString"
+    │   │       └── Value: *string
+    │   ├── EncryptedCredential: *string
+    │   ├── Password: *Object (2 properties)
+    │   │   ├── AzureKeyVaultSecret: *Object (4 properties)
+    │   │   │   ├── SecretName: *v1.JSON
+    │   │   │   ├── SecretVersion: *v1.JSON
+    │   │   │   ├── Store: *Object (3 properties)
+    │   │   │   │   ├── Parameters: map[string]v1.JSON
+    │   │   │   │   ├── ReferenceName: *string
+    │   │   │   │   └── Type: *Enum (1 value)
+    │   │   │   │       └── "LinkedServiceReference"
+    │   │   │   └── Type: Enum (1 value)
+    │   │   │       └── "AzureKeyVaultSecret"
+    │   │   └── SecureString: *Object (2 properties)
+    │   │       ├── Type: Enum (1 value)
+    │   │       │   └── "SecureString"
+    │   │       └── Value: *string
+    │   └── UserName: *v1.JSON
+    └── Version: *string
+
+FactoriesLinkedServiceOffice365_STATUS: Object (6 properties)
+├── Etag: *string
+├── Id: *string
+├── Name: *string
+├── Properties: *Object (8 properties)
+│   ├── AdditionalProperties: map[string]v1.JSON
+│   ├── Annotations: v1.JSON[]
+│   ├── ConnectVia: *Object (3 properties)
+│   │   ├── Parameters: map[string]v1.JSON
+│   │   ├── ReferenceName: *string
+│   │   └── Type: *Enum (1 value)
+│   │       └── "IntegrationRuntimeReference"
+│   ├── Description: *string
+│   ├── Parameters: map[string]Object (2 properties)
+│   │   ├── DefaultValue: *v1.JSON
+│   │   └── Type: *Enum (7 values)
+│   │       ├── "Array"
+│   │       ├── "Bool"
+│   │       ├── "Float"
+│   │       ├── "Int"
+│   │       ├── "Object"
+│   │       ├── "SecureString"
+│   │       └── "String"
+│   ├── Type: *Enum (1 value)
+│   │   └── "Office365"
+│   ├── TypeProperties: *Object (8 properties)
+│   │   ├── EncryptedCredential: *string
+│   │   ├── Office365TenantId: *v1.JSON
+│   │   ├── ServicePrincipalCredentialType: *v1.JSON
+│   │   ├── ServicePrincipalEmbeddedCert: *Object (2 properties)
+│   │   │   ├── AzureKeyVaultSecret: *Object (4 properties)
+│   │   │   │   ├── SecretName: *v1.JSON
+│   │   │   │   ├── SecretVersion: *v1.JSON
+│   │   │   │   ├── Store: *Object (3 properties)
+│   │   │   │   │   ├── Parameters: map[string]v1.JSON
+│   │   │   │   │   ├── ReferenceName: *string
+│   │   │   │   │   └── Type: *Enum (1 value)
+│   │   │   │   │       └── "LinkedServiceReference"
+│   │   │   │   └── Type: Enum (1 value)
+│   │   │   │       └── "AzureKeyVaultSecret"
+│   │   │   └── SecureString: *Object (1 property)
+│   │   │       └── Type: Enum (1 value)
+│   │   │           └── "SecureString"
+│   │   ├── ServicePrincipalEmbeddedCertPassword: *Object (2 properties)
+│   │   │   ├── AzureKeyVaultSecret: *Object (4 properties)
+│   │   │   │   ├── SecretName: *v1.JSON
+│   │   │   │   ├── SecretVersion: *v1.JSON
+│   │   │   │   ├── Store: *Object (3 properties)
+│   │   │   │   │   ├── Parameters: map[string]v1.JSON
+│   │   │   │   │   ├── ReferenceName: *string
+│   │   │   │   │   └── Type: *Enum (1 value)
+│   │   │   │   │       └── "LinkedServiceReference"
+│   │   │   │   └── Type: Enum (1 value)
+│   │   │   │       └── "AzureKeyVaultSecret"
+│   │   │   └── SecureString: *Object (1 property)
+│   │   │       └── Type: Enum (1 value)
+│   │   │           └── "SecureString"
+│   │   ├── ServicePrincipalId: *v1.JSON
+│   │   ├── ServicePrincipalKey: *Object (2 properties)
+│   │   │   ├── AzureKeyVaultSecret: *Object (4 properties)
+│   │   │   │   ├── SecretName: *v1.JSON
+│   │   │   │   ├── SecretVersion: *v1.JSON
+│   │   │   │   ├── Store: *Object (3 properties)
+│   │   │   │   │   ├── Parameters: map[string]v1.JSON
+│   │   │   │   │   ├── ReferenceName: *string
+│   │   │   │   │   └── Type: *Enum (1 value)
+│   │   │   │   │       └── "LinkedServiceReference"
+│   │   │   │   └── Type: Enum (1 value)
+│   │   │   │       └── "AzureKeyVaultSecret"
+│   │   │   └── SecureString: *Object (1 property)
+│   │   │       └── Type: Enum (1 value)
+│   │   │           └── "SecureString"
+│   │   └── ServicePrincipalTenantId: *v1.JSON
+│   └── Version: *string
+├── SystemData: *Object (6 properties)
+│   ├── CreatedAt: *string
+│   ├── CreatedBy: *string
+│   ├── CreatedByType: *Enum (4 values)
+│   │   ├── "Application"
+│   │   ├── "Key"
+│   │   ├── "ManagedIdentity"
+│   │   └── "User"
+│   ├── LastModifiedAt: *string
+│   ├── LastModifiedBy: *string
+│   └── LastModifiedByType: *Enum (4 values)
+│       ├── "Application"
+│       ├── "Key"
+│       ├── "ManagedIdentity"
+│       └── "User"
+└── Type: *string
+
+FactoriesLinkedServiceOffice365_Spec: Object (2 properties)
+├── Name: string
+└── Properties: *Object (8 properties)
+    ├── AdditionalProperties: map[string]v1.JSON
+    ├── Annotations: v1.JSON[]
+    ├── ConnectVia: *Object (3 properties)
+    │   ├── Parameters: map[string]v1.JSON
+    │   ├── ReferenceName: *string
+    │   └── Type: *Enum (1 value)
+    │       └── "IntegrationRuntimeReference"
+    ├── Description: *string
+    ├── Parameters: map[string]Object (2 properties)
+    │   ├── DefaultValue: *v1.JSON
+    │   └── Type: *Enum (7 values)
+    │       ├── "Array"
+    │       ├── "Bool"
+    │       ├── "Float"
+    │       ├── "Int"
+    │       ├── "Object"
+    │       ├── "SecureString"
+    │       └── "String"
+    ├── Type: *Enum (1 value)
+    │   └── "Office365"
+    ├── TypeProperties: *Object (8 properties)
+    │   ├── EncryptedCredential: *string
+    │   ├── Office365TenantId: *v1.JSON
+    │   ├── ServicePrincipalCredentialType: *v1.JSON
+    │   ├── ServicePrincipalEmbeddedCert: *Object (2 properties)
+    │   │   ├── AzureKeyVaultSecret: *Object (4 properties)
+    │   │   │   ├── SecretName: *v1.JSON
+    │   │   │   ├── SecretVersion: *v1.JSON
+    │   │   │   ├── Store: *Object (3 properties)
+    │   │   │   │   ├── Parameters: map[string]v1.JSON
+    │   │   │   │   ├── ReferenceName: *string
+    │   │   │   │   └── Type: *Enum (1 value)
+    │   │   │   │       └── "LinkedServiceReference"
+    │   │   │   └── Type: Enum (1 value)
+    │   │   │       └── "AzureKeyVaultSecret"
+    │   │   └── SecureString: *Object (2 properties)
+    │   │       ├── Type: Enum (1 value)
+    │   │       │   └── "SecureString"
+    │   │       └── Value: *string
+    │   ├── ServicePrincipalEmbeddedCertPassword: *Object (2 properties)
+    │   │   ├── AzureKeyVaultSecret: *Object (4 properties)
+    │   │   │   ├── SecretName: *v1.JSON
+    │   │   │   ├── SecretVersion: *v1.JSON
+    │   │   │   ├── Store: *Object (3 properties)
+    │   │   │   │   ├── Parameters: map[string]v1.JSON
+    │   │   │   │   ├── ReferenceName: *string
+    │   │   │   │   └── Type: *Enum (1 value)
+    │   │   │   │       └── "LinkedServiceReference"
+    │   │   │   └── Type: Enum (1 value)
+    │   │   │       └── "AzureKeyVaultSecret"
+    │   │   └── SecureString: *Object (2 properties)
+    │   │       ├── Type: Enum (1 value)
+    │   │       │   └── "SecureString"
+    │   │       └── Value: *string
+    │   ├── ServicePrincipalId: *v1.JSON
+    │   ├── ServicePrincipalKey: *Object (2 properties)
+    │   │   ├── AzureKeyVaultSecret: *Object (4 properties)
+    │   │   │   ├── SecretName: *v1.JSON
+    │   │   │   ├── SecretVersion: *v1.JSON
+    │   │   │   ├── Store: *Object (3 properties)
+    │   │   │   │   ├── Parameters: map[string]v1.JSON
+    │   │   │   │   ├── ReferenceName: *string
+    │   │   │   │   └── Type: *Enum (1 value)
+    │   │   │   │       └── "LinkedServiceReference"
+    │   │   │   └── Type: Enum (1 value)
+    │   │   │       └── "AzureKeyVaultSecret"
+    │   │   └── SecureString: *Object (2 properties)
+    │   │       ├── Type: Enum (1 value)
+    │   │       │   └── "SecureString"
+    │   │       └── Value: *string
+    │   └── ServicePrincipalTenantId: *v1.JSON
+    └── Version: *string
+
+FactoriesLinkedServicePostgreSqlV2_STATUS: Object (6 properties)
+├── Etag: *string
+├── Id: *string
+├── Name: *string
+├── Properties: *Object (8 properties)
+│   ├── AdditionalProperties: map[string]v1.JSON
+│   ├── Annotations: v1.JSON[]
+│   ├── ConnectVia: *Object (3 properties)
+│   │   ├── Parameters: map[string]v1.JSON
+│   │   ├── ReferenceName: *string
+│   │   └── Type: *Enum (1 value)
+│   │       └── "IntegrationRuntimeReference"
+│   ├── Description: *string
+│   ├── Parameters: map[string]Object (2 properties)
+│   │   ├── DefaultValue: *v1.JSON
+│   │   └── Type: *Enum (7 values)
+│   │       ├── "Array"
+│   │       ├── "Bool"
+│   │       ├── "Float"
+│   │       ├── "Int"
+│   │       ├── "Object"
+│   │       ├── "SecureString"
+│   │       └── "String"
+│   ├── Type: *Enum (1 value)
+│   │   └── "PostgreSqlV2"
+│   ├── TypeProperties: *Object (19 properties)
+│   │   ├── AuthenticationType: *v1.JSON
+│   │   ├── CommandTimeout: *v1.JSON
+│   │   ├── ConnectionTimeout: *v1.JSON
+│   │   ├── Database: *v1.JSON
+│   │   ├── Encoding: *v1.JSON
+│   │   ├── EncryptedCredential: *string
+│   │   ├── LogParameters: *v1.JSON
+│   │   ├── Password: *Object (4 properties)
+│   │   │   ├── SecretName: *v1.JSON
+│   │   │   ├── SecretVersion: *v1.JSON
+│   │   │   ├── Store: *Object (3 properties)
+│   │   │   │   ├── Parameters: map[string]v1.JSON
+│   │   │   │   ├── ReferenceName: *string
+│   │   │   │   └── Type: *Enum (1 value)
+│   │   │   │       └── "LinkedServiceReference"
+│   │   │   └── Type: Enum (1 value)
+│   │   │       └── "AzureKeyVaultSecret"
+│   │   ├── Pooling: *v1.JSON
+│   │   ├── Port: *v1.JSON
+│   │   ├── ReadBufferSize: *v1.JSON
+│   │   ├── Schema: *v1.JSON
+│   │   ├── Server: *v1.JSON
+│   │   ├── SslCertificate: *v1.JSON
+│   │   ├── SslKey: *v1.JSON
+│   │   ├── SslMode: *v1.JSON
+│   │   ├── Timezone: *v1.JSON
+│   │   ├── TrustServerCertificate: *v1.JSON
+│   │   └── Username: *v1.JSON
+│   └── Version: *string
+├── SystemData: *Object (6 properties)
+│   ├── CreatedAt: *string
+│   ├── CreatedBy: *string
+│   ├── CreatedByType: *Enum (4 values)
+│   │   ├── "Application"
+│   │   ├── "Key"
+│   │   ├── "ManagedIdentity"
+│   │   └── "User"
+│   ├── LastModifiedAt: *string
+│   ├── LastModifiedBy: *string
+│   └── LastModifiedByType: *Enum (4 values)
+│       ├── "Application"
+│       ├── "Key"
+│       ├── "ManagedIdentity"
+│       └── "User"
+└── Type: *string
+
+FactoriesLinkedServicePostgreSqlV2_Spec: Object (2 properties)
+├── Name: string
+└── Properties: *Object (8 properties)
+    ├── AdditionalProperties: map[string]v1.JSON
+    ├── Annotations: v1.JSON[]
+    ├── ConnectVia: *Object (3 properties)
+    │   ├── Parameters: map[string]v1.JSON
+    │   ├── ReferenceName: *string
+    │   └── Type: *Enum (1 value)
+    │       └── "IntegrationRuntimeReference"
+    ├── Description: *string
+    ├── Parameters: map[string]Object (2 properties)
+    │   ├── DefaultValue: *v1.JSON
+    │   └── Type: *Enum (7 values)
+    │       ├── "Array"
+    │       ├── "Bool"
+    │       ├── "Float"
+    │       ├── "Int"
+    │       ├── "Object"
+    │       ├── "SecureString"
+    │       └── "String"
+    ├── Type: *Enum (1 value)
+    │   └── "PostgreSqlV2"
+    ├── TypeProperties: *Object (19 properties)
+    │   ├── AuthenticationType: *v1.JSON
+    │   ├── CommandTimeout: *v1.JSON
+    │   ├── ConnectionTimeout: *v1.JSON
+    │   ├── Database: *v1.JSON
+    │   ├── Encoding: *v1.JSON
+    │   ├── EncryptedCredential: *string
+    │   ├── LogParameters: *v1.JSON
+    │   ├── Password: *Object (4 properties)
+    │   │   ├── SecretName: *v1.JSON
+    │   │   ├── SecretVersion: *v1.JSON
+    │   │   ├── Store: *Object (3 properties)
+    │   │   │   ├── Parameters: map[string]v1.JSON
+    │   │   │   ├── ReferenceName: *string
+    │   │   │   └── Type: *Enum (1 value)
+    │   │   │       └── "LinkedServiceReference"
+    │   │   └── Type: Enum (1 value)
+    │   │       └── "AzureKeyVaultSecret"
+    │   ├── Pooling: *v1.JSON
+    │   ├── Port: *v1.JSON
+    │   ├── ReadBufferSize: *v1.JSON
+    │   ├── Schema: *v1.JSON
+    │   ├── Server: *v1.JSON
+    │   ├── SslCertificate: *v1.JSON
+    │   ├── SslKey: *v1.JSON
+    │   ├── SslMode: *v1.JSON
+    │   ├── Timezone: *v1.JSON
+    │   ├── TrustServerCertificate: *v1.JSON
+    │   └── Username: *v1.JSON
     └── Version: *string
 
 FactoriesLinkedServiceRestService_STATUS: Object (6 properties)
@@ -5769,6 +9275,737 @@ FactoriesLinkedServiceRestService_Spec: Object (2 properties)
     │   ├── Tenant: *v1.JSON
     │   ├── TokenEndpoint: *v1.JSON
     │   ├── Url: *v1.JSON
+    │   └── UserName: *v1.JSON
+    └── Version: *string
+
+FactoriesLinkedServiceSalesforceV2_STATUS: Object (6 properties)
+├── Etag: *string
+├── Id: *string
+├── Name: *string
+├── Properties: *Object (8 properties)
+│   ├── AdditionalProperties: map[string]v1.JSON
+│   ├── Annotations: v1.JSON[]
+│   ├── ConnectVia: *Object (3 properties)
+│   │   ├── Parameters: map[string]v1.JSON
+│   │   ├── ReferenceName: *string
+│   │   └── Type: *Enum (1 value)
+│   │       └── "IntegrationRuntimeReference"
+│   ├── Description: *string
+│   ├── Parameters: map[string]Object (2 properties)
+│   │   ├── DefaultValue: *v1.JSON
+│   │   └── Type: *Enum (7 values)
+│   │       ├── "Array"
+│   │       ├── "Bool"
+│   │       ├── "Float"
+│   │       ├── "Int"
+│   │       ├── "Object"
+│   │       ├── "SecureString"
+│   │       └── "String"
+│   ├── Type: *Enum (1 value)
+│   │   └── "SalesforceV2"
+│   ├── TypeProperties: *Object (6 properties)
+│   │   ├── APIVersion: *v1.JSON
+│   │   ├── AuthenticationType: *v1.JSON
+│   │   ├── ClientId: *v1.JSON
+│   │   ├── ClientSecret: *Object (2 properties)
+│   │   │   ├── AzureKeyVaultSecret: *Object (4 properties)
+│   │   │   │   ├── SecretName: *v1.JSON
+│   │   │   │   ├── SecretVersion: *v1.JSON
+│   │   │   │   ├── Store: *Object (3 properties)
+│   │   │   │   │   ├── Parameters: map[string]v1.JSON
+│   │   │   │   │   ├── ReferenceName: *string
+│   │   │   │   │   └── Type: *Enum (1 value)
+│   │   │   │   │       └── "LinkedServiceReference"
+│   │   │   │   └── Type: Enum (1 value)
+│   │   │   │       └── "AzureKeyVaultSecret"
+│   │   │   └── SecureString: *Object (1 property)
+│   │   │       └── Type: Enum (1 value)
+│   │   │           └── "SecureString"
+│   │   ├── EncryptedCredential: *string
+│   │   └── EnvironmentUrl: *v1.JSON
+│   └── Version: *string
+├── SystemData: *Object (6 properties)
+│   ├── CreatedAt: *string
+│   ├── CreatedBy: *string
+│   ├── CreatedByType: *Enum (4 values)
+│   │   ├── "Application"
+│   │   ├── "Key"
+│   │   ├── "ManagedIdentity"
+│   │   └── "User"
+│   ├── LastModifiedAt: *string
+│   ├── LastModifiedBy: *string
+│   └── LastModifiedByType: *Enum (4 values)
+│       ├── "Application"
+│       ├── "Key"
+│       ├── "ManagedIdentity"
+│       └── "User"
+└── Type: *string
+
+FactoriesLinkedServiceSalesforceV2_Spec: Object (2 properties)
+├── Name: string
+└── Properties: *Object (8 properties)
+    ├── AdditionalProperties: map[string]v1.JSON
+    ├── Annotations: v1.JSON[]
+    ├── ConnectVia: *Object (3 properties)
+    │   ├── Parameters: map[string]v1.JSON
+    │   ├── ReferenceName: *string
+    │   └── Type: *Enum (1 value)
+    │       └── "IntegrationRuntimeReference"
+    ├── Description: *string
+    ├── Parameters: map[string]Object (2 properties)
+    │   ├── DefaultValue: *v1.JSON
+    │   └── Type: *Enum (7 values)
+    │       ├── "Array"
+    │       ├── "Bool"
+    │       ├── "Float"
+    │       ├── "Int"
+    │       ├── "Object"
+    │       ├── "SecureString"
+    │       └── "String"
+    ├── Type: *Enum (1 value)
+    │   └── "SalesforceV2"
+    ├── TypeProperties: *Object (6 properties)
+    │   ├── APIVersion: *v1.JSON
+    │   ├── AuthenticationType: *v1.JSON
+    │   ├── ClientId: *v1.JSON
+    │   ├── ClientSecret: *Object (2 properties)
+    │   │   ├── AzureKeyVaultSecret: *Object (4 properties)
+    │   │   │   ├── SecretName: *v1.JSON
+    │   │   │   ├── SecretVersion: *v1.JSON
+    │   │   │   ├── Store: *Object (3 properties)
+    │   │   │   │   ├── Parameters: map[string]v1.JSON
+    │   │   │   │   ├── ReferenceName: *string
+    │   │   │   │   └── Type: *Enum (1 value)
+    │   │   │   │       └── "LinkedServiceReference"
+    │   │   │   └── Type: Enum (1 value)
+    │   │   │       └── "AzureKeyVaultSecret"
+    │   │   └── SecureString: *Object (2 properties)
+    │   │       ├── Type: Enum (1 value)
+    │   │       │   └── "SecureString"
+    │   │       └── Value: *string
+    │   ├── EncryptedCredential: *string
+    │   └── EnvironmentUrl: *v1.JSON
+    └── Version: *string
+
+FactoriesLinkedServiceSftp_STATUS: Object (6 properties)
+├── Etag: *string
+├── Id: *string
+├── Name: *string
+├── Properties: *Object (8 properties)
+│   ├── AdditionalProperties: map[string]v1.JSON
+│   ├── Annotations: v1.JSON[]
+│   ├── ConnectVia: *Object (3 properties)
+│   │   ├── Parameters: map[string]v1.JSON
+│   │   ├── ReferenceName: *string
+│   │   └── Type: *Enum (1 value)
+│   │       └── "IntegrationRuntimeReference"
+│   ├── Description: *string
+│   ├── Parameters: map[string]Object (2 properties)
+│   │   ├── DefaultValue: *v1.JSON
+│   │   └── Type: *Enum (7 values)
+│   │       ├── "Array"
+│   │       ├── "Bool"
+│   │       ├── "Float"
+│   │       ├── "Int"
+│   │       ├── "Object"
+│   │       ├── "SecureString"
+│   │       └── "String"
+│   ├── Type: *Enum (1 value)
+│   │   └── "Sftp"
+│   ├── TypeProperties: *Object (11 properties)
+│   │   ├── AuthenticationType: *Enum (3 values)
+│   │   │   ├── "Basic"
+│   │   │   ├── "MultiFactor"
+│   │   │   └── "SshPublicKey"
+│   │   ├── EncryptedCredential: *string
+│   │   ├── Host: *v1.JSON
+│   │   ├── HostKeyFingerprint: *v1.JSON
+│   │   ├── PassPhrase: *Object (2 properties)
+│   │   │   ├── AzureKeyVaultSecret: *Object (4 properties)
+│   │   │   │   ├── SecretName: *v1.JSON
+│   │   │   │   ├── SecretVersion: *v1.JSON
+│   │   │   │   ├── Store: *Object (3 properties)
+│   │   │   │   │   ├── Parameters: map[string]v1.JSON
+│   │   │   │   │   ├── ReferenceName: *string
+│   │   │   │   │   └── Type: *Enum (1 value)
+│   │   │   │   │       └── "LinkedServiceReference"
+│   │   │   │   └── Type: Enum (1 value)
+│   │   │   │       └── "AzureKeyVaultSecret"
+│   │   │   └── SecureString: *Object (1 property)
+│   │   │       └── Type: Enum (1 value)
+│   │   │           └── "SecureString"
+│   │   ├── Password: *Object (2 properties)
+│   │   │   ├── AzureKeyVaultSecret: *Object (4 properties)
+│   │   │   │   ├── SecretName: *v1.JSON
+│   │   │   │   ├── SecretVersion: *v1.JSON
+│   │   │   │   ├── Store: *Object (3 properties)
+│   │   │   │   │   ├── Parameters: map[string]v1.JSON
+│   │   │   │   │   ├── ReferenceName: *string
+│   │   │   │   │   └── Type: *Enum (1 value)
+│   │   │   │   │       └── "LinkedServiceReference"
+│   │   │   │   └── Type: Enum (1 value)
+│   │   │   │       └── "AzureKeyVaultSecret"
+│   │   │   └── SecureString: *Object (1 property)
+│   │   │       └── Type: Enum (1 value)
+│   │   │           └── "SecureString"
+│   │   ├── Port: *v1.JSON
+│   │   ├── PrivateKeyContent: *Object (2 properties)
+│   │   │   ├── AzureKeyVaultSecret: *Object (4 properties)
+│   │   │   │   ├── SecretName: *v1.JSON
+│   │   │   │   ├── SecretVersion: *v1.JSON
+│   │   │   │   ├── Store: *Object (3 properties)
+│   │   │   │   │   ├── Parameters: map[string]v1.JSON
+│   │   │   │   │   ├── ReferenceName: *string
+│   │   │   │   │   └── Type: *Enum (1 value)
+│   │   │   │   │       └── "LinkedServiceReference"
+│   │   │   │   └── Type: Enum (1 value)
+│   │   │   │       └── "AzureKeyVaultSecret"
+│   │   │   └── SecureString: *Object (1 property)
+│   │   │       └── Type: Enum (1 value)
+│   │   │           └── "SecureString"
+│   │   ├── PrivateKeyPath: *v1.JSON
+│   │   ├── SkipHostKeyValidation: *v1.JSON
+│   │   └── UserName: *v1.JSON
+│   └── Version: *string
+├── SystemData: *Object (6 properties)
+│   ├── CreatedAt: *string
+│   ├── CreatedBy: *string
+│   ├── CreatedByType: *Enum (4 values)
+│   │   ├── "Application"
+│   │   ├── "Key"
+│   │   ├── "ManagedIdentity"
+│   │   └── "User"
+│   ├── LastModifiedAt: *string
+│   ├── LastModifiedBy: *string
+│   └── LastModifiedByType: *Enum (4 values)
+│       ├── "Application"
+│       ├── "Key"
+│       ├── "ManagedIdentity"
+│       └── "User"
+└── Type: *string
+
+FactoriesLinkedServiceSftp_Spec: Object (2 properties)
+├── Name: string
+└── Properties: *Object (8 properties)
+    ├── AdditionalProperties: map[string]v1.JSON
+    ├── Annotations: v1.JSON[]
+    ├── ConnectVia: *Object (3 properties)
+    │   ├── Parameters: map[string]v1.JSON
+    │   ├── ReferenceName: *string
+    │   └── Type: *Enum (1 value)
+    │       └── "IntegrationRuntimeReference"
+    ├── Description: *string
+    ├── Parameters: map[string]Object (2 properties)
+    │   ├── DefaultValue: *v1.JSON
+    │   └── Type: *Enum (7 values)
+    │       ├── "Array"
+    │       ├── "Bool"
+    │       ├── "Float"
+    │       ├── "Int"
+    │       ├── "Object"
+    │       ├── "SecureString"
+    │       └── "String"
+    ├── Type: *Enum (1 value)
+    │   └── "Sftp"
+    ├── TypeProperties: *Object (11 properties)
+    │   ├── AuthenticationType: *Enum (3 values)
+    │   │   ├── "Basic"
+    │   │   ├── "MultiFactor"
+    │   │   └── "SshPublicKey"
+    │   ├── EncryptedCredential: *string
+    │   ├── Host: *v1.JSON
+    │   ├── HostKeyFingerprint: *v1.JSON
+    │   ├── PassPhrase: *Object (2 properties)
+    │   │   ├── AzureKeyVaultSecret: *Object (4 properties)
+    │   │   │   ├── SecretName: *v1.JSON
+    │   │   │   ├── SecretVersion: *v1.JSON
+    │   │   │   ├── Store: *Object (3 properties)
+    │   │   │   │   ├── Parameters: map[string]v1.JSON
+    │   │   │   │   ├── ReferenceName: *string
+    │   │   │   │   └── Type: *Enum (1 value)
+    │   │   │   │       └── "LinkedServiceReference"
+    │   │   │   └── Type: Enum (1 value)
+    │   │   │       └── "AzureKeyVaultSecret"
+    │   │   └── SecureString: *Object (2 properties)
+    │   │       ├── Type: Enum (1 value)
+    │   │       │   └── "SecureString"
+    │   │       └── Value: *string
+    │   ├── Password: *Object (2 properties)
+    │   │   ├── AzureKeyVaultSecret: *Object (4 properties)
+    │   │   │   ├── SecretName: *v1.JSON
+    │   │   │   ├── SecretVersion: *v1.JSON
+    │   │   │   ├── Store: *Object (3 properties)
+    │   │   │   │   ├── Parameters: map[string]v1.JSON
+    │   │   │   │   ├── ReferenceName: *string
+    │   │   │   │   └── Type: *Enum (1 value)
+    │   │   │   │       └── "LinkedServiceReference"
+    │   │   │   └── Type: Enum (1 value)
+    │   │   │       └── "AzureKeyVaultSecret"
+    │   │   └── SecureString: *Object (2 properties)
+    │   │       ├── Type: Enum (1 value)
+    │   │       │   └── "SecureString"
+    │   │       └── Value: *string
+    │   ├── Port: *v1.JSON
+    │   ├── PrivateKeyContent: *Object (2 properties)
+    │   │   ├── AzureKeyVaultSecret: *Object (4 properties)
+    │   │   │   ├── SecretName: *v1.JSON
+    │   │   │   ├── SecretVersion: *v1.JSON
+    │   │   │   ├── Store: *Object (3 properties)
+    │   │   │   │   ├── Parameters: map[string]v1.JSON
+    │   │   │   │   ├── ReferenceName: *string
+    │   │   │   │   └── Type: *Enum (1 value)
+    │   │   │   │       └── "LinkedServiceReference"
+    │   │   │   └── Type: Enum (1 value)
+    │   │   │       └── "AzureKeyVaultSecret"
+    │   │   └── SecureString: *Object (2 properties)
+    │   │       ├── Type: Enum (1 value)
+    │   │       │   └── "SecureString"
+    │   │       └── Value: *string
+    │   ├── PrivateKeyPath: *v1.JSON
+    │   ├── SkipHostKeyValidation: *v1.JSON
+    │   └── UserName: *v1.JSON
+    └── Version: *string
+
+FactoriesLinkedServiceSnowflakeV2_STATUS: Object (6 properties)
+├── Etag: *string
+├── Id: *string
+├── Name: *string
+├── Properties: *Object (8 properties)
+│   ├── AdditionalProperties: map[string]v1.JSON
+│   ├── Annotations: v1.JSON[]
+│   ├── ConnectVia: *Object (3 properties)
+│   │   ├── Parameters: map[string]v1.JSON
+│   │   ├── ReferenceName: *string
+│   │   └── Type: *Enum (1 value)
+│   │       └── "IntegrationRuntimeReference"
+│   ├── Description: *string
+│   ├── Parameters: map[string]Object (2 properties)
+│   │   ├── DefaultValue: *v1.JSON
+│   │   └── Type: *Enum (7 values)
+│   │       ├── "Array"
+│   │       ├── "Bool"
+│   │       ├── "Float"
+│   │       ├── "Int"
+│   │       ├── "Object"
+│   │       ├── "SecureString"
+│   │       └── "String"
+│   ├── Type: *Enum (1 value)
+│   │   └── "SnowflakeV2"
+│   ├── TypeProperties: *Object (17 properties)
+│   │   ├── AccountIdentifier: *v1.JSON
+│   │   ├── AuthenticationType: *Enum (3 values)
+│   │   │   ├── "AADServicePrincipal"
+│   │   │   ├── "Basic"
+│   │   │   └── "KeyPair"
+│   │   ├── ClientId: *v1.JSON
+│   │   ├── ClientSecret: *Object (2 properties)
+│   │   │   ├── AzureKeyVaultSecret: *Object (4 properties)
+│   │   │   │   ├── SecretName: *v1.JSON
+│   │   │   │   ├── SecretVersion: *v1.JSON
+│   │   │   │   ├── Store: *Object (3 properties)
+│   │   │   │   │   ├── Parameters: map[string]v1.JSON
+│   │   │   │   │   ├── ReferenceName: *string
+│   │   │   │   │   └── Type: *Enum (1 value)
+│   │   │   │   │       └── "LinkedServiceReference"
+│   │   │   │   └── Type: Enum (1 value)
+│   │   │   │       └── "AzureKeyVaultSecret"
+│   │   │   └── SecureString: *Object (1 property)
+│   │   │       └── Type: Enum (1 value)
+│   │   │           └── "SecureString"
+│   │   ├── Database: *v1.JSON
+│   │   ├── EncryptedCredential: *string
+│   │   ├── Host: *v1.JSON
+│   │   ├── Password: *Object (2 properties)
+│   │   │   ├── AzureKeyVaultSecret: *Object (4 properties)
+│   │   │   │   ├── SecretName: *v1.JSON
+│   │   │   │   ├── SecretVersion: *v1.JSON
+│   │   │   │   ├── Store: *Object (3 properties)
+│   │   │   │   │   ├── Parameters: map[string]v1.JSON
+│   │   │   │   │   ├── ReferenceName: *string
+│   │   │   │   │   └── Type: *Enum (1 value)
+│   │   │   │   │       └── "LinkedServiceReference"
+│   │   │   │   └── Type: Enum (1 value)
+│   │   │   │       └── "AzureKeyVaultSecret"
+│   │   │   └── SecureString: *Object (1 property)
+│   │   │       └── Type: Enum (1 value)
+│   │   │           └── "SecureString"
+│   │   ├── PrivateKey: *Object (2 properties)
+│   │   │   ├── AzureKeyVaultSecret: *Object (4 properties)
+│   │   │   │   ├── SecretName: *v1.JSON
+│   │   │   │   ├── SecretVersion: *v1.JSON
+│   │   │   │   ├── Store: *Object (3 properties)
+│   │   │   │   │   ├── Parameters: map[string]v1.JSON
+│   │   │   │   │   ├── ReferenceName: *string
+│   │   │   │   │   └── Type: *Enum (1 value)
+│   │   │   │   │       └── "LinkedServiceReference"
+│   │   │   │   └── Type: Enum (1 value)
+│   │   │   │       └── "AzureKeyVaultSecret"
+│   │   │   └── SecureString: *Object (1 property)
+│   │   │       └── Type: Enum (1 value)
+│   │   │           └── "SecureString"
+│   │   ├── PrivateKeyPassphrase: *Object (2 properties)
+│   │   │   ├── AzureKeyVaultSecret: *Object (4 properties)
+│   │   │   │   ├── SecretName: *v1.JSON
+│   │   │   │   ├── SecretVersion: *v1.JSON
+│   │   │   │   ├── Store: *Object (3 properties)
+│   │   │   │   │   ├── Parameters: map[string]v1.JSON
+│   │   │   │   │   ├── ReferenceName: *string
+│   │   │   │   │   └── Type: *Enum (1 value)
+│   │   │   │   │       └── "LinkedServiceReference"
+│   │   │   │   └── Type: Enum (1 value)
+│   │   │   │       └── "AzureKeyVaultSecret"
+│   │   │   └── SecureString: *Object (1 property)
+│   │   │       └── Type: Enum (1 value)
+│   │   │           └── "SecureString"
+│   │   ├── Role: *v1.JSON
+│   │   ├── Schema: *v1.JSON
+│   │   ├── Scope: *v1.JSON
+│   │   ├── TenantId: *v1.JSON
+│   │   ├── UseUtcTimestamps: *v1.JSON
+│   │   ├── User: *v1.JSON
+│   │   └── Warehouse: *v1.JSON
+│   └── Version: *string
+├── SystemData: *Object (6 properties)
+│   ├── CreatedAt: *string
+│   ├── CreatedBy: *string
+│   ├── CreatedByType: *Enum (4 values)
+│   │   ├── "Application"
+│   │   ├── "Key"
+│   │   ├── "ManagedIdentity"
+│   │   └── "User"
+│   ├── LastModifiedAt: *string
+│   ├── LastModifiedBy: *string
+│   └── LastModifiedByType: *Enum (4 values)
+│       ├── "Application"
+│       ├── "Key"
+│       ├── "ManagedIdentity"
+│       └── "User"
+└── Type: *string
+
+FactoriesLinkedServiceSnowflakeV2_Spec: Object (2 properties)
+├── Name: string
+└── Properties: *Object (8 properties)
+    ├── AdditionalProperties: map[string]v1.JSON
+    ├── Annotations: v1.JSON[]
+    ├── ConnectVia: *Object (3 properties)
+    │   ├── Parameters: map[string]v1.JSON
+    │   ├── ReferenceName: *string
+    │   └── Type: *Enum (1 value)
+    │       └── "IntegrationRuntimeReference"
+    ├── Description: *string
+    ├── Parameters: map[string]Object (2 properties)
+    │   ├── DefaultValue: *v1.JSON
+    │   └── Type: *Enum (7 values)
+    │       ├── "Array"
+    │       ├── "Bool"
+    │       ├── "Float"
+    │       ├── "Int"
+    │       ├── "Object"
+    │       ├── "SecureString"
+    │       └── "String"
+    ├── Type: *Enum (1 value)
+    │   └── "SnowflakeV2"
+    ├── TypeProperties: *Object (17 properties)
+    │   ├── AccountIdentifier: *v1.JSON
+    │   ├── AuthenticationType: *Enum (3 values)
+    │   │   ├── "AADServicePrincipal"
+    │   │   ├── "Basic"
+    │   │   └── "KeyPair"
+    │   ├── ClientId: *v1.JSON
+    │   ├── ClientSecret: *Object (2 properties)
+    │   │   ├── AzureKeyVaultSecret: *Object (4 properties)
+    │   │   │   ├── SecretName: *v1.JSON
+    │   │   │   ├── SecretVersion: *v1.JSON
+    │   │   │   ├── Store: *Object (3 properties)
+    │   │   │   │   ├── Parameters: map[string]v1.JSON
+    │   │   │   │   ├── ReferenceName: *string
+    │   │   │   │   └── Type: *Enum (1 value)
+    │   │   │   │       └── "LinkedServiceReference"
+    │   │   │   └── Type: Enum (1 value)
+    │   │   │       └── "AzureKeyVaultSecret"
+    │   │   └── SecureString: *Object (2 properties)
+    │   │       ├── Type: Enum (1 value)
+    │   │       │   └── "SecureString"
+    │   │       └── Value: *string
+    │   ├── Database: *v1.JSON
+    │   ├── EncryptedCredential: *string
+    │   ├── Host: *v1.JSON
+    │   ├── Password: *Object (2 properties)
+    │   │   ├── AzureKeyVaultSecret: *Object (4 properties)
+    │   │   │   ├── SecretName: *v1.JSON
+    │   │   │   ├── SecretVersion: *v1.JSON
+    │   │   │   ├── Store: *Object (3 properties)
+    │   │   │   │   ├── Parameters: map[string]v1.JSON
+    │   │   │   │   ├── ReferenceName: *string
+    │   │   │   │   └── Type: *Enum (1 value)
+    │   │   │   │       └── "LinkedServiceReference"
+    │   │   │   └── Type: Enum (1 value)
+    │   │   │       └── "AzureKeyVaultSecret"
+    │   │   └── SecureString: *Object (2 properties)
+    │   │       ├── Type: Enum (1 value)
+    │   │       │   └── "SecureString"
+    │   │       └── Value: *string
+    │   ├── PrivateKey: *Object (2 properties)
+    │   │   ├── AzureKeyVaultSecret: *Object (4 properties)
+    │   │   │   ├── SecretName: *v1.JSON
+    │   │   │   ├── SecretVersion: *v1.JSON
+    │   │   │   ├── Store: *Object (3 properties)
+    │   │   │   │   ├── Parameters: map[string]v1.JSON
+    │   │   │   │   ├── ReferenceName: *string
+    │   │   │   │   └── Type: *Enum (1 value)
+    │   │   │   │       └── "LinkedServiceReference"
+    │   │   │   └── Type: Enum (1 value)
+    │   │   │       └── "AzureKeyVaultSecret"
+    │   │   └── SecureString: *Object (2 properties)
+    │   │       ├── Type: Enum (1 value)
+    │   │       │   └── "SecureString"
+    │   │       └── Value: *string
+    │   ├── PrivateKeyPassphrase: *Object (2 properties)
+    │   │   ├── AzureKeyVaultSecret: *Object (4 properties)
+    │   │   │   ├── SecretName: *v1.JSON
+    │   │   │   ├── SecretVersion: *v1.JSON
+    │   │   │   ├── Store: *Object (3 properties)
+    │   │   │   │   ├── Parameters: map[string]v1.JSON
+    │   │   │   │   ├── ReferenceName: *string
+    │   │   │   │   └── Type: *Enum (1 value)
+    │   │   │   │       └── "LinkedServiceReference"
+    │   │   │   └── Type: Enum (1 value)
+    │   │   │       └── "AzureKeyVaultSecret"
+    │   │   └── SecureString: *Object (2 properties)
+    │   │       ├── Type: Enum (1 value)
+    │   │       │   └── "SecureString"
+    │   │       └── Value: *string
+    │   ├── Role: *v1.JSON
+    │   ├── Schema: *v1.JSON
+    │   ├── Scope: *v1.JSON
+    │   ├── TenantId: *v1.JSON
+    │   ├── UseUtcTimestamps: *v1.JSON
+    │   ├── User: *v1.JSON
+    │   └── Warehouse: *v1.JSON
+    └── Version: *string
+
+FactoriesLinkedServiceSqlServer_STATUS: Object (6 properties)
+├── Etag: *string
+├── Id: *string
+├── Name: *string
+├── Properties: *Object (8 properties)
+│   ├── AdditionalProperties: map[string]v1.JSON
+│   ├── Annotations: v1.JSON[]
+│   ├── ConnectVia: *Object (3 properties)
+│   │   ├── Parameters: map[string]v1.JSON
+│   │   ├── ReferenceName: *string
+│   │   └── Type: *Enum (1 value)
+│   │       └── "IntegrationRuntimeReference"
+│   ├── Description: *string
+│   ├── Parameters: map[string]Object (2 properties)
+│   │   ├── DefaultValue: *v1.JSON
+│   │   └── Type: *Enum (7 values)
+│   │       ├── "Array"
+│   │       ├── "Bool"
+│   │       ├── "Float"
+│   │       ├── "Int"
+│   │       ├── "Object"
+│   │       ├── "SecureString"
+│   │       └── "String"
+│   ├── Type: *Enum (1 value)
+│   │   └── "SqlServer"
+│   ├── TypeProperties: *Object (25 properties)
+│   │   ├── AlwaysEncryptedSettings: *Object (4 properties)
+│   │   │   ├── AlwaysEncryptedAkvAuthType: *Enum (3 values)
+│   │   │   │   ├── "ManagedIdentity"
+│   │   │   │   ├── "ServicePrincipal"
+│   │   │   │   └── "UserAssignedManagedIdentity"
+│   │   │   ├── Credential: *Object (3 properties)
+│   │   │   │   ├── AdditionalProperties: map[string]v1.JSON
+│   │   │   │   ├── ReferenceName: *string
+│   │   │   │   └── Type: *Enum (1 value)
+│   │   │   │       └── "CredentialReference"
+│   │   │   ├── ServicePrincipalId: *v1.JSON
+│   │   │   └── ServicePrincipalKey: *Object (2 properties)
+│   │   │       ├── AzureKeyVaultSecret: *Object (4 properties)
+│   │   │       │   ├── SecretName: *v1.JSON
+│   │   │       │   ├── SecretVersion: *v1.JSON
+│   │   │       │   ├── Store: *Object (3 properties)
+│   │   │       │   │   ├── Parameters: map[string]v1.JSON
+│   │   │       │   │   ├── ReferenceName: *string
+│   │   │       │   │   └── Type: *Enum (1 value)
+│   │   │       │   │       └── "LinkedServiceReference"
+│   │   │       │   └── Type: Enum (1 value)
+│   │   │       │       └── "AzureKeyVaultSecret"
+│   │   │       └── SecureString: *Object (1 property)
+│   │   │           └── Type: Enum (1 value)
+│   │   │               └── "SecureString"
+│   │   ├── ApplicationIntent: *v1.JSON
+│   │   ├── AuthenticationType: *Enum (3 values)
+│   │   │   ├── "SQL"
+│   │   │   ├── "UserAssignedManagedIdentity"
+│   │   │   └── "Windows"
+│   │   ├── CommandTimeout: *v1.JSON
+│   │   ├── ConnectRetryCount: *v1.JSON
+│   │   ├── ConnectRetryInterval: *v1.JSON
+│   │   ├── ConnectTimeout: *v1.JSON
+│   │   ├── Credential: *Object (3 properties)
+│   │   │   ├── AdditionalProperties: map[string]v1.JSON
+│   │   │   ├── ReferenceName: *string
+│   │   │   └── Type: *Enum (1 value)
+│   │   │       └── "CredentialReference"
+│   │   ├── Database: *v1.JSON
+│   │   ├── Encrypt: *v1.JSON
+│   │   ├── EncryptedCredential: *string
+│   │   ├── FailoverPartner: *v1.JSON
+│   │   ├── HostNameInCertificate: *v1.JSON
+│   │   ├── IntegratedSecurity: *v1.JSON
+│   │   ├── LoadBalanceTimeout: *v1.JSON
+│   │   ├── MaxPoolSize: *v1.JSON
+│   │   ├── MinPoolSize: *v1.JSON
+│   │   ├── MultiSubnetFailover: *v1.JSON
+│   │   ├── MultipleActiveResultSets: *v1.JSON
+│   │   ├── PacketSize: *v1.JSON
+│   │   ├── Password: *Object (2 properties)
+│   │   │   ├── AzureKeyVaultSecret: *Object (4 properties)
+│   │   │   │   ├── SecretName: *v1.JSON
+│   │   │   │   ├── SecretVersion: *v1.JSON
+│   │   │   │   ├── Store: *Object (3 properties)
+│   │   │   │   │   ├── Parameters: map[string]v1.JSON
+│   │   │   │   │   ├── ReferenceName: *string
+│   │   │   │   │   └── Type: *Enum (1 value)
+│   │   │   │   │       └── "LinkedServiceReference"
+│   │   │   │   └── Type: Enum (1 value)
+│   │   │   │       └── "AzureKeyVaultSecret"
+│   │   │   └── SecureString: *Object (1 property)
+│   │   │       └── Type: Enum (1 value)
+│   │   │           └── "SecureString"
+│   │   ├── Pooling: *v1.JSON
+│   │   ├── Server: *v1.JSON
+│   │   ├── TrustServerCertificate: *v1.JSON
+│   │   └── UserName: *v1.JSON
+│   └── Version: *string
+├── SystemData: *Object (6 properties)
+│   ├── CreatedAt: *string
+│   ├── CreatedBy: *string
+│   ├── CreatedByType: *Enum (4 values)
+│   │   ├── "Application"
+│   │   ├── "Key"
+│   │   ├── "ManagedIdentity"
+│   │   └── "User"
+│   ├── LastModifiedAt: *string
+│   ├── LastModifiedBy: *string
+│   └── LastModifiedByType: *Enum (4 values)
+│       ├── "Application"
+│       ├── "Key"
+│       ├── "ManagedIdentity"
+│       └── "User"
+└── Type: *string
+
+FactoriesLinkedServiceSqlServer_Spec: Object (2 properties)
+├── Name: string
+└── Properties: *Object (8 properties)
+    ├── AdditionalProperties: map[string]v1.JSON
+    ├── Annotations: v1.JSON[]
+    ├── ConnectVia: *Object (3 properties)
+    │   ├── Parameters: map[string]v1.JSON
+    │   ├── ReferenceName: *string
+    │   └── Type: *Enum (1 value)
+    │       └── "IntegrationRuntimeReference"
+    ├── Description: *string
+    ├── Parameters: map[string]Object (2 properties)
+    │   ├── DefaultValue: *v1.JSON
+    │   └── Type: *Enum (7 values)
+    │       ├── "Array"
+    │       ├── "Bool"
+    │       ├── "Float"
+    │       ├── "Int"
+    │       ├── "Object"
+    │       ├── "SecureString"
+    │       └── "String"
+    ├── Type: *Enum (1 value)
+    │   └── "SqlServer"
+    ├── TypeProperties: *Object (26 properties)
+    │   ├── AlwaysEncryptedSettings: *Object (4 properties)
+    │   │   ├── AlwaysEncryptedAkvAuthType: *Enum (3 values)
+    │   │   │   ├── "ManagedIdentity"
+    │   │   │   ├── "ServicePrincipal"
+    │   │   │   └── "UserAssignedManagedIdentity"
+    │   │   ├── Credential: *Object (3 properties)
+    │   │   │   ├── AdditionalProperties: map[string]v1.JSON
+    │   │   │   ├── ReferenceName: *string
+    │   │   │   └── Type: *Enum (1 value)
+    │   │   │       └── "CredentialReference"
+    │   │   ├── ServicePrincipalId: *v1.JSON
+    │   │   └── ServicePrincipalKey: *Object (2 properties)
+    │   │       ├── AzureKeyVaultSecret: *Object (4 properties)
+    │   │       │   ├── SecretName: *v1.JSON
+    │   │       │   ├── SecretVersion: *v1.JSON
+    │   │       │   ├── Store: *Object (3 properties)
+    │   │       │   │   ├── Parameters: map[string]v1.JSON
+    │   │       │   │   ├── ReferenceName: *string
+    │   │       │   │   └── Type: *Enum (1 value)
+    │   │       │   │       └── "LinkedServiceReference"
+    │   │       │   └── Type: Enum (1 value)
+    │   │       │       └── "AzureKeyVaultSecret"
+    │   │       └── SecureString: *Object (2 properties)
+    │   │           ├── Type: Enum (1 value)
+    │   │           │   └── "SecureString"
+    │   │           └── Value: *string
+    │   ├── ApplicationIntent: *v1.JSON
+    │   ├── AuthenticationType: *Enum (3 values)
+    │   │   ├── "SQL"
+    │   │   ├── "UserAssignedManagedIdentity"
+    │   │   └── "Windows"
+    │   ├── CommandTimeout: *v1.JSON
+    │   ├── ConnectRetryCount: *v1.JSON
+    │   ├── ConnectRetryInterval: *v1.JSON
+    │   ├── ConnectTimeout: *v1.JSON
+    │   ├── ConnectionString: *Object (2 properties)
+    │   │   ├── AzureKeyVaultSecret: *Object (4 properties)
+    │   │   │   ├── SecretName: *v1.JSON
+    │   │   │   ├── SecretVersion: *v1.JSON
+    │   │   │   ├── Store: *Object (3 properties)
+    │   │   │   │   ├── Parameters: map[string]v1.JSON
+    │   │   │   │   ├── ReferenceName: *string
+    │   │   │   │   └── Type: *Enum (1 value)
+    │   │   │   │       └── "LinkedServiceReference"
+    │   │   │   └── Type: Enum (1 value)
+    │   │   │       └── "AzureKeyVaultSecret"
+    │   │   └── SecureString: *Object (2 properties)
+    │   │       ├── Type: Enum (1 value)
+    │   │       │   └── "SecureString"
+    │   │       └── Value: *string
+    │   ├── Credential: *Object (3 properties)
+    │   │   ├── AdditionalProperties: map[string]v1.JSON
+    │   │   ├── ReferenceName: *string
+    │   │   └── Type: *Enum (1 value)
+    │   │       └── "CredentialReference"
+    │   ├── Database: *v1.JSON
+    │   ├── Encrypt: *v1.JSON
+    │   ├── EncryptedCredential: *string
+    │   ├── FailoverPartner: *v1.JSON
+    │   ├── HostNameInCertificate: *v1.JSON
+    │   ├── IntegratedSecurity: *v1.JSON
+    │   ├── LoadBalanceTimeout: *v1.JSON
+    │   ├── MaxPoolSize: *v1.JSON
+    │   ├── MinPoolSize: *v1.JSON
+    │   ├── MultiSubnetFailover: *v1.JSON
+    │   ├── MultipleActiveResultSets: *v1.JSON
+    │   ├── PacketSize: *v1.JSON
+    │   ├── Password: *Object (2 properties)
+    │   │   ├── AzureKeyVaultSecret: *Object (4 properties)
+    │   │   │   ├── SecretName: *v1.JSON
+    │   │   │   ├── SecretVersion: *v1.JSON
+    │   │   │   ├── Store: *Object (3 properties)
+    │   │   │   │   ├── Parameters: map[string]v1.JSON
+    │   │   │   │   ├── ReferenceName: *string
+    │   │   │   │   └── Type: *Enum (1 value)
+    │   │   │   │       └── "LinkedServiceReference"
+    │   │   │   └── Type: Enum (1 value)
+    │   │   │       └── "AzureKeyVaultSecret"
+    │   │   └── SecureString: *Object (2 properties)
+    │   │       ├── Type: Enum (1 value)
+    │   │       │   └── "SecureString"
+    │   │       └── Value: *string
+    │   ├── Pooling: *v1.JSON
+    │   ├── Server: *v1.JSON
+    │   ├── TrustServerCertificate: *v1.JSON
     │   └── UserName: *v1.JSON
     └── Version: *string
 

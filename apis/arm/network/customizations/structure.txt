@@ -93,6 +93,8 @@ NetworkManagersSecurityUserRuleExtension: Object (0 properties)
 
 NetworkManagersVerifierWorkspaceExtension: Object (0 properties)
 
+NetworkProfileExtension: Object (0 properties)
+
 NetworkSecurityPerimeterExtension: Object (0 properties)
 
 NetworkSecurityPerimetersLinkExtension: Object (0 properties)

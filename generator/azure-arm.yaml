@@ -58,6 +58,7 @@ imports:
   datafactory: azure-arm/datafactory.yaml
   synapse: azure-arm/synapse.yaml
   machinelearningservices: azure-arm/machinelearningservices.yaml
+  netapp: azure-arm/netapp.yaml
   network: azure-arm/network.yaml
   containerregistry: azure-arm/containerregistry.yaml
   compute: azure-arm/compute.yaml

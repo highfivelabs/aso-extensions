@@ -185,8 +185,8 @@ Microsoft.Migrate,36,0,0,966,0,0,966,0.0,0.0,100.0
 Microsoft.Mission,9,0,0,146,0,0,146,0.0,0.0,100.0
 Microsoft.Monitor,6,1,1,138,3,52,83,2.2,37.7,60.1
 Microsoft.MySQLDiscovery,2,0,0,28,0,0,28,0.0,0.0,100.0
-Microsoft.NetApp,13,0,0,295,0,0,295,0.0,0.0,100.0
-Microsoft.Network,172,57,82,5326,2250,1754,1322,42.2,32.9,24.8
+Microsoft.NetApp,13,0,12,295,0,254,41,0.0,86.1,13.9
+Microsoft.Network,172,57,83,5326,2250,1829,1247,42.2,34.3,23.4
 Microsoft.Network.Admin,1,0,0,8,0,0,8,0.0,0.0,100.0
 Microsoft.NetworkCloud,20,0,0,371,0,0,371,0.0,0.0,100.0
 Microsoft.NetworkFunction,2,0,0,10,0,0,10,0.0,0.0,100.0

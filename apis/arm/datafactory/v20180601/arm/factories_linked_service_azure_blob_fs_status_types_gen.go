@@ -3,10 +3,7 @@
 // Licensed under the MIT license.
 package arm
 
-import (
-	"encoding/json"
-	"k8s.io/apiextensions-apiserver/pkg/apis/apiextensions/v1"
-)
+import "k8s.io/apiextensions-apiserver/pkg/apis/apiextensions/v1"
 
 type FactoriesLinkedServiceAzureBlobFS_STATUS struct {
 	// Etag: "If etag is provided in the response body, it may also be provided as a header per the normal etag convention.
@@ -107,103 +104,4 @@ type AzureBlobFSLinkedServiceTypeProperties_STATUS struct {
 
 	// Url: Endpoint for the Azure Data Lake Storage Gen2 service. Type: string (or Expression with resultType string).
 	Url *v1.JSON `json:"url,omitempty"`
-}
-
-// Integration runtime reference type.
-type IntegrationRuntimeReference_STATUS struct {
-	// Parameters: Arguments for integration runtime.
-	Parameters map[string]v1.JSON `json:"parameters,omitempty"`
-
-	// ReferenceName: Reference integration runtime name.
-	ReferenceName *string `json:"referenceName,omitempty"`
-
-	// Type: Type of integration runtime.
-	Type *IntegrationRuntimeReferenceType_STATUS `json:"type,omitempty"`
-}
-
-// Credential reference type.
-type CredentialReference_STATUS struct {
-	AdditionalProperties map[string]v1.JSON `json:"additionalProperties,omitempty"`
-
-	// ReferenceName: Reference credential name.
-	ReferenceName *string `json:"referenceName,omitempty"`
-
-	// Type: Credential reference type.
-	Type *CredentialReferenceType_STATUS `json:"type,omitempty"`
-}
-
-// Type of integration runtime.
-type IntegrationRuntimeReferenceType_STATUS string
-
-const IntegrationRuntimeReferenceType_STATUS_IntegrationRuntimeReference = IntegrationRuntimeReferenceType_STATUS("IntegrationRuntimeReference")
-
-// Mapping from string to IntegrationRuntimeReferenceType_STATUS
-var integrationRuntimeReferenceType_STATUS_Values = map[string]IntegrationRuntimeReferenceType_STATUS{
-	"integrationruntimereference": IntegrationRuntimeReferenceType_STATUS_IntegrationRuntimeReference,
-}
-
-type SecretBase_STATUS struct {
-	// AzureKeyVaultSecret: Mutually exclusive with all other properties
-	AzureKeyVaultSecret *AzureKeyVaultSecretReference_STATUS `json:"azureKeyVaultSecret,omitempty"`
-
-	// SecureString: Mutually exclusive with all other properties
-	SecureString *SecureString_STATUS `json:"secureString,omitempty"`
-}
-
-// MarshalJSON defers JSON marshaling to the first non-nil property, because SecretBase_STATUS represents a discriminated union (JSON OneOf)
-func (base SecretBase_STATUS) MarshalJSON() ([]byte, error) {
-	if base.AzureKeyVaultSecret != nil {
-		return json.Marshal(base.AzureKeyVaultSecret)
-	}
-
-	if base.SecureString != nil {
-		return json.Marshal(base.SecureString)
-	}
-
-	return nil, nil
-}
-
-// UnmarshalJSON unmarshals the SecretBase_STATUS
-func (base *SecretBase_STATUS) UnmarshalJSON(data []byte) error {
-	var rawJson map[string]interface{}
-	err := json.Unmarshal(data, &rawJson)
-	if err != nil {
-		return err
-	}
-	discriminator := rawJson["type"]
-	if discriminator == "AzureKeyVaultSecret" {
-		base.AzureKeyVaultSecret = &AzureKeyVaultSecretReference_STATUS{}
-		return json.Unmarshal(data, base.AzureKeyVaultSecret)
-	}
-	if discriminator == "SecureString" {
-		base.SecureString = &SecureString_STATUS{}
-		return json.Unmarshal(data, base.SecureString)
-	}
-
-	// No error
-	return nil
-}
-
-// Credential reference type.
-type CredentialReferenceType_STATUS string
-
-const CredentialReferenceType_STATUS_CredentialReference = CredentialReferenceType_STATUS("CredentialReference")
-
-// Mapping from string to CredentialReferenceType_STATUS
-var credentialReferenceType_STATUS_Values = map[string]CredentialReferenceType_STATUS{
-	"credentialreference": CredentialReferenceType_STATUS_CredentialReference,
-}
-
-type SecureString_STATUS struct {
-	// Type: Type of the secret.
-	Type SecureString_Type_STATUS `json:"type,omitempty"`
-}
-
-type SecureString_Type_STATUS string
-
-const SecureString_Type_STATUS_SecureString = SecureString_Type_STATUS("SecureString")
-
-// Mapping from string to SecureString_Type_STATUS
-var secureString_Type_STATUS_Values = map[string]SecureString_Type_STATUS{
-	"securestring": SecureString_Type_STATUS_SecureString,
 }

@@ -120,6 +120,10 @@ func TestDataFactoryLinkedServices(t *testing.T) {
 	put("a secure string of no value", blob, `{"type":"AzureBlobStorage","typeProperties":{"connectionString":{"type":"SecureString"}}}`, http.StatusBadRequest)
 	put("a connection string and an endpoint", blob,
 		`{"type":"AzureBlobStorage","typeProperties":{"connectionString":{"type":"SecureString","value":"k"},"serviceEndpoint":"https://blob"}}`, http.StatusBadRequest)
+	put("an Azure Files connection string and a SAS URI", factory+"/linkedservices/afs",
+		`{"type":"AzureFileStorage","typeProperties":{"connectionString":{"type":"SecureString","value":"k"},"sasUri":{"type":"SecureString","value":"s"}}}`, http.StatusBadRequest)
+	put("an Azure Files SAS URI", factory+"/linkedservices/afs",
+		`{"type":"AzureFileStorage","typeProperties":{"sasUri":{"type":"SecureString","value":"s"}}}`, http.StatusCreated)
 	code, resp := do(t, a, http.MethodPut, blob, `{"properties":{"type":"AzureBlobStorage","typeProperties":{"connectionString":{"type":"SecureString","value":"AccountKey=k"}}}}`)
 	expect(t, "a connection string", code, resp, http.StatusCreated)
 	if strings.Contains(resp, "AccountKey=k") {
@@ -163,6 +167,13 @@ func TestDataFactoryDatasets(t *testing.T) {
 	}
 	put("a lake file in a blob location", factory+"/datasets/raw", csv("AzureBlobStorageLocation"), http.StatusBadRequest)
 	put("a lake file", factory+"/datasets/raw", csv("AzureBlobFSLocation"), http.StatusCreated)
+	put("an S3 linked service", factory+"/linkedservices/s3", `{"type":"AmazonS3","typeProperties":{}}`, http.StatusCreated)
+	put("an S3 file in a lake location", factory+"/datasets/landing", strings.Replace(csv("AzureBlobFSLocation"), `"lake"`, `"s3"`, 1), http.StatusBadRequest)
+	put("an S3 file", factory+"/datasets/landing", strings.Replace(csv("AmazonS3Location"), `"lake"`, `"s3"`, 1), http.StatusCreated)
+	put("a SQL Server linked service", factory+"/linkedservices/onprem", `{"type":"SqlServer","typeProperties":{}}`, http.StatusCreated)
+	sqlServer := `{"type":"SqlServerTable","linkedServiceName":{"type":"LinkedServiceReference","referenceName":"sql"},"typeProperties":{"table":"orders"}}`
+	put("a SQL Server table of SQL Database", factory+"/datasets/onprem", sqlServer, http.StatusBadRequest)
+	put("a SQL Server table", factory+"/datasets/onprem", strings.Replace(sqlServer, `"sql"`, `"onprem"`, 1), http.StatusCreated)
 	put("a parameterized linked service", factory+"/datasets/any",
 		`{"type":"Json","linkedServiceName":{"type":"LinkedServiceReference","referenceName":"@{dataset().ls}"}}`, http.StatusCreated)
 }

@@ -4,7 +4,6 @@
 package arm
 
 import (
-	"encoding/json"
 	"github.com/Azure/azure-service-operator/v2/pkg/genruntime"
 	"k8s.io/apiextensions-apiserver/pkg/apis/apiextensions/v1"
 )
@@ -116,90 +115,4 @@ type AzureBlobFSLinkedServiceTypeProperties struct {
 
 	// Url: Endpoint for the Azure Data Lake Storage Gen2 service. Type: string (or Expression with resultType string).
 	Url *v1.JSON `json:"url,omitempty"`
-}
-
-type IntegrationRuntimeReference struct {
-	Parameters    map[string]v1.JSON               `json:"parameters,omitempty"`
-	ReferenceName *string                          `json:"referenceName,omitempty"`
-	Type          *IntegrationRuntimeReferenceType `json:"type,omitempty"`
-}
-
-type CredentialReference struct {
-	AdditionalProperties map[string]v1.JSON       `json:"additionalProperties,omitempty"`
-	ReferenceName        *string                  `json:"referenceName,omitempty"`
-	Type                 *CredentialReferenceType `json:"type,omitempty"`
-}
-
-// +kubebuilder:validation:Enum={"IntegrationRuntimeReference"}
-type IntegrationRuntimeReferenceType string
-
-const IntegrationRuntimeReferenceType_IntegrationRuntimeReference = IntegrationRuntimeReferenceType("IntegrationRuntimeReference")
-
-// Mapping from string to IntegrationRuntimeReferenceType
-var integrationRuntimeReferenceType_Values = map[string]IntegrationRuntimeReferenceType{
-	"integrationruntimereference": IntegrationRuntimeReferenceType_IntegrationRuntimeReference,
-}
-
-type SecretBase struct {
-	AzureKeyVaultSecret *AzureKeyVaultSecretReference `json:"azureKeyVaultSecret,omitempty"`
-	SecureString        *SecureString                 `json:"secureString,omitempty"`
-}
-
-// MarshalJSON defers JSON marshaling to the first non-nil property, because SecretBase represents a discriminated union (JSON OneOf)
-func (base SecretBase) MarshalJSON() ([]byte, error) {
-	if base.AzureKeyVaultSecret != nil {
-		return json.Marshal(base.AzureKeyVaultSecret)
-	}
-
-	if base.SecureString != nil {
-		return json.Marshal(base.SecureString)
-	}
-
-	return nil, nil
-}
-
-// UnmarshalJSON unmarshals the SecretBase
-func (base *SecretBase) UnmarshalJSON(data []byte) error {
-	var rawJson map[string]interface{}
-	err := json.Unmarshal(data, &rawJson)
-	if err != nil {
-		return err
-	}
-	discriminator := rawJson["type"]
-	if discriminator == "AzureKeyVaultSecret" {
-		base.AzureKeyVaultSecret = &AzureKeyVaultSecretReference{}
-		return json.Unmarshal(data, base.AzureKeyVaultSecret)
-	}
-	if discriminator == "SecureString" {
-		base.SecureString = &SecureString{}
-		return json.Unmarshal(data, base.SecureString)
-	}
-
-	// No error
-	return nil
-}
-
-// +kubebuilder:validation:Enum={"CredentialReference"}
-type CredentialReferenceType string
-
-const CredentialReferenceType_CredentialReference = CredentialReferenceType("CredentialReference")
-
-// Mapping from string to CredentialReferenceType
-var credentialReferenceType_Values = map[string]CredentialReferenceType{
-	"credentialreference": CredentialReferenceType_CredentialReference,
-}
-
-type SecureString struct {
-	Type  SecureString_Type `json:"type,omitempty"`
-	Value *string           `json:"value,omitempty"`
-}
-
-// +kubebuilder:validation:Enum={"SecureString"}
-type SecureString_Type string
-
-const SecureString_Type_SecureString = SecureString_Type("SecureString")
-
-// Mapping from string to SecureString_Type
-var secureString_Type_Values = map[string]SecureString_Type{
-	"securestring": SecureString_Type_SecureString,
 }

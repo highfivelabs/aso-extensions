@@ -696,6 +696,56 @@
   }
  },
  {
+  "group": "netapp.azure.hfl.dev",
+  "version": "v20260801",
+  "kind": "NetAppAccountsCapacityPool",
+  "example": "",
+  "at": "examples/netapp/cluster/v1beta1/pool.yaml",
+  "slice": "hack/upjet/provider-upjet-azure.json:37570",
+  "spec": {
+   "serviceLevel": "Premium"
+  },
+  "dropped": [
+   "location",
+   "size_in_tb"
+  ]
+ },
+ {
+  "group": "netapp.azure.hfl.dev",
+  "version": "v20260801",
+  "kind": "NetAppAccountsSnapshotPolicy",
+  "example": "",
+  "at": "examples/netapp/cluster/v1beta1/snapshotpolicy.yaml",
+  "slice": "hack/upjet/provider-upjet-azure.json:37961",
+  "spec": {
+   "dailySchedule": {
+    "hour": 20,
+    "minute": 15,
+    "snapshotsToKeep": 2
+   },
+   "enabled": true,
+   "hourlySchedule": {
+    "minute": 15,
+    "snapshotsToKeep": 4
+   },
+   "monthlySchedule": {
+    "hour": 5,
+    "minute": 45,
+    "snapshotsToKeep": 1
+   },
+   "weeklySchedule": {
+    "hour": 23,
+    "minute": 0,
+    "snapshotsToKeep": 1
+   }
+  },
+  "dropped": [
+   "location",
+   "monthly_schedule.days_of_month",
+   "weekly_schedule.days_of_week"
+  ]
+ },
+ {
   "group": "network.azure.hfl.dev",
   "version": "v20260301",
   "kind": "ApplicationGateway",

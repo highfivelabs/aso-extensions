@@ -454,7 +454,10 @@ func init() {
 	// (required, so the smallest object would have none of its members): a
 	// Data Lake Gen2 one.
 	for _, kind := range []string{"Avro", "AzureDatabricksDeltaLakeDataset", "AzureSqlDWTable", "AzureSqlTable", "Binary",
-		"CosmosDbSqlApiCollection", "DelimitedText", "Excel", "HttpFile", "Json", "Orc", "Parquet", "RestResource", "Xml"} {
+		"CosmosDbSqlApiCollection", "DelimitedText", "Excel", "HttpFile", "Json", "Orc", "Parquet", "RestResource", "Xml",
+		// The second batch (f92).
+		"AzureTable", "AzureMySqlTable", "AzurePostgreSqlTable", "AzureSqlMITable", "SqlServerTable", "SnowflakeV2Table",
+		"SalesforceV2Object", "Office365Table", "OdbcTable", "MySqlTable", "PostgreSqlV2Table", "AzureDataExplorerTable", "AzureSearchIndex"} {
 		fileFormat := map[string]bool{"Avro": true, "Binary": true, "DelimitedText": true, "Excel": true, "Json": true, "Orc": true, "Parquet": true, "Xml": true}[kind]
 		f["FactoriesDataset"+kind] = conformanceFixture{spec: func(c *conformanceContext) map[string]any {
 			props := map[string]any{"linkedServiceName": map[string]any{"type": "LinkedServiceReference", "referenceName": "@{dataset().store}"}}
@@ -464,6 +467,23 @@ func init() {
 			return map[string]any{"properties": props}
 		}}
 	}
+	// Linked services of the second batch (f92) whose smallest object the
+	// fake or the marshalling refuses: Batch names its storage linked
+	// service (an expression, not checked); Office 365's required key is a
+	// union, here a Key Vault secret of a vault named by an expression.
+	f["FactoriesLinkedServiceAzureBatch"] = conformanceFixture{spec: func(c *conformanceContext) map[string]any {
+		return map[string]any{"properties": map[string]any{
+			"linkedServiceName": map[string]any{"type": "LinkedServiceReference", "referenceName": "@{linkedService().storage}"}}}
+	}}
+	f["FactoriesLinkedServiceOffice365"] = conformanceFixture{spec: func(c *conformanceContext) map[string]any {
+		return map[string]any{"properties": map[string]any{"servicePrincipalKey": map[string]any{"azureKeyVaultSecret": map[string]any{
+			"type": "AzureKeyVaultSecret", "secretName": "conformance",
+			"store": map[string]any{"type": "LinkedServiceReference", "referenceName": "@{linkedService().vault}"}}}}}
+	}}
+	// Azure NetApp Files (netapp.go): a capacity pool's size is in TiB.
+	f["NetAppAccountsCapacityPool"] = conformanceFixture{spec: func(c *conformanceContext) map[string]any {
+		return map[string]any{"size": int64(1) << 40}
+	}}
 	// Synapse (synapse.go): a firewall rule is an IPv4 range; an Entra admin
 	// names a login and sid; a key is a Key Vault key URL; enabled auditing
 	// has a destination; an assessment writes to a blob container; a

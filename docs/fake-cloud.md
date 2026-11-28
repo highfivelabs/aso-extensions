@@ -506,6 +506,25 @@ upstream's); the catalog's chart tests do that.
   fake's own). A rule collection group's draft
   (`ruleCollectionGroups/{g}/ruleCollectionGroupDrafts/default`) is kept as
   sent: deploying a draft is a POST on the policy, not faked.
+- Network profiles (`networkProfiles`, 2026-03-01;
+  `pkg/fakecloud/arm/networkprofile.go`), from the spec and Container
+  Instances' documentation: each container network interface configuration
+  has a name, unique in the profile, and at least one IP configuration,
+  each with a name unique in its configuration and a subnet (400) that
+  exists (404). Not modelled: the subnet's delegation to
+  `Microsoft.ContainerInstance/containerGroups` (the fake keeps no subnet
+  bodies), container network interfaces made when a container group uses
+  the profile, a profile in use refusing its delete, and the error codes
+  (the fake's own).
+- Azure NetApp Files (`Microsoft.NetApp`, 2026-08-01;
+  `pkg/fakecloud/arm/netapp.go`), from the spec: a capacity pool's size is
+  a multiple of 1 TiB, at least one, and it has a service level (400); a
+  volume has a creation token, a quota of 50 GiB to 100 TiB (a large
+  volume's up to 2400 TiB) and a subnet (400) that exists (404); a backup
+  names its volume (400), which exists (404). Not modelled: the subnet's
+  delegation, a pool's size covering its volumes, throughput, Active
+  Directory joins, replication, snapshots and backups being taken, a
+  bucket's credentials, and the error codes (the fake's own).
 - A Service Bus or Event Hubs namespace's network rule set and
   geo-disaster recovery alias (`Microsoft.ServiceBus` and
   `Microsoft.EventHub` `namespaces/networkRuleSets/default` and
@@ -617,13 +636,15 @@ upstream's); the catalog's chart tests do that.
   secure string's value as `**********`, as Data Factory never returns one
   (the fake keeps the value, which a test reads with `Resource`); an Azure
   Blob Storage linked service takes at most one of `connectionString`,
-  `sasUri` and `serviceEndpoint` (400; the spec calls them mutually
-  exclusive). A dataset (one kind per type, f88) names its linked
+  `sasUri` and `serviceEndpoint`, and an Azure Files or Table Storage one
+  at most one of `connectionString` and `sasUri` (f92) (400; the spec calls
+  them mutually exclusive). A dataset (one kind per type, f88) names its linked
   service, which exists (400, "invalid reference") and is of a type the
   dataset reads (400): a table or collection dataset the store it is in
   (`AzureSqlTable` an `AzureSqlDatabase` linked service), a file format
   dataset the store of its location (`AzureBlobFSLocation` an `AzureBlobFS`
-  one); a parameterized name (an expression) is not checked, nor a pair
+  one; f92 added the second batch's tables and the S3, Cloud Storage,
+  SFTP, file share and Azure Files locations); a parameterized name (an expression) is not checked, nor a pair
   the fake's two tables do not list. A pipeline (f89) names datasets,
   linked services, data flows and pipelines by reference, in its
   activities and in those its control activities hold, and each exists
