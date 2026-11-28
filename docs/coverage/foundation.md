@@ -171,7 +171,7 @@ Generated: every resource of the two categories, by the order of the services in
 | platform-foundation | 18 | 246 | 4,675 | 43.2% | 39.3% | 17.5% |
 | security-adjacent | 7 | 93 | 1,049 | 8.6% | 60.3% | 31.1% |
 | application | 35 | 823 | 14,821 | 33.1% | 40.8% | 26.2% |
-| other | 230 | 1,262 | 22,824 | 0.5% | 2.3% | 97.3% |
+| other | 230 | 1,262 | 22,824 | 0.5% | 2.6% | 96.9% |
 
 ### platform-foundation: 246 resources (23 with no kind, 81 partly covered, 142 covered)
 
@@ -538,31 +538,31 @@ through "Choosing" (ASO first). The facts for each row are in
 <!-- upjet-gaps:start -->
 | # | Resource | Tier | Upjet resource | Referenced by what we serve | Tested by Upjet | Hand examples |
 | ---: | --- | ---: | --- | ---: | --- | ---: |
-| 1 | `Microsoft.Network/networkProfiles` | 1 | `azurerm_network_profile` | 0 | true | 2 |
-| 2 | `Microsoft.Resources/deployments` | 1 | `azurerm_resource_group_template_deployment` | 0 | true | 1 |
-| 3 | `Microsoft.Resources/deployments` | 1 | `azurerm_subscription_template_deployment` | 0 | true | 1 |
-| 4 | `Microsoft.Insights/components/analyticsItems` | 1 | `azurerm_application_insights_analytics_item` | 0 | true | 1 |
-| 5 | `Microsoft.Insights/components/myanalyticsItems` | 1 | `azurerm_application_insights_analytics_item` | 0 | true | 1 |
-| 6 | `Microsoft.Network/networkWatchers/packetCaptures` | 1 | `azurerm_virtual_machine_packet_capture` | 0 | false | 0 |
-| 7 | `Microsoft.Network/networkWatchers/packetCaptures` | 1 | `azurerm_virtual_machine_scale_set_packet_capture` | 0 | false | 0 |
-| 8 | `Microsoft.RecoveryServices/vaults/backupFabrics/protectionContainers` | 2 | `azurerm_backup_container_storage_account` | 1 | true | 1 |
-| 9 | `Microsoft.Compute/virtualMachineScaleSets/virtualMachines/diagnosticRunCommands` | 2 | `azurerm_virtual_machine_run_command` | 0 | true | 2 |
-| 10 | `Microsoft.Compute/virtualMachineScaleSets/virtualMachines/runCommands` | 2 | `azurerm_virtual_machine_run_command` | 0 | true | 2 |
-| 11 | `Microsoft.Storage/storageAccounts/blobServices/containers/immutabilityPolicies` | 2 | `azurerm_storage_container_immutability_policy` | 0 | true | 1 |
-| 12 | `Microsoft.RecoveryServices/vaults/backupFabrics/protectionContainers` | 2 | `azurerm_backup_protected_file_share` | 0 | true | 1 |
-| 13 | `Microsoft.RecoveryServices/vaults/replicationFabrics/replicationNetworks/replicationNetworkMappings` | 2 | `azurerm_site_recovery_network_mapping` | 0 | true | 1 |
-| 14 | `Microsoft.DevTestLab/labs/policysets/policies` | 2 | `azurerm_dev_test_policy` | 0 | true | 1 |
-| 15 | `Microsoft.DBforMySQL/servers/databases` | 3 | `azurerm_mssql_database` | 4 | true | 1 |
-| 16 | `Microsoft.AppPlatform/Spring/apps` | 3 | `azurerm_spring_cloud_app` | 1 | true | 2 |
-| 17 | `Microsoft.EventGrid/domains/eventSubscriptions` | 3 | `azurerm_eventgrid_event_subscription` | 0 | true | 2 |
-| 18 | `Microsoft.EventGrid/domains/topics/eventSubscriptions` | 3 | `azurerm_eventgrid_event_subscription` | 0 | true | 2 |
-| 19 | `Microsoft.EventGrid/topics/eventSubscriptions` | 3 | `azurerm_eventgrid_event_subscription` | 0 | true | 2 |
-| 20 | `Microsoft.Cdn/profiles/endpoints/customDomains` | 3 | `azurerm_cdn_frontdoor_custom_domain` | 0 | true | 2 |
-| 21 | `Microsoft.AppPlatform/Spring/applicationAccelerators/customizedAccelerators` | 3 | `azurerm_spring_cloud_customized_accelerator` | 0 | true | 2 |
-| 22 | `Microsoft.AppPlatform/spring` | 3 | `azurerm_spring_cloud_service` | 0 | true | 2 |
-| 23 | `Microsoft.AzureStackHCI/virtualMachines/extensions` | 3 | `azurerm_virtual_machine_extension` | 0 | true | 2 |
-| 24 | `Microsoft.DataShare/accounts` | 3 | `azurerm_data_share_account` | 0 | true | 2 |
-| 25 | `Microsoft.Databricks/accessConnectors` | 3 | `azurerm_databricks_access_connector` | 0 | true | 2 |
+| 1 | `Microsoft.Resources/deployments` | 1 | `azurerm_resource_group_template_deployment` | 0 | true | 1 |
+| 2 | `Microsoft.Resources/deployments` | 1 | `azurerm_subscription_template_deployment` | 0 | true | 1 |
+| 3 | `Microsoft.Insights/components/analyticsItems` | 1 | `azurerm_application_insights_analytics_item` | 0 | true | 1 |
+| 4 | `Microsoft.Insights/components/myanalyticsItems` | 1 | `azurerm_application_insights_analytics_item` | 0 | true | 1 |
+| 5 | `Microsoft.Network/networkWatchers/packetCaptures` | 1 | `azurerm_virtual_machine_packet_capture` | 0 | false | 0 |
+| 6 | `Microsoft.Network/networkWatchers/packetCaptures` | 1 | `azurerm_virtual_machine_scale_set_packet_capture` | 0 | false | 0 |
+| 7 | `Microsoft.RecoveryServices/vaults/backupFabrics/protectionContainers` | 2 | `azurerm_backup_container_storage_account` | 1 | true | 1 |
+| 8 | `Microsoft.Compute/virtualMachineScaleSets/virtualMachines/diagnosticRunCommands` | 2 | `azurerm_virtual_machine_run_command` | 0 | true | 2 |
+| 9 | `Microsoft.Compute/virtualMachineScaleSets/virtualMachines/runCommands` | 2 | `azurerm_virtual_machine_run_command` | 0 | true | 2 |
+| 10 | `Microsoft.Storage/storageAccounts/blobServices/containers/immutabilityPolicies` | 2 | `azurerm_storage_container_immutability_policy` | 0 | true | 1 |
+| 11 | `Microsoft.RecoveryServices/vaults/backupFabrics/protectionContainers` | 2 | `azurerm_backup_protected_file_share` | 0 | true | 1 |
+| 12 | `Microsoft.RecoveryServices/vaults/replicationFabrics/replicationNetworks/replicationNetworkMappings` | 2 | `azurerm_site_recovery_network_mapping` | 0 | true | 1 |
+| 13 | `Microsoft.DevTestLab/labs/policysets/policies` | 2 | `azurerm_dev_test_policy` | 0 | true | 1 |
+| 14 | `Microsoft.DBforMySQL/servers/databases` | 3 | `azurerm_mssql_database` | 4 | true | 1 |
+| 15 | `Microsoft.AppPlatform/Spring/apps` | 3 | `azurerm_spring_cloud_app` | 1 | true | 2 |
+| 16 | `Microsoft.EventGrid/domains/eventSubscriptions` | 3 | `azurerm_eventgrid_event_subscription` | 0 | true | 2 |
+| 17 | `Microsoft.EventGrid/domains/topics/eventSubscriptions` | 3 | `azurerm_eventgrid_event_subscription` | 0 | true | 2 |
+| 18 | `Microsoft.EventGrid/topics/eventSubscriptions` | 3 | `azurerm_eventgrid_event_subscription` | 0 | true | 2 |
+| 19 | `Microsoft.Cdn/profiles/endpoints/customDomains` | 3 | `azurerm_cdn_frontdoor_custom_domain` | 0 | true | 2 |
+| 20 | `Microsoft.AppPlatform/Spring/applicationAccelerators/customizedAccelerators` | 3 | `azurerm_spring_cloud_customized_accelerator` | 0 | true | 2 |
+| 21 | `Microsoft.AppPlatform/spring` | 3 | `azurerm_spring_cloud_service` | 0 | true | 2 |
+| 22 | `Microsoft.AzureStackHCI/virtualMachines/extensions` | 3 | `azurerm_virtual_machine_extension` | 0 | true | 2 |
+| 23 | `Microsoft.DataShare/accounts` | 3 | `azurerm_data_share_account` | 0 | true | 2 |
+| 24 | `Microsoft.Databricks/accessConnectors` | 3 | `azurerm_databricks_access_connector` | 0 | true | 2 |
+| 25 | `Microsoft.Databricks/workspaces` | 3 | `azurerm_databricks_workspace` | 0 | true | 2 |
 
-164 in all: [`upjet-gaps.csv`](upjet-gaps.csv).
+163 in all: [`upjet-gaps.csv`](upjet-gaps.csv).
 <!-- upjet-gaps:end -->

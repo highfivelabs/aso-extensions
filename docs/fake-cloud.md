@@ -506,6 +506,16 @@ upstream's); the catalog's chart tests do that.
   fake's own). A rule collection group's draft
   (`ruleCollectionGroups/{g}/ruleCollectionGroupDrafts/default`) is kept as
   sent: deploying a draft is a POST on the policy, not faked.
+- Network profiles (`networkProfiles`, 2026-03-01;
+  `pkg/fakecloud/arm/networkprofile.go`), from the spec and Container
+  Instances' documentation: each container network interface configuration
+  has a name, unique in the profile, and at least one IP configuration,
+  each with a name unique in its configuration and a subnet (400) that
+  exists (404). Not modelled: the subnet's delegation to
+  `Microsoft.ContainerInstance/containerGroups` (the fake keeps no subnet
+  bodies), container network interfaces made when a container group uses
+  the profile, a profile in use refusing its delete, and the error codes
+  (the fake's own).
 - A Service Bus or Event Hubs namespace's network rule set and
   geo-disaster recovery alias (`Microsoft.ServiceBus` and
   `Microsoft.EventHub` `namespaces/networkRuleSets/default` and

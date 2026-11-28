@@ -3553,6 +3553,96 @@ NetworkManagersVerifierWorkspace: Resource
     ├── Tags: map[string]string
     └── Type: *string
 
+NetworkProfile: Resource
+├── Owner: resources/vv20191001.ResourceGroup
+├── Spec: Object (8 properties)
+│   ├── AzureName: string
+│   ├── ContainerNetworkInterfaceConfigurations: Object (3 properties)[]
+│   │   ├── IpConfigurations: Object (3 properties)[]
+│   │   │   ├── Name: *string
+│   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   └── Subnet: *Object (2 properties)
+│   │   │       ├── PropertyBag: genruntime.PropertyBag
+│   │   │       └── Reference: *genruntime.ResourceReference
+│   │   ├── Name: *string
+│   │   └── PropertyBag: genruntime.PropertyBag
+│   ├── Location: *string
+│   ├── OperatorSpec: *Object (3 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── OriginalVersion: string
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── PropertyBag: genruntime.PropertyBag
+│   └── Tags: map[string]string
+└── Status: Object (12 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── ContainerNetworkInterfaceConfigurations: Object (8 properties)[]
+    │   ├── ContainerNetworkInterfaces: Object (2 properties)[]
+    │   │   ├── Id: *string
+    │   │   └── PropertyBag: genruntime.PropertyBag
+    │   ├── Etag: *string
+    │   ├── Id: *string
+    │   ├── IpConfigurations: Object (7 properties)[]
+    │   │   ├── Etag: *string
+    │   │   ├── Id: *string
+    │   │   ├── Name: *string
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   ├── ProvisioningState: *string
+    │   │   ├── Subnet: *Object (2 properties)
+    │   │   │   ├── Id: *string
+    │   │   │   └── PropertyBag: genruntime.PropertyBag
+    │   │   └── Type: *string
+    │   ├── Name: *string
+    │   ├── PropertyBag: genruntime.PropertyBag
+    │   ├── ProvisioningState: *string
+    │   └── Type: *string
+    ├── ContainerNetworkInterfaces: Object (9 properties)[]
+    │   ├── Container: *Object (2 properties)
+    │   │   ├── Id: *string
+    │   │   └── PropertyBag: genruntime.PropertyBag
+    │   ├── ContainerNetworkInterfaceConfiguration: *Object (8 properties)
+    │   │   ├── ContainerNetworkInterfaces: Object (2 properties)[]
+    │   │   │   ├── Id: *string
+    │   │   │   └── PropertyBag: genruntime.PropertyBag
+    │   │   ├── Etag: *string
+    │   │   ├── Id: *string
+    │   │   ├── IpConfigurations: Object (7 properties)[]
+    │   │   │   ├── Etag: *string
+    │   │   │   ├── Id: *string
+    │   │   │   ├── Name: *string
+    │   │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   │   ├── ProvisioningState: *string
+    │   │   │   ├── Subnet: *Object (2 properties)
+    │   │   │   │   ├── Id: *string
+    │   │   │   │   └── PropertyBag: genruntime.PropertyBag
+    │   │   │   └── Type: *string
+    │   │   ├── Name: *string
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   ├── ProvisioningState: *string
+    │   │   └── Type: *string
+    │   ├── Etag: *string
+    │   ├── Id: *string
+    │   ├── IpConfigurations: Object (5 properties)[]
+    │   │   ├── Etag: *string
+    │   │   ├── Name: *string
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   ├── ProvisioningState: *string
+    │   │   └── Type: *string
+    │   ├── Name: *string
+    │   ├── PropertyBag: genruntime.PropertyBag
+    │   ├── ProvisioningState: *string
+    │   └── Type: *string
+    ├── Etag: *string
+    ├── Id: *string
+    ├── Location: *string
+    ├── Name: *string
+    ├── PropertyBag: genruntime.PropertyBag
+    ├── ProvisioningState: *string
+    ├── ResourceGuid: *string
+    ├── Tags: map[string]string
+    └── Type: *string
+
 NetworkVirtualAppliance: Resource
 ├── Owner: resources/vv20191001.ResourceGroup
 ├── Spec: Object (21 properties)

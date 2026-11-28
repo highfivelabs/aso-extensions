@@ -102,6 +102,15 @@ groupModelConfiguration:
     LocalNetworkGateway:
       $exportAs: LocalNetworkGateway
       $supportedFrom: v0.1.0
+    # Upjet gap row 1 (docs/coverage/upjet-gaps.csv): network profiles, the
+    # container network interface configurations a container group's
+    # subnet deployment names (azurerm_network_profile).
+    NetworkProfile:
+      $exportAs: NetworkProfile
+      $supportedFrom: v0.1.0
+    Subnet_NetworkProfile_SubResourceEmbedded:
+      Id:
+        $referenceType: arm # the subnet of a container network interface's IP configuration (ASO's VirtualNetworksSubnet, or an ARM ID)
     # Foundation row 24: DDoS custom policies and security partner providers.
     DdosCustomPolicy:
       $exportAs: DdosCustomPolicy
@@ -642,6 +651,18 @@ typeTransformers:
     property: Id
     remove: true
     because: a child resource's own ARM ID (the spec's SubResource), which Azure sets (foundation row 12)
+  - group: network
+    version: v20260301
+    name: ContainerNetworkInterfaceConfiguration;IPConfigurationProfile
+    property: Id
+    remove: true
+    because: a network profile's interface configuration's and its IP configuration's own ARM IDs (the spec's SubResource), which Azure sets (Upjet gap row 1)
+  - group: network
+    version: v20260301
+    name: ContainerNetworkInterfaceConfigurationPropertiesFormat
+    property: ContainerNetworkInterfaces
+    remove: true
+    because: the container network interfaces Azure makes from a configuration when a container group uses the profile (in the status; not the user's to set)
   # A VPN connection's own sharedKey is deprecated in the spec ("no more
   # used"); each link connection carries its key (x-ms-secret, a Secret
   # reference). $importSecretMode on it is never consumed by the generator,

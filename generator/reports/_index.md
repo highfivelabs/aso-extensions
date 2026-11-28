@@ -756,6 +756,7 @@ title: Supported Resources
 | NetworkManagersSecurityUserRule                        | 2026-03-01  | v20260301   | v0.1.0         | -      |
 | NetworkManagersSecurityUserRuleCollection              | 2026-03-01  | v20260301   | v0.1.0         | -      |
 | NetworkManagersVerifierWorkspace                       | 2026-03-01  | v20260301   | v0.1.0         | -      |
+| NetworkProfile                                         | 2026-03-01  | v20260301   | v0.1.0         | -      |
 | NetworkSecurityPerimeter                               | 2025-05-01  | v20250501   | v0.1.0         | -      |
 | NetworkSecurityPerimetersLink                          | 2025-05-01  | v20250501   | v0.1.0         | -      |
 | NetworkSecurityPerimetersLoggingConfiguration          | 2025-05-01  | v20250501   | v0.1.0         | -      |

@@ -421,6 +421,7 @@ network.azure.hfl.dev/NetworkManagersSecurityUserConfiguration,Microsoft.Network
 network.azure.hfl.dev/NetworkManagersSecurityUserRule,Microsoft.Network/networkManagers/securityUserConfigurations/ruleCollections/rules,conformance,,no Upjet resource,,,,,,,,
 network.azure.hfl.dev/NetworkManagersSecurityUserRuleCollection,Microsoft.Network/networkManagers/securityUserConfigurations/ruleCollections,conformance,,no Upjet resource,,,,,,,,
 network.azure.hfl.dev/NetworkManagersVerifierWorkspace,Microsoft.Network/networkManagers/verifierWorkspaces,conformance,azurerm_network_manager_verifier_workspace,true,0,1,0,0,0,1,0,n/a (no provider path)
+network.azure.hfl.dev/NetworkProfile,Microsoft.Network/networkProfiles,conformance,azurerm_network_profile,true,1,1,0,0,0,2,0,agrees
 network.azure.hfl.dev/NetworkSecurityPerimeter,Microsoft.Network/networkSecurityPerimeters,conformance,,no Upjet resource,,,,,,,,
 network.azure.hfl.dev/NetworkSecurityPerimetersLink,Microsoft.Network/networkSecurityPerimeters/links,conformance,,no Upjet resource,,,,,,,,
 network.azure.hfl.dev/NetworkSecurityPerimetersLoggingConfiguration,Microsoft.Network/networkSecurityPerimeters/loggingConfigurations,conformance,,no Upjet resource,,,,,,,,

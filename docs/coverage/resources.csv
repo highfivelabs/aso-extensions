@@ -1623,7 +1623,7 @@ Microsoft.Network,Microsoft.Network/networkManagers/securityUserConfigurations/r
 Microsoft.Network,Microsoft.Network/networkManagers/verifierWorkspaces,3,,0,network.azure.hfl.dev/NetworkManagersVerifierWorkspace,3,0,false,spec_api=2026-03-01; ours_api=2026-03-01
 Microsoft.Network,Microsoft.Network/networkManagers/verifierWorkspaces/reachabilityAnalysisIntents,8,,0,network.azure.hfl.dev/NetworkManagersReachabilityAnalysisIntent,8,0,false,spec_api=2026-03-01; ours_api=2026-03-01
 Microsoft.Network,Microsoft.Network/networkManagers/verifierWorkspaces/reachabilityAnalysisRuns,2,,0,network.azure.hfl.dev/NetworkManagersReachabilityAnalysisRun,2,0,false,spec_api=2026-03-01; ours_api=2026-03-01
-Microsoft.Network,Microsoft.Network/networkProfiles,78,,0,,0,78,false,spec_api=2026-03-01
+Microsoft.Network,Microsoft.Network/networkProfiles,78,,0,network.azure.hfl.dev/NetworkProfile,75,3,false,spec_api=2026-03-01; ours_api=2026-03-01
 Microsoft.Network,Microsoft.Network/networkSecurityGroups,26,network.azure.com/NetworkSecurityGroup,3,,0,23,false,spec_api=2026-03-01; official_api=2025-03-01; official-api-differs-from-spec
 Microsoft.Network,Microsoft.Network/networkSecurityGroups/securityRules,21,network.azure.com/NetworkSecurityGroupsSecurityRule,21,,0,0,false,spec_api=2026-03-01; official_api=2025-03-01; official-api-differs-from-spec
 Microsoft.Network,Microsoft.Network/networkSecurityPerimeters,3,,0,network.azure.hfl.dev/NetworkSecurityPerimeter,2,1,false,spec_api=2026-03-01; ours_api=2025-05-01; ours-api-differs-from-spec

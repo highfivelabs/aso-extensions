@@ -2796,6 +2796,7 @@ func getKnownStorageTypes() []*registration.StorageType {
 	result = append(result, &registration.StorageType{Obj: new(network_v20260301.NetworkManagersSecurityUserRule)})
 	result = append(result, &registration.StorageType{Obj: new(network_v20260301.NetworkManagersSecurityUserRuleCollection)})
 	result = append(result, &registration.StorageType{Obj: new(network_v20260301.NetworkManagersVerifierWorkspace)})
+	result = append(result, &registration.StorageType{Obj: new(network_v20260301.NetworkProfile)})
 	result = append(result, &registration.StorageType{
 		Obj: new(network_v20260301.NetworkVirtualAppliance),
 		Indexes: []registration.Index{
@@ -5167,6 +5168,7 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(network_v20260301.NetworkManagersSecurityUserRule)},
 		&registration.KnownType{Obj: new(network_v20260301.NetworkManagersSecurityUserRuleCollection)},
 		&registration.KnownType{Obj: new(network_v20260301.NetworkManagersVerifierWorkspace)},
+		&registration.KnownType{Obj: new(network_v20260301.NetworkProfile)},
 		&registration.KnownType{Obj: new(network_v20260301.NetworkVirtualAppliance)},
 		&registration.KnownType{Obj: new(network_v20260301.NetworkVirtualAppliancesConnection)},
 		&registration.KnownType{Obj: new(network_v20260301.NetworkVirtualAppliancesInboundSecurityRule)},
@@ -5240,6 +5242,7 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(network_v20260301s.NetworkManagersSecurityUserRule)},
 		&registration.KnownType{Obj: new(network_v20260301s.NetworkManagersSecurityUserRuleCollection)},
 		&registration.KnownType{Obj: new(network_v20260301s.NetworkManagersVerifierWorkspace)},
+		&registration.KnownType{Obj: new(network_v20260301s.NetworkProfile)},
 		&registration.KnownType{Obj: new(network_v20260301s.NetworkVirtualAppliance)},
 		&registration.KnownType{Obj: new(network_v20260301s.NetworkVirtualAppliancesConnection)},
 		&registration.KnownType{Obj: new(network_v20260301s.NetworkVirtualAppliancesInboundSecurityRule)},
@@ -6435,6 +6438,7 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &network_customizations.NetworkManagersSecurityUserRuleCollectionExtension{})
 	result = append(result, &network_customizations.NetworkManagersSecurityUserRuleExtension{})
 	result = append(result, &network_customizations.NetworkManagersVerifierWorkspaceExtension{})
+	result = append(result, &network_customizations.NetworkProfileExtension{})
 	result = append(result, &network_customizations.NetworkSecurityPerimeterExtension{})
 	result = append(result, &network_customizations.NetworkSecurityPerimetersLinkExtension{})
 	result = append(result, &network_customizations.NetworkSecurityPerimetersLoggingConfigurationExtension{})

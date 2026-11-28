@@ -324,6 +324,14 @@
 | ConnectivityGroupItem_STATUS                                                                           |           |           |           | v20260301 |
 | ConnectivityTopology                                                                                   |           |           |           | v20260301 |
 | ConnectivityTopology_STATUS                                                                            |           |           |           | v20260301 |
+| ContainerNetworkInterfaceConfiguration                                                                 |           |           |           | v20260301 |
+| ContainerNetworkInterfaceConfigurationPropertiesFormat                                                 |           |           |           | v20260301 |
+| ContainerNetworkInterfaceConfigurationPropertiesFormat_STATUS                                          |           |           |           | v20260301 |
+| ContainerNetworkInterfaceConfiguration_STATUS                                                          |           |           |           | v20260301 |
+| ContainerNetworkInterfaceIpConfigurationPropertiesFormat_STATUS                                        |           |           |           | v20260301 |
+| ContainerNetworkInterfaceIpConfiguration_STATUS                                                        |           |           |           | v20260301 |
+| ContainerNetworkInterfacePropertiesFormat_STATUS                                                       |           |           |           | v20260301 |
+| ContainerNetworkInterface_STATUS                                                                       |           |           |           | v20260301 |
 | CoverageLevel                                                                                          |           |           |           | v20260301 |
 | CoverageLevel_STATUS                                                                                   |           |           |           | v20260301 |
 | Criterion                                                                                              |           |           |           | v20260301 |
@@ -643,6 +651,10 @@
 | IPAllocationMethod_STATUS                                                                              |           |           |           | v20260301 |
 | IPConfigurationBgpPeeringAddress                                                                       |           |           |           | v20260301 |
 | IPConfigurationBgpPeeringAddress_STATUS                                                                |           |           |           | v20260301 |
+| IPConfigurationProfile                                                                                 |           |           |           | v20260301 |
+| IPConfigurationProfilePropertiesFormat                                                                 |           |           |           | v20260301 |
+| IPConfigurationProfilePropertiesFormat_STATUS_NetworkProfile_SubResourceEmbedded                       |           |           |           | v20260301 |
+| IPConfigurationProfile_STATUS_NetworkProfile_SubResourceEmbedded                                       |           |           |           | v20260301 |
 | IPTraffic                                                                                              |           |           |           | v20260301 |
 | IPTraffic_STATUS                                                                                       |           |           |           | v20260301 |
 | IPVersion                                                                                              |           |           |           | v20260301 |
@@ -799,6 +811,11 @@
 | NetworkManagersVerifierWorkspace                                                                       |           |           |           | v20260301 |
 | NetworkManagersVerifierWorkspace_STATUS                                                                |           |           |           | v20260301 |
 | NetworkManagersVerifierWorkspace_Spec                                                                  |           |           |           | v20260301 |
+| NetworkProfile                                                                                         |           |           |           | v20260301 |
+| NetworkProfilePropertiesFormat                                                                         |           |           |           | v20260301 |
+| NetworkProfilePropertiesFormat_STATUS                                                                  |           |           |           | v20260301 |
+| NetworkProfile_STATUS                                                                                  |           |           |           | v20260301 |
+| NetworkProfile_Spec                                                                                    |           |           |           | v20260301 |
 | NetworkProtocol                                                                                        |           |           |           | v20260301 |
 | NetworkProtocol_STATUS                                                                                 |           |           |           | v20260301 |
 | NetworkRule                                                                                            |           |           |           | v20260301 |
@@ -1025,6 +1042,8 @@
 | StaticRoutesConfig_STATUS                                                                              |           |           |           | v20260301 |
 | SubResource                                                                                            | v20180501 |           |           | v20260301 |
 | SubResource_STATUS                                                                                     | v20180501 |           |           | v20260301 |
+| Subnet_NetworkProfile_SubResourceEmbedded                                                              |           |           |           | v20260301 |
+| Subnet_STATUS_NetworkProfile_SubResourceEmbedded                                                       |           |           |           | v20260301 |
 | Subnet_STATUS_ServiceEndpointPolicy_SubResourceEmbedded                                                |           |           |           | v20260301 |
 | Subnet_STATUS_VirtualHubs_IpConfiguration_SubResourceEmbedded                                          |           |           |           | v20260301 |
 | Subnet_VirtualHubs_IpConfiguration_SubResourceEmbedded                                                 |           |           |           | v20260301 |
