@@ -1504,18 +1504,31 @@ func getKnownStorageTypes() []*registration.StorageType {
 	result = append(result, &registration.StorageType{Obj: new(datafactory_v20180601.FactoriesCredential)})
 	result = append(result, &registration.StorageType{Obj: new(datafactory_v20180601.FactoriesDataflow)})
 	result = append(result, &registration.StorageType{Obj: new(datafactory_v20180601.FactoriesDatasetAvro)})
+	result = append(result, &registration.StorageType{Obj: new(datafactory_v20180601.FactoriesDatasetAzureDataExplorerTable)})
 	result = append(result, &registration.StorageType{Obj: new(datafactory_v20180601.FactoriesDatasetAzureDatabricksDeltaLakeDataset)})
+	result = append(result, &registration.StorageType{Obj: new(datafactory_v20180601.FactoriesDatasetAzureMySqlTable)})
+	result = append(result, &registration.StorageType{Obj: new(datafactory_v20180601.FactoriesDatasetAzurePostgreSqlTable)})
+	result = append(result, &registration.StorageType{Obj: new(datafactory_v20180601.FactoriesDatasetAzureSearchIndex)})
 	result = append(result, &registration.StorageType{Obj: new(datafactory_v20180601.FactoriesDatasetAzureSqlDWTable)})
+	result = append(result, &registration.StorageType{Obj: new(datafactory_v20180601.FactoriesDatasetAzureSqlMITable)})
 	result = append(result, &registration.StorageType{Obj: new(datafactory_v20180601.FactoriesDatasetAzureSqlTable)})
+	result = append(result, &registration.StorageType{Obj: new(datafactory_v20180601.FactoriesDatasetAzureTable)})
 	result = append(result, &registration.StorageType{Obj: new(datafactory_v20180601.FactoriesDatasetBinary)})
 	result = append(result, &registration.StorageType{Obj: new(datafactory_v20180601.FactoriesDatasetCosmosDbSqlApiCollection)})
 	result = append(result, &registration.StorageType{Obj: new(datafactory_v20180601.FactoriesDatasetDelimitedText)})
 	result = append(result, &registration.StorageType{Obj: new(datafactory_v20180601.FactoriesDatasetExcel)})
 	result = append(result, &registration.StorageType{Obj: new(datafactory_v20180601.FactoriesDatasetHttpFile)})
 	result = append(result, &registration.StorageType{Obj: new(datafactory_v20180601.FactoriesDatasetJson)})
+	result = append(result, &registration.StorageType{Obj: new(datafactory_v20180601.FactoriesDatasetMySqlTable)})
+	result = append(result, &registration.StorageType{Obj: new(datafactory_v20180601.FactoriesDatasetOdbcTable)})
+	result = append(result, &registration.StorageType{Obj: new(datafactory_v20180601.FactoriesDatasetOffice365Table)})
 	result = append(result, &registration.StorageType{Obj: new(datafactory_v20180601.FactoriesDatasetOrc)})
 	result = append(result, &registration.StorageType{Obj: new(datafactory_v20180601.FactoriesDatasetParquet)})
+	result = append(result, &registration.StorageType{Obj: new(datafactory_v20180601.FactoriesDatasetPostgreSqlV2Table)})
 	result = append(result, &registration.StorageType{Obj: new(datafactory_v20180601.FactoriesDatasetRestResource)})
+	result = append(result, &registration.StorageType{Obj: new(datafactory_v20180601.FactoriesDatasetSalesforceV2Object)})
+	result = append(result, &registration.StorageType{Obj: new(datafactory_v20180601.FactoriesDatasetSnowflakeV2Table)})
+	result = append(result, &registration.StorageType{Obj: new(datafactory_v20180601.FactoriesDatasetSqlServerTable)})
 	result = append(result, &registration.StorageType{Obj: new(datafactory_v20180601.FactoriesDatasetXml)})
 	result = append(result, &registration.StorageType{Obj: new(datafactory_v20180601.FactoriesGlobalParameter)})
 	result = append(result, &registration.StorageType{
@@ -1554,6 +1567,49 @@ func getKnownStorageTypes() []*registration.StorageType {
 						".spec.properties.selfHosted.linkedInfo.key.key.value",
 					},
 					&datafactory_v20180601.FactoriesIntegrationRuntimeList{}),
+			},
+		},
+	})
+	result = append(result, &registration.StorageType{
+		Obj: new(datafactory_v20180601.FactoriesLinkedServiceAmazonS3),
+		Indexes: []registration.Index{
+			{
+				Key:  ".spec.properties.secretAccessKey.secureString.value",
+				Func: indexDatafactoryFactoriesLinkedServiceAmazonS3SecretAccessKeyValue,
+			},
+			{
+				Key:  ".spec.properties.sessionToken.secureString.value",
+				Func: indexDatafactoryFactoriesLinkedServiceAmazonS3SessionTokenValue,
+			},
+		},
+		Watches: []registration.Watch{
+			{
+				Type: &v1.Secret{},
+				MakeEventHandler: watchSecretsFactory(
+					[]string{
+						".spec.properties.secretAccessKey.secureString.value",
+						".spec.properties.sessionToken.secureString.value",
+					},
+					&datafactory_v20180601.FactoriesLinkedServiceAmazonS3List{}),
+			},
+		},
+	})
+	result = append(result, &registration.StorageType{
+		Obj: new(datafactory_v20180601.FactoriesLinkedServiceAzureBatch),
+		Indexes: []registration.Index{
+			{
+				Key:  ".spec.properties.accessKey.secureString.value",
+				Func: indexDatafactoryFactoriesLinkedServiceAzureBatchValue,
+			},
+		},
+		Watches: []registration.Watch{
+			{
+				Type: &v1.Secret{},
+				MakeEventHandler: watchSecretsFactory(
+					[]string{
+						".spec.properties.accessKey.secureString.value",
+					},
+					&datafactory_v20180601.FactoriesLinkedServiceAzureBatchList{}),
 			},
 		},
 	})
@@ -1626,6 +1682,25 @@ func getKnownStorageTypes() []*registration.StorageType {
 		},
 	})
 	result = append(result, &registration.StorageType{
+		Obj: new(datafactory_v20180601.FactoriesLinkedServiceAzureDataExplorer),
+		Indexes: []registration.Index{
+			{
+				Key:  ".spec.properties.servicePrincipalKey.secureString.value",
+				Func: indexDatafactoryFactoriesLinkedServiceAzureDataExplorerValue,
+			},
+		},
+		Watches: []registration.Watch{
+			{
+				Type: &v1.Secret{},
+				MakeEventHandler: watchSecretsFactory(
+					[]string{
+						".spec.properties.servicePrincipalKey.secureString.value",
+					},
+					&datafactory_v20180601.FactoriesLinkedServiceAzureDataExplorerList{}),
+			},
+		},
+	})
+	result = append(result, &registration.StorageType{
 		Obj: new(datafactory_v20180601.FactoriesLinkedServiceAzureDatabricks),
 		Indexes: []registration.Index{
 			{
@@ -1644,7 +1719,146 @@ func getKnownStorageTypes() []*registration.StorageType {
 			},
 		},
 	})
+	result = append(result, &registration.StorageType{
+		Obj: new(datafactory_v20180601.FactoriesLinkedServiceAzureFileStorage),
+		Indexes: []registration.Index{
+			{
+				Key:  ".spec.properties.connectionString.secureString.value",
+				Func: indexDatafactoryFactoriesLinkedServiceAzureFileStorageConnectionStringValue,
+			},
+			{
+				Key:  ".spec.properties.password.secureString.value",
+				Func: indexDatafactoryFactoriesLinkedServiceAzureFileStoragePasswordValue,
+			},
+			{
+				Key:  ".spec.properties.sasUri.secureString.value",
+				Func: indexDatafactoryFactoriesLinkedServiceAzureFileStorageSasUriValue,
+			},
+		},
+		Watches: []registration.Watch{
+			{
+				Type: &v1.Secret{},
+				MakeEventHandler: watchSecretsFactory(
+					[]string{
+						".spec.properties.connectionString.secureString.value",
+						".spec.properties.password.secureString.value",
+						".spec.properties.sasUri.secureString.value",
+					},
+					&datafactory_v20180601.FactoriesLinkedServiceAzureFileStorageList{}),
+			},
+		},
+	})
+	result = append(result, &registration.StorageType{
+		Obj: new(datafactory_v20180601.FactoriesLinkedServiceAzureFunction),
+		Indexes: []registration.Index{
+			{
+				Key:  ".spec.properties.functionKey.secureString.value",
+				Func: indexDatafactoryFactoriesLinkedServiceAzureFunctionValue,
+			},
+		},
+		Watches: []registration.Watch{
+			{
+				Type: &v1.Secret{},
+				MakeEventHandler: watchSecretsFactory(
+					[]string{
+						".spec.properties.functionKey.secureString.value",
+					},
+					&datafactory_v20180601.FactoriesLinkedServiceAzureFunctionList{}),
+			},
+		},
+	})
 	result = append(result, &registration.StorageType{Obj: new(datafactory_v20180601.FactoriesLinkedServiceAzureKeyVault)})
+	result = append(result, &registration.StorageType{
+		Obj: new(datafactory_v20180601.FactoriesLinkedServiceAzureMLService),
+		Indexes: []registration.Index{
+			{
+				Key:  ".spec.properties.servicePrincipalKey.secureString.value",
+				Func: indexDatafactoryFactoriesLinkedServiceAzureMLServiceValue,
+			},
+		},
+		Watches: []registration.Watch{
+			{
+				Type: &v1.Secret{},
+				MakeEventHandler: watchSecretsFactory(
+					[]string{
+						".spec.properties.servicePrincipalKey.secureString.value",
+					},
+					&datafactory_v20180601.FactoriesLinkedServiceAzureMLServiceList{}),
+			},
+		},
+	})
+	result = append(result, &registration.StorageType{
+		Obj: new(datafactory_v20180601.FactoriesLinkedServiceAzureMySql),
+		Indexes: []registration.Index{
+			{
+				Key:  ".spec.properties.connectionString.secureString.value",
+				Func: indexDatafactoryFactoriesLinkedServiceAzureMySqlValue,
+			},
+		},
+		Watches: []registration.Watch{
+			{
+				Type: &v1.Secret{},
+				MakeEventHandler: watchSecretsFactory(
+					[]string{
+						".spec.properties.connectionString.secureString.value",
+					},
+					&datafactory_v20180601.FactoriesLinkedServiceAzureMySqlList{}),
+			},
+		},
+	})
+	result = append(result, &registration.StorageType{
+		Obj: new(datafactory_v20180601.FactoriesLinkedServiceAzurePostgreSql),
+		Indexes: []registration.Index{
+			{
+				Key:  ".spec.properties.connectionString.secureString.value",
+				Func: indexDatafactoryFactoriesLinkedServiceAzurePostgreSqlConnectionStringValue,
+			},
+			{
+				Key:  ".spec.properties.servicePrincipalEmbeddedCertPassword.secureString.value",
+				Func: indexDatafactoryFactoriesLinkedServiceAzurePostgreSqlServicePrincipalEmbeddedCertPasswordValue,
+			},
+			{
+				Key:  ".spec.properties.servicePrincipalEmbeddedCert.secureString.value",
+				Func: indexDatafactoryFactoriesLinkedServiceAzurePostgreSqlServicePrincipalEmbeddedCertValue,
+			},
+			{
+				Key:  ".spec.properties.servicePrincipalKey.secureString.value",
+				Func: indexDatafactoryFactoriesLinkedServiceAzurePostgreSqlServicePrincipalKeyValue,
+			},
+		},
+		Watches: []registration.Watch{
+			{
+				Type: &v1.Secret{},
+				MakeEventHandler: watchSecretsFactory(
+					[]string{
+						".spec.properties.connectionString.secureString.value",
+						".spec.properties.servicePrincipalEmbeddedCert.secureString.value",
+						".spec.properties.servicePrincipalEmbeddedCertPassword.secureString.value",
+						".spec.properties.servicePrincipalKey.secureString.value",
+					},
+					&datafactory_v20180601.FactoriesLinkedServiceAzurePostgreSqlList{}),
+			},
+		},
+	})
+	result = append(result, &registration.StorageType{
+		Obj: new(datafactory_v20180601.FactoriesLinkedServiceAzureSearch),
+		Indexes: []registration.Index{
+			{
+				Key:  ".spec.properties.key.secureString.value",
+				Func: indexDatafactoryFactoriesLinkedServiceAzureSearchValue,
+			},
+		},
+		Watches: []registration.Watch{
+			{
+				Type: &v1.Secret{},
+				MakeEventHandler: watchSecretsFactory(
+					[]string{
+						".spec.properties.key.secureString.value",
+					},
+					&datafactory_v20180601.FactoriesLinkedServiceAzureSearchList{}),
+			},
+		},
+	})
 	result = append(result, &registration.StorageType{
 		Obj: new(datafactory_v20180601.FactoriesLinkedServiceAzureSqlDW),
 		Indexes: []registration.Index{
@@ -1708,7 +1922,65 @@ func getKnownStorageTypes() []*registration.StorageType {
 			},
 		},
 	})
+	result = append(result, &registration.StorageType{
+		Obj: new(datafactory_v20180601.FactoriesLinkedServiceAzureSqlMI),
+		Indexes: []registration.Index{
+			{
+				Key:  ".spec.properties.alwaysEncryptedSettings.servicePrincipalKey.secureString.value",
+				Func: indexDatafactoryFactoriesLinkedServiceAzureSqlMIPropertiesAlwaysEncryptedSettingsServicePrincipalKeyValue,
+			},
+			{
+				Key:  ".spec.properties.connectionString.secureString.value",
+				Func: indexDatafactoryFactoriesLinkedServiceAzureSqlMIPropertiesConnectionStringValue,
+			},
+			{
+				Key:  ".spec.properties.servicePrincipalCredential.secureString.value",
+				Func: indexDatafactoryFactoriesLinkedServiceAzureSqlMIPropertiesServicePrincipalCredentialValue,
+			},
+			{
+				Key:  ".spec.properties.servicePrincipalKey.secureString.value",
+				Func: indexDatafactoryFactoriesLinkedServiceAzureSqlMIPropertiesServicePrincipalKeyValue,
+			},
+		},
+		Watches: []registration.Watch{
+			{
+				Type: &v1.Secret{},
+				MakeEventHandler: watchSecretsFactory(
+					[]string{
+						".spec.properties.alwaysEncryptedSettings.servicePrincipalKey.secureString.value",
+						".spec.properties.connectionString.secureString.value",
+						".spec.properties.servicePrincipalCredential.secureString.value",
+						".spec.properties.servicePrincipalKey.secureString.value",
+					},
+					&datafactory_v20180601.FactoriesLinkedServiceAzureSqlMIList{}),
+			},
+		},
+	})
 	result = append(result, &registration.StorageType{Obj: new(datafactory_v20180601.FactoriesLinkedServiceAzureSynapseArtifacts)})
+	result = append(result, &registration.StorageType{
+		Obj: new(datafactory_v20180601.FactoriesLinkedServiceAzureTableStorage),
+		Indexes: []registration.Index{
+			{
+				Key:  ".spec.properties.connectionString.secureString.value",
+				Func: indexDatafactoryFactoriesLinkedServiceAzureTableStorageConnectionStringValue,
+			},
+			{
+				Key:  ".spec.properties.sasUri.secureString.value",
+				Func: indexDatafactoryFactoriesLinkedServiceAzureTableStorageSasUriValue,
+			},
+		},
+		Watches: []registration.Watch{
+			{
+				Type: &v1.Secret{},
+				MakeEventHandler: watchSecretsFactory(
+					[]string{
+						".spec.properties.connectionString.secureString.value",
+						".spec.properties.sasUri.secureString.value",
+					},
+					&datafactory_v20180601.FactoriesLinkedServiceAzureTableStorageList{}),
+			},
+		},
+	})
 	result = append(result, &registration.StorageType{
 		Obj: new(datafactory_v20180601.FactoriesLinkedServiceCosmosDb),
 		Indexes: []registration.Index{
@@ -1739,6 +2011,44 @@ func getKnownStorageTypes() []*registration.StorageType {
 		},
 	})
 	result = append(result, &registration.StorageType{
+		Obj: new(datafactory_v20180601.FactoriesLinkedServiceFileServer),
+		Indexes: []registration.Index{
+			{
+				Key:  ".spec.properties.password.secureString.value",
+				Func: indexDatafactoryFactoriesLinkedServiceFileServerValue,
+			},
+		},
+		Watches: []registration.Watch{
+			{
+				Type: &v1.Secret{},
+				MakeEventHandler: watchSecretsFactory(
+					[]string{
+						".spec.properties.password.secureString.value",
+					},
+					&datafactory_v20180601.FactoriesLinkedServiceFileServerList{}),
+			},
+		},
+	})
+	result = append(result, &registration.StorageType{
+		Obj: new(datafactory_v20180601.FactoriesLinkedServiceGoogleCloudStorage),
+		Indexes: []registration.Index{
+			{
+				Key:  ".spec.properties.secretAccessKey.secureString.value",
+				Func: indexDatafactoryFactoriesLinkedServiceGoogleCloudStorageValue,
+			},
+		},
+		Watches: []registration.Watch{
+			{
+				Type: &v1.Secret{},
+				MakeEventHandler: watchSecretsFactory(
+					[]string{
+						".spec.properties.secretAccessKey.secureString.value",
+					},
+					&datafactory_v20180601.FactoriesLinkedServiceGoogleCloudStorageList{}),
+			},
+		},
+	})
+	result = append(result, &registration.StorageType{
 		Obj: new(datafactory_v20180601.FactoriesLinkedServiceHttpServer),
 		Indexes: []registration.Index{
 			{
@@ -1762,6 +2072,84 @@ func getKnownStorageTypes() []*registration.StorageType {
 			},
 		},
 	})
+	result = append(result, &registration.StorageType{
+		Obj: new(datafactory_v20180601.FactoriesLinkedServiceMySql),
+		Indexes: []registration.Index{
+			{
+				Key:  ".spec.properties.connectionString.secureString.value",
+				Func: indexDatafactoryFactoriesLinkedServiceMySqlValue,
+			},
+		},
+		Watches: []registration.Watch{
+			{
+				Type: &v1.Secret{},
+				MakeEventHandler: watchSecretsFactory(
+					[]string{
+						".spec.properties.connectionString.secureString.value",
+					},
+					&datafactory_v20180601.FactoriesLinkedServiceMySqlList{}),
+			},
+		},
+	})
+	result = append(result, &registration.StorageType{
+		Obj: new(datafactory_v20180601.FactoriesLinkedServiceOdbc),
+		Indexes: []registration.Index{
+			{
+				Key:  ".spec.properties.connectionString.secureString.value",
+				Func: indexDatafactoryFactoriesLinkedServiceOdbcConnectionStringValue,
+			},
+			{
+				Key:  ".spec.properties.credential.secureString.value",
+				Func: indexDatafactoryFactoriesLinkedServiceOdbcCredentialValue,
+			},
+			{
+				Key:  ".spec.properties.password.secureString.value",
+				Func: indexDatafactoryFactoriesLinkedServiceOdbcPasswordValue,
+			},
+		},
+		Watches: []registration.Watch{
+			{
+				Type: &v1.Secret{},
+				MakeEventHandler: watchSecretsFactory(
+					[]string{
+						".spec.properties.connectionString.secureString.value",
+						".spec.properties.credential.secureString.value",
+						".spec.properties.password.secureString.value",
+					},
+					&datafactory_v20180601.FactoriesLinkedServiceOdbcList{}),
+			},
+		},
+	})
+	result = append(result, &registration.StorageType{
+		Obj: new(datafactory_v20180601.FactoriesLinkedServiceOffice365),
+		Indexes: []registration.Index{
+			{
+				Key:  ".spec.properties.servicePrincipalEmbeddedCertPassword.secureString.value",
+				Func: indexDatafactoryFactoriesLinkedServiceOffice365ServicePrincipalEmbeddedCertPasswordValue,
+			},
+			{
+				Key:  ".spec.properties.servicePrincipalEmbeddedCert.secureString.value",
+				Func: indexDatafactoryFactoriesLinkedServiceOffice365ServicePrincipalEmbeddedCertValue,
+			},
+			{
+				Key:  ".spec.properties.servicePrincipalKey.secureString.value",
+				Func: indexDatafactoryFactoriesLinkedServiceOffice365ServicePrincipalKeyValue,
+			},
+		},
+		Watches: []registration.Watch{
+			{
+				Type: &v1.Secret{},
+				MakeEventHandler: watchSecretsFactory(
+					[]string{
+						".spec.properties.servicePrincipalEmbeddedCert.secureString.value",
+						".spec.properties.servicePrincipalEmbeddedCertPassword.secureString.value",
+						".spec.properties.servicePrincipalKey.secureString.value",
+					},
+					&datafactory_v20180601.FactoriesLinkedServiceOffice365List{}),
+			},
+		},
+	})
+	result = append(result, &registration.StorageType{Obj: new(datafactory_v20180601.FactoriesLinkedServicePostgreSqlV2)})
 	result = append(result, &registration.StorageType{
 		Obj: new(datafactory_v20180601.FactoriesLinkedServiceRestService),
 		Indexes: []registration.Index{
@@ -1798,6 +2186,117 @@ func getKnownStorageTypes() []*registration.StorageType {
 						".spec.properties.servicePrincipalKey.secureString.value",
 					},
 					&datafactory_v20180601.FactoriesLinkedServiceRestServiceList{}),
+			},
+		},
+	})
+	result = append(result, &registration.StorageType{
+		Obj: new(datafactory_v20180601.FactoriesLinkedServiceSalesforceV2),
+		Indexes: []registration.Index{
+			{
+				Key:  ".spec.properties.clientSecret.secureString.value",
+				Func: indexDatafactoryFactoriesLinkedServiceSalesforceV2Value,
+			},
+		},
+		Watches: []registration.Watch{
+			{
+				Type: &v1.Secret{},
+				MakeEventHandler: watchSecretsFactory(
+					[]string{
+						".spec.properties.clientSecret.secureString.value",
+					},
+					&datafactory_v20180601.FactoriesLinkedServiceSalesforceV2List{}),
+			},
+		},
+	})
+	result = append(result, &registration.StorageType{
+		Obj: new(datafactory_v20180601.FactoriesLinkedServiceSftp),
+		Indexes: []registration.Index{
+			{
+				Key:  ".spec.properties.passPhrase.secureString.value",
+				Func: indexDatafactoryFactoriesLinkedServiceSftpPassPhraseValue,
+			},
+			{
+				Key:  ".spec.properties.password.secureString.value",
+				Func: indexDatafactoryFactoriesLinkedServiceSftpPasswordValue,
+			},
+			{
+				Key:  ".spec.properties.privateKeyContent.secureString.value",
+				Func: indexDatafactoryFactoriesLinkedServiceSftpPrivateKeyContentValue,
+			},
+		},
+		Watches: []registration.Watch{
+			{
+				Type: &v1.Secret{},
+				MakeEventHandler: watchSecretsFactory(
+					[]string{
+						".spec.properties.passPhrase.secureString.value",
+						".spec.properties.password.secureString.value",
+						".spec.properties.privateKeyContent.secureString.value",
+					},
+					&datafactory_v20180601.FactoriesLinkedServiceSftpList{}),
+			},
+		},
+	})
+	result = append(result, &registration.StorageType{
+		Obj: new(datafactory_v20180601.FactoriesLinkedServiceSnowflakeV2),
+		Indexes: []registration.Index{
+			{
+				Key:  ".spec.properties.clientSecret.secureString.value",
+				Func: indexDatafactoryFactoriesLinkedServiceSnowflakeV2ClientSecretValue,
+			},
+			{
+				Key:  ".spec.properties.password.secureString.value",
+				Func: indexDatafactoryFactoriesLinkedServiceSnowflakeV2PasswordValue,
+			},
+			{
+				Key:  ".spec.properties.privateKeyPassphrase.secureString.value",
+				Func: indexDatafactoryFactoriesLinkedServiceSnowflakeV2PrivateKeyPassphraseValue,
+			},
+			{
+				Key:  ".spec.properties.privateKey.secureString.value",
+				Func: indexDatafactoryFactoriesLinkedServiceSnowflakeV2PrivateKeyValue,
+			},
+		},
+		Watches: []registration.Watch{
+			{
+				Type: &v1.Secret{},
+				MakeEventHandler: watchSecretsFactory(
+					[]string{
+						".spec.properties.clientSecret.secureString.value",
+						".spec.properties.password.secureString.value",
+						".spec.properties.privateKey.secureString.value",
+						".spec.properties.privateKeyPassphrase.secureString.value",
+					},
+					&datafactory_v20180601.FactoriesLinkedServiceSnowflakeV2List{}),
+			},
+		},
+	})
+	result = append(result, &registration.StorageType{
+		Obj: new(datafactory_v20180601.FactoriesLinkedServiceSqlServer),
+		Indexes: []registration.Index{
+			{
+				Key:  ".spec.properties.connectionString.secureString.value",
+				Func: indexDatafactoryFactoriesLinkedServiceSqlServerConnectionStringValue,
+			},
+			{
+				Key:  ".spec.properties.password.secureString.value",
+				Func: indexDatafactoryFactoriesLinkedServiceSqlServerPasswordValue,
+			},
+			{
+				Key:  ".spec.properties.alwaysEncryptedSettings.servicePrincipalKey.secureString.value",
+				Func: indexDatafactoryFactoriesLinkedServiceSqlServerServicePrincipalKeyValue,
+			},
+		},
+		Watches: []registration.Watch{
+			{
+				Type: &v1.Secret{},
+				MakeEventHandler: watchSecretsFactory(
+					[]string{
+						".spec.properties.alwaysEncryptedSettings.servicePrincipalKey.secureString.value",
+						".spec.properties.connectionString.secureString.value",
+						".spec.properties.password.secureString.value",
+					},
+					&datafactory_v20180601.FactoriesLinkedServiceSqlServerList{}),
 			},
 		},
 	})
@@ -4667,31 +5166,65 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(datafactory_v20180601.FactoriesCredential)},
 		&registration.KnownType{Obj: new(datafactory_v20180601.FactoriesDataflow)},
 		&registration.KnownType{Obj: new(datafactory_v20180601.FactoriesDatasetAvro)},
+		&registration.KnownType{Obj: new(datafactory_v20180601.FactoriesDatasetAzureDataExplorerTable)},
 		&registration.KnownType{Obj: new(datafactory_v20180601.FactoriesDatasetAzureDatabricksDeltaLakeDataset)},
+		&registration.KnownType{Obj: new(datafactory_v20180601.FactoriesDatasetAzureMySqlTable)},
+		&registration.KnownType{Obj: new(datafactory_v20180601.FactoriesDatasetAzurePostgreSqlTable)},
+		&registration.KnownType{Obj: new(datafactory_v20180601.FactoriesDatasetAzureSearchIndex)},
 		&registration.KnownType{Obj: new(datafactory_v20180601.FactoriesDatasetAzureSqlDWTable)},
+		&registration.KnownType{Obj: new(datafactory_v20180601.FactoriesDatasetAzureSqlMITable)},
 		&registration.KnownType{Obj: new(datafactory_v20180601.FactoriesDatasetAzureSqlTable)},
+		&registration.KnownType{Obj: new(datafactory_v20180601.FactoriesDatasetAzureTable)},
 		&registration.KnownType{Obj: new(datafactory_v20180601.FactoriesDatasetBinary)},
 		&registration.KnownType{Obj: new(datafactory_v20180601.FactoriesDatasetCosmosDbSqlApiCollection)},
 		&registration.KnownType{Obj: new(datafactory_v20180601.FactoriesDatasetDelimitedText)},
 		&registration.KnownType{Obj: new(datafactory_v20180601.FactoriesDatasetExcel)},
 		&registration.KnownType{Obj: new(datafactory_v20180601.FactoriesDatasetHttpFile)},
 		&registration.KnownType{Obj: new(datafactory_v20180601.FactoriesDatasetJson)},
+		&registration.KnownType{Obj: new(datafactory_v20180601.FactoriesDatasetMySqlTable)},
+		&registration.KnownType{Obj: new(datafactory_v20180601.FactoriesDatasetOdbcTable)},
+		&registration.KnownType{Obj: new(datafactory_v20180601.FactoriesDatasetOffice365Table)},
 		&registration.KnownType{Obj: new(datafactory_v20180601.FactoriesDatasetOrc)},
 		&registration.KnownType{Obj: new(datafactory_v20180601.FactoriesDatasetParquet)},
+		&registration.KnownType{Obj: new(datafactory_v20180601.FactoriesDatasetPostgreSqlV2Table)},
 		&registration.KnownType{Obj: new(datafactory_v20180601.FactoriesDatasetRestResource)},
+		&registration.KnownType{Obj: new(datafactory_v20180601.FactoriesDatasetSalesforceV2Object)},
+		&registration.KnownType{Obj: new(datafactory_v20180601.FactoriesDatasetSnowflakeV2Table)},
+		&registration.KnownType{Obj: new(datafactory_v20180601.FactoriesDatasetSqlServerTable)},
 		&registration.KnownType{Obj: new(datafactory_v20180601.FactoriesDatasetXml)},
 		&registration.KnownType{Obj: new(datafactory_v20180601.FactoriesGlobalParameter)},
 		&registration.KnownType{Obj: new(datafactory_v20180601.FactoriesIntegrationRuntime)},
+		&registration.KnownType{Obj: new(datafactory_v20180601.FactoriesLinkedServiceAmazonS3)},
+		&registration.KnownType{Obj: new(datafactory_v20180601.FactoriesLinkedServiceAzureBatch)},
 		&registration.KnownType{Obj: new(datafactory_v20180601.FactoriesLinkedServiceAzureBlobFS)},
 		&registration.KnownType{Obj: new(datafactory_v20180601.FactoriesLinkedServiceAzureBlobStorage)},
+		&registration.KnownType{Obj: new(datafactory_v20180601.FactoriesLinkedServiceAzureDataExplorer)},
 		&registration.KnownType{Obj: new(datafactory_v20180601.FactoriesLinkedServiceAzureDatabricks)},
+		&registration.KnownType{Obj: new(datafactory_v20180601.FactoriesLinkedServiceAzureFileStorage)},
+		&registration.KnownType{Obj: new(datafactory_v20180601.FactoriesLinkedServiceAzureFunction)},
 		&registration.KnownType{Obj: new(datafactory_v20180601.FactoriesLinkedServiceAzureKeyVault)},
+		&registration.KnownType{Obj: new(datafactory_v20180601.FactoriesLinkedServiceAzureMLService)},
+		&registration.KnownType{Obj: new(datafactory_v20180601.FactoriesLinkedServiceAzureMySql)},
+		&registration.KnownType{Obj: new(datafactory_v20180601.FactoriesLinkedServiceAzurePostgreSql)},
+		&registration.KnownType{Obj: new(datafactory_v20180601.FactoriesLinkedServiceAzureSearch)},
 		&registration.KnownType{Obj: new(datafactory_v20180601.FactoriesLinkedServiceAzureSqlDW)},
 		&registration.KnownType{Obj: new(datafactory_v20180601.FactoriesLinkedServiceAzureSqlDatabase)},
+		&registration.KnownType{Obj: new(datafactory_v20180601.FactoriesLinkedServiceAzureSqlMI)},
 		&registration.KnownType{Obj: new(datafactory_v20180601.FactoriesLinkedServiceAzureSynapseArtifacts)},
+		&registration.KnownType{Obj: new(datafactory_v20180601.FactoriesLinkedServiceAzureTableStorage)},
 		&registration.KnownType{Obj: new(datafactory_v20180601.FactoriesLinkedServiceCosmosDb)},
+		&registration.KnownType{Obj: new(datafactory_v20180601.FactoriesLinkedServiceFileServer)},
+		&registration.KnownType{Obj: new(datafactory_v20180601.FactoriesLinkedServiceGoogleCloudStorage)},
 		&registration.KnownType{Obj: new(datafactory_v20180601.FactoriesLinkedServiceHttpServer)},
+		&registration.KnownType{Obj: new(datafactory_v20180601.FactoriesLinkedServiceMySql)},
+		&registration.KnownType{Obj: new(datafactory_v20180601.FactoriesLinkedServiceOdbc)},
+		&registration.KnownType{Obj: new(datafactory_v20180601.FactoriesLinkedServiceOffice365)},
+		&registration.KnownType{Obj: new(datafactory_v20180601.FactoriesLinkedServicePostgreSqlV2)},
 		&registration.KnownType{Obj: new(datafactory_v20180601.FactoriesLinkedServiceRestService)},
+		&registration.KnownType{Obj: new(datafactory_v20180601.FactoriesLinkedServiceSalesforceV2)},
+		&registration.KnownType{Obj: new(datafactory_v20180601.FactoriesLinkedServiceSftp)},
+		&registration.KnownType{Obj: new(datafactory_v20180601.FactoriesLinkedServiceSnowflakeV2)},
+		&registration.KnownType{Obj: new(datafactory_v20180601.FactoriesLinkedServiceSqlServer)},
 		&registration.KnownType{Obj: new(datafactory_v20180601.FactoriesManagedVirtualNetwork)},
 		&registration.KnownType{Obj: new(datafactory_v20180601.FactoriesManagedVirtualNetworksManagedPrivateEndpoint)},
 		&registration.KnownType{Obj: new(datafactory_v20180601.FactoriesPipeline)},
@@ -4703,31 +5236,65 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(datafactory_v20180601s.FactoriesCredential)},
 		&registration.KnownType{Obj: new(datafactory_v20180601s.FactoriesDataflow)},
 		&registration.KnownType{Obj: new(datafactory_v20180601s.FactoriesDatasetAvro)},
+		&registration.KnownType{Obj: new(datafactory_v20180601s.FactoriesDatasetAzureDataExplorerTable)},
 		&registration.KnownType{Obj: new(datafactory_v20180601s.FactoriesDatasetAzureDatabricksDeltaLakeDataset)},
+		&registration.KnownType{Obj: new(datafactory_v20180601s.FactoriesDatasetAzureMySqlTable)},
+		&registration.KnownType{Obj: new(datafactory_v20180601s.FactoriesDatasetAzurePostgreSqlTable)},
+		&registration.KnownType{Obj: new(datafactory_v20180601s.FactoriesDatasetAzureSearchIndex)},
 		&registration.KnownType{Obj: new(datafactory_v20180601s.FactoriesDatasetAzureSqlDWTable)},
+		&registration.KnownType{Obj: new(datafactory_v20180601s.FactoriesDatasetAzureSqlMITable)},
 		&registration.KnownType{Obj: new(datafactory_v20180601s.FactoriesDatasetAzureSqlTable)},
+		&registration.KnownType{Obj: new(datafactory_v20180601s.FactoriesDatasetAzureTable)},
 		&registration.KnownType{Obj: new(datafactory_v20180601s.FactoriesDatasetBinary)},
 		&registration.KnownType{Obj: new(datafactory_v20180601s.FactoriesDatasetCosmosDbSqlApiCollection)},
 		&registration.KnownType{Obj: new(datafactory_v20180601s.FactoriesDatasetDelimitedText)},
 		&registration.KnownType{Obj: new(datafactory_v20180601s.FactoriesDatasetExcel)},
 		&registration.KnownType{Obj: new(datafactory_v20180601s.FactoriesDatasetHttpFile)},
 		&registration.KnownType{Obj: new(datafactory_v20180601s.FactoriesDatasetJson)},
+		&registration.KnownType{Obj: new(datafactory_v20180601s.FactoriesDatasetMySqlTable)},
+		&registration.KnownType{Obj: new(datafactory_v20180601s.FactoriesDatasetOdbcTable)},
+		&registration.KnownType{Obj: new(datafactory_v20180601s.FactoriesDatasetOffice365Table)},
 		&registration.KnownType{Obj: new(datafactory_v20180601s.FactoriesDatasetOrc)},
 		&registration.KnownType{Obj: new(datafactory_v20180601s.FactoriesDatasetParquet)},
+		&registration.KnownType{Obj: new(datafactory_v20180601s.FactoriesDatasetPostgreSqlV2Table)},
 		&registration.KnownType{Obj: new(datafactory_v20180601s.FactoriesDatasetRestResource)},
+		&registration.KnownType{Obj: new(datafactory_v20180601s.FactoriesDatasetSalesforceV2Object)},
+		&registration.KnownType{Obj: new(datafactory_v20180601s.FactoriesDatasetSnowflakeV2Table)},
+		&registration.KnownType{Obj: new(datafactory_v20180601s.FactoriesDatasetSqlServerTable)},
 		&registration.KnownType{Obj: new(datafactory_v20180601s.FactoriesDatasetXml)},
 		&registration.KnownType{Obj: new(datafactory_v20180601s.FactoriesGlobalParameter)},
 		&registration.KnownType{Obj: new(datafactory_v20180601s.FactoriesIntegrationRuntime)},
+		&registration.KnownType{Obj: new(datafactory_v20180601s.FactoriesLinkedServiceAmazonS3)},
+		&registration.KnownType{Obj: new(datafactory_v20180601s.FactoriesLinkedServiceAzureBatch)},
 		&registration.KnownType{Obj: new(datafactory_v20180601s.FactoriesLinkedServiceAzureBlobFS)},
 		&registration.KnownType{Obj: new(datafactory_v20180601s.FactoriesLinkedServiceAzureBlobStorage)},
+		&registration.KnownType{Obj: new(datafactory_v20180601s.FactoriesLinkedServiceAzureDataExplorer)},
 		&registration.KnownType{Obj: new(datafactory_v20180601s.FactoriesLinkedServiceAzureDatabricks)},
+		&registration.KnownType{Obj: new(datafactory_v20180601s.FactoriesLinkedServiceAzureFileStorage)},
+		&registration.KnownType{Obj: new(datafactory_v20180601s.FactoriesLinkedServiceAzureFunction)},
 		&registration.KnownType{Obj: new(datafactory_v20180601s.FactoriesLinkedServiceAzureKeyVault)},
+		&registration.KnownType{Obj: new(datafactory_v20180601s.FactoriesLinkedServiceAzureMLService)},
+		&registration.KnownType{Obj: new(datafactory_v20180601s.FactoriesLinkedServiceAzureMySql)},
+		&registration.KnownType{Obj: new(datafactory_v20180601s.FactoriesLinkedServiceAzurePostgreSql)},
+		&registration.KnownType{Obj: new(datafactory_v20180601s.FactoriesLinkedServiceAzureSearch)},
 		&registration.KnownType{Obj: new(datafactory_v20180601s.FactoriesLinkedServiceAzureSqlDW)},
 		&registration.KnownType{Obj: new(datafactory_v20180601s.FactoriesLinkedServiceAzureSqlDatabase)},
+		&registration.KnownType{Obj: new(datafactory_v20180601s.FactoriesLinkedServiceAzureSqlMI)},
 		&registration.KnownType{Obj: new(datafactory_v20180601s.FactoriesLinkedServiceAzureSynapseArtifacts)},
+		&registration.KnownType{Obj: new(datafactory_v20180601s.FactoriesLinkedServiceAzureTableStorage)},
 		&registration.KnownType{Obj: new(datafactory_v20180601s.FactoriesLinkedServiceCosmosDb)},
+		&registration.KnownType{Obj: new(datafactory_v20180601s.FactoriesLinkedServiceFileServer)},
+		&registration.KnownType{Obj: new(datafactory_v20180601s.FactoriesLinkedServiceGoogleCloudStorage)},
 		&registration.KnownType{Obj: new(datafactory_v20180601s.FactoriesLinkedServiceHttpServer)},
+		&registration.KnownType{Obj: new(datafactory_v20180601s.FactoriesLinkedServiceMySql)},
+		&registration.KnownType{Obj: new(datafactory_v20180601s.FactoriesLinkedServiceOdbc)},
+		&registration.KnownType{Obj: new(datafactory_v20180601s.FactoriesLinkedServiceOffice365)},
+		&registration.KnownType{Obj: new(datafactory_v20180601s.FactoriesLinkedServicePostgreSqlV2)},
 		&registration.KnownType{Obj: new(datafactory_v20180601s.FactoriesLinkedServiceRestService)},
+		&registration.KnownType{Obj: new(datafactory_v20180601s.FactoriesLinkedServiceSalesforceV2)},
+		&registration.KnownType{Obj: new(datafactory_v20180601s.FactoriesLinkedServiceSftp)},
+		&registration.KnownType{Obj: new(datafactory_v20180601s.FactoriesLinkedServiceSnowflakeV2)},
+		&registration.KnownType{Obj: new(datafactory_v20180601s.FactoriesLinkedServiceSqlServer)},
 		&registration.KnownType{Obj: new(datafactory_v20180601s.FactoriesManagedVirtualNetwork)},
 		&registration.KnownType{Obj: new(datafactory_v20180601s.FactoriesManagedVirtualNetworksManagedPrivateEndpoint)},
 		&registration.KnownType{Obj: new(datafactory_v20180601s.FactoriesPipeline)},
@@ -6202,31 +6769,65 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &datafactory_customizations.FactoriesCredentialExtension{})
 	result = append(result, &datafactory_customizations.FactoriesDataflowExtension{})
 	result = append(result, &datafactory_customizations.FactoriesDatasetAvroExtension{})
+	result = append(result, &datafactory_customizations.FactoriesDatasetAzureDataExplorerTableExtension{})
 	result = append(result, &datafactory_customizations.FactoriesDatasetAzureDatabricksDeltaLakeDatasetExtension{})
+	result = append(result, &datafactory_customizations.FactoriesDatasetAzureMySqlTableExtension{})
+	result = append(result, &datafactory_customizations.FactoriesDatasetAzurePostgreSqlTableExtension{})
+	result = append(result, &datafactory_customizations.FactoriesDatasetAzureSearchIndexExtension{})
 	result = append(result, &datafactory_customizations.FactoriesDatasetAzureSqlDWTableExtension{})
+	result = append(result, &datafactory_customizations.FactoriesDatasetAzureSqlMITableExtension{})
 	result = append(result, &datafactory_customizations.FactoriesDatasetAzureSqlTableExtension{})
+	result = append(result, &datafactory_customizations.FactoriesDatasetAzureTableExtension{})
 	result = append(result, &datafactory_customizations.FactoriesDatasetBinaryExtension{})
 	result = append(result, &datafactory_customizations.FactoriesDatasetCosmosDbSqlApiCollectionExtension{})
 	result = append(result, &datafactory_customizations.FactoriesDatasetDelimitedTextExtension{})
 	result = append(result, &datafactory_customizations.FactoriesDatasetExcelExtension{})
 	result = append(result, &datafactory_customizations.FactoriesDatasetHttpFileExtension{})
 	result = append(result, &datafactory_customizations.FactoriesDatasetJsonExtension{})
+	result = append(result, &datafactory_customizations.FactoriesDatasetMySqlTableExtension{})
+	result = append(result, &datafactory_customizations.FactoriesDatasetOdbcTableExtension{})
+	result = append(result, &datafactory_customizations.FactoriesDatasetOffice365TableExtension{})
 	result = append(result, &datafactory_customizations.FactoriesDatasetOrcExtension{})
 	result = append(result, &datafactory_customizations.FactoriesDatasetParquetExtension{})
+	result = append(result, &datafactory_customizations.FactoriesDatasetPostgreSqlV2TableExtension{})
 	result = append(result, &datafactory_customizations.FactoriesDatasetRestResourceExtension{})
+	result = append(result, &datafactory_customizations.FactoriesDatasetSalesforceV2ObjectExtension{})
+	result = append(result, &datafactory_customizations.FactoriesDatasetSnowflakeV2TableExtension{})
+	result = append(result, &datafactory_customizations.FactoriesDatasetSqlServerTableExtension{})
 	result = append(result, &datafactory_customizations.FactoriesDatasetXmlExtension{})
 	result = append(result, &datafactory_customizations.FactoriesGlobalParameterExtension{})
 	result = append(result, &datafactory_customizations.FactoriesIntegrationRuntimeExtension{})
+	result = append(result, &datafactory_customizations.FactoriesLinkedServiceAmazonS3Extension{})
+	result = append(result, &datafactory_customizations.FactoriesLinkedServiceAzureBatchExtension{})
 	result = append(result, &datafactory_customizations.FactoriesLinkedServiceAzureBlobFSExtension{})
 	result = append(result, &datafactory_customizations.FactoriesLinkedServiceAzureBlobStorageExtension{})
+	result = append(result, &datafactory_customizations.FactoriesLinkedServiceAzureDataExplorerExtension{})
 	result = append(result, &datafactory_customizations.FactoriesLinkedServiceAzureDatabricksExtension{})
+	result = append(result, &datafactory_customizations.FactoriesLinkedServiceAzureFileStorageExtension{})
+	result = append(result, &datafactory_customizations.FactoriesLinkedServiceAzureFunctionExtension{})
 	result = append(result, &datafactory_customizations.FactoriesLinkedServiceAzureKeyVaultExtension{})
+	result = append(result, &datafactory_customizations.FactoriesLinkedServiceAzureMLServiceExtension{})
+	result = append(result, &datafactory_customizations.FactoriesLinkedServiceAzureMySqlExtension{})
+	result = append(result, &datafactory_customizations.FactoriesLinkedServiceAzurePostgreSqlExtension{})
+	result = append(result, &datafactory_customizations.FactoriesLinkedServiceAzureSearchExtension{})
 	result = append(result, &datafactory_customizations.FactoriesLinkedServiceAzureSqlDWExtension{})
 	result = append(result, &datafactory_customizations.FactoriesLinkedServiceAzureSqlDatabaseExtension{})
+	result = append(result, &datafactory_customizations.FactoriesLinkedServiceAzureSqlMIExtension{})
 	result = append(result, &datafactory_customizations.FactoriesLinkedServiceAzureSynapseArtifactsExtension{})
+	result = append(result, &datafactory_customizations.FactoriesLinkedServiceAzureTableStorageExtension{})
 	result = append(result, &datafactory_customizations.FactoriesLinkedServiceCosmosDbExtension{})
+	result = append(result, &datafactory_customizations.FactoriesLinkedServiceFileServerExtension{})
+	result = append(result, &datafactory_customizations.FactoriesLinkedServiceGoogleCloudStorageExtension{})
 	result = append(result, &datafactory_customizations.FactoriesLinkedServiceHttpServerExtension{})
+	result = append(result, &datafactory_customizations.FactoriesLinkedServiceMySqlExtension{})
+	result = append(result, &datafactory_customizations.FactoriesLinkedServiceOdbcExtension{})
+	result = append(result, &datafactory_customizations.FactoriesLinkedServiceOffice365Extension{})
+	result = append(result, &datafactory_customizations.FactoriesLinkedServicePostgreSqlV2Extension{})
 	result = append(result, &datafactory_customizations.FactoriesLinkedServiceRestServiceExtension{})
+	result = append(result, &datafactory_customizations.FactoriesLinkedServiceSalesforceV2Extension{})
+	result = append(result, &datafactory_customizations.FactoriesLinkedServiceSftpExtension{})
+	result = append(result, &datafactory_customizations.FactoriesLinkedServiceSnowflakeV2Extension{})
+	result = append(result, &datafactory_customizations.FactoriesLinkedServiceSqlServerExtension{})
 	result = append(result, &datafactory_customizations.FactoriesManagedVirtualNetworkExtension{})
 	result = append(result, &datafactory_customizations.FactoriesManagedVirtualNetworksManagedPrivateEndpointExtension{})
 	result = append(result, &datafactory_customizations.FactoriesPipelineExtension{})
@@ -8702,6 +9303,69 @@ func indexDatafactoryFactoriesIntegrationRuntimeSasTokenValue(rawObj client.Obje
 	return obj.Spec.Properties.Managed.SsisProperties.CustomSetupScriptProperties.SasToken.Value.Index()
 }
 
+// indexDatafactoryFactoriesLinkedServiceAmazonS3SecretAccessKeyValue an index function for datafactory_v20180601.FactoriesLinkedServiceAmazonS3 .spec.properties.secretAccessKey.secureString.value
+func indexDatafactoryFactoriesLinkedServiceAmazonS3SecretAccessKeyValue(rawObj client.Object) []string {
+	obj, ok := rawObj.(*datafactory_v20180601.FactoriesLinkedServiceAmazonS3)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.SecretAccessKey == nil {
+		return nil
+	}
+	if obj.Spec.Properties.SecretAccessKey.SecureString == nil {
+		return nil
+	}
+	if obj.Spec.Properties.SecretAccessKey.SecureString.Value == nil {
+		return nil
+	}
+	return obj.Spec.Properties.SecretAccessKey.SecureString.Value.Index()
+}
+
+// indexDatafactoryFactoriesLinkedServiceAmazonS3SessionTokenValue an index function for datafactory_v20180601.FactoriesLinkedServiceAmazonS3 .spec.properties.sessionToken.secureString.value
+func indexDatafactoryFactoriesLinkedServiceAmazonS3SessionTokenValue(rawObj client.Object) []string {
+	obj, ok := rawObj.(*datafactory_v20180601.FactoriesLinkedServiceAmazonS3)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.SessionToken == nil {
+		return nil
+	}
+	if obj.Spec.Properties.SessionToken.SecureString == nil {
+		return nil
+	}
+	if obj.Spec.Properties.SessionToken.SecureString.Value == nil {
+		return nil
+	}
+	return obj.Spec.Properties.SessionToken.SecureString.Value.Index()
+}
+
+// indexDatafactoryFactoriesLinkedServiceAzureBatchValue an index function for datafactory_v20180601.FactoriesLinkedServiceAzureBatch .spec.properties.accessKey.secureString.value
+func indexDatafactoryFactoriesLinkedServiceAzureBatchValue(rawObj client.Object) []string {
+	obj, ok := rawObj.(*datafactory_v20180601.FactoriesLinkedServiceAzureBatch)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.AccessKey == nil {
+		return nil
+	}
+	if obj.Spec.Properties.AccessKey.SecureString == nil {
+		return nil
+	}
+	if obj.Spec.Properties.AccessKey.SecureString.Value == nil {
+		return nil
+	}
+	return obj.Spec.Properties.AccessKey.SecureString.Value.Index()
+}
+
 // indexDatafactoryFactoriesLinkedServiceAzureBlobFSAccountKeyValue an index function for datafactory_v20180601.FactoriesLinkedServiceAzureBlobFS .spec.properties.accountKey.secureString.value
 func indexDatafactoryFactoriesLinkedServiceAzureBlobFSAccountKeyValue(rawObj client.Object) []string {
 	obj, ok := rawObj.(*datafactory_v20180601.FactoriesLinkedServiceAzureBlobFS)
@@ -8870,6 +9534,27 @@ func indexDatafactoryFactoriesLinkedServiceAzureBlobStorageServicePrincipalKeyVa
 	return obj.Spec.Properties.ServicePrincipalKey.SecureString.Value.Index()
 }
 
+// indexDatafactoryFactoriesLinkedServiceAzureDataExplorerValue an index function for datafactory_v20180601.FactoriesLinkedServiceAzureDataExplorer .spec.properties.servicePrincipalKey.secureString.value
+func indexDatafactoryFactoriesLinkedServiceAzureDataExplorerValue(rawObj client.Object) []string {
+	obj, ok := rawObj.(*datafactory_v20180601.FactoriesLinkedServiceAzureDataExplorer)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.ServicePrincipalKey == nil {
+		return nil
+	}
+	if obj.Spec.Properties.ServicePrincipalKey.SecureString == nil {
+		return nil
+	}
+	if obj.Spec.Properties.ServicePrincipalKey.SecureString.Value == nil {
+		return nil
+	}
+	return obj.Spec.Properties.ServicePrincipalKey.SecureString.Value.Index()
+}
+
 // indexDatafactoryFactoriesLinkedServiceAzureDatabricksValue an index function for datafactory_v20180601.FactoriesLinkedServiceAzureDatabricks .spec.properties.accessToken.secureString.value
 func indexDatafactoryFactoriesLinkedServiceAzureDatabricksValue(rawObj client.Object) []string {
 	obj, ok := rawObj.(*datafactory_v20180601.FactoriesLinkedServiceAzureDatabricks)
@@ -8889,6 +9574,237 @@ func indexDatafactoryFactoriesLinkedServiceAzureDatabricksValue(rawObj client.Ob
 		return nil
 	}
 	return obj.Spec.Properties.AccessToken.SecureString.Value.Index()
+}
+
+// indexDatafactoryFactoriesLinkedServiceAzureFileStorageConnectionStringValue an index function for datafactory_v20180601.FactoriesLinkedServiceAzureFileStorage .spec.properties.connectionString.secureString.value
+func indexDatafactoryFactoriesLinkedServiceAzureFileStorageConnectionStringValue(rawObj client.Object) []string {
+	obj, ok := rawObj.(*datafactory_v20180601.FactoriesLinkedServiceAzureFileStorage)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.ConnectionString == nil {
+		return nil
+	}
+	if obj.Spec.Properties.ConnectionString.SecureString == nil {
+		return nil
+	}
+	if obj.Spec.Properties.ConnectionString.SecureString.Value == nil {
+		return nil
+	}
+	return obj.Spec.Properties.ConnectionString.SecureString.Value.Index()
+}
+
+// indexDatafactoryFactoriesLinkedServiceAzureFileStoragePasswordValue an index function for datafactory_v20180601.FactoriesLinkedServiceAzureFileStorage .spec.properties.password.secureString.value
+func indexDatafactoryFactoriesLinkedServiceAzureFileStoragePasswordValue(rawObj client.Object) []string {
+	obj, ok := rawObj.(*datafactory_v20180601.FactoriesLinkedServiceAzureFileStorage)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.Password == nil {
+		return nil
+	}
+	if obj.Spec.Properties.Password.SecureString == nil {
+		return nil
+	}
+	if obj.Spec.Properties.Password.SecureString.Value == nil {
+		return nil
+	}
+	return obj.Spec.Properties.Password.SecureString.Value.Index()
+}
+
+// indexDatafactoryFactoriesLinkedServiceAzureFileStorageSasUriValue an index function for datafactory_v20180601.FactoriesLinkedServiceAzureFileStorage .spec.properties.sasUri.secureString.value
+func indexDatafactoryFactoriesLinkedServiceAzureFileStorageSasUriValue(rawObj client.Object) []string {
+	obj, ok := rawObj.(*datafactory_v20180601.FactoriesLinkedServiceAzureFileStorage)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.SasUri == nil {
+		return nil
+	}
+	if obj.Spec.Properties.SasUri.SecureString == nil {
+		return nil
+	}
+	if obj.Spec.Properties.SasUri.SecureString.Value == nil {
+		return nil
+	}
+	return obj.Spec.Properties.SasUri.SecureString.Value.Index()
+}
+
+// indexDatafactoryFactoriesLinkedServiceAzureFunctionValue an index function for datafactory_v20180601.FactoriesLinkedServiceAzureFunction .spec.properties.functionKey.secureString.value
+func indexDatafactoryFactoriesLinkedServiceAzureFunctionValue(rawObj client.Object) []string {
+	obj, ok := rawObj.(*datafactory_v20180601.FactoriesLinkedServiceAzureFunction)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.FunctionKey == nil {
+		return nil
+	}
+	if obj.Spec.Properties.FunctionKey.SecureString == nil {
+		return nil
+	}
+	if obj.Spec.Properties.FunctionKey.SecureString.Value == nil {
+		return nil
+	}
+	return obj.Spec.Properties.FunctionKey.SecureString.Value.Index()
+}
+
+// indexDatafactoryFactoriesLinkedServiceAzureMLServiceValue an index function for datafactory_v20180601.FactoriesLinkedServiceAzureMLService .spec.properties.servicePrincipalKey.secureString.value
+func indexDatafactoryFactoriesLinkedServiceAzureMLServiceValue(rawObj client.Object) []string {
+	obj, ok := rawObj.(*datafactory_v20180601.FactoriesLinkedServiceAzureMLService)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.ServicePrincipalKey == nil {
+		return nil
+	}
+	if obj.Spec.Properties.ServicePrincipalKey.SecureString == nil {
+		return nil
+	}
+	if obj.Spec.Properties.ServicePrincipalKey.SecureString.Value == nil {
+		return nil
+	}
+	return obj.Spec.Properties.ServicePrincipalKey.SecureString.Value.Index()
+}
+
+// indexDatafactoryFactoriesLinkedServiceAzureMySqlValue an index function for datafactory_v20180601.FactoriesLinkedServiceAzureMySql .spec.properties.connectionString.secureString.value
+func indexDatafactoryFactoriesLinkedServiceAzureMySqlValue(rawObj client.Object) []string {
+	obj, ok := rawObj.(*datafactory_v20180601.FactoriesLinkedServiceAzureMySql)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.ConnectionString == nil {
+		return nil
+	}
+	if obj.Spec.Properties.ConnectionString.SecureString == nil {
+		return nil
+	}
+	if obj.Spec.Properties.ConnectionString.SecureString.Value == nil {
+		return nil
+	}
+	return obj.Spec.Properties.ConnectionString.SecureString.Value.Index()
+}
+
+// indexDatafactoryFactoriesLinkedServiceAzurePostgreSqlConnectionStringValue an index function for datafactory_v20180601.FactoriesLinkedServiceAzurePostgreSql .spec.properties.connectionString.secureString.value
+func indexDatafactoryFactoriesLinkedServiceAzurePostgreSqlConnectionStringValue(rawObj client.Object) []string {
+	obj, ok := rawObj.(*datafactory_v20180601.FactoriesLinkedServiceAzurePostgreSql)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.ConnectionString == nil {
+		return nil
+	}
+	if obj.Spec.Properties.ConnectionString.SecureString == nil {
+		return nil
+	}
+	if obj.Spec.Properties.ConnectionString.SecureString.Value == nil {
+		return nil
+	}
+	return obj.Spec.Properties.ConnectionString.SecureString.Value.Index()
+}
+
+// indexDatafactoryFactoriesLinkedServiceAzurePostgreSqlServicePrincipalEmbeddedCertPasswordValue an index function for datafactory_v20180601.FactoriesLinkedServiceAzurePostgreSql .spec.properties.servicePrincipalEmbeddedCertPassword.secureString.value
+func indexDatafactoryFactoriesLinkedServiceAzurePostgreSqlServicePrincipalEmbeddedCertPasswordValue(rawObj client.Object) []string {
+	obj, ok := rawObj.(*datafactory_v20180601.FactoriesLinkedServiceAzurePostgreSql)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.ServicePrincipalEmbeddedCertPassword == nil {
+		return nil
+	}
+	if obj.Spec.Properties.ServicePrincipalEmbeddedCertPassword.SecureString == nil {
+		return nil
+	}
+	if obj.Spec.Properties.ServicePrincipalEmbeddedCertPassword.SecureString.Value == nil {
+		return nil
+	}
+	return obj.Spec.Properties.ServicePrincipalEmbeddedCertPassword.SecureString.Value.Index()
+}
+
+// indexDatafactoryFactoriesLinkedServiceAzurePostgreSqlServicePrincipalEmbeddedCertValue an index function for datafactory_v20180601.FactoriesLinkedServiceAzurePostgreSql .spec.properties.servicePrincipalEmbeddedCert.secureString.value
+func indexDatafactoryFactoriesLinkedServiceAzurePostgreSqlServicePrincipalEmbeddedCertValue(rawObj client.Object) []string {
+	obj, ok := rawObj.(*datafactory_v20180601.FactoriesLinkedServiceAzurePostgreSql)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.ServicePrincipalEmbeddedCert == nil {
+		return nil
+	}
+	if obj.Spec.Properties.ServicePrincipalEmbeddedCert.SecureString == nil {
+		return nil
+	}
+	if obj.Spec.Properties.ServicePrincipalEmbeddedCert.SecureString.Value == nil {
+		return nil
+	}
+	return obj.Spec.Properties.ServicePrincipalEmbeddedCert.SecureString.Value.Index()
+}
+
+// indexDatafactoryFactoriesLinkedServiceAzurePostgreSqlServicePrincipalKeyValue an index function for datafactory_v20180601.FactoriesLinkedServiceAzurePostgreSql .spec.properties.servicePrincipalKey.secureString.value
+func indexDatafactoryFactoriesLinkedServiceAzurePostgreSqlServicePrincipalKeyValue(rawObj client.Object) []string {
+	obj, ok := rawObj.(*datafactory_v20180601.FactoriesLinkedServiceAzurePostgreSql)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.ServicePrincipalKey == nil {
+		return nil
+	}
+	if obj.Spec.Properties.ServicePrincipalKey.SecureString == nil {
+		return nil
+	}
+	if obj.Spec.Properties.ServicePrincipalKey.SecureString.Value == nil {
+		return nil
+	}
+	return obj.Spec.Properties.ServicePrincipalKey.SecureString.Value.Index()
+}
+
+// indexDatafactoryFactoriesLinkedServiceAzureSearchValue an index function for datafactory_v20180601.FactoriesLinkedServiceAzureSearch .spec.properties.key.secureString.value
+func indexDatafactoryFactoriesLinkedServiceAzureSearchValue(rawObj client.Object) []string {
+	obj, ok := rawObj.(*datafactory_v20180601.FactoriesLinkedServiceAzureSearch)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.Key == nil {
+		return nil
+	}
+	if obj.Spec.Properties.Key.SecureString == nil {
+		return nil
+	}
+	if obj.Spec.Properties.Key.SecureString.Value == nil {
+		return nil
+	}
+	return obj.Spec.Properties.Key.SecureString.Value.Index()
 }
 
 // indexDatafactoryFactoriesLinkedServiceAzureSqlDWConnectionStringValue an index function for datafactory_v20180601.FactoriesLinkedServiceAzureSqlDW .spec.properties.connectionString.secureString.value
@@ -9041,6 +9957,135 @@ func indexDatafactoryFactoriesLinkedServiceAzureSqlDatabasePropertiesServicePrin
 	return obj.Spec.Properties.ServicePrincipalKey.SecureString.Value.Index()
 }
 
+// indexDatafactoryFactoriesLinkedServiceAzureSqlMIPropertiesAlwaysEncryptedSettingsServicePrincipalKeyValue an index function for datafactory_v20180601.FactoriesLinkedServiceAzureSqlMI .spec.properties.alwaysEncryptedSettings.servicePrincipalKey.secureString.value
+func indexDatafactoryFactoriesLinkedServiceAzureSqlMIPropertiesAlwaysEncryptedSettingsServicePrincipalKeyValue(rawObj client.Object) []string {
+	obj, ok := rawObj.(*datafactory_v20180601.FactoriesLinkedServiceAzureSqlMI)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.AlwaysEncryptedSettings == nil {
+		return nil
+	}
+	if obj.Spec.Properties.AlwaysEncryptedSettings.ServicePrincipalKey == nil {
+		return nil
+	}
+	if obj.Spec.Properties.AlwaysEncryptedSettings.ServicePrincipalKey.SecureString == nil {
+		return nil
+	}
+	if obj.Spec.Properties.AlwaysEncryptedSettings.ServicePrincipalKey.SecureString.Value == nil {
+		return nil
+	}
+	return obj.Spec.Properties.AlwaysEncryptedSettings.ServicePrincipalKey.SecureString.Value.Index()
+}
+
+// indexDatafactoryFactoriesLinkedServiceAzureSqlMIPropertiesConnectionStringValue an index function for datafactory_v20180601.FactoriesLinkedServiceAzureSqlMI .spec.properties.connectionString.secureString.value
+func indexDatafactoryFactoriesLinkedServiceAzureSqlMIPropertiesConnectionStringValue(rawObj client.Object) []string {
+	obj, ok := rawObj.(*datafactory_v20180601.FactoriesLinkedServiceAzureSqlMI)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.ConnectionString == nil {
+		return nil
+	}
+	if obj.Spec.Properties.ConnectionString.SecureString == nil {
+		return nil
+	}
+	if obj.Spec.Properties.ConnectionString.SecureString.Value == nil {
+		return nil
+	}
+	return obj.Spec.Properties.ConnectionString.SecureString.Value.Index()
+}
+
+// indexDatafactoryFactoriesLinkedServiceAzureSqlMIPropertiesServicePrincipalCredentialValue an index function for datafactory_v20180601.FactoriesLinkedServiceAzureSqlMI .spec.properties.servicePrincipalCredential.secureString.value
+func indexDatafactoryFactoriesLinkedServiceAzureSqlMIPropertiesServicePrincipalCredentialValue(rawObj client.Object) []string {
+	obj, ok := rawObj.(*datafactory_v20180601.FactoriesLinkedServiceAzureSqlMI)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.ServicePrincipalCredential == nil {
+		return nil
+	}
+	if obj.Spec.Properties.ServicePrincipalCredential.SecureString == nil {
+		return nil
+	}
+	if obj.Spec.Properties.ServicePrincipalCredential.SecureString.Value == nil {
+		return nil
+	}
+	return obj.Spec.Properties.ServicePrincipalCredential.SecureString.Value.Index()
+}
+
+// indexDatafactoryFactoriesLinkedServiceAzureSqlMIPropertiesServicePrincipalKeyValue an index function for datafactory_v20180601.FactoriesLinkedServiceAzureSqlMI .spec.properties.servicePrincipalKey.secureString.value
+func indexDatafactoryFactoriesLinkedServiceAzureSqlMIPropertiesServicePrincipalKeyValue(rawObj client.Object) []string {
+	obj, ok := rawObj.(*datafactory_v20180601.FactoriesLinkedServiceAzureSqlMI)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.ServicePrincipalKey == nil {
+		return nil
+	}
+	if obj.Spec.Properties.ServicePrincipalKey.SecureString == nil {
+		return nil
+	}
+	if obj.Spec.Properties.ServicePrincipalKey.SecureString.Value == nil {
+		return nil
+	}
+	return obj.Spec.Properties.ServicePrincipalKey.SecureString.Value.Index()
+}
+
+// indexDatafactoryFactoriesLinkedServiceAzureTableStorageConnectionStringValue an index function for datafactory_v20180601.FactoriesLinkedServiceAzureTableStorage .spec.properties.connectionString.secureString.value
+func indexDatafactoryFactoriesLinkedServiceAzureTableStorageConnectionStringValue(rawObj client.Object) []string {
+	obj, ok := rawObj.(*datafactory_v20180601.FactoriesLinkedServiceAzureTableStorage)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.ConnectionString == nil {
+		return nil
+	}
+	if obj.Spec.Properties.ConnectionString.SecureString == nil {
+		return nil
+	}
+	if obj.Spec.Properties.ConnectionString.SecureString.Value == nil {
+		return nil
+	}
+	return obj.Spec.Properties.ConnectionString.SecureString.Value.Index()
+}
+
+// indexDatafactoryFactoriesLinkedServiceAzureTableStorageSasUriValue an index function for datafactory_v20180601.FactoriesLinkedServiceAzureTableStorage .spec.properties.sasUri.secureString.value
+func indexDatafactoryFactoriesLinkedServiceAzureTableStorageSasUriValue(rawObj client.Object) []string {
+	obj, ok := rawObj.(*datafactory_v20180601.FactoriesLinkedServiceAzureTableStorage)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.SasUri == nil {
+		return nil
+	}
+	if obj.Spec.Properties.SasUri.SecureString == nil {
+		return nil
+	}
+	if obj.Spec.Properties.SasUri.SecureString.Value == nil {
+		return nil
+	}
+	return obj.Spec.Properties.SasUri.SecureString.Value.Index()
+}
+
 // indexDatafactoryFactoriesLinkedServiceCosmosDbAccountKeyValue an index function for datafactory_v20180601.FactoriesLinkedServiceCosmosDb .spec.properties.accountKey.secureString.value
 func indexDatafactoryFactoriesLinkedServiceCosmosDbAccountKeyValue(rawObj client.Object) []string {
 	obj, ok := rawObj.(*datafactory_v20180601.FactoriesLinkedServiceCosmosDb)
@@ -9104,6 +10149,48 @@ func indexDatafactoryFactoriesLinkedServiceCosmosDbServicePrincipalCredentialVal
 	return obj.Spec.Properties.ServicePrincipalCredential.SecureString.Value.Index()
 }
 
+// indexDatafactoryFactoriesLinkedServiceFileServerValue an index function for datafactory_v20180601.FactoriesLinkedServiceFileServer .spec.properties.password.secureString.value
+func indexDatafactoryFactoriesLinkedServiceFileServerValue(rawObj client.Object) []string {
+	obj, ok := rawObj.(*datafactory_v20180601.FactoriesLinkedServiceFileServer)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.Password == nil {
+		return nil
+	}
+	if obj.Spec.Properties.Password.SecureString == nil {
+		return nil
+	}
+	if obj.Spec.Properties.Password.SecureString.Value == nil {
+		return nil
+	}
+	return obj.Spec.Properties.Password.SecureString.Value.Index()
+}
+
+// indexDatafactoryFactoriesLinkedServiceGoogleCloudStorageValue an index function for datafactory_v20180601.FactoriesLinkedServiceGoogleCloudStorage .spec.properties.secretAccessKey.secureString.value
+func indexDatafactoryFactoriesLinkedServiceGoogleCloudStorageValue(rawObj client.Object) []string {
+	obj, ok := rawObj.(*datafactory_v20180601.FactoriesLinkedServiceGoogleCloudStorage)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.SecretAccessKey == nil {
+		return nil
+	}
+	if obj.Spec.Properties.SecretAccessKey.SecureString == nil {
+		return nil
+	}
+	if obj.Spec.Properties.SecretAccessKey.SecureString.Value == nil {
+		return nil
+	}
+	return obj.Spec.Properties.SecretAccessKey.SecureString.Value.Index()
+}
+
 // indexDatafactoryFactoriesLinkedServiceHttpServerEmbeddedCertDataValue an index function for datafactory_v20180601.FactoriesLinkedServiceHttpServer .spec.properties.embeddedCertData.secureString.value
 func indexDatafactoryFactoriesLinkedServiceHttpServerEmbeddedCertDataValue(rawObj client.Object) []string {
 	obj, ok := rawObj.(*datafactory_v20180601.FactoriesLinkedServiceHttpServer)
@@ -9144,6 +10231,153 @@ func indexDatafactoryFactoriesLinkedServiceHttpServerPasswordValue(rawObj client
 		return nil
 	}
 	return obj.Spec.Properties.Password.SecureString.Value.Index()
+}
+
+// indexDatafactoryFactoriesLinkedServiceMySqlValue an index function for datafactory_v20180601.FactoriesLinkedServiceMySql .spec.properties.connectionString.secureString.value
+func indexDatafactoryFactoriesLinkedServiceMySqlValue(rawObj client.Object) []string {
+	obj, ok := rawObj.(*datafactory_v20180601.FactoriesLinkedServiceMySql)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.ConnectionString == nil {
+		return nil
+	}
+	if obj.Spec.Properties.ConnectionString.SecureString == nil {
+		return nil
+	}
+	if obj.Spec.Properties.ConnectionString.SecureString.Value == nil {
+		return nil
+	}
+	return obj.Spec.Properties.ConnectionString.SecureString.Value.Index()
+}
+
+// indexDatafactoryFactoriesLinkedServiceOdbcConnectionStringValue an index function for datafactory_v20180601.FactoriesLinkedServiceOdbc .spec.properties.connectionString.secureString.value
+func indexDatafactoryFactoriesLinkedServiceOdbcConnectionStringValue(rawObj client.Object) []string {
+	obj, ok := rawObj.(*datafactory_v20180601.FactoriesLinkedServiceOdbc)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.ConnectionString == nil {
+		return nil
+	}
+	if obj.Spec.Properties.ConnectionString.SecureString == nil {
+		return nil
+	}
+	if obj.Spec.Properties.ConnectionString.SecureString.Value == nil {
+		return nil
+	}
+	return obj.Spec.Properties.ConnectionString.SecureString.Value.Index()
+}
+
+// indexDatafactoryFactoriesLinkedServiceOdbcCredentialValue an index function for datafactory_v20180601.FactoriesLinkedServiceOdbc .spec.properties.credential.secureString.value
+func indexDatafactoryFactoriesLinkedServiceOdbcCredentialValue(rawObj client.Object) []string {
+	obj, ok := rawObj.(*datafactory_v20180601.FactoriesLinkedServiceOdbc)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.Credential == nil {
+		return nil
+	}
+	if obj.Spec.Properties.Credential.SecureString == nil {
+		return nil
+	}
+	if obj.Spec.Properties.Credential.SecureString.Value == nil {
+		return nil
+	}
+	return obj.Spec.Properties.Credential.SecureString.Value.Index()
+}
+
+// indexDatafactoryFactoriesLinkedServiceOdbcPasswordValue an index function for datafactory_v20180601.FactoriesLinkedServiceOdbc .spec.properties.password.secureString.value
+func indexDatafactoryFactoriesLinkedServiceOdbcPasswordValue(rawObj client.Object) []string {
+	obj, ok := rawObj.(*datafactory_v20180601.FactoriesLinkedServiceOdbc)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.Password == nil {
+		return nil
+	}
+	if obj.Spec.Properties.Password.SecureString == nil {
+		return nil
+	}
+	if obj.Spec.Properties.Password.SecureString.Value == nil {
+		return nil
+	}
+	return obj.Spec.Properties.Password.SecureString.Value.Index()
+}
+
+// indexDatafactoryFactoriesLinkedServiceOffice365ServicePrincipalEmbeddedCertPasswordValue an index function for datafactory_v20180601.FactoriesLinkedServiceOffice365 .spec.properties.servicePrincipalEmbeddedCertPassword.secureString.value
+func indexDatafactoryFactoriesLinkedServiceOffice365ServicePrincipalEmbeddedCertPasswordValue(rawObj client.Object) []string {
+	obj, ok := rawObj.(*datafactory_v20180601.FactoriesLinkedServiceOffice365)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.ServicePrincipalEmbeddedCertPassword == nil {
+		return nil
+	}
+	if obj.Spec.Properties.ServicePrincipalEmbeddedCertPassword.SecureString == nil {
+		return nil
+	}
+	if obj.Spec.Properties.ServicePrincipalEmbeddedCertPassword.SecureString.Value == nil {
+		return nil
+	}
+	return obj.Spec.Properties.ServicePrincipalEmbeddedCertPassword.SecureString.Value.Index()
+}
+
+// indexDatafactoryFactoriesLinkedServiceOffice365ServicePrincipalEmbeddedCertValue an index function for datafactory_v20180601.FactoriesLinkedServiceOffice365 .spec.properties.servicePrincipalEmbeddedCert.secureString.value
+func indexDatafactoryFactoriesLinkedServiceOffice365ServicePrincipalEmbeddedCertValue(rawObj client.Object) []string {
+	obj, ok := rawObj.(*datafactory_v20180601.FactoriesLinkedServiceOffice365)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.ServicePrincipalEmbeddedCert == nil {
+		return nil
+	}
+	if obj.Spec.Properties.ServicePrincipalEmbeddedCert.SecureString == nil {
+		return nil
+	}
+	if obj.Spec.Properties.ServicePrincipalEmbeddedCert.SecureString.Value == nil {
+		return nil
+	}
+	return obj.Spec.Properties.ServicePrincipalEmbeddedCert.SecureString.Value.Index()
+}
+
+// indexDatafactoryFactoriesLinkedServiceOffice365ServicePrincipalKeyValue an index function for datafactory_v20180601.FactoriesLinkedServiceOffice365 .spec.properties.servicePrincipalKey.secureString.value
+func indexDatafactoryFactoriesLinkedServiceOffice365ServicePrincipalKeyValue(rawObj client.Object) []string {
+	obj, ok := rawObj.(*datafactory_v20180601.FactoriesLinkedServiceOffice365)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.ServicePrincipalKey == nil {
+		return nil
+	}
+	if obj.Spec.Properties.ServicePrincipalKey.SecureString == nil {
+		return nil
+	}
+	if obj.Spec.Properties.ServicePrincipalKey.SecureString.Value == nil {
+		return nil
+	}
+	return obj.Spec.Properties.ServicePrincipalKey.SecureString.Value.Index()
 }
 
 // indexDatafactoryFactoriesLinkedServiceRestServiceClientSecretValue an index function for datafactory_v20180601.FactoriesLinkedServiceRestService .spec.properties.clientSecret.secureString.value
@@ -9249,6 +10483,240 @@ func indexDatafactoryFactoriesLinkedServiceRestServiceServicePrincipalKeyValue(r
 		return nil
 	}
 	return obj.Spec.Properties.ServicePrincipalKey.SecureString.Value.Index()
+}
+
+// indexDatafactoryFactoriesLinkedServiceSalesforceV2Value an index function for datafactory_v20180601.FactoriesLinkedServiceSalesforceV2 .spec.properties.clientSecret.secureString.value
+func indexDatafactoryFactoriesLinkedServiceSalesforceV2Value(rawObj client.Object) []string {
+	obj, ok := rawObj.(*datafactory_v20180601.FactoriesLinkedServiceSalesforceV2)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.ClientSecret == nil {
+		return nil
+	}
+	if obj.Spec.Properties.ClientSecret.SecureString == nil {
+		return nil
+	}
+	if obj.Spec.Properties.ClientSecret.SecureString.Value == nil {
+		return nil
+	}
+	return obj.Spec.Properties.ClientSecret.SecureString.Value.Index()
+}
+
+// indexDatafactoryFactoriesLinkedServiceSftpPassPhraseValue an index function for datafactory_v20180601.FactoriesLinkedServiceSftp .spec.properties.passPhrase.secureString.value
+func indexDatafactoryFactoriesLinkedServiceSftpPassPhraseValue(rawObj client.Object) []string {
+	obj, ok := rawObj.(*datafactory_v20180601.FactoriesLinkedServiceSftp)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.PassPhrase == nil {
+		return nil
+	}
+	if obj.Spec.Properties.PassPhrase.SecureString == nil {
+		return nil
+	}
+	if obj.Spec.Properties.PassPhrase.SecureString.Value == nil {
+		return nil
+	}
+	return obj.Spec.Properties.PassPhrase.SecureString.Value.Index()
+}
+
+// indexDatafactoryFactoriesLinkedServiceSftpPasswordValue an index function for datafactory_v20180601.FactoriesLinkedServiceSftp .spec.properties.password.secureString.value
+func indexDatafactoryFactoriesLinkedServiceSftpPasswordValue(rawObj client.Object) []string {
+	obj, ok := rawObj.(*datafactory_v20180601.FactoriesLinkedServiceSftp)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.Password == nil {
+		return nil
+	}
+	if obj.Spec.Properties.Password.SecureString == nil {
+		return nil
+	}
+	if obj.Spec.Properties.Password.SecureString.Value == nil {
+		return nil
+	}
+	return obj.Spec.Properties.Password.SecureString.Value.Index()
+}
+
+// indexDatafactoryFactoriesLinkedServiceSftpPrivateKeyContentValue an index function for datafactory_v20180601.FactoriesLinkedServiceSftp .spec.properties.privateKeyContent.secureString.value
+func indexDatafactoryFactoriesLinkedServiceSftpPrivateKeyContentValue(rawObj client.Object) []string {
+	obj, ok := rawObj.(*datafactory_v20180601.FactoriesLinkedServiceSftp)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.PrivateKeyContent == nil {
+		return nil
+	}
+	if obj.Spec.Properties.PrivateKeyContent.SecureString == nil {
+		return nil
+	}
+	if obj.Spec.Properties.PrivateKeyContent.SecureString.Value == nil {
+		return nil
+	}
+	return obj.Spec.Properties.PrivateKeyContent.SecureString.Value.Index()
+}
+
+// indexDatafactoryFactoriesLinkedServiceSnowflakeV2ClientSecretValue an index function for datafactory_v20180601.FactoriesLinkedServiceSnowflakeV2 .spec.properties.clientSecret.secureString.value
+func indexDatafactoryFactoriesLinkedServiceSnowflakeV2ClientSecretValue(rawObj client.Object) []string {
+	obj, ok := rawObj.(*datafactory_v20180601.FactoriesLinkedServiceSnowflakeV2)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.ClientSecret == nil {
+		return nil
+	}
+	if obj.Spec.Properties.ClientSecret.SecureString == nil {
+		return nil
+	}
+	if obj.Spec.Properties.ClientSecret.SecureString.Value == nil {
+		return nil
+	}
+	return obj.Spec.Properties.ClientSecret.SecureString.Value.Index()
+}
+
+// indexDatafactoryFactoriesLinkedServiceSnowflakeV2PasswordValue an index function for datafactory_v20180601.FactoriesLinkedServiceSnowflakeV2 .spec.properties.password.secureString.value
+func indexDatafactoryFactoriesLinkedServiceSnowflakeV2PasswordValue(rawObj client.Object) []string {
+	obj, ok := rawObj.(*datafactory_v20180601.FactoriesLinkedServiceSnowflakeV2)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.Password == nil {
+		return nil
+	}
+	if obj.Spec.Properties.Password.SecureString == nil {
+		return nil
+	}
+	if obj.Spec.Properties.Password.SecureString.Value == nil {
+		return nil
+	}
+	return obj.Spec.Properties.Password.SecureString.Value.Index()
+}
+
+// indexDatafactoryFactoriesLinkedServiceSnowflakeV2PrivateKeyPassphraseValue an index function for datafactory_v20180601.FactoriesLinkedServiceSnowflakeV2 .spec.properties.privateKeyPassphrase.secureString.value
+func indexDatafactoryFactoriesLinkedServiceSnowflakeV2PrivateKeyPassphraseValue(rawObj client.Object) []string {
+	obj, ok := rawObj.(*datafactory_v20180601.FactoriesLinkedServiceSnowflakeV2)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.PrivateKeyPassphrase == nil {
+		return nil
+	}
+	if obj.Spec.Properties.PrivateKeyPassphrase.SecureString == nil {
+		return nil
+	}
+	if obj.Spec.Properties.PrivateKeyPassphrase.SecureString.Value == nil {
+		return nil
+	}
+	return obj.Spec.Properties.PrivateKeyPassphrase.SecureString.Value.Index()
+}
+
+// indexDatafactoryFactoriesLinkedServiceSnowflakeV2PrivateKeyValue an index function for datafactory_v20180601.FactoriesLinkedServiceSnowflakeV2 .spec.properties.privateKey.secureString.value
+func indexDatafactoryFactoriesLinkedServiceSnowflakeV2PrivateKeyValue(rawObj client.Object) []string {
+	obj, ok := rawObj.(*datafactory_v20180601.FactoriesLinkedServiceSnowflakeV2)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.PrivateKey == nil {
+		return nil
+	}
+	if obj.Spec.Properties.PrivateKey.SecureString == nil {
+		return nil
+	}
+	if obj.Spec.Properties.PrivateKey.SecureString.Value == nil {
+		return nil
+	}
+	return obj.Spec.Properties.PrivateKey.SecureString.Value.Index()
+}
+
+// indexDatafactoryFactoriesLinkedServiceSqlServerConnectionStringValue an index function for datafactory_v20180601.FactoriesLinkedServiceSqlServer .spec.properties.connectionString.secureString.value
+func indexDatafactoryFactoriesLinkedServiceSqlServerConnectionStringValue(rawObj client.Object) []string {
+	obj, ok := rawObj.(*datafactory_v20180601.FactoriesLinkedServiceSqlServer)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.ConnectionString == nil {
+		return nil
+	}
+	if obj.Spec.Properties.ConnectionString.SecureString == nil {
+		return nil
+	}
+	if obj.Spec.Properties.ConnectionString.SecureString.Value == nil {
+		return nil
+	}
+	return obj.Spec.Properties.ConnectionString.SecureString.Value.Index()
+}
+
+// indexDatafactoryFactoriesLinkedServiceSqlServerPasswordValue an index function for datafactory_v20180601.FactoriesLinkedServiceSqlServer .spec.properties.password.secureString.value
+func indexDatafactoryFactoriesLinkedServiceSqlServerPasswordValue(rawObj client.Object) []string {
+	obj, ok := rawObj.(*datafactory_v20180601.FactoriesLinkedServiceSqlServer)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.Password == nil {
+		return nil
+	}
+	if obj.Spec.Properties.Password.SecureString == nil {
+		return nil
+	}
+	if obj.Spec.Properties.Password.SecureString.Value == nil {
+		return nil
+	}
+	return obj.Spec.Properties.Password.SecureString.Value.Index()
+}
+
+// indexDatafactoryFactoriesLinkedServiceSqlServerServicePrincipalKeyValue an index function for datafactory_v20180601.FactoriesLinkedServiceSqlServer .spec.properties.alwaysEncryptedSettings.servicePrincipalKey.secureString.value
+func indexDatafactoryFactoriesLinkedServiceSqlServerServicePrincipalKeyValue(rawObj client.Object) []string {
+	obj, ok := rawObj.(*datafactory_v20180601.FactoriesLinkedServiceSqlServer)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.AlwaysEncryptedSettings == nil {
+		return nil
+	}
+	if obj.Spec.Properties.AlwaysEncryptedSettings.ServicePrincipalKey == nil {
+		return nil
+	}
+	if obj.Spec.Properties.AlwaysEncryptedSettings.ServicePrincipalKey.SecureString == nil {
+		return nil
+	}
+	if obj.Spec.Properties.AlwaysEncryptedSettings.ServicePrincipalKey.SecureString.Value == nil {
+		return nil
+	}
+	return obj.Spec.Properties.AlwaysEncryptedSettings.ServicePrincipalKey.SecureString.Value.Index()
 }
 
 // indexDatafactoryFactoriesPipelineWebActivityPasswordValue an index function for datafactory_v20180601.FactoriesPipeline .spec.activities.webActivity.authentication.password.secureString.value

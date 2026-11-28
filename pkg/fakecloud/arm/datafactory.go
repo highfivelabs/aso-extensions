@@ -53,8 +53,9 @@ import (
 //     names are unique in it, and an activity depends only on activities
 //     of the pipeline (400) (f89);
 //   - an Azure Blob Storage linked service takes at most one of
-//     connectionString, sasUri and serviceEndpoint, which the spec says are
-//     mutually exclusive (400).
+//     connectionString, sasUri and serviceEndpoint, and an Azure Files or
+//     Table Storage one at most one of connectionString and sasUri, which
+//     the spec says are mutually exclusive (400).
 //
 // A factory's global parameters are kept with no provisioningState in their
 // properties, which are a map of the parameters (propertiesAreAMap).
@@ -118,13 +119,39 @@ var (
 		"RestResource":                    "RestService",
 		"HttpFile":                        "HttpServer",
 		"AzureDatabricksDeltaLakeDataset": "AzureDatabricksDeltaLake",
+		"AzureTable":                      "AzureTableStorage",
+		"AzureMySqlTable":                 "AzureMySql",
+		"AzurePostgreSqlTable":            "AzurePostgreSql",
+		"AzureSqlMITable":                 "AzureSqlMI",
+		"SqlServerTable":                  "SqlServer",
+		"SnowflakeV2Table":                "SnowflakeV2",
+		"SalesforceV2Object":              "SalesforceV2",
+		"Office365Table":                  "Office365",
+		"OdbcTable":                       "Odbc",
+		"MySqlTable":                      "MySql",
+		"PostgreSqlV2Table":               "PostgreSqlV2",
+		"AzureDataExplorerTable":          "AzureDataExplorer",
+		"AzureSearchIndex":                "AzureSearch",
 	}
 	adfLocationStores = map[string]string{
-		"AzureBlobStorageLocation": "AzureBlobStorage",
-		"AzureBlobFSLocation":      "AzureBlobFS",
-		"HttpServerLocation":       "HttpServer",
+		"AzureBlobStorageLocation":   "AzureBlobStorage",
+		"AzureBlobFSLocation":        "AzureBlobFS",
+		"HttpServerLocation":         "HttpServer",
+		"AmazonS3Location":           "AmazonS3",
+		"GoogleCloudStorageLocation": "GoogleCloudStorage",
+		"SftpLocation":               "Sftp",
+		"FileServerLocation":         "FileServer",
+		"AzureFileStorageLocation":   "AzureFileStorage",
 	}
 )
+
+// adfExclusive is, by linked service type, the properties the spec says are
+// mutually exclusive (ways to name the account).
+var adfExclusive = map[string][]string{
+	"AzureBlobStorage":  {"connectionString", "sasUri", "serviceEndpoint"},
+	"AzureFileStorage":  {"connectionString", "sasUri"},
+	"AzureTableStorage": {"connectionString", "sasUri"},
+}
 
 // checkDatasetStore refuses a dataset whose linked service (which exists:
 // the reference rule runs first) is of a type it cannot read.
@@ -296,15 +323,15 @@ func (a *ARM) checkDataFactory(id string, body map[string]any) (status int, code
 			}
 		}
 		linked, _ := props["typeProperties"].(map[string]any)
-		if strings.EqualFold(m[2], "linkedservices") && stringOf(props["type"]) == "AzureBlobStorage" {
+		if exclusive := adfExclusive[stringOf(props["type"])]; strings.EqualFold(m[2], "linkedservices") && exclusive != nil {
 			n := 0
-			for _, k := range []string{"connectionString", "sasUri", "serviceEndpoint"} {
+			for _, k := range exclusive {
 				if linked[k] != nil {
 					n++
 				}
 			}
 			if n > 1 {
-				return bad("An Azure Blob Storage linked service takes one of connectionString, sasUri and serviceEndpoint.")
+				return bad("An " + stringOf(props["type"]) + " linked service takes one of " + strings.Join(exclusive, ", ") + ".")
 			}
 		}
 		info, _ := linked["linkedInfo"].(map[string]any)

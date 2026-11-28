@@ -295,67 +295,6 @@ type FactoriesLinkedServiceAzureBlobFSOperatorSpec struct {
 	SecretExpressions    []*core.DestinationExpression `json:"secretExpressions,omitempty"`
 }
 
-// Storage version of v20180601.CredentialReference
-type CredentialReference struct {
-	AdditionalProperties map[string]v1.JSON     `json:"additionalProperties,omitempty"`
-	PropertyBag          genruntime.PropertyBag `json:"$propertyBag,omitempty"`
-	ReferenceName        *string                `json:"referenceName,omitempty"`
-	Type                 *string                `json:"type,omitempty"`
-}
-
-// Storage version of v20180601.CredentialReference_STATUS
-// Credential reference type.
-type CredentialReference_STATUS struct {
-	AdditionalProperties map[string]v1.JSON     `json:"additionalProperties,omitempty"`
-	PropertyBag          genruntime.PropertyBag `json:"$propertyBag,omitempty"`
-	ReferenceName        *string                `json:"referenceName,omitempty"`
-	Type                 *string                `json:"type,omitempty"`
-}
-
-// Storage version of v20180601.IntegrationRuntimeReference
-type IntegrationRuntimeReference struct {
-	Parameters    map[string]v1.JSON     `json:"parameters,omitempty"`
-	PropertyBag   genruntime.PropertyBag `json:"$propertyBag,omitempty"`
-	ReferenceName *string                `json:"referenceName,omitempty"`
-	Type          *string                `json:"type,omitempty"`
-}
-
-// Storage version of v20180601.IntegrationRuntimeReference_STATUS
-// Integration runtime reference type.
-type IntegrationRuntimeReference_STATUS struct {
-	Parameters    map[string]v1.JSON     `json:"parameters,omitempty"`
-	PropertyBag   genruntime.PropertyBag `json:"$propertyBag,omitempty"`
-	ReferenceName *string                `json:"referenceName,omitempty"`
-	Type          *string                `json:"type,omitempty"`
-}
-
-// Storage version of v20180601.SecretBase
-type SecretBase struct {
-	AzureKeyVaultSecret *AzureKeyVaultSecretReference `json:"azureKeyVaultSecret,omitempty"`
-	PropertyBag         genruntime.PropertyBag        `json:"$propertyBag,omitempty"`
-	SecureString        *SecureString                 `json:"secureString,omitempty"`
-}
-
-// Storage version of v20180601.SecretBase_STATUS
-type SecretBase_STATUS struct {
-	AzureKeyVaultSecret *AzureKeyVaultSecretReference_STATUS `json:"azureKeyVaultSecret,omitempty"`
-	PropertyBag         genruntime.PropertyBag               `json:"$propertyBag,omitempty"`
-	SecureString        *SecureString_STATUS                 `json:"secureString,omitempty"`
-}
-
-// Storage version of v20180601.SecureString
-type SecureString struct {
-	PropertyBag genruntime.PropertyBag      `json:"$propertyBag,omitempty"`
-	Type        *string                     `json:"type,omitempty"`
-	Value       *genruntime.SecretReference `json:"value,omitempty"`
-}
-
-// Storage version of v20180601.SecureString_STATUS
-type SecureString_STATUS struct {
-	PropertyBag genruntime.PropertyBag `json:"$propertyBag,omitempty"`
-	Type        *string                `json:"type,omitempty"`
-}
-
 func init() {
 	SchemeBuilder.Register(&FactoriesLinkedServiceAzureBlobFS{}, &FactoriesLinkedServiceAzureBlobFSList{})
 }

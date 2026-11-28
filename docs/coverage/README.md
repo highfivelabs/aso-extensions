@@ -537,31 +537,65 @@ Generated; these cannot drift from the data.
 | `datafactory.azure.hfl.dev/FactoriesCredential` | `Microsoft.DataFactory/factories/credentials` | ARM wire type of the generated kind (`apis/arm`) |
 | `datafactory.azure.hfl.dev/FactoriesDataflow` | `Microsoft.DataFactory/factories/dataflows` | ARM wire type of the generated kind (`apis/arm`) |
 | `datafactory.azure.hfl.dev/FactoriesDatasetAvro` | `Microsoft.DataFactory/factories/datasets` | ARM wire type of the generated kind (`apis/arm`) |
+| `datafactory.azure.hfl.dev/FactoriesDatasetAzureDataExplorerTable` | `Microsoft.DataFactory/factories/datasets` | ARM wire type of the generated kind (`apis/arm`) |
 | `datafactory.azure.hfl.dev/FactoriesDatasetAzureDatabricksDeltaLakeDataset` | `Microsoft.DataFactory/factories/datasets` | ARM wire type of the generated kind (`apis/arm`) |
+| `datafactory.azure.hfl.dev/FactoriesDatasetAzureMySqlTable` | `Microsoft.DataFactory/factories/datasets` | ARM wire type of the generated kind (`apis/arm`) |
+| `datafactory.azure.hfl.dev/FactoriesDatasetAzurePostgreSqlTable` | `Microsoft.DataFactory/factories/datasets` | ARM wire type of the generated kind (`apis/arm`) |
+| `datafactory.azure.hfl.dev/FactoriesDatasetAzureSearchIndex` | `Microsoft.DataFactory/factories/datasets` | ARM wire type of the generated kind (`apis/arm`) |
 | `datafactory.azure.hfl.dev/FactoriesDatasetAzureSqlDWTable` | `Microsoft.DataFactory/factories/datasets` | ARM wire type of the generated kind (`apis/arm`) |
+| `datafactory.azure.hfl.dev/FactoriesDatasetAzureSqlMITable` | `Microsoft.DataFactory/factories/datasets` | ARM wire type of the generated kind (`apis/arm`) |
 | `datafactory.azure.hfl.dev/FactoriesDatasetAzureSqlTable` | `Microsoft.DataFactory/factories/datasets` | ARM wire type of the generated kind (`apis/arm`) |
+| `datafactory.azure.hfl.dev/FactoriesDatasetAzureTable` | `Microsoft.DataFactory/factories/datasets` | ARM wire type of the generated kind (`apis/arm`) |
 | `datafactory.azure.hfl.dev/FactoriesDatasetBinary` | `Microsoft.DataFactory/factories/datasets` | ARM wire type of the generated kind (`apis/arm`) |
 | `datafactory.azure.hfl.dev/FactoriesDatasetCosmosDbSqlApiCollection` | `Microsoft.DataFactory/factories/datasets` | ARM wire type of the generated kind (`apis/arm`) |
 | `datafactory.azure.hfl.dev/FactoriesDatasetDelimitedText` | `Microsoft.DataFactory/factories/datasets` | ARM wire type of the generated kind (`apis/arm`) |
 | `datafactory.azure.hfl.dev/FactoriesDatasetExcel` | `Microsoft.DataFactory/factories/datasets` | ARM wire type of the generated kind (`apis/arm`) |
 | `datafactory.azure.hfl.dev/FactoriesDatasetHttpFile` | `Microsoft.DataFactory/factories/datasets` | ARM wire type of the generated kind (`apis/arm`) |
 | `datafactory.azure.hfl.dev/FactoriesDatasetJson` | `Microsoft.DataFactory/factories/datasets` | ARM wire type of the generated kind (`apis/arm`) |
+| `datafactory.azure.hfl.dev/FactoriesDatasetMySqlTable` | `Microsoft.DataFactory/factories/datasets` | ARM wire type of the generated kind (`apis/arm`) |
+| `datafactory.azure.hfl.dev/FactoriesDatasetOdbcTable` | `Microsoft.DataFactory/factories/datasets` | ARM wire type of the generated kind (`apis/arm`) |
+| `datafactory.azure.hfl.dev/FactoriesDatasetOffice365Table` | `Microsoft.DataFactory/factories/datasets` | ARM wire type of the generated kind (`apis/arm`) |
 | `datafactory.azure.hfl.dev/FactoriesDatasetOrc` | `Microsoft.DataFactory/factories/datasets` | ARM wire type of the generated kind (`apis/arm`) |
 | `datafactory.azure.hfl.dev/FactoriesDatasetParquet` | `Microsoft.DataFactory/factories/datasets` | ARM wire type of the generated kind (`apis/arm`) |
+| `datafactory.azure.hfl.dev/FactoriesDatasetPostgreSqlV2Table` | `Microsoft.DataFactory/factories/datasets` | ARM wire type of the generated kind (`apis/arm`) |
 | `datafactory.azure.hfl.dev/FactoriesDatasetRestResource` | `Microsoft.DataFactory/factories/datasets` | ARM wire type of the generated kind (`apis/arm`) |
+| `datafactory.azure.hfl.dev/FactoriesDatasetSalesforceV2Object` | `Microsoft.DataFactory/factories/datasets` | ARM wire type of the generated kind (`apis/arm`) |
+| `datafactory.azure.hfl.dev/FactoriesDatasetSnowflakeV2Table` | `Microsoft.DataFactory/factories/datasets` | ARM wire type of the generated kind (`apis/arm`) |
+| `datafactory.azure.hfl.dev/FactoriesDatasetSqlServerTable` | `Microsoft.DataFactory/factories/datasets` | ARM wire type of the generated kind (`apis/arm`) |
 | `datafactory.azure.hfl.dev/FactoriesDatasetXml` | `Microsoft.DataFactory/factories/datasets` | ARM wire type of the generated kind (`apis/arm`) |
 | `datafactory.azure.hfl.dev/FactoriesGlobalParameter` | `Microsoft.DataFactory/factories/globalParameters` | ARM wire type of the generated kind (`apis/arm`) |
 | `datafactory.azure.hfl.dev/FactoriesIntegrationRuntime` | `Microsoft.DataFactory/factories/integrationRuntimes` | ARM wire type of the generated kind (`apis/arm`) |
+| `datafactory.azure.hfl.dev/FactoriesLinkedServiceAmazonS3` | `Microsoft.DataFactory/factories/linkedservices` | ARM wire type of the generated kind (`apis/arm`) |
+| `datafactory.azure.hfl.dev/FactoriesLinkedServiceAzureBatch` | `Microsoft.DataFactory/factories/linkedservices` | ARM wire type of the generated kind (`apis/arm`) |
 | `datafactory.azure.hfl.dev/FactoriesLinkedServiceAzureBlobFS` | `Microsoft.DataFactory/factories/linkedservices` | ARM wire type of the generated kind (`apis/arm`) |
 | `datafactory.azure.hfl.dev/FactoriesLinkedServiceAzureBlobStorage` | `Microsoft.DataFactory/factories/linkedservices` | ARM wire type of the generated kind (`apis/arm`) |
+| `datafactory.azure.hfl.dev/FactoriesLinkedServiceAzureDataExplorer` | `Microsoft.DataFactory/factories/linkedservices` | ARM wire type of the generated kind (`apis/arm`) |
 | `datafactory.azure.hfl.dev/FactoriesLinkedServiceAzureDatabricks` | `Microsoft.DataFactory/factories/linkedservices` | ARM wire type of the generated kind (`apis/arm`) |
+| `datafactory.azure.hfl.dev/FactoriesLinkedServiceAzureFileStorage` | `Microsoft.DataFactory/factories/linkedservices` | ARM wire type of the generated kind (`apis/arm`) |
+| `datafactory.azure.hfl.dev/FactoriesLinkedServiceAzureFunction` | `Microsoft.DataFactory/factories/linkedservices` | ARM wire type of the generated kind (`apis/arm`) |
 | `datafactory.azure.hfl.dev/FactoriesLinkedServiceAzureKeyVault` | `Microsoft.DataFactory/factories/linkedservices` | ARM wire type of the generated kind (`apis/arm`) |
+| `datafactory.azure.hfl.dev/FactoriesLinkedServiceAzureMLService` | `Microsoft.DataFactory/factories/linkedservices` | ARM wire type of the generated kind (`apis/arm`) |
+| `datafactory.azure.hfl.dev/FactoriesLinkedServiceAzureMySql` | `Microsoft.DataFactory/factories/linkedservices` | ARM wire type of the generated kind (`apis/arm`) |
+| `datafactory.azure.hfl.dev/FactoriesLinkedServiceAzurePostgreSql` | `Microsoft.DataFactory/factories/linkedservices` | ARM wire type of the generated kind (`apis/arm`) |
+| `datafactory.azure.hfl.dev/FactoriesLinkedServiceAzureSearch` | `Microsoft.DataFactory/factories/linkedservices` | ARM wire type of the generated kind (`apis/arm`) |
 | `datafactory.azure.hfl.dev/FactoriesLinkedServiceAzureSqlDW` | `Microsoft.DataFactory/factories/linkedservices` | ARM wire type of the generated kind (`apis/arm`) |
 | `datafactory.azure.hfl.dev/FactoriesLinkedServiceAzureSqlDatabase` | `Microsoft.DataFactory/factories/linkedservices` | ARM wire type of the generated kind (`apis/arm`) |
+| `datafactory.azure.hfl.dev/FactoriesLinkedServiceAzureSqlMI` | `Microsoft.DataFactory/factories/linkedservices` | ARM wire type of the generated kind (`apis/arm`) |
 | `datafactory.azure.hfl.dev/FactoriesLinkedServiceAzureSynapseArtifacts` | `Microsoft.DataFactory/factories/linkedservices` | ARM wire type of the generated kind (`apis/arm`) |
+| `datafactory.azure.hfl.dev/FactoriesLinkedServiceAzureTableStorage` | `Microsoft.DataFactory/factories/linkedservices` | ARM wire type of the generated kind (`apis/arm`) |
 | `datafactory.azure.hfl.dev/FactoriesLinkedServiceCosmosDb` | `Microsoft.DataFactory/factories/linkedservices` | ARM wire type of the generated kind (`apis/arm`) |
+| `datafactory.azure.hfl.dev/FactoriesLinkedServiceFileServer` | `Microsoft.DataFactory/factories/linkedservices` | ARM wire type of the generated kind (`apis/arm`) |
+| `datafactory.azure.hfl.dev/FactoriesLinkedServiceGoogleCloudStorage` | `Microsoft.DataFactory/factories/linkedservices` | ARM wire type of the generated kind (`apis/arm`) |
 | `datafactory.azure.hfl.dev/FactoriesLinkedServiceHttpServer` | `Microsoft.DataFactory/factories/linkedservices` | ARM wire type of the generated kind (`apis/arm`) |
+| `datafactory.azure.hfl.dev/FactoriesLinkedServiceMySql` | `Microsoft.DataFactory/factories/linkedservices` | ARM wire type of the generated kind (`apis/arm`) |
+| `datafactory.azure.hfl.dev/FactoriesLinkedServiceOdbc` | `Microsoft.DataFactory/factories/linkedservices` | ARM wire type of the generated kind (`apis/arm`) |
+| `datafactory.azure.hfl.dev/FactoriesLinkedServiceOffice365` | `Microsoft.DataFactory/factories/linkedservices` | ARM wire type of the generated kind (`apis/arm`) |
+| `datafactory.azure.hfl.dev/FactoriesLinkedServicePostgreSqlV2` | `Microsoft.DataFactory/factories/linkedservices` | ARM wire type of the generated kind (`apis/arm`) |
 | `datafactory.azure.hfl.dev/FactoriesLinkedServiceRestService` | `Microsoft.DataFactory/factories/linkedservices` | ARM wire type of the generated kind (`apis/arm`) |
+| `datafactory.azure.hfl.dev/FactoriesLinkedServiceSalesforceV2` | `Microsoft.DataFactory/factories/linkedservices` | ARM wire type of the generated kind (`apis/arm`) |
+| `datafactory.azure.hfl.dev/FactoriesLinkedServiceSftp` | `Microsoft.DataFactory/factories/linkedservices` | ARM wire type of the generated kind (`apis/arm`) |
+| `datafactory.azure.hfl.dev/FactoriesLinkedServiceSnowflakeV2` | `Microsoft.DataFactory/factories/linkedservices` | ARM wire type of the generated kind (`apis/arm`) |
+| `datafactory.azure.hfl.dev/FactoriesLinkedServiceSqlServer` | `Microsoft.DataFactory/factories/linkedservices` | ARM wire type of the generated kind (`apis/arm`) |
 | `datafactory.azure.hfl.dev/FactoriesManagedVirtualNetwork` | `Microsoft.DataFactory/factories/managedVirtualNetworks` | ARM wire type of the generated kind (`apis/arm`) |
 | `datafactory.azure.hfl.dev/FactoriesManagedVirtualNetworksManagedPrivateEndpoint` | `Microsoft.DataFactory/factories/managedVirtualNetworks/managedPrivateEndpoints` | ARM wire type of the generated kind (`apis/arm`) |
 | `datafactory.azure.hfl.dev/FactoriesPipeline` | `Microsoft.DataFactory/factories/pipelines` | ARM wire type of the generated kind (`apis/arm`) |
@@ -1125,17 +1159,17 @@ checks found:
 <!-- upjet:start -->
 | What | Count |
 | --- | ---: |
-| Kinds of ours (in the denominator) | 697 |
-| ... with an Upjet resource | 199 |
+| Kinds of ours (in the denominator) | 731 |
+| ... with an Upjet resource | 212 |
 | ... of which Upjet's maintainers have not tested (`externalnamenottested.go`) | 36 |
-| ... with none (`noUpjet` and unmatched) | 498 |
-| Upjet references on our kinds | 468 |
+| ... with none (`noUpjet` and unmatched) | 519 |
+| Upjet references on our kinds | 494 |
 | ... a Kubernetes reference here | 54 |
 | ... of which labelled from Upjet (`hack/coverage/upjet.yaml`) | 0 |
-| ... the owner (a parent or resource group) | 230 |
+| ... the owner (a parent or resource group) | 243 |
 | ... a string field here, undecided (a gap) | 0 |
 | ... a string here on purpose (`hack/coverage/upjet.yaml`, with the reason) | 2 |
-| ... by name, where ARM takes a name | 27 |
+| ... by name, where ARM takes a name | 40 |
 | ... another value of the target (a URI, an endpoint), which no ARM reference holds | 24 |
 | ... no field of ours matches | 47 |
 | ... on an Upjet resource of another ARM type (its ID template differs; not applied) | 84 |
@@ -1144,7 +1178,7 @@ checks found:
 | Sensitive overrides checked | 1 (we take in plain text, undecided: 0) |
 | Late-init ignores checked (hold: ASO never late-initializes) | 10 |
 | List map keys checked | 2 (differ 2) |
-| Hand examples of our kinds | 329 |
+| Hand examples of our kinds | 355 |
 | ... run on the fake cloud (`TestUpjetExamplesOnFake`) | 69, of 57 kinds |
 | Resources Upjet has and neither ASO nor we serve (`upjet-gaps.csv`) | 163 |
 <!-- upjet:end -->

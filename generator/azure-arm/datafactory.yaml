@@ -79,6 +79,44 @@ typeTransformers:
     because: a client certificate with its private key; a SecretBase as the connection string (patch 0021)
   - group: datafactory
     version: v20180601
+    name: AzureFileStorageLinkedServiceTypeProperties;AzureTableStorageLinkedServiceTypeProperties;AzureMySqlLinkedServiceTypeProperties;AzurePostgreSqlLinkedServiceTypeProperties;AzureSqlMILinkedServiceTypeProperties;SqlServerLinkedServiceTypeProperties;OdbcLinkedServiceTypeProperties;MySqlLinkedServiceTypeProperties
+    property: ConnectionString
+    target:
+      name: SecretBase
+      optional: true
+    because: a connection string may hold a key or password; a SecretBase, as the first batch's (patch 0021)
+  - group: datafactory
+    version: v20180601
+    name: AzureFileStorageLinkedServiceTypeProperties;AzureTableStorageLinkedServiceTypeProperties
+    property: SasUri
+    target:
+      name: SecretBase
+      optional: true
+    because: a SAS URI carries its token; a SecretBase (patch 0021)
+  - group: datafactory
+    version: v20180601
+    name: PostgreSqlV2LinkedServiceTypeProperties;PostgreSqlV2LinkedServiceTypeProperties_STATUS
+    property: SslPassword
+    remove: true
+    because: >-
+      the password of the client certificate's key, which the spec takes
+      only as a string (no SecureString or Key Vault reference), so it would
+      sit in the object in plain text; use a key without a passphrase, or
+      password authentication with the Key Vault password
+  - group: datafactory
+    version: v20180601
+    name: AzureFileStorageLinkedServiceTypeProperties_STATUS;AzureTableStorageLinkedServiceTypeProperties_STATUS;AzureMySqlLinkedServiceTypeProperties_STATUS;AzurePostgreSqlLinkedServiceTypeProperties_STATUS;AzureSqlMILinkedServiceTypeProperties_STATUS;SqlServerLinkedServiceTypeProperties_STATUS;OdbcLinkedServiceTypeProperties_STATUS;MySqlLinkedServiceTypeProperties_STATUS
+    property: ConnectionString
+    remove: true
+    because: a status must not hold a connection string
+  - group: datafactory
+    version: v20180601
+    name: AzureFileStorageLinkedServiceTypeProperties_STATUS;AzureTableStorageLinkedServiceTypeProperties_STATUS
+    property: SasUri
+    remove: true
+    because: a status must not hold a SAS URI
+  - group: datafactory
+    version: v20180601
     name: AzureBlobStorageLinkedServiceTypeProperties_STATUS;AzureSqlDatabaseLinkedServiceTypeProperties_STATUS;AzureSqlDWLinkedServiceTypeProperties_STATUS;CosmosDbLinkedServiceTypeProperties_STATUS
     property: ConnectionString
     remove: true
@@ -255,6 +293,76 @@ groupModelConfiguration:
     Factories_LinkedService_AzureDatabricks:
       $exportAs: FactoriesLinkedServiceAzureDatabricks
       $supportedFrom: v0.1.0
+    # The second batch of linked services (2026-11-28, HFL-699): the next
+    # stores by use (Azure Files and Tables, the managed MySQL, PostgreSQL and
+    # SQL MI, SQL Server, Snowflake, S3, Cloud Storage, SFTP, file shares,
+    # Salesforce, Office 365, ODBC) and the compute Data Factory calls
+    # (Functions, Batch, Machine Learning, Data Explorer, AI Search). The V1
+    # Snowflake and Salesforce connectors, which Data Factory has replaced by
+    # V2, and Machine Learning Studio (classic), retired, are left out.
+    Factories_LinkedService_AzureFileStorage:
+      $exportAs: FactoriesLinkedServiceAzureFileStorage
+      $supportedFrom: v0.1.0
+    Factories_LinkedService_AzureTableStorage:
+      $exportAs: FactoriesLinkedServiceAzureTableStorage
+      $supportedFrom: v0.1.0
+    Factories_LinkedService_AzureMySql:
+      $exportAs: FactoriesLinkedServiceAzureMySql
+      $supportedFrom: v0.1.0
+    Factories_LinkedService_AzurePostgreSql:
+      $exportAs: FactoriesLinkedServiceAzurePostgreSql
+      $supportedFrom: v0.1.0
+    Factories_LinkedService_AzureSqlMI:
+      $exportAs: FactoriesLinkedServiceAzureSqlMI
+      $supportedFrom: v0.1.0
+    Factories_LinkedService_SqlServer:
+      $exportAs: FactoriesLinkedServiceSqlServer
+      $supportedFrom: v0.1.0
+    Factories_LinkedService_SnowflakeV2:
+      $exportAs: FactoriesLinkedServiceSnowflakeV2
+      $supportedFrom: v0.1.0
+    Factories_LinkedService_AmazonS3:
+      $exportAs: FactoriesLinkedServiceAmazonS3
+      $supportedFrom: v0.1.0
+    Factories_LinkedService_GoogleCloudStorage:
+      $exportAs: FactoriesLinkedServiceGoogleCloudStorage
+      $supportedFrom: v0.1.0
+    Factories_LinkedService_Sftp:
+      $exportAs: FactoriesLinkedServiceSftp
+      $supportedFrom: v0.1.0
+    Factories_LinkedService_FileServer:
+      $exportAs: FactoriesLinkedServiceFileServer
+      $supportedFrom: v0.1.0
+    Factories_LinkedService_SalesforceV2:
+      $exportAs: FactoriesLinkedServiceSalesforceV2
+      $supportedFrom: v0.1.0
+    Factories_LinkedService_Office365:
+      $exportAs: FactoriesLinkedServiceOffice365
+      $supportedFrom: v0.1.0
+    Factories_LinkedService_Odbc:
+      $exportAs: FactoriesLinkedServiceOdbc
+      $supportedFrom: v0.1.0
+    Factories_LinkedService_AzureFunction:
+      $exportAs: FactoriesLinkedServiceAzureFunction
+      $supportedFrom: v0.1.0
+    Factories_LinkedService_AzureBatch:
+      $exportAs: FactoriesLinkedServiceAzureBatch
+      $supportedFrom: v0.1.0
+    Factories_LinkedService_AzureMLService:
+      $exportAs: FactoriesLinkedServiceAzureMLService
+      $supportedFrom: v0.1.0
+    Factories_LinkedService_MySql:
+      $exportAs: FactoriesLinkedServiceMySql
+      $supportedFrom: v0.1.0
+    Factories_LinkedService_PostgreSqlV2:
+      $exportAs: FactoriesLinkedServicePostgreSqlV2
+      $supportedFrom: v0.1.0
+    Factories_LinkedService_AzureDataExplorer:
+      $exportAs: FactoriesLinkedServiceAzureDataExplorer
+      $supportedFrom: v0.1.0
+    Factories_LinkedService_AzureSearch:
+      $exportAs: FactoriesLinkedServiceAzureSearch
+      $supportedFrom: v0.1.0
     Factories_Pipeline:
       $exportAs: FactoriesPipeline
       $supportedFrom: v0.1.0
@@ -300,6 +408,48 @@ groupModelConfiguration:
       $supportedFrom: v0.1.0
     Factories_Dataset_AzureDatabricksDeltaLakeDataset:
       $exportAs: FactoriesDatasetAzureDatabricksDeltaLakeDataset
+      $supportedFrom: v0.1.0
+    # The datasets of the second batch's stores (2026-11-28): their tables,
+    # objects and indexes; files in S3, Cloud Storage, SFTP, a file share or
+    # Azure Files are the file format datasets, by their location.
+    Factories_Dataset_AzureTable:
+      $exportAs: FactoriesDatasetAzureTable
+      $supportedFrom: v0.1.0
+    Factories_Dataset_AzureMySqlTable:
+      $exportAs: FactoriesDatasetAzureMySqlTable
+      $supportedFrom: v0.1.0
+    Factories_Dataset_AzurePostgreSqlTable:
+      $exportAs: FactoriesDatasetAzurePostgreSqlTable
+      $supportedFrom: v0.1.0
+    Factories_Dataset_AzureSqlMITable:
+      $exportAs: FactoriesDatasetAzureSqlMITable
+      $supportedFrom: v0.1.0
+    Factories_Dataset_SqlServerTable:
+      $exportAs: FactoriesDatasetSqlServerTable
+      $supportedFrom: v0.1.0
+    Factories_Dataset_SnowflakeV2Table:
+      $exportAs: FactoriesDatasetSnowflakeV2Table
+      $supportedFrom: v0.1.0
+    Factories_Dataset_SalesforceV2Object:
+      $exportAs: FactoriesDatasetSalesforceV2Object
+      $supportedFrom: v0.1.0
+    Factories_Dataset_Office365Table:
+      $exportAs: FactoriesDatasetOffice365Table
+      $supportedFrom: v0.1.0
+    Factories_Dataset_OdbcTable:
+      $exportAs: FactoriesDatasetOdbcTable
+      $supportedFrom: v0.1.0
+    Factories_Dataset_MySqlTable:
+      $exportAs: FactoriesDatasetMySqlTable
+      $supportedFrom: v0.1.0
+    Factories_Dataset_PostgreSqlV2Table:
+      $exportAs: FactoriesDatasetPostgreSqlV2Table
+      $supportedFrom: v0.1.0
+    Factories_Dataset_AzureDataExplorerTable:
+      $exportAs: FactoriesDatasetAzureDataExplorerTable
+      $supportedFrom: v0.1.0
+    Factories_Dataset_AzureSearchIndex:
+      $exportAs: FactoriesDatasetAzureSearchIndex
       $supportedFrom: v0.1.0
     BlobEventsTriggerTypeProperties:
       Scope:
