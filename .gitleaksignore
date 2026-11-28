@@ -53,3 +53,8 @@ bfd7fb7fb632f48c9f15cec10644063bc9316a76:apis/arm/app/v20260101/connected_enviro
 bfd7fb7fb632f48c9f15cec10644063bc9316a76:apis/arm/app/v20260101/connected_environments_certificate_types_gen.go:generic-api-key:891
 d852f8a1d0e8645fc0c94a69db40221a150d4857:apis/arm/operationalinsights/v20250701/cluster_types_gen.go:generic-api-key:1116
 d852f8a1d0e8645fc0c94a69db40221a150d4857:apis/arm/operationalinsights/v20250701/cluster_types_gen.go:generic-api-key:455
+# apis/arm/datafactory/v20180601/factories_linked_service_snowflake_v_2_types_gen.go:1269
+# and :2259: generated Go identifiers (a local variable of the Snowflake V2
+# linked service's conversion, assigned from another), not secrets (HFL-699).
+f0011ddd0e9b06118071c054eaf5f3b07b8ef01e:apis/arm/datafactory/v20180601/factories_linked_service_snowflake_v_2_types_gen.go:generic-api-key:1269
+f0011ddd0e9b06118071c054eaf5f3b07b8ef01e:apis/arm/datafactory/v20180601/factories_linked_service_snowflake_v_2_types_gen.go:generic-api-key:2259
