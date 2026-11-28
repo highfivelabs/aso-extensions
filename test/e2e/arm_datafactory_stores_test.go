@@ -122,7 +122,9 @@ func TestDataFactoryStores(t *testing.T) {
 	if err := k8s.Create(ctx, &corev1.Secret{ObjectMeta: metav1.ObjectMeta{Namespace: ns, Name: "adf"}, StringData: secrets}); err != nil {
 		t.Fatal(err)
 	}
-	ref := func(name string) map[string]any { return map[string]any{"type": "LinkedServiceReference", "referenceName": name} }
+	ref := func(name string) map[string]any {
+		return map[string]any{"type": "LinkedServiceReference", "referenceName": name}
+	}
 	table := func(kind, name, ls string, extra map[string]any) adfObject {
 		props := map[string]any{"type": strings.TrimPrefix(kind, "FactoriesDataset"), "linkedServiceName": ref(ls)}
 		for k, v := range extra {
