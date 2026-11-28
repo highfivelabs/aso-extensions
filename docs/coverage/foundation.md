@@ -533,7 +533,8 @@ resources we already serve carry in Upjet (what users of our kinds reach
 for next), then tested by Upjet's maintainers before not, then by hand
 examples. A list for the queue above, not a plan: each still goes
 through "Choosing" (ASO first). The facts for each row are in
-`upjet-gaps.csv` with the slice line.
+`upjet-gaps.csv` with the slice line. What was done with the top rows,
+built or not and why: `docs/plan.md` f90 and f91 (2026-11-28).
 
 <!-- upjet-gaps:start -->
 | # | Resource | Tier | Upjet resource | Referenced by what we serve | Tested by Upjet | Hand examples |
