@@ -337,15 +337,15 @@ Generated; these cannot drift from the data.
 
 **Denominator.** 414 spec sets (303 with a stable version, 111 preview-only) were read through 1932 files: 2,424 resources in 280 services, 43,369 attributes. 330 of the resources are at a preview version only (no stable version of that file exists); 41 have no request body and so no attributes.
 
-**Result.** Official 7,120 attributes (16.4%) in 299 resources; ours beyond official 9,107 (21.0%) in 662 further resources; uncovered 27,142 (62.6%).
+**Result.** Official 7,120 attributes (16.4%) in 299 resources; ours beyond official 9,361 (21.6%) in 674 further resources; uncovered 26,888 (62.0%).
 
 **ASO.** 299 kinds in 47 API groups, read from their API types (the Go types the CRDs are generated from) and ARM wire types, one per ARM type, at the newest stable version ASO has. 299 are resources in the denominator; **unmapped: 0** (an ASO kind whose ARM type no spec read here has). In 166 of the 299 matched resources ASO's API version is not the version of the denominator (it lags, or in a few cases leads); for those the attributes are compared with the ASO version's own, so what only the newer version added counts as uncovered.
 
 **Older spec versions.** 0 resource types that ASO or we cover are not in the latest version of their spec file and were read from an older one (`not-in-latest-spec-version` in `notes`).
 
-**Tiers.** tier 1 has 17 services, 7,793 attributes, 43.0% covered by official and 34.1% more by ours; tier 2 has 18 services, 8,108 attributes, 26.5% covered by official and 46.5% more by ours; tier 3 has 245 services, 27,468 attributes, 5.9% covered by official and 9.8% more by ours.
+**Tiers.** tier 1 has 17 services, 7,793 attributes, 43.0% covered by official and 34.1% more by ours; tier 2 has 18 services, 8,108 attributes, 26.5% covered by official and 46.5% more by ours; tier 3 has 245 services, 27,468 attributes, 5.9% covered by official and 10.7% more by ours.
 
-**Categories.** platform-foundation has 18 services, 246 resources, 4,675 attributes, 43.2% covered by official and 39.3% more by ours; security-adjacent has 7 services, 93 resources, 1,049 attributes, 8.6% covered by official and 60.3% more by ours; application has 35 services, 823 resources, 14,821 attributes, 33.1% covered by official and 40.8% more by ours; other has 230 services, 1262 resources, 22,824 attributes, 0.5% covered by official and 2.6% more by ours.
+**Categories.** platform-foundation has 18 services, 246 resources, 4,675 attributes, 43.2% covered by official and 39.3% more by ours; security-adjacent has 7 services, 93 resources, 1,049 attributes, 8.6% covered by official and 60.3% more by ours; application has 35 services, 823 resources, 14,821 attributes, 33.1% covered by official and 40.8% more by ours; other has 230 services, 1262 resources, 22,824 attributes, 0.5% covered by official and 3.7% more by ours.
 
 **Ours.**
 
@@ -765,6 +765,18 @@ Generated; these cannot drift from the data.
 | `management.azure.hfl.dev/ManagementGroupsSubscription` | `Microsoft.Management/managementGroups/subscriptions` | ARM wire type of the generated kind (`apis/arm`) |
 | `management.azure.hfl.dev/ServiceGroup` | `Microsoft.Management/serviceGroups` | ARM wire type of the generated kind (`apis/arm`) |
 | `monitor.azure.hfl.dev/PipelineGroup` | `Microsoft.Monitor/pipelineGroups` | ARM wire type of the generated kind (`apis/arm`) |
+| `netapp.azure.hfl.dev/NetAppAccount` | `Microsoft.NetApp/netAppAccounts` | ARM wire type of the generated kind (`apis/arm`) |
+| `netapp.azure.hfl.dev/NetAppAccountsBackupPolicy` | `Microsoft.NetApp/netAppAccounts/backupPolicies` | ARM wire type of the generated kind (`apis/arm`) |
+| `netapp.azure.hfl.dev/NetAppAccountsBackupVault` | `Microsoft.NetApp/netAppAccounts/backupVaults` | ARM wire type of the generated kind (`apis/arm`) |
+| `netapp.azure.hfl.dev/NetAppAccountsBackupVaultsBackup` | `Microsoft.NetApp/netAppAccounts/backupVaults/backups` | ARM wire type of the generated kind (`apis/arm`) |
+| `netapp.azure.hfl.dev/NetAppAccountsCapacityPool` | `Microsoft.NetApp/netAppAccounts/capacityPools` | ARM wire type of the generated kind (`apis/arm`) |
+| `netapp.azure.hfl.dev/NetAppAccountsCapacityPoolsVolume` | `Microsoft.NetApp/netAppAccounts/capacityPools/volumes` | ARM wire type of the generated kind (`apis/arm`) |
+| `netapp.azure.hfl.dev/NetAppAccountsCapacityPoolsVolumesBucket` | `Microsoft.NetApp/netAppAccounts/capacityPools/volumes/buckets` | ARM wire type of the generated kind (`apis/arm`) |
+| `netapp.azure.hfl.dev/NetAppAccountsCapacityPoolsVolumesSnapshot` | `Microsoft.NetApp/netAppAccounts/capacityPools/volumes/snapshots` | ARM wire type of the generated kind (`apis/arm`) |
+| `netapp.azure.hfl.dev/NetAppAccountsCapacityPoolsVolumesSubvolume` | `Microsoft.NetApp/netAppAccounts/capacityPools/volumes/subvolumes` | ARM wire type of the generated kind (`apis/arm`) |
+| `netapp.azure.hfl.dev/NetAppAccountsCapacityPoolsVolumesVolumeQuotaRule` | `Microsoft.NetApp/netAppAccounts/capacityPools/volumes/volumeQuotaRules` | ARM wire type of the generated kind (`apis/arm`) |
+| `netapp.azure.hfl.dev/NetAppAccountsSnapshotPolicy` | `Microsoft.NetApp/netAppAccounts/snapshotPolicies` | ARM wire type of the generated kind (`apis/arm`) |
+| `netapp.azure.hfl.dev/NetAppAccountsVolumeGroup` | `Microsoft.NetApp/netAppAccounts/volumeGroups` | ARM wire type of the generated kind (`apis/arm`) |
 | `network.azure.hfl.dev/ApplicationGateway` | `Microsoft.Network/applicationGateways` | ARM wire type of the generated kind (`apis/arm`) |
 | `network.azure.hfl.dev/ApplicationSecurityGroupsAddressPrefixSet` | `Microsoft.Network/applicationSecurityGroups/addressPrefixSets` | ARM wire type of the generated kind (`apis/arm`) |
 | `network.azure.hfl.dev/DdosCustomPolicy` | `Microsoft.Network/ddosCustomPolicies` | ARM wire type of the generated kind (`apis/arm`) |
@@ -1159,26 +1171,26 @@ checks found:
 <!-- upjet:start -->
 | What | Count |
 | --- | ---: |
-| Kinds of ours (in the denominator) | 731 |
-| ... with an Upjet resource | 212 |
-| ... of which Upjet's maintainers have not tested (`externalnamenottested.go`) | 36 |
-| ... with none (`noUpjet` and unmatched) | 519 |
-| Upjet references on our kinds | 494 |
-| ... a Kubernetes reference here | 54 |
+| Kinds of ours (in the denominator) | 743 |
+| ... with an Upjet resource | 219 |
+| ... of which Upjet's maintainers have not tested (`externalnamenottested.go`) | 39 |
+| ... with none (`noUpjet` and unmatched) | 524 |
+| Upjet references on our kinds | 511 |
+| ... a Kubernetes reference here | 55 |
 | ... of which labelled from Upjet (`hack/coverage/upjet.yaml`) | 0 |
-| ... the owner (a parent or resource group) | 243 |
+| ... the owner (a parent or resource group) | 252 |
 | ... a string field here, undecided (a gap) | 0 |
 | ... a string here on purpose (`hack/coverage/upjet.yaml`, with the reason) | 2 |
 | ... by name, where ARM takes a name | 40 |
 | ... another value of the target (a URI, an endpoint), which no ARM reference holds | 24 |
 | ... no field of ours matches | 47 |
-| ... on an Upjet resource of another ARM type (its ID template differs; not applied) | 84 |
-| Kinds with at least one Upjet reference that is a reference here | 37 |
-| ID templates checked against our ARM type | 228 (agree 98, differ 38; 92 name no provider path) |
+| ... on an Upjet resource of another ARM type (its ID template differs; not applied) | 91 |
+| Kinds with at least one Upjet reference that is a reference here | 38 |
+| ID templates checked against our ARM type | 236 (agree 105, differ 39; 92 name no provider path) |
 | Sensitive overrides checked | 1 (we take in plain text, undecided: 0) |
 | Late-init ignores checked (hold: ASO never late-initializes) | 10 |
 | List map keys checked | 2 (differ 2) |
-| Hand examples of our kinds | 355 |
-| ... run on the fake cloud (`TestUpjetExamplesOnFake`) | 69, of 57 kinds |
-| Resources Upjet has and neither ASO nor we serve (`upjet-gaps.csv`) | 163 |
+| Hand examples of our kinds | 363 |
+| ... run on the fake cloud (`TestUpjetExamplesOnFake`) | 71, of 59 kinds |
+| Resources Upjet has and neither ASO nor we serve (`upjet-gaps.csv`) | 155 |
 <!-- upjet:end -->

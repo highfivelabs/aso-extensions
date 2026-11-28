@@ -42,6 +42,7 @@ rules:
   - managedidentity.azure.hfl.dev
   - management.azure.hfl.dev
   - monitor.azure.hfl.dev
+  - netapp.azure.hfl.dev
   - network.azure.hfl.dev
   - notificationhubs.azure.hfl.dev
   - operationalinsights.azure.hfl.dev
@@ -98,6 +99,7 @@ rules:
   - managedidentity.azure.hfl.dev
   - management.azure.hfl.dev
   - monitor.azure.hfl.dev
+  - netapp.azure.hfl.dev
   - network.azure.hfl.dev
   - notificationhubs.azure.hfl.dev
   - operationalinsights.azure.hfl.dev

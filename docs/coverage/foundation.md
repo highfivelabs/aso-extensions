@@ -177,7 +177,7 @@ adds a kind to these services but #5843 (`botservice` `BotService`,
 
 | # | Service: proposed kinds | Azure resources (attributes) | ASO today | Not proposed, and why | `azurerm` | Live | Size |
 | ---: | --- | --- | --- | --- | --- | --- | --- |
-| t21a | Azure NetApp Files: `NetAppAccount`, `...CapacityPool`, `...Volume`, volume snapshots, subvolumes, quota rules and buckets, snapshot and backup policies, backup vaults and backups, volume groups | `netAppAccounts` and 12 children (295); 2026-08-01 | none | `capacityPools/caches` (new, a cache of an on-premises ONTAP volume: later in the row) | 9 resources | an account and a policy are free; a capacity pool bills its provisioned size by the hour from 1 TiB (not live) | L |
+| t21a | Azure NetApp Files: `NetAppAccount`, `...CapacityPool`, `...Volume`, volume snapshots, subvolumes, quota rules and buckets, snapshot and backup policies, backup vaults and backups, volume groups (**built 2026-11-28**, `docs/plan.md` f93, but caches) | `netAppAccounts` and 12 children (295); 2026-08-01 | none | `capacityPools/caches` (new, a cache of an on-premises ONTAP volume: later in the row) | 9 resources | an account and a policy are free; a capacity pool bills its provisioned size by the hour from 1 TiB (not live) | L |
 | t21b | Stream Analytics: `StreamingJob` and its `Input`, `Output`, `Function`, `Transformation`; `Cluster` and its private endpoints | `streamingjobs` and 4 children, `clusters` and 1 (122); 2020-03-01 | none | none | 6 | a job that is never started bills nothing; a cluster bills by the hour (not live) | M (inputs and outputs are unions: measure) |
 | t21c | Azure Virtual Desktop: `HostPool`, `ApplicationGroup` and its `Application`, `Workspace`, `ScalingPlan` and its pooled and personal schedules, app attach and MSIX packages, private endpoint connections | 11 types (241); 2025-10-10 | none | none | 5 | the control plane is free (session hosts are VMs, not made) | M |
 | t21d | Dev Center: `DevCenter` and its catalogs, dev box definitions, environment types, galleries, attached networks, project policies; `NetworkConnection`; `Project` and its catalogs, environment types, pools and their schedules | 13 types (106); 2025-02-01 | none | `devcenters/encryptionSets` (preview only) | 5 | a dev center, project and environment type are free; pools bill dev boxes (none made) | M |
@@ -208,7 +208,7 @@ Generated: every resource of the two categories, by the order of the services in
 | platform-foundation | 18 | 246 | 4,675 | 43.2% | 39.3% | 17.5% |
 | security-adjacent | 7 | 93 | 1,049 | 8.6% | 60.3% | 31.1% |
 | application | 35 | 823 | 14,821 | 33.1% | 40.8% | 26.2% |
-| other | 230 | 1,262 | 22,824 | 0.5% | 2.6% | 96.9% |
+| other | 230 | 1,262 | 22,824 | 0.5% | 3.7% | 95.8% |
 
 ### platform-foundation: 246 resources (23 with no kind, 81 partly covered, 142 covered)
 
@@ -602,5 +602,5 @@ built or not and why: `docs/plan.md` f90 and f91 (2026-11-28).
 | 24 | `Microsoft.Databricks/accessConnectors` | 3 | `azurerm_databricks_access_connector` | 0 | true | 2 |
 | 25 | `Microsoft.Databricks/workspaces` | 3 | `azurerm_databricks_workspace` | 0 | true | 2 |
 
-163 in all: [`upjet-gaps.csv`](upjet-gaps.csv).
+155 in all: [`upjet-gaps.csv`](upjet-gaps.csv).
 <!-- upjet-gaps:end -->

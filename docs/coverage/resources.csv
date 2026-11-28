@@ -1519,19 +1519,19 @@ Microsoft.Monitor,Microsoft.Monitor/pipelineGroups,52,,0,monitor.azure.hfl.dev/P
 Microsoft.Monitor,Microsoft.Monitor/slis,58,,0,,0,58,false,spec_api=2025-03-01-preview; spec-preview-only
 Microsoft.MySQLDiscovery,Microsoft.MySQLDiscovery/MySQLSites,7,,0,,0,7,false,spec_api=2024-09-30-preview; spec-preview-only
 Microsoft.MySQLDiscovery,Microsoft.MySQLDiscovery/MySQLSites/MySQLServers,21,,0,,0,21,false,spec_api=2024-09-30-preview; spec-preview-only
-Microsoft.NetApp,Microsoft.NetApp/netAppAccounts,49,,0,,0,49,false,spec_api=2026-08-01
-Microsoft.NetApp,Microsoft.NetApp/netAppAccounts/backupPolicies,6,,0,,0,6,false,spec_api=2026-08-01
-Microsoft.NetApp,Microsoft.NetApp/netAppAccounts/backupVaults,3,,0,,0,3,false,spec_api=2026-08-01
-Microsoft.NetApp,Microsoft.NetApp/netAppAccounts/backupVaults/backups,4,,0,,0,4,false,spec_api=2026-08-01
-Microsoft.NetApp,Microsoft.NetApp/netAppAccounts/capacityPools,8,,0,,0,8,false,spec_api=2026-08-01
+Microsoft.NetApp,Microsoft.NetApp/netAppAccounts,49,,0,netapp.azure.hfl.dev/NetAppAccount,49,0,false,spec_api=2026-08-01; ours_api=2026-08-01
+Microsoft.NetApp,Microsoft.NetApp/netAppAccounts/backupPolicies,6,,0,netapp.azure.hfl.dev/NetAppAccountsBackupPolicy,6,0,false,spec_api=2026-08-01; ours_api=2026-08-01
+Microsoft.NetApp,Microsoft.NetApp/netAppAccounts/backupVaults,3,,0,netapp.azure.hfl.dev/NetAppAccountsBackupVault,2,1,false,spec_api=2026-08-01; ours_api=2026-08-01
+Microsoft.NetApp,Microsoft.NetApp/netAppAccounts/backupVaults/backups,4,,0,netapp.azure.hfl.dev/NetAppAccountsBackupVaultsBackup,4,0,false,spec_api=2026-08-01; ours_api=2026-08-01
+Microsoft.NetApp,Microsoft.NetApp/netAppAccounts/capacityPools,8,,0,netapp.azure.hfl.dev/NetAppAccountsCapacityPool,8,0,false,spec_api=2026-08-01; ours_api=2026-08-01
 Microsoft.NetApp,Microsoft.NetApp/netAppAccounts/capacityPools/caches,39,,0,,0,39,false,spec_api=2026-08-01
-Microsoft.NetApp,Microsoft.NetApp/netAppAccounts/capacityPools/volumes,69,,0,,0,69,false,spec_api=2026-08-01
-Microsoft.NetApp,Microsoft.NetApp/netAppAccounts/capacityPools/volumes/buckets,12,,0,,0,12,false,spec_api=2026-08-01
-Microsoft.NetApp,Microsoft.NetApp/netAppAccounts/capacityPools/volumes/snapshots,2,,0,,0,2,false,spec_api=2026-08-01
-Microsoft.NetApp,Microsoft.NetApp/netAppAccounts/capacityPools/volumes/subvolumes,3,,0,,0,3,false,spec_api=2026-08-01
-Microsoft.NetApp,Microsoft.NetApp/netAppAccounts/capacityPools/volumes/volumeQuotaRules,5,,0,,0,5,false,spec_api=2026-08-01
-Microsoft.NetApp,Microsoft.NetApp/netAppAccounts/snapshotPolicies,20,,0,,0,20,false,spec_api=2026-08-01
-Microsoft.NetApp,Microsoft.NetApp/netAppAccounts/volumeGroups,75,,0,,0,75,false,spec_api=2026-08-01
+Microsoft.NetApp,Microsoft.NetApp/netAppAccounts/capacityPools/volumes,69,,0,netapp.azure.hfl.dev/NetAppAccountsCapacityPoolsVolume,69,0,false,spec_api=2026-08-01; ours_api=2026-08-01
+Microsoft.NetApp,Microsoft.NetApp/netAppAccounts/capacityPools/volumes/buckets,12,,0,netapp.azure.hfl.dev/NetAppAccountsCapacityPoolsVolumesBucket,12,0,false,spec_api=2026-08-01; ours_api=2026-08-01
+Microsoft.NetApp,Microsoft.NetApp/netAppAccounts/capacityPools/volumes/snapshots,2,,0,netapp.azure.hfl.dev/NetAppAccountsCapacityPoolsVolumesSnapshot,1,1,false,spec_api=2026-08-01; ours_api=2026-08-01
+Microsoft.NetApp,Microsoft.NetApp/netAppAccounts/capacityPools/volumes/subvolumes,3,,0,netapp.azure.hfl.dev/NetAppAccountsCapacityPoolsVolumesSubvolume,3,0,false,spec_api=2026-08-01; ours_api=2026-08-01
+Microsoft.NetApp,Microsoft.NetApp/netAppAccounts/capacityPools/volumes/volumeQuotaRules,5,,0,netapp.azure.hfl.dev/NetAppAccountsCapacityPoolsVolumesVolumeQuotaRule,5,0,false,spec_api=2026-08-01; ours_api=2026-08-01
+Microsoft.NetApp,Microsoft.NetApp/netAppAccounts/snapshotPolicies,20,,0,netapp.azure.hfl.dev/NetAppAccountsSnapshotPolicy,20,0,false,spec_api=2026-08-01; ours_api=2026-08-01
+Microsoft.NetApp,Microsoft.NetApp/netAppAccounts/volumeGroups,75,,0,netapp.azure.hfl.dev/NetAppAccountsVolumeGroup,75,0,false,spec_api=2026-08-01; ours_api=2026-08-01
 Microsoft.Network,Microsoft.Network/applicationGateways,266,network.azure.com/ApplicationGateway,188,network.azure.hfl.dev/ApplicationGateway,78,0,false,spec_api=2026-03-01; official_api=2022-07-01; official-api-differs-from-spec; ours_api=2026-03-01
 Microsoft.Network,Microsoft.Network/applicationGateways/privateEndpointConnections,3,,0,,0,3,false,spec_api=2026-03-01
 Microsoft.Network,Microsoft.Network/ApplicationGatewayWebApplicationFirewallPolicies,57,network.azure.com/WebApplicationFirewallPolicy,45,,0,12,false,spec_api=2026-03-01; official_api=2024-01-01; official-api-differs-from-spec

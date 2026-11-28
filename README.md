@@ -51,6 +51,7 @@ Not affiliated with or endorsed by Microsoft.
 | `network.azure.hfl.dev/v20260301` `NetworkWatchersConnectionMonitor`, `ApplicationSecurityGroupsAddressPrefixSet`, `FirewallPoliciesRuleCollectionGroupDraft` | Network Watcher connection monitors (reachability and latency tests between endpoints such as a VM, a subnet or an address, written to a Log Analytics workspace), address prefix sets of an application security group (CIDRs an NSG rule can name through the group), and a firewall rule collection group's draft (rules staged before the policy's draft is deployed); owned by ASO's `NetworkWatcher`, `ApplicationSecurityGroup` and `FirewallPoliciesRuleCollectionGroup`. ASO has none | ours; none in a release, `main` or an open pull request (2026-11-23); not live-tested |
 | `network.azure.hfl.dev/v20260301` `VirtualNetworkTap`, `NetworkInterfacesTapConfiguration` | virtual network TAP: a TAP that mirrors a NIC's traffic, over VXLAN, to a collector NIC's IP configuration or an internal load balancer's frontend IP configuration (by ARM ID), and the tap configuration on ASO's `NetworkInterface` that sends that NIC's traffic to it (the TAP by object or ARM ID). Owned by ASO's `ResourceGroup` and `NetworkInterface`; generated | ours; none in a release, `main` or an open pull request (2026-11-24); `TestLiveVirtualNetworkTap` pending |
 | `network.azure.hfl.dev/v20260301` `NetworkProfile` | network profiles: the container network interface configurations (an IP configuration on a subnet, ASO's `VirtualNetworksSubnet` by object or an ARM ID) that an Azure Container Instances container group in a virtual network names, as older templates and Terraform's `azurerm_network_profile` do. Owned by ASO's `ResourceGroup`; generated | ours; none at ASO's pin, in a release, in `main` or in an open pull request (2026-11-28) |
+| `netapp.azure.hfl.dev/v20260801` `NetAppAccount`, `NetAppAccountsCapacityPool`, `NetAppAccountsCapacityPoolsVolume`, `NetAppAccountsCapacityPoolsVolumesSnapshot`, `NetAppAccountsCapacityPoolsVolumesSubvolume`, `NetAppAccountsCapacityPoolsVolumesVolumeQuotaRule`, `NetAppAccountsCapacityPoolsVolumesBucket`, `NetAppAccountsSnapshotPolicy`, `NetAppAccountsBackupPolicy`, `NetAppAccountsBackupVault`, `NetAppAccountsBackupVaultsBackup`, `NetAppAccountsVolumeGroup` | Azure NetApp Files: an account (Active Directory connections, their password from a Secret; customer-managed key encryption), capacity pools, volumes on a delegated subnet (by reference) with their snapshots, subvolumes, quota rules and object REST buckets, snapshot and backup policies, backup vaults and backups, and application volume groups. Owned by ASO's `ResourceGroup`, then by each other; generated. Not here: a pool's caches | ours; ASO has no `netapp` group (2026-11-28) |
 | `operationalinsights.azure.hfl.dev/v20250701` `WorkspacesSummaryLog`; `security.azure.hfl.dev/v20190101preview` `AlertsSuppressionRule`, `v20220101preview` `GovernanceRule` | Log Analytics summary rules (a scheduled KQL aggregation into a destination table, owned by ASO's `Workspace`); Defender for Cloud alert suppression rules (a subscription's) and governance rules (owners and due dates for recommendations at a subscription, management group or security connector; a rule's GUID key defaulted as a PIM request's). ASO has none | ours; none in a release, `main` or an open pull request (2026-11-23). Live tests written, pending a run: `WorkspacesSummaryLog` in the live group, the two Defender rules at the sandbox subscription (`docs/live-runs.md`, "The subscription roles") |
 | `securityinsights.azure.hfl.dev/v20250901` `ContentMetadata`, `SourceControl`; `v20251001preview` `Setting`, `WorkspaceManagerConfiguration`, `WorkspaceManagerGroup`, `WorkspaceManagerMember`, `WorkspaceManagerAssignment` | more of a Sentinel workspace's configuration: content metadata (how content deployed as code is tied to its solution), repository connections content is deployed from (credentials from Secrets; never deleted: detach-on-delete), the Anomalies, Entity Analytics, EyesOn and UEBA settings, and the workspace manager (a central workspace publishing content to member workspaces). Extension resources on ASO's `Workspace`. ASO has none | ours; none in a release, `main` or an open pull request (2026-11-23); not live-tested |
 | `security.azure.hfl.dev/v20250504` `AssessmentMetadata`, `Assessment`; `v20260101` `PrivateLink`, `PrivateLinksPrivateEndpointConnection`; `v20260401preview` `SqlVulnerabilityAssessment`, `SqlVulnerabilityAssessmentsBaselineRule` | Defender for Cloud custom assessments (a subscription's recommendation definition, its GUID key defaulted, and resources' results against it), Defender private links and their endpoint connections, and Defender for SQL vulnerability assessment (express configuration) with baseline rules. ASO has none | ours; none in a release, `main` or an open pull request (2026-11-23); not live-tested |
@@ -110,7 +111,7 @@ Not affiliated with or endorsed by Microsoft.
 <!-- coverage:start -->
 ![Azure coverage by attributes and by resources: official, ours beyond official, uncovered](docs/coverage/bars/_total.svg)
 
-Of the 43,369 writable attributes of the 2,424 ARM resources in the Azure REST API specs, ASO v2 covers 16.4% and our kinds cover a further 21.0%; 62.6% are in neither. Blue is ASO, green is what only we cover, grey is what neither does. The total hides what matters, so the resources are in four categories, by how much a platform team needs them (foundation: management groups, subscriptions, policy, RBAC, networking, Key Vault, identities, Log Analytics, up to a managed AKS cluster; security-adjacent: Defender, Sentinel, WAF, DDoS; application; other), and the services in three tiers ([`priority.csv`](docs/coverage/priority.csv)). The gaps in the first two, ranked, are the work queue: [`foundation.md`](docs/coverage/foundation.md).
+Of the 43,369 writable attributes of the 2,424 ARM resources in the Azure REST API specs, ASO v2 covers 16.4% and our kinds cover a further 21.6%; 62.0% are in neither. Blue is ASO, green is what only we cover, grey is what neither does. The total hides what matters, so the resources are in four categories, by how much a platform team needs them (foundation: management groups, subscriptions, policy, RBAC, networking, Key Vault, identities, Log Analytics, up to a managed AKS cluster; security-adjacent: Defender, Sentinel, WAF, DDoS; application; other), and the services in three tiers ([`priority.csv`](docs/coverage/priority.csv)). The gaps in the first two, ranked, are the work queue: [`foundation.md`](docs/coverage/foundation.md).
 
 The purple bar is Terraform's `azurerm` provider beside them, an estimate: the share of the same attributes that a writable attribute of a mapped Terraform resource matches by the lenient rule (L2, 8.2% overall), with the strict rule (L1, 7.2%) as its tick; the method and its error are in the catalog's ["Method and error"](https://github.com/highfivelabs/krm-packages/blob/13064af34996c47f1a5498bb17aca16194c4574e/docs/terraform-leverage.md#method-and-error), the data in [`inputs/terraform/`](docs/coverage/inputs/terraform/), pinned at krm-packages `13064af34996`. `azapi` is not a bar: it takes any ARM type with a free-form body, so it covers everything by construction and no attribute as a typed schema.
 
@@ -121,7 +122,7 @@ The purple bar is Terraform's `azurerm` provider beside them, an estimate: the s
 | platform-foundation | 18 | 246 | 43.2% | 39.3% | 17.5% | ~18.7% |
 | security-adjacent | 7 | 93 | 8.6% | 60.3% | 31.1% | ~11.1% |
 | application | 35 | 823 | 33.1% | 40.8% | 26.2% | ~11.3% |
-| other | 230 | 1,262 | 0.5% | 2.6% | 96.9% | ~3.9% |
+| other | 230 | 1,262 | 0.5% | 3.7% | 95.8% | ~3.9% |
 
 ![Coverage by tier](docs/coverage/bars/_tiers.svg)
 
@@ -129,7 +130,7 @@ The purple bar is Terraform's `azurerm` provider beside them, an estimate: the s
 | --- | ---: | ---: | ---: | ---: | ---: |
 | 1 | 17 | 43.0% | 34.1% | 22.9% | ~13.8% |
 | 2 | 18 | 26.5% | 46.5% | 27.0% | ~8.2% |
-| 3 | 245 | 5.9% | 9.8% | 84.4% | ~6.6% |
+| 3 | 245 | 5.9% | 10.7% | 83.4% | ~6.6% |
 
 By service, tier first and then attributes covered (every tier 1 and 2 service, and any other with coverage; the category is the service's default, some resources differ); method, caveats and the data (service, resource and attribute level) are in [`docs/coverage/`](docs/coverage/README.md), all services in [`services.csv`](docs/coverage/services.csv).
 
@@ -178,7 +179,7 @@ By service, tier first and then attributes covered (every tier 1 and 2 service, 
 
 </details>
 
-<details><summary>Tier 3: 25 services</summary>
+<details><summary>Tier 3: 26 services</summary>
 
 | Tier | Service | Category | Coverage | Official | Ours beyond | Uncovered | Terraform (estimate) |
 | ---: | --- | --- | --- | ---: | ---: | ---: | ---: |
@@ -201,6 +202,7 @@ By service, tier first and then attributes covered (every tier 1 and 2 service, 
 | 3 | `Microsoft.NotificationHubs` | application | ![Microsoft.NotificationHubs](docs/coverage/bars/Microsoft.NotificationHubs.svg) | 90.8% | 2.0% | 7.1% | ~13.3% |
 | 3 | `Microsoft.ServiceLinker` | application | ![Microsoft.ServiceLinker](docs/coverage/bars/Microsoft.ServiceLinker.svg) | 24.7% | 0.0% | 75.3% | ~0.0% |
 | 3 | `Microsoft.RedHatOpenShift` | application | ![Microsoft.RedHatOpenShift](docs/coverage/bars/Microsoft.RedHatOpenShift.svg) | 94.7% | 0.0% | 5.3% | ~14.9% |
+| 3 | `Microsoft.NetApp` | other | ![Microsoft.NetApp](docs/coverage/bars/Microsoft.NetApp.svg) | 0.0% | 86.1% | 13.9% | ~22.4% |
 | 3 | `Microsoft.Automation` | other | ![Microsoft.Automation](docs/coverage/bars/Microsoft.Automation.svg) | 0.0% | 81.2% | 18.8% | ~30.9% |
 | 3 | `Microsoft.DatabaseWatcher` | other | ![Microsoft.DatabaseWatcher](docs/coverage/bars/Microsoft.DatabaseWatcher.svg) | 84.8% | 0.0% | 15.2% | ~0.0% |
 | 3 | `Microsoft.Portal` | other | ![Microsoft.Portal](docs/coverage/bars/Microsoft.Portal.svg) | 45.9% | 0.0% | 54.1% | ~5.4% |
@@ -210,7 +212,7 @@ By service, tier first and then attributes covered (every tier 1 and 2 service, 
 
 </details>
 
-220 other services in the specs have no coverage from either and are in tier 3.
+219 other services in the specs have no coverage from either and are in tier 3.
 <!-- coverage:end -->
 
 **Where each kind is tested, beside Crossplane's Upjet** (HFL-701): the
@@ -220,7 +222,7 @@ resource and whether its maintainers tested it); the Upjet facts and what
 they found are in [docs/coverage/README.md, "Upjet"](docs/coverage/README.md#upjet).
 
 <!-- upjet-summary:start -->
-212 of our 731 kinds have an Upjet resource (36 of them untested by Upjet's maintainers); 69 Upjet hand examples run on the fake cloud for 57 kinds; 54 of Upjet's references on our kinds are references here and 243 are the owner, 2 are strings here (2 kept on purpose); 163 resources Upjet has are served neither by ASO nor here ([`upjet-gaps.csv`](docs/coverage/upjet-gaps.csv)).
+219 of our 743 kinds have an Upjet resource (39 of them untested by Upjet's maintainers); 71 Upjet hand examples run on the fake cloud for 59 kinds; 55 of Upjet's references on our kinds are references here and 252 are the owner, 2 are strings here (2 kept on purpose); 155 resources Upjet has are served neither by ASO nor here ([`upjet-gaps.csv`](docs/coverage/upjet-gaps.csv)).
 <!-- upjet-summary:end -->
 
 ## Where it sits

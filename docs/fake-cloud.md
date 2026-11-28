@@ -516,6 +516,15 @@ upstream's); the catalog's chart tests do that.
   bodies), container network interfaces made when a container group uses
   the profile, a profile in use refusing its delete, and the error codes
   (the fake's own).
+- Azure NetApp Files (`Microsoft.NetApp`, 2026-08-01;
+  `pkg/fakecloud/arm/netapp.go`), from the spec: a capacity pool's size is
+  a multiple of 1 TiB, at least one, and it has a service level (400); a
+  volume has a creation token, a quota of 50 GiB to 100 TiB (a large
+  volume's up to 2400 TiB) and a subnet (400) that exists (404); a backup
+  names its volume (400), which exists (404). Not modelled: the subnet's
+  delegation, a pool's size covering its volumes, throughput, Active
+  Directory joins, replication, snapshots and backups being taken, a
+  bucket's credentials, and the error codes (the fake's own).
 - A Service Bus or Event Hubs namespace's network rule set and
   geo-disaster recovery alias (`Microsoft.ServiceBus` and
   `Microsoft.EventHub` `namespaces/networkRuleSets/default` and

@@ -480,6 +480,10 @@ func init() {
 			"type": "AzureKeyVaultSecret", "secretName": "conformance",
 			"store": map[string]any{"type": "LinkedServiceReference", "referenceName": "@{linkedService().vault}"}}}}}
 	}}
+	// Azure NetApp Files (netapp.go): a capacity pool's size is in TiB.
+	f["NetAppAccountsCapacityPool"] = conformanceFixture{spec: func(c *conformanceContext) map[string]any {
+		return map[string]any{"size": int64(1) << 40}
+	}}
 	// Synapse (synapse.go): a firewall rule is an IPv4 range; an Entra admin
 	// names a login and sid; a key is a Key Vault key URL; enabled auditing
 	// has a destination; an assessment writes to a blob container; a

@@ -178,6 +178,9 @@ import (
 	monitor_customizations "github.com/highfivelabs/aso-extensions/apis/arm/monitor/customizations"
 	monitor_v20260401 "github.com/highfivelabs/aso-extensions/apis/arm/monitor/v20260401"
 	monitor_v20260401s "github.com/highfivelabs/aso-extensions/apis/arm/monitor/v20260401/storage"
+	netapp_customizations "github.com/highfivelabs/aso-extensions/apis/arm/netapp/customizations"
+	netapp_v20260801 "github.com/highfivelabs/aso-extensions/apis/arm/netapp/v20260801"
+	netapp_v20260801s "github.com/highfivelabs/aso-extensions/apis/arm/netapp/v20260801/storage"
 	network_customizations "github.com/highfivelabs/aso-extensions/apis/arm/network/customizations"
 	network_v20180501 "github.com/highfivelabs/aso-extensions/apis/arm/network/v20180501"
 	network_v20180501s "github.com/highfivelabs/aso-extensions/apis/arm/network/v20180501/storage"
@@ -3127,6 +3130,64 @@ func getKnownStorageTypes() []*registration.StorageType {
 	result = append(result, &registration.StorageType{Obj: new(management_v20230401.ManagementGroupsSubscription)})
 	result = append(result, &registration.StorageType{Obj: new(management_v20260801.ServiceGroup)})
 	result = append(result, &registration.StorageType{Obj: new(monitor_v20260401.PipelineGroup)})
+	result = append(result, &registration.StorageType{
+		Obj: new(netapp_v20260801.NetAppAccount),
+		Indexes: []registration.Index{
+			{
+				Key:  ".spec.activeDirectories.password",
+				Func: indexNetappNetAppAccountPassword,
+			},
+			{
+				Key:  ".spec.ldapConfiguration.serverCACertificate",
+				Func: indexNetappNetAppAccountServerCACertificate,
+			},
+			{
+				Key:  ".spec.activeDirectories.serverRootCACertificate",
+				Func: indexNetappNetAppAccountServerRootCACertificate,
+			},
+		},
+		Watches: []registration.Watch{
+			{
+				Type: &v1.Secret{},
+				MakeEventHandler: watchSecretsFactory(
+					[]string{
+						".spec.activeDirectories.password",
+						".spec.activeDirectories.serverRootCACertificate",
+						".spec.ldapConfiguration.serverCACertificate",
+					},
+					&netapp_v20260801.NetAppAccountList{}),
+			},
+		},
+	})
+	result = append(result, &registration.StorageType{Obj: new(netapp_v20260801.NetAppAccountsBackupPolicy)})
+	result = append(result, &registration.StorageType{Obj: new(netapp_v20260801.NetAppAccountsBackupVault)})
+	result = append(result, &registration.StorageType{Obj: new(netapp_v20260801.NetAppAccountsBackupVaultsBackup)})
+	result = append(result, &registration.StorageType{Obj: new(netapp_v20260801.NetAppAccountsCapacityPool)})
+	result = append(result, &registration.StorageType{Obj: new(netapp_v20260801.NetAppAccountsCapacityPoolsVolume)})
+	result = append(result, &registration.StorageType{
+		Obj: new(netapp_v20260801.NetAppAccountsCapacityPoolsVolumesBucket),
+		Indexes: []registration.Index{
+			{
+				Key:  ".spec.server.certificateObject",
+				Func: indexNetappNetAppAccountsCapacityPoolsVolumesBucketCertificateObject,
+			},
+		},
+		Watches: []registration.Watch{
+			{
+				Type: &v1.Secret{},
+				MakeEventHandler: watchSecretsFactory(
+					[]string{
+						".spec.server.certificateObject",
+					},
+					&netapp_v20260801.NetAppAccountsCapacityPoolsVolumesBucketList{}),
+			},
+		},
+	})
+	result = append(result, &registration.StorageType{Obj: new(netapp_v20260801.NetAppAccountsCapacityPoolsVolumesSnapshot)})
+	result = append(result, &registration.StorageType{Obj: new(netapp_v20260801.NetAppAccountsCapacityPoolsVolumesSubvolume)})
+	result = append(result, &registration.StorageType{Obj: new(netapp_v20260801.NetAppAccountsCapacityPoolsVolumesVolumeQuotaRule)})
+	result = append(result, &registration.StorageType{Obj: new(netapp_v20260801.NetAppAccountsSnapshotPolicy)})
+	result = append(result, &registration.StorageType{Obj: new(netapp_v20260801.NetAppAccountsVolumeGroup)})
 	result = append(result, &registration.StorageType{Obj: new(network_v20180501.DnsZonesSOARecord)})
 	result = append(result, &registration.StorageType{Obj: new(network_v20240601.PrivateDnsZonesSOARecord)})
 	result = append(result, &registration.StorageType{Obj: new(network_v20250501.DnsResolverDomainList)})
@@ -5664,6 +5725,34 @@ func getKnownTypes() []*registration.KnownType {
 	result = append(result, &registration.KnownType{Obj: new(management_v20260801s.ServiceGroup)})
 	result = append(result, &registration.KnownType{Obj: new(monitor_v20260401.PipelineGroup)})
 	result = append(result, &registration.KnownType{Obj: new(monitor_v20260401s.PipelineGroup)})
+	result = append(
+		result,
+		&registration.KnownType{Obj: new(netapp_v20260801.NetAppAccount)},
+		&registration.KnownType{Obj: new(netapp_v20260801.NetAppAccountsBackupPolicy)},
+		&registration.KnownType{Obj: new(netapp_v20260801.NetAppAccountsBackupVault)},
+		&registration.KnownType{Obj: new(netapp_v20260801.NetAppAccountsBackupVaultsBackup)},
+		&registration.KnownType{Obj: new(netapp_v20260801.NetAppAccountsCapacityPool)},
+		&registration.KnownType{Obj: new(netapp_v20260801.NetAppAccountsCapacityPoolsVolume)},
+		&registration.KnownType{Obj: new(netapp_v20260801.NetAppAccountsCapacityPoolsVolumesBucket)},
+		&registration.KnownType{Obj: new(netapp_v20260801.NetAppAccountsCapacityPoolsVolumesSnapshot)},
+		&registration.KnownType{Obj: new(netapp_v20260801.NetAppAccountsCapacityPoolsVolumesSubvolume)},
+		&registration.KnownType{Obj: new(netapp_v20260801.NetAppAccountsCapacityPoolsVolumesVolumeQuotaRule)},
+		&registration.KnownType{Obj: new(netapp_v20260801.NetAppAccountsSnapshotPolicy)},
+		&registration.KnownType{Obj: new(netapp_v20260801.NetAppAccountsVolumeGroup)})
+	result = append(
+		result,
+		&registration.KnownType{Obj: new(netapp_v20260801s.NetAppAccount)},
+		&registration.KnownType{Obj: new(netapp_v20260801s.NetAppAccountsBackupPolicy)},
+		&registration.KnownType{Obj: new(netapp_v20260801s.NetAppAccountsBackupVault)},
+		&registration.KnownType{Obj: new(netapp_v20260801s.NetAppAccountsBackupVaultsBackup)},
+		&registration.KnownType{Obj: new(netapp_v20260801s.NetAppAccountsCapacityPool)},
+		&registration.KnownType{Obj: new(netapp_v20260801s.NetAppAccountsCapacityPoolsVolume)},
+		&registration.KnownType{Obj: new(netapp_v20260801s.NetAppAccountsCapacityPoolsVolumesBucket)},
+		&registration.KnownType{Obj: new(netapp_v20260801s.NetAppAccountsCapacityPoolsVolumesSnapshot)},
+		&registration.KnownType{Obj: new(netapp_v20260801s.NetAppAccountsCapacityPoolsVolumesSubvolume)},
+		&registration.KnownType{Obj: new(netapp_v20260801s.NetAppAccountsCapacityPoolsVolumesVolumeQuotaRule)},
+		&registration.KnownType{Obj: new(netapp_v20260801s.NetAppAccountsSnapshotPolicy)},
+		&registration.KnownType{Obj: new(netapp_v20260801s.NetAppAccountsVolumeGroup)})
 	result = append(result, &registration.KnownType{Obj: new(network_v20180501.DnsZonesSOARecord)})
 	result = append(result, &registration.KnownType{Obj: new(network_v20180501s.DnsZonesSOARecord)})
 	result = append(result, &registration.KnownType{Obj: new(network_v20240601.PrivateDnsZonesSOARecord)})
@@ -6497,6 +6586,8 @@ func createScheme() *runtime.Scheme {
 	_ = management_v20260801s.AddToScheme(scheme)
 	_ = monitor_v20260401.AddToScheme(scheme)
 	_ = monitor_v20260401s.AddToScheme(scheme)
+	_ = netapp_v20260801.AddToScheme(scheme)
+	_ = netapp_v20260801s.AddToScheme(scheme)
 	_ = network_v20180501.AddToScheme(scheme)
 	_ = network_v20180501s.AddToScheme(scheme)
 	_ = network_v20240601.AddToScheme(scheme)
@@ -6993,6 +7084,18 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &management_customizations.ManagementGroupsSubscriptionExtension{})
 	result = append(result, &management_customizations.ServiceGroupExtension{})
 	result = append(result, &monitor_customizations.PipelineGroupExtension{})
+	result = append(result, &netapp_customizations.NetAppAccountExtension{})
+	result = append(result, &netapp_customizations.NetAppAccountsBackupPolicyExtension{})
+	result = append(result, &netapp_customizations.NetAppAccountsBackupVaultExtension{})
+	result = append(result, &netapp_customizations.NetAppAccountsBackupVaultsBackupExtension{})
+	result = append(result, &netapp_customizations.NetAppAccountsCapacityPoolExtension{})
+	result = append(result, &netapp_customizations.NetAppAccountsCapacityPoolsVolumeExtension{})
+	result = append(result, &netapp_customizations.NetAppAccountsCapacityPoolsVolumesBucketExtension{})
+	result = append(result, &netapp_customizations.NetAppAccountsCapacityPoolsVolumesSnapshotExtension{})
+	result = append(result, &netapp_customizations.NetAppAccountsCapacityPoolsVolumesSubvolumeExtension{})
+	result = append(result, &netapp_customizations.NetAppAccountsCapacityPoolsVolumesVolumeQuotaRuleExtension{})
+	result = append(result, &netapp_customizations.NetAppAccountsSnapshotPolicyExtension{})
+	result = append(result, &netapp_customizations.NetAppAccountsVolumeGroupExtension{})
 	result = append(result, &network_customizations.ApplicationGatewayExtension{})
 	result = append(result, &network_customizations.ApplicationSecurityGroupsAddressPrefixSetExtension{})
 	result = append(result, &network_customizations.DdosCustomPolicyExtension{})
@@ -12266,6 +12369,68 @@ func indexMachinelearningservicesWorkspacesOnlineEndpointSecondaryKey(rawObj cli
 		return nil
 	}
 	return obj.Spec.Properties.Keys.SecondaryKey.Index()
+}
+
+// indexNetappNetAppAccountPassword an index function for netapp_v20260801.NetAppAccount .spec.activeDirectories.password
+func indexNetappNetAppAccountPassword(rawObj client.Object) []string {
+	obj, ok := rawObj.(*netapp_v20260801.NetAppAccount)
+	if !ok {
+		return nil
+	}
+	var result []string
+	for _, activeDirectoryItem := range obj.Spec.ActiveDirectories {
+		if activeDirectoryItem.Password == nil {
+			continue
+		}
+		result = append(result, activeDirectoryItem.Password.Index()...)
+	}
+	return result
+}
+
+// indexNetappNetAppAccountServerCACertificate an index function for netapp_v20260801.NetAppAccount .spec.ldapConfiguration.serverCACertificate
+func indexNetappNetAppAccountServerCACertificate(rawObj client.Object) []string {
+	obj, ok := rawObj.(*netapp_v20260801.NetAppAccount)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.LdapConfiguration == nil {
+		return nil
+	}
+	if obj.Spec.LdapConfiguration.ServerCACertificate == nil {
+		return nil
+	}
+	return obj.Spec.LdapConfiguration.ServerCACertificate.Index()
+}
+
+// indexNetappNetAppAccountServerRootCACertificate an index function for netapp_v20260801.NetAppAccount .spec.activeDirectories.serverRootCACertificate
+func indexNetappNetAppAccountServerRootCACertificate(rawObj client.Object) []string {
+	obj, ok := rawObj.(*netapp_v20260801.NetAppAccount)
+	if !ok {
+		return nil
+	}
+	var result []string
+	for _, activeDirectoryItem := range obj.Spec.ActiveDirectories {
+		if activeDirectoryItem.ServerRootCACertificate == nil {
+			continue
+		}
+		result = append(result, activeDirectoryItem.ServerRootCACertificate.Index()...)
+	}
+	return result
+}
+
+// indexNetappNetAppAccountsCapacityPoolsVolumesBucketCertificateObject an index function for netapp_v20260801.NetAppAccountsCapacityPoolsVolumesBucket .spec.server.certificateObject
+func indexNetappNetAppAccountsCapacityPoolsVolumesBucketCertificateObject(rawObj client.Object) []string {
+	obj, ok := rawObj.(*netapp_v20260801.NetAppAccountsCapacityPoolsVolumesBucket)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Server == nil {
+		return nil
+	}
+	if obj.Spec.Server.CertificateObject == nil {
+		return nil
+	}
+	return obj.Spec.Server.CertificateObject.Index()
 }
 
 // indexNetworkApplicationGatewayAuthenticationCertificatesData an index function for network_v20260301.ApplicationGateway .spec.authenticationCertificates.data

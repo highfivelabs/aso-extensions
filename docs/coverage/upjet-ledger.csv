@@ -409,6 +409,18 @@ management.azure.hfl.dev/ManagementGroupsSetting,Microsoft.Management/management
 management.azure.hfl.dev/ManagementGroupsSubscription,Microsoft.Management/managementGroups/subscriptions,conformance,azurerm_management_group_subscription_association,true,0,2,0,0,0,1,0,n/a (custom)
 management.azure.hfl.dev/ServiceGroup,Microsoft.Management/serviceGroups,conformance,,no Upjet resource,,,,,,,,
 monitor.azure.hfl.dev/PipelineGroup,Microsoft.Monitor/pipelineGroups,kind test (TestMonitorPipelineGroup),,no Upjet resource,,,,,,,,
+netapp.azure.hfl.dev/NetAppAccount,Microsoft.NetApp/netAppAccounts,conformance,azurerm_netapp_account,true,1,1,0,0,0,2,0,agrees
+netapp.azure.hfl.dev/NetAppAccountsBackupPolicy,Microsoft.NetApp/netAppAccounts/backupPolicies,conformance,azurerm_netapp_backup_policy,false,0,0,0,0,0,0,0,agrees
+netapp.azure.hfl.dev/NetAppAccountsBackupVault,Microsoft.NetApp/netAppAccounts/backupVaults,conformance,azurerm_netapp_backup_vault,false,0,0,0,0,0,0,0,agrees
+netapp.azure.hfl.dev/NetAppAccountsBackupVaultsBackup,Microsoft.NetApp/netAppAccounts/backupVaults/backups,conformance,,no Upjet resource,,,,,,,,
+netapp.azure.hfl.dev/NetAppAccountsCapacityPool,Microsoft.NetApp/netAppAccounts/capacityPools,conformance,azurerm_netapp_pool,true,0,2,0,0,0,1,1,agrees
+netapp.azure.hfl.dev/NetAppAccountsCapacityPoolsVolume,Microsoft.NetApp/netAppAccounts/capacityPools/volumes,conformance,,no Upjet resource,,,,,,,,
+netapp.azure.hfl.dev/NetAppAccountsCapacityPoolsVolumesBucket,Microsoft.NetApp/netAppAccounts/capacityPools/volumes/buckets,conformance,,no Upjet resource,,,,,,,,
+netapp.azure.hfl.dev/NetAppAccountsCapacityPoolsVolumesSnapshot,Microsoft.NetApp/netAppAccounts/capacityPools/volumes/snapshots,conformance,azurerm_netapp_snapshot;azurerm_netapp_volume,true,0,4,0,0,7,3,0,differs
+netapp.azure.hfl.dev/NetAppAccountsCapacityPoolsVolumesSubvolume,Microsoft.NetApp/netAppAccounts/capacityPools/volumes/subvolumes,conformance,,no Upjet resource,,,,,,,,
+netapp.azure.hfl.dev/NetAppAccountsCapacityPoolsVolumesVolumeQuotaRule,Microsoft.NetApp/netAppAccounts/capacityPools/volumes/volumeQuotaRules,conformance,,no Upjet resource,,,,,,,,
+netapp.azure.hfl.dev/NetAppAccountsSnapshotPolicy,Microsoft.NetApp/netAppAccounts/snapshotPolicies,conformance,azurerm_netapp_snapshot_policy,true,0,2,0,0,0,2,1,agrees
+netapp.azure.hfl.dev/NetAppAccountsVolumeGroup,Microsoft.NetApp/netAppAccounts/volumeGroups,conformance,azurerm_netapp_volume_group_oracle,false,0,0,0,0,0,0,0,agrees
 network.azure.hfl.dev/ApplicationGateway,Microsoft.Network/applicationGateways,conformance,azurerm_application_gateway,true,4,1,0,0,0,2,1,agrees
 network.azure.hfl.dev/ApplicationSecurityGroupsAddressPrefixSet,Microsoft.Network/applicationSecurityGroups/addressPrefixSets,conformance,,no Upjet resource,,,,,,,,
 network.azure.hfl.dev/DdosCustomPolicy,Microsoft.Network/ddosCustomPolicies,conformance,,no Upjet resource,,,,,,,,

@@ -1,0 +1,1394 @@
+---
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  annotations:
+    controller-gen.kubebuilder.io/version: v0.19.0
+  name: netappaccountscapacitypoolsvolumes.netapp.azure.hfl.dev
+spec:
+  group: netapp.azure.hfl.dev
+  names:
+    categories:
+    - azure
+    - netapp
+    kind: NetAppAccountsCapacityPoolsVolume
+    listKind: NetAppAccountsCapacityPoolsVolumeList
+    plural: netappaccountscapacitypoolsvolumes
+    singular: netappaccountscapacitypoolsvolume
+  scope: Namespaced
+  versions:
+  - additionalPrinterColumns:
+    - jsonPath: .status.conditions[?(@.type=='Ready')].status
+      name: Ready
+      type: string
+    - jsonPath: .status.conditions[?(@.type=='Ready')].severity
+      name: Severity
+      type: string
+    - jsonPath: .status.conditions[?(@.type=='Ready')].reason
+      name: Reason
+      type: string
+    - jsonPath: .status.conditions[?(@.type=='Ready')].message
+      name: Message
+      type: string
+    name: v20260801
+    schema:
+      openAPIV3Schema:
+        description: |-
+          Generator information:
+          - Generated from: /netapp/resource-manager/Microsoft.NetApp/NetApp/stable/2026-08-01/netapp.json
+          - ARM URI: /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.NetApp/netAppAccounts/{accountName}/capacityPools/{poolName}/volumes/{volumeName}
+        properties:
+          apiVersion:
+            description: |-
+              APIVersion defines the versioned schema of this representation of an object.
+              Servers should convert recognized schemas to the latest internal value, and
+              may reject unrecognized values.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
+            type: string
+          kind:
+            description: |-
+              Kind is a string value representing the REST resource this object represents.
+              Servers may infer this from the endpoint the client submits requests to.
+              Cannot be updated.
+              In CamelCase.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
+            type: string
+          metadata:
+            type: object
+          spec:
+            properties:
+              acceptGrowCapacityPoolForShortTermCloneSplit:
+                description: |-
+                  AcceptGrowCapacityPoolForShortTermCloneSplit: While auto splitting the short term clone volume, if the parent pool does
+                  not have enough space to accommodate the volume after split, it will be automatically resized, which will lead to
+                  increased billing. To accept capacity pool size auto grow and create a short term clone volume, set the property as
+                  accepted.
+                enum:
+                - Accepted
+                - Declined
+                type: string
+              avsDataStore:
+                description: 'AvsDataStore: Specifies whether the volume is enabled
+                  for Azure VMware Solution (AVS) datastore purpose'
+                enum:
+                - Disabled
+                - Enabled
+                type: string
+              azureName:
+                description: |-
+                  AzureName: The name of the resource in Azure. This is often the same as the name of the resource in Kubernetes but it
+                  doesn't have to be.
+                maxLength: 64
+                minLength: 1
+                pattern: ^[a-zA-Z][a-zA-Z0-9\-_]{0,63}$
+                type: string
+              backupReference:
+                description: 'BackupReference: Resource identifier used to identify
+                  the Backup.'
+                properties:
+                  armId:
+                    description: |-
+                      ARMID is a string of the form /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}.
+                      The /resourcegroups/{resourceGroupName} bit is optional as some resources are scoped at the subscription level
+                      ARMID is mutually exclusive with Group, Kind, Namespace and Name.
+                    pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                    type: string
+                  group:
+                    description: Group is the Kubernetes group of the resource.
+                    type: string
+                  kind:
+                    description: Kind is the Kubernetes kind of the resource.
+                    type: string
+                  name:
+                    description: Name is the Kubernetes name of the resource.
+                    type: string
+                type: object
+              breakthroughMode:
+                description: 'BreakthroughMode: Specifies whether the volume operates
+                  in Breakthrough Mode.'
+                enum:
+                - Disabled
+                - Enabled
+                type: string
+              capacityPoolResourceReference:
+                description: 'CapacityPoolResourceReference: Pool Resource Id used
+                  in case of creating a volume through volume group'
+                properties:
+                  armId:
+                    description: |-
+                      ARMID is a string of the form /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}.
+                      The /resourcegroups/{resourceGroupName} bit is optional as some resources are scoped at the subscription level
+                      ARMID is mutually exclusive with Group, Kind, Namespace and Name.
+                    pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                    type: string
+                  group:
+                    description: Group is the Kubernetes group of the resource.
+                    type: string
+                  kind:
+                    description: Kind is the Kubernetes kind of the resource.
+                    type: string
+                  name:
+                    description: Name is the Kubernetes name of the resource.
+                    type: string
+                type: object
+              coolAccess:
+                description: 'CoolAccess: Specifies whether Cool Access(tiering) is
+                  enabled for the volume.'
+                type: boolean
+              coolAccessRetrievalPolicy:
+                description: |-
+                  CoolAccessRetrievalPolicy: coolAccessRetrievalPolicy determines the data retrieval behavior from the cool tier to
+                  standard storage based on the read pattern for cool access enabled volumes. The possible values for this field are:
+                  Default - Data will be pulled from cool tier to standard storage on random reads. This policy is the default.
+                  OnRead - All client-driven data read is pulled from cool tier to standard storage on both sequential and random reads.
+                  Never - No client-driven data is pulled from cool tier to standard storage.
+                enum:
+                - Default
+                - Never
+                - OnRead
+                type: string
+              coolAccessTieringPolicy:
+                description: |-
+                  CoolAccessTieringPolicy: coolAccessTieringPolicy determines which cold data blocks are moved to cool tier. The possible
+                  values for this field are: Auto - Moves cold user data blocks in both the Snapshot copies and the active file system to
+                  the cool tier tier. This policy is the default. SnapshotOnly - Moves user data blocks of the Volume Snapshot copies that
+                  are not associated with the active file system to the cool tier.
+                enum:
+                - Auto
+                - SnapshotOnly
+                type: string
+              coolnessPeriod:
+                description: 'CoolnessPeriod: Specifies the number of days after which
+                  data that is not accessed by clients will be tiered.'
+                maximum: 183
+                minimum: 2
+                type: integer
+              creationToken:
+                description: 'CreationToken: A unique file path for the volume. Used
+                  when creating mount targets'
+                maxLength: 80
+                minLength: 1
+                pattern: ^[a-zA-Z][a-zA-Z0-9\-_]{0,79}$
+                type: string
+              dataProtection:
+                description: 'DataProtection: DataProtection type volumes include
+                  an object containing details of the replication'
+                properties:
+                  backup:
+                    description: 'Backup: Backup Properties'
+                    properties:
+                      backupPolicyReference:
+                        description: 'BackupPolicyReference: Backup Policy Resource
+                          ID'
+                        properties:
+                          armId:
+                            description: |-
+                              ARMID is a string of the form /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}.
+                              The /resourcegroups/{resourceGroupName} bit is optional as some resources are scoped at the subscription level
+                              ARMID is mutually exclusive with Group, Kind, Namespace and Name.
+                            pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                            type: string
+                          group:
+                            description: Group is the Kubernetes group of the resource.
+                            type: string
+                          kind:
+                            description: Kind is the Kubernetes kind of the resource.
+                            type: string
+                          name:
+                            description: Name is the Kubernetes name of the resource.
+                            type: string
+                        type: object
+                      backupVaultReference:
+                        description: 'BackupVaultReference: Backup Vault Resource
+                          ID'
+                        properties:
+                          armId:
+                            description: |-
+                              ARMID is a string of the form /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}.
+                              The /resourcegroups/{resourceGroupName} bit is optional as some resources are scoped at the subscription level
+                              ARMID is mutually exclusive with Group, Kind, Namespace and Name.
+                            pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                            type: string
+                          group:
+                            description: Group is the Kubernetes group of the resource.
+                            type: string
+                          kind:
+                            description: Kind is the Kubernetes kind of the resource.
+                            type: string
+                          name:
+                            description: Name is the Kubernetes name of the resource.
+                            type: string
+                        type: object
+                      policyEnforced:
+                        description: 'PolicyEnforced: Policy Enforced'
+                        type: boolean
+                    type: object
+                  ransomwareProtection:
+                    description: 'RansomwareProtection: Advanced Ransomware Protection
+                      settings'
+                    properties:
+                      desiredRansomwareProtectionState:
+                        description: |-
+                          DesiredRansomwareProtectionState: The desired value of the Advanced Ransomware Protection feature state available to the
+                          volume
+                        enum:
+                        - Disabled
+                        - Enabled
+                        type: string
+                    type: object
+                  replication:
+                    description: 'Replication: Replication properties'
+                    properties:
+                      remotePath:
+                        description: 'RemotePath: The full path to a volume that is
+                          to be migrated into ANF. Required for Migration volumes'
+                        properties:
+                          externalHostName:
+                            description: 'ExternalHostName: The Path to a ONTAP Host'
+                            type: string
+                          serverName:
+                            description: 'ServerName: The name of a server on the
+                              ONTAP Host'
+                            type: string
+                          volumeName:
+                            description: 'VolumeName: The name of a volume on the
+                              server'
+                            type: string
+                        required:
+                        - externalHostName
+                        - serverName
+                        - volumeName
+                        type: object
+                      remoteVolumeRegion:
+                        description: 'RemoteVolumeRegion: The remote region for the
+                          other end of the Volume Replication.'
+                        type: string
+                      remoteVolumeResourceReference:
+                        description: 'RemoteVolumeResourceReference: The resource
+                          ID of the remote volume. Required for cross region and cross
+                          zone replication'
+                        properties:
+                          armId:
+                            description: |-
+                              ARMID is a string of the form /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}.
+                              The /resourcegroups/{resourceGroupName} bit is optional as some resources are scoped at the subscription level
+                              ARMID is mutually exclusive with Group, Kind, Namespace and Name.
+                            pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                            type: string
+                          group:
+                            description: Group is the Kubernetes group of the resource.
+                            type: string
+                          kind:
+                            description: Kind is the Kubernetes kind of the resource.
+                            type: string
+                          name:
+                            description: Name is the Kubernetes name of the resource.
+                            type: string
+                        type: object
+                      replicationSchedule:
+                        description: 'ReplicationSchedule: Schedule'
+                        enum:
+                        - _10minutely
+                        - daily
+                        - hourly
+                        type: string
+                    type: object
+                  snapshot:
+                    description: 'Snapshot: Snapshot properties.'
+                    properties:
+                      snapshotPolicyReference:
+                        description: 'SnapshotPolicyReference: Snapshot Policy ResourceId'
+                        properties:
+                          armId:
+                            description: |-
+                              ARMID is a string of the form /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}.
+                              The /resourcegroups/{resourceGroupName} bit is optional as some resources are scoped at the subscription level
+                              ARMID is mutually exclusive with Group, Kind, Namespace and Name.
+                            pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                            type: string
+                          group:
+                            description: Group is the Kubernetes group of the resource.
+                            type: string
+                          kind:
+                            description: Kind is the Kubernetes kind of the resource.
+                            type: string
+                          name:
+                            description: Name is the Kubernetes name of the resource.
+                            type: string
+                        type: object
+                    type: object
+                  volumeRelocation:
+                    description: 'VolumeRelocation: VolumeRelocation properties'
+                    properties:
+                      relocationRequested:
+                        description: 'RelocationRequested: Has relocation been requested
+                          for this volume'
+                        type: boolean
+                    type: object
+                type: object
+              defaultGroupQuotaInKiBs:
+                description: |-
+                  DefaultGroupQuotaInKiBs: Default group quota for volume in KiBs. If isDefaultQuotaEnabled is set, the minimum value of 4
+                  KiBs applies.
+                type: integer
+              defaultUserQuotaInKiBs:
+                description: |-
+                  DefaultUserQuotaInKiBs: Default user quota for volume in KiBs. If isDefaultQuotaEnabled is set, the minimum value of 4
+                  KiBs applies .
+                type: integer
+              deleteBaseSnapshot:
+                description: |-
+                  DeleteBaseSnapshot: If enabled (true) the snapshot the volume was created from will be automatically deleted after the
+                  volume create operation has finished.  Defaults to false
+                type: boolean
+              enableSubvolumes:
+                description: |-
+                  EnableSubvolumes: Flag indicating whether subvolume operations are enabled on the volume
+                  Deprecated. Subvolume operations and this flag will be removed in a future API version.
+                enum:
+                - Disabled
+                - Enabled
+                type: string
+              encryptionKeySource:
+                description: |-
+                  EncryptionKeySource: Source of key used to encrypt data in volume. Applicable if NetApp account has encryption.keySource
+                  = 'Microsoft.KeyVault'. Possible values (case-insensitive) are: 'Microsoft.NetApp, Microsoft.KeyVault'
+                enum:
+                - Microsoft.KeyVault
+                - Microsoft.NetApp
+                type: string
+              exportPolicy:
+                description: 'ExportPolicy: Set of export policy rules'
+                properties:
+                  rules:
+                    description: 'Rules: Export policy rule'
+                    items:
+                      description: Volume Export Policy Rule
+                      properties:
+                        allowedClients:
+                          description: |-
+                            AllowedClients: Client ingress specification as comma separated string with IPv4 CIDRs, IPv4 host addresses and host
+                            names
+                          type: string
+                        chownMode:
+                          description: |-
+                            ChownMode: This parameter specifies who is authorized to change the ownership of a file. restricted - Only root user can
+                            change the ownership of the file. unrestricted - Non-root users can change ownership of files that they own.
+                          enum:
+                          - Restricted
+                          - Unrestricted
+                          type: string
+                        cifs:
+                          description: 'Cifs: Allows CIFS protocol'
+                          type: boolean
+                        hasRootAccess:
+                          description: 'HasRootAccess: Has root access to volume'
+                          type: boolean
+                        kerberos5ReadOnly:
+                          description: 'Kerberos5ReadOnly: Kerberos5 Read only access.
+                            To be use with swagger version 2020-05-01 or later'
+                          type: boolean
+                        kerberos5ReadWrite:
+                          description: 'Kerberos5ReadWrite: Kerberos5 Read and write
+                            access. To be use with swagger version 2020-05-01 or later'
+                          type: boolean
+                        kerberos5iReadOnly:
+                          description: 'Kerberos5IReadOnly: Kerberos5i Read only access.
+                            To be use with swagger version 2020-05-01 or later'
+                          type: boolean
+                        kerberos5iReadWrite:
+                          description: 'Kerberos5IReadWrite: Kerberos5i Read and write
+                            access. To be use with swagger version 2020-05-01 or later'
+                          type: boolean
+                        kerberos5pReadOnly:
+                          description: 'Kerberos5PReadOnly: Kerberos5p Read only access.
+                            To be use with swagger version 2020-05-01 or later'
+                          type: boolean
+                        kerberos5pReadWrite:
+                          description: 'Kerberos5PReadWrite: Kerberos5p Read and write
+                            access. To be use with swagger version 2020-05-01 or later'
+                          type: boolean
+                        nfsv3:
+                          description: 'Nfsv3: Allows NFSv3 protocol. Enable only
+                            for NFSv3 type volumes'
+                          type: boolean
+                        nfsv41:
+                          description: 'Nfsv41: Allows NFSv4.1 protocol. Enable only
+                            for NFSv4.1 type volumes'
+                          type: boolean
+                        ruleIndex:
+                          description: 'RuleIndex: Order index'
+                          type: integer
+                        unixReadOnly:
+                          description: 'UnixReadOnly: Read only access'
+                          type: boolean
+                        unixReadWrite:
+                          description: 'UnixReadWrite: Read and write access'
+                          type: boolean
+                      type: object
+                    type: array
+                type: object
+              isDefaultQuotaEnabled:
+                description: 'IsDefaultQuotaEnabled: Specifies if default quota is
+                  enabled for the volume.'
+                type: boolean
+              isLargeVolume:
+                description: 'IsLargeVolume: Specifies whether volume is a Large Volume
+                  or Regular Volume.'
+                type: boolean
+              kerberosEnabled:
+                description: 'KerberosEnabled: Describe if a volume is KerberosEnabled.
+                  To be use with swagger version 2020-05-01 or later'
+                type: boolean
+              keyVaultPrivateEndpointResourceReference:
+                description: |-
+                  KeyVaultPrivateEndpointResourceReference: The resource ID of private endpoint for KeyVault. It must reside in the same
+                  VNET as the volume. Only applicable if encryptionKeySource = 'Microsoft.KeyVault'.
+                properties:
+                  armId:
+                    description: |-
+                      ARMID is a string of the form /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}.
+                      The /resourcegroups/{resourceGroupName} bit is optional as some resources are scoped at the subscription level
+                      ARMID is mutually exclusive with Group, Kind, Namespace and Name.
+                    pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                    type: string
+                  group:
+                    description: Group is the Kubernetes group of the resource.
+                    type: string
+                  kind:
+                    description: Kind is the Kubernetes kind of the resource.
+                    type: string
+                  name:
+                    description: Name is the Kubernetes name of the resource.
+                    type: string
+                type: object
+              ldapEnabled:
+                description: 'LdapEnabled: Specifies whether LDAP is enabled or not
+                  for a given NFS volume.'
+                type: boolean
+              location:
+                description: 'Location: The geo-location where the resource lives'
+                type: string
+              networkFeatures:
+                description: 'NetworkFeatures: The original value of the network features
+                  type available to the volume at the time it was created.'
+                enum:
+                - Basic
+                - Basic_Standard
+                - Standard
+                - Standard_Basic
+                type: string
+              operatorSpec:
+                description: |-
+                  OperatorSpec: The specification for configuring operator behavior. This field is interpreted by the operator and not
+                  passed directly to Azure
+                properties:
+                  configMapExpressions:
+                    description: 'ConfigMapExpressions: configures where to place
+                      operator written dynamic ConfigMaps (created with CEL expressions).'
+                    items:
+                      description: |-
+                        DestinationExpression is a CEL expression and a destination to store the result in. The destination may
+                        be a secret or a configmap. The value of the expression is stored at the specified location in
+                        the destination.
+                      properties:
+                        annotations:
+                          additionalProperties:
+                            type: string
+                          description: Annotations is an optional set of annotations
+                            to apply to the destination resource.
+                          type: object
+                        key:
+                          description: |-
+                            Key is the key in the ConfigMap or Secret being written to. If the CEL expression in Value returns a string
+                            this is required to identify what key to write to. If the CEL expression in Value returns a map[string]string
+                            Key must not be set, instead the keys written will be determined dynamically based on the keys of the resulting
+                            map[string]string.
+                          type: string
+                        labels:
+                          additionalProperties:
+                            type: string
+                          description: Labels is an optional set of labels to apply
+                            to the destination resource.
+                          type: object
+                        name:
+                          description: |-
+                            Name is the name of the Kubernetes configmap or secret to write to.
+                            The configmap or secret will be created in the same namespace as the resource.
+                          type: string
+                        value:
+                          description: |-
+                            Value is a CEL expression. The CEL expression may return a string or a map[string]string. For more information
+                            on CEL in ASO see https://azure.github.io/azure-service-operator/guide/expressions/
+                          type: string
+                      required:
+                      - name
+                      - value
+                      type: object
+                    type: array
+                  secretExpressions:
+                    description: 'SecretExpressions: configures where to place operator
+                      written dynamic secrets (created with CEL expressions).'
+                    items:
+                      description: |-
+                        DestinationExpression is a CEL expression and a destination to store the result in. The destination may
+                        be a secret or a configmap. The value of the expression is stored at the specified location in
+                        the destination.
+                      properties:
+                        annotations:
+                          additionalProperties:
+                            type: string
+                          description: Annotations is an optional set of annotations
+                            to apply to the destination resource.
+                          type: object
+                        key:
+                          description: |-
+                            Key is the key in the ConfigMap or Secret being written to. If the CEL expression in Value returns a string
+                            this is required to identify what key to write to. If the CEL expression in Value returns a map[string]string
+                            Key must not be set, instead the keys written will be determined dynamically based on the keys of the resulting
+                            map[string]string.
+                          type: string
+                        labels:
+                          additionalProperties:
+                            type: string
+                          description: Labels is an optional set of labels to apply
+                            to the destination resource.
+                          type: object
+                        name:
+                          description: |-
+                            Name is the name of the Kubernetes configmap or secret to write to.
+                            The configmap or secret will be created in the same namespace as the resource.
+                          type: string
+                        value:
+                          description: |-
+                            Value is a CEL expression. The CEL expression may return a string or a map[string]string. For more information
+                            on CEL in ASO see https://azure.github.io/azure-service-operator/guide/expressions/
+                          type: string
+                      required:
+                      - name
+                      - value
+                      type: object
+                    type: array
+                type: object
+              owner:
+                description: |-
+                  Owner: The owner of the resource. The owner controls where the resource goes when it is deployed. The owner also
+                  controls the resources lifecycle. When the owner is deleted the resource will also be deleted. Owner is expected to be a
+                  reference to a netapp.azure.hfl.dev/NetAppAccountsCapacityPool resource
+                properties:
+                  armId:
+                    pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                    type: string
+                  name:
+                    description: This is the name of the Kubernetes resource to reference.
+                    type: string
+                type: object
+                x-kubernetes-validations:
+                - message: set exactly one of name and armId
+                  rule: has(self.name) != has(self.armId)
+              placementRules:
+                description: 'PlacementRules: Application specific placement rules
+                  for the particular volume'
+                items:
+                  description: Application specific parameters for the placement of
+                    volumes in the volume group
+                  properties:
+                    key:
+                      description: 'Key: Key for an application specific parameter
+                        for the placement of volumes in the volume group'
+                      type: string
+                    value:
+                      description: 'Value: Value for an application specific parameter
+                        for the placement of volumes in the volume group'
+                      type: string
+                  required:
+                  - key
+                  - value
+                  type: object
+                type: array
+              protocolTypes:
+                description: |-
+                  ProtocolTypes: Specify the protocol types for the volume. Supported values are NFSv3, NFSv4.1, and CIFS. For SMB
+                  volumes, specify CIFS.
+                  The value SMB isn't supported in the protocolTypes property. Default: NFSv3
+                items:
+                  type: string
+                type: array
+              proximityPlacementGroupReference:
+                description: 'ProximityPlacementGroupReference: Proximity placement
+                  group associated with the volume'
+                properties:
+                  armId:
+                    description: |-
+                      ARMID is a string of the form /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}.
+                      The /resourcegroups/{resourceGroupName} bit is optional as some resources are scoped at the subscription level
+                      ARMID is mutually exclusive with Group, Kind, Namespace and Name.
+                    pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                    type: string
+                  group:
+                    description: Group is the Kubernetes group of the resource.
+                    type: string
+                  kind:
+                    description: Kind is the Kubernetes kind of the resource.
+                    type: string
+                  name:
+                    description: Name is the Kubernetes name of the resource.
+                    type: string
+                type: object
+              securityStyle:
+                description: 'SecurityStyle: The security style of volume, default
+                  unix, defaults to ntfs for dual protocol or CIFS protocol'
+                enum:
+                - ntfs
+                - unix
+                type: string
+              serviceLevel:
+                description: 'ServiceLevel: The service level of the file system'
+                enum:
+                - Flexible
+                - Premium
+                - Standard
+                - StandardZRS
+                - Ultra
+                type: string
+              smbAccessBasedEnumeration:
+                description: |-
+                  SmbAccessBasedEnumeration: Enables access-based enumeration share property for SMB Shares. Only applicable for
+                  SMB/DualProtocol volume
+                enum:
+                - Disabled
+                - Enabled
+                type: string
+              smbContinuouslyAvailable:
+                description: 'SmbContinuouslyAvailable: Enables continuously available
+                  share property for smb volume. Only applicable for SMB volume'
+                type: boolean
+              smbEncryption:
+                description: |-
+                  SmbEncryption: Enables encryption for in-flight smb3 data. Only applicable for SMB/DualProtocol volume. To be used with
+                  swagger version 2020-08-01 or later
+                type: boolean
+              smbNonBrowsable:
+                description: 'SmbNonBrowsable: Enables non-browsable property for
+                  SMB Shares. Only applicable for SMB/DualProtocol volume'
+                enum:
+                - Disabled
+                - Enabled
+                type: string
+              snapshotDirectoryVisible:
+                description: |-
+                  SnapshotDirectoryVisible: If enabled (true) the volume will contain a read-only snapshot directory which provides access
+                  to each of the volume's snapshots (defaults to true).
+                type: boolean
+              snapshotReference:
+                description: 'SnapshotReference: Resource identifier used to identify
+                  the Snapshot.'
+                properties:
+                  armId:
+                    description: |-
+                      ARMID is a string of the form /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}.
+                      The /resourcegroups/{resourceGroupName} bit is optional as some resources are scoped at the subscription level
+                      ARMID is mutually exclusive with Group, Kind, Namespace and Name.
+                    pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                    type: string
+                  group:
+                    description: Group is the Kubernetes group of the resource.
+                    type: string
+                  kind:
+                    description: Kind is the Kubernetes kind of the resource.
+                    type: string
+                  name:
+                    description: Name is the Kubernetes name of the resource.
+                    type: string
+                type: object
+              subnetReference:
+                description: 'SubnetReference: The Azure Resource URI for a delegated
+                  subnet. Must have the delegation Microsoft.NetApp/volumes'
+                properties:
+                  armId:
+                    description: |-
+                      ARMID is a string of the form /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}.
+                      The /resourcegroups/{resourceGroupName} bit is optional as some resources are scoped at the subscription level
+                      ARMID is mutually exclusive with Group, Kind, Namespace and Name.
+                    pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                    type: string
+                  group:
+                    description: Group is the Kubernetes group of the resource.
+                    type: string
+                  kind:
+                    description: Kind is the Kubernetes kind of the resource.
+                    type: string
+                  name:
+                    description: Name is the Kubernetes name of the resource.
+                    type: string
+                type: object
+              tags:
+                additionalProperties:
+                  type: string
+                description: 'Tags: Resource tags.'
+                type: object
+              throughputMibps:
+                description: |-
+                  ThroughputMibps: Maximum throughput in MiB/s that can be achieved by this volume and this will be accepted as input only
+                  for manual qosType volume
+                type: number
+              unixPermissions:
+                description: |-
+                  UnixPermissions: UNIX permissions for NFS volume accepted in octal 4 digit format. First digit selects the set user
+                  ID(4), set group ID (2) and sticky (1) attributes. Second digit selects permission for the owner of the file: read (4),
+                  write (2) and execute (1). Third selects permissions for other users in the same group. the fourth for other users not
+                  in the group. 0755 - gives read/write/execute permissions to owner and read/execute to group and other users.
+                maxLength: 4
+                minLength: 4
+                type: string
+              usageThreshold:
+                description: |-
+                  UsageThreshold: Maximum storage quota allowed for a file system in bytes. This is a soft quota used for alerting only.
+                  For regular volumes, valid values are in the range 50GiB to 100TiB. For large volumes, valid values are in the range
+                  100TiB to 500TiB, and on an exceptional basis, from to 2400GiB to 2400TiB. Values expressed in bytes as multiples of 1
+                  GiB.
+                maximum: 2638827906662400
+                minimum: 53687091200
+                type: integer
+              volumeSpecName:
+                description: |-
+                  VolumeSpecName: Volume spec name is the application specific designation or identifier for the particular volume in a
+                  volume group for e.g. data, log
+                type: string
+              volumeType:
+                description: |-
+                  VolumeType: What type of volume is this. For destination volumes in Cross Region Replication, set type to
+                  DataProtection. For creating clone volume, set type to ShortTermClone
+                type: string
+              zones:
+                description: 'Zones: The availability zones.'
+                items:
+                  type: string
+                type: array
+            required:
+            - creationToken
+            - location
+            - owner
+            - subnetReference
+            - usageThreshold
+            type: object
+          status:
+            properties:
+              acceptGrowCapacityPoolForShortTermCloneSplit:
+                description: |-
+                  AcceptGrowCapacityPoolForShortTermCloneSplit: While auto splitting the short term clone volume, if the parent pool does
+                  not have enough space to accommodate the volume after split, it will be automatically resized, which will lead to
+                  increased billing. To accept capacity pool size auto grow and create a short term clone volume, set the property as
+                  accepted.
+                type: string
+              actualThroughputMibps:
+                description: 'ActualThroughputMibps: Actual throughput in MiB/s for
+                  auto qosType volumes calculated based on size and serviceLevel'
+                type: number
+              avsDataStore:
+                description: 'AvsDataStore: Specifies whether the volume is enabled
+                  for Azure VMware Solution (AVS) datastore purpose'
+                type: string
+              backupId:
+                description: 'BackupId: Resource identifier used to identify the Backup.'
+                type: string
+              baremetalTenantId:
+                description: 'BaremetalTenantId: Unique Baremetal Tenant Identifier.'
+                type: string
+              breakthroughMode:
+                description: 'BreakthroughMode: Specifies whether the volume operates
+                  in Breakthrough Mode.'
+                type: string
+              capacityPoolResourceId:
+                description: 'CapacityPoolResourceId: Pool Resource Id used in case
+                  of creating a volume through volume group'
+                type: string
+              cloneProgress:
+                description: |-
+                  CloneProgress: When a volume is being restored from another volume's snapshot, will show the percentage completion of
+                  this cloning process. When this value is empty/null there is no cloning process currently happening on this volume. This
+                  value will update every 5 minutes during cloning.
+                type: integer
+              conditions:
+                description: 'Conditions: The observed state of the resource'
+                items:
+                  description: Condition defines an extension to status (an observation)
+                    of a resource
+                  properties:
+                    lastTransitionTime:
+                      description: LastTransitionTime is the last time the condition
+                        transitioned from one status to another.
+                      format: date-time
+                      type: string
+                    message:
+                      description: Message is a human readable message indicating
+                        details about the transition. This field may be empty.
+                      type: string
+                    observedGeneration:
+                      description: |-
+                        ObservedGeneration is the .metadata.generation that the condition was set based upon. For instance, if
+                        .metadata.generation is currently 12, but the .status.condition[x].observedGeneration is 9, the condition is out of date
+                        with respect to the current state of the instance.
+                      format: int64
+                      type: integer
+                    reason:
+                      description: |-
+                        Reason for the condition's last transition.
+                        Reasons are upper CamelCase (PascalCase) with no spaces. A reason is always provided, this field will not be empty.
+                      type: string
+                    severity:
+                      description: |-
+                        Severity with which to treat failures of this type of condition.
+                        For conditions which have positive polarity (Status == True is their normal/healthy state), this will be omitted when Status == True
+                        For conditions which have negative polarity (Status == False is their normal/healthy state), this will be omitted when Status == False.
+                        This is omitted in all cases when Status == Unknown
+                      type: string
+                    status:
+                      description: Status of the condition, one of True, False, or
+                        Unknown.
+                      type: string
+                    type:
+                      description: Type of condition.
+                      type: string
+                  required:
+                  - lastTransitionTime
+                  - reason
+                  - status
+                  - type
+                  type: object
+                type: array
+              coolAccess:
+                description: 'CoolAccess: Specifies whether Cool Access(tiering) is
+                  enabled for the volume.'
+                type: boolean
+              coolAccessRetrievalPolicy:
+                description: |-
+                  CoolAccessRetrievalPolicy: coolAccessRetrievalPolicy determines the data retrieval behavior from the cool tier to
+                  standard storage based on the read pattern for cool access enabled volumes. The possible values for this field are:
+                  Default - Data will be pulled from cool tier to standard storage on random reads. This policy is the default.
+                  OnRead - All client-driven data read is pulled from cool tier to standard storage on both sequential and random reads.
+                  Never - No client-driven data is pulled from cool tier to standard storage.
+                type: string
+              coolAccessTieringPolicy:
+                description: |-
+                  CoolAccessTieringPolicy: coolAccessTieringPolicy determines which cold data blocks are moved to cool tier. The possible
+                  values for this field are: Auto - Moves cold user data blocks in both the Snapshot copies and the active file system to
+                  the cool tier tier. This policy is the default. SnapshotOnly - Moves user data blocks of the Volume Snapshot copies that
+                  are not associated with the active file system to the cool tier.
+                type: string
+              coolnessPeriod:
+                description: 'CoolnessPeriod: Specifies the number of days after which
+                  data that is not accessed by clients will be tiered.'
+                type: integer
+              creationToken:
+                description: 'CreationToken: A unique file path for the volume. Used
+                  when creating mount targets'
+                type: string
+              dataProtection:
+                description: 'DataProtection: DataProtection type volumes include
+                  an object containing details of the replication'
+                properties:
+                  backup:
+                    description: 'Backup: Backup Properties'
+                    properties:
+                      backupPolicyId:
+                        description: 'BackupPolicyId: Backup Policy Resource ID'
+                        type: string
+                      backupVaultId:
+                        description: 'BackupVaultId: Backup Vault Resource ID'
+                        type: string
+                      policyEnforced:
+                        description: 'PolicyEnforced: Policy Enforced'
+                        type: boolean
+                    type: object
+                  ransomwareProtection:
+                    description: 'RansomwareProtection: Advanced Ransomware Protection
+                      settings'
+                    properties:
+                      actualRansomwareProtectionState:
+                        description: |-
+                          ActualRansomwareProtectionState: The actual state of the Advanced Ransomware Protection feature currently active on the
+                          volume
+                        type: string
+                      desiredRansomwareProtectionState:
+                        description: |-
+                          DesiredRansomwareProtectionState: The desired value of the Advanced Ransomware Protection feature state available to the
+                          volume
+                        type: string
+                    type: object
+                  replication:
+                    description: 'Replication: Replication properties'
+                    properties:
+                      destinationReplications:
+                        description: 'DestinationReplications: A list of destination
+                          replications'
+                        items:
+                          description: Destination replication properties
+                          properties:
+                            region:
+                              description: 'Region: The remote region for the destination
+                                volume.'
+                              type: string
+                            replicationType:
+                              description: 'ReplicationType: Indicates whether the
+                                replication is cross zone or cross region.'
+                              type: string
+                            resourceId:
+                              description: 'ResourceId: The resource ID of the remote
+                                volume'
+                              type: string
+                            zone:
+                              description: 'Zone: The remote zone for the destination
+                                volume.'
+                              type: string
+                          type: object
+                        type: array
+                      endpointType:
+                        description: 'EndpointType: Indicates whether the local volume
+                          is the source or destination for the Volume Replication'
+                        type: string
+                      externalReplicationSetupInfo:
+                        description: |-
+                          ExternalReplicationSetupInfo: Contains human-readable instructions on what the next step is to finish the external
+                          replication setup.
+                        type: string
+                      externalReplicationSetupStatus:
+                        description: |-
+                          ExternalReplicationSetupStatus: Property that only applies to external replications. Provides a machine-readable value
+                          for the status of the external replication setup.
+                        type: string
+                      mirrorState:
+                        description: |-
+                          MirrorState: The mirror state property describes the current status of data replication for a replication. It provides
+                          insight into whether the data is actively being mirrored, if the replication process has been paused, or if it has yet
+                          to be initialized.
+                        type: string
+                      relationshipStatus:
+                        description: 'RelationshipStatus: The status of the Volume
+                          Replication'
+                        type: string
+                      remotePath:
+                        description: 'RemotePath: The full path to a volume that is
+                          to be migrated into ANF. Required for Migration volumes'
+                        properties:
+                          externalHostName:
+                            description: 'ExternalHostName: The Path to a ONTAP Host'
+                            type: string
+                          serverName:
+                            description: 'ServerName: The name of a server on the
+                              ONTAP Host'
+                            type: string
+                          volumeName:
+                            description: 'VolumeName: The name of a volume on the
+                              server'
+                            type: string
+                        type: object
+                      remoteVolumeRegion:
+                        description: 'RemoteVolumeRegion: The remote region for the
+                          other end of the Volume Replication.'
+                        type: string
+                      remoteVolumeResourceId:
+                        description: 'RemoteVolumeResourceId: The resource ID of the
+                          remote volume. Required for cross region and cross zone
+                          replication'
+                        type: string
+                      replicationId:
+                        description: 'ReplicationId: Id'
+                        type: string
+                      replicationSchedule:
+                        description: 'ReplicationSchedule: Schedule'
+                        type: string
+                    type: object
+                  snapshot:
+                    description: 'Snapshot: Snapshot properties.'
+                    properties:
+                      snapshotPolicyId:
+                        description: 'SnapshotPolicyId: Snapshot Policy ResourceId'
+                        type: string
+                    type: object
+                  volumeRelocation:
+                    description: 'VolumeRelocation: VolumeRelocation properties'
+                    properties:
+                      readyToBeFinalized:
+                        description: 'ReadyToBeFinalized: Has relocation finished
+                          and is ready to be cleaned up'
+                        type: boolean
+                      relocationRequested:
+                        description: 'RelocationRequested: Has relocation been requested
+                          for this volume'
+                        type: boolean
+                    type: object
+                type: object
+              dataStoreResourceId:
+                description: 'DataStoreResourceId: Data store resource unique identifier'
+                items:
+                  type: string
+                type: array
+              defaultGroupQuotaInKiBs:
+                description: |-
+                  DefaultGroupQuotaInKiBs: Default group quota for volume in KiBs. If isDefaultQuotaEnabled is set, the minimum value of 4
+                  KiBs applies.
+                type: integer
+              defaultUserQuotaInKiBs:
+                description: |-
+                  DefaultUserQuotaInKiBs: Default user quota for volume in KiBs. If isDefaultQuotaEnabled is set, the minimum value of 4
+                  KiBs applies .
+                type: integer
+              deleteBaseSnapshot:
+                description: |-
+                  DeleteBaseSnapshot: If enabled (true) the snapshot the volume was created from will be automatically deleted after the
+                  volume create operation has finished.  Defaults to false
+                type: boolean
+              effectiveNetworkFeatures:
+                description: |-
+                  EffectiveNetworkFeatures: The effective value of the network features type available to the volume, or current effective
+                  state of update.
+                type: string
+              enableSubvolumes:
+                description: |-
+                  EnableSubvolumes: Flag indicating whether subvolume operations are enabled on the volume
+                  Deprecated. Subvolume operations and this flag will be removed in a future API version.
+                type: string
+              encrypted:
+                description: 'Encrypted: Specifies if the volume is encrypted or not.
+                  Only available on volumes created or updated after 2022-01-01.'
+                type: boolean
+              encryptionKeySource:
+                description: |-
+                  EncryptionKeySource: Source of key used to encrypt data in volume. Applicable if NetApp account has encryption.keySource
+                  = 'Microsoft.KeyVault'. Possible values (case-insensitive) are: 'Microsoft.NetApp, Microsoft.KeyVault'
+                type: string
+              etag:
+                description: |-
+                  Etag: "If etag is provided in the response body, it may also be provided as a header per the normal etag convention.
+                  Entity tags are used for comparing two or more entities from the same requested resource. HTTP/1.1 uses entity tags in
+                  the etag (section 14.19), If-Match (section 14.24), If-None-Match (section 14.26), and If-Range (section 14.27) header
+                  fields.")
+                type: string
+              exportPolicy:
+                description: 'ExportPolicy: Set of export policy rules'
+                properties:
+                  rules:
+                    description: 'Rules: Export policy rule'
+                    items:
+                      description: Volume Export Policy Rule
+                      properties:
+                        allowedClients:
+                          description: |-
+                            AllowedClients: Client ingress specification as comma separated string with IPv4 CIDRs, IPv4 host addresses and host
+                            names
+                          type: string
+                        chownMode:
+                          description: |-
+                            ChownMode: This parameter specifies who is authorized to change the ownership of a file. restricted - Only root user can
+                            change the ownership of the file. unrestricted - Non-root users can change ownership of files that they own.
+                          type: string
+                        cifs:
+                          description: 'Cifs: Allows CIFS protocol'
+                          type: boolean
+                        hasRootAccess:
+                          description: 'HasRootAccess: Has root access to volume'
+                          type: boolean
+                        kerberos5ReadOnly:
+                          description: 'Kerberos5ReadOnly: Kerberos5 Read only access.
+                            To be use with swagger version 2020-05-01 or later'
+                          type: boolean
+                        kerberos5ReadWrite:
+                          description: 'Kerberos5ReadWrite: Kerberos5 Read and write
+                            access. To be use with swagger version 2020-05-01 or later'
+                          type: boolean
+                        kerberos5iReadOnly:
+                          description: 'Kerberos5IReadOnly: Kerberos5i Read only access.
+                            To be use with swagger version 2020-05-01 or later'
+                          type: boolean
+                        kerberos5iReadWrite:
+                          description: 'Kerberos5IReadWrite: Kerberos5i Read and write
+                            access. To be use with swagger version 2020-05-01 or later'
+                          type: boolean
+                        kerberos5pReadOnly:
+                          description: 'Kerberos5PReadOnly: Kerberos5p Read only access.
+                            To be use with swagger version 2020-05-01 or later'
+                          type: boolean
+                        kerberos5pReadWrite:
+                          description: 'Kerberos5PReadWrite: Kerberos5p Read and write
+                            access. To be use with swagger version 2020-05-01 or later'
+                          type: boolean
+                        nfsv3:
+                          description: 'Nfsv3: Allows NFSv3 protocol. Enable only
+                            for NFSv3 type volumes'
+                          type: boolean
+                        nfsv41:
+                          description: 'Nfsv41: Allows NFSv4.1 protocol. Enable only
+                            for NFSv4.1 type volumes'
+                          type: boolean
+                        ruleIndex:
+                          description: 'RuleIndex: Order index'
+                          type: integer
+                        unixReadOnly:
+                          description: 'UnixReadOnly: Read only access'
+                          type: boolean
+                        unixReadWrite:
+                          description: 'UnixReadWrite: Read and write access'
+                          type: boolean
+                      type: object
+                    type: array
+                type: object
+              fileAccessLogs:
+                description: |-
+                  FileAccessLogs: Flag indicating whether file access logs are enabled for the volume, based on active diagnostic settings
+                  present on the volume.
+                type: string
+              fileSystemId:
+                description: 'FileSystemId: Unique FileSystem Identifier.'
+                type: string
+              id:
+                description: |-
+                  Id: Fully qualified resource ID for the resource. E.g.
+                  "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}"
+                type: string
+              inheritedSizeInBytes:
+                description: 'InheritedSizeInBytes: Space shared by short term clone
+                  volume with parent volume in bytes.'
+                type: integer
+              isDefaultQuotaEnabled:
+                description: 'IsDefaultQuotaEnabled: Specifies if default quota is
+                  enabled for the volume.'
+                type: boolean
+              isLargeVolume:
+                description: 'IsLargeVolume: Specifies whether volume is a Large Volume
+                  or Regular Volume.'
+                type: boolean
+              isRestoring:
+                description: 'IsRestoring: Restoring'
+                type: boolean
+              kerberosEnabled:
+                description: 'KerberosEnabled: Describe if a volume is KerberosEnabled.
+                  To be use with swagger version 2020-05-01 or later'
+                type: boolean
+              keyVaultPrivateEndpointResourceId:
+                description: |-
+                  KeyVaultPrivateEndpointResourceId: The resource ID of private endpoint for KeyVault. It must reside in the same VNET as
+                  the volume. Only applicable if encryptionKeySource = 'Microsoft.KeyVault'.
+                type: string
+              ldapEnabled:
+                description: 'LdapEnabled: Specifies whether LDAP is enabled or not
+                  for a given NFS volume.'
+                type: boolean
+              location:
+                description: 'Location: The geo-location where the resource lives'
+                type: string
+              maximumNumberOfFiles:
+                description: |-
+                  MaximumNumberOfFiles: Maximum number of files allowed. Needs a service request in order to be changed. Only allowed to
+                  be changed if volume quota is more than 4TiB.
+                type: integer
+              mountTargets:
+                description: 'MountTargets: List of mount targets'
+                items:
+                  description: Mount target properties
+                  properties:
+                    fileSystemId:
+                      description: 'FileSystemId: UUID v4 used to identify the MountTarget'
+                      type: string
+                    ipAddress:
+                      description: 'IpAddress: The mount target''s IPv4 address'
+                      type: string
+                    mountTargetId:
+                      description: 'MountTargetId: UUID v4 used to identify the MountTarget'
+                      type: string
+                    smbServerFqdn:
+                      description: 'SmbServerFqdn: The SMB server''s Fully Qualified
+                        Domain Name, FQDN'
+                      type: string
+                  type: object
+                type: array
+              name:
+                description: 'Name: The name of the resource'
+                type: string
+              networkFeatures:
+                description: 'NetworkFeatures: The original value of the network features
+                  type available to the volume at the time it was created.'
+                type: string
+              networkSiblingSetId:
+                description: 'NetworkSiblingSetId: Network Sibling Set ID for the
+                  the group of volumes sharing networking resources.'
+                type: string
+              originatingResourceId:
+                description: 'OriginatingResourceId: Id of the snapshot or backup
+                  that the volume is restored from.'
+                type: string
+              placementRules:
+                description: 'PlacementRules: Application specific placement rules
+                  for the particular volume'
+                items:
+                  description: Application specific parameters for the placement of
+                    volumes in the volume group
+                  properties:
+                    key:
+                      description: 'Key: Key for an application specific parameter
+                        for the placement of volumes in the volume group'
+                      type: string
+                    value:
+                      description: 'Value: Value for an application specific parameter
+                        for the placement of volumes in the volume group'
+                      type: string
+                  type: object
+                type: array
+              protocolTypes:
+                description: |-
+                  ProtocolTypes: Specify the protocol types for the volume. Supported values are NFSv3, NFSv4.1, and CIFS. For SMB
+                  volumes, specify CIFS.
+                  The value SMB isn't supported in the protocolTypes property. Default: NFSv3
+                items:
+                  type: string
+                type: array
+              provisionedAvailabilityZone:
+                description: |-
+                  ProvisionedAvailabilityZone: The availability zone where the volume is provisioned. This refers to the logical
+                  availability zone where the volume resides.
+                type: string
+              provisioningState:
+                description: 'ProvisioningState: Azure lifecycle management'
+                type: string
+              proximityPlacementGroup:
+                description: 'ProximityPlacementGroup: Proximity placement group associated
+                  with the volume'
+                type: string
+              securityStyle:
+                description: 'SecurityStyle: The security style of volume, default
+                  unix, defaults to ntfs for dual protocol or CIFS protocol'
+                type: string
+              serviceLevel:
+                description: 'ServiceLevel: The service level of the file system'
+                type: string
+              smbAccessBasedEnumeration:
+                description: |-
+                  SmbAccessBasedEnumeration: Enables access-based enumeration share property for SMB Shares. Only applicable for
+                  SMB/DualProtocol volume
+                type: string
+              smbContinuouslyAvailable:
+                description: 'SmbContinuouslyAvailable: Enables continuously available
+                  share property for smb volume. Only applicable for SMB volume'
+                type: boolean
+              smbEncryption:
+                description: |-
+                  SmbEncryption: Enables encryption for in-flight smb3 data. Only applicable for SMB/DualProtocol volume. To be used with
+                  swagger version 2020-08-01 or later
+                type: boolean
+              smbNonBrowsable:
+                description: 'SmbNonBrowsable: Enables non-browsable property for
+                  SMB Shares. Only applicable for SMB/DualProtocol volume'
+                type: string
+              snapshotDirectoryVisible:
+                description: |-
+                  SnapshotDirectoryVisible: If enabled (true) the volume will contain a read-only snapshot directory which provides access
+                  to each of the volume's snapshots (defaults to true).
+                type: boolean
+              snapshotId:
+                description: 'SnapshotId: Resource identifier used to identify the
+                  Snapshot.'
+                type: string
+              storageToNetworkProximity:
+                description: 'StorageToNetworkProximity: Provides storage to network
+                  proximity information for the volume.'
+                type: string
+              subnetId:
+                description: 'SubnetId: The Azure Resource URI for a delegated subnet.
+                  Must have the delegation Microsoft.NetApp/volumes'
+                type: string
+              systemData:
+                description: 'SystemData: Azure Resource Manager metadata containing
+                  createdBy and modifiedBy information.'
+                properties:
+                  createdAt:
+                    description: 'CreatedAt: The timestamp of resource creation (UTC).'
+                    type: string
+                  createdBy:
+                    description: 'CreatedBy: The identity that created the resource.'
+                    type: string
+                  createdByType:
+                    description: 'CreatedByType: The type of identity that created
+                      the resource.'
+                    type: string
+                  lastModifiedAt:
+                    description: 'LastModifiedAt: The timestamp of resource last modification
+                      (UTC)'
+                    type: string
+                  lastModifiedBy:
+                    description: 'LastModifiedBy: The identity that last modified
+                      the resource.'
+                    type: string
+                  lastModifiedByType:
+                    description: 'LastModifiedByType: The type of identity that last
+                      modified the resource.'
+                    type: string
+                type: object
+              t2Network:
+                description: 'T2Network: T2 network information'
+                type: string
+              tags:
+                additionalProperties:
+                  type: string
+                description: 'Tags: Resource tags.'
+                type: object
+              throughputMibps:
+                description: |-
+                  ThroughputMibps: Maximum throughput in MiB/s that can be achieved by this volume and this will be accepted as input only
+                  for manual qosType volume
+                type: number
+              type:
+                description: 'Type: The type of the resource. E.g. "Microsoft.Compute/virtualMachines"
+                  or "Microsoft.Storage/storageAccounts"'
+                type: string
+              unixPermissions:
+                description: |-
+                  UnixPermissions: UNIX permissions for NFS volume accepted in octal 4 digit format. First digit selects the set user
+                  ID(4), set group ID (2) and sticky (1) attributes. Second digit selects permission for the owner of the file: read (4),
+                  write (2) and execute (1). Third selects permissions for other users in the same group. the fourth for other users not
+                  in the group. 0755 - gives read/write/execute permissions to owner and read/execute to group and other users.
+                type: string
+              usageThreshold:
+                description: |-
+                  UsageThreshold: Maximum storage quota allowed for a file system in bytes. This is a soft quota used for alerting only.
+                  For regular volumes, valid values are in the range 50GiB to 100TiB. For large volumes, valid values are in the range
+                  100TiB to 500TiB, and on an exceptional basis, from to 2400GiB to 2400TiB. Values expressed in bytes as multiples of 1
+                  GiB.
+                type: integer
+              volumeGroupName:
+                description: 'VolumeGroupName: Volume Group Name'
+                type: string
+              volumeSpecName:
+                description: |-
+                  VolumeSpecName: Volume spec name is the application specific designation or identifier for the particular volume in a
+                  volume group for e.g. data, log
+                type: string
+              volumeType:
+                description: |-
+                  VolumeType: What type of volume is this. For destination volumes in Cross Region Replication, set type to
+                  DataProtection. For creating clone volume, set type to ShortTermClone
+                type: string
+              zones:
+                description: 'Zones: The availability zones.'
+                items:
+                  type: string
+                type: array
+            type: object
+        type: object
+        x-kubernetes-validations:
+        - fieldPath: .spec.owner
+          message: spec.owner cannot be changed or removed; delete the object and
+            create it again
+          reason: FieldValueForbidden
+          rule: '!has(oldSelf.spec) || !has(oldSelf.spec.owner) || (has(self.spec)
+            && has(self.spec.owner) && self.spec.owner == oldSelf.spec.owner)'
+        - fieldPath: .spec.azureName
+          message: spec.azureName cannot be changed or removed once set; delete the
+            object and create it again
+          reason: FieldValueForbidden
+          rule: '!has(oldSelf.spec) || !has(oldSelf.spec.azureName) || size(oldSelf.spec.azureName)
+            == 0 || (has(self.spec) && has(self.spec.azureName) && self.spec.azureName
+            == oldSelf.spec.azureName)'
+    served: true
+    storage: true
+    subresources:
+      status: {}
