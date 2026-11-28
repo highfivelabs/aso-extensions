@@ -158,7 +158,44 @@ on). "Live" says whether a live test can be cheap.
 | t18 | Service Connector | `locations/connectors` (47), `dryruns` (48) | `Linker` | everything: connectors live under a location segment, which no generated kind can own (as f59's SQL trust groups), and dry runs are operations | | | |
 | t19 | Azure Red Hat OpenShift | | the four kinds | nothing uncovered but six status attributes | | | |
 | t20 | Billing | 17 types (181) | none | everything, for the builder: billing accounts, profiles, invoice sections, policies and billing role assignments change who pays and who may buy; `billingSubscriptionAliases` is foundation row 2 | | | |
-| t21 | The 225 services `priority.csv` does not name (tier 3 by default, category `other`) | 1,262 resources | | not ranked one by one: third-party services (`PaloAltoNetworks.*`, `Oracle.*`, `Nginx.*`, `Dynatrace.*`), preview-only and retired ones come last; among the rest, those with the most `azurerm` resources ASO lacks first (`Microsoft.NetApp`, `Microsoft.AppPlatform` (retiring), `Microsoft.StreamAnalytics`, `Microsoft.DesktopVirtualization`, `Microsoft.DevCenter`, `Microsoft.Chaos`, `Microsoft.Databricks`, `Microsoft.HealthcareApis`, `Microsoft.SqlVirtualMachine`, `Microsoft.StorageSync`, `Microsoft.Relay`, `Microsoft.Dashboard`, `Microsoft.LoadTestService`), ranked when t1 to t17 are done | | | |
+| t21 | The 225 services `priority.csv` does not name (tier 3 by default, category `other`) | 1,262 resources | | ranked 2026-11-27 as rows t21a to t21s, below ("Row t21") | | | |
+
+#### Row t21: the services `priority.csv` does not name
+
+Ranked 2026-11-27 the way t1 to t20 are, from the inventory's `other`
+category (225 services; `resources.csv`, the `azurerm` mapping of
+`inputs/terraform/terraform-resources.csv`): first-party (`Microsoft.*`)
+services with a stable API version, by how many of their resources ASO lacks
+and `azurerm` maps (the open source module space), ties by what an
+application stack needs; then the services ASO half covers; then, as
+groups, what is not proposed. `Microsoft.Automation` is built already (c19).
+Upstream was read 2026-11-27 (git, blob-less): ASO `main` `39476f8`,
+release v2.22.0, the 74 open pull request heads from #5780 to #5861; none
+adds a kind to these services but #5843 (`botservice` `BotService`,
+2022-09-15). Each row is rechecked when it is built and recorded in
+`docs/plan.md` §3.
+
+| # | Service: proposed kinds | Azure resources (attributes) | ASO today | Not proposed, and why | `azurerm` | Live | Size |
+| ---: | --- | --- | --- | --- | --- | --- | --- |
+| t21a | Azure NetApp Files: `NetAppAccount`, `...CapacityPool`, `...Volume`, volume snapshots, subvolumes, quota rules and buckets, snapshot and backup policies, backup vaults and backups, volume groups | `netAppAccounts` and 12 children (295); 2026-08-01 | none | `capacityPools/caches` (new, a cache of an on-premises ONTAP volume: later in the row) | 9 resources | an account and a policy are free; a capacity pool bills its provisioned size by the hour from 1 TiB (not live) | L |
+| t21b | Stream Analytics: `StreamingJob` and its `Input`, `Output`, `Function`, `Transformation`; `Cluster` and its private endpoints | `streamingjobs` and 4 children, `clusters` and 1 (122); 2020-03-01 | none | none | 6 | a job that is never started bills nothing; a cluster bills by the hour (not live) | M (inputs and outputs are unions: measure) |
+| t21c | Azure Virtual Desktop: `HostPool`, `ApplicationGroup` and its `Application`, `Workspace`, `ScalingPlan` and its pooled and personal schedules, app attach and MSIX packages, private endpoint connections | 11 types (241); 2025-10-10 | none | none | 5 | the control plane is free (session hosts are VMs, not made) | M |
+| t21d | Dev Center: `DevCenter` and its catalogs, dev box definitions, environment types, galleries, attached networks, project policies; `NetworkConnection`; `Project` and its catalogs, environment types, pools and their schedules | 13 types (106); 2025-02-01 | none | `devcenters/encryptionSets` (preview only) | 5 | a dev center, project and environment type are free; pools bill dev boxes (none made) | M |
+| t21e | Azure Databricks: `Workspace`, `AccessConnector`, `WorkspacesVirtualNetworkPeering`, private endpoint connections | 4 types (85); 2026-01-01 | none | none | 3 | an access connector is free; a workspace bills nothing until clusters run (its managed resource group holds storage: cents) | S |
+| t21f | Azure Health Data Services: `Workspace` and its `DicomService`, `FhirService`, `IotConnector` (MedTech) and its FHIR destinations, private endpoint connections | 6 of 8 types (67); 2024-03-31 | none | `services` and its connections (Azure API for FHIR, which Microsoft retires on 2026-09-30) | 3 | a workspace is free; a FHIR or DICOM service bills by the hour (cents a run) | M |
+| t21g | SQL Server on Azure VMs: `SqlVirtualMachine`, `SqlVirtualMachineGroup`, `...AvailabilityGroupListener` | 3 types (116); 2023-10-01 | none | none | 3 | a SQL Server VM image (a VM by the hour, plus the licence): not cheap | M |
+| t21h | Chaos Studio: `Experiment`; `Target` and `Capability` (extension resources on the target resource) | 3 types (23); 2025-01-01 | none | `privateAccesses` (preview only) | 3 | free until an experiment runs (none is started) | S |
+| t21i | Azure File Sync: `StorageSyncService`, `SyncGroup` and its cloud endpoints, private endpoint connections | 4 of 6 types (16); 2025-12-01 | none | `registeredServers` and `serverEndpoints` (a server registers itself with the agent; a server endpoint needs one) | 3 | a sync service and group are free until servers register | S |
+| t21j | Azure Relay: `Namespace` and its hybrid connections, WCF relays, authorization rules (namespace, connection, relay), network rule set, private endpoint connections | 8 types (28); 2026-01-01 | none | none | 2 | a Standard namespace bills listener hours (none) | S |
+| t21k | Azure Managed Grafana: `Grafana` and its managed private endpoints, integration fabrics, private endpoint connections; `Dashboard` | 5 types (50); 2025-08-01 | none | none | 2 | an Essential instance (cents an hour) | S |
+| t21l | Azure Load Testing and Playwright: `LoadTest`, `PlaywrightWorkspace` | 2 types (12); 2022-12-01, 2025-09-01 | none | none | 2 | free until a test runs | S |
+| t21m | Service Fabric: `ManagedCluster` and its node types, application types and versions, applications and services; classic `Cluster` and its applications | 11 types (424); 2026-02-01, 2021-06-01 | none | none | 2 | a cluster runs VMs (not live) | L |
+| t21n | Azure AI Search, beyond ASO's service: shared private link resources, private endpoint connections | 2 types (12); 2026-11-01 | `SearchService` (2023-11-01) | none | 1 | a Basic service (cents an hour) | S |
+| t21o | Communication Services, beyond ASO's: SMTP usernames, suppression lists and their addresses | 3 types (8); 2026-03-18 | `CommunicationService`, `EmailService`, `Domain`, `SenderUsername` (2023-04-01) | none | 0 | free | S |
+| t21p | One `azurerm` resource or none each, in this order: Data Share, Storage Mover, Device Update, Digital Twins, Elastic SAN, Azure Maps, Attestation, Confidential Ledger, Standby Pools, File Shares, Analysis Services, Managed Applications (`Microsoft.Solutions`), Managed Lustre (`StorageCache/amlFilesystems`), Database Migration (`sqlMigrationServices`), then the rest by uncovered attributes | | none | Bot Service: `botServices` is on ASO `main` (#5843, merged after our pin): it arrives with the next pin move, so it is not generated here; its channels and connections (ASO has none) are built when the row comes, on ASO's `BotService` if the pin has moved by then, otherwise on a `BotService` of ours from #5843's configuration, retired when the pin passes it (never wait on upstream) | | | |
+| t21q | Not proposed: hybrid and on-premises services (Azure Arc: `HybridCompute`, `ConnectedVMwarevSphere`, `AzureStackHCI`, `ManagedNetworkFabric` and the like): their resources stand for machines outside Azure, which a test cannot make | | | | | | |
+| t21r | Not proposed: retired or retiring products: Azure Spring Apps (`AppPlatform`, retiring 2028-03-31), Azure Database for MariaDB (retired 2025-09-19), Azure HPC Cache (`StorageCache/caches`, retired 2025-09-30), Machine Learning Studio (classic) (`Microsoft.MachineLearning`, retired 2024-08-31), Azure API for FHIR (above) | | | | | | |
+| t21s | Not proposed: third-party and partner services (the 20 namespaces outside `Microsoft.*`, such as `PaloAltoNetworks.*`, `Oracle.*`, `Nginx.*`, `Dynatrace.*`, and the partner services under `Microsoft.*` such as `Microsoft.Datadog`): each is a marketplace purchase from the partner; and the services with no stable API version | | | | | | |
 
 ## The inventory
 
