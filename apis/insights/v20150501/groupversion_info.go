@@ -24,7 +24,7 @@ var (
 	GroupVersion = schema.GroupVersion{Group: "insights.azure.hfl.dev", Version: "v20150501"}
 
 	// SchemeBuilder is used to add go types to the GroupVersionKind scheme
-	SchemeBuilder = &scheme.Builder{GroupVersion: GroupVersion}
+	SchemeBuilder = &scheme.Builder{GroupVersion: GroupVersion} //nolint:staticcheck // the same builder as the other hand-written groups and ASO's api packages
 
 	// AddToScheme adds the types in this group-version to the given scheme.
 	AddToScheme = SchemeBuilder.AddToScheme
