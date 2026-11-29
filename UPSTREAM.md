@@ -88,7 +88,7 @@ ASO's MySQL `ReconcileUserDatabasePrivileges`);
 were removed on 2026-11-15: the kind is generated now, as
 `authorization.azure.hfl.dev/v20200501`);
 `apis/recoveryservices/v20260701/` and `pkg/reconcilers/recoveryservices/`
-(VaultsProtectedItem: no ASO source, as ASO has no Recovery Services group;
+(VaultsProtectedItem, and from f97 VaultsProtectionContainer, VaultsProtectedFileShare and VaultsReplicationNetworkMapping, sharing `common.go`: no ASO source, as ASO has no Recovery Services group;
 its claim is ASO's `ClaimResource`, its requests go through ASO's
 `GenericClient` and connection factory, its subscription check is ASO's
 `checkSubscription`, rewritten, and a pending operation is kept in ASO's
