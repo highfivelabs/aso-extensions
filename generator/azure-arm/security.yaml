@@ -113,21 +113,14 @@ typeTransformers:
     target:
       name: string
     because: >-
-      A policy's name is effective or custom. ASO's generator keeps such an
-      enum in the storage version, which then imports the API version that
-      imports it, an import cycle (as operationalinsights.yaml says). A string
-      it is; Azure refuses any other name. HFL-911.
+      A policy's name is effective or custom. ASO's generator keeps such an enum in the storage version, which then imports the API version that imports it, an import cycle (as operationalinsights.yaml says). A string it is; Azure refuses any other name. HFL-911.
   - name: DataExportSettings_Name
     group: security
     version: v20220501
     target:
       name: string
     because: >-
-      A setting's name is one of six values (MCAS, WDATP, Sentinel, ...),
-      typed after the first polymorphic leaf. ASO's generator keeps such an
-      enum in the storage version, which then imports the API version: an
-      import cycle (as for Log Analytics linked storage accounts,
-      operationalinsights.yaml).
+      A setting's name is one of six values (MCAS, WDATP, Sentinel, ...), typed after the first polymorphic leaf. ASO's generator keeps such an enum in the storage version, which then imports the API version: an import cycle (as for Log Analytics linked storage accounts, operationalinsights.yaml).
   # Copied from open ASO PR #5783 (head d6842ab7), with int for its uint64:
   # the generator at the pin has no uint64 test generator.
   - name: OnUploadFilters;OnUploadFilters_STATUS
@@ -576,6 +569,24 @@ groupModelConfiguration:
     ServerVulnerabilityAssessment:
       $exportAs: ServerVulnerabilityAssessment
       $supportedFrom: v0.1.0
+    # HFL-911 (f95): just-in-time VM access policies, in a resource group
+    # under locations/{ascLocation}, a pair that is no resource (patch 0040,
+    # generator/fixed-segments.txt). The location is readOnly in the spec,
+    # so the kind takes it in operatorSpec.location, where the resolver
+    # reads it for the ARM ID.
+    Locations_JitNetworkAccessPolicy:
+      $exportAs: JitNetworkAccessPolicy
+      $supportedFrom: v0.1.0
+      $operatorSpecProperties:
+        - name: Location
+          type: string
+          description: The Defender for Cloud location of the policy (the ascLocation of its ARM ID), from the subscription's Microsoft.Security/locations; required. <br> +kubebuilder:validation:MinLength=1
+    JitNetworkAccessRequestVirtualMachine:
+      Id:
+        $referenceType: arm # autolabel: review
+    JitNetworkAccessPolicyVirtualMachine:
+      Id:
+        $referenceType: arm # autolabel: review
   # The tenant's sensitivity settings for Defender's data sensitivity
   # (a tenant singleton named current, as ASO's Alias has no owner; no
   # DELETE in the spec: detach-on-delete).

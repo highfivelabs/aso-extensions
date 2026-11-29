@@ -576,6 +576,7 @@ resources:
 - security.azure.hfl.dev_governancerules.yaml
 - security.azure.hfl.dev_informationprotectionpolicies.yaml
 - security.azure.hfl.dev_iotsecuritysolutions.yaml
+- security.azure.hfl.dev_jitnetworkaccesspolicies.yaml
 - security.azure.hfl.dev_pricings.yaml
 - security.azure.hfl.dev_pricingssecurityoperators.yaml
 - security.azure.hfl.dev_privatelinks.yaml
@@ -623,6 +624,7 @@ resources:
 - securityinsights.azure.hfl.dev_securitymlanalyticssettings.yaml
 - securityinsights.azure.hfl.dev_settings.yaml
 - securityinsights.azure.hfl.dev_sourcecontrols.yaml
+- securityinsights.azure.hfl.dev_threatintelligenceindicators.yaml
 - securityinsights.azure.hfl.dev_watchlists.yaml
 - securityinsights.azure.hfl.dev_watchlistswatchlistitems.yaml
 - securityinsights.azure.hfl.dev_workspacemanagerassignments.yaml

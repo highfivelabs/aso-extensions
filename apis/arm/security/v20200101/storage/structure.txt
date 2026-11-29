@@ -4,6 +4,93 @@ github.com/highfivelabs/aso-extensions/apis/arm/security/v20200101/storage
 APIVersion: Enum (1 value)
 └── "2020-01-01"
 
+JitNetworkAccessPolicy: Resource
+├── Owner: resources/vv20191001.ResourceGroup
+├── Spec: Object (8 properties)
+│   ├── AzureName: string
+│   ├── Kind: *string
+│   ├── OperatorSpec: *Object (4 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   ├── Location: *string
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── OriginalVersion: string
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── PropertyBag: genruntime.PropertyBag
+│   ├── Requests: Object (5 properties)[]
+│   │   ├── Justification: *string
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   ├── Requestor: *string
+│   │   ├── StartTimeUtc: *string
+│   │   └── VirtualMachines: Object (3 properties)[]
+│   │       ├── Ports: Object (8 properties)[]
+│   │       │   ├── AllowedSourceAddressPrefix: *string
+│   │       │   ├── AllowedSourceAddressPrefixes: string[]
+│   │       │   ├── EndTimeUtc: *string
+│   │       │   ├── MappedPort: *int
+│   │       │   ├── Number: *int
+│   │       │   ├── PropertyBag: genruntime.PropertyBag
+│   │       │   ├── Status: *string
+│   │       │   └── StatusReason: *string
+│   │       ├── PropertyBag: genruntime.PropertyBag
+│   │       └── Reference: *genruntime.ResourceReference
+│   └── VirtualMachines: Object (4 properties)[]
+│       ├── Ports: Object (6 properties)[]
+│       │   ├── AllowedSourceAddressPrefix: *string
+│       │   ├── AllowedSourceAddressPrefixes: string[]
+│       │   ├── MaxRequestAccessDuration: *string
+│       │   ├── Number: *int
+│       │   ├── PropertyBag: genruntime.PropertyBag
+│       │   └── Protocol: *string
+│       ├── PropertyBag: genruntime.PropertyBag
+│       ├── PublicIpAddress: *string
+│       └── Reference: *genruntime.ResourceReference
+└── Status: Object (11 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── Id: *string
+    ├── Kind: *string
+    ├── Location: *string
+    ├── Name: *string
+    ├── PropertyBag: genruntime.PropertyBag
+    ├── ProvisioningState: *string
+    ├── Requests: Object (5 properties)[]
+    │   ├── Justification: *string
+    │   ├── PropertyBag: genruntime.PropertyBag
+    │   ├── Requestor: *string
+    │   ├── StartTimeUtc: *string
+    │   └── VirtualMachines: Object (3 properties)[]
+    │       ├── Id: *string
+    │       ├── Ports: Object (8 properties)[]
+    │       │   ├── AllowedSourceAddressPrefix: *string
+    │       │   ├── AllowedSourceAddressPrefixes: string[]
+    │       │   ├── EndTimeUtc: *string
+    │       │   ├── MappedPort: *int
+    │       │   ├── Number: *int
+    │       │   ├── PropertyBag: genruntime.PropertyBag
+    │       │   ├── Status: *string
+    │       │   └── StatusReason: *string
+    │       └── PropertyBag: genruntime.PropertyBag
+    ├── SystemData: *Object (7 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *string
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   ├── LastModifiedByType: *string
+    │   └── PropertyBag: genruntime.PropertyBag
+    ├── Type: *string
+    └── VirtualMachines: Object (4 properties)[]
+        ├── Id: *string
+        ├── Ports: Object (6 properties)[]
+        │   ├── AllowedSourceAddressPrefix: *string
+        │   ├── AllowedSourceAddressPrefixes: string[]
+        │   ├── MaxRequestAccessDuration: *string
+        │   ├── Number: *int
+        │   ├── PropertyBag: genruntime.PropertyBag
+        │   └── Protocol: *string
+        ├── PropertyBag: genruntime.PropertyBag
+        └── PublicIpAddress: *string
+
 ServerVulnerabilityAssessment: Resource
 ├── Spec: Object (4 properties)
 │   ├── OperatorSpec: *Object (3 properties)

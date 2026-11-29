@@ -35,6 +35,7 @@ no_list: true
 | SecurityMLAnalyticsSetting    | 2025-09-01         | v20250901        | v0.1.0         | -      |
 | Setting                       | 2025-10-01-preview | v20251001preview | v0.1.0         | -      |
 | SourceControl                 | 2025-09-01         | v20250901        | v0.1.0         | -      |
+| ThreatIntelligenceIndicator   | 2025-09-01         | v20250901        | v0.1.0         | -      |
 | Watchlist                     | 2025-09-01         | v20250901        | v0.1.0         | -      |
 | WatchlistsWatchlistItem       | 2025-09-01         | v20250901        | v0.1.0         | -      |
 | WorkspaceManagerAssignment    | 2025-10-01-preview | v20251001preview | v0.1.0         | -      |

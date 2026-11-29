@@ -4,6 +4,106 @@ github.com/highfivelabs/aso-extensions/apis/arm/security/v20200101
 APIVersion: Enum (1 value)
 └── "2020-01-01"
 
+JitNetworkAccessPolicy: Resource
+├── Owner: resources/vv20191001.ResourceGroup
+├── Spec: Object (6 properties)
+│   ├── AzureName: string
+│   ├── Kind: *string
+│   ├── OperatorSpec: *Object (3 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   ├── Location: *string
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── Requests: Object (4 properties)[]
+│   │   ├── Justification: *string
+│   │   ├── Requestor: *string
+│   │   ├── StartTimeUtc: *string
+│   │   └── VirtualMachines: Object (2 properties)[]
+│   │       ├── Ports: Object (7 properties)[]
+│   │       │   ├── AllowedSourceAddressPrefix: *string
+│   │       │   ├── AllowedSourceAddressPrefixes: string[]
+│   │       │   ├── EndTimeUtc: *string
+│   │       │   ├── MappedPort: *int
+│   │       │   ├── Number: Validated<*int> (2 rules)
+│   │       │   │   ├── Rule 0: Maximum: 65535
+│   │       │   │   └── Rule 1: Minimum: 0
+│   │       │   ├── Status: *Enum (2 values)
+│   │       │   │   ├── "Initiated"
+│   │       │   │   └── "Revoked"
+│   │       │   └── StatusReason: *Enum (3 values)
+│   │       │       ├── "Expired"
+│   │       │       ├── "NewerRequestInitiated"
+│   │       │       └── "UserRequested"
+│   │       └── Reference: *genruntime.ResourceReference
+│   └── VirtualMachines: Object (3 properties)[]
+│       ├── Ports: Object (5 properties)[]
+│       │   ├── AllowedSourceAddressPrefix: *string
+│       │   ├── AllowedSourceAddressPrefixes: string[]
+│       │   ├── MaxRequestAccessDuration: *string
+│       │   ├── Number: Validated<*int> (2 rules)
+│       │   │   ├── Rule 0: Maximum: 65535
+│       │   │   └── Rule 1: Minimum: 0
+│       │   └── Protocol: *Enum (3 values)
+│       │       ├── "*"
+│       │       ├── "TCP"
+│       │       └── "UDP"
+│       ├── PublicIpAddress: *string
+│       └── Reference: *genruntime.ResourceReference
+└── Status: Object (10 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── Id: *string
+    ├── Kind: *string
+    ├── Location: *string
+    ├── Name: *string
+    ├── ProvisioningState: *string
+    ├── Requests: Object (4 properties)[]
+    │   ├── Justification: *string
+    │   ├── Requestor: *string
+    │   ├── StartTimeUtc: *string
+    │   └── VirtualMachines: Object (2 properties)[]
+    │       ├── Id: *string
+    │       └── Ports: Object (7 properties)[]
+    │           ├── AllowedSourceAddressPrefix: *string
+    │           ├── AllowedSourceAddressPrefixes: string[]
+    │           ├── EndTimeUtc: *string
+    │           ├── MappedPort: *int
+    │           ├── Number: *int
+    │           ├── Status: *Enum (2 values)
+    │           │   ├── "Initiated"
+    │           │   └── "Revoked"
+    │           └── StatusReason: *Enum (3 values)
+    │               ├── "Expired"
+    │               ├── "NewerRequestInitiated"
+    │               └── "UserRequested"
+    ├── SystemData: *Object (6 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *Enum (4 values)
+    │   │   ├── "Application"
+    │   │   ├── "Key"
+    │   │   ├── "ManagedIdentity"
+    │   │   └── "User"
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   └── LastModifiedByType: *Enum (4 values)
+    │       ├── "Application"
+    │       ├── "Key"
+    │       ├── "ManagedIdentity"
+    │       └── "User"
+    ├── Type: *string
+    └── VirtualMachines: Object (3 properties)[]
+        ├── Id: *string
+        ├── Ports: Object (5 properties)[]
+        │   ├── AllowedSourceAddressPrefix: *string
+        │   ├── AllowedSourceAddressPrefixes: string[]
+        │   ├── MaxRequestAccessDuration: *string
+        │   ├── Number: *int
+        │   └── Protocol: *Enum (3 values)
+        │       ├── "*"
+        │       ├── "TCP"
+        │       └── "UDP"
+        └── PublicIpAddress: *string
+
 ServerVulnerabilityAssessment: Resource
 ├── Spec: Object (2 properties)
 │   ├── OperatorSpec: *Object (2 properties)

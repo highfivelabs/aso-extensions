@@ -2845,6 +2845,125 @@ SourceControl_Spec: Object (3 properties)
     └── ServicePrincipal: *Object (1 property)
         └── CredentialsExpireOn: *string
 
+ThreatIntelligenceIndicator_STATUS: Object (2 properties)
+├── Indicator: *Object (7 properties)
+│   ├── Etag: *string
+│   ├── Id: *string
+│   ├── Kind: Enum (1 value)
+│   │   └── "indicator"
+│   ├── Name: *string
+│   ├── Properties: *Object (30 properties)
+│   │   ├── AdditionalData: map[string]v1.JSON
+│   │   ├── Confidence: *int
+│   │   ├── Created: *string
+│   │   ├── CreatedByRef: *string
+│   │   ├── Defanged: *bool
+│   │   ├── Description: *string
+│   │   ├── DisplayName: *string
+│   │   ├── Extensions: map[string]v1.JSON
+│   │   ├── ExternalId: *string
+│   │   ├── ExternalLastUpdatedTimeUtc: *string
+│   │   ├── ExternalReferences: Object (5 properties)[]
+│   │   │   ├── Description: *string
+│   │   │   ├── ExternalId: *string
+│   │   │   ├── Hashes: map[string]string
+│   │   │   ├── SourceName: *string
+│   │   │   └── Url: *string
+│   │   ├── FriendlyName: *string
+│   │   ├── GranularMarkings: Object (3 properties)[]
+│   │   │   ├── Language: *string
+│   │   │   ├── MarkingRef: *int
+│   │   │   └── Selectors: string[]
+│   │   ├── IndicatorTypes: string[]
+│   │   ├── KillChainPhases: Object (2 properties)[]
+│   │   │   ├── KillChainName: *string
+│   │   │   └── PhaseName: *string
+│   │   ├── Labels: string[]
+│   │   ├── Language: *string
+│   │   ├── LastUpdatedTimeUtc: *string
+│   │   ├── Modified: *string
+│   │   ├── ObjectMarkingRefs: string[]
+│   │   ├── ParsedPattern: Object (2 properties)[]
+│   │   │   ├── PatternTypeKey: *string
+│   │   │   └── PatternTypeValues: Object (2 properties)[]
+│   │   │       ├── Value: *string
+│   │   │       └── ValueType: *string
+│   │   ├── Pattern: *string
+│   │   ├── PatternType: *string
+│   │   ├── PatternVersion: *string
+│   │   ├── Revoked: *bool
+│   │   ├── Source: *string
+│   │   ├── ThreatIntelligenceTags: string[]
+│   │   ├── ThreatTypes: string[]
+│   │   ├── ValidFrom: *string
+│   │   └── ValidUntil: *string
+│   ├── SystemData: *Object (6 properties)
+│   │   ├── CreatedAt: *string
+│   │   ├── CreatedBy: *string
+│   │   ├── CreatedByType: *Enum (4 values)
+│   │   │   ├── "Application"
+│   │   │   ├── "Key"
+│   │   │   ├── "ManagedIdentity"
+│   │   │   └── "User"
+│   │   ├── LastModifiedAt: *string
+│   │   ├── LastModifiedBy: *string
+│   │   └── LastModifiedByType: *Enum (4 values)
+│   │       ├── "Application"
+│   │       ├── "Key"
+│   │       ├── "ManagedIdentity"
+│   │       └── "User"
+│   └── Type: *string
+└── Name: *string
+
+ThreatIntelligenceIndicator_Spec: Object (4 properties)
+├── Etag: *string
+├── Kind: *Enum (1 value)
+│   └── "indicator"
+├── Name: string
+└── Properties: *Object (28 properties)
+    ├── Confidence: *int
+    ├── Created: *string
+    ├── CreatedByRef: *string
+    ├── Defanged: *bool
+    ├── Description: *string
+    ├── DisplayName: *string
+    ├── Extensions: map[string]v1.JSON
+    ├── ExternalId: *string
+    ├── ExternalLastUpdatedTimeUtc: *string
+    ├── ExternalReferences: Object (5 properties)[]
+    │   ├── Description: *string
+    │   ├── ExternalId: *string
+    │   ├── Hashes: map[string]string
+    │   ├── SourceName: *string
+    │   └── Url: *string
+    ├── GranularMarkings: Object (3 properties)[]
+    │   ├── Language: *string
+    │   ├── MarkingRef: *int
+    │   └── Selectors: string[]
+    ├── IndicatorTypes: string[]
+    ├── KillChainPhases: Object (2 properties)[]
+    │   ├── KillChainName: *string
+    │   └── PhaseName: *string
+    ├── Labels: string[]
+    ├── Language: *string
+    ├── LastUpdatedTimeUtc: *string
+    ├── Modified: *string
+    ├── ObjectMarkingRefs: string[]
+    ├── ParsedPattern: Object (2 properties)[]
+    │   ├── PatternTypeKey: *string
+    │   └── PatternTypeValues: Object (2 properties)[]
+    │       ├── Value: *string
+    │       └── ValueType: *string
+    ├── Pattern: *string
+    ├── PatternType: *string
+    ├── PatternVersion: *string
+    ├── Revoked: *bool
+    ├── Source: *string
+    ├── ThreatIntelligenceTags: string[]
+    ├── ThreatTypes: string[]
+    ├── ValidFrom: *string
+    └── ValidUntil: *string
+
 Watchlist_STATUS: Object (6 properties)
 ├── Etag: *string
 ├── Id: *string

@@ -984,6 +984,7 @@ title: Supported Resources
 | GovernanceRule                             | 2022-01-01-preview | v20220101preview | v0.1.0         | -      |
 | InformationProtectionPolicy                | 2017-08-01-preview | v20170801preview | v0.1.0         | -      |
 | IotSecuritySolution                        | 2017-08-01-preview | v20170801preview | v0.1.0         | -      |
+| JitNetworkAccessPolicy                     | 2020-01-01         | v20200101        | v0.1.0         | -      |
 | Pricing                                    | 2026-07-01         | v20260701        | v0.1.0         | -      |
 | PricingsSecurityOperator                   | 2023-01-01-preview | v20230101preview | v0.1.0         | -      |
 | PrivateLink                                | 2026-01-01         | v20260101        | v0.1.0         | -      |
@@ -1040,6 +1041,7 @@ title: Supported Resources
 | SecurityMLAnalyticsSetting    | 2025-09-01         | v20250901        | v0.1.0         | -      |
 | Setting                       | 2025-10-01-preview | v20251001preview | v0.1.0         | -      |
 | SourceControl                 | 2025-09-01         | v20250901        | v0.1.0         | -      |
+| ThreatIntelligenceIndicator   | 2025-09-01         | v20250901        | v0.1.0         | -      |
 | Watchlist                     | 2025-09-01         | v20250901        | v0.1.0         | -      |
 | WatchlistsWatchlistItem       | 2025-09-01         | v20250901        | v0.1.0         | -      |
 | WorkspaceManagerAssignment    | 2025-10-01-preview | v20251001preview | v0.1.0         | -      |

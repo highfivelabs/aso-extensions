@@ -153,6 +153,14 @@ groupModelConfiguration:
     Bookmark:
       $exportAs: Bookmark
       $supportedFrom: v0.1.0
+    # HFL-911 (f95): threat intelligence indicators, under the fixed
+    # threatIntelligence/main pair (patch 0040, generator/fixed-segments.txt).
+    # The GET's union has one leaf, embedded.
+    ThreatIntelligence_Indicator:
+      $exportAs: ThreatIntelligenceIndicator
+      $supportedFrom: v0.1.0
+    ThreatIntelligenceIndicatorModel_STATUS:
+      $resourceEmbeddedInParent: ThreatIntelligence_Indicator
     RelationProperties:
       RelatedResourceId:
         $referenceType: arm # the bookmark, alert or entity an incident relates to (reviewed)
