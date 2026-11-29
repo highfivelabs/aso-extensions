@@ -59,6 +59,9 @@ patches:
   - {file: patches/azure-service-operator/0040-generator-fixed-segments.patch, pin: azure-service-operator, upstream_candidate: "maybe"}
   - {file: patches/azure-service-operator/0041-generator-write-once-spec.patch, pin: azure-service-operator, upstream_candidate: "no"}
   - {file: patches/azure-service-operator/0042-generator-listed-resources.patch, pin: azure-service-operator, upstream_candidate: "maybe"}
+  - {file: patches/azure-service-operator/0060-generator-kind-cel-rules.patch, pin: azure-service-operator, upstream_candidate: "maybe"}
+  - {file: patches/azure-service-operator/0061-generator-skip-paths.patch, pin: azure-service-operator, upstream_candidate: "maybe"}
+  - {file: patches/azure-service-operator/0062-cel-untyped-object.patch, pin: azure-service-operator, upstream_candidate: "yes"}
 
 # "What is copied, from where": here (our paths) and from (ASO's paths at
 # the pin, from the repository root, so under v2/; a directory ends in /).
