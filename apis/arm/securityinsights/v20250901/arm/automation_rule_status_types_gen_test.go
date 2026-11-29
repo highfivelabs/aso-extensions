@@ -1038,65 +1038,6 @@ func ClientInfo_STATUSGenerator() *rapid.Generator[ClientInfo_STATUS] {
 	return clientInfo_STATUSGenerator
 }
 
-func Test_IncidentLabel_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
-	t.Parallel()
-
-	if testing.Short() {
-		return
-	}
-
-	rapid.Check(t, RunJSONSerializationTestForIncidentLabel_STATUS)
-}
-
-// RunJSONSerializationTestForIncidentLabel_STATUS runs a test to see if a specific instance of IncidentLabel_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForIncidentLabel_STATUS(t *rapid.T) {
-	subject := IncidentLabel_STATUSGenerator().Draw(t, "subject")
-	// Serialize to JSON
-	bin, err := json.Marshal(subject)
-	if err != nil {
-		t.Fatal(err)
-	}
-
-	// Deserialize back into memory
-	var actual IncidentLabel_STATUS
-	err = json.Unmarshal(bin, &actual)
-	if err != nil {
-		t.Fatal(err)
-	}
-
-	// Check for outcome
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		t.Error(result)
-	}
-}
-
-// Generator of IncidentLabel_STATUS instances for property testing - lazily instantiated by
-// IncidentLabel_STATUSGenerator()
-var incidentLabel_STATUSGenerator *rapid.Generator[IncidentLabel_STATUS]
-
-// IncidentLabel_STATUSGenerator returns a generator of IncidentLabel_STATUS instances for property testing.
-func IncidentLabel_STATUSGenerator() *rapid.Generator[IncidentLabel_STATUS] {
-	if incidentLabel_STATUSGenerator != nil {
-		return incidentLabel_STATUSGenerator
-	}
-
-	labelName := rapid.Ptr(rapid.String(), true)
-	labelType := rapid.Ptr(rapid.SampledFrom([]IncidentLabelType_STATUS{IncidentLabelType_STATUS_AutoAssigned, IncidentLabelType_STATUS_User}), true)
-
-	incidentLabel_STATUSGenerator = rapid.Custom(func(t *rapid.T) IncidentLabel_STATUS {
-		var result IncidentLabel_STATUS
-		result.LabelName = labelName.Draw(t, "LabelName")
-		result.LabelType = labelType.Draw(t, "LabelType")
-		return result
-	})
-
-	return incidentLabel_STATUSGenerator
-}
-
 func Test_IncidentPropertiesAction_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
 	t.Parallel()
 

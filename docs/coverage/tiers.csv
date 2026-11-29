@@ -1,4 +1,4 @@
 tier,services,attributes_total,attributes_official,attributes_ours_beyond,attributes_uncovered,pct_official,pct_ours_beyond,pct_uncovered,resources_total,resources_official,resources_ours_beyond
-1,17,7793,3349,2681,1763,43.0,34.4,22.6,319,95,162
-2,18,8108,2152,3823,2133,26.5,47.2,26.3,514,102,289
+1,17,7793,3349,2661,1783,43.0,34.1,22.9,319,95,161
+2,18,8108,2152,3957,1999,26.5,48.8,24.7,514,102,314
 3,245,27468,1619,2933,22916,5.9,10.7,83.4,1591,102,227

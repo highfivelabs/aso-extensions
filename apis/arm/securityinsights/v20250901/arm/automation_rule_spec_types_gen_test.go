@@ -971,62 +971,6 @@ func BooleanConditionPropertiesGenerator() *rapid.Generator[BooleanConditionProp
 	return booleanConditionPropertiesGenerator
 }
 
-func Test_IncidentLabel_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
-	t.Parallel()
-
-	if testing.Short() {
-		return
-	}
-
-	rapid.Check(t, RunJSONSerializationTestForIncidentLabel)
-}
-
-// RunJSONSerializationTestForIncidentLabel runs a test to see if a specific instance of IncidentLabel round trips to JSON and back losslessly
-func RunJSONSerializationTestForIncidentLabel(t *rapid.T) {
-	subject := IncidentLabelGenerator().Draw(t, "subject")
-	// Serialize to JSON
-	bin, err := json.Marshal(subject)
-	if err != nil {
-		t.Fatal(err)
-	}
-
-	// Deserialize back into memory
-	var actual IncidentLabel
-	err = json.Unmarshal(bin, &actual)
-	if err != nil {
-		t.Fatal(err)
-	}
-
-	// Check for outcome
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		t.Error(result)
-	}
-}
-
-// Generator of IncidentLabel instances for property testing - lazily instantiated by IncidentLabelGenerator()
-var incidentLabelGenerator *rapid.Generator[IncidentLabel]
-
-// IncidentLabelGenerator returns a generator of IncidentLabel instances for property testing.
-func IncidentLabelGenerator() *rapid.Generator[IncidentLabel] {
-	if incidentLabelGenerator != nil {
-		return incidentLabelGenerator
-	}
-
-	labelName := rapid.Ptr(rapid.String(), true)
-
-	incidentLabelGenerator = rapid.Custom(func(t *rapid.T) IncidentLabel {
-		var result IncidentLabel
-		result.LabelName = labelName.Draw(t, "LabelName")
-		return result
-	})
-
-	return incidentLabelGenerator
-}
-
 func Test_IncidentPropertiesAction_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
 	t.Parallel()
 

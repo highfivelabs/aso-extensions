@@ -1,0 +1,92 @@
+diff --git a/v2/tools/generator/internal/jsonast/swagger_type_extractor.go b/v2/tools/generator/internal/jsonast/swagger_type_extractor.go
+--- a/v2/tools/generator/internal/jsonast/swagger_type_extractor.go
++++ b/v2/tools/generator/internal/jsonast/swagger_type_extractor.go
+@@ -1138,6 +1138,19 @@
+ 	// ARM ID came out as a resource group named after it.
+ 	if os.Getenv("ASO_GENERATOR_SUBSCRIPTION_EXTENSION") != "" && isSubscriptionScope(armURI) {
+ 		return astmodel.ResourceScopeExtension
++	}
++
++	// Modified by High Five Labs: with ASO_GENERATOR_SUBSCRIPTION_CHILDREN
++	// set, a child of a resource kept directly under a subscription (a
++	// Defender plan's security operators,
++	// /subscriptions/{subscriptionId}/providers/Microsoft.Security/pricings/{p}/securityOperators/{s})
++	// is categorized as a resource group scope resource, which is what a
++	// child of any resource is: it is owned by its parent (an extension
++	// resource by ASO_GENERATOR_SUBSCRIPTION_EXTENSION), and the resolver
++	// builds its ARM ID from the parent's (patch 0012). As Location scope it
++	// had no owner and its ARM ID lost the parent's name.
++	if os.Getenv("ASO_GENERATOR_SUBSCRIPTION_CHILDREN") != "" && isSubscriptionScopeChild(armURI) {
++		return astmodel.ResourceScopeResourceGroup
+ 	}
+ 
+ 	if locationScopeRegex.MatchString(armURI) {
+@@ -1148,6 +1161,17 @@
+ 	return astmodel.ResourceScopeTenant
+ }
+ 
++// isSubscriptionScopeChild is whether armURI is
++// /subscriptions/{subscriptionId}/providers/{namespace}/{type}/{name}
++// followed by at least one more {type}/{name} pair, with one /providers/
++// segment (High Five Labs).
++func isSubscriptionScopeChild(armURI string) bool {
++	parts := strings.Split(strings.Trim(armURI, "/"), "/")
++	return len(parts) >= 8 && len(parts)%2 == 0 &&
++		strings.EqualFold(parts[0], "subscriptions") && strings.EqualFold(parts[2], "providers") &&
++		strings.Count(strings.ToLower(armURI), "/providers/") == 1
++}
++
+ // isSubscriptionScope is whether armURI is
+ // /subscriptions/{subscriptionId}/providers/{namespace}/{type}/{name}: one
+ // resource, kept directly under a subscription.
+diff --git a/v2/tools/generator/internal/codegen/pipeline/determine_resource_ownership.go b/v2/tools/generator/internal/codegen/pipeline/determine_resource_ownership.go
+--- a/v2/tools/generator/internal/codegen/pipeline/determine_resource_ownership.go
++++ b/v2/tools/generator/internal/codegen/pipeline/determine_resource_ownership.go
+@@ -7,6 +7,7 @@
+ 
+ import (
+ 	"context"
++	"os"
+ 	"regexp"
+ 	"strings"
+ 
+@@ -68,6 +69,17 @@
+ 		if parent != "" {
+ 			o.resourcesByParentURI[parent] = append(o.resourcesByParentURI[parent], def.Name())
+ 		}
++
++		// Modified by High Five Labs: with ASO_GENERATOR_SUBSCRIPTION_CHILDREN
++		// set, a child of a resource kept directly under a subscription is
++		// also indexed under the parent's extension form, /{scopeId}/..., so
++		// a parent the spec declares at an arbitrary scope (Defender's
++		// pricings, /{scopeId}/providers/Microsoft.Security/pricings/{p})
++		// owns a child declared under a subscription (its security
++		// operators).
++		if alt, ok := subscriptionParentAsScope(parent); ok {
++			o.resourcesByParentURI[alt] = append(o.resourcesByParentURI[alt], def.Name())
++		}
+ 	}
+ }
+ 
+@@ -137,6 +149,21 @@
+ 	return o.resourcesByParentURI[resourceURI]
+ }
+ 
++// subscriptionParentAsScope returns the canonical parent URI
++// /subscriptions/{}/providers/... as /{}/providers/..., when
++// ASO_GENERATOR_SUBSCRIPTION_CHILDREN is set and the URI has one
++// /providers/ segment (High Five Labs).
++func subscriptionParentAsScope(parent string) (string, bool) {
++	if os.Getenv("ASO_GENERATOR_SUBSCRIPTION_CHILDREN") == "" {
++		return "", false
++	}
++	const prefix = "/subscriptions/{}/providers/"
++	if !strings.HasPrefix(parent, prefix) || strings.Count(parent, "/providers/") != 1 {
++		return "", false
++	}
++	return "/{}" + strings.TrimPrefix(parent, "/subscriptions/{}"), true
++}
++
+ func (*ownershipStage) canonicalizeURI(uri string) string {
+ 	// Replace all {.*}'s with {}, in case different URIs use different names for the same
+ 	// parameter

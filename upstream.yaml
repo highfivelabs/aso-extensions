@@ -55,6 +55,7 @@ patches:
   - {file: patches/azure-service-operator/0019-generator-spec-initialization-cycles.patch, pin: azure-service-operator, upstream_candidate: "yes"}
   - {file: patches/azure-service-operator/0020-generator-split-oneof-resources.patch, pin: azure-service-operator, upstream_candidate: "no"}
   - {file: patches/azure-service-operator/0021-generator-named-target-from-any.patch, pin: azure-service-operator, upstream_candidate: "maybe"}
+  - {file: patches/azure-service-operator/0022-generator-subscription-scope-children.patch, pin: azure-service-operator, upstream_candidate: "no"}
   - {file: patches/azure-service-operator/0040-generator-fixed-segments.patch, pin: azure-service-operator, upstream_candidate: "maybe"}
   - {file: patches/azure-service-operator/0041-generator-write-once-spec.patch, pin: azure-service-operator, upstream_candidate: "no"}
   - {file: patches/azure-service-operator/0042-generator-listed-resources.patch, pin: azure-service-operator, upstream_candidate: "maybe"}

@@ -224,12 +224,24 @@ import (
 	security_v20190101s "github.com/highfivelabs/aso-extensions/apis/arm/security/v20190101/storage"
 	security_v20190101p "github.com/highfivelabs/aso-extensions/apis/arm/security/v20190101preview"
 	security_v20190101ps "github.com/highfivelabs/aso-extensions/apis/arm/security/v20190101preview/storage"
+	security_v20200101 "github.com/highfivelabs/aso-extensions/apis/arm/security/v20200101"
+	security_v20200101s "github.com/highfivelabs/aso-extensions/apis/arm/security/v20200101/storage"
+	security_v20210801p "github.com/highfivelabs/aso-extensions/apis/arm/security/v20210801preview"
+	security_v20210801ps "github.com/highfivelabs/aso-extensions/apis/arm/security/v20210801preview/storage"
 	security_v20220101p "github.com/highfivelabs/aso-extensions/apis/arm/security/v20220101preview"
 	security_v20220101ps "github.com/highfivelabs/aso-extensions/apis/arm/security/v20220101preview/storage"
 	security_v20220501 "github.com/highfivelabs/aso-extensions/apis/arm/security/v20220501"
 	security_v20220501s "github.com/highfivelabs/aso-extensions/apis/arm/security/v20220501/storage"
+	security_v20220701p "github.com/highfivelabs/aso-extensions/apis/arm/security/v20220701preview"
+	security_v20220701ps "github.com/highfivelabs/aso-extensions/apis/arm/security/v20220701preview/storage"
+	security_v20230101p "github.com/highfivelabs/aso-extensions/apis/arm/security/v20230101preview"
+	security_v20230101ps "github.com/highfivelabs/aso-extensions/apis/arm/security/v20230101preview/storage"
+	security_v20230215p "github.com/highfivelabs/aso-extensions/apis/arm/security/v20230215preview"
+	security_v20230215ps "github.com/highfivelabs/aso-extensions/apis/arm/security/v20230215preview/storage"
 	security_v20230501 "github.com/highfivelabs/aso-extensions/apis/arm/security/v20230501"
 	security_v20230501s "github.com/highfivelabs/aso-extensions/apis/arm/security/v20230501/storage"
+	security_v20231115 "github.com/highfivelabs/aso-extensions/apis/arm/security/v20231115"
+	security_v20231115s "github.com/highfivelabs/aso-extensions/apis/arm/security/v20231115/storage"
 	security_v20231201p "github.com/highfivelabs/aso-extensions/apis/arm/security/v20231201preview"
 	security_v20231201ps "github.com/highfivelabs/aso-extensions/apis/arm/security/v20231201preview/storage"
 	security_v20240801 "github.com/highfivelabs/aso-extensions/apis/arm/security/v20240801"
@@ -246,9 +258,17 @@ import (
 	security_v20260401ps "github.com/highfivelabs/aso-extensions/apis/arm/security/v20260401preview/storage"
 	security_v20260701 "github.com/highfivelabs/aso-extensions/apis/arm/security/v20260701"
 	security_v20260701s "github.com/highfivelabs/aso-extensions/apis/arm/security/v20260701/storage"
+	security_v20260801 "github.com/highfivelabs/aso-extensions/apis/arm/security/v20260801"
+	security_v20260801s "github.com/highfivelabs/aso-extensions/apis/arm/security/v20260801/storage"
 	security_v20260801p "github.com/highfivelabs/aso-extensions/apis/arm/security/v20260801preview"
 	security_v20260801ps "github.com/highfivelabs/aso-extensions/apis/arm/security/v20260801preview/storage"
+	security_v20260901p "github.com/highfivelabs/aso-extensions/apis/arm/security/v20260901preview"
+	security_v20260901ps "github.com/highfivelabs/aso-extensions/apis/arm/security/v20260901preview/storage"
+	security_v20260916p "github.com/highfivelabs/aso-extensions/apis/arm/security/v20260916preview"
+	security_v20260916ps "github.com/highfivelabs/aso-extensions/apis/arm/security/v20260916preview/storage"
 	securityinsights_customizations "github.com/highfivelabs/aso-extensions/apis/arm/securityinsights/customizations"
+	securityinsights_v20190101p "github.com/highfivelabs/aso-extensions/apis/arm/securityinsights/v20190101preview"
+	securityinsights_v20190101ps "github.com/highfivelabs/aso-extensions/apis/arm/securityinsights/v20190101preview/storage"
 	securityinsights_v20250901 "github.com/highfivelabs/aso-extensions/apis/arm/securityinsights/v20250901"
 	securityinsights_v20250901s "github.com/highfivelabs/aso-extensions/apis/arm/securityinsights/v20250901/storage"
 	securityinsights_v20251001p "github.com/highfivelabs/aso-extensions/apis/arm/securityinsights/v20251001preview"
@@ -3588,12 +3608,23 @@ func getKnownStorageTypes() []*registration.StorageType {
 	result = append(result, &registration.StorageType{Obj: new(resources_v20250401.TagSet)})
 	result = append(result, &registration.StorageType{Obj: new(resources_v20250701.DeploymentStack)})
 	result = append(result, &registration.StorageType{Obj: new(security_v20170801p.AutoProvisioningSetting)})
+	result = append(result, &registration.StorageType{Obj: new(security_v20170801p.DeviceSecurityGroup)})
+	result = append(result, &registration.StorageType{Obj: new(security_v20170801p.InformationProtectionPolicy)})
+	result = append(result, &registration.StorageType{Obj: new(security_v20170801p.IotSecuritySolution)})
 	result = append(result, &registration.StorageType{Obj: new(security_v20170801p.WorkspaceSetting)})
 	result = append(result, &registration.StorageType{Obj: new(security_v20190101.AdvancedThreatProtectionSetting)})
 	result = append(result, &registration.StorageType{Obj: new(security_v20190101p.AlertsSuppressionRule)})
+	result = append(result, &registration.StorageType{Obj: new(security_v20200101.ServerVulnerabilityAssessment)})
+	result = append(result, &registration.StorageType{Obj: new(security_v20210801p.Assignment)})
+	result = append(result, &registration.StorageType{Obj: new(security_v20210801p.Standard)})
+	result = append(result, &registration.StorageType{Obj: new(security_v20220101p.AssessmentsGovernanceAssignment)})
 	result = append(result, &registration.StorageType{Obj: new(security_v20220101p.GovernanceRule)})
 	result = append(result, &registration.StorageType{Obj: new(security_v20220501.Setting)})
+	result = append(result, &registration.StorageType{Obj: new(security_v20220701p.Application)})
+	result = append(result, &registration.StorageType{Obj: new(security_v20230101p.PricingsSecurityOperator)})
+	result = append(result, &registration.StorageType{Obj: new(security_v20230215p.SensitivitySetting)})
 	result = append(result, &registration.StorageType{Obj: new(security_v20230501.ServerVulnerabilityAssessmentsSetting)})
+	result = append(result, &registration.StorageType{Obj: new(security_v20231115.ApiCollection)})
 	result = append(result, &registration.StorageType{Obj: new(security_v20231201p.Automation)})
 	result = append(result, &registration.StorageType{Obj: new(security_v20231201p.SecurityContact)})
 	result = append(result, &registration.StorageType{Obj: new(security_v20240801.CustomRecommendation)})
@@ -3669,7 +3700,9 @@ func getKnownStorageTypes() []*registration.StorageType {
 	result = append(result, &registration.StorageType{Obj: new(security_v20260101.PrivateLinksPrivateEndpointConnection)})
 	result = append(result, &registration.StorageType{Obj: new(security_v20260401p.SqlVulnerabilityAssessment)})
 	result = append(result, &registration.StorageType{Obj: new(security_v20260401p.SqlVulnerabilityAssessmentsBaselineRule)})
+	result = append(result, &registration.StorageType{Obj: new(security_v20260701.BatchPricing)})
 	result = append(result, &registration.StorageType{Obj: new(security_v20260701.Pricing)})
+	result = append(result, &registration.StorageType{Obj: new(security_v20260801.DataScanner)})
 	result = append(result, &registration.StorageType{
 		Obj: new(security_v20260801p.SecurityConnector),
 		Indexes: []registration.Index{
@@ -3689,6 +3722,11 @@ func getKnownStorageTypes() []*registration.StorageType {
 			},
 		},
 	})
+	result = append(result, &registration.StorageType{Obj: new(security_v20260901p.ServiceEntitlement)})
+	result = append(result, &registration.StorageType{Obj: new(security_v20260916p.ServiceEntitlementSetting)})
+	result = append(result, &registration.StorageType{Obj: new(securityinsights_v20190101p.Case)})
+	result = append(result, &registration.StorageType{Obj: new(securityinsights_v20190101p.CasesComment)})
+	result = append(result, &registration.StorageType{Obj: new(securityinsights_v20190101p.CasesRelation)})
 	result = append(result, &registration.StorageType{Obj: new(securityinsights_v20250901.AlertRule)})
 	result = append(result, &registration.StorageType{
 		Obj: new(securityinsights_v20250901.AlertRulesAction),
@@ -3710,6 +3748,7 @@ func getKnownStorageTypes() []*registration.StorageType {
 		},
 	})
 	result = append(result, &registration.StorageType{Obj: new(securityinsights_v20250901.AutomationRule)})
+	result = append(result, &registration.StorageType{Obj: new(securityinsights_v20250901.Bookmark)})
 	result = append(result, &registration.StorageType{Obj: new(securityinsights_v20250901.ContentMetadata)})
 	result = append(result, &registration.StorageType{Obj: new(securityinsights_v20250901.ContentPackage)})
 	result = append(result, &registration.StorageType{Obj: new(securityinsights_v20250901.ContentTemplate)})
@@ -3753,6 +3792,10 @@ func getKnownStorageTypes() []*registration.StorageType {
 		},
 	})
 	result = append(result, &registration.StorageType{Obj: new(securityinsights_v20250901.DataConnectorDefinition)})
+	result = append(result, &registration.StorageType{Obj: new(securityinsights_v20250901.Incident)})
+	result = append(result, &registration.StorageType{Obj: new(securityinsights_v20250901.IncidentsComment)})
+	result = append(result, &registration.StorageType{Obj: new(securityinsights_v20250901.IncidentsRelation)})
+	result = append(result, &registration.StorageType{Obj: new(securityinsights_v20250901.IncidentsTask)})
 	result = append(result, &registration.StorageType{Obj: new(securityinsights_v20250901.OnboardingState)})
 	result = append(result, &registration.StorageType{Obj: new(securityinsights_v20250901.SecurityMLAnalyticsSetting)})
 	result = append(result, &registration.StorageType{
@@ -3786,6 +3829,11 @@ func getKnownStorageTypes() []*registration.StorageType {
 	})
 	result = append(result, &registration.StorageType{Obj: new(securityinsights_v20250901.Watchlist)})
 	result = append(result, &registration.StorageType{Obj: new(securityinsights_v20250901.WatchlistsWatchlistItem)})
+	result = append(result, &registration.StorageType{Obj: new(securityinsights_v20251001p.EntityQuery)})
+	result = append(result, &registration.StorageType{Obj: new(securityinsights_v20251001p.FileImport)})
+	result = append(result, &registration.StorageType{Obj: new(securityinsights_v20251001p.Hunt)})
+	result = append(result, &registration.StorageType{Obj: new(securityinsights_v20251001p.HuntsComment)})
+	result = append(result, &registration.StorageType{Obj: new(securityinsights_v20251001p.HuntsRelation)})
 	result = append(result, &registration.StorageType{Obj: new(securityinsights_v20251001p.Setting)})
 	result = append(result, &registration.StorageType{Obj: new(securityinsights_v20251001p.WorkspaceManagerAssignment)})
 	result = append(result, &registration.StorageType{Obj: new(securityinsights_v20251001p.WorkspaceManagerConfiguration)})
@@ -6047,18 +6095,42 @@ func getKnownTypes() []*registration.KnownType {
 	result = append(result, &registration.KnownType{Obj: new(resources_v20250401s.TagSet)})
 	result = append(result, &registration.KnownType{Obj: new(resources_v20250701.DeploymentStack)})
 	result = append(result, &registration.KnownType{Obj: new(resources_v20250701s.DeploymentStack)})
-	result = append(result, &registration.KnownType{Obj: new(security_v20170801p.AutoProvisioningSetting)}, &registration.KnownType{Obj: new(security_v20170801p.WorkspaceSetting)})
-	result = append(result, &registration.KnownType{Obj: new(security_v20170801ps.AutoProvisioningSetting)}, &registration.KnownType{Obj: new(security_v20170801ps.WorkspaceSetting)})
+	result = append(
+		result,
+		&registration.KnownType{Obj: new(security_v20170801p.AutoProvisioningSetting)},
+		&registration.KnownType{Obj: new(security_v20170801p.DeviceSecurityGroup)},
+		&registration.KnownType{Obj: new(security_v20170801p.InformationProtectionPolicy)},
+		&registration.KnownType{Obj: new(security_v20170801p.IotSecuritySolution)},
+		&registration.KnownType{Obj: new(security_v20170801p.WorkspaceSetting)})
+	result = append(
+		result,
+		&registration.KnownType{Obj: new(security_v20170801ps.AutoProvisioningSetting)},
+		&registration.KnownType{Obj: new(security_v20170801ps.DeviceSecurityGroup)},
+		&registration.KnownType{Obj: new(security_v20170801ps.InformationProtectionPolicy)},
+		&registration.KnownType{Obj: new(security_v20170801ps.IotSecuritySolution)},
+		&registration.KnownType{Obj: new(security_v20170801ps.WorkspaceSetting)})
 	result = append(result, &registration.KnownType{Obj: new(security_v20190101.AdvancedThreatProtectionSetting)})
 	result = append(result, &registration.KnownType{Obj: new(security_v20190101p.AlertsSuppressionRule)})
 	result = append(result, &registration.KnownType{Obj: new(security_v20190101ps.AlertsSuppressionRule)})
 	result = append(result, &registration.KnownType{Obj: new(security_v20190101s.AdvancedThreatProtectionSetting)})
-	result = append(result, &registration.KnownType{Obj: new(security_v20220101p.GovernanceRule)})
-	result = append(result, &registration.KnownType{Obj: new(security_v20220101ps.GovernanceRule)})
+	result = append(result, &registration.KnownType{Obj: new(security_v20200101.ServerVulnerabilityAssessment)})
+	result = append(result, &registration.KnownType{Obj: new(security_v20200101s.ServerVulnerabilityAssessment)})
+	result = append(result, &registration.KnownType{Obj: new(security_v20210801p.Assignment)}, &registration.KnownType{Obj: new(security_v20210801p.Standard)})
+	result = append(result, &registration.KnownType{Obj: new(security_v20210801ps.Assignment)}, &registration.KnownType{Obj: new(security_v20210801ps.Standard)})
+	result = append(result, &registration.KnownType{Obj: new(security_v20220101p.AssessmentsGovernanceAssignment)}, &registration.KnownType{Obj: new(security_v20220101p.GovernanceRule)})
+	result = append(result, &registration.KnownType{Obj: new(security_v20220101ps.AssessmentsGovernanceAssignment)}, &registration.KnownType{Obj: new(security_v20220101ps.GovernanceRule)})
 	result = append(result, &registration.KnownType{Obj: new(security_v20220501.Setting)})
 	result = append(result, &registration.KnownType{Obj: new(security_v20220501s.Setting)})
+	result = append(result, &registration.KnownType{Obj: new(security_v20220701p.Application)})
+	result = append(result, &registration.KnownType{Obj: new(security_v20220701ps.Application)})
+	result = append(result, &registration.KnownType{Obj: new(security_v20230101p.PricingsSecurityOperator)})
+	result = append(result, &registration.KnownType{Obj: new(security_v20230101ps.PricingsSecurityOperator)})
+	result = append(result, &registration.KnownType{Obj: new(security_v20230215p.SensitivitySetting)})
+	result = append(result, &registration.KnownType{Obj: new(security_v20230215ps.SensitivitySetting)})
 	result = append(result, &registration.KnownType{Obj: new(security_v20230501.ServerVulnerabilityAssessmentsSetting)})
 	result = append(result, &registration.KnownType{Obj: new(security_v20230501s.ServerVulnerabilityAssessmentsSetting)})
+	result = append(result, &registration.KnownType{Obj: new(security_v20231115.ApiCollection)})
+	result = append(result, &registration.KnownType{Obj: new(security_v20231115s.ApiCollection)})
 	result = append(result, &registration.KnownType{Obj: new(security_v20231201p.Automation)}, &registration.KnownType{Obj: new(security_v20231201p.SecurityContact)})
 	result = append(result, &registration.KnownType{Obj: new(security_v20231201ps.Automation)}, &registration.KnownType{Obj: new(security_v20231201ps.SecurityContact)})
 	result = append(
@@ -6091,20 +6163,41 @@ func getKnownTypes() []*registration.KnownType {
 	result = append(result, &registration.KnownType{Obj: new(security_v20260101s.PrivateLink)}, &registration.KnownType{Obj: new(security_v20260101s.PrivateLinksPrivateEndpointConnection)})
 	result = append(result, &registration.KnownType{Obj: new(security_v20260401p.SqlVulnerabilityAssessment)}, &registration.KnownType{Obj: new(security_v20260401p.SqlVulnerabilityAssessmentsBaselineRule)})
 	result = append(result, &registration.KnownType{Obj: new(security_v20260401ps.SqlVulnerabilityAssessment)}, &registration.KnownType{Obj: new(security_v20260401ps.SqlVulnerabilityAssessmentsBaselineRule)})
-	result = append(result, &registration.KnownType{Obj: new(security_v20260701.Pricing)})
-	result = append(result, &registration.KnownType{Obj: new(security_v20260701s.Pricing)})
+	result = append(result, &registration.KnownType{Obj: new(security_v20260701.BatchPricing)}, &registration.KnownType{Obj: new(security_v20260701.Pricing)})
+	result = append(result, &registration.KnownType{Obj: new(security_v20260701s.BatchPricing)}, &registration.KnownType{Obj: new(security_v20260701s.Pricing)})
+	result = append(result, &registration.KnownType{Obj: new(security_v20260801.DataScanner)})
 	result = append(result, &registration.KnownType{Obj: new(security_v20260801p.SecurityConnector)})
 	result = append(result, &registration.KnownType{Obj: new(security_v20260801ps.SecurityConnector)})
+	result = append(result, &registration.KnownType{Obj: new(security_v20260801s.DataScanner)})
+	result = append(result, &registration.KnownType{Obj: new(security_v20260901p.ServiceEntitlement)})
+	result = append(result, &registration.KnownType{Obj: new(security_v20260901ps.ServiceEntitlement)})
+	result = append(result, &registration.KnownType{Obj: new(security_v20260916p.ServiceEntitlementSetting)})
+	result = append(result, &registration.KnownType{Obj: new(security_v20260916ps.ServiceEntitlementSetting)})
+	result = append(
+		result,
+		&registration.KnownType{Obj: new(securityinsights_v20190101p.Case)},
+		&registration.KnownType{Obj: new(securityinsights_v20190101p.CasesComment)},
+		&registration.KnownType{Obj: new(securityinsights_v20190101p.CasesRelation)})
+	result = append(
+		result,
+		&registration.KnownType{Obj: new(securityinsights_v20190101ps.Case)},
+		&registration.KnownType{Obj: new(securityinsights_v20190101ps.CasesComment)},
+		&registration.KnownType{Obj: new(securityinsights_v20190101ps.CasesRelation)})
 	result = append(
 		result,
 		&registration.KnownType{Obj: new(securityinsights_v20250901.AlertRule)},
 		&registration.KnownType{Obj: new(securityinsights_v20250901.AlertRulesAction)},
 		&registration.KnownType{Obj: new(securityinsights_v20250901.AutomationRule)},
+		&registration.KnownType{Obj: new(securityinsights_v20250901.Bookmark)},
 		&registration.KnownType{Obj: new(securityinsights_v20250901.ContentMetadata)},
 		&registration.KnownType{Obj: new(securityinsights_v20250901.ContentPackage)},
 		&registration.KnownType{Obj: new(securityinsights_v20250901.ContentTemplate)},
 		&registration.KnownType{Obj: new(securityinsights_v20250901.DataConnector)},
 		&registration.KnownType{Obj: new(securityinsights_v20250901.DataConnectorDefinition)},
+		&registration.KnownType{Obj: new(securityinsights_v20250901.Incident)},
+		&registration.KnownType{Obj: new(securityinsights_v20250901.IncidentsComment)},
+		&registration.KnownType{Obj: new(securityinsights_v20250901.IncidentsRelation)},
+		&registration.KnownType{Obj: new(securityinsights_v20250901.IncidentsTask)},
 		&registration.KnownType{Obj: new(securityinsights_v20250901.OnboardingState)},
 		&registration.KnownType{Obj: new(securityinsights_v20250901.SecurityMLAnalyticsSetting)},
 		&registration.KnownType{Obj: new(securityinsights_v20250901.SourceControl)},
@@ -6115,11 +6208,16 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(securityinsights_v20250901s.AlertRule)},
 		&registration.KnownType{Obj: new(securityinsights_v20250901s.AlertRulesAction)},
 		&registration.KnownType{Obj: new(securityinsights_v20250901s.AutomationRule)},
+		&registration.KnownType{Obj: new(securityinsights_v20250901s.Bookmark)},
 		&registration.KnownType{Obj: new(securityinsights_v20250901s.ContentMetadata)},
 		&registration.KnownType{Obj: new(securityinsights_v20250901s.ContentPackage)},
 		&registration.KnownType{Obj: new(securityinsights_v20250901s.ContentTemplate)},
 		&registration.KnownType{Obj: new(securityinsights_v20250901s.DataConnector)},
 		&registration.KnownType{Obj: new(securityinsights_v20250901s.DataConnectorDefinition)},
+		&registration.KnownType{Obj: new(securityinsights_v20250901s.Incident)},
+		&registration.KnownType{Obj: new(securityinsights_v20250901s.IncidentsComment)},
+		&registration.KnownType{Obj: new(securityinsights_v20250901s.IncidentsRelation)},
+		&registration.KnownType{Obj: new(securityinsights_v20250901s.IncidentsTask)},
 		&registration.KnownType{Obj: new(securityinsights_v20250901s.OnboardingState)},
 		&registration.KnownType{Obj: new(securityinsights_v20250901s.SecurityMLAnalyticsSetting)},
 		&registration.KnownType{Obj: new(securityinsights_v20250901s.SourceControl)},
@@ -6127,6 +6225,11 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(securityinsights_v20250901s.WatchlistsWatchlistItem)})
 	result = append(
 		result,
+		&registration.KnownType{Obj: new(securityinsights_v20251001p.EntityQuery)},
+		&registration.KnownType{Obj: new(securityinsights_v20251001p.FileImport)},
+		&registration.KnownType{Obj: new(securityinsights_v20251001p.Hunt)},
+		&registration.KnownType{Obj: new(securityinsights_v20251001p.HuntsComment)},
+		&registration.KnownType{Obj: new(securityinsights_v20251001p.HuntsRelation)},
 		&registration.KnownType{Obj: new(securityinsights_v20251001p.Setting)},
 		&registration.KnownType{Obj: new(securityinsights_v20251001p.WorkspaceManagerAssignment)},
 		&registration.KnownType{Obj: new(securityinsights_v20251001p.WorkspaceManagerConfiguration)},
@@ -6134,6 +6237,11 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(securityinsights_v20251001p.WorkspaceManagerMember)})
 	result = append(
 		result,
+		&registration.KnownType{Obj: new(securityinsights_v20251001ps.EntityQuery)},
+		&registration.KnownType{Obj: new(securityinsights_v20251001ps.FileImport)},
+		&registration.KnownType{Obj: new(securityinsights_v20251001ps.Hunt)},
+		&registration.KnownType{Obj: new(securityinsights_v20251001ps.HuntsComment)},
+		&registration.KnownType{Obj: new(securityinsights_v20251001ps.HuntsRelation)},
 		&registration.KnownType{Obj: new(securityinsights_v20251001ps.Setting)},
 		&registration.KnownType{Obj: new(securityinsights_v20251001ps.WorkspaceManagerAssignment)},
 		&registration.KnownType{Obj: new(securityinsights_v20251001ps.WorkspaceManagerConfiguration)},
@@ -6638,12 +6746,24 @@ func createScheme() *runtime.Scheme {
 	_ = security_v20190101p.AddToScheme(scheme)
 	_ = security_v20190101ps.AddToScheme(scheme)
 	_ = security_v20190101s.AddToScheme(scheme)
+	_ = security_v20200101.AddToScheme(scheme)
+	_ = security_v20200101s.AddToScheme(scheme)
+	_ = security_v20210801p.AddToScheme(scheme)
+	_ = security_v20210801ps.AddToScheme(scheme)
 	_ = security_v20220101p.AddToScheme(scheme)
 	_ = security_v20220101ps.AddToScheme(scheme)
 	_ = security_v20220501.AddToScheme(scheme)
 	_ = security_v20220501s.AddToScheme(scheme)
+	_ = security_v20220701p.AddToScheme(scheme)
+	_ = security_v20220701ps.AddToScheme(scheme)
+	_ = security_v20230101p.AddToScheme(scheme)
+	_ = security_v20230101ps.AddToScheme(scheme)
+	_ = security_v20230215p.AddToScheme(scheme)
+	_ = security_v20230215ps.AddToScheme(scheme)
 	_ = security_v20230501.AddToScheme(scheme)
 	_ = security_v20230501s.AddToScheme(scheme)
+	_ = security_v20231115.AddToScheme(scheme)
+	_ = security_v20231115s.AddToScheme(scheme)
 	_ = security_v20231201p.AddToScheme(scheme)
 	_ = security_v20231201ps.AddToScheme(scheme)
 	_ = security_v20240801.AddToScheme(scheme)
@@ -6660,8 +6780,16 @@ func createScheme() *runtime.Scheme {
 	_ = security_v20260401ps.AddToScheme(scheme)
 	_ = security_v20260701.AddToScheme(scheme)
 	_ = security_v20260701s.AddToScheme(scheme)
+	_ = security_v20260801.AddToScheme(scheme)
 	_ = security_v20260801p.AddToScheme(scheme)
 	_ = security_v20260801ps.AddToScheme(scheme)
+	_ = security_v20260801s.AddToScheme(scheme)
+	_ = security_v20260901p.AddToScheme(scheme)
+	_ = security_v20260901ps.AddToScheme(scheme)
+	_ = security_v20260916p.AddToScheme(scheme)
+	_ = security_v20260916ps.AddToScheme(scheme)
+	_ = securityinsights_v20190101p.AddToScheme(scheme)
+	_ = securityinsights_v20190101ps.AddToScheme(scheme)
 	_ = securityinsights_v20250901.AddToScheme(scheme)
 	_ = securityinsights_v20250901s.AddToScheme(scheme)
 	_ = securityinsights_v20251001p.AddToScheme(scheme)
@@ -7247,14 +7375,24 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &resources_customizations.TemplateSpecsVersionExtension{})
 	result = append(result, &security_customizations.AdvancedThreatProtectionSettingExtension{})
 	result = append(result, &security_customizations.AlertsSuppressionRuleExtension{})
+	result = append(result, &security_customizations.ApiCollectionExtension{})
+	result = append(result, &security_customizations.ApplicationExtension{})
 	result = append(result, &security_customizations.AssessmentExtension{})
 	result = append(result, &security_customizations.AssessmentMetadataExtension{})
+	result = append(result, &security_customizations.AssessmentsGovernanceAssignmentExtension{})
+	result = append(result, &security_customizations.AssignmentExtension{})
 	result = append(result, &security_customizations.AutoProvisioningSettingExtension{})
 	result = append(result, &security_customizations.AutomationExtension{})
+	result = append(result, &security_customizations.BatchPricingExtension{})
 	result = append(result, &security_customizations.CustomRecommendationExtension{})
+	result = append(result, &security_customizations.DataScannerExtension{})
 	result = append(result, &security_customizations.DefenderForStorageSettingExtension{})
+	result = append(result, &security_customizations.DeviceSecurityGroupExtension{})
 	result = append(result, &security_customizations.GovernanceRuleExtension{})
+	result = append(result, &security_customizations.InformationProtectionPolicyExtension{})
+	result = append(result, &security_customizations.IotSecuritySolutionExtension{})
 	result = append(result, &security_customizations.PricingExtension{})
+	result = append(result, &security_customizations.PricingsSecurityOperatorExtension{})
 	result = append(result, &security_customizations.PrivateLinkExtension{})
 	result = append(result, &security_customizations.PrivateLinksPrivateEndpointConnectionExtension{})
 	result = append(result, &security_customizations.SecurityConnectorExtension{})
@@ -7264,20 +7402,38 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &security_customizations.SecurityConnectorsDevOpsConfigurationExtension{})
 	result = append(result, &security_customizations.SecurityContactExtension{})
 	result = append(result, &security_customizations.SecurityStandardExtension{})
+	result = append(result, &security_customizations.SensitivitySettingExtension{})
+	result = append(result, &security_customizations.ServerVulnerabilityAssessmentExtension{})
 	result = append(result, &security_customizations.ServerVulnerabilityAssessmentsSettingExtension{})
+	result = append(result, &security_customizations.ServiceEntitlementExtension{})
+	result = append(result, &security_customizations.ServiceEntitlementSettingExtension{})
 	result = append(result, &security_customizations.SettingExtension{})
 	result = append(result, &security_customizations.SqlVulnerabilityAssessmentExtension{})
 	result = append(result, &security_customizations.SqlVulnerabilityAssessmentsBaselineRuleExtension{})
 	result = append(result, &security_customizations.StandardAssignmentExtension{})
+	result = append(result, &security_customizations.StandardExtension{})
 	result = append(result, &security_customizations.WorkspaceSettingExtension{})
 	result = append(result, &securityinsights_customizations.AlertRuleExtension{})
 	result = append(result, &securityinsights_customizations.AlertRulesActionExtension{})
 	result = append(result, &securityinsights_customizations.AutomationRuleExtension{})
+	result = append(result, &securityinsights_customizations.BookmarkExtension{})
+	result = append(result, &securityinsights_customizations.CaseExtension{})
+	result = append(result, &securityinsights_customizations.CasesCommentExtension{})
+	result = append(result, &securityinsights_customizations.CasesRelationExtension{})
 	result = append(result, &securityinsights_customizations.ContentMetadataExtension{})
 	result = append(result, &securityinsights_customizations.ContentPackageExtension{})
 	result = append(result, &securityinsights_customizations.ContentTemplateExtension{})
 	result = append(result, &securityinsights_customizations.DataConnectorDefinitionExtension{})
 	result = append(result, &securityinsights_customizations.DataConnectorExtension{})
+	result = append(result, &securityinsights_customizations.EntityQueryExtension{})
+	result = append(result, &securityinsights_customizations.FileImportExtension{})
+	result = append(result, &securityinsights_customizations.HuntExtension{})
+	result = append(result, &securityinsights_customizations.HuntsCommentExtension{})
+	result = append(result, &securityinsights_customizations.HuntsRelationExtension{})
+	result = append(result, &securityinsights_customizations.IncidentExtension{})
+	result = append(result, &securityinsights_customizations.IncidentsCommentExtension{})
+	result = append(result, &securityinsights_customizations.IncidentsRelationExtension{})
+	result = append(result, &securityinsights_customizations.IncidentsTaskExtension{})
 	result = append(result, &securityinsights_customizations.OnboardingStateExtension{})
 	result = append(result, &securityinsights_customizations.SecurityMLAnalyticsSettingExtension{})
 	result = append(result, &securityinsights_customizations.SettingExtension{})

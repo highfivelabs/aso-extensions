@@ -1912,25 +1912,25 @@ Microsoft.SecretSyncController,Microsoft.SecretSyncController/azureKeyVaultSecre
 Microsoft.SecretSyncController,Microsoft.SecretSyncController/secretSyncs,10,,0,,0,10,false,spec_api=2026-09-25-preview; spec-preview-only
 Microsoft.Security,Microsoft.Security/advancedThreatProtectionSettings,1,,0,security.azure.hfl.dev/AdvancedThreatProtectionSetting,1,0,false,spec_api=2019-01-01; ours_api=2019-01-01
 Microsoft.Security,Microsoft.Security/alertsSuppressionRules,7,,0,security.azure.hfl.dev/AlertsSuppressionRule,6,1,false,spec_api=2019-01-01-preview; spec-preview-only; ours_api=2019-01-01-preview
-Microsoft.Security,Microsoft.Security/apiCollections,0,,0,,0,0,false,spec_api=2023-11-15
-Microsoft.Security,Microsoft.Security/applications,4,,0,,0,4,false,spec_api=2022-07-01-preview; spec-preview-only
+Microsoft.Security,Microsoft.Security/apiCollections,0,,0,security.azure.hfl.dev/ApiCollection,0,0,false,spec_api=2023-11-15; ours_api=2023-11-15
+Microsoft.Security,Microsoft.Security/applications,4,,0,security.azure.hfl.dev/Application,4,0,false,spec_api=2022-07-01-preview; spec-preview-only; ours_api=2022-07-01-preview
 Microsoft.Security,Microsoft.Security/assessmentMetadata,18,,0,security.azure.hfl.dev/AssessmentMetadata,18,0,false,spec_api=2025-05-04; ours_api=2025-05-04
 Microsoft.Security,Microsoft.Security/assessments,36,,0,security.azure.hfl.dev/Assessment,36,0,false,spec_api=2025-05-04; ours_api=2025-05-04
-Microsoft.Security,Microsoft.Security/assessments/governanceAssignments,10,,0,,0,10,false,spec_api=2022-01-01-preview; spec-preview-only
-Microsoft.Security,Microsoft.Security/assignments,13,,0,,0,13,false,spec_api=2021-08-01-preview; spec-preview-only
+Microsoft.Security,Microsoft.Security/assessments/governanceAssignments,10,,0,security.azure.hfl.dev/AssessmentsGovernanceAssignment,9,1,false,spec_api=2022-01-01-preview; spec-preview-only; ours_api=2022-01-01-preview
+Microsoft.Security,Microsoft.Security/assignments,13,,0,security.azure.hfl.dev/Assignment,13,0,false,spec_api=2021-08-01-preview; spec-preview-only; ours_api=2021-08-01-preview
 Microsoft.Security,Microsoft.Security/automations,20,,0,security.azure.hfl.dev/Automation,20,0,false,spec_api=2023-12-01-preview; spec-preview-only; ours_api=2023-12-01-preview
 Microsoft.Security,Microsoft.Security/autoProvisioningSettings,1,,0,security.azure.hfl.dev/AutoProvisioningSetting,1,0,false,spec_api=2017-08-01-preview; spec-preview-only; ours_api=2017-08-01-preview
-Microsoft.Security,Microsoft.Security/batchPricings,9,,0,,0,9,false,spec_api=2026-07-01
+Microsoft.Security,Microsoft.Security/batchPricings,9,,0,security.azure.hfl.dev/BatchPricing,9,0,false,spec_api=2026-07-01; ours_api=2026-07-01
 Microsoft.Security,Microsoft.Security/customRecommendations,7,,0,security.azure.hfl.dev/CustomRecommendation,7,0,false,spec_api=2024-08-01; ours_api=2024-08-01
-Microsoft.Security,Microsoft.Security/dataScanners,2,,0,,0,2,false,spec_api=2026-08-01
+Microsoft.Security,Microsoft.Security/dataScanners,2,,0,security.azure.hfl.dev/DataScanner,2,0,false,spec_api=2026-08-01; ours_api=2026-08-01
 Microsoft.Security,Microsoft.Security/defenderForStorageSettings,10,,0,security.azure.hfl.dev/DefenderForStorageSetting,10,0,false,spec_api=2025-06-01; ours_api=2025-06-01
-Microsoft.Security,Microsoft.Security/deviceSecurityGroups,15,,0,,0,15,false,spec_api=2019-08-01
+Microsoft.Security,Microsoft.Security/deviceSecurityGroups,15,,0,security.azure.hfl.dev/DeviceSecurityGroup,15,0,false,spec_api=2019-08-01; ours_api=2017-08-01-preview; ours-api-differs-from-spec
 Microsoft.Security,Microsoft.Security/governanceRules,16,,0,security.azure.hfl.dev/GovernanceRule,15,1,false,spec_api=2022-01-01-preview; spec-preview-only; ours_api=2022-01-01-preview
-Microsoft.Security,Microsoft.Security/informationProtectionPolicies,15,,0,,0,15,false,spec_api=2017-08-01-preview; spec-preview-only
-Microsoft.Security,Microsoft.Security/iotSecuritySolutions,16,,0,,0,16,false,spec_api=2019-08-01
+Microsoft.Security,Microsoft.Security/informationProtectionPolicies,15,,0,security.azure.hfl.dev/InformationProtectionPolicy,15,0,false,spec_api=2017-08-01-preview; spec-preview-only; ours_api=2017-08-01-preview
+Microsoft.Security,Microsoft.Security/iotSecuritySolutions,16,,0,security.azure.hfl.dev/IotSecuritySolution,12,4,false,spec_api=2019-08-01; ours_api=2017-08-01-preview; ours-api-differs-from-spec
 Microsoft.Security,Microsoft.Security/locations/jitNetworkAccessPolicies,19,,0,,0,19,false,spec_api=2020-01-01
 Microsoft.Security,Microsoft.Security/pricings,8,,0,security.azure.hfl.dev/Pricing,8,0,false,spec_api=2026-07-01; ours_api=2026-07-01
-Microsoft.Security,Microsoft.Security/pricings/securityOperators,0,,0,,0,0,false,spec_api=2023-01-01-preview; spec-preview-only
+Microsoft.Security,Microsoft.Security/pricings/securityOperators,0,,0,security.azure.hfl.dev/PricingsSecurityOperator,0,0,false,spec_api=2023-01-01-preview; spec-preview-only; ours_api=2023-01-01-preview
 Microsoft.Security,Microsoft.Security/privateLinks,3,,0,security.azure.hfl.dev/PrivateLink,3,0,false,spec_api=2026-01-01; ours_api=2026-01-01
 Microsoft.Security,Microsoft.Security/privateLinks/privateEndpointConnections,4,,0,security.azure.hfl.dev/PrivateLinksPrivateEndpointConnection,3,1,false,spec_api=2026-01-01; ours_api=2026-01-01
 Microsoft.Security,Microsoft.Security/securityConnectors,78,,0,security.azure.hfl.dev/SecurityConnector,78,0,false,spec_api=2026-08-01-preview; spec-preview-only; ours_api=2026-08-01-preview
@@ -1940,16 +1940,16 @@ Microsoft.Security,Microsoft.Security/securityConnectors/devops/azureDevOpsOrgs/
 Microsoft.Security,Microsoft.Security/securityConnectors/devops/azureDevOpsOrgs/projects/repos,9,,0,security.azure.hfl.dev/SecurityConnectorsDevOpsAzureDevOpsRepo,9,0,false,spec_api=2025-03-01; ours_api=2025-03-01
 Microsoft.Security,Microsoft.Security/securityContacts,8,,0,security.azure.hfl.dev/SecurityContact,8,0,false,spec_api=2023-12-01-preview; spec-preview-only; ours_api=2023-12-01-preview
 Microsoft.Security,Microsoft.Security/securityStandards,6,,0,security.azure.hfl.dev/SecurityStandard,5,1,false,spec_api=2024-08-01; ours_api=2024-08-01
-Microsoft.Security,Microsoft.Security/sensitivitySettings,3,,0,,0,3,false,spec_api=2023-02-15-preview; spec-preview-only
-Microsoft.Security,Microsoft.Security/serverVulnerabilityAssessments,0,,0,,0,0,false,spec_api=2020-01-01
+Microsoft.Security,Microsoft.Security/sensitivitySettings,3,,0,security.azure.hfl.dev/SensitivitySetting,3,0,false,spec_api=2023-02-15-preview; spec-preview-only; ours_api=2023-02-15-preview
+Microsoft.Security,Microsoft.Security/serverVulnerabilityAssessments,0,,0,security.azure.hfl.dev/ServerVulnerabilityAssessment,0,0,false,spec_api=2020-01-01; ours_api=2020-01-01
 Microsoft.Security,Microsoft.Security/serverVulnerabilityAssessmentsSettings,2,,0,security.azure.hfl.dev/ServerVulnerabilityAssessmentsSetting,2,0,false,spec_api=2023-05-01; ours_api=2023-05-01
-Microsoft.Security,Microsoft.Security/serviceEntitlements,4,,0,,0,4,false,spec_api=2026-09-01-preview; spec-preview-only
-Microsoft.Security,Microsoft.Security/serviceEntitlementSettings,3,,0,,0,3,false,spec_api=2026-09-16-preview; spec-preview-only
+Microsoft.Security,Microsoft.Security/serviceEntitlements,4,,0,security.azure.hfl.dev/ServiceEntitlement,4,0,false,spec_api=2026-09-01-preview; spec-preview-only; ours_api=2026-09-01-preview
+Microsoft.Security,Microsoft.Security/serviceEntitlementSettings,3,,0,security.azure.hfl.dev/ServiceEntitlementSetting,3,0,false,spec_api=2026-09-16-preview; spec-preview-only; ours_api=2026-09-16-preview
 Microsoft.Security,Microsoft.Security/settings,2,,0,security.azure.hfl.dev/Setting,0,2,false,spec_api=2022-05-01; ours_api=2022-05-01
 Microsoft.Security,Microsoft.Security/sqlVulnerabilityAssessments,1,,0,security.azure.hfl.dev/SqlVulnerabilityAssessment,1,0,false,spec_api=2026-04-01-preview; spec-preview-only; ours_api=2026-04-01-preview
 Microsoft.Security,Microsoft.Security/sqlVulnerabilityAssessments/baselineRules,2,,0,security.azure.hfl.dev/SqlVulnerabilityAssessmentsBaselineRule,2,0,false,spec_api=2026-04-01-preview; spec-preview-only; ours_api=2026-04-01-preview
 Microsoft.Security,Microsoft.Security/standardAssignments,13,,0,security.azure.hfl.dev/StandardAssignment,12,1,false,spec_api=2024-08-01; ours_api=2024-08-01
-Microsoft.Security,Microsoft.Security/standards,9,,0,,0,9,false,spec_api=2021-08-01-preview; spec-preview-only
+Microsoft.Security,Microsoft.Security/standards,9,,0,security.azure.hfl.dev/Standard,9,0,false,spec_api=2021-08-01-preview; spec-preview-only; ours_api=2021-08-01-preview
 Microsoft.Security,Microsoft.Security/workspaceSettings,2,,0,security.azure.hfl.dev/WorkspaceSetting,2,0,false,spec_api=2017-08-01-preview; spec-preview-only; ours_api=2017-08-01-preview
 Microsoft.SecurityAndCompliance,Microsoft.SecurityAndCompliance/privateLinkServicesForEDMUpload,22,,0,,0,22,false,spec_api=2021-03-08
 Microsoft.SecurityAndCompliance,Microsoft.SecurityAndCompliance/privateLinkServicesForEDMUpload/privateEndpointConnections,4,,0,,0,4,false,spec_api=2021-03-08
@@ -1966,23 +1966,23 @@ Microsoft.SecurityAndCompliance,Microsoft.SecurityAndCompliance/privateLinkServi
 Microsoft.SecurityInsights,Microsoft.SecurityInsights/alertRules,4,,0,securityinsights.azure.hfl.dev/AlertRule,0,4,false,spec_api=2025-09-01; ours_api=2025-09-01
 Microsoft.SecurityInsights,Microsoft.SecurityInsights/alertRules/actions,3,,0,securityinsights.azure.hfl.dev/AlertRulesAction,3,0,false,spec_api=2025-09-01; ours_api=2025-09-01
 Microsoft.SecurityInsights,Microsoft.SecurityInsights/automationRules,14,,0,securityinsights.azure.hfl.dev/AutomationRule,13,1,false,spec_api=2025-09-01; ours_api=2025-09-01
-Microsoft.SecurityInsights,Microsoft.SecurityInsights/bookmarks,17,,0,,0,17,false,spec_api=2025-09-01
-Microsoft.SecurityInsights,Microsoft.SecurityInsights/cases,11,,0,,0,11,false,spec_api=2019-01-01-preview; spec-preview-only
-Microsoft.SecurityInsights,Microsoft.SecurityInsights/cases/comments,1,,0,,0,1,false,spec_api=2019-01-01-preview; spec-preview-only
-Microsoft.SecurityInsights,Microsoft.SecurityInsights/cases/relations,8,,0,,0,8,false,spec_api=2019-01-01-preview; spec-preview-only
+Microsoft.SecurityInsights,Microsoft.SecurityInsights/bookmarks,17,,0,securityinsights.azure.hfl.dev/Bookmark,17,0,false,spec_api=2025-09-01; ours_api=2025-09-01
+Microsoft.SecurityInsights,Microsoft.SecurityInsights/cases,11,,0,securityinsights.azure.hfl.dev/Case,10,1,false,spec_api=2019-01-01-preview; spec-preview-only; ours_api=2019-01-01-preview
+Microsoft.SecurityInsights,Microsoft.SecurityInsights/cases/comments,1,,0,securityinsights.azure.hfl.dev/CasesComment,1,0,false,spec_api=2019-01-01-preview; spec-preview-only; ours_api=2019-01-01-preview
+Microsoft.SecurityInsights,Microsoft.SecurityInsights/cases/relations,8,,0,securityinsights.azure.hfl.dev/CasesRelation,8,0,false,spec_api=2019-01-01-preview; spec-preview-only; ours_api=2019-01-01-preview
 Microsoft.SecurityInsights,Microsoft.SecurityInsights/contentPackages,37,,0,securityinsights.azure.hfl.dev/ContentPackage,36,1,false,spec_api=2025-09-01; ours_api=2025-09-01
 Microsoft.SecurityInsights,Microsoft.SecurityInsights/contentTemplates,39,,0,securityinsights.azure.hfl.dev/ContentTemplate,38,1,false,spec_api=2025-09-01; ours_api=2025-09-01
 Microsoft.SecurityInsights,Microsoft.SecurityInsights/dataConnectorDefinitions,38,,0,securityinsights.azure.hfl.dev/DataConnectorDefinition,37,1,false,spec_api=2025-09-01; ours_api=2025-09-01
 Microsoft.SecurityInsights,Microsoft.SecurityInsights/dataConnectors,4,,0,securityinsights.azure.hfl.dev/DataConnector,0,4,false,spec_api=2025-09-01; ours_api=2025-09-01
-Microsoft.SecurityInsights,Microsoft.SecurityInsights/entityQueries,11,,0,,0,11,false,spec_api=2025-04-01-preview; spec-preview-only
-Microsoft.SecurityInsights,Microsoft.SecurityInsights/fileImports,6,,0,,0,6,false,spec_api=2025-04-01-preview; spec-preview-only
-Microsoft.SecurityInsights,Microsoft.SecurityInsights/hunts,13,,0,,0,13,false,spec_api=2025-04-01-preview; spec-preview-only
-Microsoft.SecurityInsights,Microsoft.SecurityInsights/hunts/comments,2,,0,,0,2,false,spec_api=2025-04-01-preview; spec-preview-only
-Microsoft.SecurityInsights,Microsoft.SecurityInsights/hunts/relations,3,,0,,0,3,false,spec_api=2025-04-01-preview; spec-preview-only
-Microsoft.SecurityInsights,Microsoft.SecurityInsights/incidents,16,,0,,0,16,false,spec_api=2025-09-01
-Microsoft.SecurityInsights,Microsoft.SecurityInsights/incidents/comments,2,,0,,0,2,false,spec_api=2025-09-01
-Microsoft.SecurityInsights,Microsoft.SecurityInsights/incidents/relations,2,,0,,0,2,false,spec_api=2025-09-01
-Microsoft.SecurityInsights,Microsoft.SecurityInsights/incidents/tasks,12,,0,,0,12,false,spec_api=2025-09-01
+Microsoft.SecurityInsights,Microsoft.SecurityInsights/entityQueries,11,,0,securityinsights.azure.hfl.dev/EntityQuery,11,0,false,spec_api=2025-04-01-preview; spec-preview-only; ours_api=2025-10-01-preview; ours-api-differs-from-spec
+Microsoft.SecurityInsights,Microsoft.SecurityInsights/fileImports,6,,0,securityinsights.azure.hfl.dev/FileImport,6,0,false,spec_api=2025-04-01-preview; spec-preview-only; ours_api=2025-10-01-preview; ours-api-differs-from-spec
+Microsoft.SecurityInsights,Microsoft.SecurityInsights/hunts,13,,0,securityinsights.azure.hfl.dev/Hunt,8,5,false,spec_api=2025-04-01-preview; spec-preview-only; ours_api=2025-10-01-preview; ours-api-differs-from-spec
+Microsoft.SecurityInsights,Microsoft.SecurityInsights/hunts/comments,2,,0,securityinsights.azure.hfl.dev/HuntsComment,2,0,false,spec_api=2025-04-01-preview; spec-preview-only; ours_api=2025-10-01-preview; ours-api-differs-from-spec
+Microsoft.SecurityInsights,Microsoft.SecurityInsights/hunts/relations,3,,0,securityinsights.azure.hfl.dev/HuntsRelation,2,1,false,spec_api=2025-04-01-preview; spec-preview-only; ours_api=2025-10-01-preview; ours-api-differs-from-spec
+Microsoft.SecurityInsights,Microsoft.SecurityInsights/incidents,16,,0,securityinsights.azure.hfl.dev/Incident,11,5,false,spec_api=2025-09-01; ours_api=2025-09-01
+Microsoft.SecurityInsights,Microsoft.SecurityInsights/incidents/comments,2,,0,securityinsights.azure.hfl.dev/IncidentsComment,2,0,false,spec_api=2025-09-01; ours_api=2025-09-01
+Microsoft.SecurityInsights,Microsoft.SecurityInsights/incidents/relations,2,,0,securityinsights.azure.hfl.dev/IncidentsRelation,2,0,false,spec_api=2025-09-01; ours_api=2025-09-01
+Microsoft.SecurityInsights,Microsoft.SecurityInsights/incidents/tasks,12,,0,securityinsights.azure.hfl.dev/IncidentsTask,12,0,false,spec_api=2025-09-01; ours_api=2025-09-01
 Microsoft.SecurityInsights,Microsoft.SecurityInsights/metadata,33,,0,securityinsights.azure.hfl.dev/ContentMetadata,32,1,false,spec_api=2025-09-01; ours_api=2025-09-01
 Microsoft.SecurityInsights,Microsoft.SecurityInsights/onboardingStates,2,,0,securityinsights.azure.hfl.dev/OnboardingState,2,0,false,spec_api=2025-09-01; ours_api=2025-09-01
 Microsoft.SecurityInsights,Microsoft.SecurityInsights/securityMLAnalyticsSettings,16,,0,securityinsights.azure.hfl.dev/SecurityMLAnalyticsSetting,16,0,false,spec_api=2025-09-01; ours_api=2025-09-01

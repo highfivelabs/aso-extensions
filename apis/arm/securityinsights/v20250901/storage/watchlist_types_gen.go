@@ -282,22 +282,6 @@ func (watchlist *Watchlist_STATUS) ConvertStatusTo(destination genruntime.Conver
 	return destination.ConvertStatusFrom(watchlist)
 }
 
-// Storage version of v20250901.UserInfo
-// User information that made some action
-type UserInfo struct {
-	ObjectId    *string                `json:"objectId,omitempty"`
-	PropertyBag genruntime.PropertyBag `json:"$propertyBag,omitempty"`
-}
-
-// Storage version of v20250901.UserInfo_STATUS
-// User information that made some action
-type UserInfo_STATUS struct {
-	Email       *string                `json:"email,omitempty"`
-	Name        *string                `json:"name,omitempty"`
-	ObjectId    *string                `json:"objectId,omitempty"`
-	PropertyBag genruntime.PropertyBag `json:"$propertyBag,omitempty"`
-}
-
 // Storage version of v20250901.WatchlistOperatorSpec
 // Details for configuring operator behavior. Fields in this struct are interpreted by the operator directly rather than being passed to Azure
 type WatchlistOperatorSpec struct {

@@ -4,6 +4,439 @@ github.com/highfivelabs/aso-extensions/apis/arm/securityinsights/v20251001previe
 APIVersion: Enum (1 value)
 └── "2025-10-01-preview"
 
+EntityQuery: Resource
+├── Spec: Object (14 properties)
+│   ├── AzureName: string
+│   ├── Content: *string
+│   ├── Description: *string
+│   ├── Enabled: *bool
+│   ├── EntitiesFilter: map[string]string[]
+│   ├── Etag: *string
+│   ├── InputEntityType: *Enum (22 values)
+│   │   ├── "Account"
+│   │   ├── "AzureResource"
+│   │   ├── "CloudApplication"
+│   │   ├── "DNS"
+│   │   ├── "File"
+│   │   ├── "FileHash"
+│   │   ├── "Host"
+│   │   ├── "HuntingBookmark"
+│   │   ├── "IP"
+│   │   ├── "IoTDevice"
+│   │   ├── "MailCluster"
+│   │   ├── "MailMessage"
+│   │   ├── "Mailbox"
+│   │   ├── "Malware"
+│   │   ├── "Nic"
+│   │   ├── "Process"
+│   │   ├── "RegistryKey"
+│   │   ├── "RegistryValue"
+│   │   ├── "SecurityAlert"
+│   │   ├── "SecurityGroup"
+│   │   ├── "SubmissionMail"
+│   │   └── "URL"
+│   ├── Kind: *Enum (1 value)
+│   │   └── "Activity"
+│   ├── OperatorSpec: *Object (2 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── Owner: *genruntime.ArbitraryOwnerReference
+│   ├── QueryDefinitions: *Object (1 property)
+│   │   └── Query: *string
+│   ├── RequiredInputFieldsSets: string[][]
+│   ├── TemplateName: *string
+│   └── Title: *string
+└── Status: Object (4 properties)
+    ├── Activity: *Object (16 properties)
+    │   ├── Content: *string
+    │   ├── CreatedTimeUtc: *string
+    │   ├── Description: *string
+    │   ├── Enabled: *bool
+    │   ├── EntitiesFilter: map[string]string[]
+    │   ├── Etag: *string
+    │   ├── Id: *string
+    │   ├── InputEntityType: *Enum (22 values)
+    │   │   ├── "Account"
+    │   │   ├── "AzureResource"
+    │   │   ├── "CloudApplication"
+    │   │   ├── "DNS"
+    │   │   ├── "File"
+    │   │   ├── "FileHash"
+    │   │   ├── "Host"
+    │   │   ├── "HuntingBookmark"
+    │   │   ├── "IP"
+    │   │   ├── "IoTDevice"
+    │   │   ├── "MailCluster"
+    │   │   ├── "MailMessage"
+    │   │   ├── "Mailbox"
+    │   │   ├── "Malware"
+    │   │   ├── "Nic"
+    │   │   ├── "Process"
+    │   │   ├── "RegistryKey"
+    │   │   ├── "RegistryValue"
+    │   │   ├── "SecurityAlert"
+    │   │   ├── "SecurityGroup"
+    │   │   ├── "SubmissionMail"
+    │   │   └── "URL"
+    │   ├── Kind: *Enum (1 value)
+    │   │   └── "Activity"
+    │   ├── LastModifiedTimeUtc: *string
+    │   ├── QueryDefinitions: *Object (1 property)
+    │   │   └── Query: *string
+    │   ├── RequiredInputFieldsSets: string[][]
+    │   ├── SystemData: *Object (6 properties)
+    │   │   ├── CreatedAt: *string
+    │   │   ├── CreatedBy: *string
+    │   │   ├── CreatedByType: *Enum (4 values)
+    │   │   │   ├── "Application"
+    │   │   │   ├── "Key"
+    │   │   │   ├── "ManagedIdentity"
+    │   │   │   └── "User"
+    │   │   ├── LastModifiedAt: *string
+    │   │   ├── LastModifiedBy: *string
+    │   │   └── LastModifiedByType: *Enum (4 values)
+    │   │       ├── "Application"
+    │   │       ├── "Key"
+    │   │       ├── "ManagedIdentity"
+    │   │       └── "User"
+    │   ├── TemplateName: *string
+    │   ├── Title: *string
+    │   └── Type: *string
+    ├── Conditions: conditions.Condition[]
+    ├── Expansion: *Object (11 properties)
+    │   ├── DataSources: string[]
+    │   ├── DisplayName: *string
+    │   ├── Etag: *string
+    │   ├── Id: *string
+    │   ├── InputEntityType: *Enum (22 values)
+    │   │   ├── "Account"
+    │   │   ├── "AzureResource"
+    │   │   ├── "CloudApplication"
+    │   │   ├── "DNS"
+    │   │   ├── "File"
+    │   │   ├── "FileHash"
+    │   │   ├── "Host"
+    │   │   ├── "HuntingBookmark"
+    │   │   ├── "IP"
+    │   │   ├── "IoTDevice"
+    │   │   ├── "MailCluster"
+    │   │   ├── "MailMessage"
+    │   │   ├── "Mailbox"
+    │   │   ├── "Malware"
+    │   │   ├── "Nic"
+    │   │   ├── "Process"
+    │   │   ├── "RegistryKey"
+    │   │   ├── "RegistryValue"
+    │   │   ├── "SecurityAlert"
+    │   │   ├── "SecurityGroup"
+    │   │   ├── "SubmissionMail"
+    │   │   └── "URL"
+    │   ├── InputFields: string[]
+    │   ├── Kind: *Enum (1 value)
+    │   │   └── "Expansion"
+    │   ├── OutputEntityTypes: Enum (22 values)[]
+    │   │   ├── "Account"
+    │   │   ├── "AzureResource"
+    │   │   ├── "CloudApplication"
+    │   │   ├── "DNS"
+    │   │   ├── "File"
+    │   │   ├── "FileHash"
+    │   │   ├── "Host"
+    │   │   ├── "HuntingBookmark"
+    │   │   ├── "IP"
+    │   │   ├── "IoTDevice"
+    │   │   ├── "MailCluster"
+    │   │   ├── "MailMessage"
+    │   │   ├── "Mailbox"
+    │   │   ├── "Malware"
+    │   │   ├── "Nic"
+    │   │   ├── "Process"
+    │   │   ├── "RegistryKey"
+    │   │   ├── "RegistryValue"
+    │   │   ├── "SecurityAlert"
+    │   │   ├── "SecurityGroup"
+    │   │   ├── "SubmissionMail"
+    │   │   └── "URL"
+    │   ├── QueryTemplate: *string
+    │   ├── SystemData: *Object (6 properties)
+    │   │   ├── CreatedAt: *string
+    │   │   ├── CreatedBy: *string
+    │   │   ├── CreatedByType: *Enum (4 values)
+    │   │   │   ├── "Application"
+    │   │   │   ├── "Key"
+    │   │   │   ├── "ManagedIdentity"
+    │   │   │   └── "User"
+    │   │   ├── LastModifiedAt: *string
+    │   │   ├── LastModifiedBy: *string
+    │   │   └── LastModifiedByType: *Enum (4 values)
+    │   │       ├── "Application"
+    │   │       ├── "Key"
+    │   │       ├── "ManagedIdentity"
+    │   │       └── "User"
+    │   └── Type: *string
+    └── Name: *string
+
+FileImport: Resource
+├── Spec: Object (7 properties)
+│   ├── AzureName: string
+│   ├── ContentType: *Enum (3 values)
+│   │   ├── "BasicIndicator"
+│   │   ├── "StixIndicator"
+│   │   └── "Unspecified"
+│   ├── ImportFile: *Object (3 properties)
+│   │   ├── FileFormat: *Enum (3 values)
+│   │   │   ├── "CSV"
+│   │   │   ├── "JSON"
+│   │   │   └── "Unspecified"
+│   │   ├── FileName: *string
+│   │   └── FileSize: *int
+│   ├── IngestionMode: *Enum (3 values)
+│   │   ├── "IngestAnyValidRecords"
+│   │   ├── "IngestOnlyIfAllAreValid"
+│   │   └── "Unspecified"
+│   ├── OperatorSpec: *Object (2 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── Owner: *genruntime.ArbitraryOwnerReference
+│   └── Source: *string
+└── Status: Object (18 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── ContentType: *Enum (3 values)
+    │   ├── "BasicIndicator"
+    │   ├── "StixIndicator"
+    │   └── "Unspecified"
+    ├── CreatedTimeUTC: *string
+    ├── ErrorFile: *Object (4 properties)
+    │   ├── DeleteStatus: *Enum (3 values)
+    │   │   ├── "Deleted"
+    │   │   ├── "NotDeleted"
+    │   │   └── "Unspecified"
+    │   ├── FileFormat: *Enum (3 values)
+    │   │   ├── "CSV"
+    │   │   ├── "JSON"
+    │   │   └── "Unspecified"
+    │   ├── FileName: *string
+    │   └── FileSize: *int
+    ├── ErrorsPreview: Object (2 properties)[]
+    │   ├── ErrorMessages: string[]
+    │   └── RecordIndex: *int
+    ├── FilesValidUntilTimeUTC: *string
+    ├── Id: *string
+    ├── ImportFile: *Object (4 properties)
+    │   ├── DeleteStatus: *Enum (3 values)
+    │   │   ├── "Deleted"
+    │   │   ├── "NotDeleted"
+    │   │   └── "Unspecified"
+    │   ├── FileFormat: *Enum (3 values)
+    │   │   ├── "CSV"
+    │   │   ├── "JSON"
+    │   │   └── "Unspecified"
+    │   ├── FileName: *string
+    │   └── FileSize: *int
+    ├── ImportValidUntilTimeUTC: *string
+    ├── IngestedRecordCount: *int
+    ├── IngestionMode: *Enum (3 values)
+    │   ├── "IngestAnyValidRecords"
+    │   ├── "IngestOnlyIfAllAreValid"
+    │   └── "Unspecified"
+    ├── Name: *string
+    ├── Source: *string
+    ├── State: *Enum (7 values)
+    │   ├── "FatalError"
+    │   ├── "InProgress"
+    │   ├── "Ingested"
+    │   ├── "IngestedWithErrors"
+    │   ├── "Invalid"
+    │   ├── "Unspecified"
+    │   └── "WaitingForUpload"
+    ├── SystemData: *Object (6 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *Enum (4 values)
+    │   │   ├── "Application"
+    │   │   ├── "Key"
+    │   │   ├── "ManagedIdentity"
+    │   │   └── "User"
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   └── LastModifiedByType: *Enum (4 values)
+    │       ├── "Application"
+    │       ├── "Key"
+    │       ├── "ManagedIdentity"
+    │       └── "User"
+    ├── TotalRecordCount: *int
+    ├── Type: *string
+    └── ValidRecordCount: *int
+
+Hunt: Resource
+├── Spec: Object (11 properties)
+│   ├── AttackTactics: Enum (17 values)[]
+│   │   ├── "Collection"
+│   │   ├── "CommandAndControl"
+│   │   ├── "CredentialAccess"
+│   │   ├── "DefenseEvasion"
+│   │   ├── "Discovery"
+│   │   ├── "Execution"
+│   │   ├── "Exfiltration"
+│   │   ├── "Impact"
+│   │   ├── "ImpairProcessControl"
+│   │   ├── "InhibitResponseFunction"
+│   │   ├── "InitialAccess"
+│   │   ├── "LateralMovement"
+│   │   ├── "Persistence"
+│   │   ├── "PreAttack"
+│   │   ├── "PrivilegeEscalation"
+│   │   ├── "Reconnaissance"
+│   │   └── "ResourceDevelopment"
+│   ├── AttackTechniques: string[]
+│   ├── AzureName: string
+│   ├── Description: *string
+│   ├── DisplayName: *string
+│   ├── Etag: *string
+│   ├── HypothesisStatus: *Enum (3 values)
+│   │   ├── "Invalidated"
+│   │   ├── "Unknown"
+│   │   └── "Validated"
+│   ├── Labels: string[]
+│   ├── OperatorSpec: *Object (2 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── Owner: *genruntime.ArbitraryOwnerReference
+│   └── Status: *Enum (8 values)
+│       ├── "Active"
+│       ├── "Approved"
+│       ├── "Backlog"
+│       ├── "Closed"
+│       ├── "Failed"
+│       ├── "InProgress"
+│       ├── "New"
+│       └── "Succeeded"
+└── Status: Object (13 properties)
+    ├── AttackTactics: Enum (17 values)[]
+    │   ├── "Collection"
+    │   ├── "CommandAndControl"
+    │   ├── "CredentialAccess"
+    │   ├── "DefenseEvasion"
+    │   ├── "Discovery"
+    │   ├── "Execution"
+    │   ├── "Exfiltration"
+    │   ├── "Impact"
+    │   ├── "ImpairProcessControl"
+    │   ├── "InhibitResponseFunction"
+    │   ├── "InitialAccess"
+    │   ├── "LateralMovement"
+    │   ├── "Persistence"
+    │   ├── "PreAttack"
+    │   ├── "PrivilegeEscalation"
+    │   ├── "Reconnaissance"
+    │   └── "ResourceDevelopment"
+    ├── AttackTechniques: string[]
+    ├── Conditions: conditions.Condition[]
+    ├── Description: *string
+    ├── DisplayName: *string
+    ├── Etag: *string
+    ├── HypothesisStatus: *Enum (3 values)
+    │   ├── "Invalidated"
+    │   ├── "Unknown"
+    │   └── "Validated"
+    ├── Id: *string
+    ├── Labels: string[]
+    ├── Name: *string
+    ├── Status: *Enum (8 values)
+    │   ├── "Active"
+    │   ├── "Approved"
+    │   ├── "Backlog"
+    │   ├── "Closed"
+    │   ├── "Failed"
+    │   ├── "InProgress"
+    │   ├── "New"
+    │   └── "Succeeded"
+    ├── SystemData: *Object (6 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *Enum (4 values)
+    │   │   ├── "Application"
+    │   │   ├── "Key"
+    │   │   ├── "ManagedIdentity"
+    │   │   └── "User"
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   └── LastModifiedByType: *Enum (4 values)
+    │       ├── "Application"
+    │       ├── "Key"
+    │       ├── "ManagedIdentity"
+    │       └── "User"
+    └── Type: *string
+
+HuntsComment: Resource
+├── Owner: Hunt
+├── Spec: Object (5 properties)
+│   ├── AzureName: string
+│   ├── Etag: *string
+│   ├── Message: *string
+│   ├── OperatorSpec: *Object (2 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   └── Owner: *genruntime.KnownResourceReference
+└── Status: Object (7 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── Etag: *string
+    ├── Id: *string
+    ├── Message: *string
+    ├── Name: *string
+    ├── SystemData: *Object (6 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *Enum (4 values)
+    │   │   ├── "Application"
+    │   │   ├── "Key"
+    │   │   ├── "ManagedIdentity"
+    │   │   └── "User"
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   └── LastModifiedByType: *Enum (4 values)
+    │       ├── "Application"
+    │       ├── "Key"
+    │       ├── "ManagedIdentity"
+    │       └── "User"
+    └── Type: *string
+
+HuntsRelation: Resource
+├── Owner: Hunt
+├── Spec: Object (5 properties)
+│   ├── AzureName: string
+│   ├── Labels: string[]
+│   ├── OperatorSpec: *Object (2 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── Owner: *genruntime.KnownResourceReference
+│   └── RelatedResourceReference: *genruntime.ResourceReference
+└── Status: Object (10 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── Id: *string
+    ├── Labels: string[]
+    ├── Name: *string
+    ├── RelatedResourceId: *string
+    ├── RelatedResourceKind: *string
+    ├── RelatedResourceName: *string
+    ├── RelationType: *string
+    ├── SystemData: *Object (6 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *Enum (4 values)
+    │   │   ├── "Application"
+    │   │   ├── "Key"
+    │   │   ├── "ManagedIdentity"
+    │   │   └── "User"
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   └── LastModifiedByType: *Enum (4 values)
+    │       ├── "Application"
+    │       ├── "Key"
+    │       ├── "ManagedIdentity"
+    │       └── "User"
+    └── Type: *string
+
 Setting: Resource
 ├── Spec: Object (7 properties)
 │   ├── Anomalies: *Object (2 properties)

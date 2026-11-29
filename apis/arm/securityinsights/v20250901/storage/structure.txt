@@ -429,6 +429,81 @@ AutomationRule: Resource
     │   └── TriggersWhen: *string
     └── Type: *string
 
+Bookmark: Resource
+├── Spec: Object (19 properties)
+│   ├── AzureName: string
+│   ├── Created: *string
+│   ├── CreatedBy: *Object (2 properties)
+│   │   ├── ObjectId: *string
+│   │   └── PropertyBag: genruntime.PropertyBag
+│   ├── DisplayName: *string
+│   ├── Etag: *string
+│   ├── EventTime: *string
+│   ├── IncidentInfo: *Object (5 properties)
+│   │   ├── IncidentId: *string
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   ├── RelationName: *string
+│   │   ├── Severity: *string
+│   │   └── Title: *string
+│   ├── Labels: string[]
+│   ├── Notes: *string
+│   ├── OperatorSpec: *Object (3 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── OriginalVersion: string
+│   ├── Owner: *genruntime.ArbitraryOwnerReference
+│   ├── PropertyBag: genruntime.PropertyBag
+│   ├── Query: *string
+│   ├── QueryEndTime: *string
+│   ├── QueryResult: *string
+│   ├── QueryStartTime: *string
+│   ├── Updated: *string
+│   └── UpdatedBy: *Object (2 properties)
+│       ├── ObjectId: *string
+│       └── PropertyBag: genruntime.PropertyBag
+└── Status: Object (20 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── Created: *string
+    ├── CreatedBy: *Object (4 properties)
+    │   ├── Email: *string
+    │   ├── Name: *string
+    │   ├── ObjectId: *string
+    │   └── PropertyBag: genruntime.PropertyBag
+    ├── DisplayName: *string
+    ├── Etag: *string
+    ├── EventTime: *string
+    ├── Id: *string
+    ├── IncidentInfo: *Object (5 properties)
+    │   ├── IncidentId: *string
+    │   ├── PropertyBag: genruntime.PropertyBag
+    │   ├── RelationName: *string
+    │   ├── Severity: *string
+    │   └── Title: *string
+    ├── Labels: string[]
+    ├── Name: *string
+    ├── Notes: *string
+    ├── PropertyBag: genruntime.PropertyBag
+    ├── Query: *string
+    ├── QueryEndTime: *string
+    ├── QueryResult: *string
+    ├── QueryStartTime: *string
+    ├── SystemData: *Object (7 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *string
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   ├── LastModifiedByType: *string
+    │   └── PropertyBag: genruntime.PropertyBag
+    ├── Type: *string
+    ├── Updated: *string
+    └── UpdatedBy: *Object (4 properties)
+        ├── Email: *string
+        ├── Name: *string
+        ├── ObjectId: *string
+        └── PropertyBag: genruntime.PropertyBag
+
 ContentMetadata: Resource
 ├── Spec: Object (25 properties)
 │   ├── Author: *Object (4 properties)
@@ -1539,6 +1614,204 @@ DataConnectorDefinition: Resource
     │   └── Type: *string
     ├── Name: *string
     └── PropertyBag: genruntime.PropertyBag
+
+Incident: Resource
+├── Spec: Object (16 properties)
+│   ├── AzureName: string
+│   ├── Classification: *string
+│   ├── ClassificationComment: *string
+│   ├── ClassificationReason: *string
+│   ├── Description: *string
+│   ├── Etag: *string
+│   ├── FirstActivityTimeUtc: *string
+│   ├── Labels: Object (2 properties)[]
+│   │   ├── LabelName: *string
+│   │   └── PropertyBag: genruntime.PropertyBag
+│   ├── LastActivityTimeUtc: *string
+│   ├── OperatorSpec: *Object (3 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── OriginalVersion: string
+│   ├── Owner: *genruntime.ArbitraryOwnerReference
+│   ├── PropertyBag: genruntime.PropertyBag
+│   ├── Severity: *string
+│   ├── Status: *string
+│   └── Title: *string
+└── Status: Object (25 properties)
+    ├── AdditionalData: *Object (7 properties)
+    │   ├── AlertProductNames: string[]
+    │   ├── AlertsCount: *int
+    │   ├── BookmarksCount: *int
+    │   ├── CommentsCount: *int
+    │   ├── PropertyBag: genruntime.PropertyBag
+    │   ├── ProviderIncidentUrl: *string
+    │   └── Tactics: string[]
+    ├── Classification: *string
+    ├── ClassificationComment: *string
+    ├── ClassificationReason: *string
+    ├── Conditions: conditions.Condition[]
+    ├── CreatedTimeUtc: *string
+    ├── Description: *string
+    ├── Etag: *string
+    ├── FirstActivityTimeUtc: *string
+    ├── Id: *string
+    ├── IncidentNumber: *int
+    ├── IncidentUrl: *string
+    ├── Labels: Object (3 properties)[]
+    │   ├── LabelName: *string
+    │   ├── LabelType: *string
+    │   └── PropertyBag: genruntime.PropertyBag
+    ├── LastActivityTimeUtc: *string
+    ├── LastModifiedTimeUtc: *string
+    ├── Name: *string
+    ├── PropertyBag: genruntime.PropertyBag
+    ├── ProviderIncidentId: *string
+    ├── ProviderName: *string
+    ├── RelatedAnalyticRuleIds: string[]
+    ├── Severity: *string
+    ├── Status: *string
+    ├── SystemData: *Object (7 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *string
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   ├── LastModifiedByType: *string
+    │   └── PropertyBag: genruntime.PropertyBag
+    ├── Title: *string
+    └── Type: *string
+
+IncidentsComment: Resource
+├── Owner: securityinsights/v20250901.Incident
+├── Spec: Object (7 properties)
+│   ├── AzureName: string
+│   ├── Etag: *string
+│   ├── Message: *string
+│   ├── OperatorSpec: *Object (3 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── OriginalVersion: string
+│   ├── Owner: *genruntime.KnownResourceReference
+│   └── PropertyBag: genruntime.PropertyBag
+└── Status: Object (11 properties)
+    ├── Author: *Object (5 properties)
+    │   ├── Email: *string
+    │   ├── Name: *string
+    │   ├── ObjectId: *string
+    │   ├── PropertyBag: genruntime.PropertyBag
+    │   └── UserPrincipalName: *string
+    ├── Conditions: conditions.Condition[]
+    ├── CreatedTimeUtc: *string
+    ├── Etag: *string
+    ├── Id: *string
+    ├── LastModifiedTimeUtc: *string
+    ├── Message: *string
+    ├── Name: *string
+    ├── PropertyBag: genruntime.PropertyBag
+    ├── SystemData: *Object (7 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *string
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   ├── LastModifiedByType: *string
+    │   └── PropertyBag: genruntime.PropertyBag
+    └── Type: *string
+
+IncidentsRelation: Resource
+├── Owner: securityinsights/v20250901.Incident
+├── Spec: Object (7 properties)
+│   ├── AzureName: string
+│   ├── Etag: *string
+│   ├── OperatorSpec: *Object (3 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── OriginalVersion: string
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── PropertyBag: genruntime.PropertyBag
+│   └── RelatedResourceReference: *genruntime.ResourceReference
+└── Status: Object (11 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── Etag: *string
+    ├── Id: *string
+    ├── Name: *string
+    ├── PropertyBag: genruntime.PropertyBag
+    ├── RelatedResourceId: *string
+    ├── RelatedResourceKind: *string
+    ├── RelatedResourceName: *string
+    ├── RelatedResourceType: *string
+    ├── SystemData: *Object (7 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *string
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   ├── LastModifiedByType: *string
+    │   └── PropertyBag: genruntime.PropertyBag
+    └── Type: *string
+
+IncidentsTask: Resource
+├── Owner: securityinsights/v20250901.Incident
+├── Spec: Object (11 properties)
+│   ├── AzureName: string
+│   ├── CreatedBy: *Object (5 properties)
+│   │   ├── Email: *string
+│   │   ├── Name: *string
+│   │   ├── ObjectId: *string
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── UserPrincipalName: *string
+│   ├── Description: *string
+│   ├── Etag: *string
+│   ├── LastModifiedBy: *Object (5 properties)
+│   │   ├── Email: *string
+│   │   ├── Name: *string
+│   │   ├── ObjectId: *string
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── UserPrincipalName: *string
+│   ├── OperatorSpec: *Object (3 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── OriginalVersion: string
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── PropertyBag: genruntime.PropertyBag
+│   ├── Status: *string
+│   └── Title: *string
+└── Status: Object (14 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── CreatedBy: *Object (5 properties)
+    │   ├── Email: *string
+    │   ├── Name: *string
+    │   ├── ObjectId: *string
+    │   ├── PropertyBag: genruntime.PropertyBag
+    │   └── UserPrincipalName: *string
+    ├── CreatedTimeUtc: *string
+    ├── Description: *string
+    ├── Etag: *string
+    ├── Id: *string
+    ├── LastModifiedBy: *Object (5 properties)
+    │   ├── Email: *string
+    │   ├── Name: *string
+    │   ├── ObjectId: *string
+    │   ├── PropertyBag: genruntime.PropertyBag
+    │   └── UserPrincipalName: *string
+    ├── LastModifiedTimeUtc: *string
+    ├── Name: *string
+    ├── PropertyBag: genruntime.PropertyBag
+    ├── Status: *string
+    ├── SystemData: *Object (7 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *string
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   ├── LastModifiedByType: *string
+    │   └── PropertyBag: genruntime.PropertyBag
+    ├── Title: *string
+    └── Type: *string
 
 OnboardingState: Resource
 ├── Spec: Object (7 properties)

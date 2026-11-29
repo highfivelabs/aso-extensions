@@ -572,21 +572,6 @@ type AutomationRulePropertyValuesCondition_STATUS struct {
 	PropertyValues []string               `json:"propertyValues,omitempty"`
 }
 
-// Storage version of v20250901.IncidentLabel
-// Represents an incident label
-type IncidentLabel struct {
-	LabelName   *string                `json:"labelName,omitempty"`
-	PropertyBag genruntime.PropertyBag `json:"$propertyBag,omitempty"`
-}
-
-// Storage version of v20250901.IncidentLabel_STATUS
-// Represents an incident label
-type IncidentLabel_STATUS struct {
-	LabelName   *string                `json:"labelName,omitempty"`
-	LabelType   *string                `json:"labelType,omitempty"`
-	PropertyBag genruntime.PropertyBag `json:"$propertyBag,omitempty"`
-}
-
 func init() {
 	SchemeBuilder.Register(&AutomationRule{}, &AutomationRuleList{})
 }

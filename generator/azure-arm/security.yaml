@@ -67,10 +67,56 @@ typeFilters:
     group: security
     version: v20250504
     because: custom assessments and their metadata, the newest stable version
+  - action: include
+    group: security
+    version: v20260801
+    because: data scanners, the newest stable version (HFL-911)
+  - action: include
+    group: security
+    version: v20231115
+    because: API collections (Defender for APIs), the newest stable version (HFL-911)
+  - action: include
+    group: security
+    version: v20230101preview
+    because: a Defender plan's security operators (preview only, HFL-911)
+  - action: include
+    group: security
+    version: v20200101
+    because: server vulnerability assessments, the newest stable version (HFL-911)
+  - action: include
+    group: security
+    version: v20230215preview
+    because: the tenant's sensitivity settings (preview only, HFL-911)
+  - action: include
+    group: security
+    version: v20260916preview
+    because: service entitlement settings (preview only, HFL-911)
+  - action: include
+    group: security
+    version: v20260901preview
+    because: service entitlements (preview only, HFL-911)
+  - action: include
+    group: security
+    version: v20220701preview
+    because: applications (preview only, HFL-911)
+  - action: include
+    group: security
+    version: v20210801preview
+    because: the earlier custom standards and their assignments (preview only, HFL-911)
   - action: prune
     group: security
     because: every other version is left alone (other versions define the same resources again)
 typeTransformers:
+  - name: InformationProtectionPolicy_Name_Spec
+    group: security
+    version: v20170801preview
+    target:
+      name: string
+    because: >-
+      A policy's name is effective or custom. ASO's generator keeps such an
+      enum in the storage version, which then imports the API version that
+      imports it, an import cycle (as operationalinsights.yaml says). A string
+      it is; Azure refuses any other name. HFL-911.
   - name: DataExportSettings_Name
     group: security
     version: v20220501
@@ -92,6 +138,18 @@ typeTransformers:
       name: int
       optional: true
     because: The Swagger omits type integer; a non-negative byte limit.
+  # HFL-911: a device security group's four rule lists are of a
+  # three-level hierarchy keyed by ruleType whose leaves name no
+  # discriminator value, which the generator's one-of handling cannot read
+  # (it panics finding the discriminator of TimeWindowCustomAlertRule).
+  # Free-form JSON, each rule with its ruleType, checked by Azure.
+  - group: security
+    version: v20170801preview
+    name: DeviceSecurityGroupProperties;DeviceSecurityGroupProperties_STATUS
+    property: ThresholdRules;TimeWindowRules;AllowlistRules;DenylistRules
+    target:
+      name: any
+    because: a rule hierarchy the generator cannot type (above); free-form JSON
 groupModelConfiguration:
   2026-08-01-preview:
     SecurityConnector:
@@ -299,6 +357,11 @@ groupModelConfiguration:
     PricingProperties:
       SecurityOperatorResourceId:
         $referenceType: arm # autolabel: review
+    # Batch pricings: the Defender plans of many resources at once, by
+    # ARM ID (/{scopeId}/; no DELETE in the spec: detach-on-delete). HFL-911.
+    BatchPricing:
+      $exportAs: BatchPricing
+      $supportedFrom: v0.1.0
   2025-06-01:
     DefenderForStorageSetting:
       $exportAs: DefenderForStorageSetting
@@ -386,6 +449,25 @@ groupModelConfiguration:
     WorkspaceSetting:
       $exportAs: WorkspaceSetting
       $supportedFrom: v0.1.0
+    # HFL-911: information protection policies (/{scope}/, named effective
+    # or custom; no DELETE in the spec: detach-on-delete), and Defender for
+    # IoT's security solutions (in a resource group, over IoT hubs) and
+    # device security groups (/{resourceId}/, an IoT hub's), from this
+    # version: 2019-08-01 defines the solution twice (below).
+    InformationProtectionPolicy:
+      $exportAs: InformationProtectionPolicy
+      $supportedFrom: v0.1.0
+    IotSecuritySolution:
+      $exportAs: IotSecuritySolution
+      $supportedFrom: v0.1.0
+    DeviceSecurityGroup:
+      $exportAs: DeviceSecurityGroup
+      $supportedFrom: v0.1.0
+    IoTSecuritySolutionProperties:
+      Workspace:
+        $referenceType: arm # the Log Analytics workspace the solution writes to (reviewed)
+      IotHubs:
+        $referenceType: arm # the IoT hubs the solution covers (reviewed)
   # Alerts suppression rules: dismiss Defender for Cloud alerts of a type
   # matching a scope, kept directly under a subscription (patch 0009).
   2019-01-01-preview:
@@ -398,6 +480,11 @@ groupModelConfiguration:
   # Claimer in generator/_extensions/security/customizations defaults it
   # (docs/plan.md, "Names that must be GUIDs").
   2022-01-01-preview:
+    # HFL-911: a recommendation's governance assignment (its owner and due
+    # date), a child of an Assessment (v20250504).
+    Assessments_GovernanceAssignment:
+      $exportAs: AssessmentsGovernanceAssignment
+      $supportedFrom: v0.1.0
     GovernanceRule:
       $exportAs: GovernanceRule
       $supportedFrom: v0.1.0
@@ -458,8 +545,68 @@ groupModelConfiguration:
     SqlVulnerabilityAssessments_BaselineRule:
       $exportAs: SqlVulnerabilityAssessmentsBaselineRule
       $supportedFrom: v0.1.0
-  # Not generated: Defender for IoT's IoT security solutions and device
-  # security groups. Their newest stable version, 2019-08-01, defines the
-  # IoT security solution in two files (iotSecuritySolutions.json and
-  # security-IoTSecurity.json), and the generator stops loading it
-  # ("duplicate resource types generated with name IotSecuritySolution").
+  # Defender for IoT's IoT security solutions and device security groups
+  # are generated from 2017-08-01-preview (above), not their newest stable
+  # version, 2019-08-01, which defines the IoT security solution in two
+  # files (iotSecuritySolutions.json and security-IoTSecurity.json): the
+  # generator stops loading it ("duplicate resource types generated with
+  # name IotSecuritySolution").
+  # HFL-911: the security-adjacent inventory's rows with no kind.
+  # Data scanners (/{scopeId}/), a Defender plan's data scanning settings.
+  2026-08-01:
+    DataScanner:
+      $exportAs: DataScanner
+      $supportedFrom: v0.1.0
+  # API collections: an API Management API onboarded to Defender for APIs,
+  # an extension of the API Management service named after the API. The PUT
+  # has no body: the kind's spec is its owner and name.
+  2023-11-15:
+    ApiCollection:
+      $exportAs: ApiCollection
+      $supportedFrom: v0.1.0
+  # A Defender plan's security operators (a plan's managed identity for
+  # Defender's own operations), children of a Pricing. The PUT has no body.
+  2023-01-01-preview:
+    Pricings_SecurityOperator:
+      $exportAs: PricingsSecurityOperator
+      $supportedFrom: v0.1.0
+  # A machine's server vulnerability assessment (the built-in scanner), an
+  # extension of the machine, named default. The PUT has no body.
+  2020-01-01:
+    ServerVulnerabilityAssessment:
+      $exportAs: ServerVulnerabilityAssessment
+      $supportedFrom: v0.1.0
+  # The tenant's sensitivity settings for Defender's data sensitivity
+  # (a tenant singleton named current, as ASO's Alias has no owner; no
+  # DELETE in the spec: detach-on-delete).
+  2023-02-15-preview:
+    SensitivitySetting:
+      $exportAs: SensitivitySetting
+      $supportedFrom: v0.1.0
+  2026-09-16-preview:
+    ServiceEntitlementSetting:
+      $exportAs: ServiceEntitlementSetting
+      $supportedFrom: v0.1.0
+  2026-09-01-preview:
+    ServiceEntitlement:
+      $exportAs: ServiceEntitlement
+      $supportedFrom: v0.1.0
+  # Applications: a set of resources Defender treats as one application, at
+  # a subscription or a security connector (patch 0006).
+  2022-07-01-preview:
+    Application:
+      $exportAs: Application
+      $supportedFrom: v0.1.0
+  # The earlier custom security standards and their assignments to a
+  # resource group (2024-08-01's SecurityStandard and StandardAssignment
+  # are the newer API).
+  2021-08-01-preview:
+    Standard:
+      $exportAs: Standard
+      $supportedFrom: v0.1.0
+    Assignment:
+      $exportAs: Assignment
+      $supportedFrom: v0.1.0
+    CommonAssignedStandardItem:
+      Id:
+        $referenceType: arm # the standard assigned, as 2024-08-01's (reviewed)

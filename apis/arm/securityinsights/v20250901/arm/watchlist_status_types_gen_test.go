@@ -13,64 +13,6 @@ import (
 	"testing"
 )
 
-func Test_UserInfo_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
-	t.Parallel()
-
-	if testing.Short() {
-		return
-	}
-
-	rapid.Check(t, RunJSONSerializationTestForUserInfo_STATUS)
-}
-
-// RunJSONSerializationTestForUserInfo_STATUS runs a test to see if a specific instance of UserInfo_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForUserInfo_STATUS(t *rapid.T) {
-	subject := UserInfo_STATUSGenerator().Draw(t, "subject")
-	// Serialize to JSON
-	bin, err := json.Marshal(subject)
-	if err != nil {
-		t.Fatal(err)
-	}
-
-	// Deserialize back into memory
-	var actual UserInfo_STATUS
-	err = json.Unmarshal(bin, &actual)
-	if err != nil {
-		t.Fatal(err)
-	}
-
-	// Check for outcome
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		t.Error(result)
-	}
-}
-
-// Generator of UserInfo_STATUS instances for property testing - lazily instantiated by UserInfo_STATUSGenerator()
-var userInfo_STATUSGenerator *rapid.Generator[UserInfo_STATUS]
-
-// UserInfo_STATUSGenerator returns a generator of UserInfo_STATUS instances for property testing.
-func UserInfo_STATUSGenerator() *rapid.Generator[UserInfo_STATUS] {
-	if userInfo_STATUSGenerator != nil {
-		return userInfo_STATUSGenerator
-	}
-
-	ptrString := rapid.Ptr(rapid.String(), true)
-
-	userInfo_STATUSGenerator = rapid.Custom(func(t *rapid.T) UserInfo_STATUS {
-		var result UserInfo_STATUS
-		result.Email = ptrString.Draw(t, "Email")
-		result.Name = ptrString.Draw(t, "Name")
-		result.ObjectId = ptrString.Draw(t, "ObjectId")
-		return result
-	})
-
-	return userInfo_STATUSGenerator
-}
-
 func Test_WatchlistProperties_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
 	t.Parallel()
 
