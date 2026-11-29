@@ -356,7 +356,7 @@ func (r *ImmutabilityPolicyReconciler) Delete(ctx context.Context, log logr.Logg
 	}
 	if locked(current) {
 		writeStatus(p, current)
-		err := eris.Errorf("the immutability policy %s is locked and Azure cannot delete it; set the annotation serviceoperator.azure.com/reconcile-policy: detach-on-delete to remove the object and keep the policy", id)
+		err := eris.Errorf("the immutability policy %s is locked and Azure cannot delete it; set the annotation serviceoperator.azure.com/reconcile-policy: detach-on-delete to remove the object and keep the policy (it takes effect at the next retry, or at once on a change of the spec)", id)
 		conditions.SetCondition(p, conditions.Condition{
 			Type: conditions.ConditionTypeReady, Status: metav1.ConditionFalse, Severity: conditions.ConditionSeverityError,
 			Reason: ReasonLockedPolicyCannotBeDeleted.Name, Message: err.Error(), ObservedGeneration: p.GetGeneration(),

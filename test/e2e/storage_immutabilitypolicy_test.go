@@ -151,6 +151,15 @@ func TestImmutabilityPolicies(t *testing.T) {
 	}); err != nil {
 		t.Fatal(err)
 	}
+	// ASO reconciles on a change of reconcile-policy only to or from skip, so
+	// on an object already being deleted detach-on-delete takes effect at the
+	// next retry (LockedDeleteRequeue, ten minutes) or at once on a change of
+	// the spec, as in TestPrivilegedIdentityManagement.
+	if err := change(t, records, func(p *st.StorageAccountsBlobServicesContainersImmutabilityPolicy) {
+		p.Spec.ImmutabilityPeriodSinceCreationInDays = 31
+	}); err != nil {
+		t.Fatal(err)
+	}
 	eventually(t, timeout, "the detached object gone", gone(records))
 	if d, s := days(recordsID); d != 30 || s != "Locked" {
 		t.Fatalf("the locked policy after detaching: %d days, %q", d, s)
