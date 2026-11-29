@@ -322,12 +322,13 @@ func (r *VaultsProtectedFileShareReconciler) CreateOrUpdate(
 		s.Spec.AzureName = name
 		genruntime.AddAnnotation(s, genruntime.ResourceIDAnnotation, ItemID(vaultID, s.Spec.ContainerName, name))
 		log.V(0).Info("Found the file share's protected item name", "item", name)
-		return ctrl.Result{Requeue: true}, nil
+		return ctrl.Result{RequeueAfter: time.Second}, nil
 	}
-	id, err := claimedID(s)
-	if err != nil {
+	id := s.GetAnnotations()[genruntime.ResourceIDAnnotation]
+	if id == "" {
+		// A name given in the spec after the claim: record its ID first.
 		genruntime.AddAnnotation(s, genruntime.ResourceIDAnnotation, ItemID(vaultID, s.Spec.ContainerName, s.Spec.AzureName))
-		return ctrl.Result{Requeue: true}, nil
+		return ctrl.Result{RequeueAfter: time.Second}, nil
 	}
 
 	body := &fileSharePut{Properties: fileSharePutProperties{ProtectedItemType: fileShareItemType, SourceResourceID: accountID}}
