@@ -55,7 +55,7 @@ import (
 var (
 	backupItem          = regexp.MustCompile(`(?i)^(/subscriptions/[^/]+/resourcegroups/[^/]+/providers/microsoft\.recoveryservices/vaults/[^/]+)/backupfabrics/([^/]+)/protectioncontainers/([^/]+)/protecteditems/([^/]+)$`)
 	backupRefresh       = regexp.MustCompile(`(?i)^(/subscriptions/([^/]+)/resourcegroups/[^/]+/providers/microsoft\.recoveryservices/vaults/[^/]+)/backupfabrics/([^/]+)/refreshcontainers$`)
-	backupOperation     = regexp.MustCompile(`(?i)^/subscriptions/[^/]+/resourcegroups/[^/]+/providers/microsoft\.recoveryservices/vaults/[^/]+(?:/.*)?/(operationsstatus|operationresults|backupoperations|backupoperationresults)/([^/]+)$`)
+	backupOperation     = regexp.MustCompile(`(?i)^/subscriptions/[^/]+/resourcegroups/[^/]+/providers/microsoft\.recoveryservices/vaults/[^/]+(?:/.*)?/(operationsstatus|operationresults|backupoperations|backupoperationresults|replicationoperationstatus)/([^/]+)$`)
 	recoveryVault       = regexp.MustCompile(`(?i)^/subscriptions/[^/]+/resourcegroups/[^/]+/providers/microsoft\.recoveryservices/vaults/[^/]+$`)
 	virtualMachine      = regexp.MustCompile(`(?i)^/subscriptions/([^/]+)/resourcegroups/([^/]+)/providers/microsoft\.compute/virtualmachines/([^/]+)$`)
 	backupPolicyOfVault = regexp.MustCompile(`(?i)^(.*/providers/microsoft\.recoveryservices/vaults/[^/]+)/backuppolicies/[^/]+$`)
@@ -71,6 +71,7 @@ func (a *ARM) serveBackup(w http.ResponseWriter, r *http.Request, path string) b
 		a.serveRefresh(w, r, backupRefresh.FindStringSubmatch(path))
 	case backupOperation.MatchString(path) && r.Method == http.MethodGet:
 		a.serveBackupOperation(w, backupOperation.FindStringSubmatch(path))
+	case a.serveFileShareBackup(w, r, path):
 	case backupItem.MatchString(path):
 		m := backupItem.FindStringSubmatch(path)
 		switch r.Method {
@@ -130,6 +131,9 @@ func (a *ARM) serveRefresh(w http.ResponseWriter, r *http.Request, m []string) {
 		if vm := virtualMachine.FindStringSubmatch(k); vm != nil && strings.EqualFold(vm[1], subscription) {
 			seen[k] = true
 		}
+		if sa := backupStorageAccount.FindStringSubmatch(k); sa != nil && strings.EqualFold(sa[1], subscription) {
+			seen[k] = true
+		}
 	}
 	a.discovered[strings.ToLower(vault)] = seen
 	op := a.newBackupOperation()
@@ -153,7 +157,7 @@ func (a *ARM) serveBackupOperation(w http.ResponseWriter, m []string) {
 	}
 	done := left == 0
 	switch kind {
-	case "operationsstatus", "backupoperations":
+	case "operationsstatus", "backupoperations", "replicationoperationstatus":
 		status := "InProgress"
 		if done {
 			status = "Succeeded"
@@ -301,6 +305,16 @@ func (a *ARM) deleteProtectedItem(w http.ResponseWriter, r *http.Request, id str
 	for k := range a.resources {
 		if strings.HasPrefix(k, container+"/protecteditems/") {
 			last = false
+		}
+	}
+	if c, ok := a.resources[container]; ok {
+		p, _ := (*c)["properties"].(map[string]any)
+		if bm, _ := p["backupManagementType"].(string); bm == "AzureStorage" {
+			// A registered storage account stays until it is unregistered.
+			last = false
+			if n, ok := p["protectedItemCount"].(float64); ok && n > 0 {
+				p["protectedItemCount"] = n - 1
+			}
 		}
 	}
 	if last {

@@ -67,3 +67,40 @@ kinds:
       protectionState: properties.protectionState
       diskExclusionProperties.diskLunList[]: properties.extendedProperties.diskExclusionProperties.diskLunList[]
       diskExclusionProperties.isInclusionList: properties.extendedProperties.diskExclusionProperties.isInclusionList
+  - crd: config/crds/recoveryservices.azure.hfl.dev_vaultsprotectioncontainers.yaml
+    armType: Microsoft.RecoveryServices/vaults/backupFabrics/protectionContainers
+    api: "2026-07-01"
+    note: "by hand: the fabric segment (backupFabrics/Azure) is no resource (f97); a storage account registered for file share backup"
+    # azureName names the container in its ID.
+    ignore: [owner, azureName, sourceResourceReference.group, sourceResourceReference.kind, sourceResourceReference.name, identityInfo.managedIdentityReference.group, identityInfo.managedIdentityReference.kind, identityInfo.managedIdentityReference.name]
+    # CRD spec path -> the container's ARM attribute (AzureStorageContainer)
+    map:
+      containerType: properties.containerType
+      sourceResourceReference.armId: properties.sourceResourceId
+      acquireStorageAccountLock: properties.acquireStorageAccountLock
+      accessType: properties.accessType
+      identityInfo.isSystemAssignedIdentity: properties.identityInfo.isSystemAssignedIdentity
+      identityInfo.managedIdentityReference.armId: properties.identityInfo.managedIdentityResourceId
+  - crd: config/crds/recoveryservices.azure.hfl.dev_vaultsprotectedfileshares.yaml
+    armType: Microsoft.RecoveryServices/vaults/backupFabrics/protectionContainers/protectedItems
+    api: "2026-07-01"
+    note: "by hand: the fabric segment is no resource and Azure names the item (f97); Azure file shares (AzureFileShareProtectedItem)"
+    # containerName and azureName name the item in its ID; the share's
+    # reference gives its account (sourceResourceId) and its name, which
+    # finds the item.
+    ignore: [owner, azureName, containerName, sourceResourceReference.group, sourceResourceReference.kind, sourceResourceReference.name, policyReference.group, policyReference.kind, policyReference.name]
+    map:
+      sourceResourceReference.armId: properties.sourceResourceId
+      policyReference.armId: properties.policyId
+      protectionState: properties.protectionState
+  - crd: config/crds/recoveryservices.azure.hfl.dev_vaultsreplicationnetworkmappings.yaml
+    armType: Microsoft.RecoveryServices/vaults/replicationFabrics/replicationNetworks/replicationNetworkMappings
+    api: "2026-07-01"
+    note: "by hand: replicationNetworks/{network} is discovered by Azure, no resource (f97)"
+    # azureName and networkName name the mapping in its ID.
+    ignore: [owner, azureName, networkName, recoveryFabricReference.group, recoveryFabricReference.kind, recoveryFabricReference.name, primaryNetworkReference.group, primaryNetworkReference.kind, primaryNetworkReference.name, recoveryNetworkReference.group, recoveryNetworkReference.kind, recoveryNetworkReference.name]
+    map:
+      recoveryFabricReference.armId: properties.recoveryFabricName
+      recoveryNetworkReference.armId: properties.recoveryNetworkId
+      instanceType: properties.fabricSpecificDetails.instanceType
+      primaryNetworkReference.armId: properties.fabricSpecificDetails.primaryNetworkId

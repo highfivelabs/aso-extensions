@@ -207,6 +207,9 @@ type ARM struct {
 	backupOps  map[string]int
 	opSeq      int
 	discovered map[string]map[string]bool
+	// inquired holds, by lower-case container ID, the storage containers
+	// asked for their file shares (inquire; fileshares.go).
+	inquired map[string]bool
 	// Log records every request: "METHOD path status".
 	Log []string
 	// Now is the clock systemData's times come from (time.Now when nil).
@@ -355,6 +358,9 @@ func (a *ARM) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	if a.serveBackup(rec, r, path) {
+		return
+	}
+	if a.serveNetworkMapping(rec, r, path) {
 		return
 	}
 	a.serveResource(rec, r, path)
