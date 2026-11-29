@@ -101,9 +101,8 @@ FileImport: Resource
     ├── Conditions: conditions.Condition[]
     ├── ContentType: *string
     ├── CreatedTimeUTC: *string
-    ├── ErrorFile: *Object (6 properties)
+    ├── ErrorFile: *Object (5 properties)
     │   ├── DeleteStatus: *string
-    │   ├── FileContentUri: *string
     │   ├── FileFormat: *string
     │   ├── FileName: *string
     │   ├── FileSize: *int
@@ -114,9 +113,8 @@ FileImport: Resource
     │   └── RecordIndex: *int
     ├── FilesValidUntilTimeUTC: *string
     ├── Id: *string
-    ├── ImportFile: *Object (6 properties)
+    ├── ImportFile: *Object (5 properties)
     │   ├── DeleteStatus: *string
-    │   ├── FileContentUri: *string
     │   ├── FileFormat: *string
     │   ├── FileName: *string
     │   ├── FileSize: *int

@@ -1009,11 +1009,6 @@ func (in *FileMetadata_STATUS) DeepCopyInto(out *FileMetadata_STATUS) {
 		*out = new(DeleteStatus_STATUS)
 		**out = **in
 	}
-	if in.FileContentUri != nil {
-		in, out := &in.FileContentUri, &out.FileContentUri
-		*out = new(string)
-		**out = **in
-	}
 	if in.FileFormat != nil {
 		in, out := &in.FileFormat, &out.FileFormat
 		*out = new(FileFormat_STATUS)

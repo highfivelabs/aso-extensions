@@ -78,6 +78,15 @@ typeTransformers:
     property: Owner
     remove: true
     because: the property named Owner breaks the storage version (see above)
+  # HFL-911: a file import's file URIs carry a SAS token that can upload or
+  # download the file; a status, readable by anyone who may read the object,
+  # must not hold one (review of #151). Removed from the status.
+  - name: FileMetadata_STATUS
+    group: securityinsights
+    version: v20251001preview
+    property: FileContentUri
+    remove: true
+    because: a URI with a live SAS token must not be in a status
   # HFL-911: an incident's, a hunt's and a case's owner (the person
   # assigned) is named Owner too, in the spec and the status. Removed for the
   # same reason: the kind neither sets nor reads back the assignee.
