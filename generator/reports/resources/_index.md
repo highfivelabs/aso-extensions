@@ -13,6 +13,7 @@ no_list: true
 | DeploymentScript     | 2023-08-01  | v20230801   | v0.1.0         | -      |
 | DeploymentStack      | 2025-07-01  | v20250701   | v0.1.0         | -      |
 | TagSet               | 2025-04-01  | v20250401   | v0.1.0         | -      |
+| TemplateDeployment   | 2025-04-01  | v20250401   | v0.1.0         | -      |
 | TemplateSpec         | 2022-02-01  | v20220201   | v0.1.0         | -      |
 | TemplateSpecsVersion | 2022-02-01  | v20220201   | v0.1.0         | -      |
 

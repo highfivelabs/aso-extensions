@@ -3606,6 +3606,7 @@ func getKnownStorageTypes() []*registration.StorageType {
 		},
 	})
 	result = append(result, &registration.StorageType{Obj: new(resources_v20250401.TagSet)})
+	result = append(result, &registration.StorageType{Obj: new(resources_v20250401.TemplateDeployment)})
 	result = append(result, &registration.StorageType{Obj: new(resources_v20250701.DeploymentStack)})
 	result = append(result, &registration.StorageType{Obj: new(security_v20170801p.AutoProvisioningSetting)})
 	result = append(result, &registration.StorageType{Obj: new(security_v20170801p.DeviceSecurityGroup)})
@@ -6093,8 +6094,8 @@ func getKnownTypes() []*registration.KnownType {
 	result = append(result, &registration.KnownType{Obj: new(resources_v20220201s.TemplateSpec)}, &registration.KnownType{Obj: new(resources_v20220201s.TemplateSpecsVersion)})
 	result = append(result, &registration.KnownType{Obj: new(resources_v20230801.DeploymentScript)})
 	result = append(result, &registration.KnownType{Obj: new(resources_v20230801s.DeploymentScript)})
-	result = append(result, &registration.KnownType{Obj: new(resources_v20250401.TagSet)})
-	result = append(result, &registration.KnownType{Obj: new(resources_v20250401s.TagSet)})
+	result = append(result, &registration.KnownType{Obj: new(resources_v20250401.TagSet)}, &registration.KnownType{Obj: new(resources_v20250401.TemplateDeployment)})
+	result = append(result, &registration.KnownType{Obj: new(resources_v20250401s.TagSet)}, &registration.KnownType{Obj: new(resources_v20250401s.TemplateDeployment)})
 	result = append(result, &registration.KnownType{Obj: new(resources_v20250701.DeploymentStack)})
 	result = append(result, &registration.KnownType{Obj: new(resources_v20250701s.DeploymentStack)})
 	result = append(
@@ -7375,6 +7376,7 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &resources_customizations.DeploymentScriptExtension{})
 	result = append(result, &resources_customizations.DeploymentStackExtension{})
 	result = append(result, &resources_customizations.TagSetExtension{})
+	result = append(result, &resources_customizations.TemplateDeploymentExtension{})
 	result = append(result, &resources_customizations.TemplateSpecExtension{})
 	result = append(result, &resources_customizations.TemplateSpecsVersionExtension{})
 	result = append(result, &security_customizations.AdvancedThreatProtectionSettingExtension{})

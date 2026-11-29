@@ -1,0 +1,46 @@
+diff --git a/v2/internal/reconcilers/arm/azure_generic_arm_reconciler_instance.go b/v2/internal/reconcilers/arm/azure_generic_arm_reconciler_instance.go
+index 515356b..a2ad192 100644
+--- a/v2/internal/reconcilers/arm/azure_generic_arm_reconciler_instance.go
++++ b/v2/internal/reconcilers/arm/azure_generic_arm_reconciler_instance.go
+@@ -383,6 +383,18 @@ func (r *azureDeploymentReconcilerInstance) BeginCreateOrUpdateResource(
+ 	// If the check says we're postponing reconcile, we're done for now as there's nothing to do.
+ 	if check.PostponeReconciliation() {
+ 		r.Log.V(Status).Info("Extension recommended postponing reconciliation")
++		// Modified by High Five Labs: an extension that asks for it has its
++		// ConfigMaps and Secrets (operatorSpec) written on a postponed
++		// reconcile too, from the status the check read, so a write that
++		// failed after the last PUT is retried without another PUT.
++		if exporter, ok := r.Extension.(extensions.PostponedReconcileExporter); ok && exporter.ExportOnPostpone() {
++			if err := r.saveAssociatedKubernetesResources(ctx); err != nil {
++				if _, notOwned := core.AsNotOwnedError(err); notOwned {
++					err = conditions.NewReadyConditionImpactingError(err, conditions.ConditionSeverityError, conditions.ReasonAdditionalKubernetesObjWriteFailure)
++				}
++				return ctrl.Result{}, err
++			}
++		}
+ 		return ctrl.Result{}, nil
+ 	}
+ 
+diff --git a/v2/pkg/genruntime/extensions/postponed_reconcile_exporter.go b/v2/pkg/genruntime/extensions/postponed_reconcile_exporter.go
+new file mode 100644
+index 0000000..8e4ebbb
+--- /dev/null
++++ b/v2/pkg/genruntime/extensions/postponed_reconcile_exporter.go
+@@ -0,0 +1,17 @@
++/*
++ * Copyright (c) Microsoft Corporation.
++ * Licensed under the MIT license.
++ */
++
++// Modified by High Five Labs: a new extension interface.
++
++package extensions
++
++// PostponedReconcileExporter is implemented by resources whose ConfigMaps and Secrets (spec.operatorSpec) are
++// written on a reconcile their PreReconciliationChecker postpones, as on one that sends a PUT, from the status the
++// check has just read from Azure. Without it a postponed reconcile writes nothing, so a write that failed after the
++// last PUT is not retried until the next PUT.
++type PostponedReconcileExporter interface {
++	// ExportOnPostpone is whether to write the resource's ConfigMaps and Secrets on a postponed reconcile.
++	ExportOnPostpone() bool
++}

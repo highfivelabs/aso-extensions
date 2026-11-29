@@ -1,9 +1,9 @@
 typeFilters:
-  # As ASO's resources.yaml: the deployment types are defined differently
-  # in different specs and fail the loading.
-  - action: prune
-    name: Deployment
-    because: defined differently by different specs of the Resources API
+  # As ASO's resources.yaml: the deployment stack types are defined
+  # differently in different specs and fail the loading. ASO also prunes
+  # Deployment; here it is kept (f99: template deployments, built with
+  # guardrails), and only the 2025-04-01 version is loaded, which defines
+  # it once (deployments.json).
   - action: prune
     name: DeploymentStacks
     because: defined differently by different specs of the Resources API
@@ -34,6 +34,27 @@ groupModelConfiguration:
     Tag:
       $exportAs: TagSet
       $supportedFrom: v0.1.0
+    # A template deployment (f99) at a resource group, a subscription, a
+    # management group or the tenant: one kind whose owner is any scope
+    # (patch 0006). Its guardrails are hand-written
+    # (generator/_extensions/resources/customizations).
+    Deployment:
+      $exportAs: TemplateDeployment # not Deployment, beside apps/v1
+      # Not importable (asoctl): the status's parameters are free-form where
+      # the spec's are a map, which the spec-from-status code cannot follow.
+      $importable: false
+      $supportedFrom: v0.1.0
+    TemplateLink:
+      Id:
+        $referenceType: arm # a template spec version
+    KeyVaultReference:
+      Id:
+        $referenceType: arm # the vault a secure parameter is read from
+    # Renamed: a deployment stack (2025-07-01) has a ResourceReference_STATUS
+    # of another shape (identifiers a map, not free-form), and the generator
+    # converts types of one name between versions (it found no conversion).
+    ResourceReference_STATUS:
+      $renameTo: DeploymentResourceReference_STATUS
   2022-02-01:
     TemplateSpec:
       $exportAs: TemplateSpec
