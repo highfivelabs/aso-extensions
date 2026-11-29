@@ -1,0 +1,637 @@
+---
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  annotations:
+    controller-gen.kubebuilder.io/version: v0.19.0
+  name: networkwatcherspacketcaptures.network.azure.hfl.dev
+spec:
+  group: network.azure.hfl.dev
+  names:
+    categories:
+    - azure
+    - network
+    kind: NetworkWatchersPacketCapture
+    listKind: NetworkWatchersPacketCaptureList
+    plural: networkwatcherspacketcaptures
+    singular: networkwatcherspacketcapture
+  scope: Namespaced
+  versions:
+  - additionalPrinterColumns:
+    - jsonPath: .status.conditions[?(@.type=='Ready')].status
+      name: Ready
+      type: string
+    - jsonPath: .status.conditions[?(@.type=='Ready')].severity
+      name: Severity
+      type: string
+    - jsonPath: .status.conditions[?(@.type=='Ready')].reason
+      name: Reason
+      type: string
+    - jsonPath: .status.conditions[?(@.type=='Ready')].message
+      name: Message
+      type: string
+    name: v20260301
+    schema:
+      openAPIV3Schema:
+        description: |-
+          Generator information:
+          - Generated from: /network/resource-manager/Microsoft.Network/Network/stable/2026-03-01/networkWatcher.json
+          - ARM URI: /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/networkWatchers/{networkWatcherName}/packetCaptures/{packetCaptureName}
+        properties:
+          apiVersion:
+            description: |-
+              APIVersion defines the versioned schema of this representation of an object.
+              Servers should convert recognized schemas to the latest internal value, and
+              may reject unrecognized values.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
+            type: string
+          kind:
+            description: |-
+              Kind is a string value representing the REST resource this object represents.
+              Servers may infer this from the endpoint the client submits requests to.
+              Cannot be updated.
+              In CamelCase.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
+            type: string
+          metadata:
+            type: object
+          spec:
+            properties:
+              azureName:
+                description: |-
+                  AzureName: The name of the resource in Azure. This is often the same as the name of the resource in Kubernetes but it
+                  doesn't have to be.
+                type: string
+              bytesToCapturePerPacket:
+                description: 'BytesToCapturePerPacket: Number of bytes captured per
+                  packet, the remaining bytes are truncated.'
+                format: int32
+                type: integer
+              captureSettings:
+                description: 'CaptureSettings: The capture setting holds the ''FileCount'',
+                  ''FileSizeInBytes'', ''SessionTimeLimitInSeconds'' values.'
+                properties:
+                  fileCount:
+                    description: 'FileCount: Number of file count. Default value of
+                      count is 10 and maximum number is 10000.'
+                    maximum: 10000
+                    minimum: 0
+                    type: integer
+                  fileSizeInBytes:
+                    description: |-
+                      FileSizeInBytes: Number of bytes captured per packet. Default value in bytes 104857600 (100MB) and maximum in bytes
+                      4294967295 (4GB).
+                    format: int32
+                    type: integer
+                  sessionTimeLimitInSeconds:
+                    description: |-
+                      SessionTimeLimitInSeconds: Maximum duration of the capture session in seconds is 604800s (7 days) for a file. Default
+                      value in second 86400s (1 day).
+                    maximum: 604800
+                    minimum: 0
+                    type: integer
+                type: object
+              continuousCapture:
+                description: |-
+                  ContinuousCapture: This continuous capture is a nullable boolean, which can hold 'null', 'true' or 'false' value. If we
+                  do not pass this parameter, it would be consider as 'null', default value is 'null'.
+                type: boolean
+              filters:
+                description: 'Filters: A list of packet capture filters.'
+                items:
+                  description: Filter that is applied to packet capture request. Multiple
+                    filters can be applied.
+                  properties:
+                    localIPAddress:
+                      description: |-
+                        LocalIPAddress: Local IP Address to be filtered on. Notation: "127.0.0.1" for single address entry.
+                        "127.0.0.1-127.0.0.255" for range. "127.0.0.1;127.0.0.5"? for multiple entries. Multiple ranges not currently supported.
+                        Mixing ranges with multiple entries not currently supported. Default = null.
+                      type: string
+                    localPort:
+                      description: |-
+                        LocalPort: Local port to be filtered on. Notation: "80" for single port entry."80-85" for range. "80;443;" for multiple
+                        entries. Multiple ranges not currently supported. Mixing ranges with multiple entries not currently supported. Default =
+                        null.
+                      type: string
+                    protocol:
+                      description: 'Protocol: Protocol to be filtered on.'
+                      enum:
+                      - Any
+                      - TCP
+                      - UDP
+                      type: string
+                    remoteIPAddress:
+                      description: |-
+                        RemoteIPAddress: Local IP Address to be filtered on. Notation: "127.0.0.1" for single address entry.
+                        "127.0.0.1-127.0.0.255" for range. "127.0.0.1;127.0.0.5;" for multiple entries. Multiple ranges not currently supported.
+                        Mixing ranges with multiple entries not currently supported. Default = null.
+                      type: string
+                    remotePort:
+                      description: |-
+                        RemotePort: Remote port to be filtered on. Notation: "80" for single port entry."80-85" for range. "80;443;" for
+                        multiple entries. Multiple ranges not currently supported. Mixing ranges with multiple entries not currently supported.
+                        Default = null.
+                      type: string
+                  type: object
+                type: array
+              operatorSpec:
+                description: |-
+                  OperatorSpec: The specification for configuring operator behavior. This field is interpreted by the operator and not
+                  passed directly to Azure
+                properties:
+                  configMapExpressions:
+                    description: 'ConfigMapExpressions: configures where to place
+                      operator written dynamic ConfigMaps (created with CEL expressions).'
+                    items:
+                      description: |-
+                        DestinationExpression is a CEL expression and a destination to store the result in. The destination may
+                        be a secret or a configmap. The value of the expression is stored at the specified location in
+                        the destination.
+                      properties:
+                        annotations:
+                          additionalProperties:
+                            type: string
+                          description: Annotations is an optional set of annotations
+                            to apply to the destination resource.
+                          type: object
+                        key:
+                          description: |-
+                            Key is the key in the ConfigMap or Secret being written to. If the CEL expression in Value returns a string
+                            this is required to identify what key to write to. If the CEL expression in Value returns a map[string]string
+                            Key must not be set, instead the keys written will be determined dynamically based on the keys of the resulting
+                            map[string]string.
+                          type: string
+                        labels:
+                          additionalProperties:
+                            type: string
+                          description: Labels is an optional set of labels to apply
+                            to the destination resource.
+                          type: object
+                        name:
+                          description: |-
+                            Name is the name of the Kubernetes configmap or secret to write to.
+                            The configmap or secret will be created in the same namespace as the resource.
+                          type: string
+                        value:
+                          description: |-
+                            Value is a CEL expression. The CEL expression may return a string or a map[string]string. For more information
+                            on CEL in ASO see https://azure.github.io/azure-service-operator/guide/expressions/
+                          type: string
+                      required:
+                      - name
+                      - value
+                      type: object
+                    type: array
+                  secretExpressions:
+                    description: 'SecretExpressions: configures where to place operator
+                      written dynamic secrets (created with CEL expressions).'
+                    items:
+                      description: |-
+                        DestinationExpression is a CEL expression and a destination to store the result in. The destination may
+                        be a secret or a configmap. The value of the expression is stored at the specified location in
+                        the destination.
+                      properties:
+                        annotations:
+                          additionalProperties:
+                            type: string
+                          description: Annotations is an optional set of annotations
+                            to apply to the destination resource.
+                          type: object
+                        key:
+                          description: |-
+                            Key is the key in the ConfigMap or Secret being written to. If the CEL expression in Value returns a string
+                            this is required to identify what key to write to. If the CEL expression in Value returns a map[string]string
+                            Key must not be set, instead the keys written will be determined dynamically based on the keys of the resulting
+                            map[string]string.
+                          type: string
+                        labels:
+                          additionalProperties:
+                            type: string
+                          description: Labels is an optional set of labels to apply
+                            to the destination resource.
+                          type: object
+                        name:
+                          description: |-
+                            Name is the name of the Kubernetes configmap or secret to write to.
+                            The configmap or secret will be created in the same namespace as the resource.
+                          type: string
+                        value:
+                          description: |-
+                            Value is a CEL expression. The CEL expression may return a string or a map[string]string. For more information
+                            on CEL in ASO see https://azure.github.io/azure-service-operator/guide/expressions/
+                          type: string
+                      required:
+                      - name
+                      - value
+                      type: object
+                    type: array
+                type: object
+              owner:
+                description: |-
+                  Owner: The owner of the resource. The owner controls where the resource goes when it is deployed. The owner also
+                  controls the resources lifecycle. When the owner is deleted the resource will also be deleted. Owner is expected to be a
+                  reference to a network.azure.com/NetworkWatcher resource
+                properties:
+                  armId:
+                    pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                    type: string
+                  name:
+                    description: This is the name of the Kubernetes resource to reference.
+                    type: string
+                type: object
+                x-kubernetes-validations:
+                - message: set exactly one of name and armId
+                  rule: has(self.name) != has(self.armId)
+              scope:
+                description: |-
+                  Scope: A list of AzureVMSS instances which can be included or excluded to run packet capture. If both included and
+                  excluded are empty, then the packet capture will run on all instances of AzureVMSS.
+                properties:
+                  exclude:
+                    description: 'Exclude: List of AzureVMSS instances which has to
+                      be excluded from the AzureVMSS from running packet capture.'
+                    items:
+                      type: string
+                    type: array
+                  include:
+                    description: 'Include: List of AzureVMSS instances to run packet
+                      capture on.'
+                    items:
+                      type: string
+                    type: array
+                type: object
+              storageLocation:
+                description: 'StorageLocation: The storage location for a packet capture
+                  session.'
+                properties:
+                  filePath:
+                    description: |-
+                      FilePath: This path is invalid if 'Continuous Capture' is provided with 'true' or 'false'. A valid local path on the
+                      targeting VM. Must include the name of the capture file (*.cap). For linux virtual machine it must start with
+                      /var/captures. Required if no storage ID is provided, otherwise optional.
+                    type: string
+                  localPath:
+                    description: |-
+                      LocalPath: This path is valid if 'Continuous Capture' is provided with 'true' or 'false' and required if no storage ID
+                      is provided, otherwise optional. Must include the name of the capture file (*.cap). For linux virtual machine it must
+                      start with /var/captures.
+                    type: string
+                  storagePath:
+                    description: |-
+                      StoragePath: The URI of the storage path to save the packet capture. Must be a well-formed URI describing the location
+                      to save the packet capture.
+                    type: string
+                  storageReference:
+                    description: |-
+                      StorageReference: The ID of the storage account to save the packet capture session. Required if no localPath or filePath
+                      is provided.
+                    properties:
+                      armId:
+                        description: |-
+                          ARMID is a string of the form /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}.
+                          The /resourcegroups/{resourceGroupName} bit is optional as some resources are scoped at the subscription level
+                          ARMID is mutually exclusive with Group, Kind, Namespace and Name.
+                        pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                        type: string
+                      group:
+                        description: Group is the Kubernetes group of the resource.
+                        type: string
+                      kind:
+                        description: Kind is the Kubernetes kind of the resource.
+                        type: string
+                      name:
+                        description: Name is the Kubernetes name of the resource.
+                        type: string
+                    type: object
+                type: object
+              targetReference:
+                description: 'TargetReference: The ID of the targeted resource, only
+                  AzureVM and AzureVMSS as target type are currently supported.'
+                properties:
+                  armId:
+                    description: |-
+                      ARMID is a string of the form /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}.
+                      The /resourcegroups/{resourceGroupName} bit is optional as some resources are scoped at the subscription level
+                      ARMID is mutually exclusive with Group, Kind, Namespace and Name.
+                    pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                    type: string
+                  group:
+                    description: Group is the Kubernetes group of the resource.
+                    type: string
+                  kind:
+                    description: Kind is the Kubernetes kind of the resource.
+                    type: string
+                  name:
+                    description: Name is the Kubernetes name of the resource.
+                    type: string
+                type: object
+              targetType:
+                description: 'TargetType: Target type of the resource provided.'
+                enum:
+                - AzureVM
+                - AzureVMSS
+                type: string
+              timeLimitInSeconds:
+                description: 'TimeLimitInSeconds: Maximum duration of the capture
+                  session in seconds.'
+                maximum: 18000
+                minimum: 0
+                type: integer
+              totalBytesPerSession:
+                description: 'TotalBytesPerSession: Maximum size of the capture output.'
+                format: int32
+                type: integer
+            required:
+            - owner
+            - storageLocation
+            - targetReference
+            type: object
+          status:
+            properties:
+              bytesToCapturePerPacket:
+                description: 'BytesToCapturePerPacket: Number of bytes captured per
+                  packet, the remaining bytes are truncated.'
+                format: int32
+                type: integer
+              captureSettings:
+                description: 'CaptureSettings: The capture setting holds the ''FileCount'',
+                  ''FileSizeInBytes'', ''SessionTimeLimitInSeconds'' values.'
+                properties:
+                  fileCount:
+                    description: 'FileCount: Number of file count. Default value of
+                      count is 10 and maximum number is 10000.'
+                    type: integer
+                  fileSizeInBytes:
+                    description: |-
+                      FileSizeInBytes: Number of bytes captured per packet. Default value in bytes 104857600 (100MB) and maximum in bytes
+                      4294967295 (4GB).
+                    format: int32
+                    type: integer
+                  sessionTimeLimitInSeconds:
+                    description: |-
+                      SessionTimeLimitInSeconds: Maximum duration of the capture session in seconds is 604800s (7 days) for a file. Default
+                      value in second 86400s (1 day).
+                    type: integer
+                type: object
+              conditions:
+                description: 'Conditions: The observed state of the resource'
+                items:
+                  description: Condition defines an extension to status (an observation)
+                    of a resource
+                  properties:
+                    lastTransitionTime:
+                      description: LastTransitionTime is the last time the condition
+                        transitioned from one status to another.
+                      format: date-time
+                      type: string
+                    message:
+                      description: Message is a human readable message indicating
+                        details about the transition. This field may be empty.
+                      type: string
+                    observedGeneration:
+                      description: |-
+                        ObservedGeneration is the .metadata.generation that the condition was set based upon. For instance, if
+                        .metadata.generation is currently 12, but the .status.condition[x].observedGeneration is 9, the condition is out of date
+                        with respect to the current state of the instance.
+                      format: int64
+                      type: integer
+                    reason:
+                      description: |-
+                        Reason for the condition's last transition.
+                        Reasons are upper CamelCase (PascalCase) with no spaces. A reason is always provided, this field will not be empty.
+                      type: string
+                    severity:
+                      description: |-
+                        Severity with which to treat failures of this type of condition.
+                        For conditions which have positive polarity (Status == True is their normal/healthy state), this will be omitted when Status == True
+                        For conditions which have negative polarity (Status == False is their normal/healthy state), this will be omitted when Status == False.
+                        This is omitted in all cases when Status == Unknown
+                      type: string
+                    status:
+                      description: Status of the condition, one of True, False, or
+                        Unknown.
+                      type: string
+                    type:
+                      description: Type of condition.
+                      type: string
+                  required:
+                  - lastTransitionTime
+                  - reason
+                  - status
+                  - type
+                  type: object
+                type: array
+              continuousCapture:
+                description: |-
+                  ContinuousCapture: This continuous capture is a nullable boolean, which can hold 'null', 'true' or 'false' value. If we
+                  do not pass this parameter, it would be consider as 'null', default value is 'null'.
+                type: boolean
+              etag:
+                description: 'Etag: A unique read-only string that changes whenever
+                  the resource is updated.'
+                type: string
+              filters:
+                description: 'Filters: A list of packet capture filters.'
+                items:
+                  description: Filter that is applied to packet capture request. Multiple
+                    filters can be applied.
+                  properties:
+                    localIPAddress:
+                      description: |-
+                        LocalIPAddress: Local IP Address to be filtered on. Notation: "127.0.0.1" for single address entry.
+                        "127.0.0.1-127.0.0.255" for range. "127.0.0.1;127.0.0.5"? for multiple entries. Multiple ranges not currently supported.
+                        Mixing ranges with multiple entries not currently supported. Default = null.
+                      type: string
+                    localPort:
+                      description: |-
+                        LocalPort: Local port to be filtered on. Notation: "80" for single port entry."80-85" for range. "80;443;" for multiple
+                        entries. Multiple ranges not currently supported. Mixing ranges with multiple entries not currently supported. Default =
+                        null.
+                      type: string
+                    protocol:
+                      description: 'Protocol: Protocol to be filtered on.'
+                      type: string
+                    remoteIPAddress:
+                      description: |-
+                        RemoteIPAddress: Local IP Address to be filtered on. Notation: "127.0.0.1" for single address entry.
+                        "127.0.0.1-127.0.0.255" for range. "127.0.0.1;127.0.0.5;" for multiple entries. Multiple ranges not currently supported.
+                        Mixing ranges with multiple entries not currently supported. Default = null.
+                      type: string
+                    remotePort:
+                      description: |-
+                        RemotePort: Remote port to be filtered on. Notation: "80" for single port entry."80-85" for range. "80;443;" for
+                        multiple entries. Multiple ranges not currently supported. Mixing ranges with multiple entries not currently supported.
+                        Default = null.
+                      type: string
+                  type: object
+                type: array
+              id:
+                description: 'Id: ID of the packet capture operation.'
+                type: string
+              name:
+                description: 'Name: Name of the packet capture session.'
+                type: string
+              provisioningState:
+                description: 'ProvisioningState: The provisioning state of the packet
+                  capture session.'
+                type: string
+              scope:
+                description: |-
+                  Scope: A list of AzureVMSS instances which can be included or excluded to run packet capture. If both included and
+                  excluded are empty, then the packet capture will run on all instances of AzureVMSS.
+                properties:
+                  exclude:
+                    description: 'Exclude: List of AzureVMSS instances which has to
+                      be excluded from the AzureVMSS from running packet capture.'
+                    items:
+                      type: string
+                    type: array
+                  include:
+                    description: 'Include: List of AzureVMSS instances to run packet
+                      capture on.'
+                    items:
+                      type: string
+                    type: array
+                type: object
+              storageLocation:
+                description: 'StorageLocation: The storage location for a packet capture
+                  session.'
+                properties:
+                  filePath:
+                    description: |-
+                      FilePath: This path is invalid if 'Continuous Capture' is provided with 'true' or 'false'. A valid local path on the
+                      targeting VM. Must include the name of the capture file (*.cap). For linux virtual machine it must start with
+                      /var/captures. Required if no storage ID is provided, otherwise optional.
+                    type: string
+                  localPath:
+                    description: |-
+                      LocalPath: This path is valid if 'Continuous Capture' is provided with 'true' or 'false' and required if no storage ID
+                      is provided, otherwise optional. Must include the name of the capture file (*.cap). For linux virtual machine it must
+                      start with /var/captures.
+                    type: string
+                  storageId:
+                    description: |-
+                      StorageId: The ID of the storage account to save the packet capture session. Required if no localPath or filePath is
+                      provided.
+                    type: string
+                  storagePath:
+                    description: |-
+                      StoragePath: The URI of the storage path to save the packet capture. Must be a well-formed URI describing the location
+                      to save the packet capture.
+                    type: string
+                type: object
+              target:
+                description: 'Target: The ID of the targeted resource, only AzureVM
+                  and AzureVMSS as target type are currently supported.'
+                type: string
+              targetType:
+                description: 'TargetType: Target type of the resource provided.'
+                type: string
+              timeLimitInSeconds:
+                description: 'TimeLimitInSeconds: Maximum duration of the capture
+                  session in seconds.'
+                type: integer
+              totalBytesPerSession:
+                description: 'TotalBytesPerSession: Maximum size of the capture output.'
+                format: int32
+                type: integer
+            type: object
+        type: object
+        x-kubernetes-validations:
+        - fieldPath: .spec.owner
+          message: spec.owner cannot be changed or removed; delete the object and
+            create it again
+          reason: FieldValueForbidden
+          rule: '!has(oldSelf.spec) || !has(oldSelf.spec.owner) || (has(self.spec)
+            && has(self.spec.owner) && self.spec.owner == oldSelf.spec.owner)'
+        - fieldPath: .spec.azureName
+          message: spec.azureName cannot be changed or removed once set; delete the
+            object and create it again
+          reason: FieldValueForbidden
+          rule: '!has(oldSelf.spec) || !has(oldSelf.spec.azureName) || size(oldSelf.spec.azureName)
+            == 0 || (has(self.spec) && has(self.spec.azureName) && self.spec.azureName
+            == oldSelf.spec.azureName)'
+        - fieldPath: .spec.bytesToCapturePerPacket
+          message: 'spec.bytesToCapturePerPacket cannot be changed, added or removed
+            after create: Azure takes no change to this resource; delete the object
+            and create it again'
+          reason: FieldValueForbidden
+          rule: '!has(oldSelf.spec) || (has(self.spec) && has(self.spec.bytesToCapturePerPacket)
+            == has(oldSelf.spec.bytesToCapturePerPacket) && (!has(self.spec.bytesToCapturePerPacket)
+            || self.spec.bytesToCapturePerPacket == oldSelf.spec.bytesToCapturePerPacket))'
+        - fieldPath: .spec.captureSettings
+          message: 'spec.captureSettings cannot be changed, added or removed after
+            create: Azure takes no change to this resource; delete the object and
+            create it again'
+          reason: FieldValueForbidden
+          rule: '!has(oldSelf.spec) || (has(self.spec) && has(self.spec.captureSettings)
+            == has(oldSelf.spec.captureSettings) && (!has(self.spec.captureSettings)
+            || self.spec.captureSettings == oldSelf.spec.captureSettings))'
+        - fieldPath: .spec.continuousCapture
+          message: 'spec.continuousCapture cannot be changed, added or removed after
+            create: Azure takes no change to this resource; delete the object and
+            create it again'
+          reason: FieldValueForbidden
+          rule: '!has(oldSelf.spec) || (has(self.spec) && has(self.spec.continuousCapture)
+            == has(oldSelf.spec.continuousCapture) && (!has(self.spec.continuousCapture)
+            || self.spec.continuousCapture == oldSelf.spec.continuousCapture))'
+        - fieldPath: .spec.filters
+          message: 'spec.filters cannot be changed, added or removed after create:
+            Azure takes no change to this resource; delete the object and create it
+            again'
+          reason: FieldValueForbidden
+          rule: '!has(oldSelf.spec) || (has(self.spec) && has(self.spec.filters) ==
+            has(oldSelf.spec.filters) && (!has(self.spec.filters) || self.spec.filters
+            == oldSelf.spec.filters))'
+        - fieldPath: .spec.scope
+          message: 'spec.scope cannot be changed, added or removed after create: Azure
+            takes no change to this resource; delete the object and create it again'
+          reason: FieldValueForbidden
+          rule: '!has(oldSelf.spec) || (has(self.spec) && has(self.spec.scope) ==
+            has(oldSelf.spec.scope) && (!has(self.spec.scope) || self.spec.scope ==
+            oldSelf.spec.scope))'
+        - fieldPath: .spec.storageLocation
+          message: 'spec.storageLocation cannot be changed, added or removed after
+            create: Azure takes no change to this resource; delete the object and
+            create it again'
+          reason: FieldValueForbidden
+          rule: '!has(oldSelf.spec) || (has(self.spec) && has(self.spec.storageLocation)
+            == has(oldSelf.spec.storageLocation) && (!has(self.spec.storageLocation)
+            || self.spec.storageLocation == oldSelf.spec.storageLocation))'
+        - fieldPath: .spec.targetReference
+          message: 'spec.targetReference cannot be changed, added or removed after
+            create: Azure takes no change to this resource; delete the object and
+            create it again'
+          reason: FieldValueForbidden
+          rule: '!has(oldSelf.spec) || (has(self.spec) && has(self.spec.targetReference)
+            == has(oldSelf.spec.targetReference) && (!has(self.spec.targetReference)
+            || self.spec.targetReference == oldSelf.spec.targetReference))'
+        - fieldPath: .spec.targetType
+          message: 'spec.targetType cannot be changed, added or removed after create:
+            Azure takes no change to this resource; delete the object and create it
+            again'
+          reason: FieldValueForbidden
+          rule: '!has(oldSelf.spec) || (has(self.spec) && has(self.spec.targetType)
+            == has(oldSelf.spec.targetType) && (!has(self.spec.targetType) || self.spec.targetType
+            == oldSelf.spec.targetType))'
+        - fieldPath: .spec.timeLimitInSeconds
+          message: 'spec.timeLimitInSeconds cannot be changed, added or removed after
+            create: Azure takes no change to this resource; delete the object and
+            create it again'
+          reason: FieldValueForbidden
+          rule: '!has(oldSelf.spec) || (has(self.spec) && has(self.spec.timeLimitInSeconds)
+            == has(oldSelf.spec.timeLimitInSeconds) && (!has(self.spec.timeLimitInSeconds)
+            || self.spec.timeLimitInSeconds == oldSelf.spec.timeLimitInSeconds))'
+        - fieldPath: .spec.totalBytesPerSession
+          message: 'spec.totalBytesPerSession cannot be changed, added or removed
+            after create: Azure takes no change to this resource; delete the object
+            and create it again'
+          reason: FieldValueForbidden
+          rule: '!has(oldSelf.spec) || (has(self.spec) && has(self.spec.totalBytesPerSession)
+            == has(oldSelf.spec.totalBytesPerSession) && (!has(self.spec.totalBytesPerSession)
+            || self.spec.totalBytesPerSession == oldSelf.spec.totalBytesPerSession))'
+    served: true
+    storage: true
+    subresources:
+      status: {}

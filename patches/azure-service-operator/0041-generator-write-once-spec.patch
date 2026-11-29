@@ -1,0 +1,217 @@
+diff --git a/v2/tools/generator/internal/codegen/code_generator.go b/v2/tools/generator/internal/codegen/code_generator.go
+index 7578cf3..4182e12 100644
+--- a/v2/tools/generator/internal/codegen/code_generator.go
++++ b/v2/tools/generator/internal/codegen/code_generator.go
+@@ -210,6 +210,8 @@ func createAllPipelineStages(
+ 
+ 		pipeline.RenameProperties(configuration.ObjectModelConfiguration),
+ 		pipeline.OverrideDescriptions(configuration), // After flatten and rename to make easier to use
++		// Modified by High Five Labs: after flatten and rename, so the rules name the CRD's properties
++		pipeline.AddWriteOnceValidations().UsedFor(pipeline.ARMTarget),
+ 		pipeline.AddStatusConditions(idFactory).UsedFor(pipeline.ARMTarget),
+ 
+ 		pipeline.AddOperatorSpec(configuration, idFactory).UsedFor(pipeline.ARMTarget),
+diff --git a/v2/tools/generator/internal/codegen/pipeline/add_write_once_validations.go b/v2/tools/generator/internal/codegen/pipeline/add_write_once_validations.go
+new file mode 100644
+index 0000000..787e0ed
+--- /dev/null
++++ b/v2/tools/generator/internal/codegen/pipeline/add_write_once_validations.go
+@@ -0,0 +1,135 @@
++/*
++ * Copyright (c) Microsoft Corporation.
++ * Licensed under the MIT license.
++ */
++
++package pipeline
++
++import (
++	"context"
++	"fmt"
++	"os"
++	"sort"
++	"strings"
++
++	"github.com/rotisserie/eris"
++
++	"github.com/Azure/azure-service-operator/v2/tools/generator/internal/astmodel"
++)
++
++// Modified by High Five Labs: resources Azure cannot change after create,
++// and resources whose owner can only be named by ARM ID.
++
++// AddWriteOnceValidationsStageID is the unique identifier for this pipeline stage
++const AddWriteOnceValidationsStageID = "addWriteOnceValidations"
++
++// AddWriteOnceValidations gives each resource whose ARM type is listed in
++// ASO_GENERATOR_WRITE_ONCE (Microsoft.Network/networkWatchers/packetCaptures:
++// a resource Azure takes no change to once made) a CEL rule per spec
++// property that refuses adding, removing or changing it on update. It runs
++// after the spec is flattened and its properties renamed, so the rules name
++// the properties the CRD has.
++//
++// It also gives each resource whose ARM type is listed in
++// ASO_GENERATOR_ARMID_OWNERS (a scale set instance's run commands: the
++// instance is made by its scale set and has no kind) a rule that its owner
++// is given by armId, since the owner kind the generator names is served by
++// nobody.
++func AddWriteOnceValidations() *Stage {
++	stage := NewStage(
++		AddWriteOnceValidationsStageID,
++		"Make every spec property of the resources listed in ASO_GENERATOR_WRITE_ONCE write-once",
++		func(ctx context.Context, state *State) (*State, error) {
++			if os.Getenv("ASO_GENERATOR_WRITE_ONCE") == "" && os.Getenv("ASO_GENERATOR_ARMID_OWNERS") == "" {
++				return state, nil
++			}
++
++			defs := state.Definitions()
++			updated := make(astmodel.TypeDefinitionSet)
++			for _, def := range defs.AllResources() {
++				rt, ok := astmodel.AsResourceType(def.Type())
++				if !ok {
++					continue
++				}
++
++				if listed(os.Getenv("ASO_GENERATOR_ARMID_OWNERS"), rt.ARMType()) {
++					rt = rt.WithAnnotation(ARMIDOwnerAnnotation)
++					if !IsWriteOnce(rt.ARMType()) {
++						updated.Add(def.WithType(rt))
++						continue
++					}
++				}
++
++				if !IsWriteOnce(rt.ARMType()) {
++					continue
++				}
++
++				resolved, err := defs.ResolveResourceSpecAndStatus(def)
++				if err != nil {
++					return nil, eris.Wrapf(err, "resolving the spec of %s", def.Name())
++				}
++
++				var jsonNames []string
++				resolved.SpecType.Properties().ForEach(func(prop *astmodel.PropertyDefinition) {
++					if jsonName, ok := prop.JSONName(); ok {
++						jsonNames = append(jsonNames, jsonName)
++					}
++				})
++
++				for _, annotation := range WriteOnceAnnotations(jsonNames) {
++					rt = rt.WithAnnotation(annotation)
++				}
++
++				updated.Add(def.WithType(rt))
++			}
++
++			return state.WithOverlaidDefinitions(updated), nil
++		},
++	)
++
++	stage.RequiresPrerequisiteStages(FlattenPropertiesStageID, RenamePropertiesStageID)
++	return stage
++}
++
++// IsWriteOnce reports whether armType is listed in ASO_GENERATOR_WRITE_ONCE
++// (comma separated, case insensitive).
++func IsWriteOnce(armType string) bool {
++	return listed(os.Getenv("ASO_GENERATOR_WRITE_ONCE"), armType)
++}
++
++// listed reports whether armType is in the comma separated list, ignoring case.
++func listed(list string, armType string) bool {
++	for _, entry := range strings.Split(list, ",") {
++		if entry = strings.TrimSpace(entry); entry != "" && strings.EqualFold(entry, armType) {
++			return true
++		}
++	}
++
++	return false
++}
++
++// ARMIDOwnerAnnotation is the kubebuilder marker of the CEL rule that the
++// owner is given by ARM ID (ASO_GENERATOR_ARMID_OWNERS).
++const ARMIDOwnerAnnotation = `// +kubebuilder:validation:XValidation:rule="!has(self.spec) || !has(self.spec.owner) || (has(self.spec.owner.armId) && !has(self.spec.owner.name))",message="spec.owner is given by armId: the owner has no kind",fieldPath=".spec.owner",reason=FieldValueInvalid`
++
++// WriteOnceAnnotations returns the kubebuilder markers of the CEL rules that
++// keep each of the spec properties named (by JSON name) as it was set at
++// create: neither added, removed nor changed. owner and azureName have their
++// own rules (ASO_GENERATOR_CEL_VALIDATIONS), and operatorSpec (where ASO is
++// told which secrets and config maps to write) may change.
++func WriteOnceAnnotations(jsonNames []string) []string {
++	sorted := append([]string(nil), jsonNames...)
++	sort.Strings(sorted)
++
++	var result []string
++	for _, name := range sorted {
++		if name == "owner" || name == "azureName" || name == "operatorSpec" {
++			continue
++		}
++		result = append(result, fmt.Sprintf(
++			`// +kubebuilder:validation:XValidation:rule="!has(oldSelf.spec) || (has(self.spec) && has(self.spec.%[1]s) == has(oldSelf.spec.%[1]s) && (!has(self.spec.%[1]s) || self.spec.%[1]s == oldSelf.spec.%[1]s))",message="spec.%[1]s cannot be changed, added or removed after create: Azure takes no change to this resource; delete the object and create it again",fieldPath=".spec.%[1]s",reason=FieldValueForbidden`,
++			name))
++	}
++
++	return result
++}
+diff --git a/v2/tools/generator/internal/codegen/pipeline/add_write_once_validations_test.go b/v2/tools/generator/internal/codegen/pipeline/add_write_once_validations_test.go
+new file mode 100644
+index 0000000..da84d74
+--- /dev/null
++++ b/v2/tools/generator/internal/codegen/pipeline/add_write_once_validations_test.go
+@@ -0,0 +1,33 @@
++/*
++ * Copyright (c) Microsoft Corporation.
++ * Licensed under the MIT license.
++ */
++
++package pipeline
++
++import (
++	"os"
++	"testing"
++
++	. "github.com/onsi/gomega"
++)
++
++// Modified by High Five Labs: the write-once rules ASO_GENERATOR_WRITE_ONCE adds.
++func Test_WriteOnceAnnotations(t *testing.T) {
++	t.Setenv("ASO_GENERATOR_WRITE_ONCE", "Microsoft.Network/networkWatchers/packetCaptures")
++	g := NewGomegaWithT(t)
++
++	g.Expect(IsWriteOnce("microsoft.network/networkwatchers/packetcaptures")).To(BeTrue())
++	g.Expect(IsWriteOnce("Microsoft.Network/networkWatchers")).To(BeFalse())
++
++	rules := WriteOnceAnnotations([]string{"target", "owner", "azureName", "operatorSpec", "filters"})
++	g.Expect(rules).To(HaveLen(2))
++	g.Expect(rules[0]).To(ContainSubstring(`fieldPath=".spec.filters"`))
++	g.Expect(rules[1]).To(ContainSubstring("has(self.spec.target) == has(oldSelf.spec.target)"))
++	g.Expect(rules[1]).To(ContainSubstring("self.spec.target == oldSelf.spec.target"))
++	g.Expect(rules[1]).To(HavePrefix("// +kubebuilder:validation:XValidation:rule="))
++
++	t.Setenv("ASO_GENERATOR_ARMID_OWNERS", "Microsoft.Compute/virtualMachineScaleSets/virtualMachines/runCommands")
++	g.Expect(listed(os.Getenv("ASO_GENERATOR_ARMID_OWNERS"), "microsoft.compute/virtualmachinescalesets/virtualmachines/runcommands")).To(BeTrue())
++	g.Expect(ARMIDOwnerAnnotation).To(ContainSubstring("has(self.spec.owner.armId)"))
++}
+diff --git a/v2/tools/generator/internal/codegen/testdata/TestGolden_NewARMCodeGeneratorFromConfigCreatesRightPipeline.golden b/v2/tools/generator/internal/codegen/testdata/TestGolden_NewARMCodeGeneratorFromConfigCreatesRightPipeline.golden
+index 85b46c8..4348d95 100644
+--- a/v2/tools/generator/internal/codegen/testdata/TestGolden_NewARMCodeGeneratorFromConfigCreatesRightPipeline.golden
++++ b/v2/tools/generator/internal/codegen/testdata/TestGolden_NewARMCodeGeneratorFromConfigCreatesRightPipeline.golden
+@@ -52,6 +52,7 @@ flattenProperties                                            Apply flattening to
+ stripUnreferenced                                            Strip unreferenced types
+ renameProperties                                             Rename properties
+ overrideDescriptions                                         Applies the configured description overrides
++addWriteOnceValidations                           azure      Make every spec property of the resources listed in ASO_GENERATOR_WRITE_ONCE write-once
+ addStatusConditions                               azure      Add the property 'Conditions' to all status types and implements genruntime.Conditioner on all resources
+ addOperatorSpec                                   azure      Adds the property 'OperatorSpec' to all Spec types that require it
+ addKubernetesExporter                             azure      Adds the KubernetesExporter interface to resources that need it
+diff --git a/v2/tools/generator/internal/codegen/testdata/TestGolden_NewTestCodeGeneratorCreatesRightPipeline.golden b/v2/tools/generator/internal/codegen/testdata/TestGolden_NewTestCodeGeneratorCreatesRightPipeline.golden
+index 87462bd..85d6fa6 100644
+--- a/v2/tools/generator/internal/codegen/testdata/TestGolden_NewTestCodeGeneratorCreatesRightPipeline.golden
++++ b/v2/tools/generator/internal/codegen/testdata/TestGolden_NewTestCodeGeneratorCreatesRightPipeline.golden
+@@ -44,6 +44,7 @@ flattenProperties                                     Apply flattening to proper
+ stripUnused                                           Strip unused types for test
+ renameProperties                                      Rename properties
+ overrideDescriptions                                  Applies the configured description overrides
++addWriteOnceValidations                    azure      Make every spec property of the resources listed in ASO_GENERATOR_WRITE_ONCE write-once
+ addStatusConditions                        azure      Add the property 'Conditions' to all status types and implements genruntime.Conditioner on all resources
+ addOperatorSpec                            azure      Adds the property 'OperatorSpec' to all Spec types that require it
+ addKubernetesExporter                      azure      Adds the KubernetesExporter interface to resources that need it

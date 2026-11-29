@@ -5039,6 +5039,91 @@ NetworkWatchersConnectionMonitor: Resource
     │   └── TestConfigurations: string[]
     └── Type: *string
 
+NetworkWatchersPacketCapture: Resource
+├── Owner: NetworkWatcher
+├── Spec: Object (13 properties)
+│   ├── AzureName: string
+│   ├── BytesToCapturePerPacket: *uint32
+│   ├── CaptureSettings: *Object (3 properties)
+│   │   ├── FileCount: Validated<*int> (2 rules)
+│   │   │   ├── Rule 0: Maximum: 10000
+│   │   │   └── Rule 1: Minimum: 0
+│   │   ├── FileSizeInBytes: *uint32
+│   │   └── SessionTimeLimitInSeconds: Validated<*int> (2 rules)
+│   │       ├── Rule 0: Maximum: 604800
+│   │       └── Rule 1: Minimum: 0
+│   ├── ContinuousCapture: *bool
+│   ├── Filters: Object (5 properties)[]
+│   │   ├── LocalIPAddress: *string
+│   │   ├── LocalPort: *string
+│   │   ├── Protocol: *Enum (3 values)
+│   │   │   ├── "Any"
+│   │   │   ├── "TCP"
+│   │   │   └── "UDP"
+│   │   ├── RemoteIPAddress: *string
+│   │   └── RemotePort: *string
+│   ├── OperatorSpec: *Object (2 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── Scope: *Object (2 properties)
+│   │   ├── Exclude: string[]
+│   │   └── Include: string[]
+│   ├── StorageLocation: *Object (4 properties)
+│   │   ├── FilePath: *string
+│   │   ├── LocalPath: *string
+│   │   ├── StoragePath: *string
+│   │   └── StorageReference: *genruntime.ResourceReference
+│   ├── TargetReference: *genruntime.ResourceReference
+│   ├── TargetType: *Enum (2 values)
+│   │   ├── "AzureVM"
+│   │   └── "AzureVMSS"
+│   ├── TimeLimitInSeconds: Validated<*int> (2 rules)
+│   │   ├── Rule 0: Maximum: 18000
+│   │   └── Rule 1: Minimum: 0
+│   └── TotalBytesPerSession: *uint32
+└── Status: Object (15 properties)
+    ├── BytesToCapturePerPacket: *uint32
+    ├── CaptureSettings: *Object (3 properties)
+    │   ├── FileCount: *int
+    │   ├── FileSizeInBytes: *uint32
+    │   └── SessionTimeLimitInSeconds: *int
+    ├── Conditions: conditions.Condition[]
+    ├── ContinuousCapture: *bool
+    ├── Etag: *string
+    ├── Filters: Object (5 properties)[]
+    │   ├── LocalIPAddress: *string
+    │   ├── LocalPort: *string
+    │   ├── Protocol: *Enum (3 values)
+    │   │   ├── "Any"
+    │   │   ├── "TCP"
+    │   │   └── "UDP"
+    │   ├── RemoteIPAddress: *string
+    │   └── RemotePort: *string
+    ├── Id: *string
+    ├── Name: *string
+    ├── ProvisioningState: *Enum (6 values)
+    │   ├── "Canceled"
+    │   ├── "Creating"
+    │   ├── "Deleting"
+    │   ├── "Failed"
+    │   ├── "Succeeded"
+    │   └── "Updating"
+    ├── Scope: *Object (2 properties)
+    │   ├── Exclude: string[]
+    │   └── Include: string[]
+    ├── StorageLocation: *Object (4 properties)
+    │   ├── FilePath: *string
+    │   ├── LocalPath: *string
+    │   ├── StorageId: *string
+    │   └── StoragePath: *string
+    ├── Target: *string
+    ├── TargetType: *Enum (2 values)
+    │   ├── "AzureVM"
+    │   └── "AzureVMSS"
+    ├── TimeLimitInSeconds: *int
+    └── TotalBytesPerSession: *uint32
+
 P2sVpnGateway: Resource
 ├── Owner: resources/vv20191001.ResourceGroup
 ├── Spec: Object (11 properties)

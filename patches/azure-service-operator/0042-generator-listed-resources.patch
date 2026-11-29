@@ -1,0 +1,104 @@
+diff --git a/v2/tools/generator/internal/jsonast/listed_resources_test.go b/v2/tools/generator/internal/jsonast/listed_resources_test.go
+new file mode 100644
+index 0000000..d254ee9
+--- /dev/null
++++ b/v2/tools/generator/internal/jsonast/listed_resources_test.go
+@@ -0,0 +1,26 @@
++/*
++ * Copyright (c) Microsoft Corporation.
++ * Licensed under the MIT license.
++ */
++
++package jsonast
++
++import (
++	"testing"
++
++	. "github.com/onsi/gomega"
++)
++
++// Modified by High Five Labs: a path whose ARM type is listed in
++// ASO_GENERATOR_RESOURCES is a resource.
++func Test_isListedResource(t *testing.T) {
++	t.Setenv("ASO_GENERATOR_RESOURCES", "Microsoft.Network/networkWatchers/packetCaptures")
++	g := NewGomegaWithT(t)
++
++	rg := "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}"
++	g.Expect(isListedResource(rg + "/providers/Microsoft.Network/networkWatchers/{networkWatcherName}/packetCaptures/{packetCaptureName}")).To(BeTrue())
++	g.Expect(isListedResource(rg + "/providers/microsoft.network/networkwatchers/{w}/packetcaptures/{c}")).To(BeTrue())
++	g.Expect(isListedResource(rg + "/providers/Microsoft.Network/networkWatchers/{networkWatcherName}")).To(BeFalse())
++	g.Expect(isListedResource(rg + "/providers/Microsoft.Network/networkWatchers/{w}/packetCaptures/{c}/stop")).To(BeFalse())
++	g.Expect(armTypeOfPath(rg)).To(Equal(""))
++}
+diff --git a/v2/tools/generator/internal/jsonast/swagger_type_extractor.go b/v2/tools/generator/internal/jsonast/swagger_type_extractor.go
+index 3905ab3..0b297d4 100644
+--- a/v2/tools/generator/internal/jsonast/swagger_type_extractor.go
++++ b/v2/tools/generator/internal/jsonast/swagger_type_extractor.go
+@@ -539,7 +539,8 @@ func (extractor *SwaggerTypeExtractor) doesResponseRepresentARMResource(response
+ 			extractor.log,
+ 		)
+ 
+-		return &result, isMarkedAsARMResource(result)
++		// Modified by High Five Labs: a path listed in ASO_GENERATOR_RESOURCES is a resource.
++		return &result, isMarkedAsARMResource(result) || isListedResource(rawOperationPath)
+ 	}
+ 
+ 	// or it can be under a $ref
+@@ -561,7 +562,8 @@ func (extractor *SwaggerTypeExtractor) doesResponseRepresentARMResource(response
+ 			extractor.log,
+ 		)
+ 
+-		return &schema, isMarkedAsARMResource(schema)
++		// Modified by High Five Labs: a path listed in ASO_GENERATOR_RESOURCES is a resource.
++		return &schema, isMarkedAsARMResource(schema) || isListedResource(rawOperationPath)
+ 	}
+ 
+ 	extractor.log.V(1).Info(
+@@ -1221,3 +1223,47 @@ func multiScopeURI(a, b string) (string, bool) {
+ }
+ 
+ var urlParameterRegex = regexp.MustCompile(`\{.*?}`)
++
++// isListedResource reports whether the ARM type of operationPath (after its
++// last /providers/: Microsoft.Network/networkWatchers/packetCaptures) is
++// listed in ASO_GENERATOR_RESOURCES (comma separated, case insensitive): a
++// resource whose GET returns a schema ASO's test does not take for one (a
++// packet capture's result has a string id and name but no type), kept as
++// a resource all the same (Modified by High Five Labs).
++func isListedResource(operationPath string) bool {
++	armType := armTypeOfPath(operationPath)
++	if armType == "" {
++		return false
++	}
++
++	for _, entry := range strings.Split(os.Getenv("ASO_GENERATOR_RESOURCES"), ",") {
++		if entry = strings.TrimSpace(entry); entry != "" && strings.EqualFold(entry, armType) {
++			return true
++		}
++	}
++
++	return false
++}
++
++// armTypeOfPath returns the ARM type of a path, from its last /providers/:
++// Microsoft.Network/networkWatchers/packetCaptures for
++// .../providers/Microsoft.Network/networkWatchers/{w}/packetCaptures/{c}, or
++// "" for a path with no type and name after the namespace.
++func armTypeOfPath(operationPath string) string {
++	i := strings.LastIndex(strings.ToLower(operationPath), "/providers/")
++	if i < 0 {
++		return ""
++	}
++
++	rest := strings.Split(strings.Trim(operationPath[i+len("/providers/"):], "/"), "/")
++	if len(rest) < 3 || len(rest)%2 == 0 {
++		return ""
++	}
++
++	parts := []string{rest[0]}
++	for j := 1; j < len(rest); j += 2 {
++		parts = append(parts, rest[j])
++	}
++
++	return strings.Join(parts, "/")
++}

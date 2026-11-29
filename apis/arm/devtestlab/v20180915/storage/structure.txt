@@ -592,6 +592,51 @@ LabsNotificationChannel: Resource
     ├── UniqueIdentifier: *string
     └── WebHookUrl: *string
 
+LabsPolicysetsPolicy: Resource
+├── Owner: devtestlab/v20180915.Lab
+├── Spec: Object (13 properties)
+│   ├── AzureName: string
+│   ├── Description: *string
+│   ├── EvaluatorType: *string
+│   ├── FactData: *string
+│   ├── FactName: *string
+│   ├── Location: *string
+│   ├── OperatorSpec: *Object (3 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── OriginalVersion: string
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── PropertyBag: genruntime.PropertyBag
+│   ├── Status: *string
+│   ├── Tags: map[string]string
+│   └── Threshold: *string
+└── Status: Object (17 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── CreatedDate: *string
+    ├── Description: *string
+    ├── EvaluatorType: *string
+    ├── FactData: *string
+    ├── FactName: *string
+    ├── Id: *string
+    ├── Location: *string
+    ├── Name: *string
+    ├── PropertyBag: genruntime.PropertyBag
+    ├── ProvisioningState: *string
+    ├── Status: *string
+    ├── SystemData: *Object (7 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *string
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   ├── LastModifiedByType: *string
+    │   └── PropertyBag: genruntime.PropertyBag
+    ├── Tags: map[string]string
+    ├── Threshold: *string
+    ├── Type: *string
+    └── UniqueIdentifier: *string
+
 LabsSchedule: Resource
 ├── Owner: devtestlab/v20180915.Lab
 ├── Spec: Object (15 properties)

@@ -655,9 +655,9 @@ Microsoft.Compute,Microsoft.Compute/virtualMachines/runCommands,24,,0,compute.az
 Microsoft.Compute,Microsoft.Compute/virtualMachineScaleSets,268,compute.azure.com/VirtualMachineScaleSet,176,,0,92,false,spec_api=2026-04-01; official_api=2022-03-01; official-api-differs-from-spec
 Microsoft.Compute,Microsoft.Compute/virtualMachineScaleSets/extensions,12,compute.azure.com/VirtualMachineScaleSetsExtension,12,,0,0,false,spec_api=2026-04-01; official_api=2022-03-01; official-api-differs-from-spec
 Microsoft.Compute,Microsoft.Compute/virtualMachineScaleSets/virtualMachines,225,,0,,0,225,false,spec_api=2026-04-01
-Microsoft.Compute,Microsoft.Compute/virtualMachineScaleSets/virtualMachines/diagnosticRunCommands,24,,0,,0,24,false,spec_api=2026-04-01
+Microsoft.Compute,Microsoft.Compute/virtualMachineScaleSets/virtualMachines/diagnosticRunCommands,24,,0,compute.azure.hfl.dev/VirtualMachineScaleSetsVirtualMachinesDiagnosticRunCommand,24,0,false,spec_api=2026-04-01; ours_api=2026-04-01
 Microsoft.Compute,Microsoft.Compute/virtualMachineScaleSets/virtualMachines/extensions,26,,0,,0,26,false,spec_api=2026-04-01
-Microsoft.Compute,Microsoft.Compute/virtualMachineScaleSets/virtualMachines/runCommands,24,,0,,0,24,false,spec_api=2026-04-01
+Microsoft.Compute,Microsoft.Compute/virtualMachineScaleSets/virtualMachines/runCommands,24,,0,compute.azure.hfl.dev/VirtualMachineScaleSetsVirtualMachinesRunCommand,24,0,false,spec_api=2026-04-01; ours_api=2026-04-01
 Microsoft.Compute,Microsoft.Compute/workloadSpaces,3,,0,,0,3,false,spec_api=2026-11-01-preview; spec-preview-only
 Microsoft.Compute,Microsoft.Compute/workloadSpaces/capabilities,4,,0,,0,4,false,spec_api=2026-11-01-preview; spec-preview-only
 Microsoft.Compute,Microsoft.Compute/workloadSpaces/runtimeBindings,12,,0,,0,12,false,spec_api=2026-11-01-preview; spec-preview-only
@@ -964,7 +964,7 @@ Microsoft.DevTestLab,Microsoft.DevTestLab/labs/costs,16,,0,devtestlab.azure.hfl.
 Microsoft.DevTestLab,Microsoft.DevTestLab/labs/customimages,18,,0,devtestlab.azure.hfl.dev/LabsCustomImage,18,0,false,spec_api=2018-09-15; ours_api=2018-09-15
 Microsoft.DevTestLab,Microsoft.DevTestLab/labs/formulas,71,,0,devtestlab.azure.hfl.dev/LabsFormula,71,0,false,spec_api=2018-09-15; ours_api=2018-09-15
 Microsoft.DevTestLab,Microsoft.DevTestLab/labs/notificationchannels,7,,0,devtestlab.azure.hfl.dev/LabsNotificationChannel,7,0,false,spec_api=2018-09-15; ours_api=2018-09-15
-Microsoft.DevTestLab,Microsoft.DevTestLab/labs/policysets/policies,8,,0,,0,8,false,spec_api=2018-09-15
+Microsoft.DevTestLab,Microsoft.DevTestLab/labs/policysets/policies,8,,0,devtestlab.azure.hfl.dev/LabsPolicysetsPolicy,8,0,false,spec_api=2018-09-15; ours_api=2018-09-15
 Microsoft.DevTestLab,Microsoft.DevTestLab/labs/schedules,15,,0,devtestlab.azure.hfl.dev/LabsSchedule,15,0,false,spec_api=2018-09-15; ours_api=2018-09-15
 Microsoft.DevTestLab,Microsoft.DevTestLab/labs/servicerunners,6,,0,devtestlab.azure.hfl.dev/LabsServiceRunner,6,0,false,spec_api=2018-09-15; ours_api=2018-09-15
 Microsoft.DevTestLab,Microsoft.DevTestLab/labs/users,9,,0,devtestlab.azure.hfl.dev/LabsUser,9,0,false,spec_api=2018-09-15; ours_api=2018-09-15
@@ -1640,7 +1640,7 @@ Microsoft.Network,Microsoft.Network/networkWatchers,3,network.azure.com/NetworkW
 Microsoft.Network,Microsoft.Network/networkWatchers/connectionAnalyzers,23,,0,,0,23,false,spec_api=2026-03-01
 Microsoft.Network,Microsoft.Network/networkWatchers/connectionMonitors,46,,0,network.azure.hfl.dev/NetworkWatchersConnectionMonitor,46,0,false,spec_api=2026-03-01; ours_api=2026-03-01
 Microsoft.Network,Microsoft.Network/networkWatchers/flowLogs,18,network.azure.com/NetworkWatchersFlowLog,16,,0,2,false,spec_api=2026-03-01; official_api=2024-10-01; official-api-differs-from-spec
-Microsoft.Network,Microsoft.Network/networkWatchers/packetCaptures,20,,0,,0,20,false,spec_api=2026-03-01
+Microsoft.Network,Microsoft.Network/networkWatchers/packetCaptures,20,,0,network.azure.hfl.dev/NetworkWatchersPacketCapture,20,0,false,spec_api=2026-03-01; ours_api=2026-03-01
 Microsoft.Network,Microsoft.Network/p2svpnGateways,24,,0,network.azure.hfl.dev/P2sVpnGateway,24,0,false,spec_api=2026-03-01; ours_api=2026-03-01
 Microsoft.Network,Microsoft.Network/privateDnsZones,4,network.azure.com/PrivateDnsZone,3,,0,1,false,spec_api=2024-06-01; official_api=2024-06-01
 Microsoft.Network,Microsoft.Network/privateDnsZones/A,21,network.azure.com/PrivateDnsZonesARecord,21,,0,0,false,spec_api=2024-06-01; official_api=2024-06-01

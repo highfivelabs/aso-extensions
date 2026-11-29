@@ -654,6 +654,82 @@ LabsNotificationChannel: Resource
     ├── UniqueIdentifier: *string
     └── WebHookUrl: *string
 
+LabsPolicysetsPolicy: Resource
+├── Owner: Lab
+├── Spec: Object (11 properties)
+│   ├── AzureName: string
+│   ├── Description: *string
+│   ├── EvaluatorType: *Enum (2 values)
+│   │   ├── "AllowedValuesPolicy"
+│   │   └── "MaxValuePolicy"
+│   ├── FactData: *string
+│   ├── FactName: *Enum (10 values)
+│   │   ├── "EnvironmentTemplate"
+│   │   ├── "GalleryImage"
+│   │   ├── "LabPremiumVmCount"
+│   │   ├── "LabTargetCost"
+│   │   ├── "LabVmCount"
+│   │   ├── "LabVmSize"
+│   │   ├── "ScheduleEditPermission"
+│   │   ├── "UserOwnedLabPremiumVmCount"
+│   │   ├── "UserOwnedLabVmCount"
+│   │   └── "UserOwnedLabVmCountInSubnet"
+│   ├── Location: *string
+│   ├── OperatorSpec: *Object (2 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── Status: *Enum (2 values)
+│   │   ├── "Disabled"
+│   │   └── "Enabled"
+│   ├── Tags: map[string]string
+│   └── Threshold: *string
+└── Status: Object (16 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── CreatedDate: *string
+    ├── Description: *string
+    ├── EvaluatorType: *Enum (2 values)
+    │   ├── "AllowedValuesPolicy"
+    │   └── "MaxValuePolicy"
+    ├── FactData: *string
+    ├── FactName: *Enum (10 values)
+    │   ├── "EnvironmentTemplate"
+    │   ├── "GalleryImage"
+    │   ├── "LabPremiumVmCount"
+    │   ├── "LabTargetCost"
+    │   ├── "LabVmCount"
+    │   ├── "LabVmSize"
+    │   ├── "ScheduleEditPermission"
+    │   ├── "UserOwnedLabPremiumVmCount"
+    │   ├── "UserOwnedLabVmCount"
+    │   └── "UserOwnedLabVmCountInSubnet"
+    ├── Id: *string
+    ├── Location: *string
+    ├── Name: *string
+    ├── ProvisioningState: *string
+    ├── Status: *Enum (2 values)
+    │   ├── "Disabled"
+    │   └── "Enabled"
+    ├── SystemData: *Object (6 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *Enum (4 values)
+    │   │   ├── "Application"
+    │   │   ├── "Key"
+    │   │   ├── "ManagedIdentity"
+    │   │   └── "User"
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   └── LastModifiedByType: *Enum (4 values)
+    │       ├── "Application"
+    │       ├── "Key"
+    │       ├── "ManagedIdentity"
+    │       └── "User"
+    ├── Tags: map[string]string
+    ├── Threshold: *string
+    ├── Type: *string
+    └── UniqueIdentifier: *string
+
 LabsSchedule: Resource
 ├── Owner: Lab
 ├── Spec: Object (13 properties)

@@ -104,6 +104,9 @@
 | LabsNotificationChannel                                                | v20180915 |
 | LabsNotificationChannel_STATUS                                         | v20180915 |
 | LabsNotificationChannel_Spec                                           | v20180915 |
+| LabsPolicysetsPolicy                                                   | v20180915 |
+| LabsPolicysetsPolicy_STATUS                                            | v20180915 |
+| LabsPolicysetsPolicy_Spec                                              | v20180915 |
 | LabsSchedule                                                           | v20180915 |
 | LabsSchedule_STATUS                                                    | v20180915 |
 | LabsSchedule_Spec                                                      | v20180915 |
@@ -155,6 +158,14 @@
 | NotificationSettings_Status_STATUS                                     | v20180915 |
 | PercentageCostThresholdProperties                                      | v20180915 |
 | PercentageCostThresholdProperties_STATUS                               | v20180915 |
+| PolicyEvaluatorType                                                    | v20180915 |
+| PolicyEvaluatorType_STATUS                                             | v20180915 |
+| PolicyFactName                                                         | v20180915 |
+| PolicyFactName_STATUS                                                  | v20180915 |
+| PolicyProperties                                                       | v20180915 |
+| PolicyProperties_STATUS                                                | v20180915 |
+| PolicyStatus                                                           | v20180915 |
+| PolicyStatus_STATUS                                                    | v20180915 |
 | Port                                                                   | v20180915 |
 | Port_STATUS                                                            | v20180915 |
 | PremiumDataDisk                                                        | v20180915 |
