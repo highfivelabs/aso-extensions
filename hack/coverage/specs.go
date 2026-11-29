@@ -20,6 +20,28 @@ type Attr struct {
 	Path     string // dotted, [] for arrays, {} for maps
 	Type     string // the leaf's type: string, integer, number, boolean, object
 	Required bool   // required all the way down from the request body
+	// Anchors are the definitions entered along the path ($ref), outermost
+	// first, with the path at which each was entered; the field's identity
+	// (distinct.go) is resolved from them.
+	Anchors []identAnchor
+	// Items are the definitions of the array and map items along the path,
+	// outermost first: properties.subnets[] of a virtual network gives Subnet.
+	Items []string
+}
+
+// identAnchor is a definition entered at a path.
+type identAnchor struct{ ref, base string }
+
+var specVersionSeg = regexp.MustCompile(`/(?:stable|preview)/[^/]+/`)
+
+// defIdent names a definition for identities, without its API version so
+// that the same definition in two versions of a spec is one:
+// network/Microsoft.Network/virtualNetwork.json:Subnet.
+func defIdent(key string) string {
+	k := strings.TrimPrefix(key, "specification/")
+	k = strings.Replace(k, "/resource-manager/", "/", 1)
+	k = specVersionSeg.ReplaceAllString(k, "/")
+	return strings.Replace(k, "#/definitions/", ":", 1)
 }
 
 // Resource is one ARM resource type: a path with a PUT in a spec.
@@ -33,6 +55,7 @@ type Resource struct {
 	Ver     string          // the API version the attributes come from
 	Preview bool            // that version is a preview
 	Fallbck bool            // not in the latest version of its set; read from an older one
+	Body    string          // the definition of the PUT body, as defIdent names it
 }
 
 // specSet is one OpenAPI "project": the versions of one folder under
@@ -289,6 +312,8 @@ type walker struct {
 	out        map[string]*Attr
 	unresolved map[string]bool
 	n          int // leaves added, to tell whether a schema added any
+	anchors    []identAnchor
+	items      []string
 }
 
 func (w *walker) unresolvedRef(err error) {
@@ -416,6 +441,8 @@ func (w *walker) collect(d *doc, s map[string]any, p string, req bool, stack map
 			}
 			stack = copyStack(stack)
 			stack[key] = true
+			w.anchors = append(w.anchors, identAnchor{defIdent(key), p})
+			defer func() { w.anchors = w.anchors[:len(w.anchors)-1] }()
 		}
 	}
 	f := &flat{props: map[string]propEntry{}, required: map[string]bool{}}
@@ -446,10 +473,10 @@ func (w *walker) collect(d *doc, s map[string]any, p string, req bool, stack map
 	}
 	n0 := w.n
 	if f.items != nil {
-		w.collectChild(f.items.d, f.items.s, p+"[]", req, stack)
+		w.collectItem(f.items, p+"[]", req, stack)
 	}
 	if f.addl != nil {
-		w.collectChild(f.addl.d, f.addl.s, p+"{}", req, stack)
+		w.collectItem(f.addl, p+"{}", req, stack)
 	}
 	if len(f.props) > 0 {
 		names := make([]string, 0, len(f.props))
@@ -490,6 +517,18 @@ func (w *walker) collectChild(d *doc, s map[string]any, p string, req bool, stac
 	w.collect(d, s, p, req, stack)
 }
 
+// collectItem is collect for the items of an array or a map, noting their
+// definition.
+func (w *walker) collectItem(it *schemaRef, p string, req bool, stack map[string]bool) {
+	if ref, ok := it.s["$ref"].(string); ok {
+		if _, _, key, err := w.l.resolve(it.d, ref); err == nil {
+			w.items = append(w.items, defIdent(key))
+			defer func() { w.items = w.items[:len(w.items)-1] }()
+		}
+	}
+	w.collectChild(it.d, it.s, p, req, stack)
+}
+
 func (w *walker) leaf(p, typ string, req bool) {
 	w.n++
 	key := strings.ToLower(p)
@@ -497,7 +536,8 @@ func (w *walker) leaf(p, typ string, req bool) {
 		a.Required = a.Required && req
 		return
 	}
-	w.out[key] = &Attr{Path: p, Type: typ, Required: req}
+	w.out[key] = &Attr{Path: p, Type: typ, Required: req,
+		Anchors: append([]identAnchor(nil), w.anchors...), Items: append([]string(nil), w.items...)}
 }
 
 func isEnvelope(n string) bool {
@@ -586,7 +626,13 @@ func (w *walker) readDoc(d *doc, api string, preview bool, set string, res map[s
 			continue
 		}
 		attrs := map[string]*Attr{}
+		bodyDef := ""
 		if body := w.bodySchema(d, item, put); body != nil {
+			if ref, ok := body.s["$ref"].(string); ok {
+				if _, _, key, err := w.l.resolve(body.d, ref); err == nil {
+					bodyDef = defIdent(key)
+				}
+			}
 			w2 := &walker{l: w.l, out: attrs, unresolved: w.unresolved}
 			w2.collect(body.d, body.s, "", true, map[string]bool{})
 		}
@@ -601,6 +647,7 @@ func (w *walker) readDoc(d *doc, api string, preview bool, set string, res map[s
 			case api == r.Ver && preview == r.Preview:
 			case newer(api, preview, r.Ver, r.Preview):
 				r.Attrs, r.APIs, r.Sets, r.Scopes, r.Ver, r.Preview = map[string]*Attr{}, map[string]bool{}, map[string]bool{}, map[string]bool{}, api, preview
+				r.Body = ""
 			default:
 				continue // an older version of a resource already read
 			}
@@ -611,6 +658,9 @@ func (w *walker) readDoc(d *doc, api string, preview bool, set string, res map[s
 				}
 				c := *a
 				r.Attrs[k] = &c
+			}
+			if r.Body == "" {
+				r.Body = bodyDef
 			}
 			r.APIs[api] = true
 			r.Sets[set] = true

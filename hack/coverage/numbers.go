@@ -41,8 +41,12 @@ func numbersBlock(src *sources, st *specStats, dc *DocsCheck, res map[string]*Re
 	p("**Denominator.** %d spec sets (%d with a stable version, %d preview-only) were read through %d files: %s resources in %d services, %s attributes. "+
 		"%d of the resources are at a preview version only (no stable version of that file exists); %d have no request body and so no attributes.\n\n",
 		st.Sets, st.StableSets, st.PreviewOnlySets, st.Files, commas(resTotal), len(svcs), commas(attrs), preview, zero)
-	p("**Result.** Official %s attributes (%s%%) in %d resources; ours beyond official %s (%s%%) in %d further resources; uncovered %s (%s%%).\n\n",
-		commas(off), pct(off, attrs), resOff, commas(oursOnly), pct(oursOnly, attrs), resOursBeyond, commas(unc), pct(unc, attrs))
+	d := sumSvcs(svcs).distinct()
+	p("**Result**, each field once (\"Distinct attributes\"): %s attributes; official %s (%s%%) in %d resources; ours beyond official %s (%s%%) in %d further resources; uncovered %s (%s%%).\n\n",
+		commas(d.AttrTotal), commas(d.AttrOfficial), pct(d.AttrOfficial, d.AttrTotal), resOff, commas(d.AttrOursBeyond), pct(d.AttrOursBeyond, d.AttrTotal), resOursBeyond, commas(d.AttrUncovered), pct(d.AttrUncovered, d.AttrTotal))
+	p("**Per path** (one per row of `attributes.csv`): official %s attributes (%s%%); ours beyond official %s (%s%%); uncovered %s (%s%%).\n\n",
+		commas(off), pct(off, attrs), commas(oursOnly), pct(oursOnly, attrs), commas(unc), pct(unc, attrs))
+	tiers, cats = distinctTiers(tiers), distinctCats(cats)
 
 	// ASO's kinds.
 	matched, unmapped, lag := 0, 0, 0
