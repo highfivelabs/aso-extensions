@@ -1,0 +1,10 @@
+# Resources whose path holds a fixed type/name pair that is no resource of its
+# own (patches/azure-service-operator/0040, ASO_GENERATOR_FIXED_SEGMENTS).
+# One per line, as the type path after the provider namespace, with the fixed
+# pair written type=name: a DevTest Labs policy is
+# .../labs/{lab}/policysets/{policySetName}/policies/{name}, where the policy
+# set is always "default" and has no GET or PUT. The resource is owned by the
+# resource above the pair (the lab), and its generated FixedSegments() puts
+# the pair back into the ARM ID. A name in braces ("locations={location}") is
+# read at run time from the spec property of that name.
+labs/policysets=default/policies
