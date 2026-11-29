@@ -38,7 +38,9 @@ func TestVaultsReplicationNetworkMapping(t *testing.T) {
 	eastNet := rgID + "/providers/Microsoft.Network/virtualNetworks/east-net"
 	armFake.AddResource(westNet)
 	armFake.AddResource(eastNet)
-	on := func(name string) *genruntime.KnownResourceReference { return &genruntime.KnownResourceReference{Name: name} }
+	on := func(name string) *genruntime.KnownResourceReference {
+		return &genruntime.KnownResourceReference{Name: name}
+	}
 
 	vault := &rs.Vault{
 		ObjectMeta: metav1.ObjectMeta{Namespace: ns, Name: "vault"},
