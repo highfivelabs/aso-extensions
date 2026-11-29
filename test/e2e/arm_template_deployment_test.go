@@ -201,7 +201,7 @@ func TestTemplateDeployment(t *testing.T) {
 		if errors.IsNotFound(err) {
 			return nil
 		}
-		return fmt.Errorf("still there: %v", err)
+		return fmt.Errorf("still there: %w", err)
 	})
 	if armFake.HasResource(depID + "run") {
 		t.Errorf("the deployment record stayed")
