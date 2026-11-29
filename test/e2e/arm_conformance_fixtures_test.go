@@ -968,6 +968,27 @@ func init() {
 	f["VirtualMachinesDiagnosticRunCommand"] = conformanceFixture{spec: func(c *conformanceContext) map[string]any {
 		return map[string]any{"properties": map[string]any{"source": map[string]any{"script": "uptime"}}}
 	}}
+	// HFL-911 (f95). A JIT network access policy is in a resource group
+	// under a Defender for Cloud location (the fixed pair locations/{l},
+	// read from operatorSpec.location), and names the machines it opens.
+	f["JitNetworkAccessPolicy"] = conformanceFixture{
+		owner: func(c *conformanceContext) string { return c.resourceGroup },
+		spec: func(c *conformanceContext) map[string]any {
+			return map[string]any{
+				"operatorSpec": map[string]any{"location": "westeurope"},
+				"virtualMachines": []any{map[string]any{
+					"reference": armRef(c.add(c.in("Microsoft.Compute/virtualMachines/vm"))),
+					"ports":     []any{map[string]any{"number": int64(22), "protocol": "*", "allowedSourceAddressPrefix": "*", "maxRequestAccessDuration": "PT3H"}},
+				}},
+			}
+		}}
+	// A threat intelligence indicator is under the workspace's fixed
+	// threatIntelligence/main, no resource of its own (the fake's
+	// fixedParents); the conformance owner is a resource group, as for the
+	// other Sentinel kinds.
+	f["ThreatIntelligenceIndicator"] = conformanceFixture{
+		owner: func(c *conformanceContext) string { return c.resourceGroup },
+	}
 	for k, v := range f {
 		conformanceFixtures[k] = v
 	}

@@ -818,11 +818,24 @@ func (a *ARM) serveResource(w http.ResponseWriter, r *http.Request, id string) {
 // exists is whether a scope is there: the tenant root and a subscription
 // always are.
 func (a *ARM) exists(scope string) bool {
-	if scope == "/" || subscriptionScope.MatchString(scope) {
+	if scope == "/" || subscriptionScope.MatchString(scope) || a.isFixedParent(scope) {
 		return true
 	}
 	_, ok := a.resources[strings.ToLower(scope)]
 	return ok
+}
+
+// fixedParents are path pairs that are no resource of their own, so a
+// resource under one has no parent to check (patch 0040's fixed segments):
+// a Sentinel workspace's threatIntelligence/main (its indicators) and a
+// Defender for Cloud location in a resource group, locations/{l} (its JIT
+// network access policies). Each is there when the scope above it is.
+var fixedParents = regexp.MustCompile(`(?i)^(.+)/providers/(Microsoft\.SecurityInsights/threatIntelligence/main|Microsoft\.Security/locations/[^/]+)$`)
+
+// isFixedParent is whether scope is a fixed pair under a scope that exists.
+func (a *ARM) isFixedParent(scope string) bool {
+	m := fixedParents.FindStringSubmatch(scope)
+	return m != nil && a.exists(m[1])
 }
 
 // tenantRootGroup is the ID of the tenant root management group, whose name
