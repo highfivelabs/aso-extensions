@@ -206,7 +206,7 @@ Generated: every resource of the two categories, by the order of the services in
 | Category | Services | Resources | Attributes | Official | Ours beyond | Uncovered |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | platform-foundation | 18 | 246 | 4,675 | 43.2% | 39.3% | 17.5% |
-| security-adjacent | 7 | 93 | 1,049 | 8.6% | 78.5% | 13.0% |
+| security-adjacent | 7 | 93 | 1,049 | 8.6% | 84.0% | 7.4% |
 | application | 35 | 823 | 14,821 | 33.1% | 40.8% | 26.2% |
 | other | 230 | 1,262 | 22,824 | 0.5% | 3.7% | 95.8% |
 
@@ -461,7 +461,7 @@ Generated: every resource of the two categories, by the order of the services in
 | 245 | `Microsoft.ContainerRegistry/registries/privateEndpointConnections` | covered |  | `containerregistry/RegistriesPrivateEndpointConnection` | 0 / 4 / 0 | resourceGroup | - | - | 0 |
 | 246 | `Microsoft.Billing/billingAccounts/billingSubscriptionAliases` | no kind |  |  | 0 / 0 / 17 | tenant | generator, tenant or subscription owner (as ASO's Alias) | S (17) | 0 |
 
-### security-adjacent: 93 resources (2 with no kind, 29 partly covered, 62 covered)
+### security-adjacent: 93 resources (0 with no kind, 29 partly covered, 64 covered)
 
 | # | Resource | Status | ASO | Ours | Attributes: official / ours / uncovered | Scope | Route | Size | AVMs |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- | ---: |
@@ -477,79 +477,79 @@ Generated: every resource of the two categories, by the order of the services in
 | 10 | `Microsoft.Network/securityPartnerProviders` | covered |  | `network/SecurityPartnerProvider` | 0 / 4 / 0 | resourceGroup | - | - | 0 |
 | 11 | `Microsoft.Network/networkSecurityPerimeters/profiles/accessRules` | covered |  | `network/NetworkSecurityPerimetersProfilesAccessRule` | 0 / 7 / 0 | resourceGroup | - | - | 0 |
 | 12 | `Microsoft.Network/ddosCustomPolicies` | covered |  | `network/DdosCustomPolicy` | 0 / 16 / 0 | resourceGroup | - | - | 0 |
-| 13 | `Microsoft.Security/locations/jitNetworkAccessPolicies` | no kind |  |  | 0 / 0 / 19 | resourceGroup | generator | S (19) | 0 |
-| 14 | `Microsoft.Security/settings` | partial, 2 of 2 missing |  | `security/Setting` | 0 / 0 / 2 | subscription | extend: newer API version or property config | S (2) | 0 |
-| 15 | `Microsoft.Security/privateLinks/privateEndpointConnections` | partial, 1 of 4 missing |  | `security/PrivateLinksPrivateEndpointConnection` | 0 / 3 / 1 | resourceGroup | extend: newer API version or property config | S (1) | 0 |
-| 16 | `Microsoft.Security/securityStandards` | partial, 1 of 6 missing |  | `security/SecurityStandard` | 0 / 5 / 1 | extension | extend: newer API version or property config | S (1) | 0 |
-| 17 | `Microsoft.Security/alertsSuppressionRules` | partial, 1 of 7 missing |  | `security/AlertsSuppressionRule` | 0 / 6 / 1 | subscription | extend: newer API version or property config | S (1) | 0 |
-| 18 | `Microsoft.Security/assessments/governanceAssignments` | partial, 1 of 10 missing |  | `security/AssessmentsGovernanceAssignment` | 0 / 9 / 1 | extension | extend: newer API version or property config | S (1) | 0 |
-| 19 | `Microsoft.Security/standardAssignments` | partial, 1 of 13 missing |  | `security/StandardAssignment` | 0 / 12 / 1 | extension | extend: newer API version or property config | S (1) | 0 |
-| 20 | `Microsoft.Security/governanceRules` | partial, 1 of 16 missing |  | `security/GovernanceRule` | 0 / 15 / 1 | extension | extend: newer API version or property config | S (1) | 0 |
-| 21 | `Microsoft.Security/iotSecuritySolutions` | partial, 4 of 16 missing |  | `security/IotSecuritySolution` | 0 / 12 / 4 | resourceGroup | extend: newer API version or property config | S (4) | 0 |
-| 22 | `Microsoft.Security/apiCollections` | covered |  | `security/ApiCollection` | 0 / 0 / 0 | extension | - | - | 0 |
-| 23 | `Microsoft.Security/pricings/securityOperators` | covered |  | `security/PricingsSecurityOperator` | 0 / 0 / 0 | subscription | - | - | 0 |
-| 24 | `Microsoft.Security/serverVulnerabilityAssessments` | covered |  | `security/ServerVulnerabilityAssessment` | 0 / 0 / 0 | extension | - | - | 0 |
-| 25 | `Microsoft.Security/advancedThreatProtectionSettings` | covered |  | `security/AdvancedThreatProtectionSetting` | 0 / 1 / 0 | extension | - | - | 0 |
-| 26 | `Microsoft.Security/autoProvisioningSettings` | covered |  | `security/AutoProvisioningSetting` | 0 / 1 / 0 | subscription | - | - | 0 |
-| 27 | `Microsoft.Security/sqlVulnerabilityAssessments` | covered |  | `security/SqlVulnerabilityAssessment` | 0 / 1 / 0 | extension | - | - | 0 |
-| 28 | `Microsoft.Security/dataScanners` | covered |  | `security/DataScanner` | 0 / 2 / 0 | extension | - | - | 0 |
-| 29 | `Microsoft.Security/serverVulnerabilityAssessmentsSettings` | covered |  | `security/ServerVulnerabilityAssessmentsSetting` | 0 / 2 / 0 | subscription | - | - | 0 |
-| 30 | `Microsoft.Security/sqlVulnerabilityAssessments/baselineRules` | covered |  | `security/SqlVulnerabilityAssessmentsBaselineRule` | 0 / 2 / 0 | extension | - | - | 0 |
-| 31 | `Microsoft.Security/workspaceSettings` | covered |  | `security/WorkspaceSetting` | 0 / 2 / 0 | subscription | - | - | 0 |
-| 32 | `Microsoft.Security/privateLinks` | covered |  | `security/PrivateLink` | 0 / 3 / 0 | resourceGroup | - | - | 0 |
-| 33 | `Microsoft.Security/sensitivitySettings` | covered |  | `security/SensitivitySetting` | 0 / 3 / 0 | tenant | - | - | 0 |
-| 34 | `Microsoft.Security/serviceEntitlementSettings` | covered |  | `security/ServiceEntitlementSetting` | 0 / 3 / 0 | resourceGroup | - | - | 0 |
-| 35 | `Microsoft.Security/applications` | covered |  | `security/Application` | 0 / 4 / 0 | extension,subscription | - | - | 0 |
-| 36 | `Microsoft.Security/serviceEntitlements` | covered |  | `security/ServiceEntitlement` | 0 / 4 / 0 | resourceGroup | - | - | 0 |
-| 37 | `Microsoft.Security/customRecommendations` | covered |  | `security/CustomRecommendation` | 0 / 7 / 0 | extension | - | - | 0 |
-| 38 | `Microsoft.Security/securityConnectors/devops/azureDevOpsOrgs` | covered |  | `security/SecurityConnectorsDevOpsAzureDevOpsOrg` | 0 / 7 / 0 | resourceGroup | - | - | 0 |
-| 39 | `Microsoft.Security/pricings` | covered |  | `security/Pricing` | 0 / 8 / 0 | extension | - | - | 0 |
-| 40 | `Microsoft.Security/securityConnectors/devops/azureDevOpsOrgs/projects` | covered |  | `security/SecurityConnectorsDevOpsAzureDevOpsProject` | 0 / 8 / 0 | resourceGroup | - | - | 0 |
-| 41 | `Microsoft.Security/securityContacts` | covered |  | `security/SecurityContact` | 0 / 8 / 0 | subscription | - | - | 0 |
-| 42 | `Microsoft.Security/batchPricings` | covered |  | `security/BatchPricing` | 0 / 9 / 0 | extension | - | - | 0 |
-| 43 | `Microsoft.Security/securityConnectors/devops` | covered |  | `security/SecurityConnectorsDevOpsConfiguration` | 0 / 9 / 0 | resourceGroup | - | - | 0 |
-| 44 | `Microsoft.Security/securityConnectors/devops/azureDevOpsOrgs/projects/repos` | covered |  | `security/SecurityConnectorsDevOpsAzureDevOpsRepo` | 0 / 9 / 0 | resourceGroup | - | - | 0 |
-| 45 | `Microsoft.Security/standards` | covered |  | `security/Standard` | 0 / 9 / 0 | resourceGroup | - | - | 0 |
-| 46 | `Microsoft.Security/defenderForStorageSettings` | covered |  | `security/DefenderForStorageSetting` | 0 / 10 / 0 | extension | - | - | 0 |
-| 47 | `Microsoft.Security/assignments` | covered |  | `security/Assignment` | 0 / 13 / 0 | resourceGroup | - | - | 0 |
-| 48 | `Microsoft.Security/deviceSecurityGroups` | covered |  | `security/DeviceSecurityGroup` | 0 / 15 / 0 | extension | - | - | 0 |
-| 49 | `Microsoft.Security/informationProtectionPolicies` | covered |  | `security/InformationProtectionPolicy` | 0 / 15 / 0 | extension | - | - | 0 |
-| 50 | `Microsoft.Security/assessmentMetadata` | covered |  | `security/AssessmentMetadata` | 0 / 18 / 0 | subscription | - | - | 0 |
+| 13 | `Microsoft.Security/settings` | partial, 2 of 2 missing |  | `security/Setting` | 0 / 0 / 2 | subscription | extend: newer API version or property config | S (2) | 0 |
+| 14 | `Microsoft.Security/privateLinks/privateEndpointConnections` | partial, 1 of 4 missing |  | `security/PrivateLinksPrivateEndpointConnection` | 0 / 3 / 1 | resourceGroup | extend: newer API version or property config | S (1) | 0 |
+| 15 | `Microsoft.Security/securityStandards` | partial, 1 of 6 missing |  | `security/SecurityStandard` | 0 / 5 / 1 | extension | extend: newer API version or property config | S (1) | 0 |
+| 16 | `Microsoft.Security/alertsSuppressionRules` | partial, 1 of 7 missing |  | `security/AlertsSuppressionRule` | 0 / 6 / 1 | subscription | extend: newer API version or property config | S (1) | 0 |
+| 17 | `Microsoft.Security/assessments/governanceAssignments` | partial, 1 of 10 missing |  | `security/AssessmentsGovernanceAssignment` | 0 / 9 / 1 | extension | extend: newer API version or property config | S (1) | 0 |
+| 18 | `Microsoft.Security/standardAssignments` | partial, 1 of 13 missing |  | `security/StandardAssignment` | 0 / 12 / 1 | extension | extend: newer API version or property config | S (1) | 0 |
+| 19 | `Microsoft.Security/governanceRules` | partial, 1 of 16 missing |  | `security/GovernanceRule` | 0 / 15 / 1 | extension | extend: newer API version or property config | S (1) | 0 |
+| 20 | `Microsoft.Security/iotSecuritySolutions` | partial, 4 of 16 missing |  | `security/IotSecuritySolution` | 0 / 12 / 4 | resourceGroup | extend: newer API version or property config | S (4) | 0 |
+| 21 | `Microsoft.Security/apiCollections` | covered |  | `security/ApiCollection` | 0 / 0 / 0 | extension | - | - | 0 |
+| 22 | `Microsoft.Security/pricings/securityOperators` | covered |  | `security/PricingsSecurityOperator` | 0 / 0 / 0 | subscription | - | - | 0 |
+| 23 | `Microsoft.Security/serverVulnerabilityAssessments` | covered |  | `security/ServerVulnerabilityAssessment` | 0 / 0 / 0 | extension | - | - | 0 |
+| 24 | `Microsoft.Security/advancedThreatProtectionSettings` | covered |  | `security/AdvancedThreatProtectionSetting` | 0 / 1 / 0 | extension | - | - | 0 |
+| 25 | `Microsoft.Security/autoProvisioningSettings` | covered |  | `security/AutoProvisioningSetting` | 0 / 1 / 0 | subscription | - | - | 0 |
+| 26 | `Microsoft.Security/sqlVulnerabilityAssessments` | covered |  | `security/SqlVulnerabilityAssessment` | 0 / 1 / 0 | extension | - | - | 0 |
+| 27 | `Microsoft.Security/dataScanners` | covered |  | `security/DataScanner` | 0 / 2 / 0 | extension | - | - | 0 |
+| 28 | `Microsoft.Security/serverVulnerabilityAssessmentsSettings` | covered |  | `security/ServerVulnerabilityAssessmentsSetting` | 0 / 2 / 0 | subscription | - | - | 0 |
+| 29 | `Microsoft.Security/sqlVulnerabilityAssessments/baselineRules` | covered |  | `security/SqlVulnerabilityAssessmentsBaselineRule` | 0 / 2 / 0 | extension | - | - | 0 |
+| 30 | `Microsoft.Security/workspaceSettings` | covered |  | `security/WorkspaceSetting` | 0 / 2 / 0 | subscription | - | - | 0 |
+| 31 | `Microsoft.Security/privateLinks` | covered |  | `security/PrivateLink` | 0 / 3 / 0 | resourceGroup | - | - | 0 |
+| 32 | `Microsoft.Security/sensitivitySettings` | covered |  | `security/SensitivitySetting` | 0 / 3 / 0 | tenant | - | - | 0 |
+| 33 | `Microsoft.Security/serviceEntitlementSettings` | covered |  | `security/ServiceEntitlementSetting` | 0 / 3 / 0 | resourceGroup | - | - | 0 |
+| 34 | `Microsoft.Security/applications` | covered |  | `security/Application` | 0 / 4 / 0 | extension,subscription | - | - | 0 |
+| 35 | `Microsoft.Security/serviceEntitlements` | covered |  | `security/ServiceEntitlement` | 0 / 4 / 0 | resourceGroup | - | - | 0 |
+| 36 | `Microsoft.Security/customRecommendations` | covered |  | `security/CustomRecommendation` | 0 / 7 / 0 | extension | - | - | 0 |
+| 37 | `Microsoft.Security/securityConnectors/devops/azureDevOpsOrgs` | covered |  | `security/SecurityConnectorsDevOpsAzureDevOpsOrg` | 0 / 7 / 0 | resourceGroup | - | - | 0 |
+| 38 | `Microsoft.Security/pricings` | covered |  | `security/Pricing` | 0 / 8 / 0 | extension | - | - | 0 |
+| 39 | `Microsoft.Security/securityConnectors/devops/azureDevOpsOrgs/projects` | covered |  | `security/SecurityConnectorsDevOpsAzureDevOpsProject` | 0 / 8 / 0 | resourceGroup | - | - | 0 |
+| 40 | `Microsoft.Security/securityContacts` | covered |  | `security/SecurityContact` | 0 / 8 / 0 | subscription | - | - | 0 |
+| 41 | `Microsoft.Security/batchPricings` | covered |  | `security/BatchPricing` | 0 / 9 / 0 | extension | - | - | 0 |
+| 42 | `Microsoft.Security/securityConnectors/devops` | covered |  | `security/SecurityConnectorsDevOpsConfiguration` | 0 / 9 / 0 | resourceGroup | - | - | 0 |
+| 43 | `Microsoft.Security/securityConnectors/devops/azureDevOpsOrgs/projects/repos` | covered |  | `security/SecurityConnectorsDevOpsAzureDevOpsRepo` | 0 / 9 / 0 | resourceGroup | - | - | 0 |
+| 44 | `Microsoft.Security/standards` | covered |  | `security/Standard` | 0 / 9 / 0 | resourceGroup | - | - | 0 |
+| 45 | `Microsoft.Security/defenderForStorageSettings` | covered |  | `security/DefenderForStorageSetting` | 0 / 10 / 0 | extension | - | - | 0 |
+| 46 | `Microsoft.Security/assignments` | covered |  | `security/Assignment` | 0 / 13 / 0 | resourceGroup | - | - | 0 |
+| 47 | `Microsoft.Security/deviceSecurityGroups` | covered |  | `security/DeviceSecurityGroup` | 0 / 15 / 0 | extension | - | - | 0 |
+| 48 | `Microsoft.Security/informationProtectionPolicies` | covered |  | `security/InformationProtectionPolicy` | 0 / 15 / 0 | extension | - | - | 0 |
+| 49 | `Microsoft.Security/assessmentMetadata` | covered |  | `security/AssessmentMetadata` | 0 / 18 / 0 | subscription | - | - | 0 |
+| 50 | `Microsoft.Security/locations/jitNetworkAccessPolicies` | covered |  | `security/JitNetworkAccessPolicy` | 0 / 19 / 0 | resourceGroup | - | - | 0 |
 | 51 | `Microsoft.Security/automations` | covered |  | `security/Automation` | 0 / 20 / 0 | resourceGroup | - | - | 0 |
 | 52 | `Microsoft.Security/assessments` | covered |  | `security/Assessment` | 0 / 36 / 0 | extension | - | - | 0 |
 | 53 | `Microsoft.Security/securityConnectors` | covered |  | `security/SecurityConnector` | 0 / 78 / 0 | resourceGroup | - | - | 0 |
-| 54 | `Microsoft.SecurityInsights/threatIntelligence/indicators` | no kind |  |  | 0 / 0 / 39 | extension | generator, arbitrary owner (as ASO's DiagnosticSetting) | M (39) | 0 |
-| 55 | `Microsoft.SecurityInsights/hunts/relations` | partial, 1 of 3 missing |  | `securityinsights/HuntsRelation` | 0 / 2 / 1 | extension | extend: newer API version or property config | S (1) | 0 |
-| 56 | `Microsoft.SecurityInsights/settings` | partial, 3 of 3 missing |  | `securityinsights/Setting` | 0 / 0 / 3 | extension | extend: newer API version or property config | S (3) | 0 |
-| 57 | `Microsoft.SecurityInsights/alertRules` | partial, 4 of 4 missing |  | `securityinsights/AlertRule` | 0 / 0 / 4 | extension | extend: newer API version or property config | S (4) | 0 |
-| 58 | `Microsoft.SecurityInsights/dataConnectors` | partial, 4 of 4 missing |  | `securityinsights/DataConnector` | 0 / 0 / 4 | extension | extend: newer API version or property config | S (4) | 0 |
-| 59 | `Microsoft.SecurityInsights/cases` | partial, 1 of 11 missing |  | `securityinsights/Case` | 0 / 10 / 1 | extension | extend: newer API version or property config | S (1) | 0 |
-| 60 | `Microsoft.SecurityInsights/hunts` | partial, 5 of 13 missing |  | `securityinsights/Hunt` | 0 / 8 / 5 | extension | extend: newer API version or property config | S (5) | 0 |
-| 61 | `Microsoft.SecurityInsights/automationRules` | partial, 1 of 14 missing |  | `securityinsights/AutomationRule` | 0 / 13 / 1 | extension | extend: newer API version or property config | S (1) | 0 |
-| 62 | `Microsoft.SecurityInsights/incidents` | partial, 5 of 16 missing |  | `securityinsights/Incident` | 0 / 11 / 5 | extension | extend: newer API version or property config | S (5) | 0 |
-| 63 | `Microsoft.SecurityInsights/metadata` | partial, 1 of 33 missing |  | `securityinsights/ContentMetadata` | 0 / 32 / 1 | extension | extend: newer API version or property config | S (1) | 0 |
-| 64 | `Microsoft.SecurityInsights/contentPackages` | partial, 1 of 37 missing |  | `securityinsights/ContentPackage` | 0 / 36 / 1 | extension | extend: newer API version or property config | S (1) | 0 |
-| 65 | `Microsoft.SecurityInsights/dataConnectorDefinitions` | partial, 1 of 38 missing |  | `securityinsights/DataConnectorDefinition` | 0 / 37 / 1 | extension | extend: newer API version or property config | S (1) | 0 |
-| 66 | `Microsoft.SecurityInsights/contentTemplates` | partial, 1 of 39 missing |  | `securityinsights/ContentTemplate` | 0 / 38 / 1 | extension | extend: newer API version or property config | S (1) | 0 |
-| 67 | `Microsoft.SecurityInsights/cases/comments` | covered |  | `securityinsights/CasesComment` | 0 / 1 / 0 | extension | - | - | 0 |
-| 68 | `Microsoft.SecurityInsights/workspaceManagerConfigurations` | covered |  | `securityinsights/WorkspaceManagerConfiguration` | 0 / 1 / 0 | extension | - | - | 0 |
-| 69 | `Microsoft.SecurityInsights/hunts/comments` | covered |  | `securityinsights/HuntsComment` | 0 / 2 / 0 | extension | - | - | 0 |
-| 70 | `Microsoft.SecurityInsights/incidents/comments` | covered |  | `securityinsights/IncidentsComment` | 0 / 2 / 0 | extension | - | - | 0 |
-| 71 | `Microsoft.SecurityInsights/incidents/relations` | covered |  | `securityinsights/IncidentsRelation` | 0 / 2 / 0 | extension | - | - | 0 |
-| 72 | `Microsoft.SecurityInsights/onboardingStates` | covered |  | `securityinsights/OnboardingState` | 0 / 2 / 0 | extension | - | - | 0 |
-| 73 | `Microsoft.SecurityInsights/workspaceManagerAssignments` | covered |  | `securityinsights/WorkspaceManagerAssignment` | 0 / 2 / 0 | extension | - | - | 0 |
-| 74 | `Microsoft.SecurityInsights/workspaceManagerMembers` | covered |  | `securityinsights/WorkspaceManagerMember` | 0 / 2 / 0 | extension | - | - | 0 |
-| 75 | `Microsoft.SecurityInsights/alertRules/actions` | covered |  | `securityinsights/AlertRulesAction` | 0 / 3 / 0 | extension | - | - | 0 |
-| 76 | `Microsoft.SecurityInsights/workspaceManagerGroups` | covered |  | `securityinsights/WorkspaceManagerGroup` | 0 / 3 / 0 | extension | - | - | 0 |
-| 77 | `Microsoft.SecurityInsights/fileImports` | covered |  | `securityinsights/FileImport` | 0 / 6 / 0 | extension | - | - | 0 |
-| 78 | `Microsoft.SecurityInsights/cases/relations` | covered |  | `securityinsights/CasesRelation` | 0 / 8 / 0 | extension | - | - | 0 |
-| 79 | `Microsoft.SecurityInsights/entityQueries` | covered |  | `securityinsights/EntityQuery` | 0 / 11 / 0 | extension | - | - | 0 |
-| 80 | `Microsoft.SecurityInsights/watchlists/watchlistItems` | covered |  | `securityinsights/WatchlistsWatchlistItem` | 0 / 11 / 0 | extension | - | - | 0 |
-| 81 | `Microsoft.SecurityInsights/incidents/tasks` | covered |  | `securityinsights/IncidentsTask` | 0 / 12 / 0 | extension | - | - | 0 |
-| 82 | `Microsoft.SecurityInsights/securityMLAnalyticsSettings` | covered |  | `securityinsights/SecurityMLAnalyticsSetting` | 0 / 16 / 0 | extension | - | - | 0 |
-| 83 | `Microsoft.SecurityInsights/sourcecontrols` | covered |  | `securityinsights/SourceControl` | 0 / 16 / 0 | extension | - | - | 0 |
-| 84 | `Microsoft.SecurityInsights/bookmarks` | covered |  | `securityinsights/Bookmark` | 0 / 17 / 0 | extension | - | - | 0 |
-| 85 | `Microsoft.SecurityInsights/watchlists` | covered |  | `securityinsights/Watchlist` | 0 / 22 / 0 | extension | - | - | 0 |
+| 54 | `Microsoft.SecurityInsights/hunts/relations` | partial, 1 of 3 missing |  | `securityinsights/HuntsRelation` | 0 / 2 / 1 | extension | extend: newer API version or property config | S (1) | 0 |
+| 55 | `Microsoft.SecurityInsights/settings` | partial, 3 of 3 missing |  | `securityinsights/Setting` | 0 / 0 / 3 | extension | extend: newer API version or property config | S (3) | 0 |
+| 56 | `Microsoft.SecurityInsights/alertRules` | partial, 4 of 4 missing |  | `securityinsights/AlertRule` | 0 / 0 / 4 | extension | extend: newer API version or property config | S (4) | 0 |
+| 57 | `Microsoft.SecurityInsights/dataConnectors` | partial, 4 of 4 missing |  | `securityinsights/DataConnector` | 0 / 0 / 4 | extension | extend: newer API version or property config | S (4) | 0 |
+| 58 | `Microsoft.SecurityInsights/cases` | partial, 1 of 11 missing |  | `securityinsights/Case` | 0 / 10 / 1 | extension | extend: newer API version or property config | S (1) | 0 |
+| 59 | `Microsoft.SecurityInsights/hunts` | partial, 5 of 13 missing |  | `securityinsights/Hunt` | 0 / 8 / 5 | extension | extend: newer API version or property config | S (5) | 0 |
+| 60 | `Microsoft.SecurityInsights/automationRules` | partial, 1 of 14 missing |  | `securityinsights/AutomationRule` | 0 / 13 / 1 | extension | extend: newer API version or property config | S (1) | 0 |
+| 61 | `Microsoft.SecurityInsights/incidents` | partial, 5 of 16 missing |  | `securityinsights/Incident` | 0 / 11 / 5 | extension | extend: newer API version or property config | S (5) | 0 |
+| 62 | `Microsoft.SecurityInsights/metadata` | partial, 1 of 33 missing |  | `securityinsights/ContentMetadata` | 0 / 32 / 1 | extension | extend: newer API version or property config | S (1) | 0 |
+| 63 | `Microsoft.SecurityInsights/contentPackages` | partial, 1 of 37 missing |  | `securityinsights/ContentPackage` | 0 / 36 / 1 | extension | extend: newer API version or property config | S (1) | 0 |
+| 64 | `Microsoft.SecurityInsights/dataConnectorDefinitions` | partial, 1 of 38 missing |  | `securityinsights/DataConnectorDefinition` | 0 / 37 / 1 | extension | extend: newer API version or property config | S (1) | 0 |
+| 65 | `Microsoft.SecurityInsights/contentTemplates` | partial, 1 of 39 missing |  | `securityinsights/ContentTemplate` | 0 / 38 / 1 | extension | extend: newer API version or property config | S (1) | 0 |
+| 66 | `Microsoft.SecurityInsights/cases/comments` | covered |  | `securityinsights/CasesComment` | 0 / 1 / 0 | extension | - | - | 0 |
+| 67 | `Microsoft.SecurityInsights/workspaceManagerConfigurations` | covered |  | `securityinsights/WorkspaceManagerConfiguration` | 0 / 1 / 0 | extension | - | - | 0 |
+| 68 | `Microsoft.SecurityInsights/hunts/comments` | covered |  | `securityinsights/HuntsComment` | 0 / 2 / 0 | extension | - | - | 0 |
+| 69 | `Microsoft.SecurityInsights/incidents/comments` | covered |  | `securityinsights/IncidentsComment` | 0 / 2 / 0 | extension | - | - | 0 |
+| 70 | `Microsoft.SecurityInsights/incidents/relations` | covered |  | `securityinsights/IncidentsRelation` | 0 / 2 / 0 | extension | - | - | 0 |
+| 71 | `Microsoft.SecurityInsights/onboardingStates` | covered |  | `securityinsights/OnboardingState` | 0 / 2 / 0 | extension | - | - | 0 |
+| 72 | `Microsoft.SecurityInsights/workspaceManagerAssignments` | covered |  | `securityinsights/WorkspaceManagerAssignment` | 0 / 2 / 0 | extension | - | - | 0 |
+| 73 | `Microsoft.SecurityInsights/workspaceManagerMembers` | covered |  | `securityinsights/WorkspaceManagerMember` | 0 / 2 / 0 | extension | - | - | 0 |
+| 74 | `Microsoft.SecurityInsights/alertRules/actions` | covered |  | `securityinsights/AlertRulesAction` | 0 / 3 / 0 | extension | - | - | 0 |
+| 75 | `Microsoft.SecurityInsights/workspaceManagerGroups` | covered |  | `securityinsights/WorkspaceManagerGroup` | 0 / 3 / 0 | extension | - | - | 0 |
+| 76 | `Microsoft.SecurityInsights/fileImports` | covered |  | `securityinsights/FileImport` | 0 / 6 / 0 | extension | - | - | 0 |
+| 77 | `Microsoft.SecurityInsights/cases/relations` | covered |  | `securityinsights/CasesRelation` | 0 / 8 / 0 | extension | - | - | 0 |
+| 78 | `Microsoft.SecurityInsights/entityQueries` | covered |  | `securityinsights/EntityQuery` | 0 / 11 / 0 | extension | - | - | 0 |
+| 79 | `Microsoft.SecurityInsights/watchlists/watchlistItems` | covered |  | `securityinsights/WatchlistsWatchlistItem` | 0 / 11 / 0 | extension | - | - | 0 |
+| 80 | `Microsoft.SecurityInsights/incidents/tasks` | covered |  | `securityinsights/IncidentsTask` | 0 / 12 / 0 | extension | - | - | 0 |
+| 81 | `Microsoft.SecurityInsights/securityMLAnalyticsSettings` | covered |  | `securityinsights/SecurityMLAnalyticsSetting` | 0 / 16 / 0 | extension | - | - | 0 |
+| 82 | `Microsoft.SecurityInsights/sourcecontrols` | covered |  | `securityinsights/SourceControl` | 0 / 16 / 0 | extension | - | - | 0 |
+| 83 | `Microsoft.SecurityInsights/bookmarks` | covered |  | `securityinsights/Bookmark` | 0 / 17 / 0 | extension | - | - | 0 |
+| 84 | `Microsoft.SecurityInsights/watchlists` | covered |  | `securityinsights/Watchlist` | 0 / 22 / 0 | extension | - | - | 0 |
+| 85 | `Microsoft.SecurityInsights/threatIntelligence/indicators` | covered |  | `securityinsights/ThreatIntelligenceIndicator` | 0 / 39 / 0 | extension | - | - | 0 |
 | 86 | `Microsoft.Purview/accounts` | partial, 1 of 9 missing |  | `purview/Account` | 0 / 8 / 1 | resourceGroup | extend: newer API version or property config | S (1) | 0 |
 | 87 | `Microsoft.Purview/accounts/privateEndpointConnections` | covered |  | `purview/AccountsPrivateEndpointConnection` | 0 / 4 / 0 | resourceGroup | - | - | 0 |
 | 88 | `Microsoft.Purview/accounts/kafkaConfigurations` | covered |  | `purview/AccountsKafkaConfiguration` | 0 / 8 / 0 | resourceGroup | - | - | 0 |

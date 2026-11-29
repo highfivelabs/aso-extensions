@@ -569,6 +569,7 @@ security.azure.hfl.dev/DeviceSecurityGroup,Microsoft.Security/deviceSecurityGrou
 security.azure.hfl.dev/GovernanceRule,Microsoft.Security/governanceRules,conformance,,no Upjet resource,,,,,,,,
 security.azure.hfl.dev/InformationProtectionPolicy,Microsoft.Security/informationProtectionPolicies,conformance,,no Upjet resource,,,,,,,,
 security.azure.hfl.dev/IotSecuritySolution,Microsoft.Security/iotSecuritySolutions,conformance,,no Upjet resource,,,,,,,,
+security.azure.hfl.dev/JitNetworkAccessPolicy,Microsoft.Security/locations/jitNetworkAccessPolicies,conformance,,no Upjet resource,,,,,,,,
 security.azure.hfl.dev/Pricing,Microsoft.Security/pricings,conformance,azurerm_security_center_subscription_pricing,true,0,0,0,0,0,1,0,n/a (provider)
 security.azure.hfl.dev/PricingsSecurityOperator,Microsoft.Security/pricings/securityOperators,conformance,,no Upjet resource,,,,,,,,
 security.azure.hfl.dev/PrivateLink,Microsoft.Security/privateLinks,conformance,,no Upjet resource,,,,,,,,
@@ -616,6 +617,7 @@ securityinsights.azure.hfl.dev/OnboardingState,Microsoft.SecurityInsights/onboar
 securityinsights.azure.hfl.dev/SecurityMLAnalyticsSetting,Microsoft.SecurityInsights/securityMLAnalyticsSettings,conformance,,no Upjet resource,,,,,,,,
 securityinsights.azure.hfl.dev/Setting,Microsoft.SecurityInsights/settings,conformance,,no Upjet resource,,,,,,,,
 securityinsights.azure.hfl.dev/SourceControl,Microsoft.SecurityInsights/sourcecontrols,conformance,,no Upjet resource,,,,,,,,
+securityinsights.azure.hfl.dev/ThreatIntelligenceIndicator,Microsoft.SecurityInsights/threatIntelligence/indicators,conformance,,no Upjet resource,,,,,,,,
 securityinsights.azure.hfl.dev/Watchlist,Microsoft.SecurityInsights/watchlists,conformance,azurerm_sentinel_watchlist;azurerm_sentinel_watchlist_item,true;false,0,0,0,0,1,1,1,n/a (no provider path)
 securityinsights.azure.hfl.dev/WatchlistsWatchlistItem,Microsoft.SecurityInsights/watchlists/watchlistItems,conformance,,no Upjet resource,,,,,,,,
 securityinsights.azure.hfl.dev/WorkspaceManagerAssignment,Microsoft.SecurityInsights/workspaceManagerAssignments,conformance,,no Upjet resource,,,,,,,,
