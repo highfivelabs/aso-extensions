@@ -337,15 +337,15 @@ Generated; these cannot drift from the data.
 
 **Denominator.** 414 spec sets (303 with a stable version, 111 preview-only) were read through 1932 files: 2,424 resources in 280 services, 43,369 attributes. 330 of the resources are at a preview version only (no stable version of that file exists); 41 have no request body and so no attributes.
 
-**Result.** Official 7,120 attributes (16.4%) in 299 resources; ours beyond official 9,361 (21.6%) in 674 further resources; uncovered 26,888 (62.0%).
+**Result.** Official 7,120 attributes (16.4%) in 299 resources; ours beyond official 9,551 (22.0%) in 702 further resources; uncovered 26,698 (61.6%).
 
 **ASO.** 299 kinds in 47 API groups, read from their API types (the Go types the CRDs are generated from) and ARM wire types, one per ARM type, at the newest stable version ASO has. 299 are resources in the denominator; **unmapped: 0** (an ASO kind whose ARM type no spec read here has). In 166 of the 299 matched resources ASO's API version is not the version of the denominator (it lags, or in a few cases leads); for those the attributes are compared with the ASO version's own, so what only the newer version added counts as uncovered.
 
 **Older spec versions.** 0 resource types that ASO or we cover are not in the latest version of their spec file and were read from an older one (`not-in-latest-spec-version` in `notes`).
 
-**Tiers.** tier 1 has 17 services, 7,793 attributes, 43.0% covered by official and 34.1% more by ours; tier 2 has 18 services, 8,108 attributes, 26.5% covered by official and 46.5% more by ours; tier 3 has 245 services, 27,468 attributes, 5.9% covered by official and 10.7% more by ours.
+**Tiers.** tier 1 has 17 services, 7,793 attributes, 43.0% covered by official and 34.1% more by ours; tier 2 has 18 services, 8,108 attributes, 26.5% covered by official and 48.8% more by ours; tier 3 has 245 services, 27,468 attributes, 5.9% covered by official and 10.7% more by ours.
 
-**Categories.** platform-foundation has 18 services, 246 resources, 4,675 attributes, 43.2% covered by official and 39.3% more by ours; security-adjacent has 7 services, 93 resources, 1,049 attributes, 8.6% covered by official and 60.3% more by ours; application has 35 services, 823 resources, 14,821 attributes, 33.1% covered by official and 40.8% more by ours; other has 230 services, 1262 resources, 22,824 attributes, 0.5% covered by official and 3.7% more by ours.
+**Categories.** platform-foundation has 18 services, 246 resources, 4,675 attributes, 43.2% covered by official and 39.3% more by ours; security-adjacent has 7 services, 93 resources, 1,049 attributes, 8.6% covered by official and 78.5% more by ours; application has 35 services, 823 resources, 14,821 attributes, 33.1% covered by official and 40.8% more by ours; other has 230 services, 1262 resources, 22,824 attributes, 0.5% covered by official and 3.7% more by ours.
 
 **Ours.**
 
@@ -909,14 +909,24 @@ Generated; these cannot drift from the data.
 | `resources.azure.hfl.dev/TemplateSpecsVersion` | `Microsoft.Resources/templateSpecs/versions` | ARM wire type of the generated kind (`apis/arm`) |
 | `security.azure.hfl.dev/AdvancedThreatProtectionSetting` | `Microsoft.Security/advancedThreatProtectionSettings` | ARM wire type of the generated kind (`apis/arm`) |
 | `security.azure.hfl.dev/AlertsSuppressionRule` | `Microsoft.Security/alertsSuppressionRules` | ARM wire type of the generated kind (`apis/arm`) |
+| `security.azure.hfl.dev/ApiCollection` | `Microsoft.Security/apiCollections` | ARM wire type of the generated kind (`apis/arm`) |
+| `security.azure.hfl.dev/Application` | `Microsoft.Security/applications` | ARM wire type of the generated kind (`apis/arm`) |
 | `security.azure.hfl.dev/Assessment` | `Microsoft.Security/assessments` | ARM wire type of the generated kind (`apis/arm`) |
 | `security.azure.hfl.dev/AssessmentMetadata` | `Microsoft.Security/assessmentMetadata` | ARM wire type of the generated kind (`apis/arm`) |
+| `security.azure.hfl.dev/AssessmentsGovernanceAssignment` | `Microsoft.Security/assessments/governanceAssignments` | ARM wire type of the generated kind (`apis/arm`) |
+| `security.azure.hfl.dev/Assignment` | `Microsoft.Security/assignments` | ARM wire type of the generated kind (`apis/arm`) |
 | `security.azure.hfl.dev/AutoProvisioningSetting` | `Microsoft.Security/autoProvisioningSettings` | ARM wire type of the generated kind (`apis/arm`) |
 | `security.azure.hfl.dev/Automation` | `Microsoft.Security/automations` | ARM wire type of the generated kind (`apis/arm`) |
+| `security.azure.hfl.dev/BatchPricing` | `Microsoft.Security/batchPricings` | ARM wire type of the generated kind (`apis/arm`) |
 | `security.azure.hfl.dev/CustomRecommendation` | `Microsoft.Security/customRecommendations` | ARM wire type of the generated kind (`apis/arm`) |
+| `security.azure.hfl.dev/DataScanner` | `Microsoft.Security/dataScanners` | ARM wire type of the generated kind (`apis/arm`) |
 | `security.azure.hfl.dev/DefenderForStorageSetting` | `Microsoft.Security/defenderForStorageSettings` | ARM wire type of the generated kind (`apis/arm`) |
+| `security.azure.hfl.dev/DeviceSecurityGroup` | `Microsoft.Security/deviceSecurityGroups` | ARM wire type of the generated kind (`apis/arm`) |
 | `security.azure.hfl.dev/GovernanceRule` | `Microsoft.Security/governanceRules` | ARM wire type of the generated kind (`apis/arm`) |
+| `security.azure.hfl.dev/InformationProtectionPolicy` | `Microsoft.Security/informationProtectionPolicies` | ARM wire type of the generated kind (`apis/arm`) |
+| `security.azure.hfl.dev/IotSecuritySolution` | `Microsoft.Security/iotSecuritySolutions` | ARM wire type of the generated kind (`apis/arm`) |
 | `security.azure.hfl.dev/Pricing` | `Microsoft.Security/pricings` | ARM wire type of the generated kind (`apis/arm`) |
+| `security.azure.hfl.dev/PricingsSecurityOperator` | `Microsoft.Security/pricings/securityOperators` | ARM wire type of the generated kind (`apis/arm`) |
 | `security.azure.hfl.dev/PrivateLink` | `Microsoft.Security/privateLinks` | ARM wire type of the generated kind (`apis/arm`) |
 | `security.azure.hfl.dev/PrivateLinksPrivateEndpointConnection` | `Microsoft.Security/privateLinks/privateEndpointConnections` | ARM wire type of the generated kind (`apis/arm`) |
 | `security.azure.hfl.dev/SecurityConnector` | `Microsoft.Security/securityConnectors` | ARM wire type of the generated kind (`apis/arm`) |
@@ -926,20 +936,38 @@ Generated; these cannot drift from the data.
 | `security.azure.hfl.dev/SecurityConnectorsDevOpsConfiguration` | `Microsoft.Security/securityConnectors/devops` | ARM wire type of the generated kind (`apis/arm`) |
 | `security.azure.hfl.dev/SecurityContact` | `Microsoft.Security/securityContacts` | ARM wire type of the generated kind (`apis/arm`) |
 | `security.azure.hfl.dev/SecurityStandard` | `Microsoft.Security/securityStandards` | ARM wire type of the generated kind (`apis/arm`) |
+| `security.azure.hfl.dev/SensitivitySetting` | `Microsoft.Security/sensitivitySettings` | ARM wire type of the generated kind (`apis/arm`) |
+| `security.azure.hfl.dev/ServerVulnerabilityAssessment` | `Microsoft.Security/serverVulnerabilityAssessments` | ARM wire type of the generated kind (`apis/arm`) |
 | `security.azure.hfl.dev/ServerVulnerabilityAssessmentsSetting` | `Microsoft.Security/serverVulnerabilityAssessmentsSettings` | ARM wire type of the generated kind (`apis/arm`) |
+| `security.azure.hfl.dev/ServiceEntitlement` | `Microsoft.Security/serviceEntitlements` | ARM wire type of the generated kind (`apis/arm`) |
+| `security.azure.hfl.dev/ServiceEntitlementSetting` | `Microsoft.Security/serviceEntitlementSettings` | ARM wire type of the generated kind (`apis/arm`) |
 | `security.azure.hfl.dev/Setting` | `Microsoft.Security/settings` | ARM wire type of the generated kind (`apis/arm`) |
 | `security.azure.hfl.dev/SqlVulnerabilityAssessment` | `Microsoft.Security/sqlVulnerabilityAssessments` | ARM wire type of the generated kind (`apis/arm`) |
 | `security.azure.hfl.dev/SqlVulnerabilityAssessmentsBaselineRule` | `Microsoft.Security/sqlVulnerabilityAssessments/baselineRules` | ARM wire type of the generated kind (`apis/arm`) |
+| `security.azure.hfl.dev/Standard` | `Microsoft.Security/standards` | ARM wire type of the generated kind (`apis/arm`) |
 | `security.azure.hfl.dev/StandardAssignment` | `Microsoft.Security/standardAssignments` | ARM wire type of the generated kind (`apis/arm`) |
 | `security.azure.hfl.dev/WorkspaceSetting` | `Microsoft.Security/workspaceSettings` | ARM wire type of the generated kind (`apis/arm`) |
 | `securityinsights.azure.hfl.dev/AlertRule` | `Microsoft.SecurityInsights/alertRules` | ARM wire type of the generated kind (`apis/arm`) |
 | `securityinsights.azure.hfl.dev/AlertRulesAction` | `Microsoft.SecurityInsights/alertRules/actions` | ARM wire type of the generated kind (`apis/arm`) |
 | `securityinsights.azure.hfl.dev/AutomationRule` | `Microsoft.SecurityInsights/automationRules` | ARM wire type of the generated kind (`apis/arm`) |
+| `securityinsights.azure.hfl.dev/Bookmark` | `Microsoft.SecurityInsights/bookmarks` | ARM wire type of the generated kind (`apis/arm`) |
+| `securityinsights.azure.hfl.dev/Case` | `Microsoft.SecurityInsights/cases` | ARM wire type of the generated kind (`apis/arm`) |
+| `securityinsights.azure.hfl.dev/CasesComment` | `Microsoft.SecurityInsights/cases/comments` | ARM wire type of the generated kind (`apis/arm`) |
+| `securityinsights.azure.hfl.dev/CasesRelation` | `Microsoft.SecurityInsights/cases/relations` | ARM wire type of the generated kind (`apis/arm`) |
 | `securityinsights.azure.hfl.dev/ContentMetadata` | `Microsoft.SecurityInsights/metadata` | ARM wire type of the generated kind (`apis/arm`) |
 | `securityinsights.azure.hfl.dev/ContentPackage` | `Microsoft.SecurityInsights/contentPackages` | ARM wire type of the generated kind (`apis/arm`) |
 | `securityinsights.azure.hfl.dev/ContentTemplate` | `Microsoft.SecurityInsights/contentTemplates` | ARM wire type of the generated kind (`apis/arm`) |
 | `securityinsights.azure.hfl.dev/DataConnector` | `Microsoft.SecurityInsights/dataConnectors` | ARM wire type of the generated kind (`apis/arm`) |
 | `securityinsights.azure.hfl.dev/DataConnectorDefinition` | `Microsoft.SecurityInsights/dataConnectorDefinitions` | ARM wire type of the generated kind (`apis/arm`) |
+| `securityinsights.azure.hfl.dev/EntityQuery` | `Microsoft.SecurityInsights/entityQueries` | ARM wire type of the generated kind (`apis/arm`) |
+| `securityinsights.azure.hfl.dev/FileImport` | `Microsoft.SecurityInsights/fileImports` | ARM wire type of the generated kind (`apis/arm`) |
+| `securityinsights.azure.hfl.dev/Hunt` | `Microsoft.SecurityInsights/hunts` | ARM wire type of the generated kind (`apis/arm`) |
+| `securityinsights.azure.hfl.dev/HuntsComment` | `Microsoft.SecurityInsights/hunts/comments` | ARM wire type of the generated kind (`apis/arm`) |
+| `securityinsights.azure.hfl.dev/HuntsRelation` | `Microsoft.SecurityInsights/hunts/relations` | ARM wire type of the generated kind (`apis/arm`) |
+| `securityinsights.azure.hfl.dev/Incident` | `Microsoft.SecurityInsights/incidents` | ARM wire type of the generated kind (`apis/arm`) |
+| `securityinsights.azure.hfl.dev/IncidentsComment` | `Microsoft.SecurityInsights/incidents/comments` | ARM wire type of the generated kind (`apis/arm`) |
+| `securityinsights.azure.hfl.dev/IncidentsRelation` | `Microsoft.SecurityInsights/incidents/relations` | ARM wire type of the generated kind (`apis/arm`) |
+| `securityinsights.azure.hfl.dev/IncidentsTask` | `Microsoft.SecurityInsights/incidents/tasks` | ARM wire type of the generated kind (`apis/arm`) |
 | `securityinsights.azure.hfl.dev/OnboardingState` | `Microsoft.SecurityInsights/onboardingStates` | ARM wire type of the generated kind (`apis/arm`) |
 | `securityinsights.azure.hfl.dev/SecurityMLAnalyticsSetting` | `Microsoft.SecurityInsights/securityMLAnalyticsSettings` | ARM wire type of the generated kind (`apis/arm`) |
 | `securityinsights.azure.hfl.dev/Setting` | `Microsoft.SecurityInsights/settings` | ARM wire type of the generated kind (`apis/arm`) |
@@ -1171,10 +1199,10 @@ checks found:
 <!-- upjet:start -->
 | What | Count |
 | --- | ---: |
-| Kinds of ours (in the denominator) | 743 |
+| Kinds of ours (in the denominator) | 771 |
 | ... with an Upjet resource | 219 |
 | ... of which Upjet's maintainers have not tested (`externalnamenottested.go`) | 39 |
-| ... with none (`noUpjet` and unmatched) | 524 |
+| ... with none (`noUpjet` and unmatched) | 552 |
 | Upjet references on our kinds | 511 |
 | ... a Kubernetes reference here | 55 |
 | ... of which labelled from Upjet (`hack/coverage/upjet.yaml`) | 0 |

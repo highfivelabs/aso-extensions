@@ -831,6 +831,88 @@ AutomationRule: Resource
     │       └── "Updated"
     └── Type: *string
 
+Bookmark: Resource
+├── Spec: Object (17 properties)
+│   ├── AzureName: string
+│   ├── Created: *string
+│   ├── CreatedBy: *Object (1 property)
+│   │   └── ObjectId: *Validated<string> (1 rule)
+│   │       └── Rule 0: Pattern: "^[0-9a-fA-F]{8}(-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}$"
+│   ├── DisplayName: *string
+│   ├── Etag: *string
+│   ├── EventTime: *string
+│   ├── IncidentInfo: *Object (4 properties)
+│   │   ├── IncidentId: *string
+│   │   ├── RelationName: *string
+│   │   ├── Severity: *Enum (4 values)
+│   │   │   ├── "High"
+│   │   │   ├── "Informational"
+│   │   │   ├── "Low"
+│   │   │   └── "Medium"
+│   │   └── Title: *string
+│   ├── Labels: string[]
+│   ├── Notes: *string
+│   ├── OperatorSpec: *Object (2 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── Owner: *genruntime.ArbitraryOwnerReference
+│   ├── Query: *string
+│   ├── QueryEndTime: *string
+│   ├── QueryResult: *string
+│   ├── QueryStartTime: *string
+│   ├── Updated: *string
+│   └── UpdatedBy: *Object (1 property)
+│       └── ObjectId: *Validated<string> (1 rule)
+│           └── Rule 0: Pattern: "^[0-9a-fA-F]{8}(-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}$"
+└── Status: Object (19 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── Created: *string
+    ├── CreatedBy: *Object (3 properties)
+    │   ├── Email: *string
+    │   ├── Name: *string
+    │   └── ObjectId: *string
+    ├── DisplayName: *string
+    ├── Etag: *string
+    ├── EventTime: *string
+    ├── Id: *string
+    ├── IncidentInfo: *Object (4 properties)
+    │   ├── IncidentId: *string
+    │   ├── RelationName: *string
+    │   ├── Severity: *Enum (4 values)
+    │   │   ├── "High"
+    │   │   ├── "Informational"
+    │   │   ├── "Low"
+    │   │   └── "Medium"
+    │   └── Title: *string
+    ├── Labels: string[]
+    ├── Name: *string
+    ├── Notes: *string
+    ├── Query: *string
+    ├── QueryEndTime: *string
+    ├── QueryResult: *string
+    ├── QueryStartTime: *string
+    ├── SystemData: *Object (6 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *Enum (4 values)
+    │   │   ├── "Application"
+    │   │   ├── "Key"
+    │   │   ├── "ManagedIdentity"
+    │   │   └── "User"
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   └── LastModifiedByType: *Enum (4 values)
+    │       ├── "Application"
+    │       ├── "Key"
+    │       ├── "ManagedIdentity"
+    │       └── "User"
+    ├── Type: *string
+    ├── Updated: *string
+    └── UpdatedBy: *Object (3 properties)
+        ├── Email: *string
+        ├── Name: *string
+        └── ObjectId: *string
+
 ContentMetadata: Resource
 ├── Spec: Object (23 properties)
 │   ├── Author: *Object (3 properties)
@@ -2251,6 +2333,266 @@ DataConnectorDefinition: Resource
     │   │       └── "User"
     │   └── Type: *string
     └── Name: *string
+
+Incident: Resource
+├── Spec: Object (14 properties)
+│   ├── AzureName: string
+│   ├── Classification: *Enum (4 values)
+│   │   ├── "BenignPositive"
+│   │   ├── "FalsePositive"
+│   │   ├── "TruePositive"
+│   │   └── "Undetermined"
+│   ├── ClassificationComment: *string
+│   ├── ClassificationReason: *Enum (4 values)
+│   │   ├── "InaccurateData"
+│   │   ├── "IncorrectAlertLogic"
+│   │   ├── "SuspiciousActivity"
+│   │   └── "SuspiciousButExpected"
+│   ├── Description: *string
+│   ├── Etag: *string
+│   ├── FirstActivityTimeUtc: *string
+│   ├── Labels: Object (1 property)[]
+│   │   └── LabelName: *string
+│   ├── LastActivityTimeUtc: *string
+│   ├── OperatorSpec: *Object (2 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── Owner: *genruntime.ArbitraryOwnerReference
+│   ├── Severity: *Enum (4 values)
+│   │   ├── "High"
+│   │   ├── "Informational"
+│   │   ├── "Low"
+│   │   └── "Medium"
+│   ├── Status: *Enum (3 values)
+│   │   ├── "Active"
+│   │   ├── "Closed"
+│   │   └── "New"
+│   └── Title: *string
+└── Status: Object (24 properties)
+    ├── AdditionalData: *Object (6 properties)
+    │   ├── AlertProductNames: string[]
+    │   ├── AlertsCount: *int
+    │   ├── BookmarksCount: *int
+    │   ├── CommentsCount: *int
+    │   ├── ProviderIncidentUrl: *string
+    │   └── Tactics: Enum (17 values)[]
+    │       ├── "Collection"
+    │       ├── "CommandAndControl"
+    │       ├── "CredentialAccess"
+    │       ├── "DefenseEvasion"
+    │       ├── "Discovery"
+    │       ├── "Execution"
+    │       ├── "Exfiltration"
+    │       ├── "Impact"
+    │       ├── "ImpairProcessControl"
+    │       ├── "InhibitResponseFunction"
+    │       ├── "InitialAccess"
+    │       ├── "LateralMovement"
+    │       ├── "Persistence"
+    │       ├── "PreAttack"
+    │       ├── "PrivilegeEscalation"
+    │       ├── "Reconnaissance"
+    │       └── "ResourceDevelopment"
+    ├── Classification: *Enum (4 values)
+    │   ├── "BenignPositive"
+    │   ├── "FalsePositive"
+    │   ├── "TruePositive"
+    │   └── "Undetermined"
+    ├── ClassificationComment: *string
+    ├── ClassificationReason: *Enum (4 values)
+    │   ├── "InaccurateData"
+    │   ├── "IncorrectAlertLogic"
+    │   ├── "SuspiciousActivity"
+    │   └── "SuspiciousButExpected"
+    ├── Conditions: conditions.Condition[]
+    ├── CreatedTimeUtc: *string
+    ├── Description: *string
+    ├── Etag: *string
+    ├── FirstActivityTimeUtc: *string
+    ├── Id: *string
+    ├── IncidentNumber: *int
+    ├── IncidentUrl: *string
+    ├── Labels: Object (2 properties)[]
+    │   ├── LabelName: *string
+    │   └── LabelType: *Enum (2 values)
+    │       ├── "AutoAssigned"
+    │       └── "User"
+    ├── LastActivityTimeUtc: *string
+    ├── LastModifiedTimeUtc: *string
+    ├── Name: *string
+    ├── ProviderIncidentId: *string
+    ├── ProviderName: *string
+    ├── RelatedAnalyticRuleIds: string[]
+    ├── Severity: *Enum (4 values)
+    │   ├── "High"
+    │   ├── "Informational"
+    │   ├── "Low"
+    │   └── "Medium"
+    ├── Status: *Enum (3 values)
+    │   ├── "Active"
+    │   ├── "Closed"
+    │   └── "New"
+    ├── SystemData: *Object (6 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *Enum (4 values)
+    │   │   ├── "Application"
+    │   │   ├── "Key"
+    │   │   ├── "ManagedIdentity"
+    │   │   └── "User"
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   └── LastModifiedByType: *Enum (4 values)
+    │       ├── "Application"
+    │       ├── "Key"
+    │       ├── "ManagedIdentity"
+    │       └── "User"
+    ├── Title: *string
+    └── Type: *string
+
+IncidentsComment: Resource
+├── Owner: Incident
+├── Spec: Object (5 properties)
+│   ├── AzureName: string
+│   ├── Etag: *string
+│   ├── Message: *string
+│   ├── OperatorSpec: *Object (2 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   └── Owner: *genruntime.KnownResourceReference
+└── Status: Object (10 properties)
+    ├── Author: *Object (4 properties)
+    │   ├── Email: *string
+    │   ├── Name: *string
+    │   ├── ObjectId: *string
+    │   └── UserPrincipalName: *string
+    ├── Conditions: conditions.Condition[]
+    ├── CreatedTimeUtc: *string
+    ├── Etag: *string
+    ├── Id: *string
+    ├── LastModifiedTimeUtc: *string
+    ├── Message: *string
+    ├── Name: *string
+    ├── SystemData: *Object (6 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *Enum (4 values)
+    │   │   ├── "Application"
+    │   │   ├── "Key"
+    │   │   ├── "ManagedIdentity"
+    │   │   └── "User"
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   └── LastModifiedByType: *Enum (4 values)
+    │       ├── "Application"
+    │       ├── "Key"
+    │       ├── "ManagedIdentity"
+    │       └── "User"
+    └── Type: *string
+
+IncidentsRelation: Resource
+├── Owner: Incident
+├── Spec: Object (5 properties)
+│   ├── AzureName: Validated<string> (3 rules)
+│   │   ├── Rule 0: MaxLength: 63
+│   │   ├── Rule 1: MinLength: 3
+│   │   └── Rule 2: Pattern: "^[a-zA-Z0-9-]{3,63}$"
+│   ├── Etag: *string
+│   ├── OperatorSpec: *Object (2 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── Owner: *genruntime.KnownResourceReference
+│   └── RelatedResourceReference: *genruntime.ResourceReference
+└── Status: Object (10 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── Etag: *string
+    ├── Id: *string
+    ├── Name: *string
+    ├── RelatedResourceId: *string
+    ├── RelatedResourceKind: *string
+    ├── RelatedResourceName: *string
+    ├── RelatedResourceType: *string
+    ├── SystemData: *Object (6 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *Enum (4 values)
+    │   │   ├── "Application"
+    │   │   ├── "Key"
+    │   │   ├── "ManagedIdentity"
+    │   │   └── "User"
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   └── LastModifiedByType: *Enum (4 values)
+    │       ├── "Application"
+    │       ├── "Key"
+    │       ├── "ManagedIdentity"
+    │       └── "User"
+    └── Type: *string
+
+IncidentsTask: Resource
+├── Owner: Incident
+├── Spec: Object (9 properties)
+│   ├── AzureName: string
+│   ├── CreatedBy: *Object (4 properties)
+│   │   ├── Email: *string
+│   │   ├── Name: *string
+│   │   ├── ObjectId: *Validated<string> (1 rule)
+│   │   │   └── Rule 0: Pattern: "^[0-9a-fA-F]{8}(-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}$"
+│   │   └── UserPrincipalName: *string
+│   ├── Description: *string
+│   ├── Etag: *string
+│   ├── LastModifiedBy: *Object (4 properties)
+│   │   ├── Email: *string
+│   │   ├── Name: *string
+│   │   ├── ObjectId: *Validated<string> (1 rule)
+│   │   │   └── Rule 0: Pattern: "^[0-9a-fA-F]{8}(-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}$"
+│   │   └── UserPrincipalName: *string
+│   ├── OperatorSpec: *Object (2 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── Status: *Enum (2 values)
+│   │   ├── "Completed"
+│   │   └── "New"
+│   └── Title: *string
+└── Status: Object (13 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── CreatedBy: *Object (4 properties)
+    │   ├── Email: *string
+    │   ├── Name: *string
+    │   ├── ObjectId: *string
+    │   └── UserPrincipalName: *string
+    ├── CreatedTimeUtc: *string
+    ├── Description: *string
+    ├── Etag: *string
+    ├── Id: *string
+    ├── LastModifiedBy: *Object (4 properties)
+    │   ├── Email: *string
+    │   ├── Name: *string
+    │   ├── ObjectId: *string
+    │   └── UserPrincipalName: *string
+    ├── LastModifiedTimeUtc: *string
+    ├── Name: *string
+    ├── Status: *Enum (2 values)
+    │   ├── "Completed"
+    │   └── "New"
+    ├── SystemData: *Object (6 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *Enum (4 values)
+    │   │   ├── "Application"
+    │   │   ├── "Key"
+    │   │   ├── "ManagedIdentity"
+    │   │   └── "User"
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   └── LastModifiedByType: *Enum (4 values)
+    │       ├── "Application"
+    │       ├── "Key"
+    │       ├── "ManagedIdentity"
+    │       └── "User"
+    ├── Title: *string
+    └── Type: *string
 
 OnboardingState: Resource
 ├── Spec: Object (5 properties)

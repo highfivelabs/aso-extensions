@@ -250,11 +250,6 @@ type SettingList struct {
 	Items           []Setting `json:"items"`
 }
 
-// +kubebuilder:validation:Enum={"2025-10-01-preview"}
-type APIVersion string
-
-const APIVersion_Value = APIVersion("2025-10-01-preview")
-
 type Setting_Spec struct {
 	// Anomalies: Mutually exclusive with all other properties
 	Anomalies *Anomalies `json:"anomalies,omitempty"`

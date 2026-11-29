@@ -32,6 +32,181 @@ AutoProvisioningSetting_Spec: Object (2 properties)
         ├── "Off"
         └── "On"
 
+DeviceSecurityGroup_STATUS: Object (4 properties)
+├── Id: *string
+├── Name: *string
+├── Properties: *Object (4 properties)
+│   ├── AllowlistRules: v1.JSON
+│   ├── DenylistRules: v1.JSON
+│   ├── ThresholdRules: v1.JSON
+│   └── TimeWindowRules: v1.JSON
+└── Type: *string
+
+DeviceSecurityGroup_Spec: Object (2 properties)
+├── Name: string
+└── Properties: *Object (4 properties)
+    ├── AllowlistRules: v1.JSON
+    ├── DenylistRules: v1.JSON
+    ├── ThresholdRules: v1.JSON
+    └── TimeWindowRules: v1.JSON
+
+InformationProtectionPolicy_STATUS: Object (5 properties)
+├── Id: *string
+├── Name: *string
+├── Properties: *Object (4 properties)
+│   ├── InformationTypes: map[string]Object (7 properties)
+│   │   ├── Custom: *bool
+│   │   ├── Description: *string
+│   │   ├── DisplayName: *string
+│   │   ├── Enabled: *bool
+│   │   ├── Keywords: Object (4 properties)[]
+│   │   │   ├── CanBeNumeric: *bool
+│   │   │   ├── Custom: *bool
+│   │   │   ├── Excluded: *bool
+│   │   │   └── Pattern: *string
+│   │   ├── Order: *int
+│   │   └── RecommendedLabelId: *string
+│   ├── Labels: map[string]Object (5 properties)
+│   │   ├── Description: *string
+│   │   ├── DisplayName: *string
+│   │   ├── Enabled: *bool
+│   │   ├── Order: *int
+│   │   └── Rank: *Enum (5 values)
+│   │       ├── "Critical"
+│   │       ├── "High"
+│   │       ├── "Low"
+│   │       ├── "Medium"
+│   │       └── "None"
+│   ├── LastModifiedUtc: *string
+│   └── Version: *string
+├── SystemData: *Object (6 properties)
+│   ├── CreatedAt: *string
+│   ├── CreatedBy: *string
+│   ├── CreatedByType: *Enum (4 values)
+│   │   ├── "Application"
+│   │   ├── "Key"
+│   │   ├── "ManagedIdentity"
+│   │   └── "User"
+│   ├── LastModifiedAt: *string
+│   ├── LastModifiedBy: *string
+│   └── LastModifiedByType: *Enum (4 values)
+│       ├── "Application"
+│       ├── "Key"
+│       ├── "ManagedIdentity"
+│       └── "User"
+└── Type: *string
+
+InformationProtectionPolicy_Spec: Object (2 properties)
+├── Name: string
+└── Properties: *Object (2 properties)
+    ├── InformationTypes: map[string]Object (7 properties)
+    │   ├── Custom: *bool
+    │   ├── Description: *string
+    │   ├── DisplayName: *string
+    │   ├── Enabled: *bool
+    │   ├── Keywords: Object (4 properties)[]
+    │   │   ├── CanBeNumeric: *bool
+    │   │   ├── Custom: *bool
+    │   │   ├── Excluded: *bool
+    │   │   └── Pattern: *string
+    │   ├── Order: *int
+    │   └── RecommendedLabelId: *string
+    └── Labels: map[string]Object (5 properties)
+        ├── Description: *string
+        ├── DisplayName: *string
+        ├── Enabled: *bool
+        ├── Order: *int
+        └── Rank: *Enum (5 values)
+            ├── "Critical"
+            ├── "High"
+            ├── "Low"
+            ├── "Medium"
+            └── "None"
+
+IotSecuritySolution_STATUS: Object (6 properties)
+├── Id: *string
+├── Location: *string
+├── Name: *string
+├── Properties: *Object (9 properties)
+│   ├── AutoDiscoveredResources: string[]
+│   ├── DisabledDataSources: Enum (1 value)[]
+│   │   └── "TwinData"
+│   ├── DisplayName: *string
+│   ├── Export: Enum (1 value)[]
+│   │   └── "RawEvents"
+│   ├── IotHubs: string[]
+│   ├── RecommendationsConfiguration: Object (3 properties)[]
+│   │   ├── Name: *string
+│   │   ├── RecommendationType: *Enum (16 values)
+│   │   │   ├── "IoT_ACRAuthentication"
+│   │   │   ├── "IoT_AgentSendsUnutilizedMessages"
+│   │   │   ├── "IoT_Baseline"
+│   │   │   ├── "IoT_EdgeHubMemOptimize"
+│   │   │   ├── "IoT_EdgeLoggingOptions"
+│   │   │   ├── "IoT_IPFilter_DenyAll"
+│   │   │   ├── "IoT_IPFilter_PermissiveRule"
+│   │   │   ├── "IoT_InconsistentModuleSettings"
+│   │   │   ├── "IoT_InstallAgent"
+│   │   │   ├── "IoT_OpenPorts"
+│   │   │   ├── "IoT_PermissiveFirewallPolicy"
+│   │   │   ├── "IoT_PermissiveInputFirewallRules"
+│   │   │   ├── "IoT_PermissiveOutputFirewallRules"
+│   │   │   ├── "IoT_PrivilegedDockerOptions"
+│   │   │   ├── "IoT_SharedCredentials"
+│   │   │   └── "IoT_VulnerableTLSCipherSuite"
+│   │   └── Status: *Enum (2 values)
+│   │       ├── "Disabled"
+│   │       └── "Enabled"
+│   ├── Status: *Enum (2 values)
+│   │   ├── "Disabled"
+│   │   └── "Enabled"
+│   ├── UserDefinedResources: *Object (2 properties)
+│   │   ├── Query: *string
+│   │   └── QuerySubscriptions: string[]
+│   └── Workspace: *string
+├── Tags: map[string]string
+└── Type: *string
+
+IotSecuritySolution_Spec: Object (4 properties)
+├── Location: *string
+├── Name: string
+├── Properties: *Object (8 properties)
+│   ├── DisabledDataSources: Enum (1 value)[]
+│   │   └── "TwinData"
+│   ├── DisplayName: *string
+│   ├── Export: Enum (1 value)[]
+│   │   └── "RawEvents"
+│   ├── IotHubs: string[]
+│   ├── RecommendationsConfiguration: Object (2 properties)[]
+│   │   ├── RecommendationType: *Enum (16 values)
+│   │   │   ├── "IoT_ACRAuthentication"
+│   │   │   ├── "IoT_AgentSendsUnutilizedMessages"
+│   │   │   ├── "IoT_Baseline"
+│   │   │   ├── "IoT_EdgeHubMemOptimize"
+│   │   │   ├── "IoT_EdgeLoggingOptions"
+│   │   │   ├── "IoT_IPFilter_DenyAll"
+│   │   │   ├── "IoT_IPFilter_PermissiveRule"
+│   │   │   ├── "IoT_InconsistentModuleSettings"
+│   │   │   ├── "IoT_InstallAgent"
+│   │   │   ├── "IoT_OpenPorts"
+│   │   │   ├── "IoT_PermissiveFirewallPolicy"
+│   │   │   ├── "IoT_PermissiveInputFirewallRules"
+│   │   │   ├── "IoT_PermissiveOutputFirewallRules"
+│   │   │   ├── "IoT_PrivilegedDockerOptions"
+│   │   │   ├── "IoT_SharedCredentials"
+│   │   │   └── "IoT_VulnerableTLSCipherSuite"
+│   │   └── Status: *Enum (2 values)
+│   │       ├── "Disabled"
+│   │       └── "Enabled"
+│   ├── Status: *Enum (2 values)
+│   │   ├── "Disabled"
+│   │   └── "Enabled"
+│   ├── UserDefinedResources: *Object (2 properties)
+│   │   ├── Query: *string
+│   │   └── QuerySubscriptions: string[]
+│   └── Workspace: *string
+└── Tags: map[string]string
+
 WorkspaceSetting_STATUS: Object (5 properties)
 ├── Id: *string
 ├── Name: *string

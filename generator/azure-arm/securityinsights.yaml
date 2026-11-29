@@ -21,6 +21,15 @@ typeFilters:
     because: Sentinel settings and workspace manager (multi-workspace) resources, the newest preview (preview only)
   - action: prune
     group: securityinsights
+    version: v20190101preview
+    name: "*CheckRequirements*"
+    because: data connector requirement checks (not cases), which the generator cannot merge in this version
+  - action: include
+    group: securityinsights
+    version: v20190101preview
+    because: cases, their comments and relations, the earlier form of incidents (the only version with them, HFL-911)
+  - action: prune
+    group: securityinsights
     because: every other version is left alone
 typeTransformers:
   # Directly recursive types stop the generator ("cannot be unrolled"): a
@@ -69,6 +78,36 @@ typeTransformers:
     property: Owner
     remove: true
     because: the property named Owner breaks the storage version (see above)
+  # HFL-911: a file import's file URIs carry a SAS token that can upload or
+  # download the file; a status, readable by anyone who may read the object,
+  # must not hold one (review of #151). Removed from the status.
+  - name: FileMetadata_STATUS
+    group: securityinsights
+    version: v20251001preview
+    property: FileContentUri
+    remove: true
+    because: a URI with a live SAS token must not be in a status
+  # HFL-911: an incident's, a hunt's and a case's owner (the person
+  # assigned) is named Owner too, in the spec and the status. Removed for the
+  # same reason: the kind neither sets nor reads back the assignee.
+  - name: IncidentProperties;IncidentProperties_STATUS
+    group: securityinsights
+    version: v20250901
+    property: Owner
+    remove: true
+    because: the property named Owner breaks the storage version (see above)
+  - name: HuntProperties;HuntProperties_STATUS
+    group: securityinsights
+    version: v20251001preview
+    property: Owner
+    remove: true
+    because: the property named Owner breaks the storage version (see above)
+  - name: CaseProperties;CaseProperties_STATUS
+    group: securityinsights
+    version: v20190101preview
+    property: Owner
+    remove: true
+    because: the property named Owner breaks the storage version (see above)
 
 groupModelConfiguration:
   2025-09-01:
@@ -105,6 +144,27 @@ groupModelConfiguration:
     Watchlists_WatchlistItem:
       $exportAs: WatchlistsWatchlistItem
       $supportedFrom: v0.1.0
+    # HFL-911: incidents with their comments, relations and tasks,
+    # bookmarks, and threat intelligence indicators (under the fixed
+    # threatIntelligence/main).
+    Incident:
+      $exportAs: Incident
+      $supportedFrom: v0.1.0
+    Incidents_Comment:
+      $exportAs: IncidentsComment
+      $supportedFrom: v0.1.0
+    Incidents_Relation:
+      $exportAs: IncidentsRelation
+      $supportedFrom: v0.1.0
+    Incidents_Task:
+      $exportAs: IncidentsTask
+      $supportedFrom: v0.1.0
+    Bookmark:
+      $exportAs: Bookmark
+      $supportedFrom: v0.1.0
+    RelationProperties:
+      RelatedResourceId:
+        $referenceType: arm # the bookmark, alert or entity an incident relates to (reviewed)
     # Content metadata (the source, author, support and dependencies of a
     # content item: how content deployed as code is linked to its solution)
     # and source controls (a GitHub or Azure DevOps repository Sentinel
@@ -226,6 +286,35 @@ groupModelConfiguration:
       $resourceEmbeddedInParent: Setting
     Ueba_STATUS:
       $resourceEmbeddedInParent: Setting
+    # HFL-911: custom entity queries (polymorphic by kind, its one leaf
+    # embedded), and hunts with their relations (the queries, bookmarks and
+    # entities a hunt groups) and comments.
+    EntityQuery:
+      $exportAs: EntityQuery
+      $supportedFrom: v0.1.0
+    ActivityCustomEntityQuery:
+      $resourceEmbeddedInParent: EntityQuery
+    ActivityEntityQuery_STATUS:
+      $resourceEmbeddedInParent: EntityQuery
+    ExpansionEntityQuery_STATUS:
+      $resourceEmbeddedInParent: EntityQuery
+    Hunt:
+      $exportAs: Hunt
+      $supportedFrom: v0.1.0
+    Hunts_Relation:
+      $exportAs: HuntsRelation
+      $supportedFrom: v0.1.0
+    Hunts_Comment:
+      $exportAs: HuntsComment
+      $supportedFrom: v0.1.0
+    # File imports: a file of threat intelligence indicators ingested into
+    # the workspace (HFL-911).
+    FileImport:
+      $exportAs: FileImport
+      $supportedFrom: v0.1.0
+    HuntRelationProperties:
+      RelatedResourceId:
+        $referenceType: arm # the bookmark, entity or query the hunt relates to (reviewed)
     WorkspaceManagerConfiguration:
       $exportAs: WorkspaceManagerConfiguration
       $supportedFrom: v0.1.0
@@ -244,3 +333,15 @@ groupModelConfiguration:
     WorkspaceManagerMemberProperties:
       TargetWorkspaceResourceId:
         $referenceType: arm # the member's Log Analytics workspace: ASO's Workspace or an ARM ID (autolabel, reviewed)
+  # Cases (HFL-911): Sentinel's earlier form of incidents, with comments
+  # (no DELETE in the spec: detach-on-delete) and relations.
+  2019-01-01-preview:
+    Case:
+      $exportAs: Case
+      $supportedFrom: v0.1.0
+    Cases_Comment:
+      $exportAs: CasesComment
+      $supportedFrom: v0.1.0
+    Cases_Relation:
+      $exportAs: CasesRelation
+      $supportedFrom: v0.1.0

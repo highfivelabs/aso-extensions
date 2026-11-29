@@ -4,6 +4,62 @@ github.com/highfivelabs/aso-extensions/apis/arm/security/v20220101preview
 APIVersion: Enum (1 value)
 └── "2022-01-01-preview"
 
+AssessmentsGovernanceAssignment: Resource
+├── Owner: security/v20250504.Assessment
+├── Spec: Object (9 properties)
+│   ├── AdditionalData: *Object (3 properties)
+│   │   ├── TicketLink: *string
+│   │   ├── TicketNumber: Validated<*int> (1 rule)
+│   │   │   └── Rule 0: Minimum: 0
+│   │   └── TicketStatus: *string
+│   ├── AzureName: string
+│   ├── GovernanceEmailNotification: *Object (2 properties)
+│   │   ├── DisableManagerEmailNotification: *bool
+│   │   └── DisableOwnerEmailNotification: *bool
+│   ├── IsGracePeriod: *bool
+│   ├── OperatorSpec: *Object (2 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── PropertiesOwner: *string
+│   ├── RemediationDueDate: *string
+│   └── RemediationEta: *Object (2 properties)
+│       ├── Eta: *string
+│       └── Justification: *string
+└── Status: Object (11 properties)
+    ├── AdditionalData: *Object (3 properties)
+    │   ├── TicketLink: *string
+    │   ├── TicketNumber: *int
+    │   └── TicketStatus: *string
+    ├── Conditions: conditions.Condition[]
+    ├── GovernanceEmailNotification: *Object (2 properties)
+    │   ├── DisableManagerEmailNotification: *bool
+    │   └── DisableOwnerEmailNotification: *bool
+    ├── Id: *string
+    ├── IsGracePeriod: *bool
+    ├── Name: *string
+    ├── Owner: *string
+    ├── RemediationDueDate: *string
+    ├── RemediationEta: *Object (2 properties)
+    │   ├── Eta: *string
+    │   └── Justification: *string
+    ├── SystemData: *Object (6 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *Enum (4 values)
+    │   │   ├── "Application"
+    │   │   ├── "Key"
+    │   │   ├── "ManagedIdentity"
+    │   │   └── "User"
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   └── LastModifiedByType: *Enum (4 values)
+    │       ├── "Application"
+    │       ├── "Key"
+    │       ├── "ManagedIdentity"
+    │       └── "User"
+    └── Type: *string
+
 GovernanceRule: Resource
 ├── Spec: Object (16 properties)
 │   ├── AzureName: string

@@ -822,6 +822,83 @@ AutomationRule_Spec: Object (3 properties)
             ├── "Created"
             └── "Updated"
 
+Bookmark_STATUS: Object (6 properties)
+├── Etag: *string
+├── Id: *string
+├── Name: *string
+├── Properties: *Object (13 properties)
+│   ├── Created: *string
+│   ├── CreatedBy: *Object (3 properties)
+│   │   ├── Email: *string
+│   │   ├── Name: *string
+│   │   └── ObjectId: *string
+│   ├── DisplayName: *string
+│   ├── EventTime: *string
+│   ├── IncidentInfo: *Object (4 properties)
+│   │   ├── IncidentId: *string
+│   │   ├── RelationName: *string
+│   │   ├── Severity: *Enum (4 values)
+│   │   │   ├── "High"
+│   │   │   ├── "Informational"
+│   │   │   ├── "Low"
+│   │   │   └── "Medium"
+│   │   └── Title: *string
+│   ├── Labels: string[]
+│   ├── Notes: *string
+│   ├── Query: *string
+│   ├── QueryEndTime: *string
+│   ├── QueryResult: *string
+│   ├── QueryStartTime: *string
+│   ├── Updated: *string
+│   └── UpdatedBy: *Object (3 properties)
+│       ├── Email: *string
+│       ├── Name: *string
+│       └── ObjectId: *string
+├── SystemData: *Object (6 properties)
+│   ├── CreatedAt: *string
+│   ├── CreatedBy: *string
+│   ├── CreatedByType: *Enum (4 values)
+│   │   ├── "Application"
+│   │   ├── "Key"
+│   │   ├── "ManagedIdentity"
+│   │   └── "User"
+│   ├── LastModifiedAt: *string
+│   ├── LastModifiedBy: *string
+│   └── LastModifiedByType: *Enum (4 values)
+│       ├── "Application"
+│       ├── "Key"
+│       ├── "ManagedIdentity"
+│       └── "User"
+└── Type: *string
+
+Bookmark_Spec: Object (3 properties)
+├── Etag: *string
+├── Name: string
+└── Properties: *Object (13 properties)
+    ├── Created: *string
+    ├── CreatedBy: *Object (1 property)
+    │   └── ObjectId: *string
+    ├── DisplayName: *string
+    ├── EventTime: *string
+    ├── IncidentInfo: *Object (4 properties)
+    │   ├── IncidentId: *string
+    │   ├── RelationName: *string
+    │   ├── Severity: *Enum (4 values)
+    │   │   ├── "High"
+    │   │   ├── "Informational"
+    │   │   ├── "Low"
+    │   │   └── "Medium"
+    │   └── Title: *string
+    ├── Labels: string[]
+    ├── Notes: *string
+    ├── Query: *string
+    ├── QueryEndTime: *string
+    ├── QueryResult: *string
+    ├── QueryStartTime: *string
+    ├── Updated: *string
+    └── UpdatedBy: *Object (1 property)
+        └── ObjectId: *string
+
 ContentMetadata_STATUS: Object (6 properties)
 ├── Etag: *string
 ├── Id: *string
@@ -2264,6 +2341,246 @@ DataConnector_Spec: Object (12 properties)
         │           └── "Enabled"
         ├── TenantId: *string
         └── TipLookbackPeriod: *string
+
+Incident_STATUS: Object (6 properties)
+├── Etag: *string
+├── Id: *string
+├── Name: *string
+├── Properties: *Object (18 properties)
+│   ├── AdditionalData: *Object (6 properties)
+│   │   ├── AlertProductNames: string[]
+│   │   ├── AlertsCount: *int
+│   │   ├── BookmarksCount: *int
+│   │   ├── CommentsCount: *int
+│   │   ├── ProviderIncidentUrl: *string
+│   │   └── Tactics: Enum (17 values)[]
+│   │       ├── "Collection"
+│   │       ├── "CommandAndControl"
+│   │       ├── "CredentialAccess"
+│   │       ├── "DefenseEvasion"
+│   │       ├── "Discovery"
+│   │       ├── "Execution"
+│   │       ├── "Exfiltration"
+│   │       ├── "Impact"
+│   │       ├── "ImpairProcessControl"
+│   │       ├── "InhibitResponseFunction"
+│   │       ├── "InitialAccess"
+│   │       ├── "LateralMovement"
+│   │       ├── "Persistence"
+│   │       ├── "PreAttack"
+│   │       ├── "PrivilegeEscalation"
+│   │       ├── "Reconnaissance"
+│   │       └── "ResourceDevelopment"
+│   ├── Classification: *Enum (4 values)
+│   │   ├── "BenignPositive"
+│   │   ├── "FalsePositive"
+│   │   ├── "TruePositive"
+│   │   └── "Undetermined"
+│   ├── ClassificationComment: *string
+│   ├── ClassificationReason: *Enum (4 values)
+│   │   ├── "InaccurateData"
+│   │   ├── "IncorrectAlertLogic"
+│   │   ├── "SuspiciousActivity"
+│   │   └── "SuspiciousButExpected"
+│   ├── CreatedTimeUtc: *string
+│   ├── Description: *string
+│   ├── FirstActivityTimeUtc: *string
+│   ├── IncidentNumber: *int
+│   ├── IncidentUrl: *string
+│   ├── Labels: Object (2 properties)[]
+│   │   ├── LabelName: *string
+│   │   └── LabelType: *Enum (2 values)
+│   │       ├── "AutoAssigned"
+│   │       └── "User"
+│   ├── LastActivityTimeUtc: *string
+│   ├── LastModifiedTimeUtc: *string
+│   ├── ProviderIncidentId: *string
+│   ├── ProviderName: *string
+│   ├── RelatedAnalyticRuleIds: string[]
+│   ├── Severity: *Enum (4 values)
+│   │   ├── "High"
+│   │   ├── "Informational"
+│   │   ├── "Low"
+│   │   └── "Medium"
+│   ├── Status: *Enum (3 values)
+│   │   ├── "Active"
+│   │   ├── "Closed"
+│   │   └── "New"
+│   └── Title: *string
+├── SystemData: *Object (6 properties)
+│   ├── CreatedAt: *string
+│   ├── CreatedBy: *string
+│   ├── CreatedByType: *Enum (4 values)
+│   │   ├── "Application"
+│   │   ├── "Key"
+│   │   ├── "ManagedIdentity"
+│   │   └── "User"
+│   ├── LastModifiedAt: *string
+│   ├── LastModifiedBy: *string
+│   └── LastModifiedByType: *Enum (4 values)
+│       ├── "Application"
+│       ├── "Key"
+│       ├── "ManagedIdentity"
+│       └── "User"
+└── Type: *string
+
+Incident_Spec: Object (3 properties)
+├── Etag: *string
+├── Name: string
+└── Properties: *Object (10 properties)
+    ├── Classification: *Enum (4 values)
+    │   ├── "BenignPositive"
+    │   ├── "FalsePositive"
+    │   ├── "TruePositive"
+    │   └── "Undetermined"
+    ├── ClassificationComment: *string
+    ├── ClassificationReason: *Enum (4 values)
+    │   ├── "InaccurateData"
+    │   ├── "IncorrectAlertLogic"
+    │   ├── "SuspiciousActivity"
+    │   └── "SuspiciousButExpected"
+    ├── Description: *string
+    ├── FirstActivityTimeUtc: *string
+    ├── Labels: Object (1 property)[]
+    │   └── LabelName: *string
+    ├── LastActivityTimeUtc: *string
+    ├── Severity: *Enum (4 values)
+    │   ├── "High"
+    │   ├── "Informational"
+    │   ├── "Low"
+    │   └── "Medium"
+    ├── Status: *Enum (3 values)
+    │   ├── "Active"
+    │   ├── "Closed"
+    │   └── "New"
+    └── Title: *string
+
+IncidentsComment_STATUS: Object (6 properties)
+├── Etag: *string
+├── Id: *string
+├── Name: *string
+├── Properties: *Object (4 properties)
+│   ├── Author: *Object (4 properties)
+│   │   ├── Email: *string
+│   │   ├── Name: *string
+│   │   ├── ObjectId: *string
+│   │   └── UserPrincipalName: *string
+│   ├── CreatedTimeUtc: *string
+│   ├── LastModifiedTimeUtc: *string
+│   └── Message: *string
+├── SystemData: *Object (6 properties)
+│   ├── CreatedAt: *string
+│   ├── CreatedBy: *string
+│   ├── CreatedByType: *Enum (4 values)
+│   │   ├── "Application"
+│   │   ├── "Key"
+│   │   ├── "ManagedIdentity"
+│   │   └── "User"
+│   ├── LastModifiedAt: *string
+│   ├── LastModifiedBy: *string
+│   └── LastModifiedByType: *Enum (4 values)
+│       ├── "Application"
+│       ├── "Key"
+│       ├── "ManagedIdentity"
+│       └── "User"
+└── Type: *string
+
+IncidentsComment_Spec: Object (3 properties)
+├── Etag: *string
+├── Name: string
+└── Properties: *Object (1 property)
+    └── Message: *string
+
+IncidentsRelation_STATUS: Object (6 properties)
+├── Etag: *string
+├── Id: *string
+├── Name: *string
+├── Properties: *Object (4 properties)
+│   ├── RelatedResourceId: *string
+│   ├── RelatedResourceKind: *string
+│   ├── RelatedResourceName: *string
+│   └── RelatedResourceType: *string
+├── SystemData: *Object (6 properties)
+│   ├── CreatedAt: *string
+│   ├── CreatedBy: *string
+│   ├── CreatedByType: *Enum (4 values)
+│   │   ├── "Application"
+│   │   ├── "Key"
+│   │   ├── "ManagedIdentity"
+│   │   └── "User"
+│   ├── LastModifiedAt: *string
+│   ├── LastModifiedBy: *string
+│   └── LastModifiedByType: *Enum (4 values)
+│       ├── "Application"
+│       ├── "Key"
+│       ├── "ManagedIdentity"
+│       └── "User"
+└── Type: *string
+
+IncidentsRelation_Spec: Object (3 properties)
+├── Etag: *string
+├── Name: string
+└── Properties: *Object (1 property)
+    └── RelatedResourceId: *string
+
+IncidentsTask_STATUS: Object (6 properties)
+├── Etag: *string
+├── Id: *string
+├── Name: *string
+├── Properties: *Object (7 properties)
+│   ├── CreatedBy: *Object (4 properties)
+│   │   ├── Email: *string
+│   │   ├── Name: *string
+│   │   ├── ObjectId: *string
+│   │   └── UserPrincipalName: *string
+│   ├── CreatedTimeUtc: *string
+│   ├── Description: *string
+│   ├── LastModifiedBy: *Object (4 properties)
+│   │   ├── Email: *string
+│   │   ├── Name: *string
+│   │   ├── ObjectId: *string
+│   │   └── UserPrincipalName: *string
+│   ├── LastModifiedTimeUtc: *string
+│   ├── Status: *Enum (2 values)
+│   │   ├── "Completed"
+│   │   └── "New"
+│   └── Title: *string
+├── SystemData: *Object (6 properties)
+│   ├── CreatedAt: *string
+│   ├── CreatedBy: *string
+│   ├── CreatedByType: *Enum (4 values)
+│   │   ├── "Application"
+│   │   ├── "Key"
+│   │   ├── "ManagedIdentity"
+│   │   └── "User"
+│   ├── LastModifiedAt: *string
+│   ├── LastModifiedBy: *string
+│   └── LastModifiedByType: *Enum (4 values)
+│       ├── "Application"
+│       ├── "Key"
+│       ├── "ManagedIdentity"
+│       └── "User"
+└── Type: *string
+
+IncidentsTask_Spec: Object (3 properties)
+├── Etag: *string
+├── Name: string
+└── Properties: *Object (5 properties)
+    ├── CreatedBy: *Object (4 properties)
+    │   ├── Email: *string
+    │   ├── Name: *string
+    │   ├── ObjectId: *string
+    │   └── UserPrincipalName: *string
+    ├── Description: *string
+    ├── LastModifiedBy: *Object (4 properties)
+    │   ├── Email: *string
+    │   ├── Name: *string
+    │   ├── ObjectId: *string
+    │   └── UserPrincipalName: *string
+    ├── Status: *Enum (2 values)
+    │   ├── "Completed"
+    │   └── "New"
+    └── Title: *string
 
 OnboardingState_STATUS: Object (6 properties)
 ├── Etag: *string
