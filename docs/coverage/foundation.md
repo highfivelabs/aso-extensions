@@ -205,12 +205,12 @@ Generated: every resource of the two categories, by the order of the services in
 
 | Category | Services | Resources | Attributes | Official | Ours beyond | Uncovered |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| platform-foundation | 18 | 246 | 4,675 | 43.2% | 39.8% | 17.0% |
-| security-adjacent | 7 | 93 | 1,049 | 8.6% | 84.0% | 7.4% |
-| application | 35 | 823 | 14,821 | 33.1% | 41.2% | 25.8% |
+| platform-foundation | 18 | 246 | 4,675 | 43.2% | 39.3% | 17.5% |
+| security-adjacent | 7 | 93 | 1,049 | 8.6% | 60.3% | 31.1% |
+| application | 35 | 823 | 14,821 | 33.1% | 40.8% | 26.1% |
 | other | 230 | 1,262 | 22,824 | 0.5% | 3.7% | 95.8% |
 
-### platform-foundation: 246 resources (22 with no kind, 81 partly covered, 143 covered)
+### platform-foundation: 246 resources (23 with no kind, 81 partly covered, 142 covered)
 
 | # | Resource | Status | ASO | Ours | Attributes: official / ours / uncovered | Scope | Route | Size | AVMs |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- | ---: |
@@ -276,110 +276,110 @@ Generated: every resource of the two categories, by the order of the services in
 | 60 | `Microsoft.Network/vpnGateways/vpnConnections/vpnLinkConnections/sharedKeys` | no kind |  |  | 0 / 0 / 2 | resourceGroup | generator | S (2) | 0 |
 | 61 | `Microsoft.Network/vpnServerConfigurations/configurationPolicyGroups` | no kind |  |  | 0 / 0 / 5 | resourceGroup | generator | S (5) | 0 |
 | 62 | `Microsoft.Network/virtualNetworkGateways/natRules` | no kind |  |  | 0 / 0 / 7 | resourceGroup | generator | S (7) | 0 |
-| 63 | `Microsoft.Network/networkWatchers/connectionAnalyzers` | no kind |  |  | 0 / 0 / 23 | resourceGroup | generator | S (23) | 0 |
-| 64 | `Microsoft.Network/expressRouteCrossConnections/peerings` | no kind |  |  | 0 / 0 / 28 | resourceGroup | generator | M (28) | 0 |
-| 65 | `Microsoft.Network/expressRouteCrossConnections` | no kind |  |  | 0 / 0 / 35 | resourceGroup | generator | M (35) | 0 |
-| 66 | `Microsoft.Network/privateEndpoints` | partial, 7 of 106 missing | `network/PrivateEndpoint` |  | 99 / 0 / 7 | resourceGroup | extend: ASO's API version is older than the spec's | S (7) | 12 |
-| 67 | `Microsoft.Network/publicIPAddresses` | partial, 3 of 39 missing | `network/PublicIPAddress` |  | 36 / 0 / 3 | resourceGroup | extend: ASO's API version is older than the spec's | S (3) | 4 |
-| 68 | `Microsoft.Network/privateDnsZones` | partial, 1 of 4 missing | `network/PrivateDnsZone` |  | 3 / 0 / 1 | resourceGroup | extend: newer API version or property config | S (1) | 2 |
-| 69 | `Microsoft.Network/routeTables` | partial, 7 of 10 missing | `network/RouteTable` |  | 3 / 0 / 7 | resourceGroup | extend: ASO's API version is older than the spec's | S (7) | 2 |
-| 70 | `Microsoft.Network/networkSecurityGroups` | partial, 23 of 26 missing | `network/NetworkSecurityGroup` |  | 3 / 0 / 23 | resourceGroup | extend: ASO's API version is older than the spec's | S (23) | 2 |
-| 71 | `Microsoft.Network/virtualNetworks/subnets` | partial, 3 of 69 missing | `network/VirtualNetworksSubnet` |  | 66 / 0 / 3 | resourceGroup | extend: ASO's API version is older than the spec's | S (3) | 2 |
-| 72 | `Microsoft.Network/virtualNetworks` | partial, 101 of 118 missing | `network/VirtualNetwork` |  | 17 / 0 / 101 | resourceGroup | extend: ASO's API version is older than the spec's | L (101) | 2 |
-| 73 | `Microsoft.Network/routeTables/routes` | partial, 1 of 4 missing | `network/RouteTablesRoute` |  | 3 / 0 / 1 | resourceGroup | extend: ASO's API version is older than the spec's | S (1) | 1 |
-| 74 | `Microsoft.Network/natGateways` | partial, 2 of 12 missing | `network/NatGateway` |  | 10 / 0 / 2 | resourceGroup | extend: ASO's API version is older than the spec's | S (2) | 1 |
-| 75 | `Microsoft.Network/bastionHosts` | partial, 6 of 26 missing | `network/BastionHost` |  | 20 / 0 / 6 | resourceGroup | extend: ASO's API version is older than the spec's | S (6) | 1 |
-| 76 | `Microsoft.Network/firewallPolicies/ruleCollectionGroups` | partial, 3 of 30 missing | `network/FirewallPoliciesRuleCollectionGroup` |  | 27 / 0 / 3 | resourceGroup | extend: ASO's API version is older than the spec's | S (3) | 1 |
-| 77 | `Microsoft.Network/azureFirewalls` | partial, 6 of 64 missing | `network/AzureFirewall` |  | 58 / 0 / 6 | resourceGroup | extend: ASO's API version is older than the spec's | S (6) | 1 |
-| 78 | `Microsoft.Network/expressRouteLags/authorizations` | partial, 1 of 1 missing |  | `network/ExpressRouteLagsAuthorization` | 0 / 0 / 1 | resourceGroup | extend: newer API version or property config | S (1) | 0 |
-| 79 | `Microsoft.Network/expressRoutePorts/authorizations` | partial, 1 of 1 missing |  | `network/ExpressRoutePortsAuthorization` | 0 / 0 / 1 | resourceGroup | extend: newer API version or property config | S (1) | 0 |
-| 80 | `Microsoft.Network/expressRouteCircuits/authorizations` | partial, 1 of 2 missing |  | `network/ExpressRouteCircuitsAuthorization` | 0 / 1 / 1 | resourceGroup | extend: newer API version or property config | S (1) | 0 |
-| 81 | `Microsoft.Network/applicationSecurityGroups` | partial, 1 of 3 missing | `network/ApplicationSecurityGroup` |  | 2 / 0 / 1 | resourceGroup | extend: ASO's API version is older than the spec's | S (1) | 0 |
-| 82 | `Microsoft.Network/dnsResolverPolicies` | partial, 1 of 3 missing |  | `network/DnsResolverPolicy` | 0 / 2 / 1 | resourceGroup | extend: newer API version or property config | S (1) | 0 |
-| 83 | `Microsoft.Network/networkWatchers` | partial, 1 of 3 missing | `network/NetworkWatcher` |  | 2 / 0 / 1 | resourceGroup | extend: ASO's API version is older than the spec's | S (1) | 0 |
-| 84 | `Microsoft.Network/dnsZones` | partial, 1 of 6 missing | `network/DnsZone` |  | 5 / 0 / 1 | resourceGroup | extend: newer API version or property config | S (1) | 0 |
-| 85 | `Microsoft.Network/routeFilters` | partial, 6 of 8 missing |  | `network/RouteFilter` | 0 / 2 / 6 | resourceGroup | extend: newer API version or property config | S (6) | 0 |
-| 86 | `Microsoft.Network/serviceEndpointPolicies` | partial, 5 of 9 missing |  | `network/ServiceEndpointPolicy` | 0 / 4 / 5 | resourceGroup | extend: newer API version or property config | S (5) | 0 |
-| 87 | `Microsoft.Network/networkManagers/securityAdminConfigurations/ruleCollections/rules` | partial, 12 of 12 missing |  | `network/NetworkManagersSecurityAdminRule` | 0 / 0 / 12 | resourceGroup | extend: newer API version or property config | S (12) | 0 |
-| 88 | `Microsoft.Network/expressRouteLags` | partial, 1 of 18 missing |  | `network/ExpressRouteLag` | 0 / 17 / 1 | resourceGroup | extend: newer API version or property config | S (1) | 0 |
-| 89 | `Microsoft.Network/networkWatchers/flowLogs` | partial, 2 of 18 missing | `network/NetworkWatchersFlowLog` |  | 16 / 0 / 2 | resourceGroup | extend: ASO's API version is older than the spec's | S (2) | 0 |
-| 90 | `Microsoft.Network/expressRouteGateways` | partial, 18 of 24 missing |  | `network/ExpressRouteGateway` | 0 / 6 / 18 | resourceGroup | extend: newer API version or property config | S (18) | 0 |
-| 91 | `Microsoft.Network/networkVirtualAppliances` | partial, 1 of 25 missing |  | `network/NetworkVirtualAppliance` | 0 / 24 / 1 | resourceGroup | extend: newer API version or property config | S (1) | 0 |
-| 92 | `Microsoft.Network/dnsZones/AAAA` | partial, 1 of 26 missing | `network/DnsZonesAAAARecord` |  | 25 / 0 / 1 | resourceGroup | extend: newer API version or property config | S (1) | 0 |
-| 93 | `Microsoft.Network/dnsZones/CAA` | partial, 1 of 26 missing | `network/DnsZonesCAARecord` |  | 25 / 0 / 1 | resourceGroup | extend: newer API version or property config | S (1) | 0 |
-| 94 | `Microsoft.Network/dnsZones/CNAME` | partial, 1 of 26 missing | `network/DnsZonesCNAMERecord` |  | 25 / 0 / 1 | resourceGroup | extend: newer API version or property config | S (1) | 0 |
-| 95 | `Microsoft.Network/dnsZones/MX` | partial, 1 of 26 missing | `network/DnsZonesMXRecord` |  | 25 / 0 / 1 | resourceGroup | extend: newer API version or property config | S (1) | 0 |
-| 96 | `Microsoft.Network/dnsZones/NS` | partial, 1 of 26 missing | `network/DnsZonesNSRecord` |  | 25 / 0 / 1 | resourceGroup | extend: newer API version or property config | S (1) | 0 |
-| 97 | `Microsoft.Network/dnsZones/PTR` | partial, 1 of 26 missing | `network/DnsZonesPTRRecord` |  | 25 / 0 / 1 | resourceGroup | extend: newer API version or property config | S (1) | 0 |
-| 98 | `Microsoft.Network/dnsZones/SOA` | partial, 1 of 26 missing |  | `network/DnsZonesSOARecord` | 0 / 25 / 1 | resourceGroup | extend: newer API version or property config | S (1) | 0 |
-| 99 | `Microsoft.Network/dnsZones/SRV` | partial, 1 of 26 missing | `network/DnsZonesSRVRecord` |  | 25 / 0 / 1 | resourceGroup | extend: newer API version or property config | S (1) | 0 |
-| 100 | `Microsoft.Network/dnsZones/TXT` | partial, 1 of 26 missing | `network/DnsZonesTXTRecord` |  | 25 / 0 / 1 | resourceGroup | extend: newer API version or property config | S (1) | 0 |
-| 101 | `Microsoft.Network/publicIPPrefixes` | partial, 1 of 26 missing | `network/PublicIPPrefix` |  | 25 / 0 / 1 | resourceGroup | extend: ASO's API version is older than the spec's | S (1) | 0 |
-| 102 | `Microsoft.Network/virtualHubs` | partial, 7 of 28 missing |  | `network/VirtualHub` | 0 / 21 / 7 | resourceGroup | extend: newer API version or property config | S (7) | 0 |
-| 103 | `Microsoft.Network/expressRouteCircuits/peerings` | partial, 8 of 44 missing |  | `network/ExpressRouteCircuitsPeering` | 0 / 36 / 8 | resourceGroup | extend: newer API version or property config | S (8) | 0 |
-| 104 | `Microsoft.Network/vpnGateways/vpnConnections` | partial, 1 of 56 missing |  | `network/VpnGatewaysVpnConnection` | 0 / 55 / 1 | resourceGroup | extend: newer API version or property config | S (1) | 0 |
-| 105 | `Microsoft.Network/expressRouteCircuits` | partial, 51 of 72 missing |  | `network/ExpressRouteCircuit` | 0 / 21 / 51 | resourceGroup | extend: newer API version or property config | M (51) | 0 |
-| 106 | `Microsoft.Network/vpnGateways` | partial, 67 of 78 missing |  | `network/VpnGateway` | 0 / 11 / 67 | resourceGroup | extend: newer API version or property config | M (67) | 0 |
-| 107 | `Microsoft.Network/virtualNetworkGateways` | partial, 5 of 91 missing | `network/VirtualNetworkGateway` |  | 86 / 0 / 5 | resourceGroup | extend: ASO's API version is older than the spec's | S (5) | 0 |
-| 108 | `Microsoft.Network/privateEndpoints/privateDnsZoneGroups` | covered | `network/PrivateEndpointsPrivateDnsZoneGroup` |  | 2 / 0 / 0 | resourceGroup | - | - | 12 |
-| 109 | `Microsoft.Network/privateDnsZones/virtualNetworkLinks` | covered | `network/PrivateDnsZonesVirtualNetworkLink` |  | 6 / 0 / 0 | resourceGroup | - | - | 2 |
-| 110 | `Microsoft.Network/dnsResolvers` | covered | `network/DnsResolver` |  | 3 / 0 / 0 | resourceGroup | - | - | 1 |
-| 111 | `Microsoft.Network/virtualHubs/hubVirtualNetworkConnections` | covered |  | `network/VirtualHubsHubVirtualNetworkConnection` | 0 / 16 / 0 | resourceGroup | - | - | 1 |
-| 112 | `Microsoft.Network/networkSecurityGroups/securityRules` | covered | `network/NetworkSecurityGroupsSecurityRule` |  | 21 / 0 / 0 | resourceGroup | - | - | 1 |
-| 113 | `Microsoft.Network/virtualNetworks/virtualNetworkPeerings` | covered | `network/VirtualNetworksVirtualNetworkPeering` |  | 25 / 0 / 0 | resourceGroup | - | - | 1 |
-| 114 | `Microsoft.Network/firewallPolicies` | covered | `network/FirewallPolicy` |  | 41 / 0 / 0 | resourceGroup | - | - | 1 |
-| 115 | `Microsoft.Network/applicationSecurityGroups/addressPrefixSets` | covered |  | `network/ApplicationSecurityGroupsAddressPrefixSet` | 0 / 1 / 0 | resourceGroup | - | - | 0 |
-| 116 | `Microsoft.Network/firewallPolicies/signatureOverrides` | covered |  | `network/FirewallPoliciesSignatureOverride` | 0 / 1 / 0 | resourceGroup | - | - | 0 |
-| 117 | `Microsoft.Network/networkManagers/networkGroups/staticMembers` | covered |  | `network/NetworkManagersNetworkGroupsStaticMember` | 0 / 1 / 0 | resourceGroup | - | - | 0 |
-| 118 | `Microsoft.Network/networkManagers/securityUserConfigurations` | covered |  | `network/NetworkManagersSecurityUserConfiguration` | 0 / 1 / 0 | resourceGroup | - | - | 0 |
-| 119 | `Microsoft.Network/dnsForwardingRulesets/virtualNetworkLinks` | covered | `network/DnsForwardingRuleSetsVirtualNetworkLink` |  | 2 / 0 / 0 | resourceGroup | - | - | 0 |
-| 120 | `Microsoft.Network/networkManagerConnections` | covered |  | `network/NetworkManagerConnection` | 0 / 2 / 0 | managementGroup,subscription | - | - | 0 |
-| 121 | `Microsoft.Network/networkManagers/networkGroups` | covered |  | `network/NetworkManagersNetworkGroup` | 0 / 2 / 0 | resourceGroup | - | - | 0 |
-| 122 | `Microsoft.Network/networkManagers/routingConfigurations` | covered |  | `network/NetworkManagersRoutingConfiguration` | 0 / 2 / 0 | resourceGroup | - | - | 0 |
-| 123 | `Microsoft.Network/networkManagers/securityAdminConfigurations/ruleCollections` | covered |  | `network/NetworkManagersSecurityAdminRuleCollection` | 0 / 2 / 0 | resourceGroup | - | - | 0 |
-| 124 | `Microsoft.Network/networkManagers/securityUserConfigurations/ruleCollections` | covered |  | `network/NetworkManagersSecurityUserRuleCollection` | 0 / 2 / 0 | resourceGroup | - | - | 0 |
-| 125 | `Microsoft.Network/networkManagers/verifierWorkspaces/reachabilityAnalysisRuns` | covered |  | `network/NetworkManagersReachabilityAnalysisRun` | 0 / 2 / 0 | resourceGroup | - | - | 0 |
-| 126 | `Microsoft.Network/virtualRouters/peerings` | covered |  | `network/VirtualRoutersPeering` | 0 / 2 / 0 | resourceGroup | - | - | 0 |
-| 127 | `Microsoft.Network/dnsForwardingRulesets` | covered | `network/DnsForwardingRuleset` |  | 3 / 0 / 0 | resourceGroup | - | - | 0 |
-| 128 | `Microsoft.Network/dnsResolverDomainLists` | covered |  | `network/DnsResolverDomainList` | 0 / 3 / 0 | resourceGroup | - | - | 0 |
-| 129 | `Microsoft.Network/dnsResolverPolicies/virtualNetworkLinks` | covered |  | `network/DnsResolverPoliciesVirtualNetworkLink` | 0 / 3 / 0 | resourceGroup | - | - | 0 |
-| 130 | `Microsoft.Network/dnsResolvers/outboundEndpoints` | covered | `network/DnsResolversOutboundEndpoint` |  | 3 / 0 / 0 | resourceGroup | - | - | 0 |
-| 131 | `Microsoft.Network/ipGroups` | covered |  | `network/IpGroup` | 0 / 3 / 0 | resourceGroup | - | - | 0 |
-| 132 | `Microsoft.Network/networkManagers/ipamPools/staticCidrs` | covered |  | `network/NetworkManagersIpamPoolsStaticCidr` | 0 / 3 / 0 | resourceGroup | - | - | 0 |
-| 133 | `Microsoft.Network/networkManagers/routingConfigurations/ruleCollections` | covered |  | `network/NetworkManagersRoutingRuleCollection` | 0 / 3 / 0 | resourceGroup | - | - | 0 |
-| 134 | `Microsoft.Network/networkManagers/scopeConnections` | covered |  | `network/NetworkManagersScopeConnection` | 0 / 3 / 0 | resourceGroup | - | - | 0 |
-| 135 | `Microsoft.Network/networkManagers/securityAdminConfigurations` | covered |  | `network/NetworkManagersSecurityAdminConfiguration` | 0 / 3 / 0 | resourceGroup | - | - | 0 |
-| 136 | `Microsoft.Network/networkManagers/verifierWorkspaces` | covered |  | `network/NetworkManagersVerifierWorkspace` | 0 / 3 / 0 | resourceGroup | - | - | 0 |
-| 137 | `Microsoft.Network/serviceEndpointPolicies/serviceEndpointPolicyDefinitions` | covered |  | `network/ServiceEndpointPoliciesServiceEndpointPolicyDefinition` | 0 / 3 / 0 | resourceGroup | - | - | 0 |
-| 138 | `Microsoft.Network/virtualHubs/routingIntent` | covered |  | `network/VirtualHubsRoutingIntent` | 0 / 3 / 0 | resourceGroup | - | - | 0 |
-| 139 | `Microsoft.Network/networkVirtualAppliances/virtualApplianceSites` | covered |  | `network/NetworkVirtualAppliancesVirtualApplianceSite` | 0 / 4 / 0 | resourceGroup | - | - | 0 |
-| 140 | `Microsoft.Network/routeFilters/routeFilterRules` | covered |  | `network/RouteFiltersRouteFilterRule` | 0 / 4 / 0 | resourceGroup | - | - | 0 |
-| 141 | `Microsoft.Network/dnsForwardingRulesets/forwardingRules` | covered | `network/DnsForwardingRuleSetsForwardingRule` |  | 5 / 0 / 0 | resourceGroup | - | - | 0 |
-| 142 | `Microsoft.Network/dnsResolvers/inboundEndpoints` | covered | `network/DnsResolversInboundEndpoint` |  | 5 / 0 / 0 | resourceGroup | - | - | 0 |
-| 143 | `Microsoft.Network/expressRouteCircuits/peerings/connections` | covered |  | `network/ExpressRouteCircuitsPeeringsConnection` | 0 / 5 / 0 | resourceGroup | - | - | 0 |
-| 144 | `Microsoft.Network/networkManagers/commits` | covered |  | `network/NetworkManagersCommit` | 0 / 5 / 0 | resourceGroup | - | - | 0 |
-| 145 | `Microsoft.Network/networkManagers/routingConfigurations/ruleCollections/rules` | covered |  | `network/NetworkManagersRoutingRule` | 0 / 5 / 0 | resourceGroup | - | - | 0 |
-| 146 | `Microsoft.Network/virtualHubs/routeTables` | covered |  | `network/VirtualHubsRouteTable` | 0 / 5 / 0 | resourceGroup | - | - | 0 |
-| 147 | `Microsoft.Network/dnsResolverPolicies/dnsSecurityRules` | covered |  | `network/DnsResolverPoliciesDnsSecurityRule` | 0 / 6 / 0 | resourceGroup | - | - | 0 |
-| 148 | `Microsoft.Network/networkManagers` | covered |  | `network/NetworkManager` | 0 / 6 / 0 | resourceGroup | - | - | 0 |
-| 149 | `Microsoft.Network/virtualHubs/hubRouteTables` | covered |  | `network/VirtualHubsHubRouteTable` | 0 / 6 / 0 | resourceGroup | - | - | 0 |
-| 150 | `Microsoft.Network/virtualRouters` | covered |  | `network/VirtualRouter` | 0 / 6 / 0 | resourceGroup | - | - | 0 |
-| 151 | `Microsoft.Network/virtualWans` | covered |  | `network/VirtualWan` | 0 / 6 / 0 | resourceGroup | - | - | 0 |
-| 152 | `Microsoft.Network/networkVirtualAppliances/inboundSecurityRules` | covered |  | `network/NetworkVirtualAppliancesInboundSecurityRule` | 0 / 7 / 0 | resourceGroup | - | - | 0 |
-| 153 | `Microsoft.Network/vpnGateways/natRules` | covered |  | `network/VpnGatewaysNatRule` | 0 / 7 / 0 | resourceGroup | - | - | 0 |
-| 154 | `Microsoft.Network/firewallPolicies/kubeSelectorGroups` | covered |  | `network/FirewallPoliciesKubeSelectorGroup` | 0 / 8 / 0 | resourceGroup | - | - | 0 |
-| 155 | `Microsoft.Network/networkManagers/ipamPools` | covered |  | `network/NetworkManagersIpamPool` | 0 / 8 / 0 | resourceGroup | - | - | 0 |
-| 156 | `Microsoft.Network/networkManagers/verifierWorkspaces/reachabilityAnalysisIntents` | covered |  | `network/NetworkManagersReachabilityAnalysisIntent` | 0 / 8 / 0 | resourceGroup | - | - | 0 |
-| 157 | `Microsoft.Network/networkManagers/securityUserConfigurations/ruleCollections/rules` | covered |  | `network/NetworkManagersSecurityUserRule` | 0 / 9 / 0 | resourceGroup | - | - | 0 |
-| 158 | `Microsoft.Network/virtualHubs/connectionPolicies` | covered |  | `network/VirtualHubsConnectionPolicy` | 0 / 11 / 0 | resourceGroup | - | - | 0 |
-| 159 | `Microsoft.Network/localNetworkGateways` | covered |  | `network/LocalNetworkGateway` | 0 / 12 / 0 | resourceGroup | - | - | 0 |
-| 160 | `Microsoft.Network/virtualHubs/routeMaps` | covered |  | `network/VirtualHubsRouteMap` | 0 / 12 / 0 | resourceGroup | - | - | 0 |
-| 161 | `Microsoft.Network/networkManagers/connectivityConfigurations` | covered |  | `network/NetworkManagersConnectivityConfiguration` | 0 / 13 / 0 | resourceGroup | - | - | 0 |
-| 162 | `Microsoft.Network/virtualHubs/bgpConnections` | covered |  | `network/VirtualHubsBgpConnection` | 0 / 13 / 0 | resourceGroup | - | - | 0 |
-| 163 | `Microsoft.Network/ExpressRoutePorts` | covered |  | `network/ExpressRoutePort` | 0 / 15 / 0 | resourceGroup | - | - | 0 |
-| 164 | `Microsoft.Network/networkVirtualAppliances/networkVirtualApplianceConnections` | covered |  | `network/NetworkVirtualAppliancesConnection` | 0 / 15 / 0 | resourceGroup | - | - | 0 |
-| 165 | `Microsoft.Network/expressRouteGateways/expressRouteConnections` | covered |  | `network/ExpressRouteGatewaysExpressRouteConnection` | 0 / 16 / 0 | resourceGroup | - | - | 0 |
-| 166 | `Microsoft.Network/networkWatchers/packetCaptures` | covered |  | `network/NetworkWatchersPacketCapture` | 0 / 20 / 0 | resourceGroup | - | - | 0 |
+| 63 | `Microsoft.Network/networkWatchers/packetCaptures` | no kind |  |  | 0 / 0 / 20 | resourceGroup | generator | S (20) | 0 |
+| 64 | `Microsoft.Network/networkWatchers/connectionAnalyzers` | no kind |  |  | 0 / 0 / 23 | resourceGroup | generator | S (23) | 0 |
+| 65 | `Microsoft.Network/expressRouteCrossConnections/peerings` | no kind |  |  | 0 / 0 / 28 | resourceGroup | generator | M (28) | 0 |
+| 66 | `Microsoft.Network/expressRouteCrossConnections` | no kind |  |  | 0 / 0 / 35 | resourceGroup | generator | M (35) | 0 |
+| 67 | `Microsoft.Network/privateEndpoints` | partial, 7 of 106 missing | `network/PrivateEndpoint` |  | 99 / 0 / 7 | resourceGroup | extend: ASO's API version is older than the spec's | S (7) | 12 |
+| 68 | `Microsoft.Network/publicIPAddresses` | partial, 3 of 39 missing | `network/PublicIPAddress` |  | 36 / 0 / 3 | resourceGroup | extend: ASO's API version is older than the spec's | S (3) | 4 |
+| 69 | `Microsoft.Network/privateDnsZones` | partial, 1 of 4 missing | `network/PrivateDnsZone` |  | 3 / 0 / 1 | resourceGroup | extend: newer API version or property config | S (1) | 2 |
+| 70 | `Microsoft.Network/routeTables` | partial, 7 of 10 missing | `network/RouteTable` |  | 3 / 0 / 7 | resourceGroup | extend: ASO's API version is older than the spec's | S (7) | 2 |
+| 71 | `Microsoft.Network/networkSecurityGroups` | partial, 23 of 26 missing | `network/NetworkSecurityGroup` |  | 3 / 0 / 23 | resourceGroup | extend: ASO's API version is older than the spec's | S (23) | 2 |
+| 72 | `Microsoft.Network/virtualNetworks/subnets` | partial, 3 of 69 missing | `network/VirtualNetworksSubnet` |  | 66 / 0 / 3 | resourceGroup | extend: ASO's API version is older than the spec's | S (3) | 2 |
+| 73 | `Microsoft.Network/virtualNetworks` | partial, 101 of 118 missing | `network/VirtualNetwork` |  | 17 / 0 / 101 | resourceGroup | extend: ASO's API version is older than the spec's | L (101) | 2 |
+| 74 | `Microsoft.Network/routeTables/routes` | partial, 1 of 4 missing | `network/RouteTablesRoute` |  | 3 / 0 / 1 | resourceGroup | extend: ASO's API version is older than the spec's | S (1) | 1 |
+| 75 | `Microsoft.Network/natGateways` | partial, 2 of 12 missing | `network/NatGateway` |  | 10 / 0 / 2 | resourceGroup | extend: ASO's API version is older than the spec's | S (2) | 1 |
+| 76 | `Microsoft.Network/bastionHosts` | partial, 6 of 26 missing | `network/BastionHost` |  | 20 / 0 / 6 | resourceGroup | extend: ASO's API version is older than the spec's | S (6) | 1 |
+| 77 | `Microsoft.Network/firewallPolicies/ruleCollectionGroups` | partial, 3 of 30 missing | `network/FirewallPoliciesRuleCollectionGroup` |  | 27 / 0 / 3 | resourceGroup | extend: ASO's API version is older than the spec's | S (3) | 1 |
+| 78 | `Microsoft.Network/azureFirewalls` | partial, 6 of 64 missing | `network/AzureFirewall` |  | 58 / 0 / 6 | resourceGroup | extend: ASO's API version is older than the spec's | S (6) | 1 |
+| 79 | `Microsoft.Network/expressRouteLags/authorizations` | partial, 1 of 1 missing |  | `network/ExpressRouteLagsAuthorization` | 0 / 0 / 1 | resourceGroup | extend: newer API version or property config | S (1) | 0 |
+| 80 | `Microsoft.Network/expressRoutePorts/authorizations` | partial, 1 of 1 missing |  | `network/ExpressRoutePortsAuthorization` | 0 / 0 / 1 | resourceGroup | extend: newer API version or property config | S (1) | 0 |
+| 81 | `Microsoft.Network/expressRouteCircuits/authorizations` | partial, 1 of 2 missing |  | `network/ExpressRouteCircuitsAuthorization` | 0 / 1 / 1 | resourceGroup | extend: newer API version or property config | S (1) | 0 |
+| 82 | `Microsoft.Network/applicationSecurityGroups` | partial, 1 of 3 missing | `network/ApplicationSecurityGroup` |  | 2 / 0 / 1 | resourceGroup | extend: ASO's API version is older than the spec's | S (1) | 0 |
+| 83 | `Microsoft.Network/dnsResolverPolicies` | partial, 1 of 3 missing |  | `network/DnsResolverPolicy` | 0 / 2 / 1 | resourceGroup | extend: newer API version or property config | S (1) | 0 |
+| 84 | `Microsoft.Network/networkWatchers` | partial, 1 of 3 missing | `network/NetworkWatcher` |  | 2 / 0 / 1 | resourceGroup | extend: ASO's API version is older than the spec's | S (1) | 0 |
+| 85 | `Microsoft.Network/dnsZones` | partial, 1 of 6 missing | `network/DnsZone` |  | 5 / 0 / 1 | resourceGroup | extend: newer API version or property config | S (1) | 0 |
+| 86 | `Microsoft.Network/routeFilters` | partial, 6 of 8 missing |  | `network/RouteFilter` | 0 / 2 / 6 | resourceGroup | extend: newer API version or property config | S (6) | 0 |
+| 87 | `Microsoft.Network/serviceEndpointPolicies` | partial, 5 of 9 missing |  | `network/ServiceEndpointPolicy` | 0 / 4 / 5 | resourceGroup | extend: newer API version or property config | S (5) | 0 |
+| 88 | `Microsoft.Network/networkManagers/securityAdminConfigurations/ruleCollections/rules` | partial, 12 of 12 missing |  | `network/NetworkManagersSecurityAdminRule` | 0 / 0 / 12 | resourceGroup | extend: newer API version or property config | S (12) | 0 |
+| 89 | `Microsoft.Network/expressRouteLags` | partial, 1 of 18 missing |  | `network/ExpressRouteLag` | 0 / 17 / 1 | resourceGroup | extend: newer API version or property config | S (1) | 0 |
+| 90 | `Microsoft.Network/networkWatchers/flowLogs` | partial, 2 of 18 missing | `network/NetworkWatchersFlowLog` |  | 16 / 0 / 2 | resourceGroup | extend: ASO's API version is older than the spec's | S (2) | 0 |
+| 91 | `Microsoft.Network/expressRouteGateways` | partial, 18 of 24 missing |  | `network/ExpressRouteGateway` | 0 / 6 / 18 | resourceGroup | extend: newer API version or property config | S (18) | 0 |
+| 92 | `Microsoft.Network/networkVirtualAppliances` | partial, 1 of 25 missing |  | `network/NetworkVirtualAppliance` | 0 / 24 / 1 | resourceGroup | extend: newer API version or property config | S (1) | 0 |
+| 93 | `Microsoft.Network/dnsZones/AAAA` | partial, 1 of 26 missing | `network/DnsZonesAAAARecord` |  | 25 / 0 / 1 | resourceGroup | extend: newer API version or property config | S (1) | 0 |
+| 94 | `Microsoft.Network/dnsZones/CAA` | partial, 1 of 26 missing | `network/DnsZonesCAARecord` |  | 25 / 0 / 1 | resourceGroup | extend: newer API version or property config | S (1) | 0 |
+| 95 | `Microsoft.Network/dnsZones/CNAME` | partial, 1 of 26 missing | `network/DnsZonesCNAMERecord` |  | 25 / 0 / 1 | resourceGroup | extend: newer API version or property config | S (1) | 0 |
+| 96 | `Microsoft.Network/dnsZones/MX` | partial, 1 of 26 missing | `network/DnsZonesMXRecord` |  | 25 / 0 / 1 | resourceGroup | extend: newer API version or property config | S (1) | 0 |
+| 97 | `Microsoft.Network/dnsZones/NS` | partial, 1 of 26 missing | `network/DnsZonesNSRecord` |  | 25 / 0 / 1 | resourceGroup | extend: newer API version or property config | S (1) | 0 |
+| 98 | `Microsoft.Network/dnsZones/PTR` | partial, 1 of 26 missing | `network/DnsZonesPTRRecord` |  | 25 / 0 / 1 | resourceGroup | extend: newer API version or property config | S (1) | 0 |
+| 99 | `Microsoft.Network/dnsZones/SOA` | partial, 1 of 26 missing |  | `network/DnsZonesSOARecord` | 0 / 25 / 1 | resourceGroup | extend: newer API version or property config | S (1) | 0 |
+| 100 | `Microsoft.Network/dnsZones/SRV` | partial, 1 of 26 missing | `network/DnsZonesSRVRecord` |  | 25 / 0 / 1 | resourceGroup | extend: newer API version or property config | S (1) | 0 |
+| 101 | `Microsoft.Network/dnsZones/TXT` | partial, 1 of 26 missing | `network/DnsZonesTXTRecord` |  | 25 / 0 / 1 | resourceGroup | extend: newer API version or property config | S (1) | 0 |
+| 102 | `Microsoft.Network/publicIPPrefixes` | partial, 1 of 26 missing | `network/PublicIPPrefix` |  | 25 / 0 / 1 | resourceGroup | extend: ASO's API version is older than the spec's | S (1) | 0 |
+| 103 | `Microsoft.Network/virtualHubs` | partial, 7 of 28 missing |  | `network/VirtualHub` | 0 / 21 / 7 | resourceGroup | extend: newer API version or property config | S (7) | 0 |
+| 104 | `Microsoft.Network/expressRouteCircuits/peerings` | partial, 8 of 44 missing |  | `network/ExpressRouteCircuitsPeering` | 0 / 36 / 8 | resourceGroup | extend: newer API version or property config | S (8) | 0 |
+| 105 | `Microsoft.Network/vpnGateways/vpnConnections` | partial, 1 of 56 missing |  | `network/VpnGatewaysVpnConnection` | 0 / 55 / 1 | resourceGroup | extend: newer API version or property config | S (1) | 0 |
+| 106 | `Microsoft.Network/expressRouteCircuits` | partial, 51 of 72 missing |  | `network/ExpressRouteCircuit` | 0 / 21 / 51 | resourceGroup | extend: newer API version or property config | M (51) | 0 |
+| 107 | `Microsoft.Network/vpnGateways` | partial, 67 of 78 missing |  | `network/VpnGateway` | 0 / 11 / 67 | resourceGroup | extend: newer API version or property config | M (67) | 0 |
+| 108 | `Microsoft.Network/virtualNetworkGateways` | partial, 5 of 91 missing | `network/VirtualNetworkGateway` |  | 86 / 0 / 5 | resourceGroup | extend: ASO's API version is older than the spec's | S (5) | 0 |
+| 109 | `Microsoft.Network/privateEndpoints/privateDnsZoneGroups` | covered | `network/PrivateEndpointsPrivateDnsZoneGroup` |  | 2 / 0 / 0 | resourceGroup | - | - | 12 |
+| 110 | `Microsoft.Network/privateDnsZones/virtualNetworkLinks` | covered | `network/PrivateDnsZonesVirtualNetworkLink` |  | 6 / 0 / 0 | resourceGroup | - | - | 2 |
+| 111 | `Microsoft.Network/dnsResolvers` | covered | `network/DnsResolver` |  | 3 / 0 / 0 | resourceGroup | - | - | 1 |
+| 112 | `Microsoft.Network/virtualHubs/hubVirtualNetworkConnections` | covered |  | `network/VirtualHubsHubVirtualNetworkConnection` | 0 / 16 / 0 | resourceGroup | - | - | 1 |
+| 113 | `Microsoft.Network/networkSecurityGroups/securityRules` | covered | `network/NetworkSecurityGroupsSecurityRule` |  | 21 / 0 / 0 | resourceGroup | - | - | 1 |
+| 114 | `Microsoft.Network/virtualNetworks/virtualNetworkPeerings` | covered | `network/VirtualNetworksVirtualNetworkPeering` |  | 25 / 0 / 0 | resourceGroup | - | - | 1 |
+| 115 | `Microsoft.Network/firewallPolicies` | covered | `network/FirewallPolicy` |  | 41 / 0 / 0 | resourceGroup | - | - | 1 |
+| 116 | `Microsoft.Network/applicationSecurityGroups/addressPrefixSets` | covered |  | `network/ApplicationSecurityGroupsAddressPrefixSet` | 0 / 1 / 0 | resourceGroup | - | - | 0 |
+| 117 | `Microsoft.Network/firewallPolicies/signatureOverrides` | covered |  | `network/FirewallPoliciesSignatureOverride` | 0 / 1 / 0 | resourceGroup | - | - | 0 |
+| 118 | `Microsoft.Network/networkManagers/networkGroups/staticMembers` | covered |  | `network/NetworkManagersNetworkGroupsStaticMember` | 0 / 1 / 0 | resourceGroup | - | - | 0 |
+| 119 | `Microsoft.Network/networkManagers/securityUserConfigurations` | covered |  | `network/NetworkManagersSecurityUserConfiguration` | 0 / 1 / 0 | resourceGroup | - | - | 0 |
+| 120 | `Microsoft.Network/dnsForwardingRulesets/virtualNetworkLinks` | covered | `network/DnsForwardingRuleSetsVirtualNetworkLink` |  | 2 / 0 / 0 | resourceGroup | - | - | 0 |
+| 121 | `Microsoft.Network/networkManagerConnections` | covered |  | `network/NetworkManagerConnection` | 0 / 2 / 0 | managementGroup,subscription | - | - | 0 |
+| 122 | `Microsoft.Network/networkManagers/networkGroups` | covered |  | `network/NetworkManagersNetworkGroup` | 0 / 2 / 0 | resourceGroup | - | - | 0 |
+| 123 | `Microsoft.Network/networkManagers/routingConfigurations` | covered |  | `network/NetworkManagersRoutingConfiguration` | 0 / 2 / 0 | resourceGroup | - | - | 0 |
+| 124 | `Microsoft.Network/networkManagers/securityAdminConfigurations/ruleCollections` | covered |  | `network/NetworkManagersSecurityAdminRuleCollection` | 0 / 2 / 0 | resourceGroup | - | - | 0 |
+| 125 | `Microsoft.Network/networkManagers/securityUserConfigurations/ruleCollections` | covered |  | `network/NetworkManagersSecurityUserRuleCollection` | 0 / 2 / 0 | resourceGroup | - | - | 0 |
+| 126 | `Microsoft.Network/networkManagers/verifierWorkspaces/reachabilityAnalysisRuns` | covered |  | `network/NetworkManagersReachabilityAnalysisRun` | 0 / 2 / 0 | resourceGroup | - | - | 0 |
+| 127 | `Microsoft.Network/virtualRouters/peerings` | covered |  | `network/VirtualRoutersPeering` | 0 / 2 / 0 | resourceGroup | - | - | 0 |
+| 128 | `Microsoft.Network/dnsForwardingRulesets` | covered | `network/DnsForwardingRuleset` |  | 3 / 0 / 0 | resourceGroup | - | - | 0 |
+| 129 | `Microsoft.Network/dnsResolverDomainLists` | covered |  | `network/DnsResolverDomainList` | 0 / 3 / 0 | resourceGroup | - | - | 0 |
+| 130 | `Microsoft.Network/dnsResolverPolicies/virtualNetworkLinks` | covered |  | `network/DnsResolverPoliciesVirtualNetworkLink` | 0 / 3 / 0 | resourceGroup | - | - | 0 |
+| 131 | `Microsoft.Network/dnsResolvers/outboundEndpoints` | covered | `network/DnsResolversOutboundEndpoint` |  | 3 / 0 / 0 | resourceGroup | - | - | 0 |
+| 132 | `Microsoft.Network/ipGroups` | covered |  | `network/IpGroup` | 0 / 3 / 0 | resourceGroup | - | - | 0 |
+| 133 | `Microsoft.Network/networkManagers/ipamPools/staticCidrs` | covered |  | `network/NetworkManagersIpamPoolsStaticCidr` | 0 / 3 / 0 | resourceGroup | - | - | 0 |
+| 134 | `Microsoft.Network/networkManagers/routingConfigurations/ruleCollections` | covered |  | `network/NetworkManagersRoutingRuleCollection` | 0 / 3 / 0 | resourceGroup | - | - | 0 |
+| 135 | `Microsoft.Network/networkManagers/scopeConnections` | covered |  | `network/NetworkManagersScopeConnection` | 0 / 3 / 0 | resourceGroup | - | - | 0 |
+| 136 | `Microsoft.Network/networkManagers/securityAdminConfigurations` | covered |  | `network/NetworkManagersSecurityAdminConfiguration` | 0 / 3 / 0 | resourceGroup | - | - | 0 |
+| 137 | `Microsoft.Network/networkManagers/verifierWorkspaces` | covered |  | `network/NetworkManagersVerifierWorkspace` | 0 / 3 / 0 | resourceGroup | - | - | 0 |
+| 138 | `Microsoft.Network/serviceEndpointPolicies/serviceEndpointPolicyDefinitions` | covered |  | `network/ServiceEndpointPoliciesServiceEndpointPolicyDefinition` | 0 / 3 / 0 | resourceGroup | - | - | 0 |
+| 139 | `Microsoft.Network/virtualHubs/routingIntent` | covered |  | `network/VirtualHubsRoutingIntent` | 0 / 3 / 0 | resourceGroup | - | - | 0 |
+| 140 | `Microsoft.Network/networkVirtualAppliances/virtualApplianceSites` | covered |  | `network/NetworkVirtualAppliancesVirtualApplianceSite` | 0 / 4 / 0 | resourceGroup | - | - | 0 |
+| 141 | `Microsoft.Network/routeFilters/routeFilterRules` | covered |  | `network/RouteFiltersRouteFilterRule` | 0 / 4 / 0 | resourceGroup | - | - | 0 |
+| 142 | `Microsoft.Network/dnsForwardingRulesets/forwardingRules` | covered | `network/DnsForwardingRuleSetsForwardingRule` |  | 5 / 0 / 0 | resourceGroup | - | - | 0 |
+| 143 | `Microsoft.Network/dnsResolvers/inboundEndpoints` | covered | `network/DnsResolversInboundEndpoint` |  | 5 / 0 / 0 | resourceGroup | - | - | 0 |
+| 144 | `Microsoft.Network/expressRouteCircuits/peerings/connections` | covered |  | `network/ExpressRouteCircuitsPeeringsConnection` | 0 / 5 / 0 | resourceGroup | - | - | 0 |
+| 145 | `Microsoft.Network/networkManagers/commits` | covered |  | `network/NetworkManagersCommit` | 0 / 5 / 0 | resourceGroup | - | - | 0 |
+| 146 | `Microsoft.Network/networkManagers/routingConfigurations/ruleCollections/rules` | covered |  | `network/NetworkManagersRoutingRule` | 0 / 5 / 0 | resourceGroup | - | - | 0 |
+| 147 | `Microsoft.Network/virtualHubs/routeTables` | covered |  | `network/VirtualHubsRouteTable` | 0 / 5 / 0 | resourceGroup | - | - | 0 |
+| 148 | `Microsoft.Network/dnsResolverPolicies/dnsSecurityRules` | covered |  | `network/DnsResolverPoliciesDnsSecurityRule` | 0 / 6 / 0 | resourceGroup | - | - | 0 |
+| 149 | `Microsoft.Network/networkManagers` | covered |  | `network/NetworkManager` | 0 / 6 / 0 | resourceGroup | - | - | 0 |
+| 150 | `Microsoft.Network/virtualHubs/hubRouteTables` | covered |  | `network/VirtualHubsHubRouteTable` | 0 / 6 / 0 | resourceGroup | - | - | 0 |
+| 151 | `Microsoft.Network/virtualRouters` | covered |  | `network/VirtualRouter` | 0 / 6 / 0 | resourceGroup | - | - | 0 |
+| 152 | `Microsoft.Network/virtualWans` | covered |  | `network/VirtualWan` | 0 / 6 / 0 | resourceGroup | - | - | 0 |
+| 153 | `Microsoft.Network/networkVirtualAppliances/inboundSecurityRules` | covered |  | `network/NetworkVirtualAppliancesInboundSecurityRule` | 0 / 7 / 0 | resourceGroup | - | - | 0 |
+| 154 | `Microsoft.Network/vpnGateways/natRules` | covered |  | `network/VpnGatewaysNatRule` | 0 / 7 / 0 | resourceGroup | - | - | 0 |
+| 155 | `Microsoft.Network/firewallPolicies/kubeSelectorGroups` | covered |  | `network/FirewallPoliciesKubeSelectorGroup` | 0 / 8 / 0 | resourceGroup | - | - | 0 |
+| 156 | `Microsoft.Network/networkManagers/ipamPools` | covered |  | `network/NetworkManagersIpamPool` | 0 / 8 / 0 | resourceGroup | - | - | 0 |
+| 157 | `Microsoft.Network/networkManagers/verifierWorkspaces/reachabilityAnalysisIntents` | covered |  | `network/NetworkManagersReachabilityAnalysisIntent` | 0 / 8 / 0 | resourceGroup | - | - | 0 |
+| 158 | `Microsoft.Network/networkManagers/securityUserConfigurations/ruleCollections/rules` | covered |  | `network/NetworkManagersSecurityUserRule` | 0 / 9 / 0 | resourceGroup | - | - | 0 |
+| 159 | `Microsoft.Network/virtualHubs/connectionPolicies` | covered |  | `network/VirtualHubsConnectionPolicy` | 0 / 11 / 0 | resourceGroup | - | - | 0 |
+| 160 | `Microsoft.Network/localNetworkGateways` | covered |  | `network/LocalNetworkGateway` | 0 / 12 / 0 | resourceGroup | - | - | 0 |
+| 161 | `Microsoft.Network/virtualHubs/routeMaps` | covered |  | `network/VirtualHubsRouteMap` | 0 / 12 / 0 | resourceGroup | - | - | 0 |
+| 162 | `Microsoft.Network/networkManagers/connectivityConfigurations` | covered |  | `network/NetworkManagersConnectivityConfiguration` | 0 / 13 / 0 | resourceGroup | - | - | 0 |
+| 163 | `Microsoft.Network/virtualHubs/bgpConnections` | covered |  | `network/VirtualHubsBgpConnection` | 0 / 13 / 0 | resourceGroup | - | - | 0 |
+| 164 | `Microsoft.Network/ExpressRoutePorts` | covered |  | `network/ExpressRoutePort` | 0 / 15 / 0 | resourceGroup | - | - | 0 |
+| 165 | `Microsoft.Network/networkVirtualAppliances/networkVirtualApplianceConnections` | covered |  | `network/NetworkVirtualAppliancesConnection` | 0 / 15 / 0 | resourceGroup | - | - | 0 |
+| 166 | `Microsoft.Network/expressRouteGateways/expressRouteConnections` | covered |  | `network/ExpressRouteGatewaysExpressRouteConnection` | 0 / 16 / 0 | resourceGroup | - | - | 0 |
 | 167 | `Microsoft.Network/privateDnsZones/A` | covered | `network/PrivateDnsZonesARecord` |  | 21 / 0 / 0 | resourceGroup | - | - | 0 |
 | 168 | `Microsoft.Network/privateDnsZones/AAAA` | covered | `network/PrivateDnsZonesAAAARecord` |  | 21 / 0 / 0 | resourceGroup | - | - | 0 |
 | 169 | `Microsoft.Network/privateDnsZones/CNAME` | covered | `network/PrivateDnsZonesCNAMERecord` |  | 21 / 0 / 0 | resourceGroup | - | - | 0 |
@@ -461,7 +461,7 @@ Generated: every resource of the two categories, by the order of the services in
 | 245 | `Microsoft.ContainerRegistry/registries/privateEndpointConnections` | covered |  | `containerregistry/RegistriesPrivateEndpointConnection` | 0 / 4 / 0 | resourceGroup | - | - | 0 |
 | 246 | `Microsoft.Billing/billingAccounts/billingSubscriptionAliases` | no kind |  |  | 0 / 0 / 17 | tenant | generator, tenant or subscription owner (as ASO's Alias) | S (17) | 0 |
 
-### security-adjacent: 93 resources (0 with no kind, 29 partly covered, 64 covered)
+### security-adjacent: 93 resources (30 with no kind, 23 partly covered, 40 covered)
 
 | # | Resource | Status | ASO | Ours | Attributes: official / ours / uncovered | Scope | Route | Size | AVMs |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- | ---: |
@@ -477,79 +477,79 @@ Generated: every resource of the two categories, by the order of the services in
 | 10 | `Microsoft.Network/securityPartnerProviders` | covered |  | `network/SecurityPartnerProvider` | 0 / 4 / 0 | resourceGroup | - | - | 0 |
 | 11 | `Microsoft.Network/networkSecurityPerimeters/profiles/accessRules` | covered |  | `network/NetworkSecurityPerimetersProfilesAccessRule` | 0 / 7 / 0 | resourceGroup | - | - | 0 |
 | 12 | `Microsoft.Network/ddosCustomPolicies` | covered |  | `network/DdosCustomPolicy` | 0 / 16 / 0 | resourceGroup | - | - | 0 |
-| 13 | `Microsoft.Security/settings` | partial, 2 of 2 missing |  | `security/Setting` | 0 / 0 / 2 | subscription | extend: newer API version or property config | S (2) | 0 |
-| 14 | `Microsoft.Security/privateLinks/privateEndpointConnections` | partial, 1 of 4 missing |  | `security/PrivateLinksPrivateEndpointConnection` | 0 / 3 / 1 | resourceGroup | extend: newer API version or property config | S (1) | 0 |
-| 15 | `Microsoft.Security/securityStandards` | partial, 1 of 6 missing |  | `security/SecurityStandard` | 0 / 5 / 1 | extension | extend: newer API version or property config | S (1) | 0 |
-| 16 | `Microsoft.Security/alertsSuppressionRules` | partial, 1 of 7 missing |  | `security/AlertsSuppressionRule` | 0 / 6 / 1 | subscription | extend: newer API version or property config | S (1) | 0 |
-| 17 | `Microsoft.Security/assessments/governanceAssignments` | partial, 1 of 10 missing |  | `security/AssessmentsGovernanceAssignment` | 0 / 9 / 1 | extension | extend: newer API version or property config | S (1) | 0 |
-| 18 | `Microsoft.Security/standardAssignments` | partial, 1 of 13 missing |  | `security/StandardAssignment` | 0 / 12 / 1 | extension | extend: newer API version or property config | S (1) | 0 |
-| 19 | `Microsoft.Security/governanceRules` | partial, 1 of 16 missing |  | `security/GovernanceRule` | 0 / 15 / 1 | extension | extend: newer API version or property config | S (1) | 0 |
-| 20 | `Microsoft.Security/iotSecuritySolutions` | partial, 4 of 16 missing |  | `security/IotSecuritySolution` | 0 / 12 / 4 | resourceGroup | extend: newer API version or property config | S (4) | 0 |
-| 21 | `Microsoft.Security/apiCollections` | covered |  | `security/ApiCollection` | 0 / 0 / 0 | extension | - | - | 0 |
-| 22 | `Microsoft.Security/pricings/securityOperators` | covered |  | `security/PricingsSecurityOperator` | 0 / 0 / 0 | subscription | - | - | 0 |
-| 23 | `Microsoft.Security/serverVulnerabilityAssessments` | covered |  | `security/ServerVulnerabilityAssessment` | 0 / 0 / 0 | extension | - | - | 0 |
-| 24 | `Microsoft.Security/advancedThreatProtectionSettings` | covered |  | `security/AdvancedThreatProtectionSetting` | 0 / 1 / 0 | extension | - | - | 0 |
-| 25 | `Microsoft.Security/autoProvisioningSettings` | covered |  | `security/AutoProvisioningSetting` | 0 / 1 / 0 | subscription | - | - | 0 |
-| 26 | `Microsoft.Security/sqlVulnerabilityAssessments` | covered |  | `security/SqlVulnerabilityAssessment` | 0 / 1 / 0 | extension | - | - | 0 |
-| 27 | `Microsoft.Security/dataScanners` | covered |  | `security/DataScanner` | 0 / 2 / 0 | extension | - | - | 0 |
-| 28 | `Microsoft.Security/serverVulnerabilityAssessmentsSettings` | covered |  | `security/ServerVulnerabilityAssessmentsSetting` | 0 / 2 / 0 | subscription | - | - | 0 |
-| 29 | `Microsoft.Security/sqlVulnerabilityAssessments/baselineRules` | covered |  | `security/SqlVulnerabilityAssessmentsBaselineRule` | 0 / 2 / 0 | extension | - | - | 0 |
-| 30 | `Microsoft.Security/workspaceSettings` | covered |  | `security/WorkspaceSetting` | 0 / 2 / 0 | subscription | - | - | 0 |
-| 31 | `Microsoft.Security/privateLinks` | covered |  | `security/PrivateLink` | 0 / 3 / 0 | resourceGroup | - | - | 0 |
-| 32 | `Microsoft.Security/sensitivitySettings` | covered |  | `security/SensitivitySetting` | 0 / 3 / 0 | tenant | - | - | 0 |
-| 33 | `Microsoft.Security/serviceEntitlementSettings` | covered |  | `security/ServiceEntitlementSetting` | 0 / 3 / 0 | resourceGroup | - | - | 0 |
-| 34 | `Microsoft.Security/applications` | covered |  | `security/Application` | 0 / 4 / 0 | extension,subscription | - | - | 0 |
-| 35 | `Microsoft.Security/serviceEntitlements` | covered |  | `security/ServiceEntitlement` | 0 / 4 / 0 | resourceGroup | - | - | 0 |
-| 36 | `Microsoft.Security/customRecommendations` | covered |  | `security/CustomRecommendation` | 0 / 7 / 0 | extension | - | - | 0 |
-| 37 | `Microsoft.Security/securityConnectors/devops/azureDevOpsOrgs` | covered |  | `security/SecurityConnectorsDevOpsAzureDevOpsOrg` | 0 / 7 / 0 | resourceGroup | - | - | 0 |
-| 38 | `Microsoft.Security/pricings` | covered |  | `security/Pricing` | 0 / 8 / 0 | extension | - | - | 0 |
-| 39 | `Microsoft.Security/securityConnectors/devops/azureDevOpsOrgs/projects` | covered |  | `security/SecurityConnectorsDevOpsAzureDevOpsProject` | 0 / 8 / 0 | resourceGroup | - | - | 0 |
-| 40 | `Microsoft.Security/securityContacts` | covered |  | `security/SecurityContact` | 0 / 8 / 0 | subscription | - | - | 0 |
-| 41 | `Microsoft.Security/batchPricings` | covered |  | `security/BatchPricing` | 0 / 9 / 0 | extension | - | - | 0 |
-| 42 | `Microsoft.Security/securityConnectors/devops` | covered |  | `security/SecurityConnectorsDevOpsConfiguration` | 0 / 9 / 0 | resourceGroup | - | - | 0 |
-| 43 | `Microsoft.Security/securityConnectors/devops/azureDevOpsOrgs/projects/repos` | covered |  | `security/SecurityConnectorsDevOpsAzureDevOpsRepo` | 0 / 9 / 0 | resourceGroup | - | - | 0 |
-| 44 | `Microsoft.Security/standards` | covered |  | `security/Standard` | 0 / 9 / 0 | resourceGroup | - | - | 0 |
-| 45 | `Microsoft.Security/defenderForStorageSettings` | covered |  | `security/DefenderForStorageSetting` | 0 / 10 / 0 | extension | - | - | 0 |
-| 46 | `Microsoft.Security/assignments` | covered |  | `security/Assignment` | 0 / 13 / 0 | resourceGroup | - | - | 0 |
-| 47 | `Microsoft.Security/deviceSecurityGroups` | covered |  | `security/DeviceSecurityGroup` | 0 / 15 / 0 | extension | - | - | 0 |
-| 48 | `Microsoft.Security/informationProtectionPolicies` | covered |  | `security/InformationProtectionPolicy` | 0 / 15 / 0 | extension | - | - | 0 |
-| 49 | `Microsoft.Security/assessmentMetadata` | covered |  | `security/AssessmentMetadata` | 0 / 18 / 0 | subscription | - | - | 0 |
-| 50 | `Microsoft.Security/locations/jitNetworkAccessPolicies` | covered |  | `security/JitNetworkAccessPolicy` | 0 / 19 / 0 | resourceGroup | - | - | 0 |
+| 13 | `Microsoft.Security/apiCollections` | no kind |  |  | 0 / 0 / 0 | extension | generator, arbitrary owner (as ASO's DiagnosticSetting) | S (0) | 0 |
+| 14 | `Microsoft.Security/pricings/securityOperators` | no kind |  |  | 0 / 0 / 0 | subscription | generator, tenant or subscription owner (as ASO's Alias) | S (0) | 0 |
+| 15 | `Microsoft.Security/serverVulnerabilityAssessments` | no kind |  |  | 0 / 0 / 0 | extension | generator, arbitrary owner (as ASO's DiagnosticSetting) | S (0) | 0 |
+| 16 | `Microsoft.Security/dataScanners` | no kind |  |  | 0 / 0 / 2 | extension | generator, arbitrary owner (as ASO's DiagnosticSetting) | S (2) | 0 |
+| 17 | `Microsoft.Security/sensitivitySettings` | no kind |  |  | 0 / 0 / 3 | tenant | generator, tenant or subscription owner (as ASO's Alias) | S (3) | 0 |
+| 18 | `Microsoft.Security/serviceEntitlementSettings` | no kind |  |  | 0 / 0 / 3 | resourceGroup | generator | S (3) | 0 |
+| 19 | `Microsoft.Security/applications` | no kind |  |  | 0 / 0 / 4 | extension,subscription | generator, arbitrary owner (several scopes, patch 0006) | S (4) | 0 |
+| 20 | `Microsoft.Security/serviceEntitlements` | no kind |  |  | 0 / 0 / 4 | resourceGroup | generator | S (4) | 0 |
+| 21 | `Microsoft.Security/batchPricings` | no kind |  |  | 0 / 0 / 9 | extension | generator, arbitrary owner (as ASO's DiagnosticSetting) | S (9) | 0 |
+| 22 | `Microsoft.Security/standards` | no kind |  |  | 0 / 0 / 9 | resourceGroup | generator | S (9) | 0 |
+| 23 | `Microsoft.Security/assessments/governanceAssignments` | no kind |  |  | 0 / 0 / 10 | extension | generator, arbitrary owner (as ASO's DiagnosticSetting) | S (10) | 0 |
+| 24 | `Microsoft.Security/assignments` | no kind |  |  | 0 / 0 / 13 | resourceGroup | generator | S (13) | 0 |
+| 25 | `Microsoft.Security/deviceSecurityGroups` | no kind |  |  | 0 / 0 / 15 | extension | generator, arbitrary owner (as ASO's DiagnosticSetting) | S (15) | 0 |
+| 26 | `Microsoft.Security/informationProtectionPolicies` | no kind |  |  | 0 / 0 / 15 | extension | generator, arbitrary owner (as ASO's DiagnosticSetting) | S (15) | 0 |
+| 27 | `Microsoft.Security/iotSecuritySolutions` | no kind |  |  | 0 / 0 / 16 | resourceGroup | generator | S (16) | 0 |
+| 28 | `Microsoft.Security/locations/jitNetworkAccessPolicies` | no kind |  |  | 0 / 0 / 19 | resourceGroup | generator | S (19) | 0 |
+| 29 | `Microsoft.Security/settings` | partial, 2 of 2 missing |  | `security/Setting` | 0 / 0 / 2 | subscription | extend: newer API version or property config | S (2) | 0 |
+| 30 | `Microsoft.Security/privateLinks/privateEndpointConnections` | partial, 1 of 4 missing |  | `security/PrivateLinksPrivateEndpointConnection` | 0 / 3 / 1 | resourceGroup | extend: newer API version or property config | S (1) | 0 |
+| 31 | `Microsoft.Security/securityStandards` | partial, 1 of 6 missing |  | `security/SecurityStandard` | 0 / 5 / 1 | extension | extend: newer API version or property config | S (1) | 0 |
+| 32 | `Microsoft.Security/alertsSuppressionRules` | partial, 1 of 7 missing |  | `security/AlertsSuppressionRule` | 0 / 6 / 1 | subscription | extend: newer API version or property config | S (1) | 0 |
+| 33 | `Microsoft.Security/standardAssignments` | partial, 1 of 13 missing |  | `security/StandardAssignment` | 0 / 12 / 1 | extension | extend: newer API version or property config | S (1) | 0 |
+| 34 | `Microsoft.Security/governanceRules` | partial, 1 of 16 missing |  | `security/GovernanceRule` | 0 / 15 / 1 | extension | extend: newer API version or property config | S (1) | 0 |
+| 35 | `Microsoft.Security/advancedThreatProtectionSettings` | covered |  | `security/AdvancedThreatProtectionSetting` | 0 / 1 / 0 | extension | - | - | 0 |
+| 36 | `Microsoft.Security/autoProvisioningSettings` | covered |  | `security/AutoProvisioningSetting` | 0 / 1 / 0 | subscription | - | - | 0 |
+| 37 | `Microsoft.Security/sqlVulnerabilityAssessments` | covered |  | `security/SqlVulnerabilityAssessment` | 0 / 1 / 0 | extension | - | - | 0 |
+| 38 | `Microsoft.Security/serverVulnerabilityAssessmentsSettings` | covered |  | `security/ServerVulnerabilityAssessmentsSetting` | 0 / 2 / 0 | subscription | - | - | 0 |
+| 39 | `Microsoft.Security/sqlVulnerabilityAssessments/baselineRules` | covered |  | `security/SqlVulnerabilityAssessmentsBaselineRule` | 0 / 2 / 0 | extension | - | - | 0 |
+| 40 | `Microsoft.Security/workspaceSettings` | covered |  | `security/WorkspaceSetting` | 0 / 2 / 0 | subscription | - | - | 0 |
+| 41 | `Microsoft.Security/privateLinks` | covered |  | `security/PrivateLink` | 0 / 3 / 0 | resourceGroup | - | - | 0 |
+| 42 | `Microsoft.Security/customRecommendations` | covered |  | `security/CustomRecommendation` | 0 / 7 / 0 | extension | - | - | 0 |
+| 43 | `Microsoft.Security/securityConnectors/devops/azureDevOpsOrgs` | covered |  | `security/SecurityConnectorsDevOpsAzureDevOpsOrg` | 0 / 7 / 0 | resourceGroup | - | - | 0 |
+| 44 | `Microsoft.Security/pricings` | covered |  | `security/Pricing` | 0 / 8 / 0 | extension | - | - | 0 |
+| 45 | `Microsoft.Security/securityConnectors/devops/azureDevOpsOrgs/projects` | covered |  | `security/SecurityConnectorsDevOpsAzureDevOpsProject` | 0 / 8 / 0 | resourceGroup | - | - | 0 |
+| 46 | `Microsoft.Security/securityContacts` | covered |  | `security/SecurityContact` | 0 / 8 / 0 | subscription | - | - | 0 |
+| 47 | `Microsoft.Security/securityConnectors/devops` | covered |  | `security/SecurityConnectorsDevOpsConfiguration` | 0 / 9 / 0 | resourceGroup | - | - | 0 |
+| 48 | `Microsoft.Security/securityConnectors/devops/azureDevOpsOrgs/projects/repos` | covered |  | `security/SecurityConnectorsDevOpsAzureDevOpsRepo` | 0 / 9 / 0 | resourceGroup | - | - | 0 |
+| 49 | `Microsoft.Security/defenderForStorageSettings` | covered |  | `security/DefenderForStorageSetting` | 0 / 10 / 0 | extension | - | - | 0 |
+| 50 | `Microsoft.Security/assessmentMetadata` | covered |  | `security/AssessmentMetadata` | 0 / 18 / 0 | subscription | - | - | 0 |
 | 51 | `Microsoft.Security/automations` | covered |  | `security/Automation` | 0 / 20 / 0 | resourceGroup | - | - | 0 |
 | 52 | `Microsoft.Security/assessments` | covered |  | `security/Assessment` | 0 / 36 / 0 | extension | - | - | 0 |
 | 53 | `Microsoft.Security/securityConnectors` | covered |  | `security/SecurityConnector` | 0 / 78 / 0 | resourceGroup | - | - | 0 |
-| 54 | `Microsoft.SecurityInsights/hunts/relations` | partial, 1 of 3 missing |  | `securityinsights/HuntsRelation` | 0 / 2 / 1 | extension | extend: newer API version or property config | S (1) | 0 |
-| 55 | `Microsoft.SecurityInsights/settings` | partial, 3 of 3 missing |  | `securityinsights/Setting` | 0 / 0 / 3 | extension | extend: newer API version or property config | S (3) | 0 |
-| 56 | `Microsoft.SecurityInsights/alertRules` | partial, 4 of 4 missing |  | `securityinsights/AlertRule` | 0 / 0 / 4 | extension | extend: newer API version or property config | S (4) | 0 |
-| 57 | `Microsoft.SecurityInsights/dataConnectors` | partial, 4 of 4 missing |  | `securityinsights/DataConnector` | 0 / 0 / 4 | extension | extend: newer API version or property config | S (4) | 0 |
-| 58 | `Microsoft.SecurityInsights/cases` | partial, 1 of 11 missing |  | `securityinsights/Case` | 0 / 10 / 1 | extension | extend: newer API version or property config | S (1) | 0 |
-| 59 | `Microsoft.SecurityInsights/hunts` | partial, 5 of 13 missing |  | `securityinsights/Hunt` | 0 / 8 / 5 | extension | extend: newer API version or property config | S (5) | 0 |
-| 60 | `Microsoft.SecurityInsights/automationRules` | partial, 1 of 14 missing |  | `securityinsights/AutomationRule` | 0 / 13 / 1 | extension | extend: newer API version or property config | S (1) | 0 |
-| 61 | `Microsoft.SecurityInsights/incidents` | partial, 5 of 16 missing |  | `securityinsights/Incident` | 0 / 11 / 5 | extension | extend: newer API version or property config | S (5) | 0 |
-| 62 | `Microsoft.SecurityInsights/metadata` | partial, 1 of 33 missing |  | `securityinsights/ContentMetadata` | 0 / 32 / 1 | extension | extend: newer API version or property config | S (1) | 0 |
-| 63 | `Microsoft.SecurityInsights/contentPackages` | partial, 1 of 37 missing |  | `securityinsights/ContentPackage` | 0 / 36 / 1 | extension | extend: newer API version or property config | S (1) | 0 |
-| 64 | `Microsoft.SecurityInsights/dataConnectorDefinitions` | partial, 1 of 38 missing |  | `securityinsights/DataConnectorDefinition` | 0 / 37 / 1 | extension | extend: newer API version or property config | S (1) | 0 |
-| 65 | `Microsoft.SecurityInsights/contentTemplates` | partial, 1 of 39 missing |  | `securityinsights/ContentTemplate` | 0 / 38 / 1 | extension | extend: newer API version or property config | S (1) | 0 |
-| 66 | `Microsoft.SecurityInsights/cases/comments` | covered |  | `securityinsights/CasesComment` | 0 / 1 / 0 | extension | - | - | 0 |
-| 67 | `Microsoft.SecurityInsights/workspaceManagerConfigurations` | covered |  | `securityinsights/WorkspaceManagerConfiguration` | 0 / 1 / 0 | extension | - | - | 0 |
-| 68 | `Microsoft.SecurityInsights/hunts/comments` | covered |  | `securityinsights/HuntsComment` | 0 / 2 / 0 | extension | - | - | 0 |
-| 69 | `Microsoft.SecurityInsights/incidents/comments` | covered |  | `securityinsights/IncidentsComment` | 0 / 2 / 0 | extension | - | - | 0 |
-| 70 | `Microsoft.SecurityInsights/incidents/relations` | covered |  | `securityinsights/IncidentsRelation` | 0 / 2 / 0 | extension | - | - | 0 |
-| 71 | `Microsoft.SecurityInsights/onboardingStates` | covered |  | `securityinsights/OnboardingState` | 0 / 2 / 0 | extension | - | - | 0 |
-| 72 | `Microsoft.SecurityInsights/workspaceManagerAssignments` | covered |  | `securityinsights/WorkspaceManagerAssignment` | 0 / 2 / 0 | extension | - | - | 0 |
-| 73 | `Microsoft.SecurityInsights/workspaceManagerMembers` | covered |  | `securityinsights/WorkspaceManagerMember` | 0 / 2 / 0 | extension | - | - | 0 |
-| 74 | `Microsoft.SecurityInsights/alertRules/actions` | covered |  | `securityinsights/AlertRulesAction` | 0 / 3 / 0 | extension | - | - | 0 |
-| 75 | `Microsoft.SecurityInsights/workspaceManagerGroups` | covered |  | `securityinsights/WorkspaceManagerGroup` | 0 / 3 / 0 | extension | - | - | 0 |
-| 76 | `Microsoft.SecurityInsights/fileImports` | covered |  | `securityinsights/FileImport` | 0 / 6 / 0 | extension | - | - | 0 |
-| 77 | `Microsoft.SecurityInsights/cases/relations` | covered |  | `securityinsights/CasesRelation` | 0 / 8 / 0 | extension | - | - | 0 |
-| 78 | `Microsoft.SecurityInsights/entityQueries` | covered |  | `securityinsights/EntityQuery` | 0 / 11 / 0 | extension | - | - | 0 |
-| 79 | `Microsoft.SecurityInsights/watchlists/watchlistItems` | covered |  | `securityinsights/WatchlistsWatchlistItem` | 0 / 11 / 0 | extension | - | - | 0 |
-| 80 | `Microsoft.SecurityInsights/incidents/tasks` | covered |  | `securityinsights/IncidentsTask` | 0 / 12 / 0 | extension | - | - | 0 |
-| 81 | `Microsoft.SecurityInsights/securityMLAnalyticsSettings` | covered |  | `securityinsights/SecurityMLAnalyticsSetting` | 0 / 16 / 0 | extension | - | - | 0 |
-| 82 | `Microsoft.SecurityInsights/sourcecontrols` | covered |  | `securityinsights/SourceControl` | 0 / 16 / 0 | extension | - | - | 0 |
-| 83 | `Microsoft.SecurityInsights/bookmarks` | covered |  | `securityinsights/Bookmark` | 0 / 17 / 0 | extension | - | - | 0 |
-| 84 | `Microsoft.SecurityInsights/watchlists` | covered |  | `securityinsights/Watchlist` | 0 / 22 / 0 | extension | - | - | 0 |
-| 85 | `Microsoft.SecurityInsights/threatIntelligence/indicators` | covered |  | `securityinsights/ThreatIntelligenceIndicator` | 0 / 39 / 0 | extension | - | - | 0 |
+| 54 | `Microsoft.SecurityInsights/cases/comments` | no kind |  |  | 0 / 0 / 1 | extension | generator, arbitrary owner (as ASO's DiagnosticSetting) | S (1) | 0 |
+| 55 | `Microsoft.SecurityInsights/hunts/comments` | no kind |  |  | 0 / 0 / 2 | extension | generator, arbitrary owner (as ASO's DiagnosticSetting) | S (2) | 0 |
+| 56 | `Microsoft.SecurityInsights/incidents/comments` | no kind |  |  | 0 / 0 / 2 | extension | generator, arbitrary owner (as ASO's DiagnosticSetting) | S (2) | 0 |
+| 57 | `Microsoft.SecurityInsights/incidents/relations` | no kind |  |  | 0 / 0 / 2 | extension | generator, arbitrary owner (as ASO's DiagnosticSetting) | S (2) | 0 |
+| 58 | `Microsoft.SecurityInsights/hunts/relations` | no kind |  |  | 0 / 0 / 3 | extension | generator, arbitrary owner (as ASO's DiagnosticSetting) | S (3) | 0 |
+| 59 | `Microsoft.SecurityInsights/fileImports` | no kind |  |  | 0 / 0 / 6 | extension | generator, arbitrary owner (as ASO's DiagnosticSetting) | S (6) | 0 |
+| 60 | `Microsoft.SecurityInsights/cases/relations` | no kind |  |  | 0 / 0 / 8 | extension | generator, arbitrary owner (as ASO's DiagnosticSetting) | S (8) | 0 |
+| 61 | `Microsoft.SecurityInsights/cases` | no kind |  |  | 0 / 0 / 11 | extension | generator, arbitrary owner (as ASO's DiagnosticSetting) | S (11) | 0 |
+| 62 | `Microsoft.SecurityInsights/entityQueries` | no kind |  |  | 0 / 0 / 11 | extension | generator, arbitrary owner (as ASO's DiagnosticSetting) | S (11) | 0 |
+| 63 | `Microsoft.SecurityInsights/incidents/tasks` | no kind |  |  | 0 / 0 / 12 | extension | generator, arbitrary owner (as ASO's DiagnosticSetting) | S (12) | 0 |
+| 64 | `Microsoft.SecurityInsights/hunts` | no kind |  |  | 0 / 0 / 13 | extension | generator, arbitrary owner (as ASO's DiagnosticSetting) | S (13) | 0 |
+| 65 | `Microsoft.SecurityInsights/incidents` | no kind |  |  | 0 / 0 / 16 | extension | generator, arbitrary owner (as ASO's DiagnosticSetting) | S (16) | 0 |
+| 66 | `Microsoft.SecurityInsights/bookmarks` | no kind |  |  | 0 / 0 / 17 | extension | generator, arbitrary owner (as ASO's DiagnosticSetting) | S (17) | 0 |
+| 67 | `Microsoft.SecurityInsights/threatIntelligence/indicators` | no kind |  |  | 0 / 0 / 39 | extension | generator, arbitrary owner (as ASO's DiagnosticSetting) | M (39) | 0 |
+| 68 | `Microsoft.SecurityInsights/settings` | partial, 3 of 3 missing |  | `securityinsights/Setting` | 0 / 0 / 3 | extension | extend: newer API version or property config | S (3) | 0 |
+| 69 | `Microsoft.SecurityInsights/alertRules` | partial, 4 of 4 missing |  | `securityinsights/AlertRule` | 0 / 0 / 4 | extension | extend: newer API version or property config | S (4) | 0 |
+| 70 | `Microsoft.SecurityInsights/dataConnectors` | partial, 4 of 4 missing |  | `securityinsights/DataConnector` | 0 / 0 / 4 | extension | extend: newer API version or property config | S (4) | 0 |
+| 71 | `Microsoft.SecurityInsights/automationRules` | partial, 1 of 14 missing |  | `securityinsights/AutomationRule` | 0 / 13 / 1 | extension | extend: newer API version or property config | S (1) | 0 |
+| 72 | `Microsoft.SecurityInsights/metadata` | partial, 1 of 33 missing |  | `securityinsights/ContentMetadata` | 0 / 32 / 1 | extension | extend: newer API version or property config | S (1) | 0 |
+| 73 | `Microsoft.SecurityInsights/contentPackages` | partial, 1 of 37 missing |  | `securityinsights/ContentPackage` | 0 / 36 / 1 | extension | extend: newer API version or property config | S (1) | 0 |
+| 74 | `Microsoft.SecurityInsights/dataConnectorDefinitions` | partial, 1 of 38 missing |  | `securityinsights/DataConnectorDefinition` | 0 / 37 / 1 | extension | extend: newer API version or property config | S (1) | 0 |
+| 75 | `Microsoft.SecurityInsights/contentTemplates` | partial, 1 of 39 missing |  | `securityinsights/ContentTemplate` | 0 / 38 / 1 | extension | extend: newer API version or property config | S (1) | 0 |
+| 76 | `Microsoft.SecurityInsights/workspaceManagerConfigurations` | covered |  | `securityinsights/WorkspaceManagerConfiguration` | 0 / 1 / 0 | extension | - | - | 0 |
+| 77 | `Microsoft.SecurityInsights/onboardingStates` | covered |  | `securityinsights/OnboardingState` | 0 / 2 / 0 | extension | - | - | 0 |
+| 78 | `Microsoft.SecurityInsights/workspaceManagerAssignments` | covered |  | `securityinsights/WorkspaceManagerAssignment` | 0 / 2 / 0 | extension | - | - | 0 |
+| 79 | `Microsoft.SecurityInsights/workspaceManagerMembers` | covered |  | `securityinsights/WorkspaceManagerMember` | 0 / 2 / 0 | extension | - | - | 0 |
+| 80 | `Microsoft.SecurityInsights/alertRules/actions` | covered |  | `securityinsights/AlertRulesAction` | 0 / 3 / 0 | extension | - | - | 0 |
+| 81 | `Microsoft.SecurityInsights/workspaceManagerGroups` | covered |  | `securityinsights/WorkspaceManagerGroup` | 0 / 3 / 0 | extension | - | - | 0 |
+| 82 | `Microsoft.SecurityInsights/watchlists/watchlistItems` | covered |  | `securityinsights/WatchlistsWatchlistItem` | 0 / 11 / 0 | extension | - | - | 0 |
+| 83 | `Microsoft.SecurityInsights/securityMLAnalyticsSettings` | covered |  | `securityinsights/SecurityMLAnalyticsSetting` | 0 / 16 / 0 | extension | - | - | 0 |
+| 84 | `Microsoft.SecurityInsights/sourcecontrols` | covered |  | `securityinsights/SourceControl` | 0 / 16 / 0 | extension | - | - | 0 |
+| 85 | `Microsoft.SecurityInsights/watchlists` | covered |  | `securityinsights/Watchlist` | 0 / 22 / 0 | extension | - | - | 0 |
 | 86 | `Microsoft.Purview/accounts` | partial, 1 of 9 missing |  | `purview/Account` | 0 / 8 / 1 | resourceGroup | extend: newer API version or property config | S (1) | 0 |
 | 87 | `Microsoft.Purview/accounts/privateEndpointConnections` | covered |  | `purview/AccountsPrivateEndpointConnection` | 0 / 4 / 0 | resourceGroup | - | - | 0 |
 | 88 | `Microsoft.Purview/accounts/kafkaConfigurations` | covered |  | `purview/AccountsKafkaConfiguration` | 0 / 8 / 0 | resourceGroup | - | - | 0 |
@@ -578,29 +578,29 @@ built or not and why: `docs/plan.md` f90 and f91 (2026-11-28).
 | ---: | --- | ---: | --- | ---: | --- | ---: |
 | 1 | `Microsoft.Resources/deployments` | 1 | `azurerm_resource_group_template_deployment` | 0 | true | 1 |
 | 2 | `Microsoft.Resources/deployments` | 1 | `azurerm_subscription_template_deployment` | 0 | true | 1 |
-| 3 | `Microsoft.Insights/components/analyticsItems` | 1 | `azurerm_application_insights_analytics_item` | 0 | true | 1 |
-| 4 | `Microsoft.Insights/components/myanalyticsItems` | 1 | `azurerm_application_insights_analytics_item` | 0 | true | 1 |
+| 3 | `Microsoft.Network/networkWatchers/packetCaptures` | 1 | `azurerm_virtual_machine_packet_capture` | 0 | false | 0 |
+| 4 | `Microsoft.Network/networkWatchers/packetCaptures` | 1 | `azurerm_virtual_machine_scale_set_packet_capture` | 0 | false | 0 |
 | 5 | `Microsoft.RecoveryServices/vaults/backupFabrics/protectionContainers` | 2 | `azurerm_backup_container_storage_account` | 1 | true | 1 |
-| 6 | `Microsoft.Storage/storageAccounts/blobServices/containers/immutabilityPolicies` | 2 | `azurerm_storage_container_immutability_policy` | 0 | true | 1 |
-| 7 | `Microsoft.RecoveryServices/vaults/backupFabrics/protectionContainers` | 2 | `azurerm_backup_protected_file_share` | 0 | true | 1 |
-| 8 | `Microsoft.RecoveryServices/vaults/replicationFabrics/replicationNetworks/replicationNetworkMappings` | 2 | `azurerm_site_recovery_network_mapping` | 0 | true | 1 |
-| 9 | `Microsoft.DBforMySQL/servers/databases` | 3 | `azurerm_mssql_database` | 4 | true | 1 |
-| 10 | `Microsoft.AppPlatform/Spring/apps` | 3 | `azurerm_spring_cloud_app` | 1 | true | 2 |
-| 11 | `Microsoft.EventGrid/domains/eventSubscriptions` | 3 | `azurerm_eventgrid_event_subscription` | 0 | true | 2 |
-| 12 | `Microsoft.EventGrid/domains/topics/eventSubscriptions` | 3 | `azurerm_eventgrid_event_subscription` | 0 | true | 2 |
-| 13 | `Microsoft.EventGrid/topics/eventSubscriptions` | 3 | `azurerm_eventgrid_event_subscription` | 0 | true | 2 |
-| 14 | `Microsoft.Cdn/profiles/endpoints/customDomains` | 3 | `azurerm_cdn_frontdoor_custom_domain` | 0 | true | 2 |
-| 15 | `Microsoft.AppPlatform/Spring/applicationAccelerators/customizedAccelerators` | 3 | `azurerm_spring_cloud_customized_accelerator` | 0 | true | 2 |
-| 16 | `Microsoft.AppPlatform/spring` | 3 | `azurerm_spring_cloud_service` | 0 | true | 2 |
-| 17 | `Microsoft.AzureStackHCI/virtualMachines/extensions` | 3 | `azurerm_virtual_machine_extension` | 0 | true | 2 |
-| 18 | `Microsoft.DataShare/accounts` | 3 | `azurerm_data_share_account` | 0 | true | 2 |
-| 19 | `Microsoft.Databricks/accessConnectors` | 3 | `azurerm_databricks_access_connector` | 0 | true | 2 |
-| 20 | `Microsoft.Databricks/workspaces` | 3 | `azurerm_databricks_workspace` | 0 | true | 2 |
-| 21 | `Microsoft.DeviceUpdate/accounts` | 3 | `azurerm_iothub_device_update_account` | 0 | true | 2 |
-| 22 | `Microsoft.DeviceUpdate/updateInstances` | 3 | `azurerm_iothub_device_update_instance` | 0 | true | 2 |
-| 23 | `Microsoft.DigitalTwins/digitalTwinsInstances` | 3 | `azurerm_digital_twins_instance` | 0 | true | 2 |
-| 24 | `Microsoft.FluidRelay/fluidRelayServers` | 3 | `azurerm_fluid_relay_server` | 0 | true | 2 |
-| 25 | `Microsoft.GuestConfiguration/guestConfigurationAssignments` | 3 | `azurerm_policy_virtual_machine_configuration_assignment` | 0 | true | 2 |
+| 6 | `Microsoft.Compute/virtualMachineScaleSets/virtualMachines/diagnosticRunCommands` | 2 | `azurerm_virtual_machine_run_command` | 0 | true | 2 |
+| 7 | `Microsoft.Compute/virtualMachineScaleSets/virtualMachines/runCommands` | 2 | `azurerm_virtual_machine_run_command` | 0 | true | 2 |
+| 8 | `Microsoft.RecoveryServices/vaults/backupFabrics/protectionContainers` | 2 | `azurerm_backup_protected_file_share` | 0 | true | 1 |
+| 9 | `Microsoft.RecoveryServices/vaults/replicationFabrics/replicationNetworks/replicationNetworkMappings` | 2 | `azurerm_site_recovery_network_mapping` | 0 | true | 1 |
+| 10 | `Microsoft.DevTestLab/labs/policysets/policies` | 2 | `azurerm_dev_test_policy` | 0 | true | 1 |
+| 11 | `Microsoft.DBforMySQL/servers/databases` | 3 | `azurerm_mssql_database` | 4 | true | 1 |
+| 12 | `Microsoft.AppPlatform/Spring/apps` | 3 | `azurerm_spring_cloud_app` | 1 | true | 2 |
+| 13 | `Microsoft.EventGrid/domains/eventSubscriptions` | 3 | `azurerm_eventgrid_event_subscription` | 0 | true | 2 |
+| 14 | `Microsoft.EventGrid/domains/topics/eventSubscriptions` | 3 | `azurerm_eventgrid_event_subscription` | 0 | true | 2 |
+| 15 | `Microsoft.EventGrid/topics/eventSubscriptions` | 3 | `azurerm_eventgrid_event_subscription` | 0 | true | 2 |
+| 16 | `Microsoft.Cdn/profiles/endpoints/customDomains` | 3 | `azurerm_cdn_frontdoor_custom_domain` | 0 | true | 2 |
+| 17 | `Microsoft.AppPlatform/Spring/applicationAccelerators/customizedAccelerators` | 3 | `azurerm_spring_cloud_customized_accelerator` | 0 | true | 2 |
+| 18 | `Microsoft.AppPlatform/spring` | 3 | `azurerm_spring_cloud_service` | 0 | true | 2 |
+| 19 | `Microsoft.AzureStackHCI/virtualMachines/extensions` | 3 | `azurerm_virtual_machine_extension` | 0 | true | 2 |
+| 20 | `Microsoft.DataShare/accounts` | 3 | `azurerm_data_share_account` | 0 | true | 2 |
+| 21 | `Microsoft.Databricks/accessConnectors` | 3 | `azurerm_databricks_access_connector` | 0 | true | 2 |
+| 22 | `Microsoft.Databricks/workspaces` | 3 | `azurerm_databricks_workspace` | 0 | true | 2 |
+| 23 | `Microsoft.DeviceUpdate/accounts` | 3 | `azurerm_iothub_device_update_account` | 0 | true | 2 |
+| 24 | `Microsoft.DeviceUpdate/updateInstances` | 3 | `azurerm_iothub_device_update_instance` | 0 | true | 2 |
+| 25 | `Microsoft.DigitalTwins/digitalTwinsInstances` | 3 | `azurerm_digital_twins_instance` | 0 | true | 2 |
 
-150 in all: [`upjet-gaps.csv`](upjet-gaps.csv).
+152 in all: [`upjet-gaps.csv`](upjet-gaps.csv).
 <!-- upjet-gaps:end -->

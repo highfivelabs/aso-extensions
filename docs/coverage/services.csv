@@ -149,7 +149,7 @@ Microsoft.HybridNetwork,17,0,0,173,0,0,173,0.0,0.0,100.0
 Microsoft.Impact,3,0,0,47,0,0,47,0.0,0.0,100.0
 Microsoft.ImportExport,1,0,0,57,0,0,57,0.0,0.0,100.0
 Microsoft.InfrastructureInsights.Admin,1,0,0,20,0,0,20,0.0,0.0,100.0
-Microsoft.Insights,28,13,11,552,400,98,54,72.5,17.8,9.8
+Microsoft.Insights,28,13,13,552,400,104,48,72.5,18.8,8.7
 Microsoft.IntegrationSpaces,5,0,0,27,0,0,27,0.0,0.0,100.0
 Microsoft.Intune,6,0,0,42,0,0,42,0.0,0.0,100.0
 Microsoft.IoTCentral,1,0,0,7,0,0,7,0.0,0.0,100.0
@@ -243,7 +243,7 @@ Microsoft.Sovereign,3,0,0,52,0,0,52,0.0,0.0,100.0
 Microsoft.Sql,93,28,40,539,240,165,134,44.5,30.6,24.9
 Microsoft.SqlVirtualMachine,3,0,0,116,0,0,116,0.0,0.0,100.0
 Microsoft.StandbyPool,2,0,0,20,0,0,20,0.0,0.0,100.0
-Microsoft.Storage,23,10,12,336,212,113,11,63.1,33.6,3.3
+Microsoft.Storage,23,10,13,336,212,116,8,63.1,34.5,2.4
 Microsoft.Storage.Admin,2,0,0,2,0,0,2,0.0,0.0,100.0
 Microsoft.StorageActions,1,0,0,15,0,0,15,0.0,0.0,100.0
 Microsoft.StorageCache,7,0,0,104,0,0,104,0.0,0.0,100.0

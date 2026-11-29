@@ -190,6 +190,36 @@ upstream's); the catalog's chart tests do that.
   other than virtual machines (file shares, SQL and SAP HANA in a VM), how
   long Azure takes (minutes), and Azure's exact error codes for these
   refusals (the codes are the fake's).
+- Application Insights Analytics items (`ComponentsAnalyticsItem`,
+  `pkg/fakecloud/arm/analyticsitems.go`, docs/plan.md f96), after the
+  2015-05-01 spec (`analyticsItems_API.json` and its examples). What the
+  fake shows: an item lives at `.../components/{c}/{analyticsItems|myanalyticsItems}/item`
+  and is named by `?id=` (Azure's GUID) or `?name=`; the component must
+  exist; a PUT needs a `Name`, a `Type` of query, function, folder or
+  recent, a function's `Properties.functionAlias` and the scope path's
+  `Scope`; without an `Id` it makes an item unless one of the same name and
+  type is there (409, or replaced with `overrideItem=true`); with an `Id`
+  it replaces that item (404 if none); a user's own items (`myanalyticsItems`)
+  are kept per bearer token, so another identity sees none of them. What it
+  cannot show: the queries running or Azure's checks of their text,
+  folders' contents, whether Azure refuses a second item of the same name
+  the same way, and Azure's error codes (the fake's).
+- Blob container immutability policies
+  (`StorageAccountsBlobServicesContainersImmutabilityPolicy`,
+  `pkg/fakecloud/arm/immutability.go`, docs/plan.md f96), after the
+  2026-09-01 spec (the `BlobContainers_*ImmutabilityPolicy` operations and
+  their examples). What the fake shows: a new ETag on every write (header
+  and body); If-Match honoured on a PUT and required on the DELETE and the
+  `lock` and `extend` actions (400 without, 412 on another ETag); a period
+  of at least a day and not both append-write settings; a locked policy
+  takes no PUT and no DELETE (409), only `extend`, to a period no shorter
+  and with the same append-write settings, and `extend` only on a locked
+  policy; the DELETE answers with the period 0 and the policy is gone. What
+  it cannot show: blobs (nothing is protected or expires, and a container
+  or account under a locked policy is deleted like any other, which Azure
+  refuses while unexpired blobs are there), the limit Azure puts on how
+  often a locked policy is extended, legal holds and version-level
+  immutability, and Azure's error codes (the fake's).
 - Management groups (`Microsoft.Management/managementGroups`, `.../subscriptions/<id>`,
   `.../settings/default`) are stored like any resource, plus a hierarchy: the
   tenant root (`/`) is always a valid parent; a group's `properties.details.parent.id`

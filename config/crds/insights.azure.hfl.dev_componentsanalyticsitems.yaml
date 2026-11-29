@@ -1,0 +1,238 @@
+---
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  annotations:
+    controller-gen.kubebuilder.io/version: v0.19.0
+  name: componentsanalyticsitems.insights.azure.hfl.dev
+spec:
+  group: insights.azure.hfl.dev
+  names:
+    categories:
+    - azure
+    - insights
+    - hfl
+    kind: ComponentsAnalyticsItem
+    listKind: ComponentsAnalyticsItemList
+    plural: componentsanalyticsitems
+    singular: componentsanalyticsitem
+  scope: Namespaced
+  versions:
+  - additionalPrinterColumns:
+    - jsonPath: .status.conditions[?(@.type=='Ready')].status
+      name: Ready
+      type: string
+    - jsonPath: .spec.scope
+      name: Scope
+      type: string
+    - jsonPath: .spec.type
+      name: Type
+      type: string
+    - jsonPath: .status.conditions[?(@.type=='Ready')].severity
+      name: Severity
+      type: string
+    - jsonPath: .status.conditions[?(@.type=='Ready')].reason
+      name: Reason
+      type: string
+    - jsonPath: .status.conditions[?(@.type=='Ready')].message
+      name: Message
+      type: string
+    name: v20150501
+    schema:
+      openAPIV3Schema:
+        description: |-
+          ComponentsAnalyticsItem is a saved Analytics query, function or folder of
+          an Application Insights component, shared (everyone with access to the
+          component sees it) or the user's own (the identity the operator calls
+          Azure as).
+          Written by hand (docs/plan.md f96): ARM keeps an item at
+          .../components/{component}/{analyticsItems|myanalyticsItems}/item and
+          names it by the query parameter id (which Azure assigns) or name, so no
+          generated kind can model it. Reconciled on ASO's generic reconciler with
+          ASO's ARM connection, with the credential ASO picks for the object.
+          - ARM URI: /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/microsoft.insights/components/{resourceName}/{scopePath}/item
+          - Spec: specification/applicationinsights, stable/2015-05-01, analyticsItems_API.json (AnalyticsItems_Put)
+        properties:
+          apiVersion:
+            description: |-
+              APIVersion defines the versioned schema of this representation of an object.
+              Servers should convert recognized schemas to the latest internal value, and
+              may reject unrecognized values.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
+            type: string
+          kind:
+            description: |-
+              Kind is a string value representing the REST resource this object represents.
+              Servers may infer this from the endpoint the client submits requests to.
+              Cannot be updated.
+              In CamelCase.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
+            type: string
+          metadata:
+            type: object
+          spec:
+            properties:
+              azureName:
+                description: |-
+                  AzureName: the item's name in the component (Azure's Name). Defaults
+                  to the object's name, written here when the object is first claimed.
+                type: string
+              content:
+                description: 'Content: the item''s text (the query or function body).'
+                type: string
+              functionAlias:
+                description: |-
+                  FunctionAlias: the name a function is called by in queries (Azure's
+                  Properties.functionAlias). Required for a function, allowed only for
+                  one.
+                type: string
+              owner:
+                description: |-
+                  Owner: the Application Insights component. Owner is expected to be a
+                  reference to an insights.azure.com/Component resource, or an ARM ID
+                  of a component.
+                properties:
+                  armId:
+                    pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                    type: string
+                  name:
+                    description: This is the name of the Kubernetes resource to reference.
+                    type: string
+                type: object
+                x-kubernetes-validations:
+                - message: set exactly one of name and armId
+                  rule: has(self.name) != has(self.armId)
+              scope:
+                default: shared
+                description: |-
+                  Scope: shared (the default: kept under the component's analyticsItems,
+                  seen by everyone with access to the component) or user (under
+                  myanalyticsItems: the own item of the identity the operator calls
+                  Azure as, which people in the portal do not see). Immutable.
+                enum:
+                - shared
+                - user
+                type: string
+              type:
+                description: |-
+                  Type: query (a saved query), function (a saved function, called by
+                  its functionAlias) or folder. Immutable.
+                enum:
+                - query
+                - function
+                - folder
+                type: string
+            required:
+            - owner
+            - type
+            type: object
+            x-kubernetes-validations:
+            - message: azureName is immutable
+              rule: '!has(oldSelf.azureName) || self.azureName == oldSelf.azureName'
+            - message: owner is immutable
+              rule: self.owner == oldSelf.owner
+            - message: 'scope is immutable: a shared item and a user''s own are different
+                items'
+              rule: self.scope == oldSelf.scope
+            - message: type is immutable
+              rule: self.type == oldSelf.type
+            - message: functionAlias is required for a function and allowed only for
+                one
+              rule: 'self.type == ''function'' ? has(self.functionAlias) && self.functionAlias
+                != '''' : !has(self.functionAlias)'
+          status:
+            description: ComponentsAnalyticsItem_STATUS is the item as Azure reports
+              it.
+            properties:
+              conditions:
+                description: 'Conditions: The observed state of the resource'
+                items:
+                  description: Condition defines an extension to status (an observation)
+                    of a resource
+                  properties:
+                    lastTransitionTime:
+                      description: LastTransitionTime is the last time the condition
+                        transitioned from one status to another.
+                      format: date-time
+                      type: string
+                    message:
+                      description: Message is a human readable message indicating
+                        details about the transition. This field may be empty.
+                      type: string
+                    observedGeneration:
+                      description: |-
+                        ObservedGeneration is the .metadata.generation that the condition was set based upon. For instance, if
+                        .metadata.generation is currently 12, but the .status.condition[x].observedGeneration is 9, the condition is out of date
+                        with respect to the current state of the instance.
+                      format: int64
+                      type: integer
+                    reason:
+                      description: |-
+                        Reason for the condition's last transition.
+                        Reasons are upper CamelCase (PascalCase) with no spaces. A reason is always provided, this field will not be empty.
+                      type: string
+                    severity:
+                      description: |-
+                        Severity with which to treat failures of this type of condition.
+                        For conditions which have positive polarity (Status == True is their normal/healthy state), this will be omitted when Status == True
+                        For conditions which have negative polarity (Status == False is their normal/healthy state), this will be omitted when Status == False.
+                        This is omitted in all cases when Status == Unknown
+                      type: string
+                    status:
+                      description: Status of the condition, one of True, False, or
+                        Unknown.
+                      type: string
+                    type:
+                      description: Type of condition.
+                      type: string
+                  required:
+                  - lastTransitionTime
+                  - reason
+                  - status
+                  - type
+                  type: object
+                type: array
+              content:
+                description: 'Content: the item''s text.'
+                type: string
+              credentialFrom:
+                description: |-
+                  CredentialFrom: for a user item, the credential (namespace/name of
+                  the Secret, or empty for the operator's own) the item was made with:
+                  a user item belongs to that identity, so another credential would
+                  see none of it. The reconciler refuses to go on when it changes.
+                type: string
+              functionAlias:
+                description: 'FunctionAlias: a function''s alias.'
+                type: string
+              id:
+                description: |-
+                  Id: the item's ID, which Azure assigns (also kept in the object's
+                  serviceoperator.azure.com/resource-id annotation, after the
+                  component's ID and the scope path).
+                type: string
+              name:
+                description: 'Name: the item''s name.'
+                type: string
+              scope:
+                description: 'Scope: shared or user.'
+                type: string
+              timeCreated:
+                description: 'TimeCreated: when the item was made (UTC).'
+                type: string
+              timeModified:
+                description: 'TimeModified: when the item was last changed (UTC).'
+                type: string
+              type:
+                description: 'Type: query, function or folder.'
+                type: string
+              version:
+                description: 'Version: the version of Azure''s data model for the
+                  item.'
+                type: string
+            type: object
+        type: object
+    served: true
+    storage: true
+    subresources:
+      status: {}

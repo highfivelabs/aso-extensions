@@ -341,6 +341,7 @@ resources:
 - hardwaresecuritymodules.azure.hfl.dev_cloudhsmclusters.yaml
 - hardwaresecuritymodules.azure.hfl.dev_cloudhsmclustersprivateendpointconnections.yaml
 - hardwaresecuritymodules.azure.hfl.dev_dedicatedhsms.yaml
+- insights.azure.hfl.dev_componentsanalyticsitems.yaml
 - insights.azure.hfl.dev_componentslinkedstorageaccounts.yaml
 - insights.azure.hfl.dev_componentsproactivedetectionconfigs.yaml
 - insights.azure.hfl.dev_guestdiagnosticsettings.yaml
@@ -694,6 +695,7 @@ resources:
 - storage.azure.hfl.dev_contextcachescontextcachecontainers.yaml
 - storage.azure.hfl.dev_storageaccountsadvancedplatformmetrics.yaml
 - storage.azure.hfl.dev_storageaccountsblobaccesspointconfigurations.yaml
+- storage.azure.hfl.dev_storageaccountsblobservicescontainersimmutabilitypolicies.yaml
 - storage.azure.hfl.dev_storageaccountsconnectors.yaml
 - storage.azure.hfl.dev_storageaccountsdatashares.yaml
 - storage.azure.hfl.dev_storageaccountsencryptionscopes.yaml

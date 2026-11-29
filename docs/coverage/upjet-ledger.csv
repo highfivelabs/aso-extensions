@@ -336,6 +336,8 @@ eventhub.azure.hfl.dev/NamespacesSchemaGroup,Microsoft.EventHub/namespaces/schem
 hardwaresecuritymodules.azure.hfl.dev/CloudHsmCluster,Microsoft.HardwareSecurityModules/cloudHsmClusters,conformance,,no Upjet resource,,,,,,,,
 hardwaresecuritymodules.azure.hfl.dev/CloudHsmClustersPrivateEndpointConnection,Microsoft.HardwareSecurityModules/cloudHsmClusters/privateEndpointConnections,conformance,,no Upjet resource,,,,,,,,
 hardwaresecuritymodules.azure.hfl.dev/DedicatedHsm,Microsoft.HardwareSecurityModules/dedicatedHSMs,conformance,azurerm_dedicated_hardware_security_module,false,0,0,0,0,0,0,0,agrees
+insights.azure.hfl.dev/ComponentsAnalyticsItem,Microsoft.Insights/components/analyticsItems,kind test,azurerm_application_insights_analytics_item,true,0,0,0,0,2,2,0,n/a (provider)
+insights.azure.hfl.dev/ComponentsAnalyticsItem,Microsoft.Insights/components/myanalyticsItems,kind test,azurerm_application_insights_analytics_item,true,0,0,0,0,2,2,0,n/a (provider)
 insights.azure.hfl.dev/ComponentsLinkedStorageAccount,Microsoft.Insights/components/linkedStorageAccounts,conformance,,no Upjet resource,,,,,,,,
 insights.azure.hfl.dev/ComponentsProactiveDetectionConfig,Microsoft.Insights/components/ProactiveDetectionConfigs,conformance,,no Upjet resource,,,,,,,,
 insights.azure.hfl.dev/GuestDiagnosticSetting,microsoft.insights/guestDiagnosticSettings,conformance,,no Upjet resource,,,,,,,,
@@ -686,6 +688,7 @@ storage.azure.hfl.dev/ContextCache,Microsoft.Storage/contextCaches,conformance,,
 storage.azure.hfl.dev/ContextCachesContextCacheContainer,Microsoft.Storage/contextCaches/contextCacheContainers,conformance,,no Upjet resource,,,,,,,,
 storage.azure.hfl.dev/StorageAccountsAdvancedPlatformMetric,Microsoft.Storage/storageAccounts/advancedPlatformMetrics,conformance,,no Upjet resource,,,,,,,,
 storage.azure.hfl.dev/StorageAccountsBlobAccessPointConfiguration,Microsoft.Storage/storageAccounts/blobAccessPointConfigurations,conformance,,no Upjet resource,,,,,,,,
+storage.azure.hfl.dev/StorageAccountsBlobServicesContainersImmutabilityPolicy,Microsoft.Storage/storageAccounts/blobServices/containers/immutabilityPolicies,kind test,azurerm_storage_container_immutability_policy,true,0,0,0,0,1,1,0,n/a (no provider path)
 storage.azure.hfl.dev/StorageAccountsConnector,Microsoft.Storage/storageAccounts/connectors,conformance,,no Upjet resource,,,,,,,,
 storage.azure.hfl.dev/StorageAccountsDataShare,Microsoft.Storage/storageAccounts/dataShares,conformance,,no Upjet resource,,,,,,,,
 storage.azure.hfl.dev/StorageAccountsEncryptionScope,Microsoft.Storage/storageAccounts/encryptionScopes,conformance,azurerm_storage_encryption_scope,true,0,1,0,0,0,1,1,n/a (no provider path)
