@@ -6,5 +6,6 @@
 # set is always "default" and has no GET or PUT. The resource is owned by the
 # resource above the pair (the lab), and its generated FixedSegments() puts
 # the pair back into the ARM ID. A name in braces ("locations={location}") is
-# read at run time from the spec property of that name.
+# read at run time from the spec property of that name, or from a dotted path
+# of them ("{operatorSpec.location}").
 labs/policysets=default/policies
