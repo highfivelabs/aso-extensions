@@ -24,6 +24,15 @@ func TestItemID(t *testing.T) {
 			t.Errorf("parseItemID(%q) = %q, %q, %v", got, c, id, err)
 		}
 	}
+	// A resource group or component whose name starts like a scope path is
+	// no scope segment.
+	odd := "/subscriptions/s/resourceGroups/myAnalyticsItems-rg/providers/Microsoft.Insights/components/analyticsItemsApp"
+	if c, id, err := parseItemID(odd + "/analyticsItems"); err != nil || c != odd || id != "" {
+		t.Errorf("parseItemID of a shared item under %s = %q, %q, %v", odd, c, id, err)
+	}
+	if c, id, err := parseItemID(odd + "/myanalyticsItems/x"); err != nil || c != odd || id != "x" {
+		t.Errorf("parseItemID of a user item under %s = %q, %q, %v", odd, c, id, err)
+	}
 	if _, _, err := parseItemID(component); err == nil {
 		t.Error("a component's ID parsed as an item's")
 	}

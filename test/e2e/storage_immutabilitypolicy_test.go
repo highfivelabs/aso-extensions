@@ -79,6 +79,28 @@ func TestImmutabilityPolicies(t *testing.T) {
 		t.Fatalf("both append-write settings: %v", err)
 	}
 
+	// An object whose resource-id annotation names another container's
+	// policy (set before the claim, with the finalizer, so the claim never
+	// runs) is refused: the target is always derived from the owner.
+	other := containerOf("other")
+	forged := policy("forged", "other", 7, true)
+	forged.Finalizers = []string{"serviceoperator.azure.com/finalizer"}
+	forged.Annotations = map[string]string{genruntime.ResourceIDAnnotation: draftID}
+	if err := k8s.Create(ctx, forged); err != nil {
+		t.Fatal(err)
+	}
+	eventually(t, timeout, "a forged resource-id refused", notReadyWith(forged, "is not its owner's immutability policy"))
+	if armFake.HasResource(draftID) || armFake.HasResource(other+"/immutabilityPolicies/default") {
+		t.Fatal("a policy was made through a forged resource-id")
+	}
+	if err := k8s.Delete(ctx, forged); err != nil {
+		t.Fatal(err)
+	}
+	if err := change(t, forged, func(p *st.StorageAccountsBlobServicesContainersImmutabilityPolicy) { p.Finalizers = nil }); err != nil {
+		t.Fatal(err)
+	}
+	eventually(t, timeout, "the forged object gone", gone(forged))
+
 	// Unlocked: made, changed with If-Match, deleted with If-Match.
 	drafts := policy("drafts", "drafts", 7, false)
 	if err := k8s.Create(ctx, drafts); err != nil {

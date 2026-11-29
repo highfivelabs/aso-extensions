@@ -33,6 +33,7 @@ import (
 	"github.com/Azure/azure-service-operator/v2/pkg/common/annotations"
 	"github.com/Azure/azure-service-operator/v2/pkg/genruntime"
 	"github.com/Azure/azure-service-operator/v2/pkg/genruntime/conditions"
+	"github.com/Azure/azure-service-operator/v2/pkg/genruntime/core"
 	"github.com/Azure/azure-service-operator/v2/pkg/outoftree"
 
 	ai "github.com/highfivelabs/aso-extensions/apis/insights/v20150501"
@@ -112,15 +113,16 @@ func ItemID(componentID, scope, id string) string {
 // parseItemID splits a recorded ID into the component's ARM ID and the
 // item's ID (empty when none was assigned yet).
 func parseItemID(recorded string) (componentID, id string, err error) {
-	lower := strings.ToLower(recorded)
-	for _, seg := range []string{"/myanalyticsitems", "/analyticsitems"} {
-		if i := strings.LastIndex(lower, seg); i > 0 {
-			rest := strings.TrimPrefix(recorded[i+len(seg):], "/")
-			if strings.Contains(rest, "/") {
-				break
-			}
-			return recorded[:i], rest, nil
-		}
+	segs := strings.Split(strings.TrimRight(recorded, "/"), "/")
+	isScope := func(seg string) bool {
+		return strings.EqualFold(seg, "analyticsItems") || strings.EqualFold(seg, "myanalyticsItems")
+	}
+	n := len(segs)
+	switch {
+	case n > 1 && isScope(segs[n-1]):
+		return strings.Join(segs[:n-1], "/"), "", nil
+	case n > 2 && isScope(segs[n-2]) && segs[n-1] != "":
+		return strings.Join(segs[:n-2], "/"), segs[n-1], nil
 	}
 	return "", "", eris.Errorf("%q is not an Analytics item ID", recorded)
 }
@@ -174,25 +176,51 @@ func (r *AnalyticsItemReconciler) componentID(ctx context.Context, item *ai.Comp
 // connection is ASO's ARM connection for the object, after ASO's check that
 // the component is in the credential's subscription. For a user item it
 // also checks that the credential is the one the item was made with.
-func (r *AnalyticsItemReconciler) connection(ctx context.Context, item *ai.ComponentsAnalyticsItem, componentID string, record bool) (*armraw.Client, error) {
+func (r *AnalyticsItemReconciler) connection(ctx context.Context, item *ai.ComponentsAnalyticsItem, componentID string, itemID string) (*armraw.Client, string, error) {
 	conn, err := r.ConnectionFactory(ctx, armraw.ConnectionObject{ARMOwnedMetaObject: item, Type: ResourceType, APIVersion: ai.APIVersion, AzureNameValue: item.AzureName()})
 	if err != nil {
-		return nil, err
+		return nil, "", err
 	}
 	if err := armraw.CheckSubscription(conn.SubscriptionID(), componentID); err != nil {
-		return nil, err
+		return nil, "", err
 	}
+	from := conn.CredentialFrom().String()
+	if scopeOf(item) == scopeUser && itemID != "" && item.Status.CredentialFrom != "" && item.Status.CredentialFrom != from {
+		err := eris.Errorf("this user item was made with the credential %q and the object now uses %q: a user item belongs to the identity that made it, which another credential cannot see", item.Status.CredentialFrom, from)
+		return nil, "", conditions.NewReadyConditionImpactingError(err, conditions.ConditionSeverityError, conditions.ReasonFailed)
+	}
+	c, err := armraw.For(conn.Client())
+	return c, from, err
+}
+
+// recordCredential notes, for a user item, the credential that made or
+// adopted it (after Azure has answered).
+func recordCredential(item *ai.ComponentsAnalyticsItem, from string) {
 	if scopeOf(item) == scopeUser {
-		from := conn.CredentialFrom().String()
-		switch {
-		case item.Status.CredentialFrom == "" && record:
-			item.Status.CredentialFrom = from
-		case item.Status.CredentialFrom != "" && item.Status.CredentialFrom != from:
-			err := eris.Errorf("this user item was made with the credential %q and the object now uses %q: a user item belongs to the identity that made it, which another credential cannot see", item.Status.CredentialFrom, from)
-			return nil, conditions.NewReadyConditionImpactingError(err, conditions.ConditionSeverityError, conditions.ReasonFailed)
-		}
+		item.Status.CredentialFrom = from
 	}
-	return armraw.For(conn.Client())
+}
+
+// ids is the component's ARM ID, derived from the resolved owner on every
+// call (as ASO's ARM reconciler derives its target), and the item's ID
+// recorded in the resource-id annotation; an annotation naming another
+// component or scope is refused.
+func (r *AnalyticsItemReconciler) ids(ctx context.Context, item *ai.ComponentsAnalyticsItem) (componentID, id string, err error) {
+	recorded, ok := resourceID(item)
+	if !ok || recorded == "" {
+		return "", "", eris.New("the Analytics item has no ID; it was not claimed")
+	}
+	if _, id, err = parseItemID(recorded); err != nil {
+		return "", "", conditions.NewReadyConditionImpactingError(err, conditions.ConditionSeverityError, conditions.ReasonFailed)
+	}
+	if componentID, err = r.componentID(ctx, item); err != nil {
+		return "", "", err
+	}
+	if !strings.EqualFold(recorded, ItemID(componentID, scopeOf(item), id)) {
+		err := eris.Errorf("the object's %s annotation %q is not an item of its owner %q in scope %s", genruntime.ResourceIDAnnotation, recorded, componentID, scopeOf(item))
+		return "", "", conditions.NewReadyConditionImpactingError(err, conditions.ConditionSeverityError, conditions.ReasonFailed)
+	}
+	return componentID, id, nil
 }
 
 // analyticsItem is an item as Azure sends and returns it.
@@ -266,16 +294,12 @@ func (r *AnalyticsItemReconciler) CreateOrUpdate(
 	if err != nil {
 		return ctrl.Result{}, err
 	}
-	recorded, ok := resourceID(item)
-	if !ok || recorded == "" {
-		return ctrl.Result{}, eris.New("the Analytics item has no ID; it was not claimed")
-	}
-	componentID, id, err := parseItemID(recorded)
+	componentID, id, err := r.ids(ctx, item)
 	if err != nil {
 		return ctrl.Result{}, err
 	}
 	scope := scopeOf(item)
-	client, err := r.connection(ctx, item, componentID, true)
+	client, from, err := r.connection(ctx, item, componentID, id)
 	if err != nil {
 		return ctrl.Result{}, err
 	}
@@ -299,6 +323,7 @@ func (r *AnalyticsItemReconciler) CreateOrUpdate(
 			id = current.ID
 			log.V(0).Info("Adopting the Analytics item of the same name", "id", id)
 			genruntime.AddAnnotation(item, genruntime.ResourceIDAnnotation, ItemID(componentID, scope, id))
+			recordCredential(item, from)
 		} else {
 			current = nil
 		}
@@ -322,6 +347,7 @@ func (r *AnalyticsItemReconciler) CreateOrUpdate(
 		return ctrl.Result{}, eris.New("Azure saved the Analytics item but returned no Id")
 	}
 	genruntime.AddAnnotation(item, genruntime.ResourceIDAnnotation, ItemID(componentID, scope, saved.ID))
+	recordCredential(item, from)
 	writeStatus(item, saved)
 	return ctrl.Result{}, nil
 }
@@ -333,32 +359,50 @@ func writeStatus(item *ai.ComponentsAnalyticsItem, current *analyticsItem) {
 	s.TimeCreated, s.TimeModified = current.TimeCreated, current.TimeModified
 }
 
-// Delete deletes the item by its ID, or by its name when no ID was
-// recorded; an item, or a component, Azure no longer has is deleted
-// already.
+// Delete deletes the item by its recorded ID. With none recorded (the
+// first PUT never succeeded), it deletes only an item of the spec's name
+// and type, by its ID: an item of the same name and another type is not
+// this object's. An item, or a component, Azure no longer has is deleted
+// already, and so is one whose component's object is gone (ASO deletes the
+// component, and its items with it).
 func (r *AnalyticsItemReconciler) Delete(ctx context.Context, log logr.Logger, _ record.EventRecorder, obj genruntime.MetaObject) (ctrl.Result, error) {
 	item, err := asItem(obj)
 	if err != nil {
 		return ctrl.Result{}, err
 	}
-	recorded, ok := resourceID(item)
-	if !ok || recorded == "" {
+	if recorded, ok := resourceID(item); !ok || recorded == "" {
 		return ctrl.Result{}, nil // never claimed, so never made
 	}
-	componentID, id, err := parseItemID(recorded)
+	if _, err := r.ResourceResolver.ResolveOwner(ctx, item); err != nil {
+		var notFound *core.ReferenceNotFound
+		if eris.As(err, &notFound) {
+			log.V(0).Info("The owning component's object is gone; leaving the item to the component's delete")
+			return ctrl.Result{}, nil
+		}
+	}
+	componentID, id, err := r.ids(ctx, item)
 	if err != nil {
 		return ctrl.Result{}, err
 	}
-	client, err := r.connection(ctx, item, componentID, false)
+	client, _, err := r.connection(ctx, item, componentID, id)
 	if err != nil {
 		return ctrl.Result{}, err
 	}
-	q := url.Values{}
-	if id != "" {
-		q.Set("id", id)
-	} else {
-		q.Set("name", item.AzureName())
+	if id == "" {
+		current, err := get(ctx, client, componentID, scopeOf(item), "", item.AzureName())
+		if err != nil {
+			if armraw.IsNotFound(err) {
+				return ctrl.Result{}, nil
+			}
+			return ctrl.Result{}, armraw.Classify(err, "looking for the Analytics item by name")
+		}
+		if current == nil || current.ID == "" || !strings.EqualFold(current.Type, item.Spec.Type) {
+			log.V(0).Info("No Analytics item of this name and type; nothing to delete")
+			return ctrl.Result{}, nil
+		}
+		id = current.ID
 	}
+	q := url.Values{"id": []string{id}}
 	log.V(0).Info("Deleting the Analytics item", "component", componentID, "id", id)
 	if _, err := client.Do(ctx, armraw.Request{Method: http.MethodDelete, Path: ItemID(componentID, scopeOf(item), "") + "/item", APIVersion: ai.APIVersion, Query: q}); err != nil {
 		if armraw.IsNotFound(err) {
@@ -375,21 +419,20 @@ func (r *AnalyticsItemReconciler) UpdateStatus(ctx context.Context, _ logr.Logge
 	if err != nil {
 		return err
 	}
-	recorded, ok := resourceID(item)
-	if !ok || recorded == "" {
-		return eris.New("the Analytics item has no ID; it was not claimed")
-	}
-	componentID, id, err := parseItemID(recorded)
+	componentID, id, err := r.ids(ctx, item)
 	if err != nil {
 		return err
 	}
-	client, err := r.connection(ctx, item, componentID, false)
+	client, _, err := r.connection(ctx, item, componentID, id)
 	if err != nil {
 		return err
 	}
 	current, err := get(ctx, client, componentID, scopeOf(item), id, item.AzureName())
 	if err != nil {
 		return armraw.Classify(err, "reading the Analytics item")
+	}
+	if current != nil && id == "" && !strings.EqualFold(current.Type, item.Spec.Type) {
+		current = nil
 	}
 	if current == nil {
 		err := eris.Errorf("the Analytics item %q does not exist in %s", item.AzureName(), componentID)

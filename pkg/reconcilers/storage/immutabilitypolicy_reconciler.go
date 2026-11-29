@@ -38,6 +38,7 @@ import (
 	"github.com/Azure/azure-service-operator/v2/pkg/common/annotations"
 	"github.com/Azure/azure-service-operator/v2/pkg/genruntime"
 	"github.com/Azure/azure-service-operator/v2/pkg/genruntime/conditions"
+	"github.com/Azure/azure-service-operator/v2/pkg/genruntime/core"
 	"github.com/Azure/azure-service-operator/v2/pkg/genruntime/retry"
 	"github.com/Azure/azure-service-operator/v2/pkg/outoftree"
 
@@ -151,6 +152,23 @@ func (r *ImmutabilityPolicyReconciler) containerID(ctx context.Context, p *polic
 	return id, nil
 }
 
+// policyID is the policy's ARM ID, derived from the resolved owner on every
+// call (as ASO's ARM reconciler derives its PUT target), never taken from
+// the object's resource-id annotation, which its writer may change: an
+// annotation that names another policy is refused.
+func (r *ImmutabilityPolicyReconciler) policyID(ctx context.Context, p *policyObject) (string, error) {
+	containerID, err := r.containerID(ctx, p)
+	if err != nil {
+		return "", err
+	}
+	id := PolicyID(containerID)
+	if recorded, ok := resourceID(p); ok && recorded != "" && !strings.EqualFold(recorded, id) {
+		err := eris.Errorf("the object's %s annotation %q is not its owner's immutability policy %q", genruntime.ResourceIDAnnotation, recorded, id)
+		return "", conditions.NewReadyConditionImpactingError(err, conditions.ConditionSeverityError, conditions.ReasonFailed)
+	}
+	return id, nil
+}
+
 func (r *ImmutabilityPolicyReconciler) client(ctx context.Context, p *policyObject, id string) (*armraw.Client, error) {
 	conn, err := r.ConnectionFactory(ctx, armraw.ConnectionObject{ARMOwnedMetaObject: p, Type: ResourceType, APIVersion: st.APIVersion, AzureNameValue: st.ImmutabilityPolicyName})
 	if err != nil {
@@ -247,9 +265,9 @@ func (r *ImmutabilityPolicyReconciler) CreateOrUpdate(
 	if err != nil {
 		return ctrl.Result{}, err
 	}
-	id, ok := resourceID(p)
-	if !ok || id == "" {
-		return ctrl.Result{}, eris.New("the immutability policy has no ARM ID; it was not claimed")
+	id, err := r.policyID(ctx, p)
+	if err != nil {
+		return ctrl.Result{}, err
 	}
 	c, err := r.client(ctx, p, id)
 	if err != nil {
@@ -339,9 +357,21 @@ func (r *ImmutabilityPolicyReconciler) Delete(ctx context.Context, log logr.Logg
 	if err != nil {
 		return ctrl.Result{}, err
 	}
-	id, ok := resourceID(p)
-	if !ok || id == "" {
+	if recorded, ok := resourceID(p); !ok || recorded == "" {
 		return ctrl.Result{}, nil // never claimed, so never made
+	}
+	if _, err := r.ResourceResolver.ResolveOwner(ctx, p); err != nil {
+		var notFound *core.ReferenceNotFound
+		if eris.As(err, &notFound) {
+			// The container's object is gone: ASO deletes the container, and
+			// the policy with it in Azure; nothing is sent from here.
+			log.V(0).Info("The owning container's object is gone; leaving the policy to the container's delete")
+			return ctrl.Result{}, nil
+		}
+	}
+	id, err := r.policyID(ctx, p)
+	if err != nil {
+		return ctrl.Result{}, err
 	}
 	c, err := r.client(ctx, p, id)
 	if err != nil {
@@ -381,9 +411,9 @@ func (r *ImmutabilityPolicyReconciler) UpdateStatus(ctx context.Context, _ logr.
 	if err != nil {
 		return err
 	}
-	id, ok := resourceID(p)
-	if !ok || id == "" {
-		return eris.New("the immutability policy has no ARM ID; it was not claimed")
+	id, err := r.policyID(ctx, p)
+	if err != nil {
+		return err
 	}
 	c, err := r.client(ctx, p, id)
 	if err != nil {
