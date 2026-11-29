@@ -8,8 +8,10 @@ package customizations
 
 import (
 	"context"
+	"crypto/sha256"
+	"encoding/hex"
+	"encoding/json"
 	"fmt"
-	"strconv"
 	"strings"
 
 	"github.com/go-logr/logr"
@@ -31,21 +33,29 @@ import (
 // every resync and every retry. These extensions make a deployment run its
 // template once per generation of its spec:
 //
-//   - ModifyARMResource tags the deployment record with the generation whose
-//     spec the PUT runs (GenerationTag). Azure keeps the tag on the record.
+//   - ModifyARMResource tags the deployment record with a hash of the spec
+//     the PUT runs (SpecTag; the Kubernetes spec without operatorSpec, which
+//     says where outputs go, not what runs). Azure keeps the tag on the
+//     record. A hash rather than the generation, because an object made
+//     again with the same name (generation 1 again) over a record an earlier
+//     object left (detach-on-delete, a cluster migration, a restore) is then
+//     right both ways: the same spec does not run again, another spec runs.
 //   - PreReconcileCheck reads the record (ASO has just read it again) and
-//     sends no PUT when it holds a finished run of the current generation:
+//     sends no PUT when it holds a finished run of the current spec:
 //     succeeded (postponed: the resync, an operator restart and a record
 //     pruned from the history, for which ASO keeps the last status, do not
 //     run it again) or failed (held on the Ready condition, fatal, until the
 //     spec changes). To run the same template again, change the spec: a
 //     tag, for example. The record, not the Ready condition, is what it
 //     reads: ASO replaces the whole status with the record before the check.
+//   - ExportOnPostpone (patch 0063) has ASO write the operatorSpec ConfigMaps
+//     and Secrets on a postponed reconcile too, from the record just read, so
+//     a write that failed after the run is retried without running again.
 //   - ClassifyError makes a failed run fatal (DeploymentFailed, and a
 //     template Azure refuses at validation), so ASO's backoff does not retry
 //     it. Errors at submission that a retry can fix (throttling, a conflict,
 //     another operation in progress, a server error) stay retryable, and
-//     leave the record's tag at the generation before, so the check lets
+//     leave the record's tag at the spec before, so the check lets
 //     the retry go ahead.
 //
 // The refusals that need no code (mode Complete, onErrorDeployment, a
@@ -53,15 +63,36 @@ import (
 // (generator/kind-cel-rules.txt).
 
 var (
-	_ extensions.ARMResourceModifier      = &TemplateDeploymentExtension{}
-	_ extensions.PreReconciliationChecker = &TemplateDeploymentExtension{}
-	_ extensions.ErrorClassifier          = &TemplateDeploymentExtension{}
+	_ extensions.ARMResourceModifier        = &TemplateDeploymentExtension{}
+	_ extensions.PreReconciliationChecker   = &TemplateDeploymentExtension{}
+	_ extensions.ErrorClassifier            = &TemplateDeploymentExtension{}
+	_ extensions.PostponedReconcileExporter = &TemplateDeploymentExtension{}
 )
 
-// GenerationTag is the tag on a deployment record that names the generation
-// of the object's spec its last run ran. A tag of the same name in the spec
-// is replaced.
-const GenerationTag = "aso-extensions-generation"
+// SpecTag is the tag on a deployment record that holds the hash of the spec
+// its last run ran (SpecHash). A tag of the same name in the spec is
+// replaced.
+const SpecTag = "aso-extensions-spec"
+
+// SpecHash is the hash of what a deployment's PUT runs: its spec without
+// operatorSpec, as JSON (Go writes map keys sorted, struct fields in order,
+// and leaves out empty optional fields), SHA-256, the first 32 hex digits.
+func SpecHash(spec *v20250401.TemplateDeployment_Spec) (string, error) {
+	run := *spec
+	run.OperatorSpec = nil
+	b, err := json.Marshal(&run)
+	if err != nil {
+		return "", eris.Wrap(err, "hashing the deployment's spec")
+	}
+	sum := sha256.Sum256(b)
+	return hex.EncodeToString(sum[:])[:32], nil
+}
+
+// ExportOnPostpone writes the outputs' ConfigMaps and Secrets on a
+// postponed reconcile (patch 0063).
+func (extension *TemplateDeploymentExtension) ExportOnPostpone() bool {
+	return true
+}
 
 // heldFailure starts the Ready message of a failed run the checker holds.
 const heldFailure = "the template's run failed and is not run again until the spec changes"
@@ -80,10 +111,18 @@ func (extension *TemplateDeploymentExtension) ModifyARMResource(
 	if !ok {
 		return nil, eris.Errorf("cannot run on unknown ARM spec type %T", armObj.Spec())
 	}
+	deployment, ok := obj.(*v20250401.TemplateDeployment)
+	if !ok {
+		return nil, eris.Errorf("cannot run on unknown resource type %T", obj)
+	}
+	hash, err := SpecHash(&deployment.Spec)
+	if err != nil {
+		return nil, err
+	}
 	if spec.Tags == nil {
 		spec.Tags = map[string]string{}
 	}
-	spec.Tags[GenerationTag] = strconv.FormatInt(obj.GetGeneration(), 10)
+	spec.Tags[SpecTag] = hash
 	return armObj, nil
 }
 
@@ -101,15 +140,19 @@ func (extension *TemplateDeploymentExtension) PreReconcileCheck(
 	if !ok {
 		return extensions.PreReconcileCheckResult{}, eris.Errorf("cannot run on unknown resource type %T", obj)
 	}
-	decision, err := templateRunDecision(deployment.GetGeneration(), &deployment.Status)
+	hash, err := SpecHash(&deployment.Spec)
+	if err != nil {
+		return extensions.PreReconcileCheckResult{}, err
+	}
+	decision, err := templateRunDecision(hash, &deployment.Status)
 	switch decision {
 	case runPostpone:
-		log.V(1).Info("Template already run for this generation; not running it again", "generation", deployment.GetGeneration())
+		log.V(1).Info("Template already run for this spec; not running it again", "spec", hash)
 		return extensions.PostponeReconcile(), nil
 	case runHoldFailure:
 		return extensions.PreReconcileCheckResult{}, err
 	case runWait:
-		return extensions.BlockReconcile(fmt.Sprintf("a run of generation %d is still in progress", deployment.GetGeneration())), nil
+		return extensions.BlockReconcile(fmt.Sprintf("a run of this spec (%s) is still in progress", hash)), nil
 	default:
 		return extensions.ProceedWithReconcile(), nil
 	}
@@ -124,10 +167,10 @@ const (
 	runWait
 )
 
-// templateRunDecision is what PreReconcileCheck does for an object of the
-// given generation whose deployment record is status.
-func templateRunDecision(generation int64, status *v20250401.TemplateDeployment_STATUS) (runDecision, error) {
-	if status == nil || status.Tags[GenerationTag] != strconv.FormatInt(generation, 10) {
+// templateRunDecision is what PreReconcileCheck does for an object whose
+// spec hashes to hash and whose deployment record is status.
+func templateRunDecision(hash string, status *v20250401.TemplateDeployment_STATUS) (runDecision, error) {
+	if status == nil || status.Tags[SpecTag] != hash {
 		return runProceed, nil
 	}
 	state := ""
@@ -148,7 +191,7 @@ func templateRunDecision(generation int64, status *v20250401.TemplateDeployment_
 				detail = *m
 			}
 		}
-		cause := eris.Errorf("%s (generation %d, %s): %s", heldFailure, generation, reason, detail)
+		cause := eris.Errorf("%s (spec %s, %s): %s", heldFailure, hash, reason, detail)
 		return runHoldFailure, conditions.NewReadyConditionImpactingError(
 			cause,
 			conditions.ConditionSeverityError,
@@ -156,7 +199,7 @@ func templateRunDecision(generation int64, status *v20250401.TemplateDeployment_
 	case "":
 		return runProceed, nil
 	default:
-		// Accepted, Running and the like: a run of this generation that ASO
+		// Accepted, Running and the like: a run of this spec that ASO
 		// is not polling (its poller lost); wait for it to finish.
 		return runWait, nil
 	}

@@ -62,6 +62,31 @@ func (a *ARM) DeploymentRuns(id string) int {
 	return a.deploymentRuns[strings.ToLower(id)]
 }
 
+// SetDeploymentOutput sets the output name of the deployment id's record to
+// value without a run (for tests: a record that changed after its run, such
+// as one whose outputs a test reads only later). It is false when id holds
+// no record.
+func (a *ARM) SetDeploymentOutput(id, name string, value any) bool {
+	a.mu.Lock()
+	defer a.mu.Unlock()
+	res, ok := a.resources[strings.ToLower(id)]
+	if !ok || !deploymentID.MatchString(id) {
+		return false
+	}
+	props, _ := (*res)["properties"].(map[string]any)
+	if props == nil {
+		props = map[string]any{}
+		(*res)["properties"] = props
+	}
+	outputs, _ := props["outputs"].(map[string]any)
+	if outputs == nil {
+		outputs = map[string]any{}
+		props["outputs"] = outputs
+	}
+	outputs[name] = map[string]any{"type": "String", "value": value}
+	return true
+}
+
 // checkDeployment runs a deployment's template, or refuses it; code is ""
 // when id is no deployment or its run succeeded, and body is then the record
 // to keep.

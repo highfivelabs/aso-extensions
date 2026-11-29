@@ -759,7 +759,8 @@ upstream's); the catalog's chart tests do that.
 - Template deployments (`Microsoft.Resources/deployments`, 2025-04-01;
   `pkg/fakecloud/arm/deployments.go`). Every PUT is a run, counted per
   deployment (`DeploymentRuns`, which the tests read to show the template
-  does not run again on a resync). A PUT needs a mode and exactly one of
+  does not run again on a resync), and a test can set an output on a
+  record without a run (`SetDeploymentOutput`). A PUT needs a mode and exactly one of
   `template` and `templateLink` (400 `InvalidRequestContent`); away from a
   resource group it needs a location (400 `LocationRequired`) and may not
   be Complete; `templateLink.id` names a template spec version the fake

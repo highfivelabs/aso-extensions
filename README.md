@@ -451,13 +451,14 @@ what a stack cannot do. Its guardrails (`docs/plan.md` f99):
 
 - **The template runs once per change of the spec.** A deployment's PUT
   runs its template, and ASO PUTs on every resync. Each PUT tags the
-  deployment record with the object's generation
-  (`aso-extensions-generation`); once the record holds a finished run of
-  that generation, succeeded or failed, the resync, a restart of the
-  manager and a record pruned from the history (Azure keeps 800 per scope)
-  send no PUT. To run the same template again, change the spec:
-  a tag such as `rerun: "2"` is enough. An annotation is not: it does not
-  change the generation.
+  deployment record with a hash of the spec (`aso-extensions-spec`; the
+  spec without `operatorSpec`); once the record holds a finished run of
+  that spec, succeeded or failed, the resync, a restart of the manager, a
+  record pruned from the history (Azure keeps 800 per scope) and an object
+  made again with the same spec (after `detach-on-delete`, a migration or
+  a restore) send no PUT. To run the same template again, change the spec:
+  a tag such as `rerun: "2"` is enough. An annotation is not, nor is a
+  change to `operatorSpec`.
 - **A failed run is not retried.** `DeploymentFailed` and a template Azure
   refuses at validation are fatal on the Ready condition; the run waits for
   a spec change. Throttling, conflicts and server errors at submission
@@ -477,7 +478,9 @@ what a stack cannot do. Its guardrails (`docs/plan.md` f99):
   (`reference.keyVault.reference`, `secretName`). `debugSetting` writes
   the request and response, parameters included, into the deployment's
   operations.
-- **Outputs** are in `status.properties.outputs` (secure outputs never are;
+- **Outputs** are written on every reconcile, a run or not, so a ConfigMap
+  or Secret that could not be written after a run is written later without
+  running the template again. They are in `status.properties.outputs` (secure outputs never are;
   Azure does not return them), and into a ConfigMap or Secret with
   `operatorSpec.configMapExpressions` or `secretExpressions`, for example
   `value: string(self.status.properties.outputs.endpoint.value)` (patch

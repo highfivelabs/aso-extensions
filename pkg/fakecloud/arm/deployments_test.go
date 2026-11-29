@@ -4,6 +4,7 @@
 package arm
 
 import (
+	"fmt"
 	"net/http"
 	"strings"
 	"testing"
@@ -86,6 +87,17 @@ func TestTemplateDeployments(t *testing.T) {
 	}
 	if !a.HasResource(identity) || !a.HasResource(dep+"d") {
 		t.Errorf("Complete deleted what the template names, or a deployment")
+	}
+
+	// A test can change a record's outputs without a run.
+	if !a.SetDeploymentOutput(dep+"d", "later", "now") || a.DeploymentRuns(dep+"d") != 2 {
+		t.Errorf("SetDeploymentOutput: not set, or counted as a run")
+	}
+	if r, _ := a.Resource(dep + "d"); !strings.Contains(fmt.Sprint(r["properties"]), "later") {
+		t.Errorf("SetDeploymentOutput: the record has no output later: %v", r)
+	}
+	if a.SetDeploymentOutput(dep+"none", "x", "y") {
+		t.Errorf("SetDeploymentOutput set an output on no record")
 	}
 
 	// DELETE removes the record, not what the run made.

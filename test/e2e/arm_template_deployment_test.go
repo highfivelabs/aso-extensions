@@ -79,8 +79,8 @@ func TestTemplateDeployment(t *testing.T) {
 	}
 	expectResource(t, depID+"run", func(r map[string]any) error {
 		tags, _ := r["tags"].(map[string]any)
-		if tags["aso-extensions-generation"] != "1" || tags["rerun"] != "1" {
-			return fmt.Errorf("the record's tags: %v, want the generation and the spec's", tags)
+		if len(fmt.Sprint(tags["aso-extensions-spec"])) != 32 || tags["rerun"] != "1" {
+			return fmt.Errorf("the record's tags: %v, want the spec's hash, and the spec's own", tags)
 		}
 		return nil
 	})
@@ -97,6 +97,107 @@ func TestTemplateDeployment(t *testing.T) {
 		}
 		return nil
 	})
+
+	// An output the ConfigMap cannot be written from yet (the expression
+	// fails: an Error, which ASO does not retry), then can: the next
+	// reconcile, postponed, writes it (patch 0063), with no second run. The
+	// reconcile is started by a change of the per-resource credential
+	// annotation, to a copy of the namespace's credential; ASO's predicate
+	// takes any change of it (reconcile-policy would pass through skip,
+	// whose watch writes the ConfigMap itself).
+	late := templateDeployment(ns, "late", map[string]any{
+		"owner":      rgOwner,
+		"properties": map[string]any{"mode": "Incremental", "template": map[string]any{"resources": []any{}}},
+		"operatorSpec": map[string]any{"configMapExpressions": []any{map[string]any{
+			"name": "late-outputs", "key": "late", "value": "string(self.status.properties.outputs.late.value)",
+		}}},
+	})
+	if err := k8s.Create(ctx, late); err != nil {
+		t.Fatal(err)
+	}
+	eventually(t, timeout, "the late output's write failing", notReadyUnstructured(late, "late"))
+	if !armFake.SetDeploymentOutput(depID+"late", "late", "now") {
+		t.Fatal("no record for the late deployment")
+	}
+	secret(t, ns, "late-credential", map[string]string{"AZURE_SUBSCRIPTION_ID": subID, "AZURE_TENANT_ID": tenantID, "AZURE_CLIENT_ID": clientA})
+	setAnnotation(t, late, "serviceoperator.azure.com/credential-from", "late-credential")
+	eventually(t, timeout, "the late output in a ConfigMap", func() error {
+		cm := &corev1.ConfigMap{}
+		if err := k8s.Get(ctx, client.ObjectKey{Namespace: ns, Name: "late-outputs"}, cm); err != nil {
+			return err
+		}
+		if cm.Data["late"] != "now" {
+			return fmt.Errorf("ConfigMap data: %v", cm.Data)
+		}
+		return nil
+	})
+	eventually(t, timeout, "late TemplateDeployment Ready", readyUnstructured(late))
+	if got := armFake.DeploymentRuns(depID + "late"); got != 1 {
+		t.Fatalf("runs of the late deployment: %d, want 1 (writing the ConfigMap ran the template again)", got)
+	}
+
+	// Objects made again with the same name, over the record an earlier
+	// object left (detach-on-delete, as a cluster migration does): another
+	// spec runs, though its generation is 1 again; the same spec does not
+	// run again.
+	madeID := func(name string) string {
+		return rgID + "/providers/Microsoft.ManagedIdentity/userAssignedIdentities/" + name
+	}
+	makes := func(name string) map[string]any {
+		return map[string]any{"owner": rgOwner, "properties": map[string]any{"mode": "Incremental", "template": map[string]any{
+			"resources": []any{map[string]any{"type": "Microsoft.ManagedIdentity/userAssignedIdentities", "apiVersion": "2023-01-31", "name": name, "location": "westus"}},
+		}}}
+	}
+	first := templateDeployment(ns, "again", makes("first"))
+	first.SetAnnotations(map[string]string{"serviceoperator.azure.com/reconcile-policy": "detach-on-delete"})
+	if err := k8s.Create(ctx, first); err != nil {
+		t.Fatal(err)
+	}
+	eventually(t, timeout, "first TemplateDeployment Ready", readyUnstructured(first))
+	if err := k8s.Delete(ctx, first); err != nil {
+		t.Fatal(err)
+	}
+	eventually(t, timeout, "first TemplateDeployment gone", func() error {
+		err := k8s.Get(ctx, client.ObjectKeyFromObject(first), templateDeployment(ns, "again", nil))
+		if errors.IsNotFound(err) {
+			return nil
+		}
+		return fmt.Errorf("still there: %w", err)
+	})
+	if !armFake.HasResource(depID + "again") {
+		t.Fatal("detach-on-delete deleted the record")
+	}
+	second := templateDeployment(ns, "again", makes("second"))
+	if err := k8s.Create(ctx, second); err != nil {
+		t.Fatal(err)
+	}
+	eventually(t, timeout, "second TemplateDeployment Ready", readyUnstructured(second))
+	if got := armFake.DeploymentRuns(depID + "again"); got != 2 {
+		t.Fatalf("runs over the earlier object's record: %d, want 2 (the new object's spec did not run)", got)
+	}
+	if !armFake.HasResource(madeID("second")) {
+		t.Errorf("the second object's template made nothing")
+	}
+	second.SetAnnotations(nil)
+	setAnnotation(t, second, "serviceoperator.azure.com/reconcile-policy", "detach-on-delete")
+	if err := k8s.Delete(ctx, second); err != nil {
+		t.Fatal(err)
+	}
+	eventually(t, timeout, "second TemplateDeployment gone", func() error {
+		err := k8s.Get(ctx, client.ObjectKeyFromObject(second), templateDeployment(ns, "again", nil))
+		if errors.IsNotFound(err) {
+			return nil
+		}
+		return fmt.Errorf("still there: %w", err)
+	})
+	third := templateDeployment(ns, "again", makes("second"))
+	if err := k8s.Create(ctx, third); err != nil {
+		t.Fatal(err)
+	}
+	eventually(t, timeout, "third TemplateDeployment Ready", readyUnstructured(third))
+	if got := armFake.DeploymentRuns(depID + "again"); got != 2 {
+		t.Fatalf("runs after the same spec made again: %d, want 2 (it ran again)", got)
+	}
 
 	// A reconcile with no change of spec, as a resync: ASO's predicate starts
 	// one when reconcile-policy goes to or from skip. The status is read
