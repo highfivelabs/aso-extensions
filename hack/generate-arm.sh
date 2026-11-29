@@ -65,6 +65,9 @@ export ASO_GENERATOR_RESOURCES="$(sed -e 's/#.*//' -e 's/[[:space:]]//g' generat
 export ASO_GENERATOR_NAMED_TARGET_FROM_ANY=1
 # One resource per member of a listed union (patch 0020; generator/split-oneof.txt).
 export ASO_GENERATOR_SPLIT_ONEOF="$(sed -e 's/#.*//' -e 's/[[:space:]]//g' generator/split-oneof.txt | grep . | paste -sd, -)"
+# CEL rules on chosen kinds, for what a kind refuses outright (patch 0060;
+# generator/kind-cel-rules.txt).
+export ASO_GENERATOR_KIND_CEL_RULES="${REPO_ROOT}/generator/kind-cel-rules.txt"
 
 rm -rf apis/arm pkg/controllers/arm_resources_gen.go generator/reports
 mkdir -p generator/reports/fragments
