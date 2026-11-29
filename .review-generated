@@ -24,7 +24,11 @@ apis/arm/managedidentity/*
 apis/arm/operationsmanagement/*
 apis/arm/policyinsights/*
 apis/arm/purview/*
-apis/arm/resources/*
+apis/arm/resources/v20220201/*
+apis/arm/resources/v20230801/*
+apis/arm/resources/v20250401/*
+apis/arm/resources/v20250701/*
+apis/arm/resources/versions_matrix.md
 apis/arm/security/*
 apis/arm/securityinsights/*
 apis/arm/sql/*
@@ -80,6 +84,12 @@ apis/arm/management/customizations/management_group_extension_types_gen.go
 apis/arm/management/customizations/management_groups_setting_extension_types_gen.go
 apis/arm/management/customizations/management_groups_subscription_extension_types_gen.go
 apis/arm/management/customizations/service_group_extension_types_gen.go
+apis/arm/resources/customizations/deployment_script_extension_types_gen.go
+apis/arm/resources/customizations/deployment_stack_extension_types_gen.go
+apis/arm/resources/customizations/tag_set_extension_types_gen.go
+apis/arm/resources/customizations/template_deployment_extension_types_gen.go
+apis/arm/resources/customizations/template_spec_extension_types_gen.go
+apis/arm/resources/customizations/template_specs_version_extension_types_gen.go
 apis/arm/network/customizations/application_gateway_extension_types_gen.go
 apis/arm/network/customizations/dns_resolver_domain_list_extension_types_gen.go
 apis/arm/network/customizations/dns_resolver_policies_dns_security_rule_extension_types_gen.go

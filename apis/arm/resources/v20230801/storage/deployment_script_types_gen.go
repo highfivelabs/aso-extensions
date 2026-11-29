@@ -571,10 +571,15 @@ func (detail *ErrorDetail_STATUS) AssignProperties_From_ErrorDetail_STATUS(sourc
 	if source.AdditionalInfo != nil {
 		additionalInfoList := make([]ErrorAdditionalInfo_STATUS, len(source.AdditionalInfo))
 		for additionalInfoIndex, additionalInfoItem := range source.AdditionalInfo {
-			var additionalInfo ErrorAdditionalInfo_STATUS
-			err := additionalInfo.AssignProperties_From_ErrorAdditionalInfo_STATUS(&additionalInfoItem)
+			var errorAdditionalInfoSTATUSStash v20250401s.ErrorAdditionalInfo_STATUS
+			err := errorAdditionalInfoSTATUSStash.AssignProperties_From_ErrorAdditionalInfo_STATUS(&additionalInfoItem)
 			if err != nil {
-				return eris.Wrap(err, "calling AssignProperties_From_ErrorAdditionalInfo_STATUS() to populate field AdditionalInfo")
+				return eris.Wrap(err, "calling AssignProperties_From_ErrorAdditionalInfo_STATUS() to populate field ErrorAdditionalInfo_STATUSStash from AdditionalInfo")
+			}
+			var additionalInfo ErrorAdditionalInfo_STATUS
+			err = additionalInfo.AssignProperties_From_ErrorAdditionalInfo_STATUS(&errorAdditionalInfoSTATUSStash)
+			if err != nil {
+				return eris.Wrap(err, "calling AssignProperties_From_ErrorAdditionalInfo_STATUS() to populate field AdditionalInfo from ErrorAdditionalInfo_STATUSStash")
 			}
 			additionalInfoList[additionalInfoIndex] = additionalInfo
 		}
@@ -637,10 +642,15 @@ func (detail *ErrorDetail_STATUS) AssignProperties_To_ErrorDetail_STATUS(destina
 	if detail.AdditionalInfo != nil {
 		additionalInfoList := make([]v20250701s.ErrorAdditionalInfo_STATUS, len(detail.AdditionalInfo))
 		for additionalInfoIndex, additionalInfoItem := range detail.AdditionalInfo {
-			var additionalInfo v20250701s.ErrorAdditionalInfo_STATUS
-			err := additionalInfoItem.AssignProperties_To_ErrorAdditionalInfo_STATUS(&additionalInfo)
+			var errorAdditionalInfoSTATUSStash v20250401s.ErrorAdditionalInfo_STATUS
+			err := additionalInfoItem.AssignProperties_To_ErrorAdditionalInfo_STATUS(&errorAdditionalInfoSTATUSStash)
 			if err != nil {
-				return eris.Wrap(err, "calling AssignProperties_To_ErrorAdditionalInfo_STATUS() to populate field AdditionalInfo")
+				return eris.Wrap(err, "calling AssignProperties_To_ErrorAdditionalInfo_STATUS() to populate field ErrorAdditionalInfo_STATUSStash from AdditionalInfo")
+			}
+			var additionalInfo v20250701s.ErrorAdditionalInfo_STATUS
+			err = errorAdditionalInfoSTATUSStash.AssignProperties_To_ErrorAdditionalInfo_STATUS(&additionalInfo)
+			if err != nil {
+				return eris.Wrap(err, "calling AssignProperties_To_ErrorAdditionalInfo_STATUS() to populate field AdditionalInfo from ErrorAdditionalInfo_STATUSStash")
 			}
 			additionalInfoList[additionalInfoIndex] = additionalInfo
 		}
@@ -709,9 +719,70 @@ type UserAssignedIdentityDetails struct {
 	Reference   genruntime.ResourceReference `armReference:"Reference" json:"reference,omitempty"`
 }
 
+// AssignProperties_From_UserAssignedIdentityDetails populates our UserAssignedIdentityDetails from the provided source UserAssignedIdentityDetails
+func (details *UserAssignedIdentityDetails) AssignProperties_From_UserAssignedIdentityDetails(source *v20250401s.UserAssignedIdentityDetails) error {
+	// Clone the existing property bag
+	propertyBag := genruntime.NewPropertyBag(source.PropertyBag)
+
+	// Reference
+	details.Reference = source.Reference.Copy()
+
+	// Update the property bag
+	if len(propertyBag) > 0 {
+		details.PropertyBag = propertyBag
+	} else {
+		details.PropertyBag = nil
+	}
+
+	// Invoke the augmentConversionForUserAssignedIdentityDetails interface (if implemented) to customize the conversion
+	var detailsAsAny any = details
+	if augmentedDetails, ok := detailsAsAny.(augmentConversionForUserAssignedIdentityDetails); ok {
+		err := augmentedDetails.AssignPropertiesFrom(source)
+		if err != nil {
+			return eris.Wrap(err, "calling augmented AssignPropertiesFrom() for conversion")
+		}
+	}
+
+	// No error
+	return nil
+}
+
+// AssignProperties_To_UserAssignedIdentityDetails populates the provided destination UserAssignedIdentityDetails from our UserAssignedIdentityDetails
+func (details *UserAssignedIdentityDetails) AssignProperties_To_UserAssignedIdentityDetails(destination *v20250401s.UserAssignedIdentityDetails) error {
+	// Clone the existing property bag
+	propertyBag := genruntime.NewPropertyBag(details.PropertyBag)
+
+	// Reference
+	destination.Reference = details.Reference.Copy()
+
+	// Update the property bag
+	if len(propertyBag) > 0 {
+		destination.PropertyBag = propertyBag
+	} else {
+		destination.PropertyBag = nil
+	}
+
+	// Invoke the augmentConversionForUserAssignedIdentityDetails interface (if implemented) to customize the conversion
+	var detailsAsAny any = details
+	if augmentedDetails, ok := detailsAsAny.(augmentConversionForUserAssignedIdentityDetails); ok {
+		err := augmentedDetails.AssignPropertiesTo(destination)
+		if err != nil {
+			return eris.Wrap(err, "calling augmented AssignPropertiesTo() for conversion")
+		}
+	}
+
+	// No error
+	return nil
+}
+
 type augmentConversionForErrorDetail_STATUS interface {
 	AssignPropertiesFrom(src *v20250701s.ErrorDetail_STATUS) error
 	AssignPropertiesTo(dst *v20250701s.ErrorDetail_STATUS) error
+}
+
+type augmentConversionForUserAssignedIdentityDetails interface {
+	AssignPropertiesFrom(src *v20250401s.UserAssignedIdentityDetails) error
+	AssignPropertiesTo(dst *v20250401s.UserAssignedIdentityDetails) error
 }
 
 // Storage version of v20230801.ErrorAdditionalInfo_STATUS
@@ -723,7 +794,7 @@ type ErrorAdditionalInfo_STATUS struct {
 }
 
 // AssignProperties_From_ErrorAdditionalInfo_STATUS populates our ErrorAdditionalInfo_STATUS from the provided source ErrorAdditionalInfo_STATUS
-func (info *ErrorAdditionalInfo_STATUS) AssignProperties_From_ErrorAdditionalInfo_STATUS(source *v20250701s.ErrorAdditionalInfo_STATUS) error {
+func (info *ErrorAdditionalInfo_STATUS) AssignProperties_From_ErrorAdditionalInfo_STATUS(source *v20250401s.ErrorAdditionalInfo_STATUS) error {
 	// Clone the existing property bag
 	propertyBag := genruntime.NewPropertyBag(source.PropertyBag)
 
@@ -762,7 +833,7 @@ func (info *ErrorAdditionalInfo_STATUS) AssignProperties_From_ErrorAdditionalInf
 }
 
 // AssignProperties_To_ErrorAdditionalInfo_STATUS populates the provided destination ErrorAdditionalInfo_STATUS from our ErrorAdditionalInfo_STATUS
-func (info *ErrorAdditionalInfo_STATUS) AssignProperties_To_ErrorAdditionalInfo_STATUS(destination *v20250701s.ErrorAdditionalInfo_STATUS) error {
+func (info *ErrorAdditionalInfo_STATUS) AssignProperties_To_ErrorAdditionalInfo_STATUS(destination *v20250401s.ErrorAdditionalInfo_STATUS) error {
 	// Clone the existing property bag
 	propertyBag := genruntime.NewPropertyBag(info.PropertyBag)
 
@@ -818,10 +889,15 @@ func (unrolled *ErrorDetail_STATUS_Unrolled) AssignProperties_From_ErrorDetail_S
 	if source.AdditionalInfo != nil {
 		additionalInfoList := make([]ErrorAdditionalInfo_STATUS, len(source.AdditionalInfo))
 		for additionalInfoIndex, additionalInfoItem := range source.AdditionalInfo {
-			var additionalInfo ErrorAdditionalInfo_STATUS
-			err := additionalInfo.AssignProperties_From_ErrorAdditionalInfo_STATUS(&additionalInfoItem)
+			var errorAdditionalInfoSTATUSStash v20250401s.ErrorAdditionalInfo_STATUS
+			err := errorAdditionalInfoSTATUSStash.AssignProperties_From_ErrorAdditionalInfo_STATUS(&additionalInfoItem)
 			if err != nil {
-				return eris.Wrap(err, "calling AssignProperties_From_ErrorAdditionalInfo_STATUS() to populate field AdditionalInfo")
+				return eris.Wrap(err, "calling AssignProperties_From_ErrorAdditionalInfo_STATUS() to populate field ErrorAdditionalInfo_STATUSStash from AdditionalInfo")
+			}
+			var additionalInfo ErrorAdditionalInfo_STATUS
+			err = additionalInfo.AssignProperties_From_ErrorAdditionalInfo_STATUS(&errorAdditionalInfoSTATUSStash)
+			if err != nil {
+				return eris.Wrap(err, "calling AssignProperties_From_ErrorAdditionalInfo_STATUS() to populate field AdditionalInfo from ErrorAdditionalInfo_STATUSStash")
 			}
 			additionalInfoList[additionalInfoIndex] = additionalInfo
 		}
@@ -868,10 +944,15 @@ func (unrolled *ErrorDetail_STATUS_Unrolled) AssignProperties_To_ErrorDetail_STA
 	if unrolled.AdditionalInfo != nil {
 		additionalInfoList := make([]v20250701s.ErrorAdditionalInfo_STATUS, len(unrolled.AdditionalInfo))
 		for additionalInfoIndex, additionalInfoItem := range unrolled.AdditionalInfo {
-			var additionalInfo v20250701s.ErrorAdditionalInfo_STATUS
-			err := additionalInfoItem.AssignProperties_To_ErrorAdditionalInfo_STATUS(&additionalInfo)
+			var errorAdditionalInfoSTATUSStash v20250401s.ErrorAdditionalInfo_STATUS
+			err := additionalInfoItem.AssignProperties_To_ErrorAdditionalInfo_STATUS(&errorAdditionalInfoSTATUSStash)
 			if err != nil {
-				return eris.Wrap(err, "calling AssignProperties_To_ErrorAdditionalInfo_STATUS() to populate field AdditionalInfo")
+				return eris.Wrap(err, "calling AssignProperties_To_ErrorAdditionalInfo_STATUS() to populate field ErrorAdditionalInfo_STATUSStash from AdditionalInfo")
+			}
+			var additionalInfo v20250701s.ErrorAdditionalInfo_STATUS
+			err = errorAdditionalInfoSTATUSStash.AssignProperties_To_ErrorAdditionalInfo_STATUS(&additionalInfo)
+			if err != nil {
+				return eris.Wrap(err, "calling AssignProperties_To_ErrorAdditionalInfo_STATUS() to populate field AdditionalInfo from ErrorAdditionalInfo_STATUSStash")
 			}
 			additionalInfoList[additionalInfoIndex] = additionalInfo
 		}
@@ -910,8 +991,8 @@ func (unrolled *ErrorDetail_STATUS_Unrolled) AssignProperties_To_ErrorDetail_STA
 }
 
 type augmentConversionForErrorAdditionalInfo_STATUS interface {
-	AssignPropertiesFrom(src *v20250701s.ErrorAdditionalInfo_STATUS) error
-	AssignPropertiesTo(dst *v20250701s.ErrorAdditionalInfo_STATUS) error
+	AssignPropertiesFrom(src *v20250401s.ErrorAdditionalInfo_STATUS) error
+	AssignPropertiesTo(dst *v20250401s.ErrorAdditionalInfo_STATUS) error
 }
 
 type augmentConversionForErrorDetail_STATUS_Unrolled interface {

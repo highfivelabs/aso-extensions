@@ -13,6 +13,13 @@ const conformancePrincipal = "00000000-0000-0000-0000-0000000000a1"
 func init() {
 	detach := map[string]string{"serviceoperator.azure.com/reconcile-policy": "detach-on-delete"}
 	f := map[string]conformanceFixture{
+		// Template deployments: the CRD refuses mode Complete (the
+		// smallest object's enum value), and a run needs a template. Its
+		// guardrails are TestTemplateDeployment's.
+		"TemplateDeployment": {spec: func(c *conformanceContext) map[string]any {
+			return map[string]any{"properties": map[string]any{"mode": "Incremental", "template": map[string]any{"resources": []any{}}}}
+		}},
+
 		// Log Analytics.
 		"Cluster": {spec: func(c *conformanceContext) map[string]any {
 			return map[string]any{"sku": map[string]any{"name": "CapacityReservation", "capacity": int64(100)}}

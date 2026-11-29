@@ -35,3 +35,316 @@ TagSet: Resource
     │       └── "User"
     └── Type: *string
 
+TemplateDeployment: Resource
+├── Spec: Object (7 properties)
+│   ├── AzureName: Validated<string> (3 rules)
+│   │   ├── Rule 0: MaxLength: 64
+│   │   ├── Rule 1: MinLength: 1
+│   │   └── Rule 2: Pattern: "^[-\\w\\._\\(\\)]+$"
+│   ├── Identity: *Object (2 properties)
+│   │   ├── Type: *Enum (2 values)
+│   │   │   ├── "None"
+│   │   │   └── "UserAssigned"
+│   │   └── UserAssignedIdentities: Object (1 property)[]
+│   │       └── Reference: genruntime.ResourceReference
+│   ├── Location: *string
+│   ├── OperatorSpec: *Object (2 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── Owner: *genruntime.ArbitraryOwnerReference
+│   ├── Properties: *Object (12 properties)
+│   │   ├── DebugSetting: *Object (1 property)
+│   │   │   └── DetailLevel: *string
+│   │   ├── ExpressionEvaluationOptions: *Object (1 property)
+│   │   │   └── Scope: *Enum (3 values)
+│   │   │       ├── "Inner"
+│   │   │       ├── "NotSpecified"
+│   │   │       └── "Outer"
+│   │   ├── ExtensionConfigs: map[string]map[string]Object (2 properties)
+│   │   │   ├── KeyVaultReference: *Object (3 properties)
+│   │   │   │   ├── KeyVault: *Object (1 property)
+│   │   │   │   │   └── Reference: *genruntime.ResourceReference
+│   │   │   │   ├── SecretName: *string
+│   │   │   │   └── SecretVersion: *string
+│   │   │   └── Value: *v1.JSON
+│   │   ├── ExternalInputDefinitions: map[string]Object (2 properties)
+│   │   │   ├── Config: *v1.JSON
+│   │   │   └── Kind: *string
+│   │   ├── ExternalInputs: map[string]Object (1 property)
+│   │   │   └── Value: *v1.JSON
+│   │   ├── Mode: *Enum (2 values)
+│   │   │   ├── "Complete"
+│   │   │   └── "Incremental"
+│   │   ├── OnErrorDeployment: *Object (2 properties)
+│   │   │   ├── DeploymentName: *string
+│   │   │   └── Type: *Enum (2 values)
+│   │   │       ├── "LastSuccessful"
+│   │   │       └── "SpecificDeployment"
+│   │   ├── Parameters: map[string]Object (3 properties)
+│   │   │   ├── Expression: *string
+│   │   │   ├── Reference: *Object (3 properties)
+│   │   │   │   ├── KeyVault: *Object (1 property)
+│   │   │   │   │   └── Reference: *genruntime.ResourceReference
+│   │   │   │   ├── SecretName: *string
+│   │   │   │   └── SecretVersion: *string
+│   │   │   └── Value: *v1.JSON
+│   │   ├── ParametersLink: *Object (2 properties)
+│   │   │   ├── ContentVersion: *string
+│   │   │   └── Uri: *string
+│   │   ├── Template: *v1.JSON
+│   │   ├── TemplateLink: *Object (5 properties)
+│   │   │   ├── ContentVersion: *string
+│   │   │   ├── QueryString: *string
+│   │   │   ├── Reference: *genruntime.ResourceReference
+│   │   │   ├── RelativePath: *string
+│   │   │   └── Uri: *string
+│   │   └── ValidationLevel: *Enum (3 values)
+│   │       ├── "Provider"
+│   │       ├── "ProviderNoRbac"
+│   │       └── "Template"
+│   └── Tags: map[string]string
+└── Status: Object (8 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── Id: *string
+    ├── Location: *string
+    ├── Name: *string
+    ├── Properties: *Object (20 properties)
+    │   ├── CorrelationId: *string
+    │   ├── DebugSetting: *Object (1 property)
+    │   │   └── DetailLevel: *string
+    │   ├── Dependencies: Object (4 properties)[]
+    │   │   ├── DependsOn: Object (3 properties)[]
+    │   │   │   ├── Id: *string
+    │   │   │   ├── ResourceName: *string
+    │   │   │   └── ResourceType: *string
+    │   │   ├── Id: *string
+    │   │   ├── ResourceName: *string
+    │   │   └── ResourceType: *string
+    │   ├── Diagnostics: Object (5 properties)[]
+    │   │   ├── AdditionalInfo: Object (2 properties)[]
+    │   │   │   ├── Info: map[string]v1.JSON
+    │   │   │   └── Type: *string
+    │   │   ├── Code: *string
+    │   │   ├── Level: *Enum (3 values)
+    │   │   │   ├── "Error"
+    │   │   │   ├── "Info"
+    │   │   │   └── "Warning"
+    │   │   ├── Message: *string
+    │   │   └── Target: *string
+    │   ├── Duration: *string
+    │   ├── Error: *Object (5 properties)
+    │   │   ├── AdditionalInfo: Object (2 properties)[]
+    │   │   │   ├── Info: map[string]v1.JSON
+    │   │   │   └── Type: *string
+    │   │   ├── Code: *string
+    │   │   ├── Details: Object (4 properties)[]
+    │   │   │   ├── AdditionalInfo: Object (2 properties)[]
+    │   │   │   │   ├── Info: map[string]v1.JSON
+    │   │   │   │   └── Type: *string
+    │   │   │   ├── Code: *string
+    │   │   │   ├── Message: *string
+    │   │   │   └── Target: *string
+    │   │   ├── Message: *string
+    │   │   └── Target: *string
+    │   ├── Extensions: Object (5 properties)[]
+    │   │   ├── Alias: *string
+    │   │   ├── Config: map[string]Object (3 properties)
+    │   │   │   ├── KeyVaultReference: *Object (3 properties)
+    │   │   │   │   ├── KeyVault: *Object (1 property)
+    │   │   │   │   │   └── Id: *string
+    │   │   │   │   ├── SecretName: *string
+    │   │   │   │   └── SecretVersion: *string
+    │   │   │   ├── Type: *Enum (7 values)
+    │   │   │   │   ├── "Array"
+    │   │   │   │   ├── "Bool"
+    │   │   │   │   ├── "Int"
+    │   │   │   │   ├── "Object"
+    │   │   │   │   ├── "SecureObject"
+    │   │   │   │   ├── "SecureString"
+    │   │   │   │   └── "String"
+    │   │   │   └── Value: *v1.JSON
+    │   │   ├── ConfigId: *string
+    │   │   ├── Name: *string
+    │   │   └── Version: *string
+    │   ├── Mode: *Enum (2 values)
+    │   │   ├── "Complete"
+    │   │   └── "Incremental"
+    │   ├── OnErrorDeployment: *Object (3 properties)
+    │   │   ├── DeploymentName: *string
+    │   │   ├── ProvisioningState: *string
+    │   │   └── Type: *Enum (2 values)
+    │   │       ├── "LastSuccessful"
+    │   │       └── "SpecificDeployment"
+    │   ├── OutputResources: Object (5 properties)[]
+    │   │   ├── APIVersion: *string
+    │   │   ├── Extension: *Object (5 properties)
+    │   │   │   ├── Alias: *string
+    │   │   │   ├── Config: map[string]Object (3 properties)
+    │   │   │   │   ├── KeyVaultReference: *Object (3 properties)
+    │   │   │   │   │   ├── KeyVault: *Object (1 property)
+    │   │   │   │   │   │   └── Id: *string
+    │   │   │   │   │   ├── SecretName: *string
+    │   │   │   │   │   └── SecretVersion: *string
+    │   │   │   │   ├── Type: *Enum (7 values)
+    │   │   │   │   │   ├── "Array"
+    │   │   │   │   │   ├── "Bool"
+    │   │   │   │   │   ├── "Int"
+    │   │   │   │   │   ├── "Object"
+    │   │   │   │   │   ├── "SecureObject"
+    │   │   │   │   │   ├── "SecureString"
+    │   │   │   │   │   └── "String"
+    │   │   │   │   └── Value: *v1.JSON
+    │   │   │   ├── ConfigId: *string
+    │   │   │   ├── Name: *string
+    │   │   │   └── Version: *string
+    │   │   ├── Id: *string
+    │   │   ├── Identifiers: *v1.JSON
+    │   │   └── ResourceType: *string
+    │   ├── Outputs: *v1.JSON
+    │   ├── Parameters: *v1.JSON
+    │   ├── ParametersLink: *Object (2 properties)
+    │   │   ├── ContentVersion: *string
+    │   │   └── Uri: *string
+    │   ├── Providers: Object (6 properties)[]
+    │   │   ├── Id: *string
+    │   │   ├── Namespace: *string
+    │   │   ├── ProviderAuthorizationConsentState: *Enum (4 values)
+    │   │   │   ├── "Consented"
+    │   │   │   ├── "NotRequired"
+    │   │   │   ├── "NotSpecified"
+    │   │   │   └── "Required"
+    │   │   ├── RegistrationPolicy: *string
+    │   │   ├── RegistrationState: *string
+    │   │   └── ResourceTypes: Object (10 properties)[]
+    │   │       ├── Aliases: Object (6 properties)[]
+    │   │       │   ├── DefaultMetadata: *Object (2 properties)
+    │   │       │   │   ├── Attributes: *Enum (2 values)
+    │   │       │   │   │   ├── "Modifiable"
+    │   │       │   │   │   └── "None"
+    │   │       │   │   └── Type: *Enum (8 values)
+    │   │       │   │       ├── "Any"
+    │   │       │   │       ├── "Array"
+    │   │       │   │       ├── "Boolean"
+    │   │       │   │       ├── "Integer"
+    │   │       │   │       ├── "NotSpecified"
+    │   │       │   │       ├── "Number"
+    │   │       │   │       ├── "Object"
+    │   │       │   │       └── "String"
+    │   │       │   ├── DefaultPath: *string
+    │   │       │   ├── DefaultPattern: *Object (3 properties)
+    │   │       │   │   ├── Phrase: *string
+    │   │       │   │   ├── Type: *Enum (2 values)
+    │   │       │   │   │   ├── "Extract"
+    │   │       │   │   │   └── "NotSpecified"
+    │   │       │   │   └── Variable: *string
+    │   │       │   ├── Name: *string
+    │   │       │   ├── Paths: Object (4 properties)[]
+    │   │       │   │   ├── ApiVersions: string[]
+    │   │       │   │   ├── Metadata: *Object (2 properties)
+    │   │       │   │   │   ├── Attributes: *Enum (2 values)
+    │   │       │   │   │   │   ├── "Modifiable"
+    │   │       │   │   │   │   └── "None"
+    │   │       │   │   │   └── Type: *Enum (8 values)
+    │   │       │   │   │       ├── "Any"
+    │   │       │   │   │       ├── "Array"
+    │   │       │   │   │       ├── "Boolean"
+    │   │       │   │   │       ├── "Integer"
+    │   │       │   │   │       ├── "NotSpecified"
+    │   │       │   │   │       ├── "Number"
+    │   │       │   │   │       ├── "Object"
+    │   │       │   │   │       └── "String"
+    │   │       │   │   ├── Path: *string
+    │   │       │   │   └── Pattern: *Object (3 properties)
+    │   │       │   │       ├── Phrase: *string
+    │   │       │   │       ├── Type: *Enum (2 values)
+    │   │       │   │       │   ├── "Extract"
+    │   │       │   │       │   └── "NotSpecified"
+    │   │       │   │       └── Variable: *string
+    │   │       │   └── Type: *Enum (3 values)
+    │   │       │       ├── "Mask"
+    │   │       │       ├── "NotSpecified"
+    │   │       │       └── "PlainText"
+    │   │       ├── ApiProfiles: Object (2 properties)[]
+    │   │       │   ├── APIVersion: *string
+    │   │       │   └── ProfileVersion: *string
+    │   │       ├── ApiVersions: string[]
+    │   │       ├── Capabilities: *string
+    │   │       ├── DefaultApiVersion: *string
+    │   │       ├── LocationMappings: Object (3 properties)[]
+    │   │       │   ├── ExtendedLocations: string[]
+    │   │       │   ├── Location: *string
+    │   │       │   └── Type: *string
+    │   │       ├── Locations: string[]
+    │   │       ├── Properties: map[string]string
+    │   │       ├── ResourceType: *string
+    │   │       └── ZoneMappings: Object (2 properties)[]
+    │   │           ├── Location: *string
+    │   │           └── Zones: string[]
+    │   ├── ProvisioningState: *Enum (12 values)
+    │   │   ├── "Accepted"
+    │   │   ├── "Canceled"
+    │   │   ├── "Created"
+    │   │   ├── "Creating"
+    │   │   ├── "Deleted"
+    │   │   ├── "Deleting"
+    │   │   ├── "Failed"
+    │   │   ├── "NotSpecified"
+    │   │   ├── "Ready"
+    │   │   ├── "Running"
+    │   │   ├── "Succeeded"
+    │   │   └── "Updating"
+    │   ├── TemplateHash: *string
+    │   ├── TemplateLink: *Object (5 properties)
+    │   │   ├── ContentVersion: *string
+    │   │   ├── Id: *string
+    │   │   ├── QueryString: *string
+    │   │   ├── RelativePath: *string
+    │   │   └── Uri: *string
+    │   ├── Timestamp: *string
+    │   ├── ValidatedResources: Object (5 properties)[]
+    │   │   ├── APIVersion: *string
+    │   │   ├── Extension: *Object (5 properties)
+    │   │   │   ├── Alias: *string
+    │   │   │   ├── Config: map[string]Object (3 properties)
+    │   │   │   │   ├── KeyVaultReference: *Object (3 properties)
+    │   │   │   │   │   ├── KeyVault: *Object (1 property)
+    │   │   │   │   │   │   └── Id: *string
+    │   │   │   │   │   ├── SecretName: *string
+    │   │   │   │   │   └── SecretVersion: *string
+    │   │   │   │   ├── Type: *Enum (7 values)
+    │   │   │   │   │   ├── "Array"
+    │   │   │   │   │   ├── "Bool"
+    │   │   │   │   │   ├── "Int"
+    │   │   │   │   │   ├── "Object"
+    │   │   │   │   │   ├── "SecureObject"
+    │   │   │   │   │   ├── "SecureString"
+    │   │   │   │   │   └── "String"
+    │   │   │   │   └── Value: *v1.JSON
+    │   │   │   ├── ConfigId: *string
+    │   │   │   ├── Name: *string
+    │   │   │   └── Version: *string
+    │   │   ├── Id: *string
+    │   │   ├── Identifiers: *v1.JSON
+    │   │   └── ResourceType: *string
+    │   └── ValidationLevel: *Enum (3 values)
+    │       ├── "Provider"
+    │       ├── "ProviderNoRbac"
+    │       └── "Template"
+    ├── SystemData: *Object (6 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *Enum (4 values)
+    │   │   ├── "Application"
+    │   │   ├── "Key"
+    │   │   ├── "ManagedIdentity"
+    │   │   └── "User"
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   └── LastModifiedByType: *Enum (4 values)
+    │       ├── "Application"
+    │       ├── "Key"
+    │       ├── "ManagedIdentity"
+    │       └── "User"
+    ├── Tags: map[string]string
+    └── Type: *string
+
