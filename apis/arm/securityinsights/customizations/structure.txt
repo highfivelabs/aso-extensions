@@ -51,6 +51,8 @@ SettingExtension: Object (0 properties)
 
 SourceControlExtension: Object (0 properties)
 
+ThreatIntelligenceIndicatorExtension: Object (0 properties)
+
 WatchlistExtension: Object (0 properties)
 
 WatchlistsWatchlistItemExtension: Object (0 properties)

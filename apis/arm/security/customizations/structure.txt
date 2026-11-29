@@ -37,6 +37,8 @@ InformationProtectionPolicyExtension: Object (0 properties)
 
 IotSecuritySolutionExtension: Object (0 properties)
 
+JitNetworkAccessPolicyExtension: Object (0 properties)
+
 PricingExtension: Object (0 properties)
 
 PricingsSecurityOperatorExtension: Object (0 properties)

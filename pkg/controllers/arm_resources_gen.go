@@ -3614,6 +3614,7 @@ func getKnownStorageTypes() []*registration.StorageType {
 	result = append(result, &registration.StorageType{Obj: new(security_v20170801p.WorkspaceSetting)})
 	result = append(result, &registration.StorageType{Obj: new(security_v20190101.AdvancedThreatProtectionSetting)})
 	result = append(result, &registration.StorageType{Obj: new(security_v20190101p.AlertsSuppressionRule)})
+	result = append(result, &registration.StorageType{Obj: new(security_v20200101.JitNetworkAccessPolicy)})
 	result = append(result, &registration.StorageType{Obj: new(security_v20200101.ServerVulnerabilityAssessment)})
 	result = append(result, &registration.StorageType{Obj: new(security_v20210801p.Assignment)})
 	result = append(result, &registration.StorageType{Obj: new(security_v20210801p.Standard)})
@@ -3827,6 +3828,7 @@ func getKnownStorageTypes() []*registration.StorageType {
 			},
 		},
 	})
+	result = append(result, &registration.StorageType{Obj: new(securityinsights_v20250901.ThreatIntelligenceIndicator)})
 	result = append(result, &registration.StorageType{Obj: new(securityinsights_v20250901.Watchlist)})
 	result = append(result, &registration.StorageType{Obj: new(securityinsights_v20250901.WatchlistsWatchlistItem)})
 	result = append(result, &registration.StorageType{Obj: new(securityinsights_v20251001p.EntityQuery)})
@@ -6113,8 +6115,8 @@ func getKnownTypes() []*registration.KnownType {
 	result = append(result, &registration.KnownType{Obj: new(security_v20190101p.AlertsSuppressionRule)})
 	result = append(result, &registration.KnownType{Obj: new(security_v20190101ps.AlertsSuppressionRule)})
 	result = append(result, &registration.KnownType{Obj: new(security_v20190101s.AdvancedThreatProtectionSetting)})
-	result = append(result, &registration.KnownType{Obj: new(security_v20200101.ServerVulnerabilityAssessment)})
-	result = append(result, &registration.KnownType{Obj: new(security_v20200101s.ServerVulnerabilityAssessment)})
+	result = append(result, &registration.KnownType{Obj: new(security_v20200101.JitNetworkAccessPolicy)}, &registration.KnownType{Obj: new(security_v20200101.ServerVulnerabilityAssessment)})
+	result = append(result, &registration.KnownType{Obj: new(security_v20200101s.JitNetworkAccessPolicy)}, &registration.KnownType{Obj: new(security_v20200101s.ServerVulnerabilityAssessment)})
 	result = append(result, &registration.KnownType{Obj: new(security_v20210801p.Assignment)}, &registration.KnownType{Obj: new(security_v20210801p.Standard)})
 	result = append(result, &registration.KnownType{Obj: new(security_v20210801ps.Assignment)}, &registration.KnownType{Obj: new(security_v20210801ps.Standard)})
 	result = append(result, &registration.KnownType{Obj: new(security_v20220101p.AssessmentsGovernanceAssignment)}, &registration.KnownType{Obj: new(security_v20220101p.GovernanceRule)})
@@ -6201,6 +6203,7 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(securityinsights_v20250901.OnboardingState)},
 		&registration.KnownType{Obj: new(securityinsights_v20250901.SecurityMLAnalyticsSetting)},
 		&registration.KnownType{Obj: new(securityinsights_v20250901.SourceControl)},
+		&registration.KnownType{Obj: new(securityinsights_v20250901.ThreatIntelligenceIndicator)},
 		&registration.KnownType{Obj: new(securityinsights_v20250901.Watchlist)},
 		&registration.KnownType{Obj: new(securityinsights_v20250901.WatchlistsWatchlistItem)})
 	result = append(
@@ -6221,6 +6224,7 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(securityinsights_v20250901s.OnboardingState)},
 		&registration.KnownType{Obj: new(securityinsights_v20250901s.SecurityMLAnalyticsSetting)},
 		&registration.KnownType{Obj: new(securityinsights_v20250901s.SourceControl)},
+		&registration.KnownType{Obj: new(securityinsights_v20250901s.ThreatIntelligenceIndicator)},
 		&registration.KnownType{Obj: new(securityinsights_v20250901s.Watchlist)},
 		&registration.KnownType{Obj: new(securityinsights_v20250901s.WatchlistsWatchlistItem)})
 	result = append(
@@ -7391,6 +7395,7 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &security_customizations.GovernanceRuleExtension{})
 	result = append(result, &security_customizations.InformationProtectionPolicyExtension{})
 	result = append(result, &security_customizations.IotSecuritySolutionExtension{})
+	result = append(result, &security_customizations.JitNetworkAccessPolicyExtension{})
 	result = append(result, &security_customizations.PricingExtension{})
 	result = append(result, &security_customizations.PricingsSecurityOperatorExtension{})
 	result = append(result, &security_customizations.PrivateLinkExtension{})
@@ -7438,6 +7443,7 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &securityinsights_customizations.SecurityMLAnalyticsSettingExtension{})
 	result = append(result, &securityinsights_customizations.SettingExtension{})
 	result = append(result, &securityinsights_customizations.SourceControlExtension{})
+	result = append(result, &securityinsights_customizations.ThreatIntelligenceIndicatorExtension{})
 	result = append(result, &securityinsights_customizations.WatchlistExtension{})
 	result = append(result, &securityinsights_customizations.WatchlistsWatchlistItemExtension{})
 	result = append(result, &securityinsights_customizations.WorkspaceManagerAssignmentExtension{})

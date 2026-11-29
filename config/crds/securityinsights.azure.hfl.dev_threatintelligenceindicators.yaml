@@ -1,0 +1,668 @@
+---
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  annotations:
+    controller-gen.kubebuilder.io/version: v0.19.0
+  name: threatintelligenceindicators.securityinsights.azure.hfl.dev
+spec:
+  group: securityinsights.azure.hfl.dev
+  names:
+    categories:
+    - azure
+    - securityinsights
+    kind: ThreatIntelligenceIndicator
+    listKind: ThreatIntelligenceIndicatorList
+    plural: threatintelligenceindicators
+    singular: threatintelligenceindicator
+  scope: Namespaced
+  versions:
+  - additionalPrinterColumns:
+    - jsonPath: .status.conditions[?(@.type=='Ready')].status
+      name: Ready
+      type: string
+    - jsonPath: .status.conditions[?(@.type=='Ready')].severity
+      name: Severity
+      type: string
+    - jsonPath: .status.conditions[?(@.type=='Ready')].reason
+      name: Reason
+      type: string
+    - jsonPath: .status.conditions[?(@.type=='Ready')].message
+      name: Message
+      type: string
+    name: v20250901
+    schema:
+      openAPIV3Schema:
+        description: |-
+          Generator information:
+          - Generated from: /securityinsights/resource-manager/Microsoft.SecurityInsights/SecurityInsights/stable/2025-09-01/openapi.json
+          - ARM URI: /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName}/providers/Microsoft.SecurityInsights/threatIntelligence/main/indicators/{name}
+        properties:
+          apiVersion:
+            description: |-
+              APIVersion defines the versioned schema of this representation of an object.
+              Servers should convert recognized schemas to the latest internal value, and
+              may reject unrecognized values.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
+            type: string
+          kind:
+            description: |-
+              Kind is a string value representing the REST resource this object represents.
+              Servers may infer this from the endpoint the client submits requests to.
+              Cannot be updated.
+              In CamelCase.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
+            type: string
+          metadata:
+            type: object
+          spec:
+            properties:
+              azureName:
+                description: |-
+                  AzureName: The name of the resource in Azure. This is often the same as the name of the resource in Kubernetes but it
+                  doesn't have to be.
+                type: string
+              confidence:
+                description: 'Confidence: Confidence of threat intelligence entity'
+                type: integer
+              created:
+                description: 'Created: Created by'
+                type: string
+              createdByRef:
+                description: 'CreatedByRef: Created by reference of threat intelligence
+                  entity'
+                type: string
+              defanged:
+                description: 'Defanged: Is threat intelligence entity defanged'
+                type: boolean
+              description:
+                description: 'Description: Description of a threat intelligence entity'
+                type: string
+              displayName:
+                description: 'DisplayName: Display name of a threat intelligence entity'
+                type: string
+              etag:
+                description: 'Etag: Etag of the azure resource'
+                type: string
+              extensions:
+                additionalProperties:
+                  x-kubernetes-preserve-unknown-fields: true
+                description: 'Extensions: Extensions map'
+                type: object
+              externalId:
+                description: 'ExternalId: External ID of threat intelligence entity'
+                type: string
+              externalLastUpdatedTimeUtc:
+                description: 'ExternalLastUpdatedTimeUtc: External last updated time
+                  in UTC'
+                type: string
+              externalReferences:
+                description: 'ExternalReferences: External References'
+                items:
+                  description: Describes external reference
+                  properties:
+                    description:
+                      description: 'Description: External reference description'
+                      type: string
+                    externalId:
+                      description: 'ExternalId: External reference ID'
+                      type: string
+                    hashes:
+                      additionalProperties:
+                        type: string
+                      description: 'Hashes: External reference hashes'
+                      type: object
+                    sourceName:
+                      description: 'SourceName: External reference source name'
+                      type: string
+                    url:
+                      description: 'Url: External reference URL'
+                      type: string
+                  type: object
+                type: array
+              granularMarkings:
+                description: 'GranularMarkings: Granular Markings'
+                items:
+                  description: Describes threat granular marking model entity
+                  properties:
+                    language:
+                      description: 'Language: Language granular marking model'
+                      type: string
+                    markingRef:
+                      description: 'MarkingRef: marking reference granular marking
+                        model'
+                      type: integer
+                    selectors:
+                      description: 'Selectors: granular marking model selectors'
+                      items:
+                        type: string
+                      type: array
+                  type: object
+                type: array
+              indicatorTypes:
+                description: 'IndicatorTypes: Indicator types of threat intelligence
+                  entities'
+                items:
+                  type: string
+                type: array
+              killChainPhases:
+                description: 'KillChainPhases: Kill chain phases'
+                items:
+                  description: Describes threat kill chain phase entity
+                  properties:
+                    killChainName:
+                      description: 'KillChainName: Kill chainName name'
+                      type: string
+                    phaseName:
+                      description: 'PhaseName: Phase name'
+                      type: string
+                  type: object
+                type: array
+              kind:
+                description: |-
+                  Kind: Metadata used by portal/tooling/etc to render different UX experiences for resources of the same type; e.g.
+                  ApiApps are a kind of Microsoft.Web/sites type.  If supported, the resource provider must validate and persist this
+                  value.
+                enum:
+                - indicator
+                type: string
+              labels:
+                description: 'Labels: Labels  of threat intelligence entity'
+                items:
+                  type: string
+                type: array
+              language:
+                description: 'Language: Language of threat intelligence entity'
+                type: string
+              lastUpdatedTimeUtc:
+                description: 'LastUpdatedTimeUtc: Last updated time in UTC'
+                type: string
+              modified:
+                description: 'Modified: Modified by'
+                type: string
+              objectMarkingRefs:
+                description: 'ObjectMarkingRefs: Threat intelligence entity object
+                  marking references'
+                items:
+                  type: string
+                type: array
+              operatorSpec:
+                description: |-
+                  OperatorSpec: The specification for configuring operator behavior. This field is interpreted by the operator and not
+                  passed directly to Azure
+                properties:
+                  configMapExpressions:
+                    description: 'ConfigMapExpressions: configures where to place
+                      operator written dynamic ConfigMaps (created with CEL expressions).'
+                    items:
+                      description: |-
+                        DestinationExpression is a CEL expression and a destination to store the result in. The destination may
+                        be a secret or a configmap. The value of the expression is stored at the specified location in
+                        the destination.
+                      properties:
+                        annotations:
+                          additionalProperties:
+                            type: string
+                          description: Annotations is an optional set of annotations
+                            to apply to the destination resource.
+                          type: object
+                        key:
+                          description: |-
+                            Key is the key in the ConfigMap or Secret being written to. If the CEL expression in Value returns a string
+                            this is required to identify what key to write to. If the CEL expression in Value returns a map[string]string
+                            Key must not be set, instead the keys written will be determined dynamically based on the keys of the resulting
+                            map[string]string.
+                          type: string
+                        labels:
+                          additionalProperties:
+                            type: string
+                          description: Labels is an optional set of labels to apply
+                            to the destination resource.
+                          type: object
+                        name:
+                          description: |-
+                            Name is the name of the Kubernetes configmap or secret to write to.
+                            The configmap or secret will be created in the same namespace as the resource.
+                          type: string
+                        value:
+                          description: |-
+                            Value is a CEL expression. The CEL expression may return a string or a map[string]string. For more information
+                            on CEL in ASO see https://azure.github.io/azure-service-operator/guide/expressions/
+                          type: string
+                      required:
+                      - name
+                      - value
+                      type: object
+                    type: array
+                  secretExpressions:
+                    description: 'SecretExpressions: configures where to place operator
+                      written dynamic secrets (created with CEL expressions).'
+                    items:
+                      description: |-
+                        DestinationExpression is a CEL expression and a destination to store the result in. The destination may
+                        be a secret or a configmap. The value of the expression is stored at the specified location in
+                        the destination.
+                      properties:
+                        annotations:
+                          additionalProperties:
+                            type: string
+                          description: Annotations is an optional set of annotations
+                            to apply to the destination resource.
+                          type: object
+                        key:
+                          description: |-
+                            Key is the key in the ConfigMap or Secret being written to. If the CEL expression in Value returns a string
+                            this is required to identify what key to write to. If the CEL expression in Value returns a map[string]string
+                            Key must not be set, instead the keys written will be determined dynamically based on the keys of the resulting
+                            map[string]string.
+                          type: string
+                        labels:
+                          additionalProperties:
+                            type: string
+                          description: Labels is an optional set of labels to apply
+                            to the destination resource.
+                          type: object
+                        name:
+                          description: |-
+                            Name is the name of the Kubernetes configmap or secret to write to.
+                            The configmap or secret will be created in the same namespace as the resource.
+                          type: string
+                        value:
+                          description: |-
+                            Value is a CEL expression. The CEL expression may return a string or a map[string]string. For more information
+                            on CEL in ASO see https://azure.github.io/azure-service-operator/guide/expressions/
+                          type: string
+                      required:
+                      - name
+                      - value
+                      type: object
+                    type: array
+                type: object
+              owner:
+                description: |-
+                  Owner: The owner of the resource. The owner controls where the resource goes when it is deployed. The owner also
+                  controls the resources lifecycle. When the owner is deleted the resource will also be deleted. This resource is an
+                  extension resource, which means that any other Azure resource can be its owner.
+                properties:
+                  armId:
+                    description: Ownership across namespaces is not supported.
+                    pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                    type: string
+                  group:
+                    description: Group is the Kubernetes group of the resource.
+                    type: string
+                  kind:
+                    description: Kind is the Kubernetes kind of the resource.
+                    type: string
+                  name:
+                    description: This is the name of the Kubernetes resource to reference.
+                    type: string
+                type: object
+                x-kubernetes-validations:
+                - message: set armId alone, or group, kind and name together
+                  rule: 'has(self.armId) ? !(has(self.group) || has(self.kind) ||
+                    has(self.name)) : (has(self.group) && has(self.kind) && has(self.name))'
+              parsedPattern:
+                description: 'ParsedPattern: Parsed patterns'
+                items:
+                  description: Describes parsed pattern entity
+                  properties:
+                    patternTypeKey:
+                      description: 'PatternTypeKey: Pattern type key'
+                      type: string
+                    patternTypeValues:
+                      description: 'PatternTypeValues: Pattern type keys'
+                      items:
+                        description: Describes threat kill chain phase entity
+                        properties:
+                          value:
+                            description: 'Value: Value of parsed pattern'
+                            type: string
+                          valueType:
+                            description: 'ValueType: Type of the value'
+                            type: string
+                        type: object
+                      type: array
+                  type: object
+                type: array
+              pattern:
+                description: 'Pattern: Pattern of a threat intelligence entity'
+                type: string
+              patternType:
+                description: 'PatternType: Pattern type of a threat intelligence entity'
+                type: string
+              patternVersion:
+                description: 'PatternVersion: Pattern version of a threat intelligence
+                  entity'
+                type: string
+              revoked:
+                description: 'Revoked: Is threat intelligence entity revoked'
+                type: boolean
+              source:
+                description: 'Source: Source of a threat intelligence entity'
+                type: string
+              threatIntelligenceTags:
+                description: 'ThreatIntelligenceTags: List of tags'
+                items:
+                  type: string
+                type: array
+              threatTypes:
+                description: 'ThreatTypes: Threat types'
+                items:
+                  type: string
+                type: array
+              validFrom:
+                description: 'ValidFrom: Valid from'
+                type: string
+              validUntil:
+                description: 'ValidUntil: Valid until'
+                type: string
+            required:
+            - kind
+            - owner
+            type: object
+          status:
+            properties:
+              conditions:
+                description: 'Conditions: The observed state of the resource'
+                items:
+                  description: Condition defines an extension to status (an observation)
+                    of a resource
+                  properties:
+                    lastTransitionTime:
+                      description: LastTransitionTime is the last time the condition
+                        transitioned from one status to another.
+                      format: date-time
+                      type: string
+                    message:
+                      description: Message is a human readable message indicating
+                        details about the transition. This field may be empty.
+                      type: string
+                    observedGeneration:
+                      description: |-
+                        ObservedGeneration is the .metadata.generation that the condition was set based upon. For instance, if
+                        .metadata.generation is currently 12, but the .status.condition[x].observedGeneration is 9, the condition is out of date
+                        with respect to the current state of the instance.
+                      format: int64
+                      type: integer
+                    reason:
+                      description: |-
+                        Reason for the condition's last transition.
+                        Reasons are upper CamelCase (PascalCase) with no spaces. A reason is always provided, this field will not be empty.
+                      type: string
+                    severity:
+                      description: |-
+                        Severity with which to treat failures of this type of condition.
+                        For conditions which have positive polarity (Status == True is their normal/healthy state), this will be omitted when Status == True
+                        For conditions which have negative polarity (Status == False is their normal/healthy state), this will be omitted when Status == False.
+                        This is omitted in all cases when Status == Unknown
+                      type: string
+                    status:
+                      description: Status of the condition, one of True, False, or
+                        Unknown.
+                      type: string
+                    type:
+                      description: Type of condition.
+                      type: string
+                  required:
+                  - lastTransitionTime
+                  - reason
+                  - status
+                  - type
+                  type: object
+                type: array
+              indicator:
+                description: 'Indicator: Mutually exclusive with all other properties'
+                properties:
+                  additionalData:
+                    additionalProperties:
+                      x-kubernetes-preserve-unknown-fields: true
+                    description: 'AdditionalData: A bag of custom fields that should
+                      be part of the entity and will be presented to the user.'
+                    type: object
+                  confidence:
+                    description: 'Confidence: Confidence of threat intelligence entity'
+                    type: integer
+                  created:
+                    description: 'Created: Created by'
+                    type: string
+                  createdByRef:
+                    description: 'CreatedByRef: Created by reference of threat intelligence
+                      entity'
+                    type: string
+                  defanged:
+                    description: 'Defanged: Is threat intelligence entity defanged'
+                    type: boolean
+                  description:
+                    description: 'Description: Description of a threat intelligence
+                      entity'
+                    type: string
+                  displayName:
+                    description: 'DisplayName: Display name of a threat intelligence
+                      entity'
+                    type: string
+                  etag:
+                    description: 'Etag: Etag of the azure resource'
+                    type: string
+                  extensions:
+                    additionalProperties:
+                      x-kubernetes-preserve-unknown-fields: true
+                    description: 'Extensions: Extensions map'
+                    type: object
+                  externalId:
+                    description: 'ExternalId: External ID of threat intelligence entity'
+                    type: string
+                  externalLastUpdatedTimeUtc:
+                    description: 'ExternalLastUpdatedTimeUtc: External last updated
+                      time in UTC'
+                    type: string
+                  externalReferences:
+                    description: 'ExternalReferences: External References'
+                    items:
+                      description: Describes external reference
+                      properties:
+                        description:
+                          description: 'Description: External reference description'
+                          type: string
+                        externalId:
+                          description: 'ExternalId: External reference ID'
+                          type: string
+                        hashes:
+                          additionalProperties:
+                            type: string
+                          description: 'Hashes: External reference hashes'
+                          type: object
+                        sourceName:
+                          description: 'SourceName: External reference source name'
+                          type: string
+                        url:
+                          description: 'Url: External reference URL'
+                          type: string
+                      type: object
+                    type: array
+                  friendlyName:
+                    description: |-
+                      FriendlyName: The graph item display name which is a short humanly readable description of the graph item instance. This
+                      property is optional and might be system generated.
+                    type: string
+                  granularMarkings:
+                    description: 'GranularMarkings: Granular Markings'
+                    items:
+                      description: Describes threat granular marking model entity
+                      properties:
+                        language:
+                          description: 'Language: Language granular marking model'
+                          type: string
+                        markingRef:
+                          description: 'MarkingRef: marking reference granular marking
+                            model'
+                          type: integer
+                        selectors:
+                          description: 'Selectors: granular marking model selectors'
+                          items:
+                            type: string
+                          type: array
+                      type: object
+                    type: array
+                  id:
+                    description: |-
+                      Id: Fully qualified resource ID for the resource. E.g.
+                      "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}"
+                    type: string
+                  indicatorTypes:
+                    description: 'IndicatorTypes: Indicator types of threat intelligence
+                      entities'
+                    items:
+                      type: string
+                    type: array
+                  killChainPhases:
+                    description: 'KillChainPhases: Kill chain phases'
+                    items:
+                      description: Describes threat kill chain phase entity
+                      properties:
+                        killChainName:
+                          description: 'KillChainName: Kill chainName name'
+                          type: string
+                        phaseName:
+                          description: 'PhaseName: Phase name'
+                          type: string
+                      type: object
+                    type: array
+                  kind:
+                    description: |-
+                      Kind: Metadata used by portal/tooling/etc to render different UX experiences for resources of the same type; e.g.
+                      ApiApps are a kind of Microsoft.Web/sites type.  If supported, the resource provider must validate and persist this
+                      value.
+                    type: string
+                  labels:
+                    description: 'Labels: Labels  of threat intelligence entity'
+                    items:
+                      type: string
+                    type: array
+                  language:
+                    description: 'Language: Language of threat intelligence entity'
+                    type: string
+                  lastUpdatedTimeUtc:
+                    description: 'LastUpdatedTimeUtc: Last updated time in UTC'
+                    type: string
+                  modified:
+                    description: 'Modified: Modified by'
+                    type: string
+                  objectMarkingRefs:
+                    description: 'ObjectMarkingRefs: Threat intelligence entity object
+                      marking references'
+                    items:
+                      type: string
+                    type: array
+                  parsedPattern:
+                    description: 'ParsedPattern: Parsed patterns'
+                    items:
+                      description: Describes parsed pattern entity
+                      properties:
+                        patternTypeKey:
+                          description: 'PatternTypeKey: Pattern type key'
+                          type: string
+                        patternTypeValues:
+                          description: 'PatternTypeValues: Pattern type keys'
+                          items:
+                            description: Describes threat kill chain phase entity
+                            properties:
+                              value:
+                                description: 'Value: Value of parsed pattern'
+                                type: string
+                              valueType:
+                                description: 'ValueType: Type of the value'
+                                type: string
+                            type: object
+                          type: array
+                      type: object
+                    type: array
+                  pattern:
+                    description: 'Pattern: Pattern of a threat intelligence entity'
+                    type: string
+                  patternType:
+                    description: 'PatternType: Pattern type of a threat intelligence
+                      entity'
+                    type: string
+                  patternVersion:
+                    description: 'PatternVersion: Pattern version of a threat intelligence
+                      entity'
+                    type: string
+                  revoked:
+                    description: 'Revoked: Is threat intelligence entity revoked'
+                    type: boolean
+                  source:
+                    description: 'Source: Source of a threat intelligence entity'
+                    type: string
+                  systemData:
+                    description: 'SystemData: Azure Resource Manager metadata containing
+                      createdBy and modifiedBy information.'
+                    properties:
+                      createdAt:
+                        description: 'CreatedAt: The timestamp of resource creation
+                          (UTC).'
+                        type: string
+                      createdBy:
+                        description: 'CreatedBy: The identity that created the resource.'
+                        type: string
+                      createdByType:
+                        description: 'CreatedByType: The type of identity that created
+                          the resource.'
+                        type: string
+                      lastModifiedAt:
+                        description: 'LastModifiedAt: The timestamp of resource last
+                          modification (UTC)'
+                        type: string
+                      lastModifiedBy:
+                        description: 'LastModifiedBy: The identity that last modified
+                          the resource.'
+                        type: string
+                      lastModifiedByType:
+                        description: 'LastModifiedByType: The type of identity that
+                          last modified the resource.'
+                        type: string
+                    type: object
+                  threatIntelligenceTags:
+                    description: 'ThreatIntelligenceTags: List of tags'
+                    items:
+                      type: string
+                    type: array
+                  threatTypes:
+                    description: 'ThreatTypes: Threat types'
+                    items:
+                      type: string
+                    type: array
+                  type:
+                    description: 'Type: The type of the resource. E.g. "Microsoft.Compute/virtualMachines"
+                      or "Microsoft.Storage/storageAccounts"'
+                    type: string
+                  validFrom:
+                    description: 'ValidFrom: Valid from'
+                    type: string
+                  validUntil:
+                    description: 'ValidUntil: Valid until'
+                    type: string
+                type: object
+              name:
+                description: 'Name: The name of the resource'
+                type: string
+            type: object
+        type: object
+        x-kubernetes-validations:
+        - fieldPath: .spec.owner
+          message: spec.owner cannot be changed or removed; delete the object and
+            create it again
+          reason: FieldValueForbidden
+          rule: '!has(oldSelf.spec) || !has(oldSelf.spec.owner) || (has(self.spec)
+            && has(self.spec.owner) && self.spec.owner == oldSelf.spec.owner)'
+        - fieldPath: .spec.azureName
+          message: spec.azureName cannot be changed or removed once set; delete the
+            object and create it again
+          reason: FieldValueForbidden
+          rule: '!has(oldSelf.spec) || !has(oldSelf.spec.azureName) || size(oldSelf.spec.azureName)
+            == 0 || (has(self.spec) && has(self.spec.azureName) && self.spec.azureName
+            == oldSelf.spec.azureName)'
+    served: true
+    storage: true
+    subresources:
+      status: {}

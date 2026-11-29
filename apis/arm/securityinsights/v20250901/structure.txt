@@ -2866,6 +2866,127 @@ SourceControl: Resource
         ├── Subject: *string
         └── TenantId: *string
 
+ThreatIntelligenceIndicator: Resource
+├── Spec: Object (33 properties)
+│   ├── AzureName: string
+│   ├── Confidence: *int
+│   ├── Created: *string
+│   ├── CreatedByRef: *string
+│   ├── Defanged: *bool
+│   ├── Description: *string
+│   ├── DisplayName: *string
+│   ├── Etag: *string
+│   ├── Extensions: map[string]v1.JSON
+│   ├── ExternalId: *string
+│   ├── ExternalLastUpdatedTimeUtc: *string
+│   ├── ExternalReferences: Object (5 properties)[]
+│   │   ├── Description: *string
+│   │   ├── ExternalId: *string
+│   │   ├── Hashes: map[string]string
+│   │   ├── SourceName: *string
+│   │   └── Url: *string
+│   ├── GranularMarkings: Object (3 properties)[]
+│   │   ├── Language: *string
+│   │   ├── MarkingRef: *int
+│   │   └── Selectors: string[]
+│   ├── IndicatorTypes: string[]
+│   ├── KillChainPhases: Object (2 properties)[]
+│   │   ├── KillChainName: *string
+│   │   └── PhaseName: *string
+│   ├── Kind: *Enum (1 value)
+│   │   └── "indicator"
+│   ├── Labels: string[]
+│   ├── Language: *string
+│   ├── LastUpdatedTimeUtc: *string
+│   ├── Modified: *string
+│   ├── ObjectMarkingRefs: string[]
+│   ├── OperatorSpec: *Object (2 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── Owner: *genruntime.ArbitraryOwnerReference
+│   ├── ParsedPattern: Object (2 properties)[]
+│   │   ├── PatternTypeKey: *string
+│   │   └── PatternTypeValues: Object (2 properties)[]
+│   │       ├── Value: *string
+│   │       └── ValueType: *string
+│   ├── Pattern: *string
+│   ├── PatternType: *string
+│   ├── PatternVersion: *string
+│   ├── Revoked: *bool
+│   ├── Source: *string
+│   ├── ThreatIntelligenceTags: string[]
+│   ├── ThreatTypes: string[]
+│   ├── ValidFrom: *string
+│   └── ValidUntil: *string
+└── Status: Object (3 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── Indicator: *Object (35 properties)
+    │   ├── AdditionalData: map[string]v1.JSON
+    │   ├── Confidence: *int
+    │   ├── Created: *string
+    │   ├── CreatedByRef: *string
+    │   ├── Defanged: *bool
+    │   ├── Description: *string
+    │   ├── DisplayName: *string
+    │   ├── Etag: *string
+    │   ├── Extensions: map[string]v1.JSON
+    │   ├── ExternalId: *string
+    │   ├── ExternalLastUpdatedTimeUtc: *string
+    │   ├── ExternalReferences: Object (5 properties)[]
+    │   │   ├── Description: *string
+    │   │   ├── ExternalId: *string
+    │   │   ├── Hashes: map[string]string
+    │   │   ├── SourceName: *string
+    │   │   └── Url: *string
+    │   ├── FriendlyName: *string
+    │   ├── GranularMarkings: Object (3 properties)[]
+    │   │   ├── Language: *string
+    │   │   ├── MarkingRef: *int
+    │   │   └── Selectors: string[]
+    │   ├── Id: *string
+    │   ├── IndicatorTypes: string[]
+    │   ├── KillChainPhases: Object (2 properties)[]
+    │   │   ├── KillChainName: *string
+    │   │   └── PhaseName: *string
+    │   ├── Kind: *Enum (1 value)
+    │   │   └── "indicator"
+    │   ├── Labels: string[]
+    │   ├── Language: *string
+    │   ├── LastUpdatedTimeUtc: *string
+    │   ├── Modified: *string
+    │   ├── ObjectMarkingRefs: string[]
+    │   ├── ParsedPattern: Object (2 properties)[]
+    │   │   ├── PatternTypeKey: *string
+    │   │   └── PatternTypeValues: Object (2 properties)[]
+    │   │       ├── Value: *string
+    │   │       └── ValueType: *string
+    │   ├── Pattern: *string
+    │   ├── PatternType: *string
+    │   ├── PatternVersion: *string
+    │   ├── Revoked: *bool
+    │   ├── Source: *string
+    │   ├── SystemData: *Object (6 properties)
+    │   │   ├── CreatedAt: *string
+    │   │   ├── CreatedBy: *string
+    │   │   ├── CreatedByType: *Enum (4 values)
+    │   │   │   ├── "Application"
+    │   │   │   ├── "Key"
+    │   │   │   ├── "ManagedIdentity"
+    │   │   │   └── "User"
+    │   │   ├── LastModifiedAt: *string
+    │   │   ├── LastModifiedBy: *string
+    │   │   └── LastModifiedByType: *Enum (4 values)
+    │   │       ├── "Application"
+    │   │       ├── "Key"
+    │   │       ├── "ManagedIdentity"
+    │   │       └── "User"
+    │   ├── ThreatIntelligenceTags: string[]
+    │   ├── ThreatTypes: string[]
+    │   ├── Type: *string
+    │   ├── ValidFrom: *string
+    │   └── ValidUntil: *string
+    └── Name: *string
+
 Watchlist: Resource
 ├── Spec: Object (25 properties)
 │   ├── AzureName: string

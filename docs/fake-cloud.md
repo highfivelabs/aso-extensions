@@ -1023,3 +1023,5 @@ upstream's); the catalog's chart tests do that.
 - Key Vault's recover and purge finish at once (Azure: asynchronously, so
   the manager requeues after a recover); there is no Key Vault RBAC or
   access policy beyond the accepted tokens.
+
+**Fixed path pairs (f95).** A resource under a pair that is no resource of its own (a Sentinel workspace's `threatIntelligence/main`, Defender for Cloud's `locations/{l}` in a resource group) needs only the scope above the pair (`fixedParents` in `pkg/fakecloud/arm/arm.go`). Not shown: whether Azure refuses a location that is not the subscription's Defender for Cloud location.
