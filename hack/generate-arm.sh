@@ -55,8 +55,12 @@ export ASO_GENERATOR_CEL_VALIDATIONS=1
 export ASO_GENERATOR_FIXED_NAMES="$(sed -e 's/#.*//' -e 's/[[:space:]]//g' generator/fixed-names.txt | grep . | paste -sd, -)"
 # Fixed type/name pairs in a resource's path (patch 0040; generator/fixed-segments.txt).
 export ASO_GENERATOR_FIXED_SEGMENTS="$(sed -e 's/#.*//' -e 's/[[:space:]]//g' generator/fixed-segments.txt | grep . | paste -sd, -)"
-# Resources whose whole spec is write-once (patch 0041; generator/write-once.txt).
+# Resources whose every spec property is write-once (patch 0041; generator/write-once.txt).
 export ASO_GENERATOR_WRITE_ONCE="$(sed -e 's/#.*//' -e 's/[[:space:]]//g' generator/write-once.txt | grep . | paste -sd, -)"
+# Resources whose owner is given by ARM ID only (patch 0041; generator/armid-owners.txt).
+export ASO_GENERATOR_ARMID_OWNERS="$(sed -e 's/#.*//' -e 's/[[:space:]]//g' generator/armid-owners.txt | grep . | paste -sd, -)"
+# Resources whose GET schema has no type (patch 0042; generator/resources.txt).
+export ASO_GENERATOR_RESOURCES="$(sed -e 's/#.*//' -e 's/[[:space:]]//g' generator/resources.txt | grep . | paste -sd, -)"
 # A type transformer's named target from a property of no named type (patch 0021).
 export ASO_GENERATOR_NAMED_TARGET_FROM_ANY=1
 # One resource per member of a listed union (patch 0020; generator/split-oneof.txt).

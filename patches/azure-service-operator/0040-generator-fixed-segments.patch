@@ -1,9 +1,9 @@
 diff --git a/v2/pkg/genruntime/fixed_segments_test.go b/v2/pkg/genruntime/fixed_segments_test.go
 new file mode 100644
-index 0000000..37d2fff
+index 0000000..cff8c93
 --- /dev/null
 +++ b/v2/pkg/genruntime/fixed_segments_test.go
-@@ -0,0 +1,45 @@
+@@ -0,0 +1,55 @@
 +/*
 + * Copyright (c) Microsoft Corporation.
 + * Licensed under the MIT license.
@@ -17,8 +17,13 @@ index 0000000..37d2fff
 +	. "github.com/onsi/gomega"
 +)
 +
++type fixedSegmentsTestOperatorSpec struct {
++	Location string
++}
++
 +type fixedSegmentsTestSpec struct {
-+	Location *string
++	Location     *string
++	OperatorSpec *fixedSegmentsTestOperatorSpec
 +}
 +
 +func (*fixedSegmentsTestSpec) ConvertSpecTo(ConvertibleSpec) error   { return nil }
@@ -48,9 +53,14 @@ index 0000000..37d2fff
 +		To(Equal([]string{"locations/westus/jitNetworkAccessPolicies"}))
 +	g.Expect(specString(&fixedSegmentsTestSpec{}, "location")).To(Equal(""))
 +	g.Expect(specString(nil, "location")).To(Equal(""))
++
++	// A dotted path walks the spec's properties.
++	g.Expect(specString(&fixedSegmentsTestSpec{OperatorSpec: &fixedSegmentsTestOperatorSpec{Location: "eastus"}}, "operatorSpec.location")).To(Equal("eastus"))
++	g.Expect(specString(&fixedSegmentsTestSpec{}, "operatorSpec.location")).To(Equal(""))
++	g.Expect(specString(&fixedSegmentsTestSpec{Location: &westus}, "location.x")).To(Equal(""))
 +}
 diff --git a/v2/pkg/genruntime/kubernetes_resource.go b/v2/pkg/genruntime/kubernetes_resource.go
-index fe4c36d..5883e36 100644
+index fe4c36d..84c1c2e 100644
 --- a/v2/pkg/genruntime/kubernetes_resource.go
 +++ b/v2/pkg/genruntime/kubernetes_resource.go
 @@ -6,6 +6,7 @@
@@ -61,7 +71,7 @@ index fe4c36d..5883e36 100644
  	"strings"
  
  	"github.com/rotisserie/eris"
-@@ -111,5 +112,110 @@ func GetResourceTypeAndProvider(res ARMMetaObject) (string, []string, error) {
+@@ -111,5 +112,114 @@ func GetResourceTypeAndProvider(res ARMMetaObject) (string, []string, error) {
  	}
  
  	// The first item is always the provider
@@ -76,7 +86,8 @@ index fe4c36d..5883e36 100644
 +// .../labs/{lab}/policysets/default/policies/{name}, its owner the lab and its
 +// type Microsoft.DevTestLab/labs/policysets/policies. FixedSegments returns
 +// the fixed name by type ({"policysets": "default"}); a name in braces
-+// ("{location}") is the value of the spec property of that name. Generated
++// ("{location}", or a dotted path, "{operatorSpec.location}") is the value
++// of the spec property there. Generated
 +// by the High Five Labs generator patch ASO_GENERATOR_FIXED_SEGMENTS.
 +type FixedSegmentsProvider interface {
 +	FixedSegments() map[string]string
@@ -136,42 +147,45 @@ index fe4c36d..5883e36 100644
 +	return "", false
 +}
 +
-+// specString returns the string (or *string) property of spec named name,
++// specString returns the string (or *string) property of spec at path, a
++// property name or a dotted path of them (operatorSpec.location), each
 +// matched without regard to case, or "".
-+func specString(spec ConvertibleSpec, name string) string {
++func specString(spec ConvertibleSpec, path string) string {
 +	if spec == nil {
 +		return ""
 +	}
 +
 +	v := reflect.ValueOf(spec)
-+	for v.Kind() == reflect.Pointer {
++	for _, name := range strings.Split(path, ".") {
++		for v.Kind() == reflect.Pointer {
++			if v.IsNil() {
++				return ""
++			}
++			v = v.Elem()
++		}
++
++		if v.Kind() != reflect.Struct {
++			return ""
++		}
++
++		v = v.FieldByNameFunc(func(n string) bool { return strings.EqualFold(n, name) })
++		if !v.IsValid() {
++			return ""
++		}
++	}
++
++	if v.Kind() == reflect.Pointer {
 +		if v.IsNil() {
 +			return ""
 +		}
 +		v = v.Elem()
 +	}
 +
-+	if v.Kind() != reflect.Struct {
++	if v.Kind() != reflect.String {
 +		return ""
 +	}
 +
-+	f := v.FieldByNameFunc(func(n string) bool { return strings.EqualFold(n, name) })
-+	if !f.IsValid() {
-+		return ""
-+	}
-+
-+	if f.Kind() == reflect.Pointer {
-+		if f.IsNil() {
-+			return ""
-+		}
-+		f = f.Elem()
-+	}
-+
-+	if f.Kind() != reflect.String {
-+		return ""
-+	}
-+
-+	return f.String()
++	return v.String()
  }
 diff --git a/v2/tools/generator/internal/astmodel/fixed_segments.go b/v2/tools/generator/internal/astmodel/fixed_segments.go
 new file mode 100644
@@ -454,8 +468,40 @@ index cd349c0..58e0608 100644
 +		return fn.DefineFunc(), nil
 +	}
 +}
+diff --git a/v2/tools/generator/internal/jsonast/fixed_segments_test.go b/v2/tools/generator/internal/jsonast/fixed_segments_test.go
+new file mode 100644
+index 0000000..9cc195f
+--- /dev/null
++++ b/v2/tools/generator/internal/jsonast/fixed_segments_test.go
+@@ -0,0 +1,26 @@
++/*
++ * Copyright (c) Microsoft Corporation.
++ * Licensed under the MIT license.
++ */
++
++package jsonast
++
++import (
++	"testing"
++
++	. "github.com/onsi/gomega"
++
++	"github.com/Azure/azure-service-operator/v2/tools/generator/internal/astmodel"
++)
++
++// Modified by High Five Labs: a resource below a fixed pair of an extension
++// path is the extension resource itself, not a child (ASO_GENERATOR_FIXED_SEGMENTS).
++func Test_isExtensionChild_FixedSegments(t *testing.T) {
++	t.Setenv("ASO_GENERATOR_FIXED_SEGMENTS", "threatIntelligence=main/indicators")
++	g := NewGomegaWithT(t)
++
++	ws := "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName}"
++	g.Expect(isExtensionChild(ws + "/providers/Microsoft.SecurityInsights/threatIntelligence/main/indicators/{name}")).To(BeFalse())
++	g.Expect(categorizeResourceScope(ws + "/providers/Microsoft.SecurityInsights/threatIntelligence/main/indicators/{name}")).To(Equal(astmodel.ResourceScopeExtension))
++	g.Expect(isExtensionChild(ws + "/providers/Microsoft.SecurityInsights/watchlists/{w}/watchlistItems/{i}")).To(BeTrue())
++}
 diff --git a/v2/tools/generator/internal/jsonast/swagger_type_extractor.go b/v2/tools/generator/internal/jsonast/swagger_type_extractor.go
-index cee2b11..ee1b572 100644
+index cee2b11..3905ab3 100644
 --- a/v2/tools/generator/internal/jsonast/swagger_type_extractor.go
 +++ b/v2/tools/generator/internal/jsonast/swagger_type_extractor.go
 @@ -901,6 +901,13 @@ func (extractor *SwaggerTypeExtractor) inferNameFromURLPath(operationPath string
@@ -472,3 +518,14 @@ index cee2b11..ee1b572 100644
  			if urlPart[0] != '{' && !hardCodedNames.Contains(strings.ToLower(urlPart)) {
  				// Modified by High Five Labs: the last segment may be one of the
  				// fixed names listed in ASO_GENERATOR_FIXED_NAMES, each its own
+@@ -1172,6 +1179,10 @@ func isExtensionChild(armURI string) bool {
+ 	}
+ 	i := strings.LastIndex(lower, "/providers/")
+ 	parts := strings.Split(strings.Trim(armURI[i+len("/providers/"):], "/"), "/")
++	// Modified by High Five Labs: a fixed pair (ASO_GENERATOR_FIXED_SEGMENTS,
++	// threatIntelligence/main) is no resource, so not a parent: a resource
++	// below one alone is the extension resource itself.
++	parts = parts[:len(parts)-2*len(astmodel.FixedSegmentsOf(armURI))]
+ 	// namespace, type, name, type, name, ...
+ 	return len(parts) >= 5 && len(parts)%2 == 1
+ }

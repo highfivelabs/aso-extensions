@@ -1,0 +1,5 @@
+# ARM types that are resources although their GET returns a schema ASO's
+# generator does not take for one (it wants x-ms-azure-resource, or string
+# id, name and type): patches/azure-service-operator/0042,
+# ASO_GENERATOR_RESOURCES. A packet capture's result has an id and a name
+# but no type (docs/plan.md f98).
