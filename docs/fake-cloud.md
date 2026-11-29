@@ -506,6 +506,17 @@ upstream's); the catalog's chart tests do that.
   fake's own). A rule collection group's draft
   (`ruleCollectionGroups/{g}/ruleCollectionGroupDrafts/default`) is kept as
   sent: deploying a draft is a POST on the policy, not faked.
+- Network Watcher packet captures (`networkWatchers/packetCaptures`,
+  2026-03-01; `pkg/fakecloud/arm/packetcapture.go`; f98), from the spec: a
+  capture has a target that exists (404), a virtual machine for `targetType`
+  `AzureVM` (the default) or a scale set for `AzureVMSS` (400); a `scope` is
+  for a scale set target only (400); the storage location names a storage
+  account (`storageId`), a file path or a local path (400), and a storage
+  account it names exists (404). Not modelled: the capture running (no
+  packets, no file written, no `queryStatus` or `stop`), the Network Watcher
+  agent, the byte and time limits being applied, a second PUT of an
+  existing capture (what Azure does with one is not stated; our kind PUTs
+  once), and the error codes (the fake's own).
 - Network profiles (`networkProfiles`, 2026-03-01;
   `pkg/fakecloud/arm/networkprofile.go`), from the spec and Container
   Instances' documentation: each container network interface configuration
@@ -893,9 +904,14 @@ upstream's); the catalog's chart tests do that.
   virtual network that exists (404); a lab VM names a virtual network of
   its own lab that exists (404) and one of its lab subnets (400), and has a
   password, or an SSH key when it signs in with one (400); a user's secret
-  has a value (400). Not modelled: VMs, disks and environments being made
-  (in the lab's resource group or their own), artifacts being applied,
-  schedules running, the lab's policies, and the error codes.
+  has a value (400); a lab's policies are in its one policy set,
+  `default`, which is there with the lab and is no resource of its own
+  (another set's parent is not found, 404), and a policy's `threshold` is a
+  number for a `MaxValuePolicy` and a JSON array of values for an
+  `AllowedValuesPolicy` (400), as the spec says (f98). Not modelled: VMs,
+  disks and environments being made (in the lab's resource group or their
+  own), artifacts being applied, schedules running, the lab's policies
+  being enforced or evaluated (`evaluatePolicies`), and the error codes.
 - Azure Site Recovery, Azure to Azure (`vaults/*/replication*`, 2026-07-01;
   `pkg/fakecloud/arm/siterecovery.go`): an Azure fabric names its region
   (400) and a vault has one Azure fabric per region (409); an A2A policy's
@@ -960,9 +976,12 @@ upstream's); the catalog's chart tests do that.
   (`virtualMachines/*/diagnosticRunCommands`, 2026-04-01;
   `pkg/fakecloud/arm/diagnosticruncommands.go`): the source is exactly one
   of a script, a script URI, a command ID or a gallery script version
-  (400), and a gallery script version exists (404). Not modelled: the
-  script running, its output, the run-as account, and the error codes. A
-  VM's ordinary run commands are not checked.
+  (400), and a gallery script version exists (404). The same holds for a
+  scale set instance's run commands and diagnostic run commands
+  (`virtualMachineScaleSets/*/virtualMachines/*/runCommands` and
+  `.../diagnosticRunCommands`, f98), whose instance must exist (the parent
+  rule). Not modelled: the script running, its output, the run-as account,
+  and the error codes. A VM's ordinary run commands are not checked.
 - Microsoft Foundry managed networks and outbound rules
   (`Microsoft.CognitiveServices/accounts/*/managedNetworks/*`, 2026-09-01;
   `pkg/fakecloud/arm/foundry.go`): a managed network is named `default`

@@ -159,6 +159,8 @@ compute.azure.hfl.dev/RestorePointCollection,Microsoft.Compute/restorePointColle
 compute.azure.hfl.dev/RestorePointCollectionsRestorePoint,Microsoft.Compute/restorePointCollections/restorePoints,conformance,,no Upjet resource,,,,,,,,
 compute.azure.hfl.dev/SshPublicKey,Microsoft.Compute/sshPublicKeys,conformance,azurerm_ssh_public_key,true,0,1,0,0,0,1,1,agrees
 compute.azure.hfl.dev/VirtualMachine,Microsoft.Compute/virtualMachines,conformance,,no Upjet resource,,,,,,,,
+compute.azure.hfl.dev/VirtualMachineScaleSetsVirtualMachinesDiagnosticRunCommand,Microsoft.Compute/virtualMachineScaleSets/virtualMachines/diagnosticRunCommands,conformance,azurerm_virtual_machine_run_command,true,0,1,0,0,3,2,0,n/a (no provider path)
+compute.azure.hfl.dev/VirtualMachineScaleSetsVirtualMachinesRunCommand,Microsoft.Compute/virtualMachineScaleSets/virtualMachines/runCommands,conformance,azurerm_virtual_machine_run_command,true,0,1,0,0,3,2,1,n/a (no provider path)
 compute.azure.hfl.dev/VirtualMachinesDiagnosticRunCommand,Microsoft.Compute/virtualMachines/diagnosticRunCommands,conformance,azurerm_virtual_machine_run_command,true,0,1,0,0,3,2,0,n/a (no provider path)
 compute.azure.hfl.dev/VirtualMachinesRunCommand,Microsoft.Compute/virtualMachines/runCommands,conformance,azurerm_virtual_machine_run_command,true,0,1,0,0,3,2,1,n/a (no provider path)
 consumption.azure.hfl.dev/Budget,Microsoft.Consumption/budgets,conformance,azurerm_consumption_budget_management_group;azurerm_consumption_budget_resource_group;azurerm_consumption_budget_subscription,true,2,4,0,0,1,6,6,agrees
@@ -271,6 +273,7 @@ devtestlab.azure.hfl.dev/LabsCost,Microsoft.DevTestLab/labs/costs,conformance,,n
 devtestlab.azure.hfl.dev/LabsCustomImage,Microsoft.DevTestLab/labs/customimages,conformance,,no Upjet resource,,,,,,,,
 devtestlab.azure.hfl.dev/LabsFormula,Microsoft.DevTestLab/labs/formulas,conformance,,no Upjet resource,,,,,,,,
 devtestlab.azure.hfl.dev/LabsNotificationChannel,Microsoft.DevTestLab/labs/notificationchannels,conformance,,no Upjet resource,,,,,,,,
+devtestlab.azure.hfl.dev/LabsPolicysetsPolicy,Microsoft.DevTestLab/labs/policysets/policies,conformance,azurerm_dev_test_policy,true,0,2,0,0,0,1,1,n/a (provider)
 devtestlab.azure.hfl.dev/LabsSchedule,Microsoft.DevTestLab/labs/schedules,conformance,azurerm_dev_test_schedule,true,0,2,0,0,0,2,0,agrees
 devtestlab.azure.hfl.dev/LabsServiceRunner,Microsoft.DevTestLab/labs/servicerunners,conformance,,no Upjet resource,,,,,,,,
 devtestlab.azure.hfl.dev/LabsUser,Microsoft.DevTestLab/labs/users,conformance,,no Upjet resource,,,,,,,,
@@ -479,6 +482,7 @@ network.azure.hfl.dev/NetworkVirtualAppliancesConnection,Microsoft.Network/netwo
 network.azure.hfl.dev/NetworkVirtualAppliancesInboundSecurityRule,Microsoft.Network/networkVirtualAppliances/inboundSecurityRules,conformance,,no Upjet resource,,,,,,,,
 network.azure.hfl.dev/NetworkVirtualAppliancesVirtualApplianceSite,Microsoft.Network/networkVirtualAppliances/virtualApplianceSites,conformance,,no Upjet resource,,,,,,,,
 network.azure.hfl.dev/NetworkWatchersConnectionMonitor,Microsoft.Network/networkWatchers/connectionMonitors,conformance,,no Upjet resource,,,,,,,,
+network.azure.hfl.dev/NetworkWatchersPacketCapture,Microsoft.Network/networkWatchers/packetCaptures,kind test (TestNetworkWatcherPacketCapture),azurerm_virtual_machine_packet_capture;azurerm_virtual_machine_scale_set_packet_capture,false,0,0,0,0,0,0,0,n/a (no provider path)
 network.azure.hfl.dev/P2sVpnGateway,Microsoft.Network/p2svpnGateways,kind test (TestVPNGateway),,no Upjet resource,,,,,,,,
 network.azure.hfl.dev/PrivateDnsZonesSOARecord,Microsoft.Network/privateDnsZones/SOA,conformance,,no Upjet resource,,,,,,,,
 network.azure.hfl.dev/RouteFilter,Microsoft.Network/routeFilters,conformance,azurerm_route_filter,true,0,1,0,0,0,2,0,agrees
