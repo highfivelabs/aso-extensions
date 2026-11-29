@@ -1477,9 +1477,6 @@ type FileMetadata_STATUS struct {
 	// DeleteStatus: Indicates whether the file was deleted from the storage account.
 	DeleteStatus *DeleteStatus_STATUS `json:"deleteStatus,omitempty"`
 
-	// FileContentUri: A URI with a valid SAS token to allow uploading / downloading the file.
-	FileContentUri *string `json:"fileContentUri,omitempty"`
-
 	// FileFormat: The format of the file
 	FileFormat *FileFormat_STATUS `json:"fileFormat,omitempty"`
 
@@ -1510,12 +1507,6 @@ func (metadata *FileMetadata_STATUS) PopulateFromARM(owner genruntime.ArbitraryO
 		temp = string(*typedInput.DeleteStatus)
 		deleteStatus := DeleteStatus_STATUS(temp)
 		metadata.DeleteStatus = &deleteStatus
-	}
-
-	// Set property "FileContentUri":
-	if typedInput.FileContentUri != nil {
-		fileContentUri := *typedInput.FileContentUri
-		metadata.FileContentUri = &fileContentUri
 	}
 
 	// Set property "FileFormat":
@@ -1554,9 +1545,6 @@ func (metadata *FileMetadata_STATUS) AssignProperties_From_FileMetadata_STATUS(s
 		metadata.DeleteStatus = nil
 	}
 
-	// FileContentUri
-	metadata.FileContentUri = genruntime.ClonePointerToString(source.FileContentUri)
-
 	// FileFormat
 	if source.FileFormat != nil {
 		fileFormat := *source.FileFormat
@@ -1588,9 +1576,6 @@ func (metadata *FileMetadata_STATUS) AssignProperties_To_FileMetadata_STATUS(des
 	} else {
 		destination.DeleteStatus = nil
 	}
-
-	// FileContentUri
-	destination.FileContentUri = genruntime.ClonePointerToString(metadata.FileContentUri)
 
 	// FileFormat
 	if metadata.FileFormat != nil {

@@ -130,9 +130,6 @@ type FileMetadata_STATUS struct {
 	// DeleteStatus: Indicates whether the file was deleted from the storage account.
 	DeleteStatus *DeleteStatus_STATUS `json:"deleteStatus,omitempty"`
 
-	// FileContentUri: A URI with a valid SAS token to allow uploading / downloading the file.
-	FileContentUri *string `json:"fileContentUri,omitempty"`
-
 	// FileFormat: The format of the file
 	FileFormat *FileFormat_STATUS `json:"fileFormat,omitempty"`
 

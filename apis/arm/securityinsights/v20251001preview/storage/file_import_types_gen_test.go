@@ -375,7 +375,6 @@ func FileMetadata_STATUSGenerator() *rapid.Generator[FileMetadata_STATUS] {
 	fileMetadata_STATUSGenerator = rapid.Custom(func(t *rapid.T) FileMetadata_STATUS {
 		var result FileMetadata_STATUS
 		result.DeleteStatus = ptrString.Draw(t, "DeleteStatus")
-		result.FileContentUri = ptrString.Draw(t, "FileContentUri")
 		result.FileFormat = ptrString.Draw(t, "FileFormat")
 		result.FileName = ptrString.Draw(t, "FileName")
 		result.FileSize = fileSize.Draw(t, "FileSize")

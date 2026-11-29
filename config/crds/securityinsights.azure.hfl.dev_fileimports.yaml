@@ -285,10 +285,6 @@ spec:
                     description: 'DeleteStatus: Indicates whether the file was deleted
                       from the storage account.'
                     type: string
-                  fileContentUri:
-                    description: 'FileContentUri: A URI with a valid SAS token to
-                      allow uploading / downloading the file.'
-                    type: string
                   fileFormat:
                     description: 'FileFormat: The format of the file'
                     type: string
@@ -331,10 +327,6 @@ spec:
                   deleteStatus:
                     description: 'DeleteStatus: Indicates whether the file was deleted
                       from the storage account.'
-                    type: string
-                  fileContentUri:
-                    description: 'FileContentUri: A URI with a valid SAS token to
-                      allow uploading / downloading the file.'
                     type: string
                   fileFormat:
                     description: 'FileFormat: The format of the file'

@@ -206,12 +206,11 @@ FileImport: Resource
     │   ├── "StixIndicator"
     │   └── "Unspecified"
     ├── CreatedTimeUTC: *string
-    ├── ErrorFile: *Object (5 properties)
+    ├── ErrorFile: *Object (4 properties)
     │   ├── DeleteStatus: *Enum (3 values)
     │   │   ├── "Deleted"
     │   │   ├── "NotDeleted"
     │   │   └── "Unspecified"
-    │   ├── FileContentUri: *string
     │   ├── FileFormat: *Enum (3 values)
     │   │   ├── "CSV"
     │   │   ├── "JSON"
@@ -223,12 +222,11 @@ FileImport: Resource
     │   └── RecordIndex: *int
     ├── FilesValidUntilTimeUTC: *string
     ├── Id: *string
-    ├── ImportFile: *Object (5 properties)
+    ├── ImportFile: *Object (4 properties)
     │   ├── DeleteStatus: *Enum (3 values)
     │   │   ├── "Deleted"
     │   │   ├── "NotDeleted"
     │   │   └── "Unspecified"
-    │   ├── FileContentUri: *string
     │   ├── FileFormat: *Enum (3 values)
     │   │   ├── "CSV"
     │   │   ├── "JSON"

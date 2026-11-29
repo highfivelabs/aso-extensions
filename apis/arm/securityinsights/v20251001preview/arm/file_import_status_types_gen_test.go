@@ -196,17 +196,16 @@ func FileMetadata_STATUSGenerator() *rapid.Generator[FileMetadata_STATUS] {
 		return fileMetadata_STATUSGenerator
 	}
 
-	ptrString := rapid.Ptr(rapid.String(), true)
 	deleteStatus := rapid.Ptr(rapid.SampledFrom([]DeleteStatus_STATUS{DeleteStatus_STATUS_Deleted, DeleteStatus_STATUS_NotDeleted, DeleteStatus_STATUS_Unspecified}), true)
 	fileFormat := rapid.Ptr(rapid.SampledFrom([]FileFormat_STATUS{FileFormat_STATUS_CSV, FileFormat_STATUS_JSON, FileFormat_STATUS_Unspecified}), true)
+	fileName := rapid.Ptr(rapid.String(), true)
 	fileSize := rapid.Ptr(rapid.Int(), true)
 
 	fileMetadata_STATUSGenerator = rapid.Custom(func(t *rapid.T) FileMetadata_STATUS {
 		var result FileMetadata_STATUS
 		result.DeleteStatus = deleteStatus.Draw(t, "DeleteStatus")
-		result.FileContentUri = ptrString.Draw(t, "FileContentUri")
 		result.FileFormat = fileFormat.Draw(t, "FileFormat")
-		result.FileName = ptrString.Draw(t, "FileName")
+		result.FileName = fileName.Draw(t, "FileName")
 		result.FileSize = fileSize.Draw(t, "FileSize")
 		return result
 	})

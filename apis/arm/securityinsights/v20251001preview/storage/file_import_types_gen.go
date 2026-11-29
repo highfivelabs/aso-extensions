@@ -275,12 +275,11 @@ type FileMetadata struct {
 // Storage version of v20251001preview.FileMetadata_STATUS
 // Represents a file.
 type FileMetadata_STATUS struct {
-	DeleteStatus   *string                `json:"deleteStatus,omitempty"`
-	FileContentUri *string                `json:"fileContentUri,omitempty"`
-	FileFormat     *string                `json:"fileFormat,omitempty"`
-	FileName       *string                `json:"fileName,omitempty"`
-	FileSize       *int                   `json:"fileSize,omitempty"`
-	PropertyBag    genruntime.PropertyBag `json:"$propertyBag,omitempty"`
+	DeleteStatus *string                `json:"deleteStatus,omitempty"`
+	FileFormat   *string                `json:"fileFormat,omitempty"`
+	FileName     *string                `json:"fileName,omitempty"`
+	FileSize     *int                   `json:"fileSize,omitempty"`
+	PropertyBag  genruntime.PropertyBag `json:"$propertyBag,omitempty"`
 }
 
 // Storage version of v20251001preview.SystemData_STATUS
