@@ -989,6 +989,25 @@ func init() {
 	f["ThreatIntelligenceIndicator"] = conformanceFixture{
 		owner: func(c *conformanceContext) string { return c.resourceGroup },
 	}
+	// A scale set instance's run commands have one source too, and are owned
+	// by the instance's ARM ID, the owner the kind's type gives (f98).
+	f["VirtualMachineScaleSetsVirtualMachinesRunCommand"] = conformanceFixture{spec: func(c *conformanceContext) map[string]any {
+		return map[string]any{"source": map[string]any{"script": "uptime"}}
+	}}
+	f["VirtualMachineScaleSetsVirtualMachinesDiagnosticRunCommand"] = conformanceFixture{spec: func(c *conformanceContext) map[string]any {
+		return map[string]any{"properties": map[string]any{"source": map[string]any{"script": "uptime"}}}
+	}}
+	// A packet capture takes no change once made (every spec property
+	// write-once, and it is PUT once), so the change of tags this test makes
+	// is not for it; its own test runs it (f98).
+	f["NetworkWatchersPacketCapture"] = conformanceFixture{coveredBy: "TestNetworkWatcherPacketCapture"}
+	// A lab's policy is in the lab's policy set default, no resource of its
+	// own: the owner is the lab (f98).
+	f["LabsPolicysetsPolicy"] = conformanceFixture{
+		owner: func(c *conformanceContext) string { return c.add(c.in("Microsoft.DevTestLab/labs/lab")) },
+		spec: func(c *conformanceContext) map[string]any {
+			return map[string]any{"factName": "LabVmCount", "evaluatorType": "MaxValuePolicy", "threshold": "10"}
+		}}
 	for k, v := range f {
 		conformanceFixtures[k] = v
 	}

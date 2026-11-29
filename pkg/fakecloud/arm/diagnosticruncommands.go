@@ -13,10 +13,15 @@ import (
 // docs/plan.md f55), as far as the fake models them: the run command's
 // source is one of an inline script, a script URI, a command ID or a
 // gallery script version (400), and a gallery script version exists (404).
+// The same rule holds for a scale set instance's run commands and
+// diagnostic run commands
+// (virtualMachineScaleSets/*/virtualMachines/*/runCommands and
+// .../diagnosticRunCommands; docs/plan.md f98), whose instance must exist
+// (the parent rule, as for any child).
 // Not modelled: the script running, its output and error blobs, the
 // account it runs as, and the error codes. (A VM's ordinary run commands,
 // which predate this rule, are not checked.)
-var diagnosticRunCommand = regexp.MustCompile(`(?i)/providers/microsoft\.compute/virtualmachines/[^/]+/diagnosticruncommands/[^/]+$`)
+var diagnosticRunCommand = regexp.MustCompile(`(?i)/providers/microsoft\.compute/(virtualmachines/[^/]+/diagnosticruncommands|virtualmachinescalesets/[^/]+/virtualmachines/[^/]+/(runcommands|diagnosticruncommands))/[^/]+$`)
 
 // checkDiagnosticRunCommand refuses what the rule above does not allow;
 // code is "" when it is allowed or id is not a diagnostic run command.

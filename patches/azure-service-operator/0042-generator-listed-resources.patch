@@ -31,7 +31,7 @@ index 0000000..d254ee9
 +	g.Expect(armTypeOfPath(rg)).To(Equal(""))
 +}
 diff --git a/v2/tools/generator/internal/jsonast/swagger_type_extractor.go b/v2/tools/generator/internal/jsonast/swagger_type_extractor.go
-index ee1b572..09fa038 100644
+index 3905ab3..0b297d4 100644
 --- a/v2/tools/generator/internal/jsonast/swagger_type_extractor.go
 +++ b/v2/tools/generator/internal/jsonast/swagger_type_extractor.go
 @@ -539,7 +539,8 @@ func (extractor *SwaggerTypeExtractor) doesResponseRepresentARMResource(response
@@ -54,7 +54,7 @@ index ee1b572..09fa038 100644
  	}
  
  	extractor.log.V(1).Info(
-@@ -1217,3 +1219,47 @@ func multiScopeURI(a, b string) (string, bool) {
+@@ -1221,3 +1223,47 @@ func multiScopeURI(a, b string) (string, bool) {
  }
  
  var urlParameterRegex = regexp.MustCompile(`\{.*?}`)

@@ -3,3 +3,4 @@
 # a CEL rule per property refuses adding, removing or changing it on update
 # (owner and azureName have their own rules; operatorSpec may change).
 # A packet capture starts when it is made and takes no change (docs/plan.md f98).
+Microsoft.Network/networkWatchers/packetCaptures

@@ -58,7 +58,7 @@ Microsoft.CodeSigning,2,0,0,10,0,0,10,0.0,0.0,100.0
 Microsoft.CognitiveServices,26,3,21,338,81,209,48,24.0,61.8,14.2
 Microsoft.Communication,7,4,0,25,15,0,10,60.0,0.0,40.0
 Microsoft.Community,1,0,0,22,0,0,22,0.0,0.0,100.0
-Microsoft.Compute,41,12,18,1458,554,404,500,38.0,27.7,34.3
+Microsoft.Compute,41,12,20,1458,554,452,452,38.0,31.0,31.0
 Microsoft.Compute.Admin,4,0,0,27,0,0,27,0.0,0.0,100.0
 Microsoft.ComputeBulkActions,1,0,0,218,0,0,218,0.0,0.0,100.0
 Microsoft.ComputeLimit,5,0,0,5,0,0,5,0.0,0.0,100.0
@@ -106,7 +106,7 @@ Microsoft.DeviceUpdate,5,0,0,52,0,0,52,0.0,0.0,100.0
 Microsoft.DevOps,1,0,0,19,0,0,19,0.0,0.0,100.0
 Microsoft.DevOpsInfrastructure,1,0,0,52,0,0,52,0.0,0.0,100.0
 Microsoft.DevSpaces,1,0,0,6,0,0,6,0.0,0.0,100.0
-Microsoft.DevTestLab,19,0,18,321,0,313,8,0.0,97.5,2.5
+Microsoft.DevTestLab,19,0,19,321,0,321,0,0.0,100.0,0.0
 Microsoft.DigitalTwins,4,0,0,44,0,0,44,0.0,0.0,100.0
 Microsoft.Discovery,11,0,0,82,0,0,82,0.0,0.0,100.0
 Microsoft.DocumentDB,52,19,27,554,250,173,131,45.1,31.2,23.6
@@ -186,7 +186,7 @@ Microsoft.Mission,9,0,0,146,0,0,146,0.0,0.0,100.0
 Microsoft.Monitor,6,1,1,138,3,52,83,2.2,37.7,60.1
 Microsoft.MySQLDiscovery,2,0,0,28,0,0,28,0.0,0.0,100.0
 Microsoft.NetApp,13,0,12,295,0,254,41,0.0,86.1,13.9
-Microsoft.Network,172,57,83,5326,2250,1829,1247,42.2,34.3,23.4
+Microsoft.Network,172,57,84,5326,2250,1849,1227,42.2,34.7,23.0
 Microsoft.Network.Admin,1,0,0,8,0,0,8,0.0,0.0,100.0
 Microsoft.NetworkCloud,20,0,0,371,0,0,371,0.0,0.0,100.0
 Microsoft.NetworkFunction,2,0,0,10,0,0,10,0.0,0.0,100.0

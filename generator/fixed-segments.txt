@@ -8,5 +8,6 @@
 # the pair back into the ARM ID. A name in braces ("locations={location}") is
 # read at run time from the spec property of that name, or from a dotted path
 # of them ("{operatorSpec.location}").
+labs/policysets=default/policies
 threatIntelligence=main/indicators
 locations={operatorSpec.location}/jitNetworkAccessPolicies

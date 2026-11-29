@@ -162,6 +162,8 @@ resources:
 - compute.azure.hfl.dev_restorepointcollectionsrestorepoints.yaml
 - compute.azure.hfl.dev_sshpublickeys.yaml
 - compute.azure.hfl.dev_virtualmachines.yaml
+- compute.azure.hfl.dev_virtualmachinescalesetsvirtualmachinesdiagnosticruncommands.yaml
+- compute.azure.hfl.dev_virtualmachinescalesetsvirtualmachinesruncommands.yaml
 - compute.azure.hfl.dev_virtualmachinesdiagnosticruncommands.yaml
 - compute.azure.hfl.dev_virtualmachinesruncommands.yaml
 - consumption.azure.hfl.dev_budgets.yaml
@@ -275,6 +277,7 @@ resources:
 - devtestlab.azure.hfl.dev_labscustomimages.yaml
 - devtestlab.azure.hfl.dev_labsformulas.yaml
 - devtestlab.azure.hfl.dev_labsnotificationchannels.yaml
+- devtestlab.azure.hfl.dev_labspolicysetspolicies.yaml
 - devtestlab.azure.hfl.dev_labsschedules.yaml
 - devtestlab.azure.hfl.dev_labsservicerunners.yaml
 - devtestlab.azure.hfl.dev_labsusers.yaml
@@ -486,6 +489,7 @@ resources:
 - network.azure.hfl.dev_networkvirtualappliancesinboundsecurityrules.yaml
 - network.azure.hfl.dev_networkvirtualappliancesvirtualappliancesites.yaml
 - network.azure.hfl.dev_networkwatchersconnectionmonitors.yaml
+- network.azure.hfl.dev_networkwatcherspacketcaptures.yaml
 - network.azure.hfl.dev_p2svpngateways.yaml
 - network.azure.hfl.dev_privatednszonessoarecords.yaml
 - network.azure.hfl.dev_routefilters.yaml

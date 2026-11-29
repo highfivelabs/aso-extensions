@@ -3,3 +3,4 @@
 # id, name and type): patches/azure-service-operator/0042,
 # ASO_GENERATOR_RESOURCES. A packet capture's result has an id and a name
 # but no type (docs/plan.md f98).
+Microsoft.Network/networkWatchers/packetCaptures

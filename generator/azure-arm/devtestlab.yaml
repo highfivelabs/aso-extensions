@@ -34,9 +34,10 @@ groupModelConfiguration:
       TargetResourceId:
         $referenceType: arm # the virtual machine a shutdown schedule applies to
     # DevTest Labs (docs/plan.md f51): a lab and what it holds. A lab's cost
-    # settings have no DELETE (detach-on-delete); its policies sit under a
-    # policy set that is no resource (policysets/default), so they are not
-    # exported.
+    # settings have no DELETE (detach-on-delete). Its policies sit under a
+    # policy set that is no resource (policysets/default): owned by the lab,
+    # the set put back into the ARM ID by patch 0040
+    # (generator/fixed-segments.txt; docs/plan.md f98).
     Lab:
       $exportAs: Lab
       $supportedFrom: v0.1.0
@@ -87,6 +88,9 @@ groupModelConfiguration:
       $supportedFrom: v0.1.0
     Labs_VirtualNetwork:
       $exportAs: LabsVirtualNetwork
+      $supportedFrom: v0.1.0
+    Labs_Policysets_Policy:
+      $exportAs: LabsPolicysetsPolicy
       $supportedFrom: v0.1.0
     ArtifactSourceProperties:
       SecurityToken:

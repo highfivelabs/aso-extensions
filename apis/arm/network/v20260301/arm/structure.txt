@@ -4914,6 +4914,81 @@ NetworkWatchersConnectionMonitor_Spec: Object (4 properties)
 │       └── TestConfigurations: string[]
 └── Tags: map[string]string
 
+NetworkWatchersPacketCapture_STATUS: Object (4 properties)
+├── Etag: *string
+├── Id: *string
+├── Name: *string
+└── Properties: *Object (11 properties)
+    ├── BytesToCapturePerPacket: *uint32
+    ├── CaptureSettings: *Object (3 properties)
+    │   ├── FileCount: *int
+    │   ├── FileSizeInBytes: *uint32
+    │   └── SessionTimeLimitInSeconds: *int
+    ├── ContinuousCapture: *bool
+    ├── Filters: Object (5 properties)[]
+    │   ├── LocalIPAddress: *string
+    │   ├── LocalPort: *string
+    │   ├── Protocol: *Enum (3 values)
+    │   │   ├── "Any"
+    │   │   ├── "TCP"
+    │   │   └── "UDP"
+    │   ├── RemoteIPAddress: *string
+    │   └── RemotePort: *string
+    ├── ProvisioningState: *Enum (6 values)
+    │   ├── "Canceled"
+    │   ├── "Creating"
+    │   ├── "Deleting"
+    │   ├── "Failed"
+    │   ├── "Succeeded"
+    │   └── "Updating"
+    ├── Scope: *Object (2 properties)
+    │   ├── Exclude: string[]
+    │   └── Include: string[]
+    ├── StorageLocation: *Object (4 properties)
+    │   ├── FilePath: *string
+    │   ├── LocalPath: *string
+    │   ├── StorageId: *string
+    │   └── StoragePath: *string
+    ├── Target: *string
+    ├── TargetType: *Enum (2 values)
+    │   ├── "AzureVM"
+    │   └── "AzureVMSS"
+    ├── TimeLimitInSeconds: *int
+    └── TotalBytesPerSession: *uint32
+
+NetworkWatchersPacketCapture_Spec: Object (2 properties)
+├── Name: string
+└── Properties: *Object (10 properties)
+    ├── BytesToCapturePerPacket: *uint32
+    ├── CaptureSettings: *Object (3 properties)
+    │   ├── FileCount: *int
+    │   ├── FileSizeInBytes: *uint32
+    │   └── SessionTimeLimitInSeconds: *int
+    ├── ContinuousCapture: *bool
+    ├── Filters: Object (5 properties)[]
+    │   ├── LocalIPAddress: *string
+    │   ├── LocalPort: *string
+    │   ├── Protocol: *Enum (3 values)
+    │   │   ├── "Any"
+    │   │   ├── "TCP"
+    │   │   └── "UDP"
+    │   ├── RemoteIPAddress: *string
+    │   └── RemotePort: *string
+    ├── Scope: *Object (2 properties)
+    │   ├── Exclude: string[]
+    │   └── Include: string[]
+    ├── StorageLocation: *Object (4 properties)
+    │   ├── FilePath: *string
+    │   ├── LocalPath: *string
+    │   ├── StorageId: *string
+    │   └── StoragePath: *string
+    ├── Target: *string
+    ├── TargetType: *Enum (2 values)
+    │   ├── "AzureVM"
+    │   └── "AzureVMSS"
+    ├── TimeLimitInSeconds: *int
+    └── TotalBytesPerSession: *uint32
+
 P2sVpnGateway_STATUS: Object (7 properties)
 ├── Etag: *string
 ├── Id: *string

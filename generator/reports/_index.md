@@ -241,27 +241,29 @@ title: Supported Resources
 
 ### Released
 
-| Resource                                  | ARM Version | CRD Version | Supported From | Sample |
-|-------------------------------------------|-------------|-------------|----------------|--------|
-| DiskAccessesPrivateEndpointConnection     | 2026-03-02  | v20260302   | v0.1.0         | -      |
-| GalleriesApplication                      | 2026-03-03  | v20260303   | v0.1.0         | -      |
-| GalleriesApplicationsVersion              | 2026-03-03  | v20260303   | v0.1.0         | -      |
-| GalleriesImage                            | 2026-03-03  | v20260303   | v0.1.0         | -      |
-| GalleriesImagesVersion                    | 2026-03-03  | v20260303   | v0.1.0         | -      |
-| GalleriesInVMAccessControlProfile         | 2026-03-03  | v20260303   | v0.1.0         | -      |
-| GalleriesInVMAccessControlProfilesVersion | 2026-03-03  | v20260303   | v0.1.0         | -      |
-| GalleriesScript                           | 2026-03-03  | v20260303   | v0.1.0         | -      |
-| GalleriesScriptsVersion                   | 2026-03-03  | v20260303   | v0.1.0         | -      |
-| Gallery                                   | 2026-03-03  | v20260303   | v0.1.0         | -      |
-| HostGroup                                 | 2025-04-01  | v20250401   | v0.1.0         | -      |
-| HostGroupsHost                            | 2025-04-01  | v20250401   | v0.1.0         | -      |
-| ProximityPlacementGroup                   | 2025-04-01  | v20250401   | v0.1.0         | -      |
-| RestorePointCollection                    | 2025-04-01  | v20250401   | v0.1.0         | -      |
-| RestorePointCollectionsRestorePoint       | 2025-04-01  | v20250401   | v0.1.0         | -      |
-| SshPublicKey                              | 2025-04-01  | v20250401   | v0.1.0         | -      |
-| VirtualMachine                            | 2025-04-01  | v20250401   | v0.1.0         | -      |
-| VirtualMachinesDiagnosticRunCommand       | 2026-04-01  | v20260401   | v0.1.0         | -      |
-| VirtualMachinesRunCommand                 | 2022-03-01  | v20220301   | v0.1.0         | -      |
+| Resource                                                   | ARM Version | CRD Version | Supported From | Sample |
+|------------------------------------------------------------|-------------|-------------|----------------|--------|
+| DiskAccessesPrivateEndpointConnection                      | 2026-03-02  | v20260302   | v0.1.0         | -      |
+| GalleriesApplication                                       | 2026-03-03  | v20260303   | v0.1.0         | -      |
+| GalleriesApplicationsVersion                               | 2026-03-03  | v20260303   | v0.1.0         | -      |
+| GalleriesImage                                             | 2026-03-03  | v20260303   | v0.1.0         | -      |
+| GalleriesImagesVersion                                     | 2026-03-03  | v20260303   | v0.1.0         | -      |
+| GalleriesInVMAccessControlProfile                          | 2026-03-03  | v20260303   | v0.1.0         | -      |
+| GalleriesInVMAccessControlProfilesVersion                  | 2026-03-03  | v20260303   | v0.1.0         | -      |
+| GalleriesScript                                            | 2026-03-03  | v20260303   | v0.1.0         | -      |
+| GalleriesScriptsVersion                                    | 2026-03-03  | v20260303   | v0.1.0         | -      |
+| Gallery                                                    | 2026-03-03  | v20260303   | v0.1.0         | -      |
+| HostGroup                                                  | 2025-04-01  | v20250401   | v0.1.0         | -      |
+| HostGroupsHost                                             | 2025-04-01  | v20250401   | v0.1.0         | -      |
+| ProximityPlacementGroup                                    | 2025-04-01  | v20250401   | v0.1.0         | -      |
+| RestorePointCollection                                     | 2025-04-01  | v20250401   | v0.1.0         | -      |
+| RestorePointCollectionsRestorePoint                        | 2025-04-01  | v20250401   | v0.1.0         | -      |
+| SshPublicKey                                               | 2025-04-01  | v20250401   | v0.1.0         | -      |
+| VirtualMachine                                             | 2025-04-01  | v20250401   | v0.1.0         | -      |
+| VirtualMachineScaleSetsVirtualMachinesDiagnosticRunCommand | 2026-04-01  | v20260401   | v0.1.0         | -      |
+| VirtualMachineScaleSetsVirtualMachinesRunCommand           | 2026-04-01  | v20260401   | v0.1.0         | -      |
+| VirtualMachinesDiagnosticRunCommand                        | 2026-04-01  | v20260401   | v0.1.0         | -      |
+| VirtualMachinesRunCommand                                  | 2022-03-01  | v20220301   | v0.1.0         | -      |
 
 ## Consumption
 
@@ -471,6 +473,7 @@ title: Supported Resources
 | LabsCustomImage                 | 2018-09-15  | v20180915   | v0.1.0         | -      |
 | LabsFormula                     | 2018-09-15  | v20180915   | v0.1.0         | -      |
 | LabsNotificationChannel         | 2018-09-15  | v20180915   | v0.1.0         | -      |
+| LabsPolicysetsPolicy            | 2018-09-15  | v20180915   | v0.1.0         | -      |
 | LabsSchedule                    | 2018-09-15  | v20180915   | v0.1.0         | -      |
 | LabsServiceRunner               | 2018-09-15  | v20180915   | v0.1.0         | -      |
 | LabsUser                        | 2018-09-15  | v20180915   | v0.1.0         | -      |
@@ -823,6 +826,7 @@ title: Supported Resources
 | NetworkVirtualAppliancesInboundSecurityRule            | 2026-03-01  | v20260301   | v0.1.0         | -      |
 | NetworkVirtualAppliancesVirtualApplianceSite           | 2026-03-01  | v20260301   | v0.1.0         | -      |
 | NetworkWatchersConnectionMonitor                       | 2026-03-01  | v20260301   | v0.1.0         | -      |
+| NetworkWatchersPacketCapture                           | 2026-03-01  | v20260301   | v0.1.0         | -      |
 | P2sVpnGateway                                          | 2026-03-01  | v20260301   | v0.1.0         | -      |
 | PrivateDnsZonesSOARecord                               | 2024-06-01  | v20240601   | v0.1.0         | -      |
 | RouteFilter                                            | 2026-03-01  | v20260301   | v0.1.0         | -      |

@@ -87,6 +87,16 @@ groupModelConfiguration:
     VirtualMachines_DiagnosticRunCommand:
       $exportAs: VirtualMachinesDiagnosticRunCommand
       $supportedFrom: v0.1.0
+    # A scale set instance's run commands and diagnostic run commands
+    # (docs/plan.md f98): the instance is made by its scale set and has no
+    # kind, so the owner is the instance's ARM ID (owner.armId,
+    # generator/armid-owners.txt).
+    VirtualMachineScaleSets_VirtualMachines_RunCommand:
+      $exportAs: VirtualMachineScaleSetsVirtualMachinesRunCommand
+      $supportedFrom: v0.1.0
+    VirtualMachineScaleSets_VirtualMachines_DiagnosticRunCommand:
+      $exportAs: VirtualMachineScaleSetsVirtualMachinesDiagnosticRunCommand
+      $supportedFrom: v0.1.0
     VirtualMachineRunCommandProperties:
       RunAsPassword:
         $importSecretMode: optional # the password of the account the script runs as, from a Secret

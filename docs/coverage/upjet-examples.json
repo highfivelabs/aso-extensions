@@ -337,6 +337,22 @@
  },
  {
   "group": "compute.azure.hfl.dev",
+  "version": "v20260401",
+  "kind": "VirtualMachineScaleSetsVirtualMachinesRunCommand",
+  "example": "compute/v1beta1/virtualmachineruncommand",
+  "at": "examples/compute/cluster/v1beta1/virtualmachineruncommand.yaml",
+  "slice": "hack/upjet/provider-upjet-azure.json:14735",
+  "spec": {
+   "source": {
+    "script": "echo 'hello world'"
+   }
+  },
+  "dropped": [
+   "location"
+  ]
+ },
+ {
+  "group": "compute.azure.hfl.dev",
   "version": "v20220301",
   "kind": "VirtualMachinesRunCommand",
   "example": "compute/v1beta1/virtualmachineruncommand",
@@ -585,6 +601,24 @@
    "endIpAddress": "10.0.17.62",
    "startIpAddress": "10.0.17.62"
   }
+ },
+ {
+  "group": "devtestlab.azure.hfl.dev",
+  "version": "v20180915",
+  "kind": "LabsPolicysetsPolicy",
+  "example": "devtestlab/v1beta1/policy",
+  "at": "examples/devtestlab/cluster/v1beta1/policy.yaml",
+  "slice": "hack/upjet/provider-upjet-azure.json:22371",
+  "spec": {
+   "evaluatorType": "MaxValuePolicy",
+   "threshold": "999"
+  },
+  "dropped": [
+   "fact_data",
+   "name",
+   "policy_set_name",
+   "tags"
+  ]
  },
  {
   "group": "eventgrid.azure.hfl.dev",

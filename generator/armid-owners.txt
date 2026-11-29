@@ -3,3 +3,5 @@
 # (patches/azure-service-operator/0041, ASO_GENERATOR_ARMID_OWNERS; a CEL
 # rule). A scale set instance is made by its scale set, not declared
 # (docs/plan.md f98).
+Microsoft.Compute/virtualMachineScaleSets/virtualMachines/runCommands
+Microsoft.Compute/virtualMachineScaleSets/virtualMachines/diagnosticRunCommands
