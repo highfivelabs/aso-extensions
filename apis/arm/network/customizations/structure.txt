@@ -117,6 +117,8 @@ NetworkVirtualAppliancesVirtualApplianceSiteExtension: Object (0 properties)
 
 NetworkWatchersConnectionMonitorExtension: Object (0 properties)
 
+NetworkWatchersPacketCaptureExtension: Object (0 properties)
+
 P2sVpnGatewayExtension: Object (0 properties)
 
 PrivateDnsZonesSOARecordExtension: Object (0 properties)

@@ -377,6 +377,20 @@ groupModelConfiguration:
     NetworkWatchers_ConnectionMonitor:
       $exportAs: NetworkWatchersConnectionMonitor
       $supportedFrom: v0.1.0
+    # Packet captures (docs/plan.md f98): made and started by their PUT,
+    # taking no change after (every spec property write-once,
+    # generator/write-once.txt; PUT once, the hand-written
+    # PreReconcileCheck); the GET's schema has no type
+    # (generator/resources.txt).
+    NetworkWatchers_PacketCapture:
+      $exportAs: NetworkWatchersPacketCapture
+      $supportedFrom: v0.1.0
+    PacketCaptureParameters:
+      Target:
+        $referenceType: arm # the virtual machine or scale set captured: ASO's or ours by object, or an ARM ID
+    PacketCaptureStorageLocation:
+      StorageId:
+        $referenceType: arm # the storage account the capture is written to
     # Virtual network TAP (docs/plan.md f60): a TAP resource that mirrors
     # traffic to a collector NIC's IP configuration or an internal load
     # balancer's frontend, and the tap configuration on ASO's NetworkInterface

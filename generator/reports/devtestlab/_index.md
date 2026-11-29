@@ -16,6 +16,7 @@ no_list: true
 | LabsCustomImage                 | 2018-09-15  | v20180915   | v0.1.0         | -      |
 | LabsFormula                     | 2018-09-15  | v20180915   | v0.1.0         | -      |
 | LabsNotificationChannel         | 2018-09-15  | v20180915   | v0.1.0         | -      |
+| LabsPolicysetsPolicy            | 2018-09-15  | v20180915   | v0.1.0         | -      |
 | LabsSchedule                    | 2018-09-15  | v20180915   | v0.1.0         | -      |
 | LabsServiceRunner               | 2018-09-15  | v20180915   | v0.1.0         | -      |
 | LabsUser                        | 2018-09-15  | v20180915   | v0.1.0         | -      |

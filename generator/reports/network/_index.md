@@ -68,6 +68,7 @@ no_list: true
 | NetworkVirtualAppliancesInboundSecurityRule            | 2026-03-01  | v20260301   | v0.1.0         | -      |
 | NetworkVirtualAppliancesVirtualApplianceSite           | 2026-03-01  | v20260301   | v0.1.0         | -      |
 | NetworkWatchersConnectionMonitor                       | 2026-03-01  | v20260301   | v0.1.0         | -      |
+| NetworkWatchersPacketCapture                           | 2026-03-01  | v20260301   | v0.1.0         | -      |
 | P2sVpnGateway                                          | 2026-03-01  | v20260301   | v0.1.0         | -      |
 | PrivateDnsZonesSOARecord                               | 2024-06-01  | v20240601   | v0.1.0         | -      |
 | RouteFilter                                            | 2026-03-01  | v20260301   | v0.1.0         | -      |

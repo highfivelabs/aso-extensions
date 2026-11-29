@@ -4151,6 +4151,81 @@ NetworkWatchersConnectionMonitor: Resource
     │   └── TestConfigurations: string[]
     └── Type: *string
 
+NetworkWatchersPacketCapture: Resource
+├── Owner: network/v20260301.NetworkWatcher
+├── Spec: Object (15 properties)
+│   ├── AzureName: string
+│   ├── BytesToCapturePerPacket: *uint32
+│   ├── CaptureSettings: *Object (4 properties)
+│   │   ├── FileCount: *int
+│   │   ├── FileSizeInBytes: *uint32
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── SessionTimeLimitInSeconds: *int
+│   ├── ContinuousCapture: *bool
+│   ├── Filters: Object (6 properties)[]
+│   │   ├── LocalIPAddress: *string
+│   │   ├── LocalPort: *string
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   ├── Protocol: *string
+│   │   ├── RemoteIPAddress: *string
+│   │   └── RemotePort: *string
+│   ├── OperatorSpec: *Object (3 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── OriginalVersion: string
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── PropertyBag: genruntime.PropertyBag
+│   ├── Scope: *Object (3 properties)
+│   │   ├── Exclude: string[]
+│   │   ├── Include: string[]
+│   │   └── PropertyBag: genruntime.PropertyBag
+│   ├── StorageLocation: *Object (5 properties)
+│   │   ├── FilePath: *string
+│   │   ├── LocalPath: *string
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   ├── StoragePath: *string
+│   │   └── StorageReference: *genruntime.ResourceReference
+│   ├── TargetReference: *genruntime.ResourceReference
+│   ├── TargetType: *string
+│   ├── TimeLimitInSeconds: *int
+│   └── TotalBytesPerSession: *uint32
+└── Status: Object (16 properties)
+    ├── BytesToCapturePerPacket: *uint32
+    ├── CaptureSettings: *Object (4 properties)
+    │   ├── FileCount: *int
+    │   ├── FileSizeInBytes: *uint32
+    │   ├── PropertyBag: genruntime.PropertyBag
+    │   └── SessionTimeLimitInSeconds: *int
+    ├── Conditions: conditions.Condition[]
+    ├── ContinuousCapture: *bool
+    ├── Etag: *string
+    ├── Filters: Object (6 properties)[]
+    │   ├── LocalIPAddress: *string
+    │   ├── LocalPort: *string
+    │   ├── PropertyBag: genruntime.PropertyBag
+    │   ├── Protocol: *string
+    │   ├── RemoteIPAddress: *string
+    │   └── RemotePort: *string
+    ├── Id: *string
+    ├── Name: *string
+    ├── PropertyBag: genruntime.PropertyBag
+    ├── ProvisioningState: *string
+    ├── Scope: *Object (3 properties)
+    │   ├── Exclude: string[]
+    │   ├── Include: string[]
+    │   └── PropertyBag: genruntime.PropertyBag
+    ├── StorageLocation: *Object (5 properties)
+    │   ├── FilePath: *string
+    │   ├── LocalPath: *string
+    │   ├── PropertyBag: genruntime.PropertyBag
+    │   ├── StorageId: *string
+    │   └── StoragePath: *string
+    ├── Target: *string
+    ├── TargetType: *string
+    ├── TimeLimitInSeconds: *int
+    └── TotalBytesPerSession: *uint32
+
 P2sVpnGateway: Resource
 ├── Owner: resources/vv20191001.ResourceGroup
 ├── Spec: Object (13 properties)

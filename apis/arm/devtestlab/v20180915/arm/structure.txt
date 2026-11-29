@@ -631,6 +631,78 @@ LabsNotificationChannel_Spec: Object (4 properties)
 │   └── WebHookUrl: *string
 └── Tags: map[string]string
 
+LabsPolicysetsPolicy_STATUS: Object (7 properties)
+├── Id: *string
+├── Location: *string
+├── Name: *string
+├── Properties: *Object (9 properties)
+│   ├── CreatedDate: *string
+│   ├── Description: *string
+│   ├── EvaluatorType: *Enum (2 values)
+│   │   ├── "AllowedValuesPolicy"
+│   │   └── "MaxValuePolicy"
+│   ├── FactData: *string
+│   ├── FactName: *Enum (10 values)
+│   │   ├── "EnvironmentTemplate"
+│   │   ├── "GalleryImage"
+│   │   ├── "LabPremiumVmCount"
+│   │   ├── "LabTargetCost"
+│   │   ├── "LabVmCount"
+│   │   ├── "LabVmSize"
+│   │   ├── "ScheduleEditPermission"
+│   │   ├── "UserOwnedLabPremiumVmCount"
+│   │   ├── "UserOwnedLabVmCount"
+│   │   └── "UserOwnedLabVmCountInSubnet"
+│   ├── ProvisioningState: *string
+│   ├── Status: *Enum (2 values)
+│   │   ├── "Disabled"
+│   │   └── "Enabled"
+│   ├── Threshold: *string
+│   └── UniqueIdentifier: *string
+├── SystemData: *Object (6 properties)
+│   ├── CreatedAt: *string
+│   ├── CreatedBy: *string
+│   ├── CreatedByType: *Enum (4 values)
+│   │   ├── "Application"
+│   │   ├── "Key"
+│   │   ├── "ManagedIdentity"
+│   │   └── "User"
+│   ├── LastModifiedAt: *string
+│   ├── LastModifiedBy: *string
+│   └── LastModifiedByType: *Enum (4 values)
+│       ├── "Application"
+│       ├── "Key"
+│       ├── "ManagedIdentity"
+│       └── "User"
+├── Tags: map[string]string
+└── Type: *string
+
+LabsPolicysetsPolicy_Spec: Object (4 properties)
+├── Location: *string
+├── Name: string
+├── Properties: *Object (6 properties)
+│   ├── Description: *string
+│   ├── EvaluatorType: *Enum (2 values)
+│   │   ├── "AllowedValuesPolicy"
+│   │   └── "MaxValuePolicy"
+│   ├── FactData: *string
+│   ├── FactName: *Enum (10 values)
+│   │   ├── "EnvironmentTemplate"
+│   │   ├── "GalleryImage"
+│   │   ├── "LabPremiumVmCount"
+│   │   ├── "LabTargetCost"
+│   │   ├── "LabVmCount"
+│   │   ├── "LabVmSize"
+│   │   ├── "ScheduleEditPermission"
+│   │   ├── "UserOwnedLabPremiumVmCount"
+│   │   ├── "UserOwnedLabVmCount"
+│   │   └── "UserOwnedLabVmCountInSubnet"
+│   ├── Status: *Enum (2 values)
+│   │   ├── "Disabled"
+│   │   └── "Enabled"
+│   └── Threshold: *string
+└── Tags: map[string]string
+
 LabsSchedule_STATUS: Object (7 properties)
 ├── Id: *string
 ├── Location: *string

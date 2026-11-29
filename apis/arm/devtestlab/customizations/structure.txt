@@ -13,6 +13,8 @@ LabsFormulaExtension: Object (0 properties)
 
 LabsNotificationChannelExtension: Object (0 properties)
 
+LabsPolicysetsPolicyExtension: Object (0 properties)
+
 LabsScheduleExtension: Object (0 properties)
 
 LabsServiceRunnerExtension: Object (0 properties)

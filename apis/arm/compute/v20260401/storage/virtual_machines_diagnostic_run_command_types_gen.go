@@ -171,12 +171,6 @@ type VirtualMachinesDiagnosticRunCommandList struct {
 	Items           []VirtualMachinesDiagnosticRunCommand `json:"items"`
 }
 
-// Storage version of v20260401.APIVersion
-// +kubebuilder:validation:Enum={"2026-04-01"}
-type APIVersion string
-
-const APIVersion_Value = APIVersion("2026-04-01")
-
 // Storage version of v20260401.VirtualMachinesDiagnosticRunCommand_Spec
 type VirtualMachinesDiagnosticRunCommand_Spec struct {
 	// AzureName: The name of the resource in Azure. This is often the same as the name of the resource in Kubernetes but it
@@ -249,160 +243,12 @@ func (command *VirtualMachinesDiagnosticRunCommand_STATUS) ConvertStatusTo(desti
 	return destination.ConvertStatusFrom(command)
 }
 
-// Storage version of v20260401.SystemData_STATUS
-// Metadata pertaining to creation and last modification of the resource.
-type SystemData_STATUS struct {
-	CreatedAt          *string                `json:"createdAt,omitempty"`
-	CreatedBy          *string                `json:"createdBy,omitempty"`
-	CreatedByType      *string                `json:"createdByType,omitempty"`
-	LastModifiedAt     *string                `json:"lastModifiedAt,omitempty"`
-	LastModifiedBy     *string                `json:"lastModifiedBy,omitempty"`
-	LastModifiedByType *string                `json:"lastModifiedByType,omitempty"`
-	PropertyBag        genruntime.PropertyBag `json:"$propertyBag,omitempty"`
-}
-
-// Storage version of v20260401.VirtualMachineRunCommandProperties
-// Describes the properties of a Virtual Machine run command.
-type VirtualMachineRunCommandProperties struct {
-	AsyncExecution                  *bool                                 `json:"asyncExecution,omitempty"`
-	ErrorBlobManagedIdentity        *RunCommandManagedIdentity            `json:"errorBlobManagedIdentity,omitempty"`
-	ErrorBlobUri                    *string                               `json:"errorBlobUri,omitempty"`
-	OutputBlobManagedIdentity       *RunCommandManagedIdentity            `json:"outputBlobManagedIdentity,omitempty"`
-	OutputBlobUri                   *string                               `json:"outputBlobUri,omitempty"`
-	Parameters                      []RunCommandInputParameter            `json:"parameters,omitempty"`
-	PropertyBag                     genruntime.PropertyBag                `json:"$propertyBag,omitempty"`
-	ProtectedParameters             []RunCommandInputParameter            `json:"protectedParameters,omitempty"`
-	RunAsPassword                   *string                               `json:"runAsPassword,omitempty" optionalSecretPair:"RunAsPassword"`
-	RunAsPasswordFromSecret         *genruntime.SecretReference           `json:"runAsPasswordFromSecret,omitempty" optionalSecretPair:"RunAsPassword"`
-	RunAsUser                       *string                               `json:"runAsUser,omitempty"`
-	Source                          *VirtualMachineRunCommandScriptSource `json:"source,omitempty"`
-	TimeoutInSeconds                *int                                  `json:"timeoutInSeconds,omitempty"`
-	TreatFailureAsDeploymentFailure *bool                                 `json:"treatFailureAsDeploymentFailure,omitempty"`
-}
-
-// Storage version of v20260401.VirtualMachineRunCommandProperties_STATUS
-// Describes the properties of a Virtual Machine run command.
-type VirtualMachineRunCommandProperties_STATUS struct {
-	AsyncExecution                  *bool                                        `json:"asyncExecution,omitempty"`
-	ErrorBlobManagedIdentity        *RunCommandManagedIdentity_STATUS            `json:"errorBlobManagedIdentity,omitempty"`
-	ErrorBlobUri                    *string                                      `json:"errorBlobUri,omitempty"`
-	InstanceView                    *VirtualMachineRunCommandInstanceView_STATUS `json:"instanceView,omitempty"`
-	OutputBlobManagedIdentity       *RunCommandManagedIdentity_STATUS            `json:"outputBlobManagedIdentity,omitempty"`
-	OutputBlobUri                   *string                                      `json:"outputBlobUri,omitempty"`
-	Parameters                      []RunCommandInputParameter_STATUS            `json:"parameters,omitempty"`
-	PropertyBag                     genruntime.PropertyBag                       `json:"$propertyBag,omitempty"`
-	ProtectedParameters             []RunCommandInputParameter_STATUS            `json:"protectedParameters,omitempty"`
-	ProvisioningState               *string                                      `json:"provisioningState,omitempty"`
-	RunAsPassword                   *string                                      `json:"runAsPassword,omitempty"`
-	RunAsUser                       *string                                      `json:"runAsUser,omitempty"`
-	Source                          *VirtualMachineRunCommandScriptSource_STATUS `json:"source,omitempty"`
-	TimeoutInSeconds                *int                                         `json:"timeoutInSeconds,omitempty"`
-	TreatFailureAsDeploymentFailure *bool                                        `json:"treatFailureAsDeploymentFailure,omitempty"`
-}
-
 // Storage version of v20260401.VirtualMachinesDiagnosticRunCommandOperatorSpec
 // Details for configuring operator behavior. Fields in this struct are interpreted by the operator directly rather than being passed to Azure
 type VirtualMachinesDiagnosticRunCommandOperatorSpec struct {
 	ConfigMapExpressions []*core.DestinationExpression `json:"configMapExpressions,omitempty"`
 	PropertyBag          genruntime.PropertyBag        `json:"$propertyBag,omitempty"`
 	SecretExpressions    []*core.DestinationExpression `json:"secretExpressions,omitempty"`
-}
-
-// Storage version of v20260401.RunCommandInputParameter
-// Describes the properties of a run command parameter.
-type RunCommandInputParameter struct {
-	Name        *string                `json:"name,omitempty"`
-	PropertyBag genruntime.PropertyBag `json:"$propertyBag,omitempty"`
-	Value       *string                `json:"value,omitempty"`
-}
-
-// Storage version of v20260401.RunCommandInputParameter_STATUS
-// Describes the properties of a run command parameter.
-type RunCommandInputParameter_STATUS struct {
-	Name        *string                `json:"name,omitempty"`
-	PropertyBag genruntime.PropertyBag `json:"$propertyBag,omitempty"`
-	Value       *string                `json:"value,omitempty"`
-}
-
-// Storage version of v20260401.RunCommandManagedIdentity
-// Contains clientId or objectId (use only one, not both) of a user-assigned managed identity that has access to storage
-// blob used in Run Command. Use an empty RunCommandManagedIdentity object in case of system-assigned identity. Make sure
-// the Azure storage blob exists in case of scriptUri, and managed identity has been given access to blob's container with
-// 'Storage Blob Data Reader' role assignment with scriptUri blob and 'Storage Blob Data Contributor' for Append
-// blobs(outputBlobUri, errorBlobUri). In case of user assigned identity, make sure you add it under VM's identity. For
-// more info on managed identity and Run Command, refer https://aka.ms/ManagedIdentity and https://aka.ms/RunCommandManaged.
-type RunCommandManagedIdentity struct {
-	ClientId    *string                `json:"clientId,omitempty"`
-	ObjectId    *string                `json:"objectId,omitempty"`
-	PropertyBag genruntime.PropertyBag `json:"$propertyBag,omitempty"`
-}
-
-// Storage version of v20260401.RunCommandManagedIdentity_STATUS
-// Contains clientId or objectId (use only one, not both) of a user-assigned managed identity that has access to storage
-// blob used in Run Command. Use an empty RunCommandManagedIdentity object in case of system-assigned identity. Make sure
-// the Azure storage blob exists in case of scriptUri, and managed identity has been given access to blob's container with
-// 'Storage Blob Data Reader' role assignment with scriptUri blob and 'Storage Blob Data Contributor' for Append
-// blobs(outputBlobUri, errorBlobUri). In case of user assigned identity, make sure you add it under VM's identity. For
-// more info on managed identity and Run Command, refer https://aka.ms/ManagedIdentity and https://aka.ms/RunCommandManaged.
-type RunCommandManagedIdentity_STATUS struct {
-	ClientId    *string                `json:"clientId,omitempty"`
-	ObjectId    *string                `json:"objectId,omitempty"`
-	PropertyBag genruntime.PropertyBag `json:"$propertyBag,omitempty"`
-}
-
-// Storage version of v20260401.VirtualMachineRunCommandInstanceView_STATUS
-// The instance view of a virtual machine run command.
-type VirtualMachineRunCommandInstanceView_STATUS struct {
-	EndTime          *string                     `json:"endTime,omitempty"`
-	Error            *string                     `json:"error,omitempty"`
-	ExecutionMessage *string                     `json:"executionMessage,omitempty"`
-	ExecutionState   *string                     `json:"executionState,omitempty"`
-	ExitCode         *int                        `json:"exitCode,omitempty"`
-	Output           *string                     `json:"output,omitempty"`
-	PropertyBag      genruntime.PropertyBag      `json:"$propertyBag,omitempty"`
-	StartTime        *string                     `json:"startTime,omitempty"`
-	Statuses         []InstanceViewStatus_STATUS `json:"statuses,omitempty"`
-}
-
-// Storage version of v20260401.VirtualMachineRunCommandScriptSource
-// Describes the script sources for run command. Use only one of these script sources: script, scriptUri, commandId,
-// galleryScriptReferenceId.
-type VirtualMachineRunCommandScriptSource struct {
-	CommandId *string `json:"commandId,omitempty"`
-
-	// GalleryScriptReferenceReference: The resource ID of a Gallery Script version that needs to be executed. Example ID looks
-	// like
-	// /subscriptions/{subId}/resourceGroups/{rgName}/providers/Microsoft.Compute/galleries/{galleryName}/scripts/{scriptName}/versions/{version}.
-	GalleryScriptReferenceReference *genruntime.ResourceReference `armReference:"GalleryScriptReferenceId" json:"galleryScriptReferenceReference,omitempty"`
-	PropertyBag                     genruntime.PropertyBag        `json:"$propertyBag,omitempty"`
-	Script                          *string                       `json:"script,omitempty"`
-	ScriptShell                     *string                       `json:"scriptShell,omitempty"`
-	ScriptUri                       *string                       `json:"scriptUri,omitempty"`
-	ScriptUriManagedIdentity        *RunCommandManagedIdentity    `json:"scriptUriManagedIdentity,omitempty"`
-}
-
-// Storage version of v20260401.VirtualMachineRunCommandScriptSource_STATUS
-// Describes the script sources for run command. Use only one of these script sources: script, scriptUri, commandId,
-// galleryScriptReferenceId.
-type VirtualMachineRunCommandScriptSource_STATUS struct {
-	CommandId                *string                           `json:"commandId,omitempty"`
-	GalleryScriptReferenceId *string                           `json:"galleryScriptReferenceId,omitempty"`
-	PropertyBag              genruntime.PropertyBag            `json:"$propertyBag,omitempty"`
-	Script                   *string                           `json:"script,omitempty"`
-	ScriptShell              *string                           `json:"scriptShell,omitempty"`
-	ScriptUri                *string                           `json:"scriptUri,omitempty"`
-	ScriptUriManagedIdentity *RunCommandManagedIdentity_STATUS `json:"scriptUriManagedIdentity,omitempty"`
-}
-
-// Storage version of v20260401.InstanceViewStatus_STATUS
-// Instance view status.
-type InstanceViewStatus_STATUS struct {
-	Code          *string                `json:"code,omitempty"`
-	DisplayStatus *string                `json:"displayStatus,omitempty"`
-	Level         *string                `json:"level,omitempty"`
-	Message       *string                `json:"message,omitempty"`
-	PropertyBag   genruntime.PropertyBag `json:"$propertyBag,omitempty"`
-	Time          *string                `json:"time,omitempty"`
 }
 
 func init() {

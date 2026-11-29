@@ -1332,6 +1332,8 @@ func getKnownStorageTypes() []*registration.StorageType {
 	result = append(result, &registration.StorageType{Obj: new(compute_v20260303.GalleriesScript)})
 	result = append(result, &registration.StorageType{Obj: new(compute_v20260303.GalleriesScriptsVersion)})
 	result = append(result, &registration.StorageType{Obj: new(compute_v20260303.Gallery)})
+	result = append(result, &registration.StorageType{Obj: new(compute_v20260401.VirtualMachineScaleSetsVirtualMachinesDiagnosticRunCommand)})
+	result = append(result, &registration.StorageType{Obj: new(compute_v20260401.VirtualMachineScaleSetsVirtualMachinesRunCommand)})
 	result = append(result, &registration.StorageType{Obj: new(compute_v20260401.VirtualMachinesDiagnosticRunCommand)})
 	result = append(result, &registration.StorageType{Obj: new(consumption_v20260601.Budget)})
 	result = append(result, &registration.StorageType{
@@ -2458,6 +2460,7 @@ func getKnownStorageTypes() []*registration.StorageType {
 		},
 	})
 	result = append(result, &registration.StorageType{Obj: new(devtestlab_v20180915.LabsNotificationChannel)})
+	result = append(result, &registration.StorageType{Obj: new(devtestlab_v20180915.LabsPolicysetsPolicy)})
 	result = append(result, &registration.StorageType{Obj: new(devtestlab_v20180915.LabsSchedule)})
 	result = append(result, &registration.StorageType{Obj: new(devtestlab_v20180915.LabsServiceRunner)})
 	result = append(result, &registration.StorageType{Obj: new(devtestlab_v20180915.LabsUser)})
@@ -3380,6 +3383,7 @@ func getKnownStorageTypes() []*registration.StorageType {
 	result = append(result, &registration.StorageType{Obj: new(network_v20260301.NetworkVirtualAppliancesInboundSecurityRule)})
 	result = append(result, &registration.StorageType{Obj: new(network_v20260301.NetworkVirtualAppliancesVirtualApplianceSite)})
 	result = append(result, &registration.StorageType{Obj: new(network_v20260301.NetworkWatchersConnectionMonitor)})
+	result = append(result, &registration.StorageType{Obj: new(network_v20260301.NetworkWatchersPacketCapture)})
 	result = append(result, &registration.StorageType{Obj: new(network_v20260301.P2sVpnGateway)})
 	result = append(result, &registration.StorageType{Obj: new(network_v20260301.RouteFilter)})
 	result = append(result, &registration.StorageType{Obj: new(network_v20260301.RouteFiltersRouteFilterRule)})
@@ -5163,8 +5167,16 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(compute_v20260303s.GalleriesScript)},
 		&registration.KnownType{Obj: new(compute_v20260303s.GalleriesScriptsVersion)},
 		&registration.KnownType{Obj: new(compute_v20260303s.Gallery)})
-	result = append(result, &registration.KnownType{Obj: new(compute_v20260401.VirtualMachinesDiagnosticRunCommand)})
-	result = append(result, &registration.KnownType{Obj: new(compute_v20260401s.VirtualMachinesDiagnosticRunCommand)})
+	result = append(
+		result,
+		&registration.KnownType{Obj: new(compute_v20260401.VirtualMachineScaleSetsVirtualMachinesDiagnosticRunCommand)},
+		&registration.KnownType{Obj: new(compute_v20260401.VirtualMachineScaleSetsVirtualMachinesRunCommand)},
+		&registration.KnownType{Obj: new(compute_v20260401.VirtualMachinesDiagnosticRunCommand)})
+	result = append(
+		result,
+		&registration.KnownType{Obj: new(compute_v20260401s.VirtualMachineScaleSetsVirtualMachinesDiagnosticRunCommand)},
+		&registration.KnownType{Obj: new(compute_v20260401s.VirtualMachineScaleSetsVirtualMachinesRunCommand)},
+		&registration.KnownType{Obj: new(compute_v20260401s.VirtualMachinesDiagnosticRunCommand)})
 	result = append(result, &registration.KnownType{Obj: new(consumption_v20260601.Budget)})
 	result = append(result, &registration.KnownType{Obj: new(consumption_v20260601s.Budget)})
 	result = append(
@@ -5403,6 +5415,7 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(devtestlab_v20180915.LabsCustomImage)},
 		&registration.KnownType{Obj: new(devtestlab_v20180915.LabsFormula)},
 		&registration.KnownType{Obj: new(devtestlab_v20180915.LabsNotificationChannel)},
+		&registration.KnownType{Obj: new(devtestlab_v20180915.LabsPolicysetsPolicy)},
 		&registration.KnownType{Obj: new(devtestlab_v20180915.LabsSchedule)},
 		&registration.KnownType{Obj: new(devtestlab_v20180915.LabsServiceRunner)},
 		&registration.KnownType{Obj: new(devtestlab_v20180915.LabsUser)},
@@ -5423,6 +5436,7 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(devtestlab_v20180915s.LabsCustomImage)},
 		&registration.KnownType{Obj: new(devtestlab_v20180915s.LabsFormula)},
 		&registration.KnownType{Obj: new(devtestlab_v20180915s.LabsNotificationChannel)},
+		&registration.KnownType{Obj: new(devtestlab_v20180915s.LabsPolicysetsPolicy)},
 		&registration.KnownType{Obj: new(devtestlab_v20180915s.LabsSchedule)},
 		&registration.KnownType{Obj: new(devtestlab_v20180915s.LabsServiceRunner)},
 		&registration.KnownType{Obj: new(devtestlab_v20180915s.LabsUser)},
@@ -5830,6 +5844,7 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(network_v20260301.NetworkVirtualAppliancesInboundSecurityRule)},
 		&registration.KnownType{Obj: new(network_v20260301.NetworkVirtualAppliancesVirtualApplianceSite)},
 		&registration.KnownType{Obj: new(network_v20260301.NetworkWatchersConnectionMonitor)},
+		&registration.KnownType{Obj: new(network_v20260301.NetworkWatchersPacketCapture)},
 		&registration.KnownType{Obj: new(network_v20260301.P2sVpnGateway)},
 		&registration.KnownType{Obj: new(network_v20260301.RouteFilter)},
 		&registration.KnownType{Obj: new(network_v20260301.RouteFiltersRouteFilterRule)},
@@ -5904,6 +5919,7 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(network_v20260301s.NetworkVirtualAppliancesInboundSecurityRule)},
 		&registration.KnownType{Obj: new(network_v20260301s.NetworkVirtualAppliancesVirtualApplianceSite)},
 		&registration.KnownType{Obj: new(network_v20260301s.NetworkWatchersConnectionMonitor)},
+		&registration.KnownType{Obj: new(network_v20260301s.NetworkWatchersPacketCapture)},
 		&registration.KnownType{Obj: new(network_v20260301s.P2sVpnGateway)},
 		&registration.KnownType{Obj: new(network_v20260301s.RouteFilter)},
 		&registration.KnownType{Obj: new(network_v20260301s.RouteFiltersRouteFilterRule)},
@@ -6834,6 +6850,8 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &compute_customizations.RestorePointCollectionsRestorePointExtension{})
 	result = append(result, &compute_customizations.SshPublicKeyExtension{})
 	result = append(result, &compute_customizations.VirtualMachineExtension{})
+	result = append(result, &compute_customizations.VirtualMachineScaleSetsVirtualMachinesDiagnosticRunCommandExtension{})
+	result = append(result, &compute_customizations.VirtualMachineScaleSetsVirtualMachinesRunCommandExtension{})
 	result = append(result, &compute_customizations.VirtualMachinesDiagnosticRunCommandExtension{})
 	result = append(result, &compute_customizations.VirtualMachinesRunCommandExtension{})
 	result = append(result, &consumption_customizations.BudgetExtension{})
@@ -6946,6 +6964,7 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &devtestlab_customizations.LabsCustomImageExtension{})
 	result = append(result, &devtestlab_customizations.LabsFormulaExtension{})
 	result = append(result, &devtestlab_customizations.LabsNotificationChannelExtension{})
+	result = append(result, &devtestlab_customizations.LabsPolicysetsPolicyExtension{})
 	result = append(result, &devtestlab_customizations.LabsScheduleExtension{})
 	result = append(result, &devtestlab_customizations.LabsServiceRunnerExtension{})
 	result = append(result, &devtestlab_customizations.LabsUserExtension{})
@@ -7154,6 +7173,7 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &network_customizations.NetworkVirtualAppliancesInboundSecurityRuleExtension{})
 	result = append(result, &network_customizations.NetworkVirtualAppliancesVirtualApplianceSiteExtension{})
 	result = append(result, &network_customizations.NetworkWatchersConnectionMonitorExtension{})
+	result = append(result, &network_customizations.NetworkWatchersPacketCaptureExtension{})
 	result = append(result, &network_customizations.P2sVpnGatewayExtension{})
 	result = append(result, &network_customizations.PrivateDnsZonesSOARecordExtension{})
 	result = append(result, &network_customizations.RouteFilterExtension{})
