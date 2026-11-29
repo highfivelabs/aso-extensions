@@ -138,8 +138,8 @@ spec:
               rule: self.type == oldSelf.type
             - message: functionAlias is required for a function and allowed only for
                 one
-              rule: 'self.type == ''function'' ? has(self.functionAlias) && self.functionAlias
-                != '''' : !has(self.functionAlias)'
+              rule: 'self.type == ''function'' ? has(self.functionAlias) && size(self.functionAlias)
+                > 0 : !has(self.functionAlias)'
           status:
             description: ComponentsAnalyticsItem_STATUS is the item as Azure reports
               it.

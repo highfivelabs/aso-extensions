@@ -86,7 +86,7 @@ type ComponentsAnalyticsItemList struct {
 // +kubebuilder:validation:XValidation:rule="self.owner == oldSelf.owner",message="owner is immutable"
 // +kubebuilder:validation:XValidation:rule="self.scope == oldSelf.scope",message="scope is immutable: a shared item and a user's own are different items"
 // +kubebuilder:validation:XValidation:rule="self.type == oldSelf.type",message="type is immutable"
-// +kubebuilder:validation:XValidation:rule="self.type == 'function' ? has(self.functionAlias) && self.functionAlias != ” : !has(self.functionAlias)",message="functionAlias is required for a function and allowed only for one"
+// +kubebuilder:validation:XValidation:rule="self.type == 'function' ? has(self.functionAlias) && size(self.functionAlias) > 0 : !has(self.functionAlias)",message="functionAlias is required for a function and allowed only for one"
 type ComponentsAnalyticsItem_Spec struct {
 	// AzureName: the item's name in the component (Azure's Name). Defaults
 	// to the object's name, written here when the object is first claimed.
