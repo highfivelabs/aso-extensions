@@ -15,7 +15,7 @@ index cee2b11..d831482 100644
  		specSchema, statusSchema, ok := extractor.findARMResourceSchema(op, rawOperationPath)
  		if !ok {
  			continue
-@@ -1210,3 +1216,18 @@ func multiScopeURI(a, b string) (string, bool) {
+@@ -1247,6 +1253,21 @@ func multiScopeURI(a, b string) (string, bool) {
  }
  
  var urlParameterRegex = regexp.MustCompile(`\{.*?}`)
@@ -34,6 +34,9 @@ index cee2b11..d831482 100644
 +	}
 +	return false
 +}
+ 
+ // isListedResource reports whether the ARM type of operationPath (after its
+ // last /providers/: Microsoft.Network/networkWatchers/packetCaptures) is
 diff --git a/v2/tools/generator/internal/jsonast/skipped_path_test.go b/v2/tools/generator/internal/jsonast/skipped_path_test.go
 new file mode 100644
 index 0000000..80a0d02

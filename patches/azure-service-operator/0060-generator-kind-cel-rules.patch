@@ -2,10 +2,10 @@ diff --git a/v2/tools/generator/internal/interfaces/kubernetes_resource_interfac
 index cd349c0..f01b36f 100644
 --- a/v2/tools/generator/internal/interfaces/kubernetes_resource_interface.go
 +++ b/v2/tools/generator/internal/interfaces/kubernetes_resource_interface.go
-@@ -9,6 +9,7 @@ import (
- 	"fmt"
+@@ -10,6 +10,7 @@ import (
  	"go/token"
  	"os"
+ 	"sort"
 +	"strings"
  
  	"github.com/dave/dst"
@@ -33,7 +33,7 @@ index cd349c0..f01b36f 100644
  	result := astmodel.MakeTypeDefinitionSetFromDefinitions(
  		updatedResource,
  		specDef,
-@@ -810,3 +827,32 @@ func CELValidationAnnotations(hasOwner bool, hasAzureName bool) []string {
+@@ -822,6 +839,35 @@ func CELValidationAnnotations(hasOwner bool, hasAzureName bool) []string {
  	}
  	return result
  }
@@ -66,6 +66,9 @@ index cd349c0..f01b36f 100644
 +	}
 +	return result, nil
 +}
+ 
+ // newFixedSegmentsFunction creates a function that returns the fixed names
+ // of a resource's path by type (Modified by High Five Labs,
 diff --git a/v2/tools/generator/internal/interfaces/kind_cel_rules_test.go b/v2/tools/generator/internal/interfaces/kind_cel_rules_test.go
 new file mode 100644
 index 0000000..82e0319
