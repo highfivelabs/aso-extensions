@@ -31,6 +31,152 @@ AutoProvisioningSetting: Resource
     │   └── PropertyBag: genruntime.PropertyBag
     └── Type: *string
 
+DeviceSecurityGroup: Resource
+├── Spec: Object (9 properties)
+│   ├── AllowlistRules: *v1.JSON
+│   ├── AzureName: string
+│   ├── DenylistRules: *v1.JSON
+│   ├── OperatorSpec: *Object (3 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── OriginalVersion: string
+│   ├── Owner: *genruntime.ArbitraryOwnerReference
+│   ├── PropertyBag: genruntime.PropertyBag
+│   ├── ThresholdRules: *v1.JSON
+│   └── TimeWindowRules: *v1.JSON
+└── Status: Object (9 properties)
+    ├── AllowlistRules: *v1.JSON
+    ├── Conditions: conditions.Condition[]
+    ├── DenylistRules: *v1.JSON
+    ├── Id: *string
+    ├── Name: *string
+    ├── PropertyBag: genruntime.PropertyBag
+    ├── ThresholdRules: *v1.JSON
+    ├── TimeWindowRules: *v1.JSON
+    └── Type: *string
+
+InformationProtectionPolicy: Resource
+├── Spec: Object (7 properties)
+│   ├── AzureName: string
+│   ├── InformationTypes: map[string]Object (8 properties)
+│   │   ├── Custom: *bool
+│   │   ├── Description: *string
+│   │   ├── DisplayName: *string
+│   │   ├── Enabled: *bool
+│   │   ├── Keywords: Object (5 properties)[]
+│   │   │   ├── CanBeNumeric: *bool
+│   │   │   ├── Custom: *bool
+│   │   │   ├── Excluded: *bool
+│   │   │   ├── Pattern: *string
+│   │   │   └── PropertyBag: genruntime.PropertyBag
+│   │   ├── Order: *int
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── RecommendedLabelId: *string
+│   ├── Labels: map[string]Object (6 properties)
+│   │   ├── Description: *string
+│   │   ├── DisplayName: *string
+│   │   ├── Enabled: *bool
+│   │   ├── Order: *int
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── Rank: *string
+│   ├── OperatorSpec: *Object (3 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── OriginalVersion: string
+│   ├── Owner: *genruntime.ArbitraryOwnerReference
+│   └── PropertyBag: genruntime.PropertyBag
+└── Status: Object (10 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── Id: *string
+    ├── InformationTypes: map[string]Object (8 properties)
+    │   ├── Custom: *bool
+    │   ├── Description: *string
+    │   ├── DisplayName: *string
+    │   ├── Enabled: *bool
+    │   ├── Keywords: Object (5 properties)[]
+    │   │   ├── CanBeNumeric: *bool
+    │   │   ├── Custom: *bool
+    │   │   ├── Excluded: *bool
+    │   │   ├── Pattern: *string
+    │   │   └── PropertyBag: genruntime.PropertyBag
+    │   ├── Order: *int
+    │   ├── PropertyBag: genruntime.PropertyBag
+    │   └── RecommendedLabelId: *string
+    ├── Labels: map[string]Object (6 properties)
+    │   ├── Description: *string
+    │   ├── DisplayName: *string
+    │   ├── Enabled: *bool
+    │   ├── Order: *int
+    │   ├── PropertyBag: genruntime.PropertyBag
+    │   └── Rank: *string
+    ├── LastModifiedUtc: *string
+    ├── Name: *string
+    ├── PropertyBag: genruntime.PropertyBag
+    ├── SystemData: *Object (7 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *string
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   ├── LastModifiedByType: *string
+    │   └── PropertyBag: genruntime.PropertyBag
+    ├── Type: *string
+    └── Version: *string
+
+IotSecuritySolution: Resource
+├── Owner: resources/vv20191001.ResourceGroup
+├── Spec: Object (15 properties)
+│   ├── AzureName: string
+│   ├── DisabledDataSources: string[]
+│   ├── DisplayName: *string
+│   ├── Export: string[]
+│   ├── IotHubsReferences: genruntime.ResourceReference[]
+│   ├── Location: *string
+│   ├── OperatorSpec: *Object (3 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── OriginalVersion: string
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── PropertyBag: genruntime.PropertyBag
+│   ├── RecommendationsConfiguration: Object (3 properties)[]
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   ├── RecommendationType: *string
+│   │   └── Status: *string
+│   ├── Status: *string
+│   ├── Tags: map[string]string
+│   ├── UserDefinedResources: *Object (3 properties)
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   ├── Query: *string
+│   │   └── QuerySubscriptions: string[]
+│   └── WorkspaceReference: *genruntime.ResourceReference
+└── Status: Object (16 properties)
+    ├── AutoDiscoveredResources: string[]
+    ├── Conditions: conditions.Condition[]
+    ├── DisabledDataSources: string[]
+    ├── DisplayName: *string
+    ├── Export: string[]
+    ├── Id: *string
+    ├── IotHubs: string[]
+    ├── Location: *string
+    ├── Name: *string
+    ├── PropertyBag: genruntime.PropertyBag
+    ├── RecommendationsConfiguration: Object (4 properties)[]
+    │   ├── Name: *string
+    │   ├── PropertyBag: genruntime.PropertyBag
+    │   ├── RecommendationType: *string
+    │   └── Status: *string
+    ├── Status: *string
+    ├── Tags: map[string]string
+    ├── Type: *string
+    ├── UserDefinedResources: *Object (3 properties)
+    │   ├── PropertyBag: genruntime.PropertyBag
+    │   ├── Query: *string
+    │   └── QuerySubscriptions: string[]
+    └── Workspace: *string
+
 WorkspaceSetting: Resource
 ├── Spec: Object (7 properties)
 │   ├── AzureName: string

@@ -5,21 +5,41 @@ AdvancedThreatProtectionSettingExtension: Object (0 properties)
 
 AlertsSuppressionRuleExtension: Object (0 properties)
 
+ApiCollectionExtension: Object (0 properties)
+
+ApplicationExtension: Object (0 properties)
+
 AssessmentExtension: Object (0 properties)
 
 AssessmentMetadataExtension: Object (0 properties)
+
+AssessmentsGovernanceAssignmentExtension: Object (0 properties)
+
+AssignmentExtension: Object (0 properties)
 
 AutoProvisioningSettingExtension: Object (0 properties)
 
 AutomationExtension: Object (0 properties)
 
+BatchPricingExtension: Object (0 properties)
+
 CustomRecommendationExtension: Object (0 properties)
+
+DataScannerExtension: Object (0 properties)
 
 DefenderForStorageSettingExtension: Object (0 properties)
 
+DeviceSecurityGroupExtension: Object (0 properties)
+
 GovernanceRuleExtension: Object (0 properties)
 
+InformationProtectionPolicyExtension: Object (0 properties)
+
+IotSecuritySolutionExtension: Object (0 properties)
+
 PricingExtension: Object (0 properties)
+
+PricingsSecurityOperatorExtension: Object (0 properties)
 
 PrivateLinkExtension: Object (0 properties)
 
@@ -39,7 +59,15 @@ SecurityContactExtension: Object (0 properties)
 
 SecurityStandardExtension: Object (0 properties)
 
+SensitivitySettingExtension: Object (0 properties)
+
+ServerVulnerabilityAssessmentExtension: Object (0 properties)
+
 ServerVulnerabilityAssessmentsSettingExtension: Object (0 properties)
+
+ServiceEntitlementExtension: Object (0 properties)
+
+ServiceEntitlementSettingExtension: Object (0 properties)
 
 SettingExtension: Object (0 properties)
 
@@ -48,6 +76,8 @@ SqlVulnerabilityAssessmentExtension: Object (0 properties)
 SqlVulnerabilityAssessmentsBaselineRuleExtension: Object (0 properties)
 
 StandardAssignmentExtension: Object (0 properties)
+
+StandardExtension: Object (0 properties)
 
 WorkspaceSettingExtension: Object (0 properties)
 

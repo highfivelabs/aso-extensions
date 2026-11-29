@@ -7,6 +7,14 @@ AlertRulesActionExtension: Object (0 properties)
 
 AutomationRuleExtension: Object (0 properties)
 
+BookmarkExtension: Object (0 properties)
+
+CaseExtension: Object (0 properties)
+
+CasesCommentExtension: Object (0 properties)
+
+CasesRelationExtension: Object (0 properties)
+
 ContentMetadataExtension: Object (0 properties)
 
 ContentPackageExtension: Object (0 properties)
@@ -16,6 +24,24 @@ ContentTemplateExtension: Object (0 properties)
 DataConnectorDefinitionExtension: Object (0 properties)
 
 DataConnectorExtension: Object (0 properties)
+
+EntityQueryExtension: Object (0 properties)
+
+FileImportExtension: Object (0 properties)
+
+HuntExtension: Object (0 properties)
+
+HuntsCommentExtension: Object (0 properties)
+
+HuntsRelationExtension: Object (0 properties)
+
+IncidentExtension: Object (0 properties)
+
+IncidentsCommentExtension: Object (0 properties)
+
+IncidentsRelationExtension: Object (0 properties)
+
+IncidentsTaskExtension: Object (0 properties)
 
 OnboardingStateExtension: Object (0 properties)
 

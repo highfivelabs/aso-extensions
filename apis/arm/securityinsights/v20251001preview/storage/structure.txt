@@ -4,6 +4,246 @@ github.com/highfivelabs/aso-extensions/apis/arm/securityinsights/v20251001previe
 APIVersion: Enum (1 value)
 └── "2025-10-01-preview"
 
+EntityQuery: Resource
+├── Spec: Object (16 properties)
+│   ├── AzureName: string
+│   ├── Content: *string
+│   ├── Description: *string
+│   ├── Enabled: *bool
+│   ├── EntitiesFilter: map[string]string[]
+│   ├── Etag: *string
+│   ├── InputEntityType: *string
+│   ├── Kind: *string
+│   ├── OperatorSpec: *Object (3 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── OriginalVersion: string
+│   ├── Owner: *genruntime.ArbitraryOwnerReference
+│   ├── PropertyBag: genruntime.PropertyBag
+│   ├── QueryDefinitions: *Object (2 properties)
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── Query: *string
+│   ├── RequiredInputFieldsSets: string[][]
+│   ├── TemplateName: *string
+│   └── Title: *string
+└── Status: Object (5 properties)
+    ├── Activity: *Object (17 properties)
+    │   ├── Content: *string
+    │   ├── CreatedTimeUtc: *string
+    │   ├── Description: *string
+    │   ├── Enabled: *bool
+    │   ├── EntitiesFilter: map[string]string[]
+    │   ├── Etag: *string
+    │   ├── Id: *string
+    │   ├── InputEntityType: *string
+    │   ├── Kind: *string
+    │   ├── LastModifiedTimeUtc: *string
+    │   ├── PropertyBag: genruntime.PropertyBag
+    │   ├── QueryDefinitions: *Object (2 properties)
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   └── Query: *string
+    │   ├── RequiredInputFieldsSets: string[][]
+    │   ├── SystemData: *Object (7 properties)
+    │   │   ├── CreatedAt: *string
+    │   │   ├── CreatedBy: *string
+    │   │   ├── CreatedByType: *string
+    │   │   ├── LastModifiedAt: *string
+    │   │   ├── LastModifiedBy: *string
+    │   │   ├── LastModifiedByType: *string
+    │   │   └── PropertyBag: genruntime.PropertyBag
+    │   ├── TemplateName: *string
+    │   ├── Title: *string
+    │   └── Type: *string
+    ├── Conditions: conditions.Condition[]
+    ├── Expansion: *Object (12 properties)
+    │   ├── DataSources: string[]
+    │   ├── DisplayName: *string
+    │   ├── Etag: *string
+    │   ├── Id: *string
+    │   ├── InputEntityType: *string
+    │   ├── InputFields: string[]
+    │   ├── Kind: *string
+    │   ├── OutputEntityTypes: string[]
+    │   ├── PropertyBag: genruntime.PropertyBag
+    │   ├── QueryTemplate: *string
+    │   ├── SystemData: *Object (7 properties)
+    │   │   ├── CreatedAt: *string
+    │   │   ├── CreatedBy: *string
+    │   │   ├── CreatedByType: *string
+    │   │   ├── LastModifiedAt: *string
+    │   │   ├── LastModifiedBy: *string
+    │   │   ├── LastModifiedByType: *string
+    │   │   └── PropertyBag: genruntime.PropertyBag
+    │   └── Type: *string
+    ├── Name: *string
+    └── PropertyBag: genruntime.PropertyBag
+
+FileImport: Resource
+├── Spec: Object (9 properties)
+│   ├── AzureName: string
+│   ├── ContentType: *string
+│   ├── ImportFile: *Object (4 properties)
+│   │   ├── FileFormat: *string
+│   │   ├── FileName: *string
+│   │   ├── FileSize: *int
+│   │   └── PropertyBag: genruntime.PropertyBag
+│   ├── IngestionMode: *string
+│   ├── OperatorSpec: *Object (3 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── OriginalVersion: string
+│   ├── Owner: *genruntime.ArbitraryOwnerReference
+│   ├── PropertyBag: genruntime.PropertyBag
+│   └── Source: *string
+└── Status: Object (19 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── ContentType: *string
+    ├── CreatedTimeUTC: *string
+    ├── ErrorFile: *Object (6 properties)
+    │   ├── DeleteStatus: *string
+    │   ├── FileContentUri: *string
+    │   ├── FileFormat: *string
+    │   ├── FileName: *string
+    │   ├── FileSize: *int
+    │   └── PropertyBag: genruntime.PropertyBag
+    ├── ErrorsPreview: Object (3 properties)[]
+    │   ├── ErrorMessages: string[]
+    │   ├── PropertyBag: genruntime.PropertyBag
+    │   └── RecordIndex: *int
+    ├── FilesValidUntilTimeUTC: *string
+    ├── Id: *string
+    ├── ImportFile: *Object (6 properties)
+    │   ├── DeleteStatus: *string
+    │   ├── FileContentUri: *string
+    │   ├── FileFormat: *string
+    │   ├── FileName: *string
+    │   ├── FileSize: *int
+    │   └── PropertyBag: genruntime.PropertyBag
+    ├── ImportValidUntilTimeUTC: *string
+    ├── IngestedRecordCount: *int
+    ├── IngestionMode: *string
+    ├── Name: *string
+    ├── PropertyBag: genruntime.PropertyBag
+    ├── Source: *string
+    ├── State: *string
+    ├── SystemData: *Object (7 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *string
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   ├── LastModifiedByType: *string
+    │   └── PropertyBag: genruntime.PropertyBag
+    ├── TotalRecordCount: *int
+    ├── Type: *string
+    └── ValidRecordCount: *int
+
+Hunt: Resource
+├── Spec: Object (13 properties)
+│   ├── AttackTactics: string[]
+│   ├── AttackTechniques: string[]
+│   ├── AzureName: string
+│   ├── Description: *string
+│   ├── DisplayName: *string
+│   ├── Etag: *string
+│   ├── HypothesisStatus: *string
+│   ├── Labels: string[]
+│   ├── OperatorSpec: *Object (3 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── OriginalVersion: string
+│   ├── Owner: *genruntime.ArbitraryOwnerReference
+│   ├── PropertyBag: genruntime.PropertyBag
+│   └── Status: *string
+└── Status: Object (14 properties)
+    ├── AttackTactics: string[]
+    ├── AttackTechniques: string[]
+    ├── Conditions: conditions.Condition[]
+    ├── Description: *string
+    ├── DisplayName: *string
+    ├── Etag: *string
+    ├── HypothesisStatus: *string
+    ├── Id: *string
+    ├── Labels: string[]
+    ├── Name: *string
+    ├── PropertyBag: genruntime.PropertyBag
+    ├── Status: *string
+    ├── SystemData: *Object (7 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *string
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   ├── LastModifiedByType: *string
+    │   └── PropertyBag: genruntime.PropertyBag
+    └── Type: *string
+
+HuntsComment: Resource
+├── Owner: securityinsights/v20251001preview.Hunt
+├── Spec: Object (7 properties)
+│   ├── AzureName: string
+│   ├── Etag: *string
+│   ├── Message: *string
+│   ├── OperatorSpec: *Object (3 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── OriginalVersion: string
+│   ├── Owner: *genruntime.KnownResourceReference
+│   └── PropertyBag: genruntime.PropertyBag
+└── Status: Object (8 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── Etag: *string
+    ├── Id: *string
+    ├── Message: *string
+    ├── Name: *string
+    ├── PropertyBag: genruntime.PropertyBag
+    ├── SystemData: *Object (7 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *string
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   ├── LastModifiedByType: *string
+    │   └── PropertyBag: genruntime.PropertyBag
+    └── Type: *string
+
+HuntsRelation: Resource
+├── Owner: securityinsights/v20251001preview.Hunt
+├── Spec: Object (7 properties)
+│   ├── AzureName: string
+│   ├── Labels: string[]
+│   ├── OperatorSpec: *Object (3 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── OriginalVersion: string
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── PropertyBag: genruntime.PropertyBag
+│   └── RelatedResourceReference: *genruntime.ResourceReference
+└── Status: Object (11 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── Id: *string
+    ├── Labels: string[]
+    ├── Name: *string
+    ├── PropertyBag: genruntime.PropertyBag
+    ├── RelatedResourceId: *string
+    ├── RelatedResourceKind: *string
+    ├── RelatedResourceName: *string
+    ├── RelationType: *string
+    ├── SystemData: *Object (7 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *string
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   ├── LastModifiedByType: *string
+    │   └── PropertyBag: genruntime.PropertyBag
+    └── Type: *string
+
 Setting: Resource
 ├── Spec: Object (9 properties)
 │   ├── Anomalies: *Object (3 properties)

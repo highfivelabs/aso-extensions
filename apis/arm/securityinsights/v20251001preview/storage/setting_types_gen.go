@@ -170,12 +170,6 @@ type SettingList struct {
 	Items           []Setting `json:"items"`
 }
 
-// Storage version of v20251001preview.APIVersion
-// +kubebuilder:validation:Enum={"2025-10-01-preview"}
-type APIVersion string
-
-const APIVersion_Value = APIVersion("2025-10-01-preview")
-
 // Storage version of v20251001preview.Setting_Spec
 type Setting_Spec struct {
 	Anomalies *Anomalies `json:"anomalies,omitempty"`

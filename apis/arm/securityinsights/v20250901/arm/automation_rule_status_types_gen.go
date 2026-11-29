@@ -391,85 +391,6 @@ var booleanConditionProperties_ConditionType_STATUS_Values = map[string]BooleanC
 	"boolean": BooleanConditionProperties_ConditionType_STATUS_Boolean,
 }
 
-// The reason the incident was closed
-type IncidentClassification_STATUS string
-
-const (
-	IncidentClassification_STATUS_BenignPositive = IncidentClassification_STATUS("BenignPositive")
-	IncidentClassification_STATUS_FalsePositive  = IncidentClassification_STATUS("FalsePositive")
-	IncidentClassification_STATUS_TruePositive   = IncidentClassification_STATUS("TruePositive")
-	IncidentClassification_STATUS_Undetermined   = IncidentClassification_STATUS("Undetermined")
-)
-
-// Mapping from string to IncidentClassification_STATUS
-var incidentClassification_STATUS_Values = map[string]IncidentClassification_STATUS{
-	"benignpositive": IncidentClassification_STATUS_BenignPositive,
-	"falsepositive":  IncidentClassification_STATUS_FalsePositive,
-	"truepositive":   IncidentClassification_STATUS_TruePositive,
-	"undetermined":   IncidentClassification_STATUS_Undetermined,
-}
-
-// The classification reason the incident was closed with
-type IncidentClassificationReason_STATUS string
-
-const (
-	IncidentClassificationReason_STATUS_InaccurateData        = IncidentClassificationReason_STATUS("InaccurateData")
-	IncidentClassificationReason_STATUS_IncorrectAlertLogic   = IncidentClassificationReason_STATUS("IncorrectAlertLogic")
-	IncidentClassificationReason_STATUS_SuspiciousActivity    = IncidentClassificationReason_STATUS("SuspiciousActivity")
-	IncidentClassificationReason_STATUS_SuspiciousButExpected = IncidentClassificationReason_STATUS("SuspiciousButExpected")
-)
-
-// Mapping from string to IncidentClassificationReason_STATUS
-var incidentClassificationReason_STATUS_Values = map[string]IncidentClassificationReason_STATUS{
-	"inaccuratedata":        IncidentClassificationReason_STATUS_InaccurateData,
-	"incorrectalertlogic":   IncidentClassificationReason_STATUS_IncorrectAlertLogic,
-	"suspiciousactivity":    IncidentClassificationReason_STATUS_SuspiciousActivity,
-	"suspiciousbutexpected": IncidentClassificationReason_STATUS_SuspiciousButExpected,
-}
-
-// Represents an incident label
-type IncidentLabel_STATUS struct {
-	// LabelName: The name of the label
-	LabelName *string `json:"labelName,omitempty"`
-
-	// LabelType: The type of the label
-	LabelType *IncidentLabelType_STATUS `json:"labelType,omitempty"`
-}
-
-// The severity of the incident
-type IncidentSeverity_STATUS string
-
-const (
-	IncidentSeverity_STATUS_High          = IncidentSeverity_STATUS("High")
-	IncidentSeverity_STATUS_Informational = IncidentSeverity_STATUS("Informational")
-	IncidentSeverity_STATUS_Low           = IncidentSeverity_STATUS("Low")
-	IncidentSeverity_STATUS_Medium        = IncidentSeverity_STATUS("Medium")
-)
-
-// Mapping from string to IncidentSeverity_STATUS
-var incidentSeverity_STATUS_Values = map[string]IncidentSeverity_STATUS{
-	"high":          IncidentSeverity_STATUS_High,
-	"informational": IncidentSeverity_STATUS_Informational,
-	"low":           IncidentSeverity_STATUS_Low,
-	"medium":        IncidentSeverity_STATUS_Medium,
-}
-
-// The status of the incident
-type IncidentStatus_STATUS string
-
-const (
-	IncidentStatus_STATUS_Active = IncidentStatus_STATUS("Active")
-	IncidentStatus_STATUS_Closed = IncidentStatus_STATUS("Closed")
-	IncidentStatus_STATUS_New    = IncidentStatus_STATUS("New")
-)
-
-// Mapping from string to IncidentStatus_STATUS
-var incidentStatus_STATUS_Values = map[string]IncidentStatus_STATUS{
-	"active": IncidentStatus_STATUS_Active,
-	"closed": IncidentStatus_STATUS_Closed,
-	"new":    IncidentStatus_STATUS_New,
-}
-
 // +kubebuilder:validation:Enum={"PropertyArrayChanged"}
 type PropertyArrayChangedConditionProperties_ConditionType_STATUS string
 
@@ -761,18 +682,4 @@ var automationRulePropertyConditionSupportedProperty_STATUS_Values = map[string]
 	"registrykey":                    AutomationRulePropertyConditionSupportedProperty_STATUS_RegistryKey,
 	"registryvaluedata":              AutomationRulePropertyConditionSupportedProperty_STATUS_RegistryValueData,
 	"url":                            AutomationRulePropertyConditionSupportedProperty_STATUS_Url,
-}
-
-// The type of the label
-type IncidentLabelType_STATUS string
-
-const (
-	IncidentLabelType_STATUS_AutoAssigned = IncidentLabelType_STATUS("AutoAssigned")
-	IncidentLabelType_STATUS_User         = IncidentLabelType_STATUS("User")
-)
-
-// Mapping from string to IncidentLabelType_STATUS
-var incidentLabelType_STATUS_Values = map[string]IncidentLabelType_STATUS{
-	"autoassigned": IncidentLabelType_STATUS_AutoAssigned,
-	"user":         IncidentLabelType_STATUS_User,
 }

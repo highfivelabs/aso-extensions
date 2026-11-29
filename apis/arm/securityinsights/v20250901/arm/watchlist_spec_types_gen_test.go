@@ -13,62 +13,6 @@ import (
 	"testing"
 )
 
-func Test_UserInfo_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
-	t.Parallel()
-
-	if testing.Short() {
-		return
-	}
-
-	rapid.Check(t, RunJSONSerializationTestForUserInfo)
-}
-
-// RunJSONSerializationTestForUserInfo runs a test to see if a specific instance of UserInfo round trips to JSON and back losslessly
-func RunJSONSerializationTestForUserInfo(t *rapid.T) {
-	subject := UserInfoGenerator().Draw(t, "subject")
-	// Serialize to JSON
-	bin, err := json.Marshal(subject)
-	if err != nil {
-		t.Fatal(err)
-	}
-
-	// Deserialize back into memory
-	var actual UserInfo
-	err = json.Unmarshal(bin, &actual)
-	if err != nil {
-		t.Fatal(err)
-	}
-
-	// Check for outcome
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		t.Error(result)
-	}
-}
-
-// Generator of UserInfo instances for property testing - lazily instantiated by UserInfoGenerator()
-var userInfoGenerator *rapid.Generator[UserInfo]
-
-// UserInfoGenerator returns a generator of UserInfo instances for property testing.
-func UserInfoGenerator() *rapid.Generator[UserInfo] {
-	if userInfoGenerator != nil {
-		return userInfoGenerator
-	}
-
-	objectId := rapid.Ptr(rapid.String(), true)
-
-	userInfoGenerator = rapid.Custom(func(t *rapid.T) UserInfo {
-		var result UserInfo
-		result.ObjectId = objectId.Draw(t, "ObjectId")
-		return result
-	})
-
-	return userInfoGenerator
-}
-
 func Test_WatchlistProperties_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
 	t.Parallel()
 

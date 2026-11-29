@@ -115,9 +115,3 @@ var sourceType_Values = map[string]SourceType{
 	"azurestorage": SourceType_AzureStorage,
 	"local":        SourceType_Local,
 }
-
-// User information that made some action
-type UserInfo struct {
-	// ObjectId: The object id of the user.
-	ObjectId *string `json:"objectId,omitempty"`
-}

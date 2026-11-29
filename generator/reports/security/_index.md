@@ -12,14 +12,24 @@ no_list: true
 |--------------------------------------------|--------------------|------------------|----------------|--------|
 | AdvancedThreatProtectionSetting            | 2019-01-01         | v20190101        | v0.1.0         | -      |
 | AlertsSuppressionRule                      | 2019-01-01-preview | v20190101preview | v0.1.0         | -      |
+| ApiCollection                              | 2023-11-15         | v20231115        | v0.1.0         | -      |
+| Application                                | 2022-07-01-preview | v20220701preview | v0.1.0         | -      |
 | Assessment                                 | 2025-05-04         | v20250504        | v0.1.0         | -      |
 | AssessmentMetadata                         | 2025-05-04         | v20250504        | v0.1.0         | -      |
+| AssessmentsGovernanceAssignment            | 2022-01-01-preview | v20220101preview | v0.1.0         | -      |
+| Assignment                                 | 2021-08-01-preview | v20210801preview | v0.1.0         | -      |
 | AutoProvisioningSetting                    | 2017-08-01-preview | v20170801preview | v0.1.0         | -      |
 | Automation                                 | 2023-12-01-preview | v20231201preview | v0.1.0         | -      |
+| BatchPricing                               | 2026-07-01         | v20260701        | v0.1.0         | -      |
 | CustomRecommendation                       | 2024-08-01         | v20240801        | v0.1.0         | -      |
+| DataScanner                                | 2026-08-01         | v20260801        | v0.1.0         | -      |
 | DefenderForStorageSetting                  | 2025-06-01         | v20250601        | v0.1.0         | -      |
+| DeviceSecurityGroup                        | 2017-08-01-preview | v20170801preview | v0.1.0         | -      |
 | GovernanceRule                             | 2022-01-01-preview | v20220101preview | v0.1.0         | -      |
+| InformationProtectionPolicy                | 2017-08-01-preview | v20170801preview | v0.1.0         | -      |
+| IotSecuritySolution                        | 2017-08-01-preview | v20170801preview | v0.1.0         | -      |
 | Pricing                                    | 2026-07-01         | v20260701        | v0.1.0         | -      |
+| PricingsSecurityOperator                   | 2023-01-01-preview | v20230101preview | v0.1.0         | -      |
 | PrivateLink                                | 2026-01-01         | v20260101        | v0.1.0         | -      |
 | PrivateLinksPrivateEndpointConnection      | 2026-01-01         | v20260101        | v0.1.0         | -      |
 | SecurityConnector                          | 2026-08-01-preview | v20260801preview | v0.1.0         | -      |
@@ -29,10 +39,15 @@ no_list: true
 | SecurityConnectorsDevOpsConfiguration      | 2025-03-01         | v20250301        | v0.1.0         | -      |
 | SecurityContact                            | 2023-12-01-preview | v20231201preview | v0.1.0         | -      |
 | SecurityStandard                           | 2024-08-01         | v20240801        | v0.1.0         | -      |
+| SensitivitySetting                         | 2023-02-15-preview | v20230215preview | v0.1.0         | -      |
+| ServerVulnerabilityAssessment              | 2020-01-01         | v20200101        | v0.1.0         | -      |
 | ServerVulnerabilityAssessmentsSetting      | 2023-05-01         | v20230501        | v0.1.0         | -      |
+| ServiceEntitlement                         | 2026-09-01-preview | v20260901preview | v0.1.0         | -      |
+| ServiceEntitlementSetting                  | 2026-09-16-preview | v20260916preview | v0.1.0         | -      |
 | Setting                                    | 2022-05-01         | v20220501        | v0.1.0         | -      |
 | SqlVulnerabilityAssessment                 | 2026-04-01-preview | v20260401preview | v0.1.0         | -      |
 | SqlVulnerabilityAssessmentsBaselineRule    | 2026-04-01-preview | v20260401preview | v0.1.0         | -      |
+| Standard                                   | 2021-08-01-preview | v20210801preview | v0.1.0         | -      |
 | StandardAssignment                         | 2024-08-01         | v20240801        | v0.1.0         | -      |
 | WorkspaceSetting                           | 2017-08-01-preview | v20170801preview | v0.1.0         | -      |
 

@@ -112,18 +112,6 @@ var sourceType_STATUS_Values = map[string]SourceType_STATUS{
 	"local":        SourceType_STATUS_Local,
 }
 
-// User information that made some action
-type UserInfo_STATUS struct {
-	// Email: The email of the user.
-	Email *string `json:"email,omitempty"`
-
-	// Name: The name of the user.
-	Name *string `json:"name,omitempty"`
-
-	// ObjectId: The object id of the user.
-	ObjectId *string `json:"objectId,omitempty"`
-}
-
 // The provisioning state of the watchlist
 type WatchlistProvisioningState_STATUS string
 

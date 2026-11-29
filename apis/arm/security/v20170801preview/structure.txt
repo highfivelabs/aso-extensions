@@ -38,6 +38,193 @@ AutoProvisioningSetting: Resource
     │       └── "User"
     └── Type: *string
 
+DeviceSecurityGroup: Resource
+├── Spec: Object (7 properties)
+│   ├── AllowlistRules: *v1.JSON
+│   ├── AzureName: string
+│   ├── DenylistRules: *v1.JSON
+│   ├── OperatorSpec: *Object (2 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── Owner: *genruntime.ArbitraryOwnerReference
+│   ├── ThresholdRules: *v1.JSON
+│   └── TimeWindowRules: *v1.JSON
+└── Status: Object (8 properties)
+    ├── AllowlistRules: *v1.JSON
+    ├── Conditions: conditions.Condition[]
+    ├── DenylistRules: *v1.JSON
+    ├── Id: *string
+    ├── Name: *string
+    ├── ThresholdRules: *v1.JSON
+    ├── TimeWindowRules: *v1.JSON
+    └── Type: *string
+
+InformationProtectionPolicy: Resource
+├── Spec: Object (5 properties)
+│   ├── AzureName: string
+│   ├── InformationTypes: map[string]Object (7 properties)
+│   │   ├── Custom: *bool
+│   │   ├── Description: *string
+│   │   ├── DisplayName: *string
+│   │   ├── Enabled: *bool
+│   │   ├── Keywords: Object (4 properties)[]
+│   │   │   ├── CanBeNumeric: *bool
+│   │   │   ├── Custom: *bool
+│   │   │   ├── Excluded: *bool
+│   │   │   └── Pattern: *string
+│   │   ├── Order: *int
+│   │   └── RecommendedLabelId: Validated<*string> (1 rule)
+│   │       └── Rule 0: Pattern: "^[0-9a-fA-F]{8}(-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}$"
+│   ├── Labels: map[string]Object (5 properties)
+│   │   ├── Description: *string
+│   │   ├── DisplayName: *string
+│   │   ├── Enabled: *bool
+│   │   ├── Order: *int
+│   │   └── Rank: *Enum (5 values)
+│   │       ├── "Critical"
+│   │       ├── "High"
+│   │       ├── "Low"
+│   │       ├── "Medium"
+│   │       └── "None"
+│   ├── OperatorSpec: *Object (2 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   └── Owner: *genruntime.ArbitraryOwnerReference
+└── Status: Object (9 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── Id: *string
+    ├── InformationTypes: map[string]Object (7 properties)
+    │   ├── Custom: *bool
+    │   ├── Description: *string
+    │   ├── DisplayName: *string
+    │   ├── Enabled: *bool
+    │   ├── Keywords: Object (4 properties)[]
+    │   │   ├── CanBeNumeric: *bool
+    │   │   ├── Custom: *bool
+    │   │   ├── Excluded: *bool
+    │   │   └── Pattern: *string
+    │   ├── Order: *int
+    │   └── RecommendedLabelId: *string
+    ├── Labels: map[string]Object (5 properties)
+    │   ├── Description: *string
+    │   ├── DisplayName: *string
+    │   ├── Enabled: *bool
+    │   ├── Order: *int
+    │   └── Rank: *Enum (5 values)
+    │       ├── "Critical"
+    │       ├── "High"
+    │       ├── "Low"
+    │       ├── "Medium"
+    │       └── "None"
+    ├── LastModifiedUtc: *string
+    ├── Name: *string
+    ├── SystemData: *Object (6 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *Enum (4 values)
+    │   │   ├── "Application"
+    │   │   ├── "Key"
+    │   │   ├── "ManagedIdentity"
+    │   │   └── "User"
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   └── LastModifiedByType: *Enum (4 values)
+    │       ├── "Application"
+    │       ├── "Key"
+    │       ├── "ManagedIdentity"
+    │       └── "User"
+    ├── Type: *string
+    └── Version: *string
+
+IotSecuritySolution: Resource
+├── Owner: resources/vv20191001.ResourceGroup
+├── Spec: Object (13 properties)
+│   ├── AzureName: string
+│   ├── DisabledDataSources: Enum (1 value)[]
+│   │   └── "TwinData"
+│   ├── DisplayName: *string
+│   ├── Export: Enum (1 value)[]
+│   │   └── "RawEvents"
+│   ├── IotHubsReferences: genruntime.ResourceReference[]
+│   ├── Location: *string
+│   ├── OperatorSpec: *Object (2 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── RecommendationsConfiguration: Object (2 properties)[]
+│   │   ├── RecommendationType: *Enum (16 values)
+│   │   │   ├── "IoT_ACRAuthentication"
+│   │   │   ├── "IoT_AgentSendsUnutilizedMessages"
+│   │   │   ├── "IoT_Baseline"
+│   │   │   ├── "IoT_EdgeHubMemOptimize"
+│   │   │   ├── "IoT_EdgeLoggingOptions"
+│   │   │   ├── "IoT_IPFilter_DenyAll"
+│   │   │   ├── "IoT_IPFilter_PermissiveRule"
+│   │   │   ├── "IoT_InconsistentModuleSettings"
+│   │   │   ├── "IoT_InstallAgent"
+│   │   │   ├── "IoT_OpenPorts"
+│   │   │   ├── "IoT_PermissiveFirewallPolicy"
+│   │   │   ├── "IoT_PermissiveInputFirewallRules"
+│   │   │   ├── "IoT_PermissiveOutputFirewallRules"
+│   │   │   ├── "IoT_PrivilegedDockerOptions"
+│   │   │   ├── "IoT_SharedCredentials"
+│   │   │   └── "IoT_VulnerableTLSCipherSuite"
+│   │   └── Status: *Enum (2 values)
+│   │       ├── "Disabled"
+│   │       └── "Enabled"
+│   ├── Status: *Enum (2 values)
+│   │   ├── "Disabled"
+│   │   └── "Enabled"
+│   ├── Tags: map[string]string
+│   ├── UserDefinedResources: *Object (2 properties)
+│   │   ├── Query: *string
+│   │   └── QuerySubscriptions: Validated<string> (1 rule)[]
+│   │       └── Rule 0: Pattern: "^[0-9A-Fa-f]{8}-([0-9A-Fa-f]{4}-){3}[0-9A-Fa-f]{12}$"
+│   └── WorkspaceReference: *genruntime.ResourceReference
+└── Status: Object (15 properties)
+    ├── AutoDiscoveredResources: string[]
+    ├── Conditions: conditions.Condition[]
+    ├── DisabledDataSources: Enum (1 value)[]
+    │   └── "TwinData"
+    ├── DisplayName: *string
+    ├── Export: Enum (1 value)[]
+    │   └── "RawEvents"
+    ├── Id: *string
+    ├── IotHubs: string[]
+    ├── Location: *string
+    ├── Name: *string
+    ├── RecommendationsConfiguration: Object (3 properties)[]
+    │   ├── Name: *string
+    │   ├── RecommendationType: *Enum (16 values)
+    │   │   ├── "IoT_ACRAuthentication"
+    │   │   ├── "IoT_AgentSendsUnutilizedMessages"
+    │   │   ├── "IoT_Baseline"
+    │   │   ├── "IoT_EdgeHubMemOptimize"
+    │   │   ├── "IoT_EdgeLoggingOptions"
+    │   │   ├── "IoT_IPFilter_DenyAll"
+    │   │   ├── "IoT_IPFilter_PermissiveRule"
+    │   │   ├── "IoT_InconsistentModuleSettings"
+    │   │   ├── "IoT_InstallAgent"
+    │   │   ├── "IoT_OpenPorts"
+    │   │   ├── "IoT_PermissiveFirewallPolicy"
+    │   │   ├── "IoT_PermissiveInputFirewallRules"
+    │   │   ├── "IoT_PermissiveOutputFirewallRules"
+    │   │   ├── "IoT_PrivilegedDockerOptions"
+    │   │   ├── "IoT_SharedCredentials"
+    │   │   └── "IoT_VulnerableTLSCipherSuite"
+    │   └── Status: *Enum (2 values)
+    │       ├── "Disabled"
+    │       └── "Enabled"
+    ├── Status: *Enum (2 values)
+    │   ├── "Disabled"
+    │   └── "Enabled"
+    ├── Tags: map[string]string
+    ├── Type: *string
+    ├── UserDefinedResources: *Object (2 properties)
+    │   ├── Query: *string
+    │   └── QuerySubscriptions: string[]
+    └── Workspace: *string
+
 WorkspaceSetting: Resource
 ├── Spec: Object (5 properties)
 │   ├── AzureName: string
