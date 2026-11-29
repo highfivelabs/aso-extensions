@@ -1,0 +1,474 @@
+diff --git a/v2/pkg/genruntime/fixed_segments_test.go b/v2/pkg/genruntime/fixed_segments_test.go
+new file mode 100644
+index 0000000..37d2fff
+--- /dev/null
++++ b/v2/pkg/genruntime/fixed_segments_test.go
+@@ -0,0 +1,45 @@
++/*
++ * Copyright (c) Microsoft Corporation.
++ * Licensed under the MIT license.
++ */
++
++package genruntime
++
++import (
++	"testing"
++
++	. "github.com/onsi/gomega"
++)
++
++type fixedSegmentsTestSpec struct {
++	Location *string
++}
++
++func (*fixedSegmentsTestSpec) ConvertSpecTo(ConvertibleSpec) error   { return nil }
++func (*fixedSegmentsTestSpec) ConvertSpecFrom(ConvertibleSpec) error { return nil }
++
++// Modified by High Five Labs: a fixed pair of a resource's path is folded
++// into the type after it (FixedSegmentsProvider).
++func Test_foldTypes(t *testing.T) {
++	t.Parallel()
++	g := NewGomegaWithT(t)
++
++	types := []string{"labs", "policysets", "policies"}
++	g.Expect(foldTypes(nil, nil, types)).To(Equal(types))
++	g.Expect(foldTypes(map[string]string{"policysets": "default"}, nil, types)).
++		To(Equal([]string{"labs", "policysets/default/policies"}))
++
++	// The first type, and a type matched without regard to case.
++	g.Expect(foldTypes(map[string]string{"threatintelligence": "main"}, nil, []string{"threatIntelligence", "indicators"})).
++		To(Equal([]string{"threatIntelligence/main/indicators"}))
++
++	// The last type is the resource itself, never folded.
++	g.Expect(foldTypes(map[string]string{"policies": "x"}, nil, types)).To(Equal(types))
++
++	// A name in braces is read from the spec.
++	westus := "westus"
++	g.Expect(foldTypes(map[string]string{"locations": "{location}"}, &fixedSegmentsTestSpec{Location: &westus}, []string{"locations", "jitNetworkAccessPolicies"})).
++		To(Equal([]string{"locations/westus/jitNetworkAccessPolicies"}))
++	g.Expect(specString(&fixedSegmentsTestSpec{}, "location")).To(Equal(""))
++	g.Expect(specString(nil, "location")).To(Equal(""))
++}
+diff --git a/v2/pkg/genruntime/kubernetes_resource.go b/v2/pkg/genruntime/kubernetes_resource.go
+index fe4c36d..5883e36 100644
+--- a/v2/pkg/genruntime/kubernetes_resource.go
++++ b/v2/pkg/genruntime/kubernetes_resource.go
+@@ -6,6 +6,7 @@
+ package genruntime
+ 
+ import (
++	"reflect"
+ 	"strings"
+ 
+ 	"github.com/rotisserie/eris"
+@@ -111,5 +112,110 @@ func GetResourceTypeAndProvider(res ARMMetaObject) (string, []string, error) {
+ 	}
+ 
+ 	// The first item is always the provider
+-	return split[0], split[1:], nil
++	// Modified by High Five Labs: a fixed pair of the path (FixedSegmentsProvider)
++	// is folded into the type after it.
++	return split[0], foldFixedSegments(res, split[1:]), nil
++}
++
++// FixedSegmentsProvider is implemented by a resource whose path holds a
++// type/name pair that is no resource of its own: a DevTest Labs policy is
++// .../labs/{lab}/policysets/default/policies/{name}, its owner the lab and its
++// type Microsoft.DevTestLab/labs/policysets/policies. FixedSegments returns
++// the fixed name by type ({"policysets": "default"}); a name in braces
++// ("{location}") is the value of the spec property of that name. Generated
++// by the High Five Labs generator patch ASO_GENERATOR_FIXED_SEGMENTS.
++type FixedSegmentsProvider interface {
++	FixedSegments() map[string]string
++}
++
++// foldFixedSegments joins each fixed pair of res's path with the type after
++// it ([labs policysets policies] becomes [labs policysets/default/policies]),
++// so the types match the names of the resource's hierarchy, which has no
++// resource for the pair (Modified by High Five Labs).
++func foldFixedSegments(res ARMMetaObject, types []string) []string {
++	provider, ok := res.(FixedSegmentsProvider)
++	if !ok {
++		return types
++	}
++
++	return foldTypes(provider.FixedSegments(), res.GetSpec(), types)
++}
++
++// foldTypes folds the fixed pairs (fixed names by type, a name in braces
++// read from spec) into types.
++func foldTypes(fixed map[string]string, spec ConvertibleSpec, types []string) []string {
++	if len(fixed) == 0 {
++		return types
++	}
++
++	result := make([]string, 0, len(types))
++	prefix := ""
++	for i, t := range types {
++		name, isFixed := fixedName(spec, fixed, t)
++		if isFixed && i < len(types)-1 {
++			prefix += t + "/" + name + "/"
++			continue
++		}
++
++		result = append(result, prefix+t)
++		prefix = ""
++	}
++
++	return result
++}
++
++// fixedName returns the fixed name of type t, reading a name in braces from
++// the spec property of that name.
++func fixedName(spec ConvertibleSpec, fixed map[string]string, t string) (string, bool) {
++	for k, v := range fixed {
++		if !strings.EqualFold(k, t) {
++			continue
++		}
++
++		if strings.HasPrefix(v, "{") && strings.HasSuffix(v, "}") {
++			return specString(spec, strings.Trim(v, "{}")), true
++		}
++
++		return v, true
++	}
++
++	return "", false
++}
++
++// specString returns the string (or *string) property of spec named name,
++// matched without regard to case, or "".
++func specString(spec ConvertibleSpec, name string) string {
++	if spec == nil {
++		return ""
++	}
++
++	v := reflect.ValueOf(spec)
++	for v.Kind() == reflect.Pointer {
++		if v.IsNil() {
++			return ""
++		}
++		v = v.Elem()
++	}
++
++	if v.Kind() != reflect.Struct {
++		return ""
++	}
++
++	f := v.FieldByNameFunc(func(n string) bool { return strings.EqualFold(n, name) })
++	if !f.IsValid() {
++		return ""
++	}
++
++	if f.Kind() == reflect.Pointer {
++		if f.IsNil() {
++			return ""
++		}
++		f = f.Elem()
++	}
++
++	if f.Kind() != reflect.String {
++		return ""
++	}
++
++	return f.String()
+ }
+diff --git a/v2/tools/generator/internal/astmodel/fixed_segments.go b/v2/tools/generator/internal/astmodel/fixed_segments.go
+new file mode 100644
+index 0000000..61acde6
+--- /dev/null
++++ b/v2/tools/generator/internal/astmodel/fixed_segments.go
+@@ -0,0 +1,116 @@
++/*
++ * Copyright (c) Microsoft Corporation.
++ * Licensed under the MIT license.
++ */
++
++package astmodel
++
++import (
++	"os"
++	"strings"
++)
++
++// Modified by High Five Labs: resources whose path holds a fixed pair that is
++// no resource of its own (ASO_GENERATOR_FIXED_SEGMENTS).
++//
++// A DevTest Labs policy is .../labs/{lab}/policysets/{policySetName}/policies/{name},
++// and the policy set is always "default" and has no GET or PUT; a Sentinel
++// threat intelligence indicator is .../threatIntelligence/main/indicators/{name}.
++// ASO_GENERATOR_FIXED_SEGMENTS lists such resources, comma separated, as
++// their type path after the provider namespace with the fixed pair written
++// type=name: "labs/policysets=default/policies",
++// "threatIntelligence=main/indicators". A name in braces ("locations={location}")
++// is read at run time from the spec property of that name.
++//
++// For a listed resource the generator accepts the literal (or a parameter)
++// at the fixed position, gives the resource the owner above the fixed pair
++// (the lab), and generates a FixedSegments() method returning the fixed
++// names by type ({"policysets": "default"}); ASO's runtime
++// (genruntime.GetResourceTypeAndProvider) folds each fixed pair into the
++// type after it, so the ARM ID is built with it. GetType() stays the real
++// ARM type (Microsoft.DevTestLab/labs/policysets/policies).
++
++// FixedSegmentsEnv is the environment variable that lists the resources.
++const FixedSegmentsEnv = "ASO_GENERATOR_FIXED_SEGMENTS"
++
++// FixedSegmentsOf returns the fixed names by resource type of the resource
++// at armURI (a path such as
++// /subscriptions/{s}/resourceGroups/{rg}/providers/Microsoft.DevTestLab/labs/{l}/policysets/{p}/policies/{n}),
++// or nil when it is not listed in ASO_GENERATOR_FIXED_SEGMENTS.
++func FixedSegmentsOf(armURI string) map[string]string {
++	types := typePathOf(armURI)
++	if len(types) == 0 {
++		return nil
++	}
++
++	for _, entry := range strings.Split(os.Getenv(FixedSegmentsEnv), ",") {
++		entry = strings.TrimSpace(entry)
++		if entry == "" {
++			continue
++		}
++
++		parts := strings.Split(entry, "/")
++		if len(parts) != len(types) {
++			continue
++		}
++
++		fixed := map[string]string{}
++		matched := true
++		for i, part := range parts {
++			typ, name, hasName := strings.Cut(part, "=")
++			if !strings.EqualFold(typ, types[i]) {
++				matched = false
++				break
++			}
++			if hasName {
++				if i == len(parts)-1 {
++					// The last pair is the resource itself
++					matched = false
++					break
++				}
++				fixed[types[i]] = name
++			}
++		}
++
++		if matched && len(fixed) > 0 {
++			return fixed
++		}
++	}
++
++	return nil
++}
++
++// IsFixedSegment reports whether the URI segment pair typ/name (name a
++// literal or a parameter) of the resource at armURI is one of its fixed
++// pairs.
++func IsFixedSegment(armURI string, typ string) bool {
++	for t := range FixedSegmentsOf(armURI) {
++		if strings.EqualFold(t, typ) {
++			return true
++		}
++	}
++
++	return false
++}
++
++// typePathOf returns the resource types of the path after its last
++// /providers/{namespace}/: [labs policysets policies].
++func typePathOf(armURI string) []string {
++	lower := strings.ToLower(armURI)
++	i := strings.LastIndex(lower, "/providers/")
++	if i < 0 {
++		return nil
++	}
++
++	rest := strings.Split(strings.Trim(armURI[i+len("/providers/"):], "/"), "/")
++	if len(rest) < 3 {
++		return nil
++	}
++
++	var types []string
++	for j := 1; j < len(rest); j += 2 {
++		types = append(types, rest[j])
++	}
++
++	return types
++}
+diff --git a/v2/tools/generator/internal/astmodel/fixed_segments_test.go b/v2/tools/generator/internal/astmodel/fixed_segments_test.go
+new file mode 100644
+index 0000000..39b595c
+--- /dev/null
++++ b/v2/tools/generator/internal/astmodel/fixed_segments_test.go
+@@ -0,0 +1,37 @@
++/*
++ * Copyright (c) Microsoft Corporation.
++ * Licensed under the MIT license.
++ */
++
++package astmodel
++
++import (
++	"testing"
++
++	. "github.com/onsi/gomega"
++)
++
++// Modified by High Five Labs: resources listed in ASO_GENERATOR_FIXED_SEGMENTS.
++func Test_FixedSegmentsOf(t *testing.T) {
++	t.Setenv(FixedSegmentsEnv, "labs/policysets=default/policies, threatIntelligence=main/indicators, locations={location}/jitNetworkAccessPolicies")
++	g := NewGomegaWithT(t)
++
++	rg := "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}"
++	policy := rg + "/providers/Microsoft.DevTestLab/labs/{labName}/policysets/{policySetName}/policies/{name}"
++	g.Expect(FixedSegmentsOf(policy)).To(Equal(map[string]string{"policysets": "default"}))
++	g.Expect(IsFixedSegment(policy, "policysets")).To(BeTrue())
++	g.Expect(IsFixedSegment(policy, "labs")).To(BeFalse())
++
++	// Canonical URIs, as the ownership stage has them.
++	g.Expect(IsFixedSegment("/subscriptions/{}/resourcegroups/{}/providers/microsoft.devtestlab/labs/{}/policysets/{}/policies/{}", "policysets")).To(BeTrue())
++
++	indicator := rg + "/providers/Microsoft.OperationalInsights/workspaces/{w}/providers/Microsoft.SecurityInsights/threatIntelligence/main/indicators/{name}"
++	g.Expect(FixedSegmentsOf(indicator)).To(Equal(map[string]string{"threatIntelligence": "main"}))
++
++	jit := rg + "/providers/Microsoft.Security/locations/{ascLocation}/jitNetworkAccessPolicies/{name}"
++	g.Expect(FixedSegmentsOf(jit)).To(Equal(map[string]string{"locations": "{location}"}))
++
++	// Not listed: another type path, or the lab itself.
++	g.Expect(FixedSegmentsOf(rg + "/providers/Microsoft.DevTestLab/labs/{labName}")).To(BeNil())
++	g.Expect(FixedSegmentsOf(rg + "/providers/Microsoft.DevTestLab/labs/{labName}/schedules/{name}")).To(BeNil())
++}
+diff --git a/v2/tools/generator/internal/codegen/pipeline/determine_resource_ownership.go b/v2/tools/generator/internal/codegen/pipeline/determine_resource_ownership.go
+index 5aca1ae..91a0ad1 100644
+--- a/v2/tools/generator/internal/codegen/pipeline/determine_resource_ownership.go
++++ b/v2/tools/generator/internal/codegen/pipeline/determine_resource_ownership.go
+@@ -65,6 +65,12 @@ func (o *ownershipStage) indexByParent() {
+ 		rt, _ := astmodel.AsResourceType(def.Type())
+ 		canonical := o.canonicalizeURI(rt.ARMURI())
+ 		parent := o.uriOfParentResource(canonical)
++		// Modified by High Five Labs: a fixed pair above the resource
++		// (policysets/default, ASO_GENERATOR_FIXED_SEGMENTS) is no resource;
++		// the owner is the resource above it.
++		for parent != "" && astmodel.IsFixedSegment(canonical, lastTypeOf(parent)) {
++			parent = o.uriOfParentResource(parent)
++		}
+ 		if parent != "" {
+ 			o.resourcesByParentURI[parent] = append(o.resourcesByParentURI[parent], def.Name())
+ 		}
+@@ -274,3 +280,14 @@ func (o *ownershipStage) setDefaultOwner(
+ 		}
+ 	}
+ }
++
++// lastTypeOf returns the type of the last type/name pair of a URI:
++// "policysets" for .../labs/{}/policysets/{} (Modified by High Five Labs).
++func lastTypeOf(uri string) string {
++	parts := strings.Split(uri, "/")
++	if len(parts) < 2 {
++		return ""
++	}
++
++	return parts[len(parts)-2]
++}
+diff --git a/v2/tools/generator/internal/interfaces/kubernetes_resource_interface.go b/v2/tools/generator/internal/interfaces/kubernetes_resource_interface.go
+index cd349c0..58e0608 100644
+--- a/v2/tools/generator/internal/interfaces/kubernetes_resource_interface.go
++++ b/v2/tools/generator/internal/interfaces/kubernetes_resource_interface.go
+@@ -9,6 +9,7 @@ import (
+ 	"fmt"
+ 	"go/token"
+ 	"os"
++	"sort"
+ 
+ 	"github.com/dave/dst"
+ 	"github.com/go-logr/logr"
+@@ -123,6 +124,17 @@ func AddKubernetesResourceInterfaceImpls(
+ 		getAPIVersionFunc,
+ 	}
+ 
++	// Modified by High Five Labs: a resource whose path holds a fixed pair
++	// (ASO_GENERATOR_FIXED_SEGMENTS) says which, for the ARM ID.
++	if fixed := astmodel.FixedSegmentsOf(r.ARMURI()); len(fixed) > 0 {
++		fns = append(fns, functions.NewResourceFunction(
++			"FixedSegments",
++			r,
++			idFactory,
++			newFixedSegmentsFunction(fixed),
++		))
++	}
++
+ 	if r.StatusType() != nil {
+ 		// Skip Status functions if no status
+ 		status, ok := astmodel.AsTypeName(r.StatusType())
+@@ -810,3 +822,53 @@ func CELValidationAnnotations(hasOwner bool, hasAzureName bool) []string {
+ 	}
+ 	return result
+ }
++
++// newFixedSegmentsFunction creates a function that returns the fixed names
++// of a resource's path by type (Modified by High Five Labs,
++// ASO_GENERATOR_FIXED_SEGMENTS):
++//
++//	func (<receiver> *<receiver>) FixedSegments() map[string]string {
++//		return map[string]string{"policysets": "default"}
++//	}
++func newFixedSegmentsFunction(fixed map[string]string) functions.ResourceFunctionHandler {
++	return func(
++		r *functions.ResourceFunction,
++		codeGenerationContext *astmodel.CodeGenerationContext,
++		receiver astmodel.TypeName,
++		methodName string,
++	) (*dst.FuncDecl, error) {
++		receiverIdent := r.IDFactory().CreateReceiver(receiver.Name())
++		receiverType := astmodel.NewOptionalType(receiver)
++		receiverTypeExpr, err := receiverType.AsTypeExpr(codeGenerationContext)
++		if err != nil {
++			return nil, eris.Wrap(err, "creating receiver type expression")
++		}
++
++		keys := make([]string, 0, len(fixed))
++		for k := range fixed {
++			keys = append(keys, k)
++		}
++		sort.Strings(keys)
++
++		mapType := &dst.MapType{Key: dst.NewIdent("string"), Value: dst.NewIdent("string")}
++		lit := &dst.CompositeLit{Type: mapType}
++		for _, k := range keys {
++			lit.Elts = append(lit.Elts, &dst.KeyValueExpr{
++				Key:   astbuilder.StringLiteral(k),
++				Value: astbuilder.StringLiteral(fixed[k]),
++			})
++		}
++
++		fn := &astbuilder.FuncDetails{
++			Name:          methodName,
++			ReceiverIdent: receiverIdent,
++			ReceiverType:  receiverTypeExpr,
++			Body:          astbuilder.Statements(astbuilder.Returns(lit)),
++		}
++
++		fn.AddComments("returns the fixed names of the resource's path by resource type (a pair that is no resource of its own); a name in braces is read from the spec property of that name")
++		fn.AddReturn(&dst.MapType{Key: dst.NewIdent("string"), Value: dst.NewIdent("string")})
++
++		return fn.DefineFunc(), nil
++	}
++}
+diff --git a/v2/tools/generator/internal/jsonast/swagger_type_extractor.go b/v2/tools/generator/internal/jsonast/swagger_type_extractor.go
+index cee2b11..ee1b572 100644
+--- a/v2/tools/generator/internal/jsonast/swagger_type_extractor.go
++++ b/v2/tools/generator/internal/jsonast/swagger_type_extractor.go
+@@ -901,6 +901,13 @@ func (extractor *SwaggerTypeExtractor) inferNameFromURLPath(operationPath string
+ 			expectingKind = false
+ 		} else {
+ 			// Expecting a parameter
++			// Modified by High Five Labs: a listed fixed pair's literal
++			// (threatIntelligence/main, ASO_GENERATOR_FIXED_SEGMENTS) is accepted.
++			if urlPart[0] != '{' && astmodel.IsFixedSegment(operationPath, nameParts[len(nameParts)-1]) {
++				expectingKind = true
++				continue
++			}
++
+ 			if urlPart[0] != '{' && !hardCodedNames.Contains(strings.ToLower(urlPart)) {
+ 				// Modified by High Five Labs: the last segment may be one of the
+ 				// fixed names listed in ASO_GENERATOR_FIXED_NAMES, each its own

@@ -1,0 +1,107 @@
+diff --git a/v2/tools/generator/internal/interfaces/kubernetes_resource_interface.go b/v2/tools/generator/internal/interfaces/kubernetes_resource_interface.go
+index 58e0608..965d96b 100644
+--- a/v2/tools/generator/internal/interfaces/kubernetes_resource_interface.go
++++ b/v2/tools/generator/internal/interfaces/kubernetes_resource_interface.go
+@@ -10,6 +10,7 @@ import (
+ 	"go/token"
+ 	"os"
+ 	"sort"
++	"strings"
+ 
+ 	"github.com/dave/dst"
+ 	"github.com/go-logr/logr"
+@@ -192,6 +193,20 @@ func AddKubernetesResourceInterfaceImpls(
+ 			for _, annotation := range CELValidationAnnotations(hasOwner, !nameFns.removeAzureNameProperty) {
+ 				rt = rt.WithAnnotation(annotation)
+ 			}
++			// Modified by High Five Labs: a resource whose spec Azure cannot
++			// change after create (ASO_GENERATOR_WRITE_ONCE, by ARM type) gets
++			// a write-once rule per spec property.
++			if IsWriteOnce(rt.ARMType()) {
++				var jsonNames []string
++				resolved.SpecType.Properties().ForEach(func(prop *astmodel.PropertyDefinition) {
++					if jsonName, ok := prop.JSONName(); ok {
++						jsonNames = append(jsonNames, jsonName)
++					}
++				})
++				for _, annotation := range WriteOnceAnnotations(jsonNames) {
++					rt = rt.WithAnnotation(annotation)
++				}
++			}
+ 			updatedResource = updatedResource.WithType(rt)
+ 		}
+ 	}
+@@ -872,3 +887,39 @@ func newFixedSegmentsFunction(fixed map[string]string) functions.ResourceFunctio
+ 		return fn.DefineFunc(), nil
+ 	}
+ }
++
++// IsWriteOnce reports whether armType (Microsoft.Network/networkWatchers/packetCaptures)
++// is listed in ASO_GENERATOR_WRITE_ONCE (comma separated, case insensitive):
++// a resource Azure cannot change after create, whose every spec property is
++// write-once (Modified by High Five Labs).
++func IsWriteOnce(armType string) bool {
++	for _, entry := range strings.Split(os.Getenv("ASO_GENERATOR_WRITE_ONCE"), ",") {
++		if entry = strings.TrimSpace(entry); entry != "" && strings.EqualFold(entry, armType) {
++			return true
++		}
++	}
++
++	return false
++}
++
++// WriteOnceAnnotations returns the kubebuilder markers of the CEL rules that
++// keep each of the spec properties named (by JSON name) as it was set at
++// create: neither added, removed nor changed (Modified by High Five Labs).
++// owner and azureName have their own rules (CELValidationAnnotations), and
++// operatorSpec (where ASO writes secrets and config maps) may change.
++func WriteOnceAnnotations(jsonNames []string) []string {
++	sorted := append([]string(nil), jsonNames...)
++	sort.Strings(sorted)
++
++	var result []string
++	for _, name := range sorted {
++		if name == "owner" || name == "azureName" || name == "operatorSpec" {
++			continue
++		}
++		result = append(result, fmt.Sprintf(
++			`// +kubebuilder:validation:XValidation:rule="!has(oldSelf.spec) || (has(self.spec) && has(self.spec.%[1]s) == has(oldSelf.spec.%[1]s) && (!has(self.spec.%[1]s) || self.spec.%[1]s == oldSelf.spec.%[1]s))",message="spec.%[1]s cannot be changed, added or removed after create: Azure cannot change this resource; delete the object and create it again",fieldPath=".spec.%[1]s",reason=FieldValueForbidden`,
++			name))
++	}
++
++	return result
++}
+diff --git a/v2/tools/generator/internal/interfaces/write_once_test.go b/v2/tools/generator/internal/interfaces/write_once_test.go
+new file mode 100644
+index 0000000..ac83c33
+--- /dev/null
++++ b/v2/tools/generator/internal/interfaces/write_once_test.go
+@@ -0,0 +1,28 @@
++/*
++ * Copyright (c) Microsoft Corporation.
++ * Licensed under the MIT license.
++ */
++
++package interfaces
++
++import (
++	"testing"
++
++	. "github.com/onsi/gomega"
++)
++
++// Modified by High Five Labs: the write-once rules ASO_GENERATOR_WRITE_ONCE adds.
++func Test_WriteOnceAnnotations(t *testing.T) {
++	t.Setenv("ASO_GENERATOR_WRITE_ONCE", "Microsoft.Network/networkWatchers/packetCaptures")
++	g := NewGomegaWithT(t)
++
++	g.Expect(IsWriteOnce("microsoft.network/networkwatchers/packetcaptures")).To(BeTrue())
++	g.Expect(IsWriteOnce("Microsoft.Network/networkWatchers")).To(BeFalse())
++
++	rules := WriteOnceAnnotations([]string{"target", "owner", "azureName", "operatorSpec", "filters"})
++	g.Expect(rules).To(HaveLen(2))
++	g.Expect(rules[0]).To(ContainSubstring(`fieldPath=".spec.filters"`))
++	g.Expect(rules[1]).To(ContainSubstring("has(self.spec.target) == has(oldSelf.spec.target)"))
++	g.Expect(rules[1]).To(ContainSubstring("self.spec.target == oldSelf.spec.target"))
++	g.Expect(rules[1]).To(HavePrefix("// +kubebuilder:validation:XValidation:rule="))
++}
