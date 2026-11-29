@@ -68,6 +68,8 @@ export ASO_GENERATOR_SPLIT_ONEOF="$(sed -e 's/#.*//' -e 's/[[:space:]]//g' gener
 # CEL rules on chosen kinds, for what a kind refuses outright (patch 0060;
 # generator/kind-cel-rules.txt).
 export ASO_GENERATOR_KIND_CEL_RULES="${REPO_ROOT}/generator/kind-cel-rules.txt"
+# Spec paths not read as resources (patch 0061; generator/skip-paths.txt).
+export ASO_GENERATOR_SKIP_PATHS="$(sed -e 's/#.*//' -e 's/[[:space:]]//g' generator/skip-paths.txt | grep . | paste -sd, -)"
 
 rm -rf apis/arm pkg/controllers/arm_resources_gen.go generator/reports
 mkdir -p generator/reports/fragments
