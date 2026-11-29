@@ -48,3 +48,24 @@ func TestDevTestLab(t *testing.T) {
 	put("a secret without a value", lab+"/users/u/secrets/s", `{"properties":{}}`, http.StatusBadRequest)
 	put("a secret", lab+"/users/u/secrets/s", `{"properties":{"value":"v"}}`, http.StatusCreated)
 }
+
+// A lab's policies are in its policy set default, there with the lab; a
+// policy's threshold fits its evaluator (f98).
+func TestDevTestLabPolicies(t *testing.T) {
+	a := New(func(string) bool { return true })
+	rg := "/subscriptions/" + sub1 + "/resourceGroups/dtl"
+	lab := rg + "/providers/Microsoft.DevTestLab/labs/lab"
+	a.AddResource(rg)
+	a.AddResource(lab)
+	put := func(what, path, body string, want int) {
+		t.Helper()
+		code, resp := do(t, a, http.MethodPut, path, body)
+		expect(t, what, code, resp, want)
+	}
+	put("a policy in another policy set", lab+"/policysets/other/policies/LabVmCount", `{"properties":{"factName":"LabVmCount","evaluatorType":"MaxValuePolicy","threshold":"5"}}`, http.StatusNotFound)
+	put("a policy of a missing lab", rg+"/providers/Microsoft.DevTestLab/labs/none/policysets/default/policies/LabVmCount", `{"properties":{"factName":"LabVmCount","evaluatorType":"MaxValuePolicy","threshold":"5"}}`, http.StatusNotFound)
+	put("a max value that is no number", lab+"/policysets/default/policies/LabVmCount", `{"properties":{"factName":"LabVmCount","evaluatorType":"MaxValuePolicy","threshold":"five"}}`, http.StatusBadRequest)
+	put("allowed values that are no array", lab+"/policysets/default/policies/LabVmSize", `{"properties":{"factName":"LabVmSize","evaluatorType":"AllowedValuesPolicy","threshold":"Standard_B2s"}}`, http.StatusBadRequest)
+	put("a max value", lab+"/policysets/default/policies/LabVmCount", `{"properties":{"factName":"LabVmCount","evaluatorType":"MaxValuePolicy","threshold":"5"}}`, http.StatusCreated)
+	put("allowed values", lab+"/policysets/default/policies/LabVmSize", `{"properties":{"factName":"LabVmSize","evaluatorType":"AllowedValuesPolicy","threshold":"[\"Standard_B2s\"]"}}`, http.StatusCreated)
+}

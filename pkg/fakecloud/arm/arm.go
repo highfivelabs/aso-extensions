@@ -523,6 +523,10 @@ func (a *ARM) serveResource(w http.ResponseWriter, r *http.Request, id string) {
 			writeError(w, status, code, msg)
 			return
 		}
+		if status, code, msg := a.checkPacketCapture(id, body); code != "" {
+			writeError(w, status, code, msg)
+			return
+		}
 		if status, code, msg := a.checkNetworkProfile(id, body); code != "" {
 			writeError(w, status, code, msg)
 			return
@@ -818,7 +822,7 @@ func (a *ARM) serveResource(w http.ResponseWriter, r *http.Request, id string) {
 // exists is whether a scope is there: the tenant root and a subscription
 // always are.
 func (a *ARM) exists(scope string) bool {
-	if scope == "/" || subscriptionScope.MatchString(scope) {
+	if scope == "/" || subscriptionScope.MatchString(scope) || a.isLabPolicySet(scope) {
 		return true
 	}
 	_, ok := a.resources[strings.ToLower(scope)]

@@ -4,8 +4,10 @@
 package arm
 
 import (
+	"encoding/json"
 	"net/http"
 	"regexp"
+	"strconv"
 	"strings"
 )
 
@@ -22,11 +24,16 @@ import (
 //   - a lab VM names a virtual network of its own lab that exists (404) and
 //     one of that network's lab subnets (400), and signs in with a password
 //     or, when isAuthenticationWithSshKey, an SSH key (400);
-//   - a user's secret has a value (400).
+//   - a user's secret has a value (400);
+//   - a lab's policies are in its one policy set, default, which is there
+//     with the lab and is no resource of its own (no GET or PUT; f98); a
+//     policy's threshold is a number for a MaxValuePolicy and a JSON array
+//     of values for an AllowedValuesPolicy (400), as the spec says.
 //
 // Not modelled: VMs, disks and environments being made in the lab's
 // resource group, artifacts being applied, schedules running, the lab's
-// policies, and the error codes (the fake's own).
+// policies being enforced or evaluated (evaluatePolicies), and the error
+// codes (the fake's own).
 var (
 	dtlLab           = `(?i)^(.*/providers/microsoft\.devtestlab/labs/[^/]+)`
 	dtlLabSchedule   = regexp.MustCompile(dtlLab + `/schedules/([^/]+)$`)
@@ -35,6 +42,8 @@ var (
 	dtlVirtualNet    = regexp.MustCompile(dtlLab + `/virtualnetworks/[^/]+$`)
 	dtlVirtualMach   = regexp.MustCompile(dtlLab + `/virtualmachines/[^/]+$`)
 	dtlUserSecret    = regexp.MustCompile(dtlLab + `/users/[^/]+/secrets/[^/]+$`)
+	dtlPolicySet     = regexp.MustCompile(dtlLab + `/policysets/([^/]+)$`)
+	dtlPolicy        = regexp.MustCompile(dtlLab + `/policysets/[^/]+/policies/([^/]+)$`)
 	dtlLabScheduleOK = map[string]string{"labvmsshutdown": "LabVmsShutdownTask", "labvmautostart": "LabVmsStartupTask"}
 )
 
@@ -81,6 +90,19 @@ func (a *ARM) checkDevTestLab(id string, body map[string]any) (status int, code,
 		} else if str("password") == "" {
 			return http.StatusBadRequest, "PasswordRequired", "A VM that signs in with a password needs it (password)."
 		}
+	case dtlPolicy.MatchString(id):
+		threshold := strings.TrimSpace(str("threshold"))
+		switch evaluator := str("evaluatorType"); {
+		case strings.EqualFold(evaluator, "MaxValuePolicy"):
+			if _, err := strconv.ParseFloat(threshold, 64); err != nil {
+				return http.StatusBadRequest, "InvalidPolicyThreshold", "A MaxValuePolicy's threshold is a number, not " + threshold + "."
+			}
+		case strings.EqualFold(evaluator, "AllowedValuesPolicy"):
+			var values []any
+			if err := json.Unmarshal([]byte(threshold), &values); err != nil {
+				return http.StatusBadRequest, "InvalidPolicyThreshold", "An AllowedValuesPolicy's threshold is a JSON array of values, not " + threshold + "."
+			}
+		}
 	case dtlUserSecret.MatchString(id):
 		if str("value") == "" {
 			return http.StatusBadRequest, "SecretValueRequired", "A secret needs its value."
@@ -105,4 +127,15 @@ func (a *ARM) labSubnet(vnet, subnet string) bool {
 		}
 	}
 	return false
+}
+
+// isLabPolicySet reports whether id is a lab's policy set that is there with
+// the lab: default, the only one (f98).
+func (a *ARM) isLabPolicySet(id string) bool {
+	m := dtlPolicySet.FindStringSubmatch(id)
+	if m == nil || !strings.EqualFold(m[2], "default") {
+		return false
+	}
+	_, ok := a.resources[strings.ToLower(m[1])]
+	return ok
 }
