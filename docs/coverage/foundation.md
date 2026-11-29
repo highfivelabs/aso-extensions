@@ -205,10 +205,10 @@ Generated: every resource of the two categories, by the order of the services in
 
 | Category | Services | Resources | Attributes | Official | Ours beyond | Uncovered |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| platform-foundation | 18 | 246 | 4,675 | 43.2% | 39.8% | 17.0% |
-| security-adjacent | 7 | 93 | 1,049 | 8.6% | 84.0% | 7.4% |
-| application | 35 | 823 | 14,821 | 33.1% | 41.2% | 25.8% |
-| other | 230 | 1,262 | 22,824 | 0.5% | 3.7% | 95.8% |
+| platform-foundation | 18 | 246 | 3,147 | 47.3% | 41.0% | 11.7% |
+| security-adjacent | 7 | 93 | 999 | 9.0% | 83.8% | 7.2% |
+| application | 35 | 823 | 9,670 | 38.3% | 39.6% | 22.1% |
+| other | 230 | 1,262 | 18,773 | 0.6% | 2.2% | 97.2% |
 
 ### platform-foundation: 246 resources (22 with no kind, 81 partly covered, 143 covered)
 
