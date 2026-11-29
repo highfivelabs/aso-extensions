@@ -214,8 +214,8 @@ func Classify(err error, what string) error {
 type ConnectionObject struct {
 	genruntime.ARMOwnedMetaObject
 	AzureNameValue string
-	Type       string
-	APIVersion string
+	Type           string
+	APIVersion     string
 }
 
 var _ genruntime.ARMMetaObject = ConnectionObject{}
