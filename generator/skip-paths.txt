@@ -1,0 +1,9 @@
+# Spec paths the generator does not read as resources (patch 0061,
+# ASO_GENERATOR_SKIP_PATHS), one per line, exactly as the spec writes them.
+#
+# Template deployments (docs/plan.md f99): the management group and tenant
+# PUTs take a ScopedDeployment body, the other scopes a Deployment, which
+# the generator refuses as one resource defined differently. The kind keeps
+# the /{scope} path, which reaches a management group and the tenant too.
+/providers/Microsoft.Management/managementGroups/{groupId}/providers/Microsoft.Resources/deployments/{deploymentName}
+/providers/Microsoft.Resources/deployments/{deploymentName}

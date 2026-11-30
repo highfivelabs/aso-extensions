@@ -7,6 +7,8 @@ DeploymentStackExtension: Object (0 properties)
 
 TagSetExtension: Object (0 properties)
 
+TemplateDeploymentExtension: Object (0 properties)
+
 TemplateSpecExtension: Object (0 properties)
 
 TemplateSpecsVersionExtension: Object (0 properties)

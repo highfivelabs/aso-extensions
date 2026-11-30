@@ -1,0 +1,67 @@
+diff --git a/v2/internal/util/cel/json_type_provider.go b/v2/internal/util/cel/json_type_provider.go
+index bb2993b..9e56ec1 100644
+--- a/v2/internal/util/cel/json_type_provider.go
++++ b/v2/internal/util/cel/json_type_provider.go
+@@ -127,6 +127,19 @@ func (j *jsonProvider) FindStructFieldType(structType, fieldName string) (*types
+ 		return ft, found
+ 	}
+ 
++	// Modified by High Five Labs: a property of no concrete type on its own
++	// (*v1.JSON, not in a map: a template deployment's outputs) is dyn too, so
++	// an expression reaches into its JSON as it does for map[string]v1.JSON;
++	// NativeToValue turns the value into a map. Upstream typed it as an
++	// object with no fields, and any field access failed to compile.
++	if ft.Type.Kind() == types.StructKind && ft.Type.TypeName() == typeName {
++		return &types.FieldType{
++			Type:    types.DynType,
++			IsSet:   ft.IsSet,
++			GetFrom: ft.GetFrom,
++		}, true
++	}
++
+ 	if ft.Type.IsExactType(jsonMapType) {
+ 		return &types.FieldType{
+ 			Type: types.NewMapType(types.StringType, types.DynType),
+diff --git a/v2/internal/util/cel/cel_test.go b/v2/internal/util/cel/cel_test.go
+index 3fc7aa7..33ef6ec 100644
+--- a/v2/internal/util/cel/cel_test.go
++++ b/v2/internal/util/cel/cel_test.go
+@@ -48,6 +48,7 @@ type SimpleSpec2 struct {
+ 	Location                    string                             `json:"location,omitempty"`
+ 	Owner                       *genruntime.KnownResourceReference `group:"resources.azure.com" json:"owner,omitempty" kind:"ResourceGroup"`
+ 	Untyped                     map[string]v1.JSON                 `json:"untyped,omitempty"`
++	UntypedObject               *v1.JSON                           `json:"untypedObject,omitempty"` // Modified by High Five Labs
+ 	UnderscoreField             string                             `json:"underscore_field,omitempty"`
+ 	DoubleUnderscoreField       string                             `json:"underscore__field,omitempty"`
+ 	DoubleDoubleUnderscoreField string                             `json:"underscore__field__,omitempty"`
+@@ -226,6 +227,30 @@ func Test_CompileAndRunAndCheck(t *testing.T) {
+ 			expression:  `string(self.spec.untyped.nestedStruct.mode)`, // There is no mode type
+ 			expectedErr: "failed to eval CEL expression: \"string(self.spec.untyped.nestedStruct.mode)\": no such key: mode",
+ 		},
++		{
++			// Modified by High Five Labs: a property of no concrete type on its own.
++			name: "unstructured object property access",
++			self: newSimpleResource2Customized(
++				func(r *SimpleResource2) {
++					r.Spec.UntypedObject = &v1.JSON{
++						Raw: []byte(`{"greeting": {"type": "String", "value": "hello"}, "count": {"value": 3}}`),
++					}
++				},
++			),
++			expression:  `string(self.spec.untypedObject.greeting.value)`,
++			expectedStr: "hello",
++		},
++		{
++			// Modified by High Five Labs.
++			name: "unstructured object property access, a number",
++			self: newSimpleResource2Customized(
++				func(r *SimpleResource2) {
++					r.Spec.UntypedObject = &v1.JSON{Raw: []byte(`{"count": {"value": 3}}`)}
++				},
++			),
++			expression:  `string(self.spec.untypedObject.count.value)`,
++			expectedStr: "3",
++		},
+ 		{
+ 			name: "slice comprehension",
+ 			self: newSimpleResource2Customized(

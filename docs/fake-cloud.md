@@ -786,6 +786,29 @@ upstream's); the catalog's chart tests do that.
   destination's virtual network (Azure wants the TAP's or a peered one), the
   VM sizes and NICs that can be tapped, whether Azure refuses deleting a TAP
   still named by tap configurations, and the error codes (the fake's own).
+- Template deployments (`Microsoft.Resources/deployments`, 2025-04-01;
+  `pkg/fakecloud/arm/deployments.go`). Every PUT is a run, counted per
+  deployment (`DeploymentRuns`, which the tests read to show the template
+  does not run again on a resync), and a test can set an output on a
+  record without a run (`SetDeploymentOutput`). A PUT needs a mode and exactly one of
+  `template` and `templateLink` (400 `InvalidRequestContent`); away from a
+  resource group it needs a location (400 `LocationRequired`) and may not
+  be Complete; `templateLink.id` names a template spec version the fake
+  holds (404), whose `mainTemplate` runs. The run makes each resource whose
+  type and name are literal, at a resource group (or a subscription's
+  resource groups), and keeps `outputs` (literal values; never a secure
+  output), `outputResources`, `templateHash`, `timestamp` and a
+  `correlationId` numbering the run, not the inline template. A resource
+  whose parent is missing fails the run: the record is kept as `Failed` and
+  the PUT answered 400 `DeploymentFailed` at once, where Azure accepts the
+  PUT and reports the failure through the long-running operation (so the
+  fake never shows ASO's poller on a deployment). Complete deletes the
+  group's other top-level resources. DELETE removes the record only. Not
+  modelled: the template language (expressions, parameters' use, copy
+  loops, conditions, nested and linked templates, a `templateLink.uri`,
+  which is not fetched), what-if and validate, parameters' types and Key
+  Vault references (kept as sent), the history limit of 800 per scope,
+  `onErrorDeployment`, a deployment's identity, and the other error codes.
 - Defender for Cloud governance rules (`Microsoft.Security/governanceRules`,
   2022-01-01-preview; `pkg/fakecloud/arm/governance.go`), from the spec: a
   rule's key (its name) is a GUID, its priority from 0 to 1000 and unique at

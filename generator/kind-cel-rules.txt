@@ -1,0 +1,12 @@
+# CEL rules on chosen generated kinds (patch 0060, ASO_GENERATOR_KIND_CEL_RULES):
+# a group, a kind and the kubebuilder XValidation marker's arguments. For what
+# a kind refuses outright, where ASO would have a webhook.
+#
+# Template deployments (docs/plan.md f99): no Complete mode (it deletes every
+# resource in the group the template does not name; a DeploymentStack with
+# actionOnUnmanage is the declarative form); no onErrorDeployment (it runs
+# another deployment's template, outside the spec); a location away from a
+# resource group (Azure keeps the deployment's data there).
+resources TemplateDeployment rule="!has(self.spec.properties) || !has(self.spec.properties.mode) || self.spec.properties.mode != 'Complete'",message="mode Complete is refused: it deletes every resource in the resource group the template does not name; use Incremental, or a DeploymentStack (actionOnUnmanage) to delete what leaves a template",fieldPath=".spec.properties.mode",reason=FieldValueForbidden
+resources TemplateDeployment rule="!has(self.spec.properties) || !has(self.spec.properties.onErrorDeployment)",message="onErrorDeployment is refused: it runs another deployment's template, which the object does not declare",fieldPath=".spec.properties.onErrorDeployment",reason=FieldValueForbidden
+resources TemplateDeployment rule="has(self.spec.location) || (has(self.spec.owner) && ((has(self.spec.owner.kind) && self.spec.owner.kind == 'ResourceGroup') || (has(self.spec.owner.armId) && self.spec.owner.armId.matches('(?i)/resourcegroups/[^/]+$'))))",message="location is required for a deployment at a subscription, management group or tenant (Azure keeps the deployment's data there)",fieldPath=".spec.location",reason=FieldValueRequired

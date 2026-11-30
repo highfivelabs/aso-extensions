@@ -1883,7 +1883,7 @@ Microsoft.ResourceGraph,Microsoft.ResourceGraph/offerings/queryEndpoints,5,,0,,0
 Microsoft.ResourceGraph,Microsoft.ResourceGraph/offerings/queryEndpoints/locations/activation,1,,0,,0,1,false,spec_api=2026-05-01-preview; spec-preview-only
 Microsoft.ResourceGraph,Microsoft.ResourceGraph/queries,5,,0,,0,5,false,spec_api=2024-04-01
 Microsoft.Resources,Microsoft.Resources/dataBoundaries,1,,0,,0,1,false,spec_api=2024-08-01
-Microsoft.Resources,Microsoft.Resources/deployments,30,,0,,0,30,false,spec_api=2026-06-01
+Microsoft.Resources,Microsoft.Resources/deployments,30,,0,resources.azure.hfl.dev/TemplateDeployment,30,0,false,spec_api=2026-06-01; ours_api=2025-04-01; ours-api-differs-from-spec
 Microsoft.Resources,Microsoft.Resources/deploymentScripts,22,,0,resources.azure.hfl.dev/DeploymentScript,0,22,false,spec_api=2023-08-01; ours_api=2023-08-01
 Microsoft.Resources,Microsoft.Resources/deploymentStacks,36,,0,resources.azure.hfl.dev/DeploymentStack,36,0,false,spec_api=2025-07-01; ours_api=2025-07-01
 Microsoft.Resources,Microsoft.Resources/deploymentStacksWhatIfResults,37,,0,,0,37,false,spec_api=2025-07-01

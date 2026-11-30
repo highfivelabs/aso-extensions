@@ -337,15 +337,15 @@ Generated; these cannot drift from the data.
 
 **Denominator.** 414 spec sets (303 with a stable version, 111 preview-only) were read through 1932 files: 2,424 resources in 280 services, 43,369 attributes. 330 of the resources are at a preview version only (no stable version of that file exists); 41 have no request body and so no attributes.
 
-**Result.** Official 7,120 attributes (16.4%) in 299 resources; ours beyond official 9,636 (22.2%) in 709 further resources; uncovered 26,613 (61.4%).
+**Result.** Official 7,120 attributes (16.4%) in 299 resources; ours beyond official 9,724 (22.4%) in 712 further resources; uncovered 26,525 (61.2%).
 
 **ASO.** 299 kinds in 47 API groups, read from their API types (the Go types the CRDs are generated from) and ARM wire types, one per ARM type, at the newest stable version ASO has. 299 are resources in the denominator; **unmapped: 0** (an ASO kind whose ARM type no spec read here has). In 166 of the 299 matched resources ASO's API version is not the version of the denominator (it lags, or in a few cases leads); for those the attributes are compared with the ASO version's own, so what only the newer version added counts as uncovered.
 
 **Older spec versions.** 0 resource types that ASO or we cover are not in the latest version of their spec file and were read from an older one (`not-in-latest-spec-version` in `notes`).
 
-**Tiers.** tier 1 has 17 services, 7,793 attributes, 43.0% covered by official and 34.5% more by ours; tier 2 has 18 services, 8,108 attributes, 26.5% covered by official and 49.5% more by ours; tier 3 has 245 services, 27,468 attributes, 5.9% covered by official and 10.7% more by ours.
+**Tiers.** tier 1 has 17 services, 7,793 attributes, 43.0% covered by official and 34.9% more by ours; tier 2 has 18 services, 8,108 attributes, 26.5% covered by official and 50.2% more by ours; tier 3 has 245 services, 27,468 attributes, 5.9% covered by official and 10.7% more by ours.
 
-**Categories.** platform-foundation has 18 services, 246 resources, 4,675 attributes, 43.2% covered by official and 39.8% more by ours; security-adjacent has 7 services, 93 resources, 1,049 attributes, 8.6% covered by official and 78.5% more by ours; application has 35 services, 823 resources, 14,821 attributes, 33.1% covered by official and 41.2% more by ours; other has 230 services, 1262 resources, 22,824 attributes, 0.5% covered by official and 3.7% more by ours.
+**Categories.** platform-foundation has 18 services, 246 resources, 4,675 attributes, 43.2% covered by official and 39.8% more by ours; security-adjacent has 7 services, 93 resources, 1,049 attributes, 8.6% covered by official and 84.0% more by ours; application has 35 services, 823 resources, 14,821 attributes, 33.1% covered by official and 41.2% more by ours; other has 230 services, 1262 resources, 22,824 attributes, 0.5% covered by official and 3.8% more by ours.
 
 **Ours.**
 
@@ -911,6 +911,7 @@ Generated; these cannot drift from the data.
 | `resources.azure.hfl.dev/DeploymentScript` | `Microsoft.Resources/deploymentScripts` | ARM wire type of the generated kind (`apis/arm`) |
 | `resources.azure.hfl.dev/DeploymentStack` | `Microsoft.Resources/deploymentStacks` | ARM wire type of the generated kind (`apis/arm`) |
 | `resources.azure.hfl.dev/TagSet` | `Microsoft.Resources/tags` | ARM wire type of the generated kind (`apis/arm`) |
+| `resources.azure.hfl.dev/TemplateDeployment` | `Microsoft.Resources/deployments` | ARM wire type of the generated kind (`apis/arm`) |
 | `resources.azure.hfl.dev/TemplateSpec` | `Microsoft.Resources/templateSpecs` | ARM wire type of the generated kind (`apis/arm`) |
 | `resources.azure.hfl.dev/TemplateSpecsVersion` | `Microsoft.Resources/templateSpecs/versions` | ARM wire type of the generated kind (`apis/arm`) |
 | `security.azure.hfl.dev/AdvancedThreatProtectionSetting` | `Microsoft.Security/advancedThreatProtectionSettings` | ARM wire type of the generated kind (`apis/arm`) |
@@ -931,6 +932,7 @@ Generated; these cannot drift from the data.
 | `security.azure.hfl.dev/GovernanceRule` | `Microsoft.Security/governanceRules` | ARM wire type of the generated kind (`apis/arm`) |
 | `security.azure.hfl.dev/InformationProtectionPolicy` | `Microsoft.Security/informationProtectionPolicies` | ARM wire type of the generated kind (`apis/arm`) |
 | `security.azure.hfl.dev/IotSecuritySolution` | `Microsoft.Security/iotSecuritySolutions` | ARM wire type of the generated kind (`apis/arm`) |
+| `security.azure.hfl.dev/JitNetworkAccessPolicy` | `Microsoft.Security/locations/jitNetworkAccessPolicies` | ARM wire type of the generated kind (`apis/arm`) |
 | `security.azure.hfl.dev/Pricing` | `Microsoft.Security/pricings` | ARM wire type of the generated kind (`apis/arm`) |
 | `security.azure.hfl.dev/PricingsSecurityOperator` | `Microsoft.Security/pricings/securityOperators` | ARM wire type of the generated kind (`apis/arm`) |
 | `security.azure.hfl.dev/PrivateLink` | `Microsoft.Security/privateLinks` | ARM wire type of the generated kind (`apis/arm`) |
@@ -978,6 +980,7 @@ Generated; these cannot drift from the data.
 | `securityinsights.azure.hfl.dev/SecurityMLAnalyticsSetting` | `Microsoft.SecurityInsights/securityMLAnalyticsSettings` | ARM wire type of the generated kind (`apis/arm`) |
 | `securityinsights.azure.hfl.dev/Setting` | `Microsoft.SecurityInsights/settings` | ARM wire type of the generated kind (`apis/arm`) |
 | `securityinsights.azure.hfl.dev/SourceControl` | `Microsoft.SecurityInsights/sourcecontrols` | ARM wire type of the generated kind (`apis/arm`) |
+| `securityinsights.azure.hfl.dev/ThreatIntelligenceIndicator` | `Microsoft.SecurityInsights/threatIntelligence/indicators` | ARM wire type of the generated kind (`apis/arm`) |
 | `securityinsights.azure.hfl.dev/Watchlist` | `Microsoft.SecurityInsights/watchlists` | ARM wire type of the generated kind (`apis/arm`) |
 | `securityinsights.azure.hfl.dev/WatchlistsWatchlistItem` | `Microsoft.SecurityInsights/watchlists/watchlistItems` | ARM wire type of the generated kind (`apis/arm`) |
 | `securityinsights.azure.hfl.dev/WorkspaceManagerAssignment` | `Microsoft.SecurityInsights/workspaceManagerAssignments` | ARM wire type of the generated kind (`apis/arm`) |
@@ -1206,14 +1209,14 @@ checks found:
 <!-- upjet:start -->
 | What | Count |
 | --- | ---: |
-| Kinds of ours (in the denominator) | 778 |
-| ... with an Upjet resource | 226 |
+| Kinds of ours (in the denominator) | 781 |
+| ... with an Upjet resource | 227 |
 | ... of which Upjet's maintainers have not tested (`externalnamenottested.go`) | 40 |
-| ... with none (`noUpjet` and unmatched) | 552 |
-| Upjet references on our kinds | 524 |
+| ... with none (`noUpjet` and unmatched) | 554 |
+| Upjet references on our kinds | 525 |
 | ... a Kubernetes reference here | 55 |
 | ... of which labelled from Upjet (`hack/coverage/upjet.yaml`) | 0 |
-| ... the owner (a parent or resource group) | 256 |
+| ... the owner (a parent or resource group) | 257 |
 | ... a string field here, undecided (a gap) | 0 |
 | ... a string here on purpose (`hack/coverage/upjet.yaml`, with the reason) | 2 |
 | ... by name, where ARM takes a name | 40 |
@@ -1221,11 +1224,11 @@ checks found:
 | ... no field of ours matches | 50 |
 | ... on an Upjet resource of another ARM type (its ID template differs; not applied) | 91 |
 | Kinds with at least one Upjet reference that is a reference here | 38 |
-| ID templates checked against our ARM type | 241 (agree 105, differ 39; 97 name no provider path) |
+| ID templates checked against our ARM type | 243 (agree 107, differ 39; 97 name no provider path) |
 | Sensitive overrides checked | 1 (we take in plain text, undecided: 0) |
 | Late-init ignores checked (hold: ASO never late-initializes) | 10 |
 | List map keys checked | 2 (differ 2) |
-| Hand examples of our kinds | 371 |
+| Hand examples of our kinds | 373 |
 | ... run on the fake cloud (`TestUpjetExamplesOnFake`) | 73, of 61 kinds |
-| Resources Upjet has and neither ASO nor we serve (`upjet-gaps.csv`) | 147 |
+| Resources Upjet has and neither ASO nor we serve (`upjet-gaps.csv`) | 145 |
 <!-- upjet:end -->

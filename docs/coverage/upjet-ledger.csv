@@ -555,6 +555,7 @@ recoveryservices.azure.hfl.dev/VaultsReplicationvCenter,Microsoft.RecoveryServic
 resources.azure.hfl.dev/DeploymentScript,Microsoft.Resources/deploymentScripts,conformance,azurerm_resource_deployment_script_azure_cli;azurerm_resource_deployment_script_azure_power_shell,true,2,2,0,0,0,4,0,n/a (provider)
 resources.azure.hfl.dev/DeploymentStack,Microsoft.Resources/deploymentStacks,conformance,,no Upjet resource,,,,,,,,
 resources.azure.hfl.dev/TagSet,Microsoft.Resources/tags,conformance,,no Upjet resource,,,,,,,,
+resources.azure.hfl.dev/TemplateDeployment,Microsoft.Resources/deployments,conformance,azurerm_resource_group_template_deployment;azurerm_subscription_template_deployment,true,0,1,0,0,0,2,0,agrees
 resources.azure.hfl.dev/TemplateSpec,Microsoft.Resources/templateSpecs,conformance,,no Upjet resource,,,,,,,,
 resources.azure.hfl.dev/TemplateSpecsVersion,Microsoft.Resources/templateSpecs/versions,conformance,,no Upjet resource,,,,,,,,
 security.azure.hfl.dev/AdvancedThreatProtectionSetting,Microsoft.Security/advancedThreatProtectionSettings,conformance,,no Upjet resource,,,,,,,,
