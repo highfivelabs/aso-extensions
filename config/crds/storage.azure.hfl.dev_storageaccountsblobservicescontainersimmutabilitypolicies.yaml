@@ -1,0 +1,220 @@
+---
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  annotations:
+    controller-gen.kubebuilder.io/version: v0.19.0
+  name: storageaccountsblobservicescontainersimmutabilitypolicies.storage.azure.hfl.dev
+spec:
+  group: storage.azure.hfl.dev
+  names:
+    categories:
+    - azure
+    - storage
+    - hfl
+    kind: StorageAccountsBlobServicesContainersImmutabilityPolicy
+    listKind: StorageAccountsBlobServicesContainersImmutabilityPolicyList
+    plural: storageaccountsblobservicescontainersimmutabilitypolicies
+    singular: storageaccountsblobservicescontainersimmutabilitypolicy
+  scope: Namespaced
+  versions:
+  - additionalPrinterColumns:
+    - jsonPath: .status.conditions[?(@.type=='Ready')].status
+      name: Ready
+      type: string
+    - jsonPath: .status.state
+      name: State
+      type: string
+    - jsonPath: .status.immutabilityPeriodSinceCreationInDays
+      name: Days
+      type: integer
+    - jsonPath: .status.conditions[?(@.type=='Ready')].severity
+      name: Severity
+      type: string
+    - jsonPath: .status.conditions[?(@.type=='Ready')].reason
+      name: Reason
+      type: string
+    - jsonPath: .status.conditions[?(@.type=='Ready')].message
+      name: Message
+      type: string
+    name: v20260901
+    schema:
+      openAPIV3Schema:
+        description: |-
+          StorageAccountsBlobServicesContainersImmutabilityPolicy is a blob
+          container's time-based retention policy (WORM): blobs cannot be changed or
+          deleted until they are older than the period.
+          Written by hand (docs/plan.md f96): Azure requires the policy's ETag in
+          If-Match on its DELETE and on the lock and extend actions (POST), which
+          ASO's generic reconciler never sends; a locked policy takes no PUT and
+          cannot be deleted. Reconciled on ASO's generic reconciler with ASO's ARM
+          connection, with the credential ASO picks for the object.
+
+          Locking (spec.locked) is irreversible: a locked policy can only be
+          extended (a longer period), never shortened, unlocked or deleted, and a
+          container holding blobs under it, and so its storage account, cannot be
+          deleted until they have all expired. Deleting the object of a locked
+          policy is refused until it carries
+          serviceoperator.azure.com/reconcile-policy: detach-on-delete.
+          - ARM URI: /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Storage/storageAccounts/{accountName}/blobServices/default/containers/{containerName}/immutabilityPolicies/default
+          - Spec: specification/storage, stable/2026-09-01 (BlobContainers_CreateOrUpdateImmutabilityPolicy)
+        properties:
+          apiVersion:
+            description: |-
+              APIVersion defines the versioned schema of this representation of an object.
+              Servers should convert recognized schemas to the latest internal value, and
+              may reject unrecognized values.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
+            type: string
+          kind:
+            description: |-
+              Kind is a string value representing the REST resource this object represents.
+              Servers may infer this from the endpoint the client submits requests to.
+              Cannot be updated.
+              In CamelCase.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
+            type: string
+          metadata:
+            type: object
+          spec:
+            properties:
+              allowProtectedAppendWrites:
+                default: false
+                description: |-
+                  AllowProtectedAppendWrites: new blocks may be appended to append
+                  blobs (existing ones stay protected). Cannot change once locked.
+                type: boolean
+              allowProtectedAppendWritesAll:
+                default: false
+                description: |-
+                  AllowProtectedAppendWritesAll: new blocks may be appended to append
+                  and block blobs. Mutually exclusive with allowProtectedAppendWrites.
+                  Cannot change once locked.
+                type: boolean
+              immutabilityPeriodSinceCreationInDays:
+                description: |-
+                  ImmutabilityPeriodSinceCreationInDays: how long, in days from its
+                  creation, a blob cannot be changed or deleted. Once locked it can
+                  only grow (Azure's extend).
+                minimum: 1
+                type: integer
+              locked:
+                default: false
+                description: |-
+                  Locked: lock the policy (Azure's lock action). IRREVERSIBLE: a locked
+                  policy can never be unlocked, shortened or deleted, only extended,
+                  and its container and storage account cannot be deleted while blobs
+                  under it have not expired. Test with locked false first.
+                type: boolean
+              owner:
+                description: |-
+                  Owner: the blob container. Owner is expected to be a reference to a
+                  storage.azure.com/StorageAccountsBlobServicesContainer resource, or
+                  an ARM ID of a container.
+                properties:
+                  armId:
+                    pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                    type: string
+                  name:
+                    description: This is the name of the Kubernetes resource to reference.
+                    type: string
+                type: object
+                x-kubernetes-validations:
+                - message: set exactly one of name and armId
+                  rule: has(self.name) != has(self.armId)
+            required:
+            - immutabilityPeriodSinceCreationInDays
+            - owner
+            type: object
+            x-kubernetes-validations:
+            - message: owner is immutable
+              rule: self.owner == oldSelf.owner
+            - message: allowProtectedAppendWrites and allowProtectedAppendWritesAll
+                are mutually exclusive
+              rule: '!(self.allowProtectedAppendWrites && self.allowProtectedAppendWritesAll)'
+            - message: a locked immutability policy cannot be unlocked
+              rule: '!oldSelf.locked || self.locked'
+            - message: 'a locked immutability policy can only be extended: its period
+                cannot shorten and its append-write settings cannot change'
+              rule: '!oldSelf.locked || (self.immutabilityPeriodSinceCreationInDays
+                >= oldSelf.immutabilityPeriodSinceCreationInDays && self.allowProtectedAppendWrites
+                == oldSelf.allowProtectedAppendWrites && self.allowProtectedAppendWritesAll
+                == oldSelf.allowProtectedAppendWritesAll)'
+          status:
+            description: |-
+              StorageAccountsBlobServicesContainersImmutabilityPolicy_STATUS is the
+              policy as Azure reports it.
+            properties:
+              allowProtectedAppendWrites:
+                description: 'AllowProtectedAppendWrites: as Azure holds it.'
+                type: boolean
+              allowProtectedAppendWritesAll:
+                description: 'AllowProtectedAppendWritesAll: as Azure holds it.'
+                type: boolean
+              conditions:
+                description: 'Conditions: The observed state of the resource'
+                items:
+                  description: Condition defines an extension to status (an observation)
+                    of a resource
+                  properties:
+                    lastTransitionTime:
+                      description: LastTransitionTime is the last time the condition
+                        transitioned from one status to another.
+                      format: date-time
+                      type: string
+                    message:
+                      description: Message is a human readable message indicating
+                        details about the transition. This field may be empty.
+                      type: string
+                    observedGeneration:
+                      description: |-
+                        ObservedGeneration is the .metadata.generation that the condition was set based upon. For instance, if
+                        .metadata.generation is currently 12, but the .status.condition[x].observedGeneration is 9, the condition is out of date
+                        with respect to the current state of the instance.
+                      format: int64
+                      type: integer
+                    reason:
+                      description: |-
+                        Reason for the condition's last transition.
+                        Reasons are upper CamelCase (PascalCase) with no spaces. A reason is always provided, this field will not be empty.
+                      type: string
+                    severity:
+                      description: |-
+                        Severity with which to treat failures of this type of condition.
+                        For conditions which have positive polarity (Status == True is their normal/healthy state), this will be omitted when Status == True
+                        For conditions which have negative polarity (Status == False is their normal/healthy state), this will be omitted when Status == False.
+                        This is omitted in all cases when Status == Unknown
+                      type: string
+                    status:
+                      description: Status of the condition, one of True, False, or
+                        Unknown.
+                      type: string
+                    type:
+                      description: Type of condition.
+                      type: string
+                  required:
+                  - lastTransitionTime
+                  - reason
+                  - status
+                  - type
+                  type: object
+                type: array
+              etag:
+                description: 'Etag: the policy''s ETag, as Azure last reported it.'
+                type: string
+              id:
+                description: 'Id: the policy''s ARM ID.'
+                type: string
+              immutabilityPeriodSinceCreationInDays:
+                description: 'ImmutabilityPeriodSinceCreationInDays: the period Azure
+                  holds.'
+                type: integer
+              state:
+                description: 'State: Unlocked or Locked.'
+                type: string
+            type: object
+        type: object
+    served: true
+    storage: true
+    subresources:
+      status: {}
