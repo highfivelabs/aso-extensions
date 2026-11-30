@@ -563,6 +563,7 @@ resources:
 - resources.azure.hfl.dev_deploymentscripts.yaml
 - resources.azure.hfl.dev_deploymentstacks.yaml
 - resources.azure.hfl.dev_tagsets.yaml
+- resources.azure.hfl.dev_templatedeployments.yaml
 - resources.azure.hfl.dev_templatespecs.yaml
 - resources.azure.hfl.dev_templatespecsversions.yaml
 - security.azure.hfl.dev_advancedthreatprotectionsettings.yaml

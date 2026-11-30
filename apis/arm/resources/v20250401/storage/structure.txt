@@ -34,5 +34,300 @@ TagSet: Resource
     │   └── PropertyBag: genruntime.PropertyBag
     └── Type: *string
 
+TemplateDeployment: Resource
+├── Spec: Object (9 properties)
+│   ├── AzureName: string
+│   ├── Identity: *Object (3 properties)
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   ├── Type: *string
+│   │   └── UserAssignedIdentities: Object (2 properties)[]
+│   │       ├── PropertyBag: genruntime.PropertyBag
+│   │       └── Reference: genruntime.ResourceReference
+│   ├── Location: *string
+│   ├── OperatorSpec: *Object (3 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── OriginalVersion: string
+│   ├── Owner: *genruntime.ArbitraryOwnerReference
+│   ├── Properties: *Object (13 properties)
+│   │   ├── DebugSetting: *Object (2 properties)
+│   │   │   ├── DetailLevel: *string
+│   │   │   └── PropertyBag: genruntime.PropertyBag
+│   │   ├── ExpressionEvaluationOptions: *Object (2 properties)
+│   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   └── Scope: *string
+│   │   ├── ExtensionConfigs: map[string]map[string]Object (3 properties)
+│   │   │   ├── KeyVaultReference: *Object (4 properties)
+│   │   │   │   ├── KeyVault: *Object (2 properties)
+│   │   │   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   │   │   └── Reference: *genruntime.ResourceReference
+│   │   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   │   ├── SecretName: *string
+│   │   │   │   └── SecretVersion: *string
+│   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   └── Value: *v1.JSON
+│   │   ├── ExternalInputDefinitions: map[string]Object (3 properties)
+│   │   │   ├── Config: *v1.JSON
+│   │   │   ├── Kind: *string
+│   │   │   └── PropertyBag: genruntime.PropertyBag
+│   │   ├── ExternalInputs: map[string]Object (2 properties)
+│   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   └── Value: *v1.JSON
+│   │   ├── Mode: *string
+│   │   ├── OnErrorDeployment: *Object (3 properties)
+│   │   │   ├── DeploymentName: *string
+│   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   └── Type: *string
+│   │   ├── Parameters: map[string]Object (4 properties)
+│   │   │   ├── Expression: *string
+│   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   ├── Reference: *Object (4 properties)
+│   │   │   │   ├── KeyVault: *Object (2 properties)
+│   │   │   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   │   │   └── Reference: *genruntime.ResourceReference
+│   │   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   │   ├── SecretName: *string
+│   │   │   │   └── SecretVersion: *string
+│   │   │   └── Value: *v1.JSON
+│   │   ├── ParametersLink: *Object (3 properties)
+│   │   │   ├── ContentVersion: *string
+│   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   └── Uri: *string
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   ├── Template: *v1.JSON
+│   │   ├── TemplateLink: *Object (6 properties)
+│   │   │   ├── ContentVersion: *string
+│   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   ├── QueryString: *string
+│   │   │   ├── Reference: *genruntime.ResourceReference
+│   │   │   ├── RelativePath: *string
+│   │   │   └── Uri: *string
+│   │   └── ValidationLevel: *string
+│   ├── PropertyBag: genruntime.PropertyBag
+│   └── Tags: map[string]string
+└── Status: Object (9 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── Id: *string
+    ├── Location: *string
+    ├── Name: *string
+    ├── Properties: *Object (21 properties)
+    │   ├── CorrelationId: *string
+    │   ├── DebugSetting: *Object (2 properties)
+    │   │   ├── DetailLevel: *string
+    │   │   └── PropertyBag: genruntime.PropertyBag
+    │   ├── Dependencies: Object (5 properties)[]
+    │   │   ├── DependsOn: Object (4 properties)[]
+    │   │   │   ├── Id: *string
+    │   │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   │   ├── ResourceName: *string
+    │   │   │   └── ResourceType: *string
+    │   │   ├── Id: *string
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   ├── ResourceName: *string
+    │   │   └── ResourceType: *string
+    │   ├── Diagnostics: Object (6 properties)[]
+    │   │   ├── AdditionalInfo: Object (3 properties)[]
+    │   │   │   ├── Info: map[string]v1.JSON
+    │   │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   │   └── Type: *string
+    │   │   ├── Code: *string
+    │   │   ├── Level: *string
+    │   │   ├── Message: *string
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   └── Target: *string
+    │   ├── Duration: *string
+    │   ├── Error: *Object (6 properties)
+    │   │   ├── AdditionalInfo: Object (3 properties)[]
+    │   │   │   ├── Info: map[string]v1.JSON
+    │   │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   │   └── Type: *string
+    │   │   ├── Code: *string
+    │   │   ├── Details: Object (5 properties)[]
+    │   │   │   ├── AdditionalInfo: Object (3 properties)[]
+    │   │   │   │   ├── Info: map[string]v1.JSON
+    │   │   │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   │   │   └── Type: *string
+    │   │   │   ├── Code: *string
+    │   │   │   ├── Message: *string
+    │   │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   │   └── Target: *string
+    │   │   ├── Message: *string
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   └── Target: *string
+    │   ├── Extensions: Object (6 properties)[]
+    │   │   ├── Alias: *string
+    │   │   ├── Config: map[string]Object (4 properties)
+    │   │   │   ├── KeyVaultReference: *Object (4 properties)
+    │   │   │   │   ├── KeyVault: *Object (2 properties)
+    │   │   │   │   │   ├── Id: *string
+    │   │   │   │   │   └── PropertyBag: genruntime.PropertyBag
+    │   │   │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   │   │   ├── SecretName: *string
+    │   │   │   │   └── SecretVersion: *string
+    │   │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   │   ├── Type: *string
+    │   │   │   └── Value: *v1.JSON
+    │   │   ├── ConfigId: *string
+    │   │   ├── Name: *string
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   └── Version: *string
+    │   ├── Mode: *string
+    │   ├── OnErrorDeployment: *Object (4 properties)
+    │   │   ├── DeploymentName: *string
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   ├── ProvisioningState: *string
+    │   │   └── Type: *string
+    │   ├── OutputResources: Object (6 properties)[]
+    │   │   ├── APIVersion: *string
+    │   │   ├── Extension: *Object (6 properties)
+    │   │   │   ├── Alias: *string
+    │   │   │   ├── Config: map[string]Object (4 properties)
+    │   │   │   │   ├── KeyVaultReference: *Object (4 properties)
+    │   │   │   │   │   ├── KeyVault: *Object (2 properties)
+    │   │   │   │   │   │   ├── Id: *string
+    │   │   │   │   │   │   └── PropertyBag: genruntime.PropertyBag
+    │   │   │   │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   │   │   │   ├── SecretName: *string
+    │   │   │   │   │   └── SecretVersion: *string
+    │   │   │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   │   │   ├── Type: *string
+    │   │   │   │   └── Value: *v1.JSON
+    │   │   │   ├── ConfigId: *string
+    │   │   │   ├── Name: *string
+    │   │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   │   └── Version: *string
+    │   │   ├── Id: *string
+    │   │   ├── Identifiers: *v1.JSON
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   └── ResourceType: *string
+    │   ├── Outputs: *v1.JSON
+    │   ├── Parameters: *v1.JSON
+    │   ├── ParametersLink: *Object (3 properties)
+    │   │   ├── ContentVersion: *string
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   └── Uri: *string
+    │   ├── PropertyBag: genruntime.PropertyBag
+    │   ├── Providers: Object (7 properties)[]
+    │   │   ├── Id: *string
+    │   │   ├── Namespace: *string
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   ├── ProviderAuthorizationConsentState: *string
+    │   │   ├── RegistrationPolicy: *string
+    │   │   ├── RegistrationState: *string
+    │   │   └── ResourceTypes: Object (11 properties)[]
+    │   │       ├── Aliases: Object (7 properties)[]
+    │   │       │   ├── DefaultMetadata: *Object (3 properties)
+    │   │       │   │   ├── Attributes: *string
+    │   │       │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │       │   │   └── Type: *string
+    │   │       │   ├── DefaultPath: *string
+    │   │       │   ├── DefaultPattern: *Object (4 properties)
+    │   │       │   │   ├── Phrase: *string
+    │   │       │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │       │   │   ├── Type: *string
+    │   │       │   │   └── Variable: *string
+    │   │       │   ├── Name: *string
+    │   │       │   ├── Paths: Object (5 properties)[]
+    │   │       │   │   ├── ApiVersions: string[]
+    │   │       │   │   ├── Metadata: *Object (3 properties)
+    │   │       │   │   │   ├── Attributes: *string
+    │   │       │   │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │       │   │   │   └── Type: *string
+    │   │       │   │   ├── Path: *string
+    │   │       │   │   ├── Pattern: *Object (4 properties)
+    │   │       │   │   │   ├── Phrase: *string
+    │   │       │   │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │       │   │   │   ├── Type: *string
+    │   │       │   │   │   └── Variable: *string
+    │   │       │   │   └── PropertyBag: genruntime.PropertyBag
+    │   │       │   ├── PropertyBag: genruntime.PropertyBag
+    │   │       │   └── Type: *string
+    │   │       ├── ApiProfiles: Object (3 properties)[]
+    │   │       │   ├── APIVersion: *string
+    │   │       │   ├── ProfileVersion: *string
+    │   │       │   └── PropertyBag: genruntime.PropertyBag
+    │   │       ├── ApiVersions: string[]
+    │   │       ├── Capabilities: *string
+    │   │       ├── DefaultApiVersion: *string
+    │   │       ├── LocationMappings: Object (4 properties)[]
+    │   │       │   ├── ExtendedLocations: string[]
+    │   │       │   ├── Location: *string
+    │   │       │   ├── PropertyBag: genruntime.PropertyBag
+    │   │       │   └── Type: *string
+    │   │       ├── Locations: string[]
+    │   │       ├── Properties: map[string]string
+    │   │       ├── PropertyBag: genruntime.PropertyBag
+    │   │       ├── ResourceType: *string
+    │   │       └── ZoneMappings: Object (3 properties)[]
+    │   │           ├── Location: *string
+    │   │           ├── PropertyBag: genruntime.PropertyBag
+    │   │           └── Zones: string[]
+    │   ├── ProvisioningState: *string
+    │   ├── TemplateHash: *string
+    │   ├── TemplateLink: *Object (6 properties)
+    │   │   ├── ContentVersion: *string
+    │   │   ├── Id: *string
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   ├── QueryString: *string
+    │   │   ├── RelativePath: *string
+    │   │   └── Uri: *string
+    │   ├── Timestamp: *string
+    │   ├── ValidatedResources: Object (6 properties)[]
+    │   │   ├── APIVersion: *string
+    │   │   ├── Extension: *Object (6 properties)
+    │   │   │   ├── Alias: *string
+    │   │   │   ├── Config: map[string]Object (4 properties)
+    │   │   │   │   ├── KeyVaultReference: *Object (4 properties)
+    │   │   │   │   │   ├── KeyVault: *Object (2 properties)
+    │   │   │   │   │   │   ├── Id: *string
+    │   │   │   │   │   │   └── PropertyBag: genruntime.PropertyBag
+    │   │   │   │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   │   │   │   ├── SecretName: *string
+    │   │   │   │   │   └── SecretVersion: *string
+    │   │   │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   │   │   ├── Type: *string
+    │   │   │   │   └── Value: *v1.JSON
+    │   │   │   ├── ConfigId: *string
+    │   │   │   ├── Name: *string
+    │   │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   │   └── Version: *string
+    │   │   ├── Id: *string
+    │   │   ├── Identifiers: *v1.JSON
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   └── ResourceType: *string
+    │   └── ValidationLevel: *string
+    ├── PropertyBag: genruntime.PropertyBag
+    ├── SystemData: *Object (7 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *string
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   ├── LastModifiedByType: *string
+    │   └── PropertyBag: genruntime.PropertyBag
+    ├── Tags: map[string]string
+    └── Type: *string
+
+augmentConversionForDeploymentExtensionConfigItem: Interface
+
+augmentConversionForDeploymentExtensionConfigItem_STATUS: Interface
+
+augmentConversionForDeploymentExternalInput: Interface
+
+augmentConversionForDeploymentExternalInputDefinition: Interface
+
+augmentConversionForDeploymentParameter: Interface
+
+augmentConversionForErrorAdditionalInfo_STATUS: Interface
+
+augmentConversionForKeyVaultParameterReference: Interface
+
+augmentConversionForKeyVaultParameterReference_STATUS: Interface
+
+augmentConversionForKeyVaultReference: Interface
+
+augmentConversionForKeyVaultReference_STATUS: Interface
+
 augmentConversionForSystemData_STATUS: Interface
 

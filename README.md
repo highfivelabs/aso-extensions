@@ -48,7 +48,7 @@ Not affiliated with or endorsed by Microsoft.
 | `network.azure.hfl.dev/v20260301` `NetworkManagersConnectivityConfiguration`, `NetworkManagersSecurityAdminConfiguration`, `NetworkManagersSecurityAdminRuleCollection`, `NetworkManagersSecurityAdminRule`, `NetworkManagersSecurityUserConfiguration`, `NetworkManagersSecurityUserRuleCollection`, `NetworkManagersSecurityUserRule` | Virtual Network Manager configurations: mesh or hub-and-spoke connectivity for network groups (the hub a virtual network or Virtual WAN hub by reference), security admin rules (each either `adminRule`, a custom rule, or `defaultAdminRule`) and security user rules, in rule collections that apply to network groups by reference. Owned by the network manager or their parent; generated | ours; no ASO issue or pull request |
 | `security.azure.hfl.dev` `Pricing`, `DefenderForStorageSetting`, `SecurityContact`, `Setting`, `AutoProvisioningSetting`, `WorkspaceSetting`, `AdvancedThreatProtectionSetting`, `ServerVulnerabilityAssessmentsSetting`, `SecurityStandard`, `StandardAssignment`, `CustomRecommendation`, `Automation`, `SecurityConnector`, `SecurityConnectorsDevOpsConfiguration`, `SecurityConnectorsDevOpsAzureDevOpsOrg`, `SecurityConnectorsDevOpsAzureDevOpsProject`, `SecurityConnectorsDevOpsAzureDevOpsRepo` | Microsoft Defender for Cloud: the Defender plans of a subscription, Defender for Storage on a storage account, security contacts, integrations (MCAS, WDATP, Sentinel), auto-provisioning, the workspace Defender reports to, threat protection settings, server vulnerability assessment, security standards with their assignments and custom recommendations, workflow automations, and multicloud/DevOps security connectors with their DevOps configuration and Azure DevOps org/project/repo hierarchy (the org, project and repo have no ARM DELETE: detach on delete); ASO has none; extension resources owned by a subscription's ARM ID or any resource (an automation or connector by a resource group); generated over ten API versions, each resource at its newest (generator patch 0010) | ours; `DefenderForStorageSetting` copied from open ASO PR #5783, the rest in no release, `main` or open pull request (2026-11-11, 2026-11-17). `Pricing` has a live test at the sandbox subscription, pending a run (`TestLiveDefenderPlan`: the Key Vault plan switched and put back) |
 | `securityinsights.azure.hfl.dev/v20250901` `OnboardingState`, `AlertRule`, `AlertRulesAction`, `AutomationRule`, `DataConnector`, `DataConnectorDefinition`, `ContentPackage`, `ContentTemplate`, `SecurityMLAnalyticsSetting`, `Watchlist`, `WatchlistsWatchlistItem` | Microsoft Sentinel on a Log Analytics workspace: onboarding, analytics rules (Fusion, Microsoft security incident creation, scheduled) and their playbook actions, automation rules, data connectors and connector definitions, content packages and templates, ML analytics settings, watchlists and their items; ASO has none; extension resources owned by ASO's `Workspace` or its ARM ID, the actions and items by their parent (generator patch 0012) | ours; none in a release, `main` or an open pull request (2026-11-11) |
-| `resources.azure.hfl.dev` `TemplateSpec`, `TemplateSpecsVersion`, `DeploymentScript`, `DeploymentStack`; `authorization.azure.hfl.dev` `PolicyDefinitionsVersion`, `PolicySetDefinitionsVersion`, `PolicyVariable`, `ResourceManagementPrivateLink`, `PrivateLinkAssociation`; `costmanagement.azure.hfl.dev` `ScheduledAction`; `management.azure.hfl.dev` `ServiceGroup` | the rest of governance: template specs and their versions, deployment scripts (PowerShell or CLI), deployment stacks (at a management group, subscription or resource group), policy definition and set definition versions, policy variables, Resource Manager private links and their management group associations, cost scheduled actions (alerts and emailed views), service groups; ASO has none | ours; none in a release, `main` or an open pull request (2026-11-11) |
+| `resources.azure.hfl.dev` `TemplateSpec`, `TemplateSpecsVersion`, `DeploymentScript`, `DeploymentStack`, `TemplateDeployment`; `authorization.azure.hfl.dev` `PolicyDefinitionsVersion`, `PolicySetDefinitionsVersion`, `PolicyVariable`, `ResourceManagementPrivateLink`, `PrivateLinkAssociation`; `costmanagement.azure.hfl.dev` `ScheduledAction`; `management.azure.hfl.dev` `ServiceGroup` | the rest of governance: template specs and their versions, deployment scripts (PowerShell or CLI), deployment stacks (at a management group, subscription or resource group), template deployments (one run of a template per change of the spec, at a resource group, subscription, management group or the tenant; guardrails below), policy definition and set definition versions, policy variables, Resource Manager private links and their management group associations, cost scheduled actions (alerts and emailed views), service groups; ASO has none | ours; none in a release, `main` or an open pull request (2026-11-11) |
 | `subscription.azure.hfl.dev/v20211001` `SubscriptionTenantPolicy`; `authorization.azure.hfl.dev/v20211201preview` `AccessReviewScheduleDefinition`, `AccessReviewHistoryDefinition`, `AccessReviewScheduleSetting`; `costmanagement.azure.hfl.dev/v20260601` `Setting` | the tenant's policy on subscriptions moving into or out of it (block leaving, block entering, exempted principals; a tenant singleton, never deleted: detach-on-delete); access reviews of Azure role assignments at a subscription or below (schedule definitions with reviewers, recurrence and default decision; history report definitions; the scope's default review settings, never deleted), a definition's GUID name defaulted as a PIM request's; Cost Management tag inheritance at a subscription or billing scope. ASO has none | ours; none in a release, `main` or an open pull request (2026-11-23). `SubscriptionTenantPolicy` is **fake-only**: it changes the whole tenant, so it is never live-tested (`docs/plan.md` §8 Q15). The access review kinds and `Setting` have live tests at the sandbox subscription, pending a run and the role the builder assigns (`docs/live-runs.md`, "The subscription roles") |
 | `network.azure.hfl.dev/v20260301` `NetworkWatchersConnectionMonitor`, `ApplicationSecurityGroupsAddressPrefixSet`, `FirewallPoliciesRuleCollectionGroupDraft` | Network Watcher connection monitors (reachability and latency tests between endpoints such as a VM, a subnet or an address, written to a Log Analytics workspace), address prefix sets of an application security group (CIDRs an NSG rule can name through the group), and a firewall rule collection group's draft (rules staged before the policy's draft is deployed); owned by ASO's `NetworkWatcher`, `ApplicationSecurityGroup` and `FirewallPoliciesRuleCollectionGroup`. ASO has none | ours; none in a release, `main` or an open pull request (2026-11-23); not live-tested |
 | `network.azure.hfl.dev/v20260301` `VirtualNetworkTap`, `NetworkInterfacesTapConfiguration` | virtual network TAP: a TAP that mirrors a NIC's traffic, over VXLAN, to a collector NIC's IP configuration or an internal load balancer's frontend IP configuration (by ARM ID), and the tap configuration on ASO's `NetworkInterface` that sends that NIC's traffic to it (the TAP by object or ARM ID). Owned by ASO's `ResourceGroup` and `NetworkInterface`; generated | ours; none in a release, `main` or an open pull request (2026-11-24); `TestLiveVirtualNetworkTap` pending |
@@ -127,13 +127,13 @@ The purple bar is Terraform's `azurerm` provider beside them, an estimate: the s
 | platform-foundation | 18 | 246 | 43.2% | 39.8% | 17.0% | ~18.7% |
 | security-adjacent | 7 | 93 | 8.6% | 84.0% | 7.4% | ~11.1% |
 | application | 35 | 823 | 33.1% | 41.2% | 25.7% | ~11.3% |
-| other | 230 | 1,262 | 0.5% | 3.7% | 95.8% | ~3.9% |
+| other | 230 | 1,262 | 0.5% | 3.8% | 95.7% | ~3.9% |
 
 ![Coverage by tier](docs/coverage/bars/_tiers.svg)
 
 | Tier | Services | Official | Ours beyond | Uncovered | Terraform (estimate) |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| 1 | 17 | 43.0% | 34.4% | 22.6% | ~13.8% |
+| 1 | 17 | 43.0% | 34.8% | 22.2% | ~13.8% |
 | 2 | 18 | 26.5% | 50.3% | 23.1% | ~8.2% |
 | 3 | 245 | 5.9% | 10.7% | 83.4% | ~6.6% |
 
@@ -145,7 +145,7 @@ By service, tier first and then attributes covered (every tier 1 and 2 service, 
 | 1 | `Microsoft.Subscription` | platform-foundation | ![Microsoft.Subscription](docs/coverage/bars/Microsoft.Subscription.svg) | 60.0% | 20.0% | 20.0% | ~13.3% |
 | 1 | `Microsoft.Authorization` | platform-foundation | ![Microsoft.Authorization](docs/coverage/bars/Microsoft.Authorization.svg) | 5.9% | 76.4% | 17.7% | ~25.2% |
 | 1 | `Microsoft.PolicyInsights` | platform-foundation | ![Microsoft.PolicyInsights](docs/coverage/bars/Microsoft.PolicyInsights.svg) | 0.0% | 94.4% | 5.6% | ~27.8% |
-| 1 | `Microsoft.Resources` | platform-foundation | ![Microsoft.Resources](docs/coverage/bars/Microsoft.Resources.svg) | 2.1% | 34.7% | 63.2% | ~12.5% |
+| 1 | `Microsoft.Resources` | platform-foundation | ![Microsoft.Resources](docs/coverage/bars/Microsoft.Resources.svg) | 2.1% | 55.6% | 42.4% | ~12.5% |
 | 1 | `Microsoft.Consumption` | platform-foundation | ![Microsoft.Consumption](docs/coverage/bars/Microsoft.Consumption.svg) | 0.0% | 100.0% | 0.0% | ~92.3% |
 | 1 | `Microsoft.CostManagement` | platform-foundation | ![Microsoft.CostManagement](docs/coverage/bars/Microsoft.CostManagement.svg) | 0.0% | 59.8% | 40.2% | ~27.6% |
 | 1 | `Microsoft.Insights` | platform-foundation | ![Microsoft.Insights](docs/coverage/bars/Microsoft.Insights.svg) | 72.5% | 17.8% | 9.8% | ~33.3% |
@@ -227,7 +227,7 @@ resource and whether its maintainers tested it); the Upjet facts and what
 they found are in [docs/coverage/README.md, "Upjet"](docs/coverage/README.md#upjet).
 
 <!-- upjet-summary:start -->
-226 of our 780 kinds have an Upjet resource (40 of them untested by Upjet's maintainers); 73 Upjet hand examples run on the fake cloud for 61 kinds; 59 of Upjet's references on our kinds are references here and 268 are the owner, 2 are strings here (2 kept on purpose); 147 resources Upjet has are served neither by ASO nor here ([`upjet-gaps.csv`](docs/coverage/upjet-gaps.csv)).
+227 of our 781 kinds have an Upjet resource (40 of them untested by Upjet's maintainers); 73 Upjet hand examples run on the fake cloud for 61 kinds; 59 of Upjet's references on our kinds are references here and 269 are the owner, 2 are strings here (2 kept on purpose); 145 resources Upjet has are served neither by ASO nor here ([`upjet-gaps.csv`](docs/coverage/upjet-gaps.csv)).
 <!-- upjet-summary:end -->
 
 ## Where it sits
@@ -440,6 +440,56 @@ ConfigMaps need no component: the default install lets the manager create
 and update them, so a kind's `operatorSpec.configMaps` and
 `configMapExpressions` (a policy assignment's identity principal, say) are
 written as ASO writes them, owned by the object.
+
+### Template deployments
+
+**Prefer a `DeploymentStack`.** A stack is the declarative form of a
+template: Azure tracks the resources it makes and deletes or detaches them
+when they leave the template (`actionOnUnmanage`), with deny settings. A
+`TemplateDeployment` (`Microsoft.Resources/deployments`, Terraform's
+`azurerm_resource_group_template_deployment` and
+`azurerm_subscription_template_deployment`) is one run of a template, for
+what a stack cannot do. Its guardrails (`docs/plan.md` f99):
+
+- **The template runs once per change of the spec.** A deployment's PUT
+  runs its template, and ASO PUTs on every resync. Each PUT tags the
+  deployment record with a hash of the spec (`aso-extensions-spec`; the
+  spec without `operatorSpec`); once the record holds a finished run of
+  that spec, succeeded or failed, the resync, a restart of the manager, a
+  record pruned from the history (Azure keeps 800 per scope) and an object
+  made again with the same spec (after `detach-on-delete`, a migration or
+  a restore) send no PUT. To run the same template again, change the spec:
+  a tag such as `rerun: "2"` is enough. An annotation is not, nor is a
+  change to `operatorSpec`.
+- **A failed run is not retried.** `DeploymentFailed` and a template Azure
+  refuses at validation are fatal on the Ready condition; the run waits for
+  a spec change. Throttling, conflicts and server errors at submission
+  still retry. While `reconcile-policy: skip` is set, ASO marks the object
+  Ready from the record, failed or not.
+- **No `mode: Complete`, no `onErrorDeployment`.** The CRD refuses both.
+  Complete deletes every resource in the resource group that the template
+  does not name; onErrorDeployment runs another deployment's template.
+- **Deleting the object deletes the record only.** The resources the run
+  made stay in Azure; `reconcile-policy: detach-on-delete` keeps the record
+  too. To delete what a template made, use a `DeploymentStack`.
+- **The template is free-form.** `template` (inline JSON) or
+  `templateLink.reference` (a `TemplateSpecsVersion`, by object or ARM ID);
+  a `templateLink.uri` can change without the spec changing, so it does
+  not run again by itself. `parameters` are plain text in the object and in
+  the deployment's history: give a secret as a Key Vault reference
+  (`reference.keyVault.reference`, `secretName`). `debugSetting` writes
+  the request and response, parameters included, into the deployment's
+  operations.
+- **Outputs** are written on every reconcile, a run or not, so a ConfigMap
+  or Secret that could not be written after a run is written later without
+  running the template again. They are in `status.properties.outputs` (secure outputs never are;
+  Azure does not return them), and into a ConfigMap or Secret with
+  `operatorSpec.configMapExpressions` or `secretExpressions`, for example
+  `value: string(self.status.properties.outputs.endpoint.value)` (patch
+  0062 lets a CEL expression reach into a free-form status property).
+- A location is required away from a resource group (a subscription, a
+  management group, the tenant): Azure keeps the deployment's data there.
+  Two objects with the same name at the same scope are the same deployment.
 
 ## Developing it
 

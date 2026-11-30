@@ -246,3 +246,5 @@ augmentConversionForErrorDetail_STATUS_Unrolled: Interface
 
 augmentConversionForSystemData_STATUS: Interface
 
+augmentConversionForUserAssignedIdentityDetails: Interface
+
