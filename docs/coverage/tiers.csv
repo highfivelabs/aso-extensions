@@ -1,4 +1,4 @@
-tier,services,attributes_total,attributes_official,attributes_ours_beyond,attributes_uncovered,pct_official,pct_ours_beyond,pct_uncovered,resources_total,resources_official,resources_ours_beyond
-1,17,7793,3349,2717,1727,43.0,34.9,22.2,319,95,165
-2,18,8108,2152,4084,1872,26.5,50.4,23.1,514,102,322
-3,245,27468,1619,2933,22916,5.9,10.7,83.4,1591,102,227
+tier,services,attributes_total,attributes_official,attributes_ours_beyond,attributes_uncovered,pct_official,pct_ours_beyond,pct_uncovered,resources_total,resources_official,resources_ours_beyond,attributes_distinct_total,attributes_distinct_official,attributes_distinct_ours_beyond,attributes_distinct_uncovered,pct_distinct_official,pct_distinct_ours_beyond,pct_distinct_uncovered
+1,17,7793,3349,2717,1727,43.0,34.9,22.2,319,95,165,4344,1974,1515,855,45.4,34.9,19.7
+2,18,8108,2152,4084,1872,26.5,50.4,23.1,514,102,322,5950,1938,3029,983,32.6,50.9,16.5
+3,245,27468,1619,2933,22916,5.9,10.7,83.4,1591,102,227,22295,1488,1869,18938,6.7,8.4,84.9

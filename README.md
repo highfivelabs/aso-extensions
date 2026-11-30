@@ -118,7 +118,7 @@ Not affiliated with or endorsed by Microsoft.
 <!-- coverage:start -->
 ![Azure coverage by attributes and by resources: official, ours beyond official, uncovered](docs/coverage/bars/_total.svg)
 
-Of the 43,369 writable attributes of the 2,424 ARM resources in the Azure REST API specs, ASO v2 covers 16.4% and our kinds cover a further 22.4%; 61.1% are in neither. Blue is ASO, green is what only we cover, grey is what neither does. The total hides what matters, so the resources are in four categories, by how much a platform team needs them (foundation: management groups, subscriptions, policy, RBAC, networking, Key Vault, identities, Log Analytics, up to a managed AKS cluster; security-adjacent: Defender, Sentinel, WAF, DDoS; application; other), and the services in three tiers ([`priority.csv`](docs/coverage/priority.csv)). The gaps in the first two, ranked, are the work queue: [`foundation.md`](docs/coverage/foundation.md).
+Of the 32,589 writable attributes of the 2,424 ARM resources in the Azure REST API specs, ASO v2 covers 16.6% and our kinds cover a further 19.7%; 63.8% are in neither. Blue is ASO, green is what only we cover, grey is what neither does. Each field counts once: a definition used in several places (a subnet is in its virtual network's body and is its own resource) is counted by the definition and field, 32,589 attributes in all, where counting every path gives 43,369 ([how](docs/coverage/README.md#distinct-attributes)). The total hides what matters, so the resources are in four categories, by how much a platform team needs them (foundation: management groups, subscriptions, policy, RBAC, networking, Key Vault, identities, Log Analytics, up to a managed AKS cluster; security-adjacent: Defender, Sentinel, WAF, DDoS; application; other), and the services in three tiers ([`priority.csv`](docs/coverage/priority.csv)). The gaps in the first two, ranked, are the work queue: [`foundation.md`](docs/coverage/foundation.md).
 
 The purple bar is Terraform's `azurerm` provider beside them, an estimate: the share of the same attributes that a writable attribute of a mapped Terraform resource matches by the lenient rule (L2, 8.2% overall), with the strict rule (L1, 7.2%) as its tick; the method and its error are in the catalog's ["Method and error"](https://github.com/highfivelabs/krm-packages/blob/13064af34996c47f1a5498bb17aca16194c4574e/docs/terraform-leverage.md#method-and-error), the data in [`inputs/terraform/`](docs/coverage/inputs/terraform/), pinned at krm-packages `13064af34996`. `azapi` is not a bar: it takes any ARM type with a free-form body, so it covers everything by construction and no attribute as a typed schema.
 
@@ -126,96 +126,96 @@ The purple bar is Terraform's `azurerm` provider beside them, an estimate: the s
 
 | Category | Services | Resources | Official | Ours beyond | Uncovered | Terraform (estimate) |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| platform-foundation | 18 | 246 | 43.2% | 39.8% | 17.0% | ~18.7% |
-| security-adjacent | 7 | 93 | 8.6% | 84.0% | 7.4% | ~11.1% |
-| application | 35 | 823 | 33.1% | 41.3% | 25.6% | ~11.3% |
-| other | 230 | 1,262 | 0.5% | 3.8% | 95.7% | ~3.9% |
+| platform-foundation | 18 | 246 | 47.3% | 41.0% | 11.7% | ~18.7% |
+| security-adjacent | 7 | 93 | 9.0% | 83.8% | 7.2% | ~11.1% |
+| application | 35 | 823 | 38.3% | 39.7% | 21.9% | ~11.3% |
+| other | 230 | 1,262 | 0.6% | 2.4% | 97.0% | ~3.9% |
 
 ![Coverage by tier](docs/coverage/bars/_tiers.svg)
 
 | Tier | Services | Official | Ours beyond | Uncovered | Terraform (estimate) |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| 1 | 17 | 43.0% | 34.9% | 22.2% | ~13.8% |
-| 2 | 18 | 26.5% | 50.4% | 23.1% | ~8.2% |
-| 3 | 245 | 5.9% | 10.7% | 83.4% | ~6.6% |
+| 1 | 17 | 45.4% | 34.9% | 19.7% | ~13.8% |
+| 2 | 18 | 32.6% | 50.9% | 16.5% | ~8.2% |
+| 3 | 245 | 6.7% | 8.4% | 84.9% | ~6.6% |
 
 By service, tier first and then attributes covered (every tier 1 and 2 service, and any other with coverage; the category is the service's default, some resources differ); method, caveats and the data (service, resource and attribute level) are in [`docs/coverage/`](docs/coverage/README.md), all services in [`services.csv`](docs/coverage/services.csv).
 
-| Tier | Service | Category | Coverage | Official | Ours beyond | Uncovered | Terraform (estimate) |
-| ---: | --- | --- | --- | ---: | ---: | ---: | ---: |
-| 1 | `Microsoft.Management` | platform-foundation | ![Microsoft.Management](docs/coverage/bars/Microsoft.Management.svg) | 0.0% | 100.0% | 0.0% | ~11.1% |
-| 1 | `Microsoft.Subscription` | platform-foundation | ![Microsoft.Subscription](docs/coverage/bars/Microsoft.Subscription.svg) | 60.0% | 20.0% | 20.0% | ~13.3% |
-| 1 | `Microsoft.Authorization` | platform-foundation | ![Microsoft.Authorization](docs/coverage/bars/Microsoft.Authorization.svg) | 5.9% | 76.4% | 17.7% | ~25.2% |
-| 1 | `Microsoft.PolicyInsights` | platform-foundation | ![Microsoft.PolicyInsights](docs/coverage/bars/Microsoft.PolicyInsights.svg) | 0.0% | 94.4% | 5.6% | ~27.8% |
-| 1 | `Microsoft.Resources` | platform-foundation | ![Microsoft.Resources](docs/coverage/bars/Microsoft.Resources.svg) | 2.1% | 55.6% | 42.4% | ~12.5% |
-| 1 | `Microsoft.Consumption` | platform-foundation | ![Microsoft.Consumption](docs/coverage/bars/Microsoft.Consumption.svg) | 0.0% | 100.0% | 0.0% | ~92.3% |
-| 1 | `Microsoft.CostManagement` | platform-foundation | ![Microsoft.CostManagement](docs/coverage/bars/Microsoft.CostManagement.svg) | 0.0% | 59.8% | 40.2% | ~27.6% |
-| 1 | `Microsoft.Insights` | platform-foundation | ![Microsoft.Insights](docs/coverage/bars/Microsoft.Insights.svg) | 72.5% | 18.8% | 8.7% | ~33.3% |
-| 1 | `Microsoft.Network` | platform-foundation | ![Microsoft.Network](docs/coverage/bars/Microsoft.Network.svg) | 42.2% | 34.7% | 23.0% | ~9.0% |
-| 1 | `Microsoft.KeyVault` | platform-foundation | ![Microsoft.KeyVault](docs/coverage/bars/Microsoft.KeyVault.svg) | 40.2% | 45.8% | 14.0% | ~20.2% |
-| 1 | `Microsoft.ManagedIdentity` | platform-foundation | ![Microsoft.ManagedIdentity](docs/coverage/bars/Microsoft.ManagedIdentity.svg) | 83.3% | 16.7% | 0.0% | ~100.0% |
-| 1 | `Microsoft.OperationalInsights` | platform-foundation | ![Microsoft.OperationalInsights](docs/coverage/bars/Microsoft.OperationalInsights.svg) | 16.4% | 68.9% | 14.8% | ~18.0% |
-| 1 | `Microsoft.OperationsManagement` | platform-foundation | ![Microsoft.OperationsManagement](docs/coverage/bars/Microsoft.OperationsManagement.svg) | 0.0% | 100.0% | 0.0% | ~35.3% |
-| 1 | `Microsoft.Monitor` | platform-foundation | ![Microsoft.Monitor](docs/coverage/bars/Microsoft.Monitor.svg) | 2.2% | 37.7% | 60.1% | ~1.4% |
-| 1 | `Microsoft.ContainerService` | platform-foundation | ![Microsoft.ContainerService](docs/coverage/bars/Microsoft.ContainerService.svg) | 70.2% | 7.0% | 22.7% | ~19.4% |
-| 1 | `Microsoft.KubernetesConfiguration` | platform-foundation | ![Microsoft.KubernetesConfiguration](docs/coverage/bars/Microsoft.KubernetesConfiguration.svg) | 73.0% | 13.9% | 13.1% | ~31.1% |
-| 1 | `Microsoft.ContainerRegistry` | platform-foundation | ![Microsoft.ContainerRegistry](docs/coverage/bars/Microsoft.ContainerRegistry.svg) | 25.8% | 71.1% | 3.1% | ~25.0% |
+| Tier | Service | Category | Coverage | Official | Ours beyond | Uncovered | Attributes | Paths | Terraform (estimate) |
+| ---: | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1 | `Microsoft.Management` | platform-foundation | ![Microsoft.Management](docs/coverage/bars/Microsoft.Management.svg) | 0.0% | 100.0% | 0.0% | 9 | 9 | ~11.1% |
+| 1 | `Microsoft.Subscription` | platform-foundation | ![Microsoft.Subscription](docs/coverage/bars/Microsoft.Subscription.svg) | 60.0% | 20.0% | 20.0% | 15 | 15 | ~13.3% |
+| 1 | `Microsoft.Authorization` | platform-foundation | ![Microsoft.Authorization](docs/coverage/bars/Microsoft.Authorization.svg) | 8.1% | 81.6% | 10.3% | 185 | 254 | ~25.2% |
+| 1 | `Microsoft.PolicyInsights` | platform-foundation | ![Microsoft.PolicyInsights](docs/coverage/bars/Microsoft.PolicyInsights.svg) | 0.0% | 94.4% | 5.6% | 18 | 18 | ~27.8% |
+| 1 | `Microsoft.Resources` | platform-foundation | ![Microsoft.Resources](docs/coverage/bars/Microsoft.Resources.svg) | 2.5% | 66.1% | 31.4% | 121 | 144 | ~12.5% |
+| 1 | `Microsoft.Consumption` | platform-foundation | ![Microsoft.Consumption](docs/coverage/bars/Microsoft.Consumption.svg) | 0.0% | 100.0% | 0.0% | 26 | 26 | ~92.3% |
+| 1 | `Microsoft.CostManagement` | platform-foundation | ![Microsoft.CostManagement](docs/coverage/bars/Microsoft.CostManagement.svg) | 0.0% | 59.8% | 40.2% | 127 | 127 | ~27.6% |
+| 1 | `Microsoft.Insights` | platform-foundation | ![Microsoft.Insights](docs/coverage/bars/Microsoft.Insights.svg) | 73.5% | 17.6% | 8.8% | 544 | 552 | ~33.3% |
+| 1 | `Microsoft.Network` | platform-foundation | ![Microsoft.Network](docs/coverage/bars/Microsoft.Network.svg) | 45.4% | 33.2% | 21.4% | 2101 | 5326 | ~9.0% |
+| 1 | `Microsoft.KeyVault` | platform-foundation | ![Microsoft.KeyVault](docs/coverage/bars/Microsoft.KeyVault.svg) | 43.0% | 49.0% | 8.0% | 100 | 107 | ~20.2% |
+| 1 | `Microsoft.ManagedIdentity` | platform-foundation | ![Microsoft.ManagedIdentity](docs/coverage/bars/Microsoft.ManagedIdentity.svg) | 83.3% | 16.7% | 0.0% | 6 | 6 | ~100.0% |
+| 1 | `Microsoft.OperationalInsights` | platform-foundation | ![Microsoft.OperationalInsights](docs/coverage/bars/Microsoft.OperationalInsights.svg) | 16.4% | 68.9% | 14.8% | 122 | 122 | ~18.0% |
+| 1 | `Microsoft.OperationsManagement` | platform-foundation | ![Microsoft.OperationsManagement](docs/coverage/bars/Microsoft.OperationsManagement.svg) | 0.0% | 100.0% | 0.0% | 17 | 17 | ~35.3% |
+| 1 | `Microsoft.Monitor` | platform-foundation | ![Microsoft.Monitor](docs/coverage/bars/Microsoft.Monitor.svg) | 2.7% | 47.3% | 50.0% | 110 | 138 | ~1.4% |
+| 1 | `Microsoft.ContainerService` | platform-foundation | ![Microsoft.ContainerService](docs/coverage/bars/Microsoft.ContainerService.svg) | 67.6% | 8.1% | 24.3% | 593 | 682 | ~19.4% |
+| 1 | `Microsoft.KubernetesConfiguration` | platform-foundation | ![Microsoft.KubernetesConfiguration](docs/coverage/bars/Microsoft.KubernetesConfiguration.svg) | 73.0% | 13.9% | 13.1% | 122 | 122 | ~31.1% |
+| 1 | `Microsoft.ContainerRegistry` | platform-foundation | ![Microsoft.ContainerRegistry](docs/coverage/bars/Microsoft.ContainerRegistry.svg) | 25.8% | 71.1% | 3.1% | 128 | 128 | ~25.0% |
 
 <details><summary>Tier 2: 18 services</summary>
 
-| Tier | Service | Category | Coverage | Official | Ours beyond | Uncovered | Terraform (estimate) |
-| ---: | --- | --- | --- | ---: | ---: | ---: | ---: |
-| 2 | `Microsoft.Security` | security-adjacent | ![Microsoft.Security](docs/coverage/bars/Microsoft.Security.svg) | 0.0% | 97.0% | 3.0% | ~3.5% |
-| 2 | `Microsoft.SecurityInsights` | security-adjacent | ![Microsoft.SecurityInsights](docs/coverage/bars/Microsoft.SecurityInsights.svg) | 0.0% | 92.9% | 7.1% | ~8.9% |
-| 2 | `Microsoft.Purview` | security-adjacent | ![Microsoft.Purview](docs/coverage/bars/Microsoft.Purview.svg) | 0.0% | 95.2% | 4.8% | ~19.0% |
-| 2 | `Microsoft.HardwareSecurityModules` | security-adjacent | ![Microsoft.HardwareSecurityModules](docs/coverage/bars/Microsoft.HardwareSecurityModules.svg) | 0.0% | 95.7% | 4.3% | ~30.4% |
-| 2 | `Microsoft.Storage` | application | ![Microsoft.Storage](docs/coverage/bars/Microsoft.Storage.svg) | 63.1% | 34.5% | 2.4% | ~7.1% |
-| 2 | `Microsoft.Compute` | application | ![Microsoft.Compute](docs/coverage/bars/Microsoft.Compute.svg) | 38.0% | 31.0% | 31.0% | ~12.8% |
-| 2 | `Microsoft.Web` | application | ![Microsoft.Web](docs/coverage/bars/Microsoft.Web.svg) | 16.2% | 42.8% | 41.0% | ~1.1% |
-| 2 | `Microsoft.App` | application | ![Microsoft.App](docs/coverage/bars/Microsoft.App.svg) | 50.6% | 37.0% | 12.3% | ~10.6% |
-| 2 | `Microsoft.Sql` | application | ![Microsoft.Sql](docs/coverage/bars/Microsoft.Sql.svg) | 44.5% | 30.6% | 24.9% | ~17.6% |
-| 2 | `Microsoft.DocumentDB` | application | ![Microsoft.DocumentDB](docs/coverage/bars/Microsoft.DocumentDB.svg) | 45.1% | 31.2% | 23.6% | ~4.2% |
-| 2 | `Microsoft.DBforPostgreSQL` | application | ![Microsoft.DBforPostgreSQL](docs/coverage/bars/Microsoft.DBforPostgreSQL.svg) | 41.5% | 25.9% | 32.6% | ~8.3% |
-| 2 | `Microsoft.CognitiveServices` | application | ![Microsoft.CognitiveServices](docs/coverage/bars/Microsoft.CognitiveServices.svg) | 24.0% | 61.8% | 14.2% | ~14.8% |
-| 2 | `Microsoft.Cache` | application | ![Microsoft.Cache](docs/coverage/bars/Microsoft.Cache.svg) | 80.4% | 6.2% | 13.4% | ~34.0% |
-| 2 | `Microsoft.AppConfiguration` | application | ![Microsoft.AppConfiguration](docs/coverage/bars/Microsoft.AppConfiguration.svg) | 88.9% | 11.1% | 0.0% | ~14.8% |
-| 2 | `Microsoft.RecoveryServices` | application | ![Microsoft.RecoveryServices](docs/coverage/bars/Microsoft.RecoveryServices.svg) | 0.0% | 86.2% | 13.8% | ~0.6% |
-| 2 | `Microsoft.Maintenance` | application | ![Microsoft.Maintenance](docs/coverage/bars/Microsoft.Maintenance.svg) | 0.0% | 100.0% | 0.0% | ~32.1% |
-| 2 | `Microsoft.DevTestLab` | application | ![Microsoft.DevTestLab](docs/coverage/bars/Microsoft.DevTestLab.svg) | 0.0% | 100.0% | 0.0% | ~17.1% |
-| 2 | `Microsoft.AlertsManagement` | other | ![Microsoft.AlertsManagement](docs/coverage/bars/Microsoft.AlertsManagement.svg) | 46.4% | 26.1% | 27.5% | ~30.4% |
+| Tier | Service | Category | Coverage | Official | Ours beyond | Uncovered | Attributes | Paths | Terraform (estimate) |
+| ---: | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 2 | `Microsoft.Security` | security-adjacent | ![Microsoft.Security](docs/coverage/bars/Microsoft.Security.svg) | 0.0% | 96.8% | 3.2% | 380 | 400 | ~3.5% |
+| 2 | `Microsoft.SecurityInsights` | security-adjacent | ![Microsoft.SecurityInsights](docs/coverage/bars/Microsoft.SecurityInsights.svg) | 0.0% | 93.0% | 7.0% | 373 | 393 | ~8.9% |
+| 2 | `Microsoft.Purview` | security-adjacent | ![Microsoft.Purview](docs/coverage/bars/Microsoft.Purview.svg) | 0.0% | 95.2% | 4.8% | 21 | 21 | ~19.0% |
+| 2 | `Microsoft.HardwareSecurityModules` | security-adjacent | ![Microsoft.HardwareSecurityModules](docs/coverage/bars/Microsoft.HardwareSecurityModules.svg) | 0.0% | 95.7% | 4.3% | 23 | 23 | ~30.4% |
+| 2 | `Microsoft.Storage` | application | ![Microsoft.Storage](docs/coverage/bars/Microsoft.Storage.svg) | 61.4% | 36.1% | 2.5% | 321 | 336 | ~7.1% |
+| 2 | `Microsoft.Compute` | application | ![Microsoft.Compute](docs/coverage/bars/Microsoft.Compute.svg) | 50.3% | 31.2% | 18.5% | 891 | 1458 | ~12.8% |
+| 2 | `Microsoft.Web` | application | ![Microsoft.Web](docs/coverage/bars/Microsoft.Web.svg) | 33.5% | 37.1% | 29.4% | 933 | 1932 | ~1.1% |
+| 2 | `Microsoft.App` | application | ![Microsoft.App](docs/coverage/bars/Microsoft.App.svg) | 49.3% | 36.4% | 14.3% | 525 | 616 | ~10.6% |
+| 2 | `Microsoft.Sql` | application | ![Microsoft.Sql](docs/coverage/bars/Microsoft.Sql.svg) | 46.4% | 29.5% | 24.1% | 481 | 539 | ~17.6% |
+| 2 | `Microsoft.DocumentDB` | application | ![Microsoft.DocumentDB](docs/coverage/bars/Microsoft.DocumentDB.svg) | 49.5% | 28.1% | 22.4% | 469 | 554 | ~4.2% |
+| 2 | `Microsoft.DBforPostgreSQL` | application | ![Microsoft.DBforPostgreSQL](docs/coverage/bars/Microsoft.DBforPostgreSQL.svg) | 41.8% | 25.4% | 32.8% | 134 | 135 | ~8.3% |
+| 2 | `Microsoft.CognitiveServices` | application | ![Microsoft.CognitiveServices](docs/coverage/bars/Microsoft.CognitiveServices.svg) | 31.4% | 64.0% | 4.5% | 242 | 338 | ~14.8% |
+| 2 | `Microsoft.Cache` | application | ![Microsoft.Cache](docs/coverage/bars/Microsoft.Cache.svg) | 80.4% | 6.2% | 13.4% | 97 | 97 | ~34.0% |
+| 2 | `Microsoft.AppConfiguration` | application | ![Microsoft.AppConfiguration](docs/coverage/bars/Microsoft.AppConfiguration.svg) | 88.9% | 11.1% | 0.0% | 27 | 27 | ~14.8% |
+| 2 | `Microsoft.RecoveryServices` | application | ![Microsoft.RecoveryServices](docs/coverage/bars/Microsoft.RecoveryServices.svg) | 0.0% | 84.1% | 15.9% | 709 | 821 | ~0.6% |
+| 2 | `Microsoft.Maintenance` | application | ![Microsoft.Maintenance](docs/coverage/bars/Microsoft.Maintenance.svg) | 0.0% | 100.0% | 0.0% | 28 | 28 | ~32.1% |
+| 2 | `Microsoft.DevTestLab` | application | ![Microsoft.DevTestLab](docs/coverage/bars/Microsoft.DevTestLab.svg) | 0.0% | 100.0% | 0.0% | 227 | 321 | ~17.1% |
+| 2 | `Microsoft.AlertsManagement` | other | ![Microsoft.AlertsManagement](docs/coverage/bars/Microsoft.AlertsManagement.svg) | 46.4% | 26.1% | 27.5% | 69 | 69 | ~30.4% |
 
 </details>
 
 <details><summary>Tier 3: 26 services</summary>
 
-| Tier | Service | Category | Coverage | Official | Ours beyond | Uncovered | Terraform (estimate) |
-| ---: | --- | --- | --- | ---: | ---: | ---: | ---: |
-| 3 | `Microsoft.ServiceBus` | application | ![Microsoft.ServiceBus](docs/coverage/bars/Microsoft.ServiceBus.svg) | 69.9% | 10.6% | 19.5% | ~37.2% |
-| 3 | `Microsoft.EventHub` | application | ![Microsoft.EventHub](docs/coverage/bars/Microsoft.EventHub.svg) | 49.5% | 30.8% | 19.8% | ~17.6% |
-| 3 | `Microsoft.EventGrid` | application | ![Microsoft.EventGrid](docs/coverage/bars/Microsoft.EventGrid.svg) | 26.7% | 38.5% | 34.7% | ~13.3% |
-| 3 | `Microsoft.ApiManagement` | application | ![Microsoft.ApiManagement](docs/coverage/bars/Microsoft.ApiManagement.svg) | 25.0% | 44.7% | 30.2% | ~43.7% |
-| 3 | `Microsoft.Cdn` | application | ![Microsoft.Cdn](docs/coverage/bars/Microsoft.Cdn.svg) | 52.4% | 15.6% | 32.0% | ~15.2% |
-| 3 | `Microsoft.DBforMySQL` | application | ![Microsoft.DBforMySQL](docs/coverage/bars/Microsoft.DBforMySQL.svg) | 50.5% | 3.6% | 45.9% | ~22.5% |
-| 3 | `Microsoft.ContainerInstance` | application | ![Microsoft.ContainerInstance](docs/coverage/bars/Microsoft.ContainerInstance.svg) | 31.0% | 55.6% | 13.5% | ~16.8% |
-| 3 | `Microsoft.SignalRService` | application | ![Microsoft.SignalRService](docs/coverage/bars/Microsoft.SignalRService.svg) | 40.7% | 59.3% | 0.0% | ~9.8% |
-| 3 | `Microsoft.Kusto` | application | ![Microsoft.Kusto](docs/coverage/bars/Microsoft.Kusto.svg) | 51.1% | 34.0% | 14.9% | ~34.0% |
-| 3 | `Microsoft.DataFactory` | application | ![Microsoft.DataFactory](docs/coverage/bars/Microsoft.DataFactory.svg) | 8.1% | 36.5% | 55.4% | ~5.9% |
-| 3 | `Microsoft.Synapse` | application | ![Microsoft.Synapse](docs/coverage/bars/Microsoft.Synapse.svg) | 21.5% | 44.1% | 34.3% | ~18.2% |
-| 3 | `Microsoft.MachineLearningServices` | application | ![Microsoft.MachineLearningServices](docs/coverage/bars/Microsoft.MachineLearningServices.svg) | 11.0% | 35.9% | 53.1% | ~0.0% |
-| 3 | `Microsoft.DataProtection` | application | ![Microsoft.DataProtection](docs/coverage/bars/Microsoft.DataProtection.svg) | 72.1% | 8.7% | 19.2% | ~5.8% |
-| 3 | `Microsoft.Batch` | application | ![Microsoft.Batch](docs/coverage/bars/Microsoft.Batch.svg) | 10.8% | 85.4% | 3.8% | ~36.2% |
-| 3 | `Microsoft.Logic` | application | ![Microsoft.Logic](docs/coverage/bars/Microsoft.Logic.svg) | 0.0% | 95.6% | 4.4% | ~6.7% |
-| 3 | `Microsoft.Devices` | application | ![Microsoft.Devices](docs/coverage/bars/Microsoft.Devices.svg) | 58.6% | 22.2% | 19.1% | ~0.0% |
-| 3 | `Microsoft.NotificationHubs` | application | ![Microsoft.NotificationHubs](docs/coverage/bars/Microsoft.NotificationHubs.svg) | 90.8% | 2.0% | 7.1% | ~13.3% |
-| 3 | `Microsoft.ServiceLinker` | application | ![Microsoft.ServiceLinker](docs/coverage/bars/Microsoft.ServiceLinker.svg) | 24.7% | 0.0% | 75.3% | ~0.0% |
-| 3 | `Microsoft.RedHatOpenShift` | application | ![Microsoft.RedHatOpenShift](docs/coverage/bars/Microsoft.RedHatOpenShift.svg) | 94.7% | 0.0% | 5.3% | ~14.9% |
-| 3 | `Microsoft.NetApp` | other | ![Microsoft.NetApp](docs/coverage/bars/Microsoft.NetApp.svg) | 0.0% | 86.1% | 13.9% | ~22.4% |
-| 3 | `Microsoft.Automation` | other | ![Microsoft.Automation](docs/coverage/bars/Microsoft.Automation.svg) | 0.0% | 81.2% | 18.8% | ~30.9% |
-| 3 | `Microsoft.DatabaseWatcher` | other | ![Microsoft.DatabaseWatcher](docs/coverage/bars/Microsoft.DatabaseWatcher.svg) | 84.8% | 0.0% | 15.2% | ~0.0% |
-| 3 | `Microsoft.Portal` | other | ![Microsoft.Portal](docs/coverage/bars/Microsoft.Portal.svg) | 45.9% | 0.0% | 54.1% | ~5.4% |
-| 3 | `Microsoft.Communication` | other | ![Microsoft.Communication](docs/coverage/bars/Microsoft.Communication.svg) | 60.0% | 0.0% | 40.0% | ~28.0% |
-| 3 | `Microsoft.Search` | other | ![Microsoft.Search](docs/coverage/bars/Microsoft.Search.svg) | 39.4% | 0.0% | 60.6% | ~21.2% |
-| 3 | `Microsoft.Quota` | other | ![Microsoft.Quota](docs/coverage/bars/Microsoft.Quota.svg) | 75.0% | 0.0% | 25.0% | ~0.0% |
+| Tier | Service | Category | Coverage | Official | Ours beyond | Uncovered | Attributes | Paths | Terraform (estimate) |
+| ---: | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 3 | `Microsoft.ServiceBus` | application | ![Microsoft.ServiceBus](docs/coverage/bars/Microsoft.ServiceBus.svg) | 72.0% | 11.2% | 16.8% | 107 | 113 | ~37.2% |
+| 3 | `Microsoft.EventHub` | application | ![Microsoft.EventHub](docs/coverage/bars/Microsoft.EventHub.svg) | 51.2% | 32.6% | 16.3% | 86 | 91 | ~17.6% |
+| 3 | `Microsoft.EventGrid` | application | ![Microsoft.EventGrid](docs/coverage/bars/Microsoft.EventGrid.svg) | 54.5% | 39.2% | 6.2% | 176 | 475 | ~13.3% |
+| 3 | `Microsoft.ApiManagement` | application | ![Microsoft.ApiManagement](docs/coverage/bars/Microsoft.ApiManagement.svg) | 39.3% | 21.4% | 39.3% | 562 | 1078 | ~43.7% |
+| 3 | `Microsoft.Cdn` | application | ![Microsoft.Cdn](docs/coverage/bars/Microsoft.Cdn.svg) | 58.1% | 15.7% | 26.2% | 210 | 250 | ~15.2% |
+| 3 | `Microsoft.DBforMySQL` | application | ![Microsoft.DBforMySQL](docs/coverage/bars/Microsoft.DBforMySQL.svg) | 50.5% | 3.6% | 45.9% | 111 | 111 | ~22.5% |
+| 3 | `Microsoft.ContainerInstance` | application | ![Microsoft.ContainerInstance](docs/coverage/bars/Microsoft.ContainerInstance.svg) | 51.9% | 40.7% | 7.4% | 162 | 297 | ~16.8% |
+| 3 | `Microsoft.SignalRService` | application | ![Microsoft.SignalRService](docs/coverage/bars/Microsoft.SignalRService.svg) | 42.7% | 57.3% | 0.0% | 117 | 123 | ~9.8% |
+| 3 | `Microsoft.Kusto` | application | ![Microsoft.Kusto](docs/coverage/bars/Microsoft.Kusto.svg) | 51.1% | 34.0% | 14.9% | 94 | 94 | ~34.0% |
+| 3 | `Microsoft.DataFactory` | application | ![Microsoft.DataFactory](docs/coverage/bars/Microsoft.DataFactory.svg) | 8.8% | 34.9% | 56.3% | 284 | 307 | ~5.9% |
+| 3 | `Microsoft.Synapse` | application | ![Microsoft.Synapse](docs/coverage/bars/Microsoft.Synapse.svg) | 21.8% | 43.3% | 34.8% | 293 | 297 | ~18.2% |
+| 3 | `Microsoft.MachineLearningServices` | application | ![Microsoft.MachineLearningServices](docs/coverage/bars/Microsoft.MachineLearningServices.svg) | 15.5% | 39.9% | 44.5% | 701 | 1078 | ~0.0% |
+| 3 | `Microsoft.DataProtection` | application | ![Microsoft.DataProtection](docs/coverage/bars/Microsoft.DataProtection.svg) | 72.1% | 8.7% | 19.2% | 104 | 104 | ~5.8% |
+| 3 | `Microsoft.Batch` | application | ![Microsoft.Batch](docs/coverage/bars/Microsoft.Batch.svg) | 11.3% | 84.7% | 4.0% | 177 | 185 | ~36.2% |
+| 3 | `Microsoft.Logic` | application | ![Microsoft.Logic](docs/coverage/bars/Microsoft.Logic.svg) | 0.0% | 93.8% | 6.2% | 421 | 688 | ~6.7% |
+| 3 | `Microsoft.Devices` | application | ![Microsoft.Devices](docs/coverage/bars/Microsoft.Devices.svg) | 61.7% | 23.4% | 14.9% | 154 | 162 | ~0.0% |
+| 3 | `Microsoft.NotificationHubs` | application | ![Microsoft.NotificationHubs](docs/coverage/bars/Microsoft.NotificationHubs.svg) | 90.7% | 2.7% | 6.7% | 75 | 98 | ~13.3% |
+| 3 | `Microsoft.ServiceLinker` | application | ![Microsoft.ServiceLinker](docs/coverage/bars/Microsoft.ServiceLinker.svg) | 87.0% | 0.0% | 13.0% | 54 | 190 | ~0.0% |
+| 3 | `Microsoft.RedHatOpenShift` | application | ![Microsoft.RedHatOpenShift](docs/coverage/bars/Microsoft.RedHatOpenShift.svg) | 94.7% | 0.0% | 5.3% | 114 | 114 | ~14.9% |
+| 3 | `Microsoft.NetApp` | other | ![Microsoft.NetApp](docs/coverage/bars/Microsoft.NetApp.svg) | 0.0% | 87.9% | 12.1% | 214 | 295 | ~22.4% |
+| 3 | `Microsoft.Automation` | other | ![Microsoft.Automation](docs/coverage/bars/Microsoft.Automation.svg) | 0.0% | 85.9% | 14.1% | 177 | 207 | ~30.9% |
+| 3 | `Microsoft.DatabaseWatcher` | other | ![Microsoft.DatabaseWatcher](docs/coverage/bars/Microsoft.DatabaseWatcher.svg) | 84.8% | 0.0% | 15.2% | 33 | 33 | ~0.0% |
+| 3 | `Microsoft.Portal` | other | ![Microsoft.Portal](docs/coverage/bars/Microsoft.Portal.svg) | 58.6% | 0.0% | 41.4% | 29 | 37 | ~5.4% |
+| 3 | `Microsoft.Communication` | other | ![Microsoft.Communication](docs/coverage/bars/Microsoft.Communication.svg) | 60.0% | 0.0% | 40.0% | 25 | 25 | ~28.0% |
+| 3 | `Microsoft.Search` | other | ![Microsoft.Search](docs/coverage/bars/Microsoft.Search.svg) | 39.4% | 0.0% | 60.6% | 33 | 33 | ~21.2% |
+| 3 | `Microsoft.Quota` | other | ![Microsoft.Quota](docs/coverage/bars/Microsoft.Quota.svg) | 75.0% | 0.0% | 25.0% | 8 | 8 | ~0.0% |
 
 </details>
 

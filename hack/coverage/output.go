@@ -26,33 +26,36 @@ func servicesCSV(svcs []*SvcRow) []byte {
 	rows := [][]string{{"service", "resources_total", "resources_official", "resources_ours_beyond",
 		"attributes_total", "attributes_official", "attributes_ours_beyond", "attributes_uncovered",
 		"pct_official", "pct_ours_beyond", "pct_uncovered"}}
+	rows[0] = append(rows[0], distinctCols...)
 	for _, s := range svcs {
-		rows = append(rows, []string{s.Service, itoa(s.ResTotal), itoa(s.ResOfficial), itoa(s.ResOursBeyond),
+		rows = append(rows, append([]string{s.Service, itoa(s.ResTotal), itoa(s.ResOfficial), itoa(s.ResOursBeyond),
 			itoa(s.AttrTotal), itoa(s.AttrOfficial), itoa(s.AttrOursBeyond), itoa(s.AttrUncovered),
-			pct(s.AttrOfficial, s.AttrTotal), pct(s.AttrOursBeyond, s.AttrTotal), pct(s.AttrUncovered, s.AttrTotal)})
+			pct(s.AttrOfficial, s.AttrTotal), pct(s.AttrOursBeyond, s.AttrTotal), pct(s.AttrUncovered, s.AttrTotal)}, s.distinctRow()...))
 	}
 	return writeCSV(rows)
 }
 
 func resourcesCSV(res []*ResRow) []byte {
 	rows := [][]string{{"service", "resource", "attributes_total", "official_kinds", "attributes_official",
-		"ours_kinds", "attributes_ours_beyond", "attributes_uncovered", "ours_from_upstream_pr", "notes"}}
+		"ours_kinds", "attributes_ours_beyond", "attributes_uncovered", "ours_from_upstream_pr", "notes",
+		"attributes_distinct_total", "attributes_distinct_official", "attributes_distinct_ours_beyond", "attributes_distinct_uncovered"}}
 	for _, r := range res {
 		rows = append(rows, []string{r.Service, r.Resource, itoa(r.Total), strings.Join(r.OfficialKinds, ";"),
 			itoa(r.Official), strings.Join(r.OursKinds, ";"), itoa(r.OursBeyond), itoa(r.Unc),
-			strconv.FormatBool(r.FromPR), strings.Join(r.Notes, "; ")})
+			strconv.FormatBool(r.FromPR), strings.Join(r.Notes, "; "),
+			itoa(r.DTotal), itoa(r.DOfficial), itoa(r.DOursBeyond), itoa(r.DUnc)})
 	}
 	return writeCSV(rows)
 }
 
-var attrHeader = []string{"service", "resource", "attribute", "type", "required", "covered_by", "official_path", "ours_path"}
+var attrHeader = []string{"service", "resource", "attribute", "type", "required", "covered_by", "official_path", "ours_path", "identity", "counted"}
 
 func attrRows(res []*ResRow) [][]string {
 	var rows [][]string
 	for _, r := range res {
 		for _, a := range r.Attrs {
 			rows = append(rows, []string{a.Service, a.Resource, a.Attribute, a.Type, strconv.FormatBool(a.Required),
-				string(a.By), a.OfficialPath, a.OursPath})
+				string(a.By), a.OfficialPath, a.OursPath, a.Ident, strconv.FormatBool(a.Counted)})
 		}
 	}
 	return rows
@@ -104,8 +107,38 @@ func sumSvcs(svcs []*SvcRow) *SvcRow {
 		t.AttrOfficial += s.AttrOfficial
 		t.AttrOursBeyond += s.AttrOursBeyond
 		t.AttrUncovered += s.AttrUncovered
+		t.addDistinct(s)
 	}
 	return t
+}
+
+// distinctSvcs is svcs with the headline (distinct) attribute figures.
+func distinctSvcs(svcs []*SvcRow) []*SvcRow {
+	out := make([]*SvcRow, len(svcs))
+	for i, s := range svcs {
+		out[i] = s.distinct()
+	}
+	return out
+}
+
+func distinctTiers(ts []*TierRow) []*TierRow {
+	out := make([]*TierRow, len(ts))
+	for i, t := range ts {
+		c := *t
+		c.SvcRow = *t.SvcRow.distinct()
+		out[i] = &c
+	}
+	return out
+}
+
+func distinctCats(cs []*CategoryRow) []*CategoryRow {
+	out := make([]*CategoryRow, len(cs))
+	for i, c := range cs {
+		d := *c
+		d.SvcRow = *c.SvcRow.distinct()
+		out[i] = &d
+	}
+	return out
 }
 
 // outputs makes every generated file: path (relative to docs/coverage) to content.
@@ -128,22 +161,31 @@ func outputs(res []*ResRow, svcs []*SvcRow, tiers []*TierRow, cats []*CategoryRo
 			out["attributes/"+fileName(svc)+".csv"] = writeCSV(append([][]string{attrHeader}, attrRows(rs)...))
 		}
 	}
-	for _, s := range svcs {
+	dsvcs := distinctSvcs(svcs)
+	for _, s := range dsvcs {
 		var a *tfAgg
 		if v, ok := tf.service(s.Service); ok {
 			a = &v
 		}
 		out["bars/"+fileName(s.Service)+".svg"] = []byte(serviceSVG(s.Service, attrSegs(s), a, tf.provider()))
 	}
-	t := sumSvcs(svcs)
-	out["bars/_total.svg"] = []byte(totalSVG("Azure Resource Manager API coverage", attrSegs(t), resSegs(t), dominance(svcs), tf.all(), tf.provider()))
-	out["bars/_tiers.svg"] = []byte(tiersSVG(tiers, tf))
-	out["bars/_categories.svg"] = []byte(categoriesSVG(cats, tf))
+	t := sumSvcs(dsvcs)
+	out["bars/_total.svg"] = []byte(totalSVG("Azure Resource Manager API coverage", attrSegs(t), resSegs(t), dominance(dsvcs), tf.all(), tf.provider()))
+	out["bars/_tiers.svg"] = []byte(tiersSVG(distinctTiers(tiers), tf))
+	out["bars/_categories.svg"] = []byte(categoriesSVG(distinctCats(cats), tf))
 	return out
 }
 
 // readmeSection is the Coverage section of the root README, between its markers.
 func readmeSection(svcs []*SvcRow, tiers []*TierRow, cats []*CategoryRow, prio Priority, tf *Terraform) string {
+	// The headline is the distinct count (distinct.go); the per-path count
+	// is a column beside it.
+	paths := map[string]int{}
+	for _, s := range svcs {
+		paths[s.Service] = s.AttrTotal
+	}
+	pathTotal := sumSvcs(svcs).AttrTotal
+	svcs, tiers, cats = distinctSvcs(svcs), distinctTiers(tiers), distinctCats(cats)
 	total := sumSvcs(svcs)
 	var b strings.Builder
 	b.WriteString("![Azure coverage by attributes and by resources: official, ours beyond official, uncovered](docs/coverage/bars/_total.svg)\n\n")
@@ -152,6 +194,8 @@ func readmeSection(svcs []*SvcRow, tiers []*TierRow, cats []*CategoryRow, prio P
 		"Blue is ASO, green is what only we cover, grey is what neither does. ",
 		commas(total.AttrTotal), commas(total.ResTotal),
 		pct(total.AttrOfficial, total.AttrTotal), pct(total.AttrOursBeyond, total.AttrTotal), pct(total.AttrUncovered, total.AttrTotal))
+	fmt.Fprintf(&b, "Each field counts once: a definition used in several places (a subnet is in its virtual network's body and is its own resource) is counted by the definition and field, %s attributes in all, where counting every path gives %s ([how](docs/coverage/README.md#distinct-attributes)). ",
+		commas(total.AttrTotal), commas(pathTotal))
 	b.WriteString("The total hides what matters, so the resources are in four categories, by how much a platform team needs them " +
 		"(foundation: management groups, subscriptions, policy, RBAC, networking, Key Vault, identities, Log Analytics, up to a managed AKS cluster; " +
 		"security-adjacent: Defender, Sentinel, WAF, DDoS; application; other), and the services in three tiers " +
@@ -183,12 +227,12 @@ func readmeSection(svcs []*SvcRow, tiers []*TierRow, cats []*CategoryRow, prio P
 	sorted := sortedByTier(svcs, prio)
 	shown := 0
 	table := func(rows []*SvcRow) {
-		b.WriteString("| Tier | Service | Category | Coverage | Official | Ours beyond | Uncovered | Terraform (estimate) |\n| ---: | --- | --- | --- | ---: | ---: | ---: | ---: |\n")
+		b.WriteString("| Tier | Service | Category | Coverage | Official | Ours beyond | Uncovered | Attributes | Paths | Terraform (estimate) |\n| ---: | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |\n")
 		for _, s := range rows {
 			a, ok := tf.service(s.Service)
-			fmt.Fprintf(&b, "| %d | `%s` | %s | ![%s](docs/coverage/bars/%s.svg) | %s%% | %s%% | %s%% | %s |\n",
+			fmt.Fprintf(&b, "| %d | `%s` | %s | ![%s](docs/coverage/bars/%s.svg) | %s%% | %s%% | %s%% | %d | %d | %s |\n",
 				prio.tier(s.Service), s.Service, prio.serviceCategory(s.Service), s.Service, fileName(s.Service),
-				pct(s.AttrOfficial, s.AttrTotal), pct(s.AttrOursBeyond, s.AttrTotal), pct(s.AttrUncovered, s.AttrTotal), a.cell(ok))
+				pct(s.AttrOfficial, s.AttrTotal), pct(s.AttrOursBeyond, s.AttrTotal), pct(s.AttrUncovered, s.AttrTotal), s.AttrTotal, paths[s.Service], a.cell(ok))
 		}
 	}
 	for tier := 1; tier <= 3; tier++ {

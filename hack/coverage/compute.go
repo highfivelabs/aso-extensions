@@ -41,6 +41,11 @@ type AttrRow struct {
 	Required                           bool
 	By                                 Covered
 	OfficialPath, OursPath             string
+	// Ident is the field's identity and Counted says whether this row is
+	// the one that counts it (distinct.go).
+	Ident   string
+	Counted bool
+	attr    *Attr
 }
 
 type ResRow struct {
@@ -52,12 +57,39 @@ type ResRow struct {
 	Outside                          bool // not in the denominator
 	Unmapped                         bool // a kind with no spec match
 	Attrs                            []*AttrRow
+	// The distinct counts (distinct.go): the attributes whose identity this
+	// resource counts.
+	DTotal, DOfficial, DOursBeyond, DUnc int
+	body                                 string
 }
 
 type SvcRow struct {
 	Service                                                string
 	ResTotal, ResOfficial, ResOursBeyond                   int
-	AttrTotal, AttrOfficial, AttrOursBeyond, AttrUncovered int
+	AttrTotal, AttrOfficial, AttrOursBeyond, AttrUncovered int // per path
+	// per field, distinct (distinct.go): the headline figures
+	DTotal, DOfficial, DOursBeyond, DUncovered int
+}
+
+// distinct is s with the attribute figures replaced by the distinct ones,
+// for the bars and tables that show the headline.
+func (s SvcRow) distinct() *SvcRow {
+	s.AttrTotal, s.AttrOfficial, s.AttrOursBeyond, s.AttrUncovered = s.DTotal, s.DOfficial, s.DOursBeyond, s.DUncovered
+	return &s
+}
+
+// distinctCols are the distinct columns appended to every rollup CSV.
+var distinctCols = []string{"attributes_distinct_total", "attributes_distinct_official", "attributes_distinct_ours_beyond", "attributes_distinct_uncovered", "pct_distinct_official", "pct_distinct_ours_beyond", "pct_distinct_uncovered"}
+
+func (s *SvcRow) distinctRow() []string {
+	return []string{itoa(s.DTotal), itoa(s.DOfficial), itoa(s.DOursBeyond), itoa(s.DUncovered), pct(s.DOfficial, s.DTotal), pct(s.DOursBeyond, s.DTotal), pct(s.DUncovered, s.DTotal)}
+}
+
+func (s *SvcRow) addDistinct(o *SvcRow) {
+	s.DTotal += o.DTotal
+	s.DOfficial += o.DOfficial
+	s.DOursBeyond += o.DOursBeyond
+	s.DUncovered += o.DUncovered
 }
 
 func pct(n, d int) string {
@@ -84,7 +116,7 @@ func computeRows(res map[string]*Resource, nsName map[string]string, official, o
 	for _, key := range keys {
 		r := res[key]
 		svc := nsName[strings.ToLower(r.NS)]
-		row := &ResRow{Service: svc, Resource: canonType(r.Type, svc)}
+		row := &ResRow{Service: svc, Resource: canonType(r.Type, svc), body: r.Body}
 		offK, oursK := offBy[key], oursBy[key]
 		row.OfficialKinds, row.OursKinds = kindNames(offK), kindNames(oursK)
 		for _, k := range oursK {
@@ -99,7 +131,7 @@ func computeRows(res map[string]*Resource, nsName map[string]string, official, o
 		sort.Strings(attrKeys)
 		for _, ak := range attrKeys {
 			a := r.Attrs[ak]
-			ar := &AttrRow{Service: svc, Resource: row.Resource, Attribute: a.Path, Type: a.Type, Required: a.Required}
+			ar := &AttrRow{Service: svc, Resource: row.Resource, Attribute: a.Path, Type: a.Type, Required: a.Required, attr: a}
 			op, inO := coverage(offK, a.Path)
 			up, inU := coverage(oursK, a.Path)
 			switch {
@@ -136,6 +168,7 @@ func computeRows(res map[string]*Resource, nsName map[string]string, official, o
 		}
 		return strings.ToLower(a.Resource) < strings.ToLower(b.Resource)
 	})
+	countDistinct(rows)
 	svcs := map[string]*SvcRow{}
 	for _, row := range rows {
 		if row.Outside {
@@ -156,6 +189,10 @@ func computeRows(res map[string]*Resource, nsName map[string]string, official, o
 		s.AttrOfficial += row.Official
 		s.AttrOursBeyond += row.OursBeyond
 		s.AttrUncovered += row.Unc
+		s.DTotal += row.DTotal
+		s.DOfficial += row.DOfficial
+		s.DOursBeyond += row.DOursBeyond
+		s.DUncovered += row.DUnc
 	}
 	var out []*SvcRow
 	for _, s := range svcs {

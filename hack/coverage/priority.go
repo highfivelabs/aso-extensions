@@ -174,6 +174,7 @@ func tierRollup(svcs []*SvcRow, p Priority) []*TierRow {
 		t.AttrOfficial += s.AttrOfficial
 		t.AttrOursBeyond += s.AttrOursBeyond
 		t.AttrUncovered += s.AttrUncovered
+		t.addDistinct(s)
 	}
 	for _, t := range out {
 		sort.Strings(t.Services)
@@ -185,11 +186,12 @@ func tiersCSV(ts []*TierRow) []byte {
 	rows := [][]string{{"tier", "services", "attributes_total", "attributes_official", "attributes_ours_beyond",
 		"attributes_uncovered", "pct_official", "pct_ours_beyond", "pct_uncovered",
 		"resources_total", "resources_official", "resources_ours_beyond"}}
+	rows[0] = append(rows[0], distinctCols...)
 	for _, t := range ts {
-		rows = append(rows, []string{itoa(t.Tier), itoa(len(t.Services)), itoa(t.AttrTotal), itoa(t.AttrOfficial),
+		rows = append(rows, append([]string{itoa(t.Tier), itoa(len(t.Services)), itoa(t.AttrTotal), itoa(t.AttrOfficial),
 			itoa(t.AttrOursBeyond), itoa(t.AttrUncovered),
 			pct(t.AttrOfficial, t.AttrTotal), pct(t.AttrOursBeyond, t.AttrTotal), pct(t.AttrUncovered, t.AttrTotal),
-			itoa(t.ResTotal), itoa(t.ResOfficial), itoa(t.ResOursBeyond)})
+			itoa(t.ResTotal), itoa(t.ResOfficial), itoa(t.ResOursBeyond)}, t.distinctRow()...))
 	}
 	return writeCSV(rows)
 }
@@ -222,6 +224,10 @@ func categoryRollup(rows []*ResRow, p Priority) []*CategoryRow {
 		c.AttrOfficial += r.Official
 		c.AttrOursBeyond += r.OursBeyond
 		c.AttrUncovered += r.Unc
+		c.DTotal += r.DTotal
+		c.DOfficial += r.DOfficial
+		c.DOursBeyond += r.DOursBeyond
+		c.DUncovered += r.DUnc
 	}
 	return out
 }
@@ -239,10 +245,11 @@ func categoriesCSV(cs []*CategoryRow) []byte {
 	rows := [][]string{{"category", "services", "resources_total", "resources_official", "resources_ours_beyond",
 		"attributes_total", "attributes_official", "attributes_ours_beyond", "attributes_uncovered",
 		"pct_official", "pct_ours_beyond", "pct_uncovered"}}
+	rows[0] = append(rows[0], distinctCols...)
 	for _, c := range cs {
-		rows = append(rows, []string{c.Category, itoa(len(c.Services)), itoa(c.ResTotal), itoa(c.ResOfficial), itoa(c.ResOursBeyond),
+		rows = append(rows, append([]string{c.Category, itoa(len(c.Services)), itoa(c.ResTotal), itoa(c.ResOfficial), itoa(c.ResOursBeyond),
 			itoa(c.AttrTotal), itoa(c.AttrOfficial), itoa(c.AttrOursBeyond), itoa(c.AttrUncovered),
-			pct(c.AttrOfficial, c.AttrTotal), pct(c.AttrOursBeyond, c.AttrTotal), pct(c.AttrUncovered, c.AttrTotal)})
+			pct(c.AttrOfficial, c.AttrTotal), pct(c.AttrOursBeyond, c.AttrTotal), pct(c.AttrUncovered, c.AttrTotal)}, c.distinctRow()...))
 	}
 	return writeCSV(rows)
 }
