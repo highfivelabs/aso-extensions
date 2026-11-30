@@ -93,6 +93,16 @@ its claim is ASO's `ClaimResource`, its requests go through ASO's
 `GenericClient` and connection factory, its subscription check is ASO's
 `checkSubscription`, rewritten, and a pending operation is kept in ASO's
 poller annotations);
+`apis/insights/v20150501/`, `apis/storage/v20260901/` (the hand-written
+types; the generated `storage.azure.hfl.dev/v20260901` kinds stay in
+`apis/arm/storage`), `pkg/reconcilers/insights/`, `pkg/reconcilers/storage/`
+and `pkg/armraw/` (ComponentsAnalyticsItem and
+StorageAccountsBlobServicesContainersImmutabilityPolicy, docs/plan.md f96:
+no ASO source, as ASO has neither kind; their claim is ASO's
+`ClaimResource`, their connection ASO's connection factory, their requests
+go through a pipeline built from ASO's `GenericClient` credential and
+options, and their subscription check is ASO's `checkSubscription`,
+rewritten as VaultsProtectedItem's);
 `pkg/fakecloud/` (`pkg/fakecloud/azuresql`, a TDS server, among them); `cmd/`; `test/`; `tests/`. Generated from ASO at the pin
 by `hack/generate.sh`: `config/test/aso-crds/` (test owner CRDs, now with
 `ResourceGroup`) and `config/rbac/aso-owner-reader.yaml` (ASO's API

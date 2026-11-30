@@ -104,3 +104,37 @@ kinds:
       recoveryNetworkReference.armId: properties.recoveryNetworkId
       instanceType: properties.fabricSpecificDetails.instanceType
       primaryNetworkReference.armId: properties.fabricSpecificDetails.primaryNetworkId
+  - crd: config/crds/insights.azure.hfl.dev_componentsanalyticsitems.yaml
+    armType: Microsoft.Insights/components/analyticsItems
+    api: "2015-05-01"
+    note: "by hand: an item is named by a query parameter (id, or name), not a path segment, so no generated kind can model it (f96); scope user is myanalyticsItems"
+    # azureName is the item's Name; scope picks the path (analyticsItems or myanalyticsItems).
+    ignore: [owner]
+    map:
+      azureName: Name
+      scope: Scope
+      type: Type
+      content: Content
+      functionAlias: Properties.functionAlias
+  - crd: config/crds/insights.azure.hfl.dev_componentsanalyticsitems.yaml
+    armType: Microsoft.Insights/components/myanalyticsItems
+    api: "2015-05-01"
+    note: "the same kind with scope user (a user's own items, myanalyticsItems; f96)"
+    # azureName is the item's Name; scope picks the path (analyticsItems or myanalyticsItems).
+    ignore: [owner]
+    map:
+      azureName: Name
+      scope: Scope
+      type: Type
+      content: Content
+      functionAlias: Properties.functionAlias
+  - crd: config/crds/storage.azure.hfl.dev_storageaccountsblobservicescontainersimmutabilitypolicies.yaml
+    armType: Microsoft.Storage/storageAccounts/blobServices/containers/immutabilityPolicies
+    api: "2026-09-01"
+    note: "by hand: If-Match on the DELETE, lock and extend, which ASO's generic reconciler never sends; a locked policy takes no PUT (f96)"
+    ignore: [owner]
+    map:
+      immutabilityPeriodSinceCreationInDays: properties.immutabilityPeriodSinceCreationInDays
+      allowProtectedAppendWrites: properties.allowProtectedAppendWrites
+      allowProtectedAppendWritesAll: properties.allowProtectedAppendWritesAll
+      locked: properties.state

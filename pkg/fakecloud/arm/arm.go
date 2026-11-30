@@ -212,6 +212,10 @@ type ARM struct {
 	// inquired holds, by lower-case container ID, the storage containers
 	// asked for their file shares (inquire; fileshares.go).
 	inquired map[string]bool
+	// analyticsItems holds Application Insights Analytics items, by
+	// component, scope path and (for a user's own) bearer token, then by
+	// Id (analyticsitems.go).
+	analyticsItems map[string]map[string]map[string]any
 	// Log records every request: "METHOD path status".
 	Log []string
 	// Now is the clock systemData's times come from (time.Now when nil).
@@ -366,6 +370,12 @@ func (a *ARM) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	if a.serveNetworkMapping(rec, r, path) {
+		return
+	}
+	if a.serveAnalyticsItems(rec, r, path) {
+		return
+	}
+	if a.serveImmutabilityPolicy(rec, r, path) {
 		return
 	}
 	a.serveResource(rec, r, path)

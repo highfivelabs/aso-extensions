@@ -114,7 +114,7 @@ cp "${out}/dbforpostgresql.azure.com_flexibleservers.yaml" "${out}/keyvault.azur
   "${out}/network.azure.com_dnszones.yaml" "${out}/network.azure.com_privatednszones.yaml" \
   "${out}/documentdb.azure.com_databaseaccounts.yaml" "${out}/documentdb.azure.com_sqldatabases.yaml" \
   "${out}/cognitiveservices.azure.com_accounts.yaml" "${out}/cognitiveservices.azure.com_projects.yaml" \
-  "${out}/storage.azure.com_storageaccounts.yaml" "${out}/insights.azure.com_components.yaml" \
+  "${out}/storage.azure.com_storageaccounts.yaml" "${out}/storage.azure.com_storageaccountsblobservicescontainers.yaml" "${out}/insights.azure.com_components.yaml" \
   "${out}/network.azure.com_azurefirewalls.yaml" \
   "${out}/network.azure.com_bastionhosts.yaml" \
   "${out}/network.azure.com_ddosprotectionplans.yaml" \
