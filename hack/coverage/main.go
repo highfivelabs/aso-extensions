@@ -144,7 +144,7 @@ func run(root string, check, verbose bool) error {
 		{"README.md", "<!-- upjet-summary:start -->", "<!-- upjet-summary:end -->", upjetSummary(up)},
 		{coverageDir + "/foundation.md", "<!-- upjet-gaps:start -->", "<!-- upjet-gaps:end -->", upjetGapTable(up, 25)},
 		{"README.md", startMarker, endMarker, readmeSection(svcs, tiers, cats, prio, tf)},
-		{coverageDir + "/foundation.md", "<!-- foundation:start -->", "<!-- foundation:end -->", foundationTable(rows, res, prio, avm, cats)},
+		{coverageDir + "/foundation.md", "<!-- foundation:start -->", "<!-- foundation:end -->", foundationTable(rows, res, prio, avm, distinctCats(cats))},
 		{coverageDir + "/README.md", "<!-- numbers:start -->", "<!-- numbers:end -->", numbersBlock(&src, stats, docs, res, rows, svcs, tiers, cats, official, ours, tf)},
 	})
 }
