@@ -1234,11 +1234,11 @@ Microsoft.Insights,Microsoft.Insights/actionGroups,52,insights.azure.com/ActionG
 Microsoft.Insights,Microsoft.Insights/activityLogAlerts,15,insights.azure.com/ActivityLogAlert,13,,0,2,false,spec_api=2026-01-01; official_api=2020-10-01; official-api-differs-from-spec,15,13,0,2
 Microsoft.Insights,Microsoft.Insights/autoscalesettings,44,insights.azure.com/AutoscaleSetting,44,,0,0,false,spec_api=2022-10-01; official_api=2022-10-01,44,44,0,0
 Microsoft.Insights,Microsoft.Insights/components,18,insights.azure.com/Component,18,,0,0,false,spec_api=2020-02-02; official_api=2020-02-02,18,18,0,0
-Microsoft.Insights,Microsoft.Insights/components/analyticsItems,3,,0,,0,3,false,spec_api=2015-05-01,3,0,0,3
+Microsoft.Insights,Microsoft.Insights/components/analyticsItems,3,,0,insights.azure.hfl.dev/ComponentsAnalyticsItem,3,0,false,spec_api=2015-05-01; ours_api=2015-05-01,3,0,3,0
 Microsoft.Insights,Microsoft.Insights/components/exportconfiguration,9,,0,,0,9,false,spec_api=2015-05-01,9,0,0,9
 Microsoft.Insights,Microsoft.Insights/components/favorites,7,,0,,0,7,false,spec_api=2015-05-01,7,0,0,7
 Microsoft.Insights,Microsoft.Insights/components/linkedStorageAccounts,1,,0,insights.azure.hfl.dev/ComponentsLinkedStorageAccount,1,0,false,spec_api=2020-03-01-preview; spec-preview-only; ours_api=2020-03-01-preview,1,0,1,0
-Microsoft.Insights,Microsoft.Insights/components/myanalyticsItems,3,,0,,0,3,false,spec_api=2015-05-01,0,0,0,0
+Microsoft.Insights,Microsoft.Insights/components/myanalyticsItems,3,,0,insights.azure.hfl.dev/ComponentsAnalyticsItem,3,0,false,spec_api=2015-05-01; ours_api=2015-05-01,0,0,0,0
 Microsoft.Insights,Microsoft.Insights/components/pricingPlans,5,insights.azure.com/PricingPlan,5,,0,0,false,spec_api=2017-10-01; official_api=2017-10-01,5,5,0,0
 Microsoft.Insights,Microsoft.Insights/components/ProactiveDetectionConfigs,12,,0,insights.azure.hfl.dev/ComponentsProactiveDetectionConfig,11,1,false,spec_api=2015-05-01; ours_api=2018-05-01-preview; ours-api-differs-from-spec,12,0,11,1
 Microsoft.Insights,Microsoft.Insights/dataCollectionEndpoints,16,insights.azure.com/DataCollectionEndpoint,12,,0,4,false,spec_api=2024-03-11; official_api=2024-03-11,16,12,0,4
@@ -1883,7 +1883,7 @@ Microsoft.ResourceGraph,Microsoft.ResourceGraph/offerings/queryEndpoints,5,,0,,0
 Microsoft.ResourceGraph,Microsoft.ResourceGraph/offerings/queryEndpoints/locations/activation,1,,0,,0,1,false,spec_api=2026-05-01-preview; spec-preview-only,1,0,0,1
 Microsoft.ResourceGraph,Microsoft.ResourceGraph/queries,5,,0,,0,5,false,spec_api=2024-04-01,5,0,0,5
 Microsoft.Resources,Microsoft.Resources/dataBoundaries,1,,0,,0,1,false,spec_api=2024-08-01,1,0,0,1
-Microsoft.Resources,Microsoft.Resources/deployments,30,,0,,0,30,false,spec_api=2026-06-01,30,0,0,30
+Microsoft.Resources,Microsoft.Resources/deployments,30,,0,resources.azure.hfl.dev/TemplateDeployment,30,0,false,spec_api=2026-06-01; ours_api=2025-04-01; ours-api-differs-from-spec,30,0,30,0
 Microsoft.Resources,Microsoft.Resources/deploymentScripts,22,,0,resources.azure.hfl.dev/DeploymentScript,0,22,false,spec_api=2023-08-01; ours_api=2023-08-01,22,0,0,22
 Microsoft.Resources,Microsoft.Resources/deploymentStacks,36,,0,resources.azure.hfl.dev/DeploymentStack,36,0,false,spec_api=2025-07-01; ours_api=2025-07-01,36,0,36,0
 Microsoft.Resources,Microsoft.Resources/deploymentStacksWhatIfResults,37,,0,,0,37,false,spec_api=2025-07-01,14,0,0,14
@@ -2164,7 +2164,7 @@ Microsoft.Storage,Microsoft.Storage/storageAccounts/advancedPlatformMetrics,3,,0
 Microsoft.Storage,Microsoft.Storage/storageAccounts/blobAccessPointConfigurations,18,,0,storage.azure.hfl.dev/StorageAccountsBlobAccessPointConfiguration,18,0,false,spec_api=2026-09-01; ours_api=2026-09-01,18,0,18,0
 Microsoft.Storage,Microsoft.Storage/storageAccounts/blobServices,26,storage.azure.com/StorageAccountsBlobService,26,,0,0,false,spec_api=2026-09-01; official_api=2026-06-01; official-api-differs-from-spec,26,26,0,0
 Microsoft.Storage,Microsoft.Storage/storageAccounts/blobServices/containers,9,storage.azure.com/StorageAccountsBlobServicesContainer,7,,0,2,false,spec_api=2026-09-01; official_api=2026-06-01; official-api-differs-from-spec,9,7,0,2
-Microsoft.Storage,Microsoft.Storage/storageAccounts/blobServices/containers/immutabilityPolicies,3,,0,,0,3,false,spec_api=2026-09-01,3,0,0,3
+Microsoft.Storage,Microsoft.Storage/storageAccounts/blobServices/containers/immutabilityPolicies,3,,0,storage.azure.hfl.dev/StorageAccountsBlobServicesContainersImmutabilityPolicy,3,0,false,spec_api=2026-09-01; ours_api=2026-09-01,3,0,3,0
 Microsoft.Storage,Microsoft.Storage/storageAccounts/connectors,11,,0,storage.azure.hfl.dev/StorageAccountsConnector,11,0,false,spec_api=2026-09-01; ours_api=2026-06-01; ours-api-differs-from-spec,11,0,11,0
 Microsoft.Storage,Microsoft.Storage/storageAccounts/dataShares,8,,0,storage.azure.hfl.dev/StorageAccountsDataShare,8,0,false,spec_api=2026-09-01; ours_api=2026-06-01; ours-api-differs-from-spec,8,0,8,0
 Microsoft.Storage,Microsoft.Storage/storageAccounts/encryptionScopes,4,,0,storage.azure.hfl.dev/StorageAccountsEncryptionScope,4,0,false,spec_api=2026-09-01; ours_api=2026-06-01; ours-api-differs-from-spec,4,0,4,0

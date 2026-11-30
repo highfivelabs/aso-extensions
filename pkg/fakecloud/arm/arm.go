@@ -37,7 +37,9 @@
 // deleted), Network Watcher connection monitors and address prefix sets
 // (networkwatcher.go: test groups that name the monitor's own endpoints and
 // test configurations, CIDR prefixes), Defender for Cloud governance rules
-// (governance.go: GUID keys, one priority per scope), Sentinel settings and
+// (governance.go: GUID keys, one priority per scope), template deployments
+// (deployments.go: each PUT a counted run, a record kept apart from what the
+// run made), Sentinel settings and
 // the workspace manager (sentinel.go: settings named by kind, members,
 // groups and assignments that name what exists), Defender custom
 // assessments (assessments.go: GUID metadata keys, an assessment named after
@@ -207,6 +209,10 @@ type ARM struct {
 	backupOps  map[string]int
 	opSeq      int
 	discovered map[string]map[string]bool
+	// analyticsItems holds Application Insights Analytics items, by
+	// component, scope path and (for a user's own) bearer token, then by
+	// Id (analyticsitems.go).
+	analyticsItems map[string]map[string]map[string]any
 	// Log records every request: "METHOD path status".
 	Log []string
 	// Now is the clock systemData's times come from (time.Now when nil).
@@ -224,6 +230,9 @@ type ARM struct {
 	// rotationPolicies holds keys' rotation policies (vaultkeys.go), by
 	// lower-case key ID.
 	rotationPolicies map[string]map[string]any
+	// deploymentRuns counts each template deployment's runs, by lower-case
+	// deployment ID (deployments.go).
+	deploymentRuns map[string]int
 }
 
 // New returns an empty fake Resource Manager.
@@ -355,6 +364,12 @@ func (a *ARM) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	if a.serveBackup(rec, r, path) {
+		return
+	}
+	if a.serveAnalyticsItems(rec, r, path) {
+		return
+	}
+	if a.serveImmutabilityPolicy(rec, r, path) {
 		return
 	}
 	a.serveResource(rec, r, path)
@@ -532,6 +547,10 @@ func (a *ARM) serveResource(w http.ResponseWriter, r *http.Request, id string) {
 			return
 		}
 		if status, code, msg := a.checkNetApp(id, body); code != "" {
+			writeError(w, status, code, msg)
+			return
+		}
+		if status, code, msg := a.checkDeployment(id, body); code != "" {
 			writeError(w, status, code, msg)
 			return
 		}

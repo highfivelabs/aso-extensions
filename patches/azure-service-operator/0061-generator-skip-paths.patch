@@ -1,0 +1,74 @@
+diff --git a/v2/tools/generator/internal/jsonast/swagger_type_extractor.go b/v2/tools/generator/internal/jsonast/swagger_type_extractor.go
+index cee2b11..d831482 100644
+--- a/v2/tools/generator/internal/jsonast/swagger_type_extractor.go
++++ b/v2/tools/generator/internal/jsonast/swagger_type_extractor.go
+@@ -144,6 +144,12 @@ func (extractor *SwaggerTypeExtractor) ExtractResourceTypes(ctx context.Context,
+ 			continue
+ 		}
+ 
++		// Modified by High Five Labs: a path listed in ASO_GENERATOR_SKIP_PATHS
++		// is not read as a resource.
++		if SkippedPath(rawOperationPath) {
++			continue
++		}
++
+ 		specSchema, statusSchema, ok := extractor.findARMResourceSchema(op, rawOperationPath)
+ 		if !ok {
+ 			continue
+@@ -1247,6 +1253,21 @@ func multiScopeURI(a, b string) (string, bool) {
+ }
+ 
+ var urlParameterRegex = regexp.MustCompile(`\{.*?}`)
++
++// SkippedPath is whether rawOperationPath is one of the paths, separated by
++// commas, in ASO_GENERATOR_SKIP_PATHS (Modified by High Five Labs). A spec
++// may define one resource with a different body at some of its scopes (a
++// template deployment's ScopedDeployment at a management group and the
++// tenant, against its Deployment elsewhere), which the generator refuses as
++// a resource defined differently; skipping those paths keeps the others.
++func SkippedPath(rawOperationPath string) bool {
++	for _, p := range strings.Split(os.Getenv("ASO_GENERATOR_SKIP_PATHS"), ",") {
++		if p = strings.TrimSpace(p); p != "" && p == rawOperationPath {
++			return true
++		}
++	}
++	return false
++}
+ 
+ // isListedResource reports whether the ARM type of operationPath (after its
+ // last /providers/: Microsoft.Network/networkWatchers/packetCaptures) is
+diff --git a/v2/tools/generator/internal/jsonast/skipped_path_test.go b/v2/tools/generator/internal/jsonast/skipped_path_test.go
+new file mode 100644
+index 0000000..80a0d02
+--- /dev/null
++++ b/v2/tools/generator/internal/jsonast/skipped_path_test.go
+@@ -0,0 +1,29 @@
++/*
++ * Copyright (c) Microsoft Corporation.
++ * Licensed under the MIT license.
++ */
++
++package jsonast
++
++import (
++	"testing"
++
++	. "github.com/onsi/gomega"
++)
++
++// Modified by High Five Labs: the paths ASO_GENERATOR_SKIP_PATHS lists are
++// skipped, exactly as written, and no other.
++func Test_SkippedPath(t *testing.T) {
++	g := NewGomegaWithT(t)
++	tenant := "/providers/Microsoft.Resources/deployments/{deploymentName}"
++	group := "/providers/Microsoft.Management/managementGroups/{groupId}/providers/Microsoft.Resources/deployments/{deploymentName}"
++
++	t.Setenv("ASO_GENERATOR_SKIP_PATHS", "")
++	g.Expect(SkippedPath(tenant)).To(BeFalse())
++
++	t.Setenv("ASO_GENERATOR_SKIP_PATHS", tenant+", "+group)
++	g.Expect(SkippedPath(tenant)).To(BeTrue())
++	g.Expect(SkippedPath(group)).To(BeTrue())
++	g.Expect(SkippedPath("/{scope}/providers/Microsoft.Resources/deployments/{deploymentName}")).To(BeFalse())
++	g.Expect(SkippedPath(tenant + "/x")).To(BeFalse())
++}

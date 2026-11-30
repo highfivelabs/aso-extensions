@@ -1,0 +1,114 @@
+diff --git a/v2/tools/generator/internal/interfaces/kubernetes_resource_interface.go b/v2/tools/generator/internal/interfaces/kubernetes_resource_interface.go
+index cd349c0..f01b36f 100644
+--- a/v2/tools/generator/internal/interfaces/kubernetes_resource_interface.go
++++ b/v2/tools/generator/internal/interfaces/kubernetes_resource_interface.go
+@@ -10,6 +10,7 @@ import (
+ 	"go/token"
+ 	"os"
+ 	"sort"
++	"strings"
+ 
+ 	"github.com/dave/dst"
+ 	"github.com/go-logr/logr"
+@@ -184,6 +185,22 @@ func AddKubernetesResourceInterfaceImpls(
+ 		}
+ 	}
+ 
++	if path := os.Getenv("ASO_GENERATOR_KIND_CEL_RULES"); path != "" {
++		// Modified by High Five Labs: CEL rules on chosen kinds, from a file
++		// (KindCELRules), for what a kind refuses outright with no webhook.
++		if rt, ok := astmodel.AsResourceType(updatedResource.Type()); ok {
++			name := updatedResource.Name()
++			annotations, err := KindCELRules(path, name.InternalPackageReference().Group(), name.Name())
++			if err != nil {
++				return nil, err
++			}
++			for _, annotation := range annotations {
++				rt = rt.WithAnnotation(annotation)
++			}
++			updatedResource = updatedResource.WithType(rt)
++		}
++	}
++
+ 	result := astmodel.MakeTypeDefinitionSetFromDefinitions(
+ 		updatedResource,
+ 		specDef,
+@@ -822,6 +839,35 @@ func CELValidationAnnotations(hasOwner bool, hasAzureName bool) []string {
+ 	}
+ 	return result
+ }
++
++// KindCELRules returns the kubebuilder XValidation markers the file at path
++// gives the resource kind in group (Modified by High Five Labs, for
++// ASO_GENERATOR_KIND_CEL_RULES). Each line of the file is a group, a kind and
++// the marker's arguments (rule="...",message="..."), separated by white
++// space; a line starting with # is a comment.
++func KindCELRules(path string, group string, kind string) ([]string, error) {
++	content, err := os.ReadFile(path)
++	if err != nil {
++		return nil, eris.Wrapf(err, "reading kind CEL rules from %s", path)
++	}
++	var result []string
++	for _, line := range strings.Split(string(content), "\n") {
++		line = strings.TrimSpace(line)
++		if line == "" || strings.HasPrefix(line, "#") {
++			continue
++		}
++		fields := strings.Fields(line)
++		if len(fields) < 3 {
++			return nil, eris.Errorf("kind CEL rule %q: want a group, a kind and the rule", line)
++		}
++		if fields[0] != group || fields[1] != kind {
++			continue
++		}
++		rest := strings.TrimSpace(strings.TrimPrefix(strings.TrimSpace(strings.TrimPrefix(line, fields[0])), fields[1]))
++		result = append(result, "// +kubebuilder:validation:XValidation:"+rest)
++	}
++	return result, nil
++}
+ 
+ // newFixedSegmentsFunction creates a function that returns the fixed names
+ // of a resource's path by type (Modified by High Five Labs,
+diff --git a/v2/tools/generator/internal/interfaces/kind_cel_rules_test.go b/v2/tools/generator/internal/interfaces/kind_cel_rules_test.go
+new file mode 100644
+index 0000000..82e0319
+--- /dev/null
++++ b/v2/tools/generator/internal/interfaces/kind_cel_rules_test.go
+@@ -0,0 +1,37 @@
++/*
++ * Copyright (c) Microsoft Corporation.
++ * Licensed under the MIT license.
++ */
++
++package interfaces
++
++import (
++	"os"
++	"path/filepath"
++	"testing"
++
++	. "github.com/onsi/gomega"
++)
++
++// Modified by High Five Labs: the markers ASO_GENERATOR_KIND_CEL_RULES adds
++// to the kinds its file names, and to no other.
++func Test_KindCELRules(t *testing.T) {
++	t.Parallel()
++	g := NewGomegaWithT(t)
++
++	path := filepath.Join(t.TempDir(), "rules.txt")
++	content := "# a comment\n\nresources TemplateDeployment rule=\"self.spec.x != 'y'\",message=\"no y\"\nresources Other rule=\"true\"\n"
++	g.Expect(os.WriteFile(path, []byte(content), 0o600)).To(Succeed())
++
++	rules, err := KindCELRules(path, "resources", "TemplateDeployment")
++	g.Expect(err).ToNot(HaveOccurred())
++	g.Expect(rules).To(Equal([]string{`// +kubebuilder:validation:XValidation:rule="self.spec.x != 'y'",message="no y"`}))
++
++	none, err := KindCELRules(path, "network", "TemplateDeployment")
++	g.Expect(err).ToNot(HaveOccurred())
++	g.Expect(none).To(BeEmpty())
++
++	g.Expect(os.WriteFile(path, []byte("resources TemplateDeployment\n"), 0o600)).To(Succeed())
++	_, err = KindCELRules(path, "resources", "TemplateDeployment")
++	g.Expect(err).To(HaveOccurred())
++}

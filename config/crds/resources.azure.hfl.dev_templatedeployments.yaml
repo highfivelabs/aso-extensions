@@ -1,0 +1,1297 @@
+---
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  annotations:
+    controller-gen.kubebuilder.io/version: v0.19.0
+  name: templatedeployments.resources.azure.hfl.dev
+spec:
+  group: resources.azure.hfl.dev
+  names:
+    categories:
+    - azure
+    - resources
+    kind: TemplateDeployment
+    listKind: TemplateDeploymentList
+    plural: templatedeployments
+    singular: templatedeployment
+  scope: Namespaced
+  versions:
+  - additionalPrinterColumns:
+    - jsonPath: .status.conditions[?(@.type=='Ready')].status
+      name: Ready
+      type: string
+    - jsonPath: .status.conditions[?(@.type=='Ready')].severity
+      name: Severity
+      type: string
+    - jsonPath: .status.conditions[?(@.type=='Ready')].reason
+      name: Reason
+      type: string
+    - jsonPath: .status.conditions[?(@.type=='Ready')].message
+      name: Message
+      type: string
+    name: v20250401
+    schema:
+      openAPIV3Schema:
+        description: |-
+          Generator information:
+          - Generated from: /resources/resource-manager/Microsoft.Resources/deployments/stable/2025-04-01/deployments.json
+          - ARM URI: /{scope}/providers/Microsoft.Resources/deployments/{deploymentName}
+        properties:
+          apiVersion:
+            description: |-
+              APIVersion defines the versioned schema of this representation of an object.
+              Servers should convert recognized schemas to the latest internal value, and
+              may reject unrecognized values.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
+            type: string
+          kind:
+            description: |-
+              Kind is a string value representing the REST resource this object represents.
+              Servers may infer this from the endpoint the client submits requests to.
+              Cannot be updated.
+              In CamelCase.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
+            type: string
+          metadata:
+            type: object
+          spec:
+            properties:
+              azureName:
+                description: |-
+                  AzureName: The name of the resource in Azure. This is often the same as the name of the resource in Kubernetes but it
+                  doesn't have to be.
+                maxLength: 64
+                minLength: 1
+                pattern: ^[-\w\._\(\)]+$
+                type: string
+              identity:
+                description: 'Identity: The Managed Identity configuration for a deployment.'
+                properties:
+                  type:
+                    description: 'Type: The identity type.'
+                    enum:
+                    - None
+                    - UserAssigned
+                    type: string
+                  userAssignedIdentities:
+                    description: 'UserAssignedIdentities: The set of user assigned
+                      identities associated with the resource.'
+                    items:
+                      description: Information about the user assigned identity for
+                        the resource
+                      properties:
+                        reference:
+                          description: ResourceReference represents a resource reference,
+                            either to a Kubernetes resource or directly to an Azure
+                            resource via ARMID
+                          properties:
+                            armId:
+                              description: |-
+                                ARMID is a string of the form /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}.
+                                The /resourcegroups/{resourceGroupName} bit is optional as some resources are scoped at the subscription level
+                                ARMID is mutually exclusive with Group, Kind, Namespace and Name.
+                              pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                              type: string
+                            group:
+                              description: Group is the Kubernetes group of the resource.
+                              type: string
+                            kind:
+                              description: Kind is the Kubernetes kind of the resource.
+                              type: string
+                            name:
+                              description: Name is the Kubernetes name of the resource.
+                              type: string
+                          type: object
+                      type: object
+                    type: array
+                required:
+                - type
+                type: object
+              location:
+                description: 'Location: The location to store the deployment data.'
+                type: string
+              operatorSpec:
+                description: |-
+                  OperatorSpec: The specification for configuring operator behavior. This field is interpreted by the operator and not
+                  passed directly to Azure
+                properties:
+                  configMapExpressions:
+                    description: 'ConfigMapExpressions: configures where to place
+                      operator written dynamic ConfigMaps (created with CEL expressions).'
+                    items:
+                      description: |-
+                        DestinationExpression is a CEL expression and a destination to store the result in. The destination may
+                        be a secret or a configmap. The value of the expression is stored at the specified location in
+                        the destination.
+                      properties:
+                        annotations:
+                          additionalProperties:
+                            type: string
+                          description: Annotations is an optional set of annotations
+                            to apply to the destination resource.
+                          type: object
+                        key:
+                          description: |-
+                            Key is the key in the ConfigMap or Secret being written to. If the CEL expression in Value returns a string
+                            this is required to identify what key to write to. If the CEL expression in Value returns a map[string]string
+                            Key must not be set, instead the keys written will be determined dynamically based on the keys of the resulting
+                            map[string]string.
+                          type: string
+                        labels:
+                          additionalProperties:
+                            type: string
+                          description: Labels is an optional set of labels to apply
+                            to the destination resource.
+                          type: object
+                        name:
+                          description: |-
+                            Name is the name of the Kubernetes configmap or secret to write to.
+                            The configmap or secret will be created in the same namespace as the resource.
+                          type: string
+                        value:
+                          description: |-
+                            Value is a CEL expression. The CEL expression may return a string or a map[string]string. For more information
+                            on CEL in ASO see https://azure.github.io/azure-service-operator/guide/expressions/
+                          type: string
+                      required:
+                      - name
+                      - value
+                      type: object
+                    type: array
+                  secretExpressions:
+                    description: 'SecretExpressions: configures where to place operator
+                      written dynamic secrets (created with CEL expressions).'
+                    items:
+                      description: |-
+                        DestinationExpression is a CEL expression and a destination to store the result in. The destination may
+                        be a secret or a configmap. The value of the expression is stored at the specified location in
+                        the destination.
+                      properties:
+                        annotations:
+                          additionalProperties:
+                            type: string
+                          description: Annotations is an optional set of annotations
+                            to apply to the destination resource.
+                          type: object
+                        key:
+                          description: |-
+                            Key is the key in the ConfigMap or Secret being written to. If the CEL expression in Value returns a string
+                            this is required to identify what key to write to. If the CEL expression in Value returns a map[string]string
+                            Key must not be set, instead the keys written will be determined dynamically based on the keys of the resulting
+                            map[string]string.
+                          type: string
+                        labels:
+                          additionalProperties:
+                            type: string
+                          description: Labels is an optional set of labels to apply
+                            to the destination resource.
+                          type: object
+                        name:
+                          description: |-
+                            Name is the name of the Kubernetes configmap or secret to write to.
+                            The configmap or secret will be created in the same namespace as the resource.
+                          type: string
+                        value:
+                          description: |-
+                            Value is a CEL expression. The CEL expression may return a string or a map[string]string. For more information
+                            on CEL in ASO see https://azure.github.io/azure-service-operator/guide/expressions/
+                          type: string
+                      required:
+                      - name
+                      - value
+                      type: object
+                    type: array
+                type: object
+              owner:
+                description: |-
+                  Owner: The owner of the resource. The owner controls where the resource goes when it is deployed. The owner also
+                  controls the resources lifecycle. When the owner is deleted the resource will also be deleted. This resource is an
+                  extension resource, which means that any other Azure resource can be its owner.
+                properties:
+                  armId:
+                    description: Ownership across namespaces is not supported.
+                    pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                    type: string
+                  group:
+                    description: Group is the Kubernetes group of the resource.
+                    type: string
+                  kind:
+                    description: Kind is the Kubernetes kind of the resource.
+                    type: string
+                  name:
+                    description: This is the name of the Kubernetes resource to reference.
+                    type: string
+                type: object
+                x-kubernetes-validations:
+                - message: set armId alone, or group, kind and name together
+                  rule: 'has(self.armId) ? !(has(self.group) || has(self.kind) ||
+                    has(self.name)) : (has(self.group) && has(self.kind) && has(self.name))'
+              properties:
+                description: 'Properties: The deployment properties.'
+                properties:
+                  debugSetting:
+                    description: 'DebugSetting: The debug setting of the deployment.'
+                    properties:
+                      detailLevel:
+                        description: |-
+                          DetailLevel: Specifies the type of information to log for debugging. The permitted values are none, requestContent,
+                          responseContent, or both requestContent and responseContent separated by a comma. The default is none. When setting this
+                          value, carefully consider the type of information you are passing in during deployment. By logging information about the
+                          request or response, you could potentially expose sensitive data that is retrieved through the deployment operations.
+                        type: string
+                    type: object
+                  expressionEvaluationOptions:
+                    description: |-
+                      ExpressionEvaluationOptions: Specifies whether template expressions are evaluated within the scope of the parent
+                      template or nested template. Only applicable to nested templates. If not specified, default value is outer.
+                    properties:
+                      scope:
+                        description: 'Scope: The scope to be used for evaluation of
+                          parameters, variables and functions in a nested template.'
+                        enum:
+                        - Inner
+                        - NotSpecified
+                        - Outer
+                        type: string
+                    type: object
+                  extensionConfigs:
+                    additionalProperties:
+                      additionalProperties:
+                        description: Represents the value for an extension config
+                          property.
+                        properties:
+                          keyVaultReference:
+                            description: 'KeyVaultReference: The Azure Key Vault reference
+                              used to retrieve the secret value of the extension config
+                              property.'
+                            properties:
+                              keyVault:
+                                description: 'KeyVault: Azure Key Vault reference.'
+                                properties:
+                                  reference:
+                                    description: 'Reference: Azure Key Vault resource
+                                      id.'
+                                    properties:
+                                      armId:
+                                        description: |-
+                                          ARMID is a string of the form /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}.
+                                          The /resourcegroups/{resourceGroupName} bit is optional as some resources are scoped at the subscription level
+                                          ARMID is mutually exclusive with Group, Kind, Namespace and Name.
+                                        pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                                        type: string
+                                      group:
+                                        description: Group is the Kubernetes group
+                                          of the resource.
+                                        type: string
+                                      kind:
+                                        description: Kind is the Kubernetes kind of
+                                          the resource.
+                                        type: string
+                                      name:
+                                        description: Name is the Kubernetes name of
+                                          the resource.
+                                        type: string
+                                    type: object
+                                required:
+                                - reference
+                                type: object
+                              secretName:
+                                description: 'SecretName: Azure Key Vault secret name.'
+                                type: string
+                              secretVersion:
+                                description: 'SecretVersion: Azure Key Vault secret
+                                  version.'
+                                type: string
+                            required:
+                            - keyVault
+                            - secretName
+                            type: object
+                          value:
+                            description: 'Value: The value of the extension config
+                              property.'
+                            x-kubernetes-preserve-unknown-fields: true
+                        type: object
+                      type: object
+                    description: |-
+                      ExtensionConfigs: The configurations to use for deployment extensions. The keys of this object are deployment extension
+                      aliases as defined in the deployment template.
+                    type: object
+                  externalInputDefinitions:
+                    additionalProperties:
+                      description: Deployment external input definition for parameterization.
+                      properties:
+                        config:
+                          description: 'Config: Configuration for the external input.'
+                          x-kubernetes-preserve-unknown-fields: true
+                        kind:
+                          description: 'Kind: The kind of external input.'
+                          type: string
+                      required:
+                      - kind
+                      type: object
+                    description: 'ExternalInputDefinitions: External input definitions,
+                      used by external tooling to define expected external input values.'
+                    type: object
+                  externalInputs:
+                    additionalProperties:
+                      description: Deployment external input for parameterization.
+                      properties:
+                        value:
+                          description: 'Value: External input value.'
+                          x-kubernetes-preserve-unknown-fields: true
+                      required:
+                      - value
+                      type: object
+                    description: 'ExternalInputs: External input values, used by external
+                      tooling for parameter evaluation.'
+                    type: object
+                  mode:
+                    description: |-
+                      Mode: The mode that is used to deploy resources. This value can be either Incremental or Complete. In Incremental mode,
+                      resources are deployed without deleting existing resources that are not included in the template. In Complete mode,
+                      resources are deployed and existing resources in the resource group that are not included in the template are deleted.
+                      Be careful when using Complete mode as you may unintentionally delete resources.
+                    enum:
+                    - Complete
+                    - Incremental
+                    type: string
+                  onErrorDeployment:
+                    description: 'OnErrorDeployment: The deployment on error behavior.'
+                    properties:
+                      deploymentName:
+                        description: 'DeploymentName: The deployment to be used on
+                          error case.'
+                        type: string
+                      type:
+                        description: 'Type: The deployment on error behavior type.
+                          Possible values are LastSuccessful and SpecificDeployment.'
+                        enum:
+                        - LastSuccessful
+                        - SpecificDeployment
+                        type: string
+                    type: object
+                  parameters:
+                    additionalProperties:
+                      description: Deployment parameter for the template.
+                      properties:
+                        expression:
+                          description: 'Expression: Input expression to the parameter.'
+                          type: string
+                        reference:
+                          description: 'Reference: Azure Key Vault parameter reference.'
+                          properties:
+                            keyVault:
+                              description: 'KeyVault: Azure Key Vault reference.'
+                              properties:
+                                reference:
+                                  description: 'Reference: Azure Key Vault resource
+                                    id.'
+                                  properties:
+                                    armId:
+                                      description: |-
+                                        ARMID is a string of the form /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}.
+                                        The /resourcegroups/{resourceGroupName} bit is optional as some resources are scoped at the subscription level
+                                        ARMID is mutually exclusive with Group, Kind, Namespace and Name.
+                                      pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                                      type: string
+                                    group:
+                                      description: Group is the Kubernetes group of
+                                        the resource.
+                                      type: string
+                                    kind:
+                                      description: Kind is the Kubernetes kind of
+                                        the resource.
+                                      type: string
+                                    name:
+                                      description: Name is the Kubernetes name of
+                                        the resource.
+                                      type: string
+                                  type: object
+                              required:
+                              - reference
+                              type: object
+                            secretName:
+                              description: 'SecretName: Azure Key Vault secret name.'
+                              type: string
+                            secretVersion:
+                              description: 'SecretVersion: Azure Key Vault secret
+                                version.'
+                              type: string
+                          required:
+                          - keyVault
+                          - secretName
+                          type: object
+                        value:
+                          description: 'Value: Input value to the parameter .'
+                          x-kubernetes-preserve-unknown-fields: true
+                      type: object
+                    description: |-
+                      Parameters: Name and value pairs that define the deployment parameters for the template. You use this element when you
+                      want to provide the parameter values directly in the request rather than link to an existing parameter file. Use either
+                      the parametersLink property or the parameters property, but not both. It can be a JObject or a well formed JSON string.
+                    type: object
+                  parametersLink:
+                    description: |-
+                      ParametersLink: The URI of parameters file. You use this element to link to an existing parameters file. Use either the
+                      parametersLink property or the parameters property, but not both.
+                    properties:
+                      contentVersion:
+                        description: 'ContentVersion: If included, must match the
+                          ContentVersion in the template.'
+                        type: string
+                      uri:
+                        description: 'Uri: The URI of the parameters file.'
+                        type: string
+                    required:
+                    - uri
+                    type: object
+                  template:
+                    description: |-
+                      Template: The template content. You use this element when you want to pass the template syntax directly in the request
+                      rather than link to an existing template. It can be a JObject or well-formed JSON string. Use either the templateLink
+                      property or the template property, but not both.
+                    x-kubernetes-preserve-unknown-fields: true
+                  templateLink:
+                    description: 'TemplateLink: The URI of the template. Use either
+                      the templateLink property or the template property, but not
+                      both.'
+                    properties:
+                      contentVersion:
+                        description: 'ContentVersion: If included, must match the
+                          ContentVersion in the template.'
+                        type: string
+                      queryString:
+                        description: 'QueryString: The query string (for example,
+                          a SAS token) to be used with the templateLink URI.'
+                        type: string
+                      reference:
+                        description: 'Reference: The resource id of a Template Spec.
+                          Use either the id or uri property, but not both.'
+                        properties:
+                          armId:
+                            description: |-
+                              ARMID is a string of the form /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}.
+                              The /resourcegroups/{resourceGroupName} bit is optional as some resources are scoped at the subscription level
+                              ARMID is mutually exclusive with Group, Kind, Namespace and Name.
+                            pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                            type: string
+                          group:
+                            description: Group is the Kubernetes group of the resource.
+                            type: string
+                          kind:
+                            description: Kind is the Kubernetes kind of the resource.
+                            type: string
+                          name:
+                            description: Name is the Kubernetes name of the resource.
+                            type: string
+                        type: object
+                      relativePath:
+                        description: |-
+                          RelativePath: The relativePath property can be used to deploy a linked template at a location relative to the parent. If
+                          the parent template was linked with a TemplateSpec, this will reference an artifact in the TemplateSpec.  If the parent
+                          was linked with a URI, the child deployment will be a combination of the parent and relativePath URIs
+                        type: string
+                      uri:
+                        description: 'Uri: The URI of the template to deploy. Use
+                          either the uri or id property, but not both.'
+                        type: string
+                    type: object
+                  validationLevel:
+                    description: 'ValidationLevel: The validation level of the deployment'
+                    enum:
+                    - Provider
+                    - ProviderNoRbac
+                    - Template
+                    type: string
+                required:
+                - mode
+                type: object
+              tags:
+                additionalProperties:
+                  type: string
+                description: 'Tags: Deployment tags'
+                type: object
+            required:
+            - owner
+            - properties
+            type: object
+          status:
+            description: Deployment information.
+            properties:
+              conditions:
+                description: 'Conditions: The observed state of the resource'
+                items:
+                  description: Condition defines an extension to status (an observation)
+                    of a resource
+                  properties:
+                    lastTransitionTime:
+                      description: LastTransitionTime is the last time the condition
+                        transitioned from one status to another.
+                      format: date-time
+                      type: string
+                    message:
+                      description: Message is a human readable message indicating
+                        details about the transition. This field may be empty.
+                      type: string
+                    observedGeneration:
+                      description: |-
+                        ObservedGeneration is the .metadata.generation that the condition was set based upon. For instance, if
+                        .metadata.generation is currently 12, but the .status.condition[x].observedGeneration is 9, the condition is out of date
+                        with respect to the current state of the instance.
+                      format: int64
+                      type: integer
+                    reason:
+                      description: |-
+                        Reason for the condition's last transition.
+                        Reasons are upper CamelCase (PascalCase) with no spaces. A reason is always provided, this field will not be empty.
+                      type: string
+                    severity:
+                      description: |-
+                        Severity with which to treat failures of this type of condition.
+                        For conditions which have positive polarity (Status == True is their normal/healthy state), this will be omitted when Status == True
+                        For conditions which have negative polarity (Status == False is their normal/healthy state), this will be omitted when Status == False.
+                        This is omitted in all cases when Status == Unknown
+                      type: string
+                    status:
+                      description: Status of the condition, one of True, False, or
+                        Unknown.
+                      type: string
+                    type:
+                      description: Type of condition.
+                      type: string
+                  required:
+                  - lastTransitionTime
+                  - reason
+                  - status
+                  - type
+                  type: object
+                type: array
+              id:
+                description: |-
+                  Id: Fully qualified resource ID for the resource. Ex -
+                  /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}
+                type: string
+              location:
+                description: 'Location: the location of the deployment.'
+                type: string
+              name:
+                description: 'Name: The name of the resource'
+                type: string
+              properties:
+                description: 'Properties: Deployment properties.'
+                properties:
+                  correlationId:
+                    description: 'CorrelationId: The correlation ID of the deployment.'
+                    type: string
+                  debugSetting:
+                    description: 'DebugSetting: The debug setting of the deployment.'
+                    properties:
+                      detailLevel:
+                        description: |-
+                          DetailLevel: Specifies the type of information to log for debugging. The permitted values are none, requestContent,
+                          responseContent, or both requestContent and responseContent separated by a comma. The default is none. When setting this
+                          value, carefully consider the type of information you are passing in during deployment. By logging information about the
+                          request or response, you could potentially expose sensitive data that is retrieved through the deployment operations.
+                        type: string
+                    type: object
+                  dependencies:
+                    description: 'Dependencies: The list of deployment dependencies.'
+                    items:
+                      description: Deployment dependency information.
+                      properties:
+                        dependsOn:
+                          description: 'DependsOn: The list of dependencies.'
+                          items:
+                            description: Deployment dependency information.
+                            properties:
+                              id:
+                                description: 'Id: The ID of the dependency.'
+                                type: string
+                              resourceName:
+                                description: 'ResourceName: The dependency resource
+                                  name.'
+                                type: string
+                              resourceType:
+                                description: 'ResourceType: The dependency resource
+                                  type.'
+                                type: string
+                            type: object
+                          type: array
+                        id:
+                          description: 'Id: The ID of the dependency.'
+                          type: string
+                        resourceName:
+                          description: 'ResourceName: The dependency resource name.'
+                          type: string
+                        resourceType:
+                          description: 'ResourceType: The dependency resource type.'
+                          type: string
+                      type: object
+                    type: array
+                  diagnostics:
+                    description: 'Diagnostics: Contains diagnostic information collected
+                      during validation process.'
+                    items:
+                      properties:
+                        additionalInfo:
+                          description: 'AdditionalInfo: The error additional info.'
+                          items:
+                            description: The resource management error additional
+                              info.
+                            properties:
+                              info:
+                                additionalProperties:
+                                  x-kubernetes-preserve-unknown-fields: true
+                                description: 'Info: The additional info.'
+                                type: object
+                              type:
+                                description: 'Type: The additional info type.'
+                                type: string
+                            type: object
+                          type: array
+                        code:
+                          description: 'Code: The error code.'
+                          type: string
+                        level:
+                          description: 'Level: Denotes the additional response level.'
+                          type: string
+                        message:
+                          description: 'Message: The error message.'
+                          type: string
+                        target:
+                          description: 'Target: The error target.'
+                          type: string
+                      type: object
+                    type: array
+                  duration:
+                    description: 'Duration: The duration of the template deployment.'
+                    type: string
+                  error:
+                    description: 'Error: The deployment error.'
+                    properties:
+                      additionalInfo:
+                        description: 'AdditionalInfo: The error additional info.'
+                        items:
+                          description: The resource management error additional info.
+                          properties:
+                            info:
+                              additionalProperties:
+                                x-kubernetes-preserve-unknown-fields: true
+                              description: 'Info: The additional info.'
+                              type: object
+                            type:
+                              description: 'Type: The additional info type.'
+                              type: string
+                          type: object
+                        type: array
+                      code:
+                        description: 'Code: The error code.'
+                        type: string
+                      details:
+                        description: 'Details: The error details.'
+                        items:
+                          properties:
+                            additionalInfo:
+                              description: 'AdditionalInfo: The error additional info.'
+                              items:
+                                description: The resource management error additional
+                                  info.
+                                properties:
+                                  info:
+                                    additionalProperties:
+                                      x-kubernetes-preserve-unknown-fields: true
+                                    description: 'Info: The additional info.'
+                                    type: object
+                                  type:
+                                    description: 'Type: The additional info type.'
+                                    type: string
+                                type: object
+                              type: array
+                            code:
+                              description: 'Code: The error code.'
+                              type: string
+                            message:
+                              description: 'Message: The error message.'
+                              type: string
+                            target:
+                              description: 'Target: The error target.'
+                              type: string
+                          type: object
+                        type: array
+                      message:
+                        description: 'Message: The error message.'
+                        type: string
+                      target:
+                        description: 'Target: The error target.'
+                        type: string
+                    type: object
+                  extensions:
+                    description: 'Extensions: The extensions used in this deployment.'
+                    items:
+                      properties:
+                        alias:
+                          description: 'Alias: The alias of the extension as defined
+                            in the deployment template.'
+                          type: string
+                        config:
+                          additionalProperties:
+                            description: Represents the value for an extension config
+                              property.
+                            properties:
+                              keyVaultReference:
+                                description: 'KeyVaultReference: The Azure Key Vault
+                                  reference used to retrieve the secret value of the
+                                  extension config property.'
+                                properties:
+                                  keyVault:
+                                    description: 'KeyVault: Azure Key Vault reference.'
+                                    properties:
+                                      id:
+                                        description: 'Id: Azure Key Vault resource
+                                          id.'
+                                        type: string
+                                    type: object
+                                  secretName:
+                                    description: 'SecretName: Azure Key Vault secret
+                                      name.'
+                                    type: string
+                                  secretVersion:
+                                    description: 'SecretVersion: Azure Key Vault secret
+                                      version.'
+                                    type: string
+                                type: object
+                              type:
+                                description: 'Type: The value type of the extension
+                                  config property.'
+                                type: string
+                              value:
+                                description: 'Value: The value of the extension config
+                                  property.'
+                                x-kubernetes-preserve-unknown-fields: true
+                            type: object
+                          description: 'Config: The extension configuration.'
+                          type: object
+                        configId:
+                          description: 'ConfigId: The extension configuration ID.
+                            It uniquely identifies a deployment target within an extension.'
+                          type: string
+                        name:
+                          description: 'Name: The extension name.'
+                          type: string
+                        version:
+                          description: 'Version: The extension version.'
+                          type: string
+                      type: object
+                    type: array
+                  mode:
+                    description: 'Mode: The deployment mode. Possible values are Incremental
+                      and Complete.'
+                    type: string
+                  onErrorDeployment:
+                    description: 'OnErrorDeployment: The deployment on error behavior.'
+                    properties:
+                      deploymentName:
+                        description: 'DeploymentName: The deployment to be used on
+                          error case.'
+                        type: string
+                      provisioningState:
+                        description: 'ProvisioningState: The state of the provisioning
+                          for the on error deployment.'
+                        type: string
+                      type:
+                        description: 'Type: The deployment on error behavior type.
+                          Possible values are LastSuccessful and SpecificDeployment.'
+                        type: string
+                    type: object
+                  outputResources:
+                    description: 'OutputResources: Array of provisioned resources.'
+                    items:
+                      description: The resource Id model.
+                      properties:
+                        apiVersion:
+                          description: 'APIVersion: The API version the resource was
+                            deployed with.'
+                          type: string
+                        extension:
+                          description: 'Extension: The extension the resource was
+                            deployed with.'
+                          properties:
+                            alias:
+                              description: 'Alias: The alias of the extension as defined
+                                in the deployment template.'
+                              type: string
+                            config:
+                              additionalProperties:
+                                description: Represents the value for an extension
+                                  config property.
+                                properties:
+                                  keyVaultReference:
+                                    description: 'KeyVaultReference: The Azure Key
+                                      Vault reference used to retrieve the secret
+                                      value of the extension config property.'
+                                    properties:
+                                      keyVault:
+                                        description: 'KeyVault: Azure Key Vault reference.'
+                                        properties:
+                                          id:
+                                            description: 'Id: Azure Key Vault resource
+                                              id.'
+                                            type: string
+                                        type: object
+                                      secretName:
+                                        description: 'SecretName: Azure Key Vault
+                                          secret name.'
+                                        type: string
+                                      secretVersion:
+                                        description: 'SecretVersion: Azure Key Vault
+                                          secret version.'
+                                        type: string
+                                    type: object
+                                  type:
+                                    description: 'Type: The value type of the extension
+                                      config property.'
+                                    type: string
+                                  value:
+                                    description: 'Value: The value of the extension
+                                      config property.'
+                                    x-kubernetes-preserve-unknown-fields: true
+                                type: object
+                              description: 'Config: The extension configuration.'
+                              type: object
+                            configId:
+                              description: 'ConfigId: The extension configuration
+                                ID. It uniquely identifies a deployment target within
+                                an extension.'
+                              type: string
+                            name:
+                              description: 'Name: The extension name.'
+                              type: string
+                            version:
+                              description: 'Version: The extension version.'
+                              type: string
+                          type: object
+                        id:
+                          description: 'Id: The fully qualified Azure resource ID.'
+                          type: string
+                        identifiers:
+                          description: 'Identifiers: The extensible resource identifiers.'
+                          x-kubernetes-preserve-unknown-fields: true
+                        resourceType:
+                          description: 'ResourceType: The resource type.'
+                          type: string
+                      type: object
+                    type: array
+                  outputs:
+                    description: 'Outputs: Key/value pairs that represent deployment
+                      output.'
+                    x-kubernetes-preserve-unknown-fields: true
+                  parameters:
+                    description: 'Parameters: Deployment parameters.'
+                    x-kubernetes-preserve-unknown-fields: true
+                  parametersLink:
+                    description: 'ParametersLink: The URI referencing the parameters.'
+                    properties:
+                      contentVersion:
+                        description: 'ContentVersion: If included, must match the
+                          ContentVersion in the template.'
+                        type: string
+                      uri:
+                        description: 'Uri: The URI of the parameters file.'
+                        type: string
+                    type: object
+                  providers:
+                    description: 'Providers: The list of resource providers needed
+                      for the deployment.'
+                    items:
+                      description: Resource provider information.
+                      properties:
+                        id:
+                          description: 'Id: The provider ID.'
+                          type: string
+                        namespace:
+                          description: 'Namespace: The namespace of the resource provider.'
+                          type: string
+                        providerAuthorizationConsentState:
+                          description: 'ProviderAuthorizationConsentState: The provider
+                            authorization consent state.'
+                          type: string
+                        registrationPolicy:
+                          description: 'RegistrationPolicy: The registration policy
+                            of the resource provider.'
+                          type: string
+                        registrationState:
+                          description: 'RegistrationState: The registration state
+                            of the resource provider.'
+                          type: string
+                        resourceTypes:
+                          description: 'ResourceTypes: The collection of provider
+                            resource types.'
+                          items:
+                            description: Resource type managed by the resource provider.
+                            properties:
+                              aliases:
+                                description: 'Aliases: The aliases that are supported
+                                  by this resource type.'
+                                items:
+                                  description: The alias type.
+                                  properties:
+                                    defaultMetadata:
+                                      description: |-
+                                        DefaultMetadata: The default alias path metadata. Applies to the default path and to any alias path that doesn't have
+                                        metadata
+                                      properties:
+                                        attributes:
+                                          description: 'Attributes: The attributes
+                                            of the token that the alias path is referring
+                                            to.'
+                                          type: string
+                                        type:
+                                          description: 'Type: The type of the token
+                                            that the alias path is referring to.'
+                                          type: string
+                                      type: object
+                                    defaultPath:
+                                      description: 'DefaultPath: The default path
+                                        for an alias.'
+                                      type: string
+                                    defaultPattern:
+                                      description: 'DefaultPattern: The default pattern
+                                        for an alias.'
+                                      properties:
+                                        phrase:
+                                          description: 'Phrase: The alias pattern
+                                            phrase.'
+                                          type: string
+                                        type:
+                                          description: 'Type: The type of alias pattern'
+                                          type: string
+                                        variable:
+                                          description: 'Variable: The alias pattern
+                                            variable.'
+                                          type: string
+                                      type: object
+                                    name:
+                                      description: 'Name: The alias name.'
+                                      type: string
+                                    paths:
+                                      description: 'Paths: The paths for an alias.'
+                                      items:
+                                        description: The type of the paths for alias.
+                                        properties:
+                                          apiVersions:
+                                            description: 'ApiVersions: The API versions.'
+                                            items:
+                                              type: string
+                                            type: array
+                                          metadata:
+                                            description: 'Metadata: The metadata of
+                                              the alias path. If missing, fall back
+                                              to the default metadata of the alias.'
+                                            properties:
+                                              attributes:
+                                                description: 'Attributes: The attributes
+                                                  of the token that the alias path
+                                                  is referring to.'
+                                                type: string
+                                              type:
+                                                description: 'Type: The type of the
+                                                  token that the alias path is referring
+                                                  to.'
+                                                type: string
+                                            type: object
+                                          path:
+                                            description: 'Path: The path of an alias.'
+                                            type: string
+                                          pattern:
+                                            description: 'Pattern: The pattern for
+                                              an alias path.'
+                                            properties:
+                                              phrase:
+                                                description: 'Phrase: The alias pattern
+                                                  phrase.'
+                                                type: string
+                                              type:
+                                                description: 'Type: The type of alias
+                                                  pattern'
+                                                type: string
+                                              variable:
+                                                description: 'Variable: The alias
+                                                  pattern variable.'
+                                                type: string
+                                            type: object
+                                        type: object
+                                      type: array
+                                    type:
+                                      description: 'Type: The type of the alias.'
+                                      type: string
+                                  type: object
+                                type: array
+                              apiProfiles:
+                                description: 'ApiProfiles: The API profiles for the
+                                  resource provider.'
+                                items:
+                                  properties:
+                                    apiVersion:
+                                      description: 'APIVersion: The API version.'
+                                      type: string
+                                    profileVersion:
+                                      description: 'ProfileVersion: The profile version.'
+                                      type: string
+                                  type: object
+                                type: array
+                              apiVersions:
+                                description: 'ApiVersions: The API version.'
+                                items:
+                                  type: string
+                                type: array
+                              capabilities:
+                                description: 'Capabilities: The additional capabilities
+                                  offered by this resource type.'
+                                type: string
+                              defaultApiVersion:
+                                description: 'DefaultApiVersion: The default API version.'
+                                type: string
+                              locationMappings:
+                                description: 'LocationMappings: The location mappings
+                                  that are supported by this resource type.'
+                                items:
+                                  description: The provider extended location.
+                                  properties:
+                                    extendedLocations:
+                                      description: 'ExtendedLocations: The extended
+                                        locations for the azure location.'
+                                      items:
+                                        type: string
+                                      type: array
+                                    location:
+                                      description: 'Location: The azure location.'
+                                      type: string
+                                    type:
+                                      description: 'Type: The extended location type.'
+                                      type: string
+                                  type: object
+                                type: array
+                              locations:
+                                description: 'Locations: The collection of locations
+                                  where this resource type can be created.'
+                                items:
+                                  type: string
+                                type: array
+                              properties:
+                                additionalProperties:
+                                  type: string
+                                description: 'Properties: The properties.'
+                                type: object
+                              resourceType:
+                                description: 'ResourceType: The resource type.'
+                                type: string
+                              zoneMappings:
+                                items:
+                                  properties:
+                                    location:
+                                      description: 'Location: The location of the
+                                        zone mapping.'
+                                      type: string
+                                    zones:
+                                      items:
+                                        type: string
+                                      type: array
+                                  type: object
+                                type: array
+                            type: object
+                          type: array
+                      type: object
+                    type: array
+                  provisioningState:
+                    description: 'ProvisioningState: Denotes the state of provisioning.'
+                    type: string
+                  templateHash:
+                    description: 'TemplateHash: The hash produced for the template.'
+                    type: string
+                  templateLink:
+                    description: 'TemplateLink: The URI referencing the template.'
+                    properties:
+                      contentVersion:
+                        description: 'ContentVersion: If included, must match the
+                          ContentVersion in the template.'
+                        type: string
+                      id:
+                        description: 'Id: The resource id of a Template Spec. Use
+                          either the id or uri property, but not both.'
+                        type: string
+                      queryString:
+                        description: 'QueryString: The query string (for example,
+                          a SAS token) to be used with the templateLink URI.'
+                        type: string
+                      relativePath:
+                        description: |-
+                          RelativePath: The relativePath property can be used to deploy a linked template at a location relative to the parent. If
+                          the parent template was linked with a TemplateSpec, this will reference an artifact in the TemplateSpec.  If the parent
+                          was linked with a URI, the child deployment will be a combination of the parent and relativePath URIs
+                        type: string
+                      uri:
+                        description: 'Uri: The URI of the template to deploy. Use
+                          either the uri or id property, but not both.'
+                        type: string
+                    type: object
+                  timestamp:
+                    description: 'Timestamp: The timestamp of the template deployment.'
+                    type: string
+                  validatedResources:
+                    description: 'ValidatedResources: Array of validated resources.'
+                    items:
+                      description: The resource Id model.
+                      properties:
+                        apiVersion:
+                          description: 'APIVersion: The API version the resource was
+                            deployed with.'
+                          type: string
+                        extension:
+                          description: 'Extension: The extension the resource was
+                            deployed with.'
+                          properties:
+                            alias:
+                              description: 'Alias: The alias of the extension as defined
+                                in the deployment template.'
+                              type: string
+                            config:
+                              additionalProperties:
+                                description: Represents the value for an extension
+                                  config property.
+                                properties:
+                                  keyVaultReference:
+                                    description: 'KeyVaultReference: The Azure Key
+                                      Vault reference used to retrieve the secret
+                                      value of the extension config property.'
+                                    properties:
+                                      keyVault:
+                                        description: 'KeyVault: Azure Key Vault reference.'
+                                        properties:
+                                          id:
+                                            description: 'Id: Azure Key Vault resource
+                                              id.'
+                                            type: string
+                                        type: object
+                                      secretName:
+                                        description: 'SecretName: Azure Key Vault
+                                          secret name.'
+                                        type: string
+                                      secretVersion:
+                                        description: 'SecretVersion: Azure Key Vault
+                                          secret version.'
+                                        type: string
+                                    type: object
+                                  type:
+                                    description: 'Type: The value type of the extension
+                                      config property.'
+                                    type: string
+                                  value:
+                                    description: 'Value: The value of the extension
+                                      config property.'
+                                    x-kubernetes-preserve-unknown-fields: true
+                                type: object
+                              description: 'Config: The extension configuration.'
+                              type: object
+                            configId:
+                              description: 'ConfigId: The extension configuration
+                                ID. It uniquely identifies a deployment target within
+                                an extension.'
+                              type: string
+                            name:
+                              description: 'Name: The extension name.'
+                              type: string
+                            version:
+                              description: 'Version: The extension version.'
+                              type: string
+                          type: object
+                        id:
+                          description: 'Id: The fully qualified Azure resource ID.'
+                          type: string
+                        identifiers:
+                          description: 'Identifiers: The extensible resource identifiers.'
+                          x-kubernetes-preserve-unknown-fields: true
+                        resourceType:
+                          description: 'ResourceType: The resource type.'
+                          type: string
+                      type: object
+                    type: array
+                  validationLevel:
+                    description: 'ValidationLevel: The validation level of the deployment'
+                    type: string
+                type: object
+              systemData:
+                description: 'SystemData: Azure Resource Manager metadata containing
+                  createdBy and modifiedBy information.'
+                properties:
+                  createdAt:
+                    description: 'CreatedAt: The timestamp of resource creation (UTC).'
+                    type: string
+                  createdBy:
+                    description: 'CreatedBy: The identity that created the resource.'
+                    type: string
+                  createdByType:
+                    description: 'CreatedByType: The type of identity that created
+                      the resource.'
+                    type: string
+                  lastModifiedAt:
+                    description: 'LastModifiedAt: The timestamp of resource last modification
+                      (UTC)'
+                    type: string
+                  lastModifiedBy:
+                    description: 'LastModifiedBy: The identity that last modified
+                      the resource.'
+                    type: string
+                  lastModifiedByType:
+                    description: 'LastModifiedByType: The type of identity that last
+                      modified the resource.'
+                    type: string
+                type: object
+              tags:
+                additionalProperties:
+                  type: string
+                description: 'Tags: Deployment tags'
+                type: object
+              type:
+                description: 'Type: The type of the resource. E.g. "Microsoft.Compute/virtualMachines"
+                  or "Microsoft.Storage/storageAccounts"'
+                type: string
+            type: object
+        type: object
+        x-kubernetes-validations:
+        - fieldPath: .spec.owner
+          message: spec.owner cannot be changed or removed; delete the object and
+            create it again
+          reason: FieldValueForbidden
+          rule: '!has(oldSelf.spec) || !has(oldSelf.spec.owner) || (has(self.spec)
+            && has(self.spec.owner) && self.spec.owner == oldSelf.spec.owner)'
+        - fieldPath: .spec.azureName
+          message: spec.azureName cannot be changed or removed once set; delete the
+            object and create it again
+          reason: FieldValueForbidden
+          rule: '!has(oldSelf.spec) || !has(oldSelf.spec.azureName) || size(oldSelf.spec.azureName)
+            == 0 || (has(self.spec) && has(self.spec.azureName) && self.spec.azureName
+            == oldSelf.spec.azureName)'
+        - fieldPath: .spec.properties.mode
+          message: 'mode Complete is refused: it deletes every resource in the resource
+            group the template does not name; use Incremental, or a DeploymentStack
+            (actionOnUnmanage) to delete what leaves a template'
+          reason: FieldValueForbidden
+          rule: '!has(self.spec.properties) || !has(self.spec.properties.mode) ||
+            self.spec.properties.mode != ''Complete'''
+        - fieldPath: .spec.properties.onErrorDeployment
+          message: 'onErrorDeployment is refused: it runs another deployment''s template,
+            which the object does not declare'
+          reason: FieldValueForbidden
+          rule: '!has(self.spec.properties) || !has(self.spec.properties.onErrorDeployment)'
+        - fieldPath: .spec.location
+          message: location is required for a deployment at a subscription, management
+            group or tenant (Azure keeps the deployment's data there)
+          reason: FieldValueRequired
+          rule: has(self.spec.location) || (has(self.spec.owner) && ((has(self.spec.owner.kind)
+            && self.spec.owner.kind == 'ResourceGroup') || (has(self.spec.owner.armId)
+            && self.spec.owner.armId.matches('(?i)/resourcegroups/[^/]+$'))))
+    served: true
+    storage: true
+    subresources:
+      status: {}

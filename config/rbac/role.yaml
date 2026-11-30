@@ -104,7 +104,7 @@ rules:
   resources: ["accounts", "projects"]
   verbs: ["get", "list", "watch"]
 - apiGroups: ["storage.azure.com"]
-  resources: ["storageaccounts"]
+  resources: ["storageaccounts", "storageaccountsblobservicescontainers"]
   verbs: ["get", "list", "watch"]
 - apiGroups: ["insights.azure.com"]
   resources: ["components"]

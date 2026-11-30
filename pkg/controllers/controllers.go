@@ -85,15 +85,19 @@ import (
 
 	postgresqlv1 "github.com/highfivelabs/aso-extensions/apis/dbforpostgresql/v1"
 	entrav1 "github.com/highfivelabs/aso-extensions/apis/entra/v1"
+	insightsv20150501 "github.com/highfivelabs/aso-extensions/apis/insights/v20150501"
 	keyvaultv1 "github.com/highfivelabs/aso-extensions/apis/keyvault/v1"
 	recoveryservicesv20260701 "github.com/highfivelabs/aso-extensions/apis/recoveryservices/v20260701"
 	sqlv1 "github.com/highfivelabs/aso-extensions/apis/sql/v1"
+	storagev20260901 "github.com/highfivelabs/aso-extensions/apis/storage/v20260901"
 	webv1 "github.com/highfivelabs/aso-extensions/apis/web/v20260715"
 	sqlreconciler "github.com/highfivelabs/aso-extensions/pkg/reconcilers/azuresql"
 	entrareconciler "github.com/highfivelabs/aso-extensions/pkg/reconcilers/entra"
+	aireconciler "github.com/highfivelabs/aso-extensions/pkg/reconcilers/insights"
 	kvreconciler "github.com/highfivelabs/aso-extensions/pkg/reconcilers/keyvault"
 	pgreconciler "github.com/highfivelabs/aso-extensions/pkg/reconcilers/postgresql"
 	rsreconciler "github.com/highfivelabs/aso-extensions/pkg/reconcilers/recoveryservices"
+	streconciler "github.com/highfivelabs/aso-extensions/pkg/reconcilers/storage"
 	webreconciler "github.com/highfivelabs/aso-extensions/pkg/reconcilers/web"
 	"github.com/highfivelabs/aso-extensions/pkg/slot"
 )
@@ -110,6 +114,8 @@ func CreateScheme() *runtime.Scheme {
 	_ = entrav1.AddToScheme(scheme)
 	_ = webv1.AddToScheme(scheme)
 	_ = recoveryservicesv20260701.AddToScheme(scheme)
+	_ = insightsv20150501.AddToScheme(scheme)
+	_ = storagev20260901.AddToScheme(scheme)
 	_ = asopostgresql.AddToScheme(scheme)
 	_ = asokeyvault.AddToScheme(scheme)
 	_ = asoapp.AddToScheme(scheme)
@@ -177,6 +183,7 @@ func OwnerTypes() []*registration.StorageType {
 		{Obj: &asocognitive.Account{}, Name: "aso_cognitiveservices_account"},
 		{Obj: &asocognitive.Project{}, Name: "aso_cognitiveservices_project"},
 		{Obj: &asostorage.StorageAccount{}, Name: "aso_storage_storageaccount"},
+		{Obj: &asostorage.StorageAccountsBlobServicesContainer{}, Name: "aso_storage_storageaccountsblobservicescontainer"},
 		{Obj: &asoinsights.Component{}, Name: "aso_insights_component"},
 		// The owners of the catalog's ManagementLocks (the Azure Verified
 		// Modules' lock on each resource) beyond the kinds above: a generated
@@ -247,6 +254,10 @@ type Reconcilers struct {
 	// VaultsProtectedItem reaches Resource Manager through the generated
 	// kinds' ARM connection factory.
 	VaultsProtectedItem *rsreconciler.VaultsProtectedItemReconciler
+	// AnalyticsItem and ImmutabilityPolicy reach Resource Manager through
+	// the generated kinds' ARM connection factory (docs/plan.md f96).
+	AnalyticsItem      *aireconciler.AnalyticsItemReconciler
+	ImmutabilityPolicy *streconciler.ImmutabilityPolicyReconciler
 }
 
 // ARM is what the generated ARM kinds are reconciled with: ASO's generic ARM
@@ -276,6 +287,8 @@ func StorageTypes(
 		DirectoryRoleAssignment: entrareconciler.NewDirectoryRoleAssignmentReconciler(kubeClient, resolver, positiveConditions, credentialProvider),
 		SiteConfig:              webreconciler.NewSiteConfigReconciler(kubeClient, resolver, positiveConditions, credentialProvider, cfg),
 		VaultsProtectedItem:     rsreconciler.NewVaultsProtectedItemReconciler(kubeClient, resolver, positiveConditions, arm.ConnectionFactory),
+		AnalyticsItem:           aireconciler.NewAnalyticsItemReconciler(kubeClient, resolver, positiveConditions, arm.ConnectionFactory),
+		ImmutabilityPolicy:      streconciler.NewImmutabilityPolicyReconciler(kubeClient, resolver, positiveConditions, arm.ConnectionFactory),
 	}
 	generated, err := generatedStorageTypes(scheme, kubeClient, resolver, positiveConditions, arm, cfg)
 	if err != nil {
@@ -369,6 +382,18 @@ func StorageTypes(
 			Obj:        &recoveryservicesv20260701.VaultsProtectedItem{},
 			Name:       "hfl_recoveryservices_vaultsprotecteditem",
 			Reconciler: rs.VaultsProtectedItem,
+			Predicate:  standardPredicate(),
+		},
+		{
+			Obj:        &insightsv20150501.ComponentsAnalyticsItem{},
+			Name:       "hfl_insights_componentsanalyticsitem",
+			Reconciler: rs.AnalyticsItem,
+			Predicate:  standardPredicate(),
+		},
+		{
+			Obj:        &storagev20260901.StorageAccountsBlobServicesContainersImmutabilityPolicy{},
+			Name:       "hfl_storage_storageaccountsblobservicescontainersimmutabilitypolicy",
+			Reconciler: rs.ImmutabilityPolicy,
 			Predicate:  standardPredicate(),
 		},
 	}...), rs, nil
