@@ -254,6 +254,11 @@ type Reconcilers struct {
 	// VaultsProtectedItem reaches Resource Manager through the generated
 	// kinds' ARM connection factory.
 	VaultsProtectedItem *rsreconciler.VaultsProtectedItemReconciler
+	// VaultsProtectionContainer, VaultsProtectedFileShare and
+	// VaultsReplicationNetworkMapping do too.
+	VaultsProtectionContainer       *rsreconciler.VaultsProtectionContainerReconciler
+	VaultsProtectedFileShare        *rsreconciler.VaultsProtectedFileShareReconciler
+	VaultsReplicationNetworkMapping *rsreconciler.VaultsReplicationNetworkMappingReconciler
 	// AnalyticsItem and ImmutabilityPolicy reach Resource Manager through
 	// the generated kinds' ARM connection factory (docs/plan.md f96).
 	AnalyticsItem      *aireconciler.AnalyticsItemReconciler
@@ -280,15 +285,18 @@ func StorageTypes(
 	cfg outoftree.ConfigValues,
 ) ([]*registration.StorageType, *Reconcilers, error) {
 	rs := &Reconcilers{
-		PostgreSQLUser:          pgreconciler.NewPostgreSQLUserReconciler(kubeClient, resolver, positiveConditions, credentialProvider, cfg),
-		VaultSecret:             kvreconciler.NewVaultSecretReconciler(kubeClient, resolver, positiveConditions, credentialProvider),
-		VaultCertificate:        kvreconciler.NewVaultCertificateReconciler(kubeClient, resolver, positiveConditions, credentialProvider),
-		AzureSQLUser:            sqlreconciler.NewAzureSQLUserReconciler(kubeClient, resolver, positiveConditions, credentialProvider, cfg),
-		DirectoryRoleAssignment: entrareconciler.NewDirectoryRoleAssignmentReconciler(kubeClient, resolver, positiveConditions, credentialProvider),
-		SiteConfig:              webreconciler.NewSiteConfigReconciler(kubeClient, resolver, positiveConditions, credentialProvider, cfg),
-		VaultsProtectedItem:     rsreconciler.NewVaultsProtectedItemReconciler(kubeClient, resolver, positiveConditions, arm.ConnectionFactory),
-		AnalyticsItem:           aireconciler.NewAnalyticsItemReconciler(kubeClient, resolver, positiveConditions, arm.ConnectionFactory),
-		ImmutabilityPolicy:      streconciler.NewImmutabilityPolicyReconciler(kubeClient, resolver, positiveConditions, arm.ConnectionFactory),
+		PostgreSQLUser:                  pgreconciler.NewPostgreSQLUserReconciler(kubeClient, resolver, positiveConditions, credentialProvider, cfg),
+		VaultSecret:                     kvreconciler.NewVaultSecretReconciler(kubeClient, resolver, positiveConditions, credentialProvider),
+		VaultCertificate:                kvreconciler.NewVaultCertificateReconciler(kubeClient, resolver, positiveConditions, credentialProvider),
+		AzureSQLUser:                    sqlreconciler.NewAzureSQLUserReconciler(kubeClient, resolver, positiveConditions, credentialProvider, cfg),
+		DirectoryRoleAssignment:         entrareconciler.NewDirectoryRoleAssignmentReconciler(kubeClient, resolver, positiveConditions, credentialProvider),
+		SiteConfig:                      webreconciler.NewSiteConfigReconciler(kubeClient, resolver, positiveConditions, credentialProvider, cfg),
+		VaultsProtectedItem:             rsreconciler.NewVaultsProtectedItemReconciler(kubeClient, resolver, positiveConditions, arm.ConnectionFactory),
+		VaultsProtectionContainer:       rsreconciler.NewVaultsProtectionContainerReconciler(kubeClient, resolver, positiveConditions, arm.ConnectionFactory),
+		VaultsProtectedFileShare:        rsreconciler.NewVaultsProtectedFileShareReconciler(kubeClient, resolver, positiveConditions, arm.ConnectionFactory),
+		VaultsReplicationNetworkMapping: rsreconciler.NewVaultsReplicationNetworkMappingReconciler(kubeClient, resolver, positiveConditions, arm.ConnectionFactory),
+		AnalyticsItem:                   aireconciler.NewAnalyticsItemReconciler(kubeClient, resolver, positiveConditions, arm.ConnectionFactory),
+		ImmutabilityPolicy:              streconciler.NewImmutabilityPolicyReconciler(kubeClient, resolver, positiveConditions, arm.ConnectionFactory),
 	}
 	generated, err := generatedStorageTypes(scheme, kubeClient, resolver, positiveConditions, arm, cfg)
 	if err != nil {
@@ -382,6 +390,24 @@ func StorageTypes(
 			Obj:        &recoveryservicesv20260701.VaultsProtectedItem{},
 			Name:       "hfl_recoveryservices_vaultsprotecteditem",
 			Reconciler: rs.VaultsProtectedItem,
+			Predicate:  standardPredicate(),
+		},
+		{
+			Obj:        &recoveryservicesv20260701.VaultsProtectionContainer{},
+			Name:       "hfl_recoveryservices_vaultsprotectioncontainer",
+			Reconciler: rs.VaultsProtectionContainer,
+			Predicate:  standardPredicate(),
+		},
+		{
+			Obj:        &recoveryservicesv20260701.VaultsProtectedFileShare{},
+			Name:       "hfl_recoveryservices_vaultsprotectedfileshare",
+			Reconciler: rs.VaultsProtectedFileShare,
+			Predicate:  standardPredicate(),
+		},
+		{
+			Obj:        &recoveryservicesv20260701.VaultsReplicationNetworkMapping{},
+			Name:       "hfl_recoveryservices_vaultsreplicationnetworkmapping",
+			Reconciler: rs.VaultsReplicationNetworkMapping,
 			Predicate:  standardPredicate(),
 		},
 		{

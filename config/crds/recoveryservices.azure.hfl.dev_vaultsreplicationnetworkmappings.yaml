@@ -1,0 +1,306 @@
+---
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  annotations:
+    controller-gen.kubebuilder.io/version: v0.19.0
+  name: vaultsreplicationnetworkmappings.recoveryservices.azure.hfl.dev
+spec:
+  group: recoveryservices.azure.hfl.dev
+  names:
+    categories:
+    - azure
+    - recoveryservices
+    - hfl
+    kind: VaultsReplicationNetworkMapping
+    listKind: VaultsReplicationNetworkMappingList
+    plural: vaultsreplicationnetworkmappings
+    singular: vaultsreplicationnetworkmapping
+  scope: Namespaced
+  versions:
+  - additionalPrinterColumns:
+    - jsonPath: .status.conditions[?(@.type=='Ready')].status
+      name: Ready
+      type: string
+    - jsonPath: .status.state
+      name: State
+      type: string
+    - jsonPath: .status.conditions[?(@.type=='Ready')].severity
+      name: Severity
+      type: string
+    - jsonPath: .status.conditions[?(@.type=='Ready')].reason
+      name: Reason
+      type: string
+    - jsonPath: .status.conditions[?(@.type=='Ready')].message
+      name: Message
+      type: string
+    name: v20260701
+    schema:
+      openAPIV3Schema:
+        description: |-
+          VaultsReplicationNetworkMapping maps a network of a Site Recovery fabric
+          to the network its machines fail over to (for Azure to Azure: a virtual
+          network in the primary region to one in the recovery region). Written by
+          hand (docs/plan.md §2 "VaultsReplicationNetworkMapping"): ARM keeps it
+          under a network Azure discovers, not one that is declared,
+          .../replicationFabrics/{fabric}/replicationNetworks/{network}/replicationNetworkMappings/{mapping},
+          which ASO's generator cannot own through. A mapping is never changed in
+          place: every field is immutable, and the reconciler PUTs only a mapping
+          Azure does not have (long-running) and DELETEs it (long-running).
+          - ARM URI: /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.RecoveryServices/vaults/{resourceName}/replicationFabrics/{fabricName}/replicationNetworks/{networkName}/replicationNetworkMappings/{networkMappingName}
+          - Spec: specification/recoveryservicessiterecovery, stable/2026-07-01, service.json (ReplicationNetworkMappings_Create)
+        properties:
+          apiVersion:
+            description: |-
+              APIVersion defines the versioned schema of this representation of an object.
+              Servers should convert recognized schemas to the latest internal value, and
+              may reject unrecognized values.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
+            type: string
+          kind:
+            description: |-
+              Kind is a string value representing the REST resource this object represents.
+              Servers may infer this from the endpoint the client submits requests to.
+              Cannot be updated.
+              In CamelCase.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
+            type: string
+          metadata:
+            type: object
+          spec:
+            properties:
+              azureName:
+                description: |-
+                  AzureName: the mapping's name. Defaults to the object's name, written
+                  here when the object is first claimed.
+                maxLength: 260
+                pattern: ^[^/?#]*$
+                type: string
+              instanceType:
+                description: |-
+                  InstanceType: the kind of mapping (ARM
+                  properties.fabricSpecificDetails.instanceType): AzureToAzure (the
+                  default), VmmToAzure or VmmToVmm.
+                enum:
+                - AzureToAzure
+                - VmmToAzure
+                - VmmToVmm
+                type: string
+              networkName:
+                description: |-
+                  NetworkName: the fabric's network the mapping is under, as Azure names
+                  it (replicationNetworks/{networkName}). Defaults to azureNetwork, the
+                  one network of an Azure fabric, written here when the object is first
+                  claimed; a VMM fabric's networks are GUIDs Azure discovers.
+                maxLength: 260
+                pattern: ^[^/?#]*$
+                type: string
+              owner:
+                description: |-
+                  Owner: the primary fabric. Owner is expected to be a reference to a
+                  recoveryservices.azure.hfl.dev/VaultsReplicationFabric resource, or an
+                  ARM ID of a fabric.
+                properties:
+                  armId:
+                    pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                    type: string
+                  name:
+                    description: This is the name of the Kubernetes resource to reference.
+                    type: string
+                type: object
+                x-kubernetes-validations:
+                - message: set exactly one of name and armId
+                  rule: has(self.name) != has(self.armId)
+              primaryNetworkReference:
+                description: |-
+                  PrimaryNetworkReference: the virtual network machines run in (ARM
+                  properties.fabricSpecificDetails.primaryNetworkId), for an AzureToAzure
+                  mapping: a network.azure.com VirtualNetwork by group, kind and name,
+                  or an ARM ID.
+                properties:
+                  armId:
+                    description: |-
+                      ARMID is a string of the form /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}.
+                      The /resourcegroups/{resourceGroupName} bit is optional as some resources are scoped at the subscription level
+                      ARMID is mutually exclusive with Group, Kind, Namespace and Name.
+                    pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                    type: string
+                  group:
+                    description: Group is the Kubernetes group of the resource.
+                    type: string
+                  kind:
+                    description: Kind is the Kubernetes kind of the resource.
+                    type: string
+                  name:
+                    description: Name is the Kubernetes name of the resource.
+                    type: string
+                type: object
+              recoveryFabricReference:
+                description: |-
+                  RecoveryFabricReference: the fabric machines fail over to (ARM
+                  properties.recoveryFabricName, its name): a
+                  recoveryservices.azure.hfl.dev VaultsReplicationFabric by group, kind
+                  and name, or its ARM ID.
+                properties:
+                  armId:
+                    description: |-
+                      ARMID is a string of the form /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}.
+                      The /resourcegroups/{resourceGroupName} bit is optional as some resources are scoped at the subscription level
+                      ARMID is mutually exclusive with Group, Kind, Namespace and Name.
+                    pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                    type: string
+                  group:
+                    description: Group is the Kubernetes group of the resource.
+                    type: string
+                  kind:
+                    description: Kind is the Kubernetes kind of the resource.
+                    type: string
+                  name:
+                    description: Name is the Kubernetes name of the resource.
+                    type: string
+                type: object
+              recoveryNetworkReference:
+                description: |-
+                  RecoveryNetworkReference: the virtual network machines fail over into
+                  (ARM properties.recoveryNetworkId): a network.azure.com VirtualNetwork
+                  by group, kind and name, or an ARM ID.
+                properties:
+                  armId:
+                    description: |-
+                      ARMID is a string of the form /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}.
+                      The /resourcegroups/{resourceGroupName} bit is optional as some resources are scoped at the subscription level
+                      ARMID is mutually exclusive with Group, Kind, Namespace and Name.
+                    pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                    type: string
+                  group:
+                    description: Group is the Kubernetes group of the resource.
+                    type: string
+                  kind:
+                    description: Kind is the Kubernetes kind of the resource.
+                    type: string
+                  name:
+                    description: Name is the Kubernetes name of the resource.
+                    type: string
+                type: object
+            required:
+            - owner
+            - recoveryFabricReference
+            - recoveryNetworkReference
+            type: object
+            x-kubernetes-validations:
+            - message: azureName is immutable
+              rule: '!has(oldSelf.azureName) || self.azureName == oldSelf.azureName'
+            - message: networkName is immutable
+              rule: '!has(oldSelf.networkName) || self.networkName == oldSelf.networkName'
+            - message: owner is immutable
+              rule: self.owner == oldSelf.owner
+            - message: 'instanceType is immutable: a network mapping is never changed
+                in place'
+              rule: has(self.instanceType) == has(oldSelf.instanceType) && (!has(self.instanceType)
+                || self.instanceType == oldSelf.instanceType)
+            - message: 'recoveryFabricReference is immutable: a network mapping is
+                never changed in place'
+              rule: self.recoveryFabricReference == oldSelf.recoveryFabricReference
+            - message: 'recoveryNetworkReference is immutable: a network mapping is
+                never changed in place'
+              rule: self.recoveryNetworkReference == oldSelf.recoveryNetworkReference
+            - message: 'primaryNetworkReference is immutable: a network mapping is
+                never changed in place'
+              rule: has(self.primaryNetworkReference) == has(oldSelf.primaryNetworkReference)
+                && (!has(self.primaryNetworkReference) || self.primaryNetworkReference
+                == oldSelf.primaryNetworkReference)
+            - message: primaryNetworkReference is required for an AzureToAzure mapping
+              rule: (has(self.instanceType) && self.instanceType != 'AzureToAzure')
+                || has(self.primaryNetworkReference)
+          status:
+            description: VaultsReplicationNetworkMapping_STATUS is the mapping as
+              Azure reports it.
+            properties:
+              conditions:
+                description: 'Conditions: The observed state of the resource'
+                items:
+                  description: Condition defines an extension to status (an observation)
+                    of a resource
+                  properties:
+                    lastTransitionTime:
+                      description: LastTransitionTime is the last time the condition
+                        transitioned from one status to another.
+                      format: date-time
+                      type: string
+                    message:
+                      description: Message is a human readable message indicating
+                        details about the transition. This field may be empty.
+                      type: string
+                    observedGeneration:
+                      description: |-
+                        ObservedGeneration is the .metadata.generation that the condition was set based upon. For instance, if
+                        .metadata.generation is currently 12, but the .status.condition[x].observedGeneration is 9, the condition is out of date
+                        with respect to the current state of the instance.
+                      format: int64
+                      type: integer
+                    reason:
+                      description: |-
+                        Reason for the condition's last transition.
+                        Reasons are upper CamelCase (PascalCase) with no spaces. A reason is always provided, this field will not be empty.
+                      type: string
+                    severity:
+                      description: |-
+                        Severity with which to treat failures of this type of condition.
+                        For conditions which have positive polarity (Status == True is their normal/healthy state), this will be omitted when Status == True
+                        For conditions which have negative polarity (Status == False is their normal/healthy state), this will be omitted when Status == False.
+                        This is omitted in all cases when Status == Unknown
+                      type: string
+                    status:
+                      description: Status of the condition, one of True, False, or
+                        Unknown.
+                      type: string
+                    type:
+                      description: Type of condition.
+                      type: string
+                  required:
+                  - lastTransitionTime
+                  - reason
+                  - status
+                  - type
+                  type: object
+                type: array
+              id:
+                description: 'Id: the mapping''s ARM ID.'
+                type: string
+              instanceType:
+                description: 'InstanceType: AzureToAzure, VmmToAzure or VmmToVmm.'
+                type: string
+              name:
+                description: 'Name: the mapping''s name.'
+                type: string
+              primaryFabricFriendlyName:
+                description: 'PrimaryFabricFriendlyName: the primary fabric''s name.'
+                type: string
+              primaryNetworkFriendlyName:
+                description: 'PrimaryNetworkFriendlyName: the primary network''s name.'
+                type: string
+              primaryNetworkId:
+                description: 'PrimaryNetworkId: the primary network.'
+                type: string
+              recoveryFabricArmId:
+                description: 'RecoveryFabricArmId: the recovery fabric''s ARM ID.'
+                type: string
+              recoveryFabricFriendlyName:
+                description: 'RecoveryFabricFriendlyName: the recovery fabric''s name.'
+                type: string
+              recoveryNetworkFriendlyName:
+                description: 'RecoveryNetworkFriendlyName: the recovery network''s
+                  name.'
+                type: string
+              recoveryNetworkId:
+                description: 'RecoveryNetworkId: the recovery network.'
+                type: string
+              state:
+                description: 'State: the pairing state, such as Paired.'
+                type: string
+            type: object
+        type: object
+    served: true
+    storage: true
+    subresources:
+      status: {}

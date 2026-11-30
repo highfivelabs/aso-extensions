@@ -209,6 +209,9 @@ type ARM struct {
 	backupOps  map[string]int
 	opSeq      int
 	discovered map[string]map[string]bool
+	// inquired holds, by lower-case container ID, the storage containers
+	// asked for their file shares (inquire; fileshares.go).
+	inquired map[string]bool
 	// analyticsItems holds Application Insights Analytics items, by
 	// component, scope path and (for a user's own) bearer token, then by
 	// Id (analyticsitems.go).
@@ -364,6 +367,9 @@ func (a *ARM) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	if a.serveBackup(rec, r, path) {
+		return
+	}
+	if a.serveNetworkMapping(rec, r, path) {
 		return
 	}
 	if a.serveAnalyticsItems(rec, r, path) {

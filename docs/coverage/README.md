@@ -337,17 +337,17 @@ Generated; these cannot drift from the data.
 
 **Denominator.** 414 spec sets (303 with a stable version, 111 preview-only) were read through 1932 files: 2,424 resources in 280 services, 43,369 attributes. 330 of the resources are at a preview version only (no stable version of that file exists); 41 have no request body and so no attributes.
 
-**Result**, each field once ("Distinct attributes"): 32,589 attributes; official 5,400 (16.6%) in 299 resources; ours beyond official 6,403 (19.6%) in 712 further resources; uncovered 20,786 (63.8%).
+**Result**, each field once ("Distinct attributes"): 32,589 attributes; official 5,400 (16.6%) in 299 resources; ours beyond official 6,413 (19.7%) in 714 further resources; uncovered 20,776 (63.8%).
 
-**Per path** (one per row of `attributes.csv`): official 7,120 attributes (16.4%); ours beyond official 9,724 (22.4%); uncovered 26,525 (61.2%).
+**Per path** (one per row of `attributes.csv`): official 7,120 attributes (16.4%); ours beyond official 9,734 (22.4%); uncovered 26,515 (61.1%).
 
 **ASO.** 299 kinds in 47 API groups, read from their API types (the Go types the CRDs are generated from) and ARM wire types, one per ARM type, at the newest stable version ASO has. 299 are resources in the denominator; **unmapped: 0** (an ASO kind whose ARM type no spec read here has). In 166 of the 299 matched resources ASO's API version is not the version of the denominator (it lags, or in a few cases leads); for those the attributes are compared with the ASO version's own, so what only the newer version added counts as uncovered.
 
 **Older spec versions.** 0 resource types that ASO or we cover are not in the latest version of their spec file and were read from an older one (`not-in-latest-spec-version` in `notes`).
 
-**Tiers.** tier 1 has 17 services, 4,344 attributes, 45.4% covered by official and 34.9% more by ours; tier 2 has 18 services, 5,950 attributes, 32.6% covered by official and 50.7% more by ours; tier 3 has 245 services, 22,295 attributes, 6.7% covered by official and 8.4% more by ours.
+**Tiers.** tier 1 has 17 services, 4,344 attributes, 45.4% covered by official and 34.9% more by ours; tier 2 has 18 services, 5,950 attributes, 32.6% covered by official and 50.9% more by ours; tier 3 has 245 services, 22,295 attributes, 6.7% covered by official and 8.4% more by ours.
 
-**Categories.** platform-foundation has 18 services, 246 resources, 3,147 attributes, 47.3% covered by official and 41.0% more by ours; security-adjacent has 7 services, 93 resources, 999 attributes, 9.0% covered by official and 83.8% more by ours; application has 35 services, 823 resources, 9,670 attributes, 38.3% covered by official and 39.6% more by ours; other has 230 services, 1262 resources, 18,773 attributes, 0.6% covered by official and 2.4% more by ours.
+**Categories.** platform-foundation has 18 services, 246 resources, 3,147 attributes, 47.3% covered by official and 41.0% more by ours; security-adjacent has 7 services, 93 resources, 999 attributes, 9.0% covered by official and 83.8% more by ours; application has 35 services, 823 resources, 9,670 attributes, 38.3% covered by official and 39.7% more by ours; other has 230 services, 1262 resources, 18,773 attributes, 0.6% covered by official and 2.4% more by ours.
 
 **Ours.**
 
@@ -896,10 +896,13 @@ Generated; these cannot drift from the data.
 | `recoveryservices.azure.hfl.dev/VaultsBackupResourceGuardProxy` | `Microsoft.RecoveryServices/vaults/backupResourceGuardProxies` | ARM wire type of the generated kind (`apis/arm`) |
 | `recoveryservices.azure.hfl.dev/VaultsBackupStorageConfig` | `Microsoft.RecoveryServices/vaults/backupstorageconfig` | ARM wire type of the generated kind (`apis/arm`) |
 | `recoveryservices.azure.hfl.dev/VaultsPrivateEndpointConnection` | `Microsoft.RecoveryServices/vaults/privateEndpointConnections` | ARM wire type of the generated kind (`apis/arm`) |
+| `recoveryservices.azure.hfl.dev/VaultsProtectedFileShare` | `Microsoft.RecoveryServices/vaults/backupFabrics/protectionContainers/protectedItems` | by hand, `hack/coverage/ours.yaml` (CRD spec path to ARM attribute) |
 | `recoveryservices.azure.hfl.dev/VaultsProtectedItem` | `Microsoft.RecoveryServices/vaults/backupFabrics/protectionContainers/protectedItems` | by hand, `hack/coverage/ours.yaml` (CRD spec path to ARM attribute) |
+| `recoveryservices.azure.hfl.dev/VaultsProtectionContainer` | `Microsoft.RecoveryServices/vaults/backupFabrics/protectionContainers` | by hand, `hack/coverage/ours.yaml` (CRD spec path to ARM attribute) |
 | `recoveryservices.azure.hfl.dev/VaultsReplicationAlertSetting` | `Microsoft.RecoveryServices/vaults/replicationAlertSettings` | ARM wire type of the generated kind (`apis/arm`) |
 | `recoveryservices.azure.hfl.dev/VaultsReplicationFabric` | `Microsoft.RecoveryServices/vaults/replicationFabrics` | ARM wire type of the generated kind (`apis/arm`) |
 | `recoveryservices.azure.hfl.dev/VaultsReplicationMigrationItem` | `Microsoft.RecoveryServices/vaults/replicationFabrics/replicationProtectionContainers/replicationMigrationItems` | ARM wire type of the generated kind (`apis/arm`) |
+| `recoveryservices.azure.hfl.dev/VaultsReplicationNetworkMapping` | `Microsoft.RecoveryServices/vaults/replicationFabrics/replicationNetworks/replicationNetworkMappings` | by hand, `hack/coverage/ours.yaml` (CRD spec path to ARM attribute) |
 | `recoveryservices.azure.hfl.dev/VaultsReplicationPolicy` | `Microsoft.RecoveryServices/vaults/replicationPolicies` | ARM wire type of the generated kind (`apis/arm`) |
 | `recoveryservices.azure.hfl.dev/VaultsReplicationProtectedItem` | `Microsoft.RecoveryServices/vaults/replicationFabrics/replicationProtectionContainers/replicationProtectedItems` | ARM wire type of the generated kind (`apis/arm`) |
 | `recoveryservices.azure.hfl.dev/VaultsReplicationProtectionCluster` | `Microsoft.RecoveryServices/vaults/replicationFabrics/replicationProtectionContainers/replicationProtectionClusters` | ARM wire type of the generated kind (`apis/arm`) |
@@ -1211,26 +1214,26 @@ checks found:
 <!-- upjet:start -->
 | What | Count |
 | --- | ---: |
-| Kinds of ours (in the denominator) | 781 |
-| ... with an Upjet resource | 227 |
+| Kinds of ours (in the denominator) | 784 |
+| ... with an Upjet resource | 230 |
 | ... of which Upjet's maintainers have not tested (`externalnamenottested.go`) | 40 |
 | ... with none (`noUpjet` and unmatched) | 554 |
-| Upjet references on our kinds | 525 |
-| ... a Kubernetes reference here | 55 |
+| Upjet references on our kinds | 545 |
+| ... a Kubernetes reference here | 59 |
 | ... of which labelled from Upjet (`hack/coverage/upjet.yaml`) | 0 |
-| ... the owner (a parent or resource group) | 257 |
+| ... the owner (a parent or resource group) | 269 |
 | ... a string field here, undecided (a gap) | 0 |
 | ... a string here on purpose (`hack/coverage/upjet.yaml`, with the reason) | 2 |
-| ... by name, where ARM takes a name | 40 |
-| ... another value of the target (a URI, an endpoint), which no ARM reference holds | 30 |
-| ... no field of ours matches | 50 |
+| ... by name, where ARM takes a name | 42 |
+| ... another value of the target (a URI, an endpoint), which no ARM reference holds | 31 |
+| ... no field of ours matches | 51 |
 | ... on an Upjet resource of another ARM type (its ID template differs; not applied) | 91 |
-| Kinds with at least one Upjet reference that is a reference here | 38 |
+| Kinds with at least one Upjet reference that is a reference here | 40 |
 | ID templates checked against our ARM type | 243 (agree 107, differ 39; 97 name no provider path) |
 | Sensitive overrides checked | 1 (we take in plain text, undecided: 0) |
 | Late-init ignores checked (hold: ASO never late-initializes) | 10 |
 | List map keys checked | 2 (differ 2) |
-| Hand examples of our kinds | 373 |
+| Hand examples of our kinds | 378 |
 | ... run on the fake cloud (`TestUpjetExamplesOnFake`) | 73, of 61 kinds |
-| Resources Upjet has and neither ASO nor we serve (`upjet-gaps.csv`) | 145 |
+| Resources Upjet has and neither ASO nor we serve (`upjet-gaps.csv`) | 142 |
 <!-- upjet:end -->

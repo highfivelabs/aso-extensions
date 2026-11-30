@@ -154,8 +154,8 @@ upstream's); the catalog's chart tests do that.
   and whether an Entra administrator's membership in it carries INHERIT and
   SET as the fake's does (created `IN ROLE azure_pg_admin`).
 - Resource Manager does not model long-running operations (every PUT and
-  DELETE finishes in the response; virtual machine backup, below, is the
-  exception), provisioning that takes time or fails,
+  DELETE finishes in the response; virtual machine and file share
+  backup and Site Recovery network mappings, below, are the exceptions), provisioning that takes time or fails,
   names ARM refuses, conflicts between a child and its parent's state, or
   the properties of any resource type: a Dapr component the real service
   would reject for a bad `componentType` is accepted. The generated kinds
@@ -190,6 +190,42 @@ upstream's); the catalog's chart tests do that.
   other than virtual machines (file shares, SQL and SAP HANA in a VM), how
   long Azure takes (minutes), and Azure's exact error codes for these
   refusals (the codes are the fake's).
+- Recovery Services backup of Azure file shares (`VaultsProtectionContainer`,
+  `VaultsProtectedFileShare`; `pkg/fakecloud/arm/fileshares.go`, f97), after
+  the 2026-07-01 backup spec (`bms.json`, the `AzureStorage` examples) and
+  Azure's REST guide for backing up file shares. What the fake shows: a
+  container refresh makes the vault see the subscription's storage accounts,
+  and registering one it has not seen is refused (404); the container's
+  name must be the account's (`StorageContainer;Storage;<rg>;<account>`);
+  identity-based access needs an identity; an account registered with
+  another vault is refused; a change of a registered container needs
+  `operationType: Reregister`; register and unregister are long-running;
+  unregistering a container with items is refused. An inquiry
+  (`POST .../inquire`, long-running) makes the account's shares of that
+  moment protectable, listed in the vault's `backupProtectableItems` as
+  `azurefileshare;<hash>` (the fake's own names; Azure's are its own) with
+  the share's name and account; `backupProtectedItems` lists the vault's
+  items; a file share item's name must be one listed, its source the
+  container's account, its policy one of the vault's; the item reads
+  `IRPending`. A backed-up share, and an account whose container holds its
+  lock (`acquireStorageAccountLock: Acquire`), cannot be deleted. What it
+  cannot show: Azure's real item names, its filters beyond the
+  backup management type, paging (`$skipToken`), the vault's rights on the
+  account (Storage Account Backup Contributor) for identity access,
+  backups and restores, soft delete (which keeps a container registered
+  for the retention days after its last item is deleted), whether the
+  policy is a file share policy, and Azure's error codes.
+- Site Recovery network mappings (`VaultsReplicationNetworkMapping`;
+  `pkg/fakecloud/arm/networkmappings.go`, f97), after the 2026-07-01 Site
+  Recovery spec and its examples. What the fake shows: an Azure fabric's
+  one replication network is `azureNetwork` (another name is refused); the
+  recovery fabric is another fabric of the vault, named by name; the
+  networks exist and, when both say, are in their fabric's region; a
+  network is mapped to a fabric once; a mapping is never PUT twice (409);
+  PUT and DELETE are long-running (the vault's `replicationOperationStatus`);
+  a fabric with mappings cannot be deleted. What it cannot show: PATCH, the
+  VMM scenarios' networks, the network lists, the vault-wide mapping list,
+  whether Azure's create really is not idempotent, and Azure's error codes.
 - Application Insights Analytics items (`ComponentsAnalyticsItem`,
   `pkg/fakecloud/arm/analyticsitems.go`, docs/plan.md f96), after the
   2015-05-01 spec (`analyticsItems_API.json` and its examples). What the

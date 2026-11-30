@@ -544,10 +544,13 @@ resources:
 - recoveryservices.azure.hfl.dev_vaultsbackupresourceguardproxies.yaml
 - recoveryservices.azure.hfl.dev_vaultsbackupstorageconfigs.yaml
 - recoveryservices.azure.hfl.dev_vaultsprivateendpointconnections.yaml
+- recoveryservices.azure.hfl.dev_vaultsprotectedfileshares.yaml
 - recoveryservices.azure.hfl.dev_vaultsprotecteditems.yaml
+- recoveryservices.azure.hfl.dev_vaultsprotectioncontainers.yaml
 - recoveryservices.azure.hfl.dev_vaultsreplicationalertsettings.yaml
 - recoveryservices.azure.hfl.dev_vaultsreplicationfabrics.yaml
 - recoveryservices.azure.hfl.dev_vaultsreplicationmigrationitems.yaml
+- recoveryservices.azure.hfl.dev_vaultsreplicationnetworkmappings.yaml
 - recoveryservices.azure.hfl.dev_vaultsreplicationpolicies.yaml
 - recoveryservices.azure.hfl.dev_vaultsreplicationprotecteditems.yaml
 - recoveryservices.azure.hfl.dev_vaultsreplicationprotectionclusters.yaml
