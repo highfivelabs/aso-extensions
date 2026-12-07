@@ -1054,6 +1054,79 @@ update, the refusals, the takeover and the pass-through. Both managers run
 one build; two releases side by side (the previous release beside main)
 would need the previous release built first, and it has no guard.
 
+### Moving a resource between clusters (krm.hfl.dev policies)
+
+Bundt moves a tenant between Cluster shards with one sequence for every
+provider (krm-rest-runtime `docs/relocation.md`): fence the source (no
+calls at all), release it (delete the object, nothing sent), adopt on the
+destination observed first (read only, spec-against-Azure drift reported,
+Ready only at zero difference), then manage (the first reconcile writes
+nothing). ASO's `skip` fences and releases, but it reads the status and
+reports no drift, and a generated kind PUT its spec on every reconcile, so
+adoption and every resync wrote to Azure even with no difference (HFL-1036).
+
+**Built, for the generated ARM kinds** (`pkg/policy`, wrapping ASO's
+generic ARM reconciler in `pkg/controllers` `generatedStorageTypes`; patch
+0064; `pkg/drift`), the annotations every High Five Labs extension shares:
+
+- `krm.hfl.dev/reconcile-policy: manage` (the default): as ASO, but the
+  resource is read before a PUT and no PUT is sent when Azure already
+  holds every value the PUT body sets (`drift.Compare`: only what the body
+  sets is compared; a location by its normalized name, an ARM ID without
+  case, the top-level name not at all). The rest of a successful reconcile
+  (status, post-reconcile check, ConfigMaps and Secrets) runs as after a
+  PUT. Another slot's `hfl-dev-slot` tag is a difference, so a takeover
+  still writes and the slot guard decides.
+- `observe`: the body and ID are built as for a PUT, the resource is read,
+  the status set from it, and nothing is written. Ready False, reason
+  `Drifted`, naming up to ten fields Azure holds differently; True at zero
+  difference; `AzureResourceNotFound` when Azure has no such resource
+  (nothing is created).
+- `pause`: nothing is sent, not even a read. Ready False, reason `Paused`.
+- `krm.hfl.dev/deletion-policy: abandon` releases on deletion (no call);
+  `delete` (the default) deletes a managed object's resource as ASO does.
+  A paused or observed object is released when deleted: only a managed one
+  is ever deleted in Azure.
+- A value either annotation does not know (`Observe`, `abandn`) sends
+  nothing and holds the deletion; Ready False, reason `InvalidAnnotation`,
+  naming the value. Adding, changing or removing either annotation
+  reconciles at once (`policy.Changed`).
+
+ASO's own `serviceoperator.azure.com/reconcile-policy` is still read first
+(`skip`, `detach-on-delete`). The `krm.hfl.dev/` names are built as
+recommended for the cloud gap fillers, awaiting the builder's confirmation
+(reverse: drop the alias, keep ASO's annotation only).
+
+**What changes for a managed object.** A field the spec does not set is no
+longer reset by the resync's PUT when nothing the spec sets differs (an
+Azure PUT replaces the resource, so it reset many such fields to their
+defaults). A field the spec sets that Azure never returns (a password, a
+write-only setting) is always a difference: such a kind still PUTs on
+every reconcile, as before, and an observed one reports it as `Drifted`
+(no read can show it). A kind whose `PreReconciliationChecker` postpones
+(template deployments, packet captures) is unchanged: the check runs
+first.
+
+**Proven** (fake cloud, envtest): `TestRelocationWritesNothing`
+(`test/e2e/arm_relocation_test.go`) on an ASG address prefix set: one PUT
+to make it; a new generation with the same body and an explicit `manage`
+write nothing; a change of spec is written; paused, a change of spec sends
+no request at all; released with `abandon`, no DELETE; adopted by another
+object observed, a differing spec is `Drifted` naming
+`properties.addressPrefixes` and the matching one Ready, with the status
+from Azure, both without a write; managed after, no write; an unknown
+value sends nothing and holds the deletion until fixed (paused, the
+deletion then releases it); observing a resource that is not there creates
+nothing. `pkg/drift` and `pkg/policy` unit tests (the comparison's rules,
+the annotations, the slot tag, the predicate).
+**Not proven**: real Azure's GET answers against every generated kind's
+PUT body (a kind whose GET returns a value in another form, an enum's
+case, a list in another order, is a difference: it PUTs as before, and
+observed it reports drift until the spec is written Azure's way); the
+hand-written kinds (PostgreSQL and Azure SQL users re-set a local user's
+password on every reconcile; Key Vault and Entra kinds) take no
+`krm.hfl.dev/` annotation yet.
+
 ## 3. Candidates
 
 Ranked by how much an application stack on Azure needs them and how cheap
