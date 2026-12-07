@@ -364,6 +364,22 @@ skip` on the old slot, the object on the new slot with
 Kinds without tags are not guarded. See docs/plan.md, "Moving resources
 between slots"; `task test:slot-move` runs the move against the fakes.
 
+### Moving a resource without writing to it
+
+The generated kinds take the `krm.hfl.dev/` annotations every High Five
+Labs extension shares, beside ASO's own `reconcile-policy`:
+
+| Annotation | Values |
+| --- | --- |
+| `krm.hfl.dev/reconcile-policy` | `manage` (the default): as ASO, but no PUT when Azure already holds what the spec sets; `observe`: read only, Ready False with reason `Drifted` naming each spec field Azure holds differently, True at zero difference; `pause`: nothing is sent, not even a read |
+| `krm.hfl.dev/deletion-policy` | `delete` (the default) or `abandon`; a paused or observed object is never deleted in Azure |
+
+A value it does not know sends nothing and holds the deletion (reason
+`InvalidAnnotation`). To move a resource: `pause` and `abandon` the old
+object and delete it; create the new one with `observe` and the same spec;
+when it is Ready, remove the annotation. Nothing is written to Azure at any
+step. See docs/plan.md, "Moving a resource between clusters".
+
 ### Reading Secrets
 
 The manager reads a Secret only in the namespace of the object it

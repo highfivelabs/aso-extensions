@@ -91,6 +91,7 @@ import (
 	sqlv1 "github.com/highfivelabs/aso-extensions/apis/sql/v1"
 	storagev20260901 "github.com/highfivelabs/aso-extensions/apis/storage/v20260901"
 	webv1 "github.com/highfivelabs/aso-extensions/apis/web/v20260715"
+	"github.com/highfivelabs/aso-extensions/pkg/policy"
 	sqlreconciler "github.com/highfivelabs/aso-extensions/pkg/reconcilers/azuresql"
 	entrareconciler "github.com/highfivelabs/aso-extensions/pkg/reconcilers/entra"
 	aireconciler "github.com/highfivelabs/aso-extensions/pkg/reconcilers/insights"
@@ -447,8 +448,10 @@ func generatedStorageTypes(
 			return nil, fmt.Errorf("creating GVK for %T: %w", t.Obj, err)
 		}
 		t.Name = "hfl_" + controllerName(gvk)
-		t.Predicate = standardPredicate()
-		t.Reconciler = outoftree.NewAzureDeploymentReconciler(
+		// Ours: the krm.hfl.dev/ reconcile and deletion policies, and no
+		// PUT when Azure holds the spec already (pkg/policy).
+		t.Predicate = predicate.Or(standardPredicate(), policy.Changed())
+		t.Reconciler = policy.Reconciler(outoftree.NewAzureDeploymentReconciler(
 			arm.ConnectionFactory,
 			kubeClient,
 			resolver,
@@ -456,7 +459,7 @@ func generatedStorageTypes(
 			arm.ExpressionEvaluator,
 			cfg,
 			extensions[gvk],
-		)
+		))
 	}
 	return types, nil
 }

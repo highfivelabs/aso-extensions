@@ -1,0 +1,268 @@
+diff --git a/v2/internal/reconcilers/arm/azure_generic_arm_reconciler.go b/v2/internal/reconcilers/arm/azure_generic_arm_reconciler.go
+index 99ecb77..513c795 100644
+--- a/v2/internal/reconcilers/arm/azure_generic_arm_reconciler.go
++++ b/v2/internal/reconcilers/arm/azure_generic_arm_reconciler.go
+@@ -59,6 +59,24 @@ type AzureDeploymentReconciler struct {
+ 	PositiveConditions   *conditions.PositiveConditionBuilder
+ 	Config               config.Values
+ 	Extension            genruntime.ResourceExtension
++	// Modified by High Five Labs: Differ, when set, is asked before every
++	// PUT which fields of the body Azure holds differently (see Differ);
++	// with none, no PUT is sent. It also makes Observe possible.
++	Differ Differ
++}
++
++// Modified by High Five Labs: Differ returns the paths of the values in
++// body (the PUT a reconcile would send, as JSON) that live (the resource as
++// a GET returns it, as JSON) holds differently. None means the PUT would
++// change nothing.
++type Differ func(body, live map[string]any) []string
++
++// Modified by High Five Labs: ObserveResult is what Observe found.
++type ObserveResult struct {
++	// Found is false when Azure has no such resource.
++	Found bool
++	// Diff is what the Differ returned (empty when nothing differs).
++	Diff []string
+ }
+ 
+ func NewAzureDeploymentReconciler(
+@@ -180,6 +198,23 @@ func (r *AzureDeploymentReconciler) Claim(
+ 	return nil
+ }
+ 
++// Observe reads the resource from Azure and compares it with the PUT a
++// reconcile would send, through the Differ; it never writes to Azure. When
++// the resource is found, the object's status is set from it.
++// Modified by High Five Labs: new.
++func (r *AzureDeploymentReconciler) Observe(
++	ctx context.Context,
++	log logr.Logger,
++	eventRecorder record.EventRecorder,
++	obj genruntime.MetaObject,
++) (ObserveResult, error) {
++	instance, err := r.makeInstance(ctx, log, eventRecorder, obj)
++	if err != nil {
++		return ObserveResult{}, err
++	}
++	return instance.observe(ctx)
++}
++
+ func (r *AzureDeploymentReconciler) UpdateStatus(
+ 	ctx context.Context,
+ 	log logr.Logger,
+diff --git a/v2/internal/reconcilers/arm/azure_generic_arm_reconciler_instance.go b/v2/internal/reconcilers/arm/azure_generic_arm_reconciler_instance.go
+index a2ad192..b9033b1 100644
+--- a/v2/internal/reconcilers/arm/azure_generic_arm_reconciler_instance.go
++++ b/v2/internal/reconcilers/arm/azure_generic_arm_reconciler_instance.go
+@@ -7,6 +7,8 @@ package arm
+ 
+ import (
+ 	"context"
++	"crypto/sha256"
++	"encoding/hex"
+ 	"encoding/json"
+ 	"fmt"
+ 	"strings"
+@@ -45,6 +47,8 @@ type azureDeploymentReconcilerInstance struct {
+ 	Recorder      record.EventRecorder
+ 	Extension     genruntime.ResourceExtension
+ 	ARMConnection Connection
++	// Modified by High Five Labs: the reconciler's Differ.
++	Differ Differ
+ }
+ 
+ func newAzureDeploymentReconcilerInstance(
+@@ -60,6 +64,7 @@ func newAzureDeploymentReconcilerInstance(
+ 		Recorder:                         recorder,
+ 		ARMConnection:                    connection,
+ 		Extension:                        reconciler.Extension,
++		Differ:                           reconciler.Differ,
+ 		ARMOwnedResourceReconcilerCommon: reconciler.ARMOwnedResourceReconcilerCommon,
+ 	}
+ }
+@@ -417,6 +422,39 @@ func (r *azureDeploymentReconcilerInstance) BeginCreateOrUpdateResource(
+ 	if err != nil {
+ 		return ctrl.Result{}, err
+ 	}
++	// Modified by High Five Labs: with a Differ, the resource is read first
++	// and no PUT is sent when Azure already holds what it would send (an
++	// adoption, a resync, a change of operatorSpec only). The rest of a
++	// successful reconcile (status, post-reconcile check, ConfigMaps and
++	// Secrets) runs as after a PUT. A read shows only what the body sets,
++	// not what it dropped, so the body is also compared with the last one
++	// applied (AppliedHashAnnotation): a body that changed since is always
++	// sent. With no body recorded (an adoption, an object older than this),
++	// the read alone decides.
++	if r.Differ != nil && genruntime.ResourceOperationGet.IsSupportedBy(r.Obj) {
++		hash, hashErr := bodyHash(armResource)
++		if hashErr != nil {
++			return ctrl.Result{}, hashErr
++		}
++		applied, hasApplied := r.Obj.GetAnnotations()[AppliedHashAnnotation]
++		if !hasApplied || applied == hash {
++			found, diff, diffErr := r.liveDiff(ctx, armResource)
++			if diffErr != nil {
++				return ctrl.Result{}, r.MakeReadyConditionImpactingErrorFromError(diffErr)
++			}
++			if found && len(diff) == 0 {
++				r.Log.V(Status).Info("Azure holds the spec already; not sending it", "id", armResource.GetID())
++				genruntime.AddAnnotation(r.Obj, AppliedHashAnnotation, hash)
++				return ctrl.Result{}, r.handleCreateOrUpdateSuccess(ctx, ManageResource, reconcilePolicies)
++			}
++			if found {
++				r.Log.V(Status).Info("Azure differs from the spec", "id", armResource.GetID(), "fields", diff)
++			}
++		}
++		// Recorded as it is sent; a failure marks it NotApplied (handleCreateOrUpdateFailed).
++		genruntime.AddAnnotation(r.Obj, AppliedHashAnnotation, hash)
++	}
++
+ 	// Use conditions.SetConditionReasonAware here to override any Warning conditions set earlier in the reconciliation process.
+ 	// Note that this call should be done after all validation has passed and all that is left to do is send the payload to ARM.
+ 	conditions.SetConditionReasonAware(r.Obj, r.PositiveConditions.Ready.Reconciling(r.Obj.GetGeneration()))
+@@ -449,6 +487,93 @@ func (r *azureDeploymentReconcilerInstance) BeginCreateOrUpdateResource(
+ 	return ctrl.Result{Requeue: true}, nil
+ }
+ 
++// AppliedHashAnnotation holds the SHA-256 of the last PUT body sent (or
++// found already in Azure) by a reconciler with a Differ; NotApplied after a
++// failed PUT (an empty annotation is removed, and absent means no body was
++// ever recorded).
++// Modified by High Five Labs: new.
++const (
++	AppliedHashAnnotation = "krm.hfl.dev/applied-hash"
++	NotApplied            = "not-applied"
++)
++
++// bodyHash is the SHA-256 of armResource's body as JSON.
++// Modified by High Five Labs: new.
++func bodyHash(armResource genruntime.ARMResource) (string, error) {
++	raw, err := json.Marshal(armResource.Spec())
++	if err != nil {
++		return "", eris.Wrapf(err, "serializing the body of %q", armResource.GetID())
++	}
++	sum := sha256.Sum256(raw)
++	return hex.EncodeToString(sum[:]), nil
++}
++
++// liveDiff reads the resource and compares it with armResource's body
++// through the Differ. found is false when Azure has no such resource.
++// Modified by High Five Labs: new.
++func (r *azureDeploymentReconcilerInstance) liveDiff(
++	ctx context.Context,
++	armResource genruntime.ARMResource,
++) (bool, []string, error) {
++	spec := armResource.Spec()
++	raw, err := json.Marshal(spec)
++	if err != nil {
++		return false, nil, eris.Wrapf(err, "serializing the body of %q", armResource.GetID())
++	}
++	body := map[string]any{}
++	if err = json.Unmarshal(raw, &body); err != nil {
++		return false, nil, eris.Wrapf(err, "reading the body of %q", armResource.GetID())
++	}
++	live := map[string]any{}
++	if _, err = r.ARMConnection.Client().GetByID(ctx, armResource.GetID(), spec.GetAPIVersion(), &live); err != nil {
++		if genericarmclient.IsNotFoundError(err) {
++			return false, nil, nil
++		}
++		return false, nil, eris.Wrapf(err, "reading %q", armResource.GetID())
++	}
++	return true, r.Differ(body, live), nil
++}
++
++// observe is Observe's work: the resource's ID and body as a reconcile
++// would build them, the resource read and compared, and the status set
++// from Azure. Nothing is written to Azure.
++// Modified by High Five Labs: new.
++func (r *azureDeploymentReconcilerInstance) observe(ctx context.Context) (ObserveResult, error) {
++	if r.Differ == nil {
++		return ObserveResult{}, eris.Errorf("%s has no Differ; it cannot be observed", r.Obj.GetType())
++	}
++	if !genruntime.ResourceOperationGet.IsSupportedBy(r.Obj) {
++		return ObserveResult{}, conditions.NewReadyConditionImpactingError(
++			eris.Errorf("%s has no GET in Azure; it cannot be observed", r.Obj.GetType()),
++			conditions.ConditionSeverityError, conditions.ReasonFailed)
++	}
++	if r.Obj.AzureName() == "" {
++		return ObserveResult{}, conditions.NewReadyConditionImpactingError(
++			eris.Errorf("AzureName was not set on %s", r.Obj.GetType()),
++			conditions.ConditionSeverityError, conditions.ReasonFailed)
++	}
++	if resourceID := genruntime.GetResourceIDOrDefault(r.Obj); resourceID != "" {
++		if err := r.checkSubscription(resourceID); err != nil {
++			return ObserveResult{}, err
++		}
++	}
++	armResource, err := r.ConvertResourceToARMResource(ctx)
++	if err != nil {
++		return ObserveResult{}, err
++	}
++	found, diff, err := r.liveDiff(ctx, armResource)
++	if err != nil {
++		return ObserveResult{}, r.MakeReadyConditionImpactingErrorFromError(err)
++	}
++	if !found {
++		return ObserveResult{}, nil
++	}
++	if err := r.updateStatus(ctx, r.Obj); err != nil {
++		return ObserveResult{}, r.MakeReadyConditionImpactingErrorFromError(err)
++	}
++	return ObserveResult{Found: true, Diff: diff}, nil
++}
++
+ func (r *azureDeploymentReconcilerInstance) preReconciliationCheck(
+ 	ctx context.Context,
+ ) (extensions.PreReconcileCheckResult, error) {
+@@ -641,6 +766,11 @@ func (r *azureDeploymentReconcilerInstance) handleCreateOrUpdateFailed(err error
+ 
+ 	err = r.MakeReadyConditionImpactingErrorFromError(err)
+ 	ClearPollerResumeToken(r.Obj)
++	// Modified by High Five Labs: a body that failed is not applied; marked
++	// (not removed) so the next reconcile sends it whatever a read shows.
++	if r.Differ != nil {
++		genruntime.AddAnnotation(r.Obj, AppliedHashAnnotation, NotApplied)
++	}
+ 
+ 	return err
+ }
+diff --git a/v2/pkg/outoftree/observe.go b/v2/pkg/outoftree/observe.go
+new file mode 100644
+index 0000000..f732a81
+--- /dev/null
++++ b/v2/pkg/outoftree/observe.go
+@@ -0,0 +1,33 @@
++/*
++Copyright (c) Microsoft Corporation.
++Licensed under the MIT license.
++*/
++
++// Modified by High Five Labs: this file is new. It exports, unchanged, the
++// types an out-of-tree manager needs to give ASO's generic ARM reconciler a
++// Differ (no PUT when Azure holds the spec already) and to observe a
++// resource without writing to it.
++
++package outoftree
++
++import (
++	"github.com/Azure/azure-service-operator/v2/internal/reconcilers/arm"
++)
++
++// AzureDeploymentReconciler is ASO's generic ARM reconciler, as
++// NewAzureDeploymentReconciler returns it.
++type AzureDeploymentReconciler = arm.AzureDeploymentReconciler
++
++// Differ compares the body a PUT would send with the resource as a GET
++// returns it (AzureDeploymentReconciler.Differ).
++type Differ = arm.Differ
++
++// ObserveResult is what AzureDeploymentReconciler.Observe found.
++type ObserveResult = arm.ObserveResult
++
++// AppliedHashAnnotation holds the SHA-256 of the last body a reconciler
++// with a Differ sent, or found already in Azure.
++const AppliedHashAnnotation = arm.AppliedHashAnnotation
++
++// NotApplied is AppliedHashAnnotation's value after a failed PUT.
++const NotApplied = arm.NotApplied
