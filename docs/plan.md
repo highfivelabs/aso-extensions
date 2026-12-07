@@ -1073,7 +1073,12 @@ generic ARM reconciler in `pkg/controllers` `generatedStorageTypes`; patch
   resource is read before a PUT and no PUT is sent when Azure already
   holds every value the PUT body sets (`drift.Compare`: only what the body
   sets is compared; a location by its normalized name, an ARM ID without
-  case, the top-level name not at all). The rest of a successful reconcile
+  case, the top-level name not at all) and the body is the one last
+  applied (`krm.hfl.dev/applied-hash`, the body's SHA-256, written when a
+  body is sent or found in Azure, `not-applied` when a PUT fails): a read shows
+  only what the body sets, so a field dropped from the spec is always
+  sent. With no hash recorded (an adoption, an object older than this),
+  the read alone decides. The rest of a successful reconcile
   (status, post-reconcile check, ConfigMaps and Secrets) runs as after a
   PUT. Another slot's `hfl-dev-slot` tag is a difference, so a takeover
   still writes and the slot guard decides.
@@ -1110,7 +1115,9 @@ first.
 **Proven** (fake cloud, envtest): `TestRelocationWritesNothing`
 (`test/e2e/arm_relocation_test.go`) on an ASG address prefix set: one PUT
 to make it; a new generation with the same body and an explicit `manage`
-write nothing; a change of spec is written; paused, a change of spec sends
+write nothing; a field dropped from the spec is sent (the fake refuses the
+empty set, and the hash is marked `not-applied`), and a
+change of spec; paused, a change of spec sends
 no request at all; released with `abandon`, no DELETE; adopted by another
 object observed, a differing spec is `Drifted` naming
 `properties.addressPrefixes` and the matching one Ready, with the status

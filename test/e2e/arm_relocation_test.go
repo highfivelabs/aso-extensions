@@ -16,6 +16,7 @@ import (
 	asoasg "github.com/Azure/azure-service-operator/v2/api/network/v1api20240101/storage"
 	"github.com/Azure/azure-service-operator/v2/pkg/genruntime"
 	"github.com/Azure/azure-service-operator/v2/pkg/genruntime/conditions"
+	"github.com/Azure/azure-service-operator/v2/pkg/outoftree"
 
 	network "github.com/highfivelabs/aso-extensions/apis/arm/network/v20260301"
 	"github.com/highfivelabs/aso-extensions/pkg/policy"
@@ -85,7 +86,8 @@ func annotate[T client.Object](t *testing.T, obj T, key, value string) {
 
 // A generated kind moved from one object to another with no write to Azure
 // (HFL-1036, docs/plan.md "Moving a resource between clusters"): a
-// reconcile with nothing to change sends no PUT; krm.hfl.dev/reconcile-policy
+// reconcile with nothing to change sends no PUT (a field dropped from the
+// spec is still sent); krm.hfl.dev/reconcile-policy
 // pause sends nothing at all; a paused object released with
 // krm.hfl.dev/deletion-policy abandon sends no DELETE; observe reads the
 // resource, reports each field the spec sets that Azure holds differently
@@ -168,9 +170,30 @@ func TestRelocationWritesNothing(t *testing.T) {
 		t.Fatalf("%d writes after reconcile-policy manage, want 1", n)
 	}
 
+	// A field dropped from the spec is sent too, though Azure still holds
+	// everything the new body sets: the body differs from the last one
+	// applied. (Azure refuses a set with no prefixes; the failed body is
+	// not recorded as applied.)
+	applied := src.Annotations[outoftree.AppliedHashAnnotation]
+	if applied == "" {
+		t.Fatalf("no %s after the first PUT: %v", outoftree.AppliedHashAnnotation, src.Annotations)
+	}
+	if err := change(t, src, func(o *network.ApplicationSecurityGroupsAddressPrefixSet) {
+		o.Spec.Properties = nil
+	}); err != nil {
+		t.Fatal(err)
+	}
+	eventually(t, timeout, "the dropped field sent and refused", notReadyWith(src, "at least one address prefix"))
+	if n := requests("PUT", id); n != 2 {
+		t.Fatalf("%d PUTs after a field was dropped, want 2", n)
+	}
+	if got := src.Annotations[outoftree.AppliedHashAnnotation]; got != outoftree.NotApplied {
+		t.Fatalf("%s is %q after a refused PUT, want %q", outoftree.AppliedHashAnnotation, got, outoftree.NotApplied)
+	}
+
 	// A change of spec is written.
 	if err := change(t, src, func(o *network.ApplicationSecurityGroupsAddressPrefixSet) {
-		o.Spec.Properties.AddressPrefixes = []string{"203.0.113.0/24", "2001:db8::/32"}
+		o.Spec.Properties = &network.AddressPrefixSetPropertiesFormat{AddressPrefixes: []string{"203.0.113.0/24", "2001:db8::/32"}}
 	}); err != nil {
 		t.Fatal(err)
 	}
@@ -181,8 +204,11 @@ func TestRelocationWritesNothing(t *testing.T) {
 		return nil
 	})
 	eventually(t, timeout, "source Ready after the change", ready(src))
-	if n := requests("PUT", id); n != 2 {
-		t.Fatalf("%d PUTs after a change of spec, want 2", n)
+	if n := requests("PUT", id); n != 3 {
+		t.Fatalf("%d PUTs after a change of spec, want 3", n)
+	}
+	if got := src.Annotations[outoftree.AppliedHashAnnotation]; got == "" || got == applied {
+		t.Fatalf("%s is %q after a new body was applied, want a new hash", outoftree.AppliedHashAnnotation, got)
 	}
 
 	// Fence: paused, the source sends nothing, not even a read, whatever
@@ -222,8 +248,8 @@ func TestRelocationWritesNothing(t *testing.T) {
 		t.Fatal(err)
 	}
 	eventually(t, timeout, "drift reported", readyReason(dst, metav1.ConditionFalse, policy.ReasonDrifted, "properties.addressPrefixes"))
-	if n := writes(id); n != 2 {
-		t.Fatalf("%d writes after an observed adoption, want 2 (the source's): %v", n, armFake.Log)
+	if n := writes(id); n != 3 {
+		t.Fatalf("%d writes after an observed adoption, want 3 (the source's): %v", n, armFake.Log)
 	}
 
 	// The spec as Azure holds it: Ready, still nothing written.
@@ -236,8 +262,8 @@ func TestRelocationWritesNothing(t *testing.T) {
 	if dst.Status.Properties == nil || fmt.Sprint(dst.Status.Properties.AddressPrefixes) != "[203.0.113.0/24 2001:db8::/32]" {
 		t.Fatalf("observed status %+v, want Azure's prefixes", dst.Status.Properties)
 	}
-	if n := writes(id); n != 2 {
-		t.Fatalf("%d writes while observed, want 2", n)
+	if n := writes(id); n != 3 {
+		t.Fatalf("%d writes while observed, want 3", n)
 	}
 
 	// Managed: the first reconcile and the ones after it write nothing.
@@ -245,8 +271,8 @@ func TestRelocationWritesNothing(t *testing.T) {
 	annotate(t, dst, policy.ReconcilePolicyAnnotation, "")
 	readAgain(t, "the managed adoption read back", id, gets)
 	eventually(t, timeout, "destination Ready, managed", ready(dst))
-	if n := writes(id); n != 2 {
-		t.Fatalf("%d writes once managed at zero difference, want 2: %v", n, armFake.Log)
+	if n := writes(id); n != 3 {
+		t.Fatalf("%d writes once managed at zero difference, want 3: %v", n, armFake.Log)
 	}
 
 	// An unknown value sends nothing and holds the deletion until fixed.
