@@ -64,6 +64,7 @@ patches:
   - {file: patches/azure-service-operator/0062-cel-untyped-object.patch, pin: azure-service-operator, upstream_candidate: "yes"}
   - {file: patches/azure-service-operator/0063-export-on-postponed-reconcile.patch, pin: azure-service-operator, upstream_candidate: "maybe"}
   - {file: patches/azure-service-operator/0064-arm-observe-and-no-put-when-unchanged.patch, pin: azure-service-operator, upstream_candidate: "maybe"}
+  - {file: patches/azure-service-operator/0065-go-mod-x-net-0.64.0.patch, pin: azure-service-operator, upstream_candidate: "yes"}
 
 # "What is copied, from where": here (our paths) and from (ASO's paths at
 # the pin, from the repository root, so under v2/; a directory ends in /).
