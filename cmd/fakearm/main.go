@@ -33,8 +33,9 @@ func main() {
 	key := flag.String("key", "/tls/tls.key", "server key")
 	audience := flag.String("audience", "", "the Resource Manager audience tokens must be for")
 	tenant := flag.String("tenant", "", "the tenant ID written into identities and Key Vault's challenge (arm.DefaultTenant when empty)")
-	var trust, resources listFlag
+	var trust, resources, refuse listFlag
 	flag.Var(&trust, "trust", "<client ID>=<subject> a token may carry; repeat")
+	flag.Var(&refuse, "refuse", "<name>:<property>:<status>:<code>: refuse a PUT that changes that property of that resource; repeat")
 	flag.Var(&resources, "resource", "ARM IDs (comma-separated) of resources that exist at start; repeat")
 	flag.Parse()
 
@@ -66,10 +67,19 @@ func main() {
 			}
 		}
 	}
+	var refusals []arm.Refusal
+	for _, f := range refuse {
+		r, err := arm.ParseRefusal(f)
+		if err != nil {
+			log.Fatal(err)
+		}
+		refusals = append(refusals, r)
+	}
+	handler := arm.Refuse(a, refusals)
 	log.Printf("fake resource manager (audience %s) on %s, trusting %v, with %v", *audience, *listen, trust, resources)
 	logged := http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		rec := &statusRecorder{ResponseWriter: w, status: http.StatusOK}
-		a.ServeHTTP(rec, r)
+		handler.ServeHTTP(rec, r)
 		log.Printf("request %s %s %d", r.Method, r.URL.Path, rec.status)
 	})
 	log.Fatal(http.ListenAndServeTLS(*listen, *cert, *key, logged))

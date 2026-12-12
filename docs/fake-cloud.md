@@ -28,6 +28,8 @@ run the real client code against them.
 | ASO | not run: its owner CRDs (generated from ASO's types at the pin) and `FlexibleServer`/`Vault`/`ResourceGroup` objects carrying the status, Ready condition and ARM ID annotation ASO would write | `config/test/aso-crds`, the tests |
 | TLS | a throwaway CA and server certificates; the manager trusts the CA through `SSL_CERT_FILE` on kind, through its client options in tests | `pkg/fakecloud/tlsutil` |
 
+**Refusing a change on purpose.** `fakearm --refuse <name>:<property>:<status>:<code>` (repeatable) makes the fake refuse a PUT that changes that top-level property of the named resource. It shows how a controller treats such an answer, not which answer Azure gives. `tests/immutable/run.sh` uses it ([immutable fields](immutable-fields.md)).
+
 ## Running it
 
 ```sh
