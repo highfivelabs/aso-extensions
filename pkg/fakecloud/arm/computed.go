@@ -55,6 +55,7 @@ var (
 	workspace        = regexp.MustCompile(`(?i)/providers/microsoft\.operationalinsights/workspaces/[^/]+$`)
 	dnsZone          = regexp.MustCompile(`(?i)/providers/microsoft\.network/(dnszones|privatednszones)/([^/]+)$`)
 	dnsRecordSet     = regexp.MustCompile(`(?i)/providers/microsoft\.network/(dnszones|privatednszones)/([^/]+)/(a|aaaa|caa|cname|mx|ns|ptr|soa|srv|txt)/([^/]+)$`)
+	virtualNetwork   = regexp.MustCompile(`(?i)/providers/microsoft\.network/virtualnetworks/[^/]+$`)
 	storageAccount   = regexp.MustCompile(`(?i)/providers/microsoft\.storage/storageaccounts/[^/]+$`)
 	managedCluster   = regexp.MustCompile(`(?i)^/subscriptions/[^/]+/resourcegroups/([^/]+)/providers/microsoft\.containerservice/managedclusters/[^/]+$`)
 	insightsComponen = regexp.MustCompile(`(?i)/providers/microsoft\.insights/components/[^/]+$`)
@@ -163,6 +164,12 @@ func (a *ARM) compute(id string, body, props map[string]any) {
 				fmt.Sprintf("ns1-%02d.azure-dns.com.", n), fmt.Sprintf("ns2-%02d.azure-dns.net.", n),
 				fmt.Sprintf("ns3-%02d.azure-dns.org.", n), fmt.Sprintf("ns4-%02d.azure-dns.info.", n),
 			})
+		}
+	case virtualNetwork.MatchString(id):
+		// Azure lists a network's subnets, none included; ASO's
+		// VirtualNetwork reads the list before every update.
+		if _, ok := props["subnets"]; !ok {
+			props["subnets"] = []any{}
 		}
 	case storageAccount.MatchString(id):
 		n := strings.ToLower(name)
