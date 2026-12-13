@@ -50,7 +50,8 @@ cleanup() {
   # Each step may fail (a port-forward already gone); the rest still run.
   for p in "${pids[@]:-}"; do [[ -n "${p}" ]] && kill "${p}" 2>/dev/null || true; done
   [[ "${KEEP}" == 1 ]] || kind delete cluster --name "${CLUSTER}" >/dev/null 2>&1 || true
-  rm -rf "${work}"
+  # A kept cluster keeps the only kubeconfig written for it.
+  if [[ "${KEEP}" == 1 ]]; then echo "kept: KUBECONFIG=${work}/kubeconfig"; else rm -rf "${work}"; fi
 }
 trap cleanup EXIT
 fail() { echo "FAIL: $*" >&2; exit 1; }
