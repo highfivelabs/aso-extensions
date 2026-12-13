@@ -36,6 +36,41 @@ change them. Their IDs are not in the tree: a live run takes them from the
 environment (`.env.example`), and `hack/live/azure.env` fails with the
 name of any that is missing.
 
+## The mutation matrix (GitHub Actions)
+
+`.github/workflows/live-matrix.yml` runs the ASO mutation matrix
+([mutation-matrix.md](mutation-matrix.md)) against real Azure (BND-512,
+decided by Brandon, 2026-12-13). It is the second way a live run is made,
+beside the live tests below, with its own identity and resource group.
+
+| What | Value |
+| --- | --- |
+| Started by | a person: Actions, "live-matrix", "Run workflow" on `main`; agents never start it |
+| Approval | the `live` environment: `main` only, a required reviewer on each run |
+| Identity | the managed identity `tf-infra` defines (`terraform/azure/live-test-identity`), trusted by the `live` environment's subject only; no secret or certificate |
+| Its IDs | `AZURE_CLIENT_ID`, `AZURE_TENANT_ID`, `AZURE_SUBSCRIPTION_ID`, secrets of the `live` environment |
+| Target | resource group `rg-hfl-live-aso`, the identity's only role assignment: a custom role for the kinds under test |
+| Marks | names `hfl-live-aso-*` and `hfllive*` (storage accounts), tag `hfl-live=aso-extensions` |
+| Limits | one run at a time (concurrency group `azure-live`); 100 minutes for the matrix, 180 for the job |
+
+The job checks the target, sweeps what an earlier run left, runs stock ASO on
+kind on the runner with GitHub's OIDC token as its federated token, then
+sweeps again, always. The sweep deletes what carries a mark, and fails the
+job if the group holds anything afterwards. The group itself is adopted
+(`reconcile-policy: detach-on-delete`), and its tags are put back. Results
+are the job's summary and the artifact `aso-mutation-matrix-<run>`, with
+every GUID replaced by `<id>`: the repository is public.
+
+What a run leaves that the sweep cannot see: a deleted Key Vault stays
+soft-deleted for 7 days (purging needs a role the identity does not hold),
+and AKS's node resource group (`MC_...`) is deleted by AKS with its cluster.
+
+The dry run is the same script against the fake cloud, on an offload VM:
+
+```sh
+../offload/offload run --prep 'task tools' -- tests/immutable/matrix.sh
+```
+
 ## What keeps it apart
 
 | Lock | Where |

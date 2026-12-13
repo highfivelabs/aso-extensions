@@ -66,7 +66,10 @@ lines in `tests/operator/required-ok.txt`.
 
 ## Live runs: real Azure, sampled
 
-Real Azure only through the live harness (PR #54, `docs/live-runs.md`):
+Real Azure only in the two ways `docs/live-runs.md` describes: the live
+harness (PR #54), below, and the mutation matrix workflow (BND-512), which
+has its own identity, resource group and approval per run
+(`docs/live-runs.md`, "The mutation matrix"). For the live harness:
 
 - **Where:** the subscription in `AZURE_SUBSCRIPTION_ID`, resource
   group `aso-extensions-live-tests` (eastus2), nothing else. The target

@@ -2231,6 +2231,14 @@ drop until the users they grant to are deleted).
 
 ## 8. Open questions
 
+**Live mutation matrix (decided by Brandon, 2026-12-13, BND-512).** The
+ASO mutation matrix runs on real Azure from GitHub Actions
+(`.github/workflows/live-matrix.yml`): on `main`, in the `live` environment
+with approval on each run, as the identity `tf-infra` defines, in
+`rg-hfl-live-aso` only (`docs/live-runs.md`). The live tests keep their own
+identity, group and offload VMs. Alternative not taken: running the matrix
+from an offload VM as the live tests' identity.
+
 **The answers of 2026-11-27** (the builder), recorded at each question
 below:
 - Q16 (Web PubSub access keys): "Entra auth now".

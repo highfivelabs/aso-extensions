@@ -84,14 +84,22 @@ itself lives in its own repository and is never changed from here.
 
 ## Never
 
-- Never reach real Azure except through a live run: subscription
-  `$AZURE_SUBSCRIPTION_ID` (`.env.example`) only, resource group
-  `aso-extensions-live-tests` only, as the app `aso-extensions-live-tests`
-  through its federated credential only, from an offload Spot VM only,
-  with `ASO_EXT_LIVE` set (`docs/live-runs.md`). Never on a laptop, never
-  with a stored secret or certificate, never in any other subscription or
-  resource group, and never from `task check`. Every live resource carries
-  the run's name and is deleted by the test or the sweeper.
+- Never reach real Azure except through a live run, in one of two ways
+  (`docs/live-runs.md`), each with `ASO_EXT_LIVE` set:
+  - **The live tests** (`task test-live`): subscription
+    `$AZURE_SUBSCRIPTION_ID` (`.env.example`) only, resource group
+    `aso-extensions-live-tests` only, as the app `aso-extensions-live-tests`
+    through its federated credential only, from an offload Spot VM only.
+  - **The mutation matrix** (`.github/workflows/live-matrix.yml`, BND-512,
+    decided by Brandon, 2026-12-13): the workflow on `main` in the `live`
+    environment, as the live-test identity `tf-infra` defines, in resource
+    group `rg-hfl-live-aso` only. A person starts and approves each run;
+    agents never start one.
+
+  Never on a laptop, never with a stored secret or certificate, never in any
+  other subscription or resource group, and never from `task check`. Every
+  live resource carries the run's name and is deleted by the run or its
+  sweeper.
 - Never open, comment on, review or react to upstream pull requests or
   issues. Reading them (`gh` read-only, `git fetch`) is fine.
 - Never force-push, rewrite pushed history, or change the repository's
