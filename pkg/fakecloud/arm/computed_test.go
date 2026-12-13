@@ -111,6 +111,16 @@ func TestComputedProperties(t *testing.T) {
 				t.Errorf("slot defaultHostName %v", p["defaultHostName"])
 			}
 		}},
+		{"/providers/Microsoft.Network/networkSecurityGroups/nsg", `{"location":"eastus2"}`, func(t *testing.T, p map[string]any, _ string) {
+			if rules, ok := p["securityRules"].([]any); !ok || len(rules) != 0 {
+				t.Errorf("securityRules %v", p["securityRules"])
+			}
+		}},
+		{"/providers/Microsoft.Network/routeTables/rt", `{"location":"eastus2"}`, func(t *testing.T, p map[string]any, _ string) {
+			if routes, ok := p["routes"].([]any); !ok || len(routes) != 0 {
+				t.Errorf("routes %v", p["routes"])
+			}
+		}},
 		{"/providers/Microsoft.Sql/servers/Sql1", `{"location":"eastus2","properties":{"version":"12.0"}}`, func(t *testing.T, p map[string]any, _ string) {
 			if p["fullyQualifiedDomainName"] != "sql1.database.windows.net" {
 				t.Errorf("fullyQualifiedDomainName %v", p["fullyQualifiedDomainName"])

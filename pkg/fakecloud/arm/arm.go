@@ -354,6 +354,9 @@ func (a *ARM) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		a.serveLock(rec, r, m[1], m[2])
 		return
 	}
+	if a.serveGroupResources(rec, r, path) {
+		return
+	}
 	if a.serveRoleDefinitions(rec, r, path) {
 		return
 	}

@@ -35,6 +35,8 @@ import (
 //     and its readLocations and writeLocations (every location reads; the
 //     failover priority 0 location writes, or every one with
 //     enableMultipleWriteLocations);
+//   - the empty lists Azure returns for a virtual network's subnets, a
+//     network security group's securityRules and a route table's routes;
 //   - children Azure makes with their parent: a storage account's default
 //     blob, file, queue and table services (only the blob service for
 //     BlockBlobStorage, only the file service for FileStorage), and a DNS
@@ -56,6 +58,8 @@ var (
 	dnsZone          = regexp.MustCompile(`(?i)/providers/microsoft\.network/(dnszones|privatednszones)/([^/]+)$`)
 	dnsRecordSet     = regexp.MustCompile(`(?i)/providers/microsoft\.network/(dnszones|privatednszones)/([^/]+)/(a|aaaa|caa|cname|mx|ns|ptr|soa|srv|txt)/([^/]+)$`)
 	virtualNetwork   = regexp.MustCompile(`(?i)/providers/microsoft\.network/virtualnetworks/[^/]+$`)
+	securityGroup    = regexp.MustCompile(`(?i)/providers/microsoft\.network/networksecuritygroups/[^/]+$`)
+	routeTable       = regexp.MustCompile(`(?i)/providers/microsoft\.network/routetables/[^/]+$`)
 	storageAccount   = regexp.MustCompile(`(?i)/providers/microsoft\.storage/storageaccounts/[^/]+$`)
 	managedCluster   = regexp.MustCompile(`(?i)^/subscriptions/[^/]+/resourcegroups/([^/]+)/providers/microsoft\.containerservice/managedclusters/[^/]+$`)
 	insightsComponen = regexp.MustCompile(`(?i)/providers/microsoft\.insights/components/[^/]+$`)
@@ -170,6 +174,16 @@ func (a *ARM) compute(id string, body, props map[string]any) {
 		// VirtualNetwork reads the list before every update.
 		if _, ok := props["subnets"]; !ok {
 			props["subnets"] = []any{}
+		}
+	case securityGroup.MatchString(id):
+		// The same for a security group's rules and a route table's
+		// routes, which ASO reads before every update.
+		if _, ok := props["securityRules"]; !ok {
+			props["securityRules"] = []any{}
+		}
+	case routeTable.MatchString(id):
+		if _, ok := props["routes"]; !ok {
+			props["routes"] = []any{}
 		}
 	case storageAccount.MatchString(id):
 		n := strings.ToLower(name)
