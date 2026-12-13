@@ -293,16 +293,17 @@ def patch(obj, spec):
     return "accepted" if code == 0 else "refused: " + out.split("webhook ")[-1][:200]
 
 
-def run(obj):
-    """The kind's records; a kind whose object never gets Ready has one."""
+def run(obj, emit):
+    """Emit the kind's records, each as it is made; a kind whose object never
+    gets Ready has one."""
     try:
         obj.apply()
         settled, ready, line = obj.wait()
         if not ready:
             say(f"{obj.kind}: NEVER READY: {line}")
-            return [{"kind": obj.kind, "class": "-", "field": "create", "failed": line}]
+            emit({"kind": obj.kind, "class": "-", "field": "create", "failed": line})
+            return
         say(f"{obj.kind}: ready")
-        records = []
         for c in obj.cases:
             r = {"kind": obj.kind, "class": c["class"], "field": c["field"], "before": read(obj, c)}
             r["admission"] = patch(obj, c["change"])
@@ -313,11 +314,10 @@ def run(obj):
             _, _, r["revert_says"] = obj.wait(MIN_SETTLE if r["admission"] == "accepted" else 0)
             r["reverted"] = read(obj, c)
             say(f"{obj.kind} {c['class']} {c['field']}: {r['outcome']}")
-            records.append(r)
-        return records
+            emit(r)
     except Exception as e:  # one kind's failure leaves the others' results
         say(f"{obj.kind}: FAILED: {e}")
-        return [{"kind": obj.kind, "class": "-", "field": "run", "failed": str(e)}]
+        emit({"kind": obj.kind, "class": "-", "field": "run", "failed": str(e)})
 
 
 def cell(v):
@@ -352,10 +352,9 @@ def main():
     parents, objects, group_tags = build()
     records, lock = [], threading.Lock()
 
-    def one(o):
-        got = run(o)
-        with lock:  # kept as it goes: a run cut short still has results
-            records.extend(got)
+    def emit(record):
+        with lock:  # written as it goes: a run cut short still has results
+            records.append(record)
             write(records)
 
     try:
@@ -365,7 +364,7 @@ def main():
             if not ready:
                 say(f"{p.kind}/{p.name}: NEVER READY: {line}")
         with ThreadPoolExecutor(max_workers=len(objects)) as pool:
-            list(pool.map(one, objects))
+            list(pool.map(lambda o: run(o, emit), objects))
     finally:
         # The group outlives the run: give it back the tags it had.
         rg = arm.group_id()

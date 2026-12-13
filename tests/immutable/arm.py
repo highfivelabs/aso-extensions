@@ -19,6 +19,7 @@ import re
 import subprocess
 import sys
 import time
+from urllib.parse import quote
 
 LIVE = os.environ.get("MATRIX_MODE", "fake") == "live"
 # The live identity's only role assignment is on this group (tf-infra,
@@ -78,6 +79,10 @@ def refuse():
     return ""
 
 
+def urlquote(v):
+    return quote(v, safe="")
+
+
 def curl(args, stdin=None):
     p = subprocess.run(["curl", "-sS", "--max-time", "120", *args], input=stdin, capture_output=True, text=True)
     if p.returncode:
@@ -100,7 +105,7 @@ def assertion():
     if LIVE:
         url = env("ACTIONS_ID_TOKEN_REQUEST_URL")
         header = f"Authorization: bearer {env('ACTIONS_ID_TOKEN_REQUEST_TOKEN')}\n"
-        return json.loads(curl(["-f", "-H", "@-", f"{url}&audience={AUDIENCE}"], stdin=header))["value"]
+        return json.loads(curl(["-f", "-H", "@-", f"{url}&audience={urlquote(AUDIENCE)}"], stdin=header))["value"]
     p = subprocess.run(["kubectl", "-n", env("MATRIX_ASO_NAMESPACE"), "create", "token",
                         "azureserviceoperator-default", "--audience", AUDIENCE], capture_output=True, text=True, check=True)
     return p.stdout.strip()
@@ -126,11 +131,6 @@ def token():
         raise RuntimeError(scrub(f"no access token: {out.get('error')}: {out.get('error_description', '')[:300]}"))
     _token.update(value=out["access_token"], until=time.time() + 600)
     return _token["value"]
-
-
-def urlquote(v):
-    from urllib.parse import quote
-    return quote(v, safe="")
 
 
 def request(method, resource_id, api, body=None):
