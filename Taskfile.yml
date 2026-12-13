@@ -88,6 +88,25 @@ tasks:
       - hack/generate-arm.sh
       - hack/generate.sh
 
+  lint:
+    desc: 'Run golangci-lint (all packages by default; pass PKGS="./pkg/..." or BASE=origin/main for changed packages)'
+    cmds:
+      - task: upstream-check
+      - |
+        pkgs="{{.PKGS}}"
+        args=(run --config .golangci.yml)
+        if [[ -n "{{.BASE}}" ]]; then
+          pkgs="$(hack/ci/lint-packages.sh "{{.BASE}}" HEAD)"
+          if [[ -z "${pkgs}" ]]; then
+            echo "lint: no Go packages changed since {{.BASE}}"
+            exit 0
+          fi
+          args+=(--new-from-merge-base "$(git merge-base "{{.BASE}}" HEAD)")
+        fi
+        [[ -n "${pkgs}" ]] || pkgs="./..."
+        # shellcheck disable=SC2086
+        golangci-lint "${args[@]}" {{.CLI_ARGS}} ${pkgs}
+
   build:
     desc: Build the manager
     cmds:
@@ -137,6 +156,7 @@ tasks:
       - hack/check-spdx.sh
       - hack/test-operator-e2e-guard.sh
       - hack/test-upstream-check.sh
+      - hack/ci/test-lint-packages.sh
 
   # Some packages' tests, as test runs them: what CI runs for a pull request
   # that changes only some kinds (hack/ci/select.sh).

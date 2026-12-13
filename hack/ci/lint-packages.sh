@@ -1,0 +1,115 @@
+#!/usr/bin/env bash
+# Copyright 2026 High Five Labs
+# SPDX-License-Identifier: Apache-2.0
+#
+# Root-module Go packages a pull request changes, for golangci-lint (HFL-1247).
+#
+#   hack/ci/lint-packages.sh BASE HEAD   packages touched by git diff BASE...HEAD
+#   hack/ci/lint-packages.sh --files     packages for repo-relative paths on stdin
+#
+# Prints space-separated package paths (for example "./cmd/fakearm
+# ./pkg/fakecloud/arm") on one line, or nothing when no root-module Go package
+# needs linting.
+#
+# Why changed packages only (without reverse importers):
+# - On pull requests, krm-ci invokes golangci-lint with --new-from-merge-base,
+#   which filters reported diagnostics to lines changed in the diff while
+#   golangci-lint still loads each target package's transitive imports for full
+#   type checking.
+# - Including reverse importers (such as test/e2e or pkg/controllers, which
+#   import all generated apis/arm packages) pulls ~222 MB of generated Go code
+#   back into every pkg/ pull request and exceeds the 30-minute lint job limit.
+# - Full-module compilation and vetting (task build, go vet ./...) catch
+#   cross-package breaks in importers; pushes to main and lint-weekly.yml lint
+#   ./... in full.
+set -euo pipefail
+
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
+cd "${ROOT}"
+
+# in_nested_module DIR: succeeds when DIR or an ancestor below ROOT has go.mod.
+in_nested_module() {
+  local cur="$1"
+  while [[ "${cur}" != "." && -n "${cur}" ]]; do
+    if [[ -f "${cur}/go.mod" ]]; then
+      return 0
+    fi
+    if [[ "${cur}" == */* ]]; then
+      cur="${cur%/*}"
+    else
+      cur="."
+    fi
+  done
+  return 1
+}
+
+# has_go_files DIR: succeeds when DIR exists and contains at least one .go file.
+has_go_files() {
+  local dir="$1" f
+  [[ -d "${dir}" ]] || return 1
+  for f in "${dir}"/*.go; do
+    if [[ -f "${f}" ]]; then
+      return 0
+    fi
+  done
+  return 1
+}
+
+select_packages() {
+  local p d config_changed=0 raw="" pkgs=""
+  while IFS= read -r p; do
+    [[ -n "${p}" ]] || continue
+    case "${p}" in
+      .golangci.yml|.golangci.yaml)
+        config_changed=1
+        continue
+        ;;
+      *.go) ;;
+      *) continue ;;
+    esac
+    # Match Go's ./... traversal: skip third_party and dot/underscore segments
+    # (such as generator/_extensions templates).
+    case "${p}" in
+      third_party/*|.*|*/.*|_*|*/_*) continue ;;
+    esac
+    if [[ "${p}" == */* ]]; then
+      d="${p%/*}"
+    else
+      d="."
+    fi
+    has_go_files "${d}" || continue
+    if [[ "${d}" != "." ]] && in_nested_module "${d}"; then
+      continue
+    fi
+    if [[ "${d}" == "." ]]; then
+      raw="${raw}."$'\n'
+    else
+      raw="${raw}./${d}"$'\n'
+    fi
+  done
+
+  if [[ -n "${raw}" ]]; then
+    pkgs="$(printf '%s' "${raw}" | sort -u | paste -sd' ' -)"
+  elif [[ "${config_changed}" == 1 ]] && has_go_files "pkg/util/set"; then
+    # A PR that only edits .golangci.yml still validates the config parses.
+    pkgs="./pkg/util/set"
+  fi
+
+  if [[ -n "${pkgs}" ]]; then
+    printf '%s\n' "${pkgs}"
+  fi
+}
+
+case "${1:-}" in
+  --files)
+    select_packages
+    ;;
+  *)
+    if [[ $# -ne 2 ]]; then
+      echo "usage: hack/ci/lint-packages.sh BASE HEAD | --files" >&2
+      exit 2
+    fi
+    files="$(git diff --name-only --no-renames "$1...$2")"
+    select_packages <<<"${files}"
+    ;;
+esac
