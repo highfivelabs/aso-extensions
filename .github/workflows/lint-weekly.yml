@@ -1,0 +1,78 @@
+# Copyright 2026 High Five Labs
+# SPDX-License-Identifier: Apache-2.0
+#
+# Full-repository golangci-lint on a weekly schedule (HFL-1247).
+# Pull requests lint only changed packages in hfl-ci.yml; this workflow lints
+# ./... in full with the same pinned golangci-lint and .golangci.yml rules,
+# without --new-from-merge-base and with a 90-minute timeout so the generated
+# apis/arm tree fits comfortably on a GitHub-hosted runner.
+name: lint-weekly
+
+on:
+  schedule:
+    # Sunday 10:40 UTC (offset from nightly.yml daily at 09:40 and
+    # hfl-security.yml Monday at 09:40).
+    - cron: "40 10 * * 0"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: lint-weekly
+  cancel-in-progress: false
+
+env:
+  KRM_TOOLS: ${{ github.workspace }}/.hfl-tools
+
+jobs:
+  lint:
+    if: github.event_name != 'schedule' || github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    permissions:
+      contents: read
+    defaults:
+      run:
+        working-directory: src
+    steps:
+      # Free the runner's unused SDKs (about 30 GB) in the background for the
+      # module graph, matching nightly.yml and krm-ci.yml.
+      - working-directory: /
+        run: |
+          trash="$(sudo mktemp -d /.free-disk.XXXXXX)"
+          for d in /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL; do
+            [ -e "$d" ] && sudo mv "$d" "$trash/$(echo "$d" | tr / _)"
+          done
+          sudo setsid nohup rm -rf "$trash" >/dev/null 2>&1 < /dev/null &
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: src
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: highfivelabs/krm-ci
+          ref: 035961e8da64732a17977ae824d8bef821213fa7 # v1.9.0
+          path: .hfl-ci
+          sparse-checkout: ci/krm
+          persist-credentials: false
+      - id: go
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: src/go.mod
+          cache-dependency-path: src/go.sum
+      - name: Lint tools (pinned, checksummed)
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ env.KRM_TOOLS }}
+          key: krm-golangci-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('.hfl-ci/ci/krm/tools.sh') }}
+      - run: ../.hfl-ci/ci/krm/tools.sh golangci-lint && echo "${KRM_TOOLS}" >> "${GITHUB_PATH}"
+      - uses: arduino/setup-task@c0bc642852239c2689f73f4ea6459c29405f3c52 # v3.0.0
+        with:
+          version: 3.54.0
+          repo-token: ${{ github.token }}
+      - name: Upstream checkout
+        run: task upstream
+      - name: golangci-lint (all packages)
+        env:
+          GOMEMLIMIT: 10GiB
+        run: task lint -- --timeout 60m
