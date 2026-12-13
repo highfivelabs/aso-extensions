@@ -539,6 +539,8 @@ CI runs the same way on a laptop, an offload VM or GitHub's runner:
 | --- | --- |
 | tools (every job) | `task tools` (its `ci:tools`: task, kind, ko, crane, kubectl, helm at `hack/ci/tools.sh`'s pins into `bin/ci`, first on every task's `PATH`) |
 | hfl-ci.yml plan (inside `hack/ci/pr.sh`) | `hack/ci/select.sh plan origin/main HEAD` |
+| hfl-ci.yml lint (changed packages) | `task lint BASE=origin/main` (`hack/ci/lint-packages.sh origin/main HEAD`) |
+| lint-weekly.yml lint (all packages) | `task lint` |
 | hfl-ci.yml check | `hack/ci/pr.sh check`: `task ci:check MODE=full` (or `MODE=groups GROUPS="..."`) |
 | hfl-ci.yml e2e | `hack/ci/pr.sh e2e`: `task operator-e2e`; `task operator-e2e:debug` after a failure |
 | nightly.yml full | `task tools`, `task check`, `task operator-e2e` |
