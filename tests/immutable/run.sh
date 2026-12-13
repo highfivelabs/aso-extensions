@@ -47,8 +47,9 @@ mkdir -p "${work}/docker"
 echo '{}' >"${work}/docker/config.json"
 pids=()
 cleanup() {
-  for p in "${pids[@]:-}"; do [[ -n "${p}" ]] && kill "${p}" 2>/dev/null; done
-  [[ "${KEEP}" == 1 ]] || kind delete cluster --name "${CLUSTER}" >/dev/null 2>&1
+  # Each step may fail (a port-forward already gone); the rest still run.
+  for p in "${pids[@]:-}"; do [[ -n "${p}" ]] && kill "${p}" 2>/dev/null || true; done
+  [[ "${KEEP}" == 1 ]] || kind delete cluster --name "${CLUSTER}" >/dev/null 2>&1 || true
   rm -rf "${work}"
 }
 trap cleanup EXIT
