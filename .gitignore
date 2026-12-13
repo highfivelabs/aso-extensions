@@ -7,3 +7,6 @@
 
 # Local git worktrees: highfivelabs/workspace rule (HFL-862).
 /.worktrees/
+
+# Python bytecode (tests/immutable).
+__pycache__/
