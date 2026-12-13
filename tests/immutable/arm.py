@@ -170,15 +170,36 @@ def describe(r):
     return f"{type_of(r['id'])} {r['name']}" + ("" if marked(r) else " (no mark of a run)")
 
 
+def untag():
+    """Take the matrix's tag off the group: a run killed before it could put
+    the group's tags back leaves it there."""
+    status, group = request("GET", group_id(), GROUP_API)
+    tags = group.get("tags") or {}
+    if status == 200 and "hfl-matrix" in tags:
+        rest = {k: v for k, v in tags.items() if k != "hfl-matrix"}
+        status, _ = request("PATCH", group_id(), GROUP_API, {"tags": rest})
+        print(f"sweep: removed the hfl-matrix tag from the group: {status}")
+
+
 def sweep(rounds=40, pause=None):
-    """Delete the marked resources (a delete refused for a dependency is
-    tried again), then fail if the group holds anything at all: it is for
-    these runs only, so an unmarked resource is something a run left."""
+    """Delete the marked resources (a delete refused for a dependency, or one
+    that failed to send, is tried again), then fail if the group holds anything
+    at all: it is for these runs only, so an unmarked resource is something a
+    run left."""
     pause = pause if pause is not None else (60 if LIVE else 1)
-    left = listing()
-    for round_ in range(1, rounds + 1):
-        doomed = [r for r in left if marked(r)]
-        if not doomed:
+    try:
+        untag()
+    except (RuntimeError, ValueError) as e:
+        print(scrub(f"sweep: the group's tags: {e}"))
+    left = None
+    for round_ in range(1, rounds + 2):  # the last one only looks
+        try:
+            left = listing()
+        except (RuntimeError, ValueError) as e:
+            left = None
+            print(scrub(f"sweep round {round_}: {e}"))
+        doomed = [r for r in left or [] if marked(r)]
+        if round_ > rounds or (left is not None and not doomed):
             break
         print(f"sweep round {round_}: {len(doomed)} resources")
         for r in doomed:
@@ -186,11 +207,17 @@ def sweep(rounds=40, pause=None):
             if not api:
                 print(f"  no API version for {type_of(r['id'])}: add it to arm.py")
                 continue
-            status, body = request("DELETE", r["id"], api)
+            try:
+                status, body = request("DELETE", r["id"], api)
+            except (RuntimeError, ValueError) as e:
+                print(scrub(f"  delete {describe(r)}: {e}"))
+                continue
             reason = "" if status < 300 else " " + str((body.get("error") or {}).get("code", ""))
             print(scrub(f"  delete {describe(r)}: {status}{reason}"))
         time.sleep(pause)
-        left = listing()
+    if left is None:
+        print(f"SWEEP FAILED: could not list {os.environ['MATRIX_GROUP']}")
+        return 1
     if left:
         print(f"SWEEP FAILED: {len(left)} resources left in {os.environ['MATRIX_GROUP']}:")
         for r in left:

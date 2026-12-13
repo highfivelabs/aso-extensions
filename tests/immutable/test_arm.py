@@ -58,6 +58,33 @@ class SweepTest(unittest.TestCase):
         self.assertEqual(len(fake.deleted), 3)
         self.assertIn("nothing left", out)
 
+    def test_a_failed_request_is_tried_again(self):
+        fake = Fake([resource("hfl-live-aso-ab12cd-vnet")])
+        real, failed = fake.request, set()
+
+        def flaky(method, rid, api, body=None):
+            if (method, rid) not in failed:
+                failed.add((method, rid))
+                raise RuntimeError("curl: timed out")
+            return real(method, rid, api, body)
+
+        fake.request = flaky
+        code, out = self.sweep(fake)
+        self.assertEqual((code, fake.deleted), (0, ["hfl-live-aso-ab12cd-vnet"]), out)
+
+    def test_takes_the_matrix_tag_off_the_group(self):
+        patched = []
+
+        def request(method, rid, api, body=None):
+            if method == "PATCH":
+                patched.append(body)
+            return 200, {"value": []} if rid.endswith("/resources") else {"tags": {"owner": "x", "hfl-matrix": "b"}}
+
+        fake = Fake([])
+        fake.request = request
+        code, out = self.sweep(fake)
+        self.assertEqual((code, patched), (0, [{"tags": {"owner": "x"}}]), out)
+
     def test_fails_on_what_will_not_go(self):
         code, out = self.sweep(Fake([resource("hfl-live-aso-ab12cd-vnet")], stuck=["hfl-live-aso-ab12cd-vnet"]))
         self.assertEqual(code, 1)
