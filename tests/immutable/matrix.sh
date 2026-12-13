@@ -29,8 +29,11 @@ export GOTOOLCHAIN=local
 export MATRIX_MODE="${MATRIX_MODE:-fake}"
 CLUSTER="${CLUSTER:-aso-matrix}"
 NODE_IMAGE="${NODE_IMAGE:-kindest/node:v1.37.0}"
-ASO_VERSION="${ASO_VERSION:-2.22.0}"
-CERT_MANAGER_VERSION="${CERT_MANAGER_VERSION:-v1.18.2}"
+# A live run hands these a signed-in cluster, so each is pinned by its sha256.
+ASO_VERSION=2.22.0
+ASO_SHA256=21d57e8b5fdd42b56a242b774bbdaea83101d0d0dc50962ece6e2607050a56d4
+CERT_MANAGER_VERSION=v1.18.2
+CERT_MANAGER_SHA256=0546b64bc806237885ccc80e345bce1585eb2ec2f476a7af593f030abdb3a16f
 KEEP="${KEEP:-0}"
 export MATRIX_ASO_NAMESPACE=azureserviceoperator-system
 ASO_NS="${MATRIX_ASO_NAMESPACE}"
@@ -155,20 +158,30 @@ EOF
 fi
 
 echo "== cert-manager ${CERT_MANAGER_VERSION} and Azure Service Operator ${ASO_VERSION}"
-kubectl apply -f "https://github.com/cert-manager/cert-manager/releases/download/${CERT_MANAGER_VERSION}/cert-manager.yaml" >/dev/null
+fetch() { # url file sha256
+  curl -fsSL --retry 3 -o "$2" "$1"
+  if command -v sha256sum >/dev/null; then
+    echo "$3  $2" | sha256sum -c - >/dev/null
+  else
+    echo "$3  $2" | shasum -a 256 -c - >/dev/null
+  fi
+}
+fetch "https://github.com/cert-manager/cert-manager/releases/download/${CERT_MANAGER_VERSION}/cert-manager.yaml" \
+  "${work}/cert-manager.yaml" "${CERT_MANAGER_SHA256}"
+fetch "https://raw.githubusercontent.com/Azure/azure-service-operator/main/v2/charts/azure-service-operator-${ASO_VERSION}.tgz" \
+  "${work}/aso.tgz" "${ASO_SHA256}"
+kubectl apply -f "${work}/cert-manager.yaml" >/dev/null
 for d in cert-manager cert-manager-webhook cert-manager-cainjector; do
   kubectl -n cert-manager rollout status "deploy/${d}" --timeout=300s >/dev/null
 done
 sleep 20
-helm repo add aso2 https://raw.githubusercontent.com/Azure/azure-service-operator/main/v2/charts >/dev/null
-helm repo update aso2 >/dev/null
 endpoint=()
 if [[ "${MATRIX_MODE}" == fake ]]; then
   endpoint=(--set azureResourceManagerEndpoint="${MATRIX_ARM_URL}" --set azureResourceManagerAudience="${MATRIX_ARM_URL}")
 fi
 # The chart's NetworkPolicy allows egress to port 443 only and the fakes
 # listen on 8443, so it is off.
-helm upgrade --install aso2 aso2/azure-service-operator --version "v${ASO_VERSION}" -n "${ASO_NS}" \
+helm upgrade --install aso2 "${work}/aso.tgz" -n "${ASO_NS}" \
   --set azureSubscriptionID="${AZURE_SUBSCRIPTION_ID}" \
   --set azureTenantID="${AZURE_TENANT_ID}" \
   --set azureClientID="${AZURE_CLIENT_ID}" \
