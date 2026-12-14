@@ -392,13 +392,7 @@ func TestAzureSQLUserRelocation(t *testing.T) {
 	if err := k8s.Delete(ctx, u); err != nil {
 		t.Fatal(err)
 	}
-	eventually(t, timeout, "observed object released", func() error {
-		err := k8s.Get(ctx, client.ObjectKeyFromObject(u), u)
-		if errors.IsNotFound(err) {
-			return nil
-		}
-		return fmt.Errorf("object still present: %v", err)
-	})
+	eventually(t, timeout, "observed object released", gone(u))
 	expectSQLUser(t, u.Name, &azuresql.User{Name: u.Name, Roles: []string{"db_datareader"}})
 }
 

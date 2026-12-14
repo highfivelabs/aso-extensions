@@ -77,11 +77,11 @@ func getOwnerDetails(ctx context.Context, resourceResolver *outoftree.Resolver, 
 	var server *sqlstorage.Server
 	var database *sqlstorage.ServersDatabase
 	for _, object := range hierarchy {
-		switch object.(type) {
+		switch object := object.(type) {
 		case *sqlstorage.Server:
-			server = object.(*sqlstorage.Server)
+			server = object
 		case *sqlstorage.ServersDatabase:
-			database = object.(*sqlstorage.ServersDatabase)
+			database = object
 		default:
 		}
 	}

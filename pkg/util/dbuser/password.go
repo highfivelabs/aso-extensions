@@ -28,7 +28,7 @@ func SecretValue(ctx context.Context, reader client.Reader, namespace string, re
 	}
 	valueBytes, ok := secret.Data[ref.Key]
 	if !ok {
-		err := fmt.Errorf("Secret %s has no key %q", key, ref.Key)
+		err := fmt.Errorf("missing key %q in Secret %s", ref.Key, key)
 		return "", "", conditions.NewReadyConditionImpactingError(err, conditions.ConditionSeverityWarning, conditions.ReasonSecretNotFound)
 	}
 	return string(valueBytes), fmt.Sprintf("%s/%s/%s", secret.UID, secret.ResourceVersion, ref.Key), nil
