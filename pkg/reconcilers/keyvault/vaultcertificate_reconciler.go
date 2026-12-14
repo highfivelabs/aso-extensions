@@ -314,7 +314,9 @@ func (r *VaultCertificateReconciler) Observe(ctx context.Context, _ logr.Logger,
 	if err != nil {
 		return err
 	}
-	return policy.Drifted(certificateDiff(current, parsed.Thumbprint, boolOf(c.Spec.Enabled, true), c.Spec.Tags)...)
+	observed := *current
+	observed.Tags = withoutSlotTag(current.Tags)
+	return policy.Drifted(certificateDiff(&observed, parsed.Thumbprint, boolOf(c.Spec.Enabled, true), withoutSlotTag(c.Spec.Tags))...)
 }
 
 func (r *VaultCertificateReconciler) writeStatus(ctx context.Context, client *keyvault.Client, c *kvv1.VaultCertificate) error {

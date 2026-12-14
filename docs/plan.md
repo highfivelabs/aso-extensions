@@ -1136,7 +1136,8 @@ spec matches Azure's representation.
 HFL-1036 applies the same reconcile and deletion annotations to the
 hand-written kinds. Observation reads and compares the desired fields
 that the API exposes, publishes the observed status, and reports field
-names without values. Observe can look up a Graph assignment without a
+names without values. Key Vault observation ignores the slot ownership
+tag, as generated ARM kinds do. Observe can look up a Graph assignment without a
 recorded ID when its creation mode allows adoption. Recovery Services
 discovery in observe mode only lists protected file shares and never
 starts an inquiry. The Azure

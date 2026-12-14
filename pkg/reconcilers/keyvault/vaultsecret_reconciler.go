@@ -35,6 +35,7 @@ import (
 	kvv1 "github.com/highfivelabs/aso-extensions/apis/keyvault/v1"
 	"github.com/highfivelabs/aso-extensions/pkg/keyvault"
 	"github.com/highfivelabs/aso-extensions/pkg/policy"
+	"github.com/highfivelabs/aso-extensions/pkg/slot"
 )
 
 const (
@@ -290,7 +291,11 @@ func (r *VaultSecretReconciler) Observe(ctx context.Context, _ logr.Logger, obj 
 	if err != nil {
 		return err
 	}
-	return policy.Drifted(secretDiff(current, desiredSecret(s, value))...)
+	observed := *current
+	observed.Tags = withoutSlotTag(current.Tags)
+	want := desiredSecret(s, value)
+	want.Tags = withoutSlotTag(want.Tags)
+	return policy.Drifted(secretDiff(&observed, want)...)
 }
 
 func (r *VaultSecretReconciler) writeStatus(ctx context.Context, client *keyvault.Client, s *kvv1.VaultSecret) error {
@@ -424,6 +429,16 @@ func secretDiff(current *keyvault.Secret, want keyvault.Secret) []string {
 		fields = append(fields, "spec.tags")
 	}
 	return fields
+}
+
+// withoutSlotTag excludes the ownership tag from observation comparisons.
+func withoutSlotTag(tags map[string]string) map[string]string {
+	if _, present := tags[slot.Tag]; !present {
+		return tags
+	}
+	observable := maps.Clone(tags)
+	delete(observable, slot.Tag)
+	return observable
 }
 
 func int64PtrEqual(a, b *int64) bool {

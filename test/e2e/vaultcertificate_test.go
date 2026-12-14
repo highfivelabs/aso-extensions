@@ -22,6 +22,8 @@ import (
 
 	kvv1 "github.com/highfivelabs/aso-extensions/apis/keyvault/v1"
 	"github.com/highfivelabs/aso-extensions/pkg/fakecloud/tlsutil"
+	"github.com/highfivelabs/aso-extensions/pkg/policy"
+	"github.com/highfivelabs/aso-extensions/pkg/slot"
 )
 
 // leaf is a PEM certificate's first certificate, with its x5t (base64url
@@ -109,7 +111,7 @@ func TestVaultCertificateLifecycle(t *testing.T) {
 			Owner:       &genruntime.KubernetesOwnerReference{Name: "vault"},
 			Certificate: &genruntime.SecretReference{Name: "orders-tls", Key: corev1.TLSCertKey},
 			PrivateKey:  &genruntime.SecretReference{Name: "orders-tls", Key: corev1.TLSPrivateKeyKey},
-			Tags:        map[string]string{"app": "orders"},
+			Tags:        map[string]string{"app": "orders", slot.Tag: "blue"},
 			DeleteMode:  strPtr("delete"),
 		},
 	}
@@ -130,6 +132,22 @@ func TestVaultCertificateLifecycle(t *testing.T) {
 	// The secret beside the certificate holds the certificate and its key.
 	if pemValue, ok := vault.Value("orders-tls"); !ok || !strings.Contains(pemValue, "BEGIN CERTIFICATE") || !strings.Contains(pemValue, "PRIVATE KEY") {
 		t.Fatalf("the certificate's secret: %v %q", ok, pemValue)
+	}
+
+	if err := change(t, vc, func(vc *kvv1.VaultCertificate) {
+		delete(vc.Spec.Tags, slot.Tag)
+		genruntime.AddAnnotation(vc, policy.ReconcilePolicyAnnotation, policy.Observe)
+	}); err != nil {
+		t.Fatal(err)
+	}
+	eventually(t, timeout, "VaultCertificate observed without slot tag drift", ready(vc))
+	if vc.Status.Tags[slot.Tag] != "blue" {
+		t.Fatalf("observe changed the certificate's slot tag: %+v", vc.Status.Tags)
+	}
+	if err := change(t, vc, func(vc *kvv1.VaultCertificate) {
+		delete(vc.Annotations, policy.ReconcilePolicyAnnotation)
+	}); err != nil {
+		t.Fatal(err)
 	}
 
 	// A renewal in the Secret (as cert-manager does) is a new version.

@@ -16,6 +16,8 @@ import (
 	"github.com/Azure/azure-service-operator/v2/pkg/genruntime"
 
 	kvv1 "github.com/highfivelabs/aso-extensions/apis/keyvault/v1"
+	"github.com/highfivelabs/aso-extensions/pkg/policy"
+	"github.com/highfivelabs/aso-extensions/pkg/slot"
 )
 
 func strPtr(s string) *string { return &s }
@@ -65,7 +67,7 @@ func TestVaultSecretLifecycle(t *testing.T) {
 			Owner:       &genruntime.KubernetesOwnerReference{Name: "vault"},
 			Value:       &genruntime.SecretReference{Name: "db", Key: "url"},
 			ContentType: "text/plain",
-			Tags:        map[string]string{"app": "one"},
+			Tags:        map[string]string{"app": "one", slot.Tag: "blue"},
 			DeleteMode:  strPtr("delete"),
 		},
 	}
@@ -82,6 +84,35 @@ func TestVaultSecretLifecycle(t *testing.T) {
 	if stableID == "" || stableID+"/"+vs.Status.Version != vs.Status.Id {
 		t.Fatalf("invalid versionless identity %q for %q", stableID, vs.Status.Id)
 	}
+
+	// Observe can adopt from another slot without changing its ownership tag.
+	if err := change(t, vs, func(vs *kvv1.VaultSecret) {
+		delete(vs.Spec.Tags, slot.Tag)
+		genruntime.AddAnnotation(vs, policy.ReconcilePolicyAnnotation, policy.Observe)
+	}); err != nil {
+		t.Fatal(err)
+	}
+	eventually(t, timeout, "VaultSecret observed without slot tag drift", ready(vs))
+	if vs.Status.Tags[slot.Tag] != "blue" {
+		t.Fatalf("observe changed the resource's slot tag: %+v", vs.Status.Tags)
+	}
+	if err := change(t, vs, func(vs *kvv1.VaultSecret) {
+		vs.Spec.Tags["app"] = "drift"
+	}); err != nil {
+		t.Fatal(err)
+	}
+	eventually(t, timeout, "a different user tag is drift",
+		readyReason(vs, metav1.ConditionFalse, policy.ReasonDrifted, "spec.tags"))
+	if vs.Status.Tags["app"] != "one" {
+		t.Fatalf("observe changed the user tag: %+v", vs.Status.Tags)
+	}
+	if err := change(t, vs, func(vs *kvv1.VaultSecret) {
+		vs.Spec.Tags["app"] = "one"
+		delete(vs.Annotations, policy.ReconcilePolicyAnnotation)
+	}); err != nil {
+		t.Fatal(err)
+	}
+	eventually(t, timeout, "VaultSecret managed again", ready(vs))
 
 	// A new value in the Kubernetes Secret is a new version.
 	k8sSecret := &corev1.Secret{ObjectMeta: metav1.ObjectMeta{Namespace: ns, Name: "db"}}
