@@ -71,7 +71,7 @@ func startSQL(ca *tlsutil.CA) func() {
 			return ""
 		},
 		Directory: []string{"app-identity", "data-readers", "team-b-identity", sqlEntraAdmin},
-		Databases: []string{"appdb"},
+		Databases: []string{"appdb", "retarget"},
 	}
 	if os.Getenv("E2E_VERBOSE") != "" {
 		sqlFake.Log = log.New(os.Stderr, "fake sql: ", 0)
@@ -103,8 +103,14 @@ func sqlServerAndDatabase(t *testing.T, ns string) {
 	if err := k8s.Status().Update(ctx, srv); err != nil {
 		t.Fatal(err)
 	}
-	db := &asosql.ServersDatabase{ObjectMeta: metav1.ObjectMeta{Namespace: ns, Name: "appdb"}}
-	db.Spec.AzureName = "appdb"
+	sqlDatabase(t, ns, "appdb")
+}
+
+func sqlDatabase(t *testing.T, ns, name string) {
+	t.Helper()
+	ctx := context.Background()
+	db := &asosql.ServersDatabase{ObjectMeta: metav1.ObjectMeta{Namespace: ns, Name: name}}
+	db.Spec.AzureName = name
 	db.Spec.Owner = &genruntime.KnownResourceReference{Name: "sql"}
 	if err := k8s.Create(ctx, db); err != nil {
 		t.Fatal(err)
@@ -330,6 +336,53 @@ func TestAzureSQLLocalUser(t *testing.T) {
 		}
 		return db.Close()
 	})
+	// A restored database can hold an older password for the same user.
+	// Observing it changes status.id without applying the current Secret.
+	sqlDatabase(t, ns, "retarget")
+	retargetAdmin, err := azuresqlutil.ConnectToDB(ctx, "localhost", "retarget", azuresqlutil.ServerPort, sqlAdmin, sqlAdminPassword)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer retargetAdmin.Close()
+	if err := azuresqlutil.CreateOrUpdateUser(ctx, retargetAdmin, u.Name, "old-password"); err != nil {
+		t.Fatal(err)
+	}
+	if err := change(t, u, func(u *sqlv1.User) {
+		u.Spec.Owner.Name = "retarget"
+		u.Spec.Roles = nil
+		if u.Annotations == nil {
+			u.Annotations = map[string]string{}
+		}
+		u.Annotations[policy.ReconcilePolicyAnnotation] = policy.Observe
+	}); err != nil {
+		t.Fatal(err)
+	}
+	eventually(t, timeout, "retargeted user observed", ready(u))
+	if u.Status.Id != "mssql://localhost/databases/retarget/users/app-user" {
+		t.Fatalf("retargeted identity: %s", u.Status.Id)
+	}
+	if err := change(t, u, func(u *sqlv1.User) {
+		delete(u.Annotations, policy.ReconcilePolicyAnnotation)
+	}); err != nil {
+		t.Fatal(err)
+	}
+	eventually(t, timeout, "the current password works on the new target", func() error {
+		db, err := azuresqlutil.ConnectToDB(ctx, "localhost", "retarget", azuresqlutil.ServerPort, "app-user", "app-user-password-2")
+		if err != nil {
+			return err
+		}
+		return db.Close()
+	})
+	if err := change(t, u, func(u *sqlv1.User) {
+		u.Spec.Owner.Name = "appdb"
+	}); err != nil {
+		t.Fatal(err)
+	}
+	eventually(t, timeout, "User Ready on original target", ready(u))
+	if err := azuresqlutil.DropUser(ctx, retargetAdmin, u.Name); err != nil {
+		t.Fatal(err)
+	}
+
 	if err := k8s.Delete(ctx, u); err != nil {
 		t.Fatal(err)
 	}

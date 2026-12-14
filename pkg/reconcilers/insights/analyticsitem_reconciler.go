@@ -256,9 +256,21 @@ func desired(item *ai.ComponentsAnalyticsItem, id string) *analyticsItem {
 	return body
 }
 
-func matches(current, want *analyticsItem) bool {
-	return current.Name == want.Name && current.Content == want.Content &&
-		strings.EqualFold(current.Type, want.Type) && current.alias() == want.alias()
+func analyticsDiff(current, want *analyticsItem) []string {
+	var fields []string
+	if current.Name != want.Name {
+		fields = append(fields, "spec.azureName")
+	}
+	if current.Content != want.Content {
+		fields = append(fields, "spec.content")
+	}
+	if !strings.EqualFold(current.Type, want.Type) {
+		fields = append(fields, "spec.type")
+	}
+	if current.alias() != want.alias() {
+		fields = append(fields, "spec.functionAlias")
+	}
+	return fields
 }
 
 // get reads the item by its ID or, with no ID, by its name; nil when Azure
@@ -331,7 +343,7 @@ func (r *AnalyticsItemReconciler) CreateOrUpdate(
 	}
 
 	want := desired(item, id)
-	if current != nil && matches(current, want) {
+	if current != nil && len(analyticsDiff(current, want)) == 0 {
 		writeStatus(item, current)
 		return ctrl.Result{}, nil
 	}
@@ -452,20 +464,7 @@ func (r *AnalyticsItemReconciler) inspect(ctx context.Context, obj genruntime.Me
 		return nil
 	}
 	want := desired(item, id)
-	var fields []string
-	if current.Name != want.Name {
-		fields = append(fields, "spec.azureName")
-	}
-	if current.Content != want.Content {
-		fields = append(fields, "spec.content")
-	}
-	if !strings.EqualFold(current.Type, want.Type) {
-		fields = append(fields, "spec.type")
-	}
-	if current.alias() != want.alias() {
-		fields = append(fields, "spec.functionAlias")
-	}
-	return policy.Drifted(fields...)
+	return policy.Drifted(analyticsDiff(current, want)...)
 }
 
 // resourceID is the ID recorded in the object's resource-id annotation.

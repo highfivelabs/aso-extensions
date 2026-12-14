@@ -46,6 +46,7 @@ func (u *localUser) CreateOrUpdate(ctx context.Context) error {
 	if err != nil {
 		return err
 	}
+	revision = dbuser.PasswordRevision(u.details.userID(username), revision)
 	exists, err := azuresqlutil.DoesUserExist(ctx, db, username)
 	if err != nil {
 		return err

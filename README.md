@@ -396,12 +396,19 @@ version. Entra directory role assignments publish the Microsoft Graph
 assignment ID as `status.id`.
 
 Database passwords are write-only. A local user applies its password on
-creation and when the referenced Kubernetes Secret revision or key
-changes. The first managed reconcile of an existing user without an
+creation and when the database target, referenced Kubernetes Secret
+revision or key changes. The first managed reconcile of an existing user without an
 applied revision also sets the password once. Keep the password in a
 dedicated Secret if changes to unrelated keys or metadata should not
 cause reapplication. Observation compares database grants and role
 settings and leaves the password alone.
+
+Before rolling back to a manager version that predates these annotations
+on hand-written kinds, set ASO's
+`serviceoperator.azure.com/reconcile-policy: skip` on objects that are
+paused or observed. For managed objects with `deletion-policy: abandon`,
+set ASO's `serviceoperator.azure.com/reconcile-policy: detach-on-delete`
+so the older manager leaves the Azure resource on deletion.
 
 ### Reading Secrets
 

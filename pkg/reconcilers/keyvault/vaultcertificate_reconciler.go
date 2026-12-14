@@ -6,6 +6,7 @@ package keyvault
 import (
 	"context"
 	"maps"
+	"slices"
 	"strings"
 
 	"github.com/Azure/azure-sdk-for-go/sdk/azcore"
@@ -125,12 +126,13 @@ func (r *VaultCertificateReconciler) CreateOrUpdate(
 		return ctrl.Result{}, eris.Wrapf(err, "reading certificate %s", name)
 	}
 
-	if strings.TrimRight(current.X5T, "=") != parsed.Thumbprint {
+	diff := certificateDiff(current, parsed.Thumbprint, enabled, c.Spec.Tags)
+	if slices.Contains(diff, "spec.certificate") {
 		log.V(0).Info("Importing a new version of the certificate", "thumbprint", parsed.Thumbprint)
 		if _, err := client.ImportCertificate(ctx, name, importRequest(c, parsed)); err != nil {
 			return ctrl.Result{}, eris.Wrapf(err, "importing certificate %s", name)
 		}
-	} else if !certificateAttributesMatch(current, enabled, c.Spec.Tags) {
+	} else if len(diff) > 0 {
 		log.V(0).Info("Updating the certificate's attributes")
 		update := keyvault.CertificateUpdate{Attributes: &keyvault.Attributes{Enabled: &enabled}, Tags: tagsOrEmpty(c.Spec.Tags)}
 		if _, err := client.UpdateCertificate(ctx, name, current.Version(), update); err != nil {
@@ -163,8 +165,18 @@ func certificateEnabled(current *keyvault.Certificate) bool {
 	return current.Attributes == nil || boolOf(current.Attributes.Enabled, true)
 }
 
-func certificateAttributesMatch(current *keyvault.Certificate, enabled bool, tags map[string]string) bool {
-	return certificateEnabled(current) == enabled && maps.Equal(current.Tags, tags)
+func certificateDiff(current *keyvault.Certificate, thumbprint string, enabled bool, tags map[string]string) []string {
+	var fields []string
+	if strings.TrimRight(current.X5T, "=") != thumbprint {
+		fields = append(fields, "spec.certificate")
+	}
+	if certificateEnabled(current) != enabled {
+		fields = append(fields, "spec.enabled")
+	}
+	if !maps.Equal(current.Tags, tags) {
+		fields = append(fields, "spec.tags")
+	}
+	return fields
 }
 
 func (r *VaultCertificateReconciler) create(ctx context.Context, log logr.Logger, client *keyvault.Client, c *kvv1.VaultCertificate, parsed *keyvault.ParsedPEM) (ctrl.Result, error) {
@@ -302,17 +314,7 @@ func (r *VaultCertificateReconciler) Observe(ctx context.Context, _ logr.Logger,
 	if err != nil {
 		return err
 	}
-	var fields []string
-	if strings.TrimRight(current.X5T, "=") != parsed.Thumbprint {
-		fields = append(fields, "spec.certificate")
-	}
-	if certificateEnabled(current) != boolOf(c.Spec.Enabled, true) {
-		fields = append(fields, "spec.enabled")
-	}
-	if !maps.Equal(current.Tags, c.Spec.Tags) {
-		fields = append(fields, "spec.tags")
-	}
-	return policy.Drifted(fields...)
+	return policy.Drifted(certificateDiff(current, parsed.Thumbprint, boolOf(c.Spec.Enabled, true), c.Spec.Tags)...)
 }
 
 func (r *VaultCertificateReconciler) writeStatus(ctx context.Context, client *keyvault.Client, c *kvv1.VaultCertificate) error {

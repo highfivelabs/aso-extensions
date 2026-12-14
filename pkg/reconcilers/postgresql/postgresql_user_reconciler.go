@@ -123,6 +123,7 @@ func (r *PostgreSQLUserReconciler) CreateOrUpdate(
 	defer db.Close()
 
 	username := user.AzureName()
+	id := userID(host, username)
 
 	sqlUser, err := postgresqlutil.FindUserIfExist(ctx, db, username)
 	if err != nil {
@@ -143,6 +144,7 @@ func (r *PostgreSQLUserReconciler) CreateOrUpdate(
 		if err != nil {
 			return ctrl.Result{}, err
 		}
+		revision = dbuser.PasswordRevision(id, revision)
 		if sqlUser == nil {
 			sqlUser, err = postgresqlutil.CreateUser(ctx, db, username, password)
 		} else if user.Status.AppliedPasswordRevision != revision {
@@ -153,7 +155,7 @@ func (r *PostgreSQLUserReconciler) CreateOrUpdate(
 		}
 		user.Status.AppliedPasswordRevision = revision
 	}
-	user.Status.Id = userID(host, username)
+	user.Status.Id = id
 
 	// Ensure that the user role options are set
 	err = postgresqlutil.ReconcileUserRoleOptions(ctx, db, *sqlUser, desiredRoleOptions(user))

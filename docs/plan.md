@@ -1127,32 +1127,32 @@ deletion then releases it); observing a resource that is not there creates
 nothing. `pkg/drift` and `pkg/policy` unit tests (the comparison's rules,
 the annotations, the slot tag, the predicate).
 **Not proven**: real Azure's GET answers against every generated kind's
-PUT body (a kind whose GET returns a value in another form, an enum's
-case, a list in another order, is a difference: it PUTs as before, and
-observed it reports drift until the spec is written Azure's way); the
-hand-written kinds (PostgreSQL and Azure SQL users re-set a local user's
-password on every reconcile; Key Vault and Entra kinds) take no
-`krm.hfl.dev/` annotation yet.
+PUT body. If the GET returns an enum in a different case or a list in
+another order, manage sends the PUT and observe reports drift until the
+spec matches Azure's representation.
 
 ### Hand-written kinds and tenant isolation
 
 HFL-1036 applies the same reconcile and deletion annotations to the
 hand-written kinds. Observation reads and compares the desired fields
 that the API exposes, publishes the observed status, and reports field
-names without values. It can look up a Graph assignment or a protected
-file share without a recorded ID. Recovery Services discovery in observe
-mode only lists protected items and never starts an inquiry. The Azure
+names without values. Observe can look up a Graph assignment without a
+recorded ID when its creation mode allows adoption. Recovery Services
+discovery in observe mode only lists protected file shares and never
+starts an inquiry. The Azure
 SQL username in `status.id` includes the effective Entra alias, if set.
 Key Vault publishes a versionless URL as `status.resourceId` alongside its
 version-specific ID, and Entra keeps its Graph assignment ID in
 `status.id`.
 
 PostgreSQL and Azure SQL cannot read back a local user's plaintext
-password. They record the applied Secret UID, resourceVersion and key
-after a successful password write. The same revision survives relists
+password. They record the target identity alongside the applied Secret
+UID, resourceVersion and key after a successful password write. The same
+revision survives relists
 and manager restarts. The first managed reconcile of a legacy or newly
-adopted object with no revision sets the password once. An edit to any
-part of the password Secret changes its revision. An out-of-band
+adopted object with no revision sets the password once. Repointing the
+object at another database target or editing any part of the password
+Secret requires applying it again. An out-of-band
 password change does not rotate the Secret and stays in effect until
 the Secret changes or the user must be recreated. Observation never
 records a password as applied. On a retry after a failed status save,

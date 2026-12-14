@@ -225,6 +225,10 @@ func (r *DirectoryRoleAssignmentReconciler) Observe(ctx context.Context, _ logr.
 	if err != nil {
 		return err
 	}
+	id, recorded := getEntraID(assignment)
+	if !recorded && !canAdopt(assignment.Spec.OperatorSpec) {
+		return policy.NotFound("no directory role assignment is recorded and AlwaysCreate disallows adoption")
+	}
 	want, err := r.desired(ctx, assignment)
 	if err != nil {
 		return err
@@ -234,7 +238,7 @@ func (r *DirectoryRoleAssignmentReconciler) Observe(ctx context.Context, _ logr.
 		return err
 	}
 	var found msgraphmodels.UnifiedRoleAssignmentable
-	if id, ok := getEntraID(assignment); ok {
+	if recorded {
 		found, err = r.loadAssignmentByID(ctx, client, id)
 	} else {
 		found, err = r.tryAdopt(ctx, client, want)

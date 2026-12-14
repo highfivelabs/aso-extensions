@@ -33,3 +33,9 @@ func SecretValue(ctx context.Context, reader client.Reader, namespace string, re
 	}
 	return string(valueBytes), fmt.Sprintf("%s/%s/%s", secret.UID, secret.ResourceVersion, ref.Key), nil
 }
+
+// PasswordRevision scopes the Secret revision to the data-plane user whose
+// password was written. Observe can update status.id independently.
+func PasswordRevision(userID, secretRevision string) string {
+	return userID + "#" + secretRevision
+}

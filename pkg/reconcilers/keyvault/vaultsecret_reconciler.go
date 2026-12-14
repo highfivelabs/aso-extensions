@@ -13,6 +13,7 @@ package keyvault
 import (
 	"context"
 	"maps"
+	"slices"
 	"strings"
 	"time"
 
@@ -121,12 +122,13 @@ func (r *VaultSecretReconciler) CreateOrUpdate(
 		return ctrl.Result{}, eris.Wrapf(err, "reading secret %s", name)
 	}
 
-	if current.Value == nil || *current.Value != value || stringOf(current.ContentType) != s.Spec.ContentType {
+	diff := secretDiff(current, desired)
+	if slices.Contains(diff, "spec.value") || slices.Contains(diff, "spec.contentType") {
 		log.V(0).Info("Setting a new version of the secret")
 		if _, err := client.Set(ctx, name, desired); err != nil {
 			return ctrl.Result{}, eris.Wrapf(err, "setting secret %s", name)
 		}
-	} else if !attributesMatch(current, desired) {
+	} else if len(diff) > 0 {
 		log.V(0).Info("Updating the secret's attributes")
 		if _, err := client.Update(ctx, name, current.Version(), desired); err != nil {
 			return ctrl.Result{}, eris.Wrapf(err, "updating secret %s", name)
@@ -288,28 +290,7 @@ func (r *VaultSecretReconciler) Observe(ctx context.Context, _ logr.Logger, obj 
 	if err != nil {
 		return err
 	}
-	want := desiredSecret(s, value)
-	var fields []string
-	if current.Value == nil || *current.Value != value {
-		fields = append(fields, "spec.value")
-	}
-	if stringOf(current.ContentType) != s.Spec.ContentType {
-		fields = append(fields, "spec.contentType")
-	}
-	a := secretAttributes(current)
-	if boolOf(a.Enabled, true) != boolOf(want.Attributes.Enabled, true) {
-		fields = append(fields, "spec.enabled")
-	}
-	if !int64PtrEqual(a.NotBefore, want.Attributes.NotBefore) {
-		fields = append(fields, "spec.notBefore")
-	}
-	if !int64PtrEqual(a.Expires, want.Attributes.Expires) {
-		fields = append(fields, "spec.expiresOn")
-	}
-	if !maps.Equal(current.Tags, want.Tags) {
-		fields = append(fields, "spec.tags")
-	}
-	return policy.Drifted(fields...)
+	return policy.Drifted(secretDiff(current, desiredSecret(s, value))...)
 }
 
 func (r *VaultSecretReconciler) writeStatus(ctx context.Context, client *keyvault.Client, s *kvv1.VaultSecret) error {
@@ -421,11 +402,28 @@ func secretAttributes(current *keyvault.Secret) *keyvault.Attributes {
 	return current.Attributes
 }
 
-func attributesMatch(current *keyvault.Secret, desired keyvault.Secret) bool {
-	a, d := secretAttributes(current), desired.Attributes
-	return boolOf(a.Enabled, true) == boolOf(d.Enabled, true) &&
-		int64PtrEqual(a.NotBefore, d.NotBefore) && int64PtrEqual(a.Expires, d.Expires) &&
-		maps.Equal(current.Tags, desired.Tags)
+func secretDiff(current *keyvault.Secret, want keyvault.Secret) []string {
+	var fields []string
+	if stringOf(current.Value) != stringOf(want.Value) || current.Value == nil {
+		fields = append(fields, "spec.value")
+	}
+	if stringOf(current.ContentType) != stringOf(want.ContentType) {
+		fields = append(fields, "spec.contentType")
+	}
+	a := secretAttributes(current)
+	if boolOf(a.Enabled, true) != boolOf(want.Attributes.Enabled, true) {
+		fields = append(fields, "spec.enabled")
+	}
+	if !int64PtrEqual(a.NotBefore, want.Attributes.NotBefore) {
+		fields = append(fields, "spec.notBefore")
+	}
+	if !int64PtrEqual(a.Expires, want.Attributes.Expires) {
+		fields = append(fields, "spec.expiresOn")
+	}
+	if !maps.Equal(current.Tags, want.Tags) {
+		fields = append(fields, "spec.tags")
+	}
+	return fields
 }
 
 func int64PtrEqual(a, b *int64) bool {
