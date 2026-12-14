@@ -38,6 +38,7 @@ import (
 	"github.com/Azure/azure-service-operator/v2/pkg/outoftree"
 
 	rsv "github.com/highfivelabs/aso-extensions/apis/recoveryservices/v20260701"
+	"github.com/highfivelabs/aso-extensions/pkg/policy"
 )
 
 const (
@@ -203,25 +204,12 @@ func (r *VaultsProtectedItemReconciler) desired(ctx context.Context, item *rsv.V
 // backup, or ProtectionError (a failing backup, which a PUT would not
 // mend). Disks are compared only when the spec chooses them.
 func matches(current *protectedItem, body *putBody) bool {
+	return len(protectedItemDiff(current, body)) == 0
+}
+
+func protectedItemDiff(current *protectedItem, body *putBody) []string {
 	c, d := current.Properties, body.Properties
-	if !strings.EqualFold(c.SourceResourceID, d.SourceResourceID) {
-		return false
-	}
-	if d.PolicyID != "" && !strings.EqualFold(c.PolicyID, d.PolicyID) {
-		return false
-	}
-	switch d.ProtectionState {
-	case "", "Protected":
-		switch c.ProtectionState {
-		case "Protected", "IRPending", "ProtectionError":
-		default:
-			return false
-		}
-	default:
-		if !strings.EqualFold(c.ProtectionState, d.ProtectionState) {
-			return false
-		}
-	}
+	fields := protectedFields(c.SourceResourceID, d.SourceResourceID, c.PolicyID, d.PolicyID, c.ProtectionState, d.ProtectionState)
 	if d.ExtendedProperties != nil {
 		want := d.ExtendedProperties.DiskExclusionProperties
 		var got *diskExclusion
@@ -232,10 +220,28 @@ func matches(current *protectedItem, body *putBody) bool {
 			got = &diskExclusion{}
 		}
 		if boolOf(want.IsInclusionList) != boolOf(got.IsInclusionList) || !sameInts(want.DiskLunList, got.DiskLunList) {
-			return false
+			fields = append(fields, "spec.diskExclusionProperties")
 		}
 	}
-	return true
+	return fields
+}
+
+func protectedFields(source, wantSource, policy, wantPolicy, state, wantState string) []string {
+	var fields []string
+	if !strings.EqualFold(source, wantSource) {
+		fields = append(fields, "spec.sourceResourceReference")
+	}
+	if wantPolicy != "" && !strings.EqualFold(policy, wantPolicy) {
+		fields = append(fields, "spec.policyReference")
+	}
+	matches := strings.EqualFold(state, wantState)
+	if wantState == "" || wantState == "Protected" {
+		matches = state == "Protected" || state == "IRPending" || state == "ProtectionError"
+	}
+	if !matches {
+		fields = append(fields, "spec.protectionState")
+	}
+	return fields
 }
 
 func (r *VaultsProtectedItemReconciler) CreateOrUpdate(
@@ -316,10 +322,10 @@ func (r *VaultsProtectedItemReconciler) CreateOrUpdate(
 	if _, err := resp.Poller.Result(ctx); err != nil {
 		return ctrl.Result{}, classify(err, "setting the protected item")
 	}
-	return ctrl.Result{}, r.readStatus(ctx, client, item, id)
+	return ctrl.Result{}, r.readStatus(ctx, client, item, id, false)
 }
 
-func (r *VaultsProtectedItemReconciler) readStatus(ctx context.Context, client *outoftree.GenericClient, item *rsv.VaultsProtectedItem, id string) error {
+func (r *VaultsProtectedItemReconciler) readStatus(ctx context.Context, client *outoftree.GenericClient, item *rsv.VaultsProtectedItem, id string, observe bool) error {
 	current := &protectedItem{}
 	if _, err := client.GetByID(ctx, id, rsv.APIVersion, current); err != nil {
 		if isNotFound(err) {
@@ -329,7 +335,14 @@ func (r *VaultsProtectedItemReconciler) readStatus(ctx context.Context, client *
 		return classify(err, "reading the protected item")
 	}
 	writeStatus(item, current)
-	return nil
+	if !observe {
+		return nil
+	}
+	want, err := r.desired(ctx, item)
+	if err != nil {
+		return err
+	}
+	return policy.Drifted(protectedItemDiff(current, want)...)
 }
 
 func writeStatus(item *rsv.VaultsProtectedItem, current *protectedItem) {
@@ -394,6 +407,14 @@ func sameInts(a, b []int) bool {
 }
 
 func (r *VaultsProtectedItemReconciler) UpdateStatus(ctx context.Context, _ logr.Logger, _ record.EventRecorder, obj genruntime.MetaObject, _ annotations.ResolvedReconcilePolicies) error {
+	return r.inspect(ctx, obj, false)
+}
+
+func (r *VaultsProtectedItemReconciler) Observe(ctx context.Context, _ logr.Logger, obj genruntime.MetaObject) error {
+	return r.inspect(ctx, obj, true)
+}
+
+func (r *VaultsProtectedItemReconciler) inspect(ctx context.Context, obj genruntime.MetaObject, observe bool) error {
 	item, err := asItem(obj)
 	if err != nil {
 		return err
@@ -406,5 +427,5 @@ func (r *VaultsProtectedItemReconciler) UpdateStatus(ctx context.Context, _ logr
 	if err != nil {
 		return err
 	}
-	return r.readStatus(ctx, client, item, id)
+	return r.readStatus(ctx, client, item, id, observe)
 }

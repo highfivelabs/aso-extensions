@@ -15,6 +15,7 @@ import (
 	"strings"
 	"testing"
 
+	corev1 "k8s.io/api/core/v1"
 	"k8s.io/apimachinery/pkg/api/errors"
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"sigs.k8s.io/controller-runtime/pkg/client"
@@ -28,6 +29,7 @@ import (
 	"github.com/highfivelabs/aso-extensions/pkg/fakecloud/azuresql"
 	"github.com/highfivelabs/aso-extensions/pkg/fakecloud/entra"
 	"github.com/highfivelabs/aso-extensions/pkg/fakecloud/tlsutil"
+	"github.com/highfivelabs/aso-extensions/pkg/policy"
 	sqlreconciler "github.com/highfivelabs/aso-extensions/pkg/reconcilers/azuresql"
 	azuresqlutil "github.com/highfivelabs/aso-extensions/pkg/util/azuresql"
 )
@@ -293,10 +295,111 @@ func TestAzureSQLLocalUser(t *testing.T) {
 		}
 		return db.Close()
 	})
+	// A role change reconciles the user without reissuing ALTER USER.
+	admin, err := azuresqlutil.ConnectToDB(ctx, "localhost", "appdb", azuresqlutil.ServerPort, sqlAdmin, sqlAdminPassword)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer admin.Close()
+	if _, err := admin.ExecContext(ctx, "ALTER USER [app-user] WITH PASSWORD='changed-in-sql'"); err != nil {
+		t.Fatal(err)
+	}
+	if err := change(t, u, func(u *sqlv1.User) {
+		u.Spec.Roles = []string{"db_datawriter"}
+	}); err != nil {
+		t.Fatal(err)
+	}
+	eventually(t, timeout, "User Ready after roles change", ready(u))
+	expectSQLUser(t, "app-user", &azuresql.User{Name: "app-user", Roles: []string{"db_datawriter"}})
+	db, err := azuresqlutil.ConnectToDB(ctx, "localhost", "appdb", azuresqlutil.ServerPort, "app-user", "changed-in-sql")
+	if err != nil {
+		t.Fatalf("role reconciliation reset the password: %v", err)
+	}
+	db.Close()
+
+	pw := &corev1.Secret{ObjectMeta: metav1.ObjectMeta{Namespace: ns, Name: "app-user"}}
+	if err := change(t, pw, func(pw *corev1.Secret) {
+		pw.Data["password"] = []byte("app-user-password-2")
+	}); err != nil {
+		t.Fatal(err)
+	}
+	eventually(t, timeout, "the rotated password works", func() error {
+		db, err := azuresqlutil.ConnectToDB(ctx, "localhost", "appdb", azuresqlutil.ServerPort, "app-user", "app-user-password-2")
+		if err != nil {
+			return err
+		}
+		return db.Close()
+	})
 	if err := k8s.Delete(ctx, u); err != nil {
 		t.Fatal(err)
 	}
 	expectSQLUser(t, "app-user", nil)
+}
+
+func TestAzureSQLUserRelocation(t *testing.T) {
+	ctx := context.Background()
+	ns := namespace(t, "sql-relocation")
+	sqlServerAndDatabase(t, ns)
+	secret(t, ns, "admin", map[string]string{"password": sqlAdminPassword})
+	secret(t, ns, "relocate-user", map[string]string{"password": "relocate-password"})
+	u := &sqlv1.User{
+		ObjectMeta: metav1.ObjectMeta{Namespace: ns, Name: "relocate-user", Annotations: map[string]string{
+			policy.ReconcilePolicyAnnotation: policy.Pause,
+		}},
+		Spec: sqlv1.UserSpec{
+			Owner: &genruntime.KnownResourceReference{Name: "appdb"},
+			Roles: []string{"db_datareader"},
+			LocalUser: &sqlv1.LocalUserSpec{
+				ServerAdminUsername: sqlAdmin,
+				ServerAdminPassword: &genruntime.SecretReference{Name: "admin", Key: "password"},
+				Password:            &genruntime.SecretReference{Name: "relocate-user", Key: "password"},
+			},
+		},
+	}
+	if err := k8s.Create(ctx, u); err != nil {
+		t.Fatal(err)
+	}
+	eventually(t, timeout, "User paused", readyReason(u, metav1.ConditionFalse, policy.ReasonPaused, ""))
+	expectSQLUser(t, u.Name, nil)
+
+	setPolicy := func(value string) {
+		t.Helper()
+		if err := change(t, u, func(u *sqlv1.User) {
+			u.Annotations[policy.ReconcilePolicyAnnotation] = value
+		}); err != nil {
+			t.Fatal(err)
+		}
+	}
+	setPolicy(policy.Observe)
+	eventually(t, timeout, "User absent", readyReason(u, metav1.ConditionFalse, conditions.ReasonAzureResourceNotFound.Name, ""))
+	expectSQLUser(t, u.Name, nil)
+
+	setPolicy(policy.Manage)
+	eventually(t, timeout, "User managed", ready(u))
+	wantID := "mssql://localhost/databases/appdb/users/relocate-user"
+	if u.Status.Id != wantID {
+		t.Fatalf("status.id = %q, want %q", u.Status.Id, wantID)
+	}
+	if err := change(t, u, func(u *sqlv1.User) {
+		u.Annotations[policy.ReconcilePolicyAnnotation] = policy.Observe
+		u.Spec.Roles = []string{"db_datawriter"}
+	}); err != nil {
+		t.Fatal(err)
+	}
+	eventually(t, timeout, "Role drift reported", readyReason(u, metav1.ConditionFalse, policy.ReasonDrifted, "spec.roles"))
+	expectSQLUser(t, u.Name, &azuresql.User{Name: u.Name, Roles: []string{"db_datareader"}})
+
+	if err := k8s.Delete(ctx, u); err != nil {
+		t.Fatal(err)
+	}
+	eventually(t, timeout, "observed object released", func() error {
+		err := k8s.Get(ctx, client.ObjectKeyFromObject(u), u)
+		if errors.IsNotFound(err) {
+			return nil
+		}
+		return fmt.Errorf("object still present: %v", err)
+	})
+	expectSQLUser(t, u.Name, &azuresql.User{Name: u.Name, Roles: []string{"db_datareader"}})
 }
 
 // The CRD refuses a user with both or neither of localUser and aadUser

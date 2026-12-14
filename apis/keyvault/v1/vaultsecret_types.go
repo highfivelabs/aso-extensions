@@ -132,6 +132,9 @@ type VaultSecretStatus struct {
 	// Id is the identifier of the secret's current version.
 	Id string `json:"id,omitempty"`
 
+	// ResourceId is the versionless Key Vault secret URL.
+	ResourceId string `json:"resourceId,omitempty"`
+
 	// Version is the secret's current version.
 	Version string `json:"version,omitempty"`
 

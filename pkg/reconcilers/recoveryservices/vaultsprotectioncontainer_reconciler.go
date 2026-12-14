@@ -20,6 +20,7 @@ import (
 	"github.com/Azure/azure-service-operator/v2/pkg/outoftree"
 
 	rsv "github.com/highfivelabs/aso-extensions/apis/recoveryservices/v20260701"
+	"github.com/highfivelabs/aso-extensions/pkg/policy"
 )
 
 // VaultsProtectionContainer: a storage account registered with a Recovery
@@ -182,15 +183,23 @@ func (r *VaultsProtectionContainerReconciler) desired(ctx context.Context, c *rs
 // The lock and access are compared only when Azure reports them (a
 // registration it made before they existed reports neither).
 func containerMatches(current, body *container) bool {
+	return len(containerDiff(current, body)) == 0
+}
+
+func containerDiff(current, body *container) []string {
 	c, d := current.Properties, body.Properties
-	if !strings.EqualFold(c.RegistrationStatus, "Registered") || !strings.EqualFold(c.SourceResourceID, d.SourceResourceID) {
-		return false
+	var fields []string
+	if !strings.EqualFold(c.RegistrationStatus, "Registered") {
+		fields = append(fields, "status.registrationStatus")
+	}
+	if !strings.EqualFold(c.SourceResourceID, d.SourceResourceID) {
+		fields = append(fields, "spec.sourceResourceReference")
 	}
 	if c.AcquireStorageAccountLock != "" && !strings.EqualFold(c.AcquireStorageAccountLock, d.AcquireStorageAccountLock) {
-		return false
+		fields = append(fields, "spec.acquireStorageAccountLock")
 	}
 	if d.AccessType != "" && !strings.EqualFold(c.AccessType, d.AccessType) {
-		return false
+		fields = append(fields, "spec.accessType")
 	}
 	if d.IdentityInfo != nil {
 		got := c.IdentityInfo
@@ -199,10 +208,10 @@ func containerMatches(current, body *container) bool {
 		}
 		if boolOf(got.IsSystemAssignedIdentity) != boolOf(d.IdentityInfo.IsSystemAssignedIdentity) ||
 			!strings.EqualFold(got.ManagedIdentityResourceID, d.IdentityInfo.ManagedIdentityResourceID) {
-			return false
+			fields = append(fields, "spec.identityInfo")
 		}
 	}
-	return true
+	return fields
 }
 
 func (r *VaultsProtectionContainerReconciler) CreateOrUpdate(
@@ -285,10 +294,10 @@ func (r *VaultsProtectionContainerReconciler) CreateOrUpdate(
 	if _, err := resp.Poller.Result(ctx); err != nil {
 		return ctrl.Result{}, classify(err, "registering the storage account")
 	}
-	return ctrl.Result{}, r.readStatus(ctx, client, c, id)
+	return ctrl.Result{}, r.readStatus(ctx, client, c, id, false)
 }
 
-func (r *VaultsProtectionContainerReconciler) readStatus(ctx context.Context, client *outoftree.GenericClient, c *rsv.VaultsProtectionContainer, id string) error {
+func (r *VaultsProtectionContainerReconciler) readStatus(ctx context.Context, client *outoftree.GenericClient, c *rsv.VaultsProtectionContainer, id string, observe bool) error {
 	current := &container{}
 	if _, err := client.GetByID(ctx, id, rsv.APIVersion, current); err != nil {
 		if isNotFound(err) {
@@ -298,7 +307,14 @@ func (r *VaultsProtectionContainerReconciler) readStatus(ctx context.Context, cl
 		return classify(err, "reading the protection container")
 	}
 	writeContainerStatus(c, current)
-	return nil
+	if !observe {
+		return nil
+	}
+	want, err := r.desired(ctx, c)
+	if err != nil {
+		return err
+	}
+	return policy.Drifted(containerDiff(current, want)...)
 }
 
 func writeContainerStatus(c *rsv.VaultsProtectionContainer, current *container) {
@@ -342,6 +358,14 @@ func (r *VaultsProtectionContainerReconciler) Delete(ctx context.Context, log lo
 }
 
 func (r *VaultsProtectionContainerReconciler) UpdateStatus(ctx context.Context, _ logr.Logger, _ record.EventRecorder, obj genruntime.MetaObject, _ annotations.ResolvedReconcilePolicies) error {
+	return r.inspect(ctx, obj, false)
+}
+
+func (r *VaultsProtectionContainerReconciler) Observe(ctx context.Context, _ logr.Logger, obj genruntime.MetaObject) error {
+	return r.inspect(ctx, obj, true)
+}
+
+func (r *VaultsProtectionContainerReconciler) inspect(ctx context.Context, obj genruntime.MetaObject, observe bool) error {
 	c, err := asContainer(obj)
 	if err != nil {
 		return err
@@ -354,5 +378,5 @@ func (r *VaultsProtectionContainerReconciler) UpdateStatus(ctx context.Context, 
 	if err != nil {
 		return err
 	}
-	return r.readStatus(ctx, client, c, id)
+	return r.readStatus(ctx, client, c, id, observe)
 }

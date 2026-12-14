@@ -38,6 +38,7 @@ import (
 
 	ai "github.com/highfivelabs/aso-extensions/apis/insights/v20150501"
 	"github.com/highfivelabs/aso-extensions/pkg/armraw"
+	"github.com/highfivelabs/aso-extensions/pkg/policy"
 )
 
 const (
@@ -415,6 +416,14 @@ func (r *AnalyticsItemReconciler) Delete(ctx context.Context, log logr.Logger, _
 
 // UpdateStatus reads the item into the status (reconcile-policy skip).
 func (r *AnalyticsItemReconciler) UpdateStatus(ctx context.Context, _ logr.Logger, _ record.EventRecorder, obj genruntime.MetaObject, _ annotations.ResolvedReconcilePolicies) error {
+	return r.inspect(ctx, obj, false)
+}
+
+func (r *AnalyticsItemReconciler) Observe(ctx context.Context, _ logr.Logger, obj genruntime.MetaObject) error {
+	return r.inspect(ctx, obj, true)
+}
+
+func (r *AnalyticsItemReconciler) inspect(ctx context.Context, obj genruntime.MetaObject, observe bool) error {
 	item, err := asItem(obj)
 	if err != nil {
 		return err
@@ -431,7 +440,7 @@ func (r *AnalyticsItemReconciler) UpdateStatus(ctx context.Context, _ logr.Logge
 	if err != nil {
 		return armraw.Classify(err, "reading the Analytics item")
 	}
-	if current != nil && id == "" && !strings.EqualFold(current.Type, item.Spec.Type) {
+	if !observe && current != nil && id == "" && !strings.EqualFold(current.Type, item.Spec.Type) {
 		current = nil
 	}
 	if current == nil {
@@ -439,7 +448,24 @@ func (r *AnalyticsItemReconciler) UpdateStatus(ctx context.Context, _ logr.Logge
 		return conditions.NewReadyConditionImpactingError(err, conditions.ConditionSeverityWarning, conditions.ReasonAzureResourceNotFound)
 	}
 	writeStatus(item, current)
-	return nil
+	if !observe {
+		return nil
+	}
+	want := desired(item, id)
+	var fields []string
+	if current.Name != want.Name {
+		fields = append(fields, "spec.azureName")
+	}
+	if current.Content != want.Content {
+		fields = append(fields, "spec.content")
+	}
+	if !strings.EqualFold(current.Type, want.Type) {
+		fields = append(fields, "spec.type")
+	}
+	if current.alias() != want.alias() {
+		fields = append(fields, "spec.functionAlias")
+	}
+	return policy.Drifted(fields...)
 }
 
 // resourceID is the ID recorded in the object's resource-id annotation.

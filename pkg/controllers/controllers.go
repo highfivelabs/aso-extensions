@@ -307,7 +307,7 @@ func StorageTypes(
 		{
 			Obj:        &postgresqlv1.User{},
 			Name:       "hfl_postgresql_user",
-			Reconciler: rs.PostgreSQLUser,
+			Reconciler: policy.HandWritten(rs.PostgreSQLUser),
 			Predicate:  standardPredicate(),
 			Indexes: []registration.Index{
 				{Key: ".spec.localUser.password", Func: indexPostgreSQLUserPassword},
@@ -319,7 +319,7 @@ func StorageTypes(
 		{
 			Obj:        &keyvaultv1.VaultSecret{},
 			Name:       "hfl_keyvault_vaultsecret",
-			Reconciler: rs.VaultSecret,
+			Reconciler: policy.HandWritten(rs.VaultSecret),
 			Predicate:  standardPredicate(),
 			Indexes: []registration.Index{
 				{Key: ".spec.value", Func: indexVaultSecretValue},
@@ -331,7 +331,7 @@ func StorageTypes(
 		{
 			Obj:        &keyvaultv1.VaultCertificate{},
 			Name:       "hfl_keyvault_vaultcertificate",
-			Reconciler: rs.VaultCertificate,
+			Reconciler: policy.HandWritten(rs.VaultCertificate),
 			Predicate:  standardPredicate(),
 			Indexes: []registration.Index{
 				{Key: ".spec.certificate", Func: indexVaultCertificateCertificate},
@@ -344,7 +344,7 @@ func StorageTypes(
 		{
 			Obj:        &sqlv1.User{},
 			Name:       "hfl_sql_user",
-			Reconciler: rs.AzureSQLUser,
+			Reconciler: policy.HandWritten(rs.AzureSQLUser),
 			Predicate:  standardPredicate(),
 			Indexes: []registration.Index{
 				{Key: ".spec.localUser.password", Func: indexAzureSQLUserPassword},
@@ -356,13 +356,13 @@ func StorageTypes(
 		{
 			Obj:        &entrav1.DirectoryRoleAssignment{},
 			Name:       "hfl_entra_directoryroleassignment",
-			Reconciler: rs.DirectoryRoleAssignment,
+			Reconciler: policy.HandWritten(rs.DirectoryRoleAssignment),
 			Predicate:  standardPredicate(),
 		},
 		{
 			Obj:        &webv1.SitesConfigAppSettings{},
 			Name:       "hfl_web_sitesconfigappsettings",
-			Reconciler: rs.SiteConfig,
+			Reconciler: policy.HandWritten(rs.SiteConfig),
 			Predicate:  standardPredicate(),
 			Indexes: []registration.Index{
 				{Key: ".spec.settings.valueFromSecret", Func: indexAppSettingsSecrets},
@@ -376,7 +376,7 @@ func StorageTypes(
 		{
 			Obj:        &webv1.SitesConfigConnectionStrings{},
 			Name:       "hfl_web_sitesconfigconnectionstrings",
-			Reconciler: rs.SiteConfig,
+			Reconciler: policy.HandWritten(rs.SiteConfig),
 			Predicate:  standardPredicate(),
 			Indexes: []registration.Index{
 				{Key: ".spec.connectionStrings.valueFromSecret", Func: indexConnectionStringsSecrets},
@@ -390,37 +390,37 @@ func StorageTypes(
 		{
 			Obj:        &recoveryservicesv20260701.VaultsProtectedItem{},
 			Name:       "hfl_recoveryservices_vaultsprotecteditem",
-			Reconciler: rs.VaultsProtectedItem,
+			Reconciler: policy.HandWritten(rs.VaultsProtectedItem),
 			Predicate:  standardPredicate(),
 		},
 		{
 			Obj:        &recoveryservicesv20260701.VaultsProtectionContainer{},
 			Name:       "hfl_recoveryservices_vaultsprotectioncontainer",
-			Reconciler: rs.VaultsProtectionContainer,
+			Reconciler: policy.HandWritten(rs.VaultsProtectionContainer),
 			Predicate:  standardPredicate(),
 		},
 		{
 			Obj:        &recoveryservicesv20260701.VaultsProtectedFileShare{},
 			Name:       "hfl_recoveryservices_vaultsprotectedfileshare",
-			Reconciler: rs.VaultsProtectedFileShare,
+			Reconciler: policy.HandWritten(rs.VaultsProtectedFileShare),
 			Predicate:  standardPredicate(),
 		},
 		{
 			Obj:        &recoveryservicesv20260701.VaultsReplicationNetworkMapping{},
 			Name:       "hfl_recoveryservices_vaultsreplicationnetworkmapping",
-			Reconciler: rs.VaultsReplicationNetworkMapping,
+			Reconciler: policy.HandWritten(rs.VaultsReplicationNetworkMapping),
 			Predicate:  standardPredicate(),
 		},
 		{
 			Obj:        &insightsv20150501.ComponentsAnalyticsItem{},
 			Name:       "hfl_insights_componentsanalyticsitem",
-			Reconciler: rs.AnalyticsItem,
+			Reconciler: policy.HandWritten(rs.AnalyticsItem),
 			Predicate:  standardPredicate(),
 		},
 		{
 			Obj:        &storagev20260901.StorageAccountsBlobServicesContainersImmutabilityPolicy{},
 			Name:       "hfl_storage_storageaccountsblobservicescontainersimmutabilitypolicy",
-			Reconciler: rs.ImmutabilityPolicy,
+			Reconciler: policy.HandWritten(rs.ImmutabilityPolicy),
 			Predicate:  standardPredicate(),
 		},
 	}...), rs, nil
@@ -450,7 +450,7 @@ func generatedStorageTypes(
 		t.Name = "hfl_" + controllerName(gvk)
 		// Ours: the krm.hfl.dev/ reconcile and deletion policies, and no
 		// PUT when Azure holds the spec already (pkg/policy).
-		t.Predicate = predicate.Or(standardPredicate(), policy.Changed())
+		t.Predicate = standardPredicate()
 		t.Reconciler = policy.Reconciler(outoftree.NewAzureDeploymentReconciler(
 			arm.ConnectionFactory,
 			kubeClient,
@@ -498,6 +498,7 @@ func standardPredicate() predicate.Predicate {
 		predicate.GenerationChangedPredicate{},
 		outoftree.ARMReconcilerAnnotationChangedPredicate(),
 		outoftree.ARMPerResourceSecretAnnotationChangedPredicate(),
+		policy.Changed(),
 		// Ours: a slot takeover added to a refused object (pkg/slot).
 		slot.TakeoverChanged(),
 	)

@@ -5,6 +5,7 @@ package keyvault
 
 import (
 	"context"
+	"maps"
 	"strings"
 
 	"github.com/Azure/azure-sdk-for-go/sdk/azcore"
@@ -21,6 +22,7 @@ import (
 
 	kvv1 "github.com/highfivelabs/aso-extensions/apis/keyvault/v1"
 	"github.com/highfivelabs/aso-extensions/pkg/keyvault"
+	"github.com/highfivelabs/aso-extensions/pkg/policy"
 )
 
 var _ genruntime.Reconciler = &VaultCertificateReconciler{}
@@ -157,20 +159,12 @@ func tagsOrEmpty(tags map[string]string) map[string]string {
 	return tags
 }
 
+func certificateEnabled(current *keyvault.Certificate) bool {
+	return current.Attributes == nil || boolOf(current.Attributes.Enabled, true)
+}
+
 func certificateAttributesMatch(current *keyvault.Certificate, enabled bool, tags map[string]string) bool {
-	a := current.Attributes
-	if a == nil {
-		a = &keyvault.Attributes{}
-	}
-	if boolOf(a.Enabled, true) != enabled || len(current.Tags) != len(tags) {
-		return false
-	}
-	for k, v := range tags {
-		if current.Tags[k] != v {
-			return false
-		}
-	}
-	return true
+	return certificateEnabled(current) == enabled && maps.Equal(current.Tags, tags)
 }
 
 func (r *VaultCertificateReconciler) create(ctx context.Context, log logr.Logger, client *keyvault.Client, c *kvv1.VaultCertificate, parsed *keyvault.ParsedPEM) (ctrl.Result, error) {
@@ -290,18 +284,58 @@ func (r *VaultCertificateReconciler) UpdateStatus(ctx context.Context, _ logr.Lo
 	return r.writeStatus(ctx, client, c)
 }
 
-// writeStatus reads the certificate's current version into status.
-func (r *VaultCertificateReconciler) writeStatus(ctx context.Context, client *keyvault.Client, c *kvv1.VaultCertificate) error {
-	current, err := client.GetCertificate(ctx, c.AzureName())
-	if keyvault.IsNotFound(err) {
-		err = eris.Errorf("certificate %s does not exist", c.AzureName())
-		return conditions.NewReadyConditionImpactingError(err, conditions.ConditionSeverityWarning, conditions.ReasonAzureResourceNotFound)
-	}
+func (r *VaultCertificateReconciler) Observe(ctx context.Context, _ logr.Logger, obj genruntime.MetaObject) error {
+	c, err := asVaultCertificate(obj)
 	if err != nil {
 		return err
 	}
+	client, err := r.client(ctx, c)
+	if err != nil {
+		return err
+	}
+	current, err := readCertificate(ctx, client, c)
+	if err != nil {
+		return err
+	}
+	setCertificateStatus(c, current)
+	parsed, err := r.pem(ctx, c)
+	if err != nil {
+		return err
+	}
+	var fields []string
+	if strings.TrimRight(current.X5T, "=") != parsed.Thumbprint {
+		fields = append(fields, "spec.certificate")
+	}
+	if certificateEnabled(current) != boolOf(c.Spec.Enabled, true) {
+		fields = append(fields, "spec.enabled")
+	}
+	if !maps.Equal(current.Tags, c.Spec.Tags) {
+		fields = append(fields, "spec.tags")
+	}
+	return policy.Drifted(fields...)
+}
+
+func (r *VaultCertificateReconciler) writeStatus(ctx context.Context, client *keyvault.Client, c *kvv1.VaultCertificate) error {
+	current, err := readCertificate(ctx, client, c)
+	if err != nil {
+		return err
+	}
+	setCertificateStatus(c, current)
+	return nil
+}
+
+func readCertificate(ctx context.Context, client *keyvault.Client, c *kvv1.VaultCertificate) (*keyvault.Certificate, error) {
+	current, err := client.GetCertificate(ctx, c.AzureName())
+	if keyvault.IsNotFound(err) {
+		return nil, policy.NotFound("certificate %s does not exist", c.AzureName())
+	}
+	return current, err
+}
+
+func setCertificateStatus(c *kvv1.VaultCertificate, current *keyvault.Certificate) {
 	c.Status.Id = current.ID
 	c.Status.Version = current.Version()
+	c.Status.ResourceId = versionlessID(current.ID, c.Status.Version)
 	c.Status.SecretId = current.SID
 	c.Status.Thumbprint = current.ThumbprintHex()
 	c.Status.Tags = current.Tags
@@ -312,5 +346,4 @@ func (r *VaultCertificateReconciler) writeStatus(ctx context.Context, client *ke
 		c.Status.ExpiresOn = timeOf(a.Expires)
 		c.Status.RecoveryLevel = a.RecoveryLevel
 	}
-	return nil
 }

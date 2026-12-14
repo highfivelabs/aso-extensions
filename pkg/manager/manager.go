@@ -45,6 +45,9 @@ type Options struct {
 	TokenProvider outoftree.TokenCredentialProvider
 	// GlobalCredential replaces the one read from the AZURE_* settings.
 	GlobalCredential *outoftree.Credential
+	// DisableGlobalCredential requires a per-resource or namespace credential
+	// even when the process has a global credential configured.
+	DisableGlobalCredential bool
 	// KeyVaultClientOptions are passed to the Key Vault data plane client.
 	KeyVaultClientOptions azcore.ClientOptions
 	// ARMHTTPClient is what every Resource Manager request goes through,
@@ -69,29 +72,12 @@ type Options struct {
 func Setup(ctx context.Context, mgr ctrl.Manager, cfg outoftree.ConfigValues, opts Options) (*controllers.Reconcilers, error) {
 	log := ctrl.Log.WithName("controllers")
 
-	global := opts.GlobalCredential
-	if global == nil {
-		var err error
-		global, err = outoftree.DefaultAzureCredential(ctx, cfg, log, opts.EnableAzureCLI)
-		if err != nil {
-			return nil, eris.Wrap(err, "error while fetching default global credential")
-		}
-	}
-
 	kubeClient := outoftree.NewKubeClient(mgr.GetClient())
 	clk := clock.New()
-	credentialProvider := outoftree.NewCredentialProvider(
-		global,
-		kubeClient,
-		&outoftree.CredentialProviderOptions{
-			TokenProvider:               opts.TokenProvider,
-			ServiceAccountTokenProvider: outoftree.NewServiceAccountTokenProvider(kubeClient, clk),
-			WorkloadIdentityAuthMode:    cfg.WorkloadIdentityAuthMode,
-			Cloud:                       ptr(cfg.Cloud()),
-			AllowMultiEnvManagement:     cfg.AllowMultiEnvManagement,
-			FederatedTokenFilePath:      cfg.FederatedTokenFilePath,
-		},
-	)
+	credentialProvider, err := newCredentialProvider(ctx, log, kubeClient, clk, cfg, opts)
+	if err != nil {
+		return nil, err
+	}
 	positiveConditions := conditions.NewPositiveConditionBuilder(clk)
 
 	expressionEvaluator, err := outoftree.NewExpressionEvaluator(log)
@@ -165,6 +151,39 @@ func Setup(ctx context.Context, mgr ctrl.Manager, cfg outoftree.ConfigValues, op
 		return nil, eris.Wrap(err, "failed to register gvks")
 	}
 	return reconcilers, nil
+}
+
+func newCredentialProvider(
+	ctx context.Context,
+	log logr.Logger,
+	kubeClient outoftree.KubeClient,
+	clk clock.Clock,
+	cfg outoftree.ConfigValues,
+	opts Options,
+) (outoftree.CredentialProvider, error) {
+	global := opts.GlobalCredential
+	if opts.DisableGlobalCredential {
+		global = nil
+	} else if global == nil {
+		var err error
+		global, err = outoftree.DefaultAzureCredential(ctx, cfg, log, opts.EnableAzureCLI)
+		if err != nil {
+			return nil, eris.Wrap(err, "error while fetching default global credential")
+		}
+	}
+
+	return outoftree.NewCredentialProvider(
+		global,
+		kubeClient,
+		&outoftree.CredentialProviderOptions{
+			TokenProvider:               opts.TokenProvider,
+			ServiceAccountTokenProvider: outoftree.NewServiceAccountTokenProvider(kubeClient, clk),
+			WorkloadIdentityAuthMode:    cfg.WorkloadIdentityAuthMode,
+			Cloud:                       ptr(cfg.Cloud()),
+			AllowMultiEnvManagement:     cfg.AllowMultiEnvManagement,
+			FederatedTokenFilePath:      cfg.FederatedTokenFilePath,
+		},
+	), nil
 }
 
 func logConfig(log logr.Logger, cfg outoftree.ConfigValues) {

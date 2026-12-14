@@ -1134,6 +1134,34 @@ hand-written kinds (PostgreSQL and Azure SQL users re-set a local user's
 password on every reconcile; Key Vault and Entra kinds) take no
 `krm.hfl.dev/` annotation yet.
 
+### Hand-written kinds and tenant isolation
+
+HFL-1036 applies the same reconcile and deletion annotations to the
+hand-written kinds. Observation reads and compares the desired fields
+that the API exposes, publishes the observed status, and reports field
+names without values. It can look up a Graph assignment or a protected
+file share without a recorded ID. Recovery Services discovery in observe
+mode only lists protected items and never starts an inquiry. The Azure
+SQL username in `status.id` includes the effective Entra alias, if set.
+Key Vault publishes a versionless URL as `status.resourceId` alongside its
+version-specific ID, and Entra keeps its Graph assignment ID in
+`status.id`.
+
+PostgreSQL and Azure SQL cannot read back a local user's plaintext
+password. They record the applied Secret UID, resourceVersion and key
+after a successful password write. The same revision survives relists
+and manager restarts. The first managed reconcile of a legacy or newly
+adopted object with no revision sets the password once. An edit to any
+part of the password Secret changes its revision. An out-of-band
+password change does not rotate the Secret and stays in effect until
+the Secret changes or the user must be recreated. Observation never
+records a password as applied. On a retry after a failed status save,
+a successfully applied password can be sent again.
+
+Read-only upstream check for this change found ASO v2.23.0, main at
+`918f8b15`, and Azure SQL Entra user PR #5104 still open at `1219643c`.
+The extension controllers keep using the pinned ASO interfaces.
+
 ## 3. Candidates
 
 Ranked by how much an application stack on Azure needs them and how cheap
@@ -1524,6 +1552,21 @@ principal),
 for `aso-workload` only. It cannot change any ASO resource, nor list the
 rest. Sharing ASO's
 service account would hand our manager all of ASO's Kubernetes rights.
+
+ASO's lookup order stays per-resource, namespace, then global. The
+extension manager's `--disable-global-credential` flag removes the
+global route. Set it alongside strict workload identity in a hosted
+tenant installation.
+
+```mermaid
+flowchart TD
+    Object["Resource being reconciled"] --> Resource["Credential referenced by the resource"]
+    Resource -->|No reference| Namespace["aso-credential in the resource namespace"]
+    Namespace -->|No Secret, fallback allowed| Global["Operator-wide credential"]
+    Namespace -->|No Secret, fallback disabled| Fail["Reconcile fails"]
+    Resource -->|Workload identity Secret, strict mode| Token["Service account token from the resource namespace"]
+    Namespace -->|Workload identity Secret, strict mode| Token
+```
 
 | ASO's credential | Same Azure identity? | Extra setup |
 | --- | --- | --- |

@@ -122,6 +122,11 @@ func TestVaultCertificateLifecycle(t *testing.T) {
 		vc.Status.ExpiresOn == nil || vc.Status.ExpiresOn.Unix() != leaf1.NotAfter.Unix() || vc.Status.Tags["app"] != "orders" {
 		t.Fatalf("status: %+v", vc.Status)
 	}
+	stableID := vc.Status.ResourceId
+	if stableID == "" || stableID+"/"+vc.Status.Version != vc.Status.Id {
+		t.Fatalf("invalid versionless identity %q for %q", stableID, vc.Status.Id)
+	}
+
 	// The secret beside the certificate holds the certificate and its key.
 	if pemValue, ok := vault.Value("orders-tls"); !ok || !strings.Contains(pemValue, "BEGIN CERTIFICATE") || !strings.Contains(pemValue, "PRIVATE KEY") {
 		t.Fatalf("the certificate's secret: %v %q", ok, pemValue)
@@ -136,6 +141,9 @@ func TestVaultCertificateLifecycle(t *testing.T) {
 		}
 		if vc.Status.Thumbprint != thumb2 {
 			return fmt.Errorf("thumbprint %s, want %s", vc.Status.Thumbprint, thumb2)
+		}
+		if vc.Status.ResourceId != stableID || stableID+"/"+vc.Status.Version != vc.Status.Id {
+			return fmt.Errorf("identity changed after renewal: %s, want %s", vc.Status.ResourceId, stableID)
 		}
 		return nil
 	})

@@ -44,6 +44,7 @@ import (
 
 	st "github.com/highfivelabs/aso-extensions/apis/storage/v20260901"
 	"github.com/highfivelabs/aso-extensions/pkg/armraw"
+	krmpolicy "github.com/highfivelabs/aso-extensions/pkg/policy"
 )
 
 const (
@@ -407,6 +408,14 @@ func (r *ImmutabilityPolicyReconciler) Delete(ctx context.Context, log logr.Logg
 
 // UpdateStatus reads the policy into the status (reconcile-policy skip).
 func (r *ImmutabilityPolicyReconciler) UpdateStatus(ctx context.Context, _ logr.Logger, _ record.EventRecorder, obj genruntime.MetaObject, _ annotations.ResolvedReconcilePolicies) error {
+	return r.inspect(ctx, obj, false)
+}
+
+func (r *ImmutabilityPolicyReconciler) Observe(ctx context.Context, _ logr.Logger, obj genruntime.MetaObject) error {
+	return r.inspect(ctx, obj, true)
+}
+
+func (r *ImmutabilityPolicyReconciler) inspect(ctx context.Context, obj genruntime.MetaObject, observe bool) error {
 	p, err := asPolicy(obj)
 	if err != nil {
 		return err
@@ -428,7 +437,23 @@ func (r *ImmutabilityPolicyReconciler) UpdateStatus(ctx context.Context, _ logr.
 		return conditions.NewReadyConditionImpactingError(err, conditions.ConditionSeverityWarning, conditions.ReasonAzureResourceNotFound)
 	}
 	writeStatus(p, current)
-	return nil
+	if !observe {
+		return nil
+	}
+	var fields []string
+	if current.Properties.ImmutabilityPeriodSinceCreationInDays != p.Spec.ImmutabilityPeriodSinceCreationInDays {
+		fields = append(fields, "spec.immutabilityPeriodSinceCreationInDays")
+	}
+	if current.Properties.AllowProtectedAppendWrites != p.Spec.AllowProtectedAppendWrites {
+		fields = append(fields, "spec.allowProtectedAppendWrites")
+	}
+	if current.Properties.AllowProtectedAppendWritesAll != p.Spec.AllowProtectedAppendWritesAll {
+		fields = append(fields, "spec.allowProtectedAppendWritesAll")
+	}
+	if locked(current) != p.Spec.Locked {
+		fields = append(fields, "spec.locked")
+	}
+	return krmpolicy.Drifted(fields...)
 }
 
 // resourceID is the ID recorded in the object's resource-id annotation.

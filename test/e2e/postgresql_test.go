@@ -12,6 +12,7 @@ import (
 	"testing"
 	"time"
 
+	corev1 "k8s.io/api/core/v1"
 	"k8s.io/apimachinery/pkg/api/errors"
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"sigs.k8s.io/controller-runtime/pkg/client"
@@ -126,6 +127,9 @@ func TestPostgreSQLLocalUserDatabasePrivileges(t *testing.T) {
 		t.Fatal(err)
 	}
 	eventually(t, timeout, "User Ready", ready(user))
+	if want := "postgresql://localhost/roles/app-user"; user.Status.Id != want {
+		t.Fatalf("status.id = %q, want %q", user.Status.Id, want)
+	}
 	expectPrivileges(t, "app-user", map[string][]string{"app": {"CONNECT", "CREATE"}, "other": {"CONNECT"}})
 	if got, err := memberOf("app-user"); err != nil || !reflect.DeepEqual(got, []string{"app_readers"}) {
 		t.Fatalf("roles: %v %v", got, err)
@@ -140,6 +144,17 @@ func TestPostgreSQLLocalUserDatabasePrivileges(t *testing.T) {
 		}
 		return nil
 	})
+
+	// Reapplying the same plaintext would still change the SCRAM verifier's salt.
+	readVerifier := func() (string, error) {
+		var verifier string
+		err := pgSuper.QueryRow("SELECT rolpassword FROM pg_authid WHERE rolname = 'app-user'").Scan(&verifier)
+		return verifier, err
+	}
+	before, err := readVerifier()
+	if err != nil {
+		t.Fatal(err)
+	}
 
 	// Exactly the new list: ALL on app, nothing on other.
 	if err := change(t, user, func(user *pgv1.User) {
@@ -161,6 +176,28 @@ func TestPostgreSQLLocalUserDatabasePrivileges(t *testing.T) {
 	}
 	eventually(t, timeout, "User Ready after roles change", ready(user))
 	expectPrivileges(t, "app-user", map[string][]string{"app": {"CONNECT", "CREATE", "TEMPORARY"}})
+
+	after, err := readVerifier()
+	if err != nil {
+		t.Fatal(err)
+	}
+	if before != after {
+		t.Fatal("privilege reconciliation reset the password")
+	}
+
+	pw := &corev1.Secret{ObjectMeta: metav1.ObjectMeta{Namespace: ns, Name: "app-user"}}
+	if err := change(t, pw, func(pw *corev1.Secret) {
+		pw.Data["password"] = []byte("app-user-password-2")
+	}); err != nil {
+		t.Fatal(err)
+	}
+	eventually(t, timeout, "the password was rotated", func() error {
+		current, err := readVerifier()
+		if err == nil && current == before {
+			return fmt.Errorf("the password verifier is unchanged")
+		}
+		return err
+	})
 
 	// Deleting drops the role, privileges and all.
 	if err := k8s.Delete(ctx, user); err != nil {

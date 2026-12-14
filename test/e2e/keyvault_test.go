@@ -78,6 +78,11 @@ func TestVaultSecretLifecycle(t *testing.T) {
 		t.Fatalf("status: %+v", vs.Status)
 	}
 
+	stableID, firstVersion := vs.Status.ResourceId, vs.Status.Version
+	if stableID == "" || stableID+"/"+vs.Status.Version != vs.Status.Id {
+		t.Fatalf("invalid versionless identity %q for %q", stableID, vs.Status.Id)
+	}
+
 	// A new value in the Kubernetes Secret is a new version.
 	k8sSecret := &corev1.Secret{ObjectMeta: metav1.ObjectMeta{Namespace: ns, Name: "db"}}
 	if err := change(t, k8sSecret, func(k8sSecret *corev1.Secret) {
@@ -86,6 +91,16 @@ func TestVaultSecretLifecycle(t *testing.T) {
 		t.Fatal(err)
 	}
 	vaultValue(t, "db-url", "postgres://two", 2)
+
+	eventually(t, timeout, "identity stays the same after secrets rotate", func() error {
+		if err := k8s.Get(ctx, client.ObjectKeyFromObject(vs), vs); err != nil {
+			return err
+		}
+		if vs.Status.Version == "" || vs.Status.Version == firstVersion || vs.Status.ResourceId != stableID || stableID+"/"+vs.Status.Version != vs.Status.Id {
+			return fmt.Errorf("status identity does not match %s: %+v", stableID, vs.Status)
+		}
+		return nil
+	})
 
 	// Attributes and tags change the current version, not a new one.
 	if err := change(t, vs, func(vs *kvv1.VaultSecret) {

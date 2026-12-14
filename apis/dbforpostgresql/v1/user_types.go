@@ -324,6 +324,13 @@ type RoleOptionsSpec struct {
 }
 
 type UserStatus struct {
+	// Id identifies the data-plane user by its server and role name.
+	Id string `json:"id,omitempty"`
+
+	// AppliedPasswordRevision identifies the Secret revision last applied to
+	// the local user.
+	AppliedPasswordRevision string `json:"appliedPasswordRevision,omitempty"`
+
 	// Conditions: The observed state of the resource
 	Conditions []conditions.Condition `json:"conditions,omitempty"`
 

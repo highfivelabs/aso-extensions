@@ -177,6 +177,11 @@ spec:
                 == oldSelf.aadUser.alias))'
           status:
             properties:
+              appliedPasswordRevision:
+                description: |-
+                  AppliedPasswordRevision identifies the Secret revision last applied to
+                  the local user.
+                type: string
               conditions:
                 description: 'Conditions: The observed state of the resource'
                 items:
@@ -225,6 +230,10 @@ spec:
                   - type
                   type: object
                 type: array
+              id:
+                description: Id identifies the data-plane user by its server, database
+                  and effective user name.
+                type: string
             type: object
         type: object
     served: true

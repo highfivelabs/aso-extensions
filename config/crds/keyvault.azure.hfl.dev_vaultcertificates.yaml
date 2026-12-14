@@ -235,6 +235,9 @@ spec:
                   RecoveryLevel is the vault's deletion recovery level for the
                   certificate, such as Recoverable+Purgeable.
                 type: string
+              resourceId:
+                description: ResourceId is the versionless Key Vault certificate URL.
+                type: string
               secretId:
                 description: |-
                   SecretId is the identifier of the secret holding the certificate and

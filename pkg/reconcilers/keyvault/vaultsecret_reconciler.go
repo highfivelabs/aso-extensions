@@ -12,6 +12,8 @@ package keyvault
 
 import (
 	"context"
+	"maps"
+	"strings"
 	"time"
 
 	"github.com/Azure/azure-sdk-for-go/sdk/azcore"
@@ -31,6 +33,7 @@ import (
 
 	kvv1 "github.com/highfivelabs/aso-extensions/apis/keyvault/v1"
 	"github.com/highfivelabs/aso-extensions/pkg/keyvault"
+	"github.com/highfivelabs/aso-extensions/pkg/policy"
 )
 
 const (
@@ -98,14 +101,9 @@ func (r *VaultSecretReconciler) CreateOrUpdate(
 	}
 	log = log.WithValues("azureName", s.AzureName())
 
-	secrets, err := r.ResourceResolver.ResolveResourceSecretReferences(ctx, s)
+	value, err := r.secretValue(ctx, s)
 	if err != nil {
-		return ctrl.Result{}, outoftree.ClassifyResolverError(err)
-	}
-	value, err := secrets.LookupFromPtr(s.Spec.Value)
-	if err != nil {
-		err = eris.Wrap(err, "failed to look up .spec.value")
-		return ctrl.Result{}, conditions.NewReadyConditionImpactingError(err, conditions.ConditionSeverityWarning, conditions.ReasonSecretNotFound)
+		return ctrl.Result{}, err
 	}
 
 	client, err := r.client(ctx, s)
@@ -138,6 +136,19 @@ func (r *VaultSecretReconciler) CreateOrUpdate(
 	// (UpdateStatus runs only when the reconcile policy skips), so the
 	// status is written here.
 	return ctrl.Result{}, r.writeStatus(ctx, client, s)
+}
+
+func (r *VaultSecretReconciler) secretValue(ctx context.Context, s *kvv1.VaultSecret) (string, error) {
+	secrets, err := r.ResourceResolver.ResolveResourceSecretReferences(ctx, s)
+	if err != nil {
+		return "", outoftree.ClassifyResolverError(err)
+	}
+	value, err := secrets.LookupFromPtr(s.Spec.Value)
+	if err != nil {
+		err = eris.Wrap(err, "failed to look up .spec.value")
+		return "", conditions.NewReadyConditionImpactingError(err, conditions.ConditionSeverityWarning, conditions.ReasonSecretNotFound)
+	}
+	return value, nil
 }
 
 func (r *VaultSecretReconciler) create(ctx context.Context, log logr.Logger, client *keyvault.Client, s *kvv1.VaultSecret, desired keyvault.Secret) (ctrl.Result, error) {
@@ -259,19 +270,69 @@ func (r *VaultSecretReconciler) UpdateStatus(ctx context.Context, _ logr.Logger,
 	return r.writeStatus(ctx, client, s)
 }
 
-// writeStatus reads the secret's current version into status.
-func (r *VaultSecretReconciler) writeStatus(ctx context.Context, client *keyvault.Client, s *kvv1.VaultSecret) error {
-	current, err := client.Get(ctx, s.AzureName())
-	if keyvault.IsNotFound(err) {
-		err = eris.Errorf("secret %s does not exist", s.AzureName())
-		return conditions.NewReadyConditionImpactingError(err, conditions.ConditionSeverityWarning, conditions.ReasonAzureResourceNotFound)
-	}
+func (r *VaultSecretReconciler) Observe(ctx context.Context, _ logr.Logger, obj genruntime.MetaObject) error {
+	s, err := asVaultSecret(obj)
 	if err != nil {
 		return err
 	}
+	c, err := r.client(ctx, s)
+	if err != nil {
+		return err
+	}
+	current, err := readSecret(ctx, c, s)
+	if err != nil {
+		return err
+	}
+	setSecretStatus(s, current)
+	value, err := r.secretValue(ctx, s)
+	if err != nil {
+		return err
+	}
+	want := desiredSecret(s, value)
+	var fields []string
+	if current.Value == nil || *current.Value != value {
+		fields = append(fields, "spec.value")
+	}
+	if stringOf(current.ContentType) != s.Spec.ContentType {
+		fields = append(fields, "spec.contentType")
+	}
+	a := secretAttributes(current)
+	if boolOf(a.Enabled, true) != boolOf(want.Attributes.Enabled, true) {
+		fields = append(fields, "spec.enabled")
+	}
+	if !int64PtrEqual(a.NotBefore, want.Attributes.NotBefore) {
+		fields = append(fields, "spec.notBefore")
+	}
+	if !int64PtrEqual(a.Expires, want.Attributes.Expires) {
+		fields = append(fields, "spec.expiresOn")
+	}
+	if !maps.Equal(current.Tags, want.Tags) {
+		fields = append(fields, "spec.tags")
+	}
+	return policy.Drifted(fields...)
+}
 
+func (r *VaultSecretReconciler) writeStatus(ctx context.Context, client *keyvault.Client, s *kvv1.VaultSecret) error {
+	current, err := readSecret(ctx, client, s)
+	if err != nil {
+		return err
+	}
+	setSecretStatus(s, current)
+	return nil
+}
+
+func readSecret(ctx context.Context, client *keyvault.Client, s *kvv1.VaultSecret) (*keyvault.Secret, error) {
+	current, err := client.Get(ctx, s.AzureName())
+	if keyvault.IsNotFound(err) {
+		return nil, policy.NotFound("secret %s does not exist", s.AzureName())
+	}
+	return current, err
+}
+
+func setSecretStatus(s *kvv1.VaultSecret, current *keyvault.Secret) {
 	s.Status.Id = current.ID
 	s.Status.Version = current.Version()
+	s.Status.ResourceId = versionlessID(current.ID, s.Status.Version)
 	s.Status.ContentType = stringOf(current.ContentType)
 	s.Status.Tags = current.Tags
 	s.Status.Enabled, s.Status.NotBefore, s.Status.ExpiresOn, s.Status.RecoveryLevel = nil, nil, nil, ""
@@ -281,7 +342,13 @@ func (r *VaultSecretReconciler) writeStatus(ctx context.Context, client *keyvaul
 		s.Status.ExpiresOn = timeOf(a.Expires)
 		s.Status.RecoveryLevel = a.RecoveryLevel
 	}
-	return nil
+}
+
+func versionlessID(id, version string) string {
+	if version == "" {
+		return id
+	}
+	return strings.TrimSuffix(id, "/"+version)
 }
 
 // client resolves the owning Vault's URI and the credential ASO would use
@@ -347,25 +414,18 @@ func desiredSecret(s *kvv1.VaultSecret, value string) keyvault.Secret {
 	return out
 }
 
+func secretAttributes(current *keyvault.Secret) *keyvault.Attributes {
+	if current.Attributes == nil {
+		return &keyvault.Attributes{}
+	}
+	return current.Attributes
+}
+
 func attributesMatch(current *keyvault.Secret, desired keyvault.Secret) bool {
-	a := current.Attributes
-	if a == nil {
-		a = &keyvault.Attributes{}
-	}
-	d := desired.Attributes
-	if boolOf(a.Enabled, true) != boolOf(d.Enabled, true) ||
-		!int64PtrEqual(a.NotBefore, d.NotBefore) || !int64PtrEqual(a.Expires, d.Expires) {
-		return false
-	}
-	if len(current.Tags) != len(desired.Tags) {
-		return false
-	}
-	for k, v := range desired.Tags {
-		if current.Tags[k] != v {
-			return false
-		}
-	}
-	return true
+	a, d := secretAttributes(current), desired.Attributes
+	return boolOf(a.Enabled, true) == boolOf(d.Enabled, true) &&
+		int64PtrEqual(a.NotBefore, d.NotBefore) && int64PtrEqual(a.Expires, d.Expires) &&
+		maps.Equal(current.Tags, desired.Tags)
 }
 
 func int64PtrEqual(a, b *int64) bool {

@@ -30,15 +30,15 @@ const Scope = "https://database.windows.net/.default"
 
 type aadUser struct {
 	user               *asosql.User
-	resourceResolver   *outoftree.Resolver
+	details            ownerDetails
 	credentialProvider outoftree.CredentialProvider
 	log                logr.Logger
 }
 
-var _ Connector = &aadUser{}
+var _ databaseConnector = &aadUser{}
 
 func (u *aadUser) CreateOrUpdate(ctx context.Context) error {
-	db, err := u.connectToDB(ctx)
+	db, err := u.connect(ctx)
 	if err != nil {
 		return err
 	}
@@ -63,7 +63,7 @@ func (u *aadUser) CreateOrUpdate(ctx context.Context) error {
 }
 
 func (u *aadUser) Delete(ctx context.Context) error {
-	db, err := u.connectToDB(ctx)
+	db, err := u.connect(ctx)
 	if err != nil {
 		return err
 	}
@@ -79,26 +79,11 @@ func (u *aadUser) Delete(ctx context.Context) error {
 }
 
 func (u *aadUser) Exists(ctx context.Context) (bool, error) {
-	db, err := u.connectToDB(ctx)
-	if err != nil {
-		return false, err
-	}
-	defer db.Close()
-
-	username := u.username()
-	exists, err := azuresqlutil.DoesUserExist(ctx, db, username)
-	if err != nil {
-		return false, err
-	}
-
-	return exists, nil
+	return userExists(ctx, u)
 }
 
-func (u *aadUser) connectToDB(ctx context.Context) (*sql.DB, error) {
-	details, err := getOwnerDetails(ctx, u.resourceResolver, u.user)
-	if err != nil {
-		return nil, err
-	}
+func (u *aadUser) connect(ctx context.Context) (*sql.DB, error) {
+	details := u.details
 
 	if u.user.Spec.AADUser == nil {
 		return nil, eris.Errorf("AAD User missing $.spec.aadUser field")
