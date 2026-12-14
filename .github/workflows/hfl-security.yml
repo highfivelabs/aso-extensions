@@ -1,9 +1,13 @@
 # Copyright 2026 High Five Labs
 # SPDX-License-Identifier: Apache-2.0
 #
-# Rendered by highfivelabs/krm-ci ci/krm/sync.py from ci/krm/callers/; do
-# not edit here. The weekly whole-repository security scan, CodeQL and
-# OpenSSF Scorecard, in krm-ci's krm-security.yml (docs/krm-ci.md).
+# Originally rendered by highfivelabs/krm-ci ci/krm/sync.py from
+# ci/krm/callers/; codeql-build is narrowed locally to hack/ci/codeql-build.sh
+# (HFL-913) so CodeQL analyzes every package with hand-written Go code without
+# loading all 119 generated ARM modules at once and exhausting the runner.
+# Fold into krm-ci's ci/krm/repos.toml on the next sync. The weekly
+# whole-repository security scan, CodeQL and OpenSSF Scorecard, in krm-ci's
+# krm-security.yml (docs/krm-ci.md).
 name: hfl-security
 
 on:
@@ -30,6 +34,6 @@ jobs:
       ci-ref: 035961e8da64732a17977ae824d8bef821213fa7
       setup-command: "task upstream"
       govulncheck-packages: "./cmd/manager"
-      codeql-build: "go build ./..."
+      codeql-build: "hack/ci/codeql-build.sh"
       codeql-outside: "third_party apis/arm/*/v*"
       free-disk: true
