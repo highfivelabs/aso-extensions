@@ -157,6 +157,7 @@ tasks:
       - hack/test-operator-e2e-guard.sh
       - hack/test-upstream-check.sh
       - hack/ci/test-lint-packages.sh
+      - hack/ci/test-codeql-build.sh
       - python3 -B -m unittest discover -s tests/immutable
 
   # Some packages' tests, as test runs them: what CI runs for a pull request
