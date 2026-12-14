@@ -10,8 +10,6 @@ import (
 	"github.com/go-logr/logr"
 	"github.com/rotisserie/eris"
 
-	"github.com/Azure/azure-service-operator/v2/pkg/genruntime"
-
 	asopostgresql "github.com/highfivelabs/aso-extensions/apis/dbforpostgresql/v1"
 	postgresqlutil "github.com/highfivelabs/aso-extensions/pkg/util/postgresql"
 	"github.com/highfivelabs/aso-extensions/pkg/util/set"
@@ -40,7 +38,7 @@ func (r *PostgreSQLUserReconciler) inDatabases(
 	ctx context.Context,
 	log logr.Logger,
 	user *asopostgresql.User,
-	secrets genruntime.Resolved[genruntime.SecretReference, string],
+	adminPassword string,
 	maintenance *sql.DB,
 	mode databaseMode,
 ) error {
@@ -82,7 +80,7 @@ func (r *PostgreSQLUserReconciler) inDatabases(
 		}
 
 		err = func() error {
-			conn, err := r.connectToDB(ctx, log, user, secrets, database)
+			conn, err := r.connectToDB(ctx, log, user, adminPassword, database)
 			if err != nil {
 				return err
 			}

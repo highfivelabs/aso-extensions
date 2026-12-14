@@ -12,8 +12,6 @@ import (
 	corev1 "k8s.io/api/core/v1"
 	"k8s.io/client-go/tools/record"
 
-	"github.com/Azure/azure-service-operator/v2/pkg/genruntime"
-
 	asopostgresql "github.com/highfivelabs/aso-extensions/apis/dbforpostgresql/v1"
 	postgresqlutil "github.com/highfivelabs/aso-extensions/pkg/util/postgresql"
 	"github.com/highfivelabs/aso-extensions/pkg/util/set"
@@ -95,14 +93,15 @@ func reconcileOwnership(
 	return setOwnedDatabases(ctx, db, user)
 }
 
-// setOwnedDatabases records which databases of spec.ownedDatabases the
-// user owns.
-func setOwnedDatabases(ctx context.Context, db *sql.DB, user *asopostgresql.User) error {
+// setOwnedDatabases records which requested or previously managed databases
+// the user owns.
+func setOwnedDatabases(ctx context.Context, db *sql.DB, user *asopostgresql.User, previouslyOwned ...string) error {
 	owned, err := postgresqlutil.DatabasesOwnedBy(ctx, db, user.AzureName())
 	if err != nil {
 		return err
 	}
 	want := set.Make(user.Spec.OwnedDatabases...)
+	want.AddAll(set.Make(previouslyOwned...))
 	user.Status.OwnedDatabases = nil
 	for _, d := range owned {
 		if want.Contains(d) {
@@ -122,7 +121,7 @@ func (r *PostgreSQLUserReconciler) reassignAllOwned(
 	log logr.Logger,
 	eventRecorder record.EventRecorder,
 	user *asopostgresql.User,
-	secrets genruntime.Resolved[genruntime.SecretReference, string],
+	adminPassword string,
 	maintenance *sql.DB,
 ) error {
 	username := user.AzureName()
@@ -146,7 +145,7 @@ func (r *PostgreSQLUserReconciler) reassignAllOwned(
 	// from that database: run it in each.
 	for _, database := range owned {
 		err := func() error {
-			conn, err := r.connectToDB(ctx, log, user, secrets, database)
+			conn, err := r.connectToDB(ctx, log, user, adminPassword, database)
 			if err != nil {
 				return err
 			}

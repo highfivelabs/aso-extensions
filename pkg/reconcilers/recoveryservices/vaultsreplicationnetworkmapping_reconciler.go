@@ -5,6 +5,7 @@ package recoveryservices
 
 import (
 	"context"
+	"path"
 	"strings"
 
 	"github.com/Azure/azure-sdk-for-go/sdk/azcore/arm"
@@ -19,6 +20,7 @@ import (
 	"github.com/Azure/azure-service-operator/v2/pkg/outoftree"
 
 	rsv "github.com/highfivelabs/aso-extensions/apis/recoveryservices/v20260701"
+	"github.com/highfivelabs/aso-extensions/pkg/policy"
 )
 
 // VaultsReplicationNetworkMapping: a Site Recovery network mapping
@@ -218,10 +220,10 @@ func (r *VaultsReplicationNetworkMappingReconciler) CreateOrUpdate(
 	if _, err := resp.Poller.Result(ctx); err != nil {
 		return ctrl.Result{}, classify(err, "creating the network mapping")
 	}
-	return ctrl.Result{}, r.readStatus(ctx, client, m, id)
+	return ctrl.Result{}, r.readStatus(ctx, client, m, id, false)
 }
 
-func (r *VaultsReplicationNetworkMappingReconciler) readStatus(ctx context.Context, client *outoftree.GenericClient, m *rsv.VaultsReplicationNetworkMapping, id string) error {
+func (r *VaultsReplicationNetworkMappingReconciler) readStatus(ctx context.Context, client *outoftree.GenericClient, m *rsv.VaultsReplicationNetworkMapping, id string, observe bool) error {
 	current := &networkMapping{}
 	if _, err := client.GetByID(ctx, id, rsv.APIVersion, current); err != nil {
 		if isNotFound(err) {
@@ -231,7 +233,33 @@ func (r *VaultsReplicationNetworkMappingReconciler) readStatus(ctx context.Conte
 		return classify(err, "reading the network mapping")
 	}
 	writeMappingStatus(m, current)
-	return nil
+	if !observe {
+		return nil
+	}
+	want, err := r.desired(ctx, m)
+	if err != nil {
+		return err
+	}
+	return policy.Drifted(mappingDiff(current, want)...)
+}
+
+func mappingDiff(current *networkMapping, want *networkMappingPut) []string {
+	got, desired := current.Properties, want.Properties
+	var fields []string
+	if !strings.EqualFold(got.RecoveryNetworkID, desired.RecoveryNetworkID) {
+		fields = append(fields, "spec.recoveryNetworkReference")
+	}
+	if !strings.EqualFold(path.Base(got.RecoveryFabricArmID), desired.RecoveryFabricName) {
+		fields = append(fields, "spec.recoveryFabricReference")
+	}
+	details := desired.FabricSpecificDetails
+	if details.PrimaryNetworkID != "" && !strings.EqualFold(got.PrimaryNetworkID, details.PrimaryNetworkID) {
+		fields = append(fields, "spec.primaryNetworkReference")
+	}
+	if got.FabricSpecificSettings != nil && !strings.EqualFold(got.FabricSpecificSettings.InstanceType, details.InstanceType) {
+		fields = append(fields, "spec.instanceType")
+	}
+	return fields
 }
 
 func writeMappingStatus(m *rsv.VaultsReplicationNetworkMapping, current *networkMapping) {
@@ -271,6 +299,14 @@ func (r *VaultsReplicationNetworkMappingReconciler) Delete(ctx context.Context, 
 }
 
 func (r *VaultsReplicationNetworkMappingReconciler) UpdateStatus(ctx context.Context, _ logr.Logger, _ record.EventRecorder, obj genruntime.MetaObject, _ annotations.ResolvedReconcilePolicies) error {
+	return r.inspect(ctx, obj, false)
+}
+
+func (r *VaultsReplicationNetworkMappingReconciler) Observe(ctx context.Context, _ logr.Logger, obj genruntime.MetaObject) error {
+	return r.inspect(ctx, obj, true)
+}
+
+func (r *VaultsReplicationNetworkMappingReconciler) inspect(ctx context.Context, obj genruntime.MetaObject, observe bool) error {
 	m, err := asMapping(obj)
 	if err != nil {
 		return err
@@ -283,5 +319,5 @@ func (r *VaultsReplicationNetworkMappingReconciler) UpdateStatus(ctx context.Con
 	if err != nil {
 		return err
 	}
-	return r.readStatus(ctx, client, m, id)
+	return r.readStatus(ctx, client, m, id, observe)
 }

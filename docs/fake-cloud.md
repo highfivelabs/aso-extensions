@@ -134,6 +134,12 @@ upstream's); the catalog's chart tests do that.
   API, Graph's replication delay (a new assignment appears in a `$filter`
   after some seconds), and the error codes and messages (the fake's own,
   close to Graph's).
+- The local-user tests check that changing grants or roles does not
+  reapply a password and that changing the password Secret does. PostgreSQL
+  compares SCRAM verifiers in the test container. The TDS fake checks the
+  resulting Azure SQL login and supports read-only role observation. These
+  tests do not establish Azure's own password history rules or behavior
+  during a server-side restore.
 - Azure SQL: no SQL Server runs (SQL Server outside Azure has no Entra
   sign-in and refuses `FROM EXTERNAL PROVIDER`). The fake interprets
   exactly the statements ASO's Azure SQL User sends and refuses anything

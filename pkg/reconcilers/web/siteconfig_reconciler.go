@@ -81,8 +81,8 @@ type section interface {
 	// object is the Kubernetes object.
 	object() genruntime.ARMOwnedMetaObject
 	AzureName() string
-	// apply reads the section and PUTs the desired set when it differs.
-	apply(ctx context.Context, log logr.Logger, c *webconfig.Client, id string, v values) error
+	// reconcile reads the section and only management may PUT a differing set.
+	reconcile(ctx context.Context, log logr.Logger, c *webconfig.Client, id string, v values, observe bool) error
 	// read reads the section into the status.
 	read(ctx context.Context, c *webconfig.Client, id string) error
 	setID(id string)
@@ -123,7 +123,7 @@ func (r *SiteConfigReconciler) CreateOrUpdate(
 	if err != nil {
 		return ctrl.Result{}, err
 	}
-	if err := s.apply(ctx, log, client, id, v); err != nil {
+	if err := s.reconcile(ctx, log, client, id, v, false); err != nil {
 		return ctrl.Result{}, classify(err)
 	}
 	// ASO's generic reconciler commits the object after CreateOrUpdate
@@ -167,6 +167,27 @@ func (r *SiteConfigReconciler) UpdateStatus(ctx context.Context, _ logr.Logger, 
 	}
 	s.setID(id)
 	return classify(s.read(ctx, client, id))
+}
+
+func (r *SiteConfigReconciler) Observe(ctx context.Context, log logr.Logger, obj genruntime.MetaObject) error {
+	s, err := asSection(obj)
+	if err != nil {
+		return err
+	}
+	id, err := r.sectionID(ctx, s)
+	if err != nil {
+		return err
+	}
+	v, err := r.values(ctx, s)
+	if err != nil {
+		return err
+	}
+	c, err := r.client(ctx, s.object(), id)
+	if err != nil {
+		return err
+	}
+	s.setID(id)
+	return classify(s.reconcile(ctx, log, c, id, v, true))
 }
 
 // sectionID is the ARM ID of the section: the owning site's or slot's ID

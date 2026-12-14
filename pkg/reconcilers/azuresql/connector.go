@@ -11,15 +11,19 @@ package sql
 
 import (
 	"context"
+	"database/sql"
+	"net/url"
+	"strings"
 
 	"github.com/rotisserie/eris"
 	ctrlconversion "sigs.k8s.io/controller-runtime/pkg/conversion"
 
-	sql "github.com/Azure/azure-service-operator/v2/api/sql/v20250101/storage"
+	sqlstorage "github.com/Azure/azure-service-operator/v2/api/sql/v20250101/storage"
 	"github.com/Azure/azure-service-operator/v2/pkg/genruntime/conditions"
 	"github.com/Azure/azure-service-operator/v2/pkg/outoftree"
 
 	asosql "github.com/highfivelabs/aso-extensions/apis/sql/v1"
+	azuresqlutil "github.com/highfivelabs/aso-extensions/pkg/util/azuresql"
 )
 
 type Connector interface {
@@ -28,9 +32,28 @@ type Connector interface {
 	Exists(ctx context.Context) (bool, error)
 }
 
+type databaseConnector interface {
+	Connector
+	connect(ctx context.Context) (*sql.DB, error)
+	username() string
+}
+
+func userExists(ctx context.Context, c databaseConnector) (bool, error) {
+	db, err := c.connect(ctx)
+	if err != nil {
+		return false, err
+	}
+	defer db.Close()
+	return azuresqlutil.DoesUserExist(ctx, db, c.username())
+}
+
 type ownerDetails struct {
 	fqdn     string
 	database string
+}
+
+func (d ownerDetails) userID(username string) string {
+	return "mssql://" + strings.ToLower(d.fqdn) + "/databases/" + url.PathEscape(d.database) + "/users/" + url.PathEscape(username)
 }
 
 func getOwnerDetails(ctx context.Context, resourceResolver *outoftree.Resolver, user *asosql.User) (ownerDetails, error) {
@@ -51,14 +74,14 @@ func getOwnerDetails(ctx context.Context, resourceResolver *outoftree.Resolver, 
 		return ownerDetails{}, err
 	}
 
-	var server *sql.Server
-	var database *sql.ServersDatabase
+	var server *sqlstorage.Server
+	var database *sqlstorage.ServersDatabase
 	for _, object := range hierarchy {
-		switch object.(type) {
-		case *sql.Server:
-			server = object.(*sql.Server)
-		case *sql.ServersDatabase:
-			database = object.(*sql.ServersDatabase)
+		switch object := object.(type) {
+		case *sqlstorage.Server:
+			server = object
+		case *sqlstorage.ServersDatabase:
+			database = object
 		default:
 		}
 	}
@@ -73,10 +96,10 @@ func getOwnerDetails(ctx context.Context, resourceResolver *outoftree.Resolver, 
 
 	// Assertion to ensure that this is still the storage type
 	// If this doesn't compile, update the version being imported to the new Hub version
-	var _ ctrlconversion.Hub = &sql.ServersDatabase{}
+	var _ ctrlconversion.Hub = &sqlstorage.ServersDatabase{}
 	// Assertion to ensure that this is still the storage type
 	// If this doesn't compile, update the version being imported to the new Hub version
-	var _ ctrlconversion.Hub = &sql.Server{}
+	var _ ctrlconversion.Hub = &sqlstorage.Server{}
 
 	// TODO: Possibly we want to source this from a configmap rather than reading it directly off of our parent?
 	// TODO: That would work better with https://github.com/Azure/azure-service-operator/issues/2357 as well probably?

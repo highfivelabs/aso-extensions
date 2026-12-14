@@ -16,30 +16,24 @@ import (
 	"github.com/go-logr/logr"
 	"github.com/rotisserie/eris"
 
-	"github.com/Azure/azure-service-operator/v2/pkg/genruntime"
-	"github.com/Azure/azure-service-operator/v2/pkg/genruntime/conditions"
 	"github.com/Azure/azure-service-operator/v2/pkg/outoftree"
 
 	asosql "github.com/highfivelabs/aso-extensions/apis/sql/v1"
 	azuresqlutil "github.com/highfivelabs/aso-extensions/pkg/util/azuresql"
+	"github.com/highfivelabs/aso-extensions/pkg/util/dbuser"
 )
 
 type localUser struct {
-	user               *asosql.User
-	resourceResolver   *outoftree.Resolver
-	credentialProvider outoftree.CredentialProvider
-	log                logr.Logger
+	user       *asosql.User
+	kubeClient outoftree.KubeClient
+	details    ownerDetails
+	log        logr.Logger
 }
 
-var _ Connector = &localUser{}
+var _ databaseConnector = &localUser{}
 
 func (u *localUser) CreateOrUpdate(ctx context.Context) error {
-	secrets, err := u.resourceResolver.ResolveResourceSecretReferences(ctx, u.user)
-	if err != nil {
-		return outoftree.ClassifyResolverError(err)
-	}
-
-	db, err := u.connectToDB(ctx, secrets)
+	db, err := u.connect(ctx)
 	if err != nil {
 		return err
 	}
@@ -47,16 +41,21 @@ func (u *localUser) CreateOrUpdate(ctx context.Context) error {
 
 	u.log.V(logStatus).Info("Creating/updating AzureSQL local user")
 
-	password, err := secrets.LookupFromPtr(u.user.Spec.LocalUser.Password)
-	if err != nil {
-		return eris.Wrap(err, "failed to look up .spec.localUser.Password")
-	}
-
-	// Create or update the user. Note that this updates password if it has changed
 	username := u.user.AzureName()
-	err = azuresqlutil.CreateOrUpdateUser(ctx, db, username, password)
+	password, revision, err := dbuser.SecretValue(ctx, u.kubeClient, u.user.Namespace, u.user.Spec.LocalUser.Password)
 	if err != nil {
-		return eris.Wrap(err, "failed to create/update user")
+		return err
+	}
+	revision = dbuser.PasswordRevision(u.details.userID(username), revision)
+	exists, err := azuresqlutil.DoesUserExist(ctx, db, username)
+	if err != nil {
+		return err
+	}
+	if !exists || u.user.Status.AppliedPasswordRevision != revision {
+		if err := azuresqlutil.CreateOrUpdateUser(ctx, db, username, password); err != nil {
+			return eris.Wrap(err, "failed to create/update user")
+		}
+		u.user.Status.AppliedPasswordRevision = revision
 	}
 
 	// Ensure that the roles are set
@@ -71,12 +70,7 @@ func (u *localUser) CreateOrUpdate(ctx context.Context) error {
 }
 
 func (u *localUser) Delete(ctx context.Context) error {
-	secrets, err := u.resourceResolver.ResolveResourceSecretReferences(ctx, u.user)
-	if err != nil {
-		return err
-	}
-
-	db, err := u.connectToDB(ctx, secrets)
+	db, err := u.connect(ctx)
 	if err != nil {
 		return err
 	}
@@ -94,60 +88,31 @@ func (u *localUser) Delete(ctx context.Context) error {
 	return nil
 }
 
-func (u *localUser) Exists(ctx context.Context) (bool, error) {
-	secrets, err := u.resourceResolver.ResolveResourceSecretReferences(ctx, u.user)
-	if err != nil {
-		return false, err
-	}
-
-	db, err := u.connectToDB(ctx, secrets)
-	if err != nil {
-		return false, err
-	}
-	defer db.Close()
-
-	exists, err := azuresqlutil.DoesUserExist(ctx, db, u.user.AzureName())
-	if err != nil {
-		return false, err
-	}
-
-	return exists, nil
+func (u *localUser) username() string {
+	return u.user.AzureName()
 }
 
-func (u *localUser) connectToDB(ctx context.Context, secrets genruntime.Resolved[genruntime.SecretReference, string]) (*sql.DB, error) {
-	details, err := getOwnerDetails(ctx, u.resourceResolver, u.user)
+func (u *localUser) Exists(ctx context.Context) (bool, error) {
+	return userExists(ctx, u)
+}
+
+func (u *localUser) connect(ctx context.Context) (*sql.DB, error) {
+	details := u.details
+	adminUser := u.user.Spec.LocalUser.ServerAdminUsername
+	adminPassword, _, err := dbuser.SecretValue(ctx, u.kubeClient, u.user.Namespace, u.user.Spec.LocalUser.ServerAdminPassword)
 	if err != nil {
 		return nil, err
 	}
-
-	// Admin User
-	adminUser := u.user.Spec.LocalUser.ServerAdminUsername
-
-	if u.user.Spec.LocalUser.ServerAdminPassword != nil {
-		var db *sql.DB
-		var adminPassword string
-		adminPassword, err = secrets.LookupFromPtr(u.user.Spec.LocalUser.ServerAdminPassword)
-		if err != nil {
-			err = eris.Wrap(err, "failed to look up .spec.localUser.ServerAdminPassword")
-			err = conditions.NewReadyConditionImpactingError(err, conditions.ConditionSeverityWarning, conditions.ReasonSecretNotFound)
-			return nil, err
-		}
-
-		// Connect to the DB
-		db, err = azuresqlutil.ConnectToDB(ctx, details.fqdn, details.database, azuresqlutil.ServerPort, adminUser, adminPassword)
-		if err != nil {
-			return nil, eris.Wrapf(
-				err,
-				"failed to connect database. Server: %s, Database: %s, Port: %d, AdminUser: %s",
-				details.fqdn,
-				details.database,
-				azuresqlutil.ServerPort,
-				adminUser,
-			)
-		}
-
-		return db, nil
+	db, err := azuresqlutil.ConnectToDB(ctx, details.fqdn, details.database, azuresqlutil.ServerPort, adminUser, adminPassword)
+	if err != nil {
+		return nil, eris.Wrapf(
+			err,
+			"failed to connect database. Server: %s, Database: %s, Port: %d, AdminUser: %s",
+			details.fqdn,
+			details.database,
+			azuresqlutil.ServerPort,
+			adminUser,
+		)
 	}
-
-	return nil, eris.Errorf("local user does not have password")
+	return db, nil
 }

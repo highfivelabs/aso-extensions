@@ -29,6 +29,7 @@ import (
 	"github.com/Azure/azure-service-operator/v2/pkg/outoftree"
 
 	entrav1 "github.com/highfivelabs/aso-extensions/apis/entra/v1"
+	"github.com/highfivelabs/aso-extensions/pkg/policy"
 )
 
 const logStatus = 0
@@ -216,6 +217,59 @@ func (r *DirectoryRoleAssignmentReconciler) UpdateStatus(
 
 	assignFromGraph(&assignment.Status, found)
 	return nil
+}
+
+// Observe can find a matching assignment on a new object before its Graph ID is known.
+func (r *DirectoryRoleAssignmentReconciler) Observe(ctx context.Context, _ logr.Logger, obj genruntime.MetaObject) error {
+	assignment, err := r.asResource(obj)
+	if err != nil {
+		return err
+	}
+	id, recorded := getEntraID(assignment)
+	if !recorded && !canAdopt(assignment.Spec.OperatorSpec) {
+		return policy.NotFound("no directory role assignment is recorded and AlwaysCreate disallows adoption")
+	}
+	want, err := r.desired(ctx, assignment)
+	if err != nil {
+		return err
+	}
+	client, err := r.Clients.GetClient(ctx, assignment)
+	if err != nil {
+		return err
+	}
+	var found msgraphmodels.UnifiedRoleAssignmentable
+	if recorded {
+		found, err = r.loadAssignmentByID(ctx, client, id)
+	} else {
+		found, err = r.tryAdopt(ctx, client, want)
+	}
+	if err != nil {
+		return err
+	}
+	if found == nil {
+		return policy.NotFound("directory role assignment %s does not exist", assignment.Name)
+	}
+	assignFromGraph(&assignment.Status, found)
+	var fields []string
+	if !strings.EqualFold(deref(found.GetPrincipalId()), deref(want.GetPrincipalId())) {
+		fields = append(fields, "spec.principalId")
+	}
+	if !strings.EqualFold(deref(found.GetRoleDefinitionId()), deref(want.GetRoleDefinitionId())) {
+		fields = append(fields, "spec.roleDefinitionId")
+	}
+	if !strings.EqualFold(deref(found.GetDirectoryScopeId()), deref(want.GetDirectoryScopeId())) {
+		fields = append(fields, "spec.directoryScopeId")
+	}
+	if !strings.EqualFold(deref(found.GetAppScopeId()), deref(want.GetAppScopeId())) {
+		fields = append(fields, "spec.appScopeId")
+	}
+	if deref(found.GetCondition()) != deref(want.GetCondition()) {
+		fields = append(fields, "spec.condition")
+	}
+	if len(fields) == 0 {
+		setEntraID(assignment, deref(found.GetId()))
+	}
+	return policy.Drifted(fields...)
 }
 
 // desired is the assignment the spec asks for, the principal resolved.

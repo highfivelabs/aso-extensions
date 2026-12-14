@@ -14,9 +14,11 @@ import (
 	"sigs.k8s.io/controller-runtime/pkg/client"
 
 	"github.com/Azure/azure-service-operator/v2/pkg/genruntime"
+	"github.com/Azure/azure-service-operator/v2/pkg/genruntime/conditions"
 
 	entrav1 "github.com/highfivelabs/aso-extensions/apis/entra/v1"
 	"github.com/highfivelabs/aso-extensions/pkg/fakecloud/graph"
+	"github.com/highfivelabs/aso-extensions/pkg/policy"
 )
 
 // Microsoft Entra directory role assignments (c15) against the fake
@@ -152,5 +154,52 @@ func TestDirectoryRoleAssignment(t *testing.T) {
 	}
 	if !graphFake.HasAssignment(kept) {
 		t.Fatalf("the AdoptOnly assignment %s was deleted from Graph", kept)
+	}
+}
+
+func TestDirectoryRoleAssignmentObserveAlwaysCreate(t *testing.T) {
+	ctx := context.Background()
+	ns := namespace(t, "entra-observe")
+	strictCredential(t, ns, clientA)
+	trustNamespace(ns)
+
+	principal := "6a2f0e1b-0000-4000-8000-0000000000a4"
+	graphFake.AddPrincipal(principal)
+	preexisting := graphFake.Assign(principal, graph.SecurityReader, "/")
+	a := &entrav1.DirectoryRoleAssignment{
+		ObjectMeta: metav1.ObjectMeta{Namespace: ns, Name: "always-create", Annotations: map[string]string{
+			policy.ReconcilePolicyAnnotation: policy.Observe,
+		}},
+		Spec: entrav1.DirectoryRoleAssignmentSpec{
+			PrincipalId:      &principal,
+			RoleDefinitionId: ptr(graph.SecurityReader),
+			DirectoryScopeId: ptr("/"),
+			OperatorSpec: &entrav1.DirectoryRoleAssignmentOperatorSpec{
+				CreationMode: ptr(entrav1.AlwaysCreate),
+			},
+		},
+	}
+	if err := k8s.Create(ctx, a); err != nil {
+		t.Fatal(err)
+	}
+	eventually(t, timeout, "observe reports there is no assignment owned by this object",
+		readyReason(a, metav1.ConditionFalse, conditions.ReasonAzureResourceNotFound.Name, "AlwaysCreate"))
+	if a.Status.Id != nil || a.Annotations[genruntime.ResourceIDAnnotation] != "" {
+		t.Fatalf("observe adopted the assignment: %+v", a.Status)
+	}
+
+	// With a delete policy in effect, an object with no claimed ID still
+	// must leave the preexisting assignment alone.
+	if err := change(t, a, func(a *entrav1.DirectoryRoleAssignment) {
+		delete(a.Annotations, policy.ReconcilePolicyAnnotation)
+	}); err != nil {
+		t.Fatal(err)
+	}
+	if err := k8s.Delete(ctx, a); err != nil {
+		t.Fatal(err)
+	}
+	eventually(t, timeout, "observed assignment object gone", gone(a))
+	if !graphFake.HasAssignment(preexisting) {
+		t.Fatal("the preexisting assignment was deleted")
 	}
 }

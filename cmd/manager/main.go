@@ -31,15 +31,17 @@ var testOptions func(*manager.Options)
 
 func main() {
 	var (
-		metricsAddr    string
-		healthAddr     string
-		leaderElection bool
-		enableAzureCLI bool
-		slotName       string
+		metricsAddr             string
+		healthAddr              string
+		leaderElection          bool
+		enableAzureCLI          bool
+		disableGlobalCredential bool
+		slotName                string
 	)
 	flag.StringVar(&metricsAddr, "metrics-addr", ":8080", "address the metrics endpoint binds to; 0 disables it")
 	flag.StringVar(&healthAddr, "health-addr", ":8081", "address the health endpoint binds to")
 	flag.BoolVar(&leaderElection, "enable-leader-election", false, "enable leader election")
+	flag.BoolVar(&disableGlobalCredential, "disable-global-credential", false, "require a per-resource or namespace Azure credential")
 	flag.BoolVar(&enableAzureCLI, "enable-azure-cli-authentication", false, "allow the Azure CLI credential in the global credential chain, as ASO's flag")
 	flag.StringVar(&slotName, "slot", "", "the slot this manager is (docs/plan.md, \"Moving resources between slots\"): writes are checked against and claim the cloud resource's hfl-dev-slot tag; empty reads HFL_SLOT, and with neither there is no guard")
 	zapOpts := zap.Options{}
@@ -81,9 +83,10 @@ func main() {
 	// kinds (https://graph.microsoft.com when unset; a national cloud, or
 	// the fake cloud in tests, sets its own).
 	opts := manager.Options{
-		EnableAzureCLI: enableAzureCLI,
-		GraphEndpoint:  os.Getenv("MICROSOFT_GRAPH_ENDPOINT"),
-		Slot:           slot.Resolve(slotName, os.Getenv),
+		EnableAzureCLI:          enableAzureCLI,
+		DisableGlobalCredential: disableGlobalCredential,
+		GraphEndpoint:           os.Getenv("MICROSOFT_GRAPH_ENDPOINT"),
+		Slot:                    slot.Resolve(slotName, os.Getenv),
 	}
 	if testOptions != nil {
 		testOptions(&opts)

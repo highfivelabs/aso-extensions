@@ -117,7 +117,7 @@ func UpdateUser(ctx context.Context, db *sql.DB, user SQLUser, password string) 
 }
 
 func FindUserIfExist(ctx context.Context, db *sql.DB, username string) (*SQLUser, error) {
-	res, err := db.ExecContext(ctx, "SELECT usename FROM pg_user WHERE usename = $1", username)
+	res, err := db.ExecContext(ctx, "SELECT rolname FROM pg_roles WHERE rolname = $1", username)
 	if err != nil {
 		return nil, err
 	}
@@ -131,7 +131,7 @@ func FindUserIfExist(ctx context.Context, db *sql.DB, username string) (*SQLUser
 
 // DoesUserExist checks if db contains user
 func DoesUserExist(ctx context.Context, db *sql.DB, username string) (bool, error) {
-	res, err := db.ExecContext(ctx, "SELECT usename FROM pg_user WHERE usename = $1", username)
+	res, err := db.ExecContext(ctx, "SELECT rolname FROM pg_roles WHERE rolname = $1", username)
 	if err != nil {
 		return false, err
 	}

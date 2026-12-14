@@ -423,6 +423,11 @@ spec:
                       type: string
                   type: object
                 type: array
+              appliedPasswordRevision:
+                description: |-
+                  AppliedPasswordRevision identifies the Secret revision last applied to
+                  the local user.
+                type: string
               appliedSchemaPrivileges:
                 additionalProperties:
                   additionalProperties:
@@ -484,6 +489,10 @@ spec:
                   - type
                   type: object
                 type: array
+              id:
+                description: Id identifies the data-plane user by its server and role
+                  name.
+                type: string
               ownedDatabases:
                 description: |-
                   OwnedDatabases are the databases of spec.ownedDatabases the user

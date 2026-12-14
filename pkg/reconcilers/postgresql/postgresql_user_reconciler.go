@@ -23,7 +23,9 @@ package postgresql
 import (
 	"context"
 	"database/sql"
+	"net/url"
 	"sort"
+	"strings"
 
 	"github.com/Azure/azure-sdk-for-go/sdk/azcore/policy"
 	"github.com/go-logr/logr"
@@ -40,6 +42,7 @@ import (
 	"github.com/Azure/azure-service-operator/v2/pkg/outoftree"
 
 	asopostgresql "github.com/highfivelabs/aso-extensions/apis/dbforpostgresql/v1"
+	"github.com/highfivelabs/aso-extensions/pkg/util/dbuser"
 	postgresqlutil "github.com/highfivelabs/aso-extensions/pkg/util/postgresql"
 	"github.com/highfivelabs/aso-extensions/pkg/util/set"
 )
@@ -104,19 +107,23 @@ func (r *PostgreSQLUserReconciler) CreateOrUpdate(
 	// Augment Log
 	log = log.WithValues("azureName", user.AzureName())
 
-	// Resolve the secrets
-	secrets, err := r.ResourceResolver.ResolveResourceSecretReferences(ctx, user)
+	adminPassword, err := r.adminPassword(ctx, user)
 	if err != nil {
-		return ctrl.Result{}, outoftree.ClassifyResolverError(err)
+		return ctrl.Result{}, err
 	}
 
-	db, err := r.connectToDB(ctx, log, user, secrets, postgresqlutil.DefaultMaintanenceDatabase)
+	host, err := r.serverHost(ctx, user)
+	if err != nil {
+		return ctrl.Result{}, err
+	}
+	db, err := r.connectToHost(ctx, log, user, adminPassword, host, postgresqlutil.DefaultMaintanenceDatabase)
 	if err != nil {
 		return ctrl.Result{}, err
 	}
 	defer db.Close()
 
 	username := user.AzureName()
+	id := userID(host, username)
 
 	sqlUser, err := postgresqlutil.FindUserIfExist(ctx, db, username)
 	if err != nil {
@@ -133,32 +140,25 @@ func (r *PostgreSQLUserReconciler) CreateOrUpdate(
 		}
 	} else {
 		log.V(logStatus).Info("Creating PostgreSql user")
-		password, err := secrets.LookupFromPtr(user.Spec.LocalUser.Password)
+		password, revision, err := dbuser.SecretValue(ctx, r.KubeClient, user.Namespace, user.Spec.LocalUser.Password)
 		if err != nil {
-			return ctrl.Result{}, eris.Wrap(err, "failed to look up .spec.localUser.Password")
+			return ctrl.Result{}, err
 		}
-
-		// Create or update the user. Note that this updates password if it has changed
+		revision = dbuser.PasswordRevision(id, revision)
 		if sqlUser == nil {
 			sqlUser, err = postgresqlutil.CreateUser(ctx, db, username, password)
-			if err != nil {
-				return ctrl.Result{}, eris.Wrap(err, "failed to create user")
-			}
-		} else {
+		} else if user.Status.AppliedPasswordRevision != revision {
 			err = postgresqlutil.UpdateUser(ctx, db, *sqlUser, password)
-			if err != nil {
-				return ctrl.Result{}, eris.Wrap(err, "failed to update user")
-			}
 		}
+		if err != nil {
+			return ctrl.Result{}, eris.Wrap(err, "failed to apply user password")
+		}
+		user.Status.AppliedPasswordRevision = revision
 	}
+	user.Status.Id = id
 
-	// ASO's CRD defaults roleOptions to {login: true}; treat a missing one the same.
-	roleOptions := postgresqlutil.RoleOptions{Login: true}
-	if user.Spec.RoleOptions != nil {
-		roleOptions = postgresqlutil.RoleOptions(*user.Spec.RoleOptions)
-	}
 	// Ensure that the user role options are set
-	err = postgresqlutil.ReconcileUserRoleOptions(ctx, db, *sqlUser, roleOptions)
+	err = postgresqlutil.ReconcileUserRoleOptions(ctx, db, *sqlUser, desiredRoleOptions(user))
 	if err != nil {
 		return ctrl.Result{}, eris.Wrap(err, "ensuring user role options")
 	}
@@ -190,13 +190,20 @@ func (r *PostgreSQLUserReconciler) CreateOrUpdate(
 
 	// Schema and default privileges, in each database they name (now or at
 	// the last reconcile); this also sets their status.
-	if err := r.inDatabases(ctx, log, user, secrets, db, modeReconcile); err != nil {
+	if err := r.inDatabases(ctx, log, user, adminPassword, db, modeReconcile); err != nil {
 		return ctrl.Result{}, err
 	}
 
 	log.V(logStatus).Info("Successfully reconciled PostgreSqlUser")
 
 	return ctrl.Result{}, nil
+}
+
+func desiredRoleOptions(user *asopostgresql.User) postgresqlutil.RoleOptions {
+	if user.Spec.RoleOptions != nil {
+		return postgresqlutil.RoleOptions(*user.Spec.RoleOptions)
+	}
+	return postgresqlutil.RoleOptions{Login: true}
 }
 
 func setAppliedDatabasePrivileges(ctx context.Context, db *sql.DB, user *asopostgresql.User) error {
@@ -259,12 +266,12 @@ func (r *PostgreSQLUserReconciler) Delete(ctx context.Context, log logr.Logger, 
 		return ctrl.Result{}, err
 	}
 
-	secrets, err := r.ResourceResolver.ResolveResourceSecretReferences(ctx, user)
+	adminPassword, err := r.adminPassword(ctx, user)
 	if err != nil {
 		return ctrl.Result{}, err
 	}
 
-	db, err := r.connectToDB(ctx, log, user, secrets, postgresqlutil.DefaultMaintanenceDatabase)
+	db, err := r.connectToDB(ctx, log, user, adminPassword, postgresqlutil.DefaultMaintanenceDatabase)
 	if err != nil {
 		return ctrl.Result{}, err
 	}
@@ -275,11 +282,11 @@ func (r *PostgreSQLUserReconciler) Delete(ctx context.Context, log logr.Logger, 
 	// databases they name (DropUser revokes its database privileges).
 	// Nothing is orphaned: the databases the user owns, with what it owns
 	// in them, go to the reassignOwnedTo role first.
-	if err := r.reassignAllOwned(ctx, log, eventRecorder, user, secrets, db); err != nil {
+	if err := r.reassignAllOwned(ctx, log, eventRecorder, user, adminPassword, db); err != nil {
 		return ctrl.Result{}, err
 	}
 
-	if err := r.inDatabases(ctx, log, user, secrets, db, modeRevokeAll); err != nil {
+	if err := r.inDatabases(ctx, log, user, adminPassword, db, modeRevokeAll); err != nil {
 		return ctrl.Result{}, err
 	}
 
@@ -316,17 +323,29 @@ func (r *PostgreSQLUserReconciler) UpdateStatus(
 	obj genruntime.MetaObject,
 	_ annotations.ResolvedReconcilePolicies,
 ) error {
+	return r.readStatus(ctx, log, obj, false)
+}
+
+func (r *PostgreSQLUserReconciler) Observe(ctx context.Context, log logr.Logger, obj genruntime.MetaObject) error {
+	return r.readStatus(ctx, log, obj, true)
+}
+
+func (r *PostgreSQLUserReconciler) readStatus(ctx context.Context, log logr.Logger, obj genruntime.MetaObject, observe bool) error {
 	user, err := r.asUser(obj)
 	if err != nil {
 		return err
 	}
 
-	secrets, err := r.ResourceResolver.ResolveResourceSecretReferences(ctx, user)
+	adminPassword, err := r.adminPassword(ctx, user)
 	if err != nil {
 		return err
 	}
 
-	db, err := r.connectToDB(ctx, log, user, secrets, postgresqlutil.DefaultMaintanenceDatabase)
+	host, err := r.serverHost(ctx, user)
+	if err != nil {
+		return err
+	}
+	db, err := r.connectToHost(ctx, log, user, adminPassword, host, postgresqlutil.DefaultMaintanenceDatabase)
 	if err != nil {
 		return err
 	}
@@ -343,31 +362,43 @@ func (r *PostgreSQLUserReconciler) UpdateStatus(
 		return err
 	}
 
+	user.Status.Id = userID(host, user.AzureName())
 	if err := setAppliedDatabasePrivileges(ctx, db, user); err != nil {
 		return err
 	}
-	if err := setOwnedDatabases(ctx, db, user); err != nil {
+	previouslyOwned := user.Status.OwnedDatabases
+	if err := setOwnedDatabases(ctx, db, user, previouslyOwned...); err != nil {
 		return err
 	}
-	return r.inDatabases(ctx, log, user, secrets, db, modeRead)
+	if err := r.inDatabases(ctx, log, user, adminPassword, db, modeRead); err != nil {
+		return err
+	}
+	if observe {
+		return observedDrift(ctx, db, user)
+	}
+	return nil
 }
 
-func (r *PostgreSQLUserReconciler) connectToDB(ctx context.Context, log logr.Logger, user *asopostgresql.User, secrets genruntime.Resolved[genruntime.SecretReference, string], database string) (*sql.DB, error) {
+func userID(server, role string) string {
+	return "postgresql://" + strings.ToLower(server) + "/roles/" + url.PathEscape(role)
+}
+
+func (r *PostgreSQLUserReconciler) serverHost(ctx context.Context, user *asopostgresql.User) (string, error) {
 	// Get the owner - at this point it must exist
 	ownerDetails, err := r.ResourceResolver.ResolveOwner(ctx, user)
 	if err != nil {
-		return nil, eris.Wrapf(err, "resolving owner for user %s", user.Name)
+		return "", eris.Wrapf(err, "resolving owner for user %s", user.Name)
 	}
 
 	// Note that this is not actually possible for this type because we don't allow ARMID references for these owners,
 	// but protecting against it here anyway.
 	if !ownerDetails.FoundKubernetesOwner() {
-		return nil, eris.Errorf("user owner must exist in Kubernetes for user %s", user.Name)
+		return "", eris.Errorf("user owner must exist in Kubernetes for user %s", user.Name)
 	}
 
 	flexibleServer, ok := ownerDetails.Owner.(*dbforpostgressql.FlexibleServer)
 	if !ok {
-		return nil, eris.Errorf("owner was not type FlexibleServer, instead: %T", ownerDetails)
+		return "", eris.Errorf("owner was not type FlexibleServer, instead: %T", ownerDetails)
 	}
 	// Assertion to ensure that this is still the storage type
 	// If this doesn't compile, update the version being imported to the new Hub version
@@ -376,19 +407,30 @@ func (r *PostgreSQLUserReconciler) connectToDB(ctx context.Context, log logr.Log
 	if flexibleServer.Status.FullyQualifiedDomainName == nil {
 		// This possibly means that the server hasn't finished deploying yet
 		err = eris.Errorf("owning Flexibleserver %q '.status.fullyQualifiedDomainName' not set. Has the server been provisioned successfully?", flexibleServer.Name)
-		return nil, conditions.NewReadyConditionImpactingError(err, conditions.ConditionSeverityWarning, conditions.ReasonWaitingForOwner)
+		return "", conditions.NewReadyConditionImpactingError(err, conditions.ConditionSeverityWarning, conditions.ReasonWaitingForOwner)
 	}
-	serverFQDN := *flexibleServer.Status.FullyQualifiedDomainName
+	return *flexibleServer.Status.FullyQualifiedDomainName, nil
+}
 
+func (r *PostgreSQLUserReconciler) adminPassword(ctx context.Context, user *asopostgresql.User) (string, error) {
+	if user.Spec.LocalUser == nil {
+		return "", nil
+	}
+	password, _, err := dbuser.SecretValue(ctx, r.KubeClient, user.Namespace, user.Spec.LocalUser.ServerAdminPassword)
+	return password, err
+}
+
+func (r *PostgreSQLUserReconciler) connectToDB(ctx context.Context, log logr.Logger, user *asopostgresql.User, adminPassword string, database string) (*sql.DB, error) {
+	host, err := r.serverHost(ctx, user)
+	if err != nil {
+		return nil, err
+	}
+	return r.connectToHost(ctx, log, user, adminPassword, host, database)
+}
+
+func (r *PostgreSQLUserReconciler) connectToHost(ctx context.Context, log logr.Logger, user *asopostgresql.User, adminPassword string, serverFQDN, database string) (*sql.DB, error) {
 	if user.Spec.AADUser != nil {
 		return r.connectToDBAAD(ctx, log, user, serverFQDN, database)
-	}
-
-	adminPassword, err := secrets.LookupFromPtr(user.Spec.LocalUser.ServerAdminPassword)
-	if err != nil {
-		err = eris.Wrap(err, "failed to look up .spec.localUser.ServerAdminPassword")
-		err = conditions.NewReadyConditionImpactingError(err, conditions.ConditionSeverityWarning, conditions.ReasonSecretNotFound)
-		return nil, err
 	}
 
 	// Admin User

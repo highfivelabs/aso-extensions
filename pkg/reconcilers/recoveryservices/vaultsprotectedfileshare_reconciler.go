@@ -21,6 +21,7 @@ import (
 	"github.com/Azure/azure-service-operator/v2/pkg/outoftree"
 
 	rsv "github.com/highfivelabs/aso-extensions/apis/recoveryservices/v20260701"
+	"github.com/highfivelabs/aso-extensions/pkg/policy"
 )
 
 // VaultsProtectedFileShare: backup of an Azure file share
@@ -246,23 +247,24 @@ type fileSharePutProperties struct {
 }
 
 func fileShareMatches(current *fileShareItem, body *fileSharePut) bool {
+	return len(fileShareDiff(current, body)) == 0
+}
+
+func fileShareDiff(current *fileShareItem, body *fileSharePut) []string {
 	c, d := current.Properties, body.Properties
-	if !strings.EqualFold(c.SourceResourceID, d.SourceResourceID) {
-		return false
+	return protectedFields(c.SourceResourceID, d.SourceResourceID, c.PolicyID, d.PolicyID, c.ProtectionState, d.ProtectionState)
+}
+
+func (r *VaultsProtectedFileShareReconciler) desiredShare(ctx context.Context, s *rsv.VaultsProtectedFileShare) (*fileSharePut, error) {
+	shareID, err := r.resolve(ctx, s, s.Spec.SourceResourceReference, "sourceResourceReference")
+	if err != nil {
+		return nil, err
 	}
-	if d.PolicyID != "" && !strings.EqualFold(c.PolicyID, d.PolicyID) {
-		return false
+	accountID, _, err := SplitFileShareID(shareID)
+	if err != nil {
+		return nil, conditions.NewReadyConditionImpactingError(err, conditions.ConditionSeverityError, conditions.ReasonFailed)
 	}
-	switch d.ProtectionState {
-	case "", "Protected":
-		switch c.ProtectionState {
-		case "Protected", "IRPending", "ProtectionError":
-			return true
-		}
-		return false
-	default:
-		return strings.EqualFold(c.ProtectionState, d.ProtectionState)
-	}
+	return r.fileShareBody(ctx, s, accountID)
 }
 
 func (r *VaultsProtectedFileShareReconciler) CreateOrUpdate(
@@ -331,14 +333,9 @@ func (r *VaultsProtectedFileShareReconciler) CreateOrUpdate(
 		return ctrl.Result{RequeueAfter: time.Second}, nil
 	}
 
-	body := &fileSharePut{Properties: fileSharePutProperties{ProtectedItemType: fileShareItemType, SourceResourceID: accountID}}
-	if s.Spec.PolicyReference != nil {
-		if body.Properties.PolicyID, err = r.resolve(ctx, s, s.Spec.PolicyReference, "policyReference"); err != nil {
-			return ctrl.Result{}, err
-		}
-	}
-	if s.Spec.ProtectionState != nil {
-		body.Properties.ProtectionState = *s.Spec.ProtectionState
+	body, err := r.fileShareBody(ctx, s, accountID)
+	if err != nil {
+		return ctrl.Result{}, err
 	}
 	current := &fileShareItem{}
 	_, err = client.GetByID(ctx, id, rsv.APIVersion, current)
@@ -361,7 +358,7 @@ func (r *VaultsProtectedFileShareReconciler) CreateOrUpdate(
 	if _, err := resp.Poller.Result(ctx); err != nil {
 		return ctrl.Result{}, classify(err, "setting the protected file share")
 	}
-	return ctrl.Result{}, r.readStatus(ctx, client, s, id)
+	return ctrl.Result{}, r.readStatus(ctx, client, s, id, false)
 }
 
 // ownerOrRecorded is the vault's ARM ID: from the recorded item ID when
@@ -375,7 +372,21 @@ func (r *VaultsProtectedFileShareReconciler) ownerOrRecorded(ctx context.Context
 	return r.ownerID(ctx, s)
 }
 
-func (r *VaultsProtectedFileShareReconciler) readStatus(ctx context.Context, client *outoftree.GenericClient, s *rsv.VaultsProtectedFileShare, id string) error {
+func (r *VaultsProtectedFileShareReconciler) fileShareBody(ctx context.Context, s *rsv.VaultsProtectedFileShare, accountID string) (*fileSharePut, error) {
+	var err error
+	body := &fileSharePut{Properties: fileSharePutProperties{ProtectedItemType: fileShareItemType, SourceResourceID: accountID}}
+	if s.Spec.PolicyReference != nil {
+		if body.Properties.PolicyID, err = r.resolve(ctx, s, s.Spec.PolicyReference, "policyReference"); err != nil {
+			return nil, err
+		}
+	}
+	if s.Spec.ProtectionState != nil {
+		body.Properties.ProtectionState = *s.Spec.ProtectionState
+	}
+	return body, nil
+}
+
+func (r *VaultsProtectedFileShareReconciler) readStatus(ctx context.Context, client *outoftree.GenericClient, s *rsv.VaultsProtectedFileShare, id string, observe bool) error {
 	current := &fileShareItem{}
 	if _, err := client.GetByID(ctx, id, rsv.APIVersion, current); err != nil {
 		if isNotFound(err) {
@@ -385,7 +396,14 @@ func (r *VaultsProtectedFileShareReconciler) readStatus(ctx context.Context, cli
 		return classify(err, "reading the protected file share")
 	}
 	writeFileShareStatus(s, current)
-	return nil
+	if !observe {
+		return nil
+	}
+	want, err := r.desiredShare(ctx, s)
+	if err != nil {
+		return err
+	}
+	return policy.Drifted(fileShareDiff(current, want)...)
 }
 
 func writeFileShareStatus(s *rsv.VaultsProtectedFileShare, current *fileShareItem) {
@@ -429,17 +447,56 @@ func (r *VaultsProtectedFileShareReconciler) Delete(ctx context.Context, log log
 // UpdateStatus reads the item; before its name is found there is nothing
 // to read.
 func (r *VaultsProtectedFileShareReconciler) UpdateStatus(ctx context.Context, _ logr.Logger, _ record.EventRecorder, obj genruntime.MetaObject, _ annotations.ResolvedReconcilePolicies) error {
+	return r.inspect(ctx, obj, false)
+}
+
+func (r *VaultsProtectedFileShareReconciler) Observe(ctx context.Context, _ logr.Logger, obj genruntime.MetaObject) error {
+	return r.inspect(ctx, obj, true)
+}
+
+func (r *VaultsProtectedFileShareReconciler) inspect(ctx context.Context, obj genruntime.MetaObject, observe bool) error {
 	s, err := asFileShare(obj)
 	if err != nil {
 		return err
 	}
 	id, ok := s.GetAnnotations()[genruntime.ResourceIDAnnotation]
 	if !ok || id == "" {
-		return nil
+		if !observe {
+			return nil
+		}
+		return r.observeShareByName(ctx, s)
 	}
 	client, err := r.connection(ctx, s, ResourceType, id)
 	if err != nil {
 		return err
 	}
-	return r.readStatus(ctx, client, s, id)
+	return r.readStatus(ctx, client, s, id, observe)
+}
+
+func (r *VaultsProtectedFileShareReconciler) observeShareByName(ctx context.Context, s *rsv.VaultsProtectedFileShare) error {
+	vaultID, err := r.ownerOrRecorded(ctx, s)
+	if err != nil {
+		return err
+	}
+	shareID, err := r.resolve(ctx, s, s.Spec.SourceResourceReference, "sourceResourceReference")
+	if err != nil {
+		return err
+	}
+	accountID, share, err := SplitFileShareID(shareID)
+	if err != nil {
+		return err
+	}
+	client, err := r.connection(ctx, s, ResourceType, vaultID)
+	if err != nil {
+		return err
+	}
+	items, err := listItems(ctx, client, vaultID, "backupProtectedItems")
+	if err != nil {
+		return classify(err, "listing the vault's protected items")
+	}
+	name := findShare(items, accountID, share)
+	if name == "" {
+		return policy.NotFound("the vault does not protect file share %q", share)
+	}
+	return r.readStatus(ctx, client, s, ItemID(vaultID, s.Spec.ContainerName, name), true)
 }

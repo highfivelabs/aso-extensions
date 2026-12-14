@@ -44,6 +44,7 @@ import (
 
 	st "github.com/highfivelabs/aso-extensions/apis/storage/v20260901"
 	"github.com/highfivelabs/aso-extensions/pkg/armraw"
+	krmpolicy "github.com/highfivelabs/aso-extensions/pkg/policy"
 )
 
 const (
@@ -248,10 +249,18 @@ func (r *ImmutabilityPolicyReconciler) read(ctx context.Context, c *armraw.Clien
 
 func locked(p *policy) bool { return p != nil && strings.EqualFold(p.Properties.State, stateLocked) }
 
-func settingsMatch(p *policy, spec *st.StorageAccountsBlobServicesContainersImmutabilityPolicy_Spec) bool {
-	return p.Properties.ImmutabilityPeriodSinceCreationInDays == spec.ImmutabilityPeriodSinceCreationInDays &&
-		p.Properties.AllowProtectedAppendWrites == spec.AllowProtectedAppendWrites &&
-		p.Properties.AllowProtectedAppendWritesAll == spec.AllowProtectedAppendWritesAll
+func settingsDiff(current *policy, spec *st.StorageAccountsBlobServicesContainersImmutabilityPolicy_Spec) []string {
+	var fields []string
+	if current.Properties.ImmutabilityPeriodSinceCreationInDays != spec.ImmutabilityPeriodSinceCreationInDays {
+		fields = append(fields, "spec.immutabilityPeriodSinceCreationInDays")
+	}
+	if current.Properties.AllowProtectedAppendWrites != spec.AllowProtectedAppendWrites {
+		fields = append(fields, "spec.allowProtectedAppendWrites")
+	}
+	if current.Properties.AllowProtectedAppendWritesAll != spec.AllowProtectedAppendWritesAll {
+		fields = append(fields, "spec.allowProtectedAppendWritesAll")
+	}
+	return fields
 }
 
 func (r *ImmutabilityPolicyReconciler) CreateOrUpdate(
@@ -280,7 +289,7 @@ func (r *ImmutabilityPolicyReconciler) CreateOrUpdate(
 	spec := &p.Spec
 
 	if !locked(current) {
-		if current == nil || !settingsMatch(current, spec) {
+		if current == nil || len(settingsDiff(current, spec)) > 0 {
 			etag := ""
 			if current != nil {
 				etag = current.Etag
@@ -295,7 +304,7 @@ func (r *ImmutabilityPolicyReconciler) CreateOrUpdate(
 				return ctrl.Result{}, armraw.Classify(err, "setting the immutability policy")
 			}
 		}
-		if spec.Locked && settingsMatch(current, spec) {
+		if spec.Locked && len(settingsDiff(current, spec)) == 0 {
 			log.V(0).Info("Locking the immutability policy (irreversible)", "id", id)
 			recorder.Eventf(p, corev1.EventTypeNormal, "Locking", "Locking the immutability policy %s; a locked policy cannot be unlocked, shortened or deleted", id)
 			if current, err = r.call(ctx, c, http.MethodPost, id+"/lock", current.Etag, nil); err != nil {
@@ -407,6 +416,14 @@ func (r *ImmutabilityPolicyReconciler) Delete(ctx context.Context, log logr.Logg
 
 // UpdateStatus reads the policy into the status (reconcile-policy skip).
 func (r *ImmutabilityPolicyReconciler) UpdateStatus(ctx context.Context, _ logr.Logger, _ record.EventRecorder, obj genruntime.MetaObject, _ annotations.ResolvedReconcilePolicies) error {
+	return r.inspect(ctx, obj, false)
+}
+
+func (r *ImmutabilityPolicyReconciler) Observe(ctx context.Context, _ logr.Logger, obj genruntime.MetaObject) error {
+	return r.inspect(ctx, obj, true)
+}
+
+func (r *ImmutabilityPolicyReconciler) inspect(ctx context.Context, obj genruntime.MetaObject, observe bool) error {
 	p, err := asPolicy(obj)
 	if err != nil {
 		return err
@@ -428,7 +445,14 @@ func (r *ImmutabilityPolicyReconciler) UpdateStatus(ctx context.Context, _ logr.
 		return conditions.NewReadyConditionImpactingError(err, conditions.ConditionSeverityWarning, conditions.ReasonAzureResourceNotFound)
 	}
 	writeStatus(p, current)
-	return nil
+	if !observe {
+		return nil
+	}
+	fields := settingsDiff(current, &p.Spec)
+	if locked(current) != p.Spec.Locked {
+		fields = append(fields, "spec.locked")
+	}
+	return krmpolicy.Drifted(fields...)
 }
 
 // resourceID is the ID recorded in the object's resource-id annotation.

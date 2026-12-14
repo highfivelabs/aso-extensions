@@ -337,6 +337,13 @@ ASO's namespace, and acts as exactly the Azure identity ASO would:
 | strict workload identity (`AZURE_WORKLOAD_IDENTITY_AUTH_MODE=strict`) | none: like ASO, it requests a token for `<namespace>/aso-workload` |
 | default (relaxed) workload identity | one federated credential on the managed identity, for `system:serviceaccount:azureserviceoperator-system:aso-extensions-manager` |
 
+For a tenant-only manager, pass `--disable-global-credential` and set
+`AZURE_WORKLOAD_IDENTITY_AUTH_MODE=strict`. The flag disables operator-wide
+fallback even when global credentials are configured. A resource without
+its own credential or its namespace's credential then fails reconciliation.
+Strict workload identity separately controls which service account supplies
+the token for workload-identity Secrets.
+
 `config/share-aso-identity` runs the manager as ASO's own service account
 instead, for quick trials; it then also holds all of ASO's Kubernetes
 rights. `docs/plan.md`, "Identity".
@@ -366,8 +373,8 @@ between slots"; `task test:slot-move` runs the move against the fakes.
 
 ### Moving a resource without writing to it
 
-The generated kinds take the `krm.hfl.dev/` annotations every High Five
-Labs extension shares, beside ASO's own `reconcile-policy`:
+The generated and hand-written kinds take the `krm.hfl.dev/` annotations
+beside ASO's own `reconcile-policy`:
 
 | Annotation | Values |
 | --- | --- |
@@ -378,7 +385,30 @@ A value it does not know sends nothing and holds the deletion (reason
 `InvalidAnnotation`). To move a resource: `pause` and `abandon` the old
 object and delete it; create the new one with `observe` and the same spec;
 when it is Ready, remove the annotation. Nothing is written to Azure at any
-step. See docs/plan.md, "Moving a resource between clusters".
+step when the resource's desired state can be read and already matches.
+See docs/plan.md, "Moving a resource between clusters".
+
+Database users publish `status.id` using the server FQDN and role name
+(PostgreSQL) or server FQDN, database and effective username (Azure SQL).
+Key Vault secrets and certificates publish a versionless data-plane URL
+in `status.resourceId`. Their existing `status.id` identifies the current
+version. Entra directory role assignments publish the Microsoft Graph
+assignment ID as `status.id`.
+
+Database passwords are write-only. A local user applies its password on
+creation and when the database target, referenced Kubernetes Secret
+revision or key changes. The first managed reconcile of an existing user without an
+applied revision also sets the password once. Keep the password in a
+dedicated Secret if changes to unrelated keys or metadata should not
+cause reapplication. Observation compares database grants and role
+settings and leaves the password alone.
+
+Before rolling back to a manager version that predates these annotations
+on hand-written kinds, set ASO's
+`serviceoperator.azure.com/reconcile-policy: skip` on objects that are
+paused or observed. For managed objects with `deletion-policy: abandon`,
+set ASO's `serviceoperator.azure.com/reconcile-policy: detach-on-delete`
+so the older manager leaves the Azure resource on deletion.
 
 ### Reading Secrets
 

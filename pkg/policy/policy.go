@@ -1,7 +1,7 @@
 // Copyright 2026 High Five Labs
 // SPDX-License-Identifier: Apache-2.0
 
-// Package policy is what the controller may do with a generated kind's
+// Package policy is what the controller may do with an extension kind's
 // resource while its object exists, and what deleting the object does: the
 // krm.hfl.dev/ annotations every High Five Labs extension shares, so a
 // resource can be moved from one object (or cluster) to another with no
@@ -26,6 +26,7 @@ package policy
 import (
 	"context"
 	"fmt"
+	"slices"
 
 	"github.com/go-logr/logr"
 	"github.com/rotisserie/eris"
@@ -134,14 +135,64 @@ func observed(diff []string) []string {
 // gives it the Differ.
 func Reconciler(inner *outoftree.AzureDeploymentReconciler) genruntime.Reconciler {
 	inner.Differ = Differ
-	return &reconciler{inner: inner}
+	return &reconciler{inner: inner, observe: func(ctx context.Context, log logr.Logger, recorder record.EventRecorder, obj genruntime.MetaObject) error {
+		result, err := inner.Observe(ctx, log, recorder, obj)
+		if err != nil {
+			return err
+		}
+		if !result.Found {
+			return NotFound("Azure has no %s", obj.GetAnnotations()[genruntime.ResourceIDAnnotation])
+		}
+		return Drifted(observed(result.Diff)...)
+	}}
+}
+
+// HandWrittenReconciler applies the same policies to a data-plane or custom
+// ARM reconciler. Observe reads status and reports drift without writing.
+type HandWrittenReconciler interface {
+	genruntime.Reconciler
+	Observe(context.Context, logr.Logger, genruntime.MetaObject) error
+}
+
+func HandWritten(inner HandWrittenReconciler) genruntime.Reconciler {
+	return &reconciler{inner: inner, observe: func(ctx context.Context, log logr.Logger, _ record.EventRecorder, obj genruntime.MetaObject) error {
+		return inner.Observe(ctx, log, obj)
+	}}
 }
 
 type reconciler struct {
-	inner *outoftree.AzureDeploymentReconciler
+	inner   genruntime.Reconciler
+	observe func(context.Context, logr.Logger, record.EventRecorder, genruntime.MetaObject) error
 }
 
 var _ genruntime.Reconciler = &reconciler{}
+
+// NotFound reports a missing observed resource.
+func NotFound(format string, args ...any) error {
+	return conditions.NewReadyConditionImpactingError(
+		eris.Errorf(format, args...), conditions.ConditionSeverityWarning, conditions.ReasonAzureResourceNotFound)
+}
+
+// Drifted reports differing field names without including their values.
+func Drifted(fields ...string) error {
+	if len(fields) == 0 {
+		return nil
+	}
+	fields = slices.Clone(fields)
+	slices.Sort(fields)
+	return conditions.NewReadyConditionImpactingError(
+		eris.Errorf("observed: Azure differs at these fields: %s", drift.Summary(fields, driftFieldsShown)),
+		conditions.ConditionSeverityWarning,
+		conditions.Reason{Name: ReasonDrifted, RetryClassification: retry.Slow})
+}
+
+func paused() error {
+	// An Info condition does not replace Ready True of the same generation.
+	return conditions.NewReadyConditionImpactingError(
+		eris.Errorf("%s is %s: nothing is sent to Azure", ReconcilePolicyAnnotation, Pause),
+		conditions.ConditionSeverityWarning,
+		conditions.Reason{Name: ReasonPaused, RetryClassification: retry.None})
+}
 
 func invalid(err error) error {
 	return conditions.NewReadyConditionImpactingError(err, conditions.ConditionSeverityError,
@@ -161,42 +212,12 @@ func (r *reconciler) CreateOrUpdate(
 	}
 	switch p.Reconcile {
 	case Pause:
-		return ctrl.Result{}, conditions.NewReadyConditionImpactingError(
-			eris.Errorf("%s is %s: nothing is sent to Azure", ReconcilePolicyAnnotation, Pause),
-			// Warning, not Info: an Info condition does not replace Ready
-			// True of the same generation (conditions.ShouldOverwrite).
-			conditions.ConditionSeverityWarning,
-			conditions.Reason{Name: ReasonPaused, RetryClassification: retry.None})
+		return ctrl.Result{}, paused()
 	case Observe:
-		return r.observe(ctx, log, eventRecorder, obj)
+		return ctrl.Result{}, r.observe(ctx, log, eventRecorder, obj)
 	default:
 		return r.inner.CreateOrUpdate(ctx, log, eventRecorder, obj, reconcilePolicies)
 	}
-}
-
-func (r *reconciler) observe(
-	ctx context.Context,
-	log logr.Logger,
-	eventRecorder record.EventRecorder,
-	obj genruntime.MetaObject,
-) (ctrl.Result, error) {
-	result, err := r.inner.Observe(ctx, log, eventRecorder, obj)
-	if err != nil {
-		return ctrl.Result{}, err
-	}
-	if !result.Found {
-		return ctrl.Result{}, conditions.NewReadyConditionImpactingError(
-			eris.Errorf("observed: Azure has no %s; nothing is created while %s is %s",
-				obj.GetAnnotations()[genruntime.ResourceIDAnnotation], ReconcilePolicyAnnotation, Observe),
-			conditions.ConditionSeverityWarning, conditions.ReasonAzureResourceNotFound)
-	}
-	if diff := observed(result.Diff); len(diff) > 0 {
-		return ctrl.Result{}, conditions.NewReadyConditionImpactingError(
-			eris.Errorf("observed: Azure holds these spec fields differently: %s", drift.Summary(diff, driftFieldsShown)),
-			conditions.ConditionSeverityWarning,
-			conditions.Reason{Name: ReasonDrifted, RetryClassification: retry.Slow})
-	}
-	return ctrl.Result{}, nil
 }
 
 func (r *reconciler) Delete(
@@ -227,6 +248,16 @@ func (r *reconciler) UpdateStatus(
 	obj genruntime.MetaObject,
 	reconcilePolicies annotations.ResolvedReconcilePolicies,
 ) error {
+	p, err := Read(obj)
+	if err != nil {
+		return invalid(err)
+	}
+	if p.Reconcile == Pause {
+		return paused()
+	}
+	if p.Reconcile == Observe {
+		return r.observe(ctx, log, eventRecorder, obj)
+	}
 	return r.inner.UpdateStatus(ctx, log, eventRecorder, obj, reconcilePolicies)
 }
 
