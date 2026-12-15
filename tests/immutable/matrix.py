@@ -222,7 +222,8 @@ def build():
     kv = obj("Vault", "keyvault", "v1api20230701", kv_name,
              {"location": LOCATION, "tags": dict(TAGS), "properties": {
                  "tenantId": os.environ["AZURE_TENANT_ID"], "sku": {"family": "A", "name": "standard"},
-                 "accessPolicies": [], "softDeleteRetentionInDays": 7, "enabledForDeployment": False}}, "2023-07-01")
+                 "enableRbacAuthorization": True, "softDeleteRetentionInDays": 7, "enabledForDeployment": False}},
+             "2023-07-01")
     case(kv, "in-place", "enabledForDeployment", {"properties": {"enabledForDeployment": True}}, True,
          path("properties", "enabledForDeployment"), {"properties": {"enabledForDeployment": False}})
     case(kv, "create-only (unmarked)", "softDeleteRetentionInDays", {"properties": {"softDeleteRetentionInDays": 30}},
