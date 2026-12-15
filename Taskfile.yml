@@ -156,6 +156,7 @@ tasks:
       - hack/check-spdx.sh
       - hack/test-operator-e2e-guard.sh
       - hack/test-upstream-check.sh
+      - hack/test-matrix-preamble.sh
       - hack/ci/test-lint-packages.sh
       - hack/ci/test-codeql-build.sh
       - python3 -B -m unittest discover -s tests/immutable

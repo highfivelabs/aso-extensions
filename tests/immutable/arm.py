@@ -3,6 +3,7 @@
 """Resource Manager for the mutation matrix (matrix.sh, matrix.py): the
 federated token, reads and writes, scrubbing and the cleanup sweep.
 
+    python3 arm.py guard       check only that this environment may start a run
     python3 arm.py assertion   print the federated token (never to a log)
     python3 arm.py preflight   check the target and that it can be read
     python3 arm.py sweep       delete what the runs made; fail if the live
@@ -233,6 +234,9 @@ def main():
     if why:
         print(f"matrix: {why}", file=sys.stderr)
         return 2
+    if cmd == "guard":
+        print("matrix: guard ok")
+        return 0
     if cmd == "assertion":
         print(assertion())
         return 0
@@ -245,7 +249,7 @@ def main():
         return 0
     if cmd == "sweep":
         return sweep()
-    print("usage: arm.py assertion | preflight | sweep", file=sys.stderr)
+    print("usage: arm.py guard | assertion | preflight | sweep", file=sys.stderr)
     return 2
 
 

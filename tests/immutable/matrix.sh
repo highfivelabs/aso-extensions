@@ -53,9 +53,13 @@ case "${MATRIX_MODE}" in
   live)
     [[ "${KEEP}" != 1 ]] || { echo "matrix: KEEP=1 is for the fake only" >&2; exit 2; }
     export MATRIX_GROUP="${MATRIX_GROUP:-rg-hfl-live-aso}"
-    : "${AZURE_TENANT_ID:?}" "${AZURE_CLIENT_ID:?}" "${AZURE_SUBSCRIPTION_ID:?}"
+    for v in AZURE_TENANT_ID AZURE_CLIENT_ID AZURE_SUBSCRIPTION_ID; do
+      [[ -n "${!v:-}" ]] || { echo "matrix: ${v} is not set (a live run needs the azure/login step first)" >&2; exit 2; }
+    done
     # Refuses anything but the workflow on main, before anything is built.
-    python3 -I -c 'import sys; sys.path.insert(0, "tests/immutable"); import arm; why = arm.refuse(); sys.exit(why and "matrix: " + why)'
+    # (arm.py guard prints why and exits 2. Not sys.exit(why): an empty why
+    # made that exit 1 with a blank line, BND-512.)
+    python3 -I tests/immutable/arm.py guard
     ;;
   *) echo "matrix: MATRIX_MODE is fake or live" >&2; exit 2 ;;
 esac
@@ -73,6 +77,8 @@ cleanup() {
   if [[ "${KEEP}" == 1 ]]; then echo "kept: KUBECONFIG=${work}/kubeconfig"; else rm -rf "${work}"; fi
 }
 trap cleanup EXIT
+# Under errexit a failing command would end the script with no word; say where.
+trap 'rc=$?; echo "matrix: line ${LINENO} failed (exit ${rc}): ${BASH_COMMAND}" >&2' ERR
 fail() { echo "FAIL: $*" >&2; exit 1; }
 ok() { echo "ok: $*"; }
 
