@@ -326,7 +326,7 @@ def cell(v):
 
 
 def table(records):
-    lines = ["| Kind | Class | Field | Admission | Object after | Cloud before → after | Outcome | After revert |",
+    lines = ["| Kind | Class | Field | Admission | Object after | Cloud before → after | Outcome | After revert: conditions, cloud value |",
              "| --- | --- | --- | --- | --- | --- | --- | --- |"]
     for r in records:
         if "failed" in r:
