@@ -790,10 +790,10 @@ Microsoft.DataBoxEdge,Microsoft.DataBoxEdge/dataBoxEdgeDevices/storageAccounts,4
 Microsoft.DataBoxEdge,Microsoft.DataBoxEdge/dataBoxEdgeDevices/storageAccounts/containers,1,,0,,0,1,false,spec_api=2023-12-01,1,0,0,1
 Microsoft.DataBoxEdge,Microsoft.DataBoxEdge/dataBoxEdgeDevices/triggers,4,,0,,0,4,false,spec_api=2023-12-01,4,0,0,4
 Microsoft.DataBoxEdge,Microsoft.DataBoxEdge/dataBoxEdgeDevices/users,4,,0,,0,4,false,spec_api=2023-12-01,4,0,0,4
-Microsoft.Databricks,Microsoft.Databricks/accessConnectors,5,,0,,0,5,false,spec_api=2026-01-01,5,0,0,5
-Microsoft.Databricks,Microsoft.Databricks/workspaces,67,,0,,0,67,false,spec_api=2026-01-01,67,0,0,67
-Microsoft.Databricks,Microsoft.Databricks/workspaces/privateEndpointConnections,5,,0,,0,5,false,spec_api=2026-01-01,5,0,0,5
-Microsoft.Databricks,Microsoft.Databricks/workspaces/virtualNetworkPeerings,8,,0,,0,8,false,spec_api=2026-01-01,8,0,0,8
+Microsoft.Databricks,Microsoft.Databricks/accessConnectors,5,,0,databricks.azure.hfl.dev/AccessConnector,4,1,false,spec_api=2026-01-01; ours_api=2026-01-01,5,0,4,1
+Microsoft.Databricks,Microsoft.Databricks/workspaces,67,,0,databricks.azure.hfl.dev/Workspace,63,4,false,spec_api=2026-01-01; ours_api=2026-01-01,67,0,63,4
+Microsoft.Databricks,Microsoft.Databricks/workspaces/privateEndpointConnections,5,,0,databricks.azure.hfl.dev/WorkspacesPrivateEndpointConnection,4,1,false,spec_api=2026-01-01; ours_api=2026-01-01,5,0,4,1
+Microsoft.Databricks,Microsoft.Databricks/workspaces/virtualNetworkPeerings,8,,0,databricks.azure.hfl.dev/WorkspacesVirtualNetworkPeering,8,0,false,spec_api=2026-01-01; ours_api=2026-01-01,8,0,8,0
 Microsoft.DataCatalog,Microsoft.DataCatalog/catalogs,11,,0,,0,11,false,spec_api=2016-03-30,11,0,0,11
 Microsoft.Datadog,Microsoft.Datadog/agreements,8,,0,,0,8,false,spec_api=2025-06-11,8,0,0,8
 Microsoft.Datadog,Microsoft.Datadog/monitors,18,,0,,0,18,false,spec_api=2025-06-11,18,0,0,18

@@ -90,6 +90,9 @@ import (
 	costmanagement_customizations "github.com/highfivelabs/aso-extensions/apis/arm/costmanagement/customizations"
 	costmanagement_v20260601 "github.com/highfivelabs/aso-extensions/apis/arm/costmanagement/v20260601"
 	costmanagement_v20260601s "github.com/highfivelabs/aso-extensions/apis/arm/costmanagement/v20260601/storage"
+	databricks_customizations "github.com/highfivelabs/aso-extensions/apis/arm/databricks/customizations"
+	databricks_v20260101 "github.com/highfivelabs/aso-extensions/apis/arm/databricks/v20260101"
+	databricks_v20260101s "github.com/highfivelabs/aso-extensions/apis/arm/databricks/v20260101/storage"
 	datafactory_customizations "github.com/highfivelabs/aso-extensions/apis/arm/datafactory/customizations"
 	datafactory_v20180601 "github.com/highfivelabs/aso-extensions/apis/arm/datafactory/v20180601"
 	datafactory_v20180601s "github.com/highfivelabs/aso-extensions/apis/arm/datafactory/v20180601/storage"
@@ -1525,6 +1528,10 @@ func getKnownStorageTypes() []*registration.StorageType {
 	})
 	result = append(result, &registration.StorageType{Obj: new(costmanagement_v20260601.ScheduledAction)})
 	result = append(result, &registration.StorageType{Obj: new(costmanagement_v20260601.Setting)})
+	result = append(result, &registration.StorageType{Obj: new(databricks_v20260101.AccessConnector)})
+	result = append(result, &registration.StorageType{Obj: new(databricks_v20260101.Workspace)})
+	result = append(result, &registration.StorageType{Obj: new(databricks_v20260101.WorkspacesPrivateEndpointConnection)})
+	result = append(result, &registration.StorageType{Obj: new(databricks_v20260101.WorkspacesVirtualNetworkPeering)})
 	result = append(result, &registration.StorageType{Obj: new(datafactory_v20180601.FactoriesAdfcdc)})
 	result = append(result, &registration.StorageType{Obj: new(datafactory_v20180601.FactoriesCredential)})
 	result = append(result, &registration.StorageType{Obj: new(datafactory_v20180601.FactoriesDataflow)})
@@ -5286,6 +5293,18 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(costmanagement_v20260601s.Setting)})
 	result = append(
 		result,
+		&registration.KnownType{Obj: new(databricks_v20260101.AccessConnector)},
+		&registration.KnownType{Obj: new(databricks_v20260101.Workspace)},
+		&registration.KnownType{Obj: new(databricks_v20260101.WorkspacesPrivateEndpointConnection)},
+		&registration.KnownType{Obj: new(databricks_v20260101.WorkspacesVirtualNetworkPeering)})
+	result = append(
+		result,
+		&registration.KnownType{Obj: new(databricks_v20260101s.AccessConnector)},
+		&registration.KnownType{Obj: new(databricks_v20260101s.Workspace)},
+		&registration.KnownType{Obj: new(databricks_v20260101s.WorkspacesPrivateEndpointConnection)},
+		&registration.KnownType{Obj: new(databricks_v20260101s.WorkspacesVirtualNetworkPeering)})
+	result = append(
+		result,
 		&registration.KnownType{Obj: new(datafactory_v20180601.FactoriesAdfcdc)},
 		&registration.KnownType{Obj: new(datafactory_v20180601.FactoriesCredential)},
 		&registration.KnownType{Obj: new(datafactory_v20180601.FactoriesDataflow)},
@@ -6647,6 +6666,8 @@ func createScheme() *runtime.Scheme {
 	_ = containerservice_v20260601s.AddToScheme(scheme)
 	_ = costmanagement_v20260601.AddToScheme(scheme)
 	_ = costmanagement_v20260601s.AddToScheme(scheme)
+	_ = databricks_v20260101.AddToScheme(scheme)
+	_ = databricks_v20260101s.AddToScheme(scheme)
 	_ = datafactory_v20180601.AddToScheme(scheme)
 	_ = datafactory_v20180601s.AddToScheme(scheme)
 	_ = dataprotection_v20260701.AddToScheme(scheme)
@@ -7007,6 +7028,10 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &costmanagement_customizations.ExportExtension{})
 	result = append(result, &costmanagement_customizations.ScheduledActionExtension{})
 	result = append(result, &costmanagement_customizations.SettingExtension{})
+	result = append(result, &databricks_customizations.AccessConnectorExtension{})
+	result = append(result, &databricks_customizations.WorkspaceExtension{})
+	result = append(result, &databricks_customizations.WorkspacesPrivateEndpointConnectionExtension{})
+	result = append(result, &databricks_customizations.WorkspacesVirtualNetworkPeeringExtension{})
 	result = append(result, &datafactory_customizations.FactoriesAdfcdcExtension{})
 	result = append(result, &datafactory_customizations.FactoriesCredentialExtension{})
 	result = append(result, &datafactory_customizations.FactoriesDataflowExtension{})
