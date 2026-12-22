@@ -51,6 +51,7 @@ rules:
   - policyinsights.azure.hfl.dev
   - purview.azure.hfl.dev
   - recoveryservices.azure.hfl.dev
+  - relay.azure.hfl.dev
   - resources.azure.hfl.dev
   - security.azure.hfl.dev
   - securityinsights.azure.hfl.dev
@@ -109,6 +110,7 @@ rules:
   - policyinsights.azure.hfl.dev
   - purview.azure.hfl.dev
   - recoveryservices.azure.hfl.dev
+  - relay.azure.hfl.dev
   - resources.azure.hfl.dev
   - security.azure.hfl.dev
   - securityinsights.azure.hfl.dev

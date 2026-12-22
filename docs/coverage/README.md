@@ -337,17 +337,17 @@ Generated; these cannot drift from the data.
 
 **Denominator.** 414 spec sets (303 with a stable version, 111 preview-only) were read through 1932 files: 2,424 resources in 280 services, 43,369 attributes. 330 of the resources are at a preview version only (no stable version of that file exists); 41 have no request body and so no attributes.
 
-**Result**, each field once ("Distinct attributes"): 32,589 attributes; official 5,400 (16.6%) in 299 resources; ours beyond official 6,492 (19.9%) in 718 further resources; uncovered 20,697 (63.5%).
+**Result**, each field once ("Distinct attributes"): 32,589 attributes; official 5,400 (16.6%) in 299 resources; ours beyond official 6,513 (20.0%) in 726 further resources; uncovered 20,676 (63.4%).
 
-**Per path** (one per row of `attributes.csv`): official 7,120 attributes (16.4%); ours beyond official 9,813 (22.6%); uncovered 26,436 (61.0%).
+**Per path** (one per row of `attributes.csv`): official 7,120 attributes (16.4%); ours beyond official 9,836 (22.7%); uncovered 26,413 (60.9%).
 
 **ASO.** 299 kinds in 47 API groups, read from their API types (the Go types the CRDs are generated from) and ARM wire types, one per ARM type, at the newest stable version ASO has. 299 are resources in the denominator; **unmapped: 0** (an ASO kind whose ARM type no spec read here has). In 166 of the 299 matched resources ASO's API version is not the version of the denominator (it lags, or in a few cases leads); for those the attributes are compared with the ASO version's own, so what only the newer version added counts as uncovered.
 
 **Older spec versions.** 0 resource types that ASO or we cover are not in the latest version of their spec file and were read from an older one (`not-in-latest-spec-version` in `notes`).
 
-**Tiers.** tier 1 has 17 services, 4,344 attributes, 45.4% covered by official and 34.9% more by ours; tier 2 has 18 services, 5,950 attributes, 32.6% covered by official and 50.9% more by ours; tier 3 has 245 services, 22,295 attributes, 6.7% covered by official and 8.7% more by ours.
+**Tiers.** tier 1 has 17 services, 4,344 attributes, 45.4% covered by official and 34.9% more by ours; tier 2 has 18 services, 5,950 attributes, 32.6% covered by official and 50.9% more by ours; tier 3 has 245 services, 22,295 attributes, 6.7% covered by official and 8.8% more by ours.
 
-**Categories.** platform-foundation has 18 services, 246 resources, 3,147 attributes, 47.3% covered by official and 41.0% more by ours; security-adjacent has 7 services, 93 resources, 999 attributes, 9.0% covered by official and 83.8% more by ours; application has 35 services, 823 resources, 9,670 attributes, 38.3% covered by official and 39.7% more by ours; other has 230 services, 1262 resources, 18,773 attributes, 0.6% covered by official and 2.8% more by ours.
+**Categories.** platform-foundation has 18 services, 246 resources, 3,147 attributes, 47.3% covered by official and 41.0% more by ours; security-adjacent has 7 services, 93 resources, 999 attributes, 9.0% covered by official and 83.8% more by ours; application has 35 services, 823 resources, 9,670 attributes, 38.3% covered by official and 39.7% more by ours; other has 230 services, 1262 resources, 18,773 attributes, 0.6% covered by official and 2.9% more by ours.
 
 **Ours.**
 
@@ -917,6 +917,14 @@ Generated; these cannot drift from the data.
 | `recoveryservices.azure.hfl.dev/VaultsReplicationRecoveryServicesProvider` | `Microsoft.RecoveryServices/vaults/replicationFabrics/replicationRecoveryServicesProviders` | ARM wire type of the generated kind (`apis/arm`) |
 | `recoveryservices.azure.hfl.dev/VaultsReplicationVaultSetting` | `Microsoft.RecoveryServices/vaults/replicationVaultSettings` | ARM wire type of the generated kind (`apis/arm`) |
 | `recoveryservices.azure.hfl.dev/VaultsReplicationvCenter` | `Microsoft.RecoveryServices/vaults/replicationFabrics/replicationvCenters` | ARM wire type of the generated kind (`apis/arm`) |
+| `relay.azure.hfl.dev/Namespace` | `Microsoft.Relay/namespaces` | ARM wire type of the generated kind (`apis/arm`) |
+| `relay.azure.hfl.dev/NamespacesAuthorizationRule` | `Microsoft.Relay/namespaces/authorizationRules` | ARM wire type of the generated kind (`apis/arm`) |
+| `relay.azure.hfl.dev/NamespacesHybridConnection` | `Microsoft.Relay/namespaces/hybridConnections` | ARM wire type of the generated kind (`apis/arm`) |
+| `relay.azure.hfl.dev/NamespacesHybridConnectionsAuthorizationRule` | `Microsoft.Relay/namespaces/hybridConnections/authorizationRules` | ARM wire type of the generated kind (`apis/arm`) |
+| `relay.azure.hfl.dev/NamespacesNetworkRuleSet` | `Microsoft.Relay/namespaces/networkRuleSets` | ARM wire type of the generated kind (`apis/arm`) |
+| `relay.azure.hfl.dev/NamespacesPrivateEndpointConnection` | `Microsoft.Relay/namespaces/privateEndpointConnections` | ARM wire type of the generated kind (`apis/arm`) |
+| `relay.azure.hfl.dev/NamespacesWcfRelay` | `Microsoft.Relay/namespaces/wcfRelays` | ARM wire type of the generated kind (`apis/arm`) |
+| `relay.azure.hfl.dev/NamespacesWcfRelaysAuthorizationRule` | `Microsoft.Relay/namespaces/wcfRelays/authorizationRules` | ARM wire type of the generated kind (`apis/arm`) |
 | `resources.azure.hfl.dev/DeploymentScript` | `Microsoft.Resources/deploymentScripts` | ARM wire type of the generated kind (`apis/arm`) |
 | `resources.azure.hfl.dev/DeploymentStack` | `Microsoft.Resources/deploymentStacks` | ARM wire type of the generated kind (`apis/arm`) |
 | `resources.azure.hfl.dev/TagSet` | `Microsoft.Resources/tags` | ARM wire type of the generated kind (`apis/arm`) |

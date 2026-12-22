@@ -66,3 +66,4 @@ specification/synapse
 specification/machinelearningservices
 specification/netapp
 specification/databricks
+specification/relay
