@@ -1,13 +1,10 @@
 # Copyright 2026 High Five Labs
 # SPDX-License-Identifier: Apache-2.0
 #
-# Originally rendered by highfivelabs/krm-ci ci/krm/sync.py from
-# ci/krm/callers/; extended locally with the lint-packages job (HFL-1247) so
-# pull requests pass only changed root-module Go packages to krm-ci's
-# golangci-lint step while pushes to main still lint ./... (and
-# lint-weekly.yml lints ./... weekly with a 90-minute timeout). Fold into
-# krm-ci once it supports changed-package linting natively.
-# Branch protection requires the `krm / ci` status.
+# Rendered by highfivelabs/krm-ci ci/krm/sync.py from ci/krm/callers/; do
+# not edit here (change krm-ci's ci/krm/repos.toml or the template, then
+# sync). The checks themselves are krm-ci's krm-ci.yml (docs/krm-ci.md).
+# Branch protection requires the `ci` status.
 name: hfl-ci
 
 on:
@@ -23,52 +20,13 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
-  lint-packages:
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    permissions:
-      contents: read
-    outputs:
-      golangci: ${{ steps.select.outputs.golangci }}
-      go-packages: ${{ steps.select.outputs.go-packages }}
-    steps:
-      - if: github.event_name == 'pull_request'
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          fetch-depth: 0
-          persist-credentials: false
-      - id: select
-        env:
-          EVENT: ${{ github.event_name }}
-          BASE: ${{ github.event.pull_request.base.sha }}
-          HEAD: ${{ github.event.pull_request.head.sha }}
-        run: |
-          set -euo pipefail
-          if [[ "${EVENT}" != "pull_request" ]]; then
-            echo "golangci=true" >> "${GITHUB_OUTPUT}"
-            echo "go-packages=./..." >> "${GITHUB_OUTPUT}"
-            echo "lint-packages: ${EVENT}; linting ./..."
-            exit 0
-          fi
-          pkgs="$(hack/ci/lint-packages.sh "${BASE}" "${HEAD}")"
-          if [[ -z "${pkgs}" ]]; then
-            echo "golangci=false" >> "${GITHUB_OUTPUT}"
-            echo "go-packages=./..." >> "${GITHUB_OUTPUT}"
-            echo "lint-packages: no root-module Go packages changed; skipping golangci-lint"
-          else
-            echo "golangci=true" >> "${GITHUB_OUTPUT}"
-            echo "go-packages=${pkgs}" >> "${GITHUB_OUTPUT}"
-            echo "lint-packages: ${pkgs}"
-          fi
-
   krm:
-    needs: [lint-packages]
-    uses: highfivelabs/krm-ci/.github/workflows/krm-ci.yml@035961e8da64732a17977ae824d8bef821213fa7 # v1.9.0
+    uses: highfivelabs/krm-ci/.github/workflows/krm-ci.yml@5408a1803362e9eac09258d0e182417c74e88557 # v1.10.0
     permissions:
       contents: read
       statuses: read
     with:
-      ci-ref: 035961e8da64732a17977ae824d8bef821213fa7
+      ci-ref: 5408a1803362e9eac09258d0e182417c74e88557
       setup-command: ""
       lint-setup-command: "task upstream"
       check-command: "hack/ci/pr.sh check"
@@ -79,8 +37,6 @@ jobs:
       timeout-minutes: 90
       sibling-repo: ""
       sibling-ref: ""
-      golangci: ${{ needs.lint-packages.outputs.golangci == 'true' }}
-      go-packages: ${{ needs.lint-packages.outputs.go-packages }}
       licenses-packages: "./cmd/manager"
       govulncheck-packages: "./cmd/manager"
       test-shards: 1
