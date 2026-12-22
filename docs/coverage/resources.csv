@@ -1867,14 +1867,14 @@ Microsoft.RedHatOpenShift,Microsoft.RedHatOpenShift/hcpOpenShiftClusters/nodePoo
 Microsoft.RedHatOpenShift,Microsoft.RedHatOpenShift/openShiftClusters,34,redhatopenshift.azure.com/OpenShiftCluster,28,,0,6,false,spec_api=2025-07-25; official_api=2023-11-22; official-api-differs-from-spec,34,28,0,6
 Microsoft.Relationships,Microsoft.Relationships/dependencyOf,2,,0,,0,2,false,spec_api=2026-08-01,2,0,0,2
 Microsoft.Relationships,Microsoft.Relationships/serviceGroupMember,2,,0,,0,2,false,spec_api=2026-08-01,2,0,0,2
-Microsoft.Relay,Microsoft.Relay/namespaces,10,,0,,0,10,false,spec_api=2026-01-01; embedded-child=Microsoft.Relay/namespaces/privateEndpointConnections:4,6,0,0,6
-Microsoft.Relay,Microsoft.Relay/namespaces/authorizationRules,1,,0,,0,1,false,spec_api=2026-01-01,1,0,0,1
-Microsoft.Relay,Microsoft.Relay/namespaces/hybridConnections,2,,0,,0,2,false,spec_api=2026-01-01,2,0,0,2
-Microsoft.Relay,Microsoft.Relay/namespaces/hybridConnections/authorizationRules,1,,0,,0,1,false,spec_api=2026-01-01,0,0,0,0
-Microsoft.Relay,Microsoft.Relay/namespaces/networkRuleSets,5,,0,,0,5,false,spec_api=2026-01-01,5,0,0,5
-Microsoft.Relay,Microsoft.Relay/namespaces/privateEndpointConnections,4,,0,,0,4,false,spec_api=2026-01-01,4,0,0,4
-Microsoft.Relay,Microsoft.Relay/namespaces/wcfRelays,4,,0,,0,4,false,spec_api=2026-01-01,4,0,0,4
-Microsoft.Relay,Microsoft.Relay/namespaces/wcfRelays/authorizationRules,1,,0,,0,1,false,spec_api=2026-01-01,0,0,0,0
+Microsoft.Relay,Microsoft.Relay/namespaces,10,,0,relay.azure.hfl.dev/Namespace,6,4,false,spec_api=2026-01-01; ours_api=2026-01-01; embedded-child=Microsoft.Relay/namespaces/privateEndpointConnections:4,6,0,6,0
+Microsoft.Relay,Microsoft.Relay/namespaces/authorizationRules,1,,0,relay.azure.hfl.dev/NamespacesAuthorizationRule,1,0,false,spec_api=2026-01-01; ours_api=2026-01-01,1,0,1,0
+Microsoft.Relay,Microsoft.Relay/namespaces/hybridConnections,2,,0,relay.azure.hfl.dev/NamespacesHybridConnection,2,0,false,spec_api=2026-01-01; ours_api=2026-01-01,2,0,2,0
+Microsoft.Relay,Microsoft.Relay/namespaces/hybridConnections/authorizationRules,1,,0,relay.azure.hfl.dev/NamespacesHybridConnectionsAuthorizationRule,1,0,false,spec_api=2026-01-01; ours_api=2026-01-01,0,0,0,0
+Microsoft.Relay,Microsoft.Relay/namespaces/networkRuleSets,5,,0,relay.azure.hfl.dev/NamespacesNetworkRuleSet,5,0,false,spec_api=2026-01-01; ours_api=2026-01-01,5,0,5,0
+Microsoft.Relay,Microsoft.Relay/namespaces/privateEndpointConnections,4,,0,relay.azure.hfl.dev/NamespacesPrivateEndpointConnection,4,0,false,spec_api=2026-01-01; ours_api=2026-01-01,4,0,4,0
+Microsoft.Relay,Microsoft.Relay/namespaces/wcfRelays,4,,0,relay.azure.hfl.dev/NamespacesWcfRelay,4,0,false,spec_api=2026-01-01; ours_api=2026-01-01,4,0,4,0
+Microsoft.Relay,Microsoft.Relay/namespaces/wcfRelays/authorizationRules,1,,0,relay.azure.hfl.dev/NamespacesWcfRelaysAuthorizationRule,1,0,false,spec_api=2026-01-01; ours_api=2026-01-01,0,0,0,0
 Microsoft.ResourceConnector,Microsoft.ResourceConnector/appliances,7,,0,,0,7,false,spec_api=2022-10-27,7,0,0,7
 Microsoft.ResourceGraph,Microsoft.ResourceGraph/offerings,8,,0,,0,8,false,spec_api=2026-05-01-preview; spec-preview-only,8,0,0,8
 Microsoft.ResourceGraph,Microsoft.ResourceGraph/offerings/ontologies,7,,0,,0,7,false,spec_api=2026-05-01-preview; spec-preview-only,7,0,0,7

@@ -211,6 +211,9 @@ import (
 	recoveryservices_customizations "github.com/highfivelabs/aso-extensions/apis/arm/recoveryservices/customizations"
 	recoveryservices_v20260701 "github.com/highfivelabs/aso-extensions/apis/arm/recoveryservices/v20260701"
 	recoveryservices_v20260701s "github.com/highfivelabs/aso-extensions/apis/arm/recoveryservices/v20260701/storage"
+	relay_customizations "github.com/highfivelabs/aso-extensions/apis/arm/relay/customizations"
+	relay_v20260101 "github.com/highfivelabs/aso-extensions/apis/arm/relay/v20260101"
+	relay_v20260101s "github.com/highfivelabs/aso-extensions/apis/arm/relay/v20260101/storage"
 	resources_customizations "github.com/highfivelabs/aso-extensions/apis/arm/resources/customizations"
 	resources_v20220201 "github.com/highfivelabs/aso-extensions/apis/arm/resources/v20220201"
 	resources_v20220201s "github.com/highfivelabs/aso-extensions/apis/arm/resources/v20220201/storage"
@@ -3576,6 +3579,14 @@ func getKnownStorageTypes() []*registration.StorageType {
 	result = append(result, &registration.StorageType{Obj: new(recoveryservices_v20260701.VaultsReplicationRecoveryServicesProvider)})
 	result = append(result, &registration.StorageType{Obj: new(recoveryservices_v20260701.VaultsReplicationVaultSetting)})
 	result = append(result, &registration.StorageType{Obj: new(recoveryservices_v20260701.VaultsReplicationvCenter)})
+	result = append(result, &registration.StorageType{Obj: new(relay_v20260101.Namespace)})
+	result = append(result, &registration.StorageType{Obj: new(relay_v20260101.NamespacesAuthorizationRule)})
+	result = append(result, &registration.StorageType{Obj: new(relay_v20260101.NamespacesHybridConnection)})
+	result = append(result, &registration.StorageType{Obj: new(relay_v20260101.NamespacesHybridConnectionsAuthorizationRule)})
+	result = append(result, &registration.StorageType{Obj: new(relay_v20260101.NamespacesNetworkRuleSet)})
+	result = append(result, &registration.StorageType{Obj: new(relay_v20260101.NamespacesPrivateEndpointConnection)})
+	result = append(result, &registration.StorageType{Obj: new(relay_v20260101.NamespacesWcfRelay)})
+	result = append(result, &registration.StorageType{Obj: new(relay_v20260101.NamespacesWcfRelaysAuthorizationRule)})
 	result = append(result, &registration.StorageType{Obj: new(resources_v20220201.TemplateSpec)})
 	result = append(result, &registration.StorageType{Obj: new(resources_v20220201.TemplateSpecsVersion)})
 	result = append(result, &registration.StorageType{
@@ -6109,6 +6120,26 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(recoveryservices_v20260701s.VaultsReplicationRecoveryServicesProvider)},
 		&registration.KnownType{Obj: new(recoveryservices_v20260701s.VaultsReplicationVaultSetting)},
 		&registration.KnownType{Obj: new(recoveryservices_v20260701s.VaultsReplicationvCenter)})
+	result = append(
+		result,
+		&registration.KnownType{Obj: new(relay_v20260101.Namespace)},
+		&registration.KnownType{Obj: new(relay_v20260101.NamespacesAuthorizationRule)},
+		&registration.KnownType{Obj: new(relay_v20260101.NamespacesHybridConnection)},
+		&registration.KnownType{Obj: new(relay_v20260101.NamespacesHybridConnectionsAuthorizationRule)},
+		&registration.KnownType{Obj: new(relay_v20260101.NamespacesNetworkRuleSet)},
+		&registration.KnownType{Obj: new(relay_v20260101.NamespacesPrivateEndpointConnection)},
+		&registration.KnownType{Obj: new(relay_v20260101.NamespacesWcfRelay)},
+		&registration.KnownType{Obj: new(relay_v20260101.NamespacesWcfRelaysAuthorizationRule)})
+	result = append(
+		result,
+		&registration.KnownType{Obj: new(relay_v20260101s.Namespace)},
+		&registration.KnownType{Obj: new(relay_v20260101s.NamespacesAuthorizationRule)},
+		&registration.KnownType{Obj: new(relay_v20260101s.NamespacesHybridConnection)},
+		&registration.KnownType{Obj: new(relay_v20260101s.NamespacesHybridConnectionsAuthorizationRule)},
+		&registration.KnownType{Obj: new(relay_v20260101s.NamespacesNetworkRuleSet)},
+		&registration.KnownType{Obj: new(relay_v20260101s.NamespacesPrivateEndpointConnection)},
+		&registration.KnownType{Obj: new(relay_v20260101s.NamespacesWcfRelay)},
+		&registration.KnownType{Obj: new(relay_v20260101s.NamespacesWcfRelaysAuthorizationRule)})
 	result = append(result, &registration.KnownType{Obj: new(resources_v20220201.TemplateSpec)}, &registration.KnownType{Obj: new(resources_v20220201.TemplateSpecsVersion)})
 	result = append(result, &registration.KnownType{Obj: new(resources_v20220201s.TemplateSpec)}, &registration.KnownType{Obj: new(resources_v20220201s.TemplateSpecsVersion)})
 	result = append(result, &registration.KnownType{Obj: new(resources_v20230801.DeploymentScript)})
@@ -6758,6 +6789,8 @@ func createScheme() *runtime.Scheme {
 	_ = purview_v20211201s.AddToScheme(scheme)
 	_ = recoveryservices_v20260701.AddToScheme(scheme)
 	_ = recoveryservices_v20260701s.AddToScheme(scheme)
+	_ = relay_v20260101.AddToScheme(scheme)
+	_ = relay_v20260101s.AddToScheme(scheme)
 	_ = resources_v20220201.AddToScheme(scheme)
 	_ = resources_v20220201s.AddToScheme(scheme)
 	_ = resources_v20230801.AddToScheme(scheme)
@@ -7398,6 +7431,14 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &recoveryservices_customizations.VaultsReplicationRecoveryServicesProviderExtension{})
 	result = append(result, &recoveryservices_customizations.VaultsReplicationVaultSettingExtension{})
 	result = append(result, &recoveryservices_customizations.VaultsReplicationvCenterExtension{})
+	result = append(result, &relay_customizations.NamespaceExtension{})
+	result = append(result, &relay_customizations.NamespacesAuthorizationRuleExtension{})
+	result = append(result, &relay_customizations.NamespacesHybridConnectionExtension{})
+	result = append(result, &relay_customizations.NamespacesHybridConnectionsAuthorizationRuleExtension{})
+	result = append(result, &relay_customizations.NamespacesNetworkRuleSetExtension{})
+	result = append(result, &relay_customizations.NamespacesPrivateEndpointConnectionExtension{})
+	result = append(result, &relay_customizations.NamespacesWcfRelayExtension{})
+	result = append(result, &relay_customizations.NamespacesWcfRelaysAuthorizationRuleExtension{})
 	result = append(result, &resources_customizations.DeploymentScriptExtension{})
 	result = append(result, &resources_customizations.DeploymentStackExtension{})
 	result = append(result, &resources_customizations.TagSetExtension{})

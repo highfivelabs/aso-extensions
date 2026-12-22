@@ -963,6 +963,37 @@
   ]
  },
  {
+  "group": "relay.azure.hfl.dev",
+  "version": "v20260101",
+  "kind": "Namespace",
+  "example": "relay/v1beta1/eventrelaynamespace",
+  "at": "examples/relay/cluster/v1beta1/eventrelaynamespace.yaml",
+  "slice": "hack/upjet/provider-upjet-azure.json:41801",
+  "spec": {
+   "sku": {
+    "name": "Standard"
+   }
+  },
+  "dropped": [
+   "location"
+  ]
+ },
+ {
+  "group": "relay.azure.hfl.dev",
+  "version": "v20260101",
+  "kind": "NamespacesHybridConnection",
+  "example": "relay/v1beta1/hybridconnection",
+  "at": "examples/relay/cluster/v1beta1/hybridconnection.yaml",
+  "slice": "hack/upjet/provider-upjet-azure.json:41968",
+  "spec": {
+   "requiresClientAuthorization": false,
+   "userMetadata": "testmetadata"
+  },
+  "dropped": [
+   "name"
+  ]
+ },
+ {
   "group": "securityinsights.azure.hfl.dev",
   "version": "v20250901",
   "kind": "AutomationRule",

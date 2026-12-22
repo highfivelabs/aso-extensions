@@ -559,6 +559,14 @@ recoveryservices.azure.hfl.dev/VaultsReplicationRecoveryPlan,Microsoft.RecoveryS
 recoveryservices.azure.hfl.dev/VaultsReplicationRecoveryServicesProvider,Microsoft.RecoveryServices/vaults/replicationFabrics/replicationRecoveryServicesProviders,conformance,,no Upjet resource,,,,,,,,
 recoveryservices.azure.hfl.dev/VaultsReplicationVaultSetting,Microsoft.RecoveryServices/vaults/replicationVaultSettings,conformance,,no Upjet resource,,,,,,,,
 recoveryservices.azure.hfl.dev/VaultsReplicationvCenter,Microsoft.RecoveryServices/vaults/replicationFabrics/replicationvCenters,conformance,,no Upjet resource,,,,,,,,
+relay.azure.hfl.dev/Namespace,Microsoft.Relay/namespaces,conformance,azurerm_relay_namespace,true,0,1,0,0,0,1,1,agrees
+relay.azure.hfl.dev/NamespacesAuthorizationRule,Microsoft.Relay/namespaces/authorizationRules,conformance,azurerm_relay_namespace_authorization_rule,true,0,2,0,0,0,1,0,agrees
+relay.azure.hfl.dev/NamespacesHybridConnection,Microsoft.Relay/namespaces/hybridConnections,conformance,azurerm_relay_hybrid_connection,true,0,2,0,0,0,1,1,n/a (provider)
+relay.azure.hfl.dev/NamespacesHybridConnectionsAuthorizationRule,Microsoft.Relay/namespaces/hybridConnections/authorizationRules,conformance,azurerm_relay_hybrid_connection_authorization_rule,true,0,3,0,0,0,1,0,agrees
+relay.azure.hfl.dev/NamespacesNetworkRuleSet,Microsoft.Relay/namespaces/networkRuleSets,conformance,,no Upjet resource,,,,,,,,
+relay.azure.hfl.dev/NamespacesPrivateEndpointConnection,Microsoft.Relay/namespaces/privateEndpointConnections,conformance,,no Upjet resource,,,,,,,,
+relay.azure.hfl.dev/NamespacesWcfRelay,Microsoft.Relay/namespaces/wcfRelays,conformance,,no Upjet resource,,,,,,,,
+relay.azure.hfl.dev/NamespacesWcfRelaysAuthorizationRule,Microsoft.Relay/namespaces/wcfRelays/authorizationRules,conformance,,no Upjet resource,,,,,,,,
 resources.azure.hfl.dev/DeploymentScript,Microsoft.Resources/deploymentScripts,conformance,azurerm_resource_deployment_script_azure_cli;azurerm_resource_deployment_script_azure_power_shell,true,2,2,0,0,0,2,0,n/a (provider)
 resources.azure.hfl.dev/DeploymentStack,Microsoft.Resources/deploymentStacks,conformance,,no Upjet resource,,,,,,,,
 resources.azure.hfl.dev/TagSet,Microsoft.Resources/tags,conformance,,no Upjet resource,,,,,,,,
