@@ -30,7 +30,9 @@ func TestRelayNamespace(t *testing.T) {
 	armFake.AddResource(nsID + "/privateEndpointConnections/pe-conn")
 
 	meta := func(name string) metav1.ObjectMeta { return metav1.ObjectMeta{Namespace: ns, Name: name} }
-	owner := func(name string) *genruntime.KnownResourceReference { return &genruntime.KnownResourceReference{Name: name} }
+	owner := func(name string) *genruntime.KnownResourceReference {
+		return &genruntime.KnownResourceReference{Name: name}
+	}
 	rights := []relay.AccessRights{relay.AccessRights_Listen, relay.AccessRights_Send}
 
 	objs := []struct {
