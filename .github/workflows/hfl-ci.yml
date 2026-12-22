@@ -20,7 +20,46 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
+  lint-packages:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    outputs:
+      golangci: ${{ steps.select.outputs.golangci }}
+      go-packages: ${{ steps.select.outputs.go-packages }}
+    steps:
+      - if: github.event_name == 'pull_request'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - id: select
+        env:
+          EVENT: ${{ github.event_name }}
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+          if [[ "${EVENT}" != "pull_request" ]]; then
+            echo "golangci=true" >> "${GITHUB_OUTPUT}"
+            echo "go-packages=./..." >> "${GITHUB_OUTPUT}"
+            echo "lint-packages: ${EVENT}; linting ./..."
+            exit 0
+          fi
+          pkgs="$(hack/ci/lint-packages.sh "${BASE}" "${HEAD}")"
+          if [[ -z "${pkgs}" ]]; then
+            echo "golangci=false" >> "${GITHUB_OUTPUT}"
+            echo "go-packages=./..." >> "${GITHUB_OUTPUT}"
+            echo "lint-packages: no root-module Go packages changed; skipping golangci-lint"
+          else
+            echo "golangci=true" >> "${GITHUB_OUTPUT}"
+            echo "go-packages=${pkgs}" >> "${GITHUB_OUTPUT}"
+            echo "lint-packages: ${pkgs}"
+          fi
+
   krm:
+    needs: [lint-packages]
     uses: highfivelabs/krm-ci/.github/workflows/krm-ci.yml@5408a1803362e9eac09258d0e182417c74e88557 # v1.10.0
     permissions:
       contents: read
@@ -37,6 +76,8 @@ jobs:
       timeout-minutes: 90
       sibling-repo: ""
       sibling-ref: ""
+      golangci: ${{ needs.lint-packages.outputs.golangci == 'true' }}
+      go-packages: ${{ needs.lint-packages.outputs.go-packages }}
       licenses-packages: "./cmd/manager"
       govulncheck-packages: "./cmd/manager"
       test-shards: 1
