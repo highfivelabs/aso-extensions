@@ -38,3 +38,6 @@ groupModelConfiguration:
     Namespaces_PrivateEndpointConnection:
       $exportAs: NamespacesPrivateEndpointConnection
       $supportedFrom: v0.1.0
+    PrivateEndpoint:
+      Id:
+        $referenceType: arm # the private endpoint of a connection (ASO's PrivateEndpoint, or an ARM ID)
