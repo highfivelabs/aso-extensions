@@ -9,7 +9,6 @@ import (
 	"testing"
 
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
-	"sigs.k8s.io/controller-runtime/pkg/client"
 
 	"github.com/Azure/azure-service-operator/v2/pkg/genruntime"
 
@@ -67,7 +66,7 @@ func TestRelayNamespace(t *testing.T) {
 		}}, nsID + "/privateEndpointConnections/pe-conn"},
 	}
 	for _, o := range objs {
-		if err := k8s.Create(ctx, o.obj.(client.Object)); err != nil {
+		if err := k8s.Create(ctx, o.obj); err != nil {
 			t.Fatal(err)
 		}
 	}
@@ -83,7 +82,7 @@ func TestRelayNamespace(t *testing.T) {
 	})
 
 	for i := len(objs) - 1; i >= 0; i-- {
-		obj := objs[i].obj.(client.Object)
+		obj := objs[i].obj
 		if err := k8s.Delete(ctx, obj); err != nil {
 			t.Fatal(err)
 		}
@@ -92,4 +91,5 @@ func TestRelayNamespace(t *testing.T) {
 	if armFake.HasResource(nsID) {
 		t.Fatalf("%s is still in Resource Manager", nsID)
 	}
+	// The network rule set has no DELETE: it is left, and goes with its namespace.
 }
