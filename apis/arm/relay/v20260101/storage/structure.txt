@@ -188,7 +188,7 @@ NamespacesNetworkRuleSet: Resource
 
 NamespacesPrivateEndpointConnection: Resource
 ├── Owner: relay/v20260101.Namespace
-├── Spec: Object (8 properties)
+├── Spec: Object (7 properties)
 │   ├── AzureName: string
 │   ├── OperatorSpec: *Object (3 properties)
 │   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
@@ -203,8 +203,7 @@ NamespacesPrivateEndpointConnection: Resource
 │   │   ├── Description: *string
 │   │   ├── PropertyBag: genruntime.PropertyBag
 │   │   └── Status: *string
-│   ├── PropertyBag: genruntime.PropertyBag
-│   └── ProvisioningState: *string
+│   └── PropertyBag: genruntime.PropertyBag
 └── Status: Object (10 properties)
     ├── Conditions: conditions.Condition[]
     ├── Id: *string

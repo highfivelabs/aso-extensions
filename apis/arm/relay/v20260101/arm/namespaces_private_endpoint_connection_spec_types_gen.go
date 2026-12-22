@@ -36,9 +36,6 @@ type PrivateEndpointConnectionProperties struct {
 
 	// PrivateLinkServiceConnectionState: Details about the state of the connection.
 	PrivateLinkServiceConnectionState *ConnectionState `json:"privateLinkServiceConnectionState,omitempty"`
-
-	// ProvisioningState: Provisioning state of the Private Endpoint Connection.
-	ProvisioningState *EndPointProvisioningState `json:"provisioningState,omitempty"`
 }
 
 // ConnectionState information.
@@ -48,29 +45,6 @@ type ConnectionState struct {
 
 	// Status: Status of the connection.
 	Status *PrivateLinkConnectionStatus `json:"status,omitempty"`
-}
-
-// Provisioning state of the Private Endpoint Connection.
-// +kubebuilder:validation:Enum={"Canceled","Creating","Deleting","Failed","Succeeded","Updating"}
-type EndPointProvisioningState string
-
-const (
-	EndPointProvisioningState_Canceled  = EndPointProvisioningState("Canceled")
-	EndPointProvisioningState_Creating  = EndPointProvisioningState("Creating")
-	EndPointProvisioningState_Deleting  = EndPointProvisioningState("Deleting")
-	EndPointProvisioningState_Failed    = EndPointProvisioningState("Failed")
-	EndPointProvisioningState_Succeeded = EndPointProvisioningState("Succeeded")
-	EndPointProvisioningState_Updating  = EndPointProvisioningState("Updating")
-)
-
-// Mapping from string to EndPointProvisioningState
-var endPointProvisioningState_Values = map[string]EndPointProvisioningState{
-	"canceled":  EndPointProvisioningState_Canceled,
-	"creating":  EndPointProvisioningState_Creating,
-	"deleting":  EndPointProvisioningState_Deleting,
-	"failed":    EndPointProvisioningState_Failed,
-	"succeeded": EndPointProvisioningState_Succeeded,
-	"updating":  EndPointProvisioningState_Updating,
 }
 
 // PrivateEndpoint information.

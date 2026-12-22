@@ -187,7 +187,6 @@ type NamespacesPrivateEndpointConnection_Spec struct {
 	PrivateEndpoint                   *PrivateEndpoint                   `json:"privateEndpoint,omitempty"`
 	PrivateLinkServiceConnectionState *ConnectionState                   `json:"privateLinkServiceConnectionState,omitempty"`
 	PropertyBag                       genruntime.PropertyBag             `json:"$propertyBag,omitempty"`
-	ProvisioningState                 *string                            `json:"provisioningState,omitempty"`
 }
 
 var _ genruntime.ConvertibleSpec = &NamespacesPrivateEndpointConnection_Spec{}

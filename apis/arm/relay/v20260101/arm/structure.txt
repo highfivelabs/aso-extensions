@@ -252,23 +252,16 @@ NamespacesPrivateEndpointConnection_STATUS: Object (6 properties)
 
 NamespacesPrivateEndpointConnection_Spec: Object (2 properties)
 ├── Name: string
-└── Properties: *Object (3 properties)
+└── Properties: *Object (2 properties)
     ├── PrivateEndpoint: *Object (1 property)
     │   └── Id: *string
-    ├── PrivateLinkServiceConnectionState: *Object (2 properties)
-    │   ├── Description: *string
-    │   └── Status: *Enum (4 values)
-    │       ├── "Approved"
-    │       ├── "Disconnected"
-    │       ├── "Pending"
-    │       └── "Rejected"
-    └── ProvisioningState: *Enum (6 values)
-        ├── "Canceled"
-        ├── "Creating"
-        ├── "Deleting"
-        ├── "Failed"
-        ├── "Succeeded"
-        └── "Updating"
+    └── PrivateLinkServiceConnectionState: *Object (2 properties)
+        ├── Description: *string
+        └── Status: *Enum (4 values)
+            ├── "Approved"
+            ├── "Disconnected"
+            ├── "Pending"
+            └── "Rejected"
 
 NamespacesWcfRelay_STATUS: Object (6 properties)
 ├── Id: *string

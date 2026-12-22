@@ -625,7 +625,6 @@ func NamespacesPrivateEndpointConnection_SpecGenerator() *rapid.Generator[Namesp
 	operatorSpec := rapid.Ptr(NamespacesPrivateEndpointConnectionOperatorSpecGenerator(), true)
 	privateEndpoint := rapid.Ptr(PrivateEndpointGenerator(), true)
 	privateLinkServiceConnectionState := rapid.Ptr(ConnectionStateGenerator(), true)
-	provisioningState := rapid.Ptr(rapid.SampledFrom([]EndPointProvisioningState{EndPointProvisioningState_Canceled, EndPointProvisioningState_Creating, EndPointProvisioningState_Deleting, EndPointProvisioningState_Failed, EndPointProvisioningState_Succeeded, EndPointProvisioningState_Updating}), true)
 
 	namespacesPrivateEndpointConnection_SpecGenerator = rapid.Custom(func(t *rapid.T) NamespacesPrivateEndpointConnection_Spec {
 		var result NamespacesPrivateEndpointConnection_Spec
@@ -633,7 +632,6 @@ func NamespacesPrivateEndpointConnection_SpecGenerator() *rapid.Generator[Namesp
 		result.OperatorSpec = operatorSpec.Draw(t, "OperatorSpec")
 		result.PrivateEndpoint = privateEndpoint.Draw(t, "PrivateEndpoint")
 		result.PrivateLinkServiceConnectionState = privateLinkServiceConnectionState.Draw(t, "PrivateLinkServiceConnectionState")
-		result.ProvisioningState = provisioningState.Draw(t, "ProvisioningState")
 		return result
 	})
 

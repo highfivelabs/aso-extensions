@@ -1872,7 +1872,7 @@ Microsoft.Relay,Microsoft.Relay/namespaces/authorizationRules,1,,0,relay.azure.h
 Microsoft.Relay,Microsoft.Relay/namespaces/hybridConnections,2,,0,relay.azure.hfl.dev/NamespacesHybridConnection,2,0,false,spec_api=2026-01-01; ours_api=2026-01-01,2,0,2,0
 Microsoft.Relay,Microsoft.Relay/namespaces/hybridConnections/authorizationRules,1,,0,relay.azure.hfl.dev/NamespacesHybridConnectionsAuthorizationRule,1,0,false,spec_api=2026-01-01; ours_api=2026-01-01,0,0,0,0
 Microsoft.Relay,Microsoft.Relay/namespaces/networkRuleSets,5,,0,relay.azure.hfl.dev/NamespacesNetworkRuleSet,5,0,false,spec_api=2026-01-01; ours_api=2026-01-01,5,0,5,0
-Microsoft.Relay,Microsoft.Relay/namespaces/privateEndpointConnections,4,,0,relay.azure.hfl.dev/NamespacesPrivateEndpointConnection,4,0,false,spec_api=2026-01-01; ours_api=2026-01-01,4,0,4,0
+Microsoft.Relay,Microsoft.Relay/namespaces/privateEndpointConnections,4,,0,relay.azure.hfl.dev/NamespacesPrivateEndpointConnection,3,1,false,spec_api=2026-01-01; ours_api=2026-01-01,4,0,3,1
 Microsoft.Relay,Microsoft.Relay/namespaces/wcfRelays,4,,0,relay.azure.hfl.dev/NamespacesWcfRelay,4,0,false,spec_api=2026-01-01; ours_api=2026-01-01,4,0,4,0
 Microsoft.Relay,Microsoft.Relay/namespaces/wcfRelays/authorizationRules,1,,0,relay.azure.hfl.dev/NamespacesWcfRelaysAuthorizationRule,1,0,false,spec_api=2026-01-01; ours_api=2026-01-01,0,0,0,0
 Microsoft.ResourceConnector,Microsoft.ResourceConnector/appliances,7,,0,,0,7,false,spec_api=2022-10-27,7,0,0,7

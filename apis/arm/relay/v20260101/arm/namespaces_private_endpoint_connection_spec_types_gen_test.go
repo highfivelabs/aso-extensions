@@ -234,13 +234,11 @@ func PrivateEndpointConnectionPropertiesGenerator() *rapid.Generator[PrivateEndp
 
 	privateEndpoint := rapid.Ptr(PrivateEndpointGenerator(), true)
 	privateLinkServiceConnectionState := rapid.Ptr(ConnectionStateGenerator(), true)
-	provisioningState := rapid.Ptr(rapid.SampledFrom([]EndPointProvisioningState{EndPointProvisioningState_Canceled, EndPointProvisioningState_Creating, EndPointProvisioningState_Deleting, EndPointProvisioningState_Failed, EndPointProvisioningState_Succeeded, EndPointProvisioningState_Updating}), true)
 
 	privateEndpointConnectionPropertiesGenerator = rapid.Custom(func(t *rapid.T) PrivateEndpointConnectionProperties {
 		var result PrivateEndpointConnectionProperties
 		result.PrivateEndpoint = privateEndpoint.Draw(t, "PrivateEndpoint")
 		result.PrivateLinkServiceConnectionState = privateLinkServiceConnectionState.Draw(t, "PrivateLinkServiceConnectionState")
-		result.ProvisioningState = provisioningState.Draw(t, "ProvisioningState")
 		return result
 	})
 

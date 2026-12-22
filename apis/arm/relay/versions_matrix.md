@@ -9,7 +9,6 @@
 | ConnectionState_STATUS                              | v20260101 |
 | DefaultAction                                       | v20260101 |
 | DefaultAction_STATUS                                | v20260101 |
-| EndPointProvisioningState                           | v20260101 |
 | EndPointProvisioningState_STATUS                    | v20260101 |
 | HybridConnectionProperties                          | v20260101 |
 | HybridConnectionProperties_STATUS                   | v20260101 |

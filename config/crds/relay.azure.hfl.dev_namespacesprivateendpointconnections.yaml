@@ -211,17 +211,6 @@ spec:
                     - Rejected
                     type: string
                 type: object
-              provisioningState:
-                description: 'ProvisioningState: Provisioning state of the Private
-                  Endpoint Connection.'
-                enum:
-                - Canceled
-                - Creating
-                - Deleting
-                - Failed
-                - Succeeded
-                - Updating
-                type: string
             required:
             - owner
             type: object
