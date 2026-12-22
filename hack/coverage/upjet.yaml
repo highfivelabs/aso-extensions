@@ -27,11 +27,6 @@ references:
       (Microsoft.ApiManagement's SubscriptionCreateParameterProperties),
       which no ARM reference can hold; ASO's own Subscription keeps it a
       string
-  - kind: apimanagement.azure.hfl.dev/WorkspaceSubscription
-    field: api_id
-    match: scope
-    why: ARM's scope, as for product_id
-    keep: as for product_id
   - kind: datafactory.azure.hfl.dev/FactoriesManagedVirtualNetworksManagedPrivateEndpoint
     field: target_resource_id
     match: properties.privateLinkResourceReference
@@ -71,12 +66,9 @@ secrets:
       name
 examples:
   - kind: devtestlab.azure.hfl.dev/LabsSchedule
-    example: examples/devtestlab/cluster/v1beta1/schedule.yaml
+    example: examples/devtestlab/cluster/v1beta2/schedule.yaml
     skip: >-
       it sets taskType Unknown, which the fake refuses for a lab's schedule
       (pkg/fakecloud/arm: a lab's schedules are LabVmsShutdown with
       LabVmsShutdownTask and LabVmAutoStart with LabVmsStartupTask, as
       Azure documents them); whether Azure takes Unknown needs a live run
-  - kind: devtestlab.azure.hfl.dev/LabsSchedule
-    example: examples/devtestlab/cluster/v1beta2/schedule.yaml
-    skip: the same example as v1beta1's, taskType Unknown

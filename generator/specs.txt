@@ -65,3 +65,4 @@ specification/datafactory
 specification/synapse
 specification/machinelearningservices
 specification/netapp
+specification/databricks

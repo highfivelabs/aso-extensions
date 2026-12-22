@@ -1,0 +1,37 @@
+# Azure Databricks (Microsoft.Databricks, openapi.json 2026-01-01, the newest
+# stable version). Azure Service Operator has no Databricks kinds; its open
+# draft pull request #5028 adds these four at 2024-05-01, and this is its
+# configuration under the same kind names at the newer version
+# (docs/plan.md f101). Owned by a resource group (access connectors,
+# workspaces) and our Workspace (peerings, private endpoint connections).
+typeFilters:
+  - action: include
+    group: databricks
+    version: v20260101
+    because: the newest stable version of Microsoft.Databricks
+  - action: prune
+    group: databricks
+    because: every other version is left alone
+groupModelConfiguration:
+  2026-01-01:
+    AccessConnector:
+      $exportAs: AccessConnector
+      $supportedFrom: v0.1.0
+    Workspace:
+      $exportAs: Workspace
+      $supportedFrom: v0.1.0
+    Workspaces_PrivateEndpointConnection:
+      $exportAs: WorkspacesPrivateEndpointConnection
+      $supportedFrom: v0.1.0
+    Workspaces_VirtualNetworkPeering:
+      $exportAs: WorkspacesVirtualNetworkPeering
+      $supportedFrom: v0.1.0
+    VirtualNetworkPeeringPropertiesFormatDatabricksVirtualNetwork:
+      Id:
+        $referenceType: arm
+    VirtualNetworkPeeringPropertiesFormatRemoteVirtualNetwork:
+      Id:
+        $referenceType: arm
+    WorkspaceProperties:
+      ManagedResourceGroupId:
+        $referenceType: arm # the resource group Azure makes for the workspace; an ARM ID

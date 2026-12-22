@@ -54,6 +54,7 @@ imports:
   batch: azure-arm/batch.yaml
   logic: azure-arm/logic.yaml
   devices: azure-arm/devices.yaml
+  databricks: azure-arm/databricks.yaml
   notificationhubs: azure-arm/notificationhubs.yaml
   datafactory: azure-arm/datafactory.yaml
   synapse: azure-arm/synapse.yaml
