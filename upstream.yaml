@@ -32,6 +32,7 @@ pull_requests:
   - {ref: Azure/azure-service-operator#5821, head: 6c93419bafcc5e2dbdedf35ffe0a93c313d84512, read_on: "2026-11-10", role: copied, for: "DirectoryRoleAssignment (Microsoft Entra directory roles): the base reconciler of ASO's Entra kinds"}
   - {ref: Azure/azure-service-operator#5638, head: 5d0e686e8b0a36b1a59b5ad4e34d68ccc27b949a, read_on: "2026-11-09", role: copied, for: "RoleEligibilityScheduleRequest (Privileged Identity Management): generator configuration, ARM resource modifier, name defaulting"}
   - {ref: Azure/azure-service-operator#5783, head: d6842ab70f54daa05a5acb39c9645f0afe53fb57, read_on: "2026-11-11", role: copied, for: "DefenderForStorageSetting (Defender for Storage settings): generator configuration and the /{resourceId}/ extension prefix"}
+  - {ref: Azure/azure-service-operator#5028, head: 1889f012e2dd3f22f9c728fc2f10c3475d0afd37, read_on: "2026-12-22", role: copied, for: "Databricks AccessConnector, Workspace, peering and private endpoint connection: kind names and the peering's references"}
 
 patches:
   - {file: patches/azure-service-operator/0001-export-framework-for-out-of-tree-managers.patch, pin: azure-service-operator, upstream_candidate: "maybe"}

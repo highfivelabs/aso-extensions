@@ -22,6 +22,7 @@ rules:
   - containerregistry.azure.hfl.dev
   - containerservice.azure.hfl.dev
   - costmanagement.azure.hfl.dev
+  - databricks.azure.hfl.dev
   - datafactory.azure.hfl.dev
   - dataprotection.azure.hfl.dev
   - dbformysql.azure.hfl.dev
@@ -50,6 +51,7 @@ rules:
   - policyinsights.azure.hfl.dev
   - purview.azure.hfl.dev
   - recoveryservices.azure.hfl.dev
+  - relay.azure.hfl.dev
   - resources.azure.hfl.dev
   - security.azure.hfl.dev
   - securityinsights.azure.hfl.dev
@@ -79,6 +81,7 @@ rules:
   - containerregistry.azure.hfl.dev
   - containerservice.azure.hfl.dev
   - costmanagement.azure.hfl.dev
+  - databricks.azure.hfl.dev
   - datafactory.azure.hfl.dev
   - dataprotection.azure.hfl.dev
   - dbformysql.azure.hfl.dev
@@ -107,6 +110,7 @@ rules:
   - policyinsights.azure.hfl.dev
   - purview.azure.hfl.dev
   - recoveryservices.azure.hfl.dev
+  - relay.azure.hfl.dev
   - resources.azure.hfl.dev
   - security.azure.hfl.dev
   - securityinsights.azure.hfl.dev

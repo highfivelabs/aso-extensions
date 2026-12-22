@@ -116,6 +116,7 @@ groups).
 | Azure/azure-service-operator#5821 (open, "chore: Extract base reconciler for Entra resources") | `6c93419bafcc5e2dbdedf35ffe0a93c313d84512` | 2026-11-10 | the base reconciler of ASO's Entra kinds (`reconciler_base.go`), on which `DirectoryRoleAssignment`'s reconciler is built, shaped as the pull request's `SecurityGroupReconciler` is (the reconciler itself is ours: ASO has no directory role kind) |
 | Azure/azure-service-operator#5104 (open, "feat: Add support for Azure SQL AAD Users") | `1219643c9e2f53328681876769a79fba92379e99` | 2026-11-10 | Azure SQL `User` with `aadUser`: the type's new field, the `aadUser` connector and the webhook's checks (as CEL rules here); its webhook test and live test are not copied (no webhook here; no Azure) |
 | Azure/azure-service-operator#5783 (open, Defender for Storage settings) | `d6842ab70f54daa05a5acb39c9645f0afe53fb57` | 2026-11-11 | `DefenderForStorageSetting` (security 2025-06-01): its generator configuration, and its `/{resourceId}/` extension prefix in patch 0010 |
+| Azure/azure-service-operator#5028 (open draft, Databricks) | `1889f012e2dd3f22f9c728fc2f10c3475d0afd37` | 2026-12-22 | `AccessConnector`, `Workspace`, `WorkspacesVirtualNetworkPeering`, `WorkspacesPrivateEndpointConnection`: their kind names and the peering's references, configured at 2026-01-01 (`generator/azure-arm/databricks.yaml`) |
 
 ## Patches to the checkout
 

@@ -186,6 +186,10 @@ resources:
 - costmanagement.azure.hfl.dev_exports.yaml
 - costmanagement.azure.hfl.dev_scheduledactions.yaml
 - costmanagement.azure.hfl.dev_settings.yaml
+- databricks.azure.hfl.dev_accessconnectors.yaml
+- databricks.azure.hfl.dev_workspaces.yaml
+- databricks.azure.hfl.dev_workspacesprivateendpointconnections.yaml
+- databricks.azure.hfl.dev_workspacesvirtualnetworkpeerings.yaml
 - datafactory.azure.hfl.dev_factoriesadfcdcs.yaml
 - datafactory.azure.hfl.dev_factoriescredentials.yaml
 - datafactory.azure.hfl.dev_factoriesdataflows.yaml
@@ -561,6 +565,14 @@ resources:
 - recoveryservices.azure.hfl.dev_vaultsreplicationrecoveryservicesproviders.yaml
 - recoveryservices.azure.hfl.dev_vaultsreplicationvaultsettings.yaml
 - recoveryservices.azure.hfl.dev_vaultsreplicationvcenters.yaml
+- relay.azure.hfl.dev_namespaces.yaml
+- relay.azure.hfl.dev_namespacesauthorizationrules.yaml
+- relay.azure.hfl.dev_namespaceshybridconnections.yaml
+- relay.azure.hfl.dev_namespaceshybridconnectionsauthorizationrules.yaml
+- relay.azure.hfl.dev_namespacesnetworkrulesets.yaml
+- relay.azure.hfl.dev_namespacesprivateendpointconnections.yaml
+- relay.azure.hfl.dev_namespaceswcfrelays.yaml
+- relay.azure.hfl.dev_namespaceswcfrelaysauthorizationrules.yaml
 - resources.azure.hfl.dev_deploymentscripts.yaml
 - resources.azure.hfl.dev_deploymentstacks.yaml
 - resources.azure.hfl.dev_tagsets.yaml

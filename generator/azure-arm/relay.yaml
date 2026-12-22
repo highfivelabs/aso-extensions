@@ -1,0 +1,50 @@
+# Azure Relay (Microsoft.Relay, 2026-01-01, the newest stable version). Azure
+# Service Operator has no Relay kinds: a namespace, its hybrid connections and
+# WCF relays, their authorization rules, the namespace's network rule set and
+# its private endpoint connections (docs/plan.md f101). Owned by a resource
+# group and our Namespace. Not done: a rule's keys and connection strings as a
+# Secret (ASO exports Service Bus's with that service's management SDK).
+typeFilters:
+  - action: include
+    group: relay
+    version: v20260101
+    because: the newest stable version of Microsoft.Relay
+  - action: prune
+    group: relay
+    because: every other version is left alone
+typeTransformers:
+  - group: relay
+    version: v20260101
+    name: PrivateEndpointConnectionProperties
+    property: ProvisioningState
+    remove: true
+    because: set by Azure; should be marked readOnly (as servicebus.yaml removes it)
+groupModelConfiguration:
+  2026-01-01:
+    Namespace:
+      $exportAs: Namespace
+      $supportedFrom: v0.1.0
+    Namespaces_AuthorizationRule:
+      $exportAs: NamespacesAuthorizationRule
+      $supportedFrom: v0.1.0
+    Namespaces_HybridConnection:
+      $exportAs: NamespacesHybridConnection
+      $supportedFrom: v0.1.0
+    Namespaces_HybridConnections_AuthorizationRule:
+      $exportAs: NamespacesHybridConnectionsAuthorizationRule
+      $supportedFrom: v0.1.0
+    Namespaces_WcfRelay:
+      $exportAs: NamespacesWcfRelay
+      $supportedFrom: v0.1.0
+    Namespaces_WcfRelays_AuthorizationRule:
+      $exportAs: NamespacesWcfRelaysAuthorizationRule
+      $supportedFrom: v0.1.0
+    Namespaces_NetworkRuleSet:
+      $exportAs: NamespacesNetworkRuleSet
+      $supportedFrom: v0.1.0
+    Namespaces_PrivateEndpointConnection:
+      $exportAs: NamespacesPrivateEndpointConnection
+      $supportedFrom: v0.1.0
+    PrivateEndpoint:
+      Id:
+        $referenceType: arm # the private endpoint of a connection (ASO's PrivateEndpoint, or an ARM ID)
