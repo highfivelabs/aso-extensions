@@ -1,0 +1,27 @@
+# Registrations of SQL servers outside Azure (Microsoft.AzureData,
+# 2019-07-24-preview, the only version). SQL Server enabled by Azure Arc
+# (azurearcdata.yaml) is the newer way. Azure Service Operator has none of it
+# (docs/plan.md f166).
+# Owned by a resource group and our SqlServerRegistration.
+typeFilters:
+  - action: include
+    group: azuredata
+    version: v20190724preview
+    because: the newest version with these resources, which no stable version has (docs/plan.md f166)
+  - action: prune
+    group: azuredata
+    because: every other version is left alone
+groupModelConfiguration:
+  2019-07-24-preview:
+    SqlServerRegistration:
+      $exportAs: SqlServerRegistration
+      $supportedFrom: v0.1.0
+    SqlServerRegistrations_SqlServer:
+      $exportAs: SqlServerRegistrationsSqlServer
+      $supportedFrom: v0.1.0
+    SqlServerRegistrationProperties:
+      SubscriptionId:
+        $referenceType: simple # a subscription
+    SqlServerProperties:
+      RegistrationID:
+        $referenceType: simple # the registration's own ID

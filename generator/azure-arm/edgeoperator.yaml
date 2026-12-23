@@ -1,0 +1,21 @@
+# The system configuration of an Azure Local that runs disconnected
+# (Microsoft.EdgeOperator, 2026-06-01-preview, the newest version; no stable
+# one). Azure Service Operator has none of it
+# (docs/plan.md f166). Owned by a
+# subscription, which holds one, named default.
+typeFilters:
+  - action: include
+    group: edgeoperator
+    version: v20260601preview
+    because: the newest version with these resources, which no stable version has (docs/plan.md f166)
+  - action: prune
+    group: edgeoperator
+    because: every other version is left alone
+groupModelConfiguration:
+  2026-06-01-preview:
+    SystemConfiguration:
+      $exportAs: SystemConfiguration
+      $supportedFrom: v0.1.0
+    SystemConfigurationProperties:
+      StampId:
+        $referenceType: simple # a GUID

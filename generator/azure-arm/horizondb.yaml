@@ -39,3 +39,19 @@ groupModelConfiguration:
     ParameterGroup:
       $exportAs: ParameterGroup
       $supportedFrom: v0.1.0
+    # A cluster's two ways to sign in, each a kind since each has its own body, and
+    # its change data capture (f166).
+    Clusters_MicrosoftEntraAuthentication:
+      $exportAs: ClustersMicrosoftEntraAuthentication
+      $supportedFrom: v0.1.0
+    Clusters_PasswordAuthentication:
+      $exportAs: ClustersPasswordAuthentication
+      $supportedFrom: v0.1.0
+    Clusters_ChangeDataCapture:
+      $exportAs: ClustersChangeDataCapture
+      $supportedFrom: v0.1.0
+    PasswordAuthenticationProperties:
+      AdministratorLogin:
+        $importSecretMode: optional # the login is no secret, though the specification marks it as one
+      AdministratorLoginPassword:
+        $importSecretMode: required # the administrator's password

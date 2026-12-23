@@ -221,6 +221,10 @@ groupModelConfiguration:
     ManagedEnvironments_DaprComponents_ResiliencyPolicy:
       $exportAs: ManagedEnvironmentsDaprComponentsResiliencyPolicy
       $supportedFrom: v0.1.0
+    # The Logic App a container app runs; its PUT has no properties (f166).
+    ContainerApps_LogicApp:
+      $exportAs: ContainerAppsLogicApp
+      $supportedFrom: v0.1.0
   2025-02-02-preview:
     # Container Apps builders and builds, and an app's resiliency policies.
     # Preview only (f157).

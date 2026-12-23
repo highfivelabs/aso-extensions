@@ -263,3 +263,7 @@ groupModelConfiguration:
     PhpWorkload:
       $exportAs: PhpWorkload
       $supportedFrom: v0.1.0
+    # The WordPress a PHP workload runs (f166).
+    PhpWorkloads_WordpressInstance:
+      $exportAs: PhpWorkloadsWordpressInstance
+      $supportedFrom: v0.1.0

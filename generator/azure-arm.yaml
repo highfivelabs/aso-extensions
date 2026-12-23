@@ -203,6 +203,13 @@ imports:
   platformvalidation: azure-arm/platformvalidation.yaml
   agricultureplatform: azure-arm/agricultureplatform.yaml
   openenergyplatform: azure-arm/openenergyplatform.yaml
+  education: azure-arm/education.yaml
+  edgeoperator: azure-arm/edgeoperator.yaml
+  billingtrust: azure-arm/billingtrust.yaml
+  professionalservice: azure-arm/professionalservice.yaml
+  enterpriseknowledgegraph: azure-arm/enterpriseknowledgegraph.yaml
+  azuredata: azure-arm/azuredata.yaml
+  addons: azure-arm/addons.yaml
   managedops: azure-arm/managedops.yaml
   portal: azure-arm/portal.yaml
   programenrollment: azure-arm/programenrollment.yaml

@@ -17,3 +17,7 @@
 # DevCenter, so an encryption set, in a version of its own, would name an owner
 # that is no kind.
 /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DevCenter/devcenters/{devCenterName}=DevCenter
+# The two ways to sign in to a HorizonDB cluster (f166): one ARM type, with a body
+# of its own at each fixed name.
+/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HorizonDb/clusters/{clusterName}/authentications/microsoftEntra=Clusters_MicrosoftEntraAuthentication
+/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HorizonDb/clusters/{clusterName}/authentications/passwordMethod=Clusters_PasswordAuthentication

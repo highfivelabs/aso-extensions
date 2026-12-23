@@ -60,3 +60,5 @@ resourceProviders={operatorSpec.resourceProviderName}/locations={operatorSpec.lo
 locations={operatorSpec.location}/launchBulkInstancesOperations
 offerings/ontologies/locations={operatorSpec.location}/activation
 offerings/queryEndpoints/locations={operatorSpec.location}/activation
+# The partner that sells a support plan (f166).
+supportProviders={operatorSpec.providerName}/supportPlanTypes

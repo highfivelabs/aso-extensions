@@ -239,3 +239,10 @@ specification/syntex
 specification/verifiedid
 specification/computebulkactions
 specification/hdinsight
+specification/education
+specification/edgeoperator
+specification/billingtrust
+specification/professionalservice
+specification/EnterpriseKnowledgeGraph
+specification/azuredata
+specification/addons
