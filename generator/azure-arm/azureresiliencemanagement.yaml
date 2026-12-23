@@ -28,3 +28,13 @@ groupModelConfiguration:
     UsagePlans_Enrollment:
       $exportAs: UsagePlansEnrollment
       $supportedFrom: v0.1.0
+    # A plan holds its recovery groups. The spec makes a group a resource, so
+    # without $isResource: false the generator would leave the groups, which
+    # every plan needs, out of it.
+    RecoveryGroup:
+      $isResource: false
+    RecoveryGroup_STATUS:
+      $isResource: false
+    RecoveryGroupProperties:
+      GroupUniqueId:
+        $referenceType: simple # the group's own GUID
