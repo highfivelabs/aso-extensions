@@ -42,8 +42,6 @@ groupModelConfiguration:
       MarketplaceSubscriptionId:
         $referenceType: simple # the marketplace subscription's own ID
     NetworkInterfaceConfiguration:
-      VnetId:
-        $referenceType: arm # the virtual network
       VnetResourceGuid:
         $referenceType: simple # the virtual network's own GUID
     ServerlessRuntimeUserContextProperties:

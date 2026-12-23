@@ -271,3 +271,6 @@ groupModelConfiguration:
     SCClusterByokEntity:
       Id:
         $referenceType: simple # the object's ID in Confluent
+    OfferDetail:
+      Id:
+        $referenceType: simple # a marketplace offer's name, not an ARM ID
