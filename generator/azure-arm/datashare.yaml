@@ -1,0 +1,77 @@
+# Azure Data Share (Microsoft.DataShare, 2021-08-01, the newest stable
+# version): accounts; the shares they send, with their data sets, invitations
+# and snapshot schedules; and the share subscriptions they receive, with their
+# data set mappings and triggers. Azure Service Operator has none of it
+# (docs/plan.md f109,
+# docs/coverage/foundation.md row t21p). Owned by a resource
+# group, our Account, AccountsShare and AccountsShareSubscription.
+typeFilters:
+  - action: include
+    group: datashare
+    version: v20210801
+    because: the newest stable version
+  - action: prune
+    group: datashare
+    because: every other version is left alone
+groupModelConfiguration:
+  2021-08-01:
+    Account:
+      $exportAs: Account
+      $supportedFrom: v0.1.0
+    Accounts_Share:
+      $exportAs: AccountsShare
+      $supportedFrom: v0.1.0
+    Accounts_Shares_DataSet:
+      $exportAs: AccountsSharesDataSet
+      $supportedFrom: v0.1.0
+    Accounts_Shares_Invitation:
+      $exportAs: AccountsSharesInvitation
+      $supportedFrom: v0.1.0
+    Accounts_Shares_SynchronizationSetting:
+      $exportAs: AccountsSharesSynchronizationSetting
+      $supportedFrom: v0.1.0
+    Accounts_ShareSubscription:
+      $exportAs: AccountsShareSubscription
+      $supportedFrom: v0.1.0
+    Accounts_ShareSubscriptions_DataSetMapping:
+      $exportAs: AccountsShareSubscriptionsDataSetMapping
+      $supportedFrom: v0.1.0
+    Accounts_ShareSubscriptions_Trigger:
+      $exportAs: AccountsShareSubscriptionsTrigger
+      $supportedFrom: v0.1.0
+    KustoClusterDataSetMappingProperties:
+      KustoClusterResourceId:
+        $referenceType: arm # the Azure Data Explorer cluster
+    KustoClusterDataSetProperties:
+      KustoClusterResourceId:
+        $referenceType: arm # the Azure Data Explorer cluster
+    KustoDatabaseDataSetMappingProperties:
+      KustoClusterResourceId:
+        $referenceType: arm # the Azure Data Explorer cluster
+    KustoDatabaseDataSetProperties:
+      KustoDatabaseResourceId:
+        $referenceType: arm # the Azure Data Explorer database
+    KustoTableDataSetMappingProperties:
+      KustoClusterResourceId:
+        $referenceType: arm # the Azure Data Explorer cluster
+    KustoTableDataSetProperties:
+      KustoDatabaseResourceId:
+        $referenceType: arm # the Azure Data Explorer database
+    SqlDBTableDataSetMappingProperties:
+      SqlServerResourceId:
+        $referenceType: arm # the SQL server
+    SqlDBTableProperties:
+      SqlServerResourceId:
+        $referenceType: arm # the SQL server
+    SqlDWTableDataSetMappingProperties:
+      SqlServerResourceId:
+        $referenceType: arm # the SQL server
+    SqlDWTableProperties:
+      SqlServerResourceId:
+        $referenceType: arm # the SQL server
+    SynapseWorkspaceSqlPoolTableDataSetMappingProperties:
+      SynapseWorkspaceSqlPoolTableResourceId:
+        $referenceType: arm # the table in a Synapse SQL pool
+    SynapseWorkspaceSqlPoolTableDataSetProperties:
+      SynapseWorkspaceSqlPoolTableResourceId:
+        $referenceType: arm # the table in a Synapse SQL pool

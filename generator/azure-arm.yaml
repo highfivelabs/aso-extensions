@@ -80,6 +80,9 @@ imports:
   storagemover: azure-arm/storagemover.yaml
   fileshares: azure-arm/fileshares.yaml
   storagecache: azure-arm/storagecache.yaml
+  datashare: azure-arm/datashare.yaml
+  deviceupdate: azure-arm/deviceupdate.yaml
+  solutions: azure-arm/solutions.yaml
   loadtestservice: azure-arm/loadtestservice.yaml
   notificationhubs: azure-arm/notificationhubs.yaml
   datafactory: azure-arm/datafactory.yaml
