@@ -38,3 +38,9 @@ groupModelConfiguration:
     AgentProperties:
       ArcResourceId:
         $referenceType: arm # the Azure Arc machine the agent runs on
+    AzureKeyVaultSmbCredentials:
+      PasswordUri:
+        $importSecretMode: never # a Key Vault secret's URI, not the password
+    AzureKeyVaultSmbCredentials_STATUS:
+      PasswordUri:
+        $importSecretMode: never # the same
