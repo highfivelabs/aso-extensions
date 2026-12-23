@@ -151,6 +151,7 @@ imports:
   azuredatatransfer: azure-arm/azuredatatransfer.yaml
   connectedcache: azure-arm/connectedcache.yaml
   relationships: azure-arm/relationships.yaml
+  edge: azure-arm/edge.yaml
   scvmm: azure-arm/scvmm.yaml
   loadtestservice: azure-arm/loadtestservice.yaml
   notificationhubs: azure-arm/notificationhubs.yaml

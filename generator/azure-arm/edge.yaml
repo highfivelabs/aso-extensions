@@ -1,0 +1,67 @@
+# Azure Arc sites and workload orchestration (Microsoft.Edge): sites
+# (2025-06-01), and the configurations, configuration templates, schemas and
+# solution templates a workload is made from (2026-06-01), each at its newest
+# stable version. Azure Service Operator has none of it (docs/plan.md f130).
+# Owned by a resource group and our Configuration, ConfigTemplate, Schema and
+# SolutionTemplate; a Site by a resource group, a subscription or a service
+# group; references are extension resources.
+typeFilters:
+  - action: include
+    group: edge
+    version: v20260601
+    because: the newest stable version
+  - action: include
+    group: edge
+    version: v20250601
+    because: the newest stable version
+  - action: prune
+    group: edge
+    because: every other version is left alone
+groupModelConfiguration:
+  2026-06-01:
+    Configuration:
+      $exportAs: Configuration
+      $supportedFrom: v0.1.0
+    Configurations_DynamicConfiguration:
+      $exportAs: ConfigurationsDynamicConfiguration
+      $supportedFrom: v0.1.0
+    Configurations_DynamicConfigurations_Version:
+      $exportAs: ConfigurationsDynamicConfigurationsVersion
+      $supportedFrom: v0.1.0
+    ConfigurationReference:
+      $exportAs: ConfigurationReference
+      $supportedFrom: v0.1.0
+    ConfigTemplate:
+      $exportAs: ConfigTemplate
+      $supportedFrom: v0.1.0
+    ConfigTemplates_ConfigTemplateMetadata:
+      $exportAs: ConfigTemplatesConfigTemplateMetadata
+      $supportedFrom: v0.1.0
+    ConfigTemplates_Version:
+      $exportAs: ConfigTemplatesVersion
+      $supportedFrom: v0.1.0
+    Schema:
+      $exportAs: Schema
+      $supportedFrom: v0.1.0
+    Schemas_Version:
+      $exportAs: SchemasVersion
+      $supportedFrom: v0.1.0
+    Schemas_DynamicSchema:
+      $exportAs: SchemasDynamicSchema
+      $supportedFrom: v0.1.0
+    Schemas_DynamicSchemas_Version:
+      $exportAs: SchemasDynamicSchemasVersion
+      $supportedFrom: v0.1.0
+    SchemaReference:
+      $exportAs: SchemaReference
+      $supportedFrom: v0.1.0
+    SolutionTemplate:
+      $exportAs: SolutionTemplate
+      $supportedFrom: v0.1.0
+    SolutionTemplates_Version:
+      $exportAs: SolutionTemplatesVersion
+      $supportedFrom: v0.1.0
+  2025-06-01:
+    Site:
+      $exportAs: Site
+      $supportedFrom: v0.1.0

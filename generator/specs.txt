@@ -163,3 +163,4 @@ specification/sphere
 specification/azuredatatransfer
 specification/connectedcache
 specification/relationships
+specification/edge
