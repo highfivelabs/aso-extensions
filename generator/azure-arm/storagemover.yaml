@@ -6,7 +6,8 @@
 # group, our StorageMover and StorageMoversProject.
 #
 # An endpoint names its credentials by Key Vault secret URI, never by value.
-# Running a job definition is an action; making one runs nothing.
+# Running a job definition is an action, so making one runs nothing, unless it
+# has an active schedule: Azure then runs it at the times it says.
 typeFilters:
   - action: include
     group: storagemover
