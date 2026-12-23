@@ -1,0 +1,94 @@
+# Service Fabric managed clusters (Microsoft.ServiceFabric/managedClusters,
+# 2026-02-01, the newest stable version): the cluster, its node types,
+# application types and their versions, applications and services. Azure
+# Service Operator has none of it (docs/plan.md f110,
+# docs/coverage/foundation.md row t21p). Owned by a resource group and our
+# ManagedCluster, ManagedClustersApplicationType and
+# ManagedClustersApplication.
+#
+# A group of its own, though Azure's namespace is Microsoft.ServiceFabric
+# (azure-arm.yaml, status.overrides): classic clusters (servicefabric.yaml)
+# have types of the same names and other shapes (a timeout is a string there
+# and a number here), which the generator would convert between as versions of
+# one type.
+typeFilters:
+  - action: include
+    group: servicefabricmanagedclusters
+    version: v20260201
+    because: the newest stable version
+  - action: prune
+    group: servicefabricmanagedclusters
+    because: every other version is left alone
+typeTransformers:
+  - group: servicefabricmanagedclusters
+    version: v20260201
+    name: ManagedClusterProperties_STATUS
+    property: AdminPassword
+    remove: true
+    because: a password; not shown in the status
+  - group: servicefabricmanagedclusters
+    version: v20260201
+    name: VMSSExtensionProperties
+    property: ProtectedSettings
+    target:
+      map:
+        key:
+          name: string
+        value:
+          name: string
+    because: a credential, read from a Secret, as ASO has a scale set extension's
+  - group: servicefabricmanagedclusters
+    version: v20260201
+    name: VMSSExtensionProperties_STATUS
+    property: ProtectedSettings
+    remove: true
+    because: a credential; not shown in the status
+groupModelConfiguration:
+  2026-02-01:
+    ManagedCluster:
+      $exportAs: ManagedCluster
+      $supportedFrom: v0.1.0
+    ManagedClusters_ApplicationType:
+      $exportAs: ManagedClustersApplicationType
+      $supportedFrom: v0.1.0
+    ManagedClusters_ApplicationTypes_Version:
+      $exportAs: ManagedClustersApplicationTypesVersion
+      $supportedFrom: v0.1.0
+    ManagedClusters_Application:
+      $exportAs: ManagedClustersApplication
+      $supportedFrom: v0.1.0
+    ManagedClusters_Applications_Service:
+      $exportAs: ManagedClustersApplicationsService
+      $supportedFrom: v0.1.0
+    ManagedClusters_NodeType:
+      $exportAs: ManagedClustersNodeType
+      $supportedFrom: v0.1.0
+    ManagedClusterProperties:
+      AdminPassword:
+        $importSecretMode: optional # the nodes' administrator password
+      SubnetId:
+        $referenceType: arm # the subnet the cluster's nodes join
+    VMSSExtensionProperties:
+      ProtectedSettings:
+        $importSecretMode: optional # a node extension's credentials
+    ApplicationResourceProperties:
+      Version:
+        $referenceType: arm # the application type version it runs, by ARM ID (our ManagedClustersApplicationTypesVersion)
+    ServiceCorrelation:
+      ServiceName:
+        $referenceType: arm # the service it is placed with (our ManagedClustersApplicationsService)
+    VmManagedIdentity:
+      UserAssignedIdentities:
+        $referenceType: arm # the identities the nodes carry
+    NodeTypeProperties:
+      HostGroupId:
+        $referenceType: arm # the dedicated host group nodes run on
+    Subnet:
+      NetworkSecurityGroupId:
+        $referenceType: arm # the security group of an extra subnet
+    AzureActiveDirectory:
+      TenantId:
+        $referenceType: simple # a Microsoft Entra tenant ID
+    ApplicationUserAssignedIdentity:
+      PrincipalId:
+        $referenceType: simple # the identity's principal ID
