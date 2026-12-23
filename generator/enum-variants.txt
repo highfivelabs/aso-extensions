@@ -11,3 +11,4 @@ iotoperations/BrokerStateStorePolicy=None
 iotoperations/BrokerSubscriberQueuePolicy=All
 iotoperations/BrokerSubscriberQueuePolicy=None
 cloudhealth/SignalDefinitionProperties=External
+azureresiliencemanagement/ResourceBaseProtectionSolutionSetting=None
