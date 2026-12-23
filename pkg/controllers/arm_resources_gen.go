@@ -79,6 +79,9 @@ import (
 	chaos_customizations "github.com/highfivelabs/aso-extensions/apis/arm/chaos/customizations"
 	chaos_v20250101 "github.com/highfivelabs/aso-extensions/apis/arm/chaos/v20250101"
 	chaos_v20250101s "github.com/highfivelabs/aso-extensions/apis/arm/chaos/v20250101/storage"
+	cloudngfw_customizations "github.com/highfivelabs/aso-extensions/apis/arm/cloudngfw/customizations"
+	cloudngfw_v20260601 "github.com/highfivelabs/aso-extensions/apis/arm/cloudngfw/v20260601"
+	cloudngfw_v20260601s "github.com/highfivelabs/aso-extensions/apis/arm/cloudngfw/v20260601/storage"
 	codesigning_customizations "github.com/highfivelabs/aso-extensions/apis/arm/codesigning/customizations"
 	codesigning_v20251013 "github.com/highfivelabs/aso-extensions/apis/arm/codesigning/v20251013"
 	codesigning_v20251013s "github.com/highfivelabs/aso-extensions/apis/arm/codesigning/v20251013/storage"
@@ -186,6 +189,9 @@ import (
 	dynatrace_customizations "github.com/highfivelabs/aso-extensions/apis/arm/dynatrace/customizations"
 	dynatrace_v20240424 "github.com/highfivelabs/aso-extensions/apis/arm/dynatrace/v20240424"
 	dynatrace_v20240424s "github.com/highfivelabs/aso-extensions/apis/arm/dynatrace/v20240424/storage"
+	elastic_customizations "github.com/highfivelabs/aso-extensions/apis/arm/elastic/customizations"
+	elastic_v20250601 "github.com/highfivelabs/aso-extensions/apis/arm/elastic/v20250601"
+	elastic_v20250601s "github.com/highfivelabs/aso-extensions/apis/arm/elastic/v20250601/storage"
 	elasticsan_customizations "github.com/highfivelabs/aso-extensions/apis/arm/elasticsan/customizations"
 	elasticsan_v20250901 "github.com/highfivelabs/aso-extensions/apis/arm/elasticsan/v20250901"
 	elasticsan_v20250901s "github.com/highfivelabs/aso-extensions/apis/arm/elasticsan/v20250901/storage"
@@ -302,6 +308,9 @@ import (
 	networkfunction_customizations "github.com/highfivelabs/aso-extensions/apis/arm/networkfunction/customizations"
 	networkfunction_v20221101 "github.com/highfivelabs/aso-extensions/apis/arm/networkfunction/v20221101"
 	networkfunction_v20221101s "github.com/highfivelabs/aso-extensions/apis/arm/networkfunction/v20221101/storage"
+	newrelic_customizations "github.com/highfivelabs/aso-extensions/apis/arm/newrelic/customizations"
+	newrelic_v20260601 "github.com/highfivelabs/aso-extensions/apis/arm/newrelic/v20260601"
+	newrelic_v20260601s "github.com/highfivelabs/aso-extensions/apis/arm/newrelic/v20260601/storage"
 	nginx_customizations "github.com/highfivelabs/aso-extensions/apis/arm/nginx/customizations"
 	nginx_v20251101 "github.com/highfivelabs/aso-extensions/apis/arm/nginx/v20251101"
 	nginx_v20251101s "github.com/highfivelabs/aso-extensions/apis/arm/nginx/v20251101/storage"
@@ -1528,6 +1537,56 @@ func getKnownStorageTypes() []*registration.StorageType {
 	result = append(result, &registration.StorageType{Obj: new(chaos_v20250101.Experiment)})
 	result = append(result, &registration.StorageType{Obj: new(chaos_v20250101.Target)})
 	result = append(result, &registration.StorageType{Obj: new(chaos_v20250101.TargetsCapability)})
+	result = append(result, &registration.StorageType{
+		Obj: new(cloudngfw_v20260601.Firewall),
+		Indexes: []registration.Index{
+			{
+				Key:  ".spec.panoramaConfig.configString",
+				Func: indexCloudngfwFirewallConfigString,
+			},
+		},
+		Watches: []registration.Watch{
+			{
+				Type: &v1.Secret{},
+				MakeEventHandler: watchSecretsFactory(
+					[]string{
+						".spec.panoramaConfig.configString",
+					},
+					&cloudngfw_v20260601.FirewallList{}),
+			},
+		},
+	})
+	result = append(result, &registration.StorageType{Obj: new(cloudngfw_v20260601.FirewallsCustomCaptureConfiguration)})
+	result = append(result, &registration.StorageType{
+		Obj: new(cloudngfw_v20260601.FirewallsMetric),
+		Indexes: []registration.Index{
+			{
+				Key:  ".spec.applicationInsightsConnectionString",
+				Func: indexCloudngfwFirewallsMetricApplicationInsightsConnectionString,
+			},
+		},
+		Watches: []registration.Watch{
+			{
+				Type: &v1.Secret{},
+				MakeEventHandler: watchSecretsFactory(
+					[]string{
+						".spec.applicationInsightsConnectionString",
+					},
+					&cloudngfw_v20260601.FirewallsMetricList{}),
+			},
+		},
+	})
+	result = append(result, &registration.StorageType{Obj: new(cloudngfw_v20260601.GlobalRulestack)})
+	result = append(result, &registration.StorageType{Obj: new(cloudngfw_v20260601.GlobalRulestacksCertificate)})
+	result = append(result, &registration.StorageType{Obj: new(cloudngfw_v20260601.GlobalRulestacksFqdnlist)})
+	result = append(result, &registration.StorageType{Obj: new(cloudngfw_v20260601.GlobalRulestacksPostRule)})
+	result = append(result, &registration.StorageType{Obj: new(cloudngfw_v20260601.GlobalRulestacksPreRule)})
+	result = append(result, &registration.StorageType{Obj: new(cloudngfw_v20260601.GlobalRulestacksPrefixlist)})
+	result = append(result, &registration.StorageType{Obj: new(cloudngfw_v20260601.LocalRulestack)})
+	result = append(result, &registration.StorageType{Obj: new(cloudngfw_v20260601.LocalRulestacksCertificate)})
+	result = append(result, &registration.StorageType{Obj: new(cloudngfw_v20260601.LocalRulestacksFqdnlist)})
+	result = append(result, &registration.StorageType{Obj: new(cloudngfw_v20260601.LocalRulestacksLocalRule)})
+	result = append(result, &registration.StorageType{Obj: new(cloudngfw_v20260601.LocalRulestacksPrefixlist)})
 	result = append(result, &registration.StorageType{Obj: new(codesigning_v20251013.CodeSigningAccount)})
 	result = append(result, &registration.StorageType{Obj: new(codesigning_v20251013.CodeSigningAccountsCertificateProfile)})
 	result = append(result, &registration.StorageType{Obj: new(cognitiveservices_v20250601.AccountsCapabilityHost)})
@@ -3327,6 +3386,28 @@ func getKnownStorageTypes() []*registration.StorageType {
 	result = append(result, &registration.StorageType{Obj: new(dynatrace_v20240424.MonitorsMonitoredSubscription)})
 	result = append(result, &registration.StorageType{Obj: new(dynatrace_v20240424.MonitorsSingleSignOnConfiguration)})
 	result = append(result, &registration.StorageType{Obj: new(dynatrace_v20240424.MonitorsTagRule)})
+	result = append(result, &registration.StorageType{Obj: new(elastic_v20250601.Monitor)})
+	result = append(result, &registration.StorageType{Obj: new(elastic_v20250601.MonitorsMonitoredSubscription)})
+	result = append(result, &registration.StorageType{
+		Obj: new(elastic_v20250601.MonitorsOpenAIIntegration),
+		Indexes: []registration.Index{
+			{
+				Key:  ".spec.properties.key",
+				Func: indexElasticMonitorsOpenAIIntegrationKey,
+			},
+		},
+		Watches: []registration.Watch{
+			{
+				Type: &v1.Secret{},
+				MakeEventHandler: watchSecretsFactory(
+					[]string{
+						".spec.properties.key",
+					},
+					&elastic_v20250601.MonitorsOpenAIIntegrationList{}),
+			},
+		},
+	})
+	result = append(result, &registration.StorageType{Obj: new(elastic_v20250601.MonitorsTagRule)})
 	result = append(result, &registration.StorageType{Obj: new(elasticsan_v20250901.ElasticSan)})
 	result = append(result, &registration.StorageType{Obj: new(elasticsan_v20250901.ElasticSansPrivateEndpointConnection)})
 	result = append(result, &registration.StorageType{Obj: new(elasticsan_v20250901.ElasticSansVolumegroup)})
@@ -4306,6 +4387,27 @@ func getKnownStorageTypes() []*registration.StorageType {
 	})
 	result = append(result, &registration.StorageType{Obj: new(networkfunction_v20221101.AzureTrafficCollector)})
 	result = append(result, &registration.StorageType{Obj: new(networkfunction_v20221101.AzureTrafficCollectorsCollectorPolicy)})
+	result = append(result, &registration.StorageType{
+		Obj: new(newrelic_v20260601.Monitor),
+		Indexes: []registration.Index{
+			{
+				Key:  ".spec.newRelicAccountProperties.accountInfo.ingestionKey",
+				Func: indexNewrelicMonitorIngestionKey,
+			},
+		},
+		Watches: []registration.Watch{
+			{
+				Type: &v1.Secret{},
+				MakeEventHandler: watchSecretsFactory(
+					[]string{
+						".spec.newRelicAccountProperties.accountInfo.ingestionKey",
+					},
+					&newrelic_v20260601.MonitorList{}),
+			},
+		},
+	})
+	result = append(result, &registration.StorageType{Obj: new(newrelic_v20260601.MonitorsMonitoredSubscription)})
+	result = append(result, &registration.StorageType{Obj: new(newrelic_v20260601.MonitorsTagRule)})
 	result = append(result, &registration.StorageType{Obj: new(nginx_v20251101.NginxDeployment)})
 	result = append(result, &registration.StorageType{
 		Obj: new(nginx_v20251101.NginxDeploymentsApiKey),
@@ -6460,6 +6562,38 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(chaos_v20250101s.Experiment)},
 		&registration.KnownType{Obj: new(chaos_v20250101s.Target)},
 		&registration.KnownType{Obj: new(chaos_v20250101s.TargetsCapability)})
+	result = append(
+		result,
+		&registration.KnownType{Obj: new(cloudngfw_v20260601.Firewall)},
+		&registration.KnownType{Obj: new(cloudngfw_v20260601.FirewallsCustomCaptureConfiguration)},
+		&registration.KnownType{Obj: new(cloudngfw_v20260601.FirewallsMetric)},
+		&registration.KnownType{Obj: new(cloudngfw_v20260601.GlobalRulestack)},
+		&registration.KnownType{Obj: new(cloudngfw_v20260601.GlobalRulestacksCertificate)},
+		&registration.KnownType{Obj: new(cloudngfw_v20260601.GlobalRulestacksFqdnlist)},
+		&registration.KnownType{Obj: new(cloudngfw_v20260601.GlobalRulestacksPostRule)},
+		&registration.KnownType{Obj: new(cloudngfw_v20260601.GlobalRulestacksPreRule)},
+		&registration.KnownType{Obj: new(cloudngfw_v20260601.GlobalRulestacksPrefixlist)},
+		&registration.KnownType{Obj: new(cloudngfw_v20260601.LocalRulestack)},
+		&registration.KnownType{Obj: new(cloudngfw_v20260601.LocalRulestacksCertificate)},
+		&registration.KnownType{Obj: new(cloudngfw_v20260601.LocalRulestacksFqdnlist)},
+		&registration.KnownType{Obj: new(cloudngfw_v20260601.LocalRulestacksLocalRule)},
+		&registration.KnownType{Obj: new(cloudngfw_v20260601.LocalRulestacksPrefixlist)})
+	result = append(
+		result,
+		&registration.KnownType{Obj: new(cloudngfw_v20260601s.Firewall)},
+		&registration.KnownType{Obj: new(cloudngfw_v20260601s.FirewallsCustomCaptureConfiguration)},
+		&registration.KnownType{Obj: new(cloudngfw_v20260601s.FirewallsMetric)},
+		&registration.KnownType{Obj: new(cloudngfw_v20260601s.GlobalRulestack)},
+		&registration.KnownType{Obj: new(cloudngfw_v20260601s.GlobalRulestacksCertificate)},
+		&registration.KnownType{Obj: new(cloudngfw_v20260601s.GlobalRulestacksFqdnlist)},
+		&registration.KnownType{Obj: new(cloudngfw_v20260601s.GlobalRulestacksPostRule)},
+		&registration.KnownType{Obj: new(cloudngfw_v20260601s.GlobalRulestacksPreRule)},
+		&registration.KnownType{Obj: new(cloudngfw_v20260601s.GlobalRulestacksPrefixlist)},
+		&registration.KnownType{Obj: new(cloudngfw_v20260601s.LocalRulestack)},
+		&registration.KnownType{Obj: new(cloudngfw_v20260601s.LocalRulestacksCertificate)},
+		&registration.KnownType{Obj: new(cloudngfw_v20260601s.LocalRulestacksFqdnlist)},
+		&registration.KnownType{Obj: new(cloudngfw_v20260601s.LocalRulestacksLocalRule)},
+		&registration.KnownType{Obj: new(cloudngfw_v20260601s.LocalRulestacksPrefixlist)})
 	result = append(result, &registration.KnownType{Obj: new(codesigning_v20251013.CodeSigningAccount)}, &registration.KnownType{Obj: new(codesigning_v20251013.CodeSigningAccountsCertificateProfile)})
 	result = append(result, &registration.KnownType{Obj: new(codesigning_v20251013s.CodeSigningAccount)}, &registration.KnownType{Obj: new(codesigning_v20251013s.CodeSigningAccountsCertificateProfile)})
 	result = append(
@@ -7068,6 +7202,18 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(dynatrace_v20240424s.MonitorsTagRule)})
 	result = append(
 		result,
+		&registration.KnownType{Obj: new(elastic_v20250601.Monitor)},
+		&registration.KnownType{Obj: new(elastic_v20250601.MonitorsMonitoredSubscription)},
+		&registration.KnownType{Obj: new(elastic_v20250601.MonitorsOpenAIIntegration)},
+		&registration.KnownType{Obj: new(elastic_v20250601.MonitorsTagRule)})
+	result = append(
+		result,
+		&registration.KnownType{Obj: new(elastic_v20250601s.Monitor)},
+		&registration.KnownType{Obj: new(elastic_v20250601s.MonitorsMonitoredSubscription)},
+		&registration.KnownType{Obj: new(elastic_v20250601s.MonitorsOpenAIIntegration)},
+		&registration.KnownType{Obj: new(elastic_v20250601s.MonitorsTagRule)})
+	result = append(
+		result,
 		&registration.KnownType{Obj: new(elasticsan_v20250901.ElasticSan)},
 		&registration.KnownType{Obj: new(elasticsan_v20250901.ElasticSansPrivateEndpointConnection)},
 		&registration.KnownType{Obj: new(elasticsan_v20250901.ElasticSansVolumegroup)},
@@ -7580,6 +7726,16 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(network_v20260301s.VpnSite)})
 	result = append(result, &registration.KnownType{Obj: new(networkfunction_v20221101.AzureTrafficCollector)}, &registration.KnownType{Obj: new(networkfunction_v20221101.AzureTrafficCollectorsCollectorPolicy)})
 	result = append(result, &registration.KnownType{Obj: new(networkfunction_v20221101s.AzureTrafficCollector)}, &registration.KnownType{Obj: new(networkfunction_v20221101s.AzureTrafficCollectorsCollectorPolicy)})
+	result = append(
+		result,
+		&registration.KnownType{Obj: new(newrelic_v20260601.Monitor)},
+		&registration.KnownType{Obj: new(newrelic_v20260601.MonitorsMonitoredSubscription)},
+		&registration.KnownType{Obj: new(newrelic_v20260601.MonitorsTagRule)})
+	result = append(
+		result,
+		&registration.KnownType{Obj: new(newrelic_v20260601s.Monitor)},
+		&registration.KnownType{Obj: new(newrelic_v20260601s.MonitorsMonitoredSubscription)},
+		&registration.KnownType{Obj: new(newrelic_v20260601s.MonitorsTagRule)})
 	result = append(
 		result,
 		&registration.KnownType{Obj: new(nginx_v20251101.NginxDeployment)},
@@ -8387,6 +8543,8 @@ func createScheme() *runtime.Scheme {
 	_ = cdn_v20261001s.AddToScheme(scheme)
 	_ = chaos_v20250101.AddToScheme(scheme)
 	_ = chaos_v20250101s.AddToScheme(scheme)
+	_ = cloudngfw_v20260601.AddToScheme(scheme)
+	_ = cloudngfw_v20260601s.AddToScheme(scheme)
 	_ = codesigning_v20251013.AddToScheme(scheme)
 	_ = codesigning_v20251013s.AddToScheme(scheme)
 	_ = cognitiveservices_v20250601.AddToScheme(scheme)
@@ -8467,6 +8625,8 @@ func createScheme() *runtime.Scheme {
 	_ = durabletask_v20260201s.AddToScheme(scheme)
 	_ = dynatrace_v20240424.AddToScheme(scheme)
 	_ = dynatrace_v20240424s.AddToScheme(scheme)
+	_ = elastic_v20250601.AddToScheme(scheme)
+	_ = elastic_v20250601s.AddToScheme(scheme)
 	_ = elasticsan_v20250901.AddToScheme(scheme)
 	_ = elasticsan_v20250901s.AddToScheme(scheme)
 	_ = eventgrid_v20250215.AddToScheme(scheme)
@@ -8553,6 +8713,8 @@ func createScheme() *runtime.Scheme {
 	_ = network_v20260301s.AddToScheme(scheme)
 	_ = networkfunction_v20221101.AddToScheme(scheme)
 	_ = networkfunction_v20221101s.AddToScheme(scheme)
+	_ = newrelic_v20260601.AddToScheme(scheme)
+	_ = newrelic_v20260601s.AddToScheme(scheme)
 	_ = nginx_v20251101.AddToScheme(scheme)
 	_ = nginx_v20251101s.AddToScheme(scheme)
 	_ = notificationhubs_v20230901.AddToScheme(scheme)
@@ -8850,6 +9012,20 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &chaos_customizations.ExperimentExtension{})
 	result = append(result, &chaos_customizations.TargetExtension{})
 	result = append(result, &chaos_customizations.TargetsCapabilityExtension{})
+	result = append(result, &cloudngfw_customizations.FirewallExtension{})
+	result = append(result, &cloudngfw_customizations.FirewallsCustomCaptureConfigurationExtension{})
+	result = append(result, &cloudngfw_customizations.FirewallsMetricExtension{})
+	result = append(result, &cloudngfw_customizations.GlobalRulestackExtension{})
+	result = append(result, &cloudngfw_customizations.GlobalRulestacksCertificateExtension{})
+	result = append(result, &cloudngfw_customizations.GlobalRulestacksFqdnlistExtension{})
+	result = append(result, &cloudngfw_customizations.GlobalRulestacksPostRuleExtension{})
+	result = append(result, &cloudngfw_customizations.GlobalRulestacksPreRuleExtension{})
+	result = append(result, &cloudngfw_customizations.GlobalRulestacksPrefixlistExtension{})
+	result = append(result, &cloudngfw_customizations.LocalRulestackExtension{})
+	result = append(result, &cloudngfw_customizations.LocalRulestacksCertificateExtension{})
+	result = append(result, &cloudngfw_customizations.LocalRulestacksFqdnlistExtension{})
+	result = append(result, &cloudngfw_customizations.LocalRulestacksLocalRuleExtension{})
+	result = append(result, &cloudngfw_customizations.LocalRulestacksPrefixlistExtension{})
 	result = append(result, &codesigning_customizations.CodeSigningAccountExtension{})
 	result = append(result, &codesigning_customizations.CodeSigningAccountsCertificateProfileExtension{})
 	result = append(result, &cognitiveservices_customizations.AccountsCapabilityHostExtension{})
@@ -9107,6 +9283,10 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &dynatrace_customizations.MonitorsMonitoredSubscriptionExtension{})
 	result = append(result, &dynatrace_customizations.MonitorsSingleSignOnConfigurationExtension{})
 	result = append(result, &dynatrace_customizations.MonitorsTagRuleExtension{})
+	result = append(result, &elastic_customizations.MonitorExtension{})
+	result = append(result, &elastic_customizations.MonitorsMonitoredSubscriptionExtension{})
+	result = append(result, &elastic_customizations.MonitorsOpenAIIntegrationExtension{})
+	result = append(result, &elastic_customizations.MonitorsTagRuleExtension{})
 	result = append(result, &elasticsan_customizations.ElasticSanExtension{})
 	result = append(result, &elasticsan_customizations.ElasticSansPrivateEndpointConnectionExtension{})
 	result = append(result, &elasticsan_customizations.ElasticSansVolumegroupExtension{})
@@ -9340,6 +9520,9 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &network_customizations.VpnSiteExtension{})
 	result = append(result, &networkfunction_customizations.AzureTrafficCollectorExtension{})
 	result = append(result, &networkfunction_customizations.AzureTrafficCollectorsCollectorPolicyExtension{})
+	result = append(result, &newrelic_customizations.MonitorExtension{})
+	result = append(result, &newrelic_customizations.MonitorsMonitoredSubscriptionExtension{})
+	result = append(result, &newrelic_customizations.MonitorsTagRuleExtension{})
 	result = append(result, &nginx_customizations.NginxDeploymentExtension{})
 	result = append(result, &nginx_customizations.NginxDeploymentsApiKeyExtension{})
 	result = append(result, &nginx_customizations.NginxDeploymentsCertificateExtension{})
@@ -10959,6 +11142,33 @@ func indexBatchBatchAccountsPoolUserAccountsSshPrivateKey(rawObj client.Object) 
 		result = append(result, userAccountItem.LinuxUserConfiguration.SshPrivateKey.Index()...)
 	}
 	return result
+}
+
+// indexCloudngfwFirewallConfigString an index function for cloudngfw_v20260601.Firewall .spec.panoramaConfig.configString
+func indexCloudngfwFirewallConfigString(rawObj client.Object) []string {
+	obj, ok := rawObj.(*cloudngfw_v20260601.Firewall)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.PanoramaConfig == nil {
+		return nil
+	}
+	if obj.Spec.PanoramaConfig.ConfigString == nil {
+		return nil
+	}
+	return obj.Spec.PanoramaConfig.ConfigString.Index()
+}
+
+// indexCloudngfwFirewallsMetricApplicationInsightsConnectionString an index function for cloudngfw_v20260601.FirewallsMetric .spec.applicationInsightsConnectionString
+func indexCloudngfwFirewallsMetricApplicationInsightsConnectionString(rawObj client.Object) []string {
+	obj, ok := rawObj.(*cloudngfw_v20260601.FirewallsMetric)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.ApplicationInsightsConnectionString == nil {
+		return nil
+	}
+	return obj.Spec.ApplicationInsightsConnectionString.Index()
 }
 
 // indexCognitiveservicesAccountsConnectionAccountKeyKey an index function for cognitiveservices_v20250601.AccountsConnection .spec.properties.accountKey.credentials.key
@@ -14083,6 +14293,21 @@ func indexDocumentdbDatabaseAccountsTableRoleAssignmentPrincipalIdFromConfig(raw
 	return obj.Spec.PrincipalIdFromConfig.Index()
 }
 
+// indexElasticMonitorsOpenAIIntegrationKey an index function for elastic_v20250601.MonitorsOpenAIIntegration .spec.properties.key
+func indexElasticMonitorsOpenAIIntegrationKey(rawObj client.Object) []string {
+	obj, ok := rawObj.(*elastic_v20250601.MonitorsOpenAIIntegration)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.Key == nil {
+		return nil
+	}
+	return obj.Spec.Properties.Key.Index()
+}
+
 // indexEventgridNamespacesTopicsEventSubscriptionPushAzureActiveDirectoryApplicationIdOrUriFromConfig an index function for eventgrid_v20250215.NamespacesTopicsEventSubscription .spec.deliveryConfiguration.push.destination.webHook.azureActiveDirectoryApplicationIdOrUriFromConfig
 func indexEventgridNamespacesTopicsEventSubscriptionPushAzureActiveDirectoryApplicationIdOrUriFromConfig(rawObj client.Object) []string {
 	obj, ok := rawObj.(*eventgrid_v20250215.NamespacesTopicsEventSubscription)
@@ -15736,6 +15961,24 @@ func indexNetworkVpnSiteSiteKey(rawObj client.Object) []string {
 		return nil
 	}
 	return obj.Spec.SiteKey.Index()
+}
+
+// indexNewrelicMonitorIngestionKey an index function for newrelic_v20260601.Monitor .spec.newRelicAccountProperties.accountInfo.ingestionKey
+func indexNewrelicMonitorIngestionKey(rawObj client.Object) []string {
+	obj, ok := rawObj.(*newrelic_v20260601.Monitor)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.NewRelicAccountProperties == nil {
+		return nil
+	}
+	if obj.Spec.NewRelicAccountProperties.AccountInfo == nil {
+		return nil
+	}
+	if obj.Spec.NewRelicAccountProperties.AccountInfo.IngestionKey == nil {
+		return nil
+	}
+	return obj.Spec.NewRelicAccountProperties.AccountInfo.IngestionKey.Index()
 }
 
 // indexNginxNginxDeploymentsApiKeySecretText an index function for nginx_v20251101.NginxDeploymentsApiKey .spec.properties.secretText

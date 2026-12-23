@@ -23,6 +23,7 @@ rules:
   - cache.azure.hfl.dev
   - cdn.azure.hfl.dev
   - chaos.azure.hfl.dev
+  - cloudngfw.azure.hfl.dev
   - codesigning.azure.hfl.dev
   - cognitiveservices.azure.hfl.dev
   - compute.azure.hfl.dev
@@ -50,6 +51,7 @@ rules:
   - documentdb.azure.hfl.dev
   - durabletask.azure.hfl.dev
   - dynatrace.azure.hfl.dev
+  - elastic.azure.hfl.dev
   - elasticsan.azure.hfl.dev
   - eventgrid.azure.hfl.dev
   - eventhub.azure.hfl.dev
@@ -80,6 +82,7 @@ rules:
   - netapp.azure.hfl.dev
   - network.azure.hfl.dev
   - networkfunction.azure.hfl.dev
+  - newrelic.azure.hfl.dev
   - nginx.azure.hfl.dev
   - notificationhubs.azure.hfl.dev
   - operationalinsights.azure.hfl.dev
@@ -135,6 +138,7 @@ rules:
   - cache.azure.hfl.dev
   - cdn.azure.hfl.dev
   - chaos.azure.hfl.dev
+  - cloudngfw.azure.hfl.dev
   - codesigning.azure.hfl.dev
   - cognitiveservices.azure.hfl.dev
   - compute.azure.hfl.dev
@@ -162,6 +166,7 @@ rules:
   - documentdb.azure.hfl.dev
   - durabletask.azure.hfl.dev
   - dynatrace.azure.hfl.dev
+  - elastic.azure.hfl.dev
   - elasticsan.azure.hfl.dev
   - eventgrid.azure.hfl.dev
   - eventhub.azure.hfl.dev
@@ -192,6 +197,7 @@ rules:
   - netapp.azure.hfl.dev
   - network.azure.hfl.dev
   - networkfunction.azure.hfl.dev
+  - newrelic.azure.hfl.dev
   - nginx.azure.hfl.dev
   - notificationhubs.azure.hfl.dev
   - operationalinsights.azure.hfl.dev
