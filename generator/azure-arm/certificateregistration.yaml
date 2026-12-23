@@ -22,3 +22,6 @@ groupModelConfiguration:
     AppServiceCertificate:
       KeyVaultId:
         $referenceType: arm # the vault that keeps the certificate
+    AppServiceCertificateOrderProperties:
+      DomainVerificationToken:
+        $importSecretMode: never # published in the domain's DNS to prove who owns it
