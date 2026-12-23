@@ -17,5 +17,7 @@ NewRelic.Observability
 Nginx.NginxPlus
 Oracle.Database
 PaloAltoNetworks.Cloudngfw
+Pinecone.VectorDb
 PureStorage.Block
 Qumulo.Storage
+SplitIO.Experimentation

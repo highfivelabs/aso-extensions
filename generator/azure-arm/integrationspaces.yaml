@@ -1,0 +1,34 @@
+# Azure Integration Environments (Microsoft.IntegrationSpaces,
+# 2023-11-14-preview, the newest version; no stable one). Azure Service Operator has none of it
+# (docs/plan.md f163). Owned by a resource group and our Space.
+typeFilters:
+  - action: include
+    group: integrationspaces
+    version: v20231114preview
+    because: the newest version with these resources, which no stable version has (docs/plan.md f163)
+  - action: prune
+    group: integrationspaces
+    because: every other version is left alone
+groupModelConfiguration:
+  2023-11-14-preview:
+    Space:
+      $exportAs: Space
+      $supportedFrom: v0.1.0
+    Spaces_Application:
+      $exportAs: SpacesApplication
+      $supportedFrom: v0.1.0
+    Spaces_Applications_BusinessProcess:
+      $exportAs: SpacesApplicationsBusinessProcess
+      $supportedFrom: v0.1.0
+    Spaces_Applications_Resource:
+      $exportAs: SpacesApplicationsResource
+      $supportedFrom: v0.1.0
+    Spaces_InfrastructureResource:
+      $exportAs: SpacesInfrastructureResource
+      $supportedFrom: v0.1.0
+    ApplicationResourceProperties:
+      ResourceId:
+        $referenceType: arm # a resource of the application
+    InfrastructureResourceProperties:
+      ResourceId:
+        $referenceType: arm # a resource the applications share

@@ -224,3 +224,9 @@ specification/sovereign
 specification/onlineexperimentation
 specification/programmableconnectivity
 specification/azure-native-integrations/resource-manager/Kore.AgentPlatform
+specification/liftrpinecone
+specification/splitio
+specification/azureintegrationspaces
+specification/platformvalidation
+specification/agricultureplatform
+specification/oep

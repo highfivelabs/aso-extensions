@@ -197,6 +197,12 @@ imports:
   onlineexperimentation: azure-arm/onlineexperimentation.yaml
   programmableconnectivity: azure-arm/programmableconnectivity.yaml
   kore: azure-arm/kore.yaml
+  pinecone: azure-arm/pinecone.yaml
+  splitio: azure-arm/splitio.yaml
+  integrationspaces: azure-arm/integrationspaces.yaml
+  platformvalidation: azure-arm/platformvalidation.yaml
+  agricultureplatform: azure-arm/agricultureplatform.yaml
+  openenergyplatform: azure-arm/openenergyplatform.yaml
   billing: azure-arm/billing.yaml
   serialconsole: azure-arm/serialconsole.yaml
   capacity: azure-arm/capacity.yaml
@@ -396,5 +402,15 @@ status:
       # a partner's provider namespace (provider-namespaces.txt)
       basePath: 'azure-native-integrations/resource-manager/Kore.AgentPlatform',
       namespace: 'Kore'
+    },
+    {
+      # a partner's provider namespace (provider-namespaces.txt)
+      basePath: 'liftrpinecone/resource-manager',
+      namespace: 'Pinecone'
+    },
+    {
+      # a partner's provider namespace (provider-namespaces.txt)
+      basePath: 'splitio/resource-manager',
+      namespace: 'SplitIO'
     },
   ]
