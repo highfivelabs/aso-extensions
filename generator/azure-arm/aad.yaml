@@ -66,6 +66,6 @@ groupModelConfiguration:
     ForestTrust:
       TrustPassword:
         $importSecretMode: required # the password both sides of the trust share
-    ContainerAccount:
+    DomainServices_OuContainer_Spec: # the PUT takes the container's first account itself
       Password:
         $importSecretMode: required # the account's password
