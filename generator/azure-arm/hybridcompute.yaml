@@ -5,7 +5,8 @@
 # Operator has none of it (docs/plan.md f118). 
 # Owned by a resource group, our Machine and PrivateLinkScope; a Setting is an
 # extension resource of a machine. The agent on a machine connects it: making a
-# Machine installs no agent. Not here: networkConfigurations (no PUT).
+# Machine installs no agent. Not here: networkConfigurations (in
+# 2025-01-13, gone from the versions since).
 typeFilters:
   - action: include
     group: hybridcompute
