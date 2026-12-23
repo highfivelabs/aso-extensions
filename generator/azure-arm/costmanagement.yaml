@@ -54,7 +54,9 @@ groupModelConfiguration:
         $referenceType: simple # a storage account's name (with sasToken, for partners), not an ARM ID
       SasToken:
         $referenceType: simple # x-ms-secret: a SAS token, read from a Secret
-
+    KpiProperties:
+      Id:
+        $referenceType: arm # the budget the view measures against
 typeTransformers:
   - group: costmanagement
     version: v20260601

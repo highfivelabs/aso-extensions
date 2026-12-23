@@ -22,6 +22,12 @@ typeTransformers:
     property: Properties
     remove: true
     because: the spec gives it no type and names nothing to set in it; a sync group is its name
+  - group: storagesync
+    version: v20251201
+    name: PrivateEndpointConnectionProperties
+    property: ProvisioningState
+    remove: true
+    because: set by Azure; should be marked readOnly (as servicebus.yaml removes it)
 groupModelConfiguration:
   2025-12-01:
     StorageSyncService:
