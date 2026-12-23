@@ -631,9 +631,7 @@ CloudsProjectsService: Resource
 │           ├── TracingConfig: *Object (3 properties)
 │           │   ├── Enabled: *bool
 │           │   ├── ExporterImportPath: *string
-│           │   └── SamplingRatio: Validated<*int> (2 rules)
-│           │       ├── Rule 0: Maximum: 1
-│           │       └── Rule 1: Minimum: 0
+│           │   └── SamplingRatio: *float64
 │           ├── TrafficPercent: Validated<*int> (2 rules)
 │           │   ├── Rule 0: Maximum: 100
 │           │   └── Rule 1: Minimum: 0

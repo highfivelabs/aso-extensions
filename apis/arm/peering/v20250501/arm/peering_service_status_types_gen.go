@@ -64,9 +64,6 @@ type LogAnalyticsWorkspaceProperties_STATUS struct {
 	// ConnectedAgents: The list of connected agents.
 	ConnectedAgents []string `json:"connectedAgents,omitempty"`
 
-	// Key: The Workspace Key.
-	Key *string `json:"key,omitempty"`
-
 	// WorkspaceID: The Workspace ID.
 	WorkspaceID *string `json:"workspaceID,omitempty"`
 }

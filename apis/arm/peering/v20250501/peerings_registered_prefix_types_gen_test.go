@@ -149,6 +149,95 @@ func PeeringsRegisteredPrefixGenerator() *rapid.Generator[PeeringsRegisteredPref
 	return peeringsRegisteredPrefixGenerator
 }
 
+// Test_PeeringsRegisteredPrefixOperatorSecrets_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of PeeringsRegisteredPrefixOperatorSecrets can be assigned to storage and back losslessly
+func Test_PeeringsRegisteredPrefixOperatorSecrets_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
+	t.Parallel()
+
+	if testing.Short() {
+		return
+	}
+
+	rapid.Check(t, func(t *rapid.T) {
+		subject := PeeringsRegisteredPrefixOperatorSecretsGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
+
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.PeeringsRegisteredPrefixOperatorSecrets
+		err := copied.AssignProperties_To_PeeringsRegisteredPrefixOperatorSecrets(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
+
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual PeeringsRegisteredPrefixOperatorSecrets
+		err = actual.AssignProperties_From_PeeringsRegisteredPrefixOperatorSecrets(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
+
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
+}
+
+func Test_PeeringsRegisteredPrefixOperatorSecrets_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
+	t.Parallel()
+
+	if testing.Short() {
+		return
+	}
+
+	rapid.Check(t, RunJSONSerializationTestForPeeringsRegisteredPrefixOperatorSecrets)
+}
+
+// RunJSONSerializationTestForPeeringsRegisteredPrefixOperatorSecrets runs a test to see if a specific instance of PeeringsRegisteredPrefixOperatorSecrets round trips to JSON and back losslessly
+func RunJSONSerializationTestForPeeringsRegisteredPrefixOperatorSecrets(t *rapid.T) {
+	subject := PeeringsRegisteredPrefixOperatorSecretsGenerator().Draw(t, "subject")
+	// Serialize to JSON
+	bin, err := json.Marshal(subject)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	// Deserialize back into memory
+	var actual PeeringsRegisteredPrefixOperatorSecrets
+	err = json.Unmarshal(bin, &actual)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	// Check for outcome
+	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+	if !match {
+		actualFmt := pretty.Sprint(actual)
+		subjectFmt := pretty.Sprint(subject)
+		result := diff.Diff(subjectFmt, actualFmt)
+		t.Error(result)
+	}
+}
+
+// Generator of PeeringsRegisteredPrefixOperatorSecrets instances for property testing - lazily instantiated by
+// PeeringsRegisteredPrefixOperatorSecretsGenerator()
+var peeringsRegisteredPrefixOperatorSecretsGenerator *rapid.Generator[PeeringsRegisteredPrefixOperatorSecrets]
+
+// PeeringsRegisteredPrefixOperatorSecretsGenerator returns a generator of PeeringsRegisteredPrefixOperatorSecrets instances for property testing.
+func PeeringsRegisteredPrefixOperatorSecretsGenerator() *rapid.Generator[PeeringsRegisteredPrefixOperatorSecrets] {
+	if peeringsRegisteredPrefixOperatorSecretsGenerator != nil {
+		return peeringsRegisteredPrefixOperatorSecretsGenerator
+	}
+
+	peeringsRegisteredPrefixOperatorSecretsGenerator = rapid.Just(PeeringsRegisteredPrefixOperatorSecrets{})
+
+	return peeringsRegisteredPrefixOperatorSecretsGenerator
+}
+
 // Test_PeeringsRegisteredPrefixOperatorSpec_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of PeeringsRegisteredPrefixOperatorSpec can be assigned to storage and back losslessly
 func Test_PeeringsRegisteredPrefixOperatorSpec_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
@@ -233,7 +322,13 @@ func PeeringsRegisteredPrefixOperatorSpecGenerator() *rapid.Generator[PeeringsRe
 		return peeringsRegisteredPrefixOperatorSpecGenerator
 	}
 
-	peeringsRegisteredPrefixOperatorSpecGenerator = rapid.Just(PeeringsRegisteredPrefixOperatorSpec{})
+	secrets := rapid.Ptr(PeeringsRegisteredPrefixOperatorSecretsGenerator(), true)
+
+	peeringsRegisteredPrefixOperatorSpecGenerator = rapid.Custom(func(t *rapid.T) PeeringsRegisteredPrefixOperatorSpec {
+		var result PeeringsRegisteredPrefixOperatorSpec
+		result.Secrets = secrets.Draw(t, "Secrets")
+		return result
+	})
 
 	return peeringsRegisteredPrefixOperatorSpecGenerator
 }
@@ -332,7 +427,6 @@ func PeeringsRegisteredPrefix_STATUSGenerator() *rapid.Generator[PeeringsRegiste
 		result.ErrorMessage = ptrString.Draw(t, "ErrorMessage")
 		result.Id = ptrString.Draw(t, "Id")
 		result.Name = ptrString.Draw(t, "Name")
-		result.PeeringServicePrefixKey = ptrString.Draw(t, "PeeringServicePrefixKey")
 		result.Prefix = ptrString.Draw(t, "Prefix")
 		result.PrefixValidationState = prefixValidationState.Draw(t, "PrefixValidationState")
 		result.ProvisioningState = provisioningState.Draw(t, "ProvisioningState")

@@ -66,7 +66,6 @@ func PeeringRegisteredPrefixProperties_STATUSGenerator() *rapid.Generator[Peerin
 	peeringRegisteredPrefixProperties_STATUSGenerator = rapid.Custom(func(t *rapid.T) PeeringRegisteredPrefixProperties_STATUS {
 		var result PeeringRegisteredPrefixProperties_STATUS
 		result.ErrorMessage = ptrString.Draw(t, "ErrorMessage")
-		result.PeeringServicePrefixKey = ptrString.Draw(t, "PeeringServicePrefixKey")
 		result.Prefix = ptrString.Draw(t, "Prefix")
 		result.PrefixValidationState = prefixValidationState.Draw(t, "PrefixValidationState")
 		result.ProvisioningState = provisioningState.Draw(t, "ProvisioningState")

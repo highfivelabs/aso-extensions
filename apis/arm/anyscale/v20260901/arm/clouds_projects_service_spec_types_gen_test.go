@@ -313,7 +313,7 @@ func TracingConfigGenerator() *rapid.Generator[TracingConfig] {
 
 	enabled := rapid.Ptr(rapid.Bool(), true)
 	exporterImportPath := rapid.Ptr(rapid.String(), true)
-	samplingRatio := rapid.Ptr(rapid.Int(), true)
+	samplingRatio := rapid.Ptr(rapid.Float64(), true)
 
 	tracingConfigGenerator = rapid.Custom(func(t *rapid.T) TracingConfig {
 		var result TracingConfig

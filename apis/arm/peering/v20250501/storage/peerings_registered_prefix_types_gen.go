@@ -210,17 +210,16 @@ func (prefix *PeeringsRegisteredPrefix_Spec) ConvertSpecTo(destination genruntim
 
 // Storage version of v20250501.PeeringsRegisteredPrefix_STATUS
 type PeeringsRegisteredPrefix_STATUS struct {
-	Conditions              []conditions.Condition `json:"conditions,omitempty"`
-	ErrorMessage            *string                `json:"errorMessage,omitempty"`
-	Id                      *string                `json:"id,omitempty"`
-	Name                    *string                `json:"name,omitempty"`
-	PeeringServicePrefixKey *string                `json:"peeringServicePrefixKey,omitempty"`
-	Prefix                  *string                `json:"prefix,omitempty"`
-	PrefixValidationState   *string                `json:"prefixValidationState,omitempty"`
-	PropertyBag             genruntime.PropertyBag `json:"$propertyBag,omitempty"`
-	ProvisioningState       *string                `json:"provisioningState,omitempty"`
-	SystemData              *SystemData_STATUS     `json:"systemData,omitempty"`
-	Type                    *string                `json:"type,omitempty"`
+	Conditions            []conditions.Condition `json:"conditions,omitempty"`
+	ErrorMessage          *string                `json:"errorMessage,omitempty"`
+	Id                    *string                `json:"id,omitempty"`
+	Name                  *string                `json:"name,omitempty"`
+	Prefix                *string                `json:"prefix,omitempty"`
+	PrefixValidationState *string                `json:"prefixValidationState,omitempty"`
+	PropertyBag           genruntime.PropertyBag `json:"$propertyBag,omitempty"`
+	ProvisioningState     *string                `json:"provisioningState,omitempty"`
+	SystemData            *SystemData_STATUS     `json:"systemData,omitempty"`
+	Type                  *string                `json:"type,omitempty"`
 }
 
 var _ genruntime.ConvertibleStatus = &PeeringsRegisteredPrefix_STATUS{}
@@ -246,9 +245,16 @@ func (prefix *PeeringsRegisteredPrefix_STATUS) ConvertStatusTo(destination genru
 // Storage version of v20250501.PeeringsRegisteredPrefixOperatorSpec
 // Details for configuring operator behavior. Fields in this struct are interpreted by the operator directly rather than being passed to Azure
 type PeeringsRegisteredPrefixOperatorSpec struct {
-	ConfigMapExpressions []*core.DestinationExpression `json:"configMapExpressions,omitempty"`
-	PropertyBag          genruntime.PropertyBag        `json:"$propertyBag,omitempty"`
-	SecretExpressions    []*core.DestinationExpression `json:"secretExpressions,omitempty"`
+	ConfigMapExpressions []*core.DestinationExpression            `json:"configMapExpressions,omitempty"`
+	PropertyBag          genruntime.PropertyBag                   `json:"$propertyBag,omitempty"`
+	SecretExpressions    []*core.DestinationExpression            `json:"secretExpressions,omitempty"`
+	Secrets              *PeeringsRegisteredPrefixOperatorSecrets `json:"secrets,omitempty"`
+}
+
+// Storage version of v20250501.PeeringsRegisteredPrefixOperatorSecrets
+type PeeringsRegisteredPrefixOperatorSecrets struct {
+	PeeringServicePrefixKey *genruntime.SecretDestination `json:"peeringServicePrefixKey,omitempty"`
+	PropertyBag             genruntime.PropertyBag        `json:"$propertyBag,omitempty"`
 }
 
 func init() {

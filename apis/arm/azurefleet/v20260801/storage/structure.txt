@@ -648,21 +648,21 @@ Fleet: Resource
 │   │   ├── ExcludedVMSizes: string[]
 │   │   ├── LocalStorageDiskTypes: string[]
 │   │   ├── LocalStorageInGiB: *Object (3 properties)
-│   │   │   ├── Max: *int
-│   │   │   ├── Min: *int
+│   │   │   ├── Max: *float64
+│   │   │   ├── Min: *float64
 │   │   │   └── PropertyBag: genruntime.PropertyBag
 │   │   ├── LocalStorageSupport: *string
 │   │   ├── MemoryInGiB: *Object (3 properties)
-│   │   │   ├── Max: *int
-│   │   │   ├── Min: *int
+│   │   │   ├── Max: *float64
+│   │   │   ├── Min: *float64
 │   │   │   └── PropertyBag: genruntime.PropertyBag
 │   │   ├── MemoryInGiBPerVCpu: *Object (3 properties)
-│   │   │   ├── Max: *int
-│   │   │   ├── Min: *int
+│   │   │   ├── Max: *float64
+│   │   │   ├── Min: *float64
 │   │   │   └── PropertyBag: genruntime.PropertyBag
 │   │   ├── NetworkBandwidthInMbps: *Object (3 properties)
-│   │   │   ├── Max: *int
-│   │   │   ├── Min: *int
+│   │   │   ├── Max: *float64
+│   │   │   ├── Min: *float64
 │   │   │   └── PropertyBag: genruntime.PropertyBag
 │   │   ├── NetworkInterfaceCount: *Object (3 properties)
 │   │   │   ├── Max: *int

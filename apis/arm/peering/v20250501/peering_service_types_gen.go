@@ -1077,9 +1077,6 @@ type LogAnalyticsWorkspaceProperties_STATUS struct {
 	// ConnectedAgents: The list of connected agents.
 	ConnectedAgents []string `json:"connectedAgents,omitempty"`
 
-	// Key: The Workspace Key.
-	Key *string `json:"key,omitempty"`
-
 	// WorkspaceID: The Workspace ID.
 	WorkspaceID *string `json:"workspaceID,omitempty"`
 }
@@ -1103,12 +1100,6 @@ func (properties *LogAnalyticsWorkspaceProperties_STATUS) PopulateFromARM(owner 
 		properties.ConnectedAgents = append(properties.ConnectedAgents, item)
 	}
 
-	// Set property "Key":
-	if typedInput.Key != nil {
-		key := *typedInput.Key
-		properties.Key = &key
-	}
-
 	// Set property "WorkspaceID":
 	if typedInput.WorkspaceID != nil {
 		workspaceID := *typedInput.WorkspaceID
@@ -1125,9 +1116,6 @@ func (properties *LogAnalyticsWorkspaceProperties_STATUS) AssignProperties_From_
 	// ConnectedAgents
 	properties.ConnectedAgents = genruntime.CloneSliceOfString(source.ConnectedAgents)
 
-	// Key
-	properties.Key = genruntime.ClonePointerToString(source.Key)
-
 	// WorkspaceID
 	properties.WorkspaceID = genruntime.ClonePointerToString(source.WorkspaceID)
 
@@ -1142,9 +1130,6 @@ func (properties *LogAnalyticsWorkspaceProperties_STATUS) AssignProperties_To_Lo
 
 	// ConnectedAgents
 	destination.ConnectedAgents = genruntime.CloneSliceOfString(properties.ConnectedAgents)
-
-	// Key
-	destination.Key = genruntime.ClonePointerToString(properties.Key)
 
 	// WorkspaceID
 	destination.WorkspaceID = genruntime.ClonePointerToString(properties.WorkspaceID)

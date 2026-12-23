@@ -492,9 +492,6 @@ type PeeringsRegisteredAsn_STATUS struct {
 	// Name: The name of the resource
 	Name *string `json:"name,omitempty"`
 
-	// PeeringServicePrefixKey: The peering service prefix key that is to be shared with the customer.
-	PeeringServicePrefixKey *string `json:"peeringServicePrefixKey,omitempty"`
-
 	// ProvisioningState: The provisioning state of the resource.
 	ProvisioningState *ProvisioningState_STATUS `json:"provisioningState,omitempty"`
 
@@ -592,15 +589,6 @@ func (registeredAsn *PeeringsRegisteredAsn_STATUS) PopulateFromARM(owner genrunt
 		registeredAsn.Name = &name
 	}
 
-	// Set property "PeeringServicePrefixKey":
-	// copying flattened property:
-	if typedInput.Properties != nil {
-		if typedInput.Properties.PeeringServicePrefixKey != nil {
-			peeringServicePrefixKey := *typedInput.Properties.PeeringServicePrefixKey
-			registeredAsn.PeeringServicePrefixKey = &peeringServicePrefixKey
-		}
-	}
-
 	// Set property "ProvisioningState":
 	// copying flattened property:
 	if typedInput.Properties != nil {
@@ -648,9 +636,6 @@ func (registeredAsn *PeeringsRegisteredAsn_STATUS) AssignProperties_From_Peering
 	// Name
 	registeredAsn.Name = genruntime.ClonePointerToString(source.Name)
 
-	// PeeringServicePrefixKey
-	registeredAsn.PeeringServicePrefixKey = genruntime.ClonePointerToString(source.PeeringServicePrefixKey)
-
 	// ProvisioningState
 	if source.ProvisioningState != nil {
 		provisioningState := *source.ProvisioningState
@@ -696,9 +681,6 @@ func (registeredAsn *PeeringsRegisteredAsn_STATUS) AssignProperties_To_PeeringsR
 	// Name
 	destination.Name = genruntime.ClonePointerToString(registeredAsn.Name)
 
-	// PeeringServicePrefixKey
-	destination.PeeringServicePrefixKey = genruntime.ClonePointerToString(registeredAsn.PeeringServicePrefixKey)
-
 	// ProvisioningState
 	if registeredAsn.ProvisioningState != nil {
 		provisioningState := string(*registeredAsn.ProvisioningState)
@@ -740,6 +722,9 @@ type PeeringsRegisteredAsnOperatorSpec struct {
 
 	// SecretExpressions: configures where to place operator written dynamic secrets (created with CEL expressions).
 	SecretExpressions []*core.DestinationExpression `json:"secretExpressions,omitempty"`
+
+	// Secrets: configures where to place Azure generated secrets.
+	Secrets *PeeringsRegisteredAsnOperatorSecrets `json:"secrets,omitempty"`
 }
 
 // AssignProperties_From_PeeringsRegisteredAsnOperatorSpec populates our PeeringsRegisteredAsnOperatorSpec from the provided source PeeringsRegisteredAsnOperatorSpec
@@ -775,6 +760,18 @@ func (operator *PeeringsRegisteredAsnOperatorSpec) AssignProperties_From_Peering
 		operator.SecretExpressions = secretExpressionList
 	} else {
 		operator.SecretExpressions = nil
+	}
+
+	// Secrets
+	if source.Secrets != nil {
+		var secret PeeringsRegisteredAsnOperatorSecrets
+		err := secret.AssignProperties_From_PeeringsRegisteredAsnOperatorSecrets(source.Secrets)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_From_PeeringsRegisteredAsnOperatorSecrets() to populate field Secrets")
+		}
+		operator.Secrets = &secret
+	} else {
+		operator.Secrets = nil
 	}
 
 	// No error
@@ -816,6 +813,63 @@ func (operator *PeeringsRegisteredAsnOperatorSpec) AssignProperties_To_PeeringsR
 		destination.SecretExpressions = secretExpressionList
 	} else {
 		destination.SecretExpressions = nil
+	}
+
+	// Secrets
+	if operator.Secrets != nil {
+		var secret storage.PeeringsRegisteredAsnOperatorSecrets
+		err := operator.Secrets.AssignProperties_To_PeeringsRegisteredAsnOperatorSecrets(&secret)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_To_PeeringsRegisteredAsnOperatorSecrets() to populate field Secrets")
+		}
+		destination.Secrets = &secret
+	} else {
+		destination.Secrets = nil
+	}
+
+	// Update the property bag
+	if len(propertyBag) > 0 {
+		destination.PropertyBag = propertyBag
+	} else {
+		destination.PropertyBag = nil
+	}
+
+	// No error
+	return nil
+}
+
+type PeeringsRegisteredAsnOperatorSecrets struct {
+	// PeeringServicePrefixKey: indicates where the PeeringServicePrefixKey secret should be placed. If omitted, the secret
+	// will not be retrieved from Azure.
+	PeeringServicePrefixKey *genruntime.SecretDestination `json:"peeringServicePrefixKey,omitempty"`
+}
+
+// AssignProperties_From_PeeringsRegisteredAsnOperatorSecrets populates our PeeringsRegisteredAsnOperatorSecrets from the provided source PeeringsRegisteredAsnOperatorSecrets
+func (secrets *PeeringsRegisteredAsnOperatorSecrets) AssignProperties_From_PeeringsRegisteredAsnOperatorSecrets(source *storage.PeeringsRegisteredAsnOperatorSecrets) error {
+
+	// PeeringServicePrefixKey
+	if source.PeeringServicePrefixKey != nil {
+		peeringServicePrefixKey := *source.PeeringServicePrefixKey.DeepCopy()
+		secrets.PeeringServicePrefixKey = &peeringServicePrefixKey
+	} else {
+		secrets.PeeringServicePrefixKey = nil
+	}
+
+	// No error
+	return nil
+}
+
+// AssignProperties_To_PeeringsRegisteredAsnOperatorSecrets populates the provided destination PeeringsRegisteredAsnOperatorSecrets from our PeeringsRegisteredAsnOperatorSecrets
+func (secrets *PeeringsRegisteredAsnOperatorSecrets) AssignProperties_To_PeeringsRegisteredAsnOperatorSecrets(destination *storage.PeeringsRegisteredAsnOperatorSecrets) error {
+	// Create a new property bag
+	propertyBag := genruntime.NewPropertyBag()
+
+	// PeeringServicePrefixKey
+	if secrets.PeeringServicePrefixKey != nil {
+		peeringServicePrefixKey := *secrets.PeeringServicePrefixKey.DeepCopy()
+		destination.PeeringServicePrefixKey = &peeringServicePrefixKey
+	} else {
+		destination.PeeringServicePrefixKey = nil
 	}
 
 	// Update the property bag

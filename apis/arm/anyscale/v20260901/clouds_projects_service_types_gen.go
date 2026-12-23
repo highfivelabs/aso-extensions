@@ -3050,11 +3050,9 @@ type TracingConfig struct {
 	// ExporterImportPath: Custom tracing exporter import path. Should be of the form 'module.submodule.export_tracing'.
 	ExporterImportPath *string `json:"exporterImportPath,omitempty"`
 
-	// +kubebuilder:validation:Maximum=1
-	// +kubebuilder:validation:Minimum=0
 	// SamplingRatio: The sampling ratio for tracing (0.0 to 1.0). Reducing the ratio minimizes serving latency and storage
 	// overhead. Defaults to 1.0.
-	SamplingRatio *int `json:"samplingRatio,omitempty"`
+	SamplingRatio *float64 `json:"samplingRatio,omitempty"`
 }
 
 var _ genruntime.ARMTransformer = &TracingConfig{}
@@ -3135,7 +3133,12 @@ func (config *TracingConfig) AssignProperties_From_TracingConfig(source *storage
 	config.ExporterImportPath = genruntime.ClonePointerToString(source.ExporterImportPath)
 
 	// SamplingRatio
-	config.SamplingRatio = genruntime.ClonePointerToInt(source.SamplingRatio)
+	if source.SamplingRatio != nil {
+		samplingRatio := *source.SamplingRatio
+		config.SamplingRatio = &samplingRatio
+	} else {
+		config.SamplingRatio = nil
+	}
 
 	// No error
 	return nil
@@ -3158,7 +3161,12 @@ func (config *TracingConfig) AssignProperties_To_TracingConfig(destination *stor
 	destination.ExporterImportPath = genruntime.ClonePointerToString(config.ExporterImportPath)
 
 	// SamplingRatio
-	destination.SamplingRatio = genruntime.ClonePointerToInt(config.SamplingRatio)
+	if config.SamplingRatio != nil {
+		samplingRatio := *config.SamplingRatio
+		destination.SamplingRatio = &samplingRatio
+	} else {
+		destination.SamplingRatio = nil
+	}
 
 	// Update the property bag
 	if len(propertyBag) > 0 {
@@ -3187,7 +3195,7 @@ func (config *TracingConfig) Initialize_From_TracingConfig_STATUS(source *Tracin
 
 	// SamplingRatio
 	if source.SamplingRatio != nil {
-		samplingRatio := genruntime.GetIntFromFloat(*source.SamplingRatio)
+		samplingRatio := *source.SamplingRatio
 		config.SamplingRatio = &samplingRatio
 	} else {
 		config.SamplingRatio = nil

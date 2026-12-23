@@ -26,9 +26,6 @@ type PeeringRegisteredPrefixProperties_STATUS struct {
 	// ErrorMessage: The error message associated with the validation state, if any.
 	ErrorMessage *string `json:"errorMessage,omitempty"`
 
-	// PeeringServicePrefixKey: The peering service prefix key that is to be shared with the customer.
-	PeeringServicePrefixKey *string `json:"peeringServicePrefixKey,omitempty"`
-
 	// Prefix: The customer's prefix from which traffic originates.
 	Prefix *string `json:"prefix,omitempty"`
 

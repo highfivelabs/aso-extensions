@@ -98,14 +98,13 @@ func LogAnalyticsWorkspaceProperties_STATUSGenerator() *rapid.Generator[LogAnaly
 		return logAnalyticsWorkspaceProperties_STATUSGenerator
 	}
 
-	ptrString := rapid.Ptr(rapid.String(), true)
 	connectedAgents := rapid.SliceOf(rapid.String())
+	workspaceID := rapid.Ptr(rapid.String(), true)
 
 	logAnalyticsWorkspaceProperties_STATUSGenerator = rapid.Custom(func(t *rapid.T) LogAnalyticsWorkspaceProperties_STATUS {
 		var result LogAnalyticsWorkspaceProperties_STATUS
 		result.ConnectedAgents = connectedAgents.Draw(t, "ConnectedAgents")
-		result.Key = ptrString.Draw(t, "Key")
-		result.WorkspaceID = ptrString.Draw(t, "WorkspaceID")
+		result.WorkspaceID = workspaceID.Draw(t, "WorkspaceID")
 		return result
 	})
 

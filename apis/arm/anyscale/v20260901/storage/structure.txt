@@ -574,7 +574,7 @@ CloudsProjectsService: Resource
 │   │   │   │   ├── Enabled: *bool
 │   │   │   │   ├── ExporterImportPath: *string
 │   │   │   │   ├── PropertyBag: genruntime.PropertyBag
-│   │   │   │   └── SamplingRatio: *int
+│   │   │   │   └── SamplingRatio: *float64
 │   │   │   ├── TrafficPercent: *int
 │   │   │   └── Version: *string
 │   │   └── PropertyBag: genruntime.PropertyBag

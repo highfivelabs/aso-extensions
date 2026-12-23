@@ -149,6 +149,95 @@ func PeeringsRegisteredAsnGenerator() *rapid.Generator[PeeringsRegisteredAsn] {
 	return peeringsRegisteredAsnGenerator
 }
 
+// Test_PeeringsRegisteredAsnOperatorSecrets_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of PeeringsRegisteredAsnOperatorSecrets can be assigned to storage and back losslessly
+func Test_PeeringsRegisteredAsnOperatorSecrets_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
+	t.Parallel()
+
+	if testing.Short() {
+		return
+	}
+
+	rapid.Check(t, func(t *rapid.T) {
+		subject := PeeringsRegisteredAsnOperatorSecretsGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
+
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.PeeringsRegisteredAsnOperatorSecrets
+		err := copied.AssignProperties_To_PeeringsRegisteredAsnOperatorSecrets(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
+
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual PeeringsRegisteredAsnOperatorSecrets
+		err = actual.AssignProperties_From_PeeringsRegisteredAsnOperatorSecrets(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
+
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
+}
+
+func Test_PeeringsRegisteredAsnOperatorSecrets_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
+	t.Parallel()
+
+	if testing.Short() {
+		return
+	}
+
+	rapid.Check(t, RunJSONSerializationTestForPeeringsRegisteredAsnOperatorSecrets)
+}
+
+// RunJSONSerializationTestForPeeringsRegisteredAsnOperatorSecrets runs a test to see if a specific instance of PeeringsRegisteredAsnOperatorSecrets round trips to JSON and back losslessly
+func RunJSONSerializationTestForPeeringsRegisteredAsnOperatorSecrets(t *rapid.T) {
+	subject := PeeringsRegisteredAsnOperatorSecretsGenerator().Draw(t, "subject")
+	// Serialize to JSON
+	bin, err := json.Marshal(subject)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	// Deserialize back into memory
+	var actual PeeringsRegisteredAsnOperatorSecrets
+	err = json.Unmarshal(bin, &actual)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	// Check for outcome
+	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+	if !match {
+		actualFmt := pretty.Sprint(actual)
+		subjectFmt := pretty.Sprint(subject)
+		result := diff.Diff(subjectFmt, actualFmt)
+		t.Error(result)
+	}
+}
+
+// Generator of PeeringsRegisteredAsnOperatorSecrets instances for property testing - lazily instantiated by
+// PeeringsRegisteredAsnOperatorSecretsGenerator()
+var peeringsRegisteredAsnOperatorSecretsGenerator *rapid.Generator[PeeringsRegisteredAsnOperatorSecrets]
+
+// PeeringsRegisteredAsnOperatorSecretsGenerator returns a generator of PeeringsRegisteredAsnOperatorSecrets instances for property testing.
+func PeeringsRegisteredAsnOperatorSecretsGenerator() *rapid.Generator[PeeringsRegisteredAsnOperatorSecrets] {
+	if peeringsRegisteredAsnOperatorSecretsGenerator != nil {
+		return peeringsRegisteredAsnOperatorSecretsGenerator
+	}
+
+	peeringsRegisteredAsnOperatorSecretsGenerator = rapid.Just(PeeringsRegisteredAsnOperatorSecrets{})
+
+	return peeringsRegisteredAsnOperatorSecretsGenerator
+}
+
 // Test_PeeringsRegisteredAsnOperatorSpec_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of PeeringsRegisteredAsnOperatorSpec can be assigned to storage and back losslessly
 func Test_PeeringsRegisteredAsnOperatorSpec_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
@@ -233,7 +322,13 @@ func PeeringsRegisteredAsnOperatorSpecGenerator() *rapid.Generator[PeeringsRegis
 		return peeringsRegisteredAsnOperatorSpecGenerator
 	}
 
-	peeringsRegisteredAsnOperatorSpecGenerator = rapid.Just(PeeringsRegisteredAsnOperatorSpec{})
+	secrets := rapid.Ptr(PeeringsRegisteredAsnOperatorSecretsGenerator(), true)
+
+	peeringsRegisteredAsnOperatorSpecGenerator = rapid.Custom(func(t *rapid.T) PeeringsRegisteredAsnOperatorSpec {
+		var result PeeringsRegisteredAsnOperatorSpec
+		result.Secrets = secrets.Draw(t, "Secrets")
+		return result
+	})
 
 	return peeringsRegisteredAsnOperatorSpecGenerator
 }
@@ -332,7 +427,6 @@ func PeeringsRegisteredAsn_STATUSGenerator() *rapid.Generator[PeeringsRegistered
 		result.Asn = asn.Draw(t, "Asn")
 		result.Id = ptrString.Draw(t, "Id")
 		result.Name = ptrString.Draw(t, "Name")
-		result.PeeringServicePrefixKey = ptrString.Draw(t, "PeeringServicePrefixKey")
 		result.ProvisioningState = provisioningState.Draw(t, "ProvisioningState")
 		result.SystemData = systemData.Draw(t, "SystemData")
 		result.Type = ptrString.Draw(t, "Type")

@@ -258,7 +258,6 @@ func (service *PeeringService_STATUS) ConvertStatusTo(destination genruntime.Con
 // The properties that define a Log Analytics Workspace.
 type LogAnalyticsWorkspaceProperties_STATUS struct {
 	ConnectedAgents []string               `json:"connectedAgents,omitempty"`
-	Key             *string                `json:"key,omitempty"`
 	PropertyBag     genruntime.PropertyBag `json:"$propertyBag,omitempty"`
 	WorkspaceID     *string                `json:"workspaceID,omitempty"`
 }

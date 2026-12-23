@@ -3312,7 +3312,7 @@ func (in *TracingConfig) DeepCopyInto(out *TracingConfig) {
 	}
 	if in.SamplingRatio != nil {
 		in, out := &in.SamplingRatio, &out.SamplingRatio
-		*out = new(int)
+		*out = new(float64)
 		**out = **in
 	}
 }

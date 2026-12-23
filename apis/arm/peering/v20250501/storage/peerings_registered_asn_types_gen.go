@@ -211,15 +211,14 @@ func (registeredAsn *PeeringsRegisteredAsn_Spec) ConvertSpecTo(destination genru
 
 // Storage version of v20250501.PeeringsRegisteredAsn_STATUS
 type PeeringsRegisteredAsn_STATUS struct {
-	Asn                     *int                   `json:"asn,omitempty"`
-	Conditions              []conditions.Condition `json:"conditions,omitempty"`
-	Id                      *string                `json:"id,omitempty"`
-	Name                    *string                `json:"name,omitempty"`
-	PeeringServicePrefixKey *string                `json:"peeringServicePrefixKey,omitempty"`
-	PropertyBag             genruntime.PropertyBag `json:"$propertyBag,omitempty"`
-	ProvisioningState       *string                `json:"provisioningState,omitempty"`
-	SystemData              *SystemData_STATUS     `json:"systemData,omitempty"`
-	Type                    *string                `json:"type,omitempty"`
+	Asn               *int                   `json:"asn,omitempty"`
+	Conditions        []conditions.Condition `json:"conditions,omitempty"`
+	Id                *string                `json:"id,omitempty"`
+	Name              *string                `json:"name,omitempty"`
+	PropertyBag       genruntime.PropertyBag `json:"$propertyBag,omitempty"`
+	ProvisioningState *string                `json:"provisioningState,omitempty"`
+	SystemData        *SystemData_STATUS     `json:"systemData,omitempty"`
+	Type              *string                `json:"type,omitempty"`
 }
 
 var _ genruntime.ConvertibleStatus = &PeeringsRegisteredAsn_STATUS{}
@@ -245,9 +244,16 @@ func (registeredAsn *PeeringsRegisteredAsn_STATUS) ConvertStatusTo(destination g
 // Storage version of v20250501.PeeringsRegisteredAsnOperatorSpec
 // Details for configuring operator behavior. Fields in this struct are interpreted by the operator directly rather than being passed to Azure
 type PeeringsRegisteredAsnOperatorSpec struct {
-	ConfigMapExpressions []*core.DestinationExpression `json:"configMapExpressions,omitempty"`
-	PropertyBag          genruntime.PropertyBag        `json:"$propertyBag,omitempty"`
-	SecretExpressions    []*core.DestinationExpression `json:"secretExpressions,omitempty"`
+	ConfigMapExpressions []*core.DestinationExpression         `json:"configMapExpressions,omitempty"`
+	PropertyBag          genruntime.PropertyBag                `json:"$propertyBag,omitempty"`
+	SecretExpressions    []*core.DestinationExpression         `json:"secretExpressions,omitempty"`
+	Secrets              *PeeringsRegisteredAsnOperatorSecrets `json:"secrets,omitempty"`
+}
+
+// Storage version of v20250501.PeeringsRegisteredAsnOperatorSecrets
+type PeeringsRegisteredAsnOperatorSecrets struct {
+	PeeringServicePrefixKey *genruntime.SecretDestination `json:"peeringServicePrefixKey,omitempty"`
+	PropertyBag             genruntime.PropertyBag        `json:"$propertyBag,omitempty"`
 }
 
 func init() {

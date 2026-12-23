@@ -354,7 +354,7 @@ type TracingConfig struct {
 	Enabled            *bool                  `json:"enabled,omitempty"`
 	ExporterImportPath *string                `json:"exporterImportPath,omitempty"`
 	PropertyBag        genruntime.PropertyBag `json:"$propertyBag,omitempty"`
-	SamplingRatio      *int                   `json:"samplingRatio,omitempty"`
+	SamplingRatio      *float64               `json:"samplingRatio,omitempty"`
 }
 
 // Storage version of v20260901.TracingConfig_STATUS

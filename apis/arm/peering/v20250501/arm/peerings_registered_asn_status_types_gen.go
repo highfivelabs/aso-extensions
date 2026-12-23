@@ -26,9 +26,6 @@ type PeeringRegisteredAsnProperties_STATUS struct {
 	// Asn: The customer's ASN from which traffic originates.
 	Asn *int `json:"asn,omitempty"`
 
-	// PeeringServicePrefixKey: The peering service prefix key that is to be shared with the customer.
-	PeeringServicePrefixKey *string `json:"peeringServicePrefixKey,omitempty"`
-
 	// ProvisioningState: The provisioning state of the resource.
 	ProvisioningState *ProvisioningState_STATUS `json:"provisioningState,omitempty"`
 }

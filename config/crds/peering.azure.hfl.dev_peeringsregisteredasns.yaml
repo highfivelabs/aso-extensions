@@ -157,6 +157,41 @@ spec:
                       - value
                       type: object
                     type: array
+                  secrets:
+                    description: 'Secrets: configures where to place Azure generated
+                      secrets.'
+                    properties:
+                      peeringServicePrefixKey:
+                        description: |-
+                          PeeringServicePrefixKey: indicates where the PeeringServicePrefixKey secret should be placed. If omitted, the secret
+                          will not be retrieved from Azure.
+                        properties:
+                          annotations:
+                            additionalProperties:
+                              type: string
+                            description: Annotations is an optional set of annotations
+                              to apply to the secret.
+                            type: object
+                          key:
+                            description: Key is the key in the Kubernetes secret being
+                              referenced.
+                            type: string
+                          labels:
+                            additionalProperties:
+                              type: string
+                            description: Labels is an optional set of labels to apply
+                              to the secret.
+                            type: object
+                          name:
+                            description: |-
+                              Name is the name of the Kubernetes secret to write to.
+                              The secret will be created in the same namespace as the resource.
+                            type: string
+                        required:
+                        - key
+                        - name
+                        type: object
+                    type: object
                 type: object
               owner:
                 description: |-
@@ -237,10 +272,6 @@ spec:
                 type: string
               name:
                 description: 'Name: The name of the resource'
-                type: string
-              peeringServicePrefixKey:
-                description: 'PeeringServicePrefixKey: The peering service prefix
-                  key that is to be shared with the customer.'
                 type: string
               provisioningState:
                 description: 'ProvisioningState: The provisioning state of the resource.'

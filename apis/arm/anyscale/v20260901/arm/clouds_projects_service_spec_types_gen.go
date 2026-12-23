@@ -138,5 +138,5 @@ type TracingConfig struct {
 
 	// SamplingRatio: The sampling ratio for tracing (0.0 to 1.0). Reducing the ratio minimizes serving latency and storage
 	// overhead. Defaults to 1.0.
-	SamplingRatio *int `json:"samplingRatio,omitempty"`
+	SamplingRatio *float64 `json:"samplingRatio,omitempty"`
 }

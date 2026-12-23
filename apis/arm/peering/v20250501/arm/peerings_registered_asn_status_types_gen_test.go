@@ -60,13 +60,11 @@ func PeeringRegisteredAsnProperties_STATUSGenerator() *rapid.Generator[PeeringRe
 	}
 
 	asn := rapid.Ptr(rapid.Int(), true)
-	peeringServicePrefixKey := rapid.Ptr(rapid.String(), true)
 	provisioningState := rapid.Ptr(rapid.SampledFrom([]ProvisioningState_STATUS{ProvisioningState_STATUS_Canceled, ProvisioningState_STATUS_Deleting, ProvisioningState_STATUS_Failed, ProvisioningState_STATUS_Succeeded, ProvisioningState_STATUS_Updating}), true)
 
 	peeringRegisteredAsnProperties_STATUSGenerator = rapid.Custom(func(t *rapid.T) PeeringRegisteredAsnProperties_STATUS {
 		var result PeeringRegisteredAsnProperties_STATUS
 		result.Asn = asn.Draw(t, "Asn")
-		result.PeeringServicePrefixKey = peeringServicePrefixKey.Draw(t, "PeeringServicePrefixKey")
 		result.ProvisioningState = provisioningState.Draw(t, "ProvisioningState")
 		return result
 	})

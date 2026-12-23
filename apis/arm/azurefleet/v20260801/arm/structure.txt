@@ -1191,21 +1191,21 @@ Fleet_Spec: Object (7 properties)
 │   │   │   ├── "HDD"
 │   │   │   └── "SSD"
 │   │   ├── LocalStorageInGiB: *Object (2 properties)
-│   │   │   ├── Max: *int
-│   │   │   └── Min: *int
+│   │   │   ├── Max: *float64
+│   │   │   └── Min: *float64
 │   │   ├── LocalStorageSupport: *Enum (3 values)
 │   │   │   ├── "Excluded"
 │   │   │   ├── "Included"
 │   │   │   └── "Required"
 │   │   ├── MemoryInGiB: *Object (2 properties)
-│   │   │   ├── Max: *int
-│   │   │   └── Min: *int
+│   │   │   ├── Max: *float64
+│   │   │   └── Min: *float64
 │   │   ├── MemoryInGiBPerVCpu: *Object (2 properties)
-│   │   │   ├── Max: *int
-│   │   │   └── Min: *int
+│   │   │   ├── Max: *float64
+│   │   │   └── Min: *float64
 │   │   ├── NetworkBandwidthInMbps: *Object (2 properties)
-│   │   │   ├── Max: *int
-│   │   │   └── Min: *int
+│   │   │   ├── Max: *float64
+│   │   │   └── Min: *float64
 │   │   ├── NetworkInterfaceCount: *Object (2 properties)
 │   │   │   ├── Max: *int
 │   │   │   └── Min: *int

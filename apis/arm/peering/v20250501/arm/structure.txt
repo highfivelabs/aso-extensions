@@ -61,9 +61,8 @@ PeeringService_STATUS: Object (8 properties)
 ├── Location: *string
 ├── Name: *string
 ├── Properties: *Object (6 properties)
-│   ├── LogAnalyticsWorkspaceProperties: *Object (3 properties)
+│   ├── LogAnalyticsWorkspaceProperties: *Object (2 properties)
 │   │   ├── ConnectedAgents: string[]
-│   │   ├── Key: *string
 │   │   └── WorkspaceID: *string
 │   ├── PeeringServiceLocation: *string
 │   ├── PeeringServiceProvider: *string
@@ -445,9 +444,8 @@ Peering_Spec: Object (6 properties)
 PeeringsRegisteredAsn_STATUS: Object (5 properties)
 ├── Id: *string
 ├── Name: *string
-├── Properties: *Object (3 properties)
+├── Properties: *Object (2 properties)
 │   ├── Asn: *int
-│   ├── PeeringServicePrefixKey: *string
 │   └── ProvisioningState: *Enum (5 values)
 │       ├── "Canceled"
 │       ├── "Deleting"
@@ -479,9 +477,8 @@ PeeringsRegisteredAsn_Spec: Object (2 properties)
 PeeringsRegisteredPrefix_STATUS: Object (5 properties)
 ├── Id: *string
 ├── Name: *string
-├── Properties: *Object (5 properties)
+├── Properties: *Object (4 properties)
 │   ├── ErrorMessage: *string
-│   ├── PeeringServicePrefixKey: *string
 │   ├── Prefix: *string
 │   ├── PrefixValidationState: *Enum (7 values)
 │   │   ├── "Failed"
