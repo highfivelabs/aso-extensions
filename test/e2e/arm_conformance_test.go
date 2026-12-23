@@ -494,7 +494,7 @@ func conformanceValue(c *conformanceContext, name string, s apiextensionsv1.JSON
 
 // conformanceString is a string the schema's length and pattern accept.
 func conformanceString(s apiextensionsv1.JSONSchemaProps) string {
-	candidates := []string{"conformance", "c1", "00000000-0000-0000-0000-000000000001", "1", "10.0.0.0/24", "x", "conformance@example.com"}
+	candidates := []string{"conformance", "c1", "00000000-0000-0000-0000-000000000001", "1", "10.0.0.0/24", "x", "conformance@example.com", "https://conformance.example", "00:00:5e:00:53:01", "10G"}
 	for _, v := range candidates {
 		if s.MinLength != nil && int64(len(v)) < *s.MinLength {
 			continue

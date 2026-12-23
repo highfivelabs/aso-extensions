@@ -10,6 +10,23 @@ typeFilters:
   - action: prune
     group: cloudhealth
     because: every other version is left alone
+typeTransformers:
+  - group: cloudhealth
+    version: v20261101
+    name: EntityProperties
+    property: HealthObjective
+    target:
+      name: float
+      optional: true
+    because: a percentage such as 99.95; the generator makes it a whole number because its bounds are
+  - group: cloudhealth
+    version: v20261101
+    name: DependenciesSignalGroupV2;SignalAggregationGroup
+    property: DegradedThreshold;UnhealthyThreshold
+    target:
+      name: float
+      optional: true
+    because: a share or a count that may be a fraction; the generator makes it a whole number because its bounds are
 groupModelConfiguration:
   2026-11-01:
     Healthmodel:
