@@ -420,6 +420,9 @@ import (
 	network_v20250501s "github.com/highfivelabs/aso-extensions/apis/arm/network/v20250501/storage"
 	network_v20260301 "github.com/highfivelabs/aso-extensions/apis/arm/network/v20260301"
 	network_v20260301s "github.com/highfivelabs/aso-extensions/apis/arm/network/v20260301/storage"
+	networkcloud_customizations "github.com/highfivelabs/aso-extensions/apis/arm/networkcloud/customizations"
+	networkcloud_v20260701 "github.com/highfivelabs/aso-extensions/apis/arm/networkcloud/v20260701"
+	networkcloud_v20260701s "github.com/highfivelabs/aso-extensions/apis/arm/networkcloud/v20260701/storage"
 	networkfunction_customizations "github.com/highfivelabs/aso-extensions/apis/arm/networkfunction/customizations"
 	networkfunction_v20221101 "github.com/highfivelabs/aso-extensions/apis/arm/networkfunction/v20221101"
 	networkfunction_v20221101s "github.com/highfivelabs/aso-extensions/apis/arm/networkfunction/v20221101/storage"
@@ -5978,6 +5981,106 @@ func getKnownStorageTypes() []*registration.StorageType {
 			},
 		},
 	})
+	result = append(result, &registration.StorageType{Obj: new(networkcloud_v20260701.AccessBridge)})
+	result = append(result, &registration.StorageType{Obj: new(networkcloud_v20260701.CloudServicesNetwork)})
+	result = append(result, &registration.StorageType{
+		Obj: new(networkcloud_v20260701.Cluster),
+		Indexes: []registration.Index{
+			{
+				Key:  ".spec.aggregatorOrSingleRackDefinition.storageApplianceConfigurationData.adminCredentials.password",
+				Func: indexNetworkcloudClusterAggregatorOrSingleRackDefinitionAdminCredentialsPassword,
+			},
+			{
+				Key:  ".spec.aggregatorOrSingleRackDefinition.bareMetalMachineConfigurationData.bmcCredentials.password",
+				Func: indexNetworkcloudClusterAggregatorOrSingleRackDefinitionBmcCredentialsPassword,
+			},
+			{
+				Key:  ".spec.clusterServicePrincipal.password",
+				Func: indexNetworkcloudClusterClusterServicePrincipalPassword,
+			},
+			{
+				Key:  ".spec.computeRackDefinitions.storageApplianceConfigurationData.adminCredentials.password",
+				Func: indexNetworkcloudClusterComputeRackDefinitionsAdminCredentialsPassword,
+			},
+			{
+				Key:  ".spec.computeRackDefinitions.bareMetalMachineConfigurationData.bmcCredentials.password",
+				Func: indexNetworkcloudClusterComputeRackDefinitionsBmcCredentialsPassword,
+			},
+		},
+		Watches: []registration.Watch{
+			{
+				Type: &v1.Secret{},
+				MakeEventHandler: watchSecretsFactory(
+					[]string{
+						".spec.aggregatorOrSingleRackDefinition.bareMetalMachineConfigurationData.bmcCredentials.password",
+						".spec.aggregatorOrSingleRackDefinition.storageApplianceConfigurationData.adminCredentials.password",
+						".spec.clusterServicePrincipal.password",
+						".spec.computeRackDefinitions.bareMetalMachineConfigurationData.bmcCredentials.password",
+						".spec.computeRackDefinitions.storageApplianceConfigurationData.adminCredentials.password",
+					},
+					&networkcloud_v20260701.ClusterList{}),
+			},
+		},
+	})
+	result = append(result, &registration.StorageType{Obj: new(networkcloud_v20260701.ClusterManager)})
+	result = append(result, &registration.StorageType{Obj: new(networkcloud_v20260701.ClustersBareMetalMachineKeySet)})
+	result = append(result, &registration.StorageType{Obj: new(networkcloud_v20260701.ClustersBmcKeySet)})
+	result = append(result, &registration.StorageType{Obj: new(networkcloud_v20260701.ClustersMetricsConfiguration)})
+	result = append(result, &registration.StorageType{
+		Obj: new(networkcloud_v20260701.KubernetesCluster),
+		Indexes: []registration.Index{
+			{
+				Key:  ".spec.networkConfiguration.bgpServiceLoadBalancerConfiguration.bgpPeers.password",
+				Func: indexNetworkcloudKubernetesClusterPassword,
+			},
+		},
+		Watches: []registration.Watch{
+			{
+				Type: &v1.Secret{},
+				MakeEventHandler: watchSecretsFactory(
+					[]string{
+						".spec.networkConfiguration.bgpServiceLoadBalancerConfiguration.bgpPeers.password",
+					},
+					&networkcloud_v20260701.KubernetesClusterList{}),
+			},
+		},
+	})
+	result = append(result, &registration.StorageType{Obj: new(networkcloud_v20260701.KubernetesClustersAgentPool)})
+	result = append(result, &registration.StorageType{Obj: new(networkcloud_v20260701.KubernetesClustersFeature)})
+	result = append(result, &registration.StorageType{Obj: new(networkcloud_v20260701.L2Network)})
+	result = append(result, &registration.StorageType{Obj: new(networkcloud_v20260701.L3Network)})
+	result = append(result, &registration.StorageType{Obj: new(networkcloud_v20260701.TrunkedNetwork)})
+	result = append(result, &registration.StorageType{
+		Obj: new(networkcloud_v20260701.VirtualMachine),
+		Indexes: []registration.Index{
+			{
+				Key:  ".spec.networkDataContent",
+				Func: indexNetworkcloudVirtualMachineNetworkDataContent,
+			},
+			{
+				Key:  ".spec.vmImageRepositoryCredentials.password",
+				Func: indexNetworkcloudVirtualMachinePassword,
+			},
+			{
+				Key:  ".spec.userDataContent",
+				Func: indexNetworkcloudVirtualMachineUserDataContent,
+			},
+		},
+		Watches: []registration.Watch{
+			{
+				Type: &v1.Secret{},
+				MakeEventHandler: watchSecretsFactory(
+					[]string{
+						".spec.networkDataContent",
+						".spec.userDataContent",
+						".spec.vmImageRepositoryCredentials.password",
+					},
+					&networkcloud_v20260701.VirtualMachineList{}),
+			},
+		},
+	})
+	result = append(result, &registration.StorageType{Obj: new(networkcloud_v20260701.VirtualMachinesConsole)})
+	result = append(result, &registration.StorageType{Obj: new(networkcloud_v20260701.Volume)})
 	result = append(result, &registration.StorageType{Obj: new(networkfunction_v20221101.AzureTrafficCollector)})
 	result = append(result, &registration.StorageType{Obj: new(networkfunction_v20221101.AzureTrafficCollectorsCollectorPolicy)})
 	result = append(result, &registration.StorageType{
@@ -10315,6 +10418,42 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(network_v20260301s.VpnGatewaysVpnConnection)},
 		&registration.KnownType{Obj: new(network_v20260301s.VpnServerConfiguration)},
 		&registration.KnownType{Obj: new(network_v20260301s.VpnSite)})
+	result = append(
+		result,
+		&registration.KnownType{Obj: new(networkcloud_v20260701.AccessBridge)},
+		&registration.KnownType{Obj: new(networkcloud_v20260701.CloudServicesNetwork)},
+		&registration.KnownType{Obj: new(networkcloud_v20260701.Cluster)},
+		&registration.KnownType{Obj: new(networkcloud_v20260701.ClusterManager)},
+		&registration.KnownType{Obj: new(networkcloud_v20260701.ClustersBareMetalMachineKeySet)},
+		&registration.KnownType{Obj: new(networkcloud_v20260701.ClustersBmcKeySet)},
+		&registration.KnownType{Obj: new(networkcloud_v20260701.ClustersMetricsConfiguration)},
+		&registration.KnownType{Obj: new(networkcloud_v20260701.KubernetesCluster)},
+		&registration.KnownType{Obj: new(networkcloud_v20260701.KubernetesClustersAgentPool)},
+		&registration.KnownType{Obj: new(networkcloud_v20260701.KubernetesClustersFeature)},
+		&registration.KnownType{Obj: new(networkcloud_v20260701.L2Network)},
+		&registration.KnownType{Obj: new(networkcloud_v20260701.L3Network)},
+		&registration.KnownType{Obj: new(networkcloud_v20260701.TrunkedNetwork)},
+		&registration.KnownType{Obj: new(networkcloud_v20260701.VirtualMachine)},
+		&registration.KnownType{Obj: new(networkcloud_v20260701.VirtualMachinesConsole)},
+		&registration.KnownType{Obj: new(networkcloud_v20260701.Volume)})
+	result = append(
+		result,
+		&registration.KnownType{Obj: new(networkcloud_v20260701s.AccessBridge)},
+		&registration.KnownType{Obj: new(networkcloud_v20260701s.CloudServicesNetwork)},
+		&registration.KnownType{Obj: new(networkcloud_v20260701s.Cluster)},
+		&registration.KnownType{Obj: new(networkcloud_v20260701s.ClusterManager)},
+		&registration.KnownType{Obj: new(networkcloud_v20260701s.ClustersBareMetalMachineKeySet)},
+		&registration.KnownType{Obj: new(networkcloud_v20260701s.ClustersBmcKeySet)},
+		&registration.KnownType{Obj: new(networkcloud_v20260701s.ClustersMetricsConfiguration)},
+		&registration.KnownType{Obj: new(networkcloud_v20260701s.KubernetesCluster)},
+		&registration.KnownType{Obj: new(networkcloud_v20260701s.KubernetesClustersAgentPool)},
+		&registration.KnownType{Obj: new(networkcloud_v20260701s.KubernetesClustersFeature)},
+		&registration.KnownType{Obj: new(networkcloud_v20260701s.L2Network)},
+		&registration.KnownType{Obj: new(networkcloud_v20260701s.L3Network)},
+		&registration.KnownType{Obj: new(networkcloud_v20260701s.TrunkedNetwork)},
+		&registration.KnownType{Obj: new(networkcloud_v20260701s.VirtualMachine)},
+		&registration.KnownType{Obj: new(networkcloud_v20260701s.VirtualMachinesConsole)},
+		&registration.KnownType{Obj: new(networkcloud_v20260701s.Volume)})
 	result = append(result, &registration.KnownType{Obj: new(networkfunction_v20221101.AzureTrafficCollector)}, &registration.KnownType{Obj: new(networkfunction_v20221101.AzureTrafficCollectorsCollectorPolicy)})
 	result = append(result, &registration.KnownType{Obj: new(networkfunction_v20221101s.AzureTrafficCollector)}, &registration.KnownType{Obj: new(networkfunction_v20221101s.AzureTrafficCollectorsCollectorPolicy)})
 	result = append(
@@ -11466,6 +11605,8 @@ func createScheme() *runtime.Scheme {
 	_ = network_v20250501s.AddToScheme(scheme)
 	_ = network_v20260301.AddToScheme(scheme)
 	_ = network_v20260301s.AddToScheme(scheme)
+	_ = networkcloud_v20260701.AddToScheme(scheme)
+	_ = networkcloud_v20260701s.AddToScheme(scheme)
 	_ = networkfunction_v20221101.AddToScheme(scheme)
 	_ = networkfunction_v20221101s.AddToScheme(scheme)
 	_ = newrelic_v20260601.AddToScheme(scheme)
@@ -12531,6 +12672,22 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &network_customizations.VpnGatewaysVpnConnectionExtension{})
 	result = append(result, &network_customizations.VpnServerConfigurationExtension{})
 	result = append(result, &network_customizations.VpnSiteExtension{})
+	result = append(result, &networkcloud_customizations.AccessBridgeExtension{})
+	result = append(result, &networkcloud_customizations.CloudServicesNetworkExtension{})
+	result = append(result, &networkcloud_customizations.ClusterExtension{})
+	result = append(result, &networkcloud_customizations.ClusterManagerExtension{})
+	result = append(result, &networkcloud_customizations.ClustersBareMetalMachineKeySetExtension{})
+	result = append(result, &networkcloud_customizations.ClustersBmcKeySetExtension{})
+	result = append(result, &networkcloud_customizations.ClustersMetricsConfigurationExtension{})
+	result = append(result, &networkcloud_customizations.KubernetesClusterExtension{})
+	result = append(result, &networkcloud_customizations.KubernetesClustersAgentPoolExtension{})
+	result = append(result, &networkcloud_customizations.KubernetesClustersFeatureExtension{})
+	result = append(result, &networkcloud_customizations.L2NetworkExtension{})
+	result = append(result, &networkcloud_customizations.L3NetworkExtension{})
+	result = append(result, &networkcloud_customizations.TrunkedNetworkExtension{})
+	result = append(result, &networkcloud_customizations.VirtualMachineExtension{})
+	result = append(result, &networkcloud_customizations.VirtualMachinesConsoleExtension{})
+	result = append(result, &networkcloud_customizations.VolumeExtension{})
 	result = append(result, &networkfunction_customizations.AzureTrafficCollectorExtension{})
 	result = append(result, &networkfunction_customizations.AzureTrafficCollectorsCollectorPolicyExtension{})
 	result = append(result, &newrelic_customizations.MonitorExtension{})
@@ -21358,6 +21515,168 @@ func indexNetworkVpnSiteSiteKey(rawObj client.Object) []string {
 		return nil
 	}
 	return obj.Spec.SiteKey.Index()
+}
+
+// indexNetworkcloudClusterAggregatorOrSingleRackDefinitionAdminCredentialsPassword an index function for networkcloud_v20260701.Cluster .spec.aggregatorOrSingleRackDefinition.storageApplianceConfigurationData.adminCredentials.password
+func indexNetworkcloudClusterAggregatorOrSingleRackDefinitionAdminCredentialsPassword(rawObj client.Object) []string {
+	obj, ok := rawObj.(*networkcloud_v20260701.Cluster)
+	if !ok {
+		return nil
+	}
+	var result []string
+	if obj.Spec.AggregatorOrSingleRackDefinition == nil {
+		return nil
+	}
+	for _, storageApplianceConfigurationDatumItem := range obj.Spec.AggregatorOrSingleRackDefinition.StorageApplianceConfigurationData {
+		if storageApplianceConfigurationDatumItem.AdminCredentials == nil {
+			continue
+		}
+		if storageApplianceConfigurationDatumItem.AdminCredentials.Password == nil {
+			continue
+		}
+		result = append(result, storageApplianceConfigurationDatumItem.AdminCredentials.Password.Index()...)
+	}
+	return result
+}
+
+// indexNetworkcloudClusterAggregatorOrSingleRackDefinitionBmcCredentialsPassword an index function for networkcloud_v20260701.Cluster .spec.aggregatorOrSingleRackDefinition.bareMetalMachineConfigurationData.bmcCredentials.password
+func indexNetworkcloudClusterAggregatorOrSingleRackDefinitionBmcCredentialsPassword(rawObj client.Object) []string {
+	obj, ok := rawObj.(*networkcloud_v20260701.Cluster)
+	if !ok {
+		return nil
+	}
+	var result []string
+	if obj.Spec.AggregatorOrSingleRackDefinition == nil {
+		return nil
+	}
+	for _, bareMetalMachineConfigurationDatumItem := range obj.Spec.AggregatorOrSingleRackDefinition.BareMetalMachineConfigurationData {
+		if bareMetalMachineConfigurationDatumItem.BmcCredentials == nil {
+			continue
+		}
+		if bareMetalMachineConfigurationDatumItem.BmcCredentials.Password == nil {
+			continue
+		}
+		result = append(result, bareMetalMachineConfigurationDatumItem.BmcCredentials.Password.Index()...)
+	}
+	return result
+}
+
+// indexNetworkcloudClusterClusterServicePrincipalPassword an index function for networkcloud_v20260701.Cluster .spec.clusterServicePrincipal.password
+func indexNetworkcloudClusterClusterServicePrincipalPassword(rawObj client.Object) []string {
+	obj, ok := rawObj.(*networkcloud_v20260701.Cluster)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.ClusterServicePrincipal == nil {
+		return nil
+	}
+	if obj.Spec.ClusterServicePrincipal.Password == nil {
+		return nil
+	}
+	return obj.Spec.ClusterServicePrincipal.Password.Index()
+}
+
+// indexNetworkcloudClusterComputeRackDefinitionsAdminCredentialsPassword an index function for networkcloud_v20260701.Cluster .spec.computeRackDefinitions.storageApplianceConfigurationData.adminCredentials.password
+func indexNetworkcloudClusterComputeRackDefinitionsAdminCredentialsPassword(rawObj client.Object) []string {
+	obj, ok := rawObj.(*networkcloud_v20260701.Cluster)
+	if !ok {
+		return nil
+	}
+	var result []string
+	for _, computeRackDefinitionItem := range obj.Spec.ComputeRackDefinitions {
+		for _, storageApplianceConfigurationDatumItem := range computeRackDefinitionItem.StorageApplianceConfigurationData {
+			if storageApplianceConfigurationDatumItem.AdminCredentials == nil {
+				continue
+			}
+			if storageApplianceConfigurationDatumItem.AdminCredentials.Password == nil {
+				continue
+			}
+			result = append(result, storageApplianceConfigurationDatumItem.AdminCredentials.Password.Index()...)
+		}
+	}
+	return result
+}
+
+// indexNetworkcloudClusterComputeRackDefinitionsBmcCredentialsPassword an index function for networkcloud_v20260701.Cluster .spec.computeRackDefinitions.bareMetalMachineConfigurationData.bmcCredentials.password
+func indexNetworkcloudClusterComputeRackDefinitionsBmcCredentialsPassword(rawObj client.Object) []string {
+	obj, ok := rawObj.(*networkcloud_v20260701.Cluster)
+	if !ok {
+		return nil
+	}
+	var result []string
+	for _, computeRackDefinitionItem := range obj.Spec.ComputeRackDefinitions {
+		for _, bareMetalMachineConfigurationDatumItem := range computeRackDefinitionItem.BareMetalMachineConfigurationData {
+			if bareMetalMachineConfigurationDatumItem.BmcCredentials == nil {
+				continue
+			}
+			if bareMetalMachineConfigurationDatumItem.BmcCredentials.Password == nil {
+				continue
+			}
+			result = append(result, bareMetalMachineConfigurationDatumItem.BmcCredentials.Password.Index()...)
+		}
+	}
+	return result
+}
+
+// indexNetworkcloudKubernetesClusterPassword an index function for networkcloud_v20260701.KubernetesCluster .spec.networkConfiguration.bgpServiceLoadBalancerConfiguration.bgpPeers.password
+func indexNetworkcloudKubernetesClusterPassword(rawObj client.Object) []string {
+	obj, ok := rawObj.(*networkcloud_v20260701.KubernetesCluster)
+	if !ok {
+		return nil
+	}
+	var result []string
+	if obj.Spec.NetworkConfiguration == nil {
+		return nil
+	}
+	if obj.Spec.NetworkConfiguration.BgpServiceLoadBalancerConfiguration == nil {
+		return nil
+	}
+	for _, bgpPeerItem := range obj.Spec.NetworkConfiguration.BgpServiceLoadBalancerConfiguration.BgpPeers {
+		if bgpPeerItem.Password == nil {
+			continue
+		}
+		result = append(result, bgpPeerItem.Password.Index()...)
+	}
+	return result
+}
+
+// indexNetworkcloudVirtualMachineNetworkDataContent an index function for networkcloud_v20260701.VirtualMachine .spec.networkDataContent
+func indexNetworkcloudVirtualMachineNetworkDataContent(rawObj client.Object) []string {
+	obj, ok := rawObj.(*networkcloud_v20260701.VirtualMachine)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.NetworkDataContent == nil {
+		return nil
+	}
+	return obj.Spec.NetworkDataContent.Index()
+}
+
+// indexNetworkcloudVirtualMachinePassword an index function for networkcloud_v20260701.VirtualMachine .spec.vmImageRepositoryCredentials.password
+func indexNetworkcloudVirtualMachinePassword(rawObj client.Object) []string {
+	obj, ok := rawObj.(*networkcloud_v20260701.VirtualMachine)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.VmImageRepositoryCredentials == nil {
+		return nil
+	}
+	if obj.Spec.VmImageRepositoryCredentials.Password == nil {
+		return nil
+	}
+	return obj.Spec.VmImageRepositoryCredentials.Password.Index()
+}
+
+// indexNetworkcloudVirtualMachineUserDataContent an index function for networkcloud_v20260701.VirtualMachine .spec.userDataContent
+func indexNetworkcloudVirtualMachineUserDataContent(rawObj client.Object) []string {
+	obj, ok := rawObj.(*networkcloud_v20260701.VirtualMachine)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.UserDataContent == nil {
+		return nil
+	}
+	return obj.Spec.UserDataContent.Index()
 }
 
 // indexNewrelicMonitorIngestionKey an index function for newrelic_v20260601.Monitor .spec.newRelicAccountProperties.accountInfo.ingestionKey

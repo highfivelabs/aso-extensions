@@ -1,0 +1,791 @@
+---
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  annotations:
+    controller-gen.kubebuilder.io/version: v0.19.0
+  name: kubernetesclustersagentpools.networkcloud.azure.hfl.dev
+spec:
+  group: networkcloud.azure.hfl.dev
+  names:
+    categories:
+    - azure
+    - networkcloud
+    kind: KubernetesClustersAgentPool
+    listKind: KubernetesClustersAgentPoolList
+    plural: kubernetesclustersagentpools
+    singular: kubernetesclustersagentpool
+  scope: Namespaced
+  versions:
+  - additionalPrinterColumns:
+    - jsonPath: .status.conditions[?(@.type=='Ready')].status
+      name: Ready
+      type: string
+    - jsonPath: .status.conditions[?(@.type=='Ready')].severity
+      name: Severity
+      type: string
+    - jsonPath: .status.conditions[?(@.type=='Ready')].reason
+      name: Reason
+      type: string
+    - jsonPath: .status.conditions[?(@.type=='Ready')].message
+      name: Message
+      type: string
+    name: v20260701
+    schema:
+      openAPIV3Schema:
+        description: |-
+          Generator information:
+          - Generated from: /networkcloud/resource-manager/Microsoft.NetworkCloud/NetworkCloud/stable/2026-07-01/networkcloud.json
+          - ARM URI: /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.NetworkCloud/kubernetesClusters/{kubernetesClusterName}/agentPools/{agentPoolName}
+        properties:
+          apiVersion:
+            description: |-
+              APIVersion defines the versioned schema of this representation of an object.
+              Servers should convert recognized schemas to the latest internal value, and
+              may reject unrecognized values.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
+            type: string
+          kind:
+            description: |-
+              Kind is a string value representing the REST resource this object represents.
+              Servers may infer this from the endpoint the client submits requests to.
+              Cannot be updated.
+              In CamelCase.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
+            type: string
+          metadata:
+            type: object
+          spec:
+            properties:
+              administratorConfiguration:
+                description: 'AdministratorConfiguration: The administrator credentials
+                  to be used for the nodes in this agent pool.'
+                properties:
+                  adminUsername:
+                    description: |-
+                      AdminUsername: The user name for the administrator that will be applied to the operating systems that run Kubernetes
+                      nodes. If not supplied, a user name will be chosen by the service.
+                    type: string
+                  sshPublicKeys:
+                    description: |-
+                      SshPublicKeys: The SSH configuration for the operating systems that run the nodes in the Kubernetes cluster. In some
+                      cases, specification of public keys may be required to produce a working environment.
+                    items:
+                      description: SshPublicKey represents the public key used to
+                        authenticate with a resource through SSH.
+                      properties:
+                        keyData:
+                          description: 'KeyData: The SSH public key data.'
+                          minLength: 1
+                          type: string
+                      required:
+                      - keyData
+                      type: object
+                    type: array
+                type: object
+              agentOptions:
+                description: 'AgentOptions: The configurations that will be applied
+                  to each agent in this agent pool.'
+                properties:
+                  hugepagesCount:
+                    description: 'HugepagesCount: The number of hugepages to allocate.'
+                    type: integer
+                  hugepagesSize:
+                    description: 'HugepagesSize: The size of the hugepages to allocate.'
+                    enum:
+                    - 1G
+                    - 2M
+                    type: string
+                required:
+                - hugepagesCount
+                type: object
+              attachedNetworkConfiguration:
+                description: |-
+                  AttachedNetworkConfiguration: The configuration of networks being attached to the agent pool for use by the workloads
+                  that run on this Kubernetes cluster.
+                properties:
+                  l2Networks:
+                    description: 'L2Networks: The list of Layer 2 Networks and related
+                      configuration for attachment.'
+                    items:
+                      description: L2NetworkAttachmentConfiguration represents the
+                        configuration of the attachment of a Layer 2 network.
+                      properties:
+                        networkReference:
+                          description: 'NetworkReference: The resource ID of the network
+                            that is being configured for attachment.'
+                          properties:
+                            armId:
+                              description: |-
+                                ARMID is a string of the form /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}.
+                                The /resourcegroups/{resourceGroupName} bit is optional as some resources are scoped at the subscription level
+                                ARMID is mutually exclusive with Group, Kind, Namespace and Name.
+                              pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                              type: string
+                            group:
+                              description: Group is the Kubernetes group of the resource.
+                              type: string
+                            kind:
+                              description: Kind is the Kubernetes kind of the resource.
+                              type: string
+                            name:
+                              description: Name is the Kubernetes name of the resource.
+                              type: string
+                          type: object
+                        pluginType:
+                          description: 'PluginType: The indicator of how this network
+                            will be utilized by the Kubernetes cluster.'
+                          enum:
+                          - DPDK
+                          - IPVLAN
+                          - MACVLAN
+                          - OSDevice
+                          - SRIOV
+                          type: string
+                      required:
+                      - networkReference
+                      type: object
+                    type: array
+                  l3Networks:
+                    description: 'L3Networks: The list of Layer 3 Networks and related
+                      configuration for attachment.'
+                    items:
+                      description: L3NetworkAttachmentConfiguration represents the
+                        configuration of the attachment of a Layer 3 network.
+                      properties:
+                        ipamEnabled:
+                          description: |-
+                            IpamEnabled: The indication of whether this network will or will not perform IP address management and allocate IP
+                            addresses when attached.
+                          enum:
+                          - "False"
+                          - "True"
+                          type: string
+                        networkReference:
+                          description: 'NetworkReference: The resource ID of the network
+                            that is being configured for attachment.'
+                          properties:
+                            armId:
+                              description: |-
+                                ARMID is a string of the form /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}.
+                                The /resourcegroups/{resourceGroupName} bit is optional as some resources are scoped at the subscription level
+                                ARMID is mutually exclusive with Group, Kind, Namespace and Name.
+                              pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                              type: string
+                            group:
+                              description: Group is the Kubernetes group of the resource.
+                              type: string
+                            kind:
+                              description: Kind is the Kubernetes kind of the resource.
+                              type: string
+                            name:
+                              description: Name is the Kubernetes name of the resource.
+                              type: string
+                          type: object
+                        pluginType:
+                          description: 'PluginType: The indicator of how this network
+                            will be utilized by the Kubernetes cluster.'
+                          enum:
+                          - DPDK
+                          - IPVLAN
+                          - MACVLAN
+                          - OSDevice
+                          - SRIOV
+                          type: string
+                      required:
+                      - networkReference
+                      type: object
+                    type: array
+                  trunkedNetworks:
+                    description: 'TrunkedNetworks: The list of Trunked Networks and
+                      related configuration for attachment.'
+                    items:
+                      description: TrunkedNetworkAttachmentConfiguration represents
+                        the configuration of the attachment of a trunked network.
+                      properties:
+                        networkReference:
+                          description: 'NetworkReference: The resource ID of the network
+                            that is being configured for attachment.'
+                          properties:
+                            armId:
+                              description: |-
+                                ARMID is a string of the form /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}.
+                                The /resourcegroups/{resourceGroupName} bit is optional as some resources are scoped at the subscription level
+                                ARMID is mutually exclusive with Group, Kind, Namespace and Name.
+                              pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                              type: string
+                            group:
+                              description: Group is the Kubernetes group of the resource.
+                              type: string
+                            kind:
+                              description: Kind is the Kubernetes kind of the resource.
+                              type: string
+                            name:
+                              description: Name is the Kubernetes name of the resource.
+                              type: string
+                          type: object
+                        pluginType:
+                          description: 'PluginType: The indicator of how this network
+                            will be utilized by the Kubernetes cluster.'
+                          enum:
+                          - DPDK
+                          - IPVLAN
+                          - MACVLAN
+                          - OSDevice
+                          - SRIOV
+                          type: string
+                      required:
+                      - networkReference
+                      type: object
+                    type: array
+                type: object
+              availabilityZones:
+                description: |-
+                  AvailabilityZones: The list of availability zones of the Network Cloud cluster used for the provisioning of nodes in
+                  this agent pool. If not specified, all availability zones will be used.
+                items:
+                  type: string
+                type: array
+              azureName:
+                description: |-
+                  AzureName: The name of the resource in Azure. This is often the same as the name of the resource in Kubernetes but it
+                  doesn't have to be.
+                pattern: ^([a-zA-Z0-9][a-zA-Z0-9-_]{0,28}[a-zA-Z0-9])$
+                type: string
+              count:
+                description: 'Count: The number of virtual machines that use this
+                  configuration.'
+                type: integer
+              extendedLocation:
+                description: 'ExtendedLocation: The extended location of the resource.'
+                properties:
+                  name:
+                    description: 'Name: The name of the extended location.'
+                    type: string
+                  type:
+                    description: 'Type: The type of the extended location.'
+                    enum:
+                    - CustomLocation
+                    - EdgeZone
+                    type: string
+                required:
+                - name
+                - type
+                type: object
+              labels:
+                description: 'Labels: The labels applied to the nodes in this agent
+                  pool.'
+                items:
+                  description: KubernetesLabel represents a single entry for a Kubernetes
+                    label or taint such as those used on a node or pod.
+                  properties:
+                    key:
+                      description: 'Key: The name of the label or taint.'
+                      type: string
+                    value:
+                      description: 'Value: The value of the label or taint.'
+                      type: string
+                  required:
+                  - key
+                  - value
+                  type: object
+                type: array
+              location:
+                description: 'Location: The geo-location where the resource lives'
+                type: string
+              mode:
+                description: |-
+                  Mode: The selection of how this agent pool is utilized, either as a system pool or a user pool. System pools run the
+                  features and critical services for the Kubernetes Cluster, while user pools are dedicated to user workloads. Every
+                  Kubernetes cluster must contain at least one system node pool with at least one node.
+                enum:
+                - NotApplicable
+                - System
+                - User
+                type: string
+              operatorSpec:
+                description: |-
+                  OperatorSpec: The specification for configuring operator behavior. This field is interpreted by the operator and not
+                  passed directly to Azure
+                properties:
+                  configMapExpressions:
+                    description: 'ConfigMapExpressions: configures where to place
+                      operator written dynamic ConfigMaps (created with CEL expressions).'
+                    items:
+                      description: |-
+                        DestinationExpression is a CEL expression and a destination to store the result in. The destination may
+                        be a secret or a configmap. The value of the expression is stored at the specified location in
+                        the destination.
+                      properties:
+                        annotations:
+                          additionalProperties:
+                            type: string
+                          description: Annotations is an optional set of annotations
+                            to apply to the destination resource.
+                          type: object
+                        key:
+                          description: |-
+                            Key is the key in the ConfigMap or Secret being written to. If the CEL expression in Value returns a string
+                            this is required to identify what key to write to. If the CEL expression in Value returns a map[string]string
+                            Key must not be set, instead the keys written will be determined dynamically based on the keys of the resulting
+                            map[string]string.
+                          type: string
+                        labels:
+                          additionalProperties:
+                            type: string
+                          description: Labels is an optional set of labels to apply
+                            to the destination resource.
+                          type: object
+                        name:
+                          description: |-
+                            Name is the name of the Kubernetes configmap or secret to write to.
+                            The configmap or secret will be created in the same namespace as the resource.
+                          type: string
+                        value:
+                          description: |-
+                            Value is a CEL expression. The CEL expression may return a string or a map[string]string. For more information
+                            on CEL in ASO see https://azure.github.io/azure-service-operator/guide/expressions/
+                          type: string
+                      required:
+                      - name
+                      - value
+                      type: object
+                    type: array
+                  secretExpressions:
+                    description: 'SecretExpressions: configures where to place operator
+                      written dynamic secrets (created with CEL expressions).'
+                    items:
+                      description: |-
+                        DestinationExpression is a CEL expression and a destination to store the result in. The destination may
+                        be a secret or a configmap. The value of the expression is stored at the specified location in
+                        the destination.
+                      properties:
+                        annotations:
+                          additionalProperties:
+                            type: string
+                          description: Annotations is an optional set of annotations
+                            to apply to the destination resource.
+                          type: object
+                        key:
+                          description: |-
+                            Key is the key in the ConfigMap or Secret being written to. If the CEL expression in Value returns a string
+                            this is required to identify what key to write to. If the CEL expression in Value returns a map[string]string
+                            Key must not be set, instead the keys written will be determined dynamically based on the keys of the resulting
+                            map[string]string.
+                          type: string
+                        labels:
+                          additionalProperties:
+                            type: string
+                          description: Labels is an optional set of labels to apply
+                            to the destination resource.
+                          type: object
+                        name:
+                          description: |-
+                            Name is the name of the Kubernetes configmap or secret to write to.
+                            The configmap or secret will be created in the same namespace as the resource.
+                          type: string
+                        value:
+                          description: |-
+                            Value is a CEL expression. The CEL expression may return a string or a map[string]string. For more information
+                            on CEL in ASO see https://azure.github.io/azure-service-operator/guide/expressions/
+                          type: string
+                      required:
+                      - name
+                      - value
+                      type: object
+                    type: array
+                type: object
+              owner:
+                description: |-
+                  Owner: The owner of the resource. The owner controls where the resource goes when it is deployed. The owner also
+                  controls the resources lifecycle. When the owner is deleted the resource will also be deleted. Owner is expected to be a
+                  reference to a networkcloud.azure.hfl.dev/KubernetesCluster resource
+                properties:
+                  armId:
+                    pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                    type: string
+                  name:
+                    description: This is the name of the Kubernetes resource to reference.
+                    type: string
+                type: object
+                x-kubernetes-validations:
+                - message: set exactly one of name and armId
+                  rule: has(self.name) != has(self.armId)
+              tags:
+                additionalProperties:
+                  type: string
+                description: 'Tags: Resource tags.'
+                type: object
+              taints:
+                description: 'Taints: The taints applied to the nodes in this agent
+                  pool.'
+                items:
+                  description: KubernetesLabel represents a single entry for a Kubernetes
+                    label or taint such as those used on a node or pod.
+                  properties:
+                    key:
+                      description: 'Key: The name of the label or taint.'
+                      type: string
+                    value:
+                      description: 'Value: The value of the label or taint.'
+                      type: string
+                  required:
+                  - key
+                  - value
+                  type: object
+                type: array
+              upgradeSettings:
+                description: 'UpgradeSettings: The configuration of the agent pool.'
+                properties:
+                  drainTimeout:
+                    description: |-
+                      DrainTimeout: The maximum time in seconds that is allowed for a node drain to complete before proceeding with the
+                      upgrade of the agent pool. If not specified during creation, a value of 1800 seconds is used.
+                    maximum: 86400
+                    minimum: 60
+                    type: integer
+                  maxSurge:
+                    description: |-
+                      MaxSurge: The maximum number or percentage of nodes that are surged during upgrade. This can either be set to an integer
+                      (e.g. '5') or a percentage (e.g. '50%'). If a percentage is specified, it is the percentage of the total agent pool size
+                      at the time of the upgrade. For percentages, fractional nodes are rounded up. If not specified during creation, a value
+                      of 1 is used. One of MaxSurge and MaxUnavailable must be greater than 0.
+                    type: string
+                  maxUnavailable:
+                    description: |-
+                      MaxUnavailable: The maximum number or percentage of nodes that can be unavailable during upgrade. This can either be set
+                      to an integer (e.g. '5') or a percentage (e.g. '50%'). If a percentage is specified, it is the percentage of the total
+                      agent pool size at the time of the upgrade. For percentages, fractional nodes are rounded up. If not specified during
+                      creation, a value of 0 is used. One of MaxSurge and MaxUnavailable must be greater than 0.
+                    type: string
+                type: object
+              vmSkuName:
+                description: 'VmSkuName: The name of the VM SKU that determines the
+                  size of resources allocated for node VMs.'
+                type: string
+            required:
+            - count
+            - location
+            - mode
+            - owner
+            - vmSkuName
+            type: object
+          status:
+            properties:
+              administratorConfiguration:
+                description: 'AdministratorConfiguration: The administrator credentials
+                  to be used for the nodes in this agent pool.'
+                properties:
+                  adminUsername:
+                    description: |-
+                      AdminUsername: The user name for the administrator that will be applied to the operating systems that run Kubernetes
+                      nodes. If not supplied, a user name will be chosen by the service.
+                    type: string
+                  sshPublicKeys:
+                    description: |-
+                      SshPublicKeys: The SSH configuration for the operating systems that run the nodes in the Kubernetes cluster. In some
+                      cases, specification of public keys may be required to produce a working environment.
+                    items:
+                      description: SshPublicKey represents the public key used to
+                        authenticate with a resource through SSH.
+                      properties:
+                        keyData:
+                          description: 'KeyData: The SSH public key data.'
+                          type: string
+                      type: object
+                    type: array
+                type: object
+              agentOptions:
+                description: 'AgentOptions: The configurations that will be applied
+                  to each agent in this agent pool.'
+                properties:
+                  hugepagesCount:
+                    description: 'HugepagesCount: The number of hugepages to allocate.'
+                    type: integer
+                  hugepagesSize:
+                    description: 'HugepagesSize: The size of the hugepages to allocate.'
+                    type: string
+                type: object
+              attachedNetworkConfiguration:
+                description: |-
+                  AttachedNetworkConfiguration: The configuration of networks being attached to the agent pool for use by the workloads
+                  that run on this Kubernetes cluster.
+                properties:
+                  l2Networks:
+                    description: 'L2Networks: The list of Layer 2 Networks and related
+                      configuration for attachment.'
+                    items:
+                      description: L2NetworkAttachmentConfiguration represents the
+                        configuration of the attachment of a Layer 2 network.
+                      properties:
+                        networkId:
+                          description: 'NetworkId: The resource ID of the network
+                            that is being configured for attachment.'
+                          type: string
+                        pluginType:
+                          description: 'PluginType: The indicator of how this network
+                            will be utilized by the Kubernetes cluster.'
+                          type: string
+                      type: object
+                    type: array
+                  l3Networks:
+                    description: 'L3Networks: The list of Layer 3 Networks and related
+                      configuration for attachment.'
+                    items:
+                      description: L3NetworkAttachmentConfiguration represents the
+                        configuration of the attachment of a Layer 3 network.
+                      properties:
+                        ipamEnabled:
+                          description: |-
+                            IpamEnabled: The indication of whether this network will or will not perform IP address management and allocate IP
+                            addresses when attached.
+                          type: string
+                        networkId:
+                          description: 'NetworkId: The resource ID of the network
+                            that is being configured for attachment.'
+                          type: string
+                        pluginType:
+                          description: 'PluginType: The indicator of how this network
+                            will be utilized by the Kubernetes cluster.'
+                          type: string
+                      type: object
+                    type: array
+                  trunkedNetworks:
+                    description: 'TrunkedNetworks: The list of Trunked Networks and
+                      related configuration for attachment.'
+                    items:
+                      description: TrunkedNetworkAttachmentConfiguration represents
+                        the configuration of the attachment of a trunked network.
+                      properties:
+                        networkId:
+                          description: 'NetworkId: The resource ID of the network
+                            that is being configured for attachment.'
+                          type: string
+                        pluginType:
+                          description: 'PluginType: The indicator of how this network
+                            will be utilized by the Kubernetes cluster.'
+                          type: string
+                      type: object
+                    type: array
+                type: object
+              availabilityZones:
+                description: |-
+                  AvailabilityZones: The list of availability zones of the Network Cloud cluster used for the provisioning of nodes in
+                  this agent pool. If not specified, all availability zones will be used.
+                items:
+                  type: string
+                type: array
+              conditions:
+                description: 'Conditions: The observed state of the resource'
+                items:
+                  description: Condition defines an extension to status (an observation)
+                    of a resource
+                  properties:
+                    lastTransitionTime:
+                      description: LastTransitionTime is the last time the condition
+                        transitioned from one status to another.
+                      format: date-time
+                      type: string
+                    message:
+                      description: Message is a human readable message indicating
+                        details about the transition. This field may be empty.
+                      type: string
+                    observedGeneration:
+                      description: |-
+                        ObservedGeneration is the .metadata.generation that the condition was set based upon. For instance, if
+                        .metadata.generation is currently 12, but the .status.condition[x].observedGeneration is 9, the condition is out of date
+                        with respect to the current state of the instance.
+                      format: int64
+                      type: integer
+                    reason:
+                      description: |-
+                        Reason for the condition's last transition.
+                        Reasons are upper CamelCase (PascalCase) with no spaces. A reason is always provided, this field will not be empty.
+                      type: string
+                    severity:
+                      description: |-
+                        Severity with which to treat failures of this type of condition.
+                        For conditions which have positive polarity (Status == True is their normal/healthy state), this will be omitted when Status == True
+                        For conditions which have negative polarity (Status == False is their normal/healthy state), this will be omitted when Status == False.
+                        This is omitted in all cases when Status == Unknown
+                      type: string
+                    status:
+                      description: Status of the condition, one of True, False, or
+                        Unknown.
+                      type: string
+                    type:
+                      description: Type of condition.
+                      type: string
+                  required:
+                  - lastTransitionTime
+                  - reason
+                  - status
+                  - type
+                  type: object
+                type: array
+              count:
+                description: 'Count: The number of virtual machines that use this
+                  configuration.'
+                type: integer
+              detailedStatus:
+                description: 'DetailedStatus: The current status of the agent pool.'
+                type: string
+              detailedStatusMessage:
+                description: 'DetailedStatusMessage: The descriptive message about
+                  the current detailed status.'
+                type: string
+              etag:
+                description: |-
+                  Etag: "If etag is provided in the response body, it may also be provided as a header per the normal etag convention.
+                  Entity tags are used for comparing two or more entities from the same requested resource. HTTP/1.1 uses entity tags in
+                  the etag (section 14.19), If-Match (section 14.24), If-None-Match (section 14.26), and If-Range (section 14.27) header
+                  fields.")
+                type: string
+              extendedLocation:
+                description: 'ExtendedLocation: The extended location of the resource.'
+                properties:
+                  name:
+                    description: 'Name: The name of the extended location.'
+                    type: string
+                  type:
+                    description: 'Type: The type of the extended location.'
+                    type: string
+                type: object
+              id:
+                description: |-
+                  Id: Fully qualified resource ID for the resource. E.g.
+                  "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}"
+                type: string
+              kubernetesVersion:
+                description: 'KubernetesVersion: The Kubernetes version running in
+                  this agent pool.'
+                type: string
+              labels:
+                description: 'Labels: The labels applied to the nodes in this agent
+                  pool.'
+                items:
+                  description: KubernetesLabel represents a single entry for a Kubernetes
+                    label or taint such as those used on a node or pod.
+                  properties:
+                    key:
+                      description: 'Key: The name of the label or taint.'
+                      type: string
+                    value:
+                      description: 'Value: The value of the label or taint.'
+                      type: string
+                  type: object
+                type: array
+              location:
+                description: 'Location: The geo-location where the resource lives'
+                type: string
+              mode:
+                description: |-
+                  Mode: The selection of how this agent pool is utilized, either as a system pool or a user pool. System pools run the
+                  features and critical services for the Kubernetes Cluster, while user pools are dedicated to user workloads. Every
+                  Kubernetes cluster must contain at least one system node pool with at least one node.
+                type: string
+              name:
+                description: 'Name: The name of the resource'
+                type: string
+              provisioningState:
+                description: 'ProvisioningState: The provisioning state of the agent
+                  pool.'
+                type: string
+              systemData:
+                description: 'SystemData: Azure Resource Manager metadata containing
+                  createdBy and modifiedBy information.'
+                properties:
+                  createdAt:
+                    description: 'CreatedAt: The timestamp of resource creation (UTC).'
+                    type: string
+                  createdBy:
+                    description: 'CreatedBy: The identity that created the resource.'
+                    type: string
+                  createdByType:
+                    description: 'CreatedByType: The type of identity that created
+                      the resource.'
+                    type: string
+                  lastModifiedAt:
+                    description: 'LastModifiedAt: The timestamp of resource last modification
+                      (UTC)'
+                    type: string
+                  lastModifiedBy:
+                    description: 'LastModifiedBy: The identity that last modified
+                      the resource.'
+                    type: string
+                  lastModifiedByType:
+                    description: 'LastModifiedByType: The type of identity that last
+                      modified the resource.'
+                    type: string
+                type: object
+              tags:
+                additionalProperties:
+                  type: string
+                description: 'Tags: Resource tags.'
+                type: object
+              taints:
+                description: 'Taints: The taints applied to the nodes in this agent
+                  pool.'
+                items:
+                  description: KubernetesLabel represents a single entry for a Kubernetes
+                    label or taint such as those used on a node or pod.
+                  properties:
+                    key:
+                      description: 'Key: The name of the label or taint.'
+                      type: string
+                    value:
+                      description: 'Value: The value of the label or taint.'
+                      type: string
+                  type: object
+                type: array
+              type:
+                description: 'Type: The type of the resource. E.g. "Microsoft.Compute/virtualMachines"
+                  or "Microsoft.Storage/storageAccounts"'
+                type: string
+              upgradeSettings:
+                description: 'UpgradeSettings: The configuration of the agent pool.'
+                properties:
+                  drainTimeout:
+                    description: |-
+                      DrainTimeout: The maximum time in seconds that is allowed for a node drain to complete before proceeding with the
+                      upgrade of the agent pool. If not specified during creation, a value of 1800 seconds is used.
+                    type: integer
+                  maxSurge:
+                    description: |-
+                      MaxSurge: The maximum number or percentage of nodes that are surged during upgrade. This can either be set to an integer
+                      (e.g. '5') or a percentage (e.g. '50%'). If a percentage is specified, it is the percentage of the total agent pool size
+                      at the time of the upgrade. For percentages, fractional nodes are rounded up. If not specified during creation, a value
+                      of 1 is used. One of MaxSurge and MaxUnavailable must be greater than 0.
+                    type: string
+                  maxUnavailable:
+                    description: |-
+                      MaxUnavailable: The maximum number or percentage of nodes that can be unavailable during upgrade. This can either be set
+                      to an integer (e.g. '5') or a percentage (e.g. '50%'). If a percentage is specified, it is the percentage of the total
+                      agent pool size at the time of the upgrade. For percentages, fractional nodes are rounded up. If not specified during
+                      creation, a value of 0 is used. One of MaxSurge and MaxUnavailable must be greater than 0.
+                    type: string
+                type: object
+              vmSkuName:
+                description: 'VmSkuName: The name of the VM SKU that determines the
+                  size of resources allocated for node VMs.'
+                type: string
+            type: object
+        type: object
+        x-kubernetes-validations:
+        - fieldPath: .spec.owner
+          message: spec.owner cannot be changed or removed; delete the object and
+            create it again
+          reason: FieldValueForbidden
+          rule: '!has(oldSelf.spec) || !has(oldSelf.spec.owner) || (has(self.spec)
+            && has(self.spec.owner) && self.spec.owner == oldSelf.spec.owner)'
+        - fieldPath: .spec.azureName
+          message: spec.azureName cannot be changed or removed once set; delete the
+            object and create it again
+          reason: FieldValueForbidden
+          rule: '!has(oldSelf.spec) || !has(oldSelf.spec.azureName) || size(oldSelf.spec.azureName)
+            == 0 || (has(self.spec) && has(self.spec.azureName) && self.spec.azureName
+            == oldSelf.spec.azureName)'
+    served: true
+    storage: true
+    subresources:
+      status: {}

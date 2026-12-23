@@ -1705,26 +1705,26 @@ Microsoft.Network,Microsoft.Network/vpnServerConfigurations,36,,0,network.azure.
 Microsoft.Network,Microsoft.Network/vpnServerConfigurations/configurationPolicyGroups,5,,0,,0,5,false,spec_api=2026-03-01,5,0,5,0
 Microsoft.Network,Microsoft.Network/vpnSites,28,,0,network.azure.hfl.dev/VpnSite,28,0,false,spec_api=2026-03-01; ours_api=2026-03-01,23,0,23,0
 Microsoft.Network.Admin,Microsoft.Network.Admin/locations/quotas,8,,0,,0,8,false,spec_api=2015-06-15; spec-preview-only,8,0,0,8
-Microsoft.NetworkCloud,Microsoft.NetworkCloud/accessBridges,12,,0,,0,12,false,spec_api=2026-07-01,12,0,0,12
+Microsoft.NetworkCloud,Microsoft.NetworkCloud/accessBridges,12,,0,networkcloud.azure.hfl.dev/AccessBridge,12,0,false,spec_api=2026-07-01; ours_api=2026-07-01,12,0,12,0
 Microsoft.NetworkCloud,Microsoft.NetworkCloud/bareMetalMachines,16,,0,,0,16,false,spec_api=2026-07-01,16,0,0,16
-Microsoft.NetworkCloud,Microsoft.NetworkCloud/cloudServicesNetworks,11,,0,,0,11,false,spec_api=2026-07-01,11,0,0,11
-Microsoft.NetworkCloud,Microsoft.NetworkCloud/clusterManagers,11,,0,,0,11,false,spec_api=2026-07-01,11,0,0,11
-Microsoft.NetworkCloud,Microsoft.NetworkCloud/clusters,80,,0,,0,80,false,spec_api=2026-07-01,67,0,0,67
-Microsoft.NetworkCloud,Microsoft.NetworkCloud/clusters/bareMetalMachineKeySets,14,,0,,0,14,false,spec_api=2026-07-01,14,0,0,14
-Microsoft.NetworkCloud,Microsoft.NetworkCloud/clusters/bmcKeySets,11,,0,,0,11,false,spec_api=2026-07-01,7,0,0,7
-Microsoft.NetworkCloud,Microsoft.NetworkCloud/clusters/metricsConfigurations,6,,0,,0,6,false,spec_api=2026-07-01,6,0,0,6
-Microsoft.NetworkCloud,Microsoft.NetworkCloud/kubernetesClusters,73,,0,,0,73,false,spec_api=2026-07-01,55,0,0,55
-Microsoft.NetworkCloud,Microsoft.NetworkCloud/kubernetesClusters/agentPools,26,,0,,0,26,false,spec_api=2026-07-01,26,0,0,26
-Microsoft.NetworkCloud,Microsoft.NetworkCloud/kubernetesClusters/features,4,,0,,0,4,false,spec_api=2026-07-01,4,0,0,4
+Microsoft.NetworkCloud,Microsoft.NetworkCloud/cloudServicesNetworks,11,,0,networkcloud.azure.hfl.dev/CloudServicesNetwork,11,0,false,spec_api=2026-07-01; ours_api=2026-07-01,11,0,11,0
+Microsoft.NetworkCloud,Microsoft.NetworkCloud/clusterManagers,11,,0,networkcloud.azure.hfl.dev/ClusterManager,11,0,false,spec_api=2026-07-01; ours_api=2026-07-01,11,0,11,0
+Microsoft.NetworkCloud,Microsoft.NetworkCloud/clusters,80,,0,networkcloud.azure.hfl.dev/Cluster,80,0,false,spec_api=2026-07-01; ours_api=2026-07-01,67,0,67,0
+Microsoft.NetworkCloud,Microsoft.NetworkCloud/clusters/bareMetalMachineKeySets,14,,0,networkcloud.azure.hfl.dev/ClustersBareMetalMachineKeySet,14,0,false,spec_api=2026-07-01; ours_api=2026-07-01,14,0,14,0
+Microsoft.NetworkCloud,Microsoft.NetworkCloud/clusters/bmcKeySets,11,,0,networkcloud.azure.hfl.dev/ClustersBmcKeySet,11,0,false,spec_api=2026-07-01; ours_api=2026-07-01,7,0,7,0
+Microsoft.NetworkCloud,Microsoft.NetworkCloud/clusters/metricsConfigurations,6,,0,networkcloud.azure.hfl.dev/ClustersMetricsConfiguration,6,0,false,spec_api=2026-07-01; ours_api=2026-07-01,6,0,6,0
+Microsoft.NetworkCloud,Microsoft.NetworkCloud/kubernetesClusters,73,,0,networkcloud.azure.hfl.dev/KubernetesCluster,73,0,false,spec_api=2026-07-01; ours_api=2026-07-01,55,0,55,0
+Microsoft.NetworkCloud,Microsoft.NetworkCloud/kubernetesClusters/agentPools,26,,0,networkcloud.azure.hfl.dev/KubernetesClustersAgentPool,26,0,false,spec_api=2026-07-01; ours_api=2026-07-01,26,0,26,0
+Microsoft.NetworkCloud,Microsoft.NetworkCloud/kubernetesClusters/features,4,,0,networkcloud.azure.hfl.dev/KubernetesClustersFeature,4,0,false,spec_api=2026-07-01; ours_api=2026-07-01,4,0,4,0
 Microsoft.NetworkCloud,Microsoft.NetworkCloud/kubernetesVersions,5,,0,,0,5,false,spec_api=2026-07-01,5,0,0,5
-Microsoft.NetworkCloud,Microsoft.NetworkCloud/l2Networks,7,,0,,0,7,false,spec_api=2026-07-01,7,0,0,7
-Microsoft.NetworkCloud,Microsoft.NetworkCloud/l3Networks,12,,0,,0,12,false,spec_api=2026-07-01,12,0,0,12
+Microsoft.NetworkCloud,Microsoft.NetworkCloud/l2Networks,7,,0,networkcloud.azure.hfl.dev/L2Network,7,0,false,spec_api=2026-07-01; ours_api=2026-07-01,7,0,7,0
+Microsoft.NetworkCloud,Microsoft.NetworkCloud/l3Networks,12,,0,networkcloud.azure.hfl.dev/L3Network,12,0,false,spec_api=2026-07-01; ours_api=2026-07-01,12,0,12,0
 Microsoft.NetworkCloud,Microsoft.NetworkCloud/racks,8,,0,,0,8,false,spec_api=2026-07-01,8,0,0,8
 Microsoft.NetworkCloud,Microsoft.NetworkCloud/storageAppliances,10,,0,,0,10,false,spec_api=2026-07-01,10,0,0,10
-Microsoft.NetworkCloud,Microsoft.NetworkCloud/trunkedNetworks,8,,0,,0,8,false,spec_api=2026-07-01,8,0,0,8
-Microsoft.NetworkCloud,Microsoft.NetworkCloud/virtualMachines,44,,0,,0,44,false,spec_api=2026-07-01,44,0,0,44
-Microsoft.NetworkCloud,Microsoft.NetworkCloud/virtualMachines/consoles,7,,0,,0,7,false,spec_api=2026-07-01,7,0,0,7
-Microsoft.NetworkCloud,Microsoft.NetworkCloud/volumes,6,,0,,0,6,false,spec_api=2026-07-01,6,0,0,6
+Microsoft.NetworkCloud,Microsoft.NetworkCloud/trunkedNetworks,8,,0,networkcloud.azure.hfl.dev/TrunkedNetwork,8,0,false,spec_api=2026-07-01; ours_api=2026-07-01,8,0,8,0
+Microsoft.NetworkCloud,Microsoft.NetworkCloud/virtualMachines,44,,0,networkcloud.azure.hfl.dev/VirtualMachine,44,0,false,spec_api=2026-07-01; ours_api=2026-07-01,44,0,44,0
+Microsoft.NetworkCloud,Microsoft.NetworkCloud/virtualMachines/consoles,7,,0,networkcloud.azure.hfl.dev/VirtualMachinesConsole,7,0,false,spec_api=2026-07-01; ours_api=2026-07-01,7,0,7,0
+Microsoft.NetworkCloud,Microsoft.NetworkCloud/volumes,6,,0,networkcloud.azure.hfl.dev/Volume,6,0,false,spec_api=2026-07-01; ours_api=2026-07-01,6,0,6,0
 Microsoft.NetworkFunction,Microsoft.NetworkFunction/azureTrafficCollectors,3,,0,networkfunction.azure.hfl.dev/AzureTrafficCollector,2,1,false,spec_api=2022-11-01; ours_api=2022-11-01,3,0,2,1
 Microsoft.NetworkFunction,Microsoft.NetworkFunction/azureTrafficCollectors/collectorPolicies,7,,0,networkfunction.azure.hfl.dev/AzureTrafficCollectorsCollectorPolicy,7,0,false,spec_api=2022-11-01; ours_api=2022-11-01,7,0,7,0
 Microsoft.NotificationHubs,Microsoft.NotificationHubs/namespaces,47,notificationhubs.azure.com/Namespace,45,,0,2,false,spec_api=2023-09-01; official_api=2023-09-01,34,32,0,2
