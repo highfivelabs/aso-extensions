@@ -337,17 +337,17 @@ Generated; these cannot drift from the data.
 
 **Denominator.** 414 spec sets (303 with a stable version, 111 preview-only) were read through 1932 files: 2,424 resources in 280 services, 43,369 attributes. 330 of the resources are at a preview version only (no stable version of that file exists); 41 have no request body and so no attributes.
 
-**Result**, each field once ("Distinct attributes"): 32,589 attributes; official 5,400 (16.6%) in 299 resources; ours beyond official 11,239 (34.5%) in 1080 further resources; uncovered 15,950 (48.9%).
+**Result**, each field once ("Distinct attributes"): 32,589 attributes; official 5,400 (16.6%) in 299 resources; ours beyond official 11,585 (35.5%) in 1093 further resources; uncovered 15,604 (47.9%).
 
-**Per path** (one per row of `attributes.csv`): official 7,120 attributes (16.4%); ours beyond official 15,459 (35.6%); uncovered 20,790 (47.9%).
+**Per path** (one per row of `attributes.csv`): official 7,120 attributes (16.4%); ours beyond official 15,821 (36.5%); uncovered 20,428 (47.1%).
 
 **ASO.** 299 kinds in 47 API groups, read from their API types (the Go types the CRDs are generated from) and ARM wire types, one per ARM type, at the newest stable version ASO has. 299 are resources in the denominator; **unmapped: 0** (an ASO kind whose ARM type no spec read here has). In 166 of the 299 matched resources ASO's API version is not the version of the denominator (it lags, or in a few cases leads); for those the attributes are compared with the ASO version's own, so what only the newer version added counts as uncovered.
 
 **Older spec versions.** 0 resource types that ASO or we cover are not in the latest version of their spec file and were read from an older one (`not-in-latest-spec-version` in `notes`).
 
-**Tiers.** tier 1 has 17 services, 4,344 attributes, 45.4% covered by official and 38.2% more by ours; tier 2 has 18 services, 5,950 attributes, 32.6% covered by official and 50.9% more by ours; tier 3 has 245 services, 22,295 attributes, 6.7% covered by official and 29.4% more by ours.
+**Tiers.** tier 1 has 17 services, 4,344 attributes, 45.4% covered by official and 38.2% more by ours; tier 2 has 18 services, 5,950 attributes, 32.6% covered by official and 50.9% more by ours; tier 3 has 245 services, 22,295 attributes, 6.7% covered by official and 30.9% more by ours.
 
-**Categories.** platform-foundation has 18 services, 246 resources, 3,147 attributes, 47.3% covered by official and 43.5% more by ours; security-adjacent has 7 services, 93 resources, 999 attributes, 9.0% covered by official and 83.8% more by ours; application has 35 services, 823 resources, 9,670 attributes, 38.3% covered by official and 39.7% more by ours; other has 230 services, 1262 resources, 18,773 attributes, 0.6% covered by official and 27.6% more by ours.
+**Categories.** platform-foundation has 18 services, 246 resources, 3,147 attributes, 47.3% covered by official and 43.5% more by ours; security-adjacent has 7 services, 93 resources, 999 attributes, 9.0% covered by official and 83.8% more by ours; application has 35 services, 823 resources, 9,670 attributes, 38.3% covered by official and 39.7% more by ours; other has 230 services, 1262 resources, 18,773 attributes, 0.6% covered by official and 29.5% more by ours.
 
 **Ours.**
 
@@ -950,6 +950,19 @@ Generated; these cannot drift from the data.
 | `insights.azure.hfl.dev/TenantActionGroup` | `Microsoft.Insights/tenantActionGroups` | ARM wire type of the generated kind (`apis/arm`) |
 | `insights.azure.hfl.dev/WorkbookTemplate` | `Microsoft.Insights/workbooktemplates` | ARM wire type of the generated kind (`apis/arm`) |
 | `iotcentral.azure.hfl.dev/IotApp` | `Microsoft.IoTCentral/iotApps` | ARM wire type of the generated kind (`apis/arm`) |
+| `iotoperations.azure.hfl.dev/Instance` | `Microsoft.IoTOperations/instances` | ARM wire type of the generated kind (`apis/arm`) |
+| `iotoperations.azure.hfl.dev/InstancesAkriConnectorTemplate` | `Microsoft.IoTOperations/instances/akriConnectorTemplates` | ARM wire type of the generated kind (`apis/arm`) |
+| `iotoperations.azure.hfl.dev/InstancesAkriConnectorTemplatesConnector` | `Microsoft.IoTOperations/instances/akriConnectorTemplates/connectors` | ARM wire type of the generated kind (`apis/arm`) |
+| `iotoperations.azure.hfl.dev/InstancesAkriService` | `Microsoft.IoTOperations/instances/akriServices` | ARM wire type of the generated kind (`apis/arm`) |
+| `iotoperations.azure.hfl.dev/InstancesBroker` | `Microsoft.IoTOperations/instances/brokers` | ARM wire type of the generated kind (`apis/arm`) |
+| `iotoperations.azure.hfl.dev/InstancesBrokersAuthentication` | `Microsoft.IoTOperations/instances/brokers/authentications` | ARM wire type of the generated kind (`apis/arm`) |
+| `iotoperations.azure.hfl.dev/InstancesBrokersAuthorization` | `Microsoft.IoTOperations/instances/brokers/authorizations` | ARM wire type of the generated kind (`apis/arm`) |
+| `iotoperations.azure.hfl.dev/InstancesBrokersListener` | `Microsoft.IoTOperations/instances/brokers/listeners` | ARM wire type of the generated kind (`apis/arm`) |
+| `iotoperations.azure.hfl.dev/InstancesDataflowEndpoint` | `Microsoft.IoTOperations/instances/dataflowEndpoints` | ARM wire type of the generated kind (`apis/arm`) |
+| `iotoperations.azure.hfl.dev/InstancesDataflowProfile` | `Microsoft.IoTOperations/instances/dataflowProfiles` | ARM wire type of the generated kind (`apis/arm`) |
+| `iotoperations.azure.hfl.dev/InstancesDataflowProfilesDataflow` | `Microsoft.IoTOperations/instances/dataflowProfiles/dataflows` | ARM wire type of the generated kind (`apis/arm`) |
+| `iotoperations.azure.hfl.dev/InstancesDataflowProfilesDataflowGraph` | `Microsoft.IoTOperations/instances/dataflowProfiles/dataflowGraphs` | ARM wire type of the generated kind (`apis/arm`) |
+| `iotoperations.azure.hfl.dev/InstancesRegistryEndpoint` | `Microsoft.IoTOperations/instances/registryEndpoints` | ARM wire type of the generated kind (`apis/arm`) |
 | `keyvault.azure.hfl.dev/ManagedHSM` | `Microsoft.KeyVault/managedHSMs` | ARM wire type of the generated kind (`apis/arm`) |
 | `keyvault.azure.hfl.dev/ManagedHSMsKey` | `Microsoft.KeyVault/managedHSMs/keys` | ARM wire type of the generated kind (`apis/arm`) |
 | `keyvault.azure.hfl.dev/ManagedHSMsPrivateEndpointConnection` | `Microsoft.KeyVault/managedHSMs/privateEndpointConnections` | ARM wire type of the generated kind (`apis/arm`) |
@@ -1580,10 +1593,10 @@ checks found:
 <!-- upjet:start -->
 | What | Count |
 | --- | ---: |
-| Kinds of ours (in the denominator) | 1150 |
+| Kinds of ours (in the denominator) | 1163 |
 | ... with an Upjet resource | 297 |
 | ... of which Upjet's maintainers have not tested (`externalnamenottested.go`) | 61 |
-| ... with none (`noUpjet` and unmatched) | 853 |
+| ... with none (`noUpjet` and unmatched) | 866 |
 | Upjet references on our kinds | 517 |
 | ... a Kubernetes reference here | 88 |
 | ... of which labelled from Upjet (`hack/coverage/upjet.yaml`) | 0 |

@@ -305,6 +305,9 @@ import (
 	iotcentral_customizations "github.com/highfivelabs/aso-extensions/apis/arm/iotcentral/customizations"
 	iotcentral_v20210601 "github.com/highfivelabs/aso-extensions/apis/arm/iotcentral/v20210601"
 	iotcentral_v20210601s "github.com/highfivelabs/aso-extensions/apis/arm/iotcentral/v20210601/storage"
+	iotoperations_customizations "github.com/highfivelabs/aso-extensions/apis/arm/iotoperations/customizations"
+	iotoperations_v20261001 "github.com/highfivelabs/aso-extensions/apis/arm/iotoperations/v20261001"
+	iotoperations_v20261001s "github.com/highfivelabs/aso-extensions/apis/arm/iotoperations/v20261001/storage"
 	keyvault_customizations "github.com/highfivelabs/aso-extensions/apis/arm/keyvault/customizations"
 	keyvault_v20260515 "github.com/highfivelabs/aso-extensions/apis/arm/keyvault/v20260515"
 	keyvault_v20260515s "github.com/highfivelabs/aso-extensions/apis/arm/keyvault/v20260515/storage"
@@ -4401,6 +4404,19 @@ func getKnownStorageTypes() []*registration.StorageType {
 	result = append(result, &registration.StorageType{Obj: new(insights_v20210901.PrivateLinkScopesScopedResource)})
 	result = append(result, &registration.StorageType{Obj: new(insights_v20230301p.TenantActionGroup)})
 	result = append(result, &registration.StorageType{Obj: new(iotcentral_v20210601.IotApp)})
+	result = append(result, &registration.StorageType{Obj: new(iotoperations_v20261001.Instance)})
+	result = append(result, &registration.StorageType{Obj: new(iotoperations_v20261001.InstancesAkriConnectorTemplate)})
+	result = append(result, &registration.StorageType{Obj: new(iotoperations_v20261001.InstancesAkriConnectorTemplatesConnector)})
+	result = append(result, &registration.StorageType{Obj: new(iotoperations_v20261001.InstancesAkriService)})
+	result = append(result, &registration.StorageType{Obj: new(iotoperations_v20261001.InstancesBroker)})
+	result = append(result, &registration.StorageType{Obj: new(iotoperations_v20261001.InstancesBrokersAuthentication)})
+	result = append(result, &registration.StorageType{Obj: new(iotoperations_v20261001.InstancesBrokersAuthorization)})
+	result = append(result, &registration.StorageType{Obj: new(iotoperations_v20261001.InstancesBrokersListener)})
+	result = append(result, &registration.StorageType{Obj: new(iotoperations_v20261001.InstancesDataflowEndpoint)})
+	result = append(result, &registration.StorageType{Obj: new(iotoperations_v20261001.InstancesDataflowProfile)})
+	result = append(result, &registration.StorageType{Obj: new(iotoperations_v20261001.InstancesDataflowProfilesDataflow)})
+	result = append(result, &registration.StorageType{Obj: new(iotoperations_v20261001.InstancesDataflowProfilesDataflowGraph)})
+	result = append(result, &registration.StorageType{Obj: new(iotoperations_v20261001.InstancesRegistryEndpoint)})
 	result = append(result, &registration.StorageType{
 		Obj: new(keyvault_v20260515.ManagedHSM),
 		Indexes: []registration.Index{
@@ -8590,6 +8606,36 @@ func getKnownTypes() []*registration.KnownType {
 	result = append(result, &registration.KnownType{Obj: new(iotcentral_v20210601s.IotApp)})
 	result = append(
 		result,
+		&registration.KnownType{Obj: new(iotoperations_v20261001.Instance)},
+		&registration.KnownType{Obj: new(iotoperations_v20261001.InstancesAkriConnectorTemplate)},
+		&registration.KnownType{Obj: new(iotoperations_v20261001.InstancesAkriConnectorTemplatesConnector)},
+		&registration.KnownType{Obj: new(iotoperations_v20261001.InstancesAkriService)},
+		&registration.KnownType{Obj: new(iotoperations_v20261001.InstancesBroker)},
+		&registration.KnownType{Obj: new(iotoperations_v20261001.InstancesBrokersAuthentication)},
+		&registration.KnownType{Obj: new(iotoperations_v20261001.InstancesBrokersAuthorization)},
+		&registration.KnownType{Obj: new(iotoperations_v20261001.InstancesBrokersListener)},
+		&registration.KnownType{Obj: new(iotoperations_v20261001.InstancesDataflowEndpoint)},
+		&registration.KnownType{Obj: new(iotoperations_v20261001.InstancesDataflowProfile)},
+		&registration.KnownType{Obj: new(iotoperations_v20261001.InstancesDataflowProfilesDataflow)},
+		&registration.KnownType{Obj: new(iotoperations_v20261001.InstancesDataflowProfilesDataflowGraph)},
+		&registration.KnownType{Obj: new(iotoperations_v20261001.InstancesRegistryEndpoint)})
+	result = append(
+		result,
+		&registration.KnownType{Obj: new(iotoperations_v20261001s.Instance)},
+		&registration.KnownType{Obj: new(iotoperations_v20261001s.InstancesAkriConnectorTemplate)},
+		&registration.KnownType{Obj: new(iotoperations_v20261001s.InstancesAkriConnectorTemplatesConnector)},
+		&registration.KnownType{Obj: new(iotoperations_v20261001s.InstancesAkriService)},
+		&registration.KnownType{Obj: new(iotoperations_v20261001s.InstancesBroker)},
+		&registration.KnownType{Obj: new(iotoperations_v20261001s.InstancesBrokersAuthentication)},
+		&registration.KnownType{Obj: new(iotoperations_v20261001s.InstancesBrokersAuthorization)},
+		&registration.KnownType{Obj: new(iotoperations_v20261001s.InstancesBrokersListener)},
+		&registration.KnownType{Obj: new(iotoperations_v20261001s.InstancesDataflowEndpoint)},
+		&registration.KnownType{Obj: new(iotoperations_v20261001s.InstancesDataflowProfile)},
+		&registration.KnownType{Obj: new(iotoperations_v20261001s.InstancesDataflowProfilesDataflow)},
+		&registration.KnownType{Obj: new(iotoperations_v20261001s.InstancesDataflowProfilesDataflowGraph)},
+		&registration.KnownType{Obj: new(iotoperations_v20261001s.InstancesRegistryEndpoint)})
+	result = append(
+		result,
 		&registration.KnownType{Obj: new(keyvault_v20260515.ManagedHSM)},
 		&registration.KnownType{Obj: new(keyvault_v20260515.ManagedHSMsKey)},
 		&registration.KnownType{Obj: new(keyvault_v20260515.ManagedHSMsPrivateEndpointConnection)},
@@ -10035,6 +10081,8 @@ func createScheme() *runtime.Scheme {
 	_ = insights_v20230301ps.AddToScheme(scheme)
 	_ = iotcentral_v20210601.AddToScheme(scheme)
 	_ = iotcentral_v20210601s.AddToScheme(scheme)
+	_ = iotoperations_v20261001.AddToScheme(scheme)
+	_ = iotoperations_v20261001s.AddToScheme(scheme)
 	_ = keyvault_v20260515.AddToScheme(scheme)
 	_ = keyvault_v20260515s.AddToScheme(scheme)
 	_ = kubernetes_v20260501.AddToScheme(scheme)
@@ -10828,6 +10876,19 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &insights_customizations.TenantActionGroupExtension{})
 	result = append(result, &insights_customizations.WorkbookTemplateExtension{})
 	result = append(result, &iotcentral_customizations.IotAppExtension{})
+	result = append(result, &iotoperations_customizations.InstanceExtension{})
+	result = append(result, &iotoperations_customizations.InstancesAkriConnectorTemplateExtension{})
+	result = append(result, &iotoperations_customizations.InstancesAkriConnectorTemplatesConnectorExtension{})
+	result = append(result, &iotoperations_customizations.InstancesAkriServiceExtension{})
+	result = append(result, &iotoperations_customizations.InstancesBrokerExtension{})
+	result = append(result, &iotoperations_customizations.InstancesBrokersAuthenticationExtension{})
+	result = append(result, &iotoperations_customizations.InstancesBrokersAuthorizationExtension{})
+	result = append(result, &iotoperations_customizations.InstancesBrokersListenerExtension{})
+	result = append(result, &iotoperations_customizations.InstancesDataflowEndpointExtension{})
+	result = append(result, &iotoperations_customizations.InstancesDataflowProfileExtension{})
+	result = append(result, &iotoperations_customizations.InstancesDataflowProfilesDataflowExtension{})
+	result = append(result, &iotoperations_customizations.InstancesDataflowProfilesDataflowGraphExtension{})
+	result = append(result, &iotoperations_customizations.InstancesRegistryEndpointExtension{})
 	result = append(result, &keyvault_customizations.ManagedHSMExtension{})
 	result = append(result, &keyvault_customizations.ManagedHSMsKeyExtension{})
 	result = append(result, &keyvault_customizations.ManagedHSMsPrivateEndpointConnectionExtension{})

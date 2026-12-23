@@ -1,0 +1,2190 @@
+---
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  annotations:
+    controller-gen.kubebuilder.io/version: v0.19.0
+  name: instancesbrokers.iotoperations.azure.hfl.dev
+spec:
+  group: iotoperations.azure.hfl.dev
+  names:
+    categories:
+    - azure
+    - iotoperations
+    kind: InstancesBroker
+    listKind: InstancesBrokerList
+    plural: instancesbrokers
+    singular: instancesbroker
+  scope: Namespaced
+  versions:
+  - additionalPrinterColumns:
+    - jsonPath: .status.conditions[?(@.type=='Ready')].status
+      name: Ready
+      type: string
+    - jsonPath: .status.conditions[?(@.type=='Ready')].severity
+      name: Severity
+      type: string
+    - jsonPath: .status.conditions[?(@.type=='Ready')].reason
+      name: Reason
+      type: string
+    - jsonPath: .status.conditions[?(@.type=='Ready')].message
+      name: Message
+      type: string
+    name: v20261001
+    schema:
+      openAPIV3Schema:
+        description: |-
+          Generator information:
+          - Generated from: /iotoperations/resource-manager/Microsoft.IoTOperations/IoTOperations/stable/2026-10-01/iotoperations.json
+          - ARM URI: /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.IoTOperations/instances/{instanceName}/brokers/{brokerName}
+        properties:
+          apiVersion:
+            description: |-
+              APIVersion defines the versioned schema of this representation of an object.
+              Servers should convert recognized schemas to the latest internal value, and
+              may reject unrecognized values.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
+            type: string
+          kind:
+            description: |-
+              Kind is a string value representing the REST resource this object represents.
+              Servers may infer this from the endpoint the client submits requests to.
+              Cannot be updated.
+              In CamelCase.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
+            type: string
+          metadata:
+            type: object
+          spec:
+            properties:
+              azureName:
+                description: |-
+                  AzureName: The name of the resource in Azure. This is often the same as the name of the resource in Kubernetes but it
+                  doesn't have to be.
+                maxLength: 63
+                minLength: 3
+                pattern: ^[a-z0-9][a-z0-9-]*[a-z0-9]$
+                type: string
+              extendedLocation:
+                description: 'ExtendedLocation: Edge location of the resource.'
+                properties:
+                  nameReference:
+                    description: 'NameReference: The name of the extended location.'
+                    properties:
+                      armId:
+                        description: |-
+                          ARMID is a string of the form /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}.
+                          The /resourcegroups/{resourceGroupName} bit is optional as some resources are scoped at the subscription level
+                          ARMID is mutually exclusive with Group, Kind, Namespace and Name.
+                        pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                        type: string
+                      group:
+                        description: Group is the Kubernetes group of the resource.
+                        type: string
+                      kind:
+                        description: Kind is the Kubernetes kind of the resource.
+                        type: string
+                      name:
+                        description: Name is the Kubernetes name of the resource.
+                        type: string
+                    type: object
+                  type:
+                    description: 'Type: Type of ExtendedLocation.'
+                    enum:
+                    - CustomLocation
+                    type: string
+                required:
+                - nameReference
+                - type
+                type: object
+              operatorSpec:
+                description: |-
+                  OperatorSpec: The specification for configuring operator behavior. This field is interpreted by the operator and not
+                  passed directly to Azure
+                properties:
+                  configMapExpressions:
+                    description: 'ConfigMapExpressions: configures where to place
+                      operator written dynamic ConfigMaps (created with CEL expressions).'
+                    items:
+                      description: |-
+                        DestinationExpression is a CEL expression and a destination to store the result in. The destination may
+                        be a secret or a configmap. The value of the expression is stored at the specified location in
+                        the destination.
+                      properties:
+                        annotations:
+                          additionalProperties:
+                            type: string
+                          description: Annotations is an optional set of annotations
+                            to apply to the destination resource.
+                          type: object
+                        key:
+                          description: |-
+                            Key is the key in the ConfigMap or Secret being written to. If the CEL expression in Value returns a string
+                            this is required to identify what key to write to. If the CEL expression in Value returns a map[string]string
+                            Key must not be set, instead the keys written will be determined dynamically based on the keys of the resulting
+                            map[string]string.
+                          type: string
+                        labels:
+                          additionalProperties:
+                            type: string
+                          description: Labels is an optional set of labels to apply
+                            to the destination resource.
+                          type: object
+                        name:
+                          description: |-
+                            Name is the name of the Kubernetes configmap or secret to write to.
+                            The configmap or secret will be created in the same namespace as the resource.
+                          type: string
+                        value:
+                          description: |-
+                            Value is a CEL expression. The CEL expression may return a string or a map[string]string. For more information
+                            on CEL in ASO see https://azure.github.io/azure-service-operator/guide/expressions/
+                          type: string
+                      required:
+                      - name
+                      - value
+                      type: object
+                    type: array
+                  secretExpressions:
+                    description: 'SecretExpressions: configures where to place operator
+                      written dynamic secrets (created with CEL expressions).'
+                    items:
+                      description: |-
+                        DestinationExpression is a CEL expression and a destination to store the result in. The destination may
+                        be a secret or a configmap. The value of the expression is stored at the specified location in
+                        the destination.
+                      properties:
+                        annotations:
+                          additionalProperties:
+                            type: string
+                          description: Annotations is an optional set of annotations
+                            to apply to the destination resource.
+                          type: object
+                        key:
+                          description: |-
+                            Key is the key in the ConfigMap or Secret being written to. If the CEL expression in Value returns a string
+                            this is required to identify what key to write to. If the CEL expression in Value returns a map[string]string
+                            Key must not be set, instead the keys written will be determined dynamically based on the keys of the resulting
+                            map[string]string.
+                          type: string
+                        labels:
+                          additionalProperties:
+                            type: string
+                          description: Labels is an optional set of labels to apply
+                            to the destination resource.
+                          type: object
+                        name:
+                          description: |-
+                            Name is the name of the Kubernetes configmap or secret to write to.
+                            The configmap or secret will be created in the same namespace as the resource.
+                          type: string
+                        value:
+                          description: |-
+                            Value is a CEL expression. The CEL expression may return a string or a map[string]string. For more information
+                            on CEL in ASO see https://azure.github.io/azure-service-operator/guide/expressions/
+                          type: string
+                      required:
+                      - name
+                      - value
+                      type: object
+                    type: array
+                type: object
+              owner:
+                description: |-
+                  Owner: The owner of the resource. The owner controls where the resource goes when it is deployed. The owner also
+                  controls the resources lifecycle. When the owner is deleted the resource will also be deleted. Owner is expected to be a
+                  reference to a iotoperations.azure.hfl.dev/Instance resource
+                properties:
+                  armId:
+                    pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                    type: string
+                  name:
+                    description: This is the name of the Kubernetes resource to reference.
+                    type: string
+                type: object
+                x-kubernetes-validations:
+                - message: set exactly one of name and armId
+                  rule: has(self.name) != has(self.armId)
+              properties:
+                description: 'Properties: The resource-specific properties for this
+                  resource.'
+                properties:
+                  advanced:
+                    description: 'Advanced: Advanced settings of Broker.'
+                    properties:
+                      clients:
+                        description: 'Clients: Configurations related to All Clients.'
+                        properties:
+                          maxKeepAliveSeconds:
+                            description: 'MaxKeepAliveSeconds: Upper bound of a client''s
+                              Keep Alive, in seconds.'
+                            maximum: 65535
+                            minimum: 0
+                            type: integer
+                          maxMessageExpirySeconds:
+                            description: 'MaxMessageExpirySeconds: Upper bound of
+                              Message Expiry Interval, in seconds.'
+                            minimum: 1
+                            type: integer
+                          maxPacketSizeBytes:
+                            description: 'MaxPacketSizeBytes: Max message size for
+                              a packet in Bytes.'
+                            maximum: 268435456
+                            minimum: 1
+                            type: integer
+                          maxReceiveMaximum:
+                            description: 'MaxReceiveMaximum: Upper bound of Receive
+                              Maximum that a client can request in the CONNECT packet.'
+                            maximum: 65535
+                            minimum: 1
+                            type: integer
+                          maxSessionExpirySeconds:
+                            description: 'MaxSessionExpirySeconds: Upper bound of
+                              Session Expiry Interval, in seconds.'
+                            minimum: 1
+                            type: integer
+                          subscriberQueueLimit:
+                            description: 'SubscriberQueueLimit: The limit on the number
+                              of queued messages for a subscriber.'
+                            properties:
+                              length:
+                                description: 'Length: The maximum length of the queue
+                                  before messages start getting dropped.'
+                                minimum: 1
+                                type: integer
+                              strategy:
+                                description: 'Strategy: The strategy to use for dropping
+                                  messages from the queue.'
+                                enum:
+                                - DropOldest
+                                - None
+                                type: string
+                            type: object
+                        type: object
+                      encryptInternalTraffic:
+                        description: 'EncryptInternalTraffic: The setting to enable
+                          or disable encryption of internal Traffic.'
+                        enum:
+                        - Disabled
+                        - Enabled
+                        type: string
+                      internalCerts:
+                        description: 'InternalCerts: Certificate rotation and private
+                          key configuration.'
+                        properties:
+                          duration:
+                            description: |-
+                              Duration: Lifetime of certificate. Must be specified using a Go time.Duration format (h|m|s). E.g. 240h for 240 hours
+                              and 45m for 45 minutes.
+                            type: string
+                          privateKey:
+                            description: 'PrivateKey: Configuration of certificate
+                              private key.'
+                            properties:
+                              algorithm:
+                                description: 'Algorithm: algorithm for private key.'
+                                enum:
+                                - Ec256
+                                - Ec384
+                                - Ec521
+                                - Ed25519
+                                - Rsa2048
+                                - Rsa4096
+                                - Rsa8192
+                                type: string
+                              rotationPolicy:
+                                description: 'RotationPolicy: cert-manager private
+                                  key rotationPolicy.'
+                                enum:
+                                - Always
+                                - Never
+                                type: string
+                            required:
+                            - algorithm
+                            - rotationPolicy
+                            type: object
+                          renewBefore:
+                            description: |-
+                              RenewBefore: When to begin renewing certificate. Must be specified using a Go time.Duration format (h|m|s). E.g. 240h
+                              for 240 hours and 45m for 45 minutes.
+                            type: string
+                        required:
+                        - duration
+                        - privateKey
+                        - renewBefore
+                        type: object
+                    type: object
+                  cardinality:
+                    description: 'Cardinality: The cardinality details of the broker.'
+                    properties:
+                      backendChain:
+                        description: 'BackendChain: The backend broker desired properties'
+                        properties:
+                          partitions:
+                            description: 'Partitions: The desired number of physical
+                              backend partitions.'
+                            maximum: 16
+                            minimum: 1
+                            type: integer
+                          redundancyFactor:
+                            description: 'RedundancyFactor: The desired numbers of
+                              backend replicas (pods) in a physical partition.'
+                            maximum: 5
+                            minimum: 1
+                            type: integer
+                          workers:
+                            description: 'Workers: Number of logical backend workers
+                              per replica (pod).'
+                            maximum: 16
+                            minimum: 1
+                            type: integer
+                        required:
+                        - partitions
+                        - redundancyFactor
+                        type: object
+                      frontend:
+                        description: 'Frontend: The frontend desired properties'
+                        properties:
+                          replicas:
+                            description: 'Replicas: The desired number of frontend
+                              instances (pods).'
+                            maximum: 16
+                            minimum: 1
+                            type: integer
+                          workers:
+                            description: 'Workers: Number of logical frontend workers
+                              per instance (pod).'
+                            maximum: 16
+                            minimum: 1
+                            type: integer
+                        required:
+                        - replicas
+                        type: object
+                    required:
+                    - backendChain
+                    - frontend
+                    type: object
+                  diagnostics:
+                    description: 'Diagnostics: Spec defines the desired identities
+                      of Broker diagnostics settings.'
+                    properties:
+                      logs:
+                        description: 'Logs: Diagnostic log settings for the resource.'
+                        properties:
+                          level:
+                            description: 'Level: The log level. Examples - ''debug'',
+                              ''info'', ''warn'', ''error'', ''trace''.'
+                            type: string
+                        type: object
+                      metrics:
+                        description: 'Metrics: The metrics settings for the resource.'
+                        properties:
+                          prometheusPort:
+                            description: 'PrometheusPort: The prometheus port to expose
+                              the metrics.'
+                            maximum: 65535
+                            minimum: 0
+                            type: integer
+                        type: object
+                      selfCheck:
+                        description: 'SelfCheck: The self check properties.'
+                        properties:
+                          intervalSeconds:
+                            description: 'IntervalSeconds: The self check interval.'
+                            maximum: 300
+                            minimum: 30
+                            type: integer
+                          mode:
+                            description: 'Mode: The toggle to enable/disable self
+                              check.'
+                            enum:
+                            - Disabled
+                            - Enabled
+                            type: string
+                          timeoutSeconds:
+                            description: 'TimeoutSeconds: The timeout for self check.'
+                            maximum: 120
+                            minimum: 5
+                            type: integer
+                        type: object
+                      traces:
+                        description: 'Traces: The trace properties.'
+                        properties:
+                          cacheSizeMegabytes:
+                            description: 'CacheSizeMegabytes: The cache size in megabytes.'
+                            maximum: 128
+                            minimum: 1
+                            type: integer
+                          mode:
+                            description: 'Mode: The toggle to enable/disable traces.'
+                            enum:
+                            - Disabled
+                            - Enabled
+                            type: string
+                          selfTracing:
+                            description: 'SelfTracing: The self tracing properties.'
+                            properties:
+                              intervalSeconds:
+                                description: 'IntervalSeconds: The self tracing interval.'
+                                maximum: 300
+                                minimum: 1
+                                type: integer
+                              mode:
+                                description: 'Mode: The toggle to enable/disable self
+                                  tracing.'
+                                enum:
+                                - Disabled
+                                - Enabled
+                                type: string
+                            type: object
+                          spanChannelCapacity:
+                            description: 'SpanChannelCapacity: The span channel capacity.'
+                            maximum: 100000
+                            minimum: 1000
+                            type: integer
+                        type: object
+                    type: object
+                  diskBackedMessageBuffer:
+                    description: 'DiskBackedMessageBuffer: Settings of Disk Backed
+                      Message Buffer.'
+                    properties:
+                      ephemeralVolumeClaimSpec:
+                        description: |-
+                          EphemeralVolumeClaimSpec: Use the specified persistent volume claim template to mount a "generic ephemeral volume" for
+                          the message buffer. See <https://kubernetes.io/docs/concepts/storage/ephemeral-volumes/#generic-ephemeral-volumes> for
+                          details.
+                        properties:
+                          accessModes:
+                            description: |-
+                              AccessModes: AccessModes contains the desired access modes the volume should have. More info:
+                              https://kubernetes.io/docs/concepts/storage/persistent-volumes#access-modes-1
+                            items:
+                              type: string
+                            type: array
+                          dataSource:
+                            description: |-
+                              DataSource: This field can be used to specify either: * An existing VolumeSnapshot object
+                              (snapshot.storage.k8s.io/VolumeSnapshot) * An existing PVC (PersistentVolumeClaim) If the provisioner or an external
+                              controller can support the specified data source, it will create a new volume based on the contents of the specified
+                              data source. If the AnyVolumeDataSource feature gate is enabled, this field will always have the same contents as the
+                              DataSourceRef field.
+                            properties:
+                              apiGroup:
+                                description: |-
+                                  ApiGroup: APIGroup is the group for the resource being referenced. If APIGroup is not specified, the specified Kind must
+                                  be in the core API group. For any other third-party types, APIGroup is required.
+                                type: string
+                              kind:
+                                description: 'Kind: Kind is the type of resource being
+                                  referenced'
+                                type: string
+                              name:
+                                description: 'Name: Name is the name of resource being
+                                  referenced'
+                                type: string
+                            required:
+                            - kind
+                            - name
+                            type: object
+                          dataSourceRef:
+                            description: |-
+                              DataSourceRef: Specifies the object from which to populate the volume with data, if a non-empty volume is desired. This
+                              may be any local object from a non-empty API group (non core object) or a PersistentVolumeClaim object. When this field
+                              is specified, volume binding will only succeed if the type of the specified object matches some installed volume
+                              populator or dynamic provisioner. This field will replace the functionality of the DataSource field and as such if both
+                              fields are non-empty, they must have the same value. For backwards compatibility, both fields (DataSource and
+                              DataSourceRef) will be set to the same value automatically if one of them is empty and the other is non-empty. There are
+                              two important differences between DataSource and DataSourceRef: * While DataSource only allows two specific types of
+                              objects, DataSourceRef allows any non-core object, as well as PersistentVolumeClaim objects. * While DataSource ignores
+                              disallowed values (dropping them), DataSourceRef preserves all values, and generates an error if a disallowed value is
+                              specified. (Beta) Using this field requires the AnyVolumeDataSource feature gate to be enabled.
+                            properties:
+                              apiGroup:
+                                description: |-
+                                  ApiGroup: APIGroup is the group for the resource being referenced. If APIGroup is not specified, the specified Kind must
+                                  be in the core API group. For any other third-party types, APIGroup is required.
+                                type: string
+                              kind:
+                                description: 'Kind: Kind is the type of resource being
+                                  referenced'
+                                type: string
+                              name:
+                                description: 'Name: Name is the name of resource being
+                                  referenced'
+                                type: string
+                              namespace:
+                                description: |-
+                                  Namespace: Namespace is the namespace of the resource being referenced. This field is required when the resource has a
+                                  namespace.
+                                type: string
+                            required:
+                            - kind
+                            - name
+                            type: object
+                          resources:
+                            description: |-
+                              Resources: Resources represents the minimum resources the volume should have. If RecoverVolumeExpansionFailure feature
+                              is enabled users are allowed to specify resource requirements that are lower than previous value but must still be
+                              higher than capacity recorded in the status field of the claim. More info:
+                              https://kubernetes.io/docs/concepts/storage/persistent-volumes#resources
+                            properties:
+                              claims:
+                                description: |-
+                                  Claims: Claims lists the names of resources, defined in spec.resourceClaims, that are used by this container.
+                                  This is an alpha field and requires enabling the DynamicResourceAllocation feature gate.
+                                  This field is immutable. It can only be set for containers.
+                                items:
+                                  description: VolumeClaimResourceRequirementsClaims
+                                    properties.
+                                  properties:
+                                    name:
+                                      description: 'Name: Name of the resource. This
+                                        must match the name of a resource in spec.resourceClaims.'
+                                      type: string
+                                  required:
+                                  - name
+                                  type: object
+                                type: array
+                              limits:
+                                additionalProperties:
+                                  type: string
+                                description: |-
+                                  Limits: Limits describes the maximum amount of compute resources allowed. More info:
+                                  https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
+                                type: object
+                              requests:
+                                additionalProperties:
+                                  type: string
+                                description: |-
+                                  Requests: Requests describes the minimum amount of compute resources required. If Requests is omitted for a container,
+                                  it defaults to Limits if that is explicitly specified, otherwise to an implementation-defined value. More info:
+                                  https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
+                                type: object
+                            type: object
+                          selector:
+                            description: 'Selector: A label query over volumes to
+                              consider for binding.'
+                            properties:
+                              matchExpressions:
+                                description: 'MatchExpressions: MatchExpressions is
+                                  a list of label selector requirements. The requirements
+                                  are ANDed.'
+                                items:
+                                  description: VolumeClaimSpecSelectorMatchExpressions
+                                    properties
+                                  properties:
+                                    key:
+                                      description: 'Key: key is the label key that
+                                        the selector applies to.'
+                                      type: string
+                                    operator:
+                                      description: |-
+                                        Operator: operator represents a key's relationship to a set of values. Valid operators are In, NotIn, Exists and
+                                        DoesNotExist.
+                                      enum:
+                                      - DoesNotExist
+                                      - Exists
+                                      - In
+                                      - NotIn
+                                      type: string
+                                    values:
+                                      description: |-
+                                        Values: values is an array of string values. If the operator is In or NotIn, the values array must be non-empty. If the
+                                        operator is Exists or DoesNotExist, the values array must be empty. This array is replaced during a strategic merge
+                                        patch.
+                                      items:
+                                        type: string
+                                      type: array
+                                  required:
+                                  - key
+                                  - operator
+                                  type: object
+                                type: array
+                              matchLabels:
+                                additionalProperties:
+                                  type: string
+                                description: |-
+                                  MatchLabels: MatchLabels is a map of {key,value} pairs. A single {key,value} in the matchLabels map is equivalent to an
+                                  element of matchExpressions, whose key field is "key", the operator is "In", and the values array contains only "value".
+                                  The requirements are ANDed.
+                                type: object
+                            type: object
+                          storageClassName:
+                            description: |-
+                              StorageClassName: Name of the StorageClass required by the claim. More info:
+                              https://kubernetes.io/docs/concepts/storage/persistent-volumes#class-1
+                            type: string
+                          volumeMode:
+                            description: |-
+                              VolumeMode: volumeMode defines what type of volume is required by the claim. Value of Filesystem is implied when not
+                              included in claim spec. This is a beta feature.
+                            type: string
+                          volumeName:
+                            description: 'VolumeName: VolumeName is the binding reference
+                              to the PersistentVolume backing this claim.'
+                            type: string
+                        type: object
+                      maxSize:
+                        description: |-
+                          MaxSize: The max size of the message buffer on disk. If a PVC template is specified using one of
+                          ephemeralVolumeClaimSpec or persistentVolumeClaimSpec, then this size is used as the request and limit sizes of that
+                          template. If neither ephemeralVolumeClaimSpec nor persistentVolumeClaimSpec are specified, then an emptyDir volume is
+                          mounted with this size as its limit. See <https://kubernetes.io/docs/concepts/storage/volumes/#emptydir> for details.
+                        pattern: ^[0-9]+[KMGTPE]$
+                        type: string
+                      persistentVolumeClaimSpec:
+                        description: |-
+                          PersistentVolumeClaimSpec: Use the specified persistent volume claim template to mount a persistent volume for the
+                          message buffer.
+                        properties:
+                          accessModes:
+                            description: |-
+                              AccessModes: AccessModes contains the desired access modes the volume should have. More info:
+                              https://kubernetes.io/docs/concepts/storage/persistent-volumes#access-modes-1
+                            items:
+                              type: string
+                            type: array
+                          dataSource:
+                            description: |-
+                              DataSource: This field can be used to specify either: * An existing VolumeSnapshot object
+                              (snapshot.storage.k8s.io/VolumeSnapshot) * An existing PVC (PersistentVolumeClaim) If the provisioner or an external
+                              controller can support the specified data source, it will create a new volume based on the contents of the specified
+                              data source. If the AnyVolumeDataSource feature gate is enabled, this field will always have the same contents as the
+                              DataSourceRef field.
+                            properties:
+                              apiGroup:
+                                description: |-
+                                  ApiGroup: APIGroup is the group for the resource being referenced. If APIGroup is not specified, the specified Kind must
+                                  be in the core API group. For any other third-party types, APIGroup is required.
+                                type: string
+                              kind:
+                                description: 'Kind: Kind is the type of resource being
+                                  referenced'
+                                type: string
+                              name:
+                                description: 'Name: Name is the name of resource being
+                                  referenced'
+                                type: string
+                            required:
+                            - kind
+                            - name
+                            type: object
+                          dataSourceRef:
+                            description: |-
+                              DataSourceRef: Specifies the object from which to populate the volume with data, if a non-empty volume is desired. This
+                              may be any local object from a non-empty API group (non core object) or a PersistentVolumeClaim object. When this field
+                              is specified, volume binding will only succeed if the type of the specified object matches some installed volume
+                              populator or dynamic provisioner. This field will replace the functionality of the DataSource field and as such if both
+                              fields are non-empty, they must have the same value. For backwards compatibility, both fields (DataSource and
+                              DataSourceRef) will be set to the same value automatically if one of them is empty and the other is non-empty. There are
+                              two important differences between DataSource and DataSourceRef: * While DataSource only allows two specific types of
+                              objects, DataSourceRef allows any non-core object, as well as PersistentVolumeClaim objects. * While DataSource ignores
+                              disallowed values (dropping them), DataSourceRef preserves all values, and generates an error if a disallowed value is
+                              specified. (Beta) Using this field requires the AnyVolumeDataSource feature gate to be enabled.
+                            properties:
+                              apiGroup:
+                                description: |-
+                                  ApiGroup: APIGroup is the group for the resource being referenced. If APIGroup is not specified, the specified Kind must
+                                  be in the core API group. For any other third-party types, APIGroup is required.
+                                type: string
+                              kind:
+                                description: 'Kind: Kind is the type of resource being
+                                  referenced'
+                                type: string
+                              name:
+                                description: 'Name: Name is the name of resource being
+                                  referenced'
+                                type: string
+                              namespace:
+                                description: |-
+                                  Namespace: Namespace is the namespace of the resource being referenced. This field is required when the resource has a
+                                  namespace.
+                                type: string
+                            required:
+                            - kind
+                            - name
+                            type: object
+                          resources:
+                            description: |-
+                              Resources: Resources represents the minimum resources the volume should have. If RecoverVolumeExpansionFailure feature
+                              is enabled users are allowed to specify resource requirements that are lower than previous value but must still be
+                              higher than capacity recorded in the status field of the claim. More info:
+                              https://kubernetes.io/docs/concepts/storage/persistent-volumes#resources
+                            properties:
+                              claims:
+                                description: |-
+                                  Claims: Claims lists the names of resources, defined in spec.resourceClaims, that are used by this container.
+                                  This is an alpha field and requires enabling the DynamicResourceAllocation feature gate.
+                                  This field is immutable. It can only be set for containers.
+                                items:
+                                  description: VolumeClaimResourceRequirementsClaims
+                                    properties.
+                                  properties:
+                                    name:
+                                      description: 'Name: Name of the resource. This
+                                        must match the name of a resource in spec.resourceClaims.'
+                                      type: string
+                                  required:
+                                  - name
+                                  type: object
+                                type: array
+                              limits:
+                                additionalProperties:
+                                  type: string
+                                description: |-
+                                  Limits: Limits describes the maximum amount of compute resources allowed. More info:
+                                  https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
+                                type: object
+                              requests:
+                                additionalProperties:
+                                  type: string
+                                description: |-
+                                  Requests: Requests describes the minimum amount of compute resources required. If Requests is omitted for a container,
+                                  it defaults to Limits if that is explicitly specified, otherwise to an implementation-defined value. More info:
+                                  https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
+                                type: object
+                            type: object
+                          selector:
+                            description: 'Selector: A label query over volumes to
+                              consider for binding.'
+                            properties:
+                              matchExpressions:
+                                description: 'MatchExpressions: MatchExpressions is
+                                  a list of label selector requirements. The requirements
+                                  are ANDed.'
+                                items:
+                                  description: VolumeClaimSpecSelectorMatchExpressions
+                                    properties
+                                  properties:
+                                    key:
+                                      description: 'Key: key is the label key that
+                                        the selector applies to.'
+                                      type: string
+                                    operator:
+                                      description: |-
+                                        Operator: operator represents a key's relationship to a set of values. Valid operators are In, NotIn, Exists and
+                                        DoesNotExist.
+                                      enum:
+                                      - DoesNotExist
+                                      - Exists
+                                      - In
+                                      - NotIn
+                                      type: string
+                                    values:
+                                      description: |-
+                                        Values: values is an array of string values. If the operator is In or NotIn, the values array must be non-empty. If the
+                                        operator is Exists or DoesNotExist, the values array must be empty. This array is replaced during a strategic merge
+                                        patch.
+                                      items:
+                                        type: string
+                                      type: array
+                                  required:
+                                  - key
+                                  - operator
+                                  type: object
+                                type: array
+                              matchLabels:
+                                additionalProperties:
+                                  type: string
+                                description: |-
+                                  MatchLabels: MatchLabels is a map of {key,value} pairs. A single {key,value} in the matchLabels map is equivalent to an
+                                  element of matchExpressions, whose key field is "key", the operator is "In", and the values array contains only "value".
+                                  The requirements are ANDed.
+                                type: object
+                            type: object
+                          storageClassName:
+                            description: |-
+                              StorageClassName: Name of the StorageClass required by the claim. More info:
+                              https://kubernetes.io/docs/concepts/storage/persistent-volumes#class-1
+                            type: string
+                          volumeMode:
+                            description: |-
+                              VolumeMode: volumeMode defines what type of volume is required by the claim. Value of Filesystem is implied when not
+                              included in claim spec. This is a beta feature.
+                            type: string
+                          volumeName:
+                            description: 'VolumeName: VolumeName is the binding reference
+                              to the PersistentVolume backing this claim.'
+                            type: string
+                        type: object
+                    required:
+                    - maxSize
+                    type: object
+                  generateResourceLimits:
+                    description: |-
+                      GenerateResourceLimits: This setting controls whether Kubernetes CPU resource limits are requested. Increasing the
+                      number of replicas or workers proportionally increases the amount of CPU resources requested. If this setting is enabled
+                      and there are insufficient CPU resources, an error will be emitted.
+                    properties:
+                      cpu:
+                        description: 'Cpu: The toggle to enable/disable cpu resource
+                          limits.'
+                        enum:
+                        - Disabled
+                        - Enabled
+                        type: string
+                    type: object
+                  highPriorityMessagesBackpressureHandling:
+                    description: |-
+                      HighPriorityMessagesBackpressureHandling:   Handling of high-priority messages in the event that regular-priority
+                      messages are being backpressured.
+                      When set to "Accept", the broker continues to accept high-priority messages even while regular-priority messages are
+                      rejected due to backpressure.
+                      When set to "Reject", backpressure also affects high-priority messages.
+                      Defaults to "Accept".
+                    enum:
+                    - Accept
+                    - Reject
+                    type: string
+                  memoryProfile:
+                    description: 'MemoryProfile: Memory profile of Broker.'
+                    enum:
+                    - High
+                    - Low
+                    - Medium
+                    - Tiny
+                    type: string
+                  persistence:
+                    description: 'Persistence: The persistence settings of the Broker.'
+                    properties:
+                      encryption:
+                        description: |-
+                          Encryption: Controls settings related to encryption of the persistence database. Optional, defaults to enabling
+                          encryption.
+                        properties:
+                          mode:
+                            description: 'Mode: Determines if encryption is enabled.'
+                            enum:
+                            - Disabled
+                            - Enabled
+                            type: string
+                        required:
+                        - mode
+                        type: object
+                      maxSize:
+                        description: |-
+                          MaxSize: The max size of the message buffer on disk. If a PVC template is specified using persistentVolumeClaimSpec Then
+                          this size is used as the request and limit sizes of that template. If a PVC template isn't specified Then local-path
+                          provisioner is requested with this size limit. Required.
+                        type: string
+                      persistentVolumeClaimSpec:
+                        description: |-
+                          PersistentVolumeClaimSpec: Use the specified persistent volume claim template to mount a persistent volume. Same object
+                          as in diskBackedMessageBuffer, but with a limitation that access modes field must be set to `ReadWriteOncePod`.
+                          If unset, a default PVC with default properties will be used. Among other things this PVC will use the cluster default
+                          storage class, which may or may not be using a local path provisioner. User is opting in to sub-optimal behavior if they
+                          leave this unset or set it without the storage class field, and their cluster default is not a local path class.
+                        properties:
+                          accessModes:
+                            description: |-
+                              AccessModes: AccessModes contains the desired access modes the volume should have. More info:
+                              https://kubernetes.io/docs/concepts/storage/persistent-volumes#access-modes-1
+                            items:
+                              type: string
+                            type: array
+                          dataSource:
+                            description: |-
+                              DataSource: This field can be used to specify either: * An existing VolumeSnapshot object
+                              (snapshot.storage.k8s.io/VolumeSnapshot) * An existing PVC (PersistentVolumeClaim) If the provisioner or an external
+                              controller can support the specified data source, it will create a new volume based on the contents of the specified
+                              data source. If the AnyVolumeDataSource feature gate is enabled, this field will always have the same contents as the
+                              DataSourceRef field.
+                            properties:
+                              apiGroup:
+                                description: |-
+                                  ApiGroup: APIGroup is the group for the resource being referenced. If APIGroup is not specified, the specified Kind must
+                                  be in the core API group. For any other third-party types, APIGroup is required.
+                                type: string
+                              kind:
+                                description: 'Kind: Kind is the type of resource being
+                                  referenced'
+                                type: string
+                              name:
+                                description: 'Name: Name is the name of resource being
+                                  referenced'
+                                type: string
+                            required:
+                            - kind
+                            - name
+                            type: object
+                          dataSourceRef:
+                            description: |-
+                              DataSourceRef: Specifies the object from which to populate the volume with data, if a non-empty volume is desired. This
+                              may be any local object from a non-empty API group (non core object) or a PersistentVolumeClaim object. When this field
+                              is specified, volume binding will only succeed if the type of the specified object matches some installed volume
+                              populator or dynamic provisioner. This field will replace the functionality of the DataSource field and as such if both
+                              fields are non-empty, they must have the same value. For backwards compatibility, both fields (DataSource and
+                              DataSourceRef) will be set to the same value automatically if one of them is empty and the other is non-empty. There are
+                              two important differences between DataSource and DataSourceRef: * While DataSource only allows two specific types of
+                              objects, DataSourceRef allows any non-core object, as well as PersistentVolumeClaim objects. * While DataSource ignores
+                              disallowed values (dropping them), DataSourceRef preserves all values, and generates an error if a disallowed value is
+                              specified. (Beta) Using this field requires the AnyVolumeDataSource feature gate to be enabled.
+                            properties:
+                              apiGroup:
+                                description: |-
+                                  ApiGroup: APIGroup is the group for the resource being referenced. If APIGroup is not specified, the specified Kind must
+                                  be in the core API group. For any other third-party types, APIGroup is required.
+                                type: string
+                              kind:
+                                description: 'Kind: Kind is the type of resource being
+                                  referenced'
+                                type: string
+                              name:
+                                description: 'Name: Name is the name of resource being
+                                  referenced'
+                                type: string
+                              namespace:
+                                description: |-
+                                  Namespace: Namespace is the namespace of the resource being referenced. This field is required when the resource has a
+                                  namespace.
+                                type: string
+                            required:
+                            - kind
+                            - name
+                            type: object
+                          resources:
+                            description: |-
+                              Resources: Resources represents the minimum resources the volume should have. If RecoverVolumeExpansionFailure feature
+                              is enabled users are allowed to specify resource requirements that are lower than previous value but must still be
+                              higher than capacity recorded in the status field of the claim. More info:
+                              https://kubernetes.io/docs/concepts/storage/persistent-volumes#resources
+                            properties:
+                              claims:
+                                description: |-
+                                  Claims: Claims lists the names of resources, defined in spec.resourceClaims, that are used by this container.
+                                  This is an alpha field and requires enabling the DynamicResourceAllocation feature gate.
+                                  This field is immutable. It can only be set for containers.
+                                items:
+                                  description: VolumeClaimResourceRequirementsClaims
+                                    properties.
+                                  properties:
+                                    name:
+                                      description: 'Name: Name of the resource. This
+                                        must match the name of a resource in spec.resourceClaims.'
+                                      type: string
+                                  required:
+                                  - name
+                                  type: object
+                                type: array
+                              limits:
+                                additionalProperties:
+                                  type: string
+                                description: |-
+                                  Limits: Limits describes the maximum amount of compute resources allowed. More info:
+                                  https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
+                                type: object
+                              requests:
+                                additionalProperties:
+                                  type: string
+                                description: |-
+                                  Requests: Requests describes the minimum amount of compute resources required. If Requests is omitted for a container,
+                                  it defaults to Limits if that is explicitly specified, otherwise to an implementation-defined value. More info:
+                                  https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
+                                type: object
+                            type: object
+                          selector:
+                            description: 'Selector: A label query over volumes to
+                              consider for binding.'
+                            properties:
+                              matchExpressions:
+                                description: 'MatchExpressions: MatchExpressions is
+                                  a list of label selector requirements. The requirements
+                                  are ANDed.'
+                                items:
+                                  description: VolumeClaimSpecSelectorMatchExpressions
+                                    properties
+                                  properties:
+                                    key:
+                                      description: 'Key: key is the label key that
+                                        the selector applies to.'
+                                      type: string
+                                    operator:
+                                      description: |-
+                                        Operator: operator represents a key's relationship to a set of values. Valid operators are In, NotIn, Exists and
+                                        DoesNotExist.
+                                      enum:
+                                      - DoesNotExist
+                                      - Exists
+                                      - In
+                                      - NotIn
+                                      type: string
+                                    values:
+                                      description: |-
+                                        Values: values is an array of string values. If the operator is In or NotIn, the values array must be non-empty. If the
+                                        operator is Exists or DoesNotExist, the values array must be empty. This array is replaced during a strategic merge
+                                        patch.
+                                      items:
+                                        type: string
+                                      type: array
+                                  required:
+                                  - key
+                                  - operator
+                                  type: object
+                                type: array
+                              matchLabels:
+                                additionalProperties:
+                                  type: string
+                                description: |-
+                                  MatchLabels: MatchLabels is a map of {key,value} pairs. A single {key,value} in the matchLabels map is equivalent to an
+                                  element of matchExpressions, whose key field is "key", the operator is "In", and the values array contains only "value".
+                                  The requirements are ANDed.
+                                type: object
+                            type: object
+                          storageClassName:
+                            description: |-
+                              StorageClassName: Name of the StorageClass required by the claim. More info:
+                              https://kubernetes.io/docs/concepts/storage/persistent-volumes#class-1
+                            type: string
+                          volumeMode:
+                            description: |-
+                              VolumeMode: volumeMode defines what type of volume is required by the claim. Value of Filesystem is implied when not
+                              included in claim spec. This is a beta feature.
+                            type: string
+                          volumeName:
+                            description: 'VolumeName: VolumeName is the binding reference
+                              to the PersistentVolume backing this claim.'
+                            type: string
+                        type: object
+                      retain:
+                        description: 'Retain: Controls which topic''s retained messages
+                          should be persisted to disk.'
+                        properties:
+                          custom:
+                            description: 'Custom: Mutually exclusive with all other
+                              properties'
+                            properties:
+                              mode:
+                                description: 'Mode: ''All'' to persist all retain
+                                  messages, ''None'' to not persist any, ''Custom''
+                                  to persist only the specified topics.'
+                                enum:
+                                - Custom
+                                type: string
+                              retainSettings:
+                                description: 'RetainSettings: Settings for the policy.'
+                                properties:
+                                  dynamic:
+                                    description: |-
+                                      Dynamic: Controls if MQTT clients can request for disk persistence via `MQTTv5` user property. Works in addition to
+                                      other groups (logical OR).
+                                    properties:
+                                      mode:
+                                        description: 'Mode: Mode of the BrokerRetainMessagesCustomPolicy.'
+                                        enum:
+                                        - Disabled
+                                        - Enabled
+                                        type: string
+                                    required:
+                                    - mode
+                                    type: object
+                                  topics:
+                                    description: 'Topics: List of topics under which
+                                      retained messages would be persisted to disk.
+                                      Wildcards # and + supported.'
+                                    items:
+                                      type: string
+                                    type: array
+                                type: object
+                            required:
+                            - mode
+                            - retainSettings
+                            type: object
+                        type: object
+                      stateStore:
+                        description: 'StateStore: Controls which keys should be persisted
+                          to disk for the state store.'
+                        properties:
+                          custom:
+                            description: 'Custom: Mutually exclusive with all other
+                              properties'
+                            properties:
+                              mode:
+                                description: 'Mode: ''All'' to persist all keys, ''None''
+                                  to not persist any, ''Custom'' to persist only the
+                                  specified keys.'
+                                enum:
+                                - Custom
+                                type: string
+                              stateStoreSettings:
+                                description: 'StateStoreSettings: Settings for the
+                                  policy.'
+                                properties:
+                                  dynamic:
+                                    description: |-
+                                      Dynamic: Controls if MQTT clients can request for disk persistence via `MQTTv5` user property. Works in addition to
+                                      other groups (logical OR).
+                                    properties:
+                                      mode:
+                                        description: 'Mode: Mode of the BrokerStateStoreCustomPolicy.'
+                                        enum:
+                                        - Disabled
+                                        - Enabled
+                                        type: string
+                                    required:
+                                    - mode
+                                    type: object
+                                  stateStoreResources:
+                                    description: 'StateStoreResources: List of key
+                                      and key type to persist to disk.'
+                                    items:
+                                      description: Broker State Store Policy Resources
+                                        properties.
+                                      properties:
+                                        keyType:
+                                          description: 'KeyType: The key to persist
+                                            to disk.'
+                                          enum:
+                                          - Binary
+                                          - Pattern
+                                          - String
+                                          type: string
+                                        keys:
+                                          description: 'Keys: List of keys to persist
+                                            to disk, required.'
+                                          items:
+                                            type: string
+                                          type: array
+                                      required:
+                                      - keyType
+                                      - keys
+                                      type: object
+                                    type: array
+                                type: object
+                            required:
+                            - mode
+                            - stateStoreSettings
+                            type: object
+                        type: object
+                      subscriberQueue:
+                        description: |-
+                          SubscriberQueue: Controls which subscriber message queues should be persisted to disk. Important: to facilitate
+                          reconnection, session state metadata are ALWAYS written to disk if any persistence setting is specified, even if this
+                          section isn't set.
+                        properties:
+                          custom:
+                            description: 'Custom: Mutually exclusive with all other
+                              properties'
+                            properties:
+                              mode:
+                                description: 'Mode: ''All'' to persist all subscriber
+                                  queues, ''None'' to not persist any, ''Custom''
+                                  to persist only the specified queues.'
+                                enum:
+                                - Custom
+                                type: string
+                              subscriberQueueSettings:
+                                description: |-
+                                  SubscriberQueueSettings: Custom policy, required if mode is Custom. Subscriber queues from all groups are persisted to
+                                  disk (logical OR).
+                                properties:
+                                  dynamic:
+                                    description: |-
+                                      Dynamic: Controls if MQTT clients can request for disk persistence via `MQTTv5` user property. Works in addition to
+                                      other groups (logical OR).
+                                    properties:
+                                      mode:
+                                        description: 'Mode: Mode of the BrokerSubscriberQueueCustomPolicy.'
+                                        enum:
+                                        - Disabled
+                                        - Enabled
+                                        type: string
+                                    required:
+                                    - mode
+                                    type: object
+                                  subscriberClientIds:
+                                    description: 'SubscriberClientIds: List of client
+                                      IDs of the subscribers, wildcard * supported.'
+                                    items:
+                                      type: string
+                                    type: array
+                                type: object
+                            required:
+                            - mode
+                            - subscriberQueueSettings
+                            type: object
+                        type: object
+                    required:
+                    - maxSize
+                    type: object
+                type: object
+            required:
+            - owner
+            type: object
+          status:
+            properties:
+              conditions:
+                description: 'Conditions: The observed state of the resource'
+                items:
+                  description: Condition defines an extension to status (an observation)
+                    of a resource
+                  properties:
+                    lastTransitionTime:
+                      description: LastTransitionTime is the last time the condition
+                        transitioned from one status to another.
+                      format: date-time
+                      type: string
+                    message:
+                      description: Message is a human readable message indicating
+                        details about the transition. This field may be empty.
+                      type: string
+                    observedGeneration:
+                      description: |-
+                        ObservedGeneration is the .metadata.generation that the condition was set based upon. For instance, if
+                        .metadata.generation is currently 12, but the .status.condition[x].observedGeneration is 9, the condition is out of date
+                        with respect to the current state of the instance.
+                      format: int64
+                      type: integer
+                    reason:
+                      description: |-
+                        Reason for the condition's last transition.
+                        Reasons are upper CamelCase (PascalCase) with no spaces. A reason is always provided, this field will not be empty.
+                      type: string
+                    severity:
+                      description: |-
+                        Severity with which to treat failures of this type of condition.
+                        For conditions which have positive polarity (Status == True is their normal/healthy state), this will be omitted when Status == True
+                        For conditions which have negative polarity (Status == False is their normal/healthy state), this will be omitted when Status == False.
+                        This is omitted in all cases when Status == Unknown
+                      type: string
+                    status:
+                      description: Status of the condition, one of True, False, or
+                        Unknown.
+                      type: string
+                    type:
+                      description: Type of condition.
+                      type: string
+                  required:
+                  - lastTransitionTime
+                  - reason
+                  - status
+                  - type
+                  type: object
+                type: array
+              extendedLocation:
+                description: 'ExtendedLocation: Edge location of the resource.'
+                properties:
+                  name:
+                    description: 'Name: The name of the extended location.'
+                    type: string
+                  type:
+                    description: 'Type: Type of ExtendedLocation.'
+                    type: string
+                type: object
+              id:
+                description: |-
+                  Id: Fully qualified resource ID for the resource. E.g.
+                  "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}"
+                type: string
+              name:
+                description: 'Name: The name of the resource'
+                type: string
+              properties:
+                description: 'Properties: The resource-specific properties for this
+                  resource.'
+                properties:
+                  advanced:
+                    description: 'Advanced: Advanced settings of Broker.'
+                    properties:
+                      clients:
+                        description: 'Clients: Configurations related to All Clients.'
+                        properties:
+                          maxKeepAliveSeconds:
+                            description: 'MaxKeepAliveSeconds: Upper bound of a client''s
+                              Keep Alive, in seconds.'
+                            type: integer
+                          maxMessageExpirySeconds:
+                            description: 'MaxMessageExpirySeconds: Upper bound of
+                              Message Expiry Interval, in seconds.'
+                            type: integer
+                          maxPacketSizeBytes:
+                            description: 'MaxPacketSizeBytes: Max message size for
+                              a packet in Bytes.'
+                            type: integer
+                          maxReceiveMaximum:
+                            description: 'MaxReceiveMaximum: Upper bound of Receive
+                              Maximum that a client can request in the CONNECT packet.'
+                            type: integer
+                          maxSessionExpirySeconds:
+                            description: 'MaxSessionExpirySeconds: Upper bound of
+                              Session Expiry Interval, in seconds.'
+                            type: integer
+                          subscriberQueueLimit:
+                            description: 'SubscriberQueueLimit: The limit on the number
+                              of queued messages for a subscriber.'
+                            properties:
+                              length:
+                                description: 'Length: The maximum length of the queue
+                                  before messages start getting dropped.'
+                                type: integer
+                              strategy:
+                                description: 'Strategy: The strategy to use for dropping
+                                  messages from the queue.'
+                                type: string
+                            type: object
+                        type: object
+                      encryptInternalTraffic:
+                        description: 'EncryptInternalTraffic: The setting to enable
+                          or disable encryption of internal Traffic.'
+                        type: string
+                      internalCerts:
+                        description: 'InternalCerts: Certificate rotation and private
+                          key configuration.'
+                        properties:
+                          duration:
+                            description: |-
+                              Duration: Lifetime of certificate. Must be specified using a Go time.Duration format (h|m|s). E.g. 240h for 240 hours
+                              and 45m for 45 minutes.
+                            type: string
+                          privateKey:
+                            description: 'PrivateKey: Configuration of certificate
+                              private key.'
+                            properties:
+                              algorithm:
+                                description: 'Algorithm: algorithm for private key.'
+                                type: string
+                              rotationPolicy:
+                                description: 'RotationPolicy: cert-manager private
+                                  key rotationPolicy.'
+                                type: string
+                            type: object
+                          renewBefore:
+                            description: |-
+                              RenewBefore: When to begin renewing certificate. Must be specified using a Go time.Duration format (h|m|s). E.g. 240h
+                              for 240 hours and 45m for 45 minutes.
+                            type: string
+                        type: object
+                    type: object
+                  cardinality:
+                    description: 'Cardinality: The cardinality details of the broker.'
+                    properties:
+                      backendChain:
+                        description: 'BackendChain: The backend broker desired properties'
+                        properties:
+                          partitions:
+                            description: 'Partitions: The desired number of physical
+                              backend partitions.'
+                            type: integer
+                          redundancyFactor:
+                            description: 'RedundancyFactor: The desired numbers of
+                              backend replicas (pods) in a physical partition.'
+                            type: integer
+                          workers:
+                            description: 'Workers: Number of logical backend workers
+                              per replica (pod).'
+                            type: integer
+                        type: object
+                      frontend:
+                        description: 'Frontend: The frontend desired properties'
+                        properties:
+                          replicas:
+                            description: 'Replicas: The desired number of frontend
+                              instances (pods).'
+                            type: integer
+                          workers:
+                            description: 'Workers: Number of logical frontend workers
+                              per instance (pod).'
+                            type: integer
+                        type: object
+                    type: object
+                  diagnostics:
+                    description: 'Diagnostics: Spec defines the desired identities
+                      of Broker diagnostics settings.'
+                    properties:
+                      logs:
+                        description: 'Logs: Diagnostic log settings for the resource.'
+                        properties:
+                          level:
+                            description: 'Level: The log level. Examples - ''debug'',
+                              ''info'', ''warn'', ''error'', ''trace''.'
+                            type: string
+                        type: object
+                      metrics:
+                        description: 'Metrics: The metrics settings for the resource.'
+                        properties:
+                          prometheusPort:
+                            description: 'PrometheusPort: The prometheus port to expose
+                              the metrics.'
+                            type: integer
+                        type: object
+                      selfCheck:
+                        description: 'SelfCheck: The self check properties.'
+                        properties:
+                          intervalSeconds:
+                            description: 'IntervalSeconds: The self check interval.'
+                            type: integer
+                          mode:
+                            description: 'Mode: The toggle to enable/disable self
+                              check.'
+                            type: string
+                          timeoutSeconds:
+                            description: 'TimeoutSeconds: The timeout for self check.'
+                            type: integer
+                        type: object
+                      traces:
+                        description: 'Traces: The trace properties.'
+                        properties:
+                          cacheSizeMegabytes:
+                            description: 'CacheSizeMegabytes: The cache size in megabytes.'
+                            type: integer
+                          mode:
+                            description: 'Mode: The toggle to enable/disable traces.'
+                            type: string
+                          selfTracing:
+                            description: 'SelfTracing: The self tracing properties.'
+                            properties:
+                              intervalSeconds:
+                                description: 'IntervalSeconds: The self tracing interval.'
+                                type: integer
+                              mode:
+                                description: 'Mode: The toggle to enable/disable self
+                                  tracing.'
+                                type: string
+                            type: object
+                          spanChannelCapacity:
+                            description: 'SpanChannelCapacity: The span channel capacity.'
+                            type: integer
+                        type: object
+                    type: object
+                  diskBackedMessageBuffer:
+                    description: 'DiskBackedMessageBuffer: Settings of Disk Backed
+                      Message Buffer.'
+                    properties:
+                      ephemeralVolumeClaimSpec:
+                        description: |-
+                          EphemeralVolumeClaimSpec: Use the specified persistent volume claim template to mount a "generic ephemeral volume" for
+                          the message buffer. See <https://kubernetes.io/docs/concepts/storage/ephemeral-volumes/#generic-ephemeral-volumes> for
+                          details.
+                        properties:
+                          accessModes:
+                            description: |-
+                              AccessModes: AccessModes contains the desired access modes the volume should have. More info:
+                              https://kubernetes.io/docs/concepts/storage/persistent-volumes#access-modes-1
+                            items:
+                              type: string
+                            type: array
+                          dataSource:
+                            description: |-
+                              DataSource: This field can be used to specify either: * An existing VolumeSnapshot object
+                              (snapshot.storage.k8s.io/VolumeSnapshot) * An existing PVC (PersistentVolumeClaim) If the provisioner or an external
+                              controller can support the specified data source, it will create a new volume based on the contents of the specified
+                              data source. If the AnyVolumeDataSource feature gate is enabled, this field will always have the same contents as the
+                              DataSourceRef field.
+                            properties:
+                              apiGroup:
+                                description: |-
+                                  ApiGroup: APIGroup is the group for the resource being referenced. If APIGroup is not specified, the specified Kind must
+                                  be in the core API group. For any other third-party types, APIGroup is required.
+                                type: string
+                              kind:
+                                description: 'Kind: Kind is the type of resource being
+                                  referenced'
+                                type: string
+                              name:
+                                description: 'Name: Name is the name of resource being
+                                  referenced'
+                                type: string
+                            type: object
+                          dataSourceRef:
+                            description: |-
+                              DataSourceRef: Specifies the object from which to populate the volume with data, if a non-empty volume is desired. This
+                              may be any local object from a non-empty API group (non core object) or a PersistentVolumeClaim object. When this field
+                              is specified, volume binding will only succeed if the type of the specified object matches some installed volume
+                              populator or dynamic provisioner. This field will replace the functionality of the DataSource field and as such if both
+                              fields are non-empty, they must have the same value. For backwards compatibility, both fields (DataSource and
+                              DataSourceRef) will be set to the same value automatically if one of them is empty and the other is non-empty. There are
+                              two important differences between DataSource and DataSourceRef: * While DataSource only allows two specific types of
+                              objects, DataSourceRef allows any non-core object, as well as PersistentVolumeClaim objects. * While DataSource ignores
+                              disallowed values (dropping them), DataSourceRef preserves all values, and generates an error if a disallowed value is
+                              specified. (Beta) Using this field requires the AnyVolumeDataSource feature gate to be enabled.
+                            properties:
+                              apiGroup:
+                                description: |-
+                                  ApiGroup: APIGroup is the group for the resource being referenced. If APIGroup is not specified, the specified Kind must
+                                  be in the core API group. For any other third-party types, APIGroup is required.
+                                type: string
+                              kind:
+                                description: 'Kind: Kind is the type of resource being
+                                  referenced'
+                                type: string
+                              name:
+                                description: 'Name: Name is the name of resource being
+                                  referenced'
+                                type: string
+                              namespace:
+                                description: |-
+                                  Namespace: Namespace is the namespace of the resource being referenced. This field is required when the resource has a
+                                  namespace.
+                                type: string
+                            type: object
+                          resources:
+                            description: |-
+                              Resources: Resources represents the minimum resources the volume should have. If RecoverVolumeExpansionFailure feature
+                              is enabled users are allowed to specify resource requirements that are lower than previous value but must still be
+                              higher than capacity recorded in the status field of the claim. More info:
+                              https://kubernetes.io/docs/concepts/storage/persistent-volumes#resources
+                            properties:
+                              claims:
+                                description: |-
+                                  Claims: Claims lists the names of resources, defined in spec.resourceClaims, that are used by this container.
+                                  This is an alpha field and requires enabling the DynamicResourceAllocation feature gate.
+                                  This field is immutable. It can only be set for containers.
+                                items:
+                                  description: VolumeClaimResourceRequirementsClaims
+                                    properties.
+                                  properties:
+                                    name:
+                                      description: 'Name: Name of the resource. This
+                                        must match the name of a resource in spec.resourceClaims.'
+                                      type: string
+                                  type: object
+                                type: array
+                              limits:
+                                additionalProperties:
+                                  type: string
+                                description: |-
+                                  Limits: Limits describes the maximum amount of compute resources allowed. More info:
+                                  https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
+                                type: object
+                              requests:
+                                additionalProperties:
+                                  type: string
+                                description: |-
+                                  Requests: Requests describes the minimum amount of compute resources required. If Requests is omitted for a container,
+                                  it defaults to Limits if that is explicitly specified, otherwise to an implementation-defined value. More info:
+                                  https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
+                                type: object
+                            type: object
+                          selector:
+                            description: 'Selector: A label query over volumes to
+                              consider for binding.'
+                            properties:
+                              matchExpressions:
+                                description: 'MatchExpressions: MatchExpressions is
+                                  a list of label selector requirements. The requirements
+                                  are ANDed.'
+                                items:
+                                  description: VolumeClaimSpecSelectorMatchExpressions
+                                    properties
+                                  properties:
+                                    key:
+                                      description: 'Key: key is the label key that
+                                        the selector applies to.'
+                                      type: string
+                                    operator:
+                                      description: |-
+                                        Operator: operator represents a key's relationship to a set of values. Valid operators are In, NotIn, Exists and
+                                        DoesNotExist.
+                                      type: string
+                                    values:
+                                      description: |-
+                                        Values: values is an array of string values. If the operator is In or NotIn, the values array must be non-empty. If the
+                                        operator is Exists or DoesNotExist, the values array must be empty. This array is replaced during a strategic merge
+                                        patch.
+                                      items:
+                                        type: string
+                                      type: array
+                                  type: object
+                                type: array
+                              matchLabels:
+                                additionalProperties:
+                                  type: string
+                                description: |-
+                                  MatchLabels: MatchLabels is a map of {key,value} pairs. A single {key,value} in the matchLabels map is equivalent to an
+                                  element of matchExpressions, whose key field is "key", the operator is "In", and the values array contains only "value".
+                                  The requirements are ANDed.
+                                type: object
+                            type: object
+                          storageClassName:
+                            description: |-
+                              StorageClassName: Name of the StorageClass required by the claim. More info:
+                              https://kubernetes.io/docs/concepts/storage/persistent-volumes#class-1
+                            type: string
+                          volumeMode:
+                            description: |-
+                              VolumeMode: volumeMode defines what type of volume is required by the claim. Value of Filesystem is implied when not
+                              included in claim spec. This is a beta feature.
+                            type: string
+                          volumeName:
+                            description: 'VolumeName: VolumeName is the binding reference
+                              to the PersistentVolume backing this claim.'
+                            type: string
+                        type: object
+                      maxSize:
+                        description: |-
+                          MaxSize: The max size of the message buffer on disk. If a PVC template is specified using one of
+                          ephemeralVolumeClaimSpec or persistentVolumeClaimSpec, then this size is used as the request and limit sizes of that
+                          template. If neither ephemeralVolumeClaimSpec nor persistentVolumeClaimSpec are specified, then an emptyDir volume is
+                          mounted with this size as its limit. See <https://kubernetes.io/docs/concepts/storage/volumes/#emptydir> for details.
+                        type: string
+                      persistentVolumeClaimSpec:
+                        description: |-
+                          PersistentVolumeClaimSpec: Use the specified persistent volume claim template to mount a persistent volume for the
+                          message buffer.
+                        properties:
+                          accessModes:
+                            description: |-
+                              AccessModes: AccessModes contains the desired access modes the volume should have. More info:
+                              https://kubernetes.io/docs/concepts/storage/persistent-volumes#access-modes-1
+                            items:
+                              type: string
+                            type: array
+                          dataSource:
+                            description: |-
+                              DataSource: This field can be used to specify either: * An existing VolumeSnapshot object
+                              (snapshot.storage.k8s.io/VolumeSnapshot) * An existing PVC (PersistentVolumeClaim) If the provisioner or an external
+                              controller can support the specified data source, it will create a new volume based on the contents of the specified
+                              data source. If the AnyVolumeDataSource feature gate is enabled, this field will always have the same contents as the
+                              DataSourceRef field.
+                            properties:
+                              apiGroup:
+                                description: |-
+                                  ApiGroup: APIGroup is the group for the resource being referenced. If APIGroup is not specified, the specified Kind must
+                                  be in the core API group. For any other third-party types, APIGroup is required.
+                                type: string
+                              kind:
+                                description: 'Kind: Kind is the type of resource being
+                                  referenced'
+                                type: string
+                              name:
+                                description: 'Name: Name is the name of resource being
+                                  referenced'
+                                type: string
+                            type: object
+                          dataSourceRef:
+                            description: |-
+                              DataSourceRef: Specifies the object from which to populate the volume with data, if a non-empty volume is desired. This
+                              may be any local object from a non-empty API group (non core object) or a PersistentVolumeClaim object. When this field
+                              is specified, volume binding will only succeed if the type of the specified object matches some installed volume
+                              populator or dynamic provisioner. This field will replace the functionality of the DataSource field and as such if both
+                              fields are non-empty, they must have the same value. For backwards compatibility, both fields (DataSource and
+                              DataSourceRef) will be set to the same value automatically if one of them is empty and the other is non-empty. There are
+                              two important differences between DataSource and DataSourceRef: * While DataSource only allows two specific types of
+                              objects, DataSourceRef allows any non-core object, as well as PersistentVolumeClaim objects. * While DataSource ignores
+                              disallowed values (dropping them), DataSourceRef preserves all values, and generates an error if a disallowed value is
+                              specified. (Beta) Using this field requires the AnyVolumeDataSource feature gate to be enabled.
+                            properties:
+                              apiGroup:
+                                description: |-
+                                  ApiGroup: APIGroup is the group for the resource being referenced. If APIGroup is not specified, the specified Kind must
+                                  be in the core API group. For any other third-party types, APIGroup is required.
+                                type: string
+                              kind:
+                                description: 'Kind: Kind is the type of resource being
+                                  referenced'
+                                type: string
+                              name:
+                                description: 'Name: Name is the name of resource being
+                                  referenced'
+                                type: string
+                              namespace:
+                                description: |-
+                                  Namespace: Namespace is the namespace of the resource being referenced. This field is required when the resource has a
+                                  namespace.
+                                type: string
+                            type: object
+                          resources:
+                            description: |-
+                              Resources: Resources represents the minimum resources the volume should have. If RecoverVolumeExpansionFailure feature
+                              is enabled users are allowed to specify resource requirements that are lower than previous value but must still be
+                              higher than capacity recorded in the status field of the claim. More info:
+                              https://kubernetes.io/docs/concepts/storage/persistent-volumes#resources
+                            properties:
+                              claims:
+                                description: |-
+                                  Claims: Claims lists the names of resources, defined in spec.resourceClaims, that are used by this container.
+                                  This is an alpha field and requires enabling the DynamicResourceAllocation feature gate.
+                                  This field is immutable. It can only be set for containers.
+                                items:
+                                  description: VolumeClaimResourceRequirementsClaims
+                                    properties.
+                                  properties:
+                                    name:
+                                      description: 'Name: Name of the resource. This
+                                        must match the name of a resource in spec.resourceClaims.'
+                                      type: string
+                                  type: object
+                                type: array
+                              limits:
+                                additionalProperties:
+                                  type: string
+                                description: |-
+                                  Limits: Limits describes the maximum amount of compute resources allowed. More info:
+                                  https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
+                                type: object
+                              requests:
+                                additionalProperties:
+                                  type: string
+                                description: |-
+                                  Requests: Requests describes the minimum amount of compute resources required. If Requests is omitted for a container,
+                                  it defaults to Limits if that is explicitly specified, otherwise to an implementation-defined value. More info:
+                                  https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
+                                type: object
+                            type: object
+                          selector:
+                            description: 'Selector: A label query over volumes to
+                              consider for binding.'
+                            properties:
+                              matchExpressions:
+                                description: 'MatchExpressions: MatchExpressions is
+                                  a list of label selector requirements. The requirements
+                                  are ANDed.'
+                                items:
+                                  description: VolumeClaimSpecSelectorMatchExpressions
+                                    properties
+                                  properties:
+                                    key:
+                                      description: 'Key: key is the label key that
+                                        the selector applies to.'
+                                      type: string
+                                    operator:
+                                      description: |-
+                                        Operator: operator represents a key's relationship to a set of values. Valid operators are In, NotIn, Exists and
+                                        DoesNotExist.
+                                      type: string
+                                    values:
+                                      description: |-
+                                        Values: values is an array of string values. If the operator is In or NotIn, the values array must be non-empty. If the
+                                        operator is Exists or DoesNotExist, the values array must be empty. This array is replaced during a strategic merge
+                                        patch.
+                                      items:
+                                        type: string
+                                      type: array
+                                  type: object
+                                type: array
+                              matchLabels:
+                                additionalProperties:
+                                  type: string
+                                description: |-
+                                  MatchLabels: MatchLabels is a map of {key,value} pairs. A single {key,value} in the matchLabels map is equivalent to an
+                                  element of matchExpressions, whose key field is "key", the operator is "In", and the values array contains only "value".
+                                  The requirements are ANDed.
+                                type: object
+                            type: object
+                          storageClassName:
+                            description: |-
+                              StorageClassName: Name of the StorageClass required by the claim. More info:
+                              https://kubernetes.io/docs/concepts/storage/persistent-volumes#class-1
+                            type: string
+                          volumeMode:
+                            description: |-
+                              VolumeMode: volumeMode defines what type of volume is required by the claim. Value of Filesystem is implied when not
+                              included in claim spec. This is a beta feature.
+                            type: string
+                          volumeName:
+                            description: 'VolumeName: VolumeName is the binding reference
+                              to the PersistentVolume backing this claim.'
+                            type: string
+                        type: object
+                    type: object
+                  generateResourceLimits:
+                    description: |-
+                      GenerateResourceLimits: This setting controls whether Kubernetes CPU resource limits are requested. Increasing the
+                      number of replicas or workers proportionally increases the amount of CPU resources requested. If this setting is enabled
+                      and there are insufficient CPU resources, an error will be emitted.
+                    properties:
+                      cpu:
+                        description: 'Cpu: The toggle to enable/disable cpu resource
+                          limits.'
+                        type: string
+                    type: object
+                  healthState:
+                    description: 'HealthState: The health state of the resource.'
+                    type: string
+                  highPriorityMessagesBackpressureHandling:
+                    description: |-
+                      HighPriorityMessagesBackpressureHandling:   Handling of high-priority messages in the event that regular-priority
+                      messages are being backpressured.
+                      When set to "Accept", the broker continues to accept high-priority messages even while regular-priority messages are
+                      rejected due to backpressure.
+                      When set to "Reject", backpressure also affects high-priority messages.
+                      Defaults to "Accept".
+                    type: string
+                  memoryProfile:
+                    description: 'MemoryProfile: Memory profile of Broker.'
+                    type: string
+                  persistence:
+                    description: 'Persistence: The persistence settings of the Broker.'
+                    properties:
+                      encryption:
+                        description: |-
+                          Encryption: Controls settings related to encryption of the persistence database. Optional, defaults to enabling
+                          encryption.
+                        properties:
+                          mode:
+                            description: 'Mode: Determines if encryption is enabled.'
+                            type: string
+                        type: object
+                      maxSize:
+                        description: |-
+                          MaxSize: The max size of the message buffer on disk. If a PVC template is specified using persistentVolumeClaimSpec Then
+                          this size is used as the request and limit sizes of that template. If a PVC template isn't specified Then local-path
+                          provisioner is requested with this size limit. Required.
+                        type: string
+                      persistentVolumeClaimSpec:
+                        description: |-
+                          PersistentVolumeClaimSpec: Use the specified persistent volume claim template to mount a persistent volume. Same object
+                          as in diskBackedMessageBuffer, but with a limitation that access modes field must be set to `ReadWriteOncePod`.
+                          If unset, a default PVC with default properties will be used. Among other things this PVC will use the cluster default
+                          storage class, which may or may not be using a local path provisioner. User is opting in to sub-optimal behavior if they
+                          leave this unset or set it without the storage class field, and their cluster default is not a local path class.
+                        properties:
+                          accessModes:
+                            description: |-
+                              AccessModes: AccessModes contains the desired access modes the volume should have. More info:
+                              https://kubernetes.io/docs/concepts/storage/persistent-volumes#access-modes-1
+                            items:
+                              type: string
+                            type: array
+                          dataSource:
+                            description: |-
+                              DataSource: This field can be used to specify either: * An existing VolumeSnapshot object
+                              (snapshot.storage.k8s.io/VolumeSnapshot) * An existing PVC (PersistentVolumeClaim) If the provisioner or an external
+                              controller can support the specified data source, it will create a new volume based on the contents of the specified
+                              data source. If the AnyVolumeDataSource feature gate is enabled, this field will always have the same contents as the
+                              DataSourceRef field.
+                            properties:
+                              apiGroup:
+                                description: |-
+                                  ApiGroup: APIGroup is the group for the resource being referenced. If APIGroup is not specified, the specified Kind must
+                                  be in the core API group. For any other third-party types, APIGroup is required.
+                                type: string
+                              kind:
+                                description: 'Kind: Kind is the type of resource being
+                                  referenced'
+                                type: string
+                              name:
+                                description: 'Name: Name is the name of resource being
+                                  referenced'
+                                type: string
+                            type: object
+                          dataSourceRef:
+                            description: |-
+                              DataSourceRef: Specifies the object from which to populate the volume with data, if a non-empty volume is desired. This
+                              may be any local object from a non-empty API group (non core object) or a PersistentVolumeClaim object. When this field
+                              is specified, volume binding will only succeed if the type of the specified object matches some installed volume
+                              populator or dynamic provisioner. This field will replace the functionality of the DataSource field and as such if both
+                              fields are non-empty, they must have the same value. For backwards compatibility, both fields (DataSource and
+                              DataSourceRef) will be set to the same value automatically if one of them is empty and the other is non-empty. There are
+                              two important differences between DataSource and DataSourceRef: * While DataSource only allows two specific types of
+                              objects, DataSourceRef allows any non-core object, as well as PersistentVolumeClaim objects. * While DataSource ignores
+                              disallowed values (dropping them), DataSourceRef preserves all values, and generates an error if a disallowed value is
+                              specified. (Beta) Using this field requires the AnyVolumeDataSource feature gate to be enabled.
+                            properties:
+                              apiGroup:
+                                description: |-
+                                  ApiGroup: APIGroup is the group for the resource being referenced. If APIGroup is not specified, the specified Kind must
+                                  be in the core API group. For any other third-party types, APIGroup is required.
+                                type: string
+                              kind:
+                                description: 'Kind: Kind is the type of resource being
+                                  referenced'
+                                type: string
+                              name:
+                                description: 'Name: Name is the name of resource being
+                                  referenced'
+                                type: string
+                              namespace:
+                                description: |-
+                                  Namespace: Namespace is the namespace of the resource being referenced. This field is required when the resource has a
+                                  namespace.
+                                type: string
+                            type: object
+                          resources:
+                            description: |-
+                              Resources: Resources represents the minimum resources the volume should have. If RecoverVolumeExpansionFailure feature
+                              is enabled users are allowed to specify resource requirements that are lower than previous value but must still be
+                              higher than capacity recorded in the status field of the claim. More info:
+                              https://kubernetes.io/docs/concepts/storage/persistent-volumes#resources
+                            properties:
+                              claims:
+                                description: |-
+                                  Claims: Claims lists the names of resources, defined in spec.resourceClaims, that are used by this container.
+                                  This is an alpha field and requires enabling the DynamicResourceAllocation feature gate.
+                                  This field is immutable. It can only be set for containers.
+                                items:
+                                  description: VolumeClaimResourceRequirementsClaims
+                                    properties.
+                                  properties:
+                                    name:
+                                      description: 'Name: Name of the resource. This
+                                        must match the name of a resource in spec.resourceClaims.'
+                                      type: string
+                                  type: object
+                                type: array
+                              limits:
+                                additionalProperties:
+                                  type: string
+                                description: |-
+                                  Limits: Limits describes the maximum amount of compute resources allowed. More info:
+                                  https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
+                                type: object
+                              requests:
+                                additionalProperties:
+                                  type: string
+                                description: |-
+                                  Requests: Requests describes the minimum amount of compute resources required. If Requests is omitted for a container,
+                                  it defaults to Limits if that is explicitly specified, otherwise to an implementation-defined value. More info:
+                                  https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
+                                type: object
+                            type: object
+                          selector:
+                            description: 'Selector: A label query over volumes to
+                              consider for binding.'
+                            properties:
+                              matchExpressions:
+                                description: 'MatchExpressions: MatchExpressions is
+                                  a list of label selector requirements. The requirements
+                                  are ANDed.'
+                                items:
+                                  description: VolumeClaimSpecSelectorMatchExpressions
+                                    properties
+                                  properties:
+                                    key:
+                                      description: 'Key: key is the label key that
+                                        the selector applies to.'
+                                      type: string
+                                    operator:
+                                      description: |-
+                                        Operator: operator represents a key's relationship to a set of values. Valid operators are In, NotIn, Exists and
+                                        DoesNotExist.
+                                      type: string
+                                    values:
+                                      description: |-
+                                        Values: values is an array of string values. If the operator is In or NotIn, the values array must be non-empty. If the
+                                        operator is Exists or DoesNotExist, the values array must be empty. This array is replaced during a strategic merge
+                                        patch.
+                                      items:
+                                        type: string
+                                      type: array
+                                  type: object
+                                type: array
+                              matchLabels:
+                                additionalProperties:
+                                  type: string
+                                description: |-
+                                  MatchLabels: MatchLabels is a map of {key,value} pairs. A single {key,value} in the matchLabels map is equivalent to an
+                                  element of matchExpressions, whose key field is "key", the operator is "In", and the values array contains only "value".
+                                  The requirements are ANDed.
+                                type: object
+                            type: object
+                          storageClassName:
+                            description: |-
+                              StorageClassName: Name of the StorageClass required by the claim. More info:
+                              https://kubernetes.io/docs/concepts/storage/persistent-volumes#class-1
+                            type: string
+                          volumeMode:
+                            description: |-
+                              VolumeMode: volumeMode defines what type of volume is required by the claim. Value of Filesystem is implied when not
+                              included in claim spec. This is a beta feature.
+                            type: string
+                          volumeName:
+                            description: 'VolumeName: VolumeName is the binding reference
+                              to the PersistentVolume backing this claim.'
+                            type: string
+                        type: object
+                      retain:
+                        description: 'Retain: Controls which topic''s retained messages
+                          should be persisted to disk.'
+                        properties:
+                          custom:
+                            description: 'Custom: Mutually exclusive with all other
+                              properties'
+                            properties:
+                              mode:
+                                description: 'Mode: ''All'' to persist all retain
+                                  messages, ''None'' to not persist any, ''Custom''
+                                  to persist only the specified topics.'
+                                type: string
+                              retainSettings:
+                                description: 'RetainSettings: Settings for the policy.'
+                                properties:
+                                  dynamic:
+                                    description: |-
+                                      Dynamic: Controls if MQTT clients can request for disk persistence via `MQTTv5` user property. Works in addition to
+                                      other groups (logical OR).
+                                    properties:
+                                      mode:
+                                        description: 'Mode: Mode of the BrokerRetainMessagesCustomPolicy.'
+                                        type: string
+                                    type: object
+                                  topics:
+                                    description: 'Topics: List of topics under which
+                                      retained messages would be persisted to disk.
+                                      Wildcards # and + supported.'
+                                    items:
+                                      type: string
+                                    type: array
+                                type: object
+                            type: object
+                        type: object
+                      stateStore:
+                        description: 'StateStore: Controls which keys should be persisted
+                          to disk for the state store.'
+                        properties:
+                          custom:
+                            description: 'Custom: Mutually exclusive with all other
+                              properties'
+                            properties:
+                              mode:
+                                description: 'Mode: ''All'' to persist all keys, ''None''
+                                  to not persist any, ''Custom'' to persist only the
+                                  specified keys.'
+                                type: string
+                              stateStoreSettings:
+                                description: 'StateStoreSettings: Settings for the
+                                  policy.'
+                                properties:
+                                  dynamic:
+                                    description: |-
+                                      Dynamic: Controls if MQTT clients can request for disk persistence via `MQTTv5` user property. Works in addition to
+                                      other groups (logical OR).
+                                    properties:
+                                      mode:
+                                        description: 'Mode: Mode of the BrokerStateStoreCustomPolicy.'
+                                        type: string
+                                    type: object
+                                  stateStoreResources:
+                                    description: 'StateStoreResources: List of key
+                                      and key type to persist to disk.'
+                                    items:
+                                      description: Broker State Store Policy Resources
+                                        properties.
+                                      properties:
+                                        keyType:
+                                          description: 'KeyType: The key to persist
+                                            to disk.'
+                                          type: string
+                                        keys:
+                                          description: 'Keys: List of keys to persist
+                                            to disk, required.'
+                                          items:
+                                            type: string
+                                          type: array
+                                      type: object
+                                    type: array
+                                type: object
+                            type: object
+                        type: object
+                      subscriberQueue:
+                        description: |-
+                          SubscriberQueue: Controls which subscriber message queues should be persisted to disk. Important: to facilitate
+                          reconnection, session state metadata are ALWAYS written to disk if any persistence setting is specified, even if this
+                          section isn't set.
+                        properties:
+                          custom:
+                            description: 'Custom: Mutually exclusive with all other
+                              properties'
+                            properties:
+                              mode:
+                                description: 'Mode: ''All'' to persist all subscriber
+                                  queues, ''None'' to not persist any, ''Custom''
+                                  to persist only the specified queues.'
+                                type: string
+                              subscriberQueueSettings:
+                                description: |-
+                                  SubscriberQueueSettings: Custom policy, required if mode is Custom. Subscriber queues from all groups are persisted to
+                                  disk (logical OR).
+                                properties:
+                                  dynamic:
+                                    description: |-
+                                      Dynamic: Controls if MQTT clients can request for disk persistence via `MQTTv5` user property. Works in addition to
+                                      other groups (logical OR).
+                                    properties:
+                                      mode:
+                                        description: 'Mode: Mode of the BrokerSubscriberQueueCustomPolicy.'
+                                        type: string
+                                    type: object
+                                  subscriberClientIds:
+                                    description: 'SubscriberClientIds: List of client
+                                      IDs of the subscribers, wildcard * supported.'
+                                    items:
+                                      type: string
+                                    type: array
+                                type: object
+                            type: object
+                        type: object
+                    type: object
+                  provisioningState:
+                    description: 'ProvisioningState: The status of the last operation.'
+                    type: string
+                  status:
+                    description: 'Status: The status for the broker.'
+                    properties:
+                      healthState:
+                        description: 'HealthState: The health state of the Broker.'
+                        properties:
+                          lastTransitionTime:
+                            description: 'LastTransitionTime: The timestamp (RFC3339)
+                              when the health status last changed.'
+                            type: string
+                          lastUpdateTime:
+                            description: 'LastUpdateTime: The timestamp (RFC3339)
+                              when the health status was last updated, even if the
+                              status did not change.'
+                            type: string
+                          message:
+                            description: 'Message: A human-readable message describing
+                              the last transition.'
+                            type: string
+                          reasonCode:
+                            description: 'ReasonCode: Unique, CamelCase reason code
+                              describing the cause of the last health state transition.'
+                            type: string
+                          status:
+                            description: 'Status: The high-level health status of
+                              the resource.'
+                            type: string
+                        type: object
+                    type: object
+                type: object
+              systemData:
+                description: 'SystemData: Azure Resource Manager metadata containing
+                  createdBy and modifiedBy information.'
+                properties:
+                  createdAt:
+                    description: 'CreatedAt: The timestamp of resource creation (UTC).'
+                    type: string
+                  createdBy:
+                    description: 'CreatedBy: The identity that created the resource.'
+                    type: string
+                  createdByType:
+                    description: 'CreatedByType: The type of identity that created
+                      the resource.'
+                    type: string
+                  lastModifiedAt:
+                    description: 'LastModifiedAt: The timestamp of resource last modification
+                      (UTC)'
+                    type: string
+                  lastModifiedBy:
+                    description: 'LastModifiedBy: The identity that last modified
+                      the resource.'
+                    type: string
+                  lastModifiedByType:
+                    description: 'LastModifiedByType: The type of identity that last
+                      modified the resource.'
+                    type: string
+                type: object
+              type:
+                description: 'Type: The type of the resource. E.g. "Microsoft.Compute/virtualMachines"
+                  or "Microsoft.Storage/storageAccounts"'
+                type: string
+            type: object
+        type: object
+        x-kubernetes-validations:
+        - fieldPath: .spec.owner
+          message: spec.owner cannot be changed or removed; delete the object and
+            create it again
+          reason: FieldValueForbidden
+          rule: '!has(oldSelf.spec) || !has(oldSelf.spec.owner) || (has(self.spec)
+            && has(self.spec.owner) && self.spec.owner == oldSelf.spec.owner)'
+        - fieldPath: .spec.azureName
+          message: spec.azureName cannot be changed or removed once set; delete the
+            object and create it again
+          reason: FieldValueForbidden
+          rule: '!has(oldSelf.spec) || !has(oldSelf.spec.azureName) || size(oldSelf.spec.azureName)
+            == 0 || (has(self.spec) && has(self.spec.azureName) && self.spec.azureName
+            == oldSelf.spec.azureName)'
+    served: true
+    storage: true
+    subresources:
+      status: {}
