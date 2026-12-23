@@ -1,9 +1,9 @@
 diff --git a/v2/pkg/genruntime/fixed_segments_test.go b/v2/pkg/genruntime/fixed_segments_test.go
 new file mode 100644
-index 0000000..cff8c93
+index 0000000..a418500
 --- /dev/null
 +++ b/v2/pkg/genruntime/fixed_segments_test.go
-@@ -0,0 +1,55 @@
+@@ -0,0 +1,96 @@
 +/*
 + * Copyright (c) Microsoft Corporation.
 + * Licensed under the MIT license.
@@ -59,8 +59,49 @@ index 0000000..cff8c93
 +	g.Expect(specString(&fixedSegmentsTestSpec{}, "operatorSpec.location")).To(Equal(""))
 +	g.Expect(specString(&fixedSegmentsTestSpec{Location: &westus}, "location.x")).To(Equal(""))
 +}
++
++// fixedSegmentsTestModel is a grandchild below a fixed pair, owned by ARM ID.
++type fixedSegmentsTestModel struct {
++	ARMMetaObject
++	owner string
++}
++
++func (m *fixedSegmentsTestModel) Owner() *ResourceReference {
++	return &ResourceReference{ARMID: m.owner}
++}
++func (*fixedSegmentsTestModel) GetSpec() ConvertibleSpec { return &fixedSegmentsTestSpec{} }
++func (*fixedSegmentsTestModel) GetResourceScope() ResourceScope {
++	return ResourceScopeResourceGroup
++}
++
++func (*fixedSegmentsTestModel) GetType() string {
++	return "Microsoft.ApiManagement/gateways/workspaces/modelProviders/models"
++}
++
++func (*fixedSegmentsTestModel) FixedSegments() map[string]string {
++	return map[string]string{"workspaces": "default"}
++}
++
++// Modified by High Five Labs: the owner of a grandchild below a fixed pair is
++// checked by the types of its ARM ID, which hold no name, and by the name.
++func Test_VerifyResourceOwnerARMID_BelowFixedPair(t *testing.T) {
++	t.Parallel()
++	g := NewGomegaWithT(t)
++
++	g.Expect(unfoldTypes([]string{"labs", "policysets/default/policies"})).To(Equal([]string{"labs", "policysets/policies"}))
++
++	verify := func(rest string) error {
++		return VerifyResourceOwnerARMID(&fixedSegmentsTestModel{
++			owner: "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg/providers/Microsoft.ApiManagement/gateways/g" + rest,
++		})
++	}
++	g.Expect(verify("/workspaces/default/modelProviders/p")).To(Succeed())
++	g.Expect(verify("/workspaces/Default/modelProviders/p")).To(Succeed())
++	g.Expect(verify("/workspaces/other/modelProviders/p")).To(MatchError(ContainSubstring("workspaces/default/modelProviders")))
++	g.Expect(verify("")).To(MatchError(ContainSubstring("Microsoft.ApiManagement/gateways/workspaces/modelProviders")))
++}
 diff --git a/v2/pkg/genruntime/kubernetes_resource.go b/v2/pkg/genruntime/kubernetes_resource.go
-index fe4c36d..84c1c2e 100644
+index fe4c36d..8c4fc76 100644
 --- a/v2/pkg/genruntime/kubernetes_resource.go
 +++ b/v2/pkg/genruntime/kubernetes_resource.go
 @@ -6,6 +6,7 @@
@@ -71,7 +112,7 @@ index fe4c36d..84c1c2e 100644
  	"strings"
  
  	"github.com/rotisserie/eris"
-@@ -111,5 +112,114 @@ func GetResourceTypeAndProvider(res ARMMetaObject) (string, []string, error) {
+@@ -111,5 +112,133 @@ func GetResourceTypeAndProvider(res ARMMetaObject) (string, []string, error) {
  	}
  
  	// The first item is always the provider
@@ -124,6 +165,25 @@ index fe4c36d..84c1c2e 100644
 +
 +		result = append(result, prefix+t)
 +		prefix = ""
++	}
++
++	return result
++}
++
++// unfoldTypes returns folded types without the names in them
++// ([labs policysets/default/policies] becomes [labs policysets/policies]), the
++// type an ARM ID gives (Modified by High Five Labs).
++func unfoldTypes(types []string) []string {
++	result := make([]string, 0, len(types))
++	for _, t := range types {
++		var kept []string
++		for i, part := range strings.Split(t, "/") {
++			if i%2 == 0 {
++				kept = append(kept, part)
++			}
++		}
++
++		result = append(result, strings.Join(kept, "/"))
 +	}
 +
 +	return result
@@ -187,6 +247,34 @@ index fe4c36d..84c1c2e 100644
 +
 +	return v.String()
  }
+diff --git a/v2/pkg/genruntime/resource_reference.go b/v2/pkg/genruntime/resource_reference.go
+index 8786fb8..d2be776 100644
+--- a/v2/pkg/genruntime/resource_reference.go
++++ b/v2/pkg/genruntime/resource_reference.go
+@@ -326,7 +326,9 @@ func VerifyResourceOwnerARMID(resource ARMMetaObject) error {
+ 				armID.ResourceType.Namespace,
+ 			)
+ 		}
+-		expectedARMIDType := strings.Join(expectedResourceTypesIncludedInARMID, "/")
++		// Modified by High Five Labs: a type folded with a fixed pair before it
++		// (FixedSegmentsProvider) holds a name, which an ARM ID's type does not.
++		expectedARMIDType := strings.Join(unfoldTypes(expectedResourceTypesIncludedInARMID), "/")
+ 		if !strings.EqualFold(armID.ResourceType.Type, expectedARMIDType) {
+ 			return eris.Errorf(
+ 				"expected owner ARM ID to be of type %q, but was %q",
+@@ -334,6 +336,12 @@ func VerifyResourceOwnerARMID(resource ARMMetaObject) error {
+ 				armID.ResourceType.String(),
+ 			)
+ 		}
++		for _, t := range expectedResourceTypesIncludedInARMID {
++			// Modified by High Five Labs: the fixed pair has its fixed name.
++			if strings.Contains(t, "/") && !strings.Contains(strings.ToLower(owner.ARMID), "/"+strings.ToLower(t)+"/") {
++				return eris.Errorf("expected owner ARM ID to hold %q, but was %q", t, owner.ARMID)
++			}
++		}
+ 	} else if len(expectedResourceTypesIncludedInARMID) == 0 {
+ 		scope := resource.GetResourceScope()
+ 		if scope == ResourceScopeResourceGroup && armID.ResourceType.String() != "Microsoft.Resources/resourceGroups" {
 diff --git a/v2/tools/generator/internal/astmodel/fixed_segments.go b/v2/tools/generator/internal/astmodel/fixed_segments.go
 new file mode 100644
 index 0000000..61acde6
@@ -353,10 +441,10 @@ index 0000000..39b595c
 +	g.Expect(FixedSegmentsOf(rg + "/providers/Microsoft.DevTestLab/labs/{labName}/schedules/{name}")).To(BeNil())
 +}
 diff --git a/v2/tools/generator/internal/codegen/pipeline/determine_resource_ownership.go b/v2/tools/generator/internal/codegen/pipeline/determine_resource_ownership.go
-index 5aca1ae..91a0ad1 100644
+index 59b7a3f..d8398b0 100644
 --- a/v2/tools/generator/internal/codegen/pipeline/determine_resource_ownership.go
 +++ b/v2/tools/generator/internal/codegen/pipeline/determine_resource_ownership.go
-@@ -65,6 +65,12 @@ func (o *ownershipStage) indexByParent() {
+@@ -66,6 +66,12 @@ func (o *ownershipStage) indexByParent() {
  		rt, _ := astmodel.AsResourceType(def.Type())
  		canonical := o.canonicalizeURI(rt.ARMURI())
  		parent := o.uriOfParentResource(canonical)
@@ -369,7 +457,7 @@ index 5aca1ae..91a0ad1 100644
  		if parent != "" {
  			o.resourcesByParentURI[parent] = append(o.resourcesByParentURI[parent], def.Name())
  		}
-@@ -274,3 +280,14 @@ func (o *ownershipStage) setDefaultOwner(
+@@ -301,3 +307,14 @@ func (o *ownershipStage) setDefaultOwner(
  		}
  	}
  }
@@ -501,7 +589,7 @@ index 0000000..9cc195f
 +	g.Expect(isExtensionChild(ws + "/providers/Microsoft.SecurityInsights/watchlists/{w}/watchlistItems/{i}")).To(BeTrue())
 +}
 diff --git a/v2/tools/generator/internal/jsonast/swagger_type_extractor.go b/v2/tools/generator/internal/jsonast/swagger_type_extractor.go
-index cee2b11..3905ab3 100644
+index e8acc1f..23c7146 100644
 --- a/v2/tools/generator/internal/jsonast/swagger_type_extractor.go
 +++ b/v2/tools/generator/internal/jsonast/swagger_type_extractor.go
 @@ -901,6 +901,13 @@ func (extractor *SwaggerTypeExtractor) inferNameFromURLPath(operationPath string
@@ -518,7 +606,7 @@ index cee2b11..3905ab3 100644
  			if urlPart[0] != '{' && !hardCodedNames.Contains(strings.ToLower(urlPart)) {
  				// Modified by High Five Labs: the last segment may be one of the
  				// fixed names listed in ASO_GENERATOR_FIXED_NAMES, each its own
-@@ -1172,6 +1179,10 @@ func isExtensionChild(armURI string) bool {
+@@ -1196,6 +1203,10 @@ func isExtensionChild(armURI string) bool {
  	}
  	i := strings.LastIndex(lower, "/providers/")
  	parts := strings.Split(strings.Trim(armURI[i+len("/providers/"):], "/"), "/")

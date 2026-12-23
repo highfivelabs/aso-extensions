@@ -12,6 +12,7 @@ import (
 	"path/filepath"
 	"reflect"
 	"regexp"
+	"slices"
 	"sort"
 	"strings"
 	"testing"
@@ -227,7 +228,7 @@ func conformance(t *testing.T, gvk schema.GroupVersionKind, meta genruntime.ARMM
 			t.Fatal(err)
 		}
 	}
-	c.owner = conformanceOwner(t, c, meta)
+	c.owner = conformanceOwner(t, c, meta, fix)
 	if fix.owner != nil {
 		c.owner = fix.owner(c)
 	}
@@ -426,8 +427,10 @@ func testExists(t *testing.T, name string) bool {
 // or an extension resource; for a child resource, the parent chain its ARM
 // type names (Microsoft.Network/virtualHubs/routeTables is owned by
 // .../providers/Microsoft.Network/virtualHubs/p1); none for a tenant
-// resource at the top.
-func conformanceOwner(t *testing.T, c *conformanceContext, meta genruntime.ARMMetaObject) string {
+// resource at the top. A fixed pair of the path is no resource
+// (generator/fixed-segments.txt): it is in the ID of an owner below it, and an
+// owner is never the pair itself.
+func conformanceOwner(t *testing.T, c *conformanceContext, meta genruntime.ARMMetaObject, fix conformanceFixture) string {
 	t.Helper()
 	parts := strings.Split(meta.GetType(), "/")
 	namespace, types := parts[0], parts[1:]
@@ -442,15 +445,33 @@ func conformanceOwner(t *testing.T, c *conformanceContext, meta genruntime.ARMMe
 	default:
 		t.Fatalf("%s: scope %q is not handled here", meta.GetType(), meta.GetResourceScope())
 	}
-	if len(types) == 1 {
-		return root
+	fixed := map[string]string{}
+	if provider, ok := meta.(genruntime.FixedSegmentsProvider); ok {
+		for typ, name := range provider.FixedSegments() {
+			fixed[strings.ToLower(typ)] = name
+		}
 	}
-	id := root + "/providers/" + namespace
+	owner, id := root, root+"/providers/"+namespace
 	for i, typ := range types[:len(types)-1] {
-		id += fmt.Sprintf("/%s/p%d", typ, i+1)
-		armFake.AddResource(id)
+		name, isFixed := fixed[strings.ToLower(typ)]
+		if !isFixed {
+			id += fmt.Sprintf("/%s/p%d", typ, i+1)
+			armFake.AddResource(id)
+			owner = id
+			continue
+		}
+		if path, ok := strings.CutPrefix(name, "{"); ok {
+			name = "none"
+			if fix.spec != nil && slices.ContainsFunc(types[i+1:len(types)-1], func(below string) bool {
+				_, pair := fixed[strings.ToLower(below)]
+				return !pair
+			}) {
+				name, _, _ = unstructured.NestedString(fix.spec(c), strings.Split(strings.TrimSuffix(path, "}"), ".")...)
+			}
+		}
+		id += "/" + typ + "/" + name
 	}
-	return id
+	return owner
 }
 
 // conformanceValue is the smallest value the schema accepts for a
