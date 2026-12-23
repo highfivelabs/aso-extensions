@@ -1,8 +1,10 @@
 # Azure Operator Nexus network fabric (Microsoft.ManagedNetworkFabric,
 # 2025-07-15, the newest stable version): isolation domains and their networks,
-# access control lists, route policies and the lists they match. Azure
-# Service Operator has none of it (docs/plan.md f133). Owned by a resource
-# group and our L3IsolationDomain.
+# access control lists, route policies and the lists they match, and the
+# fabrics, controllers, devices, taps and monitors they run on. Azure
+# Service Operator has none of it (docs/plan.md f133 and f134). Owned by a resource
+# group and our L3IsolationDomain, NetworkFabric, NetworkDevice and
+# NetworkBootstrapDevice.
 typeFilters:
   - action: include
     group: managednetworkfabric
@@ -18,6 +20,30 @@ typeTransformers:
     property: AclsUrl
     remove: true
     because: may be a link with a SAS token; not shown in the status
+  - group: managednetworkfabric
+    version: v20250715
+    name: NetworkTapRuleProperties_STATUS
+    property: TapRulesUrl
+    remove: true
+    because: may be a link with a SAS token; not shown in the status
+  - group: managednetworkfabric
+    version: v20250715
+    name: ExpressRouteConnectionInformation_STATUS
+    property: ExpressRouteAuthorizationKey
+    remove: true
+    because: a credential; not shown in the status
+  - group: managednetworkfabric
+    version: v20250715
+    name: TerminalServerConfiguration_STATUS
+    property: Password
+    remove: true
+    because: a credential; not shown in the status
+  - group: managednetworkfabric
+    version: v20250715
+    name: AuthorizedTransceiverProperties_STATUS
+    property: Key
+    remove: true
+    because: a credential; not shown in the status
 groupModelConfiguration:
   2025-07-15:
     AccessControlList:
@@ -56,6 +82,42 @@ groupModelConfiguration:
     RoutePolicy:
       $exportAs: RoutePolicy
       $supportedFrom: v0.1.0
+    NetworkBootstrapDevice:
+      $exportAs: NetworkBootstrapDevice
+      $supportedFrom: v0.1.0
+    NetworkBootstrapDevices_NetworkBootstrapInterface:
+      $exportAs: NetworkBootstrapDevicesNetworkBootstrapInterface
+      $supportedFrom: v0.1.0
+    NetworkDevice:
+      $exportAs: NetworkDevice
+      $supportedFrom: v0.1.0
+    NetworkDevices_NetworkInterface:
+      $exportAs: NetworkDevicesNetworkInterface
+      $supportedFrom: v0.1.0
+    NetworkFabric:
+      $exportAs: NetworkFabric
+      $supportedFrom: v0.1.0
+    NetworkFabricController:
+      $exportAs: NetworkFabricController
+      $supportedFrom: v0.1.0
+    NetworkFabrics_NetworkToNetworkInterconnect:
+      $exportAs: NetworkFabricsNetworkToNetworkInterconnect
+      $supportedFrom: v0.1.0
+    NetworkMonitor:
+      $exportAs: NetworkMonitor
+      $supportedFrom: v0.1.0
+    NetworkPacketBroker:
+      $exportAs: NetworkPacketBroker
+      $supportedFrom: v0.1.0
+    NetworkRack:
+      $exportAs: NetworkRack
+      $supportedFrom: v0.1.0
+    NetworkTap:
+      $exportAs: NetworkTap
+      $supportedFrom: v0.1.0
+    NetworkTapRule:
+      $exportAs: NetworkTapRule
+      $supportedFrom: v0.1.0
     AccessControlListProperties:
       AclsUrl:
         $importSecretMode: optional # a link to a file, which may carry a SAS token
@@ -72,3 +134,15 @@ groupModelConfiguration:
     IpExtendedCommunityIdList:
       IpExtendedCommunityIds:
         $referenceType: arm # our IpExtendedCommunity
+    NetworkTapRuleProperties:
+      TapRulesUrl:
+        $importSecretMode: optional # a link to a file, which may carry a SAS token
+    ExpressRouteConnectionInformation:
+      ExpressRouteAuthorizationKey:
+        $importSecretMode: required # the key that authorizes the circuit
+    TerminalServerConfiguration:
+      Password:
+        $importSecretMode: required # the terminal server's password
+    AuthorizedTransceiverProperties:
+      Key:
+        $importSecretMode: optional # a transceiver vendor's key
