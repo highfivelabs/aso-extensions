@@ -1243,6 +1243,31 @@ func init() {
 	f["serialconsole.azure.hfl.dev/SerialPort"] = conformanceFixture{owner: func(c *conformanceContext) string {
 		return c.add(c.in("Microsoft.Compute/virtualMachines/vm"))
 	}}
+	// The rest (f154).
+	subnet := func(c *conformanceContext) map[string]any {
+		return map[string]any{"subnetResourceReference": armRef(c.ref)}
+	}
+	f["web.azure.hfl.dev/SitesNetworkConfig"] = conformanceFixture{spec: subnet}
+	f["web.azure.hfl.dev/SitesSlotsNetworkConfig"] = conformanceFixture{spec: subnet}
+	for kind, field := range map[string]string{
+		"DatabaseConnection":      "resourceReference",
+		"LinkedBackend":           "backendResourceReference",
+		"UserProvidedFunctionApp": "functionAppResourceReference",
+	} {
+		f["web.azure.hfl.dev/StaticSitesBuilds"+kind] = conformanceFixture{spec: func(c *conformanceContext) map[string]any {
+			return map[string]any{"operatorSpec": map[string]any{"buildName": "default"}, field: armRef(c.ref)}
+		}}
+	}
+	f["web.azure.hfl.dev/ServerfarmsVirtualNetworkConnectionsRoute"] = conformanceFixture{
+		spec: func(*conformanceContext) map[string]any {
+			return map[string]any{"operatorSpec": map[string]any{"virtualNetworkConnectionName": "hub"}}
+		},
+		owner: func(c *conformanceContext) string { return c.add(c.in("Microsoft.Web/serverfarms/plan")) },
+	}
+	f["apimanagement.azure.hfl.dev/ServiceGroupsUser"] = conformanceFixture{owner: func(c *conformanceContext) string {
+		return c.add(c.in("Microsoft.ApiManagement/service/api/groups/partners"))
+	}}
+	f["capacity.azure.hfl.dev/ServiceLimit"] = inPath(map[string]any{"resourceProviderName": "Microsoft.Compute", "location": "westeurope"})
 	relay := conformanceFixture{spec: func(*conformanceContext) map[string]any { return map[string]any{"serviceBusNamespace": "relay"} }}
 	f["web.azure.hfl.dev/SitesHybridConnectionNamespacesRelay"] = relay
 	f["web.azure.hfl.dev/SitesSlotsHybridConnectionNamespacesRelay"] = relay

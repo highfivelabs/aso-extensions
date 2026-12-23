@@ -98,6 +98,10 @@ var erChildLists = map[*regexp.Regexp][]string{
 	vpnServerConfig: {"configurationPolicyGroups"},
 }
 
+// trafficManagerKey is the subscription's key for Traffic Manager's Real User
+// Measurements, which Azure makes on the first PUT and keeps.
+var trafficManagerKey = regexp.MustCompile(`(?i)/providers/microsoft\.network/trafficmanagerusermetricskeys/default$`)
+
 // childSegment is the type segment of the children a list of a parent names,
 // where it is not the list's own name.
 var childSegment = map[*regexp.Regexp]map[string]string{
@@ -157,6 +161,8 @@ func (a *ARM) checkExpressRoute(id string, body map[string]any) (status int, cod
 			props["serviceProviderProvisioningState"] = "NotProvisioned"
 		}
 		props["circuitProvisioningState"] = "Enabled"
+	case trafficManagerKey.MatchString(id):
+		props["key"] = keep(old, "key")
 	case erAuthorization.MatchString(id):
 		props["authorizationKey"] = keep(old, "authorizationKey")
 		props["authorizationUseStatus"] = "Available"

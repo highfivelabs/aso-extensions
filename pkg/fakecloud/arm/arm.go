@@ -898,7 +898,7 @@ func (a *ARM) exists(scope string) bool {
 // a Sentinel workspace's threatIntelligence/main (its indicators) and a
 // Defender for Cloud location in a resource group, locations/{l} (its JIT
 // network access policies). Each is there when the scope above it is.
-var fixedParents = regexp.MustCompile(`(?i)^(.+)/providers/(Microsoft\.SecurityInsights/threatIntelligence/main|Microsoft\.(?:Security|Sql|ServiceLinker|ComputeLimit)/locations/[^/]+|Microsoft\.Features/featureProviders/[^/]+|Microsoft\.MarketplaceOrdering/offerTypes/[^/]+/publishers/[^/]+/offers/[^/]+/plans/[^/]+|Microsoft\.Advisor/recommendations/[^/]+)$`)
+var fixedParents = regexp.MustCompile(`(?i)^(.+)/providers/(Microsoft\.SecurityInsights/threatIntelligence/main|Microsoft\.(?:Security|Sql|ServiceLinker|ComputeLimit)/locations/[^/]+|Microsoft\.Features/featureProviders/[^/]+|Microsoft\.MarketplaceOrdering/offerTypes/[^/]+/publishers/[^/]+/offers/[^/]+/plans/[^/]+|Microsoft\.Advisor/recommendations/[^/]+|Microsoft\.Capacity/resourceProviders/[^/]+/locations/[^/]+)$`)
 
 // fixedChildParents are such pairs below a resource: an IoT hub's built-in
 // endpoint, the Relay namespace of an app's hybrid connection, a labelled SQL
@@ -907,6 +907,10 @@ var fixedParents = regexp.MustCompile(`(?i)^(.+)/providers/(Microsoft\.SecurityI
 // API Management notification, a VPN connection's link and a managed instance's
 // dropped database.
 var fixedChildParents = regexp.MustCompile(`(?i)^(.+/(?:iothubs|groupquotas|vaults|replicationfabrics|service|workspaces|vpnconnections|managedinstances)/[^/]+|.+/providers/microsoft\.web/sites/[^/]+(?:/slots/[^/]+)?|.+/(?:databases|sqlpools)/[^/]+(?:/vulnerabilityassessments/[^/]+)?)/(?:eventhubendpoints/events|resourceproviders/[^/]+|backupfabrics/azure|replicationstorageclassifications/[^/]+|notifications/[^/]+|vpnlinkconnections/[^/]+|restorabledroppeddatabases/[^/]+|hybridconnectionnamespaces/[^/]+|schemas/[^/]+/tables/[^/]+/columns/[^/]+|sqlvulnerabilityassessments/default|rules/[^/]+)$`)
+
+// fixedWebParents are such pairs of App Service: a build of a static web app and
+// a plan's virtual network connection.
+var fixedWebParents = regexp.MustCompile(`(?i)^(.+/providers/microsoft\.web/(?:staticsites|serverfarms)/[^/]+)/(?:builds|virtualnetworkconnections)/[^/]+$`)
 
 // isFixedParent is whether scope is a fixed pair under a scope that exists.
 func (a *ARM) isFixedParent(scope string) bool {
@@ -919,6 +923,9 @@ func (a *ARM) isFixedParent(scope string) bool {
 	}
 	if m == nil {
 		m = fixedChildParents.FindStringSubmatch(scope)
+	}
+	if m == nil {
+		m = fixedWebParents.FindStringSubmatch(scope)
 	}
 	return m != nil && a.exists(m[1])
 }
