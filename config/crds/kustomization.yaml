@@ -226,6 +226,10 @@ resources:
 - databricks.azure.hfl.dev_workspaces.yaml
 - databricks.azure.hfl.dev_workspacesprivateendpointconnections.yaml
 - databricks.azure.hfl.dev_workspacesvirtualnetworkpeerings.yaml
+- datadog.azure.hfl.dev_monitors.yaml
+- datadog.azure.hfl.dev_monitorsmonitoredsubscriptions.yaml
+- datadog.azure.hfl.dev_monitorssinglesignonconfigurations.yaml
+- datadog.azure.hfl.dev_monitorstagrules.yaml
 - datafactory.azure.hfl.dev_factoriesadfcdcs.yaml
 - datafactory.azure.hfl.dev_factoriescredentials.yaml
 - datafactory.azure.hfl.dev_factoriesdataflows.yaml
@@ -395,6 +399,10 @@ resources:
 - documentdb.azure.hfl.dev_fleetsfleetspacesfleetspaceaccounts.yaml
 - documentdb.azure.hfl.dev_mongoclustersprivateendpointconnections.yaml
 - documentdb.azure.hfl.dev_mongoclustersusers.yaml
+- dynatrace.azure.hfl.dev_monitors.yaml
+- dynatrace.azure.hfl.dev_monitorsmonitoredsubscriptions.yaml
+- dynatrace.azure.hfl.dev_monitorssinglesignonconfigurations.yaml
+- dynatrace.azure.hfl.dev_monitorstagrules.yaml
 - elasticsan.azure.hfl.dev_elasticsans.yaml
 - elasticsan.azure.hfl.dev_elasticsansprivateendpointconnections.yaml
 - elasticsan.azure.hfl.dev_elasticsansvolumegroups.yaml
@@ -623,6 +631,11 @@ resources:
 - network.azure.hfl.dev_vpnsites.yaml
 - networkfunction.azure.hfl.dev_azuretrafficcollectors.yaml
 - networkfunction.azure.hfl.dev_azuretrafficcollectorscollectorpolicies.yaml
+- nginx.azure.hfl.dev_nginxdeployments.yaml
+- nginx.azure.hfl.dev_nginxdeploymentsapikeys.yaml
+- nginx.azure.hfl.dev_nginxdeploymentscertificates.yaml
+- nginx.azure.hfl.dev_nginxdeploymentsconfigurations.yaml
+- nginx.azure.hfl.dev_nginxdeploymentswafpolicies.yaml
 - notificationhubs.azure.hfl.dev_namespacesprivateendpointconnections.yaml
 - operationalinsights.azure.hfl.dev_clusters.yaml
 - operationalinsights.azure.hfl.dev_querypacks.yaml
@@ -645,6 +658,7 @@ resources:
 - purview.azure.hfl.dev_accounts.yaml
 - purview.azure.hfl.dev_accountskafkaconfigurations.yaml
 - purview.azure.hfl.dev_accountsprivateendpointconnections.yaml
+- qumulo.azure.hfl.dev_filesystems.yaml
 - recoveryservices.azure.hfl.dev_vaults.yaml
 - recoveryservices.azure.hfl.dev_vaultsbackupconfigs.yaml
 - recoveryservices.azure.hfl.dev_vaultsbackupencryptionconfigs.yaml

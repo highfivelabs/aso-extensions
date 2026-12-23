@@ -223,6 +223,10 @@ databricks.azure.hfl.dev/AccessConnector,Microsoft.Databricks/accessConnectors,c
 databricks.azure.hfl.dev/Workspace,Microsoft.Databricks/workspaces,conformance,azurerm_databricks_workspace,true,0,2,0,0,2,1,0,agrees
 databricks.azure.hfl.dev/WorkspacesPrivateEndpointConnection,Microsoft.Databricks/workspaces/privateEndpointConnections,conformance,,no Upjet resource,,,,,,,,
 databricks.azure.hfl.dev/WorkspacesVirtualNetworkPeering,Microsoft.Databricks/workspaces/virtualNetworkPeerings,conformance,,no Upjet resource,,,,,,,,
+datadog.azure.hfl.dev/Monitor,Microsoft.Datadog/monitors,conformance,azurerm_datadog_monitor,false,0,0,0,0,0,0,0,agrees
+datadog.azure.hfl.dev/MonitorsMonitoredSubscription,Microsoft.Datadog/monitors/monitoredSubscriptions,conformance,,no Upjet resource,,,,,,,,
+datadog.azure.hfl.dev/MonitorsSingleSignOnConfiguration,Microsoft.Datadog/monitors/singleSignOnConfigurations,conformance,,no Upjet resource,,,,,,,,
+datadog.azure.hfl.dev/MonitorsTagRule,Microsoft.Datadog/monitors/tagRules,conformance,azurerm_datadog_monitor_tag_rule,false,0,0,0,0,0,0,0,n/a (no provider path)
 datafactory.azure.hfl.dev/FactoriesAdfcdc,Microsoft.DataFactory/factories/adfcdcs,conformance,,no Upjet resource,,,,,,,,
 datafactory.azure.hfl.dev/FactoriesCredential,Microsoft.DataFactory/factories/credentials,conformance,,no Upjet resource,,,,,,,,
 datafactory.azure.hfl.dev/FactoriesDataflow,Microsoft.DataFactory/factories/dataflows,conformance,,no Upjet resource,,,,,,,,
@@ -391,6 +395,10 @@ documentdb.azure.hfl.dev/FleetsFleetspace,Microsoft.DocumentDB/fleets/fleetspace
 documentdb.azure.hfl.dev/FleetsFleetspacesFleetspaceAccount,Microsoft.DocumentDB/fleets/fleetspaces/fleetspaceAccounts,conformance,,no Upjet resource,,,,,,,,
 documentdb.azure.hfl.dev/MongoClustersPrivateEndpointConnection,Microsoft.DocumentDB/mongoClusters/privateEndpointConnections,conformance,,no Upjet resource,,,,,,,,
 documentdb.azure.hfl.dev/MongoClustersUser,Microsoft.DocumentDB/mongoClusters/users,conformance,,no Upjet resource,,,,,,,,
+dynatrace.azure.hfl.dev/Monitor,Dynatrace.Observability/monitors,conformance,azurerm_dynatrace_monitor,false,0,0,0,0,0,0,0,agrees
+dynatrace.azure.hfl.dev/MonitorsMonitoredSubscription,Dynatrace.Observability/monitors/monitoredSubscriptions,conformance,,no Upjet resource,,,,,,,,
+dynatrace.azure.hfl.dev/MonitorsSingleSignOnConfiguration,Dynatrace.Observability/monitors/singleSignOnConfigurations,conformance,,no Upjet resource,,,,,,,,
+dynatrace.azure.hfl.dev/MonitorsTagRule,Dynatrace.Observability/monitors/tagRules,conformance,azurerm_dynatrace_tag_rules,false,0,0,0,0,0,0,0,n/a (no provider path)
 elasticsan.azure.hfl.dev/ElasticSan,Microsoft.ElasticSan/elasticSans,conformance,,no Upjet resource,,,,,,,,
 elasticsan.azure.hfl.dev/ElasticSansPrivateEndpointConnection,Microsoft.ElasticSan/elasticSans/privateEndpointConnections,conformance,,no Upjet resource,,,,,,,,
 elasticsan.azure.hfl.dev/ElasticSansVolumegroup,Microsoft.ElasticSan/elasticSans/volumegroups,conformance,,no Upjet resource,,,,,,,,
@@ -617,6 +625,11 @@ network.azure.hfl.dev/VpnServerConfiguration,Microsoft.Network/vpnServerConfigur
 network.azure.hfl.dev/VpnSite,Microsoft.Network/vpnSites,conformance,azurerm_vpn_site,true,1,1,0,0,0,1,0,agrees
 networkfunction.azure.hfl.dev/AzureTrafficCollector,Microsoft.NetworkFunction/azureTrafficCollectors,conformance,,no Upjet resource,,,,,,,,
 networkfunction.azure.hfl.dev/AzureTrafficCollectorsCollectorPolicy,Microsoft.NetworkFunction/azureTrafficCollectors/collectorPolicies,conformance,,no Upjet resource,,,,,,,,
+nginx.azure.hfl.dev/NginxDeployment,Nginx.NginxPlus/nginxDeployments,conformance,azurerm_nginx_deployment,false,0,0,0,0,0,0,0,agrees
+nginx.azure.hfl.dev/NginxDeploymentsApiKey,Nginx.NginxPlus/nginxDeployments/apiKeys,conformance,azurerm_nginx_api_key,false,0,0,0,0,0,0,0,n/a (no provider path)
+nginx.azure.hfl.dev/NginxDeploymentsCertificate,Nginx.NginxPlus/nginxDeployments/certificates,conformance,azurerm_nginx_certificate,false,0,0,0,0,0,0,0,n/a (no provider path)
+nginx.azure.hfl.dev/NginxDeploymentsConfiguration,Nginx.NginxPlus/nginxDeployments/configurations,conformance,azurerm_nginx_configuration,false,0,0,0,0,0,0,0,n/a (no provider path)
+nginx.azure.hfl.dev/NginxDeploymentsWafPolicy,Nginx.NginxPlus/nginxDeployments/wafPolicies,conformance,,no Upjet resource,,,,,,,,
 notificationhubs.azure.hfl.dev/NamespacesPrivateEndpointConnection,Microsoft.NotificationHubs/namespaces/privateEndpointConnections,conformance,,no Upjet resource,,,,,,,,
 operationalinsights.azure.hfl.dev/Cluster,Microsoft.OperationalInsights/clusters,conformance,azurerm_log_analytics_cluster,false,0,0,0,0,0,0,0,agrees
 operationalinsights.azure.hfl.dev/QueryPack,Microsoft.OperationalInsights/queryPacks,conformance,azurerm_log_analytics_query_pack,true,0,1,0,0,0,1,0,agrees
@@ -639,6 +652,7 @@ powerbidedicated.azure.hfl.dev/Capacity,Microsoft.PowerBIDedicated/capacities,co
 purview.azure.hfl.dev/Account,Microsoft.Purview/accounts,conformance,azurerm_purview_account,true,0,2,0,0,0,1,1,agrees
 purview.azure.hfl.dev/AccountsKafkaConfiguration,Microsoft.Purview/accounts/kafkaConfigurations,conformance,,no Upjet resource,,,,,,,,
 purview.azure.hfl.dev/AccountsPrivateEndpointConnection,Microsoft.Purview/accounts/privateEndpointConnections,conformance,,no Upjet resource,,,,,,,,
+qumulo.azure.hfl.dev/FileSystem,Qumulo.Storage/fileSystems,conformance,azurerm_qumulo_file_system,false,0,0,0,0,0,0,0,agrees
 recoveryservices.azure.hfl.dev/Vault,Microsoft.RecoveryServices/vaults,conformance,azurerm_recovery_services_vault,true,0,1,0,0,0,2,0,agrees
 recoveryservices.azure.hfl.dev/VaultsBackupConfig,Microsoft.RecoveryServices/vaults/backupconfig,conformance,,no Upjet resource,,,,,,,,
 recoveryservices.azure.hfl.dev/VaultsBackupEncryptionConfig,Microsoft.RecoveryServices/vaults/backupEncryptionConfigs,conformance,,no Upjet resource,,,,,,,,

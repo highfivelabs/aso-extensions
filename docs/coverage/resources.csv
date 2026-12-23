@@ -15,10 +15,10 @@ Commvault.ContentStore,Commvault.ContentStore/cloudAccounts/protectionGroups,7,,
 Commvault.ContentStore,Commvault.ContentStore/cloudAccounts/roleMappings,4,,0,,0,4,false,spec_api=2026-09-30,0,0,0,0
 Commvault.ContentStore,Commvault.ContentStore/cloudAccounts/storages,4,,0,,0,4,false,spec_api=2026-09-30,4,0,0,4
 Dell.Storage,Dell.Storage/filesystems,27,,0,,0,27,false,spec_api=2025-03-21,27,0,0,27
-Dynatrace.Observability,Dynatrace.Observability/monitors,27,,0,,0,27,false,spec_api=2024-04-24,23,0,0,23
-Dynatrace.Observability,Dynatrace.Observability/monitors/monitoredSubscriptions,14,,0,,0,14,false,spec_api=2024-04-24,4,0,0,4
-Dynatrace.Observability,Dynatrace.Observability/monitors/singleSignOnConfigurations,4,,0,,0,4,false,spec_api=2024-04-24,4,0,0,4
-Dynatrace.Observability,Dynatrace.Observability/monitors/tagRules,10,,0,,0,10,false,spec_api=2024-04-24,10,0,0,10
+Dynatrace.Observability,Dynatrace.Observability/monitors,27,,0,dynatrace.azure.hfl.dev/Monitor,27,0,false,spec_api=2024-04-24; ours_api=2024-04-24,23,0,23,0
+Dynatrace.Observability,Dynatrace.Observability/monitors/monitoredSubscriptions,14,,0,dynatrace.azure.hfl.dev/MonitorsMonitoredSubscription,12,2,false,spec_api=2024-04-24; ours_api=2024-04-24,4,0,2,2
+Dynatrace.Observability,Dynatrace.Observability/monitors/singleSignOnConfigurations,4,,0,dynatrace.azure.hfl.dev/MonitorsSingleSignOnConfiguration,4,0,false,spec_api=2024-04-24; ours_api=2024-04-24,4,0,4,0
+Dynatrace.Observability,Dynatrace.Observability/monitors/tagRules,10,,0,dynatrace.azure.hfl.dev/MonitorsTagRule,10,0,false,spec_api=2024-04-24; ours_api=2024-04-24,10,0,10,0
 GitHub.Network,GitHub.Network/networkSettings,4,,0,,0,4,false,spec_api=2024-04-02,4,0,0,4
 Informatica.DataManagement,Informatica.DataManagement/organizations,27,,0,,0,27,false,spec_api=2025-11-27,27,0,0,27
 Informatica.DataManagement,Informatica.DataManagement/organizations/serverlessRuntimes,38,,0,,0,38,false,spec_api=2025-11-27,32,0,0,32
@@ -796,10 +796,10 @@ Microsoft.Databricks,Microsoft.Databricks/workspaces/privateEndpointConnections,
 Microsoft.Databricks,Microsoft.Databricks/workspaces/virtualNetworkPeerings,8,,0,databricks.azure.hfl.dev/WorkspacesVirtualNetworkPeering,8,0,false,spec_api=2026-01-01; ours_api=2026-01-01,8,0,8,0
 Microsoft.DataCatalog,Microsoft.DataCatalog/catalogs,11,,0,,0,11,false,spec_api=2016-03-30,11,0,0,11
 Microsoft.Datadog,Microsoft.Datadog/agreements,8,,0,,0,8,false,spec_api=2025-06-11,8,0,0,8
-Microsoft.Datadog,Microsoft.Datadog/monitors,18,,0,,0,18,false,spec_api=2025-06-11,18,0,0,18
-Microsoft.Datadog,Microsoft.Datadog/monitors/monitoredSubscriptions,19,,0,,0,19,false,spec_api=2025-06-11,4,0,0,4
-Microsoft.Datadog,Microsoft.Datadog/monitors/singleSignOnConfigurations,2,,0,,0,2,false,spec_api=2025-06-11,2,0,0,2
-Microsoft.Datadog,Microsoft.Datadog/monitors/tagRules,15,,0,,0,15,false,spec_api=2025-06-11,15,0,0,15
+Microsoft.Datadog,Microsoft.Datadog/monitors,18,,0,datadog.azure.hfl.dev/Monitor,18,0,false,spec_api=2025-06-11; ours_api=2025-06-11,18,0,18,0
+Microsoft.Datadog,Microsoft.Datadog/monitors/monitoredSubscriptions,19,,0,datadog.azure.hfl.dev/MonitorsMonitoredSubscription,17,2,false,spec_api=2025-06-11; ours_api=2025-06-11,4,0,2,2
+Microsoft.Datadog,Microsoft.Datadog/monitors/singleSignOnConfigurations,2,,0,datadog.azure.hfl.dev/MonitorsSingleSignOnConfiguration,2,0,false,spec_api=2025-06-11; ours_api=2025-06-11,2,0,2,0
+Microsoft.Datadog,Microsoft.Datadog/monitors/tagRules,15,,0,datadog.azure.hfl.dev/MonitorsTagRule,15,0,false,spec_api=2025-06-11; ours_api=2025-06-11,15,0,15,0
 Microsoft.DataFactory,Microsoft.DataFactory/factories,26,datafactory.azure.com/Factory,25,,0,1,false,spec_api=2018-06-01; official_api=2018-06-01,26,25,0,1
 Microsoft.DataFactory,Microsoft.DataFactory/factories/adfcdcs,52,,0,datafactory.azure.hfl.dev/FactoriesAdfcdc,51,1,false,spec_api=2018-06-01; ours_api=2018-06-01,39,0,38,1
 Microsoft.DataFactory,Microsoft.DataFactory/factories/credentials,5,,0,datafactory.azure.hfl.dev/FactoriesCredential,3,2,false,spec_api=2018-06-01; ours_api=2018-06-01,5,0,3,2
@@ -2391,11 +2391,11 @@ Napster.CompanionAPI,Napster.CompanionAPI/organizations,23,,0,,0,23,false,spec_a
 NewRelic.Observability,NewRelic.Observability/monitors,27,,0,,0,27,false,spec_api=2026-06-01,27,0,0,27
 NewRelic.Observability,NewRelic.Observability/monitors/monitoredSubscriptions,15,,0,,0,15,false,spec_api=2026-06-01,4,0,0,4
 NewRelic.Observability,NewRelic.Observability/monitors/tagRules,11,,0,,0,11,false,spec_api=2026-06-01,11,0,0,11
-Nginx.NginxPlus,Nginx.NginxPlus/nginxDeployments,20,,0,,0,20,false,spec_api=2025-11-01,20,0,0,20
-Nginx.NginxPlus,Nginx.NginxPlus/nginxDeployments/apiKeys,2,,0,,0,2,false,spec_api=2025-11-01,2,0,0,2
-Nginx.NginxPlus,Nginx.NginxPlus/nginxDeployments/certificates,6,,0,,0,6,false,spec_api=2025-11-01,6,0,0,6
-Nginx.NginxPlus,Nginx.NginxPlus/nginxDeployments/configurations,8,,0,,0,8,false,spec_api=2025-11-01,8,0,0,8
-Nginx.NginxPlus,Nginx.NginxPlus/nginxDeployments/wafPolicies,2,,0,,0,2,false,spec_api=2025-11-01,2,0,0,2
+Nginx.NginxPlus,Nginx.NginxPlus/nginxDeployments,20,,0,nginx.azure.hfl.dev/NginxDeployment,16,4,false,spec_api=2025-11-01; ours_api=2025-11-01,20,0,16,4
+Nginx.NginxPlus,Nginx.NginxPlus/nginxDeployments/apiKeys,2,,0,nginx.azure.hfl.dev/NginxDeploymentsApiKey,2,0,false,spec_api=2025-11-01; ours_api=2025-11-01,2,0,2,0
+Nginx.NginxPlus,Nginx.NginxPlus/nginxDeployments/certificates,6,,0,nginx.azure.hfl.dev/NginxDeploymentsCertificate,4,2,false,spec_api=2025-11-01; ours_api=2025-11-01,6,0,4,2
+Nginx.NginxPlus,Nginx.NginxPlus/nginxDeployments/configurations,8,,0,nginx.azure.hfl.dev/NginxDeploymentsConfiguration,8,0,false,spec_api=2025-11-01; ours_api=2025-11-01,8,0,8,0
+Nginx.NginxPlus,Nginx.NginxPlus/nginxDeployments/wafPolicies,2,,0,nginx.azure.hfl.dev/NginxDeploymentsWafPolicy,2,0,false,spec_api=2025-11-01; ours_api=2025-11-01,2,0,2,0
 Oracle.Database,Oracle.Database/autonomousDatabases,59,,0,,0,59,false,spec_api=2026-06-01,59,0,0,59
 Oracle.Database,Oracle.Database/autonomousDatabases/autonomousDatabaseBackups,2,,0,,0,2,false,spec_api=2026-06-01,2,0,0,2
 Oracle.Database,Oracle.Database/cloudExadataInfrastructures,24,,0,,0,24,false,spec_api=2026-06-01,24,0,0,24
@@ -2426,5 +2426,5 @@ PaloAltoNetworks.Cloudngfw,PaloAltoNetworks.Cloudngfw/localRulestacks/prefixlist
 Pinecone.VectorDb,Pinecone.VectorDb/organizations,22,,0,,0,22,false,spec_api=2024-10-22-preview; spec-preview-only,22,0,0,22
 PureStorage.Block,PureStorage.Block/reservations,21,,0,,0,21,false,spec_api=2024-11-01,21,0,0,21
 PureStorage.Block,PureStorage.Block/storagePools,9,,0,,0,9,false,spec_api=2024-11-01,9,0,0,9
-Qumulo.Storage,Qumulo.Storage/fileSystems,17,,0,,0,17,false,spec_api=2026-04-16,17,0,0,17
+Qumulo.Storage,Qumulo.Storage/fileSystems,17,,0,qumulo.azure.hfl.dev/FileSystem,17,0,false,spec_api=2026-04-16; ours_api=2026-04-16,17,0,17,0
 SplitIO.Experimentation,SplitIO.Experimentation/experimentationWorkspaces,14,,0,,0,14,false,spec_api=2024-07-01-preview; spec-preview-only,14,0,0,14
