@@ -46,6 +46,18 @@ typeFilters:
     group: apimanagement
     because: every other version is left alone (ASO has the service and most of its children)
 typeTransformers:
+  - group: apimanagement
+    version: v20261101
+    name: AiGatewayOpenTelemetryConfiguration_STATUS
+    property: Headers
+    remove: true
+    because: may hold a credential, read from a Secret; not shown in the status
+  - group: apimanagement
+    version: v20261101
+    name: AiGatewayTelemetryCredentials_STATUS
+    property: Headers
+    remove: true
+    because: may hold a credential, read from a Secret; not shown in the status
   - name: Service_IdentityProvider_Name_Spec
     group: apimanagement
     version: v20240501
