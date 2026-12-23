@@ -45,3 +45,12 @@ groupModelConfiguration:
     ActionGroup:
       ActionGroupId:
         $referenceType: arm # ASO's ActionGroup
+    AlertRuleProperties:
+      Scopes:
+        $referenceType: arm # subscriptions, or what is in them
+    AlertRuleLeafCondition:
+      Field:
+        $referenceType: simple # a name such as resourceId
+    AlertRuleAnyOfOrLeafCondition:
+      Field:
+        $referenceType: simple # a name such as resourceId
