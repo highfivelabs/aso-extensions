@@ -12,6 +12,13 @@ typeFilters:
   - action: prune
     group: servicefabric
     because: every other version is left alone
+typeTransformers:
+  - group: servicefabric
+    version: v20210601
+    name: Cluster_Spec;Clusters_ApplicationType_Spec;Clusters_ApplicationTypes_Version_Spec;Clusters_Application_Spec;Clusters_Applications_Service_Spec
+    property: SystemData
+    remove: true
+    because: set by Azure; should be marked readOnly
 groupModelConfiguration:
   2021-06-01:
     Cluster:

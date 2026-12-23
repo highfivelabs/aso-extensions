@@ -11,6 +11,13 @@ typeFilters:
   - action: prune
     group: devopsinfrastructure
     because: every other version is left alone
+typeTransformers:
+  - group: devopsinfrastructure
+    version: v20260602
+    name: PoolProperties
+    property: ProvisioningState
+    remove: true
+    because: set by Azure; should be marked readOnly
 groupModelConfiguration:
   2026-06-02:
     Pool:
