@@ -30,6 +30,12 @@ typeTransformers:
     property: Dependencies
     remove: true
     because: a dependency holds its own dependencies, a nesting a CRD cannot have; the status shows the first level
+  - group: edge
+    version: v20260601
+    name: StageMap_STATUS
+    property: ChildStages
+    remove: true
+    because: a stage holds its own child stages, a nesting a CRD cannot have; the status shows the first level
 groupModelConfiguration:
   2026-06-01:
     Configuration:
