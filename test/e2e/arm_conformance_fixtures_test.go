@@ -1046,6 +1046,18 @@ func init() {
 			"endpointType": "AzureStorageBlobContainer", "blobContainerName": "files",
 			"storageAccountResourceReference": armRef(c.add(c.in("Microsoft.Storage/storageAccounts/files")))}}}
 	}}
+	// A Data Share data set, and the mapping of one received, are one of a
+	// dozen kinds; these are a blob (f109).
+	for kind, blob := range map[string]string{"AccountsSharesDataSet": "blobDataSet", "AccountsShareSubscriptionsDataSetMapping": "blobDataSetMapping"} {
+		f["datashare.azure.hfl.dev/"+kind] = conformanceFixture{spec: func(c *conformanceContext) map[string]any {
+			body := map[string]any{"kind": "Blob", "containerName": "files", "filePath": "one.csv",
+				"resourceGroup": "files", "storageAccountName": "files", "subscriptionId": subID}
+			if blob == "blobDataSetMapping" {
+				body["dataSetId"] = "00000000-0000-0000-0000-0000000000d5"
+			}
+			return map[string]any{blob: body}
+		}}
+	}
 	for k, v := range f {
 		conformanceFixtures[k] = v
 	}
