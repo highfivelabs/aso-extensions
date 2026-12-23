@@ -144,7 +144,8 @@ type conformanceFixture struct {
 	// so), so the change of tags is not checked.
 	keeps bool
 	// propertyTags: the kind's tags are in the resource's properties, not
-	// beside them (Dev Center's catalogs and schedules).
+	// beside them (Dev Center's catalogs and schedules, Device
+	// Registry's schemas).
 	propertyTags bool
 	// coveredBy names the test in test/e2e that runs the kind instead,
 	// for a kind whose smallest valid object is a graph of other kinds

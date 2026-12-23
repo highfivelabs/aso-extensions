@@ -1032,6 +1032,8 @@ func init() {
 	for _, kind := range []string{"DevCentersCatalog", "ProjectsCatalog", "ProjectsPoolsSchedule"} {
 		f["devcenter.azure.hfl.dev/"+kind] = conformanceFixture{propertyTags: true}
 	}
+	// Device Registry's schemas (f125).
+	f["deviceregistry.azure.hfl.dev/SchemaRegistriesSchema"] = conformanceFixture{propertyTags: true}
 	// Chaos Studio: a selector is one of two shapes, so the smallest spec
 	// has neither; this is one shutdown of one machine (f105).
 	f["chaos.azure.hfl.dev/Experiment"] = conformanceFixture{spec: func(c *conformanceContext) map[string]any {
