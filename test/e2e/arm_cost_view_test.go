@@ -35,7 +35,7 @@ func TestCostView(t *testing.T) {
 			DisplayName: ptr("By service"),
 			Query: &costmanagement.ReportConfigDefinition{
 				Type: ptr(costmanagement.ReportType_Usage), Timeframe: ptr(costmanagement.ReportTimeframeType_MonthToDate),
-				DataSet: &costmanagement.ReportConfigDataset{Filter: &costmanagement.ReportConfigFilter{And: apiextensionsv1.JSON{Raw: []byte(
+				DataSet: &costmanagement.ReportConfigDataset{Filter: &costmanagement.ReportConfigFilter{And: &apiextensionsv1.JSON{Raw: []byte(
 					`[{"tags":{"name":"env","operator":"In","values":["prod"]}},` +
 						`{"or":[{"dimensions":{"name":"ServiceName","operator":"In","values":["Storage"]}},{"dimensions":{"name":"ServiceName","operator":"In","values":["Bandwidth"]}}]}]`)}}},
 			},
@@ -53,6 +53,9 @@ func TestCostView(t *testing.T) {
 		and, _ := filter["and"].([]any)
 		if len(and) != 2 {
 			return fmt.Errorf("filter: %v", filter)
+		}
+		if _, set := filter["or"]; set {
+			return fmt.Errorf("an unset \"or\" was sent: %v", filter)
 		}
 		if or, _ := and[1].(map[string]any)["or"].([]any); len(or) != 2 {
 			return fmt.Errorf("the nested filter: %v", and[1])

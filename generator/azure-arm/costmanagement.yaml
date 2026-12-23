@@ -64,6 +64,7 @@ typeTransformers:
     property: And;Or
     target:
       name: any
+      optional: true # else an unset one goes to Azure as null
     because: a filter nests itself, which a CRD's schema cannot say; a list of filters, as free-form JSON, checked by Azure
   - group: costmanagement
     name: ExportRunProperties_STATUS
