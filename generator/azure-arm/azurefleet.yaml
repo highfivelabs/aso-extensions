@@ -1,0 +1,75 @@
+# Azure Compute Fleet (Microsoft.AzureFleet, 2026-08-01, the newest stable
+# version): a fleet of Spot and standard machines of mixed sizes. Azure Service
+# Operator has none of it (docs/plan.md f114). 
+# Owned by a resource group.
+typeFilters:
+  - action: include
+    group: azurefleet
+    version: v20260801
+    because: the newest stable version
+  - action: prune
+    group: azurefleet
+    because: every other version is left alone
+typeTransformers:
+  - group: azurefleet
+    version: v20260801
+    name: VirtualMachineScaleSetExtensionProperties
+    property: ProtectedSettings
+    target:
+      map:
+        key:
+          name: string
+        value:
+          name: string
+    because: a credential, read from a Secret, as ASO has a scale set extension's
+  - group: azurefleet
+    version: v20260801
+    name: VirtualMachineScaleSetExtensionProperties_STATUS
+    property: ProtectedSettings
+    remove: true
+    because: a credential; not shown in the status
+  - group: azurefleet
+    version: v20260801
+    name: VirtualMachineScaleSetOSProfile_STATUS
+    property: AdminPassword
+    remove: true
+    because: a credential; not shown in the status
+  - group: azurefleet
+    version: v20260801
+    name: VirtualMachineScaleSetOSProfile_STATUS
+    property: CustomData
+    remove: true
+    because: a credential; not shown in the status
+  - group: azurefleet
+    version: v20260801
+    name: AdditionalUnattendContent_STATUS
+    property: Content
+    remove: true
+    because: a credential; not shown in the status
+groupModelConfiguration:
+  2026-08-01:
+    Fleet:
+      $exportAs: Fleet
+      $supportedFrom: v0.1.0
+    AdditionalUnattendContent:
+      Content:
+        $importSecretMode: required # may hold a password (the AutoLogon setting)
+    VirtualMachineScaleSetExtensionProperties:
+      ProtectedSettings:
+        $importSecretMode: required # an extension's credentials
+    VirtualMachineScaleSetOSProfile:
+      AdminPassword:
+        $importSecretMode: required # the administrator's password
+      CustomData:
+        $importSecretMode: required # may hold a credential, as in ASO
+    ImageReference:
+      SharedGalleryImageId:
+        $referenceType: simple # a shared gallery image's unique ID, not an ARM ID
+      CommunityGalleryImageId:
+        $referenceType: simple # a community gallery image's unique ID, not an ARM ID
+    SecurityPostureReference:
+      Id:
+        $referenceType: simple # a path in a community gallery, not an ARM ID
+    KeyVaultSecretReference:
+      SecretUrl:
+        $importSecretMode: never # the URL of a Key Vault secret, not the secret

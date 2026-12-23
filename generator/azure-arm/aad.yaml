@@ -1,0 +1,77 @@
+# Microsoft Entra Domain Services (Microsoft.AAD, 2022-12-01, the newest stable
+# version): a managed domain and its organizational units. Azure Service
+# Operator has none of it (docs/plan.md f114). 
+# Owned by a resource group and our DomainService.
+typeFilters:
+  - action: include
+    group: aad
+    version: v20221201
+    because: the newest stable version
+  - action: prune
+    group: aad
+    because: every other version is left alone
+typeTransformers:
+  - group: aad
+    version: v20221201
+    name: LdapsSettings_STATUS
+    property: PfxCertificate
+    remove: true
+    because: a credential; not shown in the status
+  - group: aad
+    version: v20221201
+    name: LdapsSettings_STATUS
+    property: PfxCertificatePassword
+    remove: true
+    because: a credential; not shown in the status
+  - group: aad
+    version: v20221201
+    name: ForestTrust_STATUS
+    property: TrustPassword
+    remove: true
+    because: a credential; not shown in the status
+  - group: aad
+    version: v20221201
+    name: ContainerAccount_STATUS
+    property: Password
+    remove: true
+    because: a credential; not shown in the status
+  - group: aad
+    version: v20221201
+    name: DomainService_Spec
+    property: Etag
+    remove: true
+    because: Azure makes it; its file does not mark it read-only
+  - group: aad
+    version: v20221201
+    name: DomainService_Spec
+    property: SystemData
+    remove: true
+    because: set by Azure; should be marked readOnly
+  - group: aad
+    version: v20221201
+    name: DomainServiceProperties
+    property: ConfigDiagnostics
+    remove: true
+    because: the result of a check Azure runs; Azure makes it; its file does not mark it read-only
+groupModelConfiguration:
+  2022-12-01:
+    DomainService:
+      $exportAs: DomainService
+      $supportedFrom: v0.1.0
+    DomainServices_OuContainer:
+      $exportAs: DomainServicesOuContainer
+      $supportedFrom: v0.1.0
+    ReplicaSet:
+      SubnetId:
+        $referenceType: arm # the subnet the domain controllers are in (ASO's VirtualNetworksSubnet)
+    LdapsSettings:
+      PfxCertificate:
+        $importSecretMode: required # the certificate with its private key
+      PfxCertificatePassword:
+        $importSecretMode: required # its password
+    ForestTrust:
+      TrustPassword:
+        $importSecretMode: required # the password both sides of the trust share
+    ContainerAccount:
+      Password:
+        $importSecretMode: required # the account's password

@@ -1,0 +1,44 @@
+# Azure VM Image Builder (Microsoft.VirtualMachineImages, 2025-10-01, the newest
+# stable version): image templates and their triggers. Azure Service
+# Operator has none of it (docs/plan.md f114). 
+# Owned by a resource group and our ImageTemplate. Making a template builds no
+# image unless its autoRun is on or a trigger fires: a build is the run action.
+typeFilters:
+  - action: include
+    group: virtualmachineimages
+    version: v20251001
+    because: the newest stable version
+  - action: prune
+    group: virtualmachineimages
+    because: every other version is left alone
+groupModelConfiguration:
+  2025-10-01:
+    ImageTemplate:
+      $exportAs: ImageTemplate
+      $supportedFrom: v0.1.0
+    ImageTemplates_Trigger:
+      $exportAs: ImageTemplatesTrigger
+      $supportedFrom: v0.1.0
+    ImageTemplateManagedImageDistributor:
+      ImageId:
+        $referenceType: arm # the managed image to write
+    ImageTemplateManagedImageSource:
+      ImageId:
+        $referenceType: arm # the managed image to start from
+    ImageTemplateSharedImageDistributor:
+      GalleryImageId:
+        $referenceType: arm # the gallery image to add a version to
+    ImageTemplateSharedImageVersionSource:
+      ImageVersionId:
+        $referenceType: arm # the gallery image version to start from (the last part may be latest)
+    ImageTemplateProperties:
+      StagingResourceGroup:
+        $referenceType: arm # the resource group to build in
+    ImageTemplateVmProfile:
+      UserAssignedIdentities:
+        $referenceType: arm # identities of the machine that builds
+    VirtualNetworkConfig:
+      SubnetId:
+        $referenceType: arm # the subnet to build in
+      ContainerInstanceSubnetId:
+        $referenceType: arm # the subnet of an isolated build

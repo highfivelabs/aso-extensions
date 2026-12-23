@@ -1,0 +1,45 @@
+# Application Gateway for Containers (Microsoft.ServiceNetworking, 2026-03-01,
+# the newest stable version): a traffic controller, its associations,
+# frontends, security policies and private endpoint connections. Azure Service
+# Operator has none of it (docs/plan.md f114). 
+# Owned by a resource group and our TrafficController.
+typeFilters:
+  - action: include
+    group: servicenetworking
+    version: v20260301
+    because: the newest stable version
+  - action: prune
+    group: servicenetworking
+    because: every other version is left alone
+groupModelConfiguration:
+  2026-03-01:
+    TrafficController:
+      $exportAs: TrafficController
+      $supportedFrom: v0.1.0
+    TrafficControllers_Association:
+      $exportAs: TrafficControllersAssociation
+      $supportedFrom: v0.1.0
+    TrafficControllers_Frontend:
+      $exportAs: TrafficControllersFrontend
+      $supportedFrom: v0.1.0
+    TrafficControllers_PrivateEndpointConnection:
+      $exportAs: TrafficControllersPrivateEndpointConnection
+      $supportedFrom: v0.1.0
+    TrafficControllers_SecurityPolicy:
+      $exportAs: TrafficControllersSecurityPolicy
+      $supportedFrom: v0.1.0
+    AssociationSubnet:
+      Id:
+        $referenceType: arm # the subnet the controller's proxies are in (ASO's VirtualNetworksSubnet)
+    FrontendAssociation:
+      Id:
+        $referenceType: arm # our TrafficControllersAssociation
+    IpAccessRulesSecurityPolicy:
+      Id:
+        $referenceType: arm # our TrafficControllersSecurityPolicy
+    WafPolicy:
+      Id:
+        $referenceType: arm # a web application firewall policy (Microsoft.Network's)
+    WafSecurityPolicy:
+      Id:
+        $referenceType: arm # our TrafficControllersSecurityPolicy

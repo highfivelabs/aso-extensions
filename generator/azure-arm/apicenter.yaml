@@ -1,0 +1,46 @@
+# Azure API Center (Microsoft.ApiCenter, 2024-03-01, the newest stable version):
+# a service, its metadata schemas and workspaces, and the environments, APIs,
+# versions, definitions and deployments in a workspace. Azure Service
+# Operator has none of it (docs/plan.md f114). 
+# Owned by a resource group, our Service, ServicesWorkspace and what
+# is under it. A service comes with the workspace default, which a
+# ServicesWorkspace with azureName default takes over.
+typeFilters:
+  - action: include
+    group: apicenter
+    version: v20240301
+    because: the newest stable version
+  - action: prune
+    group: apicenter
+    because: every other version is left alone
+groupModelConfiguration:
+  2024-03-01:
+    Service:
+      $exportAs: Service
+      $supportedFrom: v0.1.0
+    Services_MetadataSchema:
+      $exportAs: ServicesMetadataSchema
+      $supportedFrom: v0.1.0
+    Services_Workspace:
+      $exportAs: ServicesWorkspace
+      $supportedFrom: v0.1.0
+    Services_Workspaces_Api:
+      $exportAs: ServicesWorkspacesApi
+      $supportedFrom: v0.1.0
+    Services_Workspaces_Apis_Deployment:
+      $exportAs: ServicesWorkspacesApisDeployment
+      $supportedFrom: v0.1.0
+    Services_Workspaces_Apis_Version:
+      $exportAs: ServicesWorkspacesApisVersion
+      $supportedFrom: v0.1.0
+    Services_Workspaces_Apis_Versions_Definition:
+      $exportAs: ServicesWorkspacesApisVersionsDefinition
+      $supportedFrom: v0.1.0
+    Services_Workspaces_Environment:
+      $exportAs: ServicesWorkspacesEnvironment
+      $supportedFrom: v0.1.0
+    DeploymentProperties:
+      EnvironmentId:
+        $referenceType: simple # a path within the service (/workspaces/default/environments/prod), not an ARM ID
+      DefinitionId:
+        $referenceType: simple # the same, of a definition

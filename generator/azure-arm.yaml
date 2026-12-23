@@ -92,6 +92,12 @@ imports:
   dynatrace: azure-arm/dynatrace.yaml
   nginx: azure-arm/nginx.yaml
   qumulo: azure-arm/qumulo.yaml
+  aad: azure-arm/aad.yaml
+  apicenter: azure-arm/apicenter.yaml
+  azurefleet: azure-arm/azurefleet.yaml
+  kubernetes: azure-arm/kubernetes.yaml
+  servicenetworking: azure-arm/servicenetworking.yaml
+  virtualmachineimages: azure-arm/virtualmachineimages.yaml
   loadtestservice: azure-arm/loadtestservice.yaml
   notificationhubs: azure-arm/notificationhubs.yaml
   datafactory: azure-arm/datafactory.yaml

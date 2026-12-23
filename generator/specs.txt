@@ -104,3 +104,9 @@ specification/datadog
 specification/dynatrace
 specification/liftrqumulo
 specification/nginx
+specification/apicenter
+specification/azurefleet
+specification/domainservices
+specification/hybridkubernetes
+specification/imagebuilder
+specification/servicenetworking
