@@ -764,7 +764,7 @@ typeTransformers:
     because: a credential; not shown in the status
   - group: network
     version: v20260301
-    name: ApplicationGateways_PrivateEndpointConnection_Spec;VpnServerConfigurations_ConfigurationPolicyGroup_Spec;ExpressRouteCrossConnections_Peering_Spec;ExpressRouteCrossConnection_Spec
+    name: ApplicationGateways_PrivateEndpointConnection_Spec;PrivateLinkServices_PrivateEndpointConnection_Spec;VpnGateways_VpnConnections_VpnLinkConnections_SharedKey_Spec;VpnServerConfigurations_ConfigurationPolicyGroup_Spec;ExpressRouteCrossConnections_Peering_Spec;ExpressRouteCrossConnection_Spec
     property: Id
     remove: true
     because: the resource's own ARM ID, which Azure sets
