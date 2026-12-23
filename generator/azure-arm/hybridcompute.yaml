@@ -98,9 +98,6 @@ groupModelConfiguration:
     LicenseProperties:
       TenantId:
         $referenceType: simple # a Microsoft Entra tenant ID
-    LicenseProfileMachineInstanceViewEsuProperties:
-      AssignedLicense:
-        $referenceType: arm # the extended security update license (our License)
     MachineExtensionProperties:
       ProtectedSettings:
         $importSecretMode: required # an extension's credentials
