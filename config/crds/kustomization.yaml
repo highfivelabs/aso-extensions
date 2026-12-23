@@ -277,6 +277,14 @@ resources:
 - datafactory.azure.hfl.dev_factoriestriggers.yaml
 - dataprotection.azure.hfl.dev_backupvaultsbackupresourceguardproxies.yaml
 - dataprotection.azure.hfl.dev_resourceguards.yaml
+- datashare.azure.hfl.dev_accounts.yaml
+- datashare.azure.hfl.dev_accountsshares.yaml
+- datashare.azure.hfl.dev_accountssharesdatasets.yaml
+- datashare.azure.hfl.dev_accountssharesinvitations.yaml
+- datashare.azure.hfl.dev_accountssharessynchronizationsettings.yaml
+- datashare.azure.hfl.dev_accountssharesubscriptions.yaml
+- datashare.azure.hfl.dev_accountssharesubscriptionsdatasetmappings.yaml
+- datashare.azure.hfl.dev_accountssharesubscriptionstriggers.yaml
 - dbformysql.azure.hfl.dev_flexibleserversadvancedthreatprotectionsettings.yaml
 - dbformysql.azure.hfl.dev_flexibleserversprivateendpointconnections.yaml
 - dbforpostgresql.azure.hfl.dev_flexibleserversprivateendpointconnections.yaml
@@ -314,6 +322,9 @@ resources:
 - devices.azure.hfl.dev_provisioningservices.yaml
 - devices.azure.hfl.dev_provisioningservicescertificates.yaml
 - devices.azure.hfl.dev_provisioningservicesprivateendpointconnections.yaml
+- deviceupdate.azure.hfl.dev_accounts.yaml
+- deviceupdate.azure.hfl.dev_accountsinstances.yaml
+- deviceupdate.azure.hfl.dev_accountsprivateendpointconnections.yaml
 - devtestlab.azure.hfl.dev_labs.yaml
 - devtestlab.azure.hfl.dev_labsartifactsources.yaml
 - devtestlab.azure.hfl.dev_labscosts.yaml
@@ -733,6 +744,9 @@ resources:
 - signalrservice.azure.hfl.dev_webpubsubreplicassharedprivatelinkresources.yaml
 - signalrservice.azure.hfl.dev_webpubsubs.yaml
 - signalrservice.azure.hfl.dev_webpubsubsharedprivatelinkresources.yaml
+- solutions.azure.hfl.dev_applicationdefinitions.yaml
+- solutions.azure.hfl.dev_applications.yaml
+- solutions.azure.hfl.dev_jitrequests.yaml
 - sql.azure.hfl.dev_instancepools.yaml
 - sql.azure.hfl.dev_managedinstancesadministrators.yaml
 - sql.azure.hfl.dev_managedinstancesadvancedthreatprotectionsettings.yaml

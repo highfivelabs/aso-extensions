@@ -843,14 +843,14 @@ Microsoft.DataReplication,Microsoft.DataReplication/replicationVaults/privateEnd
 Microsoft.DataReplication,Microsoft.DataReplication/replicationVaults/protectedItems,45,,0,,0,45,false,spec_api=2026-05-01,45,0,0,45
 Microsoft.DataReplication,Microsoft.DataReplication/replicationVaults/replicationExtensions,6,,0,,0,6,false,spec_api=2026-05-01,6,0,0,6
 Microsoft.DataReplication,Microsoft.DataReplication/replicationVaults/replicationPolicies,4,,0,,0,4,false,spec_api=2026-05-01,4,0,0,4
-Microsoft.DataShare,Microsoft.DataShare/accounts,4,,0,,0,4,false,spec_api=2021-08-01,4,0,0,4
-Microsoft.DataShare,Microsoft.DataShare/accounts/shares,3,,0,,0,3,false,spec_api=2021-08-01,3,0,0,3
-Microsoft.DataShare,Microsoft.DataShare/accounts/shares/dataSets,6,,0,,0,6,false,spec_api=2021-08-01,6,0,0,6
-Microsoft.DataShare,Microsoft.DataShare/accounts/shares/invitations,4,,0,,0,4,false,spec_api=2021-08-01,4,0,0,4
-Microsoft.DataShare,Microsoft.DataShare/accounts/shares/synchronizationSettings,3,,0,,0,3,false,spec_api=2021-08-01,3,0,0,3
-Microsoft.DataShare,Microsoft.DataShare/accounts/shareSubscriptions,3,,0,,0,3,false,spec_api=2021-08-01,3,0,0,3
-Microsoft.DataShare,Microsoft.DataShare/accounts/shareSubscriptions/dataSetMappings,8,,0,,0,8,false,spec_api=2021-08-01,8,0,0,8
-Microsoft.DataShare,Microsoft.DataShare/accounts/shareSubscriptions/triggers,4,,0,,0,4,false,spec_api=2021-08-01,4,0,0,4
+Microsoft.DataShare,Microsoft.DataShare/accounts,4,,0,datashare.azure.hfl.dev/Account,3,1,false,spec_api=2021-08-01; ours_api=2021-08-01,4,0,3,1
+Microsoft.DataShare,Microsoft.DataShare/accounts/shares,3,,0,datashare.azure.hfl.dev/AccountsShare,3,0,false,spec_api=2021-08-01; ours_api=2021-08-01,3,0,3,0
+Microsoft.DataShare,Microsoft.DataShare/accounts/shares/dataSets,6,,0,datashare.azure.hfl.dev/AccountsSharesDataSet,0,6,false,spec_api=2021-08-01; ours_api=2021-08-01,6,0,0,6
+Microsoft.DataShare,Microsoft.DataShare/accounts/shares/invitations,4,,0,datashare.azure.hfl.dev/AccountsSharesInvitation,4,0,false,spec_api=2021-08-01; ours_api=2021-08-01,4,0,4,0
+Microsoft.DataShare,Microsoft.DataShare/accounts/shares/synchronizationSettings,3,,0,datashare.azure.hfl.dev/AccountsSharesSynchronizationSetting,3,0,false,spec_api=2021-08-01; ours_api=2021-08-01,3,0,3,0
+Microsoft.DataShare,Microsoft.DataShare/accounts/shareSubscriptions,3,,0,datashare.azure.hfl.dev/AccountsShareSubscription,3,0,false,spec_api=2021-08-01; ours_api=2021-08-01,3,0,3,0
+Microsoft.DataShare,Microsoft.DataShare/accounts/shareSubscriptions/dataSetMappings,8,,0,datashare.azure.hfl.dev/AccountsShareSubscriptionsDataSetMapping,0,8,false,spec_api=2021-08-01; ours_api=2021-08-01,8,0,0,8
+Microsoft.DataShare,Microsoft.DataShare/accounts/shareSubscriptions/triggers,4,,0,datashare.azure.hfl.dev/AccountsShareSubscriptionsTrigger,4,0,false,spec_api=2021-08-01; ours_api=2021-08-01,4,0,4,0
 Microsoft.DBforMariaDB,Microsoft.DBforMariaDB/servers,20,,0,,0,20,false,spec_api=2018-06-01,20,0,0,20
 Microsoft.DBforMariaDB,Microsoft.DBforMariaDB/servers/configurations,2,,0,,0,2,false,spec_api=2018-06-01,2,0,0,2
 Microsoft.DBforMariaDB,Microsoft.DBforMariaDB/servers/databases,2,,0,,0,2,false,spec_api=2018-06-01,2,0,0,2
@@ -950,10 +950,10 @@ Microsoft.Devices,Microsoft.Devices/iotHubs/privateEndpointConnections,4,,0,devi
 Microsoft.Devices,Microsoft.Devices/provisioningServices,35,,0,devices.azure.hfl.dev/ProvisioningService,26,9,false,spec_api=2026-11-01; ours_api=2026-11-01; embedded-child=Microsoft.Devices/provisioningServices/privateEndpointConnections:4,31,0,26,5
 Microsoft.Devices,Microsoft.Devices/provisioningServices/certificates,2,,0,devices.azure.hfl.dev/ProvisioningServicesCertificate,2,0,false,spec_api=2026-11-01; ours_api=2026-11-01,2,0,2,0
 Microsoft.Devices,Microsoft.Devices/provisioningServices/privateEndpointConnections,4,,0,devices.azure.hfl.dev/ProvisioningServicesPrivateEndpointConnection,3,1,false,spec_api=2026-11-01; ours_api=2026-11-01,4,0,3,1
-Microsoft.DeviceUpdate,Microsoft.DeviceUpdate/accounts,13,,0,,0,13,false,spec_api=2023-07-01; embedded-child=Microsoft.DeviceUpdate/accounts/privateEndpointConnections:5,8,0,0,8
-Microsoft.DeviceUpdate,Microsoft.DeviceUpdate/accounts/instances,7,,0,,0,7,false,spec_api=2023-07-01,7,0,0,7
+Microsoft.DeviceUpdate,Microsoft.DeviceUpdate/accounts,13,,0,deviceupdate.azure.hfl.dev/Account,8,5,false,spec_api=2023-07-01; ours_api=2023-07-01; embedded-child=Microsoft.DeviceUpdate/accounts/privateEndpointConnections:5,8,0,8,0
+Microsoft.DeviceUpdate,Microsoft.DeviceUpdate/accounts/instances,7,,0,deviceupdate.azure.hfl.dev/AccountsInstance,7,0,false,spec_api=2023-07-01; ours_api=2023-07-01,7,0,7,0
 Microsoft.DeviceUpdate,Microsoft.DeviceUpdate/accounts/privateEndpointConnectionProxies,22,,0,,0,22,false,spec_api=2023-07-01,22,0,0,22
-Microsoft.DeviceUpdate,Microsoft.DeviceUpdate/accounts/privateEndpointConnections,5,,0,,0,5,false,spec_api=2023-07-01,5,0,0,5
+Microsoft.DeviceUpdate,Microsoft.DeviceUpdate/accounts/privateEndpointConnections,5,,0,deviceupdate.azure.hfl.dev/AccountsPrivateEndpointConnection,4,1,false,spec_api=2023-07-01; ours_api=2023-07-01,5,0,4,1
 Microsoft.DeviceUpdate,Microsoft.DeviceUpdate/updateInstances,5,,0,,0,5,false,spec_api=2026-11-02-preview; spec-preview-only,5,0,0,5
 Microsoft.DevOps,Microsoft.DevOps/pipelines,19,,0,,0,19,false,spec_api=2020-07-13-preview; spec-preview-only,13,0,0,13
 Microsoft.DevOpsInfrastructure,Microsoft.DevOpsInfrastructure/pools,52,,0,,0,52,false,spec_api=2026-06-02,52,0,0,52
@@ -2052,9 +2052,9 @@ Microsoft.SignalRService,Microsoft.SignalRService/webPubSub/replicas,7,,0,signal
 Microsoft.SignalRService,Microsoft.SignalRService/webPubSub/replicas/sharedPrivateLinkResources,3,,0,signalrservice.azure.hfl.dev/WebPubSubReplicasSharedPrivateLinkResource,3,0,false,spec_api=2024-03-01; ours_api=2024-03-01,3,0,3,0
 Microsoft.SignalRService,Microsoft.SignalRService/webPubSub/sharedPrivateLinkResources,3,,0,signalrservice.azure.hfl.dev/WebPubSubSharedPrivateLinkResource,3,0,false,spec_api=2024-03-01; ours_api=2024-03-01,0,0,0,0
 Microsoft.SoftwarePlan,Microsoft.SoftwarePlan/hybridUseBenefits,2,,0,,0,2,false,spec_api=2019-12-01,2,0,0,2
-Microsoft.Solutions,Microsoft.Solutions/applicationDefinitions,30,,0,,0,30,false,spec_api=2021-07-01,30,0,0,30
-Microsoft.Solutions,Microsoft.Solutions/applications,26,,0,,0,26,false,spec_api=2021-07-01,20,0,0,20
-Microsoft.Solutions,Microsoft.Solutions/jitRequests,8,,0,,0,8,false,spec_api=2021-07-01,8,0,0,8
+Microsoft.Solutions,Microsoft.Solutions/applicationDefinitions,30,,0,solutions.azure.hfl.dev/ApplicationDefinition,30,0,false,spec_api=2021-07-01; ours_api=2021-07-01,30,0,30,0
+Microsoft.Solutions,Microsoft.Solutions/applications,26,,0,solutions.azure.hfl.dev/Application,26,0,false,spec_api=2021-07-01; ours_api=2021-07-01,20,0,20,0
+Microsoft.Solutions,Microsoft.Solutions/jitRequests,8,,0,solutions.azure.hfl.dev/JitRequest,8,0,false,spec_api=2021-07-01; ours_api=2021-07-01,8,0,8,0
 Microsoft.Sovereign,Microsoft.Sovereign/landingZoneAccounts,5,,0,,0,5,false,spec_api=2025-02-27-preview; spec-preview-only,5,0,0,5
 Microsoft.Sovereign,Microsoft.Sovereign/landingZoneAccounts/landingZoneConfigurations,43,,0,,0,43,false,spec_api=2025-02-27-preview; spec-preview-only,43,0,0,43
 Microsoft.Sovereign,Microsoft.Sovereign/landingZoneAccounts/landingZoneRegistrations,4,,0,,0,4,false,spec_api=2025-02-27-preview; spec-preview-only,4,0,0,4

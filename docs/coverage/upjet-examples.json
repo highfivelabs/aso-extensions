@@ -435,6 +435,39 @@
   ]
  },
  {
+  "group": "datashare.azure.hfl.dev",
+  "version": "v20210801",
+  "kind": "Account",
+  "example": "datashare/v1beta2/account",
+  "at": "examples/datashare/cluster/v1beta2/account.yaml",
+  "slice": "hack/upjet/provider-upjet-azure.json:14588",
+  "spec": {
+   "identity": {
+    "type": "SystemAssigned"
+   }
+  },
+  "dropped": [
+   "location",
+   "tags"
+  ]
+ },
+ {
+  "group": "datashare.azure.hfl.dev",
+  "version": "v20210801",
+  "kind": "AccountsShare",
+  "example": "datashare/v1beta2/datashare",
+  "at": "examples/datashare/cluster/v1beta2/datashare.yaml",
+  "slice": "hack/upjet/provider-upjet-azure.json:14676",
+  "spec": {
+   "description": "example desc",
+   "terms": "example terms"
+  },
+  "dropped": [
+   "kind",
+   "snapshot_schedule"
+  ]
+ },
+ {
   "group": "databricks.azure.hfl.dev",
   "version": "v20260101",
   "kind": "AccessConnector",
@@ -519,6 +552,23 @@
    "fact_data",
    "name",
    "policy_set_name",
+   "tags"
+  ]
+ },
+ {
+  "group": "deviceupdate.azure.hfl.dev",
+  "version": "v20230701",
+  "kind": "Account",
+  "example": "deviceupdate/v1beta2/iothubdeviceupdateaccount",
+  "at": "examples/deviceupdate/cluster/v1beta2/iothubdeviceupdateaccount.yaml",
+  "slice": "hack/upjet/provider-upjet-azure.json:15765",
+  "spec": {
+   "identity": {
+    "type": "SystemAssigned"
+   }
+  },
+  "dropped": [
+   "location",
    "tags"
   ]
  },
@@ -1181,6 +1231,29 @@
    "alert_notifications",
    "alerts_to_admins",
    "name"
+  ]
+ },
+ {
+  "group": "solutions.azure.hfl.dev",
+  "version": "v20210701",
+  "kind": "ApplicationDefinition",
+  "example": "solutions/v1beta1/managedapplicationdefinition",
+  "at": "examples/solutions/cluster/v1beta1/managedapplicationdefinition.yaml",
+  "slice": "hack/upjet/provider-upjet-azure.json:45727",
+  "spec": {
+   "authorizations": [
+    {
+     "roleDefinitionId": "a094b430-dad3-424d-ae58-13f72fd72591"
+    }
+   ],
+   "description": "Test Managed Application Definition",
+   "displayName": "TestManagedApplicationDefinition",
+   "lockLevel": "ReadOnly",
+   "packageFileUri": "https://github.com/Azure/azure-managedapp-samples/raw/master/Managed Application Sample Packages/201-managed-storage-account/managedstorage.zip"
+  },
+  "dropped": [
+   "authorization.service_principal_id",
+   "location"
   ]
  },
  {
