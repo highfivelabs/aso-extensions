@@ -10,6 +10,13 @@ typeFilters:
   - action: prune
     group: iotfirmwaredefense
     because: every other version is left alone
+typeTransformers:
+  - group: iotfirmwaredefense
+    version: v20250802
+    name: FirmwareProperties
+    property: Status;StatusMessages
+    remove: true
+    because: set by Azure; should be marked readOnly
 groupModelConfiguration:
   2025-08-02:
     Workspace:
