@@ -123,6 +123,3 @@ groupModelConfiguration:
         $referenceType: simple # a device's name in IoT Hub
       IoTHostHubId:
         $referenceType: arm # ASO's IotHub
-    RefreshDetails:
-      InProgressRefreshJobId:
-        $referenceType: simple # a job's ID that only Azure sets
