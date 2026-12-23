@@ -19,9 +19,6 @@ groupModelConfiguration:
     GroupQuotas_Subscription:
       $exportAs: GroupQuotasSubscription
       $supportedFrom: v0.1.0
-    GroupQuotaSubscriptionIdProperties:
-      SubscriptionId:
-        $referenceType: simple # a subscription's identifier
     GroupQuotas_ResourceProviders_LocationSetting:
       $exportAs: GroupQuotasLocationSetting
       $supportedFrom: v0.1.0

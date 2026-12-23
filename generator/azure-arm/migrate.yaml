@@ -171,19 +171,10 @@ groupModelConfiguration:
     VirtualMachineResourceSettings:
       TargetAvailabilitySetId:
         $referenceType: arm # an availability set in the target region
-    LoadBalancerBackendAddressPoolReference:
+    AzureResourceReference: # a network security group, a public address or a gateway
       SourceArmResourceId:
         $referenceType: arm # the resource referred to
-    LoadBalancerNatRuleReference:
-      SourceArmResourceId:
-        $referenceType: arm # the resource referred to
-    NsgReference:
-      SourceArmResourceId:
-        $referenceType: arm # the resource referred to
-    PublicIpReference:
-      SourceArmResourceId:
-        $referenceType: arm # the resource referred to
-    SubnetReference:
+    ProxyResourceReference: # a subnet, a load balancer's pool or its NAT rule
       SourceArmResourceId:
         $referenceType: arm # the resource referred to
     Identity:
