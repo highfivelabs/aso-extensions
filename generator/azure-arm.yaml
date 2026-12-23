@@ -165,6 +165,7 @@ imports:
   recommendationsservice: azure-arm/recommendationsservice.yaml
   appcomplianceautomation: azure-arm/appcomplianceautomation.yaml
   offazure: azure-arm/offazure.yaml
+  migrate: azure-arm/migrate.yaml
   azureresiliencemanagement: azure-arm/azureresiliencemanagement.yaml
   scvmm: azure-arm/scvmm.yaml
   loadtestservice: azure-arm/loadtestservice.yaml

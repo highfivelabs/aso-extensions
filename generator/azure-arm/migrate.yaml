@@ -1,0 +1,83 @@
+# Azure Migrate's projects (Microsoft.Migrate, each at its newest stable version):
+# assessment projects with their collectors, groups and assessments (2024-01-15),
+# and migrate projects with their solutions (2023-01-01). Azure Service Operator has none of it (docs/plan.md f139). Owned by
+# a resource group and our AssessmentProject and its groups, and our MigrateProject.
+typeFilters:
+  - action: include
+    group: migrate
+    version: v20240115
+    because: the newest stable version
+  - action: include
+    group: migrate
+    version: v20230101
+    because: the newest stable version
+  - action: prune
+    group: migrate
+    because: every other version is left alone
+groupModelConfiguration:
+  2024-01-15:
+    AssessmentProject:
+      $exportAs: AssessmentProject
+      $supportedFrom: v0.1.0
+    AssessmentProjects_AksAssessment:
+      $exportAs: AssessmentProjectsAksAssessment
+      $supportedFrom: v0.1.0
+    AssessmentProjects_Group:
+      $exportAs: AssessmentProjectsGroup
+      $supportedFrom: v0.1.0
+    AssessmentProjects_Groups_Assessment:
+      $exportAs: AssessmentProjectsGroupsAssessment
+      $supportedFrom: v0.1.0
+    AssessmentProjects_Groups_AvsAssessment:
+      $exportAs: AssessmentProjectsGroupsAvsAssessment
+      $supportedFrom: v0.1.0
+    AssessmentProjects_Groups_SqlAssessment:
+      $exportAs: AssessmentProjectsGroupsSqlAssessment
+      $supportedFrom: v0.1.0
+    AssessmentProjects_Groups_WebAppAssessment:
+      $exportAs: AssessmentProjectsGroupsWebAppAssessment
+      $supportedFrom: v0.1.0
+    AssessmentProjects_Hypervcollector:
+      $exportAs: AssessmentProjectsHypervcollector
+      $supportedFrom: v0.1.0
+    AssessmentProjects_Importcollector:
+      $exportAs: AssessmentProjectsImportcollector
+      $supportedFrom: v0.1.0
+    AssessmentProjects_PrivateEndpointConnection:
+      $exportAs: AssessmentProjectsPrivateEndpointConnection
+      $supportedFrom: v0.1.0
+    AssessmentProjects_Servercollector:
+      $exportAs: AssessmentProjectsServercollector
+      $supportedFrom: v0.1.0
+    AssessmentProjects_Sqlcollector:
+      $exportAs: AssessmentProjectsSqlcollector
+      $supportedFrom: v0.1.0
+    AssessmentProjects_Vmwarecollector:
+      $exportAs: AssessmentProjectsVmwarecollector
+      $supportedFrom: v0.1.0
+    AssessmentProjects_WebAppCollector:
+      $exportAs: AssessmentProjectsWebAppCollector
+      $supportedFrom: v0.1.0
+    CollectorAgentPropertiesBase:
+      Id:
+        $referenceType: simple # an agent's ID, no resource
+    ProjectProperties:
+      AssessmentSolutionId:
+        $referenceType: arm # our MigrateProjectsSolution
+      CustomerStorageAccountArmId:
+        $referenceType: arm # ASO's StorageAccount
+      CustomerWorkspaceId:
+        $referenceType: arm # ASO's Workspace
+  2023-01-01:
+    MigrateProject:
+      $exportAs: MigrateProject
+      $supportedFrom: v0.1.0
+    MigrateProjects_PrivateEndpointConnection:
+      $exportAs: MigrateProjectsPrivateEndpointConnection
+      $supportedFrom: v0.1.0
+    MigrateProjects_Solution:
+      $exportAs: MigrateProjectsSolution
+      $supportedFrom: v0.1.0
+    MigrateProjectProperties:
+      UtilityStorageAccountId:
+        $referenceType: arm # ASO's StorageAccount
