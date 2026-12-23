@@ -56,13 +56,13 @@ groupModelConfiguration:
       EnterpriseAppId:
         $referenceType: simple # an enterprise application's ID in Microsoft Entra
       LinkingAuthCode:
-        $importSecretMode: optional # marked a password in the spec; for linking an organization that exists
+        $importSecretMode: required # marked a password in the spec; for linking an organization that exists
       LinkingClientId:
-        $importSecretMode: optional # marked a password in the spec; for linking an organization that exists
+        $importSecretMode: required # marked a password in the spec; for linking an organization that exists
       ApiKey:
-        $importSecretMode: optional # marked a password in the spec; for linking an organization that exists
+        $importSecretMode: required # marked a password in the spec; for linking an organization that exists
       ApplicationKey:
-        $importSecretMode: optional # marked a password in the spec; for linking an organization that exists
+        $importSecretMode: required # marked a password in the spec; for linking an organization that exists
     DatadogSingleSignOnProperties:
       EnterpriseAppId:
         $referenceType: simple # an enterprise application's ID in Microsoft Entra

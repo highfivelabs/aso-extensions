@@ -45,7 +45,7 @@ groupModelConfiguration:
         $importSecretMode: never # the same
     NginxConfigurationProtectedFileRequest:
       Content:
-        $importSecretMode: optional # a file such as a private key; marked a password in the spec
+        $importSecretMode: required # a file such as a private key; marked a password in the spec
     NginxDeploymentApiKeyRequestProperties:
       SecretText:
         $importSecretMode: required # the API key, which you choose; Azure never returns it
