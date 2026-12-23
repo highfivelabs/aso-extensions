@@ -49,9 +49,6 @@ groupModelConfiguration:
     SiteNetworkService:
       $exportAs: SiteNetworkService
       $supportedFrom: v0.1.0
-    OpenDeploymentResourceReference:
-      Id:
-        $referenceType: arm # the resource referred to
     SecretDeploymentResourceReference:
       Id:
         $importSecretMode: required # a resource's ID, which Azure marks as a secret

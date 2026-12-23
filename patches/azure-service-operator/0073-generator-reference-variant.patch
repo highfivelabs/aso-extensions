@@ -1,0 +1,104 @@
+diff --git a/v2/tools/generator/internal/jsonast/jsonast.go b/v2/tools/generator/internal/jsonast/jsonast.go
+index 219e8b0..1c6bd94 100644
+--- a/v2/tools/generator/internal/jsonast/jsonast.go
++++ b/v2/tools/generator/internal/jsonast/jsonast.go
+@@ -463,6 +463,14 @@ func objectHandler(ctx context.Context, scanner *SchemaScanner, schema Schema, l
+ 		}
+ 	}
+ 
++	// Modified by High Five Labs: a variant whose only property is an id refers to a resource and is none itself
++	// (HybridNetwork's OpenDeploymentResourceReference). As an embedded resource it would lose the discriminator it
++	// takes from its base.
++	if _, isVariant := schema.extensionAsString("x-ms-discriminator-value"); isVariant && isResource &&
++		len(properties) == 1 && properties[0].HasName("Id") {
++		isResource = false
++	}
++
+ 	objectType := astmodel.NewObjectType().WithProperties(properties...).WithIsResource(isResource)
+ 
+ 	return objectType, nil
+diff --git a/v2/tools/generator/internal/jsonast/reference_variant_test.go b/v2/tools/generator/internal/jsonast/reference_variant_test.go
+new file mode 100644
+index 0000000..14c2d79
+--- /dev/null
++++ b/v2/tools/generator/internal/jsonast/reference_variant_test.go
+@@ -0,0 +1,79 @@
++/*
++ * Copyright (c) Microsoft Corporation.
++ * Licensed under the MIT license.
++ */
++
++package jsonast
++
++import (
++	"testing"
++
++	. "github.com/onsi/gomega"
++
++	"github.com/go-logr/logr"
++	"github.com/go-openapi/spec"
++
++	"github.com/Azure/azure-service-operator/v2/tools/generator/internal/astmodel"
++	"github.com/Azure/azure-service-operator/v2/tools/generator/internal/config"
++	"github.com/Azure/azure-service-operator/v2/tools/generator/internal/test"
++)
++
++// Modified by High Five Labs: a variant with only an id refers to a resource; any other object marked
++// x-ms-azure-resource is one.
++func Test_ObjectHandler_VariantWithOnlyAnID_IsNotAResource(t *testing.T) {
++	t.Parallel()
++
++	cases := map[string]struct {
++		extensions spec.Extensions
++		properties []string
++		isResource bool
++	}{
++		"variant with only an id": {
++			extensions: spec.Extensions{"x-ms-azure-resource": true, "x-ms-discriminator-value": "Open"},
++			properties: []string{"id"},
++			isResource: false,
++		},
++		"variant with more": {
++			extensions: spec.Extensions{"x-ms-azure-resource": true, "x-ms-discriminator-value": "Open"},
++			properties: []string{"id", "location"},
++			isResource: true,
++		},
++		"reference that is no variant": {
++			extensions: spec.Extensions{"x-ms-azure-resource": true},
++			properties: []string{"id"},
++			isResource: true,
++		},
++	}
++
++	for name, c := range cases {
++		t.Run(name, func(t *testing.T) {
++			t.Parallel()
++			g := NewGomegaWithT(t)
++
++			schema := spec.Schema{
++				VendorExtensible: spec.VendorExtensible{Extensions: c.extensions},
++				SchemaProps:      spec.SchemaProps{Type: spec.StringOrArray{"object"}, Properties: spec.SchemaProperties{}},
++			}
++			for _, p := range c.properties {
++				schema.Properties[p] = *spec.StringProperty()
++			}
++
++			idFactory := astmodel.NewIdentifierFactory()
++			wrapped := MakeOpenAPISchema(
++				"Reference", schema, schemaPath, test.MakeLocalPackageReference("Microsoft.Test", "v1"),
++				idFactory, NewCachingFileLoader(map[string]PackageAndSwagger{}), logr.Discard())
++			scanner := NewSchemaScanner(idFactory, config.NewConfiguration(), logr.Discard())
++
++			result, err := scanner.RunHandler(t.Context(), Object, wrapped)
++			g.Expect(err).NotTo(HaveOccurred())
++
++			object, ok := astmodel.AsObjectType(result)
++			g.Expect(ok).To(BeTrue())
++			g.Expect(object.IsResource()).To(Equal(c.isResource))
++
++			id, ok := object.Property("Id")
++			g.Expect(ok).To(BeTrue())
++			g.Expect(astmodel.TypeEquals(id.PropertyType(), astmodel.NewOptionalType(astmodel.ARMIDType))).To(BeTrue())
++		})
++	}
++}
