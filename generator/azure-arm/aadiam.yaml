@@ -38,3 +38,6 @@ groupModelConfiguration:
     PrivateLinkForAzureAd_PrivateEndpointConnection:
       $exportAs: PrivateLinkForAzureAdPrivateEndpointConnection
       $supportedFrom: v0.1.0
+    PrivateEndpoint:
+      Id:
+        $referenceType: arm # the private endpoint's ARM ID
