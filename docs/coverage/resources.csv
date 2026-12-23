@@ -506,19 +506,19 @@ Microsoft.Batch,Microsoft.Batch/batchAccounts/applications,4,,0,batch.azure.hfl.
 Microsoft.Batch,Microsoft.Batch/batchAccounts/applications/versions,2,,0,,0,2,false,spec_api=2025-06-01,2,0,0,2
 Microsoft.Batch,Microsoft.Batch/batchAccounts/certificates,5,,0,,0,5,false,spec_api=2024-02-01,5,0,0,5
 Microsoft.Batch,Microsoft.Batch/batchAccounts/pools,154,,0,batch.azure.hfl.dev/BatchAccountsPool,154,0,false,spec_api=2025-06-01; ours_api=2025-06-01,146,0,146,0
-Microsoft.Billing,Microsoft.Billing/billingAccounts/associatedTenants,5,,0,,0,5,false,spec_api=2024-04-01,5,0,0,5
-Microsoft.Billing,Microsoft.Billing/billingAccounts/billingProfiles,60,,0,,0,60,false,spec_api=2024-04-01,60,0,0,60
+Microsoft.Billing,Microsoft.Billing/billingAccounts/associatedTenants,5,,0,billing.azure.hfl.dev/BillingAccountsAssociatedTenant,5,0,false,spec_api=2024-04-01; ours_api=2024-04-01,5,0,5,0
+Microsoft.Billing,Microsoft.Billing/billingAccounts/billingProfiles,60,,0,billing.azure.hfl.dev/BillingAccountsBillingProfile,60,0,false,spec_api=2024-04-01; ours_api=2024-04-01,60,0,60,0
 Microsoft.Billing,Microsoft.Billing/billingAccounts/billingProfiles/customers/policies,6,,0,,0,6,false,spec_api=2024-04-01,6,0,0,6
 Microsoft.Billing,Microsoft.Billing/billingAccounts/billingProfiles/customers/transfers,2,,0,,0,2,false,spec_api=2024-04-01,2,0,0,2
 Microsoft.Billing,Microsoft.Billing/billingAccounts/billingProfiles/instructions,4,,0,,0,4,false,spec_api=2020-05-01,4,0,0,4
-Microsoft.Billing,Microsoft.Billing/billingAccounts/billingProfiles/invoiceSections,6,,0,,0,6,false,spec_api=2024-04-01,6,0,0,6
+Microsoft.Billing,Microsoft.Billing/billingAccounts/billingProfiles/invoiceSections,6,,0,billing.azure.hfl.dev/BillingAccountsBillingProfilesInvoiceSection,6,0,false,spec_api=2024-04-01; ours_api=2024-04-01,6,0,6,0
 Microsoft.Billing,Microsoft.Billing/billingAccounts/billingProfiles/invoiceSections/transfers,1,,0,,0,1,false,spec_api=2024-04-01,1,0,0,1
 Microsoft.Billing,Microsoft.Billing/billingAccounts/billingProfiles/policies,13,,0,,0,13,false,spec_api=2024-04-01,9,0,0,9
-Microsoft.Billing,Microsoft.Billing/billingAccounts/billingRoleAssignments,8,,0,,0,8,false,spec_api=2024-04-01,8,0,0,8
+Microsoft.Billing,Microsoft.Billing/billingAccounts/billingRoleAssignments,8,,0,billing.azure.hfl.dev/BillingAccountsBillingRoleAssignment,8,0,false,spec_api=2024-04-01; ours_api=2024-04-01,8,0,8,0
 Microsoft.Billing,Microsoft.Billing/billingAccounts/billingSubscriptionAliases,17,,0,,0,17,false,spec_api=2024-04-01,17,0,0,17
 Microsoft.Billing,Microsoft.Billing/billingAccounts/customers/policies,6,,0,,0,6,false,spec_api=2024-04-01,0,0,0,0
-Microsoft.Billing,Microsoft.Billing/billingAccounts/departments/billingRoleAssignments,8,,0,,0,8,false,spec_api=2024-04-01,0,0,0,0
-Microsoft.Billing,Microsoft.Billing/billingAccounts/enrollmentAccounts/billingRoleAssignments,8,,0,,0,8,false,spec_api=2024-04-01,0,0,0,0
+Microsoft.Billing,Microsoft.Billing/billingAccounts/departments/billingRoleAssignments,8,,0,billing.azure.hfl.dev/BillingAccountsDepartmentsBillingRoleAssignment,8,0,false,spec_api=2024-04-01; ours_api=2024-04-01,0,0,0,0
+Microsoft.Billing,Microsoft.Billing/billingAccounts/enrollmentAccounts/billingRoleAssignments,8,,0,billing.azure.hfl.dev/BillingAccountsEnrollmentAccountsBillingRoleAssignment,8,0,false,spec_api=2024-04-01; ours_api=2024-04-01,0,0,0,0
 Microsoft.Billing,Microsoft.Billing/billingAccounts/migrations,3,,0,,0,3,false,spec_api=2024-08-01-preview; spec-preview-only,3,0,0,3
 Microsoft.Billing,Microsoft.Billing/billingAccounts/policies,11,,0,,0,11,false,spec_api=2024-04-01,7,0,0,7
 Microsoft.Billing,Microsoft.Billing/billingRequests,19,,0,,0,19,false,spec_api=2024-04-01,19,0,0,19
@@ -1951,18 +1951,18 @@ Microsoft.Security,Microsoft.Security/sqlVulnerabilityAssessments/baselineRules,
 Microsoft.Security,Microsoft.Security/standardAssignments,13,,0,security.azure.hfl.dev/StandardAssignment,12,1,false,spec_api=2024-08-01; ours_api=2024-08-01,13,0,12,1
 Microsoft.Security,Microsoft.Security/standards,9,,0,security.azure.hfl.dev/Standard,9,0,false,spec_api=2021-08-01-preview; spec-preview-only; ours_api=2021-08-01-preview,9,0,9,0
 Microsoft.Security,Microsoft.Security/workspaceSettings,2,,0,security.azure.hfl.dev/WorkspaceSetting,2,0,false,spec_api=2017-08-01-preview; spec-preview-only; ours_api=2017-08-01-preview,2,0,2,0
-Microsoft.SecurityAndCompliance,Microsoft.SecurityAndCompliance/privateLinkServicesForEDMUpload,22,,0,,0,22,false,spec_api=2021-03-08; embedded-child=Microsoft.SecurityAndCompliance/privateLinkServicesForEDMUpload/privateEndpointConnections:4,18,0,0,18
-Microsoft.SecurityAndCompliance,Microsoft.SecurityAndCompliance/privateLinkServicesForEDMUpload/privateEndpointConnections,4,,0,,0,4,false,spec_api=2021-03-08,4,0,0,4
-Microsoft.SecurityAndCompliance,Microsoft.SecurityAndCompliance/privateLinkServicesForM365ComplianceCenter,22,,0,,0,22,false,spec_api=2021-03-08; embedded-child=Microsoft.SecurityAndCompliance/privateLinkServicesForEDMUpload/privateEndpointConnections:4,5,0,0,5
-Microsoft.SecurityAndCompliance,Microsoft.SecurityAndCompliance/privateLinkServicesForM365ComplianceCenter/privateEndpointConnections,4,,0,,0,4,false,spec_api=2021-03-08,0,0,0,0
-Microsoft.SecurityAndCompliance,Microsoft.SecurityAndCompliance/privateLinkServicesForM365SecurityCenter,22,,0,,0,22,false,spec_api=2021-03-08; embedded-child=Microsoft.SecurityAndCompliance/privateLinkServicesForEDMUpload/privateEndpointConnections:4,5,0,0,5
-Microsoft.SecurityAndCompliance,Microsoft.SecurityAndCompliance/privateLinkServicesForM365SecurityCenter/privateEndpointConnections,4,,0,,0,4,false,spec_api=2021-03-08,0,0,0,0
-Microsoft.SecurityAndCompliance,Microsoft.SecurityAndCompliance/privateLinkServicesForMIPPolicySync,22,,0,,0,22,false,spec_api=2021-03-08; embedded-child=Microsoft.SecurityAndCompliance/privateLinkServicesForEDMUpload/privateEndpointConnections:4,5,0,0,5
-Microsoft.SecurityAndCompliance,Microsoft.SecurityAndCompliance/privateLinkServicesForMIPPolicySync/privateEndpointConnections,4,,0,,0,4,false,spec_api=2021-03-08,0,0,0,0
-Microsoft.SecurityAndCompliance,Microsoft.SecurityAndCompliance/privateLinkServicesForO365ManagementActivityAPI,22,,0,,0,22,false,spec_api=2021-03-08; embedded-child=Microsoft.SecurityAndCompliance/privateLinkServicesForEDMUpload/privateEndpointConnections:4,5,0,0,5
-Microsoft.SecurityAndCompliance,Microsoft.SecurityAndCompliance/privateLinkServicesForO365ManagementActivityAPI/privateEndpointConnections,4,,0,,0,4,false,spec_api=2021-03-08,0,0,0,0
-Microsoft.SecurityAndCompliance,Microsoft.SecurityAndCompliance/privateLinkServicesForSCCPowershell,22,,0,,0,22,false,spec_api=2021-03-08; embedded-child=Microsoft.SecurityAndCompliance/privateLinkServicesForEDMUpload/privateEndpointConnections:4,5,0,0,5
-Microsoft.SecurityAndCompliance,Microsoft.SecurityAndCompliance/privateLinkServicesForSCCPowershell/privateEndpointConnections,4,,0,,0,4,false,spec_api=2021-03-08,0,0,0,0
+Microsoft.SecurityAndCompliance,Microsoft.SecurityAndCompliance/privateLinkServicesForEDMUpload,22,,0,securityandcompliance.azure.hfl.dev/PrivateLinkServicesForEDMUpload,18,4,false,spec_api=2021-03-08; ours_api=2021-03-08; embedded-child=Microsoft.SecurityAndCompliance/privateLinkServicesForEDMUpload/privateEndpointConnections:4,18,0,18,0
+Microsoft.SecurityAndCompliance,Microsoft.SecurityAndCompliance/privateLinkServicesForEDMUpload/privateEndpointConnections,4,,0,securityandcompliance.azure.hfl.dev/EDMUploadPrivateEndpointConnection,3,1,false,spec_api=2021-03-08; ours_api=2021-03-08,4,0,3,1
+Microsoft.SecurityAndCompliance,Microsoft.SecurityAndCompliance/privateLinkServicesForM365ComplianceCenter,22,,0,securityandcompliance.azure.hfl.dev/PrivateLinkServicesForM365ComplianceCenter,18,4,false,spec_api=2021-03-08; ours_api=2021-03-08; embedded-child=Microsoft.SecurityAndCompliance/privateLinkServicesForEDMUpload/privateEndpointConnections:4,5,0,5,0
+Microsoft.SecurityAndCompliance,Microsoft.SecurityAndCompliance/privateLinkServicesForM365ComplianceCenter/privateEndpointConnections,4,,0,securityandcompliance.azure.hfl.dev/M365ComplianceCenterPrivateEndpointConnection,3,1,false,spec_api=2021-03-08; ours_api=2021-03-08,0,0,0,0
+Microsoft.SecurityAndCompliance,Microsoft.SecurityAndCompliance/privateLinkServicesForM365SecurityCenter,22,,0,securityandcompliance.azure.hfl.dev/PrivateLinkServicesForM365SecurityCenter,18,4,false,spec_api=2021-03-08; ours_api=2021-03-08; embedded-child=Microsoft.SecurityAndCompliance/privateLinkServicesForEDMUpload/privateEndpointConnections:4,5,0,5,0
+Microsoft.SecurityAndCompliance,Microsoft.SecurityAndCompliance/privateLinkServicesForM365SecurityCenter/privateEndpointConnections,4,,0,securityandcompliance.azure.hfl.dev/M365SecurityCenterPrivateEndpointConnection,3,1,false,spec_api=2021-03-08; ours_api=2021-03-08,0,0,0,0
+Microsoft.SecurityAndCompliance,Microsoft.SecurityAndCompliance/privateLinkServicesForMIPPolicySync,22,,0,securityandcompliance.azure.hfl.dev/PrivateLinkServicesForMIPPolicySync,18,4,false,spec_api=2021-03-08; ours_api=2021-03-08; embedded-child=Microsoft.SecurityAndCompliance/privateLinkServicesForEDMUpload/privateEndpointConnections:4,5,0,5,0
+Microsoft.SecurityAndCompliance,Microsoft.SecurityAndCompliance/privateLinkServicesForMIPPolicySync/privateEndpointConnections,4,,0,securityandcompliance.azure.hfl.dev/MIPPolicySyncPrivateEndpointConnection,3,1,false,spec_api=2021-03-08; ours_api=2021-03-08,0,0,0,0
+Microsoft.SecurityAndCompliance,Microsoft.SecurityAndCompliance/privateLinkServicesForO365ManagementActivityAPI,22,,0,securityandcompliance.azure.hfl.dev/PrivateLinkServicesForO365ManagementActivityAPI,18,4,false,spec_api=2021-03-08; ours_api=2021-03-08; embedded-child=Microsoft.SecurityAndCompliance/privateLinkServicesForEDMUpload/privateEndpointConnections:4,5,0,5,0
+Microsoft.SecurityAndCompliance,Microsoft.SecurityAndCompliance/privateLinkServicesForO365ManagementActivityAPI/privateEndpointConnections,4,,0,securityandcompliance.azure.hfl.dev/O365ManagementActivityAPIPrivateEndpointConnection,3,1,false,spec_api=2021-03-08; ours_api=2021-03-08,0,0,0,0
+Microsoft.SecurityAndCompliance,Microsoft.SecurityAndCompliance/privateLinkServicesForSCCPowershell,22,,0,securityandcompliance.azure.hfl.dev/PrivateLinkServicesForSCCPowershell,18,4,false,spec_api=2021-03-08; ours_api=2021-03-08; embedded-child=Microsoft.SecurityAndCompliance/privateLinkServicesForEDMUpload/privateEndpointConnections:4,5,0,5,0
+Microsoft.SecurityAndCompliance,Microsoft.SecurityAndCompliance/privateLinkServicesForSCCPowershell/privateEndpointConnections,4,,0,securityandcompliance.azure.hfl.dev/SCCPowershellPrivateEndpointConnection,3,1,false,spec_api=2021-03-08; ours_api=2021-03-08,0,0,0,0
 Microsoft.SecurityInsights,Microsoft.SecurityInsights/alertRules,4,,0,securityinsights.azure.hfl.dev/AlertRule,0,4,false,spec_api=2025-09-01; ours_api=2025-09-01,4,0,0,4
 Microsoft.SecurityInsights,Microsoft.SecurityInsights/alertRules/actions,3,,0,securityinsights.azure.hfl.dev/AlertRulesAction,3,0,false,spec_api=2025-09-01; ours_api=2025-09-01,3,0,3,0
 Microsoft.SecurityInsights,Microsoft.SecurityInsights/automationRules,14,,0,securityinsights.azure.hfl.dev/AutomationRule,13,1,false,spec_api=2025-09-01; ours_api=2025-09-01,14,0,13,1

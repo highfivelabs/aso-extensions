@@ -235,6 +235,8 @@ Not affiliated with or endorsed by Microsoft.
 | `devhub.azure.hfl.dev/v20230801` `Workflow` | A GitHub workflow for a Kubernetes cluster; generated | ASO has none: not released, on `main` or in an open pull request (2026-12-23); not live-tested |
 | `fluidrelay.azure.hfl.dev/v20220601` `FluidRelayServer` | An Azure Fluid Relay server (retires 2027-06-02); generated | ASO has none: not released, on `main` or in an open pull request (2026-12-23); not live-tested |
 | `baremetalinfrastructure.azure.hfl.dev/v20230406` `BareMetalStorageInstance` | BareMetal storage; generated | ASO has none: not released, on `main` or in an open pull request (2026-12-23); not live-tested |
+| `securityandcompliance.azure.hfl.dev/v20210308` `PrivateLinkServicesForEDMUpload`, `EDMUploadPrivateEndpointConnection`, `PrivateLinkServicesForM365ComplianceCenter`, `M365ComplianceCenterPrivateEndpointConnection`, `PrivateLinkServicesForM365SecurityCenter`, `M365SecurityCenterPrivateEndpointConnection`, `PrivateLinkServicesForMIPPolicySync`, `MIPPolicySyncPrivateEndpointConnection`, `PrivateLinkServicesForO365ManagementActivityAPI`, `O365ManagementActivityAPIPrivateEndpointConnection`, `PrivateLinkServicesForSCCPowershell`, `SCCPowershellPrivateEndpointConnection` | Private links for Microsoft Purview and Microsoft 365 compliance. Owned by ASO's `ResourceGroup` or our private link service; generated | ASO has none: not released, on `main` or in an open pull request (2026-12-23); not live-tested |
+| `billing.azure.hfl.dev/v20240401` `BillingAccountsAssociatedTenant`, `BillingAccountsBillingProfile`, `BillingAccountsBillingProfilesInvoiceSection`, `BillingAccountsBillingRoleAssignment`, `BillingAccountsDepartmentsBillingRoleAssignment`, `BillingAccountsEnrollmentAccountsBillingRoleAssignment` | Billing profiles, invoice sections, associated tenants and billing role assignments. Owned by a billing account, a department or an enrollment account by ARM ID; generated | ASO has none: not released, on `main` or in an open pull request (2026-12-23); not live-tested |
 | `network.azure.hfl.dev/v20260301` `CustomIpPrefix`, `DscpConfiguration`, `IpAllocation`, `VirtualNetworkAppliance`, `ServiceGateway`, `InterconnectGroup` | Ranges of your own public addresses, QoS markings, address allocations, virtual network appliances, service gateways and interconnect groups. Owned by ASO's `ResourceGroup`; generated | ASO has none: not released, on `main` or in an open pull request (2026-12-23); not live-tested |
 | `costmanagement.azure.hfl.dev/v20260601` `MarkupRule`, `CostAllocationRule` | Billing markup and cost allocation rules, owned by a billing profile or a billing account by ARM ID (`owner.armId`); generated | ASO has none: not released, on `main` or in an open pull request (2026-12-23); not live-tested |
 | `storagesync.azure.hfl.dev/v20251201` `StorageSyncService`, `StorageSyncServicesPrivateEndpointConnection`, `StorageSyncServicesSyncGroup`, `StorageSyncServicesSyncGroupsCloudEndpoint`, `StorageSyncServicesSyncGroupsServerEndpoint` | Azure File Sync. Owned by ASO's `ResourceGroup`, our `StorageSyncService` or our `StorageSyncServicesSyncGroup`; generated. A server registers itself through its agent | ASO has none: not released, on `main` or in an open pull request (2026-12-23); not live-tested |
@@ -246,7 +248,7 @@ Not affiliated with or endorsed by Microsoft.
 <!-- coverage:start -->
 ![Azure coverage by attributes and by resources: official, ours beyond official, uncovered](docs/coverage/bars/_total.svg)
 
-Of the 32,589 writable attributes of the 2,424 ARM resources in the Azure REST API specs, ASO v2 covers 16.6% and our kinds cover a further 43.5%; 39.9% are in neither. Blue is ASO, green is what only we cover, grey is what neither does. Each field counts once: a definition used in several places (a subnet is in its virtual network's body and is its own resource) is counted by the definition and field, 32,589 attributes in all, where counting every path gives 43,369 ([how](docs/coverage/README.md#distinct-attributes)). The total hides what matters, so the resources are in four categories, by how much a platform team needs them (foundation: management groups, subscriptions, policy, RBAC, networking, Key Vault, identities, Log Analytics, up to a managed AKS cluster; security-adjacent: Defender, Sentinel, WAF, DDoS; application; other), and the services in three tiers ([`priority.csv`](docs/coverage/priority.csv)). The gaps in the first two, ranked, are the work queue: [`foundation.md`](docs/coverage/foundation.md).
+Of the 32,589 writable attributes of the 2,424 ARM resources in the Azure REST API specs, ASO v2 covers 16.6% and our kinds cover a further 43.9%; 39.5% are in neither. Blue is ASO, green is what only we cover, grey is what neither does. Each field counts once: a definition used in several places (a subnet is in its virtual network's body and is its own resource) is counted by the definition and field, 32,589 attributes in all, where counting every path gives 43,369 ([how](docs/coverage/README.md#distinct-attributes)). The total hides what matters, so the resources are in four categories, by how much a platform team needs them (foundation: management groups, subscriptions, policy, RBAC, networking, Key Vault, identities, Log Analytics, up to a managed AKS cluster; security-adjacent: Defender, Sentinel, WAF, DDoS; application; other), and the services in three tiers ([`priority.csv`](docs/coverage/priority.csv)). The gaps in the first two, ranked, are the work queue: [`foundation.md`](docs/coverage/foundation.md).
 
 The purple bar is Terraform's `azurerm` provider beside them, an estimate: the share of the same attributes that a writable attribute of a mapped Terraform resource matches by the lenient rule (L2, 8.2% overall), with the strict rule (L1, 7.2%) as its tick; the method and its error are in the catalog's ["Method and error"](https://github.com/highfivelabs/krm-packages/blob/13064af34996c47f1a5498bb17aca16194c4574e/docs/terraform-leverage.md#method-and-error), the data in [`inputs/terraform/`](docs/coverage/inputs/terraform/), pinned at krm-packages `13064af34996`. `azapi` is not a bar: it takes any ARM type with a free-form body, so it covers everything by construction and no attribute as a typed schema.
 
@@ -257,7 +259,7 @@ The purple bar is Terraform's `azurerm` provider beside them, an estimate: the s
 | platform-foundation | 18 | 246 | 47.3% | 43.5% | 9.2% | ~18.7% |
 | security-adjacent | 7 | 93 | 9.0% | 83.8% | 7.2% | ~11.1% |
 | application | 35 | 823 | 38.3% | 39.7% | 21.9% | ~11.3% |
-| other | 230 | 1,262 | 0.6% | 43.3% | 56.1% | ~3.9% |
+| other | 230 | 1,262 | 0.6% | 44.0% | 55.4% | ~3.9% |
 
 ![Coverage by tier](docs/coverage/bars/_tiers.svg)
 
@@ -265,7 +267,7 @@ The purple bar is Terraform's `azurerm` provider beside them, an estimate: the s
 | --- | ---: | ---: | ---: | ---: | ---: |
 | 1 | 17 | 45.4% | 38.2% | 16.4% | ~13.8% |
 | 2 | 18 | 32.6% | 50.9% | 16.5% | ~8.2% |
-| 3 | 245 | 6.7% | 42.6% | 50.8% | ~6.6% |
+| 3 | 245 | 6.7% | 43.1% | 50.2% | ~6.6% |
 
 By service, tier first and then attributes covered (every tier 1 and 2 service, and any other with coverage; the category is the service's default, some resources differ); method, caveats and the data (service, resource and attribute level) are in [`docs/coverage/`](docs/coverage/README.md), all services in [`services.csv`](docs/coverage/services.csv).
 
@@ -314,7 +316,7 @@ By service, tier first and then attributes covered (every tier 1 and 2 service, 
 
 </details>
 
-<details><summary>Tier 3: 146 services</summary>
+<details><summary>Tier 3: 148 services</summary>
 
 | Tier | Service | Category | Coverage | Official | Ours beyond | Uncovered | Attributes | Paths | Terraform (estimate) |
 | ---: | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -337,6 +339,7 @@ By service, tier first and then attributes covered (every tier 1 and 2 service, 
 | 3 | `Microsoft.NotificationHubs` | application | ![Microsoft.NotificationHubs](docs/coverage/bars/Microsoft.NotificationHubs.svg) | 90.7% | 2.7% | 6.7% | 75 | 98 | ~13.3% |
 | 3 | `Microsoft.ServiceLinker` | application | ![Microsoft.ServiceLinker](docs/coverage/bars/Microsoft.ServiceLinker.svg) | 87.0% | 0.0% | 13.0% | 54 | 190 | ~0.0% |
 | 3 | `Microsoft.RedHatOpenShift` | application | ![Microsoft.RedHatOpenShift](docs/coverage/bars/Microsoft.RedHatOpenShift.svg) | 94.7% | 0.0% | 5.3% | 114 | 114 | ~14.9% |
+| 3 | `Microsoft.Billing` | other | ![Microsoft.Billing](docs/coverage/bars/Microsoft.Billing.svg) | 0.0% | 52.3% | 47.7% | 151 | 181 | ~0.0% |
 | 3 | `Microsoft.ManagedNetworkFabric` | other | ![Microsoft.ManagedNetworkFabric](docs/coverage/bars/Microsoft.ManagedNetworkFabric.svg) | 0.0% | 99.8% | 0.2% | 435 | 465 | ~0.2% |
 | 3 | `Microsoft.ServiceFabric` | other | ![Microsoft.ServiceFabric](docs/coverage/bars/Microsoft.ServiceFabric.svg) | 0.0% | 99.3% | 0.7% | 410 | 424 | ~9.9% |
 | 3 | `Microsoft.IoTOperations` | other | ![Microsoft.IoTOperations](docs/coverage/bars/Microsoft.IoTOperations.svg) | 0.0% | 98.9% | 1.1% | 350 | 366 | ~0.0% |
@@ -390,6 +393,7 @@ By service, tier first and then attributes covered (every tier 1 and 2 service, 
 | 3 | `Microsoft.OffAzure` | other | ![Microsoft.OffAzure](docs/coverage/bars/Microsoft.OffAzure.svg) | 0.0% | 90.6% | 9.4% | 53 | 84 | ~0.0% |
 | 3 | `Microsoft.Dashboard` | other | ![Microsoft.Dashboard](docs/coverage/bars/Microsoft.Dashboard.svg) | 0.0% | 94.0% | 6.0% | 50 | 50 | ~40.0% |
 | 3 | `Microsoft.Peering` | other | ![Microsoft.Peering](docs/coverage/bars/Microsoft.Peering.svg) | 0.0% | 97.9% | 2.1% | 48 | 57 | ~0.0% |
+| 3 | `Microsoft.SecurityAndCompliance` | other | ![Microsoft.SecurityAndCompliance](docs/coverage/bars/Microsoft.SecurityAndCompliance.svg) | 0.0% | 97.9% | 2.1% | 47 | 156 | ~0.0% |
 | 3 | `Microsoft.ApiCenter` | other | ![Microsoft.ApiCenter](docs/coverage/bars/Microsoft.ApiCenter.svg) | 0.0% | 97.8% | 2.2% | 45 | 45 | ~0.0% |
 | 3 | `Microsoft.ImportExport` | other | ![Microsoft.ImportExport](docs/coverage/bars/Microsoft.ImportExport.svg) | 0.0% | 77.2% | 22.8% | 57 | 57 | ~0.0% |
 | 3 | `Microsoft.Elastic` | other | ![Microsoft.Elastic](docs/coverage/bars/Microsoft.Elastic.svg) | 0.0% | 91.1% | 8.9% | 45 | 51 | ~0.0% |
@@ -467,7 +471,7 @@ By service, tier first and then attributes covered (every tier 1 and 2 service, 
 
 </details>
 
-99 other services in the specs have no coverage from either and are in tier 3.
+97 other services in the specs have no coverage from either and are in tier 3.
 <!-- coverage:end -->
 
 **Where each kind is tested, beside Crossplane's Upjet** (HFL-701): the
@@ -477,7 +481,7 @@ resource and whether its maintainers tested it); the Upjet facts and what
 they found are in [docs/coverage/README.md, "Upjet"](docs/coverage/README.md#upjet).
 
 <!-- upjet-summary:start -->
-301 of our 1385 kinds have an Upjet resource (62 of them untested by Upjet's maintainers); 91 Upjet hand examples run on the fake cloud for 85 kinds; 89 of Upjet's references on our kinds are references here and 333 are the owner, 2 are strings here (0 kept on purpose); 43 resources Upjet has are served neither by ASO nor here ([`upjet-gaps.csv`](docs/coverage/upjet-gaps.csv)).
+301 of our 1403 kinds have an Upjet resource (62 of them untested by Upjet's maintainers); 91 Upjet hand examples run on the fake cloud for 85 kinds; 89 of Upjet's references on our kinds are references here and 333 are the owner, 2 are strings here (0 kept on purpose); 43 resources Upjet has are served neither by ASO nor here ([`upjet-gaps.csv`](docs/coverage/upjet-gaps.csv)).
 <!-- upjet-summary:end -->
 
 ## Where it sits

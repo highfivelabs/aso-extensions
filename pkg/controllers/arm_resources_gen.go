@@ -104,6 +104,9 @@ import (
 	batch_customizations "github.com/highfivelabs/aso-extensions/apis/arm/batch/customizations"
 	batch_v20250601 "github.com/highfivelabs/aso-extensions/apis/arm/batch/v20250601"
 	batch_v20250601s "github.com/highfivelabs/aso-extensions/apis/arm/batch/v20250601/storage"
+	billing_customizations "github.com/highfivelabs/aso-extensions/apis/arm/billing/customizations"
+	billing_v20240401 "github.com/highfivelabs/aso-extensions/apis/arm/billing/v20240401"
+	billing_v20240401s "github.com/highfivelabs/aso-extensions/apis/arm/billing/v20240401/storage"
 	billingbenefits_customizations "github.com/highfivelabs/aso-extensions/apis/arm/billingbenefits/customizations"
 	billingbenefits_v20260601 "github.com/highfivelabs/aso-extensions/apis/arm/billingbenefits/v20260601"
 	billingbenefits_v20260601s "github.com/highfivelabs/aso-extensions/apis/arm/billingbenefits/v20260601/storage"
@@ -594,6 +597,9 @@ import (
 	security_v20260901ps "github.com/highfivelabs/aso-extensions/apis/arm/security/v20260901preview/storage"
 	security_v20260916p "github.com/highfivelabs/aso-extensions/apis/arm/security/v20260916preview"
 	security_v20260916ps "github.com/highfivelabs/aso-extensions/apis/arm/security/v20260916preview/storage"
+	securityandcompliance_customizations "github.com/highfivelabs/aso-extensions/apis/arm/securityandcompliance/customizations"
+	securityandcompliance_v20210308 "github.com/highfivelabs/aso-extensions/apis/arm/securityandcompliance/v20210308"
+	securityandcompliance_v20210308s "github.com/highfivelabs/aso-extensions/apis/arm/securityandcompliance/v20210308/storage"
 	securityinsights_customizations "github.com/highfivelabs/aso-extensions/apis/arm/securityinsights/customizations"
 	securityinsights_v20190101p "github.com/highfivelabs/aso-extensions/apis/arm/securityinsights/v20190101preview"
 	securityinsights_v20190101ps "github.com/highfivelabs/aso-extensions/apis/arm/securityinsights/v20190101preview/storage"
@@ -2104,6 +2110,12 @@ func getKnownStorageTypes() []*registration.StorageType {
 			},
 		},
 	})
+	result = append(result, &registration.StorageType{Obj: new(billing_v20240401.BillingAccountsAssociatedTenant)})
+	result = append(result, &registration.StorageType{Obj: new(billing_v20240401.BillingAccountsBillingProfile)})
+	result = append(result, &registration.StorageType{Obj: new(billing_v20240401.BillingAccountsBillingProfilesInvoiceSection)})
+	result = append(result, &registration.StorageType{Obj: new(billing_v20240401.BillingAccountsBillingRoleAssignment)})
+	result = append(result, &registration.StorageType{Obj: new(billing_v20240401.BillingAccountsDepartmentsBillingRoleAssignment)})
+	result = append(result, &registration.StorageType{Obj: new(billing_v20240401.BillingAccountsEnrollmentAccountsBillingRoleAssignment)})
 	result = append(result, &registration.StorageType{Obj: new(billingbenefits_v20260601.ConditionalCredit)})
 	result = append(result, &registration.StorageType{Obj: new(billingbenefits_v20260601.Credit)})
 	result = append(result, &registration.StorageType{Obj: new(billingbenefits_v20260601.CreditsSource)})
@@ -7170,6 +7182,18 @@ func getKnownStorageTypes() []*registration.StorageType {
 	})
 	result = append(result, &registration.StorageType{Obj: new(security_v20260901p.ServiceEntitlement)})
 	result = append(result, &registration.StorageType{Obj: new(security_v20260916p.ServiceEntitlementSetting)})
+	result = append(result, &registration.StorageType{Obj: new(securityandcompliance_v20210308.EDMUploadPrivateEndpointConnection)})
+	result = append(result, &registration.StorageType{Obj: new(securityandcompliance_v20210308.M365ComplianceCenterPrivateEndpointConnection)})
+	result = append(result, &registration.StorageType{Obj: new(securityandcompliance_v20210308.M365SecurityCenterPrivateEndpointConnection)})
+	result = append(result, &registration.StorageType{Obj: new(securityandcompliance_v20210308.MIPPolicySyncPrivateEndpointConnection)})
+	result = append(result, &registration.StorageType{Obj: new(securityandcompliance_v20210308.O365ManagementActivityAPIPrivateEndpointConnection)})
+	result = append(result, &registration.StorageType{Obj: new(securityandcompliance_v20210308.PrivateLinkServicesForEDMUpload)})
+	result = append(result, &registration.StorageType{Obj: new(securityandcompliance_v20210308.PrivateLinkServicesForM365ComplianceCenter)})
+	result = append(result, &registration.StorageType{Obj: new(securityandcompliance_v20210308.PrivateLinkServicesForM365SecurityCenter)})
+	result = append(result, &registration.StorageType{Obj: new(securityandcompliance_v20210308.PrivateLinkServicesForMIPPolicySync)})
+	result = append(result, &registration.StorageType{Obj: new(securityandcompliance_v20210308.PrivateLinkServicesForO365ManagementActivityAPI)})
+	result = append(result, &registration.StorageType{Obj: new(securityandcompliance_v20210308.PrivateLinkServicesForSCCPowershell)})
+	result = append(result, &registration.StorageType{Obj: new(securityandcompliance_v20210308.SCCPowershellPrivateEndpointConnection)})
 	result = append(result, &registration.StorageType{Obj: new(securityinsights_v20190101p.Case)})
 	result = append(result, &registration.StorageType{Obj: new(securityinsights_v20190101p.CasesComment)})
 	result = append(result, &registration.StorageType{Obj: new(securityinsights_v20190101p.CasesRelation)})
@@ -9366,6 +9390,22 @@ func getKnownTypes() []*registration.KnownType {
 	result = append(result, &registration.KnownType{Obj: new(batch_v20250601s.BatchAccountsApplication)}, &registration.KnownType{Obj: new(batch_v20250601s.BatchAccountsPool)})
 	result = append(
 		result,
+		&registration.KnownType{Obj: new(billing_v20240401.BillingAccountsAssociatedTenant)},
+		&registration.KnownType{Obj: new(billing_v20240401.BillingAccountsBillingProfile)},
+		&registration.KnownType{Obj: new(billing_v20240401.BillingAccountsBillingProfilesInvoiceSection)},
+		&registration.KnownType{Obj: new(billing_v20240401.BillingAccountsBillingRoleAssignment)},
+		&registration.KnownType{Obj: new(billing_v20240401.BillingAccountsDepartmentsBillingRoleAssignment)},
+		&registration.KnownType{Obj: new(billing_v20240401.BillingAccountsEnrollmentAccountsBillingRoleAssignment)})
+	result = append(
+		result,
+		&registration.KnownType{Obj: new(billing_v20240401s.BillingAccountsAssociatedTenant)},
+		&registration.KnownType{Obj: new(billing_v20240401s.BillingAccountsBillingProfile)},
+		&registration.KnownType{Obj: new(billing_v20240401s.BillingAccountsBillingProfilesInvoiceSection)},
+		&registration.KnownType{Obj: new(billing_v20240401s.BillingAccountsBillingRoleAssignment)},
+		&registration.KnownType{Obj: new(billing_v20240401s.BillingAccountsDepartmentsBillingRoleAssignment)},
+		&registration.KnownType{Obj: new(billing_v20240401s.BillingAccountsEnrollmentAccountsBillingRoleAssignment)})
+	result = append(
+		result,
 		&registration.KnownType{Obj: new(billingbenefits_v20260601.ConditionalCredit)},
 		&registration.KnownType{Obj: new(billingbenefits_v20260601.Credit)},
 		&registration.KnownType{Obj: new(billingbenefits_v20260601.CreditsSource)},
@@ -11502,6 +11542,34 @@ func getKnownTypes() []*registration.KnownType {
 	result = append(result, &registration.KnownType{Obj: new(security_v20260916ps.ServiceEntitlementSetting)})
 	result = append(
 		result,
+		&registration.KnownType{Obj: new(securityandcompliance_v20210308.EDMUploadPrivateEndpointConnection)},
+		&registration.KnownType{Obj: new(securityandcompliance_v20210308.M365ComplianceCenterPrivateEndpointConnection)},
+		&registration.KnownType{Obj: new(securityandcompliance_v20210308.M365SecurityCenterPrivateEndpointConnection)},
+		&registration.KnownType{Obj: new(securityandcompliance_v20210308.MIPPolicySyncPrivateEndpointConnection)},
+		&registration.KnownType{Obj: new(securityandcompliance_v20210308.O365ManagementActivityAPIPrivateEndpointConnection)},
+		&registration.KnownType{Obj: new(securityandcompliance_v20210308.PrivateLinkServicesForEDMUpload)},
+		&registration.KnownType{Obj: new(securityandcompliance_v20210308.PrivateLinkServicesForM365ComplianceCenter)},
+		&registration.KnownType{Obj: new(securityandcompliance_v20210308.PrivateLinkServicesForM365SecurityCenter)},
+		&registration.KnownType{Obj: new(securityandcompliance_v20210308.PrivateLinkServicesForMIPPolicySync)},
+		&registration.KnownType{Obj: new(securityandcompliance_v20210308.PrivateLinkServicesForO365ManagementActivityAPI)},
+		&registration.KnownType{Obj: new(securityandcompliance_v20210308.PrivateLinkServicesForSCCPowershell)},
+		&registration.KnownType{Obj: new(securityandcompliance_v20210308.SCCPowershellPrivateEndpointConnection)})
+	result = append(
+		result,
+		&registration.KnownType{Obj: new(securityandcompliance_v20210308s.EDMUploadPrivateEndpointConnection)},
+		&registration.KnownType{Obj: new(securityandcompliance_v20210308s.M365ComplianceCenterPrivateEndpointConnection)},
+		&registration.KnownType{Obj: new(securityandcompliance_v20210308s.M365SecurityCenterPrivateEndpointConnection)},
+		&registration.KnownType{Obj: new(securityandcompliance_v20210308s.MIPPolicySyncPrivateEndpointConnection)},
+		&registration.KnownType{Obj: new(securityandcompliance_v20210308s.O365ManagementActivityAPIPrivateEndpointConnection)},
+		&registration.KnownType{Obj: new(securityandcompliance_v20210308s.PrivateLinkServicesForEDMUpload)},
+		&registration.KnownType{Obj: new(securityandcompliance_v20210308s.PrivateLinkServicesForM365ComplianceCenter)},
+		&registration.KnownType{Obj: new(securityandcompliance_v20210308s.PrivateLinkServicesForM365SecurityCenter)},
+		&registration.KnownType{Obj: new(securityandcompliance_v20210308s.PrivateLinkServicesForMIPPolicySync)},
+		&registration.KnownType{Obj: new(securityandcompliance_v20210308s.PrivateLinkServicesForO365ManagementActivityAPI)},
+		&registration.KnownType{Obj: new(securityandcompliance_v20210308s.PrivateLinkServicesForSCCPowershell)},
+		&registration.KnownType{Obj: new(securityandcompliance_v20210308s.SCCPowershellPrivateEndpointConnection)})
+	result = append(
+		result,
 		&registration.KnownType{Obj: new(securityinsights_v20190101p.Case)},
 		&registration.KnownType{Obj: new(securityinsights_v20190101p.CasesComment)},
 		&registration.KnownType{Obj: new(securityinsights_v20190101p.CasesRelation)})
@@ -12117,6 +12185,8 @@ func createScheme() *runtime.Scheme {
 	_ = baremetalinfrastructure_v20230406s.AddToScheme(scheme)
 	_ = batch_v20250601.AddToScheme(scheme)
 	_ = batch_v20250601s.AddToScheme(scheme)
+	_ = billing_v20240401.AddToScheme(scheme)
+	_ = billing_v20240401s.AddToScheme(scheme)
 	_ = billingbenefits_v20260601.AddToScheme(scheme)
 	_ = billingbenefits_v20260601s.AddToScheme(scheme)
 	_ = botservice_v20220915.AddToScheme(scheme)
@@ -12481,6 +12551,8 @@ func createScheme() *runtime.Scheme {
 	_ = security_v20260901ps.AddToScheme(scheme)
 	_ = security_v20260916p.AddToScheme(scheme)
 	_ = security_v20260916ps.AddToScheme(scheme)
+	_ = securityandcompliance_v20210308.AddToScheme(scheme)
+	_ = securityandcompliance_v20210308s.AddToScheme(scheme)
 	_ = securityinsights_v20190101p.AddToScheme(scheme)
 	_ = securityinsights_v20190101ps.AddToScheme(scheme)
 	_ = securityinsights_v20250901.AddToScheme(scheme)
@@ -12761,6 +12833,12 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &baremetalinfrastructure_customizations.BareMetalStorageInstanceExtension{})
 	result = append(result, &batch_customizations.BatchAccountsApplicationExtension{})
 	result = append(result, &batch_customizations.BatchAccountsPoolExtension{})
+	result = append(result, &billing_customizations.BillingAccountsAssociatedTenantExtension{})
+	result = append(result, &billing_customizations.BillingAccountsBillingProfileExtension{})
+	result = append(result, &billing_customizations.BillingAccountsBillingProfilesInvoiceSectionExtension{})
+	result = append(result, &billing_customizations.BillingAccountsBillingRoleAssignmentExtension{})
+	result = append(result, &billing_customizations.BillingAccountsDepartmentsBillingRoleAssignmentExtension{})
+	result = append(result, &billing_customizations.BillingAccountsEnrollmentAccountsBillingRoleAssignmentExtension{})
 	result = append(result, &billingbenefits_customizations.ConditionalCreditExtension{})
 	result = append(result, &billingbenefits_customizations.CreditExtension{})
 	result = append(result, &billingbenefits_customizations.CreditsSourceExtension{})
@@ -13689,6 +13767,18 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &security_customizations.StandardAssignmentExtension{})
 	result = append(result, &security_customizations.StandardExtension{})
 	result = append(result, &security_customizations.WorkspaceSettingExtension{})
+	result = append(result, &securityandcompliance_customizations.EDMUploadPrivateEndpointConnectionExtension{})
+	result = append(result, &securityandcompliance_customizations.M365ComplianceCenterPrivateEndpointConnectionExtension{})
+	result = append(result, &securityandcompliance_customizations.M365SecurityCenterPrivateEndpointConnectionExtension{})
+	result = append(result, &securityandcompliance_customizations.MIPPolicySyncPrivateEndpointConnectionExtension{})
+	result = append(result, &securityandcompliance_customizations.O365ManagementActivityAPIPrivateEndpointConnectionExtension{})
+	result = append(result, &securityandcompliance_customizations.PrivateLinkServicesForEDMUploadExtension{})
+	result = append(result, &securityandcompliance_customizations.PrivateLinkServicesForM365ComplianceCenterExtension{})
+	result = append(result, &securityandcompliance_customizations.PrivateLinkServicesForM365SecurityCenterExtension{})
+	result = append(result, &securityandcompliance_customizations.PrivateLinkServicesForMIPPolicySyncExtension{})
+	result = append(result, &securityandcompliance_customizations.PrivateLinkServicesForO365ManagementActivityAPIExtension{})
+	result = append(result, &securityandcompliance_customizations.PrivateLinkServicesForSCCPowershellExtension{})
+	result = append(result, &securityandcompliance_customizations.SCCPowershellPrivateEndpointConnectionExtension{})
 	result = append(result, &securityinsights_customizations.AlertRuleExtension{})
 	result = append(result, &securityinsights_customizations.AlertRulesActionExtension{})
 	result = append(result, &securityinsights_customizations.AutomationRuleExtension{})

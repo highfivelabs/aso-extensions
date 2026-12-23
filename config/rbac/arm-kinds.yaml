@@ -32,6 +32,7 @@ rules:
   - azurestackhcivm.azure.hfl.dev
   - baremetalinfrastructure.azure.hfl.dev
   - batch.azure.hfl.dev
+  - billing.azure.hfl.dev
   - billingbenefits.azure.hfl.dev
   - botservice.azure.hfl.dev
   - cache.azure.hfl.dev
@@ -158,6 +159,7 @@ rules:
   - resources.azure.hfl.dev
   - scvmm.azure.hfl.dev
   - security.azure.hfl.dev
+  - securityandcompliance.azure.hfl.dev
   - securityinsights.azure.hfl.dev
   - servicebus.azure.hfl.dev
   - servicefabric.azure.hfl.dev
@@ -211,6 +213,7 @@ rules:
   - azurestackhcivm.azure.hfl.dev
   - baremetalinfrastructure.azure.hfl.dev
   - batch.azure.hfl.dev
+  - billing.azure.hfl.dev
   - billingbenefits.azure.hfl.dev
   - botservice.azure.hfl.dev
   - cache.azure.hfl.dev
@@ -337,6 +340,7 @@ rules:
   - resources.azure.hfl.dev
   - scvmm.azure.hfl.dev
   - security.azure.hfl.dev
+  - securityandcompliance.azure.hfl.dev
   - securityinsights.azure.hfl.dev
   - servicebus.azure.hfl.dev
   - servicefabric.azure.hfl.dev

@@ -337,17 +337,17 @@ Generated; these cannot drift from the data.
 
 **Denominator.** 414 spec sets (303 with a stable version, 111 preview-only) were read through 1932 files: 2,424 resources in 280 services, 43,369 attributes. 330 of the resources are at a preview version only (no stable version of that file exists); 41 have no request body and so no attributes.
 
-**Result**, each field once ("Distinct attributes"): 32,589 attributes; official 5,400 (16.6%) in 299 resources; ours beyond official 14,180 (43.5%) in 1315 further resources; uncovered 13,009 (39.9%).
+**Result**, each field once ("Distinct attributes"): 32,589 attributes; official 5,400 (16.6%) in 299 resources; ours beyond official 14,305 (43.9%) in 1333 further resources; uncovered 12,884 (39.5%).
 
-**Per path** (one per row of `attributes.csv`): official 7,120 attributes (16.4%); ours beyond official 18,816 (43.4%); uncovered 17,433 (40.2%).
+**Per path** (one per row of `attributes.csv`): official 7,120 attributes (16.4%); ours beyond official 19,037 (43.9%); uncovered 17,212 (39.7%).
 
 **ASO.** 299 kinds in 47 API groups, read from their API types (the Go types the CRDs are generated from) and ARM wire types, one per ARM type, at the newest stable version ASO has. 299 are resources in the denominator; **unmapped: 0** (an ASO kind whose ARM type no spec read here has). In 166 of the 299 matched resources ASO's API version is not the version of the denominator (it lags, or in a few cases leads); for those the attributes are compared with the ASO version's own, so what only the newer version added counts as uncovered.
 
 **Older spec versions.** 0 resource types that ASO or we cover are not in the latest version of their spec file and were read from an older one (`not-in-latest-spec-version` in `notes`).
 
-**Tiers.** tier 1 has 17 services, 4,344 attributes, 45.4% covered by official and 38.2% more by ours; tier 2 has 18 services, 5,950 attributes, 32.6% covered by official and 50.9% more by ours; tier 3 has 245 services, 22,295 attributes, 6.7% covered by official and 42.6% more by ours.
+**Tiers.** tier 1 has 17 services, 4,344 attributes, 45.4% covered by official and 38.2% more by ours; tier 2 has 18 services, 5,950 attributes, 32.6% covered by official and 50.9% more by ours; tier 3 has 245 services, 22,295 attributes, 6.7% covered by official and 43.1% more by ours.
 
-**Categories.** platform-foundation has 18 services, 246 resources, 3,147 attributes, 47.3% covered by official and 43.5% more by ours; security-adjacent has 7 services, 93 resources, 999 attributes, 9.0% covered by official and 83.8% more by ours; application has 35 services, 823 resources, 9,670 attributes, 38.3% covered by official and 39.7% more by ours; other has 230 services, 1262 resources, 18,773 attributes, 0.6% covered by official and 43.3% more by ours.
+**Categories.** platform-foundation has 18 services, 246 resources, 3,147 attributes, 47.3% covered by official and 43.5% more by ours; security-adjacent has 7 services, 93 resources, 999 attributes, 9.0% covered by official and 83.8% more by ours; application has 35 services, 823 resources, 9,670 attributes, 38.3% covered by official and 39.7% more by ours; other has 230 services, 1262 resources, 18,773 attributes, 0.6% covered by official and 44.0% more by ours.
 
 **Ours.**
 
@@ -569,6 +569,12 @@ Generated; these cannot drift from the data.
 | `baremetalinfrastructure.azure.hfl.dev/BareMetalStorageInstance` | `Microsoft.BareMetalInfrastructure/bareMetalStorageInstances` | ARM wire type of the generated kind (`apis/arm`) |
 | `batch.azure.hfl.dev/BatchAccountsApplication` | `Microsoft.Batch/batchAccounts/applications` | ARM wire type of the generated kind (`apis/arm`) |
 | `batch.azure.hfl.dev/BatchAccountsPool` | `Microsoft.Batch/batchAccounts/pools` | ARM wire type of the generated kind (`apis/arm`) |
+| `billing.azure.hfl.dev/BillingAccountsAssociatedTenant` | `Microsoft.Billing/billingAccounts/associatedTenants` | ARM wire type of the generated kind (`apis/arm`) |
+| `billing.azure.hfl.dev/BillingAccountsBillingProfile` | `Microsoft.Billing/billingAccounts/billingProfiles` | ARM wire type of the generated kind (`apis/arm`) |
+| `billing.azure.hfl.dev/BillingAccountsBillingProfilesInvoiceSection` | `Microsoft.Billing/billingAccounts/billingProfiles/invoiceSections` | ARM wire type of the generated kind (`apis/arm`) |
+| `billing.azure.hfl.dev/BillingAccountsBillingRoleAssignment` | `Microsoft.Billing/billingAccounts/billingRoleAssignments` | ARM wire type of the generated kind (`apis/arm`) |
+| `billing.azure.hfl.dev/BillingAccountsDepartmentsBillingRoleAssignment` | `Microsoft.Billing/billingAccounts/departments/billingRoleAssignments` | ARM wire type of the generated kind (`apis/arm`) |
+| `billing.azure.hfl.dev/BillingAccountsEnrollmentAccountsBillingRoleAssignment` | `Microsoft.Billing/billingAccounts/enrollmentAccounts/billingRoleAssignments` | ARM wire type of the generated kind (`apis/arm`) |
 | `billingbenefits.azure.hfl.dev/ConditionalCredit` | `Microsoft.BillingBenefits/conditionalCredits` | ARM wire type of the generated kind (`apis/arm`) |
 | `billingbenefits.azure.hfl.dev/Credit` | `Microsoft.BillingBenefits/credits` | ARM wire type of the generated kind (`apis/arm`) |
 | `billingbenefits.azure.hfl.dev/CreditsSource` | `Microsoft.BillingBenefits/credits/sources` | ARM wire type of the generated kind (`apis/arm`) |
@@ -1507,6 +1513,18 @@ Generated; these cannot drift from the data.
 | `security.azure.hfl.dev/Standard` | `Microsoft.Security/standards` | ARM wire type of the generated kind (`apis/arm`) |
 | `security.azure.hfl.dev/StandardAssignment` | `Microsoft.Security/standardAssignments` | ARM wire type of the generated kind (`apis/arm`) |
 | `security.azure.hfl.dev/WorkspaceSetting` | `Microsoft.Security/workspaceSettings` | ARM wire type of the generated kind (`apis/arm`) |
+| `securityandcompliance.azure.hfl.dev/EDMUploadPrivateEndpointConnection` | `Microsoft.SecurityAndCompliance/privateLinkServicesForEDMUpload/privateEndpointConnections` | ARM wire type of the generated kind (`apis/arm`) |
+| `securityandcompliance.azure.hfl.dev/M365ComplianceCenterPrivateEndpointConnection` | `Microsoft.SecurityAndCompliance/privateLinkServicesForM365ComplianceCenter/privateEndpointConnections` | ARM wire type of the generated kind (`apis/arm`) |
+| `securityandcompliance.azure.hfl.dev/M365SecurityCenterPrivateEndpointConnection` | `Microsoft.SecurityAndCompliance/privateLinkServicesForM365SecurityCenter/privateEndpointConnections` | ARM wire type of the generated kind (`apis/arm`) |
+| `securityandcompliance.azure.hfl.dev/MIPPolicySyncPrivateEndpointConnection` | `Microsoft.SecurityAndCompliance/privateLinkServicesForMIPPolicySync/privateEndpointConnections` | ARM wire type of the generated kind (`apis/arm`) |
+| `securityandcompliance.azure.hfl.dev/O365ManagementActivityAPIPrivateEndpointConnection` | `Microsoft.SecurityAndCompliance/privateLinkServicesForO365ManagementActivityAPI/privateEndpointConnections` | ARM wire type of the generated kind (`apis/arm`) |
+| `securityandcompliance.azure.hfl.dev/PrivateLinkServicesForEDMUpload` | `Microsoft.SecurityAndCompliance/privateLinkServicesForEDMUpload` | ARM wire type of the generated kind (`apis/arm`) |
+| `securityandcompliance.azure.hfl.dev/PrivateLinkServicesForM365ComplianceCenter` | `Microsoft.SecurityAndCompliance/privateLinkServicesForM365ComplianceCenter` | ARM wire type of the generated kind (`apis/arm`) |
+| `securityandcompliance.azure.hfl.dev/PrivateLinkServicesForM365SecurityCenter` | `Microsoft.SecurityAndCompliance/privateLinkServicesForM365SecurityCenter` | ARM wire type of the generated kind (`apis/arm`) |
+| `securityandcompliance.azure.hfl.dev/PrivateLinkServicesForMIPPolicySync` | `Microsoft.SecurityAndCompliance/privateLinkServicesForMIPPolicySync` | ARM wire type of the generated kind (`apis/arm`) |
+| `securityandcompliance.azure.hfl.dev/PrivateLinkServicesForO365ManagementActivityAPI` | `Microsoft.SecurityAndCompliance/privateLinkServicesForO365ManagementActivityAPI` | ARM wire type of the generated kind (`apis/arm`) |
+| `securityandcompliance.azure.hfl.dev/PrivateLinkServicesForSCCPowershell` | `Microsoft.SecurityAndCompliance/privateLinkServicesForSCCPowershell` | ARM wire type of the generated kind (`apis/arm`) |
+| `securityandcompliance.azure.hfl.dev/SCCPowershellPrivateEndpointConnection` | `Microsoft.SecurityAndCompliance/privateLinkServicesForSCCPowershell/privateEndpointConnections` | ARM wire type of the generated kind (`apis/arm`) |
 | `securityinsights.azure.hfl.dev/AlertRule` | `Microsoft.SecurityInsights/alertRules` | ARM wire type of the generated kind (`apis/arm`) |
 | `securityinsights.azure.hfl.dev/AlertRulesAction` | `Microsoft.SecurityInsights/alertRules/actions` | ARM wire type of the generated kind (`apis/arm`) |
 | `securityinsights.azure.hfl.dev/AutomationRule` | `Microsoft.SecurityInsights/automationRules` | ARM wire type of the generated kind (`apis/arm`) |
@@ -1815,10 +1833,10 @@ checks found:
 <!-- upjet:start -->
 | What | Count |
 | --- | ---: |
-| Kinds of ours (in the denominator) | 1385 |
+| Kinds of ours (in the denominator) | 1403 |
 | ... with an Upjet resource | 301 |
 | ... of which Upjet's maintainers have not tested (`externalnamenottested.go`) | 62 |
-| ... with none (`noUpjet` and unmatched) | 1084 |
+| ... with none (`noUpjet` and unmatched) | 1102 |
 | Upjet references on our kinds | 523 |
 | ... a Kubernetes reference here | 89 |
 | ... of which labelled from Upjet (`hack/coverage/upjet.yaml`) | 0 |

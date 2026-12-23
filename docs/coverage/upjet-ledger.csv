@@ -215,6 +215,12 @@ azurestackhcivm.azure.hfl.dev/VirtualMachineInstancesGuestAgent,Microsoft.AzureS
 baremetalinfrastructure.azure.hfl.dev/BareMetalStorageInstance,Microsoft.BareMetalInfrastructure/bareMetalStorageInstances,conformance,,no Upjet resource,,,,,,,,
 batch.azure.hfl.dev/BatchAccountsApplication,Microsoft.Batch/batchAccounts/applications,conformance,azurerm_batch_application,false,0,0,0,0,0,0,0,agrees
 batch.azure.hfl.dev/BatchAccountsPool,Microsoft.Batch/batchAccounts/pools,conformance,azurerm_batch_pool,false,0,0,0,0,0,0,0,agrees
+billing.azure.hfl.dev/BillingAccountsAssociatedTenant,Microsoft.Billing/billingAccounts/associatedTenants,conformance,,no Upjet resource,,,,,,,,
+billing.azure.hfl.dev/BillingAccountsBillingProfile,Microsoft.Billing/billingAccounts/billingProfiles,conformance,,no Upjet resource,,,,,,,,
+billing.azure.hfl.dev/BillingAccountsBillingProfilesInvoiceSection,Microsoft.Billing/billingAccounts/billingProfiles/invoiceSections,conformance,,no Upjet resource,,,,,,,,
+billing.azure.hfl.dev/BillingAccountsBillingRoleAssignment,Microsoft.Billing/billingAccounts/billingRoleAssignments,conformance,,no Upjet resource,,,,,,,,
+billing.azure.hfl.dev/BillingAccountsDepartmentsBillingRoleAssignment,Microsoft.Billing/billingAccounts/departments/billingRoleAssignments,conformance,,no Upjet resource,,,,,,,,
+billing.azure.hfl.dev/BillingAccountsEnrollmentAccountsBillingRoleAssignment,Microsoft.Billing/billingAccounts/enrollmentAccounts/billingRoleAssignments,conformance,,no Upjet resource,,,,,,,,
 billingbenefits.azure.hfl.dev/ConditionalCredit,Microsoft.BillingBenefits/conditionalCredits,conformance,,no Upjet resource,,,,,,,,
 billingbenefits.azure.hfl.dev/Credit,Microsoft.BillingBenefits/credits,conformance,,no Upjet resource,,,,,,,,
 billingbenefits.azure.hfl.dev/CreditsSource,Microsoft.BillingBenefits/credits/sources,conformance,,no Upjet resource,,,,,,,,
@@ -1149,6 +1155,18 @@ security.azure.hfl.dev/SqlVulnerabilityAssessmentsBaselineRule,Microsoft.Securit
 security.azure.hfl.dev/Standard,Microsoft.Security/standards,conformance,,no Upjet resource,,,,,,,,
 security.azure.hfl.dev/StandardAssignment,Microsoft.Security/standardAssignments,conformance,,no Upjet resource,,,,,,,,
 security.azure.hfl.dev/WorkspaceSetting,Microsoft.Security/workspaceSettings,conformance,azurerm_security_center_workspace,true,0,1,0,0,0,1,0,agrees
+securityandcompliance.azure.hfl.dev/EDMUploadPrivateEndpointConnection,Microsoft.SecurityAndCompliance/privateLinkServicesForEDMUpload/privateEndpointConnections,conformance,,no Upjet resource,,,,,,,,
+securityandcompliance.azure.hfl.dev/M365ComplianceCenterPrivateEndpointConnection,Microsoft.SecurityAndCompliance/privateLinkServicesForM365ComplianceCenter/privateEndpointConnections,conformance,,no Upjet resource,,,,,,,,
+securityandcompliance.azure.hfl.dev/M365SecurityCenterPrivateEndpointConnection,Microsoft.SecurityAndCompliance/privateLinkServicesForM365SecurityCenter/privateEndpointConnections,conformance,,no Upjet resource,,,,,,,,
+securityandcompliance.azure.hfl.dev/MIPPolicySyncPrivateEndpointConnection,Microsoft.SecurityAndCompliance/privateLinkServicesForMIPPolicySync/privateEndpointConnections,conformance,,no Upjet resource,,,,,,,,
+securityandcompliance.azure.hfl.dev/O365ManagementActivityAPIPrivateEndpointConnection,Microsoft.SecurityAndCompliance/privateLinkServicesForO365ManagementActivityAPI/privateEndpointConnections,conformance,,no Upjet resource,,,,,,,,
+securityandcompliance.azure.hfl.dev/PrivateLinkServicesForEDMUpload,Microsoft.SecurityAndCompliance/privateLinkServicesForEDMUpload,conformance,,no Upjet resource,,,,,,,,
+securityandcompliance.azure.hfl.dev/PrivateLinkServicesForM365ComplianceCenter,Microsoft.SecurityAndCompliance/privateLinkServicesForM365ComplianceCenter,conformance,,no Upjet resource,,,,,,,,
+securityandcompliance.azure.hfl.dev/PrivateLinkServicesForM365SecurityCenter,Microsoft.SecurityAndCompliance/privateLinkServicesForM365SecurityCenter,conformance,,no Upjet resource,,,,,,,,
+securityandcompliance.azure.hfl.dev/PrivateLinkServicesForMIPPolicySync,Microsoft.SecurityAndCompliance/privateLinkServicesForMIPPolicySync,conformance,,no Upjet resource,,,,,,,,
+securityandcompliance.azure.hfl.dev/PrivateLinkServicesForO365ManagementActivityAPI,Microsoft.SecurityAndCompliance/privateLinkServicesForO365ManagementActivityAPI,conformance,,no Upjet resource,,,,,,,,
+securityandcompliance.azure.hfl.dev/PrivateLinkServicesForSCCPowershell,Microsoft.SecurityAndCompliance/privateLinkServicesForSCCPowershell,conformance,,no Upjet resource,,,,,,,,
+securityandcompliance.azure.hfl.dev/SCCPowershellPrivateEndpointConnection,Microsoft.SecurityAndCompliance/privateLinkServicesForSCCPowershell/privateEndpointConnections,conformance,,no Upjet resource,,,,,,,,
 securityinsights.azure.hfl.dev/AlertRule,Microsoft.SecurityInsights/alertRules,conformance,azurerm_sentinel_alert_rule_fusion;azurerm_sentinel_alert_rule_machine_learning_behavior_analytics;azurerm_sentinel_alert_rule_ms_security_incident;azurerm_sentinel_alert_rule_nrt;azurerm_sentinel_alert_rule_scheduled,true;false,0,3,0,0,0,4,0,agrees
 securityinsights.azure.hfl.dev/AlertRulesAction,Microsoft.SecurityInsights/alertRules/actions,conformance,,no Upjet resource,,,,,,,,
 securityinsights.azure.hfl.dev/AutomationRule,Microsoft.SecurityInsights/automationRules,conformance,azurerm_sentinel_automation_rule,true,0,0,0,0,1,1,1,n/a (provider)
