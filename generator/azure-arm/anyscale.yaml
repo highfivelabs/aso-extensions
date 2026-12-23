@@ -53,6 +53,14 @@ typeTransformers:
     property: EnvVars
     remove: true
     because: may hold credentials
+  - group: anyscale
+    version: v20260901
+    name: TracingConfig
+    property: SamplingRatio
+    target:
+      name: float
+      optional: true
+    because: a share from 0 to 1, which the generator makes a whole number because its bounds are; Azure checks the bounds
 groupModelConfiguration:
   2026-09-01:
     Cloud:

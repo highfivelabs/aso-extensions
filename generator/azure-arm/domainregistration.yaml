@@ -1,6 +1,8 @@
 # App Service domains (Microsoft.DomainRegistration, 2024-11-01, the newest
 # stable version). Azure Service Operator has none of it (docs/plan.md f123).
-# Owned by a resource group and our Domain. Making a Domain buys it.
+# Owned by a resource group and our Domain. Making a Domain buys it,
+# and deleting it deletes the registration: annotate it with the reconcile
+# policy detach-on-delete to keep it.
 typeFilters:
   - action: include
     group: domainregistration

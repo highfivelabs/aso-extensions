@@ -475,6 +475,7 @@ func (a *ARM) serveResource(w http.ResponseWriter, r *http.Request, id string) {
 			}
 		}
 		a.makeAVSKeys(id, body)
+		a.makePeeringKeys(id, body)
 		if status, code, msg := a.checkPolicy(id, body); code != "" {
 			writeError(w, status, code, msg)
 			return

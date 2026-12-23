@@ -23,6 +23,18 @@ typeTransformers:
     property: PeeringServicePrefixKey
     remove: true
     because: a credential; not shown in the status
+  - group: peering
+    version: v20250501
+    name: PeeringRegisteredAsnProperties_STATUS;PeeringRegisteredPrefixProperties_STATUS
+    property: PeeringServicePrefixKey
+    remove: true
+    because: a key Azure makes, exported to a Secret; not shown in the status
+  - group: peering
+    version: v20250501
+    name: LogAnalyticsWorkspaceProperties_STATUS
+    property: Key
+    remove: true
+    because: a workspace key; not shown in the status
 groupModelConfiguration:
   2025-05-01:
     PeerAsn:
@@ -43,9 +55,13 @@ groupModelConfiguration:
     Peerings_RegisteredAsn:
       $exportAs: PeeringsRegisteredAsn
       $supportedFrom: v0.1.0
+      $azureGeneratedSecrets:
+        - PeeringServicePrefixKey # made by Azure; the provider gives it to its customer
     Peerings_RegisteredPrefix:
       $exportAs: PeeringsRegisteredPrefix
       $supportedFrom: v0.1.0
+      $azureGeneratedSecrets:
+        - PeeringServicePrefixKey # made by Azure; the provider gives it to its customer
     BgpSession:
       Md5AuthenticationKey:
         $importSecretMode: required # the session's shared key

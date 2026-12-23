@@ -1,7 +1,8 @@
 # App Service certificate orders (Microsoft.CertificateRegistration, 2024-11-01,
 # the newest stable version) and the vault each keeps its certificate in. Azure
 # Service Operator has none of it (docs/plan.md f123). Owned by a resource group
-# and our CertificateOrder. Making a CertificateOrder buys a certificate; its
+# and our CertificateOrder. Making a CertificateOrder buys a certificate, and
+# deleting it deletes the order (reconcile policy detach-on-delete keeps it); its
 # private key goes to Key Vault, never to the status.
 typeFilters:
   - action: include
