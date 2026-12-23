@@ -407,6 +407,8 @@ groupModelConfiguration:
     AutomationActionEventHub:
       EventHubResourceId:
         $referenceType: arm # autolabel: review
+      ConnectionString:
+        $importSecretMode: optional # holds a key: from a Secret (connectionStringFromSecret)
     AutomationActionWorkspace:
       WorkspaceResourceId:
         $referenceType: arm # autolabel: review

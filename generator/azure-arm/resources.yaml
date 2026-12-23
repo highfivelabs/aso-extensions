@@ -33,6 +33,19 @@ typeFilters:
   - action: prune
     group: resources
     because: every other version is left alone
+typeTransformers:
+  - group: resources
+    version: v20250701
+    name: DeploymentStacksTemplateLink_STATUS
+    property: QueryString
+    remove: true
+    because: a credential; not shown in the status (HFL-1765)
+  - group: resources
+    version: v20250401
+    name: TemplateLink_STATUS
+    property: QueryString
+    remove: true
+    because: a credential; not shown in the status (HFL-1765)
 groupModelConfiguration:
   2025-04-01:
     Tag:
@@ -51,6 +64,8 @@ groupModelConfiguration:
     TemplateLink:
       Id:
         $referenceType: arm # a template spec version
+      QueryString:
+        $importSecretMode: optional # may hold a SAS token: from a Secret (queryStringFromSecret)
     KeyVaultReference:
       Id:
         $referenceType: arm # the vault a secure parameter is read from
@@ -90,6 +105,8 @@ groupModelConfiguration:
     DeploymentStacksTemplateLink:
       Id:
         $referenceType: arm # autolabel: review
+      QueryString:
+        $importSecretMode: optional # may hold a SAS token: from a Secret (queryStringFromSecret)
     KeyVaultReference:
       Id:
         $referenceType: arm # autolabel: review

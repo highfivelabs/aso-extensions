@@ -1,5 +1,11 @@
 typeTransformers:
   - group: compute
+    version: v20250401
+    name: OSProfile_STATUS
+    property: CustomData
+    remove: true
+    because: a credential; not shown in the status (HFL-1765)
+  - group: compute
     version: v20260401
     name: VirtualMachineRunCommandProperties_STATUS
     property: RunAsPassword
@@ -240,6 +246,9 @@ groupModelConfiguration:
     RestorePointCollectionSourceProperties:
       Id:
         $referenceType: arm # the source virtual machine: ASO's or our VirtualMachine, or an ARM ID (autolabel, reviewed)
+    OSProfile:
+      CustomData:
+        $importSecretMode: optional # cloud-init data, which may hold a credential: from a Secret (customDataFromSecret)
   2024-11-04:
     # Cloud Services (extended support), which Microsoft retires on 2027-03-31 (f151).
     CloudService:

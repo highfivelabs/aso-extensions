@@ -288,6 +288,9 @@ groupModelConfiguration:
     MetadataProperties:
       ParentId:
         $referenceType: arm # the content item (an alert rule, a workbook, ...) the metadata is for: ours by object, or an ARM ID (autolabel wrote simple; reviewed)
+    ApiKeyAuthModel:
+      ApiKey:
+        $importSecretMode: optional # from a Secret (apiKeyFromSecret)
   # Sentinel settings (polymorphic: Anomalies, EntityAnalytics, EyesOn,
   # Ueba; each leaf embedded, as security.yaml's Setting) and the workspace
   # manager (one workspace managing content in member workspaces), preview

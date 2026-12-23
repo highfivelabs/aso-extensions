@@ -362,6 +362,9 @@ groupModelConfiguration:
     Sites_Slots_Siteextension:
       $exportAs: SitesSlotsSiteextension
       $supportedFrom: v0.1.0
+    ConnStringInfo:
+      ConnectionString:
+        $importSecretMode: optional # from a Secret (connectionStringFromSecret)
   # Logic Apps API connections, custom APIs (custom connectors) and on-premises
   # data gateways (logicAppsManagementClient.json, 2016-06-01, their only
   # version; docs/plan.md f56). In a resource group.
