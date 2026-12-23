@@ -79,6 +79,9 @@ groupModelConfiguration:
     AiManagers_Namespaces_ModelDeployment:
       $exportAs: AiManagersNamespacesModelDeployment
       $supportedFrom: v0.1.0
+    BaseModelReference:
+      Id:
+        $referenceType: simple # a model of Hugging Face
   2025-09-02-preview:
     # Scripts and images baked into nodes. Preview only (f156).
     NodeCustomization:
