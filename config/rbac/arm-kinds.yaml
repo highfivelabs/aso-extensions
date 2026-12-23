@@ -108,6 +108,7 @@ rules:
   - machinelearningservices.azure.hfl.dev
   - maintenance.azure.hfl.dev
   - managedidentity.azure.hfl.dev
+  - managednetworkfabric.azure.hfl.dev
   - managedservices.azure.hfl.dev
   - management.azure.hfl.dev
   - maps.azure.hfl.dev
@@ -267,6 +268,7 @@ rules:
   - machinelearningservices.azure.hfl.dev
   - maintenance.azure.hfl.dev
   - managedidentity.azure.hfl.dev
+  - managednetworkfabric.azure.hfl.dev
   - managedservices.azure.hfl.dev
   - management.azure.hfl.dev
   - maps.azure.hfl.dev

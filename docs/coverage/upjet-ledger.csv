@@ -761,6 +761,18 @@ machinelearningservices.azure.hfl.dev/WorkspacesServerlessEndpoint,Microsoft.Mac
 maintenance.azure.hfl.dev/ConfigurationAssignment,Microsoft.Maintenance/configurationAssignments,conformance,azurerm_maintenance_assignment_dedicated_host;azurerm_maintenance_assignment_virtual_machine;azurerm_maintenance_assignment_virtual_machine_scale_set,true;false,2,2,0,0,0,2,0,n/a (no provider path)
 maintenance.azure.hfl.dev/MaintenanceConfiguration,Microsoft.Maintenance/maintenanceConfigurations,conformance,azurerm_maintenance_configuration,true,0,1,0,0,0,1,0,agrees
 managedidentity.azure.hfl.dev/UserAssignedIdentity,Microsoft.ManagedIdentity/userAssignedIdentities,conformance,azurerm_user_assigned_identity,true,0,1,0,0,0,1,0,n/a (provider)
+managednetworkfabric.azure.hfl.dev/AccessControlList,Microsoft.ManagedNetworkFabric/accessControlLists,conformance,,no Upjet resource,,,,,,,,
+managednetworkfabric.azure.hfl.dev/InternetGateway,Microsoft.ManagedNetworkFabric/internetGateways,conformance,,no Upjet resource,,,,,,,,
+managednetworkfabric.azure.hfl.dev/InternetGatewayRule,Microsoft.ManagedNetworkFabric/internetGatewayRules,conformance,,no Upjet resource,,,,,,,,
+managednetworkfabric.azure.hfl.dev/IpCommunity,Microsoft.ManagedNetworkFabric/ipCommunities,conformance,,no Upjet resource,,,,,,,,
+managednetworkfabric.azure.hfl.dev/IpExtendedCommunity,Microsoft.ManagedNetworkFabric/ipExtendedCommunities,conformance,,no Upjet resource,,,,,,,,
+managednetworkfabric.azure.hfl.dev/IpPrefix,Microsoft.ManagedNetworkFabric/ipPrefixes,conformance,,no Upjet resource,,,,,,,,
+managednetworkfabric.azure.hfl.dev/L2IsolationDomain,Microsoft.ManagedNetworkFabric/l2IsolationDomains,conformance,,no Upjet resource,,,,,,,,
+managednetworkfabric.azure.hfl.dev/L3IsolationDomain,Microsoft.ManagedNetworkFabric/l3IsolationDomains,conformance,,no Upjet resource,,,,,,,,
+managednetworkfabric.azure.hfl.dev/L3IsolationDomainsExternalNetwork,Microsoft.ManagedNetworkFabric/l3IsolationDomains/externalNetworks,conformance,,no Upjet resource,,,,,,,,
+managednetworkfabric.azure.hfl.dev/L3IsolationDomainsInternalNetwork,Microsoft.ManagedNetworkFabric/l3IsolationDomains/internalNetworks,conformance,,no Upjet resource,,,,,,,,
+managednetworkfabric.azure.hfl.dev/NeighborGroup,Microsoft.ManagedNetworkFabric/neighborGroups,conformance,,no Upjet resource,,,,,,,,
+managednetworkfabric.azure.hfl.dev/RoutePolicy,Microsoft.ManagedNetworkFabric/routePolicies,conformance,,no Upjet resource,,,,,,,,
 managedservices.azure.hfl.dev/RegistrationAssignment,Microsoft.ManagedServices/registrationAssignments,conformance,,no Upjet resource,,,,,,,,
 managedservices.azure.hfl.dev/RegistrationDefinition,Microsoft.ManagedServices/registrationDefinitions,conformance,,no Upjet resource,,,,,,,,
 management.azure.hfl.dev/ManagementGroup,Microsoft.Management/managementGroups,conformance,azurerm_management_group,true,1,0,0,0,0,2,2,agrees

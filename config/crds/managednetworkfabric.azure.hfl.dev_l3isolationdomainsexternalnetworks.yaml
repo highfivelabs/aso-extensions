@@ -1,0 +1,928 @@
+---
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  annotations:
+    controller-gen.kubebuilder.io/version: v0.19.0
+  name: l3isolationdomainsexternalnetworks.managednetworkfabric.azure.hfl.dev
+spec:
+  group: managednetworkfabric.azure.hfl.dev
+  names:
+    categories:
+    - azure
+    - managednetworkfabric
+    kind: L3IsolationDomainsExternalNetwork
+    listKind: L3IsolationDomainsExternalNetworkList
+    plural: l3isolationdomainsexternalnetworks
+    singular: l3isolationdomainsexternalnetwork
+  scope: Namespaced
+  versions:
+  - additionalPrinterColumns:
+    - jsonPath: .status.conditions[?(@.type=='Ready')].status
+      name: Ready
+      type: string
+    - jsonPath: .status.conditions[?(@.type=='Ready')].severity
+      name: Severity
+      type: string
+    - jsonPath: .status.conditions[?(@.type=='Ready')].reason
+      name: Reason
+      type: string
+    - jsonPath: .status.conditions[?(@.type=='Ready')].message
+      name: Message
+      type: string
+    name: v20250715
+    schema:
+      openAPIV3Schema:
+        description: |-
+          Generator information:
+          - Generated from: /managednetworkfabric/resource-manager/Microsoft.ManagedNetworkFabric/ManagedNetworkFabric/stable/2025-07-15/managednetworkfabric.json
+          - ARM URI: /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ManagedNetworkFabric/l3IsolationDomains/{l3IsolationDomainName}/externalNetworks/{externalNetworkName}
+        properties:
+          apiVersion:
+            description: |-
+              APIVersion defines the versioned schema of this representation of an object.
+              Servers should convert recognized schemas to the latest internal value, and
+              may reject unrecognized values.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
+            type: string
+          kind:
+            description: |-
+              Kind is a string value representing the REST resource this object represents.
+              Servers may infer this from the endpoint the client submits requests to.
+              Cannot be updated.
+              In CamelCase.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
+            type: string
+          metadata:
+            type: object
+          spec:
+            properties:
+              annotation:
+                description: 'Annotation: Switch configuration description.'
+                type: string
+              azureName:
+                description: |-
+                  AzureName: The name of the resource in Azure. This is often the same as the name of the resource in Kubernetes but it
+                  doesn't have to be.
+                pattern: ^[a-zA-Z]{1}[a-zA-Z0-9-_]{2,127}$
+                type: string
+              exportRoutePolicy:
+                description: 'ExportRoutePolicy: Export Route Policy either IPv4 or
+                  IPv6.'
+                properties:
+                  exportIpv4RoutePolicyReference:
+                    description: 'ExportIpv4RoutePolicyReference: ARM resource ID
+                      of RoutePolicy.'
+                    properties:
+                      armId:
+                        description: |-
+                          ARMID is a string of the form /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}.
+                          The /resourcegroups/{resourceGroupName} bit is optional as some resources are scoped at the subscription level
+                          ARMID is mutually exclusive with Group, Kind, Namespace and Name.
+                        pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                        type: string
+                      group:
+                        description: Group is the Kubernetes group of the resource.
+                        type: string
+                      kind:
+                        description: Kind is the Kubernetes kind of the resource.
+                        type: string
+                      name:
+                        description: Name is the Kubernetes name of the resource.
+                        type: string
+                    type: object
+                  exportIpv6RoutePolicyReference:
+                    description: 'ExportIpv6RoutePolicyReference: ARM resource ID
+                      of RoutePolicy.'
+                    properties:
+                      armId:
+                        description: |-
+                          ARMID is a string of the form /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}.
+                          The /resourcegroups/{resourceGroupName} bit is optional as some resources are scoped at the subscription level
+                          ARMID is mutually exclusive with Group, Kind, Namespace and Name.
+                        pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                        type: string
+                      group:
+                        description: Group is the Kubernetes group of the resource.
+                        type: string
+                      kind:
+                        description: Kind is the Kubernetes kind of the resource.
+                        type: string
+                      name:
+                        description: Name is the Kubernetes name of the resource.
+                        type: string
+                    type: object
+                type: object
+              importRoutePolicy:
+                description: 'ImportRoutePolicy: Import Route Policy either IPv4 or
+                  IPv6.'
+                properties:
+                  importIpv4RoutePolicyReference:
+                    description: 'ImportIpv4RoutePolicyReference: ARM resource ID
+                      of RoutePolicy.'
+                    properties:
+                      armId:
+                        description: |-
+                          ARMID is a string of the form /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}.
+                          The /resourcegroups/{resourceGroupName} bit is optional as some resources are scoped at the subscription level
+                          ARMID is mutually exclusive with Group, Kind, Namespace and Name.
+                        pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                        type: string
+                      group:
+                        description: Group is the Kubernetes group of the resource.
+                        type: string
+                      kind:
+                        description: Kind is the Kubernetes kind of the resource.
+                        type: string
+                      name:
+                        description: Name is the Kubernetes name of the resource.
+                        type: string
+                    type: object
+                  importIpv6RoutePolicyReference:
+                    description: 'ImportIpv6RoutePolicyReference: ARM resource ID
+                      of RoutePolicy.'
+                    properties:
+                      armId:
+                        description: |-
+                          ARMID is a string of the form /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}.
+                          The /resourcegroups/{resourceGroupName} bit is optional as some resources are scoped at the subscription level
+                          ARMID is mutually exclusive with Group, Kind, Namespace and Name.
+                        pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                        type: string
+                      group:
+                        description: Group is the Kubernetes group of the resource.
+                        type: string
+                      kind:
+                        description: Kind is the Kubernetes kind of the resource.
+                        type: string
+                      name:
+                        description: Name is the Kubernetes name of the resource.
+                        type: string
+                    type: object
+                type: object
+              networkToNetworkInterconnectReference:
+                description: |-
+                  NetworkToNetworkInterconnectReference: ARM Resource ID of the networkToNetworkInterconnectId of the ExternalNetwork
+                  resource.
+                properties:
+                  armId:
+                    description: |-
+                      ARMID is a string of the form /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}.
+                      The /resourcegroups/{resourceGroupName} bit is optional as some resources are scoped at the subscription level
+                      ARMID is mutually exclusive with Group, Kind, Namespace and Name.
+                    pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                    type: string
+                  group:
+                    description: Group is the Kubernetes group of the resource.
+                    type: string
+                  kind:
+                    description: Kind is the Kubernetes kind of the resource.
+                    type: string
+                  name:
+                    description: Name is the Kubernetes name of the resource.
+                    type: string
+                type: object
+              operatorSpec:
+                description: |-
+                  OperatorSpec: The specification for configuring operator behavior. This field is interpreted by the operator and not
+                  passed directly to Azure
+                properties:
+                  configMapExpressions:
+                    description: 'ConfigMapExpressions: configures where to place
+                      operator written dynamic ConfigMaps (created with CEL expressions).'
+                    items:
+                      description: |-
+                        DestinationExpression is a CEL expression and a destination to store the result in. The destination may
+                        be a secret or a configmap. The value of the expression is stored at the specified location in
+                        the destination.
+                      properties:
+                        annotations:
+                          additionalProperties:
+                            type: string
+                          description: Annotations is an optional set of annotations
+                            to apply to the destination resource.
+                          type: object
+                        key:
+                          description: |-
+                            Key is the key in the ConfigMap or Secret being written to. If the CEL expression in Value returns a string
+                            this is required to identify what key to write to. If the CEL expression in Value returns a map[string]string
+                            Key must not be set, instead the keys written will be determined dynamically based on the keys of the resulting
+                            map[string]string.
+                          type: string
+                        labels:
+                          additionalProperties:
+                            type: string
+                          description: Labels is an optional set of labels to apply
+                            to the destination resource.
+                          type: object
+                        name:
+                          description: |-
+                            Name is the name of the Kubernetes configmap or secret to write to.
+                            The configmap or secret will be created in the same namespace as the resource.
+                          type: string
+                        value:
+                          description: |-
+                            Value is a CEL expression. The CEL expression may return a string or a map[string]string. For more information
+                            on CEL in ASO see https://azure.github.io/azure-service-operator/guide/expressions/
+                          type: string
+                      required:
+                      - name
+                      - value
+                      type: object
+                    type: array
+                  secretExpressions:
+                    description: 'SecretExpressions: configures where to place operator
+                      written dynamic secrets (created with CEL expressions).'
+                    items:
+                      description: |-
+                        DestinationExpression is a CEL expression and a destination to store the result in. The destination may
+                        be a secret or a configmap. The value of the expression is stored at the specified location in
+                        the destination.
+                      properties:
+                        annotations:
+                          additionalProperties:
+                            type: string
+                          description: Annotations is an optional set of annotations
+                            to apply to the destination resource.
+                          type: object
+                        key:
+                          description: |-
+                            Key is the key in the ConfigMap or Secret being written to. If the CEL expression in Value returns a string
+                            this is required to identify what key to write to. If the CEL expression in Value returns a map[string]string
+                            Key must not be set, instead the keys written will be determined dynamically based on the keys of the resulting
+                            map[string]string.
+                          type: string
+                        labels:
+                          additionalProperties:
+                            type: string
+                          description: Labels is an optional set of labels to apply
+                            to the destination resource.
+                          type: object
+                        name:
+                          description: |-
+                            Name is the name of the Kubernetes configmap or secret to write to.
+                            The configmap or secret will be created in the same namespace as the resource.
+                          type: string
+                        value:
+                          description: |-
+                            Value is a CEL expression. The CEL expression may return a string or a map[string]string. For more information
+                            on CEL in ASO see https://azure.github.io/azure-service-operator/guide/expressions/
+                          type: string
+                      required:
+                      - name
+                      - value
+                      type: object
+                    type: array
+                type: object
+              optionAProperties:
+                description: 'OptionAProperties: option A properties object'
+                properties:
+                  bfdConfiguration:
+                    description: 'BfdConfiguration: BFD configuration properties'
+                    properties:
+                      intervalInMilliSeconds:
+                        description: 'IntervalInMilliSeconds: Interval in milliseconds.
+                          Example: 300.'
+                        type: integer
+                      multiplier:
+                        description: 'Multiplier: Multiplier for the Bfd Configuration.
+                          Example: 5.'
+                        type: integer
+                    type: object
+                  bmpConfiguration:
+                    description: 'BmpConfiguration: BMP Monitor Configuration.'
+                    properties:
+                      configurationState:
+                        description: 'ConfigurationState: BMP Configuration State.'
+                        enum:
+                        - Disabled
+                        - Enabled
+                        type: string
+                    type: object
+                  egressAclReference:
+                    description: 'EgressAclReference: Egress Acl. ARM resource ID
+                      of Access Control Lists.'
+                    properties:
+                      armId:
+                        description: |-
+                          ARMID is a string of the form /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}.
+                          The /resourcegroups/{resourceGroupName} bit is optional as some resources are scoped at the subscription level
+                          ARMID is mutually exclusive with Group, Kind, Namespace and Name.
+                        pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                        type: string
+                      group:
+                        description: Group is the Kubernetes group of the resource.
+                        type: string
+                      kind:
+                        description: Kind is the Kubernetes kind of the resource.
+                        type: string
+                      name:
+                        description: Name is the Kubernetes name of the resource.
+                        type: string
+                    type: object
+                  ingressAclReference:
+                    description: 'IngressAclReference: Ingress Acl. ARM resource ID
+                      of Access Control Lists.'
+                    properties:
+                      armId:
+                        description: |-
+                          ARMID is a string of the form /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}.
+                          The /resourcegroups/{resourceGroupName} bit is optional as some resources are scoped at the subscription level
+                          ARMID is mutually exclusive with Group, Kind, Namespace and Name.
+                        pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                        type: string
+                      group:
+                        description: Group is the Kubernetes group of the resource.
+                        type: string
+                      kind:
+                        description: Kind is the Kubernetes kind of the resource.
+                        type: string
+                      name:
+                        description: Name is the Kubernetes name of the resource.
+                        type: string
+                    type: object
+                  mtu:
+                    description: 'Mtu: MTU to use for option A peering.'
+                    maximum: 9200
+                    minimum: 64
+                    type: integer
+                  nativeIpv4PrefixLimit:
+                    description: 'NativeIpv4PrefixLimit: Native IPv4 prefix limits
+                      configuration'
+                    properties:
+                      prefixLimits:
+                        description: 'PrefixLimits: Prefix limits'
+                        items:
+                          description: Prefix Limit properties.
+                          properties:
+                            idleTimeExpiry:
+                              description: 'IdleTimeExpiry: Idle Time Expiry in seconds,
+                                default is 60.'
+                              type: integer
+                            maximumRoutes:
+                              description: 'MaximumRoutes: Maximum routes allowed.'
+                              type: integer
+                            threshold:
+                              description: 'Threshold: Limit at which route prefixes
+                                a warning is generate.'
+                              type: integer
+                          type: object
+                        minItems: 1
+                        type: array
+                    type: object
+                  nativeIpv6PrefixLimit:
+                    description: 'NativeIpv6PrefixLimit: Native IPv6 prefix limits
+                      configuration'
+                    properties:
+                      prefixLimits:
+                        description: 'PrefixLimits: Prefix limits'
+                        items:
+                          description: Prefix Limit properties.
+                          properties:
+                            idleTimeExpiry:
+                              description: 'IdleTimeExpiry: Idle Time Expiry in seconds,
+                                default is 60.'
+                              type: integer
+                            maximumRoutes:
+                              description: 'MaximumRoutes: Maximum routes allowed.'
+                              type: integer
+                            threshold:
+                              description: 'Threshold: Limit at which route prefixes
+                                a warning is generate.'
+                              type: integer
+                          type: object
+                        minItems: 1
+                        type: array
+                    type: object
+                  peerASN:
+                    description: 'PeerASN: Peer ASN number.Example : 28'
+                    maximum: 4294967295
+                    minimum: 1
+                    type: integer
+                  primaryIpv4Prefix:
+                    description: 'PrimaryIpv4Prefix: IPv4 Address Prefix.'
+                    type: string
+                  primaryIpv6Prefix:
+                    description: 'PrimaryIpv6Prefix: IPv6 Address Prefix.'
+                    type: string
+                  secondaryIpv4Prefix:
+                    description: 'SecondaryIpv4Prefix: Secondary IPv4 Address Prefix.'
+                    type: string
+                  secondaryIpv6Prefix:
+                    description: 'SecondaryIpv6Prefix: Secondary IPv6 Address Prefix.'
+                    type: string
+                  v4OverV6BgpSession:
+                    description: 'V4OverV6BgpSession: V4OverV6 BGP Session state'
+                    enum:
+                    - Disabled
+                    - Enabled
+                    type: string
+                  v6OverV4BgpSession:
+                    description: 'V6OverV4BgpSession: V6OverV4 BGP Session state'
+                    enum:
+                    - Disabled
+                    - Enabled
+                    type: string
+                  vlanId:
+                    description: 'VlanId: Vlan identifier. Example : 501'
+                    maximum: 4094
+                    minimum: 501
+                    type: integer
+                required:
+                - peerASN
+                - vlanId
+                type: object
+              optionBProperties:
+                description: 'OptionBProperties: option B properties object'
+                properties:
+                  exportRouteTargets:
+                    description: 'ExportRouteTargets: RouteTargets to be applied.
+                      This is used for the backward compatibility.'
+                    items:
+                      type: string
+                    type: array
+                  importRouteTargets:
+                    description: 'ImportRouteTargets: RouteTargets to be applied.
+                      This is used for the backward compatibility.'
+                    items:
+                      type: string
+                    type: array
+                  routeTargets:
+                    description: 'RouteTargets: RouteTargets to be applied.'
+                    properties:
+                      exportIpv4RouteTargets:
+                        description: 'ExportIpv4RouteTargets: Route Targets to be
+                          applied for outgoing routes into CE.'
+                        items:
+                          type: string
+                        type: array
+                      exportIpv6RouteTargets:
+                        description: 'ExportIpv6RouteTargets: Route Targets to be
+                          applied for outgoing routes from CE.'
+                        items:
+                          type: string
+                        type: array
+                      importIpv4RouteTargets:
+                        description: 'ImportIpv4RouteTargets: Route Targets to be
+                          applied for incoming routes into CE.'
+                        items:
+                          type: string
+                        type: array
+                      importIpv6RouteTargets:
+                        description: 'ImportIpv6RouteTargets: Route Targets to be
+                          applied for incoming routes from CE.'
+                        items:
+                          type: string
+                        type: array
+                    type: object
+                type: object
+              owner:
+                description: |-
+                  Owner: The owner of the resource. The owner controls where the resource goes when it is deployed. The owner also
+                  controls the resources lifecycle. When the owner is deleted the resource will also be deleted. Owner is expected to be a
+                  reference to a managednetworkfabric.azure.hfl.dev/L3IsolationDomain resource
+                properties:
+                  armId:
+                    pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                    type: string
+                  name:
+                    description: This is the name of the Kubernetes resource to reference.
+                    type: string
+                type: object
+                x-kubernetes-validations:
+                - message: set exactly one of name and armId
+                  rule: has(self.name) != has(self.armId)
+              peeringOption:
+                description: 'PeeringOption: Peering option list.'
+                enum:
+                - OptionA
+                - OptionB
+                type: string
+              staticRouteConfiguration:
+                description: 'StaticRouteConfiguration: Static Route Configuration.'
+                properties:
+                  bfdConfiguration:
+                    description: 'BfdConfiguration: BFD configuration properties'
+                    properties:
+                      intervalInMilliSeconds:
+                        description: 'IntervalInMilliSeconds: Interval in milliseconds.
+                          Example: 300.'
+                        type: integer
+                      multiplier:
+                        description: 'Multiplier: Multiplier for the Bfd Configuration.
+                          Example: 5.'
+                        type: integer
+                    type: object
+                  ipv4Routes:
+                    description: 'Ipv4Routes: List of IPv4 Routes.'
+                    items:
+                      description: Route Properties.
+                      properties:
+                        nextHop:
+                          description: 'NextHop: List of next hop addresses.'
+                          items:
+                            type: string
+                          minItems: 1
+                          type: array
+                        prefix:
+                          description: 'Prefix: Prefix of the route.'
+                          minLength: 1
+                          type: string
+                      required:
+                      - nextHop
+                      - prefix
+                      type: object
+                    type: array
+                  ipv6Routes:
+                    description: 'Ipv6Routes: List of IPv6 Routes.'
+                    items:
+                      description: Route Properties.
+                      properties:
+                        nextHop:
+                          description: 'NextHop: List of next hop addresses.'
+                          items:
+                            type: string
+                          minItems: 1
+                          type: array
+                        prefix:
+                          description: 'Prefix: Prefix of the route.'
+                          minLength: 1
+                          type: string
+                      required:
+                      - nextHop
+                      - prefix
+                      type: object
+                    type: array
+                type: object
+            required:
+            - owner
+            - peeringOption
+            type: object
+          status:
+            properties:
+              administrativeState:
+                description: 'AdministrativeState: Administrative state of the resource.'
+                type: string
+              annotation:
+                description: 'Annotation: Switch configuration description.'
+                type: string
+              conditions:
+                description: 'Conditions: The observed state of the resource'
+                items:
+                  description: Condition defines an extension to status (an observation)
+                    of a resource
+                  properties:
+                    lastTransitionTime:
+                      description: LastTransitionTime is the last time the condition
+                        transitioned from one status to another.
+                      format: date-time
+                      type: string
+                    message:
+                      description: Message is a human readable message indicating
+                        details about the transition. This field may be empty.
+                      type: string
+                    observedGeneration:
+                      description: |-
+                        ObservedGeneration is the .metadata.generation that the condition was set based upon. For instance, if
+                        .metadata.generation is currently 12, but the .status.condition[x].observedGeneration is 9, the condition is out of date
+                        with respect to the current state of the instance.
+                      format: int64
+                      type: integer
+                    reason:
+                      description: |-
+                        Reason for the condition's last transition.
+                        Reasons are upper CamelCase (PascalCase) with no spaces. A reason is always provided, this field will not be empty.
+                      type: string
+                    severity:
+                      description: |-
+                        Severity with which to treat failures of this type of condition.
+                        For conditions which have positive polarity (Status == True is their normal/healthy state), this will be omitted when Status == True
+                        For conditions which have negative polarity (Status == False is their normal/healthy state), this will be omitted when Status == False.
+                        This is omitted in all cases when Status == Unknown
+                      type: string
+                    status:
+                      description: Status of the condition, one of True, False, or
+                        Unknown.
+                      type: string
+                    type:
+                      description: Type of condition.
+                      type: string
+                  required:
+                  - lastTransitionTime
+                  - reason
+                  - status
+                  - type
+                  type: object
+                type: array
+              configurationState:
+                description: 'ConfigurationState: Configuration state of the resource.'
+                type: string
+              exportRoutePolicy:
+                description: 'ExportRoutePolicy: Export Route Policy either IPv4 or
+                  IPv6.'
+                properties:
+                  exportIpv4RoutePolicyId:
+                    description: 'ExportIpv4RoutePolicyId: ARM resource ID of RoutePolicy.'
+                    type: string
+                  exportIpv6RoutePolicyId:
+                    description: 'ExportIpv6RoutePolicyId: ARM resource ID of RoutePolicy.'
+                    type: string
+                type: object
+              id:
+                description: |-
+                  Id: Fully qualified resource ID for the resource. E.g.
+                  "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}"
+                type: string
+              importRoutePolicy:
+                description: 'ImportRoutePolicy: Import Route Policy either IPv4 or
+                  IPv6.'
+                properties:
+                  importIpv4RoutePolicyId:
+                    description: 'ImportIpv4RoutePolicyId: ARM resource ID of RoutePolicy.'
+                    type: string
+                  importIpv6RoutePolicyId:
+                    description: 'ImportIpv6RoutePolicyId: ARM resource ID of RoutePolicy.'
+                    type: string
+                type: object
+              lastOperation:
+                description: 'LastOperation: Details of the last operation performed
+                  on the resource'
+                properties:
+                  details:
+                    description: 'Details: Details status of the last operation performed
+                      on the resource.'
+                    type: string
+                type: object
+              name:
+                description: 'Name: The name of the resource'
+                type: string
+              networkFabricId:
+                description: 'NetworkFabricId: Associated Network Fabric Resource
+                  ID'
+                type: string
+              networkToNetworkInterconnectId:
+                description: 'NetworkToNetworkInterconnectId: ARM Resource ID of the
+                  networkToNetworkInterconnectId of the ExternalNetwork resource.'
+                type: string
+              optionAProperties:
+                description: 'OptionAProperties: option A properties object'
+                properties:
+                  bfdConfiguration:
+                    description: 'BfdConfiguration: BFD configuration properties'
+                    properties:
+                      administrativeState:
+                        description: 'AdministrativeState: Administrative state of
+                          the BfdConfiguration. Example: Enabled | Disabled.'
+                        type: string
+                      intervalInMilliSeconds:
+                        description: 'IntervalInMilliSeconds: Interval in milliseconds.
+                          Example: 300.'
+                        type: integer
+                      multiplier:
+                        description: 'Multiplier: Multiplier for the Bfd Configuration.
+                          Example: 5.'
+                        type: integer
+                    type: object
+                  bmpConfiguration:
+                    description: 'BmpConfiguration: BMP Monitor Configuration.'
+                    properties:
+                      configurationState:
+                        description: 'ConfigurationState: BMP Configuration State.'
+                        type: string
+                    type: object
+                  egressAclId:
+                    description: 'EgressAclId: Egress Acl. ARM resource ID of Access
+                      Control Lists.'
+                    type: string
+                  fabricASN:
+                    description: 'FabricASN: Fabric ASN number. Example 65001'
+                    type: integer
+                  ingressAclId:
+                    description: 'IngressAclId: Ingress Acl. ARM resource ID of Access
+                      Control Lists.'
+                    type: string
+                  mtu:
+                    description: 'Mtu: MTU to use for option A peering.'
+                    type: integer
+                  nativeIpv4PrefixLimit:
+                    description: 'NativeIpv4PrefixLimit: Native IPv4 prefix limits
+                      configuration'
+                    properties:
+                      prefixLimits:
+                        description: 'PrefixLimits: Prefix limits'
+                        items:
+                          description: Prefix Limit properties.
+                          properties:
+                            idleTimeExpiry:
+                              description: 'IdleTimeExpiry: Idle Time Expiry in seconds,
+                                default is 60.'
+                              type: integer
+                            maximumRoutes:
+                              description: 'MaximumRoutes: Maximum routes allowed.'
+                              type: integer
+                            threshold:
+                              description: 'Threshold: Limit at which route prefixes
+                                a warning is generate.'
+                              type: integer
+                          type: object
+                        type: array
+                    type: object
+                  nativeIpv6PrefixLimit:
+                    description: 'NativeIpv6PrefixLimit: Native IPv6 prefix limits
+                      configuration'
+                    properties:
+                      prefixLimits:
+                        description: 'PrefixLimits: Prefix limits'
+                        items:
+                          description: Prefix Limit properties.
+                          properties:
+                            idleTimeExpiry:
+                              description: 'IdleTimeExpiry: Idle Time Expiry in seconds,
+                                default is 60.'
+                              type: integer
+                            maximumRoutes:
+                              description: 'MaximumRoutes: Maximum routes allowed.'
+                              type: integer
+                            threshold:
+                              description: 'Threshold: Limit at which route prefixes
+                                a warning is generate.'
+                              type: integer
+                          type: object
+                        type: array
+                    type: object
+                  peerASN:
+                    description: 'PeerASN: Peer ASN number.Example : 28'
+                    type: integer
+                  primaryIpv4Prefix:
+                    description: 'PrimaryIpv4Prefix: IPv4 Address Prefix.'
+                    type: string
+                  primaryIpv6Prefix:
+                    description: 'PrimaryIpv6Prefix: IPv6 Address Prefix.'
+                    type: string
+                  secondaryIpv4Prefix:
+                    description: 'SecondaryIpv4Prefix: Secondary IPv4 Address Prefix.'
+                    type: string
+                  secondaryIpv6Prefix:
+                    description: 'SecondaryIpv6Prefix: Secondary IPv6 Address Prefix.'
+                    type: string
+                  v4OverV6BgpSession:
+                    description: 'V4OverV6BgpSession: V4OverV6 BGP Session state'
+                    type: string
+                  v6OverV4BgpSession:
+                    description: 'V6OverV4BgpSession: V6OverV4 BGP Session state'
+                    type: string
+                  vlanId:
+                    description: 'VlanId: Vlan identifier. Example : 501'
+                    type: integer
+                type: object
+              optionBProperties:
+                description: 'OptionBProperties: option B properties object'
+                properties:
+                  exportRouteTargets:
+                    description: 'ExportRouteTargets: RouteTargets to be applied.
+                      This is used for the backward compatibility.'
+                    items:
+                      type: string
+                    type: array
+                  importRouteTargets:
+                    description: 'ImportRouteTargets: RouteTargets to be applied.
+                      This is used for the backward compatibility.'
+                    items:
+                      type: string
+                    type: array
+                  routeTargets:
+                    description: 'RouteTargets: RouteTargets to be applied.'
+                    properties:
+                      exportIpv4RouteTargets:
+                        description: 'ExportIpv4RouteTargets: Route Targets to be
+                          applied for outgoing routes into CE.'
+                        items:
+                          type: string
+                        type: array
+                      exportIpv6RouteTargets:
+                        description: 'ExportIpv6RouteTargets: Route Targets to be
+                          applied for outgoing routes from CE.'
+                        items:
+                          type: string
+                        type: array
+                      importIpv4RouteTargets:
+                        description: 'ImportIpv4RouteTargets: Route Targets to be
+                          applied for incoming routes into CE.'
+                        items:
+                          type: string
+                        type: array
+                      importIpv6RouteTargets:
+                        description: 'ImportIpv6RouteTargets: Route Targets to be
+                          applied for incoming routes from CE.'
+                        items:
+                          type: string
+                        type: array
+                    type: object
+                type: object
+              peeringOption:
+                description: 'PeeringOption: Peering option list.'
+                type: string
+              provisioningState:
+                description: 'ProvisioningState: Provisioning state of the resource.'
+                type: string
+              staticRouteConfiguration:
+                description: 'StaticRouteConfiguration: Static Route Configuration.'
+                properties:
+                  bfdConfiguration:
+                    description: 'BfdConfiguration: BFD configuration properties'
+                    properties:
+                      administrativeState:
+                        description: 'AdministrativeState: Administrative state of
+                          the BfdConfiguration. Example: Enabled | Disabled.'
+                        type: string
+                      intervalInMilliSeconds:
+                        description: 'IntervalInMilliSeconds: Interval in milliseconds.
+                          Example: 300.'
+                        type: integer
+                      multiplier:
+                        description: 'Multiplier: Multiplier for the Bfd Configuration.
+                          Example: 5.'
+                        type: integer
+                    type: object
+                  ipv4Routes:
+                    description: 'Ipv4Routes: List of IPv4 Routes.'
+                    items:
+                      description: Route Properties.
+                      properties:
+                        nextHop:
+                          description: 'NextHop: List of next hop addresses.'
+                          items:
+                            type: string
+                          type: array
+                        prefix:
+                          description: 'Prefix: Prefix of the route.'
+                          type: string
+                      type: object
+                    type: array
+                  ipv6Routes:
+                    description: 'Ipv6Routes: List of IPv6 Routes.'
+                    items:
+                      description: Route Properties.
+                      properties:
+                        nextHop:
+                          description: 'NextHop: List of next hop addresses.'
+                          items:
+                            type: string
+                          type: array
+                        prefix:
+                          description: 'Prefix: Prefix of the route.'
+                          type: string
+                      type: object
+                    type: array
+                type: object
+              systemData:
+                description: 'SystemData: Azure Resource Manager metadata containing
+                  createdBy and modifiedBy information.'
+                properties:
+                  createdAt:
+                    description: 'CreatedAt: The timestamp of resource creation (UTC).'
+                    type: string
+                  createdBy:
+                    description: 'CreatedBy: The identity that created the resource.'
+                    type: string
+                  createdByType:
+                    description: 'CreatedByType: The type of identity that created
+                      the resource.'
+                    type: string
+                  lastModifiedAt:
+                    description: 'LastModifiedAt: The timestamp of resource last modification
+                      (UTC)'
+                    type: string
+                  lastModifiedBy:
+                    description: 'LastModifiedBy: The identity that last modified
+                      the resource.'
+                    type: string
+                  lastModifiedByType:
+                    description: 'LastModifiedByType: The type of identity that last
+                      modified the resource.'
+                    type: string
+                type: object
+              type:
+                description: 'Type: The type of the resource. E.g. "Microsoft.Compute/virtualMachines"
+                  or "Microsoft.Storage/storageAccounts"'
+                type: string
+            type: object
+        type: object
+        x-kubernetes-validations:
+        - fieldPath: .spec.owner
+          message: spec.owner cannot be changed or removed; delete the object and
+            create it again
+          reason: FieldValueForbidden
+          rule: '!has(oldSelf.spec) || !has(oldSelf.spec.owner) || (has(self.spec)
+            && has(self.spec.owner) && self.spec.owner == oldSelf.spec.owner)'
+        - fieldPath: .spec.azureName
+          message: spec.azureName cannot be changed or removed once set; delete the
+            object and create it again
+          reason: FieldValueForbidden
+          rule: '!has(oldSelf.spec) || !has(oldSelf.spec.azureName) || size(oldSelf.spec.azureName)
+            == 0 || (has(self.spec) && has(self.spec.azureName) && self.spec.azureName
+            == oldSelf.spec.azureName)'
+    served: true
+    storage: true
+    subresources:
+      status: {}

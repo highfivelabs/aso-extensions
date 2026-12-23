@@ -382,6 +382,9 @@ import (
 	managedidentity_customizations "github.com/highfivelabs/aso-extensions/apis/arm/managedidentity/customizations"
 	managedidentity_v20241130 "github.com/highfivelabs/aso-extensions/apis/arm/managedidentity/v20241130"
 	managedidentity_v20241130s "github.com/highfivelabs/aso-extensions/apis/arm/managedidentity/v20241130/storage"
+	managednetworkfabric_customizations "github.com/highfivelabs/aso-extensions/apis/arm/managednetworkfabric/customizations"
+	managednetworkfabric_v20250715 "github.com/highfivelabs/aso-extensions/apis/arm/managednetworkfabric/v20250715"
+	managednetworkfabric_v20250715s "github.com/highfivelabs/aso-extensions/apis/arm/managednetworkfabric/v20250715/storage"
 	managedservices_customizations "github.com/highfivelabs/aso-extensions/apis/arm/managedservices/customizations"
 	managedservices_v20221001 "github.com/highfivelabs/aso-extensions/apis/arm/managedservices/v20221001"
 	managedservices_v20221001s "github.com/highfivelabs/aso-extensions/apis/arm/managedservices/v20221001/storage"
@@ -5485,6 +5488,36 @@ func getKnownStorageTypes() []*registration.StorageType {
 	result = append(result, &registration.StorageType{Obj: new(maintenance_v20230401.ConfigurationAssignment)})
 	result = append(result, &registration.StorageType{Obj: new(maintenance_v20230401.MaintenanceConfiguration)})
 	result = append(result, &registration.StorageType{Obj: new(managedidentity_v20241130.UserAssignedIdentity)})
+	result = append(result, &registration.StorageType{
+		Obj: new(managednetworkfabric_v20250715.AccessControlList),
+		Indexes: []registration.Index{
+			{
+				Key:  ".spec.aclsUrlFromSecret",
+				Func: indexManagednetworkfabricAccessControlListAclsUrlFromSecret,
+			},
+		},
+		Watches: []registration.Watch{
+			{
+				Type: &v1.Secret{},
+				MakeEventHandler: watchSecretsFactory(
+					[]string{
+						".spec.aclsUrlFromSecret",
+					},
+					&managednetworkfabric_v20250715.AccessControlListList{}),
+			},
+		},
+	})
+	result = append(result, &registration.StorageType{Obj: new(managednetworkfabric_v20250715.InternetGateway)})
+	result = append(result, &registration.StorageType{Obj: new(managednetworkfabric_v20250715.InternetGatewayRule)})
+	result = append(result, &registration.StorageType{Obj: new(managednetworkfabric_v20250715.IpCommunity)})
+	result = append(result, &registration.StorageType{Obj: new(managednetworkfabric_v20250715.IpExtendedCommunity)})
+	result = append(result, &registration.StorageType{Obj: new(managednetworkfabric_v20250715.IpPrefix)})
+	result = append(result, &registration.StorageType{Obj: new(managednetworkfabric_v20250715.L2IsolationDomain)})
+	result = append(result, &registration.StorageType{Obj: new(managednetworkfabric_v20250715.L3IsolationDomain)})
+	result = append(result, &registration.StorageType{Obj: new(managednetworkfabric_v20250715.L3IsolationDomainsExternalNetwork)})
+	result = append(result, &registration.StorageType{Obj: new(managednetworkfabric_v20250715.L3IsolationDomainsInternalNetwork)})
+	result = append(result, &registration.StorageType{Obj: new(managednetworkfabric_v20250715.NeighborGroup)})
+	result = append(result, &registration.StorageType{Obj: new(managednetworkfabric_v20250715.RoutePolicy)})
 	result = append(result, &registration.StorageType{Obj: new(managedservices_v20221001.RegistrationAssignment)})
 	result = append(result, &registration.StorageType{Obj: new(managedservices_v20221001.RegistrationDefinition)})
 	result = append(result, &registration.StorageType{Obj: new(management_v20230401.ManagementGroup)})
@@ -9890,6 +9923,34 @@ func getKnownTypes() []*registration.KnownType {
 	result = append(result, &registration.KnownType{Obj: new(maintenance_v20230401s.ConfigurationAssignment)}, &registration.KnownType{Obj: new(maintenance_v20230401s.MaintenanceConfiguration)})
 	result = append(result, &registration.KnownType{Obj: new(managedidentity_v20241130.UserAssignedIdentity)})
 	result = append(result, &registration.KnownType{Obj: new(managedidentity_v20241130s.UserAssignedIdentity)})
+	result = append(
+		result,
+		&registration.KnownType{Obj: new(managednetworkfabric_v20250715.AccessControlList)},
+		&registration.KnownType{Obj: new(managednetworkfabric_v20250715.InternetGateway)},
+		&registration.KnownType{Obj: new(managednetworkfabric_v20250715.InternetGatewayRule)},
+		&registration.KnownType{Obj: new(managednetworkfabric_v20250715.IpCommunity)},
+		&registration.KnownType{Obj: new(managednetworkfabric_v20250715.IpExtendedCommunity)},
+		&registration.KnownType{Obj: new(managednetworkfabric_v20250715.IpPrefix)},
+		&registration.KnownType{Obj: new(managednetworkfabric_v20250715.L2IsolationDomain)},
+		&registration.KnownType{Obj: new(managednetworkfabric_v20250715.L3IsolationDomain)},
+		&registration.KnownType{Obj: new(managednetworkfabric_v20250715.L3IsolationDomainsExternalNetwork)},
+		&registration.KnownType{Obj: new(managednetworkfabric_v20250715.L3IsolationDomainsInternalNetwork)},
+		&registration.KnownType{Obj: new(managednetworkfabric_v20250715.NeighborGroup)},
+		&registration.KnownType{Obj: new(managednetworkfabric_v20250715.RoutePolicy)})
+	result = append(
+		result,
+		&registration.KnownType{Obj: new(managednetworkfabric_v20250715s.AccessControlList)},
+		&registration.KnownType{Obj: new(managednetworkfabric_v20250715s.InternetGateway)},
+		&registration.KnownType{Obj: new(managednetworkfabric_v20250715s.InternetGatewayRule)},
+		&registration.KnownType{Obj: new(managednetworkfabric_v20250715s.IpCommunity)},
+		&registration.KnownType{Obj: new(managednetworkfabric_v20250715s.IpExtendedCommunity)},
+		&registration.KnownType{Obj: new(managednetworkfabric_v20250715s.IpPrefix)},
+		&registration.KnownType{Obj: new(managednetworkfabric_v20250715s.L2IsolationDomain)},
+		&registration.KnownType{Obj: new(managednetworkfabric_v20250715s.L3IsolationDomain)},
+		&registration.KnownType{Obj: new(managednetworkfabric_v20250715s.L3IsolationDomainsExternalNetwork)},
+		&registration.KnownType{Obj: new(managednetworkfabric_v20250715s.L3IsolationDomainsInternalNetwork)},
+		&registration.KnownType{Obj: new(managednetworkfabric_v20250715s.NeighborGroup)},
+		&registration.KnownType{Obj: new(managednetworkfabric_v20250715s.RoutePolicy)})
 	result = append(result, &registration.KnownType{Obj: new(managedservices_v20221001.RegistrationAssignment)}, &registration.KnownType{Obj: new(managedservices_v20221001.RegistrationDefinition)})
 	result = append(result, &registration.KnownType{Obj: new(managedservices_v20221001s.RegistrationAssignment)}, &registration.KnownType{Obj: new(managedservices_v20221001s.RegistrationDefinition)})
 	result = append(
@@ -11277,6 +11338,8 @@ func createScheme() *runtime.Scheme {
 	_ = maintenance_v20230401s.AddToScheme(scheme)
 	_ = managedidentity_v20241130.AddToScheme(scheme)
 	_ = managedidentity_v20241130s.AddToScheme(scheme)
+	_ = managednetworkfabric_v20250715.AddToScheme(scheme)
+	_ = managednetworkfabric_v20250715s.AddToScheme(scheme)
 	_ = managedservices_v20221001.AddToScheme(scheme)
 	_ = managedservices_v20221001s.AddToScheme(scheme)
 	_ = management_v20230401.AddToScheme(scheme)
@@ -12221,6 +12284,18 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &maintenance_customizations.ConfigurationAssignmentExtension{})
 	result = append(result, &maintenance_customizations.MaintenanceConfigurationExtension{})
 	result = append(result, &managedidentity_customizations.UserAssignedIdentityExtension{})
+	result = append(result, &managednetworkfabric_customizations.AccessControlListExtension{})
+	result = append(result, &managednetworkfabric_customizations.InternetGatewayExtension{})
+	result = append(result, &managednetworkfabric_customizations.InternetGatewayRuleExtension{})
+	result = append(result, &managednetworkfabric_customizations.IpCommunityExtension{})
+	result = append(result, &managednetworkfabric_customizations.IpExtendedCommunityExtension{})
+	result = append(result, &managednetworkfabric_customizations.IpPrefixExtension{})
+	result = append(result, &managednetworkfabric_customizations.L2IsolationDomainExtension{})
+	result = append(result, &managednetworkfabric_customizations.L3IsolationDomainExtension{})
+	result = append(result, &managednetworkfabric_customizations.L3IsolationDomainsExternalNetworkExtension{})
+	result = append(result, &managednetworkfabric_customizations.L3IsolationDomainsInternalNetworkExtension{})
+	result = append(result, &managednetworkfabric_customizations.NeighborGroupExtension{})
+	result = append(result, &managednetworkfabric_customizations.RoutePolicyExtension{})
 	result = append(result, &managedservices_customizations.RegistrationAssignmentExtension{})
 	result = append(result, &managedservices_customizations.RegistrationDefinitionExtension{})
 	result = append(result, &management_customizations.ManagementGroupExtension{})
@@ -20791,6 +20866,18 @@ func indexMachinelearningservicesWorkspacesOnlineEndpointSecondaryKey(rawObj cli
 		return nil
 	}
 	return obj.Spec.Properties.Keys.SecondaryKey.Index()
+}
+
+// indexManagednetworkfabricAccessControlListAclsUrlFromSecret an index function for managednetworkfabric_v20250715.AccessControlList .spec.aclsUrlFromSecret
+func indexManagednetworkfabricAccessControlListAclsUrlFromSecret(rawObj client.Object) []string {
+	obj, ok := rawObj.(*managednetworkfabric_v20250715.AccessControlList)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.AclsUrlFromSecret == nil {
+		return nil
+	}
+	return obj.Spec.AclsUrlFromSecret.Index()
 }
 
 // indexNetappNetAppAccountPassword an index function for netapp_v20260801.NetAppAccount .spec.activeDirectories.password
