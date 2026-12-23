@@ -9,11 +9,12 @@ AutomationAccountsPowerShell72Module: Resource
 ├── Spec: Object (6 properties)
 │   ├── AzureName: Validated<string> (1 rule)
 │   │   └── Rule 0: Pattern: "^[a-zA-Z][a-zA-Z-._0-9]*$"
-│   ├── ContentLink: *Object (3 properties)
+│   ├── ContentLink: *Object (4 properties)
 │   │   ├── ContentHash: *Object (2 properties)
 │   │   │   ├── Algorithm: *string
 │   │   │   └── Value: *string
 │   │   ├── Uri: *string
+│   │   ├── UriFromSecret: *genruntime.SecretReference
 │   │   └── Version: *string
 │   ├── Location: *string
 │   ├── OperatorSpec: *Object (2 properties)
@@ -24,11 +25,10 @@ AutomationAccountsPowerShell72Module: Resource
 └── Status: Object (18 properties)
     ├── ActivityCount: *int
     ├── Conditions: conditions.Condition[]
-    ├── ContentLink: *Object (3 properties)
+    ├── ContentLink: *Object (2 properties)
     │   ├── ContentHash: *Object (2 properties)
     │   │   ├── Algorithm: *string
     │   │   └── Value: *string
-    │   ├── Uri: *string
     │   └── Version: *string
     ├── CreationTime: *string
     ├── Description: *string

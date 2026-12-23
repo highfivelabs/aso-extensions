@@ -8,11 +8,10 @@ AutomationAccountsPowerShell72Module_STATUS: Object (7 properties)
 ├── Name: *string
 ├── Properties: *Object (11 properties)
 │   ├── ActivityCount: *int
-│   ├── ContentLink: *Object (3 properties)
+│   ├── ContentLink: *Object (2 properties)
 │   │   ├── ContentHash: *Object (2 properties)
 │   │   │   ├── Algorithm: *string
 │   │   │   └── Value: *string
-│   │   ├── Uri: *string
 │   │   └── Version: *string
 │   ├── CreationTime: *string
 │   ├── Description: *string

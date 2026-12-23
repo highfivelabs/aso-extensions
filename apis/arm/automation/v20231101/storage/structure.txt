@@ -8,13 +8,14 @@ AutomationAccountsPowerShell72Module: Resource
 ├── Owner: automation/v20231101.AutomationAccount
 ├── Spec: Object (8 properties)
 │   ├── AzureName: string
-│   ├── ContentLink: *Object (4 properties)
+│   ├── ContentLink: *Object (5 properties)
 │   │   ├── ContentHash: *Object (3 properties)
 │   │   │   ├── Algorithm: *string
 │   │   │   ├── PropertyBag: genruntime.PropertyBag
 │   │   │   └── Value: *string
 │   │   ├── PropertyBag: genruntime.PropertyBag
 │   │   ├── Uri: *string
+│   │   ├── UriFromSecret: *genruntime.SecretReference
 │   │   └── Version: *string
 │   ├── Location: *string
 │   ├── OperatorSpec: *Object (3 properties)
@@ -28,13 +29,12 @@ AutomationAccountsPowerShell72Module: Resource
 └── Status: Object (19 properties)
     ├── ActivityCount: *int
     ├── Conditions: conditions.Condition[]
-    ├── ContentLink: *Object (4 properties)
+    ├── ContentLink: *Object (3 properties)
     │   ├── ContentHash: *Object (3 properties)
     │   │   ├── Algorithm: *string
     │   │   ├── PropertyBag: genruntime.PropertyBag
     │   │   └── Value: *string
     │   ├── PropertyBag: genruntime.PropertyBag
-    │   ├── Uri: *string
     │   └── Version: *string
     ├── CreationTime: *string
     ├── Description: *string

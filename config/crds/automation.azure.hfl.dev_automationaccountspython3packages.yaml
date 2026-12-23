@@ -83,6 +83,22 @@ spec:
                   uri:
                     description: 'Uri: Gets or sets the uri of content.'
                     type: string
+                  uriFromSecret:
+                    description: 'UriFromSecret: Gets or sets the uri of content.'
+                    properties:
+                      key:
+                        description: Key is the key in the Kubernetes secret being
+                          referenced
+                        type: string
+                      name:
+                        description: |-
+                          Name is the name of the Kubernetes secret being referenced.
+                          The secret must be in the same namespace as the resource
+                        type: string
+                    required:
+                    - key
+                    - name
+                    type: object
                   version:
                     description: 'Version: Gets or sets the version of the content.'
                     type: string
@@ -273,9 +289,6 @@ spec:
                           content.'
                         type: string
                     type: object
-                  uri:
-                    description: 'Uri: Gets or sets the uri of content.'
-                    type: string
                   version:
                     description: 'Version: Gets or sets the version of the content.'
                     type: string

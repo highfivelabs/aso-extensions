@@ -67,9 +67,6 @@ type ContentLink_STATUS struct {
 	// ContentHash: Sets the hash.
 	ContentHash *ContentHash_STATUS `json:"contentHash,omitempty"`
 
-	// Uri: Sets the uri of the content.
-	Uri *string `json:"uri,omitempty"`
-
 	// Version: Sets the version of the content.
 	Version *string `json:"version,omitempty"`
 }

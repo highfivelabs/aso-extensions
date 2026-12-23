@@ -464,11 +464,12 @@ AutomationAccountsModule: Resource
 ├── Owner: AutomationAccount
 ├── Spec: Object (6 properties)
 │   ├── AzureName: string
-│   ├── ContentLink: *Object (3 properties)
+│   ├── ContentLink: *Object (4 properties)
 │   │   ├── ContentHash: *Object (2 properties)
 │   │   │   ├── Algorithm: *string
 │   │   │   └── Value: *string
 │   │   ├── Uri: *string
+│   │   ├── UriFromSecret: *genruntime.SecretReference
 │   │   └── Version: *string
 │   ├── Location: *string
 │   ├── OperatorSpec: *Object (2 properties)
@@ -479,11 +480,10 @@ AutomationAccountsModule: Resource
 └── Status: Object (19 properties)
     ├── ActivityCount: *int
     ├── Conditions: conditions.Condition[]
-    ├── ContentLink: *Object (3 properties)
+    ├── ContentLink: *Object (2 properties)
     │   ├── ContentHash: *Object (2 properties)
     │   │   ├── Algorithm: *string
     │   │   └── Value: *string
-    │   ├── Uri: *string
     │   └── Version: *string
     ├── CreationTime: *string
     ├── Description: *string
@@ -580,11 +580,12 @@ AutomationAccountsPython3Package: Resource
 ├── Owner: AutomationAccount
 ├── Spec: Object (5 properties)
 │   ├── AzureName: string
-│   ├── ContentLink: *Object (3 properties)
+│   ├── ContentLink: *Object (4 properties)
 │   │   ├── ContentHash: *Object (2 properties)
 │   │   │   ├── Algorithm: *string
 │   │   │   └── Value: *string
 │   │   ├── Uri: *string
+│   │   ├── UriFromSecret: *genruntime.SecretReference
 │   │   └── Version: *string
 │   ├── OperatorSpec: *Object (2 properties)
 │   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
@@ -594,11 +595,10 @@ AutomationAccountsPython3Package: Resource
 └── Status: Object (19 properties)
     ├── ActivityCount: *int
     ├── Conditions: conditions.Condition[]
-    ├── ContentLink: *Object (3 properties)
+    ├── ContentLink: *Object (2 properties)
     │   ├── ContentHash: *Object (2 properties)
     │   │   ├── Algorithm: *string
     │   │   └── Value: *string
-    │   ├── Uri: *string
     │   └── Version: *string
     ├── CreationTime: *string
     ├── Description: *string
@@ -657,11 +657,12 @@ AutomationAccountsRunbook: Resource
 │   ├── Description: *string
 │   ├── Draft: *Object (6 properties)
 │   │   ├── CreationTime: *string
-│   │   ├── DraftContentLink: *Object (3 properties)
+│   │   ├── DraftContentLink: *Object (4 properties)
 │   │   │   ├── ContentHash: *Object (2 properties)
 │   │   │   │   ├── Algorithm: *string
 │   │   │   │   └── Value: *string
 │   │   │   ├── Uri: *string
+│   │   │   ├── UriFromSecret: *genruntime.SecretReference
 │   │   │   └── Version: *string
 │   │   ├── InEdit: *bool
 │   │   ├── LastModifiedTime: *string
@@ -679,11 +680,12 @@ AutomationAccountsRunbook: Resource
 │   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
 │   │   └── SecretExpressions: *core.DestinationExpression[]
 │   ├── Owner: *genruntime.KnownResourceReference
-│   ├── PublishContentLink: *Object (3 properties)
+│   ├── PublishContentLink: *Object (4 properties)
 │   │   ├── ContentHash: *Object (2 properties)
 │   │   │   ├── Algorithm: *string
 │   │   │   └── Value: *string
 │   │   ├── Uri: *string
+│   │   ├── UriFromSecret: *genruntime.SecretReference
 │   │   └── Version: *string
 │   ├── RunbookType: *Enum (10 values)
 │   │   ├── "Graph"
@@ -704,11 +706,10 @@ AutomationAccountsRunbook: Resource
     ├── Description: *string
     ├── Draft: *Object (6 properties)
     │   ├── CreationTime: *string
-    │   ├── DraftContentLink: *Object (3 properties)
+    │   ├── DraftContentLink: *Object (2 properties)
     │   │   ├── ContentHash: *Object (2 properties)
     │   │   │   ├── Algorithm: *string
     │   │   │   └── Value: *string
-    │   │   ├── Uri: *string
     │   │   └── Version: *string
     │   ├── InEdit: *bool
     │   ├── LastModifiedTime: *string
@@ -736,11 +737,10 @@ AutomationAccountsRunbook: Resource
     │   └── Type: *string
     ├── ProvisioningState: *Enum (1 value)
     │   └── "Succeeded"
-    ├── PublishContentLink: *Object (3 properties)
+    ├── PublishContentLink: *Object (2 properties)
     │   ├── ContentHash: *Object (2 properties)
     │   │   ├── Algorithm: *string
     │   │   └── Value: *string
-    │   ├── Uri: *string
     │   └── Version: *string
     ├── RunbookType: *Enum (10 values)
     │   ├── "Graph"
@@ -824,11 +824,12 @@ AutomationAccountsRuntimeEnvironmentsPackage: Resource
 ├── Owner: AutomationAccountsRuntimeEnvironment
 ├── Spec: Object (4 properties)
 │   ├── AzureName: string
-│   ├── ContentLink: *Object (3 properties)
+│   ├── ContentLink: *Object (4 properties)
 │   │   ├── ContentHash: *Object (2 properties)
 │   │   │   ├── Algorithm: *string
 │   │   │   └── Value: *string
 │   │   ├── Uri: *string
+│   │   ├── UriFromSecret: *genruntime.SecretReference
 │   │   └── Version: *string
 │   ├── OperatorSpec: *Object (2 properties)
 │   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
@@ -851,11 +852,10 @@ AutomationAccountsRuntimeEnvironmentsPackage: Resource
     │       ├── "ManagedIdentity"
     │       └── "User"
     ├── Conditions: conditions.Condition[]
-    ├── ContentLink: *Object (3 properties)
+    ├── ContentLink: *Object (2 properties)
     │   ├── ContentHash: *Object (2 properties)
     │   │   ├── Algorithm: *string
     │   │   └── Value: *string
-    │   ├── Uri: *string
     │   └── Version: *string
     ├── Default: *bool
     ├── Error: *Object (2 properties)

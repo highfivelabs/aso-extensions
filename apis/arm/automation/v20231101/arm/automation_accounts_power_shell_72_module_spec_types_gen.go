@@ -48,7 +48,7 @@ type ContentLink struct {
 	ContentHash *ContentHash `json:"contentHash,omitempty"`
 
 	// Uri: Sets the uri of the content.
-	Uri *string `json:"uri,omitempty"`
+	Uri *string `json:"uri,omitempty" optionalSecretPair:"Uri"`
 
 	// Version: Sets the version of the content.
 	Version *string `json:"version,omitempty"`

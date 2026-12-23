@@ -344,6 +344,11 @@ spec:
           rule: '!has(oldSelf.spec) || !has(oldSelf.spec.azureName) || size(oldSelf.spec.azureName)
             == 0 || (has(self.spec) && has(self.spec.azureName) && self.spec.azureName
             == oldSelf.spec.azureName)'
+        - fieldPath: .spec.owner
+          message: 'spec.owner is given by armId: the owner has no kind'
+          reason: FieldValueInvalid
+          rule: '!has(self.spec) || !has(self.spec.owner) || (has(self.spec.owner.armId)
+            && !has(self.spec.owner.name))'
     served: true
     storage: true
     subresources:

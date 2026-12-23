@@ -424,11 +424,10 @@ AutomationAccountsModule_STATUS: Object (8 properties)
 ├── Name: *string
 ├── Properties: *Object (11 properties)
 │   ├── ActivityCount: *int
-│   ├── ContentLink: *Object (3 properties)
+│   ├── ContentLink: *Object (2 properties)
 │   │   ├── ContentHash: *Object (2 properties)
 │   │   │   ├── Algorithm: *string
 │   │   │   └── Value: *string
-│   │   ├── Uri: *string
 │   │   └── Version: *string
 │   ├── CreationTime: *string
 │   ├── Description: *string
@@ -532,11 +531,10 @@ AutomationAccountsPython3Package_STATUS: Object (8 properties)
 ├── Name: *string
 ├── Properties: *Object (11 properties)
 │   ├── ActivityCount: *int
-│   ├── ContentLink: *Object (3 properties)
+│   ├── ContentLink: *Object (2 properties)
 │   │   ├── ContentHash: *Object (2 properties)
 │   │   │   ├── Algorithm: *string
 │   │   │   └── Value: *string
-│   │   ├── Uri: *string
 │   │   └── Version: *string
 │   ├── CreationTime: *string
 │   ├── Description: *string
@@ -604,11 +602,10 @@ AutomationAccountsRunbook_STATUS: Object (8 properties)
 │   ├── Description: *string
 │   ├── Draft: *Object (6 properties)
 │   │   ├── CreationTime: *string
-│   │   ├── DraftContentLink: *Object (3 properties)
+│   │   ├── DraftContentLink: *Object (2 properties)
 │   │   │   ├── ContentHash: *Object (2 properties)
 │   │   │   │   ├── Algorithm: *string
 │   │   │   │   └── Value: *string
-│   │   │   ├── Uri: *string
 │   │   │   └── Version: *string
 │   │   ├── InEdit: *bool
 │   │   ├── LastModifiedTime: *string
@@ -632,11 +629,10 @@ AutomationAccountsRunbook_STATUS: Object (8 properties)
 │   │   └── Type: *string
 │   ├── ProvisioningState: *Enum (1 value)
 │   │   └── "Succeeded"
-│   ├── PublishContentLink: *Object (3 properties)
+│   ├── PublishContentLink: *Object (2 properties)
 │   │   ├── ContentHash: *Object (2 properties)
 │   │   │   ├── Algorithm: *string
 │   │   │   └── Value: *string
-│   │   ├── Uri: *string
 │   │   └── Version: *string
 │   ├── RunbookType: *Enum (10 values)
 │   │   ├── "Graph"
@@ -775,11 +771,10 @@ AutomationAccountsRuntimeEnvironmentsPackage_STATUS: Object (7 properties)
 │   │       ├── "Key"
 │   │       ├── "ManagedIdentity"
 │   │       └── "User"
-│   ├── ContentLink: *Object (3 properties)
+│   ├── ContentLink: *Object (2 properties)
 │   │   ├── ContentHash: *Object (2 properties)
 │   │   │   ├── Algorithm: *string
 │   │   │   └── Value: *string
-│   │   ├── Uri: *string
 │   │   └── Version: *string
 │   ├── Default: *bool
 │   ├── Error: *Object (2 properties)

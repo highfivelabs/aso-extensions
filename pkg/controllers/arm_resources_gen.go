@@ -1487,7 +1487,25 @@ func getKnownStorageTypes() []*registration.StorageType {
 	result = append(result, &registration.StorageType{Obj: new(automanage_v20220504.ConfigurationProfile)})
 	result = append(result, &registration.StorageType{Obj: new(automanage_v20220504.ConfigurationProfileAssignment)})
 	result = append(result, &registration.StorageType{Obj: new(automanage_v20220504.ConfigurationProfilesVersion)})
-	result = append(result, &registration.StorageType{Obj: new(automation_v20231101.AutomationAccountsPowerShell72Module)})
+	result = append(result, &registration.StorageType{
+		Obj: new(automation_v20231101.AutomationAccountsPowerShell72Module),
+		Indexes: []registration.Index{
+			{
+				Key:  ".spec.contentLink.uriFromSecret",
+				Func: indexAutomationAutomationAccountsPowerShell72ModuleUriFromSecret,
+			},
+		},
+		Watches: []registration.Watch{
+			{
+				Type: &v1.Secret{},
+				MakeEventHandler: watchSecretsFactory(
+					[]string{
+						".spec.contentLink.uriFromSecret",
+					},
+					&automation_v20231101.AutomationAccountsPowerShell72ModuleList{}),
+			},
+		},
+	})
 	result = append(result, &registration.StorageType{Obj: new(automation_v20241023.AutomationAccount)})
 	result = append(result, &registration.StorageType{
 		Obj: new(automation_v20241023.AutomationAccountsCertificate),
@@ -1551,12 +1569,89 @@ func getKnownStorageTypes() []*registration.StorageType {
 	result = append(result, &registration.StorageType{Obj: new(automation_v20241023.AutomationAccountsHybridRunbookWorker)})
 	result = append(result, &registration.StorageType{Obj: new(automation_v20241023.AutomationAccountsHybridRunbookWorkerGroup)})
 	result = append(result, &registration.StorageType{Obj: new(automation_v20241023.AutomationAccountsJobSchedule)})
-	result = append(result, &registration.StorageType{Obj: new(automation_v20241023.AutomationAccountsModule)})
+	result = append(result, &registration.StorageType{
+		Obj: new(automation_v20241023.AutomationAccountsModule),
+		Indexes: []registration.Index{
+			{
+				Key:  ".spec.contentLink.uriFromSecret",
+				Func: indexAutomationAutomationAccountsModuleUriFromSecret,
+			},
+		},
+		Watches: []registration.Watch{
+			{
+				Type: &v1.Secret{},
+				MakeEventHandler: watchSecretsFactory(
+					[]string{
+						".spec.contentLink.uriFromSecret",
+					},
+					&automation_v20241023.AutomationAccountsModuleList{}),
+			},
+		},
+	})
 	result = append(result, &registration.StorageType{Obj: new(automation_v20241023.AutomationAccountsPrivateEndpointConnection)})
-	result = append(result, &registration.StorageType{Obj: new(automation_v20241023.AutomationAccountsPython3Package)})
-	result = append(result, &registration.StorageType{Obj: new(automation_v20241023.AutomationAccountsRunbook)})
+	result = append(result, &registration.StorageType{
+		Obj: new(automation_v20241023.AutomationAccountsPython3Package),
+		Indexes: []registration.Index{
+			{
+				Key:  ".spec.contentLink.uriFromSecret",
+				Func: indexAutomationAutomationAccountsPython3PackageUriFromSecret,
+			},
+		},
+		Watches: []registration.Watch{
+			{
+				Type: &v1.Secret{},
+				MakeEventHandler: watchSecretsFactory(
+					[]string{
+						".spec.contentLink.uriFromSecret",
+					},
+					&automation_v20241023.AutomationAccountsPython3PackageList{}),
+			},
+		},
+	})
+	result = append(result, &registration.StorageType{
+		Obj: new(automation_v20241023.AutomationAccountsRunbook),
+		Indexes: []registration.Index{
+			{
+				Key:  ".spec.draft.draftContentLink.uriFromSecret",
+				Func: indexAutomationAutomationAccountsRunbookDraftContentLinkUriFromSecret,
+			},
+			{
+				Key:  ".spec.publishContentLink.uriFromSecret",
+				Func: indexAutomationAutomationAccountsRunbookPublishContentLinkUriFromSecret,
+			},
+		},
+		Watches: []registration.Watch{
+			{
+				Type: &v1.Secret{},
+				MakeEventHandler: watchSecretsFactory(
+					[]string{
+						".spec.draft.draftContentLink.uriFromSecret",
+						".spec.publishContentLink.uriFromSecret",
+					},
+					&automation_v20241023.AutomationAccountsRunbookList{}),
+			},
+		},
+	})
 	result = append(result, &registration.StorageType{Obj: new(automation_v20241023.AutomationAccountsRuntimeEnvironment)})
-	result = append(result, &registration.StorageType{Obj: new(automation_v20241023.AutomationAccountsRuntimeEnvironmentsPackage)})
+	result = append(result, &registration.StorageType{
+		Obj: new(automation_v20241023.AutomationAccountsRuntimeEnvironmentsPackage),
+		Indexes: []registration.Index{
+			{
+				Key:  ".spec.contentLink.uriFromSecret",
+				Func: indexAutomationAutomationAccountsRuntimeEnvironmentsPackageUriFromSecret,
+			},
+		},
+		Watches: []registration.Watch{
+			{
+				Type: &v1.Secret{},
+				MakeEventHandler: watchSecretsFactory(
+					[]string{
+						".spec.contentLink.uriFromSecret",
+					},
+					&automation_v20241023.AutomationAccountsRuntimeEnvironmentsPackageList{}),
+			},
+		},
+	})
 	result = append(result, &registration.StorageType{Obj: new(automation_v20241023.AutomationAccountsSchedule)})
 	result = append(result, &registration.StorageType{Obj: new(automation_v20241023.AutomationAccountsSoftwareUpdateConfiguration)})
 	result = append(result, &registration.StorageType{
@@ -14919,6 +15014,99 @@ func indexAutomationAutomationAccountsCredentialPassword(rawObj client.Object) [
 		return nil
 	}
 	return obj.Spec.Password.Index()
+}
+
+// indexAutomationAutomationAccountsModuleUriFromSecret an index function for automation_v20241023.AutomationAccountsModule .spec.contentLink.uriFromSecret
+func indexAutomationAutomationAccountsModuleUriFromSecret(rawObj client.Object) []string {
+	obj, ok := rawObj.(*automation_v20241023.AutomationAccountsModule)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.ContentLink == nil {
+		return nil
+	}
+	if obj.Spec.ContentLink.UriFromSecret == nil {
+		return nil
+	}
+	return obj.Spec.ContentLink.UriFromSecret.Index()
+}
+
+// indexAutomationAutomationAccountsPowerShell72ModuleUriFromSecret an index function for automation_v20231101.AutomationAccountsPowerShell72Module .spec.contentLink.uriFromSecret
+func indexAutomationAutomationAccountsPowerShell72ModuleUriFromSecret(rawObj client.Object) []string {
+	obj, ok := rawObj.(*automation_v20231101.AutomationAccountsPowerShell72Module)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.ContentLink == nil {
+		return nil
+	}
+	if obj.Spec.ContentLink.UriFromSecret == nil {
+		return nil
+	}
+	return obj.Spec.ContentLink.UriFromSecret.Index()
+}
+
+// indexAutomationAutomationAccountsPython3PackageUriFromSecret an index function for automation_v20241023.AutomationAccountsPython3Package .spec.contentLink.uriFromSecret
+func indexAutomationAutomationAccountsPython3PackageUriFromSecret(rawObj client.Object) []string {
+	obj, ok := rawObj.(*automation_v20241023.AutomationAccountsPython3Package)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.ContentLink == nil {
+		return nil
+	}
+	if obj.Spec.ContentLink.UriFromSecret == nil {
+		return nil
+	}
+	return obj.Spec.ContentLink.UriFromSecret.Index()
+}
+
+// indexAutomationAutomationAccountsRunbookDraftContentLinkUriFromSecret an index function for automation_v20241023.AutomationAccountsRunbook .spec.draft.draftContentLink.uriFromSecret
+func indexAutomationAutomationAccountsRunbookDraftContentLinkUriFromSecret(rawObj client.Object) []string {
+	obj, ok := rawObj.(*automation_v20241023.AutomationAccountsRunbook)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Draft == nil {
+		return nil
+	}
+	if obj.Spec.Draft.DraftContentLink == nil {
+		return nil
+	}
+	if obj.Spec.Draft.DraftContentLink.UriFromSecret == nil {
+		return nil
+	}
+	return obj.Spec.Draft.DraftContentLink.UriFromSecret.Index()
+}
+
+// indexAutomationAutomationAccountsRunbookPublishContentLinkUriFromSecret an index function for automation_v20241023.AutomationAccountsRunbook .spec.publishContentLink.uriFromSecret
+func indexAutomationAutomationAccountsRunbookPublishContentLinkUriFromSecret(rawObj client.Object) []string {
+	obj, ok := rawObj.(*automation_v20241023.AutomationAccountsRunbook)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.PublishContentLink == nil {
+		return nil
+	}
+	if obj.Spec.PublishContentLink.UriFromSecret == nil {
+		return nil
+	}
+	return obj.Spec.PublishContentLink.UriFromSecret.Index()
+}
+
+// indexAutomationAutomationAccountsRuntimeEnvironmentsPackageUriFromSecret an index function for automation_v20241023.AutomationAccountsRuntimeEnvironmentsPackage .spec.contentLink.uriFromSecret
+func indexAutomationAutomationAccountsRuntimeEnvironmentsPackageUriFromSecret(rawObj client.Object) []string {
+	obj, ok := rawObj.(*automation_v20241023.AutomationAccountsRuntimeEnvironmentsPackage)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.ContentLink == nil {
+		return nil
+	}
+	if obj.Spec.ContentLink.UriFromSecret == nil {
+		return nil
+	}
+	return obj.Spec.ContentLink.UriFromSecret.Index()
 }
 
 // indexAutomationAutomationAccountsSourceControlAccessToken an index function for automation_v20241023.AutomationAccountsSourceControl .spec.securityToken.accessToken

@@ -271,10 +271,11 @@ type AutomationAccountsPowerShell72ModuleOperatorSpec struct {
 // Storage version of v20231101.ContentLink
 // Definition of the content link.
 type ContentLink struct {
-	ContentHash *ContentHash           `json:"contentHash,omitempty"`
-	PropertyBag genruntime.PropertyBag `json:"$propertyBag,omitempty"`
-	Uri         *string                `json:"uri,omitempty"`
-	Version     *string                `json:"version,omitempty"`
+	ContentHash   *ContentHash                `json:"contentHash,omitempty"`
+	PropertyBag   genruntime.PropertyBag      `json:"$propertyBag,omitempty"`
+	Uri           *string                     `json:"uri,omitempty" optionalSecretPair:"Uri"`
+	UriFromSecret *genruntime.SecretReference `json:"uriFromSecret,omitempty" optionalSecretPair:"Uri"`
+	Version       *string                     `json:"version,omitempty"`
 }
 
 // AssignProperties_From_ContentLink populates our ContentLink from the provided source ContentLink
@@ -296,6 +297,14 @@ func (link *ContentLink) AssignProperties_From_ContentLink(source *storage.Conte
 
 	// Uri
 	link.Uri = genruntime.ClonePointerToString(source.Uri)
+
+	// UriFromSecret
+	if source.UriFromSecret != nil {
+		uriFromSecret := source.UriFromSecret.Copy()
+		link.UriFromSecret = &uriFromSecret
+	} else {
+		link.UriFromSecret = nil
+	}
 
 	// Version
 	link.Version = genruntime.ClonePointerToString(source.Version)
@@ -340,6 +349,14 @@ func (link *ContentLink) AssignProperties_To_ContentLink(destination *storage.Co
 	// Uri
 	destination.Uri = genruntime.ClonePointerToString(link.Uri)
 
+	// UriFromSecret
+	if link.UriFromSecret != nil {
+		uriFromSecret := link.UriFromSecret.Copy()
+		destination.UriFromSecret = &uriFromSecret
+	} else {
+		destination.UriFromSecret = nil
+	}
+
 	// Version
 	destination.Version = genruntime.ClonePointerToString(link.Version)
 
@@ -368,7 +385,6 @@ func (link *ContentLink) AssignProperties_To_ContentLink(destination *storage.Co
 type ContentLink_STATUS struct {
 	ContentHash *ContentHash_STATUS    `json:"contentHash,omitempty"`
 	PropertyBag genruntime.PropertyBag `json:"$propertyBag,omitempty"`
-	Uri         *string                `json:"uri,omitempty"`
 	Version     *string                `json:"version,omitempty"`
 }
 
@@ -388,9 +404,6 @@ func (link *ContentLink_STATUS) AssignProperties_From_ContentLink_STATUS(source 
 	} else {
 		link.ContentHash = nil
 	}
-
-	// Uri
-	link.Uri = genruntime.ClonePointerToString(source.Uri)
 
 	// Version
 	link.Version = genruntime.ClonePointerToString(source.Version)
@@ -431,9 +444,6 @@ func (link *ContentLink_STATUS) AssignProperties_To_ContentLink_STATUS(destinati
 	} else {
 		destination.ContentHash = nil
 	}
-
-	// Uri
-	destination.Uri = genruntime.ClonePointerToString(link.Uri)
 
 	// Version
 	destination.Version = genruntime.ClonePointerToString(link.Version)

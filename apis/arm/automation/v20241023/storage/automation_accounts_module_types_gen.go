@@ -265,10 +265,11 @@ type AutomationAccountsModuleOperatorSpec struct {
 // Storage version of v20241023.ContentLink
 // Definition of the content link.
 type ContentLink struct {
-	ContentHash *ContentHash           `json:"contentHash,omitempty"`
-	PropertyBag genruntime.PropertyBag `json:"$propertyBag,omitempty"`
-	Uri         *string                `json:"uri,omitempty"`
-	Version     *string                `json:"version,omitempty"`
+	ContentHash   *ContentHash                `json:"contentHash,omitempty"`
+	PropertyBag   genruntime.PropertyBag      `json:"$propertyBag,omitempty"`
+	Uri           *string                     `json:"uri,omitempty" optionalSecretPair:"Uri"`
+	UriFromSecret *genruntime.SecretReference `json:"uriFromSecret,omitempty" optionalSecretPair:"Uri"`
+	Version       *string                     `json:"version,omitempty"`
 }
 
 // Storage version of v20241023.ContentLink_STATUS
@@ -276,7 +277,6 @@ type ContentLink struct {
 type ContentLink_STATUS struct {
 	ContentHash *ContentHash_STATUS    `json:"contentHash,omitempty"`
 	PropertyBag genruntime.PropertyBag `json:"$propertyBag,omitempty"`
-	Uri         *string                `json:"uri,omitempty"`
 	Version     *string                `json:"version,omitempty"`
 }
 

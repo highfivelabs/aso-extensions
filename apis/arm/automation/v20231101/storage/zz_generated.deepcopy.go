@@ -366,6 +366,11 @@ func (in *ContentLink) DeepCopyInto(out *ContentLink) {
 		*out = new(string)
 		**out = **in
 	}
+	if in.UriFromSecret != nil {
+		in, out := &in.UriFromSecret, &out.UriFromSecret
+		*out = new(genruntime.SecretReference)
+		**out = **in
+	}
 	if in.Version != nil {
 		in, out := &in.Version, &out.Version
 		*out = new(string)
@@ -397,11 +402,6 @@ func (in *ContentLink_STATUS) DeepCopyInto(out *ContentLink_STATUS) {
 		for key, val := range *in {
 			(*out)[key] = val
 		}
-	}
-	if in.Uri != nil {
-		in, out := &in.Uri, &out.Uri
-		*out = new(string)
-		**out = **in
 	}
 	if in.Version != nil {
 		in, out := &in.Version, &out.Version
