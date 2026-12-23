@@ -87,6 +87,7 @@ imports:
   servicefabric: azure-arm/servicefabric.yaml
   servicefabricmanagedclusters: azure-arm/servicefabricmanagedclusters.yaml
   streamanalytics: azure-arm/streamanalytics.yaml
+  avs: azure-arm/avs.yaml
   loadtestservice: azure-arm/loadtestservice.yaml
   notificationhubs: azure-arm/notificationhubs.yaml
   datafactory: azure-arm/datafactory.yaml

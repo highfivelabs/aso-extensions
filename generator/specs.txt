@@ -99,3 +99,4 @@ specification/devopsinfrastructure
 specification/servicefabric
 specification/servicefabricmanagedclusters
 specification/streamanalytics
+specification/vmware
