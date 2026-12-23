@@ -55,6 +55,30 @@ typeTransformers:
     because: a credential; not shown in the status
   - group: streamanalytics
     version: v20200301
+    name: EventHubOutputDataSourceProperties_STATUS
+    property: SharedAccessPolicyKey
+    remove: true
+    because: a credential; not shown in the status
+  - group: streamanalytics
+    version: v20200301
+    name: ServiceBusQueueOutputDataSourceProperties_STATUS
+    property: SharedAccessPolicyKey
+    remove: true
+    because: a credential; not shown in the status
+  - group: streamanalytics
+    version: v20200301
+    name: ServiceBusTopicOutputDataSourceProperties_STATUS
+    property: SharedAccessPolicyKey
+    remove: true
+    because: a credential; not shown in the status
+  - group: streamanalytics
+    version: v20200301
+    name: EventHubStreamInputDataSourceProperties_STATUS
+    property: SharedAccessPolicyKey
+    remove: true
+    because: a credential; not shown in the status
+  - group: streamanalytics
+    version: v20200301
     name: IoTHubStreamInputDataSourceProperties_STATUS
     property: SharedAccessPolicyKey
     remove: true
@@ -139,6 +163,18 @@ groupModelConfiguration:
         $importSecretMode: required # a credential; not used with a managed identity
     AzureSqlReferenceInputDataSourceProperties:
       Password:
+        $importSecretMode: required # a credential; not used with a managed identity
+    EventHubOutputDataSourceProperties:
+      SharedAccessPolicyKey:
+        $importSecretMode: required # a credential; not used with a managed identity
+    ServiceBusQueueOutputDataSourceProperties:
+      SharedAccessPolicyKey:
+        $importSecretMode: required # a credential; not used with a managed identity
+    ServiceBusTopicOutputDataSourceProperties:
+      SharedAccessPolicyKey:
+        $importSecretMode: required # a credential; not used with a managed identity
+    EventHubStreamInputDataSourceProperties:
+      SharedAccessPolicyKey:
         $importSecretMode: required # a credential; not used with a managed identity
     IoTHubStreamInputDataSourceProperties:
       SharedAccessPolicyKey:
