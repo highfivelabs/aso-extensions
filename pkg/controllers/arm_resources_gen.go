@@ -459,6 +459,9 @@ import (
 	notificationhubs_customizations "github.com/highfivelabs/aso-extensions/apis/arm/notificationhubs/customizations"
 	notificationhubs_v20230901 "github.com/highfivelabs/aso-extensions/apis/arm/notificationhubs/v20230901"
 	notificationhubs_v20230901s "github.com/highfivelabs/aso-extensions/apis/arm/notificationhubs/v20230901/storage"
+	offazure_customizations "github.com/highfivelabs/aso-extensions/apis/arm/offazure/customizations"
+	offazure_v20230606 "github.com/highfivelabs/aso-extensions/apis/arm/offazure/v20230606"
+	offazure_v20230606s "github.com/highfivelabs/aso-extensions/apis/arm/offazure/v20230606/storage"
 	operationalinsights_customizations "github.com/highfivelabs/aso-extensions/apis/arm/operationalinsights/customizations"
 	operationalinsights_v20250701 "github.com/highfivelabs/aso-extensions/apis/arm/operationalinsights/v20250701"
 	operationalinsights_v20250701s "github.com/highfivelabs/aso-extensions/apis/arm/operationalinsights/v20250701/storage"
@@ -6354,6 +6357,109 @@ func getKnownStorageTypes() []*registration.StorageType {
 	})
 	result = append(result, &registration.StorageType{Obj: new(nginx_v20251101.NginxDeploymentsWafPolicy)})
 	result = append(result, &registration.StorageType{Obj: new(notificationhubs_v20230901.NamespacesPrivateEndpointConnection)})
+	result = append(result, &registration.StorageType{
+		Obj: new(offazure_v20230606.HypervSite),
+		Indexes: []registration.Index{
+			{
+				Key:  ".spec.servicePrincipalIdentityDetails.rawCertDataFromSecret",
+				Func: indexOffazureHypervSiteRawCertDataFromSecret,
+			},
+		},
+		Watches: []registration.Watch{
+			{
+				Type: &v1.Secret{},
+				MakeEventHandler: watchSecretsFactory(
+					[]string{
+						".spec.servicePrincipalIdentityDetails.rawCertDataFromSecret",
+					},
+					&offazure_v20230606.HypervSiteList{}),
+			},
+		},
+	})
+	result = append(result, &registration.StorageType{Obj: new(offazure_v20230606.HypervSitesCluster)})
+	result = append(result, &registration.StorageType{Obj: new(offazure_v20230606.HypervSitesHost)})
+	result = append(result, &registration.StorageType{Obj: new(offazure_v20230606.ImportSite)})
+	result = append(result, &registration.StorageType{Obj: new(offazure_v20230606.MasterSite)})
+	result = append(result, &registration.StorageType{Obj: new(offazure_v20230606.MasterSitesPrivateEndpointConnection)})
+	result = append(result, &registration.StorageType{
+		Obj: new(offazure_v20230606.MasterSitesSqlSite),
+		Indexes: []registration.Index{
+			{
+				Key:  ".spec.siteAppliancePropertiesCollection.servicePrincipalIdentityDetails.rawCertDataFromSecret",
+				Func: indexOffazureMasterSitesSqlSiteRawCertDataFromSecret,
+			},
+		},
+		Watches: []registration.Watch{
+			{
+				Type: &v1.Secret{},
+				MakeEventHandler: watchSecretsFactory(
+					[]string{
+						".spec.siteAppliancePropertiesCollection.servicePrincipalIdentityDetails.rawCertDataFromSecret",
+					},
+					&offazure_v20230606.MasterSitesSqlSiteList{}),
+			},
+		},
+	})
+	result = append(result, &registration.StorageType{Obj: new(offazure_v20230606.MasterSitesSqlSitesDiscoverySiteDataSource)})
+	result = append(result, &registration.StorageType{
+		Obj: new(offazure_v20230606.MasterSitesWebAppSite),
+		Indexes: []registration.Index{
+			{
+				Key:  ".spec.siteAppliancePropertiesCollection.servicePrincipalIdentityDetails.rawCertDataFromSecret",
+				Func: indexOffazureMasterSitesWebAppSiteRawCertDataFromSecret,
+			},
+		},
+		Watches: []registration.Watch{
+			{
+				Type: &v1.Secret{},
+				MakeEventHandler: watchSecretsFactory(
+					[]string{
+						".spec.siteAppliancePropertiesCollection.servicePrincipalIdentityDetails.rawCertDataFromSecret",
+					},
+					&offazure_v20230606.MasterSitesWebAppSiteList{}),
+			},
+		},
+	})
+	result = append(result, &registration.StorageType{Obj: new(offazure_v20230606.MasterSitesWebAppSitesDiscoverySiteDataSource)})
+	result = append(result, &registration.StorageType{
+		Obj: new(offazure_v20230606.ServerSite),
+		Indexes: []registration.Index{
+			{
+				Key:  ".spec.servicePrincipalIdentityDetails.rawCertDataFromSecret",
+				Func: indexOffazureServerSiteRawCertDataFromSecret,
+			},
+		},
+		Watches: []registration.Watch{
+			{
+				Type: &v1.Secret{},
+				MakeEventHandler: watchSecretsFactory(
+					[]string{
+						".spec.servicePrincipalIdentityDetails.rawCertDataFromSecret",
+					},
+					&offazure_v20230606.ServerSiteList{}),
+			},
+		},
+	})
+	result = append(result, &registration.StorageType{
+		Obj: new(offazure_v20230606.VmwareSite),
+		Indexes: []registration.Index{
+			{
+				Key:  ".spec.servicePrincipalIdentityDetails.rawCertDataFromSecret",
+				Func: indexOffazureVmwareSiteRawCertDataFromSecret,
+			},
+		},
+		Watches: []registration.Watch{
+			{
+				Type: &v1.Secret{},
+				MakeEventHandler: watchSecretsFactory(
+					[]string{
+						".spec.servicePrincipalIdentityDetails.rawCertDataFromSecret",
+					},
+					&offazure_v20230606.VmwareSiteList{}),
+			},
+		},
+	})
+	result = append(result, &registration.StorageType{Obj: new(offazure_v20230606.VmwareSitesVcenter)})
 	result = append(result, &registration.StorageType{Obj: new(operationalinsights_v20250701.Cluster)})
 	result = append(result, &registration.StorageType{Obj: new(operationalinsights_v20250701.QueryPack)})
 	result = append(result, &registration.StorageType{Obj: new(operationalinsights_v20250701.QueryPacksQuery)})
@@ -10809,6 +10915,36 @@ func getKnownTypes() []*registration.KnownType {
 	result = append(result, &registration.KnownType{Obj: new(notificationhubs_v20230901s.NamespacesPrivateEndpointConnection)})
 	result = append(
 		result,
+		&registration.KnownType{Obj: new(offazure_v20230606.HypervSite)},
+		&registration.KnownType{Obj: new(offazure_v20230606.HypervSitesCluster)},
+		&registration.KnownType{Obj: new(offazure_v20230606.HypervSitesHost)},
+		&registration.KnownType{Obj: new(offazure_v20230606.ImportSite)},
+		&registration.KnownType{Obj: new(offazure_v20230606.MasterSite)},
+		&registration.KnownType{Obj: new(offazure_v20230606.MasterSitesPrivateEndpointConnection)},
+		&registration.KnownType{Obj: new(offazure_v20230606.MasterSitesSqlSite)},
+		&registration.KnownType{Obj: new(offazure_v20230606.MasterSitesSqlSitesDiscoverySiteDataSource)},
+		&registration.KnownType{Obj: new(offazure_v20230606.MasterSitesWebAppSite)},
+		&registration.KnownType{Obj: new(offazure_v20230606.MasterSitesWebAppSitesDiscoverySiteDataSource)},
+		&registration.KnownType{Obj: new(offazure_v20230606.ServerSite)},
+		&registration.KnownType{Obj: new(offazure_v20230606.VmwareSite)},
+		&registration.KnownType{Obj: new(offazure_v20230606.VmwareSitesVcenter)})
+	result = append(
+		result,
+		&registration.KnownType{Obj: new(offazure_v20230606s.HypervSite)},
+		&registration.KnownType{Obj: new(offazure_v20230606s.HypervSitesCluster)},
+		&registration.KnownType{Obj: new(offazure_v20230606s.HypervSitesHost)},
+		&registration.KnownType{Obj: new(offazure_v20230606s.ImportSite)},
+		&registration.KnownType{Obj: new(offazure_v20230606s.MasterSite)},
+		&registration.KnownType{Obj: new(offazure_v20230606s.MasterSitesPrivateEndpointConnection)},
+		&registration.KnownType{Obj: new(offazure_v20230606s.MasterSitesSqlSite)},
+		&registration.KnownType{Obj: new(offazure_v20230606s.MasterSitesSqlSitesDiscoverySiteDataSource)},
+		&registration.KnownType{Obj: new(offazure_v20230606s.MasterSitesWebAppSite)},
+		&registration.KnownType{Obj: new(offazure_v20230606s.MasterSitesWebAppSitesDiscoverySiteDataSource)},
+		&registration.KnownType{Obj: new(offazure_v20230606s.ServerSite)},
+		&registration.KnownType{Obj: new(offazure_v20230606s.VmwareSite)},
+		&registration.KnownType{Obj: new(offazure_v20230606s.VmwareSitesVcenter)})
+	result = append(
+		result,
 		&registration.KnownType{Obj: new(operationalinsights_v20250701.Cluster)},
 		&registration.KnownType{Obj: new(operationalinsights_v20250701.QueryPack)},
 		&registration.KnownType{Obj: new(operationalinsights_v20250701.QueryPacksQuery)},
@@ -11966,6 +12102,8 @@ func createScheme() *runtime.Scheme {
 	_ = nginx_v20251101s.AddToScheme(scheme)
 	_ = notificationhubs_v20230901.AddToScheme(scheme)
 	_ = notificationhubs_v20230901s.AddToScheme(scheme)
+	_ = offazure_v20230606.AddToScheme(scheme)
+	_ = offazure_v20230606s.AddToScheme(scheme)
 	_ = operationalinsights_v20250701.AddToScheme(scheme)
 	_ = operationalinsights_v20250701s.AddToScheme(scheme)
 	_ = operationsmanagement_v20151101p.AddToScheme(scheme)
@@ -13085,6 +13223,19 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &nginx_customizations.NginxDeploymentsConfigurationExtension{})
 	result = append(result, &nginx_customizations.NginxDeploymentsWafPolicyExtension{})
 	result = append(result, &notificationhubs_customizations.NamespacesPrivateEndpointConnectionExtension{})
+	result = append(result, &offazure_customizations.HypervSiteExtension{})
+	result = append(result, &offazure_customizations.HypervSitesClusterExtension{})
+	result = append(result, &offazure_customizations.HypervSitesHostExtension{})
+	result = append(result, &offazure_customizations.ImportSiteExtension{})
+	result = append(result, &offazure_customizations.MasterSiteExtension{})
+	result = append(result, &offazure_customizations.MasterSitesPrivateEndpointConnectionExtension{})
+	result = append(result, &offazure_customizations.MasterSitesSqlSiteExtension{})
+	result = append(result, &offazure_customizations.MasterSitesSqlSitesDiscoverySiteDataSourceExtension{})
+	result = append(result, &offazure_customizations.MasterSitesWebAppSiteExtension{})
+	result = append(result, &offazure_customizations.MasterSitesWebAppSitesDiscoverySiteDataSourceExtension{})
+	result = append(result, &offazure_customizations.ServerSiteExtension{})
+	result = append(result, &offazure_customizations.VmwareSiteExtension{})
+	result = append(result, &offazure_customizations.VmwareSitesVcenterExtension{})
 	result = append(result, &operationalinsights_customizations.ClusterExtension{})
 	result = append(result, &operationalinsights_customizations.QueryPackExtension{})
 	result = append(result, &operationalinsights_customizations.QueryPacksQueryExtension{})
@@ -22376,6 +22527,89 @@ func indexNginxNginxDeploymentsConfigurationContent(rawObj client.Object) []stri
 		result = append(result, protectedFileItem.Content.Index()...)
 	}
 	return result
+}
+
+// indexOffazureHypervSiteRawCertDataFromSecret an index function for offazure_v20230606.HypervSite .spec.servicePrincipalIdentityDetails.rawCertDataFromSecret
+func indexOffazureHypervSiteRawCertDataFromSecret(rawObj client.Object) []string {
+	obj, ok := rawObj.(*offazure_v20230606.HypervSite)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.ServicePrincipalIdentityDetails == nil {
+		return nil
+	}
+	if obj.Spec.ServicePrincipalIdentityDetails.RawCertDataFromSecret == nil {
+		return nil
+	}
+	return obj.Spec.ServicePrincipalIdentityDetails.RawCertDataFromSecret.Index()
+}
+
+// indexOffazureMasterSitesSqlSiteRawCertDataFromSecret an index function for offazure_v20230606.MasterSitesSqlSite .spec.siteAppliancePropertiesCollection.servicePrincipalIdentityDetails.rawCertDataFromSecret
+func indexOffazureMasterSitesSqlSiteRawCertDataFromSecret(rawObj client.Object) []string {
+	obj, ok := rawObj.(*offazure_v20230606.MasterSitesSqlSite)
+	if !ok {
+		return nil
+	}
+	var result []string
+	for _, siteAppliancePropertiesCollectionItem := range obj.Spec.SiteAppliancePropertiesCollection {
+		if siteAppliancePropertiesCollectionItem.ServicePrincipalIdentityDetails == nil {
+			continue
+		}
+		if siteAppliancePropertiesCollectionItem.ServicePrincipalIdentityDetails.RawCertDataFromSecret == nil {
+			continue
+		}
+		result = append(result, siteAppliancePropertiesCollectionItem.ServicePrincipalIdentityDetails.RawCertDataFromSecret.Index()...)
+	}
+	return result
+}
+
+// indexOffazureMasterSitesWebAppSiteRawCertDataFromSecret an index function for offazure_v20230606.MasterSitesWebAppSite .spec.siteAppliancePropertiesCollection.servicePrincipalIdentityDetails.rawCertDataFromSecret
+func indexOffazureMasterSitesWebAppSiteRawCertDataFromSecret(rawObj client.Object) []string {
+	obj, ok := rawObj.(*offazure_v20230606.MasterSitesWebAppSite)
+	if !ok {
+		return nil
+	}
+	var result []string
+	for _, siteAppliancePropertiesCollectionItem := range obj.Spec.SiteAppliancePropertiesCollection {
+		if siteAppliancePropertiesCollectionItem.ServicePrincipalIdentityDetails == nil {
+			continue
+		}
+		if siteAppliancePropertiesCollectionItem.ServicePrincipalIdentityDetails.RawCertDataFromSecret == nil {
+			continue
+		}
+		result = append(result, siteAppliancePropertiesCollectionItem.ServicePrincipalIdentityDetails.RawCertDataFromSecret.Index()...)
+	}
+	return result
+}
+
+// indexOffazureServerSiteRawCertDataFromSecret an index function for offazure_v20230606.ServerSite .spec.servicePrincipalIdentityDetails.rawCertDataFromSecret
+func indexOffazureServerSiteRawCertDataFromSecret(rawObj client.Object) []string {
+	obj, ok := rawObj.(*offazure_v20230606.ServerSite)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.ServicePrincipalIdentityDetails == nil {
+		return nil
+	}
+	if obj.Spec.ServicePrincipalIdentityDetails.RawCertDataFromSecret == nil {
+		return nil
+	}
+	return obj.Spec.ServicePrincipalIdentityDetails.RawCertDataFromSecret.Index()
+}
+
+// indexOffazureVmwareSiteRawCertDataFromSecret an index function for offazure_v20230606.VmwareSite .spec.servicePrincipalIdentityDetails.rawCertDataFromSecret
+func indexOffazureVmwareSiteRawCertDataFromSecret(rawObj client.Object) []string {
+	obj, ok := rawObj.(*offazure_v20230606.VmwareSite)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.ServicePrincipalIdentityDetails == nil {
+		return nil
+	}
+	if obj.Spec.ServicePrincipalIdentityDetails.RawCertDataFromSecret == nil {
+		return nil
+	}
+	return obj.Spec.ServicePrincipalIdentityDetails.RawCertDataFromSecret.Index()
 }
 
 // indexOperationalinsightsWorkspacesStorageInsightConfigKey an index function for operationalinsights_v20250701.WorkspacesStorageInsightConfig .spec.storageAccount.key

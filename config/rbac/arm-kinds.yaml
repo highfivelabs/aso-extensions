@@ -131,6 +131,7 @@ rules:
   - newrelic.azure.hfl.dev
   - nginx.azure.hfl.dev
   - notificationhubs.azure.hfl.dev
+  - offazure.azure.hfl.dev
   - operationalinsights.azure.hfl.dev
   - operationsmanagement.azure.hfl.dev
   - oracle.azure.hfl.dev
@@ -301,6 +302,7 @@ rules:
   - newrelic.azure.hfl.dev
   - nginx.azure.hfl.dev
   - notificationhubs.azure.hfl.dev
+  - offazure.azure.hfl.dev
   - operationalinsights.azure.hfl.dev
   - operationsmanagement.azure.hfl.dev
   - oracle.azure.hfl.dev

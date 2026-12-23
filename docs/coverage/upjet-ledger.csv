@@ -968,6 +968,19 @@ nginx.azure.hfl.dev/NginxDeploymentsCertificate,Nginx.NginxPlus/nginxDeployments
 nginx.azure.hfl.dev/NginxDeploymentsConfiguration,Nginx.NginxPlus/nginxDeployments/configurations,conformance,azurerm_nginx_configuration,false,0,0,0,0,0,0,0,n/a (no provider path)
 nginx.azure.hfl.dev/NginxDeploymentsWafPolicy,Nginx.NginxPlus/nginxDeployments/wafPolicies,conformance,,no Upjet resource,,,,,,,,
 notificationhubs.azure.hfl.dev/NamespacesPrivateEndpointConnection,Microsoft.NotificationHubs/namespaces/privateEndpointConnections,conformance,,no Upjet resource,,,,,,,,
+offazure.azure.hfl.dev/HypervSite,Microsoft.OffAzure/hypervSites,conformance,,no Upjet resource,,,,,,,,
+offazure.azure.hfl.dev/HypervSitesCluster,Microsoft.OffAzure/hypervSites/clusters,conformance,,no Upjet resource,,,,,,,,
+offazure.azure.hfl.dev/HypervSitesHost,Microsoft.OffAzure/hypervSites/hosts,conformance,,no Upjet resource,,,,,,,,
+offazure.azure.hfl.dev/ImportSite,Microsoft.OffAzure/importSites,conformance,,no Upjet resource,,,,,,,,
+offazure.azure.hfl.dev/MasterSite,Microsoft.OffAzure/masterSites,conformance,,no Upjet resource,,,,,,,,
+offazure.azure.hfl.dev/MasterSitesPrivateEndpointConnection,Microsoft.OffAzure/masterSites/privateEndpointConnections,conformance,,no Upjet resource,,,,,,,,
+offazure.azure.hfl.dev/MasterSitesSqlSite,Microsoft.OffAzure/masterSites/sqlSites,conformance,,no Upjet resource,,,,,,,,
+offazure.azure.hfl.dev/MasterSitesSqlSitesDiscoverySiteDataSource,Microsoft.OffAzure/masterSites/sqlSites/discoverySiteDataSources,conformance,,no Upjet resource,,,,,,,,
+offazure.azure.hfl.dev/MasterSitesWebAppSite,Microsoft.OffAzure/masterSites/webAppSites,conformance,,no Upjet resource,,,,,,,,
+offazure.azure.hfl.dev/MasterSitesWebAppSitesDiscoverySiteDataSource,Microsoft.OffAzure/masterSites/webAppSites/discoverySiteDataSources,conformance,,no Upjet resource,,,,,,,,
+offazure.azure.hfl.dev/ServerSite,Microsoft.OffAzure/serverSites,conformance,,no Upjet resource,,,,,,,,
+offazure.azure.hfl.dev/VmwareSite,Microsoft.OffAzure/vmwareSites,conformance,,no Upjet resource,,,,,,,,
+offazure.azure.hfl.dev/VmwareSitesVcenter,Microsoft.OffAzure/vmwareSites/vcenters,conformance,,no Upjet resource,,,,,,,,
 operationalinsights.azure.hfl.dev/Cluster,Microsoft.OperationalInsights/clusters,conformance,azurerm_log_analytics_cluster,false,0,0,0,0,0,0,0,agrees
 operationalinsights.azure.hfl.dev/QueryPack,Microsoft.OperationalInsights/queryPacks,conformance,azurerm_log_analytics_query_pack,true,0,1,0,0,0,1,0,agrees
 operationalinsights.azure.hfl.dev/QueryPacksQuery,Microsoft.OperationalInsights/queryPacks/queries,conformance,azurerm_log_analytics_query_pack_query,true,0,1,0,0,0,1,1,n/a (provider)
