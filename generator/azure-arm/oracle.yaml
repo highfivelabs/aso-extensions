@@ -18,7 +18,25 @@ typeFilters:
 typeTransformers:
   - group: oracle
     version: v20260601
-    name: AutonomousDatabaseBaseProperties_STATUS
+    name: AutonomousDatabaseCloneProperties_STATUS
+    property: AdminPassword
+    remove: true
+    because: a credential; not shown in the status
+  - group: oracle
+    version: v20260601
+    name: AutonomousDatabaseCrossRegionDisasterRecoveryProperties_STATUS
+    property: AdminPassword
+    remove: true
+    because: a credential; not shown in the status
+  - group: oracle
+    version: v20260601
+    name: AutonomousDatabaseFromBackupTimestampProperties_STATUS
+    property: AdminPassword
+    remove: true
+    because: a credential; not shown in the status
+  - group: oracle
+    version: v20260601
+    name: AutonomousDatabaseProperties_STATUS
     property: AdminPassword
     remove: true
     because: a credential; not shown in the status
@@ -87,7 +105,7 @@ groupModelConfiguration:
     ResourceAnchor:
       $exportAs: ResourceAnchor
       $supportedFrom: v0.1.0
-    AutonomousDatabaseBaseProperties:
+    AutonomousDatabaseCloneProperties:
       AdminPassword:
         $importSecretMode: required # the administrator's password
       PeerDbId:
@@ -102,17 +120,59 @@ groupModelConfiguration:
         $referenceType: arm # our ResourceAnchor
       NetworkAnchorId:
         $referenceType: arm # our NetworkAnchor
-    AutonomousDatabaseCloneProperties:
       SourceId:
         $referenceType: arm # the database to clone (our AutonomousDatabase)
     AutonomousDatabaseCrossRegionDisasterRecoveryProperties:
+      AdminPassword:
+        $importSecretMode: required # the administrator's password
+      PeerDbId:
+        $referenceType: arm # the disaster recovery peer (our AutonomousDatabase)
+      AutonomousDatabaseId:
+        $referenceType: simple # an Oracle Cloud identifier (OCID), not an ARM ID
+      SubnetId:
+        $referenceType: arm # the subnet delegated to Oracle (ASO's VirtualNetworksSubnet)
+      VnetId:
+        $referenceType: arm # the virtual network (ASO's VirtualNetwork)
+      ResourceAnchorId:
+        $referenceType: arm # our ResourceAnchor
+      NetworkAnchorId:
+        $referenceType: arm # our NetworkAnchor
       SourceId:
         $referenceType: arm # the database to protect (our AutonomousDatabase)
       SourceOcid:
         $referenceType: simple # an Oracle Cloud identifier (OCID), not an ARM ID
     AutonomousDatabaseFromBackupTimestampProperties:
+      AdminPassword:
+        $importSecretMode: required # the administrator's password
+      PeerDbId:
+        $referenceType: arm # the disaster recovery peer (our AutonomousDatabase)
+      AutonomousDatabaseId:
+        $referenceType: simple # an Oracle Cloud identifier (OCID), not an ARM ID
+      SubnetId:
+        $referenceType: arm # the subnet delegated to Oracle (ASO's VirtualNetworksSubnet)
+      VnetId:
+        $referenceType: arm # the virtual network (ASO's VirtualNetwork)
+      ResourceAnchorId:
+        $referenceType: arm # our ResourceAnchor
+      NetworkAnchorId:
+        $referenceType: arm # our NetworkAnchor
       SourceId:
         $referenceType: arm # the database to restore from (our AutonomousDatabase)
+    AutonomousDatabaseProperties:
+      AdminPassword:
+        $importSecretMode: required # the administrator's password
+      PeerDbId:
+        $referenceType: arm # the disaster recovery peer (our AutonomousDatabase)
+      AutonomousDatabaseId:
+        $referenceType: simple # an Oracle Cloud identifier (OCID), not an ARM ID
+      SubnetId:
+        $referenceType: arm # the subnet delegated to Oracle (ASO's VirtualNetworksSubnet)
+      VnetId:
+        $referenceType: arm # the virtual network (ASO's VirtualNetwork)
+      ResourceAnchorId:
+        $referenceType: arm # our ResourceAnchor
+      NetworkAnchorId:
+        $referenceType: arm # our NetworkAnchor
     DbSystemProperties:
       AdminPassword:
         $importSecretMode: required # the administrator's password
