@@ -891,6 +891,9 @@ var fixedParents = regexp.MustCompile(`(?i)^(.+)/providers/(Microsoft\.SecurityI
 func (a *ARM) isFixedParent(scope string) bool {
 	m := fixedParents.FindStringSubmatch(scope)
 	if m == nil {
+		m = apimAIWorkspace.FindStringSubmatch(scope)
+	}
+	if m == nil {
 		m = avsWorkloadNetwork.FindStringSubmatch(scope)
 	}
 	return m != nil && a.exists(m[1])

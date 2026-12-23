@@ -166,3 +166,20 @@ func TestAPIManagementWorkspaces(t *testing.T) {
 		t.Errorf("HEAD on a user: %d, want 204", code)
 	}
 }
+
+// An AI gateway's objects are in its workspace default, no resource of its
+// own.
+func TestAIGatewayWorkspace(t *testing.T) {
+	a := New(func(string) bool { return true })
+	gateway := "/subscriptions/s/resourceGroups/rg/providers/Microsoft.ApiManagement/aigateways/ai"
+	if a.isFixedParent(gateway + "/workspaces/default") {
+		t.Fatal("the workspace of a gateway that is not there")
+	}
+	a.AddResource(gateway)
+	if !a.isFixedParent(gateway + "/workspaces/default") {
+		t.Fatal("no default workspace")
+	}
+	if a.isFixedParent(gateway + "/workspaces/other") {
+		t.Fatal("a workspace of another name")
+	}
+}
