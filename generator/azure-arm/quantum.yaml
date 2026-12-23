@@ -27,6 +27,6 @@ groupModelConfiguration:
         $referenceType: simple # a name
       ResourceUsageId:
         $referenceType: simple # the provider's own
-    TargetQuotas:
+    TargetQuotaAllocations:
       TargetId:
         $referenceType: simple # a name
