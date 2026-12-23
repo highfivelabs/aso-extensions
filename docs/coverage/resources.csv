@@ -444,11 +444,11 @@ Microsoft.AzureDataTransfer,Microsoft.AzureDataTransfer/connections/flows,49,,0,
 Microsoft.AzureDataTransfer,Microsoft.AzureDataTransfer/pipelines,14,,0,azuredatatransfer.azure.hfl.dev/Pipeline,14,0,false,spec_api=2025-05-21; ours_api=2025-05-21,14,0,14,0
 Microsoft.AzureFleet,Microsoft.AzureFleet/fleets,346,,0,azurefleet.azure.hfl.dev/Fleet,344,2,false,spec_api=2026-08-01; ours_api=2026-08-01,198,0,197,1
 Microsoft.AzurePlaywrightService,Microsoft.AzurePlaywrightService/accounts,6,,0,,0,6,false,spec_api=2024-12-01,6,0,0,6
-Microsoft.AzureResilienceManagement,Microsoft.AzureResilienceManagement/drills,24,,0,,0,24,false,spec_api=2026-10-01,24,0,0,24
-Microsoft.AzureResilienceManagement,Microsoft.AzureResilienceManagement/goalAssignments,2,,0,,0,2,false,spec_api=2026-10-01,2,0,0,2
-Microsoft.AzureResilienceManagement,Microsoft.AzureResilienceManagement/recoveryPlans,42,,0,,0,42,false,spec_api=2026-10-01,23,0,0,23
-Microsoft.AzureResilienceManagement,Microsoft.AzureResilienceManagement/usagePlans,3,,0,,0,3,false,spec_api=2026-10-01,3,0,0,3
-Microsoft.AzureResilienceManagement,Microsoft.AzureResilienceManagement/usagePlans/enrollments,1,,0,,0,1,false,spec_api=2026-10-01,1,0,0,1
+Microsoft.AzureResilienceManagement,Microsoft.AzureResilienceManagement/drills,24,,0,azureresiliencemanagement.azure.hfl.dev/Drill,24,0,false,spec_api=2026-10-01; ours_api=2026-10-01,24,0,24,0
+Microsoft.AzureResilienceManagement,Microsoft.AzureResilienceManagement/goalAssignments,2,,0,azureresiliencemanagement.azure.hfl.dev/GoalAssignment,2,0,false,spec_api=2026-10-01; ours_api=2026-10-01,2,0,2,0
+Microsoft.AzureResilienceManagement,Microsoft.AzureResilienceManagement/recoveryPlans,42,,0,azureresiliencemanagement.azure.hfl.dev/RecoveryPlan,42,0,false,spec_api=2026-10-01; ours_api=2026-10-01,23,0,23,0
+Microsoft.AzureResilienceManagement,Microsoft.AzureResilienceManagement/usagePlans,3,,0,azureresiliencemanagement.azure.hfl.dev/UsagePlan,3,0,false,spec_api=2026-10-01; ours_api=2026-10-01,3,0,3,0
+Microsoft.AzureResilienceManagement,Microsoft.AzureResilienceManagement/usagePlans/enrollments,1,,0,azureresiliencemanagement.azure.hfl.dev/UsagePlansEnrollment,1,0,false,spec_api=2026-10-01; ours_api=2026-10-01,1,0,1,0
 Microsoft.AzureSphere,Microsoft.AzureSphere/catalogs,3,,0,azuresphere.azure.hfl.dev/Catalog,2,1,false,spec_api=2024-04-01; ours_api=2024-04-01,3,0,2,1
 Microsoft.AzureSphere,Microsoft.AzureSphere/catalogs/images,3,,0,azuresphere.azure.hfl.dev/CatalogsImage,3,0,false,spec_api=2024-04-01; ours_api=2024-04-01,3,0,3,0
 Microsoft.AzureSphere,Microsoft.AzureSphere/catalogs/products,1,,0,azuresphere.azure.hfl.dev/CatalogsProduct,1,0,false,spec_api=2024-04-01; ours_api=2024-04-01,1,0,1,0
@@ -981,17 +981,17 @@ Microsoft.DigitalTwins,Microsoft.DigitalTwins/digitalTwinsInstances,10,,0,digita
 Microsoft.DigitalTwins,Microsoft.DigitalTwins/digitalTwinsInstances/endpoints,15,,0,digitaltwins.azure.hfl.dev/DigitalTwinsInstancesEndpoint,15,0,false,spec_api=2023-01-31; ours_api=2023-01-31,15,0,15,0
 Microsoft.DigitalTwins,Microsoft.DigitalTwins/digitalTwinsInstances/privateEndpointConnections,5,,0,digitaltwins.azure.hfl.dev/DigitalTwinsInstancesPrivateEndpointConnection,4,1,false,spec_api=2023-01-31; ours_api=2023-01-31,5,0,4,1
 Microsoft.DigitalTwins,Microsoft.DigitalTwins/digitalTwinsInstances/timeSeriesDatabaseConnections,14,,0,digitaltwins.azure.hfl.dev/DigitalTwinsInstancesTimeSeriesDatabaseConnection,14,0,false,spec_api=2023-01-31; ours_api=2023-01-31,14,0,14,0
-Microsoft.Discovery,Microsoft.Discovery/bookshelves,12,,0,,0,12,false,spec_api=2026-06-01,12,0,0,12
-Microsoft.Discovery,Microsoft.Discovery/bookshelves/privateEndpointConnections,4,,0,,0,4,false,spec_api=2026-06-01,4,0,0,4
-Microsoft.Discovery,Microsoft.Discovery/storageContainers,6,,0,,0,6,false,spec_api=2026-06-01,6,0,0,6
-Microsoft.Discovery,Microsoft.Discovery/storageContainers/storageAssets,4,,0,,0,4,false,spec_api=2026-06-01,4,0,0,4
-Microsoft.Discovery,Microsoft.Discovery/supercomputers,13,,0,,0,13,false,spec_api=2026-06-01,13,0,0,13
-Microsoft.Discovery,Microsoft.Discovery/supercomputers/nodePools,10,,0,,0,10,false,spec_api=2026-06-01,10,0,0,10
-Microsoft.Discovery,Microsoft.Discovery/tools,5,,0,,0,5,false,spec_api=2026-06-01,5,0,0,5
-Microsoft.Discovery,Microsoft.Discovery/workspaces,13,,0,,0,13,false,spec_api=2026-06-01,13,0,0,13
-Microsoft.Discovery,Microsoft.Discovery/workspaces/chatModelDeployments,7,,0,,0,7,false,spec_api=2026-06-01,7,0,0,7
-Microsoft.Discovery,Microsoft.Discovery/workspaces/privateEndpointConnections,4,,0,,0,4,false,spec_api=2026-06-01,0,0,0,0
-Microsoft.Discovery,Microsoft.Discovery/workspaces/projects,4,,0,,0,4,false,spec_api=2026-06-01,4,0,0,4
+Microsoft.Discovery,Microsoft.Discovery/bookshelves,12,,0,discovery.azure.hfl.dev/Bookshelf,11,1,false,spec_api=2026-06-01; ours_api=2026-06-01,12,0,11,1
+Microsoft.Discovery,Microsoft.Discovery/bookshelves/privateEndpointConnections,4,,0,discovery.azure.hfl.dev/BookshelvesPrivateEndpointConnection,3,1,false,spec_api=2026-06-01; ours_api=2026-06-01,4,0,3,1
+Microsoft.Discovery,Microsoft.Discovery/storageContainers,6,,0,discovery.azure.hfl.dev/StorageContainer,6,0,false,spec_api=2026-06-01; ours_api=2026-06-01,6,0,6,0
+Microsoft.Discovery,Microsoft.Discovery/storageContainers/storageAssets,4,,0,discovery.azure.hfl.dev/StorageContainersStorageAsset,4,0,false,spec_api=2026-06-01; ours_api=2026-06-01,4,0,4,0
+Microsoft.Discovery,Microsoft.Discovery/supercomputers,13,,0,discovery.azure.hfl.dev/Supercomputer,12,1,false,spec_api=2026-06-01; ours_api=2026-06-01,13,0,12,1
+Microsoft.Discovery,Microsoft.Discovery/supercomputers/nodePools,10,,0,discovery.azure.hfl.dev/SupercomputersNodePool,10,0,false,spec_api=2026-06-01; ours_api=2026-06-01,10,0,10,0
+Microsoft.Discovery,Microsoft.Discovery/tools,5,,0,discovery.azure.hfl.dev/Tool,5,0,false,spec_api=2026-06-01; ours_api=2026-06-01,5,0,5,0
+Microsoft.Discovery,Microsoft.Discovery/workspaces,13,,0,discovery.azure.hfl.dev/Workspace,13,0,false,spec_api=2026-06-01; ours_api=2026-06-01,13,0,13,0
+Microsoft.Discovery,Microsoft.Discovery/workspaces/chatModelDeployments,7,,0,discovery.azure.hfl.dev/WorkspacesChatModelDeployment,7,0,false,spec_api=2026-06-01; ours_api=2026-06-01,7,0,7,0
+Microsoft.Discovery,Microsoft.Discovery/workspaces/privateEndpointConnections,4,,0,discovery.azure.hfl.dev/WorkspacesPrivateEndpointConnection,3,1,false,spec_api=2026-06-01; ours_api=2026-06-01,0,0,0,0
+Microsoft.Discovery,Microsoft.Discovery/workspaces/projects,4,,0,discovery.azure.hfl.dev/WorkspacesProject,4,0,false,spec_api=2026-06-01; ours_api=2026-06-01,4,0,4,0
 Microsoft.DocumentDB,Microsoft.DocumentDB/cassandraClusters,30,documentdb.azure.com/CassandraCluster,24,,0,6,false,spec_api=2026-03-15; official_api=2026-03-15,30,24,0,6
 Microsoft.DocumentDB,Microsoft.DocumentDB/cassandraClusters/dataCenters,25,documentdb.azure.com/CassandraDataCenter,19,,0,6,false,spec_api=2026-03-15; official_api=2026-03-15,21,19,0,2
 Microsoft.DocumentDB,Microsoft.DocumentDB/databaseAccounts,65,documentdb.azure.com/DatabaseAccount,59,,0,6,false,spec_api=2026-03-15; official_api=2024-08-15; official-api-differs-from-spec,65,59,0,6

@@ -25,6 +25,7 @@ rules:
   - azurearcdata.azure.hfl.dev
   - azuredatatransfer.azure.hfl.dev
   - azurefleet.azure.hfl.dev
+  - azureresiliencemanagement.azure.hfl.dev
   - azuresphere.azure.hfl.dev
   - azurestackhci.azure.hfl.dev
   - azurestackhcivm.azure.hfl.dev
@@ -68,6 +69,7 @@ rules:
   - devopsinfrastructure.azure.hfl.dev
   - devtestlab.azure.hfl.dev
   - digitaltwins.azure.hfl.dev
+  - discovery.azure.hfl.dev
   - documentdb.azure.hfl.dev
   - domainregistration.azure.hfl.dev
   - durabletask.azure.hfl.dev
@@ -182,6 +184,7 @@ rules:
   - azurearcdata.azure.hfl.dev
   - azuredatatransfer.azure.hfl.dev
   - azurefleet.azure.hfl.dev
+  - azureresiliencemanagement.azure.hfl.dev
   - azuresphere.azure.hfl.dev
   - azurestackhci.azure.hfl.dev
   - azurestackhcivm.azure.hfl.dev
@@ -225,6 +228,7 @@ rules:
   - devopsinfrastructure.azure.hfl.dev
   - devtestlab.azure.hfl.dev
   - digitaltwins.azure.hfl.dev
+  - discovery.azure.hfl.dev
   - documentdb.azure.hfl.dev
   - domainregistration.azure.hfl.dev
   - durabletask.azure.hfl.dev

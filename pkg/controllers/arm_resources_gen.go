@@ -83,6 +83,9 @@ import (
 	azurefleet_customizations "github.com/highfivelabs/aso-extensions/apis/arm/azurefleet/customizations"
 	azurefleet_v20260801 "github.com/highfivelabs/aso-extensions/apis/arm/azurefleet/v20260801"
 	azurefleet_v20260801s "github.com/highfivelabs/aso-extensions/apis/arm/azurefleet/v20260801/storage"
+	azureresiliencemanagement_customizations "github.com/highfivelabs/aso-extensions/apis/arm/azureresiliencemanagement/customizations"
+	azureresiliencemanagement_v20261001 "github.com/highfivelabs/aso-extensions/apis/arm/azureresiliencemanagement/v20261001"
+	azureresiliencemanagement_v20261001s "github.com/highfivelabs/aso-extensions/apis/arm/azureresiliencemanagement/v20261001/storage"
 	azuresphere_customizations "github.com/highfivelabs/aso-extensions/apis/arm/azuresphere/customizations"
 	azuresphere_v20240401 "github.com/highfivelabs/aso-extensions/apis/arm/azuresphere/v20240401"
 	azuresphere_v20240401s "github.com/highfivelabs/aso-extensions/apis/arm/azuresphere/v20240401/storage"
@@ -234,6 +237,9 @@ import (
 	digitaltwins_customizations "github.com/highfivelabs/aso-extensions/apis/arm/digitaltwins/customizations"
 	digitaltwins_v20230131 "github.com/highfivelabs/aso-extensions/apis/arm/digitaltwins/v20230131"
 	digitaltwins_v20230131s "github.com/highfivelabs/aso-extensions/apis/arm/digitaltwins/v20230131/storage"
+	discovery_customizations "github.com/highfivelabs/aso-extensions/apis/arm/discovery/customizations"
+	discovery_v20260601 "github.com/highfivelabs/aso-extensions/apis/arm/discovery/v20260601"
+	discovery_v20260601s "github.com/highfivelabs/aso-extensions/apis/arm/discovery/v20260601/storage"
 	documentdb_customizations "github.com/highfivelabs/aso-extensions/apis/arm/documentdb/customizations"
 	documentdb_v20240701 "github.com/highfivelabs/aso-extensions/apis/arm/documentdb/v20240701"
 	documentdb_v20240701s "github.com/highfivelabs/aso-extensions/apis/arm/documentdb/v20240701/storage"
@@ -1814,6 +1820,11 @@ func getKnownStorageTypes() []*registration.StorageType {
 			},
 		},
 	})
+	result = append(result, &registration.StorageType{Obj: new(azureresiliencemanagement_v20261001.Drill)})
+	result = append(result, &registration.StorageType{Obj: new(azureresiliencemanagement_v20261001.GoalAssignment)})
+	result = append(result, &registration.StorageType{Obj: new(azureresiliencemanagement_v20261001.RecoveryPlan)})
+	result = append(result, &registration.StorageType{Obj: new(azureresiliencemanagement_v20261001.UsagePlan)})
+	result = append(result, &registration.StorageType{Obj: new(azureresiliencemanagement_v20261001.UsagePlansEnrollment)})
 	result = append(result, &registration.StorageType{Obj: new(azuresphere_v20240401.Catalog)})
 	result = append(result, &registration.StorageType{Obj: new(azuresphere_v20240401.CatalogsImage)})
 	result = append(result, &registration.StorageType{Obj: new(azuresphere_v20240401.CatalogsProduct)})
@@ -4460,6 +4471,35 @@ func getKnownStorageTypes() []*registration.StorageType {
 	})
 	result = append(result, &registration.StorageType{Obj: new(digitaltwins_v20230131.DigitalTwinsInstancesPrivateEndpointConnection)})
 	result = append(result, &registration.StorageType{Obj: new(digitaltwins_v20230131.DigitalTwinsInstancesTimeSeriesDatabaseConnection)})
+	result = append(result, &registration.StorageType{Obj: new(discovery_v20260601.Bookshelf)})
+	result = append(result, &registration.StorageType{Obj: new(discovery_v20260601.BookshelvesPrivateEndpointConnection)})
+	result = append(result, &registration.StorageType{Obj: new(discovery_v20260601.StorageContainer)})
+	result = append(result, &registration.StorageType{Obj: new(discovery_v20260601.StorageContainersStorageAsset)})
+	result = append(result, &registration.StorageType{Obj: new(discovery_v20260601.Supercomputer)})
+	result = append(result, &registration.StorageType{Obj: new(discovery_v20260601.SupercomputersNodePool)})
+	result = append(result, &registration.StorageType{
+		Obj: new(discovery_v20260601.Tool),
+		Indexes: []registration.Index{
+			{
+				Key:  ".spec.properties.environmentVariablesFromSecret",
+				Func: indexDiscoveryToolEnvironmentVariablesFromSecret,
+			},
+		},
+		Watches: []registration.Watch{
+			{
+				Type: &v1.Secret{},
+				MakeEventHandler: watchSecretsFactory(
+					[]string{
+						".spec.properties.environmentVariablesFromSecret",
+					},
+					&discovery_v20260601.ToolList{}),
+			},
+		},
+	})
+	result = append(result, &registration.StorageType{Obj: new(discovery_v20260601.Workspace)})
+	result = append(result, &registration.StorageType{Obj: new(discovery_v20260601.WorkspacesChatModelDeployment)})
+	result = append(result, &registration.StorageType{Obj: new(discovery_v20260601.WorkspacesPrivateEndpointConnection)})
+	result = append(result, &registration.StorageType{Obj: new(discovery_v20260601.WorkspacesProject)})
 	result = append(result, &registration.StorageType{Obj: new(documentdb_v20240701.MongoClustersPrivateEndpointConnection)})
 	result = append(result, &registration.StorageType{Obj: new(documentdb_v20240815.DatabaseAccountsCassandraKeyspace)})
 	result = append(result, &registration.StorageType{Obj: new(documentdb_v20240815.DatabaseAccountsCassandraKeyspacesTable)})
@@ -8478,6 +8518,20 @@ func getKnownTypes() []*registration.KnownType {
 	result = append(result, &registration.KnownType{Obj: new(azurefleet_v20260801s.Fleet)})
 	result = append(
 		result,
+		&registration.KnownType{Obj: new(azureresiliencemanagement_v20261001.Drill)},
+		&registration.KnownType{Obj: new(azureresiliencemanagement_v20261001.GoalAssignment)},
+		&registration.KnownType{Obj: new(azureresiliencemanagement_v20261001.RecoveryPlan)},
+		&registration.KnownType{Obj: new(azureresiliencemanagement_v20261001.UsagePlan)},
+		&registration.KnownType{Obj: new(azureresiliencemanagement_v20261001.UsagePlansEnrollment)})
+	result = append(
+		result,
+		&registration.KnownType{Obj: new(azureresiliencemanagement_v20261001s.Drill)},
+		&registration.KnownType{Obj: new(azureresiliencemanagement_v20261001s.GoalAssignment)},
+		&registration.KnownType{Obj: new(azureresiliencemanagement_v20261001s.RecoveryPlan)},
+		&registration.KnownType{Obj: new(azureresiliencemanagement_v20261001s.UsagePlan)},
+		&registration.KnownType{Obj: new(azureresiliencemanagement_v20261001s.UsagePlansEnrollment)})
+	result = append(
+		result,
 		&registration.KnownType{Obj: new(azuresphere_v20240401.Catalog)},
 		&registration.KnownType{Obj: new(azuresphere_v20240401.CatalogsImage)},
 		&registration.KnownType{Obj: new(azuresphere_v20240401.CatalogsProduct)},
@@ -9270,6 +9324,32 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(digitaltwins_v20230131s.DigitalTwinsInstancesEndpoint)},
 		&registration.KnownType{Obj: new(digitaltwins_v20230131s.DigitalTwinsInstancesPrivateEndpointConnection)},
 		&registration.KnownType{Obj: new(digitaltwins_v20230131s.DigitalTwinsInstancesTimeSeriesDatabaseConnection)})
+	result = append(
+		result,
+		&registration.KnownType{Obj: new(discovery_v20260601.Bookshelf)},
+		&registration.KnownType{Obj: new(discovery_v20260601.BookshelvesPrivateEndpointConnection)},
+		&registration.KnownType{Obj: new(discovery_v20260601.StorageContainer)},
+		&registration.KnownType{Obj: new(discovery_v20260601.StorageContainersStorageAsset)},
+		&registration.KnownType{Obj: new(discovery_v20260601.Supercomputer)},
+		&registration.KnownType{Obj: new(discovery_v20260601.SupercomputersNodePool)},
+		&registration.KnownType{Obj: new(discovery_v20260601.Tool)},
+		&registration.KnownType{Obj: new(discovery_v20260601.Workspace)},
+		&registration.KnownType{Obj: new(discovery_v20260601.WorkspacesChatModelDeployment)},
+		&registration.KnownType{Obj: new(discovery_v20260601.WorkspacesPrivateEndpointConnection)},
+		&registration.KnownType{Obj: new(discovery_v20260601.WorkspacesProject)})
+	result = append(
+		result,
+		&registration.KnownType{Obj: new(discovery_v20260601s.Bookshelf)},
+		&registration.KnownType{Obj: new(discovery_v20260601s.BookshelvesPrivateEndpointConnection)},
+		&registration.KnownType{Obj: new(discovery_v20260601s.StorageContainer)},
+		&registration.KnownType{Obj: new(discovery_v20260601s.StorageContainersStorageAsset)},
+		&registration.KnownType{Obj: new(discovery_v20260601s.Supercomputer)},
+		&registration.KnownType{Obj: new(discovery_v20260601s.SupercomputersNodePool)},
+		&registration.KnownType{Obj: new(discovery_v20260601s.Tool)},
+		&registration.KnownType{Obj: new(discovery_v20260601s.Workspace)},
+		&registration.KnownType{Obj: new(discovery_v20260601s.WorkspacesChatModelDeployment)},
+		&registration.KnownType{Obj: new(discovery_v20260601s.WorkspacesPrivateEndpointConnection)},
+		&registration.KnownType{Obj: new(discovery_v20260601s.WorkspacesProject)})
 	result = append(result, &registration.KnownType{Obj: new(documentdb_v20240701.MongoClustersPrivateEndpointConnection)})
 	result = append(result, &registration.KnownType{Obj: new(documentdb_v20240701s.MongoClustersPrivateEndpointConnection)})
 	result = append(
@@ -10981,6 +11061,8 @@ func createScheme() *runtime.Scheme {
 	_ = azuredatatransfer_v20250521s.AddToScheme(scheme)
 	_ = azurefleet_v20260801.AddToScheme(scheme)
 	_ = azurefleet_v20260801s.AddToScheme(scheme)
+	_ = azureresiliencemanagement_v20261001.AddToScheme(scheme)
+	_ = azureresiliencemanagement_v20261001s.AddToScheme(scheme)
 	_ = azuresphere_v20240401.AddToScheme(scheme)
 	_ = azuresphere_v20240401s.AddToScheme(scheme)
 	_ = azurestackhci_v20261001.AddToScheme(scheme)
@@ -11089,6 +11171,8 @@ func createScheme() *runtime.Scheme {
 	_ = devtestlab_v20180915s.AddToScheme(scheme)
 	_ = digitaltwins_v20230131.AddToScheme(scheme)
 	_ = digitaltwins_v20230131s.AddToScheme(scheme)
+	_ = discovery_v20260601.AddToScheme(scheme)
+	_ = discovery_v20260601s.AddToScheme(scheme)
 	_ = documentdb_v20240701.AddToScheme(scheme)
 	_ = documentdb_v20240701s.AddToScheme(scheme)
 	_ = documentdb_v20240815.AddToScheme(scheme)
@@ -11557,6 +11641,11 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &azuredatatransfer_customizations.ConnectionsFlowExtension{})
 	result = append(result, &azuredatatransfer_customizations.PipelineExtension{})
 	result = append(result, &azurefleet_customizations.FleetExtension{})
+	result = append(result, &azureresiliencemanagement_customizations.DrillExtension{})
+	result = append(result, &azureresiliencemanagement_customizations.GoalAssignmentExtension{})
+	result = append(result, &azureresiliencemanagement_customizations.RecoveryPlanExtension{})
+	result = append(result, &azureresiliencemanagement_customizations.UsagePlanExtension{})
+	result = append(result, &azureresiliencemanagement_customizations.UsagePlansEnrollmentExtension{})
 	result = append(result, &azuresphere_customizations.CatalogExtension{})
 	result = append(result, &azuresphere_customizations.CatalogsImageExtension{})
 	result = append(result, &azuresphere_customizations.CatalogsProductExtension{})
@@ -11890,6 +11979,17 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &digitaltwins_customizations.DigitalTwinsInstancesEndpointExtension{})
 	result = append(result, &digitaltwins_customizations.DigitalTwinsInstancesPrivateEndpointConnectionExtension{})
 	result = append(result, &digitaltwins_customizations.DigitalTwinsInstancesTimeSeriesDatabaseConnectionExtension{})
+	result = append(result, &discovery_customizations.BookshelfExtension{})
+	result = append(result, &discovery_customizations.BookshelvesPrivateEndpointConnectionExtension{})
+	result = append(result, &discovery_customizations.StorageContainerExtension{})
+	result = append(result, &discovery_customizations.StorageContainersStorageAssetExtension{})
+	result = append(result, &discovery_customizations.SupercomputerExtension{})
+	result = append(result, &discovery_customizations.SupercomputersNodePoolExtension{})
+	result = append(result, &discovery_customizations.ToolExtension{})
+	result = append(result, &discovery_customizations.WorkspaceExtension{})
+	result = append(result, &discovery_customizations.WorkspacesChatModelDeploymentExtension{})
+	result = append(result, &discovery_customizations.WorkspacesPrivateEndpointConnectionExtension{})
+	result = append(result, &discovery_customizations.WorkspacesProjectExtension{})
 	result = append(result, &documentdb_customizations.DatabaseAccountsCassandraKeyspaceExtension{})
 	result = append(result, &documentdb_customizations.DatabaseAccountsCassandraKeyspacesTableExtension{})
 	result = append(result, &documentdb_customizations.DatabaseAccountsCassandraKeyspacesTablesThroughputSettingExtension{})
@@ -19018,6 +19118,21 @@ func indexDigitaltwinsDigitalTwinsInstancesEndpointServiceBusSecondaryConnection
 		return nil
 	}
 	return obj.Spec.Properties.ServiceBus.SecondaryConnectionString.Index()
+}
+
+// indexDiscoveryToolEnvironmentVariablesFromSecret an index function for discovery_v20260601.Tool .spec.properties.environmentVariablesFromSecret
+func indexDiscoveryToolEnvironmentVariablesFromSecret(rawObj client.Object) []string {
+	obj, ok := rawObj.(*discovery_v20260601.Tool)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.EnvironmentVariablesFromSecret == nil {
+		return nil
+	}
+	return obj.Spec.Properties.EnvironmentVariablesFromSecret.Index()
 }
 
 // indexDocumentdbDatabaseAccountsCassandraRoleAssignmentPrincipalIdFromConfig an index function for documentdb_v20260315.DatabaseAccountsCassandraRoleAssignment .spec.principalIdFromConfig
