@@ -148,3 +148,5 @@ specification/anyscale
 specification/domainregistration
 specification/certificateregistration
 specification/peering
+specification/deviceregistry
+specification/cloudhealth

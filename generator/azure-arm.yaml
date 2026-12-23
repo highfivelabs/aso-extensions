@@ -136,6 +136,8 @@ imports:
   domainregistration: azure-arm/domainregistration.yaml
   certificateregistration: azure-arm/certificateregistration.yaml
   peering: azure-arm/peering.yaml
+  deviceregistry: azure-arm/deviceregistry.yaml
+  cloudhealth: azure-arm/cloudhealth.yaml
   scvmm: azure-arm/scvmm.yaml
   loadtestservice: azure-arm/loadtestservice.yaml
   notificationhubs: azure-arm/notificationhubs.yaml
