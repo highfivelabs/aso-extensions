@@ -1,0 +1,25 @@
+# Azure Maps (Microsoft.Maps, 2023-06-01, the newest stable version):
+# accounts. Azure Service Operator has none of it (docs/plan.md f107,
+# docs/coverage/foundation.md row t21p). Owned by a resource group.
+#
+# Not here: accounts/creators (Azure Maps Creator, retired 2025-09-30). An
+# account's keys are read with its listKeys action and are in no status.
+typeFilters:
+  - action: include
+    group: maps
+    version: v20230601
+    because: the newest stable version
+  - action: prune
+    group: maps
+    because: every other version is left alone
+groupModelConfiguration:
+  2023-06-01:
+    Account:
+      $exportAs: Account
+      $supportedFrom: v0.1.0
+    LinkedResource:
+      Id:
+        $referenceType: arm # a storage account the account's API reads
+    CustomerManagedKeyEncryption_KeyEncryptionKeyIdentity:
+      DelegatedIdentityClientId:
+        $referenceType: simple # an identity's client ID, from another tenant

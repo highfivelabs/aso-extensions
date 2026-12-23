@@ -1,0 +1,17 @@
+# Microsoft Fabric (Microsoft.Fabric, 2023-11-01, the newest stable version):
+# capacities. Azure Service Operator has none of it (docs/plan.md f107,
+# docs/coverage/foundation.md row t21p). Owned by a resource group. What
+# runs on a capacity (workspaces and their items) is Fabric's own API, not ARM.
+typeFilters:
+  - action: include
+    group: fabric
+    version: v20231101
+    because: the newest stable version
+  - action: prune
+    group: fabric
+    because: every other version is left alone
+groupModelConfiguration:
+  2023-11-01:
+    Capacity:
+      $exportAs: Capacity
+      $supportedFrom: v0.1.0

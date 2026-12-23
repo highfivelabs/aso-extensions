@@ -81,3 +81,11 @@ specification/codesigning
 specification/confidentialledger
 specification/digitaltwins
 specification/elasticsan
+specification/fabric
+specification/graphservicesprod
+specification/maps
+specification/networkfunction
+specification/powerbidedicated
+specification/standbypool
+specification/storagediscovery
+specification/vi

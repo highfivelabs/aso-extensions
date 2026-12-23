@@ -1,0 +1,18 @@
+# Microsoft Graph metered APIs (Microsoft.GraphServices, 2023-04-13, the
+# only stable version): the account that bills an application's calls to a
+# subscription. Azure Service Operator has none of it (docs/plan.md f107,
+# docs/coverage/foundation.md row t21p). Owned by a resource
+# group.
+typeFilters:
+  - action: include
+    group: graphservices
+    version: v20230413
+    because: the newest stable version
+  - action: prune
+    group: graphservices
+    because: every other version is left alone
+groupModelConfiguration:
+  2023-04-13:
+    Account:
+      $exportAs: Account
+      $supportedFrom: v0.1.0
