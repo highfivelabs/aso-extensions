@@ -110,6 +110,9 @@ groupModelConfiguration:
     InterconnectBlock:
       $exportAs: InterconnectBlock
       $supportedFrom: v0.1.0
+    ApiEntityReference:
+      Id:
+        $referenceType: arm # the subnet or health probe of a scale set, by its ARM ID
   2022-03-01:
     VirtualMachines_RunCommand:
       $exportAs: VirtualMachinesRunCommand
