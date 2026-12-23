@@ -36,11 +36,9 @@ func TestVMwareSolution(t *testing.T) {
 		ObjectMeta: metav1.ObjectMeta{Namespace: ns, Name: "cloud"},
 		Spec: avs.PrivateCloud_Spec{
 			Owner: &genruntime.KnownResourceReference{Name: "rg"}, Location: ptr("westus"),
-			Sku: &avs.Sku{Name: ptr("av36")},
-			Properties: &avs.PrivateCloudProperties{
-				NetworkBlock: ptr("192.168.48.0/22"), ManagementCluster: &avs.ManagementCluster{ClusterSize: ptr(3)},
-				VcenterPassword: &genruntime.SecretReference{Name: "vcenter", Key: "password"},
-			},
+			Sku:          &avs.Sku{Name: ptr("av36")},
+			NetworkBlock: ptr("192.168.48.0/22"), ManagementCluster: &avs.ManagementCluster{ClusterSize: ptr(3)},
+			VcenterPassword: &genruntime.SecretReference{Name: "vcenter", Key: "password"},
 		},
 	}
 	onCloud := &genruntime.KnownResourceReference{Name: "cloud"}
@@ -56,8 +54,7 @@ func TestVMwareSolution(t *testing.T) {
 	dns := &avs.PrivateCloudsWorkloadNetworksDnsService{
 		ObjectMeta: metav1.ObjectMeta{Namespace: ns, Name: "dns"},
 		Spec: avs.PrivateCloudsWorkloadNetworksDnsService_Spec{
-			Owner:      onCloud,
-			Properties: &avs.WorkloadNetworkDnsServiceProperties{DisplayName: ptr("dns"), DnsServiceIp: ptr("192.168.50.10")},
+			Owner: onCloud, DisplayName: ptr("dns"), DnsServiceIp: ptr("192.168.50.10"),
 		},
 	}
 	for _, o := range []conditioned{cloud, auth, dns} {

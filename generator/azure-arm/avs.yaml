@@ -181,6 +181,9 @@ groupModelConfiguration:
         $importSecretMode: required # the VMware Cloud Foundation license
       BroadcomSiteId:
         $referenceType: simple # a Broadcom site number
+    AddonArcProperties:
+      VCenter:
+        $referenceType: arm # the vCenter server as connected to Azure Arc
     VmwareFirewallLicenseProperties:
       LicenseKey:
         $importSecretMode: required # the firewall license
