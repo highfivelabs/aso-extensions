@@ -14,6 +14,55 @@ typeFilters:
   - action: prune
     group: migrate
     because: every other version is left alone
+typeTransformers:
+  - group: migrate
+    version: v20240115
+    name: ProjectProperties
+    property: ProvisioningState
+    remove: true
+    because: set by Azure; should be marked readOnly
+  - group: migrate
+    version: v20240115
+    name: GroupProperties
+    property: ProvisioningState
+    remove: true
+    because: set by Azure; should be marked readOnly
+  - group: migrate
+    version: v20240115
+    name: MachineAssessmentProperties
+    property: ProvisioningState
+    remove: true
+    because: set by Azure; should be marked readOnly
+  - group: migrate
+    version: v20240115
+    name: AvsAssessmentProperties
+    property: ProvisioningState
+    remove: true
+    because: set by Azure; should be marked readOnly
+  - group: migrate
+    version: v20240115
+    name: SqlAssessmentV2Properties
+    property: ProvisioningState
+    remove: true
+    because: set by Azure; should be marked readOnly
+  - group: migrate
+    version: v20240115
+    name: CollectorPropertiesBaseWithAgent
+    property: ProvisioningState
+    remove: true
+    because: set by Azure; should be marked readOnly
+  - group: migrate
+    version: v20240115
+    name: CollectorPropertiesBase
+    property: ProvisioningState
+    remove: true
+    because: set by Azure; should be marked readOnly
+  - group: migrate
+    version: v20240115
+    name: PrivateEndpointConnectionProperties
+    property: ProvisioningState
+    remove: true
+    because: set by Azure; should be marked readOnly
 groupModelConfiguration:
   2024-01-15:
     AssessmentProject:
