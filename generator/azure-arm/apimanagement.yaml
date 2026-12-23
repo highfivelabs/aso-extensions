@@ -361,3 +361,6 @@ groupModelConfiguration:
     AiGatewayToolServerOauth2Parameter:
       Value:
         $importSecretMode: optional # may hold a credential
+    AiGatewayToolServerOauth2Authentication:
+      TokenUrl:
+        $importSecretMode: never # the address tokens come from
