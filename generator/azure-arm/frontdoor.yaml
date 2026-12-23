@@ -41,12 +41,6 @@ groupModelConfiguration:
         $referenceType: arm # the resource behind a private link
       PrivateLinkLocation:
         $referenceType: simple # a region
-    FrontendEndpointUpdateParametersWebApplicationFirewallPolicyLink:
-      Id:
-        $referenceType: arm # ASO's WebApplicationFirewallPolicy
     RoutingRuleUpdateParametersWebApplicationFirewallPolicyLink:
       Id:
         $referenceType: arm # ASO's WebApplicationFirewallPolicy
-    KeyVaultCertificateSourceParametersVault:
-      Id:
-        $referenceType: arm # the key vault

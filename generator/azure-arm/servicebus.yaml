@@ -46,6 +46,6 @@ groupModelConfiguration:
     Namespaces_MigrationConfiguration:
       $exportAs: NamespacesMigrationConfiguration
       $supportedFrom: v0.1.0
-    MigrationConfigProperties_Properties:
+    MigrationConfigPropertiesProperties:
       TargetNamespace:
         $referenceType: arm # the premium namespace
