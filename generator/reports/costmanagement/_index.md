@@ -8,11 +8,13 @@ no_list: true
 
 ### Released
 
-| Resource        | ARM Version | CRD Version | Supported From | Sample |
-|-----------------|-------------|-------------|----------------|--------|
-| Budget          | 2026-06-01  | v20260601   | v0.1.0         | -      |
-| Export          | 2026-06-01  | v20260601   | v0.1.0         | -      |
-| ScheduledAction | 2026-06-01  | v20260601   | v0.1.0         | -      |
-| Setting         | 2026-06-01  | v20260601   | v0.1.0         | -      |
-| View            | 2026-06-01  | v20260601   | v0.1.0         | -      |
+| Resource           | ARM Version | CRD Version | Supported From | Sample |
+|--------------------|-------------|-------------|----------------|--------|
+| Budget             | 2026-06-01  | v20260601   | v0.1.0         | -      |
+| CostAllocationRule | 2026-06-01  | v20260601   | v0.1.0         | -      |
+| Export             | 2026-06-01  | v20260601   | v0.1.0         | -      |
+| MarkupRule         | 2026-06-01  | v20260601   | v0.1.0         | -      |
+| ScheduledAction    | 2026-06-01  | v20260601   | v0.1.0         | -      |
+| Setting            | 2026-06-01  | v20260601   | v0.1.0         | -      |
+| View               | 2026-06-01  | v20260601   | v0.1.0         | -      |
 

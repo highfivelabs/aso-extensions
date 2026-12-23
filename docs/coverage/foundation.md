@@ -182,9 +182,9 @@ adds a kind to these services but #5843 (`botservice` `BotService`,
 | t21c | Azure Virtual Desktop: `HostPool`, `ApplicationGroup` and its `Application`, `Workspace`, `ScalingPlan` and its pooled and personal schedules, app attach and MSIX packages, private endpoint connections (**built 2026-12-23**, `docs/plan.md` f102) | 11 types (241); 2025-10-10 | none | none | 5 | the control plane is free (session hosts are VMs, not made) | M |
 | t21d | Dev Center: `DevCenter` and its catalogs, dev box definitions, environment types, galleries, attached networks, project policies; `NetworkConnection`; `Project` and its catalogs, environment types, pools and their schedules (**built 2026-12-23**, `docs/plan.md` f103; but environment types) | 13 types (106); 2025-02-01 | none | `devcenters/encryptionSets` (preview only) | 5 | a dev center, project and environment type are free; pools bill dev boxes (none made) | M |
 | t21e | Azure Databricks: `Workspace`, `AccessConnector`, `WorkspacesVirtualNetworkPeering`, private endpoint connections | 4 types (85); 2026-01-01 | none | none | 3 | an access connector is free; a workspace bills nothing until clusters run (its managed resource group holds storage: cents) | S |
-| t21f | Azure Health Data Services: `Workspace` and its `DicomService`, `FhirService`, `IotConnector` (MedTech) and its FHIR destinations, private endpoint connections | 6 of 8 types (67); 2024-03-31 | none | `services` and its connections (Azure API for FHIR, which Microsoft retires on 2026-09-30) | 3 | a workspace is free; a FHIR or DICOM service bills by the hour (cents a run) | M |
+| t21f | Azure Health Data Services: `Workspace` and its `DicomService`, `FhirService`, `IotConnector` (MedTech) and its FHIR destinations, private endpoint connections (**built 2026-12-23**, `docs/plan.md` f105) | 6 of 8 types (67); 2024-03-31 | none | `services` and its connections (Azure API for FHIR, which Microsoft retires on 2026-09-30) | 3 | a workspace is free; a FHIR or DICOM service bills by the hour (cents a run) | M |
 | t21g | SQL Server on Azure VMs: `SqlVirtualMachine`, `SqlVirtualMachineGroup`, `...AvailabilityGroupListener` (**built 2026-12-23**, `docs/plan.md` f104) | 3 types (116); 2023-10-01 | none | none | 3 | a SQL Server VM image (a VM by the hour, plus the licence): not cheap | M |
-| t21h | Chaos Studio: `Experiment`; `Target` and `Capability` (extension resources on the target resource) | 3 types (23); 2025-01-01 | none | `privateAccesses` (preview only) | 3 | free until an experiment runs (none is started) | S |
+| t21h | Chaos Studio: `Experiment`; `Target` and `Capability` (extension resources on the target resource) (**built 2026-12-23**, `docs/plan.md` f105) | 3 types (23); 2025-01-01 | none | `privateAccesses` (preview only) | 3 | free until an experiment runs (none is started) | S |
 | t21i | Azure File Sync: `StorageSyncService`, `SyncGroup` and its cloud endpoints, private endpoint connections (**built 2026-12-23**, `docs/plan.md` f104; with server endpoints) | 4 of 6 types (16); 2025-12-01 | none | `registeredServers` and `serverEndpoints` (a server registers itself with the agent; a server endpoint needs one) | 3 | a sync service and group are free until servers register | S |
 | t21j | Azure Relay: `Namespace` and its hybrid connections, WCF relays, authorization rules (namespace, connection, relay), network rule set, private endpoint connections | 8 types (28); 2026-01-01 | none | none | 2 | a Standard namespace bills listener hours (none) | S |
 | t21k | Azure Managed Grafana: `Grafana` and its managed private endpoints, integration fabrics, private endpoint connections; `Dashboard` (**built 2026-12-23**, `docs/plan.md` f102) | 5 types (50); 2025-08-01 | none | none | 2 | an Essential instance (cents an hour) | S |
@@ -205,12 +205,12 @@ Generated: every resource of the two categories, by the order of the services in
 
 | Category | Services | Resources | Attributes | Official | Ours beyond | Uncovered |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| platform-foundation | 18 | 246 | 3,147 | 47.3% | 42.8% | 9.9% |
+| platform-foundation | 18 | 246 | 3,147 | 47.3% | 43.3% | 9.3% |
 | security-adjacent | 7 | 93 | 999 | 9.0% | 83.8% | 7.2% |
 | application | 35 | 823 | 9,670 | 38.3% | 39.7% | 21.9% |
-| other | 230 | 1,262 | 18,773 | 0.6% | 5.3% | 94.1% |
+| other | 230 | 1,262 | 18,773 | 0.6% | 5.8% | 93.6% |
 
-### platform-foundation: 246 resources (20 with no kind, 81 partly covered, 145 covered)
+### platform-foundation: 246 resources (18 with no kind, 81 partly covered, 147 covered)
 
 | # | Resource | Status | ASO | Ours | Attributes: official / ours / uncovered | Scope | Route | Size | AVMs |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- | ---: |
@@ -247,10 +247,10 @@ Generated: every resource of the two categories, by the order of the services in
 | 31 | `Microsoft.Resources/resourceGroups` | partial, 1 of 4 missing | `resources/ResourceGroup` |  | 3 / 0 / 1 | subscription | extend: ASO's API version is older than the spec's | S (1) | 2 |
 | 32 | `Microsoft.Resources/tags` | covered |  | `resources/TagSet` | 0 / 1 / 0 | extension | - | - | 1 |
 | 33 | `Microsoft.Consumption/budgets` | covered |  | `consumption/Budget` | 0 / 26 / 0 | extension | - | - | 1 |
-| 34 | `Microsoft.CostManagement/markupRules` | no kind |  |  | 0 / 0 / 6 | extension | generator, arbitrary owner (as ASO's DiagnosticSetting) | S (6) | 0 |
-| 35 | `Microsoft.CostManagement/costAllocationRules` | no kind |  |  | 0 / 0 / 10 | extension | generator, arbitrary owner (as ASO's DiagnosticSetting) | S (10) | 0 |
-| 36 | `Microsoft.CostManagement/exports` | partial, 1 of 28 missing |  | `costmanagement/Export` | 0 / 27 / 1 | extension | extend: newer API version or property config | S (1) | 0 |
-| 37 | `Microsoft.CostManagement/settings` | covered |  | `costmanagement/Setting` | 0 / 2 / 0 | extension | - | - | 0 |
+| 34 | `Microsoft.CostManagement/exports` | partial, 1 of 28 missing |  | `costmanagement/Export` | 0 / 27 / 1 | extension | extend: newer API version or property config | S (1) | 0 |
+| 35 | `Microsoft.CostManagement/settings` | covered |  | `costmanagement/Setting` | 0 / 2 / 0 | extension | - | - | 0 |
+| 36 | `Microsoft.CostManagement/markupRules` | covered |  | `costmanagement/MarkupRule` | 0 / 6 / 0 | extension | - | - | 0 |
+| 37 | `Microsoft.CostManagement/costAllocationRules` | covered |  | `costmanagement/CostAllocationRule` | 0 / 10 / 0 | extension | - | - | 0 |
 | 38 | `Microsoft.CostManagement/scheduledActions` | covered |  | `costmanagement/ScheduledAction` | 0 / 20 / 0 | extension,tenant | - | - | 0 |
 | 39 | `Microsoft.CostManagement/budgets` | covered |  | `costmanagement/Budget` | 0 / 27 / 0 | extension | - | - | 0 |
 | 40 | `Microsoft.CostManagement/views` | covered |  | `costmanagement/View` | 0 / 34 / 0 | extension,tenant | - | - | 0 |
@@ -602,5 +602,5 @@ built or not and why: `docs/plan.md` f90 and f91 (2026-11-28).
 | 24 | `Microsoft.AzureStackHCI/clusters` | 3 | `azurerm_stack_hci_cluster` | 0 | true | 1 |
 | 25 | `Microsoft.BotService/botServices/connections` | 3 | `azurerm_bot_connection` | 0 | true | 1 |
 
-106 in all: [`upjet-gaps.csv`](upjet-gaps.csv).
+101 in all: [`upjet-gaps.csv`](upjet-gaps.csv).
 <!-- upjet-gaps:end -->

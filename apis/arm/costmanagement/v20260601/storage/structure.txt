@@ -123,6 +123,73 @@ Budget: Resource
     │   └── StartDate: *string
     └── Type: *string
 
+CostAllocationRule: Resource
+├── Spec: Object (6 properties)
+│   ├── AzureName: string
+│   ├── OperatorSpec: *Object (3 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── OriginalVersion: string
+│   ├── Owner: *genruntime.ArbitraryOwnerReference
+│   ├── Properties: *Object (4 properties)
+│   │   ├── Description: *string
+│   │   ├── Details: *Object (3 properties)
+│   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   ├── SourceResources: Object (4 properties)[]
+│   │   │   │   ├── Name: *string
+│   │   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   │   ├── ResourceType: *string
+│   │   │   │   └── Values: string[]
+│   │   │   └── TargetResources: Object (5 properties)[]
+│   │   │       ├── Name: *string
+│   │   │       ├── PolicyType: *string
+│   │   │       ├── PropertyBag: genruntime.PropertyBag
+│   │   │       ├── ResourceType: *string
+│   │   │       └── Values: Object (3 properties)[]
+│   │   │           ├── Name: *string
+│   │   │           ├── Percentage: *float64
+│   │   │           └── PropertyBag: genruntime.PropertyBag
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── Status: *string
+│   └── PropertyBag: genruntime.PropertyBag
+└── Status: Object (7 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── Id: *string
+    ├── Name: *string
+    ├── Properties: *Object (6 properties)
+    │   ├── CreatedDate: *string
+    │   ├── Description: *string
+    │   ├── Details: *Object (3 properties)
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   ├── SourceResources: Object (4 properties)[]
+    │   │   │   ├── Name: *string
+    │   │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   │   ├── ResourceType: *string
+    │   │   │   └── Values: string[]
+    │   │   └── TargetResources: Object (5 properties)[]
+    │   │       ├── Name: *string
+    │   │       ├── PolicyType: *string
+    │   │       ├── PropertyBag: genruntime.PropertyBag
+    │   │       ├── ResourceType: *string
+    │   │       └── Values: Object (3 properties)[]
+    │   │           ├── Name: *string
+    │   │           ├── Percentage: *float64
+    │   │           └── PropertyBag: genruntime.PropertyBag
+    │   ├── PropertyBag: genruntime.PropertyBag
+    │   ├── Status: *string
+    │   └── UpdatedDate: *string
+    ├── PropertyBag: genruntime.PropertyBag
+    ├── SystemData: *Object (7 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *string
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   ├── LastModifiedByType: *string
+    │   └── PropertyBag: genruntime.PropertyBag
+    └── Type: *string
+
 Export: Resource
 ├── Spec: Object (16 properties)
 │   ├── AzureName: string
@@ -269,6 +336,51 @@ Export: Resource
     │   ├── SuspensionCode: *string
     │   ├── SuspensionReason: *string
     │   └── SuspensionTime: *string
+    └── Type: *string
+
+MarkupRule: Resource
+├── Spec: Object (6 properties)
+│   ├── AzureName: string
+│   ├── OperatorSpec: *Object (3 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── OriginalVersion: string
+│   ├── Owner: *genruntime.ArbitraryOwnerReference
+│   ├── Properties: *Object (6 properties)
+│   │   ├── CustomerDetails: *Object (3 properties)
+│   │   │   ├── BillingAccountId: *string
+│   │   │   ├── BillingProfileId: *string
+│   │   │   └── PropertyBag: genruntime.PropertyBag
+│   │   ├── Description: *string
+│   │   ├── EndDate: *string
+│   │   ├── Percentage: *float64
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── StartDate: *string
+│   └── PropertyBag: genruntime.PropertyBag
+└── Status: Object (7 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── Id: *string
+    ├── Name: *string
+    ├── Properties: *Object (6 properties)
+    │   ├── CustomerDetails: *Object (3 properties)
+    │   │   ├── BillingAccountId: *string
+    │   │   ├── BillingProfileId: *string
+    │   │   └── PropertyBag: genruntime.PropertyBag
+    │   ├── Description: *string
+    │   ├── EndDate: *string
+    │   ├── Percentage: *float64
+    │   ├── PropertyBag: genruntime.PropertyBag
+    │   └── StartDate: *string
+    ├── PropertyBag: genruntime.PropertyBag
+    ├── SystemData: *Object (7 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *string
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   ├── LastModifiedByType: *string
+    │   └── PropertyBag: genruntime.PropertyBag
     └── Type: *string
 
 ScheduledAction: Resource

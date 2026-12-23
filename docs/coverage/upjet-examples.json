@@ -537,6 +537,61 @@
   ]
  },
  {
+  "group": "healthcareapis.azure.hfl.dev",
+  "version": "v20240331",
+  "kind": "WorkspacesDicomservice",
+  "example": "healthcareapis/v1beta2/healthcaredicomservice",
+  "at": "examples/healthcareapis/cluster/v1beta2/healthcaredicomservice.yaml",
+  "slice": "hack/upjet/provider-upjet-azure.json:19923",
+  "spec": {
+   "identity": {
+    "type": "SystemAssigned"
+   }
+  },
+  "dropped": [
+   "location",
+   "tags"
+  ]
+ },
+ {
+  "group": "healthcareapis.azure.hfl.dev",
+  "version": "v20240331",
+  "kind": "WorkspacesFhirservice",
+  "example": "healthcareapis/v1beta2/healthcarefhirservice",
+  "at": "examples/healthcareapis/cluster/v1beta2/healthcarefhirservice.yaml",
+  "slice": "hack/upjet/provider-upjet-azure.json:20020",
+  "spec": {
+   "identity": {
+    "type": "SystemAssigned"
+   },
+   "kind": "fhir-R4"
+  },
+  "dropped": [
+   "access_policy_object_ids",
+   "authentication",
+   "configuration_export_storage_account_name",
+   "cors",
+   "location"
+  ]
+ },
+ {
+  "group": "healthcareapis.azure.hfl.dev",
+  "version": "v20240331",
+  "kind": "WorkspacesIotconnector",
+  "example": "healthcareapis/v1beta2/healthcaremedtechservice",
+  "at": "examples/healthcareapis/cluster/v1beta2/healthcaremedtechservice.yaml",
+  "slice": "hack/upjet/provider-upjet-azure.json:20161",
+  "spec": {
+   "identity": {
+    "type": "SystemAssigned"
+   }
+  },
+  "dropped": [
+   "device_mapping_json",
+   "location"
+  ]
+ },
+ {
   "group": "keyvault.azure.hfl.dev",
   "version": "v20260515",
   "kind": "ManagedHSM",
