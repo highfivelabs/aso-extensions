@@ -47,13 +47,13 @@ typeTransformers:
   - group: networkcloud
     version: v20260701
     name: VirtualMachineProperties_STATUS
-    property: NetworkDataContent
+    property: NetworkDataContent;NetworkData
     remove: true
     because: a credential; not shown in the status
   - group: networkcloud
     version: v20260701
     name: VirtualMachineProperties_STATUS
-    property: UserDataContent
+    property: UserDataContent;UserData
     remove: true
     because: a credential; not shown in the status
 groupModelConfiguration:
@@ -123,6 +123,10 @@ groupModelConfiguration:
         $importSecretMode: required # cloud-init data, which may hold a credential
       UserDataContent:
         $importSecretMode: required # cloud-init data, which may hold a credential
+      NetworkData:
+        $importSecretMode: required # the same data, under its older name
+      UserData:
+        $importSecretMode: required # the same data, under its older name
     StorageProfile:
       VolumeAttachments:
         $referenceType: arm # our Volume
