@@ -27,6 +27,7 @@ Microsoft.Monitor/accounts/issues
 Microsoft.Monitor/accounts/metricsContainers
 Microsoft.Billing/billingAccounts/policies
 Microsoft.Billing/billingAccounts/customers/policies
+Microsoft.Billing/billingAccounts/billingProfiles/customers/policies
 Microsoft.Billing/billingAccounts/billingSubscriptionAliases
 # An AI Search service and an email domain are ASO's: as a workspace above.
 Microsoft.Search/searchServices/privateEndpointConnections

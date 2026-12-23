@@ -1,0 +1,15 @@
+# Spec paths that are a resource of their own name (patch 0078,
+# ASO_GENERATOR_PATH_NAMES), one PATH=Name a line, the name as the generator
+# would write it (Parent_Child). The kind is still chosen in
+# generator/azure-arm/.
+#
+# Database migrations (docs/plan.md f155): one ARM type whose body differs with
+# what it moves to, so each target is a kind of its own.
+/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Sql/servers/{sqlDbInstanceName}/providers/Microsoft.DataMigration/databaseMigrations/{targetDbName}=ServersDatabaseMigration
+/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Sql/managedInstances/{managedInstanceName}/providers/Microsoft.DataMigration/databaseMigrations/{targetDbName}=ManagedInstancesDatabaseMigration
+/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.SqlVirtualMachine/sqlVirtualMachines/{sqlVirtualMachineName}/providers/Microsoft.DataMigration/databaseMigrations/{targetDbName}=SqlVirtualMachinesDatabaseMigration
+/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/mongoClusters/{targetResourceName}/providers/Microsoft.DataMigration/databaseMigrations/{migrationName}=MongoDatabaseMigration
+/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/databaseAccounts/{targetResourceName}/providers/Microsoft.DataMigration/databaseMigrations/{migrationName}=MongoDatabaseMigration
+# A billing profile's customer policy (f155): the spec has its PUT at
+# policies/default and its GET at policies/{policyName}.
+/providers/Microsoft.Billing/billingAccounts/{billingAccountName}/billingProfiles/{billingProfileName}/customers/{customerName}/policies/default=BillingAccounts_BillingProfiles_Customers_Policy

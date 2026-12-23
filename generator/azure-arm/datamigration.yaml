@@ -3,10 +3,13 @@
 # the classic service with its projects. Azure Service Operator has none of it
 # (docs/plan.md f126). Owned by a resource group and our Service.
 #
-# Not here: tasks and serviceTasks (each PUT runs a job once), a project's
-# files (the content goes through a link an action returns), and
-# databaseMigrations (five scopes with four different bodies, which the
-# generator cannot make one kind of yet; generator/skip-paths.txt).
+# A database migration is a kind for each target (generator/path-names.txt),
+# owned by what it moves to: a SQL server, a managed instance, a SQL virtual
+# machine, or an Azure Cosmos DB or DocumentDB account for MongoDB
+# (docs/plan.md f155).
+#
+# Not here: tasks and serviceTasks (each PUT runs a job once), and a project's
+# files (the content goes through a link an action returns).
 typeFilters:
   - action: include
     group: datamigration
@@ -16,6 +19,36 @@ typeFilters:
     group: datamigration
     because: every other version is left alone
 typeTransformers:
+  - group: datamigration
+    version: v20250630
+    name: MongoConnectionInformation_STATUS
+    property: Password;ConnectionString
+    remove: true
+    because: a credential; not shown in the status
+  - group: datamigration
+    version: v20250630
+    name: SqlConnectionInformation_STATUS
+    property: Password
+    remove: true
+    because: a credential; not shown in the status
+  - group: datamigration
+    version: v20250630
+    name: SqlFileShare_STATUS
+    property: Password
+    remove: true
+    because: a credential; not shown in the status
+  - group: datamigration
+    version: v20250630
+    name: AzureBlob_STATUS;TargetLocation_STATUS
+    property: AccountKey
+    remove: true
+    because: a credential; not shown in the status
+  - group: datamigration
+    version: v20250630
+    name: DatabaseMigrationPropertiesSqlDb;DatabaseMigrationPropertiesSqlMi;DatabaseMigrationPropertiesSqlVm;DatabaseMigrationPropertiesCosmosDbMongo
+    property: ProvisioningError
+    remove: true
+    because: set by Azure; should be marked readOnly
   - group: datamigration
     version: v20250630
     name: SqlConnectionInfo_STATUS
@@ -99,3 +132,65 @@ groupModelConfiguration:
         $referenceType: arm # the subnet to join (ASO's VirtualNetworksSubnet)
       VirtualNicId:
         $referenceType: arm # the service's network interface
+    # Database migrations, one kind for each target (f155).
+    ServersDatabaseMigration:
+      $exportAs: ServersDatabaseMigration
+      $supportedFrom: v0.1.0
+    ManagedInstancesDatabaseMigration:
+      $exportAs: ManagedInstancesDatabaseMigration
+      $supportedFrom: v0.1.0
+    SqlVirtualMachinesDatabaseMigration:
+      $exportAs: SqlVirtualMachinesDatabaseMigration
+      $supportedFrom: v0.1.0
+    MongoDatabaseMigration:
+      $exportAs: MongoDatabaseMigration
+      $supportedFrom: v0.1.0
+    DatabaseMigrationPropertiesSqlDb:
+      Scope:
+        $referenceType: arm # the target the migration is on
+      MigrationService:
+        $referenceType: arm # our SqlMigrationService or MigrationService
+      MigrationOperationId:
+        $referenceType: simple # the operation's own GUID
+    DatabaseMigrationPropertiesSqlMi:
+      Scope:
+        $referenceType: arm # the target the migration is on
+      MigrationService:
+        $referenceType: arm # our SqlMigrationService or MigrationService
+      MigrationOperationId:
+        $referenceType: simple # the operation's own GUID
+    DatabaseMigrationPropertiesSqlVm:
+      Scope:
+        $referenceType: arm # the target the migration is on
+      MigrationService:
+        $referenceType: arm # our SqlMigrationService or MigrationService
+      MigrationOperationId:
+        $referenceType: simple # the operation's own GUID
+    DatabaseMigrationPropertiesCosmosDbMongo:
+      Scope:
+        $referenceType: arm # the target the migration is on
+      MigrationService:
+        $referenceType: arm # our SqlMigrationService or MigrationService
+      MigrationOperationId:
+        $referenceType: simple # the operation's own GUID
+    MongoConnectionInformation:
+      Password:
+        $importSecretMode: required # the login's password
+      ConnectionString:
+        $importSecretMode: required # a connection string with its password
+    SqlConnectionInformation:
+      Password:
+        $importSecretMode: required # the login's password
+    SqlFileShare:
+      Password:
+        $importSecretMode: required # the share's password
+    AzureBlob:
+      AccountKey:
+        $importSecretMode: required # a storage account key
+      StorageAccountResourceId:
+        $referenceType: arm # the storage account with the backups
+    TargetLocation:
+      AccountKey:
+        $importSecretMode: required # a storage account key
+      StorageAccountResourceId:
+        $referenceType: arm # the storage account to copy the backups to

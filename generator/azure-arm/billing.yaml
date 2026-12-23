@@ -67,3 +67,7 @@ groupModelConfiguration:
         $referenceType: simple # a tenant's identifier
       ObjectId:
         $referenceType: simple # a user's identifier
+    # What a customer of a billing profile sees and may do (f155).
+    BillingAccounts_BillingProfiles_Customers_Policy:
+      $exportAs: BillingAccountsBillingProfilesCustomersPolicy
+      $supportedFrom: v0.1.0
