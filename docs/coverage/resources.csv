@@ -291,26 +291,26 @@ Microsoft.Automation,Microsoft.Automation/automationAccounts/sourceControls/sour
 Microsoft.Automation,Microsoft.Automation/automationAccounts/variables,3,,0,automation.azure.hfl.dev/AutomationAccountsVariable,3,0,false,spec_api=2024-10-23; ours_api=2024-10-23,3,0,3,0
 Microsoft.Automation,Microsoft.Automation/automationAccounts/watchers,8,,0,automation.azure.hfl.dev/AutomationAccountsWatcher,8,0,false,spec_api=2024-10-23; ours_api=2024-10-23,8,0,8,0
 Microsoft.Automation,Microsoft.Automation/automationAccounts/webhooks,6,,0,automation.azure.hfl.dev/AutomationAccountsWebhook,6,0,false,spec_api=2024-10-23; ours_api=2024-10-23,6,0,6,0
-Microsoft.AVS,Microsoft.AVS/privateClouds,46,,0,,0,46,false,spec_api=2026-03-01,46,0,0,46
-Microsoft.AVS,Microsoft.AVS/privateClouds/addons,7,,0,,0,7,false,spec_api=2026-03-01,7,0,0,7
-Microsoft.AVS,Microsoft.AVS/privateClouds/authorizations,1,,0,,0,1,false,spec_api=2026-03-01,1,0,0,1
-Microsoft.AVS,Microsoft.AVS/privateClouds/cloudLinks,1,,0,,0,1,false,spec_api=2026-03-01,1,0,0,1
-Microsoft.AVS,Microsoft.AVS/privateClouds/clusters,8,,0,,0,8,false,spec_api=2026-03-01,3,0,0,3
-Microsoft.AVS,Microsoft.AVS/privateClouds/clusters/datastores,7,,0,,0,7,false,spec_api=2026-03-01,7,0,0,7
-Microsoft.AVS,Microsoft.AVS/privateClouds/clusters/placementPolicies,8,,0,,0,8,false,spec_api=2026-03-01,8,0,0,8
-Microsoft.AVS,Microsoft.AVS/privateClouds/globalReachConnections,3,,0,,0,3,false,spec_api=2026-03-01,3,0,0,3
-Microsoft.AVS,Microsoft.AVS/privateClouds/hcxEnterpriseSites,1,,0,,0,1,false,spec_api=2026-03-01,1,0,0,1
-Microsoft.AVS,Microsoft.AVS/privateClouds/iscsiPaths,1,,0,,0,1,false,spec_api=2026-03-01,1,0,0,1
-Microsoft.AVS,Microsoft.AVS/privateClouds/licenses,8,,0,,0,8,false,spec_api=2026-03-01,8,0,0,8
-Microsoft.AVS,Microsoft.AVS/privateClouds/pureStoragePolicies,2,,0,,0,2,false,spec_api=2026-03-01,2,0,0,2
+Microsoft.AVS,Microsoft.AVS/privateClouds,46,,0,avs.azure.hfl.dev/PrivateCloud,44,2,false,spec_api=2026-03-01; ours_api=2026-03-01,46,0,44,2
+Microsoft.AVS,Microsoft.AVS/privateClouds/addons,7,,0,avs.azure.hfl.dev/PrivateCloudsAddon,7,0,false,spec_api=2026-03-01; ours_api=2026-03-01,7,0,7,0
+Microsoft.AVS,Microsoft.AVS/privateClouds/authorizations,1,,0,avs.azure.hfl.dev/PrivateCloudsAuthorization,1,0,false,spec_api=2026-03-01; ours_api=2026-03-01,1,0,1,0
+Microsoft.AVS,Microsoft.AVS/privateClouds/cloudLinks,1,,0,avs.azure.hfl.dev/PrivateCloudsCloudLink,1,0,false,spec_api=2026-03-01; ours_api=2026-03-01,1,0,1,0
+Microsoft.AVS,Microsoft.AVS/privateClouds/clusters,8,,0,avs.azure.hfl.dev/PrivateCloudsCluster,8,0,false,spec_api=2026-03-01; ours_api=2026-03-01,3,0,3,0
+Microsoft.AVS,Microsoft.AVS/privateClouds/clusters/datastores,7,,0,avs.azure.hfl.dev/PrivateCloudsClustersDatastore,7,0,false,spec_api=2026-03-01; ours_api=2026-03-01,7,0,7,0
+Microsoft.AVS,Microsoft.AVS/privateClouds/clusters/placementPolicies,8,,0,avs.azure.hfl.dev/PrivateCloudsClustersPlacementPolicy,8,0,false,spec_api=2026-03-01; ours_api=2026-03-01,8,0,8,0
+Microsoft.AVS,Microsoft.AVS/privateClouds/globalReachConnections,3,,0,avs.azure.hfl.dev/PrivateCloudsGlobalReachConnection,3,0,false,spec_api=2026-03-01; ours_api=2026-03-01,3,0,3,0
+Microsoft.AVS,Microsoft.AVS/privateClouds/hcxEnterpriseSites,1,,0,avs.azure.hfl.dev/PrivateCloudsHcxEnterpriseSite,0,1,false,spec_api=2026-03-01; ours_api=2026-03-01,1,0,0,1
+Microsoft.AVS,Microsoft.AVS/privateClouds/iscsiPaths,1,,0,avs.azure.hfl.dev/PrivateCloudsIscsiPath,1,0,false,spec_api=2026-03-01; ours_api=2026-03-01,1,0,1,0
+Microsoft.AVS,Microsoft.AVS/privateClouds/licenses,8,,0,avs.azure.hfl.dev/PrivateCloudsLicense,8,0,false,spec_api=2026-03-01; ours_api=2026-03-01,8,0,8,0
+Microsoft.AVS,Microsoft.AVS/privateClouds/pureStoragePolicies,2,,0,avs.azure.hfl.dev/PrivateCloudsPureStoragePolicy,2,0,false,spec_api=2026-03-01; ours_api=2026-03-01,2,0,2,0
 Microsoft.AVS,Microsoft.AVS/privateClouds/scriptExecutions,18,,0,,0,18,false,spec_api=2026-03-01,18,0,0,18
-Microsoft.AVS,Microsoft.AVS/privateClouds/workloadNetworks/dhcpConfigurations,6,,0,,0,6,false,spec_api=2026-03-01,6,0,0,6
-Microsoft.AVS,Microsoft.AVS/privateClouds/workloadNetworks/dnsServices,6,,0,,0,6,false,spec_api=2026-03-01,6,0,0,6
-Microsoft.AVS,Microsoft.AVS/privateClouds/workloadNetworks/dnsZones,6,,0,,0,6,false,spec_api=2026-03-01,6,0,0,6
-Microsoft.AVS,Microsoft.AVS/privateClouds/workloadNetworks/portMirroringProfiles,5,,0,,0,5,false,spec_api=2026-03-01,5,0,0,5
-Microsoft.AVS,Microsoft.AVS/privateClouds/workloadNetworks/publicIPs,2,,0,,0,2,false,spec_api=2026-03-01,2,0,0,2
-Microsoft.AVS,Microsoft.AVS/privateClouds/workloadNetworks/segments,5,,0,,0,5,false,spec_api=2026-03-01,5,0,0,5
-Microsoft.AVS,Microsoft.AVS/privateClouds/workloadNetworks/vmGroups,3,,0,,0,3,false,spec_api=2026-03-01,3,0,0,3
+Microsoft.AVS,Microsoft.AVS/privateClouds/workloadNetworks/dhcpConfigurations,6,,0,avs.azure.hfl.dev/PrivateCloudsWorkloadNetworksDhcpConfiguration,6,0,false,spec_api=2026-03-01; ours_api=2026-03-01,6,0,6,0
+Microsoft.AVS,Microsoft.AVS/privateClouds/workloadNetworks/dnsServices,6,,0,avs.azure.hfl.dev/PrivateCloudsWorkloadNetworksDnsService,6,0,false,spec_api=2026-03-01; ours_api=2026-03-01,6,0,6,0
+Microsoft.AVS,Microsoft.AVS/privateClouds/workloadNetworks/dnsZones,6,,0,avs.azure.hfl.dev/PrivateCloudsWorkloadNetworksDnsZone,6,0,false,spec_api=2026-03-01; ours_api=2026-03-01,6,0,6,0
+Microsoft.AVS,Microsoft.AVS/privateClouds/workloadNetworks/portMirroringProfiles,5,,0,avs.azure.hfl.dev/PrivateCloudsWorkloadNetworksPortMirroringProfile,5,0,false,spec_api=2026-03-01; ours_api=2026-03-01,5,0,5,0
+Microsoft.AVS,Microsoft.AVS/privateClouds/workloadNetworks/publicIPs,2,,0,avs.azure.hfl.dev/PrivateCloudsWorkloadNetworksPublicIP,2,0,false,spec_api=2026-03-01; ours_api=2026-03-01,2,0,2,0
+Microsoft.AVS,Microsoft.AVS/privateClouds/workloadNetworks/segments,5,,0,avs.azure.hfl.dev/PrivateCloudsWorkloadNetworksSegment,5,0,false,spec_api=2026-03-01; ours_api=2026-03-01,5,0,5,0
+Microsoft.AVS,Microsoft.AVS/privateClouds/workloadNetworks/vmGroups,3,,0,avs.azure.hfl.dev/PrivateCloudsWorkloadNetworksVmGroup,3,0,false,spec_api=2026-03-01; ours_api=2026-03-01,3,0,3,0
 Microsoft.AwsConnector,Microsoft.AwsConnector/accessAnalyzerAnalyzers,21,,0,,0,21,false,spec_api=2024-12-01,21,0,0,21
 Microsoft.AwsConnector,Microsoft.AwsConnector/acmCertificateSummaries,27,,0,,0,27,false,spec_api=2024-12-01,27,0,0,27
 Microsoft.AwsConnector,Microsoft.AwsConnector/apiGatewayRestApis,31,,0,,0,31,false,spec_api=2024-12-01,31,0,0,31
