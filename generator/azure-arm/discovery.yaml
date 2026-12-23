@@ -11,6 +11,13 @@ typeFilters:
   - action: prune
     group: discovery
     because: every other version is left alone
+typeTransformers:
+  - group: discovery
+    version: v20260601
+    name: ToolProperties_STATUS
+    property: EnvironmentVariables
+    remove: true
+    because: may hold credentials; not shown in the status
 groupModelConfiguration:
   2026-06-01:
     Bookshelf:
@@ -46,3 +53,6 @@ groupModelConfiguration:
     Workspaces_Project:
       $exportAs: WorkspacesProject
       $supportedFrom: v0.1.0
+    ToolProperties:
+      EnvironmentVariables:
+        $importSecretMode: optional # plain values, or credentials from a Secret
