@@ -12,6 +12,24 @@ typeFilters:
   - action: prune
     group: maps
     because: every other version is left alone
+typeTransformers:
+  - group: maps
+    version: v20230601
+    name: Account_Spec
+    property: SystemData
+    remove: true
+    because: set by Azure; should be marked readOnly
+  - group: maps
+    version: v20230601
+    name: MapsAccountProperties
+    property: LinkedResources
+    target:
+      slice:
+        element:
+          name: LinkedResource
+    because: >-
+      the spec names the list itself, and the generator then writes no
+      spec-from-status code for its items; the same list, unnamed
 groupModelConfiguration:
   2023-06-01:
     Account:
