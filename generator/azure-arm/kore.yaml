@@ -17,7 +17,7 @@ groupModelConfiguration:
     Organizations_Workspace:
       $exportAs: OrganizationsWorkspace
       $supportedFrom: v0.1.0
-    OfferDetails:
+    LiftrBaseOfferDetails:
       PublisherId:
         $referenceType: simple # of a marketplace offer
       OfferId:
@@ -26,7 +26,7 @@ groupModelConfiguration:
         $referenceType: simple # of a marketplace offer
       TermId:
         $referenceType: simple # of a marketplace offer
-    MarketplaceDetails:
+    LiftrBaseMarketplaceDetails:
       SubscriptionId:
         $referenceType: simple # the subscription the offer is bought from
       SaasResourceId:
