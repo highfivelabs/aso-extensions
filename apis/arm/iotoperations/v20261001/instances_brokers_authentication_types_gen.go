@@ -1788,6 +1788,15 @@ func (custom *BrokerAuthenticatorMethodCustom) ConvertToARM(resolved genruntime.
 			result.Headers[key] = value
 		}
 	}
+	if custom.HeadersFromSecret != nil {
+		var temp map[string]string
+		tempSecret, err := resolved.ResolvedSecretMaps.Lookup(*custom.HeadersFromSecret)
+		if err != nil {
+			return nil, eris.Wrap(err, "looking up secret for property temp")
+		}
+		temp = tempSecret
+		result.Headers = temp
+	}
 	return result, nil
 }
 

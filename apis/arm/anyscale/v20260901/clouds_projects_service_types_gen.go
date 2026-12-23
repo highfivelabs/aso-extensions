@@ -1399,6 +1399,15 @@ func (config *ServiceDeploymentConfig) ConvertToARM(resolved genruntime.ConvertT
 			result.EnvVars[key] = value
 		}
 	}
+	if config.EnvVarsFromSecret != nil {
+		var temp map[string]string
+		tempSecret, err := resolved.ResolvedSecretMaps.Lookup(*config.EnvVarsFromSecret)
+		if err != nil {
+			return nil, eris.Wrap(err, "looking up secret for property temp")
+		}
+		temp = tempSecret
+		result.EnvVars = temp
+	}
 
 	// Set property "GrpcConfig":
 	if config.GrpcConfig != nil {
