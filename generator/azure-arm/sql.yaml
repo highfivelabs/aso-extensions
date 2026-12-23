@@ -280,7 +280,7 @@ groupModelConfiguration:
       $operatorSpecProperties:
         - name: Location
           type: string
-          description: 'The Azure region in the ARM ID (the region of the group's managed instances); required, and fixed once set. <br> +kubebuilder:validation:MinLength=1 <br> +kubebuilder:validation:Pattern="^[^/?#%]+$"'
+          description: 'The Azure region in the ARM ID (the region of the managed instances in the group); required, and fixed once set. <br> +kubebuilder:validation:MinLength=1 <br> +kubebuilder:validation:Pattern="^[^/?#%]+$"'
     Servers_Databases_Schemas_Tables_Columns_SensitivityLabel:
       $exportAs: ServersDatabasesSensitivityLabel
       $supportedFrom: v0.1.0
