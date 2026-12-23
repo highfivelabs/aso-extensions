@@ -11,6 +11,85 @@ typeFilters:
   - action: prune
     group: securityandcompliance
     because: every other version is left alone
+typeTransformers:
+  - group: securityandcompliance
+    version: v20210308
+    name: PrivateEndpointConnectionProperties
+    property: ProvisioningState
+    remove: true
+    because: set by Azure; should be marked readOnly
+  - group: securityandcompliance
+    version: v20210308
+    name: PrivateLinkServicesForEDMUpload_Spec
+    property: SystemData
+    remove: true
+    because: set by Azure; should be marked readOnly
+  - group: securityandcompliance
+    version: v20210308
+    name: PrivateLinkServicesForEDMUpload_PrivateEndpointConnection_Spec
+    property: SystemData
+    remove: true
+    because: set by Azure; should be marked readOnly
+  - group: securityandcompliance
+    version: v20210308
+    name: PrivateLinkServicesForM365ComplianceCenter_Spec
+    property: SystemData
+    remove: true
+    because: set by Azure; should be marked readOnly
+  - group: securityandcompliance
+    version: v20210308
+    name: PrivateLinkServicesForM365ComplianceCenter_PrivateEndpointConnection_Spec
+    property: SystemData
+    remove: true
+    because: set by Azure; should be marked readOnly
+  - group: securityandcompliance
+    version: v20210308
+    name: PrivateLinkServicesForM365SecurityCenter_Spec
+    property: SystemData
+    remove: true
+    because: set by Azure; should be marked readOnly
+  - group: securityandcompliance
+    version: v20210308
+    name: PrivateLinkServicesForM365SecurityCenter_PrivateEndpointConnection_Spec
+    property: SystemData
+    remove: true
+    because: set by Azure; should be marked readOnly
+  - group: securityandcompliance
+    version: v20210308
+    name: PrivateLinkServicesForMIPPolicySync_Spec
+    property: SystemData
+    remove: true
+    because: set by Azure; should be marked readOnly
+  - group: securityandcompliance
+    version: v20210308
+    name: PrivateLinkServicesForMIPPolicySync_PrivateEndpointConnection_Spec
+    property: SystemData
+    remove: true
+    because: set by Azure; should be marked readOnly
+  - group: securityandcompliance
+    version: v20210308
+    name: PrivateLinkServicesForO365ManagementActivityAPI_Spec
+    property: SystemData
+    remove: true
+    because: set by Azure; should be marked readOnly
+  - group: securityandcompliance
+    version: v20210308
+    name: PrivateLinkServicesForO365ManagementActivityAPI_PrivateEndpointConnection_Spec
+    property: SystemData
+    remove: true
+    because: set by Azure; should be marked readOnly
+  - group: securityandcompliance
+    version: v20210308
+    name: PrivateLinkServicesForSCCPowershell_Spec
+    property: SystemData
+    remove: true
+    because: set by Azure; should be marked readOnly
+  - group: securityandcompliance
+    version: v20210308
+    name: PrivateLinkServicesForSCCPowershell_PrivateEndpointConnection_Spec
+    property: SystemData
+    remove: true
+    because: set by Azure; should be marked readOnly
 groupModelConfiguration:
   2021-03-08:
     PrivateLinkServicesForEDMUpload:
