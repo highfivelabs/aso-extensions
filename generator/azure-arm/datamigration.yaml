@@ -148,29 +148,21 @@ groupModelConfiguration:
     DatabaseMigrationPropertiesSqlDb:
       Scope:
         $referenceType: arm # the target the migration is on
-      MigrationService:
-        $referenceType: arm # our SqlMigrationService or MigrationService
       MigrationOperationId:
         $referenceType: simple # the operation's own GUID
     DatabaseMigrationPropertiesSqlMi:
       Scope:
         $referenceType: arm # the target the migration is on
-      MigrationService:
-        $referenceType: arm # our SqlMigrationService or MigrationService
       MigrationOperationId:
         $referenceType: simple # the operation's own GUID
     DatabaseMigrationPropertiesSqlVm:
       Scope:
         $referenceType: arm # the target the migration is on
-      MigrationService:
-        $referenceType: arm # our SqlMigrationService or MigrationService
       MigrationOperationId:
         $referenceType: simple # the operation's own GUID
     DatabaseMigrationPropertiesCosmosDbMongo:
       Scope:
         $referenceType: arm # the target the migration is on
-      MigrationService:
-        $referenceType: arm # our SqlMigrationService or MigrationService
       MigrationOperationId:
         $referenceType: simple # the operation's own GUID
     MongoConnectionInformation:
