@@ -1,0 +1,31 @@
+# The terms of an Azure Marketplace image accepted for a subscription
+# (Microsoft.MarketplaceOrdering, 2021-01-01, the newest stable version). Azure
+# Service Operator has none of it (docs/plan.md f148). An extension fills in what
+# Azure says of the terms (generator/_extensions/marketplaceordering). No DELETE:
+# detach-on-delete.
+typeFilters:
+  - action: include
+    group: marketplaceordering
+    version: v20210101
+    because: the newest stable version
+  - action: prune
+    group: marketplaceordering
+    because: every other version is left alone
+groupModelConfiguration:
+  2021-01-01:
+    AgreementProperties:
+      Signature:
+        $importSecretMode: never # of the terms, which anyone in the subscription can read
+    OfferTypes_Publishers_Offers_Plans_Agreement:
+      $exportAs: Agreement
+      $supportedFrom: v0.1.0
+      $operatorSpecProperties:
+        - name: PublisherId
+          type: string
+          description: 'The publisher in the ARM ID; required, and fixed once set. <br> +kubebuilder:validation:MinLength=1 <br> +kubebuilder:validation:Pattern="^[^/?#%]+$"'
+        - name: OfferId
+          type: string
+          description: 'The offer in the ARM ID; required, and fixed once set. <br> +kubebuilder:validation:MinLength=1 <br> +kubebuilder:validation:Pattern="^[^/?#%]+$"'
+        - name: PlanId
+          type: string
+          description: 'The plan in the ARM ID; required, and fixed once set. <br> +kubebuilder:validation:MinLength=1 <br> +kubebuilder:validation:Pattern="^[^/?#%]+$"'

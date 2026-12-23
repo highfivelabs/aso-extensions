@@ -191,3 +191,9 @@ specification/databasewatcher
 specification/servicelinker
 specification/computelimit
 specification/appplatform
+specification/quota
+specification/advisor
+specification/softwareplan
+specification/azurestack
+specification/marketplaceordering
+specification/resourcemover

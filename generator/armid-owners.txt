@@ -21,3 +21,7 @@ Microsoft.Sql/servers/databases/vulnerabilityAssessments/rules/baselines
 # connect with the newer version's child (docs/plan.md f49), so this owner has a kind and
 # still has to be given by its ARM ID.
 Microsoft.App/managedEnvironments/daprComponents/resiliencyPolicies
+# An Azure Monitor workspace is ASO's Account: read by name, it would need the
+# manager to list and watch another API group (f148).
+Microsoft.Monitor/accounts/issues
+Microsoft.Monitor/accounts/metricsContainers

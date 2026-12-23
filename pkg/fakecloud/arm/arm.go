@@ -449,6 +449,7 @@ func (a *ARM) serveLock(w http.ResponseWriter, r *http.Request, scope, name stri
 
 func (a *ARM) serveResource(w http.ResponseWriter, r *http.Request, id string) {
 	key := strings.ToLower(id)
+	a.addMarketplaceTerms(id)
 	switch r.Method {
 	case http.MethodGet:
 		res, ok := a.resources[key]
@@ -498,6 +499,10 @@ func (a *ARM) serveResource(w http.ResponseWriter, r *http.Request, id string) {
 			return
 		}
 		if status, code, msg := checkFlatBody(id, body); code != "" {
+			writeError(w, status, code, msg)
+			return
+		}
+		if status, code, msg := checkMarketplaceTerms(id, body); code != "" {
 			writeError(w, status, code, msg)
 			return
 		}
@@ -885,12 +890,12 @@ func (a *ARM) exists(scope string) bool {
 // a Sentinel workspace's threatIntelligence/main (its indicators) and a
 // Defender for Cloud location in a resource group, locations/{l} (its JIT
 // network access policies). Each is there when the scope above it is.
-var fixedParents = regexp.MustCompile(`(?i)^(.+)/providers/(Microsoft\.SecurityInsights/threatIntelligence/main|Microsoft\.(?:Security|Sql|ServiceLinker|ComputeLimit)/locations/[^/]+|Microsoft\.Features/featureProviders/[^/]+)$`)
+var fixedParents = regexp.MustCompile(`(?i)^(.+)/providers/(Microsoft\.SecurityInsights/threatIntelligence/main|Microsoft\.(?:Security|Sql|ServiceLinker|ComputeLimit)/locations/[^/]+|Microsoft\.Features/featureProviders/[^/]+|Microsoft\.MarketplaceOrdering/offerTypes/[^/]+/publishers/[^/]+/offers/[^/]+/plans/[^/]+|Microsoft\.Advisor/recommendations/[^/]+)$`)
 
 // fixedChildParents are such pairs below a resource: an IoT hub's built-in
 // endpoint, the Relay namespace of an app's hybrid connection, a labelled SQL
-// column and a vulnerability assessment's rule.
-var fixedChildParents = regexp.MustCompile(`(?i)^(.+/(?:iothubs/[^/]+)|.+/providers/microsoft\.web/sites/[^/]+(?:/slots/[^/]+)?|.+/(?:databases|sqlpools)/[^/]+(?:/vulnerabilityassessments/[^/]+)?)/(?:eventhubendpoints/events|hybridconnectionnamespaces/[^/]+|schemas/[^/]+/tables/[^/]+/columns/[^/]+|sqlvulnerabilityassessments/default|rules/[^/]+)$`)
+// column, a vulnerability assessment's rule and a group quota's resource provider.
+var fixedChildParents = regexp.MustCompile(`(?i)^(.+/(?:iothubs|groupquotas)/[^/]+|.+/providers/microsoft\.web/sites/[^/]+(?:/slots/[^/]+)?|.+/(?:databases|sqlpools)/[^/]+(?:/vulnerabilityassessments/[^/]+)?)/(?:eventhubendpoints/events|resourceproviders/[^/]+|hybridconnectionnamespaces/[^/]+|schemas/[^/]+/tables/[^/]+/columns/[^/]+|sqlvulnerabilityassessments/default|rules/[^/]+)$`)
 
 // isFixedParent is whether scope is a fixed pair under a scope that exists.
 func (a *ARM) isFixedParent(scope string) bool {

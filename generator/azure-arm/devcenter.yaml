@@ -7,9 +7,7 @@
 # t21d). Owned by a resource group and our DevCenter, Project and
 # ProjectsPool.
 #
-# Not here: environment types, of a dev center and of a project, which only
-# Azure Deployment Environments uses (retired 2027-02-22, its writes blocked
-# from then); devcenters/encryptionSets (preview only); and catalogs' tasks,
+# Not here: devcenters/encryptionSets (preview only); and catalogs' tasks,
 # image definitions and image builds (Azure reads them from the catalog;
 # none has a PUT).
 typeFilters:
@@ -91,3 +89,13 @@ groupModelConfiguration:
     ProjectProperties:
       DevCenterId:
         $referenceType: arm # the project's dev center
+    # Azure Deployment Environments, which Microsoft retires on 2027-02-22 (f148).
+    Devcenters_EnvironmentType:
+      $exportAs: DevCentersEnvironmentType
+      $supportedFrom: v0.1.0
+    Projects_EnvironmentType:
+      $exportAs: ProjectsEnvironmentType
+      $supportedFrom: v0.1.0
+    ProjectEnvironmentTypeProperties:
+      DeploymentTargetId:
+        $referenceType: arm # the subscription the environments go to

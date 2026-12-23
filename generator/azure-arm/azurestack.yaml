@@ -1,0 +1,25 @@
+# The registration of an Azure Stack Hub with Azure, and the customers of a
+# provider that uses one (Microsoft.AzureStack, 2022-06-01, the newest stable
+# version). Azure Service Operator has none of it (docs/plan.md f148).
+typeFilters:
+  - action: include
+    group: azurestack
+    version: v20220601
+    because: the newest stable version
+  - action: prune
+    group: azurestack
+    because: every other version is left alone
+groupModelConfiguration:
+  2022-06-01:
+    Registration:
+      $exportAs: Registration
+      $supportedFrom: v0.1.0
+    Registrations_CustomerSubscription:
+      $exportAs: RegistrationsCustomerSubscription
+      $supportedFrom: v0.1.0
+    RegistrationParameterProperties:
+      RegistrationToken:
+        $importSecretMode: required # made by the Azure Stack Hub it registers
+    CustomerSubscriptionProperties:
+      TenantId:
+        $referenceType: simple # a tenant's identifier

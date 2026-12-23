@@ -168,6 +168,11 @@ imports:
   appcomplianceautomation: azure-arm/appcomplianceautomation.yaml
   offazure: azure-arm/offazure.yaml
   migrate: azure-arm/migrate.yaml
+  quota: azure-arm/quota.yaml
+  advisor: azure-arm/advisor.yaml
+  softwareplan: azure-arm/softwareplan.yaml
+  azurestack: azure-arm/azurestack.yaml
+  marketplaceordering: azure-arm/marketplaceordering.yaml
   billingbenefits: azure-arm/billingbenefits.yaml
   marketplace: azure-arm/marketplace.yaml
   databox: azure-arm/databox.yaml

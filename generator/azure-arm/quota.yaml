@@ -1,0 +1,31 @@
+# Azure quota shared by the subscriptions of a management group (Microsoft.Quota,
+# 2025-09-01, the newest stable version): the group, its subscriptions and the
+# regions it is enforced in. Azure Service Operator has a scope's own Quota and
+# none of these (docs/plan.md f148). A group quota's owner is our ManagementGroup.
+# An enforcement setting has no DELETE: detach-on-delete.
+typeFilters:
+  - action: include
+    group: quota
+    version: v20250901
+    because: the newest stable version
+  - action: prune
+    group: quota
+    because: every other version is left alone
+groupModelConfiguration:
+  2025-09-01:
+    GroupQuota:
+      $exportAs: GroupQuota
+      $supportedFrom: v0.1.0
+    GroupQuotas_Subscription:
+      $exportAs: GroupQuotasSubscription
+      $supportedFrom: v0.1.0
+    GroupQuotaSubscriptionIdProperties:
+      SubscriptionId:
+        $referenceType: simple # a subscription's identifier
+    GroupQuotas_ResourceProviders_LocationSetting:
+      $exportAs: GroupQuotasLocationSetting
+      $supportedFrom: v0.1.0
+      $operatorSpecProperties:
+        - name: ResourceProviderName
+          type: string
+          description: 'The resource provider (such as Microsoft.Compute) in the ARM ID; required, and fixed once set. <br> +kubebuilder:validation:MinLength=1 <br> +kubebuilder:validation:Pattern="^[^/?#%]+$"'

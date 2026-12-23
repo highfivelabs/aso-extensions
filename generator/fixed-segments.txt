@@ -42,3 +42,6 @@ locations={operatorSpec.location}/sharedLimitCaps/memberCapOverrides
 locations={operatorSpec.location}/sharedLimits
 locations={operatorSpec.location}/trustedHostSubscriptions
 featureProviders={operatorSpec.providerNamespace}/subscriptionFeatureRegistrations
+groupQuotas/resourceProviders={operatorSpec.resourceProviderName}/locationSettings
+recommendations={operatorSpec.recommendationId}/suppressions
+offerTypes=virtualmachine/publishers={operatorSpec.publisherId}/offers={operatorSpec.offerId}/plans={operatorSpec.planId}/agreements

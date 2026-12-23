@@ -1177,6 +1177,15 @@ func init() {
 	} {
 		f[kind] = inPath(names)
 	}
+	// Governance (f148).
+	f["advisor.azure.hfl.dev/RecommendationsSuppression"] = inPath(map[string]any{"recommendationId": "00000000-0000-0000-0000-0000000000a2"})
+	f["quota.azure.hfl.dev/GroupQuotasLocationSetting"] = inPath(map[string]any{"resourceProviderName": "Microsoft.Compute"})
+	f["marketplaceordering.azure.hfl.dev/Agreement"] = conformanceFixture{coveredBy: "TestMarketplaceAgreement"}
+	for _, kind := range []string{"AccountsIssue", "AccountsMetricsContainer"} {
+		f["monitor.azure.hfl.dev/"+kind] = conformanceFixture{owner: func(c *conformanceContext) string {
+			return c.add(c.in("Microsoft.Monitor/accounts/workspace"))
+		}}
+	}
 	relay := conformanceFixture{spec: func(*conformanceContext) map[string]any { return map[string]any{"serviceBusNamespace": "relay"} }}
 	f["web.azure.hfl.dev/SitesHybridConnectionNamespacesRelay"] = relay
 	f["web.azure.hfl.dev/SitesSlotsHybridConnectionNamespacesRelay"] = relay

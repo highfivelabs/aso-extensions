@@ -5,6 +5,10 @@
 typeFilters:
   - action: include
     group: migrate
+    version: v20230801
+    because: the newest stable version of Azure Resource Mover
+  - action: include
+    group: migrate
     version: v20240115
     because: the newest stable version
   - action: include
@@ -15,6 +19,18 @@ typeFilters:
     group: migrate
     because: every other version is left alone
 typeTransformers:
+  - group: migrate
+    version: v20230801
+    name: MoveCollectionProperties
+    property: ProvisioningState
+    remove: true
+    because: set by Azure; should be marked readOnly
+  - group: migrate
+    version: v20230801
+    name: MoveResourceProperties
+    property: ProvisioningState
+    remove: true
+    because: set by Azure; should be marked readOnly
   - group: migrate
     version: v20240115
     name: ProjectProperties
@@ -133,3 +149,45 @@ groupModelConfiguration:
     MigrateProjectProperties:
       UtilityStorageAccountId:
         $referenceType: arm # ASO's StorageAccount
+  2023-08-01:
+    # Azure Resource Mover (specification/resourcemover, f148): what to move to another
+    # region and how. The steps of the move (prepare, move, commit) are POSTs, no kinds.
+    MoveCollection:
+      $exportAs: MoveCollection
+      $supportedFrom: v0.1.0
+    MoveCollections_MoveResource:
+      $exportAs: MoveCollectionsMoveResource
+      $supportedFrom: v0.1.0
+    MoveResourceProperties:
+      SourceId:
+        $referenceType: arm # the resource to move
+      ExistingTargetId:
+        $referenceType: arm # where it goes, when that exists
+    MoveResourceDependencyOverride:
+      Id:
+        $referenceType: arm # the resource depended on
+      TargetId:
+        $referenceType: arm # what stands in for it
+    VirtualMachineResourceSettings:
+      TargetAvailabilitySetId:
+        $referenceType: arm # an availability set in the target region
+    LoadBalancerBackendAddressPoolReference:
+      SourceArmResourceId:
+        $referenceType: arm # the resource referred to
+    LoadBalancerNatRuleReference:
+      SourceArmResourceId:
+        $referenceType: arm # the resource referred to
+    NsgReference:
+      SourceArmResourceId:
+        $referenceType: arm # the resource referred to
+    PublicIpReference:
+      SourceArmResourceId:
+        $referenceType: arm # the resource referred to
+    SubnetReference:
+      SourceArmResourceId:
+        $referenceType: arm # the resource referred to
+    Identity:
+      PrincipalId:
+        $referenceType: simple # of the identity
+      TenantId:
+        $referenceType: simple # the identity's tenant
