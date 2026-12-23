@@ -1215,6 +1215,10 @@ func init() {
 	}
 	// Network leftovers (f150).
 	f["network.azure.hfl.dev/VpnGatewaysVpnConnectionsLinkSharedKey"] = inPath(map[string]any{"linkConnectionName": "link"})
+	// A capability is one of the kinds of capability.
+	f["network.azure.hfl.dev/VirtualNetworkAppliancesCapability"] = conformanceFixture{spec: func(*conformanceContext) map[string]any {
+		return map[string]any{"nat64": map[string]any{"kind": "NAT64"}}
+	}}
 	f["sql.azure.hfl.dev/ManagedInstancesDroppedDatabasesShortTermRetentionPolicy"] = inPath(map[string]any{"restorableDroppedDatabaseId": "orders,133000000000000000"})
 	relay := conformanceFixture{spec: func(*conformanceContext) map[string]any { return map[string]any{"serviceBusNamespace": "relay"} }}
 	f["web.azure.hfl.dev/SitesHybridConnectionNamespacesRelay"] = relay
