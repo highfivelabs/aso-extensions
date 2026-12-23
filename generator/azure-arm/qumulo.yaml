@@ -1,0 +1,40 @@
+# Azure Native Qumulo (Qumulo.Storage, 2026-04-16, the newest stable version):
+# a file system. Azure Service Operator has none of it (docs/plan.md f113).
+# Owned by a resource group.
+# A partner's service: its provider namespace is not under Microsoft
+# (generator/provider-namespaces.txt, patch 0066), and creating one is a
+# marketplace purchase, whose terms are accepted once per subscription.
+typeFilters:
+  - action: include
+    group: qumulo
+    version: v20260416
+    because: the newest stable version
+  - action: prune
+    group: qumulo
+    because: every other version is left alone
+typeTransformers:
+  - group: qumulo
+    version: v20260416
+    name: LiftrBaseStorageFileSystemResourceProperties_STATUS
+    property: AdminPassword
+    remove: true
+    because: a password; not shown in the status
+  - group: qumulo
+    version: v20260416
+    name: LiftrBaseUserDetails_STATUS
+    property: Email
+    remove: true
+    because: marked a secret in the spec; not shown in the status
+groupModelConfiguration:
+  2026-04-16:
+    FileSystem:
+      $exportAs: FileSystem
+      $supportedFrom: v0.1.0
+    LiftrBaseStorageFileSystemResourceProperties:
+      AdminPassword:
+        $importSecretMode: required # the administrator's first password
+      DelegatedSubnetId:
+        $referenceType: arm # the subnet delegated to Qumulo
+    LiftrBaseUserDetails:
+      Email:
+        $importSecretMode: required # the owner's address, which the spec marks a secret

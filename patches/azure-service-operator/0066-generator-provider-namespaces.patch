@@ -1,0 +1,61 @@
+diff --git a/v2/tools/generator/internal/jsonast/provider_namespaces_test.go b/v2/tools/generator/internal/jsonast/provider_namespaces_test.go
+new file mode 100644
+index 0000000..0e510a8
+--- /dev/null
++++ b/v2/tools/generator/internal/jsonast/provider_namespaces_test.go
+@@ -0,0 +1,29 @@
++/*
++ * Copyright (c) Microsoft Corporation.
++ * Licensed under the MIT license.
++ */
++
++package jsonast
++
++import (
++	"testing"
++
++	. "github.com/onsi/gomega"
++)
++
++// Modified by High Five Labs: a listed provider namespace is a group beside
++// Microsoft's, and one that is not listed is none.
++func Test_SwaggerGroupRegex_ProviderNamespaces(t *testing.T) {
++	t.Parallel()
++	g := NewGomegaWithT(t)
++
++	plain := swaggerGroupRegex("")
++	listed := swaggerGroupRegex("Nginx.NginxPlus, Qumulo.Storage")
++
++	path := "/specs/nginx/resource-manager/Nginx.NginxPlus/NginxPlus/stable/2025-11-01/swagger.json"
++	g.Expect(plain.FindString(path)).To(BeEmpty())
++	g.Expect(listed.FindString(path)).To(Equal("Nginx.NginxPlus"))
++	g.Expect(listed.MatchString("Qumulo.Storage")).To(BeTrue())
++	g.Expect(listed.MatchString("Oracle.Database")).To(BeFalse())
++	g.Expect(listed.FindString("/specs/network/resource-manager/Microsoft.Network/Network/stable/x.json")).To(Equal("Microsoft.Network"))
++}
+diff --git a/v2/tools/generator/internal/jsonast/swagger_type_extractor.go b/v2/tools/generator/internal/jsonast/swagger_type_extractor.go
+index 57b9c90..8b91117 100644
+--- a/v2/tools/generator/internal/jsonast/swagger_type_extractor.go
++++ b/v2/tools/generator/internal/jsonast/swagger_type_extractor.go
+@@ -990,7 +990,20 @@ func nameFromRef(ref spec.Ref) string {
+ 
+ // SwaggerGroupRegex matches a “group” (Swagger ‘namespace’)
+ // based on: https://github.com/Azure/autorest/blob/85de19623bdce3ccc5000bae5afbf22a49bc4665/core/lib/pipeline/metadata-generation.ts#L25
+-var SwaggerGroupRegex = regexp.MustCompile(`[Mm]icrosoft\.[^/\\]+`)
++// Modified by High Five Labs: the provider namespaces listed in
++// ASO_GENERATOR_PROVIDER_NAMESPACES (separated by commas) are groups too: a
++// partner's service is not under Microsoft (Nginx.NginxPlus).
++var SwaggerGroupRegex = swaggerGroupRegex(os.Getenv("ASO_GENERATOR_PROVIDER_NAMESPACES"))
++
++func swaggerGroupRegex(namespaces string) *regexp.Regexp {
++	pattern := `[Mm]icrosoft\.[^/\\]+`
++	for _, ns := range strings.Split(namespaces, ",") {
++		if ns = strings.TrimSpace(ns); ns != "" {
++			pattern += "|" + regexp.QuoteMeta(ns)
++		}
++	}
++	return regexp.MustCompile(pattern)
++}
+ 
+ func (extractor *SwaggerTypeExtractor) extractLastPathParam(operationPath string, params []spec.Parameter) (spec.Parameter, bool) {
+ 	// The parameter we want is the one following the final /

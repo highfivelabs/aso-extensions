@@ -100,3 +100,7 @@ specification/servicefabric
 specification/servicefabricmanagedclusters
 specification/streamanalytics
 specification/vmware
+specification/datadog
+specification/dynatrace
+specification/liftrqumulo
+specification/nginx

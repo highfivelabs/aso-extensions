@@ -1,0 +1,71 @@
+# Azure Native Datadog Service (Microsoft.Datadog, 2025-06-11, the newest
+# stable version): a monitor, its tag rules, the subscriptions it monitors and
+# its single sign-on. Azure Service Operator has none of it (docs/plan.md
+# f113). Owned by a resource group and our Monitor.
+#
+# Not here: agreements/default (a PUT that accepts the marketplace terms, with
+# no GET of its own).
+typeFilters:
+  - action: include
+    group: datadog
+    version: v20250611
+    because: the newest stable version
+  - action: prune
+    group: datadog
+    because: every other version is left alone
+typeTransformers:
+  - group: datadog
+    version: v20250611
+    name: DatadogOrganizationProperties_STATUS
+    property: LinkingAuthCode
+    remove: true
+    because: a credential; not shown in the status
+  - group: datadog
+    version: v20250611
+    name: DatadogOrganizationProperties_STATUS
+    property: LinkingClientId
+    remove: true
+    because: a credential; not shown in the status
+  - group: datadog
+    version: v20250611
+    name: DatadogOrganizationProperties_STATUS
+    property: ApiKey
+    remove: true
+    because: a credential; not shown in the status
+  - group: datadog
+    version: v20250611
+    name: DatadogOrganizationProperties_STATUS
+    property: ApplicationKey
+    remove: true
+    because: a credential; not shown in the status
+groupModelConfiguration:
+  2025-06-11:
+    Monitor:
+      $exportAs: Monitor
+      $supportedFrom: v0.1.0
+    Monitors_MonitoredSubscription:
+      $exportAs: MonitorsMonitoredSubscription
+      $supportedFrom: v0.1.0
+    Monitors_SingleSignOnConfiguration:
+      $exportAs: MonitorsSingleSignOnConfiguration
+      $supportedFrom: v0.1.0
+    Monitors_TagRule:
+      $exportAs: MonitorsTagRule
+      $supportedFrom: v0.1.0
+    DatadogOrganizationProperties:
+      EnterpriseAppId:
+        $referenceType: simple # an enterprise application's ID in Microsoft Entra
+      LinkingAuthCode:
+        $importSecretMode: optional # marked a password in the spec; for linking an organization that exists
+      LinkingClientId:
+        $importSecretMode: optional # marked a password in the spec; for linking an organization that exists
+      ApiKey:
+        $importSecretMode: optional # marked a password in the spec; for linking an organization that exists
+      ApplicationKey:
+        $importSecretMode: optional # marked a password in the spec; for linking an organization that exists
+    DatadogSingleSignOnProperties:
+      EnterpriseAppId:
+        $referenceType: simple # an enterprise application's ID in Microsoft Entra
+    MonitoredSubscription:
+      SubscriptionId:
+        $referenceType: simple # a subscription ID
