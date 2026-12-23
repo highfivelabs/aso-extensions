@@ -43,12 +43,6 @@ typeTransformers:
     because: Azure makes it; its file does not mark it read-only
   - group: aad
     version: v20221201
-    name: DomainService_Spec
-    property: SystemData
-    remove: true
-    because: set by Azure; should be marked readOnly
-  - group: aad
-    version: v20221201
     name: DomainServiceProperties
     property: ConfigDiagnostics
     remove: true
