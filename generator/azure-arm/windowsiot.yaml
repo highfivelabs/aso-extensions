@@ -1,0 +1,16 @@
+# Windows 10 IoT Core Services: updates for a fleet of devices
+# (Microsoft.WindowsIoT, 2019-06-01, the only version). Azure Service Operator has none of it
+# (docs/plan.md f167). Owned by a resource group.
+typeFilters:
+  - action: include
+    group: windowsiot
+    version: v20190601
+    because: the only version
+  - action: prune
+    group: windowsiot
+    because: every other version is left alone
+groupModelConfiguration:
+  2019-06-01:
+    DeviceService:
+      $exportAs: DeviceService
+      $supportedFrom: v0.1.0

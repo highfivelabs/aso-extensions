@@ -1,0 +1,75 @@
+# VMware Solution by CloudSimple (Microsoft.VMwareCloudSimple, 2019-04-01, the
+# only version): nodes, the service and virtual machines. Azure VMware Solution
+# (avs.yaml) is the newer service. Azure Service Operator has none of it
+# (docs/plan.md f167).
+# Microsoft's documentation gives neither an end
+# of the service nor a way to start with it. Owned by a resource
+# group.
+typeFilters:
+  - action: include
+    group: vmwarecloudsimple
+    version: v20190401
+    because: the only version
+  - action: prune
+    group: vmwarecloudsimple
+    because: every other version is left alone
+typeTransformers:
+  - group: vmwarecloudsimple
+    version: v20190401
+    name: VirtualMachineProperties_STATUS
+    property: Password
+    remove: true
+    because: a credential; not shown in the status
+  - group: vmwarecloudsimple
+    version: v20190401
+    name: GuestOSCustomization_STATUS
+    property: Password
+    remove: true
+    because: a credential; not shown in the status
+groupModelConfiguration:
+  2019-04-01:
+    DedicatedCloudNode:
+      $exportAs: DedicatedCloudNode
+      $supportedFrom: v0.1.0
+    DedicatedCloudService:
+      $exportAs: DedicatedCloudService
+      $supportedFrom: v0.1.0
+    VirtualMachine:
+      $exportAs: VirtualMachine
+      $supportedFrom: v0.1.0
+    DedicatedCloudNodeProperties:
+      AvailabilityZoneId:
+        $referenceType: simple # a name such as az1
+      PlacementGroupId:
+        $referenceType: simple # a name such as n1
+      PurchaseId:
+        $referenceType: simple # a GUID
+    SkuDescription:
+      Id:
+        $referenceType: simple # the size's ID
+    VirtualMachineProperties:
+      Password:
+        $importSecretMode: required # the login password
+      PrivateCloudId:
+        $referenceType: simple # CloudSimple's own ID
+      TemplateId:
+        $referenceType: simple # CloudSimple's own ID
+    GuestOSCustomization:
+      Password:
+        $importSecretMode: required # the login password
+      PolicyId:
+        $referenceType: simple # CloudSimple's own ID
+    VirtualDisk:
+      ControllerId:
+        $referenceType: simple # CloudSimple's own ID
+      VirtualDiskId:
+        $referenceType: simple # CloudSimple's own ID
+    VirtualNic:
+      VirtualNicId:
+        $referenceType: simple # CloudSimple's own ID
+    VirtualNetwork:
+      Id:
+        $referenceType: simple # CloudSimple's own ID
+    ResourcePool:
+      Id:
+        $referenceType: simple # CloudSimple's own ID

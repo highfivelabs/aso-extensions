@@ -246,3 +246,9 @@ specification/professionalservice
 specification/EnterpriseKnowledgeGraph
 specification/azuredata
 specification/addons
+specification/customer-insights
+specification/windowsiot
+specification/vmwarecloudsimple
+specification/storagepool
+specification/engagementfabric
+specification/intune

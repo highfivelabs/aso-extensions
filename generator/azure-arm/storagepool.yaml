@@ -1,0 +1,22 @@
+# Disk pools: managed disks as iSCSI targets, for Azure VMware Solution
+# (Microsoft.StoragePool, 2021-08-01, the newest version). Azure Service Operator has none of it
+# (docs/plan.md f167).
+# Microsoft's documentation gives neither an end
+# of the service nor a way to start with it. Owned by a resource
+# group and our DiskPool.
+typeFilters:
+  - action: include
+    group: storagepool
+    version: v20210801
+    because: the newest version
+  - action: prune
+    group: storagepool
+    because: every other version is left alone
+groupModelConfiguration:
+  2021-08-01:
+    DiskPool:
+      $exportAs: DiskPool
+      $supportedFrom: v0.1.0
+    DiskPools_IscsiTarget:
+      $exportAs: DiskPoolsIscsiTarget
+      $supportedFrom: v0.1.0

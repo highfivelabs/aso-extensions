@@ -210,6 +210,12 @@ imports:
   enterpriseknowledgegraph: azure-arm/enterpriseknowledgegraph.yaml
   azuredata: azure-arm/azuredata.yaml
   addons: azure-arm/addons.yaml
+  customerinsights: azure-arm/customerinsights.yaml
+  windowsiot: azure-arm/windowsiot.yaml
+  vmwarecloudsimple: azure-arm/vmwarecloudsimple.yaml
+  storagepool: azure-arm/storagepool.yaml
+  engagementfabric: azure-arm/engagementfabric.yaml
+  intune: azure-arm/intune.yaml
   managedops: azure-arm/managedops.yaml
   portal: azure-arm/portal.yaml
   programenrollment: azure-arm/programenrollment.yaml

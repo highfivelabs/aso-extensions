@@ -1,0 +1,102 @@
+# Customer Insights hubs (Microsoft.CustomerInsights, 2017-04-26, the only
+# version): profiles, interactions and what is computed from them. Azure Service Operator has none of it
+# (docs/plan.md f167).
+# Microsoft's documentation gives neither an end
+# of the service nor a way to start with it. Owned by a resource
+# group, our Hub and HubsConnector.
+typeFilters:
+  - action: include
+    group: customerinsights
+    version: v20170426
+    because: the only version
+  - action: prune
+    group: customerinsights
+    because: every other version is left alone
+typeTransformers:
+  - group: customerinsights
+    version: v20170426
+    name: Connector
+    property: ConnectorProperties
+    target:
+      map:
+        key:
+          name: string
+        value:
+          name: string
+    because: settings by name, from a Secret; the specification gives their values no type
+  - group: customerinsights
+    version: v20170426
+    name: Connector_STATUS
+    property: ConnectorProperties
+    remove: true
+    because: holds credentials; not shown in the status
+  - group: customerinsights
+    version: v20170426
+    name: AuthorizationPolicy_STATUS
+    property: PrimaryKey
+    remove: true
+    because: a credential; not shown in the status
+  - group: customerinsights
+    version: v20170426
+    name: AuthorizationPolicy_STATUS
+    property: SecondaryKey
+    remove: true
+    because: a credential; not shown in the status
+groupModelConfiguration:
+  2017-04-26:
+    Hub:
+      $exportAs: Hub
+      $supportedFrom: v0.1.0
+    Hubs_AuthorizationPolicy:
+      $exportAs: HubsAuthorizationPolicy
+      $supportedFrom: v0.1.0
+    Hubs_Connector:
+      $exportAs: HubsConnector
+      $supportedFrom: v0.1.0
+    Hubs_Connectors_Mapping:
+      $exportAs: HubsConnectorsMapping
+      $supportedFrom: v0.1.0
+    Hubs_Interaction:
+      $exportAs: HubsInteraction
+      $supportedFrom: v0.1.0
+    Hubs_Kpi:
+      $exportAs: HubsKpi
+      $supportedFrom: v0.1.0
+    Hubs_Link:
+      $exportAs: HubsLink
+      $supportedFrom: v0.1.0
+    Hubs_Prediction:
+      $exportAs: HubsPrediction
+      $supportedFrom: v0.1.0
+    Hubs_Profile:
+      $exportAs: HubsProfile
+      $supportedFrom: v0.1.0
+    Hubs_RelationshipLink:
+      $exportAs: HubsRelationshipLink
+      $supportedFrom: v0.1.0
+    Hubs_Relationship:
+      $exportAs: HubsRelationship
+      $supportedFrom: v0.1.0
+    Hubs_RoleAssignment:
+      $exportAs: HubsRoleAssignment
+      $supportedFrom: v0.1.0
+    Hubs_View:
+      $exportAs: HubsView
+      $supportedFrom: v0.1.0
+    Connector:
+      ConnectorProperties:
+        $importSecretMode: required # the settings of the source, its credentials with them
+    AuthorizationPolicy:
+      PrimaryKey:
+        $importSecretMode: required # an access key
+      SecondaryKey:
+        $importSecretMode: required # an access key
+    AssignmentPrincipal:
+      PrincipalId:
+        $referenceType: simple # a principal of the hub
+    View:
+      UserId:
+        $referenceType: simple # a user of the hub
+    PropertyDefinition:
+      PropertyId:
+        $referenceType: simple # a name

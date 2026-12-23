@@ -1,0 +1,30 @@
+# Intune's app protection policies as Azure resources (Microsoft.Intune,
+# 2015-01-14-preview, the newest version). Azure Service Operator has none of it
+# (docs/plan.md f167). Owned by the
+# tenant.
+#
+# Not here: a policy's apps and groups. Nothing reads one of them back.
+typeFilters:
+  - action: include
+    group: intune
+    version: v20150114preview
+    because: the newest version
+  - action: prune
+    group: intune
+    because: every other version is left alone
+groupModelConfiguration:
+  2015-01-14-preview:
+    Locations_AndroidPolicy:
+      $exportAs: AndroidPolicy
+      $supportedFrom: v0.1.0
+      $operatorSpecProperties:
+        - name: HostName
+          type: string
+          description: 'The location in the ARM ID (the host name of the Intune service); required, and fixed once set. <br> +kubebuilder:validation:MinLength=1 <br> +kubebuilder:validation:Pattern="^[^/?#%]+$"'
+    Locations_IosPolicy:
+      $exportAs: IosPolicy
+      $supportedFrom: v0.1.0
+      $operatorSpecProperties:
+        - name: HostName
+          type: string
+          description: 'The location in the ARM ID (the host name of the Intune service); required, and fixed once set. <br> +kubebuilder:validation:MinLength=1 <br> +kubebuilder:validation:Pattern="^[^/?#%]+$"'
