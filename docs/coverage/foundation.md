@@ -193,7 +193,7 @@ adds a kind to these services but #5843 (`botservice` `BotService`,
 | t21n | Azure AI Search, beyond ASO's service: shared private link resources, private endpoint connections | 2 types (12); 2026-11-01 | `SearchService` (2023-11-01) | none | 1 | a Basic service (cents an hour) | S |
 | t21o | Communication Services, beyond ASO's: SMTP usernames, suppression lists and their addresses | 3 types (8); 2026-03-18 | `CommunicationService`, `EmailService`, `Domain`, `SenderUsername` (2023-04-01) | none | 0 | free | S |
 | t21p | One `azurerm` resource or none each, in this order (Digital Twins, Elastic SAN, Attestation, Trusted Signing, Confidential Ledger, Analysis Services, Azure Maps, Standby Pools, Storage Mover, File Shares, Managed Lustre, Data Share, Device Update, Managed Applications, Service Fabric, Managed DevOps Pools,, Azure VMware Solution, Application Gateway for Containers, Domain Services, API Center, VM Image Builder, Compute Fleet, Lighthouse, machine configuration, Health Bot, IoT Central, Durable Task, Storage Actions, de-identification and Entra log export **built 2026-12-23**, `docs/plan.md` f106 to f115): Database Migration (`sqlMigrationServices`), then the rest by uncovered attributes | | none | Bot Service: `botServices` is on ASO `main` (#5843, merged after our pin): it arrives with the next pin move, so it is not generated here; its channels and connections (ASO has none) are built when the row comes, on ASO's `BotService` if the pin has moved by then, otherwise on a `BotService` of ours from #5843's configuration, retired when the pin passes it (never wait on upstream) | | | |
-| t21q | Not proposed: hybrid and on-premises services (Azure Arc: `HybridCompute`, `ConnectedVMwarevSphere`, `AzureStackHCI`, `ManagedNetworkFabric` and the like): their resources stand for machines outside Azure, which a test cannot make | | | | | | |
+| t21q | Not proposed: hybrid and on-premises services (Azure Arc: `HybridCompute`, `ConnectedVMwarevSphere`, `AzureStackHCI`, `ManagedNetworkFabric` and the like): their resources stand for machines outside Azure, which a test cannot make (**built 2026-12-23**, `docs/plan.md` f118 (servers, connectivity and System Center)) | | | | | | |
 | t21r | Not proposed: retired or retiring products: Azure Spring Apps (`AppPlatform`, retiring 2028-03-31), Azure Database for MariaDB (retired 2025-09-19), Azure HPC Cache (`StorageCache/caches`, retired 2025-09-30), Machine Learning Studio (classic) (`Microsoft.MachineLearning`, retired 2024-08-31), Azure API for FHIR (above) | | | | | | |
 | t21s | Not proposed: third-party and partner services (the 20 namespaces outside `Microsoft.*`, such as `PaloAltoNetworks.*`, `Oracle.*`, `Nginx.*`, `Dynatrace.*`, and the partner services under `Microsoft.*` such as `Microsoft.Datadog`): each is a marketplace purchase from the partner; and the services with no stable API version (**built 2026-12-23**, `docs/plan.md` f113 (NGINX, Dynatrace, Datadog and Qumulo)) (**built 2026-12-23**, `docs/plan.md` f116 (Palo Alto Networks, New Relic and Elastic)) (**built 2026-12-23**, `docs/plan.md` f117 (Oracle Database@Azure)) | | | | | | |
 
@@ -208,7 +208,7 @@ Generated: every resource of the two categories, by the order of the services in
 | platform-foundation | 18 | 246 | 3,147 | 47.3% | 43.5% | 9.2% |
 | security-adjacent | 7 | 93 | 999 | 9.0% | 83.8% | 7.2% |
 | application | 35 | 823 | 9,670 | 38.3% | 39.7% | 21.9% |
-| other | 230 | 1,262 | 18,773 | 0.6% | 18.0% | 81.3% |
+| other | 230 | 1,262 | 18,773 | 0.6% | 19.2% | 80.2% |
 
 ### platform-foundation: 246 resources (18 with no kind, 81 partly covered, 147 covered)
 
@@ -602,5 +602,5 @@ built or not and why: `docs/plan.md` f90 and f91 (2026-11-28).
 | 24 | `Microsoft.CertificateRegistration/certificateOrders` | 3 | `azurerm_app_service_certificate_order` | 0 | true | 1 |
 | 25 | `Microsoft.CustomProviders/resourceProviders` | 3 | `azurerm_custom_provider` | 0 | true | 1 |
 
-59 in all: [`upjet-gaps.csv`](upjet-gaps.csv).
+56 in all: [`upjet-gaps.csv`](upjet-gaps.csv).
 <!-- upjet-gaps:end -->

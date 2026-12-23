@@ -479,6 +479,20 @@ healthcareapis.azure.hfl.dev/WorkspacesIotconnectorsFhirdestination,Microsoft.He
 healthcareapis.azure.hfl.dev/WorkspacesPrivateEndpointConnection,Microsoft.HealthcareApis/workspaces/privateEndpointConnections,conformance,,no Upjet resource,,,,,,,,
 healthdataaiservices.azure.hfl.dev/DeidService,Microsoft.HealthDataAIServices/deidServices,conformance,,no Upjet resource,,,,,,,,
 healthdataaiservices.azure.hfl.dev/DeidServicesPrivateEndpointConnection,Microsoft.HealthDataAIServices/deidServices/privateEndpointConnections,conformance,,no Upjet resource,,,,,,,,
+hybridcompute.azure.hfl.dev/Gateway,Microsoft.HybridCompute/gateways,conformance,,no Upjet resource,,,,,,,,
+hybridcompute.azure.hfl.dev/License,Microsoft.HybridCompute/licenses,conformance,,no Upjet resource,,,,,,,,
+hybridcompute.azure.hfl.dev/Machine,Microsoft.HybridCompute/machines,conformance,azurerm_arc_machine,false,0,0,0,0,0,0,0,agrees
+hybridcompute.azure.hfl.dev/MachinesApplication,Microsoft.HybridCompute/machines/applications,conformance,,no Upjet resource,,,,,,,,
+hybridcompute.azure.hfl.dev/MachinesExtension,Microsoft.HybridCompute/machines/extensions,conformance,,no Upjet resource,,,,,,,,
+hybridcompute.azure.hfl.dev/MachinesLicenseProfile,Microsoft.HybridCompute/machines/licenseProfiles,conformance,,no Upjet resource,,,,,,,,
+hybridcompute.azure.hfl.dev/MachinesRunCommand,Microsoft.HybridCompute/machines/runCommands,conformance,,no Upjet resource,,,,,,,,
+hybridcompute.azure.hfl.dev/PrivateLinkScope,Microsoft.HybridCompute/privateLinkScopes,conformance,,no Upjet resource,,,,,,,,
+hybridcompute.azure.hfl.dev/PrivateLinkScopesPrivateEndpointConnection,Microsoft.HybridCompute/privateLinkScopes/privateEndpointConnections,conformance,,no Upjet resource,,,,,,,,
+hybridcompute.azure.hfl.dev/Setting,Microsoft.HybridCompute/settings,conformance,,no Upjet resource,,,,,,,,
+hybridconnectivity.azure.hfl.dev/Endpoint,Microsoft.HybridConnectivity/endpoints,conformance,,no Upjet resource,,,,,,,,
+hybridconnectivity.azure.hfl.dev/EndpointsServiceConfiguration,Microsoft.HybridConnectivity/endpoints/serviceConfigurations,conformance,,no Upjet resource,,,,,,,,
+hybridconnectivity.azure.hfl.dev/PublicCloudConnector,Microsoft.HybridConnectivity/publicCloudConnectors,conformance,,no Upjet resource,,,,,,,,
+hybridconnectivity.azure.hfl.dev/SolutionConfiguration,Microsoft.HybridConnectivity/solutionConfigurations,conformance,,no Upjet resource,,,,,,,,
 insights.azure.hfl.dev/ComponentsAnalyticsItem,Microsoft.Insights/components/analyticsItems,kind test,azurerm_application_insights_analytics_item,true,0,0,0,0,1,1,0,n/a (provider)
 insights.azure.hfl.dev/ComponentsAnalyticsItem,Microsoft.Insights/components/myanalyticsItems,kind test,azurerm_application_insights_analytics_item,true,0,0,0,0,1,1,0,n/a (provider)
 insights.azure.hfl.dev/ComponentsLinkedStorageAccount,Microsoft.Insights/components/linkedStorageAccounts,conformance,,no Upjet resource,,,,,,,,
@@ -753,6 +767,13 @@ resources.azure.hfl.dev/TagSet,Microsoft.Resources/tags,conformance,,no Upjet re
 resources.azure.hfl.dev/TemplateDeployment,Microsoft.Resources/deployments,conformance,azurerm_resource_group_template_deployment;azurerm_subscription_template_deployment,true,0,1,0,0,0,2,0,agrees
 resources.azure.hfl.dev/TemplateSpec,Microsoft.Resources/templateSpecs,conformance,,no Upjet resource,,,,,,,,
 resources.azure.hfl.dev/TemplateSpecsVersion,Microsoft.Resources/templateSpecs/versions,conformance,,no Upjet resource,,,,,,,,
+scvmm.azure.hfl.dev/AvailabilitySet,Microsoft.ScVmm/availabilitySets,conformance,,no Upjet resource,,,,,,,,
+scvmm.azure.hfl.dev/Cloud,Microsoft.ScVmm/clouds,conformance,,no Upjet resource,,,,,,,,
+scvmm.azure.hfl.dev/VirtualMachineInstance,Microsoft.ScVmm/virtualMachineInstances,conformance,azurerm_system_center_virtual_machine_manager_virtual_machine_instance,false,0,0,0,0,0,0,0,agrees
+scvmm.azure.hfl.dev/VirtualMachineInstancesGuestAgent,Microsoft.ScVmm/virtualMachineInstances/guestAgents,conformance,azurerm_system_center_virtual_machine_manager_virtual_machine_instance_guest_agent,false,0,0,0,0,0,0,0,agrees
+scvmm.azure.hfl.dev/VirtualMachineTemplate,Microsoft.ScVmm/virtualMachineTemplates,conformance,,no Upjet resource,,,,,,,,
+scvmm.azure.hfl.dev/VirtualNetwork,Microsoft.ScVmm/virtualNetworks,conformance,,no Upjet resource,,,,,,,,
+scvmm.azure.hfl.dev/VmmServer,Microsoft.ScVmm/vmmServers,conformance,,no Upjet resource,,,,,,,,
 security.azure.hfl.dev/AdvancedThreatProtectionSetting,Microsoft.Security/advancedThreatProtectionSettings,conformance,,no Upjet resource,,,,,,,,
 security.azure.hfl.dev/AlertsSuppressionRule,Microsoft.Security/alertsSuppressionRules,conformance,,no Upjet resource,,,,,,,,
 security.azure.hfl.dev/ApiCollection,Microsoft.Security/apiCollections,conformance,,no Upjet resource,,,,,,,,
