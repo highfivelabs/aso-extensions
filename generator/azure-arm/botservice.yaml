@@ -13,6 +13,16 @@ typeFilters:
     group: botservice
     because: every other version is left alone
 typeTransformers:
+  - name: BotServices_Channel_Name_Spec
+    group: botservice
+    version: v20220915
+    target:
+      name: string
+    because: >-
+      A channel's name is its kind (MsTeamsChannel, SlackChannel). ASO's generator
+      keeps such an enum in the storage version, which then imports the API
+      version that imports it, an import cycle (as operationalinsights.yaml
+      says). A string it is; Azure refuses any other name.
   - group: botservice
     version: v20220915
     name: FacebookChannelProperties_STATUS
