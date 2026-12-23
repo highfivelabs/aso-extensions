@@ -1141,9 +1141,9 @@ Microsoft.ExtendedLocation,Microsoft.ExtendedLocation/customLocations,11,,0,,0,1
 Microsoft.Fabric,Microsoft.Fabric/capacities,5,,0,fabric.azure.hfl.dev/Capacity,5,0,false,spec_api=2023-11-01; ours_api=2023-11-01,5,0,5,0
 Microsoft.Fabric.Admin,Microsoft.Fabric.Admin/fabricLocations/ipPools,8,,0,,0,8,false,spec_api=2016-05-01; spec-preview-only,8,0,0,8
 Microsoft.Features,Microsoft.Features/featureProviders/subscriptionFeatureRegistrations,5,,0,,0,5,false,spec_api=2021-07-01,5,0,0,5
-Microsoft.FileShares,Microsoft.FileShares/fileShares,13,,0,,0,13,false,spec_api=2026-06-01,13,0,0,13
-Microsoft.FileShares,Microsoft.FileShares/fileShares/fileShareSnapshots,2,,0,,0,2,false,spec_api=2026-06-01,2,0,0,2
-Microsoft.FileShares,Microsoft.FileShares/fileShares/privateEndpointConnections,4,,0,,0,4,false,spec_api=2026-06-01,4,0,0,4
+Microsoft.FileShares,Microsoft.FileShares/fileShares,13,,0,fileshares.azure.hfl.dev/FileShare,13,0,false,spec_api=2026-06-01; ours_api=2026-06-01,13,0,13,0
+Microsoft.FileShares,Microsoft.FileShares/fileShares/fileShareSnapshots,2,,0,fileshares.azure.hfl.dev/FileSharesFileShareSnapshot,2,0,false,spec_api=2026-06-01; ours_api=2026-06-01,2,0,2,0
+Microsoft.FileShares,Microsoft.FileShares/fileShares/privateEndpointConnections,4,,0,fileshares.azure.hfl.dev/FileSharesPrivateEndpointConnection,3,1,false,spec_api=2026-06-01; ours_api=2026-06-01,4,0,3,1
 Microsoft.FluidRelay,Microsoft.FluidRelay/fluidRelayServers,9,,0,,0,9,false,spec_api=2022-06-01,9,0,0,9
 Microsoft.GcpConnector,Microsoft.GcpConnector/bigQueryDatasets,62,,0,,0,62,false,spec_api=2027-01-01,62,0,0,62
 Microsoft.GcpConnector,Microsoft.GcpConnector/cloudFunctions,91,,0,,0,91,false,spec_api=2027-01-01,85,0,0,85
@@ -2183,20 +2183,20 @@ Microsoft.Storage,Microsoft.Storage/storageAccounts/tableServices/tables,4,stora
 Microsoft.Storage.Admin,Microsoft.Storage.Admin/locations/quotas,2,,0,,0,2,false,spec_api=2019-08-08; spec-preview-only,2,0,0,2
 Microsoft.Storage.Admin,Microsoft.Storage.Admin/storageServices,0,,0,,0,0,false,spec_api=2019-08-08; spec-preview-only,0,0,0,0
 Microsoft.StorageActions,Microsoft.StorageActions/storageTasks,15,,0,,0,15,false,spec_api=2026-03-01,11,0,0,11
-Microsoft.StorageCache,Microsoft.StorageCache/amlFilesystems,20,,0,,0,20,false,spec_api=2026-08-01,20,0,0,20
-Microsoft.StorageCache,Microsoft.StorageCache/amlFilesystems/autoExportJobs,4,,0,,0,4,false,spec_api=2026-08-01,4,0,0,4
-Microsoft.StorageCache,Microsoft.StorageCache/amlFilesystems/autoImportJobs,7,,0,,0,7,false,spec_api=2026-08-01,7,0,0,7
-Microsoft.StorageCache,Microsoft.StorageCache/amlFilesystems/expansionJobs,4,,0,,0,4,false,spec_api=2026-08-01,4,0,0,4
-Microsoft.StorageCache,Microsoft.StorageCache/amlFilesystems/importJobs,6,,0,,0,6,false,spec_api=2026-08-01,6,0,0,6
+Microsoft.StorageCache,Microsoft.StorageCache/amlFilesystems,20,,0,storagecache.azure.hfl.dev/AmlFilesystem,20,0,false,spec_api=2026-08-01; ours_api=2026-08-01,20,0,20,0
+Microsoft.StorageCache,Microsoft.StorageCache/amlFilesystems/autoExportJobs,4,,0,storagecache.azure.hfl.dev/AmlFilesystemsAutoExportJob,4,0,false,spec_api=2026-08-01; ours_api=2026-08-01,4,0,4,0
+Microsoft.StorageCache,Microsoft.StorageCache/amlFilesystems/autoImportJobs,7,,0,storagecache.azure.hfl.dev/AmlFilesystemsAutoImportJob,7,0,false,spec_api=2026-08-01; ours_api=2026-08-01,7,0,7,0
+Microsoft.StorageCache,Microsoft.StorageCache/amlFilesystems/expansionJobs,4,,0,storagecache.azure.hfl.dev/AmlFilesystemsExpansionJob,4,0,false,spec_api=2026-08-01; ours_api=2026-08-01,4,0,4,0
+Microsoft.StorageCache,Microsoft.StorageCache/amlFilesystems/importJobs,6,,0,storagecache.azure.hfl.dev/AmlFilesystemsImportJob,6,0,false,spec_api=2026-08-01; ours_api=2026-08-01,6,0,6,0
 Microsoft.StorageCache,Microsoft.StorageCache/caches,47,,0,,0,47,false,spec_api=2026-08-01,47,0,0,47
 Microsoft.StorageCache,Microsoft.StorageCache/caches/storageTargets,16,,0,,0,16,false,spec_api=2026-08-01,16,0,0,16
 Microsoft.StorageDiscovery,Microsoft.StorageDiscovery/storageDiscoveryWorkspaces,9,,0,storagediscovery.azure.hfl.dev/StorageDiscoveryWorkspace,9,0,false,spec_api=2025-09-01; ours_api=2025-09-01,9,0,9,0
-Microsoft.StorageMover,Microsoft.StorageMover/storageMovers,3,,0,,0,3,false,spec_api=2026-05-01,3,0,0,3
-Microsoft.StorageMover,Microsoft.StorageMover/storageMovers/agents,9,,0,,0,9,false,spec_api=2026-05-01,9,0,0,9
-Microsoft.StorageMover,Microsoft.StorageMover/storageMovers/connections,3,,0,,0,3,false,spec_api=2026-05-01,3,0,0,3
-Microsoft.StorageMover,Microsoft.StorageMover/storageMovers/endpoints,22,,0,,0,22,false,spec_api=2026-05-01,22,0,0,22
-Microsoft.StorageMover,Microsoft.StorageMover/storageMovers/projects,1,,0,,0,1,false,spec_api=2026-05-01,1,0,0,1
-Microsoft.StorageMover,Microsoft.StorageMover/storageMovers/projects/jobDefinitions,27,,0,,0,27,false,spec_api=2026-05-01,27,0,0,27
+Microsoft.StorageMover,Microsoft.StorageMover/storageMovers,3,,0,storagemover.azure.hfl.dev/StorageMover,3,0,false,spec_api=2026-05-01; ours_api=2026-05-01,3,0,3,0
+Microsoft.StorageMover,Microsoft.StorageMover/storageMovers/agents,9,,0,storagemover.azure.hfl.dev/StorageMoversAgent,9,0,false,spec_api=2026-05-01; ours_api=2026-05-01,9,0,9,0
+Microsoft.StorageMover,Microsoft.StorageMover/storageMovers/connections,3,,0,storagemover.azure.hfl.dev/StorageMoversConnection,3,0,false,spec_api=2026-05-01; ours_api=2026-05-01,3,0,3,0
+Microsoft.StorageMover,Microsoft.StorageMover/storageMovers/endpoints,22,,0,storagemover.azure.hfl.dev/StorageMoversEndpoint,22,0,false,spec_api=2026-05-01; ours_api=2026-05-01,22,0,22,0
+Microsoft.StorageMover,Microsoft.StorageMover/storageMovers/projects,1,,0,storagemover.azure.hfl.dev/StorageMoversProject,1,0,false,spec_api=2026-05-01; ours_api=2026-05-01,1,0,1,0
+Microsoft.StorageMover,Microsoft.StorageMover/storageMovers/projects/jobDefinitions,27,,0,storagemover.azure.hfl.dev/StorageMoversProjectsJobDefinition,26,1,false,spec_api=2026-05-01; ours_api=2026-05-01,27,0,26,1
 Microsoft.StoragePool,Microsoft.StoragePool/diskPools,10,,0,,0,10,false,spec_api=2021-08-01,10,0,0,10
 Microsoft.StoragePool,Microsoft.StoragePool/diskPools/iscsiTargets,8,,0,,0,8,false,spec_api=2021-08-01,8,0,0,8
 Microsoft.StorageSync,Microsoft.StorageSync/storageSyncServices,6,,0,storagesync.azure.hfl.dev/StorageSyncService,6,0,false,spec_api=2025-12-01; ours_api=2025-12-01,6,0,6,0

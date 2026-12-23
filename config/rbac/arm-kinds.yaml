@@ -43,6 +43,7 @@ rules:
   - eventgrid.azure.hfl.dev
   - eventhub.azure.hfl.dev
   - fabric.azure.hfl.dev
+  - fileshares.azure.hfl.dev
   - graphservices.azure.hfl.dev
   - hardwaresecuritymodules.azure.hfl.dev
   - healthcareapis.azure.hfl.dev
@@ -78,7 +79,9 @@ rules:
   - sqlvirtualmachine.azure.hfl.dev
   - standbypool.azure.hfl.dev
   - storage.azure.hfl.dev
+  - storagecache.azure.hfl.dev
   - storagediscovery.azure.hfl.dev
+  - storagemover.azure.hfl.dev
   - storagesync.azure.hfl.dev
   - subscription.azure.hfl.dev
   - synapse.azure.hfl.dev
@@ -124,6 +127,7 @@ rules:
   - eventgrid.azure.hfl.dev
   - eventhub.azure.hfl.dev
   - fabric.azure.hfl.dev
+  - fileshares.azure.hfl.dev
   - graphservices.azure.hfl.dev
   - hardwaresecuritymodules.azure.hfl.dev
   - healthcareapis.azure.hfl.dev
@@ -159,7 +163,9 @@ rules:
   - sqlvirtualmachine.azure.hfl.dev
   - standbypool.azure.hfl.dev
   - storage.azure.hfl.dev
+  - storagecache.azure.hfl.dev
   - storagediscovery.azure.hfl.dev
+  - storagemover.azure.hfl.dev
   - storagesync.azure.hfl.dev
   - subscription.azure.hfl.dev
   - synapse.azure.hfl.dev

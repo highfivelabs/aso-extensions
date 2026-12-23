@@ -163,6 +163,9 @@ import (
 	fabric_customizations "github.com/highfivelabs/aso-extensions/apis/arm/fabric/customizations"
 	fabric_v20231101 "github.com/highfivelabs/aso-extensions/apis/arm/fabric/v20231101"
 	fabric_v20231101s "github.com/highfivelabs/aso-extensions/apis/arm/fabric/v20231101/storage"
+	fileshares_customizations "github.com/highfivelabs/aso-extensions/apis/arm/fileshares/customizations"
+	fileshares_v20260601 "github.com/highfivelabs/aso-extensions/apis/arm/fileshares/v20260601"
+	fileshares_v20260601s "github.com/highfivelabs/aso-extensions/apis/arm/fileshares/v20260601/storage"
 	graphservices_customizations "github.com/highfivelabs/aso-extensions/apis/arm/graphservices/customizations"
 	graphservices_v20230413 "github.com/highfivelabs/aso-extensions/apis/arm/graphservices/v20230413"
 	graphservices_v20230413s "github.com/highfivelabs/aso-extensions/apis/arm/graphservices/v20230413/storage"
@@ -352,9 +355,15 @@ import (
 	storage_v20260601s "github.com/highfivelabs/aso-extensions/apis/arm/storage/v20260601/storage"
 	storage_v20260901 "github.com/highfivelabs/aso-extensions/apis/arm/storage/v20260901"
 	storage_v20260901s "github.com/highfivelabs/aso-extensions/apis/arm/storage/v20260901/storage"
+	storagecache_customizations "github.com/highfivelabs/aso-extensions/apis/arm/storagecache/customizations"
+	storagecache_v20260801 "github.com/highfivelabs/aso-extensions/apis/arm/storagecache/v20260801"
+	storagecache_v20260801s "github.com/highfivelabs/aso-extensions/apis/arm/storagecache/v20260801/storage"
 	storagediscovery_customizations "github.com/highfivelabs/aso-extensions/apis/arm/storagediscovery/customizations"
 	storagediscovery_v20250901 "github.com/highfivelabs/aso-extensions/apis/arm/storagediscovery/v20250901"
 	storagediscovery_v20250901s "github.com/highfivelabs/aso-extensions/apis/arm/storagediscovery/v20250901/storage"
+	storagemover_customizations "github.com/highfivelabs/aso-extensions/apis/arm/storagemover/customizations"
+	storagemover_v20260501 "github.com/highfivelabs/aso-extensions/apis/arm/storagemover/v20260501"
+	storagemover_v20260501s "github.com/highfivelabs/aso-extensions/apis/arm/storagemover/v20260501/storage"
 	storagesync_customizations "github.com/highfivelabs/aso-extensions/apis/arm/storagesync/customizations"
 	storagesync_v20251201 "github.com/highfivelabs/aso-extensions/apis/arm/storagesync/v20251201"
 	storagesync_v20251201s "github.com/highfivelabs/aso-extensions/apis/arm/storagesync/v20251201/storage"
@@ -3042,6 +3051,9 @@ func getKnownStorageTypes() []*registration.StorageType {
 	result = append(result, &registration.StorageType{Obj: new(eventhub_v20260101.NamespacesPrivateEndpointConnection)})
 	result = append(result, &registration.StorageType{Obj: new(eventhub_v20260101.NamespacesSchemaGroup)})
 	result = append(result, &registration.StorageType{Obj: new(fabric_v20231101.Capacity)})
+	result = append(result, &registration.StorageType{Obj: new(fileshares_v20260601.FileShare)})
+	result = append(result, &registration.StorageType{Obj: new(fileshares_v20260601.FileSharesFileShareSnapshot)})
+	result = append(result, &registration.StorageType{Obj: new(fileshares_v20260601.FileSharesPrivateEndpointConnection)})
 	result = append(result, &registration.StorageType{Obj: new(graphservices_v20230413.Account)})
 	result = append(result, &registration.StorageType{Obj: new(hardwaresecuritymodules_v20250331.CloudHsmCluster)})
 	result = append(result, &registration.StorageType{Obj: new(hardwaresecuritymodules_v20250331.CloudHsmClustersPrivateEndpointConnection)})
@@ -4472,7 +4484,18 @@ func getKnownStorageTypes() []*registration.StorageType {
 			},
 		},
 	})
+	result = append(result, &registration.StorageType{Obj: new(storagecache_v20260801.AmlFilesystem)})
+	result = append(result, &registration.StorageType{Obj: new(storagecache_v20260801.AmlFilesystemsAutoExportJob)})
+	result = append(result, &registration.StorageType{Obj: new(storagecache_v20260801.AmlFilesystemsAutoImportJob)})
+	result = append(result, &registration.StorageType{Obj: new(storagecache_v20260801.AmlFilesystemsExpansionJob)})
+	result = append(result, &registration.StorageType{Obj: new(storagecache_v20260801.AmlFilesystemsImportJob)})
 	result = append(result, &registration.StorageType{Obj: new(storagediscovery_v20250901.StorageDiscoveryWorkspace)})
+	result = append(result, &registration.StorageType{Obj: new(storagemover_v20260501.StorageMover)})
+	result = append(result, &registration.StorageType{Obj: new(storagemover_v20260501.StorageMoversAgent)})
+	result = append(result, &registration.StorageType{Obj: new(storagemover_v20260501.StorageMoversConnection)})
+	result = append(result, &registration.StorageType{Obj: new(storagemover_v20260501.StorageMoversEndpoint)})
+	result = append(result, &registration.StorageType{Obj: new(storagemover_v20260501.StorageMoversProject)})
+	result = append(result, &registration.StorageType{Obj: new(storagemover_v20260501.StorageMoversProjectsJobDefinition)})
 	result = append(result, &registration.StorageType{Obj: new(storagesync_v20251201.StorageSyncService)})
 	result = append(result, &registration.StorageType{Obj: new(storagesync_v20251201.StorageSyncServicesPrivateEndpointConnection)})
 	result = append(result, &registration.StorageType{Obj: new(storagesync_v20251201.StorageSyncServicesSyncGroup)})
@@ -6081,6 +6104,16 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(eventhub_v20260101s.NamespacesSchemaGroup)})
 	result = append(result, &registration.KnownType{Obj: new(fabric_v20231101.Capacity)})
 	result = append(result, &registration.KnownType{Obj: new(fabric_v20231101s.Capacity)})
+	result = append(
+		result,
+		&registration.KnownType{Obj: new(fileshares_v20260601.FileShare)},
+		&registration.KnownType{Obj: new(fileshares_v20260601.FileSharesFileShareSnapshot)},
+		&registration.KnownType{Obj: new(fileshares_v20260601.FileSharesPrivateEndpointConnection)})
+	result = append(
+		result,
+		&registration.KnownType{Obj: new(fileshares_v20260601s.FileShare)},
+		&registration.KnownType{Obj: new(fileshares_v20260601s.FileSharesFileShareSnapshot)},
+		&registration.KnownType{Obj: new(fileshares_v20260601s.FileSharesPrivateEndpointConnection)})
 	result = append(result, &registration.KnownType{Obj: new(graphservices_v20230413.Account)})
 	result = append(result, &registration.KnownType{Obj: new(graphservices_v20230413s.Account)})
 	result = append(
@@ -6933,8 +6966,38 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(storage_v20260601s.StorageAccountsStorageTaskAssignment)})
 	result = append(result, &registration.KnownType{Obj: new(storage_v20260901.StorageAccountsBlobAccessPointConfiguration)})
 	result = append(result, &registration.KnownType{Obj: new(storage_v20260901s.StorageAccountsBlobAccessPointConfiguration)})
+	result = append(
+		result,
+		&registration.KnownType{Obj: new(storagecache_v20260801.AmlFilesystem)},
+		&registration.KnownType{Obj: new(storagecache_v20260801.AmlFilesystemsAutoExportJob)},
+		&registration.KnownType{Obj: new(storagecache_v20260801.AmlFilesystemsAutoImportJob)},
+		&registration.KnownType{Obj: new(storagecache_v20260801.AmlFilesystemsExpansionJob)},
+		&registration.KnownType{Obj: new(storagecache_v20260801.AmlFilesystemsImportJob)})
+	result = append(
+		result,
+		&registration.KnownType{Obj: new(storagecache_v20260801s.AmlFilesystem)},
+		&registration.KnownType{Obj: new(storagecache_v20260801s.AmlFilesystemsAutoExportJob)},
+		&registration.KnownType{Obj: new(storagecache_v20260801s.AmlFilesystemsAutoImportJob)},
+		&registration.KnownType{Obj: new(storagecache_v20260801s.AmlFilesystemsExpansionJob)},
+		&registration.KnownType{Obj: new(storagecache_v20260801s.AmlFilesystemsImportJob)})
 	result = append(result, &registration.KnownType{Obj: new(storagediscovery_v20250901.StorageDiscoveryWorkspace)})
 	result = append(result, &registration.KnownType{Obj: new(storagediscovery_v20250901s.StorageDiscoveryWorkspace)})
+	result = append(
+		result,
+		&registration.KnownType{Obj: new(storagemover_v20260501.StorageMover)},
+		&registration.KnownType{Obj: new(storagemover_v20260501.StorageMoversAgent)},
+		&registration.KnownType{Obj: new(storagemover_v20260501.StorageMoversConnection)},
+		&registration.KnownType{Obj: new(storagemover_v20260501.StorageMoversEndpoint)},
+		&registration.KnownType{Obj: new(storagemover_v20260501.StorageMoversProject)},
+		&registration.KnownType{Obj: new(storagemover_v20260501.StorageMoversProjectsJobDefinition)})
+	result = append(
+		result,
+		&registration.KnownType{Obj: new(storagemover_v20260501s.StorageMover)},
+		&registration.KnownType{Obj: new(storagemover_v20260501s.StorageMoversAgent)},
+		&registration.KnownType{Obj: new(storagemover_v20260501s.StorageMoversConnection)},
+		&registration.KnownType{Obj: new(storagemover_v20260501s.StorageMoversEndpoint)},
+		&registration.KnownType{Obj: new(storagemover_v20260501s.StorageMoversProject)},
+		&registration.KnownType{Obj: new(storagemover_v20260501s.StorageMoversProjectsJobDefinition)})
 	result = append(
 		result,
 		&registration.KnownType{Obj: new(storagesync_v20251201.StorageSyncService)},
@@ -7250,6 +7313,8 @@ func createScheme() *runtime.Scheme {
 	_ = eventhub_v20260101s.AddToScheme(scheme)
 	_ = fabric_v20231101.AddToScheme(scheme)
 	_ = fabric_v20231101s.AddToScheme(scheme)
+	_ = fileshares_v20260601.AddToScheme(scheme)
+	_ = fileshares_v20260601s.AddToScheme(scheme)
 	_ = graphservices_v20230413.AddToScheme(scheme)
 	_ = graphservices_v20230413s.AddToScheme(scheme)
 	_ = hardwaresecuritymodules_v20250331.AddToScheme(scheme)
@@ -7404,8 +7469,12 @@ func createScheme() *runtime.Scheme {
 	_ = storage_v20260601s.AddToScheme(scheme)
 	_ = storage_v20260901.AddToScheme(scheme)
 	_ = storage_v20260901s.AddToScheme(scheme)
+	_ = storagecache_v20260801.AddToScheme(scheme)
+	_ = storagecache_v20260801s.AddToScheme(scheme)
 	_ = storagediscovery_v20250901.AddToScheme(scheme)
 	_ = storagediscovery_v20250901s.AddToScheme(scheme)
+	_ = storagemover_v20260501.AddToScheme(scheme)
+	_ = storagemover_v20260501s.AddToScheme(scheme)
 	_ = storagesync_v20251201.AddToScheme(scheme)
 	_ = storagesync_v20251201s.AddToScheme(scheme)
 	_ = subscription_v20211001.AddToScheme(scheme)
@@ -7811,6 +7880,9 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &eventhub_customizations.NamespacesPrivateEndpointConnectionExtension{})
 	result = append(result, &eventhub_customizations.NamespacesSchemaGroupExtension{})
 	result = append(result, &fabric_customizations.CapacityExtension{})
+	result = append(result, &fileshares_customizations.FileShareExtension{})
+	result = append(result, &fileshares_customizations.FileSharesFileShareSnapshotExtension{})
+	result = append(result, &fileshares_customizations.FileSharesPrivateEndpointConnectionExtension{})
 	result = append(result, &graphservices_customizations.AccountExtension{})
 	result = append(result, &hardwaresecuritymodules_customizations.CloudHsmClusterExtension{})
 	result = append(result, &hardwaresecuritymodules_customizations.CloudHsmClustersPrivateEndpointConnectionExtension{})
@@ -8200,7 +8272,18 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &storage_customizations.StorageAccountsObjectReplicationPolicyExtension{})
 	result = append(result, &storage_customizations.StorageAccountsPrivateEndpointConnectionExtension{})
 	result = append(result, &storage_customizations.StorageAccountsStorageTaskAssignmentExtension{})
+	result = append(result, &storagecache_customizations.AmlFilesystemExtension{})
+	result = append(result, &storagecache_customizations.AmlFilesystemsAutoExportJobExtension{})
+	result = append(result, &storagecache_customizations.AmlFilesystemsAutoImportJobExtension{})
+	result = append(result, &storagecache_customizations.AmlFilesystemsExpansionJobExtension{})
+	result = append(result, &storagecache_customizations.AmlFilesystemsImportJobExtension{})
 	result = append(result, &storagediscovery_customizations.StorageDiscoveryWorkspaceExtension{})
+	result = append(result, &storagemover_customizations.StorageMoverExtension{})
+	result = append(result, &storagemover_customizations.StorageMoversAgentExtension{})
+	result = append(result, &storagemover_customizations.StorageMoversConnectionExtension{})
+	result = append(result, &storagemover_customizations.StorageMoversEndpointExtension{})
+	result = append(result, &storagemover_customizations.StorageMoversProjectExtension{})
+	result = append(result, &storagemover_customizations.StorageMoversProjectsJobDefinitionExtension{})
 	result = append(result, &storagesync_customizations.StorageSyncServiceExtension{})
 	result = append(result, &storagesync_customizations.StorageSyncServicesPrivateEndpointConnectionExtension{})
 	result = append(result, &storagesync_customizations.StorageSyncServicesSyncGroupExtension{})
