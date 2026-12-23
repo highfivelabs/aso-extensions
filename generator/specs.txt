@@ -185,3 +185,5 @@ specification/storageimportexport
 specification/developerhub
 specification/fluidrelay
 specification/baremetalinfrastructure
+specification/securityandcompliance
+specification/billing

@@ -1,0 +1,51 @@
+# Private links for Microsoft Purview and Microsoft 365 compliance
+# (Microsoft.SecurityAndCompliance, 2021-03-08, the newest stable version): a
+# private link service for each portal or API, and its private endpoint
+# connections. Azure Service Operator has none of it (docs/plan.md f141). Owned by
+# a resource group and our private link services.
+typeFilters:
+  - action: include
+    group: securityandcompliance
+    version: v20210308
+    because: the newest stable version
+  - action: prune
+    group: securityandcompliance
+    because: every other version is left alone
+groupModelConfiguration:
+  2021-03-08:
+    PrivateLinkServicesForEDMUpload:
+      $exportAs: PrivateLinkServicesForEDMUpload
+      $supportedFrom: v0.1.0
+    PrivateLinkServicesForEDMUpload_PrivateEndpointConnection:
+      $exportAs: PrivateLinkServicesForEDMUploadPrivateEndpointConnection
+      $supportedFrom: v0.1.0
+    PrivateLinkServicesForM365ComplianceCenter:
+      $exportAs: PrivateLinkServicesForM365ComplianceCenter
+      $supportedFrom: v0.1.0
+    PrivateLinkServicesForM365ComplianceCenter_PrivateEndpointConnection:
+      $exportAs: PrivateLinkServicesForM365ComplianceCenterPrivateEndpointConnection
+      $supportedFrom: v0.1.0
+    PrivateLinkServicesForM365SecurityCenter:
+      $exportAs: PrivateLinkServicesForM365SecurityCenter
+      $supportedFrom: v0.1.0
+    PrivateLinkServicesForM365SecurityCenter_PrivateEndpointConnection:
+      $exportAs: PrivateLinkServicesForM365SecurityCenterPrivateEndpointConnection
+      $supportedFrom: v0.1.0
+    PrivateLinkServicesForMIPPolicySync:
+      $exportAs: PrivateLinkServicesForMIPPolicySync
+      $supportedFrom: v0.1.0
+    PrivateLinkServicesForMIPPolicySync_PrivateEndpointConnection:
+      $exportAs: PrivateLinkServicesForMIPPolicySyncPrivateEndpointConnection
+      $supportedFrom: v0.1.0
+    PrivateLinkServicesForO365ManagementActivityAPI:
+      $exportAs: PrivateLinkServicesForO365ManagementActivityAPI
+      $supportedFrom: v0.1.0
+    PrivateLinkServicesForO365ManagementActivityAPI_PrivateEndpointConnection:
+      $exportAs: PrivateLinkServicesForO365ManagementActivityAPIPrivateEndpointConnection
+      $supportedFrom: v0.1.0
+    PrivateLinkServicesForSCCPowershell:
+      $exportAs: PrivateLinkServicesForSCCPowershell
+      $supportedFrom: v0.1.0
+    PrivateLinkServicesForSCCPowershell_PrivateEndpointConnection:
+      $exportAs: PrivateLinkServicesForSCCPowershellPrivateEndpointConnection
+      $supportedFrom: v0.1.0

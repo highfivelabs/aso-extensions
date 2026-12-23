@@ -1,0 +1,35 @@
+# Azure billing (Microsoft.Billing, 2024-04-01, the newest stable version):
+# associated tenants, billing profiles and their invoice sections, and role
+# assignments. Azure Service Operator has none of it (docs/plan.md f141). A
+# billing account, a department and an enrollment account are no kinds.
+#
+# Not here: policies, transfers, billing requests and subscription aliases, which
+# have no DELETE.
+typeFilters:
+  - action: include
+    group: billing
+    version: v20240401
+    because: the newest stable version
+  - action: prune
+    group: billing
+    because: every other version is left alone
+groupModelConfiguration:
+  2024-04-01:
+    BillingAccounts_AssociatedTenant:
+      $exportAs: BillingAccountsAssociatedTenant
+      $supportedFrom: v0.1.0
+    BillingAccounts_BillingProfile:
+      $exportAs: BillingAccountsBillingProfile
+      $supportedFrom: v0.1.0
+    BillingAccounts_BillingProfiles_InvoiceSection:
+      $exportAs: BillingAccountsBillingProfilesInvoiceSection
+      $supportedFrom: v0.1.0
+    BillingAccounts_BillingRoleAssignment:
+      $exportAs: BillingAccountsBillingRoleAssignment
+      $supportedFrom: v0.1.0
+    BillingAccounts_Departments_BillingRoleAssignment:
+      $exportAs: BillingAccountsDepartmentsBillingRoleAssignment
+      $supportedFrom: v0.1.0
+    BillingAccounts_EnrollmentAccounts_BillingRoleAssignment:
+      $exportAs: BillingAccountsEnrollmentAccountsBillingRoleAssignment
+      $supportedFrom: v0.1.0
