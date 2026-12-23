@@ -1,0 +1,37 @@
+diff --git a/v2/tools/generator/internal/astmodel/identifier_factory.go b/v2/tools/generator/internal/astmodel/identifier_factory.go
+index e8c1705..dfdad07 100644
+--- a/v2/tools/generator/internal/astmodel/identifier_factory.go
++++ b/v2/tools/generator/internal/astmodel/identifier_factory.go
+@@ -248,9 +248,10 @@ func (factory *identifierFactory) CreateReceiver(name string) string {
+ 				base = words[i] + base
+ 			}
+ 		}
+-	} else if forbiddenReceiverNames.Contains(strings.ToLower(base)) {
++	} else if isForbiddenReceiverName(strings.ToLower(base)) {
+ 		// Modified by High Five Labs: a type named after one of those packages alone (Azure Local's Storage) has no word
+-		// before it to add, so it takes one after.
++		// before it to add, so it takes one after. So does one named after anything else a receiver may not be called
++		// (Azure Arc's Schema, whose receiver hid the schema package its methods use).
+ 		base += "Value"
+ 	}
+ 
+diff --git a/v2/tools/generator/internal/astmodel/identifier_factory_test.go b/v2/tools/generator/internal/astmodel/identifier_factory_test.go
+index 86b9ba2..99c1975 100644
+--- a/v2/tools/generator/internal/astmodel/identifier_factory_test.go
++++ b/v2/tools/generator/internal/astmodel/identifier_factory_test.go
+@@ -273,3 +273,15 @@ func Test_CreateReceiver_NotParameter_ReturnsQualifiedName(t *testing.T) {
+ 		})
+ 	}
+ }
++
++// Modified by High Five Labs: with ASO_GENERATOR_RECEIVER_NOT_PARAMETER set, a
++// type of one word that a receiver may not be called takes a word after it.
++func Test_CreateReceiver_GivenForbiddenSingleWord_AddsWord(t *testing.T) {
++	t.Setenv("ASO_GENERATOR_RECEIVER_NOT_PARAMETER", "1")
++	g := NewGomegaWithT(t)
++	factory := NewIdentifierFactory()
++	g.Expect(factory.CreateReceiver("Schema")).To(Equal("schemaValue"))
++	g.Expect(factory.CreateReceiver("Schema" + StatusSuffix)).To(Equal("schemaValue"))
++	g.Expect(factory.CreateReceiver("Service_Apis_Schema")).To(Equal("apisSchema"))
++	g.Expect(factory.CreateReceiver("Site")).To(Equal("site"))
++}

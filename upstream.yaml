@@ -73,6 +73,7 @@ patches:
   - {file: patches/azure-service-operator/0070-generator-receiver-single-word.patch, pin: azure-service-operator, upstream_candidate: "yes"}
   - {file: patches/azure-service-operator/0071-generator-any-scope-parameter.patch, pin: azure-service-operator, upstream_candidate: "yes"}
   - {file: patches/azure-service-operator/0072-generator-owner-of-singular-name.patch, pin: azure-service-operator, upstream_candidate: "yes"}
+  - {file: patches/azure-service-operator/0074-generator-receiver-any-single-word.patch, pin: azure-service-operator, upstream_candidate: "yes"}
   - {file: patches/azure-service-operator/0076-generator-enum-variants.patch, pin: azure-service-operator, upstream_candidate: "yes"}
   - {file: patches/azure-service-operator/0077-generator-optional-secret-map.patch, pin: azure-service-operator, upstream_candidate: "yes"}
 
