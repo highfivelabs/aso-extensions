@@ -1,0 +1,881 @@
+---
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  annotations:
+    controller-gen.kubebuilder.io/version: v0.19.0
+  name: sqlserverinstancesavailabilitygroups.azurearcdata.azure.hfl.dev
+spec:
+  group: azurearcdata.azure.hfl.dev
+  names:
+    categories:
+    - azure
+    - azurearcdata
+    kind: SqlServerInstancesAvailabilityGroup
+    listKind: SqlServerInstancesAvailabilityGroupList
+    plural: sqlserverinstancesavailabilitygroups
+    singular: sqlserverinstancesavailabilitygroup
+  scope: Namespaced
+  versions:
+  - additionalPrinterColumns:
+    - jsonPath: .status.conditions[?(@.type=='Ready')].status
+      name: Ready
+      type: string
+    - jsonPath: .status.conditions[?(@.type=='Ready')].severity
+      name: Severity
+      type: string
+    - jsonPath: .status.conditions[?(@.type=='Ready')].reason
+      name: Reason
+      type: string
+    - jsonPath: .status.conditions[?(@.type=='Ready')].message
+      name: Message
+      type: string
+    name: v20260101
+    schema:
+      openAPIV3Schema:
+        description: |-
+          Generator information:
+          - Generated from: /azurearcdata/resource-manager/Microsoft.AzureArcData/AzureArcData/stable/2026-01-01/sqlServerAvailabilityGroups.json
+          - ARM URI: /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureArcData/sqlServerInstances/{sqlServerInstanceName}/availabilityGroups/{availabilityGroupName}
+        properties:
+          apiVersion:
+            description: |-
+              APIVersion defines the versioned schema of this representation of an object.
+              Servers should convert recognized schemas to the latest internal value, and
+              may reject unrecognized values.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
+            type: string
+          kind:
+            description: |-
+              Kind is a string value representing the REST resource this object represents.
+              Servers may infer this from the endpoint the client submits requests to.
+              Cannot be updated.
+              In CamelCase.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
+            type: string
+          metadata:
+            type: object
+          spec:
+            properties:
+              azureName:
+                description: |-
+                  AzureName: The name of the resource in Azure. This is often the same as the name of the resource in Kubernetes but it
+                  doesn't have to be.
+                type: string
+              location:
+                description: 'Location: The geo-location where the resource lives'
+                type: string
+              operatorSpec:
+                description: |-
+                  OperatorSpec: The specification for configuring operator behavior. This field is interpreted by the operator and not
+                  passed directly to Azure
+                properties:
+                  configMapExpressions:
+                    description: 'ConfigMapExpressions: configures where to place
+                      operator written dynamic ConfigMaps (created with CEL expressions).'
+                    items:
+                      description: |-
+                        DestinationExpression is a CEL expression and a destination to store the result in. The destination may
+                        be a secret or a configmap. The value of the expression is stored at the specified location in
+                        the destination.
+                      properties:
+                        annotations:
+                          additionalProperties:
+                            type: string
+                          description: Annotations is an optional set of annotations
+                            to apply to the destination resource.
+                          type: object
+                        key:
+                          description: |-
+                            Key is the key in the ConfigMap or Secret being written to. If the CEL expression in Value returns a string
+                            this is required to identify what key to write to. If the CEL expression in Value returns a map[string]string
+                            Key must not be set, instead the keys written will be determined dynamically based on the keys of the resulting
+                            map[string]string.
+                          type: string
+                        labels:
+                          additionalProperties:
+                            type: string
+                          description: Labels is an optional set of labels to apply
+                            to the destination resource.
+                          type: object
+                        name:
+                          description: |-
+                            Name is the name of the Kubernetes configmap or secret to write to.
+                            The configmap or secret will be created in the same namespace as the resource.
+                          type: string
+                        value:
+                          description: |-
+                            Value is a CEL expression. The CEL expression may return a string or a map[string]string. For more information
+                            on CEL in ASO see https://azure.github.io/azure-service-operator/guide/expressions/
+                          type: string
+                      required:
+                      - name
+                      - value
+                      type: object
+                    type: array
+                  secretExpressions:
+                    description: 'SecretExpressions: configures where to place operator
+                      written dynamic secrets (created with CEL expressions).'
+                    items:
+                      description: |-
+                        DestinationExpression is a CEL expression and a destination to store the result in. The destination may
+                        be a secret or a configmap. The value of the expression is stored at the specified location in
+                        the destination.
+                      properties:
+                        annotations:
+                          additionalProperties:
+                            type: string
+                          description: Annotations is an optional set of annotations
+                            to apply to the destination resource.
+                          type: object
+                        key:
+                          description: |-
+                            Key is the key in the ConfigMap or Secret being written to. If the CEL expression in Value returns a string
+                            this is required to identify what key to write to. If the CEL expression in Value returns a map[string]string
+                            Key must not be set, instead the keys written will be determined dynamically based on the keys of the resulting
+                            map[string]string.
+                          type: string
+                        labels:
+                          additionalProperties:
+                            type: string
+                          description: Labels is an optional set of labels to apply
+                            to the destination resource.
+                          type: object
+                        name:
+                          description: |-
+                            Name is the name of the Kubernetes configmap or secret to write to.
+                            The configmap or secret will be created in the same namespace as the resource.
+                          type: string
+                        value:
+                          description: |-
+                            Value is a CEL expression. The CEL expression may return a string or a map[string]string. For more information
+                            on CEL in ASO see https://azure.github.io/azure-service-operator/guide/expressions/
+                          type: string
+                      required:
+                      - name
+                      - value
+                      type: object
+                    type: array
+                type: object
+              owner:
+                description: |-
+                  Owner: The owner of the resource. The owner controls where the resource goes when it is deployed. The owner also
+                  controls the resources lifecycle. When the owner is deleted the resource will also be deleted. Owner is expected to be a
+                  reference to a azurearcdata.azure.hfl.dev/SqlServerInstance resource
+                properties:
+                  armId:
+                    pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                    type: string
+                  name:
+                    description: This is the name of the Kubernetes resource to reference.
+                    type: string
+                type: object
+                x-kubernetes-validations:
+                - message: set exactly one of name and armId
+                  rule: has(self.name) != has(self.armId)
+              properties:
+                description: 'Properties: Properties of Arc Sql Server availability
+                  group'
+                properties:
+                  databases:
+                    description: 'Databases: A list of Availability Group Database
+                      Replicas.'
+                    properties:
+                      value:
+                        description: 'Value: Array of Availability Group Database
+                          Replicas.'
+                        items:
+                          description: The properties of Arc Sql availability group
+                            database replica resource
+                          properties:
+                            databaseName:
+                              description: 'DatabaseName: the database name.'
+                              type: string
+                          type: object
+                        type: array
+                    type: object
+                  info:
+                    description: 'Info: Availability Group Info'
+                    properties:
+                      basicFeatures:
+                        description: 'BasicFeatures: Specifies whether this is a basic
+                          availability group.'
+                        type: boolean
+                      dbFailover:
+                        description: 'DbFailover: Specifies whether the availability
+                          group supports failover for database health conditions.'
+                        type: boolean
+                      dtcSupport:
+                        description: 'DtcSupport: Specifies whether DTC support has
+                          been enabled for this availability group.'
+                        type: boolean
+                      failureConditionLevel:
+                        description: 'FailureConditionLevel: User-defined failure
+                          condition level under which an automatic failover must be
+                          triggered.'
+                        type: integer
+                      healthCheckTimeout:
+                        description: |-
+                          HealthCheckTimeout: Wait time (in milliseconds) for the sp_server_diagnostics system stored procedure to return
+                          server-health information, before the server instance is assumed to be slow or not responding.
+                        type: integer
+                      isContained:
+                        description: 'IsContained: SQL Server availability group contained
+                          system databases.'
+                        type: boolean
+                      isDistributed:
+                        description: 'IsDistributed: Specifies whether this is a distributed
+                          availability group.'
+                        type: boolean
+                      listener:
+                        description: 'Listener: The listener for the sql server availability
+                          group'
+                        properties:
+                          dnsName:
+                            description: 'DnsName: the DNS name for the listener.'
+                            type: string
+                          ipV4AddressesAndMasks:
+                            description: 'IpV4AddressesAndMasks: IP V4 Addresses and
+                              masks for the listener.'
+                            items:
+                              properties:
+                                ipAddress:
+                                  description: 'IpAddress: IPV4 address'
+                                  type: string
+                                mask:
+                                  description: 'Mask: IPV4 netmask'
+                                  type: string
+                              type: object
+                            type: array
+                          ipV6Addresses:
+                            description: 'IpV6Addresses: IP V6 Addresses for the listener'
+                            items:
+                              type: string
+                            type: array
+                          port:
+                            description: 'Port: Network port for the listener. Default
+                              is 1433.'
+                            type: integer
+                        type: object
+                      requiredSynchronizedSecondariesToCommit:
+                        description: |-
+                          RequiredSynchronizedSecondariesToCommit: The number of secondary replicas that must be in a synchronized state for a
+                          commit to complete.
+                        type: integer
+                    type: object
+                  replicas:
+                    description: 'Replicas: A list of Availability Group Replicas.'
+                    properties:
+                      value:
+                        description: 'Value: Array of Availability Group Replicas.'
+                        items:
+                          description: The properties of Arc Sql availability group
+                            replica resource
+                          properties:
+                            configure:
+                              description: 'Configure: null'
+                              properties:
+                                availabilityMode:
+                                  description: 'AvailabilityMode: Property that determines
+                                    whether a given availability replica can run in
+                                    synchronous-commit mode'
+                                  enum:
+                                  - ASYNCHRONOUS_COMMIT
+                                  - SYNCHRONOUS_COMMIT
+                                  type: string
+                                backupPriority:
+                                  description: |-
+                                    BackupPriority: Represents the user-specified priority for performing backups on this replica relative to the other
+                                    replicas in the same availability group.
+                                  type: integer
+                                certificateName:
+                                  description: |-
+                                    CertificateName: Name of certificate to use for authentication. Required if any CERTIFICATE authentication modes are
+                                    specified.
+                                  type: string
+                                endpointAuthenticationMode:
+                                  description: 'EndpointAuthenticationMode: Permitted
+                                    authentication modes for the mirroring endpoint.'
+                                  enum:
+                                  - Certificate
+                                  - Certificate_Windows_Kerberos
+                                  - Certificate_Windows_NTLM
+                                  - Certificate_Windows_Negotiate
+                                  - Windows_Kerberos
+                                  - Windows_Kerberos_Certificate
+                                  - Windows_NTLM
+                                  - Windows_NTLM_Certificate
+                                  - Windows_Negotiate
+                                  - Windows_Negotiate_Certificate
+                                  type: string
+                                endpointConnectLogin:
+                                  description: 'EndpointConnectLogin: The login which
+                                    will connect to the mirroring endpoint.'
+                                  type: string
+                                endpointName:
+                                  description: 'EndpointName: Name of the mirroring
+                                    endpoint URL'
+                                  type: string
+                                endpointUrl:
+                                  description: 'EndpointUrl: Mirroring endpoint URL
+                                    of availability group replica'
+                                  type: string
+                                failoverMode:
+                                  description: 'FailoverMode: Property to set the
+                                    failover mode of the availability group replica'
+                                  enum:
+                                  - AUTOMATIC
+                                  - EXTERNAL
+                                  - MANUAL
+                                  - NONE
+                                  type: string
+                                primaryAllowConnections:
+                                  description: |-
+                                    PrimaryAllowConnections: Whether the primary replica should allow all connections or only READ_WRITE connections
+                                    (disallowing ReadOnly connections)
+                                  enum:
+                                  - ALL
+                                  - READ_WRITE
+                                  type: string
+                                readOnlyRoutingUrl:
+                                  description: 'ReadOnlyRoutingUrl: Connectivity endpoint
+                                    (URL) of the read only availability replica.'
+                                  type: string
+                                readWriteRoutingUrl:
+                                  description: 'ReadWriteRoutingUrl: Connectivity
+                                    endpoint (URL) of the read write availability
+                                    replica.'
+                                  type: string
+                                secondaryAllowConnections:
+                                  description: |-
+                                    SecondaryAllowConnections: Whether the secondary replica should allow all connections, no connections, or only ReadOnly
+                                    connections.
+                                  enum:
+                                  - ALL
+                                  - "NO"
+                                  - READ_ONLY
+                                  type: string
+                                seedingMode:
+                                  description: |-
+                                    SeedingMode: Specifies how the secondary replica will be initially seeded. AUTOMATIC enables direct seeding. This method
+                                    will seed the secondary replica over the network. This method does not require you to backup and restore a copy of the
+                                    primary database on the replica. MANUAL specifies manual seeding (default). This method requires you to create a backup
+                                    of the database on the primary replica and manually restore that backup on the secondary replica.
+                                  enum:
+                                  - AUTOMATIC
+                                  - MANUAL
+                                  type: string
+                                sessionTimeout:
+                                  description: 'SessionTimeout: The time-out period
+                                    of availability group session replica, in seconds.'
+                                  type: integer
+                              type: object
+                            replicaName:
+                              description: 'ReplicaName: The replica name.'
+                              type: string
+                            replicaResourceReference:
+                              description: |-
+                                ReplicaResourceReference: Resource id of this replica. This is required for a distributed availability group, in which
+                                case it describes the location of the availability group that hosts one replica in the DAG. In a non-distributed
+                                availability group this field is optional but can be used to store the Azure resource id for AG.
+                              properties:
+                                armId:
+                                  description: |-
+                                    ARMID is a string of the form /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}.
+                                    The /resourcegroups/{resourceGroupName} bit is optional as some resources are scoped at the subscription level
+                                    ARMID is mutually exclusive with Group, Kind, Namespace and Name.
+                                  pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                                  type: string
+                                group:
+                                  description: Group is the Kubernetes group of the
+                                    resource.
+                                  type: string
+                                kind:
+                                  description: Kind is the Kubernetes kind of the
+                                    resource.
+                                  type: string
+                                name:
+                                  description: Name is the Kubernetes name of the
+                                    resource.
+                                  type: string
+                              type: object
+                          type: object
+                        type: array
+                    type: object
+                type: object
+              tags:
+                additionalProperties:
+                  type: string
+                description: 'Tags: Resource tags.'
+                type: object
+            required:
+            - location
+            - owner
+            - properties
+            type: object
+          status:
+            properties:
+              conditions:
+                description: 'Conditions: The observed state of the resource'
+                items:
+                  description: Condition defines an extension to status (an observation)
+                    of a resource
+                  properties:
+                    lastTransitionTime:
+                      description: LastTransitionTime is the last time the condition
+                        transitioned from one status to another.
+                      format: date-time
+                      type: string
+                    message:
+                      description: Message is a human readable message indicating
+                        details about the transition. This field may be empty.
+                      type: string
+                    observedGeneration:
+                      description: |-
+                        ObservedGeneration is the .metadata.generation that the condition was set based upon. For instance, if
+                        .metadata.generation is currently 12, but the .status.condition[x].observedGeneration is 9, the condition is out of date
+                        with respect to the current state of the instance.
+                      format: int64
+                      type: integer
+                    reason:
+                      description: |-
+                        Reason for the condition's last transition.
+                        Reasons are upper CamelCase (PascalCase) with no spaces. A reason is always provided, this field will not be empty.
+                      type: string
+                    severity:
+                      description: |-
+                        Severity with which to treat failures of this type of condition.
+                        For conditions which have positive polarity (Status == True is their normal/healthy state), this will be omitted when Status == True
+                        For conditions which have negative polarity (Status == False is their normal/healthy state), this will be omitted when Status == False.
+                        This is omitted in all cases when Status == Unknown
+                      type: string
+                    status:
+                      description: Status of the condition, one of True, False, or
+                        Unknown.
+                      type: string
+                    type:
+                      description: Type of condition.
+                      type: string
+                  required:
+                  - lastTransitionTime
+                  - reason
+                  - status
+                  - type
+                  type: object
+                type: array
+              id:
+                description: |-
+                  Id: Fully qualified resource ID for the resource. Ex -
+                  /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}
+                type: string
+              location:
+                description: 'Location: The geo-location where the resource lives'
+                type: string
+              name:
+                description: 'Name: The name of the resource'
+                type: string
+              properties:
+                description: 'Properties: Properties of Arc Sql Server availability
+                  group'
+                properties:
+                  availabilityGroupId:
+                    description: 'AvailabilityGroupId: ID GUID of the availability
+                      group.'
+                    type: string
+                  collectionTimestamp:
+                    description: 'CollectionTimestamp: Timestamp for when the data
+                      was collected from the client machine.'
+                    type: string
+                  databases:
+                    description: 'Databases: A list of Availability Group Database
+                      Replicas.'
+                    properties:
+                      nextLink:
+                        description: 'NextLink: Link to retrieve next page of results.'
+                        type: string
+                      value:
+                        description: 'Value: Array of Availability Group Database
+                          Replicas.'
+                        items:
+                          description: The properties of Arc Sql availability group
+                            database replica resource
+                          properties:
+                            databaseName:
+                              description: 'DatabaseName: the database name.'
+                              type: string
+                            databaseStateDescription:
+                              description: 'DatabaseStateDescription: Description
+                                of the database state of the availability replica.'
+                              type: string
+                            isCommitParticipant:
+                              description: 'IsCommitParticipant: Whether this replica
+                                is transaction committer.'
+                              type: boolean
+                            isLocal:
+                              description: 'IsLocal: Whether the availability database
+                                is local.'
+                              type: boolean
+                            isPrimaryReplica:
+                              description: 'IsPrimaryReplica: Returns 1 if the replica
+                                is primary, or 0 if it is a secondary replica.'
+                              type: boolean
+                            isSuspended:
+                              description: 'IsSuspended: Whether this data movement
+                                is suspended.'
+                              type: boolean
+                            replicaName:
+                              description: 'ReplicaName: the database replica name.'
+                              type: string
+                            suspendReasonDescription:
+                              description: 'SuspendReasonDescription: Description
+                                of the database suspended state reason.'
+                              type: string
+                            synchronizationHealthDescription:
+                              description: 'SynchronizationHealthDescription: Description
+                                of the health of database.'
+                              type: string
+                            synchronizationStateDescription:
+                              description: 'SynchronizationStateDescription: Description
+                                of the data-movement state.'
+                              type: string
+                          type: object
+                        type: array
+                    type: object
+                  info:
+                    description: 'Info: Availability Group Info'
+                    properties:
+                      automatedBackupPreferenceDescription:
+                        description: |-
+                          AutomatedBackupPreferenceDescription: Preferred location for performing backups on the availability databases in this
+                          availability group.
+                        type: string
+                      basicFeatures:
+                        description: 'BasicFeatures: Specifies whether this is a basic
+                          availability group.'
+                        type: boolean
+                      clusterTypeDescription:
+                        description: 'ClusterTypeDescription: SQL Server availability
+                          group cluster type description'
+                        type: string
+                      dbFailover:
+                        description: 'DbFailover: Specifies whether the availability
+                          group supports failover for database health conditions.'
+                        type: boolean
+                      dtcSupport:
+                        description: 'DtcSupport: Specifies whether DTC support has
+                          been enabled for this availability group.'
+                        type: boolean
+                      failureConditionLevel:
+                        description: 'FailureConditionLevel: User-defined failure
+                          condition level under which an automatic failover must be
+                          triggered.'
+                        type: integer
+                      healthCheckTimeout:
+                        description: |-
+                          HealthCheckTimeout: Wait time (in milliseconds) for the sp_server_diagnostics system stored procedure to return
+                          server-health information, before the server instance is assumed to be slow or not responding.
+                        type: integer
+                      isContained:
+                        description: 'IsContained: SQL Server availability group contained
+                          system databases.'
+                        type: boolean
+                      isDistributed:
+                        description: 'IsDistributed: Specifies whether this is a distributed
+                          availability group.'
+                        type: boolean
+                      listener:
+                        description: 'Listener: The listener for the sql server availability
+                          group'
+                        properties:
+                          dnsName:
+                            description: 'DnsName: the DNS name for the listener.'
+                            type: string
+                          ipV4AddressesAndMasks:
+                            description: 'IpV4AddressesAndMasks: IP V4 Addresses and
+                              masks for the listener.'
+                            items:
+                              properties:
+                                ipAddress:
+                                  description: 'IpAddress: IPV4 address'
+                                  type: string
+                                mask:
+                                  description: 'Mask: IPV4 netmask'
+                                  type: string
+                              type: object
+                            type: array
+                          ipV6Addresses:
+                            description: 'IpV6Addresses: IP V6 Addresses for the listener'
+                            items:
+                              type: string
+                            type: array
+                          port:
+                            description: 'Port: Network port for the listener. Default
+                              is 1433.'
+                            type: integer
+                        type: object
+                      primaryRecoveryHealthDescription:
+                        description: 'PrimaryRecoveryHealthDescription: Indicates
+                          the recovery health of the primary replica.'
+                        type: string
+                      primaryReplica:
+                        description: 'PrimaryReplica: Name of the server instance
+                          that is hosting the current primary replica.'
+                        type: string
+                      replicationPartnerType:
+                        type: string
+                      requiredSynchronizedSecondariesToCommit:
+                        description: |-
+                          RequiredSynchronizedSecondariesToCommit: The number of secondary replicas that must be in a synchronized state for a
+                          commit to complete.
+                        type: integer
+                      secondaryRecoveryHealthDescription:
+                        description: 'SecondaryRecoveryHealthDescription: Indicates
+                          the recovery health of a secondary replica.'
+                        type: string
+                      synchronizationHealthDescription:
+                        description: |-
+                          SynchronizationHealthDescription: Reflects a roll-up of the synchronization health of all availability replicas in the
+                          availability group.
+                        type: string
+                      version:
+                        description: 'Version: SQL Server availability group current
+                          version.'
+                        type: integer
+                    type: object
+                  instanceName:
+                    description: 'InstanceName: the SQL Server Instance name.'
+                    type: string
+                  provisioningState:
+                    description: 'ProvisioningState: The provisioning state of the
+                      Arc-enabled SQL Server availability group resource.'
+                    type: string
+                  replicas:
+                    description: 'Replicas: A list of Availability Group Replicas.'
+                    properties:
+                      nextLink:
+                        description: 'NextLink: Link to retrieve next page of results.'
+                        type: string
+                      value:
+                        description: 'Value: Array of Availability Group Replicas.'
+                        items:
+                          description: The properties of Arc Sql availability group
+                            replica resource
+                          properties:
+                            configure:
+                              description: 'Configure: null'
+                              properties:
+                                availabilityMode:
+                                  description: 'AvailabilityMode: Property that determines
+                                    whether a given availability replica can run in
+                                    synchronous-commit mode'
+                                  type: string
+                                availabilityModeDescription:
+                                  description: 'AvailabilityModeDescription: The Availability
+                                    Synchronization mode of the availability group
+                                    replica.'
+                                  type: string
+                                backupPriority:
+                                  description: |-
+                                    BackupPriority: Represents the user-specified priority for performing backups on this replica relative to the other
+                                    replicas in the same availability group.
+                                  type: integer
+                                certificateName:
+                                  description: |-
+                                    CertificateName: Name of certificate to use for authentication. Required if any CERTIFICATE authentication modes are
+                                    specified.
+                                  type: string
+                                endpointAuthenticationMode:
+                                  description: 'EndpointAuthenticationMode: Permitted
+                                    authentication modes for the mirroring endpoint.'
+                                  type: string
+                                endpointConnectLogin:
+                                  description: 'EndpointConnectLogin: The login which
+                                    will connect to the mirroring endpoint.'
+                                  type: string
+                                endpointName:
+                                  description: 'EndpointName: Name of the mirroring
+                                    endpoint URL'
+                                  type: string
+                                endpointUrl:
+                                  description: 'EndpointUrl: Mirroring endpoint URL
+                                    of availability group replica'
+                                  type: string
+                                failoverMode:
+                                  description: 'FailoverMode: Property to set the
+                                    failover mode of the availability group replica'
+                                  type: string
+                                failoverModeDescription:
+                                  description: 'FailoverModeDescription: The failover
+                                    mode of the availability group replica.'
+                                  type: string
+                                primaryAllowConnections:
+                                  description: |-
+                                    PrimaryAllowConnections: Whether the primary replica should allow all connections or only READ_WRITE connections
+                                    (disallowing ReadOnly connections)
+                                  type: string
+                                primaryRoleAllowConnectionsDescription:
+                                  description: 'PrimaryRoleAllowConnectionsDescription:
+                                    Whether the availability allows all connections
+                                    or only read-write connections.'
+                                  type: string
+                                readOnlyRoutingUrl:
+                                  description: 'ReadOnlyRoutingUrl: Connectivity endpoint
+                                    (URL) of the read only availability replica.'
+                                  type: string
+                                readWriteRoutingUrl:
+                                  description: 'ReadWriteRoutingUrl: Connectivity
+                                    endpoint (URL) of the read write availability
+                                    replica.'
+                                  type: string
+                                replicaCreateDate:
+                                  description: 'ReplicaCreateDate: Date that the replica
+                                    was created.'
+                                  type: string
+                                replicaModifyDate:
+                                  description: 'ReplicaModifyDate: Date that the replica
+                                    was modified.'
+                                  type: string
+                                secondaryAllowConnections:
+                                  description: |-
+                                    SecondaryAllowConnections: Whether the secondary replica should allow all connections, no connections, or only ReadOnly
+                                    connections.
+                                  type: string
+                                secondaryRoleAllowConnectionsDescription:
+                                  description: |-
+                                    SecondaryRoleAllowConnectionsDescription: Whether an availability replica that is performing the secondary role (that
+                                    is, a secondary replica) can accept connections from clients.
+                                  type: string
+                                seedingMode:
+                                  description: |-
+                                    SeedingMode: Specifies how the secondary replica will be initially seeded. AUTOMATIC enables direct seeding. This method
+                                    will seed the secondary replica over the network. This method does not require you to backup and restore a copy of the
+                                    primary database on the replica. MANUAL specifies manual seeding (default). This method requires you to create a backup
+                                    of the database on the primary replica and manually restore that backup on the secondary replica.
+                                  type: string
+                                seedingModeDescription:
+                                  description: 'SeedingModeDescription: Describes
+                                    seeding mode.'
+                                  type: string
+                                sessionTimeout:
+                                  description: 'SessionTimeout: The time-out period
+                                    of availability group session replica, in seconds.'
+                                  type: integer
+                              type: object
+                            replicaId:
+                              description: 'ReplicaId: ID GUID of the availability
+                                group.'
+                              type: string
+                            replicaName:
+                              description: 'ReplicaName: The replica name.'
+                              type: string
+                            replicaResourceId:
+                              description: |-
+                                ReplicaResourceId: Resource id of this replica. This is required for a distributed availability group, in which case it
+                                describes the location of the availability group that hosts one replica in the DAG. In a non-distributed availability
+                                group this field is optional but can be used to store the Azure resource id for AG.
+                              type: string
+                            state:
+                              description: 'State: null'
+                              properties:
+                                availabilityGroupReplicaRole:
+                                  description: 'AvailabilityGroupReplicaRole: Current
+                                    Always On availability groups role of the availability
+                                    group replica.'
+                                  type: string
+                                connectedStateDescription:
+                                  description: 'ConnectedStateDescription: Whether
+                                    a secondary replica is currently connected to
+                                    the primary replica.'
+                                  type: string
+                                lastConnectErrorDescription:
+                                  description: 'LastConnectErrorDescription: Text
+                                    description of the last connection error of the
+                                    availability group replica.'
+                                  type: string
+                                lastConnectErrorTimestamp:
+                                  description: 'LastConnectErrorTimestamp: Date and
+                                    time timestamp indicating when the last connect
+                                    error occurred.'
+                                  type: string
+                                operationalStateDescription:
+                                  description: 'OperationalStateDescription: Current
+                                    operational state of the availability group replica'
+                                  type: string
+                                recoveryHealthDescription:
+                                  description: 'RecoveryHealthDescription: Recovery
+                                    health of the availability group replica.'
+                                  type: string
+                                synchronizationHealthDescription:
+                                  description: |-
+                                    SynchronizationHealthDescription: Reflects a rollup of the database synchronization state (synchronization_state) of all
+                                    joined availability databases (also known as replicas) and the availability mode of the replica (synchronous-commit or
+                                    asynchronous-commit mode). The rollup will reflect the least healthy accumulated state the databases on the replica.
+                                  type: string
+                              type: object
+                          type: object
+                        type: array
+                    type: object
+                  serverName:
+                    description: 'ServerName: the SQL server name.'
+                    type: string
+                  vmId:
+                    description: 'VmId: The unique ID of the hybrid machine that this
+                      resource belongs to.'
+                    type: string
+                type: object
+              systemData:
+                description: 'SystemData: Azure Resource Manager metadata containing
+                  createdBy and modifiedBy information.'
+                properties:
+                  createdAt:
+                    description: 'CreatedAt: The timestamp of resource creation (UTC).'
+                    type: string
+                  createdBy:
+                    description: 'CreatedBy: The identity that created the resource.'
+                    type: string
+                  createdByType:
+                    description: 'CreatedByType: The type of identity that created
+                      the resource.'
+                    type: string
+                  lastModifiedAt:
+                    description: 'LastModifiedAt: The timestamp of resource last modification
+                      (UTC)'
+                    type: string
+                  lastModifiedBy:
+                    description: 'LastModifiedBy: The identity that last modified
+                      the resource.'
+                    type: string
+                  lastModifiedByType:
+                    description: 'LastModifiedByType: The type of identity that last
+                      modified the resource.'
+                    type: string
+                type: object
+              tags:
+                additionalProperties:
+                  type: string
+                description: 'Tags: Resource tags.'
+                type: object
+              type:
+                description: 'Type: The type of the resource. E.g. "Microsoft.Compute/virtualMachines"
+                  or "Microsoft.Storage/storageAccounts"'
+                type: string
+            type: object
+        type: object
+        x-kubernetes-validations:
+        - fieldPath: .spec.owner
+          message: spec.owner cannot be changed or removed; delete the object and
+            create it again
+          reason: FieldValueForbidden
+          rule: '!has(oldSelf.spec) || !has(oldSelf.spec.owner) || (has(self.spec)
+            && has(self.spec.owner) && self.spec.owner == oldSelf.spec.owner)'
+        - fieldPath: .spec.azureName
+          message: spec.azureName cannot be changed or removed once set; delete the
+            object and create it again
+          reason: FieldValueForbidden
+          rule: '!has(oldSelf.spec) || !has(oldSelf.spec.azureName) || size(oldSelf.spec.azureName)
+            == 0 || (has(self.spec) && has(self.spec.azureName) && self.spec.azureName
+            == oldSelf.spec.azureName)'
+    served: true
+    storage: true
+    subresources:
+      status: {}

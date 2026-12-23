@@ -62,6 +62,12 @@ import (
 	avs_customizations "github.com/highfivelabs/aso-extensions/apis/arm/avs/customizations"
 	avs_v20260301 "github.com/highfivelabs/aso-extensions/apis/arm/avs/v20260301"
 	avs_v20260301s "github.com/highfivelabs/aso-extensions/apis/arm/avs/v20260301/storage"
+	azureactivedirectory_customizations "github.com/highfivelabs/aso-extensions/apis/arm/azureactivedirectory/customizations"
+	azureactivedirectory_v20210401 "github.com/highfivelabs/aso-extensions/apis/arm/azureactivedirectory/v20210401"
+	azureactivedirectory_v20210401s "github.com/highfivelabs/aso-extensions/apis/arm/azureactivedirectory/v20210401/storage"
+	azurearcdata_customizations "github.com/highfivelabs/aso-extensions/apis/arm/azurearcdata/customizations"
+	azurearcdata_v20260101 "github.com/highfivelabs/aso-extensions/apis/arm/azurearcdata/v20260101"
+	azurearcdata_v20260101s "github.com/highfivelabs/aso-extensions/apis/arm/azurearcdata/v20260101/storage"
 	azurefleet_customizations "github.com/highfivelabs/aso-extensions/apis/arm/azurefleet/customizations"
 	azurefleet_v20260801 "github.com/highfivelabs/aso-extensions/apis/arm/azurefleet/v20260801"
 	azurefleet_v20260801s "github.com/highfivelabs/aso-extensions/apis/arm/azurefleet/v20260801/storage"
@@ -1438,6 +1444,115 @@ func getKnownStorageTypes() []*registration.StorageType {
 	result = append(result, &registration.StorageType{Obj: new(avs_v20260301.PrivateCloudsWorkloadNetworksPublicIP)})
 	result = append(result, &registration.StorageType{Obj: new(avs_v20260301.PrivateCloudsWorkloadNetworksSegment)})
 	result = append(result, &registration.StorageType{Obj: new(avs_v20260301.PrivateCloudsWorkloadNetworksVmGroup)})
+	result = append(result, &registration.StorageType{Obj: new(azureactivedirectory_v20210401.B2CDirectory)})
+	result = append(result, &registration.StorageType{Obj: new(azureactivedirectory_v20210401.GuestUsage)})
+	result = append(result, &registration.StorageType{
+		Obj: new(azurearcdata_v20260101.DataController),
+		Indexes: []registration.Index{
+			{
+				Key:  ".spec.properties.basicLoginInformation.password",
+				Func: indexAzurearcdataDataControllerBasicLoginInformationPassword,
+			},
+			{
+				Key:  ".spec.properties.uploadServicePrincipal.clientSecret",
+				Func: indexAzurearcdataDataControllerClientSecret,
+			},
+			{
+				Key:  ".spec.properties.logsDashboardCredential.password",
+				Func: indexAzurearcdataDataControllerLogsDashboardCredentialPassword,
+			},
+			{
+				Key:  ".spec.properties.metricsDashboardCredential.password",
+				Func: indexAzurearcdataDataControllerMetricsDashboardCredentialPassword,
+			},
+			{
+				Key:  ".spec.properties.logAnalyticsWorkspaceConfig.primaryKey",
+				Func: indexAzurearcdataDataControllerPrimaryKey,
+			},
+		},
+		Watches: []registration.Watch{
+			{
+				Type: &v1.Secret{},
+				MakeEventHandler: watchSecretsFactory(
+					[]string{
+						".spec.properties.basicLoginInformation.password",
+						".spec.properties.logAnalyticsWorkspaceConfig.primaryKey",
+						".spec.properties.logsDashboardCredential.password",
+						".spec.properties.metricsDashboardCredential.password",
+						".spec.properties.uploadServicePrincipal.clientSecret",
+					},
+					&azurearcdata_v20260101.DataControllerList{}),
+			},
+		},
+	})
+	result = append(result, &registration.StorageType{
+		Obj: new(azurearcdata_v20260101.DataControllersActiveDirectoryConnector),
+		Indexes: []registration.Index{
+			{
+				Key:  ".spec.properties.domainServiceAccountLoginInformation.password",
+				Func: indexAzurearcdataDataControllersActiveDirectoryConnectorPassword,
+			},
+		},
+		Watches: []registration.Watch{
+			{
+				Type: &v1.Secret{},
+				MakeEventHandler: watchSecretsFactory(
+					[]string{
+						".spec.properties.domainServiceAccountLoginInformation.password",
+					},
+					&azurearcdata_v20260101.DataControllersActiveDirectoryConnectorList{}),
+			},
+		},
+	})
+	result = append(result, &registration.StorageType{
+		Obj: new(azurearcdata_v20260101.PostgresInstance),
+		Indexes: []registration.Index{
+			{
+				Key:  ".spec.properties.basicLoginInformation.password",
+				Func: indexAzurearcdataPostgresInstancePassword,
+			},
+		},
+		Watches: []registration.Watch{
+			{
+				Type: &v1.Secret{},
+				MakeEventHandler: watchSecretsFactory(
+					[]string{
+						".spec.properties.basicLoginInformation.password",
+					},
+					&azurearcdata_v20260101.PostgresInstanceList{}),
+			},
+		},
+	})
+	result = append(result, &registration.StorageType{
+		Obj: new(azurearcdata_v20260101.SqlManagedInstance),
+		Indexes: []registration.Index{
+			{
+				Key:  ".spec.properties.activeDirectoryInformation.keytabInformation.keytab",
+				Func: indexAzurearcdataSqlManagedInstanceKeytab,
+			},
+			{
+				Key:  ".spec.properties.basicLoginInformation.password",
+				Func: indexAzurearcdataSqlManagedInstancePassword,
+			},
+		},
+		Watches: []registration.Watch{
+			{
+				Type: &v1.Secret{},
+				MakeEventHandler: watchSecretsFactory(
+					[]string{
+						".spec.properties.activeDirectoryInformation.keytabInformation.keytab",
+						".spec.properties.basicLoginInformation.password",
+					},
+					&azurearcdata_v20260101.SqlManagedInstanceList{}),
+			},
+		},
+	})
+	result = append(result, &registration.StorageType{Obj: new(azurearcdata_v20260101.SqlManagedInstancesFailoverGroup)})
+	result = append(result, &registration.StorageType{Obj: new(azurearcdata_v20260101.SqlServerEsuLicense)})
+	result = append(result, &registration.StorageType{Obj: new(azurearcdata_v20260101.SqlServerInstance)})
+	result = append(result, &registration.StorageType{Obj: new(azurearcdata_v20260101.SqlServerInstancesAvailabilityGroup)})
+	result = append(result, &registration.StorageType{Obj: new(azurearcdata_v20260101.SqlServerInstancesDatabase)})
+	result = append(result, &registration.StorageType{Obj: new(azurearcdata_v20260101.SqlServerLicense)})
 	result = append(result, &registration.StorageType{
 		Obj: new(azurefleet_v20260801.Fleet),
 		Indexes: []registration.Index{
@@ -6941,6 +7056,32 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(avs_v20260301s.PrivateCloudsWorkloadNetworksPublicIP)},
 		&registration.KnownType{Obj: new(avs_v20260301s.PrivateCloudsWorkloadNetworksSegment)},
 		&registration.KnownType{Obj: new(avs_v20260301s.PrivateCloudsWorkloadNetworksVmGroup)})
+	result = append(result, &registration.KnownType{Obj: new(azureactivedirectory_v20210401.B2CDirectory)}, &registration.KnownType{Obj: new(azureactivedirectory_v20210401.GuestUsage)})
+	result = append(result, &registration.KnownType{Obj: new(azureactivedirectory_v20210401s.B2CDirectory)}, &registration.KnownType{Obj: new(azureactivedirectory_v20210401s.GuestUsage)})
+	result = append(
+		result,
+		&registration.KnownType{Obj: new(azurearcdata_v20260101.DataController)},
+		&registration.KnownType{Obj: new(azurearcdata_v20260101.DataControllersActiveDirectoryConnector)},
+		&registration.KnownType{Obj: new(azurearcdata_v20260101.PostgresInstance)},
+		&registration.KnownType{Obj: new(azurearcdata_v20260101.SqlManagedInstance)},
+		&registration.KnownType{Obj: new(azurearcdata_v20260101.SqlManagedInstancesFailoverGroup)},
+		&registration.KnownType{Obj: new(azurearcdata_v20260101.SqlServerEsuLicense)},
+		&registration.KnownType{Obj: new(azurearcdata_v20260101.SqlServerInstance)},
+		&registration.KnownType{Obj: new(azurearcdata_v20260101.SqlServerInstancesAvailabilityGroup)},
+		&registration.KnownType{Obj: new(azurearcdata_v20260101.SqlServerInstancesDatabase)},
+		&registration.KnownType{Obj: new(azurearcdata_v20260101.SqlServerLicense)})
+	result = append(
+		result,
+		&registration.KnownType{Obj: new(azurearcdata_v20260101s.DataController)},
+		&registration.KnownType{Obj: new(azurearcdata_v20260101s.DataControllersActiveDirectoryConnector)},
+		&registration.KnownType{Obj: new(azurearcdata_v20260101s.PostgresInstance)},
+		&registration.KnownType{Obj: new(azurearcdata_v20260101s.SqlManagedInstance)},
+		&registration.KnownType{Obj: new(azurearcdata_v20260101s.SqlManagedInstancesFailoverGroup)},
+		&registration.KnownType{Obj: new(azurearcdata_v20260101s.SqlServerEsuLicense)},
+		&registration.KnownType{Obj: new(azurearcdata_v20260101s.SqlServerInstance)},
+		&registration.KnownType{Obj: new(azurearcdata_v20260101s.SqlServerInstancesAvailabilityGroup)},
+		&registration.KnownType{Obj: new(azurearcdata_v20260101s.SqlServerInstancesDatabase)},
+		&registration.KnownType{Obj: new(azurearcdata_v20260101s.SqlServerLicense)})
 	result = append(result, &registration.KnownType{Obj: new(azurefleet_v20260801.Fleet)})
 	result = append(result, &registration.KnownType{Obj: new(azurefleet_v20260801s.Fleet)})
 	result = append(
@@ -9070,6 +9211,10 @@ func createScheme() *runtime.Scheme {
 	_ = automation_v20241023s.AddToScheme(scheme)
 	_ = avs_v20260301.AddToScheme(scheme)
 	_ = avs_v20260301s.AddToScheme(scheme)
+	_ = azureactivedirectory_v20210401.AddToScheme(scheme)
+	_ = azureactivedirectory_v20210401s.AddToScheme(scheme)
+	_ = azurearcdata_v20260101.AddToScheme(scheme)
+	_ = azurearcdata_v20260101s.AddToScheme(scheme)
 	_ = azurefleet_v20260801.AddToScheme(scheme)
 	_ = azurefleet_v20260801s.AddToScheme(scheme)
 	_ = azurestackhci_v20261001.AddToScheme(scheme)
@@ -9556,6 +9701,18 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &avs_customizations.PrivateCloudsWorkloadNetworksPublicIPExtension{})
 	result = append(result, &avs_customizations.PrivateCloudsWorkloadNetworksSegmentExtension{})
 	result = append(result, &avs_customizations.PrivateCloudsWorkloadNetworksVmGroupExtension{})
+	result = append(result, &azureactivedirectory_customizations.B2CDirectoryExtension{})
+	result = append(result, &azureactivedirectory_customizations.GuestUsageExtension{})
+	result = append(result, &azurearcdata_customizations.DataControllerExtension{})
+	result = append(result, &azurearcdata_customizations.DataControllersActiveDirectoryConnectorExtension{})
+	result = append(result, &azurearcdata_customizations.PostgresInstanceExtension{})
+	result = append(result, &azurearcdata_customizations.SqlManagedInstanceExtension{})
+	result = append(result, &azurearcdata_customizations.SqlManagedInstancesFailoverGroupExtension{})
+	result = append(result, &azurearcdata_customizations.SqlServerEsuLicenseExtension{})
+	result = append(result, &azurearcdata_customizations.SqlServerInstanceExtension{})
+	result = append(result, &azurearcdata_customizations.SqlServerInstancesAvailabilityGroupExtension{})
+	result = append(result, &azurearcdata_customizations.SqlServerInstancesDatabaseExtension{})
+	result = append(result, &azurearcdata_customizations.SqlServerLicenseExtension{})
 	result = append(result, &azurefleet_customizations.FleetExtension{})
 	result = append(result, &azurestackhci_customizations.ClusterExtension{})
 	result = append(result, &azurestackhci_customizations.ClustersArcSettingExtension{})
@@ -11364,6 +11521,171 @@ func indexAvsPrivateCloudsLicenseLicenseKey(rawObj client.Object) []string {
 		return nil
 	}
 	return obj.Spec.Properties.VmwareFirewall.LicenseKey.Index()
+}
+
+// indexAzurearcdataDataControllerBasicLoginInformationPassword an index function for azurearcdata_v20260101.DataController .spec.properties.basicLoginInformation.password
+func indexAzurearcdataDataControllerBasicLoginInformationPassword(rawObj client.Object) []string {
+	obj, ok := rawObj.(*azurearcdata_v20260101.DataController)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.BasicLoginInformation == nil {
+		return nil
+	}
+	if obj.Spec.Properties.BasicLoginInformation.Password == nil {
+		return nil
+	}
+	return obj.Spec.Properties.BasicLoginInformation.Password.Index()
+}
+
+// indexAzurearcdataDataControllerClientSecret an index function for azurearcdata_v20260101.DataController .spec.properties.uploadServicePrincipal.clientSecret
+func indexAzurearcdataDataControllerClientSecret(rawObj client.Object) []string {
+	obj, ok := rawObj.(*azurearcdata_v20260101.DataController)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.UploadServicePrincipal == nil {
+		return nil
+	}
+	if obj.Spec.Properties.UploadServicePrincipal.ClientSecret == nil {
+		return nil
+	}
+	return obj.Spec.Properties.UploadServicePrincipal.ClientSecret.Index()
+}
+
+// indexAzurearcdataDataControllerLogsDashboardCredentialPassword an index function for azurearcdata_v20260101.DataController .spec.properties.logsDashboardCredential.password
+func indexAzurearcdataDataControllerLogsDashboardCredentialPassword(rawObj client.Object) []string {
+	obj, ok := rawObj.(*azurearcdata_v20260101.DataController)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.LogsDashboardCredential == nil {
+		return nil
+	}
+	if obj.Spec.Properties.LogsDashboardCredential.Password == nil {
+		return nil
+	}
+	return obj.Spec.Properties.LogsDashboardCredential.Password.Index()
+}
+
+// indexAzurearcdataDataControllerMetricsDashboardCredentialPassword an index function for azurearcdata_v20260101.DataController .spec.properties.metricsDashboardCredential.password
+func indexAzurearcdataDataControllerMetricsDashboardCredentialPassword(rawObj client.Object) []string {
+	obj, ok := rawObj.(*azurearcdata_v20260101.DataController)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.MetricsDashboardCredential == nil {
+		return nil
+	}
+	if obj.Spec.Properties.MetricsDashboardCredential.Password == nil {
+		return nil
+	}
+	return obj.Spec.Properties.MetricsDashboardCredential.Password.Index()
+}
+
+// indexAzurearcdataDataControllerPrimaryKey an index function for azurearcdata_v20260101.DataController .spec.properties.logAnalyticsWorkspaceConfig.primaryKey
+func indexAzurearcdataDataControllerPrimaryKey(rawObj client.Object) []string {
+	obj, ok := rawObj.(*azurearcdata_v20260101.DataController)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.LogAnalyticsWorkspaceConfig == nil {
+		return nil
+	}
+	if obj.Spec.Properties.LogAnalyticsWorkspaceConfig.PrimaryKey == nil {
+		return nil
+	}
+	return obj.Spec.Properties.LogAnalyticsWorkspaceConfig.PrimaryKey.Index()
+}
+
+// indexAzurearcdataDataControllersActiveDirectoryConnectorPassword an index function for azurearcdata_v20260101.DataControllersActiveDirectoryConnector .spec.properties.domainServiceAccountLoginInformation.password
+func indexAzurearcdataDataControllersActiveDirectoryConnectorPassword(rawObj client.Object) []string {
+	obj, ok := rawObj.(*azurearcdata_v20260101.DataControllersActiveDirectoryConnector)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.DomainServiceAccountLoginInformation == nil {
+		return nil
+	}
+	if obj.Spec.Properties.DomainServiceAccountLoginInformation.Password == nil {
+		return nil
+	}
+	return obj.Spec.Properties.DomainServiceAccountLoginInformation.Password.Index()
+}
+
+// indexAzurearcdataPostgresInstancePassword an index function for azurearcdata_v20260101.PostgresInstance .spec.properties.basicLoginInformation.password
+func indexAzurearcdataPostgresInstancePassword(rawObj client.Object) []string {
+	obj, ok := rawObj.(*azurearcdata_v20260101.PostgresInstance)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.BasicLoginInformation == nil {
+		return nil
+	}
+	if obj.Spec.Properties.BasicLoginInformation.Password == nil {
+		return nil
+	}
+	return obj.Spec.Properties.BasicLoginInformation.Password.Index()
+}
+
+// indexAzurearcdataSqlManagedInstanceKeytab an index function for azurearcdata_v20260101.SqlManagedInstance .spec.properties.activeDirectoryInformation.keytabInformation.keytab
+func indexAzurearcdataSqlManagedInstanceKeytab(rawObj client.Object) []string {
+	obj, ok := rawObj.(*azurearcdata_v20260101.SqlManagedInstance)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.ActiveDirectoryInformation == nil {
+		return nil
+	}
+	if obj.Spec.Properties.ActiveDirectoryInformation.KeytabInformation == nil {
+		return nil
+	}
+	if obj.Spec.Properties.ActiveDirectoryInformation.KeytabInformation.Keytab == nil {
+		return nil
+	}
+	return obj.Spec.Properties.ActiveDirectoryInformation.KeytabInformation.Keytab.Index()
+}
+
+// indexAzurearcdataSqlManagedInstancePassword an index function for azurearcdata_v20260101.SqlManagedInstance .spec.properties.basicLoginInformation.password
+func indexAzurearcdataSqlManagedInstancePassword(rawObj client.Object) []string {
+	obj, ok := rawObj.(*azurearcdata_v20260101.SqlManagedInstance)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.BasicLoginInformation == nil {
+		return nil
+	}
+	if obj.Spec.Properties.BasicLoginInformation.Password == nil {
+		return nil
+	}
+	return obj.Spec.Properties.BasicLoginInformation.Password.Index()
 }
 
 // indexAzurefleetFleetBaseVirtualMachineProfileAdminPassword an index function for azurefleet_v20260801.Fleet .spec.computeProfile.baseVirtualMachineProfile.osProfile.adminPassword

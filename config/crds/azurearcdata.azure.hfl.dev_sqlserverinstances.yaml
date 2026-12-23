@@ -1,0 +1,1469 @@
+---
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  annotations:
+    controller-gen.kubebuilder.io/version: v0.19.0
+  name: sqlserverinstances.azurearcdata.azure.hfl.dev
+spec:
+  group: azurearcdata.azure.hfl.dev
+  names:
+    categories:
+    - azure
+    - azurearcdata
+    kind: SqlServerInstance
+    listKind: SqlServerInstanceList
+    plural: sqlserverinstances
+    singular: sqlserverinstance
+  scope: Namespaced
+  versions:
+  - additionalPrinterColumns:
+    - jsonPath: .status.conditions[?(@.type=='Ready')].status
+      name: Ready
+      type: string
+    - jsonPath: .status.conditions[?(@.type=='Ready')].severity
+      name: Severity
+      type: string
+    - jsonPath: .status.conditions[?(@.type=='Ready')].reason
+      name: Reason
+      type: string
+    - jsonPath: .status.conditions[?(@.type=='Ready')].message
+      name: Message
+      type: string
+    name: v20260101
+    schema:
+      openAPIV3Schema:
+        description: |-
+          Generator information:
+          - Generated from: /azurearcdata/resource-manager/Microsoft.AzureArcData/AzureArcData/stable/2026-01-01/azurearcdata.json
+          - ARM URI: /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureArcData/sqlServerInstances/{sqlServerInstanceName}
+        properties:
+          apiVersion:
+            description: |-
+              APIVersion defines the versioned schema of this representation of an object.
+              Servers should convert recognized schemas to the latest internal value, and
+              may reject unrecognized values.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
+            type: string
+          kind:
+            description: |-
+              Kind is a string value representing the REST resource this object represents.
+              Servers may infer this from the endpoint the client submits requests to.
+              Cannot be updated.
+              In CamelCase.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
+            type: string
+          metadata:
+            type: object
+          spec:
+            properties:
+              azureName:
+                description: |-
+                  AzureName: The name of the resource in Azure. This is often the same as the name of the resource in Kubernetes but it
+                  doesn't have to be.
+                type: string
+              location:
+                description: 'Location: The geo-location where the resource lives'
+                type: string
+              operatorSpec:
+                description: |-
+                  OperatorSpec: The specification for configuring operator behavior. This field is interpreted by the operator and not
+                  passed directly to Azure
+                properties:
+                  configMapExpressions:
+                    description: 'ConfigMapExpressions: configures where to place
+                      operator written dynamic ConfigMaps (created with CEL expressions).'
+                    items:
+                      description: |-
+                        DestinationExpression is a CEL expression and a destination to store the result in. The destination may
+                        be a secret or a configmap. The value of the expression is stored at the specified location in
+                        the destination.
+                      properties:
+                        annotations:
+                          additionalProperties:
+                            type: string
+                          description: Annotations is an optional set of annotations
+                            to apply to the destination resource.
+                          type: object
+                        key:
+                          description: |-
+                            Key is the key in the ConfigMap or Secret being written to. If the CEL expression in Value returns a string
+                            this is required to identify what key to write to. If the CEL expression in Value returns a map[string]string
+                            Key must not be set, instead the keys written will be determined dynamically based on the keys of the resulting
+                            map[string]string.
+                          type: string
+                        labels:
+                          additionalProperties:
+                            type: string
+                          description: Labels is an optional set of labels to apply
+                            to the destination resource.
+                          type: object
+                        name:
+                          description: |-
+                            Name is the name of the Kubernetes configmap or secret to write to.
+                            The configmap or secret will be created in the same namespace as the resource.
+                          type: string
+                        value:
+                          description: |-
+                            Value is a CEL expression. The CEL expression may return a string or a map[string]string. For more information
+                            on CEL in ASO see https://azure.github.io/azure-service-operator/guide/expressions/
+                          type: string
+                      required:
+                      - name
+                      - value
+                      type: object
+                    type: array
+                  secretExpressions:
+                    description: 'SecretExpressions: configures where to place operator
+                      written dynamic secrets (created with CEL expressions).'
+                    items:
+                      description: |-
+                        DestinationExpression is a CEL expression and a destination to store the result in. The destination may
+                        be a secret or a configmap. The value of the expression is stored at the specified location in
+                        the destination.
+                      properties:
+                        annotations:
+                          additionalProperties:
+                            type: string
+                          description: Annotations is an optional set of annotations
+                            to apply to the destination resource.
+                          type: object
+                        key:
+                          description: |-
+                            Key is the key in the ConfigMap or Secret being written to. If the CEL expression in Value returns a string
+                            this is required to identify what key to write to. If the CEL expression in Value returns a map[string]string
+                            Key must not be set, instead the keys written will be determined dynamically based on the keys of the resulting
+                            map[string]string.
+                          type: string
+                        labels:
+                          additionalProperties:
+                            type: string
+                          description: Labels is an optional set of labels to apply
+                            to the destination resource.
+                          type: object
+                        name:
+                          description: |-
+                            Name is the name of the Kubernetes configmap or secret to write to.
+                            The configmap or secret will be created in the same namespace as the resource.
+                          type: string
+                        value:
+                          description: |-
+                            Value is a CEL expression. The CEL expression may return a string or a map[string]string. For more information
+                            on CEL in ASO see https://azure.github.io/azure-service-operator/guide/expressions/
+                          type: string
+                      required:
+                      - name
+                      - value
+                      type: object
+                    type: array
+                type: object
+              owner:
+                description: |-
+                  Owner: The owner of the resource. The owner controls where the resource goes when it is deployed. The owner also
+                  controls the resources lifecycle. When the owner is deleted the resource will also be deleted. Owner is expected to be a
+                  reference to a resources.azure.com/ResourceGroup resource
+                properties:
+                  armId:
+                    pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                    type: string
+                  name:
+                    description: This is the name of the Kubernetes resource to reference.
+                    type: string
+                type: object
+                x-kubernetes-validations:
+                - message: set exactly one of name and armId
+                  rule: has(self.name) != has(self.armId)
+              properties:
+                description: 'Properties: null'
+                properties:
+                  authentication:
+                    description: 'Authentication: Authentication related configuration
+                      for the SQL Server Instance.'
+                    properties:
+                      mode:
+                        description: 'Mode: Mode of authentication in SqlServer.'
+                        enum:
+                        - Mixed
+                        - Undefined
+                        - Windows
+                        type: string
+                      sqlServerEntraIdentity:
+                        description: 'SqlServerEntraIdentity: Entra Authentication
+                          configuration for the SQL Server Instance.'
+                        items:
+                          description: Entra Authentication configuration.
+                          properties:
+                            clientId:
+                              description: |-
+                                ClientId: The client Id of the Managed Identity to query Microsoft Graph API. An empty string must be used for the
+                                system assigned Managed Identity.
+                              type: string
+                            identityType:
+                              description: 'IdentityType: The method used for Entra
+                                authentication'
+                              enum:
+                              - SystemAssignedManagedIdentity
+                              - UserAssignedManagedIdentity
+                              type: string
+                          type: object
+                        type: array
+                    type: object
+                  backupPolicy:
+                    description: 'BackupPolicy: The backup profile for the SQL server.'
+                    properties:
+                      differentialBackupHours:
+                        description: 'DifferentialBackupHours: The differential backup
+                          interval in hours.'
+                        enum:
+                        - 12
+                        - 24
+                        type: integer
+                      fullBackupDays:
+                        description: 'FullBackupDays: The value indicating days between
+                          full backups.'
+                        maximum: 7
+                        minimum: 0
+                        type: integer
+                      retentionPeriodDays:
+                        description: 'RetentionPeriodDays: The retention period for
+                          all the databases in this managed instance.'
+                        maximum: 35
+                        minimum: 0
+                        type: integer
+                      transactionLogBackupMinutes:
+                        description: 'TransactionLogBackupMinutes: The value indicating
+                          minutes between transaction log backups.'
+                        maximum: 60
+                        minimum: 0
+                        type: integer
+                    type: object
+                  bestPracticesAssessment:
+                    description: 'BestPracticesAssessment: The configuration related
+                      to SQL best practices assessment.'
+                    properties:
+                      enabled:
+                        description: 'Enabled: Indicates if SQL best practices assessment
+                          is enabled for the SQL Server instance.'
+                        type: boolean
+                      schedule:
+                        description: 'Schedule: The scheduling configuration.'
+                        properties:
+                          cronTrigger:
+                            description: 'CronTrigger: The cron trigger configuration.'
+                            properties:
+                              expression:
+                                description: |-
+                                  Expression: A cron string representing a CronTab expression. A crontab expression is a very compact way to express a
+                                  recurring schedule with the following format: '{minutes} {hours} {days} {months} {days-of-week}'.
+                                type: string
+                              startTime:
+                                description: 'StartTime: Indicates the start time
+                                  for the trigger. The default value is the time at
+                                  which the trigger was created.'
+                                type: string
+                              timeZone:
+                                description: 'TimeZone: The time zone in which the
+                                  trigger is scheduled.'
+                                type: string
+                            type: object
+                          enabled:
+                            description: 'Enabled: Indicates whether scheduling is
+                              enabled.'
+                            type: boolean
+                        type: object
+                    type: object
+                  clientConnection:
+                    description: 'ClientConnection: Client connection related configuration.'
+                    properties:
+                      enabled:
+                        description: 'Enabled: Indicates if client connection is enabled
+                          for this SQL Server instance.'
+                        type: boolean
+                    type: object
+                  cores:
+                    description: 'Cores: The number of total cores of the Operating
+                      System Environment (OSE) hosting the SQL Server instance.'
+                    type: string
+                  edition:
+                    description: 'Edition: SQL Server edition.'
+                    enum:
+                    - Business Intelligence
+                    - Developer
+                    - Enterprise
+                    - Evaluation
+                    - Express
+                    - Standard
+                    - Standard Developer
+                    - Web
+                    type: string
+                  hostType:
+                    description: 'HostType: Type of host for Azure Arc SQL Server'
+                    enum:
+                    - AWS Kubernetes Service
+                    - AWS VMWare Virtual Machine
+                    - AWS Virtual Machine
+                    - Azure Kubernetes Service
+                    - Azure VMWare Virtual Machine
+                    - Azure Virtual Machine
+                    - Container
+                    - GCP Kubernetes Service
+                    - GCP VMWare Virtual Machine
+                    - GCP Virtual Machine
+                    - Other
+                    - Physical Server
+                    - Virtual Machine
+                    type: string
+                  instanceName:
+                    description: 'InstanceName: SQL Server instance name.'
+                    type: string
+                  migration:
+                    description: 'Migration: Migration related configuration.'
+                    properties:
+                      assessment:
+                        description: 'Assessment: Migration assessments related configuration.'
+                        properties:
+                          enabled:
+                            description: 'Enabled: Indicates if migration assessment
+                              is enabled for this SQL Server instance.'
+                            type: boolean
+                          settings:
+                            description: 'Settings: Settings impacting the migration
+                              assessment computation - configurable with some default
+                              values if not set.'
+                            properties:
+                              costOptions:
+                                description: 'CostOptions: Selected cost option value.'
+                                properties:
+                                  computeAndStorageCostOption:
+                                    description: 'ComputeAndStorageCostOption: selected
+                                      cost saving option e.g. With1YearASPAndDevTest.'
+                                    type: string
+                                  sqlLicenseCostOption:
+                                    description: 'SqlLicenseCostOption: With Azure
+                                      Hybrid Benefit(AHB) or not for SQL.'
+                                    type: string
+                                  windowsLicenseCostOption:
+                                    description: 'WindowsLicenseCostOption: With Azure
+                                      Hybrid Benefit(AHB) or not for Windows.'
+                                    type: string
+                                type: object
+                              currency:
+                                description: 'Currency: currency to calculate prices
+                                  - default USD.'
+                                type: string
+                              discountPercentage:
+                                description: 'DiscountPercentage: flat discount percentage
+                                  to apply for the price - default 0'
+                                type: number
+                              lookbackPeriodInDays:
+                                description: 'LookbackPeriodInDays: How far back to
+                                  check the performance data - default is 30 (days).'
+                                type: number
+                              percentile:
+                                description: 'Percentile: Indicate the percentile
+                                  value for the performance sample. (Default is 95th
+                                  percentile)'
+                                type: number
+                              strategy:
+                                description: 'Strategy: Minimize cost or Migrate to
+                                  PaaS. - to evaluate based on the recommended strategy'
+                                type: string
+                              targetLocation:
+                                description: 'TargetLocation: The target location
+                                  for Azure SQL SKU for migration. - default West
+                                  US'
+                                type: string
+                            type: object
+                        type: object
+                    type: object
+                  monitoring:
+                    description: 'Monitoring: The monitoring configuration.'
+                    properties:
+                      enabled:
+                        description: 'Enabled: Indicates if monitoring is enabled
+                          for this SQL Server instance.'
+                        type: boolean
+                    type: object
+                  serviceType:
+                    description: |-
+                      ServiceType: Indicates if the resource represents a SQL Server engine or a SQL Server component service installed on the
+                      host.
+                    enum:
+                    - Engine
+                    - PBIRS
+                    - SSAS
+                    - SSIS
+                    - SSRS
+                    type: string
+                  upgradeLockedUntil:
+                    description: |-
+                      UpgradeLockedUntil: Upgrade Action for this resource is locked until it expires. The Expiration time indicated by this
+                      value. It is not locked when it is empty.
+                    type: string
+                  version:
+                    description: 'Version: SQL Server version.'
+                    enum:
+                    - SQL Server 2012
+                    - SQL Server 2014
+                    - SQL Server 2016
+                    - SQL Server 2017
+                    - SQL Server 2019
+                    - SQL Server 2022
+                    - SQL Server 2025
+                    - Unknown
+                    type: string
+                type: object
+              tags:
+                additionalProperties:
+                  type: string
+                description: 'Tags: Resource tags.'
+                type: object
+            required:
+            - location
+            - owner
+            type: object
+          status:
+            description: A SqlServerInstance.
+            properties:
+              conditions:
+                description: 'Conditions: The observed state of the resource'
+                items:
+                  description: Condition defines an extension to status (an observation)
+                    of a resource
+                  properties:
+                    lastTransitionTime:
+                      description: LastTransitionTime is the last time the condition
+                        transitioned from one status to another.
+                      format: date-time
+                      type: string
+                    message:
+                      description: Message is a human readable message indicating
+                        details about the transition. This field may be empty.
+                      type: string
+                    observedGeneration:
+                      description: |-
+                        ObservedGeneration is the .metadata.generation that the condition was set based upon. For instance, if
+                        .metadata.generation is currently 12, but the .status.condition[x].observedGeneration is 9, the condition is out of date
+                        with respect to the current state of the instance.
+                      format: int64
+                      type: integer
+                    reason:
+                      description: |-
+                        Reason for the condition's last transition.
+                        Reasons are upper CamelCase (PascalCase) with no spaces. A reason is always provided, this field will not be empty.
+                      type: string
+                    severity:
+                      description: |-
+                        Severity with which to treat failures of this type of condition.
+                        For conditions which have positive polarity (Status == True is their normal/healthy state), this will be omitted when Status == True
+                        For conditions which have negative polarity (Status == False is their normal/healthy state), this will be omitted when Status == False.
+                        This is omitted in all cases when Status == Unknown
+                      type: string
+                    status:
+                      description: Status of the condition, one of True, False, or
+                        Unknown.
+                      type: string
+                    type:
+                      description: Type of condition.
+                      type: string
+                  required:
+                  - lastTransitionTime
+                  - reason
+                  - status
+                  - type
+                  type: object
+                type: array
+              id:
+                description: |-
+                  Id: Fully qualified resource ID for the resource. Ex -
+                  /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}
+                type: string
+              location:
+                description: 'Location: The geo-location where the resource lives'
+                type: string
+              name:
+                description: 'Name: The name of the resource'
+                type: string
+              properties:
+                description: 'Properties: null'
+                properties:
+                  alwaysOnRole:
+                    description: 'AlwaysOnRole: The role of the SQL Server, based
+                      on availability.'
+                    type: string
+                  authentication:
+                    description: 'Authentication: Authentication related configuration
+                      for the SQL Server Instance.'
+                    properties:
+                      mode:
+                        description: 'Mode: Mode of authentication in SqlServer.'
+                        type: string
+                      sqlServerEntraIdentity:
+                        description: 'SqlServerEntraIdentity: Entra Authentication
+                          configuration for the SQL Server Instance.'
+                        items:
+                          description: Entra Authentication configuration.
+                          properties:
+                            clientId:
+                              description: |-
+                                ClientId: The client Id of the Managed Identity to query Microsoft Graph API. An empty string must be used for the
+                                system assigned Managed Identity.
+                              type: string
+                            identityType:
+                              description: 'IdentityType: The method used for Entra
+                                authentication'
+                              type: string
+                          type: object
+                        type: array
+                    type: object
+                  azureDefenderStatus:
+                    description: 'AzureDefenderStatus: Status of Azure Defender.'
+                    type: string
+                  azureDefenderStatusLastUpdated:
+                    description: 'AzureDefenderStatusLastUpdated: Timestamp of last
+                      Azure Defender status update.'
+                    type: string
+                  backupPolicy:
+                    description: 'BackupPolicy: The backup profile for the SQL server.'
+                    properties:
+                      differentialBackupHours:
+                        description: 'DifferentialBackupHours: The differential backup
+                          interval in hours.'
+                        type: integer
+                      fullBackupDays:
+                        description: 'FullBackupDays: The value indicating days between
+                          full backups.'
+                        type: integer
+                      retentionPeriodDays:
+                        description: 'RetentionPeriodDays: The retention period for
+                          all the databases in this managed instance.'
+                        type: integer
+                      transactionLogBackupMinutes:
+                        description: 'TransactionLogBackupMinutes: The value indicating
+                          minutes between transaction log backups.'
+                        type: integer
+                    type: object
+                  bestPracticesAssessment:
+                    description: 'BestPracticesAssessment: The configuration related
+                      to SQL best practices assessment.'
+                    properties:
+                      enabled:
+                        description: 'Enabled: Indicates if SQL best practices assessment
+                          is enabled for the SQL Server instance.'
+                        type: boolean
+                      schedule:
+                        description: 'Schedule: The scheduling configuration.'
+                        properties:
+                          cronTrigger:
+                            description: 'CronTrigger: The cron trigger configuration.'
+                            properties:
+                              expression:
+                                description: |-
+                                  Expression: A cron string representing a CronTab expression. A crontab expression is a very compact way to express a
+                                  recurring schedule with the following format: '{minutes} {hours} {days} {months} {days-of-week}'.
+                                type: string
+                              startTime:
+                                description: 'StartTime: Indicates the start time
+                                  for the trigger. The default value is the time at
+                                  which the trigger was created.'
+                                type: string
+                              timeZone:
+                                description: 'TimeZone: The time zone in which the
+                                  trigger is scheduled.'
+                                type: string
+                            type: object
+                          enabled:
+                            description: 'Enabled: Indicates whether scheduling is
+                              enabled.'
+                            type: boolean
+                        type: object
+                    type: object
+                  clientConnection:
+                    description: 'ClientConnection: Client connection related configuration.'
+                    properties:
+                      enabled:
+                        description: 'Enabled: Indicates if client connection is enabled
+                          for this SQL Server instance.'
+                        type: boolean
+                    type: object
+                  collation:
+                    description: 'Collation: SQL Server collation.'
+                    type: string
+                  containerResourceId:
+                    description: 'ContainerResourceId: ARM Resource id of the container
+                      resource (Azure Arc for Servers).'
+                    type: string
+                  cores:
+                    description: 'Cores: The number of total cores of the Operating
+                      System Environment (OSE) hosting the SQL Server instance.'
+                    type: string
+                  createTime:
+                    description: 'CreateTime: The time when the resource was created.'
+                    type: string
+                  currentVersion:
+                    description: 'CurrentVersion: SQL Server current version.'
+                    type: string
+                  databaseMirroringEndpoint:
+                    description: 'DatabaseMirroringEndpoint: Database mirroring endpoint
+                      related properties.'
+                    properties:
+                      certificateExpiryDate:
+                        description: 'CertificateExpiryDate: The certificate expiry
+                          date'
+                        type: string
+                      certificateName:
+                        description: 'CertificateName: Name of the certificate.'
+                        type: string
+                      connectionAuth:
+                        description: 'ConnectionAuth: The type of connection authentication
+                          required for connections to this endpoint'
+                        type: string
+                      encryptionAlgorithm:
+                        description: 'EncryptionAlgorithm: Encryption Algorithm'
+                        type: string
+                      endpointName:
+                        description: 'EndpointName: Name of the database mirroring
+                          endpoint.'
+                        type: string
+                      ipAddress:
+                        description: 'IpAddress: Listener IP address.'
+                        type: string
+                      isDynamicPort:
+                        description: 'IsDynamicPort: Is the port number dynamically
+                          assigned.'
+                        type: boolean
+                      isEncryptionEnabled:
+                        description: 'IsEncryptionEnabled: Is Encryption enabled'
+                        type: boolean
+                      port:
+                        description: 'Port: The port number that the endpoint is listening
+                          on.'
+                        type: integer
+                      role:
+                        description: 'Role: Mirroring Role'
+                        type: string
+                    type: object
+                  dbMasterKeyExists:
+                    description: 'DbMasterKeyExists: Indicates whether database master
+                      key exists in SQL Server.'
+                    type: boolean
+                  edition:
+                    description: 'Edition: SQL Server edition.'
+                    type: string
+                  failoverCluster:
+                    description: 'FailoverCluster: Failover Cluster Instance properties.'
+                    properties:
+                      hostIPAddresses:
+                        description: 'HostIPAddresses: The IP addresses and subnet
+                          masks associated with the SQL Failover Cluster Instance
+                          on this host.'
+                        items:
+                          description: IP address and subnet mask.
+                          properties:
+                            ipAddress:
+                              description: 'IpAddress: IP address'
+                              type: string
+                            subnetMask:
+                              description: 'SubnetMask: Subnet mask'
+                              type: string
+                          type: object
+                        type: array
+                      hostNames:
+                        description: 'HostNames: The host names which are part of
+                          the SQL FCI resource group.'
+                        items:
+                          type: string
+                        type: array
+                      id:
+                        description: 'Id: The GUID of the SQL Server''s underlying
+                          Failover Cluster.'
+                        type: string
+                      networkName:
+                        description: 'NetworkName: The network name to connect to
+                          the SQL FCI.'
+                        type: string
+                      sqlInstanceIds:
+                        description: 'SqlInstanceIds: The ARM IDs of the Arc SQL Server
+                          resources, belonging to the current server''s Failover cluster.'
+                        items:
+                          type: string
+                        type: array
+                    type: object
+                  hostType:
+                    description: 'HostType: Type of host for Azure Arc SQL Server'
+                    type: string
+                  instanceName:
+                    description: 'InstanceName: SQL Server instance name.'
+                    type: string
+                  isDigiCertPkiCertTrustConfigured:
+                    description: |-
+                      IsDigiCertPkiCertTrustConfigured: Indicates whether DigiCert PKI root-authority certificate (trusted by Azure) exists in
+                      SQL Server and trusted for Azure database.windows.net domains.
+                    type: boolean
+                  isHadrEnabled:
+                    description: 'IsHadrEnabled: Indicates whether always On availability
+                      groups is enabled in SQL Server.'
+                    type: boolean
+                  isMicrosoftPkiCertTrustConfigured:
+                    description: |-
+                      IsMicrosoftPkiCertTrustConfigured: Indicates whether Microsoft PKI root-authority certificate (trusted by Azure) exists
+                      in SQL Server and trusted for Azure database.windows.net domains.
+                    type: boolean
+                  lastInventoryUploadTime:
+                    description: 'LastInventoryUploadTime: The time when last successful
+                      inventory upload was performed.'
+                    type: string
+                  lastUsageUploadTime:
+                    description: 'LastUsageUploadTime: The time when last successful
+                      usage upload was performed.'
+                    type: string
+                  licenseType:
+                    description: 'LicenseType: SQL Server license type.'
+                    type: string
+                  maxServerMemoryMB:
+                    description: 'MaxServerMemoryMB: maximum server memory (MB) value
+                      configured for this instance.'
+                    type: integer
+                  migration:
+                    description: 'Migration: Migration related configuration.'
+                    properties:
+                      assessment:
+                        description: 'Assessment: Migration assessments related configuration.'
+                        properties:
+                          assessmentUploadTime:
+                            description: 'AssessmentUploadTime: The time when Migration
+                              Assessment Report upload was last performed.'
+                            type: string
+                          enabled:
+                            description: 'Enabled: Indicates if migration assessment
+                              is enabled for this SQL Server instance.'
+                            type: boolean
+                          impactedObjectsSummary:
+                            description: |-
+                              ImpactedObjectsSummary: Represents a summary of migration readiness issues/warnings per feature type for Azure SQL DB
+                              and SQL MI targets
+                            properties:
+                              azureSqlDatabase:
+                                items:
+                                  description: summary information about the incompatible
+                                    feature id, number of objects impacted  and category
+                                    of issue (warning/error)
+                                  properties:
+                                    featureId:
+                                      description: |-
+                                        FeatureId: Represents the feature id from
+                                        https://learn.microsoft.com/en-us/data-migration/sql-server/database/assessment-rules?view=azuresql. OR
+                                        https://learn.microsoft.com/en-us/data-migration/sql-server/managed-instance/assessment-rules?view=azuresql
+                                      type: string
+                                    issueCategory:
+                                      description: 'IssueCategory: Issue or Warning'
+                                      type: string
+                                    numberImpacted:
+                                      description: 'NumberImpacted: Represents the
+                                        number of issues/warnings.'
+                                      type: number
+                                  type: object
+                                type: array
+                              azureSqlManagedInstance:
+                                items:
+                                  description: summary information about the incompatible
+                                    feature id, number of objects impacted  and category
+                                    of issue (warning/error)
+                                  properties:
+                                    featureId:
+                                      description: |-
+                                        FeatureId: Represents the feature id from
+                                        https://learn.microsoft.com/en-us/data-migration/sql-server/database/assessment-rules?view=azuresql. OR
+                                        https://learn.microsoft.com/en-us/data-migration/sql-server/managed-instance/assessment-rules?view=azuresql
+                                      type: string
+                                    issueCategory:
+                                      description: 'IssueCategory: Issue or Warning'
+                                      type: string
+                                    numberImpacted:
+                                      description: 'NumberImpacted: Represents the
+                                        number of issues/warnings.'
+                                      type: number
+                                  type: object
+                                type: array
+                            type: object
+                          serverAssessments:
+                            items:
+                              properties:
+                                appliesToMigrationTargetPlatform:
+                                  type: string
+                                featureId:
+                                  type: string
+                                impactedObjects:
+                                  items:
+                                    properties:
+                                      impactDetail:
+                                        type: string
+                                      name:
+                                        type: string
+                                      objectType:
+                                        type: string
+                                    type: object
+                                  type: array
+                                issueCategory:
+                                  type: string
+                                moreInformation:
+                                  type: string
+                              type: object
+                            type: array
+                          settings:
+                            description: 'Settings: Settings impacting the migration
+                              assessment computation - configurable with some default
+                              values if not set.'
+                            properties:
+                              costOptions:
+                                description: 'CostOptions: Selected cost option value.'
+                                properties:
+                                  computeAndStorageCostOption:
+                                    description: 'ComputeAndStorageCostOption: selected
+                                      cost saving option e.g. With1YearASPAndDevTest.'
+                                    type: string
+                                  sqlLicenseCostOption:
+                                    description: 'SqlLicenseCostOption: With Azure
+                                      Hybrid Benefit(AHB) or not for SQL.'
+                                    type: string
+                                  windowsLicenseCostOption:
+                                    description: 'WindowsLicenseCostOption: With Azure
+                                      Hybrid Benefit(AHB) or not for Windows.'
+                                    type: string
+                                type: object
+                              currency:
+                                description: 'Currency: currency to calculate prices
+                                  - default USD.'
+                                type: string
+                              discountPercentage:
+                                description: 'DiscountPercentage: flat discount percentage
+                                  to apply for the price - default 0'
+                                type: number
+                              lookbackPeriodInDays:
+                                description: 'LookbackPeriodInDays: How far back to
+                                  check the performance data - default is 30 (days).'
+                                type: number
+                              percentile:
+                                description: 'Percentile: Indicate the percentile
+                                  value for the performance sample. (Default is 95th
+                                  percentile)'
+                                type: number
+                              strategy:
+                                description: 'Strategy: Minimize cost or Migrate to
+                                  PaaS. - to evaluate based on the recommended strategy'
+                                type: string
+                              targetLocation:
+                                description: 'TargetLocation: The target location
+                                  for Azure SQL SKU for migration. - default West
+                                  US'
+                                type: string
+                            type: object
+                          skuRecommendationResults:
+                            description: 'SkuRecommendationResults: SKU Recommendation
+                              results for Azure migration targets for SQL Server.'
+                            properties:
+                              azureSqlDatabase:
+                                description: 'AzureSqlDatabase: SKU Recommendation
+                                  results for Azure SQL Database.'
+                                properties:
+                                  monthlyCost:
+                                    description: 'MonthlyCost: The monthly cost of
+                                      the particular SKU.'
+                                    properties:
+                                      computeCost:
+                                        description: 'ComputeCost: Represents the
+                                          Cost of Compute.'
+                                        type: number
+                                      iopsCost:
+                                        description: 'IopsCost: Represents the Cost
+                                          of IOPS.'
+                                        type: number
+                                      sqlLicenseCost:
+                                        description: 'SqlLicenseCost: Represents the
+                                          Cost of SQL license.'
+                                        type: number
+                                      storageCost:
+                                        description: 'StorageCost: Represents the
+                                          Cost of Storage.'
+                                        type: number
+                                      totalCost:
+                                        description: 'TotalCost: Represents the Total
+                                          Cost.'
+                                        type: number
+                                      windowsLicenseCost:
+                                        description: 'WindowsLicenseCost: Represents
+                                          the Cost of Windows license.'
+                                        type: number
+                                    type: object
+                                  monthlyCostOptions:
+                                    items:
+                                      description: The monthly cost values for this
+                                        saving option combination for the particular
+                                        SKU.
+                                      properties:
+                                        keyName:
+                                          description: 'KeyName: The unique combination
+                                            of saving options for a price e.g. With1YearASPAndProd.'
+                                          type: string
+                                        keyValue:
+                                          description: 'KeyValue: The Monthly cost
+                                            of the particular SKU.'
+                                          properties:
+                                            computeCost:
+                                              description: 'ComputeCost: Represents
+                                                the Cost of Compute.'
+                                              type: number
+                                            iopsCost:
+                                              description: 'IopsCost: Represents the
+                                                Cost of IOPS.'
+                                              type: number
+                                            storageCost:
+                                              description: 'StorageCost: Represents
+                                                the Cost of Storage.'
+                                              type: number
+                                          type: object
+                                      type: object
+                                    type: array
+                                  numberOfServerBlockerIssues:
+                                    type: integer
+                                  recommendationStatus:
+                                    description: 'RecommendationStatus: The target
+                                      recommendation Status for this database.'
+                                    type: string
+                                  targetSku:
+                                    properties:
+                                      category:
+                                        properties:
+                                          computeTier:
+                                            description: 'ComputeTier: The compute
+                                              tier of the target SKU.'
+                                            type: string
+                                          hardwareType:
+                                            description: 'HardwareType: The hardware
+                                              type of the target SKU.'
+                                            type: string
+                                          sqlPurchasingModel:
+                                            description: 'SqlPurchasingModel: The
+                                              SQL purchasing model of the target SKU.'
+                                            type: string
+                                          sqlServiceTier:
+                                            description: 'SqlServiceTier: The SQL
+                                              service tier of the target SKU.'
+                                            type: string
+                                          zoneRedundancyAvailable:
+                                            description: 'ZoneRedundancyAvailable:
+                                              Indicates if zone redundancy is available
+                                              for the target SKU.'
+                                            type: boolean
+                                        type: object
+                                      computeSize:
+                                        description: 'ComputeSize: Compute Size in
+                                          vCores.'
+                                        type: number
+                                      maxStorageIops:
+                                        description: 'MaxStorageIops: The maximum
+                                          storage IOPS in Azure SQL, will impact the
+                                          billing cost.'
+                                        type: number
+                                      maxThroughputMBps:
+                                        description: 'MaxThroughputMBps: The maximum
+                                          throughput in Azure SQL, will impact the
+                                          billing cost.'
+                                        type: number
+                                      predictedDataSizeInMb:
+                                        description: 'PredictedDataSizeInMb: The predicted
+                                          data size in MB in Azure SQL, will impact
+                                          the billing cost.'
+                                        type: number
+                                      predictedLogSizeInMb:
+                                        description: 'PredictedLogSizeInMb: The predicted
+                                          log size in MB in Azure SQL, will impact
+                                          the billing cost.'
+                                        type: number
+                                      storageMaxSizeInMb:
+                                        description: 'StorageMaxSizeInMb: maximum
+                                          storage for this particular SKU, in MB.'
+                                        type: number
+                                    type: object
+                                type: object
+                              azureSqlManagedInstance:
+                                description: 'AzureSqlManagedInstance: SKU Recommendation
+                                  results for Azure SQL Managed Instance.'
+                                properties:
+                                  monthlyCost:
+                                    description: 'MonthlyCost: The monthly cost of
+                                      the particular SKU.'
+                                    properties:
+                                      computeCost:
+                                        description: 'ComputeCost: Represents the
+                                          Cost of Compute.'
+                                        type: number
+                                      iopsCost:
+                                        description: 'IopsCost: Represents the Cost
+                                          of IOPS.'
+                                        type: number
+                                      sqlLicenseCost:
+                                        description: 'SqlLicenseCost: Represents the
+                                          Cost of SQL license.'
+                                        type: number
+                                      storageCost:
+                                        description: 'StorageCost: Represents the
+                                          Cost of Storage.'
+                                        type: number
+                                      totalCost:
+                                        description: 'TotalCost: Represents the Total
+                                          Cost.'
+                                        type: number
+                                      windowsLicenseCost:
+                                        description: 'WindowsLicenseCost: Represents
+                                          the Cost of Windows license.'
+                                        type: number
+                                    type: object
+                                  monthlyCostOptions:
+                                    items:
+                                      description: The monthly cost values for this
+                                        saving option combination for the particular
+                                        SKU.
+                                      properties:
+                                        keyName:
+                                          description: 'KeyName: The unique combination
+                                            of saving options for a price e.g. With1YearASPAndProd.'
+                                          type: string
+                                        keyValue:
+                                          description: 'KeyValue: The Monthly cost
+                                            of the particular SKU.'
+                                          properties:
+                                            computeCost:
+                                              description: 'ComputeCost: Represents
+                                                the Cost of Compute.'
+                                              type: number
+                                            iopsCost:
+                                              description: 'IopsCost: Represents the
+                                                Cost of IOPS.'
+                                              type: number
+                                            storageCost:
+                                              description: 'StorageCost: Represents
+                                                the Cost of Storage.'
+                                              type: number
+                                          type: object
+                                      type: object
+                                    type: array
+                                  numberOfServerBlockerIssues:
+                                    type: integer
+                                  recommendationStatus:
+                                    description: 'RecommendationStatus: The target
+                                      recommendation Status for this database.'
+                                    type: string
+                                  targetSku:
+                                    properties:
+                                      category:
+                                        properties:
+                                          computeTier:
+                                            description: 'ComputeTier: The compute
+                                              tier of the target SKU.'
+                                            type: string
+                                          hardwareType:
+                                            description: 'HardwareType: The hardware
+                                              type of the target SKU.'
+                                            type: string
+                                          sqlPurchasingModel:
+                                            description: 'SqlPurchasingModel: The
+                                              SQL purchasing model of the target SKU.'
+                                            type: string
+                                          sqlServiceTier:
+                                            description: 'SqlServiceTier: The SQL
+                                              service tier of the target SKU.'
+                                            type: string
+                                          zoneRedundancyAvailable:
+                                            description: 'ZoneRedundancyAvailable:
+                                              Indicates if zone redundancy is available
+                                              for the target SKU.'
+                                            type: boolean
+                                        type: object
+                                      computeSize:
+                                        description: 'ComputeSize: Compute Size in
+                                          vCores.'
+                                        type: number
+                                      maxStorageIops:
+                                        description: 'MaxStorageIops: The maximum
+                                          storage IOPS in Azure SQL, will impact the
+                                          billing cost.'
+                                        type: number
+                                      maxThroughputMBps:
+                                        description: 'MaxThroughputMBps: The maximum
+                                          throughput in Azure SQL, will impact the
+                                          billing cost.'
+                                        type: number
+                                      predictedDataSizeInMb:
+                                        description: 'PredictedDataSizeInMb: The predicted
+                                          data size in MB in Azure SQL, will impact
+                                          the billing cost.'
+                                        type: number
+                                      predictedLogSizeInMb:
+                                        description: 'PredictedLogSizeInMb: The predicted
+                                          log size in MB in Azure SQL, will impact
+                                          the billing cost.'
+                                        type: number
+                                      storageMaxSizeInMb:
+                                        description: 'StorageMaxSizeInMb: maximum
+                                          storage for this particular SKU, in MB.'
+                                        type: number
+                                    type: object
+                                type: object
+                              azureSqlVirtualMachine:
+                                description: 'AzureSqlVirtualMachine: SKU Recommendation
+                                  results for Azure SQL Virtual Machine.'
+                                properties:
+                                  monthlyCost:
+                                    description: 'MonthlyCost: The monthly cost of
+                                      the particular SKU.'
+                                    properties:
+                                      computeCost:
+                                        description: 'ComputeCost: Represents the
+                                          Cost of Compute.'
+                                        type: number
+                                      iopsCost:
+                                        description: 'IopsCost: Represents the Cost
+                                          of IOPS.'
+                                        type: number
+                                      sqlLicenseCost:
+                                        description: 'SqlLicenseCost: Represents the
+                                          Cost of SQL license.'
+                                        type: number
+                                      storageCost:
+                                        description: 'StorageCost: Represents the
+                                          Cost of Storage.'
+                                        type: number
+                                      totalCost:
+                                        description: 'TotalCost: Represents the Total
+                                          Cost.'
+                                        type: number
+                                      windowsLicenseCost:
+                                        description: 'WindowsLicenseCost: Represents
+                                          the Cost of Windows license.'
+                                        type: number
+                                    type: object
+                                  monthlyCostOptions:
+                                    items:
+                                      description: The monthly cost values for this
+                                        saving option combination for the particular
+                                        SKU.
+                                      properties:
+                                        keyName:
+                                          description: 'KeyName: The unique combination
+                                            of saving options for a price e.g. With1YearASPAndProd.'
+                                          type: string
+                                        keyValue:
+                                          description: 'KeyValue: The Monthly cost
+                                            of the particular SKU.'
+                                          properties:
+                                            computeCost:
+                                              description: 'ComputeCost: Represents
+                                                the Cost of Compute.'
+                                              type: number
+                                            iopsCost:
+                                              description: 'IopsCost: Represents the
+                                                Cost of IOPS.'
+                                              type: number
+                                            storageCost:
+                                              description: 'StorageCost: Represents
+                                                the Cost of Storage.'
+                                              type: number
+                                          type: object
+                                      type: object
+                                    type: array
+                                  numberOfServerBlockerIssues:
+                                    type: integer
+                                  recommendationStatus:
+                                    description: 'RecommendationStatus: The target
+                                      recommendation Status for this database.'
+                                    type: string
+                                  targetSku:
+                                    properties:
+                                      category:
+                                        properties:
+                                          availableVmSkus:
+                                            description: 'AvailableVmSkus: Available
+                                              VM SKUs for the Azure SQL Virtual Machine.'
+                                            items:
+                                              type: string
+                                            type: array
+                                          virtualMachineFamily:
+                                            description: 'VirtualMachineFamily: The
+                                              virtual machine family of the target
+                                              SKU.'
+                                            type: string
+                                        type: object
+                                      computeSize:
+                                        description: 'ComputeSize: Compute Size in
+                                          vCores.'
+                                        type: number
+                                      dataDiskSizes:
+                                        description: 'DataDiskSizes: Data disk sizes.'
+                                        items:
+                                          description: disk size values
+                                          properties:
+                                            caching:
+                                              description: 'Caching: Caching configuration
+                                                - e.g. read only caching'
+                                              type: string
+                                            diskType:
+                                              description: 'DiskType: Type of managed
+                                                disk.'
+                                              type: string
+                                            maxIops:
+                                              description: 'MaxIops: maximum number
+                                                of input/output operations per second
+                                                (IOPS).'
+                                              type: number
+                                            maxSizeInGib:
+                                              description: 'MaxSizeInGib: maximum
+                                                disk size in GiB.'
+                                              type: number
+                                            maxThroughputInMbps:
+                                              description: 'MaxThroughputInMbps: maximum
+                                                throughput in MB/s.'
+                                              type: number
+                                            redundancy:
+                                              description: 'Redundancy: Redundancy
+                                                option.'
+                                              type: string
+                                            size:
+                                              description: 'Size: Size of the managed
+                                                disk - e.g. P30, P40.'
+                                              type: string
+                                          type: object
+                                        type: array
+                                      logDiskSizes:
+                                        description: 'LogDiskSizes: Log disk sizes.'
+                                        items:
+                                          description: disk size values
+                                          properties:
+                                            caching:
+                                              description: 'Caching: Caching configuration
+                                                - e.g. read only caching'
+                                              type: string
+                                            diskType:
+                                              description: 'DiskType: Type of managed
+                                                disk.'
+                                              type: string
+                                            maxIops:
+                                              description: 'MaxIops: maximum number
+                                                of input/output operations per second
+                                                (IOPS).'
+                                              type: number
+                                            maxSizeInGib:
+                                              description: 'MaxSizeInGib: maximum
+                                                disk size in GiB.'
+                                              type: number
+                                            maxThroughputInMbps:
+                                              description: 'MaxThroughputInMbps: maximum
+                                                throughput in MB/s.'
+                                              type: number
+                                            redundancy:
+                                              description: 'Redundancy: Redundancy
+                                                option.'
+                                              type: string
+                                            size:
+                                              description: 'Size: Size of the managed
+                                                disk - e.g. P30, P40.'
+                                              type: string
+                                          type: object
+                                        type: array
+                                      predictedDataSizeInMb:
+                                        description: 'PredictedDataSizeInMb: The predicted
+                                          data size in MB in Azure SQL, will impact
+                                          the billing cost.'
+                                        type: number
+                                      predictedLogSizeInMb:
+                                        description: 'PredictedLogSizeInMb: The predicted
+                                          log size in MB in Azure SQL, will impact
+                                          the billing cost.'
+                                        type: number
+                                      tempDbDiskSizes:
+                                        description: 'TempDbDiskSizes: temp db disk
+                                          sizes.'
+                                        items:
+                                          description: disk size values
+                                          properties:
+                                            caching:
+                                              description: 'Caching: Caching configuration
+                                                - e.g. read only caching'
+                                              type: string
+                                            diskType:
+                                              description: 'DiskType: Type of managed
+                                                disk.'
+                                              type: string
+                                            maxIops:
+                                              description: 'MaxIops: maximum number
+                                                of input/output operations per second
+                                                (IOPS).'
+                                              type: number
+                                            maxSizeInGib:
+                                              description: 'MaxSizeInGib: maximum
+                                                disk size in GiB.'
+                                              type: number
+                                            maxThroughputInMbps:
+                                              description: 'MaxThroughputInMbps: maximum
+                                                throughput in MB/s.'
+                                              type: number
+                                            redundancy:
+                                              description: 'Redundancy: Redundancy
+                                                option.'
+                                              type: string
+                                            size:
+                                              description: 'Size: Size of the managed
+                                                disk - e.g. P30, P40.'
+                                              type: string
+                                          type: object
+                                        type: array
+                                      virtualMachineSize:
+                                        description: 'VirtualMachineSize: size parameters
+                                          for VM size.'
+                                        properties:
+                                          azureSkuName:
+                                            description: 'AzureSkuName: Virtual Machine
+                                              SKU name,: Eg : Standard_F16s.'
+                                            type: string
+                                          computeSize:
+                                            description: 'ComputeSize: Compute Size
+                                              in vCores.'
+                                            type: number
+                                          maxNetworkInterfaces:
+                                            description: 'MaxNetworkInterfaces: maximum
+                                              network interfaces.'
+                                            type: number
+                                          sizeName:
+                                            description: 'SizeName: VM Size, for example
+                                              : M64ls'
+                                            type: string
+                                          vCPUsAvailable:
+                                            description: 'VCPUsAvailable: Available
+                                              vCores. This can be less than the vCores
+                                              in the Constrained vCPU VM Sizes.'
+                                            type: number
+                                          virtualMachineFamily:
+                                            description: 'VirtualMachineFamily: Virtual
+                                              Machine Family, for example : standardMSFamily'
+                                            type: string
+                                        type: object
+                                    type: object
+                                type: object
+                            type: object
+                          version:
+                            description: 'Version: version of this migration assessment
+                              report - to be passed by the migration assessment engine.'
+                            type: string
+                        type: object
+                    type: object
+                  monitoring:
+                    description: 'Monitoring: The monitoring configuration.'
+                    properties:
+                      enabled:
+                        description: 'Enabled: Indicates if monitoring is enabled
+                          for this SQL Server instance.'
+                        type: boolean
+                    type: object
+                  patchLevel:
+                    description: 'PatchLevel: SQL Server update level.'
+                    type: string
+                  productId:
+                    description: 'ProductId: SQL Server product ID.'
+                    type: string
+                  provisioningState:
+                    description: 'ProvisioningState: The provisioning state of the
+                      Arc-enabled SQL Server resource.'
+                    type: string
+                  serviceType:
+                    description: |-
+                      ServiceType: Indicates if the resource represents a SQL Server engine or a SQL Server component service installed on the
+                      host.
+                    type: string
+                  status:
+                    description: 'Status: The cloud connectivity status.'
+                    type: string
+                  tcpDynamicPorts:
+                    description: 'TcpDynamicPorts: Dynamic TCP ports used by SQL Server.'
+                    type: string
+                  tcpStaticPorts:
+                    description: 'TcpStaticPorts: Static TCP ports used by SQL Server.'
+                    type: string
+                  traceFlags:
+                    description: 'TraceFlags: An array of integers, where each value
+                      represents the enabled trace flags in SQL Server.'
+                    items:
+                      type: integer
+                    type: array
+                  upgradeLockedUntil:
+                    description: |-
+                      UpgradeLockedUntil: Upgrade Action for this resource is locked until it expires. The Expiration time indicated by this
+                      value. It is not locked when it is empty.
+                    type: string
+                  vCore:
+                    description: 'VCore: The number of logical processors used by
+                      the SQL Server instance.'
+                    type: string
+                  version:
+                    description: 'Version: SQL Server version.'
+                    type: string
+                  vmId:
+                    description: 'VmId: The unique ID of the hybrid machine that this
+                      resource belongs to.'
+                    type: string
+                type: object
+              systemData:
+                description: 'SystemData: Azure Resource Manager metadata containing
+                  createdBy and modifiedBy information.'
+                properties:
+                  createdAt:
+                    description: 'CreatedAt: The timestamp of resource creation (UTC).'
+                    type: string
+                  createdBy:
+                    description: 'CreatedBy: The identity that created the resource.'
+                    type: string
+                  createdByType:
+                    description: 'CreatedByType: The type of identity that created
+                      the resource.'
+                    type: string
+                  lastModifiedAt:
+                    description: 'LastModifiedAt: The timestamp of resource last modification
+                      (UTC)'
+                    type: string
+                  lastModifiedBy:
+                    description: 'LastModifiedBy: The identity that last modified
+                      the resource.'
+                    type: string
+                  lastModifiedByType:
+                    description: 'LastModifiedByType: The type of identity that last
+                      modified the resource.'
+                    type: string
+                type: object
+              tags:
+                additionalProperties:
+                  type: string
+                description: 'Tags: Resource tags.'
+                type: object
+              type:
+                description: 'Type: The type of the resource. E.g. "Microsoft.Compute/virtualMachines"
+                  or "Microsoft.Storage/storageAccounts"'
+                type: string
+            type: object
+        type: object
+        x-kubernetes-validations:
+        - fieldPath: .spec.owner
+          message: spec.owner cannot be changed or removed; delete the object and
+            create it again
+          reason: FieldValueForbidden
+          rule: '!has(oldSelf.spec) || !has(oldSelf.spec.owner) || (has(self.spec)
+            && has(self.spec.owner) && self.spec.owner == oldSelf.spec.owner)'
+        - fieldPath: .spec.azureName
+          message: spec.azureName cannot be changed or removed once set; delete the
+            object and create it again
+          reason: FieldValueForbidden
+          rule: '!has(oldSelf.spec) || !has(oldSelf.spec.azureName) || size(oldSelf.spec.azureName)
+            == 0 || (has(self.spec) && has(self.spec.azureName) && self.spec.azureName
+            == oldSelf.spec.azureName)'
+    served: true
+    storage: true
+    subresources:
+      status: {}

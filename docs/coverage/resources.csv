@@ -423,18 +423,18 @@ Microsoft.AwsConnector,Microsoft.AwsConnector/ssmParameters,18,,0,,0,18,false,sp
 Microsoft.AwsConnector,Microsoft.AwsConnector/ssmResourceComplianceSummaryItems,31,,0,,0,31,false,spec_api=2024-12-01,25,0,0,25
 Microsoft.AwsConnector,Microsoft.AwsConnector/wafv2LoggingConfigurations,21,,0,,0,21,false,spec_api=2024-12-01,21,0,0,21
 Microsoft.AwsConnector,Microsoft.AwsConnector/wafWebACLSummaries,11,,0,,0,11,false,spec_api=2024-12-01,11,0,0,11
-Microsoft.AzureActiveDirectory,Microsoft.AzureActiveDirectory/b2cDirectories,6,,0,,0,6,false,spec_api=2021-04-01,6,0,0,6
-Microsoft.AzureActiveDirectory,Microsoft.AzureActiveDirectory/guestUsages,3,,0,,0,3,false,spec_api=2021-04-01,3,0,0,3
-Microsoft.AzureArcData,Microsoft.AzureArcData/dataControllers,27,,0,,0,27,false,spec_api=2026-01-01,27,0,0,27
-Microsoft.AzureArcData,Microsoft.AzureArcData/dataControllers/activeDirectoryConnectors,16,,0,,0,16,false,spec_api=2026-01-01,16,0,0,16
-Microsoft.AzureArcData,Microsoft.AzureArcData/postgresInstances,16,,0,,0,16,false,spec_api=2026-01-01,16,0,0,16
-Microsoft.AzureArcData,Microsoft.AzureArcData/sqlManagedInstances,43,,0,,0,43,false,spec_api=2026-01-01,43,0,0,43
-Microsoft.AzureArcData,Microsoft.AzureArcData/sqlManagedInstances/failoverGroups,11,,0,,0,11,false,spec_api=2026-01-01,11,0,0,11
-Microsoft.AzureArcData,Microsoft.AzureArcData/sqlServerEsuLicenses,7,,0,,0,7,false,spec_api=2026-01-01,7,0,0,7
-Microsoft.AzureArcData,Microsoft.AzureArcData/sqlServerInstances,36,,0,,0,36,false,spec_api=2026-01-01,36,0,0,36
-Microsoft.AzureArcData,Microsoft.AzureArcData/sqlServerInstances/availabilityGroups,33,,0,,0,33,false,spec_api=2026-01-01,33,0,0,33
-Microsoft.AzureArcData,Microsoft.AzureArcData/sqlServerInstances/databases,32,,0,,0,32,false,spec_api=2026-01-01,32,0,0,32
-Microsoft.AzureArcData,Microsoft.AzureArcData/sqlServerLicenses,7,,0,,0,7,false,spec_api=2026-01-01,7,0,0,7
+Microsoft.AzureActiveDirectory,Microsoft.AzureActiveDirectory/b2cDirectories,6,,0,azureactivedirectory.azure.hfl.dev/B2CDirectory,6,0,false,spec_api=2021-04-01; ours_api=2021-04-01,6,0,6,0
+Microsoft.AzureActiveDirectory,Microsoft.AzureActiveDirectory/guestUsages,3,,0,azureactivedirectory.azure.hfl.dev/GuestUsage,3,0,false,spec_api=2021-04-01; ours_api=2021-04-01,3,0,3,0
+Microsoft.AzureArcData,Microsoft.AzureArcData/dataControllers,27,,0,azurearcdata.azure.hfl.dev/DataController,27,0,false,spec_api=2026-01-01; ours_api=2026-01-01,27,0,27,0
+Microsoft.AzureArcData,Microsoft.AzureArcData/dataControllers/activeDirectoryConnectors,16,,0,azurearcdata.azure.hfl.dev/DataControllersActiveDirectoryConnector,12,4,false,spec_api=2026-01-01; ours_api=2026-01-01,16,0,12,4
+Microsoft.AzureArcData,Microsoft.AzureArcData/postgresInstances,16,,0,azurearcdata.azure.hfl.dev/PostgresInstance,16,0,false,spec_api=2026-01-01; ours_api=2026-01-01,16,0,16,0
+Microsoft.AzureArcData,Microsoft.AzureArcData/sqlManagedInstances,43,,0,azurearcdata.azure.hfl.dev/SqlManagedInstance,36,7,false,spec_api=2026-01-01; ours_api=2026-01-01,43,0,36,7
+Microsoft.AzureArcData,Microsoft.AzureArcData/sqlManagedInstances/failoverGroups,11,,0,azurearcdata.azure.hfl.dev/SqlManagedInstancesFailoverGroup,8,3,false,spec_api=2026-01-01; ours_api=2026-01-01,11,0,8,3
+Microsoft.AzureArcData,Microsoft.AzureArcData/sqlServerEsuLicenses,7,,0,azurearcdata.azure.hfl.dev/SqlServerEsuLicense,7,0,false,spec_api=2026-01-01; ours_api=2026-01-01,7,0,7,0
+Microsoft.AzureArcData,Microsoft.AzureArcData/sqlServerInstances,36,,0,azurearcdata.azure.hfl.dev/SqlServerInstance,33,3,false,spec_api=2026-01-01; ours_api=2026-01-01,36,0,33,3
+Microsoft.AzureArcData,Microsoft.AzureArcData/sqlServerInstances/availabilityGroups,33,,0,azurearcdata.azure.hfl.dev/SqlServerInstancesAvailabilityGroup,32,1,false,spec_api=2026-01-01; ours_api=2026-01-01,33,0,32,1
+Microsoft.AzureArcData,Microsoft.AzureArcData/sqlServerInstances/databases,32,,0,azurearcdata.azure.hfl.dev/SqlServerInstancesDatabase,31,1,false,spec_api=2026-01-01; ours_api=2026-01-01,32,0,31,1
+Microsoft.AzureArcData,Microsoft.AzureArcData/sqlServerLicenses,7,,0,azurearcdata.azure.hfl.dev/SqlServerLicense,7,0,false,spec_api=2026-01-01; ours_api=2026-01-01,7,0,7,0
 Microsoft.AzureBridge.Admin,Microsoft.AzureBridge.Admin/activations,6,,0,,0,6,false,spec_api=2016-01-01; spec-preview-only,6,0,0,6
 Microsoft.AzureBridge.Admin,Microsoft.AzureBridge.Admin/activations/downloadedProducts,28,,0,,0,28,false,spec_api=2016-01-01; spec-preview-only,28,0,0,28
 Microsoft.AzureData,Microsoft.AzureData/sqlServerRegistrations,5,,0,,0,5,false,spec_api=2019-07-24-preview; spec-preview-only,5,0,0,5

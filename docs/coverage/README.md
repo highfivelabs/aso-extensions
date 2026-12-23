@@ -337,17 +337,17 @@ Generated; these cannot drift from the data.
 
 **Denominator.** 414 spec sets (303 with a stable version, 111 preview-only) were read through 1932 files: 2,424 resources in 280 services, 43,369 attributes. 330 of the resources are at a preview version only (no stable version of that file exists); 41 have no request body and so no attributes.
 
-**Result**, each field once ("Distinct attributes"): 32,589 attributes; official 5,400 (16.6%) in 299 resources; ours beyond official 10,029 (30.8%) in 998 further resources; uncovered 17,160 (52.7%).
+**Result**, each field once ("Distinct attributes"): 32,589 attributes; official 5,400 (16.6%) in 299 resources; ours beyond official 10,247 (31.4%) in 1010 further resources; uncovered 16,942 (52.0%).
 
-**Per path** (one per row of `attributes.csv`): official 7,120 attributes (16.4%); ours beyond official 14,039 (32.4%); uncovered 22,210 (51.2%).
+**Per path** (one per row of `attributes.csv`): official 7,120 attributes (16.4%); ours beyond official 14,257 (32.9%); uncovered 21,992 (50.7%).
 
 **ASO.** 299 kinds in 47 API groups, read from their API types (the Go types the CRDs are generated from) and ARM wire types, one per ARM type, at the newest stable version ASO has. 299 are resources in the denominator; **unmapped: 0** (an ASO kind whose ARM type no spec read here has). In 166 of the 299 matched resources ASO's API version is not the version of the denominator (it lags, or in a few cases leads); for those the attributes are compared with the ASO version's own, so what only the newer version added counts as uncovered.
 
 **Older spec versions.** 0 resource types that ASO or we cover are not in the latest version of their spec file and were read from an older one (`not-in-latest-spec-version` in `notes`).
 
-**Tiers.** tier 1 has 17 services, 4,344 attributes, 45.4% covered by official and 38.2% more by ours; tier 2 has 18 services, 5,950 attributes, 32.6% covered by official and 50.9% more by ours; tier 3 has 245 services, 22,295 attributes, 6.7% covered by official and 24.0% more by ours.
+**Tiers.** tier 1 has 17 services, 4,344 attributes, 45.4% covered by official and 38.2% more by ours; tier 2 has 18 services, 5,950 attributes, 32.6% covered by official and 50.9% more by ours; tier 3 has 245 services, 22,295 attributes, 6.7% covered by official and 24.9% more by ours.
 
-**Categories.** platform-foundation has 18 services, 246 resources, 3,147 attributes, 47.3% covered by official and 43.5% more by ours; security-adjacent has 7 services, 93 resources, 999 attributes, 9.0% covered by official and 83.8% more by ours; application has 35 services, 823 resources, 9,670 attributes, 38.3% covered by official and 39.7% more by ours; other has 230 services, 1262 resources, 18,773 attributes, 0.6% covered by official and 21.2% more by ours.
+**Categories.** platform-foundation has 18 services, 246 resources, 3,147 attributes, 47.3% covered by official and 43.5% more by ours; security-adjacent has 7 services, 93 resources, 999 attributes, 9.0% covered by official and 83.8% more by ours; application has 35 services, 823 resources, 9,670 attributes, 38.3% covered by official and 39.7% more by ours; other has 230 services, 1262 resources, 18,773 attributes, 0.6% covered by official and 22.4% more by ours.
 
 **Ours.**
 
@@ -505,6 +505,18 @@ Generated; these cannot drift from the data.
 | `avs.azure.hfl.dev/PrivateCloudsWorkloadNetworksPublicIP` | `Microsoft.AVS/privateClouds/workloadNetworks/publicIPs` | ARM wire type of the generated kind (`apis/arm`) |
 | `avs.azure.hfl.dev/PrivateCloudsWorkloadNetworksSegment` | `Microsoft.AVS/privateClouds/workloadNetworks/segments` | ARM wire type of the generated kind (`apis/arm`) |
 | `avs.azure.hfl.dev/PrivateCloudsWorkloadNetworksVmGroup` | `Microsoft.AVS/privateClouds/workloadNetworks/vmGroups` | ARM wire type of the generated kind (`apis/arm`) |
+| `azureactivedirectory.azure.hfl.dev/B2CDirectory` | `Microsoft.AzureActiveDirectory/b2cDirectories` | ARM wire type of the generated kind (`apis/arm`) |
+| `azureactivedirectory.azure.hfl.dev/GuestUsage` | `Microsoft.AzureActiveDirectory/guestUsages` | ARM wire type of the generated kind (`apis/arm`) |
+| `azurearcdata.azure.hfl.dev/DataController` | `Microsoft.AzureArcData/dataControllers` | ARM wire type of the generated kind (`apis/arm`) |
+| `azurearcdata.azure.hfl.dev/DataControllersActiveDirectoryConnector` | `Microsoft.AzureArcData/dataControllers/activeDirectoryConnectors` | ARM wire type of the generated kind (`apis/arm`) |
+| `azurearcdata.azure.hfl.dev/PostgresInstance` | `Microsoft.AzureArcData/postgresInstances` | ARM wire type of the generated kind (`apis/arm`) |
+| `azurearcdata.azure.hfl.dev/SqlManagedInstance` | `Microsoft.AzureArcData/sqlManagedInstances` | ARM wire type of the generated kind (`apis/arm`) |
+| `azurearcdata.azure.hfl.dev/SqlManagedInstancesFailoverGroup` | `Microsoft.AzureArcData/sqlManagedInstances/failoverGroups` | ARM wire type of the generated kind (`apis/arm`) |
+| `azurearcdata.azure.hfl.dev/SqlServerEsuLicense` | `Microsoft.AzureArcData/sqlServerEsuLicenses` | ARM wire type of the generated kind (`apis/arm`) |
+| `azurearcdata.azure.hfl.dev/SqlServerInstance` | `Microsoft.AzureArcData/sqlServerInstances` | ARM wire type of the generated kind (`apis/arm`) |
+| `azurearcdata.azure.hfl.dev/SqlServerInstancesAvailabilityGroup` | `Microsoft.AzureArcData/sqlServerInstances/availabilityGroups` | ARM wire type of the generated kind (`apis/arm`) |
+| `azurearcdata.azure.hfl.dev/SqlServerInstancesDatabase` | `Microsoft.AzureArcData/sqlServerInstances/databases` | ARM wire type of the generated kind (`apis/arm`) |
+| `azurearcdata.azure.hfl.dev/SqlServerLicense` | `Microsoft.AzureArcData/sqlServerLicenses` | ARM wire type of the generated kind (`apis/arm`) |
 | `azurefleet.azure.hfl.dev/Fleet` | `Microsoft.AzureFleet/fleets` | ARM wire type of the generated kind (`apis/arm`) |
 | `azurestackhci.azure.hfl.dev/Cluster` | `Microsoft.AzureStackHCI/clusters` | ARM wire type of the generated kind (`apis/arm`) |
 | `azurestackhci.azure.hfl.dev/ClustersArcSetting` | `Microsoft.AzureStackHCI/clusters/arcSettings` | ARM wire type of the generated kind (`apis/arm`) |
@@ -1498,10 +1510,10 @@ checks found:
 <!-- upjet:start -->
 | What | Count |
 | --- | ---: |
-| Kinds of ours (in the denominator) | 1068 |
+| Kinds of ours (in the denominator) | 1080 |
 | ... with an Upjet resource | 296 |
 | ... of which Upjet's maintainers have not tested (`externalnamenottested.go`) | 61 |
-| ... with none (`noUpjet` and unmatched) | 772 |
+| ... with none (`noUpjet` and unmatched) | 784 |
 | Upjet references on our kinds | 516 |
 | ... a Kubernetes reference here | 88 |
 | ... of which labelled from Upjet (`hack/coverage/upjet.yaml`) | 0 |

@@ -18,6 +18,8 @@ rules:
   - authorization.azure.hfl.dev
   - automation.azure.hfl.dev
   - avs.azure.hfl.dev
+  - azureactivedirectory.azure.hfl.dev
+  - azurearcdata.azure.hfl.dev
   - azurefleet.azure.hfl.dev
   - azurestackhci.azure.hfl.dev
   - azurestackhcivm.azure.hfl.dev
@@ -140,6 +142,8 @@ rules:
   - authorization.azure.hfl.dev
   - automation.azure.hfl.dev
   - avs.azure.hfl.dev
+  - azureactivedirectory.azure.hfl.dev
+  - azurearcdata.azure.hfl.dev
   - azurefleet.azure.hfl.dev
   - azurestackhci.azure.hfl.dev
   - azurestackhcivm.azure.hfl.dev
