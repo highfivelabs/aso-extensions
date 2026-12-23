@@ -96,6 +96,8 @@ groupModelConfiguration:
       Parameters:
         $importSecretMode: optional # a script may be given a password
     Role:
+      MinInstanceCount:
+        $importSecretMode: never # a number; the specification gives it the format password
       ScriptActions:
         $importSecretMode: never # a list of scripts; the specification marks the whole list as secret
     LinuxOperatingSystemProfile:
