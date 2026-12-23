@@ -143,10 +143,8 @@ groupModelConfiguration:
   2026-07-01:
     # docs/plan.md f49: sandbox groups and their network connections, and
     # Azure SRE Agent agents and their connectors (specification/app's
-    # SreAgent, same version). Not a Dapr component's resiliency policies:
-    # they exist only here, and our ManagedEnvironmentsDaprComponent is a
-    # 2025-01-01 kind, so the policy's owner would be the unexported
-    # ManagedEnvironments_DaprComponent of this version (an ARM ID only).
+    # SreAgent, same version). A Dapr component's resiliency policies are
+    # below (f147), with their owner by ARM ID (generator/armid-owners.txt).
     SandboxGroup:
       $exportAs: SandboxGroup
       $supportedFrom: v0.1.0

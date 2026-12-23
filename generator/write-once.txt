@@ -11,3 +11,5 @@ Microsoft.EdgeOrder/orderItems
 # Azure's spec: a PUT of a Data Box job cannot update it, and making one orders
 # a device (docs/plan.md f140).
 Microsoft.DataBox/jobs
+# A PostgreSQL migration starts when it is made, and another PUT could start it again (docs/plan.md f147).
+Microsoft.DBforPostgreSQL/flexibleServers/migrations

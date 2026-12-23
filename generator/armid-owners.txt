@@ -18,5 +18,6 @@ Microsoft.DatabaseWatcher/watchers/alertRuleResources
 # manager to list and watch another kind (f144).
 Microsoft.Sql/servers/databases/vulnerabilityAssessments/rules/baselines
 # Our Dapr component is a kind of an older API version, whose name the generator does not
-# connect with the newer version's child (docs/plan.md f49).
+# connect with the newer version's child (docs/plan.md f49), so this owner has a kind and
+# still has to be given by its ARM ID.
 Microsoft.App/managedEnvironments/daprComponents/resiliencyPolicies
