@@ -161,3 +161,12 @@ groupModelConfiguration:
         $importSecretMode: never # a secret's OCID in an Oracle vault, not the secret
       WalletSecretId:
         $importSecretMode: never # a secret's OCID in an Oracle vault, not the secret
+    KafkaConnectionDetails:
+      PasswordSecretId:
+        $importSecretMode: never # a secret's OCID in an Oracle vault, not the secret
+      SslKeyPasswordSecretId:
+        $importSecretMode: never # a secret's OCID in an Oracle vault, not the secret
+      TrustStorePasswordSecretId:
+        $importSecretMode: never # a secret's OCID in an Oracle vault, not the secret
+      KeyStorePasswordSecretId:
+        $importSecretMode: never # a secret's OCID in an Oracle vault, not the secret

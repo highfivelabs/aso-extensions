@@ -693,6 +693,19 @@ operationalinsights.azure.hfl.dev/WorkspacesTable,Microsoft.OperationalInsights/
 operationsmanagement.azure.hfl.dev/ManagementAssociation,Microsoft.OperationsManagement/ManagementAssociations,conformance,,no Upjet resource,,,,,,,,
 operationsmanagement.azure.hfl.dev/ManagementConfiguration,Microsoft.OperationsManagement/ManagementConfigurations,conformance,,no Upjet resource,,,,,,,,
 operationsmanagement.azure.hfl.dev/Solution,Microsoft.OperationsManagement/solutions,kind test (TestOperationsManagementSolution),azurerm_log_analytics_solution,true,1,1,0,0,1,1,0,n/a (provider)
+oracle.azure.hfl.dev/AutonomousDatabase,Oracle.Database/autonomousDatabases,conformance,azurerm_oracle_autonomous_database;azurerm_oracle_autonomous_database_clone_from_backup;azurerm_oracle_autonomous_database_clone_from_database,true,3,3,2,0,0,3,0,agrees
+oracle.azure.hfl.dev/AutonomousDatabasesAutonomousDatabaseBackup,Oracle.Database/autonomousDatabases/autonomousDatabaseBackups,conformance,azurerm_oracle_autonomous_database_backup,true,0,1,0,0,0,1,1,n/a (no provider path)
+oracle.azure.hfl.dev/CloudExadataInfrastructure,Oracle.Database/cloudExadataInfrastructures,conformance,azurerm_oracle_exadata_infrastructure,false,0,0,0,0,0,0,0,agrees
+oracle.azure.hfl.dev/CloudVmCluster,Oracle.Database/cloudVmClusters,conformance,azurerm_oracle_cloud_vm_cluster,false,0,0,0,0,0,0,0,agrees
+oracle.azure.hfl.dev/CloudVmClustersVirtualNetworkAddress,Oracle.Database/cloudVmClusters/virtualNetworkAddresses,conformance,,no Upjet resource,,,,,,,,
+oracle.azure.hfl.dev/DbSystem,Oracle.Database/dbSystems,conformance,,no Upjet resource,,,,,,,,
+oracle.azure.hfl.dev/ExadbVmCluster,Oracle.Database/exadbVmClusters,conformance,,no Upjet resource,,,,,,,,
+oracle.azure.hfl.dev/ExascaleDbStorageVault,Oracle.Database/exascaleDbStorageVaults,conformance,,no Upjet resource,,,,,,,,
+oracle.azure.hfl.dev/GoldenGateConnection,Oracle.Database/goldenGateConnections,conformance,,no Upjet resource,,,,,,,,
+oracle.azure.hfl.dev/GoldenGateDeployment,Oracle.Database/goldenGateDeployments,conformance,,no Upjet resource,,,,,,,,
+oracle.azure.hfl.dev/NetworkAnchor,Oracle.Database/networkAnchors,conformance,,no Upjet resource,,,,,,,,
+oracle.azure.hfl.dev/OracleSubscription,Oracle.Database/oracleSubscriptions,conformance,,no Upjet resource,,,,,,,,
+oracle.azure.hfl.dev/ResourceAnchor,Oracle.Database/resourceAnchors,conformance,,no Upjet resource,,,,,,,,
 policyinsights.azure.hfl.dev/PolicyAttestation,Microsoft.PolicyInsights/attestations,kind test (TestPolicyRemediationAndAttestation),,no Upjet resource,,,,,,,,
 policyinsights.azure.hfl.dev/PolicyRemediation,Microsoft.PolicyInsights/remediations,kind test (TestPolicyRemediationAndAttestation),azurerm_management_group_policy_remediation;azurerm_resource_group_policy_remediation;azurerm_resource_policy_remediation;azurerm_subscription_policy_remediation,false;true,3,0,0,0,0,2,0,agrees
 powerbidedicated.azure.hfl.dev/AutoScaleVCore,Microsoft.PowerBIDedicated/autoScaleVCores,conformance,,no Upjet resource,,,,,,,,

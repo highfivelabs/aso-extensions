@@ -87,6 +87,7 @@ rules:
   - notificationhubs.azure.hfl.dev
   - operationalinsights.azure.hfl.dev
   - operationsmanagement.azure.hfl.dev
+  - oracle.azure.hfl.dev
   - policyinsights.azure.hfl.dev
   - powerbidedicated.azure.hfl.dev
   - purview.azure.hfl.dev
@@ -202,6 +203,7 @@ rules:
   - notificationhubs.azure.hfl.dev
   - operationalinsights.azure.hfl.dev
   - operationsmanagement.azure.hfl.dev
+  - oracle.azure.hfl.dev
   - policyinsights.azure.hfl.dev
   - powerbidedicated.azure.hfl.dev
   - purview.azure.hfl.dev

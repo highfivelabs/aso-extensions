@@ -323,6 +323,9 @@ import (
 	operationsmanagement_customizations "github.com/highfivelabs/aso-extensions/apis/arm/operationsmanagement/customizations"
 	operationsmanagement_v20151101p "github.com/highfivelabs/aso-extensions/apis/arm/operationsmanagement/v20151101preview"
 	operationsmanagement_v20151101ps "github.com/highfivelabs/aso-extensions/apis/arm/operationsmanagement/v20151101preview/storage"
+	oracle_customizations "github.com/highfivelabs/aso-extensions/apis/arm/oracle/customizations"
+	oracle_v20260601 "github.com/highfivelabs/aso-extensions/apis/arm/oracle/v20260601"
+	oracle_v20260601s "github.com/highfivelabs/aso-extensions/apis/arm/oracle/v20260601/storage"
 	policyinsights_customizations "github.com/highfivelabs/aso-extensions/apis/arm/policyinsights/customizations"
 	policyinsights_v20241001 "github.com/highfivelabs/aso-extensions/apis/arm/policyinsights/v20241001"
 	policyinsights_v20241001s "github.com/highfivelabs/aso-extensions/apis/arm/policyinsights/v20241001/storage"
@@ -4482,6 +4485,111 @@ func getKnownStorageTypes() []*registration.StorageType {
 	result = append(result, &registration.StorageType{Obj: new(operationsmanagement_v20151101p.ManagementAssociation)})
 	result = append(result, &registration.StorageType{Obj: new(operationsmanagement_v20151101p.ManagementConfiguration)})
 	result = append(result, &registration.StorageType{Obj: new(operationsmanagement_v20151101p.Solution)})
+	result = append(result, &registration.StorageType{
+		Obj: new(oracle_v20260601.AutonomousDatabase),
+		Indexes: []registration.Index{
+			{
+				Key:  ".spec.properties.clone.adminPassword",
+				Func: indexOracleAutonomousDatabaseCloneAdminPassword,
+			},
+			{
+				Key:  ".spec.properties.cloneFromBackupTimestamp.adminPassword",
+				Func: indexOracleAutonomousDatabaseCloneFromBackupTimestampAdminPassword,
+			},
+			{
+				Key:  ".spec.properties.crossRegionDisasterRecovery.adminPassword",
+				Func: indexOracleAutonomousDatabaseCrossRegionDisasterRecoveryAdminPassword,
+			},
+			{
+				Key:  ".spec.properties.regular.adminPassword",
+				Func: indexOracleAutonomousDatabaseRegularAdminPassword,
+			},
+		},
+		Watches: []registration.Watch{
+			{
+				Type: &v1.Secret{},
+				MakeEventHandler: watchSecretsFactory(
+					[]string{
+						".spec.properties.clone.adminPassword",
+						".spec.properties.cloneFromBackupTimestamp.adminPassword",
+						".spec.properties.crossRegionDisasterRecovery.adminPassword",
+						".spec.properties.regular.adminPassword",
+					},
+					&oracle_v20260601.AutonomousDatabaseList{}),
+			},
+		},
+	})
+	result = append(result, &registration.StorageType{Obj: new(oracle_v20260601.AutonomousDatabasesAutonomousDatabaseBackup)})
+	result = append(result, &registration.StorageType{Obj: new(oracle_v20260601.CloudExadataInfrastructure)})
+	result = append(result, &registration.StorageType{Obj: new(oracle_v20260601.CloudVmCluster)})
+	result = append(result, &registration.StorageType{Obj: new(oracle_v20260601.CloudVmClustersVirtualNetworkAddress)})
+	result = append(result, &registration.StorageType{
+		Obj: new(oracle_v20260601.DbSystem),
+		Indexes: []registration.Index{
+			{
+				Key:  ".spec.adminPassword",
+				Func: indexOracleDbSystemAdminPassword,
+			},
+		},
+		Watches: []registration.Watch{
+			{
+				Type: &v1.Secret{},
+				MakeEventHandler: watchSecretsFactory(
+					[]string{
+						".spec.adminPassword",
+					},
+					&oracle_v20260601.DbSystemList{}),
+			},
+		},
+	})
+	result = append(result, &registration.StorageType{Obj: new(oracle_v20260601.ExadbVmCluster)})
+	result = append(result, &registration.StorageType{Obj: new(oracle_v20260601.ExascaleDbStorageVault)})
+	result = append(result, &registration.StorageType{
+		Obj: new(oracle_v20260601.GoldenGateConnection),
+		Indexes: []registration.Index{
+			{
+				Key:  ".spec.properties.oracle.connectionStringFromSecret",
+				Func: indexOracleGoldenGateConnectionConnectionStringFromSecret,
+			},
+		},
+		Watches: []registration.Watch{
+			{
+				Type: &v1.Secret{},
+				MakeEventHandler: watchSecretsFactory(
+					[]string{
+						".spec.properties.oracle.connectionStringFromSecret",
+					},
+					&oracle_v20260601.GoldenGateConnectionList{}),
+			},
+		},
+	})
+	result = append(result, &registration.StorageType{
+		Obj: new(oracle_v20260601.GoldenGateDeployment),
+		Indexes: []registration.Index{
+			{
+				Key:  ".spec.properties.oggData.adminPassword",
+				Func: indexOracleGoldenGateDeploymentAdminPassword,
+			},
+			{
+				Key:  ".spec.properties.oggData.groupToRolesMapping.key",
+				Func: indexOracleGoldenGateDeploymentKey,
+			},
+		},
+		Watches: []registration.Watch{
+			{
+				Type: &v1.Secret{},
+				MakeEventHandler: watchSecretsFactory(
+					[]string{
+						".spec.properties.oggData.adminPassword",
+						".spec.properties.oggData.groupToRolesMapping.key",
+					},
+					&oracle_v20260601.GoldenGateDeploymentList{}),
+			},
+		},
+	})
+	result = append(result, &registration.StorageType{Obj: new(oracle_v20260601.NetworkAnchor)})
+	result = append(result, &registration.StorageType{Obj: new(oracle_v20260601.OracleSubscription)})
+	result = append(result, &registration.StorageType{Obj: new(oracle_v20260601.ResourceAnchor)})
 	result = append(result, &registration.StorageType{Obj: new(policyinsights_v20241001.PolicyAttestation)})
 	result = append(result, &registration.StorageType{Obj: new(policyinsights_v20241001.PolicyRemediation)})
 	result = append(result, &registration.StorageType{Obj: new(powerbidedicated_v20210101.AutoScaleVCore)})
@@ -7788,6 +7896,36 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(operationsmanagement_v20151101ps.ManagementAssociation)},
 		&registration.KnownType{Obj: new(operationsmanagement_v20151101ps.ManagementConfiguration)},
 		&registration.KnownType{Obj: new(operationsmanagement_v20151101ps.Solution)})
+	result = append(
+		result,
+		&registration.KnownType{Obj: new(oracle_v20260601.AutonomousDatabase)},
+		&registration.KnownType{Obj: new(oracle_v20260601.AutonomousDatabasesAutonomousDatabaseBackup)},
+		&registration.KnownType{Obj: new(oracle_v20260601.CloudExadataInfrastructure)},
+		&registration.KnownType{Obj: new(oracle_v20260601.CloudVmCluster)},
+		&registration.KnownType{Obj: new(oracle_v20260601.CloudVmClustersVirtualNetworkAddress)},
+		&registration.KnownType{Obj: new(oracle_v20260601.DbSystem)},
+		&registration.KnownType{Obj: new(oracle_v20260601.ExadbVmCluster)},
+		&registration.KnownType{Obj: new(oracle_v20260601.ExascaleDbStorageVault)},
+		&registration.KnownType{Obj: new(oracle_v20260601.GoldenGateConnection)},
+		&registration.KnownType{Obj: new(oracle_v20260601.GoldenGateDeployment)},
+		&registration.KnownType{Obj: new(oracle_v20260601.NetworkAnchor)},
+		&registration.KnownType{Obj: new(oracle_v20260601.OracleSubscription)},
+		&registration.KnownType{Obj: new(oracle_v20260601.ResourceAnchor)})
+	result = append(
+		result,
+		&registration.KnownType{Obj: new(oracle_v20260601s.AutonomousDatabase)},
+		&registration.KnownType{Obj: new(oracle_v20260601s.AutonomousDatabasesAutonomousDatabaseBackup)},
+		&registration.KnownType{Obj: new(oracle_v20260601s.CloudExadataInfrastructure)},
+		&registration.KnownType{Obj: new(oracle_v20260601s.CloudVmCluster)},
+		&registration.KnownType{Obj: new(oracle_v20260601s.CloudVmClustersVirtualNetworkAddress)},
+		&registration.KnownType{Obj: new(oracle_v20260601s.DbSystem)},
+		&registration.KnownType{Obj: new(oracle_v20260601s.ExadbVmCluster)},
+		&registration.KnownType{Obj: new(oracle_v20260601s.ExascaleDbStorageVault)},
+		&registration.KnownType{Obj: new(oracle_v20260601s.GoldenGateConnection)},
+		&registration.KnownType{Obj: new(oracle_v20260601s.GoldenGateDeployment)},
+		&registration.KnownType{Obj: new(oracle_v20260601s.NetworkAnchor)},
+		&registration.KnownType{Obj: new(oracle_v20260601s.OracleSubscription)},
+		&registration.KnownType{Obj: new(oracle_v20260601s.ResourceAnchor)})
 	result = append(result, &registration.KnownType{Obj: new(policyinsights_v20241001.PolicyAttestation)}, &registration.KnownType{Obj: new(policyinsights_v20241001.PolicyRemediation)})
 	result = append(result, &registration.KnownType{Obj: new(policyinsights_v20241001s.PolicyAttestation)}, &registration.KnownType{Obj: new(policyinsights_v20241001s.PolicyRemediation)})
 	result = append(result, &registration.KnownType{Obj: new(powerbidedicated_v20210101.AutoScaleVCore)}, &registration.KnownType{Obj: new(powerbidedicated_v20210101.Capacity)})
@@ -8723,6 +8861,8 @@ func createScheme() *runtime.Scheme {
 	_ = operationalinsights_v20250701s.AddToScheme(scheme)
 	_ = operationsmanagement_v20151101p.AddToScheme(scheme)
 	_ = operationsmanagement_v20151101ps.AddToScheme(scheme)
+	_ = oracle_v20260601.AddToScheme(scheme)
+	_ = oracle_v20260601s.AddToScheme(scheme)
 	_ = policyinsights_v20241001.AddToScheme(scheme)
 	_ = policyinsights_v20241001s.AddToScheme(scheme)
 	_ = powerbidedicated_v20210101.AddToScheme(scheme)
@@ -9543,6 +9683,19 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &operationsmanagement_customizations.ManagementAssociationExtension{})
 	result = append(result, &operationsmanagement_customizations.ManagementConfigurationExtension{})
 	result = append(result, &operationsmanagement_customizations.SolutionExtension{})
+	result = append(result, &oracle_customizations.AutonomousDatabaseExtension{})
+	result = append(result, &oracle_customizations.AutonomousDatabasesAutonomousDatabaseBackupExtension{})
+	result = append(result, &oracle_customizations.CloudExadataInfrastructureExtension{})
+	result = append(result, &oracle_customizations.CloudVmClusterExtension{})
+	result = append(result, &oracle_customizations.CloudVmClustersVirtualNetworkAddressExtension{})
+	result = append(result, &oracle_customizations.DbSystemExtension{})
+	result = append(result, &oracle_customizations.ExadbVmClusterExtension{})
+	result = append(result, &oracle_customizations.ExascaleDbStorageVaultExtension{})
+	result = append(result, &oracle_customizations.GoldenGateConnectionExtension{})
+	result = append(result, &oracle_customizations.GoldenGateDeploymentExtension{})
+	result = append(result, &oracle_customizations.NetworkAnchorExtension{})
+	result = append(result, &oracle_customizations.OracleSubscriptionExtension{})
+	result = append(result, &oracle_customizations.ResourceAnchorExtension{})
 	result = append(result, &policyinsights_customizations.PolicyAttestationExtension{})
 	result = append(result, &policyinsights_customizations.PolicyRemediationExtension{})
 	result = append(result, &powerbidedicated_customizations.AutoScaleVCoreExtension{})
@@ -16028,6 +16181,147 @@ func indexOperationalinsightsWorkspacesStorageInsightConfigKey(rawObj client.Obj
 		return nil
 	}
 	return obj.Spec.StorageAccount.Key.Index()
+}
+
+// indexOracleAutonomousDatabaseCloneAdminPassword an index function for oracle_v20260601.AutonomousDatabase .spec.properties.clone.adminPassword
+func indexOracleAutonomousDatabaseCloneAdminPassword(rawObj client.Object) []string {
+	obj, ok := rawObj.(*oracle_v20260601.AutonomousDatabase)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.Clone == nil {
+		return nil
+	}
+	if obj.Spec.Properties.Clone.AdminPassword == nil {
+		return nil
+	}
+	return obj.Spec.Properties.Clone.AdminPassword.Index()
+}
+
+// indexOracleAutonomousDatabaseCloneFromBackupTimestampAdminPassword an index function for oracle_v20260601.AutonomousDatabase .spec.properties.cloneFromBackupTimestamp.adminPassword
+func indexOracleAutonomousDatabaseCloneFromBackupTimestampAdminPassword(rawObj client.Object) []string {
+	obj, ok := rawObj.(*oracle_v20260601.AutonomousDatabase)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.CloneFromBackupTimestamp == nil {
+		return nil
+	}
+	if obj.Spec.Properties.CloneFromBackupTimestamp.AdminPassword == nil {
+		return nil
+	}
+	return obj.Spec.Properties.CloneFromBackupTimestamp.AdminPassword.Index()
+}
+
+// indexOracleAutonomousDatabaseCrossRegionDisasterRecoveryAdminPassword an index function for oracle_v20260601.AutonomousDatabase .spec.properties.crossRegionDisasterRecovery.adminPassword
+func indexOracleAutonomousDatabaseCrossRegionDisasterRecoveryAdminPassword(rawObj client.Object) []string {
+	obj, ok := rawObj.(*oracle_v20260601.AutonomousDatabase)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.CrossRegionDisasterRecovery == nil {
+		return nil
+	}
+	if obj.Spec.Properties.CrossRegionDisasterRecovery.AdminPassword == nil {
+		return nil
+	}
+	return obj.Spec.Properties.CrossRegionDisasterRecovery.AdminPassword.Index()
+}
+
+// indexOracleAutonomousDatabaseRegularAdminPassword an index function for oracle_v20260601.AutonomousDatabase .spec.properties.regular.adminPassword
+func indexOracleAutonomousDatabaseRegularAdminPassword(rawObj client.Object) []string {
+	obj, ok := rawObj.(*oracle_v20260601.AutonomousDatabase)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.Regular == nil {
+		return nil
+	}
+	if obj.Spec.Properties.Regular.AdminPassword == nil {
+		return nil
+	}
+	return obj.Spec.Properties.Regular.AdminPassword.Index()
+}
+
+// indexOracleDbSystemAdminPassword an index function for oracle_v20260601.DbSystem .spec.adminPassword
+func indexOracleDbSystemAdminPassword(rawObj client.Object) []string {
+	obj, ok := rawObj.(*oracle_v20260601.DbSystem)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.AdminPassword == nil {
+		return nil
+	}
+	return obj.Spec.AdminPassword.Index()
+}
+
+// indexOracleGoldenGateConnectionConnectionStringFromSecret an index function for oracle_v20260601.GoldenGateConnection .spec.properties.oracle.connectionStringFromSecret
+func indexOracleGoldenGateConnectionConnectionStringFromSecret(rawObj client.Object) []string {
+	obj, ok := rawObj.(*oracle_v20260601.GoldenGateConnection)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.ORACLE == nil {
+		return nil
+	}
+	if obj.Spec.Properties.ORACLE.ConnectionStringFromSecret == nil {
+		return nil
+	}
+	return obj.Spec.Properties.ORACLE.ConnectionStringFromSecret.Index()
+}
+
+// indexOracleGoldenGateDeploymentAdminPassword an index function for oracle_v20260601.GoldenGateDeployment .spec.properties.oggData.adminPassword
+func indexOracleGoldenGateDeploymentAdminPassword(rawObj client.Object) []string {
+	obj, ok := rawObj.(*oracle_v20260601.GoldenGateDeployment)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.OggData == nil {
+		return nil
+	}
+	if obj.Spec.Properties.OggData.AdminPassword == nil {
+		return nil
+	}
+	return obj.Spec.Properties.OggData.AdminPassword.Index()
+}
+
+// indexOracleGoldenGateDeploymentKey an index function for oracle_v20260601.GoldenGateDeployment .spec.properties.oggData.groupToRolesMapping.key
+func indexOracleGoldenGateDeploymentKey(rawObj client.Object) []string {
+	obj, ok := rawObj.(*oracle_v20260601.GoldenGateDeployment)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.OggData == nil {
+		return nil
+	}
+	if obj.Spec.Properties.OggData.GroupToRolesMapping == nil {
+		return nil
+	}
+	if obj.Spec.Properties.OggData.GroupToRolesMapping.Key == nil {
+		return nil
+	}
+	return obj.Spec.Properties.OggData.GroupToRolesMapping.Key.Index()
 }
 
 // indexQumuloFileSystemAdminPassword an index function for qumulo_v20260416.FileSystem .spec.adminPassword

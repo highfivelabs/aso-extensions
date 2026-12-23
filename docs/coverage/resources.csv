@@ -2396,19 +2396,19 @@ Nginx.NginxPlus,Nginx.NginxPlus/nginxDeployments/apiKeys,2,,0,nginx.azure.hfl.de
 Nginx.NginxPlus,Nginx.NginxPlus/nginxDeployments/certificates,6,,0,nginx.azure.hfl.dev/NginxDeploymentsCertificate,4,2,false,spec_api=2025-11-01; ours_api=2025-11-01,6,0,4,2
 Nginx.NginxPlus,Nginx.NginxPlus/nginxDeployments/configurations,8,,0,nginx.azure.hfl.dev/NginxDeploymentsConfiguration,8,0,false,spec_api=2025-11-01; ours_api=2025-11-01,8,0,8,0
 Nginx.NginxPlus,Nginx.NginxPlus/nginxDeployments/wafPolicies,2,,0,nginx.azure.hfl.dev/NginxDeploymentsWafPolicy,2,0,false,spec_api=2025-11-01; ours_api=2025-11-01,2,0,2,0
-Oracle.Database,Oracle.Database/autonomousDatabases,59,,0,,0,59,false,spec_api=2026-06-01,59,0,0,59
-Oracle.Database,Oracle.Database/autonomousDatabases/autonomousDatabaseBackups,2,,0,,0,2,false,spec_api=2026-06-01,2,0,0,2
-Oracle.Database,Oracle.Database/cloudExadataInfrastructures,24,,0,,0,24,false,spec_api=2026-06-01,24,0,0,24
-Oracle.Database,Oracle.Database/cloudVmClusters,46,,0,,0,46,false,spec_api=2026-06-01,46,0,0,46
-Oracle.Database,Oracle.Database/cloudVmClusters/virtualNetworkAddresses,2,,0,,0,2,false,spec_api=2026-06-01,2,0,0,2
-Oracle.Database,Oracle.Database/dbSystems,30,,0,,0,30,false,spec_api=2026-06-01,30,0,0,30
-Oracle.Database,Oracle.Database/exadbVmClusters,31,,0,,0,31,false,spec_api=2026-06-01,31,0,0,31
-Oracle.Database,Oracle.Database/exascaleDbStorageVaults,11,,0,,0,11,false,spec_api=2026-06-01,11,0,0,11
-Oracle.Database,Oracle.Database/goldenGateConnections,37,,0,,0,37,false,spec_api=2026-06-01,37,0,0,37
-Oracle.Database,Oracle.Database/goldenGateDeployments,41,,0,,0,41,false,spec_api=2026-06-01,41,0,0,41
-Oracle.Database,Oracle.Database/networkAnchors,16,,0,,0,16,false,spec_api=2026-06-01,16,0,0,16
-Oracle.Database,Oracle.Database/oracleSubscriptions,8,,0,,0,8,false,spec_api=2026-06-01,8,0,0,8
-Oracle.Database,Oracle.Database/resourceAnchors,3,,0,,0,3,false,spec_api=2026-06-01,3,0,0,3
+Oracle.Database,Oracle.Database/autonomousDatabases,59,,0,oracle.azure.hfl.dev/AutonomousDatabase,59,0,false,spec_api=2026-06-01; ours_api=2026-06-01,59,0,59,0
+Oracle.Database,Oracle.Database/autonomousDatabases/autonomousDatabaseBackups,2,,0,oracle.azure.hfl.dev/AutonomousDatabasesAutonomousDatabaseBackup,2,0,false,spec_api=2026-06-01; ours_api=2026-06-01,2,0,2,0
+Oracle.Database,Oracle.Database/cloudExadataInfrastructures,24,,0,oracle.azure.hfl.dev/CloudExadataInfrastructure,24,0,false,spec_api=2026-06-01; ours_api=2026-06-01,24,0,24,0
+Oracle.Database,Oracle.Database/cloudVmClusters,46,,0,oracle.azure.hfl.dev/CloudVmCluster,46,0,false,spec_api=2026-06-01; ours_api=2026-06-01,46,0,46,0
+Oracle.Database,Oracle.Database/cloudVmClusters/virtualNetworkAddresses,2,,0,oracle.azure.hfl.dev/CloudVmClustersVirtualNetworkAddress,2,0,false,spec_api=2026-06-01; ours_api=2026-06-01,2,0,2,0
+Oracle.Database,Oracle.Database/dbSystems,30,,0,oracle.azure.hfl.dev/DbSystem,30,0,false,spec_api=2026-06-01; ours_api=2026-06-01,30,0,30,0
+Oracle.Database,Oracle.Database/exadbVmClusters,31,,0,oracle.azure.hfl.dev/ExadbVmCluster,31,0,false,spec_api=2026-06-01; ours_api=2026-06-01,31,0,31,0
+Oracle.Database,Oracle.Database/exascaleDbStorageVaults,11,,0,oracle.azure.hfl.dev/ExascaleDbStorageVault,11,0,false,spec_api=2026-06-01; ours_api=2026-06-01,11,0,11,0
+Oracle.Database,Oracle.Database/goldenGateConnections,37,,0,oracle.azure.hfl.dev/GoldenGateConnection,37,0,false,spec_api=2026-06-01; ours_api=2026-06-01,37,0,37,0
+Oracle.Database,Oracle.Database/goldenGateDeployments,41,,0,oracle.azure.hfl.dev/GoldenGateDeployment,41,0,false,spec_api=2026-06-01; ours_api=2026-06-01,41,0,41,0
+Oracle.Database,Oracle.Database/networkAnchors,16,,0,oracle.azure.hfl.dev/NetworkAnchor,16,0,false,spec_api=2026-06-01; ours_api=2026-06-01,16,0,16,0
+Oracle.Database,Oracle.Database/oracleSubscriptions,8,,0,oracle.azure.hfl.dev/OracleSubscription,8,0,false,spec_api=2026-06-01; ours_api=2026-06-01,8,0,8,0
+Oracle.Database,Oracle.Database/resourceAnchors,3,,0,oracle.azure.hfl.dev/ResourceAnchor,2,1,false,spec_api=2026-06-01; ours_api=2026-06-01,3,0,2,1
 PaloAltoNetworks.Cloudngfw,PaloAltoNetworks.Cloudngfw/firewalls,57,,0,cloudngfw.azure.hfl.dev/Firewall,54,3,false,spec_api=2026-06-01; ours_api=2026-06-01,57,0,54,3
 PaloAltoNetworks.Cloudngfw,PaloAltoNetworks.Cloudngfw/firewalls/customCaptureConfigurations,8,,0,cloudngfw.azure.hfl.dev/FirewallsCustomCaptureConfiguration,8,0,false,spec_api=2026-06-01; ours_api=2026-06-01,8,0,8,0
 PaloAltoNetworks.Cloudngfw,PaloAltoNetworks.Cloudngfw/firewalls/metrics,3,,0,cloudngfw.azure.hfl.dev/FirewallsMetric,2,1,false,spec_api=2026-06-01; ours_api=2026-06-01,3,0,2,1
