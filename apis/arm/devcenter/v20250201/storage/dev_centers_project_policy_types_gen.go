@@ -186,7 +186,7 @@ type DevCentersProjectPolicy_Spec struct {
 	Owner            *genruntime.KnownResourceReference `group:"devcenter.azure.hfl.dev" json:"owner,omitempty" kind:"DevCenter"`
 	PropertyBag      genruntime.PropertyBag             `json:"$propertyBag,omitempty"`
 	ResourcePolicies []ResourcePolicy                   `json:"resourcePolicies,omitempty"`
-	Scopes           []string                           `json:"scopes,omitempty"`
+	ScopesReferences []genruntime.ResourceReference     `armReference:"Scopes" json:"scopesReferences,omitempty"`
 }
 
 var _ genruntime.ConvertibleSpec = &DevCentersProjectPolicy_Spec{}
@@ -257,7 +257,9 @@ type ResourcePolicy struct {
 	Filter       *string                `json:"filter,omitempty"`
 	PropertyBag  genruntime.PropertyBag `json:"$propertyBag,omitempty"`
 	ResourceType *string                `json:"resourceType,omitempty"`
-	Resources    *string                `json:"resources,omitempty"`
+
+	// ResourcesReference: Resources that are included and shared as a part of a project policy.
+	ResourcesReference *genruntime.ResourceReference `armReference:"Resources" json:"resourcesReference,omitempty"`
 }
 
 // Storage version of v20250201.ResourcePolicy_STATUS
