@@ -326,7 +326,19 @@ spec:
                 description: |-
                   NetworkData: Field Deprecated: The Base64 encoded cloud-init network data. The networkDataContent property will be used
                   in preference to this property.
-                type: string
+                properties:
+                  key:
+                    description: Key is the key in the Kubernetes secret being referenced
+                    type: string
+                  name:
+                    description: |-
+                      Name is the name of the Kubernetes secret being referenced.
+                      The secret must be in the same namespace as the resource
+                    type: string
+                required:
+                - key
+                - name
+                type: object
               networkDataContent:
                 description: 'NetworkDataContent: The Base64 encoded cloud-init network
                   data.'
@@ -592,7 +604,19 @@ spec:
                 description: |-
                   UserData: Field Deprecated: The Base64 encoded cloud-init user data. The userDataContent property will be used in
                   preference to this property.
-                type: string
+                properties:
+                  key:
+                    description: Key is the key in the Kubernetes secret being referenced
+                    type: string
+                  name:
+                    description: |-
+                      Name is the name of the Kubernetes secret being referenced.
+                      The secret must be in the same namespace as the resource
+                    type: string
+                required:
+                - key
+                - name
+                type: object
               userDataContent:
                 description: 'UserDataContent: The Base64 encoded cloud-init user
                   data.'
@@ -937,11 +961,6 @@ spec:
                       type: string
                   type: object
                 type: array
-              networkData:
-                description: |-
-                  NetworkData: Field Deprecated: The Base64 encoded cloud-init network data. The networkDataContent property will be used
-                  in preference to this property.
-                type: string
               placementHints:
                 description: 'PlacementHints: The scheduling hints for the virtual
                   machine.'
@@ -1053,11 +1072,6 @@ spec:
               type:
                 description: 'Type: The type of the resource. E.g. "Microsoft.Compute/virtualMachines"
                   or "Microsoft.Storage/storageAccounts"'
-                type: string
-              userData:
-                description: |-
-                  UserData: Field Deprecated: The Base64 encoded cloud-init user data. The userDataContent property will be used in
-                  preference to this property.
                 type: string
               virtioInterface:
                 description: 'VirtioInterface: Field Deprecated, use virtualizationModel

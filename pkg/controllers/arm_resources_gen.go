@@ -6054,12 +6054,20 @@ func getKnownStorageTypes() []*registration.StorageType {
 		Obj: new(networkcloud_v20260701.VirtualMachine),
 		Indexes: []registration.Index{
 			{
+				Key:  ".spec.networkData",
+				Func: indexNetworkcloudVirtualMachineNetworkData,
+			},
+			{
 				Key:  ".spec.networkDataContent",
 				Func: indexNetworkcloudVirtualMachineNetworkDataContent,
 			},
 			{
 				Key:  ".spec.vmImageRepositoryCredentials.password",
 				Func: indexNetworkcloudVirtualMachinePassword,
+			},
+			{
+				Key:  ".spec.userData",
+				Func: indexNetworkcloudVirtualMachineUserData,
 			},
 			{
 				Key:  ".spec.userDataContent",
@@ -6071,7 +6079,9 @@ func getKnownStorageTypes() []*registration.StorageType {
 				Type: &v1.Secret{},
 				MakeEventHandler: watchSecretsFactory(
 					[]string{
+						".spec.networkData",
 						".spec.networkDataContent",
+						".spec.userData",
 						".spec.userDataContent",
 						".spec.vmImageRepositoryCredentials.password",
 					},
@@ -21640,6 +21650,18 @@ func indexNetworkcloudKubernetesClusterPassword(rawObj client.Object) []string {
 	return result
 }
 
+// indexNetworkcloudVirtualMachineNetworkData an index function for networkcloud_v20260701.VirtualMachine .spec.networkData
+func indexNetworkcloudVirtualMachineNetworkData(rawObj client.Object) []string {
+	obj, ok := rawObj.(*networkcloud_v20260701.VirtualMachine)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.NetworkData == nil {
+		return nil
+	}
+	return obj.Spec.NetworkData.Index()
+}
+
 // indexNetworkcloudVirtualMachineNetworkDataContent an index function for networkcloud_v20260701.VirtualMachine .spec.networkDataContent
 func indexNetworkcloudVirtualMachineNetworkDataContent(rawObj client.Object) []string {
 	obj, ok := rawObj.(*networkcloud_v20260701.VirtualMachine)
@@ -21665,6 +21687,18 @@ func indexNetworkcloudVirtualMachinePassword(rawObj client.Object) []string {
 		return nil
 	}
 	return obj.Spec.VmImageRepositoryCredentials.Password.Index()
+}
+
+// indexNetworkcloudVirtualMachineUserData an index function for networkcloud_v20260701.VirtualMachine .spec.userData
+func indexNetworkcloudVirtualMachineUserData(rawObj client.Object) []string {
+	obj, ok := rawObj.(*networkcloud_v20260701.VirtualMachine)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.UserData == nil {
+		return nil
+	}
+	return obj.Spec.UserData.Index()
 }
 
 // indexNetworkcloudVirtualMachineUserDataContent an index function for networkcloud_v20260701.VirtualMachine .spec.userDataContent

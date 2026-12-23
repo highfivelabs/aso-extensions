@@ -1505,7 +1505,7 @@ VirtualMachine: Resource
 │   │   ├── Ipv6Address: *string
 │   │   ├── NetworkAttachmentName: *string
 │   │   └── PropertyBag: genruntime.PropertyBag
-│   ├── NetworkData: *string
+│   ├── NetworkData: *genruntime.SecretReference
 │   ├── NetworkDataContent: *genruntime.SecretReference
 │   ├── OperatorSpec: *Object (3 properties)
 │   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
@@ -1532,7 +1532,7 @@ VirtualMachine: Resource
 │   │   ├── PropertyBag: genruntime.PropertyBag
 │   │   └── VolumeAttachmentsReferences: genruntime.ResourceReference[]
 │   ├── Tags: map[string]string
-│   ├── UserData: *string
+│   ├── UserData: *genruntime.SecretReference
 │   ├── UserDataContent: *genruntime.SecretReference
 │   ├── VirtioInterface: *string
 │   ├── VmDeviceModel: *string
@@ -1542,7 +1542,7 @@ VirtualMachine: Resource
 │       ├── PropertyBag: genruntime.PropertyBag
 │       ├── RegistryUrl: *string
 │       └── Username: *string
-└── Status: Object (36 properties)
+└── Status: Object (34 properties)
     ├── AdminUsername: *string
     ├── AvailabilityZone: *string
     ├── BareMetalMachineId: *string
@@ -1593,7 +1593,6 @@ VirtualMachine: Resource
     │   ├── MacAddress: *string
     │   ├── NetworkAttachmentName: *string
     │   └── PropertyBag: genruntime.PropertyBag
-    ├── NetworkData: *string
     ├── PlacementHints: Object (5 properties)[]
     │   ├── HintType: *string
     │   ├── PropertyBag: genruntime.PropertyBag
@@ -1624,7 +1623,6 @@ VirtualMachine: Resource
     │   └── PropertyBag: genruntime.PropertyBag
     ├── Tags: map[string]string
     ├── Type: *string
-    ├── UserData: *string
     ├── VirtioInterface: *string
     ├── VmDeviceModel: *string
     ├── VmImage: *string

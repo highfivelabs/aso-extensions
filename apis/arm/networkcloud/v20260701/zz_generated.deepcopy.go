@@ -7736,11 +7736,6 @@ func (in *VirtualMachine_STATUS) DeepCopyInto(out *VirtualMachine_STATUS) {
 			(*in)[i].DeepCopyInto(&(*out)[i])
 		}
 	}
-	if in.NetworkData != nil {
-		in, out := &in.NetworkData, &out.NetworkData
-		*out = new(string)
-		**out = **in
-	}
 	if in.PlacementHints != nil {
 		in, out := &in.PlacementHints, &out.PlacementHints
 		*out = make([]VirtualMachinePlacementHint_STATUS, len(*in))
@@ -7784,11 +7779,6 @@ func (in *VirtualMachine_STATUS) DeepCopyInto(out *VirtualMachine_STATUS) {
 	}
 	if in.Type != nil {
 		in, out := &in.Type, &out.Type
-		*out = new(string)
-		**out = **in
-	}
-	if in.UserData != nil {
-		in, out := &in.UserData, &out.UserData
 		*out = new(string)
 		**out = **in
 	}
@@ -7891,7 +7881,7 @@ func (in *VirtualMachine_Spec) DeepCopyInto(out *VirtualMachine_Spec) {
 	}
 	if in.NetworkData != nil {
 		in, out := &in.NetworkData, &out.NetworkData
-		*out = new(string)
+		*out = new(genruntime.SecretReference)
 		**out = **in
 	}
 	if in.NetworkDataContent != nil {
@@ -7937,7 +7927,7 @@ func (in *VirtualMachine_Spec) DeepCopyInto(out *VirtualMachine_Spec) {
 	}
 	if in.UserData != nil {
 		in, out := &in.UserData, &out.UserData
-		*out = new(string)
+		*out = new(genruntime.SecretReference)
 		**out = **in
 	}
 	if in.UserDataContent != nil {

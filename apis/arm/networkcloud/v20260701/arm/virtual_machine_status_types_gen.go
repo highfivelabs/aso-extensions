@@ -82,10 +82,6 @@ type VirtualMachineProperties_STATUS struct {
 	// NetworkAttachments: The list of network attachments to the virtual machine.
 	NetworkAttachments []NetworkAttachment_STATUS `json:"networkAttachments,omitempty"`
 
-	// NetworkData: Field Deprecated: The Base64 encoded cloud-init network data. The networkDataContent property will be used
-	// in preference to this property.
-	NetworkData *string `json:"networkData,omitempty"`
-
 	// PlacementHints: The scheduling hints for the virtual machine.
 	PlacementHints []VirtualMachinePlacementHint_STATUS `json:"placementHints,omitempty"`
 
@@ -102,10 +98,6 @@ type VirtualMachineProperties_STATUS struct {
 	// StorageProfile: The storage profile that specifies size and other parameters about the disks related to the virtual
 	// machine.
 	StorageProfile *StorageProfile_STATUS `json:"storageProfile,omitempty"`
-
-	// UserData: Field Deprecated: The Base64 encoded cloud-init user data. The userDataContent property will be used in
-	// preference to this property.
-	UserData *string `json:"userData,omitempty"`
 
 	// VirtioInterface: Field Deprecated, use virtualizationModel instead. The type of the virtio interface.
 	VirtioInterface *VirtualMachineProperties_VirtioInterface_STATUS `json:"virtioInterface,omitempty"`

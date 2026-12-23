@@ -1801,7 +1801,7 @@ VirtualMachine_STATUS: Object (10 properties)
 │       └── PrincipalId: *string
 ├── Location: *string
 ├── Name: *string
-├── Properties: *Object (25 properties)
+├── Properties: *Object (23 properties)
 │   ├── AdminUsername: *string
 │   ├── AvailabilityZone: *string
 │   ├── BareMetalMachineId: *string
@@ -1855,7 +1855,6 @@ VirtualMachine_STATUS: Object (10 properties)
 │   │   ├── Ipv6Address: *string
 │   │   ├── MacAddress: *string
 │   │   └── NetworkAttachmentName: *string
-│   ├── NetworkData: *string
 │   ├── PlacementHints: Object (4 properties)[]
 │   │   ├── HintType: *Enum (2 values)
 │   │   │   ├── "Affinity"
@@ -1888,7 +1887,6 @@ VirtualMachine_STATUS: Object (10 properties)
 │   │   │   │   └── "Delete"
 │   │   │   └── DiskSizeGB: *int
 │   │   └── VolumeAttachments: string[]
-│   ├── UserData: *string
 │   ├── VirtioInterface: *Enum (2 values)
 │   │   ├── "Modern"
 │   │   └── "Transitional"

@@ -188,7 +188,7 @@ type VirtualMachine_Spec struct {
 	Location                       *string                                          `json:"location,omitempty"`
 	MemorySizeGB                   *int                                             `json:"memorySizeGB,omitempty"`
 	NetworkAttachments             []NetworkAttachment                              `json:"networkAttachments,omitempty"`
-	NetworkData                    *string                                          `json:"networkData,omitempty"`
+	NetworkData                    *genruntime.SecretReference                      `json:"networkData,omitempty"`
 	NetworkDataContent             *genruntime.SecretReference                      `json:"networkDataContent,omitempty"`
 	OperatorSpec                   *VirtualMachineOperatorSpec                      `json:"operatorSpec,omitempty"`
 	OriginalVersion                string                                           `json:"originalVersion,omitempty"`
@@ -203,7 +203,7 @@ type VirtualMachine_Spec struct {
 	SshPublicKeys                []SshPublicKey                     `json:"sshPublicKeys,omitempty"`
 	StorageProfile               *StorageProfile                    `json:"storageProfile,omitempty"`
 	Tags                         map[string]string                  `json:"tags,omitempty"`
-	UserData                     *string                            `json:"userData,omitempty"`
+	UserData                     *genruntime.SecretReference        `json:"userData,omitempty"`
 	UserDataContent              *genruntime.SecretReference        `json:"userDataContent,omitempty"`
 	VirtioInterface              *string                            `json:"virtioInterface,omitempty"`
 	VmDeviceModel                *string                            `json:"vmDeviceModel,omitempty"`
@@ -254,7 +254,6 @@ type VirtualMachine_STATUS struct {
 	MemorySizeGB                   *int                                                    `json:"memorySizeGB,omitempty"`
 	Name                           *string                                                 `json:"name,omitempty"`
 	NetworkAttachments             []NetworkAttachment_STATUS                              `json:"networkAttachments,omitempty"`
-	NetworkData                    *string                                                 `json:"networkData,omitempty"`
 	PlacementHints                 []VirtualMachinePlacementHint_STATUS                    `json:"placementHints,omitempty"`
 	PowerState                     *string                                                 `json:"powerState,omitempty"`
 	PropertyBag                    genruntime.PropertyBag                                  `json:"$propertyBag,omitempty"`
@@ -264,7 +263,6 @@ type VirtualMachine_STATUS struct {
 	SystemData                     *SystemData_STATUS                                      `json:"systemData,omitempty"`
 	Tags                           map[string]string                                       `json:"tags,omitempty"`
 	Type                           *string                                                 `json:"type,omitempty"`
-	UserData                       *string                                                 `json:"userData,omitempty"`
 	VirtioInterface                *string                                                 `json:"virtioInterface,omitempty"`
 	VmDeviceModel                  *string                                                 `json:"vmDeviceModel,omitempty"`
 	VmImage                        *string                                                 `json:"vmImage,omitempty"`

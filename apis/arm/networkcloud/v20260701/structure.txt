@@ -1996,7 +1996,7 @@ VirtualMachine: Resource
 │   │   ├── Ipv6Address: *string
 │   │   └── NetworkAttachmentName: Validated<*string> (1 rule)
 │   │       └── Rule 0: MaxLength: 15
-│   ├── NetworkData: *string
+│   ├── NetworkData: *genruntime.SecretReference
 │   ├── NetworkDataContent: *genruntime.SecretReference
 │   ├── OperatorSpec: *Object (2 properties)
 │   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
@@ -2026,7 +2026,7 @@ VirtualMachine: Resource
 │   │   │   └── DiskSizeGB: *int
 │   │   └── VolumeAttachmentsReferences: genruntime.ResourceReference[]
 │   ├── Tags: map[string]string
-│   ├── UserData: *string
+│   ├── UserData: *genruntime.SecretReference
 │   ├── UserDataContent: *genruntime.SecretReference
 │   ├── VirtioInterface: *Enum (2 values)
 │   │   ├── "Modern"
@@ -2041,7 +2041,7 @@ VirtualMachine: Resource
 │       ├── RegistryUrl: *string
 │       └── Username: Validated<*string> (1 rule)
 │           └── Rule 0: MinLength: 1
-└── Status: Object (35 properties)
+└── Status: Object (33 properties)
     ├── AdminUsername: *string
     ├── AvailabilityZone: *string
     ├── BareMetalMachineId: *string
@@ -2116,7 +2116,6 @@ VirtualMachine: Resource
     │   ├── Ipv6Address: *string
     │   ├── MacAddress: *string
     │   └── NetworkAttachmentName: *string
-    ├── NetworkData: *string
     ├── PlacementHints: Object (4 properties)[]
     │   ├── HintType: *Enum (2 values)
     │   │   ├── "Affinity"
@@ -2166,7 +2165,6 @@ VirtualMachine: Resource
     │       └── "User"
     ├── Tags: map[string]string
     ├── Type: *string
-    ├── UserData: *string
     ├── VirtioInterface: *Enum (2 values)
     │   ├── "Modern"
     │   └── "Transitional"

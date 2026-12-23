@@ -304,7 +304,7 @@ type VirtualMachine_Spec struct {
 
 	// NetworkData: Field Deprecated: The Base64 encoded cloud-init network data. The networkDataContent property will be used
 	// in preference to this property.
-	NetworkData *string `json:"networkData,omitempty"`
+	NetworkData *genruntime.SecretReference `json:"networkData,omitempty"`
 
 	// NetworkDataContent: The Base64 encoded cloud-init network data.
 	NetworkDataContent *genruntime.SecretReference `json:"networkDataContent,omitempty"`
@@ -336,7 +336,7 @@ type VirtualMachine_Spec struct {
 
 	// UserData: Field Deprecated: The Base64 encoded cloud-init user data. The userDataContent property will be used in
 	// preference to this property.
-	UserData *string `json:"userData,omitempty"`
+	UserData *genruntime.SecretReference `json:"userData,omitempty"`
 
 	// UserDataContent: The Base64 encoded cloud-init user data.
 	UserDataContent *genruntime.SecretReference `json:"userDataContent,omitempty"`
@@ -465,7 +465,11 @@ func (machine *VirtualMachine_Spec) ConvertToARM(resolved genruntime.ConvertToAR
 		result.Properties.NetworkAttachments = append(result.Properties.NetworkAttachments, *item_ARM.(*arm.NetworkAttachment))
 	}
 	if machine.NetworkData != nil {
-		networkData := *machine.NetworkData
+		networkDataSecret, err := resolved.ResolvedSecrets.Lookup(*machine.NetworkData)
+		if err != nil {
+			return nil, eris.Wrap(err, "looking up secret for property NetworkData")
+		}
+		networkData := networkDataSecret
 		result.Properties.NetworkData = &networkData
 	}
 	if machine.NetworkDataContent != nil {
@@ -499,7 +503,11 @@ func (machine *VirtualMachine_Spec) ConvertToARM(resolved genruntime.ConvertToAR
 		result.Properties.StorageProfile = &storageProfile
 	}
 	if machine.UserData != nil {
-		userData := *machine.UserData
+		userDataSecret, err := resolved.ResolvedSecrets.Lookup(*machine.UserData)
+		if err != nil {
+			return nil, eris.Wrap(err, "looking up secret for property UserData")
+		}
+		userData := userDataSecret
 		result.Properties.UserData = &userData
 	}
 	if machine.UserDataContent != nil {
@@ -678,14 +686,7 @@ func (machine *VirtualMachine_Spec) PopulateFromARM(owner genruntime.ArbitraryOw
 		}
 	}
 
-	// Set property "NetworkData":
-	// copying flattened property:
-	if typedInput.Properties != nil {
-		if typedInput.Properties.NetworkData != nil {
-			networkData := *typedInput.Properties.NetworkData
-			machine.NetworkData = &networkData
-		}
-	}
+	// no assignment for property "NetworkData"
 
 	// no assignment for property "NetworkDataContent"
 
@@ -745,14 +746,7 @@ func (machine *VirtualMachine_Spec) PopulateFromARM(owner genruntime.ArbitraryOw
 		}
 	}
 
-	// Set property "UserData":
-	// copying flattened property:
-	if typedInput.Properties != nil {
-		if typedInput.Properties.UserData != nil {
-			userData := *typedInput.Properties.UserData
-			machine.UserData = &userData
-		}
-	}
+	// no assignment for property "UserData"
 
 	// no assignment for property "UserDataContent"
 
@@ -956,7 +950,12 @@ func (machine *VirtualMachine_Spec) AssignProperties_From_VirtualMachine_Spec(so
 	}
 
 	// NetworkData
-	machine.NetworkData = genruntime.ClonePointerToString(source.NetworkData)
+	if source.NetworkData != nil {
+		networkDatum := source.NetworkData.Copy()
+		machine.NetworkData = &networkDatum
+	} else {
+		machine.NetworkData = nil
+	}
 
 	// NetworkDataContent
 	if source.NetworkDataContent != nil {
@@ -1034,7 +1033,12 @@ func (machine *VirtualMachine_Spec) AssignProperties_From_VirtualMachine_Spec(so
 	machine.Tags = genruntime.CloneMapOfStringToString(source.Tags)
 
 	// UserData
-	machine.UserData = genruntime.ClonePointerToString(source.UserData)
+	if source.UserData != nil {
+		userDatum := source.UserData.Copy()
+		machine.UserData = &userDatum
+	} else {
+		machine.UserData = nil
+	}
 
 	// UserDataContent
 	if source.UserDataContent != nil {
@@ -1182,7 +1186,12 @@ func (machine *VirtualMachine_Spec) AssignProperties_To_VirtualMachine_Spec(dest
 	}
 
 	// NetworkData
-	destination.NetworkData = genruntime.ClonePointerToString(machine.NetworkData)
+	if machine.NetworkData != nil {
+		networkDatum := machine.NetworkData.Copy()
+		destination.NetworkData = &networkDatum
+	} else {
+		destination.NetworkData = nil
+	}
 
 	// NetworkDataContent
 	if machine.NetworkDataContent != nil {
@@ -1263,7 +1272,12 @@ func (machine *VirtualMachine_Spec) AssignProperties_To_VirtualMachine_Spec(dest
 	destination.Tags = genruntime.CloneMapOfStringToString(machine.Tags)
 
 	// UserData
-	destination.UserData = genruntime.ClonePointerToString(machine.UserData)
+	if machine.UserData != nil {
+		userDatum := machine.UserData.Copy()
+		destination.UserData = &userDatum
+	} else {
+		destination.UserData = nil
+	}
 
 	// UserDataContent
 	if machine.UserDataContent != nil {
@@ -1410,9 +1424,6 @@ func (machine *VirtualMachine_Spec) Initialize_From_VirtualMachine_STATUS(source
 		machine.NetworkAttachments = nil
 	}
 
-	// NetworkData
-	machine.NetworkData = genruntime.ClonePointerToString(source.NetworkData)
-
 	// PlacementHints
 	if source.PlacementHints != nil {
 		placementHintList := make([]VirtualMachinePlacementHint, len(source.PlacementHints))
@@ -1459,9 +1470,6 @@ func (machine *VirtualMachine_Spec) Initialize_From_VirtualMachine_STATUS(source
 
 	// Tags
 	machine.Tags = genruntime.CloneMapOfStringToString(source.Tags)
-
-	// UserData
-	machine.UserData = genruntime.ClonePointerToString(source.UserData)
 
 	// VirtioInterface
 	if source.VirtioInterface != nil {
@@ -1573,10 +1581,6 @@ type VirtualMachine_STATUS struct {
 	// NetworkAttachments: The list of network attachments to the virtual machine.
 	NetworkAttachments []NetworkAttachment_STATUS `json:"networkAttachments,omitempty"`
 
-	// NetworkData: Field Deprecated: The Base64 encoded cloud-init network data. The networkDataContent property will be used
-	// in preference to this property.
-	NetworkData *string `json:"networkData,omitempty"`
-
 	// PlacementHints: The scheduling hints for the virtual machine.
 	PlacementHints []VirtualMachinePlacementHint_STATUS `json:"placementHints,omitempty"`
 
@@ -1602,10 +1606,6 @@ type VirtualMachine_STATUS struct {
 
 	// Type: The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
 	Type *string `json:"type,omitempty"`
-
-	// UserData: Field Deprecated: The Base64 encoded cloud-init user data. The userDataContent property will be used in
-	// preference to this property.
-	UserData *string `json:"userData,omitempty"`
 
 	// VirtioInterface: Field Deprecated, use virtualizationModel instead. The type of the virtio interface.
 	VirtioInterface *VirtualMachineProperties_VirtioInterface_STATUS `json:"virtioInterface,omitempty"`
@@ -1874,15 +1874,6 @@ func (machine *VirtualMachine_STATUS) PopulateFromARM(owner genruntime.Arbitrary
 		}
 	}
 
-	// Set property "NetworkData":
-	// copying flattened property:
-	if typedInput.Properties != nil {
-		if typedInput.Properties.NetworkData != nil {
-			networkData := *typedInput.Properties.NetworkData
-			machine.NetworkData = &networkData
-		}
-	}
-
 	// Set property "PlacementHints":
 	// copying flattened property:
 	if typedInput.Properties != nil {
@@ -1968,15 +1959,6 @@ func (machine *VirtualMachine_STATUS) PopulateFromARM(owner genruntime.Arbitrary
 	if typedInput.Type != nil {
 		typeVar := *typedInput.Type
 		machine.Type = &typeVar
-	}
-
-	// Set property "UserData":
-	// copying flattened property:
-	if typedInput.Properties != nil {
-		if typedInput.Properties.UserData != nil {
-			userData := *typedInput.Properties.UserData
-			machine.UserData = &userData
-		}
 	}
 
 	// Set property "VirtioInterface":
@@ -2166,9 +2148,6 @@ func (machine *VirtualMachine_STATUS) AssignProperties_From_VirtualMachine_STATU
 		machine.NetworkAttachments = nil
 	}
 
-	// NetworkData
-	machine.NetworkData = genruntime.ClonePointerToString(source.NetworkData)
-
 	// PlacementHints
 	if source.PlacementHints != nil {
 		placementHintList := make([]VirtualMachinePlacementHint_STATUS, len(source.PlacementHints))
@@ -2248,9 +2227,6 @@ func (machine *VirtualMachine_STATUS) AssignProperties_From_VirtualMachine_STATU
 
 	// Type
 	machine.Type = genruntime.ClonePointerToString(source.Type)
-
-	// UserData
-	machine.UserData = genruntime.ClonePointerToString(source.UserData)
 
 	// VirtioInterface
 	if source.VirtioInterface != nil {
@@ -2421,9 +2397,6 @@ func (machine *VirtualMachine_STATUS) AssignProperties_To_VirtualMachine_STATUS(
 		destination.NetworkAttachments = nil
 	}
 
-	// NetworkData
-	destination.NetworkData = genruntime.ClonePointerToString(machine.NetworkData)
-
 	// PlacementHints
 	if machine.PlacementHints != nil {
 		placementHintList := make([]storage.VirtualMachinePlacementHint_STATUS, len(machine.PlacementHints))
@@ -2501,9 +2474,6 @@ func (machine *VirtualMachine_STATUS) AssignProperties_To_VirtualMachine_STATUS(
 
 	// Type
 	destination.Type = genruntime.ClonePointerToString(machine.Type)
-
-	// UserData
-	destination.UserData = genruntime.ClonePointerToString(machine.UserData)
 
 	// VirtioInterface
 	if machine.VirtioInterface != nil {
