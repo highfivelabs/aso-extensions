@@ -1,0 +1,66 @@
+# Azure Operator Service Manager (Microsoft.HybridNetwork, 2024-04-15, the newest
+# stable version): publishers with their artifacts, designs and schemas, and the
+# sites, configuration values and network functions made from them. Azure Service
+# Operator has none of it (docs/plan.md f136). Owned by a resource group and our
+# Publisher and what is under it.
+typeFilters:
+  - action: include
+    group: hybridnetwork
+    version: v20240415
+    because: the newest stable version
+  - action: prune
+    group: hybridnetwork
+    because: every other version is left alone
+groupModelConfiguration:
+  2024-04-15:
+    ConfigurationGroupValue:
+      $exportAs: ConfigurationGroupValue
+      $supportedFrom: v0.1.0
+    NetworkFunction:
+      $exportAs: NetworkFunction
+      $supportedFrom: v0.1.0
+    Publisher:
+      $exportAs: Publisher
+      $supportedFrom: v0.1.0
+    Publishers_ArtifactStore:
+      $exportAs: PublishersArtifactStore
+      $supportedFrom: v0.1.0
+    Publishers_ArtifactStores_ArtifactManifest:
+      $exportAs: PublishersArtifactStoresArtifactManifest
+      $supportedFrom: v0.1.0
+    Publishers_ConfigurationGroupSchema:
+      $exportAs: PublishersConfigurationGroupSchema
+      $supportedFrom: v0.1.0
+    Publishers_NetworkFunctionDefinitionGroup:
+      $exportAs: PublishersNetworkFunctionDefinitionGroup
+      $supportedFrom: v0.1.0
+    Publishers_NetworkFunctionDefinitionGroups_NetworkFunctionDefinitionVersion:
+      $exportAs: PublishersNetworkFunctionDefinitionGroupsNetworkFunctionDefinitionVersion
+      $supportedFrom: v0.1.0
+    Publishers_NetworkServiceDesignGroup:
+      $exportAs: PublishersNetworkServiceDesignGroup
+      $supportedFrom: v0.1.0
+    Publishers_NetworkServiceDesignGroups_NetworkServiceDesignVersion:
+      $exportAs: PublishersNetworkServiceDesignGroupsNetworkServiceDesignVersion
+      $supportedFrom: v0.1.0
+    Site:
+      $exportAs: Site
+      $supportedFrom: v0.1.0
+    SiteNetworkService:
+      $exportAs: SiteNetworkService
+      $supportedFrom: v0.1.0
+    ReferencedResource:
+      Id:
+        $referenceType: arm # the resource referred to
+    OpenDeploymentResourceReference:
+      Id:
+        $referenceType: arm # the resource referred to
+    SecretDeploymentResourceReference:
+      Id:
+        $importSecretMode: required # a resource's ID, which Azure marks as a secret
+    ConfigurationValueWithSecrets:
+      SecretConfigurationValue:
+        $importSecretMode: required # values that hold credentials
+    NetworkFunctionValueWithSecrets:
+      SecretDeploymentValues:
+        $importSecretMode: required # values that hold credentials

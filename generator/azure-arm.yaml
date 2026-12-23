@@ -155,6 +155,8 @@ imports:
   discovery: azure-arm/discovery.yaml
   managednetworkfabric: azure-arm/managednetworkfabric.yaml
   networkcloud: azure-arm/networkcloud.yaml
+  hybridnetwork: azure-arm/hybridnetwork.yaml
+  datareplication: azure-arm/datareplication.yaml
   azureresiliencemanagement: azure-arm/azureresiliencemanagement.yaml
   scvmm: azure-arm/scvmm.yaml
   loadtestservice: azure-arm/loadtestservice.yaml

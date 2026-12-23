@@ -168,3 +168,5 @@ specification/discovery
 specification/azureresiliencemanagement
 specification/managednetworkfabric
 specification/networkcloud
+specification/hybridnetwork
+specification/recoveryservicesdatareplication
