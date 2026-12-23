@@ -684,16 +684,16 @@ Microsoft.ConnectedCache,Microsoft.ConnectedCache/enterpriseMccCustomers,28,,0,,
 Microsoft.ConnectedCache,Microsoft.ConnectedCache/enterpriseMccCustomers/enterpriseMccCacheNodes,48,,0,,0,48,false,spec_api=2026-06-01,48,0,0,48
 Microsoft.ConnectedCache,Microsoft.ConnectedCache/ispCustomers,28,,0,,0,28,false,spec_api=2026-06-01,2,0,0,2
 Microsoft.ConnectedCache,Microsoft.ConnectedCache/ispCustomers/ispCacheNodes,48,,0,,0,48,false,spec_api=2026-06-01,2,0,0,2
-Microsoft.ConnectedVMwarevSphere,Microsoft.ConnectedVMwarevSphere/clusters,8,,0,,0,8,false,spec_api=2023-12-01,8,0,0,8
-Microsoft.ConnectedVMwarevSphere,Microsoft.ConnectedVMwarevSphere/datastores,8,,0,,0,8,false,spec_api=2023-12-01,8,0,0,8
-Microsoft.ConnectedVMwarevSphere,Microsoft.ConnectedVMwarevSphere/hosts,8,,0,,0,8,false,spec_api=2023-12-01,8,0,0,8
-Microsoft.ConnectedVMwarevSphere,Microsoft.ConnectedVMwarevSphere/resourcePools,8,,0,,0,8,false,spec_api=2023-12-01,8,0,0,8
-Microsoft.ConnectedVMwarevSphere,Microsoft.ConnectedVMwarevSphere/vcenters,9,,0,,0,9,false,spec_api=2023-12-01,9,0,0,9
+Microsoft.ConnectedVMwarevSphere,Microsoft.ConnectedVMwarevSphere/clusters,8,,0,connectedvmwarevsphere.azure.hfl.dev/Cluster,8,0,false,spec_api=2023-12-01; ours_api=2023-12-01,8,0,8,0
+Microsoft.ConnectedVMwarevSphere,Microsoft.ConnectedVMwarevSphere/datastores,8,,0,connectedvmwarevsphere.azure.hfl.dev/Datastore,8,0,false,spec_api=2023-12-01; ours_api=2023-12-01,8,0,8,0
+Microsoft.ConnectedVMwarevSphere,Microsoft.ConnectedVMwarevSphere/hosts,8,,0,connectedvmwarevsphere.azure.hfl.dev/Host,8,0,false,spec_api=2023-12-01; ours_api=2023-12-01,8,0,8,0
+Microsoft.ConnectedVMwarevSphere,Microsoft.ConnectedVMwarevSphere/resourcePools,8,,0,connectedvmwarevsphere.azure.hfl.dev/ResourcePool,8,0,false,spec_api=2023-12-01; ours_api=2023-12-01,8,0,8,0
+Microsoft.ConnectedVMwarevSphere,Microsoft.ConnectedVMwarevSphere/vcenters,9,,0,connectedvmwarevsphere.azure.hfl.dev/VCenter,9,0,false,spec_api=2023-12-01; ours_api=2023-12-01,9,0,9,0
 Microsoft.ConnectedVMwarevSphere,Microsoft.ConnectedVMwarevSphere/vcenters/inventoryItems,27,,0,,0,27,false,spec_api=2023-12-01,27,0,0,27
-Microsoft.ConnectedVMwarevSphere,Microsoft.ConnectedVMwarevSphere/virtualMachineInstances,49,,0,,0,49,false,spec_api=2023-12-01,49,0,0,49
-Microsoft.ConnectedVMwarevSphere,Microsoft.ConnectedVMwarevSphere/virtualMachineInstances/guestAgents,6,,0,,0,6,false,spec_api=2023-12-01,6,0,0,6
-Microsoft.ConnectedVMwarevSphere,Microsoft.ConnectedVMwarevSphere/virtualMachineTemplates,8,,0,,0,8,false,spec_api=2023-12-01,8,0,0,8
-Microsoft.ConnectedVMwarevSphere,Microsoft.ConnectedVMwarevSphere/virtualNetworks,8,,0,,0,8,false,spec_api=2023-12-01,8,0,0,8
+Microsoft.ConnectedVMwarevSphere,Microsoft.ConnectedVMwarevSphere/virtualMachineInstances,49,,0,connectedvmwarevsphere.azure.hfl.dev/VirtualMachineInstance,49,0,false,spec_api=2023-12-01; ours_api=2023-12-01,49,0,49,0
+Microsoft.ConnectedVMwarevSphere,Microsoft.ConnectedVMwarevSphere/virtualMachineInstances/guestAgents,6,,0,connectedvmwarevsphere.azure.hfl.dev/VirtualMachineInstancesGuestAgent,6,0,false,spec_api=2023-12-01; ours_api=2023-12-01,6,0,6,0
+Microsoft.ConnectedVMwarevSphere,Microsoft.ConnectedVMwarevSphere/virtualMachineTemplates,8,,0,connectedvmwarevsphere.azure.hfl.dev/VirtualMachineTemplate,8,0,false,spec_api=2023-12-01; ours_api=2023-12-01,8,0,8,0
+Microsoft.ConnectedVMwarevSphere,Microsoft.ConnectedVMwarevSphere/virtualNetworks,8,,0,connectedvmwarevsphere.azure.hfl.dev/VirtualNetwork,8,0,false,spec_api=2023-12-01; ours_api=2023-12-01,8,0,8,0
 Microsoft.Consumption,Microsoft.Consumption/budgets,26,,0,consumption.azure.hfl.dev/Budget,26,0,false,spec_api=2026-06-01; ours_api=2026-06-01,26,0,26,0
 Microsoft.ContainerInstance,Microsoft.ContainerInstance/containerGroupProfiles,124,,0,containerinstance.azure.hfl.dev/ContainerGroupProfile,123,1,false,spec_api=2026-07-01; ours_api=2026-07-01,101,71,30,0
 Microsoft.ContainerInstance,Microsoft.ContainerInstance/containerGroups,131,containerinstance.azure.com/ContainerGroup,92,,0,39,false,spec_api=2026-07-01; official_api=2021-10-01; official-api-differs-from-spec,25,13,0,12
@@ -1319,10 +1319,10 @@ Microsoft.KubernetesConfiguration,Microsoft.KubernetesConfiguration/fluxConfigur
 Microsoft.KubernetesConfiguration,Microsoft.KubernetesConfiguration/privateLinkScopes,4,,0,kubernetesconfiguration.azure.hfl.dev/PrivateLinkScope,4,0,false,spec_api=2024-11-01-preview; spec-preview-only; ours_api=2024-11-01-preview,4,0,4,0
 Microsoft.KubernetesConfiguration,Microsoft.KubernetesConfiguration/privateLinkScopes/privateEndpointConnections,4,,0,kubernetesconfiguration.azure.hfl.dev/PrivateLinkScopesPrivateEndpointConnection,3,1,false,spec_api=2024-11-01-preview; spec-preview-only; ours_api=2024-11-01-preview,4,0,3,1
 Microsoft.KubernetesConfiguration,Microsoft.KubernetesConfiguration/sourceControlConfigurations,11,,0,kubernetesconfiguration.azure.hfl.dev/SourceControlConfiguration,10,1,false,spec_api=2023-05-01; ours_api=2023-05-01,11,0,10,1
-Microsoft.KubernetesRuntime,Microsoft.KubernetesRuntime/bgpPeers,3,,0,,0,3,false,spec_api=2024-03-01,3,0,0,3
-Microsoft.KubernetesRuntime,Microsoft.KubernetesRuntime/loadBalancers,4,,0,,0,4,false,spec_api=2024-03-01,4,0,0,4
-Microsoft.KubernetesRuntime,Microsoft.KubernetesRuntime/services,1,,0,,0,1,false,spec_api=2024-03-01,1,0,0,1
-Microsoft.KubernetesRuntime,Microsoft.KubernetesRuntime/storageClasses,23,,0,,0,23,false,spec_api=2024-03-01,23,0,0,23
+Microsoft.KubernetesRuntime,Microsoft.KubernetesRuntime/bgpPeers,3,,0,kubernetesruntime.azure.hfl.dev/BgpPeer,3,0,false,spec_api=2024-03-01; ours_api=2024-03-01,3,0,3,0
+Microsoft.KubernetesRuntime,Microsoft.KubernetesRuntime/loadBalancers,4,,0,kubernetesruntime.azure.hfl.dev/LoadBalancer,4,0,false,spec_api=2024-03-01; ours_api=2024-03-01,4,0,4,0
+Microsoft.KubernetesRuntime,Microsoft.KubernetesRuntime/services,1,,0,kubernetesruntime.azure.hfl.dev/Service,0,1,false,spec_api=2024-03-01; ours_api=2024-03-01,1,0,0,1
+Microsoft.KubernetesRuntime,Microsoft.KubernetesRuntime/storageClasses,23,,0,kubernetesruntime.azure.hfl.dev/StorageClass,23,0,false,spec_api=2024-03-01; ours_api=2024-03-01,23,0,23,0
 Microsoft.Kusto,Microsoft.Kusto/clusters,42,kusto.azure.com/Cluster,40,,0,2,false,spec_api=2025-02-14; official_api=2024-04-13; official-api-differs-from-spec,42,40,0,2
 Microsoft.Kusto,Microsoft.Kusto/clusters/attachedDatabaseConfigurations,14,,0,kusto.azure.hfl.dev/ClustersAttachedDatabaseConfiguration,14,0,false,spec_api=2025-02-14; ours_api=2025-02-14,14,0,14,0
 Microsoft.Kusto,Microsoft.Kusto/clusters/databases,3,kusto.azure.com/Database,0,,0,3,false,spec_api=2025-02-14; official_api=2024-04-13; official-api-differs-from-spec,3,0,0,3

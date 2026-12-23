@@ -249,6 +249,15 @@ compute.azure.hfl.dev/VirtualMachineScaleSetsVirtualMachinesRunCommand,Microsoft
 compute.azure.hfl.dev/VirtualMachinesDiagnosticRunCommand,Microsoft.Compute/virtualMachines/diagnosticRunCommands,conformance,,no Upjet resource,,,,,,,,
 compute.azure.hfl.dev/VirtualMachinesRunCommand,Microsoft.Compute/virtualMachines/runCommands,conformance,azurerm_virtual_machine_run_command,true,0,1,0,0,3,1,1,n/a (no provider path)
 confidentialledger.azure.hfl.dev/Ledger,Microsoft.ConfidentialLedger/ledgers,conformance,azurerm_confidential_ledger,true,0,1,0,0,0,1,0,agrees
+connectedvmwarevsphere.azure.hfl.dev/Cluster,Microsoft.ConnectedVMwarevSphere/clusters,conformance,,no Upjet resource,,,,,,,,
+connectedvmwarevsphere.azure.hfl.dev/Datastore,Microsoft.ConnectedVMwarevSphere/datastores,conformance,,no Upjet resource,,,,,,,,
+connectedvmwarevsphere.azure.hfl.dev/Host,Microsoft.ConnectedVMwarevSphere/hosts,conformance,,no Upjet resource,,,,,,,,
+connectedvmwarevsphere.azure.hfl.dev/ResourcePool,Microsoft.ConnectedVMwarevSphere/resourcePools,conformance,,no Upjet resource,,,,,,,,
+connectedvmwarevsphere.azure.hfl.dev/VCenter,Microsoft.ConnectedVMwarevSphere/vcenters,conformance,,no Upjet resource,,,,,,,,
+connectedvmwarevsphere.azure.hfl.dev/VirtualMachineInstance,Microsoft.ConnectedVMwarevSphere/virtualMachineInstances,conformance,,no Upjet resource,,,,,,,,
+connectedvmwarevsphere.azure.hfl.dev/VirtualMachineInstancesGuestAgent,Microsoft.ConnectedVMwarevSphere/virtualMachineInstances/guestAgents,conformance,,no Upjet resource,,,,,,,,
+connectedvmwarevsphere.azure.hfl.dev/VirtualMachineTemplate,Microsoft.ConnectedVMwarevSphere/virtualMachineTemplates,conformance,,no Upjet resource,,,,,,,,
+connectedvmwarevsphere.azure.hfl.dev/VirtualNetwork,Microsoft.ConnectedVMwarevSphere/virtualNetworks,conformance,,no Upjet resource,,,,,,,,
 consumption.azure.hfl.dev/Budget,Microsoft.Consumption/budgets,conformance,azurerm_consumption_budget_management_group;azurerm_consumption_budget_resource_group;azurerm_consumption_budget_subscription,true,2,4,0,0,1,3,3,agrees
 containerinstance.azure.hfl.dev/ContainerGroupProfile,Microsoft.ContainerInstance/containerGroupProfiles,conformance,,no Upjet resource,,,,,,,,
 containerinstance.azure.hfl.dev/NGroup,Microsoft.ContainerInstance/ngroups,conformance,,no Upjet resource,,,,,,,,
@@ -549,6 +558,10 @@ kubernetes.azure.hfl.dev/ConnectedCluster,Microsoft.Kubernetes/connectedClusters
 kubernetesconfiguration.azure.hfl.dev/PrivateLinkScope,Microsoft.KubernetesConfiguration/privateLinkScopes,conformance,,no Upjet resource,,,,,,,,
 kubernetesconfiguration.azure.hfl.dev/PrivateLinkScopesPrivateEndpointConnection,Microsoft.KubernetesConfiguration/privateLinkScopes/privateEndpointConnections,conformance,,no Upjet resource,,,,,,,,
 kubernetesconfiguration.azure.hfl.dev/SourceControlConfiguration,Microsoft.KubernetesConfiguration/sourceControlConfigurations,conformance,,no Upjet resource,,,,,,,,
+kubernetesruntime.azure.hfl.dev/BgpPeer,Microsoft.KubernetesRuntime/bgpPeers,conformance,,no Upjet resource,,,,,,,,
+kubernetesruntime.azure.hfl.dev/LoadBalancer,Microsoft.KubernetesRuntime/loadBalancers,conformance,,no Upjet resource,,,,,,,,
+kubernetesruntime.azure.hfl.dev/Service,Microsoft.KubernetesRuntime/services,conformance,,no Upjet resource,,,,,,,,
+kubernetesruntime.azure.hfl.dev/StorageClass,Microsoft.KubernetesRuntime/storageClasses,conformance,,no Upjet resource,,,,,,,,
 kusto.azure.hfl.dev/ClustersAttachedDatabaseConfiguration,Microsoft.Kusto/clusters/attachedDatabaseConfigurations,conformance,azurerm_kusto_attached_database_configuration,true,0,3,0,0,1,2,0,n/a (provider)
 kusto.azure.hfl.dev/ClustersDatabasesScript,Microsoft.Kusto/clusters/databases/scripts,conformance,azurerm_kusto_script,false,0,0,0,0,0,0,0,agrees (case)
 kusto.azure.hfl.dev/ClustersManagedPrivateEndpoint,Microsoft.Kusto/clusters/managedPrivateEndpoints,conformance,azurerm_kusto_cluster_managed_private_endpoint,true,1,2,0,0,1,1,1,agrees
