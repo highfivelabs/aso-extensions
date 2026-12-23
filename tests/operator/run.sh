@@ -101,7 +101,18 @@ logged() {
   grep -qF -- "$2" <<<"${out}"
 }
 
+# manager_state: the manager pods' restarts and last exit.
+manager_state() {
+  kubectl -n "${ASO_NS}" get pods -l app.kubernetes.io/component=manager \
+    -o jsonpath='{range .items[*]}{.metadata.name}{" restarts="}{.status.containerStatuses[0].restartCount}{" last exit: "}{.status.containerStatuses[0].lastState.terminated.reason}{"\n"}{end}'
+}
+
 cleanup() {
+  local rc=$?
+  if [[ "${rc}" != "0" ]]; then
+    echo "the manager's pods:" >&2
+    manager_state >&2 || true
+  fi
   if [[ "${KEEP}" == "0" ]]; then
     kind delete cluster --name "${CLUSTER}" >/dev/null 2>&1 || true
   fi
@@ -1953,6 +1964,11 @@ kubectl -n team-a delete expressroutecircuits.network.azure.hfl.dev keys --timeo
 logged fakearm "request DELETE /subscriptions/${SUB}/resourceGroups/team-a-rg/providers/Microsoft.Network/expressRouteCircuits/keys 200" \
   || fail "the fake resource manager saw no delete of the exporting circuit"
 pass "the exporting circuit and authorization are deleted in Resource Manager"
+
+step "the manager had enough memory"
+state="$(manager_state)"
+[[ -n "${state}" && "${state}" != *OOMKilled* ]] || fail "the manager was killed for memory (config/manager/manager.yaml): ${state}"
+pass "no manager pod was killed for memory"
 
 echo
 echo "all checks passed"
