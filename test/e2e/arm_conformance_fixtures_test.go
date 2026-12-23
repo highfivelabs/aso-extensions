@@ -16,6 +16,7 @@ func init() {
 		// These share a kind's name with another service's entry below, and need
 		// nothing of their own.
 		"hybridcompute.azure.hfl.dev/Setting": {},
+		"azurestackhci.azure.hfl.dev/Cluster": {},
 
 		// Template deployments: the CRD refuses mode Complete (the
 		// smallest object's enum value), and a run needs a template. Its
