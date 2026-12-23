@@ -1,6 +1,6 @@
 ---
-title: Aad Supported Resources
-linktitle: Aad
+title: AAD Supported Resources
+linktitle: AAD
 no_list: true
 ---
 
