@@ -1,0 +1,34 @@
+# MySQL servers outside Azure, found for a move to it
+# (Microsoft.MySQLDiscovery, 2024-09-30-preview, the newest version; no stable
+# one). Azure Service Operator has none of it
+# (docs/plan.md f161). Owned by a resource
+# group and our MySQLSite.
+typeFilters:
+  - action: include
+    group: mysqldiscovery
+    version: v20240930preview
+    because: the newest version with these resources, which no stable version has (docs/plan.md f161)
+  - action: prune
+    group: mysqldiscovery
+    because: every other version is left alone
+typeTransformers:
+  - group: mysqldiscovery
+    version: v20240930preview
+    name: MySQLSiteProperties
+    property: ProvisioningState
+    remove: true
+    because: set by Azure; should be marked readOnly
+  - group: mysqldiscovery
+    version: v20240930preview
+    name: MySQLServerProperties
+    property: ProvisioningState
+    remove: true
+    because: set by Azure; should be marked readOnly
+groupModelConfiguration:
+  2024-09-30-preview:
+    MySQLSite:
+      $exportAs: MySQLSite
+      $supportedFrom: v0.1.0
+    MySQLSites_MySQLServer:
+      $exportAs: MySQLSitesMySQLServer
+      $supportedFrom: v0.1.0

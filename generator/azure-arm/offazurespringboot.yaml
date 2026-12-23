@@ -1,0 +1,24 @@
+# Spring Boot apps outside Azure, found for a move to it
+# (Microsoft.OffAzureSpringBoot, 2024-04-01-preview, the newest version; no
+# stable one). Azure Service Operator has none of it
+# (docs/plan.md f161). Owned by a
+# resource group and our SpringBootSite.
+typeFilters:
+  - action: include
+    group: offazurespringboot
+    version: v20240401preview
+    because: the newest version with these resources, which no stable version has (docs/plan.md f161)
+  - action: prune
+    group: offazurespringboot
+    because: every other version is left alone
+groupModelConfiguration:
+  2024-04-01-preview:
+    Springbootsite:
+      $exportAs: SpringBootSite
+      $supportedFrom: v0.1.0
+    Springbootsites_Springbootapp:
+      $exportAs: SpringBootSitesApp
+      $supportedFrom: v0.1.0
+    Springbootsites_Springbootserver:
+      $exportAs: SpringBootSitesServer
+      $supportedFrom: v0.1.0

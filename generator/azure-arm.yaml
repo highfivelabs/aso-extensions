@@ -186,6 +186,11 @@ imports:
   databasefleetmanager: azure-arm/databasefleetmanager.yaml
   containerstorage: azure-arm/containerstorage.yaml
   applink: azure-arm/applink.yaml
+  secretsynccontroller: azure-arm/secretsynccontroller.yaml
+  impact: azure-arm/impact.yaml
+  offazurespringboot: azure-arm/offazurespringboot.yaml
+  mysqldiscovery: azure-arm/mysqldiscovery.yaml
+  dependencymap: azure-arm/dependencymap.yaml
   billing: azure-arm/billing.yaml
   serialconsole: azure-arm/serialconsole.yaml
   capacity: azure-arm/capacity.yaml

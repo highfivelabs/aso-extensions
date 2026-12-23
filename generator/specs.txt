@@ -213,3 +213,8 @@ specification/horizondb
 specification/databasefleetmanager
 specification/containerstorage
 specification/applink
+specification/ews
+specification/impact
+specification/offazurespringboot
+specification/mysqldiscovery
+specification/azuredependencymap

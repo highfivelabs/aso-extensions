@@ -1,0 +1,19 @@
+# Dependency maps of discovered machines (Microsoft.DependencyMap,
+# 2025-07-01-preview, the newest version; no stable one). Azure Service Operator has none of it
+# (docs/plan.md f161). Owned by a resource group and our DependencyMap.
+typeFilters:
+  - action: include
+    group: dependencymap
+    version: v20250701preview
+    because: the newest version with these resources, which no stable version has (docs/plan.md f161)
+  - action: prune
+    group: dependencymap
+    because: every other version is left alone
+groupModelConfiguration:
+  2025-07-01-preview:
+    Map:
+      $exportAs: DependencyMap
+      $supportedFrom: v0.1.0
+    Maps_DiscoverySource:
+      $exportAs: DependencyMapsDiscoverySource
+      $supportedFrom: v0.1.0

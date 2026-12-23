@@ -10,6 +10,18 @@
 typeFilters:
   - action: include
     group: workloads
+    version: v20211201preview
+    because: the newest version with these resources, which no stable version has (docs/plan.md f161)
+  - action: include
+    group: workloads
+    version: v20240201preview
+    because: the newest version with these resources, which no stable version has (docs/plan.md f161)
+  - action: include
+    group: workloads
+    version: v20231001preview
+    because: the newest version with these resources, which no stable version has (docs/plan.md f161)
+  - action: include
+    group: workloads
     version: v20240901
     because: the newest stable version
   - action: include
@@ -214,3 +226,34 @@ groupModelConfiguration:
         $referenceType: arm # ASO's Log Analytics Workspace
       MonitorSubnet:
         $referenceType: arm # the subnet to monitor from (ASO's VirtualNetworksSubnet)
+  2023-10-01-preview:
+    # Connectors that back up an SAP system, and SAP discovery sites. Preview only
+    # (f161). A site's sapInstances and their serverInstances have no kind: the
+    # specification says that only the service may PUT them.
+    Connector:
+      $exportAs: Connector
+      $supportedFrom: v0.1.0
+    Connectors_AcssBackup:
+      $exportAs: ConnectorsAcssBackup
+      $supportedFrom: v0.1.0
+    SapDiscoverySite:
+      $exportAs: SapDiscoverySite
+      $supportedFrom: v0.1.0
+    ConnectorProperties:
+      SourceResourceId:
+        $referenceType: arm # our SapVirtualInstance
+    SAPDiscoverySiteProperties:
+      MasterSiteId:
+        $referenceType: arm # our MasterSite
+      MigrateProjectId:
+        $referenceType: arm # our MigrateProject
+  2024-02-01-preview:
+    # Alerts of Azure Monitor for SAP solutions. Preview only (f161).
+    Monitors_Alert:
+      $exportAs: MonitorsAlert
+      $supportedFrom: v0.1.0
+  2021-12-01-preview:
+    # WordPress and other PHP applications. Preview only (f161).
+    PhpWorkload:
+      $exportAs: PhpWorkload
+      $supportedFrom: v0.1.0
