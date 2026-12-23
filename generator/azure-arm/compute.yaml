@@ -1,6 +1,22 @@
 typeTransformers:
   - group: compute
     version: v20241104
+    name: CloudServiceExtensionProperties
+    property: ProtectedSettings
+    target:
+      name: string
+      optional: true
+    because: an XML document, as Azure's examples send it; the spec calls it an object
+  - group: compute
+    version: v20241104
+    name: CloudServiceExtensionProperties;CloudServiceExtensionProperties_STATUS
+    property: Settings
+    target:
+      name: string
+      optional: true
+    because: an XML document, as Azure's examples send it; the spec calls it an object
+  - group: compute
+    version: v20241104
     name: CloudServiceProperties_STATUS
     property: PackageUrl;ConfigurationUrl;Configuration
     remove: true
