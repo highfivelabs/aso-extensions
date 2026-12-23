@@ -302,8 +302,8 @@ DevCentersProjectPolicy: Resource
 │   │   ├── Filter: *string
 │   │   ├── PropertyBag: genruntime.PropertyBag
 │   │   ├── ResourceType: *string
-│   │   └── Resources: *string
-│   └── Scopes: string[]
+│   │   └── ResourcesReference: *genruntime.ResourceReference
+│   └── ScopesReferences: genruntime.ResourceReference[]
 └── Status: Object (9 properties)
     ├── Conditions: conditions.Condition[]
     ├── Id: *string

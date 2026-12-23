@@ -199,17 +199,54 @@ spec:
                       - Images
                       - Skus
                       type: string
-                    resources:
-                      description: 'Resources: Resources that are included and shared
-                        as a part of a project policy.'
-                      type: string
+                    resourcesReference:
+                      description: 'ResourcesReference: Resources that are included
+                        and shared as a part of a project policy.'
+                      properties:
+                        armId:
+                          description: |-
+                            ARMID is a string of the form /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}.
+                            The /resourcegroups/{resourceGroupName} bit is optional as some resources are scoped at the subscription level
+                            ARMID is mutually exclusive with Group, Kind, Namespace and Name.
+                          pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                          type: string
+                        group:
+                          description: Group is the Kubernetes group of the resource.
+                          type: string
+                        kind:
+                          description: Kind is the Kubernetes kind of the resource.
+                          type: string
+                        name:
+                          description: Name is the Kubernetes name of the resource.
+                          type: string
+                      type: object
                   type: object
                 type: array
-              scopes:
-                description: 'Scopes: Resources that have access to the shared resources
-                  that are a part of this project policy.'
+              scopesReferences:
+                description: 'ScopesReferences: Resources that have access to the
+                  shared resources that are a part of this project policy.'
                 items:
-                  type: string
+                  description: ResourceReference represents a resource reference,
+                    either to a Kubernetes resource or directly to an Azure resource
+                    via ARMID
+                  properties:
+                    armId:
+                      description: |-
+                        ARMID is a string of the form /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}.
+                        The /resourcegroups/{resourceGroupName} bit is optional as some resources are scoped at the subscription level
+                        ARMID is mutually exclusive with Group, Kind, Namespace and Name.
+                      pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                      type: string
+                    group:
+                      description: Group is the Kubernetes group of the resource.
+                      type: string
+                    kind:
+                      description: Kind is the Kubernetes kind of the resource.
+                      type: string
+                    name:
+                      description: Name is the Kubernetes name of the resource.
+                      type: string
+                  type: object
                 type: array
             required:
             - owner

@@ -82,6 +82,12 @@ groupModelConfiguration:
         $importSecretMode: required # marked a password in the spec
       SubnetId:
         $referenceType: arm # the subnet dev boxes join
+    ProjectPolicyProperties:
+      Scopes:
+        $referenceType: arm # the projects that may use what the policy shares (our Project)
+    ResourcePolicy:
+      Resources:
+        $referenceType: arm # what it shares: an attached network, a gallery or an image of the dev center
     ProjectProperties:
       DevCenterId:
         $referenceType: arm # the project's dev center
