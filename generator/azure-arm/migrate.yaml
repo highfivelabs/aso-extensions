@@ -101,6 +101,15 @@ groupModelConfiguration:
     AssessmentProjects_WebAppCollector:
       $exportAs: AssessmentProjectsWebAppCollector
       $supportedFrom: v0.1.0
+    CollectorPropertiesBase:
+      DiscoverySiteId:
+        $referenceType: arm # our HypervSite or ImportSite
+    CollectorPropertiesBaseWithAgent:
+      DiscoverySiteId:
+        $referenceType: arm # our ServerSite, VmwareSite, HypervSite or MasterSitesSqlSite
+    WebAppCollectorPropertiesBaseWithAgent:
+      DiscoverySiteId:
+        $referenceType: arm # our MasterSitesWebAppSite
     CollectorAgentPropertiesBase:
       Id:
         $referenceType: simple # an agent's ID, no resource
