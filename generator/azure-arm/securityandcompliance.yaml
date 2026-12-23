@@ -17,35 +17,35 @@ groupModelConfiguration:
       $exportAs: PrivateLinkServicesForEDMUpload
       $supportedFrom: v0.1.0
     PrivateLinkServicesForEDMUpload_PrivateEndpointConnection:
-      $exportAs: PrivateLinkServicesForEDMUploadPrivateEndpointConnection
+      $exportAs: EDMUploadPrivateEndpointConnection # a plural is at most 63 characters
       $supportedFrom: v0.1.0
     PrivateLinkServicesForM365ComplianceCenter:
       $exportAs: PrivateLinkServicesForM365ComplianceCenter
       $supportedFrom: v0.1.0
     PrivateLinkServicesForM365ComplianceCenter_PrivateEndpointConnection:
-      $exportAs: PrivateLinkServicesForM365ComplianceCenterPrivateEndpointConnection
+      $exportAs: M365ComplianceCenterPrivateEndpointConnection # a plural is at most 63 characters
       $supportedFrom: v0.1.0
     PrivateLinkServicesForM365SecurityCenter:
       $exportAs: PrivateLinkServicesForM365SecurityCenter
       $supportedFrom: v0.1.0
     PrivateLinkServicesForM365SecurityCenter_PrivateEndpointConnection:
-      $exportAs: PrivateLinkServicesForM365SecurityCenterPrivateEndpointConnection
+      $exportAs: M365SecurityCenterPrivateEndpointConnection # a plural is at most 63 characters
       $supportedFrom: v0.1.0
     PrivateLinkServicesForMIPPolicySync:
       $exportAs: PrivateLinkServicesForMIPPolicySync
       $supportedFrom: v0.1.0
     PrivateLinkServicesForMIPPolicySync_PrivateEndpointConnection:
-      $exportAs: PrivateLinkServicesForMIPPolicySyncPrivateEndpointConnection
+      $exportAs: MIPPolicySyncPrivateEndpointConnection # a plural is at most 63 characters
       $supportedFrom: v0.1.0
     PrivateLinkServicesForO365ManagementActivityAPI:
       $exportAs: PrivateLinkServicesForO365ManagementActivityAPI
       $supportedFrom: v0.1.0
     PrivateLinkServicesForO365ManagementActivityAPI_PrivateEndpointConnection:
-      $exportAs: PrivateLinkServicesForO365ManagementActivityAPIPrivateEndpointConnection
+      $exportAs: O365ManagementActivityAPIPrivateEndpointConnection # a plural is at most 63 characters
       $supportedFrom: v0.1.0
     PrivateLinkServicesForSCCPowershell:
       $exportAs: PrivateLinkServicesForSCCPowershell
       $supportedFrom: v0.1.0
     PrivateLinkServicesForSCCPowershell_PrivateEndpointConnection:
-      $exportAs: PrivateLinkServicesForSCCPowershellPrivateEndpointConnection
+      $exportAs: SCCPowershellPrivateEndpointConnection # a plural is at most 63 characters
       $supportedFrom: v0.1.0
