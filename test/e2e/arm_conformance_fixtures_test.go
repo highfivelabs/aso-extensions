@@ -1097,6 +1097,10 @@ func init() {
 	f["virtualmachineimages.azure.hfl.dev/ImageTemplatesTrigger"] = conformanceFixture{spec: func(*conformanceContext) map[string]any {
 		return map[string]any{"properties": map[string]any{"sourceImage": map[string]any{"kind": "SourceImage"}}}
 	}}
+	// An edge device has one kind, HCI (f119).
+	f["azurestackhci.azure.hfl.dev/EdgeDevice"] = conformanceFixture{spec: func(*conformanceContext) map[string]any {
+		return map[string]any{"hciEdgeDevice": map[string]any{"kind": "HCI"}}
+	}}
 	for k, v := range f {
 		conformanceFixtures[k] = v
 	}
