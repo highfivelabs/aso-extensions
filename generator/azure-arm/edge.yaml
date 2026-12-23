@@ -53,7 +53,7 @@ groupModelConfiguration:
     ConfigTemplate:
       $exportAs: ConfigTemplate
       $supportedFrom: v0.1.0
-    ConfigTemplates_ConfigTemplateMetadatum: # the generator singularizes metadata
+    ConfigTemplates_ConfigTemplateMetadata:
       $exportAs: ConfigTemplatesConfigTemplateMetadata
       $supportedFrom: v0.1.0
     ConfigTemplates_Version:
