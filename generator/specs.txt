@@ -201,3 +201,4 @@ specification/search
 specification/communication
 specification/frontdoor
 specification/serialconsole
+specification/providerhub

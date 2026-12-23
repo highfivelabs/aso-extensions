@@ -183,6 +183,7 @@ imports:
   securityandcompliance: azure-arm/securityandcompliance.yaml
   billing: azure-arm/billing.yaml
   serialconsole: azure-arm/serialconsole.yaml
+  providerhub: azure-arm/providerhub.yaml
   frontdoor: azure-arm/frontdoor.yaml
   search: azure-arm/search.yaml
   communication: azure-arm/communication.yaml

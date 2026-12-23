@@ -1,0 +1,101 @@
+# Azure resource providers registered with Azure (Microsoft.ProviderHub, 2026-10-01,
+# the newest stable version): the provider, its resource types with their endpoints
+# and SKUs, its operations, notifications and rollouts. For those who publish a
+# provider of their own. Azure Service Operator has none of it (docs/plan.md f152).
+# Owned by the subscription's ARM ID or our ProviderRegistration.
+#
+# A resource type nests three deep, and the spec writes only the first nested level,
+# so the endpoints and SKUs of the second and third are owned by the type's ARM ID
+# (generator/armid-owners.txt). A manifest has no DELETE: detach-on-delete.
+typeFilters:
+  - action: include
+    group: providerhub
+    version: v20261001
+    because: the newest stable version
+  - action: prune
+    group: providerhub
+    because: every other version is left alone
+typeTransformers:
+  - group: providerhub
+    version: v20261001
+    name: CustomRolloutProperties
+    property: Status
+    remove: true
+    because: set by Azure; should be marked readOnly
+  - group: providerhub
+    version: v20261001
+    name: DefaultRolloutProperties
+    property: Status
+    remove: true
+    because: set by Azure; should be marked readOnly
+  - group: providerhub
+    version: v20261001
+    name: ExtendedErrorInfo_STATUS
+    property: Details
+    remove: true
+    because: recursive, an error with its details in it
+  - group: providerhub
+    version: v20261001
+    name: ResourceHydrationAccount_STATUS
+    property: EncryptedKey
+    remove: true
+    because: a credential; not shown in the status
+groupModelConfiguration:
+  2026-10-01:
+    ProviderRegistration:
+      $exportAs: ProviderRegistration
+      $supportedFrom: v0.1.0
+    ProviderRegistrations_AuthorizedApplication:
+      $exportAs: ProviderRegistrationsAuthorizedApplication
+      $supportedFrom: v0.1.0
+    ProviderRegistrations_CustomRollout:
+      $exportAs: ProviderRegistrationsCustomRollout
+      $supportedFrom: v0.1.0
+    ProviderRegistrations_DefaultRollout:
+      $exportAs: ProviderRegistrationsDefaultRollout
+      $supportedFrom: v0.1.0
+    ProviderRegistrations_Manifest:
+      $exportAs: ProviderRegistrationsManifest
+      $supportedFrom: v0.1.0
+    ProviderRegistrations_NotificationRegistration:
+      $exportAs: ProviderRegistrationsNotificationRegistration
+      $supportedFrom: v0.1.0
+    ProviderRegistrations_Operation:
+      $exportAs: ProviderRegistrationsOperation
+      $supportedFrom: v0.1.0
+    ProviderRegistrations_ResourcetypeRegistration:
+      $exportAs: ProviderRegistrationsResourcetypeRegistration
+      $supportedFrom: v0.1.0
+    ProviderRegistrations_ResourcetypeRegistrations_Endpoint:
+      $exportAs: ProviderRegistrationsResourcetypeRegistrationsEndpoint
+      $supportedFrom: v0.1.0
+    ProviderRegistrations_ResourcetypeRegistrations_Sku:
+      $exportAs: ProviderRegistrationsResourcetypeRegistrationsSku
+      $supportedFrom: v0.1.0
+    ProviderRegistrations_ResourcetypeRegistrations_ResourcetypeRegistration:
+      $exportAs: ProviderRegistrationsNestedResourcetypeRegistration
+      $supportedFrom: v0.1.0
+    ProviderRegistrations_ResourcetypeRegistrations_ResourcetypeRegistrations_Endpoint:
+      $exportAs: ProviderRegistrationsNestedResourcetypesEndpoint
+      $supportedFrom: v0.1.0
+    ProviderRegistrations_ResourcetypeRegistrations_ResourcetypeRegistrations_Sku:
+      $exportAs: ProviderRegistrationsNestedResourcetypesSku
+      $supportedFrom: v0.1.0
+    ProviderRegistrations_ResourcetypeRegistrations_ResourcetypeRegistrations_ResourcetypeRegistrations_Endpoint:
+      $exportAs: ProviderRegistrationsNestedResourcetypesSecondEndpoint
+      $supportedFrom: v0.1.0
+    ProviderRegistrations_ResourcetypeRegistrations_ResourcetypeRegistrations_ResourcetypeRegistrations_Sku:
+      $exportAs: ProviderRegistrationsNestedResourcetypesSecondSku
+      $supportedFrom: v0.1.0
+    ProviderRegistrations_ResourcetypeRegistrations_ResourcetypeRegistrations_ResourcetypeRegistrations_ResourcetypeRegistrations_Endpoint:
+      $exportAs: ProviderRegistrationsNestedResourcetypesThirdEndpoint
+      $supportedFrom: v0.1.0
+    ProviderRegistrations_ResourcetypeRegistrations_ResourcetypeRegistrations_ResourcetypeRegistrations_ResourcetypeRegistrations_Sku:
+      $exportAs: ProviderRegistrationsNestedResourcetypesThirdSku
+      $supportedFrom: v0.1.0
+    ProviderMonitorSetting:
+      $exportAs: ProviderMonitorSetting
+      $supportedFrom: v0.1.0
+    ResourceHydrationAccount:
+      EncryptedKey:
+        $importSecretMode: required # a storage account key
