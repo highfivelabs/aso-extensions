@@ -152,6 +152,8 @@ imports:
   connectedcache: azure-arm/connectedcache.yaml
   relationships: azure-arm/relationships.yaml
   edge: azure-arm/edge.yaml
+  discovery: azure-arm/discovery.yaml
+  azureresiliencemanagement: azure-arm/azureresiliencemanagement.yaml
   scvmm: azure-arm/scvmm.yaml
   loadtestservice: azure-arm/loadtestservice.yaml
   notificationhubs: azure-arm/notificationhubs.yaml

@@ -1,0 +1,30 @@
+# Azure resilience management (Microsoft.AzureResilienceManagement, 2026-10-01,
+# the newest stable version): drills, goals and recovery plans of a service
+# group, and usage plans. Azure Service Operator has none of it (docs/plan.md
+# f132). A Drill, a GoalAssignment and a RecoveryPlan are owned by a service
+# group; a UsagePlan by a resource group.
+typeFilters:
+  - action: include
+    group: azureresiliencemanagement
+    version: v20261001
+    because: the newest stable version
+  - action: prune
+    group: azureresiliencemanagement
+    because: every other version is left alone
+groupModelConfiguration:
+  2026-10-01:
+    Drill:
+      $exportAs: Drill
+      $supportedFrom: v0.1.0
+    GoalAssignment:
+      $exportAs: GoalAssignment
+      $supportedFrom: v0.1.0
+    RecoveryPlan:
+      $exportAs: RecoveryPlan
+      $supportedFrom: v0.1.0
+    UsagePlan:
+      $exportAs: UsagePlan
+      $supportedFrom: v0.1.0
+    UsagePlans_Enrollment:
+      $exportAs: UsagePlansEnrollment
+      $supportedFrom: v0.1.0

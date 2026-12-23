@@ -1,0 +1,48 @@
+# Microsoft Discovery (Microsoft.Discovery, 2026-06-01, the newest stable
+# version): workspaces with their projects and chat models, supercomputers and
+# node pools, storage containers and assets, bookshelves and tools. Azure Service
+# Operator has none of it (docs/plan.md f132). Owned by a resource group and our
+# Bookshelf, StorageContainer, Supercomputer and Workspace.
+typeFilters:
+  - action: include
+    group: discovery
+    version: v20260601
+    because: the newest stable version
+  - action: prune
+    group: discovery
+    because: every other version is left alone
+groupModelConfiguration:
+  2026-06-01:
+    Bookshelf:
+      $exportAs: Bookshelf
+      $supportedFrom: v0.1.0
+    Bookshelves_PrivateEndpointConnection:
+      $exportAs: BookshelvesPrivateEndpointConnection
+      $supportedFrom: v0.1.0
+    StorageContainer:
+      $exportAs: StorageContainer
+      $supportedFrom: v0.1.0
+    StorageContainers_StorageAsset:
+      $exportAs: StorageContainersStorageAsset
+      $supportedFrom: v0.1.0
+    Supercomputer:
+      $exportAs: Supercomputer
+      $supportedFrom: v0.1.0
+    Supercomputers_NodePool:
+      $exportAs: SupercomputersNodePool
+      $supportedFrom: v0.1.0
+    Tool:
+      $exportAs: Tool
+      $supportedFrom: v0.1.0
+    Workspace:
+      $exportAs: Workspace
+      $supportedFrom: v0.1.0
+    Workspaces_ChatModelDeployment:
+      $exportAs: WorkspacesChatModelDeployment
+      $supportedFrom: v0.1.0
+    Workspaces_PrivateEndpointConnection:
+      $exportAs: WorkspacesPrivateEndpointConnection
+      $supportedFrom: v0.1.0
+    Workspaces_Project:
+      $exportAs: WorkspacesProject
+      $supportedFrom: v0.1.0
