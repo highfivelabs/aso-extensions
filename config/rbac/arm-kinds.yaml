@@ -26,6 +26,7 @@ rules:
   - azurestackhci.azure.hfl.dev
   - azurestackhcivm.azure.hfl.dev
   - batch.azure.hfl.dev
+  - botservice.azure.hfl.dev
   - cache.azure.hfl.dev
   - cdn.azure.hfl.dev
   - certificateregistration.azure.hfl.dev
@@ -48,6 +49,7 @@ rules:
   - databricks.azure.hfl.dev
   - datadog.azure.hfl.dev
   - datafactory.azure.hfl.dev
+  - datamigration.azure.hfl.dev
   - dataprotection.azure.hfl.dev
   - datashare.azure.hfl.dev
   - dbformysql.azure.hfl.dev
@@ -147,6 +149,7 @@ rules:
   - virtualmachineimages.azure.hfl.dev
   - web.azure.hfl.dev
   - weightsandbiases.azure.hfl.dev
+  - workloads.azure.hfl.dev
   resources: ["*"]
   verbs: ["get", "list", "watch", "create", "update", "patch", "delete"]
 - apiGroups:
@@ -170,6 +173,7 @@ rules:
   - azurestackhci.azure.hfl.dev
   - azurestackhcivm.azure.hfl.dev
   - batch.azure.hfl.dev
+  - botservice.azure.hfl.dev
   - cache.azure.hfl.dev
   - cdn.azure.hfl.dev
   - certificateregistration.azure.hfl.dev
@@ -192,6 +196,7 @@ rules:
   - databricks.azure.hfl.dev
   - datadog.azure.hfl.dev
   - datafactory.azure.hfl.dev
+  - datamigration.azure.hfl.dev
   - dataprotection.azure.hfl.dev
   - datashare.azure.hfl.dev
   - dbformysql.azure.hfl.dev
@@ -291,6 +296,7 @@ rules:
   - virtualmachineimages.azure.hfl.dev
   - web.azure.hfl.dev
   - weightsandbiases.azure.hfl.dev
+  - workloads.azure.hfl.dev
   resources: ["*/status", "*/finalizers"]
   verbs: ["get", "update", "patch"]
 ---

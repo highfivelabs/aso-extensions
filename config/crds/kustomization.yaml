@@ -196,6 +196,10 @@ resources:
 - azurestackhcivm.azure.hfl.dev_virtualmachineinstancesguestagents.yaml
 - batch.azure.hfl.dev_batchaccountsapplications.yaml
 - batch.azure.hfl.dev_batchaccountspools.yaml
+- botservice.azure.hfl.dev_botservices.yaml
+- botservice.azure.hfl.dev_botserviceschannels.yaml
+- botservice.azure.hfl.dev_botservicesconnections.yaml
+- botservice.azure.hfl.dev_botservicesprivateendpointconnections.yaml
 - cache.azure.hfl.dev_redisenterpriseprivateendpointconnections.yaml
 - cache.azure.hfl.dev_redisprivateendpointconnections.yaml
 - cdn.azure.hfl.dev_cdnwebapplicationfirewallpolicies.yaml
@@ -392,6 +396,10 @@ resources:
 - datafactory.azure.hfl.dev_factoriespipelines.yaml
 - datafactory.azure.hfl.dev_factoriesprivateendpointconnections.yaml
 - datafactory.azure.hfl.dev_factoriestriggers.yaml
+- datamigration.azure.hfl.dev_migrationservices.yaml
+- datamigration.azure.hfl.dev_services.yaml
+- datamigration.azure.hfl.dev_servicesprojects.yaml
+- datamigration.azure.hfl.dev_sqlmigrationservices.yaml
 - dataprotection.azure.hfl.dev_backupvaultsbackupresourceguardproxies.yaml
 - dataprotection.azure.hfl.dev_resourceguards.yaml
 - datashare.azure.hfl.dev_accounts.yaml
@@ -1169,3 +1177,7 @@ resources:
 - web.azure.hfl.dev_staticsitesprivateendpointconnections.yaml
 - web.azure.hfl.dev_staticsitesuserprovidedfunctionapps.yaml
 - weightsandbiases.azure.hfl.dev_instances.yaml
+- workloads.azure.hfl.dev_monitors.yaml
+- workloads.azure.hfl.dev_monitorsproviderinstances.yaml
+- workloads.azure.hfl.dev_monitorssaplandscapemonitors.yaml
+- workloads.azure.hfl.dev_sapvirtualinstances.yaml

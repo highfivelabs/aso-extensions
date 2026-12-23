@@ -193,6 +193,10 @@ azurestackhcivm.azure.hfl.dev/VirtualMachineInstance,Microsoft.AzureStackHCI/vir
 azurestackhcivm.azure.hfl.dev/VirtualMachineInstancesGuestAgent,Microsoft.AzureStackHCI/virtualMachineInstances/guestAgents,conformance,,no Upjet resource,,,,,,,,
 batch.azure.hfl.dev/BatchAccountsApplication,Microsoft.Batch/batchAccounts/applications,conformance,azurerm_batch_application,false,0,0,0,0,0,0,0,agrees
 batch.azure.hfl.dev/BatchAccountsPool,Microsoft.Batch/batchAccounts/pools,conformance,azurerm_batch_pool,false,0,0,0,0,0,0,0,agrees
+botservice.azure.hfl.dev/BotService,Microsoft.BotService/botServices,conformance,azurerm_bot_channels_registration;azurerm_bot_service_azure_bot,true;false,0,1,0,0,0,2,0,agrees
+botservice.azure.hfl.dev/BotServicesChannel,Microsoft.BotService/botServices/channels,conformance,,no Upjet resource,,,,,,,,
+botservice.azure.hfl.dev/BotServicesConnection,Microsoft.BotService/botServices/connections,conformance,azurerm_bot_connection,true,0,2,0,0,0,1,0,agrees
+botservice.azure.hfl.dev/BotServicesPrivateEndpointConnection,Microsoft.BotService/botServices/privateEndpointConnections,conformance,,no Upjet resource,,,,,,,,
 cache.azure.hfl.dev/RedisEnterprisePrivateEndpointConnection,Microsoft.Cache/redisEnterprise/privateEndpointConnections,conformance,,no Upjet resource,,,,,,,,
 cache.azure.hfl.dev/RedisPrivateEndpointConnection,Microsoft.Cache/redis/privateEndpointConnections,conformance,,no Upjet resource,,,,,,,,
 cdn.azure.hfl.dev/CdnWebApplicationFirewallPolicy,Microsoft.Cdn/cdnWebApplicationFirewallPolicies,conformance,,no Upjet resource,,,,,,,,
@@ -389,6 +393,10 @@ datafactory.azure.hfl.dev/FactoriesManagedVirtualNetworksManagedPrivateEndpoint,
 datafactory.azure.hfl.dev/FactoriesPipeline,Microsoft.DataFactory/factories/pipelines,conformance,azurerm_data_factory_pipeline,true,0,1,0,0,0,2,0,n/a (no provider path)
 datafactory.azure.hfl.dev/FactoriesPrivateEndpointConnection,Microsoft.DataFactory/factories/privateEndpointConnections,conformance,,no Upjet resource,,,,,,,,
 datafactory.azure.hfl.dev/FactoriesTrigger,Microsoft.DataFactory/factories/triggers,conformance,azurerm_data_factory_trigger_blob_event;azurerm_data_factory_trigger_custom_event;azurerm_data_factory_trigger_schedule,true,2,3,0,0,3,3,0,n/a (no provider path)
+datamigration.azure.hfl.dev/MigrationService,Microsoft.DataMigration/migrationServices,conformance,,no Upjet resource,,,,,,,,
+datamigration.azure.hfl.dev/Service,Microsoft.DataMigration/services,conformance,azurerm_database_migration_service,true,1,1,0,0,0,1,1,agrees
+datamigration.azure.hfl.dev/ServicesProject,Microsoft.DataMigration/services/projects,conformance,,no Upjet resource,,,,,,,,
+datamigration.azure.hfl.dev/SqlMigrationService,Microsoft.DataMigration/sqlMigrationServices,conformance,,no Upjet resource,,,,,,,,
 dataprotection.azure.hfl.dev/BackupVaultsBackupResourceGuardProxy,Microsoft.DataProtection/backupVaults/backupResourceGuardProxies,conformance,,no Upjet resource,,,,,,,,
 dataprotection.azure.hfl.dev/ResourceGuard,Microsoft.DataProtection/resourceGuards,conformance,azurerm_data_protection_resource_guard,true,0,1,0,0,0,1,0,agrees
 datashare.azure.hfl.dev/Account,Microsoft.DataShare/accounts,conformance,azurerm_data_share_account,true,0,1,0,0,0,1,1,agrees
@@ -1162,3 +1170,7 @@ web.azure.hfl.dev/StaticSitesLinkedBackend,Microsoft.Web/staticSites/linkedBacke
 web.azure.hfl.dev/StaticSitesPrivateEndpointConnection,Microsoft.Web/staticSites/privateEndpointConnections,conformance,,no Upjet resource,,,,,,,,
 web.azure.hfl.dev/StaticSitesUserProvidedFunctionApp,Microsoft.Web/staticSites/userProvidedFunctionApps,conformance,,no Upjet resource,,,,,,,,
 weightsandbiases.azure.hfl.dev/Instance,Microsoft.WeightsAndBiases/instances,conformance,,no Upjet resource,,,,,,,,
+workloads.azure.hfl.dev/Monitor,Microsoft.Workloads/monitors,conformance,,no Upjet resource,,,,,,,,
+workloads.azure.hfl.dev/MonitorsProviderInstance,Microsoft.Workloads/monitors/providerInstances,conformance,,no Upjet resource,,,,,,,,
+workloads.azure.hfl.dev/MonitorsSapLandscapeMonitor,Microsoft.Workloads/monitors/sapLandscapeMonitor,conformance,,no Upjet resource,,,,,,,,
+workloads.azure.hfl.dev/SapVirtualInstance,Microsoft.Workloads/sapVirtualInstances,conformance,,no Upjet resource,,,,,,,,

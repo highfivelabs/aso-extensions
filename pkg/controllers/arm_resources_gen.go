@@ -86,6 +86,9 @@ import (
 	batch_customizations "github.com/highfivelabs/aso-extensions/apis/arm/batch/customizations"
 	batch_v20250601 "github.com/highfivelabs/aso-extensions/apis/arm/batch/v20250601"
 	batch_v20250601s "github.com/highfivelabs/aso-extensions/apis/arm/batch/v20250601/storage"
+	botservice_customizations "github.com/highfivelabs/aso-extensions/apis/arm/botservice/customizations"
+	botservice_v20220915 "github.com/highfivelabs/aso-extensions/apis/arm/botservice/v20220915"
+	botservice_v20220915s "github.com/highfivelabs/aso-extensions/apis/arm/botservice/v20220915/storage"
 	cache_customizations "github.com/highfivelabs/aso-extensions/apis/arm/cache/customizations"
 	cache_v20241101 "github.com/highfivelabs/aso-extensions/apis/arm/cache/v20241101"
 	cache_v20241101s "github.com/highfivelabs/aso-extensions/apis/arm/cache/v20241101/storage"
@@ -170,6 +173,9 @@ import (
 	datafactory_customizations "github.com/highfivelabs/aso-extensions/apis/arm/datafactory/customizations"
 	datafactory_v20180601 "github.com/highfivelabs/aso-extensions/apis/arm/datafactory/v20180601"
 	datafactory_v20180601s "github.com/highfivelabs/aso-extensions/apis/arm/datafactory/v20180601/storage"
+	datamigration_customizations "github.com/highfivelabs/aso-extensions/apis/arm/datamigration/customizations"
+	datamigration_v20250630 "github.com/highfivelabs/aso-extensions/apis/arm/datamigration/v20250630"
+	datamigration_v20250630s "github.com/highfivelabs/aso-extensions/apis/arm/datamigration/v20250630/storage"
 	dataprotection_customizations "github.com/highfivelabs/aso-extensions/apis/arm/dataprotection/customizations"
 	dataprotection_v20260701 "github.com/highfivelabs/aso-extensions/apis/arm/dataprotection/v20260701"
 	dataprotection_v20260701s "github.com/highfivelabs/aso-extensions/apis/arm/dataprotection/v20260701/storage"
@@ -563,6 +569,11 @@ import (
 	weightsandbiases_customizations "github.com/highfivelabs/aso-extensions/apis/arm/weightsandbiases/customizations"
 	weightsandbiases_v20240918 "github.com/highfivelabs/aso-extensions/apis/arm/weightsandbiases/v20240918"
 	weightsandbiases_v20240918s "github.com/highfivelabs/aso-extensions/apis/arm/weightsandbiases/v20240918/storage"
+	workloads_customizations "github.com/highfivelabs/aso-extensions/apis/arm/workloads/customizations"
+	workloads_v20230401 "github.com/highfivelabs/aso-extensions/apis/arm/workloads/v20230401"
+	workloads_v20230401s "github.com/highfivelabs/aso-extensions/apis/arm/workloads/v20230401/storage"
+	workloads_v20240901 "github.com/highfivelabs/aso-extensions/apis/arm/workloads/v20240901"
+	workloads_v20240901s "github.com/highfivelabs/aso-extensions/apis/arm/workloads/v20240901/storage"
 	"k8s.io/api/core/v1"
 	"k8s.io/apimachinery/pkg/runtime"
 	clientgoscheme "k8s.io/client-go/kubernetes/scheme"
@@ -1900,6 +1911,179 @@ func getKnownStorageTypes() []*registration.StorageType {
 			},
 		},
 	})
+	result = append(result, &registration.StorageType{
+		Obj: new(botservice_v20220915.BotService),
+		Indexes: []registration.Index{
+			{
+				Key:  ".spec.properties.developerAppInsightKey",
+				Func: indexBotserviceBotServiceDeveloperAppInsightKey,
+			},
+			{
+				Key:  ".spec.properties.developerAppInsightsApiKey",
+				Func: indexBotserviceBotServiceDeveloperAppInsightsApiKey,
+			},
+			{
+				Key:  ".spec.properties.luisKey",
+				Func: indexBotserviceBotServiceLuisKey,
+			},
+			{
+				Key:  ".spec.properties.publishingCredentials",
+				Func: indexBotserviceBotServicePublishingCredentials,
+			},
+		},
+		Watches: []registration.Watch{
+			{
+				Type: &v1.Secret{},
+				MakeEventHandler: watchSecretsFactory(
+					[]string{
+						".spec.properties.developerAppInsightKey",
+						".spec.properties.developerAppInsightsApiKey",
+						".spec.properties.luisKey",
+						".spec.properties.publishingCredentials",
+					},
+					&botservice_v20220915.BotServiceList{}),
+			},
+		},
+	})
+	result = append(result, &registration.StorageType{
+		Obj: new(botservice_v20220915.BotServicesChannel),
+		Indexes: []registration.Index{
+			{
+				Key:  ".spec.properties.smsChannel.properties.accountSID",
+				Func: indexBotserviceBotServicesChannelAccountSID,
+			},
+			{
+				Key:  ".spec.properties.kikChannel.properties.apiKey",
+				Func: indexBotserviceBotServicesChannelApiKey,
+			},
+			{
+				Key:  ".spec.properties.facebookChannel.properties.appSecret",
+				Func: indexBotserviceBotServicesChannelAppSecret,
+			},
+			{
+				Key:  ".spec.properties.smsChannel.properties.authToken",
+				Func: indexBotserviceBotServicesChannelAuthToken,
+			},
+			{
+				Key:  ".spec.properties.lineChannel.properties.lineRegistrations.channelAccessToken",
+				Func: indexBotserviceBotServicesChannelChannelAccessToken,
+			},
+			{
+				Key:  ".spec.properties.lineChannel.properties.lineRegistrations.channelSecret",
+				Func: indexBotserviceBotServicesChannelChannelSecret,
+			},
+			{
+				Key:  ".spec.properties.slackChannel.properties.clientSecret",
+				Func: indexBotserviceBotServicesChannelClientSecret,
+			},
+			{
+				Key:  ".spec.properties.directLineSpeechChannel.properties.cognitiveServiceSubscriptionKey",
+				Func: indexBotserviceBotServicesChannelDirectLineSpeechChannelPropertiesCognitiveServiceSubscriptionKey,
+			},
+			{
+				Key:  ".spec.properties.directLineChannel.properties.extensionKey1",
+				Func: indexBotserviceBotServicesChannelExtensionKey1,
+			},
+			{
+				Key:  ".spec.properties.directLineChannel.properties.extensionKey2",
+				Func: indexBotserviceBotServicesChannelExtensionKey2,
+			},
+			{
+				Key:  ".spec.properties.emailChannel.properties.magicCode",
+				Func: indexBotserviceBotServicesChannelMagicCode,
+			},
+			{
+				Key:  ".spec.properties.facebookChannel.properties.pages.accessToken",
+				Func: indexBotserviceBotServicesChannelPagesAccessToken,
+			},
+			{
+				Key:  ".spec.properties.emailChannel.properties.password",
+				Func: indexBotserviceBotServicesChannelPassword,
+			},
+			{
+				Key:  ".spec.properties.telegramChannel.properties.accessToken",
+				Func: indexBotserviceBotServicesChannelPropertiesAccessToken,
+			},
+			{
+				Key:  ".spec.properties.slackChannel.properties.signingSecret",
+				Func: indexBotserviceBotServicesChannelSigningSecret,
+			},
+			{
+				Key:  ".spec.properties.telephonyChannel.properties.apiConfigurations.cognitiveServiceSubscriptionKey",
+				Func: indexBotserviceBotServicesChannelTelephonyChannelPropertiesApiConfigurationsCognitiveServiceSubscriptionKey,
+			},
+			{
+				Key:  ".spec.properties.telephonyChannel.properties.cognitiveServiceSubscriptionKey",
+				Func: indexBotserviceBotServicesChannelTelephonyChannelPropertiesCognitiveServiceSubscriptionKey,
+			},
+			{
+				Key:  ".spec.properties.telephonyChannel.properties.phoneNumbers.acsSecret",
+				Func: indexBotserviceBotServicesChannelTelephonyChannelPropertiesPhoneNumbersAcsSecret,
+			},
+			{
+				Key:  ".spec.properties.telephonyChannel.properties.phoneNumbers.cognitiveServiceSubscriptionKey",
+				Func: indexBotserviceBotServicesChannelTelephonyChannelPropertiesPhoneNumbersCognitiveServiceSubscriptionKey,
+			},
+			{
+				Key:  ".spec.properties.slackChannel.properties.verificationToken",
+				Func: indexBotserviceBotServicesChannelVerificationToken,
+			},
+		},
+		Watches: []registration.Watch{
+			{
+				Type: &v1.Secret{},
+				MakeEventHandler: watchSecretsFactory(
+					[]string{
+						".spec.properties.directLineChannel.properties.extensionKey1",
+						".spec.properties.directLineChannel.properties.extensionKey2",
+						".spec.properties.directLineSpeechChannel.properties.cognitiveServiceSubscriptionKey",
+						".spec.properties.emailChannel.properties.magicCode",
+						".spec.properties.emailChannel.properties.password",
+						".spec.properties.facebookChannel.properties.appSecret",
+						".spec.properties.facebookChannel.properties.pages.accessToken",
+						".spec.properties.kikChannel.properties.apiKey",
+						".spec.properties.lineChannel.properties.lineRegistrations.channelAccessToken",
+						".spec.properties.lineChannel.properties.lineRegistrations.channelSecret",
+						".spec.properties.slackChannel.properties.clientSecret",
+						".spec.properties.slackChannel.properties.signingSecret",
+						".spec.properties.slackChannel.properties.verificationToken",
+						".spec.properties.smsChannel.properties.accountSID",
+						".spec.properties.smsChannel.properties.authToken",
+						".spec.properties.telegramChannel.properties.accessToken",
+						".spec.properties.telephonyChannel.properties.apiConfigurations.cognitiveServiceSubscriptionKey",
+						".spec.properties.telephonyChannel.properties.cognitiveServiceSubscriptionKey",
+						".spec.properties.telephonyChannel.properties.phoneNumbers.acsSecret",
+						".spec.properties.telephonyChannel.properties.phoneNumbers.cognitiveServiceSubscriptionKey",
+					},
+					&botservice_v20220915.BotServicesChannelList{}),
+			},
+		},
+	})
+	result = append(result, &registration.StorageType{
+		Obj: new(botservice_v20220915.BotServicesConnection),
+		Indexes: []registration.Index{
+			{
+				Key:  ".spec.properties.clientSecret",
+				Func: indexBotserviceBotServicesConnectionClientSecret,
+			},
+			{
+				Key:  ".spec.properties.parameters.valueFromSecret",
+				Func: indexBotserviceBotServicesConnectionValueFromSecret,
+			},
+		},
+		Watches: []registration.Watch{
+			{
+				Type: &v1.Secret{},
+				MakeEventHandler: watchSecretsFactory(
+					[]string{
+						".spec.properties.clientSecret",
+						".spec.properties.parameters.valueFromSecret",
+					},
+					&botservice_v20220915.BotServicesConnectionList{}),
+			},
+		},
+	})
+	result = append(result, &registration.StorageType{Obj: new(botservice_v20220915.BotServicesPrivateEndpointConnection)})
 	result = append(result, &registration.StorageType{Obj: new(cache_v20241101.RedisPrivateEndpointConnection)})
 	result = append(result, &registration.StorageType{Obj: new(cache_v20250401.RedisEnterprisePrivateEndpointConnection)})
 	result = append(result, &registration.StorageType{Obj: new(cdn_v20261001.CdnWebApplicationFirewallPolicy)})
@@ -3552,6 +3736,78 @@ func getKnownStorageTypes() []*registration.StorageType {
 	})
 	result = append(result, &registration.StorageType{Obj: new(datafactory_v20180601.FactoriesPrivateEndpointConnection)})
 	result = append(result, &registration.StorageType{Obj: new(datafactory_v20180601.FactoriesTrigger)})
+	result = append(result, &registration.StorageType{Obj: new(datamigration_v20250630.MigrationService)})
+	result = append(result, &registration.StorageType{Obj: new(datamigration_v20250630.Service)})
+	result = append(result, &registration.StorageType{
+		Obj: new(datamigration_v20250630.ServicesProject),
+		Indexes: []registration.Index{
+			{
+				Key:  ".spec.azureAuthenticationInfo.appKey",
+				Func: indexDatamigrationServicesProjectAppKey,
+			},
+			{
+				Key:  ".spec.sourceConnectionInfo.miSqlConnectionInfo.password",
+				Func: indexDatamigrationServicesProjectSourceConnectionInfoMiSqlPassword,
+			},
+			{
+				Key:  ".spec.sourceConnectionInfo.mySqlConnectionInfo.password",
+				Func: indexDatamigrationServicesProjectSourceConnectionInfoMySqlPassword,
+			},
+			{
+				Key:  ".spec.sourceConnectionInfo.oracleConnectionInfo.password",
+				Func: indexDatamigrationServicesProjectSourceConnectionInfoOraclePassword,
+			},
+			{
+				Key:  ".spec.sourceConnectionInfo.postgreSqlConnectionInfo.password",
+				Func: indexDatamigrationServicesProjectSourceConnectionInfoPostgreSqlPassword,
+			},
+			{
+				Key:  ".spec.sourceConnectionInfo.sqlConnectionInfo.password",
+				Func: indexDatamigrationServicesProjectSourceConnectionInfoSqlPassword,
+			},
+			{
+				Key:  ".spec.targetConnectionInfo.miSqlConnectionInfo.password",
+				Func: indexDatamigrationServicesProjectTargetConnectionInfoMiSqlPassword,
+			},
+			{
+				Key:  ".spec.targetConnectionInfo.mySqlConnectionInfo.password",
+				Func: indexDatamigrationServicesProjectTargetConnectionInfoMySqlPassword,
+			},
+			{
+				Key:  ".spec.targetConnectionInfo.oracleConnectionInfo.password",
+				Func: indexDatamigrationServicesProjectTargetConnectionInfoOraclePassword,
+			},
+			{
+				Key:  ".spec.targetConnectionInfo.postgreSqlConnectionInfo.password",
+				Func: indexDatamigrationServicesProjectTargetConnectionInfoPostgreSqlPassword,
+			},
+			{
+				Key:  ".spec.targetConnectionInfo.sqlConnectionInfo.password",
+				Func: indexDatamigrationServicesProjectTargetConnectionInfoSqlPassword,
+			},
+		},
+		Watches: []registration.Watch{
+			{
+				Type: &v1.Secret{},
+				MakeEventHandler: watchSecretsFactory(
+					[]string{
+						".spec.azureAuthenticationInfo.appKey",
+						".spec.sourceConnectionInfo.miSqlConnectionInfo.password",
+						".spec.sourceConnectionInfo.mySqlConnectionInfo.password",
+						".spec.sourceConnectionInfo.oracleConnectionInfo.password",
+						".spec.sourceConnectionInfo.postgreSqlConnectionInfo.password",
+						".spec.sourceConnectionInfo.sqlConnectionInfo.password",
+						".spec.targetConnectionInfo.miSqlConnectionInfo.password",
+						".spec.targetConnectionInfo.mySqlConnectionInfo.password",
+						".spec.targetConnectionInfo.oracleConnectionInfo.password",
+						".spec.targetConnectionInfo.postgreSqlConnectionInfo.password",
+						".spec.targetConnectionInfo.sqlConnectionInfo.password",
+					},
+					&datamigration_v20250630.ServicesProjectList{}),
+			},
+		},
+	})
+	result = append(result, &registration.StorageType{Obj: new(datamigration_v20250630.SqlMigrationService)})
 	result = append(result, &registration.StorageType{Obj: new(dataprotection_v20260701.BackupVaultsBackupResourceGuardProxy)})
 	result = append(result, &registration.StorageType{Obj: new(dataprotection_v20260701.ResourceGuard)})
 	result = append(result, &registration.StorageType{Obj: new(datashare_v20210801.Account)})
@@ -7228,6 +7484,196 @@ func getKnownStorageTypes() []*registration.StorageType {
 	result = append(result, &registration.StorageType{Obj: new(web_v20260715.StaticSitesPrivateEndpointConnection)})
 	result = append(result, &registration.StorageType{Obj: new(web_v20260715.StaticSitesUserProvidedFunctionApp)})
 	result = append(result, &registration.StorageType{Obj: new(weightsandbiases_v20240918.Instance)})
+	result = append(result, &registration.StorageType{Obj: new(workloads_v20230401.Monitor)})
+	result = append(result, &registration.StorageType{
+		Obj: new(workloads_v20230401.MonitorsProviderInstance),
+		Indexes: []registration.Index{
+			{
+				Key:  ".spec.providerSettings.db2.dbPassword",
+				Func: indexWorkloadsMonitorsProviderInstanceDb2DbPassword,
+			},
+			{
+				Key:  ".spec.providerSettings.db2.sslCertificateUriFromSecret",
+				Func: indexWorkloadsMonitorsProviderInstanceDb2SslCertificateUriFromSecret,
+			},
+			{
+				Key:  ".spec.providerSettings.msSqlServer.dbPassword",
+				Func: indexWorkloadsMonitorsProviderInstanceMsSqlServerDbPassword,
+			},
+			{
+				Key:  ".spec.providerSettings.msSqlServer.sslCertificateUriFromSecret",
+				Func: indexWorkloadsMonitorsProviderInstanceMsSqlServerSslCertificateUriFromSecret,
+			},
+			{
+				Key:  ".spec.providerSettings.prometheusHaCluster.sslCertificateUriFromSecret",
+				Func: indexWorkloadsMonitorsProviderInstancePrometheusHaClusterSslCertificateUriFromSecret,
+			},
+			{
+				Key:  ".spec.providerSettings.prometheusOS.sslCertificateUriFromSecret",
+				Func: indexWorkloadsMonitorsProviderInstancePrometheusOSSslCertificateUriFromSecret,
+			},
+			{
+				Key:  ".spec.providerSettings.sapHana.dbPassword",
+				Func: indexWorkloadsMonitorsProviderInstanceSapHanaDbPassword,
+			},
+			{
+				Key:  ".spec.providerSettings.sapHana.sslCertificateUriFromSecret",
+				Func: indexWorkloadsMonitorsProviderInstanceSapHanaSslCertificateUriFromSecret,
+			},
+			{
+				Key:  ".spec.providerSettings.sapNetWeaver.sapPassword",
+				Func: indexWorkloadsMonitorsProviderInstanceSapNetWeaverSapPassword,
+			},
+			{
+				Key:  ".spec.providerSettings.sapNetWeaver.sslCertificateUriFromSecret",
+				Func: indexWorkloadsMonitorsProviderInstanceSapNetWeaverSslCertificateUriFromSecret,
+			},
+		},
+		Watches: []registration.Watch{
+			{
+				Type: &v1.Secret{},
+				MakeEventHandler: watchSecretsFactory(
+					[]string{
+						".spec.providerSettings.db2.dbPassword",
+						".spec.providerSettings.db2.sslCertificateUriFromSecret",
+						".spec.providerSettings.msSqlServer.dbPassword",
+						".spec.providerSettings.msSqlServer.sslCertificateUriFromSecret",
+						".spec.providerSettings.prometheusHaCluster.sslCertificateUriFromSecret",
+						".spec.providerSettings.prometheusOS.sslCertificateUriFromSecret",
+						".spec.providerSettings.sapHana.dbPassword",
+						".spec.providerSettings.sapHana.sslCertificateUriFromSecret",
+						".spec.providerSettings.sapNetWeaver.sapPassword",
+						".spec.providerSettings.sapNetWeaver.sslCertificateUriFromSecret",
+					},
+					&workloads_v20230401.MonitorsProviderInstanceList{}),
+			},
+		},
+	})
+	result = append(result, &registration.StorageType{Obj: new(workloads_v20230401.MonitorsSapLandscapeMonitor)})
+	result = append(result, &registration.StorageType{
+		Obj: new(workloads_v20240901.SapVirtualInstance),
+		Indexes: []registration.Index{
+			{
+				Key:  ".spec.configuration.deployment.infrastructureConfiguration.threeTier.applicationServer.virtualMachineConfiguration.osProfile.adminPassword",
+				Func: indexWorkloadsSapVirtualInstanceDeploymentApplicationServerAdminPassword,
+			},
+			{
+				Key:  ".spec.configuration.deployment.infrastructureConfiguration.threeTier.applicationServer.virtualMachineConfiguration.osProfile.osConfiguration.linux.sshKeyPair.privateKey",
+				Func: indexWorkloadsSapVirtualInstanceDeploymentApplicationServerPrivateKey,
+			},
+			{
+				Key:  ".spec.configuration.deployment.infrastructureConfiguration.threeTier.centralServer.virtualMachineConfiguration.osProfile.adminPassword",
+				Func: indexWorkloadsSapVirtualInstanceDeploymentCentralServerAdminPassword,
+			},
+			{
+				Key:  ".spec.configuration.deployment.infrastructureConfiguration.threeTier.centralServer.virtualMachineConfiguration.osProfile.osConfiguration.linux.sshKeyPair.privateKey",
+				Func: indexWorkloadsSapVirtualInstanceDeploymentCentralServerPrivateKey,
+			},
+			{
+				Key:  ".spec.configuration.deployment.infrastructureConfiguration.threeTier.databaseServer.virtualMachineConfiguration.osProfile.adminPassword",
+				Func: indexWorkloadsSapVirtualInstanceDeploymentDatabaseServerAdminPassword,
+			},
+			{
+				Key:  ".spec.configuration.deployment.infrastructureConfiguration.threeTier.databaseServer.virtualMachineConfiguration.osProfile.osConfiguration.linux.sshKeyPair.privateKey",
+				Func: indexWorkloadsSapVirtualInstanceDeploymentDatabaseServerPrivateKey,
+			},
+			{
+				Key:  ".spec.configuration.deployment.softwareConfiguration.sapInstallWithoutOSConfig.highAvailabilitySoftwareConfiguration.fencingClientPassword",
+				Func: indexWorkloadsSapVirtualInstanceDeploymentSAPInstallWithoutOSConfigFencingClientPassword,
+			},
+			{
+				Key:  ".spec.configuration.deployment.softwareConfiguration.serviceInitiated.highAvailabilitySoftwareConfiguration.fencingClientPassword",
+				Func: indexWorkloadsSapVirtualInstanceDeploymentServiceInitiatedFencingClientPassword,
+			},
+			{
+				Key:  ".spec.configuration.deployment.softwareConfiguration.serviceInitiated.sshPrivateKey",
+				Func: indexWorkloadsSapVirtualInstanceDeploymentServiceInitiatedSshPrivateKey,
+			},
+			{
+				Key:  ".spec.configuration.deployment.infrastructureConfiguration.singleServer.virtualMachineConfiguration.osProfile.adminPassword",
+				Func: indexWorkloadsSapVirtualInstanceDeploymentSingleServerAdminPassword,
+			},
+			{
+				Key:  ".spec.configuration.deployment.infrastructureConfiguration.singleServer.virtualMachineConfiguration.osProfile.osConfiguration.linux.sshKeyPair.privateKey",
+				Func: indexWorkloadsSapVirtualInstanceDeploymentSingleServerPrivateKey,
+			},
+			{
+				Key:  ".spec.configuration.deploymentWithOSConfig.infrastructureConfiguration.threeTier.applicationServer.virtualMachineConfiguration.osProfile.adminPassword",
+				Func: indexWorkloadsSapVirtualInstanceDeploymentWithOSConfigApplicationServerAdminPassword,
+			},
+			{
+				Key:  ".spec.configuration.deploymentWithOSConfig.infrastructureConfiguration.threeTier.applicationServer.virtualMachineConfiguration.osProfile.osConfiguration.linux.sshKeyPair.privateKey",
+				Func: indexWorkloadsSapVirtualInstanceDeploymentWithOSConfigApplicationServerPrivateKey,
+			},
+			{
+				Key:  ".spec.configuration.deploymentWithOSConfig.infrastructureConfiguration.threeTier.centralServer.virtualMachineConfiguration.osProfile.adminPassword",
+				Func: indexWorkloadsSapVirtualInstanceDeploymentWithOSConfigCentralServerAdminPassword,
+			},
+			{
+				Key:  ".spec.configuration.deploymentWithOSConfig.infrastructureConfiguration.threeTier.centralServer.virtualMachineConfiguration.osProfile.osConfiguration.linux.sshKeyPair.privateKey",
+				Func: indexWorkloadsSapVirtualInstanceDeploymentWithOSConfigCentralServerPrivateKey,
+			},
+			{
+				Key:  ".spec.configuration.deploymentWithOSConfig.infrastructureConfiguration.threeTier.databaseServer.virtualMachineConfiguration.osProfile.adminPassword",
+				Func: indexWorkloadsSapVirtualInstanceDeploymentWithOSConfigDatabaseServerAdminPassword,
+			},
+			{
+				Key:  ".spec.configuration.deploymentWithOSConfig.infrastructureConfiguration.threeTier.databaseServer.virtualMachineConfiguration.osProfile.osConfiguration.linux.sshKeyPair.privateKey",
+				Func: indexWorkloadsSapVirtualInstanceDeploymentWithOSConfigDatabaseServerPrivateKey,
+			},
+			{
+				Key:  ".spec.configuration.deploymentWithOSConfig.softwareConfiguration.sapInstallWithoutOSConfig.highAvailabilitySoftwareConfiguration.fencingClientPassword",
+				Func: indexWorkloadsSapVirtualInstanceDeploymentWithOSConfigSAPInstallWithoutOSConfigFencingClientPassword,
+			},
+			{
+				Key:  ".spec.configuration.deploymentWithOSConfig.softwareConfiguration.serviceInitiated.highAvailabilitySoftwareConfiguration.fencingClientPassword",
+				Func: indexWorkloadsSapVirtualInstanceDeploymentWithOSConfigServiceInitiatedFencingClientPassword,
+			},
+			{
+				Key:  ".spec.configuration.deploymentWithOSConfig.softwareConfiguration.serviceInitiated.sshPrivateKey",
+				Func: indexWorkloadsSapVirtualInstanceDeploymentWithOSConfigServiceInitiatedSshPrivateKey,
+			},
+			{
+				Key:  ".spec.configuration.deploymentWithOSConfig.infrastructureConfiguration.singleServer.virtualMachineConfiguration.osProfile.adminPassword",
+				Func: indexWorkloadsSapVirtualInstanceDeploymentWithOSConfigSingleServerAdminPassword,
+			},
+			{
+				Key:  ".spec.configuration.deploymentWithOSConfig.infrastructureConfiguration.singleServer.virtualMachineConfiguration.osProfile.osConfiguration.linux.sshKeyPair.privateKey",
+				Func: indexWorkloadsSapVirtualInstanceDeploymentWithOSConfigSingleServerPrivateKey,
+			},
+		},
+		Watches: []registration.Watch{
+			{
+				Type: &v1.Secret{},
+				MakeEventHandler: watchSecretsFactory(
+					[]string{
+						".spec.configuration.deployment.infrastructureConfiguration.singleServer.virtualMachineConfiguration.osProfile.adminPassword",
+						".spec.configuration.deployment.infrastructureConfiguration.singleServer.virtualMachineConfiguration.osProfile.osConfiguration.linux.sshKeyPair.privateKey",
+						".spec.configuration.deployment.infrastructureConfiguration.threeTier.applicationServer.virtualMachineConfiguration.osProfile.adminPassword",
+						".spec.configuration.deployment.infrastructureConfiguration.threeTier.applicationServer.virtualMachineConfiguration.osProfile.osConfiguration.linux.sshKeyPair.privateKey",
+						".spec.configuration.deployment.infrastructureConfiguration.threeTier.centralServer.virtualMachineConfiguration.osProfile.adminPassword",
+						".spec.configuration.deployment.infrastructureConfiguration.threeTier.centralServer.virtualMachineConfiguration.osProfile.osConfiguration.linux.sshKeyPair.privateKey",
+						".spec.configuration.deployment.infrastructureConfiguration.threeTier.databaseServer.virtualMachineConfiguration.osProfile.adminPassword",
+						".spec.configuration.deployment.infrastructureConfiguration.threeTier.databaseServer.virtualMachineConfiguration.osProfile.osConfiguration.linux.sshKeyPair.privateKey",
+						".spec.configuration.deployment.softwareConfiguration.sapInstallWithoutOSConfig.highAvailabilitySoftwareConfiguration.fencingClientPassword",
+						".spec.configuration.deployment.softwareConfiguration.serviceInitiated.highAvailabilitySoftwareConfiguration.fencingClientPassword",
+						".spec.configuration.deployment.softwareConfiguration.serviceInitiated.sshPrivateKey",
+						".spec.configuration.deploymentWithOSConfig.infrastructureConfiguration.singleServer.virtualMachineConfiguration.osProfile.adminPassword",
+						".spec.configuration.deploymentWithOSConfig.infrastructureConfiguration.singleServer.virtualMachineConfiguration.osProfile.osConfiguration.linux.sshKeyPair.privateKey",
+						".spec.configuration.deploymentWithOSConfig.infrastructureConfiguration.threeTier.applicationServer.virtualMachineConfiguration.osProfile.adminPassword",
+						".spec.configuration.deploymentWithOSConfig.infrastructureConfiguration.threeTier.applicationServer.virtualMachineConfiguration.osProfile.osConfiguration.linux.sshKeyPair.privateKey",
+						".spec.configuration.deploymentWithOSConfig.infrastructureConfiguration.threeTier.centralServer.virtualMachineConfiguration.osProfile.adminPassword",
+						".spec.configuration.deploymentWithOSConfig.infrastructureConfiguration.threeTier.centralServer.virtualMachineConfiguration.osProfile.osConfiguration.linux.sshKeyPair.privateKey",
+						".spec.configuration.deploymentWithOSConfig.infrastructureConfiguration.threeTier.databaseServer.virtualMachineConfiguration.osProfile.adminPassword",
+						".spec.configuration.deploymentWithOSConfig.infrastructureConfiguration.threeTier.databaseServer.virtualMachineConfiguration.osProfile.osConfiguration.linux.sshKeyPair.privateKey",
+						".spec.configuration.deploymentWithOSConfig.softwareConfiguration.sapInstallWithoutOSConfig.highAvailabilitySoftwareConfiguration.fencingClientPassword",
+						".spec.configuration.deploymentWithOSConfig.softwareConfiguration.serviceInitiated.highAvailabilitySoftwareConfiguration.fencingClientPassword",
+						".spec.configuration.deploymentWithOSConfig.softwareConfiguration.serviceInitiated.sshPrivateKey",
+					},
+					&workloads_v20240901.SapVirtualInstanceList{}),
+			},
+		},
+	})
 	return result
 }
 
@@ -7670,6 +8116,18 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(azurestackhcivm_v20240101s.VirtualMachineInstancesGuestAgent)})
 	result = append(result, &registration.KnownType{Obj: new(batch_v20250601.BatchAccountsApplication)}, &registration.KnownType{Obj: new(batch_v20250601.BatchAccountsPool)})
 	result = append(result, &registration.KnownType{Obj: new(batch_v20250601s.BatchAccountsApplication)}, &registration.KnownType{Obj: new(batch_v20250601s.BatchAccountsPool)})
+	result = append(
+		result,
+		&registration.KnownType{Obj: new(botservice_v20220915.BotService)},
+		&registration.KnownType{Obj: new(botservice_v20220915.BotServicesChannel)},
+		&registration.KnownType{Obj: new(botservice_v20220915.BotServicesConnection)},
+		&registration.KnownType{Obj: new(botservice_v20220915.BotServicesPrivateEndpointConnection)})
+	result = append(
+		result,
+		&registration.KnownType{Obj: new(botservice_v20220915s.BotService)},
+		&registration.KnownType{Obj: new(botservice_v20220915s.BotServicesChannel)},
+		&registration.KnownType{Obj: new(botservice_v20220915s.BotServicesConnection)},
+		&registration.KnownType{Obj: new(botservice_v20220915s.BotServicesPrivateEndpointConnection)})
 	result = append(result, &registration.KnownType{Obj: new(cache_v20241101.RedisPrivateEndpointConnection)})
 	result = append(result, &registration.KnownType{Obj: new(cache_v20241101s.RedisPrivateEndpointConnection)})
 	result = append(result, &registration.KnownType{Obj: new(cache_v20250401.RedisEnterprisePrivateEndpointConnection)})
@@ -8134,6 +8592,18 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(datafactory_v20180601s.FactoriesPipeline)},
 		&registration.KnownType{Obj: new(datafactory_v20180601s.FactoriesPrivateEndpointConnection)},
 		&registration.KnownType{Obj: new(datafactory_v20180601s.FactoriesTrigger)})
+	result = append(
+		result,
+		&registration.KnownType{Obj: new(datamigration_v20250630.MigrationService)},
+		&registration.KnownType{Obj: new(datamigration_v20250630.Service)},
+		&registration.KnownType{Obj: new(datamigration_v20250630.ServicesProject)},
+		&registration.KnownType{Obj: new(datamigration_v20250630.SqlMigrationService)})
+	result = append(
+		result,
+		&registration.KnownType{Obj: new(datamigration_v20250630s.MigrationService)},
+		&registration.KnownType{Obj: new(datamigration_v20250630s.Service)},
+		&registration.KnownType{Obj: new(datamigration_v20250630s.ServicesProject)},
+		&registration.KnownType{Obj: new(datamigration_v20250630s.SqlMigrationService)})
 	result = append(result, &registration.KnownType{Obj: new(dataprotection_v20260701.BackupVaultsBackupResourceGuardProxy)}, &registration.KnownType{Obj: new(dataprotection_v20260701.ResourceGuard)})
 	result = append(result, &registration.KnownType{Obj: new(dataprotection_v20260701s.BackupVaultsBackupResourceGuardProxy)}, &registration.KnownType{Obj: new(dataprotection_v20260701s.ResourceGuard)})
 	result = append(
@@ -9872,6 +10342,18 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(web_v20260715s.StaticSitesUserProvidedFunctionApp)})
 	result = append(result, &registration.KnownType{Obj: new(weightsandbiases_v20240918.Instance)})
 	result = append(result, &registration.KnownType{Obj: new(weightsandbiases_v20240918s.Instance)})
+	result = append(
+		result,
+		&registration.KnownType{Obj: new(workloads_v20230401.Monitor)},
+		&registration.KnownType{Obj: new(workloads_v20230401.MonitorsProviderInstance)},
+		&registration.KnownType{Obj: new(workloads_v20230401.MonitorsSapLandscapeMonitor)})
+	result = append(
+		result,
+		&registration.KnownType{Obj: new(workloads_v20230401s.Monitor)},
+		&registration.KnownType{Obj: new(workloads_v20230401s.MonitorsProviderInstance)},
+		&registration.KnownType{Obj: new(workloads_v20230401s.MonitorsSapLandscapeMonitor)})
+	result = append(result, &registration.KnownType{Obj: new(workloads_v20240901.SapVirtualInstance)})
+	result = append(result, &registration.KnownType{Obj: new(workloads_v20240901s.SapVirtualInstance)})
 	return result
 }
 
@@ -9939,6 +10421,8 @@ func createScheme() *runtime.Scheme {
 	_ = azurestackhcivm_v20240101s.AddToScheme(scheme)
 	_ = batch_v20250601.AddToScheme(scheme)
 	_ = batch_v20250601s.AddToScheme(scheme)
+	_ = botservice_v20220915.AddToScheme(scheme)
+	_ = botservice_v20220915s.AddToScheme(scheme)
 	_ = cache_v20241101.AddToScheme(scheme)
 	_ = cache_v20241101s.AddToScheme(scheme)
 	_ = cache_v20250401.AddToScheme(scheme)
@@ -10001,6 +10485,8 @@ func createScheme() *runtime.Scheme {
 	_ = datadog_v20250611s.AddToScheme(scheme)
 	_ = datafactory_v20180601.AddToScheme(scheme)
 	_ = datafactory_v20180601s.AddToScheme(scheme)
+	_ = datamigration_v20250630.AddToScheme(scheme)
+	_ = datamigration_v20250630s.AddToScheme(scheme)
 	_ = dataprotection_v20260701.AddToScheme(scheme)
 	_ = dataprotection_v20260701s.AddToScheme(scheme)
 	_ = datashare_v20210801.AddToScheme(scheme)
@@ -10295,6 +10781,10 @@ func createScheme() *runtime.Scheme {
 	_ = web_v20260715s.AddToScheme(scheme)
 	_ = weightsandbiases_v20240918.AddToScheme(scheme)
 	_ = weightsandbiases_v20240918s.AddToScheme(scheme)
+	_ = workloads_v20230401.AddToScheme(scheme)
+	_ = workloads_v20230401s.AddToScheme(scheme)
+	_ = workloads_v20240901.AddToScheme(scheme)
+	_ = workloads_v20240901s.AddToScheme(scheme)
 	return scheme
 }
 
@@ -10495,6 +10985,10 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &azurestackhcivm_customizations.VirtualMachineInstancesGuestAgentExtension{})
 	result = append(result, &batch_customizations.BatchAccountsApplicationExtension{})
 	result = append(result, &batch_customizations.BatchAccountsPoolExtension{})
+	result = append(result, &botservice_customizations.BotServiceExtension{})
+	result = append(result, &botservice_customizations.BotServicesChannelExtension{})
+	result = append(result, &botservice_customizations.BotServicesConnectionExtension{})
+	result = append(result, &botservice_customizations.BotServicesPrivateEndpointConnectionExtension{})
 	result = append(result, &cache_customizations.RedisEnterprisePrivateEndpointConnectionExtension{})
 	result = append(result, &cache_customizations.RedisPrivateEndpointConnectionExtension{})
 	result = append(result, &cdn_customizations.CdnWebApplicationFirewallPolicyExtension{})
@@ -10691,6 +11185,10 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &datafactory_customizations.FactoriesPipelineExtension{})
 	result = append(result, &datafactory_customizations.FactoriesPrivateEndpointConnectionExtension{})
 	result = append(result, &datafactory_customizations.FactoriesTriggerExtension{})
+	result = append(result, &datamigration_customizations.MigrationServiceExtension{})
+	result = append(result, &datamigration_customizations.ServiceExtension{})
+	result = append(result, &datamigration_customizations.ServicesProjectExtension{})
+	result = append(result, &datamigration_customizations.SqlMigrationServiceExtension{})
 	result = append(result, &dataprotection_customizations.BackupVaultsBackupResourceGuardProxyExtension{})
 	result = append(result, &dataprotection_customizations.ResourceGuardExtension{})
 	result = append(result, &datashare_customizations.AccountExtension{})
@@ -11455,6 +11953,10 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &web_customizations.StaticSitesPrivateEndpointConnectionExtension{})
 	result = append(result, &web_customizations.StaticSitesUserProvidedFunctionAppExtension{})
 	result = append(result, &weightsandbiases_customizations.InstanceExtension{})
+	result = append(result, &workloads_customizations.MonitorExtension{})
+	result = append(result, &workloads_customizations.MonitorsProviderInstanceExtension{})
+	result = append(result, &workloads_customizations.MonitorsSapLandscapeMonitorExtension{})
+	result = append(result, &workloads_customizations.SapVirtualInstanceExtension{})
 	return result
 }
 
@@ -13089,6 +13591,544 @@ func indexBatchBatchAccountsPoolUserAccountsSshPrivateKey(rawObj client.Object) 
 			continue
 		}
 		result = append(result, userAccountItem.LinuxUserConfiguration.SshPrivateKey.Index()...)
+	}
+	return result
+}
+
+// indexBotserviceBotServiceDeveloperAppInsightKey an index function for botservice_v20220915.BotService .spec.properties.developerAppInsightKey
+func indexBotserviceBotServiceDeveloperAppInsightKey(rawObj client.Object) []string {
+	obj, ok := rawObj.(*botservice_v20220915.BotService)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.DeveloperAppInsightKey == nil {
+		return nil
+	}
+	return obj.Spec.Properties.DeveloperAppInsightKey.Index()
+}
+
+// indexBotserviceBotServiceDeveloperAppInsightsApiKey an index function for botservice_v20220915.BotService .spec.properties.developerAppInsightsApiKey
+func indexBotserviceBotServiceDeveloperAppInsightsApiKey(rawObj client.Object) []string {
+	obj, ok := rawObj.(*botservice_v20220915.BotService)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.DeveloperAppInsightsApiKey == nil {
+		return nil
+	}
+	return obj.Spec.Properties.DeveloperAppInsightsApiKey.Index()
+}
+
+// indexBotserviceBotServiceLuisKey an index function for botservice_v20220915.BotService .spec.properties.luisKey
+func indexBotserviceBotServiceLuisKey(rawObj client.Object) []string {
+	obj, ok := rawObj.(*botservice_v20220915.BotService)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.LuisKey == nil {
+		return nil
+	}
+	return obj.Spec.Properties.LuisKey.Index()
+}
+
+// indexBotserviceBotServicePublishingCredentials an index function for botservice_v20220915.BotService .spec.properties.publishingCredentials
+func indexBotserviceBotServicePublishingCredentials(rawObj client.Object) []string {
+	obj, ok := rawObj.(*botservice_v20220915.BotService)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.PublishingCredentials == nil {
+		return nil
+	}
+	return obj.Spec.Properties.PublishingCredentials.Index()
+}
+
+// indexBotserviceBotServicesChannelAccountSID an index function for botservice_v20220915.BotServicesChannel .spec.properties.smsChannel.properties.accountSID
+func indexBotserviceBotServicesChannelAccountSID(rawObj client.Object) []string {
+	obj, ok := rawObj.(*botservice_v20220915.BotServicesChannel)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.SmsChannel == nil {
+		return nil
+	}
+	if obj.Spec.Properties.SmsChannel.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.SmsChannel.Properties.AccountSID == nil {
+		return nil
+	}
+	return obj.Spec.Properties.SmsChannel.Properties.AccountSID.Index()
+}
+
+// indexBotserviceBotServicesChannelApiKey an index function for botservice_v20220915.BotServicesChannel .spec.properties.kikChannel.properties.apiKey
+func indexBotserviceBotServicesChannelApiKey(rawObj client.Object) []string {
+	obj, ok := rawObj.(*botservice_v20220915.BotServicesChannel)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.KikChannel == nil {
+		return nil
+	}
+	if obj.Spec.Properties.KikChannel.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.KikChannel.Properties.ApiKey == nil {
+		return nil
+	}
+	return obj.Spec.Properties.KikChannel.Properties.ApiKey.Index()
+}
+
+// indexBotserviceBotServicesChannelAppSecret an index function for botservice_v20220915.BotServicesChannel .spec.properties.facebookChannel.properties.appSecret
+func indexBotserviceBotServicesChannelAppSecret(rawObj client.Object) []string {
+	obj, ok := rawObj.(*botservice_v20220915.BotServicesChannel)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.FacebookChannel == nil {
+		return nil
+	}
+	if obj.Spec.Properties.FacebookChannel.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.FacebookChannel.Properties.AppSecret == nil {
+		return nil
+	}
+	return obj.Spec.Properties.FacebookChannel.Properties.AppSecret.Index()
+}
+
+// indexBotserviceBotServicesChannelAuthToken an index function for botservice_v20220915.BotServicesChannel .spec.properties.smsChannel.properties.authToken
+func indexBotserviceBotServicesChannelAuthToken(rawObj client.Object) []string {
+	obj, ok := rawObj.(*botservice_v20220915.BotServicesChannel)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.SmsChannel == nil {
+		return nil
+	}
+	if obj.Spec.Properties.SmsChannel.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.SmsChannel.Properties.AuthToken == nil {
+		return nil
+	}
+	return obj.Spec.Properties.SmsChannel.Properties.AuthToken.Index()
+}
+
+// indexBotserviceBotServicesChannelChannelAccessToken an index function for botservice_v20220915.BotServicesChannel .spec.properties.lineChannel.properties.lineRegistrations.channelAccessToken
+func indexBotserviceBotServicesChannelChannelAccessToken(rawObj client.Object) []string {
+	obj, ok := rawObj.(*botservice_v20220915.BotServicesChannel)
+	if !ok {
+		return nil
+	}
+	var result []string
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.LineChannel == nil {
+		return nil
+	}
+	if obj.Spec.Properties.LineChannel.Properties == nil {
+		return nil
+	}
+	for _, lineRegistrationItem := range obj.Spec.Properties.LineChannel.Properties.LineRegistrations {
+		if lineRegistrationItem.ChannelAccessToken == nil {
+			continue
+		}
+		result = append(result, lineRegistrationItem.ChannelAccessToken.Index()...)
+	}
+	return result
+}
+
+// indexBotserviceBotServicesChannelChannelSecret an index function for botservice_v20220915.BotServicesChannel .spec.properties.lineChannel.properties.lineRegistrations.channelSecret
+func indexBotserviceBotServicesChannelChannelSecret(rawObj client.Object) []string {
+	obj, ok := rawObj.(*botservice_v20220915.BotServicesChannel)
+	if !ok {
+		return nil
+	}
+	var result []string
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.LineChannel == nil {
+		return nil
+	}
+	if obj.Spec.Properties.LineChannel.Properties == nil {
+		return nil
+	}
+	for _, lineRegistrationItem := range obj.Spec.Properties.LineChannel.Properties.LineRegistrations {
+		if lineRegistrationItem.ChannelSecret == nil {
+			continue
+		}
+		result = append(result, lineRegistrationItem.ChannelSecret.Index()...)
+	}
+	return result
+}
+
+// indexBotserviceBotServicesChannelClientSecret an index function for botservice_v20220915.BotServicesChannel .spec.properties.slackChannel.properties.clientSecret
+func indexBotserviceBotServicesChannelClientSecret(rawObj client.Object) []string {
+	obj, ok := rawObj.(*botservice_v20220915.BotServicesChannel)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.SlackChannel == nil {
+		return nil
+	}
+	if obj.Spec.Properties.SlackChannel.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.SlackChannel.Properties.ClientSecret == nil {
+		return nil
+	}
+	return obj.Spec.Properties.SlackChannel.Properties.ClientSecret.Index()
+}
+
+// indexBotserviceBotServicesChannelDirectLineSpeechChannelPropertiesCognitiveServiceSubscriptionKey an index function for botservice_v20220915.BotServicesChannel .spec.properties.directLineSpeechChannel.properties.cognitiveServiceSubscriptionKey
+func indexBotserviceBotServicesChannelDirectLineSpeechChannelPropertiesCognitiveServiceSubscriptionKey(rawObj client.Object) []string {
+	obj, ok := rawObj.(*botservice_v20220915.BotServicesChannel)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.DirectLineSpeechChannel == nil {
+		return nil
+	}
+	if obj.Spec.Properties.DirectLineSpeechChannel.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.DirectLineSpeechChannel.Properties.CognitiveServiceSubscriptionKey == nil {
+		return nil
+	}
+	return obj.Spec.Properties.DirectLineSpeechChannel.Properties.CognitiveServiceSubscriptionKey.Index()
+}
+
+// indexBotserviceBotServicesChannelExtensionKey1 an index function for botservice_v20220915.BotServicesChannel .spec.properties.directLineChannel.properties.extensionKey1
+func indexBotserviceBotServicesChannelExtensionKey1(rawObj client.Object) []string {
+	obj, ok := rawObj.(*botservice_v20220915.BotServicesChannel)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.DirectLineChannel == nil {
+		return nil
+	}
+	if obj.Spec.Properties.DirectLineChannel.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.DirectLineChannel.Properties.ExtensionKey1 == nil {
+		return nil
+	}
+	return obj.Spec.Properties.DirectLineChannel.Properties.ExtensionKey1.Index()
+}
+
+// indexBotserviceBotServicesChannelExtensionKey2 an index function for botservice_v20220915.BotServicesChannel .spec.properties.directLineChannel.properties.extensionKey2
+func indexBotserviceBotServicesChannelExtensionKey2(rawObj client.Object) []string {
+	obj, ok := rawObj.(*botservice_v20220915.BotServicesChannel)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.DirectLineChannel == nil {
+		return nil
+	}
+	if obj.Spec.Properties.DirectLineChannel.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.DirectLineChannel.Properties.ExtensionKey2 == nil {
+		return nil
+	}
+	return obj.Spec.Properties.DirectLineChannel.Properties.ExtensionKey2.Index()
+}
+
+// indexBotserviceBotServicesChannelMagicCode an index function for botservice_v20220915.BotServicesChannel .spec.properties.emailChannel.properties.magicCode
+func indexBotserviceBotServicesChannelMagicCode(rawObj client.Object) []string {
+	obj, ok := rawObj.(*botservice_v20220915.BotServicesChannel)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.EmailChannel == nil {
+		return nil
+	}
+	if obj.Spec.Properties.EmailChannel.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.EmailChannel.Properties.MagicCode == nil {
+		return nil
+	}
+	return obj.Spec.Properties.EmailChannel.Properties.MagicCode.Index()
+}
+
+// indexBotserviceBotServicesChannelPagesAccessToken an index function for botservice_v20220915.BotServicesChannel .spec.properties.facebookChannel.properties.pages.accessToken
+func indexBotserviceBotServicesChannelPagesAccessToken(rawObj client.Object) []string {
+	obj, ok := rawObj.(*botservice_v20220915.BotServicesChannel)
+	if !ok {
+		return nil
+	}
+	var result []string
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.FacebookChannel == nil {
+		return nil
+	}
+	if obj.Spec.Properties.FacebookChannel.Properties == nil {
+		return nil
+	}
+	for _, pageItem := range obj.Spec.Properties.FacebookChannel.Properties.Pages {
+		if pageItem.AccessToken == nil {
+			continue
+		}
+		result = append(result, pageItem.AccessToken.Index()...)
+	}
+	return result
+}
+
+// indexBotserviceBotServicesChannelPassword an index function for botservice_v20220915.BotServicesChannel .spec.properties.emailChannel.properties.password
+func indexBotserviceBotServicesChannelPassword(rawObj client.Object) []string {
+	obj, ok := rawObj.(*botservice_v20220915.BotServicesChannel)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.EmailChannel == nil {
+		return nil
+	}
+	if obj.Spec.Properties.EmailChannel.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.EmailChannel.Properties.Password == nil {
+		return nil
+	}
+	return obj.Spec.Properties.EmailChannel.Properties.Password.Index()
+}
+
+// indexBotserviceBotServicesChannelPropertiesAccessToken an index function for botservice_v20220915.BotServicesChannel .spec.properties.telegramChannel.properties.accessToken
+func indexBotserviceBotServicesChannelPropertiesAccessToken(rawObj client.Object) []string {
+	obj, ok := rawObj.(*botservice_v20220915.BotServicesChannel)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.TelegramChannel == nil {
+		return nil
+	}
+	if obj.Spec.Properties.TelegramChannel.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.TelegramChannel.Properties.AccessToken == nil {
+		return nil
+	}
+	return obj.Spec.Properties.TelegramChannel.Properties.AccessToken.Index()
+}
+
+// indexBotserviceBotServicesChannelSigningSecret an index function for botservice_v20220915.BotServicesChannel .spec.properties.slackChannel.properties.signingSecret
+func indexBotserviceBotServicesChannelSigningSecret(rawObj client.Object) []string {
+	obj, ok := rawObj.(*botservice_v20220915.BotServicesChannel)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.SlackChannel == nil {
+		return nil
+	}
+	if obj.Spec.Properties.SlackChannel.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.SlackChannel.Properties.SigningSecret == nil {
+		return nil
+	}
+	return obj.Spec.Properties.SlackChannel.Properties.SigningSecret.Index()
+}
+
+// indexBotserviceBotServicesChannelTelephonyChannelPropertiesApiConfigurationsCognitiveServiceSubscriptionKey an index function for botservice_v20220915.BotServicesChannel .spec.properties.telephonyChannel.properties.apiConfigurations.cognitiveServiceSubscriptionKey
+func indexBotserviceBotServicesChannelTelephonyChannelPropertiesApiConfigurationsCognitiveServiceSubscriptionKey(rawObj client.Object) []string {
+	obj, ok := rawObj.(*botservice_v20220915.BotServicesChannel)
+	if !ok {
+		return nil
+	}
+	var result []string
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.TelephonyChannel == nil {
+		return nil
+	}
+	if obj.Spec.Properties.TelephonyChannel.Properties == nil {
+		return nil
+	}
+	for _, apiConfigurationItem := range obj.Spec.Properties.TelephonyChannel.Properties.ApiConfigurations {
+		if apiConfigurationItem.CognitiveServiceSubscriptionKey == nil {
+			continue
+		}
+		result = append(result, apiConfigurationItem.CognitiveServiceSubscriptionKey.Index()...)
+	}
+	return result
+}
+
+// indexBotserviceBotServicesChannelTelephonyChannelPropertiesCognitiveServiceSubscriptionKey an index function for botservice_v20220915.BotServicesChannel .spec.properties.telephonyChannel.properties.cognitiveServiceSubscriptionKey
+func indexBotserviceBotServicesChannelTelephonyChannelPropertiesCognitiveServiceSubscriptionKey(rawObj client.Object) []string {
+	obj, ok := rawObj.(*botservice_v20220915.BotServicesChannel)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.TelephonyChannel == nil {
+		return nil
+	}
+	if obj.Spec.Properties.TelephonyChannel.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.TelephonyChannel.Properties.CognitiveServiceSubscriptionKey == nil {
+		return nil
+	}
+	return obj.Spec.Properties.TelephonyChannel.Properties.CognitiveServiceSubscriptionKey.Index()
+}
+
+// indexBotserviceBotServicesChannelTelephonyChannelPropertiesPhoneNumbersAcsSecret an index function for botservice_v20220915.BotServicesChannel .spec.properties.telephonyChannel.properties.phoneNumbers.acsSecret
+func indexBotserviceBotServicesChannelTelephonyChannelPropertiesPhoneNumbersAcsSecret(rawObj client.Object) []string {
+	obj, ok := rawObj.(*botservice_v20220915.BotServicesChannel)
+	if !ok {
+		return nil
+	}
+	var result []string
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.TelephonyChannel == nil {
+		return nil
+	}
+	if obj.Spec.Properties.TelephonyChannel.Properties == nil {
+		return nil
+	}
+	for _, phoneNumberItem := range obj.Spec.Properties.TelephonyChannel.Properties.PhoneNumbers {
+		if phoneNumberItem.AcsSecret == nil {
+			continue
+		}
+		result = append(result, phoneNumberItem.AcsSecret.Index()...)
+	}
+	return result
+}
+
+// indexBotserviceBotServicesChannelTelephonyChannelPropertiesPhoneNumbersCognitiveServiceSubscriptionKey an index function for botservice_v20220915.BotServicesChannel .spec.properties.telephonyChannel.properties.phoneNumbers.cognitiveServiceSubscriptionKey
+func indexBotserviceBotServicesChannelTelephonyChannelPropertiesPhoneNumbersCognitiveServiceSubscriptionKey(rawObj client.Object) []string {
+	obj, ok := rawObj.(*botservice_v20220915.BotServicesChannel)
+	if !ok {
+		return nil
+	}
+	var result []string
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.TelephonyChannel == nil {
+		return nil
+	}
+	if obj.Spec.Properties.TelephonyChannel.Properties == nil {
+		return nil
+	}
+	for _, phoneNumberItem := range obj.Spec.Properties.TelephonyChannel.Properties.PhoneNumbers {
+		if phoneNumberItem.CognitiveServiceSubscriptionKey == nil {
+			continue
+		}
+		result = append(result, phoneNumberItem.CognitiveServiceSubscriptionKey.Index()...)
+	}
+	return result
+}
+
+// indexBotserviceBotServicesChannelVerificationToken an index function for botservice_v20220915.BotServicesChannel .spec.properties.slackChannel.properties.verificationToken
+func indexBotserviceBotServicesChannelVerificationToken(rawObj client.Object) []string {
+	obj, ok := rawObj.(*botservice_v20220915.BotServicesChannel)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.SlackChannel == nil {
+		return nil
+	}
+	if obj.Spec.Properties.SlackChannel.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.SlackChannel.Properties.VerificationToken == nil {
+		return nil
+	}
+	return obj.Spec.Properties.SlackChannel.Properties.VerificationToken.Index()
+}
+
+// indexBotserviceBotServicesConnectionClientSecret an index function for botservice_v20220915.BotServicesConnection .spec.properties.clientSecret
+func indexBotserviceBotServicesConnectionClientSecret(rawObj client.Object) []string {
+	obj, ok := rawObj.(*botservice_v20220915.BotServicesConnection)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.ClientSecret == nil {
+		return nil
+	}
+	return obj.Spec.Properties.ClientSecret.Index()
+}
+
+// indexBotserviceBotServicesConnectionValueFromSecret an index function for botservice_v20220915.BotServicesConnection .spec.properties.parameters.valueFromSecret
+func indexBotserviceBotServicesConnectionValueFromSecret(rawObj client.Object) []string {
+	obj, ok := rawObj.(*botservice_v20220915.BotServicesConnection)
+	if !ok {
+		return nil
+	}
+	var result []string
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	for _, parameterItem := range obj.Spec.Properties.Parameters {
+		if parameterItem.ValueFromSecret == nil {
+			continue
+		}
+		result = append(result, parameterItem.ValueFromSecret.Index()...)
 	}
 	return result
 }
@@ -16278,6 +17318,201 @@ func indexDatafactoryFactoriesPipelineWebHookPfxValue(rawObj client.Object) []st
 		result = append(result, activityItem.WebHook.Authentication.Pfx.SecureString.Value.Index()...)
 	}
 	return result
+}
+
+// indexDatamigrationServicesProjectAppKey an index function for datamigration_v20250630.ServicesProject .spec.azureAuthenticationInfo.appKey
+func indexDatamigrationServicesProjectAppKey(rawObj client.Object) []string {
+	obj, ok := rawObj.(*datamigration_v20250630.ServicesProject)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.AzureAuthenticationInfo == nil {
+		return nil
+	}
+	if obj.Spec.AzureAuthenticationInfo.AppKey == nil {
+		return nil
+	}
+	return obj.Spec.AzureAuthenticationInfo.AppKey.Index()
+}
+
+// indexDatamigrationServicesProjectSourceConnectionInfoMiSqlPassword an index function for datamigration_v20250630.ServicesProject .spec.sourceConnectionInfo.miSqlConnectionInfo.password
+func indexDatamigrationServicesProjectSourceConnectionInfoMiSqlPassword(rawObj client.Object) []string {
+	obj, ok := rawObj.(*datamigration_v20250630.ServicesProject)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.SourceConnectionInfo == nil {
+		return nil
+	}
+	if obj.Spec.SourceConnectionInfo.MiSql == nil {
+		return nil
+	}
+	if obj.Spec.SourceConnectionInfo.MiSql.Password == nil {
+		return nil
+	}
+	return obj.Spec.SourceConnectionInfo.MiSql.Password.Index()
+}
+
+// indexDatamigrationServicesProjectSourceConnectionInfoMySqlPassword an index function for datamigration_v20250630.ServicesProject .spec.sourceConnectionInfo.mySqlConnectionInfo.password
+func indexDatamigrationServicesProjectSourceConnectionInfoMySqlPassword(rawObj client.Object) []string {
+	obj, ok := rawObj.(*datamigration_v20250630.ServicesProject)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.SourceConnectionInfo == nil {
+		return nil
+	}
+	if obj.Spec.SourceConnectionInfo.MySql == nil {
+		return nil
+	}
+	if obj.Spec.SourceConnectionInfo.MySql.Password == nil {
+		return nil
+	}
+	return obj.Spec.SourceConnectionInfo.MySql.Password.Index()
+}
+
+// indexDatamigrationServicesProjectSourceConnectionInfoOraclePassword an index function for datamigration_v20250630.ServicesProject .spec.sourceConnectionInfo.oracleConnectionInfo.password
+func indexDatamigrationServicesProjectSourceConnectionInfoOraclePassword(rawObj client.Object) []string {
+	obj, ok := rawObj.(*datamigration_v20250630.ServicesProject)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.SourceConnectionInfo == nil {
+		return nil
+	}
+	if obj.Spec.SourceConnectionInfo.Oracle == nil {
+		return nil
+	}
+	if obj.Spec.SourceConnectionInfo.Oracle.Password == nil {
+		return nil
+	}
+	return obj.Spec.SourceConnectionInfo.Oracle.Password.Index()
+}
+
+// indexDatamigrationServicesProjectSourceConnectionInfoPostgreSqlPassword an index function for datamigration_v20250630.ServicesProject .spec.sourceConnectionInfo.postgreSqlConnectionInfo.password
+func indexDatamigrationServicesProjectSourceConnectionInfoPostgreSqlPassword(rawObj client.Object) []string {
+	obj, ok := rawObj.(*datamigration_v20250630.ServicesProject)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.SourceConnectionInfo == nil {
+		return nil
+	}
+	if obj.Spec.SourceConnectionInfo.PostgreSql == nil {
+		return nil
+	}
+	if obj.Spec.SourceConnectionInfo.PostgreSql.Password == nil {
+		return nil
+	}
+	return obj.Spec.SourceConnectionInfo.PostgreSql.Password.Index()
+}
+
+// indexDatamigrationServicesProjectSourceConnectionInfoSqlPassword an index function for datamigration_v20250630.ServicesProject .spec.sourceConnectionInfo.sqlConnectionInfo.password
+func indexDatamigrationServicesProjectSourceConnectionInfoSqlPassword(rawObj client.Object) []string {
+	obj, ok := rawObj.(*datamigration_v20250630.ServicesProject)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.SourceConnectionInfo == nil {
+		return nil
+	}
+	if obj.Spec.SourceConnectionInfo.Sql == nil {
+		return nil
+	}
+	if obj.Spec.SourceConnectionInfo.Sql.Password == nil {
+		return nil
+	}
+	return obj.Spec.SourceConnectionInfo.Sql.Password.Index()
+}
+
+// indexDatamigrationServicesProjectTargetConnectionInfoMiSqlPassword an index function for datamigration_v20250630.ServicesProject .spec.targetConnectionInfo.miSqlConnectionInfo.password
+func indexDatamigrationServicesProjectTargetConnectionInfoMiSqlPassword(rawObj client.Object) []string {
+	obj, ok := rawObj.(*datamigration_v20250630.ServicesProject)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.TargetConnectionInfo == nil {
+		return nil
+	}
+	if obj.Spec.TargetConnectionInfo.MiSql == nil {
+		return nil
+	}
+	if obj.Spec.TargetConnectionInfo.MiSql.Password == nil {
+		return nil
+	}
+	return obj.Spec.TargetConnectionInfo.MiSql.Password.Index()
+}
+
+// indexDatamigrationServicesProjectTargetConnectionInfoMySqlPassword an index function for datamigration_v20250630.ServicesProject .spec.targetConnectionInfo.mySqlConnectionInfo.password
+func indexDatamigrationServicesProjectTargetConnectionInfoMySqlPassword(rawObj client.Object) []string {
+	obj, ok := rawObj.(*datamigration_v20250630.ServicesProject)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.TargetConnectionInfo == nil {
+		return nil
+	}
+	if obj.Spec.TargetConnectionInfo.MySql == nil {
+		return nil
+	}
+	if obj.Spec.TargetConnectionInfo.MySql.Password == nil {
+		return nil
+	}
+	return obj.Spec.TargetConnectionInfo.MySql.Password.Index()
+}
+
+// indexDatamigrationServicesProjectTargetConnectionInfoOraclePassword an index function for datamigration_v20250630.ServicesProject .spec.targetConnectionInfo.oracleConnectionInfo.password
+func indexDatamigrationServicesProjectTargetConnectionInfoOraclePassword(rawObj client.Object) []string {
+	obj, ok := rawObj.(*datamigration_v20250630.ServicesProject)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.TargetConnectionInfo == nil {
+		return nil
+	}
+	if obj.Spec.TargetConnectionInfo.Oracle == nil {
+		return nil
+	}
+	if obj.Spec.TargetConnectionInfo.Oracle.Password == nil {
+		return nil
+	}
+	return obj.Spec.TargetConnectionInfo.Oracle.Password.Index()
+}
+
+// indexDatamigrationServicesProjectTargetConnectionInfoPostgreSqlPassword an index function for datamigration_v20250630.ServicesProject .spec.targetConnectionInfo.postgreSqlConnectionInfo.password
+func indexDatamigrationServicesProjectTargetConnectionInfoPostgreSqlPassword(rawObj client.Object) []string {
+	obj, ok := rawObj.(*datamigration_v20250630.ServicesProject)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.TargetConnectionInfo == nil {
+		return nil
+	}
+	if obj.Spec.TargetConnectionInfo.PostgreSql == nil {
+		return nil
+	}
+	if obj.Spec.TargetConnectionInfo.PostgreSql.Password == nil {
+		return nil
+	}
+	return obj.Spec.TargetConnectionInfo.PostgreSql.Password.Index()
+}
+
+// indexDatamigrationServicesProjectTargetConnectionInfoSqlPassword an index function for datamigration_v20250630.ServicesProject .spec.targetConnectionInfo.sqlConnectionInfo.password
+func indexDatamigrationServicesProjectTargetConnectionInfoSqlPassword(rawObj client.Object) []string {
+	obj, ok := rawObj.(*datamigration_v20250630.ServicesProject)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.TargetConnectionInfo == nil {
+		return nil
+	}
+	if obj.Spec.TargetConnectionInfo.Sql == nil {
+		return nil
+	}
+	if obj.Spec.TargetConnectionInfo.Sql.Password == nil {
+		return nil
+	}
+	return obj.Spec.TargetConnectionInfo.Sql.Password.Index()
 }
 
 // indexDbforpostgresqlServerGroupsv2AdministratorLoginPassword an index function for dbforpostgresql_v20221108.ServerGroupsv2 .spec.administratorLoginPassword
@@ -21138,4 +22373,928 @@ func indexWebStaticSitesDatabaseConnectionConnectionString(rawObj client.Object)
 		return nil
 	}
 	return obj.Spec.ConnectionString.Index()
+}
+
+// indexWorkloadsMonitorsProviderInstanceDb2DbPassword an index function for workloads_v20230401.MonitorsProviderInstance .spec.providerSettings.db2.dbPassword
+func indexWorkloadsMonitorsProviderInstanceDb2DbPassword(rawObj client.Object) []string {
+	obj, ok := rawObj.(*workloads_v20230401.MonitorsProviderInstance)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.ProviderSettings == nil {
+		return nil
+	}
+	if obj.Spec.ProviderSettings.Db2 == nil {
+		return nil
+	}
+	if obj.Spec.ProviderSettings.Db2.DbPassword == nil {
+		return nil
+	}
+	return obj.Spec.ProviderSettings.Db2.DbPassword.Index()
+}
+
+// indexWorkloadsMonitorsProviderInstanceDb2SslCertificateUriFromSecret an index function for workloads_v20230401.MonitorsProviderInstance .spec.providerSettings.db2.sslCertificateUriFromSecret
+func indexWorkloadsMonitorsProviderInstanceDb2SslCertificateUriFromSecret(rawObj client.Object) []string {
+	obj, ok := rawObj.(*workloads_v20230401.MonitorsProviderInstance)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.ProviderSettings == nil {
+		return nil
+	}
+	if obj.Spec.ProviderSettings.Db2 == nil {
+		return nil
+	}
+	if obj.Spec.ProviderSettings.Db2.SslCertificateUriFromSecret == nil {
+		return nil
+	}
+	return obj.Spec.ProviderSettings.Db2.SslCertificateUriFromSecret.Index()
+}
+
+// indexWorkloadsMonitorsProviderInstanceMsSqlServerDbPassword an index function for workloads_v20230401.MonitorsProviderInstance .spec.providerSettings.msSqlServer.dbPassword
+func indexWorkloadsMonitorsProviderInstanceMsSqlServerDbPassword(rawObj client.Object) []string {
+	obj, ok := rawObj.(*workloads_v20230401.MonitorsProviderInstance)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.ProviderSettings == nil {
+		return nil
+	}
+	if obj.Spec.ProviderSettings.MsSqlServer == nil {
+		return nil
+	}
+	if obj.Spec.ProviderSettings.MsSqlServer.DbPassword == nil {
+		return nil
+	}
+	return obj.Spec.ProviderSettings.MsSqlServer.DbPassword.Index()
+}
+
+// indexWorkloadsMonitorsProviderInstanceMsSqlServerSslCertificateUriFromSecret an index function for workloads_v20230401.MonitorsProviderInstance .spec.providerSettings.msSqlServer.sslCertificateUriFromSecret
+func indexWorkloadsMonitorsProviderInstanceMsSqlServerSslCertificateUriFromSecret(rawObj client.Object) []string {
+	obj, ok := rawObj.(*workloads_v20230401.MonitorsProviderInstance)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.ProviderSettings == nil {
+		return nil
+	}
+	if obj.Spec.ProviderSettings.MsSqlServer == nil {
+		return nil
+	}
+	if obj.Spec.ProviderSettings.MsSqlServer.SslCertificateUriFromSecret == nil {
+		return nil
+	}
+	return obj.Spec.ProviderSettings.MsSqlServer.SslCertificateUriFromSecret.Index()
+}
+
+// indexWorkloadsMonitorsProviderInstancePrometheusHaClusterSslCertificateUriFromSecret an index function for workloads_v20230401.MonitorsProviderInstance .spec.providerSettings.prometheusHaCluster.sslCertificateUriFromSecret
+func indexWorkloadsMonitorsProviderInstancePrometheusHaClusterSslCertificateUriFromSecret(rawObj client.Object) []string {
+	obj, ok := rawObj.(*workloads_v20230401.MonitorsProviderInstance)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.ProviderSettings == nil {
+		return nil
+	}
+	if obj.Spec.ProviderSettings.PrometheusHaCluster == nil {
+		return nil
+	}
+	if obj.Spec.ProviderSettings.PrometheusHaCluster.SslCertificateUriFromSecret == nil {
+		return nil
+	}
+	return obj.Spec.ProviderSettings.PrometheusHaCluster.SslCertificateUriFromSecret.Index()
+}
+
+// indexWorkloadsMonitorsProviderInstancePrometheusOSSslCertificateUriFromSecret an index function for workloads_v20230401.MonitorsProviderInstance .spec.providerSettings.prometheusOS.sslCertificateUriFromSecret
+func indexWorkloadsMonitorsProviderInstancePrometheusOSSslCertificateUriFromSecret(rawObj client.Object) []string {
+	obj, ok := rawObj.(*workloads_v20230401.MonitorsProviderInstance)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.ProviderSettings == nil {
+		return nil
+	}
+	if obj.Spec.ProviderSettings.PrometheusOS == nil {
+		return nil
+	}
+	if obj.Spec.ProviderSettings.PrometheusOS.SslCertificateUriFromSecret == nil {
+		return nil
+	}
+	return obj.Spec.ProviderSettings.PrometheusOS.SslCertificateUriFromSecret.Index()
+}
+
+// indexWorkloadsMonitorsProviderInstanceSapHanaDbPassword an index function for workloads_v20230401.MonitorsProviderInstance .spec.providerSettings.sapHana.dbPassword
+func indexWorkloadsMonitorsProviderInstanceSapHanaDbPassword(rawObj client.Object) []string {
+	obj, ok := rawObj.(*workloads_v20230401.MonitorsProviderInstance)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.ProviderSettings == nil {
+		return nil
+	}
+	if obj.Spec.ProviderSettings.SapHana == nil {
+		return nil
+	}
+	if obj.Spec.ProviderSettings.SapHana.DbPassword == nil {
+		return nil
+	}
+	return obj.Spec.ProviderSettings.SapHana.DbPassword.Index()
+}
+
+// indexWorkloadsMonitorsProviderInstanceSapHanaSslCertificateUriFromSecret an index function for workloads_v20230401.MonitorsProviderInstance .spec.providerSettings.sapHana.sslCertificateUriFromSecret
+func indexWorkloadsMonitorsProviderInstanceSapHanaSslCertificateUriFromSecret(rawObj client.Object) []string {
+	obj, ok := rawObj.(*workloads_v20230401.MonitorsProviderInstance)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.ProviderSettings == nil {
+		return nil
+	}
+	if obj.Spec.ProviderSettings.SapHana == nil {
+		return nil
+	}
+	if obj.Spec.ProviderSettings.SapHana.SslCertificateUriFromSecret == nil {
+		return nil
+	}
+	return obj.Spec.ProviderSettings.SapHana.SslCertificateUriFromSecret.Index()
+}
+
+// indexWorkloadsMonitorsProviderInstanceSapNetWeaverSapPassword an index function for workloads_v20230401.MonitorsProviderInstance .spec.providerSettings.sapNetWeaver.sapPassword
+func indexWorkloadsMonitorsProviderInstanceSapNetWeaverSapPassword(rawObj client.Object) []string {
+	obj, ok := rawObj.(*workloads_v20230401.MonitorsProviderInstance)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.ProviderSettings == nil {
+		return nil
+	}
+	if obj.Spec.ProviderSettings.SapNetWeaver == nil {
+		return nil
+	}
+	if obj.Spec.ProviderSettings.SapNetWeaver.SapPassword == nil {
+		return nil
+	}
+	return obj.Spec.ProviderSettings.SapNetWeaver.SapPassword.Index()
+}
+
+// indexWorkloadsMonitorsProviderInstanceSapNetWeaverSslCertificateUriFromSecret an index function for workloads_v20230401.MonitorsProviderInstance .spec.providerSettings.sapNetWeaver.sslCertificateUriFromSecret
+func indexWorkloadsMonitorsProviderInstanceSapNetWeaverSslCertificateUriFromSecret(rawObj client.Object) []string {
+	obj, ok := rawObj.(*workloads_v20230401.MonitorsProviderInstance)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.ProviderSettings == nil {
+		return nil
+	}
+	if obj.Spec.ProviderSettings.SapNetWeaver == nil {
+		return nil
+	}
+	if obj.Spec.ProviderSettings.SapNetWeaver.SslCertificateUriFromSecret == nil {
+		return nil
+	}
+	return obj.Spec.ProviderSettings.SapNetWeaver.SslCertificateUriFromSecret.Index()
+}
+
+// indexWorkloadsSapVirtualInstanceDeploymentApplicationServerAdminPassword an index function for workloads_v20240901.SapVirtualInstance .spec.configuration.deployment.infrastructureConfiguration.threeTier.applicationServer.virtualMachineConfiguration.osProfile.adminPassword
+func indexWorkloadsSapVirtualInstanceDeploymentApplicationServerAdminPassword(rawObj client.Object) []string {
+	obj, ok := rawObj.(*workloads_v20240901.SapVirtualInstance)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Configuration == nil {
+		return nil
+	}
+	if obj.Spec.Configuration.Deployment == nil {
+		return nil
+	}
+	if obj.Spec.Configuration.Deployment.InfrastructureConfiguration == nil {
+		return nil
+	}
+	if obj.Spec.Configuration.Deployment.InfrastructureConfiguration.ThreeTier == nil {
+		return nil
+	}
+	if obj.Spec.Configuration.Deployment.InfrastructureConfiguration.ThreeTier.ApplicationServer == nil {
+		return nil
+	}
+	if obj.Spec.Configuration.Deployment.InfrastructureConfiguration.ThreeTier.ApplicationServer.VirtualMachineConfiguration == nil {
+		return nil
+	}
+	if obj.Spec.Configuration.Deployment.InfrastructureConfiguration.ThreeTier.ApplicationServer.VirtualMachineConfiguration.OsProfile == nil {
+		return nil
+	}
+	if obj.Spec.Configuration.Deployment.InfrastructureConfiguration.ThreeTier.ApplicationServer.VirtualMachineConfiguration.OsProfile.AdminPassword == nil {
+		return nil
+	}
+	return obj.Spec.Configuration.Deployment.InfrastructureConfiguration.ThreeTier.ApplicationServer.VirtualMachineConfiguration.OsProfile.AdminPassword.Index()
+}
+
+// indexWorkloadsSapVirtualInstanceDeploymentApplicationServerPrivateKey an index function for workloads_v20240901.SapVirtualInstance .spec.configuration.deployment.infrastructureConfiguration.threeTier.applicationServer.virtualMachineConfiguration.osProfile.osConfiguration.linux.sshKeyPair.privateKey
+func indexWorkloadsSapVirtualInstanceDeploymentApplicationServerPrivateKey(rawObj client.Object) []string {
+	obj, ok := rawObj.(*workloads_v20240901.SapVirtualInstance)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Configuration == nil {
+		return nil
+	}
+	if obj.Spec.Configuration.Deployment == nil {
+		return nil
+	}
+	if obj.Spec.Configuration.Deployment.InfrastructureConfiguration == nil {
+		return nil
+	}
+	if obj.Spec.Configuration.Deployment.InfrastructureConfiguration.ThreeTier == nil {
+		return nil
+	}
+	if obj.Spec.Configuration.Deployment.InfrastructureConfiguration.ThreeTier.ApplicationServer == nil {
+		return nil
+	}
+	if obj.Spec.Configuration.Deployment.InfrastructureConfiguration.ThreeTier.ApplicationServer.VirtualMachineConfiguration == nil {
+		return nil
+	}
+	if obj.Spec.Configuration.Deployment.InfrastructureConfiguration.ThreeTier.ApplicationServer.VirtualMachineConfiguration.OsProfile == nil {
+		return nil
+	}
+	if obj.Spec.Configuration.Deployment.InfrastructureConfiguration.ThreeTier.ApplicationServer.VirtualMachineConfiguration.OsProfile.OsConfiguration == nil {
+		return nil
+	}
+	if obj.Spec.Configuration.Deployment.InfrastructureConfiguration.ThreeTier.ApplicationServer.VirtualMachineConfiguration.OsProfile.OsConfiguration.Linux == nil {
+		return nil
+	}
+	if obj.Spec.Configuration.Deployment.InfrastructureConfiguration.ThreeTier.ApplicationServer.VirtualMachineConfiguration.OsProfile.OsConfiguration.Linux.SshKeyPair == nil {
+		return nil
+	}
+	if obj.Spec.Configuration.Deployment.InfrastructureConfiguration.ThreeTier.ApplicationServer.VirtualMachineConfiguration.OsProfile.OsConfiguration.Linux.SshKeyPair.PrivateKey == nil {
+		return nil
+	}
+	return obj.Spec.Configuration.Deployment.InfrastructureConfiguration.ThreeTier.ApplicationServer.VirtualMachineConfiguration.OsProfile.OsConfiguration.Linux.SshKeyPair.PrivateKey.Index()
+}
+
+// indexWorkloadsSapVirtualInstanceDeploymentCentralServerAdminPassword an index function for workloads_v20240901.SapVirtualInstance .spec.configuration.deployment.infrastructureConfiguration.threeTier.centralServer.virtualMachineConfiguration.osProfile.adminPassword
+func indexWorkloadsSapVirtualInstanceDeploymentCentralServerAdminPassword(rawObj client.Object) []string {
+	obj, ok := rawObj.(*workloads_v20240901.SapVirtualInstance)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Configuration == nil {
+		return nil
+	}
+	if obj.Spec.Configuration.Deployment == nil {
+		return nil
+	}
+	if obj.Spec.Configuration.Deployment.InfrastructureConfiguration == nil {
+		return nil
+	}
+	if obj.Spec.Configuration.Deployment.InfrastructureConfiguration.ThreeTier == nil {
+		return nil
+	}
+	if obj.Spec.Configuration.Deployment.InfrastructureConfiguration.ThreeTier.CentralServer == nil {
+		return nil
+	}
+	if obj.Spec.Configuration.Deployment.InfrastructureConfiguration.ThreeTier.CentralServer.VirtualMachineConfiguration == nil {
+		return nil
+	}
+	if obj.Spec.Configuration.Deployment.InfrastructureConfiguration.ThreeTier.CentralServer.VirtualMachineConfiguration.OsProfile == nil {
+		return nil
+	}
+	if obj.Spec.Configuration.Deployment.InfrastructureConfiguration.ThreeTier.CentralServer.VirtualMachineConfiguration.OsProfile.AdminPassword == nil {
+		return nil
+	}
+	return obj.Spec.Configuration.Deployment.InfrastructureConfiguration.ThreeTier.CentralServer.VirtualMachineConfiguration.OsProfile.AdminPassword.Index()
+}
+
+// indexWorkloadsSapVirtualInstanceDeploymentCentralServerPrivateKey an index function for workloads_v20240901.SapVirtualInstance .spec.configuration.deployment.infrastructureConfiguration.threeTier.centralServer.virtualMachineConfiguration.osProfile.osConfiguration.linux.sshKeyPair.privateKey
+func indexWorkloadsSapVirtualInstanceDeploymentCentralServerPrivateKey(rawObj client.Object) []string {
+	obj, ok := rawObj.(*workloads_v20240901.SapVirtualInstance)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Configuration == nil {
+		return nil
+	}
+	if obj.Spec.Configuration.Deployment == nil {
+		return nil
+	}
+	if obj.Spec.Configuration.Deployment.InfrastructureConfiguration == nil {
+		return nil
+	}
+	if obj.Spec.Configuration.Deployment.InfrastructureConfiguration.ThreeTier == nil {
+		return nil
+	}
+	if obj.Spec.Configuration.Deployment.InfrastructureConfiguration.ThreeTier.CentralServer == nil {
+		return nil
+	}
+	if obj.Spec.Configuration.Deployment.InfrastructureConfiguration.ThreeTier.CentralServer.VirtualMachineConfiguration == nil {
+		return nil
+	}
+	if obj.Spec.Configuration.Deployment.InfrastructureConfiguration.ThreeTier.CentralServer.VirtualMachineConfiguration.OsProfile == nil {
+		return nil
+	}
+	if obj.Spec.Configuration.Deployment.InfrastructureConfiguration.ThreeTier.CentralServer.VirtualMachineConfiguration.OsProfile.OsConfiguration == nil {
+		return nil
+	}
+	if obj.Spec.Configuration.Deployment.InfrastructureConfiguration.ThreeTier.CentralServer.VirtualMachineConfiguration.OsProfile.OsConfiguration.Linux == nil {
+		return nil
+	}
+	if obj.Spec.Configuration.Deployment.InfrastructureConfiguration.ThreeTier.CentralServer.VirtualMachineConfiguration.OsProfile.OsConfiguration.Linux.SshKeyPair == nil {
+		return nil
+	}
+	if obj.Spec.Configuration.Deployment.InfrastructureConfiguration.ThreeTier.CentralServer.VirtualMachineConfiguration.OsProfile.OsConfiguration.Linux.SshKeyPair.PrivateKey == nil {
+		return nil
+	}
+	return obj.Spec.Configuration.Deployment.InfrastructureConfiguration.ThreeTier.CentralServer.VirtualMachineConfiguration.OsProfile.OsConfiguration.Linux.SshKeyPair.PrivateKey.Index()
+}
+
+// indexWorkloadsSapVirtualInstanceDeploymentDatabaseServerAdminPassword an index function for workloads_v20240901.SapVirtualInstance .spec.configuration.deployment.infrastructureConfiguration.threeTier.databaseServer.virtualMachineConfiguration.osProfile.adminPassword
+func indexWorkloadsSapVirtualInstanceDeploymentDatabaseServerAdminPassword(rawObj client.Object) []string {
+	obj, ok := rawObj.(*workloads_v20240901.SapVirtualInstance)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Configuration == nil {
+		return nil
+	}
+	if obj.Spec.Configuration.Deployment == nil {
+		return nil
+	}
+	if obj.Spec.Configuration.Deployment.InfrastructureConfiguration == nil {
+		return nil
+	}
+	if obj.Spec.Configuration.Deployment.InfrastructureConfiguration.ThreeTier == nil {
+		return nil
+	}
+	if obj.Spec.Configuration.Deployment.InfrastructureConfiguration.ThreeTier.DatabaseServer == nil {
+		return nil
+	}
+	if obj.Spec.Configuration.Deployment.InfrastructureConfiguration.ThreeTier.DatabaseServer.VirtualMachineConfiguration == nil {
+		return nil
+	}
+	if obj.Spec.Configuration.Deployment.InfrastructureConfiguration.ThreeTier.DatabaseServer.VirtualMachineConfiguration.OsProfile == nil {
+		return nil
+	}
+	if obj.Spec.Configuration.Deployment.InfrastructureConfiguration.ThreeTier.DatabaseServer.VirtualMachineConfiguration.OsProfile.AdminPassword == nil {
+		return nil
+	}
+	return obj.Spec.Configuration.Deployment.InfrastructureConfiguration.ThreeTier.DatabaseServer.VirtualMachineConfiguration.OsProfile.AdminPassword.Index()
+}
+
+// indexWorkloadsSapVirtualInstanceDeploymentDatabaseServerPrivateKey an index function for workloads_v20240901.SapVirtualInstance .spec.configuration.deployment.infrastructureConfiguration.threeTier.databaseServer.virtualMachineConfiguration.osProfile.osConfiguration.linux.sshKeyPair.privateKey
+func indexWorkloadsSapVirtualInstanceDeploymentDatabaseServerPrivateKey(rawObj client.Object) []string {
+	obj, ok := rawObj.(*workloads_v20240901.SapVirtualInstance)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Configuration == nil {
+		return nil
+	}
+	if obj.Spec.Configuration.Deployment == nil {
+		return nil
+	}
+	if obj.Spec.Configuration.Deployment.InfrastructureConfiguration == nil {
+		return nil
+	}
+	if obj.Spec.Configuration.Deployment.InfrastructureConfiguration.ThreeTier == nil {
+		return nil
+	}
+	if obj.Spec.Configuration.Deployment.InfrastructureConfiguration.ThreeTier.DatabaseServer == nil {
+		return nil
+	}
+	if obj.Spec.Configuration.Deployment.InfrastructureConfiguration.ThreeTier.DatabaseServer.VirtualMachineConfiguration == nil {
+		return nil
+	}
+	if obj.Spec.Configuration.Deployment.InfrastructureConfiguration.ThreeTier.DatabaseServer.VirtualMachineConfiguration.OsProfile == nil {
+		return nil
+	}
+	if obj.Spec.Configuration.Deployment.InfrastructureConfiguration.ThreeTier.DatabaseServer.VirtualMachineConfiguration.OsProfile.OsConfiguration == nil {
+		return nil
+	}
+	if obj.Spec.Configuration.Deployment.InfrastructureConfiguration.ThreeTier.DatabaseServer.VirtualMachineConfiguration.OsProfile.OsConfiguration.Linux == nil {
+		return nil
+	}
+	if obj.Spec.Configuration.Deployment.InfrastructureConfiguration.ThreeTier.DatabaseServer.VirtualMachineConfiguration.OsProfile.OsConfiguration.Linux.SshKeyPair == nil {
+		return nil
+	}
+	if obj.Spec.Configuration.Deployment.InfrastructureConfiguration.ThreeTier.DatabaseServer.VirtualMachineConfiguration.OsProfile.OsConfiguration.Linux.SshKeyPair.PrivateKey == nil {
+		return nil
+	}
+	return obj.Spec.Configuration.Deployment.InfrastructureConfiguration.ThreeTier.DatabaseServer.VirtualMachineConfiguration.OsProfile.OsConfiguration.Linux.SshKeyPair.PrivateKey.Index()
+}
+
+// indexWorkloadsSapVirtualInstanceDeploymentSAPInstallWithoutOSConfigFencingClientPassword an index function for workloads_v20240901.SapVirtualInstance .spec.configuration.deployment.softwareConfiguration.sapInstallWithoutOSConfig.highAvailabilitySoftwareConfiguration.fencingClientPassword
+func indexWorkloadsSapVirtualInstanceDeploymentSAPInstallWithoutOSConfigFencingClientPassword(rawObj client.Object) []string {
+	obj, ok := rawObj.(*workloads_v20240901.SapVirtualInstance)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Configuration == nil {
+		return nil
+	}
+	if obj.Spec.Configuration.Deployment == nil {
+		return nil
+	}
+	if obj.Spec.Configuration.Deployment.SoftwareConfiguration == nil {
+		return nil
+	}
+	if obj.Spec.Configuration.Deployment.SoftwareConfiguration.SAPInstallWithoutOSConfig == nil {
+		return nil
+	}
+	if obj.Spec.Configuration.Deployment.SoftwareConfiguration.SAPInstallWithoutOSConfig.HighAvailabilitySoftwareConfiguration == nil {
+		return nil
+	}
+	if obj.Spec.Configuration.Deployment.SoftwareConfiguration.SAPInstallWithoutOSConfig.HighAvailabilitySoftwareConfiguration.FencingClientPassword == nil {
+		return nil
+	}
+	return obj.Spec.Configuration.Deployment.SoftwareConfiguration.SAPInstallWithoutOSConfig.HighAvailabilitySoftwareConfiguration.FencingClientPassword.Index()
+}
+
+// indexWorkloadsSapVirtualInstanceDeploymentServiceInitiatedFencingClientPassword an index function for workloads_v20240901.SapVirtualInstance .spec.configuration.deployment.softwareConfiguration.serviceInitiated.highAvailabilitySoftwareConfiguration.fencingClientPassword
+func indexWorkloadsSapVirtualInstanceDeploymentServiceInitiatedFencingClientPassword(rawObj client.Object) []string {
+	obj, ok := rawObj.(*workloads_v20240901.SapVirtualInstance)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Configuration == nil {
+		return nil
+	}
+	if obj.Spec.Configuration.Deployment == nil {
+		return nil
+	}
+	if obj.Spec.Configuration.Deployment.SoftwareConfiguration == nil {
+		return nil
+	}
+	if obj.Spec.Configuration.Deployment.SoftwareConfiguration.ServiceInitiated == nil {
+		return nil
+	}
+	if obj.Spec.Configuration.Deployment.SoftwareConfiguration.ServiceInitiated.HighAvailabilitySoftwareConfiguration == nil {
+		return nil
+	}
+	if obj.Spec.Configuration.Deployment.SoftwareConfiguration.ServiceInitiated.HighAvailabilitySoftwareConfiguration.FencingClientPassword == nil {
+		return nil
+	}
+	return obj.Spec.Configuration.Deployment.SoftwareConfiguration.ServiceInitiated.HighAvailabilitySoftwareConfiguration.FencingClientPassword.Index()
+}
+
+// indexWorkloadsSapVirtualInstanceDeploymentServiceInitiatedSshPrivateKey an index function for workloads_v20240901.SapVirtualInstance .spec.configuration.deployment.softwareConfiguration.serviceInitiated.sshPrivateKey
+func indexWorkloadsSapVirtualInstanceDeploymentServiceInitiatedSshPrivateKey(rawObj client.Object) []string {
+	obj, ok := rawObj.(*workloads_v20240901.SapVirtualInstance)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Configuration == nil {
+		return nil
+	}
+	if obj.Spec.Configuration.Deployment == nil {
+		return nil
+	}
+	if obj.Spec.Configuration.Deployment.SoftwareConfiguration == nil {
+		return nil
+	}
+	if obj.Spec.Configuration.Deployment.SoftwareConfiguration.ServiceInitiated == nil {
+		return nil
+	}
+	if obj.Spec.Configuration.Deployment.SoftwareConfiguration.ServiceInitiated.SshPrivateKey == nil {
+		return nil
+	}
+	return obj.Spec.Configuration.Deployment.SoftwareConfiguration.ServiceInitiated.SshPrivateKey.Index()
+}
+
+// indexWorkloadsSapVirtualInstanceDeploymentSingleServerAdminPassword an index function for workloads_v20240901.SapVirtualInstance .spec.configuration.deployment.infrastructureConfiguration.singleServer.virtualMachineConfiguration.osProfile.adminPassword
+func indexWorkloadsSapVirtualInstanceDeploymentSingleServerAdminPassword(rawObj client.Object) []string {
+	obj, ok := rawObj.(*workloads_v20240901.SapVirtualInstance)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Configuration == nil {
+		return nil
+	}
+	if obj.Spec.Configuration.Deployment == nil {
+		return nil
+	}
+	if obj.Spec.Configuration.Deployment.InfrastructureConfiguration == nil {
+		return nil
+	}
+	if obj.Spec.Configuration.Deployment.InfrastructureConfiguration.SingleServer == nil {
+		return nil
+	}
+	if obj.Spec.Configuration.Deployment.InfrastructureConfiguration.SingleServer.VirtualMachineConfiguration == nil {
+		return nil
+	}
+	if obj.Spec.Configuration.Deployment.InfrastructureConfiguration.SingleServer.VirtualMachineConfiguration.OsProfile == nil {
+		return nil
+	}
+	if obj.Spec.Configuration.Deployment.InfrastructureConfiguration.SingleServer.VirtualMachineConfiguration.OsProfile.AdminPassword == nil {
+		return nil
+	}
+	return obj.Spec.Configuration.Deployment.InfrastructureConfiguration.SingleServer.VirtualMachineConfiguration.OsProfile.AdminPassword.Index()
+}
+
+// indexWorkloadsSapVirtualInstanceDeploymentSingleServerPrivateKey an index function for workloads_v20240901.SapVirtualInstance .spec.configuration.deployment.infrastructureConfiguration.singleServer.virtualMachineConfiguration.osProfile.osConfiguration.linux.sshKeyPair.privateKey
+func indexWorkloadsSapVirtualInstanceDeploymentSingleServerPrivateKey(rawObj client.Object) []string {
+	obj, ok := rawObj.(*workloads_v20240901.SapVirtualInstance)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Configuration == nil {
+		return nil
+	}
+	if obj.Spec.Configuration.Deployment == nil {
+		return nil
+	}
+	if obj.Spec.Configuration.Deployment.InfrastructureConfiguration == nil {
+		return nil
+	}
+	if obj.Spec.Configuration.Deployment.InfrastructureConfiguration.SingleServer == nil {
+		return nil
+	}
+	if obj.Spec.Configuration.Deployment.InfrastructureConfiguration.SingleServer.VirtualMachineConfiguration == nil {
+		return nil
+	}
+	if obj.Spec.Configuration.Deployment.InfrastructureConfiguration.SingleServer.VirtualMachineConfiguration.OsProfile == nil {
+		return nil
+	}
+	if obj.Spec.Configuration.Deployment.InfrastructureConfiguration.SingleServer.VirtualMachineConfiguration.OsProfile.OsConfiguration == nil {
+		return nil
+	}
+	if obj.Spec.Configuration.Deployment.InfrastructureConfiguration.SingleServer.VirtualMachineConfiguration.OsProfile.OsConfiguration.Linux == nil {
+		return nil
+	}
+	if obj.Spec.Configuration.Deployment.InfrastructureConfiguration.SingleServer.VirtualMachineConfiguration.OsProfile.OsConfiguration.Linux.SshKeyPair == nil {
+		return nil
+	}
+	if obj.Spec.Configuration.Deployment.InfrastructureConfiguration.SingleServer.VirtualMachineConfiguration.OsProfile.OsConfiguration.Linux.SshKeyPair.PrivateKey == nil {
+		return nil
+	}
+	return obj.Spec.Configuration.Deployment.InfrastructureConfiguration.SingleServer.VirtualMachineConfiguration.OsProfile.OsConfiguration.Linux.SshKeyPair.PrivateKey.Index()
+}
+
+// indexWorkloadsSapVirtualInstanceDeploymentWithOSConfigApplicationServerAdminPassword an index function for workloads_v20240901.SapVirtualInstance .spec.configuration.deploymentWithOSConfig.infrastructureConfiguration.threeTier.applicationServer.virtualMachineConfiguration.osProfile.adminPassword
+func indexWorkloadsSapVirtualInstanceDeploymentWithOSConfigApplicationServerAdminPassword(rawObj client.Object) []string {
+	obj, ok := rawObj.(*workloads_v20240901.SapVirtualInstance)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Configuration == nil {
+		return nil
+	}
+	if obj.Spec.Configuration.DeploymentWithOSConfig == nil {
+		return nil
+	}
+	if obj.Spec.Configuration.DeploymentWithOSConfig.InfrastructureConfiguration == nil {
+		return nil
+	}
+	if obj.Spec.Configuration.DeploymentWithOSConfig.InfrastructureConfiguration.ThreeTier == nil {
+		return nil
+	}
+	if obj.Spec.Configuration.DeploymentWithOSConfig.InfrastructureConfiguration.ThreeTier.ApplicationServer == nil {
+		return nil
+	}
+	if obj.Spec.Configuration.DeploymentWithOSConfig.InfrastructureConfiguration.ThreeTier.ApplicationServer.VirtualMachineConfiguration == nil {
+		return nil
+	}
+	if obj.Spec.Configuration.DeploymentWithOSConfig.InfrastructureConfiguration.ThreeTier.ApplicationServer.VirtualMachineConfiguration.OsProfile == nil {
+		return nil
+	}
+	if obj.Spec.Configuration.DeploymentWithOSConfig.InfrastructureConfiguration.ThreeTier.ApplicationServer.VirtualMachineConfiguration.OsProfile.AdminPassword == nil {
+		return nil
+	}
+	return obj.Spec.Configuration.DeploymentWithOSConfig.InfrastructureConfiguration.ThreeTier.ApplicationServer.VirtualMachineConfiguration.OsProfile.AdminPassword.Index()
+}
+
+// indexWorkloadsSapVirtualInstanceDeploymentWithOSConfigApplicationServerPrivateKey an index function for workloads_v20240901.SapVirtualInstance .spec.configuration.deploymentWithOSConfig.infrastructureConfiguration.threeTier.applicationServer.virtualMachineConfiguration.osProfile.osConfiguration.linux.sshKeyPair.privateKey
+func indexWorkloadsSapVirtualInstanceDeploymentWithOSConfigApplicationServerPrivateKey(rawObj client.Object) []string {
+	obj, ok := rawObj.(*workloads_v20240901.SapVirtualInstance)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Configuration == nil {
+		return nil
+	}
+	if obj.Spec.Configuration.DeploymentWithOSConfig == nil {
+		return nil
+	}
+	if obj.Spec.Configuration.DeploymentWithOSConfig.InfrastructureConfiguration == nil {
+		return nil
+	}
+	if obj.Spec.Configuration.DeploymentWithOSConfig.InfrastructureConfiguration.ThreeTier == nil {
+		return nil
+	}
+	if obj.Spec.Configuration.DeploymentWithOSConfig.InfrastructureConfiguration.ThreeTier.ApplicationServer == nil {
+		return nil
+	}
+	if obj.Spec.Configuration.DeploymentWithOSConfig.InfrastructureConfiguration.ThreeTier.ApplicationServer.VirtualMachineConfiguration == nil {
+		return nil
+	}
+	if obj.Spec.Configuration.DeploymentWithOSConfig.InfrastructureConfiguration.ThreeTier.ApplicationServer.VirtualMachineConfiguration.OsProfile == nil {
+		return nil
+	}
+	if obj.Spec.Configuration.DeploymentWithOSConfig.InfrastructureConfiguration.ThreeTier.ApplicationServer.VirtualMachineConfiguration.OsProfile.OsConfiguration == nil {
+		return nil
+	}
+	if obj.Spec.Configuration.DeploymentWithOSConfig.InfrastructureConfiguration.ThreeTier.ApplicationServer.VirtualMachineConfiguration.OsProfile.OsConfiguration.Linux == nil {
+		return nil
+	}
+	if obj.Spec.Configuration.DeploymentWithOSConfig.InfrastructureConfiguration.ThreeTier.ApplicationServer.VirtualMachineConfiguration.OsProfile.OsConfiguration.Linux.SshKeyPair == nil {
+		return nil
+	}
+	if obj.Spec.Configuration.DeploymentWithOSConfig.InfrastructureConfiguration.ThreeTier.ApplicationServer.VirtualMachineConfiguration.OsProfile.OsConfiguration.Linux.SshKeyPair.PrivateKey == nil {
+		return nil
+	}
+	return obj.Spec.Configuration.DeploymentWithOSConfig.InfrastructureConfiguration.ThreeTier.ApplicationServer.VirtualMachineConfiguration.OsProfile.OsConfiguration.Linux.SshKeyPair.PrivateKey.Index()
+}
+
+// indexWorkloadsSapVirtualInstanceDeploymentWithOSConfigCentralServerAdminPassword an index function for workloads_v20240901.SapVirtualInstance .spec.configuration.deploymentWithOSConfig.infrastructureConfiguration.threeTier.centralServer.virtualMachineConfiguration.osProfile.adminPassword
+func indexWorkloadsSapVirtualInstanceDeploymentWithOSConfigCentralServerAdminPassword(rawObj client.Object) []string {
+	obj, ok := rawObj.(*workloads_v20240901.SapVirtualInstance)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Configuration == nil {
+		return nil
+	}
+	if obj.Spec.Configuration.DeploymentWithOSConfig == nil {
+		return nil
+	}
+	if obj.Spec.Configuration.DeploymentWithOSConfig.InfrastructureConfiguration == nil {
+		return nil
+	}
+	if obj.Spec.Configuration.DeploymentWithOSConfig.InfrastructureConfiguration.ThreeTier == nil {
+		return nil
+	}
+	if obj.Spec.Configuration.DeploymentWithOSConfig.InfrastructureConfiguration.ThreeTier.CentralServer == nil {
+		return nil
+	}
+	if obj.Spec.Configuration.DeploymentWithOSConfig.InfrastructureConfiguration.ThreeTier.CentralServer.VirtualMachineConfiguration == nil {
+		return nil
+	}
+	if obj.Spec.Configuration.DeploymentWithOSConfig.InfrastructureConfiguration.ThreeTier.CentralServer.VirtualMachineConfiguration.OsProfile == nil {
+		return nil
+	}
+	if obj.Spec.Configuration.DeploymentWithOSConfig.InfrastructureConfiguration.ThreeTier.CentralServer.VirtualMachineConfiguration.OsProfile.AdminPassword == nil {
+		return nil
+	}
+	return obj.Spec.Configuration.DeploymentWithOSConfig.InfrastructureConfiguration.ThreeTier.CentralServer.VirtualMachineConfiguration.OsProfile.AdminPassword.Index()
+}
+
+// indexWorkloadsSapVirtualInstanceDeploymentWithOSConfigCentralServerPrivateKey an index function for workloads_v20240901.SapVirtualInstance .spec.configuration.deploymentWithOSConfig.infrastructureConfiguration.threeTier.centralServer.virtualMachineConfiguration.osProfile.osConfiguration.linux.sshKeyPair.privateKey
+func indexWorkloadsSapVirtualInstanceDeploymentWithOSConfigCentralServerPrivateKey(rawObj client.Object) []string {
+	obj, ok := rawObj.(*workloads_v20240901.SapVirtualInstance)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Configuration == nil {
+		return nil
+	}
+	if obj.Spec.Configuration.DeploymentWithOSConfig == nil {
+		return nil
+	}
+	if obj.Spec.Configuration.DeploymentWithOSConfig.InfrastructureConfiguration == nil {
+		return nil
+	}
+	if obj.Spec.Configuration.DeploymentWithOSConfig.InfrastructureConfiguration.ThreeTier == nil {
+		return nil
+	}
+	if obj.Spec.Configuration.DeploymentWithOSConfig.InfrastructureConfiguration.ThreeTier.CentralServer == nil {
+		return nil
+	}
+	if obj.Spec.Configuration.DeploymentWithOSConfig.InfrastructureConfiguration.ThreeTier.CentralServer.VirtualMachineConfiguration == nil {
+		return nil
+	}
+	if obj.Spec.Configuration.DeploymentWithOSConfig.InfrastructureConfiguration.ThreeTier.CentralServer.VirtualMachineConfiguration.OsProfile == nil {
+		return nil
+	}
+	if obj.Spec.Configuration.DeploymentWithOSConfig.InfrastructureConfiguration.ThreeTier.CentralServer.VirtualMachineConfiguration.OsProfile.OsConfiguration == nil {
+		return nil
+	}
+	if obj.Spec.Configuration.DeploymentWithOSConfig.InfrastructureConfiguration.ThreeTier.CentralServer.VirtualMachineConfiguration.OsProfile.OsConfiguration.Linux == nil {
+		return nil
+	}
+	if obj.Spec.Configuration.DeploymentWithOSConfig.InfrastructureConfiguration.ThreeTier.CentralServer.VirtualMachineConfiguration.OsProfile.OsConfiguration.Linux.SshKeyPair == nil {
+		return nil
+	}
+	if obj.Spec.Configuration.DeploymentWithOSConfig.InfrastructureConfiguration.ThreeTier.CentralServer.VirtualMachineConfiguration.OsProfile.OsConfiguration.Linux.SshKeyPair.PrivateKey == nil {
+		return nil
+	}
+	return obj.Spec.Configuration.DeploymentWithOSConfig.InfrastructureConfiguration.ThreeTier.CentralServer.VirtualMachineConfiguration.OsProfile.OsConfiguration.Linux.SshKeyPair.PrivateKey.Index()
+}
+
+// indexWorkloadsSapVirtualInstanceDeploymentWithOSConfigDatabaseServerAdminPassword an index function for workloads_v20240901.SapVirtualInstance .spec.configuration.deploymentWithOSConfig.infrastructureConfiguration.threeTier.databaseServer.virtualMachineConfiguration.osProfile.adminPassword
+func indexWorkloadsSapVirtualInstanceDeploymentWithOSConfigDatabaseServerAdminPassword(rawObj client.Object) []string {
+	obj, ok := rawObj.(*workloads_v20240901.SapVirtualInstance)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Configuration == nil {
+		return nil
+	}
+	if obj.Spec.Configuration.DeploymentWithOSConfig == nil {
+		return nil
+	}
+	if obj.Spec.Configuration.DeploymentWithOSConfig.InfrastructureConfiguration == nil {
+		return nil
+	}
+	if obj.Spec.Configuration.DeploymentWithOSConfig.InfrastructureConfiguration.ThreeTier == nil {
+		return nil
+	}
+	if obj.Spec.Configuration.DeploymentWithOSConfig.InfrastructureConfiguration.ThreeTier.DatabaseServer == nil {
+		return nil
+	}
+	if obj.Spec.Configuration.DeploymentWithOSConfig.InfrastructureConfiguration.ThreeTier.DatabaseServer.VirtualMachineConfiguration == nil {
+		return nil
+	}
+	if obj.Spec.Configuration.DeploymentWithOSConfig.InfrastructureConfiguration.ThreeTier.DatabaseServer.VirtualMachineConfiguration.OsProfile == nil {
+		return nil
+	}
+	if obj.Spec.Configuration.DeploymentWithOSConfig.InfrastructureConfiguration.ThreeTier.DatabaseServer.VirtualMachineConfiguration.OsProfile.AdminPassword == nil {
+		return nil
+	}
+	return obj.Spec.Configuration.DeploymentWithOSConfig.InfrastructureConfiguration.ThreeTier.DatabaseServer.VirtualMachineConfiguration.OsProfile.AdminPassword.Index()
+}
+
+// indexWorkloadsSapVirtualInstanceDeploymentWithOSConfigDatabaseServerPrivateKey an index function for workloads_v20240901.SapVirtualInstance .spec.configuration.deploymentWithOSConfig.infrastructureConfiguration.threeTier.databaseServer.virtualMachineConfiguration.osProfile.osConfiguration.linux.sshKeyPair.privateKey
+func indexWorkloadsSapVirtualInstanceDeploymentWithOSConfigDatabaseServerPrivateKey(rawObj client.Object) []string {
+	obj, ok := rawObj.(*workloads_v20240901.SapVirtualInstance)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Configuration == nil {
+		return nil
+	}
+	if obj.Spec.Configuration.DeploymentWithOSConfig == nil {
+		return nil
+	}
+	if obj.Spec.Configuration.DeploymentWithOSConfig.InfrastructureConfiguration == nil {
+		return nil
+	}
+	if obj.Spec.Configuration.DeploymentWithOSConfig.InfrastructureConfiguration.ThreeTier == nil {
+		return nil
+	}
+	if obj.Spec.Configuration.DeploymentWithOSConfig.InfrastructureConfiguration.ThreeTier.DatabaseServer == nil {
+		return nil
+	}
+	if obj.Spec.Configuration.DeploymentWithOSConfig.InfrastructureConfiguration.ThreeTier.DatabaseServer.VirtualMachineConfiguration == nil {
+		return nil
+	}
+	if obj.Spec.Configuration.DeploymentWithOSConfig.InfrastructureConfiguration.ThreeTier.DatabaseServer.VirtualMachineConfiguration.OsProfile == nil {
+		return nil
+	}
+	if obj.Spec.Configuration.DeploymentWithOSConfig.InfrastructureConfiguration.ThreeTier.DatabaseServer.VirtualMachineConfiguration.OsProfile.OsConfiguration == nil {
+		return nil
+	}
+	if obj.Spec.Configuration.DeploymentWithOSConfig.InfrastructureConfiguration.ThreeTier.DatabaseServer.VirtualMachineConfiguration.OsProfile.OsConfiguration.Linux == nil {
+		return nil
+	}
+	if obj.Spec.Configuration.DeploymentWithOSConfig.InfrastructureConfiguration.ThreeTier.DatabaseServer.VirtualMachineConfiguration.OsProfile.OsConfiguration.Linux.SshKeyPair == nil {
+		return nil
+	}
+	if obj.Spec.Configuration.DeploymentWithOSConfig.InfrastructureConfiguration.ThreeTier.DatabaseServer.VirtualMachineConfiguration.OsProfile.OsConfiguration.Linux.SshKeyPair.PrivateKey == nil {
+		return nil
+	}
+	return obj.Spec.Configuration.DeploymentWithOSConfig.InfrastructureConfiguration.ThreeTier.DatabaseServer.VirtualMachineConfiguration.OsProfile.OsConfiguration.Linux.SshKeyPair.PrivateKey.Index()
+}
+
+// indexWorkloadsSapVirtualInstanceDeploymentWithOSConfigSAPInstallWithoutOSConfigFencingClientPassword an index function for workloads_v20240901.SapVirtualInstance .spec.configuration.deploymentWithOSConfig.softwareConfiguration.sapInstallWithoutOSConfig.highAvailabilitySoftwareConfiguration.fencingClientPassword
+func indexWorkloadsSapVirtualInstanceDeploymentWithOSConfigSAPInstallWithoutOSConfigFencingClientPassword(rawObj client.Object) []string {
+	obj, ok := rawObj.(*workloads_v20240901.SapVirtualInstance)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Configuration == nil {
+		return nil
+	}
+	if obj.Spec.Configuration.DeploymentWithOSConfig == nil {
+		return nil
+	}
+	if obj.Spec.Configuration.DeploymentWithOSConfig.SoftwareConfiguration == nil {
+		return nil
+	}
+	if obj.Spec.Configuration.DeploymentWithOSConfig.SoftwareConfiguration.SAPInstallWithoutOSConfig == nil {
+		return nil
+	}
+	if obj.Spec.Configuration.DeploymentWithOSConfig.SoftwareConfiguration.SAPInstallWithoutOSConfig.HighAvailabilitySoftwareConfiguration == nil {
+		return nil
+	}
+	if obj.Spec.Configuration.DeploymentWithOSConfig.SoftwareConfiguration.SAPInstallWithoutOSConfig.HighAvailabilitySoftwareConfiguration.FencingClientPassword == nil {
+		return nil
+	}
+	return obj.Spec.Configuration.DeploymentWithOSConfig.SoftwareConfiguration.SAPInstallWithoutOSConfig.HighAvailabilitySoftwareConfiguration.FencingClientPassword.Index()
+}
+
+// indexWorkloadsSapVirtualInstanceDeploymentWithOSConfigServiceInitiatedFencingClientPassword an index function for workloads_v20240901.SapVirtualInstance .spec.configuration.deploymentWithOSConfig.softwareConfiguration.serviceInitiated.highAvailabilitySoftwareConfiguration.fencingClientPassword
+func indexWorkloadsSapVirtualInstanceDeploymentWithOSConfigServiceInitiatedFencingClientPassword(rawObj client.Object) []string {
+	obj, ok := rawObj.(*workloads_v20240901.SapVirtualInstance)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Configuration == nil {
+		return nil
+	}
+	if obj.Spec.Configuration.DeploymentWithOSConfig == nil {
+		return nil
+	}
+	if obj.Spec.Configuration.DeploymentWithOSConfig.SoftwareConfiguration == nil {
+		return nil
+	}
+	if obj.Spec.Configuration.DeploymentWithOSConfig.SoftwareConfiguration.ServiceInitiated == nil {
+		return nil
+	}
+	if obj.Spec.Configuration.DeploymentWithOSConfig.SoftwareConfiguration.ServiceInitiated.HighAvailabilitySoftwareConfiguration == nil {
+		return nil
+	}
+	if obj.Spec.Configuration.DeploymentWithOSConfig.SoftwareConfiguration.ServiceInitiated.HighAvailabilitySoftwareConfiguration.FencingClientPassword == nil {
+		return nil
+	}
+	return obj.Spec.Configuration.DeploymentWithOSConfig.SoftwareConfiguration.ServiceInitiated.HighAvailabilitySoftwareConfiguration.FencingClientPassword.Index()
+}
+
+// indexWorkloadsSapVirtualInstanceDeploymentWithOSConfigServiceInitiatedSshPrivateKey an index function for workloads_v20240901.SapVirtualInstance .spec.configuration.deploymentWithOSConfig.softwareConfiguration.serviceInitiated.sshPrivateKey
+func indexWorkloadsSapVirtualInstanceDeploymentWithOSConfigServiceInitiatedSshPrivateKey(rawObj client.Object) []string {
+	obj, ok := rawObj.(*workloads_v20240901.SapVirtualInstance)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Configuration == nil {
+		return nil
+	}
+	if obj.Spec.Configuration.DeploymentWithOSConfig == nil {
+		return nil
+	}
+	if obj.Spec.Configuration.DeploymentWithOSConfig.SoftwareConfiguration == nil {
+		return nil
+	}
+	if obj.Spec.Configuration.DeploymentWithOSConfig.SoftwareConfiguration.ServiceInitiated == nil {
+		return nil
+	}
+	if obj.Spec.Configuration.DeploymentWithOSConfig.SoftwareConfiguration.ServiceInitiated.SshPrivateKey == nil {
+		return nil
+	}
+	return obj.Spec.Configuration.DeploymentWithOSConfig.SoftwareConfiguration.ServiceInitiated.SshPrivateKey.Index()
+}
+
+// indexWorkloadsSapVirtualInstanceDeploymentWithOSConfigSingleServerAdminPassword an index function for workloads_v20240901.SapVirtualInstance .spec.configuration.deploymentWithOSConfig.infrastructureConfiguration.singleServer.virtualMachineConfiguration.osProfile.adminPassword
+func indexWorkloadsSapVirtualInstanceDeploymentWithOSConfigSingleServerAdminPassword(rawObj client.Object) []string {
+	obj, ok := rawObj.(*workloads_v20240901.SapVirtualInstance)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Configuration == nil {
+		return nil
+	}
+	if obj.Spec.Configuration.DeploymentWithOSConfig == nil {
+		return nil
+	}
+	if obj.Spec.Configuration.DeploymentWithOSConfig.InfrastructureConfiguration == nil {
+		return nil
+	}
+	if obj.Spec.Configuration.DeploymentWithOSConfig.InfrastructureConfiguration.SingleServer == nil {
+		return nil
+	}
+	if obj.Spec.Configuration.DeploymentWithOSConfig.InfrastructureConfiguration.SingleServer.VirtualMachineConfiguration == nil {
+		return nil
+	}
+	if obj.Spec.Configuration.DeploymentWithOSConfig.InfrastructureConfiguration.SingleServer.VirtualMachineConfiguration.OsProfile == nil {
+		return nil
+	}
+	if obj.Spec.Configuration.DeploymentWithOSConfig.InfrastructureConfiguration.SingleServer.VirtualMachineConfiguration.OsProfile.AdminPassword == nil {
+		return nil
+	}
+	return obj.Spec.Configuration.DeploymentWithOSConfig.InfrastructureConfiguration.SingleServer.VirtualMachineConfiguration.OsProfile.AdminPassword.Index()
+}
+
+// indexWorkloadsSapVirtualInstanceDeploymentWithOSConfigSingleServerPrivateKey an index function for workloads_v20240901.SapVirtualInstance .spec.configuration.deploymentWithOSConfig.infrastructureConfiguration.singleServer.virtualMachineConfiguration.osProfile.osConfiguration.linux.sshKeyPair.privateKey
+func indexWorkloadsSapVirtualInstanceDeploymentWithOSConfigSingleServerPrivateKey(rawObj client.Object) []string {
+	obj, ok := rawObj.(*workloads_v20240901.SapVirtualInstance)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Configuration == nil {
+		return nil
+	}
+	if obj.Spec.Configuration.DeploymentWithOSConfig == nil {
+		return nil
+	}
+	if obj.Spec.Configuration.DeploymentWithOSConfig.InfrastructureConfiguration == nil {
+		return nil
+	}
+	if obj.Spec.Configuration.DeploymentWithOSConfig.InfrastructureConfiguration.SingleServer == nil {
+		return nil
+	}
+	if obj.Spec.Configuration.DeploymentWithOSConfig.InfrastructureConfiguration.SingleServer.VirtualMachineConfiguration == nil {
+		return nil
+	}
+	if obj.Spec.Configuration.DeploymentWithOSConfig.InfrastructureConfiguration.SingleServer.VirtualMachineConfiguration.OsProfile == nil {
+		return nil
+	}
+	if obj.Spec.Configuration.DeploymentWithOSConfig.InfrastructureConfiguration.SingleServer.VirtualMachineConfiguration.OsProfile.OsConfiguration == nil {
+		return nil
+	}
+	if obj.Spec.Configuration.DeploymentWithOSConfig.InfrastructureConfiguration.SingleServer.VirtualMachineConfiguration.OsProfile.OsConfiguration.Linux == nil {
+		return nil
+	}
+	if obj.Spec.Configuration.DeploymentWithOSConfig.InfrastructureConfiguration.SingleServer.VirtualMachineConfiguration.OsProfile.OsConfiguration.Linux.SshKeyPair == nil {
+		return nil
+	}
+	if obj.Spec.Configuration.DeploymentWithOSConfig.InfrastructureConfiguration.SingleServer.VirtualMachineConfiguration.OsProfile.OsConfiguration.Linux.SshKeyPair.PrivateKey == nil {
+		return nil
+	}
+	return obj.Spec.Configuration.DeploymentWithOSConfig.InfrastructureConfiguration.SingleServer.VirtualMachineConfiguration.OsProfile.OsConfiguration.Linux.SshKeyPair.PrivateKey.Index()
 }

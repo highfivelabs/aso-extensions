@@ -192,7 +192,7 @@ adds a kind to these services but #5843 (`botservice` `BotService`,
 | t21m | Service Fabric: `ManagedCluster` and its node types, application types and versions, applications and services; classic `Cluster` and its applications | 11 types (424); 2026-02-01, 2021-06-01 | none | none | 2 | a cluster runs VMs (not live) | L |
 | t21n | Azure AI Search, beyond ASO's service: shared private link resources, private endpoint connections | 2 types (12); 2026-11-01 | `SearchService` (2023-11-01) | none | 1 | a Basic service (cents an hour) | S |
 | t21o | Communication Services, beyond ASO's: SMTP usernames, suppression lists and their addresses | 3 types (8); 2026-03-18 | `CommunicationService`, `EmailService`, `Domain`, `SenderUsername` (2023-04-01) | none | 0 | free | S |
-| t21p | One `azurerm` resource or none each, in this order (Digital Twins, Elastic SAN, Attestation, Trusted Signing, Confidential Ledger, Analysis Services, Azure Maps, Standby Pools, Storage Mover, File Shares, Managed Lustre, Data Share, Device Update, Managed Applications, Service Fabric, Managed DevOps Pools,, Azure VMware Solution, Application Gateway for Containers, Domain Services, API Center, VM Image Builder, Compute Fleet, Lighthouse, machine configuration, Health Bot, IoT Central, Durable Task, Storage Actions, de-identification and Entra log export **built 2026-12-23**, `docs/plan.md` f106 to f115): Database Migration (`sqlMigrationServices`), then the rest by uncovered attributes | | none | Bot Service: `botServices` is on ASO `main` (#5843, merged after our pin): it arrives with the next pin move, so it is not generated here; its channels and connections (ASO has none) are built when the row comes, on ASO's `BotService` if the pin has moved by then, otherwise on a `BotService` of ours from #5843's configuration, retired when the pin passes it (never wait on upstream) | | | |
+| t21p | One `azurerm` resource or none each, in this order (Digital Twins, Elastic SAN, Attestation, Trusted Signing, Confidential Ledger, Analysis Services, Azure Maps, Standby Pools, Storage Mover, File Shares, Managed Lustre, Data Share, Device Update, Managed Applications, Service Fabric, Managed DevOps Pools, Azure VMware Solution, Application Gateway for Containers, Domain Services, API Center, VM Image Builder, Compute Fleet, Lighthouse, machine configuration, Health Bot, IoT Central, Durable Task, Storage Actions, de-identification, Entra log export, Bot Service, Database Migration and SAP on Azure **built 2026-12-23**, `docs/plan.md` f106 to f126): then the rest by uncovered attributes | | none | Bot Service: `botServices` is on ASO `main` (#5843) and not released: ours is built (f126) and retires when a release we pin has it | | | |
 | t21q | Not proposed: hybrid and on-premises services (Azure Arc: `HybridCompute`, `ConnectedVMwarevSphere`, `AzureStackHCI`, `ManagedNetworkFabric` and the like): their resources stand for machines outside Azure, which a test cannot make (**built 2026-12-23**, `docs/plan.md` f118 (servers, connectivity and System Center)) (**built 2026-12-23**, `docs/plan.md` f119 (Azure Local)) (**built 2026-12-23**, `docs/plan.md` f120 (Arc data services)) (**built 2026-12-23**, `docs/plan.md` f121 (Arc VMware, Arc cluster runtime)) (**built 2026-12-23**, `docs/plan.md` f125 (IoT Operations)) | | | | | | |
 | t21r | Not proposed: retired or retiring products: Azure Spring Apps (`AppPlatform`, retiring 2028-03-31), Azure Database for MariaDB (retired 2025-09-19), Azure HPC Cache (`StorageCache/caches`, retired 2025-09-30), Machine Learning Studio (classic) (`Microsoft.MachineLearning`, retired 2024-08-31), Azure API for FHIR (above) | | | | | | |
 | t21s | Not proposed: third-party and partner services (the 20 namespaces outside `Microsoft.*`, such as `PaloAltoNetworks.*`, `Oracle.*`, `Nginx.*`, `Dynatrace.*`, and the partner services under `Microsoft.*` such as `Microsoft.Datadog`): each is a marketplace purchase from the partner; and the services with no stable API version (**built 2026-12-23**, `docs/plan.md` f113 (NGINX, Dynatrace, Datadog and Qumulo)) (**built 2026-12-23**, `docs/plan.md` f116 (Palo Alto Networks, New Relic and Elastic)) (**built 2026-12-23**, `docs/plan.md` f117 (Oracle Database@Azure)) (**built 2026-12-23**, `docs/plan.md` f122 (Confluent, Commvault, Informatica, Pure Storage, MongoDB, Dell, Arize, LambdaTest, Weights & Biases, Napster and GitHub)) (**built 2026-12-23**, `docs/plan.md` f123 (Anyscale)) | | | | | | |
@@ -208,7 +208,7 @@ Generated: every resource of the two categories, by the order of the services in
 | platform-foundation | 18 | 246 | 3,147 | 47.3% | 43.5% | 9.2% |
 | security-adjacent | 7 | 93 | 999 | 9.0% | 83.8% | 7.2% |
 | application | 35 | 823 | 9,670 | 38.3% | 39.7% | 21.9% |
-| other | 230 | 1,262 | 18,773 | 0.6% | 29.5% | 69.9% |
+| other | 230 | 1,262 | 18,773 | 0.6% | 30.7% | 68.7% |
 
 ### platform-foundation: 246 resources (18 with no kind, 81 partly covered, 147 covered)
 
@@ -583,24 +583,24 @@ built or not and why: `docs/plan.md` f90 and f91 (2026-11-28).
 | 5 | `Microsoft.EventGrid/domains/eventSubscriptions` | 3 | `azurerm_eventgrid_event_subscription` | 0 | true | 2 |
 | 6 | `Microsoft.EventGrid/domains/topics/eventSubscriptions` | 3 | `azurerm_eventgrid_event_subscription` | 0 | true | 2 |
 | 7 | `Microsoft.EventGrid/topics/eventSubscriptions` | 3 | `azurerm_eventgrid_event_subscription` | 0 | true | 2 |
-| 8 | `Microsoft.BotService/botServices` | 3 | `azurerm_bot_channels_registration` | 0 | true | 2 |
-| 9 | `Microsoft.HDInsight/clusters` | 3 | `azurerm_hdinsight_hadoop_cluster` | 0 | true | 2 |
-| 10 | `Microsoft.HDInsight/clusters` | 3 | `azurerm_hdinsight_hbase_cluster` | 0 | true | 2 |
-| 11 | `Microsoft.HDInsight/clusters` | 3 | `azurerm_hdinsight_interactive_query_cluster` | 0 | true | 2 |
-| 12 | `Microsoft.HDInsight/clusters` | 3 | `azurerm_hdinsight_kafka_cluster` | 0 | true | 2 |
-| 13 | `Microsoft.HDInsight/clusters` | 3 | `azurerm_hdinsight_spark_cluster` | 0 | true | 2 |
-| 14 | `Microsoft.StreamAnalytics/streamingjobs/functions` | 3 | `azurerm_stream_analytics_function_javascript_uda` | 0 | true | 2 |
-| 15 | `Microsoft.AppPlatform/Spring/apiPortals/domains` | 3 | `azurerm_spring_cloud_api_portal_custom_domain` | 0 | true | 1 |
-| 16 | `Microsoft.AppPlatform/Spring/applicationAccelerators/customizedAccelerators` | 3 | `azurerm_spring_cloud_customized_accelerator` | 0 | true | 1 |
-| 17 | `Microsoft.AppPlatform/Spring/apps/bindings` | 3 | `azurerm_spring_cloud_app_mysql_association` | 0 | true | 1 |
-| 18 | `Microsoft.AppPlatform/Spring/apps` | 3 | `azurerm_spring_cloud_app` | 0 | true | 1 |
-| 19 | `Microsoft.AppPlatform/Spring/configurationServices` | 3 | `azurerm_spring_cloud_configuration_service` | 0 | true | 1 |
-| 20 | `Microsoft.AppPlatform/Spring/gateways/domains` | 3 | `azurerm_spring_cloud_gateway_custom_domain` | 0 | true | 1 |
-| 21 | `Microsoft.AppPlatform/Spring` | 3 | `azurerm_spring_cloud_service` | 0 | true | 1 |
-| 22 | `Microsoft.BotService/botServices/connections` | 3 | `azurerm_bot_connection` | 0 | true | 1 |
-| 23 | `Microsoft.CustomProviders/resourceProviders` | 3 | `azurerm_custom_provider` | 0 | true | 1 |
-| 24 | `Microsoft.DataMigration/services` | 3 | `azurerm_database_migration_service` | 0 | true | 1 |
-| 25 | `Microsoft.FluidRelay/fluidRelayServers` | 3 | `azurerm_fluid_relay_server` | 0 | true | 1 |
+| 8 | `Microsoft.HDInsight/clusters` | 3 | `azurerm_hdinsight_hadoop_cluster` | 0 | true | 2 |
+| 9 | `Microsoft.HDInsight/clusters` | 3 | `azurerm_hdinsight_hbase_cluster` | 0 | true | 2 |
+| 10 | `Microsoft.HDInsight/clusters` | 3 | `azurerm_hdinsight_interactive_query_cluster` | 0 | true | 2 |
+| 11 | `Microsoft.HDInsight/clusters` | 3 | `azurerm_hdinsight_kafka_cluster` | 0 | true | 2 |
+| 12 | `Microsoft.HDInsight/clusters` | 3 | `azurerm_hdinsight_spark_cluster` | 0 | true | 2 |
+| 13 | `Microsoft.StreamAnalytics/streamingjobs/functions` | 3 | `azurerm_stream_analytics_function_javascript_uda` | 0 | true | 2 |
+| 14 | `Microsoft.AppPlatform/Spring/apiPortals/domains` | 3 | `azurerm_spring_cloud_api_portal_custom_domain` | 0 | true | 1 |
+| 15 | `Microsoft.AppPlatform/Spring/applicationAccelerators/customizedAccelerators` | 3 | `azurerm_spring_cloud_customized_accelerator` | 0 | true | 1 |
+| 16 | `Microsoft.AppPlatform/Spring/apps/bindings` | 3 | `azurerm_spring_cloud_app_mysql_association` | 0 | true | 1 |
+| 17 | `Microsoft.AppPlatform/Spring/apps` | 3 | `azurerm_spring_cloud_app` | 0 | true | 1 |
+| 18 | `Microsoft.AppPlatform/Spring/configurationServices` | 3 | `azurerm_spring_cloud_configuration_service` | 0 | true | 1 |
+| 19 | `Microsoft.AppPlatform/Spring/gateways/domains` | 3 | `azurerm_spring_cloud_gateway_custom_domain` | 0 | true | 1 |
+| 20 | `Microsoft.AppPlatform/Spring` | 3 | `azurerm_spring_cloud_service` | 0 | true | 1 |
+| 21 | `Microsoft.CustomProviders/resourceProviders` | 3 | `azurerm_custom_provider` | 0 | true | 1 |
+| 22 | `Microsoft.FluidRelay/fluidRelayServers` | 3 | `azurerm_fluid_relay_server` | 0 | true | 1 |
+| 23 | `Microsoft.HealthcareApis/services` | 3 | `azurerm_healthcare_service` | 0 | true | 1 |
+| 24 | `Microsoft.Search/searchServices/sharedPrivateLinkResources` | 3 | `azurerm_search_shared_private_link_service` | 0 | true | 1 |
+| 25 | `Microsoft.StreamAnalytics/streamingjobs/inputs` | 3 | `azurerm_stream_analytics_reference_input_blob` | 0 | true | 1 |
 
-48 in all: [`upjet-gaps.csv`](upjet-gaps.csv).
+44 in all: [`upjet-gaps.csv`](upjet-gaps.csv).
 <!-- upjet-gaps:end -->

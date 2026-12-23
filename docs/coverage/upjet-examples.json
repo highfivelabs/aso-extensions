@@ -450,6 +450,23 @@
   ]
  },
  {
+  "group": "datamigration.azure.hfl.dev",
+  "version": "v20250630",
+  "kind": "Service",
+  "example": "datamigration/v1beta1/databasemigrationservice",
+  "at": "examples/datamigration/cluster/v1beta1/databasemigrationservice.yaml",
+  "slice": "hack/upjet/provider-upjet-azure.json:14359",
+  "spec": {
+   "sku": {
+    "name": "Standard_1vCores"
+   }
+  },
+  "dropped": [
+   "location",
+   "name"
+  ]
+ },
+ {
   "group": "datashare.azure.hfl.dev",
   "version": "v20210801",
   "kind": "Account",
