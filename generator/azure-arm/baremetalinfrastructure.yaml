@@ -12,6 +12,12 @@ typeFilters:
 typeTransformers:
   - group: baremetalinfrastructure
     version: v20230406
+    name: BareMetalStorageInstance_Spec
+    property: SystemData
+    remove: true
+    because: set by Azure; should be marked readOnly
+  - group: baremetalinfrastructure
+    version: v20230406
     name: StorageProperties
     property: ProvisioningState
     remove: true
