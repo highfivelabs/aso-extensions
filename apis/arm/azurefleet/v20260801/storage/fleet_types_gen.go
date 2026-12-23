@@ -551,9 +551,8 @@ type LocationProfile struct {
 // Represents the profile for a single additional location in the Fleet. The location and the virtualMachineProfileOverride
 // (optional).
 type LocationProfile_STATUS struct {
-	Location                      *string                           `json:"location,omitempty"`
-	PropertyBag                   genruntime.PropertyBag            `json:"$propertyBag,omitempty"`
-	VirtualMachineProfileOverride *BaseVirtualMachineProfile_STATUS `json:"virtualMachineProfileOverride,omitempty"`
+	Location    *string                `json:"location,omitempty"`
+	PropertyBag genruntime.PropertyBag `json:"$propertyBag,omitempty"`
 }
 
 // Storage version of v20260801.UserAssignedIdentity_STATUS

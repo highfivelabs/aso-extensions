@@ -1298,12 +1298,10 @@ func LocationProfile_STATUSGenerator() *rapid.Generator[LocationProfile_STATUS] 
 	}
 
 	location := rapid.Ptr(rapid.String(), true)
-	virtualMachineProfileOverride := rapid.Ptr(BaseVirtualMachineProfile_STATUSGenerator(), true)
 
 	locationProfile_STATUSGenerator = rapid.Custom(func(t *rapid.T) LocationProfile_STATUS {
 		var result LocationProfile_STATUS
 		result.Location = location.Draw(t, "Location")
-		result.VirtualMachineProfileOverride = virtualMachineProfileOverride.Draw(t, "VirtualMachineProfileOverride")
 		return result
 	})
 
