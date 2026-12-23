@@ -207,25 +207,13 @@ typeTransformers:
     because: a key, which Azure returns only from an action; not shown in the status
   - group: botservice
     version: v20220915
-    name: DirectLineSite_STATUS
+    name: Site_STATUS
     property: Key
     remove: true
     because: a key, which Azure returns only from an action; not shown in the status
   - group: botservice
     version: v20220915
-    name: DirectLineSite_STATUS
-    property: Key2
-    remove: true
-    because: a key, which Azure returns only from an action; not shown in the status
-  - group: botservice
-    version: v20220915
-    name: WebChatSite_STATUS
-    property: Key
-    remove: true
-    because: a key, which Azure returns only from an action; not shown in the status
-  - group: botservice
-    version: v20220915
-    name: WebChatSite_STATUS
+    name: Site_STATUS
     property: Key2
     remove: true
     because: a key, which Azure returns only from an action; not shown in the status
