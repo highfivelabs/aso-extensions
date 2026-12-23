@@ -25,6 +25,13 @@ resources:
 - apicenter.azure.hfl.dev_servicesworkspacesapisversions.yaml
 - apicenter.azure.hfl.dev_servicesworkspacesapisversionsdefinitions.yaml
 - apicenter.azure.hfl.dev_servicesworkspacesenvironments.yaml
+- apimanagement.azure.hfl.dev_aigateways.yaml
+- apimanagement.azure.hfl.dev_aigatewaysapikeys.yaml
+- apimanagement.azure.hfl.dev_aigatewaysworkspacesaliases.yaml
+- apimanagement.azure.hfl.dev_aigatewaysworkspacesmodelproviders.yaml
+- apimanagement.azure.hfl.dev_aigatewaysworkspacesmodelprovidersmodels.yaml
+- apimanagement.azure.hfl.dev_aigatewaysworkspacestelemetryexporters.yaml
+- apimanagement.azure.hfl.dev_aigatewaysworkspacestoolservers.yaml
 - apimanagement.azure.hfl.dev_apioperationpolicies.yaml
 - apimanagement.azure.hfl.dev_apioperations.yaml
 - apimanagement.azure.hfl.dev_apioperationtags.yaml

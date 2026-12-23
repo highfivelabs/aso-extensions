@@ -22,6 +22,13 @@ apicenter.azure.hfl.dev/ServicesWorkspacesApisDeployment,Microsoft.ApiCenter/ser
 apicenter.azure.hfl.dev/ServicesWorkspacesApisVersion,Microsoft.ApiCenter/services/workspaces/apis/versions,conformance,,no Upjet resource,,,,,,,,
 apicenter.azure.hfl.dev/ServicesWorkspacesApisVersionsDefinition,Microsoft.ApiCenter/services/workspaces/apis/versions/definitions,conformance,,no Upjet resource,,,,,,,,
 apicenter.azure.hfl.dev/ServicesWorkspacesEnvironment,Microsoft.ApiCenter/services/workspaces/environments,conformance,,no Upjet resource,,,,,,,,
+apimanagement.azure.hfl.dev/AiGateway,Microsoft.ApiManagement/aigateways,conformance,,no Upjet resource,,,,,,,,
+apimanagement.azure.hfl.dev/AiGatewaysApiKey,Microsoft.ApiManagement/aigateways/apiKeys,conformance,,no Upjet resource,,,,,,,,
+apimanagement.azure.hfl.dev/AiGatewaysWorkspacesAlias,Microsoft.ApiManagement/aigateways/workspaces/aliases,conformance,,no Upjet resource,,,,,,,,
+apimanagement.azure.hfl.dev/AiGatewaysWorkspacesModelProvider,Microsoft.ApiManagement/aigateways/workspaces/modelProviders,conformance,,no Upjet resource,,,,,,,,
+apimanagement.azure.hfl.dev/AiGatewaysWorkspacesModelProvidersModel,Microsoft.ApiManagement/aigateways/workspaces/modelProviders/models,conformance,,no Upjet resource,,,,,,,,
+apimanagement.azure.hfl.dev/AiGatewaysWorkspacesTelemetryExporter,Microsoft.ApiManagement/aigateways/workspaces/telemetryExporters,conformance,,no Upjet resource,,,,,,,,
+apimanagement.azure.hfl.dev/AiGatewaysWorkspacesToolServer,Microsoft.ApiManagement/aigateways/workspaces/toolServers,conformance,,no Upjet resource,,,,,,,,
 apimanagement.azure.hfl.dev/ApiOperation,Microsoft.ApiManagement/service/apis/operations,conformance,azurerm_api_management_api_operation,true,0,3,0,0,0,1,1,agrees
 apimanagement.azure.hfl.dev/ApiOperationPolicy,Microsoft.ApiManagement/service/apis/operations/policies,conformance,,no Upjet resource,,,,,,,,
 apimanagement.azure.hfl.dev/ApiOperationTag,Microsoft.ApiManagement/service/apis/operations/tags,conformance,azurerm_api_management_api_operation_tag,true,0,1,0,0,0,1,0,n/a (no provider path)

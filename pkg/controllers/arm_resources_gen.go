@@ -29,6 +29,8 @@ import (
 	apimanagement_customizations "github.com/highfivelabs/aso-extensions/apis/arm/apimanagement/customizations"
 	apimanagement_v20240501 "github.com/highfivelabs/aso-extensions/apis/arm/apimanagement/v20240501"
 	apimanagement_v20240501s "github.com/highfivelabs/aso-extensions/apis/arm/apimanagement/v20240501/storage"
+	apimanagement_v20261101 "github.com/highfivelabs/aso-extensions/apis/arm/apimanagement/v20261101"
+	apimanagement_v20261101s "github.com/highfivelabs/aso-extensions/apis/arm/apimanagement/v20261101/storage"
 	app_customizations "github.com/highfivelabs/aso-extensions/apis/arm/app/customizations"
 	app_v20250101 "github.com/highfivelabs/aso-extensions/apis/arm/app/v20250101"
 	app_v20250101s "github.com/highfivelabs/aso-extensions/apis/arm/app/v20250101/storage"
@@ -1069,6 +1071,125 @@ func getKnownStorageTypes() []*registration.StorageType {
 	result = append(result, &registration.StorageType{Obj: new(apimanagement_v20240501.WorkspaceTagApiLink)})
 	result = append(result, &registration.StorageType{Obj: new(apimanagement_v20240501.WorkspaceTagOperationLink)})
 	result = append(result, &registration.StorageType{Obj: new(apimanagement_v20240501.WorkspaceTagProductLink)})
+	result = append(result, &registration.StorageType{Obj: new(apimanagement_v20261101.AiGateway)})
+	result = append(result, &registration.StorageType{
+		Obj: new(apimanagement_v20261101.AiGatewaysApiKey),
+		Indexes: []registration.Index{
+			{
+				Key:  ".spec.properties.primaryKey",
+				Func: indexApimanagementAiGatewaysApiKeyPrimaryKey,
+			},
+			{
+				Key:  ".spec.properties.secondaryKey",
+				Func: indexApimanagementAiGatewaysApiKeySecondaryKey,
+			},
+		},
+		Watches: []registration.Watch{
+			{
+				Type: &v1.Secret{},
+				MakeEventHandler: watchSecretsFactory(
+					[]string{
+						".spec.properties.primaryKey",
+						".spec.properties.secondaryKey",
+					},
+					&apimanagement_v20261101.AiGatewaysApiKeyList{}),
+			},
+		},
+	})
+	result = append(result, &registration.StorageType{Obj: new(apimanagement_v20261101.AiGatewaysWorkspacesAlias)})
+	result = append(result, &registration.StorageType{
+		Obj: new(apimanagement_v20261101.AiGatewaysWorkspacesModelProvider),
+		Indexes: []registration.Index{
+			{
+				Key:  ".spec.properties.custom.authentication.apiKey.value",
+				Func: indexApimanagementAiGatewaysWorkspacesModelProviderCustomValue,
+			},
+			{
+				Key:  ".spec.properties.foundry.authentication.apiKey.value",
+				Func: indexApimanagementAiGatewaysWorkspacesModelProviderFoundryValue,
+			},
+		},
+		Watches: []registration.Watch{
+			{
+				Type: &v1.Secret{},
+				MakeEventHandler: watchSecretsFactory(
+					[]string{
+						".spec.properties.custom.authentication.apiKey.value",
+						".spec.properties.foundry.authentication.apiKey.value",
+					},
+					&apimanagement_v20261101.AiGatewaysWorkspacesModelProviderList{}),
+			},
+		},
+	})
+	result = append(result, &registration.StorageType{Obj: new(apimanagement_v20261101.AiGatewaysWorkspacesModelProvidersModel)})
+	result = append(result, &registration.StorageType{
+		Obj: new(apimanagement_v20261101.AiGatewaysWorkspacesTelemetryExporter),
+		Indexes: []registration.Index{
+			{
+				Key:  ".spec.properties.applicationInsights.connectionString",
+				Func: indexApimanagementAiGatewaysWorkspacesTelemetryExporterConnectionString,
+			},
+			{
+				Key:  ".spec.properties.openTelemetry.credentials.headers",
+				Func: indexApimanagementAiGatewaysWorkspacesTelemetryExporterOpenTelemetryCredentialsHeaders,
+			},
+			{
+				Key:  ".spec.properties.openTelemetry.headers",
+				Func: indexApimanagementAiGatewaysWorkspacesTelemetryExporterOpenTelemetryHeaders,
+			},
+		},
+		Watches: []registration.Watch{
+			{
+				Type: &v1.Secret{},
+				MakeEventHandler: watchSecretsFactory(
+					[]string{
+						".spec.properties.applicationInsights.connectionString",
+						".spec.properties.openTelemetry.credentials.headers",
+						".spec.properties.openTelemetry.headers",
+					},
+					&apimanagement_v20261101.AiGatewaysWorkspacesTelemetryExporterList{}),
+			},
+		},
+	})
+	result = append(result, &registration.StorageType{
+		Obj: new(apimanagement_v20261101.AiGatewaysWorkspacesToolServer),
+		Indexes: []registration.Index{
+			{
+				Key:  ".spec.properties.endpoints.credentials.oauth2.authorizationParameters.valueFromSecret",
+				Func: indexApimanagementAiGatewaysWorkspacesToolServerAuthorizationParametersValueFromSecret,
+			},
+			{
+				Key:  ".spec.properties.endpoints.credentials.oauth2.clientSecret",
+				Func: indexApimanagementAiGatewaysWorkspacesToolServerClientSecret,
+			},
+			{
+				Key:  ".spec.properties.endpoints.openApi.specSource.contentBase64",
+				Func: indexApimanagementAiGatewaysWorkspacesToolServerContentBase64,
+			},
+			{
+				Key:  ".spec.properties.endpoints.credentials.oauth2.tokenParameters.valueFromSecret",
+				Func: indexApimanagementAiGatewaysWorkspacesToolServerTokenParametersValueFromSecret,
+			},
+			{
+				Key:  ".spec.properties.endpoints.credentials.headers.values",
+				Func: indexApimanagementAiGatewaysWorkspacesToolServerValues,
+			},
+		},
+		Watches: []registration.Watch{
+			{
+				Type: &v1.Secret{},
+				MakeEventHandler: watchSecretsFactory(
+					[]string{
+						".spec.properties.endpoints.credentials.headers.values",
+						".spec.properties.endpoints.credentials.oauth2.authorizationParameters.valueFromSecret",
+						".spec.properties.endpoints.credentials.oauth2.clientSecret",
+						".spec.properties.endpoints.credentials.oauth2.tokenParameters.valueFromSecret",
+						".spec.properties.endpoints.openApi.specSource.contentBase64",
+					},
+					&apimanagement_v20261101.AiGatewaysWorkspacesToolServerList{}),
+			},
+		},
+	})
 	result = append(result, &registration.StorageType{
 		Obj: new(app_v20250101.ManagedEnvironmentsCertificate),
 		Indexes: []registration.Index{
@@ -9200,6 +9321,24 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(apimanagement_v20240501s.WorkspaceTagProductLink)})
 	result = append(
 		result,
+		&registration.KnownType{Obj: new(apimanagement_v20261101.AiGateway)},
+		&registration.KnownType{Obj: new(apimanagement_v20261101.AiGatewaysApiKey)},
+		&registration.KnownType{Obj: new(apimanagement_v20261101.AiGatewaysWorkspacesAlias)},
+		&registration.KnownType{Obj: new(apimanagement_v20261101.AiGatewaysWorkspacesModelProvider)},
+		&registration.KnownType{Obj: new(apimanagement_v20261101.AiGatewaysWorkspacesModelProvidersModel)},
+		&registration.KnownType{Obj: new(apimanagement_v20261101.AiGatewaysWorkspacesTelemetryExporter)},
+		&registration.KnownType{Obj: new(apimanagement_v20261101.AiGatewaysWorkspacesToolServer)})
+	result = append(
+		result,
+		&registration.KnownType{Obj: new(apimanagement_v20261101s.AiGateway)},
+		&registration.KnownType{Obj: new(apimanagement_v20261101s.AiGatewaysApiKey)},
+		&registration.KnownType{Obj: new(apimanagement_v20261101s.AiGatewaysWorkspacesAlias)},
+		&registration.KnownType{Obj: new(apimanagement_v20261101s.AiGatewaysWorkspacesModelProvider)},
+		&registration.KnownType{Obj: new(apimanagement_v20261101s.AiGatewaysWorkspacesModelProvidersModel)},
+		&registration.KnownType{Obj: new(apimanagement_v20261101s.AiGatewaysWorkspacesTelemetryExporter)},
+		&registration.KnownType{Obj: new(apimanagement_v20261101s.AiGatewaysWorkspacesToolServer)})
+	result = append(
+		result,
 		&registration.KnownType{Obj: new(app_v20250101.ManagedEnvironmentsCertificate)},
 		&registration.KnownType{Obj: new(app_v20250101.ManagedEnvironmentsDaprComponent)},
 		&registration.KnownType{Obj: new(app_v20250101.ManagedEnvironmentsManagedCertificate)})
@@ -12289,6 +12428,8 @@ func createScheme() *runtime.Scheme {
 	_ = apicenter_v20240301s.AddToScheme(scheme)
 	_ = apimanagement_v20240501.AddToScheme(scheme)
 	_ = apimanagement_v20240501s.AddToScheme(scheme)
+	_ = apimanagement_v20261101.AddToScheme(scheme)
+	_ = apimanagement_v20261101s.AddToScheme(scheme)
 	_ = app_v20250101.AddToScheme(scheme)
 	_ = app_v20250101s.AddToScheme(scheme)
 	_ = app_v20251002p.AddToScheme(scheme)
@@ -12804,6 +12945,13 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &apicenter_customizations.ServicesWorkspacesApisVersionExtension{})
 	result = append(result, &apicenter_customizations.ServicesWorkspacesApisVersionsDefinitionExtension{})
 	result = append(result, &apicenter_customizations.ServicesWorkspacesEnvironmentExtension{})
+	result = append(result, &apimanagement_customizations.AiGatewayExtension{})
+	result = append(result, &apimanagement_customizations.AiGatewaysApiKeyExtension{})
+	result = append(result, &apimanagement_customizations.AiGatewaysWorkspacesAliasExtension{})
+	result = append(result, &apimanagement_customizations.AiGatewaysWorkspacesModelProviderExtension{})
+	result = append(result, &apimanagement_customizations.AiGatewaysWorkspacesModelProvidersModelExtension{})
+	result = append(result, &apimanagement_customizations.AiGatewaysWorkspacesTelemetryExporterExtension{})
+	result = append(result, &apimanagement_customizations.AiGatewaysWorkspacesToolServerExtension{})
 	result = append(result, &apimanagement_customizations.ApiOperationExtension{})
 	result = append(result, &apimanagement_customizations.ApiOperationPolicyExtension{})
 	result = append(result, &apimanagement_customizations.ApiOperationTagExtension{})
@@ -14311,6 +14459,268 @@ func indexAnyscaleCloudsProjectsServiceEnvVarsFromSecret(rawObj client.Object) [
 		return nil
 	}
 	return obj.Spec.Properties.DeploymentConfig.EnvVarsFromSecret.Index()
+}
+
+// indexApimanagementAiGatewaysApiKeyPrimaryKey an index function for apimanagement_v20261101.AiGatewaysApiKey .spec.properties.primaryKey
+func indexApimanagementAiGatewaysApiKeyPrimaryKey(rawObj client.Object) []string {
+	obj, ok := rawObj.(*apimanagement_v20261101.AiGatewaysApiKey)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.PrimaryKey == nil {
+		return nil
+	}
+	return obj.Spec.Properties.PrimaryKey.Index()
+}
+
+// indexApimanagementAiGatewaysApiKeySecondaryKey an index function for apimanagement_v20261101.AiGatewaysApiKey .spec.properties.secondaryKey
+func indexApimanagementAiGatewaysApiKeySecondaryKey(rawObj client.Object) []string {
+	obj, ok := rawObj.(*apimanagement_v20261101.AiGatewaysApiKey)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.SecondaryKey == nil {
+		return nil
+	}
+	return obj.Spec.Properties.SecondaryKey.Index()
+}
+
+// indexApimanagementAiGatewaysWorkspacesModelProviderCustomValue an index function for apimanagement_v20261101.AiGatewaysWorkspacesModelProvider .spec.properties.custom.authentication.apiKey.value
+func indexApimanagementAiGatewaysWorkspacesModelProviderCustomValue(rawObj client.Object) []string {
+	obj, ok := rawObj.(*apimanagement_v20261101.AiGatewaysWorkspacesModelProvider)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.Custom == nil {
+		return nil
+	}
+	if obj.Spec.Properties.Custom.Authentication == nil {
+		return nil
+	}
+	if obj.Spec.Properties.Custom.Authentication.ApiKey == nil {
+		return nil
+	}
+	if obj.Spec.Properties.Custom.Authentication.ApiKey.Value == nil {
+		return nil
+	}
+	return obj.Spec.Properties.Custom.Authentication.ApiKey.Value.Index()
+}
+
+// indexApimanagementAiGatewaysWorkspacesModelProviderFoundryValue an index function for apimanagement_v20261101.AiGatewaysWorkspacesModelProvider .spec.properties.foundry.authentication.apiKey.value
+func indexApimanagementAiGatewaysWorkspacesModelProviderFoundryValue(rawObj client.Object) []string {
+	obj, ok := rawObj.(*apimanagement_v20261101.AiGatewaysWorkspacesModelProvider)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.Foundry == nil {
+		return nil
+	}
+	if obj.Spec.Properties.Foundry.Authentication == nil {
+		return nil
+	}
+	if obj.Spec.Properties.Foundry.Authentication.ApiKey == nil {
+		return nil
+	}
+	if obj.Spec.Properties.Foundry.Authentication.ApiKey.Value == nil {
+		return nil
+	}
+	return obj.Spec.Properties.Foundry.Authentication.ApiKey.Value.Index()
+}
+
+// indexApimanagementAiGatewaysWorkspacesTelemetryExporterConnectionString an index function for apimanagement_v20261101.AiGatewaysWorkspacesTelemetryExporter .spec.properties.applicationInsights.connectionString
+func indexApimanagementAiGatewaysWorkspacesTelemetryExporterConnectionString(rawObj client.Object) []string {
+	obj, ok := rawObj.(*apimanagement_v20261101.AiGatewaysWorkspacesTelemetryExporter)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.ApplicationInsights == nil {
+		return nil
+	}
+	if obj.Spec.Properties.ApplicationInsights.ConnectionString == nil {
+		return nil
+	}
+	return obj.Spec.Properties.ApplicationInsights.ConnectionString.Index()
+}
+
+// indexApimanagementAiGatewaysWorkspacesTelemetryExporterOpenTelemetryCredentialsHeaders an index function for apimanagement_v20261101.AiGatewaysWorkspacesTelemetryExporter .spec.properties.openTelemetry.credentials.headers
+func indexApimanagementAiGatewaysWorkspacesTelemetryExporterOpenTelemetryCredentialsHeaders(rawObj client.Object) []string {
+	obj, ok := rawObj.(*apimanagement_v20261101.AiGatewaysWorkspacesTelemetryExporter)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.OpenTelemetry == nil {
+		return nil
+	}
+	if obj.Spec.Properties.OpenTelemetry.Credentials == nil {
+		return nil
+	}
+	if obj.Spec.Properties.OpenTelemetry.Credentials.Headers == nil {
+		return nil
+	}
+	return obj.Spec.Properties.OpenTelemetry.Credentials.Headers.Index()
+}
+
+// indexApimanagementAiGatewaysWorkspacesTelemetryExporterOpenTelemetryHeaders an index function for apimanagement_v20261101.AiGatewaysWorkspacesTelemetryExporter .spec.properties.openTelemetry.headers
+func indexApimanagementAiGatewaysWorkspacesTelemetryExporterOpenTelemetryHeaders(rawObj client.Object) []string {
+	obj, ok := rawObj.(*apimanagement_v20261101.AiGatewaysWorkspacesTelemetryExporter)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.OpenTelemetry == nil {
+		return nil
+	}
+	if obj.Spec.Properties.OpenTelemetry.Headers == nil {
+		return nil
+	}
+	return obj.Spec.Properties.OpenTelemetry.Headers.Index()
+}
+
+// indexApimanagementAiGatewaysWorkspacesToolServerAuthorizationParametersValueFromSecret an index function for apimanagement_v20261101.AiGatewaysWorkspacesToolServer .spec.properties.endpoints.credentials.oauth2.authorizationParameters.valueFromSecret
+func indexApimanagementAiGatewaysWorkspacesToolServerAuthorizationParametersValueFromSecret(rawObj client.Object) []string {
+	obj, ok := rawObj.(*apimanagement_v20261101.AiGatewaysWorkspacesToolServer)
+	if !ok {
+		return nil
+	}
+	var result []string
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	for _, endpointItem := range obj.Spec.Properties.Endpoints {
+		if endpointItem.Credentials == nil {
+			continue
+		}
+		if endpointItem.Credentials.Oauth2 == nil {
+			continue
+		}
+		for _, authorizationParameterItem := range endpointItem.Credentials.Oauth2.AuthorizationParameters {
+			if authorizationParameterItem.ValueFromSecret == nil {
+				continue
+			}
+			result = append(result, authorizationParameterItem.ValueFromSecret.Index()...)
+		}
+	}
+	return result
+}
+
+// indexApimanagementAiGatewaysWorkspacesToolServerClientSecret an index function for apimanagement_v20261101.AiGatewaysWorkspacesToolServer .spec.properties.endpoints.credentials.oauth2.clientSecret
+func indexApimanagementAiGatewaysWorkspacesToolServerClientSecret(rawObj client.Object) []string {
+	obj, ok := rawObj.(*apimanagement_v20261101.AiGatewaysWorkspacesToolServer)
+	if !ok {
+		return nil
+	}
+	var result []string
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	for _, endpointItem := range obj.Spec.Properties.Endpoints {
+		if endpointItem.Credentials == nil {
+			continue
+		}
+		if endpointItem.Credentials.Oauth2 == nil {
+			continue
+		}
+		if endpointItem.Credentials.Oauth2.ClientSecret == nil {
+			continue
+		}
+		result = append(result, endpointItem.Credentials.Oauth2.ClientSecret.Index()...)
+	}
+	return result
+}
+
+// indexApimanagementAiGatewaysWorkspacesToolServerContentBase64 an index function for apimanagement_v20261101.AiGatewaysWorkspacesToolServer .spec.properties.endpoints.openApi.specSource.contentBase64
+func indexApimanagementAiGatewaysWorkspacesToolServerContentBase64(rawObj client.Object) []string {
+	obj, ok := rawObj.(*apimanagement_v20261101.AiGatewaysWorkspacesToolServer)
+	if !ok {
+		return nil
+	}
+	var result []string
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	for _, endpointItem := range obj.Spec.Properties.Endpoints {
+		if endpointItem.OpenApi == nil {
+			continue
+		}
+		if endpointItem.OpenApi.SpecSource == nil {
+			continue
+		}
+		if endpointItem.OpenApi.SpecSource.ContentBase64 == nil {
+			continue
+		}
+		result = append(result, endpointItem.OpenApi.SpecSource.ContentBase64.Index()...)
+	}
+	return result
+}
+
+// indexApimanagementAiGatewaysWorkspacesToolServerTokenParametersValueFromSecret an index function for apimanagement_v20261101.AiGatewaysWorkspacesToolServer .spec.properties.endpoints.credentials.oauth2.tokenParameters.valueFromSecret
+func indexApimanagementAiGatewaysWorkspacesToolServerTokenParametersValueFromSecret(rawObj client.Object) []string {
+	obj, ok := rawObj.(*apimanagement_v20261101.AiGatewaysWorkspacesToolServer)
+	if !ok {
+		return nil
+	}
+	var result []string
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	for _, endpointItem := range obj.Spec.Properties.Endpoints {
+		if endpointItem.Credentials == nil {
+			continue
+		}
+		if endpointItem.Credentials.Oauth2 == nil {
+			continue
+		}
+		for _, tokenParameterItem := range endpointItem.Credentials.Oauth2.TokenParameters {
+			if tokenParameterItem.ValueFromSecret == nil {
+				continue
+			}
+			result = append(result, tokenParameterItem.ValueFromSecret.Index()...)
+		}
+	}
+	return result
+}
+
+// indexApimanagementAiGatewaysWorkspacesToolServerValues an index function for apimanagement_v20261101.AiGatewaysWorkspacesToolServer .spec.properties.endpoints.credentials.headers.values
+func indexApimanagementAiGatewaysWorkspacesToolServerValues(rawObj client.Object) []string {
+	obj, ok := rawObj.(*apimanagement_v20261101.AiGatewaysWorkspacesToolServer)
+	if !ok {
+		return nil
+	}
+	var result []string
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	for _, endpointItem := range obj.Spec.Properties.Endpoints {
+		if endpointItem.Credentials == nil {
+			continue
+		}
+		for _, headerItem := range endpointItem.Credentials.Headers {
+			for _, valueItem := range headerItem.Values {
+				result = append(result, valueItem.Index()...)
+			}
+		}
+	}
+	return result
 }
 
 // indexApimanagementAuthorizationServerClientSecret an index function for apimanagement_v20240501.AuthorizationServer .spec.clientSecret

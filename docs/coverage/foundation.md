@@ -207,7 +207,7 @@ Generated: every resource of the two categories, by the order of the services in
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | platform-foundation | 18 | 246 | 3,147 | 47.3% | 43.5% | 9.2% |
 | security-adjacent | 7 | 93 | 999 | 9.0% | 83.8% | 7.2% |
-| application | 35 | 823 | 9,670 | 38.3% | 40.0% | 21.7% |
+| application | 35 | 823 | 9,670 | 38.3% | 41.3% | 20.4% |
 | other | 230 | 1,262 | 18,773 | 0.6% | 44.2% | 55.1% |
 
 ### platform-foundation: 246 resources (18 with no kind, 81 partly covered, 147 covered)

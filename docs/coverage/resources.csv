@@ -56,13 +56,13 @@ Microsoft.ApiCenter,Microsoft.ApiCenter/services/workspaces/apis/deployments,7,,
 Microsoft.ApiCenter,Microsoft.ApiCenter/services/workspaces/apis/versions,2,,0,apicenter.azure.hfl.dev/ServicesWorkspacesApisVersion,2,0,false,spec_api=2024-03-01; ours_api=2024-03-01,2,0,2,0
 Microsoft.ApiCenter,Microsoft.ApiCenter/services/workspaces/apis/versions/definitions,2,,0,apicenter.azure.hfl.dev/ServicesWorkspacesApisVersionsDefinition,2,0,false,spec_api=2024-03-01; ours_api=2024-03-01,2,0,2,0
 Microsoft.ApiCenter,Microsoft.ApiCenter/services/workspaces/environments,8,,0,apicenter.azure.hfl.dev/ServicesWorkspacesEnvironment,8,0,false,spec_api=2024-03-01; ours_api=2024-03-01,8,0,8,0
-Microsoft.ApiManagement,Microsoft.ApiManagement/aigateways,10,,0,,0,10,false,spec_api=2026-11-01,10,0,0,10
-Microsoft.ApiManagement,Microsoft.ApiManagement/aigateways/apiKeys,5,,0,,0,5,false,spec_api=2026-11-01,5,0,0,5
-Microsoft.ApiManagement,Microsoft.ApiManagement/aigateways/workspaces/aliases,54,,0,,0,54,false,spec_api=2026-11-01,46,0,0,46
-Microsoft.ApiManagement,Microsoft.ApiManagement/aigateways/workspaces/modelProviders,14,,0,,0,14,false,spec_api=2026-11-01,14,0,0,14
-Microsoft.ApiManagement,Microsoft.ApiManagement/aigateways/workspaces/modelProviders/models,54,,0,,0,54,false,spec_api=2026-11-01,6,0,0,6
-Microsoft.ApiManagement,Microsoft.ApiManagement/aigateways/workspaces/telemetryExporters,16,,0,,0,16,false,spec_api=2026-11-01,16,0,0,16
-Microsoft.ApiManagement,Microsoft.ApiManagement/aigateways/workspaces/toolServers,83,,0,,0,83,false,spec_api=2026-11-01,35,0,0,35
+Microsoft.ApiManagement,Microsoft.ApiManagement/aigateways,10,,0,apimanagement.azure.hfl.dev/AiGateway,10,0,false,spec_api=2026-11-01; ours_api=2026-11-01,10,0,10,0
+Microsoft.ApiManagement,Microsoft.ApiManagement/aigateways/apiKeys,5,,0,apimanagement.azure.hfl.dev/AiGatewaysApiKey,5,0,false,spec_api=2026-11-01; ours_api=2026-11-01,5,0,5,0
+Microsoft.ApiManagement,Microsoft.ApiManagement/aigateways/workspaces/aliases,54,,0,apimanagement.azure.hfl.dev/AiGatewaysWorkspacesAlias,54,0,false,spec_api=2026-11-01; ours_api=2026-11-01,46,0,46,0
+Microsoft.ApiManagement,Microsoft.ApiManagement/aigateways/workspaces/modelProviders,14,,0,apimanagement.azure.hfl.dev/AiGatewaysWorkspacesModelProvider,14,0,false,spec_api=2026-11-01; ours_api=2026-11-01,14,0,14,0
+Microsoft.ApiManagement,Microsoft.ApiManagement/aigateways/workspaces/modelProviders/models,54,,0,apimanagement.azure.hfl.dev/AiGatewaysWorkspacesModelProvidersModel,54,0,false,spec_api=2026-11-01; ours_api=2026-11-01,6,0,6,0
+Microsoft.ApiManagement,Microsoft.ApiManagement/aigateways/workspaces/telemetryExporters,16,,0,apimanagement.azure.hfl.dev/AiGatewaysWorkspacesTelemetryExporter,14,2,false,spec_api=2026-11-01; ours_api=2026-11-01,16,0,14,2
+Microsoft.ApiManagement,Microsoft.ApiManagement/aigateways/workspaces/toolServers,83,,0,apimanagement.azure.hfl.dev/AiGatewaysWorkspacesToolServer,83,0,false,spec_api=2026-11-01; ours_api=2026-11-01,35,0,35,0
 Microsoft.ApiManagement,Microsoft.ApiManagement/gateways,8,,0,apimanagement.azure.hfl.dev/Gateway,6,2,false,spec_api=2024-05-01; ours_api=2024-05-01,8,0,6,2
 Microsoft.ApiManagement,Microsoft.ApiManagement/gateways/configConnections,2,,0,apimanagement.azure.hfl.dev/GatewayConfigConnection,2,0,false,spec_api=2024-05-01; ours_api=2024-05-01,2,0,2,0
 Microsoft.ApiManagement,Microsoft.ApiManagement/gateways/hostnameBindings,4,,0,,0,4,false,spec_api=2025-09-01-preview; spec-preview-only,4,0,0,4
