@@ -29,6 +29,12 @@ typeTransformers:
     property: SchemaUri
     remove: true
     because: a link with a SAS token; not shown in the status
+  - group: azuredatatransfer
+    version: v20250521
+    name: ConnectionProperties;ConnectionProperties_STATUS
+    property: SchemaUris
+    remove: true
+    because: links that may carry a SAS token; Azure ended the property and takes schemas in a flow instead
 groupModelConfiguration:
   2025-05-21:
     Connection:

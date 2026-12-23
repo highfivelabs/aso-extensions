@@ -44,6 +44,13 @@ groupModelConfiguration:
     Catalogs_Products_DeviceGroups_Device:
       $exportAs: CatalogsProductsDeviceGroupsDevice
       $supportedFrom: v0.1.0
+    # A deployment names the images it rolls out inside itself. The spec makes an
+    # image a resource, so without $isResource: false the generator would leave
+    # the list out of the deployment.
+    Image:
+      $isResource: false
+    Image_STATUS:
+      $isResource: false
     ImageProperties:
       ImageId:
         $referenceType: simple # the image's own ID, not an ARM ID
