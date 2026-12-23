@@ -2823,88 +2823,28 @@ func (info *UserSourceInfo) Initialize_From_UserSourceInfo_STATUS(source *UserSo
 		info.BuildResult = nil
 	}
 
-	// Container
-	if source.Container != nil {
-		var container CustomContainerUserSourceInfo
-		err := container.Initialize_From_CustomContainerUserSourceInfo_STATUS(source.Container)
-		if err != nil {
-			return eris.Wrap(err, "calling Initialize_From_CustomContainerUserSourceInfo_STATUS() to populate field Container")
-		}
-		info.Container = &container
-	} else {
-		info.Container = nil
-	}
-
-	// Jar
-	if source.Jar != nil {
-		var jar JarUploadedUserSourceInfo
-		err := jar.Initialize_From_JarUploadedUserSourceInfo_STATUS(source.Jar)
-		if err != nil {
-			return eris.Wrap(err, "calling Initialize_From_JarUploadedUserSourceInfo_STATUS() to populate field Jar")
-		}
-		info.Jar = &jar
-	} else {
-		info.Jar = nil
-	}
-
-	// NetCoreZip
-	if source.NetCoreZip != nil {
-		var netCoreZip NetCoreZipUploadedUserSourceInfo
-		err := netCoreZip.Initialize_From_NetCoreZipUploadedUserSourceInfo_STATUS(source.NetCoreZip)
-		if err != nil {
-			return eris.Wrap(err, "calling Initialize_From_NetCoreZipUploadedUserSourceInfo_STATUS() to populate field NetCoreZip")
-		}
-		info.NetCoreZip = &netCoreZip
-	} else {
-		info.NetCoreZip = nil
-	}
-
-	// Source
-	if source.Source != nil {
-		var sourceLocal SourceUploadedUserSourceInfo
-		err := sourceLocal.Initialize_From_SourceUploadedUserSourceInfo_STATUS(source.Source)
-		if err != nil {
-			return eris.Wrap(err, "calling Initialize_From_SourceUploadedUserSourceInfo_STATUS() to populate field Source")
-		}
-		info.Source = &sourceLocal
-	} else {
-		info.Source = nil
-	}
-
-	// War
-	if source.War != nil {
-		var war WarUploadedUserSourceInfo
-		err := war.Initialize_From_WarUploadedUserSourceInfo_STATUS(source.War)
-		if err != nil {
-			return eris.Wrap(err, "calling Initialize_From_WarUploadedUserSourceInfo_STATUS() to populate field War")
-		}
-		info.War = &war
-	} else {
-		info.War = nil
-	}
-
 	// No error
 	return nil
 }
 
 type UserSourceInfo_STATUS struct {
 	// BuildResult: Mutually exclusive with all other properties
-	BuildResult *BuildResultUserSourceInfo_STATUS `json:"buildResult,omitempty"`
+	BuildResult *BuildResultUserSourceInfo_STATUS `json:"buildResultUserSourceInfo_STATUS,omitempty"`
 
-	// Container: Mutually exclusive with all other properties
-	Container *CustomContainerUserSourceInfo_STATUS `json:"container,omitempty"`
+	// CustomContainer: Mutually exclusive with all other properties
+	CustomContainer *CustomContainerUserSourceInfo_STATUS `json:"customContainerUserSourceInfo_STATUS,omitempty"`
 
-	// Jar: Mutually exclusive with all other properties
-	Jar *JarUploadedUserSourceInfo_STATUS `json:"jar,omitempty"`
+	// JarUploaded: Mutually exclusive with all other properties
+	JarUploaded *JarUploadedUserSourceInfo_STATUS `json:"jarUploadedUserSourceInfo_STATUS,omitempty"`
 
-	// NetCoreZip: Mutually exclusive with all other properties
-	NetCoreZip *NetCoreZipUploadedUserSourceInfo_STATUS `json:"netCoreZip,omitempty"`
+	// NetCoreZipUploaded: Mutually exclusive with all other properties
+	NetCoreZipUploaded *NetCoreZipUploadedUserSourceInfo_STATUS `json:"netCoreZipUploadedUserSourceInfo_STATUS,omitempty"`
 
-	// Source: Mutually exclusive with all other properties
-	Source *SourceUploadedUserSourceInfo_STATUS `json:"source,omitempty"`
+	// SourceUploaded: Mutually exclusive with all other properties
+	SourceUploaded *SourceUploadedUserSourceInfo_STATUS `json:"sourceUploadedUserSourceInfo_STATUS,omitempty"`
 
-	// War: Mutually exclusive with all other properties
-	War *WarUploadedUserSourceInfo_STATUS `json:"war,omitempty"`
+	// WarUploaded: Mutually exclusive with all other properties
+	WarUploaded *WarUploadedUserSourceInfo_STATUS `json:"warUploadedUserSourceInfo_STATUS,omitempty"`
 }
 
 var _ genruntime.FromARMConverter = &UserSourceInfo_STATUS{}
@@ -2932,59 +2872,59 @@ func (info *UserSourceInfo_STATUS) PopulateFromARM(owner genruntime.ArbitraryOwn
 		info.BuildResult = &buildResult
 	}
 
-	// Set property "Container":
-	if typedInput.Container != nil {
-		var container1 CustomContainerUserSourceInfo_STATUS
-		err := container1.PopulateFromARM(owner, *typedInput.Container)
+	// Set property "CustomContainer":
+	if typedInput.CustomContainer != nil {
+		var customContainer1 CustomContainerUserSourceInfo_STATUS
+		err := customContainer1.PopulateFromARM(owner, *typedInput.CustomContainer)
 		if err != nil {
 			return err
 		}
-		container := container1
-		info.Container = &container
+		customContainer := customContainer1
+		info.CustomContainer = &customContainer
 	}
 
-	// Set property "Jar":
-	if typedInput.Jar != nil {
-		var jar1 JarUploadedUserSourceInfo_STATUS
-		err := jar1.PopulateFromARM(owner, *typedInput.Jar)
+	// Set property "JarUploaded":
+	if typedInput.JarUploaded != nil {
+		var jarUploaded1 JarUploadedUserSourceInfo_STATUS
+		err := jarUploaded1.PopulateFromARM(owner, *typedInput.JarUploaded)
 		if err != nil {
 			return err
 		}
-		jar := jar1
-		info.Jar = &jar
+		jarUploaded := jarUploaded1
+		info.JarUploaded = &jarUploaded
 	}
 
-	// Set property "NetCoreZip":
-	if typedInput.NetCoreZip != nil {
-		var netCoreZip1 NetCoreZipUploadedUserSourceInfo_STATUS
-		err := netCoreZip1.PopulateFromARM(owner, *typedInput.NetCoreZip)
+	// Set property "NetCoreZipUploaded":
+	if typedInput.NetCoreZipUploaded != nil {
+		var netCoreZipUploaded1 NetCoreZipUploadedUserSourceInfo_STATUS
+		err := netCoreZipUploaded1.PopulateFromARM(owner, *typedInput.NetCoreZipUploaded)
 		if err != nil {
 			return err
 		}
-		netCoreZip := netCoreZip1
-		info.NetCoreZip = &netCoreZip
+		netCoreZipUploaded := netCoreZipUploaded1
+		info.NetCoreZipUploaded = &netCoreZipUploaded
 	}
 
-	// Set property "Source":
-	if typedInput.Source != nil {
-		var source1 SourceUploadedUserSourceInfo_STATUS
-		err := source1.PopulateFromARM(owner, *typedInput.Source)
+	// Set property "SourceUploaded":
+	if typedInput.SourceUploaded != nil {
+		var sourceUploaded1 SourceUploadedUserSourceInfo_STATUS
+		err := sourceUploaded1.PopulateFromARM(owner, *typedInput.SourceUploaded)
 		if err != nil {
 			return err
 		}
-		source := source1
-		info.Source = &source
+		sourceUploaded := sourceUploaded1
+		info.SourceUploaded = &sourceUploaded
 	}
 
-	// Set property "War":
-	if typedInput.War != nil {
-		var war1 WarUploadedUserSourceInfo_STATUS
-		err := war1.PopulateFromARM(owner, *typedInput.War)
+	// Set property "WarUploaded":
+	if typedInput.WarUploaded != nil {
+		var warUploaded1 WarUploadedUserSourceInfo_STATUS
+		err := warUploaded1.PopulateFromARM(owner, *typedInput.WarUploaded)
 		if err != nil {
 			return err
 		}
-		war := war1
-		info.War = &war
+		warUploaded := warUploaded1
+		info.WarUploaded = &warUploaded
 	}
 
 	// No error
@@ -3006,64 +2946,64 @@ func (info *UserSourceInfo_STATUS) AssignProperties_From_UserSourceInfo_STATUS(s
 		info.BuildResult = nil
 	}
 
-	// Container
-	if source.Container != nil {
-		var container CustomContainerUserSourceInfo_STATUS
-		err := container.AssignProperties_From_CustomContainerUserSourceInfo_STATUS(source.Container)
+	// CustomContainer
+	if source.CustomContainer != nil {
+		var customContainer CustomContainerUserSourceInfo_STATUS
+		err := customContainer.AssignProperties_From_CustomContainerUserSourceInfo_STATUS(source.CustomContainer)
 		if err != nil {
-			return eris.Wrap(err, "calling AssignProperties_From_CustomContainerUserSourceInfo_STATUS() to populate field Container")
+			return eris.Wrap(err, "calling AssignProperties_From_CustomContainerUserSourceInfo_STATUS() to populate field CustomContainer")
 		}
-		info.Container = &container
+		info.CustomContainer = &customContainer
 	} else {
-		info.Container = nil
+		info.CustomContainer = nil
 	}
 
-	// Jar
-	if source.Jar != nil {
-		var jar JarUploadedUserSourceInfo_STATUS
-		err := jar.AssignProperties_From_JarUploadedUserSourceInfo_STATUS(source.Jar)
+	// JarUploaded
+	if source.JarUploaded != nil {
+		var jarUploaded JarUploadedUserSourceInfo_STATUS
+		err := jarUploaded.AssignProperties_From_JarUploadedUserSourceInfo_STATUS(source.JarUploaded)
 		if err != nil {
-			return eris.Wrap(err, "calling AssignProperties_From_JarUploadedUserSourceInfo_STATUS() to populate field Jar")
+			return eris.Wrap(err, "calling AssignProperties_From_JarUploadedUserSourceInfo_STATUS() to populate field JarUploaded")
 		}
-		info.Jar = &jar
+		info.JarUploaded = &jarUploaded
 	} else {
-		info.Jar = nil
+		info.JarUploaded = nil
 	}
 
-	// NetCoreZip
-	if source.NetCoreZip != nil {
-		var netCoreZip NetCoreZipUploadedUserSourceInfo_STATUS
-		err := netCoreZip.AssignProperties_From_NetCoreZipUploadedUserSourceInfo_STATUS(source.NetCoreZip)
+	// NetCoreZipUploaded
+	if source.NetCoreZipUploaded != nil {
+		var netCoreZipUploaded NetCoreZipUploadedUserSourceInfo_STATUS
+		err := netCoreZipUploaded.AssignProperties_From_NetCoreZipUploadedUserSourceInfo_STATUS(source.NetCoreZipUploaded)
 		if err != nil {
-			return eris.Wrap(err, "calling AssignProperties_From_NetCoreZipUploadedUserSourceInfo_STATUS() to populate field NetCoreZip")
+			return eris.Wrap(err, "calling AssignProperties_From_NetCoreZipUploadedUserSourceInfo_STATUS() to populate field NetCoreZipUploaded")
 		}
-		info.NetCoreZip = &netCoreZip
+		info.NetCoreZipUploaded = &netCoreZipUploaded
 	} else {
-		info.NetCoreZip = nil
+		info.NetCoreZipUploaded = nil
 	}
 
-	// Source
-	if source.Source != nil {
-		var sourceLocal SourceUploadedUserSourceInfo_STATUS
-		err := sourceLocal.AssignProperties_From_SourceUploadedUserSourceInfo_STATUS(source.Source)
+	// SourceUploaded
+	if source.SourceUploaded != nil {
+		var sourceUploaded SourceUploadedUserSourceInfo_STATUS
+		err := sourceUploaded.AssignProperties_From_SourceUploadedUserSourceInfo_STATUS(source.SourceUploaded)
 		if err != nil {
-			return eris.Wrap(err, "calling AssignProperties_From_SourceUploadedUserSourceInfo_STATUS() to populate field Source")
+			return eris.Wrap(err, "calling AssignProperties_From_SourceUploadedUserSourceInfo_STATUS() to populate field SourceUploaded")
 		}
-		info.Source = &sourceLocal
+		info.SourceUploaded = &sourceUploaded
 	} else {
-		info.Source = nil
+		info.SourceUploaded = nil
 	}
 
-	// War
-	if source.War != nil {
-		var war WarUploadedUserSourceInfo_STATUS
-		err := war.AssignProperties_From_WarUploadedUserSourceInfo_STATUS(source.War)
+	// WarUploaded
+	if source.WarUploaded != nil {
+		var warUploaded WarUploadedUserSourceInfo_STATUS
+		err := warUploaded.AssignProperties_From_WarUploadedUserSourceInfo_STATUS(source.WarUploaded)
 		if err != nil {
-			return eris.Wrap(err, "calling AssignProperties_From_WarUploadedUserSourceInfo_STATUS() to populate field War")
+			return eris.Wrap(err, "calling AssignProperties_From_WarUploadedUserSourceInfo_STATUS() to populate field WarUploaded")
 		}
-		info.War = &war
+		info.WarUploaded = &warUploaded
 	} else {
-		info.War = nil
+		info.WarUploaded = nil
 	}
 
 	// No error
@@ -3087,64 +3027,64 @@ func (info *UserSourceInfo_STATUS) AssignProperties_To_UserSourceInfo_STATUS(des
 		destination.BuildResult = nil
 	}
 
-	// Container
-	if info.Container != nil {
-		var container storage.CustomContainerUserSourceInfo_STATUS
-		err := info.Container.AssignProperties_To_CustomContainerUserSourceInfo_STATUS(&container)
+	// CustomContainer
+	if info.CustomContainer != nil {
+		var customContainer storage.CustomContainerUserSourceInfo_STATUS
+		err := info.CustomContainer.AssignProperties_To_CustomContainerUserSourceInfo_STATUS(&customContainer)
 		if err != nil {
-			return eris.Wrap(err, "calling AssignProperties_To_CustomContainerUserSourceInfo_STATUS() to populate field Container")
+			return eris.Wrap(err, "calling AssignProperties_To_CustomContainerUserSourceInfo_STATUS() to populate field CustomContainer")
 		}
-		destination.Container = &container
+		destination.CustomContainer = &customContainer
 	} else {
-		destination.Container = nil
+		destination.CustomContainer = nil
 	}
 
-	// Jar
-	if info.Jar != nil {
-		var jar storage.JarUploadedUserSourceInfo_STATUS
-		err := info.Jar.AssignProperties_To_JarUploadedUserSourceInfo_STATUS(&jar)
+	// JarUploaded
+	if info.JarUploaded != nil {
+		var jarUploaded storage.JarUploadedUserSourceInfo_STATUS
+		err := info.JarUploaded.AssignProperties_To_JarUploadedUserSourceInfo_STATUS(&jarUploaded)
 		if err != nil {
-			return eris.Wrap(err, "calling AssignProperties_To_JarUploadedUserSourceInfo_STATUS() to populate field Jar")
+			return eris.Wrap(err, "calling AssignProperties_To_JarUploadedUserSourceInfo_STATUS() to populate field JarUploaded")
 		}
-		destination.Jar = &jar
+		destination.JarUploaded = &jarUploaded
 	} else {
-		destination.Jar = nil
+		destination.JarUploaded = nil
 	}
 
-	// NetCoreZip
-	if info.NetCoreZip != nil {
-		var netCoreZip storage.NetCoreZipUploadedUserSourceInfo_STATUS
-		err := info.NetCoreZip.AssignProperties_To_NetCoreZipUploadedUserSourceInfo_STATUS(&netCoreZip)
+	// NetCoreZipUploaded
+	if info.NetCoreZipUploaded != nil {
+		var netCoreZipUploaded storage.NetCoreZipUploadedUserSourceInfo_STATUS
+		err := info.NetCoreZipUploaded.AssignProperties_To_NetCoreZipUploadedUserSourceInfo_STATUS(&netCoreZipUploaded)
 		if err != nil {
-			return eris.Wrap(err, "calling AssignProperties_To_NetCoreZipUploadedUserSourceInfo_STATUS() to populate field NetCoreZip")
+			return eris.Wrap(err, "calling AssignProperties_To_NetCoreZipUploadedUserSourceInfo_STATUS() to populate field NetCoreZipUploaded")
 		}
-		destination.NetCoreZip = &netCoreZip
+		destination.NetCoreZipUploaded = &netCoreZipUploaded
 	} else {
-		destination.NetCoreZip = nil
+		destination.NetCoreZipUploaded = nil
 	}
 
-	// Source
-	if info.Source != nil {
-		var source storage.SourceUploadedUserSourceInfo_STATUS
-		err := info.Source.AssignProperties_To_SourceUploadedUserSourceInfo_STATUS(&source)
+	// SourceUploaded
+	if info.SourceUploaded != nil {
+		var sourceUploaded storage.SourceUploadedUserSourceInfo_STATUS
+		err := info.SourceUploaded.AssignProperties_To_SourceUploadedUserSourceInfo_STATUS(&sourceUploaded)
 		if err != nil {
-			return eris.Wrap(err, "calling AssignProperties_To_SourceUploadedUserSourceInfo_STATUS() to populate field Source")
+			return eris.Wrap(err, "calling AssignProperties_To_SourceUploadedUserSourceInfo_STATUS() to populate field SourceUploaded")
 		}
-		destination.Source = &source
+		destination.SourceUploaded = &sourceUploaded
 	} else {
-		destination.Source = nil
+		destination.SourceUploaded = nil
 	}
 
-	// War
-	if info.War != nil {
-		var war storage.WarUploadedUserSourceInfo_STATUS
-		err := info.War.AssignProperties_To_WarUploadedUserSourceInfo_STATUS(&war)
+	// WarUploaded
+	if info.WarUploaded != nil {
+		var warUploaded storage.WarUploadedUserSourceInfo_STATUS
+		err := info.WarUploaded.AssignProperties_To_WarUploadedUserSourceInfo_STATUS(&warUploaded)
 		if err != nil {
-			return eris.Wrap(err, "calling AssignProperties_To_WarUploadedUserSourceInfo_STATUS() to populate field War")
+			return eris.Wrap(err, "calling AssignProperties_To_WarUploadedUserSourceInfo_STATUS() to populate field WarUploaded")
 		}
-		destination.War = &war
+		destination.WarUploaded = &warUploaded
 	} else {
-		destination.War = nil
+		destination.WarUploaded = nil
 	}
 
 	// Update the property bag
@@ -3970,39 +3910,6 @@ func (info *CustomContainerUserSourceInfo) AssignProperties_To_CustomContainerUs
 	return nil
 }
 
-// Initialize_From_CustomContainerUserSourceInfo_STATUS populates our CustomContainerUserSourceInfo from the provided source CustomContainerUserSourceInfo_STATUS
-func (info *CustomContainerUserSourceInfo) Initialize_From_CustomContainerUserSourceInfo_STATUS(source *CustomContainerUserSourceInfo_STATUS) error {
-
-	// CustomContainer
-	if source.CustomContainer != nil {
-		var customContainer CustomContainer
-		err := customContainer.Initialize_From_CustomContainer_STATUS(source.CustomContainer)
-		if err != nil {
-			return eris.Wrap(err, "calling Initialize_From_CustomContainer_STATUS() to populate field CustomContainer")
-		}
-		info.CustomContainer = &customContainer
-	} else {
-		info.CustomContainer = nil
-	}
-
-	// RelativePath
-	info.RelativePath = genruntime.ClonePointerToString(source.RelativePath)
-
-	// Type
-	if source.Type != nil {
-		typeVar := genruntime.ToEnum(string(*source.Type), customContainerUserSourceInfo_Type_Values)
-		info.Type = &typeVar
-	} else {
-		info.Type = nil
-	}
-
-	// Version
-	info.Version = genruntime.ClonePointerToString(source.Version)
-
-	// No error
-	return nil
-}
-
 type CustomContainerUserSourceInfo_STATUS struct {
 	// CustomContainer: Custom container payload
 	CustomContainer *CustomContainer_STATUS `json:"customContainer,omitempty"`
@@ -4314,33 +4221,6 @@ func (info *JarUploadedUserSourceInfo) AssignProperties_To_JarUploadedUserSource
 	return nil
 }
 
-// Initialize_From_JarUploadedUserSourceInfo_STATUS populates our JarUploadedUserSourceInfo from the provided source JarUploadedUserSourceInfo_STATUS
-func (info *JarUploadedUserSourceInfo) Initialize_From_JarUploadedUserSourceInfo_STATUS(source *JarUploadedUserSourceInfo_STATUS) error {
-
-	// JvmOptions
-	info.JvmOptions = genruntime.ClonePointerToString(source.JvmOptions)
-
-	// RelativePath
-	info.RelativePath = genruntime.ClonePointerToString(source.RelativePath)
-
-	// RuntimeVersion
-	info.RuntimeVersion = genruntime.ClonePointerToString(source.RuntimeVersion)
-
-	// Type
-	if source.Type != nil {
-		typeVar := genruntime.ToEnum(string(*source.Type), jarUploadedUserSourceInfo_Type_Values)
-		info.Type = &typeVar
-	} else {
-		info.Type = nil
-	}
-
-	// Version
-	info.Version = genruntime.ClonePointerToString(source.Version)
-
-	// No error
-	return nil
-}
-
 type JarUploadedUserSourceInfo_STATUS struct {
 	// JvmOptions: JVM parameter
 	JvmOptions *string `json:"jvmOptions,omitempty"`
@@ -4639,33 +4519,6 @@ func (info *NetCoreZipUploadedUserSourceInfo) AssignProperties_To_NetCoreZipUplo
 	} else {
 		destination.PropertyBag = nil
 	}
-
-	// No error
-	return nil
-}
-
-// Initialize_From_NetCoreZipUploadedUserSourceInfo_STATUS populates our NetCoreZipUploadedUserSourceInfo from the provided source NetCoreZipUploadedUserSourceInfo_STATUS
-func (info *NetCoreZipUploadedUserSourceInfo) Initialize_From_NetCoreZipUploadedUserSourceInfo_STATUS(source *NetCoreZipUploadedUserSourceInfo_STATUS) error {
-
-	// NetCoreMainEntryPath
-	info.NetCoreMainEntryPath = genruntime.ClonePointerToString(source.NetCoreMainEntryPath)
-
-	// RelativePath
-	info.RelativePath = genruntime.ClonePointerToString(source.RelativePath)
-
-	// RuntimeVersion
-	info.RuntimeVersion = genruntime.ClonePointerToString(source.RuntimeVersion)
-
-	// Type
-	if source.Type != nil {
-		typeVar := genruntime.ToEnum(string(*source.Type), netCoreZipUploadedUserSourceInfo_Type_Values)
-		info.Type = &typeVar
-	} else {
-		info.Type = nil
-	}
-
-	// Version
-	info.Version = genruntime.ClonePointerToString(source.Version)
 
 	// No error
 	return nil
@@ -5631,33 +5484,6 @@ func (info *SourceUploadedUserSourceInfo) AssignProperties_To_SourceUploadedUser
 	return nil
 }
 
-// Initialize_From_SourceUploadedUserSourceInfo_STATUS populates our SourceUploadedUserSourceInfo from the provided source SourceUploadedUserSourceInfo_STATUS
-func (info *SourceUploadedUserSourceInfo) Initialize_From_SourceUploadedUserSourceInfo_STATUS(source *SourceUploadedUserSourceInfo_STATUS) error {
-
-	// ArtifactSelector
-	info.ArtifactSelector = genruntime.ClonePointerToString(source.ArtifactSelector)
-
-	// RelativePath
-	info.RelativePath = genruntime.ClonePointerToString(source.RelativePath)
-
-	// RuntimeVersion
-	info.RuntimeVersion = genruntime.ClonePointerToString(source.RuntimeVersion)
-
-	// Type
-	if source.Type != nil {
-		typeVar := genruntime.ToEnum(string(*source.Type), sourceUploadedUserSourceInfo_Type_Values)
-		info.Type = &typeVar
-	} else {
-		info.Type = nil
-	}
-
-	// Version
-	info.Version = genruntime.ClonePointerToString(source.Version)
-
-	// No error
-	return nil
-}
-
 type SourceUploadedUserSourceInfo_STATUS struct {
 	// ArtifactSelector: Selector for the artifact to be used for the deployment for multi-module projects. This should be
 	// the relative path to the target module/project.
@@ -5978,36 +5804,6 @@ func (info *WarUploadedUserSourceInfo) AssignProperties_To_WarUploadedUserSource
 	} else {
 		destination.PropertyBag = nil
 	}
-
-	// No error
-	return nil
-}
-
-// Initialize_From_WarUploadedUserSourceInfo_STATUS populates our WarUploadedUserSourceInfo from the provided source WarUploadedUserSourceInfo_STATUS
-func (info *WarUploadedUserSourceInfo) Initialize_From_WarUploadedUserSourceInfo_STATUS(source *WarUploadedUserSourceInfo_STATUS) error {
-
-	// JvmOptions
-	info.JvmOptions = genruntime.ClonePointerToString(source.JvmOptions)
-
-	// RelativePath
-	info.RelativePath = genruntime.ClonePointerToString(source.RelativePath)
-
-	// RuntimeVersion
-	info.RuntimeVersion = genruntime.ClonePointerToString(source.RuntimeVersion)
-
-	// ServerVersion
-	info.ServerVersion = genruntime.ClonePointerToString(source.ServerVersion)
-
-	// Type
-	if source.Type != nil {
-		typeVar := genruntime.ToEnum(string(*source.Type), warUploadedUserSourceInfo_Type_Values)
-		info.Type = &typeVar
-	} else {
-		info.Type = nil
-	}
-
-	// Version
-	info.Version = genruntime.ClonePointerToString(source.Version)
 
 	// No error
 	return nil
@@ -6375,40 +6171,6 @@ func (container *CustomContainer) AssignProperties_To_CustomContainer(destinatio
 	} else {
 		destination.PropertyBag = nil
 	}
-
-	// No error
-	return nil
-}
-
-// Initialize_From_CustomContainer_STATUS populates our CustomContainer from the provided source CustomContainer_STATUS
-func (container *CustomContainer) Initialize_From_CustomContainer_STATUS(source *CustomContainer_STATUS) error {
-
-	// Args
-	container.Args = genruntime.CloneSliceOfString(source.Args)
-
-	// Command
-	container.Command = genruntime.CloneSliceOfString(source.Command)
-
-	// ContainerImage
-	container.ContainerImage = genruntime.ClonePointerToString(source.ContainerImage)
-
-	// ImageRegistryCredential
-	if source.ImageRegistryCredential != nil {
-		var imageRegistryCredential ImageRegistryCredential
-		err := imageRegistryCredential.Initialize_From_ImageRegistryCredential_STATUS(source.ImageRegistryCredential)
-		if err != nil {
-			return eris.Wrap(err, "calling Initialize_From_ImageRegistryCredential_STATUS() to populate field ImageRegistryCredential")
-		}
-		container.ImageRegistryCredential = &imageRegistryCredential
-	} else {
-		container.ImageRegistryCredential = nil
-	}
-
-	// LanguageFramework
-	container.LanguageFramework = genruntime.ClonePointerToString(source.LanguageFramework)
-
-	// Server
-	container.Server = genruntime.ClonePointerToString(source.Server)
 
 	// No error
 	return nil
@@ -7668,16 +7430,6 @@ func (credential *ImageRegistryCredential) AssignProperties_To_ImageRegistryCred
 	} else {
 		destination.PropertyBag = nil
 	}
-
-	// No error
-	return nil
-}
-
-// Initialize_From_ImageRegistryCredential_STATUS populates our ImageRegistryCredential from the provided source ImageRegistryCredential_STATUS
-func (credential *ImageRegistryCredential) Initialize_From_ImageRegistryCredential_STATUS(source *ImageRegistryCredential_STATUS) error {
-
-	// Username
-	credential.Username = genruntime.ClonePointerToString(source.Username)
 
 	// No error
 	return nil

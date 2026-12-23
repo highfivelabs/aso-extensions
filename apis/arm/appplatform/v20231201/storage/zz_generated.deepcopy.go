@@ -6717,18 +6717,18 @@ func (in *UserSourceInfo_STATUS) DeepCopyInto(out *UserSourceInfo_STATUS) {
 		*out = new(BuildResultUserSourceInfo_STATUS)
 		(*in).DeepCopyInto(*out)
 	}
-	if in.Container != nil {
-		in, out := &in.Container, &out.Container
+	if in.CustomContainer != nil {
+		in, out := &in.CustomContainer, &out.CustomContainer
 		*out = new(CustomContainerUserSourceInfo_STATUS)
 		(*in).DeepCopyInto(*out)
 	}
-	if in.Jar != nil {
-		in, out := &in.Jar, &out.Jar
+	if in.JarUploaded != nil {
+		in, out := &in.JarUploaded, &out.JarUploaded
 		*out = new(JarUploadedUserSourceInfo_STATUS)
 		(*in).DeepCopyInto(*out)
 	}
-	if in.NetCoreZip != nil {
-		in, out := &in.NetCoreZip, &out.NetCoreZip
+	if in.NetCoreZipUploaded != nil {
+		in, out := &in.NetCoreZipUploaded, &out.NetCoreZipUploaded
 		*out = new(NetCoreZipUploadedUserSourceInfo_STATUS)
 		(*in).DeepCopyInto(*out)
 	}
@@ -6739,13 +6739,13 @@ func (in *UserSourceInfo_STATUS) DeepCopyInto(out *UserSourceInfo_STATUS) {
 			(*out)[key] = val
 		}
 	}
-	if in.Source != nil {
-		in, out := &in.Source, &out.Source
+	if in.SourceUploaded != nil {
+		in, out := &in.SourceUploaded, &out.SourceUploaded
 		*out = new(SourceUploadedUserSourceInfo_STATUS)
 		(*in).DeepCopyInto(*out)
 	}
-	if in.War != nil {
-		in, out := &in.War, &out.War
+	if in.WarUploaded != nil {
+		in, out := &in.WarUploaded, &out.WarUploaded
 		*out = new(WarUploadedUserSourceInfo_STATUS)
 		(*in).DeepCopyInto(*out)
 	}
