@@ -167,3 +167,4 @@ specification/edge
 specification/discovery
 specification/azureresiliencemanagement
 specification/managednetworkfabric
+specification/networkcloud
