@@ -3,11 +3,11 @@
 # (docs/plan.md f162). Owned by a resource group and our Organization.
 typeFilters:
   - action: include
-    group: agentplatform
+    group: kore
     version: v20260701preview
     because: the newest version with these resources, which no stable version has (docs/plan.md f162)
   - action: prune
-    group: agentplatform
+    group: kore
     because: every other version is left alone
 groupModelConfiguration:
   2026-07-01-preview:
