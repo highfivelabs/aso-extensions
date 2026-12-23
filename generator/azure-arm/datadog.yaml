@@ -53,6 +53,8 @@ groupModelConfiguration:
       $exportAs: MonitorsTagRule
       $supportedFrom: v0.1.0
     DatadogOrganizationProperties:
+      Id:
+        $referenceType: simple # an organization's ID in Datadog, not an ARM ID
       EnterpriseAppId:
         $referenceType: simple # an enterprise application's ID in Microsoft Entra
       LinkingAuthCode:
