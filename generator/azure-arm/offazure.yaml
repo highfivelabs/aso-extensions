@@ -13,6 +13,18 @@ typeFilters:
 typeTransformers:
   - group: offazure
     version: v20230606
+    name: SiteProperties
+    property: ProvisioningState
+    remove: true
+    because: set by Azure; should be marked readOnly
+  - group: offazure
+    version: v20230606
+    name: ImportSiteProperties
+    property: ProvisioningState
+    remove: true
+    because: set by Azure; should be marked readOnly
+  - group: offazure
+    version: v20230606
     name: HypervHostProperties
     property: ProvisioningState
     remove: true
