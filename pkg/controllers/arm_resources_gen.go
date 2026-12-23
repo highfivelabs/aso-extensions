@@ -305,6 +305,9 @@ import (
 	edge_v20260315s "github.com/highfivelabs/aso-extensions/apis/arm/edge/v20260315/storage"
 	edge_v20260601 "github.com/highfivelabs/aso-extensions/apis/arm/edge/v20260601"
 	edge_v20260601s "github.com/highfivelabs/aso-extensions/apis/arm/edge/v20260601/storage"
+	edgeactions_customizations "github.com/highfivelabs/aso-extensions/apis/arm/edgeactions/customizations"
+	edgeactions_v20261001 "github.com/highfivelabs/aso-extensions/apis/arm/edgeactions/v20261001"
+	edgeactions_v20261001s "github.com/highfivelabs/aso-extensions/apis/arm/edgeactions/v20261001/storage"
 	edgeorder_customizations "github.com/highfivelabs/aso-extensions/apis/arm/edgeorder/customizations"
 	edgeorder_v20240201 "github.com/highfivelabs/aso-extensions/apis/arm/edgeorder/v20240201"
 	edgeorder_v20240201s "github.com/highfivelabs/aso-extensions/apis/arm/edgeorder/v20240201/storage"
@@ -939,6 +942,76 @@ func getKnownStorageTypes() []*registration.StorageType {
 	result = append(result, &registration.StorageType{Obj: new(apimanagement_v20240501.ProductGroupLink)})
 	result = append(result, &registration.StorageType{Obj: new(apimanagement_v20240501.ProductTag)})
 	result = append(result, &registration.StorageType{Obj: new(apimanagement_v20240501.ProductWiki)})
+	result = append(result, &registration.StorageType{Obj: new(apimanagement_v20240501.ServiceApisIssue)})
+	result = append(result, &registration.StorageType{Obj: new(apimanagement_v20240501.ServiceApisIssuesAttachment)})
+	result = append(result, &registration.StorageType{Obj: new(apimanagement_v20240501.ServiceApisIssuesComment)})
+	result = append(result, &registration.StorageType{Obj: new(apimanagement_v20240501.ServiceContentType)})
+	result = append(result, &registration.StorageType{Obj: new(apimanagement_v20240501.ServiceContentTypesContentItem)})
+	result = append(result, &registration.StorageType{
+		Obj: new(apimanagement_v20240501.ServicePortalconfig),
+		Indexes: []registration.Index{
+			{
+				Key:  ".spec.delegation.validationKey",
+				Func: indexApimanagementServicePortalconfigValidationKey,
+			},
+		},
+		Watches: []registration.Watch{
+			{
+				Type: &v1.Secret{},
+				MakeEventHandler: watchSecretsFactory(
+					[]string{
+						".spec.delegation.validationKey",
+					},
+					&apimanagement_v20240501.ServicePortalconfigList{}),
+			},
+		},
+	})
+	result = append(result, &registration.StorageType{
+		Obj: new(apimanagement_v20240501.ServicePortalsettingsDelegation),
+		Indexes: []registration.Index{
+			{
+				Key:  ".spec.validationKey",
+				Func: indexApimanagementServicePortalsettingsDelegationValidationKey,
+			},
+		},
+		Watches: []registration.Watch{
+			{
+				Type: &v1.Secret{},
+				MakeEventHandler: watchSecretsFactory(
+					[]string{
+						".spec.validationKey",
+					},
+					&apimanagement_v20240501.ServicePortalsettingsDelegationList{}),
+			},
+		},
+	})
+	result = append(result, &registration.StorageType{Obj: new(apimanagement_v20240501.ServicePortalsettingsSignin)})
+	result = append(result, &registration.StorageType{Obj: new(apimanagement_v20240501.ServicePortalsettingsSignup)})
+	result = append(result, &registration.StorageType{Obj: new(apimanagement_v20240501.ServiceTemplate)})
+	result = append(result, &registration.StorageType{
+		Obj: new(apimanagement_v20240501.ServiceTenant),
+		Indexes: []registration.Index{
+			{
+				Key:  ".spec.primaryKey",
+				Func: indexApimanagementServiceTenantPrimaryKey,
+			},
+			{
+				Key:  ".spec.secondaryKey",
+				Func: indexApimanagementServiceTenantSecondaryKey,
+			},
+		},
+		Watches: []registration.Watch{
+			{
+				Type: &v1.Secret{},
+				MakeEventHandler: watchSecretsFactory(
+					[]string{
+						".spec.primaryKey",
+						".spec.secondaryKey",
+					},
+					&apimanagement_v20240501.ServiceTenantList{}),
+			},
+		},
+	})
 	result = append(result, &registration.StorageType{Obj: new(apimanagement_v20240501.Tag)})
 	result = append(result, &registration.StorageType{Obj: new(apimanagement_v20240501.TagApiLink)})
 	result = append(result, &registration.StorageType{Obj: new(apimanagement_v20240501.TagOperationLink)})
@@ -1531,6 +1604,7 @@ func getKnownStorageTypes() []*registration.StorageType {
 		},
 	})
 	result = append(result, &registration.StorageType{Obj: new(app_v20260701.ContainerAppsPrivateEndpointConnection)})
+	result = append(result, &registration.StorageType{Obj: new(app_v20260701.ManagedEnvironmentsDaprComponentsResiliencyPolicy)})
 	result = append(result, &registration.StorageType{Obj: new(app_v20260701.ManagedEnvironmentsDotNetComponent)})
 	result = append(result, &registration.StorageType{Obj: new(app_v20260701.SandboxGroup)})
 	result = append(result, &registration.StorageType{Obj: new(app_v20260701.SandboxGroupsVnetConnection)})
@@ -1666,7 +1740,7 @@ func getKnownStorageTypes() []*registration.StorageType {
 				Func: indexAppplatformSpringAppsDeploymentEnvironmentVariablesFromSecret,
 			},
 			{
-				Key:  ".spec.properties.source.customContainerUserSourceInfo.customContainer.imageRegistryCredential.password",
+				Key:  ".spec.properties.source.container.customContainer.imageRegistryCredential.password",
 				Func: indexAppplatformSpringAppsDeploymentPassword,
 			},
 		},
@@ -1676,7 +1750,7 @@ func getKnownStorageTypes() []*registration.StorageType {
 				MakeEventHandler: watchSecretsFactory(
 					[]string{
 						".spec.properties.deploymentSettings.environmentVariablesFromSecret",
-						".spec.properties.source.customContainerUserSourceInfo.customContainer.imageRegistryCredential.password",
+						".spec.properties.source.container.customContainer.imageRegistryCredential.password",
 					},
 					&appplatform_v20231201.SpringAppsDeploymentList{}),
 			},
@@ -2043,7 +2117,27 @@ func getKnownStorageTypes() []*registration.StorageType {
 			},
 		},
 	})
+	result = append(result, &registration.StorageType{Obj: new(automation_v20241023.AutomationAccountsNodeConfiguration)})
 	result = append(result, &registration.StorageType{Obj: new(automation_v20241023.AutomationAccountsPrivateEndpointConnection)})
+	result = append(result, &registration.StorageType{
+		Obj: new(automation_v20241023.AutomationAccountsPython2Package),
+		Indexes: []registration.Index{
+			{
+				Key:  ".spec.contentLink.uriFromSecret",
+				Func: indexAutomationAutomationAccountsPython2PackageUriFromSecret,
+			},
+		},
+		Watches: []registration.Watch{
+			{
+				Type: &v1.Secret{},
+				MakeEventHandler: watchSecretsFactory(
+					[]string{
+						".spec.contentLink.uriFromSecret",
+					},
+					&automation_v20241023.AutomationAccountsPython2PackageList{}),
+			},
+		},
+	})
 	result = append(result, &registration.StorageType{
 		Obj: new(automation_v20241023.AutomationAccountsPython3Package),
 		Indexes: []registration.Index{
@@ -3196,6 +3290,7 @@ func getKnownStorageTypes() []*registration.StorageType {
 	result = append(result, &registration.StorageType{Obj: new(compute_v20260303.GalleriesScript)})
 	result = append(result, &registration.StorageType{Obj: new(compute_v20260303.GalleriesScriptsVersion)})
 	result = append(result, &registration.StorageType{Obj: new(compute_v20260303.Gallery)})
+	result = append(result, &registration.StorageType{Obj: new(compute_v20260401.InterconnectBlock)})
 	result = append(result, &registration.StorageType{
 		Obj: new(compute_v20260401.VirtualMachineScaleSetsVirtualMachinesDiagnosticRunCommand),
 		Indexes: []registration.Index{
@@ -5032,6 +5127,30 @@ func getKnownStorageTypes() []*registration.StorageType {
 			},
 		},
 	})
+	result = append(result, &registration.StorageType{
+		Obj: new(dbforpostgresql_v20250801.FlexibleServersMigration),
+		Indexes: []registration.Index{
+			{
+				Key:  ".spec.secretParameters.adminCredentials.sourceServerPassword",
+				Func: indexDbforpostgresqlFlexibleServersMigrationSourceServerPassword,
+			},
+			{
+				Key:  ".spec.secretParameters.adminCredentials.targetServerPassword",
+				Func: indexDbforpostgresqlFlexibleServersMigrationTargetServerPassword,
+			},
+		},
+		Watches: []registration.Watch{
+			{
+				Type: &v1.Secret{},
+				MakeEventHandler: watchSecretsFactory(
+					[]string{
+						".spec.secretParameters.adminCredentials.sourceServerPassword",
+						".spec.secretParameters.adminCredentials.targetServerPassword",
+					},
+					&dbforpostgresql_v20250801.FlexibleServersMigrationList{}),
+			},
+		},
+	})
 	result = append(result, &registration.StorageType{Obj: new(dbforpostgresql_v20250801.FlexibleServersPrivateEndpointConnection)})
 	result = append(result, &registration.StorageType{Obj: new(delegatednetwork_v20210315.Controller)})
 	result = append(result, &registration.StorageType{Obj: new(delegatednetwork_v20210315.DelegatedSubnet)})
@@ -5499,6 +5618,9 @@ func getKnownStorageTypes() []*registration.StorageType {
 	result = append(result, &registration.StorageType{Obj: new(edge_v20260601.TargetsSolution)})
 	result = append(result, &registration.StorageType{Obj: new(edge_v20260601.TargetsSolutionsInstance)})
 	result = append(result, &registration.StorageType{Obj: new(edge_v20260601.TargetsSolutionsVersion)})
+	result = append(result, &registration.StorageType{Obj: new(edgeactions_v20261001.EdgeAction)})
+	result = append(result, &registration.StorageType{Obj: new(edgeactions_v20261001.EdgeActionsExecutionFilter)})
+	result = append(result, &registration.StorageType{Obj: new(edgeactions_v20261001.EdgeActionsVersion)})
 	result = append(result, &registration.StorageType{Obj: new(edgeorder_v20240201.Address)})
 	result = append(result, &registration.StorageType{Obj: new(edgeorder_v20240201.OrderItem)})
 	result = append(result, &registration.StorageType{Obj: new(elastic_v20250601.Monitor)})
@@ -9693,6 +9815,17 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(apimanagement_v20240501.ProductGroupLink)},
 		&registration.KnownType{Obj: new(apimanagement_v20240501.ProductTag)},
 		&registration.KnownType{Obj: new(apimanagement_v20240501.ProductWiki)},
+		&registration.KnownType{Obj: new(apimanagement_v20240501.ServiceApisIssue)},
+		&registration.KnownType{Obj: new(apimanagement_v20240501.ServiceApisIssuesAttachment)},
+		&registration.KnownType{Obj: new(apimanagement_v20240501.ServiceApisIssuesComment)},
+		&registration.KnownType{Obj: new(apimanagement_v20240501.ServiceContentType)},
+		&registration.KnownType{Obj: new(apimanagement_v20240501.ServiceContentTypesContentItem)},
+		&registration.KnownType{Obj: new(apimanagement_v20240501.ServicePortalconfig)},
+		&registration.KnownType{Obj: new(apimanagement_v20240501.ServicePortalsettingsDelegation)},
+		&registration.KnownType{Obj: new(apimanagement_v20240501.ServicePortalsettingsSignin)},
+		&registration.KnownType{Obj: new(apimanagement_v20240501.ServicePortalsettingsSignup)},
+		&registration.KnownType{Obj: new(apimanagement_v20240501.ServiceTemplate)},
+		&registration.KnownType{Obj: new(apimanagement_v20240501.ServiceTenant)},
 		&registration.KnownType{Obj: new(apimanagement_v20240501.Tag)},
 		&registration.KnownType{Obj: new(apimanagement_v20240501.TagApiLink)},
 		&registration.KnownType{Obj: new(apimanagement_v20240501.TagOperationLink)},
@@ -9751,6 +9884,17 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(apimanagement_v20240501s.ProductGroupLink)},
 		&registration.KnownType{Obj: new(apimanagement_v20240501s.ProductTag)},
 		&registration.KnownType{Obj: new(apimanagement_v20240501s.ProductWiki)},
+		&registration.KnownType{Obj: new(apimanagement_v20240501s.ServiceApisIssue)},
+		&registration.KnownType{Obj: new(apimanagement_v20240501s.ServiceApisIssuesAttachment)},
+		&registration.KnownType{Obj: new(apimanagement_v20240501s.ServiceApisIssuesComment)},
+		&registration.KnownType{Obj: new(apimanagement_v20240501s.ServiceContentType)},
+		&registration.KnownType{Obj: new(apimanagement_v20240501s.ServiceContentTypesContentItem)},
+		&registration.KnownType{Obj: new(apimanagement_v20240501s.ServicePortalconfig)},
+		&registration.KnownType{Obj: new(apimanagement_v20240501s.ServicePortalsettingsDelegation)},
+		&registration.KnownType{Obj: new(apimanagement_v20240501s.ServicePortalsettingsSignin)},
+		&registration.KnownType{Obj: new(apimanagement_v20240501s.ServicePortalsettingsSignup)},
+		&registration.KnownType{Obj: new(apimanagement_v20240501s.ServiceTemplate)},
+		&registration.KnownType{Obj: new(apimanagement_v20240501s.ServiceTenant)},
 		&registration.KnownType{Obj: new(apimanagement_v20240501s.Tag)},
 		&registration.KnownType{Obj: new(apimanagement_v20240501s.TagApiLink)},
 		&registration.KnownType{Obj: new(apimanagement_v20240501s.TagOperationLink)},
@@ -9845,6 +9989,7 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(app_v20260701.AgentsConnector)},
 		&registration.KnownType{Obj: new(app_v20260701.ContainerApp)},
 		&registration.KnownType{Obj: new(app_v20260701.ContainerAppsPrivateEndpointConnection)},
+		&registration.KnownType{Obj: new(app_v20260701.ManagedEnvironmentsDaprComponentsResiliencyPolicy)},
 		&registration.KnownType{Obj: new(app_v20260701.ManagedEnvironmentsDotNetComponent)},
 		&registration.KnownType{Obj: new(app_v20260701.SandboxGroup)},
 		&registration.KnownType{Obj: new(app_v20260701.SandboxGroupsVnetConnection)})
@@ -9854,6 +9999,7 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(app_v20260701s.AgentsConnector)},
 		&registration.KnownType{Obj: new(app_v20260701s.ContainerApp)},
 		&registration.KnownType{Obj: new(app_v20260701s.ContainerAppsPrivateEndpointConnection)},
+		&registration.KnownType{Obj: new(app_v20260701s.ManagedEnvironmentsDaprComponentsResiliencyPolicy)},
 		&registration.KnownType{Obj: new(app_v20260701s.ManagedEnvironmentsDotNetComponent)},
 		&registration.KnownType{Obj: new(app_v20260701s.SandboxGroup)},
 		&registration.KnownType{Obj: new(app_v20260701s.SandboxGroupsVnetConnection)})
@@ -10001,7 +10147,9 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(automation_v20241023.AutomationAccountsHybridRunbookWorkerGroup)},
 		&registration.KnownType{Obj: new(automation_v20241023.AutomationAccountsJobSchedule)},
 		&registration.KnownType{Obj: new(automation_v20241023.AutomationAccountsModule)},
+		&registration.KnownType{Obj: new(automation_v20241023.AutomationAccountsNodeConfiguration)},
 		&registration.KnownType{Obj: new(automation_v20241023.AutomationAccountsPrivateEndpointConnection)},
+		&registration.KnownType{Obj: new(automation_v20241023.AutomationAccountsPython2Package)},
 		&registration.KnownType{Obj: new(automation_v20241023.AutomationAccountsPython3Package)},
 		&registration.KnownType{Obj: new(automation_v20241023.AutomationAccountsRunbook)},
 		&registration.KnownType{Obj: new(automation_v20241023.AutomationAccountsRuntimeEnvironment)},
@@ -10024,7 +10172,9 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(automation_v20241023s.AutomationAccountsHybridRunbookWorkerGroup)},
 		&registration.KnownType{Obj: new(automation_v20241023s.AutomationAccountsJobSchedule)},
 		&registration.KnownType{Obj: new(automation_v20241023s.AutomationAccountsModule)},
+		&registration.KnownType{Obj: new(automation_v20241023s.AutomationAccountsNodeConfiguration)},
 		&registration.KnownType{Obj: new(automation_v20241023s.AutomationAccountsPrivateEndpointConnection)},
+		&registration.KnownType{Obj: new(automation_v20241023s.AutomationAccountsPython2Package)},
 		&registration.KnownType{Obj: new(automation_v20241023s.AutomationAccountsPython3Package)},
 		&registration.KnownType{Obj: new(automation_v20241023s.AutomationAccountsRunbook)},
 		&registration.KnownType{Obj: new(automation_v20241023s.AutomationAccountsRuntimeEnvironment)},
@@ -10417,11 +10567,13 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(compute_v20260303s.Gallery)})
 	result = append(
 		result,
+		&registration.KnownType{Obj: new(compute_v20260401.InterconnectBlock)},
 		&registration.KnownType{Obj: new(compute_v20260401.VirtualMachineScaleSetsVirtualMachinesDiagnosticRunCommand)},
 		&registration.KnownType{Obj: new(compute_v20260401.VirtualMachineScaleSetsVirtualMachinesRunCommand)},
 		&registration.KnownType{Obj: new(compute_v20260401.VirtualMachinesDiagnosticRunCommand)})
 	result = append(
 		result,
+		&registration.KnownType{Obj: new(compute_v20260401s.InterconnectBlock)},
 		&registration.KnownType{Obj: new(compute_v20260401s.VirtualMachineScaleSetsVirtualMachinesDiagnosticRunCommand)},
 		&registration.KnownType{Obj: new(compute_v20260401s.VirtualMachineScaleSetsVirtualMachinesRunCommand)},
 		&registration.KnownType{Obj: new(compute_v20260401s.VirtualMachinesDiagnosticRunCommand)})
@@ -10837,8 +10989,8 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(dbforpostgresql_v20221108s.ServerGroupsv2NodeConfiguration)},
 		&registration.KnownType{Obj: new(dbforpostgresql_v20221108s.ServerGroupsv2PrivateEndpointConnection)},
 		&registration.KnownType{Obj: new(dbforpostgresql_v20221108s.ServerGroupsv2Role)})
-	result = append(result, &registration.KnownType{Obj: new(dbforpostgresql_v20250801.FlexibleServersPrivateEndpointConnection)})
-	result = append(result, &registration.KnownType{Obj: new(dbforpostgresql_v20250801s.FlexibleServersPrivateEndpointConnection)})
+	result = append(result, &registration.KnownType{Obj: new(dbforpostgresql_v20250801.FlexibleServersMigration)}, &registration.KnownType{Obj: new(dbforpostgresql_v20250801.FlexibleServersPrivateEndpointConnection)})
+	result = append(result, &registration.KnownType{Obj: new(dbforpostgresql_v20250801s.FlexibleServersMigration)}, &registration.KnownType{Obj: new(dbforpostgresql_v20250801s.FlexibleServersPrivateEndpointConnection)})
 	result = append(
 		result,
 		&registration.KnownType{Obj: new(delegatednetwork_v20210315.Controller)},
@@ -11187,6 +11339,16 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(edge_v20260601s.TargetsSolution)},
 		&registration.KnownType{Obj: new(edge_v20260601s.TargetsSolutionsInstance)},
 		&registration.KnownType{Obj: new(edge_v20260601s.TargetsSolutionsVersion)})
+	result = append(
+		result,
+		&registration.KnownType{Obj: new(edgeactions_v20261001.EdgeAction)},
+		&registration.KnownType{Obj: new(edgeactions_v20261001.EdgeActionsExecutionFilter)},
+		&registration.KnownType{Obj: new(edgeactions_v20261001.EdgeActionsVersion)})
+	result = append(
+		result,
+		&registration.KnownType{Obj: new(edgeactions_v20261001s.EdgeAction)},
+		&registration.KnownType{Obj: new(edgeactions_v20261001s.EdgeActionsExecutionFilter)},
+		&registration.KnownType{Obj: new(edgeactions_v20261001s.EdgeActionsVersion)})
 	result = append(result, &registration.KnownType{Obj: new(edgeorder_v20240201.Address)}, &registration.KnownType{Obj: new(edgeorder_v20240201.OrderItem)})
 	result = append(result, &registration.KnownType{Obj: new(edgeorder_v20240201s.Address)}, &registration.KnownType{Obj: new(edgeorder_v20240201s.OrderItem)})
 	result = append(
@@ -13196,6 +13358,8 @@ func createScheme() *runtime.Scheme {
 	_ = edge_v20260315s.AddToScheme(scheme)
 	_ = edge_v20260601.AddToScheme(scheme)
 	_ = edge_v20260601s.AddToScheme(scheme)
+	_ = edgeactions_v20261001.AddToScheme(scheme)
+	_ = edgeactions_v20261001s.AddToScheme(scheme)
 	_ = edgeorder_v20240201.AddToScheme(scheme)
 	_ = edgeorder_v20240201s.AddToScheme(scheme)
 	_ = elastic_v20250601.AddToScheme(scheme)
@@ -13550,6 +13714,17 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &apimanagement_customizations.ProductGroupLinkExtension{})
 	result = append(result, &apimanagement_customizations.ProductTagExtension{})
 	result = append(result, &apimanagement_customizations.ProductWikiExtension{})
+	result = append(result, &apimanagement_customizations.ServiceApisIssueExtension{})
+	result = append(result, &apimanagement_customizations.ServiceApisIssuesAttachmentExtension{})
+	result = append(result, &apimanagement_customizations.ServiceApisIssuesCommentExtension{})
+	result = append(result, &apimanagement_customizations.ServiceContentTypeExtension{})
+	result = append(result, &apimanagement_customizations.ServiceContentTypesContentItemExtension{})
+	result = append(result, &apimanagement_customizations.ServicePortalconfigExtension{})
+	result = append(result, &apimanagement_customizations.ServicePortalsettingsDelegationExtension{})
+	result = append(result, &apimanagement_customizations.ServicePortalsettingsSigninExtension{})
+	result = append(result, &apimanagement_customizations.ServicePortalsettingsSignupExtension{})
+	result = append(result, &apimanagement_customizations.ServiceTemplateExtension{})
+	result = append(result, &apimanagement_customizations.ServiceTenantExtension{})
 	result = append(result, &apimanagement_customizations.TagApiLinkExtension{})
 	result = append(result, &apimanagement_customizations.TagExtension{})
 	result = append(result, &apimanagement_customizations.TagOperationLinkExtension{})
@@ -13594,6 +13769,7 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &app_customizations.ManagedEnvironmentExtension{})
 	result = append(result, &app_customizations.ManagedEnvironmentsCertificateExtension{})
 	result = append(result, &app_customizations.ManagedEnvironmentsDaprComponentExtension{})
+	result = append(result, &app_customizations.ManagedEnvironmentsDaprComponentsResiliencyPolicyExtension{})
 	result = append(result, &app_customizations.ManagedEnvironmentsDaprSubscriptionExtension{})
 	result = append(result, &app_customizations.ManagedEnvironmentsDotNetComponentExtension{})
 	result = append(result, &app_customizations.ManagedEnvironmentsHttpRouteConfigExtension{})
@@ -13667,8 +13843,10 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &automation_customizations.AutomationAccountsHybridRunbookWorkerGroupExtension{})
 	result = append(result, &automation_customizations.AutomationAccountsJobScheduleExtension{})
 	result = append(result, &automation_customizations.AutomationAccountsModuleExtension{})
+	result = append(result, &automation_customizations.AutomationAccountsNodeConfigurationExtension{})
 	result = append(result, &automation_customizations.AutomationAccountsPowerShell72ModuleExtension{})
 	result = append(result, &automation_customizations.AutomationAccountsPrivateEndpointConnectionExtension{})
+	result = append(result, &automation_customizations.AutomationAccountsPython2PackageExtension{})
 	result = append(result, &automation_customizations.AutomationAccountsPython3PackageExtension{})
 	result = append(result, &automation_customizations.AutomationAccountsRunbookExtension{})
 	result = append(result, &automation_customizations.AutomationAccountsRuntimeEnvironmentExtension{})
@@ -13831,6 +14009,7 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &compute_customizations.GalleryExtension{})
 	result = append(result, &compute_customizations.HostGroupExtension{})
 	result = append(result, &compute_customizations.HostGroupsHostExtension{})
+	result = append(result, &compute_customizations.InterconnectBlockExtension{})
 	result = append(result, &compute_customizations.ProximityPlacementGroupExtension{})
 	result = append(result, &compute_customizations.RestorePointCollectionExtension{})
 	result = append(result, &compute_customizations.RestorePointCollectionsRestorePointExtension{})
@@ -14008,6 +14187,7 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &datashare_customizations.AccountsSharesSynchronizationSettingExtension{})
 	result = append(result, &dbformysql_customizations.FlexibleServersAdvancedThreatProtectionSettingExtension{})
 	result = append(result, &dbformysql_customizations.FlexibleServersPrivateEndpointConnectionExtension{})
+	result = append(result, &dbforpostgresql_customizations.FlexibleServersMigrationExtension{})
 	result = append(result, &dbforpostgresql_customizations.FlexibleServersPrivateEndpointConnectionExtension{})
 	result = append(result, &dbforpostgresql_customizations.ServerGroupsv2CoordinatorConfigurationExtension{})
 	result = append(result, &dbforpostgresql_customizations.ServerGroupsv2Extension{})
@@ -14161,6 +14341,9 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &edge_customizations.TargetsSolutionExtension{})
 	result = append(result, &edge_customizations.TargetsSolutionsInstanceExtension{})
 	result = append(result, &edge_customizations.TargetsSolutionsVersionExtension{})
+	result = append(result, &edgeactions_customizations.EdgeActionExtension{})
+	result = append(result, &edgeactions_customizations.EdgeActionsExecutionFilterExtension{})
+	result = append(result, &edgeactions_customizations.EdgeActionsVersionExtension{})
 	result = append(result, &edgeorder_customizations.AddressExtension{})
 	result = append(result, &edgeorder_customizations.OrderItemExtension{})
 	result = append(result, &elastic_customizations.MonitorExtension{})
@@ -15401,6 +15584,57 @@ func indexApimanagementOpenIdConnectProviderClientSecret(rawObj client.Object) [
 	return obj.Spec.ClientSecret.Index()
 }
 
+// indexApimanagementServicePortalconfigValidationKey an index function for apimanagement_v20240501.ServicePortalconfig .spec.delegation.validationKey
+func indexApimanagementServicePortalconfigValidationKey(rawObj client.Object) []string {
+	obj, ok := rawObj.(*apimanagement_v20240501.ServicePortalconfig)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Delegation == nil {
+		return nil
+	}
+	if obj.Spec.Delegation.ValidationKey == nil {
+		return nil
+	}
+	return obj.Spec.Delegation.ValidationKey.Index()
+}
+
+// indexApimanagementServicePortalsettingsDelegationValidationKey an index function for apimanagement_v20240501.ServicePortalsettingsDelegation .spec.validationKey
+func indexApimanagementServicePortalsettingsDelegationValidationKey(rawObj client.Object) []string {
+	obj, ok := rawObj.(*apimanagement_v20240501.ServicePortalsettingsDelegation)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.ValidationKey == nil {
+		return nil
+	}
+	return obj.Spec.ValidationKey.Index()
+}
+
+// indexApimanagementServiceTenantPrimaryKey an index function for apimanagement_v20240501.ServiceTenant .spec.primaryKey
+func indexApimanagementServiceTenantPrimaryKey(rawObj client.Object) []string {
+	obj, ok := rawObj.(*apimanagement_v20240501.ServiceTenant)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.PrimaryKey == nil {
+		return nil
+	}
+	return obj.Spec.PrimaryKey.Index()
+}
+
+// indexApimanagementServiceTenantSecondaryKey an index function for apimanagement_v20240501.ServiceTenant .spec.secondaryKey
+func indexApimanagementServiceTenantSecondaryKey(rawObj client.Object) []string {
+	obj, ok := rawObj.(*apimanagement_v20240501.ServiceTenant)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.SecondaryKey == nil {
+		return nil
+	}
+	return obj.Spec.SecondaryKey.Index()
+}
+
 // indexApimanagementWorkspaceBackendPassword an index function for apimanagement_v20240501.WorkspaceBackend .spec.proxy.password
 func indexApimanagementWorkspaceBackendPassword(rawObj client.Object) []string {
 	obj, ok := rawObj.(*apimanagement_v20240501.WorkspaceBackend)
@@ -16146,7 +16380,7 @@ func indexAppplatformSpringAppsDeploymentEnvironmentVariablesFromSecret(rawObj c
 	return obj.Spec.Properties.DeploymentSettings.EnvironmentVariablesFromSecret.Index()
 }
 
-// indexAppplatformSpringAppsDeploymentPassword an index function for appplatform_v20231201.SpringAppsDeployment .spec.properties.source.customContainerUserSourceInfo.customContainer.imageRegistryCredential.password
+// indexAppplatformSpringAppsDeploymentPassword an index function for appplatform_v20231201.SpringAppsDeployment .spec.properties.source.container.customContainer.imageRegistryCredential.password
 func indexAppplatformSpringAppsDeploymentPassword(rawObj client.Object) []string {
 	obj, ok := rawObj.(*appplatform_v20231201.SpringAppsDeployment)
 	if !ok {
@@ -16158,19 +16392,19 @@ func indexAppplatformSpringAppsDeploymentPassword(rawObj client.Object) []string
 	if obj.Spec.Properties.Source == nil {
 		return nil
 	}
-	if obj.Spec.Properties.Source.CustomContainer == nil {
+	if obj.Spec.Properties.Source.Container == nil {
 		return nil
 	}
-	if obj.Spec.Properties.Source.CustomContainer.CustomContainer == nil {
+	if obj.Spec.Properties.Source.Container.CustomContainer == nil {
 		return nil
 	}
-	if obj.Spec.Properties.Source.CustomContainer.CustomContainer.ImageRegistryCredential == nil {
+	if obj.Spec.Properties.Source.Container.CustomContainer.ImageRegistryCredential == nil {
 		return nil
 	}
-	if obj.Spec.Properties.Source.CustomContainer.CustomContainer.ImageRegistryCredential.Password == nil {
+	if obj.Spec.Properties.Source.Container.CustomContainer.ImageRegistryCredential.Password == nil {
 		return nil
 	}
-	return obj.Spec.Properties.Source.CustomContainer.CustomContainer.ImageRegistryCredential.Password.Index()
+	return obj.Spec.Properties.Source.Container.CustomContainer.ImageRegistryCredential.Password.Index()
 }
 
 // indexAppplatformSpringBuildServicesBuildersBuildpackBindingSecrets an index function for appplatform_v20231201.SpringBuildServicesBuildersBuildpackBinding .spec.properties.launchProperties.secrets
@@ -16537,6 +16771,21 @@ func indexAutomationAutomationAccountsModuleUriFromSecret(rawObj client.Object) 
 // indexAutomationAutomationAccountsPowerShell72ModuleUriFromSecret an index function for automation_v20231101.AutomationAccountsPowerShell72Module .spec.contentLink.uriFromSecret
 func indexAutomationAutomationAccountsPowerShell72ModuleUriFromSecret(rawObj client.Object) []string {
 	obj, ok := rawObj.(*automation_v20231101.AutomationAccountsPowerShell72Module)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.ContentLink == nil {
+		return nil
+	}
+	if obj.Spec.ContentLink.UriFromSecret == nil {
+		return nil
+	}
+	return obj.Spec.ContentLink.UriFromSecret.Index()
+}
+
+// indexAutomationAutomationAccountsPython2PackageUriFromSecret an index function for automation_v20241023.AutomationAccountsPython2Package .spec.contentLink.uriFromSecret
+func indexAutomationAutomationAccountsPython2PackageUriFromSecret(rawObj client.Object) []string {
+	obj, ok := rawObj.(*automation_v20241023.AutomationAccountsPython2Package)
 	if !ok {
 		return nil
 	}
@@ -22478,6 +22727,42 @@ func indexDatareplicationReplicationVaultsReplicationExtensionVMwareStorageAccou
 		return nil
 	}
 	return obj.Spec.Properties.CustomProperties.VMware.StorageAccountSasSecretNameFromSecret.Index()
+}
+
+// indexDbforpostgresqlFlexibleServersMigrationSourceServerPassword an index function for dbforpostgresql_v20250801.FlexibleServersMigration .spec.secretParameters.adminCredentials.sourceServerPassword
+func indexDbforpostgresqlFlexibleServersMigrationSourceServerPassword(rawObj client.Object) []string {
+	obj, ok := rawObj.(*dbforpostgresql_v20250801.FlexibleServersMigration)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.SecretParameters == nil {
+		return nil
+	}
+	if obj.Spec.SecretParameters.AdminCredentials == nil {
+		return nil
+	}
+	if obj.Spec.SecretParameters.AdminCredentials.SourceServerPassword == nil {
+		return nil
+	}
+	return obj.Spec.SecretParameters.AdminCredentials.SourceServerPassword.Index()
+}
+
+// indexDbforpostgresqlFlexibleServersMigrationTargetServerPassword an index function for dbforpostgresql_v20250801.FlexibleServersMigration .spec.secretParameters.adminCredentials.targetServerPassword
+func indexDbforpostgresqlFlexibleServersMigrationTargetServerPassword(rawObj client.Object) []string {
+	obj, ok := rawObj.(*dbforpostgresql_v20250801.FlexibleServersMigration)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.SecretParameters == nil {
+		return nil
+	}
+	if obj.Spec.SecretParameters.AdminCredentials == nil {
+		return nil
+	}
+	if obj.Spec.SecretParameters.AdminCredentials.TargetServerPassword == nil {
+		return nil
+	}
+	return obj.Spec.SecretParameters.AdminCredentials.TargetServerPassword.Index()
 }
 
 // indexDbforpostgresqlServerGroupsv2AdministratorLoginPassword an index function for dbforpostgresql_v20221108.ServerGroupsv2 .spec.administratorLoginPassword

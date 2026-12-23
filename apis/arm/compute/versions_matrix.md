@@ -22,8 +22,8 @@
 | AggregatedReplicationState_STATUS                                 |           |           |           | v20260303 |           |
 | AllInstancesDown                                                  |           | v20250401 |           |           |           |
 | AllInstancesDown_STATUS                                           |           | v20250401 |           |           |           |
-| ApiEntityReference                                                |           | v20250401 |           |           |           |
-| ApiEntityReference_STATUS                                         |           | v20250401 |           |           |           |
+| ApiEntityReference                                                |           | v20250401 |           |           | v20260401 |
+| ApiEntityReference_STATUS                                         |           | v20250401 |           |           | v20260401 |
 | ApiErrorBase_STATUS                                               |           | v20250401 |           |           |           |
 | ApiError_STATUS                                                   |           | v20250401 |           |           |           |
 | ApplicationProfile                                                |           | v20250401 |           |           |           |
@@ -249,6 +249,12 @@
 | InstanceViewStatus                                                |           | v20250401 |           |           |           |
 | InstanceViewStatus_Level_STATUS                                   | v20220301 |           |           |           |           |
 | InstanceViewStatus_STATUS                                         | v20220301 | v20250401 |           |           | v20260401 |
+| InterconnectBlock                                                 |           |           |           |           | v20260401 |
+| InterconnectBlockInstanceView_STATUS                              |           |           |           |           | v20260401 |
+| InterconnectBlockProperties                                       |           |           |           |           | v20260401 |
+| InterconnectBlockProperties_STATUS                                |           |           |           |           | v20260401 |
+| InterconnectBlock_STATUS                                          |           |           |           |           | v20260401 |
+| InterconnectBlock_Spec                                            |           |           |           |           | v20260401 |
 | KeyVaultKeyReference                                              |           | v20250401 |           |           |           |
 | KeyVaultKeyReference_STATUS                                       |           | v20250401 |           |           |           |
 | KeyVaultSecretReference                                           |           | v20250401 |           |           |           |
@@ -304,8 +310,8 @@
 | PatchOperationStatus_STATUS                                       |           | v20250401 |           |           |           |
 | PatchSettings                                                     |           | v20250401 |           |           |           |
 | PatchSettings_STATUS                                              |           | v20250401 |           |           |           |
-| Placement                                                         |           | v20250401 |           |           |           |
-| Placement_STATUS                                                  |           | v20250401 |           |           |           |
+| Placement                                                         |           | v20250401 |           |           | v20260401 |
+| Placement_STATUS                                                  |           | v20250401 |           |           | v20260401 |
 | Plan                                                              |           | v20250401 |           |           |           |
 | Plan_STATUS                                                       |           | v20250401 |           |           |           |
 | PlatformAttribute_STATUS                                          |           |           |           | v20260303 |           |
@@ -410,8 +416,8 @@
 | SharingProfile_STATUS                                             |           |           |           | v20260303 |           |
 | SharingState_STATUS                                               |           |           |           | v20260303 |           |
 | SharingStatus_STATUS                                              |           |           |           | v20260303 |           |
-| Sku                                                               |           | v20250401 |           |           |           |
-| Sku_STATUS                                                        |           | v20250401 |           |           |           |
+| Sku                                                               |           | v20250401 |           |           | v20260401 |
+| Sku_STATUS                                                        |           | v20250401 |           |           | v20260401 |
 | SoftDeletePolicy                                                  |           |           |           | v20260303 |           |
 | SoftDeletePolicy_STATUS                                           |           |           |           | v20260303 |           |
 | SshConfiguration                                                  |           | v20250401 |           |           |           |
@@ -434,7 +440,7 @@
 | StorageProfile                                                    |           | v20250401 |           |           |           |
 | StorageProfile_STATUS                                             |           | v20250401 |           |           |           |
 | SubResource                                                       |           | v20250401 |           |           |           |
-| SubResourceReadOnly_STATUS                                        |           | v20250401 |           |           |           |
+| SubResourceReadOnly_STATUS                                        |           | v20250401 |           |           | v20260401 |
 | SubResourceWithColocationStatus_STATUS                            |           | v20250401 |           |           |           |
 | SubResource_STATUS                                                |           | v20250401 |           |           |           |
 | SystemData_CreatedByType_STATUS                                   |           | v20250401 | v20260302 | v20260303 | v20260401 |
@@ -549,5 +555,5 @@
 | WindowsVMGuestPatchAutomaticByPlatformSettings_STATUS             |           | v20250401 |           |           |           |
 | WindowsVMGuestPatchMode                                           |           | v20250401 |           |           |           |
 | WindowsVMGuestPatchMode_STATUS                                    |           | v20250401 |           |           |           |
-| ZonePlacementPolicyType                                           |           | v20250401 |           |           |           |
-| ZonePlacementPolicyType_STATUS                                    |           | v20250401 |           |           |           |
+| ZonePlacementPolicyType                                           |           | v20250401 |           |           | v20260401 |
+| ZonePlacementPolicyType_STATUS                                    |           | v20250401 |           |           | v20260401 |

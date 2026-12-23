@@ -87,6 +87,7 @@ rules:
   - durabletask.azure.hfl.dev
   - dynatrace.azure.hfl.dev
   - edge.azure.hfl.dev
+  - edgeactions.azure.hfl.dev
   - edgeorder.azure.hfl.dev
   - elastic.azure.hfl.dev
   - elasticsan.azure.hfl.dev
@@ -273,6 +274,7 @@ rules:
   - durabletask.azure.hfl.dev
   - dynatrace.azure.hfl.dev
   - edge.azure.hfl.dev
+  - edgeactions.azure.hfl.dev
   - edgeorder.azure.hfl.dev
   - elastic.azure.hfl.dev
   - elasticsan.azure.hfl.dev

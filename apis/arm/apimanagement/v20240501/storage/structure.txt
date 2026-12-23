@@ -915,6 +915,339 @@ ProductWiki: Resource
     ├── PropertyBag: genruntime.PropertyBag
     └── Type: *string
 
+ServiceApisIssue: Resource
+├── Owner: apimanagement/v20240501.Service_Api
+├── Spec: Object (11 properties)
+│   ├── ApiReference: *genruntime.ResourceReference
+│   ├── AzureName: string
+│   ├── CreatedDate: *string
+│   ├── Description: *string
+│   ├── OperatorSpec: *Object (3 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── OriginalVersion: string
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── PropertyBag: genruntime.PropertyBag
+│   ├── State: *string
+│   ├── Title: *string
+│   └── UserReference: *genruntime.ResourceReference
+└── Status: Object (11 properties)
+    ├── ApiId: *string
+    ├── Conditions: conditions.Condition[]
+    ├── CreatedDate: *string
+    ├── Description: *string
+    ├── Id: *string
+    ├── Name: *string
+    ├── PropertyBag: genruntime.PropertyBag
+    ├── State: *string
+    ├── Title: *string
+    ├── Type: *string
+    └── UserId: *string
+
+ServiceApisIssuesAttachment: Resource
+├── Owner: apimanagement/v20240501.ServiceApisIssue
+├── Spec: Object (8 properties)
+│   ├── AzureName: string
+│   ├── Content: *string
+│   ├── ContentFormat: *string
+│   ├── OperatorSpec: *Object (3 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── OriginalVersion: string
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── PropertyBag: genruntime.PropertyBag
+│   └── Title: *string
+└── Status: Object (8 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── Content: *string
+    ├── ContentFormat: *string
+    ├── Id: *string
+    ├── Name: *string
+    ├── PropertyBag: genruntime.PropertyBag
+    ├── Title: *string
+    └── Type: *string
+
+ServiceApisIssuesComment: Resource
+├── Owner: apimanagement/v20240501.ServiceApisIssue
+├── Spec: Object (8 properties)
+│   ├── AzureName: string
+│   ├── CreatedDate: *string
+│   ├── OperatorSpec: *Object (3 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── OriginalVersion: string
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── PropertyBag: genruntime.PropertyBag
+│   ├── Text: *string
+│   └── UserReference: *genruntime.ResourceReference
+└── Status: Object (8 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── CreatedDate: *string
+    ├── Id: *string
+    ├── Name: *string
+    ├── PropertyBag: genruntime.PropertyBag
+    ├── Text: *string
+    ├── Type: *string
+    └── UserId: *string
+
+ServiceContentType: Resource
+├── Owner: apimanagement/v20240501.Service
+├── Spec: Object (10 properties)
+│   ├── AzureName: string
+│   ├── Description: *string
+│   ├── Id: *string
+│   ├── Name: *string
+│   ├── OperatorSpec: *Object (3 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── OriginalVersion: string
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── PropertyBag: genruntime.PropertyBag
+│   ├── Schema: map[string]v1.JSON
+│   └── Version: *string
+└── Status: Object (10 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── Description: *string
+    ├── Id: *string
+    ├── Name: *string
+    ├── PropertiesId: *string
+    ├── PropertiesName: *string
+    ├── PropertyBag: genruntime.PropertyBag
+    ├── Schema: map[string]v1.JSON
+    ├── Type: *string
+    └── Version: *string
+
+ServiceContentTypesContentItem: Resource
+├── Owner: apimanagement/v20240501.ServiceContentType
+├── Spec: Object (6 properties)
+│   ├── AzureName: string
+│   ├── OperatorSpec: *Object (3 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── OriginalVersion: string
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── Properties: *v1.JSON
+│   └── PropertyBag: genruntime.PropertyBag
+└── Status: Object (6 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── Id: *string
+    ├── Name: *string
+    ├── Properties: *v1.JSON
+    ├── PropertyBag: genruntime.PropertyBag
+    └── Type: *string
+
+ServicePortalconfig: Resource
+├── Owner: apimanagement/v20240501.Service
+├── Spec: Object (11 properties)
+│   ├── AzureName: string
+│   ├── Cors: *Object (2 properties)
+│   │   ├── AllowedOrigins: string[]
+│   │   └── PropertyBag: genruntime.PropertyBag
+│   ├── Csp: *Object (4 properties)
+│   │   ├── AllowedSources: string[]
+│   │   ├── Mode: *string
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── ReportUri: string[]
+│   ├── Delegation: *Object (5 properties)
+│   │   ├── DelegateRegistration: *bool
+│   │   ├── DelegateSubscription: *bool
+│   │   ├── DelegationUrl: *string
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── ValidationKey: *genruntime.SecretReference
+│   ├── EnableBasicAuth: *bool
+│   ├── OperatorSpec: *Object (3 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── OriginalVersion: string
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── PropertyBag: genruntime.PropertyBag
+│   ├── Signin: *Object (2 properties)
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── Require: *bool
+│   └── Signup: *Object (2 properties)
+│       ├── PropertyBag: genruntime.PropertyBag
+│       └── TermsOfService: *Object (3 properties)
+│           ├── PropertyBag: genruntime.PropertyBag
+│           ├── RequireConsent: *bool
+│           └── Text: *string
+└── Status: Object (11 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── Cors: *Object (2 properties)
+    │   ├── AllowedOrigins: string[]
+    │   └── PropertyBag: genruntime.PropertyBag
+    ├── Csp: *Object (4 properties)
+    │   ├── AllowedSources: string[]
+    │   ├── Mode: *string
+    │   ├── PropertyBag: genruntime.PropertyBag
+    │   └── ReportUri: string[]
+    ├── Delegation: *Object (4 properties)
+    │   ├── DelegateRegistration: *bool
+    │   ├── DelegateSubscription: *bool
+    │   ├── DelegationUrl: *string
+    │   └── PropertyBag: genruntime.PropertyBag
+    ├── EnableBasicAuth: *bool
+    ├── Id: *string
+    ├── Name: *string
+    ├── PropertyBag: genruntime.PropertyBag
+    ├── Signin: *Object (2 properties)
+    │   ├── PropertyBag: genruntime.PropertyBag
+    │   └── Require: *bool
+    ├── Signup: *Object (2 properties)
+    │   ├── PropertyBag: genruntime.PropertyBag
+    │   └── TermsOfService: *Object (3 properties)
+    │       ├── PropertyBag: genruntime.PropertyBag
+    │       ├── RequireConsent: *bool
+    │       └── Text: *string
+    └── Type: *string
+
+ServicePortalsettingsDelegation: Resource
+├── Owner: apimanagement/v20240501.Service
+├── Spec: Object (8 properties)
+│   ├── OperatorSpec: *Object (3 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── OriginalVersion: string
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── PropertyBag: genruntime.PropertyBag
+│   ├── Subscriptions: *Object (2 properties)
+│   │   ├── Enabled: *bool
+│   │   └── PropertyBag: genruntime.PropertyBag
+│   ├── Url: *string
+│   ├── UserRegistration: *Object (2 properties)
+│   │   ├── Enabled: *bool
+│   │   └── PropertyBag: genruntime.PropertyBag
+│   └── ValidationKey: *genruntime.SecretReference
+└── Status: Object (8 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── Id: *string
+    ├── Name: *string
+    ├── PropertyBag: genruntime.PropertyBag
+    ├── Subscriptions: *Object (2 properties)
+    │   ├── Enabled: *bool
+    │   └── PropertyBag: genruntime.PropertyBag
+    ├── Type: *string
+    ├── Url: *string
+    └── UserRegistration: *Object (2 properties)
+        ├── Enabled: *bool
+        └── PropertyBag: genruntime.PropertyBag
+
+ServicePortalsettingsSignin: Resource
+├── Owner: apimanagement/v20240501.Service
+├── Spec: Object (5 properties)
+│   ├── Enabled: *bool
+│   ├── OperatorSpec: *Object (3 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── OriginalVersion: string
+│   ├── Owner: *genruntime.KnownResourceReference
+│   └── PropertyBag: genruntime.PropertyBag
+└── Status: Object (6 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── Enabled: *bool
+    ├── Id: *string
+    ├── Name: *string
+    ├── PropertyBag: genruntime.PropertyBag
+    └── Type: *string
+
+ServicePortalsettingsSignup: Resource
+├── Owner: apimanagement/v20240501.Service
+├── Spec: Object (6 properties)
+│   ├── Enabled: *bool
+│   ├── OperatorSpec: *Object (3 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── OriginalVersion: string
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── PropertyBag: genruntime.PropertyBag
+│   └── TermsOfService: *Object (4 properties)
+│       ├── ConsentRequired: *bool
+│       ├── Enabled: *bool
+│       ├── PropertyBag: genruntime.PropertyBag
+│       └── Text: *string
+└── Status: Object (7 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── Enabled: *bool
+    ├── Id: *string
+    ├── Name: *string
+    ├── PropertyBag: genruntime.PropertyBag
+    ├── TermsOfService: *Object (4 properties)
+    │   ├── ConsentRequired: *bool
+    │   ├── Enabled: *bool
+    │   ├── PropertyBag: genruntime.PropertyBag
+    │   └── Text: *string
+    └── Type: *string
+
+ServiceTemplate: Resource
+├── Owner: apimanagement/v20240501.Service
+├── Spec: Object (10 properties)
+│   ├── AzureName: string
+│   ├── Body: *string
+│   ├── Description: *string
+│   ├── OperatorSpec: *Object (3 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── OriginalVersion: string
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── Parameters: Object (4 properties)[]
+│   │   ├── Description: *string
+│   │   ├── Name: *string
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── Title: *string
+│   ├── PropertyBag: genruntime.PropertyBag
+│   ├── Subject: *string
+│   └── Title: *string
+└── Status: Object (11 properties)
+    ├── Body: *string
+    ├── Conditions: conditions.Condition[]
+    ├── Description: *string
+    ├── Id: *string
+    ├── IsDefault: *bool
+    ├── Name: *string
+    ├── Parameters: Object (4 properties)[]
+    │   ├── Description: *string
+    │   ├── Name: *string
+    │   ├── PropertyBag: genruntime.PropertyBag
+    │   └── Title: *string
+    ├── PropertyBag: genruntime.PropertyBag
+    ├── Subject: *string
+    ├── Title: *string
+    └── Type: *string
+
+ServiceTenant: Resource
+├── Owner: apimanagement/v20240501.Service
+├── Spec: Object (9 properties)
+│   ├── AzureName: string
+│   ├── Enabled: *bool
+│   ├── OperatorSpec: *Object (3 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── OriginalVersion: string
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── PrimaryKey: *genruntime.SecretReference
+│   ├── PrincipalId: *string
+│   ├── PropertyBag: genruntime.PropertyBag
+│   └── SecondaryKey: *genruntime.SecretReference
+└── Status: Object (8 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── Enabled: *bool
+    ├── Id: *string
+    ├── Name: *string
+    ├── PrincipalId: *string
+    ├── PropertiesId: *string
+    ├── PropertyBag: genruntime.PropertyBag
+    └── Type: *string
+
 Tag: Resource
 ├── Owner: apimanagement/v20240501.Service
 ├── Spec: Object (6 properties)

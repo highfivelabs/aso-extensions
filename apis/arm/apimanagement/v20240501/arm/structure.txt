@@ -761,6 +761,248 @@ ProductWiki_Spec: Object (2 properties)
     └── Documents: Object (1 property)[]
         └── DocumentationId: *string
 
+ServiceApisIssue_STATUS: Object (4 properties)
+├── Id: *string
+├── Name: *string
+├── Properties: *Object (6 properties)
+│   ├── ApiId: *string
+│   ├── CreatedDate: *string
+│   ├── Description: *string
+│   ├── State: *Enum (5 values)
+│   │   ├── "closed"
+│   │   ├── "open"
+│   │   ├── "proposed"
+│   │   ├── "removed"
+│   │   └── "resolved"
+│   ├── Title: *string
+│   └── UserId: *string
+└── Type: *string
+
+ServiceApisIssue_Spec: Object (2 properties)
+├── Name: string
+└── Properties: *Object (6 properties)
+    ├── ApiId: *string
+    ├── CreatedDate: *string
+    ├── Description: *string
+    ├── State: *Enum (5 values)
+    │   ├── "closed"
+    │   ├── "open"
+    │   ├── "proposed"
+    │   ├── "removed"
+    │   └── "resolved"
+    ├── Title: *string
+    └── UserId: *string
+
+ServiceApisIssuesAttachment_STATUS: Object (4 properties)
+├── Id: *string
+├── Name: *string
+├── Properties: *Object (3 properties)
+│   ├── Content: *string
+│   ├── ContentFormat: *string
+│   └── Title: *string
+└── Type: *string
+
+ServiceApisIssuesAttachment_Spec: Object (2 properties)
+├── Name: string
+└── Properties: *Object (3 properties)
+    ├── Content: *string
+    ├── ContentFormat: *string
+    └── Title: *string
+
+ServiceApisIssuesComment_STATUS: Object (4 properties)
+├── Id: *string
+├── Name: *string
+├── Properties: *Object (3 properties)
+│   ├── CreatedDate: *string
+│   ├── Text: *string
+│   └── UserId: *string
+└── Type: *string
+
+ServiceApisIssuesComment_Spec: Object (2 properties)
+├── Name: string
+└── Properties: *Object (3 properties)
+    ├── CreatedDate: *string
+    ├── Text: *string
+    └── UserId: *string
+
+ServiceContentType_STATUS: Object (4 properties)
+├── Id: *string
+├── Name: *string
+├── Properties: *Object (5 properties)
+│   ├── Description: *string
+│   ├── Id: *string
+│   ├── Name: *string
+│   ├── Schema: map[string]v1.JSON
+│   └── Version: *string
+└── Type: *string
+
+ServiceContentType_Spec: Object (2 properties)
+├── Name: string
+└── Properties: *Object (5 properties)
+    ├── Description: *string
+    ├── Id: *string
+    ├── Name: *string
+    ├── Schema: map[string]v1.JSON
+    └── Version: *string
+
+ServiceContentTypesContentItem_STATUS: Object (4 properties)
+├── Id: *string
+├── Name: *string
+├── Properties: *v1.JSON
+└── Type: *string
+
+ServiceContentTypesContentItem_Spec: Object (2 properties)
+├── Name: string
+└── Properties: *v1.JSON
+
+ServicePortalconfig_STATUS: Object (4 properties)
+├── Id: *string
+├── Name: *string
+├── Properties: *Object (6 properties)
+│   ├── Cors: *Object (1 property)
+│   │   └── AllowedOrigins: string[]
+│   ├── Csp: *Object (3 properties)
+│   │   ├── AllowedSources: string[]
+│   │   ├── Mode: *Enum (3 values)
+│   │   │   ├── "disabled"
+│   │   │   ├── "enabled"
+│   │   │   └── "reportOnly"
+│   │   └── ReportUri: string[]
+│   ├── Delegation: *Object (3 properties)
+│   │   ├── DelegateRegistration: *bool
+│   │   ├── DelegateSubscription: *bool
+│   │   └── DelegationUrl: *string
+│   ├── EnableBasicAuth: *bool
+│   ├── Signin: *Object (1 property)
+│   │   └── Require: *bool
+│   └── Signup: *Object (1 property)
+│       └── TermsOfService: *Object (2 properties)
+│           ├── RequireConsent: *bool
+│           └── Text: *string
+└── Type: *string
+
+ServicePortalconfig_Spec: Object (2 properties)
+├── Name: string
+└── Properties: *Object (6 properties)
+    ├── Cors: *Object (1 property)
+    │   └── AllowedOrigins: string[]
+    ├── Csp: *Object (3 properties)
+    │   ├── AllowedSources: string[]
+    │   ├── Mode: *Enum (3 values)
+    │   │   ├── "disabled"
+    │   │   ├── "enabled"
+    │   │   └── "reportOnly"
+    │   └── ReportUri: string[]
+    ├── Delegation: *Object (4 properties)
+    │   ├── DelegateRegistration: *bool
+    │   ├── DelegateSubscription: *bool
+    │   ├── DelegationUrl: *string
+    │   └── ValidationKey: *string
+    ├── EnableBasicAuth: *bool
+    ├── Signin: *Object (1 property)
+    │   └── Require: *bool
+    └── Signup: *Object (1 property)
+        └── TermsOfService: *Object (2 properties)
+            ├── RequireConsent: *bool
+            └── Text: *string
+
+ServicePortalsettingsDelegation_STATUS: Object (4 properties)
+├── Id: *string
+├── Name: *string
+├── Properties: *Object (3 properties)
+│   ├── Subscriptions: *Object (1 property)
+│   │   └── Enabled: *bool
+│   ├── Url: *string
+│   └── UserRegistration: *Object (1 property)
+│       └── Enabled: *bool
+└── Type: *string
+
+ServicePortalsettingsDelegation_Spec: Object (2 properties)
+├── Name: string
+└── Properties: *Object (4 properties)
+    ├── Subscriptions: *Object (1 property)
+    │   └── Enabled: *bool
+    ├── Url: *string
+    ├── UserRegistration: *Object (1 property)
+    │   └── Enabled: *bool
+    └── ValidationKey: *string
+
+ServicePortalsettingsSignin_STATUS: Object (4 properties)
+├── Id: *string
+├── Name: *string
+├── Properties: *Object (1 property)
+│   └── Enabled: *bool
+└── Type: *string
+
+ServicePortalsettingsSignin_Spec: Object (2 properties)
+├── Name: string
+└── Properties: *Object (1 property)
+    └── Enabled: *bool
+
+ServicePortalsettingsSignup_STATUS: Object (4 properties)
+├── Id: *string
+├── Name: *string
+├── Properties: *Object (2 properties)
+│   ├── Enabled: *bool
+│   └── TermsOfService: *Object (3 properties)
+│       ├── ConsentRequired: *bool
+│       ├── Enabled: *bool
+│       └── Text: *string
+└── Type: *string
+
+ServicePortalsettingsSignup_Spec: Object (2 properties)
+├── Name: string
+└── Properties: *Object (2 properties)
+    ├── Enabled: *bool
+    └── TermsOfService: *Object (3 properties)
+        ├── ConsentRequired: *bool
+        ├── Enabled: *bool
+        └── Text: *string
+
+ServiceTemplate_STATUS: Object (4 properties)
+├── Id: *string
+├── Name: *string
+├── Properties: *Object (6 properties)
+│   ├── Body: *string
+│   ├── Description: *string
+│   ├── IsDefault: *bool
+│   ├── Parameters: Object (3 properties)[]
+│   │   ├── Description: *string
+│   │   ├── Name: *string
+│   │   └── Title: *string
+│   ├── Subject: *string
+│   └── Title: *string
+└── Type: *string
+
+ServiceTemplate_Spec: Object (2 properties)
+├── Name: string
+└── Properties: *Object (5 properties)
+    ├── Body: *string
+    ├── Description: *string
+    ├── Parameters: Object (3 properties)[]
+    │   ├── Description: *string
+    │   ├── Name: *string
+    │   └── Title: *string
+    ├── Subject: *string
+    └── Title: *string
+
+ServiceTenant_STATUS: Object (4 properties)
+├── Id: *string
+├── Name: *string
+├── Properties: *Object (3 properties)
+│   ├── Enabled: *bool
+│   ├── Id: *string
+│   └── PrincipalId: *string
+└── Type: *string
+
+ServiceTenant_Spec: Object (2 properties)
+├── Name: string
+└── Properties: *Object (4 properties)
+    ├── Enabled: *bool
+    ├── PrimaryKey: *string
+    ├── PrincipalId: *string
+    └── SecondaryKey: *string
+
 TagApiLink_STATUS: Object (4 properties)
 ├── Id: *string
 ├── Name: *string

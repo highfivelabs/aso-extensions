@@ -749,6 +749,100 @@ ContainerAppsPrivateEndpointConnection: Resource
     │   └── PropertyBag: genruntime.PropertyBag
     └── Type: *string
 
+ManagedEnvironmentsDaprComponentsResiliencyPolicy: Resource
+├── Owner: app/v20260701.ManagedEnvironments_DaprComponent
+├── Spec: Object (7 properties)
+│   ├── AzureName: string
+│   ├── InboundPolicy: *Object (4 properties)
+│   │   ├── CircuitBreakerPolicy: *Object (4 properties)
+│   │   │   ├── ConsecutiveErrors: *int
+│   │   │   ├── IntervalInSeconds: *int
+│   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   └── TimeoutInSeconds: *int
+│   │   ├── HttpRetryPolicy: *Object (3 properties)
+│   │   │   ├── MaxRetries: *int
+│   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   └── RetryBackOff: *Object (3 properties)
+│   │   │       ├── InitialDelayInMilliseconds: *int
+│   │   │       ├── MaxIntervalInMilliseconds: *int
+│   │   │       └── PropertyBag: genruntime.PropertyBag
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── TimeoutPolicy: *Object (2 properties)
+│   │       ├── PropertyBag: genruntime.PropertyBag
+│   │       └── ResponseTimeoutInSeconds: *int
+│   ├── OperatorSpec: *Object (3 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── OriginalVersion: string
+│   ├── OutboundPolicy: *Object (4 properties)
+│   │   ├── CircuitBreakerPolicy: *Object (4 properties)
+│   │   │   ├── ConsecutiveErrors: *int
+│   │   │   ├── IntervalInSeconds: *int
+│   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   └── TimeoutInSeconds: *int
+│   │   ├── HttpRetryPolicy: *Object (3 properties)
+│   │   │   ├── MaxRetries: *int
+│   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   └── RetryBackOff: *Object (3 properties)
+│   │   │       ├── InitialDelayInMilliseconds: *int
+│   │   │       ├── MaxIntervalInMilliseconds: *int
+│   │   │       └── PropertyBag: genruntime.PropertyBag
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── TimeoutPolicy: *Object (2 properties)
+│   │       ├── PropertyBag: genruntime.PropertyBag
+│   │       └── ResponseTimeoutInSeconds: *int
+│   ├── Owner: *genruntime.KnownResourceReference
+│   └── PropertyBag: genruntime.PropertyBag
+└── Status: Object (8 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── Id: *string
+    ├── InboundPolicy: *Object (4 properties)
+    │   ├── CircuitBreakerPolicy: *Object (4 properties)
+    │   │   ├── ConsecutiveErrors: *int
+    │   │   ├── IntervalInSeconds: *int
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   └── TimeoutInSeconds: *int
+    │   ├── HttpRetryPolicy: *Object (3 properties)
+    │   │   ├── MaxRetries: *int
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   └── RetryBackOff: *Object (3 properties)
+    │   │       ├── InitialDelayInMilliseconds: *int
+    │   │       ├── MaxIntervalInMilliseconds: *int
+    │   │       └── PropertyBag: genruntime.PropertyBag
+    │   ├── PropertyBag: genruntime.PropertyBag
+    │   └── TimeoutPolicy: *Object (2 properties)
+    │       ├── PropertyBag: genruntime.PropertyBag
+    │       └── ResponseTimeoutInSeconds: *int
+    ├── Name: *string
+    ├── OutboundPolicy: *Object (4 properties)
+    │   ├── CircuitBreakerPolicy: *Object (4 properties)
+    │   │   ├── ConsecutiveErrors: *int
+    │   │   ├── IntervalInSeconds: *int
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   └── TimeoutInSeconds: *int
+    │   ├── HttpRetryPolicy: *Object (3 properties)
+    │   │   ├── MaxRetries: *int
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   └── RetryBackOff: *Object (3 properties)
+    │   │       ├── InitialDelayInMilliseconds: *int
+    │   │       ├── MaxIntervalInMilliseconds: *int
+    │   │       └── PropertyBag: genruntime.PropertyBag
+    │   ├── PropertyBag: genruntime.PropertyBag
+    │   └── TimeoutPolicy: *Object (2 properties)
+    │       ├── PropertyBag: genruntime.PropertyBag
+    │       └── ResponseTimeoutInSeconds: *int
+    ├── PropertyBag: genruntime.PropertyBag
+    ├── SystemData: *Object (7 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *string
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   ├── LastModifiedByType: *string
+    │   └── PropertyBag: genruntime.PropertyBag
+    └── Type: *string
+
 ManagedEnvironmentsDotNetComponent: Resource
 ├── Owner: app/v20260701.ManagedEnvironment
 ├── Spec: Object (8 properties)

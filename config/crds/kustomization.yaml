@@ -56,6 +56,17 @@ resources:
 - apimanagement.azure.hfl.dev_productgrouplinks.yaml
 - apimanagement.azure.hfl.dev_producttags.yaml
 - apimanagement.azure.hfl.dev_productwikis.yaml
+- apimanagement.azure.hfl.dev_serviceapisissues.yaml
+- apimanagement.azure.hfl.dev_serviceapisissuesattachments.yaml
+- apimanagement.azure.hfl.dev_serviceapisissuescomments.yaml
+- apimanagement.azure.hfl.dev_servicecontenttypes.yaml
+- apimanagement.azure.hfl.dev_servicecontenttypescontentitems.yaml
+- apimanagement.azure.hfl.dev_serviceportalconfigs.yaml
+- apimanagement.azure.hfl.dev_serviceportalsettingsdelegations.yaml
+- apimanagement.azure.hfl.dev_serviceportalsettingssignins.yaml
+- apimanagement.azure.hfl.dev_serviceportalsettingssignups.yaml
+- apimanagement.azure.hfl.dev_servicetemplates.yaml
+- apimanagement.azure.hfl.dev_servicetenants.yaml
 - apimanagement.azure.hfl.dev_tagapilinks.yaml
 - apimanagement.azure.hfl.dev_tagoperationlinks.yaml
 - apimanagement.azure.hfl.dev_tagproductlinks.yaml
@@ -100,6 +111,7 @@ resources:
 - app.azure.hfl.dev_managedenvironments.yaml
 - app.azure.hfl.dev_managedenvironmentscertificates.yaml
 - app.azure.hfl.dev_managedenvironmentsdaprcomponents.yaml
+- app.azure.hfl.dev_managedenvironmentsdaprcomponentsresiliencypolicies.yaml
 - app.azure.hfl.dev_managedenvironmentsdaprsubscriptions.yaml
 - app.azure.hfl.dev_managedenvironmentsdotnetcomponents.yaml
 - app.azure.hfl.dev_managedenvironmentshttprouteconfigs.yaml
@@ -173,8 +185,10 @@ resources:
 - automation.azure.hfl.dev_automationaccountshybridrunbookworkers.yaml
 - automation.azure.hfl.dev_automationaccountsjobschedules.yaml
 - automation.azure.hfl.dev_automationaccountsmodules.yaml
+- automation.azure.hfl.dev_automationaccountsnodeconfigurations.yaml
 - automation.azure.hfl.dev_automationaccountspowershell72modules.yaml
 - automation.azure.hfl.dev_automationaccountsprivateendpointconnections.yaml
+- automation.azure.hfl.dev_automationaccountspython2packages.yaml
 - automation.azure.hfl.dev_automationaccountspython3packages.yaml
 - automation.azure.hfl.dev_automationaccountsrunbooks.yaml
 - automation.azure.hfl.dev_automationaccountsruntimeenvironments.yaml
@@ -337,6 +351,7 @@ resources:
 - compute.azure.hfl.dev_galleriesscriptsversions.yaml
 - compute.azure.hfl.dev_hostgroups.yaml
 - compute.azure.hfl.dev_hostgroupshosts.yaml
+- compute.azure.hfl.dev_interconnectblocks.yaml
 - compute.azure.hfl.dev_proximityplacementgroups.yaml
 - compute.azure.hfl.dev_restorepointcollections.yaml
 - compute.azure.hfl.dev_restorepointcollectionsrestorepoints.yaml
@@ -514,6 +529,7 @@ resources:
 - datashare.azure.hfl.dev_accountssharesubscriptionstriggers.yaml
 - dbformysql.azure.hfl.dev_flexibleserversadvancedthreatprotectionsettings.yaml
 - dbformysql.azure.hfl.dev_flexibleserversprivateendpointconnections.yaml
+- dbforpostgresql.azure.hfl.dev_flexibleserversmigrations.yaml
 - dbforpostgresql.azure.hfl.dev_flexibleserversprivateendpointconnections.yaml
 - dbforpostgresql.azure.hfl.dev_servergroupsv2coordinatorconfigurations.yaml
 - dbforpostgresql.azure.hfl.dev_servergroupsv2firewallrules.yaml
@@ -668,6 +684,9 @@ resources:
 - edge.azure.hfl.dev_targetssolutions.yaml
 - edge.azure.hfl.dev_targetssolutionsinstances.yaml
 - edge.azure.hfl.dev_targetssolutionsversions.yaml
+- edgeactions.azure.hfl.dev_edgeactions.yaml
+- edgeactions.azure.hfl.dev_edgeactionsexecutionfilters.yaml
+- edgeactions.azure.hfl.dev_edgeactionsversions.yaml
 - edgeorder.azure.hfl.dev_addresses.yaml
 - edgeorder.azure.hfl.dev_orderitems.yaml
 - elastic.azure.hfl.dev_monitors.yaml

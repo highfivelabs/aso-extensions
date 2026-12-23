@@ -20,8 +20,10 @@ no_list: true
 | AutomationAccountsHybridRunbookWorkerGroup    | 2024-10-23  | v20241023   | v0.1.0         | -      |
 | AutomationAccountsJobSchedule                 | 2024-10-23  | v20241023   | v0.1.0         | -      |
 | AutomationAccountsModule                      | 2024-10-23  | v20241023   | v0.1.0         | -      |
+| AutomationAccountsNodeConfiguration           | 2024-10-23  | v20241023   | v0.1.0         | -      |
 | AutomationAccountsPowerShell72Module          | 2023-11-01  | v20231101   | v0.1.0         | -      |
 | AutomationAccountsPrivateEndpointConnection   | 2024-10-23  | v20241023   | v0.1.0         | -      |
+| AutomationAccountsPython2Package              | 2024-10-23  | v20241023   | v0.1.0         | -      |
 | AutomationAccountsPython3Package              | 2024-10-23  | v20241023   | v0.1.0         | -      |
 | AutomationAccountsRunbook                     | 2024-10-23  | v20241023   | v0.1.0         | -      |
 | AutomationAccountsRuntimeEnvironment          | 2024-10-23  | v20241023   | v0.1.0         | -      |

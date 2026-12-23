@@ -741,7 +741,7 @@ SpringAppsDeployment_Spec: Object (3 properties)
 │       │   ├── Type: Enum (1 value)
 │       │   │   └── "BuildResult"
 │       │   └── Version: *string
-│       ├── CustomContainer: *Object (4 properties)
+│       ├── Container: *Object (4 properties)
 │       │   ├── CustomContainer: *Object (6 properties)
 │       │   │   ├── Args: string[]
 │       │   │   ├── Command: string[]
@@ -755,28 +755,28 @@ SpringAppsDeployment_Spec: Object (3 properties)
 │       │   ├── Type: Enum (1 value)
 │       │   │   └── "Container"
 │       │   └── Version: *string
-│       ├── JarUploaded: *Object (5 properties)
+│       ├── Jar: *Object (5 properties)
 │       │   ├── JvmOptions: *string
 │       │   ├── RelativePath: *string
 │       │   ├── RuntimeVersion: *string
 │       │   ├── Type: Enum (1 value)
 │       │   │   └── "Jar"
 │       │   └── Version: *string
-│       ├── NetCoreZipUploaded: *Object (5 properties)
+│       ├── NetCoreZip: *Object (5 properties)
 │       │   ├── NetCoreMainEntryPath: *string
 │       │   ├── RelativePath: *string
 │       │   ├── RuntimeVersion: *string
 │       │   ├── Type: Enum (1 value)
 │       │   │   └── "NetCoreZip"
 │       │   └── Version: *string
-│       ├── SourceUploaded: *Object (5 properties)
+│       ├── Source: *Object (5 properties)
 │       │   ├── ArtifactSelector: *string
 │       │   ├── RelativePath: *string
 │       │   ├── RuntimeVersion: *string
 │       │   ├── Type: Enum (1 value)
 │       │   │   └── "Source"
 │       │   └── Version: *string
-│       └── WarUploaded: *Object (6 properties)
+│       └── War: *Object (6 properties)
 │           ├── JvmOptions: *string
 │           ├── RelativePath: *string
 │           ├── RuntimeVersion: *string

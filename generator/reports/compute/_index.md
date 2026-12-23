@@ -22,6 +22,7 @@ no_list: true
 | Gallery                                                    | 2026-03-03  | v20260303   | v0.1.0         | -      |
 | HostGroup                                                  | 2025-04-01  | v20250401   | v0.1.0         | -      |
 | HostGroupsHost                                             | 2025-04-01  | v20250401   | v0.1.0         | -      |
+| InterconnectBlock                                          | 2026-04-01  | v20260401   | v0.1.0         | -      |
 | ProximityPlacementGroup                                    | 2025-04-01  | v20250401   | v0.1.0         | -      |
 | RestorePointCollection                                     | 2025-04-01  | v20250401   | v0.1.0         | -      |
 | RestorePointCollectionsRestorePoint                        | 2025-04-01  | v20250401   | v0.1.0         | -      |

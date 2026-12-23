@@ -9,7 +9,8 @@ import (
 	"github.com/Azure/azure-service-operator/v2/pkg/genruntime/configmaps"
 	"github.com/Azure/azure-service-operator/v2/pkg/genruntime/core"
 	"github.com/Azure/azure-service-operator/v2/pkg/genruntime/secrets"
-	storage "github.com/highfivelabs/aso-extensions/apis/arm/compute/v20260302/storage"
+	v20260302s "github.com/highfivelabs/aso-extensions/apis/arm/compute/v20260302/storage"
+	v20260401s "github.com/highfivelabs/aso-extensions/apis/arm/compute/v20260401/storage"
 	"github.com/rotisserie/eris"
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
@@ -293,6 +294,62 @@ type SubResourceReadOnly_STATUS struct {
 	PropertyBag genruntime.PropertyBag `json:"$propertyBag,omitempty"`
 }
 
+// AssignProperties_From_SubResourceReadOnly_STATUS populates our SubResourceReadOnly_STATUS from the provided source SubResourceReadOnly_STATUS
+func (only *SubResourceReadOnly_STATUS) AssignProperties_From_SubResourceReadOnly_STATUS(source *v20260401s.SubResourceReadOnly_STATUS) error {
+	// Clone the existing property bag
+	propertyBag := genruntime.NewPropertyBag(source.PropertyBag)
+
+	// Id
+	only.Id = genruntime.ClonePointerToString(source.Id)
+
+	// Update the property bag
+	if len(propertyBag) > 0 {
+		only.PropertyBag = propertyBag
+	} else {
+		only.PropertyBag = nil
+	}
+
+	// Invoke the augmentConversionForSubResourceReadOnly_STATUS interface (if implemented) to customize the conversion
+	var onlyAsAny any = only
+	if augmentedOnly, ok := onlyAsAny.(augmentConversionForSubResourceReadOnly_STATUS); ok {
+		err := augmentedOnly.AssignPropertiesFrom(source)
+		if err != nil {
+			return eris.Wrap(err, "calling augmented AssignPropertiesFrom() for conversion")
+		}
+	}
+
+	// No error
+	return nil
+}
+
+// AssignProperties_To_SubResourceReadOnly_STATUS populates the provided destination SubResourceReadOnly_STATUS from our SubResourceReadOnly_STATUS
+func (only *SubResourceReadOnly_STATUS) AssignProperties_To_SubResourceReadOnly_STATUS(destination *v20260401s.SubResourceReadOnly_STATUS) error {
+	// Clone the existing property bag
+	propertyBag := genruntime.NewPropertyBag(only.PropertyBag)
+
+	// Id
+	destination.Id = genruntime.ClonePointerToString(only.Id)
+
+	// Update the property bag
+	if len(propertyBag) > 0 {
+		destination.PropertyBag = propertyBag
+	} else {
+		destination.PropertyBag = nil
+	}
+
+	// Invoke the augmentConversionForSubResourceReadOnly_STATUS interface (if implemented) to customize the conversion
+	var onlyAsAny any = only
+	if augmentedOnly, ok := onlyAsAny.(augmentConversionForSubResourceReadOnly_STATUS); ok {
+		err := augmentedOnly.AssignPropertiesTo(destination)
+		if err != nil {
+			return eris.Wrap(err, "calling augmented AssignPropertiesTo() for conversion")
+		}
+	}
+
+	// No error
+	return nil
+}
+
 // Storage version of v20250401.SystemData_STATUS
 // Metadata pertaining to creation and last modification of the resource.
 type SystemData_STATUS struct {
@@ -306,7 +363,7 @@ type SystemData_STATUS struct {
 }
 
 // AssignProperties_From_SystemData_STATUS populates our SystemData_STATUS from the provided source SystemData_STATUS
-func (data *SystemData_STATUS) AssignProperties_From_SystemData_STATUS(source *storage.SystemData_STATUS) error {
+func (data *SystemData_STATUS) AssignProperties_From_SystemData_STATUS(source *v20260302s.SystemData_STATUS) error {
 	// Clone the existing property bag
 	propertyBag := genruntime.NewPropertyBag(source.PropertyBag)
 
@@ -349,7 +406,7 @@ func (data *SystemData_STATUS) AssignProperties_From_SystemData_STATUS(source *s
 }
 
 // AssignProperties_To_SystemData_STATUS populates the provided destination SystemData_STATUS from our SystemData_STATUS
-func (data *SystemData_STATUS) AssignProperties_To_SystemData_STATUS(destination *storage.SystemData_STATUS) error {
+func (data *SystemData_STATUS) AssignProperties_To_SystemData_STATUS(destination *v20260302s.SystemData_STATUS) error {
 	// Clone the existing property bag
 	propertyBag := genruntime.NewPropertyBag(data.PropertyBag)
 
@@ -391,9 +448,14 @@ func (data *SystemData_STATUS) AssignProperties_To_SystemData_STATUS(destination
 	return nil
 }
 
+type augmentConversionForSubResourceReadOnly_STATUS interface {
+	AssignPropertiesFrom(src *v20260401s.SubResourceReadOnly_STATUS) error
+	AssignPropertiesTo(dst *v20260401s.SubResourceReadOnly_STATUS) error
+}
+
 type augmentConversionForSystemData_STATUS interface {
-	AssignPropertiesFrom(src *storage.SystemData_STATUS) error
-	AssignPropertiesTo(dst *storage.SystemData_STATUS) error
+	AssignPropertiesFrom(src *v20260302s.SystemData_STATUS) error
+	AssignPropertiesTo(dst *v20260302s.SystemData_STATUS) error
 }
 
 // Storage version of v20250401.DedicatedHostInstanceViewWithName_STATUS

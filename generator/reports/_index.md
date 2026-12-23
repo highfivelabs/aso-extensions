@@ -118,6 +118,17 @@ title: Supported Resources
 | ProductGroupLink                        | 2024-05-01  | v20240501   | v0.1.0         | -      |
 | ProductTag                              | 2024-05-01  | v20240501   | v0.1.0         | -      |
 | ProductWiki                             | 2024-05-01  | v20240501   | v0.1.0         | -      |
+| ServiceApisIssue                        | 2024-05-01  | v20240501   | v0.1.0         | -      |
+| ServiceApisIssuesAttachment             | 2024-05-01  | v20240501   | v0.1.0         | -      |
+| ServiceApisIssuesComment                | 2024-05-01  | v20240501   | v0.1.0         | -      |
+| ServiceContentType                      | 2024-05-01  | v20240501   | v0.1.0         | -      |
+| ServiceContentTypesContentItem          | 2024-05-01  | v20240501   | v0.1.0         | -      |
+| ServicePortalconfig                     | 2024-05-01  | v20240501   | v0.1.0         | -      |
+| ServicePortalsettingsDelegation         | 2024-05-01  | v20240501   | v0.1.0         | -      |
+| ServicePortalsettingsSignin             | 2024-05-01  | v20240501   | v0.1.0         | -      |
+| ServicePortalsettingsSignup             | 2024-05-01  | v20240501   | v0.1.0         | -      |
+| ServiceTemplate                         | 2024-05-01  | v20240501   | v0.1.0         | -      |
+| ServiceTenant                           | 2024-05-01  | v20240501   | v0.1.0         | -      |
 | Tag                                     | 2024-05-01  | v20240501   | v0.1.0         | -      |
 | TagApiLink                              | 2024-05-01  | v20240501   | v0.1.0         | -      |
 | TagOperationLink                        | 2024-05-01  | v20240501   | v0.1.0         | -      |
@@ -157,31 +168,32 @@ title: Supported Resources
 
 ### Released
 
-| Resource                                     | ARM Version        | CRD Version      | Supported From | Sample |
-|----------------------------------------------|--------------------|------------------|----------------|--------|
-| Agent                                        | 2026-07-01         | v20260701        | v0.1.0         | -      |
-| AgentsConnector                              | 2026-07-01         | v20260701        | v0.1.0         | -      |
-| ConnectedEnvironment                         | 2026-01-01         | v20260101        | v0.1.0         | -      |
-| ConnectedEnvironmentsCertificate             | 2026-01-01         | v20260101        | v0.1.0         | -      |
-| ConnectedEnvironmentsDaprComponent           | 2026-01-01         | v20260101        | v0.1.0         | -      |
-| ConnectedEnvironmentsStorage                 | 2026-01-01         | v20260101        | v0.1.0         | -      |
-| ContainerApp                                 | 2026-07-01         | v20260701        | v0.1.0         | -      |
-| ContainerAppsPrivateEndpointConnection       | 2026-07-01         | v20260701        | v0.1.0         | -      |
-| ContainerAppsSourceControl                   | 2026-01-01         | v20260101        | v0.1.0         | -      |
-| ManagedEnvironment                           | 2025-10-02-preview | v20251002preview | v0.1.0         | -      |
-| ManagedEnvironmentsCertificate               | 2025-01-01         | v20250101        | v0.1.0         | -      |
-| ManagedEnvironmentsDaprComponent             | 2025-01-01         | v20250101        | v0.1.0         | -      |
-| ManagedEnvironmentsDaprSubscription          | 2026-03-02-preview | v20260302preview | v0.1.0         | -      |
-| ManagedEnvironmentsDotNetComponent           | 2026-07-01         | v20260701        | v0.1.0         | -      |
-| ManagedEnvironmentsHttpRouteConfig           | 2026-01-01         | v20260101        | v0.1.0         | -      |
-| ManagedEnvironmentsJavaComponent             | 2026-03-02-preview | v20260302preview | v0.1.0         | -      |
-| ManagedEnvironmentsMaintenanceConfiguration  | 2026-01-01         | v20260101        | v0.1.0         | -      |
-| ManagedEnvironmentsManagedCertificate        | 2025-01-01         | v20250101        | v0.1.0         | -      |
-| ManagedEnvironmentsPrivateEndpointConnection | 2026-01-01         | v20260101        | v0.1.0         | -      |
-| ManagedEnvironmentsStorage                   | 2026-01-01         | v20260101        | v0.1.0         | -      |
-| SandboxGroup                                 | 2026-07-01         | v20260701        | v0.1.0         | -      |
-| SandboxGroupsVnetConnection                  | 2026-07-01         | v20260701        | v0.1.0         | -      |
-| SessionPool                                  | 2026-01-01         | v20260101        | v0.1.0         | -      |
+| Resource                                          | ARM Version        | CRD Version      | Supported From | Sample |
+|---------------------------------------------------|--------------------|------------------|----------------|--------|
+| Agent                                             | 2026-07-01         | v20260701        | v0.1.0         | -      |
+| AgentsConnector                                   | 2026-07-01         | v20260701        | v0.1.0         | -      |
+| ConnectedEnvironment                              | 2026-01-01         | v20260101        | v0.1.0         | -      |
+| ConnectedEnvironmentsCertificate                  | 2026-01-01         | v20260101        | v0.1.0         | -      |
+| ConnectedEnvironmentsDaprComponent                | 2026-01-01         | v20260101        | v0.1.0         | -      |
+| ConnectedEnvironmentsStorage                      | 2026-01-01         | v20260101        | v0.1.0         | -      |
+| ContainerApp                                      | 2026-07-01         | v20260701        | v0.1.0         | -      |
+| ContainerAppsPrivateEndpointConnection            | 2026-07-01         | v20260701        | v0.1.0         | -      |
+| ContainerAppsSourceControl                        | 2026-01-01         | v20260101        | v0.1.0         | -      |
+| ManagedEnvironment                                | 2025-10-02-preview | v20251002preview | v0.1.0         | -      |
+| ManagedEnvironmentsCertificate                    | 2025-01-01         | v20250101        | v0.1.0         | -      |
+| ManagedEnvironmentsDaprComponent                  | 2025-01-01         | v20250101        | v0.1.0         | -      |
+| ManagedEnvironmentsDaprComponentsResiliencyPolicy | 2026-07-01         | v20260701        | v0.1.0         | -      |
+| ManagedEnvironmentsDaprSubscription               | 2026-03-02-preview | v20260302preview | v0.1.0         | -      |
+| ManagedEnvironmentsDotNetComponent                | 2026-07-01         | v20260701        | v0.1.0         | -      |
+| ManagedEnvironmentsHttpRouteConfig                | 2026-01-01         | v20260101        | v0.1.0         | -      |
+| ManagedEnvironmentsJavaComponent                  | 2026-03-02-preview | v20260302preview | v0.1.0         | -      |
+| ManagedEnvironmentsMaintenanceConfiguration       | 2026-01-01         | v20260101        | v0.1.0         | -      |
+| ManagedEnvironmentsManagedCertificate             | 2025-01-01         | v20250101        | v0.1.0         | -      |
+| ManagedEnvironmentsPrivateEndpointConnection      | 2026-01-01         | v20260101        | v0.1.0         | -      |
+| ManagedEnvironmentsStorage                        | 2026-01-01         | v20260101        | v0.1.0         | -      |
+| SandboxGroup                                      | 2026-07-01         | v20260701        | v0.1.0         | -      |
+| SandboxGroupsVnetConnection                       | 2026-07-01         | v20260701        | v0.1.0         | -      |
+| SessionPool                                       | 2026-01-01         | v20260101        | v0.1.0         | -      |
 
 ## AppComplianceAutomation
 
@@ -316,8 +328,10 @@ title: Supported Resources
 | AutomationAccountsHybridRunbookWorkerGroup    | 2024-10-23  | v20241023   | v0.1.0         | -      |
 | AutomationAccountsJobSchedule                 | 2024-10-23  | v20241023   | v0.1.0         | -      |
 | AutomationAccountsModule                      | 2024-10-23  | v20241023   | v0.1.0         | -      |
+| AutomationAccountsNodeConfiguration           | 2024-10-23  | v20241023   | v0.1.0         | -      |
 | AutomationAccountsPowerShell72Module          | 2023-11-01  | v20231101   | v0.1.0         | -      |
 | AutomationAccountsPrivateEndpointConnection   | 2024-10-23  | v20241023   | v0.1.0         | -      |
+| AutomationAccountsPython2Package              | 2024-10-23  | v20241023   | v0.1.0         | -      |
 | AutomationAccountsPython3Package              | 2024-10-23  | v20241023   | v0.1.0         | -      |
 | AutomationAccountsRunbook                     | 2024-10-23  | v20241023   | v0.1.0         | -      |
 | AutomationAccountsRuntimeEnvironment          | 2024-10-23  | v20241023   | v0.1.0         | -      |
@@ -705,6 +719,7 @@ title: Supported Resources
 | Gallery                                                    | 2026-03-03  | v20260303   | v0.1.0         | -      |
 | HostGroup                                                  | 2025-04-01  | v20250401   | v0.1.0         | -      |
 | HostGroupsHost                                             | 2025-04-01  | v20250401   | v0.1.0         | -      |
+| InterconnectBlock                                          | 2026-04-01  | v20260401   | v0.1.0         | -      |
 | ProximityPlacementGroup                                    | 2025-04-01  | v20250401   | v0.1.0         | -      |
 | RestorePointCollection                                     | 2025-04-01  | v20250401   | v0.1.0         | -      |
 | RestorePointCollectionsRestorePoint                        | 2025-04-01  | v20250401   | v0.1.0         | -      |
@@ -1089,6 +1104,7 @@ title: Supported Resources
 
 | Resource                                 | ARM Version | CRD Version | Supported From | Sample |
 |------------------------------------------|-------------|-------------|----------------|--------|
+| FlexibleServersMigration                 | 2025-08-01  | v20250801   | v0.1.0         | -      |
 | FlexibleServersPrivateEndpointConnection | 2025-08-01  | v20250801   | v0.1.0         | -      |
 | ServerGroupsv2                           | 2022-11-08  | v20221108   | v0.1.0         | -      |
 | ServerGroupsv2CoordinatorConfiguration   | 2022-11-08  | v20221108   | v0.1.0         | -      |
@@ -1395,6 +1411,18 @@ title: Supported Resources
 | TargetsSolution                            | 2026-06-01  | v20260601   | v0.1.0         | -      |
 | TargetsSolutionsInstance                   | 2026-06-01  | v20260601   | v0.1.0         | -      |
 | TargetsSolutionsVersion                    | 2026-06-01  | v20260601   | v0.1.0         | -      |
+
+## Cdn
+
+<!-- Documentation generated by azure-service-operator-codegen. DO NOT EDIT. -->
+
+### Released
+
+| Resource                   | ARM Version | CRD Version | Supported From | Sample |
+|----------------------------|-------------|-------------|----------------|--------|
+| EdgeAction                 | 2026-10-01  | v20261001   | v0.1.0         | -      |
+| EdgeActionsExecutionFilter | 2026-10-01  | v20261001   | v0.1.0         | -      |
+| EdgeActionsVersion         | 2026-10-01  | v20261001   | v0.1.0         | -      |
 
 ## EdgeOrder
 

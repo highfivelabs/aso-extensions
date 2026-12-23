@@ -714,7 +714,7 @@ SpringAppsDeployment: Resource
 │   │       │   ├── RelativePath: *string
 │   │       │   ├── Type: *string
 │   │       │   └── Version: *string
-│   │       ├── CustomContainer: *Object (5 properties)
+│   │       ├── Container: *Object (5 properties)
 │   │       │   ├── CustomContainer: *Object (7 properties)
 │   │       │   │   ├── Args: string[]
 │   │       │   │   ├── Command: string[]
@@ -730,14 +730,14 @@ SpringAppsDeployment: Resource
 │   │       │   ├── RelativePath: *string
 │   │       │   ├── Type: *string
 │   │       │   └── Version: *string
-│   │       ├── JarUploaded: *Object (6 properties)
+│   │       ├── Jar: *Object (6 properties)
 │   │       │   ├── JvmOptions: *string
 │   │       │   ├── PropertyBag: genruntime.PropertyBag
 │   │       │   ├── RelativePath: *string
 │   │       │   ├── RuntimeVersion: *string
 │   │       │   ├── Type: *string
 │   │       │   └── Version: *string
-│   │       ├── NetCoreZipUploaded: *Object (6 properties)
+│   │       ├── NetCoreZip: *Object (6 properties)
 │   │       │   ├── NetCoreMainEntryPath: *string
 │   │       │   ├── PropertyBag: genruntime.PropertyBag
 │   │       │   ├── RelativePath: *string
@@ -745,14 +745,14 @@ SpringAppsDeployment: Resource
 │   │       │   ├── Type: *string
 │   │       │   └── Version: *string
 │   │       ├── PropertyBag: genruntime.PropertyBag
-│   │       ├── SourceUploaded: *Object (6 properties)
+│   │       ├── Source: *Object (6 properties)
 │   │       │   ├── ArtifactSelector: *string
 │   │       │   ├── PropertyBag: genruntime.PropertyBag
 │   │       │   ├── RelativePath: *string
 │   │       │   ├── RuntimeVersion: *string
 │   │       │   ├── Type: *string
 │   │       │   └── Version: *string
-│   │       └── WarUploaded: *Object (7 properties)
+│   │       └── War: *Object (7 properties)
 │   │           ├── JvmOptions: *string
 │   │           ├── PropertyBag: genruntime.PropertyBag
 │   │           ├── RelativePath: *string

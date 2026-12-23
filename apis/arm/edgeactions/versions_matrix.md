@@ -1,0 +1,29 @@
+| Type Definitions in package "edgeactions"  | v20261001 |
+|--------------------------------------------|-----------|
+| APIVersion                                 | v20261001 |
+| EdgeAction                                 | v20261001 |
+| EdgeActionAttachment_STATUS                | v20261001 |
+| EdgeActionExecutionFilterProperties        | v20261001 |
+| EdgeActionExecutionFilterProperties_STATUS | v20261001 |
+| EdgeActionIsDefaultVersion                 | v20261001 |
+| EdgeActionIsDefaultVersion_STATUS          | v20261001 |
+| EdgeActionProperties_STATUS                | v20261001 |
+| EdgeActionVersionDeploymentType            | v20261001 |
+| EdgeActionVersionDeploymentType_STATUS     | v20261001 |
+| EdgeActionVersionProperties                | v20261001 |
+| EdgeActionVersionProperties_STATUS         | v20261001 |
+| EdgeActionVersionValidationStatus_STATUS   | v20261001 |
+| EdgeAction_STATUS                          | v20261001 |
+| EdgeAction_Spec                            | v20261001 |
+| EdgeActionsExecutionFilter                 | v20261001 |
+| EdgeActionsExecutionFilter_STATUS          | v20261001 |
+| EdgeActionsExecutionFilter_Spec            | v20261001 |
+| EdgeActionsVersion                         | v20261001 |
+| EdgeActionsVersion_STATUS                  | v20261001 |
+| EdgeActionsVersion_Spec                    | v20261001 |
+| ProvisioningState_STATUS                   | v20261001 |
+| SkuType                                    | v20261001 |
+| SkuType_STATUS                             | v20261001 |
+| SystemData_CreatedByType_STATUS            | v20261001 |
+| SystemData_LastModifiedByType_STATUS       | v20261001 |
+| SystemData_STATUS                          | v20261001 |

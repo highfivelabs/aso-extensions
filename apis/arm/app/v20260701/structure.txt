@@ -816,6 +816,83 @@ ContainerAppsPrivateEndpointConnection: Resource
     │       └── "User"
     └── Type: *string
 
+ManagedEnvironmentsDaprComponentsResiliencyPolicy: Resource
+├── Owner: ManagedEnvironments_DaprComponent
+├── Spec: Object (5 properties)
+│   ├── AzureName: string
+│   ├── InboundPolicy: *Object (3 properties)
+│   │   ├── CircuitBreakerPolicy: *Object (3 properties)
+│   │   │   ├── ConsecutiveErrors: *int
+│   │   │   ├── IntervalInSeconds: *int
+│   │   │   └── TimeoutInSeconds: *int
+│   │   ├── HttpRetryPolicy: *Object (2 properties)
+│   │   │   ├── MaxRetries: *int
+│   │   │   └── RetryBackOff: *Object (2 properties)
+│   │   │       ├── InitialDelayInMilliseconds: *int
+│   │   │       └── MaxIntervalInMilliseconds: *int
+│   │   └── TimeoutPolicy: *Object (1 property)
+│   │       └── ResponseTimeoutInSeconds: *int
+│   ├── OperatorSpec: *Object (2 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── OutboundPolicy: *Object (3 properties)
+│   │   ├── CircuitBreakerPolicy: *Object (3 properties)
+│   │   │   ├── ConsecutiveErrors: *int
+│   │   │   ├── IntervalInSeconds: *int
+│   │   │   └── TimeoutInSeconds: *int
+│   │   ├── HttpRetryPolicy: *Object (2 properties)
+│   │   │   ├── MaxRetries: *int
+│   │   │   └── RetryBackOff: *Object (2 properties)
+│   │   │       ├── InitialDelayInMilliseconds: *int
+│   │   │       └── MaxIntervalInMilliseconds: *int
+│   │   └── TimeoutPolicy: *Object (1 property)
+│   │       └── ResponseTimeoutInSeconds: *int
+│   └── Owner: *genruntime.KnownResourceReference
+└── Status: Object (7 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── Id: *string
+    ├── InboundPolicy: *Object (3 properties)
+    │   ├── CircuitBreakerPolicy: *Object (3 properties)
+    │   │   ├── ConsecutiveErrors: *int
+    │   │   ├── IntervalInSeconds: *int
+    │   │   └── TimeoutInSeconds: *int
+    │   ├── HttpRetryPolicy: *Object (2 properties)
+    │   │   ├── MaxRetries: *int
+    │   │   └── RetryBackOff: *Object (2 properties)
+    │   │       ├── InitialDelayInMilliseconds: *int
+    │   │       └── MaxIntervalInMilliseconds: *int
+    │   └── TimeoutPolicy: *Object (1 property)
+    │       └── ResponseTimeoutInSeconds: *int
+    ├── Name: *string
+    ├── OutboundPolicy: *Object (3 properties)
+    │   ├── CircuitBreakerPolicy: *Object (3 properties)
+    │   │   ├── ConsecutiveErrors: *int
+    │   │   ├── IntervalInSeconds: *int
+    │   │   └── TimeoutInSeconds: *int
+    │   ├── HttpRetryPolicy: *Object (2 properties)
+    │   │   ├── MaxRetries: *int
+    │   │   └── RetryBackOff: *Object (2 properties)
+    │   │       ├── InitialDelayInMilliseconds: *int
+    │   │       └── MaxIntervalInMilliseconds: *int
+    │   └── TimeoutPolicy: *Object (1 property)
+    │       └── ResponseTimeoutInSeconds: *int
+    ├── SystemData: *Object (6 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *Enum (4 values)
+    │   │   ├── "Application"
+    │   │   ├── "Key"
+    │   │   ├── "ManagedIdentity"
+    │   │   └── "User"
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   └── LastModifiedByType: *Enum (4 values)
+    │       ├── "Application"
+    │       ├── "Key"
+    │       ├── "ManagedIdentity"
+    │       └── "User"
+    └── Type: *string
+
 ManagedEnvironmentsDotNetComponent: Resource
 ├── Owner: ManagedEnvironment
 ├── Spec: Object (6 properties)

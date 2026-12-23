@@ -114,6 +114,18 @@
 | DaprComponentProperties                                                          |           |                  | v20260101 |                  |           |
 | DaprComponentProperties_STATUS                                                   |           |                  | v20260101 |                  |           |
 | DaprComponentProvisioningState_STATUS                                            |           |                  | v20260101 |                  |           |
+| DaprComponentResiliencyPolicyCircuitBreakerPolicyConfiguration                   |           |                  |           |                  | v20260701 |
+| DaprComponentResiliencyPolicyCircuitBreakerPolicyConfiguration_STATUS            |           |                  |           |                  | v20260701 |
+| DaprComponentResiliencyPolicyConfiguration                                       |           |                  |           |                  | v20260701 |
+| DaprComponentResiliencyPolicyConfiguration_STATUS                                |           |                  |           |                  | v20260701 |
+| DaprComponentResiliencyPolicyHttpRetryBackOffConfiguration                       |           |                  |           |                  | v20260701 |
+| DaprComponentResiliencyPolicyHttpRetryBackOffConfiguration_STATUS                |           |                  |           |                  | v20260701 |
+| DaprComponentResiliencyPolicyHttpRetryPolicyConfiguration                        |           |                  |           |                  | v20260701 |
+| DaprComponentResiliencyPolicyHttpRetryPolicyConfiguration_STATUS                 |           |                  |           |                  | v20260701 |
+| DaprComponentResiliencyPolicyProperties                                          |           |                  |           |                  | v20260701 |
+| DaprComponentResiliencyPolicyProperties_STATUS                                   |           |                  |           |                  | v20260701 |
+| DaprComponentResiliencyPolicyTimeoutPolicyConfiguration                          |           |                  |           |                  | v20260701 |
+| DaprComponentResiliencyPolicyTimeoutPolicyConfiguration_STATUS                   |           |                  |           |                  | v20260701 |
 | DaprConfiguration_STATUS                                                         |           | v20251002preview |           |                  |           |
 | DaprMetadata                                                                     | v20250101 |                  | v20260101 |                  |           |
 | DaprMetadata_STATUS                                                              | v20250101 |                  | v20260101 |                  |           |
@@ -244,6 +256,9 @@
 | ManagedEnvironmentsDaprComponent                                                 | v20250101 |                  |           |                  |           |
 | ManagedEnvironmentsDaprComponent_STATUS                                          | v20250101 |                  |           |                  |           |
 | ManagedEnvironmentsDaprComponent_Spec                                            | v20250101 |                  |           |                  |           |
+| ManagedEnvironmentsDaprComponentsResiliencyPolicy                                |           |                  |           |                  | v20260701 |
+| ManagedEnvironmentsDaprComponentsResiliencyPolicy_STATUS                         |           |                  |           |                  | v20260701 |
+| ManagedEnvironmentsDaprComponentsResiliencyPolicy_Spec                           |           |                  |           |                  | v20260701 |
 | ManagedEnvironmentsDaprSubscription                                              |           |                  |           | v20260302preview |           |
 | ManagedEnvironmentsDaprSubscription_STATUS                                       |           |                  |           | v20260302preview |           |
 | ManagedEnvironmentsDaprSubscription_Spec                                         |           |                  |           | v20260302preview |           |

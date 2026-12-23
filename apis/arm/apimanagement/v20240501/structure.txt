@@ -932,6 +932,317 @@ ProductWiki: Resource
     ├── Name: *string
     └── Type: *string
 
+ServiceApisIssue: Resource
+├── Owner: Service_Api
+├── Spec: Object (9 properties)
+│   ├── ApiReference: *genruntime.ResourceReference
+│   ├── AzureName: Validated<string> (3 rules)
+│   │   ├── Rule 0: MaxLength: 256
+│   │   ├── Rule 1: MinLength: 1
+│   │   └── Rule 2: Pattern: "^[^*#&+:<>?]+$"
+│   ├── CreatedDate: *string
+│   ├── Description: *string
+│   ├── OperatorSpec: *Object (2 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── State: *Enum (5 values)
+│   │   ├── "closed"
+│   │   ├── "open"
+│   │   ├── "proposed"
+│   │   ├── "removed"
+│   │   └── "resolved"
+│   ├── Title: *string
+│   └── UserReference: *genruntime.ResourceReference
+└── Status: Object (10 properties)
+    ├── ApiId: *string
+    ├── Conditions: conditions.Condition[]
+    ├── CreatedDate: *string
+    ├── Description: *string
+    ├── Id: *string
+    ├── Name: *string
+    ├── State: *Enum (5 values)
+    │   ├── "closed"
+    │   ├── "open"
+    │   ├── "proposed"
+    │   ├── "removed"
+    │   └── "resolved"
+    ├── Title: *string
+    ├── Type: *string
+    └── UserId: *string
+
+ServiceApisIssuesAttachment: Resource
+├── Owner: ServiceApisIssue
+├── Spec: Object (6 properties)
+│   ├── AzureName: Validated<string> (3 rules)
+│   │   ├── Rule 0: MaxLength: 256
+│   │   ├── Rule 1: MinLength: 1
+│   │   └── Rule 2: Pattern: "^[^*#&+:<>?]+$"
+│   ├── Content: *string
+│   ├── ContentFormat: *string
+│   ├── OperatorSpec: *Object (2 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── Owner: *genruntime.KnownResourceReference
+│   └── Title: *string
+└── Status: Object (7 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── Content: *string
+    ├── ContentFormat: *string
+    ├── Id: *string
+    ├── Name: *string
+    ├── Title: *string
+    └── Type: *string
+
+ServiceApisIssuesComment: Resource
+├── Owner: ServiceApisIssue
+├── Spec: Object (6 properties)
+│   ├── AzureName: Validated<string> (3 rules)
+│   │   ├── Rule 0: MaxLength: 256
+│   │   ├── Rule 1: MinLength: 1
+│   │   └── Rule 2: Pattern: "^[^*#&+:<>?]+$"
+│   ├── CreatedDate: *string
+│   ├── OperatorSpec: *Object (2 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── Text: *string
+│   └── UserReference: *genruntime.ResourceReference
+└── Status: Object (7 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── CreatedDate: *string
+    ├── Id: *string
+    ├── Name: *string
+    ├── Text: *string
+    ├── Type: *string
+    └── UserId: *string
+
+ServiceContentType: Resource
+├── Owner: Service
+├── Spec: Object (8 properties)
+│   ├── AzureName: Validated<string> (2 rules)
+│   │   ├── Rule 0: MaxLength: 80
+│   │   └── Rule 1: MinLength: 1
+│   ├── Description: *string
+│   ├── Id: *string
+│   ├── Name: *string
+│   ├── OperatorSpec: *Object (2 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── Schema: map[string]v1.JSON
+│   └── Version: *string
+└── Status: Object (9 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── Description: *string
+    ├── Id: *string
+    ├── Name: *string
+    ├── PropertiesId: *string
+    ├── PropertiesName: *string
+    ├── Schema: map[string]v1.JSON
+    ├── Type: *string
+    └── Version: *string
+
+ServiceContentTypesContentItem: Resource
+├── Owner: ServiceContentType
+├── Spec: Object (4 properties)
+│   ├── AzureName: Validated<string> (2 rules)
+│   │   ├── Rule 0: MaxLength: 80
+│   │   └── Rule 1: MinLength: 1
+│   ├── OperatorSpec: *Object (2 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── Owner: *genruntime.KnownResourceReference
+│   └── Properties: *v1.JSON
+└── Status: Object (5 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── Id: *string
+    ├── Name: *string
+    ├── Properties: *v1.JSON
+    └── Type: *string
+
+ServicePortalconfig: Resource
+├── Owner: Service
+├── Spec: Object (9 properties)
+│   ├── AzureName: Validated<string> (2 rules)
+│   │   ├── Rule 0: MaxLength: 80
+│   │   └── Rule 1: MinLength: 1
+│   ├── Cors: *Object (1 property)
+│   │   └── AllowedOrigins: string[]
+│   ├── Csp: *Object (3 properties)
+│   │   ├── AllowedSources: string[]
+│   │   ├── Mode: *Enum (3 values)
+│   │   │   ├── "disabled"
+│   │   │   ├── "enabled"
+│   │   │   └── "reportOnly"
+│   │   └── ReportUri: string[]
+│   ├── Delegation: *Object (4 properties)
+│   │   ├── DelegateRegistration: *bool
+│   │   ├── DelegateSubscription: *bool
+│   │   ├── DelegationUrl: *string
+│   │   └── ValidationKey: *genruntime.SecretReference
+│   ├── EnableBasicAuth: *bool
+│   ├── OperatorSpec: *Object (2 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── Signin: *Object (1 property)
+│   │   └── Require: *bool
+│   └── Signup: *Object (1 property)
+│       └── TermsOfService: *Object (2 properties)
+│           ├── RequireConsent: *bool
+│           └── Text: *string
+└── Status: Object (10 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── Cors: *Object (1 property)
+    │   └── AllowedOrigins: string[]
+    ├── Csp: *Object (3 properties)
+    │   ├── AllowedSources: string[]
+    │   ├── Mode: *Enum (3 values)
+    │   │   ├── "disabled"
+    │   │   ├── "enabled"
+    │   │   └── "reportOnly"
+    │   └── ReportUri: string[]
+    ├── Delegation: *Object (3 properties)
+    │   ├── DelegateRegistration: *bool
+    │   ├── DelegateSubscription: *bool
+    │   └── DelegationUrl: *string
+    ├── EnableBasicAuth: *bool
+    ├── Id: *string
+    ├── Name: *string
+    ├── Signin: *Object (1 property)
+    │   └── Require: *bool
+    ├── Signup: *Object (1 property)
+    │   └── TermsOfService: *Object (2 properties)
+    │       ├── RequireConsent: *bool
+    │       └── Text: *string
+    └── Type: *string
+
+ServicePortalsettingsDelegation: Resource
+├── Owner: Service
+├── Spec: Object (6 properties)
+│   ├── OperatorSpec: *Object (2 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── Subscriptions: *Object (1 property)
+│   │   └── Enabled: *bool
+│   ├── Url: *string
+│   ├── UserRegistration: *Object (1 property)
+│   │   └── Enabled: *bool
+│   └── ValidationKey: *genruntime.SecretReference
+└── Status: Object (7 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── Id: *string
+    ├── Name: *string
+    ├── Subscriptions: *Object (1 property)
+    │   └── Enabled: *bool
+    ├── Type: *string
+    ├── Url: *string
+    └── UserRegistration: *Object (1 property)
+        └── Enabled: *bool
+
+ServicePortalsettingsSignin: Resource
+├── Owner: Service
+├── Spec: Object (3 properties)
+│   ├── Enabled: *bool
+│   ├── OperatorSpec: *Object (2 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   └── Owner: *genruntime.KnownResourceReference
+└── Status: Object (5 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── Enabled: *bool
+    ├── Id: *string
+    ├── Name: *string
+    └── Type: *string
+
+ServicePortalsettingsSignup: Resource
+├── Owner: Service
+├── Spec: Object (4 properties)
+│   ├── Enabled: *bool
+│   ├── OperatorSpec: *Object (2 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── Owner: *genruntime.KnownResourceReference
+│   └── TermsOfService: *Object (3 properties)
+│       ├── ConsentRequired: *bool
+│       ├── Enabled: *bool
+│       └── Text: *string
+└── Status: Object (6 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── Enabled: *bool
+    ├── Id: *string
+    ├── Name: *string
+    ├── TermsOfService: *Object (3 properties)
+    │   ├── ConsentRequired: *bool
+    │   ├── Enabled: *bool
+    │   └── Text: *string
+    └── Type: *string
+
+ServiceTemplate: Resource
+├── Owner: Service
+├── Spec: Object (8 properties)
+│   ├── AzureName: string
+│   ├── Body: Validated<*string> (1 rule)
+│   │   └── Rule 0: MinLength: 1
+│   ├── Description: *string
+│   ├── OperatorSpec: *Object (2 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── Parameters: Object (3 properties)[]
+│   │   ├── Description: Validated<*string> (3 rules)
+│   │   │   ├── Rule 0: MaxLength: 256
+│   │   │   ├── Rule 1: MinLength: 1
+│   │   │   └── Rule 2: Pattern: "^[A-Za-z0-9-._]+$"
+│   │   ├── Name: Validated<*string> (3 rules)
+│   │   │   ├── Rule 0: MaxLength: 256
+│   │   │   ├── Rule 1: MinLength: 1
+│   │   │   └── Rule 2: Pattern: "^[A-Za-z0-9-._]+$"
+│   │   └── Title: Validated<*string> (2 rules)
+│   │       ├── Rule 0: MaxLength: 4096
+│   │       └── Rule 1: MinLength: 1
+│   ├── Subject: Validated<*string> (2 rules)
+│   │   ├── Rule 0: MaxLength: 1000
+│   │   └── Rule 1: MinLength: 1
+│   └── Title: *string
+└── Status: Object (10 properties)
+    ├── Body: *string
+    ├── Conditions: conditions.Condition[]
+    ├── Description: *string
+    ├── Id: *string
+    ├── IsDefault: *bool
+    ├── Name: *string
+    ├── Parameters: Object (3 properties)[]
+    │   ├── Description: *string
+    │   ├── Name: *string
+    │   └── Title: *string
+    ├── Subject: *string
+    ├── Title: *string
+    └── Type: *string
+
+ServiceTenant: Resource
+├── Owner: Service
+├── Spec: Object (7 properties)
+│   ├── AzureName: string
+│   ├── Enabled: *bool
+│   ├── OperatorSpec: *Object (2 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── PrimaryKey: *genruntime.SecretReference
+│   ├── PrincipalId: *string
+│   └── SecondaryKey: *genruntime.SecretReference
+└── Status: Object (7 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── Enabled: *bool
+    ├── Id: *string
+    ├── Name: *string
+    ├── PrincipalId: *string
+    ├── PropertiesId: *string
+    └── Type: *string
+
 Tag: Resource
 ├── Owner: Service
 ├── Spec: Object (4 properties)

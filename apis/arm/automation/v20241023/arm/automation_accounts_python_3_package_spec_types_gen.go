@@ -31,9 +31,3 @@ func (python3Package *AutomationAccountsPython3Package_Spec) GetName() string {
 func (python3Package *AutomationAccountsPython3Package_Spec) GetType() string {
 	return "Microsoft.Automation/automationAccounts/python3Packages"
 }
-
-// The parameters supplied to the create or update module properties.
-type PythonPackageCreateProperties struct {
-	// ContentLink: Gets or sets the module content link.
-	ContentLink *ContentLink `json:"contentLink,omitempty"`
-}

@@ -1,15 +1,43 @@
 | Type Definitions in package "dbforpostgresql"     | v20221108 | v20250801 |
 |---------------------------------------------------|-----------|-----------|
 | APIVersion                                        | v20221108 | v20250801 |
+| AdminCredentials                                  |           | v20250801 |
+| Cancel                                            |           | v20250801 |
+| Cancel_STATUS                                     |           | v20250801 |
 | ClusterProperties                                 | v20221108 |           |
 | ClusterProperties_STATUS                          | v20221108 |           |
+| DatabaseMigrationState_STATUS                     |           | v20250801 |
+| DbLevelValidationStatus_STATUS                    |           | v20250801 |
+| DbServerMetadata_STATUS                           |           | v20250801 |
 | FirewallRuleProperties                            | v20221108 |           |
 | FirewallRuleProperties_STATUS                     | v20221108 |           |
+| FlexibleServersMigration                          |           | v20250801 |
+| FlexibleServersMigration_STATUS                   |           | v20250801 |
+| FlexibleServersMigration_Spec                     |           | v20250801 |
 | FlexibleServersPrivateEndpointConnection          |           | v20250801 |
 | FlexibleServersPrivateEndpointConnection_STATUS   |           | v20250801 |
 | FlexibleServersPrivateEndpointConnection_Spec     |           | v20250801 |
+| LogicalReplicationOnSourceServer                  |           | v20250801 |
+| LogicalReplicationOnSourceServer_STATUS           |           | v20250801 |
 | MaintenanceWindow                                 | v20221108 |           |
 | MaintenanceWindow_STATUS                          | v20221108 |           |
+| MigrateRolesAndPermissions                        |           | v20250801 |
+| MigrateRolesAndPermissions_STATUS                 |           | v20250801 |
+| MigrationDatabaseState_STATUS                     |           | v20250801 |
+| MigrationMode                                     |           | v20250801 |
+| MigrationMode_STATUS                              |           | v20250801 |
+| MigrationOption                                   |           | v20250801 |
+| MigrationOption_STATUS                            |           | v20250801 |
+| MigrationProperties                               |           | v20250801 |
+| MigrationProperties_STATUS                        |           | v20250801 |
+| MigrationSecretParameters                         |           | v20250801 |
+| MigrationSecretParameters_STATUS                  |           | v20250801 |
+| MigrationState_STATUS                             |           | v20250801 |
+| MigrationStatus_STATUS                            |           | v20250801 |
+| MigrationSubstateDetails_STATUS                   |           | v20250801 |
+| MigrationSubstate_STATUS                          |           | v20250801 |
+| OverwriteDatabasesOnTargetServer                  |           | v20250801 |
+| OverwriteDatabasesOnTargetServer_STATUS           |           | v20250801 |
 | PrivateEndpointConnectionProperties               | v20221108 | v20250801 |
 | PrivateEndpointConnectionProperties_STATUS        | v20221108 | v20250801 |
 | PrivateEndpointConnectionProvisioningState        | v20221108 | v20250801 |
@@ -44,7 +72,21 @@
 | ServerGroupsv2_STATUS                             | v20221108 |           |
 | ServerGroupsv2_Spec                               | v20221108 |           |
 | ServerNameItem_STATUS                             | v20221108 |           |
+| ServerSku_STATUS                                  |           | v20250801 |
 | SimplePrivateEndpointConnection_STATUS            | v20221108 |           |
+| SkuTier_STATUS                                    |           | v20250801 |
+| SourceType                                        |           | v20250801 |
+| SourceType_STATUS                                 |           | v20250801 |
+| SslMode                                           |           | v20250801 |
+| SslMode_STATUS                                    |           | v20250801 |
+| StartDataMigration                                |           | v20250801 |
+| StartDataMigration_STATUS                         |           | v20250801 |
 | SystemData_CreatedByType_STATUS                   | v20221108 | v20250801 |
 | SystemData_LastModifiedByType_STATUS              | v20221108 | v20250801 |
 | SystemData_STATUS                                 | v20221108 | v20250801 |
+| TriggerCutover                                    |           | v20250801 |
+| TriggerCutover_STATUS                             |           | v20250801 |
+| ValidationDetails_STATUS                          |           | v20250801 |
+| ValidationMessage_STATUS                          |           | v20250801 |
+| ValidationState_STATUS                            |           | v20250801 |
+| ValidationSummaryItem_STATUS                      |           | v20250801 |

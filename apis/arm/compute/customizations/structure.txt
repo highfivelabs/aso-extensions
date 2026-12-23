@@ -25,6 +25,8 @@ HostGroupExtension: Object (0 properties)
 
 HostGroupsHostExtension: Object (0 properties)
 
+InterconnectBlockExtension: Object (0 properties)
+
 ProximityPlacementGroupExtension: Object (0 properties)
 
 RestorePointCollectionExtension: Object (0 properties)

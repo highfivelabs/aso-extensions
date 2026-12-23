@@ -9,7 +9,8 @@ import (
 	"github.com/Azure/azure-service-operator/v2/pkg/genruntime/configmaps"
 	"github.com/Azure/azure-service-operator/v2/pkg/genruntime/core"
 	"github.com/Azure/azure-service-operator/v2/pkg/genruntime/secrets"
-	storage "github.com/highfivelabs/aso-extensions/apis/arm/compute/v20260303/storage"
+	v20260303s "github.com/highfivelabs/aso-extensions/apis/arm/compute/v20260303/storage"
+	v20260401s "github.com/highfivelabs/aso-extensions/apis/arm/compute/v20260401/storage"
 	"github.com/rotisserie/eris"
 	"k8s.io/apiextensions-apiserver/pkg/apis/apiextensions/v1"
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
@@ -472,6 +473,74 @@ type Placement struct {
 	ZonePlacementPolicy *string                `json:"zonePlacementPolicy,omitempty"`
 }
 
+// AssignProperties_From_Placement populates our Placement from the provided source Placement
+func (placement *Placement) AssignProperties_From_Placement(source *v20260401s.Placement) error {
+	// Clone the existing property bag
+	propertyBag := genruntime.NewPropertyBag(source.PropertyBag)
+
+	// ExcludeZones
+	placement.ExcludeZones = genruntime.CloneSliceOfString(source.ExcludeZones)
+
+	// IncludeZones
+	placement.IncludeZones = genruntime.CloneSliceOfString(source.IncludeZones)
+
+	// ZonePlacementPolicy
+	placement.ZonePlacementPolicy = genruntime.ClonePointerToString(source.ZonePlacementPolicy)
+
+	// Update the property bag
+	if len(propertyBag) > 0 {
+		placement.PropertyBag = propertyBag
+	} else {
+		placement.PropertyBag = nil
+	}
+
+	// Invoke the augmentConversionForPlacement interface (if implemented) to customize the conversion
+	var placementAsAny any = placement
+	if augmentedPlacement, ok := placementAsAny.(augmentConversionForPlacement); ok {
+		err := augmentedPlacement.AssignPropertiesFrom(source)
+		if err != nil {
+			return eris.Wrap(err, "calling augmented AssignPropertiesFrom() for conversion")
+		}
+	}
+
+	// No error
+	return nil
+}
+
+// AssignProperties_To_Placement populates the provided destination Placement from our Placement
+func (placement *Placement) AssignProperties_To_Placement(destination *v20260401s.Placement) error {
+	// Clone the existing property bag
+	propertyBag := genruntime.NewPropertyBag(placement.PropertyBag)
+
+	// ExcludeZones
+	destination.ExcludeZones = genruntime.CloneSliceOfString(placement.ExcludeZones)
+
+	// IncludeZones
+	destination.IncludeZones = genruntime.CloneSliceOfString(placement.IncludeZones)
+
+	// ZonePlacementPolicy
+	destination.ZonePlacementPolicy = genruntime.ClonePointerToString(placement.ZonePlacementPolicy)
+
+	// Update the property bag
+	if len(propertyBag) > 0 {
+		destination.PropertyBag = propertyBag
+	} else {
+		destination.PropertyBag = nil
+	}
+
+	// Invoke the augmentConversionForPlacement interface (if implemented) to customize the conversion
+	var placementAsAny any = placement
+	if augmentedPlacement, ok := placementAsAny.(augmentConversionForPlacement); ok {
+		err := augmentedPlacement.AssignPropertiesTo(destination)
+		if err != nil {
+			return eris.Wrap(err, "calling augmented AssignPropertiesTo() for conversion")
+		}
+	}
+
+	// No error
+	return nil
+}
+
 // Storage version of v20250401.Placement_STATUS
 // Describes the user-defined constraints for resource hardware placement.
 type Placement_STATUS struct {
@@ -479,6 +548,74 @@ type Placement_STATUS struct {
 	IncludeZones        []string               `json:"includeZones,omitempty"`
 	PropertyBag         genruntime.PropertyBag `json:"$propertyBag,omitempty"`
 	ZonePlacementPolicy *string                `json:"zonePlacementPolicy,omitempty"`
+}
+
+// AssignProperties_From_Placement_STATUS populates our Placement_STATUS from the provided source Placement_STATUS
+func (placement *Placement_STATUS) AssignProperties_From_Placement_STATUS(source *v20260401s.Placement_STATUS) error {
+	// Clone the existing property bag
+	propertyBag := genruntime.NewPropertyBag(source.PropertyBag)
+
+	// ExcludeZones
+	placement.ExcludeZones = genruntime.CloneSliceOfString(source.ExcludeZones)
+
+	// IncludeZones
+	placement.IncludeZones = genruntime.CloneSliceOfString(source.IncludeZones)
+
+	// ZonePlacementPolicy
+	placement.ZonePlacementPolicy = genruntime.ClonePointerToString(source.ZonePlacementPolicy)
+
+	// Update the property bag
+	if len(propertyBag) > 0 {
+		placement.PropertyBag = propertyBag
+	} else {
+		placement.PropertyBag = nil
+	}
+
+	// Invoke the augmentConversionForPlacement_STATUS interface (if implemented) to customize the conversion
+	var placementAsAny any = placement
+	if augmentedPlacement, ok := placementAsAny.(augmentConversionForPlacement_STATUS); ok {
+		err := augmentedPlacement.AssignPropertiesFrom(source)
+		if err != nil {
+			return eris.Wrap(err, "calling augmented AssignPropertiesFrom() for conversion")
+		}
+	}
+
+	// No error
+	return nil
+}
+
+// AssignProperties_To_Placement_STATUS populates the provided destination Placement_STATUS from our Placement_STATUS
+func (placement *Placement_STATUS) AssignProperties_To_Placement_STATUS(destination *v20260401s.Placement_STATUS) error {
+	// Clone the existing property bag
+	propertyBag := genruntime.NewPropertyBag(placement.PropertyBag)
+
+	// ExcludeZones
+	destination.ExcludeZones = genruntime.CloneSliceOfString(placement.ExcludeZones)
+
+	// IncludeZones
+	destination.IncludeZones = genruntime.CloneSliceOfString(placement.IncludeZones)
+
+	// ZonePlacementPolicy
+	destination.ZonePlacementPolicy = genruntime.ClonePointerToString(placement.ZonePlacementPolicy)
+
+	// Update the property bag
+	if len(propertyBag) > 0 {
+		destination.PropertyBag = propertyBag
+	} else {
+		destination.PropertyBag = nil
+	}
+
+	// Invoke the augmentConversionForPlacement_STATUS interface (if implemented) to customize the conversion
+	var placementAsAny any = placement
+	if augmentedPlacement, ok := placementAsAny.(augmentConversionForPlacement_STATUS); ok {
+		err := augmentedPlacement.AssignPropertiesTo(destination)
+		if err != nil {
+			return eris.Wrap(err, "calling augmented AssignPropertiesTo() for conversion")
+		}
+	}
+
+	// No error
+	return nil
 }
 
 // Storage version of v20250401.Plan
@@ -687,6 +824,16 @@ type AllInstancesDown_STATUS struct {
 	PropertyBag          genruntime.PropertyBag `json:"$propertyBag,omitempty"`
 }
 
+type augmentConversionForPlacement interface {
+	AssignPropertiesFrom(src *v20260401s.Placement) error
+	AssignPropertiesTo(dst *v20260401s.Placement) error
+}
+
+type augmentConversionForPlacement_STATUS interface {
+	AssignPropertiesFrom(src *v20260401s.Placement_STATUS) error
+	AssignPropertiesTo(dst *v20260401s.Placement_STATUS) error
+}
+
 // Storage version of v20250401.BootDiagnostics
 // Boot Diagnostics is a debugging feature which allows you to view Console Output and Screenshot to diagnose VM status.
 // You can easily view the output of your console log. Azure also enables you to see a screenshot of the VM from the
@@ -724,7 +871,7 @@ type CommonUserAssignedIdentitiesValue_STATUS struct {
 }
 
 // AssignProperties_From_CommonUserAssignedIdentitiesValue_STATUS populates our CommonUserAssignedIdentitiesValue_STATUS from the provided source CommonUserAssignedIdentitiesValue_STATUS
-func (value *CommonUserAssignedIdentitiesValue_STATUS) AssignProperties_From_CommonUserAssignedIdentitiesValue_STATUS(source *storage.CommonUserAssignedIdentitiesValue_STATUS) error {
+func (value *CommonUserAssignedIdentitiesValue_STATUS) AssignProperties_From_CommonUserAssignedIdentitiesValue_STATUS(source *v20260303s.CommonUserAssignedIdentitiesValue_STATUS) error {
 	// Clone the existing property bag
 	propertyBag := genruntime.NewPropertyBag(source.PropertyBag)
 
@@ -755,7 +902,7 @@ func (value *CommonUserAssignedIdentitiesValue_STATUS) AssignProperties_From_Com
 }
 
 // AssignProperties_To_CommonUserAssignedIdentitiesValue_STATUS populates the provided destination CommonUserAssignedIdentitiesValue_STATUS from our CommonUserAssignedIdentitiesValue_STATUS
-func (value *CommonUserAssignedIdentitiesValue_STATUS) AssignProperties_To_CommonUserAssignedIdentitiesValue_STATUS(destination *storage.CommonUserAssignedIdentitiesValue_STATUS) error {
+func (value *CommonUserAssignedIdentitiesValue_STATUS) AssignProperties_To_CommonUserAssignedIdentitiesValue_STATUS(destination *v20260303s.CommonUserAssignedIdentitiesValue_STATUS) error {
 	// Clone the existing property bag
 	propertyBag := genruntime.NewPropertyBag(value.PropertyBag)
 
@@ -1082,7 +1229,7 @@ type UserAssignedIdentityDetails struct {
 }
 
 // AssignProperties_From_UserAssignedIdentityDetails populates our UserAssignedIdentityDetails from the provided source UserAssignedIdentityDetails
-func (details *UserAssignedIdentityDetails) AssignProperties_From_UserAssignedIdentityDetails(source *storage.UserAssignedIdentityDetails) error {
+func (details *UserAssignedIdentityDetails) AssignProperties_From_UserAssignedIdentityDetails(source *v20260303s.UserAssignedIdentityDetails) error {
 	// Clone the existing property bag
 	propertyBag := genruntime.NewPropertyBag(source.PropertyBag)
 
@@ -1110,7 +1257,7 @@ func (details *UserAssignedIdentityDetails) AssignProperties_From_UserAssignedId
 }
 
 // AssignProperties_To_UserAssignedIdentityDetails populates the provided destination UserAssignedIdentityDetails from our UserAssignedIdentityDetails
-func (details *UserAssignedIdentityDetails) AssignProperties_To_UserAssignedIdentityDetails(destination *storage.UserAssignedIdentityDetails) error {
+func (details *UserAssignedIdentityDetails) AssignProperties_To_UserAssignedIdentityDetails(destination *v20260303s.UserAssignedIdentityDetails) error {
 	// Clone the existing property bag
 	propertyBag := genruntime.NewPropertyBag(details.PropertyBag)
 
@@ -1349,13 +1496,13 @@ type AdditionalUnattendContent_STATUS struct {
 }
 
 type augmentConversionForCommonUserAssignedIdentitiesValue_STATUS interface {
-	AssignPropertiesFrom(src *storage.CommonUserAssignedIdentitiesValue_STATUS) error
-	AssignPropertiesTo(dst *storage.CommonUserAssignedIdentitiesValue_STATUS) error
+	AssignPropertiesFrom(src *v20260303s.CommonUserAssignedIdentitiesValue_STATUS) error
+	AssignPropertiesTo(dst *v20260303s.CommonUserAssignedIdentitiesValue_STATUS) error
 }
 
 type augmentConversionForUserAssignedIdentityDetails interface {
-	AssignPropertiesFrom(src *storage.UserAssignedIdentityDetails) error
-	AssignPropertiesTo(dst *storage.UserAssignedIdentityDetails) error
+	AssignPropertiesFrom(src *v20260303s.UserAssignedIdentityDetails) error
+	AssignPropertiesTo(dst *v20260303s.UserAssignedIdentityDetails) error
 }
 
 // Storage version of v20250401.AvailablePatchSummary_STATUS

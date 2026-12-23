@@ -27,27 +27,6 @@ type VirtualMachineScaleSetsVirtualMachinesDiagnosticRunCommand_STATUS struct {
 	Type *string `json:"type,omitempty"`
 }
 
-// Metadata pertaining to creation and last modification of the resource.
-type SystemData_STATUS struct {
-	// CreatedAt: The timestamp of resource creation (UTC).
-	CreatedAt *string `json:"createdAt,omitempty"`
-
-	// CreatedBy: The identity that created the resource.
-	CreatedBy *string `json:"createdBy,omitempty"`
-
-	// CreatedByType: The type of identity that created the resource.
-	CreatedByType *SystemData_CreatedByType_STATUS `json:"createdByType,omitempty"`
-
-	// LastModifiedAt: The timestamp of resource last modification (UTC)
-	LastModifiedAt *string `json:"lastModifiedAt,omitempty"`
-
-	// LastModifiedBy: The identity that last modified the resource.
-	LastModifiedBy *string `json:"lastModifiedBy,omitempty"`
-
-	// LastModifiedByType: The type of identity that last modified the resource.
-	LastModifiedByType *SystemData_LastModifiedByType_STATUS `json:"lastModifiedByType,omitempty"`
-}
-
 // Describes the properties of a Virtual Machine run command.
 type VirtualMachineRunCommandProperties_STATUS struct {
 	// AsyncExecution: Optional. If set to true, provisioning will complete as soon as the script starts and will not wait for
@@ -138,40 +117,6 @@ type RunCommandManagedIdentity_STATUS struct {
 	ObjectId *string `json:"objectId,omitempty"`
 }
 
-type SystemData_CreatedByType_STATUS string
-
-const (
-	SystemData_CreatedByType_STATUS_Application     = SystemData_CreatedByType_STATUS("Application")
-	SystemData_CreatedByType_STATUS_Key             = SystemData_CreatedByType_STATUS("Key")
-	SystemData_CreatedByType_STATUS_ManagedIdentity = SystemData_CreatedByType_STATUS("ManagedIdentity")
-	SystemData_CreatedByType_STATUS_User            = SystemData_CreatedByType_STATUS("User")
-)
-
-// Mapping from string to SystemData_CreatedByType_STATUS
-var systemData_CreatedByType_STATUS_Values = map[string]SystemData_CreatedByType_STATUS{
-	"application":     SystemData_CreatedByType_STATUS_Application,
-	"key":             SystemData_CreatedByType_STATUS_Key,
-	"managedidentity": SystemData_CreatedByType_STATUS_ManagedIdentity,
-	"user":            SystemData_CreatedByType_STATUS_User,
-}
-
-type SystemData_LastModifiedByType_STATUS string
-
-const (
-	SystemData_LastModifiedByType_STATUS_Application     = SystemData_LastModifiedByType_STATUS("Application")
-	SystemData_LastModifiedByType_STATUS_Key             = SystemData_LastModifiedByType_STATUS("Key")
-	SystemData_LastModifiedByType_STATUS_ManagedIdentity = SystemData_LastModifiedByType_STATUS("ManagedIdentity")
-	SystemData_LastModifiedByType_STATUS_User            = SystemData_LastModifiedByType_STATUS("User")
-)
-
-// Mapping from string to SystemData_LastModifiedByType_STATUS
-var systemData_LastModifiedByType_STATUS_Values = map[string]SystemData_LastModifiedByType_STATUS{
-	"application":     SystemData_LastModifiedByType_STATUS_Application,
-	"key":             SystemData_LastModifiedByType_STATUS_Key,
-	"managedidentity": SystemData_LastModifiedByType_STATUS_ManagedIdentity,
-	"user":            SystemData_LastModifiedByType_STATUS_User,
-}
-
 // The instance view of a virtual machine run command.
 type VirtualMachineRunCommandInstanceView_STATUS struct {
 	// EndTime: Script end time.
@@ -255,24 +200,6 @@ var executionState_STATUS_Values = map[string]ExecutionState_STATUS{
 	"unknown":   ExecutionState_STATUS_Unknown,
 }
 
-// Instance view status.
-type InstanceViewStatus_STATUS struct {
-	// Code: The status code.
-	Code *string `json:"code,omitempty"`
-
-	// DisplayStatus: The short localizable label for the status.
-	DisplayStatus *string `json:"displayStatus,omitempty"`
-
-	// Level: The level code.
-	Level *StatusLevelTypes_STATUS `json:"level,omitempty"`
-
-	// Message: The detailed status message, including for alerts and error messages.
-	Message *string `json:"message,omitempty"`
-
-	// Time: The time of the status.
-	Time *string `json:"time,omitempty"`
-}
-
 // Script shell types.
 type ScriptShellTypes_STATUS string
 
@@ -285,20 +212,4 @@ const (
 var scriptShellTypes_STATUS_Values = map[string]ScriptShellTypes_STATUS{
 	"default":     ScriptShellTypes_STATUS_Default,
 	"powershell7": ScriptShellTypes_STATUS_Powershell7,
-}
-
-// The level code.
-type StatusLevelTypes_STATUS string
-
-const (
-	StatusLevelTypes_STATUS_Error   = StatusLevelTypes_STATUS("Error")
-	StatusLevelTypes_STATUS_Info    = StatusLevelTypes_STATUS("Info")
-	StatusLevelTypes_STATUS_Warning = StatusLevelTypes_STATUS("Warning")
-)
-
-// Mapping from string to StatusLevelTypes_STATUS
-var statusLevelTypes_STATUS_Values = map[string]StatusLevelTypes_STATUS{
-	"error":   StatusLevelTypes_STATUS_Error,
-	"info":    StatusLevelTypes_STATUS_Info,
-	"warning": StatusLevelTypes_STATUS_Warning,
 }

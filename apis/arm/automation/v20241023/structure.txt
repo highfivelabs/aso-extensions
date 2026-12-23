@@ -534,6 +534,54 @@ AutomationAccountsModule: Resource
     ├── Type: *string
     └── Version: *string
 
+AutomationAccountsNodeConfiguration: Resource
+├── Owner: AutomationAccount
+├── Spec: Object (7 properties)
+│   ├── AzureName: string
+│   ├── Configuration: *Object (1 property)
+│   │   └── Name: *string
+│   ├── IncrementNodeConfigurationBuild: *bool
+│   ├── OperatorSpec: *Object (2 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── Source: *Object (4 properties)
+│   │   ├── Hash: *Object (2 properties)
+│   │   │   ├── Algorithm: *string
+│   │   │   └── Value: *string
+│   │   ├── Type: *Enum (2 values)
+│   │   │   ├── "embeddedContent"
+│   │   │   └── "uri"
+│   │   ├── Value: *string
+│   │   └── Version: *string
+│   └── Tags: map[string]string
+└── Status: Object (10 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── Configuration: *Object (1 property)
+    │   └── Name: *string
+    ├── CreationTime: *string
+    ├── Id: *string
+    ├── IncrementNodeConfigurationBuild: *bool
+    ├── LastModifiedTime: *string
+    ├── Name: *string
+    ├── NodeCount: *int
+    ├── SystemData: *Object (6 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *Enum (4 values)
+    │   │   ├── "Application"
+    │   │   ├── "Key"
+    │   │   ├── "ManagedIdentity"
+    │   │   └── "User"
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   └── LastModifiedByType: *Enum (4 values)
+    │       ├── "Application"
+    │       ├── "Key"
+    │       ├── "ManagedIdentity"
+    │       └── "User"
+    └── Type: *string
+
 AutomationAccountsPrivateEndpointConnection: Resource
 ├── Owner: AutomationAccount
 ├── Spec: Object (6 properties)
@@ -575,6 +623,79 @@ AutomationAccountsPrivateEndpointConnection: Resource
     │       ├── "ManagedIdentity"
     │       └── "User"
     └── Type: *string
+
+AutomationAccountsPython2Package: Resource
+├── Owner: AutomationAccount
+├── Spec: Object (5 properties)
+│   ├── AzureName: string
+│   ├── ContentLink: *Object (4 properties)
+│   │   ├── ContentHash: *Object (2 properties)
+│   │   │   ├── Algorithm: *string
+│   │   │   └── Value: *string
+│   │   ├── Uri: *string
+│   │   ├── UriFromSecret: *genruntime.SecretReference
+│   │   └── Version: *string
+│   ├── OperatorSpec: *Object (2 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── Owner: *genruntime.KnownResourceReference
+│   └── Tags: map[string]string
+└── Status: Object (19 properties)
+    ├── ActivityCount: *int
+    ├── Conditions: conditions.Condition[]
+    ├── ContentLink: *Object (2 properties)
+    │   ├── ContentHash: *Object (2 properties)
+    │   │   ├── Algorithm: *string
+    │   │   └── Value: *string
+    │   └── Version: *string
+    ├── CreationTime: *string
+    ├── Description: *string
+    ├── Error: *Object (2 properties)
+    │   ├── Code: *string
+    │   └── Message: *string
+    ├── Etag: *string
+    ├── Id: *string
+    ├── IsComposite: *bool
+    ├── IsGlobal: *bool
+    ├── LastModifiedTime: *string
+    ├── Location: *string
+    ├── Name: *string
+    ├── ProvisioningState: *Enum (16 values)
+    │   ├── "ActivitiesStored"
+    │   ├── "Canceled"
+    │   ├── "ConnectionTypeImported"
+    │   ├── "ContentDownloaded"
+    │   ├── "ContentRetrieved"
+    │   ├── "ContentStored"
+    │   ├── "ContentValidated"
+    │   ├── "Created"
+    │   ├── "Creating"
+    │   ├── "Failed"
+    │   ├── "ModuleDataStored"
+    │   ├── "ModuleImportRunbookComplete"
+    │   ├── "RunningImportModuleRunbook"
+    │   ├── "StartingImportModuleRunbook"
+    │   ├── "Succeeded"
+    │   └── "Updating"
+    ├── SizeInBytes: *int
+    ├── SystemData: *Object (6 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *Enum (4 values)
+    │   │   ├── "Application"
+    │   │   ├── "Key"
+    │   │   ├── "ManagedIdentity"
+    │   │   └── "User"
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   └── LastModifiedByType: *Enum (4 values)
+    │       ├── "Application"
+    │       ├── "Key"
+    │       ├── "ManagedIdentity"
+    │       └── "User"
+    ├── Tags: map[string]string
+    ├── Type: *string
+    └── Version: *string
 
 AutomationAccountsPython3Package: Resource
 ├── Owner: AutomationAccount

@@ -1584,9 +1584,23 @@ VirtualMachine: Resource
     ├── VmId: *string
     └── Zones: string[]
 
+augmentConversionForApiEntityReference: Interface
+
+augmentConversionForApiEntityReference_STATUS: Interface
+
 augmentConversionForCommonUserAssignedIdentitiesValue_STATUS: Interface
 
 augmentConversionForInstanceViewStatus_STATUS: Interface
+
+augmentConversionForPlacement: Interface
+
+augmentConversionForPlacement_STATUS: Interface
+
+augmentConversionForSku: Interface
+
+augmentConversionForSku_STATUS: Interface
+
+augmentConversionForSubResourceReadOnly_STATUS: Interface
 
 augmentConversionForSystemData_STATUS: Interface
 

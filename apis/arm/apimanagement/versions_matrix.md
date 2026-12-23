@@ -1,6 +1,8 @@
 | Type Definitions in package "apimanagement"                             | v20240501 | v20261101 |
 |-------------------------------------------------------------------------|-----------|-----------|
 | APIVersion                                                              | v20240501 | v20261101 |
+| AccessInformationContractProperties_STATUS                              | v20240501 |           |
+| AccessInformationCreateParameterProperties                              | v20240501 |           |
 | AiGateway                                                               |           | v20261101 |
 | AiGatewayAgentHook                                                      |           | v20261101 |
 | AiGatewayAgentHookAuthorization                                         |           | v20261101 |
@@ -271,6 +273,8 @@
 | CircuitBreakerFailureCondition_STATUS                                   | v20240501 |           |
 | CircuitBreakerRule                                                      | v20240501 |           |
 | CircuitBreakerRule_STATUS                                               | v20240501 |           |
+| ContentTypeContractProperties                                           | v20240501 |           |
+| ContentTypeContractProperties_STATUS                                    | v20240501 |           |
 | DataMasking                                                             | v20240501 |           |
 | DataMaskingEntity                                                       | v20240501 |           |
 | DataMaskingEntity_Mode                                                  | v20240501 |           |
@@ -292,6 +296,10 @@
 | DocumentationContractProperties_STATUS                                  | v20240501 |           |
 | Documentation_STATUS                                                    | v20240501 |           |
 | Documentation_Spec                                                      | v20240501 |           |
+| EmailTemplateContractProperties_STATUS                                  | v20240501 |           |
+| EmailTemplateParametersContractProperties                               | v20240501 |           |
+| EmailTemplateParametersContractProperties_STATUS                        | v20240501 |           |
+| EmailTemplateUpdateParameterProperties                                  | v20240501 |           |
 | FailureStatusCodeRange                                                  | v20240501 |           |
 | FailureStatusCodeRange_STATUS                                           | v20240501 |           |
 | FrontendConfiguration_STATUS                                            | v20240501 |           |
@@ -324,6 +332,14 @@
 | IdentityProviderCreateContractProperties_Type                           | v20240501 |           |
 | IdentityProvider_STATUS                                                 | v20240501 |           |
 | IdentityProvider_Spec                                                   | v20240501 |           |
+| IssueAttachmentContractProperties                                       | v20240501 |           |
+| IssueAttachmentContractProperties_STATUS                                | v20240501 |           |
+| IssueCommentContractProperties                                          | v20240501 |           |
+| IssueCommentContractProperties_STATUS                                   | v20240501 |           |
+| IssueContractProperties                                                 | v20240501 |           |
+| IssueContractProperties_STATUS                                          | v20240501 |           |
+| IssueContractProperties_State                                           | v20240501 |           |
+| IssueContractProperties_State_STATUS                                    | v20240501 |           |
 | KeyVaultContractCreateProperties                                        | v20240501 |           |
 | KeyVaultContractProperties_STATUS                                       | v20240501 |           |
 | KeyVaultLastAccessStatusContractProperties_STATUS                       | v20240501 |           |
@@ -369,6 +385,28 @@
 | PolicyRestrictionContractProperties_STATUS                              | v20240501 |           |
 | PolicyRestriction_STATUS                                                | v20240501 |           |
 | PolicyRestriction_Spec                                                  | v20240501 |           |
+| PortalConfigCorsProperties                                              | v20240501 |           |
+| PortalConfigCorsProperties_STATUS                                       | v20240501 |           |
+| PortalConfigCspProperties                                               | v20240501 |           |
+| PortalConfigCspProperties_Mode                                          | v20240501 |           |
+| PortalConfigCspProperties_Mode_STATUS                                   | v20240501 |           |
+| PortalConfigCspProperties_STATUS                                        | v20240501 |           |
+| PortalConfigDelegationProperties                                        | v20240501 |           |
+| PortalConfigDelegationProperties_STATUS                                 | v20240501 |           |
+| PortalConfigProperties                                                  | v20240501 |           |
+| PortalConfigProperties_STATUS                                           | v20240501 |           |
+| PortalConfigProperties_Signin                                           | v20240501 |           |
+| PortalConfigProperties_Signin_STATUS                                    | v20240501 |           |
+| PortalConfigProperties_Signup                                           | v20240501 |           |
+| PortalConfigProperties_Signup_STATUS                                    | v20240501 |           |
+| PortalConfigTermsOfServiceProperties                                    | v20240501 |           |
+| PortalConfigTermsOfServiceProperties_STATUS                             | v20240501 |           |
+| PortalDelegationSettingsProperties                                      | v20240501 |           |
+| PortalDelegationSettingsProperties_STATUS                               | v20240501 |           |
+| PortalSigninSettingProperties                                           | v20240501 |           |
+| PortalSigninSettingProperties_STATUS                                    | v20240501 |           |
+| PortalSignupSettingsProperties                                          | v20240501 |           |
+| PortalSignupSettingsProperties_STATUS                                   | v20240501 |           |
 | PrivateEndpointConnection                                               | v20240501 |           |
 | PrivateEndpointConnectionProperties_STATUS                              | v20240501 |           |
 | PrivateEndpointConnectionProvisioningState_STATUS                       | v20240501 |           |
@@ -399,6 +437,8 @@
 | ProductWiki                                                             | v20240501 |           |
 | ProductWiki_STATUS                                                      | v20240501 |           |
 | ProductWiki_Spec                                                        | v20240501 |           |
+| RegistrationDelegationSettingsProperties                                | v20240501 |           |
+| RegistrationDelegationSettingsProperties_STATUS                         | v20240501 |           |
 | RepresentationContract                                                  | v20240501 |           |
 | RepresentationContract_STATUS                                           | v20240501 |           |
 | RequestContract                                                         | v20240501 |           |
@@ -415,9 +455,45 @@
 | SchemaContractProperties_STATUS                                         | v20240501 |           |
 | SchemaDocumentProperties                                                | v20240501 |           |
 | SchemaDocumentProperties_STATUS                                         | v20240501 |           |
+| ServiceApisIssue                                                        | v20240501 |           |
+| ServiceApisIssue_STATUS                                                 | v20240501 |           |
+| ServiceApisIssue_Spec                                                   | v20240501 |           |
+| ServiceApisIssuesAttachment                                             | v20240501 |           |
+| ServiceApisIssuesAttachment_STATUS                                      | v20240501 |           |
+| ServiceApisIssuesAttachment_Spec                                        | v20240501 |           |
+| ServiceApisIssuesComment                                                | v20240501 |           |
+| ServiceApisIssuesComment_STATUS                                         | v20240501 |           |
+| ServiceApisIssuesComment_Spec                                           | v20240501 |           |
+| ServiceContentType                                                      | v20240501 |           |
+| ServiceContentType_STATUS                                               | v20240501 |           |
+| ServiceContentType_Spec                                                 | v20240501 |           |
+| ServiceContentTypesContentItem                                          | v20240501 |           |
+| ServiceContentTypesContentItem_STATUS                                   | v20240501 |           |
+| ServiceContentTypesContentItem_Spec                                     | v20240501 |           |
+| ServicePortalconfig                                                     | v20240501 |           |
+| ServicePortalconfig_STATUS                                              | v20240501 |           |
+| ServicePortalconfig_Spec                                                | v20240501 |           |
+| ServicePortalsettingsDelegation                                         | v20240501 |           |
+| ServicePortalsettingsDelegation_STATUS                                  | v20240501 |           |
+| ServicePortalsettingsDelegation_Spec                                    | v20240501 |           |
+| ServicePortalsettingsSignin                                             | v20240501 |           |
+| ServicePortalsettingsSignin_STATUS                                      | v20240501 |           |
+| ServicePortalsettingsSignin_Spec                                        | v20240501 |           |
+| ServicePortalsettingsSignup                                             | v20240501 |           |
+| ServicePortalsettingsSignup_STATUS                                      | v20240501 |           |
+| ServicePortalsettingsSignup_Spec                                        | v20240501 |           |
+| ServiceTemplate                                                         | v20240501 |           |
+| ServiceTemplate_STATUS                                                  | v20240501 |           |
+| ServiceTemplate_Spec                                                    | v20240501 |           |
+| ServiceTenant                                                           | v20240501 |           |
+| ServiceTenant_STATUS                                                    | v20240501 |           |
+| ServiceTenant_Spec                                                      | v20240501 |           |
 | Service_Apis_Operations_Policy_Name_Spec                                | v20240501 |           |
 | Service_Apis_Resolvers_Policy_Name_Spec                                 | v20240501 |           |
 | Service_Apis_Wiki_Name_Spec                                             | v20240501 |           |
+| Service_Portalsettings_Delegation_Name_Spec                             | v20240501 |           |
+| Service_Portalsettings_Signin_Name_Spec                                 | v20240501 |           |
+| Service_Portalsettings_Signup_Name_Spec                                 | v20240501 |           |
 | Service_PrivateEndpointConnection_Properties_Spec                       | v20240501 |           |
 | Service_Products_Wiki_Name_Spec                                         | v20240501 |           |
 | Service_Workspaces_Apis_Operations_Policy_Name_Spec                     | v20240501 |           |
@@ -434,6 +510,8 @@
 | SubscriptionCreateParameterProperties_State                             | v20240501 |           |
 | SubscriptionKeyParameterNamesContract                                   | v20240501 |           |
 | SubscriptionKeyParameterNamesContract_STATUS                            | v20240501 |           |
+| SubscriptionsDelegationSettingsProperties                               | v20240501 |           |
+| SubscriptionsDelegationSettingsProperties_STATUS                        | v20240501 |           |
 | SystemData_CreatedByType_STATUS                                         | v20240501 | v20261101 |
 | SystemData_LastModifiedByType_STATUS                                    | v20240501 | v20261101 |
 | SystemData_STATUS                                                       | v20240501 | v20261101 |
@@ -459,6 +537,8 @@
 | TagProductLink_Spec                                                     | v20240501 |           |
 | Tag_STATUS                                                              | v20240501 |           |
 | Tag_Spec                                                                | v20240501 |           |
+| TermsOfServiceProperties                                                | v20240501 |           |
+| TermsOfServiceProperties_STATUS                                         | v20240501 |           |
 | TokenBodyParameterContract                                              | v20240501 |           |
 | TokenBodyParameterContract_STATUS                                       | v20240501 |           |
 | UserAssignedIdentityDetails                                             |           | v20261101 |

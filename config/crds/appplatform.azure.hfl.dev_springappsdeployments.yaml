@@ -579,7 +579,7 @@ spec:
                   source:
                     description: 'Source: Uploaded source information of the deployment.'
                     properties:
-                      buildResultUserSourceInfo:
+                      buildResult:
                         description: 'BuildResult: Mutually exclusive with all other
                           properties'
                         properties:
@@ -621,9 +621,9 @@ spec:
                         required:
                         - type
                         type: object
-                      customContainerUserSourceInfo:
-                        description: 'CustomContainer: Mutually exclusive with all
-                          other properties'
+                      container:
+                        description: 'Container: Mutually exclusive with all other
+                          properties'
                         properties:
                           customContainer:
                             description: 'CustomContainer: Custom container payload'
@@ -697,9 +697,8 @@ spec:
                         required:
                         - type
                         type: object
-                      jarUploadedUserSourceInfo:
-                        description: 'JarUploaded: Mutually exclusive with all other
-                          properties'
+                      jar:
+                        description: 'Jar: Mutually exclusive with all other properties'
                         properties:
                           jvmOptions:
                             description: 'JvmOptions: JVM parameter'
@@ -723,9 +722,9 @@ spec:
                         required:
                         - type
                         type: object
-                      netCoreZipUploadedUserSourceInfo:
-                        description: 'NetCoreZipUploaded: Mutually exclusive with
-                          all other properties'
+                      netCoreZip:
+                        description: 'NetCoreZip: Mutually exclusive with all other
+                          properties'
                         properties:
                           netCoreMainEntryPath:
                             description: 'NetCoreMainEntryPath: The path to the .NET
@@ -750,9 +749,8 @@ spec:
                         required:
                         - type
                         type: object
-                      sourceUploadedUserSourceInfo:
-                        description: 'SourceUploaded: Mutually exclusive with all
-                          other properties'
+                      source:
+                        description: 'Source: Mutually exclusive with all other properties'
                         properties:
                           artifactSelector:
                             description: |-
@@ -778,9 +776,8 @@ spec:
                         required:
                         - type
                         type: object
-                      warUploadedUserSourceInfo:
-                        description: 'WarUploaded: Mutually exclusive with all other
-                          properties'
+                      war:
+                        description: 'War: Mutually exclusive with all other properties'
                         properties:
                           jvmOptions:
                             description: 'JvmOptions: JVM parameter'

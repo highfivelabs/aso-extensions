@@ -70,9 +70,9 @@ Microsoft.ApiManagement,Microsoft.ApiManagement/service,58,apimanagement.azure.c
 Microsoft.ApiManagement,Microsoft.ApiManagement/service/api-version-sets,5,,0,,0,5,false,spec_api=2018-01-01,5,0,0,5
 Microsoft.ApiManagement,Microsoft.ApiManagement/service/apis,42,apimanagement.azure.com/Api,42,,0,0,false,spec_api=2024-05-01; official_api=2024-05-01,42,42,0,0
 Microsoft.ApiManagement,Microsoft.ApiManagement/service/apis/diagnostics,33,apimanagement.azure.com/ApiDiagnostic,33,,0,0,false,spec_api=2024-05-01; official_api=2024-05-01,21,21,0,0
-Microsoft.ApiManagement,Microsoft.ApiManagement/service/apis/issues,6,,0,,0,6,false,spec_api=2024-05-01,6,0,0,6
-Microsoft.ApiManagement,Microsoft.ApiManagement/service/apis/issues/attachments,3,,0,,0,3,false,spec_api=2024-05-01,3,0,0,3
-Microsoft.ApiManagement,Microsoft.ApiManagement/service/apis/issues/comments,3,,0,,0,3,false,spec_api=2024-05-01,3,0,0,3
+Microsoft.ApiManagement,Microsoft.ApiManagement/service/apis/issues,6,,0,apimanagement.azure.hfl.dev/ServiceApisIssue,6,0,false,spec_api=2024-05-01; ours_api=2024-05-01,6,0,6,0
+Microsoft.ApiManagement,Microsoft.ApiManagement/service/apis/issues/attachments,3,,0,apimanagement.azure.hfl.dev/ServiceApisIssuesAttachment,3,0,false,spec_api=2024-05-01; ours_api=2024-05-01,3,0,3,0
+Microsoft.ApiManagement,Microsoft.ApiManagement/service/apis/issues/comments,3,,0,apimanagement.azure.hfl.dev/ServiceApisIssuesComment,3,0,false,spec_api=2024-05-01; ours_api=2024-05-01,3,0,3,0
 Microsoft.ApiManagement,Microsoft.ApiManagement/service/apis/operations,94,,0,apimanagement.azure.hfl.dev/ApiOperation,94,0,false,spec_api=2024-05-01; ours_api=2024-05-01,39,0,39,0
 Microsoft.ApiManagement,Microsoft.ApiManagement/service/apis/operations/policies,2,,0,apimanagement.azure.hfl.dev/ApiOperationPolicy,2,0,false,spec_api=2024-05-01; ours_api=2024-05-01,2,2,0,0
 Microsoft.ApiManagement,Microsoft.ApiManagement/service/apis/operations/tags,0,,0,apimanagement.azure.hfl.dev/ApiOperationTag,0,0,false,spec_api=2024-05-01; ours_api=2024-05-01,0,0,0,0
@@ -95,8 +95,8 @@ Microsoft.ApiManagement,Microsoft.ApiManagement/service/caches,4,,0,apimanagemen
 Microsoft.ApiManagement,Microsoft.ApiManagement/service/certificates,4,apimanagement.azure.com/Certificate,4,,0,0,false,spec_api=2024-05-01; official_api=2024-05-01,4,4,0,0
 Microsoft.ApiManagement,Microsoft.ApiManagement/service/clientApplications,3,,0,,0,3,false,spec_api=2025-09-01-preview; spec-preview-only,3,0,0,3
 Microsoft.ApiManagement,Microsoft.ApiManagement/service/clientApplications/productLinks,1,,0,,0,1,false,spec_api=2025-09-01-preview; spec-preview-only,1,0,0,1
-Microsoft.ApiManagement,Microsoft.ApiManagement/service/contentTypes,5,,0,,0,5,false,spec_api=2024-05-01,5,0,0,5
-Microsoft.ApiManagement,Microsoft.ApiManagement/service/contentTypes/contentItems,1,,0,,0,1,false,spec_api=2024-05-01,1,0,0,1
+Microsoft.ApiManagement,Microsoft.ApiManagement/service/contentTypes,5,,0,apimanagement.azure.hfl.dev/ServiceContentType,5,0,false,spec_api=2024-05-01; ours_api=2024-05-01,5,0,5,0
+Microsoft.ApiManagement,Microsoft.ApiManagement/service/contentTypes/contentItems,1,,0,apimanagement.azure.hfl.dev/ServiceContentTypesContentItem,1,0,false,spec_api=2024-05-01; ours_api=2024-05-01,1,0,1,0
 Microsoft.ApiManagement,Microsoft.ApiManagement/service/diagnostics,33,apimanagement.azure.com/Diagnostic,33,,0,0,false,spec_api=2024-05-01; official_api=2024-05-01,0,0,0,0
 Microsoft.ApiManagement,Microsoft.ApiManagement/service/documentations,2,,0,apimanagement.azure.hfl.dev/Documentation,2,0,false,spec_api=2024-05-01; ours_api=2024-05-01,2,0,2,0
 Microsoft.ApiManagement,Microsoft.ApiManagement/service/gateways,5,apimanagement.azure.com/ServiceGateway,5,,0,0,false,spec_api=2024-05-01; official_api=2024-05-01,5,5,0,0
@@ -115,9 +115,9 @@ Microsoft.ApiManagement,Microsoft.ApiManagement/service/openidConnectProviders,7
 Microsoft.ApiManagement,Microsoft.ApiManagement/service/policies,2,apimanagement.azure.com/Policy,2,,0,0,false,spec_api=2024-05-01; official_api=2024-05-01,0,0,0,0
 Microsoft.ApiManagement,Microsoft.ApiManagement/service/policyFragments,3,apimanagement.azure.com/PolicyFragment,3,,0,0,false,spec_api=2024-05-01; official_api=2024-05-01,3,3,0,0
 Microsoft.ApiManagement,Microsoft.ApiManagement/service/policyRestrictions,2,,0,apimanagement.azure.hfl.dev/PolicyRestriction,2,0,false,spec_api=2024-05-01; ours_api=2024-05-01,2,0,2,0
-Microsoft.ApiManagement,Microsoft.ApiManagement/service/portalconfigs,12,,0,,0,12,false,spec_api=2024-05-01,12,0,0,12
+Microsoft.ApiManagement,Microsoft.ApiManagement/service/portalconfigs,12,,0,apimanagement.azure.hfl.dev/ServicePortalconfig,12,0,false,spec_api=2024-05-01; ours_api=2024-05-01,12,0,12,0
 Microsoft.ApiManagement,Microsoft.ApiManagement/service/portalRevisions,2,,0,,0,2,false,spec_api=2024-05-01,2,0,0,2
-Microsoft.ApiManagement,Microsoft.ApiManagement/service/portalsettings,8,,0,,0,8,false,spec_api=2024-05-01,8,0,0,8
+Microsoft.ApiManagement,Microsoft.ApiManagement/service/portalsettings,8,,0,apimanagement.azure.hfl.dev/ServicePortalsettingsDelegation;apimanagement.azure.hfl.dev/ServicePortalsettingsSignin;apimanagement.azure.hfl.dev/ServicePortalsettingsSignup,8,0,false,spec_api=2024-05-01; ours_api=2024-05-01,8,0,8,0
 Microsoft.ApiManagement,Microsoft.ApiManagement/service/privateEndpointConnections,3,,0,apimanagement.azure.hfl.dev/PrivateEndpointConnection,3,0,false,spec_api=2024-05-01; ours_api=2024-05-01,3,0,3,0
 Microsoft.ApiManagement,Microsoft.ApiManagement/service/products,7,apimanagement.azure.com/Product,7,,0,0,false,spec_api=2024-05-01; official_api=2024-05-01,7,7,0,0
 Microsoft.ApiManagement,Microsoft.ApiManagement/service/products/apiLinks,1,,0,apimanagement.azure.hfl.dev/ProductApiLink,1,0,false,spec_api=2024-05-01; ours_api=2024-05-01,1,0,1,0
@@ -134,8 +134,8 @@ Microsoft.ApiManagement,Microsoft.ApiManagement/service/tags,1,,0,apimanagement.
 Microsoft.ApiManagement,Microsoft.ApiManagement/service/tags/apiLinks,1,,0,apimanagement.azure.hfl.dev/TagApiLink,1,0,false,spec_api=2024-05-01; ours_api=2024-05-01,1,0,1,0
 Microsoft.ApiManagement,Microsoft.ApiManagement/service/tags/operationLinks,1,,0,apimanagement.azure.hfl.dev/TagOperationLink,1,0,false,spec_api=2024-05-01; ours_api=2024-05-01,1,0,1,0
 Microsoft.ApiManagement,Microsoft.ApiManagement/service/tags/productLinks,1,,0,apimanagement.azure.hfl.dev/TagProductLink,1,0,false,spec_api=2024-05-01; ours_api=2024-05-01,1,0,1,0
-Microsoft.ApiManagement,Microsoft.ApiManagement/service/templates,7,,0,,0,7,false,spec_api=2024-05-01,7,0,0,7
-Microsoft.ApiManagement,Microsoft.ApiManagement/service/tenant,4,,0,,0,4,false,spec_api=2024-05-01,4,0,0,4
+Microsoft.ApiManagement,Microsoft.ApiManagement/service/templates,7,,0,apimanagement.azure.hfl.dev/ServiceTemplate,7,0,false,spec_api=2024-05-01; ours_api=2024-05-01,7,0,7,0
+Microsoft.ApiManagement,Microsoft.ApiManagement/service/tenant,4,,0,apimanagement.azure.hfl.dev/ServiceTenant,4,0,false,spec_api=2024-05-01; ours_api=2024-05-01,4,0,4,0
 Microsoft.ApiManagement,Microsoft.ApiManagement/service/users,10,apimanagement.azure.com/User,10,,0,0,false,spec_api=2024-05-01; official_api=2024-05-01,10,10,0,0
 Microsoft.ApiManagement,Microsoft.ApiManagement/service/workspaces,2,,0,apimanagement.azure.hfl.dev/Workspace,2,0,false,spec_api=2024-05-01; ours_api=2024-05-01,2,0,2,0
 Microsoft.ApiManagement,Microsoft.ApiManagement/service/workspaces/apis,42,,0,apimanagement.azure.hfl.dev/WorkspaceApi,42,0,false,spec_api=2024-05-01; ours_api=2024-05-01,0,0,0,0
@@ -186,7 +186,7 @@ Microsoft.App,Microsoft.App/logicApps,0,,0,,0,0,false,spec_api=2026-07-01,0,0,0,
 Microsoft.App,Microsoft.App/managedEnvironments,49,app.azure.com/ManagedEnvironment,28,app.azure.hfl.dev/ManagedEnvironment,18,3,false,spec_api=2026-07-01; official_api=2025-01-01; official-api-differs-from-spec; ours_api=2025-10-02-preview; ours-api-differs-from-spec,44,23,18,3
 Microsoft.App,Microsoft.App/managedEnvironments/certificates,6,,0,app.azure.hfl.dev/ManagedEnvironmentsCertificate,6,0,false,spec_api=2026-07-01; ours_api=2025-01-01; ours-api-differs-from-spec,0,0,0,0
 Microsoft.App,Microsoft.App/managedEnvironments/daprComponents,13,,0,app.azure.hfl.dev/ManagedEnvironmentsDaprComponent,13,0,false,spec_api=2026-07-01; ours_api=2025-01-01; ours-api-differs-from-spec,0,0,0,0
-Microsoft.App,Microsoft.App/managedEnvironments/daprComponents/resiliencyPolicies,14,,0,,0,14,false,spec_api=2026-07-01,14,0,0,14
+Microsoft.App,Microsoft.App/managedEnvironments/daprComponents/resiliencyPolicies,14,,0,app.azure.hfl.dev/ManagedEnvironmentsDaprComponentsResiliencyPolicy,14,0,false,spec_api=2026-07-01; ours_api=2026-07-01,14,0,14,0
 Microsoft.App,Microsoft.App/managedEnvironments/daprSubscriptions,11,,0,app.azure.hfl.dev/ManagedEnvironmentsDaprSubscription,11,0,false,spec_api=2025-02-02-preview; spec-preview-only; ours_api=2026-03-02-preview; ours-api-differs-from-spec,11,0,11,0
 Microsoft.App,Microsoft.App/managedEnvironments/dotNetComponents,5,,0,app.azure.hfl.dev/ManagedEnvironmentsDotNetComponent,5,0,false,spec_api=2026-07-01; ours_api=2026-07-01,5,0,5,0
 Microsoft.App,Microsoft.App/managedEnvironments/httpRouteConfigs,12,,0,app.azure.hfl.dev/ManagedEnvironmentsHttpRouteConfig,12,0,false,spec_api=2026-07-01; ours_api=2026-01-01; ours-api-differs-from-spec,12,0,12,0
@@ -275,10 +275,10 @@ Microsoft.Automation,Microsoft.Automation/automationAccounts/hybridRunbookWorker
 Microsoft.Automation,Microsoft.Automation/automationAccounts/jobs,3,,0,,0,3,false,spec_api=2024-10-23,3,0,0,3
 Microsoft.Automation,Microsoft.Automation/automationAccounts/jobSchedules,4,,0,automation.azure.hfl.dev/AutomationAccountsJobSchedule,4,0,false,spec_api=2024-10-23; ours_api=2024-10-23,4,0,4,0
 Microsoft.Automation,Microsoft.Automation/automationAccounts/modules,6,,0,automation.azure.hfl.dev/AutomationAccountsModule,6,0,false,spec_api=2024-10-23; ours_api=2024-10-23,6,0,6,0
-Microsoft.Automation,Microsoft.Automation/automationAccounts/nodeConfigurations,8,,0,,0,8,false,spec_api=2024-10-23,3,0,0,3
+Microsoft.Automation,Microsoft.Automation/automationAccounts/nodeConfigurations,8,,0,automation.azure.hfl.dev/AutomationAccountsNodeConfiguration,8,0,false,spec_api=2024-10-23; ours_api=2024-10-23,3,0,3,0
 Microsoft.Automation,Microsoft.Automation/automationAccounts/powerShell72Modules,6,,0,automation.azure.hfl.dev/AutomationAccountsPowerShell72Module,6,0,false,spec_api=2023-11-01; ours_api=2023-11-01,6,0,6,0
 Microsoft.Automation,Microsoft.Automation/automationAccounts/privateEndpointConnections,4,,0,automation.azure.hfl.dev/AutomationAccountsPrivateEndpointConnection,4,0,false,spec_api=2024-10-23; ours_api=2024-10-23,4,0,4,0
-Microsoft.Automation,Microsoft.Automation/automationAccounts/python2Packages,5,,0,,0,5,false,spec_api=2024-10-23,1,0,1,0
+Microsoft.Automation,Microsoft.Automation/automationAccounts/python2Packages,5,,0,automation.azure.hfl.dev/AutomationAccountsPython2Package,5,0,false,spec_api=2024-10-23; ours_api=2024-10-23,1,0,1,0
 Microsoft.Automation,Microsoft.Automation/automationAccounts/python3Packages,5,,0,automation.azure.hfl.dev/AutomationAccountsPython3Package,5,0,false,spec_api=2024-10-23; ours_api=2024-10-23,0,0,0,0
 Microsoft.Automation,Microsoft.Automation/automationAccounts/runbooks,24,,0,automation.azure.hfl.dev/AutomationAccountsRunbook,24,0,false,spec_api=2024-10-23; ours_api=2024-10-23,16,0,16,0
 Microsoft.Automation,Microsoft.Automation/automationAccounts/runbooks/draft,3,,0,,0,3,false,spec_api=2024-10-23,3,0,0,3
@@ -556,9 +556,9 @@ Microsoft.Cache,Microsoft.Cache/redisEnterprise/privateEndpointConnections,4,,0,
 Microsoft.Capacity,Microsoft.Capacity/reservationOrders,18,,0,,0,18,false,spec_api=2022-11-01,18,0,0,18
 Microsoft.Capacity,Microsoft.Capacity/resourceProviders/locations/serviceLimits,5,,0,,0,5,false,spec_api=2020-10-25,5,0,0,5
 Microsoft.Cdn,Microsoft.Cdn/cdnWebApplicationFirewallPolicies,39,,0,cdn.azure.hfl.dev/CdnWebApplicationFirewallPolicy,39,0,false,spec_api=2026-10-01; ours_api=2026-10-01,33,0,33,0
-Microsoft.Cdn,Microsoft.Cdn/edgeActions,5,,0,,0,5,false,spec_api=2026-10-01,5,0,0,5
-Microsoft.Cdn,Microsoft.Cdn/edgeActions/executionFilters,5,,0,,0,5,false,spec_api=2026-10-01,5,0,0,5
-Microsoft.Cdn,Microsoft.Cdn/edgeActions/versions,4,,0,,0,4,false,spec_api=2026-10-01,4,0,0,4
+Microsoft.Cdn,Microsoft.Cdn/edgeActions,5,,0,edgeactions.azure.hfl.dev/EdgeAction,4,1,false,spec_api=2026-10-01; ours_api=2026-10-01,5,0,4,1
+Microsoft.Cdn,Microsoft.Cdn/edgeActions/executionFilters,5,,0,edgeactions.azure.hfl.dev/EdgeActionsExecutionFilter,5,0,false,spec_api=2026-10-01; ours_api=2026-10-01,5,0,5,0
+Microsoft.Cdn,Microsoft.Cdn/edgeActions/versions,4,,0,edgeactions.azure.hfl.dev/EdgeActionsVersion,4,0,false,spec_api=2026-10-01; ours_api=2026-10-01,4,0,4,0
 Microsoft.Cdn,Microsoft.Cdn/profiles,11,cdn.azure.com/Profile,6,,0,5,false,spec_api=2026-10-01; official_api=2023-05-01; official-api-differs-from-spec,11,6,0,5
 Microsoft.Cdn,Microsoft.Cdn/profiles/afdEndpoints,5,cdn.azure.com/AfdEndpoint,4,,0,1,false,spec_api=2026-10-01; official_api=2023-05-01; official-api-differs-from-spec,5,4,0,1
 Microsoft.Cdn,Microsoft.Cdn/profiles/afdEndpoints/routes,14,cdn.azure.com/Route,14,,0,0,false,spec_api=2026-10-01; official_api=2023-05-01; official-api-differs-from-spec,14,14,0,0
@@ -642,7 +642,7 @@ Microsoft.Compute,Microsoft.Compute/galleries/scripts/versions,43,,0,compute.azu
 Microsoft.Compute,Microsoft.Compute/hostGroups,6,,0,compute.azure.hfl.dev/HostGroup,6,0,false,spec_api=2026-04-01; ours_api=2025-04-01; ours-api-differs-from-spec,6,0,6,0
 Microsoft.Compute,Microsoft.Compute/hostGroups/hosts,8,,0,compute.azure.hfl.dev/HostGroupsHost,8,0,false,spec_api=2026-04-01; ours_api=2025-04-01; ours-api-differs-from-spec,8,0,8,0
 Microsoft.Compute,Microsoft.Compute/images,24,compute.azure.com/Image,24,,0,0,false,spec_api=2026-04-01; official_api=2022-03-01; official-api-differs-from-spec,24,24,0,0
-Microsoft.Compute,Microsoft.Compute/interconnectBlocks,10,,0,,0,10,false,spec_api=2026-04-01,10,0,0,10
+Microsoft.Compute,Microsoft.Compute/interconnectBlocks,10,,0,compute.azure.hfl.dev/InterconnectBlock,10,0,false,spec_api=2026-04-01; ours_api=2026-04-01,10,0,10,0
 Microsoft.Compute,Microsoft.Compute/proximityPlacementGroups,10,,0,compute.azure.hfl.dev/ProximityPlacementGroup,10,0,false,spec_api=2026-04-01; ours_api=2025-04-01; ours-api-differs-from-spec,10,0,10,0
 Microsoft.Compute,Microsoft.Compute/restorePointCollections,4,,0,compute.azure.hfl.dev/RestorePointCollection,4,0,false,spec_api=2026-04-01; ours_api=2025-04-01; ours-api-differs-from-spec,4,0,4,0
 Microsoft.Compute,Microsoft.Compute/restorePointCollections/restorePoints,43,,0,compute.azure.hfl.dev/RestorePointCollectionsRestorePoint,43,0,false,spec_api=2026-04-01; ours_api=2025-04-01; ours-api-differs-from-spec,11,0,11,0
@@ -884,7 +884,7 @@ Microsoft.DBforPostgreSQL,Microsoft.DBforPostgreSQL/flexibleServers/backups,0,db
 Microsoft.DBforPostgreSQL,Microsoft.DBforPostgreSQL/flexibleServers/configurations,2,dbforpostgresql.azure.com/FlexibleServersConfiguration,2,,0,0,false,spec_api=2026-10-01; official_api=2025-08-01; official-api-differs-from-spec,2,2,0,0
 Microsoft.DBforPostgreSQL,Microsoft.DBforPostgreSQL/flexibleServers/databases,2,dbforpostgresql.azure.com/FlexibleServersDatabase,2,,0,0,false,spec_api=2026-10-01; official_api=2025-08-01; official-api-differs-from-spec,2,2,0,0
 Microsoft.DBforPostgreSQL,Microsoft.DBforPostgreSQL/flexibleServers/firewallRules,2,dbforpostgresql.azure.com/FlexibleServersFirewallRule,2,,0,0,false,spec_api=2026-10-01; official_api=2025-08-01; official-api-differs-from-spec,2,2,0,0
-Microsoft.DBforPostgreSQL,Microsoft.DBforPostgreSQL/flexibleServers/migrations,25,,0,,0,25,false,spec_api=2026-10-01,25,0,0,25
+Microsoft.DBforPostgreSQL,Microsoft.DBforPostgreSQL/flexibleServers/migrations,25,,0,dbforpostgresql.azure.hfl.dev/FlexibleServersMigration,25,0,false,spec_api=2026-10-01; ours_api=2025-08-01; ours-api-differs-from-spec,25,0,25,0
 Microsoft.DBforPostgreSQL,Microsoft.DBforPostgreSQL/flexibleServers/privateEndpointConnections,4,,0,dbforpostgresql.azure.hfl.dev/FlexibleServersPrivateEndpointConnection,3,1,false,spec_api=2026-10-01; ours_api=2025-08-01; ours-api-differs-from-spec,4,0,3,1
 Microsoft.DBforPostgreSQL,Microsoft.DBforPostgreSQL/flexibleServers/users,22,,0,dbforpostgresql.azure.hfl.dev/User,22,0,false,"outside-denominator; a database role, not an ARM resource; extends ASO's PostgreSQL User",0,0,0,0
 Microsoft.DBforPostgreSQL,Microsoft.DBforPostgreSQL/flexibleServers/virtualendpoints,2,dbforpostgresql.azure.com/FlexibleServersVirtualEndpoint,2,,0,0,false,spec_api=2026-10-01; official_api=2025-08-01; official-api-differs-from-spec,2,2,0,0

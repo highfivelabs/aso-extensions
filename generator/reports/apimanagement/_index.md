@@ -41,6 +41,17 @@ no_list: true
 | ProductGroupLink                        | 2024-05-01  | v20240501   | v0.1.0         | -      |
 | ProductTag                              | 2024-05-01  | v20240501   | v0.1.0         | -      |
 | ProductWiki                             | 2024-05-01  | v20240501   | v0.1.0         | -      |
+| ServiceApisIssue                        | 2024-05-01  | v20240501   | v0.1.0         | -      |
+| ServiceApisIssuesAttachment             | 2024-05-01  | v20240501   | v0.1.0         | -      |
+| ServiceApisIssuesComment                | 2024-05-01  | v20240501   | v0.1.0         | -      |
+| ServiceContentType                      | 2024-05-01  | v20240501   | v0.1.0         | -      |
+| ServiceContentTypesContentItem          | 2024-05-01  | v20240501   | v0.1.0         | -      |
+| ServicePortalconfig                     | 2024-05-01  | v20240501   | v0.1.0         | -      |
+| ServicePortalsettingsDelegation         | 2024-05-01  | v20240501   | v0.1.0         | -      |
+| ServicePortalsettingsSignin             | 2024-05-01  | v20240501   | v0.1.0         | -      |
+| ServicePortalsettingsSignup             | 2024-05-01  | v20240501   | v0.1.0         | -      |
+| ServiceTemplate                         | 2024-05-01  | v20240501   | v0.1.0         | -      |
+| ServiceTenant                           | 2024-05-01  | v20240501   | v0.1.0         | -      |
 | Tag                                     | 2024-05-01  | v20240501   | v0.1.0         | -      |
 | TagApiLink                              | 2024-05-01  | v20240501   | v0.1.0         | -      |
 | TagOperationLink                        | 2024-05-01  | v20240501   | v0.1.0         | -      |

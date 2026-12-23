@@ -25,6 +25,8 @@ ManagedEnvironmentsCertificateExtension: Object (0 properties)
 
 ManagedEnvironmentsDaprComponentExtension: Object (0 properties)
 
+ManagedEnvironmentsDaprComponentsResiliencyPolicyExtension: Object (0 properties)
+
 ManagedEnvironmentsDaprSubscriptionExtension: Object (0 properties)
 
 ManagedEnvironmentsDotNetComponentExtension: Object (0 properties)
