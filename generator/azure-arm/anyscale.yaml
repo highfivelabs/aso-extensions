@@ -1,0 +1,92 @@
+# Ray on Anyscale (Anyscale.Platform, 2026-09-01, the newest stable version): a
+# cloud with its resources, compute configs, images and projects, and a
+# project's jobs, services and workspaces. Azure Service Operator has none of it
+# (docs/plan.md f123). Owned by a resource group and our Cloud.
+#
+# Not here: agreements (every field is read-only: a PUT accepts the terms).
+typeFilters:
+  - action: include
+    group: anyscale
+    version: v20260901
+    because: the newest stable version
+  - action: prune
+    group: anyscale
+    because: every other version is left alone
+typeTransformers:
+  - group: anyscale
+    version: v20260901
+    name: JobConfig
+    property: EnvVars
+    target:
+      map:
+        key:
+          name: string
+        value:
+          name: string
+    because: names and values, which the spec leaves untyped
+  - group: anyscale
+    version: v20260901
+    name: ServiceDeploymentConfig
+    property: EnvVars
+    target:
+      map:
+        key:
+          name: string
+        value:
+          name: string
+    because: names and values, which the spec leaves untyped
+  - group: anyscale
+    version: v20260901
+    name: JobConfig_STATUS
+    property: EnvVars
+    remove: true
+    because: may hold credentials
+  - group: anyscale
+    version: v20260901
+    name: JobConfig_STATUS
+    property: WorkingDir
+    remove: true
+    because: may carry a token
+  - group: anyscale
+    version: v20260901
+    name: ServiceDeploymentConfig_STATUS
+    property: EnvVars
+    remove: true
+    because: may hold credentials
+groupModelConfiguration:
+  2026-09-01:
+    Cloud:
+      $exportAs: Cloud
+      $supportedFrom: v0.1.0
+    Clouds_CloudResource:
+      $exportAs: CloudsCloudResource
+      $supportedFrom: v0.1.0
+    Clouds_ComputeConfig:
+      $exportAs: CloudsComputeConfig
+      $supportedFrom: v0.1.0
+    Clouds_ContainerImage:
+      $exportAs: CloudsContainerImage
+      $supportedFrom: v0.1.0
+    Clouds_Project:
+      $exportAs: CloudsProject
+      $supportedFrom: v0.1.0
+    Clouds_Projects_Job:
+      $exportAs: CloudsProjectsJob
+      $supportedFrom: v0.1.0
+    Clouds_Projects_Service:
+      $exportAs: CloudsProjectsService
+      $supportedFrom: v0.1.0
+    Clouds_Projects_Workspace:
+      $exportAs: CloudsProjectsWorkspace
+      $supportedFrom: v0.1.0
+    CloudResourceProperties:
+      AnyscaleOperatorIamIdentity:
+        $referenceType: simple # a managed identity's principal ID
+    JobConfig:
+      EnvVars:
+        $importSecretMode: optional # plain values, or credentials from a Secret
+      WorkingDir:
+        $importSecretMode: optional # a URL, which may carry a token
+    ServiceDeploymentConfig:
+      EnvVars:
+        $importSecretMode: optional # plain values, or credentials from a Secret

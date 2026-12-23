@@ -1,0 +1,34 @@
+# App Service domains (Microsoft.DomainRegistration, 2024-11-01, the newest
+# stable version). Azure Service Operator has none of it (docs/plan.md f123).
+# Owned by a resource group and our Domain. Making a Domain buys it.
+typeFilters:
+  - action: include
+    group: domainregistration
+    version: v20241101
+    because: the newest stable version
+  - action: prune
+    group: domainregistration
+    because: every other version is left alone
+typeTransformers:
+  - group: domainregistration
+    version: v20241101
+    name: DomainProperties_STATUS
+    property: AuthCode
+    remove: true
+    because: a credential; not shown in the status
+groupModelConfiguration:
+  2024-11-01:
+    Domain:
+      $exportAs: Domain
+      $supportedFrom: v0.1.0
+    Domains_DomainOwnershipIdentifier:
+      $exportAs: DomainsDomainOwnershipIdentifier
+      $supportedFrom: v0.1.0
+    DomainProperties:
+      AuthCode:
+        $importSecretMode: required # the code that transfers the domain
+      DnsZoneId:
+        $referenceType: arm # the domain's DNS zone
+    DomainOwnershipIdentifierProperties:
+      OwnershipId:
+        $referenceType: simple # a value that proves ownership, not an ARM ID

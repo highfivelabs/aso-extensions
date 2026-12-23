@@ -1,0 +1,24 @@
+# App Service certificate orders (Microsoft.CertificateRegistration, 2024-11-01,
+# the newest stable version) and the vault each keeps its certificate in. Azure
+# Service Operator has none of it (docs/plan.md f123). Owned by a resource group
+# and our CertificateOrder. Making a CertificateOrder buys a certificate; its
+# private key goes to Key Vault, never to the status.
+typeFilters:
+  - action: include
+    group: certificateregistration
+    version: v20241101
+    because: the newest stable version
+  - action: prune
+    group: certificateregistration
+    because: every other version is left alone
+groupModelConfiguration:
+  2024-11-01:
+    CertificateOrder:
+      $exportAs: CertificateOrder
+      $supportedFrom: v0.1.0
+    CertificateOrders_Certificate:
+      $exportAs: CertificateOrdersCertificate
+      $supportedFrom: v0.1.0
+    AppServiceCertificate:
+      KeyVaultId:
+        $referenceType: arm # the vault that keeps the certificate
