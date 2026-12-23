@@ -2073,11 +2073,6 @@ func (in *ReverseShippingDetails_STATUS) DeepCopyInto(out *ReverseShippingDetail
 			(*out)[key] = val
 		}
 	}
-	if in.SasKeyForLabel != nil {
-		in, out := &in.SasKeyForLabel, &out.SasKeyForLabel
-		*out = new(string)
-		**out = **in
-	}
 	if in.TrackingId != nil {
 		in, out := &in.TrackingId, &out.TrackingId
 		*out = new(string)

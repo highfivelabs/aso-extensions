@@ -2342,7 +2342,6 @@ func ReverseShippingDetails_STATUSGenerator() *rapid.Generator[ReverseShippingDe
 		var result ReverseShippingDetails_STATUS
 		result.CarrierDisplayName = ptrString.Draw(t, "CarrierDisplayName")
 		result.CarrierName = ptrString.Draw(t, "CarrierName")
-		result.SasKeyForLabel = ptrString.Draw(t, "SasKeyForLabel")
 		result.TrackingId = ptrString.Draw(t, "TrackingId")
 		result.TrackingUrl = ptrString.Draw(t, "TrackingUrl")
 		return result

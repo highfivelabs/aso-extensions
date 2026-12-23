@@ -443,11 +443,10 @@ OrderItem: Resource
     │   ├── PropertyBag: genruntime.PropertyBag
     │   ├── ReturnReason: *string
     │   ├── ReturnStatus: *string
-    │   ├── ReverseShippingDetails: *Object (6 properties)
+    │   ├── ReverseShippingDetails: *Object (5 properties)
     │   │   ├── CarrierDisplayName: *string
     │   │   ├── CarrierName: *string
     │   │   ├── PropertyBag: genruntime.PropertyBag
-    │   │   ├── SasKeyForLabel: *string
     │   │   ├── TrackingId: *string
     │   │   └── TrackingUrl: *string
     │   └── SiteDetails: *Object (2 properties)
