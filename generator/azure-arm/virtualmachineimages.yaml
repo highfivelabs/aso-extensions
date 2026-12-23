@@ -1,6 +1,6 @@
 # Azure VM Image Builder (Microsoft.VirtualMachineImages, 2025-10-01, the newest
 # stable version): image templates and their triggers. Azure Service
-# Operator has none of it (docs/plan.md f114). 
+# Operator has none of it (docs/plan.md f114).
 # Owned by a resource group and our ImageTemplate. Making a template builds no
 # image unless its autoRun is on or a trigger fires: a build is the run action.
 typeFilters:
@@ -11,6 +11,49 @@ typeFilters:
   - action: prune
     group: virtualmachineimages
     because: every other version is left alone
+typeTransformers:
+  - group: virtualmachineimages
+    version: v20251001
+    name: ImageTemplateFileCustomizer_STATUS
+    property: SourceUri
+    remove: true
+    because: may be a link with a SAS token; not shown in the status
+  - group: virtualmachineimages
+    version: v20251001
+    name: ImageTemplateFileValidator_STATUS
+    property: SourceUri
+    remove: true
+    because: may be a link with a SAS token; not shown in the status
+  - group: virtualmachineimages
+    version: v20251001
+    name: ImageTemplatePowerShellCustomizer_STATUS
+    property: ScriptUri
+    remove: true
+    because: may be a link with a SAS token; not shown in the status
+  - group: virtualmachineimages
+    version: v20251001
+    name: ImageTemplatePowerShellValidator_STATUS
+    property: ScriptUri
+    remove: true
+    because: may be a link with a SAS token; not shown in the status
+  - group: virtualmachineimages
+    version: v20251001
+    name: ImageTemplatePropertiesOptimizeWorkload_STATUS
+    property: ScriptUri
+    remove: true
+    because: may be a link with a SAS token; not shown in the status
+  - group: virtualmachineimages
+    version: v20251001
+    name: ImageTemplateShellCustomizer_STATUS
+    property: ScriptUri
+    remove: true
+    because: may be a link with a SAS token; not shown in the status
+  - group: virtualmachineimages
+    version: v20251001
+    name: ImageTemplateShellValidator_STATUS
+    property: ScriptUri
+    remove: true
+    because: may be a link with a SAS token; not shown in the status
 groupModelConfiguration:
   2025-10-01:
     ImageTemplate:
@@ -42,3 +85,24 @@ groupModelConfiguration:
         $referenceType: arm # the subnet to build in
       ContainerInstanceSubnetId:
         $referenceType: arm # the subnet of an isolated build
+    ImageTemplateFileCustomizer:
+      SourceUri:
+        $importSecretMode: optional # a public link, or one with a SAS token
+    ImageTemplateFileValidator:
+      SourceUri:
+        $importSecretMode: optional # a public link, or one with a SAS token
+    ImageTemplatePowerShellCustomizer:
+      ScriptUri:
+        $importSecretMode: optional # a public link, or one with a SAS token
+    ImageTemplatePowerShellValidator:
+      ScriptUri:
+        $importSecretMode: optional # a public link, or one with a SAS token
+    ImageTemplatePropertiesOptimizeWorkload:
+      ScriptUri:
+        $importSecretMode: optional # a public link, or one with a SAS token
+    ImageTemplateShellCustomizer:
+      ScriptUri:
+        $importSecretMode: optional # a public link, or one with a SAS token
+    ImageTemplateShellValidator:
+      ScriptUri:
+        $importSecretMode: optional # a public link, or one with a SAS token
