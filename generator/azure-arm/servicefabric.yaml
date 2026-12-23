@@ -68,6 +68,15 @@ groupModelConfiguration:
     VMSSExtensionProperties:
       ProtectedSettings:
         $importSecretMode: optional # a node extension's credentials
+    ApplicationResourceProperties:
+      Version:
+        $referenceType: arm # the application type version it runs, by ARM ID (our ManagedClustersApplicationTypesVersion)
+    ServiceCorrelation:
+      ServiceName:
+        $referenceType: arm # the service it is placed with (our ManagedClustersApplicationsService)
+    VmManagedIdentity:
+      UserAssignedIdentities:
+        $referenceType: arm # the identities the nodes carry
     NodeTypeProperties:
       HostGroupId:
         $referenceType: arm # the dedicated host group nodes run on
