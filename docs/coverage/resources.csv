@@ -579,12 +579,12 @@ Microsoft.Chaos,Microsoft.Chaos/experiments,20,,0,chaos.azure.hfl.dev/Experiment
 Microsoft.Chaos,Microsoft.Chaos/privateAccesses,3,,0,,0,3,false,spec_api=2024-03-22-preview; spec-preview-only,3,0,0,3
 Microsoft.Chaos,Microsoft.Chaos/targets,2,,0,chaos.azure.hfl.dev/Target,2,0,false,spec_api=2025-01-01; ours_api=2025-01-01,2,0,2,0
 Microsoft.Chaos,Microsoft.Chaos/targets/capabilities,1,,0,chaos.azure.hfl.dev/TargetsCapability,0,1,false,spec_api=2025-01-01; ours_api=2025-01-01,1,0,0,1
-Microsoft.CloudHealth,Microsoft.CloudHealth/healthmodels,5,,0,,0,5,false,spec_api=2026-11-01,5,0,0,5
-Microsoft.CloudHealth,Microsoft.CloudHealth/healthmodels/authenticationsettings,3,,0,,0,3,false,spec_api=2026-11-01,3,0,0,3
-Microsoft.CloudHealth,Microsoft.CloudHealth/healthmodels/discoveryrules,8,,0,,0,8,false,spec_api=2026-11-01,8,0,0,8
-Microsoft.CloudHealth,Microsoft.CloudHealth/healthmodels/entities,81,,0,,0,81,false,spec_api=2026-11-01,63,0,0,63
-Microsoft.CloudHealth,Microsoft.CloudHealth/healthmodels/relationships,4,,0,,0,4,false,spec_api=2026-11-01,4,0,0,4
-Microsoft.CloudHealth,Microsoft.CloudHealth/healthmodels/signaldefinitions,18,,0,,0,18,false,spec_api=2026-11-01,18,0,0,18
+Microsoft.CloudHealth,Microsoft.CloudHealth/healthmodels,5,,0,cloudhealth.azure.hfl.dev/HealthModel,4,1,false,spec_api=2026-11-01; ours_api=2026-11-01,5,0,4,1
+Microsoft.CloudHealth,Microsoft.CloudHealth/healthmodels/authenticationsettings,3,,0,cloudhealth.azure.hfl.dev/HealthModelsAuthenticationSetting,3,0,false,spec_api=2026-11-01; ours_api=2026-11-01,3,0,3,0
+Microsoft.CloudHealth,Microsoft.CloudHealth/healthmodels/discoveryrules,8,,0,cloudhealth.azure.hfl.dev/HealthModelsDiscoveryRule,8,0,false,spec_api=2026-11-01; ours_api=2026-11-01,8,0,8,0
+Microsoft.CloudHealth,Microsoft.CloudHealth/healthmodels/entities,81,,0,cloudhealth.azure.hfl.dev/HealthModelsEntity,81,0,false,spec_api=2026-11-01; ours_api=2026-11-01,63,0,63,0
+Microsoft.CloudHealth,Microsoft.CloudHealth/healthmodels/relationships,4,,0,cloudhealth.azure.hfl.dev/HealthModelsRelationship,4,0,false,spec_api=2026-11-01; ours_api=2026-11-01,4,0,4,0
+Microsoft.CloudHealth,Microsoft.CloudHealth/healthmodels/signaldefinitions,18,,0,cloudhealth.azure.hfl.dev/HealthModelsSignalDefinition,18,0,false,spec_api=2026-11-01; ours_api=2026-11-01,18,0,18,0
 Microsoft.CodeSigning,Microsoft.CodeSigning/codeSigningAccounts,3,,0,codesigning.azure.hfl.dev/CodeSigningAccount,3,0,false,spec_api=2025-10-13; ours_api=2025-10-13,3,0,3,0
 Microsoft.CodeSigning,Microsoft.CodeSigning/codeSigningAccounts/certificateProfiles,7,,0,codesigning.azure.hfl.dev/CodeSigningAccountsCertificateProfile,7,0,false,spec_api=2025-10-13; ours_api=2025-10-13,7,0,7,0
 Microsoft.CognitiveServices,Microsoft.CognitiveServices/accounts,58,cognitiveservices.azure.com/Account,55,,0,3,false,spec_api=2026-09-01; official_api=2025-06-01; official-api-differs-from-spec,54,51,0,3
@@ -930,19 +930,19 @@ Microsoft.DevCenter,Microsoft.DevCenter/projects/pools,21,,0,devcenter.azure.hfl
 Microsoft.DevCenter,Microsoft.DevCenter/projects/pools/schedules,7,,0,devcenter.azure.hfl.dev/ProjectsPoolsSchedule,7,0,false,spec_api=2025-02-01; ours_api=2025-02-01,7,0,7,0
 Microsoft.DevHub,Microsoft.DevHub/iacProfiles,20,,0,,0,20,false,spec_api=2025-03-01-preview; spec-preview-only,20,0,0,20
 Microsoft.DevHub,Microsoft.DevHub/workflows,34,,0,,0,34,false,spec_api=2023-08-01,34,0,0,34
-Microsoft.DeviceRegistry,Microsoft.DeviceRegistry/assetEndpointProfiles,12,,0,,0,12,false,spec_api=2026-11-01,12,0,0,12
-Microsoft.DeviceRegistry,Microsoft.DeviceRegistry/assets,37,,0,,0,37,false,spec_api=2026-11-01,37,0,0,37
-Microsoft.DeviceRegistry,Microsoft.DeviceRegistry/namespaces,21,,0,,0,21,false,spec_api=2026-11-01,21,0,0,21
-Microsoft.DeviceRegistry,Microsoft.DeviceRegistry/namespaces/assets,86,,0,,0,86,false,spec_api=2026-11-01,67,0,0,67
-Microsoft.DeviceRegistry,Microsoft.DeviceRegistry/namespaces/certificateAuthorities,6,,0,,0,6,false,spec_api=2026-11-01,6,0,0,6
-Microsoft.DeviceRegistry,Microsoft.DeviceRegistry/namespaces/certificateAuthorities/certificatePolicies,1,,0,,0,1,false,spec_api=2026-11-01,1,0,0,1
-Microsoft.DeviceRegistry,Microsoft.DeviceRegistry/namespaces/devices,27,,0,,0,27,false,spec_api=2026-11-01,27,0,0,27
+Microsoft.DeviceRegistry,Microsoft.DeviceRegistry/assetEndpointProfiles,12,,0,deviceregistry.azure.hfl.dev/AssetEndpointProfile,12,0,false,spec_api=2026-11-01; ours_api=2026-11-01,12,0,12,0
+Microsoft.DeviceRegistry,Microsoft.DeviceRegistry/assets,37,,0,deviceregistry.azure.hfl.dev/Asset,37,0,false,spec_api=2026-11-01; ours_api=2026-11-01,37,0,37,0
+Microsoft.DeviceRegistry,Microsoft.DeviceRegistry/namespaces,21,,0,deviceregistry.azure.hfl.dev/Namespace,21,0,false,spec_api=2026-11-01; ours_api=2026-11-01,21,0,21,0
+Microsoft.DeviceRegistry,Microsoft.DeviceRegistry/namespaces/assets,86,,0,deviceregistry.azure.hfl.dev/NamespacesAsset,86,0,false,spec_api=2026-11-01; ours_api=2026-11-01,67,0,67,0
+Microsoft.DeviceRegistry,Microsoft.DeviceRegistry/namespaces/certificateAuthorities,6,,0,deviceregistry.azure.hfl.dev/NamespacesCertificateAuthority,6,0,false,spec_api=2026-11-01; ours_api=2026-11-01,6,0,6,0
+Microsoft.DeviceRegistry,Microsoft.DeviceRegistry/namespaces/certificateAuthorities/certificatePolicies,1,,0,deviceregistry.azure.hfl.dev/NamespacesCertificateAuthoritiesCertificatePolicy,1,0,false,spec_api=2026-11-01; ours_api=2026-11-01,1,0,1,0
+Microsoft.DeviceRegistry,Microsoft.DeviceRegistry/namespaces/devices,27,,0,deviceregistry.azure.hfl.dev/NamespacesDevice,27,0,false,spec_api=2026-11-01; ours_api=2026-11-01,27,0,27,0
 Microsoft.DeviceRegistry,Microsoft.DeviceRegistry/namespaces/discoveredAssets,92,,0,,0,92,false,spec_api=2026-11-01,67,0,0,67
 Microsoft.DeviceRegistry,Microsoft.DeviceRegistry/namespaces/discoveredDevices,20,,0,,0,20,false,spec_api=2026-11-01,20,0,0,20
-Microsoft.DeviceRegistry,Microsoft.DeviceRegistry/namespaces/registryDevices,8,,0,,0,8,false,spec_api=2026-11-01,8,0,0,8
-Microsoft.DeviceRegistry,Microsoft.DeviceRegistry/schemaRegistries,10,,0,,0,10,false,spec_api=2026-11-01,10,0,0,10
-Microsoft.DeviceRegistry,Microsoft.DeviceRegistry/schemaRegistries/schemas,5,,0,,0,5,false,spec_api=2026-11-01,5,0,0,5
-Microsoft.DeviceRegistry,Microsoft.DeviceRegistry/schemaRegistries/schemas/schemaVersions,2,,0,,0,2,false,spec_api=2026-11-01,2,0,0,2
+Microsoft.DeviceRegistry,Microsoft.DeviceRegistry/namespaces/registryDevices,8,,0,deviceregistry.azure.hfl.dev/NamespacesRegistryDevice,8,0,false,spec_api=2026-11-01; ours_api=2026-11-01,8,0,8,0
+Microsoft.DeviceRegistry,Microsoft.DeviceRegistry/schemaRegistries,10,,0,deviceregistry.azure.hfl.dev/SchemaRegistry,10,0,false,spec_api=2026-11-01; ours_api=2026-11-01,10,0,10,0
+Microsoft.DeviceRegistry,Microsoft.DeviceRegistry/schemaRegistries/schemas,5,,0,deviceregistry.azure.hfl.dev/SchemaRegistriesSchema,5,0,false,spec_api=2026-11-01; ours_api=2026-11-01,5,0,5,0
+Microsoft.DeviceRegistry,Microsoft.DeviceRegistry/schemaRegistries/schemas/schemaVersions,2,,0,deviceregistry.azure.hfl.dev/SchemaRegistriesSchemasSchemaVersion,2,0,false,spec_api=2026-11-01; ours_api=2026-11-01,2,0,2,0
 Microsoft.Devices,Microsoft.Devices/IotHubs,114,devices.azure.com/IotHub,95,,0,19,false,spec_api=2023-06-30; official_api=2021-07-02; official-api-differs-from-spec; embedded-child=Microsoft.Devices/iotHubs/privateEndpointConnections:4,110,95,0,15
 Microsoft.Devices,Microsoft.Devices/IotHubs/certificates,2,,0,devices.azure.hfl.dev/IotHubsCertificate,2,0,false,spec_api=2023-06-30; ours_api=2023-06-30,2,0,2,0
 Microsoft.Devices,Microsoft.Devices/IotHubs/eventHubEndpoints/ConsumerGroups,1,,0,,0,1,false,spec_api=2023-06-30,1,0,0,1

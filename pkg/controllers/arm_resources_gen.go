@@ -100,6 +100,9 @@ import (
 	chaos_customizations "github.com/highfivelabs/aso-extensions/apis/arm/chaos/customizations"
 	chaos_v20250101 "github.com/highfivelabs/aso-extensions/apis/arm/chaos/v20250101"
 	chaos_v20250101s "github.com/highfivelabs/aso-extensions/apis/arm/chaos/v20250101/storage"
+	cloudhealth_customizations "github.com/highfivelabs/aso-extensions/apis/arm/cloudhealth/customizations"
+	cloudhealth_v20261101 "github.com/highfivelabs/aso-extensions/apis/arm/cloudhealth/v20261101"
+	cloudhealth_v20261101s "github.com/highfivelabs/aso-extensions/apis/arm/cloudhealth/v20261101/storage"
 	cloudngfw_customizations "github.com/highfivelabs/aso-extensions/apis/arm/cloudngfw/customizations"
 	cloudngfw_v20260601 "github.com/highfivelabs/aso-extensions/apis/arm/cloudngfw/v20260601"
 	cloudngfw_v20260601s "github.com/highfivelabs/aso-extensions/apis/arm/cloudngfw/v20260601/storage"
@@ -190,6 +193,9 @@ import (
 	devcenter_customizations "github.com/highfivelabs/aso-extensions/apis/arm/devcenter/customizations"
 	devcenter_v20250201 "github.com/highfivelabs/aso-extensions/apis/arm/devcenter/v20250201"
 	devcenter_v20250201s "github.com/highfivelabs/aso-extensions/apis/arm/devcenter/v20250201/storage"
+	deviceregistry_customizations "github.com/highfivelabs/aso-extensions/apis/arm/deviceregistry/customizations"
+	deviceregistry_v20261101 "github.com/highfivelabs/aso-extensions/apis/arm/deviceregistry/v20261101"
+	deviceregistry_v20261101s "github.com/highfivelabs/aso-extensions/apis/arm/deviceregistry/v20261101/storage"
 	devices_customizations "github.com/highfivelabs/aso-extensions/apis/arm/devices/customizations"
 	devices_v20230630 "github.com/highfivelabs/aso-extensions/apis/arm/devices/v20230630"
 	devices_v20230630s "github.com/highfivelabs/aso-extensions/apis/arm/devices/v20230630/storage"
@@ -1899,6 +1905,12 @@ func getKnownStorageTypes() []*registration.StorageType {
 	result = append(result, &registration.StorageType{Obj: new(chaos_v20250101.Experiment)})
 	result = append(result, &registration.StorageType{Obj: new(chaos_v20250101.Target)})
 	result = append(result, &registration.StorageType{Obj: new(chaos_v20250101.TargetsCapability)})
+	result = append(result, &registration.StorageType{Obj: new(cloudhealth_v20261101.HealthModel)})
+	result = append(result, &registration.StorageType{Obj: new(cloudhealth_v20261101.HealthModelsAuthenticationSetting)})
+	result = append(result, &registration.StorageType{Obj: new(cloudhealth_v20261101.HealthModelsDiscoveryRule)})
+	result = append(result, &registration.StorageType{Obj: new(cloudhealth_v20261101.HealthModelsEntity)})
+	result = append(result, &registration.StorageType{Obj: new(cloudhealth_v20261101.HealthModelsRelationship)})
+	result = append(result, &registration.StorageType{Obj: new(cloudhealth_v20261101.HealthModelsSignalDefinition)})
 	result = append(result, &registration.StorageType{
 		Obj: new(cloudngfw_v20260601.Firewall),
 		Indexes: []registration.Index{
@@ -3651,6 +3663,17 @@ func getKnownStorageTypes() []*registration.StorageType {
 	result = append(result, &registration.StorageType{Obj: new(devcenter_v20250201.ProjectsCatalog)})
 	result = append(result, &registration.StorageType{Obj: new(devcenter_v20250201.ProjectsPool)})
 	result = append(result, &registration.StorageType{Obj: new(devcenter_v20250201.ProjectsPoolsSchedule)})
+	result = append(result, &registration.StorageType{Obj: new(deviceregistry_v20261101.Asset)})
+	result = append(result, &registration.StorageType{Obj: new(deviceregistry_v20261101.AssetEndpointProfile)})
+	result = append(result, &registration.StorageType{Obj: new(deviceregistry_v20261101.Namespace)})
+	result = append(result, &registration.StorageType{Obj: new(deviceregistry_v20261101.NamespacesAsset)})
+	result = append(result, &registration.StorageType{Obj: new(deviceregistry_v20261101.NamespacesCertificateAuthoritiesCertificatePolicy)})
+	result = append(result, &registration.StorageType{Obj: new(deviceregistry_v20261101.NamespacesCertificateAuthority)})
+	result = append(result, &registration.StorageType{Obj: new(deviceregistry_v20261101.NamespacesDevice)})
+	result = append(result, &registration.StorageType{Obj: new(deviceregistry_v20261101.NamespacesRegistryDevice)})
+	result = append(result, &registration.StorageType{Obj: new(deviceregistry_v20261101.SchemaRegistriesSchema)})
+	result = append(result, &registration.StorageType{Obj: new(deviceregistry_v20261101.SchemaRegistriesSchemasSchemaVersion)})
+	result = append(result, &registration.StorageType{Obj: new(deviceregistry_v20261101.SchemaRegistry)})
 	result = append(result, &registration.StorageType{Obj: new(devices_v20230630.IotHubsCertificate)})
 	result = append(result, &registration.StorageType{Obj: new(devices_v20230630.IotHubsPrivateEndpointConnection)})
 	result = append(result, &registration.StorageType{
@@ -7633,6 +7656,22 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(chaos_v20250101s.TargetsCapability)})
 	result = append(
 		result,
+		&registration.KnownType{Obj: new(cloudhealth_v20261101.HealthModel)},
+		&registration.KnownType{Obj: new(cloudhealth_v20261101.HealthModelsAuthenticationSetting)},
+		&registration.KnownType{Obj: new(cloudhealth_v20261101.HealthModelsDiscoveryRule)},
+		&registration.KnownType{Obj: new(cloudhealth_v20261101.HealthModelsEntity)},
+		&registration.KnownType{Obj: new(cloudhealth_v20261101.HealthModelsRelationship)},
+		&registration.KnownType{Obj: new(cloudhealth_v20261101.HealthModelsSignalDefinition)})
+	result = append(
+		result,
+		&registration.KnownType{Obj: new(cloudhealth_v20261101s.HealthModel)},
+		&registration.KnownType{Obj: new(cloudhealth_v20261101s.HealthModelsAuthenticationSetting)},
+		&registration.KnownType{Obj: new(cloudhealth_v20261101s.HealthModelsDiscoveryRule)},
+		&registration.KnownType{Obj: new(cloudhealth_v20261101s.HealthModelsEntity)},
+		&registration.KnownType{Obj: new(cloudhealth_v20261101s.HealthModelsRelationship)},
+		&registration.KnownType{Obj: new(cloudhealth_v20261101s.HealthModelsSignalDefinition)})
+	result = append(
+		result,
 		&registration.KnownType{Obj: new(cloudngfw_v20260601.Firewall)},
 		&registration.KnownType{Obj: new(cloudngfw_v20260601.FirewallsCustomCaptureConfiguration)},
 		&registration.KnownType{Obj: new(cloudngfw_v20260601.FirewallsMetric)},
@@ -8157,6 +8196,32 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(devcenter_v20250201s.ProjectsCatalog)},
 		&registration.KnownType{Obj: new(devcenter_v20250201s.ProjectsPool)},
 		&registration.KnownType{Obj: new(devcenter_v20250201s.ProjectsPoolsSchedule)})
+	result = append(
+		result,
+		&registration.KnownType{Obj: new(deviceregistry_v20261101.Asset)},
+		&registration.KnownType{Obj: new(deviceregistry_v20261101.AssetEndpointProfile)},
+		&registration.KnownType{Obj: new(deviceregistry_v20261101.Namespace)},
+		&registration.KnownType{Obj: new(deviceregistry_v20261101.NamespacesAsset)},
+		&registration.KnownType{Obj: new(deviceregistry_v20261101.NamespacesCertificateAuthoritiesCertificatePolicy)},
+		&registration.KnownType{Obj: new(deviceregistry_v20261101.NamespacesCertificateAuthority)},
+		&registration.KnownType{Obj: new(deviceregistry_v20261101.NamespacesDevice)},
+		&registration.KnownType{Obj: new(deviceregistry_v20261101.NamespacesRegistryDevice)},
+		&registration.KnownType{Obj: new(deviceregistry_v20261101.SchemaRegistriesSchema)},
+		&registration.KnownType{Obj: new(deviceregistry_v20261101.SchemaRegistriesSchemasSchemaVersion)},
+		&registration.KnownType{Obj: new(deviceregistry_v20261101.SchemaRegistry)})
+	result = append(
+		result,
+		&registration.KnownType{Obj: new(deviceregistry_v20261101s.Asset)},
+		&registration.KnownType{Obj: new(deviceregistry_v20261101s.AssetEndpointProfile)},
+		&registration.KnownType{Obj: new(deviceregistry_v20261101s.Namespace)},
+		&registration.KnownType{Obj: new(deviceregistry_v20261101s.NamespacesAsset)},
+		&registration.KnownType{Obj: new(deviceregistry_v20261101s.NamespacesCertificateAuthoritiesCertificatePolicy)},
+		&registration.KnownType{Obj: new(deviceregistry_v20261101s.NamespacesCertificateAuthority)},
+		&registration.KnownType{Obj: new(deviceregistry_v20261101s.NamespacesDevice)},
+		&registration.KnownType{Obj: new(deviceregistry_v20261101s.NamespacesRegistryDevice)},
+		&registration.KnownType{Obj: new(deviceregistry_v20261101s.SchemaRegistriesSchema)},
+		&registration.KnownType{Obj: new(deviceregistry_v20261101s.SchemaRegistriesSchemasSchemaVersion)},
+		&registration.KnownType{Obj: new(deviceregistry_v20261101s.SchemaRegistry)})
 	result = append(result, &registration.KnownType{Obj: new(devices_v20230630.IotHubsCertificate)}, &registration.KnownType{Obj: new(devices_v20230630.IotHubsPrivateEndpointConnection)})
 	result = append(result, &registration.KnownType{Obj: new(devices_v20230630s.IotHubsCertificate)}, &registration.KnownType{Obj: new(devices_v20230630s.IotHubsPrivateEndpointConnection)})
 	result = append(
@@ -9820,6 +9885,8 @@ func createScheme() *runtime.Scheme {
 	_ = certificateregistration_v20241101s.AddToScheme(scheme)
 	_ = chaos_v20250101.AddToScheme(scheme)
 	_ = chaos_v20250101s.AddToScheme(scheme)
+	_ = cloudhealth_v20261101.AddToScheme(scheme)
+	_ = cloudhealth_v20261101s.AddToScheme(scheme)
 	_ = cloudngfw_v20260601.AddToScheme(scheme)
 	_ = cloudngfw_v20260601s.AddToScheme(scheme)
 	_ = codesigning_v20251013.AddToScheme(scheme)
@@ -9886,6 +9953,8 @@ func createScheme() *runtime.Scheme {
 	_ = desktopvirtualization_v20251010s.AddToScheme(scheme)
 	_ = devcenter_v20250201.AddToScheme(scheme)
 	_ = devcenter_v20250201s.AddToScheme(scheme)
+	_ = deviceregistry_v20261101.AddToScheme(scheme)
+	_ = deviceregistry_v20261101s.AddToScheme(scheme)
 	_ = devices_v20230630.AddToScheme(scheme)
 	_ = devices_v20230630s.AddToScheme(scheme)
 	_ = devices_v20261101.AddToScheme(scheme)
@@ -10368,6 +10437,12 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &chaos_customizations.ExperimentExtension{})
 	result = append(result, &chaos_customizations.TargetExtension{})
 	result = append(result, &chaos_customizations.TargetsCapabilityExtension{})
+	result = append(result, &cloudhealth_customizations.HealthModelExtension{})
+	result = append(result, &cloudhealth_customizations.HealthModelsAuthenticationSettingExtension{})
+	result = append(result, &cloudhealth_customizations.HealthModelsDiscoveryRuleExtension{})
+	result = append(result, &cloudhealth_customizations.HealthModelsEntityExtension{})
+	result = append(result, &cloudhealth_customizations.HealthModelsRelationshipExtension{})
+	result = append(result, &cloudhealth_customizations.HealthModelsSignalDefinitionExtension{})
 	result = append(result, &cloudngfw_customizations.FirewallExtension{})
 	result = append(result, &cloudngfw_customizations.FirewallsCustomCaptureConfigurationExtension{})
 	result = append(result, &cloudngfw_customizations.FirewallsMetricExtension{})
@@ -10592,6 +10667,17 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &devcenter_customizations.ProjectsCatalogExtension{})
 	result = append(result, &devcenter_customizations.ProjectsPoolExtension{})
 	result = append(result, &devcenter_customizations.ProjectsPoolsScheduleExtension{})
+	result = append(result, &deviceregistry_customizations.AssetEndpointProfileExtension{})
+	result = append(result, &deviceregistry_customizations.AssetExtension{})
+	result = append(result, &deviceregistry_customizations.NamespaceExtension{})
+	result = append(result, &deviceregistry_customizations.NamespacesAssetExtension{})
+	result = append(result, &deviceregistry_customizations.NamespacesCertificateAuthoritiesCertificatePolicyExtension{})
+	result = append(result, &deviceregistry_customizations.NamespacesCertificateAuthorityExtension{})
+	result = append(result, &deviceregistry_customizations.NamespacesDeviceExtension{})
+	result = append(result, &deviceregistry_customizations.NamespacesRegistryDeviceExtension{})
+	result = append(result, &deviceregistry_customizations.SchemaRegistriesSchemaExtension{})
+	result = append(result, &deviceregistry_customizations.SchemaRegistriesSchemasSchemaVersionExtension{})
+	result = append(result, &deviceregistry_customizations.SchemaRegistryExtension{})
 	result = append(result, &devices_customizations.IotHubsCertificateExtension{})
 	result = append(result, &devices_customizations.IotHubsPrivateEndpointConnectionExtension{})
 	result = append(result, &devices_customizations.ProvisioningServiceExtension{})

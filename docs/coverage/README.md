@@ -337,17 +337,17 @@ Generated; these cannot drift from the data.
 
 **Denominator.** 414 spec sets (303 with a stable version, 111 preview-only) were read through 1932 files: 2,424 resources in 280 services, 43,369 attributes. 330 of the resources are at a preview version only (no stable version of that file exists); 41 have no request body and so no attributes.
 
-**Result**, each field once ("Distinct attributes"): 32,589 attributes; official 5,400 (16.6%) in 299 resources; ours beyond official 10,943 (33.6%) in 1063 further resources; uncovered 16,246 (49.9%).
+**Result**, each field once ("Distinct attributes"): 32,589 attributes; official 5,400 (16.6%) in 299 resources; ours beyond official 11,239 (34.5%) in 1080 further resources; uncovered 15,950 (48.9%).
 
-**Per path** (one per row of `attributes.csv`): official 7,120 attributes (16.4%); ours beyond official 15,126 (34.9%); uncovered 21,123 (48.7%).
+**Per path** (one per row of `attributes.csv`): official 7,120 attributes (16.4%); ours beyond official 15,459 (35.6%); uncovered 20,790 (47.9%).
 
 **ASO.** 299 kinds in 47 API groups, read from their API types (the Go types the CRDs are generated from) and ARM wire types, one per ARM type, at the newest stable version ASO has. 299 are resources in the denominator; **unmapped: 0** (an ASO kind whose ARM type no spec read here has). In 166 of the 299 matched resources ASO's API version is not the version of the denominator (it lags, or in a few cases leads); for those the attributes are compared with the ASO version's own, so what only the newer version added counts as uncovered.
 
 **Older spec versions.** 0 resource types that ASO or we cover are not in the latest version of their spec file and were read from an older one (`not-in-latest-spec-version` in `notes`).
 
-**Tiers.** tier 1 has 17 services, 4,344 attributes, 45.4% covered by official and 38.2% more by ours; tier 2 has 18 services, 5,950 attributes, 32.6% covered by official and 50.9% more by ours; tier 3 has 245 services, 22,295 attributes, 6.7% covered by official and 28.1% more by ours.
+**Tiers.** tier 1 has 17 services, 4,344 attributes, 45.4% covered by official and 38.2% more by ours; tier 2 has 18 services, 5,950 attributes, 32.6% covered by official and 50.9% more by ours; tier 3 has 245 services, 22,295 attributes, 6.7% covered by official and 29.4% more by ours.
 
-**Categories.** platform-foundation has 18 services, 246 resources, 3,147 attributes, 47.3% covered by official and 43.5% more by ours; security-adjacent has 7 services, 93 resources, 999 attributes, 9.0% covered by official and 83.8% more by ours; application has 35 services, 823 resources, 9,670 attributes, 38.3% covered by official and 39.7% more by ours; other has 230 services, 1262 resources, 18,773 attributes, 0.6% covered by official and 26.1% more by ours.
+**Categories.** platform-foundation has 18 services, 246 resources, 3,147 attributes, 47.3% covered by official and 43.5% more by ours; security-adjacent has 7 services, 93 resources, 999 attributes, 9.0% covered by official and 83.8% more by ours; application has 35 services, 823 resources, 9,670 attributes, 38.3% covered by official and 39.7% more by ours; other has 230 services, 1262 resources, 18,773 attributes, 0.6% covered by official and 27.6% more by ours.
 
 **Ours.**
 
@@ -555,6 +555,12 @@ Generated; these cannot drift from the data.
 | `chaos.azure.hfl.dev/Experiment` | `Microsoft.Chaos/experiments` | ARM wire type of the generated kind (`apis/arm`) |
 | `chaos.azure.hfl.dev/Target` | `Microsoft.Chaos/targets` | ARM wire type of the generated kind (`apis/arm`) |
 | `chaos.azure.hfl.dev/TargetsCapability` | `Microsoft.Chaos/targets/capabilities` | ARM wire type of the generated kind (`apis/arm`) |
+| `cloudhealth.azure.hfl.dev/HealthModel` | `Microsoft.CloudHealth/healthmodels` | ARM wire type of the generated kind (`apis/arm`) |
+| `cloudhealth.azure.hfl.dev/HealthModelsAuthenticationSetting` | `Microsoft.CloudHealth/healthmodels/authenticationsettings` | ARM wire type of the generated kind (`apis/arm`) |
+| `cloudhealth.azure.hfl.dev/HealthModelsDiscoveryRule` | `Microsoft.CloudHealth/healthmodels/discoveryrules` | ARM wire type of the generated kind (`apis/arm`) |
+| `cloudhealth.azure.hfl.dev/HealthModelsEntity` | `Microsoft.CloudHealth/healthmodels/entities` | ARM wire type of the generated kind (`apis/arm`) |
+| `cloudhealth.azure.hfl.dev/HealthModelsRelationship` | `Microsoft.CloudHealth/healthmodels/relationships` | ARM wire type of the generated kind (`apis/arm`) |
+| `cloudhealth.azure.hfl.dev/HealthModelsSignalDefinition` | `Microsoft.CloudHealth/healthmodels/signaldefinitions` | ARM wire type of the generated kind (`apis/arm`) |
 | `cloudngfw.azure.hfl.dev/Firewall` | `PaloAltoNetworks.Cloudngfw/firewalls` | ARM wire type of the generated kind (`apis/arm`) |
 | `cloudngfw.azure.hfl.dev/FirewallsCustomCaptureConfiguration` | `PaloAltoNetworks.Cloudngfw/firewalls/customCaptureConfigurations` | ARM wire type of the generated kind (`apis/arm`) |
 | `cloudngfw.azure.hfl.dev/FirewallsMetric` | `PaloAltoNetworks.Cloudngfw/firewalls/metrics` | ARM wire type of the generated kind (`apis/arm`) |
@@ -780,6 +786,17 @@ Generated; these cannot drift from the data.
 | `devcenter.azure.hfl.dev/ProjectsCatalog` | `Microsoft.DevCenter/projects/catalogs` | ARM wire type of the generated kind (`apis/arm`) |
 | `devcenter.azure.hfl.dev/ProjectsPool` | `Microsoft.DevCenter/projects/pools` | ARM wire type of the generated kind (`apis/arm`) |
 | `devcenter.azure.hfl.dev/ProjectsPoolsSchedule` | `Microsoft.DevCenter/projects/pools/schedules` | ARM wire type of the generated kind (`apis/arm`) |
+| `deviceregistry.azure.hfl.dev/Asset` | `Microsoft.DeviceRegistry/assets` | ARM wire type of the generated kind (`apis/arm`) |
+| `deviceregistry.azure.hfl.dev/AssetEndpointProfile` | `Microsoft.DeviceRegistry/assetEndpointProfiles` | ARM wire type of the generated kind (`apis/arm`) |
+| `deviceregistry.azure.hfl.dev/Namespace` | `Microsoft.DeviceRegistry/namespaces` | ARM wire type of the generated kind (`apis/arm`) |
+| `deviceregistry.azure.hfl.dev/NamespacesAsset` | `Microsoft.DeviceRegistry/namespaces/assets` | ARM wire type of the generated kind (`apis/arm`) |
+| `deviceregistry.azure.hfl.dev/NamespacesCertificateAuthoritiesCertificatePolicy` | `Microsoft.DeviceRegistry/namespaces/certificateAuthorities/certificatePolicies` | ARM wire type of the generated kind (`apis/arm`) |
+| `deviceregistry.azure.hfl.dev/NamespacesCertificateAuthority` | `Microsoft.DeviceRegistry/namespaces/certificateAuthorities` | ARM wire type of the generated kind (`apis/arm`) |
+| `deviceregistry.azure.hfl.dev/NamespacesDevice` | `Microsoft.DeviceRegistry/namespaces/devices` | ARM wire type of the generated kind (`apis/arm`) |
+| `deviceregistry.azure.hfl.dev/NamespacesRegistryDevice` | `Microsoft.DeviceRegistry/namespaces/registryDevices` | ARM wire type of the generated kind (`apis/arm`) |
+| `deviceregistry.azure.hfl.dev/SchemaRegistriesSchema` | `Microsoft.DeviceRegistry/schemaRegistries/schemas` | ARM wire type of the generated kind (`apis/arm`) |
+| `deviceregistry.azure.hfl.dev/SchemaRegistriesSchemasSchemaVersion` | `Microsoft.DeviceRegistry/schemaRegistries/schemas/schemaVersions` | ARM wire type of the generated kind (`apis/arm`) |
+| `deviceregistry.azure.hfl.dev/SchemaRegistry` | `Microsoft.DeviceRegistry/schemaRegistries` | ARM wire type of the generated kind (`apis/arm`) |
 | `devices.azure.hfl.dev/IotHubsCertificate` | `Microsoft.Devices/IotHubs/certificates` | ARM wire type of the generated kind (`apis/arm`) |
 | `devices.azure.hfl.dev/IotHubsPrivateEndpointConnection` | `Microsoft.Devices/iotHubs/privateEndpointConnections` | ARM wire type of the generated kind (`apis/arm`) |
 | `devices.azure.hfl.dev/ProvisioningService` | `Microsoft.Devices/provisioningServices` | ARM wire type of the generated kind (`apis/arm`) |
@@ -1563,10 +1580,10 @@ checks found:
 <!-- upjet:start -->
 | What | Count |
 | --- | ---: |
-| Kinds of ours (in the denominator) | 1133 |
+| Kinds of ours (in the denominator) | 1150 |
 | ... with an Upjet resource | 297 |
 | ... of which Upjet's maintainers have not tested (`externalnamenottested.go`) | 61 |
-| ... with none (`noUpjet` and unmatched) | 836 |
+| ... with none (`noUpjet` and unmatched) | 853 |
 | Upjet references on our kinds | 517 |
 | ... a Kubernetes reference here | 88 |
 | ... of which labelled from Upjet (`hack/coverage/upjet.yaml`) | 0 |

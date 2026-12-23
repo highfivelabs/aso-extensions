@@ -30,6 +30,7 @@ rules:
   - cdn.azure.hfl.dev
   - certificateregistration.azure.hfl.dev
   - chaos.azure.hfl.dev
+  - cloudhealth.azure.hfl.dev
   - cloudngfw.azure.hfl.dev
   - codesigning.azure.hfl.dev
   - cognitiveservices.azure.hfl.dev
@@ -54,6 +55,7 @@ rules:
   - dell.azure.hfl.dev
   - desktopvirtualization.azure.hfl.dev
   - devcenter.azure.hfl.dev
+  - deviceregistry.azure.hfl.dev
   - devices.azure.hfl.dev
   - deviceupdate.azure.hfl.dev
   - devopsinfrastructure.azure.hfl.dev
@@ -171,6 +173,7 @@ rules:
   - cdn.azure.hfl.dev
   - certificateregistration.azure.hfl.dev
   - chaos.azure.hfl.dev
+  - cloudhealth.azure.hfl.dev
   - cloudngfw.azure.hfl.dev
   - codesigning.azure.hfl.dev
   - cognitiveservices.azure.hfl.dev
@@ -195,6 +198,7 @@ rules:
   - dell.azure.hfl.dev
   - desktopvirtualization.azure.hfl.dev
   - devcenter.azure.hfl.dev
+  - deviceregistry.azure.hfl.dev
   - devices.azure.hfl.dev
   - deviceupdate.azure.hfl.dev
   - devopsinfrastructure.azure.hfl.dev
