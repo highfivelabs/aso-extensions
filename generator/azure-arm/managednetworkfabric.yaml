@@ -1,0 +1,74 @@
+# Azure Operator Nexus network fabric (Microsoft.ManagedNetworkFabric,
+# 2025-07-15, the newest stable version): isolation domains and their networks,
+# access control lists, route policies and the lists they match. Azure
+# Service Operator has none of it (docs/plan.md f133). Owned by a resource
+# group and our L3IsolationDomain.
+typeFilters:
+  - action: include
+    group: managednetworkfabric
+    version: v20250715
+    because: the newest stable version
+  - action: prune
+    group: managednetworkfabric
+    because: every other version is left alone
+typeTransformers:
+  - group: managednetworkfabric
+    version: v20250715
+    name: AccessControlListProperties_STATUS
+    property: AclsUrl
+    remove: true
+    because: may be a link with a SAS token; not shown in the status
+groupModelConfiguration:
+  2025-07-15:
+    AccessControlList:
+      $exportAs: AccessControlList
+      $supportedFrom: v0.1.0
+    InternetGateway:
+      $exportAs: InternetGateway
+      $supportedFrom: v0.1.0
+    InternetGatewayRule:
+      $exportAs: InternetGatewayRule
+      $supportedFrom: v0.1.0
+    IpCommunity:
+      $exportAs: IpCommunity
+      $supportedFrom: v0.1.0
+    IpExtendedCommunity:
+      $exportAs: IpExtendedCommunity
+      $supportedFrom: v0.1.0
+    IpPrefix:
+      $exportAs: IpPrefix
+      $supportedFrom: v0.1.0
+    L2IsolationDomain:
+      $exportAs: L2IsolationDomain
+      $supportedFrom: v0.1.0
+    L3IsolationDomain:
+      $exportAs: L3IsolationDomain
+      $supportedFrom: v0.1.0
+    L3IsolationDomains_ExternalNetwork:
+      $exportAs: L3IsolationDomainsExternalNetwork
+      $supportedFrom: v0.1.0
+    L3IsolationDomains_InternalNetwork:
+      $exportAs: L3IsolationDomainsInternalNetwork
+      $supportedFrom: v0.1.0
+    NeighborGroup:
+      $exportAs: NeighborGroup
+      $supportedFrom: v0.1.0
+    RoutePolicy:
+      $exportAs: RoutePolicy
+      $supportedFrom: v0.1.0
+    AccessControlListProperties:
+      AclsUrl:
+        $importSecretMode: optional # a link to a file, which may carry a SAS token
+    StatementConditionProperties:
+      IpCommunityIds:
+        $referenceType: arm # our IpCommunity
+      IpExtendedCommunityIds:
+        $referenceType: arm # our IpExtendedCommunity
+      IpPrefixId:
+        $referenceType: arm # our IpPrefix
+    IpCommunityIdList:
+      IpCommunityIds:
+        $referenceType: arm # our IpCommunity
+    IpExtendedCommunityIdList:
+      IpExtendedCommunityIds:
+        $referenceType: arm # our IpExtendedCommunity

@@ -166,3 +166,4 @@ specification/relationships
 specification/edge
 specification/discovery
 specification/azureresiliencemanagement
+specification/managednetworkfabric
