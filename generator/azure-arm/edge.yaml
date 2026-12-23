@@ -74,6 +74,9 @@ groupModelConfiguration:
     SchemaReference:
       $exportAs: SchemaReference
       $supportedFrom: v0.1.0
+    SchemaReferenceProperties:
+      SchemaId:
+        $referenceType: arm # our Schema
     SolutionTemplate:
       $exportAs: SolutionTemplate
       $supportedFrom: v0.1.0
