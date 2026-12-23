@@ -138,6 +138,7 @@ imports:
   peering: azure-arm/peering.yaml
   deviceregistry: azure-arm/deviceregistry.yaml
   cloudhealth: azure-arm/cloudhealth.yaml
+  iotoperations: azure-arm/iotoperations.yaml
   scvmm: azure-arm/scvmm.yaml
   loadtestservice: azure-arm/loadtestservice.yaml
   notificationhubs: azure-arm/notificationhubs.yaml

@@ -1,0 +1,104 @@
+# Azure IoT Operations (Microsoft.IoTOperations, 2026-10-01, the newest stable
+# version): an instance on an Arc-enabled cluster, its MQTT brokers, connectors,
+# and data flows. Azure Service Operator has none of it (docs/plan.md f125).
+# Owned by a resource group, our Instance and its brokers, templates and
+# profiles. Every credential is the name of a secret in that cluster.
+typeFilters:
+  - action: include
+    group: iotoperations
+    version: v20261001
+    because: the newest stable version
+  - action: prune
+    group: iotoperations
+    because: every other version is left alone
+groupModelConfiguration:
+  2026-10-01:
+    Instance:
+      $exportAs: Instance
+      $supportedFrom: v0.1.0
+    Instances_AkriConnectorTemplate:
+      $exportAs: InstancesAkriConnectorTemplate
+      $supportedFrom: v0.1.0
+    Instances_AkriConnectorTemplates_Connector:
+      $exportAs: InstancesAkriConnectorTemplatesConnector
+      $supportedFrom: v0.1.0
+    Instances_AkriService:
+      $exportAs: InstancesAkriService
+      $supportedFrom: v0.1.0
+    Instances_Broker:
+      $exportAs: InstancesBroker
+      $supportedFrom: v0.1.0
+    Instances_Brokers_Authentication:
+      $exportAs: InstancesBrokersAuthentication
+      $supportedFrom: v0.1.0
+    Instances_Brokers_Authorization:
+      $exportAs: InstancesBrokersAuthorization
+      $supportedFrom: v0.1.0
+    Instances_Brokers_Listener:
+      $exportAs: InstancesBrokersListener
+      $supportedFrom: v0.1.0
+    Instances_DataflowEndpoint:
+      $exportAs: InstancesDataflowEndpoint
+      $supportedFrom: v0.1.0
+    Instances_DataflowProfile:
+      $exportAs: InstancesDataflowProfile
+      $supportedFrom: v0.1.0
+    Instances_DataflowProfiles_Dataflow:
+      $exportAs: InstancesDataflowProfilesDataflow
+      $supportedFrom: v0.1.0
+    Instances_DataflowProfiles_DataflowGraph:
+      $exportAs: InstancesDataflowProfilesDataflowGraph
+      $supportedFrom: v0.1.0
+    Instances_RegistryEndpoint:
+      $exportAs: InstancesRegistryEndpoint
+      $supportedFrom: v0.1.0
+    ExtendedLocation:
+      Name:
+        $referenceType: arm # the custom location (our CustomLocation)
+    AkriConnectorTemplateTrustList:
+      TrustListSecretRef:
+        $importSecretMode: never # the name of a secret in the cluster, not the secret
+    AkriConnectorsImagePullSecret:
+      SecretRef:
+        $importSecretMode: never # the name of a secret in the cluster, not the secret
+    AkriConnectorsSecret:
+      SecretKey:
+        $importSecretMode: never # a key's name in that secret
+      SecretAlias:
+        $importSecretMode: never # the connector's name for the secret
+      SecretRef:
+        $importSecretMode: never # the name of a secret in the cluster, not the secret
+    CertManagerCertificateSpec:
+      SecretName:
+        $importSecretMode: never # the name of a secret in the cluster, not the secret
+    DataflowEndpointAuthenticationAccessToken:
+      SecretRef:
+        $importSecretMode: never # the name of a secret in the cluster, not the secret
+    DataflowEndpointAuthenticationSasl:
+      SecretRef:
+        $importSecretMode: never # the name of a secret in the cluster, not the secret
+    DataflowEndpointAuthenticationX509:
+      SecretRef:
+        $importSecretMode: never # the name of a secret in the cluster, not the secret
+    RegistryEndpointArtifactPullSecretSettings:
+      SecretRef:
+        $importSecretMode: never # the name of a secret in the cluster, not the secret
+    RegistryEndpointTrustedSigningKeySecret:
+      SecretRef:
+        $importSecretMode: never # the name of a secret in the cluster, not the secret
+    X509ManualCertificate:
+      SecretRef:
+        $importSecretMode: never # the name of a secret in the cluster, not the secret
+    DataflowEndpointAuthenticationUserAssignedManagedIdentity:
+      ClientId:
+        $referenceType: simple # a managed identity's client ID
+      TenantId:
+        $referenceType: simple # a Microsoft Entra tenant ID
+    RegistryEndpointUserAssignedManagedIdentitySettings:
+      ClientId:
+        $referenceType: simple # a managed identity's client ID
+      TenantId:
+        $referenceType: simple # a Microsoft Entra tenant ID
+    DataflowEndpointKafka:
+      ConsumerGroupId:
+        $referenceType: simple # a Kafka consumer group's name
