@@ -113,6 +113,9 @@ import (
 	desktopvirtualization_customizations "github.com/highfivelabs/aso-extensions/apis/arm/desktopvirtualization/customizations"
 	desktopvirtualization_v20251010 "github.com/highfivelabs/aso-extensions/apis/arm/desktopvirtualization/v20251010"
 	desktopvirtualization_v20251010s "github.com/highfivelabs/aso-extensions/apis/arm/desktopvirtualization/v20251010/storage"
+	devcenter_customizations "github.com/highfivelabs/aso-extensions/apis/arm/devcenter/customizations"
+	devcenter_v20250201 "github.com/highfivelabs/aso-extensions/apis/arm/devcenter/v20250201"
+	devcenter_v20250201s "github.com/highfivelabs/aso-extensions/apis/arm/devcenter/v20250201/storage"
 	devices_customizations "github.com/highfivelabs/aso-extensions/apis/arm/devices/customizations"
 	devices_v20230630 "github.com/highfivelabs/aso-extensions/apis/arm/devices/v20230630"
 	devices_v20230630s "github.com/highfivelabs/aso-extensions/apis/arm/devices/v20230630/storage"
@@ -167,6 +170,11 @@ import (
 	kusto_customizations "github.com/highfivelabs/aso-extensions/apis/arm/kusto/customizations"
 	kusto_v20250214 "github.com/highfivelabs/aso-extensions/apis/arm/kusto/v20250214"
 	kusto_v20250214s "github.com/highfivelabs/aso-extensions/apis/arm/kusto/v20250214/storage"
+	loadtestservice_customizations "github.com/highfivelabs/aso-extensions/apis/arm/loadtestservice/customizations"
+	loadtestservice_v20221201 "github.com/highfivelabs/aso-extensions/apis/arm/loadtestservice/v20221201"
+	loadtestservice_v20221201s "github.com/highfivelabs/aso-extensions/apis/arm/loadtestservice/v20221201/storage"
+	loadtestservice_v20250901 "github.com/highfivelabs/aso-extensions/apis/arm/loadtestservice/v20250901"
+	loadtestservice_v20250901s "github.com/highfivelabs/aso-extensions/apis/arm/loadtestservice/v20250901/storage"
 	logic_customizations "github.com/highfivelabs/aso-extensions/apis/arm/logic/customizations"
 	logic_v20190501 "github.com/highfivelabs/aso-extensions/apis/arm/logic/v20190501"
 	logic_v20190501s "github.com/highfivelabs/aso-extensions/apis/arm/logic/v20190501/storage"
@@ -2460,6 +2468,35 @@ func getKnownStorageTypes() []*registration.StorageType {
 	result = append(result, &registration.StorageType{Obj: new(desktopvirtualization_v20251010.ScalingPlansPooledSchedule)})
 	result = append(result, &registration.StorageType{Obj: new(desktopvirtualization_v20251010.Workspace)})
 	result = append(result, &registration.StorageType{Obj: new(desktopvirtualization_v20251010.WorkspacesPrivateEndpointConnection)})
+	result = append(result, &registration.StorageType{Obj: new(devcenter_v20250201.DevCenter)})
+	result = append(result, &registration.StorageType{Obj: new(devcenter_v20250201.DevCentersAttachedNetwork)})
+	result = append(result, &registration.StorageType{Obj: new(devcenter_v20250201.DevCentersCatalog)})
+	result = append(result, &registration.StorageType{Obj: new(devcenter_v20250201.DevCentersDevBoxDefinition)})
+	result = append(result, &registration.StorageType{Obj: new(devcenter_v20250201.DevCentersGallery)})
+	result = append(result, &registration.StorageType{Obj: new(devcenter_v20250201.DevCentersProjectPolicy)})
+	result = append(result, &registration.StorageType{
+		Obj: new(devcenter_v20250201.NetworkConnection),
+		Indexes: []registration.Index{
+			{
+				Key:  ".spec.domainPassword",
+				Func: indexDevcenterNetworkConnectionDomainPassword,
+			},
+		},
+		Watches: []registration.Watch{
+			{
+				Type: &v1.Secret{},
+				MakeEventHandler: watchSecretsFactory(
+					[]string{
+						".spec.domainPassword",
+					},
+					&devcenter_v20250201.NetworkConnectionList{}),
+			},
+		},
+	})
+	result = append(result, &registration.StorageType{Obj: new(devcenter_v20250201.Project)})
+	result = append(result, &registration.StorageType{Obj: new(devcenter_v20250201.ProjectsCatalog)})
+	result = append(result, &registration.StorageType{Obj: new(devcenter_v20250201.ProjectsPool)})
+	result = append(result, &registration.StorageType{Obj: new(devcenter_v20250201.ProjectsPoolsSchedule)})
 	result = append(result, &registration.StorageType{Obj: new(devices_v20230630.IotHubsCertificate)})
 	result = append(result, &registration.StorageType{Obj: new(devices_v20230630.IotHubsPrivateEndpointConnection)})
 	result = append(result, &registration.StorageType{
@@ -2938,6 +2975,8 @@ func getKnownStorageTypes() []*registration.StorageType {
 	result = append(result, &registration.StorageType{Obj: new(kusto_v20250214.ClustersManagedPrivateEndpoint)})
 	result = append(result, &registration.StorageType{Obj: new(kusto_v20250214.ClustersPrivateEndpointConnection)})
 	result = append(result, &registration.StorageType{Obj: new(kusto_v20250214.ClustersSandboxCustomImage)})
+	result = append(result, &registration.StorageType{Obj: new(loadtestservice_v20221201.LoadTest)})
+	result = append(result, &registration.StorageType{Obj: new(loadtestservice_v20250901.PlaywrightWorkspace)})
 	result = append(result, &registration.StorageType{Obj: new(logic_v20190501.IntegrationAccount)})
 	result = append(result, &registration.StorageType{
 		Obj: new(logic_v20190501.IntegrationAccountsAgreement),
@@ -5556,6 +5595,32 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(desktopvirtualization_v20251010s.ScalingPlansPooledSchedule)},
 		&registration.KnownType{Obj: new(desktopvirtualization_v20251010s.Workspace)},
 		&registration.KnownType{Obj: new(desktopvirtualization_v20251010s.WorkspacesPrivateEndpointConnection)})
+	result = append(
+		result,
+		&registration.KnownType{Obj: new(devcenter_v20250201.DevCenter)},
+		&registration.KnownType{Obj: new(devcenter_v20250201.DevCentersAttachedNetwork)},
+		&registration.KnownType{Obj: new(devcenter_v20250201.DevCentersCatalog)},
+		&registration.KnownType{Obj: new(devcenter_v20250201.DevCentersDevBoxDefinition)},
+		&registration.KnownType{Obj: new(devcenter_v20250201.DevCentersGallery)},
+		&registration.KnownType{Obj: new(devcenter_v20250201.DevCentersProjectPolicy)},
+		&registration.KnownType{Obj: new(devcenter_v20250201.NetworkConnection)},
+		&registration.KnownType{Obj: new(devcenter_v20250201.Project)},
+		&registration.KnownType{Obj: new(devcenter_v20250201.ProjectsCatalog)},
+		&registration.KnownType{Obj: new(devcenter_v20250201.ProjectsPool)},
+		&registration.KnownType{Obj: new(devcenter_v20250201.ProjectsPoolsSchedule)})
+	result = append(
+		result,
+		&registration.KnownType{Obj: new(devcenter_v20250201s.DevCenter)},
+		&registration.KnownType{Obj: new(devcenter_v20250201s.DevCentersAttachedNetwork)},
+		&registration.KnownType{Obj: new(devcenter_v20250201s.DevCentersCatalog)},
+		&registration.KnownType{Obj: new(devcenter_v20250201s.DevCentersDevBoxDefinition)},
+		&registration.KnownType{Obj: new(devcenter_v20250201s.DevCentersGallery)},
+		&registration.KnownType{Obj: new(devcenter_v20250201s.DevCentersProjectPolicy)},
+		&registration.KnownType{Obj: new(devcenter_v20250201s.NetworkConnection)},
+		&registration.KnownType{Obj: new(devcenter_v20250201s.Project)},
+		&registration.KnownType{Obj: new(devcenter_v20250201s.ProjectsCatalog)},
+		&registration.KnownType{Obj: new(devcenter_v20250201s.ProjectsPool)},
+		&registration.KnownType{Obj: new(devcenter_v20250201s.ProjectsPoolsSchedule)})
 	result = append(result, &registration.KnownType{Obj: new(devices_v20230630.IotHubsCertificate)}, &registration.KnownType{Obj: new(devices_v20230630.IotHubsPrivateEndpointConnection)})
 	result = append(result, &registration.KnownType{Obj: new(devices_v20230630s.IotHubsCertificate)}, &registration.KnownType{Obj: new(devices_v20230630s.IotHubsPrivateEndpointConnection)})
 	result = append(
@@ -5784,6 +5849,10 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(kusto_v20250214s.ClustersManagedPrivateEndpoint)},
 		&registration.KnownType{Obj: new(kusto_v20250214s.ClustersPrivateEndpointConnection)},
 		&registration.KnownType{Obj: new(kusto_v20250214s.ClustersSandboxCustomImage)})
+	result = append(result, &registration.KnownType{Obj: new(loadtestservice_v20221201.LoadTest)})
+	result = append(result, &registration.KnownType{Obj: new(loadtestservice_v20221201s.LoadTest)})
+	result = append(result, &registration.KnownType{Obj: new(loadtestservice_v20250901.PlaywrightWorkspace)})
+	result = append(result, &registration.KnownType{Obj: new(loadtestservice_v20250901s.PlaywrightWorkspace)})
 	result = append(
 		result,
 		&registration.KnownType{Obj: new(logic_v20190501.IntegrationAccount)},
@@ -6793,6 +6862,8 @@ func createScheme() *runtime.Scheme {
 	_ = dbforpostgresql_v20250801s.AddToScheme(scheme)
 	_ = desktopvirtualization_v20251010.AddToScheme(scheme)
 	_ = desktopvirtualization_v20251010s.AddToScheme(scheme)
+	_ = devcenter_v20250201.AddToScheme(scheme)
+	_ = devcenter_v20250201s.AddToScheme(scheme)
 	_ = devices_v20230630.AddToScheme(scheme)
 	_ = devices_v20230630s.AddToScheme(scheme)
 	_ = devices_v20261101.AddToScheme(scheme)
@@ -6837,6 +6908,10 @@ func createScheme() *runtime.Scheme {
 	_ = kubernetesconfiguration_v20241101ps.AddToScheme(scheme)
 	_ = kusto_v20250214.AddToScheme(scheme)
 	_ = kusto_v20250214s.AddToScheme(scheme)
+	_ = loadtestservice_v20221201.AddToScheme(scheme)
+	_ = loadtestservice_v20221201s.AddToScheme(scheme)
+	_ = loadtestservice_v20250901.AddToScheme(scheme)
+	_ = loadtestservice_v20250901s.AddToScheme(scheme)
 	_ = logic_v20190501.AddToScheme(scheme)
 	_ = logic_v20190501s.AddToScheme(scheme)
 	_ = machinelearningservices_v20260901.AddToScheme(scheme)
@@ -7244,6 +7319,17 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &desktopvirtualization_customizations.ScalingPlansPooledScheduleExtension{})
 	result = append(result, &desktopvirtualization_customizations.WorkspaceExtension{})
 	result = append(result, &desktopvirtualization_customizations.WorkspacesPrivateEndpointConnectionExtension{})
+	result = append(result, &devcenter_customizations.DevCenterExtension{})
+	result = append(result, &devcenter_customizations.DevCentersAttachedNetworkExtension{})
+	result = append(result, &devcenter_customizations.DevCentersCatalogExtension{})
+	result = append(result, &devcenter_customizations.DevCentersDevBoxDefinitionExtension{})
+	result = append(result, &devcenter_customizations.DevCentersGalleryExtension{})
+	result = append(result, &devcenter_customizations.DevCentersProjectPolicyExtension{})
+	result = append(result, &devcenter_customizations.NetworkConnectionExtension{})
+	result = append(result, &devcenter_customizations.ProjectExtension{})
+	result = append(result, &devcenter_customizations.ProjectsCatalogExtension{})
+	result = append(result, &devcenter_customizations.ProjectsPoolExtension{})
+	result = append(result, &devcenter_customizations.ProjectsPoolsScheduleExtension{})
 	result = append(result, &devices_customizations.IotHubsCertificateExtension{})
 	result = append(result, &devices_customizations.IotHubsPrivateEndpointConnectionExtension{})
 	result = append(result, &devices_customizations.ProvisioningServiceExtension{})
@@ -7341,6 +7427,8 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &kusto_customizations.ClustersManagedPrivateEndpointExtension{})
 	result = append(result, &kusto_customizations.ClustersPrivateEndpointConnectionExtension{})
 	result = append(result, &kusto_customizations.ClustersSandboxCustomImageExtension{})
+	result = append(result, &loadtestservice_customizations.LoadTestExtension{})
+	result = append(result, &loadtestservice_customizations.PlaywrightWorkspaceExtension{})
 	result = append(result, &logic_customizations.IntegrationAccountExtension{})
 	result = append(result, &logic_customizations.IntegrationAccountsAgreementExtension{})
 	result = append(result, &logic_customizations.IntegrationAccountsAssemblyExtension{})
@@ -11327,6 +11415,18 @@ func indexDbforpostgresqlServerGroupsv2RolePassword(rawObj client.Object) []stri
 		return nil
 	}
 	return obj.Spec.Password.Index()
+}
+
+// indexDevcenterNetworkConnectionDomainPassword an index function for devcenter_v20250201.NetworkConnection .spec.domainPassword
+func indexDevcenterNetworkConnectionDomainPassword(rawObj client.Object) []string {
+	obj, ok := rawObj.(*devcenter_v20250201.NetworkConnection)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.DomainPassword == nil {
+		return nil
+	}
+	return obj.Spec.DomainPassword.Index()
 }
 
 // indexDevicesProvisioningServiceConnectionString an index function for devices_v20261101.ProvisioningService .spec.properties.iotHubs.connectionString

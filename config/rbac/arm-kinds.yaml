@@ -29,6 +29,7 @@ rules:
   - dbformysql.azure.hfl.dev
   - dbforpostgresql.azure.hfl.dev
   - desktopvirtualization.azure.hfl.dev
+  - devcenter.azure.hfl.dev
   - devices.azure.hfl.dev
   - devtestlab.azure.hfl.dev
   - documentdb.azure.hfl.dev
@@ -39,6 +40,7 @@ rules:
   - keyvault.azure.hfl.dev
   - kubernetesconfiguration.azure.hfl.dev
   - kusto.azure.hfl.dev
+  - loadtestservice.azure.hfl.dev
   - logic.azure.hfl.dev
   - machinelearningservices.azure.hfl.dev
   - maintenance.azure.hfl.dev
@@ -90,6 +92,7 @@ rules:
   - dbformysql.azure.hfl.dev
   - dbforpostgresql.azure.hfl.dev
   - desktopvirtualization.azure.hfl.dev
+  - devcenter.azure.hfl.dev
   - devices.azure.hfl.dev
   - devtestlab.azure.hfl.dev
   - documentdb.azure.hfl.dev
@@ -100,6 +103,7 @@ rules:
   - keyvault.azure.hfl.dev
   - kubernetesconfiguration.azure.hfl.dev
   - kusto.azure.hfl.dev
+  - loadtestservice.azure.hfl.dev
   - logic.azure.hfl.dev
   - machinelearningservices.azure.hfl.dev
   - maintenance.azure.hfl.dev
