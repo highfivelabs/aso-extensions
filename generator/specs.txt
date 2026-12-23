@@ -157,3 +157,5 @@ specification/workloads
 specification/databoxedge
 specification/automanage
 specification/resourcegraph
+specification/labservices
+specification/mission

@@ -145,6 +145,8 @@ imports:
   databoxedge: azure-arm/databoxedge.yaml
   automanage: azure-arm/automanage.yaml
   resourcegraph: azure-arm/resourcegraph.yaml
+  labservices: azure-arm/labservices.yaml
+  mission: azure-arm/mission.yaml
   scvmm: azure-arm/scvmm.yaml
   loadtestservice: azure-arm/loadtestservice.yaml
   notificationhubs: azure-arm/notificationhubs.yaml
