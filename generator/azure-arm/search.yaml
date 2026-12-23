@@ -38,7 +38,7 @@ groupModelConfiguration:
     SearchServices_SharedPrivateLinkResource:
       $exportAs: SearchServicesSharedPrivateLinkResource
       $supportedFrom: v0.1.0
-    PrivateEndpointConnectionProperties_PrivateEndpoint:
+    PrivateEndpointConnectionPropertiesPrivateEndpoint:
       Id:
         $referenceType: arm # the private endpoint
     PrivateEndpointConnectionProperties:
