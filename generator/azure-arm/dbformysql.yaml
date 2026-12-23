@@ -16,6 +16,12 @@ typeFilters:
     group: dbformysql
     because: every other version is left alone
 typeTransformers:
+  - group: dbformysql
+    version: v20241230
+    name: ServerBackupPropertiesV2
+    property: CompletedTime
+    remove: true
+    because: set by Azure; should be marked readOnly
   - name: FlexibleServers_AdvancedThreatProtectionSetting_Name_Spec
     group: dbformysql
     version: v20241230
@@ -33,4 +39,12 @@ groupModelConfiguration:
       $supportedFrom: v0.1.0
     FlexibleServers_PrivateEndpointConnection:
       $exportAs: FlexibleServersPrivateEndpointConnection
+      $supportedFrom: v0.1.0
+    # Backups made on demand, of the server and by the newer service (f151). No DELETE: they
+    # go with their retention; detach-on-delete.
+    FlexibleServers_Backup:
+      $exportAs: FlexibleServersBackup
+      $supportedFrom: v0.1.0
+    FlexibleServers_BackupsV2:
+      $exportAs: FlexibleServersBackupsV2
       $supportedFrom: v0.1.0

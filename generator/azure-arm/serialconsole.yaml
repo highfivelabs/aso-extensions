@@ -1,0 +1,23 @@
+# The serial console of a virtual machine (Microsoft.SerialConsole, 2024-07-01,
+# the newest stable version): whether a port may be connected to. Azure Service
+# Operator has none of it (docs/plan.md f151). Owned by the machine.
+typeFilters:
+  - action: include
+    group: serialconsole
+    version: v20240701
+    because: the newest stable version
+  - action: prune
+    group: serialconsole
+    because: every other version is left alone
+typeTransformers:
+  - group: serialconsole
+    version: v20240701
+    name: SerialPortProperties
+    property: ConnectionState
+    remove: true
+    because: set by Azure; should be marked readOnly
+groupModelConfiguration:
+  2024-07-01:
+    SerialPort:
+      $exportAs: SerialPort
+      $supportedFrom: v0.1.0

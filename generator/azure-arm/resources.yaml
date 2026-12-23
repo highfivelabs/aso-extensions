@@ -1,4 +1,8 @@
 typeFilters:
+  - action: include
+    group: resources
+    version: v20240801
+    because: the newest stable version of data boundaries
   # As ASO's resources.yaml: the deployment stack types are defined
   # differently in different specs and fail the loading. ASO also prunes
   # Deployment; here it is kept (f99: template deployments, built with
@@ -89,3 +93,9 @@ groupModelConfiguration:
     KeyVaultReference:
       Id:
         $referenceType: arm # autolabel: review
+  2024-08-01:
+    # Where Microsoft keeps a tenant's data (f151): a choice that cannot be undone. No DELETE:
+    # detach-on-delete.
+    DataBoundary:
+      $exportAs: DataBoundary
+      $supportedFrom: v0.1.0

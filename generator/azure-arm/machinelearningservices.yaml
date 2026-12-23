@@ -256,3 +256,10 @@ groupModelConfiguration:
     ManagedIdentity:
       ResourceId:
         $referenceType: arm # a user-assigned identity (ASO's UserAssignedIdentity, or an ARM ID)
+    # A model bought through Azure Marketplace, for a serverless endpoint (f151).
+    Workspaces_MarketplaceSubscription:
+      $exportAs: WorkspacesMarketplaceSubscription
+      $supportedFrom: v0.1.0
+    MarketplaceSubscriptionProperties:
+      ModelId:
+        $referenceType: simple # a model of a registry, azureml://...

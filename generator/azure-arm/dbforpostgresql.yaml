@@ -9,6 +9,10 @@
 typeFilters:
   - action: include
     group: dbforpostgresql
+    version: v20261001
+    because: the newest stable version of a flexible server's backups
+  - action: include
+    group: dbforpostgresql
     version: v20250801
     because: the version of ASO's FlexibleServer (v20250801)
   - action: include
@@ -72,3 +76,8 @@ groupModelConfiguration:
     RoleProperties:
       Password:
         $importSecretMode: required
+  2026-10-01:
+    # A backup made on demand (f151).
+    FlexibleServers_Backup:
+      $exportAs: FlexibleServersBackup
+      $supportedFrom: v0.1.0

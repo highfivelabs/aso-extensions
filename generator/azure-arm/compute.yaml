@@ -1,5 +1,17 @@
 typeTransformers:
   - group: compute
+    version: v20241104
+    name: CloudServiceProperties_STATUS
+    property: PackageUrl;ConfigurationUrl;Configuration
+    remove: true
+    because: a credential; not shown in the status
+  - group: compute
+    version: v20241104
+    name: CloudServiceExtensionProperties_STATUS
+    property: ProtectedSettings
+    remove: true
+    because: a credential; not shown in the status
+  - group: compute
     version: v20250401
     name: HardwareProfile
     property: VmSize
@@ -8,6 +20,10 @@ typeTransformers:
       optional: true
     because: as ASO's compute.yaml, the size enum is incomplete; a plain string takes every size
 typeFilters:
+  - action: include
+    group: compute
+    version: v20241104
+    because: the newest stable version of Cloud Services (extended support)
   - action: include
     group: compute
     version: v20220301
@@ -202,3 +218,24 @@ groupModelConfiguration:
     RestorePointCollectionSourceProperties:
       Id:
         $referenceType: arm # the source virtual machine: ASO's or our VirtualMachine, or an ARM ID (autolabel, reviewed)
+  2024-11-04:
+    # Cloud Services (extended support), which Microsoft retires on 2027-03-31 (f151).
+    CloudService:
+      $exportAs: CloudService
+      $supportedFrom: v0.1.0
+    SubResource:
+      Id:
+        $referenceType: arm # a load balancer part, a subnet, a vault or another cloud service
+    CloudServiceProperties:
+      PackageUrl:
+        $importSecretMode: required # a link that may carry a SAS token
+      ConfigurationUrl:
+        $importSecretMode: required # a link that may carry a SAS token
+      Configuration:
+        $importSecretMode: required # an XML that may hold connection strings
+    CloudServiceExtensionProperties:
+      ProtectedSettings:
+        $importSecretMode: required # credentials
+    LoadBalancerConfiguration:
+      Id:
+        $referenceType: simple # the configuration's own ID

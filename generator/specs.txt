@@ -200,3 +200,4 @@ specification/resourcemover
 specification/search
 specification/communication
 specification/frontdoor
+specification/serialconsole

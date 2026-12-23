@@ -1220,6 +1220,18 @@ func init() {
 		return map[string]any{"nat64Capability": map[string]any{"kind": "NAT64"}}
 	}}
 	f["sql.azure.hfl.dev/ManagedInstancesDroppedDatabasesShortTermRetentionPolicy"] = inPath(map[string]any{"restorableDroppedDatabaseId": "orders,133000000000000000"})
+	// The last leftovers (f151).
+	for kind, owner := range map[string]string{
+		"DomainsPrivateEndpointConnection": "domains/domain",
+		"TopicsPrivateEndpointConnection":  "topics/topic",
+	} {
+		f["eventgrid.azure.hfl.dev/"+kind] = conformanceFixture{owner: func(c *conformanceContext) string {
+			return c.add(c.in("Microsoft.EventGrid/" + owner))
+		}}
+	}
+	f["serialconsole.azure.hfl.dev/SerialPort"] = conformanceFixture{owner: func(c *conformanceContext) string {
+		return c.add(c.in("Microsoft.Compute/virtualMachines/vm"))
+	}}
 	relay := conformanceFixture{spec: func(*conformanceContext) map[string]any { return map[string]any{"serviceBusNamespace": "relay"} }}
 	f["web.azure.hfl.dev/SitesHybridConnectionNamespacesRelay"] = relay
 	f["web.azure.hfl.dev/SitesSlotsHybridConnectionNamespacesRelay"] = relay
