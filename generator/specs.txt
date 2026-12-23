@@ -123,3 +123,4 @@ specification/storageactions
 specification/elastic
 specification/newrelic
 specification/paloaltonetworks
+specification/oracle

@@ -1,0 +1,133 @@
+# Oracle Database@Azure (Oracle.Database, 2026-06-01, the newest stable
+# version): Autonomous Databases and their backups, Exadata infrastructure, VM
+# clusters and storage vaults, database systems, GoldenGate, and the network and
+# resource anchors they share. Azure Service Operator has none of it
+# (docs/plan.md f117). Owned by a resource group, our AutonomousDatabase and
+# CloudVmCluster; the OracleSubscription is on the subscription.
+# A partner's service: its provider namespace is not under Microsoft
+# (generator/provider-namespaces.txt, patch 0066), and creating one is a
+# marketplace purchase, whose terms are accepted once per subscription.
+typeFilters:
+  - action: include
+    group: oracle
+    version: v20260601
+    because: the newest stable version
+  - action: prune
+    group: oracle
+    because: every other version is left alone
+typeTransformers:
+  - group: oracle
+    version: v20260601
+    name: AutonomousDatabaseBaseProperties_STATUS
+    property: AdminPassword
+    remove: true
+    because: a credential; not shown in the status
+  - group: oracle
+    version: v20260601
+    name: DbSystemProperties_STATUS
+    property: AdminPassword
+    remove: true
+    because: a credential; not shown in the status
+  - group: oracle
+    version: v20260601
+    name: GroupToRolesMappingDetails_STATUS
+    property: Key
+    remove: true
+    because: a credential; not shown in the status
+  - group: oracle
+    version: v20260601
+    name: OggDeploymentDetails_STATUS
+    property: AdminPassword
+    remove: true
+    because: a credential; not shown in the status
+  - group: oracle
+    version: v20260601
+    name: OracleConnectionDetails_STATUS
+    property: ConnectionString
+    remove: true
+    because: may hold a credential
+groupModelConfiguration:
+  2026-06-01:
+    OracleSubscription:
+      $exportAs: OracleSubscription
+      $supportedFrom: v0.1.0
+    AutonomousDatabase:
+      $exportAs: AutonomousDatabase
+      $supportedFrom: v0.1.0
+    AutonomousDatabases_AutonomousDatabaseBackup:
+      $exportAs: AutonomousDatabasesAutonomousDatabaseBackup
+      $supportedFrom: v0.1.0
+    CloudExadataInfrastructure:
+      $exportAs: CloudExadataInfrastructure
+      $supportedFrom: v0.1.0
+    CloudVmCluster:
+      $exportAs: CloudVmCluster
+      $supportedFrom: v0.1.0
+    CloudVmClusters_VirtualNetworkAddress:
+      $exportAs: CloudVmClustersVirtualNetworkAddress
+      $supportedFrom: v0.1.0
+    DbSystem:
+      $exportAs: DbSystem
+      $supportedFrom: v0.1.0
+    ExadbVmCluster:
+      $exportAs: ExadbVmCluster
+      $supportedFrom: v0.1.0
+    ExascaleDbStorageVault:
+      $exportAs: ExascaleDbStorageVault
+      $supportedFrom: v0.1.0
+    GoldenGateConnection:
+      $exportAs: GoldenGateConnection
+      $supportedFrom: v0.1.0
+    GoldenGateDeployment:
+      $exportAs: GoldenGateDeployment
+      $supportedFrom: v0.1.0
+    NetworkAnchor:
+      $exportAs: NetworkAnchor
+      $supportedFrom: v0.1.0
+    ResourceAnchor:
+      $exportAs: ResourceAnchor
+      $supportedFrom: v0.1.0
+    AutonomousDatabaseBaseProperties:
+      AdminPassword:
+        $importSecretMode: required # the administrator's password
+      PeerDbId:
+        $referenceType: arm # the disaster recovery peer (our AutonomousDatabase)
+      AutonomousDatabaseId:
+        $referenceType: simple # an Oracle Cloud identifier (OCID), not an ARM ID
+      SubnetId:
+        $referenceType: arm # the subnet delegated to Oracle (ASO's VirtualNetworksSubnet)
+      VnetId:
+        $referenceType: arm # the virtual network (ASO's VirtualNetwork)
+      ResourceAnchorId:
+        $referenceType: arm # our ResourceAnchor
+      NetworkAnchorId:
+        $referenceType: arm # our NetworkAnchor
+    AutonomousDatabaseCloneProperties:
+      SourceId:
+        $referenceType: arm # the database to clone (our AutonomousDatabase)
+    AutonomousDatabaseCrossRegionDisasterRecoveryProperties:
+      SourceId:
+        $referenceType: arm # the database to protect (our AutonomousDatabase)
+      SourceOcid:
+        $referenceType: simple # an Oracle Cloud identifier (OCID), not an ARM ID
+    AutonomousDatabaseFromBackupTimestampProperties:
+      SourceId:
+        $referenceType: arm # the database to restore from (our AutonomousDatabase)
+    DbSystemProperties:
+      AdminPassword:
+        $importSecretMode: required # the administrator's password
+    GroupToRolesMappingDetails:
+      Key:
+        $importSecretMode: required # a private key
+    OggDeploymentDetails:
+      AdminPassword:
+        $importSecretMode: required # the console administrator's password
+      PasswordSecretId:
+        $importSecretMode: never # a secret's OCID in an Oracle vault, not the secret
+    OracleConnectionDetails:
+      ConnectionString:
+        $importSecretMode: optional # where the database is; from a Secret when it holds a credential
+      PasswordSecretId:
+        $importSecretMode: never # a secret's OCID in an Oracle vault, not the secret
+      WalletSecretId:
+        $importSecretMode: never # a secret's OCID in an Oracle vault, not the secret
