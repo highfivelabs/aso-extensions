@@ -117,6 +117,8 @@ imports:
   azurestackhci: azure-arm/azurestackhci.yaml
   azurestackhcivm: azure-arm/azurestackhcivm.yaml
   hybridcontainerservice: azure-arm/hybridcontainerservice.yaml
+  azurearcdata: azure-arm/azurearcdata.yaml
+  azureactivedirectory: azure-arm/azureactivedirectory.yaml
   scvmm: azure-arm/scvmm.yaml
   loadtestservice: azure-arm/loadtestservice.yaml
   notificationhubs: azure-arm/notificationhubs.yaml

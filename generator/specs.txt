@@ -129,3 +129,5 @@ specification/hybridconnectivity
 specification/scvmm
 specification/azurestackhci
 specification/hybridaks
+specification/azurearcdata
+specification/cpim

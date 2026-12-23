@@ -1,0 +1,25 @@
+# Azure AD B2C directories and External ID billing links
+# (Microsoft.AzureActiveDirectory, 2021-04-01, the newest stable version).
+# Azure Service Operator has none of it (docs/plan.md f120). Owned by a resource
+# group. A directory's azureName is its initial domain name
+# (example.onmicrosoft.com). Microsoft sells B2C to existing customers only
+# (since 2025-05-01).
+typeFilters:
+  - action: include
+    group: azureactivedirectory
+    version: v20210401
+    because: the newest stable version
+  - action: prune
+    group: azureactivedirectory
+    because: every other version is left alone
+groupModelConfiguration:
+  2021-04-01:
+    B2CDirectory:
+      $exportAs: B2CDirectory
+      $supportedFrom: v0.1.0
+    GuestUsage:
+      $exportAs: GuestUsage
+      $supportedFrom: v0.1.0
+    GuestUsagesResourceProperties:
+      TenantId:
+        $referenceType: simple # a Microsoft Entra tenant ID
