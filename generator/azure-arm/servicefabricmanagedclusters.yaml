@@ -65,12 +65,12 @@ groupModelConfiguration:
       $supportedFrom: v0.1.0
     ManagedClusterProperties:
       AdminPassword:
-        $importSecretMode: optional # the nodes' administrator password
+        $importSecretMode: required # the nodes' administrator password
       SubnetId:
         $referenceType: arm # the subnet the cluster's nodes join
     VMSSExtensionProperties:
       ProtectedSettings:
-        $importSecretMode: optional # a node extension's credentials
+        $importSecretMode: required # a node extension's credentials
     ApplicationResourceProperties:
       Version:
         $referenceType: arm # the application type version it runs, by ARM ID (our ManagedClustersApplicationTypesVersion)
