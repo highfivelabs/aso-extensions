@@ -1,0 +1,1437 @@
+---
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  annotations:
+    controller-gen.kubebuilder.io/version: v0.19.0
+  name: networkfabrics.managednetworkfabric.azure.hfl.dev
+spec:
+  group: managednetworkfabric.azure.hfl.dev
+  names:
+    categories:
+    - azure
+    - managednetworkfabric
+    kind: NetworkFabric
+    listKind: NetworkFabricList
+    plural: networkfabrics
+    singular: networkfabric
+  scope: Namespaced
+  versions:
+  - additionalPrinterColumns:
+    - jsonPath: .status.conditions[?(@.type=='Ready')].status
+      name: Ready
+      type: string
+    - jsonPath: .status.conditions[?(@.type=='Ready')].severity
+      name: Severity
+      type: string
+    - jsonPath: .status.conditions[?(@.type=='Ready')].reason
+      name: Reason
+      type: string
+    - jsonPath: .status.conditions[?(@.type=='Ready')].message
+      name: Message
+      type: string
+    name: v20250715
+    schema:
+      openAPIV3Schema:
+        description: |-
+          Generator information:
+          - Generated from: /managednetworkfabric/resource-manager/Microsoft.ManagedNetworkFabric/ManagedNetworkFabric/stable/2025-07-15/managednetworkfabric.json
+          - ARM URI: /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ManagedNetworkFabric/networkFabrics/{networkFabricName}
+        properties:
+          apiVersion:
+            description: |-
+              APIVersion defines the versioned schema of this representation of an object.
+              Servers should convert recognized schemas to the latest internal value, and
+              may reject unrecognized values.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
+            type: string
+          kind:
+            description: |-
+              Kind is a string value representing the REST resource this object represents.
+              Servers may infer this from the endpoint the client submits requests to.
+              Cannot be updated.
+              In CamelCase.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
+            type: string
+          metadata:
+            type: object
+          spec:
+            properties:
+              annotation:
+                description: 'Annotation: Switch configuration description.'
+                type: string
+              authorizedTransceiver:
+                description: 'AuthorizedTransceiver: Authorized transciever configuration
+                  for NetworkFabric.'
+                properties:
+                  key:
+                    description: 'Key: Key that must be configured on the fabric.'
+                    type: string
+                  keyFromSecret:
+                    description: 'KeyFromSecret: Key that must be configured on the
+                      fabric.'
+                    properties:
+                      key:
+                        description: Key is the key in the Kubernetes secret being
+                          referenced
+                        type: string
+                      name:
+                        description: |-
+                          Name is the name of the Kubernetes secret being referenced.
+                          The secret must be in the same namespace as the resource
+                        type: string
+                    required:
+                    - key
+                    - name
+                    type: object
+                  vendor:
+                    description: 'Vendor: Vendor of the transceiver.'
+                    type: string
+                type: object
+              azureName:
+                description: |-
+                  AzureName: The name of the resource in Azure. This is often the same as the name of the resource in Kubernetes but it
+                  doesn't have to be.
+                pattern: ^[a-zA-Z]{1}[a-zA-Z0-9-_]{2,127}$
+                type: string
+              controlPlaneAclsReferences:
+                description: 'ControlPlaneAclsReferences: Control Plane Access Control
+                  List ARM resource IDs.'
+                items:
+                  description: ResourceReference represents a resource reference,
+                    either to a Kubernetes resource or directly to an Azure resource
+                    via ARMID
+                  properties:
+                    armId:
+                      description: |-
+                        ARMID is a string of the form /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}.
+                        The /resourcegroups/{resourceGroupName} bit is optional as some resources are scoped at the subscription level
+                        ARMID is mutually exclusive with Group, Kind, Namespace and Name.
+                      pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                      type: string
+                    group:
+                      description: Group is the Kubernetes group of the resource.
+                      type: string
+                    kind:
+                      description: Kind is the Kubernetes kind of the resource.
+                      type: string
+                    name:
+                      description: Name is the Kubernetes name of the resource.
+                      type: string
+                  type: object
+                type: array
+              fabricASN:
+                description: 'FabricASN: ASN of CE devices for CE/PE connectivity.'
+                maximum: 4294967295
+                minimum: 1
+                type: integer
+              fabricVersion:
+                description: 'FabricVersion: The version of Network Fabric.'
+                minLength: 1
+                type: string
+              featureFlags:
+                description: 'FeatureFlags: NetworkFabric feature flag configuration
+                  information'
+                items:
+                  description: Feature flag properties.
+                  properties:
+                    featureFlagName:
+                      description: 'FeatureFlagName: Feature flag name.'
+                      type: string
+                    featureFlagValue:
+                      description: 'FeatureFlagValue: Feature flag value.'
+                      type: string
+                  type: object
+                type: array
+              hardwareAlertThreshold:
+                description: 'HardwareAlertThreshold: Hardware alert threshold percentage.
+                  Possible values are from 20 to 100.'
+                maximum: 100
+                minimum: 20
+                type: integer
+              identity:
+                description: 'Identity: The managed service identities assigned to
+                  this resource.'
+                properties:
+                  type:
+                    description: 'Type: Type of managed service identity (where both
+                      SystemAssigned and UserAssigned types are allowed).'
+                    enum:
+                    - None
+                    - SystemAssigned
+                    - SystemAssigned,UserAssigned
+                    - UserAssigned
+                    type: string
+                  userAssignedIdentities:
+                    items:
+                      description: Information about the user assigned identity for
+                        the resource
+                      properties:
+                        reference:
+                          description: ResourceReference represents a resource reference,
+                            either to a Kubernetes resource or directly to an Azure
+                            resource via ARMID
+                          properties:
+                            armId:
+                              description: |-
+                                ARMID is a string of the form /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}.
+                                The /resourcegroups/{resourceGroupName} bit is optional as some resources are scoped at the subscription level
+                                ARMID is mutually exclusive with Group, Kind, Namespace and Name.
+                              pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                              type: string
+                            group:
+                              description: Group is the Kubernetes group of the resource.
+                              type: string
+                            kind:
+                              description: Kind is the Kubernetes kind of the resource.
+                              type: string
+                            name:
+                              description: Name is the Kubernetes name of the resource.
+                              type: string
+                          type: object
+                      type: object
+                    type: array
+                required:
+                - type
+                type: object
+              ipv4Prefix:
+                description: 'Ipv4Prefix: IPv4Prefix for Management Network. Example:
+                  10.1.0.0/19.'
+                minLength: 1
+                type: string
+              ipv6Prefix:
+                description: 'Ipv6Prefix: IPv6Prefix for Management Network. Example:
+                  3FFE:FFFF:0:CD40::/59'
+                minLength: 1
+                type: string
+              location:
+                description: 'Location: The geo-location where the resource lives'
+                type: string
+              managementNetworkConfiguration:
+                description: 'ManagementNetworkConfiguration: Configuration to be
+                  used to setup the management network.'
+                properties:
+                  infrastructureVpnConfiguration:
+                    description: 'InfrastructureVpnConfiguration: VPN Configuration
+                      properties.'
+                    properties:
+                      networkToNetworkInterconnectReference:
+                        description: 'NetworkToNetworkInterconnectReference: ARM Resource
+                          ID of the Network To Network Interconnect.'
+                        properties:
+                          armId:
+                            description: |-
+                              ARMID is a string of the form /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}.
+                              The /resourcegroups/{resourceGroupName} bit is optional as some resources are scoped at the subscription level
+                              ARMID is mutually exclusive with Group, Kind, Namespace and Name.
+                            pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                            type: string
+                          group:
+                            description: Group is the Kubernetes group of the resource.
+                            type: string
+                          kind:
+                            description: Kind is the Kubernetes kind of the resource.
+                            type: string
+                          name:
+                            description: Name is the Kubernetes name of the resource.
+                            type: string
+                        type: object
+                      optionAProperties:
+                        description: 'OptionAProperties: option A properties'
+                        properties:
+                          bfdConfiguration:
+                            description: 'BfdConfiguration: BFD Configuration properties.'
+                            properties:
+                              intervalInMilliSeconds:
+                                description: 'IntervalInMilliSeconds: Interval in
+                                  milliseconds. Example: 300.'
+                                type: integer
+                              multiplier:
+                                description: 'Multiplier: Multiplier for the Bfd Configuration.
+                                  Example: 5.'
+                                type: integer
+                            type: object
+                          mtu:
+                            description: 'Mtu: MTU to use for option A peering.'
+                            maximum: 9200
+                            minimum: 64
+                            type: integer
+                          peerASN:
+                            description: 'PeerASN: Peer ASN number.Example : 28'
+                            maximum: 4294967295
+                            minimum: 1
+                            type: integer
+                          primaryIpv4Prefix:
+                            description: 'PrimaryIpv4Prefix: IPv4 Address Prefix.'
+                            type: string
+                          primaryIpv6Prefix:
+                            description: 'PrimaryIpv6Prefix: IPv6 Address Prefix.'
+                            type: string
+                          secondaryIpv4Prefix:
+                            description: 'SecondaryIpv4Prefix: Secondary IPv4 Address
+                              Prefix.'
+                            type: string
+                          secondaryIpv6Prefix:
+                            description: 'SecondaryIpv6Prefix: Secondary IPv6 Address
+                              Prefix.'
+                            type: string
+                          vlanId:
+                            description: 'VlanId: Vlan Id.Example : 501'
+                            maximum: 4094
+                            minimum: 501
+                            type: integer
+                        required:
+                        - peerASN
+                        - vlanId
+                        type: object
+                      optionBProperties:
+                        description: 'OptionBProperties: option B properties'
+                        properties:
+                          exportRouteTargets:
+                            description: 'ExportRouteTargets: Route Targets to be
+                              applied for outgoing routes from CE. This is for backward
+                              compatibility.'
+                            items:
+                              type: string
+                            type: array
+                          importRouteTargets:
+                            description: 'ImportRouteTargets: Route Targets to be
+                              applied for incoming routes into CE. This is for backward
+                              compatibility.'
+                            items:
+                              type: string
+                            type: array
+                          routeTargets:
+                            description: 'RouteTargets: Route Targets to be applied.'
+                            properties:
+                              exportIpv4RouteTargets:
+                                description: 'ExportIpv4RouteTargets: Route Targets
+                                  to be applied for outgoing routes into CE.'
+                                items:
+                                  type: string
+                                type: array
+                              exportIpv6RouteTargets:
+                                description: 'ExportIpv6RouteTargets: Route Targets
+                                  to be applied for outgoing routes from CE.'
+                                items:
+                                  type: string
+                                type: array
+                              importIpv4RouteTargets:
+                                description: 'ImportIpv4RouteTargets: Route Targets
+                                  to be applied for incoming routes into CE.'
+                                items:
+                                  type: string
+                                type: array
+                              importIpv6RouteTargets:
+                                description: 'ImportIpv6RouteTargets: Route Targets
+                                  to be applied for incoming routes from CE.'
+                                items:
+                                  type: string
+                                type: array
+                            type: object
+                        type: object
+                      peeringOption:
+                        description: 'PeeringOption: Peering option list.'
+                        enum:
+                        - OptionA
+                        - OptionB
+                        type: string
+                    required:
+                    - peeringOption
+                    type: object
+                  workloadVpnConfiguration:
+                    description: 'WorkloadVpnConfiguration: VPN Configuration properties.'
+                    properties:
+                      networkToNetworkInterconnectReference:
+                        description: 'NetworkToNetworkInterconnectReference: ARM Resource
+                          ID of the Network To Network Interconnect.'
+                        properties:
+                          armId:
+                            description: |-
+                              ARMID is a string of the form /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}.
+                              The /resourcegroups/{resourceGroupName} bit is optional as some resources are scoped at the subscription level
+                              ARMID is mutually exclusive with Group, Kind, Namespace and Name.
+                            pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                            type: string
+                          group:
+                            description: Group is the Kubernetes group of the resource.
+                            type: string
+                          kind:
+                            description: Kind is the Kubernetes kind of the resource.
+                            type: string
+                          name:
+                            description: Name is the Kubernetes name of the resource.
+                            type: string
+                        type: object
+                      optionAProperties:
+                        description: 'OptionAProperties: option A properties'
+                        properties:
+                          bfdConfiguration:
+                            description: 'BfdConfiguration: BFD Configuration properties.'
+                            properties:
+                              intervalInMilliSeconds:
+                                description: 'IntervalInMilliSeconds: Interval in
+                                  milliseconds. Example: 300.'
+                                type: integer
+                              multiplier:
+                                description: 'Multiplier: Multiplier for the Bfd Configuration.
+                                  Example: 5.'
+                                type: integer
+                            type: object
+                          mtu:
+                            description: 'Mtu: MTU to use for option A peering.'
+                            maximum: 9200
+                            minimum: 64
+                            type: integer
+                          peerASN:
+                            description: 'PeerASN: Peer ASN number.Example : 28'
+                            maximum: 4294967295
+                            minimum: 1
+                            type: integer
+                          primaryIpv4Prefix:
+                            description: 'PrimaryIpv4Prefix: IPv4 Address Prefix.'
+                            type: string
+                          primaryIpv6Prefix:
+                            description: 'PrimaryIpv6Prefix: IPv6 Address Prefix.'
+                            type: string
+                          secondaryIpv4Prefix:
+                            description: 'SecondaryIpv4Prefix: Secondary IPv4 Address
+                              Prefix.'
+                            type: string
+                          secondaryIpv6Prefix:
+                            description: 'SecondaryIpv6Prefix: Secondary IPv6 Address
+                              Prefix.'
+                            type: string
+                          vlanId:
+                            description: 'VlanId: Vlan Id.Example : 501'
+                            maximum: 4094
+                            minimum: 501
+                            type: integer
+                        required:
+                        - peerASN
+                        - vlanId
+                        type: object
+                      optionBProperties:
+                        description: 'OptionBProperties: option B properties'
+                        properties:
+                          exportRouteTargets:
+                            description: 'ExportRouteTargets: Route Targets to be
+                              applied for outgoing routes from CE. This is for backward
+                              compatibility.'
+                            items:
+                              type: string
+                            type: array
+                          importRouteTargets:
+                            description: 'ImportRouteTargets: Route Targets to be
+                              applied for incoming routes into CE. This is for backward
+                              compatibility.'
+                            items:
+                              type: string
+                            type: array
+                          routeTargets:
+                            description: 'RouteTargets: Route Targets to be applied.'
+                            properties:
+                              exportIpv4RouteTargets:
+                                description: 'ExportIpv4RouteTargets: Route Targets
+                                  to be applied for outgoing routes into CE.'
+                                items:
+                                  type: string
+                                type: array
+                              exportIpv6RouteTargets:
+                                description: 'ExportIpv6RouteTargets: Route Targets
+                                  to be applied for outgoing routes from CE.'
+                                items:
+                                  type: string
+                                type: array
+                              importIpv4RouteTargets:
+                                description: 'ImportIpv4RouteTargets: Route Targets
+                                  to be applied for incoming routes into CE.'
+                                items:
+                                  type: string
+                                type: array
+                              importIpv6RouteTargets:
+                                description: 'ImportIpv6RouteTargets: Route Targets
+                                  to be applied for incoming routes from CE.'
+                                items:
+                                  type: string
+                                type: array
+                            type: object
+                        type: object
+                      peeringOption:
+                        description: 'PeeringOption: Peering option list.'
+                        enum:
+                        - OptionA
+                        - OptionB
+                        type: string
+                    required:
+                    - peeringOption
+                    type: object
+                required:
+                - infrastructureVpnConfiguration
+                - workloadVpnConfiguration
+                type: object
+              networkFabricControllerReference:
+                description: 'NetworkFabricControllerReference: Azure resource ID
+                  for the NetworkFabricController the NetworkFabric belongs.'
+                properties:
+                  armId:
+                    description: |-
+                      ARMID is a string of the form /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}.
+                      The /resourcegroups/{resourceGroupName} bit is optional as some resources are scoped at the subscription level
+                      ARMID is mutually exclusive with Group, Kind, Namespace and Name.
+                    pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                    type: string
+                  group:
+                    description: Group is the Kubernetes group of the resource.
+                    type: string
+                  kind:
+                    description: Kind is the Kubernetes kind of the resource.
+                    type: string
+                  name:
+                    description: Name is the Kubernetes name of the resource.
+                    type: string
+                type: object
+              networkFabricSku:
+                description: |-
+                  NetworkFabricSku: Supported Network Fabric SKU.Example: Compute / Aggregate racks. Once the user chooses a particular
+                  SKU, only supported racks can be added to the Network Fabric. The SKU determines whether it is a single / multi rack
+                  Network Fabric.
+                minLength: 1
+                type: string
+              operatorSpec:
+                description: |-
+                  OperatorSpec: The specification for configuring operator behavior. This field is interpreted by the operator and not
+                  passed directly to Azure
+                properties:
+                  configMapExpressions:
+                    description: 'ConfigMapExpressions: configures where to place
+                      operator written dynamic ConfigMaps (created with CEL expressions).'
+                    items:
+                      description: |-
+                        DestinationExpression is a CEL expression and a destination to store the result in. The destination may
+                        be a secret or a configmap. The value of the expression is stored at the specified location in
+                        the destination.
+                      properties:
+                        annotations:
+                          additionalProperties:
+                            type: string
+                          description: Annotations is an optional set of annotations
+                            to apply to the destination resource.
+                          type: object
+                        key:
+                          description: |-
+                            Key is the key in the ConfigMap or Secret being written to. If the CEL expression in Value returns a string
+                            this is required to identify what key to write to. If the CEL expression in Value returns a map[string]string
+                            Key must not be set, instead the keys written will be determined dynamically based on the keys of the resulting
+                            map[string]string.
+                          type: string
+                        labels:
+                          additionalProperties:
+                            type: string
+                          description: Labels is an optional set of labels to apply
+                            to the destination resource.
+                          type: object
+                        name:
+                          description: |-
+                            Name is the name of the Kubernetes configmap or secret to write to.
+                            The configmap or secret will be created in the same namespace as the resource.
+                          type: string
+                        value:
+                          description: |-
+                            Value is a CEL expression. The CEL expression may return a string or a map[string]string. For more information
+                            on CEL in ASO see https://azure.github.io/azure-service-operator/guide/expressions/
+                          type: string
+                      required:
+                      - name
+                      - value
+                      type: object
+                    type: array
+                  secretExpressions:
+                    description: 'SecretExpressions: configures where to place operator
+                      written dynamic secrets (created with CEL expressions).'
+                    items:
+                      description: |-
+                        DestinationExpression is a CEL expression and a destination to store the result in. The destination may
+                        be a secret or a configmap. The value of the expression is stored at the specified location in
+                        the destination.
+                      properties:
+                        annotations:
+                          additionalProperties:
+                            type: string
+                          description: Annotations is an optional set of annotations
+                            to apply to the destination resource.
+                          type: object
+                        key:
+                          description: |-
+                            Key is the key in the ConfigMap or Secret being written to. If the CEL expression in Value returns a string
+                            this is required to identify what key to write to. If the CEL expression in Value returns a map[string]string
+                            Key must not be set, instead the keys written will be determined dynamically based on the keys of the resulting
+                            map[string]string.
+                          type: string
+                        labels:
+                          additionalProperties:
+                            type: string
+                          description: Labels is an optional set of labels to apply
+                            to the destination resource.
+                          type: object
+                        name:
+                          description: |-
+                            Name is the name of the Kubernetes configmap or secret to write to.
+                            The configmap or secret will be created in the same namespace as the resource.
+                          type: string
+                        value:
+                          description: |-
+                            Value is a CEL expression. The CEL expression may return a string or a map[string]string. For more information
+                            on CEL in ASO see https://azure.github.io/azure-service-operator/guide/expressions/
+                          type: string
+                      required:
+                      - name
+                      - value
+                      type: object
+                    type: array
+                type: object
+              owner:
+                description: |-
+                  Owner: The owner of the resource. The owner controls where the resource goes when it is deployed. The owner also
+                  controls the resources lifecycle. When the owner is deleted the resource will also be deleted. Owner is expected to be a
+                  reference to a resources.azure.com/ResourceGroup resource
+                properties:
+                  armId:
+                    pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                    type: string
+                  name:
+                    description: This is the name of the Kubernetes resource to reference.
+                    type: string
+                type: object
+                x-kubernetes-validations:
+                - message: set exactly one of name and armId
+                  rule: has(self.name) != has(self.armId)
+              qosConfiguration:
+                description: 'QosConfiguration: NetworkFabric QoS Configuration'
+                properties:
+                  qosConfigurationState:
+                    description: 'QosConfigurationState: QoS configuration state.
+                      Default is Disabled.'
+                    enum:
+                    - Disabled
+                    - Enabled
+                    type: string
+                type: object
+              rackCount:
+                description: 'RackCount: Number of compute racks associated to Network
+                  Fabric.'
+                maximum: 8
+                minimum: 1
+                type: integer
+              serverCountPerRack:
+                description: 'ServerCountPerRack: Number of servers.Possible values
+                  are from 1-16.'
+                maximum: 16
+                minimum: 1
+                type: integer
+              storageAccountConfiguration:
+                description: 'StorageAccountConfiguration: Bring your own storage
+                  account configurations for Network Fabric.'
+                properties:
+                  storageAccountIdentity:
+                    description: |-
+                      StorageAccountIdentity: The selection of the managed identity to use with this storage account. The identity type must
+                      be either system assigned or user assigned.
+                    properties:
+                      identityType:
+                        description: 'IdentityType: The type of managed identity that
+                          is being selected.'
+                        enum:
+                        - SystemAssignedIdentity
+                        - UserAssignedIdentity
+                        type: string
+                      userAssignedIdentityResourceReference:
+                        description: |-
+                          UserAssignedIdentityResourceReference: The user assigned managed identity resource ID to use. Mutually exclusive with a
+                          system assigned identity type.
+                        properties:
+                          armId:
+                            description: |-
+                              ARMID is a string of the form /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}.
+                              The /resourcegroups/{resourceGroupName} bit is optional as some resources are scoped at the subscription level
+                              ARMID is mutually exclusive with Group, Kind, Namespace and Name.
+                            pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                            type: string
+                          group:
+                            description: Group is the Kubernetes group of the resource.
+                            type: string
+                          kind:
+                            description: Kind is the Kubernetes kind of the resource.
+                            type: string
+                          name:
+                            description: Name is the Kubernetes name of the resource.
+                            type: string
+                        type: object
+                    required:
+                    - identityType
+                    type: object
+                  storageAccountReference:
+                    description: 'StorageAccountReference: Network Fabric storage
+                      account resource identifier.'
+                    properties:
+                      armId:
+                        description: |-
+                          ARMID is a string of the form /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}.
+                          The /resourcegroups/{resourceGroupName} bit is optional as some resources are scoped at the subscription level
+                          ARMID is mutually exclusive with Group, Kind, Namespace and Name.
+                        pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                        type: string
+                      group:
+                        description: Group is the Kubernetes group of the resource.
+                        type: string
+                      kind:
+                        description: Kind is the Kubernetes kind of the resource.
+                        type: string
+                      name:
+                        description: Name is the Kubernetes name of the resource.
+                        type: string
+                    type: object
+                type: object
+              storageArrayCount:
+                description: 'StorageArrayCount: Number of Storage arrays associated
+                  with the Network Fabric.'
+                maximum: 2
+                minimum: 1
+                type: integer
+              tags:
+                additionalProperties:
+                  type: string
+                description: 'Tags: Resource tags.'
+                type: object
+              terminalServerConfiguration:
+                description: 'TerminalServerConfiguration: Network and credentials
+                  configuration currently applied to terminal server.'
+                properties:
+                  password:
+                    description: 'Password: Password for the terminal server connection.'
+                    properties:
+                      key:
+                        description: Key is the key in the Kubernetes secret being
+                          referenced
+                        type: string
+                      name:
+                        description: |-
+                          Name is the name of the Kubernetes secret being referenced.
+                          The secret must be in the same namespace as the resource
+                        type: string
+                    required:
+                    - key
+                    - name
+                    type: object
+                  primaryIpv4Prefix:
+                    description: 'PrimaryIpv4Prefix: IPv4 Address Prefix.'
+                    type: string
+                  primaryIpv6Prefix:
+                    description: 'PrimaryIpv6Prefix: IPv6 Address Prefix.'
+                    type: string
+                  secondaryIpv4Prefix:
+                    description: 'SecondaryIpv4Prefix: Secondary IPv4 Address Prefix.'
+                    type: string
+                  secondaryIpv6Prefix:
+                    description: 'SecondaryIpv6Prefix: Secondary IPv6 Address Prefix.'
+                    type: string
+                  serialNumber:
+                    description: 'SerialNumber: Serial Number of Terminal server.'
+                    minLength: 1
+                    type: string
+                  username:
+                    description: 'Username: Username for the terminal server connection.'
+                    minLength: 1
+                    type: string
+                required:
+                - password
+                - primaryIpv4Prefix
+                - secondaryIpv4Prefix
+                - username
+                type: object
+              trustedIpPrefixesReferences:
+                description: 'TrustedIpPrefixesReferences: Trusted IP Prefixes ARM
+                  resource IDs.'
+                items:
+                  description: ResourceReference represents a resource reference,
+                    either to a Kubernetes resource or directly to an Azure resource
+                    via ARMID
+                  properties:
+                    armId:
+                      description: |-
+                        ARMID is a string of the form /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}.
+                        The /resourcegroups/{resourceGroupName} bit is optional as some resources are scoped at the subscription level
+                        ARMID is mutually exclusive with Group, Kind, Namespace and Name.
+                      pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                      type: string
+                    group:
+                      description: Group is the Kubernetes group of the resource.
+                      type: string
+                    kind:
+                      description: Kind is the Kubernetes kind of the resource.
+                      type: string
+                    name:
+                      description: Name is the Kubernetes name of the resource.
+                      type: string
+                  type: object
+                type: array
+              uniqueRdConfiguration:
+                description: 'UniqueRdConfiguration: Unique Route Distinguisher configuration'
+                properties:
+                  nniDerivedUniqueRdConfigurationState:
+                    description: 'NniDerivedUniqueRdConfigurationState: NNI derived
+                      unique Route Distinguisher state. Default is Disabled.'
+                    enum:
+                    - Disabled
+                    - Enabled
+                    type: string
+                  uniqueRdConfigurationState:
+                    description: 'UniqueRdConfigurationState: Unique Route Distinguisher
+                      configuration state. Default is Enabled.'
+                    enum:
+                    - Disabled
+                    - Enabled
+                    type: string
+                type: object
+            required:
+            - fabricASN
+            - ipv4Prefix
+            - location
+            - managementNetworkConfiguration
+            - networkFabricControllerReference
+            - networkFabricSku
+            - owner
+            - serverCountPerRack
+            - terminalServerConfiguration
+            type: object
+          status:
+            description: The Network Fabric resource definition.
+            properties:
+              activeCommitBatches:
+                description: 'ActiveCommitBatches: Active commit batch identifiers'
+                items:
+                  type: string
+                type: array
+              administrativeState:
+                description: 'AdministrativeState: Administrative state of the resource.'
+                type: string
+              annotation:
+                description: 'Annotation: Switch configuration description.'
+                type: string
+              authorizedTransceiver:
+                description: 'AuthorizedTransceiver: Authorized transciever configuration
+                  for NetworkFabric.'
+                properties:
+                  vendor:
+                    description: 'Vendor: Vendor of the transceiver.'
+                    type: string
+                type: object
+              conditions:
+                description: 'Conditions: The observed state of the resource'
+                items:
+                  description: Condition defines an extension to status (an observation)
+                    of a resource
+                  properties:
+                    lastTransitionTime:
+                      description: LastTransitionTime is the last time the condition
+                        transitioned from one status to another.
+                      format: date-time
+                      type: string
+                    message:
+                      description: Message is a human readable message indicating
+                        details about the transition. This field may be empty.
+                      type: string
+                    observedGeneration:
+                      description: |-
+                        ObservedGeneration is the .metadata.generation that the condition was set based upon. For instance, if
+                        .metadata.generation is currently 12, but the .status.condition[x].observedGeneration is 9, the condition is out of date
+                        with respect to the current state of the instance.
+                      format: int64
+                      type: integer
+                    reason:
+                      description: |-
+                        Reason for the condition's last transition.
+                        Reasons are upper CamelCase (PascalCase) with no spaces. A reason is always provided, this field will not be empty.
+                      type: string
+                    severity:
+                      description: |-
+                        Severity with which to treat failures of this type of condition.
+                        For conditions which have positive polarity (Status == True is their normal/healthy state), this will be omitted when Status == True
+                        For conditions which have negative polarity (Status == False is their normal/healthy state), this will be omitted when Status == False.
+                        This is omitted in all cases when Status == Unknown
+                      type: string
+                    status:
+                      description: Status of the condition, one of True, False, or
+                        Unknown.
+                      type: string
+                    type:
+                      description: Type of condition.
+                      type: string
+                  required:
+                  - lastTransitionTime
+                  - reason
+                  - status
+                  - type
+                  type: object
+                type: array
+              configurationState:
+                description: 'ConfigurationState: Configuration state of the resource.'
+                type: string
+              controlPlaneAcls:
+                description: 'ControlPlaneAcls: Control Plane Access Control List
+                  ARM resource IDs.'
+                items:
+                  type: string
+                type: array
+              fabricASN:
+                description: 'FabricASN: ASN of CE devices for CE/PE connectivity.'
+                type: integer
+              fabricLocks:
+                description: 'FabricLocks: Network Fabric Lock details'
+                items:
+                  description: Network Fabric Lock Configuration.
+                  properties:
+                    lockState:
+                      description: 'LockState: NetworkFabric Lock State.'
+                      type: string
+                    lockType:
+                      description: 'LockType: NetworkFabric Lock Type.'
+                      type: string
+                  type: object
+                type: array
+              fabricVersion:
+                description: 'FabricVersion: The version of Network Fabric.'
+                type: string
+              featureFlags:
+                description: 'FeatureFlags: NetworkFabric feature flag configuration
+                  information'
+                items:
+                  description: Feature flag properties.
+                  properties:
+                    featureFlagName:
+                      description: 'FeatureFlagName: Feature flag name.'
+                      type: string
+                    featureFlagValue:
+                      description: 'FeatureFlagValue: Feature flag value.'
+                      type: string
+                  type: object
+                type: array
+              hardwareAlertThreshold:
+                description: 'HardwareAlertThreshold: Hardware alert threshold percentage.
+                  Possible values are from 20 to 100.'
+                type: integer
+              id:
+                description: |-
+                  Id: Fully qualified resource ID for the resource. E.g.
+                  "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}"
+                type: string
+              identity:
+                description: 'Identity: The managed service identities assigned to
+                  this resource.'
+                properties:
+                  principalId:
+                    description: |-
+                      PrincipalId: The service principal ID of the system assigned identity. This property will only be provided for a system
+                      assigned identity.
+                    type: string
+                  tenantId:
+                    description: |-
+                      TenantId: The tenant ID of the system assigned identity. This property will only be provided for a system assigned
+                      identity.
+                    type: string
+                  type:
+                    description: 'Type: Type of managed service identity (where both
+                      SystemAssigned and UserAssigned types are allowed).'
+                    type: string
+                  userAssignedIdentities:
+                    additionalProperties:
+                      description: User assigned identity properties
+                      properties:
+                        clientId:
+                          description: 'ClientId: The client ID of the assigned identity.'
+                          type: string
+                        principalId:
+                          description: 'PrincipalId: The principal ID of the assigned
+                            identity.'
+                          type: string
+                      type: object
+                    type: object
+                type: object
+              ipv4Prefix:
+                description: 'Ipv4Prefix: IPv4Prefix for Management Network. Example:
+                  10.1.0.0/19.'
+                type: string
+              ipv6Prefix:
+                description: 'Ipv6Prefix: IPv6Prefix for Management Network. Example:
+                  3FFE:FFFF:0:CD40::/59'
+                type: string
+              l2IsolationDomains:
+                description: 'L2IsolationDomains: List of L2 Isolation Domain resource
+                  IDs under the Network Fabric.'
+                items:
+                  type: string
+                type: array
+              l3IsolationDomains:
+                description: 'L3IsolationDomains: List of L3 Isolation Domain resource
+                  IDs under the Network Fabric.'
+                items:
+                  type: string
+                type: array
+              lastOperation:
+                description: 'LastOperation: Details of the last operation performed
+                  on the resource'
+                properties:
+                  details:
+                    description: 'Details: Details status of the last operation performed
+                      on the resource.'
+                    type: string
+                type: object
+              location:
+                description: 'Location: The geo-location where the resource lives'
+                type: string
+              managementNetworkConfiguration:
+                description: 'ManagementNetworkConfiguration: Configuration to be
+                  used to setup the management network.'
+                properties:
+                  infrastructureVpnConfiguration:
+                    description: 'InfrastructureVpnConfiguration: VPN Configuration
+                      properties.'
+                    properties:
+                      administrativeState:
+                        description: 'AdministrativeState: Administrative state of
+                          the resource.'
+                        type: string
+                      networkToNetworkInterconnectId:
+                        description: 'NetworkToNetworkInterconnectId: ARM Resource
+                          ID of the Network To Network Interconnect.'
+                        type: string
+                      optionAProperties:
+                        description: 'OptionAProperties: option A properties'
+                        properties:
+                          bfdConfiguration:
+                            description: 'BfdConfiguration: BFD Configuration properties.'
+                            properties:
+                              administrativeState:
+                                description: 'AdministrativeState: Administrative
+                                  state of the BfdConfiguration. Example: Enabled
+                                  | Disabled.'
+                                type: string
+                              intervalInMilliSeconds:
+                                description: 'IntervalInMilliSeconds: Interval in
+                                  milliseconds. Example: 300.'
+                                type: integer
+                              multiplier:
+                                description: 'Multiplier: Multiplier for the Bfd Configuration.
+                                  Example: 5.'
+                                type: integer
+                            type: object
+                          mtu:
+                            description: 'Mtu: MTU to use for option A peering.'
+                            type: integer
+                          peerASN:
+                            description: 'PeerASN: Peer ASN number.Example : 28'
+                            type: integer
+                          primaryIpv4Prefix:
+                            description: 'PrimaryIpv4Prefix: IPv4 Address Prefix.'
+                            type: string
+                          primaryIpv6Prefix:
+                            description: 'PrimaryIpv6Prefix: IPv6 Address Prefix.'
+                            type: string
+                          secondaryIpv4Prefix:
+                            description: 'SecondaryIpv4Prefix: Secondary IPv4 Address
+                              Prefix.'
+                            type: string
+                          secondaryIpv6Prefix:
+                            description: 'SecondaryIpv6Prefix: Secondary IPv6 Address
+                              Prefix.'
+                            type: string
+                          vlanId:
+                            description: 'VlanId: Vlan Id.Example : 501'
+                            type: integer
+                        type: object
+                      optionBProperties:
+                        description: 'OptionBProperties: option B properties'
+                        properties:
+                          exportRouteTargets:
+                            description: 'ExportRouteTargets: Route Targets to be
+                              applied for outgoing routes from CE. This is for backward
+                              compatibility.'
+                            items:
+                              type: string
+                            type: array
+                          importRouteTargets:
+                            description: 'ImportRouteTargets: Route Targets to be
+                              applied for incoming routes into CE. This is for backward
+                              compatibility.'
+                            items:
+                              type: string
+                            type: array
+                          routeTargets:
+                            description: 'RouteTargets: Route Targets to be applied.'
+                            properties:
+                              exportIpv4RouteTargets:
+                                description: 'ExportIpv4RouteTargets: Route Targets
+                                  to be applied for outgoing routes into CE.'
+                                items:
+                                  type: string
+                                type: array
+                              exportIpv6RouteTargets:
+                                description: 'ExportIpv6RouteTargets: Route Targets
+                                  to be applied for outgoing routes from CE.'
+                                items:
+                                  type: string
+                                type: array
+                              importIpv4RouteTargets:
+                                description: 'ImportIpv4RouteTargets: Route Targets
+                                  to be applied for incoming routes into CE.'
+                                items:
+                                  type: string
+                                type: array
+                              importIpv6RouteTargets:
+                                description: 'ImportIpv6RouteTargets: Route Targets
+                                  to be applied for incoming routes from CE.'
+                                items:
+                                  type: string
+                                type: array
+                            type: object
+                        type: object
+                      peeringOption:
+                        description: 'PeeringOption: Peering option list.'
+                        type: string
+                    type: object
+                  workloadVpnConfiguration:
+                    description: 'WorkloadVpnConfiguration: VPN Configuration properties.'
+                    properties:
+                      administrativeState:
+                        description: 'AdministrativeState: Administrative state of
+                          the resource.'
+                        type: string
+                      networkToNetworkInterconnectId:
+                        description: 'NetworkToNetworkInterconnectId: ARM Resource
+                          ID of the Network To Network Interconnect.'
+                        type: string
+                      optionAProperties:
+                        description: 'OptionAProperties: option A properties'
+                        properties:
+                          bfdConfiguration:
+                            description: 'BfdConfiguration: BFD Configuration properties.'
+                            properties:
+                              administrativeState:
+                                description: 'AdministrativeState: Administrative
+                                  state of the BfdConfiguration. Example: Enabled
+                                  | Disabled.'
+                                type: string
+                              intervalInMilliSeconds:
+                                description: 'IntervalInMilliSeconds: Interval in
+                                  milliseconds. Example: 300.'
+                                type: integer
+                              multiplier:
+                                description: 'Multiplier: Multiplier for the Bfd Configuration.
+                                  Example: 5.'
+                                type: integer
+                            type: object
+                          mtu:
+                            description: 'Mtu: MTU to use for option A peering.'
+                            type: integer
+                          peerASN:
+                            description: 'PeerASN: Peer ASN number.Example : 28'
+                            type: integer
+                          primaryIpv4Prefix:
+                            description: 'PrimaryIpv4Prefix: IPv4 Address Prefix.'
+                            type: string
+                          primaryIpv6Prefix:
+                            description: 'PrimaryIpv6Prefix: IPv6 Address Prefix.'
+                            type: string
+                          secondaryIpv4Prefix:
+                            description: 'SecondaryIpv4Prefix: Secondary IPv4 Address
+                              Prefix.'
+                            type: string
+                          secondaryIpv6Prefix:
+                            description: 'SecondaryIpv6Prefix: Secondary IPv6 Address
+                              Prefix.'
+                            type: string
+                          vlanId:
+                            description: 'VlanId: Vlan Id.Example : 501'
+                            type: integer
+                        type: object
+                      optionBProperties:
+                        description: 'OptionBProperties: option B properties'
+                        properties:
+                          exportRouteTargets:
+                            description: 'ExportRouteTargets: Route Targets to be
+                              applied for outgoing routes from CE. This is for backward
+                              compatibility.'
+                            items:
+                              type: string
+                            type: array
+                          importRouteTargets:
+                            description: 'ImportRouteTargets: Route Targets to be
+                              applied for incoming routes into CE. This is for backward
+                              compatibility.'
+                            items:
+                              type: string
+                            type: array
+                          routeTargets:
+                            description: 'RouteTargets: Route Targets to be applied.'
+                            properties:
+                              exportIpv4RouteTargets:
+                                description: 'ExportIpv4RouteTargets: Route Targets
+                                  to be applied for outgoing routes into CE.'
+                                items:
+                                  type: string
+                                type: array
+                              exportIpv6RouteTargets:
+                                description: 'ExportIpv6RouteTargets: Route Targets
+                                  to be applied for outgoing routes from CE.'
+                                items:
+                                  type: string
+                                type: array
+                              importIpv4RouteTargets:
+                                description: 'ImportIpv4RouteTargets: Route Targets
+                                  to be applied for incoming routes into CE.'
+                                items:
+                                  type: string
+                                type: array
+                              importIpv6RouteTargets:
+                                description: 'ImportIpv6RouteTargets: Route Targets
+                                  to be applied for incoming routes from CE.'
+                                items:
+                                  type: string
+                                type: array
+                            type: object
+                        type: object
+                      peeringOption:
+                        description: 'PeeringOption: Peering option list.'
+                        type: string
+                    type: object
+                type: object
+              name:
+                description: 'Name: The name of the resource'
+                type: string
+              networkFabricControllerId:
+                description: 'NetworkFabricControllerId: Azure resource ID for the
+                  NetworkFabricController the NetworkFabric belongs.'
+                type: string
+              networkFabricSku:
+                description: |-
+                  NetworkFabricSku: Supported Network Fabric SKU.Example: Compute / Aggregate racks. Once the user chooses a particular
+                  SKU, only supported racks can be added to the Network Fabric. The SKU determines whether it is a single / multi rack
+                  Network Fabric.
+                type: string
+              provisioningState:
+                description: |-
+                  ProvisioningState: Provides you the latest status of the NFC service, whether it is Accepted, updating, Succeeded or
+                  Failed. During this process, the states keep changing based on the status of NFC provisioning.
+                type: string
+              qosConfiguration:
+                description: 'QosConfiguration: NetworkFabric QoS Configuration'
+                properties:
+                  qosConfigurationState:
+                    description: 'QosConfigurationState: QoS configuration state.
+                      Default is Disabled.'
+                    type: string
+                type: object
+              rackCount:
+                description: 'RackCount: Number of compute racks associated to Network
+                  Fabric.'
+                type: integer
+              racks:
+                description: |-
+                  Racks: List of NetworkRack resource IDs under the Network Fabric. The number of racks allowed depends on the Network
+                  Fabric SKU.
+                items:
+                  type: string
+                type: array
+              routerIds:
+                description: 'RouterIds: Array of router IDs.'
+                items:
+                  type: string
+                type: array
+              secretRotationSummary:
+                description: 'SecretRotationSummary: Overview of secret rotation for
+                  the Network Fabric.'
+                properties:
+                  activePasswordSetCount:
+                    description: 'ActivePasswordSetCount: The number of active password
+                      sets configured on the devices.'
+                    type: integer
+                type: object
+              serverCountPerRack:
+                description: 'ServerCountPerRack: Number of servers.Possible values
+                  are from 1-16.'
+                type: integer
+              storageAccountConfiguration:
+                description: 'StorageAccountConfiguration: Bring your own storage
+                  account configurations for Network Fabric.'
+                properties:
+                  storageAccountId:
+                    description: 'StorageAccountId: Network Fabric storage account
+                      resource identifier.'
+                    type: string
+                  storageAccountIdentity:
+                    description: |-
+                      StorageAccountIdentity: The selection of the managed identity to use with this storage account. The identity type must
+                      be either system assigned or user assigned.
+                    properties:
+                      identityType:
+                        description: 'IdentityType: The type of managed identity that
+                          is being selected.'
+                        type: string
+                      userAssignedIdentityResourceId:
+                        description: |-
+                          UserAssignedIdentityResourceId: The user assigned managed identity resource ID to use. Mutually exclusive with a system
+                          assigned identity type.
+                        type: string
+                    type: object
+                type: object
+              storageArrayCount:
+                description: 'StorageArrayCount: Number of Storage arrays associated
+                  with the Network Fabric.'
+                type: integer
+              systemData:
+                description: 'SystemData: Azure Resource Manager metadata containing
+                  createdBy and modifiedBy information.'
+                properties:
+                  createdAt:
+                    description: 'CreatedAt: The timestamp of resource creation (UTC).'
+                    type: string
+                  createdBy:
+                    description: 'CreatedBy: The identity that created the resource.'
+                    type: string
+                  createdByType:
+                    description: 'CreatedByType: The type of identity that created
+                      the resource.'
+                    type: string
+                  lastModifiedAt:
+                    description: 'LastModifiedAt: The timestamp of resource last modification
+                      (UTC)'
+                    type: string
+                  lastModifiedBy:
+                    description: 'LastModifiedBy: The identity that last modified
+                      the resource.'
+                    type: string
+                  lastModifiedByType:
+                    description: 'LastModifiedByType: The type of identity that last
+                      modified the resource.'
+                    type: string
+                type: object
+              tags:
+                additionalProperties:
+                  type: string
+                description: 'Tags: Resource tags.'
+                type: object
+              terminalServerConfiguration:
+                description: 'TerminalServerConfiguration: Network and credentials
+                  configuration currently applied to terminal server.'
+                properties:
+                  networkDeviceId:
+                    description: 'NetworkDeviceId: ARM Resource ID used for the NetworkDevice.'
+                    type: string
+                  primaryIpv4Prefix:
+                    description: 'PrimaryIpv4Prefix: IPv4 Address Prefix.'
+                    type: string
+                  primaryIpv6Prefix:
+                    description: 'PrimaryIpv6Prefix: IPv6 Address Prefix.'
+                    type: string
+                  secondaryIpv4Prefix:
+                    description: 'SecondaryIpv4Prefix: Secondary IPv4 Address Prefix.'
+                    type: string
+                  secondaryIpv6Prefix:
+                    description: 'SecondaryIpv6Prefix: Secondary IPv6 Address Prefix.'
+                    type: string
+                  secretRotationStatus:
+                    description: 'SecretRotationStatus: Secret rotation status for
+                      the terminal server''s secrets.'
+                    items:
+                      description: Status of a secret rotation for a device (Network
+                        Device or Terminal Server).
+                      properties:
+                        lastRotationTime:
+                          description: 'LastRotationTime: The date and time when the
+                            secret was last changed.'
+                          type: string
+                        secretArchiveReference:
+                          description: 'SecretArchiveReference: Reference to the currently
+                            configured version of the secret in a key vault.'
+                          properties:
+                            keyVaultId:
+                              description: 'KeyVaultId: The resource ID of the key
+                                vault containing the secret.'
+                              type: string
+                            keyVaultUri:
+                              description: 'KeyVaultUri: A Uniform Resource Identifier
+                                (URI) for the secret in the key vault.'
+                              type: string
+                            secretName:
+                              description: 'SecretName: The name of the secret in
+                                the key vault.'
+                              type: string
+                            secretVersion:
+                              description: 'SecretVersion: The version of the secret
+                                in the key vault.'
+                              type: string
+                          type: object
+                        secretType:
+                          description: 'SecretType: Identifies the secret according
+                            to its purpose.'
+                          type: string
+                        synchronizationStatus:
+                          description: 'SynchronizationStatus: Whether the device
+                            has been configured with the latest version of the secret.'
+                          type: string
+                      type: object
+                    type: array
+                  serialNumber:
+                    description: 'SerialNumber: Serial Number of Terminal server.'
+                    type: string
+                  username:
+                    description: 'Username: Username for the terminal server connection.'
+                    type: string
+                type: object
+              trustedIpPrefixes:
+                description: 'TrustedIpPrefixes: Trusted IP Prefixes ARM resource
+                  IDs.'
+                items:
+                  type: string
+                type: array
+              type:
+                description: 'Type: The type of the resource. E.g. "Microsoft.Compute/virtualMachines"
+                  or "Microsoft.Storage/storageAccounts"'
+                type: string
+              uniqueRdConfiguration:
+                description: 'UniqueRdConfiguration: Unique Route Distinguisher configuration'
+                properties:
+                  nniDerivedUniqueRdConfigurationState:
+                    description: 'NniDerivedUniqueRdConfigurationState: NNI derived
+                      unique Route Distinguisher state. Default is Disabled.'
+                    type: string
+                  uniqueRdConfigurationState:
+                    description: 'UniqueRdConfigurationState: Unique Route Distinguisher
+                      configuration state. Default is Enabled.'
+                    type: string
+                  uniqueRds:
+                    description: 'UniqueRds: List of Unique Route Distinguisher addresses.'
+                    items:
+                      type: string
+                    type: array
+                type: object
+            type: object
+        type: object
+        x-kubernetes-validations:
+        - fieldPath: .spec.owner
+          message: spec.owner cannot be changed or removed; delete the object and
+            create it again
+          reason: FieldValueForbidden
+          rule: '!has(oldSelf.spec) || !has(oldSelf.spec.owner) || (has(self.spec)
+            && has(self.spec.owner) && self.spec.owner == oldSelf.spec.owner)'
+        - fieldPath: .spec.azureName
+          message: spec.azureName cannot be changed or removed once set; delete the
+            object and create it again
+          reason: FieldValueForbidden
+          rule: '!has(oldSelf.spec) || !has(oldSelf.spec.azureName) || size(oldSelf.spec.azureName)
+            == 0 || (has(self.spec) && has(self.spec.azureName) && self.spec.azureName
+            == oldSelf.spec.azureName)'
+    served: true
+    storage: true
+    subresources:
+      status: {}

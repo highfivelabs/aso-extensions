@@ -232,20 +232,6 @@ var bgpConfiguration_V6OverV4BgpSession_STATUS_Values = map[string]BgpConfigurat
 	"enabled":  BgpConfiguration_V6OverV4BgpSession_STATUS_Enabled,
 }
 
-// Boolean union. Example- True/False
-type BooleanEnumProperty_STATUS string
-
-const (
-	BooleanEnumProperty_STATUS_False = BooleanEnumProperty_STATUS("False")
-	BooleanEnumProperty_STATUS_True  = BooleanEnumProperty_STATUS("True")
-)
-
-// Mapping from string to BooleanEnumProperty_STATUS
-var booleanEnumProperty_STATUS_Values = map[string]BooleanEnumProperty_STATUS{
-	"false": BooleanEnumProperty_STATUS_False,
-	"true":  BooleanEnumProperty_STATUS_True,
-}
-
 // Internal Network BMP Configuration
 type InternalNetworkBmpProperties_STATUS struct {
 	// BmpConfigurationState: BMP Monitoring configuration state.

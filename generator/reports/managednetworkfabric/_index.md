@@ -8,18 +8,30 @@ no_list: true
 
 ### Released
 
-| Resource                          | ARM Version | CRD Version | Supported From | Sample |
-|-----------------------------------|-------------|-------------|----------------|--------|
-| AccessControlList                 | 2025-07-15  | v20250715   | v0.1.0         | -      |
-| InternetGateway                   | 2025-07-15  | v20250715   | v0.1.0         | -      |
-| InternetGatewayRule               | 2025-07-15  | v20250715   | v0.1.0         | -      |
-| IpCommunity                       | 2025-07-15  | v20250715   | v0.1.0         | -      |
-| IpExtendedCommunity               | 2025-07-15  | v20250715   | v0.1.0         | -      |
-| IpPrefix                          | 2025-07-15  | v20250715   | v0.1.0         | -      |
-| L2IsolationDomain                 | 2025-07-15  | v20250715   | v0.1.0         | -      |
-| L3IsolationDomain                 | 2025-07-15  | v20250715   | v0.1.0         | -      |
-| L3IsolationDomainsExternalNetwork | 2025-07-15  | v20250715   | v0.1.0         | -      |
-| L3IsolationDomainsInternalNetwork | 2025-07-15  | v20250715   | v0.1.0         | -      |
-| NeighborGroup                     | 2025-07-15  | v20250715   | v0.1.0         | -      |
-| RoutePolicy                       | 2025-07-15  | v20250715   | v0.1.0         | -      |
+| Resource                                         | ARM Version | CRD Version | Supported From | Sample |
+|--------------------------------------------------|-------------|-------------|----------------|--------|
+| AccessControlList                                | 2025-07-15  | v20250715   | v0.1.0         | -      |
+| InternetGateway                                  | 2025-07-15  | v20250715   | v0.1.0         | -      |
+| InternetGatewayRule                              | 2025-07-15  | v20250715   | v0.1.0         | -      |
+| IpCommunity                                      | 2025-07-15  | v20250715   | v0.1.0         | -      |
+| IpExtendedCommunity                              | 2025-07-15  | v20250715   | v0.1.0         | -      |
+| IpPrefix                                         | 2025-07-15  | v20250715   | v0.1.0         | -      |
+| L2IsolationDomain                                | 2025-07-15  | v20250715   | v0.1.0         | -      |
+| L3IsolationDomain                                | 2025-07-15  | v20250715   | v0.1.0         | -      |
+| L3IsolationDomainsExternalNetwork                | 2025-07-15  | v20250715   | v0.1.0         | -      |
+| L3IsolationDomainsInternalNetwork                | 2025-07-15  | v20250715   | v0.1.0         | -      |
+| NeighborGroup                                    | 2025-07-15  | v20250715   | v0.1.0         | -      |
+| NetworkBootstrapDevice                           | 2025-07-15  | v20250715   | v0.1.0         | -      |
+| NetworkBootstrapDevicesNetworkBootstrapInterface | 2025-07-15  | v20250715   | v0.1.0         | -      |
+| NetworkDevice                                    | 2025-07-15  | v20250715   | v0.1.0         | -      |
+| NetworkDevicesNetworkInterface                   | 2025-07-15  | v20250715   | v0.1.0         | -      |
+| NetworkFabric                                    | 2025-07-15  | v20250715   | v0.1.0         | -      |
+| NetworkFabricController                          | 2025-07-15  | v20250715   | v0.1.0         | -      |
+| NetworkFabricsNetworkToNetworkInterconnect       | 2025-07-15  | v20250715   | v0.1.0         | -      |
+| NetworkMonitor                                   | 2025-07-15  | v20250715   | v0.1.0         | -      |
+| NetworkPacketBroker                              | 2025-07-15  | v20250715   | v0.1.0         | -      |
+| NetworkRack                                      | 2025-07-15  | v20250715   | v0.1.0         | -      |
+| NetworkTap                                       | 2025-07-15  | v20250715   | v0.1.0         | -      |
+| NetworkTapRule                                   | 2025-07-15  | v20250715   | v0.1.0         | -      |
+| RoutePolicy                                      | 2025-07-15  | v20250715   | v0.1.0         | -      |
 

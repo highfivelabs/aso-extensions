@@ -227,21 +227,6 @@ var bgpConfiguration_V6OverV4BgpSession_Values = map[string]BgpConfiguration_V6O
 	"enabled":  BgpConfiguration_V6OverV4BgpSession_Enabled,
 }
 
-// Boolean union. Example- True/False
-// +kubebuilder:validation:Enum={"False","True"}
-type BooleanEnumProperty string
-
-const (
-	BooleanEnumProperty_False = BooleanEnumProperty("False")
-	BooleanEnumProperty_True  = BooleanEnumProperty("True")
-)
-
-// Mapping from string to BooleanEnumProperty
-var booleanEnumProperty_Values = map[string]BooleanEnumProperty{
-	"false": BooleanEnumProperty_False,
-	"true":  BooleanEnumProperty_True,
-}
-
 // Internal Network BMP Configuration
 type InternalNetworkBmpProperties struct {
 	// BmpConfigurationState: BMP Monitoring configuration state.

@@ -1435,18 +1435,18 @@ Microsoft.ManagedNetworkFabric,Microsoft.ManagedNetworkFabric/l3IsolationDomains
 Microsoft.ManagedNetworkFabric,Microsoft.ManagedNetworkFabric/l3IsolationDomains/externalNetworks,39,,0,managednetworkfabric.azure.hfl.dev/L3IsolationDomainsExternalNetwork,39,0,false,spec_api=2025-07-15; ours_api=2025-07-15,39,0,39,0
 Microsoft.ManagedNetworkFabric,Microsoft.ManagedNetworkFabric/l3IsolationDomains/internalNetworks,44,,0,managednetworkfabric.azure.hfl.dev/L3IsolationDomainsInternalNetwork,44,0,false,spec_api=2025-07-15; ours_api=2025-07-15,44,0,44,0
 Microsoft.ManagedNetworkFabric,Microsoft.ManagedNetworkFabric/neighborGroups,7,,0,managednetworkfabric.azure.hfl.dev/NeighborGroup,7,0,false,spec_api=2025-07-15; ours_api=2025-07-15,7,0,7,0
-Microsoft.ManagedNetworkFabric,Microsoft.ManagedNetworkFabric/networkBootstrapDevices,8,,0,,0,8,false,spec_api=2025-07-15,8,0,0,8
-Microsoft.ManagedNetworkFabric,Microsoft.ManagedNetworkFabric/networkBootstrapDevices/networkBootstrapInterfaces,3,,0,,0,3,false,spec_api=2025-07-15,3,0,0,3
-Microsoft.ManagedNetworkFabric,Microsoft.ManagedNetworkFabric/networkDevices,10,,0,,0,10,false,spec_api=2025-07-15,10,0,0,10
-Microsoft.ManagedNetworkFabric,Microsoft.ManagedNetworkFabric/networkDevices/networkInterfaces,4,,0,,0,4,false,spec_api=2025-07-15,4,0,0,4
-Microsoft.ManagedNetworkFabric,Microsoft.ManagedNetworkFabric/networkFabricControllers,15,,0,,0,15,false,spec_api=2025-07-15,15,0,0,15
-Microsoft.ManagedNetworkFabric,Microsoft.ManagedNetworkFabric/networkFabrics,68,,0,,0,68,false,spec_api=2025-07-15,49,0,0,49
-Microsoft.ManagedNetworkFabric,Microsoft.ManagedNetworkFabric/networkFabrics/networkToNetworkInterconnects,37,,0,,0,37,false,spec_api=2025-07-15,37,0,0,37
-Microsoft.ManagedNetworkFabric,Microsoft.ManagedNetworkFabric/networkMonitors,17,,0,,0,17,false,spec_api=2025-07-15,17,0,0,17
-Microsoft.ManagedNetworkFabric,Microsoft.ManagedNetworkFabric/networkPacketBrokers,5,,0,,0,5,false,spec_api=2025-07-15,5,0,0,5
-Microsoft.ManagedNetworkFabric,Microsoft.ManagedNetworkFabric/networkRacks,5,,0,,0,5,false,spec_api=2025-07-15,5,0,0,5
-Microsoft.ManagedNetworkFabric,Microsoft.ManagedNetworkFabric/networkTapRules,40,,0,,0,40,false,spec_api=2025-07-15,29,0,0,29
-Microsoft.ManagedNetworkFabric,Microsoft.ManagedNetworkFabric/networkTaps,13,,0,,0,13,false,spec_api=2025-07-15,13,0,0,13
+Microsoft.ManagedNetworkFabric,Microsoft.ManagedNetworkFabric/networkBootstrapDevices,8,,0,managednetworkfabric.azure.hfl.dev/NetworkBootstrapDevice,8,0,false,spec_api=2025-07-15; ours_api=2025-07-15,8,0,8,0
+Microsoft.ManagedNetworkFabric,Microsoft.ManagedNetworkFabric/networkBootstrapDevices/networkBootstrapInterfaces,3,,0,managednetworkfabric.azure.hfl.dev/NetworkBootstrapDevicesNetworkBootstrapInterface,3,0,false,spec_api=2025-07-15; ours_api=2025-07-15,3,0,3,0
+Microsoft.ManagedNetworkFabric,Microsoft.ManagedNetworkFabric/networkDevices,10,,0,managednetworkfabric.azure.hfl.dev/NetworkDevice,10,0,false,spec_api=2025-07-15; ours_api=2025-07-15,10,0,10,0
+Microsoft.ManagedNetworkFabric,Microsoft.ManagedNetworkFabric/networkDevices/networkInterfaces,4,,0,managednetworkfabric.azure.hfl.dev/NetworkDevicesNetworkInterface,4,0,false,spec_api=2025-07-15; ours_api=2025-07-15,4,0,4,0
+Microsoft.ManagedNetworkFabric,Microsoft.ManagedNetworkFabric/networkFabricControllers,15,,0,managednetworkfabric.azure.hfl.dev/NetworkFabricController,15,0,false,spec_api=2025-07-15; ours_api=2025-07-15,15,0,15,0
+Microsoft.ManagedNetworkFabric,Microsoft.ManagedNetworkFabric/networkFabrics,68,,0,managednetworkfabric.azure.hfl.dev/NetworkFabric,68,0,false,spec_api=2025-07-15; ours_api=2025-07-15,49,0,49,0
+Microsoft.ManagedNetworkFabric,Microsoft.ManagedNetworkFabric/networkFabrics/networkToNetworkInterconnects,37,,0,managednetworkfabric.azure.hfl.dev/NetworkFabricsNetworkToNetworkInterconnect,37,0,false,spec_api=2025-07-15; ours_api=2025-07-15,37,0,37,0
+Microsoft.ManagedNetworkFabric,Microsoft.ManagedNetworkFabric/networkMonitors,17,,0,managednetworkfabric.azure.hfl.dev/NetworkMonitor,17,0,false,spec_api=2025-07-15; ours_api=2025-07-15,17,0,17,0
+Microsoft.ManagedNetworkFabric,Microsoft.ManagedNetworkFabric/networkPacketBrokers,5,,0,managednetworkfabric.azure.hfl.dev/NetworkPacketBroker,5,0,false,spec_api=2025-07-15; ours_api=2025-07-15,5,0,5,0
+Microsoft.ManagedNetworkFabric,Microsoft.ManagedNetworkFabric/networkRacks,5,,0,managednetworkfabric.azure.hfl.dev/NetworkRack,5,0,false,spec_api=2025-07-15; ours_api=2025-07-15,5,0,5,0
+Microsoft.ManagedNetworkFabric,Microsoft.ManagedNetworkFabric/networkTapRules,40,,0,managednetworkfabric.azure.hfl.dev/NetworkTapRule,40,0,false,spec_api=2025-07-15; ours_api=2025-07-15,29,0,29,0
+Microsoft.ManagedNetworkFabric,Microsoft.ManagedNetworkFabric/networkTaps,13,,0,managednetworkfabric.azure.hfl.dev/NetworkTap,13,0,false,spec_api=2025-07-15; ours_api=2025-07-15,13,0,13,0
 Microsoft.ManagedNetworkFabric,Microsoft.ManagedNetworkFabric/routePolicies,20,,0,managednetworkfabric.azure.hfl.dev/RoutePolicy,20,0,false,spec_api=2025-07-15; ours_api=2025-07-15,20,0,20,0
 Microsoft.ManagedOps,Microsoft.ManagedOps/managedOps,7,,0,,0,7,false,spec_api=2026-01-06-preview; spec-preview-only,7,0,0,7
 Microsoft.ManagedServices,Microsoft.ManagedServices/registrationAssignments,1,,0,managedservices.azure.hfl.dev/RegistrationAssignment,1,0,false,spec_api=2022-10-01; ours_api=2022-10-01,1,0,1,0

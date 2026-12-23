@@ -1687,6 +1687,1781 @@ NeighborGroup: Resource
     ├── Tags: map[string]string
     └── Type: *string
 
+NetworkBootstrapDevice: Resource
+├── Owner: resources/vv20191001.ResourceGroup
+├── Spec: Object (10 properties)
+│   ├── Annotation: *string
+│   ├── AzureName: Validated<string> (1 rule)
+│   │   └── Rule 0: Pattern: "^[a-zA-Z]{1}[a-zA-Z0-9-_]{2,127}$"
+│   ├── HostName: Validated<*string> (1 rule)
+│   │   └── Rule 0: MinLength: 1
+│   ├── Identity: *Object (2 properties)
+│   │   ├── Type: *Enum (4 values)
+│   │   │   ├── "None"
+│   │   │   ├── "SystemAssigned"
+│   │   │   ├── "SystemAssigned,UserAssigned"
+│   │   │   └── "UserAssigned"
+│   │   └── UserAssignedIdentities: Object (1 property)[]
+│   │       └── Reference: genruntime.ResourceReference
+│   ├── Location: *string
+│   ├── NetworkDeviceSku: *string
+│   ├── OperatorSpec: *Object (2 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── SerialNumber: Validated<*string> (1 rule)
+│   │   └── Rule 0: MinLength: 1
+│   └── Tags: map[string]string
+└── Status: Object (22 properties)
+    ├── AdministrativeState: *Enum (6 values)
+    │   ├── "Disabled"
+    │   ├── "Enabled"
+    │   ├── "EnabledDegraded"
+    │   ├── "MAT"
+    │   ├── "RMA"
+    │   └── "UnderMaintenance"
+    ├── Annotation: *string
+    ├── Conditions: conditions.Condition[]
+    ├── ConfigurationState: *Enum (13 values)
+    │   ├── "Accepted"
+    │   ├── "DeferredControl"
+    │   ├── "Deprovisioned"
+    │   ├── "Deprovisioning"
+    │   ├── "ErrorDeprovisioning"
+    │   ├── "ErrorProvisioning"
+    │   ├── "Failed"
+    │   ├── "PendingAdministrativeUpdate"
+    │   ├── "PendingCommit"
+    │   ├── "Provisioned"
+    │   ├── "Provisioning"
+    │   ├── "Rejected"
+    │   └── "Succeeded"
+    ├── DhcpV4ServerIpAddress: *string
+    ├── HostName: *string
+    ├── Id: *string
+    ├── Identity: *Object (4 properties)
+    │   ├── PrincipalId: *string
+    │   ├── TenantId: *string
+    │   ├── Type: *Enum (4 values)
+    │   │   ├── "None"
+    │   │   ├── "SystemAssigned"
+    │   │   ├── "SystemAssigned,UserAssigned"
+    │   │   └── "UserAssigned"
+    │   └── UserAssignedIdentities: map[string]Object (2 properties)
+    │       ├── ClientId: *string
+    │       └── PrincipalId: *string
+    ├── Location: *string
+    ├── Name: *string
+    ├── NetworkDeviceSku: *string
+    ├── NetworkFabricId: *string
+    ├── PrimaryManagementIpv4Address: *string
+    ├── PrimaryManagementIpv6Address: *string
+    ├── ProvisioningState: *Enum (6 values)
+    │   ├── "Accepted"
+    │   ├── "Canceled"
+    │   ├── "Deleting"
+    │   ├── "Failed"
+    │   ├── "Succeeded"
+    │   └── "Updating"
+    ├── SecondaryManagementIpv4Address: *string
+    ├── SecondaryManagementIpv6Address: *string
+    ├── SerialNumber: *string
+    ├── SystemData: *Object (6 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *Enum (4 values)
+    │   │   ├── "Application"
+    │   │   ├── "Key"
+    │   │   ├── "ManagedIdentity"
+    │   │   └── "User"
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   └── LastModifiedByType: *Enum (4 values)
+    │       ├── "Application"
+    │       ├── "Key"
+    │       ├── "ManagedIdentity"
+    │       └── "User"
+    ├── Tags: map[string]string
+    ├── Type: *string
+    └── Version: *string
+
+NetworkBootstrapDevicesNetworkBootstrapInterface: Resource
+├── Owner: NetworkBootstrapDevice
+├── Spec: Object (6 properties)
+│   ├── AdditionalDescription: *string
+│   ├── Annotation: *string
+│   ├── AzureName: Validated<string> (1 rule)
+│   │   └── Rule 0: Pattern: "^[a-zA-Z]{1}[a-zA-Z0-9-_]{2,127}$"
+│   ├── OperatorSpec: *Object (2 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── Owner: *genruntime.KnownResourceReference
+│   └── SerialNumber: Validated<*string> (1 rule)
+│       └── Rule 0: MinLength: 1
+└── Status: Object (17 properties)
+    ├── AdditionalDescription: *string
+    ├── AdministrativeState: *Enum (6 values)
+    │   ├── "Disabled"
+    │   ├── "Enabled"
+    │   ├── "EnabledDegraded"
+    │   ├── "MAT"
+    │   ├── "RMA"
+    │   └── "UnderMaintenance"
+    ├── Annotation: *string
+    ├── Conditions: conditions.Condition[]
+    ├── ConfigurationState: *Enum (13 values)
+    │   ├── "Accepted"
+    │   ├── "DeferredControl"
+    │   ├── "Deprovisioned"
+    │   ├── "Deprovisioning"
+    │   ├── "ErrorDeprovisioning"
+    │   ├── "ErrorProvisioning"
+    │   ├── "Failed"
+    │   ├── "PendingAdministrativeUpdate"
+    │   ├── "PendingCommit"
+    │   ├── "Provisioned"
+    │   ├── "Provisioning"
+    │   ├── "Rejected"
+    │   └── "Succeeded"
+    ├── ConnectedTo: *string
+    ├── Description: *string
+    ├── Id: *string
+    ├── InterfaceType: *Enum (2 values)
+    │   ├── "Data"
+    │   └── "Management"
+    ├── Ipv4Address: *string
+    ├── Ipv6Address: *string
+    ├── Name: *string
+    ├── PhysicalIdentifier: *string
+    ├── ProvisioningState: *Enum (6 values)
+    │   ├── "Accepted"
+    │   ├── "Canceled"
+    │   ├── "Deleting"
+    │   ├── "Failed"
+    │   ├── "Succeeded"
+    │   └── "Updating"
+    ├── SerialNumber: *string
+    ├── SystemData: *Object (6 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *Enum (4 values)
+    │   │   ├── "Application"
+    │   │   ├── "Key"
+    │   │   ├── "ManagedIdentity"
+    │   │   └── "User"
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   └── LastModifiedByType: *Enum (4 values)
+    │       ├── "Application"
+    │       ├── "Key"
+    │       ├── "ManagedIdentity"
+    │       └── "User"
+    └── Type: *string
+
+NetworkDevice: Resource
+├── Owner: resources/vv20191001.ResourceGroup
+├── Spec: Object (11 properties)
+│   ├── Annotation: *string
+│   ├── AzureName: Validated<string> (1 rule)
+│   │   └── Rule 0: Pattern: "^[a-zA-Z]{1}[a-zA-Z0-9-_]{2,127}$"
+│   ├── HostName: Validated<*string> (1 rule)
+│   │   └── Rule 0: MinLength: 1
+│   ├── Identity: *Object (2 properties)
+│   │   ├── Type: *Enum (4 values)
+│   │   │   ├── "None"
+│   │   │   ├── "SystemAssigned"
+│   │   │   ├── "SystemAssigned,UserAssigned"
+│   │   │   └── "UserAssigned"
+│   │   └── UserAssignedIdentities: Object (1 property)[]
+│   │       └── Reference: genruntime.ResourceReference
+│   ├── IdentitySelector: *Object (2 properties)
+│   │   ├── IdentityType: *Enum (2 values)
+│   │   │   ├── "SystemAssignedIdentity"
+│   │   │   └── "UserAssignedIdentity"
+│   │   └── UserAssignedIdentityResourceReference: *genruntime.ResourceReference
+│   ├── Location: *string
+│   ├── NetworkDeviceSku: *string
+│   ├── OperatorSpec: *Object (2 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── SerialNumber: Validated<*string> (1 rule)
+│   │   └── Rule 0: MinLength: 1
+│   └── Tags: map[string]string
+└── Status: Object (26 properties)
+    ├── AdministrativeState: *Enum (6 values)
+    │   ├── "Disabled"
+    │   ├── "Enabled"
+    │   ├── "EnabledDegraded"
+    │   ├── "MAT"
+    │   ├── "RMA"
+    │   └── "UnderMaintenance"
+    ├── Annotation: *string
+    ├── CertificateRotationStatus: Object (5 properties)[]
+    │   ├── CertificateArchiveReference: *Object (4 properties)
+    │   │   ├── CertificateName: *string
+    │   │   ├── CertificateVersion: *string
+    │   │   ├── KeyVaultId: *string
+    │   │   └── KeyVaultUri: *string
+    │   ├── CertificateType: *string
+    │   ├── ExpireTime: *string
+    │   ├── LastRotationTime: *string
+    │   └── SynchronizationStatus: *Enum (3 values)
+    │       ├── "InSync"
+    │       ├── "OutOfSync"
+    │       └── "Synchronizing"
+    ├── Conditions: conditions.Condition[]
+    ├── ConfigurationState: *Enum (13 values)
+    │   ├── "Accepted"
+    │   ├── "DeferredControl"
+    │   ├── "Deprovisioned"
+    │   ├── "Deprovisioning"
+    │   ├── "ErrorDeprovisioning"
+    │   ├── "ErrorProvisioning"
+    │   ├── "Failed"
+    │   ├── "PendingAdministrativeUpdate"
+    │   ├── "PendingCommit"
+    │   ├── "Provisioned"
+    │   ├── "Provisioning"
+    │   ├── "Rejected"
+    │   └── "Succeeded"
+    ├── HostName: *string
+    ├── Id: *string
+    ├── Identity: *Object (4 properties)
+    │   ├── PrincipalId: *string
+    │   ├── TenantId: *string
+    │   ├── Type: *Enum (4 values)
+    │   │   ├── "None"
+    │   │   ├── "SystemAssigned"
+    │   │   ├── "SystemAssigned,UserAssigned"
+    │   │   └── "UserAssigned"
+    │   └── UserAssignedIdentities: map[string]Object (2 properties)
+    │       ├── ClientId: *string
+    │       └── PrincipalId: *string
+    ├── IdentitySelector: *Object (2 properties)
+    │   ├── IdentityType: *Enum (2 values)
+    │   │   ├── "SystemAssignedIdentity"
+    │   │   └── "UserAssignedIdentity"
+    │   └── UserAssignedIdentityResourceId: *string
+    ├── LastOperation: *Object (1 property)
+    │   └── Details: *string
+    ├── Location: *string
+    ├── ManagementIpv4Address: *string
+    ├── ManagementIpv6Address: *string
+    ├── Name: *string
+    ├── NetworkDeviceRole: *Enum (5 values)
+    │   ├── "CE"
+    │   ├── "Management"
+    │   ├── "NPB"
+    │   ├── "TS"
+    │   └── "ToR"
+    ├── NetworkDeviceSku: *string
+    ├── NetworkFabricId: *string
+    ├── NetworkRackId: *string
+    ├── ProvisioningState: *Enum (6 values)
+    │   ├── "Accepted"
+    │   ├── "Canceled"
+    │   ├── "Deleting"
+    │   ├── "Failed"
+    │   ├── "Succeeded"
+    │   └── "Updating"
+    ├── RwDeviceConfig: *string
+    ├── SecretRotationStatus: Object (4 properties)[]
+    │   ├── LastRotationTime: *string
+    │   ├── SecretArchiveReference: *Object (4 properties)
+    │   │   ├── KeyVaultId: *string
+    │   │   ├── KeyVaultUri: *string
+    │   │   ├── SecretName: *string
+    │   │   └── SecretVersion: *string
+    │   ├── SecretType: *string
+    │   └── SynchronizationStatus: *Enum (3 values)
+    │       ├── "InSync"
+    │       ├── "OutOfSync"
+    │       └── "Synchronizing"
+    ├── SerialNumber: *string
+    ├── SystemData: *Object (6 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *Enum (4 values)
+    │   │   ├── "Application"
+    │   │   ├── "Key"
+    │   │   ├── "ManagedIdentity"
+    │   │   └── "User"
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   └── LastModifiedByType: *Enum (4 values)
+    │       ├── "Application"
+    │       ├── "Key"
+    │       ├── "ManagedIdentity"
+    │       └── "User"
+    ├── Tags: map[string]string
+    ├── Type: *string
+    └── Version: *string
+
+NetworkDevicesNetworkInterface: Resource
+├── Owner: NetworkDevice
+├── Spec: Object (6 properties)
+│   ├── AdditionalDescription: *string
+│   ├── Annotation: *string
+│   ├── AzureName: Validated<string> (1 rule)
+│   │   └── Rule 0: Pattern: "^[a-zA-Z]{1}[a-zA-Z0-9-_]{2,127}$"
+│   ├── Identity: *Object (2 properties)
+│   │   ├── Type: *Enum (4 values)
+│   │   │   ├── "None"
+│   │   │   ├── "SystemAssigned"
+│   │   │   ├── "SystemAssigned,UserAssigned"
+│   │   │   └── "UserAssigned"
+│   │   └── UserAssignedIdentities: Object (1 property)[]
+│   │       └── Reference: genruntime.ResourceReference
+│   ├── OperatorSpec: *Object (2 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   └── Owner: *genruntime.KnownResourceReference
+└── Status: Object (19 properties)
+    ├── AdditionalDescription: *string
+    ├── AdministrativeState: *Enum (6 values)
+    │   ├── "Disabled"
+    │   ├── "Enabled"
+    │   ├── "EnabledDegraded"
+    │   ├── "MAT"
+    │   ├── "RMA"
+    │   └── "UnderMaintenance"
+    ├── Annotation: *string
+    ├── Conditions: conditions.Condition[]
+    ├── ConfigurationState: *Enum (13 values)
+    │   ├── "Accepted"
+    │   ├── "DeferredControl"
+    │   ├── "Deprovisioned"
+    │   ├── "Deprovisioning"
+    │   ├── "ErrorDeprovisioning"
+    │   ├── "ErrorProvisioning"
+    │   ├── "Failed"
+    │   ├── "PendingAdministrativeUpdate"
+    │   ├── "PendingCommit"
+    │   ├── "Provisioned"
+    │   ├── "Provisioning"
+    │   ├── "Rejected"
+    │   └── "Succeeded"
+    ├── ConnectedTo: *string
+    ├── Description: *string
+    ├── Id: *string
+    ├── Identity: *Object (4 properties)
+    │   ├── PrincipalId: *string
+    │   ├── TenantId: *string
+    │   ├── Type: *Enum (4 values)
+    │   │   ├── "None"
+    │   │   ├── "SystemAssigned"
+    │   │   ├── "SystemAssigned,UserAssigned"
+    │   │   └── "UserAssigned"
+    │   └── UserAssignedIdentities: map[string]Object (2 properties)
+    │       ├── ClientId: *string
+    │       └── PrincipalId: *string
+    ├── InterfaceType: *Enum (2 values)
+    │   ├── "Data"
+    │   └── "Management"
+    ├── Ipv4Address: *string
+    ├── Ipv6Address: *string
+    ├── LastOperation: *Object (1 property)
+    │   └── Details: *string
+    ├── Name: *string
+    ├── NetworkFabricId: *string
+    ├── PhysicalIdentifier: *string
+    ├── ProvisioningState: *Enum (6 values)
+    │   ├── "Accepted"
+    │   ├── "Canceled"
+    │   ├── "Deleting"
+    │   ├── "Failed"
+    │   ├── "Succeeded"
+    │   └── "Updating"
+    ├── SystemData: *Object (6 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *Enum (4 values)
+    │   │   ├── "Application"
+    │   │   ├── "Key"
+    │   │   ├── "ManagedIdentity"
+    │   │   └── "User"
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   └── LastModifiedByType: *Enum (4 values)
+    │       ├── "Application"
+    │       ├── "Key"
+    │       ├── "ManagedIdentity"
+    │       └── "User"
+    └── Type: *string
+
+NetworkFabric: Resource
+├── Owner: resources/vv20191001.ResourceGroup
+├── Spec: Object (26 properties)
+│   ├── Annotation: *string
+│   ├── AuthorizedTransceiver: *Object (3 properties)
+│   │   ├── Key: *string
+│   │   ├── KeyFromSecret: *genruntime.SecretReference
+│   │   └── Vendor: *string
+│   ├── AzureName: Validated<string> (1 rule)
+│   │   └── Rule 0: Pattern: "^[a-zA-Z]{1}[a-zA-Z0-9-_]{2,127}$"
+│   ├── ControlPlaneAclsReferences: genruntime.ResourceReference[]
+│   ├── FabricASN: Validated<*int> (2 rules)
+│   │   ├── Rule 0: Maximum: 4294967295
+│   │   └── Rule 1: Minimum: 1
+│   ├── FabricVersion: Validated<*string> (1 rule)
+│   │   └── Rule 0: MinLength: 1
+│   ├── FeatureFlags: Object (2 properties)[]
+│   │   ├── FeatureFlagName: *string
+│   │   └── FeatureFlagValue: *string
+│   ├── HardwareAlertThreshold: Validated<*int> (2 rules)
+│   │   ├── Rule 0: Maximum: 100
+│   │   └── Rule 1: Minimum: 20
+│   ├── Identity: *Object (2 properties)
+│   │   ├── Type: *Enum (4 values)
+│   │   │   ├── "None"
+│   │   │   ├── "SystemAssigned"
+│   │   │   ├── "SystemAssigned,UserAssigned"
+│   │   │   └── "UserAssigned"
+│   │   └── UserAssignedIdentities: Object (1 property)[]
+│   │       └── Reference: genruntime.ResourceReference
+│   ├── Ipv4Prefix: Validated<*string> (1 rule)
+│   │   └── Rule 0: MinLength: 1
+│   ├── Ipv6Prefix: Validated<*string> (1 rule)
+│   │   └── Rule 0: MinLength: 1
+│   ├── Location: *string
+│   ├── ManagementNetworkConfiguration: *Object (2 properties)
+│   │   ├── InfrastructureVpnConfiguration: *Object (4 properties)
+│   │   │   ├── NetworkToNetworkInterconnectReference: *genruntime.ResourceReference
+│   │   │   ├── OptionAProperties: *Object (8 properties)
+│   │   │   │   ├── BfdConfiguration: *Object (2 properties)
+│   │   │   │   │   ├── IntervalInMilliSeconds: *int
+│   │   │   │   │   └── Multiplier: *int
+│   │   │   │   ├── Mtu: Validated<*int> (2 rules)
+│   │   │   │   │   ├── Rule 0: Maximum: 9200
+│   │   │   │   │   └── Rule 1: Minimum: 64
+│   │   │   │   ├── PeerASN: Validated<*int> (2 rules)
+│   │   │   │   │   ├── Rule 0: Maximum: 4294967295
+│   │   │   │   │   └── Rule 1: Minimum: 1
+│   │   │   │   ├── PrimaryIpv4Prefix: *string
+│   │   │   │   ├── PrimaryIpv6Prefix: *string
+│   │   │   │   ├── SecondaryIpv4Prefix: *string
+│   │   │   │   ├── SecondaryIpv6Prefix: *string
+│   │   │   │   └── VlanId: Validated<*int> (2 rules)
+│   │   │   │       ├── Rule 0: Maximum: 4094
+│   │   │   │       └── Rule 1: Minimum: 501
+│   │   │   ├── OptionBProperties: *Object (3 properties)
+│   │   │   │   ├── ExportRouteTargets: string[]
+│   │   │   │   ├── ImportRouteTargets: string[]
+│   │   │   │   └── RouteTargets: *Object (4 properties)
+│   │   │   │       ├── ExportIpv4RouteTargets: string[]
+│   │   │   │       ├── ExportIpv6RouteTargets: string[]
+│   │   │   │       ├── ImportIpv4RouteTargets: string[]
+│   │   │   │       └── ImportIpv6RouteTargets: string[]
+│   │   │   └── PeeringOption: *Enum (2 values)
+│   │   │       ├── "OptionA"
+│   │   │       └── "OptionB"
+│   │   └── WorkloadVpnConfiguration: *Object (4 properties)
+│   │       ├── NetworkToNetworkInterconnectReference: *genruntime.ResourceReference
+│   │       ├── OptionAProperties: *Object (8 properties)
+│   │       │   ├── BfdConfiguration: *Object (2 properties)
+│   │       │   │   ├── IntervalInMilliSeconds: *int
+│   │       │   │   └── Multiplier: *int
+│   │       │   ├── Mtu: Validated<*int> (2 rules)
+│   │       │   │   ├── Rule 0: Maximum: 9200
+│   │       │   │   └── Rule 1: Minimum: 64
+│   │       │   ├── PeerASN: Validated<*int> (2 rules)
+│   │       │   │   ├── Rule 0: Maximum: 4294967295
+│   │       │   │   └── Rule 1: Minimum: 1
+│   │       │   ├── PrimaryIpv4Prefix: *string
+│   │       │   ├── PrimaryIpv6Prefix: *string
+│   │       │   ├── SecondaryIpv4Prefix: *string
+│   │       │   ├── SecondaryIpv6Prefix: *string
+│   │       │   └── VlanId: Validated<*int> (2 rules)
+│   │       │       ├── Rule 0: Maximum: 4094
+│   │       │       └── Rule 1: Minimum: 501
+│   │       ├── OptionBProperties: *Object (3 properties)
+│   │       │   ├── ExportRouteTargets: string[]
+│   │       │   ├── ImportRouteTargets: string[]
+│   │       │   └── RouteTargets: *Object (4 properties)
+│   │       │       ├── ExportIpv4RouteTargets: string[]
+│   │       │       ├── ExportIpv6RouteTargets: string[]
+│   │       │       ├── ImportIpv4RouteTargets: string[]
+│   │       │       └── ImportIpv6RouteTargets: string[]
+│   │       └── PeeringOption: *Enum (2 values)
+│   │           ├── "OptionA"
+│   │           └── "OptionB"
+│   ├── NetworkFabricControllerReference: *genruntime.ResourceReference
+│   ├── NetworkFabricSku: Validated<*string> (1 rule)
+│   │   └── Rule 0: MinLength: 1
+│   ├── OperatorSpec: *Object (2 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── QosConfiguration: *Object (1 property)
+│   │   └── QosConfigurationState: *Enum (2 values)
+│   │       ├── "Disabled"
+│   │       └── "Enabled"
+│   ├── RackCount: Validated<*int> (2 rules)
+│   │   ├── Rule 0: Maximum: 8
+│   │   └── Rule 1: Minimum: 1
+│   ├── ServerCountPerRack: Validated<*int> (2 rules)
+│   │   ├── Rule 0: Maximum: 16
+│   │   └── Rule 1: Minimum: 1
+│   ├── StorageAccountConfiguration: *Object (2 properties)
+│   │   ├── StorageAccountIdentity: *Object (2 properties)
+│   │   │   ├── IdentityType: *Enum (2 values)
+│   │   │   │   ├── "SystemAssignedIdentity"
+│   │   │   │   └── "UserAssignedIdentity"
+│   │   │   └── UserAssignedIdentityResourceReference: *genruntime.ResourceReference
+│   │   └── StorageAccountReference: *genruntime.ResourceReference
+│   ├── StorageArrayCount: Validated<*int> (2 rules)
+│   │   ├── Rule 0: Maximum: 2
+│   │   └── Rule 1: Minimum: 1
+│   ├── Tags: map[string]string
+│   ├── TerminalServerConfiguration: *Object (7 properties)
+│   │   ├── Password: *genruntime.SecretReference
+│   │   ├── PrimaryIpv4Prefix: *string
+│   │   ├── PrimaryIpv6Prefix: *string
+│   │   ├── SecondaryIpv4Prefix: *string
+│   │   ├── SecondaryIpv6Prefix: *string
+│   │   ├── SerialNumber: Validated<*string> (1 rule)
+│   │   │   └── Rule 0: MinLength: 1
+│   │   └── Username: Validated<*string> (1 rule)
+│   │       └── Rule 0: MinLength: 1
+│   ├── TrustedIpPrefixesReferences: genruntime.ResourceReference[]
+│   └── UniqueRdConfiguration: *Object (2 properties)
+│       ├── NniDerivedUniqueRdConfigurationState: *Enum (2 values)
+│       │   ├── "Disabled"
+│       │   └── "Enabled"
+│       └── UniqueRdConfigurationState: *Enum (2 values)
+│           ├── "Disabled"
+│           └── "Enabled"
+└── Status: Object (39 properties)
+    ├── ActiveCommitBatches: string[]
+    ├── AdministrativeState: *Enum (6 values)
+    │   ├── "Disabled"
+    │   ├── "Enabled"
+    │   ├── "EnabledDegraded"
+    │   ├── "MAT"
+    │   ├── "RMA"
+    │   └── "UnderMaintenance"
+    ├── Annotation: *string
+    ├── AuthorizedTransceiver: *Object (1 property)
+    │   └── Vendor: *string
+    ├── Conditions: conditions.Condition[]
+    ├── ConfigurationState: *Enum (13 values)
+    │   ├── "Accepted"
+    │   ├── "DeferredControl"
+    │   ├── "Deprovisioned"
+    │   ├── "Deprovisioning"
+    │   ├── "ErrorDeprovisioning"
+    │   ├── "ErrorProvisioning"
+    │   ├── "Failed"
+    │   ├── "PendingAdministrativeUpdate"
+    │   ├── "PendingCommit"
+    │   ├── "Provisioned"
+    │   ├── "Provisioning"
+    │   ├── "Rejected"
+    │   └── "Succeeded"
+    ├── ControlPlaneAcls: string[]
+    ├── FabricASN: *int
+    ├── FabricLocks: Object (2 properties)[]
+    │   ├── LockState: *Enum (2 values)
+    │   │   ├── "Disabled"
+    │   │   └── "Enabled"
+    │   └── LockType: *Enum (2 values)
+    │       ├── "Administrative"
+    │       └── "Configuration"
+    ├── FabricVersion: *string
+    ├── FeatureFlags: Object (2 properties)[]
+    │   ├── FeatureFlagName: *string
+    │   └── FeatureFlagValue: *string
+    ├── HardwareAlertThreshold: *int
+    ├── Id: *string
+    ├── Identity: *Object (4 properties)
+    │   ├── PrincipalId: *string
+    │   ├── TenantId: *string
+    │   ├── Type: *Enum (4 values)
+    │   │   ├── "None"
+    │   │   ├── "SystemAssigned"
+    │   │   ├── "SystemAssigned,UserAssigned"
+    │   │   └── "UserAssigned"
+    │   └── UserAssignedIdentities: map[string]Object (2 properties)
+    │       ├── ClientId: *string
+    │       └── PrincipalId: *string
+    ├── Ipv4Prefix: *string
+    ├── Ipv6Prefix: *string
+    ├── L2IsolationDomains: string[]
+    ├── L3IsolationDomains: string[]
+    ├── LastOperation: *Object (1 property)
+    │   └── Details: *string
+    ├── Location: *string
+    ├── ManagementNetworkConfiguration: *Object (2 properties)
+    │   ├── InfrastructureVpnConfiguration: *Object (5 properties)
+    │   │   ├── AdministrativeState: *Enum (6 values)
+    │   │   │   ├── "Disabled"
+    │   │   │   ├── "Enabled"
+    │   │   │   ├── "EnabledDegraded"
+    │   │   │   ├── "MAT"
+    │   │   │   ├── "RMA"
+    │   │   │   └── "UnderMaintenance"
+    │   │   ├── NetworkToNetworkInterconnectId: *string
+    │   │   ├── OptionAProperties: *Object (8 properties)
+    │   │   │   ├── BfdConfiguration: *Object (3 properties)
+    │   │   │   │   ├── AdministrativeState: *Enum (4 values)
+    │   │   │   │   │   ├── "Disabled"
+    │   │   │   │   │   ├── "Enabled"
+    │   │   │   │   │   ├── "MAT"
+    │   │   │   │   │   └── "RMA"
+    │   │   │   │   ├── IntervalInMilliSeconds: *int
+    │   │   │   │   └── Multiplier: *int
+    │   │   │   ├── Mtu: *int
+    │   │   │   ├── PeerASN: *int
+    │   │   │   ├── PrimaryIpv4Prefix: *string
+    │   │   │   ├── PrimaryIpv6Prefix: *string
+    │   │   │   ├── SecondaryIpv4Prefix: *string
+    │   │   │   ├── SecondaryIpv6Prefix: *string
+    │   │   │   └── VlanId: *int
+    │   │   ├── OptionBProperties: *Object (3 properties)
+    │   │   │   ├── ExportRouteTargets: string[]
+    │   │   │   ├── ImportRouteTargets: string[]
+    │   │   │   └── RouteTargets: *Object (4 properties)
+    │   │   │       ├── ExportIpv4RouteTargets: string[]
+    │   │   │       ├── ExportIpv6RouteTargets: string[]
+    │   │   │       ├── ImportIpv4RouteTargets: string[]
+    │   │   │       └── ImportIpv6RouteTargets: string[]
+    │   │   └── PeeringOption: *Enum (2 values)
+    │   │       ├── "OptionA"
+    │   │       └── "OptionB"
+    │   └── WorkloadVpnConfiguration: *Object (5 properties)
+    │       ├── AdministrativeState: *Enum (6 values)
+    │       │   ├── "Disabled"
+    │       │   ├── "Enabled"
+    │       │   ├── "EnabledDegraded"
+    │       │   ├── "MAT"
+    │       │   ├── "RMA"
+    │       │   └── "UnderMaintenance"
+    │       ├── NetworkToNetworkInterconnectId: *string
+    │       ├── OptionAProperties: *Object (8 properties)
+    │       │   ├── BfdConfiguration: *Object (3 properties)
+    │       │   │   ├── AdministrativeState: *Enum (4 values)
+    │       │   │   │   ├── "Disabled"
+    │       │   │   │   ├── "Enabled"
+    │       │   │   │   ├── "MAT"
+    │       │   │   │   └── "RMA"
+    │       │   │   ├── IntervalInMilliSeconds: *int
+    │       │   │   └── Multiplier: *int
+    │       │   ├── Mtu: *int
+    │       │   ├── PeerASN: *int
+    │       │   ├── PrimaryIpv4Prefix: *string
+    │       │   ├── PrimaryIpv6Prefix: *string
+    │       │   ├── SecondaryIpv4Prefix: *string
+    │       │   ├── SecondaryIpv6Prefix: *string
+    │       │   └── VlanId: *int
+    │       ├── OptionBProperties: *Object (3 properties)
+    │       │   ├── ExportRouteTargets: string[]
+    │       │   ├── ImportRouteTargets: string[]
+    │       │   └── RouteTargets: *Object (4 properties)
+    │       │       ├── ExportIpv4RouteTargets: string[]
+    │       │       ├── ExportIpv6RouteTargets: string[]
+    │       │       ├── ImportIpv4RouteTargets: string[]
+    │       │       └── ImportIpv6RouteTargets: string[]
+    │       └── PeeringOption: *Enum (2 values)
+    │           ├── "OptionA"
+    │           └── "OptionB"
+    ├── Name: *string
+    ├── NetworkFabricControllerId: *string
+    ├── NetworkFabricSku: *string
+    ├── ProvisioningState: *Enum (6 values)
+    │   ├── "Accepted"
+    │   ├── "Canceled"
+    │   ├── "Deleting"
+    │   ├── "Failed"
+    │   ├── "Succeeded"
+    │   └── "Updating"
+    ├── QosConfiguration: *Object (1 property)
+    │   └── QosConfigurationState: *Enum (2 values)
+    │       ├── "Disabled"
+    │       └── "Enabled"
+    ├── RackCount: *int
+    ├── Racks: string[]
+    ├── RouterIds: string[]
+    ├── SecretRotationSummary: *Object (1 property)
+    │   └── ActivePasswordSetCount: *int
+    ├── ServerCountPerRack: *int
+    ├── StorageAccountConfiguration: *Object (2 properties)
+    │   ├── StorageAccountId: *string
+    │   └── StorageAccountIdentity: *Object (2 properties)
+    │       ├── IdentityType: *Enum (2 values)
+    │       │   ├── "SystemAssignedIdentity"
+    │       │   └── "UserAssignedIdentity"
+    │       └── UserAssignedIdentityResourceId: *string
+    ├── StorageArrayCount: *int
+    ├── SystemData: *Object (6 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *Enum (4 values)
+    │   │   ├── "Application"
+    │   │   ├── "Key"
+    │   │   ├── "ManagedIdentity"
+    │   │   └── "User"
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   └── LastModifiedByType: *Enum (4 values)
+    │       ├── "Application"
+    │       ├── "Key"
+    │       ├── "ManagedIdentity"
+    │       └── "User"
+    ├── Tags: map[string]string
+    ├── TerminalServerConfiguration: *Object (8 properties)
+    │   ├── NetworkDeviceId: *string
+    │   ├── PrimaryIpv4Prefix: *string
+    │   ├── PrimaryIpv6Prefix: *string
+    │   ├── SecondaryIpv4Prefix: *string
+    │   ├── SecondaryIpv6Prefix: *string
+    │   ├── SecretRotationStatus: Object (4 properties)[]
+    │   │   ├── LastRotationTime: *string
+    │   │   ├── SecretArchiveReference: *Object (4 properties)
+    │   │   │   ├── KeyVaultId: *string
+    │   │   │   ├── KeyVaultUri: *string
+    │   │   │   ├── SecretName: *string
+    │   │   │   └── SecretVersion: *string
+    │   │   ├── SecretType: *string
+    │   │   └── SynchronizationStatus: *Enum (3 values)
+    │   │       ├── "InSync"
+    │   │       ├── "OutOfSync"
+    │   │       └── "Synchronizing"
+    │   ├── SerialNumber: *string
+    │   └── Username: *string
+    ├── TrustedIpPrefixes: string[]
+    ├── Type: *string
+    └── UniqueRdConfiguration: *Object (3 properties)
+        ├── NniDerivedUniqueRdConfigurationState: *Enum (2 values)
+        │   ├── "Disabled"
+        │   └── "Enabled"
+        ├── UniqueRdConfigurationState: *Enum (2 values)
+        │   ├── "Disabled"
+        │   └── "Enabled"
+        └── UniqueRds: string[]
+
+NetworkFabricController: Resource
+├── Owner: resources/vv20191001.ResourceGroup
+├── Spec: Object (14 properties)
+│   ├── Annotation: *string
+│   ├── AzureName: Validated<string> (1 rule)
+│   │   └── Rule 0: Pattern: "^[a-zA-Z]{1}[a-zA-Z0-9-_]{2,127}$"
+│   ├── Identity: *Object (2 properties)
+│   │   ├── Type: *Enum (4 values)
+│   │   │   ├── "None"
+│   │   │   ├── "SystemAssigned"
+│   │   │   ├── "SystemAssigned,UserAssigned"
+│   │   │   └── "UserAssigned"
+│   │   └── UserAssignedIdentities: Object (1 property)[]
+│   │       └── Reference: genruntime.ResourceReference
+│   ├── InfrastructureExpressRouteConnections: Object (2 properties)[]
+│   │   ├── ExpressRouteAuthorizationKey: *genruntime.SecretReference
+│   │   └── ExpressRouteCircuitReference: *genruntime.ResourceReference
+│   ├── Ipv4AddressSpace: Validated<*string> (1 rule)
+│   │   └── Rule 0: MinLength: 1
+│   ├── Ipv6AddressSpace: Validated<*string> (1 rule)
+│   │   └── Rule 0: MinLength: 1
+│   ├── IsWorkloadManagementNetworkEnabled: *Enum (2 values)
+│   │   ├── "False"
+│   │   └── "True"
+│   ├── Location: *string
+│   ├── ManagedResourceGroupConfiguration: *Object (2 properties)
+│   │   ├── Location: *string
+│   │   └── Name: *string
+│   ├── NfcSku: *Enum (3 values)
+│   │   ├── "Basic"
+│   │   ├── "HighPerformance"
+│   │   └── "Standard"
+│   ├── OperatorSpec: *Object (2 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── Tags: map[string]string
+│   └── WorkloadExpressRouteConnections: Object (2 properties)[]
+│       ├── ExpressRouteAuthorizationKey: *genruntime.SecretReference
+│       └── ExpressRouteCircuitReference: *genruntime.ResourceReference
+└── Status: Object (22 properties)
+    ├── Annotation: *string
+    ├── Conditions: conditions.Condition[]
+    ├── Id: *string
+    ├── Identity: *Object (4 properties)
+    │   ├── PrincipalId: *string
+    │   ├── TenantId: *string
+    │   ├── Type: *Enum (4 values)
+    │   │   ├── "None"
+    │   │   ├── "SystemAssigned"
+    │   │   ├── "SystemAssigned,UserAssigned"
+    │   │   └── "UserAssigned"
+    │   └── UserAssignedIdentities: map[string]Object (2 properties)
+    │       ├── ClientId: *string
+    │       └── PrincipalId: *string
+    ├── InfrastructureExpressRouteConnections: Object (1 property)[]
+    │   └── ExpressRouteCircuitId: *string
+    ├── InfrastructureServices: *Object (2 properties)
+    │   ├── Ipv4AddressSpaces: string[]
+    │   └── Ipv6AddressSpaces: string[]
+    ├── Ipv4AddressSpace: *string
+    ├── Ipv6AddressSpace: *string
+    ├── IsWorkloadManagementNetworkEnabled: *Enum (2 values)
+    │   ├── "False"
+    │   └── "True"
+    ├── LastOperation: *Object (1 property)
+    │   └── Details: *string
+    ├── Location: *string
+    ├── ManagedResourceGroupConfiguration: *Object (2 properties)
+    │   ├── Location: *string
+    │   └── Name: *string
+    ├── Name: *string
+    ├── NetworkFabricIds: string[]
+    ├── NfcSku: *Enum (3 values)
+    │   ├── "Basic"
+    │   ├── "HighPerformance"
+    │   └── "Standard"
+    ├── ProvisioningState: *Enum (6 values)
+    │   ├── "Accepted"
+    │   ├── "Canceled"
+    │   ├── "Deleting"
+    │   ├── "Failed"
+    │   ├── "Succeeded"
+    │   └── "Updating"
+    ├── SystemData: *Object (6 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *Enum (4 values)
+    │   │   ├── "Application"
+    │   │   ├── "Key"
+    │   │   ├── "ManagedIdentity"
+    │   │   └── "User"
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   └── LastModifiedByType: *Enum (4 values)
+    │       ├── "Application"
+    │       ├── "Key"
+    │       ├── "ManagedIdentity"
+    │       └── "User"
+    ├── Tags: map[string]string
+    ├── TenantInternetGatewayIds: string[]
+    ├── Type: *string
+    ├── WorkloadExpressRouteConnections: Object (1 property)[]
+    │   └── ExpressRouteCircuitId: *string
+    └── WorkloadServices: *Object (2 properties)
+        ├── Ipv4AddressSpaces: string[]
+        └── Ipv6AddressSpaces: string[]
+
+NetworkFabricsNetworkToNetworkInterconnect: Resource
+├── Owner: NetworkFabric
+├── Spec: Object (16 properties)
+│   ├── AzureName: Validated<string> (1 rule)
+│   │   └── Rule 0: Pattern: "^[a-zA-Z]{1}[a-zA-Z0-9-_]{2,127}$"
+│   ├── ConditionalDefaultRouteConfiguration: *Object (2 properties)
+│   │   ├── Ipv4Routes: Object (2 properties)[]
+│   │   │   ├── NextHop: Validated<string[]> (1 rule)
+│   │   │   │   └── Rule 0: MinItems: 1
+│   │   │   └── Prefix: Validated<*string> (1 rule)
+│   │   │       └── Rule 0: MinLength: 1
+│   │   └── Ipv6Routes: Object (2 properties)[]
+│   │       ├── NextHop: Validated<string[]> (1 rule)
+│   │       │   └── Rule 0: MinItems: 1
+│   │       └── Prefix: Validated<*string> (1 rule)
+│   │           └── Rule 0: MinLength: 1
+│   ├── EgressAclReference: *genruntime.ResourceReference
+│   ├── ExportRoutePolicy: *Object (2 properties)
+│   │   ├── ExportIpv4RoutePolicyReference: *genruntime.ResourceReference
+│   │   └── ExportIpv6RoutePolicyReference: *genruntime.ResourceReference
+│   ├── ImportRoutePolicy: *Object (2 properties)
+│   │   ├── ImportIpv4RoutePolicyReference: *genruntime.ResourceReference
+│   │   └── ImportIpv6RoutePolicyReference: *genruntime.ResourceReference
+│   ├── IngressAclReference: *genruntime.ResourceReference
+│   ├── IsManagementType: *Enum (2 values)
+│   │   ├── "False"
+│   │   └── "True"
+│   ├── Layer2Configuration: *Object (2 properties)
+│   │   ├── InterfacesReferences: genruntime.ResourceReference[]
+│   │   └── Mtu: Validated<*int> (2 rules)
+│   │       ├── Rule 0: Maximum: 9200
+│   │       └── Rule 1: Minimum: 64
+│   ├── MicroBfdState: *Enum (2 values)
+│   │   ├── "Disabled"
+│   │   └── "Enabled"
+│   ├── NniType: *Enum (2 values)
+│   │   ├── "CE"
+│   │   └── "NPB"
+│   ├── NpbStaticRouteConfiguration: *Object (3 properties)
+│   │   ├── BfdConfiguration: *Object (2 properties)
+│   │   │   ├── IntervalInMilliSeconds: *int
+│   │   │   └── Multiplier: *int
+│   │   ├── Ipv4Routes: Validated<Object (2 properties)[]> (1 rule)
+│   │   │   ├── NextHop: Validated<string[]> (1 rule)
+│   │   │   │   └── Rule 0: MinItems: 1
+│   │   │   ├── Prefix: Validated<*string> (1 rule)
+│   │   │   │   └── Rule 0: MinLength: 1
+│   │   │   └── Rule 0: MinItems: 1
+│   │   └── Ipv6Routes: Validated<Object (2 properties)[]> (1 rule)
+│   │       ├── NextHop: Validated<string[]> (1 rule)
+│   │       │   └── Rule 0: MinItems: 1
+│   │       ├── Prefix: Validated<*string> (1 rule)
+│   │       │   └── Rule 0: MinLength: 1
+│   │       └── Rule 0: MinItems: 1
+│   ├── OperatorSpec: *Object (2 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── OptionBLayer3Configuration: *Object (9 properties)
+│   │   ├── BmpConfiguration: *Object (1 property)
+│   │   │   └── ConfigurationState: *Enum (2 values)
+│   │   │       ├── "Disabled"
+│   │   │       └── "Enabled"
+│   │   ├── PeLoopbackIpAddress: string[]
+│   │   ├── PeerASN: Validated<*int> (2 rules)
+│   │   │   ├── Rule 0: Maximum: 4294967295
+│   │   │   └── Rule 1: Minimum: 1
+│   │   ├── PrefixLimits: Validated<Object (1 property)[]> (1 rule)
+│   │   │   ├── MaximumRoutes: *int
+│   │   │   └── Rule 0: MinItems: 1
+│   │   ├── PrimaryIpv4Prefix: *string
+│   │   ├── PrimaryIpv6Prefix: *string
+│   │   ├── SecondaryIpv4Prefix: *string
+│   │   ├── SecondaryIpv6Prefix: *string
+│   │   └── VlanId: Validated<*int> (2 rules)
+│   │       ├── Rule 0: Maximum: 4094
+│   │       └── Rule 1: Minimum: 100
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── StaticRouteConfiguration: *Object (3 properties)
+│   │   ├── BfdConfiguration: *Object (2 properties)
+│   │   │   ├── IntervalInMilliSeconds: *int
+│   │   │   └── Multiplier: *int
+│   │   ├── Ipv4Routes: Object (2 properties)[]
+│   │   │   ├── NextHop: Validated<string[]> (1 rule)
+│   │   │   │   └── Rule 0: MinItems: 1
+│   │   │   └── Prefix: Validated<*string> (1 rule)
+│   │   │       └── Rule 0: MinLength: 1
+│   │   └── Ipv6Routes: Object (2 properties)[]
+│   │       ├── NextHop: Validated<string[]> (1 rule)
+│   │       │   └── Rule 0: MinItems: 1
+│   │       └── Prefix: Validated<*string> (1 rule)
+│   │           └── Rule 0: MinLength: 1
+│   └── UseOptionB: *Enum (2 values)
+│       ├── "False"
+│       └── "True"
+└── Status: Object (22 properties)
+    ├── AdministrativeState: *Enum (6 values)
+    │   ├── "Disabled"
+    │   ├── "Enabled"
+    │   ├── "EnabledDegraded"
+    │   ├── "MAT"
+    │   ├── "RMA"
+    │   └── "UnderMaintenance"
+    ├── ConditionalDefaultRouteConfiguration: *Object (2 properties)
+    │   ├── Ipv4Routes: Object (2 properties)[]
+    │   │   ├── NextHop: string[]
+    │   │   └── Prefix: *string
+    │   └── Ipv6Routes: Object (2 properties)[]
+    │       ├── NextHop: string[]
+    │       └── Prefix: *string
+    ├── Conditions: conditions.Condition[]
+    ├── ConfigurationState: *Enum (13 values)
+    │   ├── "Accepted"
+    │   ├── "DeferredControl"
+    │   ├── "Deprovisioned"
+    │   ├── "Deprovisioning"
+    │   ├── "ErrorDeprovisioning"
+    │   ├── "ErrorProvisioning"
+    │   ├── "Failed"
+    │   ├── "PendingAdministrativeUpdate"
+    │   ├── "PendingCommit"
+    │   ├── "Provisioned"
+    │   ├── "Provisioning"
+    │   ├── "Rejected"
+    │   └── "Succeeded"
+    ├── EgressAclId: *string
+    ├── ExportRoutePolicy: *Object (2 properties)
+    │   ├── ExportIpv4RoutePolicyId: *string
+    │   └── ExportIpv6RoutePolicyId: *string
+    ├── Id: *string
+    ├── ImportRoutePolicy: *Object (2 properties)
+    │   ├── ImportIpv4RoutePolicyId: *string
+    │   └── ImportIpv6RoutePolicyId: *string
+    ├── IngressAclId: *string
+    ├── IsManagementType: *Enum (2 values)
+    │   ├── "False"
+    │   └── "True"
+    ├── LastOperation: *Object (1 property)
+    │   └── Details: *string
+    ├── Layer2Configuration: *Object (2 properties)
+    │   ├── Interfaces: string[]
+    │   └── Mtu: *int
+    ├── MicroBfdState: *Enum (2 values)
+    │   ├── "Disabled"
+    │   └── "Enabled"
+    ├── Name: *string
+    ├── NniType: *Enum (2 values)
+    │   ├── "CE"
+    │   └── "NPB"
+    ├── NpbStaticRouteConfiguration: *Object (3 properties)
+    │   ├── BfdConfiguration: *Object (3 properties)
+    │   │   ├── AdministrativeState: *Enum (4 values)
+    │   │   │   ├── "Disabled"
+    │   │   │   ├── "Enabled"
+    │   │   │   ├── "MAT"
+    │   │   │   └── "RMA"
+    │   │   ├── IntervalInMilliSeconds: *int
+    │   │   └── Multiplier: *int
+    │   ├── Ipv4Routes: Object (2 properties)[]
+    │   │   ├── NextHop: string[]
+    │   │   └── Prefix: *string
+    │   └── Ipv6Routes: Object (2 properties)[]
+    │       ├── NextHop: string[]
+    │       └── Prefix: *string
+    ├── OptionBLayer3Configuration: *Object (10 properties)
+    │   ├── BmpConfiguration: *Object (1 property)
+    │   │   └── ConfigurationState: *Enum (2 values)
+    │   │       ├── "Disabled"
+    │   │       └── "Enabled"
+    │   ├── FabricASN: *int
+    │   ├── PeLoopbackIpAddress: string[]
+    │   ├── PeerASN: *int
+    │   ├── PrefixLimits: Object (1 property)[]
+    │   │   └── MaximumRoutes: *int
+    │   ├── PrimaryIpv4Prefix: *string
+    │   ├── PrimaryIpv6Prefix: *string
+    │   ├── SecondaryIpv4Prefix: *string
+    │   ├── SecondaryIpv6Prefix: *string
+    │   └── VlanId: *int
+    ├── ProvisioningState: *Enum (6 values)
+    │   ├── "Accepted"
+    │   ├── "Canceled"
+    │   ├── "Deleting"
+    │   ├── "Failed"
+    │   ├── "Succeeded"
+    │   └── "Updating"
+    ├── StaticRouteConfiguration: *Object (3 properties)
+    │   ├── BfdConfiguration: *Object (3 properties)
+    │   │   ├── AdministrativeState: *Enum (4 values)
+    │   │   │   ├── "Disabled"
+    │   │   │   ├── "Enabled"
+    │   │   │   ├── "MAT"
+    │   │   │   └── "RMA"
+    │   │   ├── IntervalInMilliSeconds: *int
+    │   │   └── Multiplier: *int
+    │   ├── Ipv4Routes: Object (2 properties)[]
+    │   │   ├── NextHop: string[]
+    │   │   └── Prefix: *string
+    │   └── Ipv6Routes: Object (2 properties)[]
+    │       ├── NextHop: string[]
+    │       └── Prefix: *string
+    ├── SystemData: *Object (6 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *Enum (4 values)
+    │   │   ├── "Application"
+    │   │   ├── "Key"
+    │   │   ├── "ManagedIdentity"
+    │   │   └── "User"
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   └── LastModifiedByType: *Enum (4 values)
+    │       ├── "Application"
+    │       ├── "Key"
+    │       ├── "ManagedIdentity"
+    │       └── "User"
+    ├── Type: *string
+    └── UseOptionB: *Enum (2 values)
+        ├── "False"
+        └── "True"
+
+NetworkMonitor: Resource
+├── Owner: resources/vv20191001.ResourceGroup
+├── Spec: Object (7 properties)
+│   ├── Annotation: *string
+│   ├── AzureName: Validated<string> (1 rule)
+│   │   └── Rule 0: Pattern: "^[a-zA-Z]{1}[a-zA-Z0-9-_]{2,127}$"
+│   ├── BmpConfiguration: *Object (12 properties)
+│   │   ├── ExportPolicy: *Enum (4 values)
+│   │   │   ├── "All"
+│   │   │   ├── "LocalRib"
+│   │   │   ├── "Post-Policy"
+│   │   │   └── "Pre-Policy"
+│   │   ├── ExportPolicyConfiguration: *Object (1 property)
+│   │   │   └── ExportPolicies: Validated<Enum (4 values)[]> (1 rule)
+│   │   │       ├── "All"
+│   │   │       ├── "LocalRib"
+│   │   │       ├── "Post-Policy"
+│   │   │       ├── "Pre-Policy"
+│   │   │       └── Rule 0: MinItems: 1
+│   │   ├── MonitoredAddressFamilies: Enum (5 values)[]
+│   │   │   ├── "All"
+│   │   │   ├── "ipv4Unicast"
+│   │   │   ├── "ipv6Unicast"
+│   │   │   ├── "vpnIpv4"
+│   │   │   └── "vpnIpv6"
+│   │   ├── MonitoredNetworksReferences: genruntime.ResourceReference[]
+│   │   ├── ScopeResourceReference: *genruntime.ResourceReference
+│   │   ├── StationConfigurationState: *Enum (2 values)
+│   │   │   ├── "Disabled"
+│   │   │   └── "Enabled"
+│   │   ├── StationConnectionMode: *Enum (2 values)
+│   │   │   ├── "Active"
+│   │   │   └── "Passive"
+│   │   ├── StationConnectionProperties: *Object (3 properties)
+│   │   │   ├── KeepaliveIdleTime: Validated<*int> (2 rules)
+│   │   │   │   ├── Rule 0: Maximum: 3600
+│   │   │   │   └── Rule 1: Minimum: 1
+│   │   │   ├── ProbeCount: Validated<*int> (2 rules)
+│   │   │   │   ├── Rule 0: Maximum: 100
+│   │   │   │   └── Rule 1: Minimum: 1
+│   │   │   └── ProbeInterval: Validated<*int> (2 rules)
+│   │   │       ├── Rule 0: Maximum: 3600
+│   │   │       └── Rule 1: Minimum: 1
+│   │   ├── StationIp: *string
+│   │   ├── StationName: *string
+│   │   ├── StationNetworkReference: *genruntime.ResourceReference
+│   │   └── StationPort: Validated<*int> (2 rules)
+│   │       ├── Rule 0: Maximum: 65535
+│   │       └── Rule 1: Minimum: 1
+│   ├── Location: *string
+│   ├── OperatorSpec: *Object (2 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── Owner: *genruntime.KnownResourceReference
+│   └── Tags: map[string]string
+└── Status: Object (13 properties)
+    ├── AdministrativeState: *Enum (6 values)
+    │   ├── "Disabled"
+    │   ├── "Enabled"
+    │   ├── "EnabledDegraded"
+    │   ├── "MAT"
+    │   ├── "RMA"
+    │   └── "UnderMaintenance"
+    ├── Annotation: *string
+    ├── BmpConfiguration: *Object (12 properties)
+    │   ├── ExportPolicy: *Enum (4 values)
+    │   │   ├── "All"
+    │   │   ├── "LocalRib"
+    │   │   ├── "Post-Policy"
+    │   │   └── "Pre-Policy"
+    │   ├── ExportPolicyConfiguration: *Object (1 property)
+    │   │   └── ExportPolicies: Enum (4 values)[]
+    │   │       ├── "All"
+    │   │       ├── "LocalRib"
+    │   │       ├── "Post-Policy"
+    │   │       └── "Pre-Policy"
+    │   ├── MonitoredAddressFamilies: Enum (5 values)[]
+    │   │   ├── "All"
+    │   │   ├── "ipv4Unicast"
+    │   │   ├── "ipv6Unicast"
+    │   │   ├── "vpnIpv4"
+    │   │   └── "vpnIpv6"
+    │   ├── MonitoredNetworks: string[]
+    │   ├── ScopeResourceId: *string
+    │   ├── StationConfigurationState: *Enum (2 values)
+    │   │   ├── "Disabled"
+    │   │   └── "Enabled"
+    │   ├── StationConnectionMode: *Enum (2 values)
+    │   │   ├── "Active"
+    │   │   └── "Passive"
+    │   ├── StationConnectionProperties: *Object (3 properties)
+    │   │   ├── KeepaliveIdleTime: *int
+    │   │   ├── ProbeCount: *int
+    │   │   └── ProbeInterval: *int
+    │   ├── StationIp: *string
+    │   ├── StationName: *string
+    │   ├── StationNetwork: *string
+    │   └── StationPort: *int
+    ├── Conditions: conditions.Condition[]
+    ├── ConfigurationState: *Enum (13 values)
+    │   ├── "Accepted"
+    │   ├── "DeferredControl"
+    │   ├── "Deprovisioned"
+    │   ├── "Deprovisioning"
+    │   ├── "ErrorDeprovisioning"
+    │   ├── "ErrorProvisioning"
+    │   ├── "Failed"
+    │   ├── "PendingAdministrativeUpdate"
+    │   ├── "PendingCommit"
+    │   ├── "Provisioned"
+    │   ├── "Provisioning"
+    │   ├── "Rejected"
+    │   └── "Succeeded"
+    ├── Id: *string
+    ├── LastOperation: *Object (1 property)
+    │   └── Details: *string
+    ├── Location: *string
+    ├── Name: *string
+    ├── ProvisioningState: *Enum (6 values)
+    │   ├── "Accepted"
+    │   ├── "Canceled"
+    │   ├── "Deleting"
+    │   ├── "Failed"
+    │   ├── "Succeeded"
+    │   └── "Updating"
+    ├── SystemData: *Object (6 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *Enum (4 values)
+    │   │   ├── "Application"
+    │   │   ├── "Key"
+    │   │   ├── "ManagedIdentity"
+    │   │   └── "User"
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   └── LastModifiedByType: *Enum (4 values)
+    │       ├── "Application"
+    │       ├── "Key"
+    │       ├── "ManagedIdentity"
+    │       └── "User"
+    ├── Tags: map[string]string
+    └── Type: *string
+
+NetworkPacketBroker: Resource
+├── Owner: resources/vv20191001.ResourceGroup
+├── Spec: Object (7 properties)
+│   ├── AzureName: Validated<string> (1 rule)
+│   │   └── Rule 0: Pattern: "^[a-zA-Z]{1}[a-zA-Z0-9-_]{2,127}$"
+│   ├── Identity: *Object (2 properties)
+│   │   ├── Type: *Enum (4 values)
+│   │   │   ├── "None"
+│   │   │   ├── "SystemAssigned"
+│   │   │   ├── "SystemAssigned,UserAssigned"
+│   │   │   └── "UserAssigned"
+│   │   └── UserAssignedIdentities: Object (1 property)[]
+│   │       └── Reference: genruntime.ResourceReference
+│   ├── Location: *string
+│   ├── NetworkFabricReference: *genruntime.ResourceReference
+│   ├── OperatorSpec: *Object (2 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── Owner: *genruntime.KnownResourceReference
+│   └── Tags: map[string]string
+└── Status: Object (16 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── ConfigurationState: *Enum (13 values)
+    │   ├── "Accepted"
+    │   ├── "DeferredControl"
+    │   ├── "Deprovisioned"
+    │   ├── "Deprovisioning"
+    │   ├── "ErrorDeprovisioning"
+    │   ├── "ErrorProvisioning"
+    │   ├── "Failed"
+    │   ├── "PendingAdministrativeUpdate"
+    │   ├── "PendingCommit"
+    │   ├── "Provisioned"
+    │   ├── "Provisioning"
+    │   ├── "Rejected"
+    │   └── "Succeeded"
+    ├── Id: *string
+    ├── Identity: *Object (4 properties)
+    │   ├── PrincipalId: *string
+    │   ├── TenantId: *string
+    │   ├── Type: *Enum (4 values)
+    │   │   ├── "None"
+    │   │   ├── "SystemAssigned"
+    │   │   ├── "SystemAssigned,UserAssigned"
+    │   │   └── "UserAssigned"
+    │   └── UserAssignedIdentities: map[string]Object (2 properties)
+    │       ├── ClientId: *string
+    │       └── PrincipalId: *string
+    ├── LastOperation: *Object (1 property)
+    │   └── Details: *string
+    ├── Location: *string
+    ├── Name: *string
+    ├── NeighborGroupIds: string[]
+    ├── NetworkDeviceIds: string[]
+    ├── NetworkFabricId: *string
+    ├── NetworkTapIds: string[]
+    ├── ProvisioningState: *Enum (6 values)
+    │   ├── "Accepted"
+    │   ├── "Canceled"
+    │   ├── "Deleting"
+    │   ├── "Failed"
+    │   ├── "Succeeded"
+    │   └── "Updating"
+    ├── SourceInterfaceIds: string[]
+    ├── SystemData: *Object (6 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *Enum (4 values)
+    │   │   ├── "Application"
+    │   │   ├── "Key"
+    │   │   ├── "ManagedIdentity"
+    │   │   └── "User"
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   └── LastModifiedByType: *Enum (4 values)
+    │       ├── "Application"
+    │       ├── "Key"
+    │       ├── "ManagedIdentity"
+    │       └── "User"
+    ├── Tags: map[string]string
+    └── Type: *string
+
+NetworkRack: Resource
+├── Owner: resources/vv20191001.ResourceGroup
+├── Spec: Object (8 properties)
+│   ├── Annotation: *string
+│   ├── AzureName: Validated<string> (1 rule)
+│   │   └── Rule 0: Pattern: "^[a-zA-Z]{1}[a-zA-Z0-9-_]{2,127}$"
+│   ├── Location: *string
+│   ├── NetworkFabricReference: *genruntime.ResourceReference
+│   ├── NetworkRackType: *Enum (3 values)
+│   │   ├── "Aggregate"
+│   │   ├── "Combined"
+│   │   └── "Compute"
+│   ├── OperatorSpec: *Object (2 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── Owner: *genruntime.KnownResourceReference
+│   └── Tags: map[string]string
+└── Status: Object (14 properties)
+    ├── Annotation: *string
+    ├── Conditions: conditions.Condition[]
+    ├── ConfigurationState: *Enum (13 values)
+    │   ├── "Accepted"
+    │   ├── "DeferredControl"
+    │   ├── "Deprovisioned"
+    │   ├── "Deprovisioning"
+    │   ├── "ErrorDeprovisioning"
+    │   ├── "ErrorProvisioning"
+    │   ├── "Failed"
+    │   ├── "PendingAdministrativeUpdate"
+    │   ├── "PendingCommit"
+    │   ├── "Provisioned"
+    │   ├── "Provisioning"
+    │   ├── "Rejected"
+    │   └── "Succeeded"
+    ├── Id: *string
+    ├── LastOperation: *Object (1 property)
+    │   └── Details: *string
+    ├── Location: *string
+    ├── Name: *string
+    ├── NetworkDevices: string[]
+    ├── NetworkFabricId: *string
+    ├── NetworkRackType: *Enum (3 values)
+    │   ├── "Aggregate"
+    │   ├── "Combined"
+    │   └── "Compute"
+    ├── ProvisioningState: *Enum (6 values)
+    │   ├── "Accepted"
+    │   ├── "Canceled"
+    │   ├── "Deleting"
+    │   ├── "Failed"
+    │   ├── "Succeeded"
+    │   └── "Updating"
+    ├── SystemData: *Object (6 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *Enum (4 values)
+    │   │   ├── "Application"
+    │   │   ├── "Key"
+    │   │   ├── "ManagedIdentity"
+    │   │   └── "User"
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   └── LastModifiedByType: *Enum (4 values)
+    │       ├── "Application"
+    │       ├── "Key"
+    │       ├── "ManagedIdentity"
+    │       └── "User"
+    ├── Tags: map[string]string
+    └── Type: *string
+
+NetworkTap: Resource
+├── Owner: resources/vv20191001.ResourceGroup
+├── Spec: Object (10 properties)
+│   ├── Annotation: *string
+│   ├── AzureName: Validated<string> (1 rule)
+│   │   └── Rule 0: Pattern: "^[a-zA-Z]{1}[a-zA-Z0-9-_]{2,127}$"
+│   ├── Destinations: Object (5 properties)[]
+│   │   ├── DestinationReference: *genruntime.ResourceReference
+│   │   ├── DestinationTapRuleReference: *genruntime.ResourceReference
+│   │   ├── DestinationType: *Enum (2 values)
+│   │   │   ├── "Direct"
+│   │   │   └── "IsolationDomain"
+│   │   ├── IsolationDomainProperties: *Object (2 properties)
+│   │   │   ├── Encapsulation: *Enum (2 values)
+│   │   │   │   ├── "GRE"
+│   │   │   │   └── "None"
+│   │   │   └── NeighborGroupReferences: genruntime.ResourceReference[]
+│   │   └── Name: Validated<*string> (1 rule)
+│   │       └── Rule 0: MinLength: 1
+│   ├── Identity: *Object (2 properties)
+│   │   ├── Type: *Enum (4 values)
+│   │   │   ├── "None"
+│   │   │   ├── "SystemAssigned"
+│   │   │   ├── "SystemAssigned,UserAssigned"
+│   │   │   └── "UserAssigned"
+│   │   └── UserAssignedIdentities: Object (1 property)[]
+│   │       └── Reference: genruntime.ResourceReference
+│   ├── Location: *string
+│   ├── NetworkPacketBrokerReference: *genruntime.ResourceReference
+│   ├── OperatorSpec: *Object (2 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── PollingType: *Enum (2 values)
+│   │   ├── "Pull"
+│   │   └── "Push"
+│   └── Tags: map[string]string
+└── Status: Object (18 properties)
+    ├── AdministrativeState: *Enum (6 values)
+    │   ├── "Disabled"
+    │   ├── "Enabled"
+    │   ├── "EnabledDegraded"
+    │   ├── "MAT"
+    │   ├── "RMA"
+    │   └── "UnderMaintenance"
+    ├── Annotation: *string
+    ├── Conditions: conditions.Condition[]
+    ├── ConfigurationState: *Enum (13 values)
+    │   ├── "Accepted"
+    │   ├── "DeferredControl"
+    │   ├── "Deprovisioned"
+    │   ├── "Deprovisioning"
+    │   ├── "ErrorDeprovisioning"
+    │   ├── "ErrorProvisioning"
+    │   ├── "Failed"
+    │   ├── "PendingAdministrativeUpdate"
+    │   ├── "PendingCommit"
+    │   ├── "Provisioned"
+    │   ├── "Provisioning"
+    │   ├── "Rejected"
+    │   └── "Succeeded"
+    ├── Destinations: Object (5 properties)[]
+    │   ├── DestinationId: *string
+    │   ├── DestinationTapRuleId: *string
+    │   ├── DestinationType: *Enum (2 values)
+    │   │   ├── "Direct"
+    │   │   └── "IsolationDomain"
+    │   ├── IsolationDomainProperties: *Object (2 properties)
+    │   │   ├── Encapsulation: *Enum (2 values)
+    │   │   │   ├── "GRE"
+    │   │   │   └── "None"
+    │   │   └── NeighborGroupIds: string[]
+    │   └── Name: *string
+    ├── Id: *string
+    ├── Identity: *Object (4 properties)
+    │   ├── PrincipalId: *string
+    │   ├── TenantId: *string
+    │   ├── Type: *Enum (4 values)
+    │   │   ├── "None"
+    │   │   ├── "SystemAssigned"
+    │   │   ├── "SystemAssigned,UserAssigned"
+    │   │   └── "UserAssigned"
+    │   └── UserAssignedIdentities: map[string]Object (2 properties)
+    │       ├── ClientId: *string
+    │       └── PrincipalId: *string
+    ├── LastOperation: *Object (1 property)
+    │   └── Details: *string
+    ├── Location: *string
+    ├── Name: *string
+    ├── NetworkFabricIds: string[]
+    ├── NetworkPacketBrokerId: *string
+    ├── PollingType: *Enum (2 values)
+    │   ├── "Pull"
+    │   └── "Push"
+    ├── ProvisioningState: *Enum (6 values)
+    │   ├── "Accepted"
+    │   ├── "Canceled"
+    │   ├── "Deleting"
+    │   ├── "Failed"
+    │   ├── "Succeeded"
+    │   └── "Updating"
+    ├── SourceTapRuleId: *string
+    ├── SystemData: *Object (6 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *Enum (4 values)
+    │   │   ├── "Application"
+    │   │   ├── "Key"
+    │   │   ├── "ManagedIdentity"
+    │   │   └── "User"
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   └── LastModifiedByType: *Enum (4 values)
+    │       ├── "Application"
+    │       ├── "Key"
+    │       ├── "ManagedIdentity"
+    │       └── "User"
+    ├── Tags: map[string]string
+    └── Type: *string
+
+NetworkTapRule: Resource
+├── Owner: resources/vv20191001.ResourceGroup
+├── Spec: Object (15 properties)
+│   ├── Annotation: *string
+│   ├── AzureName: Validated<string> (1 rule)
+│   │   └── Rule 0: Pattern: "^[a-zA-Z]{1}[a-zA-Z0-9-_]{2,127}$"
+│   ├── ConfigurationType: *Enum (2 values)
+│   │   ├── "File"
+│   │   └── "Inline"
+│   ├── DynamicMatchConfigurations: Validated<Object (3 properties)[]> (1 rule)
+│   │   ├── IpGroups: Object (3 properties)[]
+│   │   │   ├── IpAddressType: *Enum (2 values)
+│   │   │   │   ├── "IPv4"
+│   │   │   │   └── "IPv6"
+│   │   │   ├── IpPrefixes: string[]
+│   │   │   └── Name: Validated<*string> (1 rule)
+│   │   │       └── Rule 0: MinLength: 1
+│   │   ├── PortGroups: Object (2 properties)[]
+│   │   │   ├── Name: Validated<*string> (1 rule)
+│   │   │   │   └── Rule 0: MinLength: 1
+│   │   │   └── Ports: string[]
+│   │   ├── VlanGroups: Object (2 properties)[]
+│   │   │   ├── Name: Validated<*string> (1 rule)
+│   │   │   │   └── Rule 0: MinLength: 1
+│   │   │   └── Vlans: string[]
+│   │   └── Rule 0: MinItems: 1
+│   ├── GlobalNetworkTapRuleActions: *Object (2 properties)
+│   │   ├── EnableCount: *Enum (2 values)
+│   │   │   ├── "False"
+│   │   │   └── "True"
+│   │   └── Truncate: Validated<*string> (1 rule)
+│   │       └── Rule 0: MinLength: 1
+│   ├── Identity: *Object (2 properties)
+│   │   ├── Type: *Enum (4 values)
+│   │   │   ├── "None"
+│   │   │   ├── "SystemAssigned"
+│   │   │   ├── "SystemAssigned,UserAssigned"
+│   │   │   └── "UserAssigned"
+│   │   └── UserAssignedIdentities: Object (1 property)[]
+│   │       └── Reference: genruntime.ResourceReference
+│   ├── IdentitySelector: *Object (2 properties)
+│   │   ├── IdentityType: *Enum (2 values)
+│   │   │   ├── "SystemAssignedIdentity"
+│   │   │   └── "UserAssignedIdentity"
+│   │   └── UserAssignedIdentityResourceReference: *genruntime.ResourceReference
+│   ├── Location: *string
+│   ├── MatchConfigurations: Validated<Object (5 properties)[]> (1 rule)
+│   │   ├── Actions: Object (5 properties)[]
+│   │   │   ├── DestinationReference: *genruntime.ResourceReference
+│   │   │   ├── IsTimestampEnabled: *Enum (2 values)
+│   │   │   │   ├── "False"
+│   │   │   │   └── "True"
+│   │   │   ├── MatchConfigurationName: Validated<*string> (1 rule)
+│   │   │   │   └── Rule 0: MinLength: 1
+│   │   │   ├── Truncate: Validated<*string> (1 rule)
+│   │   │   │   └── Rule 0: MinLength: 1
+│   │   │   └── Type: *Enum (7 values)
+│   │   │       ├── "Count"
+│   │   │       ├── "Drop"
+│   │   │       ├── "Goto"
+│   │   │       ├── "Log"
+│   │   │       ├── "Mirror"
+│   │   │       ├── "Redirect"
+│   │   │       └── "Replicate"
+│   │   ├── IpAddressType: *Enum (2 values)
+│   │   │   ├── "IPv4"
+│   │   │   └── "IPv6"
+│   │   ├── MatchConditions: Object (5 properties)[]
+│   │   │   ├── EncapsulationType: *Enum (2 values)
+│   │   │   │   ├── "GTPv1"
+│   │   │   │   └── "None"
+│   │   │   ├── IpCondition: *Object (4 properties)
+│   │   │   │   ├── IpGroupNames: Validated<string[]> (1 rule)
+│   │   │   │   │   └── Rule 0: MinItems: 1
+│   │   │   │   ├── IpPrefixValues: Validated<string[]> (1 rule)
+│   │   │   │   │   └── Rule 0: MinItems: 1
+│   │   │   │   ├── PrefixType: *Enum (2 values)
+│   │   │   │   │   ├── "LongestPrefix"
+│   │   │   │   │   └── "Prefix"
+│   │   │   │   └── Type: *Enum (3 values)
+│   │   │   │       ├── "Bidirectional"
+│   │   │   │       ├── "DestinationIP"
+│   │   │   │       └── "SourceIP"
+│   │   │   ├── PortCondition: *Object (4 properties)
+│   │   │   │   ├── Layer4Protocol: *Enum (3 values)
+│   │   │   │   │   ├── "SCTP"
+│   │   │   │   │   ├── "TCP"
+│   │   │   │   │   └── "UDP"
+│   │   │   │   ├── PortGroupNames: string[]
+│   │   │   │   ├── PortType: *Enum (3 values)
+│   │   │   │   │   ├── "Bidirectional"
+│   │   │   │   │   ├── "DestinationPort"
+│   │   │   │   │   └── "SourcePort"
+│   │   │   │   └── Ports: string[]
+│   │   │   ├── ProtocolTypes: Validated<string[]> (1 rule)
+│   │   │   │   └── Rule 0: MinItems: 1
+│   │   │   └── VlanMatchCondition: *Object (3 properties)
+│   │   │       ├── InnerVlans: Validated<string[]> (1 rule)
+│   │   │       │   └── Rule 0: MinItems: 1
+│   │   │       ├── VlanGroupNames: Validated<string[]> (1 rule)
+│   │   │       │   └── Rule 0: MinItems: 1
+│   │   │       └── Vlans: Validated<string[]> (1 rule)
+│   │   │           └── Rule 0: MinItems: 1
+│   │   ├── MatchConfigurationName: Validated<*string> (1 rule)
+│   │   │   └── Rule 0: MinLength: 1
+│   │   ├── SequenceNumber: Validated<*int> (2 rules)
+│   │   │   ├── Rule 0: Maximum: 4294967295
+│   │   │   └── Rule 1: Minimum: 1
+│   │   └── Rule 0: MinItems: 1
+│   ├── OperatorSpec: *Object (2 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── PollingIntervalInSeconds: *int
+│   ├── Tags: map[string]string
+│   ├── TapRulesUrl: Validated<*string> (1 rule)
+│   │   └── Rule 0: Pattern: "^[a-zA-Z][a-zA-Z0-9+-.]*:[^\\s]*$"
+│   └── TapRulesUrlFromSecret: *genruntime.SecretReference
+└── Status: Object (23 properties)
+    ├── AdministrativeState: *Enum (6 values)
+    │   ├── "Disabled"
+    │   ├── "Enabled"
+    │   ├── "EnabledDegraded"
+    │   ├── "MAT"
+    │   ├── "RMA"
+    │   └── "UnderMaintenance"
+    ├── Annotation: *string
+    ├── Conditions: conditions.Condition[]
+    ├── ConfigurationState: *Enum (13 values)
+    │   ├── "Accepted"
+    │   ├── "DeferredControl"
+    │   ├── "Deprovisioned"
+    │   ├── "Deprovisioning"
+    │   ├── "ErrorDeprovisioning"
+    │   ├── "ErrorProvisioning"
+    │   ├── "Failed"
+    │   ├── "PendingAdministrativeUpdate"
+    │   ├── "PendingCommit"
+    │   ├── "Provisioned"
+    │   ├── "Provisioning"
+    │   ├── "Rejected"
+    │   └── "Succeeded"
+    ├── ConfigurationType: *Enum (2 values)
+    │   ├── "File"
+    │   └── "Inline"
+    ├── DynamicMatchConfigurations: Object (3 properties)[]
+    │   ├── IpGroups: Object (3 properties)[]
+    │   │   ├── IpAddressType: *Enum (2 values)
+    │   │   │   ├── "IPv4"
+    │   │   │   └── "IPv6"
+    │   │   ├── IpPrefixes: string[]
+    │   │   └── Name: Validated<*string> (1 rule)
+    │   │       └── Rule 0: MinLength: 1
+    │   ├── PortGroups: Object (2 properties)[]
+    │   │   ├── Name: Validated<*string> (1 rule)
+    │   │   │   └── Rule 0: MinLength: 1
+    │   │   └── Ports: string[]
+    │   └── VlanGroups: Object (2 properties)[]
+    │       ├── Name: Validated<*string> (1 rule)
+    │       │   └── Rule 0: MinLength: 1
+    │       └── Vlans: string[]
+    ├── GlobalNetworkTapRuleActions: *Object (2 properties)
+    │   ├── EnableCount: *Enum (2 values)
+    │   │   ├── "False"
+    │   │   └── "True"
+    │   └── Truncate: *string
+    ├── Id: *string
+    ├── Identity: *Object (4 properties)
+    │   ├── PrincipalId: *string
+    │   ├── TenantId: *string
+    │   ├── Type: *Enum (4 values)
+    │   │   ├── "None"
+    │   │   ├── "SystemAssigned"
+    │   │   ├── "SystemAssigned,UserAssigned"
+    │   │   └── "UserAssigned"
+    │   └── UserAssignedIdentities: map[string]Object (2 properties)
+    │       ├── ClientId: *string
+    │       └── PrincipalId: *string
+    ├── IdentitySelector: *Object (2 properties)
+    │   ├── IdentityType: *Enum (2 values)
+    │   │   ├── "SystemAssignedIdentity"
+    │   │   └── "UserAssignedIdentity"
+    │   └── UserAssignedIdentityResourceId: *string
+    ├── LastOperation: *Object (1 property)
+    │   └── Details: *string
+    ├── LastSyncedTime: *string
+    ├── Location: *string
+    ├── MatchConfigurations: Object (5 properties)[]
+    │   ├── Actions: Object (5 properties)[]
+    │   │   ├── DestinationId: *string
+    │   │   ├── IsTimestampEnabled: *Enum (2 values)
+    │   │   │   ├── "False"
+    │   │   │   └── "True"
+    │   │   ├── MatchConfigurationName: Validated<*string> (1 rule)
+    │   │   │   └── Rule 0: MinLength: 1
+    │   │   ├── Truncate: Validated<*string> (1 rule)
+    │   │   │   └── Rule 0: MinLength: 1
+    │   │   └── Type: *Enum (7 values)
+    │   │       ├── "Count"
+    │   │       ├── "Drop"
+    │   │       ├── "Goto"
+    │   │       ├── "Log"
+    │   │       ├── "Mirror"
+    │   │       ├── "Redirect"
+    │   │       └── "Replicate"
+    │   ├── IpAddressType: *Enum (2 values)
+    │   │   ├── "IPv4"
+    │   │   └── "IPv6"
+    │   ├── MatchConditions: Object (5 properties)[]
+    │   │   ├── EncapsulationType: *Enum (2 values)
+    │   │   │   ├── "GTPv1"
+    │   │   │   └── "None"
+    │   │   ├── IpCondition: *Object (4 properties)
+    │   │   │   ├── IpGroupNames: Validated<string[]> (1 rule)
+    │   │   │   │   └── Rule 0: MinItems: 1
+    │   │   │   ├── IpPrefixValues: Validated<string[]> (1 rule)
+    │   │   │   │   └── Rule 0: MinItems: 1
+    │   │   │   ├── PrefixType: *Enum (2 values)
+    │   │   │   │   ├── "LongestPrefix"
+    │   │   │   │   └── "Prefix"
+    │   │   │   └── Type: *Enum (3 values)
+    │   │   │       ├── "Bidirectional"
+    │   │   │       ├── "DestinationIP"
+    │   │   │       └── "SourceIP"
+    │   │   ├── PortCondition: *Object (4 properties)
+    │   │   │   ├── Layer4Protocol: *Enum (3 values)
+    │   │   │   │   ├── "SCTP"
+    │   │   │   │   ├── "TCP"
+    │   │   │   │   └── "UDP"
+    │   │   │   ├── PortGroupNames: string[]
+    │   │   │   ├── PortType: *Enum (3 values)
+    │   │   │   │   ├── "Bidirectional"
+    │   │   │   │   ├── "DestinationPort"
+    │   │   │   │   └── "SourcePort"
+    │   │   │   └── Ports: string[]
+    │   │   ├── ProtocolTypes: Validated<string[]> (1 rule)
+    │   │   │   └── Rule 0: MinItems: 1
+    │   │   └── VlanMatchCondition: *Object (3 properties)
+    │   │       ├── InnerVlans: Validated<string[]> (1 rule)
+    │   │       │   └── Rule 0: MinItems: 1
+    │   │       ├── VlanGroupNames: Validated<string[]> (1 rule)
+    │   │       │   └── Rule 0: MinItems: 1
+    │   │       └── Vlans: Validated<string[]> (1 rule)
+    │   │           └── Rule 0: MinItems: 1
+    │   ├── MatchConfigurationName: Validated<*string> (1 rule)
+    │   │   └── Rule 0: MinLength: 1
+    │   └── SequenceNumber: Validated<*int> (2 rules)
+    │       ├── Rule 0: Maximum: 4294967295
+    │       └── Rule 1: Minimum: 1
+    ├── Name: *string
+    ├── NetworkFabricIds: string[]
+    ├── NetworkTapId: *string
+    ├── NetworkTapIds: string[]
+    ├── PollingIntervalInSeconds: *int
+    ├── ProvisioningState: *Enum (6 values)
+    │   ├── "Accepted"
+    │   ├── "Canceled"
+    │   ├── "Deleting"
+    │   ├── "Failed"
+    │   ├── "Succeeded"
+    │   └── "Updating"
+    ├── SystemData: *Object (6 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *Enum (4 values)
+    │   │   ├── "Application"
+    │   │   ├── "Key"
+    │   │   ├── "ManagedIdentity"
+    │   │   └── "User"
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   └── LastModifiedByType: *Enum (4 values)
+    │       ├── "Application"
+    │       ├── "Key"
+    │       ├── "ManagedIdentity"
+    │       └── "User"
+    ├── Tags: map[string]string
+    └── Type: *string
+
 RoutePolicy: Resource
 ├── Owner: resources/vv20191001.ResourceGroup
 ├── Spec: Object (10 properties)

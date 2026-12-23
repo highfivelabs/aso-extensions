@@ -5517,6 +5517,82 @@ func getKnownStorageTypes() []*registration.StorageType {
 	result = append(result, &registration.StorageType{Obj: new(managednetworkfabric_v20250715.L3IsolationDomainsExternalNetwork)})
 	result = append(result, &registration.StorageType{Obj: new(managednetworkfabric_v20250715.L3IsolationDomainsInternalNetwork)})
 	result = append(result, &registration.StorageType{Obj: new(managednetworkfabric_v20250715.NeighborGroup)})
+	result = append(result, &registration.StorageType{Obj: new(managednetworkfabric_v20250715.NetworkBootstrapDevice)})
+	result = append(result, &registration.StorageType{Obj: new(managednetworkfabric_v20250715.NetworkBootstrapDevicesNetworkBootstrapInterface)})
+	result = append(result, &registration.StorageType{Obj: new(managednetworkfabric_v20250715.NetworkDevice)})
+	result = append(result, &registration.StorageType{Obj: new(managednetworkfabric_v20250715.NetworkDevicesNetworkInterface)})
+	result = append(result, &registration.StorageType{
+		Obj: new(managednetworkfabric_v20250715.NetworkFabric),
+		Indexes: []registration.Index{
+			{
+				Key:  ".spec.authorizedTransceiver.keyFromSecret",
+				Func: indexManagednetworkfabricNetworkFabricKeyFromSecret,
+			},
+			{
+				Key:  ".spec.terminalServerConfiguration.password",
+				Func: indexManagednetworkfabricNetworkFabricPassword,
+			},
+		},
+		Watches: []registration.Watch{
+			{
+				Type: &v1.Secret{},
+				MakeEventHandler: watchSecretsFactory(
+					[]string{
+						".spec.authorizedTransceiver.keyFromSecret",
+						".spec.terminalServerConfiguration.password",
+					},
+					&managednetworkfabric_v20250715.NetworkFabricList{}),
+			},
+		},
+	})
+	result = append(result, &registration.StorageType{
+		Obj: new(managednetworkfabric_v20250715.NetworkFabricController),
+		Indexes: []registration.Index{
+			{
+				Key:  ".spec.infrastructureExpressRouteConnections.expressRouteAuthorizationKey",
+				Func: indexManagednetworkfabricNetworkFabricControllerInfrastructureExpressRouteConnectionsExpressRouteAuthorizationKey,
+			},
+			{
+				Key:  ".spec.workloadExpressRouteConnections.expressRouteAuthorizationKey",
+				Func: indexManagednetworkfabricNetworkFabricControllerWorkloadExpressRouteConnectionsExpressRouteAuthorizationKey,
+			},
+		},
+		Watches: []registration.Watch{
+			{
+				Type: &v1.Secret{},
+				MakeEventHandler: watchSecretsFactory(
+					[]string{
+						".spec.infrastructureExpressRouteConnections.expressRouteAuthorizationKey",
+						".spec.workloadExpressRouteConnections.expressRouteAuthorizationKey",
+					},
+					&managednetworkfabric_v20250715.NetworkFabricControllerList{}),
+			},
+		},
+	})
+	result = append(result, &registration.StorageType{Obj: new(managednetworkfabric_v20250715.NetworkFabricsNetworkToNetworkInterconnect)})
+	result = append(result, &registration.StorageType{Obj: new(managednetworkfabric_v20250715.NetworkMonitor)})
+	result = append(result, &registration.StorageType{Obj: new(managednetworkfabric_v20250715.NetworkPacketBroker)})
+	result = append(result, &registration.StorageType{Obj: new(managednetworkfabric_v20250715.NetworkRack)})
+	result = append(result, &registration.StorageType{Obj: new(managednetworkfabric_v20250715.NetworkTap)})
+	result = append(result, &registration.StorageType{
+		Obj: new(managednetworkfabric_v20250715.NetworkTapRule),
+		Indexes: []registration.Index{
+			{
+				Key:  ".spec.tapRulesUrlFromSecret",
+				Func: indexManagednetworkfabricNetworkTapRuleTapRulesUrlFromSecret,
+			},
+		},
+		Watches: []registration.Watch{
+			{
+				Type: &v1.Secret{},
+				MakeEventHandler: watchSecretsFactory(
+					[]string{
+						".spec.tapRulesUrlFromSecret",
+					},
+					&managednetworkfabric_v20250715.NetworkTapRuleList{}),
+			},
+		},
+	})
 	result = append(result, &registration.StorageType{Obj: new(managednetworkfabric_v20250715.RoutePolicy)})
 	result = append(result, &registration.StorageType{Obj: new(managedservices_v20221001.RegistrationAssignment)})
 	result = append(result, &registration.StorageType{Obj: new(managedservices_v20221001.RegistrationDefinition)})
@@ -9936,6 +10012,18 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(managednetworkfabric_v20250715.L3IsolationDomainsExternalNetwork)},
 		&registration.KnownType{Obj: new(managednetworkfabric_v20250715.L3IsolationDomainsInternalNetwork)},
 		&registration.KnownType{Obj: new(managednetworkfabric_v20250715.NeighborGroup)},
+		&registration.KnownType{Obj: new(managednetworkfabric_v20250715.NetworkBootstrapDevice)},
+		&registration.KnownType{Obj: new(managednetworkfabric_v20250715.NetworkBootstrapDevicesNetworkBootstrapInterface)},
+		&registration.KnownType{Obj: new(managednetworkfabric_v20250715.NetworkDevice)},
+		&registration.KnownType{Obj: new(managednetworkfabric_v20250715.NetworkDevicesNetworkInterface)},
+		&registration.KnownType{Obj: new(managednetworkfabric_v20250715.NetworkFabric)},
+		&registration.KnownType{Obj: new(managednetworkfabric_v20250715.NetworkFabricController)},
+		&registration.KnownType{Obj: new(managednetworkfabric_v20250715.NetworkFabricsNetworkToNetworkInterconnect)},
+		&registration.KnownType{Obj: new(managednetworkfabric_v20250715.NetworkMonitor)},
+		&registration.KnownType{Obj: new(managednetworkfabric_v20250715.NetworkPacketBroker)},
+		&registration.KnownType{Obj: new(managednetworkfabric_v20250715.NetworkRack)},
+		&registration.KnownType{Obj: new(managednetworkfabric_v20250715.NetworkTap)},
+		&registration.KnownType{Obj: new(managednetworkfabric_v20250715.NetworkTapRule)},
 		&registration.KnownType{Obj: new(managednetworkfabric_v20250715.RoutePolicy)})
 	result = append(
 		result,
@@ -9950,6 +10038,18 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(managednetworkfabric_v20250715s.L3IsolationDomainsExternalNetwork)},
 		&registration.KnownType{Obj: new(managednetworkfabric_v20250715s.L3IsolationDomainsInternalNetwork)},
 		&registration.KnownType{Obj: new(managednetworkfabric_v20250715s.NeighborGroup)},
+		&registration.KnownType{Obj: new(managednetworkfabric_v20250715s.NetworkBootstrapDevice)},
+		&registration.KnownType{Obj: new(managednetworkfabric_v20250715s.NetworkBootstrapDevicesNetworkBootstrapInterface)},
+		&registration.KnownType{Obj: new(managednetworkfabric_v20250715s.NetworkDevice)},
+		&registration.KnownType{Obj: new(managednetworkfabric_v20250715s.NetworkDevicesNetworkInterface)},
+		&registration.KnownType{Obj: new(managednetworkfabric_v20250715s.NetworkFabric)},
+		&registration.KnownType{Obj: new(managednetworkfabric_v20250715s.NetworkFabricController)},
+		&registration.KnownType{Obj: new(managednetworkfabric_v20250715s.NetworkFabricsNetworkToNetworkInterconnect)},
+		&registration.KnownType{Obj: new(managednetworkfabric_v20250715s.NetworkMonitor)},
+		&registration.KnownType{Obj: new(managednetworkfabric_v20250715s.NetworkPacketBroker)},
+		&registration.KnownType{Obj: new(managednetworkfabric_v20250715s.NetworkRack)},
+		&registration.KnownType{Obj: new(managednetworkfabric_v20250715s.NetworkTap)},
+		&registration.KnownType{Obj: new(managednetworkfabric_v20250715s.NetworkTapRule)},
 		&registration.KnownType{Obj: new(managednetworkfabric_v20250715s.RoutePolicy)})
 	result = append(result, &registration.KnownType{Obj: new(managedservices_v20221001.RegistrationAssignment)}, &registration.KnownType{Obj: new(managedservices_v20221001.RegistrationDefinition)})
 	result = append(result, &registration.KnownType{Obj: new(managedservices_v20221001s.RegistrationAssignment)}, &registration.KnownType{Obj: new(managedservices_v20221001s.RegistrationDefinition)})
@@ -12295,6 +12395,18 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &managednetworkfabric_customizations.L3IsolationDomainsExternalNetworkExtension{})
 	result = append(result, &managednetworkfabric_customizations.L3IsolationDomainsInternalNetworkExtension{})
 	result = append(result, &managednetworkfabric_customizations.NeighborGroupExtension{})
+	result = append(result, &managednetworkfabric_customizations.NetworkBootstrapDeviceExtension{})
+	result = append(result, &managednetworkfabric_customizations.NetworkBootstrapDevicesNetworkBootstrapInterfaceExtension{})
+	result = append(result, &managednetworkfabric_customizations.NetworkDeviceExtension{})
+	result = append(result, &managednetworkfabric_customizations.NetworkDevicesNetworkInterfaceExtension{})
+	result = append(result, &managednetworkfabric_customizations.NetworkFabricControllerExtension{})
+	result = append(result, &managednetworkfabric_customizations.NetworkFabricExtension{})
+	result = append(result, &managednetworkfabric_customizations.NetworkFabricsNetworkToNetworkInterconnectExtension{})
+	result = append(result, &managednetworkfabric_customizations.NetworkMonitorExtension{})
+	result = append(result, &managednetworkfabric_customizations.NetworkPacketBrokerExtension{})
+	result = append(result, &managednetworkfabric_customizations.NetworkRackExtension{})
+	result = append(result, &managednetworkfabric_customizations.NetworkTapExtension{})
+	result = append(result, &managednetworkfabric_customizations.NetworkTapRuleExtension{})
 	result = append(result, &managednetworkfabric_customizations.RoutePolicyExtension{})
 	result = append(result, &managedservices_customizations.RegistrationAssignmentExtension{})
 	result = append(result, &managedservices_customizations.RegistrationDefinitionExtension{})
@@ -20878,6 +20990,80 @@ func indexManagednetworkfabricAccessControlListAclsUrlFromSecret(rawObj client.O
 		return nil
 	}
 	return obj.Spec.AclsUrlFromSecret.Index()
+}
+
+// indexManagednetworkfabricNetworkFabricControllerInfrastructureExpressRouteConnectionsExpressRouteAuthorizationKey an index function for managednetworkfabric_v20250715.NetworkFabricController .spec.infrastructureExpressRouteConnections.expressRouteAuthorizationKey
+func indexManagednetworkfabricNetworkFabricControllerInfrastructureExpressRouteConnectionsExpressRouteAuthorizationKey(rawObj client.Object) []string {
+	obj, ok := rawObj.(*managednetworkfabric_v20250715.NetworkFabricController)
+	if !ok {
+		return nil
+	}
+	var result []string
+	for _, infrastructureExpressRouteConnectionItem := range obj.Spec.InfrastructureExpressRouteConnections {
+		if infrastructureExpressRouteConnectionItem.ExpressRouteAuthorizationKey == nil {
+			continue
+		}
+		result = append(result, infrastructureExpressRouteConnectionItem.ExpressRouteAuthorizationKey.Index()...)
+	}
+	return result
+}
+
+// indexManagednetworkfabricNetworkFabricControllerWorkloadExpressRouteConnectionsExpressRouteAuthorizationKey an index function for managednetworkfabric_v20250715.NetworkFabricController .spec.workloadExpressRouteConnections.expressRouteAuthorizationKey
+func indexManagednetworkfabricNetworkFabricControllerWorkloadExpressRouteConnectionsExpressRouteAuthorizationKey(rawObj client.Object) []string {
+	obj, ok := rawObj.(*managednetworkfabric_v20250715.NetworkFabricController)
+	if !ok {
+		return nil
+	}
+	var result []string
+	for _, workloadExpressRouteConnectionItem := range obj.Spec.WorkloadExpressRouteConnections {
+		if workloadExpressRouteConnectionItem.ExpressRouteAuthorizationKey == nil {
+			continue
+		}
+		result = append(result, workloadExpressRouteConnectionItem.ExpressRouteAuthorizationKey.Index()...)
+	}
+	return result
+}
+
+// indexManagednetworkfabricNetworkFabricKeyFromSecret an index function for managednetworkfabric_v20250715.NetworkFabric .spec.authorizedTransceiver.keyFromSecret
+func indexManagednetworkfabricNetworkFabricKeyFromSecret(rawObj client.Object) []string {
+	obj, ok := rawObj.(*managednetworkfabric_v20250715.NetworkFabric)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.AuthorizedTransceiver == nil {
+		return nil
+	}
+	if obj.Spec.AuthorizedTransceiver.KeyFromSecret == nil {
+		return nil
+	}
+	return obj.Spec.AuthorizedTransceiver.KeyFromSecret.Index()
+}
+
+// indexManagednetworkfabricNetworkFabricPassword an index function for managednetworkfabric_v20250715.NetworkFabric .spec.terminalServerConfiguration.password
+func indexManagednetworkfabricNetworkFabricPassword(rawObj client.Object) []string {
+	obj, ok := rawObj.(*managednetworkfabric_v20250715.NetworkFabric)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.TerminalServerConfiguration == nil {
+		return nil
+	}
+	if obj.Spec.TerminalServerConfiguration.Password == nil {
+		return nil
+	}
+	return obj.Spec.TerminalServerConfiguration.Password.Index()
+}
+
+// indexManagednetworkfabricNetworkTapRuleTapRulesUrlFromSecret an index function for managednetworkfabric_v20250715.NetworkTapRule .spec.tapRulesUrlFromSecret
+func indexManagednetworkfabricNetworkTapRuleTapRulesUrlFromSecret(rawObj client.Object) []string {
+	obj, ok := rawObj.(*managednetworkfabric_v20250715.NetworkTapRule)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.TapRulesUrlFromSecret == nil {
+		return nil
+	}
+	return obj.Spec.TapRulesUrlFromSecret.Index()
 }
 
 // indexNetappNetAppAccountPassword an index function for netapp_v20260801.NetAppAccount .spec.activeDirectories.password

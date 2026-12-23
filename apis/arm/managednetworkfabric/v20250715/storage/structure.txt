@@ -1146,6 +1146,1242 @@ NeighborGroup: Resource
     ├── Tags: map[string]string
     └── Type: *string
 
+NetworkBootstrapDevice: Resource
+├── Owner: resources/vv20191001.ResourceGroup
+├── Spec: Object (12 properties)
+│   ├── Annotation: *string
+│   ├── AzureName: string
+│   ├── HostName: *string
+│   ├── Identity: *Object (3 properties)
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   ├── Type: *string
+│   │   └── UserAssignedIdentities: Object (2 properties)[]
+│   │       ├── PropertyBag: genruntime.PropertyBag
+│   │       └── Reference: genruntime.ResourceReference
+│   ├── Location: *string
+│   ├── NetworkDeviceSku: *string
+│   ├── OperatorSpec: *Object (3 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── OriginalVersion: string
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── PropertyBag: genruntime.PropertyBag
+│   ├── SerialNumber: *string
+│   └── Tags: map[string]string
+└── Status: Object (23 properties)
+    ├── AdministrativeState: *string
+    ├── Annotation: *string
+    ├── Conditions: conditions.Condition[]
+    ├── ConfigurationState: *string
+    ├── DhcpV4ServerIpAddress: *string
+    ├── HostName: *string
+    ├── Id: *string
+    ├── Identity: *Object (5 properties)
+    │   ├── PrincipalId: *string
+    │   ├── PropertyBag: genruntime.PropertyBag
+    │   ├── TenantId: *string
+    │   ├── Type: *string
+    │   └── UserAssignedIdentities: map[string]Object (3 properties)
+    │       ├── ClientId: *string
+    │       ├── PrincipalId: *string
+    │       └── PropertyBag: genruntime.PropertyBag
+    ├── Location: *string
+    ├── Name: *string
+    ├── NetworkDeviceSku: *string
+    ├── NetworkFabricId: *string
+    ├── PrimaryManagementIpv4Address: *string
+    ├── PrimaryManagementIpv6Address: *string
+    ├── PropertyBag: genruntime.PropertyBag
+    ├── ProvisioningState: *string
+    ├── SecondaryManagementIpv4Address: *string
+    ├── SecondaryManagementIpv6Address: *string
+    ├── SerialNumber: *string
+    ├── SystemData: *Object (7 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *string
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   ├── LastModifiedByType: *string
+    │   └── PropertyBag: genruntime.PropertyBag
+    ├── Tags: map[string]string
+    ├── Type: *string
+    └── Version: *string
+
+NetworkBootstrapDevicesNetworkBootstrapInterface: Resource
+├── Owner: managednetworkfabric/v20250715.NetworkBootstrapDevice
+├── Spec: Object (8 properties)
+│   ├── AdditionalDescription: *string
+│   ├── Annotation: *string
+│   ├── AzureName: string
+│   ├── OperatorSpec: *Object (3 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── OriginalVersion: string
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── PropertyBag: genruntime.PropertyBag
+│   └── SerialNumber: *string
+└── Status: Object (18 properties)
+    ├── AdditionalDescription: *string
+    ├── AdministrativeState: *string
+    ├── Annotation: *string
+    ├── Conditions: conditions.Condition[]
+    ├── ConfigurationState: *string
+    ├── ConnectedTo: *string
+    ├── Description: *string
+    ├── Id: *string
+    ├── InterfaceType: *string
+    ├── Ipv4Address: *string
+    ├── Ipv6Address: *string
+    ├── Name: *string
+    ├── PhysicalIdentifier: *string
+    ├── PropertyBag: genruntime.PropertyBag
+    ├── ProvisioningState: *string
+    ├── SerialNumber: *string
+    ├── SystemData: *Object (7 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *string
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   ├── LastModifiedByType: *string
+    │   └── PropertyBag: genruntime.PropertyBag
+    └── Type: *string
+
+NetworkDevice: Resource
+├── Owner: resources/vv20191001.ResourceGroup
+├── Spec: Object (13 properties)
+│   ├── Annotation: *string
+│   ├── AzureName: string
+│   ├── HostName: *string
+│   ├── Identity: *Object (3 properties)
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   ├── Type: *string
+│   │   └── UserAssignedIdentities: Object (2 properties)[]
+│   │       ├── PropertyBag: genruntime.PropertyBag
+│   │       └── Reference: genruntime.ResourceReference
+│   ├── IdentitySelector: *Object (3 properties)
+│   │   ├── IdentityType: *string
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── UserAssignedIdentityResourceReference: *genruntime.ResourceReference
+│   ├── Location: *string
+│   ├── NetworkDeviceSku: *string
+│   ├── OperatorSpec: *Object (3 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── OriginalVersion: string
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── PropertyBag: genruntime.PropertyBag
+│   ├── SerialNumber: *string
+│   └── Tags: map[string]string
+└── Status: Object (27 properties)
+    ├── AdministrativeState: *string
+    ├── Annotation: *string
+    ├── CertificateRotationStatus: Object (6 properties)[]
+    │   ├── CertificateArchiveReference: *Object (5 properties)
+    │   │   ├── CertificateName: *string
+    │   │   ├── CertificateVersion: *string
+    │   │   ├── KeyVaultId: *string
+    │   │   ├── KeyVaultUri: *string
+    │   │   └── PropertyBag: genruntime.PropertyBag
+    │   ├── CertificateType: *string
+    │   ├── ExpireTime: *string
+    │   ├── LastRotationTime: *string
+    │   ├── PropertyBag: genruntime.PropertyBag
+    │   └── SynchronizationStatus: *string
+    ├── Conditions: conditions.Condition[]
+    ├── ConfigurationState: *string
+    ├── HostName: *string
+    ├── Id: *string
+    ├── Identity: *Object (5 properties)
+    │   ├── PrincipalId: *string
+    │   ├── PropertyBag: genruntime.PropertyBag
+    │   ├── TenantId: *string
+    │   ├── Type: *string
+    │   └── UserAssignedIdentities: map[string]Object (3 properties)
+    │       ├── ClientId: *string
+    │       ├── PrincipalId: *string
+    │       └── PropertyBag: genruntime.PropertyBag
+    ├── IdentitySelector: *Object (3 properties)
+    │   ├── IdentityType: *string
+    │   ├── PropertyBag: genruntime.PropertyBag
+    │   └── UserAssignedIdentityResourceId: *string
+    ├── LastOperation: *Object (2 properties)
+    │   ├── Details: *string
+    │   └── PropertyBag: genruntime.PropertyBag
+    ├── Location: *string
+    ├── ManagementIpv4Address: *string
+    ├── ManagementIpv6Address: *string
+    ├── Name: *string
+    ├── NetworkDeviceRole: *string
+    ├── NetworkDeviceSku: *string
+    ├── NetworkFabricId: *string
+    ├── NetworkRackId: *string
+    ├── PropertyBag: genruntime.PropertyBag
+    ├── ProvisioningState: *string
+    ├── RwDeviceConfig: *string
+    ├── SecretRotationStatus: Object (5 properties)[]
+    │   ├── LastRotationTime: *string
+    │   ├── PropertyBag: genruntime.PropertyBag
+    │   ├── SecretArchiveReference: *Object (5 properties)
+    │   │   ├── KeyVaultId: *string
+    │   │   ├── KeyVaultUri: *string
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   ├── SecretName: *string
+    │   │   └── SecretVersion: *string
+    │   ├── SecretType: *string
+    │   └── SynchronizationStatus: *string
+    ├── SerialNumber: *string
+    ├── SystemData: *Object (7 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *string
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   ├── LastModifiedByType: *string
+    │   └── PropertyBag: genruntime.PropertyBag
+    ├── Tags: map[string]string
+    ├── Type: *string
+    └── Version: *string
+
+NetworkDevicesNetworkInterface: Resource
+├── Owner: managednetworkfabric/v20250715.NetworkDevice
+├── Spec: Object (8 properties)
+│   ├── AdditionalDescription: *string
+│   ├── Annotation: *string
+│   ├── AzureName: string
+│   ├── Identity: *Object (3 properties)
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   ├── Type: *string
+│   │   └── UserAssignedIdentities: Object (2 properties)[]
+│   │       ├── PropertyBag: genruntime.PropertyBag
+│   │       └── Reference: genruntime.ResourceReference
+│   ├── OperatorSpec: *Object (3 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── OriginalVersion: string
+│   ├── Owner: *genruntime.KnownResourceReference
+│   └── PropertyBag: genruntime.PropertyBag
+└── Status: Object (20 properties)
+    ├── AdditionalDescription: *string
+    ├── AdministrativeState: *string
+    ├── Annotation: *string
+    ├── Conditions: conditions.Condition[]
+    ├── ConfigurationState: *string
+    ├── ConnectedTo: *string
+    ├── Description: *string
+    ├── Id: *string
+    ├── Identity: *Object (5 properties)
+    │   ├── PrincipalId: *string
+    │   ├── PropertyBag: genruntime.PropertyBag
+    │   ├── TenantId: *string
+    │   ├── Type: *string
+    │   └── UserAssignedIdentities: map[string]Object (3 properties)
+    │       ├── ClientId: *string
+    │       ├── PrincipalId: *string
+    │       └── PropertyBag: genruntime.PropertyBag
+    ├── InterfaceType: *string
+    ├── Ipv4Address: *string
+    ├── Ipv6Address: *string
+    ├── LastOperation: *Object (2 properties)
+    │   ├── Details: *string
+    │   └── PropertyBag: genruntime.PropertyBag
+    ├── Name: *string
+    ├── NetworkFabricId: *string
+    ├── PhysicalIdentifier: *string
+    ├── PropertyBag: genruntime.PropertyBag
+    ├── ProvisioningState: *string
+    ├── SystemData: *Object (7 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *string
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   ├── LastModifiedByType: *string
+    │   └── PropertyBag: genruntime.PropertyBag
+    └── Type: *string
+
+NetworkFabric: Resource
+├── Owner: resources/vv20191001.ResourceGroup
+├── Spec: Object (28 properties)
+│   ├── Annotation: *string
+│   ├── AuthorizedTransceiver: *Object (4 properties)
+│   │   ├── Key: *string
+│   │   ├── KeyFromSecret: *genruntime.SecretReference
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── Vendor: *string
+│   ├── AzureName: string
+│   ├── ControlPlaneAclsReferences: genruntime.ResourceReference[]
+│   ├── FabricASN: *int
+│   ├── FabricVersion: *string
+│   ├── FeatureFlags: Object (3 properties)[]
+│   │   ├── FeatureFlagName: *string
+│   │   ├── FeatureFlagValue: *string
+│   │   └── PropertyBag: genruntime.PropertyBag
+│   ├── HardwareAlertThreshold: *int
+│   ├── Identity: *Object (3 properties)
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   ├── Type: *string
+│   │   └── UserAssignedIdentities: Object (2 properties)[]
+│   │       ├── PropertyBag: genruntime.PropertyBag
+│   │       └── Reference: genruntime.ResourceReference
+│   ├── Ipv4Prefix: *string
+│   ├── Ipv6Prefix: *string
+│   ├── Location: *string
+│   ├── ManagementNetworkConfiguration: *Object (3 properties)
+│   │   ├── InfrastructureVpnConfiguration: *Object (5 properties)
+│   │   │   ├── NetworkToNetworkInterconnectReference: *genruntime.ResourceReference
+│   │   │   ├── OptionAProperties: *Object (9 properties)
+│   │   │   │   ├── BfdConfiguration: *Object (3 properties)
+│   │   │   │   │   ├── IntervalInMilliSeconds: *int
+│   │   │   │   │   ├── Multiplier: *int
+│   │   │   │   │   └── PropertyBag: genruntime.PropertyBag
+│   │   │   │   ├── Mtu: *int
+│   │   │   │   ├── PeerASN: *int
+│   │   │   │   ├── PrimaryIpv4Prefix: *string
+│   │   │   │   ├── PrimaryIpv6Prefix: *string
+│   │   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   │   ├── SecondaryIpv4Prefix: *string
+│   │   │   │   ├── SecondaryIpv6Prefix: *string
+│   │   │   │   └── VlanId: *int
+│   │   │   ├── OptionBProperties: *Object (4 properties)
+│   │   │   │   ├── ExportRouteTargets: string[]
+│   │   │   │   ├── ImportRouteTargets: string[]
+│   │   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   │   └── RouteTargets: *Object (5 properties)
+│   │   │   │       ├── ExportIpv4RouteTargets: string[]
+│   │   │   │       ├── ExportIpv6RouteTargets: string[]
+│   │   │   │       ├── ImportIpv4RouteTargets: string[]
+│   │   │   │       ├── ImportIpv6RouteTargets: string[]
+│   │   │   │       └── PropertyBag: genruntime.PropertyBag
+│   │   │   ├── PeeringOption: *string
+│   │   │   └── PropertyBag: genruntime.PropertyBag
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── WorkloadVpnConfiguration: *Object (5 properties)
+│   │       ├── NetworkToNetworkInterconnectReference: *genruntime.ResourceReference
+│   │       ├── OptionAProperties: *Object (9 properties)
+│   │       │   ├── BfdConfiguration: *Object (3 properties)
+│   │       │   │   ├── IntervalInMilliSeconds: *int
+│   │       │   │   ├── Multiplier: *int
+│   │       │   │   └── PropertyBag: genruntime.PropertyBag
+│   │       │   ├── Mtu: *int
+│   │       │   ├── PeerASN: *int
+│   │       │   ├── PrimaryIpv4Prefix: *string
+│   │       │   ├── PrimaryIpv6Prefix: *string
+│   │       │   ├── PropertyBag: genruntime.PropertyBag
+│   │       │   ├── SecondaryIpv4Prefix: *string
+│   │       │   ├── SecondaryIpv6Prefix: *string
+│   │       │   └── VlanId: *int
+│   │       ├── OptionBProperties: *Object (4 properties)
+│   │       │   ├── ExportRouteTargets: string[]
+│   │       │   ├── ImportRouteTargets: string[]
+│   │       │   ├── PropertyBag: genruntime.PropertyBag
+│   │       │   └── RouteTargets: *Object (5 properties)
+│   │       │       ├── ExportIpv4RouteTargets: string[]
+│   │       │       ├── ExportIpv6RouteTargets: string[]
+│   │       │       ├── ImportIpv4RouteTargets: string[]
+│   │       │       ├── ImportIpv6RouteTargets: string[]
+│   │       │       └── PropertyBag: genruntime.PropertyBag
+│   │       ├── PeeringOption: *string
+│   │       └── PropertyBag: genruntime.PropertyBag
+│   ├── NetworkFabricControllerReference: *genruntime.ResourceReference
+│   ├── NetworkFabricSku: *string
+│   ├── OperatorSpec: *Object (3 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── OriginalVersion: string
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── PropertyBag: genruntime.PropertyBag
+│   ├── QosConfiguration: *Object (2 properties)
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── QosConfigurationState: *string
+│   ├── RackCount: *int
+│   ├── ServerCountPerRack: *int
+│   ├── StorageAccountConfiguration: *Object (3 properties)
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   ├── StorageAccountIdentity: *Object (3 properties)
+│   │   │   ├── IdentityType: *string
+│   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   └── UserAssignedIdentityResourceReference: *genruntime.ResourceReference
+│   │   └── StorageAccountReference: *genruntime.ResourceReference
+│   ├── StorageArrayCount: *int
+│   ├── Tags: map[string]string
+│   ├── TerminalServerConfiguration: *Object (8 properties)
+│   │   ├── Password: *genruntime.SecretReference
+│   │   ├── PrimaryIpv4Prefix: *string
+│   │   ├── PrimaryIpv6Prefix: *string
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   ├── SecondaryIpv4Prefix: *string
+│   │   ├── SecondaryIpv6Prefix: *string
+│   │   ├── SerialNumber: *string
+│   │   └── Username: *string
+│   ├── TrustedIpPrefixesReferences: genruntime.ResourceReference[]
+│   └── UniqueRdConfiguration: *Object (3 properties)
+│       ├── NniDerivedUniqueRdConfigurationState: *string
+│       ├── PropertyBag: genruntime.PropertyBag
+│       └── UniqueRdConfigurationState: *string
+└── Status: Object (40 properties)
+    ├── ActiveCommitBatches: string[]
+    ├── AdministrativeState: *string
+    ├── Annotation: *string
+    ├── AuthorizedTransceiver: *Object (2 properties)
+    │   ├── PropertyBag: genruntime.PropertyBag
+    │   └── Vendor: *string
+    ├── Conditions: conditions.Condition[]
+    ├── ConfigurationState: *string
+    ├── ControlPlaneAcls: string[]
+    ├── FabricASN: *int
+    ├── FabricLocks: Object (3 properties)[]
+    │   ├── LockState: *string
+    │   ├── LockType: *string
+    │   └── PropertyBag: genruntime.PropertyBag
+    ├── FabricVersion: *string
+    ├── FeatureFlags: Object (3 properties)[]
+    │   ├── FeatureFlagName: *string
+    │   ├── FeatureFlagValue: *string
+    │   └── PropertyBag: genruntime.PropertyBag
+    ├── HardwareAlertThreshold: *int
+    ├── Id: *string
+    ├── Identity: *Object (5 properties)
+    │   ├── PrincipalId: *string
+    │   ├── PropertyBag: genruntime.PropertyBag
+    │   ├── TenantId: *string
+    │   ├── Type: *string
+    │   └── UserAssignedIdentities: map[string]Object (3 properties)
+    │       ├── ClientId: *string
+    │       ├── PrincipalId: *string
+    │       └── PropertyBag: genruntime.PropertyBag
+    ├── Ipv4Prefix: *string
+    ├── Ipv6Prefix: *string
+    ├── L2IsolationDomains: string[]
+    ├── L3IsolationDomains: string[]
+    ├── LastOperation: *Object (2 properties)
+    │   ├── Details: *string
+    │   └── PropertyBag: genruntime.PropertyBag
+    ├── Location: *string
+    ├── ManagementNetworkConfiguration: *Object (3 properties)
+    │   ├── InfrastructureVpnConfiguration: *Object (6 properties)
+    │   │   ├── AdministrativeState: *string
+    │   │   ├── NetworkToNetworkInterconnectId: *string
+    │   │   ├── OptionAProperties: *Object (9 properties)
+    │   │   │   ├── BfdConfiguration: *Object (4 properties)
+    │   │   │   │   ├── AdministrativeState: *string
+    │   │   │   │   ├── IntervalInMilliSeconds: *int
+    │   │   │   │   ├── Multiplier: *int
+    │   │   │   │   └── PropertyBag: genruntime.PropertyBag
+    │   │   │   ├── Mtu: *int
+    │   │   │   ├── PeerASN: *int
+    │   │   │   ├── PrimaryIpv4Prefix: *string
+    │   │   │   ├── PrimaryIpv6Prefix: *string
+    │   │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   │   ├── SecondaryIpv4Prefix: *string
+    │   │   │   ├── SecondaryIpv6Prefix: *string
+    │   │   │   └── VlanId: *int
+    │   │   ├── OptionBProperties: *Object (4 properties)
+    │   │   │   ├── ExportRouteTargets: string[]
+    │   │   │   ├── ImportRouteTargets: string[]
+    │   │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   │   └── RouteTargets: *Object (5 properties)
+    │   │   │       ├── ExportIpv4RouteTargets: string[]
+    │   │   │       ├── ExportIpv6RouteTargets: string[]
+    │   │   │       ├── ImportIpv4RouteTargets: string[]
+    │   │   │       ├── ImportIpv6RouteTargets: string[]
+    │   │   │       └── PropertyBag: genruntime.PropertyBag
+    │   │   ├── PeeringOption: *string
+    │   │   └── PropertyBag: genruntime.PropertyBag
+    │   ├── PropertyBag: genruntime.PropertyBag
+    │   └── WorkloadVpnConfiguration: *Object (6 properties)
+    │       ├── AdministrativeState: *string
+    │       ├── NetworkToNetworkInterconnectId: *string
+    │       ├── OptionAProperties: *Object (9 properties)
+    │       │   ├── BfdConfiguration: *Object (4 properties)
+    │       │   │   ├── AdministrativeState: *string
+    │       │   │   ├── IntervalInMilliSeconds: *int
+    │       │   │   ├── Multiplier: *int
+    │       │   │   └── PropertyBag: genruntime.PropertyBag
+    │       │   ├── Mtu: *int
+    │       │   ├── PeerASN: *int
+    │       │   ├── PrimaryIpv4Prefix: *string
+    │       │   ├── PrimaryIpv6Prefix: *string
+    │       │   ├── PropertyBag: genruntime.PropertyBag
+    │       │   ├── SecondaryIpv4Prefix: *string
+    │       │   ├── SecondaryIpv6Prefix: *string
+    │       │   └── VlanId: *int
+    │       ├── OptionBProperties: *Object (4 properties)
+    │       │   ├── ExportRouteTargets: string[]
+    │       │   ├── ImportRouteTargets: string[]
+    │       │   ├── PropertyBag: genruntime.PropertyBag
+    │       │   └── RouteTargets: *Object (5 properties)
+    │       │       ├── ExportIpv4RouteTargets: string[]
+    │       │       ├── ExportIpv6RouteTargets: string[]
+    │       │       ├── ImportIpv4RouteTargets: string[]
+    │       │       ├── ImportIpv6RouteTargets: string[]
+    │       │       └── PropertyBag: genruntime.PropertyBag
+    │       ├── PeeringOption: *string
+    │       └── PropertyBag: genruntime.PropertyBag
+    ├── Name: *string
+    ├── NetworkFabricControllerId: *string
+    ├── NetworkFabricSku: *string
+    ├── PropertyBag: genruntime.PropertyBag
+    ├── ProvisioningState: *string
+    ├── QosConfiguration: *Object (2 properties)
+    │   ├── PropertyBag: genruntime.PropertyBag
+    │   └── QosConfigurationState: *string
+    ├── RackCount: *int
+    ├── Racks: string[]
+    ├── RouterIds: string[]
+    ├── SecretRotationSummary: *Object (2 properties)
+    │   ├── ActivePasswordSetCount: *int
+    │   └── PropertyBag: genruntime.PropertyBag
+    ├── ServerCountPerRack: *int
+    ├── StorageAccountConfiguration: *Object (3 properties)
+    │   ├── PropertyBag: genruntime.PropertyBag
+    │   ├── StorageAccountId: *string
+    │   └── StorageAccountIdentity: *Object (3 properties)
+    │       ├── IdentityType: *string
+    │       ├── PropertyBag: genruntime.PropertyBag
+    │       └── UserAssignedIdentityResourceId: *string
+    ├── StorageArrayCount: *int
+    ├── SystemData: *Object (7 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *string
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   ├── LastModifiedByType: *string
+    │   └── PropertyBag: genruntime.PropertyBag
+    ├── Tags: map[string]string
+    ├── TerminalServerConfiguration: *Object (9 properties)
+    │   ├── NetworkDeviceId: *string
+    │   ├── PrimaryIpv4Prefix: *string
+    │   ├── PrimaryIpv6Prefix: *string
+    │   ├── PropertyBag: genruntime.PropertyBag
+    │   ├── SecondaryIpv4Prefix: *string
+    │   ├── SecondaryIpv6Prefix: *string
+    │   ├── SecretRotationStatus: Object (5 properties)[]
+    │   │   ├── LastRotationTime: *string
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   ├── SecretArchiveReference: *Object (5 properties)
+    │   │   │   ├── KeyVaultId: *string
+    │   │   │   ├── KeyVaultUri: *string
+    │   │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   │   ├── SecretName: *string
+    │   │   │   └── SecretVersion: *string
+    │   │   ├── SecretType: *string
+    │   │   └── SynchronizationStatus: *string
+    │   ├── SerialNumber: *string
+    │   └── Username: *string
+    ├── TrustedIpPrefixes: string[]
+    ├── Type: *string
+    └── UniqueRdConfiguration: *Object (4 properties)
+        ├── NniDerivedUniqueRdConfigurationState: *string
+        ├── PropertyBag: genruntime.PropertyBag
+        ├── UniqueRdConfigurationState: *string
+        └── UniqueRds: string[]
+
+NetworkFabricController: Resource
+├── Owner: resources/vv20191001.ResourceGroup
+├── Spec: Object (16 properties)
+│   ├── Annotation: *string
+│   ├── AzureName: string
+│   ├── Identity: *Object (3 properties)
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   ├── Type: *string
+│   │   └── UserAssignedIdentities: Object (2 properties)[]
+│   │       ├── PropertyBag: genruntime.PropertyBag
+│   │       └── Reference: genruntime.ResourceReference
+│   ├── InfrastructureExpressRouteConnections: Object (3 properties)[]
+│   │   ├── ExpressRouteAuthorizationKey: *genruntime.SecretReference
+│   │   ├── ExpressRouteCircuitReference: *genruntime.ResourceReference
+│   │   └── PropertyBag: genruntime.PropertyBag
+│   ├── Ipv4AddressSpace: *string
+│   ├── Ipv6AddressSpace: *string
+│   ├── IsWorkloadManagementNetworkEnabled: *string
+│   ├── Location: *string
+│   ├── ManagedResourceGroupConfiguration: *Object (3 properties)
+│   │   ├── Location: *string
+│   │   ├── Name: *string
+│   │   └── PropertyBag: genruntime.PropertyBag
+│   ├── NfcSku: *string
+│   ├── OperatorSpec: *Object (3 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── OriginalVersion: string
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── PropertyBag: genruntime.PropertyBag
+│   ├── Tags: map[string]string
+│   └── WorkloadExpressRouteConnections: Object (3 properties)[]
+│       ├── ExpressRouteAuthorizationKey: *genruntime.SecretReference
+│       ├── ExpressRouteCircuitReference: *genruntime.ResourceReference
+│       └── PropertyBag: genruntime.PropertyBag
+└── Status: Object (23 properties)
+    ├── Annotation: *string
+    ├── Conditions: conditions.Condition[]
+    ├── Id: *string
+    ├── Identity: *Object (5 properties)
+    │   ├── PrincipalId: *string
+    │   ├── PropertyBag: genruntime.PropertyBag
+    │   ├── TenantId: *string
+    │   ├── Type: *string
+    │   └── UserAssignedIdentities: map[string]Object (3 properties)
+    │       ├── ClientId: *string
+    │       ├── PrincipalId: *string
+    │       └── PropertyBag: genruntime.PropertyBag
+    ├── InfrastructureExpressRouteConnections: Object (2 properties)[]
+    │   ├── ExpressRouteCircuitId: *string
+    │   └── PropertyBag: genruntime.PropertyBag
+    ├── InfrastructureServices: *Object (3 properties)
+    │   ├── Ipv4AddressSpaces: string[]
+    │   ├── Ipv6AddressSpaces: string[]
+    │   └── PropertyBag: genruntime.PropertyBag
+    ├── Ipv4AddressSpace: *string
+    ├── Ipv6AddressSpace: *string
+    ├── IsWorkloadManagementNetworkEnabled: *string
+    ├── LastOperation: *Object (2 properties)
+    │   ├── Details: *string
+    │   └── PropertyBag: genruntime.PropertyBag
+    ├── Location: *string
+    ├── ManagedResourceGroupConfiguration: *Object (3 properties)
+    │   ├── Location: *string
+    │   ├── Name: *string
+    │   └── PropertyBag: genruntime.PropertyBag
+    ├── Name: *string
+    ├── NetworkFabricIds: string[]
+    ├── NfcSku: *string
+    ├── PropertyBag: genruntime.PropertyBag
+    ├── ProvisioningState: *string
+    ├── SystemData: *Object (7 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *string
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   ├── LastModifiedByType: *string
+    │   └── PropertyBag: genruntime.PropertyBag
+    ├── Tags: map[string]string
+    ├── TenantInternetGatewayIds: string[]
+    ├── Type: *string
+    ├── WorkloadExpressRouteConnections: Object (2 properties)[]
+    │   ├── ExpressRouteCircuitId: *string
+    │   └── PropertyBag: genruntime.PropertyBag
+    └── WorkloadServices: *Object (3 properties)
+        ├── Ipv4AddressSpaces: string[]
+        ├── Ipv6AddressSpaces: string[]
+        └── PropertyBag: genruntime.PropertyBag
+
+NetworkFabricsNetworkToNetworkInterconnect: Resource
+├── Owner: managednetworkfabric/v20250715.NetworkFabric
+├── Spec: Object (18 properties)
+│   ├── AzureName: string
+│   ├── ConditionalDefaultRouteConfiguration: *Object (3 properties)
+│   │   ├── Ipv4Routes: Object (3 properties)[]
+│   │   │   ├── NextHop: string[]
+│   │   │   ├── Prefix: *string
+│   │   │   └── PropertyBag: genruntime.PropertyBag
+│   │   ├── Ipv6Routes: Object (3 properties)[]
+│   │   │   ├── NextHop: string[]
+│   │   │   ├── Prefix: *string
+│   │   │   └── PropertyBag: genruntime.PropertyBag
+│   │   └── PropertyBag: genruntime.PropertyBag
+│   ├── EgressAclReference: *genruntime.ResourceReference
+│   ├── ExportRoutePolicy: *Object (3 properties)
+│   │   ├── ExportIpv4RoutePolicyReference: *genruntime.ResourceReference
+│   │   ├── ExportIpv6RoutePolicyReference: *genruntime.ResourceReference
+│   │   └── PropertyBag: genruntime.PropertyBag
+│   ├── ImportRoutePolicy: *Object (3 properties)
+│   │   ├── ImportIpv4RoutePolicyReference: *genruntime.ResourceReference
+│   │   ├── ImportIpv6RoutePolicyReference: *genruntime.ResourceReference
+│   │   └── PropertyBag: genruntime.PropertyBag
+│   ├── IngressAclReference: *genruntime.ResourceReference
+│   ├── IsManagementType: *string
+│   ├── Layer2Configuration: *Object (3 properties)
+│   │   ├── InterfacesReferences: genruntime.ResourceReference[]
+│   │   ├── Mtu: *int
+│   │   └── PropertyBag: genruntime.PropertyBag
+│   ├── MicroBfdState: *string
+│   ├── NniType: *string
+│   ├── NpbStaticRouteConfiguration: *Object (4 properties)
+│   │   ├── BfdConfiguration: *Object (3 properties)
+│   │   │   ├── IntervalInMilliSeconds: *int
+│   │   │   ├── Multiplier: *int
+│   │   │   └── PropertyBag: genruntime.PropertyBag
+│   │   ├── Ipv4Routes: Object (3 properties)[]
+│   │   │   ├── NextHop: string[]
+│   │   │   ├── Prefix: *string
+│   │   │   └── PropertyBag: genruntime.PropertyBag
+│   │   ├── Ipv6Routes: Object (3 properties)[]
+│   │   │   ├── NextHop: string[]
+│   │   │   ├── Prefix: *string
+│   │   │   └── PropertyBag: genruntime.PropertyBag
+│   │   └── PropertyBag: genruntime.PropertyBag
+│   ├── OperatorSpec: *Object (3 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── OptionBLayer3Configuration: *Object (10 properties)
+│   │   ├── BmpConfiguration: *Object (2 properties)
+│   │   │   ├── ConfigurationState: *string
+│   │   │   └── PropertyBag: genruntime.PropertyBag
+│   │   ├── PeLoopbackIpAddress: string[]
+│   │   ├── PeerASN: *int
+│   │   ├── PrefixLimits: Object (2 properties)[]
+│   │   │   ├── MaximumRoutes: *int
+│   │   │   └── PropertyBag: genruntime.PropertyBag
+│   │   ├── PrimaryIpv4Prefix: *string
+│   │   ├── PrimaryIpv6Prefix: *string
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   ├── SecondaryIpv4Prefix: *string
+│   │   ├── SecondaryIpv6Prefix: *string
+│   │   └── VlanId: *int
+│   ├── OriginalVersion: string
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── PropertyBag: genruntime.PropertyBag
+│   ├── StaticRouteConfiguration: *Object (4 properties)
+│   │   ├── BfdConfiguration: *Object (3 properties)
+│   │   │   ├── IntervalInMilliSeconds: *int
+│   │   │   ├── Multiplier: *int
+│   │   │   └── PropertyBag: genruntime.PropertyBag
+│   │   ├── Ipv4Routes: Object (3 properties)[]
+│   │   │   ├── NextHop: string[]
+│   │   │   ├── Prefix: *string
+│   │   │   └── PropertyBag: genruntime.PropertyBag
+│   │   ├── Ipv6Routes: Object (3 properties)[]
+│   │   │   ├── NextHop: string[]
+│   │   │   ├── Prefix: *string
+│   │   │   └── PropertyBag: genruntime.PropertyBag
+│   │   └── PropertyBag: genruntime.PropertyBag
+│   └── UseOptionB: *string
+└── Status: Object (23 properties)
+    ├── AdministrativeState: *string
+    ├── ConditionalDefaultRouteConfiguration: *Object (3 properties)
+    │   ├── Ipv4Routes: Object (3 properties)[]
+    │   │   ├── NextHop: string[]
+    │   │   ├── Prefix: *string
+    │   │   └── PropertyBag: genruntime.PropertyBag
+    │   ├── Ipv6Routes: Object (3 properties)[]
+    │   │   ├── NextHop: string[]
+    │   │   ├── Prefix: *string
+    │   │   └── PropertyBag: genruntime.PropertyBag
+    │   └── PropertyBag: genruntime.PropertyBag
+    ├── Conditions: conditions.Condition[]
+    ├── ConfigurationState: *string
+    ├── EgressAclId: *string
+    ├── ExportRoutePolicy: *Object (3 properties)
+    │   ├── ExportIpv4RoutePolicyId: *string
+    │   ├── ExportIpv6RoutePolicyId: *string
+    │   └── PropertyBag: genruntime.PropertyBag
+    ├── Id: *string
+    ├── ImportRoutePolicy: *Object (3 properties)
+    │   ├── ImportIpv4RoutePolicyId: *string
+    │   ├── ImportIpv6RoutePolicyId: *string
+    │   └── PropertyBag: genruntime.PropertyBag
+    ├── IngressAclId: *string
+    ├── IsManagementType: *string
+    ├── LastOperation: *Object (2 properties)
+    │   ├── Details: *string
+    │   └── PropertyBag: genruntime.PropertyBag
+    ├── Layer2Configuration: *Object (3 properties)
+    │   ├── Interfaces: string[]
+    │   ├── Mtu: *int
+    │   └── PropertyBag: genruntime.PropertyBag
+    ├── MicroBfdState: *string
+    ├── Name: *string
+    ├── NniType: *string
+    ├── NpbStaticRouteConfiguration: *Object (4 properties)
+    │   ├── BfdConfiguration: *Object (4 properties)
+    │   │   ├── AdministrativeState: *string
+    │   │   ├── IntervalInMilliSeconds: *int
+    │   │   ├── Multiplier: *int
+    │   │   └── PropertyBag: genruntime.PropertyBag
+    │   ├── Ipv4Routes: Object (3 properties)[]
+    │   │   ├── NextHop: string[]
+    │   │   ├── Prefix: *string
+    │   │   └── PropertyBag: genruntime.PropertyBag
+    │   ├── Ipv6Routes: Object (3 properties)[]
+    │   │   ├── NextHop: string[]
+    │   │   ├── Prefix: *string
+    │   │   └── PropertyBag: genruntime.PropertyBag
+    │   └── PropertyBag: genruntime.PropertyBag
+    ├── OptionBLayer3Configuration: *Object (11 properties)
+    │   ├── BmpConfiguration: *Object (2 properties)
+    │   │   ├── ConfigurationState: *string
+    │   │   └── PropertyBag: genruntime.PropertyBag
+    │   ├── FabricASN: *int
+    │   ├── PeLoopbackIpAddress: string[]
+    │   ├── PeerASN: *int
+    │   ├── PrefixLimits: Object (2 properties)[]
+    │   │   ├── MaximumRoutes: *int
+    │   │   └── PropertyBag: genruntime.PropertyBag
+    │   ├── PrimaryIpv4Prefix: *string
+    │   ├── PrimaryIpv6Prefix: *string
+    │   ├── PropertyBag: genruntime.PropertyBag
+    │   ├── SecondaryIpv4Prefix: *string
+    │   ├── SecondaryIpv6Prefix: *string
+    │   └── VlanId: *int
+    ├── PropertyBag: genruntime.PropertyBag
+    ├── ProvisioningState: *string
+    ├── StaticRouteConfiguration: *Object (4 properties)
+    │   ├── BfdConfiguration: *Object (4 properties)
+    │   │   ├── AdministrativeState: *string
+    │   │   ├── IntervalInMilliSeconds: *int
+    │   │   ├── Multiplier: *int
+    │   │   └── PropertyBag: genruntime.PropertyBag
+    │   ├── Ipv4Routes: Object (3 properties)[]
+    │   │   ├── NextHop: string[]
+    │   │   ├── Prefix: *string
+    │   │   └── PropertyBag: genruntime.PropertyBag
+    │   ├── Ipv6Routes: Object (3 properties)[]
+    │   │   ├── NextHop: string[]
+    │   │   ├── Prefix: *string
+    │   │   └── PropertyBag: genruntime.PropertyBag
+    │   └── PropertyBag: genruntime.PropertyBag
+    ├── SystemData: *Object (7 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *string
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   ├── LastModifiedByType: *string
+    │   └── PropertyBag: genruntime.PropertyBag
+    ├── Type: *string
+    └── UseOptionB: *string
+
+NetworkMonitor: Resource
+├── Owner: resources/vv20191001.ResourceGroup
+├── Spec: Object (9 properties)
+│   ├── Annotation: *string
+│   ├── AzureName: string
+│   ├── BmpConfiguration: *Object (13 properties)
+│   │   ├── ExportPolicy: *string
+│   │   ├── ExportPolicyConfiguration: *Object (2 properties)
+│   │   │   ├── ExportPolicies: string[]
+│   │   │   └── PropertyBag: genruntime.PropertyBag
+│   │   ├── MonitoredAddressFamilies: string[]
+│   │   ├── MonitoredNetworksReferences: genruntime.ResourceReference[]
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   ├── ScopeResourceReference: *genruntime.ResourceReference
+│   │   ├── StationConfigurationState: *string
+│   │   ├── StationConnectionMode: *string
+│   │   ├── StationConnectionProperties: *Object (4 properties)
+│   │   │   ├── KeepaliveIdleTime: *int
+│   │   │   ├── ProbeCount: *int
+│   │   │   ├── ProbeInterval: *int
+│   │   │   └── PropertyBag: genruntime.PropertyBag
+│   │   ├── StationIp: *string
+│   │   ├── StationName: *string
+│   │   ├── StationNetworkReference: *genruntime.ResourceReference
+│   │   └── StationPort: *int
+│   ├── Location: *string
+│   ├── OperatorSpec: *Object (3 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── OriginalVersion: string
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── PropertyBag: genruntime.PropertyBag
+│   └── Tags: map[string]string
+└── Status: Object (14 properties)
+    ├── AdministrativeState: *string
+    ├── Annotation: *string
+    ├── BmpConfiguration: *Object (13 properties)
+    │   ├── ExportPolicy: *string
+    │   ├── ExportPolicyConfiguration: *Object (2 properties)
+    │   │   ├── ExportPolicies: string[]
+    │   │   └── PropertyBag: genruntime.PropertyBag
+    │   ├── MonitoredAddressFamilies: string[]
+    │   ├── MonitoredNetworks: string[]
+    │   ├── PropertyBag: genruntime.PropertyBag
+    │   ├── ScopeResourceId: *string
+    │   ├── StationConfigurationState: *string
+    │   ├── StationConnectionMode: *string
+    │   ├── StationConnectionProperties: *Object (4 properties)
+    │   │   ├── KeepaliveIdleTime: *int
+    │   │   ├── ProbeCount: *int
+    │   │   ├── ProbeInterval: *int
+    │   │   └── PropertyBag: genruntime.PropertyBag
+    │   ├── StationIp: *string
+    │   ├── StationName: *string
+    │   ├── StationNetwork: *string
+    │   └── StationPort: *int
+    ├── Conditions: conditions.Condition[]
+    ├── ConfigurationState: *string
+    ├── Id: *string
+    ├── LastOperation: *Object (2 properties)
+    │   ├── Details: *string
+    │   └── PropertyBag: genruntime.PropertyBag
+    ├── Location: *string
+    ├── Name: *string
+    ├── PropertyBag: genruntime.PropertyBag
+    ├── ProvisioningState: *string
+    ├── SystemData: *Object (7 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *string
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   ├── LastModifiedByType: *string
+    │   └── PropertyBag: genruntime.PropertyBag
+    ├── Tags: map[string]string
+    └── Type: *string
+
+NetworkPacketBroker: Resource
+├── Owner: resources/vv20191001.ResourceGroup
+├── Spec: Object (9 properties)
+│   ├── AzureName: string
+│   ├── Identity: *Object (3 properties)
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   ├── Type: *string
+│   │   └── UserAssignedIdentities: Object (2 properties)[]
+│   │       ├── PropertyBag: genruntime.PropertyBag
+│   │       └── Reference: genruntime.ResourceReference
+│   ├── Location: *string
+│   ├── NetworkFabricReference: *genruntime.ResourceReference
+│   ├── OperatorSpec: *Object (3 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── OriginalVersion: string
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── PropertyBag: genruntime.PropertyBag
+│   └── Tags: map[string]string
+└── Status: Object (17 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── ConfigurationState: *string
+    ├── Id: *string
+    ├── Identity: *Object (5 properties)
+    │   ├── PrincipalId: *string
+    │   ├── PropertyBag: genruntime.PropertyBag
+    │   ├── TenantId: *string
+    │   ├── Type: *string
+    │   └── UserAssignedIdentities: map[string]Object (3 properties)
+    │       ├── ClientId: *string
+    │       ├── PrincipalId: *string
+    │       └── PropertyBag: genruntime.PropertyBag
+    ├── LastOperation: *Object (2 properties)
+    │   ├── Details: *string
+    │   └── PropertyBag: genruntime.PropertyBag
+    ├── Location: *string
+    ├── Name: *string
+    ├── NeighborGroupIds: string[]
+    ├── NetworkDeviceIds: string[]
+    ├── NetworkFabricId: *string
+    ├── NetworkTapIds: string[]
+    ├── PropertyBag: genruntime.PropertyBag
+    ├── ProvisioningState: *string
+    ├── SourceInterfaceIds: string[]
+    ├── SystemData: *Object (7 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *string
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   ├── LastModifiedByType: *string
+    │   └── PropertyBag: genruntime.PropertyBag
+    ├── Tags: map[string]string
+    └── Type: *string
+
+NetworkRack: Resource
+├── Owner: resources/vv20191001.ResourceGroup
+├── Spec: Object (10 properties)
+│   ├── Annotation: *string
+│   ├── AzureName: string
+│   ├── Location: *string
+│   ├── NetworkFabricReference: *genruntime.ResourceReference
+│   ├── NetworkRackType: *string
+│   ├── OperatorSpec: *Object (3 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── OriginalVersion: string
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── PropertyBag: genruntime.PropertyBag
+│   └── Tags: map[string]string
+└── Status: Object (15 properties)
+    ├── Annotation: *string
+    ├── Conditions: conditions.Condition[]
+    ├── ConfigurationState: *string
+    ├── Id: *string
+    ├── LastOperation: *Object (2 properties)
+    │   ├── Details: *string
+    │   └── PropertyBag: genruntime.PropertyBag
+    ├── Location: *string
+    ├── Name: *string
+    ├── NetworkDevices: string[]
+    ├── NetworkFabricId: *string
+    ├── NetworkRackType: *string
+    ├── PropertyBag: genruntime.PropertyBag
+    ├── ProvisioningState: *string
+    ├── SystemData: *Object (7 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *string
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   ├── LastModifiedByType: *string
+    │   └── PropertyBag: genruntime.PropertyBag
+    ├── Tags: map[string]string
+    └── Type: *string
+
+NetworkTap: Resource
+├── Owner: resources/vv20191001.ResourceGroup
+├── Spec: Object (12 properties)
+│   ├── Annotation: *string
+│   ├── AzureName: string
+│   ├── Destinations: Object (6 properties)[]
+│   │   ├── DestinationReference: *genruntime.ResourceReference
+│   │   ├── DestinationTapRuleReference: *genruntime.ResourceReference
+│   │   ├── DestinationType: *string
+│   │   ├── IsolationDomainProperties: *Object (3 properties)
+│   │   │   ├── Encapsulation: *string
+│   │   │   ├── NeighborGroupReferences: genruntime.ResourceReference[]
+│   │   │   └── PropertyBag: genruntime.PropertyBag
+│   │   ├── Name: *string
+│   │   └── PropertyBag: genruntime.PropertyBag
+│   ├── Identity: *Object (3 properties)
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   ├── Type: *string
+│   │   └── UserAssignedIdentities: Object (2 properties)[]
+│   │       ├── PropertyBag: genruntime.PropertyBag
+│   │       └── Reference: genruntime.ResourceReference
+│   ├── Location: *string
+│   ├── NetworkPacketBrokerReference: *genruntime.ResourceReference
+│   ├── OperatorSpec: *Object (3 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── OriginalVersion: string
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── PollingType: *string
+│   ├── PropertyBag: genruntime.PropertyBag
+│   └── Tags: map[string]string
+└── Status: Object (19 properties)
+    ├── AdministrativeState: *string
+    ├── Annotation: *string
+    ├── Conditions: conditions.Condition[]
+    ├── ConfigurationState: *string
+    ├── Destinations: Object (6 properties)[]
+    │   ├── DestinationId: *string
+    │   ├── DestinationTapRuleId: *string
+    │   ├── DestinationType: *string
+    │   ├── IsolationDomainProperties: *Object (3 properties)
+    │   │   ├── Encapsulation: *string
+    │   │   ├── NeighborGroupIds: string[]
+    │   │   └── PropertyBag: genruntime.PropertyBag
+    │   ├── Name: *string
+    │   └── PropertyBag: genruntime.PropertyBag
+    ├── Id: *string
+    ├── Identity: *Object (5 properties)
+    │   ├── PrincipalId: *string
+    │   ├── PropertyBag: genruntime.PropertyBag
+    │   ├── TenantId: *string
+    │   ├── Type: *string
+    │   └── UserAssignedIdentities: map[string]Object (3 properties)
+    │       ├── ClientId: *string
+    │       ├── PrincipalId: *string
+    │       └── PropertyBag: genruntime.PropertyBag
+    ├── LastOperation: *Object (2 properties)
+    │   ├── Details: *string
+    │   └── PropertyBag: genruntime.PropertyBag
+    ├── Location: *string
+    ├── Name: *string
+    ├── NetworkFabricIds: string[]
+    ├── NetworkPacketBrokerId: *string
+    ├── PollingType: *string
+    ├── PropertyBag: genruntime.PropertyBag
+    ├── ProvisioningState: *string
+    ├── SourceTapRuleId: *string
+    ├── SystemData: *Object (7 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *string
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   ├── LastModifiedByType: *string
+    │   └── PropertyBag: genruntime.PropertyBag
+    ├── Tags: map[string]string
+    └── Type: *string
+
+NetworkTapRule: Resource
+├── Owner: resources/vv20191001.ResourceGroup
+├── Spec: Object (17 properties)
+│   ├── Annotation: *string
+│   ├── AzureName: string
+│   ├── ConfigurationType: *string
+│   ├── DynamicMatchConfigurations: Object (4 properties)[]
+│   │   ├── IpGroups: Object (4 properties)[]
+│   │   │   ├── IpAddressType: *string
+│   │   │   ├── IpPrefixes: string[]
+│   │   │   ├── Name: *string
+│   │   │   └── PropertyBag: genruntime.PropertyBag
+│   │   ├── PortGroups: Object (3 properties)[]
+│   │   │   ├── Name: *string
+│   │   │   ├── Ports: string[]
+│   │   │   └── PropertyBag: genruntime.PropertyBag
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── VlanGroups: Object (3 properties)[]
+│   │       ├── Name: *string
+│   │       ├── PropertyBag: genruntime.PropertyBag
+│   │       └── Vlans: string[]
+│   ├── GlobalNetworkTapRuleActions: *Object (3 properties)
+│   │   ├── EnableCount: *string
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── Truncate: *string
+│   ├── Identity: *Object (3 properties)
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   ├── Type: *string
+│   │   └── UserAssignedIdentities: Object (2 properties)[]
+│   │       ├── PropertyBag: genruntime.PropertyBag
+│   │       └── Reference: genruntime.ResourceReference
+│   ├── IdentitySelector: *Object (3 properties)
+│   │   ├── IdentityType: *string
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── UserAssignedIdentityResourceReference: *genruntime.ResourceReference
+│   ├── Location: *string
+│   ├── MatchConfigurations: Object (6 properties)[]
+│   │   ├── Actions: Object (6 properties)[]
+│   │   │   ├── DestinationReference: *genruntime.ResourceReference
+│   │   │   ├── IsTimestampEnabled: *string
+│   │   │   ├── MatchConfigurationName: *string
+│   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   ├── Truncate: *string
+│   │   │   └── Type: *string
+│   │   ├── IpAddressType: *string
+│   │   ├── MatchConditions: Object (6 properties)[]
+│   │   │   ├── EncapsulationType: *string
+│   │   │   ├── IpCondition: *Object (5 properties)
+│   │   │   │   ├── IpGroupNames: string[]
+│   │   │   │   ├── IpPrefixValues: string[]
+│   │   │   │   ├── PrefixType: *string
+│   │   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   │   └── Type: *string
+│   │   │   ├── PortCondition: *Object (5 properties)
+│   │   │   │   ├── Layer4Protocol: *string
+│   │   │   │   ├── PortGroupNames: string[]
+│   │   │   │   ├── PortType: *string
+│   │   │   │   ├── Ports: string[]
+│   │   │   │   └── PropertyBag: genruntime.PropertyBag
+│   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   ├── ProtocolTypes: string[]
+│   │   │   └── VlanMatchCondition: *Object (4 properties)
+│   │   │       ├── InnerVlans: string[]
+│   │   │       ├── PropertyBag: genruntime.PropertyBag
+│   │   │       ├── VlanGroupNames: string[]
+│   │   │       └── Vlans: string[]
+│   │   ├── MatchConfigurationName: *string
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── SequenceNumber: *int
+│   ├── OperatorSpec: *Object (3 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── OriginalVersion: string
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── PollingIntervalInSeconds: *int
+│   ├── PropertyBag: genruntime.PropertyBag
+│   ├── Tags: map[string]string
+│   ├── TapRulesUrl: *string
+│   └── TapRulesUrlFromSecret: *genruntime.SecretReference
+└── Status: Object (24 properties)
+    ├── AdministrativeState: *string
+    ├── Annotation: *string
+    ├── Conditions: conditions.Condition[]
+    ├── ConfigurationState: *string
+    ├── ConfigurationType: *string
+    ├── DynamicMatchConfigurations: Object (4 properties)[]
+    │   ├── IpGroups: Object (4 properties)[]
+    │   │   ├── IpAddressType: *string
+    │   │   ├── IpPrefixes: string[]
+    │   │   ├── Name: *string
+    │   │   └── PropertyBag: genruntime.PropertyBag
+    │   ├── PortGroups: Object (3 properties)[]
+    │   │   ├── Name: *string
+    │   │   ├── Ports: string[]
+    │   │   └── PropertyBag: genruntime.PropertyBag
+    │   ├── PropertyBag: genruntime.PropertyBag
+    │   └── VlanGroups: Object (3 properties)[]
+    │       ├── Name: *string
+    │       ├── PropertyBag: genruntime.PropertyBag
+    │       └── Vlans: string[]
+    ├── GlobalNetworkTapRuleActions: *Object (3 properties)
+    │   ├── EnableCount: *string
+    │   ├── PropertyBag: genruntime.PropertyBag
+    │   └── Truncate: *string
+    ├── Id: *string
+    ├── Identity: *Object (5 properties)
+    │   ├── PrincipalId: *string
+    │   ├── PropertyBag: genruntime.PropertyBag
+    │   ├── TenantId: *string
+    │   ├── Type: *string
+    │   └── UserAssignedIdentities: map[string]Object (3 properties)
+    │       ├── ClientId: *string
+    │       ├── PrincipalId: *string
+    │       └── PropertyBag: genruntime.PropertyBag
+    ├── IdentitySelector: *Object (3 properties)
+    │   ├── IdentityType: *string
+    │   ├── PropertyBag: genruntime.PropertyBag
+    │   └── UserAssignedIdentityResourceId: *string
+    ├── LastOperation: *Object (2 properties)
+    │   ├── Details: *string
+    │   └── PropertyBag: genruntime.PropertyBag
+    ├── LastSyncedTime: *string
+    ├── Location: *string
+    ├── MatchConfigurations: Object (6 properties)[]
+    │   ├── Actions: Object (6 properties)[]
+    │   │   ├── DestinationId: *string
+    │   │   ├── IsTimestampEnabled: *string
+    │   │   ├── MatchConfigurationName: *string
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   ├── Truncate: *string
+    │   │   └── Type: *string
+    │   ├── IpAddressType: *string
+    │   ├── MatchConditions: Object (6 properties)[]
+    │   │   ├── EncapsulationType: *string
+    │   │   ├── IpCondition: *Object (5 properties)
+    │   │   │   ├── IpGroupNames: string[]
+    │   │   │   ├── IpPrefixValues: string[]
+    │   │   │   ├── PrefixType: *string
+    │   │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   │   └── Type: *string
+    │   │   ├── PortCondition: *Object (5 properties)
+    │   │   │   ├── Layer4Protocol: *string
+    │   │   │   ├── PortGroupNames: string[]
+    │   │   │   ├── PortType: *string
+    │   │   │   ├── Ports: string[]
+    │   │   │   └── PropertyBag: genruntime.PropertyBag
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   ├── ProtocolTypes: string[]
+    │   │   └── VlanMatchCondition: *Object (4 properties)
+    │   │       ├── InnerVlans: string[]
+    │   │       ├── PropertyBag: genruntime.PropertyBag
+    │   │       ├── VlanGroupNames: string[]
+    │   │       └── Vlans: string[]
+    │   ├── MatchConfigurationName: *string
+    │   ├── PropertyBag: genruntime.PropertyBag
+    │   └── SequenceNumber: *int
+    ├── Name: *string
+    ├── NetworkFabricIds: string[]
+    ├── NetworkTapId: *string
+    ├── NetworkTapIds: string[]
+    ├── PollingIntervalInSeconds: *int
+    ├── PropertyBag: genruntime.PropertyBag
+    ├── ProvisioningState: *string
+    ├── SystemData: *Object (7 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *string
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   ├── LastModifiedByType: *string
+    │   └── PropertyBag: genruntime.PropertyBag
+    ├── Tags: map[string]string
+    └── Type: *string
+
 RoutePolicy: Resource
 ├── Owner: resources/vv20191001.ResourceGroup
 ├── Spec: Object (12 properties)
