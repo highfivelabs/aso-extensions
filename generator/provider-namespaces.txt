@@ -3,5 +3,7 @@
 # folder and its paths write them. Each has its group's name in the
 # status.overrides of azure-arm.yaml (Nginx.NginxPlus is group nginx).
 Dynatrace.Observability
+NewRelic.Observability
 Nginx.NginxPlus
+PaloAltoNetworks.Cloudngfw
 Qumulo.Storage

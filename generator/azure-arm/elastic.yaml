@@ -1,0 +1,45 @@
+# Azure Native Elastic Service (Microsoft.Elastic, 2025-06-01, the newest stable
+# version): a monitor, its tag rules, the subscriptions it monitors and its
+# Azure OpenAI connectors. Azure Service
+# Operator has none of it (docs/plan.md f116). 
+# Owned by a resource group and our Monitor. Creating one is a marketplace
+# purchase.
+typeFilters:
+  - action: include
+    group: elastic
+    version: v20250601
+    because: the newest stable version
+  - action: prune
+    group: elastic
+    because: every other version is left alone
+typeTransformers:
+  - group: elastic
+    version: v20250601
+    name: OpenAIIntegrationProperties_STATUS
+    property: Key
+    remove: true
+    because: a credential; not shown in the status
+groupModelConfiguration:
+  2025-06-01:
+    Monitor:
+      $exportAs: Monitor
+      $supportedFrom: v0.1.0
+    Monitors_MonitoredSubscription:
+      $exportAs: MonitorsMonitoredSubscription
+      $supportedFrom: v0.1.0
+    Monitors_OpenAIIntegration:
+      $exportAs: MonitorsOpenAIIntegration
+      $supportedFrom: v0.1.0
+    Monitors_TagRule:
+      $exportAs: MonitorsTagRule
+      $supportedFrom: v0.1.0
+    OpenAIIntegrationProperties:
+      Key:
+        $importSecretMode: required # the Azure OpenAI account's key
+      OpenAIResourceId:
+        $referenceType: simple # the Azure OpenAI resource's name, not an ARM ID
+      OpenAIConnectorId:
+        $referenceType: simple # the connector's ID in Elastic
+    MonitoredSubscription:
+      SubscriptionId:
+        $referenceType: simple # a subscription ID
