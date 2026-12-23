@@ -27,7 +27,17 @@
 # Not exported here: a workspace's notifications and their recipients (no
 # attributes; their names are an enum of notification kinds), the
 # developer portal's content, API issues and the tenant's access keys.
+#
+# AI gateways (Microsoft.ApiManagement/aigateways, 2026-11-01, the newest stable
+# version; docs/plan.md f143): a gateway, its API keys, model providers and their
+# models, aliases, tool servers and telemetry exporters. All but the keys sit
+# under the gateway's one workspace, "default", which has no PUT
+# (generator/fixed-segments.txt), so the gateway owns them.
 typeFilters:
+  - action: include
+    group: apimanagement
+    version: v20261101
+    because: the only stable version of the AI gateways
   - action: include
     group: apimanagement
     version: v20240501
@@ -61,6 +71,12 @@ typeTransformers:
     because: >-
       The connection's own ARM ID, which the request may repeat; the kind's
       owner and name already make it.
+  - group: apimanagement
+    version: v20261101
+    name: AiGatewayToolServerOauth2Authentication_STATUS
+    property: LoginLink
+    remove: true
+    because: a link that signs a person in; not shown in the status
 groupModelConfiguration:
   2024-05-01:
     Service_Apis_Operation:
@@ -314,3 +330,34 @@ groupModelConfiguration:
     OpenidConnectProviderContractProperties:
       ClientSecret:
         $importSecretMode: required
+  2026-11-01:
+    Aigateway:
+      $exportAs: AiGateway
+      $supportedFrom: v0.1.0
+    Aigateways_ApiKey:
+      $exportAs: AiGatewaysApiKey
+      $supportedFrom: v0.1.0
+    Aigateways_Workspaces_Alias:
+      $exportAs: AiGatewaysWorkspacesAlias
+      $supportedFrom: v0.1.0
+    Aigateways_Workspaces_ModelProvider:
+      $exportAs: AiGatewaysWorkspacesModelProvider
+      $supportedFrom: v0.1.0
+    Aigateways_Workspaces_ModelProviders_Model:
+      $exportAs: AiGatewaysWorkspacesModelProvidersModel
+      $supportedFrom: v0.1.0
+    Aigateways_Workspaces_TelemetryExporter:
+      $exportAs: AiGatewaysWorkspacesTelemetryExporter
+      $supportedFrom: v0.1.0
+    Aigateways_Workspaces_ToolServer:
+      $exportAs: AiGatewaysWorkspacesToolServer
+      $supportedFrom: v0.1.0
+    AiGatewayPolicy:
+      Id:
+        $referenceType: simple # a policy's own identifier
+    AiGatewayToolServerEndpoint:
+      Id:
+        $referenceType: simple # an endpoint's own identifier
+    AiGatewayToolServerOauth2Parameter:
+      Value:
+        $importSecretMode: optional # may hold a credential
