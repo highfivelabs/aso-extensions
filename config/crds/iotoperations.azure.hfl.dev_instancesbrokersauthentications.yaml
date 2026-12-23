@@ -254,6 +254,18 @@ spec:
                               description: 'Headers: Additional HTTP headers to pass
                                 to the custom authentication server.'
                               type: object
+                            headersFromSecret:
+                              description: 'HeadersFromSecret: Additional HTTP headers
+                                to pass to the custom authentication server.'
+                              properties:
+                                name:
+                                  description: |-
+                                    Name is the name of the Kubernetes secret being referenced.
+                                    The secret must be in the same namespace as the resource
+                                  type: string
+                              required:
+                              - name
+                              type: object
                           required:
                           - endpoint
                           type: object
@@ -427,12 +439,6 @@ spec:
                               description: 'Endpoint: Endpoint of the custom authentication
                                 server. Must be an HTTPS endpoint.'
                               type: string
-                            headers:
-                              additionalProperties:
-                                type: string
-                              description: 'Headers: Additional HTTP headers to pass
-                                to the custom authentication server.'
-                              type: object
                           type: object
                         method:
                           description: 'Method: Custom authentication configuration.'

@@ -1049,6 +1049,19 @@ spec:
                         description: 'Retain: Controls which topic''s retained messages
                           should be persisted to disk.'
                         properties:
+                          all:
+                            description: 'All: Mutually exclusive with all other properties'
+                            properties:
+                              mode:
+                                description: 'Mode: ''All'' to persist all retain
+                                  messages, ''None'' to not persist any, ''Custom''
+                                  to persist only the specified topics.'
+                                enum:
+                                - All
+                                type: string
+                            required:
+                            - mode
+                            type: object
                           custom:
                             description: 'Custom: Mutually exclusive with all other
                               properties'
@@ -1089,11 +1102,38 @@ spec:
                             - mode
                             - retainSettings
                             type: object
+                          none:
+                            description: 'None: Mutually exclusive with all other
+                              properties'
+                            properties:
+                              mode:
+                                description: 'Mode: ''All'' to persist all retain
+                                  messages, ''None'' to not persist any, ''Custom''
+                                  to persist only the specified topics.'
+                                enum:
+                                - None
+                                type: string
+                            required:
+                            - mode
+                            type: object
                         type: object
                       stateStore:
                         description: 'StateStore: Controls which keys should be persisted
                           to disk for the state store.'
                         properties:
+                          all:
+                            description: 'All: Mutually exclusive with all other properties'
+                            properties:
+                              mode:
+                                description: 'Mode: ''All'' to persist all keys, ''None''
+                                  to not persist any, ''Custom'' to persist only the
+                                  specified keys.'
+                                enum:
+                                - All
+                                type: string
+                            required:
+                            - mode
+                            type: object
                           custom:
                             description: 'Custom: Mutually exclusive with all other
                               properties'
@@ -1154,6 +1194,20 @@ spec:
                             - mode
                             - stateStoreSettings
                             type: object
+                          none:
+                            description: 'None: Mutually exclusive with all other
+                              properties'
+                            properties:
+                              mode:
+                                description: 'Mode: ''All'' to persist all keys, ''None''
+                                  to not persist any, ''Custom'' to persist only the
+                                  specified keys.'
+                                enum:
+                                - None
+                                type: string
+                            required:
+                            - mode
+                            type: object
                         type: object
                       subscriberQueue:
                         description: |-
@@ -1161,6 +1215,19 @@ spec:
                           reconnection, session state metadata are ALWAYS written to disk if any persistence setting is specified, even if this
                           section isn't set.
                         properties:
+                          all:
+                            description: 'All: Mutually exclusive with all other properties'
+                            properties:
+                              mode:
+                                description: 'Mode: ''All'' to persist all subscriber
+                                  queues, ''None'' to not persist any, ''Custom''
+                                  to persist only the specified queues.'
+                                enum:
+                                - All
+                                type: string
+                            required:
+                            - mode
+                            type: object
                           custom:
                             description: 'Custom: Mutually exclusive with all other
                               properties'
@@ -1201,6 +1268,20 @@ spec:
                             required:
                             - mode
                             - subscriberQueueSettings
+                            type: object
+                          none:
+                            description: 'None: Mutually exclusive with all other
+                              properties'
+                            properties:
+                              mode:
+                                description: 'Mode: ''All'' to persist all subscriber
+                                  queues, ''None'' to not persist any, ''Custom''
+                                  to persist only the specified queues.'
+                                enum:
+                                - None
+                                type: string
+                            required:
+                            - mode
                             type: object
                         type: object
                     required:
@@ -1986,6 +2067,15 @@ spec:
                         description: 'Retain: Controls which topic''s retained messages
                           should be persisted to disk.'
                         properties:
+                          all:
+                            description: 'All: Mutually exclusive with all other properties'
+                            properties:
+                              mode:
+                                description: 'Mode: ''All'' to persist all retain
+                                  messages, ''None'' to not persist any, ''Custom''
+                                  to persist only the specified topics.'
+                                type: string
+                            type: object
                           custom:
                             description: 'Custom: Mutually exclusive with all other
                               properties'
@@ -2016,11 +2106,30 @@ spec:
                                     type: array
                                 type: object
                             type: object
+                          none:
+                            description: 'None: Mutually exclusive with all other
+                              properties'
+                            properties:
+                              mode:
+                                description: 'Mode: ''All'' to persist all retain
+                                  messages, ''None'' to not persist any, ''Custom''
+                                  to persist only the specified topics.'
+                                type: string
+                            type: object
                         type: object
                       stateStore:
                         description: 'StateStore: Controls which keys should be persisted
                           to disk for the state store.'
                         properties:
+                          all:
+                            description: 'All: Mutually exclusive with all other properties'
+                            properties:
+                              mode:
+                                description: 'Mode: ''All'' to persist all keys, ''None''
+                                  to not persist any, ''Custom'' to persist only the
+                                  specified keys.'
+                                type: string
+                            type: object
                           custom:
                             description: 'Custom: Mutually exclusive with all other
                               properties'
@@ -2064,6 +2173,16 @@ spec:
                                     type: array
                                 type: object
                             type: object
+                          none:
+                            description: 'None: Mutually exclusive with all other
+                              properties'
+                            properties:
+                              mode:
+                                description: 'Mode: ''All'' to persist all keys, ''None''
+                                  to not persist any, ''Custom'' to persist only the
+                                  specified keys.'
+                                type: string
+                            type: object
                         type: object
                       subscriberQueue:
                         description: |-
@@ -2071,6 +2190,15 @@ spec:
                           reconnection, session state metadata are ALWAYS written to disk if any persistence setting is specified, even if this
                           section isn't set.
                         properties:
+                          all:
+                            description: 'All: Mutually exclusive with all other properties'
+                            properties:
+                              mode:
+                                description: 'Mode: ''All'' to persist all subscriber
+                                  queues, ''None'' to not persist any, ''Custom''
+                                  to persist only the specified queues.'
+                                type: string
+                            type: object
                           custom:
                             description: 'Custom: Mutually exclusive with all other
                               properties'
@@ -2101,6 +2229,16 @@ spec:
                                       type: string
                                     type: array
                                 type: object
+                            type: object
+                          none:
+                            description: 'None: Mutually exclusive with all other
+                              properties'
+                            properties:
+                              mode:
+                                description: 'Mode: ''All'' to persist all subscriber
+                                  queues, ''None'' to not persist any, ''Custom''
+                                  to persist only the specified queues.'
+                                type: string
                             type: object
                         type: object
                     type: object

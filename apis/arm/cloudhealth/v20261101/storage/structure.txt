@@ -564,7 +564,7 @@ HealthModelsSignalDefinition: Resource
 │   │   └── SecretExpressions: *core.DestinationExpression[]
 │   ├── OriginalVersion: string
 │   ├── Owner: *genruntime.KnownResourceReference
-│   ├── Properties: *Object (4 properties)
+│   ├── Properties: *Object (5 properties)
 │   │   ├── AzureResourceMetric: *Object (12 properties)
 │   │   │   ├── AggregationType: *string
 │   │   │   ├── DataUnit: *string
@@ -589,6 +589,25 @@ HealthModelsSignalDefinition: Resource
 │   │   │   ├── SignalKind: *string
 │   │   │   ├── Tags: map[string]string
 │   │   │   └── TimeGrain: *string
+│   │   ├── External: *Object (7 properties)
+│   │   │   ├── DataUnit: *string
+│   │   │   ├── DisplayName: *string
+│   │   │   ├── EvaluationRules: *Object (3 properties)
+│   │   │   │   ├── DegradedRule: *Object (4 properties)
+│   │   │   │   │   ├── Operator: *string
+│   │   │   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   │   │   ├── Sensitivity: *string
+│   │   │   │   │   └── Threshold: *float64
+│   │   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   │   └── UnhealthyRule: *Object (4 properties)
+│   │   │   │       ├── Operator: *string
+│   │   │   │       ├── PropertyBag: genruntime.PropertyBag
+│   │   │   │       ├── Sensitivity: *string
+│   │   │   │       └── Threshold: *float64
+│   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   ├── RefreshInterval: *string
+│   │   │   ├── SignalKind: *string
+│   │   │   └── Tags: map[string]string
 │   │   ├── LogAnalyticsQuery: *Object (10 properties)
 │   │   │   ├── DataUnit: *string
 │   │   │   ├── DisplayName: *string
@@ -638,7 +657,7 @@ HealthModelsSignalDefinition: Resource
     ├── Conditions: conditions.Condition[]
     ├── Id: *string
     ├── Name: *string
-    ├── Properties: *Object (4 properties)
+    ├── Properties: *Object (5 properties)
     │   ├── AzureResourceMetric: *Object (13 properties)
     │   │   ├── AggregationType: *string
     │   │   ├── DataUnit: *string
@@ -664,6 +683,26 @@ HealthModelsSignalDefinition: Resource
     │   │   ├── SignalKind: *string
     │   │   ├── Tags: map[string]string
     │   │   └── TimeGrain: *string
+    │   ├── External: *Object (8 properties)
+    │   │   ├── DataUnit: *string
+    │   │   ├── DisplayName: *string
+    │   │   ├── EvaluationRules: *Object (3 properties)
+    │   │   │   ├── DegradedRule: *Object (4 properties)
+    │   │   │   │   ├── Operator: *string
+    │   │   │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   │   │   ├── Sensitivity: *string
+    │   │   │   │   └── Threshold: *float64
+    │   │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   │   └── UnhealthyRule: *Object (4 properties)
+    │   │   │       ├── Operator: *string
+    │   │   │       ├── PropertyBag: genruntime.PropertyBag
+    │   │   │       ├── Sensitivity: *string
+    │   │   │       └── Threshold: *float64
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   ├── ProvisioningState: *string
+    │   │   ├── RefreshInterval: *string
+    │   │   ├── SignalKind: *string
+    │   │   └── Tags: map[string]string
     │   ├── LogAnalyticsQuery: *Object (11 properties)
     │   │   ├── DataUnit: *string
     │   │   ├── DisplayName: *string

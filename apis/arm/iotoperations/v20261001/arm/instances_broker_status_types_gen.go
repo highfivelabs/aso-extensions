@@ -254,14 +254,28 @@ type BrokerPersistenceEncryption_STATUS struct {
 }
 
 type BrokerRetainMessagesPolicy_STATUS struct {
+	// All: Mutually exclusive with all other properties
+	All *BrokerRetainMessagesPolicyAll_STATUS `json:"all,omitempty"`
+
 	// Custom: Mutually exclusive with all other properties
 	Custom *BrokerRetainMessagesCustomPolicy_STATUS `json:"custom,omitempty"`
+
+	// None: Mutually exclusive with all other properties
+	None *BrokerRetainMessagesPolicyNone_STATUS `json:"none,omitempty"`
 }
 
 // MarshalJSON defers JSON marshaling to the first non-nil property, because BrokerRetainMessagesPolicy_STATUS represents a discriminated union (JSON OneOf)
 func (policy BrokerRetainMessagesPolicy_STATUS) MarshalJSON() ([]byte, error) {
+	if policy.All != nil {
+		return json.Marshal(policy.All)
+	}
+
 	if policy.Custom != nil {
 		return json.Marshal(policy.Custom)
+	}
+
+	if policy.None != nil {
+		return json.Marshal(policy.None)
 	}
 
 	return nil, nil
@@ -275,9 +289,17 @@ func (policy *BrokerRetainMessagesPolicy_STATUS) UnmarshalJSON(data []byte) erro
 		return err
 	}
 	discriminator := rawJson["mode"]
+	if discriminator == "All" {
+		policy.All = &BrokerRetainMessagesPolicyAll_STATUS{}
+		return json.Unmarshal(data, policy.All)
+	}
 	if discriminator == "Custom" {
 		policy.Custom = &BrokerRetainMessagesCustomPolicy_STATUS{}
 		return json.Unmarshal(data, policy.Custom)
+	}
+	if discriminator == "None" {
+		policy.None = &BrokerRetainMessagesPolicyNone_STATUS{}
+		return json.Unmarshal(data, policy.None)
 	}
 
 	// No error
@@ -285,14 +307,28 @@ func (policy *BrokerRetainMessagesPolicy_STATUS) UnmarshalJSON(data []byte) erro
 }
 
 type BrokerStateStorePolicy_STATUS struct {
+	// All: Mutually exclusive with all other properties
+	All *BrokerStateStorePolicyAll_STATUS `json:"all,omitempty"`
+
 	// Custom: Mutually exclusive with all other properties
 	Custom *BrokerStateStoreCustomPolicy_STATUS `json:"custom,omitempty"`
+
+	// None: Mutually exclusive with all other properties
+	None *BrokerStateStorePolicyNone_STATUS `json:"none,omitempty"`
 }
 
 // MarshalJSON defers JSON marshaling to the first non-nil property, because BrokerStateStorePolicy_STATUS represents a discriminated union (JSON OneOf)
 func (policy BrokerStateStorePolicy_STATUS) MarshalJSON() ([]byte, error) {
+	if policy.All != nil {
+		return json.Marshal(policy.All)
+	}
+
 	if policy.Custom != nil {
 		return json.Marshal(policy.Custom)
+	}
+
+	if policy.None != nil {
+		return json.Marshal(policy.None)
 	}
 
 	return nil, nil
@@ -306,9 +342,17 @@ func (policy *BrokerStateStorePolicy_STATUS) UnmarshalJSON(data []byte) error {
 		return err
 	}
 	discriminator := rawJson["mode"]
+	if discriminator == "All" {
+		policy.All = &BrokerStateStorePolicyAll_STATUS{}
+		return json.Unmarshal(data, policy.All)
+	}
 	if discriminator == "Custom" {
 		policy.Custom = &BrokerStateStoreCustomPolicy_STATUS{}
 		return json.Unmarshal(data, policy.Custom)
+	}
+	if discriminator == "None" {
+		policy.None = &BrokerStateStorePolicyNone_STATUS{}
+		return json.Unmarshal(data, policy.None)
 	}
 
 	// No error
@@ -316,14 +360,28 @@ func (policy *BrokerStateStorePolicy_STATUS) UnmarshalJSON(data []byte) error {
 }
 
 type BrokerSubscriberQueuePolicy_STATUS struct {
+	// All: Mutually exclusive with all other properties
+	All *BrokerSubscriberQueuePolicyAll_STATUS `json:"all,omitempty"`
+
 	// Custom: Mutually exclusive with all other properties
 	Custom *BrokerSubscriberQueueCustomPolicy_STATUS `json:"custom,omitempty"`
+
+	// None: Mutually exclusive with all other properties
+	None *BrokerSubscriberQueuePolicyNone_STATUS `json:"none,omitempty"`
 }
 
 // MarshalJSON defers JSON marshaling to the first non-nil property, because BrokerSubscriberQueuePolicy_STATUS represents a discriminated union (JSON OneOf)
 func (policy BrokerSubscriberQueuePolicy_STATUS) MarshalJSON() ([]byte, error) {
+	if policy.All != nil {
+		return json.Marshal(policy.All)
+	}
+
 	if policy.Custom != nil {
 		return json.Marshal(policy.Custom)
+	}
+
+	if policy.None != nil {
+		return json.Marshal(policy.None)
 	}
 
 	return nil, nil
@@ -337,9 +395,17 @@ func (policy *BrokerSubscriberQueuePolicy_STATUS) UnmarshalJSON(data []byte) err
 		return err
 	}
 	discriminator := rawJson["mode"]
+	if discriminator == "All" {
+		policy.All = &BrokerSubscriberQueuePolicyAll_STATUS{}
+		return json.Unmarshal(data, policy.All)
+	}
 	if discriminator == "Custom" {
 		policy.Custom = &BrokerSubscriberQueueCustomPolicy_STATUS{}
 		return json.Unmarshal(data, policy.Custom)
+	}
+	if discriminator == "None" {
+		policy.None = &BrokerSubscriberQueuePolicyNone_STATUS{}
+		return json.Unmarshal(data, policy.None)
 	}
 
 	// No error
@@ -496,12 +562,32 @@ type BrokerRetainMessagesCustomPolicy_STATUS struct {
 	RetainSettings *BrokerRetainMessagesSettings_STATUS `json:"retainSettings,omitempty"`
 }
 
+type BrokerRetainMessagesPolicyAll_STATUS struct {
+	// Mode: 'All' to persist all retain messages, 'None' to not persist any, 'Custom' to persist only the specified topics.
+	Mode BrokerRetainMessagesPolicyAll_Mode_STATUS `json:"mode,omitempty"`
+}
+
+type BrokerRetainMessagesPolicyNone_STATUS struct {
+	// Mode: 'All' to persist all retain messages, 'None' to not persist any, 'Custom' to persist only the specified topics.
+	Mode BrokerRetainMessagesPolicyNone_Mode_STATUS `json:"mode,omitempty"`
+}
+
 type BrokerStateStoreCustomPolicy_STATUS struct {
 	// Mode: 'All' to persist all keys, 'None' to not persist any, 'Custom' to persist only the specified keys.
 	Mode BrokerStateStoreCustomPolicy_Mode_STATUS `json:"mode,omitempty"`
 
 	// StateStoreSettings: Settings for the policy.
 	StateStoreSettings *BrokerStateStorePolicySettings_STATUS `json:"stateStoreSettings,omitempty"`
+}
+
+type BrokerStateStorePolicyAll_STATUS struct {
+	// Mode: 'All' to persist all keys, 'None' to not persist any, 'Custom' to persist only the specified keys.
+	Mode BrokerStateStorePolicyAll_Mode_STATUS `json:"mode,omitempty"`
+}
+
+type BrokerStateStorePolicyNone_STATUS struct {
+	// Mode: 'All' to persist all keys, 'None' to not persist any, 'Custom' to persist only the specified keys.
+	Mode BrokerStateStorePolicyNone_Mode_STATUS `json:"mode,omitempty"`
 }
 
 type BrokerSubscriberQueueCustomPolicy_STATUS struct {
@@ -511,6 +597,16 @@ type BrokerSubscriberQueueCustomPolicy_STATUS struct {
 	// SubscriberQueueSettings: Custom policy, required if mode is Custom. Subscriber queues from all groups are persisted to
 	// disk (logical OR).
 	SubscriberQueueSettings *BrokerSubscriberQueueCustomPolicySettings_STATUS `json:"subscriberQueueSettings,omitempty"`
+}
+
+type BrokerSubscriberQueuePolicyAll_STATUS struct {
+	// Mode: 'All' to persist all subscriber queues, 'None' to not persist any, 'Custom' to persist only the specified queues.
+	Mode BrokerSubscriberQueuePolicyAll_Mode_STATUS `json:"mode,omitempty"`
+}
+
+type BrokerSubscriberQueuePolicyNone_STATUS struct {
+	// Mode: 'All' to persist all subscriber queues, 'None' to not persist any, 'Custom' to persist only the specified queues.
+	Mode BrokerSubscriberQueuePolicyNone_Mode_STATUS `json:"mode,omitempty"`
 }
 
 // Cert Manager private key properties
@@ -633,6 +729,24 @@ var brokerRetainMessagesCustomPolicy_Mode_STATUS_Values = map[string]BrokerRetai
 	"custom": BrokerRetainMessagesCustomPolicy_Mode_STATUS_Custom,
 }
 
+type BrokerRetainMessagesPolicyAll_Mode_STATUS string
+
+const BrokerRetainMessagesPolicyAll_Mode_STATUS_All = BrokerRetainMessagesPolicyAll_Mode_STATUS("All")
+
+// Mapping from string to BrokerRetainMessagesPolicyAll_Mode_STATUS
+var brokerRetainMessagesPolicyAll_Mode_STATUS_Values = map[string]BrokerRetainMessagesPolicyAll_Mode_STATUS{
+	"all": BrokerRetainMessagesPolicyAll_Mode_STATUS_All,
+}
+
+type BrokerRetainMessagesPolicyNone_Mode_STATUS string
+
+const BrokerRetainMessagesPolicyNone_Mode_STATUS_None = BrokerRetainMessagesPolicyNone_Mode_STATUS("None")
+
+// Mapping from string to BrokerRetainMessagesPolicyNone_Mode_STATUS
+var brokerRetainMessagesPolicyNone_Mode_STATUS_Values = map[string]BrokerRetainMessagesPolicyNone_Mode_STATUS{
+	"none": BrokerRetainMessagesPolicyNone_Mode_STATUS_None,
+}
+
 // Broker Retain Messages properties.
 type BrokerRetainMessagesSettings_STATUS struct {
 	// Dynamic: Controls if MQTT clients can request for disk persistence via `MQTTv5` user property. Works in addition to
@@ -650,6 +764,24 @@ const BrokerStateStoreCustomPolicy_Mode_STATUS_Custom = BrokerStateStoreCustomPo
 // Mapping from string to BrokerStateStoreCustomPolicy_Mode_STATUS
 var brokerStateStoreCustomPolicy_Mode_STATUS_Values = map[string]BrokerStateStoreCustomPolicy_Mode_STATUS{
 	"custom": BrokerStateStoreCustomPolicy_Mode_STATUS_Custom,
+}
+
+type BrokerStateStorePolicyAll_Mode_STATUS string
+
+const BrokerStateStorePolicyAll_Mode_STATUS_All = BrokerStateStorePolicyAll_Mode_STATUS("All")
+
+// Mapping from string to BrokerStateStorePolicyAll_Mode_STATUS
+var brokerStateStorePolicyAll_Mode_STATUS_Values = map[string]BrokerStateStorePolicyAll_Mode_STATUS{
+	"all": BrokerStateStorePolicyAll_Mode_STATUS_All,
+}
+
+type BrokerStateStorePolicyNone_Mode_STATUS string
+
+const BrokerStateStorePolicyNone_Mode_STATUS_None = BrokerStateStorePolicyNone_Mode_STATUS("None")
+
+// Mapping from string to BrokerStateStorePolicyNone_Mode_STATUS
+var brokerStateStorePolicyNone_Mode_STATUS_Values = map[string]BrokerStateStorePolicyNone_Mode_STATUS{
+	"none": BrokerStateStorePolicyNone_Mode_STATUS_None,
 }
 
 // Broker State Store Custom Policy Settings.
@@ -679,6 +811,24 @@ type BrokerSubscriberQueueCustomPolicySettings_STATUS struct {
 
 	// SubscriberClientIds: List of client IDs of the subscribers, wildcard * supported.
 	SubscriberClientIds []string `json:"subscriberClientIds,omitempty"`
+}
+
+type BrokerSubscriberQueuePolicyAll_Mode_STATUS string
+
+const BrokerSubscriberQueuePolicyAll_Mode_STATUS_All = BrokerSubscriberQueuePolicyAll_Mode_STATUS("All")
+
+// Mapping from string to BrokerSubscriberQueuePolicyAll_Mode_STATUS
+var brokerSubscriberQueuePolicyAll_Mode_STATUS_Values = map[string]BrokerSubscriberQueuePolicyAll_Mode_STATUS{
+	"all": BrokerSubscriberQueuePolicyAll_Mode_STATUS_All,
+}
+
+type BrokerSubscriberQueuePolicyNone_Mode_STATUS string
+
+const BrokerSubscriberQueuePolicyNone_Mode_STATUS_None = BrokerSubscriberQueuePolicyNone_Mode_STATUS("None")
+
+// Mapping from string to BrokerSubscriberQueuePolicyNone_Mode_STATUS
+var brokerSubscriberQueuePolicyNone_Mode_STATUS_Values = map[string]BrokerSubscriberQueuePolicyNone_Mode_STATUS{
+	"none": BrokerSubscriberQueuePolicyNone_Mode_STATUS_None,
 }
 
 // Private key algorithm types.

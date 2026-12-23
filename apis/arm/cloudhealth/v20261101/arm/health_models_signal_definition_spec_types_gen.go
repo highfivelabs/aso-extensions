@@ -36,6 +36,9 @@ type SignalDefinitionProperties struct {
 	// AzureResourceMetric: Mutually exclusive with all other properties
 	AzureResourceMetric *ResourceMetricSignalDefinitionProperties `json:"azureResourceMetric,omitempty"`
 
+	// External: Mutually exclusive with all other properties
+	External *SignalDefinitionPropertiesExternal `json:"external,omitempty"`
+
 	// LogAnalyticsQuery: Mutually exclusive with all other properties
 	LogAnalyticsQuery *LogAnalyticsQuerySignalDefinitionProperties `json:"logAnalyticsQuery,omitempty"`
 
@@ -47,6 +50,10 @@ type SignalDefinitionProperties struct {
 func (properties SignalDefinitionProperties) MarshalJSON() ([]byte, error) {
 	if properties.AzureResourceMetric != nil {
 		return json.Marshal(properties.AzureResourceMetric)
+	}
+
+	if properties.External != nil {
+		return json.Marshal(properties.External)
 	}
 
 	if properties.LogAnalyticsQuery != nil {
@@ -71,6 +78,10 @@ func (properties *SignalDefinitionProperties) UnmarshalJSON(data []byte) error {
 	if discriminator == "AzureResourceMetric" {
 		properties.AzureResourceMetric = &ResourceMetricSignalDefinitionProperties{}
 		return json.Unmarshal(data, properties.AzureResourceMetric)
+	}
+	if discriminator == "External" {
+		properties.External = &SignalDefinitionPropertiesExternal{}
+		return json.Unmarshal(data, properties.External)
 	}
 	if discriminator == "LogAnalyticsQuery" {
 		properties.LogAnalyticsQuery = &LogAnalyticsQuerySignalDefinitionProperties{}
@@ -175,6 +186,26 @@ type ResourceMetricSignalDefinitionProperties struct {
 
 	// TimeGrain: Time range of signal. ISO duration format like PT10M.
 	TimeGrain *string `json:"timeGrain,omitempty"`
+}
+
+type SignalDefinitionPropertiesExternal struct {
+	// DataUnit: Unit of the signal result (e.g. Bytes, MilliSeconds, Percent, Count))
+	DataUnit *string `json:"dataUnit,omitempty"`
+
+	// DisplayName: Display name
+	DisplayName *string `json:"displayName,omitempty"`
+
+	// EvaluationRules: Evaluation rules for the signal definition
+	EvaluationRules *EvaluationRule `json:"evaluationRules,omitempty"`
+
+	// RefreshInterval: Interval in which the signal is being evaluated. Defaults to PT1M (1 minute).
+	RefreshInterval *SignalDefinitionPropertiesExternal_RefreshInterval `json:"refreshInterval,omitempty"`
+
+	// SignalKind: Kind of the signal definition
+	SignalKind SignalDefinitionPropertiesExternal_SignalKind `json:"signalKind,omitempty"`
+
+	// Tags: Optional set of tags (key-value pairs)
+	Tags map[string]string `json:"tags,omitempty"`
 }
 
 // Evaluation rule for a signal definition
@@ -309,6 +340,40 @@ const ResourceMetricSignalDefinitionProperties_SignalKind_AzureResourceMetric = 
 // Mapping from string to ResourceMetricSignalDefinitionProperties_SignalKind
 var resourceMetricSignalDefinitionProperties_SignalKind_Values = map[string]ResourceMetricSignalDefinitionProperties_SignalKind{
 	"azureresourcemetric": ResourceMetricSignalDefinitionProperties_SignalKind_AzureResourceMetric,
+}
+
+// +kubebuilder:validation:Enum={"PT10M","PT15M","PT1H","PT1M","PT2H","PT30M","PT5M"}
+type SignalDefinitionPropertiesExternal_RefreshInterval string
+
+const (
+	SignalDefinitionPropertiesExternal_RefreshInterval_PT10M = SignalDefinitionPropertiesExternal_RefreshInterval("PT10M")
+	SignalDefinitionPropertiesExternal_RefreshInterval_PT15M = SignalDefinitionPropertiesExternal_RefreshInterval("PT15M")
+	SignalDefinitionPropertiesExternal_RefreshInterval_PT1H  = SignalDefinitionPropertiesExternal_RefreshInterval("PT1H")
+	SignalDefinitionPropertiesExternal_RefreshInterval_PT1M  = SignalDefinitionPropertiesExternal_RefreshInterval("PT1M")
+	SignalDefinitionPropertiesExternal_RefreshInterval_PT2H  = SignalDefinitionPropertiesExternal_RefreshInterval("PT2H")
+	SignalDefinitionPropertiesExternal_RefreshInterval_PT30M = SignalDefinitionPropertiesExternal_RefreshInterval("PT30M")
+	SignalDefinitionPropertiesExternal_RefreshInterval_PT5M  = SignalDefinitionPropertiesExternal_RefreshInterval("PT5M")
+)
+
+// Mapping from string to SignalDefinitionPropertiesExternal_RefreshInterval
+var signalDefinitionPropertiesExternal_RefreshInterval_Values = map[string]SignalDefinitionPropertiesExternal_RefreshInterval{
+	"pt10m": SignalDefinitionPropertiesExternal_RefreshInterval_PT10M,
+	"pt15m": SignalDefinitionPropertiesExternal_RefreshInterval_PT15M,
+	"pt1h":  SignalDefinitionPropertiesExternal_RefreshInterval_PT1H,
+	"pt1m":  SignalDefinitionPropertiesExternal_RefreshInterval_PT1M,
+	"pt2h":  SignalDefinitionPropertiesExternal_RefreshInterval_PT2H,
+	"pt30m": SignalDefinitionPropertiesExternal_RefreshInterval_PT30M,
+	"pt5m":  SignalDefinitionPropertiesExternal_RefreshInterval_PT5M,
+}
+
+// +kubebuilder:validation:Enum={"External"}
+type SignalDefinitionPropertiesExternal_SignalKind string
+
+const SignalDefinitionPropertiesExternal_SignalKind_External = SignalDefinitionPropertiesExternal_SignalKind("External")
+
+// Mapping from string to SignalDefinitionPropertiesExternal_SignalKind
+var signalDefinitionPropertiesExternal_SignalKind_Values = map[string]SignalDefinitionPropertiesExternal_SignalKind{
+	"external": SignalDefinitionPropertiesExternal_SignalKind_External,
 }
 
 // Threshold-based evaluation rule for a signal definition

@@ -671,7 +671,10 @@ InstancesBroker: Resource
 │   │   │   │   ├── VolumeMode: *string
 │   │   │   │   └── VolumeName: *string
 │   │   │   ├── PropertyBag: genruntime.PropertyBag
-│   │   │   ├── Retain: *Object (2 properties)
+│   │   │   ├── Retain: *Object (4 properties)
+│   │   │   │   ├── All: *Object (2 properties)
+│   │   │   │   │   ├── Mode: *string
+│   │   │   │   │   └── PropertyBag: genruntime.PropertyBag
 │   │   │   │   ├── Custom: *Object (3 properties)
 │   │   │   │   │   ├── Mode: *string
 │   │   │   │   │   ├── PropertyBag: genruntime.PropertyBag
@@ -681,8 +684,14 @@ InstancesBroker: Resource
 │   │   │   │   │       │   └── PropertyBag: genruntime.PropertyBag
 │   │   │   │   │       ├── PropertyBag: genruntime.PropertyBag
 │   │   │   │   │       └── Topics: string[]
+│   │   │   │   ├── None: *Object (2 properties)
+│   │   │   │   │   ├── Mode: *string
+│   │   │   │   │   └── PropertyBag: genruntime.PropertyBag
 │   │   │   │   └── PropertyBag: genruntime.PropertyBag
-│   │   │   ├── StateStore: *Object (2 properties)
+│   │   │   ├── StateStore: *Object (4 properties)
+│   │   │   │   ├── All: *Object (2 properties)
+│   │   │   │   │   ├── Mode: *string
+│   │   │   │   │   └── PropertyBag: genruntime.PropertyBag
 │   │   │   │   ├── Custom: *Object (3 properties)
 │   │   │   │   │   ├── Mode: *string
 │   │   │   │   │   ├── PropertyBag: genruntime.PropertyBag
@@ -695,8 +704,14 @@ InstancesBroker: Resource
 │   │   │   │   │           ├── KeyType: *string
 │   │   │   │   │           ├── Keys: string[]
 │   │   │   │   │           └── PropertyBag: genruntime.PropertyBag
+│   │   │   │   ├── None: *Object (2 properties)
+│   │   │   │   │   ├── Mode: *string
+│   │   │   │   │   └── PropertyBag: genruntime.PropertyBag
 │   │   │   │   └── PropertyBag: genruntime.PropertyBag
-│   │   │   └── SubscriberQueue: *Object (2 properties)
+│   │   │   └── SubscriberQueue: *Object (4 properties)
+│   │   │       ├── All: *Object (2 properties)
+│   │   │       │   ├── Mode: *string
+│   │   │       │   └── PropertyBag: genruntime.PropertyBag
 │   │   │       ├── Custom: *Object (3 properties)
 │   │   │       │   ├── Mode: *string
 │   │   │       │   ├── PropertyBag: genruntime.PropertyBag
@@ -706,6 +721,9 @@ InstancesBroker: Resource
 │   │   │       │       │   └── PropertyBag: genruntime.PropertyBag
 │   │   │       │       ├── PropertyBag: genruntime.PropertyBag
 │   │   │       │       └── SubscriberClientIds: string[]
+│   │   │       ├── None: *Object (2 properties)
+│   │   │       │   ├── Mode: *string
+│   │   │       │   └── PropertyBag: genruntime.PropertyBag
 │   │   │       └── PropertyBag: genruntime.PropertyBag
 │   │   └── PropertyBag: genruntime.PropertyBag
 │   └── PropertyBag: genruntime.PropertyBag
@@ -884,7 +902,10 @@ InstancesBroker: Resource
     │   │   │   ├── VolumeMode: *string
     │   │   │   └── VolumeName: *string
     │   │   ├── PropertyBag: genruntime.PropertyBag
-    │   │   ├── Retain: *Object (2 properties)
+    │   │   ├── Retain: *Object (4 properties)
+    │   │   │   ├── All: *Object (2 properties)
+    │   │   │   │   ├── Mode: *string
+    │   │   │   │   └── PropertyBag: genruntime.PropertyBag
     │   │   │   ├── Custom: *Object (3 properties)
     │   │   │   │   ├── Mode: *string
     │   │   │   │   ├── PropertyBag: genruntime.PropertyBag
@@ -894,8 +915,14 @@ InstancesBroker: Resource
     │   │   │   │       │   └── PropertyBag: genruntime.PropertyBag
     │   │   │   │       ├── PropertyBag: genruntime.PropertyBag
     │   │   │   │       └── Topics: string[]
+    │   │   │   ├── None: *Object (2 properties)
+    │   │   │   │   ├── Mode: *string
+    │   │   │   │   └── PropertyBag: genruntime.PropertyBag
     │   │   │   └── PropertyBag: genruntime.PropertyBag
-    │   │   ├── StateStore: *Object (2 properties)
+    │   │   ├── StateStore: *Object (4 properties)
+    │   │   │   ├── All: *Object (2 properties)
+    │   │   │   │   ├── Mode: *string
+    │   │   │   │   └── PropertyBag: genruntime.PropertyBag
     │   │   │   ├── Custom: *Object (3 properties)
     │   │   │   │   ├── Mode: *string
     │   │   │   │   ├── PropertyBag: genruntime.PropertyBag
@@ -908,8 +935,14 @@ InstancesBroker: Resource
     │   │   │   │           ├── KeyType: *string
     │   │   │   │           ├── Keys: string[]
     │   │   │   │           └── PropertyBag: genruntime.PropertyBag
+    │   │   │   ├── None: *Object (2 properties)
+    │   │   │   │   ├── Mode: *string
+    │   │   │   │   └── PropertyBag: genruntime.PropertyBag
     │   │   │   └── PropertyBag: genruntime.PropertyBag
-    │   │   └── SubscriberQueue: *Object (2 properties)
+    │   │   └── SubscriberQueue: *Object (4 properties)
+    │   │       ├── All: *Object (2 properties)
+    │   │       │   ├── Mode: *string
+    │   │       │   └── PropertyBag: genruntime.PropertyBag
     │   │       ├── Custom: *Object (3 properties)
     │   │       │   ├── Mode: *string
     │   │       │   ├── PropertyBag: genruntime.PropertyBag
@@ -919,6 +952,9 @@ InstancesBroker: Resource
     │   │       │       │   └── PropertyBag: genruntime.PropertyBag
     │   │       │       ├── PropertyBag: genruntime.PropertyBag
     │   │       │       └── SubscriberClientIds: string[]
+    │   │       ├── None: *Object (2 properties)
+    │   │       │   ├── Mode: *string
+    │   │       │   └── PropertyBag: genruntime.PropertyBag
     │   │       └── PropertyBag: genruntime.PropertyBag
     │   ├── PropertyBag: genruntime.PropertyBag
     │   ├── ProvisioningState: *string
@@ -958,7 +994,7 @@ InstancesBrokersAuthentication: Resource
 │   ├── Owner: *genruntime.KnownResourceReference
 │   ├── Properties: *Object (2 properties)
 │   │   ├── AuthenticationMethods: Object (5 properties)[]
-│   │   │   ├── CustomSettings: *Object (5 properties)
+│   │   │   ├── CustomSettings: *Object (6 properties)
 │   │   │   │   ├── Auth: *Object (2 properties)
 │   │   │   │   │   ├── PropertyBag: genruntime.PropertyBag
 │   │   │   │   │   └── X509: *Object (2 properties)
@@ -967,6 +1003,7 @@ InstancesBrokersAuthentication: Resource
 │   │   │   │   ├── CaCertConfigMap: *string
 │   │   │   │   ├── Endpoint: *string
 │   │   │   │   ├── Headers: map[string]string
+│   │   │   │   ├── HeadersFromSecret: *genruntime.SecretMapReference
 │   │   │   │   └── PropertyBag: genruntime.PropertyBag
 │   │   │   ├── Method: *string
 │   │   │   ├── PropertyBag: genruntime.PropertyBag
@@ -993,7 +1030,7 @@ InstancesBrokersAuthentication: Resource
     ├── Name: *string
     ├── Properties: *Object (4 properties)
     │   ├── AuthenticationMethods: Object (5 properties)[]
-    │   │   ├── CustomSettings: *Object (5 properties)
+    │   │   ├── CustomSettings: *Object (4 properties)
     │   │   │   ├── Auth: *Object (2 properties)
     │   │   │   │   ├── PropertyBag: genruntime.PropertyBag
     │   │   │   │   └── X509: *Object (2 properties)
@@ -1001,7 +1038,6 @@ InstancesBrokersAuthentication: Resource
     │   │   │   │       └── SecretRef: *string
     │   │   │   ├── CaCertConfigMap: *string
     │   │   │   ├── Endpoint: *string
-    │   │   │   ├── Headers: map[string]string
     │   │   │   └── PropertyBag: genruntime.PropertyBag
     │   │   ├── Method: *string
     │   │   ├── PropertyBag: genruntime.PropertyBag

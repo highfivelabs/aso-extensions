@@ -143,6 +143,12 @@
 | SignalAggregationGroup_STATUS                                      | v20261101 |
 | SignalDefinitionName                                               | v20261101 |
 | SignalDefinitionProperties                                         | v20261101 |
+| SignalDefinitionPropertiesExternal                                 | v20261101 |
+| SignalDefinitionPropertiesExternal_RefreshInterval                 | v20261101 |
+| SignalDefinitionPropertiesExternal_RefreshInterval_STATUS          | v20261101 |
+| SignalDefinitionPropertiesExternal_STATUS                          | v20261101 |
+| SignalDefinitionPropertiesExternal_SignalKind                      | v20261101 |
+| SignalDefinitionPropertiesExternal_SignalKind_STATUS               | v20261101 |
 | SignalDefinitionProperties_STATUS                                  | v20261101 |
 | SignalGroups                                                       | v20261101 |
 | SignalGroups_STATUS                                                | v20261101 |

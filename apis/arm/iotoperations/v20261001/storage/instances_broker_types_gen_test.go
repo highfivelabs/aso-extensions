@@ -1048,15 +1048,259 @@ func BrokerRetainMessagesPolicyGenerator() *rapid.Generator[BrokerRetainMessages
 	var gens []*rapid.Generator[BrokerRetainMessagesPolicy]
 	gens = append(gens, rapid.Custom(func(t *rapid.T) BrokerRetainMessagesPolicy {
 		var result BrokerRetainMessagesPolicy
+		result.All = rapid.Map(BrokerRetainMessagesPolicyAllGenerator(), func(it BrokerRetainMessagesPolicyAll) *BrokerRetainMessagesPolicyAll {
+			return &it
+		}). // generate one case for OneOf type
+			Draw(t, "All")
+		return result
+	}))
+	gens = append(gens, rapid.Custom(func(t *rapid.T) BrokerRetainMessagesPolicy {
+		var result BrokerRetainMessagesPolicy
 		result.Custom = rapid.Map(BrokerRetainMessagesCustomPolicyGenerator(), func(it BrokerRetainMessagesCustomPolicy) *BrokerRetainMessagesCustomPolicy {
 			return &it
 		}). // generate one case for OneOf type
 			Draw(t, "Custom")
 		return result
 	}))
+	gens = append(gens, rapid.Custom(func(t *rapid.T) BrokerRetainMessagesPolicy {
+		var result BrokerRetainMessagesPolicy
+		result.None = rapid.Map(BrokerRetainMessagesPolicyNoneGenerator(), func(it BrokerRetainMessagesPolicyNone) *BrokerRetainMessagesPolicyNone {
+			return &it
+		}). // generate one case for OneOf type
+			Draw(t, "None")
+		return result
+	}))
 	brokerRetainMessagesPolicyGenerator = rapid.OneOf(gens...)
 
 	return brokerRetainMessagesPolicyGenerator
+}
+
+func Test_BrokerRetainMessagesPolicyAll_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
+	t.Parallel()
+
+	if testing.Short() {
+		return
+	}
+
+	rapid.Check(t, RunJSONSerializationTestForBrokerRetainMessagesPolicyAll)
+}
+
+// RunJSONSerializationTestForBrokerRetainMessagesPolicyAll runs a test to see if a specific instance of BrokerRetainMessagesPolicyAll round trips to JSON and back losslessly
+func RunJSONSerializationTestForBrokerRetainMessagesPolicyAll(t *rapid.T) {
+	subject := BrokerRetainMessagesPolicyAllGenerator().Draw(t, "subject")
+	// Serialize to JSON
+	bin, err := json.Marshal(subject)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	// Deserialize back into memory
+	var actual BrokerRetainMessagesPolicyAll
+	err = json.Unmarshal(bin, &actual)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	// Check for outcome
+	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+	if !match {
+		actualFmt := pretty.Sprint(actual)
+		subjectFmt := pretty.Sprint(subject)
+		result := diff.Diff(subjectFmt, actualFmt)
+		t.Error(result)
+	}
+}
+
+// Generator of BrokerRetainMessagesPolicyAll instances for property testing - lazily instantiated by
+// BrokerRetainMessagesPolicyAllGenerator()
+var brokerRetainMessagesPolicyAllGenerator *rapid.Generator[BrokerRetainMessagesPolicyAll]
+
+// BrokerRetainMessagesPolicyAllGenerator returns a generator of BrokerRetainMessagesPolicyAll instances for property testing.
+func BrokerRetainMessagesPolicyAllGenerator() *rapid.Generator[BrokerRetainMessagesPolicyAll] {
+	if brokerRetainMessagesPolicyAllGenerator != nil {
+		return brokerRetainMessagesPolicyAllGenerator
+	}
+
+	mode := rapid.Ptr(rapid.String(), true)
+
+	brokerRetainMessagesPolicyAllGenerator = rapid.Custom(func(t *rapid.T) BrokerRetainMessagesPolicyAll {
+		var result BrokerRetainMessagesPolicyAll
+		result.Mode = mode.Draw(t, "Mode")
+		return result
+	})
+
+	return brokerRetainMessagesPolicyAllGenerator
+}
+
+func Test_BrokerRetainMessagesPolicyAll_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
+	t.Parallel()
+
+	if testing.Short() {
+		return
+	}
+
+	rapid.Check(t, RunJSONSerializationTestForBrokerRetainMessagesPolicyAll_STATUS)
+}
+
+// RunJSONSerializationTestForBrokerRetainMessagesPolicyAll_STATUS runs a test to see if a specific instance of BrokerRetainMessagesPolicyAll_STATUS round trips to JSON and back losslessly
+func RunJSONSerializationTestForBrokerRetainMessagesPolicyAll_STATUS(t *rapid.T) {
+	subject := BrokerRetainMessagesPolicyAll_STATUSGenerator().Draw(t, "subject")
+	// Serialize to JSON
+	bin, err := json.Marshal(subject)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	// Deserialize back into memory
+	var actual BrokerRetainMessagesPolicyAll_STATUS
+	err = json.Unmarshal(bin, &actual)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	// Check for outcome
+	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+	if !match {
+		actualFmt := pretty.Sprint(actual)
+		subjectFmt := pretty.Sprint(subject)
+		result := diff.Diff(subjectFmt, actualFmt)
+		t.Error(result)
+	}
+}
+
+// Generator of BrokerRetainMessagesPolicyAll_STATUS instances for property testing - lazily instantiated by
+// BrokerRetainMessagesPolicyAll_STATUSGenerator()
+var brokerRetainMessagesPolicyAll_STATUSGenerator *rapid.Generator[BrokerRetainMessagesPolicyAll_STATUS]
+
+// BrokerRetainMessagesPolicyAll_STATUSGenerator returns a generator of BrokerRetainMessagesPolicyAll_STATUS instances for property testing.
+func BrokerRetainMessagesPolicyAll_STATUSGenerator() *rapid.Generator[BrokerRetainMessagesPolicyAll_STATUS] {
+	if brokerRetainMessagesPolicyAll_STATUSGenerator != nil {
+		return brokerRetainMessagesPolicyAll_STATUSGenerator
+	}
+
+	mode := rapid.Ptr(rapid.String(), true)
+
+	brokerRetainMessagesPolicyAll_STATUSGenerator = rapid.Custom(func(t *rapid.T) BrokerRetainMessagesPolicyAll_STATUS {
+		var result BrokerRetainMessagesPolicyAll_STATUS
+		result.Mode = mode.Draw(t, "Mode")
+		return result
+	})
+
+	return brokerRetainMessagesPolicyAll_STATUSGenerator
+}
+
+func Test_BrokerRetainMessagesPolicyNone_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
+	t.Parallel()
+
+	if testing.Short() {
+		return
+	}
+
+	rapid.Check(t, RunJSONSerializationTestForBrokerRetainMessagesPolicyNone)
+}
+
+// RunJSONSerializationTestForBrokerRetainMessagesPolicyNone runs a test to see if a specific instance of BrokerRetainMessagesPolicyNone round trips to JSON and back losslessly
+func RunJSONSerializationTestForBrokerRetainMessagesPolicyNone(t *rapid.T) {
+	subject := BrokerRetainMessagesPolicyNoneGenerator().Draw(t, "subject")
+	// Serialize to JSON
+	bin, err := json.Marshal(subject)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	// Deserialize back into memory
+	var actual BrokerRetainMessagesPolicyNone
+	err = json.Unmarshal(bin, &actual)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	// Check for outcome
+	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+	if !match {
+		actualFmt := pretty.Sprint(actual)
+		subjectFmt := pretty.Sprint(subject)
+		result := diff.Diff(subjectFmt, actualFmt)
+		t.Error(result)
+	}
+}
+
+// Generator of BrokerRetainMessagesPolicyNone instances for property testing - lazily instantiated by
+// BrokerRetainMessagesPolicyNoneGenerator()
+var brokerRetainMessagesPolicyNoneGenerator *rapid.Generator[BrokerRetainMessagesPolicyNone]
+
+// BrokerRetainMessagesPolicyNoneGenerator returns a generator of BrokerRetainMessagesPolicyNone instances for property testing.
+func BrokerRetainMessagesPolicyNoneGenerator() *rapid.Generator[BrokerRetainMessagesPolicyNone] {
+	if brokerRetainMessagesPolicyNoneGenerator != nil {
+		return brokerRetainMessagesPolicyNoneGenerator
+	}
+
+	mode := rapid.Ptr(rapid.String(), true)
+
+	brokerRetainMessagesPolicyNoneGenerator = rapid.Custom(func(t *rapid.T) BrokerRetainMessagesPolicyNone {
+		var result BrokerRetainMessagesPolicyNone
+		result.Mode = mode.Draw(t, "Mode")
+		return result
+	})
+
+	return brokerRetainMessagesPolicyNoneGenerator
+}
+
+func Test_BrokerRetainMessagesPolicyNone_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
+	t.Parallel()
+
+	if testing.Short() {
+		return
+	}
+
+	rapid.Check(t, RunJSONSerializationTestForBrokerRetainMessagesPolicyNone_STATUS)
+}
+
+// RunJSONSerializationTestForBrokerRetainMessagesPolicyNone_STATUS runs a test to see if a specific instance of BrokerRetainMessagesPolicyNone_STATUS round trips to JSON and back losslessly
+func RunJSONSerializationTestForBrokerRetainMessagesPolicyNone_STATUS(t *rapid.T) {
+	subject := BrokerRetainMessagesPolicyNone_STATUSGenerator().Draw(t, "subject")
+	// Serialize to JSON
+	bin, err := json.Marshal(subject)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	// Deserialize back into memory
+	var actual BrokerRetainMessagesPolicyNone_STATUS
+	err = json.Unmarshal(bin, &actual)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	// Check for outcome
+	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+	if !match {
+		actualFmt := pretty.Sprint(actual)
+		subjectFmt := pretty.Sprint(subject)
+		result := diff.Diff(subjectFmt, actualFmt)
+		t.Error(result)
+	}
+}
+
+// Generator of BrokerRetainMessagesPolicyNone_STATUS instances for property testing - lazily instantiated by
+// BrokerRetainMessagesPolicyNone_STATUSGenerator()
+var brokerRetainMessagesPolicyNone_STATUSGenerator *rapid.Generator[BrokerRetainMessagesPolicyNone_STATUS]
+
+// BrokerRetainMessagesPolicyNone_STATUSGenerator returns a generator of BrokerRetainMessagesPolicyNone_STATUS instances for property testing.
+func BrokerRetainMessagesPolicyNone_STATUSGenerator() *rapid.Generator[BrokerRetainMessagesPolicyNone_STATUS] {
+	if brokerRetainMessagesPolicyNone_STATUSGenerator != nil {
+		return brokerRetainMessagesPolicyNone_STATUSGenerator
+	}
+
+	mode := rapid.Ptr(rapid.String(), true)
+
+	brokerRetainMessagesPolicyNone_STATUSGenerator = rapid.Custom(func(t *rapid.T) BrokerRetainMessagesPolicyNone_STATUS {
+		var result BrokerRetainMessagesPolicyNone_STATUS
+		result.Mode = mode.Draw(t, "Mode")
+		return result
+	})
+
+	return brokerRetainMessagesPolicyNone_STATUSGenerator
 }
 
 func Test_BrokerRetainMessagesPolicy_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -1109,10 +1353,26 @@ func BrokerRetainMessagesPolicy_STATUSGenerator() *rapid.Generator[BrokerRetainM
 	var gens []*rapid.Generator[BrokerRetainMessagesPolicy_STATUS]
 	gens = append(gens, rapid.Custom(func(t *rapid.T) BrokerRetainMessagesPolicy_STATUS {
 		var result BrokerRetainMessagesPolicy_STATUS
+		result.All = rapid.Map(BrokerRetainMessagesPolicyAll_STATUSGenerator(), func(it BrokerRetainMessagesPolicyAll_STATUS) *BrokerRetainMessagesPolicyAll_STATUS {
+			return &it
+		}). // generate one case for OneOf type
+			Draw(t, "All")
+		return result
+	}))
+	gens = append(gens, rapid.Custom(func(t *rapid.T) BrokerRetainMessagesPolicy_STATUS {
+		var result BrokerRetainMessagesPolicy_STATUS
 		result.Custom = rapid.Map(BrokerRetainMessagesCustomPolicy_STATUSGenerator(), func(it BrokerRetainMessagesCustomPolicy_STATUS) *BrokerRetainMessagesCustomPolicy_STATUS {
 			return &it
 		}). // generate one case for OneOf type
 			Draw(t, "Custom")
+		return result
+	}))
+	gens = append(gens, rapid.Custom(func(t *rapid.T) BrokerRetainMessagesPolicy_STATUS {
+		var result BrokerRetainMessagesPolicy_STATUS
+		result.None = rapid.Map(BrokerRetainMessagesPolicyNone_STATUSGenerator(), func(it BrokerRetainMessagesPolicyNone_STATUS) *BrokerRetainMessagesPolicyNone_STATUS {
+			return &it
+		}). // generate one case for OneOf type
+			Draw(t, "None")
 		return result
 	}))
 	brokerRetainMessagesPolicy_STATUSGenerator = rapid.OneOf(gens...)
@@ -1520,15 +1780,259 @@ func BrokerStateStorePolicyGenerator() *rapid.Generator[BrokerStateStorePolicy] 
 	var gens []*rapid.Generator[BrokerStateStorePolicy]
 	gens = append(gens, rapid.Custom(func(t *rapid.T) BrokerStateStorePolicy {
 		var result BrokerStateStorePolicy
+		result.All = rapid.Map(BrokerStateStorePolicyAllGenerator(), func(it BrokerStateStorePolicyAll) *BrokerStateStorePolicyAll {
+			return &it
+		}). // generate one case for OneOf type
+			Draw(t, "All")
+		return result
+	}))
+	gens = append(gens, rapid.Custom(func(t *rapid.T) BrokerStateStorePolicy {
+		var result BrokerStateStorePolicy
 		result.Custom = rapid.Map(BrokerStateStoreCustomPolicyGenerator(), func(it BrokerStateStoreCustomPolicy) *BrokerStateStoreCustomPolicy {
 			return &it
 		}). // generate one case for OneOf type
 			Draw(t, "Custom")
 		return result
 	}))
+	gens = append(gens, rapid.Custom(func(t *rapid.T) BrokerStateStorePolicy {
+		var result BrokerStateStorePolicy
+		result.None = rapid.Map(BrokerStateStorePolicyNoneGenerator(), func(it BrokerStateStorePolicyNone) *BrokerStateStorePolicyNone {
+			return &it
+		}). // generate one case for OneOf type
+			Draw(t, "None")
+		return result
+	}))
 	brokerStateStorePolicyGenerator = rapid.OneOf(gens...)
 
 	return brokerStateStorePolicyGenerator
+}
+
+func Test_BrokerStateStorePolicyAll_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
+	t.Parallel()
+
+	if testing.Short() {
+		return
+	}
+
+	rapid.Check(t, RunJSONSerializationTestForBrokerStateStorePolicyAll)
+}
+
+// RunJSONSerializationTestForBrokerStateStorePolicyAll runs a test to see if a specific instance of BrokerStateStorePolicyAll round trips to JSON and back losslessly
+func RunJSONSerializationTestForBrokerStateStorePolicyAll(t *rapid.T) {
+	subject := BrokerStateStorePolicyAllGenerator().Draw(t, "subject")
+	// Serialize to JSON
+	bin, err := json.Marshal(subject)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	// Deserialize back into memory
+	var actual BrokerStateStorePolicyAll
+	err = json.Unmarshal(bin, &actual)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	// Check for outcome
+	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+	if !match {
+		actualFmt := pretty.Sprint(actual)
+		subjectFmt := pretty.Sprint(subject)
+		result := diff.Diff(subjectFmt, actualFmt)
+		t.Error(result)
+	}
+}
+
+// Generator of BrokerStateStorePolicyAll instances for property testing - lazily instantiated by
+// BrokerStateStorePolicyAllGenerator()
+var brokerStateStorePolicyAllGenerator *rapid.Generator[BrokerStateStorePolicyAll]
+
+// BrokerStateStorePolicyAllGenerator returns a generator of BrokerStateStorePolicyAll instances for property testing.
+func BrokerStateStorePolicyAllGenerator() *rapid.Generator[BrokerStateStorePolicyAll] {
+	if brokerStateStorePolicyAllGenerator != nil {
+		return brokerStateStorePolicyAllGenerator
+	}
+
+	mode := rapid.Ptr(rapid.String(), true)
+
+	brokerStateStorePolicyAllGenerator = rapid.Custom(func(t *rapid.T) BrokerStateStorePolicyAll {
+		var result BrokerStateStorePolicyAll
+		result.Mode = mode.Draw(t, "Mode")
+		return result
+	})
+
+	return brokerStateStorePolicyAllGenerator
+}
+
+func Test_BrokerStateStorePolicyAll_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
+	t.Parallel()
+
+	if testing.Short() {
+		return
+	}
+
+	rapid.Check(t, RunJSONSerializationTestForBrokerStateStorePolicyAll_STATUS)
+}
+
+// RunJSONSerializationTestForBrokerStateStorePolicyAll_STATUS runs a test to see if a specific instance of BrokerStateStorePolicyAll_STATUS round trips to JSON and back losslessly
+func RunJSONSerializationTestForBrokerStateStorePolicyAll_STATUS(t *rapid.T) {
+	subject := BrokerStateStorePolicyAll_STATUSGenerator().Draw(t, "subject")
+	// Serialize to JSON
+	bin, err := json.Marshal(subject)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	// Deserialize back into memory
+	var actual BrokerStateStorePolicyAll_STATUS
+	err = json.Unmarshal(bin, &actual)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	// Check for outcome
+	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+	if !match {
+		actualFmt := pretty.Sprint(actual)
+		subjectFmt := pretty.Sprint(subject)
+		result := diff.Diff(subjectFmt, actualFmt)
+		t.Error(result)
+	}
+}
+
+// Generator of BrokerStateStorePolicyAll_STATUS instances for property testing - lazily instantiated by
+// BrokerStateStorePolicyAll_STATUSGenerator()
+var brokerStateStorePolicyAll_STATUSGenerator *rapid.Generator[BrokerStateStorePolicyAll_STATUS]
+
+// BrokerStateStorePolicyAll_STATUSGenerator returns a generator of BrokerStateStorePolicyAll_STATUS instances for property testing.
+func BrokerStateStorePolicyAll_STATUSGenerator() *rapid.Generator[BrokerStateStorePolicyAll_STATUS] {
+	if brokerStateStorePolicyAll_STATUSGenerator != nil {
+		return brokerStateStorePolicyAll_STATUSGenerator
+	}
+
+	mode := rapid.Ptr(rapid.String(), true)
+
+	brokerStateStorePolicyAll_STATUSGenerator = rapid.Custom(func(t *rapid.T) BrokerStateStorePolicyAll_STATUS {
+		var result BrokerStateStorePolicyAll_STATUS
+		result.Mode = mode.Draw(t, "Mode")
+		return result
+	})
+
+	return brokerStateStorePolicyAll_STATUSGenerator
+}
+
+func Test_BrokerStateStorePolicyNone_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
+	t.Parallel()
+
+	if testing.Short() {
+		return
+	}
+
+	rapid.Check(t, RunJSONSerializationTestForBrokerStateStorePolicyNone)
+}
+
+// RunJSONSerializationTestForBrokerStateStorePolicyNone runs a test to see if a specific instance of BrokerStateStorePolicyNone round trips to JSON and back losslessly
+func RunJSONSerializationTestForBrokerStateStorePolicyNone(t *rapid.T) {
+	subject := BrokerStateStorePolicyNoneGenerator().Draw(t, "subject")
+	// Serialize to JSON
+	bin, err := json.Marshal(subject)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	// Deserialize back into memory
+	var actual BrokerStateStorePolicyNone
+	err = json.Unmarshal(bin, &actual)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	// Check for outcome
+	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+	if !match {
+		actualFmt := pretty.Sprint(actual)
+		subjectFmt := pretty.Sprint(subject)
+		result := diff.Diff(subjectFmt, actualFmt)
+		t.Error(result)
+	}
+}
+
+// Generator of BrokerStateStorePolicyNone instances for property testing - lazily instantiated by
+// BrokerStateStorePolicyNoneGenerator()
+var brokerStateStorePolicyNoneGenerator *rapid.Generator[BrokerStateStorePolicyNone]
+
+// BrokerStateStorePolicyNoneGenerator returns a generator of BrokerStateStorePolicyNone instances for property testing.
+func BrokerStateStorePolicyNoneGenerator() *rapid.Generator[BrokerStateStorePolicyNone] {
+	if brokerStateStorePolicyNoneGenerator != nil {
+		return brokerStateStorePolicyNoneGenerator
+	}
+
+	mode := rapid.Ptr(rapid.String(), true)
+
+	brokerStateStorePolicyNoneGenerator = rapid.Custom(func(t *rapid.T) BrokerStateStorePolicyNone {
+		var result BrokerStateStorePolicyNone
+		result.Mode = mode.Draw(t, "Mode")
+		return result
+	})
+
+	return brokerStateStorePolicyNoneGenerator
+}
+
+func Test_BrokerStateStorePolicyNone_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
+	t.Parallel()
+
+	if testing.Short() {
+		return
+	}
+
+	rapid.Check(t, RunJSONSerializationTestForBrokerStateStorePolicyNone_STATUS)
+}
+
+// RunJSONSerializationTestForBrokerStateStorePolicyNone_STATUS runs a test to see if a specific instance of BrokerStateStorePolicyNone_STATUS round trips to JSON and back losslessly
+func RunJSONSerializationTestForBrokerStateStorePolicyNone_STATUS(t *rapid.T) {
+	subject := BrokerStateStorePolicyNone_STATUSGenerator().Draw(t, "subject")
+	// Serialize to JSON
+	bin, err := json.Marshal(subject)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	// Deserialize back into memory
+	var actual BrokerStateStorePolicyNone_STATUS
+	err = json.Unmarshal(bin, &actual)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	// Check for outcome
+	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+	if !match {
+		actualFmt := pretty.Sprint(actual)
+		subjectFmt := pretty.Sprint(subject)
+		result := diff.Diff(subjectFmt, actualFmt)
+		t.Error(result)
+	}
+}
+
+// Generator of BrokerStateStorePolicyNone_STATUS instances for property testing - lazily instantiated by
+// BrokerStateStorePolicyNone_STATUSGenerator()
+var brokerStateStorePolicyNone_STATUSGenerator *rapid.Generator[BrokerStateStorePolicyNone_STATUS]
+
+// BrokerStateStorePolicyNone_STATUSGenerator returns a generator of BrokerStateStorePolicyNone_STATUS instances for property testing.
+func BrokerStateStorePolicyNone_STATUSGenerator() *rapid.Generator[BrokerStateStorePolicyNone_STATUS] {
+	if brokerStateStorePolicyNone_STATUSGenerator != nil {
+		return brokerStateStorePolicyNone_STATUSGenerator
+	}
+
+	mode := rapid.Ptr(rapid.String(), true)
+
+	brokerStateStorePolicyNone_STATUSGenerator = rapid.Custom(func(t *rapid.T) BrokerStateStorePolicyNone_STATUS {
+		var result BrokerStateStorePolicyNone_STATUS
+		result.Mode = mode.Draw(t, "Mode")
+		return result
+	})
+
+	return brokerStateStorePolicyNone_STATUSGenerator
 }
 
 func Test_BrokerStateStorePolicyResources_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -1817,10 +2321,26 @@ func BrokerStateStorePolicy_STATUSGenerator() *rapid.Generator[BrokerStateStoreP
 	var gens []*rapid.Generator[BrokerStateStorePolicy_STATUS]
 	gens = append(gens, rapid.Custom(func(t *rapid.T) BrokerStateStorePolicy_STATUS {
 		var result BrokerStateStorePolicy_STATUS
+		result.All = rapid.Map(BrokerStateStorePolicyAll_STATUSGenerator(), func(it BrokerStateStorePolicyAll_STATUS) *BrokerStateStorePolicyAll_STATUS {
+			return &it
+		}). // generate one case for OneOf type
+			Draw(t, "All")
+		return result
+	}))
+	gens = append(gens, rapid.Custom(func(t *rapid.T) BrokerStateStorePolicy_STATUS {
+		var result BrokerStateStorePolicy_STATUS
 		result.Custom = rapid.Map(BrokerStateStoreCustomPolicy_STATUSGenerator(), func(it BrokerStateStoreCustomPolicy_STATUS) *BrokerStateStoreCustomPolicy_STATUS {
 			return &it
 		}). // generate one case for OneOf type
 			Draw(t, "Custom")
+		return result
+	}))
+	gens = append(gens, rapid.Custom(func(t *rapid.T) BrokerStateStorePolicy_STATUS {
+		var result BrokerStateStorePolicy_STATUS
+		result.None = rapid.Map(BrokerStateStorePolicyNone_STATUSGenerator(), func(it BrokerStateStorePolicyNone_STATUS) *BrokerStateStorePolicyNone_STATUS {
+			return &it
+		}). // generate one case for OneOf type
+			Draw(t, "None")
 		return result
 	}))
 	brokerStateStorePolicy_STATUSGenerator = rapid.OneOf(gens...)
@@ -2285,15 +2805,259 @@ func BrokerSubscriberQueuePolicyGenerator() *rapid.Generator[BrokerSubscriberQue
 	var gens []*rapid.Generator[BrokerSubscriberQueuePolicy]
 	gens = append(gens, rapid.Custom(func(t *rapid.T) BrokerSubscriberQueuePolicy {
 		var result BrokerSubscriberQueuePolicy
+		result.All = rapid.Map(BrokerSubscriberQueuePolicyAllGenerator(), func(it BrokerSubscriberQueuePolicyAll) *BrokerSubscriberQueuePolicyAll {
+			return &it
+		}). // generate one case for OneOf type
+			Draw(t, "All")
+		return result
+	}))
+	gens = append(gens, rapid.Custom(func(t *rapid.T) BrokerSubscriberQueuePolicy {
+		var result BrokerSubscriberQueuePolicy
 		result.Custom = rapid.Map(BrokerSubscriberQueueCustomPolicyGenerator(), func(it BrokerSubscriberQueueCustomPolicy) *BrokerSubscriberQueueCustomPolicy {
 			return &it
 		}). // generate one case for OneOf type
 			Draw(t, "Custom")
 		return result
 	}))
+	gens = append(gens, rapid.Custom(func(t *rapid.T) BrokerSubscriberQueuePolicy {
+		var result BrokerSubscriberQueuePolicy
+		result.None = rapid.Map(BrokerSubscriberQueuePolicyNoneGenerator(), func(it BrokerSubscriberQueuePolicyNone) *BrokerSubscriberQueuePolicyNone {
+			return &it
+		}). // generate one case for OneOf type
+			Draw(t, "None")
+		return result
+	}))
 	brokerSubscriberQueuePolicyGenerator = rapid.OneOf(gens...)
 
 	return brokerSubscriberQueuePolicyGenerator
+}
+
+func Test_BrokerSubscriberQueuePolicyAll_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
+	t.Parallel()
+
+	if testing.Short() {
+		return
+	}
+
+	rapid.Check(t, RunJSONSerializationTestForBrokerSubscriberQueuePolicyAll)
+}
+
+// RunJSONSerializationTestForBrokerSubscriberQueuePolicyAll runs a test to see if a specific instance of BrokerSubscriberQueuePolicyAll round trips to JSON and back losslessly
+func RunJSONSerializationTestForBrokerSubscriberQueuePolicyAll(t *rapid.T) {
+	subject := BrokerSubscriberQueuePolicyAllGenerator().Draw(t, "subject")
+	// Serialize to JSON
+	bin, err := json.Marshal(subject)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	// Deserialize back into memory
+	var actual BrokerSubscriberQueuePolicyAll
+	err = json.Unmarshal(bin, &actual)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	// Check for outcome
+	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+	if !match {
+		actualFmt := pretty.Sprint(actual)
+		subjectFmt := pretty.Sprint(subject)
+		result := diff.Diff(subjectFmt, actualFmt)
+		t.Error(result)
+	}
+}
+
+// Generator of BrokerSubscriberQueuePolicyAll instances for property testing - lazily instantiated by
+// BrokerSubscriberQueuePolicyAllGenerator()
+var brokerSubscriberQueuePolicyAllGenerator *rapid.Generator[BrokerSubscriberQueuePolicyAll]
+
+// BrokerSubscriberQueuePolicyAllGenerator returns a generator of BrokerSubscriberQueuePolicyAll instances for property testing.
+func BrokerSubscriberQueuePolicyAllGenerator() *rapid.Generator[BrokerSubscriberQueuePolicyAll] {
+	if brokerSubscriberQueuePolicyAllGenerator != nil {
+		return brokerSubscriberQueuePolicyAllGenerator
+	}
+
+	mode := rapid.Ptr(rapid.String(), true)
+
+	brokerSubscriberQueuePolicyAllGenerator = rapid.Custom(func(t *rapid.T) BrokerSubscriberQueuePolicyAll {
+		var result BrokerSubscriberQueuePolicyAll
+		result.Mode = mode.Draw(t, "Mode")
+		return result
+	})
+
+	return brokerSubscriberQueuePolicyAllGenerator
+}
+
+func Test_BrokerSubscriberQueuePolicyAll_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
+	t.Parallel()
+
+	if testing.Short() {
+		return
+	}
+
+	rapid.Check(t, RunJSONSerializationTestForBrokerSubscriberQueuePolicyAll_STATUS)
+}
+
+// RunJSONSerializationTestForBrokerSubscriberQueuePolicyAll_STATUS runs a test to see if a specific instance of BrokerSubscriberQueuePolicyAll_STATUS round trips to JSON and back losslessly
+func RunJSONSerializationTestForBrokerSubscriberQueuePolicyAll_STATUS(t *rapid.T) {
+	subject := BrokerSubscriberQueuePolicyAll_STATUSGenerator().Draw(t, "subject")
+	// Serialize to JSON
+	bin, err := json.Marshal(subject)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	// Deserialize back into memory
+	var actual BrokerSubscriberQueuePolicyAll_STATUS
+	err = json.Unmarshal(bin, &actual)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	// Check for outcome
+	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+	if !match {
+		actualFmt := pretty.Sprint(actual)
+		subjectFmt := pretty.Sprint(subject)
+		result := diff.Diff(subjectFmt, actualFmt)
+		t.Error(result)
+	}
+}
+
+// Generator of BrokerSubscriberQueuePolicyAll_STATUS instances for property testing - lazily instantiated by
+// BrokerSubscriberQueuePolicyAll_STATUSGenerator()
+var brokerSubscriberQueuePolicyAll_STATUSGenerator *rapid.Generator[BrokerSubscriberQueuePolicyAll_STATUS]
+
+// BrokerSubscriberQueuePolicyAll_STATUSGenerator returns a generator of BrokerSubscriberQueuePolicyAll_STATUS instances for property testing.
+func BrokerSubscriberQueuePolicyAll_STATUSGenerator() *rapid.Generator[BrokerSubscriberQueuePolicyAll_STATUS] {
+	if brokerSubscriberQueuePolicyAll_STATUSGenerator != nil {
+		return brokerSubscriberQueuePolicyAll_STATUSGenerator
+	}
+
+	mode := rapid.Ptr(rapid.String(), true)
+
+	brokerSubscriberQueuePolicyAll_STATUSGenerator = rapid.Custom(func(t *rapid.T) BrokerSubscriberQueuePolicyAll_STATUS {
+		var result BrokerSubscriberQueuePolicyAll_STATUS
+		result.Mode = mode.Draw(t, "Mode")
+		return result
+	})
+
+	return brokerSubscriberQueuePolicyAll_STATUSGenerator
+}
+
+func Test_BrokerSubscriberQueuePolicyNone_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
+	t.Parallel()
+
+	if testing.Short() {
+		return
+	}
+
+	rapid.Check(t, RunJSONSerializationTestForBrokerSubscriberQueuePolicyNone)
+}
+
+// RunJSONSerializationTestForBrokerSubscriberQueuePolicyNone runs a test to see if a specific instance of BrokerSubscriberQueuePolicyNone round trips to JSON and back losslessly
+func RunJSONSerializationTestForBrokerSubscriberQueuePolicyNone(t *rapid.T) {
+	subject := BrokerSubscriberQueuePolicyNoneGenerator().Draw(t, "subject")
+	// Serialize to JSON
+	bin, err := json.Marshal(subject)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	// Deserialize back into memory
+	var actual BrokerSubscriberQueuePolicyNone
+	err = json.Unmarshal(bin, &actual)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	// Check for outcome
+	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+	if !match {
+		actualFmt := pretty.Sprint(actual)
+		subjectFmt := pretty.Sprint(subject)
+		result := diff.Diff(subjectFmt, actualFmt)
+		t.Error(result)
+	}
+}
+
+// Generator of BrokerSubscriberQueuePolicyNone instances for property testing - lazily instantiated by
+// BrokerSubscriberQueuePolicyNoneGenerator()
+var brokerSubscriberQueuePolicyNoneGenerator *rapid.Generator[BrokerSubscriberQueuePolicyNone]
+
+// BrokerSubscriberQueuePolicyNoneGenerator returns a generator of BrokerSubscriberQueuePolicyNone instances for property testing.
+func BrokerSubscriberQueuePolicyNoneGenerator() *rapid.Generator[BrokerSubscriberQueuePolicyNone] {
+	if brokerSubscriberQueuePolicyNoneGenerator != nil {
+		return brokerSubscriberQueuePolicyNoneGenerator
+	}
+
+	mode := rapid.Ptr(rapid.String(), true)
+
+	brokerSubscriberQueuePolicyNoneGenerator = rapid.Custom(func(t *rapid.T) BrokerSubscriberQueuePolicyNone {
+		var result BrokerSubscriberQueuePolicyNone
+		result.Mode = mode.Draw(t, "Mode")
+		return result
+	})
+
+	return brokerSubscriberQueuePolicyNoneGenerator
+}
+
+func Test_BrokerSubscriberQueuePolicyNone_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
+	t.Parallel()
+
+	if testing.Short() {
+		return
+	}
+
+	rapid.Check(t, RunJSONSerializationTestForBrokerSubscriberQueuePolicyNone_STATUS)
+}
+
+// RunJSONSerializationTestForBrokerSubscriberQueuePolicyNone_STATUS runs a test to see if a specific instance of BrokerSubscriberQueuePolicyNone_STATUS round trips to JSON and back losslessly
+func RunJSONSerializationTestForBrokerSubscriberQueuePolicyNone_STATUS(t *rapid.T) {
+	subject := BrokerSubscriberQueuePolicyNone_STATUSGenerator().Draw(t, "subject")
+	// Serialize to JSON
+	bin, err := json.Marshal(subject)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	// Deserialize back into memory
+	var actual BrokerSubscriberQueuePolicyNone_STATUS
+	err = json.Unmarshal(bin, &actual)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	// Check for outcome
+	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+	if !match {
+		actualFmt := pretty.Sprint(actual)
+		subjectFmt := pretty.Sprint(subject)
+		result := diff.Diff(subjectFmt, actualFmt)
+		t.Error(result)
+	}
+}
+
+// Generator of BrokerSubscriberQueuePolicyNone_STATUS instances for property testing - lazily instantiated by
+// BrokerSubscriberQueuePolicyNone_STATUSGenerator()
+var brokerSubscriberQueuePolicyNone_STATUSGenerator *rapid.Generator[BrokerSubscriberQueuePolicyNone_STATUS]
+
+// BrokerSubscriberQueuePolicyNone_STATUSGenerator returns a generator of BrokerSubscriberQueuePolicyNone_STATUS instances for property testing.
+func BrokerSubscriberQueuePolicyNone_STATUSGenerator() *rapid.Generator[BrokerSubscriberQueuePolicyNone_STATUS] {
+	if brokerSubscriberQueuePolicyNone_STATUSGenerator != nil {
+		return brokerSubscriberQueuePolicyNone_STATUSGenerator
+	}
+
+	mode := rapid.Ptr(rapid.String(), true)
+
+	brokerSubscriberQueuePolicyNone_STATUSGenerator = rapid.Custom(func(t *rapid.T) BrokerSubscriberQueuePolicyNone_STATUS {
+		var result BrokerSubscriberQueuePolicyNone_STATUS
+		result.Mode = mode.Draw(t, "Mode")
+		return result
+	})
+
+	return brokerSubscriberQueuePolicyNone_STATUSGenerator
 }
 
 func Test_BrokerSubscriberQueuePolicy_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -2346,10 +3110,26 @@ func BrokerSubscriberQueuePolicy_STATUSGenerator() *rapid.Generator[BrokerSubscr
 	var gens []*rapid.Generator[BrokerSubscriberQueuePolicy_STATUS]
 	gens = append(gens, rapid.Custom(func(t *rapid.T) BrokerSubscriberQueuePolicy_STATUS {
 		var result BrokerSubscriberQueuePolicy_STATUS
+		result.All = rapid.Map(BrokerSubscriberQueuePolicyAll_STATUSGenerator(), func(it BrokerSubscriberQueuePolicyAll_STATUS) *BrokerSubscriberQueuePolicyAll_STATUS {
+			return &it
+		}). // generate one case for OneOf type
+			Draw(t, "All")
+		return result
+	}))
+	gens = append(gens, rapid.Custom(func(t *rapid.T) BrokerSubscriberQueuePolicy_STATUS {
+		var result BrokerSubscriberQueuePolicy_STATUS
 		result.Custom = rapid.Map(BrokerSubscriberQueueCustomPolicy_STATUSGenerator(), func(it BrokerSubscriberQueueCustomPolicy_STATUS) *BrokerSubscriberQueueCustomPolicy_STATUS {
 			return &it
 		}). // generate one case for OneOf type
 			Draw(t, "Custom")
+		return result
+	}))
+	gens = append(gens, rapid.Custom(func(t *rapid.T) BrokerSubscriberQueuePolicy_STATUS {
+		var result BrokerSubscriberQueuePolicy_STATUS
+		result.None = rapid.Map(BrokerSubscriberQueuePolicyNone_STATUSGenerator(), func(it BrokerSubscriberQueuePolicyNone_STATUS) *BrokerSubscriberQueuePolicyNone_STATUS {
+			return &it
+		}). // generate one case for OneOf type
+			Draw(t, "None")
 		return result
 	}))
 	brokerSubscriberQueuePolicy_STATUSGenerator = rapid.OneOf(gens...)

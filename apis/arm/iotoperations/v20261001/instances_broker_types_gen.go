@@ -4838,8 +4838,14 @@ func (encryption *BrokerPersistenceEncryption_STATUS) AssignProperties_To_Broker
 }
 
 type BrokerRetainMessagesPolicy struct {
+	// All: Mutually exclusive with all other properties
+	All *BrokerRetainMessagesPolicyAll `json:"all,omitempty"`
+
 	// Custom: Mutually exclusive with all other properties
 	Custom *BrokerRetainMessagesCustomPolicy `json:"custom,omitempty"`
+
+	// None: Mutually exclusive with all other properties
+	None *BrokerRetainMessagesPolicyNone `json:"none,omitempty"`
 }
 
 var _ genruntime.ARMTransformer = &BrokerRetainMessagesPolicy{}
@@ -4851,6 +4857,16 @@ func (policy *BrokerRetainMessagesPolicy) ConvertToARM(resolved genruntime.Conve
 	}
 	result := &arm.BrokerRetainMessagesPolicy{}
 
+	// Set property "All":
+	if policy.All != nil {
+		all_ARM, err := policy.All.ConvertToARM(resolved)
+		if err != nil {
+			return nil, err
+		}
+		all := *all_ARM.(*arm.BrokerRetainMessagesPolicyAll)
+		result.All = &all
+	}
+
 	// Set property "Custom":
 	if policy.Custom != nil {
 		custom_ARM, err := policy.Custom.ConvertToARM(resolved)
@@ -4859,6 +4875,16 @@ func (policy *BrokerRetainMessagesPolicy) ConvertToARM(resolved genruntime.Conve
 		}
 		custom := *custom_ARM.(*arm.BrokerRetainMessagesCustomPolicy)
 		result.Custom = &custom
+	}
+
+	// Set property "None":
+	if policy.None != nil {
+		none_ARM, err := policy.None.ConvertToARM(resolved)
+		if err != nil {
+			return nil, err
+		}
+		none := *none_ARM.(*arm.BrokerRetainMessagesPolicyNone)
+		result.None = &none
 	}
 	return result, nil
 }
@@ -4875,6 +4901,17 @@ func (policy *BrokerRetainMessagesPolicy) PopulateFromARM(owner genruntime.Arbit
 		return fmt.Errorf("unexpected type supplied for PopulateFromARM() function. Expected arm.BrokerRetainMessagesPolicy, got %T", armInput)
 	}
 
+	// Set property "All":
+	if typedInput.All != nil {
+		var all1 BrokerRetainMessagesPolicyAll
+		err := all1.PopulateFromARM(owner, *typedInput.All)
+		if err != nil {
+			return err
+		}
+		all := all1
+		policy.All = &all
+	}
+
 	// Set property "Custom":
 	if typedInput.Custom != nil {
 		var custom1 BrokerRetainMessagesCustomPolicy
@@ -4886,12 +4923,35 @@ func (policy *BrokerRetainMessagesPolicy) PopulateFromARM(owner genruntime.Arbit
 		policy.Custom = &custom
 	}
 
+	// Set property "None":
+	if typedInput.None != nil {
+		var none1 BrokerRetainMessagesPolicyNone
+		err := none1.PopulateFromARM(owner, *typedInput.None)
+		if err != nil {
+			return err
+		}
+		none := none1
+		policy.None = &none
+	}
+
 	// No error
 	return nil
 }
 
 // AssignProperties_From_BrokerRetainMessagesPolicy populates our BrokerRetainMessagesPolicy from the provided source BrokerRetainMessagesPolicy
 func (policy *BrokerRetainMessagesPolicy) AssignProperties_From_BrokerRetainMessagesPolicy(source *storage.BrokerRetainMessagesPolicy) error {
+
+	// All
+	if source.All != nil {
+		var all BrokerRetainMessagesPolicyAll
+		err := all.AssignProperties_From_BrokerRetainMessagesPolicyAll(source.All)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_From_BrokerRetainMessagesPolicyAll() to populate field All")
+		}
+		policy.All = &all
+	} else {
+		policy.All = nil
+	}
 
 	// Custom
 	if source.Custom != nil {
@@ -4905,6 +4965,18 @@ func (policy *BrokerRetainMessagesPolicy) AssignProperties_From_BrokerRetainMess
 		policy.Custom = nil
 	}
 
+	// None
+	if source.None != nil {
+		var none BrokerRetainMessagesPolicyNone
+		err := none.AssignProperties_From_BrokerRetainMessagesPolicyNone(source.None)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_From_BrokerRetainMessagesPolicyNone() to populate field None")
+		}
+		policy.None = &none
+	} else {
+		policy.None = nil
+	}
+
 	// No error
 	return nil
 }
@@ -4913,6 +4985,18 @@ func (policy *BrokerRetainMessagesPolicy) AssignProperties_From_BrokerRetainMess
 func (policy *BrokerRetainMessagesPolicy) AssignProperties_To_BrokerRetainMessagesPolicy(destination *storage.BrokerRetainMessagesPolicy) error {
 	// Create a new property bag
 	propertyBag := genruntime.NewPropertyBag()
+
+	// All
+	if policy.All != nil {
+		var all storage.BrokerRetainMessagesPolicyAll
+		err := policy.All.AssignProperties_To_BrokerRetainMessagesPolicyAll(&all)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_To_BrokerRetainMessagesPolicyAll() to populate field All")
+		}
+		destination.All = &all
+	} else {
+		destination.All = nil
+	}
 
 	// Custom
 	if policy.Custom != nil {
@@ -4924,6 +5008,18 @@ func (policy *BrokerRetainMessagesPolicy) AssignProperties_To_BrokerRetainMessag
 		destination.Custom = &custom
 	} else {
 		destination.Custom = nil
+	}
+
+	// None
+	if policy.None != nil {
+		var none storage.BrokerRetainMessagesPolicyNone
+		err := policy.None.AssignProperties_To_BrokerRetainMessagesPolicyNone(&none)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_To_BrokerRetainMessagesPolicyNone() to populate field None")
+		}
+		destination.None = &none
+	} else {
+		destination.None = nil
 	}
 
 	// Update the property bag
@@ -4940,6 +5036,18 @@ func (policy *BrokerRetainMessagesPolicy) AssignProperties_To_BrokerRetainMessag
 // Initialize_From_BrokerRetainMessagesPolicy_STATUS populates our BrokerRetainMessagesPolicy from the provided source BrokerRetainMessagesPolicy_STATUS
 func (policy *BrokerRetainMessagesPolicy) Initialize_From_BrokerRetainMessagesPolicy_STATUS(source *BrokerRetainMessagesPolicy_STATUS) error {
 
+	// All
+	if source.All != nil {
+		var all BrokerRetainMessagesPolicyAll
+		err := all.Initialize_From_BrokerRetainMessagesPolicyAll_STATUS(source.All)
+		if err != nil {
+			return eris.Wrap(err, "calling Initialize_From_BrokerRetainMessagesPolicyAll_STATUS() to populate field All")
+		}
+		policy.All = &all
+	} else {
+		policy.All = nil
+	}
+
 	// Custom
 	if source.Custom != nil {
 		var custom BrokerRetainMessagesCustomPolicy
@@ -4952,13 +5060,31 @@ func (policy *BrokerRetainMessagesPolicy) Initialize_From_BrokerRetainMessagesPo
 		policy.Custom = nil
 	}
 
+	// None
+	if source.None != nil {
+		var none BrokerRetainMessagesPolicyNone
+		err := none.Initialize_From_BrokerRetainMessagesPolicyNone_STATUS(source.None)
+		if err != nil {
+			return eris.Wrap(err, "calling Initialize_From_BrokerRetainMessagesPolicyNone_STATUS() to populate field None")
+		}
+		policy.None = &none
+	} else {
+		policy.None = nil
+	}
+
 	// No error
 	return nil
 }
 
 type BrokerRetainMessagesPolicy_STATUS struct {
+	// All: Mutually exclusive with all other properties
+	All *BrokerRetainMessagesPolicyAll_STATUS `json:"all,omitempty"`
+
 	// Custom: Mutually exclusive with all other properties
 	Custom *BrokerRetainMessagesCustomPolicy_STATUS `json:"custom,omitempty"`
+
+	// None: Mutually exclusive with all other properties
+	None *BrokerRetainMessagesPolicyNone_STATUS `json:"none,omitempty"`
 }
 
 var _ genruntime.FromARMConverter = &BrokerRetainMessagesPolicy_STATUS{}
@@ -4975,6 +5101,17 @@ func (policy *BrokerRetainMessagesPolicy_STATUS) PopulateFromARM(owner genruntim
 		return fmt.Errorf("unexpected type supplied for PopulateFromARM() function. Expected arm.BrokerRetainMessagesPolicy_STATUS, got %T", armInput)
 	}
 
+	// Set property "All":
+	if typedInput.All != nil {
+		var all1 BrokerRetainMessagesPolicyAll_STATUS
+		err := all1.PopulateFromARM(owner, *typedInput.All)
+		if err != nil {
+			return err
+		}
+		all := all1
+		policy.All = &all
+	}
+
 	// Set property "Custom":
 	if typedInput.Custom != nil {
 		var custom1 BrokerRetainMessagesCustomPolicy_STATUS
@@ -4986,12 +5123,35 @@ func (policy *BrokerRetainMessagesPolicy_STATUS) PopulateFromARM(owner genruntim
 		policy.Custom = &custom
 	}
 
+	// Set property "None":
+	if typedInput.None != nil {
+		var none1 BrokerRetainMessagesPolicyNone_STATUS
+		err := none1.PopulateFromARM(owner, *typedInput.None)
+		if err != nil {
+			return err
+		}
+		none := none1
+		policy.None = &none
+	}
+
 	// No error
 	return nil
 }
 
 // AssignProperties_From_BrokerRetainMessagesPolicy_STATUS populates our BrokerRetainMessagesPolicy_STATUS from the provided source BrokerRetainMessagesPolicy_STATUS
 func (policy *BrokerRetainMessagesPolicy_STATUS) AssignProperties_From_BrokerRetainMessagesPolicy_STATUS(source *storage.BrokerRetainMessagesPolicy_STATUS) error {
+
+	// All
+	if source.All != nil {
+		var all BrokerRetainMessagesPolicyAll_STATUS
+		err := all.AssignProperties_From_BrokerRetainMessagesPolicyAll_STATUS(source.All)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_From_BrokerRetainMessagesPolicyAll_STATUS() to populate field All")
+		}
+		policy.All = &all
+	} else {
+		policy.All = nil
+	}
 
 	// Custom
 	if source.Custom != nil {
@@ -5005,6 +5165,18 @@ func (policy *BrokerRetainMessagesPolicy_STATUS) AssignProperties_From_BrokerRet
 		policy.Custom = nil
 	}
 
+	// None
+	if source.None != nil {
+		var none BrokerRetainMessagesPolicyNone_STATUS
+		err := none.AssignProperties_From_BrokerRetainMessagesPolicyNone_STATUS(source.None)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_From_BrokerRetainMessagesPolicyNone_STATUS() to populate field None")
+		}
+		policy.None = &none
+	} else {
+		policy.None = nil
+	}
+
 	// No error
 	return nil
 }
@@ -5013,6 +5185,18 @@ func (policy *BrokerRetainMessagesPolicy_STATUS) AssignProperties_From_BrokerRet
 func (policy *BrokerRetainMessagesPolicy_STATUS) AssignProperties_To_BrokerRetainMessagesPolicy_STATUS(destination *storage.BrokerRetainMessagesPolicy_STATUS) error {
 	// Create a new property bag
 	propertyBag := genruntime.NewPropertyBag()
+
+	// All
+	if policy.All != nil {
+		var all storage.BrokerRetainMessagesPolicyAll_STATUS
+		err := policy.All.AssignProperties_To_BrokerRetainMessagesPolicyAll_STATUS(&all)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_To_BrokerRetainMessagesPolicyAll_STATUS() to populate field All")
+		}
+		destination.All = &all
+	} else {
+		destination.All = nil
+	}
 
 	// Custom
 	if policy.Custom != nil {
@@ -5024,6 +5208,18 @@ func (policy *BrokerRetainMessagesPolicy_STATUS) AssignProperties_To_BrokerRetai
 		destination.Custom = &custom
 	} else {
 		destination.Custom = nil
+	}
+
+	// None
+	if policy.None != nil {
+		var none storage.BrokerRetainMessagesPolicyNone_STATUS
+		err := policy.None.AssignProperties_To_BrokerRetainMessagesPolicyNone_STATUS(&none)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_To_BrokerRetainMessagesPolicyNone_STATUS() to populate field None")
+		}
+		destination.None = &none
+	} else {
+		destination.None = nil
 	}
 
 	// Update the property bag
@@ -5038,8 +5234,14 @@ func (policy *BrokerRetainMessagesPolicy_STATUS) AssignProperties_To_BrokerRetai
 }
 
 type BrokerStateStorePolicy struct {
+	// All: Mutually exclusive with all other properties
+	All *BrokerStateStorePolicyAll `json:"all,omitempty"`
+
 	// Custom: Mutually exclusive with all other properties
 	Custom *BrokerStateStoreCustomPolicy `json:"custom,omitempty"`
+
+	// None: Mutually exclusive with all other properties
+	None *BrokerStateStorePolicyNone `json:"none,omitempty"`
 }
 
 var _ genruntime.ARMTransformer = &BrokerStateStorePolicy{}
@@ -5051,6 +5253,16 @@ func (policy *BrokerStateStorePolicy) ConvertToARM(resolved genruntime.ConvertTo
 	}
 	result := &arm.BrokerStateStorePolicy{}
 
+	// Set property "All":
+	if policy.All != nil {
+		all_ARM, err := policy.All.ConvertToARM(resolved)
+		if err != nil {
+			return nil, err
+		}
+		all := *all_ARM.(*arm.BrokerStateStorePolicyAll)
+		result.All = &all
+	}
+
 	// Set property "Custom":
 	if policy.Custom != nil {
 		custom_ARM, err := policy.Custom.ConvertToARM(resolved)
@@ -5059,6 +5271,16 @@ func (policy *BrokerStateStorePolicy) ConvertToARM(resolved genruntime.ConvertTo
 		}
 		custom := *custom_ARM.(*arm.BrokerStateStoreCustomPolicy)
 		result.Custom = &custom
+	}
+
+	// Set property "None":
+	if policy.None != nil {
+		none_ARM, err := policy.None.ConvertToARM(resolved)
+		if err != nil {
+			return nil, err
+		}
+		none := *none_ARM.(*arm.BrokerStateStorePolicyNone)
+		result.None = &none
 	}
 	return result, nil
 }
@@ -5075,6 +5297,17 @@ func (policy *BrokerStateStorePolicy) PopulateFromARM(owner genruntime.Arbitrary
 		return fmt.Errorf("unexpected type supplied for PopulateFromARM() function. Expected arm.BrokerStateStorePolicy, got %T", armInput)
 	}
 
+	// Set property "All":
+	if typedInput.All != nil {
+		var all1 BrokerStateStorePolicyAll
+		err := all1.PopulateFromARM(owner, *typedInput.All)
+		if err != nil {
+			return err
+		}
+		all := all1
+		policy.All = &all
+	}
+
 	// Set property "Custom":
 	if typedInput.Custom != nil {
 		var custom1 BrokerStateStoreCustomPolicy
@@ -5086,12 +5319,35 @@ func (policy *BrokerStateStorePolicy) PopulateFromARM(owner genruntime.Arbitrary
 		policy.Custom = &custom
 	}
 
+	// Set property "None":
+	if typedInput.None != nil {
+		var none1 BrokerStateStorePolicyNone
+		err := none1.PopulateFromARM(owner, *typedInput.None)
+		if err != nil {
+			return err
+		}
+		none := none1
+		policy.None = &none
+	}
+
 	// No error
 	return nil
 }
 
 // AssignProperties_From_BrokerStateStorePolicy populates our BrokerStateStorePolicy from the provided source BrokerStateStorePolicy
 func (policy *BrokerStateStorePolicy) AssignProperties_From_BrokerStateStorePolicy(source *storage.BrokerStateStorePolicy) error {
+
+	// All
+	if source.All != nil {
+		var all BrokerStateStorePolicyAll
+		err := all.AssignProperties_From_BrokerStateStorePolicyAll(source.All)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_From_BrokerStateStorePolicyAll() to populate field All")
+		}
+		policy.All = &all
+	} else {
+		policy.All = nil
+	}
 
 	// Custom
 	if source.Custom != nil {
@@ -5105,6 +5361,18 @@ func (policy *BrokerStateStorePolicy) AssignProperties_From_BrokerStateStorePoli
 		policy.Custom = nil
 	}
 
+	// None
+	if source.None != nil {
+		var none BrokerStateStorePolicyNone
+		err := none.AssignProperties_From_BrokerStateStorePolicyNone(source.None)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_From_BrokerStateStorePolicyNone() to populate field None")
+		}
+		policy.None = &none
+	} else {
+		policy.None = nil
+	}
+
 	// No error
 	return nil
 }
@@ -5113,6 +5381,18 @@ func (policy *BrokerStateStorePolicy) AssignProperties_From_BrokerStateStorePoli
 func (policy *BrokerStateStorePolicy) AssignProperties_To_BrokerStateStorePolicy(destination *storage.BrokerStateStorePolicy) error {
 	// Create a new property bag
 	propertyBag := genruntime.NewPropertyBag()
+
+	// All
+	if policy.All != nil {
+		var all storage.BrokerStateStorePolicyAll
+		err := policy.All.AssignProperties_To_BrokerStateStorePolicyAll(&all)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_To_BrokerStateStorePolicyAll() to populate field All")
+		}
+		destination.All = &all
+	} else {
+		destination.All = nil
+	}
 
 	// Custom
 	if policy.Custom != nil {
@@ -5124,6 +5404,18 @@ func (policy *BrokerStateStorePolicy) AssignProperties_To_BrokerStateStorePolicy
 		destination.Custom = &custom
 	} else {
 		destination.Custom = nil
+	}
+
+	// None
+	if policy.None != nil {
+		var none storage.BrokerStateStorePolicyNone
+		err := policy.None.AssignProperties_To_BrokerStateStorePolicyNone(&none)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_To_BrokerStateStorePolicyNone() to populate field None")
+		}
+		destination.None = &none
+	} else {
+		destination.None = nil
 	}
 
 	// Update the property bag
@@ -5140,6 +5432,18 @@ func (policy *BrokerStateStorePolicy) AssignProperties_To_BrokerStateStorePolicy
 // Initialize_From_BrokerStateStorePolicy_STATUS populates our BrokerStateStorePolicy from the provided source BrokerStateStorePolicy_STATUS
 func (policy *BrokerStateStorePolicy) Initialize_From_BrokerStateStorePolicy_STATUS(source *BrokerStateStorePolicy_STATUS) error {
 
+	// All
+	if source.All != nil {
+		var all BrokerStateStorePolicyAll
+		err := all.Initialize_From_BrokerStateStorePolicyAll_STATUS(source.All)
+		if err != nil {
+			return eris.Wrap(err, "calling Initialize_From_BrokerStateStorePolicyAll_STATUS() to populate field All")
+		}
+		policy.All = &all
+	} else {
+		policy.All = nil
+	}
+
 	// Custom
 	if source.Custom != nil {
 		var custom BrokerStateStoreCustomPolicy
@@ -5152,13 +5456,31 @@ func (policy *BrokerStateStorePolicy) Initialize_From_BrokerStateStorePolicy_STA
 		policy.Custom = nil
 	}
 
+	// None
+	if source.None != nil {
+		var none BrokerStateStorePolicyNone
+		err := none.Initialize_From_BrokerStateStorePolicyNone_STATUS(source.None)
+		if err != nil {
+			return eris.Wrap(err, "calling Initialize_From_BrokerStateStorePolicyNone_STATUS() to populate field None")
+		}
+		policy.None = &none
+	} else {
+		policy.None = nil
+	}
+
 	// No error
 	return nil
 }
 
 type BrokerStateStorePolicy_STATUS struct {
+	// All: Mutually exclusive with all other properties
+	All *BrokerStateStorePolicyAll_STATUS `json:"all,omitempty"`
+
 	// Custom: Mutually exclusive with all other properties
 	Custom *BrokerStateStoreCustomPolicy_STATUS `json:"custom,omitempty"`
+
+	// None: Mutually exclusive with all other properties
+	None *BrokerStateStorePolicyNone_STATUS `json:"none,omitempty"`
 }
 
 var _ genruntime.FromARMConverter = &BrokerStateStorePolicy_STATUS{}
@@ -5175,6 +5497,17 @@ func (policy *BrokerStateStorePolicy_STATUS) PopulateFromARM(owner genruntime.Ar
 		return fmt.Errorf("unexpected type supplied for PopulateFromARM() function. Expected arm.BrokerStateStorePolicy_STATUS, got %T", armInput)
 	}
 
+	// Set property "All":
+	if typedInput.All != nil {
+		var all1 BrokerStateStorePolicyAll_STATUS
+		err := all1.PopulateFromARM(owner, *typedInput.All)
+		if err != nil {
+			return err
+		}
+		all := all1
+		policy.All = &all
+	}
+
 	// Set property "Custom":
 	if typedInput.Custom != nil {
 		var custom1 BrokerStateStoreCustomPolicy_STATUS
@@ -5186,12 +5519,35 @@ func (policy *BrokerStateStorePolicy_STATUS) PopulateFromARM(owner genruntime.Ar
 		policy.Custom = &custom
 	}
 
+	// Set property "None":
+	if typedInput.None != nil {
+		var none1 BrokerStateStorePolicyNone_STATUS
+		err := none1.PopulateFromARM(owner, *typedInput.None)
+		if err != nil {
+			return err
+		}
+		none := none1
+		policy.None = &none
+	}
+
 	// No error
 	return nil
 }
 
 // AssignProperties_From_BrokerStateStorePolicy_STATUS populates our BrokerStateStorePolicy_STATUS from the provided source BrokerStateStorePolicy_STATUS
 func (policy *BrokerStateStorePolicy_STATUS) AssignProperties_From_BrokerStateStorePolicy_STATUS(source *storage.BrokerStateStorePolicy_STATUS) error {
+
+	// All
+	if source.All != nil {
+		var all BrokerStateStorePolicyAll_STATUS
+		err := all.AssignProperties_From_BrokerStateStorePolicyAll_STATUS(source.All)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_From_BrokerStateStorePolicyAll_STATUS() to populate field All")
+		}
+		policy.All = &all
+	} else {
+		policy.All = nil
+	}
 
 	// Custom
 	if source.Custom != nil {
@@ -5205,6 +5561,18 @@ func (policy *BrokerStateStorePolicy_STATUS) AssignProperties_From_BrokerStateSt
 		policy.Custom = nil
 	}
 
+	// None
+	if source.None != nil {
+		var none BrokerStateStorePolicyNone_STATUS
+		err := none.AssignProperties_From_BrokerStateStorePolicyNone_STATUS(source.None)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_From_BrokerStateStorePolicyNone_STATUS() to populate field None")
+		}
+		policy.None = &none
+	} else {
+		policy.None = nil
+	}
+
 	// No error
 	return nil
 }
@@ -5213,6 +5581,18 @@ func (policy *BrokerStateStorePolicy_STATUS) AssignProperties_From_BrokerStateSt
 func (policy *BrokerStateStorePolicy_STATUS) AssignProperties_To_BrokerStateStorePolicy_STATUS(destination *storage.BrokerStateStorePolicy_STATUS) error {
 	// Create a new property bag
 	propertyBag := genruntime.NewPropertyBag()
+
+	// All
+	if policy.All != nil {
+		var all storage.BrokerStateStorePolicyAll_STATUS
+		err := policy.All.AssignProperties_To_BrokerStateStorePolicyAll_STATUS(&all)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_To_BrokerStateStorePolicyAll_STATUS() to populate field All")
+		}
+		destination.All = &all
+	} else {
+		destination.All = nil
+	}
 
 	// Custom
 	if policy.Custom != nil {
@@ -5224,6 +5604,18 @@ func (policy *BrokerStateStorePolicy_STATUS) AssignProperties_To_BrokerStateStor
 		destination.Custom = &custom
 	} else {
 		destination.Custom = nil
+	}
+
+	// None
+	if policy.None != nil {
+		var none storage.BrokerStateStorePolicyNone_STATUS
+		err := policy.None.AssignProperties_To_BrokerStateStorePolicyNone_STATUS(&none)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_To_BrokerStateStorePolicyNone_STATUS() to populate field None")
+		}
+		destination.None = &none
+	} else {
+		destination.None = nil
 	}
 
 	// Update the property bag
@@ -5238,8 +5630,14 @@ func (policy *BrokerStateStorePolicy_STATUS) AssignProperties_To_BrokerStateStor
 }
 
 type BrokerSubscriberQueuePolicy struct {
+	// All: Mutually exclusive with all other properties
+	All *BrokerSubscriberQueuePolicyAll `json:"all,omitempty"`
+
 	// Custom: Mutually exclusive with all other properties
 	Custom *BrokerSubscriberQueueCustomPolicy `json:"custom,omitempty"`
+
+	// None: Mutually exclusive with all other properties
+	None *BrokerSubscriberQueuePolicyNone `json:"none,omitempty"`
 }
 
 var _ genruntime.ARMTransformer = &BrokerSubscriberQueuePolicy{}
@@ -5251,6 +5649,16 @@ func (policy *BrokerSubscriberQueuePolicy) ConvertToARM(resolved genruntime.Conv
 	}
 	result := &arm.BrokerSubscriberQueuePolicy{}
 
+	// Set property "All":
+	if policy.All != nil {
+		all_ARM, err := policy.All.ConvertToARM(resolved)
+		if err != nil {
+			return nil, err
+		}
+		all := *all_ARM.(*arm.BrokerSubscriberQueuePolicyAll)
+		result.All = &all
+	}
+
 	// Set property "Custom":
 	if policy.Custom != nil {
 		custom_ARM, err := policy.Custom.ConvertToARM(resolved)
@@ -5259,6 +5667,16 @@ func (policy *BrokerSubscriberQueuePolicy) ConvertToARM(resolved genruntime.Conv
 		}
 		custom := *custom_ARM.(*arm.BrokerSubscriberQueueCustomPolicy)
 		result.Custom = &custom
+	}
+
+	// Set property "None":
+	if policy.None != nil {
+		none_ARM, err := policy.None.ConvertToARM(resolved)
+		if err != nil {
+			return nil, err
+		}
+		none := *none_ARM.(*arm.BrokerSubscriberQueuePolicyNone)
+		result.None = &none
 	}
 	return result, nil
 }
@@ -5275,6 +5693,17 @@ func (policy *BrokerSubscriberQueuePolicy) PopulateFromARM(owner genruntime.Arbi
 		return fmt.Errorf("unexpected type supplied for PopulateFromARM() function. Expected arm.BrokerSubscriberQueuePolicy, got %T", armInput)
 	}
 
+	// Set property "All":
+	if typedInput.All != nil {
+		var all1 BrokerSubscriberQueuePolicyAll
+		err := all1.PopulateFromARM(owner, *typedInput.All)
+		if err != nil {
+			return err
+		}
+		all := all1
+		policy.All = &all
+	}
+
 	// Set property "Custom":
 	if typedInput.Custom != nil {
 		var custom1 BrokerSubscriberQueueCustomPolicy
@@ -5286,12 +5715,35 @@ func (policy *BrokerSubscriberQueuePolicy) PopulateFromARM(owner genruntime.Arbi
 		policy.Custom = &custom
 	}
 
+	// Set property "None":
+	if typedInput.None != nil {
+		var none1 BrokerSubscriberQueuePolicyNone
+		err := none1.PopulateFromARM(owner, *typedInput.None)
+		if err != nil {
+			return err
+		}
+		none := none1
+		policy.None = &none
+	}
+
 	// No error
 	return nil
 }
 
 // AssignProperties_From_BrokerSubscriberQueuePolicy populates our BrokerSubscriberQueuePolicy from the provided source BrokerSubscriberQueuePolicy
 func (policy *BrokerSubscriberQueuePolicy) AssignProperties_From_BrokerSubscriberQueuePolicy(source *storage.BrokerSubscriberQueuePolicy) error {
+
+	// All
+	if source.All != nil {
+		var all BrokerSubscriberQueuePolicyAll
+		err := all.AssignProperties_From_BrokerSubscriberQueuePolicyAll(source.All)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_From_BrokerSubscriberQueuePolicyAll() to populate field All")
+		}
+		policy.All = &all
+	} else {
+		policy.All = nil
+	}
 
 	// Custom
 	if source.Custom != nil {
@@ -5305,6 +5757,18 @@ func (policy *BrokerSubscriberQueuePolicy) AssignProperties_From_BrokerSubscribe
 		policy.Custom = nil
 	}
 
+	// None
+	if source.None != nil {
+		var none BrokerSubscriberQueuePolicyNone
+		err := none.AssignProperties_From_BrokerSubscriberQueuePolicyNone(source.None)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_From_BrokerSubscriberQueuePolicyNone() to populate field None")
+		}
+		policy.None = &none
+	} else {
+		policy.None = nil
+	}
+
 	// No error
 	return nil
 }
@@ -5313,6 +5777,18 @@ func (policy *BrokerSubscriberQueuePolicy) AssignProperties_From_BrokerSubscribe
 func (policy *BrokerSubscriberQueuePolicy) AssignProperties_To_BrokerSubscriberQueuePolicy(destination *storage.BrokerSubscriberQueuePolicy) error {
 	// Create a new property bag
 	propertyBag := genruntime.NewPropertyBag()
+
+	// All
+	if policy.All != nil {
+		var all storage.BrokerSubscriberQueuePolicyAll
+		err := policy.All.AssignProperties_To_BrokerSubscriberQueuePolicyAll(&all)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_To_BrokerSubscriberQueuePolicyAll() to populate field All")
+		}
+		destination.All = &all
+	} else {
+		destination.All = nil
+	}
 
 	// Custom
 	if policy.Custom != nil {
@@ -5324,6 +5800,18 @@ func (policy *BrokerSubscriberQueuePolicy) AssignProperties_To_BrokerSubscriberQ
 		destination.Custom = &custom
 	} else {
 		destination.Custom = nil
+	}
+
+	// None
+	if policy.None != nil {
+		var none storage.BrokerSubscriberQueuePolicyNone
+		err := policy.None.AssignProperties_To_BrokerSubscriberQueuePolicyNone(&none)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_To_BrokerSubscriberQueuePolicyNone() to populate field None")
+		}
+		destination.None = &none
+	} else {
+		destination.None = nil
 	}
 
 	// Update the property bag
@@ -5340,6 +5828,18 @@ func (policy *BrokerSubscriberQueuePolicy) AssignProperties_To_BrokerSubscriberQ
 // Initialize_From_BrokerSubscriberQueuePolicy_STATUS populates our BrokerSubscriberQueuePolicy from the provided source BrokerSubscriberQueuePolicy_STATUS
 func (policy *BrokerSubscriberQueuePolicy) Initialize_From_BrokerSubscriberQueuePolicy_STATUS(source *BrokerSubscriberQueuePolicy_STATUS) error {
 
+	// All
+	if source.All != nil {
+		var all BrokerSubscriberQueuePolicyAll
+		err := all.Initialize_From_BrokerSubscriberQueuePolicyAll_STATUS(source.All)
+		if err != nil {
+			return eris.Wrap(err, "calling Initialize_From_BrokerSubscriberQueuePolicyAll_STATUS() to populate field All")
+		}
+		policy.All = &all
+	} else {
+		policy.All = nil
+	}
+
 	// Custom
 	if source.Custom != nil {
 		var custom BrokerSubscriberQueueCustomPolicy
@@ -5352,13 +5852,31 @@ func (policy *BrokerSubscriberQueuePolicy) Initialize_From_BrokerSubscriberQueue
 		policy.Custom = nil
 	}
 
+	// None
+	if source.None != nil {
+		var none BrokerSubscriberQueuePolicyNone
+		err := none.Initialize_From_BrokerSubscriberQueuePolicyNone_STATUS(source.None)
+		if err != nil {
+			return eris.Wrap(err, "calling Initialize_From_BrokerSubscriberQueuePolicyNone_STATUS() to populate field None")
+		}
+		policy.None = &none
+	} else {
+		policy.None = nil
+	}
+
 	// No error
 	return nil
 }
 
 type BrokerSubscriberQueuePolicy_STATUS struct {
+	// All: Mutually exclusive with all other properties
+	All *BrokerSubscriberQueuePolicyAll_STATUS `json:"all,omitempty"`
+
 	// Custom: Mutually exclusive with all other properties
 	Custom *BrokerSubscriberQueueCustomPolicy_STATUS `json:"custom,omitempty"`
+
+	// None: Mutually exclusive with all other properties
+	None *BrokerSubscriberQueuePolicyNone_STATUS `json:"none,omitempty"`
 }
 
 var _ genruntime.FromARMConverter = &BrokerSubscriberQueuePolicy_STATUS{}
@@ -5375,6 +5893,17 @@ func (policy *BrokerSubscriberQueuePolicy_STATUS) PopulateFromARM(owner genrunti
 		return fmt.Errorf("unexpected type supplied for PopulateFromARM() function. Expected arm.BrokerSubscriberQueuePolicy_STATUS, got %T", armInput)
 	}
 
+	// Set property "All":
+	if typedInput.All != nil {
+		var all1 BrokerSubscriberQueuePolicyAll_STATUS
+		err := all1.PopulateFromARM(owner, *typedInput.All)
+		if err != nil {
+			return err
+		}
+		all := all1
+		policy.All = &all
+	}
+
 	// Set property "Custom":
 	if typedInput.Custom != nil {
 		var custom1 BrokerSubscriberQueueCustomPolicy_STATUS
@@ -5386,12 +5915,35 @@ func (policy *BrokerSubscriberQueuePolicy_STATUS) PopulateFromARM(owner genrunti
 		policy.Custom = &custom
 	}
 
+	// Set property "None":
+	if typedInput.None != nil {
+		var none1 BrokerSubscriberQueuePolicyNone_STATUS
+		err := none1.PopulateFromARM(owner, *typedInput.None)
+		if err != nil {
+			return err
+		}
+		none := none1
+		policy.None = &none
+	}
+
 	// No error
 	return nil
 }
 
 // AssignProperties_From_BrokerSubscriberQueuePolicy_STATUS populates our BrokerSubscriberQueuePolicy_STATUS from the provided source BrokerSubscriberQueuePolicy_STATUS
 func (policy *BrokerSubscriberQueuePolicy_STATUS) AssignProperties_From_BrokerSubscriberQueuePolicy_STATUS(source *storage.BrokerSubscriberQueuePolicy_STATUS) error {
+
+	// All
+	if source.All != nil {
+		var all BrokerSubscriberQueuePolicyAll_STATUS
+		err := all.AssignProperties_From_BrokerSubscriberQueuePolicyAll_STATUS(source.All)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_From_BrokerSubscriberQueuePolicyAll_STATUS() to populate field All")
+		}
+		policy.All = &all
+	} else {
+		policy.All = nil
+	}
 
 	// Custom
 	if source.Custom != nil {
@@ -5405,6 +5957,18 @@ func (policy *BrokerSubscriberQueuePolicy_STATUS) AssignProperties_From_BrokerSu
 		policy.Custom = nil
 	}
 
+	// None
+	if source.None != nil {
+		var none BrokerSubscriberQueuePolicyNone_STATUS
+		err := none.AssignProperties_From_BrokerSubscriberQueuePolicyNone_STATUS(source.None)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_From_BrokerSubscriberQueuePolicyNone_STATUS() to populate field None")
+		}
+		policy.None = &none
+	} else {
+		policy.None = nil
+	}
+
 	// No error
 	return nil
 }
@@ -5413,6 +5977,18 @@ func (policy *BrokerSubscriberQueuePolicy_STATUS) AssignProperties_From_BrokerSu
 func (policy *BrokerSubscriberQueuePolicy_STATUS) AssignProperties_To_BrokerSubscriberQueuePolicy_STATUS(destination *storage.BrokerSubscriberQueuePolicy_STATUS) error {
 	// Create a new property bag
 	propertyBag := genruntime.NewPropertyBag()
+
+	// All
+	if policy.All != nil {
+		var all storage.BrokerSubscriberQueuePolicyAll_STATUS
+		err := policy.All.AssignProperties_To_BrokerSubscriberQueuePolicyAll_STATUS(&all)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_To_BrokerSubscriberQueuePolicyAll_STATUS() to populate field All")
+		}
+		destination.All = &all
+	} else {
+		destination.All = nil
+	}
 
 	// Custom
 	if policy.Custom != nil {
@@ -5424,6 +6000,18 @@ func (policy *BrokerSubscriberQueuePolicy_STATUS) AssignProperties_To_BrokerSubs
 		destination.Custom = &custom
 	} else {
 		destination.Custom = nil
+	}
+
+	// None
+	if policy.None != nil {
+		var none storage.BrokerSubscriberQueuePolicyNone_STATUS
+		err := policy.None.AssignProperties_To_BrokerSubscriberQueuePolicyNone_STATUS(&none)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_To_BrokerSubscriberQueuePolicyNone_STATUS() to populate field None")
+		}
+		destination.None = &none
+	} else {
+		destination.None = nil
 	}
 
 	// Update the property bag
@@ -8205,6 +8793,354 @@ func (policy *BrokerRetainMessagesCustomPolicy_STATUS) AssignProperties_To_Broke
 	return nil
 }
 
+type BrokerRetainMessagesPolicyAll struct {
+	// +kubebuilder:validation:Required
+	// Mode: 'All' to persist all retain messages, 'None' to not persist any, 'Custom' to persist only the specified topics.
+	Mode *BrokerRetainMessagesPolicyAll_Mode `json:"mode,omitempty"`
+}
+
+var _ genruntime.ARMTransformer = &BrokerRetainMessagesPolicyAll{}
+
+// ConvertToARM converts from a Kubernetes CRD object to an ARM object
+func (policyAll *BrokerRetainMessagesPolicyAll) ConvertToARM(resolved genruntime.ConvertToARMResolvedDetails) (interface{}, error) {
+	if policyAll == nil {
+		return nil, nil
+	}
+	result := &arm.BrokerRetainMessagesPolicyAll{}
+
+	// Set property "Mode":
+	if policyAll.Mode != nil {
+		var temp arm.BrokerRetainMessagesPolicyAll_Mode
+		var temp1 string
+		temp1 = string(*policyAll.Mode)
+		temp = arm.BrokerRetainMessagesPolicyAll_Mode(temp1)
+		result.Mode = temp
+	}
+	return result, nil
+}
+
+// NewEmptyARMValue returns an empty ARM value suitable for deserializing into
+func (policyAll *BrokerRetainMessagesPolicyAll) NewEmptyARMValue() genruntime.ARMResourceStatus {
+	return &arm.BrokerRetainMessagesPolicyAll{}
+}
+
+// PopulateFromARM populates a Kubernetes CRD object from an Azure ARM object
+func (policyAll *BrokerRetainMessagesPolicyAll) PopulateFromARM(owner genruntime.ArbitraryOwnerReference, armInput interface{}) error {
+	typedInput, ok := armInput.(arm.BrokerRetainMessagesPolicyAll)
+	if !ok {
+		return fmt.Errorf("unexpected type supplied for PopulateFromARM() function. Expected arm.BrokerRetainMessagesPolicyAll, got %T", armInput)
+	}
+
+	// Set property "Mode":
+	var temp BrokerRetainMessagesPolicyAll_Mode
+	var temp1 string
+	temp1 = string(typedInput.Mode)
+	temp = BrokerRetainMessagesPolicyAll_Mode(temp1)
+	policyAll.Mode = &temp
+
+	// No error
+	return nil
+}
+
+// AssignProperties_From_BrokerRetainMessagesPolicyAll populates our BrokerRetainMessagesPolicyAll from the provided source BrokerRetainMessagesPolicyAll
+func (policyAll *BrokerRetainMessagesPolicyAll) AssignProperties_From_BrokerRetainMessagesPolicyAll(source *storage.BrokerRetainMessagesPolicyAll) error {
+
+	// Mode
+	if source.Mode != nil {
+		mode := *source.Mode
+		modeTemp := genruntime.ToEnum(mode, brokerRetainMessagesPolicyAll_Mode_Values)
+		policyAll.Mode = &modeTemp
+	} else {
+		policyAll.Mode = nil
+	}
+
+	// No error
+	return nil
+}
+
+// AssignProperties_To_BrokerRetainMessagesPolicyAll populates the provided destination BrokerRetainMessagesPolicyAll from our BrokerRetainMessagesPolicyAll
+func (policyAll *BrokerRetainMessagesPolicyAll) AssignProperties_To_BrokerRetainMessagesPolicyAll(destination *storage.BrokerRetainMessagesPolicyAll) error {
+	// Create a new property bag
+	propertyBag := genruntime.NewPropertyBag()
+
+	// Mode
+	if policyAll.Mode != nil {
+		mode := string(*policyAll.Mode)
+		destination.Mode = &mode
+	} else {
+		destination.Mode = nil
+	}
+
+	// Update the property bag
+	if len(propertyBag) > 0 {
+		destination.PropertyBag = propertyBag
+	} else {
+		destination.PropertyBag = nil
+	}
+
+	// No error
+	return nil
+}
+
+// Initialize_From_BrokerRetainMessagesPolicyAll_STATUS populates our BrokerRetainMessagesPolicyAll from the provided source BrokerRetainMessagesPolicyAll_STATUS
+func (policyAll *BrokerRetainMessagesPolicyAll) Initialize_From_BrokerRetainMessagesPolicyAll_STATUS(source *BrokerRetainMessagesPolicyAll_STATUS) error {
+
+	// Mode
+	if source.Mode != nil {
+		mode := genruntime.ToEnum(string(*source.Mode), brokerRetainMessagesPolicyAll_Mode_Values)
+		policyAll.Mode = &mode
+	} else {
+		policyAll.Mode = nil
+	}
+
+	// No error
+	return nil
+}
+
+type BrokerRetainMessagesPolicyAll_STATUS struct {
+	// Mode: 'All' to persist all retain messages, 'None' to not persist any, 'Custom' to persist only the specified topics.
+	Mode *BrokerRetainMessagesPolicyAll_Mode_STATUS `json:"mode,omitempty"`
+}
+
+var _ genruntime.FromARMConverter = &BrokerRetainMessagesPolicyAll_STATUS{}
+
+// NewEmptyARMValue returns an empty ARM value suitable for deserializing into
+func (policyAll *BrokerRetainMessagesPolicyAll_STATUS) NewEmptyARMValue() genruntime.ARMResourceStatus {
+	return &arm.BrokerRetainMessagesPolicyAll_STATUS{}
+}
+
+// PopulateFromARM populates a Kubernetes CRD object from an Azure ARM object
+func (policyAll *BrokerRetainMessagesPolicyAll_STATUS) PopulateFromARM(owner genruntime.ArbitraryOwnerReference, armInput interface{}) error {
+	typedInput, ok := armInput.(arm.BrokerRetainMessagesPolicyAll_STATUS)
+	if !ok {
+		return fmt.Errorf("unexpected type supplied for PopulateFromARM() function. Expected arm.BrokerRetainMessagesPolicyAll_STATUS, got %T", armInput)
+	}
+
+	// Set property "Mode":
+	var temp BrokerRetainMessagesPolicyAll_Mode_STATUS
+	var temp1 string
+	temp1 = string(typedInput.Mode)
+	temp = BrokerRetainMessagesPolicyAll_Mode_STATUS(temp1)
+	policyAll.Mode = &temp
+
+	// No error
+	return nil
+}
+
+// AssignProperties_From_BrokerRetainMessagesPolicyAll_STATUS populates our BrokerRetainMessagesPolicyAll_STATUS from the provided source BrokerRetainMessagesPolicyAll_STATUS
+func (policyAll *BrokerRetainMessagesPolicyAll_STATUS) AssignProperties_From_BrokerRetainMessagesPolicyAll_STATUS(source *storage.BrokerRetainMessagesPolicyAll_STATUS) error {
+
+	// Mode
+	if source.Mode != nil {
+		mode := *source.Mode
+		modeTemp := genruntime.ToEnum(mode, brokerRetainMessagesPolicyAll_Mode_STATUS_Values)
+		policyAll.Mode = &modeTemp
+	} else {
+		policyAll.Mode = nil
+	}
+
+	// No error
+	return nil
+}
+
+// AssignProperties_To_BrokerRetainMessagesPolicyAll_STATUS populates the provided destination BrokerRetainMessagesPolicyAll_STATUS from our BrokerRetainMessagesPolicyAll_STATUS
+func (policyAll *BrokerRetainMessagesPolicyAll_STATUS) AssignProperties_To_BrokerRetainMessagesPolicyAll_STATUS(destination *storage.BrokerRetainMessagesPolicyAll_STATUS) error {
+	// Create a new property bag
+	propertyBag := genruntime.NewPropertyBag()
+
+	// Mode
+	if policyAll.Mode != nil {
+		mode := string(*policyAll.Mode)
+		destination.Mode = &mode
+	} else {
+		destination.Mode = nil
+	}
+
+	// Update the property bag
+	if len(propertyBag) > 0 {
+		destination.PropertyBag = propertyBag
+	} else {
+		destination.PropertyBag = nil
+	}
+
+	// No error
+	return nil
+}
+
+type BrokerRetainMessagesPolicyNone struct {
+	// +kubebuilder:validation:Required
+	// Mode: 'All' to persist all retain messages, 'None' to not persist any, 'Custom' to persist only the specified topics.
+	Mode *BrokerRetainMessagesPolicyNone_Mode `json:"mode,omitempty"`
+}
+
+var _ genruntime.ARMTransformer = &BrokerRetainMessagesPolicyNone{}
+
+// ConvertToARM converts from a Kubernetes CRD object to an ARM object
+func (none *BrokerRetainMessagesPolicyNone) ConvertToARM(resolved genruntime.ConvertToARMResolvedDetails) (interface{}, error) {
+	if none == nil {
+		return nil, nil
+	}
+	result := &arm.BrokerRetainMessagesPolicyNone{}
+
+	// Set property "Mode":
+	if none.Mode != nil {
+		var temp arm.BrokerRetainMessagesPolicyNone_Mode
+		var temp1 string
+		temp1 = string(*none.Mode)
+		temp = arm.BrokerRetainMessagesPolicyNone_Mode(temp1)
+		result.Mode = temp
+	}
+	return result, nil
+}
+
+// NewEmptyARMValue returns an empty ARM value suitable for deserializing into
+func (none *BrokerRetainMessagesPolicyNone) NewEmptyARMValue() genruntime.ARMResourceStatus {
+	return &arm.BrokerRetainMessagesPolicyNone{}
+}
+
+// PopulateFromARM populates a Kubernetes CRD object from an Azure ARM object
+func (none *BrokerRetainMessagesPolicyNone) PopulateFromARM(owner genruntime.ArbitraryOwnerReference, armInput interface{}) error {
+	typedInput, ok := armInput.(arm.BrokerRetainMessagesPolicyNone)
+	if !ok {
+		return fmt.Errorf("unexpected type supplied for PopulateFromARM() function. Expected arm.BrokerRetainMessagesPolicyNone, got %T", armInput)
+	}
+
+	// Set property "Mode":
+	var temp BrokerRetainMessagesPolicyNone_Mode
+	var temp1 string
+	temp1 = string(typedInput.Mode)
+	temp = BrokerRetainMessagesPolicyNone_Mode(temp1)
+	none.Mode = &temp
+
+	// No error
+	return nil
+}
+
+// AssignProperties_From_BrokerRetainMessagesPolicyNone populates our BrokerRetainMessagesPolicyNone from the provided source BrokerRetainMessagesPolicyNone
+func (none *BrokerRetainMessagesPolicyNone) AssignProperties_From_BrokerRetainMessagesPolicyNone(source *storage.BrokerRetainMessagesPolicyNone) error {
+
+	// Mode
+	if source.Mode != nil {
+		mode := *source.Mode
+		modeTemp := genruntime.ToEnum(mode, brokerRetainMessagesPolicyNone_Mode_Values)
+		none.Mode = &modeTemp
+	} else {
+		none.Mode = nil
+	}
+
+	// No error
+	return nil
+}
+
+// AssignProperties_To_BrokerRetainMessagesPolicyNone populates the provided destination BrokerRetainMessagesPolicyNone from our BrokerRetainMessagesPolicyNone
+func (none *BrokerRetainMessagesPolicyNone) AssignProperties_To_BrokerRetainMessagesPolicyNone(destination *storage.BrokerRetainMessagesPolicyNone) error {
+	// Create a new property bag
+	propertyBag := genruntime.NewPropertyBag()
+
+	// Mode
+	if none.Mode != nil {
+		mode := string(*none.Mode)
+		destination.Mode = &mode
+	} else {
+		destination.Mode = nil
+	}
+
+	// Update the property bag
+	if len(propertyBag) > 0 {
+		destination.PropertyBag = propertyBag
+	} else {
+		destination.PropertyBag = nil
+	}
+
+	// No error
+	return nil
+}
+
+// Initialize_From_BrokerRetainMessagesPolicyNone_STATUS populates our BrokerRetainMessagesPolicyNone from the provided source BrokerRetainMessagesPolicyNone_STATUS
+func (none *BrokerRetainMessagesPolicyNone) Initialize_From_BrokerRetainMessagesPolicyNone_STATUS(source *BrokerRetainMessagesPolicyNone_STATUS) error {
+
+	// Mode
+	if source.Mode != nil {
+		mode := genruntime.ToEnum(string(*source.Mode), brokerRetainMessagesPolicyNone_Mode_Values)
+		none.Mode = &mode
+	} else {
+		none.Mode = nil
+	}
+
+	// No error
+	return nil
+}
+
+type BrokerRetainMessagesPolicyNone_STATUS struct {
+	// Mode: 'All' to persist all retain messages, 'None' to not persist any, 'Custom' to persist only the specified topics.
+	Mode *BrokerRetainMessagesPolicyNone_Mode_STATUS `json:"mode,omitempty"`
+}
+
+var _ genruntime.FromARMConverter = &BrokerRetainMessagesPolicyNone_STATUS{}
+
+// NewEmptyARMValue returns an empty ARM value suitable for deserializing into
+func (none *BrokerRetainMessagesPolicyNone_STATUS) NewEmptyARMValue() genruntime.ARMResourceStatus {
+	return &arm.BrokerRetainMessagesPolicyNone_STATUS{}
+}
+
+// PopulateFromARM populates a Kubernetes CRD object from an Azure ARM object
+func (none *BrokerRetainMessagesPolicyNone_STATUS) PopulateFromARM(owner genruntime.ArbitraryOwnerReference, armInput interface{}) error {
+	typedInput, ok := armInput.(arm.BrokerRetainMessagesPolicyNone_STATUS)
+	if !ok {
+		return fmt.Errorf("unexpected type supplied for PopulateFromARM() function. Expected arm.BrokerRetainMessagesPolicyNone_STATUS, got %T", armInput)
+	}
+
+	// Set property "Mode":
+	var temp BrokerRetainMessagesPolicyNone_Mode_STATUS
+	var temp1 string
+	temp1 = string(typedInput.Mode)
+	temp = BrokerRetainMessagesPolicyNone_Mode_STATUS(temp1)
+	none.Mode = &temp
+
+	// No error
+	return nil
+}
+
+// AssignProperties_From_BrokerRetainMessagesPolicyNone_STATUS populates our BrokerRetainMessagesPolicyNone_STATUS from the provided source BrokerRetainMessagesPolicyNone_STATUS
+func (none *BrokerRetainMessagesPolicyNone_STATUS) AssignProperties_From_BrokerRetainMessagesPolicyNone_STATUS(source *storage.BrokerRetainMessagesPolicyNone_STATUS) error {
+
+	// Mode
+	if source.Mode != nil {
+		mode := *source.Mode
+		modeTemp := genruntime.ToEnum(mode, brokerRetainMessagesPolicyNone_Mode_STATUS_Values)
+		none.Mode = &modeTemp
+	} else {
+		none.Mode = nil
+	}
+
+	// No error
+	return nil
+}
+
+// AssignProperties_To_BrokerRetainMessagesPolicyNone_STATUS populates the provided destination BrokerRetainMessagesPolicyNone_STATUS from our BrokerRetainMessagesPolicyNone_STATUS
+func (none *BrokerRetainMessagesPolicyNone_STATUS) AssignProperties_To_BrokerRetainMessagesPolicyNone_STATUS(destination *storage.BrokerRetainMessagesPolicyNone_STATUS) error {
+	// Create a new property bag
+	propertyBag := genruntime.NewPropertyBag()
+
+	// Mode
+	if none.Mode != nil {
+		mode := string(*none.Mode)
+		destination.Mode = &mode
+	} else {
+		destination.Mode = nil
+	}
+
+	// Update the property bag
+	if len(propertyBag) > 0 {
+		destination.PropertyBag = propertyBag
+	} else {
+		destination.PropertyBag = nil
+	}
+
+	// No error
+	return nil
+}
+
 type BrokerStateStoreCustomPolicy struct {
 	// +kubebuilder:validation:Required
 	// Mode: 'All' to persist all keys, 'None' to not persist any, 'Custom' to persist only the specified keys.
@@ -8465,6 +9401,354 @@ func (policy *BrokerStateStoreCustomPolicy_STATUS) AssignProperties_To_BrokerSta
 		destination.StateStoreSettings = &stateStoreSetting
 	} else {
 		destination.StateStoreSettings = nil
+	}
+
+	// Update the property bag
+	if len(propertyBag) > 0 {
+		destination.PropertyBag = propertyBag
+	} else {
+		destination.PropertyBag = nil
+	}
+
+	// No error
+	return nil
+}
+
+type BrokerStateStorePolicyAll struct {
+	// +kubebuilder:validation:Required
+	// Mode: 'All' to persist all keys, 'None' to not persist any, 'Custom' to persist only the specified keys.
+	Mode *BrokerStateStorePolicyAll_Mode `json:"mode,omitempty"`
+}
+
+var _ genruntime.ARMTransformer = &BrokerStateStorePolicyAll{}
+
+// ConvertToARM converts from a Kubernetes CRD object to an ARM object
+func (policyAll *BrokerStateStorePolicyAll) ConvertToARM(resolved genruntime.ConvertToARMResolvedDetails) (interface{}, error) {
+	if policyAll == nil {
+		return nil, nil
+	}
+	result := &arm.BrokerStateStorePolicyAll{}
+
+	// Set property "Mode":
+	if policyAll.Mode != nil {
+		var temp arm.BrokerStateStorePolicyAll_Mode
+		var temp1 string
+		temp1 = string(*policyAll.Mode)
+		temp = arm.BrokerStateStorePolicyAll_Mode(temp1)
+		result.Mode = temp
+	}
+	return result, nil
+}
+
+// NewEmptyARMValue returns an empty ARM value suitable for deserializing into
+func (policyAll *BrokerStateStorePolicyAll) NewEmptyARMValue() genruntime.ARMResourceStatus {
+	return &arm.BrokerStateStorePolicyAll{}
+}
+
+// PopulateFromARM populates a Kubernetes CRD object from an Azure ARM object
+func (policyAll *BrokerStateStorePolicyAll) PopulateFromARM(owner genruntime.ArbitraryOwnerReference, armInput interface{}) error {
+	typedInput, ok := armInput.(arm.BrokerStateStorePolicyAll)
+	if !ok {
+		return fmt.Errorf("unexpected type supplied for PopulateFromARM() function. Expected arm.BrokerStateStorePolicyAll, got %T", armInput)
+	}
+
+	// Set property "Mode":
+	var temp BrokerStateStorePolicyAll_Mode
+	var temp1 string
+	temp1 = string(typedInput.Mode)
+	temp = BrokerStateStorePolicyAll_Mode(temp1)
+	policyAll.Mode = &temp
+
+	// No error
+	return nil
+}
+
+// AssignProperties_From_BrokerStateStorePolicyAll populates our BrokerStateStorePolicyAll from the provided source BrokerStateStorePolicyAll
+func (policyAll *BrokerStateStorePolicyAll) AssignProperties_From_BrokerStateStorePolicyAll(source *storage.BrokerStateStorePolicyAll) error {
+
+	// Mode
+	if source.Mode != nil {
+		mode := *source.Mode
+		modeTemp := genruntime.ToEnum(mode, brokerStateStorePolicyAll_Mode_Values)
+		policyAll.Mode = &modeTemp
+	} else {
+		policyAll.Mode = nil
+	}
+
+	// No error
+	return nil
+}
+
+// AssignProperties_To_BrokerStateStorePolicyAll populates the provided destination BrokerStateStorePolicyAll from our BrokerStateStorePolicyAll
+func (policyAll *BrokerStateStorePolicyAll) AssignProperties_To_BrokerStateStorePolicyAll(destination *storage.BrokerStateStorePolicyAll) error {
+	// Create a new property bag
+	propertyBag := genruntime.NewPropertyBag()
+
+	// Mode
+	if policyAll.Mode != nil {
+		mode := string(*policyAll.Mode)
+		destination.Mode = &mode
+	} else {
+		destination.Mode = nil
+	}
+
+	// Update the property bag
+	if len(propertyBag) > 0 {
+		destination.PropertyBag = propertyBag
+	} else {
+		destination.PropertyBag = nil
+	}
+
+	// No error
+	return nil
+}
+
+// Initialize_From_BrokerStateStorePolicyAll_STATUS populates our BrokerStateStorePolicyAll from the provided source BrokerStateStorePolicyAll_STATUS
+func (policyAll *BrokerStateStorePolicyAll) Initialize_From_BrokerStateStorePolicyAll_STATUS(source *BrokerStateStorePolicyAll_STATUS) error {
+
+	// Mode
+	if source.Mode != nil {
+		mode := genruntime.ToEnum(string(*source.Mode), brokerStateStorePolicyAll_Mode_Values)
+		policyAll.Mode = &mode
+	} else {
+		policyAll.Mode = nil
+	}
+
+	// No error
+	return nil
+}
+
+type BrokerStateStorePolicyAll_STATUS struct {
+	// Mode: 'All' to persist all keys, 'None' to not persist any, 'Custom' to persist only the specified keys.
+	Mode *BrokerStateStorePolicyAll_Mode_STATUS `json:"mode,omitempty"`
+}
+
+var _ genruntime.FromARMConverter = &BrokerStateStorePolicyAll_STATUS{}
+
+// NewEmptyARMValue returns an empty ARM value suitable for deserializing into
+func (policyAll *BrokerStateStorePolicyAll_STATUS) NewEmptyARMValue() genruntime.ARMResourceStatus {
+	return &arm.BrokerStateStorePolicyAll_STATUS{}
+}
+
+// PopulateFromARM populates a Kubernetes CRD object from an Azure ARM object
+func (policyAll *BrokerStateStorePolicyAll_STATUS) PopulateFromARM(owner genruntime.ArbitraryOwnerReference, armInput interface{}) error {
+	typedInput, ok := armInput.(arm.BrokerStateStorePolicyAll_STATUS)
+	if !ok {
+		return fmt.Errorf("unexpected type supplied for PopulateFromARM() function. Expected arm.BrokerStateStorePolicyAll_STATUS, got %T", armInput)
+	}
+
+	// Set property "Mode":
+	var temp BrokerStateStorePolicyAll_Mode_STATUS
+	var temp1 string
+	temp1 = string(typedInput.Mode)
+	temp = BrokerStateStorePolicyAll_Mode_STATUS(temp1)
+	policyAll.Mode = &temp
+
+	// No error
+	return nil
+}
+
+// AssignProperties_From_BrokerStateStorePolicyAll_STATUS populates our BrokerStateStorePolicyAll_STATUS from the provided source BrokerStateStorePolicyAll_STATUS
+func (policyAll *BrokerStateStorePolicyAll_STATUS) AssignProperties_From_BrokerStateStorePolicyAll_STATUS(source *storage.BrokerStateStorePolicyAll_STATUS) error {
+
+	// Mode
+	if source.Mode != nil {
+		mode := *source.Mode
+		modeTemp := genruntime.ToEnum(mode, brokerStateStorePolicyAll_Mode_STATUS_Values)
+		policyAll.Mode = &modeTemp
+	} else {
+		policyAll.Mode = nil
+	}
+
+	// No error
+	return nil
+}
+
+// AssignProperties_To_BrokerStateStorePolicyAll_STATUS populates the provided destination BrokerStateStorePolicyAll_STATUS from our BrokerStateStorePolicyAll_STATUS
+func (policyAll *BrokerStateStorePolicyAll_STATUS) AssignProperties_To_BrokerStateStorePolicyAll_STATUS(destination *storage.BrokerStateStorePolicyAll_STATUS) error {
+	// Create a new property bag
+	propertyBag := genruntime.NewPropertyBag()
+
+	// Mode
+	if policyAll.Mode != nil {
+		mode := string(*policyAll.Mode)
+		destination.Mode = &mode
+	} else {
+		destination.Mode = nil
+	}
+
+	// Update the property bag
+	if len(propertyBag) > 0 {
+		destination.PropertyBag = propertyBag
+	} else {
+		destination.PropertyBag = nil
+	}
+
+	// No error
+	return nil
+}
+
+type BrokerStateStorePolicyNone struct {
+	// +kubebuilder:validation:Required
+	// Mode: 'All' to persist all keys, 'None' to not persist any, 'Custom' to persist only the specified keys.
+	Mode *BrokerStateStorePolicyNone_Mode `json:"mode,omitempty"`
+}
+
+var _ genruntime.ARMTransformer = &BrokerStateStorePolicyNone{}
+
+// ConvertToARM converts from a Kubernetes CRD object to an ARM object
+func (none *BrokerStateStorePolicyNone) ConvertToARM(resolved genruntime.ConvertToARMResolvedDetails) (interface{}, error) {
+	if none == nil {
+		return nil, nil
+	}
+	result := &arm.BrokerStateStorePolicyNone{}
+
+	// Set property "Mode":
+	if none.Mode != nil {
+		var temp arm.BrokerStateStorePolicyNone_Mode
+		var temp1 string
+		temp1 = string(*none.Mode)
+		temp = arm.BrokerStateStorePolicyNone_Mode(temp1)
+		result.Mode = temp
+	}
+	return result, nil
+}
+
+// NewEmptyARMValue returns an empty ARM value suitable for deserializing into
+func (none *BrokerStateStorePolicyNone) NewEmptyARMValue() genruntime.ARMResourceStatus {
+	return &arm.BrokerStateStorePolicyNone{}
+}
+
+// PopulateFromARM populates a Kubernetes CRD object from an Azure ARM object
+func (none *BrokerStateStorePolicyNone) PopulateFromARM(owner genruntime.ArbitraryOwnerReference, armInput interface{}) error {
+	typedInput, ok := armInput.(arm.BrokerStateStorePolicyNone)
+	if !ok {
+		return fmt.Errorf("unexpected type supplied for PopulateFromARM() function. Expected arm.BrokerStateStorePolicyNone, got %T", armInput)
+	}
+
+	// Set property "Mode":
+	var temp BrokerStateStorePolicyNone_Mode
+	var temp1 string
+	temp1 = string(typedInput.Mode)
+	temp = BrokerStateStorePolicyNone_Mode(temp1)
+	none.Mode = &temp
+
+	// No error
+	return nil
+}
+
+// AssignProperties_From_BrokerStateStorePolicyNone populates our BrokerStateStorePolicyNone from the provided source BrokerStateStorePolicyNone
+func (none *BrokerStateStorePolicyNone) AssignProperties_From_BrokerStateStorePolicyNone(source *storage.BrokerStateStorePolicyNone) error {
+
+	// Mode
+	if source.Mode != nil {
+		mode := *source.Mode
+		modeTemp := genruntime.ToEnum(mode, brokerStateStorePolicyNone_Mode_Values)
+		none.Mode = &modeTemp
+	} else {
+		none.Mode = nil
+	}
+
+	// No error
+	return nil
+}
+
+// AssignProperties_To_BrokerStateStorePolicyNone populates the provided destination BrokerStateStorePolicyNone from our BrokerStateStorePolicyNone
+func (none *BrokerStateStorePolicyNone) AssignProperties_To_BrokerStateStorePolicyNone(destination *storage.BrokerStateStorePolicyNone) error {
+	// Create a new property bag
+	propertyBag := genruntime.NewPropertyBag()
+
+	// Mode
+	if none.Mode != nil {
+		mode := string(*none.Mode)
+		destination.Mode = &mode
+	} else {
+		destination.Mode = nil
+	}
+
+	// Update the property bag
+	if len(propertyBag) > 0 {
+		destination.PropertyBag = propertyBag
+	} else {
+		destination.PropertyBag = nil
+	}
+
+	// No error
+	return nil
+}
+
+// Initialize_From_BrokerStateStorePolicyNone_STATUS populates our BrokerStateStorePolicyNone from the provided source BrokerStateStorePolicyNone_STATUS
+func (none *BrokerStateStorePolicyNone) Initialize_From_BrokerStateStorePolicyNone_STATUS(source *BrokerStateStorePolicyNone_STATUS) error {
+
+	// Mode
+	if source.Mode != nil {
+		mode := genruntime.ToEnum(string(*source.Mode), brokerStateStorePolicyNone_Mode_Values)
+		none.Mode = &mode
+	} else {
+		none.Mode = nil
+	}
+
+	// No error
+	return nil
+}
+
+type BrokerStateStorePolicyNone_STATUS struct {
+	// Mode: 'All' to persist all keys, 'None' to not persist any, 'Custom' to persist only the specified keys.
+	Mode *BrokerStateStorePolicyNone_Mode_STATUS `json:"mode,omitempty"`
+}
+
+var _ genruntime.FromARMConverter = &BrokerStateStorePolicyNone_STATUS{}
+
+// NewEmptyARMValue returns an empty ARM value suitable for deserializing into
+func (none *BrokerStateStorePolicyNone_STATUS) NewEmptyARMValue() genruntime.ARMResourceStatus {
+	return &arm.BrokerStateStorePolicyNone_STATUS{}
+}
+
+// PopulateFromARM populates a Kubernetes CRD object from an Azure ARM object
+func (none *BrokerStateStorePolicyNone_STATUS) PopulateFromARM(owner genruntime.ArbitraryOwnerReference, armInput interface{}) error {
+	typedInput, ok := armInput.(arm.BrokerStateStorePolicyNone_STATUS)
+	if !ok {
+		return fmt.Errorf("unexpected type supplied for PopulateFromARM() function. Expected arm.BrokerStateStorePolicyNone_STATUS, got %T", armInput)
+	}
+
+	// Set property "Mode":
+	var temp BrokerStateStorePolicyNone_Mode_STATUS
+	var temp1 string
+	temp1 = string(typedInput.Mode)
+	temp = BrokerStateStorePolicyNone_Mode_STATUS(temp1)
+	none.Mode = &temp
+
+	// No error
+	return nil
+}
+
+// AssignProperties_From_BrokerStateStorePolicyNone_STATUS populates our BrokerStateStorePolicyNone_STATUS from the provided source BrokerStateStorePolicyNone_STATUS
+func (none *BrokerStateStorePolicyNone_STATUS) AssignProperties_From_BrokerStateStorePolicyNone_STATUS(source *storage.BrokerStateStorePolicyNone_STATUS) error {
+
+	// Mode
+	if source.Mode != nil {
+		mode := *source.Mode
+		modeTemp := genruntime.ToEnum(mode, brokerStateStorePolicyNone_Mode_STATUS_Values)
+		none.Mode = &modeTemp
+	} else {
+		none.Mode = nil
+	}
+
+	// No error
+	return nil
+}
+
+// AssignProperties_To_BrokerStateStorePolicyNone_STATUS populates the provided destination BrokerStateStorePolicyNone_STATUS from our BrokerStateStorePolicyNone_STATUS
+func (none *BrokerStateStorePolicyNone_STATUS) AssignProperties_To_BrokerStateStorePolicyNone_STATUS(destination *storage.BrokerStateStorePolicyNone_STATUS) error {
+	// Create a new property bag
+	propertyBag := genruntime.NewPropertyBag()
+
+	// Mode
+	if none.Mode != nil {
+		mode := string(*none.Mode)
+		destination.Mode = &mode
+	} else {
+		destination.Mode = nil
 	}
 
 	// Update the property bag
@@ -8740,6 +10024,354 @@ func (policy *BrokerSubscriberQueueCustomPolicy_STATUS) AssignProperties_To_Brok
 		destination.SubscriberQueueSettings = &subscriberQueueSetting
 	} else {
 		destination.SubscriberQueueSettings = nil
+	}
+
+	// Update the property bag
+	if len(propertyBag) > 0 {
+		destination.PropertyBag = propertyBag
+	} else {
+		destination.PropertyBag = nil
+	}
+
+	// No error
+	return nil
+}
+
+type BrokerSubscriberQueuePolicyAll struct {
+	// +kubebuilder:validation:Required
+	// Mode: 'All' to persist all subscriber queues, 'None' to not persist any, 'Custom' to persist only the specified queues.
+	Mode *BrokerSubscriberQueuePolicyAll_Mode `json:"mode,omitempty"`
+}
+
+var _ genruntime.ARMTransformer = &BrokerSubscriberQueuePolicyAll{}
+
+// ConvertToARM converts from a Kubernetes CRD object to an ARM object
+func (policyAll *BrokerSubscriberQueuePolicyAll) ConvertToARM(resolved genruntime.ConvertToARMResolvedDetails) (interface{}, error) {
+	if policyAll == nil {
+		return nil, nil
+	}
+	result := &arm.BrokerSubscriberQueuePolicyAll{}
+
+	// Set property "Mode":
+	if policyAll.Mode != nil {
+		var temp arm.BrokerSubscriberQueuePolicyAll_Mode
+		var temp1 string
+		temp1 = string(*policyAll.Mode)
+		temp = arm.BrokerSubscriberQueuePolicyAll_Mode(temp1)
+		result.Mode = temp
+	}
+	return result, nil
+}
+
+// NewEmptyARMValue returns an empty ARM value suitable for deserializing into
+func (policyAll *BrokerSubscriberQueuePolicyAll) NewEmptyARMValue() genruntime.ARMResourceStatus {
+	return &arm.BrokerSubscriberQueuePolicyAll{}
+}
+
+// PopulateFromARM populates a Kubernetes CRD object from an Azure ARM object
+func (policyAll *BrokerSubscriberQueuePolicyAll) PopulateFromARM(owner genruntime.ArbitraryOwnerReference, armInput interface{}) error {
+	typedInput, ok := armInput.(arm.BrokerSubscriberQueuePolicyAll)
+	if !ok {
+		return fmt.Errorf("unexpected type supplied for PopulateFromARM() function. Expected arm.BrokerSubscriberQueuePolicyAll, got %T", armInput)
+	}
+
+	// Set property "Mode":
+	var temp BrokerSubscriberQueuePolicyAll_Mode
+	var temp1 string
+	temp1 = string(typedInput.Mode)
+	temp = BrokerSubscriberQueuePolicyAll_Mode(temp1)
+	policyAll.Mode = &temp
+
+	// No error
+	return nil
+}
+
+// AssignProperties_From_BrokerSubscriberQueuePolicyAll populates our BrokerSubscriberQueuePolicyAll from the provided source BrokerSubscriberQueuePolicyAll
+func (policyAll *BrokerSubscriberQueuePolicyAll) AssignProperties_From_BrokerSubscriberQueuePolicyAll(source *storage.BrokerSubscriberQueuePolicyAll) error {
+
+	// Mode
+	if source.Mode != nil {
+		mode := *source.Mode
+		modeTemp := genruntime.ToEnum(mode, brokerSubscriberQueuePolicyAll_Mode_Values)
+		policyAll.Mode = &modeTemp
+	} else {
+		policyAll.Mode = nil
+	}
+
+	// No error
+	return nil
+}
+
+// AssignProperties_To_BrokerSubscriberQueuePolicyAll populates the provided destination BrokerSubscriberQueuePolicyAll from our BrokerSubscriberQueuePolicyAll
+func (policyAll *BrokerSubscriberQueuePolicyAll) AssignProperties_To_BrokerSubscriberQueuePolicyAll(destination *storage.BrokerSubscriberQueuePolicyAll) error {
+	// Create a new property bag
+	propertyBag := genruntime.NewPropertyBag()
+
+	// Mode
+	if policyAll.Mode != nil {
+		mode := string(*policyAll.Mode)
+		destination.Mode = &mode
+	} else {
+		destination.Mode = nil
+	}
+
+	// Update the property bag
+	if len(propertyBag) > 0 {
+		destination.PropertyBag = propertyBag
+	} else {
+		destination.PropertyBag = nil
+	}
+
+	// No error
+	return nil
+}
+
+// Initialize_From_BrokerSubscriberQueuePolicyAll_STATUS populates our BrokerSubscriberQueuePolicyAll from the provided source BrokerSubscriberQueuePolicyAll_STATUS
+func (policyAll *BrokerSubscriberQueuePolicyAll) Initialize_From_BrokerSubscriberQueuePolicyAll_STATUS(source *BrokerSubscriberQueuePolicyAll_STATUS) error {
+
+	// Mode
+	if source.Mode != nil {
+		mode := genruntime.ToEnum(string(*source.Mode), brokerSubscriberQueuePolicyAll_Mode_Values)
+		policyAll.Mode = &mode
+	} else {
+		policyAll.Mode = nil
+	}
+
+	// No error
+	return nil
+}
+
+type BrokerSubscriberQueuePolicyAll_STATUS struct {
+	// Mode: 'All' to persist all subscriber queues, 'None' to not persist any, 'Custom' to persist only the specified queues.
+	Mode *BrokerSubscriberQueuePolicyAll_Mode_STATUS `json:"mode,omitempty"`
+}
+
+var _ genruntime.FromARMConverter = &BrokerSubscriberQueuePolicyAll_STATUS{}
+
+// NewEmptyARMValue returns an empty ARM value suitable for deserializing into
+func (policyAll *BrokerSubscriberQueuePolicyAll_STATUS) NewEmptyARMValue() genruntime.ARMResourceStatus {
+	return &arm.BrokerSubscriberQueuePolicyAll_STATUS{}
+}
+
+// PopulateFromARM populates a Kubernetes CRD object from an Azure ARM object
+func (policyAll *BrokerSubscriberQueuePolicyAll_STATUS) PopulateFromARM(owner genruntime.ArbitraryOwnerReference, armInput interface{}) error {
+	typedInput, ok := armInput.(arm.BrokerSubscriberQueuePolicyAll_STATUS)
+	if !ok {
+		return fmt.Errorf("unexpected type supplied for PopulateFromARM() function. Expected arm.BrokerSubscriberQueuePolicyAll_STATUS, got %T", armInput)
+	}
+
+	// Set property "Mode":
+	var temp BrokerSubscriberQueuePolicyAll_Mode_STATUS
+	var temp1 string
+	temp1 = string(typedInput.Mode)
+	temp = BrokerSubscriberQueuePolicyAll_Mode_STATUS(temp1)
+	policyAll.Mode = &temp
+
+	// No error
+	return nil
+}
+
+// AssignProperties_From_BrokerSubscriberQueuePolicyAll_STATUS populates our BrokerSubscriberQueuePolicyAll_STATUS from the provided source BrokerSubscriberQueuePolicyAll_STATUS
+func (policyAll *BrokerSubscriberQueuePolicyAll_STATUS) AssignProperties_From_BrokerSubscriberQueuePolicyAll_STATUS(source *storage.BrokerSubscriberQueuePolicyAll_STATUS) error {
+
+	// Mode
+	if source.Mode != nil {
+		mode := *source.Mode
+		modeTemp := genruntime.ToEnum(mode, brokerSubscriberQueuePolicyAll_Mode_STATUS_Values)
+		policyAll.Mode = &modeTemp
+	} else {
+		policyAll.Mode = nil
+	}
+
+	// No error
+	return nil
+}
+
+// AssignProperties_To_BrokerSubscriberQueuePolicyAll_STATUS populates the provided destination BrokerSubscriberQueuePolicyAll_STATUS from our BrokerSubscriberQueuePolicyAll_STATUS
+func (policyAll *BrokerSubscriberQueuePolicyAll_STATUS) AssignProperties_To_BrokerSubscriberQueuePolicyAll_STATUS(destination *storage.BrokerSubscriberQueuePolicyAll_STATUS) error {
+	// Create a new property bag
+	propertyBag := genruntime.NewPropertyBag()
+
+	// Mode
+	if policyAll.Mode != nil {
+		mode := string(*policyAll.Mode)
+		destination.Mode = &mode
+	} else {
+		destination.Mode = nil
+	}
+
+	// Update the property bag
+	if len(propertyBag) > 0 {
+		destination.PropertyBag = propertyBag
+	} else {
+		destination.PropertyBag = nil
+	}
+
+	// No error
+	return nil
+}
+
+type BrokerSubscriberQueuePolicyNone struct {
+	// +kubebuilder:validation:Required
+	// Mode: 'All' to persist all subscriber queues, 'None' to not persist any, 'Custom' to persist only the specified queues.
+	Mode *BrokerSubscriberQueuePolicyNone_Mode `json:"mode,omitempty"`
+}
+
+var _ genruntime.ARMTransformer = &BrokerSubscriberQueuePolicyNone{}
+
+// ConvertToARM converts from a Kubernetes CRD object to an ARM object
+func (none *BrokerSubscriberQueuePolicyNone) ConvertToARM(resolved genruntime.ConvertToARMResolvedDetails) (interface{}, error) {
+	if none == nil {
+		return nil, nil
+	}
+	result := &arm.BrokerSubscriberQueuePolicyNone{}
+
+	// Set property "Mode":
+	if none.Mode != nil {
+		var temp arm.BrokerSubscriberQueuePolicyNone_Mode
+		var temp1 string
+		temp1 = string(*none.Mode)
+		temp = arm.BrokerSubscriberQueuePolicyNone_Mode(temp1)
+		result.Mode = temp
+	}
+	return result, nil
+}
+
+// NewEmptyARMValue returns an empty ARM value suitable for deserializing into
+func (none *BrokerSubscriberQueuePolicyNone) NewEmptyARMValue() genruntime.ARMResourceStatus {
+	return &arm.BrokerSubscriberQueuePolicyNone{}
+}
+
+// PopulateFromARM populates a Kubernetes CRD object from an Azure ARM object
+func (none *BrokerSubscriberQueuePolicyNone) PopulateFromARM(owner genruntime.ArbitraryOwnerReference, armInput interface{}) error {
+	typedInput, ok := armInput.(arm.BrokerSubscriberQueuePolicyNone)
+	if !ok {
+		return fmt.Errorf("unexpected type supplied for PopulateFromARM() function. Expected arm.BrokerSubscriberQueuePolicyNone, got %T", armInput)
+	}
+
+	// Set property "Mode":
+	var temp BrokerSubscriberQueuePolicyNone_Mode
+	var temp1 string
+	temp1 = string(typedInput.Mode)
+	temp = BrokerSubscriberQueuePolicyNone_Mode(temp1)
+	none.Mode = &temp
+
+	// No error
+	return nil
+}
+
+// AssignProperties_From_BrokerSubscriberQueuePolicyNone populates our BrokerSubscriberQueuePolicyNone from the provided source BrokerSubscriberQueuePolicyNone
+func (none *BrokerSubscriberQueuePolicyNone) AssignProperties_From_BrokerSubscriberQueuePolicyNone(source *storage.BrokerSubscriberQueuePolicyNone) error {
+
+	// Mode
+	if source.Mode != nil {
+		mode := *source.Mode
+		modeTemp := genruntime.ToEnum(mode, brokerSubscriberQueuePolicyNone_Mode_Values)
+		none.Mode = &modeTemp
+	} else {
+		none.Mode = nil
+	}
+
+	// No error
+	return nil
+}
+
+// AssignProperties_To_BrokerSubscriberQueuePolicyNone populates the provided destination BrokerSubscriberQueuePolicyNone from our BrokerSubscriberQueuePolicyNone
+func (none *BrokerSubscriberQueuePolicyNone) AssignProperties_To_BrokerSubscriberQueuePolicyNone(destination *storage.BrokerSubscriberQueuePolicyNone) error {
+	// Create a new property bag
+	propertyBag := genruntime.NewPropertyBag()
+
+	// Mode
+	if none.Mode != nil {
+		mode := string(*none.Mode)
+		destination.Mode = &mode
+	} else {
+		destination.Mode = nil
+	}
+
+	// Update the property bag
+	if len(propertyBag) > 0 {
+		destination.PropertyBag = propertyBag
+	} else {
+		destination.PropertyBag = nil
+	}
+
+	// No error
+	return nil
+}
+
+// Initialize_From_BrokerSubscriberQueuePolicyNone_STATUS populates our BrokerSubscriberQueuePolicyNone from the provided source BrokerSubscriberQueuePolicyNone_STATUS
+func (none *BrokerSubscriberQueuePolicyNone) Initialize_From_BrokerSubscriberQueuePolicyNone_STATUS(source *BrokerSubscriberQueuePolicyNone_STATUS) error {
+
+	// Mode
+	if source.Mode != nil {
+		mode := genruntime.ToEnum(string(*source.Mode), brokerSubscriberQueuePolicyNone_Mode_Values)
+		none.Mode = &mode
+	} else {
+		none.Mode = nil
+	}
+
+	// No error
+	return nil
+}
+
+type BrokerSubscriberQueuePolicyNone_STATUS struct {
+	// Mode: 'All' to persist all subscriber queues, 'None' to not persist any, 'Custom' to persist only the specified queues.
+	Mode *BrokerSubscriberQueuePolicyNone_Mode_STATUS `json:"mode,omitempty"`
+}
+
+var _ genruntime.FromARMConverter = &BrokerSubscriberQueuePolicyNone_STATUS{}
+
+// NewEmptyARMValue returns an empty ARM value suitable for deserializing into
+func (none *BrokerSubscriberQueuePolicyNone_STATUS) NewEmptyARMValue() genruntime.ARMResourceStatus {
+	return &arm.BrokerSubscriberQueuePolicyNone_STATUS{}
+}
+
+// PopulateFromARM populates a Kubernetes CRD object from an Azure ARM object
+func (none *BrokerSubscriberQueuePolicyNone_STATUS) PopulateFromARM(owner genruntime.ArbitraryOwnerReference, armInput interface{}) error {
+	typedInput, ok := armInput.(arm.BrokerSubscriberQueuePolicyNone_STATUS)
+	if !ok {
+		return fmt.Errorf("unexpected type supplied for PopulateFromARM() function. Expected arm.BrokerSubscriberQueuePolicyNone_STATUS, got %T", armInput)
+	}
+
+	// Set property "Mode":
+	var temp BrokerSubscriberQueuePolicyNone_Mode_STATUS
+	var temp1 string
+	temp1 = string(typedInput.Mode)
+	temp = BrokerSubscriberQueuePolicyNone_Mode_STATUS(temp1)
+	none.Mode = &temp
+
+	// No error
+	return nil
+}
+
+// AssignProperties_From_BrokerSubscriberQueuePolicyNone_STATUS populates our BrokerSubscriberQueuePolicyNone_STATUS from the provided source BrokerSubscriberQueuePolicyNone_STATUS
+func (none *BrokerSubscriberQueuePolicyNone_STATUS) AssignProperties_From_BrokerSubscriberQueuePolicyNone_STATUS(source *storage.BrokerSubscriberQueuePolicyNone_STATUS) error {
+
+	// Mode
+	if source.Mode != nil {
+		mode := *source.Mode
+		modeTemp := genruntime.ToEnum(mode, brokerSubscriberQueuePolicyNone_Mode_STATUS_Values)
+		none.Mode = &modeTemp
+	} else {
+		none.Mode = nil
+	}
+
+	// No error
+	return nil
+}
+
+// AssignProperties_To_BrokerSubscriberQueuePolicyNone_STATUS populates the provided destination BrokerSubscriberQueuePolicyNone_STATUS from our BrokerSubscriberQueuePolicyNone_STATUS
+func (none *BrokerSubscriberQueuePolicyNone_STATUS) AssignProperties_To_BrokerSubscriberQueuePolicyNone_STATUS(destination *storage.BrokerSubscriberQueuePolicyNone_STATUS) error {
+	// Create a new property bag
+	propertyBag := genruntime.NewPropertyBag()
+
+	// Mode
+	if none.Mode != nil {
+		mode := string(*none.Mode)
+		destination.Mode = &mode
+	} else {
+		destination.Mode = nil
 	}
 
 	// Update the property bag
@@ -10587,6 +12219,44 @@ var brokerRetainMessagesCustomPolicy_Mode_STATUS_Values = map[string]BrokerRetai
 	"custom": BrokerRetainMessagesCustomPolicy_Mode_STATUS_Custom,
 }
 
+// +kubebuilder:validation:Enum={"All"}
+type BrokerRetainMessagesPolicyAll_Mode string
+
+const BrokerRetainMessagesPolicyAll_Mode_All = BrokerRetainMessagesPolicyAll_Mode("All")
+
+// Mapping from string to BrokerRetainMessagesPolicyAll_Mode
+var brokerRetainMessagesPolicyAll_Mode_Values = map[string]BrokerRetainMessagesPolicyAll_Mode{
+	"all": BrokerRetainMessagesPolicyAll_Mode_All,
+}
+
+type BrokerRetainMessagesPolicyAll_Mode_STATUS string
+
+const BrokerRetainMessagesPolicyAll_Mode_STATUS_All = BrokerRetainMessagesPolicyAll_Mode_STATUS("All")
+
+// Mapping from string to BrokerRetainMessagesPolicyAll_Mode_STATUS
+var brokerRetainMessagesPolicyAll_Mode_STATUS_Values = map[string]BrokerRetainMessagesPolicyAll_Mode_STATUS{
+	"all": BrokerRetainMessagesPolicyAll_Mode_STATUS_All,
+}
+
+// +kubebuilder:validation:Enum={"None"}
+type BrokerRetainMessagesPolicyNone_Mode string
+
+const BrokerRetainMessagesPolicyNone_Mode_None = BrokerRetainMessagesPolicyNone_Mode("None")
+
+// Mapping from string to BrokerRetainMessagesPolicyNone_Mode
+var brokerRetainMessagesPolicyNone_Mode_Values = map[string]BrokerRetainMessagesPolicyNone_Mode{
+	"none": BrokerRetainMessagesPolicyNone_Mode_None,
+}
+
+type BrokerRetainMessagesPolicyNone_Mode_STATUS string
+
+const BrokerRetainMessagesPolicyNone_Mode_STATUS_None = BrokerRetainMessagesPolicyNone_Mode_STATUS("None")
+
+// Mapping from string to BrokerRetainMessagesPolicyNone_Mode_STATUS
+var brokerRetainMessagesPolicyNone_Mode_STATUS_Values = map[string]BrokerRetainMessagesPolicyNone_Mode_STATUS{
+	"none": BrokerRetainMessagesPolicyNone_Mode_STATUS_None,
+}
+
 // Broker Retain Messages properties.
 type BrokerRetainMessagesSettings struct {
 	// Dynamic: Controls if MQTT clients can request for disk persistence via `MQTTv5` user property. Works in addition to
@@ -10844,6 +12514,44 @@ const BrokerStateStoreCustomPolicy_Mode_STATUS_Custom = BrokerStateStoreCustomPo
 // Mapping from string to BrokerStateStoreCustomPolicy_Mode_STATUS
 var brokerStateStoreCustomPolicy_Mode_STATUS_Values = map[string]BrokerStateStoreCustomPolicy_Mode_STATUS{
 	"custom": BrokerStateStoreCustomPolicy_Mode_STATUS_Custom,
+}
+
+// +kubebuilder:validation:Enum={"All"}
+type BrokerStateStorePolicyAll_Mode string
+
+const BrokerStateStorePolicyAll_Mode_All = BrokerStateStorePolicyAll_Mode("All")
+
+// Mapping from string to BrokerStateStorePolicyAll_Mode
+var brokerStateStorePolicyAll_Mode_Values = map[string]BrokerStateStorePolicyAll_Mode{
+	"all": BrokerStateStorePolicyAll_Mode_All,
+}
+
+type BrokerStateStorePolicyAll_Mode_STATUS string
+
+const BrokerStateStorePolicyAll_Mode_STATUS_All = BrokerStateStorePolicyAll_Mode_STATUS("All")
+
+// Mapping from string to BrokerStateStorePolicyAll_Mode_STATUS
+var brokerStateStorePolicyAll_Mode_STATUS_Values = map[string]BrokerStateStorePolicyAll_Mode_STATUS{
+	"all": BrokerStateStorePolicyAll_Mode_STATUS_All,
+}
+
+// +kubebuilder:validation:Enum={"None"}
+type BrokerStateStorePolicyNone_Mode string
+
+const BrokerStateStorePolicyNone_Mode_None = BrokerStateStorePolicyNone_Mode("None")
+
+// Mapping from string to BrokerStateStorePolicyNone_Mode
+var brokerStateStorePolicyNone_Mode_Values = map[string]BrokerStateStorePolicyNone_Mode{
+	"none": BrokerStateStorePolicyNone_Mode_None,
+}
+
+type BrokerStateStorePolicyNone_Mode_STATUS string
+
+const BrokerStateStorePolicyNone_Mode_STATUS_None = BrokerStateStorePolicyNone_Mode_STATUS("None")
+
+// Mapping from string to BrokerStateStorePolicyNone_Mode_STATUS
+var brokerStateStorePolicyNone_Mode_STATUS_Values = map[string]BrokerStateStorePolicyNone_Mode_STATUS{
+	"none": BrokerStateStorePolicyNone_Mode_STATUS_None,
 }
 
 // Broker State Store Custom Policy Settings.
@@ -11422,6 +13130,44 @@ func (settings *BrokerSubscriberQueueCustomPolicySettings_STATUS) AssignProperti
 
 	// No error
 	return nil
+}
+
+// +kubebuilder:validation:Enum={"All"}
+type BrokerSubscriberQueuePolicyAll_Mode string
+
+const BrokerSubscriberQueuePolicyAll_Mode_All = BrokerSubscriberQueuePolicyAll_Mode("All")
+
+// Mapping from string to BrokerSubscriberQueuePolicyAll_Mode
+var brokerSubscriberQueuePolicyAll_Mode_Values = map[string]BrokerSubscriberQueuePolicyAll_Mode{
+	"all": BrokerSubscriberQueuePolicyAll_Mode_All,
+}
+
+type BrokerSubscriberQueuePolicyAll_Mode_STATUS string
+
+const BrokerSubscriberQueuePolicyAll_Mode_STATUS_All = BrokerSubscriberQueuePolicyAll_Mode_STATUS("All")
+
+// Mapping from string to BrokerSubscriberQueuePolicyAll_Mode_STATUS
+var brokerSubscriberQueuePolicyAll_Mode_STATUS_Values = map[string]BrokerSubscriberQueuePolicyAll_Mode_STATUS{
+	"all": BrokerSubscriberQueuePolicyAll_Mode_STATUS_All,
+}
+
+// +kubebuilder:validation:Enum={"None"}
+type BrokerSubscriberQueuePolicyNone_Mode string
+
+const BrokerSubscriberQueuePolicyNone_Mode_None = BrokerSubscriberQueuePolicyNone_Mode("None")
+
+// Mapping from string to BrokerSubscriberQueuePolicyNone_Mode
+var brokerSubscriberQueuePolicyNone_Mode_Values = map[string]BrokerSubscriberQueuePolicyNone_Mode{
+	"none": BrokerSubscriberQueuePolicyNone_Mode_None,
+}
+
+type BrokerSubscriberQueuePolicyNone_Mode_STATUS string
+
+const BrokerSubscriberQueuePolicyNone_Mode_STATUS_None = BrokerSubscriberQueuePolicyNone_Mode_STATUS("None")
+
+// Mapping from string to BrokerSubscriberQueuePolicyNone_Mode_STATUS
+var brokerSubscriberQueuePolicyNone_Mode_STATUS_Values = map[string]BrokerSubscriberQueuePolicyNone_Mode_STATUS{
+	"none": BrokerSubscriberQueuePolicyNone_Mode_STATUS_None,
 }
 
 // Private key algorithm types.

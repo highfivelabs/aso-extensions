@@ -43,8 +43,8 @@ func TestIoTOperationsValuesAndHeaders(t *testing.T) {
 	}
 
 	location := map[string]any{
-		"name": map[string]any{"armId": rgID + "/providers/Microsoft.ExtendedLocation/customLocations/plant"},
-		"type": "CustomLocation",
+		"nameReference": map[string]any{"armId": rgID + "/providers/Microsoft.ExtendedLocation/customLocations/plant"},
+		"type":          "CustomLocation",
 	}
 	for _, c := range []struct {
 		kind, name, owner, id string

@@ -82,7 +82,7 @@ type BrokerAuthenticatorMethodCustom struct {
 	Endpoint *string `json:"endpoint,omitempty"`
 
 	// Headers: Additional HTTP headers to pass to the custom authentication server.
-	Headers map[string]string `json:"headers,omitempty"`
+	Headers map[string]string `json:"headers,omitempty" optionalSecretPair:"Headers"`
 }
 
 // Service Account Token for BrokerAuthentication

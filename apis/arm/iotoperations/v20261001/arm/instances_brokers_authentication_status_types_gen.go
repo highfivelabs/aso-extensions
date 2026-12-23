@@ -95,9 +95,6 @@ type BrokerAuthenticatorMethodCustom_STATUS struct {
 
 	// Endpoint: Endpoint of the custom authentication server. Must be an HTTPS endpoint.
 	Endpoint *string `json:"endpoint,omitempty"`
-
-	// Headers: Additional HTTP headers to pass to the custom authentication server.
-	Headers map[string]string `json:"headers,omitempty"`
 }
 
 // Service Account Token for BrokerAuthentication

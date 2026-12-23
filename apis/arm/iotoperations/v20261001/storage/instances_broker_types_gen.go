@@ -449,37 +449,49 @@ type BrokerPersistenceEncryption_STATUS struct {
 
 // Storage version of v20261001.BrokerRetainMessagesPolicy
 type BrokerRetainMessagesPolicy struct {
+	All         *BrokerRetainMessagesPolicyAll    `json:"all,omitempty"`
 	Custom      *BrokerRetainMessagesCustomPolicy `json:"custom,omitempty"`
+	None        *BrokerRetainMessagesPolicyNone   `json:"none,omitempty"`
 	PropertyBag genruntime.PropertyBag            `json:"$propertyBag,omitempty"`
 }
 
 // Storage version of v20261001.BrokerRetainMessagesPolicy_STATUS
 type BrokerRetainMessagesPolicy_STATUS struct {
+	All         *BrokerRetainMessagesPolicyAll_STATUS    `json:"all,omitempty"`
 	Custom      *BrokerRetainMessagesCustomPolicy_STATUS `json:"custom,omitempty"`
+	None        *BrokerRetainMessagesPolicyNone_STATUS   `json:"none,omitempty"`
 	PropertyBag genruntime.PropertyBag                   `json:"$propertyBag,omitempty"`
 }
 
 // Storage version of v20261001.BrokerStateStorePolicy
 type BrokerStateStorePolicy struct {
+	All         *BrokerStateStorePolicyAll    `json:"all,omitempty"`
 	Custom      *BrokerStateStoreCustomPolicy `json:"custom,omitempty"`
+	None        *BrokerStateStorePolicyNone   `json:"none,omitempty"`
 	PropertyBag genruntime.PropertyBag        `json:"$propertyBag,omitempty"`
 }
 
 // Storage version of v20261001.BrokerStateStorePolicy_STATUS
 type BrokerStateStorePolicy_STATUS struct {
+	All         *BrokerStateStorePolicyAll_STATUS    `json:"all,omitempty"`
 	Custom      *BrokerStateStoreCustomPolicy_STATUS `json:"custom,omitempty"`
+	None        *BrokerStateStorePolicyNone_STATUS   `json:"none,omitempty"`
 	PropertyBag genruntime.PropertyBag               `json:"$propertyBag,omitempty"`
 }
 
 // Storage version of v20261001.BrokerSubscriberQueuePolicy
 type BrokerSubscriberQueuePolicy struct {
+	All         *BrokerSubscriberQueuePolicyAll    `json:"all,omitempty"`
 	Custom      *BrokerSubscriberQueueCustomPolicy `json:"custom,omitempty"`
+	None        *BrokerSubscriberQueuePolicyNone   `json:"none,omitempty"`
 	PropertyBag genruntime.PropertyBag             `json:"$propertyBag,omitempty"`
 }
 
 // Storage version of v20261001.BrokerSubscriberQueuePolicy_STATUS
 type BrokerSubscriberQueuePolicy_STATUS struct {
+	All         *BrokerSubscriberQueuePolicyAll_STATUS    `json:"all,omitempty"`
 	Custom      *BrokerSubscriberQueueCustomPolicy_STATUS `json:"custom,omitempty"`
+	None        *BrokerSubscriberQueuePolicyNone_STATUS   `json:"none,omitempty"`
 	PropertyBag genruntime.PropertyBag                    `json:"$propertyBag,omitempty"`
 }
 
@@ -649,6 +661,30 @@ type BrokerRetainMessagesCustomPolicy_STATUS struct {
 	RetainSettings *BrokerRetainMessagesSettings_STATUS `json:"retainSettings,omitempty"`
 }
 
+// Storage version of v20261001.BrokerRetainMessagesPolicyAll
+type BrokerRetainMessagesPolicyAll struct {
+	Mode        *string                `json:"mode,omitempty"`
+	PropertyBag genruntime.PropertyBag `json:"$propertyBag,omitempty"`
+}
+
+// Storage version of v20261001.BrokerRetainMessagesPolicyAll_STATUS
+type BrokerRetainMessagesPolicyAll_STATUS struct {
+	Mode        *string                `json:"mode,omitempty"`
+	PropertyBag genruntime.PropertyBag `json:"$propertyBag,omitempty"`
+}
+
+// Storage version of v20261001.BrokerRetainMessagesPolicyNone
+type BrokerRetainMessagesPolicyNone struct {
+	Mode        *string                `json:"mode,omitempty"`
+	PropertyBag genruntime.PropertyBag `json:"$propertyBag,omitempty"`
+}
+
+// Storage version of v20261001.BrokerRetainMessagesPolicyNone_STATUS
+type BrokerRetainMessagesPolicyNone_STATUS struct {
+	Mode        *string                `json:"mode,omitempty"`
+	PropertyBag genruntime.PropertyBag `json:"$propertyBag,omitempty"`
+}
+
 // Storage version of v20261001.BrokerStateStoreCustomPolicy
 type BrokerStateStoreCustomPolicy struct {
 	Mode               *string                         `json:"mode,omitempty"`
@@ -663,6 +699,30 @@ type BrokerStateStoreCustomPolicy_STATUS struct {
 	StateStoreSettings *BrokerStateStorePolicySettings_STATUS `json:"stateStoreSettings,omitempty"`
 }
 
+// Storage version of v20261001.BrokerStateStorePolicyAll
+type BrokerStateStorePolicyAll struct {
+	Mode        *string                `json:"mode,omitempty"`
+	PropertyBag genruntime.PropertyBag `json:"$propertyBag,omitempty"`
+}
+
+// Storage version of v20261001.BrokerStateStorePolicyAll_STATUS
+type BrokerStateStorePolicyAll_STATUS struct {
+	Mode        *string                `json:"mode,omitempty"`
+	PropertyBag genruntime.PropertyBag `json:"$propertyBag,omitempty"`
+}
+
+// Storage version of v20261001.BrokerStateStorePolicyNone
+type BrokerStateStorePolicyNone struct {
+	Mode        *string                `json:"mode,omitempty"`
+	PropertyBag genruntime.PropertyBag `json:"$propertyBag,omitempty"`
+}
+
+// Storage version of v20261001.BrokerStateStorePolicyNone_STATUS
+type BrokerStateStorePolicyNone_STATUS struct {
+	Mode        *string                `json:"mode,omitempty"`
+	PropertyBag genruntime.PropertyBag `json:"$propertyBag,omitempty"`
+}
+
 // Storage version of v20261001.BrokerSubscriberQueueCustomPolicy
 type BrokerSubscriberQueueCustomPolicy struct {
 	Mode                    *string                                    `json:"mode,omitempty"`
@@ -675,6 +735,30 @@ type BrokerSubscriberQueueCustomPolicy_STATUS struct {
 	Mode                    *string                                           `json:"mode,omitempty"`
 	PropertyBag             genruntime.PropertyBag                            `json:"$propertyBag,omitempty"`
 	SubscriberQueueSettings *BrokerSubscriberQueueCustomPolicySettings_STATUS `json:"subscriberQueueSettings,omitempty"`
+}
+
+// Storage version of v20261001.BrokerSubscriberQueuePolicyAll
+type BrokerSubscriberQueuePolicyAll struct {
+	Mode        *string                `json:"mode,omitempty"`
+	PropertyBag genruntime.PropertyBag `json:"$propertyBag,omitempty"`
+}
+
+// Storage version of v20261001.BrokerSubscriberQueuePolicyAll_STATUS
+type BrokerSubscriberQueuePolicyAll_STATUS struct {
+	Mode        *string                `json:"mode,omitempty"`
+	PropertyBag genruntime.PropertyBag `json:"$propertyBag,omitempty"`
+}
+
+// Storage version of v20261001.BrokerSubscriberQueuePolicyNone
+type BrokerSubscriberQueuePolicyNone struct {
+	Mode        *string                `json:"mode,omitempty"`
+	PropertyBag genruntime.PropertyBag `json:"$propertyBag,omitempty"`
+}
+
+// Storage version of v20261001.BrokerSubscriberQueuePolicyNone_STATUS
+type BrokerSubscriberQueuePolicyNone_STATUS struct {
+	Mode        *string                `json:"mode,omitempty"`
+	PropertyBag genruntime.PropertyBag `json:"$propertyBag,omitempty"`
 }
 
 // Storage version of v20261001.CertManagerPrivateKey

@@ -747,41 +747,59 @@ InstancesBroker: Resource
 │           │   ├── StorageClassName: *string
 │           │   ├── VolumeMode: *string
 │           │   └── VolumeName: *string
-│           ├── Retain: *Object (1 property)
-│           │   └── Custom: *Object (2 properties)
-│           │       ├── Mode: *Enum (1 value)
-│           │       │   └── "Custom"
-│           │       └── RetainSettings: *Object (2 properties)
-│           │           ├── Dynamic: *Object (1 property)
-│           │           │   └── Mode: *Enum (2 values)
-│           │           │       ├── "Disabled"
-│           │           │       └── "Enabled"
-│           │           └── Topics: string[]
-│           ├── StateStore: *Object (1 property)
-│           │   └── Custom: *Object (2 properties)
-│           │       ├── Mode: *Enum (1 value)
-│           │       │   └── "Custom"
-│           │       └── StateStoreSettings: *Object (2 properties)
-│           │           ├── Dynamic: *Object (1 property)
-│           │           │   └── Mode: *Enum (2 values)
-│           │           │       ├── "Disabled"
-│           │           │       └── "Enabled"
-│           │           └── StateStoreResources: Object (2 properties)[]
-│           │               ├── KeyType: *Enum (3 values)
-│           │               │   ├── "Binary"
-│           │               │   ├── "Pattern"
-│           │               │   └── "String"
-│           │               └── Keys: string[]
-│           └── SubscriberQueue: *Object (1 property)
-│               └── Custom: *Object (2 properties)
-│                   ├── Mode: *Enum (1 value)
-│                   │   └── "Custom"
-│                   └── SubscriberQueueSettings: *Object (2 properties)
-│                       ├── Dynamic: *Object (1 property)
-│                       │   └── Mode: *Enum (2 values)
-│                       │       ├── "Disabled"
-│                       │       └── "Enabled"
-│                       └── SubscriberClientIds: string[]
+│           ├── Retain: *Object (3 properties)
+│           │   ├── All: *Object (1 property)
+│           │   │   └── Mode: *Enum (1 value)
+│           │   │       └── "All"
+│           │   ├── Custom: *Object (2 properties)
+│           │   │   ├── Mode: *Enum (1 value)
+│           │   │   │   └── "Custom"
+│           │   │   └── RetainSettings: *Object (2 properties)
+│           │   │       ├── Dynamic: *Object (1 property)
+│           │   │       │   └── Mode: *Enum (2 values)
+│           │   │       │       ├── "Disabled"
+│           │   │       │       └── "Enabled"
+│           │   │       └── Topics: string[]
+│           │   └── None: *Object (1 property)
+│           │       └── Mode: *Enum (1 value)
+│           │           └── "None"
+│           ├── StateStore: *Object (3 properties)
+│           │   ├── All: *Object (1 property)
+│           │   │   └── Mode: *Enum (1 value)
+│           │   │       └── "All"
+│           │   ├── Custom: *Object (2 properties)
+│           │   │   ├── Mode: *Enum (1 value)
+│           │   │   │   └── "Custom"
+│           │   │   └── StateStoreSettings: *Object (2 properties)
+│           │   │       ├── Dynamic: *Object (1 property)
+│           │   │       │   └── Mode: *Enum (2 values)
+│           │   │       │       ├── "Disabled"
+│           │   │       │       └── "Enabled"
+│           │   │       └── StateStoreResources: Object (2 properties)[]
+│           │   │           ├── KeyType: *Enum (3 values)
+│           │   │           │   ├── "Binary"
+│           │   │           │   ├── "Pattern"
+│           │   │           │   └── "String"
+│           │   │           └── Keys: string[]
+│           │   └── None: *Object (1 property)
+│           │       └── Mode: *Enum (1 value)
+│           │           └── "None"
+│           └── SubscriberQueue: *Object (3 properties)
+│               ├── All: *Object (1 property)
+│               │   └── Mode: *Enum (1 value)
+│               │       └── "All"
+│               ├── Custom: *Object (2 properties)
+│               │   ├── Mode: *Enum (1 value)
+│               │   │   └── "Custom"
+│               │   └── SubscriberQueueSettings: *Object (2 properties)
+│               │       ├── Dynamic: *Object (1 property)
+│               │       │   └── Mode: *Enum (2 values)
+│               │       │       ├── "Disabled"
+│               │       │       └── "Enabled"
+│               │       └── SubscriberClientIds: string[]
+│               └── None: *Object (1 property)
+│                   └── Mode: *Enum (1 value)
+│                       └── "None"
 └── Status: Object (7 properties)
     ├── Conditions: conditions.Condition[]
     ├── ExtendedLocation: *Object (2 properties)
@@ -963,41 +981,59 @@ InstancesBroker: Resource
     │   │   │   ├── StorageClassName: *string
     │   │   │   ├── VolumeMode: *string
     │   │   │   └── VolumeName: *string
-    │   │   ├── Retain: *Object (1 property)
-    │   │   │   └── Custom: *Object (2 properties)
-    │   │   │       ├── Mode: *Enum (1 value)
-    │   │   │       │   └── "Custom"
-    │   │   │       └── RetainSettings: *Object (2 properties)
-    │   │   │           ├── Dynamic: *Object (1 property)
-    │   │   │           │   └── Mode: *Enum (2 values)
-    │   │   │           │       ├── "Disabled"
-    │   │   │           │       └── "Enabled"
-    │   │   │           └── Topics: string[]
-    │   │   ├── StateStore: *Object (1 property)
-    │   │   │   └── Custom: *Object (2 properties)
-    │   │   │       ├── Mode: *Enum (1 value)
-    │   │   │       │   └── "Custom"
-    │   │   │       └── StateStoreSettings: *Object (2 properties)
-    │   │   │           ├── Dynamic: *Object (1 property)
-    │   │   │           │   └── Mode: *Enum (2 values)
-    │   │   │           │       ├── "Disabled"
-    │   │   │           │       └── "Enabled"
-    │   │   │           └── StateStoreResources: Object (2 properties)[]
-    │   │   │               ├── KeyType: *Enum (3 values)
-    │   │   │               │   ├── "Binary"
-    │   │   │               │   ├── "Pattern"
-    │   │   │               │   └── "String"
-    │   │   │               └── Keys: string[]
-    │   │   └── SubscriberQueue: *Object (1 property)
-    │   │       └── Custom: *Object (2 properties)
-    │   │           ├── Mode: *Enum (1 value)
-    │   │           │   └── "Custom"
-    │   │           └── SubscriberQueueSettings: *Object (2 properties)
-    │   │               ├── Dynamic: *Object (1 property)
-    │   │               │   └── Mode: *Enum (2 values)
-    │   │               │       ├── "Disabled"
-    │   │               │       └── "Enabled"
-    │   │               └── SubscriberClientIds: string[]
+    │   │   ├── Retain: *Object (3 properties)
+    │   │   │   ├── All: *Object (1 property)
+    │   │   │   │   └── Mode: *Enum (1 value)
+    │   │   │   │       └── "All"
+    │   │   │   ├── Custom: *Object (2 properties)
+    │   │   │   │   ├── Mode: *Enum (1 value)
+    │   │   │   │   │   └── "Custom"
+    │   │   │   │   └── RetainSettings: *Object (2 properties)
+    │   │   │   │       ├── Dynamic: *Object (1 property)
+    │   │   │   │       │   └── Mode: *Enum (2 values)
+    │   │   │   │       │       ├── "Disabled"
+    │   │   │   │       │       └── "Enabled"
+    │   │   │   │       └── Topics: string[]
+    │   │   │   └── None: *Object (1 property)
+    │   │   │       └── Mode: *Enum (1 value)
+    │   │   │           └── "None"
+    │   │   ├── StateStore: *Object (3 properties)
+    │   │   │   ├── All: *Object (1 property)
+    │   │   │   │   └── Mode: *Enum (1 value)
+    │   │   │   │       └── "All"
+    │   │   │   ├── Custom: *Object (2 properties)
+    │   │   │   │   ├── Mode: *Enum (1 value)
+    │   │   │   │   │   └── "Custom"
+    │   │   │   │   └── StateStoreSettings: *Object (2 properties)
+    │   │   │   │       ├── Dynamic: *Object (1 property)
+    │   │   │   │       │   └── Mode: *Enum (2 values)
+    │   │   │   │       │       ├── "Disabled"
+    │   │   │   │       │       └── "Enabled"
+    │   │   │   │       └── StateStoreResources: Object (2 properties)[]
+    │   │   │   │           ├── KeyType: *Enum (3 values)
+    │   │   │   │           │   ├── "Binary"
+    │   │   │   │           │   ├── "Pattern"
+    │   │   │   │           │   └── "String"
+    │   │   │   │           └── Keys: string[]
+    │   │   │   └── None: *Object (1 property)
+    │   │   │       └── Mode: *Enum (1 value)
+    │   │   │           └── "None"
+    │   │   └── SubscriberQueue: *Object (3 properties)
+    │   │       ├── All: *Object (1 property)
+    │   │       │   └── Mode: *Enum (1 value)
+    │   │       │       └── "All"
+    │   │       ├── Custom: *Object (2 properties)
+    │   │       │   ├── Mode: *Enum (1 value)
+    │   │       │   │   └── "Custom"
+    │   │       │   └── SubscriberQueueSettings: *Object (2 properties)
+    │   │       │       ├── Dynamic: *Object (1 property)
+    │   │       │       │   └── Mode: *Enum (2 values)
+    │   │       │       │       ├── "Disabled"
+    │   │       │       │       └── "Enabled"
+    │   │       │       └── SubscriberClientIds: string[]
+    │   │       └── None: *Object (1 property)
+    │   │           └── Mode: *Enum (1 value)
+    │   │               └── "None"
     │   ├── ProvisioningState: *Enum (7 values)
     │   │   ├── "Accepted"
     │   │   ├── "Canceled"
@@ -1051,7 +1087,7 @@ InstancesBrokersAuthentication: Resource
 │   ├── Owner: *genruntime.KnownResourceReference
 │   └── Properties: *Object (1 property)
 │       └── AuthenticationMethods: Object (4 properties)[]
-│           ├── CustomSettings: *Object (4 properties)
+│           ├── CustomSettings: *Object (5 properties)
 │           │   ├── Auth: *Object (1 property)
 │           │   │   └── X509: *Object (1 property)
 │           │   │       └── SecretRef: *string
@@ -1059,7 +1095,8 @@ InstancesBrokersAuthentication: Resource
 │           │   ├── Endpoint: Validated<*string> (2 rules)
 │           │   │   ├── Rule 0: Pattern: "^https://.*$"
 │           │   │   └── Rule 1: Pattern: "^[a-zA-Z][a-zA-Z0-9+-.]*:[^\\s]*$"
-│           │   └── Headers: map[string]string
+│           │   ├── Headers: map[string]string
+│           │   └── HeadersFromSecret: *genruntime.SecretMapReference
 │           ├── Method: *Enum (3 values)
 │           │   ├── "Custom"
 │           │   ├── "ServiceAccountToken"
@@ -1084,13 +1121,12 @@ InstancesBrokersAuthentication: Resource
     ├── Name: *string
     ├── Properties: *Object (3 properties)
     │   ├── AuthenticationMethods: Object (4 properties)[]
-    │   │   ├── CustomSettings: *Object (4 properties)
+    │   │   ├── CustomSettings: *Object (3 properties)
     │   │   │   ├── Auth: *Object (1 property)
     │   │   │   │   └── X509: *Object (1 property)
     │   │   │   │       └── SecretRef: *string
     │   │   │   ├── CaCertConfigMap: *string
-    │   │   │   ├── Endpoint: *string
-    │   │   │   └── Headers: map[string]string
+    │   │   │   └── Endpoint: *string
     │   │   ├── Method: *Enum (3 values)
     │   │   │   ├── "Custom"
     │   │   │   ├── "ServiceAccountToken"

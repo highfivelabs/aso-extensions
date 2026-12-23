@@ -288,11 +288,12 @@ type BrokerAuthenticatorMethods_STATUS struct {
 // Storage version of v20261001.BrokerAuthenticatorMethodCustom
 // Custom method for BrokerAuthentication
 type BrokerAuthenticatorMethodCustom struct {
-	Auth            *BrokerAuthenticatorCustomAuth `json:"auth,omitempty"`
-	CaCertConfigMap *string                        `json:"caCertConfigMap,omitempty"`
-	Endpoint        *string                        `json:"endpoint,omitempty"`
-	Headers         map[string]string              `json:"headers,omitempty"`
-	PropertyBag     genruntime.PropertyBag         `json:"$propertyBag,omitempty"`
+	Auth              *BrokerAuthenticatorCustomAuth `json:"auth,omitempty"`
+	CaCertConfigMap   *string                        `json:"caCertConfigMap,omitempty"`
+	Endpoint          *string                        `json:"endpoint,omitempty"`
+	Headers           map[string]string              `json:"headers,omitempty" optionalSecretPair:"Headers"`
+	HeadersFromSecret *genruntime.SecretMapReference `json:"headersFromSecret,omitempty" optionalSecretPair:"Headers"`
+	PropertyBag       genruntime.PropertyBag         `json:"$propertyBag,omitempty"`
 }
 
 // Storage version of v20261001.BrokerAuthenticatorMethodCustom_STATUS
@@ -301,7 +302,6 @@ type BrokerAuthenticatorMethodCustom_STATUS struct {
 	Auth            *BrokerAuthenticatorCustomAuth_STATUS `json:"auth,omitempty"`
 	CaCertConfigMap *string                               `json:"caCertConfigMap,omitempty"`
 	Endpoint        *string                               `json:"endpoint,omitempty"`
-	Headers         map[string]string                     `json:"headers,omitempty"`
 	PropertyBag     genruntime.PropertyBag                `json:"$propertyBag,omitempty"`
 }
 

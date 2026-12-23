@@ -4409,7 +4409,25 @@ func getKnownStorageTypes() []*registration.StorageType {
 	result = append(result, &registration.StorageType{Obj: new(iotoperations_v20261001.InstancesAkriConnectorTemplatesConnector)})
 	result = append(result, &registration.StorageType{Obj: new(iotoperations_v20261001.InstancesAkriService)})
 	result = append(result, &registration.StorageType{Obj: new(iotoperations_v20261001.InstancesBroker)})
-	result = append(result, &registration.StorageType{Obj: new(iotoperations_v20261001.InstancesBrokersAuthentication)})
+	result = append(result, &registration.StorageType{
+		Obj: new(iotoperations_v20261001.InstancesBrokersAuthentication),
+		Indexes: []registration.Index{
+			{
+				Key:  ".spec.properties.authenticationMethods.customSettings.headersFromSecret",
+				Func: indexIotoperationsInstancesBrokersAuthenticationHeadersFromSecret,
+			},
+		},
+		Watches: []registration.Watch{
+			{
+				Type: &v1.Secret{},
+				MakeEventHandler: watchSecretsFactory(
+					[]string{
+						".spec.properties.authenticationMethods.customSettings.headersFromSecret",
+					},
+					&iotoperations_v20261001.InstancesBrokersAuthenticationList{}),
+			},
+		},
+	})
 	result = append(result, &registration.StorageType{Obj: new(iotoperations_v20261001.InstancesBrokersAuthorization)})
 	result = append(result, &registration.StorageType{Obj: new(iotoperations_v20261001.InstancesBrokersListener)})
 	result = append(result, &registration.StorageType{Obj: new(iotoperations_v20261001.InstancesDataflowEndpoint)})
@@ -17255,6 +17273,28 @@ func indexInformaticaOrganizationsServerlessRuntimeUserContextToken(rawObj clien
 		return nil
 	}
 	return obj.Spec.ServerlessRuntimeUserContextProperties.UserContextToken.Index()
+}
+
+// indexIotoperationsInstancesBrokersAuthenticationHeadersFromSecret an index function for iotoperations_v20261001.InstancesBrokersAuthentication .spec.properties.authenticationMethods.customSettings.headersFromSecret
+func indexIotoperationsInstancesBrokersAuthenticationHeadersFromSecret(rawObj client.Object) []string {
+	obj, ok := rawObj.(*iotoperations_v20261001.InstancesBrokersAuthentication)
+	if !ok {
+		return nil
+	}
+	var result []string
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	for _, authenticationMethodItem := range obj.Spec.Properties.AuthenticationMethods {
+		if authenticationMethodItem.CustomSettings == nil {
+			continue
+		}
+		if authenticationMethodItem.CustomSettings.HeadersFromSecret == nil {
+			continue
+		}
+		result = append(result, authenticationMethodItem.CustomSettings.HeadersFromSecret.Index()...)
+	}
+	return result
 }
 
 // indexKeyvaultManagedHSMTenantIdFromConfig an index function for keyvault_v20260515.ManagedHSM .spec.properties.tenantIdFromConfig

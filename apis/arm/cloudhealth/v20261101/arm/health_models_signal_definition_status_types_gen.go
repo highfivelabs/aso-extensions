@@ -27,6 +27,9 @@ type SignalDefinitionProperties_STATUS struct {
 	// AzureResourceMetric: Mutually exclusive with all other properties
 	AzureResourceMetric *ResourceMetricSignalDefinitionProperties_STATUS `json:"azureResourceMetric,omitempty"`
 
+	// External: Mutually exclusive with all other properties
+	External *SignalDefinitionPropertiesExternal_STATUS `json:"external,omitempty"`
+
 	// LogAnalyticsQuery: Mutually exclusive with all other properties
 	LogAnalyticsQuery *LogAnalyticsQuerySignalDefinitionProperties_STATUS `json:"logAnalyticsQuery,omitempty"`
 
@@ -38,6 +41,10 @@ type SignalDefinitionProperties_STATUS struct {
 func (properties SignalDefinitionProperties_STATUS) MarshalJSON() ([]byte, error) {
 	if properties.AzureResourceMetric != nil {
 		return json.Marshal(properties.AzureResourceMetric)
+	}
+
+	if properties.External != nil {
+		return json.Marshal(properties.External)
 	}
 
 	if properties.LogAnalyticsQuery != nil {
@@ -62,6 +69,10 @@ func (properties *SignalDefinitionProperties_STATUS) UnmarshalJSON(data []byte) 
 	if discriminator == "AzureResourceMetric" {
 		properties.AzureResourceMetric = &ResourceMetricSignalDefinitionProperties_STATUS{}
 		return json.Unmarshal(data, properties.AzureResourceMetric)
+	}
+	if discriminator == "External" {
+		properties.External = &SignalDefinitionPropertiesExternal_STATUS{}
+		return json.Unmarshal(data, properties.External)
 	}
 	if discriminator == "LogAnalyticsQuery" {
 		properties.LogAnalyticsQuery = &LogAnalyticsQuerySignalDefinitionProperties_STATUS{}
@@ -175,6 +186,29 @@ type ResourceMetricSignalDefinitionProperties_STATUS struct {
 
 	// TimeGrain: Time range of signal. ISO duration format like PT10M.
 	TimeGrain *string `json:"timeGrain,omitempty"`
+}
+
+type SignalDefinitionPropertiesExternal_STATUS struct {
+	// DataUnit: Unit of the signal result (e.g. Bytes, MilliSeconds, Percent, Count))
+	DataUnit *string `json:"dataUnit,omitempty"`
+
+	// DisplayName: Display name
+	DisplayName *string `json:"displayName,omitempty"`
+
+	// EvaluationRules: Evaluation rules for the signal definition
+	EvaluationRules *EvaluationRule_STATUS `json:"evaluationRules,omitempty"`
+
+	// ProvisioningState: The status of the last operation.
+	ProvisioningState *HealthModelProvisioningState_STATUS `json:"provisioningState,omitempty"`
+
+	// RefreshInterval: Interval in which the signal is being evaluated. Defaults to PT1M (1 minute).
+	RefreshInterval *SignalDefinitionPropertiesExternal_RefreshInterval_STATUS `json:"refreshInterval,omitempty"`
+
+	// SignalKind: Kind of the signal definition
+	SignalKind SignalDefinitionPropertiesExternal_SignalKind_STATUS `json:"signalKind,omitempty"`
+
+	// Tags: Optional set of tags (key-value pairs)
+	Tags map[string]string `json:"tags,omitempty"`
 }
 
 // Evaluation rule for a signal definition
@@ -302,6 +336,38 @@ const ResourceMetricSignalDefinitionProperties_SignalKind_STATUS_AzureResourceMe
 // Mapping from string to ResourceMetricSignalDefinitionProperties_SignalKind_STATUS
 var resourceMetricSignalDefinitionProperties_SignalKind_STATUS_Values = map[string]ResourceMetricSignalDefinitionProperties_SignalKind_STATUS{
 	"azureresourcemetric": ResourceMetricSignalDefinitionProperties_SignalKind_STATUS_AzureResourceMetric,
+}
+
+type SignalDefinitionPropertiesExternal_RefreshInterval_STATUS string
+
+const (
+	SignalDefinitionPropertiesExternal_RefreshInterval_STATUS_PT10M = SignalDefinitionPropertiesExternal_RefreshInterval_STATUS("PT10M")
+	SignalDefinitionPropertiesExternal_RefreshInterval_STATUS_PT15M = SignalDefinitionPropertiesExternal_RefreshInterval_STATUS("PT15M")
+	SignalDefinitionPropertiesExternal_RefreshInterval_STATUS_PT1H  = SignalDefinitionPropertiesExternal_RefreshInterval_STATUS("PT1H")
+	SignalDefinitionPropertiesExternal_RefreshInterval_STATUS_PT1M  = SignalDefinitionPropertiesExternal_RefreshInterval_STATUS("PT1M")
+	SignalDefinitionPropertiesExternal_RefreshInterval_STATUS_PT2H  = SignalDefinitionPropertiesExternal_RefreshInterval_STATUS("PT2H")
+	SignalDefinitionPropertiesExternal_RefreshInterval_STATUS_PT30M = SignalDefinitionPropertiesExternal_RefreshInterval_STATUS("PT30M")
+	SignalDefinitionPropertiesExternal_RefreshInterval_STATUS_PT5M  = SignalDefinitionPropertiesExternal_RefreshInterval_STATUS("PT5M")
+)
+
+// Mapping from string to SignalDefinitionPropertiesExternal_RefreshInterval_STATUS
+var signalDefinitionPropertiesExternal_RefreshInterval_STATUS_Values = map[string]SignalDefinitionPropertiesExternal_RefreshInterval_STATUS{
+	"pt10m": SignalDefinitionPropertiesExternal_RefreshInterval_STATUS_PT10M,
+	"pt15m": SignalDefinitionPropertiesExternal_RefreshInterval_STATUS_PT15M,
+	"pt1h":  SignalDefinitionPropertiesExternal_RefreshInterval_STATUS_PT1H,
+	"pt1m":  SignalDefinitionPropertiesExternal_RefreshInterval_STATUS_PT1M,
+	"pt2h":  SignalDefinitionPropertiesExternal_RefreshInterval_STATUS_PT2H,
+	"pt30m": SignalDefinitionPropertiesExternal_RefreshInterval_STATUS_PT30M,
+	"pt5m":  SignalDefinitionPropertiesExternal_RefreshInterval_STATUS_PT5M,
+}
+
+type SignalDefinitionPropertiesExternal_SignalKind_STATUS string
+
+const SignalDefinitionPropertiesExternal_SignalKind_STATUS_External = SignalDefinitionPropertiesExternal_SignalKind_STATUS("External")
+
+// Mapping from string to SignalDefinitionPropertiesExternal_SignalKind_STATUS
+var signalDefinitionPropertiesExternal_SignalKind_STATUS_Values = map[string]SignalDefinitionPropertiesExternal_SignalKind_STATUS{
+	"external": SignalDefinitionPropertiesExternal_SignalKind_STATUS_External,
 }
 
 // Threshold-based evaluation rule for a signal definition

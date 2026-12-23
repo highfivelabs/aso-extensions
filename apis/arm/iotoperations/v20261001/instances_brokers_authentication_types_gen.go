@@ -1744,7 +1744,10 @@ type BrokerAuthenticatorMethodCustom struct {
 	Endpoint *string `json:"endpoint,omitempty"`
 
 	// Headers: Additional HTTP headers to pass to the custom authentication server.
-	Headers map[string]string `json:"headers,omitempty"`
+	Headers map[string]string `json:"headers,omitempty" optionalSecretPair:"Headers"`
+
+	// HeadersFromSecret: Additional HTTP headers to pass to the custom authentication server.
+	HeadersFromSecret *genruntime.SecretMapReference `json:"headersFromSecret,omitempty" optionalSecretPair:"Headers"`
 }
 
 var _ genruntime.ARMTransformer = &BrokerAuthenticatorMethodCustom{}
@@ -1831,6 +1834,8 @@ func (custom *BrokerAuthenticatorMethodCustom) PopulateFromARM(owner genruntime.
 		}
 	}
 
+	// no assignment for property "HeadersFromSecret"
+
 	// No error
 	return nil
 }
@@ -1858,6 +1863,14 @@ func (custom *BrokerAuthenticatorMethodCustom) AssignProperties_From_BrokerAuthe
 
 	// Headers
 	custom.Headers = genruntime.CloneMapOfStringToString(source.Headers)
+
+	// HeadersFromSecret
+	if source.HeadersFromSecret != nil {
+		headersFromSecret := source.HeadersFromSecret.Copy()
+		custom.HeadersFromSecret = &headersFromSecret
+	} else {
+		custom.HeadersFromSecret = nil
+	}
 
 	// No error
 	return nil
@@ -1888,6 +1901,14 @@ func (custom *BrokerAuthenticatorMethodCustom) AssignProperties_To_BrokerAuthent
 
 	// Headers
 	destination.Headers = genruntime.CloneMapOfStringToString(custom.Headers)
+
+	// HeadersFromSecret
+	if custom.HeadersFromSecret != nil {
+		headersFromSecret := custom.HeadersFromSecret.Copy()
+		destination.HeadersFromSecret = &headersFromSecret
+	} else {
+		destination.HeadersFromSecret = nil
+	}
 
 	// Update the property bag
 	if len(propertyBag) > 0 {
@@ -1921,9 +1942,6 @@ func (custom *BrokerAuthenticatorMethodCustom) Initialize_From_BrokerAuthenticat
 	// Endpoint
 	custom.Endpoint = genruntime.ClonePointerToString(source.Endpoint)
 
-	// Headers
-	custom.Headers = genruntime.CloneMapOfStringToString(source.Headers)
-
 	// No error
 	return nil
 }
@@ -1938,9 +1956,6 @@ type BrokerAuthenticatorMethodCustom_STATUS struct {
 
 	// Endpoint: Endpoint of the custom authentication server. Must be an HTTPS endpoint.
 	Endpoint *string `json:"endpoint,omitempty"`
-
-	// Headers: Additional HTTP headers to pass to the custom authentication server.
-	Headers map[string]string `json:"headers,omitempty"`
 }
 
 var _ genruntime.FromARMConverter = &BrokerAuthenticatorMethodCustom_STATUS{}
@@ -1980,14 +1995,6 @@ func (custom *BrokerAuthenticatorMethodCustom_STATUS) PopulateFromARM(owner genr
 		custom.Endpoint = &endpoint
 	}
 
-	// Set property "Headers":
-	if typedInput.Headers != nil {
-		custom.Headers = make(map[string]string, len(typedInput.Headers))
-		for key, value := range typedInput.Headers {
-			custom.Headers[key] = value
-		}
-	}
-
 	// No error
 	return nil
 }
@@ -2012,9 +2019,6 @@ func (custom *BrokerAuthenticatorMethodCustom_STATUS) AssignProperties_From_Brok
 
 	// Endpoint
 	custom.Endpoint = genruntime.ClonePointerToString(source.Endpoint)
-
-	// Headers
-	custom.Headers = genruntime.CloneMapOfStringToString(source.Headers)
 
 	// No error
 	return nil
@@ -2042,9 +2046,6 @@ func (custom *BrokerAuthenticatorMethodCustom_STATUS) AssignProperties_To_Broker
 
 	// Endpoint
 	destination.Endpoint = genruntime.ClonePointerToString(custom.Endpoint)
-
-	// Headers
-	destination.Headers = genruntime.CloneMapOfStringToString(custom.Headers)
 
 	// Update the property bag
 	if len(propertyBag) > 0 {

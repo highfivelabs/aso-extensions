@@ -803,7 +803,7 @@ HealthModelsRelationship_Spec: Object (2 properties)
 HealthModelsSignalDefinition_STATUS: Object (5 properties)
 ├── Id: *string
 ├── Name: *string
-├── Properties: *Object (3 properties)
+├── Properties: *Object (4 properties)
 │   ├── AzureResourceMetric: *Object (12 properties)
 │   │   ├── AggregationType: *Enum (6 values)
 │   │   │   ├── "Average"
@@ -864,6 +864,55 @@ HealthModelsSignalDefinition_STATUS: Object (5 properties)
 │   │   │   └── "AzureResourceMetric"
 │   │   ├── Tags: map[string]string
 │   │   └── TimeGrain: *string
+│   ├── External: *Object (7 properties)
+│   │   ├── DataUnit: *string
+│   │   ├── DisplayName: *string
+│   │   ├── EvaluationRules: *Object (2 properties)
+│   │   │   ├── DegradedRule: *Object (3 properties)
+│   │   │   │   ├── Operator: *Enum (7 values)
+│   │   │   │   │   ├── "Dynamic"
+│   │   │   │   │   ├── "Equal"
+│   │   │   │   │   ├── "GreaterThan"
+│   │   │   │   │   ├── "GreaterThanOrEqual"
+│   │   │   │   │   ├── "LessThan"
+│   │   │   │   │   ├── "LessThanOrEqual"
+│   │   │   │   │   └── "NotEqual"
+│   │   │   │   ├── Sensitivity: *Enum (3 values)
+│   │   │   │   │   ├── "High"
+│   │   │   │   │   ├── "Low"
+│   │   │   │   │   └── "Medium"
+│   │   │   │   └── Threshold: *float64
+│   │   │   └── UnhealthyRule: *Object (3 properties)
+│   │   │       ├── Operator: *Enum (7 values)
+│   │   │       │   ├── "Dynamic"
+│   │   │       │   ├── "Equal"
+│   │   │       │   ├── "GreaterThan"
+│   │   │       │   ├── "GreaterThanOrEqual"
+│   │   │       │   ├── "LessThan"
+│   │   │       │   ├── "LessThanOrEqual"
+│   │   │       │   └── "NotEqual"
+│   │   │       ├── Sensitivity: *Enum (3 values)
+│   │   │       │   ├── "High"
+│   │   │       │   ├── "Low"
+│   │   │       │   └── "Medium"
+│   │   │       └── Threshold: *float64
+│   │   ├── ProvisioningState: *Enum (5 values)
+│   │   │   ├── "Canceled"
+│   │   │   ├── "Creating"
+│   │   │   ├── "Deleting"
+│   │   │   ├── "Failed"
+│   │   │   └── "Succeeded"
+│   │   ├── RefreshInterval: *Enum (7 values)
+│   │   │   ├── "PT10M"
+│   │   │   ├── "PT15M"
+│   │   │   ├── "PT1H"
+│   │   │   ├── "PT1M"
+│   │   │   ├── "PT2H"
+│   │   │   ├── "PT30M"
+│   │   │   └── "PT5M"
+│   │   ├── SignalKind: Enum (1 value)
+│   │   │   └── "External"
+│   │   └── Tags: map[string]string
 │   ├── LogAnalyticsQuery: *Object (10 properties)
 │   │   ├── DataUnit: *string
 │   │   ├── DisplayName: *string
@@ -986,7 +1035,7 @@ HealthModelsSignalDefinition_STATUS: Object (5 properties)
 
 HealthModelsSignalDefinition_Spec: Object (2 properties)
 ├── Name: string
-└── Properties: *Object (3 properties)
+└── Properties: *Object (4 properties)
     ├── AzureResourceMetric: *Object (11 properties)
     │   ├── AggregationType: *Enum (6 values)
     │   │   ├── "Average"
@@ -1041,6 +1090,49 @@ HealthModelsSignalDefinition_Spec: Object (2 properties)
     │   │   └── "AzureResourceMetric"
     │   ├── Tags: map[string]string
     │   └── TimeGrain: *string
+    ├── External: *Object (6 properties)
+    │   ├── DataUnit: *string
+    │   ├── DisplayName: *string
+    │   ├── EvaluationRules: *Object (2 properties)
+    │   │   ├── DegradedRule: *Object (3 properties)
+    │   │   │   ├── Operator: *Enum (7 values)
+    │   │   │   │   ├── "Dynamic"
+    │   │   │   │   ├── "Equal"
+    │   │   │   │   ├── "GreaterThan"
+    │   │   │   │   ├── "GreaterThanOrEqual"
+    │   │   │   │   ├── "LessThan"
+    │   │   │   │   ├── "LessThanOrEqual"
+    │   │   │   │   └── "NotEqual"
+    │   │   │   ├── Sensitivity: *Enum (3 values)
+    │   │   │   │   ├── "High"
+    │   │   │   │   ├── "Low"
+    │   │   │   │   └── "Medium"
+    │   │   │   └── Threshold: *float64
+    │   │   └── UnhealthyRule: *Object (3 properties)
+    │   │       ├── Operator: *Enum (7 values)
+    │   │       │   ├── "Dynamic"
+    │   │       │   ├── "Equal"
+    │   │       │   ├── "GreaterThan"
+    │   │       │   ├── "GreaterThanOrEqual"
+    │   │       │   ├── "LessThan"
+    │   │       │   ├── "LessThanOrEqual"
+    │   │       │   └── "NotEqual"
+    │   │       ├── Sensitivity: *Enum (3 values)
+    │   │       │   ├── "High"
+    │   │       │   ├── "Low"
+    │   │       │   └── "Medium"
+    │   │       └── Threshold: *float64
+    │   ├── RefreshInterval: *Enum (7 values)
+    │   │   ├── "PT10M"
+    │   │   ├── "PT15M"
+    │   │   ├── "PT1H"
+    │   │   ├── "PT1M"
+    │   │   ├── "PT2H"
+    │   │   ├── "PT30M"
+    │   │   └── "PT5M"
+    │   ├── SignalKind: Enum (1 value)
+    │   │   └── "External"
+    │   └── Tags: map[string]string
     ├── LogAnalyticsQuery: *Object (9 properties)
     │   ├── DataUnit: *string
     │   ├── DisplayName: *string

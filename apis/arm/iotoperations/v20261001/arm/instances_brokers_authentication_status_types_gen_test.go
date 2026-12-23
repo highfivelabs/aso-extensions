@@ -179,16 +179,12 @@ func BrokerAuthenticatorMethodCustom_STATUSGenerator() *rapid.Generator[BrokerAu
 
 	ptrString := rapid.Ptr(rapid.String(), true)
 	auth := rapid.Ptr(BrokerAuthenticatorCustomAuth_STATUSGenerator(), true)
-	headers := rapid.MapOf(
-		rapid.String(),
-		rapid.String())
 
 	brokerAuthenticatorMethodCustom_STATUSGenerator = rapid.Custom(func(t *rapid.T) BrokerAuthenticatorMethodCustom_STATUS {
 		var result BrokerAuthenticatorMethodCustom_STATUS
 		result.Auth = auth.Draw(t, "Auth")
 		result.CaCertConfigMap = ptrString.Draw(t, "CaCertConfigMap")
 		result.Endpoint = ptrString.Draw(t, "Endpoint")
-		result.Headers = headers.Draw(t, "Headers")
 		return result
 	})
 
