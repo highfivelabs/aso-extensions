@@ -430,14 +430,12 @@ func DevCentersProjectPolicy_SpecGenerator() *rapid.Generator[DevCentersProjectP
 	azureName := rapid.String()
 	operatorSpec := rapid.Ptr(DevCentersProjectPolicyOperatorSpecGenerator(), true)
 	resourcePolicies := rapid.SliceOf(ResourcePolicyGenerator())
-	scopes := rapid.SliceOf(rapid.String())
 
 	devCentersProjectPolicy_SpecGenerator = rapid.Custom(func(t *rapid.T) DevCentersProjectPolicy_Spec {
 		var result DevCentersProjectPolicy_Spec
 		result.AzureName = azureName.Draw(t, "AzureName")
 		result.OperatorSpec = operatorSpec.Draw(t, "OperatorSpec")
 		result.ResourcePolicies = resourcePolicies.Draw(t, "ResourcePolicies")
-		result.Scopes = scopes.Draw(t, "Scopes")
 		return result
 	})
 
@@ -527,16 +525,15 @@ func ResourcePolicyGenerator() *rapid.Generator[ResourcePolicy] {
 		return resourcePolicyGenerator
 	}
 
-	ptrString := rapid.Ptr(rapid.String(), true)
 	action := rapid.Ptr(rapid.SampledFrom([]PolicyAction{PolicyAction_Allow, PolicyAction_Deny}), true)
+	filter := rapid.Ptr(rapid.String(), true)
 	resourceType := rapid.Ptr(rapid.SampledFrom([]DevCenterResourceType{DevCenterResourceType_AttachedNetworks, DevCenterResourceType_Images, DevCenterResourceType_Skus}), true)
 
 	resourcePolicyGenerator = rapid.Custom(func(t *rapid.T) ResourcePolicy {
 		var result ResourcePolicy
 		result.Action = action.Draw(t, "Action")
-		result.Filter = ptrString.Draw(t, "Filter")
+		result.Filter = filter.Draw(t, "Filter")
 		result.ResourceType = resourceType.Draw(t, "ResourceType")
-		result.Resources = ptrString.Draw(t, "Resources")
 		return result
 	})
 

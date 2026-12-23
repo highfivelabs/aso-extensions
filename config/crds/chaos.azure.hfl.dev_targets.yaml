@@ -189,7 +189,6 @@ spec:
                 type: object
             required:
             - owner
-            - properties
             type: object
           status:
             description: Model that represents a Target resource.

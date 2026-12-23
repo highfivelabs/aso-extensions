@@ -495,6 +495,10 @@ func (a *ARM) serveResource(w http.ResponseWriter, r *http.Request, id string) {
 			writeError(w, status, code, msg)
 			return
 		}
+		if status, code, msg := checkChaos(id, body); code != "" {
+			writeError(w, status, code, msg)
+			return
+		}
 		if status, code, msg := a.checkLogAnalytics(id, body); code != "" {
 			writeError(w, status, code, msg)
 			return

@@ -238,7 +238,6 @@ func DevCentersProjectPolicy_SpecGenerator() *rapid.Generator[DevCentersProjectP
 	genString := rapid.String()
 	operatorSpec := rapid.Ptr(DevCentersProjectPolicyOperatorSpecGenerator(), true)
 	resourcePolicies := rapid.SliceOf(ResourcePolicyGenerator())
-	scopes := rapid.SliceOf(rapid.String())
 
 	devCentersProjectPolicy_SpecGenerator = rapid.Custom(func(t *rapid.T) DevCentersProjectPolicy_Spec {
 		var result DevCentersProjectPolicy_Spec
@@ -246,7 +245,6 @@ func DevCentersProjectPolicy_SpecGenerator() *rapid.Generator[DevCentersProjectP
 		result.OperatorSpec = operatorSpec.Draw(t, "OperatorSpec")
 		result.OriginalVersion = genString.Draw(t, "OriginalVersion")
 		result.ResourcePolicies = resourcePolicies.Draw(t, "ResourcePolicies")
-		result.Scopes = scopes.Draw(t, "Scopes")
 		return result
 	})
 
@@ -305,7 +303,6 @@ func ResourcePolicyGenerator() *rapid.Generator[ResourcePolicy] {
 		result.Action = ptrString.Draw(t, "Action")
 		result.Filter = ptrString.Draw(t, "Filter")
 		result.ResourceType = ptrString.Draw(t, "ResourceType")
-		result.Resources = ptrString.Draw(t, "Resources")
 		return result
 	})
 

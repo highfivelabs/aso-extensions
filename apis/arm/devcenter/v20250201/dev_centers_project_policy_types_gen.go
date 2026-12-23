@@ -272,8 +272,8 @@ type DevCentersProjectPolicy_Spec struct {
 	// ResourcePolicies: Resource policies that are a part of this project policy.
 	ResourcePolicies []ResourcePolicy `json:"resourcePolicies,omitempty"`
 
-	// Scopes: Resources that have access to the shared resources that are a part of this project policy.
-	Scopes []string `json:"scopes,omitempty"`
+	// ScopesReferences: Resources that have access to the shared resources that are a part of this project policy.
+	ScopesReferences []genruntime.ResourceReference `armReference:"Scopes" json:"scopesReferences,omitempty"`
 }
 
 var _ genruntime.ARMTransformer = &DevCentersProjectPolicy_Spec{}
@@ -289,7 +289,7 @@ func (policy *DevCentersProjectPolicy_Spec) ConvertToARM(resolved genruntime.Con
 	result.Name = resolved.Name
 
 	// Set property "Properties":
-	if policy.ResourcePolicies != nil || policy.Scopes != nil {
+	if policy.ResourcePolicies != nil || policy.ScopesReferences != nil {
 		result.Properties = &arm.ProjectPolicyProperties{}
 	}
 	for _, item := range policy.ResourcePolicies {
@@ -299,8 +299,12 @@ func (policy *DevCentersProjectPolicy_Spec) ConvertToARM(resolved genruntime.Con
 		}
 		result.Properties.ResourcePolicies = append(result.Properties.ResourcePolicies, *item_ARM.(*arm.ResourcePolicy))
 	}
-	for _, item := range policy.Scopes {
-		result.Properties.Scopes = append(result.Properties.Scopes, item)
+	for _, item := range policy.ScopesReferences {
+		itemARMID, err := resolved.ResolvedReferences.Lookup(item)
+		if err != nil {
+			return nil, err
+		}
+		result.Properties.Scopes = append(result.Properties.Scopes, itemARMID)
 	}
 	return result, nil
 }
@@ -341,13 +345,7 @@ func (policy *DevCentersProjectPolicy_Spec) PopulateFromARM(owner genruntime.Arb
 		}
 	}
 
-	// Set property "Scopes":
-	// copying flattened property:
-	if typedInput.Properties != nil {
-		for _, item := range typedInput.Properties.Scopes {
-			policy.Scopes = append(policy.Scopes, item)
-		}
-	}
+	// no assignment for property "ScopesReferences"
 
 	// No error
 	return nil
@@ -445,8 +443,16 @@ func (policy *DevCentersProjectPolicy_Spec) AssignProperties_From_DevCentersProj
 		policy.ResourcePolicies = nil
 	}
 
-	// Scopes
-	policy.Scopes = genruntime.CloneSliceOfString(source.Scopes)
+	// ScopesReferences
+	if source.ScopesReferences != nil {
+		scopesReferenceList := make([]genruntime.ResourceReference, len(source.ScopesReferences))
+		for scopesReferenceIndex, scopesReferenceItem := range source.ScopesReferences {
+			scopesReferenceList[scopesReferenceIndex] = scopesReferenceItem.Copy()
+		}
+		policy.ScopesReferences = scopesReferenceList
+	} else {
+		policy.ScopesReferences = nil
+	}
 
 	// No error
 	return nil
@@ -499,8 +505,16 @@ func (policy *DevCentersProjectPolicy_Spec) AssignProperties_To_DevCentersProjec
 		destination.ResourcePolicies = nil
 	}
 
-	// Scopes
-	destination.Scopes = genruntime.CloneSliceOfString(policy.Scopes)
+	// ScopesReferences
+	if policy.ScopesReferences != nil {
+		scopesReferenceList := make([]genruntime.ResourceReference, len(policy.ScopesReferences))
+		for scopesReferenceIndex, scopesReferenceItem := range policy.ScopesReferences {
+			scopesReferenceList[scopesReferenceIndex] = scopesReferenceItem.Copy()
+		}
+		destination.ScopesReferences = scopesReferenceList
+	} else {
+		destination.ScopesReferences = nil
+	}
 
 	// Update the property bag
 	if len(propertyBag) > 0 {
@@ -531,9 +545,6 @@ func (policy *DevCentersProjectPolicy_Spec) Initialize_From_DevCentersProjectPol
 	} else {
 		policy.ResourcePolicies = nil
 	}
-
-	// Scopes
-	policy.Scopes = genruntime.CloneSliceOfString(source.Scopes)
 
 	// No error
 	return nil
@@ -941,8 +952,8 @@ type ResourcePolicy struct {
 	// restrict or allow access to a resource type.
 	ResourceType *DevCenterResourceType `json:"resourceType,omitempty"`
 
-	// Resources: Resources that are included and shared as a part of a project policy.
-	Resources *string `json:"resources,omitempty"`
+	// ResourcesReference: Resources that are included and shared as a part of a project policy.
+	ResourcesReference *genruntime.ResourceReference `armReference:"Resources" json:"resourcesReference,omitempty"`
 }
 
 var _ genruntime.ARMTransformer = &ResourcePolicy{}
@@ -977,9 +988,13 @@ func (policy *ResourcePolicy) ConvertToARM(resolved genruntime.ConvertToARMResol
 	}
 
 	// Set property "Resources":
-	if policy.Resources != nil {
-		resources := *policy.Resources
-		result.Resources = &resources
+	if policy.ResourcesReference != nil {
+		resourcesReferenceARMID, err := resolved.ResolvedReferences.Lookup(*policy.ResourcesReference)
+		if err != nil {
+			return nil, err
+		}
+		resourcesReference := resourcesReferenceARMID
+		result.Resources = &resourcesReference
 	}
 	return result, nil
 }
@@ -1018,11 +1033,7 @@ func (policy *ResourcePolicy) PopulateFromARM(owner genruntime.ArbitraryOwnerRef
 		policy.ResourceType = &resourceType
 	}
 
-	// Set property "Resources":
-	if typedInput.Resources != nil {
-		resources := *typedInput.Resources
-		policy.Resources = &resources
-	}
+	// no assignment for property "ResourcesReference"
 
 	// No error
 	return nil
@@ -1052,8 +1063,13 @@ func (policy *ResourcePolicy) AssignProperties_From_ResourcePolicy(source *stora
 		policy.ResourceType = nil
 	}
 
-	// Resources
-	policy.Resources = genruntime.ClonePointerToString(source.Resources)
+	// ResourcesReference
+	if source.ResourcesReference != nil {
+		resourcesReference := source.ResourcesReference.Copy()
+		policy.ResourcesReference = &resourcesReference
+	} else {
+		policy.ResourcesReference = nil
+	}
 
 	// No error
 	return nil
@@ -1083,8 +1099,13 @@ func (policy *ResourcePolicy) AssignProperties_To_ResourcePolicy(destination *st
 		destination.ResourceType = nil
 	}
 
-	// Resources
-	destination.Resources = genruntime.ClonePointerToString(policy.Resources)
+	// ResourcesReference
+	if policy.ResourcesReference != nil {
+		resourcesReference := policy.ResourcesReference.Copy()
+		destination.ResourcesReference = &resourcesReference
+	} else {
+		destination.ResourcesReference = nil
+	}
 
 	// Update the property bag
 	if len(propertyBag) > 0 {
@@ -1118,9 +1139,6 @@ func (policy *ResourcePolicy) Initialize_From_ResourcePolicy_STATUS(source *Reso
 	} else {
 		policy.ResourceType = nil
 	}
-
-	// Resources
-	policy.Resources = genruntime.ClonePointerToString(source.Resources)
 
 	// No error
 	return nil
