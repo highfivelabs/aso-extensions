@@ -8,23 +8,23 @@ Anyscale.Platform,Anyscale.Platform/clouds/projects,1,,0,,0,1,false,spec_api=202
 Anyscale.Platform,Anyscale.Platform/clouds/projects/jobs,50,,0,,0,50,false,spec_api=2026-09-01,8,0,0,8
 Anyscale.Platform,Anyscale.Platform/clouds/projects/services,61,,0,,0,61,false,spec_api=2026-09-01,19,0,0,19
 Anyscale.Platform,Anyscale.Platform/clouds/projects/workspaces,44,,0,,0,44,false,spec_api=2026-09-01,3,0,0,3
-ArizeAi.ObservabilityEval,ArizeAi.ObservabilityEval/organizations,22,,0,,0,22,false,spec_api=2024-10-01,22,0,0,22
-Commvault.ContentStore,Commvault.ContentStore/cloudAccounts,29,,0,,0,29,false,spec_api=2026-09-30,29,0,0,29
-Commvault.ContentStore,Commvault.ContentStore/cloudAccounts/plans,22,,0,,0,22,false,spec_api=2026-09-30,22,0,0,22
-Commvault.ContentStore,Commvault.ContentStore/cloudAccounts/protectionGroups,7,,0,,0,7,false,spec_api=2026-09-30,7,0,0,7
-Commvault.ContentStore,Commvault.ContentStore/cloudAccounts/roleMappings,4,,0,,0,4,false,spec_api=2026-09-30,0,0,0,0
-Commvault.ContentStore,Commvault.ContentStore/cloudAccounts/storages,4,,0,,0,4,false,spec_api=2026-09-30,4,0,0,4
-Dell.Storage,Dell.Storage/filesystems,27,,0,,0,27,false,spec_api=2025-03-21,27,0,0,27
+ArizeAi.ObservabilityEval,ArizeAi.ObservabilityEval/organizations,22,,0,arize.azure.hfl.dev/Organization,22,0,false,spec_api=2024-10-01; ours_api=2024-10-01,22,0,22,0
+Commvault.ContentStore,Commvault.ContentStore/cloudAccounts,29,,0,commvault.azure.hfl.dev/CloudAccount,29,0,false,spec_api=2026-09-30; ours_api=2026-09-30,29,0,29,0
+Commvault.ContentStore,Commvault.ContentStore/cloudAccounts/plans,22,,0,commvault.azure.hfl.dev/CloudAccountsPlan,22,0,false,spec_api=2026-09-30; ours_api=2026-09-30,22,0,22,0
+Commvault.ContentStore,Commvault.ContentStore/cloudAccounts/protectionGroups,7,,0,commvault.azure.hfl.dev/CloudAccountsProtectionGroup,7,0,false,spec_api=2026-09-30; ours_api=2026-09-30,7,0,7,0
+Commvault.ContentStore,Commvault.ContentStore/cloudAccounts/roleMappings,4,,0,commvault.azure.hfl.dev/CloudAccountsRoleMapping,4,0,false,spec_api=2026-09-30; ours_api=2026-09-30,0,0,0,0
+Commvault.ContentStore,Commvault.ContentStore/cloudAccounts/storages,4,,0,commvault.azure.hfl.dev/CloudAccountsStorage,4,0,false,spec_api=2026-09-30; ours_api=2026-09-30,4,0,4,0
+Dell.Storage,Dell.Storage/filesystems,27,,0,dell.azure.hfl.dev/Filesystem,27,0,false,spec_api=2025-03-21; ours_api=2025-03-21,27,0,27,0
 Dynatrace.Observability,Dynatrace.Observability/monitors,27,,0,dynatrace.azure.hfl.dev/Monitor,27,0,false,spec_api=2024-04-24; ours_api=2024-04-24,23,0,23,0
 Dynatrace.Observability,Dynatrace.Observability/monitors/monitoredSubscriptions,14,,0,dynatrace.azure.hfl.dev/MonitorsMonitoredSubscription,12,2,false,spec_api=2024-04-24; ours_api=2024-04-24,4,0,2,2
 Dynatrace.Observability,Dynatrace.Observability/monitors/singleSignOnConfigurations,4,,0,dynatrace.azure.hfl.dev/MonitorsSingleSignOnConfiguration,4,0,false,spec_api=2024-04-24; ours_api=2024-04-24,4,0,4,0
 Dynatrace.Observability,Dynatrace.Observability/monitors/tagRules,10,,0,dynatrace.azure.hfl.dev/MonitorsTagRule,10,0,false,spec_api=2024-04-24; ours_api=2024-04-24,10,0,10,0
-GitHub.Network,GitHub.Network/networkSettings,4,,0,,0,4,false,spec_api=2024-04-02,4,0,0,4
-Informatica.DataManagement,Informatica.DataManagement/organizations,27,,0,,0,27,false,spec_api=2025-11-27,27,0,0,27
-Informatica.DataManagement,Informatica.DataManagement/organizations/serverlessRuntimes,38,,0,,0,38,false,spec_api=2025-11-27,32,0,0,32
+GitHub.Network,GitHub.Network/networkSettings,4,,0,github.azure.hfl.dev/NetworkSetting,4,0,false,spec_api=2024-04-02; ours_api=2024-04-02,4,0,4,0
+Informatica.DataManagement,Informatica.DataManagement/organizations,27,,0,informatica.azure.hfl.dev/Organization,27,0,false,spec_api=2025-11-27; ours_api=2025-11-27,27,0,27,0
+Informatica.DataManagement,Informatica.DataManagement/organizations/serverlessRuntimes,38,,0,informatica.azure.hfl.dev/OrganizationsServerlessRuntime,38,0,false,spec_api=2025-11-27; ours_api=2025-11-27,32,0,32,0
 Kore.AgentPlatform,Kore.AgentPlatform/organizations,28,,0,,0,28,false,spec_api=2026-07-01-preview; spec-preview-only,20,0,0,20
 Kore.AgentPlatform,Kore.AgentPlatform/organizations/workspaces,11,,0,,0,11,false,spec_api=2026-07-01-preview; spec-preview-only,11,0,0,11
-LambdaTest.HyperExecute,LambdaTest.HyperExecute/organizations,22,,0,,0,22,false,spec_api=2024-02-01,22,0,0,22
+LambdaTest.HyperExecute,LambdaTest.HyperExecute/organizations,22,,0,lambdatest.azure.hfl.dev/Organization,22,0,false,spec_api=2024-02-01; ours_api=2024-02-01,22,0,22,0
 Microsoft Graph roleManagement,Microsoft Graph roleManagement/directory/roleAssignments,0,,0,entra.azure.hfl.dev/DirectoryRoleAssignment,0,0,false,"outside-denominator; a Microsoft Entra directory role assignment (Microsoft Graph), not an ARM resource; c15",0,0,0,0
 Microsoft.AAD,Microsoft.AAD/domainServices,38,,0,aad.azure.hfl.dev/DomainService,31,7,false,spec_api=2022-12-01; ours_api=2022-12-01,38,0,31,7
 Microsoft.AAD,Microsoft.AAD/domainServices/ouContainer,3,,0,aad.azure.hfl.dev/DomainServicesOuContainer,3,0,false,spec_api=2022-12-01; ours_api=2022-12-01,3,0,3,0
@@ -675,11 +675,11 @@ Microsoft.ComputeLimit,Microsoft.ComputeLimit/locations/trustedHostSubscriptions
 Microsoft.ConfidentialLedger,Microsoft.ConfidentialLedger/ledgers,18,,0,confidentialledger.azure.hfl.dev/Ledger,18,0,false,spec_api=2026-02-23; ours_api=2026-02-23,18,0,18,0
 Microsoft.ConfidentialLedger,Microsoft.ConfidentialLedger/managedCCFs,10,,0,,0,10,false,spec_api=2024-09-19-preview; spec-preview-only,10,0,0,10
 Microsoft.Confluent,Microsoft.Confluent/agreements,8,,0,,0,8,false,spec_api=2024-07-01,8,0,0,8
-Microsoft.Confluent,Microsoft.Confluent/organizations,16,,0,,0,16,false,spec_api=2024-07-01,16,0,0,16
-Microsoft.Confluent,Microsoft.Confluent/organizations/environments,7,,0,,0,7,false,spec_api=2024-07-01,7,0,0,7
-Microsoft.Confluent,Microsoft.Confluent/organizations/environments/clusters,29,,0,,0,29,false,spec_api=2024-07-01,24,0,0,24
-Microsoft.Confluent,Microsoft.Confluent/organizations/environments/clusters/connectors,33,,0,,0,33,false,spec_api=2024-07-01,33,0,0,33
-Microsoft.Confluent,Microsoft.Confluent/organizations/environments/clusters/topics,11,,0,,0,11,false,spec_api=2024-07-01,11,0,0,11
+Microsoft.Confluent,Microsoft.Confluent/organizations,16,,0,confluent.azure.hfl.dev/Organization,16,0,false,spec_api=2024-07-01; ours_api=2024-07-01,16,0,16,0
+Microsoft.Confluent,Microsoft.Confluent/organizations/environments,7,,0,confluent.azure.hfl.dev/OrganizationsEnvironment,2,5,false,spec_api=2024-07-01; ours_api=2024-07-01,7,0,2,5
+Microsoft.Confluent,Microsoft.Confluent/organizations/environments/clusters,29,,0,confluent.azure.hfl.dev/OrganizationsEnvironmentsCluster,19,10,false,spec_api=2024-07-01; ours_api=2024-07-01,24,0,19,5
+Microsoft.Confluent,Microsoft.Confluent/organizations/environments/clusters/connectors,33,,0,confluent.azure.hfl.dev/OrganizationsEnvironmentsClustersConnector,31,2,false,spec_api=2024-07-01; ours_api=2024-07-01,33,0,31,2
+Microsoft.Confluent,Microsoft.Confluent/organizations/environments/clusters/topics,11,,0,confluent.azure.hfl.dev/OrganizationsEnvironmentsClustersTopic,5,6,false,spec_api=2024-07-01; ours_api=2024-07-01,11,0,5,6
 Microsoft.ConnectedCache,Microsoft.ConnectedCache/enterpriseMccCustomers,28,,0,,0,28,false,spec_api=2026-06-01,28,0,0,28
 Microsoft.ConnectedCache,Microsoft.ConnectedCache/enterpriseMccCustomers/enterpriseMccCacheNodes,48,,0,,0,48,false,spec_api=2026-06-01,48,0,0,48
 Microsoft.ConnectedCache,Microsoft.ConnectedCache/ispCustomers,28,,0,,0,28,false,spec_api=2026-06-01,2,0,0,2
@@ -2367,7 +2367,7 @@ Microsoft.Web,Microsoft.Web/staticSites/databaseConnections,5,,0,web.azure.hfl.d
 Microsoft.Web,Microsoft.Web/staticSites/linkedBackends,3,,0,web.azure.hfl.dev/StaticSitesLinkedBackend,3,0,false,spec_api=2026-07-15; ours_api=2026-07-15,0,0,0,0
 Microsoft.Web,Microsoft.Web/staticSites/privateEndpointConnections,6,,0,web.azure.hfl.dev/StaticSitesPrivateEndpointConnection,5,1,false,spec_api=2026-07-15; ours_api=2026-07-15,0,0,0,0
 Microsoft.Web,Microsoft.Web/staticSites/userProvidedFunctionApps,3,,0,web.azure.hfl.dev/StaticSitesUserProvidedFunctionApp,3,0,false,spec_api=2026-07-15; ours_api=2026-07-15,0,0,0,0
-Microsoft.WeightsAndBiases,Microsoft.WeightsAndBiases/instances,23,,0,,0,23,false,spec_api=2024-09-18,23,0,0,23
+Microsoft.WeightsAndBiases,Microsoft.WeightsAndBiases/instances,23,,0,weightsandbiases.azure.hfl.dev/Instance,23,0,false,spec_api=2024-09-18; ours_api=2024-09-18,23,0,23,0
 Microsoft.Widget,Microsoft.Widget/employees,5,,0,,0,5,false,spec_api=2021-11-01,5,0,0,5
 Microsoft.WindowsESU,Microsoft.WindowsESU/multipleActivationKeys,7,,0,,0,7,false,spec_api=2019-09-16-preview; spec-preview-only,7,0,0,7
 Microsoft.WindowsIoT,Microsoft.WindowsIoT/deviceServices,7,,0,,0,7,false,spec_api=2019-06-01,7,0,0,7
@@ -2386,8 +2386,8 @@ Microsoft.Workloads,Microsoft.Workloads/sapVirtualInstances,106,,0,,0,106,false,
 Microsoft.Workloads,Microsoft.Workloads/sapVirtualInstances/applicationInstances,3,,0,,0,3,false,spec_api=2024-09-01,3,0,0,3
 Microsoft.Workloads,Microsoft.Workloads/sapVirtualInstances/centralInstances,6,,0,,0,6,false,spec_api=2024-09-01,6,0,0,6
 Microsoft.Workloads,Microsoft.Workloads/sapVirtualInstances/databaseInstances,3,,0,,0,3,false,spec_api=2024-09-01,3,0,0,3
-MongoDB.Atlas,MongoDB.Atlas/organizations,20,,0,,0,20,false,spec_api=2025-06-01,20,0,0,20
-Napster.CompanionAPI,Napster.CompanionAPI/organizations,23,,0,,0,23,false,spec_api=2026-08-11,23,0,0,23
+MongoDB.Atlas,MongoDB.Atlas/organizations,20,,0,mongodb.azure.hfl.dev/Organization,20,0,false,spec_api=2025-06-01; ours_api=2025-06-01,20,0,20,0
+Napster.CompanionAPI,Napster.CompanionAPI/organizations,23,,0,napster.azure.hfl.dev/Organization,23,0,false,spec_api=2026-08-11; ours_api=2026-08-11,23,0,23,0
 NewRelic.Observability,NewRelic.Observability/monitors,27,,0,newrelic.azure.hfl.dev/Monitor,26,1,false,spec_api=2026-06-01; ours_api=2026-06-01,27,0,26,1
 NewRelic.Observability,NewRelic.Observability/monitors/monitoredSubscriptions,15,,0,newrelic.azure.hfl.dev/MonitorsMonitoredSubscription,13,2,false,spec_api=2026-06-01; ours_api=2026-06-01,4,0,2,2
 NewRelic.Observability,NewRelic.Observability/monitors/tagRules,11,,0,newrelic.azure.hfl.dev/MonitorsTagRule,11,0,false,spec_api=2026-06-01; ours_api=2026-06-01,11,0,11,0
@@ -2424,7 +2424,7 @@ PaloAltoNetworks.Cloudngfw,PaloAltoNetworks.Cloudngfw/localRulestacks/fqdnlists,
 PaloAltoNetworks.Cloudngfw,PaloAltoNetworks.Cloudngfw/localRulestacks/localRules,27,,0,cloudngfw.azure.hfl.dev/LocalRulestacksLocalRule,26,1,false,spec_api=2026-06-01; ours_api=2026-06-01,0,0,0,0
 PaloAltoNetworks.Cloudngfw,PaloAltoNetworks.Cloudngfw/localRulestacks/prefixlists,4,,0,cloudngfw.azure.hfl.dev/LocalRulestacksPrefixlist,3,1,false,spec_api=2026-06-01; ours_api=2026-06-01,0,0,0,0
 Pinecone.VectorDb,Pinecone.VectorDb/organizations,22,,0,,0,22,false,spec_api=2024-10-22-preview; spec-preview-only,22,0,0,22
-PureStorage.Block,PureStorage.Block/reservations,21,,0,,0,21,false,spec_api=2024-11-01,21,0,0,21
-PureStorage.Block,PureStorage.Block/storagePools,9,,0,,0,9,false,spec_api=2024-11-01,9,0,0,9
+PureStorage.Block,PureStorage.Block/reservations,21,,0,purestorage.azure.hfl.dev/Reservation,21,0,false,spec_api=2024-11-01; ours_api=2024-11-01,21,0,21,0
+PureStorage.Block,PureStorage.Block/storagePools,9,,0,purestorage.azure.hfl.dev/StoragePool,9,0,false,spec_api=2024-11-01; ours_api=2024-11-01,9,0,9,0
 Qumulo.Storage,Qumulo.Storage/fileSystems,17,,0,qumulo.azure.hfl.dev/FileSystem,17,0,false,spec_api=2026-04-16; ours_api=2026-04-16,17,0,17,0
 SplitIO.Experimentation,SplitIO.Experimentation/experimentationWorkspaces,14,,0,,0,14,false,spec_api=2024-07-01-preview; spec-preview-only,14,0,0,14

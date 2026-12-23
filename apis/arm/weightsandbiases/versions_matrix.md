@@ -1,0 +1,36 @@
+| Type Definitions in package "weightsandbiases"       | v20240918 |
+|------------------------------------------------------|-----------|
+| APIVersion                                           | v20240918 |
+| AzureResourceManagerResourceProvisioningState_STATUS | v20240918 |
+| Instance                                             | v20240918 |
+| InstanceProperties                                   | v20240918 |
+| InstanceProperties_STATUS                            | v20240918 |
+| Instance_STATUS                                      | v20240918 |
+| Instance_Spec                                        | v20240918 |
+| LiftrBaseEmail                                       | v20240918 |
+| LiftrBaseMarketplaceDetails                          | v20240918 |
+| LiftrBaseMarketplaceDetails_STATUS                   | v20240918 |
+| LiftrBaseMarketplaceSubscriptionStatus_STATUS        | v20240918 |
+| LiftrBaseOfferDetails                                | v20240918 |
+| LiftrBaseOfferDetails_STATUS                         | v20240918 |
+| LiftrBaseSingleSignOnPropertiesV2                    | v20240918 |
+| LiftrBaseSingleSignOnPropertiesV2_STATUS             | v20240918 |
+| LiftrBaseSingleSignOnStates                          | v20240918 |
+| LiftrBaseSingleSignOnStates_STATUS                   | v20240918 |
+| LiftrBaseSingleSignOnType                            | v20240918 |
+| LiftrBaseSingleSignOnType_STATUS                     | v20240918 |
+| LiftrBaseUserDetails                                 | v20240918 |
+| LiftrBaseUserDetails_STATUS                          | v20240918 |
+| ManagedServiceIdentity                               | v20240918 |
+| ManagedServiceIdentityType                           | v20240918 |
+| ManagedServiceIdentityType_STATUS                    | v20240918 |
+| ManagedServiceIdentity_STATUS                        | v20240918 |
+| PartnerProperties                                    | v20240918 |
+| PartnerProperties_STATUS                             | v20240918 |
+| Region                                               | v20240918 |
+| Region_STATUS                                        | v20240918 |
+| SystemData_CreatedByType_STATUS                      | v20240918 |
+| SystemData_LastModifiedByType_STATUS                 | v20240918 |
+| SystemData_STATUS                                    | v20240918 |
+| UserAssignedIdentityDetails                          | v20240918 |
+| UserAssignedIdentity_STATUS                          | v20240918 |

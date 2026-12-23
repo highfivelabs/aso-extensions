@@ -1,0 +1,34 @@
+| Type Definitions in package "napster"                | v20260811 |
+|------------------------------------------------------|-----------|
+| APIVersion                                           | v20260811 |
+| AzureResourceManagerResourceProvisioningState_STATUS | v20260811 |
+| LiftrBaseEmail                                       | v20260811 |
+| LiftrBaseMarketplaceDetails                          | v20260811 |
+| LiftrBaseMarketplaceDetails_STATUS                   | v20260811 |
+| LiftrBaseMarketplaceSubscriptionStatus_STATUS        | v20260811 |
+| LiftrBaseOfferDetails                                | v20260811 |
+| LiftrBaseOfferDetails_STATUS                         | v20260811 |
+| LiftrBaseSingleSignOnPropertiesV2                    | v20260811 |
+| LiftrBaseSingleSignOnPropertiesV2_STATUS             | v20260811 |
+| LiftrBaseSingleSignOnStates                          | v20260811 |
+| LiftrBaseSingleSignOnStates_STATUS                   | v20260811 |
+| LiftrBaseSingleSignOnType                            | v20260811 |
+| LiftrBaseSingleSignOnType_STATUS                     | v20260811 |
+| LiftrBaseUserDetails                                 | v20260811 |
+| LiftrBaseUserDetails_STATUS                          | v20260811 |
+| ManagedServiceIdentity                               | v20260811 |
+| ManagedServiceIdentityType                           | v20260811 |
+| ManagedServiceIdentityType_STATUS                    | v20260811 |
+| ManagedServiceIdentity_STATUS                        | v20260811 |
+| Organization                                         | v20260811 |
+| OrganizationProperties                               | v20260811 |
+| OrganizationProperties_STATUS                        | v20260811 |
+| Organization_STATUS                                  | v20260811 |
+| Organization_Spec                                    | v20260811 |
+| PartnerProperties                                    | v20260811 |
+| PartnerProperties_STATUS                             | v20260811 |
+| SystemData_CreatedByType_STATUS                      | v20260811 |
+| SystemData_LastModifiedByType_STATUS                 | v20260811 |
+| SystemData_STATUS                                    | v20260811 |
+| UserAssignedIdentityDetails                          | v20260811 |
+| UserAssignedIdentity_STATUS                          | v20260811 |

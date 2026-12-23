@@ -97,6 +97,7 @@ resources:
 - app.azure.hfl.dev_sandboxgroupsvnetconnections.yaml
 - app.azure.hfl.dev_sessionpools.yaml
 - appconfiguration.azure.hfl.dev_configurationstoresprivateendpointconnections.yaml
+- arize.azure.hfl.dev_organizations.yaml
 - attestation.azure.hfl.dev_attestationproviders.yaml
 - attestation.azure.hfl.dev_attestationprovidersprivateendpointconnections.yaml
 - authorization.azure.hfl.dev_accessreviewhistorydefinitions.yaml
@@ -230,6 +231,11 @@ resources:
 - cognitiveservices.azure.hfl.dev_commitmentplansaccountassociations.yaml
 - cognitiveservices.azure.hfl.dev_raiexternalsafetyproviders.yaml
 - cognitiveservices.azure.hfl.dev_raipolicies.yaml
+- commvault.azure.hfl.dev_cloudaccounts.yaml
+- commvault.azure.hfl.dev_cloudaccountsplans.yaml
+- commvault.azure.hfl.dev_cloudaccountsprotectiongroups.yaml
+- commvault.azure.hfl.dev_cloudaccountsrolemappings.yaml
+- commvault.azure.hfl.dev_cloudaccountsstorages.yaml
 - compute.azure.hfl.dev_diskaccessesprivateendpointconnections.yaml
 - compute.azure.hfl.dev_galleries.yaml
 - compute.azure.hfl.dev_galleriesapplications.yaml
@@ -252,6 +258,11 @@ resources:
 - compute.azure.hfl.dev_virtualmachinesdiagnosticruncommands.yaml
 - compute.azure.hfl.dev_virtualmachinesruncommands.yaml
 - confidentialledger.azure.hfl.dev_ledgers.yaml
+- confluent.azure.hfl.dev_organizations.yaml
+- confluent.azure.hfl.dev_organizationsenvironments.yaml
+- confluent.azure.hfl.dev_organizationsenvironmentsclusters.yaml
+- confluent.azure.hfl.dev_organizationsenvironmentsclustersconnectors.yaml
+- confluent.azure.hfl.dev_organizationsenvironmentsclusterstopics.yaml
 - connectedvmwarevsphere.azure.hfl.dev_clusters.yaml
 - connectedvmwarevsphere.azure.hfl.dev_datastores.yaml
 - connectedvmwarevsphere.azure.hfl.dev_hosts.yaml
@@ -385,6 +396,7 @@ resources:
 - dbforpostgresql.azure.hfl.dev_servergroupsv2roles.yaml
 - dbforpostgresql.azure.hfl.dev_servergroupsv2s.yaml
 - dbforpostgresql.azure.hfl.dev_users.yaml
+- dell.azure.hfl.dev_filesystems.yaml
 - desktopvirtualization.azure.hfl.dev_appattachpackages.yaml
 - desktopvirtualization.azure.hfl.dev_applicationgroups.yaml
 - desktopvirtualization.azure.hfl.dev_applicationgroupsapplications.yaml
@@ -509,6 +521,7 @@ resources:
 - fileshares.azure.hfl.dev_fileshares.yaml
 - fileshares.azure.hfl.dev_filesharesfilesharesnapshots.yaml
 - fileshares.azure.hfl.dev_filesharesprivateendpointconnections.yaml
+- github.azure.hfl.dev_networksettings.yaml
 - graphservices.azure.hfl.dev_accounts.yaml
 - guestconfiguration.azure.hfl.dev_guestconfigurationassignments.yaml
 - hardwaresecuritymodules.azure.hfl.dev_cloudhsmclusters.yaml
@@ -541,6 +554,8 @@ resources:
 - hybridcontainerservice.azure.hfl.dev_provisionedclusterinstancesagentpools.yaml
 - hybridcontainerservice.azure.hfl.dev_provisionedclusterinstanceshybrididentitymetadata.yaml
 - hybridcontainerservice.azure.hfl.dev_virtualnetworks.yaml
+- informatica.azure.hfl.dev_organizations.yaml
+- informatica.azure.hfl.dev_organizationsserverlessruntimes.yaml
 - insights.azure.hfl.dev_componentsanalyticsitems.yaml
 - insights.azure.hfl.dev_componentslinkedstorageaccounts.yaml
 - insights.azure.hfl.dev_componentsproactivedetectionconfigs.yaml
@@ -573,6 +588,7 @@ resources:
 - kusto.azure.hfl.dev_clustersmanagedprivateendpoints.yaml
 - kusto.azure.hfl.dev_clustersprivateendpointconnections.yaml
 - kusto.azure.hfl.dev_clusterssandboxcustomimages.yaml
+- lambdatest.azure.hfl.dev_organizations.yaml
 - loadtestservice.azure.hfl.dev_loadtests.yaml
 - loadtestservice.azure.hfl.dev_playwrightworkspaces.yaml
 - logic.azure.hfl.dev_integrationaccounts.yaml
@@ -630,7 +646,9 @@ resources:
 - management.azure.hfl.dev_managementgroupssubscriptions.yaml
 - management.azure.hfl.dev_servicegroups.yaml
 - maps.azure.hfl.dev_accounts.yaml
+- mongodb.azure.hfl.dev_organizations.yaml
 - monitor.azure.hfl.dev_pipelinegroups.yaml
+- napster.azure.hfl.dev_organizations.yaml
 - netapp.azure.hfl.dev_netappaccounts.yaml
 - netapp.azure.hfl.dev_netappaccountsbackuppolicies.yaml
 - netapp.azure.hfl.dev_netappaccountsbackupvaults.yaml
@@ -777,6 +795,8 @@ resources:
 - policyinsights.azure.hfl.dev_policyremediations.yaml
 - powerbidedicated.azure.hfl.dev_autoscalevcores.yaml
 - powerbidedicated.azure.hfl.dev_capacities.yaml
+- purestorage.azure.hfl.dev_reservations.yaml
+- purestorage.azure.hfl.dev_storagepools.yaml
 - purview.azure.hfl.dev_accounts.yaml
 - purview.azure.hfl.dev_accountskafkaconfigurations.yaml
 - purview.azure.hfl.dev_accountsprivateendpointconnections.yaml
@@ -1099,3 +1119,4 @@ resources:
 - web.azure.hfl.dev_staticsiteslinkedbackends.yaml
 - web.azure.hfl.dev_staticsitesprivateendpointconnections.yaml
 - web.azure.hfl.dev_staticsitesuserprovidedfunctionapps.yaml
+- weightsandbiases.azure.hfl.dev_instances.yaml

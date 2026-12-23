@@ -94,6 +94,7 @@ app.azure.hfl.dev/SandboxGroup,Microsoft.App/sandboxGroups,conformance,,no Upjet
 app.azure.hfl.dev/SandboxGroupsVnetConnection,Microsoft.App/sandboxGroups/vnetConnections,conformance,,no Upjet resource,,,,,,,,
 app.azure.hfl.dev/SessionPool,Microsoft.App/sessionPools,conformance,,no Upjet resource,,,,,,,,
 appconfiguration.azure.hfl.dev/ConfigurationStoresPrivateEndpointConnection,Microsoft.AppConfiguration/configurationStores/privateEndpointConnections,conformance,,no Upjet resource,,,,,,,,
+arize.azure.hfl.dev/Organization,ArizeAi.ObservabilityEval/organizations,conformance,,no Upjet resource,,,,,,,,
 attestation.azure.hfl.dev/AttestationProvider,Microsoft.Attestation/attestationProviders,conformance,azurerm_attestation_provider,true,0,1,0,0,0,1,0,agrees
 attestation.azure.hfl.dev/AttestationProvidersPrivateEndpointConnection,Microsoft.Attestation/attestationProviders/privateEndpointConnections,conformance,,no Upjet resource,,,,,,,,
 authorization.azure.hfl.dev/AccessReviewHistoryDefinition,Microsoft.Authorization/accessReviewHistoryDefinitions,conformance,,no Upjet resource,,,,,,,,
@@ -227,6 +228,11 @@ cognitiveservices.azure.hfl.dev/CommitmentPlan,Microsoft.CognitiveServices/commi
 cognitiveservices.azure.hfl.dev/CommitmentPlansAccountAssociation,Microsoft.CognitiveServices/commitmentPlans/accountAssociations,conformance,,no Upjet resource,,,,,,,,
 cognitiveservices.azure.hfl.dev/RaiExternalSafetyProvider,Microsoft.CognitiveServices/raiExternalSafetyProviders,conformance,,no Upjet resource,,,,,,,,
 cognitiveservices.azure.hfl.dev/RaiPolicy,Microsoft.CognitiveServices/raiPolicy,conformance,,no Upjet resource,,,,,,,,
+commvault.azure.hfl.dev/CloudAccount,Commvault.ContentStore/cloudAccounts,conformance,,no Upjet resource,,,,,,,,
+commvault.azure.hfl.dev/CloudAccountsPlan,Commvault.ContentStore/cloudAccounts/plans,conformance,,no Upjet resource,,,,,,,,
+commvault.azure.hfl.dev/CloudAccountsProtectionGroup,Commvault.ContentStore/cloudAccounts/protectionGroups,conformance,,no Upjet resource,,,,,,,,
+commvault.azure.hfl.dev/CloudAccountsRoleMapping,Commvault.ContentStore/cloudAccounts/roleMappings,conformance,,no Upjet resource,,,,,,,,
+commvault.azure.hfl.dev/CloudAccountsStorage,Commvault.ContentStore/cloudAccounts/storages,conformance,,no Upjet resource,,,,,,,,
 compute.azure.hfl.dev/DiskAccessesPrivateEndpointConnection,Microsoft.Compute/diskAccesses/privateEndpointConnections,conformance,,no Upjet resource,,,,,,,,
 compute.azure.hfl.dev/GalleriesApplication,Microsoft.Compute/galleries/applications,conformance,azurerm_gallery_application,true,0,1,0,0,0,1,1,n/a (no provider path)
 compute.azure.hfl.dev/GalleriesApplicationsVersion,Microsoft.Compute/galleries/applications/versions,conformance,,no Upjet resource,,,,,,,,
@@ -249,6 +255,11 @@ compute.azure.hfl.dev/VirtualMachineScaleSetsVirtualMachinesRunCommand,Microsoft
 compute.azure.hfl.dev/VirtualMachinesDiagnosticRunCommand,Microsoft.Compute/virtualMachines/diagnosticRunCommands,conformance,,no Upjet resource,,,,,,,,
 compute.azure.hfl.dev/VirtualMachinesRunCommand,Microsoft.Compute/virtualMachines/runCommands,conformance,azurerm_virtual_machine_run_command,true,0,1,0,0,3,1,1,n/a (no provider path)
 confidentialledger.azure.hfl.dev/Ledger,Microsoft.ConfidentialLedger/ledgers,conformance,azurerm_confidential_ledger,true,0,1,0,0,0,1,0,agrees
+confluent.azure.hfl.dev/Organization,Microsoft.Confluent/organizations,conformance,,no Upjet resource,,,,,,,,
+confluent.azure.hfl.dev/OrganizationsEnvironment,Microsoft.Confluent/organizations/environments,conformance,,no Upjet resource,,,,,,,,
+confluent.azure.hfl.dev/OrganizationsEnvironmentsCluster,Microsoft.Confluent/organizations/environments/clusters,conformance,,no Upjet resource,,,,,,,,
+confluent.azure.hfl.dev/OrganizationsEnvironmentsClustersConnector,Microsoft.Confluent/organizations/environments/clusters/connectors,conformance,,no Upjet resource,,,,,,,,
+confluent.azure.hfl.dev/OrganizationsEnvironmentsClustersTopic,Microsoft.Confluent/organizations/environments/clusters/topics,conformance,,no Upjet resource,,,,,,,,
 connectedvmwarevsphere.azure.hfl.dev/Cluster,Microsoft.ConnectedVMwarevSphere/clusters,conformance,,no Upjet resource,,,,,,,,
 connectedvmwarevsphere.azure.hfl.dev/Datastore,Microsoft.ConnectedVMwarevSphere/datastores,conformance,,no Upjet resource,,,,,,,,
 connectedvmwarevsphere.azure.hfl.dev/Host,Microsoft.ConnectedVMwarevSphere/hosts,conformance,,no Upjet resource,,,,,,,,
@@ -381,6 +392,7 @@ dbforpostgresql.azure.hfl.dev/ServerGroupsv2FirewallRule,Microsoft.DBforPostgreS
 dbforpostgresql.azure.hfl.dev/ServerGroupsv2NodeConfiguration,Microsoft.DBforPostgreSQL/serverGroupsv2/nodeConfigurations,conformance,,no Upjet resource,,,,,,,,
 dbforpostgresql.azure.hfl.dev/ServerGroupsv2PrivateEndpointConnection,Microsoft.DBforPostgreSQL/serverGroupsv2/privateEndpointConnections,conformance,,no Upjet resource,,,,,,,,
 dbforpostgresql.azure.hfl.dev/ServerGroupsv2Role,Microsoft.DBforPostgreSQL/serverGroupsv2/roles,conformance,,no Upjet resource,,,,,,,,
+dell.azure.hfl.dev/Filesystem,Dell.Storage/filesystems,conformance,,no Upjet resource,,,,,,,,
 desktopvirtualization.azure.hfl.dev/AppAttachPackage,Microsoft.DesktopVirtualization/appAttachPackages,conformance,,no Upjet resource,,,,,,,,
 desktopvirtualization.azure.hfl.dev/ApplicationGroup,Microsoft.DesktopVirtualization/applicationGroups,conformance,azurerm_virtual_desktop_application_group,true,0,1,0,0,1,1,1,agrees
 desktopvirtualization.azure.hfl.dev/ApplicationGroupsApplication,Microsoft.DesktopVirtualization/applicationGroups/applications,conformance,,no Upjet resource,,,,,,,,
@@ -504,6 +516,7 @@ fabric.azure.hfl.dev/Capacity,Microsoft.Fabric/capacities,conformance,azurerm_fa
 fileshares.azure.hfl.dev/FileShare,Microsoft.FileShares/fileShares,conformance,,no Upjet resource,,,,,,,,
 fileshares.azure.hfl.dev/FileSharesFileShareSnapshot,Microsoft.FileShares/fileShares/fileShareSnapshots,conformance,,no Upjet resource,,,,,,,,
 fileshares.azure.hfl.dev/FileSharesPrivateEndpointConnection,Microsoft.FileShares/fileShares/privateEndpointConnections,conformance,,no Upjet resource,,,,,,,,
+github.azure.hfl.dev/NetworkSetting,GitHub.Network/networkSettings,conformance,,no Upjet resource,,,,,,,,
 graphservices.azure.hfl.dev/Account,Microsoft.GraphServices/accounts,conformance,,no Upjet resource,,,,,,,,
 guestconfiguration.azure.hfl.dev/GuestConfigurationAssignment,Microsoft.GuestConfiguration/guestConfigurationAssignments,conformance,azurerm_policy_virtual_machine_configuration_assignment,true,0,0,0,0,1,1,0,agrees
 hardwaresecuritymodules.azure.hfl.dev/CloudHsmCluster,Microsoft.HardwareSecurityModules/cloudHsmClusters,conformance,,no Upjet resource,,,,,,,,
@@ -536,6 +549,8 @@ hybridcontainerservice.azure.hfl.dev/ProvisionedClusterInstance,Microsoft.Hybrid
 hybridcontainerservice.azure.hfl.dev/ProvisionedClusterInstancesAgentPool,Microsoft.HybridContainerService/provisionedClusterInstances/agentPools,conformance,,no Upjet resource,,,,,,,,
 hybridcontainerservice.azure.hfl.dev/ProvisionedClusterInstancesHybridIdentityMetadata,Microsoft.HybridContainerService/provisionedClusterInstances/hybridIdentityMetadata,conformance,,no Upjet resource,,,,,,,,
 hybridcontainerservice.azure.hfl.dev/VirtualNetwork,Microsoft.HybridContainerService/virtualNetworks,conformance,,no Upjet resource,,,,,,,,
+informatica.azure.hfl.dev/Organization,Informatica.DataManagement/organizations,conformance,,no Upjet resource,,,,,,,,
+informatica.azure.hfl.dev/OrganizationsServerlessRuntime,Informatica.DataManagement/organizations/serverlessRuntimes,conformance,,no Upjet resource,,,,,,,,
 insights.azure.hfl.dev/ComponentsAnalyticsItem,Microsoft.Insights/components/analyticsItems,kind test,azurerm_application_insights_analytics_item,true,0,0,0,0,1,1,0,n/a (provider)
 insights.azure.hfl.dev/ComponentsAnalyticsItem,Microsoft.Insights/components/myanalyticsItems,kind test,azurerm_application_insights_analytics_item,true,0,0,0,0,1,1,0,n/a (provider)
 insights.azure.hfl.dev/ComponentsLinkedStorageAccount,Microsoft.Insights/components/linkedStorageAccounts,conformance,,no Upjet resource,,,,,,,,
@@ -567,6 +582,7 @@ kusto.azure.hfl.dev/ClustersDatabasesScript,Microsoft.Kusto/clusters/databases/s
 kusto.azure.hfl.dev/ClustersManagedPrivateEndpoint,Microsoft.Kusto/clusters/managedPrivateEndpoints,conformance,azurerm_kusto_cluster_managed_private_endpoint,true,1,2,0,0,1,1,1,agrees
 kusto.azure.hfl.dev/ClustersPrivateEndpointConnection,Microsoft.Kusto/clusters/privateEndpointConnections,conformance,,no Upjet resource,,,,,,,,
 kusto.azure.hfl.dev/ClustersSandboxCustomImage,Microsoft.Kusto/clusters/sandboxCustomImages,conformance,,no Upjet resource,,,,,,,,
+lambdatest.azure.hfl.dev/Organization,LambdaTest.HyperExecute/organizations,conformance,,no Upjet resource,,,,,,,,
 loadtestservice.azure.hfl.dev/LoadTest,Microsoft.LoadTestService/loadTests,conformance,azurerm_load_test,true,0,1,0,0,0,1,0,agrees
 loadtestservice.azure.hfl.dev/PlaywrightWorkspace,Microsoft.LoadTestService/playwrightWorkspaces,conformance,,no Upjet resource,,,,,,,,
 logic.azure.hfl.dev/IntegrationAccount,Microsoft.Logic/integrationAccounts,conformance,azurerm_logic_app_integration_account,true,0,1,0,0,0,1,1,n/a (provider)
@@ -624,7 +640,9 @@ management.azure.hfl.dev/ManagementGroupsSetting,Microsoft.Management/management
 management.azure.hfl.dev/ManagementGroupsSubscription,Microsoft.Management/managementGroups/subscriptions,conformance,azurerm_management_group_subscription_association,true,0,2,0,0,0,1,0,n/a (custom)
 management.azure.hfl.dev/ServiceGroup,Microsoft.Management/serviceGroups,conformance,,no Upjet resource,,,,,,,,
 maps.azure.hfl.dev/Account,Microsoft.Maps/accounts,conformance,azurerm_maps_account,true,0,1,0,0,0,1,1,agrees
+mongodb.azure.hfl.dev/Organization,MongoDB.Atlas/organizations,conformance,,no Upjet resource,,,,,,,,
 monitor.azure.hfl.dev/PipelineGroup,Microsoft.Monitor/pipelineGroups,kind test (TestMonitorPipelineGroup),,no Upjet resource,,,,,,,,
+napster.azure.hfl.dev/Organization,Napster.CompanionAPI/organizations,conformance,,no Upjet resource,,,,,,,,
 netapp.azure.hfl.dev/NetAppAccount,Microsoft.NetApp/netAppAccounts,conformance,azurerm_netapp_account,true,1,1,0,0,0,1,0,agrees
 netapp.azure.hfl.dev/NetAppAccountsBackupPolicy,Microsoft.NetApp/netAppAccounts/backupPolicies,conformance,azurerm_netapp_backup_policy,false,0,0,0,0,0,0,0,agrees
 netapp.azure.hfl.dev/NetAppAccountsBackupVault,Microsoft.NetApp/netAppAccounts/backupVaults,conformance,azurerm_netapp_backup_vault,false,0,0,0,0,0,0,0,agrees
@@ -771,6 +789,8 @@ policyinsights.azure.hfl.dev/PolicyAttestation,Microsoft.PolicyInsights/attestat
 policyinsights.azure.hfl.dev/PolicyRemediation,Microsoft.PolicyInsights/remediations,kind test (TestPolicyRemediationAndAttestation),azurerm_management_group_policy_remediation;azurerm_resource_group_policy_remediation;azurerm_resource_policy_remediation;azurerm_subscription_policy_remediation,false;true,3,0,0,0,0,2,0,agrees
 powerbidedicated.azure.hfl.dev/AutoScaleVCore,Microsoft.PowerBIDedicated/autoScaleVCores,conformance,,no Upjet resource,,,,,,,,
 powerbidedicated.azure.hfl.dev/Capacity,Microsoft.PowerBIDedicated/capacities,conformance,azurerm_powerbi_embedded,true,0,1,0,0,0,1,1,agrees
+purestorage.azure.hfl.dev/Reservation,PureStorage.Block/reservations,conformance,,no Upjet resource,,,,,,,,
+purestorage.azure.hfl.dev/StoragePool,PureStorage.Block/storagePools,conformance,,no Upjet resource,,,,,,,,
 purview.azure.hfl.dev/Account,Microsoft.Purview/accounts,conformance,azurerm_purview_account,true,0,2,0,0,0,1,1,agrees
 purview.azure.hfl.dev/AccountsKafkaConfiguration,Microsoft.Purview/accounts/kafkaConfigurations,conformance,,no Upjet resource,,,,,,,,
 purview.azure.hfl.dev/AccountsPrivateEndpointConnection,Microsoft.Purview/accounts/privateEndpointConnections,conformance,,no Upjet resource,,,,,,,,
@@ -1092,3 +1112,4 @@ web.azure.hfl.dev/StaticSitesDatabaseConnection,Microsoft.Web/staticSites/databa
 web.azure.hfl.dev/StaticSitesLinkedBackend,Microsoft.Web/staticSites/linkedBackends,conformance,,no Upjet resource,,,,,,,,
 web.azure.hfl.dev/StaticSitesPrivateEndpointConnection,Microsoft.Web/staticSites/privateEndpointConnections,conformance,,no Upjet resource,,,,,,,,
 web.azure.hfl.dev/StaticSitesUserProvidedFunctionApp,Microsoft.Web/staticSites/userProvidedFunctionApps,conformance,,no Upjet resource,,,,,,,,
+weightsandbiases.azure.hfl.dev/Instance,Microsoft.WeightsAndBiases/instances,conformance,,no Upjet resource,,,,,,,,

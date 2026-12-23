@@ -1,0 +1,34 @@
+| Type Definitions in package "arize"                  | v20241001 |
+|------------------------------------------------------|-----------|
+| APIVersion                                           | v20241001 |
+| AzureResourceManagerResourceProvisioningState_STATUS | v20241001 |
+| LiftrBaseEmail                                       | v20241001 |
+| LiftrBaseMarketplaceDetails                          | v20241001 |
+| LiftrBaseMarketplaceDetails_STATUS                   | v20241001 |
+| LiftrBaseMarketplaceSubscriptionStatus_STATUS        | v20241001 |
+| LiftrBaseOfferDetails                                | v20241001 |
+| LiftrBaseOfferDetails_STATUS                         | v20241001 |
+| LiftrBaseSingleSignOnPropertiesV2                    | v20241001 |
+| LiftrBaseSingleSignOnPropertiesV2_STATUS             | v20241001 |
+| LiftrBaseSingleSignOnStates                          | v20241001 |
+| LiftrBaseSingleSignOnStates_STATUS                   | v20241001 |
+| LiftrBaseSingleSignOnType                            | v20241001 |
+| LiftrBaseSingleSignOnType_STATUS                     | v20241001 |
+| LiftrBaseUserDetails                                 | v20241001 |
+| LiftrBaseUserDetails_STATUS                          | v20241001 |
+| ManagedServiceIdentity                               | v20241001 |
+| ManagedServiceIdentityType                           | v20241001 |
+| ManagedServiceIdentityType_STATUS                    | v20241001 |
+| ManagedServiceIdentity_STATUS                        | v20241001 |
+| Organization                                         | v20241001 |
+| OrganizationProperties                               | v20241001 |
+| OrganizationProperties_STATUS                        | v20241001 |
+| Organization_STATUS                                  | v20241001 |
+| Organization_Spec                                    | v20241001 |
+| PartnerProperties                                    | v20241001 |
+| PartnerProperties_STATUS                             | v20241001 |
+| SystemData_CreatedByType_STATUS                      | v20241001 |
+| SystemData_LastModifiedByType_STATUS                 | v20241001 |
+| SystemData_STATUS                                    | v20241001 |
+| UserAssignedIdentityDetails                          | v20241001 |
+| UserAssignedIdentity_STATUS                          | v20241001 |

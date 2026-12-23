@@ -40,6 +40,9 @@ import (
 	appconfiguration_customizations "github.com/highfivelabs/aso-extensions/apis/arm/appconfiguration/customizations"
 	appconfiguration_v20240601 "github.com/highfivelabs/aso-extensions/apis/arm/appconfiguration/v20240601"
 	appconfiguration_v20240601s "github.com/highfivelabs/aso-extensions/apis/arm/appconfiguration/v20240601/storage"
+	arize_customizations "github.com/highfivelabs/aso-extensions/apis/arm/arize/customizations"
+	arize_v20241001 "github.com/highfivelabs/aso-extensions/apis/arm/arize/v20241001"
+	arize_v20241001s "github.com/highfivelabs/aso-extensions/apis/arm/arize/v20241001/storage"
 	attestation_customizations "github.com/highfivelabs/aso-extensions/apis/arm/attestation/customizations"
 	attestation_v20210601 "github.com/highfivelabs/aso-extensions/apis/arm/attestation/v20210601"
 	attestation_v20210601s "github.com/highfivelabs/aso-extensions/apis/arm/attestation/v20210601/storage"
@@ -102,6 +105,9 @@ import (
 	cognitiveservices_v20250601s "github.com/highfivelabs/aso-extensions/apis/arm/cognitiveservices/v20250601/storage"
 	cognitiveservices_v20260901 "github.com/highfivelabs/aso-extensions/apis/arm/cognitiveservices/v20260901"
 	cognitiveservices_v20260901s "github.com/highfivelabs/aso-extensions/apis/arm/cognitiveservices/v20260901/storage"
+	commvault_customizations "github.com/highfivelabs/aso-extensions/apis/arm/commvault/customizations"
+	commvault_v20260930 "github.com/highfivelabs/aso-extensions/apis/arm/commvault/v20260930"
+	commvault_v20260930s "github.com/highfivelabs/aso-extensions/apis/arm/commvault/v20260930/storage"
 	compute_customizations "github.com/highfivelabs/aso-extensions/apis/arm/compute/customizations"
 	compute_v20220301 "github.com/highfivelabs/aso-extensions/apis/arm/compute/v20220301"
 	compute_v20220301s "github.com/highfivelabs/aso-extensions/apis/arm/compute/v20220301/storage"
@@ -116,6 +122,9 @@ import (
 	confidentialledger_customizations "github.com/highfivelabs/aso-extensions/apis/arm/confidentialledger/customizations"
 	confidentialledger_v20260223 "github.com/highfivelabs/aso-extensions/apis/arm/confidentialledger/v20260223"
 	confidentialledger_v20260223s "github.com/highfivelabs/aso-extensions/apis/arm/confidentialledger/v20260223/storage"
+	confluent_customizations "github.com/highfivelabs/aso-extensions/apis/arm/confluent/customizations"
+	confluent_v20240701 "github.com/highfivelabs/aso-extensions/apis/arm/confluent/v20240701"
+	confluent_v20240701s "github.com/highfivelabs/aso-extensions/apis/arm/confluent/v20240701/storage"
 	connectedvmwarevsphere_customizations "github.com/highfivelabs/aso-extensions/apis/arm/connectedvmwarevsphere/customizations"
 	connectedvmwarevsphere_v20231201 "github.com/highfivelabs/aso-extensions/apis/arm/connectedvmwarevsphere/v20231201"
 	connectedvmwarevsphere_v20231201s "github.com/highfivelabs/aso-extensions/apis/arm/connectedvmwarevsphere/v20231201/storage"
@@ -166,6 +175,9 @@ import (
 	dbforpostgresql_v20221108s "github.com/highfivelabs/aso-extensions/apis/arm/dbforpostgresql/v20221108/storage"
 	dbforpostgresql_v20250801 "github.com/highfivelabs/aso-extensions/apis/arm/dbforpostgresql/v20250801"
 	dbforpostgresql_v20250801s "github.com/highfivelabs/aso-extensions/apis/arm/dbforpostgresql/v20250801/storage"
+	dell_customizations "github.com/highfivelabs/aso-extensions/apis/arm/dell/customizations"
+	dell_v20250321 "github.com/highfivelabs/aso-extensions/apis/arm/dell/v20250321"
+	dell_v20250321s "github.com/highfivelabs/aso-extensions/apis/arm/dell/v20250321/storage"
 	desktopvirtualization_customizations "github.com/highfivelabs/aso-extensions/apis/arm/desktopvirtualization/customizations"
 	desktopvirtualization_v20251010 "github.com/highfivelabs/aso-extensions/apis/arm/desktopvirtualization/v20251010"
 	desktopvirtualization_v20251010s "github.com/highfivelabs/aso-extensions/apis/arm/desktopvirtualization/v20251010/storage"
@@ -225,6 +237,9 @@ import (
 	fileshares_customizations "github.com/highfivelabs/aso-extensions/apis/arm/fileshares/customizations"
 	fileshares_v20260601 "github.com/highfivelabs/aso-extensions/apis/arm/fileshares/v20260601"
 	fileshares_v20260601s "github.com/highfivelabs/aso-extensions/apis/arm/fileshares/v20260601/storage"
+	github_customizations "github.com/highfivelabs/aso-extensions/apis/arm/github/customizations"
+	github_v20240402 "github.com/highfivelabs/aso-extensions/apis/arm/github/v20240402"
+	github_v20240402s "github.com/highfivelabs/aso-extensions/apis/arm/github/v20240402/storage"
 	graphservices_customizations "github.com/highfivelabs/aso-extensions/apis/arm/graphservices/customizations"
 	graphservices_v20230413 "github.com/highfivelabs/aso-extensions/apis/arm/graphservices/v20230413"
 	graphservices_v20230413s "github.com/highfivelabs/aso-extensions/apis/arm/graphservices/v20230413/storage"
@@ -252,6 +267,9 @@ import (
 	hybridcontainerservice_customizations "github.com/highfivelabs/aso-extensions/apis/arm/hybridcontainerservice/customizations"
 	hybridcontainerservice_v20240101 "github.com/highfivelabs/aso-extensions/apis/arm/hybridcontainerservice/v20240101"
 	hybridcontainerservice_v20240101s "github.com/highfivelabs/aso-extensions/apis/arm/hybridcontainerservice/v20240101/storage"
+	informatica_customizations "github.com/highfivelabs/aso-extensions/apis/arm/informatica/customizations"
+	informatica_v20251127 "github.com/highfivelabs/aso-extensions/apis/arm/informatica/v20251127"
+	informatica_v20251127s "github.com/highfivelabs/aso-extensions/apis/arm/informatica/v20251127/storage"
 	insights_customizations "github.com/highfivelabs/aso-extensions/apis/arm/insights/customizations"
 	insights_v20160301 "github.com/highfivelabs/aso-extensions/apis/arm/insights/v20160301"
 	insights_v20160301s "github.com/highfivelabs/aso-extensions/apis/arm/insights/v20160301/storage"
@@ -289,6 +307,9 @@ import (
 	kusto_customizations "github.com/highfivelabs/aso-extensions/apis/arm/kusto/customizations"
 	kusto_v20250214 "github.com/highfivelabs/aso-extensions/apis/arm/kusto/v20250214"
 	kusto_v20250214s "github.com/highfivelabs/aso-extensions/apis/arm/kusto/v20250214/storage"
+	lambdatest_customizations "github.com/highfivelabs/aso-extensions/apis/arm/lambdatest/customizations"
+	lambdatest_v20240201 "github.com/highfivelabs/aso-extensions/apis/arm/lambdatest/v20240201"
+	lambdatest_v20240201s "github.com/highfivelabs/aso-extensions/apis/arm/lambdatest/v20240201/storage"
 	loadtestservice_customizations "github.com/highfivelabs/aso-extensions/apis/arm/loadtestservice/customizations"
 	loadtestservice_v20221201 "github.com/highfivelabs/aso-extensions/apis/arm/loadtestservice/v20221201"
 	loadtestservice_v20221201s "github.com/highfivelabs/aso-extensions/apis/arm/loadtestservice/v20221201/storage"
@@ -317,9 +338,15 @@ import (
 	maps_customizations "github.com/highfivelabs/aso-extensions/apis/arm/maps/customizations"
 	maps_v20230601 "github.com/highfivelabs/aso-extensions/apis/arm/maps/v20230601"
 	maps_v20230601s "github.com/highfivelabs/aso-extensions/apis/arm/maps/v20230601/storage"
+	mongodb_customizations "github.com/highfivelabs/aso-extensions/apis/arm/mongodb/customizations"
+	mongodb_v20250601 "github.com/highfivelabs/aso-extensions/apis/arm/mongodb/v20250601"
+	mongodb_v20250601s "github.com/highfivelabs/aso-extensions/apis/arm/mongodb/v20250601/storage"
 	monitor_customizations "github.com/highfivelabs/aso-extensions/apis/arm/monitor/customizations"
 	monitor_v20260401 "github.com/highfivelabs/aso-extensions/apis/arm/monitor/v20260401"
 	monitor_v20260401s "github.com/highfivelabs/aso-extensions/apis/arm/monitor/v20260401/storage"
+	napster_customizations "github.com/highfivelabs/aso-extensions/apis/arm/napster/customizations"
+	napster_v20260811 "github.com/highfivelabs/aso-extensions/apis/arm/napster/v20260811"
+	napster_v20260811s "github.com/highfivelabs/aso-extensions/apis/arm/napster/v20260811/storage"
 	netapp_customizations "github.com/highfivelabs/aso-extensions/apis/arm/netapp/customizations"
 	netapp_v20260801 "github.com/highfivelabs/aso-extensions/apis/arm/netapp/v20260801"
 	netapp_v20260801s "github.com/highfivelabs/aso-extensions/apis/arm/netapp/v20260801/storage"
@@ -359,6 +386,9 @@ import (
 	powerbidedicated_customizations "github.com/highfivelabs/aso-extensions/apis/arm/powerbidedicated/customizations"
 	powerbidedicated_v20210101 "github.com/highfivelabs/aso-extensions/apis/arm/powerbidedicated/v20210101"
 	powerbidedicated_v20210101s "github.com/highfivelabs/aso-extensions/apis/arm/powerbidedicated/v20210101/storage"
+	purestorage_customizations "github.com/highfivelabs/aso-extensions/apis/arm/purestorage/customizations"
+	purestorage_v20241101 "github.com/highfivelabs/aso-extensions/apis/arm/purestorage/v20241101"
+	purestorage_v20241101s "github.com/highfivelabs/aso-extensions/apis/arm/purestorage/v20241101/storage"
 	purview_customizations "github.com/highfivelabs/aso-extensions/apis/arm/purview/customizations"
 	purview_v20211201 "github.com/highfivelabs/aso-extensions/apis/arm/purview/v20211201"
 	purview_v20211201s "github.com/highfivelabs/aso-extensions/apis/arm/purview/v20211201/storage"
@@ -509,6 +539,9 @@ import (
 	web_v20160601s "github.com/highfivelabs/aso-extensions/apis/arm/web/v20160601/storage"
 	web_v20260715 "github.com/highfivelabs/aso-extensions/apis/arm/web/v20260715"
 	web_v20260715s "github.com/highfivelabs/aso-extensions/apis/arm/web/v20260715/storage"
+	weightsandbiases_customizations "github.com/highfivelabs/aso-extensions/apis/arm/weightsandbiases/customizations"
+	weightsandbiases_v20240918 "github.com/highfivelabs/aso-extensions/apis/arm/weightsandbiases/v20240918"
+	weightsandbiases_v20240918s "github.com/highfivelabs/aso-extensions/apis/arm/weightsandbiases/v20240918/storage"
 	"k8s.io/api/core/v1"
 	"k8s.io/apimachinery/pkg/runtime"
 	clientgoscheme "k8s.io/client-go/kubernetes/scheme"
@@ -1175,6 +1208,7 @@ func getKnownStorageTypes() []*registration.StorageType {
 	result = append(result, &registration.StorageType{Obj: new(app_v20260701.SandboxGroup)})
 	result = append(result, &registration.StorageType{Obj: new(app_v20260701.SandboxGroupsVnetConnection)})
 	result = append(result, &registration.StorageType{Obj: new(appconfiguration_v20240601.ConfigurationStoresPrivateEndpointConnection)})
+	result = append(result, &registration.StorageType{Obj: new(arize_v20241001.Organization)})
 	result = append(result, &registration.StorageType{Obj: new(attestation_v20210601.AttestationProvider)})
 	result = append(result, &registration.StorageType{Obj: new(attestation_v20210601.AttestationProvidersPrivateEndpointConnection)})
 	result = append(result, &registration.StorageType{Obj: new(authorization_v20200501.ManagementLock)})
@@ -2054,6 +2088,11 @@ func getKnownStorageTypes() []*registration.StorageType {
 			},
 		},
 	})
+	result = append(result, &registration.StorageType{Obj: new(commvault_v20260930.CloudAccount)})
+	result = append(result, &registration.StorageType{Obj: new(commvault_v20260930.CloudAccountsPlan)})
+	result = append(result, &registration.StorageType{Obj: new(commvault_v20260930.CloudAccountsProtectionGroup)})
+	result = append(result, &registration.StorageType{Obj: new(commvault_v20260930.CloudAccountsRoleMapping)})
+	result = append(result, &registration.StorageType{Obj: new(commvault_v20260930.CloudAccountsStorage)})
 	result = append(result, &registration.StorageType{
 		Obj: new(compute_v20220301.VirtualMachinesRunCommand),
 		Indexes: []registration.Index{
@@ -2166,6 +2205,117 @@ func getKnownStorageTypes() []*registration.StorageType {
 		},
 	})
 	result = append(result, &registration.StorageType{Obj: new(confidentialledger_v20260223.Ledger)})
+	result = append(result, &registration.StorageType{
+		Obj: new(confluent_v20240701.Organization),
+		Indexes: []registration.Index{
+			{
+				Key:  ".spec.linkOrganization.token",
+				Func: indexConfluentOrganizationToken,
+			},
+		},
+		Watches: []registration.Watch{
+			{
+				Type: &v1.Secret{},
+				MakeEventHandler: watchSecretsFactory(
+					[]string{
+						".spec.linkOrganization.token",
+					},
+					&confluent_v20240701.OrganizationList{}),
+			},
+		},
+	})
+	result = append(result, &registration.StorageType{Obj: new(confluent_v20240701.OrganizationsEnvironment)})
+	result = append(result, &registration.StorageType{Obj: new(confluent_v20240701.OrganizationsEnvironmentsCluster)})
+	result = append(result, &registration.StorageType{
+		Obj: new(confluent_v20240701.OrganizationsEnvironmentsClustersConnector),
+		Indexes: []registration.Index{
+			{
+				Key:  ".spec.connectorServiceTypeInfo.azureBlobStorageSinkConnector.storageAccountKey",
+				Func: indexConfluentOrganizationsEnvironmentsClustersConnectorAzureBlobStorageSinkStorageAccountKey,
+			},
+			{
+				Key:  ".spec.connectorServiceTypeInfo.azureBlobStorageSourceConnector.storageAccountKey",
+				Func: indexConfluentOrganizationsEnvironmentsClustersConnectorAzureBlobStorageSourceStorageAccountKey,
+			},
+			{
+				Key:  ".spec.connectorServiceTypeInfo.azureCosmosDBSinkConnector.cosmosMasterKey",
+				Func: indexConfluentOrganizationsEnvironmentsClustersConnectorAzureCosmosDBSinkCosmosMasterKey,
+			},
+			{
+				Key:  ".spec.connectorServiceTypeInfo.azureCosmosDBSourceConnector.cosmosMasterKey",
+				Func: indexConfluentOrganizationsEnvironmentsClustersConnectorAzureCosmosDBSourceCosmosMasterKey,
+			},
+			{
+				Key:  ".spec.partnerConnectorInfo.kafkaAzureBlobStorageSink.apiKey",
+				Func: indexConfluentOrganizationsEnvironmentsClustersConnectorKafkaAzureBlobStorageSinkApiKey,
+			},
+			{
+				Key:  ".spec.partnerConnectorInfo.kafkaAzureBlobStorageSink.apiSecret",
+				Func: indexConfluentOrganizationsEnvironmentsClustersConnectorKafkaAzureBlobStorageSinkApiSecret,
+			},
+			{
+				Key:  ".spec.partnerConnectorInfo.kafkaAzureBlobStorageSource.apiKey",
+				Func: indexConfluentOrganizationsEnvironmentsClustersConnectorKafkaAzureBlobStorageSourceApiKey,
+			},
+			{
+				Key:  ".spec.partnerConnectorInfo.kafkaAzureBlobStorageSource.apiSecret",
+				Func: indexConfluentOrganizationsEnvironmentsClustersConnectorKafkaAzureBlobStorageSourceApiSecret,
+			},
+			{
+				Key:  ".spec.partnerConnectorInfo.kafkaAzureCosmosDBSink.apiKey",
+				Func: indexConfluentOrganizationsEnvironmentsClustersConnectorKafkaAzureCosmosDBSinkApiKey,
+			},
+			{
+				Key:  ".spec.partnerConnectorInfo.kafkaAzureCosmosDBSink.apiSecret",
+				Func: indexConfluentOrganizationsEnvironmentsClustersConnectorKafkaAzureCosmosDBSinkApiSecret,
+			},
+			{
+				Key:  ".spec.partnerConnectorInfo.kafkaAzureCosmosDBSource.apiKey",
+				Func: indexConfluentOrganizationsEnvironmentsClustersConnectorKafkaAzureCosmosDBSourceApiKey,
+			},
+			{
+				Key:  ".spec.partnerConnectorInfo.kafkaAzureCosmosDBSource.apiSecret",
+				Func: indexConfluentOrganizationsEnvironmentsClustersConnectorKafkaAzureCosmosDBSourceApiSecret,
+			},
+			{
+				Key:  ".spec.partnerConnectorInfo.kafkaAzureSynapseAnalyticsSink.apiKey",
+				Func: indexConfluentOrganizationsEnvironmentsClustersConnectorKafkaAzureSynapseAnalyticsSinkApiKey,
+			},
+			{
+				Key:  ".spec.partnerConnectorInfo.kafkaAzureSynapseAnalyticsSink.apiSecret",
+				Func: indexConfluentOrganizationsEnvironmentsClustersConnectorKafkaAzureSynapseAnalyticsSinkApiSecret,
+			},
+			{
+				Key:  ".spec.connectorServiceTypeInfo.azureSynapseAnalyticsSinkConnector.synapseSqlPassword",
+				Func: indexConfluentOrganizationsEnvironmentsClustersConnectorSynapseSqlPassword,
+			},
+		},
+		Watches: []registration.Watch{
+			{
+				Type: &v1.Secret{},
+				MakeEventHandler: watchSecretsFactory(
+					[]string{
+						".spec.connectorServiceTypeInfo.azureBlobStorageSinkConnector.storageAccountKey",
+						".spec.connectorServiceTypeInfo.azureBlobStorageSourceConnector.storageAccountKey",
+						".spec.connectorServiceTypeInfo.azureCosmosDBSinkConnector.cosmosMasterKey",
+						".spec.connectorServiceTypeInfo.azureCosmosDBSourceConnector.cosmosMasterKey",
+						".spec.connectorServiceTypeInfo.azureSynapseAnalyticsSinkConnector.synapseSqlPassword",
+						".spec.partnerConnectorInfo.kafkaAzureBlobStorageSink.apiKey",
+						".spec.partnerConnectorInfo.kafkaAzureBlobStorageSink.apiSecret",
+						".spec.partnerConnectorInfo.kafkaAzureBlobStorageSource.apiKey",
+						".spec.partnerConnectorInfo.kafkaAzureBlobStorageSource.apiSecret",
+						".spec.partnerConnectorInfo.kafkaAzureCosmosDBSink.apiKey",
+						".spec.partnerConnectorInfo.kafkaAzureCosmosDBSink.apiSecret",
+						".spec.partnerConnectorInfo.kafkaAzureCosmosDBSource.apiKey",
+						".spec.partnerConnectorInfo.kafkaAzureCosmosDBSource.apiSecret",
+						".spec.partnerConnectorInfo.kafkaAzureSynapseAnalyticsSink.apiKey",
+						".spec.partnerConnectorInfo.kafkaAzureSynapseAnalyticsSink.apiSecret",
+					},
+					&confluent_v20240701.OrganizationsEnvironmentsClustersConnectorList{}),
+			},
+		},
+	})
+	result = append(result, &registration.StorageType{Obj: new(confluent_v20240701.OrganizationsEnvironmentsClustersTopic)})
 	result = append(result, &registration.StorageType{Obj: new(connectedvmwarevsphere_v20231201.Cluster)})
 	result = append(result, &registration.StorageType{Obj: new(connectedvmwarevsphere_v20231201.Datastore)})
 	result = append(result, &registration.StorageType{Obj: new(connectedvmwarevsphere_v20231201.Host)})
@@ -3379,6 +3529,25 @@ func getKnownStorageTypes() []*registration.StorageType {
 		},
 	})
 	result = append(result, &registration.StorageType{Obj: new(dbforpostgresql_v20250801.FlexibleServersPrivateEndpointConnection)})
+	result = append(result, &registration.StorageType{
+		Obj: new(dell_v20250321.Filesystem),
+		Indexes: []registration.Index{
+			{
+				Key:  ".spec.properties.user.email",
+				Func: indexDellFilesystemEmail,
+			},
+		},
+		Watches: []registration.Watch{
+			{
+				Type: &v1.Secret{},
+				MakeEventHandler: watchSecretsFactory(
+					[]string{
+						".spec.properties.user.email",
+					},
+					&dell_v20250321.FilesystemList{}),
+			},
+		},
+	})
 	result = append(result, &registration.StorageType{Obj: new(desktopvirtualization_v20251010.AppAttachPackage)})
 	result = append(result, &registration.StorageType{Obj: new(desktopvirtualization_v20251010.ApplicationGroup)})
 	result = append(result, &registration.StorageType{Obj: new(desktopvirtualization_v20251010.ApplicationGroupsApplication)})
@@ -3954,6 +4123,7 @@ func getKnownStorageTypes() []*registration.StorageType {
 	result = append(result, &registration.StorageType{Obj: new(fileshares_v20260601.FileShare)})
 	result = append(result, &registration.StorageType{Obj: new(fileshares_v20260601.FileSharesFileShareSnapshot)})
 	result = append(result, &registration.StorageType{Obj: new(fileshares_v20260601.FileSharesPrivateEndpointConnection)})
+	result = append(result, &registration.StorageType{Obj: new(github_v20240402.NetworkSetting)})
 	result = append(result, &registration.StorageType{Obj: new(graphservices_v20230413.Account)})
 	result = append(result, &registration.StorageType{
 		Obj: new(guestconfiguration_v20240405.GuestConfigurationAssignment),
@@ -4075,6 +4245,44 @@ func getKnownStorageTypes() []*registration.StorageType {
 	result = append(result, &registration.StorageType{Obj: new(hybridcontainerservice_v20240101.ProvisionedClusterInstancesAgentPool)})
 	result = append(result, &registration.StorageType{Obj: new(hybridcontainerservice_v20240101.ProvisionedClusterInstancesHybridIdentityMetadata)})
 	result = append(result, &registration.StorageType{Obj: new(hybridcontainerservice_v20240101.VirtualNetwork)})
+	result = append(result, &registration.StorageType{
+		Obj: new(informatica_v20251127.Organization),
+		Indexes: []registration.Index{
+			{
+				Key:  ".spec.linkOrganization.token",
+				Func: indexInformaticaOrganizationToken,
+			},
+		},
+		Watches: []registration.Watch{
+			{
+				Type: &v1.Secret{},
+				MakeEventHandler: watchSecretsFactory(
+					[]string{
+						".spec.linkOrganization.token",
+					},
+					&informatica_v20251127.OrganizationList{}),
+			},
+		},
+	})
+	result = append(result, &registration.StorageType{
+		Obj: new(informatica_v20251127.OrganizationsServerlessRuntime),
+		Indexes: []registration.Index{
+			{
+				Key:  ".spec.serverlessRuntimeUserContextProperties.userContextToken",
+				Func: indexInformaticaOrganizationsServerlessRuntimeUserContextToken,
+			},
+		},
+		Watches: []registration.Watch{
+			{
+				Type: &v1.Secret{},
+				MakeEventHandler: watchSecretsFactory(
+					[]string{
+						".spec.serverlessRuntimeUserContextProperties.userContextToken",
+					},
+					&informatica_v20251127.OrganizationsServerlessRuntimeList{}),
+			},
+		},
+	})
 	result = append(result, &registration.StorageType{Obj: new(insights_v20160301.LogProfile)})
 	result = append(result, &registration.StorageType{Obj: new(insights_v20180501p.ComponentsProactiveDetectionConfig)})
 	result = append(result, &registration.StorageType{Obj: new(insights_v20180601p.GuestDiagnosticSetting)})
@@ -4204,6 +4412,7 @@ func getKnownStorageTypes() []*registration.StorageType {
 	result = append(result, &registration.StorageType{Obj: new(kusto_v20250214.ClustersManagedPrivateEndpoint)})
 	result = append(result, &registration.StorageType{Obj: new(kusto_v20250214.ClustersPrivateEndpointConnection)})
 	result = append(result, &registration.StorageType{Obj: new(kusto_v20250214.ClustersSandboxCustomImage)})
+	result = append(result, &registration.StorageType{Obj: new(lambdatest_v20240201.Organization)})
 	result = append(result, &registration.StorageType{Obj: new(loadtestservice_v20221201.LoadTest)})
 	result = append(result, &registration.StorageType{Obj: new(loadtestservice_v20250901.PlaywrightWorkspace)})
 	result = append(result, &registration.StorageType{Obj: new(logic_v20190501.IntegrationAccount)})
@@ -4473,7 +4682,9 @@ func getKnownStorageTypes() []*registration.StorageType {
 	result = append(result, &registration.StorageType{Obj: new(management_v20230401.ManagementGroupsSubscription)})
 	result = append(result, &registration.StorageType{Obj: new(management_v20260801.ServiceGroup)})
 	result = append(result, &registration.StorageType{Obj: new(maps_v20230601.Account)})
+	result = append(result, &registration.StorageType{Obj: new(mongodb_v20250601.Organization)})
 	result = append(result, &registration.StorageType{Obj: new(monitor_v20260401.PipelineGroup)})
+	result = append(result, &registration.StorageType{Obj: new(napster_v20260811.Organization)})
 	result = append(result, &registration.StorageType{
 		Obj: new(netapp_v20260801.NetAppAccount),
 		Indexes: []registration.Index{
@@ -5045,6 +5256,8 @@ func getKnownStorageTypes() []*registration.StorageType {
 	result = append(result, &registration.StorageType{Obj: new(policyinsights_v20241001.PolicyRemediation)})
 	result = append(result, &registration.StorageType{Obj: new(powerbidedicated_v20210101.AutoScaleVCore)})
 	result = append(result, &registration.StorageType{Obj: new(powerbidedicated_v20210101.Capacity)})
+	result = append(result, &registration.StorageType{Obj: new(purestorage_v20241101.Reservation)})
+	result = append(result, &registration.StorageType{Obj: new(purestorage_v20241101.StoragePool)})
 	result = append(result, &registration.StorageType{Obj: new(purview_v20211201.Account)})
 	result = append(result, &registration.StorageType{Obj: new(purview_v20211201.AccountsKafkaConfiguration)})
 	result = append(result, &registration.StorageType{Obj: new(purview_v20211201.AccountsPrivateEndpointConnection)})
@@ -6826,6 +7039,7 @@ func getKnownStorageTypes() []*registration.StorageType {
 	result = append(result, &registration.StorageType{Obj: new(web_v20260715.StaticSitesLinkedBackend)})
 	result = append(result, &registration.StorageType{Obj: new(web_v20260715.StaticSitesPrivateEndpointConnection)})
 	result = append(result, &registration.StorageType{Obj: new(web_v20260715.StaticSitesUserProvidedFunctionApp)})
+	result = append(result, &registration.StorageType{Obj: new(weightsandbiases_v20240918.Instance)})
 	return result
 }
 
@@ -7036,6 +7250,8 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(app_v20260701s.SandboxGroupsVnetConnection)})
 	result = append(result, &registration.KnownType{Obj: new(appconfiguration_v20240601.ConfigurationStoresPrivateEndpointConnection)})
 	result = append(result, &registration.KnownType{Obj: new(appconfiguration_v20240601s.ConfigurationStoresPrivateEndpointConnection)})
+	result = append(result, &registration.KnownType{Obj: new(arize_v20241001.Organization)})
+	result = append(result, &registration.KnownType{Obj: new(arize_v20241001s.Organization)})
 	result = append(result, &registration.KnownType{Obj: new(attestation_v20210601.AttestationProvider)}, &registration.KnownType{Obj: new(attestation_v20210601.AttestationProvidersPrivateEndpointConnection)})
 	result = append(result, &registration.KnownType{Obj: new(attestation_v20210601s.AttestationProvider)}, &registration.KnownType{Obj: new(attestation_v20210601s.AttestationProvidersPrivateEndpointConnection)})
 	result = append(
@@ -7346,6 +7562,20 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(cognitiveservices_v20260901s.AccountsRaiTopic)},
 		&registration.KnownType{Obj: new(cognitiveservices_v20260901s.RaiExternalSafetyProvider)},
 		&registration.KnownType{Obj: new(cognitiveservices_v20260901s.RaiPolicy)})
+	result = append(
+		result,
+		&registration.KnownType{Obj: new(commvault_v20260930.CloudAccount)},
+		&registration.KnownType{Obj: new(commvault_v20260930.CloudAccountsPlan)},
+		&registration.KnownType{Obj: new(commvault_v20260930.CloudAccountsProtectionGroup)},
+		&registration.KnownType{Obj: new(commvault_v20260930.CloudAccountsRoleMapping)},
+		&registration.KnownType{Obj: new(commvault_v20260930.CloudAccountsStorage)})
+	result = append(
+		result,
+		&registration.KnownType{Obj: new(commvault_v20260930s.CloudAccount)},
+		&registration.KnownType{Obj: new(commvault_v20260930s.CloudAccountsPlan)},
+		&registration.KnownType{Obj: new(commvault_v20260930s.CloudAccountsProtectionGroup)},
+		&registration.KnownType{Obj: new(commvault_v20260930s.CloudAccountsRoleMapping)},
+		&registration.KnownType{Obj: new(commvault_v20260930s.CloudAccountsStorage)})
 	result = append(result, &registration.KnownType{Obj: new(compute_v20220301.VirtualMachinesRunCommand)})
 	result = append(result, &registration.KnownType{Obj: new(compute_v20220301s.VirtualMachinesRunCommand)})
 	result = append(
@@ -7402,6 +7632,20 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(compute_v20260401s.VirtualMachinesDiagnosticRunCommand)})
 	result = append(result, &registration.KnownType{Obj: new(confidentialledger_v20260223.Ledger)})
 	result = append(result, &registration.KnownType{Obj: new(confidentialledger_v20260223s.Ledger)})
+	result = append(
+		result,
+		&registration.KnownType{Obj: new(confluent_v20240701.Organization)},
+		&registration.KnownType{Obj: new(confluent_v20240701.OrganizationsEnvironment)},
+		&registration.KnownType{Obj: new(confluent_v20240701.OrganizationsEnvironmentsCluster)},
+		&registration.KnownType{Obj: new(confluent_v20240701.OrganizationsEnvironmentsClustersConnector)},
+		&registration.KnownType{Obj: new(confluent_v20240701.OrganizationsEnvironmentsClustersTopic)})
+	result = append(
+		result,
+		&registration.KnownType{Obj: new(confluent_v20240701s.Organization)},
+		&registration.KnownType{Obj: new(confluent_v20240701s.OrganizationsEnvironment)},
+		&registration.KnownType{Obj: new(confluent_v20240701s.OrganizationsEnvironmentsCluster)},
+		&registration.KnownType{Obj: new(confluent_v20240701s.OrganizationsEnvironmentsClustersConnector)},
+		&registration.KnownType{Obj: new(confluent_v20240701s.OrganizationsEnvironmentsClustersTopic)})
 	result = append(
 		result,
 		&registration.KnownType{Obj: new(connectedvmwarevsphere_v20231201.Cluster)},
@@ -7706,6 +7950,8 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(dbforpostgresql_v20221108s.ServerGroupsv2Role)})
 	result = append(result, &registration.KnownType{Obj: new(dbforpostgresql_v20250801.FlexibleServersPrivateEndpointConnection)})
 	result = append(result, &registration.KnownType{Obj: new(dbforpostgresql_v20250801s.FlexibleServersPrivateEndpointConnection)})
+	result = append(result, &registration.KnownType{Obj: new(dell_v20250321.Filesystem)})
+	result = append(result, &registration.KnownType{Obj: new(dell_v20250321s.Filesystem)})
 	result = append(
 		result,
 		&registration.KnownType{Obj: new(desktopvirtualization_v20251010.AppAttachPackage)},
@@ -8010,6 +8256,8 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(fileshares_v20260601s.FileShare)},
 		&registration.KnownType{Obj: new(fileshares_v20260601s.FileSharesFileShareSnapshot)},
 		&registration.KnownType{Obj: new(fileshares_v20260601s.FileSharesPrivateEndpointConnection)})
+	result = append(result, &registration.KnownType{Obj: new(github_v20240402.NetworkSetting)})
+	result = append(result, &registration.KnownType{Obj: new(github_v20240402s.NetworkSetting)})
 	result = append(result, &registration.KnownType{Obj: new(graphservices_v20230413.Account)})
 	result = append(result, &registration.KnownType{Obj: new(graphservices_v20230413s.Account)})
 	result = append(result, &registration.KnownType{Obj: new(guestconfiguration_v20240405.GuestConfigurationAssignment)})
@@ -8092,6 +8340,8 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(hybridcontainerservice_v20240101s.ProvisionedClusterInstancesAgentPool)},
 		&registration.KnownType{Obj: new(hybridcontainerservice_v20240101s.ProvisionedClusterInstancesHybridIdentityMetadata)},
 		&registration.KnownType{Obj: new(hybridcontainerservice_v20240101s.VirtualNetwork)})
+	result = append(result, &registration.KnownType{Obj: new(informatica_v20251127.Organization)}, &registration.KnownType{Obj: new(informatica_v20251127.OrganizationsServerlessRuntime)})
+	result = append(result, &registration.KnownType{Obj: new(informatica_v20251127s.Organization)}, &registration.KnownType{Obj: new(informatica_v20251127s.OrganizationsServerlessRuntime)})
 	result = append(result, &registration.KnownType{Obj: new(insights_v20160301.LogProfile)})
 	result = append(result, &registration.KnownType{Obj: new(insights_v20160301s.LogProfile)})
 	result = append(result, &registration.KnownType{Obj: new(insights_v20180501p.ComponentsProactiveDetectionConfig)})
@@ -8162,6 +8412,8 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(kusto_v20250214s.ClustersManagedPrivateEndpoint)},
 		&registration.KnownType{Obj: new(kusto_v20250214s.ClustersPrivateEndpointConnection)},
 		&registration.KnownType{Obj: new(kusto_v20250214s.ClustersSandboxCustomImage)})
+	result = append(result, &registration.KnownType{Obj: new(lambdatest_v20240201.Organization)})
+	result = append(result, &registration.KnownType{Obj: new(lambdatest_v20240201s.Organization)})
 	result = append(result, &registration.KnownType{Obj: new(loadtestservice_v20221201.LoadTest)})
 	result = append(result, &registration.KnownType{Obj: new(loadtestservice_v20221201s.LoadTest)})
 	result = append(result, &registration.KnownType{Obj: new(loadtestservice_v20250901.PlaywrightWorkspace)})
@@ -8284,8 +8536,12 @@ func getKnownTypes() []*registration.KnownType {
 	result = append(result, &registration.KnownType{Obj: new(management_v20260801s.ServiceGroup)})
 	result = append(result, &registration.KnownType{Obj: new(maps_v20230601.Account)})
 	result = append(result, &registration.KnownType{Obj: new(maps_v20230601s.Account)})
+	result = append(result, &registration.KnownType{Obj: new(mongodb_v20250601.Organization)})
+	result = append(result, &registration.KnownType{Obj: new(mongodb_v20250601s.Organization)})
 	result = append(result, &registration.KnownType{Obj: new(monitor_v20260401.PipelineGroup)})
 	result = append(result, &registration.KnownType{Obj: new(monitor_v20260401s.PipelineGroup)})
+	result = append(result, &registration.KnownType{Obj: new(napster_v20260811.Organization)})
+	result = append(result, &registration.KnownType{Obj: new(napster_v20260811s.Organization)})
 	result = append(
 		result,
 		&registration.KnownType{Obj: new(netapp_v20260801.NetAppAccount)},
@@ -8604,6 +8860,8 @@ func getKnownTypes() []*registration.KnownType {
 	result = append(result, &registration.KnownType{Obj: new(policyinsights_v20241001s.PolicyAttestation)}, &registration.KnownType{Obj: new(policyinsights_v20241001s.PolicyRemediation)})
 	result = append(result, &registration.KnownType{Obj: new(powerbidedicated_v20210101.AutoScaleVCore)}, &registration.KnownType{Obj: new(powerbidedicated_v20210101.Capacity)})
 	result = append(result, &registration.KnownType{Obj: new(powerbidedicated_v20210101s.AutoScaleVCore)}, &registration.KnownType{Obj: new(powerbidedicated_v20210101s.Capacity)})
+	result = append(result, &registration.KnownType{Obj: new(purestorage_v20241101.Reservation)}, &registration.KnownType{Obj: new(purestorage_v20241101.StoragePool)})
+	result = append(result, &registration.KnownType{Obj: new(purestorage_v20241101s.Reservation)}, &registration.KnownType{Obj: new(purestorage_v20241101s.StoragePool)})
 	result = append(
 		result,
 		&registration.KnownType{Obj: new(purview_v20211201.Account)},
@@ -9310,6 +9568,8 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(web_v20260715s.StaticSitesLinkedBackend)},
 		&registration.KnownType{Obj: new(web_v20260715s.StaticSitesPrivateEndpointConnection)},
 		&registration.KnownType{Obj: new(web_v20260715s.StaticSitesUserProvidedFunctionApp)})
+	result = append(result, &registration.KnownType{Obj: new(weightsandbiases_v20240918.Instance)})
+	result = append(result, &registration.KnownType{Obj: new(weightsandbiases_v20240918s.Instance)})
 	return result
 }
 
@@ -9343,6 +9603,8 @@ func createScheme() *runtime.Scheme {
 	_ = app_v20260701s.AddToScheme(scheme)
 	_ = appconfiguration_v20240601.AddToScheme(scheme)
 	_ = appconfiguration_v20240601s.AddToScheme(scheme)
+	_ = arize_v20241001.AddToScheme(scheme)
+	_ = arize_v20241001s.AddToScheme(scheme)
 	_ = attestation_v20210601.AddToScheme(scheme)
 	_ = attestation_v20210601s.AddToScheme(scheme)
 	_ = authorization_v20200501.AddToScheme(scheme)
@@ -9389,6 +9651,8 @@ func createScheme() *runtime.Scheme {
 	_ = cognitiveservices_v20250601s.AddToScheme(scheme)
 	_ = cognitiveservices_v20260901.AddToScheme(scheme)
 	_ = cognitiveservices_v20260901s.AddToScheme(scheme)
+	_ = commvault_v20260930.AddToScheme(scheme)
+	_ = commvault_v20260930s.AddToScheme(scheme)
 	_ = compute_v20220301.AddToScheme(scheme)
 	_ = compute_v20220301s.AddToScheme(scheme)
 	_ = compute_v20250401.AddToScheme(scheme)
@@ -9401,6 +9665,8 @@ func createScheme() *runtime.Scheme {
 	_ = compute_v20260401s.AddToScheme(scheme)
 	_ = confidentialledger_v20260223.AddToScheme(scheme)
 	_ = confidentialledger_v20260223s.AddToScheme(scheme)
+	_ = confluent_v20240701.AddToScheme(scheme)
+	_ = confluent_v20240701s.AddToScheme(scheme)
 	_ = connectedvmwarevsphere_v20231201.AddToScheme(scheme)
 	_ = connectedvmwarevsphere_v20231201s.AddToScheme(scheme)
 	_ = consumption_v20260601.AddToScheme(scheme)
@@ -9437,6 +9703,8 @@ func createScheme() *runtime.Scheme {
 	_ = dbforpostgresql_v20221108s.AddToScheme(scheme)
 	_ = dbforpostgresql_v20250801.AddToScheme(scheme)
 	_ = dbforpostgresql_v20250801s.AddToScheme(scheme)
+	_ = dell_v20250321.AddToScheme(scheme)
+	_ = dell_v20250321s.AddToScheme(scheme)
 	_ = desktopvirtualization_v20251010.AddToScheme(scheme)
 	_ = desktopvirtualization_v20251010s.AddToScheme(scheme)
 	_ = devcenter_v20250201.AddToScheme(scheme)
@@ -9479,6 +9747,8 @@ func createScheme() *runtime.Scheme {
 	_ = fabric_v20231101s.AddToScheme(scheme)
 	_ = fileshares_v20260601.AddToScheme(scheme)
 	_ = fileshares_v20260601s.AddToScheme(scheme)
+	_ = github_v20240402.AddToScheme(scheme)
+	_ = github_v20240402s.AddToScheme(scheme)
 	_ = graphservices_v20230413.AddToScheme(scheme)
 	_ = graphservices_v20230413s.AddToScheme(scheme)
 	_ = guestconfiguration_v20240405.AddToScheme(scheme)
@@ -9497,6 +9767,8 @@ func createScheme() *runtime.Scheme {
 	_ = hybridconnectivity_v20270101s.AddToScheme(scheme)
 	_ = hybridcontainerservice_v20240101.AddToScheme(scheme)
 	_ = hybridcontainerservice_v20240101s.AddToScheme(scheme)
+	_ = informatica_v20251127.AddToScheme(scheme)
+	_ = informatica_v20251127s.AddToScheme(scheme)
 	_ = insights_v20160301.AddToScheme(scheme)
 	_ = insights_v20160301s.AddToScheme(scheme)
 	_ = insights_v20180501p.AddToScheme(scheme)
@@ -9527,6 +9799,8 @@ func createScheme() *runtime.Scheme {
 	_ = kubernetesruntime_v20240301s.AddToScheme(scheme)
 	_ = kusto_v20250214.AddToScheme(scheme)
 	_ = kusto_v20250214s.AddToScheme(scheme)
+	_ = lambdatest_v20240201.AddToScheme(scheme)
+	_ = lambdatest_v20240201s.AddToScheme(scheme)
 	_ = loadtestservice_v20221201.AddToScheme(scheme)
 	_ = loadtestservice_v20221201s.AddToScheme(scheme)
 	_ = loadtestservice_v20250901.AddToScheme(scheme)
@@ -9547,8 +9821,12 @@ func createScheme() *runtime.Scheme {
 	_ = management_v20260801s.AddToScheme(scheme)
 	_ = maps_v20230601.AddToScheme(scheme)
 	_ = maps_v20230601s.AddToScheme(scheme)
+	_ = mongodb_v20250601.AddToScheme(scheme)
+	_ = mongodb_v20250601s.AddToScheme(scheme)
 	_ = monitor_v20260401.AddToScheme(scheme)
 	_ = monitor_v20260401s.AddToScheme(scheme)
+	_ = napster_v20260811.AddToScheme(scheme)
+	_ = napster_v20260811s.AddToScheme(scheme)
 	_ = netapp_v20260801.AddToScheme(scheme)
 	_ = netapp_v20260801s.AddToScheme(scheme)
 	_ = network_v20180501.AddToScheme(scheme)
@@ -9577,6 +9855,8 @@ func createScheme() *runtime.Scheme {
 	_ = policyinsights_v20241001s.AddToScheme(scheme)
 	_ = powerbidedicated_v20210101.AddToScheme(scheme)
 	_ = powerbidedicated_v20210101s.AddToScheme(scheme)
+	_ = purestorage_v20241101.AddToScheme(scheme)
+	_ = purestorage_v20241101s.AddToScheme(scheme)
 	_ = purview_v20211201.AddToScheme(scheme)
 	_ = purview_v20211201s.AddToScheme(scheme)
 	_ = qumulo_v20260416.AddToScheme(scheme)
@@ -9697,6 +9977,8 @@ func createScheme() *runtime.Scheme {
 	_ = web_v20160601s.AddToScheme(scheme)
 	_ = web_v20260715.AddToScheme(scheme)
 	_ = web_v20260715s.AddToScheme(scheme)
+	_ = weightsandbiases_v20240918.AddToScheme(scheme)
+	_ = weightsandbiases_v20240918s.AddToScheme(scheme)
 	return scheme
 }
 
@@ -9798,6 +10080,7 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &app_customizations.SandboxGroupsVnetConnectionExtension{})
 	result = append(result, &app_customizations.SessionPoolExtension{})
 	result = append(result, &appconfiguration_customizations.ConfigurationStoresPrivateEndpointConnectionExtension{})
+	result = append(result, &arize_customizations.OrganizationExtension{})
 	result = append(result, &attestation_customizations.AttestationProviderExtension{})
 	result = append(result, &attestation_customizations.AttestationProvidersPrivateEndpointConnectionExtension{})
 	result = append(result, &authorization_customizations.AccessReviewHistoryDefinitionExtension{})
@@ -9931,6 +10214,11 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &cognitiveservices_customizations.CommitmentPlansAccountAssociationExtension{})
 	result = append(result, &cognitiveservices_customizations.RaiExternalSafetyProviderExtension{})
 	result = append(result, &cognitiveservices_customizations.RaiPolicyExtension{})
+	result = append(result, &commvault_customizations.CloudAccountExtension{})
+	result = append(result, &commvault_customizations.CloudAccountsPlanExtension{})
+	result = append(result, &commvault_customizations.CloudAccountsProtectionGroupExtension{})
+	result = append(result, &commvault_customizations.CloudAccountsRoleMappingExtension{})
+	result = append(result, &commvault_customizations.CloudAccountsStorageExtension{})
 	result = append(result, &compute_customizations.DiskAccessesPrivateEndpointConnectionExtension{})
 	result = append(result, &compute_customizations.GalleriesApplicationExtension{})
 	result = append(result, &compute_customizations.GalleriesApplicationsVersionExtension{})
@@ -9953,6 +10241,11 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &compute_customizations.VirtualMachinesDiagnosticRunCommandExtension{})
 	result = append(result, &compute_customizations.VirtualMachinesRunCommandExtension{})
 	result = append(result, &confidentialledger_customizations.LedgerExtension{})
+	result = append(result, &confluent_customizations.OrganizationExtension{})
+	result = append(result, &confluent_customizations.OrganizationsEnvironmentExtension{})
+	result = append(result, &confluent_customizations.OrganizationsEnvironmentsClusterExtension{})
+	result = append(result, &confluent_customizations.OrganizationsEnvironmentsClustersConnectorExtension{})
+	result = append(result, &confluent_customizations.OrganizationsEnvironmentsClustersTopicExtension{})
 	result = append(result, &connectedvmwarevsphere_customizations.ClusterExtension{})
 	result = append(result, &connectedvmwarevsphere_customizations.DatastoreExtension{})
 	result = append(result, &connectedvmwarevsphere_customizations.HostExtension{})
@@ -10085,6 +10378,7 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &dbforpostgresql_customizations.ServerGroupsv2NodeConfigurationExtension{})
 	result = append(result, &dbforpostgresql_customizations.ServerGroupsv2PrivateEndpointConnectionExtension{})
 	result = append(result, &dbforpostgresql_customizations.ServerGroupsv2RoleExtension{})
+	result = append(result, &dell_customizations.FilesystemExtension{})
 	result = append(result, &desktopvirtualization_customizations.AppAttachPackageExtension{})
 	result = append(result, &desktopvirtualization_customizations.ApplicationGroupExtension{})
 	result = append(result, &desktopvirtualization_customizations.ApplicationGroupsApplicationExtension{})
@@ -10208,6 +10502,7 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &fileshares_customizations.FileShareExtension{})
 	result = append(result, &fileshares_customizations.FileSharesFileShareSnapshotExtension{})
 	result = append(result, &fileshares_customizations.FileSharesPrivateEndpointConnectionExtension{})
+	result = append(result, &github_customizations.NetworkSettingExtension{})
 	result = append(result, &graphservices_customizations.AccountExtension{})
 	result = append(result, &guestconfiguration_customizations.GuestConfigurationAssignmentExtension{})
 	result = append(result, &hardwaresecuritymodules_customizations.CloudHsmClusterExtension{})
@@ -10240,6 +10535,8 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &hybridcontainerservice_customizations.ProvisionedClusterInstancesAgentPoolExtension{})
 	result = append(result, &hybridcontainerservice_customizations.ProvisionedClusterInstancesHybridIdentityMetadataExtension{})
 	result = append(result, &hybridcontainerservice_customizations.VirtualNetworkExtension{})
+	result = append(result, &informatica_customizations.OrganizationExtension{})
+	result = append(result, &informatica_customizations.OrganizationsServerlessRuntimeExtension{})
 	result = append(result, &insights_customizations.ComponentsLinkedStorageAccountExtension{})
 	result = append(result, &insights_customizations.ComponentsProactiveDetectionConfigExtension{})
 	result = append(result, &insights_customizations.GuestDiagnosticSettingExtension{})
@@ -10269,6 +10566,7 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &kusto_customizations.ClustersManagedPrivateEndpointExtension{})
 	result = append(result, &kusto_customizations.ClustersPrivateEndpointConnectionExtension{})
 	result = append(result, &kusto_customizations.ClustersSandboxCustomImageExtension{})
+	result = append(result, &lambdatest_customizations.OrganizationExtension{})
 	result = append(result, &loadtestservice_customizations.LoadTestExtension{})
 	result = append(result, &loadtestservice_customizations.PlaywrightWorkspaceExtension{})
 	result = append(result, &logic_customizations.IntegrationAccountExtension{})
@@ -10326,7 +10624,9 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &management_customizations.ManagementGroupsSubscriptionExtension{})
 	result = append(result, &management_customizations.ServiceGroupExtension{})
 	result = append(result, &maps_customizations.AccountExtension{})
+	result = append(result, &mongodb_customizations.OrganizationExtension{})
 	result = append(result, &monitor_customizations.PipelineGroupExtension{})
+	result = append(result, &napster_customizations.OrganizationExtension{})
 	result = append(result, &netapp_customizations.NetAppAccountExtension{})
 	result = append(result, &netapp_customizations.NetAppAccountsBackupPolicyExtension{})
 	result = append(result, &netapp_customizations.NetAppAccountsBackupVaultExtension{})
@@ -10473,6 +10773,8 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &policyinsights_customizations.PolicyRemediationExtension{})
 	result = append(result, &powerbidedicated_customizations.AutoScaleVCoreExtension{})
 	result = append(result, &powerbidedicated_customizations.CapacityExtension{})
+	result = append(result, &purestorage_customizations.ReservationExtension{})
+	result = append(result, &purestorage_customizations.StoragePoolExtension{})
 	result = append(result, &purview_customizations.AccountExtension{})
 	result = append(result, &purview_customizations.AccountsKafkaConfigurationExtension{})
 	result = append(result, &purview_customizations.AccountsPrivateEndpointConnectionExtension{})
@@ -10787,6 +11089,7 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &web_customizations.StaticSitesLinkedBackendExtension{})
 	result = append(result, &web_customizations.StaticSitesPrivateEndpointConnectionExtension{})
 	result = append(result, &web_customizations.StaticSitesUserProvidedFunctionAppExtension{})
+	result = append(result, &weightsandbiases_customizations.InstanceExtension{})
 	return result
 }
 
@@ -13073,6 +13376,291 @@ func indexComputeVirtualMachinesRunCommandRunAsPasswordFromSecret(rawObj client.
 	return obj.Spec.RunAsPasswordFromSecret.Index()
 }
 
+// indexConfluentOrganizationToken an index function for confluent_v20240701.Organization .spec.linkOrganization.token
+func indexConfluentOrganizationToken(rawObj client.Object) []string {
+	obj, ok := rawObj.(*confluent_v20240701.Organization)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.LinkOrganization == nil {
+		return nil
+	}
+	if obj.Spec.LinkOrganization.Token == nil {
+		return nil
+	}
+	return obj.Spec.LinkOrganization.Token.Index()
+}
+
+// indexConfluentOrganizationsEnvironmentsClustersConnectorAzureBlobStorageSinkStorageAccountKey an index function for confluent_v20240701.OrganizationsEnvironmentsClustersConnector .spec.connectorServiceTypeInfo.azureBlobStorageSinkConnector.storageAccountKey
+func indexConfluentOrganizationsEnvironmentsClustersConnectorAzureBlobStorageSinkStorageAccountKey(rawObj client.Object) []string {
+	obj, ok := rawObj.(*confluent_v20240701.OrganizationsEnvironmentsClustersConnector)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.ConnectorServiceTypeInfo == nil {
+		return nil
+	}
+	if obj.Spec.ConnectorServiceTypeInfo.AzureBlobStorageSink == nil {
+		return nil
+	}
+	if obj.Spec.ConnectorServiceTypeInfo.AzureBlobStorageSink.StorageAccountKey == nil {
+		return nil
+	}
+	return obj.Spec.ConnectorServiceTypeInfo.AzureBlobStorageSink.StorageAccountKey.Index()
+}
+
+// indexConfluentOrganizationsEnvironmentsClustersConnectorAzureBlobStorageSourceStorageAccountKey an index function for confluent_v20240701.OrganizationsEnvironmentsClustersConnector .spec.connectorServiceTypeInfo.azureBlobStorageSourceConnector.storageAccountKey
+func indexConfluentOrganizationsEnvironmentsClustersConnectorAzureBlobStorageSourceStorageAccountKey(rawObj client.Object) []string {
+	obj, ok := rawObj.(*confluent_v20240701.OrganizationsEnvironmentsClustersConnector)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.ConnectorServiceTypeInfo == nil {
+		return nil
+	}
+	if obj.Spec.ConnectorServiceTypeInfo.AzureBlobStorageSource == nil {
+		return nil
+	}
+	if obj.Spec.ConnectorServiceTypeInfo.AzureBlobStorageSource.StorageAccountKey == nil {
+		return nil
+	}
+	return obj.Spec.ConnectorServiceTypeInfo.AzureBlobStorageSource.StorageAccountKey.Index()
+}
+
+// indexConfluentOrganizationsEnvironmentsClustersConnectorAzureCosmosDBSinkCosmosMasterKey an index function for confluent_v20240701.OrganizationsEnvironmentsClustersConnector .spec.connectorServiceTypeInfo.azureCosmosDBSinkConnector.cosmosMasterKey
+func indexConfluentOrganizationsEnvironmentsClustersConnectorAzureCosmosDBSinkCosmosMasterKey(rawObj client.Object) []string {
+	obj, ok := rawObj.(*confluent_v20240701.OrganizationsEnvironmentsClustersConnector)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.ConnectorServiceTypeInfo == nil {
+		return nil
+	}
+	if obj.Spec.ConnectorServiceTypeInfo.AzureCosmosDBSink == nil {
+		return nil
+	}
+	if obj.Spec.ConnectorServiceTypeInfo.AzureCosmosDBSink.CosmosMasterKey == nil {
+		return nil
+	}
+	return obj.Spec.ConnectorServiceTypeInfo.AzureCosmosDBSink.CosmosMasterKey.Index()
+}
+
+// indexConfluentOrganizationsEnvironmentsClustersConnectorAzureCosmosDBSourceCosmosMasterKey an index function for confluent_v20240701.OrganizationsEnvironmentsClustersConnector .spec.connectorServiceTypeInfo.azureCosmosDBSourceConnector.cosmosMasterKey
+func indexConfluentOrganizationsEnvironmentsClustersConnectorAzureCosmosDBSourceCosmosMasterKey(rawObj client.Object) []string {
+	obj, ok := rawObj.(*confluent_v20240701.OrganizationsEnvironmentsClustersConnector)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.ConnectorServiceTypeInfo == nil {
+		return nil
+	}
+	if obj.Spec.ConnectorServiceTypeInfo.AzureCosmosDBSource == nil {
+		return nil
+	}
+	if obj.Spec.ConnectorServiceTypeInfo.AzureCosmosDBSource.CosmosMasterKey == nil {
+		return nil
+	}
+	return obj.Spec.ConnectorServiceTypeInfo.AzureCosmosDBSource.CosmosMasterKey.Index()
+}
+
+// indexConfluentOrganizationsEnvironmentsClustersConnectorKafkaAzureBlobStorageSinkApiKey an index function for confluent_v20240701.OrganizationsEnvironmentsClustersConnector .spec.partnerConnectorInfo.kafkaAzureBlobStorageSink.apiKey
+func indexConfluentOrganizationsEnvironmentsClustersConnectorKafkaAzureBlobStorageSinkApiKey(rawObj client.Object) []string {
+	obj, ok := rawObj.(*confluent_v20240701.OrganizationsEnvironmentsClustersConnector)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.PartnerConnectorInfo == nil {
+		return nil
+	}
+	if obj.Spec.PartnerConnectorInfo.KafkaAzureBlobStorageSink == nil {
+		return nil
+	}
+	if obj.Spec.PartnerConnectorInfo.KafkaAzureBlobStorageSink.ApiKey == nil {
+		return nil
+	}
+	return obj.Spec.PartnerConnectorInfo.KafkaAzureBlobStorageSink.ApiKey.Index()
+}
+
+// indexConfluentOrganizationsEnvironmentsClustersConnectorKafkaAzureBlobStorageSinkApiSecret an index function for confluent_v20240701.OrganizationsEnvironmentsClustersConnector .spec.partnerConnectorInfo.kafkaAzureBlobStorageSink.apiSecret
+func indexConfluentOrganizationsEnvironmentsClustersConnectorKafkaAzureBlobStorageSinkApiSecret(rawObj client.Object) []string {
+	obj, ok := rawObj.(*confluent_v20240701.OrganizationsEnvironmentsClustersConnector)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.PartnerConnectorInfo == nil {
+		return nil
+	}
+	if obj.Spec.PartnerConnectorInfo.KafkaAzureBlobStorageSink == nil {
+		return nil
+	}
+	if obj.Spec.PartnerConnectorInfo.KafkaAzureBlobStorageSink.ApiSecret == nil {
+		return nil
+	}
+	return obj.Spec.PartnerConnectorInfo.KafkaAzureBlobStorageSink.ApiSecret.Index()
+}
+
+// indexConfluentOrganizationsEnvironmentsClustersConnectorKafkaAzureBlobStorageSourceApiKey an index function for confluent_v20240701.OrganizationsEnvironmentsClustersConnector .spec.partnerConnectorInfo.kafkaAzureBlobStorageSource.apiKey
+func indexConfluentOrganizationsEnvironmentsClustersConnectorKafkaAzureBlobStorageSourceApiKey(rawObj client.Object) []string {
+	obj, ok := rawObj.(*confluent_v20240701.OrganizationsEnvironmentsClustersConnector)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.PartnerConnectorInfo == nil {
+		return nil
+	}
+	if obj.Spec.PartnerConnectorInfo.KafkaAzureBlobStorageSource == nil {
+		return nil
+	}
+	if obj.Spec.PartnerConnectorInfo.KafkaAzureBlobStorageSource.ApiKey == nil {
+		return nil
+	}
+	return obj.Spec.PartnerConnectorInfo.KafkaAzureBlobStorageSource.ApiKey.Index()
+}
+
+// indexConfluentOrganizationsEnvironmentsClustersConnectorKafkaAzureBlobStorageSourceApiSecret an index function for confluent_v20240701.OrganizationsEnvironmentsClustersConnector .spec.partnerConnectorInfo.kafkaAzureBlobStorageSource.apiSecret
+func indexConfluentOrganizationsEnvironmentsClustersConnectorKafkaAzureBlobStorageSourceApiSecret(rawObj client.Object) []string {
+	obj, ok := rawObj.(*confluent_v20240701.OrganizationsEnvironmentsClustersConnector)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.PartnerConnectorInfo == nil {
+		return nil
+	}
+	if obj.Spec.PartnerConnectorInfo.KafkaAzureBlobStorageSource == nil {
+		return nil
+	}
+	if obj.Spec.PartnerConnectorInfo.KafkaAzureBlobStorageSource.ApiSecret == nil {
+		return nil
+	}
+	return obj.Spec.PartnerConnectorInfo.KafkaAzureBlobStorageSource.ApiSecret.Index()
+}
+
+// indexConfluentOrganizationsEnvironmentsClustersConnectorKafkaAzureCosmosDBSinkApiKey an index function for confluent_v20240701.OrganizationsEnvironmentsClustersConnector .spec.partnerConnectorInfo.kafkaAzureCosmosDBSink.apiKey
+func indexConfluentOrganizationsEnvironmentsClustersConnectorKafkaAzureCosmosDBSinkApiKey(rawObj client.Object) []string {
+	obj, ok := rawObj.(*confluent_v20240701.OrganizationsEnvironmentsClustersConnector)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.PartnerConnectorInfo == nil {
+		return nil
+	}
+	if obj.Spec.PartnerConnectorInfo.KafkaAzureCosmosDBSink == nil {
+		return nil
+	}
+	if obj.Spec.PartnerConnectorInfo.KafkaAzureCosmosDBSink.ApiKey == nil {
+		return nil
+	}
+	return obj.Spec.PartnerConnectorInfo.KafkaAzureCosmosDBSink.ApiKey.Index()
+}
+
+// indexConfluentOrganizationsEnvironmentsClustersConnectorKafkaAzureCosmosDBSinkApiSecret an index function for confluent_v20240701.OrganizationsEnvironmentsClustersConnector .spec.partnerConnectorInfo.kafkaAzureCosmosDBSink.apiSecret
+func indexConfluentOrganizationsEnvironmentsClustersConnectorKafkaAzureCosmosDBSinkApiSecret(rawObj client.Object) []string {
+	obj, ok := rawObj.(*confluent_v20240701.OrganizationsEnvironmentsClustersConnector)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.PartnerConnectorInfo == nil {
+		return nil
+	}
+	if obj.Spec.PartnerConnectorInfo.KafkaAzureCosmosDBSink == nil {
+		return nil
+	}
+	if obj.Spec.PartnerConnectorInfo.KafkaAzureCosmosDBSink.ApiSecret == nil {
+		return nil
+	}
+	return obj.Spec.PartnerConnectorInfo.KafkaAzureCosmosDBSink.ApiSecret.Index()
+}
+
+// indexConfluentOrganizationsEnvironmentsClustersConnectorKafkaAzureCosmosDBSourceApiKey an index function for confluent_v20240701.OrganizationsEnvironmentsClustersConnector .spec.partnerConnectorInfo.kafkaAzureCosmosDBSource.apiKey
+func indexConfluentOrganizationsEnvironmentsClustersConnectorKafkaAzureCosmosDBSourceApiKey(rawObj client.Object) []string {
+	obj, ok := rawObj.(*confluent_v20240701.OrganizationsEnvironmentsClustersConnector)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.PartnerConnectorInfo == nil {
+		return nil
+	}
+	if obj.Spec.PartnerConnectorInfo.KafkaAzureCosmosDBSource == nil {
+		return nil
+	}
+	if obj.Spec.PartnerConnectorInfo.KafkaAzureCosmosDBSource.ApiKey == nil {
+		return nil
+	}
+	return obj.Spec.PartnerConnectorInfo.KafkaAzureCosmosDBSource.ApiKey.Index()
+}
+
+// indexConfluentOrganizationsEnvironmentsClustersConnectorKafkaAzureCosmosDBSourceApiSecret an index function for confluent_v20240701.OrganizationsEnvironmentsClustersConnector .spec.partnerConnectorInfo.kafkaAzureCosmosDBSource.apiSecret
+func indexConfluentOrganizationsEnvironmentsClustersConnectorKafkaAzureCosmosDBSourceApiSecret(rawObj client.Object) []string {
+	obj, ok := rawObj.(*confluent_v20240701.OrganizationsEnvironmentsClustersConnector)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.PartnerConnectorInfo == nil {
+		return nil
+	}
+	if obj.Spec.PartnerConnectorInfo.KafkaAzureCosmosDBSource == nil {
+		return nil
+	}
+	if obj.Spec.PartnerConnectorInfo.KafkaAzureCosmosDBSource.ApiSecret == nil {
+		return nil
+	}
+	return obj.Spec.PartnerConnectorInfo.KafkaAzureCosmosDBSource.ApiSecret.Index()
+}
+
+// indexConfluentOrganizationsEnvironmentsClustersConnectorKafkaAzureSynapseAnalyticsSinkApiKey an index function for confluent_v20240701.OrganizationsEnvironmentsClustersConnector .spec.partnerConnectorInfo.kafkaAzureSynapseAnalyticsSink.apiKey
+func indexConfluentOrganizationsEnvironmentsClustersConnectorKafkaAzureSynapseAnalyticsSinkApiKey(rawObj client.Object) []string {
+	obj, ok := rawObj.(*confluent_v20240701.OrganizationsEnvironmentsClustersConnector)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.PartnerConnectorInfo == nil {
+		return nil
+	}
+	if obj.Spec.PartnerConnectorInfo.KafkaAzureSynapseAnalyticsSink == nil {
+		return nil
+	}
+	if obj.Spec.PartnerConnectorInfo.KafkaAzureSynapseAnalyticsSink.ApiKey == nil {
+		return nil
+	}
+	return obj.Spec.PartnerConnectorInfo.KafkaAzureSynapseAnalyticsSink.ApiKey.Index()
+}
+
+// indexConfluentOrganizationsEnvironmentsClustersConnectorKafkaAzureSynapseAnalyticsSinkApiSecret an index function for confluent_v20240701.OrganizationsEnvironmentsClustersConnector .spec.partnerConnectorInfo.kafkaAzureSynapseAnalyticsSink.apiSecret
+func indexConfluentOrganizationsEnvironmentsClustersConnectorKafkaAzureSynapseAnalyticsSinkApiSecret(rawObj client.Object) []string {
+	obj, ok := rawObj.(*confluent_v20240701.OrganizationsEnvironmentsClustersConnector)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.PartnerConnectorInfo == nil {
+		return nil
+	}
+	if obj.Spec.PartnerConnectorInfo.KafkaAzureSynapseAnalyticsSink == nil {
+		return nil
+	}
+	if obj.Spec.PartnerConnectorInfo.KafkaAzureSynapseAnalyticsSink.ApiSecret == nil {
+		return nil
+	}
+	return obj.Spec.PartnerConnectorInfo.KafkaAzureSynapseAnalyticsSink.ApiSecret.Index()
+}
+
+// indexConfluentOrganizationsEnvironmentsClustersConnectorSynapseSqlPassword an index function for confluent_v20240701.OrganizationsEnvironmentsClustersConnector .spec.connectorServiceTypeInfo.azureSynapseAnalyticsSinkConnector.synapseSqlPassword
+func indexConfluentOrganizationsEnvironmentsClustersConnectorSynapseSqlPassword(rawObj client.Object) []string {
+	obj, ok := rawObj.(*confluent_v20240701.OrganizationsEnvironmentsClustersConnector)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.ConnectorServiceTypeInfo == nil {
+		return nil
+	}
+	if obj.Spec.ConnectorServiceTypeInfo.AzureSynapseAnalyticsSink == nil {
+		return nil
+	}
+	if obj.Spec.ConnectorServiceTypeInfo.AzureSynapseAnalyticsSink.SynapseSqlPassword == nil {
+		return nil
+	}
+	return obj.Spec.ConnectorServiceTypeInfo.AzureSynapseAnalyticsSink.SynapseSqlPassword.Index()
+}
+
 // indexConnectedvmwarevsphereVCenterPassword an index function for connectedvmwarevsphere_v20231201.VCenter .spec.credentials.password
 func indexConnectedvmwarevsphereVCenterPassword(rawObj client.Object) []string {
 	obj, ok := rawObj.(*connectedvmwarevsphere_v20231201.VCenter)
@@ -15297,6 +15885,24 @@ func indexDbforpostgresqlServerGroupsv2RolePassword(rawObj client.Object) []stri
 	return obj.Spec.Password.Index()
 }
 
+// indexDellFilesystemEmail an index function for dell_v20250321.Filesystem .spec.properties.user.email
+func indexDellFilesystemEmail(rawObj client.Object) []string {
+	obj, ok := rawObj.(*dell_v20250321.Filesystem)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.User == nil {
+		return nil
+	}
+	if obj.Spec.Properties.User.Email == nil {
+		return nil
+	}
+	return obj.Spec.Properties.User.Email.Index()
+}
+
 // indexDevcenterNetworkConnectionDomainPassword an index function for devcenter_v20250201.NetworkConnection .spec.domainPassword
 func indexDevcenterNetworkConnectionDomainPassword(rawObj client.Object) []string {
 	obj, ok := rawObj.(*devcenter_v20250201.NetworkConnection)
@@ -16206,6 +16812,36 @@ func indexHybridcomputeMachinesRunCommandScriptUriFromSecret(rawObj client.Objec
 		return nil
 	}
 	return obj.Spec.Source.ScriptUriFromSecret.Index()
+}
+
+// indexInformaticaOrganizationToken an index function for informatica_v20251127.Organization .spec.linkOrganization.token
+func indexInformaticaOrganizationToken(rawObj client.Object) []string {
+	obj, ok := rawObj.(*informatica_v20251127.Organization)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.LinkOrganization == nil {
+		return nil
+	}
+	if obj.Spec.LinkOrganization.Token == nil {
+		return nil
+	}
+	return obj.Spec.LinkOrganization.Token.Index()
+}
+
+// indexInformaticaOrganizationsServerlessRuntimeUserContextToken an index function for informatica_v20251127.OrganizationsServerlessRuntime .spec.serverlessRuntimeUserContextProperties.userContextToken
+func indexInformaticaOrganizationsServerlessRuntimeUserContextToken(rawObj client.Object) []string {
+	obj, ok := rawObj.(*informatica_v20251127.OrganizationsServerlessRuntime)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.ServerlessRuntimeUserContextProperties == nil {
+		return nil
+	}
+	if obj.Spec.ServerlessRuntimeUserContextProperties.UserContextToken == nil {
+		return nil
+	}
+	return obj.Spec.ServerlessRuntimeUserContextProperties.UserContextToken.Index()
 }
 
 // indexKeyvaultManagedHSMTenantIdFromConfig an index function for keyvault_v20260515.ManagedHSM .spec.properties.tenantIdFromConfig

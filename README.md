@@ -180,6 +180,17 @@ Not affiliated with or endorsed by Microsoft.
 | `azureactivedirectory.azure.hfl.dev/v20210401` `B2CDirectory`, `GuestUsage` | Azure AD B2C directories and External ID billing links. Owned by ASO's `ResourceGroup`; generated. Microsoft sells B2C to existing customers only, since 2025-05-01 | ASO has none: not released, on `main` or in an open pull request (2026-12-23); not live-tested |
 | `connectedvmwarevsphere.azure.hfl.dev/v20231201` `VCenter`, `Cluster`, `Host`, `Datastore`, `ResourcePool`, `VirtualNetwork`, `VirtualMachineTemplate`, `VirtualMachineInstance`, `VirtualMachineInstancesGuestAgent` | Azure Arc-enabled VMware vSphere. Owned by ASO's `ResourceGroup`; an instance is an extension resource of our `Machine`; generated. Passwords come from Secrets and are in no status | ASO has none: not released, on `main` or in an open pull request (2026-12-23); not live-tested |
 | `kubernetesruntime.azure.hfl.dev/v20240301` `BgpPeer`, `LoadBalancer`, `Service`, `StorageClass` | Networking and storage of Azure Arc-enabled Kubernetes clusters: extension resources of our `ConnectedCluster`; generated. Storage credentials come from Secrets and are in no status | ASO has none: not released, on `main` or in an open pull request (2026-12-23); not live-tested |
+| `confluent.azure.hfl.dev/v20240701` `Organization`, `OrganizationsEnvironment`, `OrganizationsEnvironmentsCluster`, `OrganizationsEnvironmentsClustersConnector`, `OrganizationsEnvironmentsClustersTopic` | Apache Kafka on Confluent Cloud. Owned by ASO's `ResourceGroup` or our `Organization` and what is under it; generated. Credentials come from Secrets and are in no status | ASO has none: not released, on `main` or in an open pull request (2026-12-23); not live-tested |
+| `commvault.azure.hfl.dev/v20260930` `CloudAccount`, `CloudAccountsPlan`, `CloudAccountsStorage`, `CloudAccountsProtectionGroup`, `CloudAccountsRoleMapping` | Commvault Cloud backup. Owned by ASO's `ResourceGroup` or our `CloudAccount`; generated | ASO has none: not released, on `main` or in an open pull request (2026-12-23); not live-tested |
+| `informatica.azure.hfl.dev/v20251127` `Organization`, `OrganizationsServerlessRuntime` | Informatica Intelligent Data Management Cloud. Owned by ASO's `ResourceGroup` or our `Organization`; generated | ASO has none: not released, on `main` or in an open pull request (2026-12-23); not live-tested |
+| `purestorage.azure.hfl.dev/v20241101` `Reservation`, `StoragePool` | Pure Storage Cloud. Owned by ASO's `ResourceGroup`; generated | ASO has none: not released, on `main` or in an open pull request (2026-12-23); not live-tested |
+| `mongodb.azure.hfl.dev/v20250601` `Organization` | MongoDB Atlas organizations. Owned by ASO's `ResourceGroup`; generated. What is in an organization is declared through MongoDB's own API | ASO has none: not released, on `main` or in an open pull request (2026-12-23); not live-tested |
+| `dell.azure.hfl.dev/v20250321` `Filesystem` | Dell PowerScale file systems. Owned by ASO's `ResourceGroup`; generated | ASO has none: not released, on `main` or in an open pull request (2026-12-23); not live-tested |
+| `arize.azure.hfl.dev/v20241001` `Organization` | Arize AX organizations. Owned by ASO's `ResourceGroup`; generated | ASO has none: not released, on `main` or in an open pull request (2026-12-23); not live-tested |
+| `lambdatest.azure.hfl.dev/v20240201` `Organization` | LambdaTest HyperExecute organizations. Owned by ASO's `ResourceGroup`; generated | ASO has none: not released, on `main` or in an open pull request (2026-12-23); not live-tested |
+| `weightsandbiases.azure.hfl.dev/v20240918` `Instance` | Weights & Biases. Owned by ASO's `ResourceGroup`; generated | ASO has none: not released, on `main` or in an open pull request (2026-12-23); not live-tested |
+| `napster.azure.hfl.dev/v20260811` `Organization` | Napster Companion API organizations. Owned by ASO's `ResourceGroup`; generated | ASO has none: not released, on `main` or in an open pull request (2026-12-23); not live-tested |
+| `github.azure.hfl.dev/v20240402` `NetworkSetting` | Azure private networking for GitHub-hosted runners. Owned by ASO's `ResourceGroup`; generated | ASO has none: not released, on `main` or in an open pull request (2026-12-23); not live-tested |
 | `network.azure.hfl.dev/v20260301` `CustomIpPrefix`, `DscpConfiguration`, `IpAllocation`, `VirtualNetworkAppliance`, `ServiceGateway`, `InterconnectGroup` | Ranges of your own public addresses, QoS markings, address allocations, virtual network appliances, service gateways and interconnect groups. Owned by ASO's `ResourceGroup`; generated | ASO has none: not released, on `main` or in an open pull request (2026-12-23); not live-tested |
 | `costmanagement.azure.hfl.dev/v20260601` `MarkupRule`, `CostAllocationRule` | Billing markup and cost allocation rules, owned by a billing profile or a billing account by ARM ID (`owner.armId`); generated | ASO has none: not released, on `main` or in an open pull request (2026-12-23); not live-tested |
 | `storagesync.azure.hfl.dev/v20251201` `StorageSyncService`, `StorageSyncServicesPrivateEndpointConnection`, `StorageSyncServicesSyncGroup`, `StorageSyncServicesSyncGroupsCloudEndpoint`, `StorageSyncServicesSyncGroupsServerEndpoint` | Azure File Sync. Owned by ASO's `ResourceGroup`, our `StorageSyncService` or our `StorageSyncServicesSyncGroup`; generated. A server registers itself through its agent | ASO has none: not released, on `main` or in an open pull request (2026-12-23); not live-tested |
@@ -191,7 +202,7 @@ Not affiliated with or endorsed by Microsoft.
 <!-- coverage:start -->
 ![Azure coverage by attributes and by resources: official, ours beyond official, uncovered](docs/coverage/bars/_total.svg)
 
-Of the 32,589 writable attributes of the 2,424 ARM resources in the Azure REST API specs, ASO v2 covers 16.6% and our kinds cover a further 31.9%; 51.6% are in neither. Blue is ASO, green is what only we cover, grey is what neither does. Each field counts once: a definition used in several places (a subnet is in its virtual network's body and is its own resource) is counted by the definition and field, 32,589 attributes in all, where counting every path gives 43,369 ([how](docs/coverage/README.md#distinct-attributes)). The total hides what matters, so the resources are in four categories, by how much a platform team needs them (foundation: management groups, subscriptions, policy, RBAC, networking, Key Vault, identities, Log Analytics, up to a managed AKS cluster; security-adjacent: Defender, Sentinel, WAF, DDoS; application; other), and the services in three tiers ([`priority.csv`](docs/coverage/priority.csv)). The gaps in the first two, ranked, are the work queue: [`foundation.md`](docs/coverage/foundation.md).
+Of the 32,589 writable attributes of the 2,424 ARM resources in the Azure REST API specs, ASO v2 covers 16.6% and our kinds cover a further 33.0%; 50.4% are in neither. Blue is ASO, green is what only we cover, grey is what neither does. Each field counts once: a definition used in several places (a subnet is in its virtual network's body and is its own resource) is counted by the definition and field, 32,589 attributes in all, where counting every path gives 43,369 ([how](docs/coverage/README.md#distinct-attributes)). The total hides what matters, so the resources are in four categories, by how much a platform team needs them (foundation: management groups, subscriptions, policy, RBAC, networking, Key Vault, identities, Log Analytics, up to a managed AKS cluster; security-adjacent: Defender, Sentinel, WAF, DDoS; application; other), and the services in three tiers ([`priority.csv`](docs/coverage/priority.csv)). The gaps in the first two, ranked, are the work queue: [`foundation.md`](docs/coverage/foundation.md).
 
 The purple bar is Terraform's `azurerm` provider beside them, an estimate: the share of the same attributes that a writable attribute of a mapped Terraform resource matches by the lenient rule (L2, 8.2% overall), with the strict rule (L1, 7.2%) as its tick; the method and its error are in the catalog's ["Method and error"](https://github.com/highfivelabs/krm-packages/blob/13064af34996c47f1a5498bb17aca16194c4574e/docs/terraform-leverage.md#method-and-error), the data in [`inputs/terraform/`](docs/coverage/inputs/terraform/), pinned at krm-packages `13064af34996`. `azapi` is not a bar: it takes any ARM type with a free-form body, so it covers everything by construction and no attribute as a typed schema.
 
@@ -202,7 +213,7 @@ The purple bar is Terraform's `azurerm` provider beside them, an estimate: the s
 | platform-foundation | 18 | 246 | 47.3% | 43.5% | 9.2% | ~18.7% |
 | security-adjacent | 7 | 93 | 9.0% | 83.8% | 7.2% | ~11.1% |
 | application | 35 | 823 | 38.3% | 39.7% | 21.9% | ~11.3% |
-| other | 230 | 1,262 | 0.6% | 23.1% | 76.3% | ~3.9% |
+| other | 230 | 1,262 | 0.6% | 25.1% | 74.3% | ~3.9% |
 
 ![Coverage by tier](docs/coverage/bars/_tiers.svg)
 
@@ -210,7 +221,7 @@ The purple bar is Terraform's `azurerm` provider beside them, an estimate: the s
 | --- | ---: | ---: | ---: | ---: | ---: |
 | 1 | 17 | 45.4% | 38.2% | 16.4% | ~13.8% |
 | 2 | 18 | 32.6% | 50.9% | 16.5% | ~8.2% |
-| 3 | 245 | 6.7% | 25.6% | 67.8% | ~6.6% |
+| 3 | 245 | 6.7% | 27.2% | 66.1% | ~6.6% |
 
 By service, tier first and then attributes covered (every tier 1 and 2 service, and any other with coverage; the category is the service's default, some resources differ); method, caveats and the data (service, resource and attribute level) are in [`docs/coverage/`](docs/coverage/README.md), all services in [`services.csv`](docs/coverage/services.csv).
 
@@ -259,7 +270,7 @@ By service, tier first and then attributes covered (every tier 1 and 2 service, 
 
 </details>
 
-<details><summary>Tier 3: 93 services</summary>
+<details><summary>Tier 3: 104 services</summary>
 
 | Tier | Service | Category | Coverage | Official | Ours beyond | Uncovered | Attributes | Paths | Terraform (estimate) |
 | ---: | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -300,9 +311,12 @@ By service, tier first and then attributes covered (every tier 1 and 2 service, 
 | 3 | `Microsoft.Databricks` | other | ![Microsoft.Databricks](docs/coverage/bars/Microsoft.Databricks.svg) | 0.0% | 92.9% | 7.1% | 85 | 85 | ~12.9% |
 | 3 | `Microsoft.VirtualMachineImages` | other | ![Microsoft.VirtualMachineImages](docs/coverage/bars/Microsoft.VirtualMachineImages.svg) | 0.0% | 100.0% | 0.0% | 76 | 76 | ~0.0% |
 | 3 | `Microsoft.StreamAnalytics` | other | ![Microsoft.StreamAnalytics](docs/coverage/bars/Microsoft.StreamAnalytics.svg) | 0.0% | 97.4% | 2.6% | 76 | 122 | ~5.7% |
+| 3 | `Microsoft.Confluent` | other | ![Microsoft.Confluent](docs/coverage/bars/Microsoft.Confluent.svg) | 0.0% | 73.7% | 26.3% | 99 | 104 | ~0.0% |
 | 3 | `Microsoft.HybridContainerService` | other | ![Microsoft.HybridContainerService](docs/coverage/bars/Microsoft.HybridContainerService.svg) | 0.0% | 91.2% | 8.8% | 80 | 80 | ~0.0% |
 | 3 | `Microsoft.StorageMover` | other | ![Microsoft.StorageMover](docs/coverage/bars/Microsoft.StorageMover.svg) | 0.0% | 98.5% | 1.5% | 65 | 65 | ~6.2% |
+| 3 | `Commvault.ContentStore` | other | ![Commvault.ContentStore](docs/coverage/bars/Commvault.ContentStore.svg) | 0.0% | 100.0% | 0.0% | 62 | 66 | ~0.0% |
 | 3 | `Microsoft.HealthcareApis` | other | ![Microsoft.HealthcareApis](docs/coverage/bars/Microsoft.HealthcareApis.svg) | 0.0% | 64.5% | 35.5% | 93 | 101 | ~11.9% |
+| 3 | `Informatica.DataManagement` | other | ![Informatica.DataManagement](docs/coverage/bars/Informatica.DataManagement.svg) | 0.0% | 100.0% | 0.0% | 59 | 65 | ~0.0% |
 | 3 | `Microsoft.Solutions` | other | ![Microsoft.Solutions](docs/coverage/bars/Microsoft.Solutions.svg) | 0.0% | 100.0% | 0.0% | 58 | 64 | ~14.1% |
 | 3 | `Microsoft.DevOpsInfrastructure` | other | ![Microsoft.DevOpsInfrastructure](docs/coverage/bars/Microsoft.DevOpsInfrastructure.svg) | 0.0% | 98.1% | 1.9% | 52 | 52 | ~0.0% |
 | 3 | `Microsoft.Dashboard` | other | ![Microsoft.Dashboard](docs/coverage/bars/Microsoft.Dashboard.svg) | 0.0% | 94.0% | 6.0% | 50 | 50 | ~40.0% |
@@ -317,16 +331,23 @@ By service, tier first and then attributes covered (every tier 1 and 2 service, 
 | 3 | `Microsoft.ElasticSan` | other | ![Microsoft.ElasticSan](docs/coverage/bars/Microsoft.ElasticSan.svg) | 0.0% | 97.0% | 3.0% | 33 | 33 | ~12.1% |
 | 3 | `Nginx.NginxPlus` | other | ![Nginx.NginxPlus](docs/coverage/bars/Nginx.NginxPlus.svg) | 0.0% | 84.2% | 15.8% | 38 | 38 | ~31.6% |
 | 3 | `Microsoft.KubernetesRuntime` | other | ![Microsoft.KubernetesRuntime](docs/coverage/bars/Microsoft.KubernetesRuntime.svg) | 0.0% | 96.8% | 3.2% | 31 | 31 | ~0.0% |
+| 3 | `PureStorage.Block` | other | ![PureStorage.Block](docs/coverage/bars/PureStorage.Block.svg) | 0.0% | 100.0% | 0.0% | 30 | 30 | ~0.0% |
 | 3 | `Microsoft.DatabaseWatcher` | other | ![Microsoft.DatabaseWatcher](docs/coverage/bars/Microsoft.DatabaseWatcher.svg) | 84.8% | 0.0% | 15.2% | 33 | 33 | ~0.0% |
+| 3 | `Dell.Storage` | other | ![Dell.Storage](docs/coverage/bars/Dell.Storage.svg) | 0.0% | 100.0% | 0.0% | 27 | 27 | ~0.0% |
 | 3 | `Microsoft.Kubernetes` | other | ![Microsoft.Kubernetes](docs/coverage/bars/Microsoft.Kubernetes.svg) | 0.0% | 89.3% | 10.7% | 28 | 28 | ~0.0% |
 | 3 | `Microsoft.StorageSync` | other | ![Microsoft.StorageSync](docs/coverage/bars/Microsoft.StorageSync.svg) | 0.0% | 65.8% | 34.2% | 38 | 38 | ~23.7% |
 | 3 | `Microsoft.ServiceNetworking` | other | ![Microsoft.ServiceNetworking](docs/coverage/bars/Microsoft.ServiceNetworking.svg) | 0.0% | 100.0% | 0.0% | 24 | 24 | ~0.0% |
+| 3 | `Microsoft.WeightsAndBiases` | other | ![Microsoft.WeightsAndBiases](docs/coverage/bars/Microsoft.WeightsAndBiases.svg) | 0.0% | 100.0% | 0.0% | 23 | 23 | ~0.0% |
+| 3 | `Napster.CompanionAPI` | other | ![Napster.CompanionAPI](docs/coverage/bars/Napster.CompanionAPI.svg) | 0.0% | 100.0% | 0.0% | 23 | 23 | ~0.0% |
+| 3 | `ArizeAi.ObservabilityEval` | other | ![ArizeAi.ObservabilityEval](docs/coverage/bars/ArizeAi.ObservabilityEval.svg) | 0.0% | 100.0% | 0.0% | 22 | 22 | ~0.0% |
+| 3 | `LambdaTest.HyperExecute` | other | ![LambdaTest.HyperExecute](docs/coverage/bars/LambdaTest.HyperExecute.svg) | 0.0% | 100.0% | 0.0% | 22 | 22 | ~0.0% |
 | 3 | `Microsoft.Chaos` | other | ![Microsoft.Chaos](docs/coverage/bars/Microsoft.Chaos.svg) | 0.0% | 84.6% | 15.4% | 26 | 26 | ~19.2% |
 | 3 | `microsoft.aadiam` | other | ![microsoft.aadiam](docs/coverage/bars/microsoft.aadiam.svg) | 0.0% | 87.5% | 12.5% | 24 | 24 | ~0.0% |
 | 3 | `Microsoft.Relay` | other | ![Microsoft.Relay](docs/coverage/bars/Microsoft.Relay.svg) | 0.0% | 95.5% | 4.5% | 22 | 28 | ~17.9% |
 | 3 | `Microsoft.DataShare` | other | ![Microsoft.DataShare](docs/coverage/bars/Microsoft.DataShare.svg) | 0.0% | 57.1% | 42.9% | 35 | 35 | ~14.3% |
 | 3 | `Microsoft.HybridConnectivity` | other | ![Microsoft.HybridConnectivity](docs/coverage/bars/Microsoft.HybridConnectivity.svg) | 0.0% | 100.0% | 0.0% | 20 | 20 | ~0.0% |
 | 3 | `Microsoft.StandbyPool` | other | ![Microsoft.StandbyPool](docs/coverage/bars/Microsoft.StandbyPool.svg) | 0.0% | 100.0% | 0.0% | 20 | 20 | ~30.0% |
+| 3 | `MongoDB.Atlas` | other | ![MongoDB.Atlas](docs/coverage/bars/MongoDB.Atlas.svg) | 0.0% | 100.0% | 0.0% | 20 | 20 | ~0.0% |
 | 3 | `Microsoft.DeviceUpdate` | other | ![Microsoft.DeviceUpdate](docs/coverage/bars/Microsoft.DeviceUpdate.svg) | 0.0% | 40.4% | 59.6% | 47 | 52 | ~13.5% |
 | 3 | `Microsoft.ManagedServices` | other | ![Microsoft.ManagedServices](docs/coverage/bars/Microsoft.ManagedServices.svg) | 0.0% | 100.0% | 0.0% | 19 | 19 | ~0.0% |
 | 3 | `Microsoft.AnalysisServices` | other | ![Microsoft.AnalysisServices](docs/coverage/bars/Microsoft.AnalysisServices.svg) | 0.0% | 100.0% | 0.0% | 18 | 18 | ~22.2% |
@@ -355,11 +376,12 @@ By service, tier first and then attributes covered (every tier 1 and 2 service, 
 | 3 | `Microsoft.ResourceConnector` | other | ![Microsoft.ResourceConnector](docs/coverage/bars/Microsoft.ResourceConnector.svg) | 0.0% | 100.0% | 0.0% | 7 | 7 | ~57.1% |
 | 3 | `Microsoft.Quota` | other | ![Microsoft.Quota](docs/coverage/bars/Microsoft.Quota.svg) | 75.0% | 0.0% | 25.0% | 8 | 8 | ~0.0% |
 | 3 | `Microsoft.Fabric` | other | ![Microsoft.Fabric](docs/coverage/bars/Microsoft.Fabric.svg) | 0.0% | 100.0% | 0.0% | 5 | 5 | ~100.0% |
+| 3 | `GitHub.Network` | other | ![GitHub.Network](docs/coverage/bars/GitHub.Network.svg) | 0.0% | 100.0% | 0.0% | 4 | 4 | ~0.0% |
 | 3 | `Microsoft.GraphServices` | other | ![Microsoft.GraphServices](docs/coverage/bars/Microsoft.GraphServices.svg) | 0.0% | 100.0% | 0.0% | 3 | 3 | ~33.3% |
 
 </details>
 
-152 other services in the specs have no coverage from either and are in tier 3.
+141 other services in the specs have no coverage from either and are in tier 3.
 <!-- coverage:end -->
 
 **Where each kind is tested, beside Crossplane's Upjet** (HFL-701): the
@@ -369,7 +391,7 @@ resource and whether its maintainers tested it); the Upjet facts and what
 they found are in [docs/coverage/README.md, "Upjet"](docs/coverage/README.md#upjet).
 
 <!-- upjet-summary:start -->
-296 of our 1093 kinds have an Upjet resource (61 of them untested by Upjet's maintainers); 89 Upjet hand examples run on the fake cloud for 83 kinds; 88 of Upjet's references on our kinds are references here and 327 are the owner, 2 are strings here (0 kept on purpose); 49 resources Upjet has are served neither by ASO nor here ([`upjet-gaps.csv`](docs/coverage/upjet-gaps.csv)).
+296 of our 1114 kinds have an Upjet resource (61 of them untested by Upjet's maintainers); 89 Upjet hand examples run on the fake cloud for 83 kinds; 88 of Upjet's references on our kinds are references here and 327 are the owner, 2 are strings here (0 kept on purpose); 49 resources Upjet has are served neither by ASO nor here ([`upjet-gaps.csv`](docs/coverage/upjet-gaps.csv)).
 <!-- upjet-summary:end -->
 
 ## Where it sits
