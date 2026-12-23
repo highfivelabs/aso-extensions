@@ -13,3 +13,7 @@
 # A billing profile's customer policy (f155): the spec has its PUT at
 # policies/default and its GET at policies/{policyName}.
 /providers/Microsoft.Billing/billingAccounts/{billingAccountName}/billingProfiles/{billingProfileName}/customers/{customerName}/policies/default=BillingAccounts_BillingProfiles_Customers_Policy
+# A dev center (f164): the generator calls it Devcenter, and our kind is
+# DevCenter, so an encryption set, in a version of its own, would name an owner
+# that is no kind.
+/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DevCenter/devcenters/{devCenterName}=DevCenter

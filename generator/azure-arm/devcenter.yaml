@@ -31,7 +31,7 @@ typeTransformers:
     because: a password; not shown in the status
 groupModelConfiguration:
   2025-02-01:
-    Devcenter:
+    DevCenter:
       $exportAs: DevCenter
       $supportedFrom: v0.1.0
     Devcenters_Attachednetwork:
@@ -106,7 +106,7 @@ groupModelConfiguration:
   2026-01-01-preview:
     # A dev center's disk encryption. Preview only (f164).
     Devcenters_EncryptionSet:
-      $exportAs: DevcentersEncryptionSet
+      $exportAs: DevCentersEncryptionSet
       $supportedFrom: v0.1.0
     KeyEncryptionKeyIdentityUpdate:
       UserAssignedIdentityResourceId:

@@ -898,15 +898,15 @@ func (a *ARM) exists(scope string) bool {
 // a Sentinel workspace's threatIntelligence/main (its indicators) and a
 // Defender for Cloud location in a resource group, locations/{l} (its JIT
 // network access policies). Each is there when the scope above it is.
-var fixedParents = regexp.MustCompile(`(?i)^(.+)/providers/(Microsoft\.SecurityInsights/threatIntelligence/main|Microsoft\.(?:Security|Sql|ServiceLinker|ComputeLimit)/locations/[^/]+|Microsoft\.Features/featureProviders/[^/]+|Microsoft\.MarketplaceOrdering/offerTypes/[^/]+/publishers/[^/]+/offers/[^/]+/plans/[^/]+|Microsoft\.Advisor/recommendations/[^/]+|Microsoft\.Capacity/resourceProviders/[^/]+/locations/[^/]+)$`)
+var fixedParents = regexp.MustCompile(`(?i)^(.+)/providers/(Microsoft\.SecurityInsights/threatIntelligence/main|Microsoft\.(?:Security|Sql|ServiceLinker|ComputeLimit|ComputeBulkActions)/locations/[^/]+|Microsoft\.Features/featureProviders/[^/]+|Microsoft\.MarketplaceOrdering/offerTypes/[^/]+/publishers/[^/]+/offers/[^/]+/plans/[^/]+|Microsoft\.Advisor/recommendations/[^/]+|Microsoft\.Capacity/resourceProviders/[^/]+/locations/[^/]+)$`)
 
 // fixedChildParents are such pairs below a resource: an IoT hub's built-in
 // endpoint, the Relay namespace of an app's hybrid connection, a labelled SQL
 // column, a vulnerability assessment's rule, a group quota's resource provider,
 // a vault's backup fabric, a replication fabric's storage classification and an
-// API Management notification, a VPN connection's link and a managed instance's
-// dropped database.
-var fixedChildParents = regexp.MustCompile(`(?i)^(.+/(?:iothubs|groupquotas|vaults|replicationfabrics|service|workspaces|vpnconnections|managedinstances)/[^/]+|.+/providers/microsoft\.web/sites/[^/]+(?:/slots/[^/]+)?|.+/(?:databases|sqlpools)/[^/]+(?:/vulnerabilityassessments/[^/]+)?)/(?:eventhubendpoints/events|resourceproviders/[^/]+|backupfabrics/azure|replicationstorageclassifications/[^/]+|notifications/[^/]+|vpnlinkconnections/[^/]+|restorabledroppeddatabases/[^/]+|hybridconnectionnamespaces/[^/]+|schemas/[^/]+/tables/[^/]+/columns/[^/]+|sqlvulnerabilityassessments/default|rules/[^/]+)$`)
+// API Management notification, a VPN connection's link, a managed instance's
+// dropped database and the location of a Resource Graph offering's activation.
+var fixedChildParents = regexp.MustCompile(`(?i)^(.+/(?:iothubs|groupquotas|vaults|replicationfabrics|service|workspaces|vpnconnections|managedinstances)/[^/]+|.+/providers/microsoft\.web/sites/[^/]+(?:/slots/[^/]+)?|.+/(?:databases|sqlpools)/[^/]+(?:/vulnerabilityassessments/[^/]+)?|.+/providers/microsoft\.resourcegraph/offerings/[^/]+/(?:ontologies|queryendpoints)/[^/]+)/(?:locations/[^/]+|eventhubendpoints/events|resourceproviders/[^/]+|backupfabrics/azure|replicationstorageclassifications/[^/]+|notifications/[^/]+|vpnlinkconnections/[^/]+|restorabledroppeddatabases/[^/]+|hybridconnectionnamespaces/[^/]+|schemas/[^/]+/tables/[^/]+/columns/[^/]+|sqlvulnerabilityassessments/default|rules/[^/]+)$`)
 
 // staticSiteBuild is such a pair too: a static web app's build.
 var staticSiteBuild = regexp.MustCompile(`(?i)^(.+/providers/microsoft\.web/staticsites/[^/]+)/builds/[^/]+$`)
