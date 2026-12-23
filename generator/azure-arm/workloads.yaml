@@ -21,6 +21,12 @@ typeFilters:
     because: every other version is left alone
 typeTransformers:
   - group: workloads
+    version: v20230401
+    name: Error_InnerError_STATUS
+    property: InnerError
+    remove: true
+    because: an error in an error in an error; a CRD's schema cannot nest itself
+  - group: workloads
     version: v20240901
     name: ServiceInitiatedSoftwareConfiguration_STATUS
     property: SshPrivateKey
