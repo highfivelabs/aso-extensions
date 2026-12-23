@@ -24,6 +24,12 @@ typeFilters:
 typeTransformers:
   - group: desktopvirtualization
     version: v20251010
+    name: ApplicationGroup_Spec;ApplicationGroups_Application_Spec;HostPool_Spec;HostPools_MsixPackage_Spec;ScalingPlan_Spec;ScalingPlans_PersonalSchedule_Spec;ScalingPlans_PooledSchedule_Spec;Workspace_Spec
+    property: SystemData
+    remove: true
+    because: Azure sets it; the spec does not mark it read-only
+  - group: desktopvirtualization
+    version: v20251010
     name: RegistrationInfo
     property: Token
     remove: true

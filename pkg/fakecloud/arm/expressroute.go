@@ -298,7 +298,7 @@ func (a *ARM) setChildren(parent string, lists []string, wanted map[string]map[s
 		name, _ := child["name"].(string)
 		list := lastSegment(k[:len(k)-len(name)-1])
 		id := parent + "/" + list + "/" + name
-		r := resource(maps.Clone(child))
+		r := childResource(parent, child)
 		r["id"], r["name"], r["type"] = id, name, typeOf(id)
 		a.resources[k] = &r
 	}
@@ -338,7 +338,7 @@ func (a *ARM) render(id string, r resource) resource {
 			items := []any{}
 			for _, k := range keys {
 				child := *a.resources[k]
-				items = append(items, map[string]any(a.render(child["id"].(string), child)))
+				items = append(items, listedChild(id, a.render(child["id"].(string), child)))
 			}
 			props[list] = items
 		}
