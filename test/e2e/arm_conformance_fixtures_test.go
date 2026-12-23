@@ -1165,6 +1165,11 @@ func init() {
 	// Making a rollout starts it (f152).
 	f["providerhub.azure.hfl.dev/ProviderRegistrationsCustomRollout"] = conformanceFixture{once: true}
 	f["providerhub.azure.hfl.dev/ProviderRegistrationsDefaultRollout"] = conformanceFixture{once: true}
+	// A database migration starts when it is made (f155).
+	f["datamigration.azure.hfl.dev/ServersDatabaseMigration"] = conformanceFixture{once: true}
+	f["datamigration.azure.hfl.dev/ManagedInstancesDatabaseMigration"] = conformanceFixture{once: true}
+	f["datamigration.azure.hfl.dev/SqlVirtualMachinesDatabaseMigration"] = conformanceFixture{once: true}
+	f["datamigration.azure.hfl.dev/MongoDatabaseMigration"] = conformanceFixture{once: true}
 	// Kinds whose ARM ID holds a name read from the spec, required for that
 	// (f144, generator/fixed-segments.txt).
 	inPath := func(names map[string]any) conformanceFixture {

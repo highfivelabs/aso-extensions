@@ -27,3 +27,5 @@ Microsoft.DBforPostgreSQL/flexibleServers/backups
 # Making a rollout starts it, and another PUT could start it again (docs/plan.md f152).
 Microsoft.ProviderHub/providerRegistrations/customRollouts
 Microsoft.ProviderHub/providerRegistrations/defaultRollouts
+# A database migration starts when it is made, and another PUT could start it again (docs/plan.md f155).
+Microsoft.DataMigration/databaseMigrations
