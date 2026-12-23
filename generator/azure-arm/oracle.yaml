@@ -64,6 +64,14 @@ typeTransformers:
     property: ConnectionString
     remove: true
     because: may hold a credential
+  - group: oracle
+    version: v20260601
+    name: AutonomousDatabaseCloneProperties;AutonomousDatabaseCloneProperties_STATUS;AutonomousDatabaseCrossRegionDisasterRecoveryProperties;AutonomousDatabaseCrossRegionDisasterRecoveryProperties_STATUS;AutonomousDatabaseFromBackupTimestampProperties;AutonomousDatabaseFromBackupTimestampProperties_STATUS;AutonomousDatabaseProperties;AutonomousDatabaseProperties_STATUS
+    property: ComputeCount
+    target:
+      name: float
+      optional: true
+    because: the variants share the base's bounded number, which the generator then names once for spec and status; Azure checks the bounds (0.1 to 512)
 groupModelConfiguration:
   2026-06-01:
     OracleSubscription:
