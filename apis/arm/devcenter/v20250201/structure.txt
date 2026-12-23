@@ -458,8 +458,8 @@ DevCentersProjectPolicy: Resource
 │   │   │   ├── "AttachedNetworks"
 │   │   │   ├── "Images"
 │   │   │   └── "Skus"
-│   │   └── Resources: *string
-│   └── Scopes: string[]
+│   │   └── ResourcesReference: *genruntime.ResourceReference
+│   └── ScopesReferences: genruntime.ResourceReference[]
 └── Status: Object (8 properties)
     ├── Conditions: conditions.Condition[]
     ├── Id: *string

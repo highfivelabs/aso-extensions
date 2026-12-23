@@ -1732,9 +1732,9 @@ func (in *DevCentersProjectPolicy_Spec) DeepCopyInto(out *DevCentersProjectPolic
 			(*in)[i].DeepCopyInto(&(*out)[i])
 		}
 	}
-	if in.Scopes != nil {
-		in, out := &in.Scopes, &out.Scopes
-		*out = make([]string, len(*in))
+	if in.ScopesReferences != nil {
+		in, out := &in.ScopesReferences, &out.ScopesReferences
+		*out = make([]genruntime.ResourceReference, len(*in))
 		copy(*out, *in)
 	}
 }
@@ -3668,9 +3668,9 @@ func (in *ResourcePolicy) DeepCopyInto(out *ResourcePolicy) {
 		*out = new(string)
 		**out = **in
 	}
-	if in.Resources != nil {
-		in, out := &in.Resources, &out.Resources
-		*out = new(string)
+	if in.ResourcesReference != nil {
+		in, out := &in.ResourcesReference, &out.ResourcesReference
+		*out = new(genruntime.ResourceReference)
 		**out = **in
 	}
 }
