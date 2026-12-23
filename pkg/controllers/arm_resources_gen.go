@@ -385,6 +385,9 @@ import (
 	storagesync_customizations "github.com/highfivelabs/aso-extensions/apis/arm/storagesync/customizations"
 	storagesync_v20251201 "github.com/highfivelabs/aso-extensions/apis/arm/storagesync/v20251201"
 	storagesync_v20251201s "github.com/highfivelabs/aso-extensions/apis/arm/storagesync/v20251201/storage"
+	streamanalytics_customizations "github.com/highfivelabs/aso-extensions/apis/arm/streamanalytics/customizations"
+	streamanalytics_v20200301 "github.com/highfivelabs/aso-extensions/apis/arm/streamanalytics/v20200301"
+	streamanalytics_v20200301s "github.com/highfivelabs/aso-extensions/apis/arm/streamanalytics/v20200301/storage"
 	subscription_customizations "github.com/highfivelabs/aso-extensions/apis/arm/subscription/customizations"
 	subscription_v20211001 "github.com/highfivelabs/aso-extensions/apis/arm/subscription/v20211001"
 	subscription_v20211001s "github.com/highfivelabs/aso-extensions/apis/arm/subscription/v20211001/storage"
@@ -3644,7 +3647,9 @@ func getKnownStorageTypes() []*registration.StorageType {
 		},
 	})
 	result = append(result, &registration.StorageType{Obj: new(network_v20260301.ApplicationSecurityGroupsAddressPrefixSet)})
+	result = append(result, &registration.StorageType{Obj: new(network_v20260301.CustomIpPrefix)})
 	result = append(result, &registration.StorageType{Obj: new(network_v20260301.DdosCustomPolicy)})
+	result = append(result, &registration.StorageType{Obj: new(network_v20260301.DscpConfiguration)})
 	result = append(result, &registration.StorageType{
 		Obj: new(network_v20260301.ExpressRouteCircuit),
 		Indexes: []registration.Index{
@@ -3736,6 +3741,8 @@ func getKnownStorageTypes() []*registration.StorageType {
 	result = append(result, &registration.StorageType{Obj: new(network_v20260301.FirewallPoliciesKubeSelectorGroup)})
 	result = append(result, &registration.StorageType{Obj: new(network_v20260301.FirewallPoliciesRuleCollectionGroupDraft)})
 	result = append(result, &registration.StorageType{Obj: new(network_v20260301.FirewallPoliciesSignatureOverride)})
+	result = append(result, &registration.StorageType{Obj: new(network_v20260301.InterconnectGroup)})
+	result = append(result, &registration.StorageType{Obj: new(network_v20260301.IpAllocation)})
 	result = append(result, &registration.StorageType{Obj: new(network_v20260301.IpGroup)})
 	result = append(result, &registration.StorageType{Obj: new(network_v20260301.LocalNetworkGateway)})
 	result = append(result, &registration.StorageType{Obj: new(network_v20260301.NetworkInterfacesTapConfiguration)})
@@ -3792,6 +3799,7 @@ func getKnownStorageTypes() []*registration.StorageType {
 	result = append(result, &registration.StorageType{Obj: new(network_v20260301.SecurityPartnerProvider)})
 	result = append(result, &registration.StorageType{Obj: new(network_v20260301.ServiceEndpointPoliciesServiceEndpointPolicyDefinition)})
 	result = append(result, &registration.StorageType{Obj: new(network_v20260301.ServiceEndpointPolicy)})
+	result = append(result, &registration.StorageType{Obj: new(network_v20260301.ServiceGateway)})
 	result = append(result, &registration.StorageType{Obj: new(network_v20260301.VirtualHub)})
 	result = append(result, &registration.StorageType{Obj: new(network_v20260301.VirtualHubsBgpConnection)})
 	result = append(result, &registration.StorageType{Obj: new(network_v20260301.VirtualHubsConnectionPolicy)})
@@ -3801,6 +3809,7 @@ func getKnownStorageTypes() []*registration.StorageType {
 	result = append(result, &registration.StorageType{Obj: new(network_v20260301.VirtualHubsRouteMap)})
 	result = append(result, &registration.StorageType{Obj: new(network_v20260301.VirtualHubsRouteTable)})
 	result = append(result, &registration.StorageType{Obj: new(network_v20260301.VirtualHubsRoutingIntent)})
+	result = append(result, &registration.StorageType{Obj: new(network_v20260301.VirtualNetworkAppliance)})
 	result = append(result, &registration.StorageType{
 		Obj: new(network_v20260301.VirtualNetworkGatewayConnection),
 		Indexes: []registration.Index{
@@ -4735,6 +4744,127 @@ func getKnownStorageTypes() []*registration.StorageType {
 	result = append(result, &registration.StorageType{Obj: new(storagesync_v20251201.StorageSyncServicesSyncGroup)})
 	result = append(result, &registration.StorageType{Obj: new(storagesync_v20251201.StorageSyncServicesSyncGroupsCloudEndpoint)})
 	result = append(result, &registration.StorageType{Obj: new(storagesync_v20251201.StorageSyncServicesSyncGroupsServerEndpoint)})
+	result = append(result, &registration.StorageType{Obj: new(streamanalytics_v20200301.Cluster)})
+	result = append(result, &registration.StorageType{Obj: new(streamanalytics_v20200301.ClustersPrivateEndpoint)})
+	result = append(result, &registration.StorageType{
+		Obj: new(streamanalytics_v20200301.StreamingJob),
+		Indexes: []registration.Index{
+			{
+				Key:  ".spec.functions.properties.aggregate.binding.microsoftMachineLearningWebService.apiKey",
+				Func: indexStreamanalyticsStreamingJobAggregateMicrosoftMachineLearningWebServiceApiKey,
+			},
+			{
+				Key:  ".spec.jobStorageAccount.accountKey",
+				Func: indexStreamanalyticsStreamingJobJobStorageAccountAccountKey,
+			},
+			{
+				Key:  ".spec.outputs.datasource.microsoftAzureFunction.apiKey",
+				Func: indexStreamanalyticsStreamingJobOutputsMicrosoftAzureFunctionApiKey,
+			},
+			{
+				Key:  ".spec.outputs.datasource.microsoftDataLakeAccounts.refreshToken",
+				Func: indexStreamanalyticsStreamingJobOutputsMicrosoftDataLakeAccountsRefreshToken,
+			},
+			{
+				Key:  ".spec.outputs.datasource.microsoftEventHubEventHub.sharedAccessPolicyKey",
+				Func: indexStreamanalyticsStreamingJobOutputsMicrosoftEventHubEventHubSharedAccessPolicyKey,
+			},
+			{
+				Key:  ".spec.outputs.datasource.microsoftServiceBusEventHub.sharedAccessPolicyKey",
+				Func: indexStreamanalyticsStreamingJobOutputsMicrosoftServiceBusEventHubSharedAccessPolicyKey,
+			},
+			{
+				Key:  ".spec.outputs.datasource.microsoftServiceBusQueue.sharedAccessPolicyKey",
+				Func: indexStreamanalyticsStreamingJobOutputsMicrosoftServiceBusQueueSharedAccessPolicyKey,
+			},
+			{
+				Key:  ".spec.outputs.datasource.microsoftServiceBusTopic.sharedAccessPolicyKey",
+				Func: indexStreamanalyticsStreamingJobOutputsMicrosoftServiceBusTopicSharedAccessPolicyKey,
+			},
+			{
+				Key:  ".spec.outputs.datasource.microsoftSqlServerDataWarehouse.password",
+				Func: indexStreamanalyticsStreamingJobOutputsMicrosoftSqlServerDataWarehousePassword,
+			},
+			{
+				Key:  ".spec.outputs.datasource.microsoftSqlServerDatabase.password",
+				Func: indexStreamanalyticsStreamingJobOutputsMicrosoftSqlServerDatabasePassword,
+			},
+			{
+				Key:  ".spec.outputs.datasource.microsoftStorageDocumentDB.accountKey",
+				Func: indexStreamanalyticsStreamingJobOutputsMicrosoftStorageDocumentDBAccountKey,
+			},
+			{
+				Key:  ".spec.outputs.datasource.microsoftStorageTable.accountKey",
+				Func: indexStreamanalyticsStreamingJobOutputsMicrosoftStorageTableAccountKey,
+			},
+			{
+				Key:  ".spec.outputs.datasource.powerBI.refreshToken",
+				Func: indexStreamanalyticsStreamingJobOutputsPowerBIRefreshToken,
+			},
+			{
+				Key:  ".spec.outputs.datasource.microsoftStorageBlob.storageAccounts.accountKey",
+				Func: indexStreamanalyticsStreamingJobOutputsStorageAccountsAccountKey,
+			},
+			{
+				Key:  ".spec.inputs.properties.reference.datasource.microsoftSqlServerDatabase.password",
+				Func: indexStreamanalyticsStreamingJobReferenceMicrosoftSqlServerDatabasePassword,
+			},
+			{
+				Key:  ".spec.inputs.properties.reference.datasource.microsoftStorageBlob.storageAccounts.accountKey",
+				Func: indexStreamanalyticsStreamingJobReferenceStorageAccountsAccountKey,
+			},
+			{
+				Key:  ".spec.functions.properties.scalar.binding.microsoftMachineLearningWebService.apiKey",
+				Func: indexStreamanalyticsStreamingJobScalarMicrosoftMachineLearningWebServiceApiKey,
+			},
+			{
+				Key:  ".spec.inputs.properties.stream.datasource.microsoftDevicesIotHubs.sharedAccessPolicyKey",
+				Func: indexStreamanalyticsStreamingJobStreamMicrosoftDevicesIotHubsSharedAccessPolicyKey,
+			},
+			{
+				Key:  ".spec.inputs.properties.stream.datasource.microsoftEventHubEventHub.sharedAccessPolicyKey",
+				Func: indexStreamanalyticsStreamingJobStreamMicrosoftEventHubEventHubSharedAccessPolicyKey,
+			},
+			{
+				Key:  ".spec.inputs.properties.stream.datasource.microsoftServiceBusEventHub.sharedAccessPolicyKey",
+				Func: indexStreamanalyticsStreamingJobStreamMicrosoftServiceBusEventHubSharedAccessPolicyKey,
+			},
+			{
+				Key:  ".spec.inputs.properties.stream.datasource.microsoftStorageBlob.storageAccounts.accountKey",
+				Func: indexStreamanalyticsStreamingJobStreamStorageAccountsAccountKey,
+			},
+		},
+		Watches: []registration.Watch{
+			{
+				Type: &v1.Secret{},
+				MakeEventHandler: watchSecretsFactory(
+					[]string{
+						".spec.functions.properties.aggregate.binding.microsoftMachineLearningWebService.apiKey",
+						".spec.functions.properties.scalar.binding.microsoftMachineLearningWebService.apiKey",
+						".spec.inputs.properties.reference.datasource.microsoftSqlServerDatabase.password",
+						".spec.inputs.properties.reference.datasource.microsoftStorageBlob.storageAccounts.accountKey",
+						".spec.inputs.properties.stream.datasource.microsoftDevicesIotHubs.sharedAccessPolicyKey",
+						".spec.inputs.properties.stream.datasource.microsoftEventHubEventHub.sharedAccessPolicyKey",
+						".spec.inputs.properties.stream.datasource.microsoftServiceBusEventHub.sharedAccessPolicyKey",
+						".spec.inputs.properties.stream.datasource.microsoftStorageBlob.storageAccounts.accountKey",
+						".spec.jobStorageAccount.accountKey",
+						".spec.outputs.datasource.microsoftAzureFunction.apiKey",
+						".spec.outputs.datasource.microsoftDataLakeAccounts.refreshToken",
+						".spec.outputs.datasource.microsoftEventHubEventHub.sharedAccessPolicyKey",
+						".spec.outputs.datasource.microsoftServiceBusEventHub.sharedAccessPolicyKey",
+						".spec.outputs.datasource.microsoftServiceBusQueue.sharedAccessPolicyKey",
+						".spec.outputs.datasource.microsoftServiceBusTopic.sharedAccessPolicyKey",
+						".spec.outputs.datasource.microsoftSqlServerDataWarehouse.password",
+						".spec.outputs.datasource.microsoftSqlServerDatabase.password",
+						".spec.outputs.datasource.microsoftStorageBlob.storageAccounts.accountKey",
+						".spec.outputs.datasource.microsoftStorageDocumentDB.accountKey",
+						".spec.outputs.datasource.microsoftStorageTable.accountKey",
+						".spec.outputs.datasource.powerBI.refreshToken",
+					},
+					&streamanalytics_v20200301.StreamingJobList{}),
+			},
+		},
+	})
 	result = append(result, &registration.StorageType{Obj: new(subscription_v20211001.SubscriptionTenantPolicy)})
 	result = append(result, &registration.StorageType{Obj: new(synapse_v20210601.PrivateLinkHub)})
 	result = append(result, &registration.StorageType{
@@ -6644,7 +6774,9 @@ func getKnownTypes() []*registration.KnownType {
 		result,
 		&registration.KnownType{Obj: new(network_v20260301.ApplicationGateway)},
 		&registration.KnownType{Obj: new(network_v20260301.ApplicationSecurityGroupsAddressPrefixSet)},
+		&registration.KnownType{Obj: new(network_v20260301.CustomIpPrefix)},
 		&registration.KnownType{Obj: new(network_v20260301.DdosCustomPolicy)},
+		&registration.KnownType{Obj: new(network_v20260301.DscpConfiguration)},
 		&registration.KnownType{Obj: new(network_v20260301.ExpressRouteCircuit)},
 		&registration.KnownType{Obj: new(network_v20260301.ExpressRouteCircuitsAuthorization)},
 		&registration.KnownType{Obj: new(network_v20260301.ExpressRouteCircuitsPeering)},
@@ -6659,6 +6791,8 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(network_v20260301.FirewallPoliciesKubeSelectorGroup)},
 		&registration.KnownType{Obj: new(network_v20260301.FirewallPoliciesRuleCollectionGroupDraft)},
 		&registration.KnownType{Obj: new(network_v20260301.FirewallPoliciesSignatureOverride)},
+		&registration.KnownType{Obj: new(network_v20260301.InterconnectGroup)},
+		&registration.KnownType{Obj: new(network_v20260301.IpAllocation)},
 		&registration.KnownType{Obj: new(network_v20260301.IpGroup)},
 		&registration.KnownType{Obj: new(network_v20260301.LocalNetworkGateway)},
 		&registration.KnownType{Obj: new(network_v20260301.NetworkInterfacesTapConfiguration)},
@@ -6697,6 +6831,7 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(network_v20260301.SecurityPartnerProvider)},
 		&registration.KnownType{Obj: new(network_v20260301.ServiceEndpointPoliciesServiceEndpointPolicyDefinition)},
 		&registration.KnownType{Obj: new(network_v20260301.ServiceEndpointPolicy)},
+		&registration.KnownType{Obj: new(network_v20260301.ServiceGateway)},
 		&registration.KnownType{Obj: new(network_v20260301.VirtualHub)},
 		&registration.KnownType{Obj: new(network_v20260301.VirtualHubsBgpConnection)},
 		&registration.KnownType{Obj: new(network_v20260301.VirtualHubsConnectionPolicy)},
@@ -6706,6 +6841,7 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(network_v20260301.VirtualHubsRouteMap)},
 		&registration.KnownType{Obj: new(network_v20260301.VirtualHubsRouteTable)},
 		&registration.KnownType{Obj: new(network_v20260301.VirtualHubsRoutingIntent)},
+		&registration.KnownType{Obj: new(network_v20260301.VirtualNetworkAppliance)},
 		&registration.KnownType{Obj: new(network_v20260301.VirtualNetworkGatewayConnection)},
 		&registration.KnownType{Obj: new(network_v20260301.VirtualNetworkTap)},
 		&registration.KnownType{Obj: new(network_v20260301.VirtualRouter)},
@@ -6720,7 +6856,9 @@ func getKnownTypes() []*registration.KnownType {
 		result,
 		&registration.KnownType{Obj: new(network_v20260301s.ApplicationGateway)},
 		&registration.KnownType{Obj: new(network_v20260301s.ApplicationSecurityGroupsAddressPrefixSet)},
+		&registration.KnownType{Obj: new(network_v20260301s.CustomIpPrefix)},
 		&registration.KnownType{Obj: new(network_v20260301s.DdosCustomPolicy)},
+		&registration.KnownType{Obj: new(network_v20260301s.DscpConfiguration)},
 		&registration.KnownType{Obj: new(network_v20260301s.ExpressRouteCircuit)},
 		&registration.KnownType{Obj: new(network_v20260301s.ExpressRouteCircuitsAuthorization)},
 		&registration.KnownType{Obj: new(network_v20260301s.ExpressRouteCircuitsPeering)},
@@ -6735,6 +6873,8 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(network_v20260301s.FirewallPoliciesKubeSelectorGroup)},
 		&registration.KnownType{Obj: new(network_v20260301s.FirewallPoliciesRuleCollectionGroupDraft)},
 		&registration.KnownType{Obj: new(network_v20260301s.FirewallPoliciesSignatureOverride)},
+		&registration.KnownType{Obj: new(network_v20260301s.InterconnectGroup)},
+		&registration.KnownType{Obj: new(network_v20260301s.IpAllocation)},
 		&registration.KnownType{Obj: new(network_v20260301s.IpGroup)},
 		&registration.KnownType{Obj: new(network_v20260301s.LocalNetworkGateway)},
 		&registration.KnownType{Obj: new(network_v20260301s.NetworkInterfacesTapConfiguration)},
@@ -6773,6 +6913,7 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(network_v20260301s.SecurityPartnerProvider)},
 		&registration.KnownType{Obj: new(network_v20260301s.ServiceEndpointPoliciesServiceEndpointPolicyDefinition)},
 		&registration.KnownType{Obj: new(network_v20260301s.ServiceEndpointPolicy)},
+		&registration.KnownType{Obj: new(network_v20260301s.ServiceGateway)},
 		&registration.KnownType{Obj: new(network_v20260301s.VirtualHub)},
 		&registration.KnownType{Obj: new(network_v20260301s.VirtualHubsBgpConnection)},
 		&registration.KnownType{Obj: new(network_v20260301s.VirtualHubsConnectionPolicy)},
@@ -6782,6 +6923,7 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(network_v20260301s.VirtualHubsRouteMap)},
 		&registration.KnownType{Obj: new(network_v20260301s.VirtualHubsRouteTable)},
 		&registration.KnownType{Obj: new(network_v20260301s.VirtualHubsRoutingIntent)},
+		&registration.KnownType{Obj: new(network_v20260301s.VirtualNetworkAppliance)},
 		&registration.KnownType{Obj: new(network_v20260301s.VirtualNetworkGatewayConnection)},
 		&registration.KnownType{Obj: new(network_v20260301s.VirtualNetworkTap)},
 		&registration.KnownType{Obj: new(network_v20260301s.VirtualRouter)},
@@ -7318,6 +7460,16 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(storagesync_v20251201s.StorageSyncServicesSyncGroup)},
 		&registration.KnownType{Obj: new(storagesync_v20251201s.StorageSyncServicesSyncGroupsCloudEndpoint)},
 		&registration.KnownType{Obj: new(storagesync_v20251201s.StorageSyncServicesSyncGroupsServerEndpoint)})
+	result = append(
+		result,
+		&registration.KnownType{Obj: new(streamanalytics_v20200301.Cluster)},
+		&registration.KnownType{Obj: new(streamanalytics_v20200301.ClustersPrivateEndpoint)},
+		&registration.KnownType{Obj: new(streamanalytics_v20200301.StreamingJob)})
+	result = append(
+		result,
+		&registration.KnownType{Obj: new(streamanalytics_v20200301s.Cluster)},
+		&registration.KnownType{Obj: new(streamanalytics_v20200301s.ClustersPrivateEndpoint)},
+		&registration.KnownType{Obj: new(streamanalytics_v20200301s.StreamingJob)})
 	result = append(result, &registration.KnownType{Obj: new(subscription_v20211001.SubscriptionTenantPolicy)})
 	result = append(result, &registration.KnownType{Obj: new(subscription_v20211001s.SubscriptionTenantPolicy)})
 	result = append(
@@ -7795,6 +7947,8 @@ func createScheme() *runtime.Scheme {
 	_ = storagemover_v20260501s.AddToScheme(scheme)
 	_ = storagesync_v20251201.AddToScheme(scheme)
 	_ = storagesync_v20251201s.AddToScheme(scheme)
+	_ = streamanalytics_v20200301.AddToScheme(scheme)
+	_ = streamanalytics_v20200301s.AddToScheme(scheme)
 	_ = subscription_v20211001.AddToScheme(scheme)
 	_ = subscription_v20211001s.AddToScheme(scheme)
 	_ = synapse_v20210601.AddToScheme(scheme)
@@ -8316,12 +8470,14 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &netapp_customizations.NetAppAccountsVolumeGroupExtension{})
 	result = append(result, &network_customizations.ApplicationGatewayExtension{})
 	result = append(result, &network_customizations.ApplicationSecurityGroupsAddressPrefixSetExtension{})
+	result = append(result, &network_customizations.CustomIpPrefixExtension{})
 	result = append(result, &network_customizations.DdosCustomPolicyExtension{})
 	result = append(result, &network_customizations.DnsResolverDomainListExtension{})
 	result = append(result, &network_customizations.DnsResolverPoliciesDnsSecurityRuleExtension{})
 	result = append(result, &network_customizations.DnsResolverPoliciesVirtualNetworkLinkExtension{})
 	result = append(result, &network_customizations.DnsResolverPolicyExtension{})
 	result = append(result, &network_customizations.DnsZonesSOARecordExtension{})
+	result = append(result, &network_customizations.DscpConfigurationExtension{})
 	result = append(result, &network_customizations.ExpressRouteCircuitExtension{})
 	result = append(result, &network_customizations.ExpressRouteCircuitsAuthorizationExtension{})
 	result = append(result, &network_customizations.ExpressRouteCircuitsPeeringExtension{})
@@ -8336,6 +8492,8 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &network_customizations.FirewallPoliciesKubeSelectorGroupExtension{})
 	result = append(result, &network_customizations.FirewallPoliciesRuleCollectionGroupDraftExtension{})
 	result = append(result, &network_customizations.FirewallPoliciesSignatureOverrideExtension{})
+	result = append(result, &network_customizations.InterconnectGroupExtension{})
+	result = append(result, &network_customizations.IpAllocationExtension{})
 	result = append(result, &network_customizations.IpGroupExtension{})
 	result = append(result, &network_customizations.LocalNetworkGatewayExtension{})
 	result = append(result, &network_customizations.NetworkInterfacesTapConfigurationExtension{})
@@ -8381,6 +8539,7 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &network_customizations.SecurityPartnerProviderExtension{})
 	result = append(result, &network_customizations.ServiceEndpointPoliciesServiceEndpointPolicyDefinitionExtension{})
 	result = append(result, &network_customizations.ServiceEndpointPolicyExtension{})
+	result = append(result, &network_customizations.ServiceGatewayExtension{})
 	result = append(result, &network_customizations.VirtualHubExtension{})
 	result = append(result, &network_customizations.VirtualHubsBgpConnectionExtension{})
 	result = append(result, &network_customizations.VirtualHubsConnectionPolicyExtension{})
@@ -8390,6 +8549,7 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &network_customizations.VirtualHubsRouteMapExtension{})
 	result = append(result, &network_customizations.VirtualHubsRouteTableExtension{})
 	result = append(result, &network_customizations.VirtualHubsRoutingIntentExtension{})
+	result = append(result, &network_customizations.VirtualNetworkApplianceExtension{})
 	result = append(result, &network_customizations.VirtualNetworkGatewayConnectionExtension{})
 	result = append(result, &network_customizations.VirtualNetworkTapExtension{})
 	result = append(result, &network_customizations.VirtualRouterExtension{})
@@ -8633,6 +8793,9 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &storagesync_customizations.StorageSyncServicesSyncGroupExtension{})
 	result = append(result, &storagesync_customizations.StorageSyncServicesSyncGroupsCloudEndpointExtension{})
 	result = append(result, &storagesync_customizations.StorageSyncServicesSyncGroupsServerEndpointExtension{})
+	result = append(result, &streamanalytics_customizations.ClusterExtension{})
+	result = append(result, &streamanalytics_customizations.ClustersPrivateEndpointExtension{})
+	result = append(result, &streamanalytics_customizations.StreamingJobExtension{})
 	result = append(result, &subscription_customizations.SubscriptionTenantPolicyExtension{})
 	result = append(result, &synapse_customizations.PrivateLinkHubExtension{})
 	result = append(result, &synapse_customizations.WorkspacesAdministratorExtension{})
@@ -15148,6 +15311,515 @@ func indexStorageStorageAccountsBlobAccessPointConfigurationS3CompatibleSecretAc
 		return nil
 	}
 	return obj.Spec.Properties.Source.S3Compatible.Auth.AccessKey.SecretAccessKey.Index()
+}
+
+// indexStreamanalyticsStreamingJobAggregateMicrosoftMachineLearningWebServiceApiKey an index function for streamanalytics_v20200301.StreamingJob .spec.functions.properties.aggregate.binding.microsoftMachineLearningWebService.apiKey
+func indexStreamanalyticsStreamingJobAggregateMicrosoftMachineLearningWebServiceApiKey(rawObj client.Object) []string {
+	obj, ok := rawObj.(*streamanalytics_v20200301.StreamingJob)
+	if !ok {
+		return nil
+	}
+	var result []string
+	for _, functionItem := range obj.Spec.Functions {
+		if functionItem.Properties == nil {
+			continue
+		}
+		if functionItem.Properties.Aggregate == nil {
+			continue
+		}
+		if functionItem.Properties.Aggregate.Binding == nil {
+			continue
+		}
+		if functionItem.Properties.Aggregate.Binding.MicrosoftMachineLearningWebService == nil {
+			continue
+		}
+		if functionItem.Properties.Aggregate.Binding.MicrosoftMachineLearningWebService.ApiKey == nil {
+			continue
+		}
+		result = append(result, functionItem.Properties.Aggregate.Binding.MicrosoftMachineLearningWebService.ApiKey.Index()...)
+	}
+	return result
+}
+
+// indexStreamanalyticsStreamingJobJobStorageAccountAccountKey an index function for streamanalytics_v20200301.StreamingJob .spec.jobStorageAccount.accountKey
+func indexStreamanalyticsStreamingJobJobStorageAccountAccountKey(rawObj client.Object) []string {
+	obj, ok := rawObj.(*streamanalytics_v20200301.StreamingJob)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.JobStorageAccount == nil {
+		return nil
+	}
+	if obj.Spec.JobStorageAccount.AccountKey == nil {
+		return nil
+	}
+	return obj.Spec.JobStorageAccount.AccountKey.Index()
+}
+
+// indexStreamanalyticsStreamingJobOutputsMicrosoftAzureFunctionApiKey an index function for streamanalytics_v20200301.StreamingJob .spec.outputs.datasource.microsoftAzureFunction.apiKey
+func indexStreamanalyticsStreamingJobOutputsMicrosoftAzureFunctionApiKey(rawObj client.Object) []string {
+	obj, ok := rawObj.(*streamanalytics_v20200301.StreamingJob)
+	if !ok {
+		return nil
+	}
+	var result []string
+	for _, outputItem := range obj.Spec.Outputs {
+		if outputItem.Datasource == nil {
+			continue
+		}
+		if outputItem.Datasource.MicrosoftAzureFunction == nil {
+			continue
+		}
+		if outputItem.Datasource.MicrosoftAzureFunction.ApiKey == nil {
+			continue
+		}
+		result = append(result, outputItem.Datasource.MicrosoftAzureFunction.ApiKey.Index()...)
+	}
+	return result
+}
+
+// indexStreamanalyticsStreamingJobOutputsMicrosoftDataLakeAccountsRefreshToken an index function for streamanalytics_v20200301.StreamingJob .spec.outputs.datasource.microsoftDataLakeAccounts.refreshToken
+func indexStreamanalyticsStreamingJobOutputsMicrosoftDataLakeAccountsRefreshToken(rawObj client.Object) []string {
+	obj, ok := rawObj.(*streamanalytics_v20200301.StreamingJob)
+	if !ok {
+		return nil
+	}
+	var result []string
+	for _, outputItem := range obj.Spec.Outputs {
+		if outputItem.Datasource == nil {
+			continue
+		}
+		if outputItem.Datasource.MicrosoftDataLakeAccounts == nil {
+			continue
+		}
+		if outputItem.Datasource.MicrosoftDataLakeAccounts.RefreshToken == nil {
+			continue
+		}
+		result = append(result, outputItem.Datasource.MicrosoftDataLakeAccounts.RefreshToken.Index()...)
+	}
+	return result
+}
+
+// indexStreamanalyticsStreamingJobOutputsMicrosoftEventHubEventHubSharedAccessPolicyKey an index function for streamanalytics_v20200301.StreamingJob .spec.outputs.datasource.microsoftEventHubEventHub.sharedAccessPolicyKey
+func indexStreamanalyticsStreamingJobOutputsMicrosoftEventHubEventHubSharedAccessPolicyKey(rawObj client.Object) []string {
+	obj, ok := rawObj.(*streamanalytics_v20200301.StreamingJob)
+	if !ok {
+		return nil
+	}
+	var result []string
+	for _, outputItem := range obj.Spec.Outputs {
+		if outputItem.Datasource == nil {
+			continue
+		}
+		if outputItem.Datasource.MicrosoftEventHubEventHub == nil {
+			continue
+		}
+		if outputItem.Datasource.MicrosoftEventHubEventHub.SharedAccessPolicyKey == nil {
+			continue
+		}
+		result = append(result, outputItem.Datasource.MicrosoftEventHubEventHub.SharedAccessPolicyKey.Index()...)
+	}
+	return result
+}
+
+// indexStreamanalyticsStreamingJobOutputsMicrosoftServiceBusEventHubSharedAccessPolicyKey an index function for streamanalytics_v20200301.StreamingJob .spec.outputs.datasource.microsoftServiceBusEventHub.sharedAccessPolicyKey
+func indexStreamanalyticsStreamingJobOutputsMicrosoftServiceBusEventHubSharedAccessPolicyKey(rawObj client.Object) []string {
+	obj, ok := rawObj.(*streamanalytics_v20200301.StreamingJob)
+	if !ok {
+		return nil
+	}
+	var result []string
+	for _, outputItem := range obj.Spec.Outputs {
+		if outputItem.Datasource == nil {
+			continue
+		}
+		if outputItem.Datasource.MicrosoftServiceBusEventHub == nil {
+			continue
+		}
+		if outputItem.Datasource.MicrosoftServiceBusEventHub.SharedAccessPolicyKey == nil {
+			continue
+		}
+		result = append(result, outputItem.Datasource.MicrosoftServiceBusEventHub.SharedAccessPolicyKey.Index()...)
+	}
+	return result
+}
+
+// indexStreamanalyticsStreamingJobOutputsMicrosoftServiceBusQueueSharedAccessPolicyKey an index function for streamanalytics_v20200301.StreamingJob .spec.outputs.datasource.microsoftServiceBusQueue.sharedAccessPolicyKey
+func indexStreamanalyticsStreamingJobOutputsMicrosoftServiceBusQueueSharedAccessPolicyKey(rawObj client.Object) []string {
+	obj, ok := rawObj.(*streamanalytics_v20200301.StreamingJob)
+	if !ok {
+		return nil
+	}
+	var result []string
+	for _, outputItem := range obj.Spec.Outputs {
+		if outputItem.Datasource == nil {
+			continue
+		}
+		if outputItem.Datasource.MicrosoftServiceBusQueue == nil {
+			continue
+		}
+		if outputItem.Datasource.MicrosoftServiceBusQueue.SharedAccessPolicyKey == nil {
+			continue
+		}
+		result = append(result, outputItem.Datasource.MicrosoftServiceBusQueue.SharedAccessPolicyKey.Index()...)
+	}
+	return result
+}
+
+// indexStreamanalyticsStreamingJobOutputsMicrosoftServiceBusTopicSharedAccessPolicyKey an index function for streamanalytics_v20200301.StreamingJob .spec.outputs.datasource.microsoftServiceBusTopic.sharedAccessPolicyKey
+func indexStreamanalyticsStreamingJobOutputsMicrosoftServiceBusTopicSharedAccessPolicyKey(rawObj client.Object) []string {
+	obj, ok := rawObj.(*streamanalytics_v20200301.StreamingJob)
+	if !ok {
+		return nil
+	}
+	var result []string
+	for _, outputItem := range obj.Spec.Outputs {
+		if outputItem.Datasource == nil {
+			continue
+		}
+		if outputItem.Datasource.MicrosoftServiceBusTopic == nil {
+			continue
+		}
+		if outputItem.Datasource.MicrosoftServiceBusTopic.SharedAccessPolicyKey == nil {
+			continue
+		}
+		result = append(result, outputItem.Datasource.MicrosoftServiceBusTopic.SharedAccessPolicyKey.Index()...)
+	}
+	return result
+}
+
+// indexStreamanalyticsStreamingJobOutputsMicrosoftSqlServerDataWarehousePassword an index function for streamanalytics_v20200301.StreamingJob .spec.outputs.datasource.microsoftSqlServerDataWarehouse.password
+func indexStreamanalyticsStreamingJobOutputsMicrosoftSqlServerDataWarehousePassword(rawObj client.Object) []string {
+	obj, ok := rawObj.(*streamanalytics_v20200301.StreamingJob)
+	if !ok {
+		return nil
+	}
+	var result []string
+	for _, outputItem := range obj.Spec.Outputs {
+		if outputItem.Datasource == nil {
+			continue
+		}
+		if outputItem.Datasource.MicrosoftSqlServerDataWarehouse == nil {
+			continue
+		}
+		if outputItem.Datasource.MicrosoftSqlServerDataWarehouse.Password == nil {
+			continue
+		}
+		result = append(result, outputItem.Datasource.MicrosoftSqlServerDataWarehouse.Password.Index()...)
+	}
+	return result
+}
+
+// indexStreamanalyticsStreamingJobOutputsMicrosoftSqlServerDatabasePassword an index function for streamanalytics_v20200301.StreamingJob .spec.outputs.datasource.microsoftSqlServerDatabase.password
+func indexStreamanalyticsStreamingJobOutputsMicrosoftSqlServerDatabasePassword(rawObj client.Object) []string {
+	obj, ok := rawObj.(*streamanalytics_v20200301.StreamingJob)
+	if !ok {
+		return nil
+	}
+	var result []string
+	for _, outputItem := range obj.Spec.Outputs {
+		if outputItem.Datasource == nil {
+			continue
+		}
+		if outputItem.Datasource.MicrosoftSqlServerDatabase == nil {
+			continue
+		}
+		if outputItem.Datasource.MicrosoftSqlServerDatabase.Password == nil {
+			continue
+		}
+		result = append(result, outputItem.Datasource.MicrosoftSqlServerDatabase.Password.Index()...)
+	}
+	return result
+}
+
+// indexStreamanalyticsStreamingJobOutputsMicrosoftStorageDocumentDBAccountKey an index function for streamanalytics_v20200301.StreamingJob .spec.outputs.datasource.microsoftStorageDocumentDB.accountKey
+func indexStreamanalyticsStreamingJobOutputsMicrosoftStorageDocumentDBAccountKey(rawObj client.Object) []string {
+	obj, ok := rawObj.(*streamanalytics_v20200301.StreamingJob)
+	if !ok {
+		return nil
+	}
+	var result []string
+	for _, outputItem := range obj.Spec.Outputs {
+		if outputItem.Datasource == nil {
+			continue
+		}
+		if outputItem.Datasource.MicrosoftStorageDocumentDB == nil {
+			continue
+		}
+		if outputItem.Datasource.MicrosoftStorageDocumentDB.AccountKey == nil {
+			continue
+		}
+		result = append(result, outputItem.Datasource.MicrosoftStorageDocumentDB.AccountKey.Index()...)
+	}
+	return result
+}
+
+// indexStreamanalyticsStreamingJobOutputsMicrosoftStorageTableAccountKey an index function for streamanalytics_v20200301.StreamingJob .spec.outputs.datasource.microsoftStorageTable.accountKey
+func indexStreamanalyticsStreamingJobOutputsMicrosoftStorageTableAccountKey(rawObj client.Object) []string {
+	obj, ok := rawObj.(*streamanalytics_v20200301.StreamingJob)
+	if !ok {
+		return nil
+	}
+	var result []string
+	for _, outputItem := range obj.Spec.Outputs {
+		if outputItem.Datasource == nil {
+			continue
+		}
+		if outputItem.Datasource.MicrosoftStorageTable == nil {
+			continue
+		}
+		if outputItem.Datasource.MicrosoftStorageTable.AccountKey == nil {
+			continue
+		}
+		result = append(result, outputItem.Datasource.MicrosoftStorageTable.AccountKey.Index()...)
+	}
+	return result
+}
+
+// indexStreamanalyticsStreamingJobOutputsPowerBIRefreshToken an index function for streamanalytics_v20200301.StreamingJob .spec.outputs.datasource.powerBI.refreshToken
+func indexStreamanalyticsStreamingJobOutputsPowerBIRefreshToken(rawObj client.Object) []string {
+	obj, ok := rawObj.(*streamanalytics_v20200301.StreamingJob)
+	if !ok {
+		return nil
+	}
+	var result []string
+	for _, outputItem := range obj.Spec.Outputs {
+		if outputItem.Datasource == nil {
+			continue
+		}
+		if outputItem.Datasource.PowerBI == nil {
+			continue
+		}
+		if outputItem.Datasource.PowerBI.RefreshToken == nil {
+			continue
+		}
+		result = append(result, outputItem.Datasource.PowerBI.RefreshToken.Index()...)
+	}
+	return result
+}
+
+// indexStreamanalyticsStreamingJobOutputsStorageAccountsAccountKey an index function for streamanalytics_v20200301.StreamingJob .spec.outputs.datasource.microsoftStorageBlob.storageAccounts.accountKey
+func indexStreamanalyticsStreamingJobOutputsStorageAccountsAccountKey(rawObj client.Object) []string {
+	obj, ok := rawObj.(*streamanalytics_v20200301.StreamingJob)
+	if !ok {
+		return nil
+	}
+	var result []string
+	for _, outputItem := range obj.Spec.Outputs {
+		if outputItem.Datasource == nil {
+			continue
+		}
+		if outputItem.Datasource.MicrosoftStorageBlob == nil {
+			continue
+		}
+		for _, storageAccountItem := range outputItem.Datasource.MicrosoftStorageBlob.StorageAccounts {
+			if storageAccountItem.AccountKey == nil {
+				continue
+			}
+			result = append(result, storageAccountItem.AccountKey.Index()...)
+		}
+	}
+	return result
+}
+
+// indexStreamanalyticsStreamingJobReferenceMicrosoftSqlServerDatabasePassword an index function for streamanalytics_v20200301.StreamingJob .spec.inputs.properties.reference.datasource.microsoftSqlServerDatabase.password
+func indexStreamanalyticsStreamingJobReferenceMicrosoftSqlServerDatabasePassword(rawObj client.Object) []string {
+	obj, ok := rawObj.(*streamanalytics_v20200301.StreamingJob)
+	if !ok {
+		return nil
+	}
+	var result []string
+	for _, inputItem := range obj.Spec.Inputs {
+		if inputItem.Properties == nil {
+			continue
+		}
+		if inputItem.Properties.Reference == nil {
+			continue
+		}
+		if inputItem.Properties.Reference.Datasource == nil {
+			continue
+		}
+		if inputItem.Properties.Reference.Datasource.MicrosoftSqlServerDatabase == nil {
+			continue
+		}
+		if inputItem.Properties.Reference.Datasource.MicrosoftSqlServerDatabase.Password == nil {
+			continue
+		}
+		result = append(result, inputItem.Properties.Reference.Datasource.MicrosoftSqlServerDatabase.Password.Index()...)
+	}
+	return result
+}
+
+// indexStreamanalyticsStreamingJobReferenceStorageAccountsAccountKey an index function for streamanalytics_v20200301.StreamingJob .spec.inputs.properties.reference.datasource.microsoftStorageBlob.storageAccounts.accountKey
+func indexStreamanalyticsStreamingJobReferenceStorageAccountsAccountKey(rawObj client.Object) []string {
+	obj, ok := rawObj.(*streamanalytics_v20200301.StreamingJob)
+	if !ok {
+		return nil
+	}
+	var result []string
+	for _, inputItem := range obj.Spec.Inputs {
+		if inputItem.Properties == nil {
+			continue
+		}
+		if inputItem.Properties.Reference == nil {
+			continue
+		}
+		if inputItem.Properties.Reference.Datasource == nil {
+			continue
+		}
+		if inputItem.Properties.Reference.Datasource.MicrosoftStorageBlob == nil {
+			continue
+		}
+		for _, storageAccountItem := range inputItem.Properties.Reference.Datasource.MicrosoftStorageBlob.StorageAccounts {
+			if storageAccountItem.AccountKey == nil {
+				continue
+			}
+			result = append(result, storageAccountItem.AccountKey.Index()...)
+		}
+	}
+	return result
+}
+
+// indexStreamanalyticsStreamingJobScalarMicrosoftMachineLearningWebServiceApiKey an index function for streamanalytics_v20200301.StreamingJob .spec.functions.properties.scalar.binding.microsoftMachineLearningWebService.apiKey
+func indexStreamanalyticsStreamingJobScalarMicrosoftMachineLearningWebServiceApiKey(rawObj client.Object) []string {
+	obj, ok := rawObj.(*streamanalytics_v20200301.StreamingJob)
+	if !ok {
+		return nil
+	}
+	var result []string
+	for _, functionItem := range obj.Spec.Functions {
+		if functionItem.Properties == nil {
+			continue
+		}
+		if functionItem.Properties.Scalar == nil {
+			continue
+		}
+		if functionItem.Properties.Scalar.Binding == nil {
+			continue
+		}
+		if functionItem.Properties.Scalar.Binding.MicrosoftMachineLearningWebService == nil {
+			continue
+		}
+		if functionItem.Properties.Scalar.Binding.MicrosoftMachineLearningWebService.ApiKey == nil {
+			continue
+		}
+		result = append(result, functionItem.Properties.Scalar.Binding.MicrosoftMachineLearningWebService.ApiKey.Index()...)
+	}
+	return result
+}
+
+// indexStreamanalyticsStreamingJobStreamMicrosoftDevicesIotHubsSharedAccessPolicyKey an index function for streamanalytics_v20200301.StreamingJob .spec.inputs.properties.stream.datasource.microsoftDevicesIotHubs.sharedAccessPolicyKey
+func indexStreamanalyticsStreamingJobStreamMicrosoftDevicesIotHubsSharedAccessPolicyKey(rawObj client.Object) []string {
+	obj, ok := rawObj.(*streamanalytics_v20200301.StreamingJob)
+	if !ok {
+		return nil
+	}
+	var result []string
+	for _, inputItem := range obj.Spec.Inputs {
+		if inputItem.Properties == nil {
+			continue
+		}
+		if inputItem.Properties.Stream == nil {
+			continue
+		}
+		if inputItem.Properties.Stream.Datasource == nil {
+			continue
+		}
+		if inputItem.Properties.Stream.Datasource.MicrosoftDevicesIotHubs == nil {
+			continue
+		}
+		if inputItem.Properties.Stream.Datasource.MicrosoftDevicesIotHubs.SharedAccessPolicyKey == nil {
+			continue
+		}
+		result = append(result, inputItem.Properties.Stream.Datasource.MicrosoftDevicesIotHubs.SharedAccessPolicyKey.Index()...)
+	}
+	return result
+}
+
+// indexStreamanalyticsStreamingJobStreamMicrosoftEventHubEventHubSharedAccessPolicyKey an index function for streamanalytics_v20200301.StreamingJob .spec.inputs.properties.stream.datasource.microsoftEventHubEventHub.sharedAccessPolicyKey
+func indexStreamanalyticsStreamingJobStreamMicrosoftEventHubEventHubSharedAccessPolicyKey(rawObj client.Object) []string {
+	obj, ok := rawObj.(*streamanalytics_v20200301.StreamingJob)
+	if !ok {
+		return nil
+	}
+	var result []string
+	for _, inputItem := range obj.Spec.Inputs {
+		if inputItem.Properties == nil {
+			continue
+		}
+		if inputItem.Properties.Stream == nil {
+			continue
+		}
+		if inputItem.Properties.Stream.Datasource == nil {
+			continue
+		}
+		if inputItem.Properties.Stream.Datasource.MicrosoftEventHubEventHub == nil {
+			continue
+		}
+		if inputItem.Properties.Stream.Datasource.MicrosoftEventHubEventHub.SharedAccessPolicyKey == nil {
+			continue
+		}
+		result = append(result, inputItem.Properties.Stream.Datasource.MicrosoftEventHubEventHub.SharedAccessPolicyKey.Index()...)
+	}
+	return result
+}
+
+// indexStreamanalyticsStreamingJobStreamMicrosoftServiceBusEventHubSharedAccessPolicyKey an index function for streamanalytics_v20200301.StreamingJob .spec.inputs.properties.stream.datasource.microsoftServiceBusEventHub.sharedAccessPolicyKey
+func indexStreamanalyticsStreamingJobStreamMicrosoftServiceBusEventHubSharedAccessPolicyKey(rawObj client.Object) []string {
+	obj, ok := rawObj.(*streamanalytics_v20200301.StreamingJob)
+	if !ok {
+		return nil
+	}
+	var result []string
+	for _, inputItem := range obj.Spec.Inputs {
+		if inputItem.Properties == nil {
+			continue
+		}
+		if inputItem.Properties.Stream == nil {
+			continue
+		}
+		if inputItem.Properties.Stream.Datasource == nil {
+			continue
+		}
+		if inputItem.Properties.Stream.Datasource.MicrosoftServiceBusEventHub == nil {
+			continue
+		}
+		if inputItem.Properties.Stream.Datasource.MicrosoftServiceBusEventHub.SharedAccessPolicyKey == nil {
+			continue
+		}
+		result = append(result, inputItem.Properties.Stream.Datasource.MicrosoftServiceBusEventHub.SharedAccessPolicyKey.Index()...)
+	}
+	return result
+}
+
+// indexStreamanalyticsStreamingJobStreamStorageAccountsAccountKey an index function for streamanalytics_v20200301.StreamingJob .spec.inputs.properties.stream.datasource.microsoftStorageBlob.storageAccounts.accountKey
+func indexStreamanalyticsStreamingJobStreamStorageAccountsAccountKey(rawObj client.Object) []string {
+	obj, ok := rawObj.(*streamanalytics_v20200301.StreamingJob)
+	if !ok {
+		return nil
+	}
+	var result []string
+	for _, inputItem := range obj.Spec.Inputs {
+		if inputItem.Properties == nil {
+			continue
+		}
+		if inputItem.Properties.Stream == nil {
+			continue
+		}
+		if inputItem.Properties.Stream.Datasource == nil {
+			continue
+		}
+		if inputItem.Properties.Stream.Datasource.MicrosoftStorageBlob == nil {
+			continue
+		}
+		for _, storageAccountItem := range inputItem.Properties.Stream.Datasource.MicrosoftStorageBlob.StorageAccounts {
+			if storageAccountItem.AccountKey == nil {
+				continue
+			}
+			result = append(result, storageAccountItem.AccountKey.Index()...)
+		}
+	}
+	return result
 }
 
 // indexSynapseWorkspacesAdministratorLoginFromConfig an index function for synapse_v20210601.WorkspacesAdministrator .spec.loginFromConfig

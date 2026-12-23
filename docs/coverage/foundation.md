@@ -178,7 +178,7 @@ adds a kind to these services but #5843 (`botservice` `BotService`,
 | # | Service: proposed kinds | Azure resources (attributes) | ASO today | Not proposed, and why | `azurerm` | Live | Size |
 | ---: | --- | --- | --- | --- | --- | --- | --- |
 | t21a | Azure NetApp Files: `NetAppAccount`, `...CapacityPool`, `...Volume`, volume snapshots, subvolumes, quota rules and buckets, snapshot and backup policies, backup vaults and backups, volume groups (**built 2026-11-28**, `docs/plan.md` f93, but caches) | `netAppAccounts` and 12 children (295); 2026-08-01 | none | `capacityPools/caches` (new, a cache of an on-premises ONTAP volume: later in the row) | 9 resources | an account and a policy are free; a capacity pool bills its provisioned size by the hour from 1 TiB (not live) | L |
-| t21b | Stream Analytics: `StreamingJob` and its `Input`, `Output`, `Function`, `Transformation`; `Cluster` and its private endpoints (read 2026-11-28, not built yet: a job's PUT "creates a streaming job or replaces an already existing" one, and its inputs, outputs, functions and transformation are lists in the job's body that only a PUT sets, so ASO's reconciler, which PUTs the job on every change, would drop the children made as their own kinds; the job needs `$resourceLifecycleOwnedByParent` on the four lists and an `ARMResourceModifier` that copies them from a GET, as ExpressRoute circuits keep their peerings, `generator/_extensions/network/customizations/express_route_children.go`) | `streamingjobs` and 4 children, `clusters` and 1 (122); 2020-03-01 | none | none | 6 | a job that is never started bills nothing; a cluster bills by the hour (not live) | M (inputs and outputs are unions: measure) |
+| t21b | Stream Analytics: `StreamingJob` and its `Input`, `Output`, `Function`, `Transformation`; `Cluster` and its private endpoints (**built 2026-12-23**, `docs/plan.md` f111) | `streamingjobs` and 4 children, `clusters` and 1 (122); 2020-03-01 | none | none | 6 | a job that is never started bills nothing; a cluster bills by the hour (not live) | M (inputs and outputs are unions: measure) |
 | t21c | Azure Virtual Desktop: `HostPool`, `ApplicationGroup` and its `Application`, `Workspace`, `ScalingPlan` and its pooled and personal schedules, app attach and MSIX packages, private endpoint connections (**built 2026-12-23**, `docs/plan.md` f102) | 11 types (241); 2025-10-10 | none | none | 5 | the control plane is free (session hosts are VMs, not made) | M |
 | t21d | Dev Center: `DevCenter` and its catalogs, dev box definitions, environment types, galleries, attached networks, project policies; `NetworkConnection`; `Project` and its catalogs, environment types, pools and their schedules (**built 2026-12-23**, `docs/plan.md` f103; but environment types) | 13 types (106); 2025-02-01 | none | `devcenters/encryptionSets` (preview only) | 5 | a dev center, project and environment type are free; pools bill dev boxes (none made) | M |
 | t21e | Azure Databricks: `Workspace`, `AccessConnector`, `WorkspacesVirtualNetworkPeering`, private endpoint connections | 4 types (85); 2026-01-01 | none | none | 3 | an access connector is free; a workspace bills nothing until clusters run (its managed resource group holds storage: cents) | S |
@@ -205,10 +205,10 @@ Generated: every resource of the two categories, by the order of the services in
 
 | Category | Services | Resources | Attributes | Official | Ours beyond | Uncovered |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| platform-foundation | 18 | 246 | 3,147 | 47.3% | 43.3% | 9.3% |
+| platform-foundation | 18 | 246 | 3,147 | 47.3% | 43.5% | 9.2% |
 | security-adjacent | 7 | 93 | 999 | 9.0% | 83.8% | 7.2% |
 | application | 35 | 823 | 9,670 | 38.3% | 39.7% | 21.9% |
-| other | 230 | 1,262 | 18,773 | 0.6% | 10.5% | 88.8% |
+| other | 230 | 1,262 | 18,773 | 0.6% | 11.3% | 88.1% |
 
 ### platform-foundation: 246 resources (18 with no kind, 81 partly covered, 147 covered)
 
@@ -602,5 +602,5 @@ built or not and why: `docs/plan.md` f90 and f91 (2026-11-28).
 | 24 | `Microsoft.CertificateRegistration/certificateOrders` | 3 | `azurerm_app_service_certificate_order` | 0 | true | 1 |
 | 25 | `Microsoft.CustomProviders/resourceProviders` | 3 | `azurerm_custom_provider` | 0 | true | 1 |
 
-83 in all: [`upjet-gaps.csv`](upjet-gaps.csv).
+78 in all: [`upjet-gaps.csv`](upjet-gaps.csv).
 <!-- upjet-gaps:end -->

@@ -89,6 +89,7 @@ rules:
   - storagediscovery.azure.hfl.dev
   - storagemover.azure.hfl.dev
   - storagesync.azure.hfl.dev
+  - streamanalytics.azure.hfl.dev
   - subscription.azure.hfl.dev
   - synapse.azure.hfl.dev
   - videoindexer.azure.hfl.dev
@@ -179,6 +180,7 @@ rules:
   - storagediscovery.azure.hfl.dev
   - storagemover.azure.hfl.dev
   - storagesync.azure.hfl.dev
+  - streamanalytics.azure.hfl.dev
   - subscription.azure.hfl.dev
   - synapse.azure.hfl.dev
   - videoindexer.azure.hfl.dev

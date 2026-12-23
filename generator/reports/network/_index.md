@@ -12,12 +12,14 @@ no_list: true
 |--------------------------------------------------------|-------------|-------------|----------------|--------|
 | ApplicationGateway                                     | 2026-03-01  | v20260301   | v0.1.0         | -      |
 | ApplicationSecurityGroupsAddressPrefixSet              | 2026-03-01  | v20260301   | v0.1.0         | -      |
+| CustomIpPrefix                                         | 2026-03-01  | v20260301   | v0.1.0         | -      |
 | DdosCustomPolicy                                       | 2026-03-01  | v20260301   | v0.1.0         | -      |
 | DnsResolverDomainList                                  | 2025-05-01  | v20250501   | v0.1.0         | -      |
 | DnsResolverPoliciesDnsSecurityRule                     | 2025-05-01  | v20250501   | v0.1.0         | -      |
 | DnsResolverPoliciesVirtualNetworkLink                  | 2025-05-01  | v20250501   | v0.1.0         | -      |
 | DnsResolverPolicy                                      | 2025-05-01  | v20250501   | v0.1.0         | -      |
 | DnsZonesSOARecord                                      | 2018-05-01  | v20180501   | v0.1.0         | -      |
+| DscpConfiguration                                      | 2026-03-01  | v20260301   | v0.1.0         | -      |
 | ExpressRouteCircuit                                    | 2026-03-01  | v20260301   | v0.1.0         | -      |
 | ExpressRouteCircuitsAuthorization                      | 2026-03-01  | v20260301   | v0.1.0         | -      |
 | ExpressRouteCircuitsPeering                            | 2026-03-01  | v20260301   | v0.1.0         | -      |
@@ -32,6 +34,8 @@ no_list: true
 | FirewallPoliciesKubeSelectorGroup                      | 2026-03-01  | v20260301   | v0.1.0         | -      |
 | FirewallPoliciesRuleCollectionGroupDraft               | 2026-03-01  | v20260301   | v0.1.0         | -      |
 | FirewallPoliciesSignatureOverride                      | 2026-03-01  | v20260301   | v0.1.0         | -      |
+| InterconnectGroup                                      | 2026-03-01  | v20260301   | v0.1.0         | -      |
+| IpAllocation                                           | 2026-03-01  | v20260301   | v0.1.0         | -      |
 | IpGroup                                                | 2026-03-01  | v20260301   | v0.1.0         | -      |
 | LocalNetworkGateway                                    | 2026-03-01  | v20260301   | v0.1.0         | -      |
 | NetworkInterfacesTapConfiguration                      | 2026-03-01  | v20260301   | v0.1.0         | -      |
@@ -77,6 +81,7 @@ no_list: true
 | SecurityPartnerProvider                                | 2026-03-01  | v20260301   | v0.1.0         | -      |
 | ServiceEndpointPoliciesServiceEndpointPolicyDefinition | 2026-03-01  | v20260301   | v0.1.0         | -      |
 | ServiceEndpointPolicy                                  | 2026-03-01  | v20260301   | v0.1.0         | -      |
+| ServiceGateway                                         | 2026-03-01  | v20260301   | v0.1.0         | -      |
 | VirtualHub                                             | 2026-03-01  | v20260301   | v0.1.0         | -      |
 | VirtualHubsBgpConnection                               | 2026-03-01  | v20260301   | v0.1.0         | -      |
 | VirtualHubsConnectionPolicy                            | 2026-03-01  | v20260301   | v0.1.0         | -      |
@@ -86,6 +91,7 @@ no_list: true
 | VirtualHubsRouteMap                                    | 2026-03-01  | v20260301   | v0.1.0         | -      |
 | VirtualHubsRouteTable                                  | 2026-03-01  | v20260301   | v0.1.0         | -      |
 | VirtualHubsRoutingIntent                               | 2026-03-01  | v20260301   | v0.1.0         | -      |
+| VirtualNetworkAppliance                                | 2026-03-01  | v20260301   | v0.1.0         | -      |
 | VirtualNetworkGatewayConnection                        | 2026-03-01  | v20260301   | v0.1.0         | -      |
 | VirtualNetworkTap                                      | 2026-03-01  | v20260301   | v0.1.0         | -      |
 | VirtualRouter                                          | 2026-03-01  | v20260301   | v0.1.0         | -      |

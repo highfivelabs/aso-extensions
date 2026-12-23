@@ -1479,6 +1479,106 @@ ApplicationSecurityGroupsAddressPrefixSet_Spec: Object (2 properties)
 └── Properties: *Object (1 property)
     └── AddressPrefixes: string[]
 
+CustomIpPrefix_STATUS: Object (9 properties)
+├── Etag: *string
+├── ExtendedLocation: *Object (2 properties)
+│   ├── Name: *string
+│   └── Type: *Enum (1 value)
+│       └── "EdgeZone"
+├── Id: *string
+├── Location: *string
+├── Name: *string
+├── Properties: *Object (15 properties)
+│   ├── Asn: *string
+│   ├── AuthorizationMessage: *string
+│   ├── ChildCustomIpPrefixes: Object (1 property)[]
+│   │   └── Id: *string
+│   ├── Cidr: *string
+│   ├── CommissionedState: *Enum (8 values)
+│   │   ├── "Commissioned"
+│   │   ├── "CommissionedNoInternetAdvertise"
+│   │   ├── "Commissioning"
+│   │   ├── "Decommissioning"
+│   │   ├── "Deprovisioned"
+│   │   ├── "Deprovisioning"
+│   │   ├── "Provisioned"
+│   │   └── "Provisioning"
+│   ├── CustomIpPrefixParent: *Object (1 property)
+│   │   └── Id: *string
+│   ├── ExpressRouteAdvertise: *bool
+│   ├── FailedReason: *string
+│   ├── Geo: *Enum (9 values)
+│   │   ├── "AFRI"
+│   │   ├── "APAC"
+│   │   ├── "AQ"
+│   │   ├── "EURO"
+│   │   ├── "GLOBAL"
+│   │   ├── "LATAM"
+│   │   ├── "ME"
+│   │   ├── "NAM"
+│   │   └── "OCEANIA"
+│   ├── NoInternetAdvertise: *bool
+│   ├── PrefixType: *Enum (3 values)
+│   │   ├── "Child"
+│   │   ├── "Parent"
+│   │   └── "Singular"
+│   ├── ProvisioningState: *Enum (6 values)
+│   │   ├── "Canceled"
+│   │   ├── "Creating"
+│   │   ├── "Deleting"
+│   │   ├── "Failed"
+│   │   ├── "Succeeded"
+│   │   └── "Updating"
+│   ├── PublicIpPrefixes: Object (1 property)[]
+│   │   └── Id: *string
+│   ├── ResourceGuid: *string
+│   └── SignedMessage: *string
+├── Tags: map[string]string
+├── Type: *string
+└── Zones: string[]
+
+CustomIpPrefix_Spec: Object (6 properties)
+├── ExtendedLocation: *Object (2 properties)
+│   ├── Name: *string
+│   └── Type: *Enum (1 value)
+│       └── "EdgeZone"
+├── Location: *string
+├── Name: string
+├── Properties: *Object (10 properties)
+│   ├── Asn: *string
+│   ├── AuthorizationMessage: *string
+│   ├── Cidr: *string
+│   ├── CommissionedState: *Enum (8 values)
+│   │   ├── "Commissioned"
+│   │   ├── "CommissionedNoInternetAdvertise"
+│   │   ├── "Commissioning"
+│   │   ├── "Decommissioning"
+│   │   ├── "Deprovisioned"
+│   │   ├── "Deprovisioning"
+│   │   ├── "Provisioned"
+│   │   └── "Provisioning"
+│   ├── CustomIpPrefixParent: *Object (1 property)
+│   │   └── Id: *string
+│   ├── ExpressRouteAdvertise: *bool
+│   ├── Geo: *Enum (9 values)
+│   │   ├── "AFRI"
+│   │   ├── "APAC"
+│   │   ├── "AQ"
+│   │   ├── "EURO"
+│   │   ├── "GLOBAL"
+│   │   ├── "LATAM"
+│   │   ├── "ME"
+│   │   ├── "NAM"
+│   │   └── "OCEANIA"
+│   ├── NoInternetAdvertise: *bool
+│   ├── PrefixType: *Enum (3 values)
+│   │   ├── "Child"
+│   │   ├── "Parent"
+│   │   └── "Singular"
+│   └── SignedMessage: *string
+├── Tags: map[string]string
+└── Zones: string[]
+
 DdosCustomPolicy_STATUS: Object (7 properties)
 ├── Etag: *string
 ├── Id: *string
@@ -1612,6 +1712,126 @@ DdosCustomPolicy_Spec: Object (4 properties)
 │           └── UdpDefaultMitigations: *Object (1 property)
 │               └── PerSourceRateLimiting: *Object (1 property)
 │                   └── PacketsPerSecond: *int
+└── Tags: map[string]string
+
+DscpConfiguration_STATUS: Object (7 properties)
+├── Etag: *string
+├── Id: *string
+├── Location: *string
+├── Name: *string
+├── Properties: *Object (11 properties)
+│   ├── AssociatedNetworkInterfaces: Object (1 property)[]
+│   │   └── Id: *string
+│   ├── DestinationIpRanges: Object (2 properties)[]
+│   │   ├── EndIP: *string
+│   │   └── StartIP: *string
+│   ├── DestinationPortRanges: Object (2 properties)[]
+│   │   ├── End: *int
+│   │   └── Start: *int
+│   ├── Markings: int[]
+│   ├── Protocol: *Enum (9 values)
+│   │   ├── "Ah"
+│   │   ├── "All"
+│   │   ├── "DoNotUse"
+│   │   ├── "Esp"
+│   │   ├── "Gre"
+│   │   ├── "Icmp"
+│   │   ├── "Tcp"
+│   │   ├── "Udp"
+│   │   └── "Vxlan"
+│   ├── ProvisioningState: *Enum (6 values)
+│   │   ├── "Canceled"
+│   │   ├── "Creating"
+│   │   ├── "Deleting"
+│   │   ├── "Failed"
+│   │   ├── "Succeeded"
+│   │   └── "Updating"
+│   ├── QosCollectionId: *string
+│   ├── QosDefinitionCollection: Object (6 properties)[]
+│   │   ├── DestinationIpRanges: Object (2 properties)[]
+│   │   │   ├── EndIP: *string
+│   │   │   └── StartIP: *string
+│   │   ├── DestinationPortRanges: Object (2 properties)[]
+│   │   │   ├── End: *int
+│   │   │   └── Start: *int
+│   │   ├── Markings: int[]
+│   │   ├── Protocol: *Enum (9 values)
+│   │   │   ├── "Ah"
+│   │   │   ├── "All"
+│   │   │   ├── "DoNotUse"
+│   │   │   ├── "Esp"
+│   │   │   ├── "Gre"
+│   │   │   ├── "Icmp"
+│   │   │   ├── "Tcp"
+│   │   │   ├── "Udp"
+│   │   │   └── "Vxlan"
+│   │   ├── SourceIpRanges: Object (2 properties)[]
+│   │   │   ├── EndIP: *string
+│   │   │   └── StartIP: *string
+│   │   └── SourcePortRanges: Object (2 properties)[]
+│   │       ├── End: *int
+│   │       └── Start: *int
+│   ├── ResourceGuid: *string
+│   ├── SourceIpRanges: Object (2 properties)[]
+│   │   ├── EndIP: *string
+│   │   └── StartIP: *string
+│   └── SourcePortRanges: Object (2 properties)[]
+│       ├── End: *int
+│       └── Start: *int
+├── Tags: map[string]string
+└── Type: *string
+
+DscpConfiguration_Spec: Object (4 properties)
+├── Location: *string
+├── Name: string
+├── Properties: *Object (7 properties)
+│   ├── DestinationIpRanges: Object (2 properties)[]
+│   │   ├── EndIP: *string
+│   │   └── StartIP: *string
+│   ├── DestinationPortRanges: Object (2 properties)[]
+│   │   ├── End: *int
+│   │   └── Start: *int
+│   ├── Markings: int[]
+│   ├── Protocol: *Enum (9 values)
+│   │   ├── "Ah"
+│   │   ├── "All"
+│   │   ├── "DoNotUse"
+│   │   ├── "Esp"
+│   │   ├── "Gre"
+│   │   ├── "Icmp"
+│   │   ├── "Tcp"
+│   │   ├── "Udp"
+│   │   └── "Vxlan"
+│   ├── QosDefinitionCollection: Object (6 properties)[]
+│   │   ├── DestinationIpRanges: Object (2 properties)[]
+│   │   │   ├── EndIP: *string
+│   │   │   └── StartIP: *string
+│   │   ├── DestinationPortRanges: Object (2 properties)[]
+│   │   │   ├── End: *int
+│   │   │   └── Start: *int
+│   │   ├── Markings: int[]
+│   │   ├── Protocol: *Enum (9 values)
+│   │   │   ├── "Ah"
+│   │   │   ├── "All"
+│   │   │   ├── "DoNotUse"
+│   │   │   ├── "Esp"
+│   │   │   ├── "Gre"
+│   │   │   ├── "Icmp"
+│   │   │   ├── "Tcp"
+│   │   │   ├── "Udp"
+│   │   │   └── "Vxlan"
+│   │   ├── SourceIpRanges: Object (2 properties)[]
+│   │   │   ├── EndIP: *string
+│   │   │   └── StartIP: *string
+│   │   └── SourcePortRanges: Object (2 properties)[]
+│   │       ├── End: *int
+│   │       └── Start: *int
+│   ├── SourceIpRanges: Object (2 properties)[]
+│   │   ├── EndIP: *string
+│   │   └── StartIP: *string
+│   └── SourcePortRanges: Object (2 properties)[]
+│       ├── End: *int
+│       └── Start: *int
 └── Tags: map[string]string
 
 ExpressRouteCircuit_STATUS: Object (8 properties)
@@ -3007,6 +3227,88 @@ FirewallPoliciesSignatureOverride_Spec: Object (3 properties)
 ├── Properties: *Object (1 property)
 │   └── Signatures: map[string]string
 └── Type: *string
+
+InterconnectGroup_STATUS: Object (7 properties)
+├── Etag: *string
+├── Id: *string
+├── Location: *string
+├── Name: *string
+├── Properties: *Object (5 properties)
+│   ├── ProvisioningState: *Enum (6 values)
+│   │   ├── "Canceled"
+│   │   ├── "Creating"
+│   │   ├── "Deleting"
+│   │   ├── "Failed"
+│   │   ├── "Succeeded"
+│   │   └── "Updating"
+│   ├── ResourceGuid: *string
+│   ├── Scope: *Enum (2 values)
+│   │   ├── "InfiniBand"
+│   │   └── "None"
+│   ├── SubgroupProfile: *Object (3 properties)
+│   │   ├── Scope: *Enum (2 values)
+│   │   │   ├── "None"
+│   │   │   └── "VerticalConnect"
+│   │   ├── Size: *int
+│   │   └── VmSize: *string
+│   └── Subgroups: Object (1 property)[]
+│       └── Id: *string
+├── Tags: map[string]string
+└── Type: *string
+
+InterconnectGroup_Spec: Object (4 properties)
+├── Location: *string
+├── Name: string
+├── Properties: *Object (2 properties)
+│   ├── Scope: *Enum (2 values)
+│   │   ├── "InfiniBand"
+│   │   └── "None"
+│   └── SubgroupProfile: *Object (3 properties)
+│       ├── Scope: *Enum (2 values)
+│       │   ├── "None"
+│       │   └── "VerticalConnect"
+│       ├── Size: *int
+│       └── VmSize: *string
+└── Tags: map[string]string
+
+IpAllocation_STATUS: Object (7 properties)
+├── Etag: *string
+├── Id: *string
+├── Location: *string
+├── Name: *string
+├── Properties: *Object (8 properties)
+│   ├── AllocationTags: map[string]string
+│   ├── IpamAllocationId: *string
+│   ├── Prefix: *string
+│   ├── PrefixLength: *int
+│   ├── PrefixType: *Enum (2 values)
+│   │   ├── "IPv4"
+│   │   └── "IPv6"
+│   ├── Subnet: *Object (1 property)
+│   │   └── Id: *string
+│   ├── Type: *Enum (2 values)
+│   │   ├── "Hypernet"
+│   │   └── "Undefined"
+│   └── VirtualNetwork: *Object (1 property)
+│       └── Id: *string
+├── Tags: map[string]string
+└── Type: *string
+
+IpAllocation_Spec: Object (4 properties)
+├── Location: *string
+├── Name: string
+├── Properties: *Object (6 properties)
+│   ├── AllocationTags: map[string]string
+│   ├── IpamAllocationId: *string
+│   ├── Prefix: *string
+│   ├── PrefixLength: *int
+│   ├── PrefixType: *Enum (2 values)
+│   │   ├── "IPv4"
+│   │   └── "IPv6"
+│   └── Type: *Enum (2 values)
+│       ├── "Hypernet"
+│       └── "Undefined"
+└── Tags: map[string]string
 
 IpGroup_STATUS: Object (7 properties)
 ├── Etag: *string
@@ -5471,6 +5773,88 @@ ServiceEndpointPolicy_Spec: Object (4 properties)
 │           └── ServiceResources: string[]
 └── Tags: map[string]string
 
+ServiceGateway_STATUS: Object (10 properties)
+├── Etag: *string
+├── Id: *string
+├── Location: *string
+├── Name: *string
+├── Properties: *Object (5 properties)
+│   ├── ProvisioningState: *Enum (6 values)
+│   │   ├── "Canceled"
+│   │   ├── "Creating"
+│   │   ├── "Deleting"
+│   │   ├── "Failed"
+│   │   ├── "Succeeded"
+│   │   └── "Updating"
+│   ├── ResourceGuid: *string
+│   ├── RouteTargetAddress: *Object (3 properties)
+│   │   ├── PrivateIPAddress: *string
+│   │   ├── PrivateIPAllocationMethod: *Enum (2 values)
+│   │   │   ├── "Dynamic"
+│   │   │   └── "Static"
+│   │   └── Subnet: *Object (1 property)
+│   │       └── Id: *string
+│   ├── RouteTargetAddressV6: *Object (3 properties)
+│   │   ├── PrivateIPAddress: *string
+│   │   ├── PrivateIPAllocationMethod: *Enum (2 values)
+│   │   │   ├── "Dynamic"
+│   │   │   └── "Static"
+│   │   └── Subnet: *Object (1 property)
+│   │       └── Id: *string
+│   └── VirtualNetwork: *Object (1 property)
+│       └── Id: *string
+├── Sku: *Object (2 properties)
+│   ├── Name: *Enum (1 value)
+│   │   └── "Standard"
+│   └── Tier: *Enum (1 value)
+│       └── "Regional"
+├── SystemData: *Object (6 properties)
+│   ├── CreatedAt: *string
+│   ├── CreatedBy: *string
+│   ├── CreatedByType: *Enum (4 values)
+│   │   ├── "Application"
+│   │   ├── "Key"
+│   │   ├── "ManagedIdentity"
+│   │   └── "User"
+│   ├── LastModifiedAt: *string
+│   ├── LastModifiedBy: *string
+│   └── LastModifiedByType: *Enum (4 values)
+│       ├── "Application"
+│       ├── "Key"
+│       ├── "ManagedIdentity"
+│       └── "User"
+├── Tags: map[string]string
+├── Type: *string
+└── Zones: string[]
+
+ServiceGateway_Spec: Object (6 properties)
+├── Location: *string
+├── Name: string
+├── Properties: *Object (3 properties)
+│   ├── RouteTargetAddress: *Object (3 properties)
+│   │   ├── PrivateIPAddress: *string
+│   │   ├── PrivateIPAllocationMethod: *Enum (2 values)
+│   │   │   ├── "Dynamic"
+│   │   │   └── "Static"
+│   │   └── Subnet: *Object (1 property)
+│   │       └── Id: *string
+│   ├── RouteTargetAddressV6: *Object (3 properties)
+│   │   ├── PrivateIPAddress: *string
+│   │   ├── PrivateIPAllocationMethod: *Enum (2 values)
+│   │   │   ├── "Dynamic"
+│   │   │   └── "Static"
+│   │   └── Subnet: *Object (1 property)
+│   │       └── Id: *string
+│   └── VirtualNetwork: *Object (1 property)
+│       └── Id: *string
+├── Sku: *Object (2 properties)
+│   ├── Name: *Enum (1 value)
+│   │   └── "Standard"
+│   └── Tier: *Enum (1 value)
+│       └── "Regional"
+├── Tags: map[string]string
+└── Zones: string[]
+
 VirtualHub_STATUS: Object (8 properties)
 ├── Etag: *string
 ├── Id: *string
@@ -6016,6 +6400,66 @@ VirtualHubsRoutingIntent_Spec: Object (2 properties)
         ├── Destinations: string[]
         ├── Name: *string
         └── NextHop: *string
+
+VirtualNetworkAppliance_STATUS: Object (7 properties)
+├── Etag: *string
+├── Id: *string
+├── Location: *string
+├── Name: *string
+├── Properties: *Object (7 properties)
+│   ├── BandwidthInGbps: *float64
+│   ├── CapacityProvider: *Object (1 property)
+│   │   └── Id: *string
+│   ├── IpConfigurations: Object (5 properties)[]
+│   │   ├── Etag: *string
+│   │   ├── Id: *string
+│   │   ├── Name: *string
+│   │   ├── Properties: *Object (5 properties)
+│   │   │   ├── Primary: *bool
+│   │   │   ├── PrivateIPAddress: *string
+│   │   │   ├── PrivateIPAddressVersion: *Enum (2 values)
+│   │   │   │   ├── "IPv4"
+│   │   │   │   └── "IPv6"
+│   │   │   ├── PrivateIPAllocationMethod: *Enum (2 values)
+│   │   │   │   ├── "Dynamic"
+│   │   │   │   └── "Static"
+│   │   │   └── ProvisioningState: *Enum (6 values)
+│   │   │       ├── "Canceled"
+│   │   │       ├── "Creating"
+│   │   │       ├── "Deleting"
+│   │   │       ├── "Failed"
+│   │   │       ├── "Succeeded"
+│   │   │       └── "Updating"
+│   │   └── Type: *string
+│   ├── PrivateIPAddressVersion: *Enum (2 values)
+│   │   ├── "DualStack"
+│   │   └── "IPv4"
+│   ├── ProvisioningState: *Enum (6 values)
+│   │   ├── "Canceled"
+│   │   ├── "Creating"
+│   │   ├── "Deleting"
+│   │   ├── "Failed"
+│   │   ├── "Succeeded"
+│   │   └── "Updating"
+│   ├── ResourceGuid: *string
+│   └── Subnet: *Object (1 property)
+│       └── Id: *string
+├── Tags: map[string]string
+└── Type: *string
+
+VirtualNetworkAppliance_Spec: Object (4 properties)
+├── Location: *string
+├── Name: string
+├── Properties: *Object (4 properties)
+│   ├── BandwidthInGbps: *float64
+│   ├── CapacityProvider: *Object (1 property)
+│   │   └── Id: *string
+│   ├── PrivateIPAddressVersion: *Enum (2 values)
+│   │   ├── "DualStack"
+│   │   └── "IPv4"
+│   └── Subnet: *Object (1 property)
+│       └── Id: *string
+└── Tags: map[string]string
 
 VirtualNetworkGatewayConnection_STATUS: Object (7 properties)
 ├── Etag: *string

@@ -2617,35 +2617,6 @@ func (properties *InternetIngressPublicIpsProperties_STATUS) AssignProperties_To
 	return nil
 }
 
-// IP address version.
-// +kubebuilder:validation:Enum={"IPv4","IPv6"}
-type IPVersion string
-
-const (
-	IPVersion_IPv4 = IPVersion("IPv4")
-	IPVersion_IPv6 = IPVersion("IPv6")
-)
-
-// Mapping from string to IPVersion
-var iPVersion_Values = map[string]IPVersion{
-	"ipv4": IPVersion_IPv4,
-	"ipv6": IPVersion_IPv6,
-}
-
-// IP address version.
-type IPVersion_STATUS string
-
-const (
-	IPVersion_STATUS_IPv4 = IPVersion_STATUS("IPv4")
-	IPVersion_STATUS_IPv6 = IPVersion_STATUS("IPv6")
-)
-
-// Mapping from string to IPVersion_STATUS
-var iPVersion_STATUS_Values = map[string]IPVersion_STATUS{
-	"ipv4": IPVersion_STATUS_IPv4,
-	"ipv6": IPVersion_STATUS_IPv6,
-}
-
 // The migration status of a Network Virtual Appliance.
 type NetworkVirtualApplianceMigrationStatus_STATUS struct {
 	// MigrationPhase: The current phase of the migration workflow (for example, Prepare, Execute, Commit, or Abort).

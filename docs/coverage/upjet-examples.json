@@ -1371,6 +1371,30 @@
   ]
  },
  {
+  "group": "streamanalytics.azure.hfl.dev",
+  "version": "v20200301",
+  "kind": "StreamingJob",
+  "example": "streamanalytics/v1beta2/job",
+  "at": "examples/streamanalytics/cluster/v1beta2/job.yaml",
+  "slice": "hack/upjet/provider-upjet-azure.json:48999",
+  "spec": {
+   "compatibilityLevel": "1.2",
+   "dataLocale": "en-GB",
+   "eventsLateArrivalMaxDelayInSeconds": 60,
+   "eventsOutOfOrderMaxDelayInSeconds": 50,
+   "eventsOutOfOrderPolicy": "Adjust",
+   "outputErrorPolicy": "Drop",
+   "transformation": {
+    "query": "    SELECT *\n    INTO [YourOutputAlias]\n    FROM [YourInputAlias]\n"
+   }
+  },
+  "dropped": [
+   "location",
+   "streaming_units",
+   "tags"
+  ]
+ },
+ {
   "group": "synapse.azure.hfl.dev",
   "version": "v20210601",
   "kind": "WorkspacesAdministrator",
