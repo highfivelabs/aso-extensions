@@ -1250,33 +1250,6 @@
   ]
  },
  {
-  "group": "servicefabric.azure.hfl.dev",
-  "version": "v20210601",
-  "kind": "Cluster",
-  "example": "servicefabric/v1beta2/cluster",
-  "at": "examples/servicefabric/cluster/v1beta2/cluster.yaml",
-  "slice": "hack/upjet/provider-upjet-azure.json:45055",
-  "spec": {
-   "clusterCodeVersion": "8.2.1235.9590",
-   "managementEndpoint": "https://example:80",
-   "nodeTypes": [
-    {
-     "isPrimary": true,
-     "name": "first"
-    }
-   ],
-   "reliabilityLevel": "Bronze",
-   "upgradeMode": "Manual",
-   "vmImage": "Windows"
-  },
-  "dropped": [
-   "location",
-   "node_type.client_endpoint_port",
-   "node_type.http_endpoint_port",
-   "node_type.instance_count"
-  ]
- },
- {
   "group": "servicefabricmanagedclusters.azure.hfl.dev",
   "version": "v20260201",
   "kind": "ManagedCluster",
@@ -1291,29 +1264,6 @@
    "lb_rule",
    "location",
    "username"
-  ]
- },
- {
-  "group": "solutions.azure.hfl.dev",
-  "version": "v20210701",
-  "kind": "ApplicationDefinition",
-  "example": "solutions/v1beta1/managedapplicationdefinition",
-  "at": "examples/solutions/cluster/v1beta1/managedapplicationdefinition.yaml",
-  "slice": "hack/upjet/provider-upjet-azure.json:45727",
-  "spec": {
-   "authorizations": [
-    {
-     "roleDefinitionId": "a094b430-dad3-424d-ae58-13f72fd72591"
-    }
-   ],
-   "description": "Test Managed Application Definition",
-   "displayName": "TestManagedApplicationDefinition",
-   "lockLevel": "ReadOnly",
-   "packageFileUri": "https://github.com/Azure/azure-managedapp-samples/raw/master/Managed Application Sample Packages/201-managed-storage-account/managedstorage.zip"
-  },
-  "dropped": [
-   "authorization.service_principal_id",
-   "location"
   ]
  },
  {

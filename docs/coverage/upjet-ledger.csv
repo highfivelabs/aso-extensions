@@ -734,7 +734,7 @@ securityinsights.azure.hfl.dev/WorkspaceManagerMember,Microsoft.SecurityInsights
 servicebus.azure.hfl.dev/NamespacesDisasterRecoveryConfig,Microsoft.ServiceBus/namespaces/disasterRecoveryConfigs,conformance,azurerm_servicebus_namespace_disaster_recovery_config,true,0,2,0,0,1,1,0,n/a (no provider path)
 servicebus.azure.hfl.dev/NamespacesNetworkRuleSet,Microsoft.ServiceBus/namespaces/networkRuleSets,conformance,,no Upjet resource,,,,,,,,
 servicebus.azure.hfl.dev/NamespacesPrivateEndpointConnection,Microsoft.ServiceBus/namespaces/privateEndpointConnections,conformance,,no Upjet resource,,,,,,,,
-servicefabric.azure.hfl.dev/Cluster,Microsoft.ServiceFabric/clusters,conformance,azurerm_service_fabric_cluster,true,0,1,0,0,0,1,1,agrees
+servicefabric.azure.hfl.dev/Cluster,Microsoft.ServiceFabric/clusters,conformance,azurerm_service_fabric_cluster,true,0,1,0,0,0,1,0,agrees
 servicefabric.azure.hfl.dev/ClustersApplication,Microsoft.ServiceFabric/clusters/applications,conformance,,no Upjet resource,,,,,,,,
 servicefabric.azure.hfl.dev/ClustersApplicationType,Microsoft.ServiceFabric/clusters/applicationTypes,conformance,,no Upjet resource,,,,,,,,
 servicefabric.azure.hfl.dev/ClustersApplicationTypesVersion,Microsoft.ServiceFabric/clusters/applicationTypes/versions,conformance,,no Upjet resource,,,,,,,,
@@ -757,7 +757,7 @@ signalrservice.azure.hfl.dev/WebPubSubReplica,Microsoft.SignalRService/webPubSub
 signalrservice.azure.hfl.dev/WebPubSubReplicasSharedPrivateLinkResource,Microsoft.SignalRService/webPubSub/replicas/sharedPrivateLinkResources,conformance,,no Upjet resource,,,,,,,,
 signalrservice.azure.hfl.dev/WebPubSubSharedPrivateLinkResource,Microsoft.SignalRService/webPubSub/sharedPrivateLinkResources,conformance,azurerm_web_pubsub_shared_private_link_resource,false,0,0,0,0,0,0,0,n/a (no provider path)
 solutions.azure.hfl.dev/Application,Microsoft.Solutions/applications,conformance,,no Upjet resource,,,,,,,,
-solutions.azure.hfl.dev/ApplicationDefinition,Microsoft.Solutions/applicationDefinitions,conformance,azurerm_managed_application_definition,true,0,1,0,0,0,1,1,agrees
+solutions.azure.hfl.dev/ApplicationDefinition,Microsoft.Solutions/applicationDefinitions,conformance,azurerm_managed_application_definition,true,0,1,0,0,0,1,0,agrees
 solutions.azure.hfl.dev/JitRequest,Microsoft.Solutions/jitRequests,conformance,,no Upjet resource,,,,,,,,
 sql.azure.hfl.dev/InstancePool,Microsoft.Sql/instancePools,conformance,,no Upjet resource,,,,,,,,
 sql.azure.hfl.dev/ManagedInstancesAdministrator,Microsoft.Sql/managedInstances/administrators,conformance,,no Upjet resource,,,,,,,,
