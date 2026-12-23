@@ -14,7 +14,7 @@ import (
 // its own at pooledSchedules/{name}. The fake keeps the two as one, as an
 // ExpressRoute circuit's peerings (expressroute.go): a GET renders the list
 // from the children, and a PUT of the plan makes the children what its list
-// says, taking away one the list leaves out. The spec does not say what a
+// says: one the list leaves out goes, and one it changes changes. The spec does not say what a
 // PUT without the list does; this is the reading that loses data, so the
 // operator is held to it. A listed schedule is flat (its name beside its
 // settings), where the resource has them under properties.

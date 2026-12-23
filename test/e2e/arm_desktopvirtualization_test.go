@@ -18,8 +18,8 @@ import (
 
 // A host pool with its desktop application group, a workspace that shows it
 // and a scaling plan for it with a pooled schedule, each naming the others by
-// object. A change to the plan, whose spec has no schedules, keeps the
-// schedule that is an object of its own (scaling_plan_extensions.go).
+// object. A change to the plan keeps its schedule, which is an object of its
+// own (scaling_plan_extensions.go).
 func TestDesktopVirtualization(t *testing.T) {
 	ctx := context.Background()
 	ns := namespace(t, "avd")

@@ -25,9 +25,9 @@ var _ extensions.ARMResourceModifier = &ScalingPlanExtension{}
 
 // ModifyARMResource keeps a scaling plan's pooled schedules on its PUT. The
 // plan's body lists them (properties.schedules), and each is a resource of
-// its own too (ScalingPlansPooledSchedule), so a PUT of a plan that says
-// nothing about them must not take away the ones made that way. A plan whose
-// spec has schedules is sent as it is: they are declared there.
+// its own, declared only as a ScalingPlansPooledSchedule: the plan's spec has
+// no list ($resourceLifecycleOwnedByParent, desktopvirtualization.yaml), so
+// its PUT carries the ones Azure has and takes none away.
 func (extension *ScalingPlanExtension) ModifyARMResource(
 	ctx context.Context,
 	armClient *outoftree.GenericClient,
@@ -40,9 +40,6 @@ func (extension *ScalingPlanExtension) ModifyARMResource(
 	spec, ok := armObj.Spec().(*arm.ScalingPlan_Spec)
 	if !ok {
 		return nil, eris.Errorf("cannot run on unknown resource type %T", armObj.Spec())
-	}
-	if spec.Properties == nil || len(spec.Properties.Schedules) > 0 {
-		return armObj, nil
 	}
 	resourceID, hasResourceID := genruntime.GetResourceID(obj)
 	if !hasResourceID {
@@ -63,6 +60,12 @@ func (extension *ScalingPlanExtension) ModifyARMResource(
 			return armObj, nil
 		}
 		return nil, eris.Wrapf(err, "getting the schedules of %q", resourceID)
+	}
+	if len(current.Properties.Schedules) == 0 {
+		return armObj, nil
+	}
+	if spec.Properties == nil {
+		spec.Properties = &arm.ScalingPlanProperties{}
 	}
 	spec.Properties.Schedules = current.Properties.Schedules
 	log.V(1).Info("Keeping the scaling plan's pooled schedules", "count", len(current.Properties.Schedules))

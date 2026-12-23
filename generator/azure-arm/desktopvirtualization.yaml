@@ -104,3 +104,6 @@ groupModelConfiguration:
     WorkspaceProperties:
       ApplicationGroupReferences:
         $referenceType: arm # the application groups the workspace shows
+    ScalingPlanProperties:
+      Schedules:
+        $resourceLifecycleOwnedByParent: ScalingPlan # pooled schedules (pooledSchedules), kept on a plan's PUT by its extension, as an ExpressRoute circuit keeps its peerings

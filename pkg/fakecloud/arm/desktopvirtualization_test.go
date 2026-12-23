@@ -31,6 +31,10 @@ func TestScalingPlanSchedules(t *testing.T) {
 			t.Fatalf("the plan does not list %s: %s", want, got)
 		}
 	}
+	put("the plan with a schedule changed", plan, `{"location":"westus","properties":{"schedules":[{"name":"listed","daysOfWeek":["Tuesday"]},{"name":"own","daysOfWeek":["Friday"]}]}}`, http.StatusOK)
+	if _, got := do(t, a, http.MethodGet, plan+"/pooledSchedules/listed", ""); !strings.Contains(got, `"daysOfWeek":["Tuesday"]`) {
+		t.Fatalf("the schedule did not change with the plan's list: %s", got)
+	}
 	put("the plan without its schedules", plan, `{"location":"westus","properties":{}}`, http.StatusOK)
 	if a.HasResource(plan+"/pooledSchedules/own") || a.HasResource(plan+"/pooledSchedules/listed") {
 		t.Fatal("a schedule the plan leaves out is still there")
