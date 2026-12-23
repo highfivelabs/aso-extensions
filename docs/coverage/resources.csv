@@ -761,11 +761,11 @@ Microsoft.CustomerInsights,Microsoft.CustomerInsights/hubs/roleAssignments,32,,0
 Microsoft.CustomerInsights,Microsoft.CustomerInsights/hubs/views,3,,0,,0,3,false,spec_api=2017-04-26,3,0,0,3
 Microsoft.CustomProviders,Microsoft.CustomProviders/associations,1,,0,,0,1,false,spec_api=2018-09-01-preview; spec-preview-only,1,0,0,1
 Microsoft.CustomProviders,Microsoft.CustomProviders/resourceProviders,10,,0,,0,10,false,spec_api=2018-09-01-preview; spec-preview-only,10,0,0,10
-Microsoft.Dashboard,Microsoft.Dashboard/dashboards,3,,0,,0,3,false,spec_api=2025-08-01,3,0,0,3
-Microsoft.Dashboard,Microsoft.Dashboard/grafana,30,,0,,0,30,false,spec_api=2025-08-01,30,0,0,30
-Microsoft.Dashboard,Microsoft.Dashboard/grafana/integrationFabrics,5,,0,,0,5,false,spec_api=2025-08-01,5,0,0,5
-Microsoft.Dashboard,Microsoft.Dashboard/grafana/managedPrivateEndpoints,7,,0,,0,7,false,spec_api=2025-08-01,7,0,0,7
-Microsoft.Dashboard,Microsoft.Dashboard/grafana/privateEndpointConnections,5,,0,,0,5,false,spec_api=2025-08-01,5,0,0,5
+Microsoft.Dashboard,Microsoft.Dashboard/dashboards,3,,0,dashboard.azure.hfl.dev/Dashboard,2,1,false,spec_api=2025-08-01; ours_api=2025-08-01,3,0,2,1
+Microsoft.Dashboard,Microsoft.Dashboard/grafana,30,,0,dashboard.azure.hfl.dev/Grafana,29,1,false,spec_api=2025-08-01; ours_api=2025-08-01,30,0,29,1
+Microsoft.Dashboard,Microsoft.Dashboard/grafana/integrationFabrics,5,,0,dashboard.azure.hfl.dev/GrafanaIntegrationFabric,5,0,false,spec_api=2025-08-01; ours_api=2025-08-01,5,0,5,0
+Microsoft.Dashboard,Microsoft.Dashboard/grafana/managedPrivateEndpoints,7,,0,dashboard.azure.hfl.dev/GrafanaManagedPrivateEndpoint,7,0,false,spec_api=2025-08-01; ours_api=2025-08-01,7,0,7,0
+Microsoft.Dashboard,Microsoft.Dashboard/grafana/privateEndpointConnections,5,,0,dashboard.azure.hfl.dev/GrafanaPrivateEndpointConnection,4,1,false,spec_api=2025-08-01; ours_api=2025-08-01,5,0,4,1
 Microsoft.DatabaseFleetManager,Microsoft.DatabaseFleetManager/fleets,3,,0,,0,3,false,spec_api=2025-02-01-preview; spec-preview-only,3,0,0,3
 Microsoft.DatabaseFleetManager,Microsoft.DatabaseFleetManager/fleets/fleetspaces,6,,0,,0,6,false,spec_api=2025-02-01-preview; spec-preview-only,6,0,0,6
 Microsoft.DatabaseFleetManager,Microsoft.DatabaseFleetManager/fleets/fleetspaces/databases,14,,0,,0,14,false,spec_api=2025-02-01-preview; spec-preview-only,14,0,0,14
@@ -903,17 +903,17 @@ Microsoft.DependencyMap,Microsoft.DependencyMap/maps,3,,0,,0,3,false,spec_api=20
 Microsoft.DependencyMap,Microsoft.DependencyMap/maps/discoverySources,4,,0,,0,4,false,spec_api=2025-07-01-preview; spec-preview-only,4,0,0,4
 Microsoft.Deployment.Admin,Microsoft.Deployment.Admin/locations/fileContainers,2,,0,,0,2,false,spec_api=2019-01-01; spec-preview-only,2,0,0,2
 Microsoft.Deployment.Admin,Microsoft.Deployment.Admin/locations/productPackages,1,,0,,0,1,false,spec_api=2019-01-01; spec-preview-only,1,0,0,1
-Microsoft.DesktopVirtualization,Microsoft.DesktopVirtualization/appAttachPackages,29,,0,,0,29,false,spec_api=2025-10-10,22,0,0,22
-Microsoft.DesktopVirtualization,Microsoft.DesktopVirtualization/applicationGroups,20,,0,,0,20,false,spec_api=2025-10-10,20,0,0,20
-Microsoft.DesktopVirtualization,Microsoft.DesktopVirtualization/applicationGroups/applications,11,,0,,0,11,false,spec_api=2025-10-10,11,0,0,11
-Microsoft.DesktopVirtualization,Microsoft.DesktopVirtualization/hostPools,40,,0,,0,40,false,spec_api=2025-10-10,30,0,0,30
-Microsoft.DesktopVirtualization,Microsoft.DesktopVirtualization/hostPools/msixPackages,19,,0,,0,19,false,spec_api=2025-10-10,19,0,0,19
-Microsoft.DesktopVirtualization,Microsoft.DesktopVirtualization/hostPools/privateEndpointConnections,4,,0,,0,4,false,spec_api=2025-10-10,4,0,0,4
-Microsoft.DesktopVirtualization,Microsoft.DesktopVirtualization/scalingPlans,44,,0,,0,44,false,spec_api=2025-10-10,34,0,0,34
-Microsoft.DesktopVirtualization,Microsoft.DesktopVirtualization/scalingPlans/personalSchedules,30,,0,,0,30,false,spec_api=2025-10-10,30,0,0,30
-Microsoft.DesktopVirtualization,Microsoft.DesktopVirtualization/scalingPlans/pooledSchedules,21,,0,,0,21,false,spec_api=2025-10-10,21,0,0,21
-Microsoft.DesktopVirtualization,Microsoft.DesktopVirtualization/workspaces,19,,0,,0,19,false,spec_api=2025-10-10,9,0,0,9
-Microsoft.DesktopVirtualization,Microsoft.DesktopVirtualization/workspaces/privateEndpointConnections,4,,0,,0,4,false,spec_api=2025-10-10,0,0,0,0
+Microsoft.DesktopVirtualization,Microsoft.DesktopVirtualization/appAttachPackages,29,,0,desktopvirtualization.azure.hfl.dev/AppAttachPackage,29,0,false,spec_api=2025-10-10; ours_api=2025-10-10,22,0,22,0
+Microsoft.DesktopVirtualization,Microsoft.DesktopVirtualization/applicationGroups,20,,0,desktopvirtualization.azure.hfl.dev/ApplicationGroup,20,0,false,spec_api=2025-10-10; ours_api=2025-10-10,20,0,20,0
+Microsoft.DesktopVirtualization,Microsoft.DesktopVirtualization/applicationGroups/applications,11,,0,desktopvirtualization.azure.hfl.dev/ApplicationGroupsApplication,11,0,false,spec_api=2025-10-10; ours_api=2025-10-10,11,0,11,0
+Microsoft.DesktopVirtualization,Microsoft.DesktopVirtualization/hostPools,40,,0,desktopvirtualization.azure.hfl.dev/HostPool,39,1,false,spec_api=2025-10-10; ours_api=2025-10-10,30,0,29,1
+Microsoft.DesktopVirtualization,Microsoft.DesktopVirtualization/hostPools/msixPackages,19,,0,desktopvirtualization.azure.hfl.dev/HostPoolsMsixPackage,19,0,false,spec_api=2025-10-10; ours_api=2025-10-10,19,0,19,0
+Microsoft.DesktopVirtualization,Microsoft.DesktopVirtualization/hostPools/privateEndpointConnections,4,,0,desktopvirtualization.azure.hfl.dev/HostPoolsPrivateEndpointConnection,3,1,false,spec_api=2025-10-10; ours_api=2025-10-10,4,0,3,1
+Microsoft.DesktopVirtualization,Microsoft.DesktopVirtualization/scalingPlans,44,,0,desktopvirtualization.azure.hfl.dev/ScalingPlan,44,0,false,spec_api=2025-10-10; ours_api=2025-10-10,34,0,34,0
+Microsoft.DesktopVirtualization,Microsoft.DesktopVirtualization/scalingPlans/personalSchedules,30,,0,desktopvirtualization.azure.hfl.dev/ScalingPlansPersonalSchedule,30,0,false,spec_api=2025-10-10; ours_api=2025-10-10,30,0,30,0
+Microsoft.DesktopVirtualization,Microsoft.DesktopVirtualization/scalingPlans/pooledSchedules,21,,0,desktopvirtualization.azure.hfl.dev/ScalingPlansPooledSchedule,21,0,false,spec_api=2025-10-10; ours_api=2025-10-10,21,0,21,0
+Microsoft.DesktopVirtualization,Microsoft.DesktopVirtualization/workspaces,19,,0,desktopvirtualization.azure.hfl.dev/Workspace,19,0,false,spec_api=2025-10-10; ours_api=2025-10-10,9,0,9,0
+Microsoft.DesktopVirtualization,Microsoft.DesktopVirtualization/workspaces/privateEndpointConnections,4,,0,desktopvirtualization.azure.hfl.dev/WorkspacesPrivateEndpointConnection,3,1,false,spec_api=2025-10-10; ours_api=2025-10-10,0,0,0,0
 Microsoft.DevCenter,Microsoft.DevCenter/devcenters,12,,0,,0,12,false,spec_api=2025-02-01,12,0,0,12
 Microsoft.DevCenter,Microsoft.DevCenter/devcenters/attachednetworks,1,,0,,0,1,false,spec_api=2025-02-01,1,0,0,1
 Microsoft.DevCenter,Microsoft.DevCenter/devcenters/catalogs,10,,0,,0,10,false,spec_api=2025-02-01,10,0,0,10
