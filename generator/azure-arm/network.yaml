@@ -74,6 +74,13 @@ groupModelConfiguration:
       Id:
         $referenceType: arm # a DNS security rule's domain lists, a policy link's virtual network
   2026-03-01:
+    # Sign-in in front of an application gateway (docs/plan.md f142).
+    AuthenticationPolicy:
+      $exportAs: AuthenticationPolicy
+      $supportedFrom: v0.1.0
+    AuthenticationProviderProperties:
+      ClientSecret:
+        $importSecretMode: never # the Key Vault address of the secret, not the secret
     # Our ApplicationGateway beside ASO's (2022-07-01), for
     # entraJWTValidationConfigs (the catalog's avm-res-network-applicationgateway,
     # 2026-11-13). ASO's 2022-07-01 marks its

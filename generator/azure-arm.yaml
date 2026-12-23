@@ -175,6 +175,7 @@ imports:
   baremetalinfrastructure: azure-arm/baremetalinfrastructure.yaml
   securityandcompliance: azure-arm/securityandcompliance.yaml
   billing: azure-arm/billing.yaml
+  databasewatcher: azure-arm/databasewatcher.yaml
   azureresiliencemanagement: azure-arm/azureresiliencemanagement.yaml
   scvmm: azure-arm/scvmm.yaml
   loadtestservice: azure-arm/loadtestservice.yaml

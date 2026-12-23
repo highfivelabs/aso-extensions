@@ -74,3 +74,7 @@ groupModelConfiguration:
     EncryptionIdentity:
       UserAssignedIdentity:
         $referenceType: arm # the user-assigned identity an account reaches its key vault as (as ASO's storage account encryption identity; autolabel wrote simple, reviewed)
+    # A cache of an ONTAP volume outside Azure.
+    NetAppAccounts_CapacityPools_Cache:
+      $exportAs: NetAppAccountsCapacityPoolsCache
+      $supportedFrom: v0.1.0

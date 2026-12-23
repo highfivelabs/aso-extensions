@@ -227,3 +227,29 @@ groupModelConfiguration:
     ServerDevOpsAuditSettingsProperties:
       StorageAccountAccessKey:
         $importSecretMode: required # the audit storage account's key, from a Secret
+    # SQL Data Sync: a sync group, its members and the agent of a SQL Server
+    # outside Azure. The database passwords come from Secrets.
+    Servers_SyncAgent:
+      $exportAs: ServersSyncAgent
+      $supportedFrom: v0.1.0
+    Servers_Databases_SyncGroup:
+      $exportAs: ServersDatabasesSyncGroup
+      $supportedFrom: v0.1.0
+    Servers_Databases_SyncGroups_SyncMember:
+      $exportAs: ServersDatabasesSyncGroupsSyncMember
+      $supportedFrom: v0.1.0
+    SyncAgentProperties:
+      SyncDatabaseId:
+        $referenceType: arm # the database that holds the sync metadata
+    SyncGroupProperties:
+      SyncDatabaseId:
+        $referenceType: arm # the database that holds the sync metadata
+      HubDatabasePassword:
+        $importSecretMode: required # the hub database user's password
+    SyncMemberProperties:
+      SyncAgentId:
+        $referenceType: arm # the agent of a member outside Azure (our ServersSyncAgent)
+      SyncMemberAzureDatabaseResourceId:
+        $referenceType: arm # the member database
+      Password:
+        $importSecretMode: required # the member database user's password

@@ -15,6 +15,10 @@ typeFilters:
     group: automation
     version: v20241023
     because: the newest stable version
+  - action: include
+    group: automation
+    version: v20231101
+    because: the only stable version with PowerShell 7.2 modules
   - action: prune
     group: automation
     because: every other version is left alone
@@ -127,3 +131,10 @@ groupModelConfiguration:
     HybridRunbookWorkerCreateOrUpdateParameters:
       VmResourceId:
         $referenceType: arm
+    AutomationAccounts_Python3Package:
+      $exportAs: AutomationAccountsPython3Package
+      $supportedFrom: v0.1.0
+  2023-11-01:
+    AutomationAccounts_PowerShell72Module:
+      $exportAs: AutomationAccountsPowerShell72Module
+      $supportedFrom: v0.1.0

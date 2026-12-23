@@ -1,0 +1,19 @@
+# Alert rules of a database watcher (Microsoft.DatabaseWatcher, 2025-01-02, the
+# newest stable version). Azure Service Operator has the watcher, its targets and
+# its shared private links (docs/plan.md f142).
+typeFilters:
+  - action: include
+    group: databasewatcher
+    version: v20250102
+    because: the newest stable version
+  - action: prune
+    group: databasewatcher
+    because: every other version is left alone
+groupModelConfiguration:
+  2025-01-02:
+    Watchers_AlertRuleResource:
+      $exportAs: WatchersAlertRuleResource
+      $supportedFrom: v0.1.0
+    AlertRuleResourceProperties:
+      AlertRuleTemplateId:
+        $referenceType: simple # a template's name, not an Azure resource
