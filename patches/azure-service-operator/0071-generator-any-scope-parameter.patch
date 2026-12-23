@@ -1,4 +1,4 @@
-diff --git a/b/v2/tools/generator/internal/jsonast/arbitrary_scope_test.go b/v2/tools/generator/internal/jsonast/arbitrary_scope_test.go
+diff --git a/v2/tools/generator/internal/jsonast/arbitrary_scope_test.go b/v2/tools/generator/internal/jsonast/arbitrary_scope_test.go
 new file mode 100644
 index 0000000..bc5bc31
 --- /dev/null
