@@ -1,7 +1,7 @@
 diff --git a/v2/internal/reconcilers/arm/azure_generic_arm_reconciler_instance.go b/v2/internal/reconcilers/arm/azure_generic_arm_reconciler_instance.go
 --- a/v2/internal/reconcilers/arm/azure_generic_arm_reconciler_instance.go
 +++ b/v2/internal/reconcilers/arm/azure_generic_arm_reconciler_instance.go
-@@ -422,6 +422,20 @@
+@@ -422,6 +422,28 @@
  	if err != nil {
  		return ctrl.Result{}, err
  	}
@@ -9,28 +9,37 @@ diff --git a/v2/internal/reconcilers/arm/azure_generic_arm_reconciler_instance.g
 +	// again once it is in Azure; the rest of a successful reconcile runs as
 +	// after a PUT.
 +	if once, ok := r.Extension.(extensions.CreatedOnce); ok && once.CreatedOnce() {
-+		made, madeErr := r.isMade(ctx, armResource)
-+		if madeErr != nil {
-+			return ctrl.Result{}, r.MakeReadyConditionImpactingErrorFromError(madeErr)
-+		}
-+		if made {
++		found, state, stateErr := r.provisioningState(ctx, armResource)
++		switch {
++		case stateErr != nil:
++			return ctrl.Result{}, r.MakeReadyConditionImpactingErrorFromError(stateErr)
++		case !found, strings.EqualFold(state, "Failed"), strings.EqualFold(state, "Canceled"):
++			// Not made yet: sent below.
++		case state == "", strings.EqualFold(state, "Succeeded"):
 +			r.Log.V(Status).Info("Azure has the resource and its PUT only creates; not sending it", "id", armResource.GetID())
 +			return ctrl.Result{}, r.handleCreateOrUpdateSuccess(ctx, ManageResource, reconcilePolicies)
++		default:
++			// Azure is still making it, and the poller that followed that is
++			// gone (a restart, a failed poll): look again later.
++			r.Log.V(Status).Info("Azure is making the resource; waiting", "id", armResource.GetID(), "state", state)
++			conditions.SetConditionReasonAware(r.Obj, r.PositiveConditions.Ready.Reconciling(r.Obj.GetGeneration()))
++			return ctrl.Result{Requeue: true}, nil
 +		}
 +	}
 +
  	// Modified by High Five Labs: with a Differ, the resource is read first
  	// and no PUT is sent when Azure already holds what it would send (an
  	// adoption, a resync, a change of operatorSpec only). The rest of a
-@@ -506,6 +520,24 @@
+@@ -506,6 +528,24 @@
  	}
  	sum := sha256.Sum256(raw)
  	return hex.EncodeToString(sum[:]), nil
 +}
 +
-+// isMade is whether Azure has the resource and did not fail to make it.
++// provisioningState is whether Azure has the resource, and the
++// provisioningState it shows ("" for a kind without one).
 +// Modified by High Five Labs: new.
-+func (r *azureDeploymentReconcilerInstance) isMade(ctx context.Context, armResource genruntime.ARMResource) (bool, error) {
++func (r *azureDeploymentReconcilerInstance) provisioningState(ctx context.Context, armResource genruntime.ARMResource) (bool, string, error) {
 +	live := struct {
 +		Properties struct {
 +			ProvisioningState string `json:"provisioningState"`
@@ -38,12 +47,11 @@ diff --git a/v2/internal/reconcilers/arm/azure_generic_arm_reconciler_instance.g
 +	}{}
 +	if _, err := r.ARMConnection.Client().GetByID(ctx, armResource.GetID(), armResource.Spec().GetAPIVersion(), &live); err != nil {
 +		if genericarmclient.IsNotFoundError(err) {
-+			return false, nil
++			return false, "", nil
 +		}
-+		return false, eris.Wrapf(err, "reading %q", armResource.GetID())
++		return false, "", eris.Wrapf(err, "reading %q", armResource.GetID())
 +	}
-+	state := live.Properties.ProvisioningState
-+	return !strings.EqualFold(state, "Failed") && !strings.EqualFold(state, "Canceled"), nil
++	return true, live.Properties.ProvisioningState, nil
  }
  
  // liveDiff reads the resource and compares it with armResource's body
@@ -62,8 +70,8 @@ new file mode 100644
 +package extensions
 +
 +// CreatedOnce is implemented by resources whose PUT creates them and cannot update them. The reconciler looks for the
-+// resource before each PUT, and sends none when Azure has it: the reconcile then ends as one whose PUT succeeded. A
-+// resource that Azure failed to make is sent again.
++// resource before each PUT, and sends none when Azure has it: the reconcile then ends as one whose PUT succeeded, or
++// waits while Azure is still making the resource. One that Azure failed to make is sent again.
 +type CreatedOnce interface {
 +	// CreatedOnce is whether Azure refuses a PUT of the resource once it exists.
 +	CreatedOnce() bool

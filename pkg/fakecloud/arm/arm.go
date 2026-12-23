@@ -251,6 +251,23 @@ func (a *ARM) AddResource(id string) {
 	a.resources[strings.ToLower(id)] = &resource{"id": id, "name": lastSegment(id), "type": typeOf(id)}
 }
 
+// SetProvisioningState sets a stored resource's provisioningState, for tests
+// (a resource Azure is still making, or failed to make).
+func (a *ARM) SetProvisioningState(id, state string) {
+	a.mu.Lock()
+	defer a.mu.Unlock()
+	r, ok := a.resources[strings.ToLower(id)]
+	if !ok {
+		return
+	}
+	properties, _ := (*r)["properties"].(map[string]any)
+	if properties == nil {
+		properties = map[string]any{}
+		(*r)["properties"] = properties
+	}
+	properties["provisioningState"] = state
+}
+
 // Resource returns the stored resource with the given ARM ID, as JSON, for
 // tests. A lock, kept apart from the other resources, is returned as Azure
 // shows it (id, name, type, properties).

@@ -1,0 +1,66 @@
+// Copyright 2026 High Five Labs
+// SPDX-License-Identifier: Apache-2.0
+
+package e2e
+
+import (
+	"context"
+	"testing"
+	"time"
+
+	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
+
+	"github.com/Azure/azure-service-operator/v2/pkg/genruntime"
+
+	edgeorder "github.com/highfivelabs/aso-extensions/apis/arm/edgeorder/v20240201"
+)
+
+// A kind whose PUT only creates (patch 0080, docs/plan.md f137) and whose
+// resource is in Azure already, with no poller to follow it, as after a
+// restart of the manager while Azure was making it: nothing is sent and the
+// object is not Ready until Azure has made it. One that Azure failed to make
+// is sent again.
+func TestCreatedOnceWaitsForAzure(t *testing.T) {
+	ctx := context.Background()
+	ns := namespace(t, "created-once")
+	strictCredential(t, ns, clientA)
+	trustNamespace(ns)
+	rgID := "/subscriptions/" + subID + "/resourceGroups/" + ns + "-rg"
+	armFake.AddResource(rgID)
+	address := func(name, state string) (*edgeorder.Address, string) {
+		id := rgID + "/providers/Microsoft.EdgeOrder/addresses/" + name
+		armFake.AddResource(id)
+		armFake.SetProvisioningState(id, state)
+		obj := &edgeorder.Address{
+			ObjectMeta: metav1.ObjectMeta{Namespace: ns, Name: name},
+			Spec: edgeorder.Address_Spec{
+				Location:       ptr("westus"),
+				Owner:          &genruntime.KnownResourceReference{ARMID: rgID},
+				ContactDetails: &edgeorder.ContactDetails{},
+			},
+		}
+		if err := k8s.Create(ctx, obj); err != nil {
+			t.Fatal(err)
+		}
+		return obj, id
+	}
+
+	making, id := address("making", "Creating")
+	eventually(t, timeout, "an address Azure is making", readyReason(making, metav1.ConditionFalse, "Reconciling", ""))
+	readAgain(t, "the address read again", id, requests("GET", id))
+	if err := readyReason(making, metav1.ConditionFalse, "Reconciling", "")(); err != nil {
+		t.Fatalf("while Azure makes it: %v", err)
+	}
+	armFake.SetProvisioningState(id, "Succeeded")
+	eventually(t, timeout, "the address Ready once made", ready(making))
+	if n := requests("PUT", id); n != 0 {
+		t.Fatalf("%d PUTs of an address Azure had, want none", n)
+	}
+
+	failed, id := address("failed", "Failed")
+	eventually(t, timeout, "an address Azure failed to make, sent again", ready(failed))
+	time.Sleep(time.Second)
+	if n := requests("PUT", id); n != 1 {
+		t.Fatalf("%d PUTs of an address Azure failed to make, want 1", n)
+	}
+}
