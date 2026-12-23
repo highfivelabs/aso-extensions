@@ -1109,6 +1109,13 @@ func init() {
 	f["kubernetesruntime.azure.hfl.dev/StorageClass"] = conformanceFixture{spec: func(*conformanceContext) map[string]any {
 		return map[string]any{"typeProperties": map[string]any{"nfs": map[string]any{"type": "NFS", "server": "10.0.0.4", "share": "/files"}}}
 	}}
+	// An SAP virtual instance deploys a system or registers one that runs; this
+	// registers one, by the machine of its central instance (f126).
+	f["workloads.azure.hfl.dev/SapVirtualInstance"] = conformanceFixture{spec: func(c *conformanceContext) map[string]any {
+		return map[string]any{"environment": "NonProd", "sapProduct": "S4HANA",
+			"configuration": map[string]any{"discovery": map[string]any{"configurationType": "Discovery",
+				"centralServerVmReference": armRef(c.in("Microsoft.Compute/virtualMachines/ascs"))}}}
+	}}
 	for k, v := range f {
 		conformanceFixtures[k] = v
 	}

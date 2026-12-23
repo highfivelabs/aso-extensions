@@ -1,0 +1,386 @@
+# Azure Bot Service (Microsoft.BotService, 2022-09-15, the newest stable
+# version): a bot, its channels and its connections to identity providers.
+# Azure Service Operator has the bot alone, on main and not in a release
+# (#5843): it retires ours when a release has it (docs/plan.md f126). Owned by
+# a resource group and our BotService. A channel's name is its kind
+# (MsTeamsChannel, DirectLineChannel).
+typeFilters:
+  - action: include
+    group: botservice
+    version: v20220915
+    because: the newest stable version
+  - action: prune
+    group: botservice
+    because: every other version is left alone
+typeTransformers:
+  - group: botservice
+    version: v20220915
+    name: FacebookChannelProperties_STATUS
+    property: AppSecret
+    remove: true
+    because: a credential; not shown in the status
+  - group: botservice
+    version: v20220915
+    name: FacebookPage_STATUS
+    property: AccessToken
+    remove: true
+    because: a credential; not shown in the status
+  - group: botservice
+    version: v20220915
+    name: EmailChannelProperties_STATUS
+    property: Password
+    remove: true
+    because: a credential; not shown in the status
+  - group: botservice
+    version: v20220915
+    name: EmailChannelProperties_STATUS
+    property: MagicCode
+    remove: true
+    because: a credential; not shown in the status
+  - group: botservice
+    version: v20220915
+    name: KikChannelProperties_STATUS
+    property: ApiKey
+    remove: true
+    because: a credential; not shown in the status
+  - group: botservice
+    version: v20220915
+    name: DirectLineChannelProperties_STATUS
+    property: ExtensionKey1
+    remove: true
+    because: a credential; not shown in the status
+  - group: botservice
+    version: v20220915
+    name: DirectLineChannelProperties_STATUS
+    property: ExtensionKey2
+    remove: true
+    because: a credential; not shown in the status
+  - group: botservice
+    version: v20220915
+    name: TelegramChannelProperties_STATUS
+    property: AccessToken
+    remove: true
+    because: a credential; not shown in the status
+  - group: botservice
+    version: v20220915
+    name: SmsChannelProperties_STATUS
+    property: AccountSID
+    remove: true
+    because: a credential; not shown in the status
+  - group: botservice
+    version: v20220915
+    name: SmsChannelProperties_STATUS
+    property: AuthToken
+    remove: true
+    because: a credential; not shown in the status
+  - group: botservice
+    version: v20220915
+    name: SlackChannelProperties_STATUS
+    property: ClientSecret
+    remove: true
+    because: a credential; not shown in the status
+  - group: botservice
+    version: v20220915
+    name: SlackChannelProperties_STATUS
+    property: VerificationToken
+    remove: true
+    because: a credential; not shown in the status
+  - group: botservice
+    version: v20220915
+    name: SlackChannelProperties_STATUS
+    property: SigningSecret
+    remove: true
+    because: a credential; not shown in the status
+  - group: botservice
+    version: v20220915
+    name: LineRegistration_STATUS
+    property: ChannelSecret
+    remove: true
+    because: a credential; not shown in the status
+  - group: botservice
+    version: v20220915
+    name: LineRegistration_STATUS
+    property: ChannelAccessToken
+    remove: true
+    because: a credential; not shown in the status
+  - group: botservice
+    version: v20220915
+    name: DirectLineSpeechChannelProperties_STATUS
+    property: CognitiveServiceSubscriptionKey
+    remove: true
+    because: a credential; not shown in the status
+  - group: botservice
+    version: v20220915
+    name: TelephonyChannelProperties_STATUS
+    property: CognitiveServiceSubscriptionKey
+    remove: true
+    because: a credential; not shown in the status
+  - group: botservice
+    version: v20220915
+    name: TelephonyPhoneNumbers_STATUS
+    property: AcsSecret
+    remove: true
+    because: a credential; not shown in the status
+  - group: botservice
+    version: v20220915
+    name: TelephonyPhoneNumbers_STATUS
+    property: CognitiveServiceSubscriptionKey
+    remove: true
+    because: a credential; not shown in the status
+  - group: botservice
+    version: v20220915
+    name: TelephonyChannelResourceApiConfiguration_STATUS
+    property: CognitiveServiceSubscriptionKey
+    remove: true
+    because: a credential; not shown in the status
+  - group: botservice
+    version: v20220915
+    name: BotProperties_STATUS
+    property: DeveloperAppInsightKey
+    remove: true
+    because: a credential; not shown in the status
+  - group: botservice
+    version: v20220915
+    name: BotProperties_STATUS
+    property: DeveloperAppInsightsApiKey
+    remove: true
+    because: a credential; not shown in the status
+  - group: botservice
+    version: v20220915
+    name: BotProperties_STATUS
+    property: LuisKey
+    remove: true
+    because: a credential; not shown in the status
+  - group: botservice
+    version: v20220915
+    name: BotProperties_STATUS
+    property: PublishingCredentials
+    remove: true
+    because: a credential; not shown in the status
+  - group: botservice
+    version: v20220915
+    name: ConnectionSettingProperties_STATUS
+    property: ClientSecret
+    remove: true
+    because: a credential; not shown in the status
+  - group: botservice
+    version: v20220915
+    name: ConnectionSettingParameter_STATUS
+    property: Value
+    remove: true
+    because: may be a secret; not shown in the status
+  - group: botservice
+    version: v20220915
+    name: BotProperties_STATUS
+    property: MigrationToken
+    remove: true
+    because: a token; not shown in the status
+  - group: botservice
+    version: v20220915
+    name: BotProperties_STATUS
+    property: AllSettings
+    remove: true
+    because: free-form settings, which may hold a credential
+  - group: botservice
+    version: v20220915
+    name: BotProperties_STATUS
+    property: Parameters
+    remove: true
+    because: free-form parameters, which may hold a credential
+  - group: botservice
+    version: v20220915
+    name: ConnectionSettingProperties
+    property: Id
+    remove: true
+    because: set by Azure; should be marked readOnly
+  - group: botservice
+    version: v20220915
+    name: ConnectionSettingProperties
+    property: Name
+    remove: true
+    because: the resource's own name
+  - group: botservice
+    version: v20220915
+    name: FacebookChannelProperties_STATUS
+    property: VerifyToken
+    remove: true
+    because: a key, which Azure returns only from an action; not shown in the status
+  - group: botservice
+    version: v20220915
+    name: DirectLineSite_STATUS
+    property: Key
+    remove: true
+    because: a key, which Azure returns only from an action; not shown in the status
+  - group: botservice
+    version: v20220915
+    name: DirectLineSite_STATUS
+    property: Key2
+    remove: true
+    because: a key, which Azure returns only from an action; not shown in the status
+  - group: botservice
+    version: v20220915
+    name: WebChatSite_STATUS
+    property: Key
+    remove: true
+    because: a key, which Azure returns only from an action; not shown in the status
+  - group: botservice
+    version: v20220915
+    name: WebChatSite_STATUS
+    property: Key2
+    remove: true
+    because: a key, which Azure returns only from an action; not shown in the status
+  - group: botservice
+    version: v20220915
+    name: WebChatChannelProperties_STATUS
+    property: WebChatEmbedCode
+    remove: true
+    because: a page fragment that carries the key
+  - group: botservice
+    version: v20220915
+    name: DirectLineChannelProperties_STATUS
+    property: DirectLineEmbedCode
+    remove: true
+    because: a page fragment that carries the key
+groupModelConfiguration:
+  2022-09-15:
+    BotService:
+      $exportAs: BotService
+      $supportedFrom: v0.1.0
+    BotServices_Channel:
+      $exportAs: BotServicesChannel
+      $supportedFrom: v0.1.0
+    BotServices_Connection:
+      $exportAs: BotServicesConnection
+      $supportedFrom: v0.1.0
+    BotServices_PrivateEndpointConnection:
+      $exportAs: BotServicesPrivateEndpointConnection
+      $supportedFrom: v0.1.0
+    BotProperties:
+      MsaAppId:
+        $referenceType: simple # a Microsoft Entra application ID
+      MsaAppTenantId:
+        $referenceType: simple # a Microsoft Entra tenant ID
+      TenantId:
+        $referenceType: simple # a Microsoft Entra tenant ID
+      MsaAppMSIResourceId:
+        $referenceType: arm # ASO's UserAssignedIdentity
+      StorageResourceId:
+        $referenceType: arm # ASO's StorageAccount
+      DeveloperAppInsightsApplicationId:
+        $referenceType: simple # Application Insights' application ID, not an ARM ID
+      DeveloperAppInsightKey:
+        $importSecretMode: required # an instrumentation key
+      DeveloperAppInsightsApiKey:
+        $importSecretMode: required # an API key
+      LuisKey:
+        $importSecretMode: required # LUIS's key
+      PublishingCredentials:
+        $importSecretMode: required # credentials
+      CmekKeyVaultUrl:
+        $importSecretMode: never # the URL of a key in Key Vault, not the key
+      AppPasswordHint:
+        $importSecretMode: never
+        $referenceType: simple # where the password is (a Key Vault secret), not the password
+    ConnectionSettingProperties:
+      ClientId:
+        $referenceType: simple # the identity provider's ID of the application
+      ClientSecret:
+        $importSecretMode: required # the application's secret
+      ServiceProviderId:
+        $referenceType: simple # the identity provider, by its ID in Bot Service
+    ConnectionSettingParameter:
+      Key:
+        $importSecretMode: never # the parameter's name
+      Value:
+        $importSecretMode: optional # a value, or a secret, by parameter
+    AlexaChannelProperties:
+      AlexaSkillId:
+        $referenceType: simple # Amazon's ID of the skill
+    FacebookChannelProperties:
+      AppId:
+        $referenceType: simple # Facebook's ID of the application
+      AppSecret:
+        $importSecretMode: required # the application's secret
+    FacebookPage:
+      Id:
+        $referenceType: simple # Facebook's ID of the page
+      AccessToken:
+        $importSecretMode: required # the page's access token
+    EmailChannelProperties:
+      Password:
+        $importSecretMode: required # the mailbox's password
+      MagicCode:
+        $importSecretMode: required # the code that signs the mailbox in
+    KikChannelProperties:
+      ApiKey:
+        $importSecretMode: required # Kik's API key
+    DirectLineChannelProperties:
+      ExtensionKey1:
+        $importSecretMode: required # a key of the App Service extension
+      ExtensionKey2:
+        $importSecretMode: required # a key of the App Service extension
+    TelegramChannelProperties:
+      AccessToken:
+        $importSecretMode: required # the bot's access token
+    SmsChannelProperties:
+      AccountSID:
+        $importSecretMode: required # the Twilio account's identifier, which Azure treats as a secret
+      AuthToken:
+        $importSecretMode: required # the Twilio account's token
+    SlackChannelProperties:
+      ClientId:
+        $referenceType: simple # Slack's ID of the application
+      ClientSecret:
+        $importSecretMode: required # the application's secret
+      VerificationToken:
+        $importSecretMode: required # the application's verification token
+      SigningSecret:
+        $importSecretMode: required # the application's signing secret
+    LineRegistration:
+      ChannelSecret:
+        $importSecretMode: required # the LINE channel's secret
+      ChannelAccessToken:
+        $importSecretMode: required # the LINE channel's access token
+    DirectLineSpeechChannelProperties:
+      CognitiveServiceResourceId:
+        $referenceType: arm # the Speech resource (ASO's cognitive services Account)
+      CognitiveServiceSubscriptionKey:
+        $importSecretMode: required # the Speech resource's key
+      CustomVoiceDeploymentId:
+        $referenceType: simple # a custom voice deployment, not an ARM ID
+      CustomSpeechModelId:
+        $referenceType: simple # a custom speech model, not an ARM ID
+    TelephonyChannelProperties:
+      CognitiveServiceSubscriptionKey:
+        $importSecretMode: required # the Speech resource's key
+    TelephonyPhoneNumbers:
+      Id:
+        $referenceType: simple # the element's name
+      AcsSecret:
+        $importSecretMode: required # the Communication Service's key
+      AcsResourceId:
+        $referenceType: arm # our CommunicationService
+      CognitiveServiceSubscriptionKey:
+        $importSecretMode: required # the Speech resource's key
+      CognitiveServiceResourceId:
+        $referenceType: arm # the Speech resource (ASO's cognitive services Account)
+    TelephonyChannelResourceApiConfiguration:
+      Id:
+        $referenceType: simple # the element's name
+      CognitiveServiceSubscriptionKey:
+        $importSecretMode: required # the Speech resource's key
+      CognitiveServiceResourceId:
+        $referenceType: arm # the Speech resource (ASO's cognitive services Account)
+    DirectLineSite:
+      TenantId:
+        $referenceType: simple # a Microsoft Entra tenant ID
+      AppId:
+        $referenceType: simple # the application of the site, not an ARM ID
+    WebChatSite:
+      TenantId:
+        $referenceType: simple # a Microsoft Entra tenant ID
+      AppId:
+        $referenceType: simple # the application of the site, not an ARM ID
+    PrivateEndpoint:
+      Id:
+        $referenceType: arm # the private endpoint's ARM ID

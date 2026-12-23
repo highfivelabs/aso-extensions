@@ -139,6 +139,9 @@ imports:
   deviceregistry: azure-arm/deviceregistry.yaml
   cloudhealth: azure-arm/cloudhealth.yaml
   iotoperations: azure-arm/iotoperations.yaml
+  botservice: azure-arm/botservice.yaml
+  datamigration: azure-arm/datamigration.yaml
+  workloads: azure-arm/workloads.yaml
   scvmm: azure-arm/scvmm.yaml
   loadtestservice: azure-arm/loadtestservice.yaml
   notificationhubs: azure-arm/notificationhubs.yaml

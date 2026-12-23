@@ -1,0 +1,118 @@
+# Azure Database Migration Service (Microsoft.DataMigration, 2025-06-30, the
+# newest stable version): the services that migrate SQL Server and MongoDB, and
+# the classic service with its projects. Azure Service Operator has none of it
+# (docs/plan.md f126). Owned by a resource group and our Service.
+#
+# Not here: tasks and serviceTasks (each PUT runs a job once), a project's
+# files (the content goes through a link an action returns), and
+# databaseMigrations (five scopes with four different bodies, which the
+# generator cannot make one kind of yet; generator/skip-paths.txt).
+typeFilters:
+  - action: include
+    group: datamigration
+    version: v20250630
+    because: the newest stable version
+  - action: prune
+    group: datamigration
+    because: every other version is left alone
+typeTransformers:
+  - group: datamigration
+    version: v20250630
+    name: SqlConnectionInfo_STATUS
+    property: Password
+    remove: true
+    because: a credential; not shown in the status
+  - group: datamigration
+    version: v20250630
+    name: MySqlConnectionInfo_STATUS
+    property: Password
+    remove: true
+    because: a credential; not shown in the status
+  - group: datamigration
+    version: v20250630
+    name: OracleConnectionInfo_STATUS
+    property: Password
+    remove: true
+    because: a credential; not shown in the status
+  - group: datamigration
+    version: v20250630
+    name: PostgreSqlConnectionInfo_STATUS
+    property: Password
+    remove: true
+    because: a credential; not shown in the status
+  - group: datamigration
+    version: v20250630
+    name: MiSqlConnectionInfo_STATUS
+    property: Password
+    remove: true
+    because: a credential; not shown in the status
+  - group: datamigration
+    version: v20250630
+    name: MongoDbConnectionInfo_STATUS
+    property: Password
+    remove: true
+    because: a credential; not shown in the status
+  - group: datamigration
+    version: v20250630
+    name: MongoDbConnectionInfo_STATUS
+    property: ConnectionString
+    remove: true
+    because: a credential; not shown in the status
+  - group: datamigration
+    version: v20250630
+    name: AzureActiveDirectoryApp_STATUS
+    property: AppKey
+    remove: true
+    because: a credential; not shown in the status
+groupModelConfiguration:
+  2025-06-30:
+    SqlMigrationService:
+      $exportAs: SqlMigrationService
+      $supportedFrom: v0.1.0
+    MigrationService:
+      $exportAs: MigrationService
+      $supportedFrom: v0.1.0
+    Service:
+      $exportAs: Service
+      $supportedFrom: v0.1.0
+    Services_Project:
+      $exportAs: ServicesProject
+      $supportedFrom: v0.1.0
+    SqlConnectionInfo:
+      Password:
+        $importSecretMode: required # the login's password
+      ResourceId:
+        $referenceType: arm # the server in Azure
+    MySqlConnectionInfo:
+      Password:
+        $importSecretMode: required # the login's password
+    OracleConnectionInfo:
+      Password:
+        $importSecretMode: required # the login's password
+    PostgreSqlConnectionInfo:
+      Password:
+        $importSecretMode: required # the login's password
+    MiSqlConnectionInfo:
+      Password:
+        $importSecretMode: required # the login's password
+      ManagedInstanceResourceId:
+        $referenceType: arm # the SQL managed instance
+    MongoDbConnectionInfo:
+      Password:
+        $importSecretMode: required # the login's password
+      ConnectionString:
+        $importSecretMode: required # may hold the login or a SAS token
+    AzureActiveDirectoryApp:
+      ApplicationId:
+        $referenceType: simple # a Microsoft Entra application ID
+      TenantId:
+        $referenceType: simple # a Microsoft Entra tenant ID
+      AppKey:
+        $importSecretMode: required # the application's secret
+    DataMigrationServiceProperties:
+      PublicKey:
+        $importSecretMode: never # a public key
+      VirtualSubnetId:
+        $referenceType: arm # the subnet to join (ASO's VirtualNetworksSubnet)
+      VirtualNicId:
+        $referenceType: arm # the service's network interface

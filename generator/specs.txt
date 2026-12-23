@@ -151,3 +151,6 @@ specification/peering
 specification/deviceregistry
 specification/cloudhealth
 specification/iotoperations
+specification/botservice
+specification/datamigration
+specification/workloads
