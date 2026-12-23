@@ -16,6 +16,16 @@ typeFilters:
     group: networkcloud
     because: every other version is left alone
 typeTransformers:
+  - name: AccessBridge_Name_Spec
+    group: networkcloud
+    version: v20260701
+    target:
+      name: string
+    because: >-
+      An access bridge's name is one of three (Bastion, PrivateVault, StorageDashboard). ASO's generator
+      keeps such an enum in the storage version, which then imports the API
+      version that imports it, an import cycle (as operationalinsights.yaml
+      says). A string it is; Azure refuses any other name.
   - group: networkcloud
     version: v20260701
     name: AdministrativeCredentials_STATUS
