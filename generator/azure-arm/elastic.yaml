@@ -19,6 +19,18 @@ typeTransformers:
     property: Key
     remove: true
     because: a credential; not shown in the status
+  - group: elastic
+    version: v20250601
+    name: MonitoredSubscription
+    property: Error
+    remove: true
+    because: set by Azure; the specification does not mark it readOnly
+  - group: elastic
+    version: v20250601
+    name: MonitoredSubscription
+    property: Status
+    remove: true
+    because: set by Azure; the specification does not mark it readOnly
 groupModelConfiguration:
   2025-06-01:
     Monitor:

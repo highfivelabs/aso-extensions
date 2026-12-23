@@ -27,6 +27,18 @@ typeTransformers:
     property: ProvisioningState
     remove: true
     because: set by Azure; should be marked readOnly
+  - group: newrelic
+    version: v20260601
+    name: MonitoredSubscription
+    property: Error
+    remove: true
+    because: set by Azure; the specification does not mark it readOnly
+  - group: newrelic
+    version: v20260601
+    name: MonitoredSubscription
+    property: Status
+    remove: true
+    because: set by Azure; the specification does not mark it readOnly
 groupModelConfiguration:
   2026-06-01:
     Monitor:
