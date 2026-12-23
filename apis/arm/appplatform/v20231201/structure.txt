@@ -110,6 +110,114 @@ Spring: Resource
     ├── Tags: map[string]string
     └── Type: *string
 
+SpringApiPortal: Resource
+├── Owner: Spring
+├── Spec: Object (5 properties)
+│   ├── AzureName: string
+│   ├── OperatorSpec: *Object (2 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── Properties: *Object (6 properties)
+│   │   ├── ApiTryOutEnabledState: *Enum (2 values)
+│   │   │   ├── "Disabled"
+│   │   │   └── "Enabled"
+│   │   ├── GatewayReferences: genruntime.ResourceReference[]
+│   │   ├── HttpsOnly: *bool
+│   │   ├── Public: *bool
+│   │   ├── SourceUrls: string[]
+│   │   └── SsoProperties: *Object (4 properties)
+│   │       ├── ClientId: *string
+│   │       ├── ClientSecret: *genruntime.SecretReference
+│   │       ├── IssuerUri: *string
+│   │       └── Scope: string[]
+│   └── Sku: *Object (3 properties)
+│       ├── Capacity: *int
+│       ├── Name: *string
+│       └── Tier: *string
+└── Status: Object (7 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── Id: *string
+    ├── Name: *string
+    ├── Properties: *Object (10 properties)
+    │   ├── ApiTryOutEnabledState: *Enum (2 values)
+    │   │   ├── "Disabled"
+    │   │   └── "Enabled"
+    │   ├── GatewayIds: string[]
+    │   ├── HttpsOnly: *bool
+    │   ├── Instances: Object (2 properties)[]
+    │   │   ├── Name: *string
+    │   │   └── Status: *string
+    │   ├── ProvisioningState: *Enum (5 values)
+    │   │   ├── "Creating"
+    │   │   ├── "Deleting"
+    │   │   ├── "Failed"
+    │   │   ├── "Succeeded"
+    │   │   └── "Updating"
+    │   ├── Public: *bool
+    │   ├── ResourceRequests: *Object (2 properties)
+    │   │   ├── Cpu: *string
+    │   │   └── Memory: *string
+    │   ├── SourceUrls: string[]
+    │   ├── SsoProperties: *Object (3 properties)
+    │   │   ├── ClientId: *string
+    │   │   ├── IssuerUri: *string
+    │   │   └── Scope: string[]
+    │   └── Url: *string
+    ├── Sku: *Object (3 properties)
+    │   ├── Capacity: *int
+    │   ├── Name: *string
+    │   └── Tier: *string
+    ├── SystemData: *Object (6 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *Enum (4 values)
+    │   │   ├── "Application"
+    │   │   ├── "Key"
+    │   │   ├── "ManagedIdentity"
+    │   │   └── "User"
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   └── LastModifiedByType: *Enum (4 values)
+    │       ├── "Application"
+    │       ├── "Key"
+    │       ├── "ManagedIdentity"
+    │       └── "User"
+    └── Type: *string
+
+SpringApiPortalsDomain: Resource
+├── Owner: SpringApiPortal
+├── Spec: Object (4 properties)
+│   ├── AzureName: string
+│   ├── OperatorSpec: *Object (2 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── Owner: *genruntime.KnownResourceReference
+│   └── Properties: *Object (1 property)
+│       └── Thumbprint: *string
+└── Status: Object (6 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── Id: *string
+    ├── Name: *string
+    ├── Properties: *Object (1 property)
+    │   └── Thumbprint: *string
+    ├── SystemData: *Object (6 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *Enum (4 values)
+    │   │   ├── "Application"
+    │   │   ├── "Key"
+    │   │   ├── "ManagedIdentity"
+    │   │   └── "User"
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   └── LastModifiedByType: *Enum (4 values)
+    │       ├── "Application"
+    │       ├── "Key"
+    │       ├── "ManagedIdentity"
+    │       └── "User"
+    └── Type: *string
+
 SpringApm: Resource
 ├── Owner: Spring
 ├── Spec: Object (4 properties)
@@ -296,6 +404,214 @@ SpringApp: Resource
     │       └── "User"
     └── Type: *string
 
+SpringApplicationAccelerator: Resource
+├── Owner: Spring
+├── Spec: Object (4 properties)
+│   ├── AzureName: Validated<string> (1 rule)
+│   │   └── Rule 0: Pattern: "^[a-z][a-z0-9-]*[a-z0-9]$"
+│   ├── OperatorSpec: *Object (2 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── Owner: *genruntime.KnownResourceReference
+│   └── Sku: *Object (3 properties)
+│       ├── Capacity: *int
+│       ├── Name: *string
+│       └── Tier: *string
+└── Status: Object (7 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── Id: *string
+    ├── Name: *string
+    ├── Properties: *Object (2 properties)
+    │   ├── Components: Object (3 properties)[]
+    │   │   ├── Instances: Object (2 properties)[]
+    │   │   │   ├── Name: *string
+    │   │   │   └── Status: *string
+    │   │   ├── Name: *string
+    │   │   └── ResourceRequests: *Object (3 properties)
+    │   │       ├── Cpu: *string
+    │   │       ├── InstanceCount: *int
+    │   │       └── Memory: *string
+    │   └── ProvisioningState: *Enum (6 values)
+    │       ├── "Canceled"
+    │       ├── "Creating"
+    │       ├── "Deleting"
+    │       ├── "Failed"
+    │       ├── "Succeeded"
+    │       └── "Updating"
+    ├── Sku: *Object (3 properties)
+    │   ├── Capacity: *int
+    │   ├── Name: *string
+    │   └── Tier: *string
+    ├── SystemData: *Object (6 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *Enum (4 values)
+    │   │   ├── "Application"
+    │   │   ├── "Key"
+    │   │   ├── "ManagedIdentity"
+    │   │   └── "User"
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   └── LastModifiedByType: *Enum (4 values)
+    │       ├── "Application"
+    │       ├── "Key"
+    │       ├── "ManagedIdentity"
+    │       └── "User"
+    └── Type: *string
+
+SpringApplicationAcceleratorsCustomizedAccelerator: Resource
+├── Owner: SpringApplicationAccelerator
+├── Spec: Object (5 properties)
+│   ├── AzureName: Validated<string> (1 rule)
+│   │   └── Rule 0: Pattern: "^[a-z0-9]([-a-z0-9]*[a-z0-9])$"
+│   ├── OperatorSpec: *Object (2 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── Properties: *Object (6 properties)
+│   │   ├── AcceleratorTags: string[]
+│   │   ├── AcceleratorType: *Enum (2 values)
+│   │   │   ├── "Accelerator"
+│   │   │   └── "Fragment"
+│   │   ├── Description: *string
+│   │   ├── DisplayName: *string
+│   │   ├── GitRepository: *Object (7 properties)
+│   │   │   ├── AuthSetting: *Object (3 properties)
+│   │   │   │   ├── BasicAuth: *Object (4 properties)
+│   │   │   │   │   ├── AuthType: *Enum (1 value)
+│   │   │   │   │   │   └── "BasicAuth"
+│   │   │   │   │   ├── CaCertResourceReference: *genruntime.ResourceReference
+│   │   │   │   │   ├── Password: *genruntime.SecretReference
+│   │   │   │   │   └── Username: *string
+│   │   │   │   ├── Public: *Object (2 properties)
+│   │   │   │   │   ├── AuthType: *Enum (1 value)
+│   │   │   │   │   │   └── "Public"
+│   │   │   │   │   └── CaCertResourceReference: *genruntime.ResourceReference
+│   │   │   │   └── SSH: *Object (4 properties)
+│   │   │   │       ├── AuthType: *Enum (1 value)
+│   │   │   │       │   └── "SSH"
+│   │   │   │       ├── HostKey: *genruntime.SecretReference
+│   │   │   │       ├── HostKeyAlgorithm: *genruntime.SecretReference
+│   │   │   │       └── PrivateKey: *genruntime.SecretReference
+│   │   │   ├── Branch: *string
+│   │   │   ├── Commit: *string
+│   │   │   ├── GitTag: *string
+│   │   │   ├── IntervalInSeconds: *int
+│   │   │   ├── SubPath: *string
+│   │   │   └── Url: *string
+│   │   └── IconUrl: *string
+│   └── Sku: *Object (3 properties)
+│       ├── Capacity: *int
+│       ├── Name: *string
+│       └── Tier: *string
+└── Status: Object (7 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── Id: *string
+    ├── Name: *string
+    ├── Properties: *Object (8 properties)
+    │   ├── AcceleratorTags: string[]
+    │   ├── AcceleratorType: *Enum (2 values)
+    │   │   ├── "Accelerator"
+    │   │   └── "Fragment"
+    │   ├── Description: *string
+    │   ├── DisplayName: *string
+    │   ├── GitRepository: *Object (7 properties)
+    │   │   ├── AuthSetting: *Object (3 properties)
+    │   │   │   ├── BasicAuth: *Object (3 properties)
+    │   │   │   │   ├── AuthType: *Enum (1 value)
+    │   │   │   │   │   └── "BasicAuth"
+    │   │   │   │   ├── CaCertResourceId: *string
+    │   │   │   │   └── Username: *string
+    │   │   │   ├── Public: *Object (2 properties)
+    │   │   │   │   ├── AuthType: *Enum (1 value)
+    │   │   │   │   │   └── "Public"
+    │   │   │   │   └── CaCertResourceId: *string
+    │   │   │   └── SSH: *Object (1 property)
+    │   │   │       └── AuthType: *Enum (1 value)
+    │   │   │           └── "SSH"
+    │   │   ├── Branch: *string
+    │   │   ├── Commit: *string
+    │   │   ├── GitTag: *string
+    │   │   ├── IntervalInSeconds: *int
+    │   │   ├── SubPath: *string
+    │   │   └── Url: *string
+    │   ├── IconUrl: *string
+    │   ├── Imports: string[]
+    │   └── ProvisioningState: *Enum (6 values)
+    │       ├── "Canceled"
+    │       ├── "Creating"
+    │       ├── "Deleting"
+    │       ├── "Failed"
+    │       ├── "Succeeded"
+    │       └── "Updating"
+    ├── Sku: *Object (3 properties)
+    │   ├── Capacity: *int
+    │   ├── Name: *string
+    │   └── Tier: *string
+    ├── SystemData: *Object (6 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *Enum (4 values)
+    │   │   ├── "Application"
+    │   │   ├── "Key"
+    │   │   ├── "ManagedIdentity"
+    │   │   └── "User"
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   └── LastModifiedByType: *Enum (4 values)
+    │       ├── "Application"
+    │       ├── "Key"
+    │       ├── "ManagedIdentity"
+    │       └── "User"
+    └── Type: *string
+
+SpringApplicationLiveView: Resource
+├── Owner: Spring
+├── Spec: Object (3 properties)
+│   ├── AzureName: Validated<string> (1 rule)
+│   │   └── Rule 0: Pattern: "^[a-z][a-z0-9]*$"
+│   ├── OperatorSpec: *Object (2 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   └── Owner: *genruntime.KnownResourceReference
+└── Status: Object (6 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── Id: *string
+    ├── Name: *string
+    ├── Properties: *Object (2 properties)
+    │   ├── Components: Object (3 properties)[]
+    │   │   ├── Instances: Object (2 properties)[]
+    │   │   │   ├── Name: *string
+    │   │   │   └── Status: *string
+    │   │   ├── Name: *v1.JSON
+    │   │   └── ResourceRequests: *Object (3 properties)
+    │   │       ├── Cpu: *string
+    │   │       ├── InstanceCount: *int
+    │   │       └── Memory: *string
+    │   └── ProvisioningState: *Enum (6 values)
+    │       ├── "Canceled"
+    │       ├── "Creating"
+    │       ├── "Deleting"
+    │       ├── "Failed"
+    │       ├── "Succeeded"
+    │       └── "Updating"
+    ├── SystemData: *Object (6 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *Enum (4 values)
+    │   │   ├── "Application"
+    │   │   ├── "Key"
+    │   │   ├── "ManagedIdentity"
+    │   │   └── "User"
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   └── LastModifiedByType: *Enum (4 values)
+    │       ├── "Application"
+    │       ├── "Key"
+    │       ├── "ManagedIdentity"
+    │       └── "User"
+    └── Type: *string
+
 SpringAppsBinding: Resource
 ├── Owner: SpringApp
 ├── Spec: Object (4 properties)
@@ -432,7 +748,7 @@ SpringAppsDeployment: Resource
 │   │       │   ├── Type: *Enum (1 value)
 │   │       │   │   └── "BuildResult"
 │   │       │   └── Version: *string
-│   │       ├── Container: *Object (4 properties)
+│   │       ├── CustomContainer: *Object (4 properties)
 │   │       │   ├── CustomContainer: *Object (6 properties)
 │   │       │   │   ├── Args: string[]
 │   │       │   │   ├── Command: string[]
@@ -446,28 +762,28 @@ SpringAppsDeployment: Resource
 │   │       │   ├── Type: *Enum (1 value)
 │   │       │   │   └── "Container"
 │   │       │   └── Version: *string
-│   │       ├── Jar: *Object (5 properties)
+│   │       ├── JarUploaded: *Object (5 properties)
 │   │       │   ├── JvmOptions: *string
 │   │       │   ├── RelativePath: *string
 │   │       │   ├── RuntimeVersion: *string
 │   │       │   ├── Type: *Enum (1 value)
 │   │       │   │   └── "Jar"
 │   │       │   └── Version: *string
-│   │       ├── NetCoreZip: *Object (5 properties)
+│   │       ├── NetCoreZipUploaded: *Object (5 properties)
 │   │       │   ├── NetCoreMainEntryPath: *string
 │   │       │   ├── RelativePath: *string
 │   │       │   ├── RuntimeVersion: *string
 │   │       │   ├── Type: *Enum (1 value)
 │   │       │   │   └── "NetCoreZip"
 │   │       │   └── Version: *string
-│   │       ├── Source: *Object (5 properties)
+│   │       ├── SourceUploaded: *Object (5 properties)
 │   │       │   ├── ArtifactSelector: *string
 │   │       │   ├── RelativePath: *string
 │   │       │   ├── RuntimeVersion: *string
 │   │       │   ├── Type: *Enum (1 value)
 │   │       │   │   └── "Source"
 │   │       │   └── Version: *string
-│   │       └── War: *Object (6 properties)
+│   │       └── WarUploaded: *Object (6 properties)
 │   │           ├── JvmOptions: *string
 │   │           ├── RelativePath: *string
 │   │           ├── RuntimeVersion: *string
@@ -580,7 +896,7 @@ SpringAppsDeployment: Resource
     │   │   │   ├── Type: *Enum (1 value)
     │   │   │   │   └── "BuildResult"
     │   │   │   └── Version: *string
-    │   │   ├── CustomContainer: *Object (4 properties)
+    │   │   ├── Container: *Object (4 properties)
     │   │   │   ├── CustomContainer: *Object (6 properties)
     │   │   │   │   ├── Args: string[]
     │   │   │   │   ├── Command: string[]
@@ -593,28 +909,28 @@ SpringAppsDeployment: Resource
     │   │   │   ├── Type: *Enum (1 value)
     │   │   │   │   └── "Container"
     │   │   │   └── Version: *string
-    │   │   ├── JarUploaded: *Object (5 properties)
+    │   │   ├── Jar: *Object (5 properties)
     │   │   │   ├── JvmOptions: *string
     │   │   │   ├── RelativePath: *string
     │   │   │   ├── RuntimeVersion: *string
     │   │   │   ├── Type: *Enum (1 value)
     │   │   │   │   └── "Jar"
     │   │   │   └── Version: *string
-    │   │   ├── NetCoreZipUploaded: *Object (5 properties)
+    │   │   ├── NetCoreZip: *Object (5 properties)
     │   │   │   ├── NetCoreMainEntryPath: *string
     │   │   │   ├── RelativePath: *string
     │   │   │   ├── RuntimeVersion: *string
     │   │   │   ├── Type: *Enum (1 value)
     │   │   │   │   └── "NetCoreZip"
     │   │   │   └── Version: *string
-    │   │   ├── SourceUploaded: *Object (5 properties)
+    │   │   ├── Source: *Object (5 properties)
     │   │   │   ├── ArtifactSelector: *string
     │   │   │   ├── RelativePath: *string
     │   │   │   ├── RuntimeVersion: *string
     │   │   │   ├── Type: *Enum (1 value)
     │   │   │   │   └── "Source"
     │   │   │   └── Version: *string
-    │   │   └── WarUploaded: *Object (6 properties)
+    │   │   └── War: *Object (6 properties)
     │   │       ├── JvmOptions: *string
     │   │       ├── RelativePath: *string
     │   │       ├── RuntimeVersion: *string
@@ -671,6 +987,194 @@ SpringAppsDomain: Resource
     │   │   ├── "Succeeded"
     │   │   └── "Updating"
     │   └── Thumbprint: *string
+    ├── SystemData: *Object (6 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *Enum (4 values)
+    │   │   ├── "Application"
+    │   │   ├── "Key"
+    │   │   ├── "ManagedIdentity"
+    │   │   └── "User"
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   └── LastModifiedByType: *Enum (4 values)
+    │       ├── "Application"
+    │       ├── "Key"
+    │       ├── "ManagedIdentity"
+    │       └── "User"
+    └── Type: *string
+
+SpringBuildService: Resource
+├── Owner: Spring
+├── Spec: Object (4 properties)
+│   ├── AzureName: string
+│   ├── OperatorSpec: *Object (2 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── Owner: *genruntime.KnownResourceReference
+│   └── Properties: *Object (1 property)
+│       └── ContainerRegistryReference: *genruntime.ResourceReference
+└── Status: Object (6 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── Id: *string
+    ├── Name: *string
+    ├── Properties: *Object (4 properties)
+    │   ├── ContainerRegistry: *string
+    │   ├── KPackVersion: *string
+    │   ├── ProvisioningState: *Enum (5 values)
+    │   │   ├── "Creating"
+    │   │   ├── "Deleting"
+    │   │   ├── "Failed"
+    │   │   ├── "Succeeded"
+    │   │   └── "Updating"
+    │   └── ResourceRequests: *Object (2 properties)
+    │       ├── Cpu: *string
+    │       └── Memory: *string
+    ├── SystemData: *Object (6 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *Enum (4 values)
+    │   │   ├── "Application"
+    │   │   ├── "Key"
+    │   │   ├── "ManagedIdentity"
+    │   │   └── "User"
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   └── LastModifiedByType: *Enum (4 values)
+    │       ├── "Application"
+    │       ├── "Key"
+    │       ├── "ManagedIdentity"
+    │       └── "User"
+    └── Type: *string
+
+SpringBuildServicesAgentPool: Resource
+├── Owner: SpringBuildService
+├── Spec: Object (4 properties)
+│   ├── AzureName: string
+│   ├── OperatorSpec: *Object (2 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── Owner: *genruntime.KnownResourceReference
+│   └── Properties: *Object (1 property)
+│       └── PoolSize: *Object (1 property)
+│           └── Name: *string
+└── Status: Object (6 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── Id: *string
+    ├── Name: *string
+    ├── Properties: *Object (2 properties)
+    │   ├── PoolSize: *Object (3 properties)
+    │   │   ├── Cpu: *string
+    │   │   ├── Memory: *string
+    │   │   └── Name: *string
+    │   └── ProvisioningState: *string
+    ├── SystemData: *Object (6 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *Enum (4 values)
+    │   │   ├── "Application"
+    │   │   ├── "Key"
+    │   │   ├── "ManagedIdentity"
+    │   │   └── "User"
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   └── LastModifiedByType: *Enum (4 values)
+    │       ├── "Application"
+    │       ├── "Key"
+    │       ├── "ManagedIdentity"
+    │       └── "User"
+    └── Type: *string
+
+SpringBuildServicesBuilder: Resource
+├── Owner: SpringBuildService
+├── Spec: Object (4 properties)
+│   ├── AzureName: string
+│   ├── OperatorSpec: *Object (2 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── Owner: *genruntime.KnownResourceReference
+│   └── Properties: *Object (2 properties)
+│       ├── BuildpackGroups: Object (2 properties)[]
+│       │   ├── Buildpacks: Object (1 property)[]
+│       │   │   └── Id: *string
+│       │   └── Name: *string
+│       └── Stack: *Object (2 properties)
+│           ├── Id: *string
+│           └── Version: *string
+└── Status: Object (6 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── Id: *string
+    ├── Name: *string
+    ├── Properties: *Object (3 properties)
+    │   ├── BuildpackGroups: Object (2 properties)[]
+    │   │   ├── Buildpacks: Object (1 property)[]
+    │   │   │   └── Id: *string
+    │   │   └── Name: *string
+    │   ├── ProvisioningState: *Enum (5 values)
+    │   │   ├── "Creating"
+    │   │   ├── "Deleting"
+    │   │   ├── "Failed"
+    │   │   ├── "Succeeded"
+    │   │   └── "Updating"
+    │   └── Stack: *Object (2 properties)
+    │       ├── Id: *string
+    │       └── Version: *string
+    ├── SystemData: *Object (6 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *Enum (4 values)
+    │   │   ├── "Application"
+    │   │   ├── "Key"
+    │   │   ├── "ManagedIdentity"
+    │   │   └── "User"
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   └── LastModifiedByType: *Enum (4 values)
+    │       ├── "Application"
+    │       ├── "Key"
+    │       ├── "ManagedIdentity"
+    │       └── "User"
+    └── Type: *string
+
+SpringBuildServicesBuildersBuildpackBinding: Resource
+├── Owner: SpringBuildServicesBuilder
+├── Spec: Object (4 properties)
+│   ├── AzureName: string
+│   ├── OperatorSpec: *Object (2 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── Owner: *genruntime.KnownResourceReference
+│   └── Properties: *Object (2 properties)
+│       ├── BindingType: *Enum (6 values)
+│       │   ├── "ApacheSkyWalking"
+│       │   ├── "AppDynamics"
+│       │   ├── "ApplicationInsights"
+│       │   ├── "Dynatrace"
+│       │   ├── "ElasticAPM"
+│       │   └── "NewRelic"
+│       └── LaunchProperties: *Object (2 properties)
+│           ├── Properties: map[string]string
+│           └── Secrets: *genruntime.SecretMapReference
+└── Status: Object (6 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── Id: *string
+    ├── Name: *string
+    ├── Properties: *Object (3 properties)
+    │   ├── BindingType: *Enum (6 values)
+    │   │   ├── "ApacheSkyWalking"
+    │   │   ├── "AppDynamics"
+    │   │   ├── "ApplicationInsights"
+    │   │   ├── "Dynatrace"
+    │   │   ├── "ElasticAPM"
+    │   │   └── "NewRelic"
+    │   ├── LaunchProperties: *Object (1 property)
+    │   │   └── Properties: map[string]string
+    │   └── ProvisioningState: *Enum (5 values)
+    │       ├── "Creating"
+    │       ├── "Deleting"
+    │       ├── "Failed"
+    │       ├── "Succeeded"
+    │       └── "Updating"
     ├── SystemData: *Object (6 properties)
     │   ├── CreatedAt: *string
     │   ├── CreatedBy: *string
@@ -854,6 +1358,91 @@ SpringConfigServer: Resource
     │       └── "User"
     └── Type: *string
 
+SpringConfigurationService: Resource
+├── Owner: Spring
+├── Spec: Object (4 properties)
+│   ├── AzureName: Validated<string> (1 rule)
+│   │   └── Rule 0: Pattern: "^[a-z][a-z0-9]*$"
+│   ├── OperatorSpec: *Object (2 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── Owner: *genruntime.KnownResourceReference
+│   └── Properties: *Object (2 properties)
+│       ├── Generation: *Enum (2 values)
+│       │   ├── "Gen1"
+│       │   └── "Gen2"
+│       └── Settings: *Object (1 property)
+│           └── GitProperty: *Object (1 property)
+│               └── Repositories: Object (13 properties)[]
+│                   ├── CaCertResourceReference: *genruntime.ResourceReference
+│                   ├── GitImplementation: *Enum (2 values)
+│                   │   ├── "go-git"
+│                   │   └── "libgit2"
+│                   ├── HostKey: *string
+│                   ├── HostKeyAlgorithm: *string
+│                   ├── Label: *string
+│                   ├── Name: *string
+│                   ├── Password: *genruntime.SecretReference
+│                   ├── Patterns: string[]
+│                   ├── PrivateKey: *genruntime.SecretReference
+│                   ├── SearchPaths: string[]
+│                   ├── StrictHostKeyChecking: *bool
+│                   ├── Uri: *string
+│                   └── Username: *string
+└── Status: Object (6 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── Id: *string
+    ├── Name: *string
+    ├── Properties: *Object (5 properties)
+    │   ├── Generation: *Enum (2 values)
+    │   │   ├── "Gen1"
+    │   │   └── "Gen2"
+    │   ├── Instances: Object (2 properties)[]
+    │   │   ├── Name: *string
+    │   │   └── Status: *string
+    │   ├── ProvisioningState: *Enum (5 values)
+    │   │   ├── "Creating"
+    │   │   ├── "Deleting"
+    │   │   ├── "Failed"
+    │   │   ├── "Succeeded"
+    │   │   └── "Updating"
+    │   ├── ResourceRequests: *Object (3 properties)
+    │   │   ├── Cpu: *string
+    │   │   ├── InstanceCount: *int
+    │   │   └── Memory: *string
+    │   └── Settings: *Object (1 property)
+    │       └── GitProperty: *Object (1 property)
+    │           └── Repositories: Object (11 properties)[]
+    │               ├── CaCertResourceId: *string
+    │               ├── GitImplementation: *Enum (2 values)
+    │               │   ├── "go-git"
+    │               │   └── "libgit2"
+    │               ├── HostKey: *string
+    │               ├── HostKeyAlgorithm: *string
+    │               ├── Label: *string
+    │               ├── Name: *string
+    │               ├── Patterns: string[]
+    │               ├── SearchPaths: string[]
+    │               ├── StrictHostKeyChecking: *bool
+    │               ├── Uri: *string
+    │               └── Username: *string
+    ├── SystemData: *Object (6 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *Enum (4 values)
+    │   │   ├── "Application"
+    │   │   ├── "Key"
+    │   │   ├── "ManagedIdentity"
+    │   │   └── "User"
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   └── LastModifiedByType: *Enum (4 values)
+    │       ├── "Application"
+    │       ├── "Key"
+    │       ├── "ManagedIdentity"
+    │       └── "User"
+    └── Type: *string
+
 SpringContainerRegistry: Resource
 ├── Owner: Spring
 ├── Spec: Object (4 properties)
@@ -889,6 +1478,318 @@ SpringContainerRegistry: Resource
     │       ├── "Failed"
     │       ├── "Succeeded"
     │       └── "Updating"
+    ├── SystemData: *Object (6 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *Enum (4 values)
+    │   │   ├── "Application"
+    │   │   ├── "Key"
+    │   │   ├── "ManagedIdentity"
+    │   │   └── "User"
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   └── LastModifiedByType: *Enum (4 values)
+    │       ├── "Application"
+    │       ├── "Key"
+    │       ├── "ManagedIdentity"
+    │       └── "User"
+    └── Type: *string
+
+SpringDevToolPortal: Resource
+├── Owner: Spring
+├── Spec: Object (4 properties)
+│   ├── AzureName: Validated<string> (1 rule)
+│   │   └── Rule 0: Pattern: "^[a-z][a-z0-9]*$"
+│   ├── OperatorSpec: *Object (2 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── Owner: *genruntime.KnownResourceReference
+│   └── Properties: *Object (3 properties)
+│       ├── Features: *Object (2 properties)
+│       │   ├── ApplicationAccelerator: *Object (1 property)
+│       │   │   └── State: *Enum (2 values)
+│       │   │       ├── "Disabled"
+│       │   │       └── "Enabled"
+│       │   └── ApplicationLiveView: *Object (1 property)
+│       │       └── State: *Enum (2 values)
+│       │           ├── "Disabled"
+│       │           └── "Enabled"
+│       ├── Public: *bool
+│       └── SsoProperties: *Object (4 properties)
+│           ├── ClientId: *string
+│           ├── ClientSecret: *genruntime.SecretReference
+│           ├── MetadataUrl: *string
+│           └── Scopes: string[]
+└── Status: Object (6 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── Id: *string
+    ├── Name: *string
+    ├── Properties: *Object (6 properties)
+    │   ├── Components: Object (3 properties)[]
+    │   │   ├── Instances: Object (2 properties)[]
+    │   │   │   ├── Name: *string
+    │   │   │   └── Status: *string
+    │   │   ├── Name: *string
+    │   │   └── ResourceRequests: *Object (3 properties)
+    │   │       ├── Cpu: *string
+    │   │       ├── InstanceCount: *int
+    │   │       └── Memory: *string
+    │   ├── Features: *Object (2 properties)
+    │   │   ├── ApplicationAccelerator: *Object (2 properties)
+    │   │   │   ├── Route: *string
+    │   │   │   └── State: *Enum (2 values)
+    │   │   │       ├── "Disabled"
+    │   │   │       └── "Enabled"
+    │   │   └── ApplicationLiveView: *Object (2 properties)
+    │   │       ├── Route: *string
+    │   │       └── State: *Enum (2 values)
+    │   │           ├── "Disabled"
+    │   │           └── "Enabled"
+    │   ├── ProvisioningState: *Enum (6 values)
+    │   │   ├── "Canceled"
+    │   │   ├── "Creating"
+    │   │   ├── "Deleting"
+    │   │   ├── "Failed"
+    │   │   ├── "Succeeded"
+    │   │   └── "Updating"
+    │   ├── Public: *bool
+    │   ├── SsoProperties: *Object (3 properties)
+    │   │   ├── ClientId: *string
+    │   │   ├── MetadataUrl: *string
+    │   │   └── Scopes: string[]
+    │   └── Url: *string
+    ├── SystemData: *Object (6 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *Enum (4 values)
+    │   │   ├── "Application"
+    │   │   ├── "Key"
+    │   │   ├── "ManagedIdentity"
+    │   │   └── "User"
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   └── LastModifiedByType: *Enum (4 values)
+    │       ├── "Application"
+    │       ├── "Key"
+    │       ├── "ManagedIdentity"
+    │       └── "User"
+    └── Type: *string
+
+SpringGateway: Resource
+├── Owner: Spring
+├── Spec: Object (5 properties)
+│   ├── AzureName: Validated<string> (1 rule)
+│   │   └── Rule 0: Pattern: "^[a-z][a-z0-9]*$"
+│   ├── OperatorSpec: *Object (2 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── Properties: *Object (9 properties)
+│   │   ├── ApiMetadataProperties: *Object (5 properties)
+│   │   │   ├── Description: *string
+│   │   │   ├── Documentation: *string
+│   │   │   ├── ServerUrl: *string
+│   │   │   ├── Title: *string
+│   │   │   └── Version: *string
+│   │   ├── Apms: Object (1 property)[]
+│   │   │   └── ResourceReference: *genruntime.ResourceReference
+│   │   ├── ClientAuth: *Object (2 properties)
+│   │   │   ├── CertificateVerification: *Enum (2 values)
+│   │   │   │   ├── "Disabled"
+│   │   │   │   └── "Enabled"
+│   │   │   └── CertificatesReferences: genruntime.ResourceReference[]
+│   │   ├── CorsProperties: *Object (7 properties)
+│   │   │   ├── AllowCredentials: *bool
+│   │   │   ├── AllowedHeaders: string[]
+│   │   │   ├── AllowedMethods: string[]
+│   │   │   ├── AllowedOriginPatterns: string[]
+│   │   │   ├── AllowedOrigins: string[]
+│   │   │   ├── ExposedHeaders: string[]
+│   │   │   └── MaxAge: *int
+│   │   ├── EnvironmentVariables: *Object (2 properties)
+│   │   │   ├── Properties: map[string]string
+│   │   │   └── Secrets: *genruntime.SecretMapReference
+│   │   ├── HttpsOnly: *bool
+│   │   ├── Public: *bool
+│   │   ├── ResourceRequests: *Object (2 properties)
+│   │   │   ├── Cpu: *string
+│   │   │   └── Memory: *string
+│   │   └── SsoProperties: *Object (4 properties)
+│   │       ├── ClientId: *string
+│   │       ├── ClientSecret: *genruntime.SecretReference
+│   │       ├── IssuerUri: *string
+│   │       └── Scope: string[]
+│   └── Sku: *Object (3 properties)
+│       ├── Capacity: *int
+│       ├── Name: *string
+│       └── Tier: *string
+└── Status: Object (7 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── Id: *string
+    ├── Name: *string
+    ├── Properties: *Object (13 properties)
+    │   ├── ApiMetadataProperties: *Object (5 properties)
+    │   │   ├── Description: *string
+    │   │   ├── Documentation: *string
+    │   │   ├── ServerUrl: *string
+    │   │   ├── Title: *string
+    │   │   └── Version: *string
+    │   ├── Apms: Object (1 property)[]
+    │   │   └── ResourceId: *string
+    │   ├── ClientAuth: *Object (2 properties)
+    │   │   ├── CertificateVerification: *Enum (2 values)
+    │   │   │   ├── "Disabled"
+    │   │   │   └── "Enabled"
+    │   │   └── Certificates: string[]
+    │   ├── CorsProperties: *Object (7 properties)
+    │   │   ├── AllowCredentials: *bool
+    │   │   ├── AllowedHeaders: string[]
+    │   │   ├── AllowedMethods: string[]
+    │   │   ├── AllowedOriginPatterns: string[]
+    │   │   ├── AllowedOrigins: string[]
+    │   │   ├── ExposedHeaders: string[]
+    │   │   └── MaxAge: *int
+    │   ├── EnvironmentVariables: *Object (1 property)
+    │   │   └── Properties: map[string]string
+    │   ├── HttpsOnly: *bool
+    │   ├── Instances: Object (2 properties)[]
+    │   │   ├── Name: *string
+    │   │   └── Status: *string
+    │   ├── OperatorProperties: *Object (2 properties)
+    │   │   ├── Instances: Object (2 properties)[]
+    │   │   │   ├── Name: *string
+    │   │   │   └── Status: *string
+    │   │   └── ResourceRequests: *Object (3 properties)
+    │   │       ├── Cpu: *string
+    │   │       ├── InstanceCount: *int
+    │   │       └── Memory: *string
+    │   ├── ProvisioningState: *Enum (5 values)
+    │   │   ├── "Creating"
+    │   │   ├── "Deleting"
+    │   │   ├── "Failed"
+    │   │   ├── "Succeeded"
+    │   │   └── "Updating"
+    │   ├── Public: *bool
+    │   ├── ResourceRequests: *Object (2 properties)
+    │   │   ├── Cpu: *string
+    │   │   └── Memory: *string
+    │   ├── SsoProperties: *Object (3 properties)
+    │   │   ├── ClientId: *string
+    │   │   ├── IssuerUri: *string
+    │   │   └── Scope: string[]
+    │   └── Url: *string
+    ├── Sku: *Object (3 properties)
+    │   ├── Capacity: *int
+    │   ├── Name: *string
+    │   └── Tier: *string
+    ├── SystemData: *Object (6 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *Enum (4 values)
+    │   │   ├── "Application"
+    │   │   ├── "Key"
+    │   │   ├── "ManagedIdentity"
+    │   │   └── "User"
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   └── LastModifiedByType: *Enum (4 values)
+    │       ├── "Application"
+    │       ├── "Key"
+    │       ├── "ManagedIdentity"
+    │       └── "User"
+    └── Type: *string
+
+SpringGatewaysDomain: Resource
+├── Owner: SpringGateway
+├── Spec: Object (4 properties)
+│   ├── AzureName: string
+│   ├── OperatorSpec: *Object (2 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── Owner: *genruntime.KnownResourceReference
+│   └── Properties: *Object (1 property)
+│       └── Thumbprint: *string
+└── Status: Object (6 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── Id: *string
+    ├── Name: *string
+    ├── Properties: *Object (1 property)
+    │   └── Thumbprint: *string
+    ├── SystemData: *Object (6 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *Enum (4 values)
+    │   │   ├── "Application"
+    │   │   ├── "Key"
+    │   │   ├── "ManagedIdentity"
+    │   │   └── "User"
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   └── LastModifiedByType: *Enum (4 values)
+    │       ├── "Application"
+    │       ├── "Key"
+    │       ├── "ManagedIdentity"
+    │       └── "User"
+    └── Type: *string
+
+SpringGatewaysRouteConfig: Resource
+├── Owner: SpringGateway
+├── Spec: Object (4 properties)
+│   ├── AzureName: string
+│   ├── OperatorSpec: *Object (2 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── Owner: *genruntime.KnownResourceReference
+│   └── Properties: *Object (7 properties)
+│       ├── AppResourceReference: *genruntime.ResourceReference
+│       ├── Filters: string[]
+│       ├── OpenApi: *Object (1 property)
+│       │   └── Uri: *string
+│       ├── Predicates: string[]
+│       ├── Protocol: *Enum (2 values)
+│       │   ├── "HTTP"
+│       │   └── "HTTPS"
+│       ├── Routes: Object (9 properties)[]
+│       │   ├── Description: *string
+│       │   ├── Filters: string[]
+│       │   ├── Order: *int
+│       │   ├── Predicates: string[]
+│       │   ├── SsoEnabled: *bool
+│       │   ├── Tags: string[]
+│       │   ├── Title: *string
+│       │   ├── TokenRelay: *bool
+│       │   └── Uri: *string
+│       └── SsoEnabled: *bool
+└── Status: Object (6 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── Id: *string
+    ├── Name: *string
+    ├── Properties: *Object (8 properties)
+    │   ├── AppResourceId: *string
+    │   ├── Filters: string[]
+    │   ├── OpenApi: *Object (1 property)
+    │   │   └── Uri: *string
+    │   ├── Predicates: string[]
+    │   ├── Protocol: *Enum (2 values)
+    │   │   ├── "HTTP"
+    │   │   └── "HTTPS"
+    │   ├── ProvisioningState: *Enum (5 values)
+    │   │   ├── "Creating"
+    │   │   ├── "Deleting"
+    │   │   ├── "Failed"
+    │   │   ├── "Succeeded"
+    │   │   └── "Updating"
+    │   ├── Routes: Object (9 properties)[]
+    │   │   ├── Description: *string
+    │   │   ├── Filters: string[]
+    │   │   ├── Order: *int
+    │   │   ├── Predicates: string[]
+    │   │   ├── SsoEnabled: *bool
+    │   │   ├── Tags: string[]
+    │   │   ├── Title: *string
+    │   │   ├── TokenRelay: *bool
+    │   │   └── Uri: *string
+    │   └── SsoEnabled: *bool
     ├── SystemData: *Object (6 properties)
     │   ├── CreatedAt: *string
     │   ├── CreatedBy: *string

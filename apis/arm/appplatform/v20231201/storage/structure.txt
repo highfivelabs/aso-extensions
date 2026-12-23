@@ -105,6 +105,109 @@ Spring: Resource
     ├── Tags: map[string]string
     └── Type: *string
 
+SpringApiPortal: Resource
+├── Owner: appplatform/v20231201.Spring
+├── Spec: Object (7 properties)
+│   ├── AzureName: string
+│   ├── OperatorSpec: *Object (3 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── OriginalVersion: string
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── Properties: *Object (7 properties)
+│   │   ├── ApiTryOutEnabledState: *string
+│   │   ├── GatewayReferences: genruntime.ResourceReference[]
+│   │   ├── HttpsOnly: *bool
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   ├── Public: *bool
+│   │   ├── SourceUrls: string[]
+│   │   └── SsoProperties: *Object (5 properties)
+│   │       ├── ClientId: *string
+│   │       ├── ClientSecret: *genruntime.SecretReference
+│   │       ├── IssuerUri: *string
+│   │       ├── PropertyBag: genruntime.PropertyBag
+│   │       └── Scope: string[]
+│   ├── PropertyBag: genruntime.PropertyBag
+│   └── Sku: *Object (4 properties)
+│       ├── Capacity: *int
+│       ├── Name: *string
+│       ├── PropertyBag: genruntime.PropertyBag
+│       └── Tier: *string
+└── Status: Object (8 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── Id: *string
+    ├── Name: *string
+    ├── Properties: *Object (11 properties)
+    │   ├── ApiTryOutEnabledState: *string
+    │   ├── GatewayIds: string[]
+    │   ├── HttpsOnly: *bool
+    │   ├── Instances: Object (3 properties)[]
+    │   │   ├── Name: *string
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   └── Status: *string
+    │   ├── PropertyBag: genruntime.PropertyBag
+    │   ├── ProvisioningState: *string
+    │   ├── Public: *bool
+    │   ├── ResourceRequests: *Object (3 properties)
+    │   │   ├── Cpu: *string
+    │   │   ├── Memory: *string
+    │   │   └── PropertyBag: genruntime.PropertyBag
+    │   ├── SourceUrls: string[]
+    │   ├── SsoProperties: *Object (4 properties)
+    │   │   ├── ClientId: *string
+    │   │   ├── IssuerUri: *string
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   └── Scope: string[]
+    │   └── Url: *string
+    ├── PropertyBag: genruntime.PropertyBag
+    ├── Sku: *Object (4 properties)
+    │   ├── Capacity: *int
+    │   ├── Name: *string
+    │   ├── PropertyBag: genruntime.PropertyBag
+    │   └── Tier: *string
+    ├── SystemData: *Object (7 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *string
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   ├── LastModifiedByType: *string
+    │   └── PropertyBag: genruntime.PropertyBag
+    └── Type: *string
+
+SpringApiPortalsDomain: Resource
+├── Owner: appplatform/v20231201.SpringApiPortal
+├── Spec: Object (6 properties)
+│   ├── AzureName: string
+│   ├── OperatorSpec: *Object (3 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── OriginalVersion: string
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── Properties: *Object (2 properties)
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── Thumbprint: *string
+│   └── PropertyBag: genruntime.PropertyBag
+└── Status: Object (7 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── Id: *string
+    ├── Name: *string
+    ├── Properties: *Object (2 properties)
+    │   ├── PropertyBag: genruntime.PropertyBag
+    │   └── Thumbprint: *string
+    ├── PropertyBag: genruntime.PropertyBag
+    ├── SystemData: *Object (7 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *string
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   ├── LastModifiedByType: *string
+    │   └── PropertyBag: genruntime.PropertyBag
+    └── Type: *string
+
 SpringApm: Resource
 ├── Owner: appplatform/v20231201.Spring
 ├── Spec: Object (6 properties)
@@ -277,6 +380,198 @@ SpringApp: Resource
     │   └── PropertyBag: genruntime.PropertyBag
     └── Type: *string
 
+SpringApplicationAccelerator: Resource
+├── Owner: appplatform/v20231201.Spring
+├── Spec: Object (6 properties)
+│   ├── AzureName: string
+│   ├── OperatorSpec: *Object (3 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── OriginalVersion: string
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── PropertyBag: genruntime.PropertyBag
+│   └── Sku: *Object (4 properties)
+│       ├── Capacity: *int
+│       ├── Name: *string
+│       ├── PropertyBag: genruntime.PropertyBag
+│       └── Tier: *string
+└── Status: Object (8 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── Id: *string
+    ├── Name: *string
+    ├── Properties: *Object (3 properties)
+    │   ├── Components: Object (4 properties)[]
+    │   │   ├── Instances: Object (3 properties)[]
+    │   │   │   ├── Name: *string
+    │   │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   │   └── Status: *string
+    │   │   ├── Name: *string
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   └── ResourceRequests: *Object (4 properties)
+    │   │       ├── Cpu: *string
+    │   │       ├── InstanceCount: *int
+    │   │       ├── Memory: *string
+    │   │       └── PropertyBag: genruntime.PropertyBag
+    │   ├── PropertyBag: genruntime.PropertyBag
+    │   └── ProvisioningState: *string
+    ├── PropertyBag: genruntime.PropertyBag
+    ├── Sku: *Object (4 properties)
+    │   ├── Capacity: *int
+    │   ├── Name: *string
+    │   ├── PropertyBag: genruntime.PropertyBag
+    │   └── Tier: *string
+    ├── SystemData: *Object (7 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *string
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   ├── LastModifiedByType: *string
+    │   └── PropertyBag: genruntime.PropertyBag
+    └── Type: *string
+
+SpringApplicationAcceleratorsCustomizedAccelerator: Resource
+├── Owner: appplatform/v20231201.SpringApplicationAccelerator
+├── Spec: Object (7 properties)
+│   ├── AzureName: string
+│   ├── OperatorSpec: *Object (3 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── OriginalVersion: string
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── Properties: *Object (7 properties)
+│   │   ├── AcceleratorTags: string[]
+│   │   ├── AcceleratorType: *string
+│   │   ├── Description: *string
+│   │   ├── DisplayName: *string
+│   │   ├── GitRepository: *Object (8 properties)
+│   │   │   ├── AuthSetting: *Object (4 properties)
+│   │   │   │   ├── BasicAuth: *Object (5 properties)
+│   │   │   │   │   ├── AuthType: *string
+│   │   │   │   │   ├── CaCertResourceReference: *genruntime.ResourceReference
+│   │   │   │   │   ├── Password: *genruntime.SecretReference
+│   │   │   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   │   │   └── Username: *string
+│   │   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   │   ├── Public: *Object (3 properties)
+│   │   │   │   │   ├── AuthType: *string
+│   │   │   │   │   ├── CaCertResourceReference: *genruntime.ResourceReference
+│   │   │   │   │   └── PropertyBag: genruntime.PropertyBag
+│   │   │   │   └── SSH: *Object (5 properties)
+│   │   │   │       ├── AuthType: *string
+│   │   │   │       ├── HostKey: *genruntime.SecretReference
+│   │   │   │       ├── HostKeyAlgorithm: *genruntime.SecretReference
+│   │   │   │       ├── PrivateKey: *genruntime.SecretReference
+│   │   │   │       └── PropertyBag: genruntime.PropertyBag
+│   │   │   ├── Branch: *string
+│   │   │   ├── Commit: *string
+│   │   │   ├── GitTag: *string
+│   │   │   ├── IntervalInSeconds: *int
+│   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   ├── SubPath: *string
+│   │   │   └── Url: *string
+│   │   ├── IconUrl: *string
+│   │   └── PropertyBag: genruntime.PropertyBag
+│   ├── PropertyBag: genruntime.PropertyBag
+│   └── Sku: *Object (4 properties)
+│       ├── Capacity: *int
+│       ├── Name: *string
+│       ├── PropertyBag: genruntime.PropertyBag
+│       └── Tier: *string
+└── Status: Object (8 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── Id: *string
+    ├── Name: *string
+    ├── Properties: *Object (9 properties)
+    │   ├── AcceleratorTags: string[]
+    │   ├── AcceleratorType: *string
+    │   ├── Description: *string
+    │   ├── DisplayName: *string
+    │   ├── GitRepository: *Object (8 properties)
+    │   │   ├── AuthSetting: *Object (4 properties)
+    │   │   │   ├── BasicAuth: *Object (4 properties)
+    │   │   │   │   ├── AuthType: *string
+    │   │   │   │   ├── CaCertResourceId: *string
+    │   │   │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   │   │   └── Username: *string
+    │   │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   │   ├── Public: *Object (3 properties)
+    │   │   │   │   ├── AuthType: *string
+    │   │   │   │   ├── CaCertResourceId: *string
+    │   │   │   │   └── PropertyBag: genruntime.PropertyBag
+    │   │   │   └── SSH: *Object (2 properties)
+    │   │   │       ├── AuthType: *string
+    │   │   │       └── PropertyBag: genruntime.PropertyBag
+    │   │   ├── Branch: *string
+    │   │   ├── Commit: *string
+    │   │   ├── GitTag: *string
+    │   │   ├── IntervalInSeconds: *int
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   ├── SubPath: *string
+    │   │   └── Url: *string
+    │   ├── IconUrl: *string
+    │   ├── Imports: string[]
+    │   ├── PropertyBag: genruntime.PropertyBag
+    │   └── ProvisioningState: *string
+    ├── PropertyBag: genruntime.PropertyBag
+    ├── Sku: *Object (4 properties)
+    │   ├── Capacity: *int
+    │   ├── Name: *string
+    │   ├── PropertyBag: genruntime.PropertyBag
+    │   └── Tier: *string
+    ├── SystemData: *Object (7 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *string
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   ├── LastModifiedByType: *string
+    │   └── PropertyBag: genruntime.PropertyBag
+    └── Type: *string
+
+SpringApplicationLiveView: Resource
+├── Owner: appplatform/v20231201.Spring
+├── Spec: Object (5 properties)
+│   ├── AzureName: string
+│   ├── OperatorSpec: *Object (3 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── OriginalVersion: string
+│   ├── Owner: *genruntime.KnownResourceReference
+│   └── PropertyBag: genruntime.PropertyBag
+└── Status: Object (7 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── Id: *string
+    ├── Name: *string
+    ├── Properties: *Object (3 properties)
+    │   ├── Components: Object (4 properties)[]
+    │   │   ├── Instances: Object (3 properties)[]
+    │   │   │   ├── Name: *string
+    │   │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   │   └── Status: *string
+    │   │   ├── Name: *v1.JSON
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   └── ResourceRequests: *Object (4 properties)
+    │   │       ├── Cpu: *string
+    │   │       ├── InstanceCount: *int
+    │   │       ├── Memory: *string
+    │   │       └── PropertyBag: genruntime.PropertyBag
+    │   ├── PropertyBag: genruntime.PropertyBag
+    │   └── ProvisioningState: *string
+    ├── PropertyBag: genruntime.PropertyBag
+    ├── SystemData: *Object (7 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *string
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   ├── LastModifiedByType: *string
+    │   └── PropertyBag: genruntime.PropertyBag
+    └── Type: *string
+
 SpringAppsBinding: Resource
 ├── Owner: appplatform/v20231201.SpringApp
 ├── Spec: Object (6 properties)
@@ -419,7 +714,7 @@ SpringAppsDeployment: Resource
 │   │       │   ├── RelativePath: *string
 │   │       │   ├── Type: *string
 │   │       │   └── Version: *string
-│   │       ├── Container: *Object (5 properties)
+│   │       ├── CustomContainer: *Object (5 properties)
 │   │       │   ├── CustomContainer: *Object (7 properties)
 │   │       │   │   ├── Args: string[]
 │   │       │   │   ├── Command: string[]
@@ -435,14 +730,14 @@ SpringAppsDeployment: Resource
 │   │       │   ├── RelativePath: *string
 │   │       │   ├── Type: *string
 │   │       │   └── Version: *string
-│   │       ├── Jar: *Object (6 properties)
+│   │       ├── JarUploaded: *Object (6 properties)
 │   │       │   ├── JvmOptions: *string
 │   │       │   ├── PropertyBag: genruntime.PropertyBag
 │   │       │   ├── RelativePath: *string
 │   │       │   ├── RuntimeVersion: *string
 │   │       │   ├── Type: *string
 │   │       │   └── Version: *string
-│   │       ├── NetCoreZip: *Object (6 properties)
+│   │       ├── NetCoreZipUploaded: *Object (6 properties)
 │   │       │   ├── NetCoreMainEntryPath: *string
 │   │       │   ├── PropertyBag: genruntime.PropertyBag
 │   │       │   ├── RelativePath: *string
@@ -450,14 +745,14 @@ SpringAppsDeployment: Resource
 │   │       │   ├── Type: *string
 │   │       │   └── Version: *string
 │   │       ├── PropertyBag: genruntime.PropertyBag
-│   │       ├── Source: *Object (6 properties)
+│   │       ├── SourceUploaded: *Object (6 properties)
 │   │       │   ├── ArtifactSelector: *string
 │   │       │   ├── PropertyBag: genruntime.PropertyBag
 │   │       │   ├── RelativePath: *string
 │   │       │   ├── RuntimeVersion: *string
 │   │       │   ├── Type: *string
 │   │       │   └── Version: *string
-│   │       └── War: *Object (7 properties)
+│   │       └── WarUploaded: *Object (7 properties)
 │   │           ├── JvmOptions: *string
 │   │           ├── PropertyBag: genruntime.PropertyBag
 │   │           ├── RelativePath: *string
@@ -574,7 +869,7 @@ SpringAppsDeployment: Resource
     │   │   │   ├── RelativePath: *string
     │   │   │   ├── Type: *string
     │   │   │   └── Version: *string
-    │   │   ├── CustomContainer: *Object (5 properties)
+    │   │   ├── Container: *Object (5 properties)
     │   │   │   ├── CustomContainer: *Object (7 properties)
     │   │   │   │   ├── Args: string[]
     │   │   │   │   ├── Command: string[]
@@ -589,14 +884,14 @@ SpringAppsDeployment: Resource
     │   │   │   ├── RelativePath: *string
     │   │   │   ├── Type: *string
     │   │   │   └── Version: *string
-    │   │   ├── JarUploaded: *Object (6 properties)
+    │   │   ├── Jar: *Object (6 properties)
     │   │   │   ├── JvmOptions: *string
     │   │   │   ├── PropertyBag: genruntime.PropertyBag
     │   │   │   ├── RelativePath: *string
     │   │   │   ├── RuntimeVersion: *string
     │   │   │   ├── Type: *string
     │   │   │   └── Version: *string
-    │   │   ├── NetCoreZipUploaded: *Object (6 properties)
+    │   │   ├── NetCoreZip: *Object (6 properties)
     │   │   │   ├── NetCoreMainEntryPath: *string
     │   │   │   ├── PropertyBag: genruntime.PropertyBag
     │   │   │   ├── RelativePath: *string
@@ -604,14 +899,14 @@ SpringAppsDeployment: Resource
     │   │   │   ├── Type: *string
     │   │   │   └── Version: *string
     │   │   ├── PropertyBag: genruntime.PropertyBag
-    │   │   ├── SourceUploaded: *Object (6 properties)
+    │   │   ├── Source: *Object (6 properties)
     │   │   │   ├── ArtifactSelector: *string
     │   │   │   ├── PropertyBag: genruntime.PropertyBag
     │   │   │   ├── RelativePath: *string
     │   │   │   ├── RuntimeVersion: *string
     │   │   │   ├── Type: *string
     │   │   │   └── Version: *string
-    │   │   └── WarUploaded: *Object (7 properties)
+    │   │   └── War: *Object (7 properties)
     │   │       ├── JvmOptions: *string
     │   │       ├── PropertyBag: genruntime.PropertyBag
     │   │       ├── RelativePath: *string
@@ -661,6 +956,174 @@ SpringAppsDomain: Resource
     │   ├── PropertyBag: genruntime.PropertyBag
     │   ├── ProvisioningState: *string
     │   └── Thumbprint: *string
+    ├── PropertyBag: genruntime.PropertyBag
+    ├── SystemData: *Object (7 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *string
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   ├── LastModifiedByType: *string
+    │   └── PropertyBag: genruntime.PropertyBag
+    └── Type: *string
+
+SpringBuildService: Resource
+├── Owner: appplatform/v20231201.Spring
+├── Spec: Object (6 properties)
+│   ├── AzureName: string
+│   ├── OperatorSpec: *Object (3 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── OriginalVersion: string
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── Properties: *Object (2 properties)
+│   │   ├── ContainerRegistryReference: *genruntime.ResourceReference
+│   │   └── PropertyBag: genruntime.PropertyBag
+│   └── PropertyBag: genruntime.PropertyBag
+└── Status: Object (7 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── Id: *string
+    ├── Name: *string
+    ├── Properties: *Object (5 properties)
+    │   ├── ContainerRegistry: *string
+    │   ├── KPackVersion: *string
+    │   ├── PropertyBag: genruntime.PropertyBag
+    │   ├── ProvisioningState: *string
+    │   └── ResourceRequests: *Object (3 properties)
+    │       ├── Cpu: *string
+    │       ├── Memory: *string
+    │       └── PropertyBag: genruntime.PropertyBag
+    ├── PropertyBag: genruntime.PropertyBag
+    ├── SystemData: *Object (7 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *string
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   ├── LastModifiedByType: *string
+    │   └── PropertyBag: genruntime.PropertyBag
+    └── Type: *string
+
+SpringBuildServicesAgentPool: Resource
+├── Owner: appplatform/v20231201.SpringBuildService
+├── Spec: Object (6 properties)
+│   ├── AzureName: string
+│   ├── OperatorSpec: *Object (3 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── OriginalVersion: string
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── Properties: *Object (2 properties)
+│   │   ├── PoolSize: *Object (2 properties)
+│   │   │   ├── Name: *string
+│   │   │   └── PropertyBag: genruntime.PropertyBag
+│   │   └── PropertyBag: genruntime.PropertyBag
+│   └── PropertyBag: genruntime.PropertyBag
+└── Status: Object (7 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── Id: *string
+    ├── Name: *string
+    ├── Properties: *Object (3 properties)
+    │   ├── PoolSize: *Object (4 properties)
+    │   │   ├── Cpu: *string
+    │   │   ├── Memory: *string
+    │   │   ├── Name: *string
+    │   │   └── PropertyBag: genruntime.PropertyBag
+    │   ├── PropertyBag: genruntime.PropertyBag
+    │   └── ProvisioningState: *string
+    ├── PropertyBag: genruntime.PropertyBag
+    ├── SystemData: *Object (7 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *string
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   ├── LastModifiedByType: *string
+    │   └── PropertyBag: genruntime.PropertyBag
+    └── Type: *string
+
+SpringBuildServicesBuilder: Resource
+├── Owner: appplatform/v20231201.SpringBuildService
+├── Spec: Object (6 properties)
+│   ├── AzureName: string
+│   ├── OperatorSpec: *Object (3 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── OriginalVersion: string
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── Properties: *Object (3 properties)
+│   │   ├── BuildpackGroups: Object (3 properties)[]
+│   │   │   ├── Buildpacks: Object (2 properties)[]
+│   │   │   │   ├── Id: *string
+│   │   │   │   └── PropertyBag: genruntime.PropertyBag
+│   │   │   ├── Name: *string
+│   │   │   └── PropertyBag: genruntime.PropertyBag
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── Stack: *Object (3 properties)
+│   │       ├── Id: *string
+│   │       ├── PropertyBag: genruntime.PropertyBag
+│   │       └── Version: *string
+│   └── PropertyBag: genruntime.PropertyBag
+└── Status: Object (7 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── Id: *string
+    ├── Name: *string
+    ├── Properties: *Object (4 properties)
+    │   ├── BuildpackGroups: Object (3 properties)[]
+    │   │   ├── Buildpacks: Object (2 properties)[]
+    │   │   │   ├── Id: *string
+    │   │   │   └── PropertyBag: genruntime.PropertyBag
+    │   │   ├── Name: *string
+    │   │   └── PropertyBag: genruntime.PropertyBag
+    │   ├── PropertyBag: genruntime.PropertyBag
+    │   ├── ProvisioningState: *string
+    │   └── Stack: *Object (3 properties)
+    │       ├── Id: *string
+    │       ├── PropertyBag: genruntime.PropertyBag
+    │       └── Version: *string
+    ├── PropertyBag: genruntime.PropertyBag
+    ├── SystemData: *Object (7 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *string
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   ├── LastModifiedByType: *string
+    │   └── PropertyBag: genruntime.PropertyBag
+    └── Type: *string
+
+SpringBuildServicesBuildersBuildpackBinding: Resource
+├── Owner: appplatform/v20231201.SpringBuildServicesBuilder
+├── Spec: Object (6 properties)
+│   ├── AzureName: string
+│   ├── OperatorSpec: *Object (3 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── OriginalVersion: string
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── Properties: *Object (3 properties)
+│   │   ├── BindingType: *string
+│   │   ├── LaunchProperties: *Object (3 properties)
+│   │   │   ├── Properties: map[string]string
+│   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   └── Secrets: *genruntime.SecretMapReference
+│   │   └── PropertyBag: genruntime.PropertyBag
+│   └── PropertyBag: genruntime.PropertyBag
+└── Status: Object (7 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── Id: *string
+    ├── Name: *string
+    ├── Properties: *Object (4 properties)
+    │   ├── BindingType: *string
+    │   ├── LaunchProperties: *Object (2 properties)
+    │   │   ├── Properties: map[string]string
+    │   │   └── PropertyBag: genruntime.PropertyBag
+    │   ├── PropertyBag: genruntime.PropertyBag
+    │   └── ProvisioningState: *string
     ├── PropertyBag: genruntime.PropertyBag
     ├── SystemData: *Object (7 properties)
     │   ├── CreatedAt: *string
@@ -824,6 +1287,84 @@ SpringConfigServer: Resource
     │   └── PropertyBag: genruntime.PropertyBag
     └── Type: *string
 
+SpringConfigurationService: Resource
+├── Owner: appplatform/v20231201.Spring
+├── Spec: Object (6 properties)
+│   ├── AzureName: string
+│   ├── OperatorSpec: *Object (3 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── OriginalVersion: string
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── Properties: *Object (3 properties)
+│   │   ├── Generation: *string
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── Settings: *Object (2 properties)
+│   │       ├── GitProperty: *Object (2 properties)
+│   │       │   ├── PropertyBag: genruntime.PropertyBag
+│   │       │   └── Repositories: Object (14 properties)[]
+│   │       │       ├── CaCertResourceReference: *genruntime.ResourceReference
+│   │       │       ├── GitImplementation: *string
+│   │       │       ├── HostKey: *string
+│   │       │       ├── HostKeyAlgorithm: *string
+│   │       │       ├── Label: *string
+│   │       │       ├── Name: *string
+│   │       │       ├── Password: *genruntime.SecretReference
+│   │       │       ├── Patterns: string[]
+│   │       │       ├── PrivateKey: *genruntime.SecretReference
+│   │       │       ├── PropertyBag: genruntime.PropertyBag
+│   │       │       ├── SearchPaths: string[]
+│   │       │       ├── StrictHostKeyChecking: *bool
+│   │       │       ├── Uri: *string
+│   │       │       └── Username: *string
+│   │       └── PropertyBag: genruntime.PropertyBag
+│   └── PropertyBag: genruntime.PropertyBag
+└── Status: Object (7 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── Id: *string
+    ├── Name: *string
+    ├── Properties: *Object (6 properties)
+    │   ├── Generation: *string
+    │   ├── Instances: Object (3 properties)[]
+    │   │   ├── Name: *string
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   └── Status: *string
+    │   ├── PropertyBag: genruntime.PropertyBag
+    │   ├── ProvisioningState: *string
+    │   ├── ResourceRequests: *Object (4 properties)
+    │   │   ├── Cpu: *string
+    │   │   ├── InstanceCount: *int
+    │   │   ├── Memory: *string
+    │   │   └── PropertyBag: genruntime.PropertyBag
+    │   └── Settings: *Object (2 properties)
+    │       ├── GitProperty: *Object (2 properties)
+    │       │   ├── PropertyBag: genruntime.PropertyBag
+    │       │   └── Repositories: Object (12 properties)[]
+    │       │       ├── CaCertResourceId: *string
+    │       │       ├── GitImplementation: *string
+    │       │       ├── HostKey: *string
+    │       │       ├── HostKeyAlgorithm: *string
+    │       │       ├── Label: *string
+    │       │       ├── Name: *string
+    │       │       ├── Patterns: string[]
+    │       │       ├── PropertyBag: genruntime.PropertyBag
+    │       │       ├── SearchPaths: string[]
+    │       │       ├── StrictHostKeyChecking: *bool
+    │       │       ├── Uri: *string
+    │       │       └── Username: *string
+    │       └── PropertyBag: genruntime.PropertyBag
+    ├── PropertyBag: genruntime.PropertyBag
+    ├── SystemData: *Object (7 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *string
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   ├── LastModifiedByType: *string
+    │   └── PropertyBag: genruntime.PropertyBag
+    └── Type: *string
+
 SpringContainerRegistry: Resource
 ├── Owner: appplatform/v20231201.Spring
 ├── Spec: Object (6 properties)
@@ -859,6 +1400,315 @@ SpringContainerRegistry: Resource
     │   │   └── PropertyBag: genruntime.PropertyBag
     │   ├── PropertyBag: genruntime.PropertyBag
     │   └── ProvisioningState: *string
+    ├── PropertyBag: genruntime.PropertyBag
+    ├── SystemData: *Object (7 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *string
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   ├── LastModifiedByType: *string
+    │   └── PropertyBag: genruntime.PropertyBag
+    └── Type: *string
+
+SpringDevToolPortal: Resource
+├── Owner: appplatform/v20231201.Spring
+├── Spec: Object (6 properties)
+│   ├── AzureName: string
+│   ├── OperatorSpec: *Object (3 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── OriginalVersion: string
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── Properties: *Object (4 properties)
+│   │   ├── Features: *Object (3 properties)
+│   │   │   ├── ApplicationAccelerator: *Object (2 properties)
+│   │   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   │   └── State: *string
+│   │   │   ├── ApplicationLiveView: *Object (2 properties)
+│   │   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   │   └── State: *string
+│   │   │   └── PropertyBag: genruntime.PropertyBag
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   ├── Public: *bool
+│   │   └── SsoProperties: *Object (5 properties)
+│   │       ├── ClientId: *string
+│   │       ├── ClientSecret: *genruntime.SecretReference
+│   │       ├── MetadataUrl: *string
+│   │       ├── PropertyBag: genruntime.PropertyBag
+│   │       └── Scopes: string[]
+│   └── PropertyBag: genruntime.PropertyBag
+└── Status: Object (7 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── Id: *string
+    ├── Name: *string
+    ├── Properties: *Object (7 properties)
+    │   ├── Components: Object (4 properties)[]
+    │   │   ├── Instances: Object (3 properties)[]
+    │   │   │   ├── Name: *string
+    │   │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   │   └── Status: *string
+    │   │   ├── Name: *string
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   └── ResourceRequests: *Object (4 properties)
+    │   │       ├── Cpu: *string
+    │   │       ├── InstanceCount: *int
+    │   │       ├── Memory: *string
+    │   │       └── PropertyBag: genruntime.PropertyBag
+    │   ├── Features: *Object (3 properties)
+    │   │   ├── ApplicationAccelerator: *Object (3 properties)
+    │   │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   │   ├── Route: *string
+    │   │   │   └── State: *string
+    │   │   ├── ApplicationLiveView: *Object (3 properties)
+    │   │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   │   ├── Route: *string
+    │   │   │   └── State: *string
+    │   │   └── PropertyBag: genruntime.PropertyBag
+    │   ├── PropertyBag: genruntime.PropertyBag
+    │   ├── ProvisioningState: *string
+    │   ├── Public: *bool
+    │   ├── SsoProperties: *Object (4 properties)
+    │   │   ├── ClientId: *string
+    │   │   ├── MetadataUrl: *string
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   └── Scopes: string[]
+    │   └── Url: *string
+    ├── PropertyBag: genruntime.PropertyBag
+    ├── SystemData: *Object (7 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *string
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   ├── LastModifiedByType: *string
+    │   └── PropertyBag: genruntime.PropertyBag
+    └── Type: *string
+
+SpringGateway: Resource
+├── Owner: appplatform/v20231201.Spring
+├── Spec: Object (7 properties)
+│   ├── AzureName: string
+│   ├── OperatorSpec: *Object (3 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── OriginalVersion: string
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── Properties: *Object (10 properties)
+│   │   ├── ApiMetadataProperties: *Object (6 properties)
+│   │   │   ├── Description: *string
+│   │   │   ├── Documentation: *string
+│   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   ├── ServerUrl: *string
+│   │   │   ├── Title: *string
+│   │   │   └── Version: *string
+│   │   ├── Apms: Object (2 properties)[]
+│   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   └── ResourceReference: *genruntime.ResourceReference
+│   │   ├── ClientAuth: *Object (3 properties)
+│   │   │   ├── CertificateVerification: *string
+│   │   │   ├── CertificatesReferences: genruntime.ResourceReference[]
+│   │   │   └── PropertyBag: genruntime.PropertyBag
+│   │   ├── CorsProperties: *Object (8 properties)
+│   │   │   ├── AllowCredentials: *bool
+│   │   │   ├── AllowedHeaders: string[]
+│   │   │   ├── AllowedMethods: string[]
+│   │   │   ├── AllowedOriginPatterns: string[]
+│   │   │   ├── AllowedOrigins: string[]
+│   │   │   ├── ExposedHeaders: string[]
+│   │   │   ├── MaxAge: *int
+│   │   │   └── PropertyBag: genruntime.PropertyBag
+│   │   ├── EnvironmentVariables: *Object (3 properties)
+│   │   │   ├── Properties: map[string]string
+│   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   └── Secrets: *genruntime.SecretMapReference
+│   │   ├── HttpsOnly: *bool
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   ├── Public: *bool
+│   │   ├── ResourceRequests: *Object (3 properties)
+│   │   │   ├── Cpu: *string
+│   │   │   ├── Memory: *string
+│   │   │   └── PropertyBag: genruntime.PropertyBag
+│   │   └── SsoProperties: *Object (5 properties)
+│   │       ├── ClientId: *string
+│   │       ├── ClientSecret: *genruntime.SecretReference
+│   │       ├── IssuerUri: *string
+│   │       ├── PropertyBag: genruntime.PropertyBag
+│   │       └── Scope: string[]
+│   ├── PropertyBag: genruntime.PropertyBag
+│   └── Sku: *Object (4 properties)
+│       ├── Capacity: *int
+│       ├── Name: *string
+│       ├── PropertyBag: genruntime.PropertyBag
+│       └── Tier: *string
+└── Status: Object (8 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── Id: *string
+    ├── Name: *string
+    ├── Properties: *Object (14 properties)
+    │   ├── ApiMetadataProperties: *Object (6 properties)
+    │   │   ├── Description: *string
+    │   │   ├── Documentation: *string
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   ├── ServerUrl: *string
+    │   │   ├── Title: *string
+    │   │   └── Version: *string
+    │   ├── Apms: Object (2 properties)[]
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   └── ResourceId: *string
+    │   ├── ClientAuth: *Object (3 properties)
+    │   │   ├── CertificateVerification: *string
+    │   │   ├── Certificates: string[]
+    │   │   └── PropertyBag: genruntime.PropertyBag
+    │   ├── CorsProperties: *Object (8 properties)
+    │   │   ├── AllowCredentials: *bool
+    │   │   ├── AllowedHeaders: string[]
+    │   │   ├── AllowedMethods: string[]
+    │   │   ├── AllowedOriginPatterns: string[]
+    │   │   ├── AllowedOrigins: string[]
+    │   │   ├── ExposedHeaders: string[]
+    │   │   ├── MaxAge: *int
+    │   │   └── PropertyBag: genruntime.PropertyBag
+    │   ├── EnvironmentVariables: *Object (2 properties)
+    │   │   ├── Properties: map[string]string
+    │   │   └── PropertyBag: genruntime.PropertyBag
+    │   ├── HttpsOnly: *bool
+    │   ├── Instances: Object (3 properties)[]
+    │   │   ├── Name: *string
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   └── Status: *string
+    │   ├── OperatorProperties: *Object (3 properties)
+    │   │   ├── Instances: Object (3 properties)[]
+    │   │   │   ├── Name: *string
+    │   │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   │   └── Status: *string
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   └── ResourceRequests: *Object (4 properties)
+    │   │       ├── Cpu: *string
+    │   │       ├── InstanceCount: *int
+    │   │       ├── Memory: *string
+    │   │       └── PropertyBag: genruntime.PropertyBag
+    │   ├── PropertyBag: genruntime.PropertyBag
+    │   ├── ProvisioningState: *string
+    │   ├── Public: *bool
+    │   ├── ResourceRequests: *Object (3 properties)
+    │   │   ├── Cpu: *string
+    │   │   ├── Memory: *string
+    │   │   └── PropertyBag: genruntime.PropertyBag
+    │   ├── SsoProperties: *Object (4 properties)
+    │   │   ├── ClientId: *string
+    │   │   ├── IssuerUri: *string
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   └── Scope: string[]
+    │   └── Url: *string
+    ├── PropertyBag: genruntime.PropertyBag
+    ├── Sku: *Object (4 properties)
+    │   ├── Capacity: *int
+    │   ├── Name: *string
+    │   ├── PropertyBag: genruntime.PropertyBag
+    │   └── Tier: *string
+    ├── SystemData: *Object (7 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *string
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   ├── LastModifiedByType: *string
+    │   └── PropertyBag: genruntime.PropertyBag
+    └── Type: *string
+
+SpringGatewaysDomain: Resource
+├── Owner: appplatform/v20231201.SpringGateway
+├── Spec: Object (6 properties)
+│   ├── AzureName: string
+│   ├── OperatorSpec: *Object (3 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── OriginalVersion: string
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── Properties: *Object (2 properties)
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── Thumbprint: *string
+│   └── PropertyBag: genruntime.PropertyBag
+└── Status: Object (7 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── Id: *string
+    ├── Name: *string
+    ├── Properties: *Object (2 properties)
+    │   ├── PropertyBag: genruntime.PropertyBag
+    │   └── Thumbprint: *string
+    ├── PropertyBag: genruntime.PropertyBag
+    ├── SystemData: *Object (7 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *string
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   ├── LastModifiedByType: *string
+    │   └── PropertyBag: genruntime.PropertyBag
+    └── Type: *string
+
+SpringGatewaysRouteConfig: Resource
+├── Owner: appplatform/v20231201.SpringGateway
+├── Spec: Object (6 properties)
+│   ├── AzureName: string
+│   ├── OperatorSpec: *Object (3 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── OriginalVersion: string
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── Properties: *Object (8 properties)
+│   │   ├── AppResourceReference: *genruntime.ResourceReference
+│   │   ├── Filters: string[]
+│   │   ├── OpenApi: *Object (2 properties)
+│   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   └── Uri: *string
+│   │   ├── Predicates: string[]
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   ├── Protocol: *string
+│   │   ├── Routes: Object (10 properties)[]
+│   │   │   ├── Description: *string
+│   │   │   ├── Filters: string[]
+│   │   │   ├── Order: *int
+│   │   │   ├── Predicates: string[]
+│   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   ├── SsoEnabled: *bool
+│   │   │   ├── Tags: string[]
+│   │   │   ├── Title: *string
+│   │   │   ├── TokenRelay: *bool
+│   │   │   └── Uri: *string
+│   │   └── SsoEnabled: *bool
+│   └── PropertyBag: genruntime.PropertyBag
+└── Status: Object (7 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── Id: *string
+    ├── Name: *string
+    ├── Properties: *Object (9 properties)
+    │   ├── AppResourceId: *string
+    │   ├── Filters: string[]
+    │   ├── OpenApi: *Object (2 properties)
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   └── Uri: *string
+    │   ├── Predicates: string[]
+    │   ├── PropertyBag: genruntime.PropertyBag
+    │   ├── Protocol: *string
+    │   ├── ProvisioningState: *string
+    │   ├── Routes: Object (10 properties)[]
+    │   │   ├── Description: *string
+    │   │   ├── Filters: string[]
+    │   │   ├── Order: *int
+    │   │   ├── Predicates: string[]
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   ├── SsoEnabled: *bool
+    │   │   ├── Tags: string[]
+    │   │   ├── Title: *string
+    │   │   ├── TokenRelay: *bool
+    │   │   └── Uri: *string
+    │   └── SsoEnabled: *bool
     ├── PropertyBag: genruntime.PropertyBag
     ├── SystemData: *Object (7 properties)
     │   ├── CreatedAt: *string

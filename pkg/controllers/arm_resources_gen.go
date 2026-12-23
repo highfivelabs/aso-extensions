@@ -1564,6 +1564,26 @@ func getKnownStorageTypes() []*registration.StorageType {
 	result = append(result, &registration.StorageType{Obj: new(appconfiguration_v20240601.ConfigurationStoresPrivateEndpointConnection)})
 	result = append(result, &registration.StorageType{Obj: new(appplatform_v20231201.Spring)})
 	result = append(result, &registration.StorageType{
+		Obj: new(appplatform_v20231201.SpringApiPortal),
+		Indexes: []registration.Index{
+			{
+				Key:  ".spec.properties.ssoProperties.clientSecret",
+				Func: indexAppplatformSpringApiPortalClientSecret,
+			},
+		},
+		Watches: []registration.Watch{
+			{
+				Type: &v1.Secret{},
+				MakeEventHandler: watchSecretsFactory(
+					[]string{
+						".spec.properties.ssoProperties.clientSecret",
+					},
+					&appplatform_v20231201.SpringApiPortalList{}),
+			},
+		},
+	})
+	result = append(result, &registration.StorageType{Obj: new(appplatform_v20231201.SpringApiPortalsDomain)})
+	result = append(result, &registration.StorageType{
 		Obj: new(appplatform_v20231201.SpringApm),
 		Indexes: []registration.Index{
 			{
@@ -1583,6 +1603,42 @@ func getKnownStorageTypes() []*registration.StorageType {
 		},
 	})
 	result = append(result, &registration.StorageType{Obj: new(appplatform_v20231201.SpringApp)})
+	result = append(result, &registration.StorageType{Obj: new(appplatform_v20231201.SpringApplicationAccelerator)})
+	result = append(result, &registration.StorageType{
+		Obj: new(appplatform_v20231201.SpringApplicationAcceleratorsCustomizedAccelerator),
+		Indexes: []registration.Index{
+			{
+				Key:  ".spec.properties.gitRepository.authSetting.ssh.hostKey",
+				Func: indexAppplatformSpringApplicationAcceleratorsCustomizedAcceleratorHostKey,
+			},
+			{
+				Key:  ".spec.properties.gitRepository.authSetting.ssh.hostKeyAlgorithm",
+				Func: indexAppplatformSpringApplicationAcceleratorsCustomizedAcceleratorHostKeyAlgorithm,
+			},
+			{
+				Key:  ".spec.properties.gitRepository.authSetting.basicAuth.password",
+				Func: indexAppplatformSpringApplicationAcceleratorsCustomizedAcceleratorPassword,
+			},
+			{
+				Key:  ".spec.properties.gitRepository.authSetting.ssh.privateKey",
+				Func: indexAppplatformSpringApplicationAcceleratorsCustomizedAcceleratorPrivateKey,
+			},
+		},
+		Watches: []registration.Watch{
+			{
+				Type: &v1.Secret{},
+				MakeEventHandler: watchSecretsFactory(
+					[]string{
+						".spec.properties.gitRepository.authSetting.basicAuth.password",
+						".spec.properties.gitRepository.authSetting.ssh.hostKey",
+						".spec.properties.gitRepository.authSetting.ssh.hostKeyAlgorithm",
+						".spec.properties.gitRepository.authSetting.ssh.privateKey",
+					},
+					&appplatform_v20231201.SpringApplicationAcceleratorsCustomizedAcceleratorList{}),
+			},
+		},
+	})
+	result = append(result, &registration.StorageType{Obj: new(appplatform_v20231201.SpringApplicationLiveView)})
 	result = append(result, &registration.StorageType{
 		Obj: new(appplatform_v20231201.SpringAppsBinding),
 		Indexes: []registration.Index{
@@ -1610,7 +1666,7 @@ func getKnownStorageTypes() []*registration.StorageType {
 				Func: indexAppplatformSpringAppsDeploymentEnvironmentVariablesFromSecret,
 			},
 			{
-				Key:  ".spec.properties.source.container.customContainer.imageRegistryCredential.password",
+				Key:  ".spec.properties.source.customContainerUserSourceInfo.customContainer.imageRegistryCredential.password",
 				Func: indexAppplatformSpringAppsDeploymentPassword,
 			},
 		},
@@ -1620,13 +1676,35 @@ func getKnownStorageTypes() []*registration.StorageType {
 				MakeEventHandler: watchSecretsFactory(
 					[]string{
 						".spec.properties.deploymentSettings.environmentVariablesFromSecret",
-						".spec.properties.source.container.customContainer.imageRegistryCredential.password",
+						".spec.properties.source.customContainerUserSourceInfo.customContainer.imageRegistryCredential.password",
 					},
 					&appplatform_v20231201.SpringAppsDeploymentList{}),
 			},
 		},
 	})
 	result = append(result, &registration.StorageType{Obj: new(appplatform_v20231201.SpringAppsDomain)})
+	result = append(result, &registration.StorageType{Obj: new(appplatform_v20231201.SpringBuildService)})
+	result = append(result, &registration.StorageType{Obj: new(appplatform_v20231201.SpringBuildServicesAgentPool)})
+	result = append(result, &registration.StorageType{Obj: new(appplatform_v20231201.SpringBuildServicesBuilder)})
+	result = append(result, &registration.StorageType{
+		Obj: new(appplatform_v20231201.SpringBuildServicesBuildersBuildpackBinding),
+		Indexes: []registration.Index{
+			{
+				Key:  ".spec.properties.launchProperties.secrets",
+				Func: indexAppplatformSpringBuildServicesBuildersBuildpackBindingSecrets,
+			},
+		},
+		Watches: []registration.Watch{
+			{
+				Type: &v1.Secret{},
+				MakeEventHandler: watchSecretsFactory(
+					[]string{
+						".spec.properties.launchProperties.secrets",
+					},
+					&appplatform_v20231201.SpringBuildServicesBuildersBuildpackBindingList{}),
+			},
+		},
+	})
 	result = append(result, &registration.StorageType{
 		Obj: new(appplatform_v20231201.SpringCertificate),
 		Indexes: []registration.Index{
@@ -1681,6 +1759,30 @@ func getKnownStorageTypes() []*registration.StorageType {
 		},
 	})
 	result = append(result, &registration.StorageType{
+		Obj: new(appplatform_v20231201.SpringConfigurationService),
+		Indexes: []registration.Index{
+			{
+				Key:  ".spec.properties.settings.gitProperty.repositories.password",
+				Func: indexAppplatformSpringConfigurationServicePassword,
+			},
+			{
+				Key:  ".spec.properties.settings.gitProperty.repositories.privateKey",
+				Func: indexAppplatformSpringConfigurationServicePrivateKey,
+			},
+		},
+		Watches: []registration.Watch{
+			{
+				Type: &v1.Secret{},
+				MakeEventHandler: watchSecretsFactory(
+					[]string{
+						".spec.properties.settings.gitProperty.repositories.password",
+						".spec.properties.settings.gitProperty.repositories.privateKey",
+					},
+					&appplatform_v20231201.SpringConfigurationServiceList{}),
+			},
+		},
+	})
+	result = append(result, &registration.StorageType{
 		Obj: new(appplatform_v20231201.SpringContainerRegistry),
 		Indexes: []registration.Index{
 			{
@@ -1699,6 +1801,51 @@ func getKnownStorageTypes() []*registration.StorageType {
 			},
 		},
 	})
+	result = append(result, &registration.StorageType{
+		Obj: new(appplatform_v20231201.SpringDevToolPortal),
+		Indexes: []registration.Index{
+			{
+				Key:  ".spec.properties.ssoProperties.clientSecret",
+				Func: indexAppplatformSpringDevToolPortalClientSecret,
+			},
+		},
+		Watches: []registration.Watch{
+			{
+				Type: &v1.Secret{},
+				MakeEventHandler: watchSecretsFactory(
+					[]string{
+						".spec.properties.ssoProperties.clientSecret",
+					},
+					&appplatform_v20231201.SpringDevToolPortalList{}),
+			},
+		},
+	})
+	result = append(result, &registration.StorageType{
+		Obj: new(appplatform_v20231201.SpringGateway),
+		Indexes: []registration.Index{
+			{
+				Key:  ".spec.properties.ssoProperties.clientSecret",
+				Func: indexAppplatformSpringGatewayClientSecret,
+			},
+			{
+				Key:  ".spec.properties.environmentVariables.secrets",
+				Func: indexAppplatformSpringGatewaySecrets,
+			},
+		},
+		Watches: []registration.Watch{
+			{
+				Type: &v1.Secret{},
+				MakeEventHandler: watchSecretsFactory(
+					[]string{
+						".spec.properties.environmentVariables.secrets",
+						".spec.properties.ssoProperties.clientSecret",
+					},
+					&appplatform_v20231201.SpringGatewayList{}),
+			},
+		},
+	})
+	result = append(result, &registration.StorageType{Obj: new(appplatform_v20231201.SpringGatewaysDomain)})
+	result = append(result, &registration.StorageType{Obj: new(appplatform_v20231201.SpringGatewaysRouteConfig)})
 	result = append(result, &registration.StorageType{
 		Obj: new(appplatform_v20231201.SpringMonitoringSetting),
 		Indexes: []registration.Index{
@@ -9727,27 +9874,55 @@ func getKnownTypes() []*registration.KnownType {
 	result = append(
 		result,
 		&registration.KnownType{Obj: new(appplatform_v20231201.Spring)},
+		&registration.KnownType{Obj: new(appplatform_v20231201.SpringApiPortal)},
+		&registration.KnownType{Obj: new(appplatform_v20231201.SpringApiPortalsDomain)},
 		&registration.KnownType{Obj: new(appplatform_v20231201.SpringApm)},
 		&registration.KnownType{Obj: new(appplatform_v20231201.SpringApp)},
+		&registration.KnownType{Obj: new(appplatform_v20231201.SpringApplicationAccelerator)},
+		&registration.KnownType{Obj: new(appplatform_v20231201.SpringApplicationAcceleratorsCustomizedAccelerator)},
+		&registration.KnownType{Obj: new(appplatform_v20231201.SpringApplicationLiveView)},
 		&registration.KnownType{Obj: new(appplatform_v20231201.SpringAppsBinding)},
 		&registration.KnownType{Obj: new(appplatform_v20231201.SpringAppsDeployment)},
 		&registration.KnownType{Obj: new(appplatform_v20231201.SpringAppsDomain)},
+		&registration.KnownType{Obj: new(appplatform_v20231201.SpringBuildService)},
+		&registration.KnownType{Obj: new(appplatform_v20231201.SpringBuildServicesAgentPool)},
+		&registration.KnownType{Obj: new(appplatform_v20231201.SpringBuildServicesBuilder)},
+		&registration.KnownType{Obj: new(appplatform_v20231201.SpringBuildServicesBuildersBuildpackBinding)},
 		&registration.KnownType{Obj: new(appplatform_v20231201.SpringCertificate)},
 		&registration.KnownType{Obj: new(appplatform_v20231201.SpringConfigServer)},
+		&registration.KnownType{Obj: new(appplatform_v20231201.SpringConfigurationService)},
 		&registration.KnownType{Obj: new(appplatform_v20231201.SpringContainerRegistry)},
+		&registration.KnownType{Obj: new(appplatform_v20231201.SpringDevToolPortal)},
+		&registration.KnownType{Obj: new(appplatform_v20231201.SpringGateway)},
+		&registration.KnownType{Obj: new(appplatform_v20231201.SpringGatewaysDomain)},
+		&registration.KnownType{Obj: new(appplatform_v20231201.SpringGatewaysRouteConfig)},
 		&registration.KnownType{Obj: new(appplatform_v20231201.SpringMonitoringSetting)},
 		&registration.KnownType{Obj: new(appplatform_v20231201.SpringStorage)})
 	result = append(
 		result,
 		&registration.KnownType{Obj: new(appplatform_v20231201s.Spring)},
+		&registration.KnownType{Obj: new(appplatform_v20231201s.SpringApiPortal)},
+		&registration.KnownType{Obj: new(appplatform_v20231201s.SpringApiPortalsDomain)},
 		&registration.KnownType{Obj: new(appplatform_v20231201s.SpringApm)},
 		&registration.KnownType{Obj: new(appplatform_v20231201s.SpringApp)},
+		&registration.KnownType{Obj: new(appplatform_v20231201s.SpringApplicationAccelerator)},
+		&registration.KnownType{Obj: new(appplatform_v20231201s.SpringApplicationAcceleratorsCustomizedAccelerator)},
+		&registration.KnownType{Obj: new(appplatform_v20231201s.SpringApplicationLiveView)},
 		&registration.KnownType{Obj: new(appplatform_v20231201s.SpringAppsBinding)},
 		&registration.KnownType{Obj: new(appplatform_v20231201s.SpringAppsDeployment)},
 		&registration.KnownType{Obj: new(appplatform_v20231201s.SpringAppsDomain)},
+		&registration.KnownType{Obj: new(appplatform_v20231201s.SpringBuildService)},
+		&registration.KnownType{Obj: new(appplatform_v20231201s.SpringBuildServicesAgentPool)},
+		&registration.KnownType{Obj: new(appplatform_v20231201s.SpringBuildServicesBuilder)},
+		&registration.KnownType{Obj: new(appplatform_v20231201s.SpringBuildServicesBuildersBuildpackBinding)},
 		&registration.KnownType{Obj: new(appplatform_v20231201s.SpringCertificate)},
 		&registration.KnownType{Obj: new(appplatform_v20231201s.SpringConfigServer)},
+		&registration.KnownType{Obj: new(appplatform_v20231201s.SpringConfigurationService)},
 		&registration.KnownType{Obj: new(appplatform_v20231201s.SpringContainerRegistry)},
+		&registration.KnownType{Obj: new(appplatform_v20231201s.SpringDevToolPortal)},
+		&registration.KnownType{Obj: new(appplatform_v20231201s.SpringGateway)},
+		&registration.KnownType{Obj: new(appplatform_v20231201s.SpringGatewaysDomain)},
+		&registration.KnownType{Obj: new(appplatform_v20231201s.SpringGatewaysRouteConfig)},
 		&registration.KnownType{Obj: new(appplatform_v20231201s.SpringMonitoringSetting)},
 		&registration.KnownType{Obj: new(appplatform_v20231201s.SpringStorage)})
 	result = append(result, &registration.KnownType{Obj: new(arize_v20241001.Organization)})
@@ -13435,15 +13610,29 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &appcomplianceautomation_customizations.ReportsScopingConfigurationExtension{})
 	result = append(result, &appcomplianceautomation_customizations.ReportsWebhookExtension{})
 	result = append(result, &appconfiguration_customizations.ConfigurationStoresPrivateEndpointConnectionExtension{})
+	result = append(result, &appplatform_customizations.SpringApiPortalExtension{})
+	result = append(result, &appplatform_customizations.SpringApiPortalsDomainExtension{})
 	result = append(result, &appplatform_customizations.SpringApmExtension{})
 	result = append(result, &appplatform_customizations.SpringAppExtension{})
+	result = append(result, &appplatform_customizations.SpringApplicationAcceleratorExtension{})
+	result = append(result, &appplatform_customizations.SpringApplicationAcceleratorsCustomizedAcceleratorExtension{})
+	result = append(result, &appplatform_customizations.SpringApplicationLiveViewExtension{})
 	result = append(result, &appplatform_customizations.SpringAppsBindingExtension{})
 	result = append(result, &appplatform_customizations.SpringAppsDeploymentExtension{})
 	result = append(result, &appplatform_customizations.SpringAppsDomainExtension{})
+	result = append(result, &appplatform_customizations.SpringBuildServiceExtension{})
+	result = append(result, &appplatform_customizations.SpringBuildServicesAgentPoolExtension{})
+	result = append(result, &appplatform_customizations.SpringBuildServicesBuilderExtension{})
+	result = append(result, &appplatform_customizations.SpringBuildServicesBuildersBuildpackBindingExtension{})
 	result = append(result, &appplatform_customizations.SpringCertificateExtension{})
 	result = append(result, &appplatform_customizations.SpringConfigServerExtension{})
+	result = append(result, &appplatform_customizations.SpringConfigurationServiceExtension{})
 	result = append(result, &appplatform_customizations.SpringContainerRegistryExtension{})
+	result = append(result, &appplatform_customizations.SpringDevToolPortalExtension{})
 	result = append(result, &appplatform_customizations.SpringExtension{})
+	result = append(result, &appplatform_customizations.SpringGatewayExtension{})
+	result = append(result, &appplatform_customizations.SpringGatewaysDomainExtension{})
+	result = append(result, &appplatform_customizations.SpringGatewaysRouteConfigExtension{})
 	result = append(result, &appplatform_customizations.SpringMonitoringSettingExtension{})
 	result = append(result, &appplatform_customizations.SpringStorageExtension{})
 	result = append(result, &arize_customizations.OrganizationExtension{})
@@ -15795,6 +15984,24 @@ func indexAppcomplianceautomationReportsWebhookWebhookKey(rawObj client.Object) 
 	return obj.Spec.WebhookKey.Index()
 }
 
+// indexAppplatformSpringApiPortalClientSecret an index function for appplatform_v20231201.SpringApiPortal .spec.properties.ssoProperties.clientSecret
+func indexAppplatformSpringApiPortalClientSecret(rawObj client.Object) []string {
+	obj, ok := rawObj.(*appplatform_v20231201.SpringApiPortal)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.SsoProperties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.SsoProperties.ClientSecret == nil {
+		return nil
+	}
+	return obj.Spec.Properties.SsoProperties.ClientSecret.Index()
+}
+
 // indexAppplatformSpringApmSecrets an index function for appplatform_v20231201.SpringApm .spec.properties.secrets
 func indexAppplatformSpringApmSecrets(rawObj client.Object) []string {
 	obj, ok := rawObj.(*appplatform_v20231201.SpringApm)
@@ -15808,6 +16015,102 @@ func indexAppplatformSpringApmSecrets(rawObj client.Object) []string {
 		return nil
 	}
 	return obj.Spec.Properties.Secrets.Index()
+}
+
+// indexAppplatformSpringApplicationAcceleratorsCustomizedAcceleratorHostKey an index function for appplatform_v20231201.SpringApplicationAcceleratorsCustomizedAccelerator .spec.properties.gitRepository.authSetting.ssh.hostKey
+func indexAppplatformSpringApplicationAcceleratorsCustomizedAcceleratorHostKey(rawObj client.Object) []string {
+	obj, ok := rawObj.(*appplatform_v20231201.SpringApplicationAcceleratorsCustomizedAccelerator)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.GitRepository == nil {
+		return nil
+	}
+	if obj.Spec.Properties.GitRepository.AuthSetting == nil {
+		return nil
+	}
+	if obj.Spec.Properties.GitRepository.AuthSetting.SSH == nil {
+		return nil
+	}
+	if obj.Spec.Properties.GitRepository.AuthSetting.SSH.HostKey == nil {
+		return nil
+	}
+	return obj.Spec.Properties.GitRepository.AuthSetting.SSH.HostKey.Index()
+}
+
+// indexAppplatformSpringApplicationAcceleratorsCustomizedAcceleratorHostKeyAlgorithm an index function for appplatform_v20231201.SpringApplicationAcceleratorsCustomizedAccelerator .spec.properties.gitRepository.authSetting.ssh.hostKeyAlgorithm
+func indexAppplatformSpringApplicationAcceleratorsCustomizedAcceleratorHostKeyAlgorithm(rawObj client.Object) []string {
+	obj, ok := rawObj.(*appplatform_v20231201.SpringApplicationAcceleratorsCustomizedAccelerator)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.GitRepository == nil {
+		return nil
+	}
+	if obj.Spec.Properties.GitRepository.AuthSetting == nil {
+		return nil
+	}
+	if obj.Spec.Properties.GitRepository.AuthSetting.SSH == nil {
+		return nil
+	}
+	if obj.Spec.Properties.GitRepository.AuthSetting.SSH.HostKeyAlgorithm == nil {
+		return nil
+	}
+	return obj.Spec.Properties.GitRepository.AuthSetting.SSH.HostKeyAlgorithm.Index()
+}
+
+// indexAppplatformSpringApplicationAcceleratorsCustomizedAcceleratorPassword an index function for appplatform_v20231201.SpringApplicationAcceleratorsCustomizedAccelerator .spec.properties.gitRepository.authSetting.basicAuth.password
+func indexAppplatformSpringApplicationAcceleratorsCustomizedAcceleratorPassword(rawObj client.Object) []string {
+	obj, ok := rawObj.(*appplatform_v20231201.SpringApplicationAcceleratorsCustomizedAccelerator)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.GitRepository == nil {
+		return nil
+	}
+	if obj.Spec.Properties.GitRepository.AuthSetting == nil {
+		return nil
+	}
+	if obj.Spec.Properties.GitRepository.AuthSetting.BasicAuth == nil {
+		return nil
+	}
+	if obj.Spec.Properties.GitRepository.AuthSetting.BasicAuth.Password == nil {
+		return nil
+	}
+	return obj.Spec.Properties.GitRepository.AuthSetting.BasicAuth.Password.Index()
+}
+
+// indexAppplatformSpringApplicationAcceleratorsCustomizedAcceleratorPrivateKey an index function for appplatform_v20231201.SpringApplicationAcceleratorsCustomizedAccelerator .spec.properties.gitRepository.authSetting.ssh.privateKey
+func indexAppplatformSpringApplicationAcceleratorsCustomizedAcceleratorPrivateKey(rawObj client.Object) []string {
+	obj, ok := rawObj.(*appplatform_v20231201.SpringApplicationAcceleratorsCustomizedAccelerator)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.GitRepository == nil {
+		return nil
+	}
+	if obj.Spec.Properties.GitRepository.AuthSetting == nil {
+		return nil
+	}
+	if obj.Spec.Properties.GitRepository.AuthSetting.SSH == nil {
+		return nil
+	}
+	if obj.Spec.Properties.GitRepository.AuthSetting.SSH.PrivateKey == nil {
+		return nil
+	}
+	return obj.Spec.Properties.GitRepository.AuthSetting.SSH.PrivateKey.Index()
 }
 
 // indexAppplatformSpringAppsBindingKey an index function for appplatform_v20231201.SpringAppsBinding .spec.properties.key
@@ -15843,7 +16146,7 @@ func indexAppplatformSpringAppsDeploymentEnvironmentVariablesFromSecret(rawObj c
 	return obj.Spec.Properties.DeploymentSettings.EnvironmentVariablesFromSecret.Index()
 }
 
-// indexAppplatformSpringAppsDeploymentPassword an index function for appplatform_v20231201.SpringAppsDeployment .spec.properties.source.container.customContainer.imageRegistryCredential.password
+// indexAppplatformSpringAppsDeploymentPassword an index function for appplatform_v20231201.SpringAppsDeployment .spec.properties.source.customContainerUserSourceInfo.customContainer.imageRegistryCredential.password
 func indexAppplatformSpringAppsDeploymentPassword(rawObj client.Object) []string {
 	obj, ok := rawObj.(*appplatform_v20231201.SpringAppsDeployment)
 	if !ok {
@@ -15855,19 +16158,37 @@ func indexAppplatformSpringAppsDeploymentPassword(rawObj client.Object) []string
 	if obj.Spec.Properties.Source == nil {
 		return nil
 	}
-	if obj.Spec.Properties.Source.Container == nil {
+	if obj.Spec.Properties.Source.CustomContainer == nil {
 		return nil
 	}
-	if obj.Spec.Properties.Source.Container.CustomContainer == nil {
+	if obj.Spec.Properties.Source.CustomContainer.CustomContainer == nil {
 		return nil
 	}
-	if obj.Spec.Properties.Source.Container.CustomContainer.ImageRegistryCredential == nil {
+	if obj.Spec.Properties.Source.CustomContainer.CustomContainer.ImageRegistryCredential == nil {
 		return nil
 	}
-	if obj.Spec.Properties.Source.Container.CustomContainer.ImageRegistryCredential.Password == nil {
+	if obj.Spec.Properties.Source.CustomContainer.CustomContainer.ImageRegistryCredential.Password == nil {
 		return nil
 	}
-	return obj.Spec.Properties.Source.Container.CustomContainer.ImageRegistryCredential.Password.Index()
+	return obj.Spec.Properties.Source.CustomContainer.CustomContainer.ImageRegistryCredential.Password.Index()
+}
+
+// indexAppplatformSpringBuildServicesBuildersBuildpackBindingSecrets an index function for appplatform_v20231201.SpringBuildServicesBuildersBuildpackBinding .spec.properties.launchProperties.secrets
+func indexAppplatformSpringBuildServicesBuildersBuildpackBindingSecrets(rawObj client.Object) []string {
+	obj, ok := rawObj.(*appplatform_v20231201.SpringBuildServicesBuildersBuildpackBinding)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.LaunchProperties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.LaunchProperties.Secrets == nil {
+		return nil
+	}
+	return obj.Spec.Properties.LaunchProperties.Secrets.Index()
 }
 
 // indexAppplatformSpringCertificateContentFromSecret an index function for appplatform_v20231201.SpringCertificate .spec.properties.contentCertificate.contentFromSecret
@@ -15980,6 +16301,56 @@ func indexAppplatformSpringConfigServerGitPropertyRepositoriesPrivateKey(rawObj 
 	return result
 }
 
+// indexAppplatformSpringConfigurationServicePassword an index function for appplatform_v20231201.SpringConfigurationService .spec.properties.settings.gitProperty.repositories.password
+func indexAppplatformSpringConfigurationServicePassword(rawObj client.Object) []string {
+	obj, ok := rawObj.(*appplatform_v20231201.SpringConfigurationService)
+	if !ok {
+		return nil
+	}
+	var result []string
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.Settings == nil {
+		return nil
+	}
+	if obj.Spec.Properties.Settings.GitProperty == nil {
+		return nil
+	}
+	for _, repositoryItem := range obj.Spec.Properties.Settings.GitProperty.Repositories {
+		if repositoryItem.Password == nil {
+			continue
+		}
+		result = append(result, repositoryItem.Password.Index()...)
+	}
+	return result
+}
+
+// indexAppplatformSpringConfigurationServicePrivateKey an index function for appplatform_v20231201.SpringConfigurationService .spec.properties.settings.gitProperty.repositories.privateKey
+func indexAppplatformSpringConfigurationServicePrivateKey(rawObj client.Object) []string {
+	obj, ok := rawObj.(*appplatform_v20231201.SpringConfigurationService)
+	if !ok {
+		return nil
+	}
+	var result []string
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.Settings == nil {
+		return nil
+	}
+	if obj.Spec.Properties.Settings.GitProperty == nil {
+		return nil
+	}
+	for _, repositoryItem := range obj.Spec.Properties.Settings.GitProperty.Repositories {
+		if repositoryItem.PrivateKey == nil {
+			continue
+		}
+		result = append(result, repositoryItem.PrivateKey.Index()...)
+	}
+	return result
+}
+
 // indexAppplatformSpringContainerRegistryPassword an index function for appplatform_v20231201.SpringContainerRegistry .spec.properties.credentials.basicAuth.password
 func indexAppplatformSpringContainerRegistryPassword(rawObj client.Object) []string {
 	obj, ok := rawObj.(*appplatform_v20231201.SpringContainerRegistry)
@@ -15999,6 +16370,60 @@ func indexAppplatformSpringContainerRegistryPassword(rawObj client.Object) []str
 		return nil
 	}
 	return obj.Spec.Properties.Credentials.BasicAuth.Password.Index()
+}
+
+// indexAppplatformSpringDevToolPortalClientSecret an index function for appplatform_v20231201.SpringDevToolPortal .spec.properties.ssoProperties.clientSecret
+func indexAppplatformSpringDevToolPortalClientSecret(rawObj client.Object) []string {
+	obj, ok := rawObj.(*appplatform_v20231201.SpringDevToolPortal)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.SsoProperties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.SsoProperties.ClientSecret == nil {
+		return nil
+	}
+	return obj.Spec.Properties.SsoProperties.ClientSecret.Index()
+}
+
+// indexAppplatformSpringGatewayClientSecret an index function for appplatform_v20231201.SpringGateway .spec.properties.ssoProperties.clientSecret
+func indexAppplatformSpringGatewayClientSecret(rawObj client.Object) []string {
+	obj, ok := rawObj.(*appplatform_v20231201.SpringGateway)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.SsoProperties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.SsoProperties.ClientSecret == nil {
+		return nil
+	}
+	return obj.Spec.Properties.SsoProperties.ClientSecret.Index()
+}
+
+// indexAppplatformSpringGatewaySecrets an index function for appplatform_v20231201.SpringGateway .spec.properties.environmentVariables.secrets
+func indexAppplatformSpringGatewaySecrets(rawObj client.Object) []string {
+	obj, ok := rawObj.(*appplatform_v20231201.SpringGateway)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.EnvironmentVariables == nil {
+		return nil
+	}
+	if obj.Spec.Properties.EnvironmentVariables.Secrets == nil {
+		return nil
+	}
+	return obj.Spec.Properties.EnvironmentVariables.Secrets.Index()
 }
 
 // indexAppplatformSpringMonitoringSettingAppInsightsInstrumentationKeyFromSecret an index function for appplatform_v20231201.SpringMonitoringSetting .spec.properties.appInsightsInstrumentationKeyFromSecret

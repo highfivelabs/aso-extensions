@@ -315,41 +315,24 @@ type DeploymentSettings_STATUS struct {
 
 // Storage version of v20231201.UserSourceInfo
 type UserSourceInfo struct {
-	BuildResult *BuildResultUserSourceInfo        `json:"buildResult,omitempty"`
-	Container   *CustomContainerUserSourceInfo    `json:"container,omitempty"`
-	Jar         *JarUploadedUserSourceInfo        `json:"jar,omitempty"`
-	NetCoreZip  *NetCoreZipUploadedUserSourceInfo `json:"netCoreZip,omitempty"`
-	PropertyBag genruntime.PropertyBag            `json:"$propertyBag,omitempty"`
-	Source      *SourceUploadedUserSourceInfo     `json:"source,omitempty"`
-	War         *WarUploadedUserSourceInfo        `json:"war,omitempty"`
+	BuildResult        *BuildResultUserSourceInfo        `json:"buildResultUserSourceInfo,omitempty"`
+	CustomContainer    *CustomContainerUserSourceInfo    `json:"customContainerUserSourceInfo,omitempty"`
+	JarUploaded        *JarUploadedUserSourceInfo        `json:"jarUploadedUserSourceInfo,omitempty"`
+	NetCoreZipUploaded *NetCoreZipUploadedUserSourceInfo `json:"netCoreZipUploadedUserSourceInfo,omitempty"`
+	PropertyBag        genruntime.PropertyBag            `json:"$propertyBag,omitempty"`
+	SourceUploaded     *SourceUploadedUserSourceInfo     `json:"sourceUploadedUserSourceInfo,omitempty"`
+	WarUploaded        *WarUploadedUserSourceInfo        `json:"warUploadedUserSourceInfo,omitempty"`
 }
 
 // Storage version of v20231201.UserSourceInfo_STATUS
 type UserSourceInfo_STATUS struct {
-	BuildResult        *BuildResultUserSourceInfo_STATUS        `json:"buildResultUserSourceInfo_STATUS,omitempty"`
-	CustomContainer    *CustomContainerUserSourceInfo_STATUS    `json:"customContainerUserSourceInfo_STATUS,omitempty"`
-	JarUploaded        *JarUploadedUserSourceInfo_STATUS        `json:"jarUploadedUserSourceInfo_STATUS,omitempty"`
-	NetCoreZipUploaded *NetCoreZipUploadedUserSourceInfo_STATUS `json:"netCoreZipUploadedUserSourceInfo_STATUS,omitempty"`
-	PropertyBag        genruntime.PropertyBag                   `json:"$propertyBag,omitempty"`
-	SourceUploaded     *SourceUploadedUserSourceInfo_STATUS     `json:"sourceUploadedUserSourceInfo_STATUS,omitempty"`
-	WarUploaded        *WarUploadedUserSourceInfo_STATUS        `json:"warUploadedUserSourceInfo_STATUS,omitempty"`
-}
-
-// Storage version of v20231201.ApmReference
-// A reference to the APM
-type ApmReference struct {
-	PropertyBag genruntime.PropertyBag `json:"$propertyBag,omitempty"`
-
-	// +kubebuilder:validation:Required
-	// ResourceReference: Resource Id of the APM
-	ResourceReference *genruntime.ResourceReference `armReference:"ResourceId" json:"resourceReference,omitempty"`
-}
-
-// Storage version of v20231201.ApmReference_STATUS
-// A reference to the APM
-type ApmReference_STATUS struct {
-	PropertyBag genruntime.PropertyBag `json:"$propertyBag,omitempty"`
-	ResourceId  *string                `json:"resourceId,omitempty"`
+	BuildResult *BuildResultUserSourceInfo_STATUS        `json:"buildResult,omitempty"`
+	Container   *CustomContainerUserSourceInfo_STATUS    `json:"container,omitempty"`
+	Jar         *JarUploadedUserSourceInfo_STATUS        `json:"jar,omitempty"`
+	NetCoreZip  *NetCoreZipUploadedUserSourceInfo_STATUS `json:"netCoreZip,omitempty"`
+	PropertyBag genruntime.PropertyBag                   `json:"$propertyBag,omitempty"`
+	Source      *SourceUploadedUserSourceInfo_STATUS     `json:"source,omitempty"`
+	War         *WarUploadedUserSourceInfo_STATUS        `json:"war,omitempty"`
 }
 
 // Storage version of v20231201.BuildResultUserSourceInfo

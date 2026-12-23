@@ -8,17 +8,31 @@ no_list: true
 
 ### Released
 
-| Resource                | ARM Version | CRD Version | Supported From | Sample |
-|-------------------------|-------------|-------------|----------------|--------|
-| Spring                  | 2023-12-01  | v20231201   | v0.1.0         | -      |
-| SpringApm               | 2023-12-01  | v20231201   | v0.1.0         | -      |
-| SpringApp               | 2023-12-01  | v20231201   | v0.1.0         | -      |
-| SpringAppsBinding       | 2023-12-01  | v20231201   | v0.1.0         | -      |
-| SpringAppsDeployment    | 2023-12-01  | v20231201   | v0.1.0         | -      |
-| SpringAppsDomain        | 2023-12-01  | v20231201   | v0.1.0         | -      |
-| SpringCertificate       | 2023-12-01  | v20231201   | v0.1.0         | -      |
-| SpringConfigServer      | 2023-12-01  | v20231201   | v0.1.0         | -      |
-| SpringContainerRegistry | 2023-12-01  | v20231201   | v0.1.0         | -      |
-| SpringMonitoringSetting | 2023-12-01  | v20231201   | v0.1.0         | -      |
-| SpringStorage           | 2023-12-01  | v20231201   | v0.1.0         | -      |
+| Resource                                           | ARM Version | CRD Version | Supported From | Sample |
+|----------------------------------------------------|-------------|-------------|----------------|--------|
+| Spring                                             | 2023-12-01  | v20231201   | v0.1.0         | -      |
+| SpringApiPortal                                    | 2023-12-01  | v20231201   | v0.1.0         | -      |
+| SpringApiPortalsDomain                             | 2023-12-01  | v20231201   | v0.1.0         | -      |
+| SpringApm                                          | 2023-12-01  | v20231201   | v0.1.0         | -      |
+| SpringApp                                          | 2023-12-01  | v20231201   | v0.1.0         | -      |
+| SpringApplicationAccelerator                       | 2023-12-01  | v20231201   | v0.1.0         | -      |
+| SpringApplicationAcceleratorsCustomizedAccelerator | 2023-12-01  | v20231201   | v0.1.0         | -      |
+| SpringApplicationLiveView                          | 2023-12-01  | v20231201   | v0.1.0         | -      |
+| SpringAppsBinding                                  | 2023-12-01  | v20231201   | v0.1.0         | -      |
+| SpringAppsDeployment                               | 2023-12-01  | v20231201   | v0.1.0         | -      |
+| SpringAppsDomain                                   | 2023-12-01  | v20231201   | v0.1.0         | -      |
+| SpringBuildService                                 | 2023-12-01  | v20231201   | v0.1.0         | -      |
+| SpringBuildServicesAgentPool                       | 2023-12-01  | v20231201   | v0.1.0         | -      |
+| SpringBuildServicesBuilder                         | 2023-12-01  | v20231201   | v0.1.0         | -      |
+| SpringBuildServicesBuildersBuildpackBinding        | 2023-12-01  | v20231201   | v0.1.0         | -      |
+| SpringCertificate                                  | 2023-12-01  | v20231201   | v0.1.0         | -      |
+| SpringConfigServer                                 | 2023-12-01  | v20231201   | v0.1.0         | -      |
+| SpringConfigurationService                         | 2023-12-01  | v20231201   | v0.1.0         | -      |
+| SpringContainerRegistry                            | 2023-12-01  | v20231201   | v0.1.0         | -      |
+| SpringDevToolPortal                                | 2023-12-01  | v20231201   | v0.1.0         | -      |
+| SpringGateway                                      | 2023-12-01  | v20231201   | v0.1.0         | -      |
+| SpringGatewaysDomain                               | 2023-12-01  | v20231201   | v0.1.0         | -      |
+| SpringGatewaysRouteConfig                          | 2023-12-01  | v20231201   | v0.1.0         | -      |
+| SpringMonitoringSetting                            | 2023-12-01  | v20231201   | v0.1.0         | -      |
+| SpringStorage                                      | 2023-12-01  | v20231201   | v0.1.0         | -      |
 

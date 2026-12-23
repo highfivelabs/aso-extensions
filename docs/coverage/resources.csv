@@ -210,29 +210,29 @@ Microsoft.AppConfiguration,Microsoft.AppConfiguration/configurationStores/snapsh
 Microsoft.AppLink,Microsoft.AppLink/appLinks,5,,0,,0,5,false,spec_api=2026-08-01-preview; spec-preview-only,5,0,0,5
 Microsoft.AppLink,Microsoft.AppLink/appLinks/appLinkMembers,11,,0,,0,11,false,spec_api=2026-08-01-preview; spec-preview-only,11,0,0,11
 Microsoft.AppPlatform,Microsoft.AppPlatform/Spring,18,,0,appplatform.azure.hfl.dev/Spring,18,0,false,spec_api=2023-12-01; ours_api=2023-12-01,18,0,18,0
-Microsoft.AppPlatform,Microsoft.AppPlatform/Spring/apiPortals,12,,0,,0,12,false,spec_api=2023-12-01,12,0,0,12
-Microsoft.AppPlatform,Microsoft.AppPlatform/Spring/apiPortals/domains,1,,0,,0,1,false,spec_api=2023-12-01,1,0,0,1
+Microsoft.AppPlatform,Microsoft.AppPlatform/Spring/apiPortals,12,,0,appplatform.azure.hfl.dev/SpringApiPortal,12,0,false,spec_api=2023-12-01; ours_api=2023-12-01,12,0,12,0
+Microsoft.AppPlatform,Microsoft.AppPlatform/Spring/apiPortals/domains,1,,0,appplatform.azure.hfl.dev/SpringApiPortalsDomain,1,0,false,spec_api=2023-12-01; ours_api=2023-12-01,1,0,1,0
 Microsoft.AppPlatform,Microsoft.AppPlatform/Spring/apms,3,,0,appplatform.azure.hfl.dev/SpringApm,2,1,false,spec_api=2023-12-01; ours_api=2023-12-01,3,0,2,1
-Microsoft.AppPlatform,Microsoft.AppPlatform/Spring/applicationAccelerators,4,,0,,0,4,false,spec_api=2023-12-01,4,0,0,4
-Microsoft.AppPlatform,Microsoft.AppPlatform/Spring/applicationAccelerators/customizedAccelerators,21,,0,,0,21,false,spec_api=2023-12-01,21,0,0,21
-Microsoft.AppPlatform,Microsoft.AppPlatform/Spring/applicationLiveViews,1,,0,,0,1,false,spec_api=2023-12-01,1,0,0,1
+Microsoft.AppPlatform,Microsoft.AppPlatform/Spring/applicationAccelerators,4,,0,appplatform.azure.hfl.dev/SpringApplicationAccelerator,3,1,false,spec_api=2023-12-01; ours_api=2023-12-01,4,0,3,1
+Microsoft.AppPlatform,Microsoft.AppPlatform/Spring/applicationAccelerators/customizedAccelerators,21,,0,appplatform.azure.hfl.dev/SpringApplicationAcceleratorsCustomizedAccelerator,21,0,false,spec_api=2023-12-01; ours_api=2023-12-01,21,0,21,0
+Microsoft.AppPlatform,Microsoft.AppPlatform/Spring/applicationLiveViews,1,,0,appplatform.azure.hfl.dev/SpringApplicationLiveView,0,1,false,spec_api=2023-12-01; ours_api=2023-12-01,1,0,0,1
 Microsoft.AppPlatform,Microsoft.AppPlatform/Spring/apps,29,,0,appplatform.azure.hfl.dev/SpringApp,27,2,false,spec_api=2023-12-01; ours_api=2023-12-01,29,0,27,2
 Microsoft.AppPlatform,Microsoft.AppPlatform/Spring/apps/bindings,3,,0,appplatform.azure.hfl.dev/SpringAppsBinding,3,0,false,spec_api=2023-12-01; ours_api=2023-12-01,3,0,3,0
 Microsoft.AppPlatform,Microsoft.AppPlatform/Spring/apps/deployments,57,,0,appplatform.azure.hfl.dev/SpringAppsDeployment,57,0,false,spec_api=2023-12-01; ours_api=2023-12-01,49,0,49,0
 Microsoft.AppPlatform,Microsoft.AppPlatform/Spring/apps/domains,2,,0,appplatform.azure.hfl.dev/SpringAppsDomain,2,0,false,spec_api=2023-12-01; ours_api=2023-12-01,2,0,2,0
-Microsoft.AppPlatform,Microsoft.AppPlatform/Spring/buildServices,2,,0,,0,2,false,spec_api=2023-12-01,2,0,0,2
-Microsoft.AppPlatform,Microsoft.AppPlatform/Spring/buildServices/agentPools,1,,0,,0,1,false,spec_api=2023-12-01,1,0,0,1
-Microsoft.AppPlatform,Microsoft.AppPlatform/Spring/buildServices/builders,4,,0,,0,4,false,spec_api=2023-12-01,4,0,0,4
-Microsoft.AppPlatform,Microsoft.AppPlatform/Spring/buildServices/builders/buildpackBindings,3,,0,,0,3,false,spec_api=2023-12-01,3,0,0,3
+Microsoft.AppPlatform,Microsoft.AppPlatform/Spring/buildServices,2,,0,appplatform.azure.hfl.dev/SpringBuildService,1,1,false,spec_api=2023-12-01; ours_api=2023-12-01,2,0,1,1
+Microsoft.AppPlatform,Microsoft.AppPlatform/Spring/buildServices/agentPools,1,,0,appplatform.azure.hfl.dev/SpringBuildServicesAgentPool,1,0,false,spec_api=2023-12-01; ours_api=2023-12-01,1,0,1,0
+Microsoft.AppPlatform,Microsoft.AppPlatform/Spring/buildServices/builders,4,,0,appplatform.azure.hfl.dev/SpringBuildServicesBuilder,4,0,false,spec_api=2023-12-01; ours_api=2023-12-01,4,0,4,0
+Microsoft.AppPlatform,Microsoft.AppPlatform/Spring/buildServices/builders/buildpackBindings,3,,0,appplatform.azure.hfl.dev/SpringBuildServicesBuildersBuildpackBinding,2,1,false,spec_api=2023-12-01; ours_api=2023-12-01,3,0,2,1
 Microsoft.AppPlatform,Microsoft.AppPlatform/Spring/buildServices/builds,8,,0,,0,8,false,spec_api=2023-12-01,8,0,0,8
 Microsoft.AppPlatform,Microsoft.AppPlatform/Spring/certificates,7,,0,appplatform.azure.hfl.dev/SpringCertificate,7,0,false,spec_api=2023-12-01; ours_api=2023-12-01,7,0,7,0
 Microsoft.AppPlatform,Microsoft.AppPlatform/Spring/configServers,22,,0,appplatform.azure.hfl.dev/SpringConfigServer,20,2,false,spec_api=2023-12-01; ours_api=2023-12-01,22,0,20,2
-Microsoft.AppPlatform,Microsoft.AppPlatform/Spring/configurationServices,14,,0,,0,14,false,spec_api=2023-12-01,14,0,0,14
+Microsoft.AppPlatform,Microsoft.AppPlatform/Spring/configurationServices,14,,0,appplatform.azure.hfl.dev/SpringConfigurationService,14,0,false,spec_api=2023-12-01; ours_api=2023-12-01,14,0,14,0
 Microsoft.AppPlatform,Microsoft.AppPlatform/Spring/containerRegistries,4,,0,appplatform.azure.hfl.dev/SpringContainerRegistry,4,0,false,spec_api=2023-12-01; ours_api=2023-12-01,4,0,4,0
-Microsoft.AppPlatform,Microsoft.AppPlatform/Spring/DevToolPortals,7,,0,,0,7,false,spec_api=2023-12-01,7,0,0,7
-Microsoft.AppPlatform,Microsoft.AppPlatform/Spring/gateways,28,,0,,0,28,false,spec_api=2023-12-01,24,0,0,24
-Microsoft.AppPlatform,Microsoft.AppPlatform/Spring/gateways/domains,1,,0,,0,1,false,spec_api=2023-12-01,1,0,0,1
-Microsoft.AppPlatform,Microsoft.AppPlatform/Spring/gateways/routeConfigs,15,,0,,0,15,false,spec_api=2023-12-01,15,0,0,15
+Microsoft.AppPlatform,Microsoft.AppPlatform/Spring/DevToolPortals,7,,0,appplatform.azure.hfl.dev/SpringDevToolPortal,7,0,false,spec_api=2023-12-01; ours_api=2023-12-01,7,0,7,0
+Microsoft.AppPlatform,Microsoft.AppPlatform/Spring/gateways,28,,0,appplatform.azure.hfl.dev/SpringGateway,27,1,false,spec_api=2023-12-01; ours_api=2023-12-01,24,0,23,1
+Microsoft.AppPlatform,Microsoft.AppPlatform/Spring/gateways/domains,1,,0,appplatform.azure.hfl.dev/SpringGatewaysDomain,1,0,false,spec_api=2023-12-01; ours_api=2023-12-01,1,0,1,0
+Microsoft.AppPlatform,Microsoft.AppPlatform/Spring/gateways/routeConfigs,15,,0,appplatform.azure.hfl.dev/SpringGatewaysRouteConfig,15,0,false,spec_api=2023-12-01; ours_api=2023-12-01,15,0,15,0
 Microsoft.AppPlatform,Microsoft.AppPlatform/Spring/monitoringSettings,6,,0,appplatform.azure.hfl.dev/SpringMonitoringSetting,3,3,false,spec_api=2023-12-01; ours_api=2023-12-01,6,0,3,3
 Microsoft.AppPlatform,Microsoft.AppPlatform/Spring/serviceRegistries,0,,0,,0,0,false,spec_api=2023-12-01,0,0,0,0
 Microsoft.AppPlatform,Microsoft.AppPlatform/Spring/storages,3,,0,appplatform.azure.hfl.dev/SpringStorage,3,0,false,spec_api=2023-12-01; ours_api=2023-12-01,3,0,3,0

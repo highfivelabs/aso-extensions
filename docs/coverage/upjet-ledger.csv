@@ -114,14 +114,28 @@ appcomplianceautomation.azure.hfl.dev/ReportsScopingConfiguration,Microsoft.AppC
 appcomplianceautomation.azure.hfl.dev/ReportsWebhook,Microsoft.AppComplianceAutomation/reports/webhooks,conformance,,no Upjet resource,,,,,,,,
 appconfiguration.azure.hfl.dev/ConfigurationStoresPrivateEndpointConnection,Microsoft.AppConfiguration/configurationStores/privateEndpointConnections,conformance,,no Upjet resource,,,,,,,,
 appplatform.azure.hfl.dev/Spring,Microsoft.AppPlatform/Spring,conformance,azurerm_spring_cloud_service,true,2,1,0,0,1,1,0,agrees (case)
+appplatform.azure.hfl.dev/SpringApiPortal,Microsoft.AppPlatform/Spring/apiPortals,conformance,,no Upjet resource,,,,,,,,
+appplatform.azure.hfl.dev/SpringApiPortalsDomain,Microsoft.AppPlatform/Spring/apiPortals/domains,conformance,azurerm_spring_cloud_api_portal_custom_domain,true,0,1,0,0,0,1,0,n/a (provider)
 appplatform.azure.hfl.dev/SpringApm,Microsoft.AppPlatform/Spring/apms,conformance,,no Upjet resource,,,,,,,,
 appplatform.azure.hfl.dev/SpringApp,Microsoft.AppPlatform/Spring/apps,conformance,azurerm_spring_cloud_app,true,0,2,0,0,0,1,0,agrees (case)
+appplatform.azure.hfl.dev/SpringApplicationAccelerator,Microsoft.AppPlatform/Spring/applicationAccelerators,conformance,,no Upjet resource,,,,,,,,
+appplatform.azure.hfl.dev/SpringApplicationAcceleratorsCustomizedAccelerator,Microsoft.AppPlatform/Spring/applicationAccelerators/customizedAccelerators,conformance,azurerm_spring_cloud_customized_accelerator,true,0,0,0,0,1,1,0,n/a (no provider path)
+appplatform.azure.hfl.dev/SpringApplicationLiveView,Microsoft.AppPlatform/Spring/applicationLiveViews,conformance,,no Upjet resource,,,,,,,,
 appplatform.azure.hfl.dev/SpringAppsBinding,Microsoft.AppPlatform/Spring/apps/bindings,conformance,azurerm_spring_cloud_app_mysql_association,true,0,1,0,0,3,1,0,n/a (no provider path)
 appplatform.azure.hfl.dev/SpringAppsDeployment,Microsoft.AppPlatform/Spring/apps/deployments,conformance,,no Upjet resource,,,,,,,,
 appplatform.azure.hfl.dev/SpringAppsDomain,Microsoft.AppPlatform/Spring/apps/domains,conformance,,no Upjet resource,,,,,,,,
+appplatform.azure.hfl.dev/SpringBuildService,Microsoft.AppPlatform/Spring/buildServices,conformance,,no Upjet resource,,,,,,,,
+appplatform.azure.hfl.dev/SpringBuildServicesAgentPool,Microsoft.AppPlatform/Spring/buildServices/agentPools,conformance,,no Upjet resource,,,,,,,,
+appplatform.azure.hfl.dev/SpringBuildServicesBuilder,Microsoft.AppPlatform/Spring/buildServices/builders,conformance,,no Upjet resource,,,,,,,,
+appplatform.azure.hfl.dev/SpringBuildServicesBuildersBuildpackBinding,Microsoft.AppPlatform/Spring/buildServices/builders/buildpackBindings,conformance,,no Upjet resource,,,,,,,,
 appplatform.azure.hfl.dev/SpringCertificate,Microsoft.AppPlatform/Spring/certificates,conformance,,no Upjet resource,,,,,,,,
 appplatform.azure.hfl.dev/SpringConfigServer,Microsoft.AppPlatform/Spring/configServers,conformance,,no Upjet resource,,,,,,,,
+appplatform.azure.hfl.dev/SpringConfigurationService,Microsoft.AppPlatform/Spring/configurationServices,conformance,azurerm_spring_cloud_configuration_service,true,0,1,0,0,0,1,0,n/a (no provider path)
 appplatform.azure.hfl.dev/SpringContainerRegistry,Microsoft.AppPlatform/Spring/containerRegistries,conformance,,no Upjet resource,,,,,,,,
+appplatform.azure.hfl.dev/SpringDevToolPortal,Microsoft.AppPlatform/Spring/DevToolPortals,conformance,,no Upjet resource,,,,,,,,
+appplatform.azure.hfl.dev/SpringGateway,Microsoft.AppPlatform/Spring/gateways,conformance,,no Upjet resource,,,,,,,,
+appplatform.azure.hfl.dev/SpringGatewaysDomain,Microsoft.AppPlatform/Spring/gateways/domains,conformance,azurerm_spring_cloud_gateway_custom_domain,true,0,1,0,0,0,1,0,n/a (provider)
+appplatform.azure.hfl.dev/SpringGatewaysRouteConfig,Microsoft.AppPlatform/Spring/gateways/routeConfigs,conformance,azurerm_spring_cloud_gateway_route_config,false,0,0,0,0,0,0,0,n/a (no provider path)
 appplatform.azure.hfl.dev/SpringMonitoringSetting,Microsoft.AppPlatform/Spring/monitoringSettings,conformance,,no Upjet resource,,,,,,,,
 appplatform.azure.hfl.dev/SpringStorage,Microsoft.AppPlatform/Spring/storages,conformance,,no Upjet resource,,,,,,,,
 arize.azure.hfl.dev/Organization,ArizeAi.ObservabilityEval/organizations,conformance,,no Upjet resource,,,,,,,,

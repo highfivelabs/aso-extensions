@@ -13,62 +13,6 @@ import (
 	"testing"
 )
 
-func Test_ApmReference_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
-	t.Parallel()
-
-	if testing.Short() {
-		return
-	}
-
-	rapid.Check(t, RunJSONSerializationTestForApmReference)
-}
-
-// RunJSONSerializationTestForApmReference runs a test to see if a specific instance of ApmReference round trips to JSON and back losslessly
-func RunJSONSerializationTestForApmReference(t *rapid.T) {
-	subject := ApmReferenceGenerator().Draw(t, "subject")
-	// Serialize to JSON
-	bin, err := json.Marshal(subject)
-	if err != nil {
-		t.Fatal(err)
-	}
-
-	// Deserialize back into memory
-	var actual ApmReference
-	err = json.Unmarshal(bin, &actual)
-	if err != nil {
-		t.Fatal(err)
-	}
-
-	// Check for outcome
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		t.Error(result)
-	}
-}
-
-// Generator of ApmReference instances for property testing - lazily instantiated by ApmReferenceGenerator()
-var apmReferenceGenerator *rapid.Generator[ApmReference]
-
-// ApmReferenceGenerator returns a generator of ApmReference instances for property testing.
-func ApmReferenceGenerator() *rapid.Generator[ApmReference] {
-	if apmReferenceGenerator != nil {
-		return apmReferenceGenerator
-	}
-
-	resourceId := rapid.Ptr(rapid.String(), true)
-
-	apmReferenceGenerator = rapid.Custom(func(t *rapid.T) ApmReference {
-		var result ApmReference
-		result.ResourceId = resourceId.Draw(t, "ResourceId")
-		return result
-	})
-
-	return apmReferenceGenerator
-}
-
 func Test_BuildResultUserSourceInfo_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
 	t.Parallel()
 
@@ -940,65 +884,6 @@ func ResourceRequestsGenerator() *rapid.Generator[ResourceRequests] {
 	return resourceRequestsGenerator
 }
 
-func Test_Sku_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
-	t.Parallel()
-
-	if testing.Short() {
-		return
-	}
-
-	rapid.Check(t, RunJSONSerializationTestForSku)
-}
-
-// RunJSONSerializationTestForSku runs a test to see if a specific instance of Sku round trips to JSON and back losslessly
-func RunJSONSerializationTestForSku(t *rapid.T) {
-	subject := SkuGenerator().Draw(t, "subject")
-	// Serialize to JSON
-	bin, err := json.Marshal(subject)
-	if err != nil {
-		t.Fatal(err)
-	}
-
-	// Deserialize back into memory
-	var actual Sku
-	err = json.Unmarshal(bin, &actual)
-	if err != nil {
-		t.Fatal(err)
-	}
-
-	// Check for outcome
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		t.Error(result)
-	}
-}
-
-// Generator of Sku instances for property testing - lazily instantiated by SkuGenerator()
-var skuGenerator *rapid.Generator[Sku]
-
-// SkuGenerator returns a generator of Sku instances for property testing.
-func SkuGenerator() *rapid.Generator[Sku] {
-	if skuGenerator != nil {
-		return skuGenerator
-	}
-
-	ptrString := rapid.Ptr(rapid.String(), true)
-	capacity := rapid.Ptr(rapid.Int(), true)
-
-	skuGenerator = rapid.Custom(func(t *rapid.T) Sku {
-		var result Sku
-		result.Capacity = capacity.Draw(t, "Capacity")
-		result.Name = ptrString.Draw(t, "Name")
-		result.Tier = ptrString.Draw(t, "Tier")
-		return result
-	})
-
-	return skuGenerator
-}
-
 func Test_SourceUploadedUserSourceInfo_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
 	t.Parallel()
 
@@ -1235,42 +1120,42 @@ func UserSourceInfoGenerator() *rapid.Generator[UserSourceInfo] {
 	}))
 	gens = append(gens, rapid.Custom(func(t *rapid.T) UserSourceInfo {
 		var result UserSourceInfo
-		result.Container = rapid.Map(CustomContainerUserSourceInfoGenerator(), func(it CustomContainerUserSourceInfo) *CustomContainerUserSourceInfo {
+		result.CustomContainer = rapid.Map(CustomContainerUserSourceInfoGenerator(), func(it CustomContainerUserSourceInfo) *CustomContainerUserSourceInfo {
 			return &it
 		}). // generate one case for OneOf type
-			Draw(t, "Container")
+			Draw(t, "CustomContainer")
 		return result
 	}))
 	gens = append(gens, rapid.Custom(func(t *rapid.T) UserSourceInfo {
 		var result UserSourceInfo
-		result.Jar = rapid.Map(JarUploadedUserSourceInfoGenerator(), func(it JarUploadedUserSourceInfo) *JarUploadedUserSourceInfo {
+		result.JarUploaded = rapid.Map(JarUploadedUserSourceInfoGenerator(), func(it JarUploadedUserSourceInfo) *JarUploadedUserSourceInfo {
 			return &it
 		}). // generate one case for OneOf type
-			Draw(t, "Jar")
+			Draw(t, "JarUploaded")
 		return result
 	}))
 	gens = append(gens, rapid.Custom(func(t *rapid.T) UserSourceInfo {
 		var result UserSourceInfo
-		result.NetCoreZip = rapid.Map(NetCoreZipUploadedUserSourceInfoGenerator(), func(it NetCoreZipUploadedUserSourceInfo) *NetCoreZipUploadedUserSourceInfo {
+		result.NetCoreZipUploaded = rapid.Map(NetCoreZipUploadedUserSourceInfoGenerator(), func(it NetCoreZipUploadedUserSourceInfo) *NetCoreZipUploadedUserSourceInfo {
 			return &it
 		}). // generate one case for OneOf type
-			Draw(t, "NetCoreZip")
+			Draw(t, "NetCoreZipUploaded")
 		return result
 	}))
 	gens = append(gens, rapid.Custom(func(t *rapid.T) UserSourceInfo {
 		var result UserSourceInfo
-		result.Source = rapid.Map(SourceUploadedUserSourceInfoGenerator(), func(it SourceUploadedUserSourceInfo) *SourceUploadedUserSourceInfo {
+		result.SourceUploaded = rapid.Map(SourceUploadedUserSourceInfoGenerator(), func(it SourceUploadedUserSourceInfo) *SourceUploadedUserSourceInfo {
 			return &it
 		}). // generate one case for OneOf type
-			Draw(t, "Source")
+			Draw(t, "SourceUploaded")
 		return result
 	}))
 	gens = append(gens, rapid.Custom(func(t *rapid.T) UserSourceInfo {
 		var result UserSourceInfo
-		result.War = rapid.Map(WarUploadedUserSourceInfoGenerator(), func(it WarUploadedUserSourceInfo) *WarUploadedUserSourceInfo {
+		result.WarUploaded = rapid.Map(WarUploadedUserSourceInfoGenerator(), func(it WarUploadedUserSourceInfo) *WarUploadedUserSourceInfo {
 			return &it
 		}). // generate one case for OneOf type
-			Draw(t, "War")
+			Draw(t, "WarUploaded")
 		return result
 	}))
 	userSourceInfoGenerator = rapid.OneOf(gens...)

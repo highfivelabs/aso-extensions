@@ -13,63 +13,6 @@ import (
 	"testing"
 )
 
-func Test_ApmReference_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
-	t.Parallel()
-
-	if testing.Short() {
-		return
-	}
-
-	rapid.Check(t, RunJSONSerializationTestForApmReference_STATUS)
-}
-
-// RunJSONSerializationTestForApmReference_STATUS runs a test to see if a specific instance of ApmReference_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForApmReference_STATUS(t *rapid.T) {
-	subject := ApmReference_STATUSGenerator().Draw(t, "subject")
-	// Serialize to JSON
-	bin, err := json.Marshal(subject)
-	if err != nil {
-		t.Fatal(err)
-	}
-
-	// Deserialize back into memory
-	var actual ApmReference_STATUS
-	err = json.Unmarshal(bin, &actual)
-	if err != nil {
-		t.Fatal(err)
-	}
-
-	// Check for outcome
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		t.Error(result)
-	}
-}
-
-// Generator of ApmReference_STATUS instances for property testing - lazily instantiated by
-// ApmReference_STATUSGenerator()
-var apmReference_STATUSGenerator *rapid.Generator[ApmReference_STATUS]
-
-// ApmReference_STATUSGenerator returns a generator of ApmReference_STATUS instances for property testing.
-func ApmReference_STATUSGenerator() *rapid.Generator[ApmReference_STATUS] {
-	if apmReference_STATUSGenerator != nil {
-		return apmReference_STATUSGenerator
-	}
-
-	resourceId := rapid.Ptr(rapid.String(), true)
-
-	apmReference_STATUSGenerator = rapid.Custom(func(t *rapid.T) ApmReference_STATUS {
-		var result ApmReference_STATUS
-		result.ResourceId = resourceId.Draw(t, "ResourceId")
-		return result
-	})
-
-	return apmReference_STATUSGenerator
-}
-
 func Test_BuildResultUserSourceInfo_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
 	t.Parallel()
 
@@ -1008,65 +951,6 @@ func ResourceRequests_STATUSGenerator() *rapid.Generator[ResourceRequests_STATUS
 	return resourceRequests_STATUSGenerator
 }
 
-func Test_Sku_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
-	t.Parallel()
-
-	if testing.Short() {
-		return
-	}
-
-	rapid.Check(t, RunJSONSerializationTestForSku_STATUS)
-}
-
-// RunJSONSerializationTestForSku_STATUS runs a test to see if a specific instance of Sku_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForSku_STATUS(t *rapid.T) {
-	subject := Sku_STATUSGenerator().Draw(t, "subject")
-	// Serialize to JSON
-	bin, err := json.Marshal(subject)
-	if err != nil {
-		t.Fatal(err)
-	}
-
-	// Deserialize back into memory
-	var actual Sku_STATUS
-	err = json.Unmarshal(bin, &actual)
-	if err != nil {
-		t.Fatal(err)
-	}
-
-	// Check for outcome
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		t.Error(result)
-	}
-}
-
-// Generator of Sku_STATUS instances for property testing - lazily instantiated by Sku_STATUSGenerator()
-var sku_STATUSGenerator *rapid.Generator[Sku_STATUS]
-
-// Sku_STATUSGenerator returns a generator of Sku_STATUS instances for property testing.
-func Sku_STATUSGenerator() *rapid.Generator[Sku_STATUS] {
-	if sku_STATUSGenerator != nil {
-		return sku_STATUSGenerator
-	}
-
-	ptrString := rapid.Ptr(rapid.String(), true)
-	capacity := rapid.Ptr(rapid.Int(), true)
-
-	sku_STATUSGenerator = rapid.Custom(func(t *rapid.T) Sku_STATUS {
-		var result Sku_STATUS
-		result.Capacity = capacity.Draw(t, "Capacity")
-		result.Name = ptrString.Draw(t, "Name")
-		result.Tier = ptrString.Draw(t, "Tier")
-		return result
-	})
-
-	return sku_STATUSGenerator
-}
-
 func Test_SourceUploadedUserSourceInfo_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
 	t.Parallel()
 
@@ -1309,42 +1193,42 @@ func UserSourceInfo_STATUSGenerator() *rapid.Generator[UserSourceInfo_STATUS] {
 	}))
 	gens = append(gens, rapid.Custom(func(t *rapid.T) UserSourceInfo_STATUS {
 		var result UserSourceInfo_STATUS
-		result.CustomContainer = rapid.Map(CustomContainerUserSourceInfo_STATUSGenerator(), func(it CustomContainerUserSourceInfo_STATUS) *CustomContainerUserSourceInfo_STATUS {
+		result.Container = rapid.Map(CustomContainerUserSourceInfo_STATUSGenerator(), func(it CustomContainerUserSourceInfo_STATUS) *CustomContainerUserSourceInfo_STATUS {
 			return &it
 		}). // generate one case for OneOf type
-			Draw(t, "CustomContainer")
+			Draw(t, "Container")
 		return result
 	}))
 	gens = append(gens, rapid.Custom(func(t *rapid.T) UserSourceInfo_STATUS {
 		var result UserSourceInfo_STATUS
-		result.JarUploaded = rapid.Map(JarUploadedUserSourceInfo_STATUSGenerator(), func(it JarUploadedUserSourceInfo_STATUS) *JarUploadedUserSourceInfo_STATUS {
+		result.Jar = rapid.Map(JarUploadedUserSourceInfo_STATUSGenerator(), func(it JarUploadedUserSourceInfo_STATUS) *JarUploadedUserSourceInfo_STATUS {
 			return &it
 		}). // generate one case for OneOf type
-			Draw(t, "JarUploaded")
+			Draw(t, "Jar")
 		return result
 	}))
 	gens = append(gens, rapid.Custom(func(t *rapid.T) UserSourceInfo_STATUS {
 		var result UserSourceInfo_STATUS
-		result.NetCoreZipUploaded = rapid.Map(NetCoreZipUploadedUserSourceInfo_STATUSGenerator(), func(it NetCoreZipUploadedUserSourceInfo_STATUS) *NetCoreZipUploadedUserSourceInfo_STATUS {
+		result.NetCoreZip = rapid.Map(NetCoreZipUploadedUserSourceInfo_STATUSGenerator(), func(it NetCoreZipUploadedUserSourceInfo_STATUS) *NetCoreZipUploadedUserSourceInfo_STATUS {
 			return &it
 		}). // generate one case for OneOf type
-			Draw(t, "NetCoreZipUploaded")
+			Draw(t, "NetCoreZip")
 		return result
 	}))
 	gens = append(gens, rapid.Custom(func(t *rapid.T) UserSourceInfo_STATUS {
 		var result UserSourceInfo_STATUS
-		result.SourceUploaded = rapid.Map(SourceUploadedUserSourceInfo_STATUSGenerator(), func(it SourceUploadedUserSourceInfo_STATUS) *SourceUploadedUserSourceInfo_STATUS {
+		result.Source = rapid.Map(SourceUploadedUserSourceInfo_STATUSGenerator(), func(it SourceUploadedUserSourceInfo_STATUS) *SourceUploadedUserSourceInfo_STATUS {
 			return &it
 		}). // generate one case for OneOf type
-			Draw(t, "SourceUploaded")
+			Draw(t, "Source")
 		return result
 	}))
 	gens = append(gens, rapid.Custom(func(t *rapid.T) UserSourceInfo_STATUS {
 		var result UserSourceInfo_STATUS
-		result.WarUploaded = rapid.Map(WarUploadedUserSourceInfo_STATUSGenerator(), func(it WarUploadedUserSourceInfo_STATUS) *WarUploadedUserSourceInfo_STATUS {
+		result.War = rapid.Map(WarUploadedUserSourceInfo_STATUSGenerator(), func(it WarUploadedUserSourceInfo_STATUS) *WarUploadedUserSourceInfo_STATUS {
 			return &it
 		}). // generate one case for OneOf type
-			Draw(t, "WarUploaded")
+			Draw(t, "War")
 		return result
 	}))
 	userSourceInfo_STATUSGenerator = rapid.OneOf(gens...)
