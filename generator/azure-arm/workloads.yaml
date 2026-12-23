@@ -247,6 +247,12 @@ groupModelConfiguration:
         $referenceType: arm # our MasterSite
       MigrateProjectId:
         $referenceType: arm # our MigrateProject
+    ExistingRecoveryServicesVault:
+      Id:
+        $referenceType: arm # our Vault of recoveryservices
+    UserAssignedManagedIdentityDetails:
+      IdentityArmId:
+        $referenceType: arm # ASO's UserAssignedIdentity
   2024-02-01-preview:
     # Alerts of Azure Monitor for SAP solutions. Preview only (f161).
     Monitors_Alert:
