@@ -1,0 +1,45 @@
+# Azure Managed Lustre (Microsoft.StorageCache amlFilesystems, 2026-08-01,
+# the newest stable version): file systems and their import, auto import, auto
+# export and expansion jobs. Azure Service Operator has none of it
+# (docs/plan.md f108,
+# docs/coverage/foundation.md row t21p). Owned by a resource
+# group and our AmlFilesystem.
+#
+# Not here: caches and their storage targets (Azure HPC Cache, retired
+# 2025-09-30, docs/coverage/foundation.md row t21r).
+typeFilters:
+  - action: include
+    group: storagecache
+    version: v20260801
+    because: the newest stable version
+  - action: prune
+    group: storagecache
+    because: every other version is left alone
+groupModelConfiguration:
+  2026-08-01:
+    AmlFilesystem:
+      $exportAs: AmlFilesystem
+      $supportedFrom: v0.1.0
+    AmlFilesystems_AutoExportJob:
+      $exportAs: AmlFilesystemsAutoExportJob
+      $supportedFrom: v0.1.0
+    AmlFilesystems_AutoImportJob:
+      $exportAs: AmlFilesystemsAutoImportJob
+      $supportedFrom: v0.1.0
+    AmlFilesystems_ExpansionJob:
+      $exportAs: AmlFilesystemsExpansionJob
+      $supportedFrom: v0.1.0
+    AmlFilesystems_ImportJob:
+      $exportAs: AmlFilesystemsImportJob
+      $supportedFrom: v0.1.0
+    AmlFilesystemProperties:
+      FilesystemSubnet:
+        $referenceType: arm # the subnet the file system is in
+    AmlFilesystemHsmSettings:
+      Container:
+        $referenceType: arm # the blob container the file system reads from and archives to
+      LoggingContainer:
+        $referenceType: arm # the blob container its logs go to
+    KeyVaultKeyReferenceSourceVault:
+      Id:
+        $referenceType: arm # the key vault that has the key

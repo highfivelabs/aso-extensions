@@ -1,0 +1,43 @@
+# Azure Storage Mover (Microsoft.StorageMover, 2026-05-01, the newest stable
+# version): a storage mover, its agents, endpoints, private connections,
+# projects and their job definitions. Azure Service Operator has none of it
+# (docs/plan.md f108,
+# docs/coverage/foundation.md row t21p). Owned by a resource
+# group, our StorageMover and StorageMoversProject.
+#
+# An endpoint names its credentials by Key Vault secret URI, never by value.
+# Running a job definition is an action; making one runs nothing.
+typeFilters:
+  - action: include
+    group: storagemover
+    version: v20260501
+    because: the newest stable version
+  - action: prune
+    group: storagemover
+    because: every other version is left alone
+groupModelConfiguration:
+  2026-05-01:
+    StorageMover:
+      $exportAs: StorageMover
+      $supportedFrom: v0.1.0
+    StorageMovers_Agent:
+      $exportAs: StorageMoversAgent
+      $supportedFrom: v0.1.0
+    StorageMovers_Connection:
+      $exportAs: StorageMoversConnection
+      $supportedFrom: v0.1.0
+    StorageMovers_Endpoint:
+      $exportAs: StorageMoversEndpoint
+      $supportedFrom: v0.1.0
+    StorageMovers_Project:
+      $exportAs: StorageMoversProject
+      $supportedFrom: v0.1.0
+    StorageMovers_Projects_JobDefinition:
+      $exportAs: StorageMoversProjectsJobDefinition
+      $supportedFrom: v0.1.0
+    AzureStorageBlobContainerEndpointProperties:
+      AllowedStorageAccounts:
+        $referenceType: arm # storage accounts of a partner tenant that may be the other side
+    AzureStorageSmbFileShareEndpointProperties:
+      AllowedStorageAccounts:
+        $referenceType: arm # storage accounts of a partner tenant that may be the other side
