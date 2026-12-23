@@ -35,9 +35,6 @@ groupModelConfiguration:
     StorageMovers_Projects_JobDefinition:
       $exportAs: StorageMoversProjectsJobDefinition
       $supportedFrom: v0.1.0
-    AzureStorageBlobContainerEndpointProperties:
-      AllowedStorageAccounts:
-        $referenceType: arm # storage accounts of a partner tenant that may be the other side
-    AzureStorageSmbFileShareEndpointProperties:
-      AllowedStorageAccounts:
-        $referenceType: arm # storage accounts of a partner tenant that may be the other side
+    AgentProperties:
+      ArcResourceId:
+        $referenceType: arm # the Azure Arc machine the agent runs on
