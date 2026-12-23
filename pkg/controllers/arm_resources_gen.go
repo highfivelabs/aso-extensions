@@ -9,6 +9,9 @@ import (
 	alertsmanagement_customizations "github.com/highfivelabs/aso-extensions/apis/arm/alertsmanagement/customizations"
 	alertsmanagement_v20210808 "github.com/highfivelabs/aso-extensions/apis/arm/alertsmanagement/v20210808"
 	alertsmanagement_v20210808s "github.com/highfivelabs/aso-extensions/apis/arm/alertsmanagement/v20210808/storage"
+	analysisservices_customizations "github.com/highfivelabs/aso-extensions/apis/arm/analysisservices/customizations"
+	analysisservices_v20170801 "github.com/highfivelabs/aso-extensions/apis/arm/analysisservices/v20170801"
+	analysisservices_v20170801s "github.com/highfivelabs/aso-extensions/apis/arm/analysisservices/v20170801/storage"
 	apimanagement_customizations "github.com/highfivelabs/aso-extensions/apis/arm/apimanagement/customizations"
 	apimanagement_v20240501 "github.com/highfivelabs/aso-extensions/apis/arm/apimanagement/v20240501"
 	apimanagement_v20240501s "github.com/highfivelabs/aso-extensions/apis/arm/apimanagement/v20240501/storage"
@@ -26,6 +29,9 @@ import (
 	appconfiguration_customizations "github.com/highfivelabs/aso-extensions/apis/arm/appconfiguration/customizations"
 	appconfiguration_v20240601 "github.com/highfivelabs/aso-extensions/apis/arm/appconfiguration/v20240601"
 	appconfiguration_v20240601s "github.com/highfivelabs/aso-extensions/apis/arm/appconfiguration/v20240601/storage"
+	attestation_customizations "github.com/highfivelabs/aso-extensions/apis/arm/attestation/customizations"
+	attestation_v20210601 "github.com/highfivelabs/aso-extensions/apis/arm/attestation/v20210601"
+	attestation_v20210601s "github.com/highfivelabs/aso-extensions/apis/arm/attestation/v20210601/storage"
 	authorization_customizations "github.com/highfivelabs/aso-extensions/apis/arm/authorization/customizations"
 	authorization_v20200501 "github.com/highfivelabs/aso-extensions/apis/arm/authorization/v20200501"
 	authorization_v20200501s "github.com/highfivelabs/aso-extensions/apis/arm/authorization/v20200501/storage"
@@ -56,6 +62,9 @@ import (
 	chaos_customizations "github.com/highfivelabs/aso-extensions/apis/arm/chaos/customizations"
 	chaos_v20250101 "github.com/highfivelabs/aso-extensions/apis/arm/chaos/v20250101"
 	chaos_v20250101s "github.com/highfivelabs/aso-extensions/apis/arm/chaos/v20250101/storage"
+	codesigning_customizations "github.com/highfivelabs/aso-extensions/apis/arm/codesigning/customizations"
+	codesigning_v20251013 "github.com/highfivelabs/aso-extensions/apis/arm/codesigning/v20251013"
+	codesigning_v20251013s "github.com/highfivelabs/aso-extensions/apis/arm/codesigning/v20251013/storage"
 	cognitiveservices_customizations "github.com/highfivelabs/aso-extensions/apis/arm/cognitiveservices/customizations"
 	cognitiveservices_v20250601 "github.com/highfivelabs/aso-extensions/apis/arm/cognitiveservices/v20250601"
 	cognitiveservices_v20250601s "github.com/highfivelabs/aso-extensions/apis/arm/cognitiveservices/v20250601/storage"
@@ -72,6 +81,9 @@ import (
 	compute_v20260303s "github.com/highfivelabs/aso-extensions/apis/arm/compute/v20260303/storage"
 	compute_v20260401 "github.com/highfivelabs/aso-extensions/apis/arm/compute/v20260401"
 	compute_v20260401s "github.com/highfivelabs/aso-extensions/apis/arm/compute/v20260401/storage"
+	confidentialledger_customizations "github.com/highfivelabs/aso-extensions/apis/arm/confidentialledger/customizations"
+	confidentialledger_v20260223 "github.com/highfivelabs/aso-extensions/apis/arm/confidentialledger/v20260223"
+	confidentialledger_v20260223s "github.com/highfivelabs/aso-extensions/apis/arm/confidentialledger/v20260223/storage"
 	consumption_customizations "github.com/highfivelabs/aso-extensions/apis/arm/consumption/customizations"
 	consumption_v20260601 "github.com/highfivelabs/aso-extensions/apis/arm/consumption/v20260601"
 	consumption_v20260601s "github.com/highfivelabs/aso-extensions/apis/arm/consumption/v20260601/storage"
@@ -127,6 +139,9 @@ import (
 	devtestlab_customizations "github.com/highfivelabs/aso-extensions/apis/arm/devtestlab/customizations"
 	devtestlab_v20180915 "github.com/highfivelabs/aso-extensions/apis/arm/devtestlab/v20180915"
 	devtestlab_v20180915s "github.com/highfivelabs/aso-extensions/apis/arm/devtestlab/v20180915/storage"
+	digitaltwins_customizations "github.com/highfivelabs/aso-extensions/apis/arm/digitaltwins/customizations"
+	digitaltwins_v20230131 "github.com/highfivelabs/aso-extensions/apis/arm/digitaltwins/v20230131"
+	digitaltwins_v20230131s "github.com/highfivelabs/aso-extensions/apis/arm/digitaltwins/v20230131/storage"
 	documentdb_customizations "github.com/highfivelabs/aso-extensions/apis/arm/documentdb/customizations"
 	documentdb_v20240701 "github.com/highfivelabs/aso-extensions/apis/arm/documentdb/v20240701"
 	documentdb_v20240701s "github.com/highfivelabs/aso-extensions/apis/arm/documentdb/v20240701/storage"
@@ -136,6 +151,9 @@ import (
 	documentdb_v20260315s "github.com/highfivelabs/aso-extensions/apis/arm/documentdb/v20260315/storage"
 	documentdb_v20260601 "github.com/highfivelabs/aso-extensions/apis/arm/documentdb/v20260601"
 	documentdb_v20260601s "github.com/highfivelabs/aso-extensions/apis/arm/documentdb/v20260601/storage"
+	elasticsan_customizations "github.com/highfivelabs/aso-extensions/apis/arm/elasticsan/customizations"
+	elasticsan_v20250901 "github.com/highfivelabs/aso-extensions/apis/arm/elasticsan/v20250901"
+	elasticsan_v20250901s "github.com/highfivelabs/aso-extensions/apis/arm/elasticsan/v20250901/storage"
 	eventgrid_customizations "github.com/highfivelabs/aso-extensions/apis/arm/eventgrid/customizations"
 	eventgrid_v20250215 "github.com/highfivelabs/aso-extensions/apis/arm/eventgrid/v20250215"
 	eventgrid_v20250215s "github.com/highfivelabs/aso-extensions/apis/arm/eventgrid/v20250215/storage"
@@ -340,6 +358,25 @@ import (
 func getKnownStorageTypes() []*registration.StorageType {
 	var result []*registration.StorageType
 	result = append(result, &registration.StorageType{Obj: new(alertsmanagement_v20210808.ActionRule)})
+	result = append(result, &registration.StorageType{
+		Obj: new(analysisservices_v20170801.Server),
+		Indexes: []registration.Index{
+			{
+				Key:  ".spec.backupBlobContainerUri",
+				Func: indexAnalysisservicesServerBackupBlobContainerUri,
+			},
+		},
+		Watches: []registration.Watch{
+			{
+				Type: &v1.Secret{},
+				MakeEventHandler: watchSecretsFactory(
+					[]string{
+						".spec.backupBlobContainerUri",
+					},
+					&analysisservices_v20170801.ServerList{}),
+			},
+		},
+	})
 	result = append(result, &registration.StorageType{Obj: new(apimanagement_v20240501.ApiOperation)})
 	result = append(result, &registration.StorageType{Obj: new(apimanagement_v20240501.ApiOperationPolicy)})
 	result = append(result, &registration.StorageType{Obj: new(apimanagement_v20240501.ApiOperationTag)})
@@ -918,6 +955,8 @@ func getKnownStorageTypes() []*registration.StorageType {
 	result = append(result, &registration.StorageType{Obj: new(app_v20260701.SandboxGroup)})
 	result = append(result, &registration.StorageType{Obj: new(app_v20260701.SandboxGroupsVnetConnection)})
 	result = append(result, &registration.StorageType{Obj: new(appconfiguration_v20240601.ConfigurationStoresPrivateEndpointConnection)})
+	result = append(result, &registration.StorageType{Obj: new(attestation_v20210601.AttestationProvider)})
+	result = append(result, &registration.StorageType{Obj: new(attestation_v20210601.AttestationProvidersPrivateEndpointConnection)})
 	result = append(result, &registration.StorageType{Obj: new(authorization_v20200501.ManagementLock)})
 	result = append(result, &registration.StorageType{Obj: new(authorization_v20200501.PrivateLinkAssociation)})
 	result = append(result, &registration.StorageType{Obj: new(authorization_v20200501.ResourceManagementPrivateLink)})
@@ -1151,6 +1190,8 @@ func getKnownStorageTypes() []*registration.StorageType {
 	result = append(result, &registration.StorageType{Obj: new(chaos_v20250101.Experiment)})
 	result = append(result, &registration.StorageType{Obj: new(chaos_v20250101.Target)})
 	result = append(result, &registration.StorageType{Obj: new(chaos_v20250101.TargetsCapability)})
+	result = append(result, &registration.StorageType{Obj: new(codesigning_v20251013.CodeSigningAccount)})
+	result = append(result, &registration.StorageType{Obj: new(codesigning_v20251013.CodeSigningAccountsCertificateProfile)})
 	result = append(result, &registration.StorageType{Obj: new(cognitiveservices_v20250601.AccountsCapabilityHost)})
 	result = append(result, &registration.StorageType{Obj: new(cognitiveservices_v20250601.AccountsCommitmentPlan)})
 	result = append(result, &registration.StorageType{
@@ -1390,6 +1431,7 @@ func getKnownStorageTypes() []*registration.StorageType {
 	result = append(result, &registration.StorageType{Obj: new(compute_v20260401.VirtualMachineScaleSetsVirtualMachinesDiagnosticRunCommand)})
 	result = append(result, &registration.StorageType{Obj: new(compute_v20260401.VirtualMachineScaleSetsVirtualMachinesRunCommand)})
 	result = append(result, &registration.StorageType{Obj: new(compute_v20260401.VirtualMachinesDiagnosticRunCommand)})
+	result = append(result, &registration.StorageType{Obj: new(confidentialledger_v20260223.Ledger)})
 	result = append(result, &registration.StorageType{Obj: new(consumption_v20260601.Budget)})
 	result = append(result, &registration.StorageType{
 		Obj: new(containerinstance_v20260701.ContainerGroupProfile),
@@ -2639,6 +2681,68 @@ func getKnownStorageTypes() []*registration.StorageType {
 	result = append(result, &registration.StorageType{Obj: new(devtestlab_v20180915.LabsVirtualNetwork)})
 	result = append(result, &registration.StorageType{Obj: new(devtestlab_v20180915.LabsVirtualmachinesSchedule)})
 	result = append(result, &registration.StorageType{Obj: new(devtestlab_v20180915.Schedule)})
+	result = append(result, &registration.StorageType{Obj: new(digitaltwins_v20230131.DigitalTwinsInstance)})
+	result = append(result, &registration.StorageType{
+		Obj: new(digitaltwins_v20230131.DigitalTwinsInstancesEndpoint),
+		Indexes: []registration.Index{
+			{
+				Key:  ".spec.properties.eventGrid.accessKey1",
+				Func: indexDigitaltwinsDigitalTwinsInstancesEndpointEventGridAccessKey1,
+			},
+			{
+				Key:  ".spec.properties.eventGrid.accessKey2",
+				Func: indexDigitaltwinsDigitalTwinsInstancesEndpointEventGridAccessKey2,
+			},
+			{
+				Key:  ".spec.properties.eventGrid.deadLetterSecret",
+				Func: indexDigitaltwinsDigitalTwinsInstancesEndpointEventGridDeadLetterSecret,
+			},
+			{
+				Key:  ".spec.properties.eventHub.connectionStringPrimaryKey",
+				Func: indexDigitaltwinsDigitalTwinsInstancesEndpointEventHubConnectionStringPrimaryKey,
+			},
+			{
+				Key:  ".spec.properties.eventHub.connectionStringSecondaryKey",
+				Func: indexDigitaltwinsDigitalTwinsInstancesEndpointEventHubConnectionStringSecondaryKey,
+			},
+			{
+				Key:  ".spec.properties.eventHub.deadLetterSecret",
+				Func: indexDigitaltwinsDigitalTwinsInstancesEndpointEventHubDeadLetterSecret,
+			},
+			{
+				Key:  ".spec.properties.serviceBus.deadLetterSecret",
+				Func: indexDigitaltwinsDigitalTwinsInstancesEndpointServiceBusDeadLetterSecret,
+			},
+			{
+				Key:  ".spec.properties.serviceBus.primaryConnectionString",
+				Func: indexDigitaltwinsDigitalTwinsInstancesEndpointServiceBusPrimaryConnectionString,
+			},
+			{
+				Key:  ".spec.properties.serviceBus.secondaryConnectionString",
+				Func: indexDigitaltwinsDigitalTwinsInstancesEndpointServiceBusSecondaryConnectionString,
+			},
+		},
+		Watches: []registration.Watch{
+			{
+				Type: &v1.Secret{},
+				MakeEventHandler: watchSecretsFactory(
+					[]string{
+						".spec.properties.eventGrid.accessKey1",
+						".spec.properties.eventGrid.accessKey2",
+						".spec.properties.eventGrid.deadLetterSecret",
+						".spec.properties.eventHub.connectionStringPrimaryKey",
+						".spec.properties.eventHub.connectionStringSecondaryKey",
+						".spec.properties.eventHub.deadLetterSecret",
+						".spec.properties.serviceBus.deadLetterSecret",
+						".spec.properties.serviceBus.primaryConnectionString",
+						".spec.properties.serviceBus.secondaryConnectionString",
+					},
+					&digitaltwins_v20230131.DigitalTwinsInstancesEndpointList{}),
+			},
+		},
+	})
+	result = append(result, &registration.StorageType{Obj: new(digitaltwins_v20230131.DigitalTwinsInstancesPrivateEndpointConnection)})
+	result = append(result, &registration.StorageType{Obj: new(digitaltwins_v20230131.DigitalTwinsInstancesTimeSeriesDatabaseConnection)})
 	result = append(result, &registration.StorageType{Obj: new(documentdb_v20240701.MongoClustersPrivateEndpointConnection)})
 	result = append(result, &registration.StorageType{Obj: new(documentdb_v20240815.DatabaseAccountsCassandraKeyspace)})
 	result = append(result, &registration.StorageType{Obj: new(documentdb_v20240815.DatabaseAccountsCassandraKeyspacesTable)})
@@ -2738,6 +2842,11 @@ func getKnownStorageTypes() []*registration.StorageType {
 	result = append(result, &registration.StorageType{Obj: new(documentdb_v20260315.FleetsFleetspace)})
 	result = append(result, &registration.StorageType{Obj: new(documentdb_v20260315.FleetsFleetspacesFleetspaceAccount)})
 	result = append(result, &registration.StorageType{Obj: new(documentdb_v20260601.MongoClustersUser)})
+	result = append(result, &registration.StorageType{Obj: new(elasticsan_v20250901.ElasticSan)})
+	result = append(result, &registration.StorageType{Obj: new(elasticsan_v20250901.ElasticSansPrivateEndpointConnection)})
+	result = append(result, &registration.StorageType{Obj: new(elasticsan_v20250901.ElasticSansVolumegroup)})
+	result = append(result, &registration.StorageType{Obj: new(elasticsan_v20250901.ElasticSansVolumegroupsSnapshot)})
+	result = append(result, &registration.StorageType{Obj: new(elasticsan_v20250901.ElasticSansVolumegroupsVolume)})
 	result = append(result, &registration.StorageType{Obj: new(eventgrid_v20250215.NamespacesCaCertificate)})
 	result = append(result, &registration.StorageType{Obj: new(eventgrid_v20250215.NamespacesClient)})
 	result = append(result, &registration.StorageType{Obj: new(eventgrid_v20250215.NamespacesClientGroup)})
@@ -5046,6 +5155,8 @@ func getKnownTypes() []*registration.KnownType {
 	var result []*registration.KnownType
 	result = append(result, &registration.KnownType{Obj: new(alertsmanagement_v20210808.ActionRule)})
 	result = append(result, &registration.KnownType{Obj: new(alertsmanagement_v20210808s.ActionRule)})
+	result = append(result, &registration.KnownType{Obj: new(analysisservices_v20170801.Server)})
+	result = append(result, &registration.KnownType{Obj: new(analysisservices_v20170801s.Server)})
 	result = append(
 		result,
 		&registration.KnownType{Obj: new(apimanagement_v20240501.ApiOperation)},
@@ -5220,6 +5331,8 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(app_v20260701s.SandboxGroupsVnetConnection)})
 	result = append(result, &registration.KnownType{Obj: new(appconfiguration_v20240601.ConfigurationStoresPrivateEndpointConnection)})
 	result = append(result, &registration.KnownType{Obj: new(appconfiguration_v20240601s.ConfigurationStoresPrivateEndpointConnection)})
+	result = append(result, &registration.KnownType{Obj: new(attestation_v20210601.AttestationProvider)}, &registration.KnownType{Obj: new(attestation_v20210601.AttestationProvidersPrivateEndpointConnection)})
+	result = append(result, &registration.KnownType{Obj: new(attestation_v20210601s.AttestationProvider)}, &registration.KnownType{Obj: new(attestation_v20210601s.AttestationProvidersPrivateEndpointConnection)})
 	result = append(
 		result,
 		&registration.KnownType{Obj: new(authorization_v20200501.ManagementLock)},
@@ -5330,6 +5443,8 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(chaos_v20250101s.Experiment)},
 		&registration.KnownType{Obj: new(chaos_v20250101s.Target)},
 		&registration.KnownType{Obj: new(chaos_v20250101s.TargetsCapability)})
+	result = append(result, &registration.KnownType{Obj: new(codesigning_v20251013.CodeSigningAccount)}, &registration.KnownType{Obj: new(codesigning_v20251013.CodeSigningAccountsCertificateProfile)})
+	result = append(result, &registration.KnownType{Obj: new(codesigning_v20251013s.CodeSigningAccount)}, &registration.KnownType{Obj: new(codesigning_v20251013s.CodeSigningAccountsCertificateProfile)})
 	result = append(
 		result,
 		&registration.KnownType{Obj: new(cognitiveservices_v20250601.AccountsCapabilityHost)},
@@ -5434,6 +5549,8 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(compute_v20260401s.VirtualMachineScaleSetsVirtualMachinesDiagnosticRunCommand)},
 		&registration.KnownType{Obj: new(compute_v20260401s.VirtualMachineScaleSetsVirtualMachinesRunCommand)},
 		&registration.KnownType{Obj: new(compute_v20260401s.VirtualMachinesDiagnosticRunCommand)})
+	result = append(result, &registration.KnownType{Obj: new(confidentialledger_v20260223.Ledger)})
+	result = append(result, &registration.KnownType{Obj: new(confidentialledger_v20260223s.Ledger)})
 	result = append(result, &registration.KnownType{Obj: new(consumption_v20260601.Budget)})
 	result = append(result, &registration.KnownType{Obj: new(consumption_v20260601s.Budget)})
 	result = append(
@@ -5790,6 +5907,18 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(devtestlab_v20180915s.LabsVirtualNetwork)},
 		&registration.KnownType{Obj: new(devtestlab_v20180915s.LabsVirtualmachinesSchedule)},
 		&registration.KnownType{Obj: new(devtestlab_v20180915s.Schedule)})
+	result = append(
+		result,
+		&registration.KnownType{Obj: new(digitaltwins_v20230131.DigitalTwinsInstance)},
+		&registration.KnownType{Obj: new(digitaltwins_v20230131.DigitalTwinsInstancesEndpoint)},
+		&registration.KnownType{Obj: new(digitaltwins_v20230131.DigitalTwinsInstancesPrivateEndpointConnection)},
+		&registration.KnownType{Obj: new(digitaltwins_v20230131.DigitalTwinsInstancesTimeSeriesDatabaseConnection)})
+	result = append(
+		result,
+		&registration.KnownType{Obj: new(digitaltwins_v20230131s.DigitalTwinsInstance)},
+		&registration.KnownType{Obj: new(digitaltwins_v20230131s.DigitalTwinsInstancesEndpoint)},
+		&registration.KnownType{Obj: new(digitaltwins_v20230131s.DigitalTwinsInstancesPrivateEndpointConnection)},
+		&registration.KnownType{Obj: new(digitaltwins_v20230131s.DigitalTwinsInstancesTimeSeriesDatabaseConnection)})
 	result = append(result, &registration.KnownType{Obj: new(documentdb_v20240701.MongoClustersPrivateEndpointConnection)})
 	result = append(result, &registration.KnownType{Obj: new(documentdb_v20240701s.MongoClustersPrivateEndpointConnection)})
 	result = append(
@@ -5852,6 +5981,20 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(documentdb_v20260315s.FleetsFleetspacesFleetspaceAccount)})
 	result = append(result, &registration.KnownType{Obj: new(documentdb_v20260601.MongoClustersUser)})
 	result = append(result, &registration.KnownType{Obj: new(documentdb_v20260601s.MongoClustersUser)})
+	result = append(
+		result,
+		&registration.KnownType{Obj: new(elasticsan_v20250901.ElasticSan)},
+		&registration.KnownType{Obj: new(elasticsan_v20250901.ElasticSansPrivateEndpointConnection)},
+		&registration.KnownType{Obj: new(elasticsan_v20250901.ElasticSansVolumegroup)},
+		&registration.KnownType{Obj: new(elasticsan_v20250901.ElasticSansVolumegroupsSnapshot)},
+		&registration.KnownType{Obj: new(elasticsan_v20250901.ElasticSansVolumegroupsVolume)})
+	result = append(
+		result,
+		&registration.KnownType{Obj: new(elasticsan_v20250901s.ElasticSan)},
+		&registration.KnownType{Obj: new(elasticsan_v20250901s.ElasticSansPrivateEndpointConnection)},
+		&registration.KnownType{Obj: new(elasticsan_v20250901s.ElasticSansVolumegroup)},
+		&registration.KnownType{Obj: new(elasticsan_v20250901s.ElasticSansVolumegroupsSnapshot)},
+		&registration.KnownType{Obj: new(elasticsan_v20250901s.ElasticSansVolumegroupsVolume)})
 	result = append(
 		result,
 		&registration.KnownType{Obj: new(eventgrid_v20250215.NamespacesCaCertificate)},
@@ -6937,6 +7080,8 @@ func createScheme() *runtime.Scheme {
 	_ = clientgoscheme.AddToScheme(scheme)
 	_ = alertsmanagement_v20210808.AddToScheme(scheme)
 	_ = alertsmanagement_v20210808s.AddToScheme(scheme)
+	_ = analysisservices_v20170801.AddToScheme(scheme)
+	_ = analysisservices_v20170801s.AddToScheme(scheme)
 	_ = apimanagement_v20240501.AddToScheme(scheme)
 	_ = apimanagement_v20240501s.AddToScheme(scheme)
 	_ = app_v20250101.AddToScheme(scheme)
@@ -6951,6 +7096,8 @@ func createScheme() *runtime.Scheme {
 	_ = app_v20260701s.AddToScheme(scheme)
 	_ = appconfiguration_v20240601.AddToScheme(scheme)
 	_ = appconfiguration_v20240601s.AddToScheme(scheme)
+	_ = attestation_v20210601.AddToScheme(scheme)
+	_ = attestation_v20210601s.AddToScheme(scheme)
 	_ = authorization_v20200501.AddToScheme(scheme)
 	_ = authorization_v20200501s.AddToScheme(scheme)
 	_ = authorization_v20201001.AddToScheme(scheme)
@@ -6975,6 +7122,8 @@ func createScheme() *runtime.Scheme {
 	_ = cdn_v20261001s.AddToScheme(scheme)
 	_ = chaos_v20250101.AddToScheme(scheme)
 	_ = chaos_v20250101s.AddToScheme(scheme)
+	_ = codesigning_v20251013.AddToScheme(scheme)
+	_ = codesigning_v20251013s.AddToScheme(scheme)
 	_ = cognitiveservices_v20250601.AddToScheme(scheme)
 	_ = cognitiveservices_v20250601s.AddToScheme(scheme)
 	_ = cognitiveservices_v20260901.AddToScheme(scheme)
@@ -6989,6 +7138,8 @@ func createScheme() *runtime.Scheme {
 	_ = compute_v20260303s.AddToScheme(scheme)
 	_ = compute_v20260401.AddToScheme(scheme)
 	_ = compute_v20260401s.AddToScheme(scheme)
+	_ = confidentialledger_v20260223.AddToScheme(scheme)
+	_ = confidentialledger_v20260223s.AddToScheme(scheme)
 	_ = consumption_v20260601.AddToScheme(scheme)
 	_ = consumption_v20260601s.AddToScheme(scheme)
 	_ = containerinstance_v20260701.AddToScheme(scheme)
@@ -7029,6 +7180,8 @@ func createScheme() *runtime.Scheme {
 	_ = devices_v20261101s.AddToScheme(scheme)
 	_ = devtestlab_v20180915.AddToScheme(scheme)
 	_ = devtestlab_v20180915s.AddToScheme(scheme)
+	_ = digitaltwins_v20230131.AddToScheme(scheme)
+	_ = digitaltwins_v20230131s.AddToScheme(scheme)
 	_ = documentdb_v20240701.AddToScheme(scheme)
 	_ = documentdb_v20240701s.AddToScheme(scheme)
 	_ = documentdb_v20240815.AddToScheme(scheme)
@@ -7037,6 +7190,8 @@ func createScheme() *runtime.Scheme {
 	_ = documentdb_v20260315s.AddToScheme(scheme)
 	_ = documentdb_v20260601.AddToScheme(scheme)
 	_ = documentdb_v20260601s.AddToScheme(scheme)
+	_ = elasticsan_v20250901.AddToScheme(scheme)
+	_ = elasticsan_v20250901s.AddToScheme(scheme)
 	_ = eventgrid_v20250215.AddToScheme(scheme)
 	_ = eventgrid_v20250215s.AddToScheme(scheme)
 	_ = eventhub_v20260101.AddToScheme(scheme)
@@ -7202,6 +7357,7 @@ func createScheme() *runtime.Scheme {
 func getResourceExtensions() []genruntime.ResourceExtension {
 	var result []genruntime.ResourceExtension
 	result = append(result, &alertsmanagement_customizations.ActionRuleExtension{})
+	result = append(result, &analysisservices_customizations.ServerExtension{})
 	result = append(result, &apimanagement_customizations.ApiOperationExtension{})
 	result = append(result, &apimanagement_customizations.ApiOperationPolicyExtension{})
 	result = append(result, &apimanagement_customizations.ApiOperationTagExtension{})
@@ -7282,6 +7438,8 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &app_customizations.SandboxGroupsVnetConnectionExtension{})
 	result = append(result, &app_customizations.SessionPoolExtension{})
 	result = append(result, &appconfiguration_customizations.ConfigurationStoresPrivateEndpointConnectionExtension{})
+	result = append(result, &attestation_customizations.AttestationProviderExtension{})
+	result = append(result, &attestation_customizations.AttestationProvidersPrivateEndpointConnectionExtension{})
 	result = append(result, &authorization_customizations.AccessReviewHistoryDefinitionExtension{})
 	result = append(result, &authorization_customizations.AccessReviewScheduleDefinitionExtension{})
 	result = append(result, &authorization_customizations.AccessReviewScheduleSettingExtension{})
@@ -7326,6 +7484,8 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &chaos_customizations.ExperimentExtension{})
 	result = append(result, &chaos_customizations.TargetExtension{})
 	result = append(result, &chaos_customizations.TargetsCapabilityExtension{})
+	result = append(result, &codesigning_customizations.CodeSigningAccountExtension{})
+	result = append(result, &codesigning_customizations.CodeSigningAccountsCertificateProfileExtension{})
 	result = append(result, &cognitiveservices_customizations.AccountsCapabilityHostExtension{})
 	result = append(result, &cognitiveservices_customizations.AccountsCommitmentPlanExtension{})
 	result = append(result, &cognitiveservices_customizations.AccountsConnectionExtension{})
@@ -7368,6 +7528,7 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &compute_customizations.VirtualMachineScaleSetsVirtualMachinesRunCommandExtension{})
 	result = append(result, &compute_customizations.VirtualMachinesDiagnosticRunCommandExtension{})
 	result = append(result, &compute_customizations.VirtualMachinesRunCommandExtension{})
+	result = append(result, &confidentialledger_customizations.LedgerExtension{})
 	result = append(result, &consumption_customizations.BudgetExtension{})
 	result = append(result, &containerinstance_customizations.ContainerGroupProfileExtension{})
 	result = append(result, &containerinstance_customizations.NGroupExtension{})
@@ -7525,6 +7686,10 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &devtestlab_customizations.LabsVirtualNetworkExtension{})
 	result = append(result, &devtestlab_customizations.LabsVirtualmachinesScheduleExtension{})
 	result = append(result, &devtestlab_customizations.ScheduleExtension{})
+	result = append(result, &digitaltwins_customizations.DigitalTwinsInstanceExtension{})
+	result = append(result, &digitaltwins_customizations.DigitalTwinsInstancesEndpointExtension{})
+	result = append(result, &digitaltwins_customizations.DigitalTwinsInstancesPrivateEndpointConnectionExtension{})
+	result = append(result, &digitaltwins_customizations.DigitalTwinsInstancesTimeSeriesDatabaseConnectionExtension{})
 	result = append(result, &documentdb_customizations.DatabaseAccountsCassandraKeyspaceExtension{})
 	result = append(result, &documentdb_customizations.DatabaseAccountsCassandraKeyspacesTableExtension{})
 	result = append(result, &documentdb_customizations.DatabaseAccountsCassandraKeyspacesTablesThroughputSettingExtension{})
@@ -7552,6 +7717,11 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &documentdb_customizations.FleetsFleetspacesFleetspaceAccountExtension{})
 	result = append(result, &documentdb_customizations.MongoClustersPrivateEndpointConnectionExtension{})
 	result = append(result, &documentdb_customizations.MongoClustersUserExtension{})
+	result = append(result, &elasticsan_customizations.ElasticSanExtension{})
+	result = append(result, &elasticsan_customizations.ElasticSansPrivateEndpointConnectionExtension{})
+	result = append(result, &elasticsan_customizations.ElasticSansVolumegroupExtension{})
+	result = append(result, &elasticsan_customizations.ElasticSansVolumegroupsSnapshotExtension{})
+	result = append(result, &elasticsan_customizations.ElasticSansVolumegroupsVolumeExtension{})
 	result = append(result, &eventgrid_customizations.NamespacesCaCertificateExtension{})
 	result = append(result, &eventgrid_customizations.NamespacesClientExtension{})
 	result = append(result, &eventgrid_customizations.NamespacesClientGroupExtension{})
@@ -8039,6 +8209,18 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &web_customizations.StaticSitesPrivateEndpointConnectionExtension{})
 	result = append(result, &web_customizations.StaticSitesUserProvidedFunctionAppExtension{})
 	return result
+}
+
+// indexAnalysisservicesServerBackupBlobContainerUri an index function for analysisservices_v20170801.Server .spec.backupBlobContainerUri
+func indexAnalysisservicesServerBackupBlobContainerUri(rawObj client.Object) []string {
+	obj, ok := rawObj.(*analysisservices_v20170801.Server)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.BackupBlobContainerUri == nil {
+		return nil
+	}
+	return obj.Spec.BackupBlobContainerUri.Index()
 }
 
 // indexApimanagementAuthorizationServerClientSecret an index function for apimanagement_v20240501.AuthorizationServer .spec.clientSecret
@@ -11710,6 +11892,168 @@ func indexDevtestlabLabsVirtualMachineSshKey(rawObj client.Object) []string {
 		return nil
 	}
 	return obj.Spec.SshKey.Index()
+}
+
+// indexDigitaltwinsDigitalTwinsInstancesEndpointEventGridAccessKey1 an index function for digitaltwins_v20230131.DigitalTwinsInstancesEndpoint .spec.properties.eventGrid.accessKey1
+func indexDigitaltwinsDigitalTwinsInstancesEndpointEventGridAccessKey1(rawObj client.Object) []string {
+	obj, ok := rawObj.(*digitaltwins_v20230131.DigitalTwinsInstancesEndpoint)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.EventGrid == nil {
+		return nil
+	}
+	if obj.Spec.Properties.EventGrid.AccessKey1 == nil {
+		return nil
+	}
+	return obj.Spec.Properties.EventGrid.AccessKey1.Index()
+}
+
+// indexDigitaltwinsDigitalTwinsInstancesEndpointEventGridAccessKey2 an index function for digitaltwins_v20230131.DigitalTwinsInstancesEndpoint .spec.properties.eventGrid.accessKey2
+func indexDigitaltwinsDigitalTwinsInstancesEndpointEventGridAccessKey2(rawObj client.Object) []string {
+	obj, ok := rawObj.(*digitaltwins_v20230131.DigitalTwinsInstancesEndpoint)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.EventGrid == nil {
+		return nil
+	}
+	if obj.Spec.Properties.EventGrid.AccessKey2 == nil {
+		return nil
+	}
+	return obj.Spec.Properties.EventGrid.AccessKey2.Index()
+}
+
+// indexDigitaltwinsDigitalTwinsInstancesEndpointEventGridDeadLetterSecret an index function for digitaltwins_v20230131.DigitalTwinsInstancesEndpoint .spec.properties.eventGrid.deadLetterSecret
+func indexDigitaltwinsDigitalTwinsInstancesEndpointEventGridDeadLetterSecret(rawObj client.Object) []string {
+	obj, ok := rawObj.(*digitaltwins_v20230131.DigitalTwinsInstancesEndpoint)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.EventGrid == nil {
+		return nil
+	}
+	if obj.Spec.Properties.EventGrid.DeadLetterSecret == nil {
+		return nil
+	}
+	return obj.Spec.Properties.EventGrid.DeadLetterSecret.Index()
+}
+
+// indexDigitaltwinsDigitalTwinsInstancesEndpointEventHubConnectionStringPrimaryKey an index function for digitaltwins_v20230131.DigitalTwinsInstancesEndpoint .spec.properties.eventHub.connectionStringPrimaryKey
+func indexDigitaltwinsDigitalTwinsInstancesEndpointEventHubConnectionStringPrimaryKey(rawObj client.Object) []string {
+	obj, ok := rawObj.(*digitaltwins_v20230131.DigitalTwinsInstancesEndpoint)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.EventHub == nil {
+		return nil
+	}
+	if obj.Spec.Properties.EventHub.ConnectionStringPrimaryKey == nil {
+		return nil
+	}
+	return obj.Spec.Properties.EventHub.ConnectionStringPrimaryKey.Index()
+}
+
+// indexDigitaltwinsDigitalTwinsInstancesEndpointEventHubConnectionStringSecondaryKey an index function for digitaltwins_v20230131.DigitalTwinsInstancesEndpoint .spec.properties.eventHub.connectionStringSecondaryKey
+func indexDigitaltwinsDigitalTwinsInstancesEndpointEventHubConnectionStringSecondaryKey(rawObj client.Object) []string {
+	obj, ok := rawObj.(*digitaltwins_v20230131.DigitalTwinsInstancesEndpoint)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.EventHub == nil {
+		return nil
+	}
+	if obj.Spec.Properties.EventHub.ConnectionStringSecondaryKey == nil {
+		return nil
+	}
+	return obj.Spec.Properties.EventHub.ConnectionStringSecondaryKey.Index()
+}
+
+// indexDigitaltwinsDigitalTwinsInstancesEndpointEventHubDeadLetterSecret an index function for digitaltwins_v20230131.DigitalTwinsInstancesEndpoint .spec.properties.eventHub.deadLetterSecret
+func indexDigitaltwinsDigitalTwinsInstancesEndpointEventHubDeadLetterSecret(rawObj client.Object) []string {
+	obj, ok := rawObj.(*digitaltwins_v20230131.DigitalTwinsInstancesEndpoint)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.EventHub == nil {
+		return nil
+	}
+	if obj.Spec.Properties.EventHub.DeadLetterSecret == nil {
+		return nil
+	}
+	return obj.Spec.Properties.EventHub.DeadLetterSecret.Index()
+}
+
+// indexDigitaltwinsDigitalTwinsInstancesEndpointServiceBusDeadLetterSecret an index function for digitaltwins_v20230131.DigitalTwinsInstancesEndpoint .spec.properties.serviceBus.deadLetterSecret
+func indexDigitaltwinsDigitalTwinsInstancesEndpointServiceBusDeadLetterSecret(rawObj client.Object) []string {
+	obj, ok := rawObj.(*digitaltwins_v20230131.DigitalTwinsInstancesEndpoint)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.ServiceBus == nil {
+		return nil
+	}
+	if obj.Spec.Properties.ServiceBus.DeadLetterSecret == nil {
+		return nil
+	}
+	return obj.Spec.Properties.ServiceBus.DeadLetterSecret.Index()
+}
+
+// indexDigitaltwinsDigitalTwinsInstancesEndpointServiceBusPrimaryConnectionString an index function for digitaltwins_v20230131.DigitalTwinsInstancesEndpoint .spec.properties.serviceBus.primaryConnectionString
+func indexDigitaltwinsDigitalTwinsInstancesEndpointServiceBusPrimaryConnectionString(rawObj client.Object) []string {
+	obj, ok := rawObj.(*digitaltwins_v20230131.DigitalTwinsInstancesEndpoint)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.ServiceBus == nil {
+		return nil
+	}
+	if obj.Spec.Properties.ServiceBus.PrimaryConnectionString == nil {
+		return nil
+	}
+	return obj.Spec.Properties.ServiceBus.PrimaryConnectionString.Index()
+}
+
+// indexDigitaltwinsDigitalTwinsInstancesEndpointServiceBusSecondaryConnectionString an index function for digitaltwins_v20230131.DigitalTwinsInstancesEndpoint .spec.properties.serviceBus.secondaryConnectionString
+func indexDigitaltwinsDigitalTwinsInstancesEndpointServiceBusSecondaryConnectionString(rawObj client.Object) []string {
+	obj, ok := rawObj.(*digitaltwins_v20230131.DigitalTwinsInstancesEndpoint)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.ServiceBus == nil {
+		return nil
+	}
+	if obj.Spec.Properties.ServiceBus.SecondaryConnectionString == nil {
+		return nil
+	}
+	return obj.Spec.Properties.ServiceBus.SecondaryConnectionString.Index()
 }
 
 // indexDocumentdbDatabaseAccountsCassandraRoleAssignmentPrincipalIdFromConfig an index function for documentdb_v20260315.DatabaseAccountsCassandraRoleAssignment .spec.principalIdFromConfig

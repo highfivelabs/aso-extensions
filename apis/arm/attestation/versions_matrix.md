@@ -1,0 +1,31 @@
+| Type Definitions in package "attestation"                             | v20210601 |
+|-----------------------------------------------------------------------|-----------|
+| APIVersion                                                            | v20210601 |
+| AttestationProvider                                                   | v20210601 |
+| AttestationProvider_STATUS                                            | v20210601 |
+| AttestationProvider_Spec                                              | v20210601 |
+| AttestationProvidersPrivateEndpointConnection                         | v20210601 |
+| AttestationProvidersPrivateEndpointConnection_STATUS                  | v20210601 |
+| AttestationProvidersPrivateEndpointConnection_Spec                    | v20210601 |
+| AttestationServiceCreationSpecificParams                              | v20210601 |
+| AttestationServiceCreationSpecificParams_PublicNetworkAccess          | v20210601 |
+| AttestationServiceCreationSpecificParams_TpmAttestationAuthentication | v20210601 |
+| AttestationServiceStatus_STATUS                                       | v20210601 |
+| JsonWebKey                                                            | v20210601 |
+| JsonWebKeySet                                                         | v20210601 |
+| PrivateEndpointConnectionProperties                                   | v20210601 |
+| PrivateEndpointConnectionProperties_STATUS                            | v20210601 |
+| PrivateEndpointConnectionProvisioningState                            | v20210601 |
+| PrivateEndpointConnectionProvisioningState_STATUS                     | v20210601 |
+| PrivateEndpointConnection_STATUS                                      | v20210601 |
+| PrivateEndpointServiceConnectionStatus                                | v20210601 |
+| PrivateEndpointServiceConnectionStatus_STATUS                         | v20210601 |
+| PrivateEndpoint_STATUS                                                | v20210601 |
+| PrivateLinkServiceConnectionState                                     | v20210601 |
+| PrivateLinkServiceConnectionState_STATUS                              | v20210601 |
+| StatusResult_PublicNetworkAccess_STATUS                               | v20210601 |
+| StatusResult_STATUS                                                   | v20210601 |
+| StatusResult_TpmAttestationAuthentication_STATUS                      | v20210601 |
+| SystemData_CreatedByType_STATUS                                       | v20210601 |
+| SystemData_LastModifiedByType_STATUS                                  | v20210601 |
+| SystemData_STATUS                                                     | v20210601 |
