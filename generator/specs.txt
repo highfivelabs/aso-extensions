@@ -208,3 +208,4 @@ specification/privatetrafficmanager
 specification/customproviders
 specification/managednetwork
 specification/hybridcloud
+specification/m365securityandcompliance

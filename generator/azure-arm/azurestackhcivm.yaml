@@ -9,12 +9,22 @@
 typeFilters:
   - action: include
     group: azurestackhcivm
+    version: v20260701preview
+    because: the newest version with these resources, which no stable version has (docs/plan.md f158)
+  - action: include
+    group: azurestackhcivm
     version: v20240101
     because: the newest stable version
   - action: prune
     group: azurestackhcivm
     because: every other version is left alone
 typeTransformers:
+  - group: azurestackhcivm
+    version: v20260701preview
+    name: VirtualNetworkProperties
+    property: Status
+    remove: true
+    because: set by Azure; should be marked readOnly
   - group: azurestackhcivm
     version: v20240101
     name: GalleryImageProperties
@@ -151,3 +161,35 @@ groupModelConfiguration:
     SshPublicKey:
       KeyData:
         $importSecretMode: never # a public key
+  2026-07-01-preview:
+    # Networks, load balancers and snapshots of Azure Local machines. Preview only (f158).
+    LoadBalancer:
+      $exportAs: LoadBalancer
+      $supportedFrom: v0.1.0
+    NatGateway:
+      $exportAs: NatGateway
+      $supportedFrom: v0.1.0
+    NatGateways_InboundRule:
+      $exportAs: NatGatewaysInboundRule
+      $supportedFrom: v0.1.0
+    NetworkSecurityGroup:
+      $exportAs: NetworkSecurityGroup
+      $supportedFrom: v0.1.0
+    NetworkSecurityGroups_SecurityRule:
+      $exportAs: NetworkSecurityGroupsSecurityRule
+      $supportedFrom: v0.1.0
+    PublicIPAddress:
+      $exportAs: PublicIPAddress
+      $supportedFrom: v0.1.0
+    Snapshot:
+      $exportAs: Snapshot
+      $supportedFrom: v0.1.0
+    VirtualNetwork:
+      $exportAs: VirtualNetwork
+      $supportedFrom: v0.1.0
+    VirtualNetworks_Subnet:
+      $exportAs: VirtualNetworksSubnet
+      $supportedFrom: v0.1.0
+    ExtendedLocation:
+      Name:
+        $referenceType: arm # the custom location (our CustomLocation)

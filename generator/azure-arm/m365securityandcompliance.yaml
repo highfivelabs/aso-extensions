@@ -1,0 +1,124 @@
+# Private links for Microsoft 365 security and compliance under the provider's
+# other name (Microsoft.M365SecurityAndCompliance, 2021-03-25-preview, its only
+# version): the resources of securityandcompliance.yaml, which is stable and is
+# the one to use for a new service. Azure Service Operator has none of it
+# (docs/plan.md f158).
+typeFilters:
+  - action: include
+    group: m365securityandcompliance
+    version: v20210325preview
+    because: the only version
+  - action: prune
+    group: m365securityandcompliance
+    because: every other version is left alone
+typeTransformers:
+  - group: m365securityandcompliance
+    version: v20210325preview
+    name: PrivateLinkServicesForEDMUpload_Spec
+    property: SystemData
+    remove: true
+    because: set by Azure; should be marked readOnly
+  - group: m365securityandcompliance
+    version: v20210325preview
+    name: PrivateLinkServicesForEDMUpload_PrivateEndpointConnection_Spec
+    property: SystemData
+    remove: true
+    because: set by Azure; should be marked readOnly
+  - group: m365securityandcompliance
+    version: v20210325preview
+    name: PrivateLinkServicesForM365ComplianceCenter_Spec
+    property: SystemData
+    remove: true
+    because: set by Azure; should be marked readOnly
+  - group: m365securityandcompliance
+    version: v20210325preview
+    name: PrivateLinkServicesForM365ComplianceCenter_PrivateEndpointConnection_Spec
+    property: SystemData
+    remove: true
+    because: set by Azure; should be marked readOnly
+  - group: m365securityandcompliance
+    version: v20210325preview
+    name: PrivateLinkServicesForM365SecurityCenter_Spec
+    property: SystemData
+    remove: true
+    because: set by Azure; should be marked readOnly
+  - group: m365securityandcompliance
+    version: v20210325preview
+    name: PrivateLinkServicesForM365SecurityCenter_PrivateEndpointConnection_Spec
+    property: SystemData
+    remove: true
+    because: set by Azure; should be marked readOnly
+  - group: m365securityandcompliance
+    version: v20210325preview
+    name: PrivateLinkServicesForMIPPolicySync_Spec
+    property: SystemData
+    remove: true
+    because: set by Azure; should be marked readOnly
+  - group: m365securityandcompliance
+    version: v20210325preview
+    name: PrivateLinkServicesForMIPPolicySync_PrivateEndpointConnection_Spec
+    property: SystemData
+    remove: true
+    because: set by Azure; should be marked readOnly
+  - group: m365securityandcompliance
+    version: v20210325preview
+    name: PrivateLinkServicesForO365ManagementActivityAPI_Spec
+    property: SystemData
+    remove: true
+    because: set by Azure; should be marked readOnly
+  - group: m365securityandcompliance
+    version: v20210325preview
+    name: PrivateLinkServicesForO365ManagementActivityAPI_PrivateEndpointConnection_Spec
+    property: SystemData
+    remove: true
+    because: set by Azure; should be marked readOnly
+  - group: m365securityandcompliance
+    version: v20210325preview
+    name: PrivateLinkServicesForSCCPowershell_Spec
+    property: SystemData
+    remove: true
+    because: set by Azure; should be marked readOnly
+  - group: m365securityandcompliance
+    version: v20210325preview
+    name: PrivateLinkServicesForSCCPowershell_PrivateEndpointConnection_Spec
+    property: SystemData
+    remove: true
+    because: set by Azure; should be marked readOnly
+groupModelConfiguration:
+  2021-03-25-preview:
+    PrivateLinkServicesForEDMUpload:
+      $exportAs: PrivateLinkServicesForEDMUpload
+      $supportedFrom: v0.1.0
+    PrivateLinkServicesForEDMUpload_PrivateEndpointConnection:
+      $exportAs: EDMUploadPrivateEndpointConnection # a plural is at most 63 characters
+      $supportedFrom: v0.1.0
+    PrivateLinkServicesForM365ComplianceCenter:
+      $exportAs: PrivateLinkServicesForM365ComplianceCenter
+      $supportedFrom: v0.1.0
+    PrivateLinkServicesForM365ComplianceCenter_PrivateEndpointConnection:
+      $exportAs: M365ComplianceCenterPrivateEndpointConnection # a plural is at most 63 characters
+      $supportedFrom: v0.1.0
+    PrivateLinkServicesForM365SecurityCenter:
+      $exportAs: PrivateLinkServicesForM365SecurityCenter
+      $supportedFrom: v0.1.0
+    PrivateLinkServicesForM365SecurityCenter_PrivateEndpointConnection:
+      $exportAs: M365SecurityCenterPrivateEndpointConnection # a plural is at most 63 characters
+      $supportedFrom: v0.1.0
+    PrivateLinkServicesForMIPPolicySync:
+      $exportAs: PrivateLinkServicesForMIPPolicySync
+      $supportedFrom: v0.1.0
+    PrivateLinkServicesForMIPPolicySync_PrivateEndpointConnection:
+      $exportAs: MIPPolicySyncPrivateEndpointConnection # a plural is at most 63 characters
+      $supportedFrom: v0.1.0
+    PrivateLinkServicesForO365ManagementActivityAPI:
+      $exportAs: PrivateLinkServicesForO365ManagementActivityAPI
+      $supportedFrom: v0.1.0
+    PrivateLinkServicesForO365ManagementActivityAPI_PrivateEndpointConnection:
+      $exportAs: O365ManagementActivityAPIPrivateEndpointConnection # a plural is at most 63 characters
+      $supportedFrom: v0.1.0
+    PrivateLinkServicesForSCCPowershell:
+      $exportAs: PrivateLinkServicesForSCCPowershell
+      $supportedFrom: v0.1.0
+    PrivateLinkServicesForSCCPowershell_PrivateEndpointConnection:
+      $exportAs: SCCPowershellPrivateEndpointConnection # a plural is at most 63 characters
+      $supportedFrom: v0.1.0
