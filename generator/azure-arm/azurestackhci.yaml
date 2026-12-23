@@ -41,6 +41,42 @@ typeTransformers:
     property: OwnershipVoucher
     remove: true
     because: a credential; not shown in the status
+  - group: azurestackhci
+    version: v20261001
+    name: Step
+    property: Steps
+    remove: true
+    because: a step nests itself, which a CRD's schema cannot say; the outer steps stay
+  - group: azurestackhci
+    version: v20261001
+    name: Step_STATUS
+    property: Steps
+    remove: true
+    because: a step nests itself, which a CRD's schema cannot say; the outer steps stay
+  - group: azurestackhci
+    version: v20261001
+    name: DeploymentStep_STATUS
+    property: Steps
+    remove: true
+    because: a step nests itself, which a CRD's schema cannot say; the outer steps stay
+  - group: azurestackhci
+    version: v20261001
+    name: DiskDeploymentStep_STATUS
+    property: Steps
+    remove: true
+    because: a step nests itself, which a CRD's schema cannot say; the outer steps stay
+  - group: azurestackhci
+    version: v20261001
+    name: NetworkAdapterDeploymentStep_STATUS
+    property: Steps
+    remove: true
+    because: a step nests itself, which a CRD's schema cannot say; the outer steps stay
+  - group: azurestackhci
+    version: v20261001
+    name: LifecycleStage_STATUS
+    property: SubStages
+    remove: true
+    because: a step nests itself, which a CRD's schema cannot say; the outer steps stay
 groupModelConfiguration:
   2026-10-01:
     Cluster:
