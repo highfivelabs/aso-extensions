@@ -1,0 +1,32 @@
+# Azure Quantum workspaces (Microsoft.Quantum, 2026-06-15-preview, the newest
+# version; no stable one). Azure Service Operator has none of it
+# (docs/plan.md f164). Owned by a
+# resource group.
+typeFilters:
+  - action: include
+    group: quantum
+    version: v20260615preview
+    because: the newest version with these resources, which no stable version has (docs/plan.md f164)
+  - action: prune
+    group: quantum
+    because: every other version is left alone
+typeTransformers:
+  - group: quantum
+    version: v20260615preview
+    name: Provider
+    property: ProvisioningState
+    remove: true
+    because: set by Azure
+groupModelConfiguration:
+  2026-06-15-preview:
+    Workspace:
+      $exportAs: Workspace
+      $supportedFrom: v0.1.0
+    Provider:
+      ProviderId:
+        $referenceType: simple # a name
+      ResourceUsageId:
+        $referenceType: simple # the provider's own
+    TargetQuotas:
+      TargetId:
+        $referenceType: simple # a name

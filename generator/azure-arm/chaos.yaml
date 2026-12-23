@@ -10,6 +10,10 @@
 typeFilters:
   - action: include
     group: chaos
+    version: v20240322preview
+    because: the newest version with these resources, which no stable version has (docs/plan.md f164)
+  - action: include
+    group: chaos
     version: v20250101
     because: the newest stable version of Microsoft.Chaos
   - action: prune
@@ -40,3 +44,8 @@ groupModelConfiguration:
     ChaosTargetQuerySelector:
       Id:
         $referenceType: simple # the selector's name in the experiment, which its actions give
+  2024-03-22-preview:
+    # Private access to Chaos Studio. Preview only (f164).
+    PrivateAccess:
+      $exportAs: PrivateAccess
+      $supportedFrom: v0.1.0

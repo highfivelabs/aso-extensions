@@ -9,6 +9,10 @@
 typeFilters:
   - action: include
     group: deviceupdate
+    version: v20261102preview
+    because: the newest version with these resources, which no stable version has (docs/plan.md f164)
+  - action: include
+    group: deviceupdate
     version: v20230701
     because: the newest stable version
   - action: prune
@@ -43,3 +47,8 @@ groupModelConfiguration:
     Encryption:
       UserAssignedIdentity:
         $referenceType: arm # the identity that reads the key
+  2026-11-02-preview:
+    # Device Update for the device registry. Preview only (f164).
+    UpdateInstance:
+      $exportAs: UpdateInstance
+      $supportedFrom: v0.1.0

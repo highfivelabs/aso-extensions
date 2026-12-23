@@ -8,6 +8,10 @@
 typeFilters:
   - action: include
     group: billing
+    version: v20201101preview
+    because: the newest version with these resources, which no stable version has (docs/plan.md f164)
+  - action: include
+    group: billing
     version: v20240401
     because: the newest stable version
   - action: prune
@@ -71,3 +75,12 @@ groupModelConfiguration:
     BillingAccounts_BillingProfiles_Customers_Policy:
       $exportAs: BillingAccountsBillingProfilesCustomersPolicy
       $supportedFrom: v0.1.0
+  2020-11-01-preview:
+    # A promotion for subscriptions. Preview only (f164). It has no DELETE:
+    # detach-on-delete.
+    Promotion:
+      $exportAs: Promotion
+      $supportedFrom: v0.1.0
+    PromotionCreateRequestProperties:
+      OrderId:
+        $referenceType: simple # the promotion order's

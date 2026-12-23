@@ -1,0 +1,19 @@
+# SharePoint document processing billed to a subscription (Microsoft.Syntex,
+# 2022-09-15-preview, the newest version; no stable one). Azure Service Operator has none of it
+# (docs/plan.md f164). Owned by a resource group.
+typeFilters:
+  - action: include
+    group: syntex
+    version: v20220915preview
+    because: the newest version with these resources, which no stable version has (docs/plan.md f164)
+  - action: prune
+    group: syntex
+    because: every other version is left alone
+groupModelConfiguration:
+  2022-09-15-preview:
+    DocumentProcessor:
+      $exportAs: DocumentProcessor
+      $supportedFrom: v0.1.0
+    DocumentProcessorProperties:
+      SpoTenantId:
+        $referenceType: simple # a SharePoint tenant

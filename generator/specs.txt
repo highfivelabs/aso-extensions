@@ -230,3 +230,11 @@ specification/azureintegrationspaces
 specification/platformvalidation
 specification/agricultureplatform
 specification/oep
+specification/managedoperations
+specification/portal
+specification/programenrollment
+specification/quantum
+specification/saas
+specification/syntex
+specification/verifiedid
+specification/computebulkactions

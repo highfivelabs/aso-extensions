@@ -5,6 +5,10 @@
 typeFilters:
   - action: include
     group: devhub
+    version: v20250301preview
+    because: the newest version with these resources, which no stable version has (docs/plan.md f164)
+  - action: include
+    group: devhub
     version: v20230801
     because: the newest stable version
   - action: prune
@@ -37,3 +41,11 @@ groupModelConfiguration:
     GitHubWorkflowProfile:
       AksResourceId:
         $referenceType: arm # ASO's ManagedCluster
+  2025-03-01-preview:
+    # Infrastructure templates in a GitHub repository. Preview only (f164).
+    IacProfile:
+      $exportAs: IacProfile
+      $supportedFrom: v0.1.0
+    IacTemplateProperties:
+      SourceResourceId:
+        $referenceType: arm # where the template comes from

@@ -1,0 +1,16 @@
+# The Azure portal's settings for a tenant (Microsoft.Portal,
+# 2025-04-01-preview, the newest version with them). Azure Service Operator has none of it
+# (docs/plan.md f164).
+typeFilters:
+  - action: include
+    group: portal
+    version: v20250401preview
+    because: the newest version with these resources, which no stable version has (docs/plan.md f164)
+  - action: prune
+    group: portal
+    because: every other version is left alone
+groupModelConfiguration:
+  2025-04-01-preview:
+    TenantConfiguration:
+      $exportAs: TenantConfiguration
+      $supportedFrom: v0.1.0

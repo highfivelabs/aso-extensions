@@ -25,6 +25,10 @@
 typeFilters:
   - action: include
     group: synapse
+    version: v20200401preview
+    because: the newest version with these resources, which no stable version has (docs/plan.md f164)
+  - action: include
+    group: synapse
     version: v20210601
     because: the newest stable version, ASO's own (v20210601)
   - action: prune
@@ -246,3 +250,8 @@ groupModelConfiguration:
         - name: RuleId
           type: string
           description: 'The vulnerability assessment rule in the ARM ID (such as VA2065); required, and fixed once set. <br> +kubebuilder:validation:MinLength=1 <br> +kubebuilder:validation:Pattern="^[^/?#%]+$"'
+  2020-04-01-preview:
+    # A workspace's SQL databases. Preview only (f164).
+    Workspaces_SqlDatabase:
+      $exportAs: WorkspacesSqlDatabase
+      $supportedFrom: v0.1.0

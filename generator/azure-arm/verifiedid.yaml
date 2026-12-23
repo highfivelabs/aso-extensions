@@ -1,0 +1,17 @@
+# Microsoft Entra Verified ID authorities billed to a subscription
+# (Microsoft.VerifiedId, 2024-01-26-preview, the newest version; no stable one).
+# Azure Service Operator has none of it
+# (docs/plan.md f164). Owned by a resource group.
+typeFilters:
+  - action: include
+    group: verifiedid
+    version: v20240126preview
+    because: the newest version with these resources, which no stable version has (docs/plan.md f164)
+  - action: prune
+    group: verifiedid
+    because: every other version is left alone
+groupModelConfiguration:
+  2024-01-26-preview:
+    Authority:
+      $exportAs: Authority
+      $supportedFrom: v0.1.0

@@ -4,6 +4,10 @@
 typeFilters:
   - action: include
     group: resourcegraph
+    version: v20260501preview
+    because: the newest version with these resources, which no stable version has (docs/plan.md f164)
+  - action: include
+    group: resourcegraph
     version: v20240401
     because: the newest stable version
   - action: prune
@@ -14,3 +18,33 @@ groupModelConfiguration:
     Query:
       $exportAs: Query
       $supportedFrom: v0.1.0
+  2026-05-01-preview:
+    # What a partner publishes to Resource Graph: an offering, its ontologies and
+    # query endpoints, and their activation in a region. Preview only (f164). None
+    # has a DELETE: detach-on-delete.
+    Offering:
+      $exportAs: Offering
+      $supportedFrom: v0.1.0
+    Offerings_Ontology:
+      $exportAs: OfferingsOntology
+      $supportedFrom: v0.1.0
+    Offerings_QueryEndpoint:
+      $exportAs: OfferingsQueryEndpoint
+      $supportedFrom: v0.1.0
+    Offerings_Ontologies_Locations_Activation:
+      $exportAs: OfferingsOntologiesActivation
+      $supportedFrom: v0.1.0
+      $operatorSpecProperties:
+        - name: Location
+          type: string
+          description: 'The region in the ARM ID; required, and fixed once set. <br> +kubebuilder:validation:MinLength=1 <br> +kubebuilder:validation:Pattern="^[^/?#%]+$"'
+    Offerings_QueryEndpoints_Locations_Activation:
+      $exportAs: OfferingsQueryEndpointsActivation
+      $supportedFrom: v0.1.0
+      $operatorSpecProperties:
+        - name: Location
+          type: string
+          description: 'The region in the ARM ID; required, and fixed once set. <br> +kubebuilder:validation:MinLength=1 <br> +kubebuilder:validation:Pattern="^[^/?#%]+$"'
+    OfferingProperties:
+      ServiceTreeId:
+        $referenceType: simple # the owning service's

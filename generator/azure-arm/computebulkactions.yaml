@@ -1,0 +1,21 @@
+# Virtual machines made in bulk (Microsoft.ComputeBulkActions,
+# 2026-02-01-preview, the newest version; no stable one). Azure Service Operator has none of it
+# (docs/plan.md f164).
+# Owned by a resource group; the location is part of its path.
+typeFilters:
+  - action: include
+    group: computebulkactions
+    version: v20260201preview
+    because: the newest version with these resources, which no stable version has (docs/plan.md f164)
+  - action: prune
+    group: computebulkactions
+    because: every other version is left alone
+groupModelConfiguration:
+  2026-02-01-preview:
+    Locations_LaunchBulkInstancesOperation:
+      $exportAs: LaunchBulkInstancesOperation
+      $supportedFrom: v0.1.0
+      $operatorSpecProperties:
+        - name: Location
+          type: string
+          description: 'The region in the ARM ID; required, and fixed once set. <br> +kubebuilder:validation:MinLength=1 <br> +kubebuilder:validation:Pattern="^[^/?#%]+$"'

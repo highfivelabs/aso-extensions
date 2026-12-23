@@ -57,3 +57,6 @@ staticSites/builds={operatorSpec.buildName}/databaseConnections
 staticSites/builds={operatorSpec.buildName}/linkedBackends
 staticSites/builds={operatorSpec.buildName}/userProvidedFunctionApps
 resourceProviders={operatorSpec.resourceProviderName}/locations={operatorSpec.location}/serviceLimits
+locations={operatorSpec.location}/launchBulkInstancesOperations
+offerings/ontologies/locations={operatorSpec.location}/activation
+offerings/queryEndpoints/locations={operatorSpec.location}/activation
