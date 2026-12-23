@@ -302,11 +302,17 @@ import (
 	sql_customizations "github.com/highfivelabs/aso-extensions/apis/arm/sql/customizations"
 	sql_v20250101 "github.com/highfivelabs/aso-extensions/apis/arm/sql/v20250101"
 	sql_v20250101s "github.com/highfivelabs/aso-extensions/apis/arm/sql/v20250101/storage"
+	sqlvirtualmachine_customizations "github.com/highfivelabs/aso-extensions/apis/arm/sqlvirtualmachine/customizations"
+	sqlvirtualmachine_v20231001 "github.com/highfivelabs/aso-extensions/apis/arm/sqlvirtualmachine/v20231001"
+	sqlvirtualmachine_v20231001s "github.com/highfivelabs/aso-extensions/apis/arm/sqlvirtualmachine/v20231001/storage"
 	storage_customizations "github.com/highfivelabs/aso-extensions/apis/arm/storage/customizations"
 	storage_v20260601 "github.com/highfivelabs/aso-extensions/apis/arm/storage/v20260601"
 	storage_v20260601s "github.com/highfivelabs/aso-extensions/apis/arm/storage/v20260601/storage"
 	storage_v20260901 "github.com/highfivelabs/aso-extensions/apis/arm/storage/v20260901"
 	storage_v20260901s "github.com/highfivelabs/aso-extensions/apis/arm/storage/v20260901/storage"
+	storagesync_customizations "github.com/highfivelabs/aso-extensions/apis/arm/storagesync/customizations"
+	storagesync_v20251201 "github.com/highfivelabs/aso-extensions/apis/arm/storagesync/v20251201"
+	storagesync_v20251201s "github.com/highfivelabs/aso-extensions/apis/arm/storagesync/v20251201/storage"
 	subscription_customizations "github.com/highfivelabs/aso-extensions/apis/arm/subscription/customizations"
 	subscription_v20211001 "github.com/highfivelabs/aso-extensions/apis/arm/subscription/v20211001"
 	subscription_v20211001s "github.com/highfivelabs/aso-extensions/apis/arm/subscription/v20211001/storage"
@@ -1545,6 +1551,7 @@ func getKnownStorageTypes() []*registration.StorageType {
 	})
 	result = append(result, &registration.StorageType{Obj: new(costmanagement_v20260601.ScheduledAction)})
 	result = append(result, &registration.StorageType{Obj: new(costmanagement_v20260601.Setting)})
+	result = append(result, &registration.StorageType{Obj: new(costmanagement_v20260601.View)})
 	result = append(result, &registration.StorageType{Obj: new(dashboard_v20250801.Dashboard)})
 	result = append(result, &registration.StorageType{
 		Obj: new(dashboard_v20250801.Grafana),
@@ -3491,6 +3498,7 @@ func getKnownStorageTypes() []*registration.StorageType {
 	result = append(result, &registration.StorageType{Obj: new(network_v20260301.NetworkVirtualAppliancesConnection)})
 	result = append(result, &registration.StorageType{Obj: new(network_v20260301.NetworkVirtualAppliancesInboundSecurityRule)})
 	result = append(result, &registration.StorageType{Obj: new(network_v20260301.NetworkVirtualAppliancesVirtualApplianceSite)})
+	result = append(result, &registration.StorageType{Obj: new(network_v20260301.NetworkWatchersConnectionAnalyzer)})
 	result = append(result, &registration.StorageType{Obj: new(network_v20260301.NetworkWatchersConnectionMonitor)})
 	result = append(result, &registration.StorageType{Obj: new(network_v20260301.NetworkWatchersPacketCapture)})
 	result = append(result, &registration.StorageType{Obj: new(network_v20260301.P2sVpnGateway)})
@@ -4176,6 +4184,75 @@ func getKnownStorageTypes() []*registration.StorageType {
 	result = append(result, &registration.StorageType{Obj: new(sql_v20250101.ServersSqlVulnerabilityAssessment)})
 	result = append(result, &registration.StorageType{Obj: new(sql_v20250101.ServersSqlVulnerabilityAssessmentsBaseline)})
 	result = append(result, &registration.StorageType{Obj: new(sql_v20250101.ServersSqlVulnerabilityAssessmentsBaselinesRule)})
+	result = append(result, &registration.StorageType{
+		Obj: new(sqlvirtualmachine_v20231001.SqlVirtualMachine),
+		Indexes: []registration.Index{
+			{
+				Key:  ".spec.wsfcDomainCredentials.clusterBootstrapAccountPassword",
+				Func: indexSqlvirtualmachineSqlVirtualMachineClusterBootstrapAccountPassword,
+			},
+			{
+				Key:  ".spec.wsfcDomainCredentials.clusterOperatorAccountPassword",
+				Func: indexSqlvirtualmachineSqlVirtualMachineClusterOperatorAccountPassword,
+			},
+			{
+				Key:  ".spec.autoBackupSettings.password",
+				Func: indexSqlvirtualmachineSqlVirtualMachinePassword,
+			},
+			{
+				Key:  ".spec.keyVaultCredentialSettings.servicePrincipalSecret",
+				Func: indexSqlvirtualmachineSqlVirtualMachineServicePrincipalSecret,
+			},
+			{
+				Key:  ".spec.serverConfigurationsManagementSettings.sqlConnectivityUpdateSettings.sqlAuthUpdatePassword",
+				Func: indexSqlvirtualmachineSqlVirtualMachineSqlAuthUpdatePassword,
+			},
+			{
+				Key:  ".spec.wsfcDomainCredentials.sqlServiceAccountPassword",
+				Func: indexSqlvirtualmachineSqlVirtualMachineSqlServiceAccountPassword,
+			},
+			{
+				Key:  ".spec.autoBackupSettings.storageAccessKey",
+				Func: indexSqlvirtualmachineSqlVirtualMachineStorageAccessKey,
+			},
+		},
+		Watches: []registration.Watch{
+			{
+				Type: &v1.Secret{},
+				MakeEventHandler: watchSecretsFactory(
+					[]string{
+						".spec.autoBackupSettings.password",
+						".spec.autoBackupSettings.storageAccessKey",
+						".spec.keyVaultCredentialSettings.servicePrincipalSecret",
+						".spec.serverConfigurationsManagementSettings.sqlConnectivityUpdateSettings.sqlAuthUpdatePassword",
+						".spec.wsfcDomainCredentials.clusterBootstrapAccountPassword",
+						".spec.wsfcDomainCredentials.clusterOperatorAccountPassword",
+						".spec.wsfcDomainCredentials.sqlServiceAccountPassword",
+					},
+					&sqlvirtualmachine_v20231001.SqlVirtualMachineList{}),
+			},
+		},
+	})
+	result = append(result, &registration.StorageType{
+		Obj: new(sqlvirtualmachine_v20231001.SqlVirtualMachineGroup),
+		Indexes: []registration.Index{
+			{
+				Key:  ".spec.wsfcDomainProfile.storageAccountPrimaryKey",
+				Func: indexSqlvirtualmachineSqlVirtualMachineGroupStorageAccountPrimaryKey,
+			},
+		},
+		Watches: []registration.Watch{
+			{
+				Type: &v1.Secret{},
+				MakeEventHandler: watchSecretsFactory(
+					[]string{
+						".spec.wsfcDomainProfile.storageAccountPrimaryKey",
+					},
+					&sqlvirtualmachine_v20231001.SqlVirtualMachineGroupList{}),
+			},
+		},
+	})
+	result = append(result, &registration.StorageType{Obj: new(sqlvirtualmachine_v20231001.SqlVirtualMachineGroupsAvailabilityGroupListener)})
 	result = append(result, &registration.StorageType{Obj: new(storage_v20260601.ContextCache)})
 	result = append(result, &registration.StorageType{Obj: new(storage_v20260601.ContextCachesContextCacheContainer)})
 	result = append(result, &registration.StorageType{Obj: new(storage_v20260601.StorageAccountsAdvancedPlatformMetric)})
@@ -4236,6 +4313,11 @@ func getKnownStorageTypes() []*registration.StorageType {
 			},
 		},
 	})
+	result = append(result, &registration.StorageType{Obj: new(storagesync_v20251201.StorageSyncService)})
+	result = append(result, &registration.StorageType{Obj: new(storagesync_v20251201.StorageSyncServicesPrivateEndpointConnection)})
+	result = append(result, &registration.StorageType{Obj: new(storagesync_v20251201.StorageSyncServicesSyncGroup)})
+	result = append(result, &registration.StorageType{Obj: new(storagesync_v20251201.StorageSyncServicesSyncGroupsCloudEndpoint)})
+	result = append(result, &registration.StorageType{Obj: new(storagesync_v20251201.StorageSyncServicesSyncGroupsServerEndpoint)})
 	result = append(result, &registration.StorageType{Obj: new(subscription_v20211001.SubscriptionTenantPolicy)})
 	result = append(result, &registration.StorageType{Obj: new(synapse_v20210601.PrivateLinkHub)})
 	result = append(result, &registration.StorageType{
@@ -5374,13 +5456,15 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(costmanagement_v20260601.Budget)},
 		&registration.KnownType{Obj: new(costmanagement_v20260601.Export)},
 		&registration.KnownType{Obj: new(costmanagement_v20260601.ScheduledAction)},
-		&registration.KnownType{Obj: new(costmanagement_v20260601.Setting)})
+		&registration.KnownType{Obj: new(costmanagement_v20260601.Setting)},
+		&registration.KnownType{Obj: new(costmanagement_v20260601.View)})
 	result = append(
 		result,
 		&registration.KnownType{Obj: new(costmanagement_v20260601s.Budget)},
 		&registration.KnownType{Obj: new(costmanagement_v20260601s.Export)},
 		&registration.KnownType{Obj: new(costmanagement_v20260601s.ScheduledAction)},
-		&registration.KnownType{Obj: new(costmanagement_v20260601s.Setting)})
+		&registration.KnownType{Obj: new(costmanagement_v20260601s.Setting)},
+		&registration.KnownType{Obj: new(costmanagement_v20260601s.View)})
 	result = append(
 		result,
 		&registration.KnownType{Obj: new(dashboard_v20250801.Dashboard)},
@@ -6073,6 +6157,7 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(network_v20260301.NetworkVirtualAppliancesConnection)},
 		&registration.KnownType{Obj: new(network_v20260301.NetworkVirtualAppliancesInboundSecurityRule)},
 		&registration.KnownType{Obj: new(network_v20260301.NetworkVirtualAppliancesVirtualApplianceSite)},
+		&registration.KnownType{Obj: new(network_v20260301.NetworkWatchersConnectionAnalyzer)},
 		&registration.KnownType{Obj: new(network_v20260301.NetworkWatchersConnectionMonitor)},
 		&registration.KnownType{Obj: new(network_v20260301.NetworkWatchersPacketCapture)},
 		&registration.KnownType{Obj: new(network_v20260301.P2sVpnGateway)},
@@ -6148,6 +6233,7 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(network_v20260301s.NetworkVirtualAppliancesConnection)},
 		&registration.KnownType{Obj: new(network_v20260301s.NetworkVirtualAppliancesInboundSecurityRule)},
 		&registration.KnownType{Obj: new(network_v20260301s.NetworkVirtualAppliancesVirtualApplianceSite)},
+		&registration.KnownType{Obj: new(network_v20260301s.NetworkWatchersConnectionAnalyzer)},
 		&registration.KnownType{Obj: new(network_v20260301s.NetworkWatchersConnectionMonitor)},
 		&registration.KnownType{Obj: new(network_v20260301s.NetworkWatchersPacketCapture)},
 		&registration.KnownType{Obj: new(network_v20260301s.P2sVpnGateway)},
@@ -6573,6 +6659,16 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(sql_v20250101s.ServersSqlVulnerabilityAssessmentsBaselinesRule)})
 	result = append(
 		result,
+		&registration.KnownType{Obj: new(sqlvirtualmachine_v20231001.SqlVirtualMachine)},
+		&registration.KnownType{Obj: new(sqlvirtualmachine_v20231001.SqlVirtualMachineGroup)},
+		&registration.KnownType{Obj: new(sqlvirtualmachine_v20231001.SqlVirtualMachineGroupsAvailabilityGroupListener)})
+	result = append(
+		result,
+		&registration.KnownType{Obj: new(sqlvirtualmachine_v20231001s.SqlVirtualMachine)},
+		&registration.KnownType{Obj: new(sqlvirtualmachine_v20231001s.SqlVirtualMachineGroup)},
+		&registration.KnownType{Obj: new(sqlvirtualmachine_v20231001s.SqlVirtualMachineGroupsAvailabilityGroupListener)})
+	result = append(
+		result,
 		&registration.KnownType{Obj: new(storage_v20260601.ContextCache)},
 		&registration.KnownType{Obj: new(storage_v20260601.ContextCachesContextCacheContainer)},
 		&registration.KnownType{Obj: new(storage_v20260601.StorageAccountsAdvancedPlatformMetric)},
@@ -6599,6 +6695,20 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(storage_v20260601s.StorageAccountsStorageTaskAssignment)})
 	result = append(result, &registration.KnownType{Obj: new(storage_v20260901.StorageAccountsBlobAccessPointConfiguration)})
 	result = append(result, &registration.KnownType{Obj: new(storage_v20260901s.StorageAccountsBlobAccessPointConfiguration)})
+	result = append(
+		result,
+		&registration.KnownType{Obj: new(storagesync_v20251201.StorageSyncService)},
+		&registration.KnownType{Obj: new(storagesync_v20251201.StorageSyncServicesPrivateEndpointConnection)},
+		&registration.KnownType{Obj: new(storagesync_v20251201.StorageSyncServicesSyncGroup)},
+		&registration.KnownType{Obj: new(storagesync_v20251201.StorageSyncServicesSyncGroupsCloudEndpoint)},
+		&registration.KnownType{Obj: new(storagesync_v20251201.StorageSyncServicesSyncGroupsServerEndpoint)})
+	result = append(
+		result,
+		&registration.KnownType{Obj: new(storagesync_v20251201s.StorageSyncService)},
+		&registration.KnownType{Obj: new(storagesync_v20251201s.StorageSyncServicesPrivateEndpointConnection)},
+		&registration.KnownType{Obj: new(storagesync_v20251201s.StorageSyncServicesSyncGroup)},
+		&registration.KnownType{Obj: new(storagesync_v20251201s.StorageSyncServicesSyncGroupsCloudEndpoint)},
+		&registration.KnownType{Obj: new(storagesync_v20251201s.StorageSyncServicesSyncGroupsServerEndpoint)})
 	result = append(result, &registration.KnownType{Obj: new(subscription_v20211001.SubscriptionTenantPolicy)})
 	result = append(result, &registration.KnownType{Obj: new(subscription_v20211001s.SubscriptionTenantPolicy)})
 	result = append(
@@ -7018,10 +7128,14 @@ func createScheme() *runtime.Scheme {
 	_ = signalrservice_v20240301s.AddToScheme(scheme)
 	_ = sql_v20250101.AddToScheme(scheme)
 	_ = sql_v20250101s.AddToScheme(scheme)
+	_ = sqlvirtualmachine_v20231001.AddToScheme(scheme)
+	_ = sqlvirtualmachine_v20231001s.AddToScheme(scheme)
 	_ = storage_v20260601.AddToScheme(scheme)
 	_ = storage_v20260601s.AddToScheme(scheme)
 	_ = storage_v20260901.AddToScheme(scheme)
 	_ = storage_v20260901s.AddToScheme(scheme)
+	_ = storagesync_v20251201.AddToScheme(scheme)
+	_ = storagesync_v20251201s.AddToScheme(scheme)
 	_ = subscription_v20211001.AddToScheme(scheme)
 	_ = subscription_v20211001s.AddToScheme(scheme)
 	_ = synapse_v20210601.AddToScheme(scheme)
@@ -7220,6 +7334,7 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &costmanagement_customizations.ExportExtension{})
 	result = append(result, &costmanagement_customizations.ScheduledActionExtension{})
 	result = append(result, &costmanagement_customizations.SettingExtension{})
+	result = append(result, &costmanagement_customizations.ViewExtension{})
 	result = append(result, &dashboard_customizations.DashboardExtension{})
 	result = append(result, &dashboard_customizations.GrafanaExtension{})
 	result = append(result, &dashboard_customizations.GrafanaIntegrationFabricExtension{})
@@ -7551,6 +7666,7 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &network_customizations.NetworkVirtualAppliancesConnectionExtension{})
 	result = append(result, &network_customizations.NetworkVirtualAppliancesInboundSecurityRuleExtension{})
 	result = append(result, &network_customizations.NetworkVirtualAppliancesVirtualApplianceSiteExtension{})
+	result = append(result, &network_customizations.NetworkWatchersConnectionAnalyzerExtension{})
 	result = append(result, &network_customizations.NetworkWatchersConnectionMonitorExtension{})
 	result = append(result, &network_customizations.NetworkWatchersPacketCaptureExtension{})
 	result = append(result, &network_customizations.P2sVpnGatewayExtension{})
@@ -7760,6 +7876,9 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &sql_customizations.ServersSqlVulnerabilityAssessmentExtension{})
 	result = append(result, &sql_customizations.ServersSqlVulnerabilityAssessmentsBaselineExtension{})
 	result = append(result, &sql_customizations.ServersSqlVulnerabilityAssessmentsBaselinesRuleExtension{})
+	result = append(result, &sqlvirtualmachine_customizations.SqlVirtualMachineExtension{})
+	result = append(result, &sqlvirtualmachine_customizations.SqlVirtualMachineGroupExtension{})
+	result = append(result, &sqlvirtualmachine_customizations.SqlVirtualMachineGroupsAvailabilityGroupListenerExtension{})
 	result = append(result, &storage_customizations.ContextCacheExtension{})
 	result = append(result, &storage_customizations.ContextCachesContextCacheContainerExtension{})
 	result = append(result, &storage_customizations.StorageAccountsAdvancedPlatformMetricExtension{})
@@ -7772,6 +7891,11 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &storage_customizations.StorageAccountsObjectReplicationPolicyExtension{})
 	result = append(result, &storage_customizations.StorageAccountsPrivateEndpointConnectionExtension{})
 	result = append(result, &storage_customizations.StorageAccountsStorageTaskAssignmentExtension{})
+	result = append(result, &storagesync_customizations.StorageSyncServiceExtension{})
+	result = append(result, &storagesync_customizations.StorageSyncServicesPrivateEndpointConnectionExtension{})
+	result = append(result, &storagesync_customizations.StorageSyncServicesSyncGroupExtension{})
+	result = append(result, &storagesync_customizations.StorageSyncServicesSyncGroupsCloudEndpointExtension{})
+	result = append(result, &storagesync_customizations.StorageSyncServicesSyncGroupsServerEndpointExtension{})
 	result = append(result, &subscription_customizations.SubscriptionTenantPolicyExtension{})
 	result = append(result, &synapse_customizations.PrivateLinkHubExtension{})
 	result = append(result, &synapse_customizations.WorkspacesAdministratorExtension{})
@@ -13631,6 +13755,129 @@ func indexSqlServersJobAgentsCredentialPassword(rawObj client.Object) []string {
 		return nil
 	}
 	return obj.Spec.Password.Index()
+}
+
+// indexSqlvirtualmachineSqlVirtualMachineClusterBootstrapAccountPassword an index function for sqlvirtualmachine_v20231001.SqlVirtualMachine .spec.wsfcDomainCredentials.clusterBootstrapAccountPassword
+func indexSqlvirtualmachineSqlVirtualMachineClusterBootstrapAccountPassword(rawObj client.Object) []string {
+	obj, ok := rawObj.(*sqlvirtualmachine_v20231001.SqlVirtualMachine)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.WsfcDomainCredentials == nil {
+		return nil
+	}
+	if obj.Spec.WsfcDomainCredentials.ClusterBootstrapAccountPassword == nil {
+		return nil
+	}
+	return obj.Spec.WsfcDomainCredentials.ClusterBootstrapAccountPassword.Index()
+}
+
+// indexSqlvirtualmachineSqlVirtualMachineClusterOperatorAccountPassword an index function for sqlvirtualmachine_v20231001.SqlVirtualMachine .spec.wsfcDomainCredentials.clusterOperatorAccountPassword
+func indexSqlvirtualmachineSqlVirtualMachineClusterOperatorAccountPassword(rawObj client.Object) []string {
+	obj, ok := rawObj.(*sqlvirtualmachine_v20231001.SqlVirtualMachine)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.WsfcDomainCredentials == nil {
+		return nil
+	}
+	if obj.Spec.WsfcDomainCredentials.ClusterOperatorAccountPassword == nil {
+		return nil
+	}
+	return obj.Spec.WsfcDomainCredentials.ClusterOperatorAccountPassword.Index()
+}
+
+// indexSqlvirtualmachineSqlVirtualMachineGroupStorageAccountPrimaryKey an index function for sqlvirtualmachine_v20231001.SqlVirtualMachineGroup .spec.wsfcDomainProfile.storageAccountPrimaryKey
+func indexSqlvirtualmachineSqlVirtualMachineGroupStorageAccountPrimaryKey(rawObj client.Object) []string {
+	obj, ok := rawObj.(*sqlvirtualmachine_v20231001.SqlVirtualMachineGroup)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.WsfcDomainProfile == nil {
+		return nil
+	}
+	if obj.Spec.WsfcDomainProfile.StorageAccountPrimaryKey == nil {
+		return nil
+	}
+	return obj.Spec.WsfcDomainProfile.StorageAccountPrimaryKey.Index()
+}
+
+// indexSqlvirtualmachineSqlVirtualMachinePassword an index function for sqlvirtualmachine_v20231001.SqlVirtualMachine .spec.autoBackupSettings.password
+func indexSqlvirtualmachineSqlVirtualMachinePassword(rawObj client.Object) []string {
+	obj, ok := rawObj.(*sqlvirtualmachine_v20231001.SqlVirtualMachine)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.AutoBackupSettings == nil {
+		return nil
+	}
+	if obj.Spec.AutoBackupSettings.Password == nil {
+		return nil
+	}
+	return obj.Spec.AutoBackupSettings.Password.Index()
+}
+
+// indexSqlvirtualmachineSqlVirtualMachineServicePrincipalSecret an index function for sqlvirtualmachine_v20231001.SqlVirtualMachine .spec.keyVaultCredentialSettings.servicePrincipalSecret
+func indexSqlvirtualmachineSqlVirtualMachineServicePrincipalSecret(rawObj client.Object) []string {
+	obj, ok := rawObj.(*sqlvirtualmachine_v20231001.SqlVirtualMachine)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.KeyVaultCredentialSettings == nil {
+		return nil
+	}
+	if obj.Spec.KeyVaultCredentialSettings.ServicePrincipalSecret == nil {
+		return nil
+	}
+	return obj.Spec.KeyVaultCredentialSettings.ServicePrincipalSecret.Index()
+}
+
+// indexSqlvirtualmachineSqlVirtualMachineSqlAuthUpdatePassword an index function for sqlvirtualmachine_v20231001.SqlVirtualMachine .spec.serverConfigurationsManagementSettings.sqlConnectivityUpdateSettings.sqlAuthUpdatePassword
+func indexSqlvirtualmachineSqlVirtualMachineSqlAuthUpdatePassword(rawObj client.Object) []string {
+	obj, ok := rawObj.(*sqlvirtualmachine_v20231001.SqlVirtualMachine)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.ServerConfigurationsManagementSettings == nil {
+		return nil
+	}
+	if obj.Spec.ServerConfigurationsManagementSettings.SqlConnectivityUpdateSettings == nil {
+		return nil
+	}
+	if obj.Spec.ServerConfigurationsManagementSettings.SqlConnectivityUpdateSettings.SqlAuthUpdatePassword == nil {
+		return nil
+	}
+	return obj.Spec.ServerConfigurationsManagementSettings.SqlConnectivityUpdateSettings.SqlAuthUpdatePassword.Index()
+}
+
+// indexSqlvirtualmachineSqlVirtualMachineSqlServiceAccountPassword an index function for sqlvirtualmachine_v20231001.SqlVirtualMachine .spec.wsfcDomainCredentials.sqlServiceAccountPassword
+func indexSqlvirtualmachineSqlVirtualMachineSqlServiceAccountPassword(rawObj client.Object) []string {
+	obj, ok := rawObj.(*sqlvirtualmachine_v20231001.SqlVirtualMachine)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.WsfcDomainCredentials == nil {
+		return nil
+	}
+	if obj.Spec.WsfcDomainCredentials.SqlServiceAccountPassword == nil {
+		return nil
+	}
+	return obj.Spec.WsfcDomainCredentials.SqlServiceAccountPassword.Index()
+}
+
+// indexSqlvirtualmachineSqlVirtualMachineStorageAccessKey an index function for sqlvirtualmachine_v20231001.SqlVirtualMachine .spec.autoBackupSettings.storageAccessKey
+func indexSqlvirtualmachineSqlVirtualMachineStorageAccessKey(rawObj client.Object) []string {
+	obj, ok := rawObj.(*sqlvirtualmachine_v20231001.SqlVirtualMachine)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.AutoBackupSettings == nil {
+		return nil
+	}
+	if obj.Spec.AutoBackupSettings.StorageAccessKey == nil {
+		return nil
+	}
+	return obj.Spec.AutoBackupSettings.StorageAccessKey.Index()
 }
 
 // indexStorageStorageAccountsBlobAccessPointConfigurationAzureNetAppFilesSecretAccessKey an index function for storage_v20260901.StorageAccountsBlobAccessPointConfiguration .spec.properties.source.azureNetAppFiles.auth.accessKey.secretAccessKey

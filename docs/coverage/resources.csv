@@ -745,7 +745,7 @@ Microsoft.CostManagement,Microsoft.CostManagement/exports,28,,0,costmanagement.a
 Microsoft.CostManagement,Microsoft.CostManagement/markupRules,6,,0,,0,6,false,spec_api=2026-06-01,6,0,0,6
 Microsoft.CostManagement,Microsoft.CostManagement/scheduledActions,20,,0,costmanagement.azure.hfl.dev/ScheduledAction,20,0,false,spec_api=2026-06-01; ours_api=2026-06-01,20,0,20,0
 Microsoft.CostManagement,Microsoft.CostManagement/settings,2,,0,costmanagement.azure.hfl.dev/Setting,2,0,false,spec_api=2026-06-01; ours_api=2026-06-01,2,0,2,0
-Microsoft.CostManagement,Microsoft.CostManagement/views,34,,0,,0,34,false,spec_api=2026-06-01,34,0,0,34
+Microsoft.CostManagement,Microsoft.CostManagement/views,34,,0,costmanagement.azure.hfl.dev/View,34,0,false,spec_api=2026-06-01; ours_api=2026-06-01,34,0,34,0
 Microsoft.CustomerInsights,Microsoft.CustomerInsights/hubs,6,,0,,0,6,false,spec_api=2017-04-26,6,0,0,6
 Microsoft.CustomerInsights,Microsoft.CustomerInsights/hubs/authorizationPolicies,3,,0,,0,3,false,spec_api=2017-04-26,3,0,0,3
 Microsoft.CustomerInsights,Microsoft.CustomerInsights/hubs/connectors,6,,0,,0,6,false,spec_api=2017-04-26,6,0,0,6
@@ -1637,7 +1637,7 @@ Microsoft.Network,Microsoft.Network/networkVirtualAppliances/inboundSecurityRule
 Microsoft.Network,Microsoft.Network/networkVirtualAppliances/networkVirtualApplianceConnections,15,,0,network.azure.hfl.dev/NetworkVirtualAppliancesConnection,15,0,false,spec_api=2026-03-01; ours_api=2026-03-01,5,0,5,0
 Microsoft.Network,Microsoft.Network/networkVirtualAppliances/virtualApplianceSites,4,,0,network.azure.hfl.dev/NetworkVirtualAppliancesVirtualApplianceSite,4,0,false,spec_api=2026-03-01; ours_api=2026-03-01,4,0,4,0
 Microsoft.Network,Microsoft.Network/networkWatchers,3,network.azure.com/NetworkWatcher,2,,0,1,false,spec_api=2026-03-01; official_api=2024-10-01; official-api-differs-from-spec,3,2,0,1
-Microsoft.Network,Microsoft.Network/networkWatchers/connectionAnalyzers,23,,0,,0,23,false,spec_api=2026-03-01,23,0,0,23
+Microsoft.Network,Microsoft.Network/networkWatchers/connectionAnalyzers,23,,0,network.azure.hfl.dev/NetworkWatchersConnectionAnalyzer,23,0,false,spec_api=2026-03-01; ours_api=2026-03-01,23,0,23,0
 Microsoft.Network,Microsoft.Network/networkWatchers/connectionMonitors,46,,0,network.azure.hfl.dev/NetworkWatchersConnectionMonitor,46,0,false,spec_api=2026-03-01; ours_api=2026-03-01,46,0,46,0
 Microsoft.Network,Microsoft.Network/networkWatchers/flowLogs,18,network.azure.com/NetworkWatchersFlowLog,16,,0,2,false,spec_api=2026-03-01; official_api=2024-10-01; official-api-differs-from-spec,18,16,0,2
 Microsoft.Network,Microsoft.Network/networkWatchers/packetCaptures,20,,0,network.azure.hfl.dev/NetworkWatchersPacketCapture,20,0,false,spec_api=2026-03-01; ours_api=2026-03-01,20,0,20,0
@@ -2152,9 +2152,9 @@ Microsoft.Sql,Microsoft.Sql/servers/syncAgents,1,,0,,0,1,false,spec_api=2025-01-
 Microsoft.Sql,Microsoft.Sql/servers/virtualNetworkRules,2,sql.azure.com/ServersVirtualNetworkRule,2,,0,0,false,spec_api=2025-01-01; official_api=2025-01-01,2,2,0,0
 Microsoft.Sql,Microsoft.Sql/servers/vulnerabilityAssessments,6,sql.azure.com/ServersVulnerabilityAssessment,6,,0,0,false,spec_api=2025-01-01; official_api=2025-01-01,6,6,0,0
 Microsoft.Sql,Microsoft.Sql/virtualClusters,3,,0,,0,3,false,spec_api=2025-01-01,3,0,0,3
-Microsoft.SqlVirtualMachine,Microsoft.SqlVirtualMachine/sqlVirtualMachineGroups,14,,0,,0,14,false,spec_api=2023-10-01,14,0,0,14
-Microsoft.SqlVirtualMachine,Microsoft.SqlVirtualMachine/sqlVirtualMachineGroups/availabilityGroupListeners,17,,0,,0,17,false,spec_api=2023-10-01,17,0,0,17
-Microsoft.SqlVirtualMachine,Microsoft.SqlVirtualMachine/sqlVirtualMachines,85,,0,,0,85,false,spec_api=2023-10-01,85,0,0,85
+Microsoft.SqlVirtualMachine,Microsoft.SqlVirtualMachine/sqlVirtualMachineGroups,14,,0,sqlvirtualmachine.azure.hfl.dev/SqlVirtualMachineGroup,14,0,false,spec_api=2023-10-01; ours_api=2023-10-01,14,0,14,0
+Microsoft.SqlVirtualMachine,Microsoft.SqlVirtualMachine/sqlVirtualMachineGroups/availabilityGroupListeners,17,,0,sqlvirtualmachine.azure.hfl.dev/SqlVirtualMachineGroupsAvailabilityGroupListener,17,0,false,spec_api=2023-10-01; ours_api=2023-10-01,17,0,17,0
+Microsoft.SqlVirtualMachine,Microsoft.SqlVirtualMachine/sqlVirtualMachines,85,,0,sqlvirtualmachine.azure.hfl.dev/SqlVirtualMachine,85,0,false,spec_api=2023-10-01; ours_api=2023-10-01,85,0,85,0
 Microsoft.StandbyPool,Microsoft.StandbyPool/standbyContainerGroupPools,9,,0,,0,9,false,spec_api=2026-04-01,9,0,0,9
 Microsoft.StandbyPool,Microsoft.StandbyPool/standbyVirtualMachinePools,11,,0,,0,11,false,spec_api=2026-04-01,11,0,0,11
 Microsoft.Storage,Microsoft.Storage/contextCaches,12,,0,storage.azure.hfl.dev/ContextCache,11,1,false,spec_api=2026-09-01; ours_api=2026-06-01; ours-api-differs-from-spec,12,0,11,1
@@ -2199,12 +2199,12 @@ Microsoft.StorageMover,Microsoft.StorageMover/storageMovers/projects,1,,0,,0,1,f
 Microsoft.StorageMover,Microsoft.StorageMover/storageMovers/projects/jobDefinitions,27,,0,,0,27,false,spec_api=2026-05-01,27,0,0,27
 Microsoft.StoragePool,Microsoft.StoragePool/diskPools,10,,0,,0,10,false,spec_api=2021-08-01,10,0,0,10
 Microsoft.StoragePool,Microsoft.StoragePool/diskPools/iscsiTargets,8,,0,,0,8,false,spec_api=2021-08-01,8,0,0,8
-Microsoft.StorageSync,Microsoft.StorageSync/storageSyncServices,6,,0,,0,6,false,spec_api=2025-12-01,6,0,0,6
-Microsoft.StorageSync,Microsoft.StorageSync/storageSyncServices/privateEndpointConnections,4,,0,,0,4,false,spec_api=2025-12-01,4,0,0,4
+Microsoft.StorageSync,Microsoft.StorageSync/storageSyncServices,6,,0,storagesync.azure.hfl.dev/StorageSyncService,6,0,false,spec_api=2025-12-01; ours_api=2025-12-01,6,0,6,0
+Microsoft.StorageSync,Microsoft.StorageSync/storageSyncServices/privateEndpointConnections,4,,0,storagesync.azure.hfl.dev/StorageSyncServicesPrivateEndpointConnection,3,1,false,spec_api=2025-12-01; ours_api=2025-12-01,4,0,3,1
 Microsoft.StorageSync,Microsoft.StorageSync/storageSyncServices/registeredServers,11,,0,,0,11,false,spec_api=2025-12-01,11,0,0,11
-Microsoft.StorageSync,Microsoft.StorageSync/storageSyncServices/syncGroups,1,,0,,0,1,false,spec_api=2025-12-01,1,0,0,1
-Microsoft.StorageSync,Microsoft.StorageSync/storageSyncServices/syncGroups/cloudEndpoints,5,,0,,0,5,false,spec_api=2025-12-01,5,0,0,5
-Microsoft.StorageSync,Microsoft.StorageSync/storageSyncServices/syncGroups/serverEndpoints,11,,0,,0,11,false,spec_api=2025-12-01,11,0,0,11
+Microsoft.StorageSync,Microsoft.StorageSync/storageSyncServices/syncGroups,1,,0,storagesync.azure.hfl.dev/StorageSyncServicesSyncGroup,0,1,false,spec_api=2025-12-01; ours_api=2025-12-01,1,0,0,1
+Microsoft.StorageSync,Microsoft.StorageSync/storageSyncServices/syncGroups/cloudEndpoints,5,,0,storagesync.azure.hfl.dev/StorageSyncServicesSyncGroupsCloudEndpoint,5,0,false,spec_api=2025-12-01; ours_api=2025-12-01,5,0,5,0
+Microsoft.StorageSync,Microsoft.StorageSync/storageSyncServices/syncGroups/serverEndpoints,11,,0,storagesync.azure.hfl.dev/StorageSyncServicesSyncGroupsServerEndpoint,11,0,false,spec_api=2025-12-01; ours_api=2025-12-01,11,0,11,0
 Microsoft.StreamAnalytics,Microsoft.StreamAnalytics/clusters,5,,0,,0,5,false,spec_api=2020-03-01,5,0,0,5
 Microsoft.StreamAnalytics,Microsoft.StreamAnalytics/clusters/privateEndpoints,3,,0,,0,3,false,spec_api=2020-03-01,3,0,0,3
 Microsoft.StreamAnalytics,Microsoft.StreamAnalytics/streamingjobs,68,,0,,0,68,false,spec_api=2020-03-01; embedded-child=Microsoft.StreamAnalytics/streamingjobs/functions:15; embedded-child=Microsoft.StreamAnalytics/streamingjobs/inputs:16; embedded-child=Microsoft.StreamAnalytics/streamingjobs/outputs:15,22,0,0,22

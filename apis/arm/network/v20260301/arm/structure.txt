@@ -4709,6 +4709,155 @@ NetworkVirtualAppliancesVirtualApplianceSite_Spec: Object (2 properties)
             ├── Default: *bool
             └── Optimize: *bool
 
+NetworkWatchersConnectionAnalyzer_STATUS: Object (8 properties)
+├── Etag: *string
+├── Id: *string
+├── Location: *string
+├── Name: *string
+├── Properties: *Object (10 properties)
+│   ├── Destination: *Object (4 properties)
+│   │   ├── Address: *string
+│   │   ├── Port: *int
+│   │   ├── ResourceId: *string
+│   │   └── Type: *Enum (5 values)
+│   │       ├── "ApplicationGateway"
+│   │       ├── "BastionHost"
+│   │       ├── "ExternalAddress"
+│   │       ├── "VM"
+│   │       └── "VMSS"
+│   ├── DiagnosticOperations: Enum (5 values)[]
+│   │   ├── "ConnectivityCheck"
+│   │   ├── "ExpressRouteDiagnostic"
+│   │   ├── "NSG"
+│   │   ├── "NextHop"
+│   │   └── "PortScan"
+│   ├── DiagnosticOperationsSettings: *Object (2 properties)
+│   │   ├── ConnectivityCheckSettings: *Object (2 properties)
+│   │   │   ├── GeneratePath: *bool
+│   │   │   └── PreferredIPVersion: *Enum (2 values)
+│   │   │       ├── "IPv4"
+│   │   │       └── "IPv6"
+│   │   └── ExpressRouteDiagnosticsSettings: *Object (2 properties)
+│   │       ├── Bandwidth: *float64
+│   │       └── ErCircuitResourceId: *string
+│   ├── ExpiryInDays: *int
+│   ├── OutputSettings: *Object (1 property)
+│   │   └── StorageAccountSettings: *Object (2 properties)
+│   │       ├── Path: *string
+│   │       └── StorageAccountId: *string
+│   ├── ProtocolSettings: *Object (2 properties)
+│   │   ├── HttpConfiguration: *Object (3 properties)
+│   │   │   ├── Headers: Object (2 properties)[]
+│   │   │   │   ├── Name: *string
+│   │   │   │   └── Value: *string
+│   │   │   ├── Method: *Enum (1 value)
+│   │   │   │   └── "Get"
+│   │   │   └── ValidStatusCodes: int[]
+│   │   └── Protocol: *Enum (4 values)
+│   │       ├── "Http"
+│   │       ├── "Https"
+│   │       ├── "Icmp"
+│   │       └── "Tcp"
+│   ├── ProvisioningState: *Enum (6 values)
+│   │   ├── "Canceled"
+│   │   ├── "Creating"
+│   │   ├── "Deleting"
+│   │   ├── "Failed"
+│   │   ├── "Succeeded"
+│   │   └── "Updating"
+│   ├── RequestTime: *string
+│   ├── Source: *Object (4 properties)
+│   │   ├── Address: *string
+│   │   ├── Port: *int
+│   │   ├── ResourceId: *string
+│   │   └── Type: *Enum (5 values)
+│   │       ├── "ApplicationGateway"
+│   │       ├── "BastionHost"
+│   │       ├── "ExternalAddress"
+│   │       ├── "VM"
+│   │       └── "VMSS"
+│   └── Status: *Enum (4 values)
+│       ├── "Failed"
+│       ├── "NotStarted"
+│       ├── "Running"
+│       └── "Succeeded"
+├── SystemData: *Object (6 properties)
+│   ├── CreatedAt: *string
+│   ├── CreatedBy: *string
+│   ├── CreatedByType: *Enum (4 values)
+│   │   ├── "Application"
+│   │   ├── "Key"
+│   │   ├── "ManagedIdentity"
+│   │   └── "User"
+│   ├── LastModifiedAt: *string
+│   ├── LastModifiedBy: *string
+│   └── LastModifiedByType: *Enum (4 values)
+│       ├── "Application"
+│       ├── "Key"
+│       ├── "ManagedIdentity"
+│       └── "User"
+├── Tags: map[string]string
+└── Type: *string
+
+NetworkWatchersConnectionAnalyzer_Spec: Object (4 properties)
+├── Location: *string
+├── Name: string
+├── Properties: *Object (7 properties)
+│   ├── Destination: *Object (4 properties)
+│   │   ├── Address: *string
+│   │   ├── Port: *int
+│   │   ├── ResourceId: *string
+│   │   └── Type: *Enum (5 values)
+│   │       ├── "ApplicationGateway"
+│   │       ├── "BastionHost"
+│   │       ├── "ExternalAddress"
+│   │       ├── "VM"
+│   │       └── "VMSS"
+│   ├── DiagnosticOperations: Enum (5 values)[]
+│   │   ├── "ConnectivityCheck"
+│   │   ├── "ExpressRouteDiagnostic"
+│   │   ├── "NSG"
+│   │   ├── "NextHop"
+│   │   └── "PortScan"
+│   ├── DiagnosticOperationsSettings: *Object (2 properties)
+│   │   ├── ConnectivityCheckSettings: *Object (2 properties)
+│   │   │   ├── GeneratePath: *bool
+│   │   │   └── PreferredIPVersion: *Enum (2 values)
+│   │   │       ├── "IPv4"
+│   │   │       └── "IPv6"
+│   │   └── ExpressRouteDiagnosticsSettings: *Object (2 properties)
+│   │       ├── Bandwidth: *float64
+│   │       └── ErCircuitResourceId: *string
+│   ├── ExpiryInDays: *int
+│   ├── OutputSettings: *Object (1 property)
+│   │   └── StorageAccountSettings: *Object (2 properties)
+│   │       ├── Path: *string
+│   │       └── StorageAccountId: *string
+│   ├── ProtocolSettings: *Object (2 properties)
+│   │   ├── HttpConfiguration: *Object (3 properties)
+│   │   │   ├── Headers: Object (2 properties)[]
+│   │   │   │   ├── Name: *string
+│   │   │   │   └── Value: *string
+│   │   │   ├── Method: *Enum (1 value)
+│   │   │   │   └── "Get"
+│   │   │   └── ValidStatusCodes: int[]
+│   │   └── Protocol: *Enum (4 values)
+│   │       ├── "Http"
+│   │       ├── "Https"
+│   │       ├── "Icmp"
+│   │       └── "Tcp"
+│   └── Source: *Object (4 properties)
+│       ├── Address: *string
+│       ├── Port: *int
+│       ├── ResourceId: *string
+│       └── Type: *Enum (5 values)
+│           ├── "ApplicationGateway"
+│           ├── "BastionHost"
+│           ├── "ExternalAddress"
+│           ├── "VM"
+│           └── "VMSS"
+└── Tags: map[string]string
+
 NetworkWatchersConnectionMonitor_STATUS: Object (7 properties)
 ├── Etag: *string
 ├── Id: *string

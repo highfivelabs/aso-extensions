@@ -265,6 +265,13 @@
 | CommitProperties_STATUS                                                                                |           |           |           | v20260301 |
 | ConfigurationType                                                                                      |           |           |           | v20260301 |
 | ConfigurationType_STATUS                                                                               |           |           |           | v20260301 |
+| ConnectionAnalyzerEndpoint                                                                             |           |           |           | v20260301 |
+| ConnectionAnalyzerEndpointType                                                                         |           |           |           | v20260301 |
+| ConnectionAnalyzerEndpointType_STATUS                                                                  |           |           |           | v20260301 |
+| ConnectionAnalyzerEndpoint_STATUS                                                                      |           |           |           | v20260301 |
+| ConnectionAnalyzerProperties                                                                           |           |           |           | v20260301 |
+| ConnectionAnalyzerProperties_STATUS                                                                    |           |           |           | v20260301 |
+| ConnectionAnalyzerStatus_STATUS                                                                        |           |           |           | v20260301 |
 | ConnectionAuthenticationType                                                                           |           |           |           | v20260301 |
 | ConnectionAuthenticationType_STATUS                                                                    |           |           |           | v20260301 |
 | ConnectionMonitorDestination                                                                           |           |           |           | v20260301 |
@@ -310,6 +317,8 @@
 | ConnectionMonitorWorkspaceSettings_STATUS                                                              |           |           |           | v20260301 |
 | ConnectionPolicyProperties                                                                             |           |           |           | v20260301 |
 | ConnectionPolicyProperties_STATUS                                                                      |           |           |           | v20260301 |
+| ConnectivityCheckSettings                                                                              |           |           |           | v20260301 |
+| ConnectivityCheckSettings_STATUS                                                                       |           |           |           | v20260301 |
 | ConnectivityConfigurationProperties                                                                    |           |           |           | v20260301 |
 | ConnectivityConfigurationPropertiesConnectivityCapabilities                                            |           |           |           | v20260301 |
 | ConnectivityConfigurationPropertiesConnectivityCapabilities_ConnectedGroupAddressOverlap               |           |           |           | v20260301 |
@@ -394,6 +403,10 @@
 | DeviceProperties_STATUS                                                                                |           |           |           | v20260301 |
 | DhGroup                                                                                                |           |           |           | v20260301 |
 | DhGroup_STATUS                                                                                         |           |           |           | v20260301 |
+| DiagnosticOperation                                                                                    |           |           |           | v20260301 |
+| DiagnosticOperation_STATUS                                                                             |           |           |           | v20260301 |
+| DiagnosticOperationsSettings                                                                           |           |           |           | v20260301 |
+| DiagnosticOperationsSettings_STATUS                                                                    |           |           |           | v20260301 |
 | DisableBgpRoutePropagation                                                                             |           |           |           | v20260301 |
 | DisableBgpRoutePropagation_STATUS                                                                      |           |           |           | v20260301 |
 | DnsResolverDomainList                                                                                  |           |           | v20250501 |           |
@@ -477,6 +490,8 @@
 | ExpressRouteConnectionProperties                                                                       |           |           |           | v20260301 |
 | ExpressRouteConnectionProperties_STATUS                                                                |           |           |           | v20260301 |
 | ExpressRouteConnection_STATUS                                                                          |           |           |           | v20260301 |
+| ExpressRouteDiagnosticsSettings                                                                        |           |           |           | v20260301 |
+| ExpressRouteDiagnosticsSettings_STATUS                                                                 |           |           |           | v20260301 |
 | ExpressRouteGateway                                                                                    |           |           |           | v20260301 |
 | ExpressRouteGatewayProperties                                                                          |           |           |           | v20260301 |
 | ExpressRouteGatewayPropertiesAutoScaleConfiguration                                                    |           |           |           | v20260301 |
@@ -628,10 +643,14 @@
 | GroupConnectivity_STATUS                                                                               |           |           |           | v20260301 |
 | GroupMemberType                                                                                        |           |           |           | v20260301 |
 | GroupMemberType_STATUS                                                                                 |           |           |           | v20260301 |
+| HTTPConfiguration                                                                                      |           |           |           | v20260301 |
 | HTTPConfigurationMethod                                                                                |           |           |           | v20260301 |
 | HTTPConfigurationMethod_STATUS                                                                         |           |           |           | v20260301 |
+| HTTPConfiguration_STATUS                                                                               |           |           |           | v20260301 |
 | HTTPHeader                                                                                             |           |           |           | v20260301 |
 | HTTPHeader_STATUS                                                                                      |           |           |           | v20260301 |
+| HTTPMethod                                                                                             |           |           |           | v20260301 |
+| HTTPMethod_STATUS                                                                                      |           |           |           | v20260301 |
 | HeaderValueMatcher                                                                                     |           |           |           | v20260301 |
 | HeaderValueMatcher_STATUS                                                                              |           |           |           | v20260301 |
 | Hub                                                                                                    |           |           |           | v20260301 |
@@ -862,6 +881,9 @@
 | NetworkVirtualAppliancesVirtualApplianceSite                                                           |           |           |           | v20260301 |
 | NetworkVirtualAppliancesVirtualApplianceSite_STATUS                                                    |           |           |           | v20260301 |
 | NetworkVirtualAppliancesVirtualApplianceSite_Spec                                                      |           |           |           | v20260301 |
+| NetworkWatchersConnectionAnalyzer                                                                      |           |           |           | v20260301 |
+| NetworkWatchersConnectionAnalyzer_STATUS                                                               |           |           |           | v20260301 |
+| NetworkWatchersConnectionAnalyzer_Spec                                                                 |           |           |           | v20260301 |
 | NetworkWatchersConnectionMonitor                                                                       |           |           |           | v20260301 |
 | NetworkWatchersConnectionMonitor_STATUS                                                                |           |           |           | v20260301 |
 | NetworkWatchersConnectionMonitor_Spec                                                                  |           |           |           | v20260301 |
@@ -904,6 +926,8 @@
 | OpenapiActionType_STATUS                                                                               |           |           | v20250501 |           |
 | OpenapiSubResource                                                                                     |           |           | v20250501 |           |
 | OpenapiSubResource_STATUS                                                                              |           |           | v20250501 |           |
+| OutputSettings                                                                                         |           |           |           | v20260301 |
+| OutputSettings_STATUS                                                                                  |           |           |           | v20260301 |
 | OutputType                                                                                             |           |           |           | v20260301 |
 | OutputType_STATUS                                                                                      |           |           |           | v20260301 |
 | P2SConnectionConfiguration                                                                             |           |           |           | v20260301 |
@@ -945,6 +969,10 @@
 | PrivateDnsZonesSOARecord_Spec                                                                          |           | v20240601 |           |           |
 | PropagatedRouteTable                                                                                   |           |           |           | v20260301 |
 | PropagatedRouteTable_STATUS                                                                            |           |           |           | v20260301 |
+| Protocol                                                                                               |           |           |           | v20260301 |
+| ProtocolSettings                                                                                       |           |           |           | v20260301 |
+| ProtocolSettings_STATUS                                                                                |           |           |           | v20260301 |
+| Protocol_STATUS                                                                                        |           |           |           | v20260301 |
 | ProvisioningState_STATUS                                                                               |           |           | v20250501 | v20260301 |
 | PtrRecord                                                                                              | v20180501 | v20240601 |           |           |
 | PtrRecord_STATUS                                                                                       | v20180501 | v20240601 |           |           |
@@ -1057,6 +1085,8 @@
 | StaticRoute_STATUS                                                                                     |           |           |           | v20260301 |
 | StaticRoutesConfig                                                                                     |           |           |           | v20260301 |
 | StaticRoutesConfig_STATUS                                                                              |           |           |           | v20260301 |
+| StorageAccountSettings                                                                                 |           |           |           | v20260301 |
+| StorageAccountSettings_STATUS                                                                          |           |           |           | v20260301 |
 | SubResource                                                                                            | v20180501 |           |           | v20260301 |
 | SubResource_STATUS                                                                                     | v20180501 |           |           | v20260301 |
 | Subnet_NetworkProfile_SubResourceEmbedded                                                              |           |           |           | v20260301 |

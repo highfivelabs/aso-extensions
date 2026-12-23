@@ -9,3 +9,5 @@ ScheduledActionExtension: Object (0 properties)
 
 SettingExtension: Object (0 properties)
 
+ViewExtension: Object (0 properties)
+

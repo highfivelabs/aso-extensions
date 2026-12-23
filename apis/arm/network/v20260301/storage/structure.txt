@@ -3964,6 +3964,126 @@ NetworkVirtualAppliancesVirtualApplianceSite: Resource
     ├── ProvisioningState: *string
     └── Type: *string
 
+NetworkWatchersConnectionAnalyzer: Resource
+├── Owner: network/v20260301.NetworkWatcher
+├── Spec: Object (8 properties)
+│   ├── AzureName: string
+│   ├── Location: *string
+│   ├── OperatorSpec: *Object (3 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── OriginalVersion: string
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── Properties: *Object (8 properties)
+│   │   ├── Destination: *Object (5 properties)
+│   │   │   ├── Address: *string
+│   │   │   ├── Port: *int
+│   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   ├── ResourceReference: *genruntime.ResourceReference
+│   │   │   └── Type: *string
+│   │   ├── DiagnosticOperations: string[]
+│   │   ├── DiagnosticOperationsSettings: *Object (3 properties)
+│   │   │   ├── ConnectivityCheckSettings: *Object (3 properties)
+│   │   │   │   ├── GeneratePath: *bool
+│   │   │   │   ├── PreferredIPVersion: *string
+│   │   │   │   └── PropertyBag: genruntime.PropertyBag
+│   │   │   ├── ExpressRouteDiagnosticsSettings: *Object (3 properties)
+│   │   │   │   ├── Bandwidth: *float64
+│   │   │   │   ├── ErCircuitResourceReference: *genruntime.ResourceReference
+│   │   │   │   └── PropertyBag: genruntime.PropertyBag
+│   │   │   └── PropertyBag: genruntime.PropertyBag
+│   │   ├── ExpiryInDays: *int
+│   │   ├── OutputSettings: *Object (2 properties)
+│   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   └── StorageAccountSettings: *Object (3 properties)
+│   │   │       ├── Path: *string
+│   │   │       ├── PropertyBag: genruntime.PropertyBag
+│   │   │       └── StorageAccountReference: *genruntime.ResourceReference
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   ├── ProtocolSettings: *Object (3 properties)
+│   │   │   ├── HttpConfiguration: *Object (4 properties)
+│   │   │   │   ├── Headers: Object (3 properties)[]
+│   │   │   │   │   ├── Name: *string
+│   │   │   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   │   │   └── Value: *string
+│   │   │   │   ├── Method: *string
+│   │   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   │   └── ValidStatusCodes: int[]
+│   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   └── Protocol: *string
+│   │   └── Source: *Object (5 properties)
+│   │       ├── Address: *string
+│   │       ├── Port: *int
+│   │       ├── PropertyBag: genruntime.PropertyBag
+│   │       ├── ResourceReference: *genruntime.ResourceReference
+│   │       └── Type: *string
+│   ├── PropertyBag: genruntime.PropertyBag
+│   └── Tags: map[string]string
+└── Status: Object (10 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── Etag: *string
+    ├── Id: *string
+    ├── Location: *string
+    ├── Name: *string
+    ├── Properties: *Object (11 properties)
+    │   ├── Destination: *Object (5 properties)
+    │   │   ├── Address: *string
+    │   │   ├── Port: *int
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   ├── ResourceId: *string
+    │   │   └── Type: *string
+    │   ├── DiagnosticOperations: string[]
+    │   ├── DiagnosticOperationsSettings: *Object (3 properties)
+    │   │   ├── ConnectivityCheckSettings: *Object (3 properties)
+    │   │   │   ├── GeneratePath: *bool
+    │   │   │   ├── PreferredIPVersion: *string
+    │   │   │   └── PropertyBag: genruntime.PropertyBag
+    │   │   ├── ExpressRouteDiagnosticsSettings: *Object (3 properties)
+    │   │   │   ├── Bandwidth: *float64
+    │   │   │   ├── ErCircuitResourceId: *string
+    │   │   │   └── PropertyBag: genruntime.PropertyBag
+    │   │   └── PropertyBag: genruntime.PropertyBag
+    │   ├── ExpiryInDays: *int
+    │   ├── OutputSettings: *Object (2 properties)
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   └── StorageAccountSettings: *Object (3 properties)
+    │   │       ├── Path: *string
+    │   │       ├── PropertyBag: genruntime.PropertyBag
+    │   │       └── StorageAccountId: *string
+    │   ├── PropertyBag: genruntime.PropertyBag
+    │   ├── ProtocolSettings: *Object (3 properties)
+    │   │   ├── HttpConfiguration: *Object (4 properties)
+    │   │   │   ├── Headers: Object (3 properties)[]
+    │   │   │   │   ├── Name: *string
+    │   │   │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   │   │   └── Value: *string
+    │   │   │   ├── Method: *string
+    │   │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   │   └── ValidStatusCodes: int[]
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   └── Protocol: *string
+    │   ├── ProvisioningState: *string
+    │   ├── RequestTime: *string
+    │   ├── Source: *Object (5 properties)
+    │   │   ├── Address: *string
+    │   │   ├── Port: *int
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   ├── ResourceId: *string
+    │   │   └── Type: *string
+    │   └── Status: *string
+    ├── PropertyBag: genruntime.PropertyBag
+    ├── SystemData: *Object (7 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *string
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   ├── LastModifiedByType: *string
+    │   └── PropertyBag: genruntime.PropertyBag
+    ├── Tags: map[string]string
+    └── Type: *string
+
 NetworkWatchersConnectionMonitor: Resource
 ├── Owner: network/v20260301.NetworkWatcher
 ├── Spec: Object (16 properties)

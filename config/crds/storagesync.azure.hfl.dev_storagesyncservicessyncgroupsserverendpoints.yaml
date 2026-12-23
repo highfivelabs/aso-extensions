@@ -1,0 +1,911 @@
+---
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  annotations:
+    controller-gen.kubebuilder.io/version: v0.19.0
+  name: storagesyncservicessyncgroupsserverendpoints.storagesync.azure.hfl.dev
+spec:
+  group: storagesync.azure.hfl.dev
+  names:
+    categories:
+    - azure
+    - storagesync
+    kind: StorageSyncServicesSyncGroupsServerEndpoint
+    listKind: StorageSyncServicesSyncGroupsServerEndpointList
+    plural: storagesyncservicessyncgroupsserverendpoints
+    singular: storagesyncservicessyncgroupsserverendpoint
+  scope: Namespaced
+  versions:
+  - additionalPrinterColumns:
+    - jsonPath: .status.conditions[?(@.type=='Ready')].status
+      name: Ready
+      type: string
+    - jsonPath: .status.conditions[?(@.type=='Ready')].severity
+      name: Severity
+      type: string
+    - jsonPath: .status.conditions[?(@.type=='Ready')].reason
+      name: Reason
+      type: string
+    - jsonPath: .status.conditions[?(@.type=='Ready')].message
+      name: Message
+      type: string
+    name: v20251201
+    schema:
+      openAPIV3Schema:
+        description: |-
+          Generator information:
+          - Generated from: /storagesync/resource-manager/Microsoft.StorageSync/StorageSync/stable/2025-12-01/storagesync.json
+          - ARM URI: /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.StorageSync/storageSyncServices/{storageSyncServiceName}/syncGroups/{syncGroupName}/serverEndpoints/{serverEndpointName}
+        properties:
+          apiVersion:
+            description: |-
+              APIVersion defines the versioned schema of this representation of an object.
+              Servers should convert recognized schemas to the latest internal value, and
+              may reject unrecognized values.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
+            type: string
+          kind:
+            description: |-
+              Kind is a string value representing the REST resource this object represents.
+              Servers may infer this from the endpoint the client submits requests to.
+              Cannot be updated.
+              In CamelCase.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
+            type: string
+          metadata:
+            type: object
+          spec:
+            properties:
+              azureName:
+                description: |-
+                  AzureName: The name of the resource in Azure. This is often the same as the name of the resource in Kubernetes but it
+                  doesn't have to be.
+                type: string
+              cloudTiering:
+                description: 'CloudTiering: Cloud Tiering.'
+                enum:
+                - "off"
+                - "on"
+                type: string
+              friendlyName:
+                description: 'FriendlyName: Friendly Name'
+                type: string
+              initialDownloadPolicy:
+                description: 'InitialDownloadPolicy: Policy for how namespace and
+                  files are recalled during FastDr.'
+                enum:
+                - AvoidTieredFiles
+                - NamespaceOnly
+                - NamespaceThenModifiedFiles
+                type: string
+              initialUploadPolicy:
+                description: 'InitialUploadPolicy: Policy for how the initial upload
+                  sync session is performed.'
+                enum:
+                - Merge
+                - ServerAuthoritative
+                type: string
+              localCacheMode:
+                description: |-
+                  LocalCacheMode: Policy for enabling follow-the-sun business models: link local cache to cloud behavior to pre-populate
+                  before local access.
+                enum:
+                - DownloadNewAndModifiedFiles
+                - UpdateLocallyCachedFiles
+                type: string
+              offlineDataTransfer:
+                description: 'OfflineDataTransfer: Offline data transfer'
+                enum:
+                - "off"
+                - "on"
+                type: string
+              offlineDataTransferShareName:
+                description: 'OfflineDataTransferShareName: Offline data transfer
+                  share name'
+                type: string
+              operatorSpec:
+                description: |-
+                  OperatorSpec: The specification for configuring operator behavior. This field is interpreted by the operator and not
+                  passed directly to Azure
+                properties:
+                  configMapExpressions:
+                    description: 'ConfigMapExpressions: configures where to place
+                      operator written dynamic ConfigMaps (created with CEL expressions).'
+                    items:
+                      description: |-
+                        DestinationExpression is a CEL expression and a destination to store the result in. The destination may
+                        be a secret or a configmap. The value of the expression is stored at the specified location in
+                        the destination.
+                      properties:
+                        annotations:
+                          additionalProperties:
+                            type: string
+                          description: Annotations is an optional set of annotations
+                            to apply to the destination resource.
+                          type: object
+                        key:
+                          description: |-
+                            Key is the key in the ConfigMap or Secret being written to. If the CEL expression in Value returns a string
+                            this is required to identify what key to write to. If the CEL expression in Value returns a map[string]string
+                            Key must not be set, instead the keys written will be determined dynamically based on the keys of the resulting
+                            map[string]string.
+                          type: string
+                        labels:
+                          additionalProperties:
+                            type: string
+                          description: Labels is an optional set of labels to apply
+                            to the destination resource.
+                          type: object
+                        name:
+                          description: |-
+                            Name is the name of the Kubernetes configmap or secret to write to.
+                            The configmap or secret will be created in the same namespace as the resource.
+                          type: string
+                        value:
+                          description: |-
+                            Value is a CEL expression. The CEL expression may return a string or a map[string]string. For more information
+                            on CEL in ASO see https://azure.github.io/azure-service-operator/guide/expressions/
+                          type: string
+                      required:
+                      - name
+                      - value
+                      type: object
+                    type: array
+                  secretExpressions:
+                    description: 'SecretExpressions: configures where to place operator
+                      written dynamic secrets (created with CEL expressions).'
+                    items:
+                      description: |-
+                        DestinationExpression is a CEL expression and a destination to store the result in. The destination may
+                        be a secret or a configmap. The value of the expression is stored at the specified location in
+                        the destination.
+                      properties:
+                        annotations:
+                          additionalProperties:
+                            type: string
+                          description: Annotations is an optional set of annotations
+                            to apply to the destination resource.
+                          type: object
+                        key:
+                          description: |-
+                            Key is the key in the ConfigMap or Secret being written to. If the CEL expression in Value returns a string
+                            this is required to identify what key to write to. If the CEL expression in Value returns a map[string]string
+                            Key must not be set, instead the keys written will be determined dynamically based on the keys of the resulting
+                            map[string]string.
+                          type: string
+                        labels:
+                          additionalProperties:
+                            type: string
+                          description: Labels is an optional set of labels to apply
+                            to the destination resource.
+                          type: object
+                        name:
+                          description: |-
+                            Name is the name of the Kubernetes configmap or secret to write to.
+                            The configmap or secret will be created in the same namespace as the resource.
+                          type: string
+                        value:
+                          description: |-
+                            Value is a CEL expression. The CEL expression may return a string or a map[string]string. For more information
+                            on CEL in ASO see https://azure.github.io/azure-service-operator/guide/expressions/
+                          type: string
+                      required:
+                      - name
+                      - value
+                      type: object
+                    type: array
+                type: object
+              owner:
+                description: |-
+                  Owner: The owner of the resource. The owner controls where the resource goes when it is deployed. The owner also
+                  controls the resources lifecycle. When the owner is deleted the resource will also be deleted. Owner is expected to be a
+                  reference to a storagesync.azure.hfl.dev/StorageSyncServicesSyncGroup resource
+                properties:
+                  armId:
+                    pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                    type: string
+                  name:
+                    description: This is the name of the Kubernetes resource to reference.
+                    type: string
+                type: object
+                x-kubernetes-validations:
+                - message: set exactly one of name and armId
+                  rule: has(self.name) != has(self.armId)
+              serverLocalPath:
+                description: 'ServerLocalPath: Server Local path.'
+                type: string
+              serverResourceReference:
+                description: 'ServerResourceReference: Server Resource Id.'
+                properties:
+                  armId:
+                    description: |-
+                      ARMID is a string of the form /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}.
+                      The /resourcegroups/{resourceGroupName} bit is optional as some resources are scoped at the subscription level
+                      ARMID is mutually exclusive with Group, Kind, Namespace and Name.
+                    pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                    type: string
+                  group:
+                    description: Group is the Kubernetes group of the resource.
+                    type: string
+                  kind:
+                    description: Kind is the Kubernetes kind of the resource.
+                    type: string
+                  name:
+                    description: Name is the Kubernetes name of the resource.
+                    type: string
+                type: object
+              tierFilesOlderThanDays:
+                description: 'TierFilesOlderThanDays: Tier files older than days.'
+                maximum: 2147483647
+                minimum: 0
+                type: integer
+              volumeFreeSpacePercent:
+                description: 'VolumeFreeSpacePercent: Level of free space to be maintained
+                  by Cloud Tiering if it is enabled.'
+                maximum: 100
+                minimum: 0
+                type: integer
+            required:
+            - owner
+            type: object
+          status:
+            properties:
+              cloudTiering:
+                description: 'CloudTiering: Cloud Tiering.'
+                type: string
+              cloudTieringStatus:
+                description: 'CloudTieringStatus: Cloud tiering status. Only populated
+                  if cloud tiering is enabled.'
+                properties:
+                  cachePerformance:
+                    description: 'CachePerformance: Information regarding how well
+                      the local cache on the server is performing.'
+                    properties:
+                      cacheHitBytes:
+                        description: 'CacheHitBytes: Count of bytes that were served
+                          from the local server'
+                        type: integer
+                      cacheHitBytesPercent:
+                        description: 'CacheHitBytesPercent: Percentage of total bytes
+                          (hit + miss) that were served from the local server'
+                        type: integer
+                      cacheMissBytes:
+                        description: 'CacheMissBytes: Count of bytes that were served
+                          from the cloud'
+                        type: integer
+                      lastUpdatedTimestamp:
+                        description: 'LastUpdatedTimestamp: Last updated timestamp'
+                        type: string
+                    type: object
+                  datePolicyStatus:
+                    description: 'DatePolicyStatus: Status of the date policy'
+                    properties:
+                      lastUpdatedTimestamp:
+                        description: 'LastUpdatedTimestamp: Last updated timestamp'
+                        type: string
+                      tieredFilesMostRecentAccessTimestamp:
+                        description: 'TieredFilesMostRecentAccessTimestamp: Most recent
+                          access time of tiered files'
+                        type: string
+                    type: object
+                  filesNotTiering:
+                    description: 'FilesNotTiering: Information regarding files that
+                      failed to be tiered'
+                    properties:
+                      errors:
+                        description: 'Errors: Array of tiering errors'
+                        items:
+                          description: Files not tiering error object
+                          properties:
+                            errorCode:
+                              description: 'ErrorCode: Error code (HResult)'
+                              type: integer
+                            fileCount:
+                              description: 'FileCount: Count of files with this error'
+                              type: integer
+                          type: object
+                        type: array
+                      lastUpdatedTimestamp:
+                        description: 'LastUpdatedTimestamp: Last updated timestamp'
+                        type: string
+                      totalFileCount:
+                        description: 'TotalFileCount: Last cloud tiering result (HResult)'
+                        type: integer
+                    type: object
+                  health:
+                    description: 'Health: Cloud tiering health state.'
+                    type: string
+                  healthLastUpdatedTimestamp:
+                    description: 'HealthLastUpdatedTimestamp: The last updated timestamp
+                      of health state'
+                    type: string
+                  lastCloudTieringResult:
+                    description: 'LastCloudTieringResult: Last cloud tiering result
+                      (HResult)'
+                    type: integer
+                  lastSuccessTimestamp:
+                    description: 'LastSuccessTimestamp: Last cloud tiering success
+                      timestamp'
+                    type: string
+                  lastUpdatedTimestamp:
+                    description: 'LastUpdatedTimestamp: Last updated timestamp'
+                    type: string
+                  lowDiskMode:
+                    description: 'LowDiskMode: Information regarding the low disk
+                      mode state'
+                    properties:
+                      lastUpdatedTimestamp:
+                        description: 'LastUpdatedTimestamp: Last updated timestamp'
+                        type: string
+                      state:
+                        description: 'State: Low disk mode state'
+                        type: string
+                    type: object
+                  spaceSavings:
+                    description: 'SpaceSavings: Information regarding how much local
+                      space cloud tiering is saving.'
+                    properties:
+                      cachedSizeBytes:
+                        description: 'CachedSizeBytes: Cached content size on the
+                          server'
+                        type: integer
+                      lastUpdatedTimestamp:
+                        description: 'LastUpdatedTimestamp: Last updated timestamp'
+                        type: string
+                      spaceSavingsBytes:
+                        description: 'SpaceSavingsBytes: Count of bytes saved on the
+                          server'
+                        type: integer
+                      spaceSavingsPercent:
+                        description: 'SpaceSavingsPercent: Percentage of cached size
+                          over total size'
+                        type: integer
+                      totalSizeCloudBytes:
+                        description: 'TotalSizeCloudBytes: Total size of content in
+                          the azure file share'
+                        type: integer
+                      volumeSizeBytes:
+                        description: 'VolumeSizeBytes: Volume size'
+                        type: integer
+                    type: object
+                  volumeFreeSpacePolicyStatus:
+                    description: 'VolumeFreeSpacePolicyStatus: Status of the volume
+                      free space policy'
+                    properties:
+                      currentVolumeFreeSpacePercent:
+                        description: 'CurrentVolumeFreeSpacePercent: Current volume
+                          free space percentage.'
+                        type: integer
+                      effectiveVolumeFreeSpacePolicy:
+                        description: |-
+                          EffectiveVolumeFreeSpacePolicy: In the case where multiple server endpoints are present in a volume, an effective free
+                          space policy is applied.
+                        type: integer
+                      lastUpdatedTimestamp:
+                        description: 'LastUpdatedTimestamp: Last updated timestamp'
+                        type: string
+                    type: object
+                type: object
+              conditions:
+                description: 'Conditions: The observed state of the resource'
+                items:
+                  description: Condition defines an extension to status (an observation)
+                    of a resource
+                  properties:
+                    lastTransitionTime:
+                      description: LastTransitionTime is the last time the condition
+                        transitioned from one status to another.
+                      format: date-time
+                      type: string
+                    message:
+                      description: Message is a human readable message indicating
+                        details about the transition. This field may be empty.
+                      type: string
+                    observedGeneration:
+                      description: |-
+                        ObservedGeneration is the .metadata.generation that the condition was set based upon. For instance, if
+                        .metadata.generation is currently 12, but the .status.condition[x].observedGeneration is 9, the condition is out of date
+                        with respect to the current state of the instance.
+                      format: int64
+                      type: integer
+                    reason:
+                      description: |-
+                        Reason for the condition's last transition.
+                        Reasons are upper CamelCase (PascalCase) with no spaces. A reason is always provided, this field will not be empty.
+                      type: string
+                    severity:
+                      description: |-
+                        Severity with which to treat failures of this type of condition.
+                        For conditions which have positive polarity (Status == True is their normal/healthy state), this will be omitted when Status == True
+                        For conditions which have negative polarity (Status == False is their normal/healthy state), this will be omitted when Status == False.
+                        This is omitted in all cases when Status == Unknown
+                      type: string
+                    status:
+                      description: Status of the condition, one of True, False, or
+                        Unknown.
+                      type: string
+                    type:
+                      description: Type of condition.
+                      type: string
+                  required:
+                  - lastTransitionTime
+                  - reason
+                  - status
+                  - type
+                  type: object
+                type: array
+              friendlyName:
+                description: 'FriendlyName: Friendly Name'
+                type: string
+              id:
+                description: |-
+                  Id: Fully qualified resource ID for the resource. E.g.
+                  "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}"
+                type: string
+              initialDownloadPolicy:
+                description: 'InitialDownloadPolicy: Policy for how namespace and
+                  files are recalled during FastDr.'
+                type: string
+              initialUploadPolicy:
+                description: 'InitialUploadPolicy: Policy for how the initial upload
+                  sync session is performed.'
+                type: string
+              lastOperationName:
+                description: 'LastOperationName: Resource Last Operation Name'
+                type: string
+              lastWorkflowId:
+                description: 'LastWorkflowId: ServerEndpoint lastWorkflowId'
+                type: string
+              localCacheMode:
+                description: |-
+                  LocalCacheMode: Policy for enabling follow-the-sun business models: link local cache to cloud behavior to pre-populate
+                  before local access.
+                type: string
+              name:
+                description: 'Name: The name of the resource'
+                type: string
+              offlineDataTransfer:
+                description: 'OfflineDataTransfer: Offline data transfer'
+                type: string
+              offlineDataTransferShareName:
+                description: 'OfflineDataTransferShareName: Offline data transfer
+                  share name'
+                type: string
+              offlineDataTransferStorageAccountResourceId:
+                description: 'OfflineDataTransferStorageAccountResourceId: Offline
+                  data transfer storage account resource ID'
+                type: string
+              offlineDataTransferStorageAccountTenantId:
+                description: 'OfflineDataTransferStorageAccountTenantId: Offline data
+                  transfer storage account tenant ID'
+                type: string
+              provisioningState:
+                description: 'ProvisioningState: ServerEndpoint Provisioning State'
+                type: string
+              recallStatus:
+                description: 'RecallStatus: Recall status. Only populated if cloud
+                  tiering is enabled.'
+                properties:
+                  lastUpdatedTimestamp:
+                    description: 'LastUpdatedTimestamp: Last updated timestamp'
+                    type: string
+                  recallErrors:
+                    description: 'RecallErrors: Array of recall errors'
+                    items:
+                      description: Server endpoint recall error object
+                      properties:
+                        count:
+                          description: 'Count: Count of occurences of the error'
+                          type: integer
+                        errorCode:
+                          description: 'ErrorCode: Error code (HResult)'
+                          type: integer
+                      type: object
+                    type: array
+                  totalRecallErrorsCount:
+                    description: 'TotalRecallErrorsCount: Total count of recall errors.'
+                    type: integer
+                type: object
+              serverEndpointProvisioningStatus:
+                description: 'ServerEndpointProvisioningStatus: Server Endpoint provisioning
+                  status'
+                properties:
+                  provisioningStatus:
+                    description: 'ProvisioningStatus: Server Endpoint provisioning
+                      status'
+                    type: string
+                  provisioningStepStatuses:
+                    description: 'ProvisioningStepStatuses: Provisioning Step status
+                      information for each step in the provisioning process'
+                    items:
+                      description: Server endpoint provisioning step status object.
+                      properties:
+                        additionalInformation:
+                          additionalProperties:
+                            type: string
+                          description: 'AdditionalInformation: Additional information
+                            for the provisioning step'
+                          type: object
+                        endTime:
+                          description: 'EndTime: End time of the provisioning step'
+                          type: string
+                        errorCode:
+                          description: 'ErrorCode: Error code (HResult) for the provisioning
+                            step'
+                          type: integer
+                        minutesLeft:
+                          description: 'MinutesLeft: Estimated completion time of
+                            the provisioning step in minutes'
+                          type: integer
+                        name:
+                          description: 'Name: Name of the provisioning step'
+                          type: string
+                        progressPercentage:
+                          description: 'ProgressPercentage: Estimated progress percentage'
+                          type: integer
+                        startTime:
+                          description: 'StartTime: Start time of the provisioning
+                            step'
+                          type: string
+                        status:
+                          description: 'Status: Status of the provisioning step'
+                          type: string
+                      type: object
+                    type: array
+                  provisioningType:
+                    description: 'ProvisioningType: Server Endpoint provisioning type'
+                    type: string
+                type: object
+              serverLocalPath:
+                description: 'ServerLocalPath: Server Local path.'
+                type: string
+              serverName:
+                description: 'ServerName: Server name'
+                type: string
+              serverResourceId:
+                description: 'ServerResourceId: Server Resource Id.'
+                type: string
+              syncStatus:
+                description: 'SyncStatus: Server Endpoint sync status'
+                properties:
+                  backgroundDataDownloadActivity:
+                    description: 'BackgroundDataDownloadActivity: Background data
+                      download activity'
+                    properties:
+                      downloadedBytes:
+                        description: 'DownloadedBytes: Running count of bytes downloaded'
+                        type: integer
+                      percentProgress:
+                        description: 'PercentProgress: Progress percentage'
+                        type: integer
+                      startedTimestamp:
+                        description: 'StartedTimestamp: Timestamp when the operation
+                          started'
+                        type: string
+                      timestamp:
+                        description: 'Timestamp: Timestamp when properties were updated'
+                        type: string
+                    type: object
+                  combinedHealth:
+                    description: 'CombinedHealth: Combined Health Status.'
+                    type: string
+                  downloadActivity:
+                    description: 'DownloadActivity: Download sync activity'
+                    properties:
+                      appliedBytes:
+                        description: 'AppliedBytes: Applied bytes'
+                        type: integer
+                      appliedItemCount:
+                        description: 'AppliedItemCount: Applied item count.'
+                        type: integer
+                      inProgressLargeFilePath:
+                        description: 'InProgressLargeFilePath: Path of large file
+                          currently in progress'
+                        type: string
+                      inProgressLargeFilePercentComplete:
+                        description: 'InProgressLargeFilePercentComplete: Percent
+                          complete (0-100) of large file currently in progress'
+                        type: integer
+                      inProgressLargeFileSizeBytes:
+                        description: 'InProgressLargeFileSizeBytes: Size in bytes
+                          of large file currently in progress'
+                        type: integer
+                      isRemainingFinal:
+                        description: 'IsRemainingFinal: Whether the remaining counts
+                          are final'
+                        type: boolean
+                      perItemErrorCount:
+                        description: 'PerItemErrorCount: Per item error count'
+                        type: integer
+                      recentItemsPerSecond:
+                        description: 'RecentItemsPerSecond: Recent throughput in items
+                          per second'
+                        type: number
+                      recentMegabytesPerSecond:
+                        description: 'RecentMegabytesPerSecond: Recent throughput
+                          in megabytes per second'
+                        type: number
+                      remainingDeleteCount:
+                        description: 'RemainingDeleteCount: Remaining delete count
+                          (if totals are final)'
+                        type: integer
+                      remainingDirectoryCount:
+                        description: 'RemainingDirectoryCount: Remaining directory
+                          count (if totals are final)'
+                        type: integer
+                      remainingFileCount:
+                        description: 'RemainingFileCount: Remaining file count (if
+                          totals are final)'
+                        type: integer
+                      remainingLogicalSizeBytes:
+                        description: 'RemainingLogicalSizeBytes: Remaining logical
+                          size in bytes (if totals are final)'
+                        type: integer
+                      sessionMinutesRemaining:
+                        description: 'SessionMinutesRemaining: Session minutes remaining
+                          (if available)'
+                        type: integer
+                      syncMode:
+                        description: 'SyncMode: Sync mode'
+                        type: string
+                      timestamp:
+                        description: 'Timestamp: Timestamp when properties were updated'
+                        type: string
+                      totalBytes:
+                        description: 'TotalBytes: Total bytes (if available)'
+                        type: integer
+                      totalItemCount:
+                        description: 'TotalItemCount: Total item count (if available)'
+                        type: integer
+                      warning:
+                        description: 'Warning: Warning type (if any)'
+                        type: string
+                    type: object
+                  downloadHealth:
+                    description: 'DownloadHealth: Download Health Status.'
+                    type: string
+                  downloadStatus:
+                    description: 'DownloadStatus: Download Status'
+                    properties:
+                      filesNotSyncingErrors:
+                        description: 'FilesNotSyncingErrors: Array of per-item errors
+                          coming from the last sync session.'
+                        items:
+                          description: Files not syncing error object
+                          properties:
+                            errorCode:
+                              description: 'ErrorCode: Error code (HResult)'
+                              type: integer
+                            persistentCount:
+                              description: 'PersistentCount: Count of persistent files
+                                not syncing with the specified error code'
+                              type: integer
+                            transientCount:
+                              description: 'TransientCount: Count of transient files
+                                not syncing with the specified error code'
+                              type: integer
+                          type: object
+                        type: array
+                      lastSyncMode:
+                        description: 'LastSyncMode: Sync mode'
+                        type: string
+                      lastSyncPerItemErrorCount:
+                        description: 'LastSyncPerItemErrorCount: Last sync per item
+                          error count.'
+                        type: integer
+                      lastSyncResult:
+                        description: 'LastSyncResult: Last sync result (HResult)'
+                        type: integer
+                      lastSyncSuccessTimestamp:
+                        description: 'LastSyncSuccessTimestamp: Last sync success
+                          timestamp'
+                        type: string
+                      lastSyncTimestamp:
+                        description: 'LastSyncTimestamp: Last sync timestamp'
+                        type: string
+                      persistentFilesNotSyncingCount:
+                        description: 'PersistentFilesNotSyncingCount: Count of persistent
+                          files not syncing.'
+                        type: integer
+                      transientFilesNotSyncingCount:
+                        description: 'TransientFilesNotSyncingCount: Count of transient
+                          files not syncing.'
+                        type: integer
+                    type: object
+                  lastUpdatedTimestamp:
+                    description: 'LastUpdatedTimestamp: Last Updated Timestamp'
+                    type: string
+                  offlineDataTransferStatus:
+                    description: 'OfflineDataTransferStatus: Offline Data Transfer
+                      State'
+                    type: string
+                  syncActivity:
+                    description: 'SyncActivity: Sync activity'
+                    type: string
+                  totalPersistentFilesNotSyncingCount:
+                    description: 'TotalPersistentFilesNotSyncingCount: Total count
+                      of persistent files not syncing (combined upload + download).'
+                    type: integer
+                  uploadActivity:
+                    description: 'UploadActivity: Upload sync activity'
+                    properties:
+                      appliedBytes:
+                        description: 'AppliedBytes: Applied bytes'
+                        type: integer
+                      appliedItemCount:
+                        description: 'AppliedItemCount: Applied item count.'
+                        type: integer
+                      inProgressLargeFilePath:
+                        description: 'InProgressLargeFilePath: Path of large file
+                          currently in progress'
+                        type: string
+                      inProgressLargeFilePercentComplete:
+                        description: 'InProgressLargeFilePercentComplete: Percent
+                          complete (0-100) of large file currently in progress'
+                        type: integer
+                      inProgressLargeFileSizeBytes:
+                        description: 'InProgressLargeFileSizeBytes: Size in bytes
+                          of large file currently in progress'
+                        type: integer
+                      isRemainingFinal:
+                        description: 'IsRemainingFinal: Whether the remaining counts
+                          are final'
+                        type: boolean
+                      perItemErrorCount:
+                        description: 'PerItemErrorCount: Per item error count'
+                        type: integer
+                      recentItemsPerSecond:
+                        description: 'RecentItemsPerSecond: Recent throughput in items
+                          per second'
+                        type: number
+                      recentMegabytesPerSecond:
+                        description: 'RecentMegabytesPerSecond: Recent throughput
+                          in megabytes per second'
+                        type: number
+                      remainingDeleteCount:
+                        description: 'RemainingDeleteCount: Remaining delete count
+                          (if totals are final)'
+                        type: integer
+                      remainingDirectoryCount:
+                        description: 'RemainingDirectoryCount: Remaining directory
+                          count (if totals are final)'
+                        type: integer
+                      remainingFileCount:
+                        description: 'RemainingFileCount: Remaining file count (if
+                          totals are final)'
+                        type: integer
+                      remainingLogicalSizeBytes:
+                        description: 'RemainingLogicalSizeBytes: Remaining logical
+                          size in bytes (if totals are final)'
+                        type: integer
+                      sessionMinutesRemaining:
+                        description: 'SessionMinutesRemaining: Session minutes remaining
+                          (if available)'
+                        type: integer
+                      syncMode:
+                        description: 'SyncMode: Sync mode'
+                        type: string
+                      timestamp:
+                        description: 'Timestamp: Timestamp when properties were updated'
+                        type: string
+                      totalBytes:
+                        description: 'TotalBytes: Total bytes (if available)'
+                        type: integer
+                      totalItemCount:
+                        description: 'TotalItemCount: Total item count (if available)'
+                        type: integer
+                      warning:
+                        description: 'Warning: Warning type (if any)'
+                        type: string
+                    type: object
+                  uploadHealth:
+                    description: 'UploadHealth: Upload Health Status.'
+                    type: string
+                  uploadStatus:
+                    description: 'UploadStatus: Upload Status'
+                    properties:
+                      filesNotSyncingErrors:
+                        description: 'FilesNotSyncingErrors: Array of per-item errors
+                          coming from the last sync session.'
+                        items:
+                          description: Files not syncing error object
+                          properties:
+                            errorCode:
+                              description: 'ErrorCode: Error code (HResult)'
+                              type: integer
+                            persistentCount:
+                              description: 'PersistentCount: Count of persistent files
+                                not syncing with the specified error code'
+                              type: integer
+                            transientCount:
+                              description: 'TransientCount: Count of transient files
+                                not syncing with the specified error code'
+                              type: integer
+                          type: object
+                        type: array
+                      lastSyncMode:
+                        description: 'LastSyncMode: Sync mode'
+                        type: string
+                      lastSyncPerItemErrorCount:
+                        description: 'LastSyncPerItemErrorCount: Last sync per item
+                          error count.'
+                        type: integer
+                      lastSyncResult:
+                        description: 'LastSyncResult: Last sync result (HResult)'
+                        type: integer
+                      lastSyncSuccessTimestamp:
+                        description: 'LastSyncSuccessTimestamp: Last sync success
+                          timestamp'
+                        type: string
+                      lastSyncTimestamp:
+                        description: 'LastSyncTimestamp: Last sync timestamp'
+                        type: string
+                      persistentFilesNotSyncingCount:
+                        description: 'PersistentFilesNotSyncingCount: Count of persistent
+                          files not syncing.'
+                        type: integer
+                      transientFilesNotSyncingCount:
+                        description: 'TransientFilesNotSyncingCount: Count of transient
+                          files not syncing.'
+                        type: integer
+                    type: object
+                type: object
+              systemData:
+                description: 'SystemData: Azure Resource Manager metadata containing
+                  createdBy and modifiedBy information.'
+                properties:
+                  createdAt:
+                    description: 'CreatedAt: The timestamp of resource creation (UTC).'
+                    type: string
+                  createdBy:
+                    description: 'CreatedBy: The identity that created the resource.'
+                    type: string
+                  createdByType:
+                    description: 'CreatedByType: The type of identity that created
+                      the resource.'
+                    type: string
+                  lastModifiedAt:
+                    description: 'LastModifiedAt: The timestamp of resource last modification
+                      (UTC)'
+                    type: string
+                  lastModifiedBy:
+                    description: 'LastModifiedBy: The identity that last modified
+                      the resource.'
+                    type: string
+                  lastModifiedByType:
+                    description: 'LastModifiedByType: The type of identity that last
+                      modified the resource.'
+                    type: string
+                type: object
+              tierFilesOlderThanDays:
+                description: 'TierFilesOlderThanDays: Tier files older than days.'
+                type: integer
+              type:
+                description: 'Type: The type of the resource. E.g. "Microsoft.Compute/virtualMachines"
+                  or "Microsoft.Storage/storageAccounts"'
+                type: string
+              volumeFreeSpacePercent:
+                description: 'VolumeFreeSpacePercent: Level of free space to be maintained
+                  by Cloud Tiering if it is enabled.'
+                type: integer
+            type: object
+        type: object
+        x-kubernetes-validations:
+        - fieldPath: .spec.owner
+          message: spec.owner cannot be changed or removed; delete the object and
+            create it again
+          reason: FieldValueForbidden
+          rule: '!has(oldSelf.spec) || !has(oldSelf.spec.owner) || (has(self.spec)
+            && has(self.spec.owner) && self.spec.owner == oldSelf.spec.owner)'
+        - fieldPath: .spec.azureName
+          message: spec.azureName cannot be changed or removed once set; delete the
+            object and create it again
+          reason: FieldValueForbidden
+          rule: '!has(oldSelf.spec) || !has(oldSelf.spec.azureName) || size(oldSelf.spec.azureName)
+            == 0 || (has(self.spec) && has(self.spec.azureName) && self.spec.azureName
+            == oldSelf.spec.azureName)'
+    served: true
+    storage: true
+    subresources:
+      status: {}

@@ -62,7 +62,9 @@ rules:
   - servicebus.azure.hfl.dev
   - signalrservice.azure.hfl.dev
   - sql.azure.hfl.dev
+  - sqlvirtualmachine.azure.hfl.dev
   - storage.azure.hfl.dev
+  - storagesync.azure.hfl.dev
   - subscription.azure.hfl.dev
   - synapse.azure.hfl.dev
   - web.azure.hfl.dev
@@ -125,7 +127,9 @@ rules:
   - servicebus.azure.hfl.dev
   - signalrservice.azure.hfl.dev
   - sql.azure.hfl.dev
+  - sqlvirtualmachine.azure.hfl.dev
   - storage.azure.hfl.dev
+  - storagesync.azure.hfl.dev
   - subscription.azure.hfl.dev
   - synapse.azure.hfl.dev
   - web.azure.hfl.dev

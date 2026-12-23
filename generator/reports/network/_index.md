@@ -67,6 +67,7 @@ no_list: true
 | NetworkVirtualAppliancesConnection                     | 2026-03-01  | v20260301   | v0.1.0         | -      |
 | NetworkVirtualAppliancesInboundSecurityRule            | 2026-03-01  | v20260301   | v0.1.0         | -      |
 | NetworkVirtualAppliancesVirtualApplianceSite           | 2026-03-01  | v20260301   | v0.1.0         | -      |
+| NetworkWatchersConnectionAnalyzer                      | 2026-03-01  | v20260301   | v0.1.0         | -      |
 | NetworkWatchersConnectionMonitor                       | 2026-03-01  | v20260301   | v0.1.0         | -      |
 | NetworkWatchersPacketCapture                           | 2026-03-01  | v20260301   | v0.1.0         | -      |
 | P2sVpnGateway                                          | 2026-03-01  | v20260301   | v0.1.0         | -      |
