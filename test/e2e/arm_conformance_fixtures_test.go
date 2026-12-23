@@ -1185,7 +1185,6 @@ func init() {
 	for kind, names := range map[string]map[string]any{
 		"sql.azure.hfl.dev/ServerTrustGroup":                                          region,
 		"servicelinker.azure.hfl.dev/Connector":                                       region,
-		"computebulkactions.azure.hfl.dev/LaunchBulkInstancesOperation":               region,
 		"resourcegraph.azure.hfl.dev/OfferingsOntologiesActivation":                   region,
 		"resourcegraph.azure.hfl.dev/OfferingsQueryEndpointsActivation":               region,
 		"computelimit.azure.hfl.dev/GuestSubscription":                                region,
@@ -1203,6 +1202,10 @@ func init() {
 	} {
 		f[kind] = inPath(names)
 	}
+	// A bulk launch makes virtual machines when it is made (f164).
+	launch := inPath(region)
+	launch.once = true
+	f["computebulkactions.azure.hfl.dev/LaunchBulkInstancesOperation"] = launch
 	// Governance (f148).
 	f["advisor.azure.hfl.dev/RecommendationsSuppression"] = inPath(map[string]any{"recommendationId": "00000000-0000-0000-0000-0000000000a2"})
 	f["quota.azure.hfl.dev/GroupQuotasLocationSetting"] = inPath(map[string]any{"resourceProviderName": "Microsoft.Compute"})

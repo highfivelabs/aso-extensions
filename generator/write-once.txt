@@ -33,3 +33,5 @@ Microsoft.DataMigration/databaseMigrations
 Microsoft.App/builders/builds
 # A validation run starts when it is made, and another PUT could start it again (docs/plan.md f163).
 Microsoft.PlatformValidation/cloudValidations/validationExecutionPlans/executionPlanRuns
+# A bulk launch makes virtual machines when it is made, and another PUT could start it again (docs/plan.md f164).
+Microsoft.ComputeBulkActions/locations/launchBulkInstancesOperations
