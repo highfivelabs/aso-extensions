@@ -15,6 +15,12 @@ typeFilters:
 typeTransformers:
   - group: databoxedge
     version: v20231201
+    name: StorageAccountProperties
+    property: StorageAccountStatus
+    remove: true
+    because: set by Azure; should be marked readOnly
+  - group: databoxedge
+    version: v20231201
     name: AsymmetricEncryptedSecret_STATUS
     property: Value
     remove: true
