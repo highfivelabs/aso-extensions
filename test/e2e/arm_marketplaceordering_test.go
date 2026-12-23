@@ -25,7 +25,7 @@ func TestMarketplaceAgreement(t *testing.T) {
 	obj := &unstructured.Unstructured{Object: map[string]any{"spec": map[string]any{
 		"owner":        map[string]any{"armId": "/subscriptions/" + subID},
 		"operatorSpec": map[string]any{"publisherId": "contoso", "offerId": "firewall", "planId": "byol"},
-		"properties":   map[string]any{"accepted": true},
+		"accepted":     true,
 	}}}
 	obj.SetGroupVersionKind(schema.GroupVersionKind{Group: "marketplaceordering.azure.hfl.dev", Version: "v20210101", Kind: "Agreement"})
 	obj.SetNamespace(ns)
@@ -45,7 +45,7 @@ func TestMarketplaceAgreement(t *testing.T) {
 	if err := k8s.Get(ctx, client.ObjectKeyFromObject(obj), obj); err != nil {
 		t.Fatal(err)
 	}
-	if accepted, _, _ := unstructured.NestedBool(obj.Object, "status", "properties", "accepted"); !accepted {
+	if accepted, _, _ := unstructured.NestedBool(obj.Object, "status", "accepted"); !accepted {
 		t.Fatalf("status is %v", obj.Object["status"])
 	}
 	if err := k8s.Delete(ctx, obj); err != nil {

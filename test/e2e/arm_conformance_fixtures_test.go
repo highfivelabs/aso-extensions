@@ -1181,6 +1181,7 @@ func init() {
 	f["advisor.azure.hfl.dev/RecommendationsSuppression"] = inPath(map[string]any{"recommendationId": "00000000-0000-0000-0000-0000000000a2"})
 	f["quota.azure.hfl.dev/GroupQuotasLocationSetting"] = inPath(map[string]any{"resourceProviderName": "Microsoft.Compute"})
 	f["marketplaceordering.azure.hfl.dev/Agreement"] = conformanceFixture{coveredBy: "TestMarketplaceAgreement"}
+	f["azurestack.azure.hfl.dev/Registration"] = conformanceFixture{spec: func(*conformanceContext) map[string]any { return map[string]any{"location": "global"} }}
 	for _, kind := range []string{"AccountsIssue", "AccountsMetricsContainer"} {
 		f["monitor.azure.hfl.dev/"+kind] = conformanceFixture{owner: func(c *conformanceContext) string {
 			return c.add(c.in("Microsoft.Monitor/accounts/workspace"))
