@@ -35,13 +35,13 @@ groupModelConfiguration:
       $exportAs: PublishersNetworkFunctionDefinitionGroup
       $supportedFrom: v0.1.0
     Publishers_NetworkFunctionDefinitionGroups_NetworkFunctionDefinitionVersion:
-      $exportAs: PublishersNetworkFunctionDefinitionGroupsNetworkFunctionDefinitionVersion
+      $exportAs: PublishersNetworkFunctionDefinitionVersion # a plural is at most 63 characters
       $supportedFrom: v0.1.0
     Publishers_NetworkServiceDesignGroup:
       $exportAs: PublishersNetworkServiceDesignGroup
       $supportedFrom: v0.1.0
     Publishers_NetworkServiceDesignGroups_NetworkServiceDesignVersion:
-      $exportAs: PublishersNetworkServiceDesignGroupsNetworkServiceDesignVersion
+      $exportAs: PublishersNetworkServiceDesignVersion # a plural is at most 63 characters
       $supportedFrom: v0.1.0
     Site:
       $exportAs: Site
