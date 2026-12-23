@@ -19,6 +19,13 @@ typeFilters:
   - action: prune
     group: cognitiveservices
     because: every other version is left alone
+typeTransformers:
+  - group: cognitiveservices
+    version: v20250601
+    name: CustomKeys_STATUS
+    property: Keys
+    remove: true
+    because: a credential; not shown in the status (HFL-1765)
 groupModelConfiguration:
   2025-06-01:
     Accounts_RaiPolicy:

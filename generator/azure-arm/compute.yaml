@@ -1,5 +1,17 @@
 typeTransformers:
   - group: compute
+    version: v20260401
+    name: VirtualMachineRunCommandProperties_STATUS
+    property: RunAsPassword
+    remove: true
+    because: a credential; not shown in the status (HFL-1765)
+  - group: compute
+    version: v20220301
+    name: VirtualMachineRunCommandProperties_STATUS
+    property: RunAsPassword
+    remove: true
+    because: a credential; not shown in the status (HFL-1765)
+  - group: compute
     version: v20241104
     name: CloudServiceExtensionProperties
     property: ProtectedSettings

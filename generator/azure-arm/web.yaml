@@ -1,6 +1,30 @@
 typeTransformers:
   - group: web
     version: v20260715
+    name: ContainerAppsConfiguration_STATUS
+    property: DaprAIInstrumentationKey
+    remove: true
+    because: a credential; not shown in the status (HFL-1765)
+  - group: web
+    version: v20260715
+    name: SiteConfig_STATUS
+    property: MachineKey
+    remove: true
+    because: a credential; not shown in the status (HFL-1765)
+  - group: web
+    version: v20260715
+    name: ConnStringInfo_STATUS
+    property: ConnectionString
+    remove: true
+    because: a credential; not shown in the status (HFL-1765)
+  - group: web
+    version: v20260715
+    name: CertificateProperties_STATUS
+    property: Password
+    remove: true
+    because: a credential; not shown in the status (HFL-1765)
+  - group: web
+    version: v20260715
     name: HybridConnectionProperties_STATUS
     property: SendKeyValue
     remove: true

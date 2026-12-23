@@ -15,6 +15,12 @@ typeFilters:
 
 typeTransformers:
   - group: kubernetesconfiguration
+    version: v20230501
+    name: SourceControlConfiguration_Properties_STATUS
+    property: ConfigurationProtectedSettings
+    remove: true
+    because: a credential; not shown in the status (HFL-1765)
+  - group: kubernetesconfiguration
     name: SourceControlConfiguration_Spec
     property: SystemData
     remove: true

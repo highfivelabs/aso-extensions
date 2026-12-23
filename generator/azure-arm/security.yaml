@@ -107,6 +107,12 @@ typeFilters:
     group: security
     because: every other version is left alone (other versions define the same resources again)
 typeTransformers:
+  - group: security
+    version: v20231201preview
+    name: AutomationActionEventHub_STATUS
+    property: ConnectionString
+    remove: true
+    because: a credential; not shown in the status (HFL-1765)
   - name: InformationProtectionPolicy_Name_Spec
     group: security
     version: v20170801preview

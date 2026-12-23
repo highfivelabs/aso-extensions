@@ -47,6 +47,20 @@ typeFilters:
     because: every other version is left alone (ASO has the service and most of its children)
 typeTransformers:
   - group: apimanagement
+    version: v20240501
+    name: SamplingSettings
+    property: Percentage
+    target:
+      name: float
+      optional: true
+    because: a percentage may be a fraction; the generator makes it a whole number because its bounds are (HFL-1765)
+  - group: apimanagement
+    version: v20240501
+    name: LoggerContractProperties_STATUS
+    property: Credentials
+    remove: true
+    because: a credential; not shown in the status (HFL-1765)
+  - group: apimanagement
     version: v20261101
     name: AiGatewayOpenTelemetryConfiguration_STATUS
     property: Headers

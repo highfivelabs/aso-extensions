@@ -32,6 +32,24 @@ typeFilters:
     group: securityinsights
     because: every other version is left alone
 typeTransformers:
+  - group: securityinsights
+    version: v20250901
+    name: SessionAuthModel_STATUS
+    property: Password
+    remove: true
+    because: a credential; not shown in the status (HFL-1765)
+  - group: securityinsights
+    version: v20250901
+    name: JwtAuthModel_STATUS
+    property: Password
+    remove: true
+    because: a credential; not shown in the status (HFL-1765)
+  - group: securityinsights
+    version: v20250901
+    name: ApiKeyAuthModel_STATUS
+    property: ApiKey
+    remove: true
+    because: a credential; not shown in the status (HFL-1765)
   # Directly recursive types stop the generator ("cannot be unrolled"): a
   # template's read-only dependantTemplates are templates, and a
   # dependency's criteria are dependencies. Removed; a content item's single

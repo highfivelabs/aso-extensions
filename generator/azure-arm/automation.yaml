@@ -38,6 +38,18 @@ typeTransformers:
     because: it may hold a SAS token; not shown in the status
   - group: automation
     version: v20241023
+    name: WebhookProperties_STATUS
+    property: Uri
+    remove: true
+    because: a credential; not shown in the status (HFL-1765)
+  - group: automation
+    version: v20241023
+    name: ConnectionProperties_STATUS
+    property: FieldDefinitionValues
+    remove: true
+    because: a credential; not shown in the status (HFL-1765)
+  - group: automation
+    version: v20241023
     name: DscNodeConfigurationProperties_STATUS
     property: Source
     remove: true

@@ -159,6 +159,9 @@ tasks:
       - hack/test-matrix-preamble.sh
       - hack/ci/test-lint-packages.sh
       - hack/ci/test-codeql-build.sh
+      # No CRD's status shows a credential (test/crds/status-names.txt: names
+      # that only look like one).
+      - go test ./test/crds/... -count=1
       - python3 -B -m unittest discover -s tests/immutable
 
   # Some packages' tests, as test runs them: what CI runs for a pull request

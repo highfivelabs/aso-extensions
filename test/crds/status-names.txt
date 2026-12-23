@@ -1,0 +1,9 @@
+# Status properties whose name looks like a credential's and whose value is
+# none (test/crds/status_secrets_test.go): group/Kind path: reason.
+dashboard.azure.hfl.dev/Grafana properties.apiKey: whether API keys are enabled
+iotoperations.azure.hfl.dev/InstancesAkriConnectorTemplate properties.runtimeConfiguration.managedConfiguration.managedConfigurationSettings.imageConfiguration.secrets[].secretKey: the name of a key of a secret in the cluster
+iotoperations.azure.hfl.dev/InstancesAkriConnectorTemplate properties.runtimeConfiguration.managedConfiguration.managedConfigurationSettings.statefulSetConfiguration.secrets[].secretKey: the name of a key of a secret in the cluster
+labservices.azure.hfl.dev/Lab virtualMachineProfile.useSharedPassword: whether the machines share a password
+network.azure.hfl.dev/AuthenticationPolicy properties.authenticationProperties.clientSecret: the Key Vault address of the secret
+networkcloud.azure.hfl.dev/Cluster aggregatorOrSingleRackDefinition.bareMetalMachineConfigurationData[].bmcConnectionString: the address and protocol of a management controller
+networkcloud.azure.hfl.dev/Cluster computeRackDefinitions[].bareMetalMachineConfigurationData[].bmcConnectionString: the address and protocol of a management controller
