@@ -77,7 +77,12 @@ groupModelConfiguration:
     ClusterDefinition:
       Configurations:
         $importSecretMode: required # a section for each key; the gateway section holds a password
+    Role:
+      ScriptActions:
+        $importSecretMode: never # a list of scripts; the specification marks the whole list as secret
     LinuxOperatingSystemProfile:
+      SshProfile:
+        $importSecretMode: never # public keys
       Password:
         $importSecretMode: required # the SSH password
     SshPublicKey:
