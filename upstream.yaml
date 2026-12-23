@@ -77,6 +77,7 @@ patches:
   - {file: patches/azure-service-operator/0074-generator-receiver-any-single-word.patch, pin: azure-service-operator, upstream_candidate: "yes"}
   - {file: patches/azure-service-operator/0076-generator-enum-variants.patch, pin: azure-service-operator, upstream_candidate: "yes"}
   - {file: patches/azure-service-operator/0077-generator-optional-secret-map.patch, pin: azure-service-operator, upstream_candidate: "yes"}
+  - {file: patches/azure-service-operator/0080-arm-created-once.patch, pin: azure-service-operator, upstream_candidate: "yes"}
 
 # "What is copied, from where": here (our paths) and from (ASO's paths at
 # the pin, from the repository root, so under v2/; a directory ends in /).

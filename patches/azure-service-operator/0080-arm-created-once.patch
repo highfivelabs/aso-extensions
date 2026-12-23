@@ -1,0 +1,70 @@
+diff --git a/v2/internal/reconcilers/arm/azure_generic_arm_reconciler_instance.go b/v2/internal/reconcilers/arm/azure_generic_arm_reconciler_instance.go
+--- a/v2/internal/reconcilers/arm/azure_generic_arm_reconciler_instance.go
++++ b/v2/internal/reconcilers/arm/azure_generic_arm_reconciler_instance.go
+@@ -422,6 +422,20 @@
+ 	if err != nil {
+ 		return ctrl.Result{}, err
+ 	}
++	// Modified by High Five Labs: a kind whose PUT only creates is not sent
++	// again once it is in Azure; the rest of a successful reconcile runs as
++	// after a PUT.
++	if once, ok := r.Extension.(extensions.CreatedOnce); ok && once.CreatedOnce() {
++		made, madeErr := r.isMade(ctx, armResource)
++		if madeErr != nil {
++			return ctrl.Result{}, r.MakeReadyConditionImpactingErrorFromError(madeErr)
++		}
++		if made {
++			r.Log.V(Status).Info("Azure has the resource and its PUT only creates; not sending it", "id", armResource.GetID())
++			return ctrl.Result{}, r.handleCreateOrUpdateSuccess(ctx, ManageResource, reconcilePolicies)
++		}
++	}
++
+ 	// Modified by High Five Labs: with a Differ, the resource is read first
+ 	// and no PUT is sent when Azure already holds what it would send (an
+ 	// adoption, a resync, a change of operatorSpec only). The rest of a
+@@ -506,6 +520,24 @@
+ 	}
+ 	sum := sha256.Sum256(raw)
+ 	return hex.EncodeToString(sum[:]), nil
++}
++
++// isMade is whether Azure has the resource and did not fail to make it.
++// Modified by High Five Labs: new.
++func (r *azureDeploymentReconcilerInstance) isMade(ctx context.Context, armResource genruntime.ARMResource) (bool, error) {
++	live := struct {
++		Properties struct {
++			ProvisioningState string `json:"provisioningState"`
++		} `json:"properties"`
++	}{}
++	if _, err := r.ARMConnection.Client().GetByID(ctx, armResource.GetID(), armResource.Spec().GetAPIVersion(), &live); err != nil {
++		if genericarmclient.IsNotFoundError(err) {
++			return false, nil
++		}
++		return false, eris.Wrapf(err, "reading %q", armResource.GetID())
++	}
++	state := live.Properties.ProvisioningState
++	return !strings.EqualFold(state, "Failed") && !strings.EqualFold(state, "Canceled"), nil
+ }
+ 
+ // liveDiff reads the resource and compares it with armResource's body
+diff --git a/v2/pkg/genruntime/extensions/created_once.go b/v2/pkg/genruntime/extensions/created_once.go
+new file mode 100644
+--- /dev/null
++++ b/v2/pkg/genruntime/extensions/created_once.go
+@@ -0,0 +1,16 @@
++/*
++ * Copyright (c) Microsoft Corporation.
++ * Licensed under the MIT license.
++ */
++
++// Modified by High Five Labs: a new extension interface.
++
++package extensions
++
++// CreatedOnce is implemented by resources whose PUT creates them and cannot update them. The reconciler looks for the
++// resource before each PUT, and sends none when Azure has it: the reconcile then ends as one whose PUT succeeded. A
++// resource that Azure failed to make is sent again.
++type CreatedOnce interface {
++	// CreatedOnce is whether Azure refuses a PUT of the resource once it exists.
++	CreatedOnce() bool
++}
