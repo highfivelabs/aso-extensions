@@ -2,7 +2,8 @@
 # version): an instance on an Arc-enabled cluster, its MQTT brokers, connectors,
 # and data flows. Azure Service Operator has none of it (docs/plan.md f125).
 # Owned by a resource group, our Instance and its brokers, templates and
-# profiles. Every credential is the name of a secret in that cluster.
+# profiles. A credential is the name of a secret in that cluster, but for the
+# headers sent to a custom authentication server, which may come from a Secret here.
 typeFilters:
   - action: include
     group: iotoperations
@@ -11,6 +12,13 @@ typeFilters:
   - action: prune
     group: iotoperations
     because: every other version is left alone
+typeTransformers:
+  - group: iotoperations
+    version: v20261001
+    name: BrokerAuthenticatorMethodCustom_STATUS
+    property: Headers
+    remove: true
+    because: may hold a credential; not shown in the status
 groupModelConfiguration:
   2026-10-01:
     Instance:
@@ -106,3 +114,6 @@ groupModelConfiguration:
     DataflowEndpointKafka:
       ConsumerGroupId:
         $referenceType: simple # a Kafka consumer group's name
+    BrokerAuthenticatorMethodCustom:
+      Headers:
+        $importSecretMode: optional # plain values, or an API key or a token from a Secret
