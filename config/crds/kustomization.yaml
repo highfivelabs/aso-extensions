@@ -104,6 +104,10 @@ resources:
 - app.azure.hfl.dev_sandboxgroups.yaml
 - app.azure.hfl.dev_sandboxgroupsvnetconnections.yaml
 - app.azure.hfl.dev_sessionpools.yaml
+- appcomplianceautomation.azure.hfl.dev_reports.yaml
+- appcomplianceautomation.azure.hfl.dev_reportsevidences.yaml
+- appcomplianceautomation.azure.hfl.dev_reportsscopingconfigurations.yaml
+- appcomplianceautomation.azure.hfl.dev_reportswebhooks.yaml
 - appconfiguration.azure.hfl.dev_configurationstoresprivateendpointconnections.yaml
 - arize.azure.hfl.dev_organizations.yaml
 - attestation.azure.hfl.dev_attestationproviders.yaml
@@ -268,6 +272,7 @@ resources:
 - cognitiveservices.azure.hfl.dev_commitmentplansaccountassociations.yaml
 - cognitiveservices.azure.hfl.dev_raiexternalsafetyproviders.yaml
 - cognitiveservices.azure.hfl.dev_raipolicies.yaml
+- community.azure.hfl.dev_communitytrainings.yaml
 - commvault.azure.hfl.dev_cloudaccounts.yaml
 - commvault.azure.hfl.dev_cloudaccountsplans.yaml
 - commvault.azure.hfl.dev_cloudaccountsprotectiongroups.yaml
@@ -463,6 +468,9 @@ resources:
 - dbforpostgresql.azure.hfl.dev_servergroupsv2roles.yaml
 - dbforpostgresql.azure.hfl.dev_servergroupsv2s.yaml
 - dbforpostgresql.azure.hfl.dev_users.yaml
+- delegatednetwork.azure.hfl.dev_controllers.yaml
+- delegatednetwork.azure.hfl.dev_delegatedsubnets.yaml
+- delegatednetwork.azure.hfl.dev_orchestrators.yaml
 - dell.azure.hfl.dev_filesystems.yaml
 - desktopvirtualization.azure.hfl.dev_appattachpackages.yaml
 - desktopvirtualization.azure.hfl.dev_applicationgroups.yaml
@@ -604,6 +612,8 @@ resources:
 - edge.azure.hfl.dev_targetssolutions.yaml
 - edge.azure.hfl.dev_targetssolutionsinstances.yaml
 - edge.azure.hfl.dev_targetssolutionsversions.yaml
+- edgeorder.azure.hfl.dev_addresses.yaml
+- edgeorder.azure.hfl.dev_orderitems.yaml
 - elastic.azure.hfl.dev_monitors.yaml
 - elastic.azure.hfl.dev_monitorsmonitoredsubscriptions.yaml
 - elastic.azure.hfl.dev_monitorsopenaiintegrations.yaml
@@ -699,6 +709,8 @@ resources:
 - insights.azure.hfl.dev_tenantactiongroups.yaml
 - insights.azure.hfl.dev_workbooktemplates.yaml
 - iotcentral.azure.hfl.dev_iotapps.yaml
+- iotfirmwaredefense.azure.hfl.dev_workspaces.yaml
+- iotfirmwaredefense.azure.hfl.dev_workspacesfirmwares.yaml
 - iotoperations.azure.hfl.dev_instances.yaml
 - iotoperations.azure.hfl.dev_instancesakriconnectortemplates.yaml
 - iotoperations.azure.hfl.dev_instancesakriconnectortemplatesconnectors.yaml
@@ -817,6 +829,7 @@ resources:
 - management.azure.hfl.dev_managementgroupssettings.yaml
 - management.azure.hfl.dev_managementgroupssubscriptions.yaml
 - management.azure.hfl.dev_servicegroups.yaml
+- manufacturingplatform.azure.hfl.dev_manufacturingdataservices.yaml
 - maps.azure.hfl.dev_accounts.yaml
 - mission.azure.hfl.dev_approvals.yaml
 - mission.azure.hfl.dev_communities.yaml
@@ -1005,6 +1018,9 @@ resources:
 - purview.azure.hfl.dev_accountskafkaconfigurations.yaml
 - purview.azure.hfl.dev_accountsprivateendpointconnections.yaml
 - qumulo.azure.hfl.dev_filesystems.yaml
+- recommendationsservice.azure.hfl.dev_accounts.yaml
+- recommendationsservice.azure.hfl.dev_accountsmodelings.yaml
+- recommendationsservice.azure.hfl.dev_accountsserviceendpoints.yaml
 - recoveryservices.azure.hfl.dev_vaults.yaml
 - recoveryservices.azure.hfl.dev_vaultsbackupconfigs.yaml
 - recoveryservices.azure.hfl.dev_vaultsbackupencryptionconfigs.yaml

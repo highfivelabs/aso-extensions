@@ -14,6 +14,7 @@ rules:
   - apicenter.azure.hfl.dev
   - apimanagement.azure.hfl.dev
   - app.azure.hfl.dev
+  - appcomplianceautomation.azure.hfl.dev
   - appconfiguration.azure.hfl.dev
   - arize.azure.hfl.dev
   - attestation.azure.hfl.dev
@@ -39,6 +40,7 @@ rules:
   - cloudngfw.azure.hfl.dev
   - codesigning.azure.hfl.dev
   - cognitiveservices.azure.hfl.dev
+  - community.azure.hfl.dev
   - commvault.azure.hfl.dev
   - compute.azure.hfl.dev
   - confidentialledger.azure.hfl.dev
@@ -61,6 +63,7 @@ rules:
   - datashare.azure.hfl.dev
   - dbformysql.azure.hfl.dev
   - dbforpostgresql.azure.hfl.dev
+  - delegatednetwork.azure.hfl.dev
   - dell.azure.hfl.dev
   - desktopvirtualization.azure.hfl.dev
   - devcenter.azure.hfl.dev
@@ -76,6 +79,7 @@ rules:
   - durabletask.azure.hfl.dev
   - dynatrace.azure.hfl.dev
   - edge.azure.hfl.dev
+  - edgeorder.azure.hfl.dev
   - elastic.azure.hfl.dev
   - elasticsan.azure.hfl.dev
   - eventgrid.azure.hfl.dev
@@ -97,6 +101,7 @@ rules:
   - informatica.azure.hfl.dev
   - insights.azure.hfl.dev
   - iotcentral.azure.hfl.dev
+  - iotfirmwaredefense.azure.hfl.dev
   - iotoperations.azure.hfl.dev
   - keyvault.azure.hfl.dev
   - kubernetes.azure.hfl.dev
@@ -113,6 +118,7 @@ rules:
   - managednetworkfabric.azure.hfl.dev
   - managedservices.azure.hfl.dev
   - management.azure.hfl.dev
+  - manufacturingplatform.azure.hfl.dev
   - maps.azure.hfl.dev
   - mission.azure.hfl.dev
   - mongodb.azure.hfl.dev
@@ -134,6 +140,7 @@ rules:
   - purestorage.azure.hfl.dev
   - purview.azure.hfl.dev
   - qumulo.azure.hfl.dev
+  - recommendationsservice.azure.hfl.dev
   - recoveryservices.azure.hfl.dev
   - relationships.azure.hfl.dev
   - relay.azure.hfl.dev
@@ -177,6 +184,7 @@ rules:
   - apicenter.azure.hfl.dev
   - apimanagement.azure.hfl.dev
   - app.azure.hfl.dev
+  - appcomplianceautomation.azure.hfl.dev
   - appconfiguration.azure.hfl.dev
   - arize.azure.hfl.dev
   - attestation.azure.hfl.dev
@@ -202,6 +210,7 @@ rules:
   - cloudngfw.azure.hfl.dev
   - codesigning.azure.hfl.dev
   - cognitiveservices.azure.hfl.dev
+  - community.azure.hfl.dev
   - commvault.azure.hfl.dev
   - compute.azure.hfl.dev
   - confidentialledger.azure.hfl.dev
@@ -224,6 +233,7 @@ rules:
   - datashare.azure.hfl.dev
   - dbformysql.azure.hfl.dev
   - dbforpostgresql.azure.hfl.dev
+  - delegatednetwork.azure.hfl.dev
   - dell.azure.hfl.dev
   - desktopvirtualization.azure.hfl.dev
   - devcenter.azure.hfl.dev
@@ -239,6 +249,7 @@ rules:
   - durabletask.azure.hfl.dev
   - dynatrace.azure.hfl.dev
   - edge.azure.hfl.dev
+  - edgeorder.azure.hfl.dev
   - elastic.azure.hfl.dev
   - elasticsan.azure.hfl.dev
   - eventgrid.azure.hfl.dev
@@ -260,6 +271,7 @@ rules:
   - informatica.azure.hfl.dev
   - insights.azure.hfl.dev
   - iotcentral.azure.hfl.dev
+  - iotfirmwaredefense.azure.hfl.dev
   - iotoperations.azure.hfl.dev
   - keyvault.azure.hfl.dev
   - kubernetes.azure.hfl.dev
@@ -276,6 +288,7 @@ rules:
   - managednetworkfabric.azure.hfl.dev
   - managedservices.azure.hfl.dev
   - management.azure.hfl.dev
+  - manufacturingplatform.azure.hfl.dev
   - maps.azure.hfl.dev
   - mission.azure.hfl.dev
   - mongodb.azure.hfl.dev
@@ -297,6 +310,7 @@ rules:
   - purestorage.azure.hfl.dev
   - purview.azure.hfl.dev
   - qumulo.azure.hfl.dev
+  - recommendationsservice.azure.hfl.dev
   - recoveryservices.azure.hfl.dev
   - relationships.azure.hfl.dev
   - relay.azure.hfl.dev

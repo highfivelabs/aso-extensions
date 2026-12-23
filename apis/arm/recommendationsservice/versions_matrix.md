@@ -1,0 +1,36 @@
+| Type Definitions in package "recommendationsservice" | v20220201 |
+|------------------------------------------------------|-----------|
+| APIVersion                                           | v20220201 |
+| Account                                              | v20220201 |
+| Account_Properties_Configuration_STATUS              | v20220201 |
+| Account_Properties_Configuration_Spec                | v20220201 |
+| Account_Properties_STATUS                            | v20220201 |
+| Account_Properties_Spec                              | v20220201 |
+| Account_STATUS                                       | v20220201 |
+| Account_Spec                                         | v20220201 |
+| AccountsModeling                                     | v20220201 |
+| AccountsModeling_STATUS                              | v20220201 |
+| AccountsModeling_Spec                                | v20220201 |
+| AccountsServiceEndpoint                              | v20220201 |
+| AccountsServiceEndpoint_STATUS                       | v20220201 |
+| AccountsServiceEndpoint_Spec                         | v20220201 |
+| Accounts_Modeling_Properties_Features_STATUS         | v20220201 |
+| Accounts_Modeling_Properties_Features_Spec           | v20220201 |
+| Accounts_Modeling_Properties_Frequency_STATUS        | v20220201 |
+| Accounts_Modeling_Properties_Frequency_Spec          | v20220201 |
+| Accounts_Modeling_Properties_STATUS                  | v20220201 |
+| Accounts_Modeling_Properties_Size_STATUS             | v20220201 |
+| Accounts_Modeling_Properties_Size_Spec               | v20220201 |
+| Accounts_Modeling_Properties_Spec                    | v20220201 |
+| Accounts_ServiceEndpoint_Properties_STATUS           | v20220201 |
+| Accounts_ServiceEndpoint_Properties_Spec             | v20220201 |
+| CorsRule                                             | v20220201 |
+| CorsRule_STATUS                                      | v20220201 |
+| EndpointAuthentication                               | v20220201 |
+| EndpointAuthentication_PrincipalType                 | v20220201 |
+| EndpointAuthentication_PrincipalType_STATUS          | v20220201 |
+| EndpointAuthentication_STATUS                        | v20220201 |
+| ModelingInputData                                    | v20220201 |
+| SystemData_CreatedByType_STATUS                      | v20220201 |
+| SystemData_LastModifiedByType_STATUS                 | v20220201 |
+| SystemData_STATUS                                    | v20220201 |

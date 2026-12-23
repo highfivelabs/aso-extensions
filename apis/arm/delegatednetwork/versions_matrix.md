@@ -1,0 +1,30 @@
+| Type Definitions in package "delegatednetwork"          | v20210315 |
+|---------------------------------------------------------|-----------|
+| APIVersion                                              | v20210315 |
+| Controller                                              | v20210315 |
+| ControllerDetails                                       | v20210315 |
+| ControllerDetails_STATUS                                | v20210315 |
+| Controller_STATUS                                       | v20210315 |
+| Controller_Spec                                         | v20210315 |
+| DelegatedControllerProperties_ProvisioningState_STATUS  | v20210315 |
+| DelegatedControllerProperties_STATUS                    | v20210315 |
+| DelegatedSubnet                                         | v20210315 |
+| DelegatedSubnetProperties                               | v20210315 |
+| DelegatedSubnetProperties_ProvisioningState_STATUS      | v20210315 |
+| DelegatedSubnetProperties_STATUS                        | v20210315 |
+| DelegatedSubnet_STATUS                                  | v20210315 |
+| DelegatedSubnet_Spec                                    | v20210315 |
+| Orchestrator                                            | v20210315 |
+| OrchestratorIdentity                                    | v20210315 |
+| OrchestratorIdentity_STATUS                             | v20210315 |
+| OrchestratorIdentity_Type                               | v20210315 |
+| OrchestratorIdentity_Type_STATUS                        | v20210315 |
+| OrchestratorResourceProperties                          | v20210315 |
+| OrchestratorResourceProperties_ProvisioningState_STATUS | v20210315 |
+| OrchestratorResourceProperties_STATUS                   | v20210315 |
+| Orchestrator_Kind_STATUS                                | v20210315 |
+| Orchestrator_Kind_Spec                                  | v20210315 |
+| Orchestrator_STATUS                                     | v20210315 |
+| Orchestrator_Spec                                       | v20210315 |
+| SubnetDetails                                           | v20210315 |
+| SubnetDetails_STATUS                                    | v20210315 |

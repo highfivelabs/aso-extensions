@@ -198,10 +198,10 @@ Microsoft.App,Microsoft.App/managedEnvironments/storages,9,,0,app.azure.hfl.dev/
 Microsoft.App,Microsoft.App/sandboxGroups,3,,0,app.azure.hfl.dev/SandboxGroup,3,0,false,spec_api=2026-07-01; ours_api=2026-07-01,3,0,3,0
 Microsoft.App,Microsoft.App/sandboxGroups/vnetConnections,1,,0,app.azure.hfl.dev/SandboxGroupsVnetConnection,1,0,false,spec_api=2026-07-01; ours_api=2026-07-01,1,0,1,0
 Microsoft.App,Microsoft.App/sessionPools,46,,0,app.azure.hfl.dev/SessionPool,31,15,false,spec_api=2026-07-01; ours_api=2026-01-01; ours-api-differs-from-spec,46,0,31,15
-Microsoft.AppComplianceAutomation,Microsoft.AppComplianceAutomation/reports,12,,0,,0,12,false,spec_api=2024-06-27,12,0,0,12
-Microsoft.AppComplianceAutomation,Microsoft.AppComplianceAutomation/reports/evidences,5,,0,,0,5,false,spec_api=2024-06-27,5,0,0,5
-Microsoft.AppComplianceAutomation,Microsoft.AppComplianceAutomation/reports/scopingConfigurations,2,,0,,0,2,false,spec_api=2024-06-27,2,0,0,2
-Microsoft.AppComplianceAutomation,Microsoft.AppComplianceAutomation/reports/webhooks,8,,0,,0,8,false,spec_api=2024-06-27,8,0,0,8
+Microsoft.AppComplianceAutomation,Microsoft.AppComplianceAutomation/reports,12,,0,appcomplianceautomation.azure.hfl.dev/Report,12,0,false,spec_api=2024-06-27; ours_api=2024-06-27,12,0,12,0
+Microsoft.AppComplianceAutomation,Microsoft.AppComplianceAutomation/reports/evidences,5,,0,appcomplianceautomation.azure.hfl.dev/ReportsEvidence,5,0,false,spec_api=2024-06-27; ours_api=2024-06-27,5,0,5,0
+Microsoft.AppComplianceAutomation,Microsoft.AppComplianceAutomation/reports/scopingConfigurations,2,,0,appcomplianceautomation.azure.hfl.dev/ReportsScopingConfiguration,2,0,false,spec_api=2024-06-27; ours_api=2024-06-27,2,0,2,0
+Microsoft.AppComplianceAutomation,Microsoft.AppComplianceAutomation/reports/webhooks,8,,0,appcomplianceautomation.azure.hfl.dev/ReportsWebhook,8,0,false,spec_api=2024-06-27; ours_api=2024-06-27,8,0,8,0
 Microsoft.AppConfiguration,Microsoft.AppConfiguration/configurationStores,15,appconfiguration.azure.com/ConfigurationStore,15,,0,0,false,spec_api=2024-06-01; official_api=2024-06-01,15,15,0,0
 Microsoft.AppConfiguration,Microsoft.AppConfiguration/configurationStores/keyValues,3,appconfiguration.azure.com/KeyValue,3,,0,0,false,spec_api=2024-06-01; official_api=2024-06-01,3,3,0,0
 Microsoft.AppConfiguration,Microsoft.AppConfiguration/configurationStores/privateEndpointConnections,3,,0,appconfiguration.azure.hfl.dev/ConfigurationStoresPrivateEndpointConnection,3,0,false,spec_api=2024-06-01; ours_api=2024-06-01,3,0,3,0
@@ -620,7 +620,7 @@ Microsoft.Communication,Microsoft.Communication/emailServices/domains,4,communic
 Microsoft.Communication,Microsoft.Communication/emailServices/domains/senderUsernames,2,communication.azure.com/SenderUsername,2,,0,0,false,spec_api=2026-03-18; official_api=2023-04-01; official-api-differs-from-spec,2,2,0,0
 Microsoft.Communication,Microsoft.Communication/emailServices/domains/suppressionLists,1,,0,,0,1,false,spec_api=2026-03-18,1,0,0,1
 Microsoft.Communication,Microsoft.Communication/emailServices/domains/suppressionLists/suppressionListAddresses,4,,0,,0,4,false,spec_api=2026-03-18,4,0,0,4
-Microsoft.Community,Microsoft.Community/communityTrainings,22,,0,,0,22,false,spec_api=2023-11-01,22,0,0,22
+Microsoft.Community,Microsoft.Community/communityTrainings,22,,0,community.azure.hfl.dev/CommunityTraining,22,0,false,spec_api=2023-11-01; ours_api=2023-11-01,22,0,22,0
 Microsoft.Compute,Microsoft.Compute/availabilitySets,14,compute.azure.com/AvailabilitySet,11,,0,3,false,spec_api=2026-04-01; official_api=2024-11-01; official-api-differs-from-spec,14,11,2,1
 Microsoft.Compute,Microsoft.Compute/capacityReservationGroups,5,compute.azure.com/CapacityReservationGroup,5,,0,0,false,spec_api=2026-04-01; official_api=2025-04-01; official-api-differs-from-spec,5,5,0,0
 Microsoft.Compute,Microsoft.Compute/capacityReservationGroups/capacityReservations,9,compute.azure.com/CapacityReservation,8,,0,1,false,spec_api=2026-04-01; official_api=2025-04-01; official-api-differs-from-spec,9,8,0,1
@@ -896,9 +896,9 @@ Microsoft.DBforPostgreSQL,Microsoft.DBforPostgreSQL/serverGroupsv2/privateEndpoi
 Microsoft.DBforPostgreSQL,Microsoft.DBforPostgreSQL/serverGroupsv2/roles,1,,0,dbforpostgresql.azure.hfl.dev/ServerGroupsv2Role,1,0,false,spec_api=2022-11-08; ours_api=2022-11-08,1,0,1,0
 Microsoft.DBforPostgreSQL,Microsoft.DBforPostgreSQL/servers/keys,2,,0,,0,2,false,spec_api=2020-01-01,2,0,0,2
 Microsoft.DBforPostgreSQL,Microsoft.DBforPostgreSQL/servers/securityAlertPolicies,7,,0,,0,7,false,spec_api=2017-12-01,7,0,0,7
-Microsoft.DelegatedNetwork,Microsoft.DelegatedNetwork/controller,2,,0,,0,2,false,spec_api=2021-03-15,2,0,0,2
-Microsoft.DelegatedNetwork,Microsoft.DelegatedNetwork/delegatedSubnets,4,,0,,0,4,false,spec_api=2021-03-15,4,0,0,4
-Microsoft.DelegatedNetwork,Microsoft.DelegatedNetwork/orchestrators,10,,0,,0,10,false,spec_api=2021-03-15,10,0,0,10
+Microsoft.DelegatedNetwork,Microsoft.DelegatedNetwork/controller,2,,0,delegatednetwork.azure.hfl.dev/Controller,2,0,false,spec_api=2021-03-15; ours_api=2021-03-15,2,0,2,0
+Microsoft.DelegatedNetwork,Microsoft.DelegatedNetwork/delegatedSubnets,4,,0,delegatednetwork.azure.hfl.dev/DelegatedSubnet,4,0,false,spec_api=2021-03-15; ours_api=2021-03-15,4,0,4,0
+Microsoft.DelegatedNetwork,Microsoft.DelegatedNetwork/orchestrators,10,,0,delegatednetwork.azure.hfl.dev/Orchestrator,10,0,false,spec_api=2021-03-15; ours_api=2021-03-15,10,0,10,0
 Microsoft.DependencyMap,Microsoft.DependencyMap/maps,3,,0,,0,3,false,spec_api=2025-07-01-preview; spec-preview-only,3,0,0,3
 Microsoft.DependencyMap,Microsoft.DependencyMap/maps/discoverySources,4,,0,,0,4,false,spec_api=2025-07-01-preview; spec-preview-only,4,0,0,4
 Microsoft.Deployment.Admin,Microsoft.Deployment.Admin/locations/fileContainers,2,,0,,0,2,false,spec_api=2019-01-01; spec-preview-only,2,0,0,2
@@ -1081,8 +1081,8 @@ Microsoft.Edge,Microsoft.Edge/targets/solutions,3,,0,edge.azure.hfl.dev/TargetsS
 Microsoft.Edge,Microsoft.Edge/targets/solutions/instances,8,,0,edge.azure.hfl.dev/TargetsSolutionsInstance,8,0,false,spec_api=2026-06-01; ours_api=2026-06-01,8,0,8,0
 Microsoft.Edge,Microsoft.Edge/targets/solutions/versions,3,,0,edge.azure.hfl.dev/TargetsSolutionsVersion,3,0,false,spec_api=2026-06-01; ours_api=2026-06-01,3,0,3,0
 Microsoft.EdgeOperator,Microsoft.EdgeOperator/systemConfiguration,4,,0,,0,4,false,spec_api=2026-06-01-preview; spec-preview-only,4,0,0,4
-Microsoft.EdgeOrder,Microsoft.EdgeOrder/addresses,18,,0,,0,18,false,spec_api=2024-02-01,18,0,0,18
-Microsoft.EdgeOrder,Microsoft.EdgeOrder/orderItems,62,,0,,0,62,false,spec_api=2024-02-01,32,0,0,32
+Microsoft.EdgeOrder,Microsoft.EdgeOrder/addresses,18,,0,edgeorder.azure.hfl.dev/Address,18,0,false,spec_api=2024-02-01; ours_api=2024-02-01,18,0,18,0
+Microsoft.EdgeOrder,Microsoft.EdgeOrder/orderItems,62,,0,edgeorder.azure.hfl.dev/OrderItem,59,3,false,spec_api=2024-02-01; ours_api=2024-02-01,32,0,30,2
 Microsoft.Education,Microsoft.Education/labs,5,,0,,0,5,false,spec_api=2021-12-01-preview; spec-preview-only,5,0,0,5
 Microsoft.Education,Microsoft.Education/labs/students,9,,0,,0,9,false,spec_api=2021-12-01-preview; spec-preview-only,9,0,0,9
 Microsoft.Elastic,Microsoft.Elastic/monitors,31,,0,elastic.azure.hfl.dev/Monitor,29,2,false,spec_api=2025-06-01; ours_api=2025-06-01,31,0,29,2
@@ -1270,8 +1270,8 @@ Microsoft.Intune,Microsoft.Intune/locations/iosPolicies,19,,0,,0,19,false,spec_a
 Microsoft.Intune,Microsoft.Intune/locations/iosPolicies/apps,1,,0,,0,1,false,spec_api=2015-01-14-preview; spec-preview-only,0,0,0,0
 Microsoft.Intune,Microsoft.Intune/locations/iosPolicies/groups,1,,0,,0,1,false,spec_api=2015-01-14-preview; spec-preview-only,0,0,0,0
 Microsoft.IoTCentral,Microsoft.IoTCentral/iotApps,7,,0,iotcentral.azure.hfl.dev/IotApp,7,0,false,spec_api=2021-06-01; ours_api=2021-06-01,7,0,7,0
-Microsoft.IoTFirmwareDefense,Microsoft.IoTFirmwareDefense/workspaces,8,,0,,0,8,false,spec_api=2025-08-02,8,0,0,8
-Microsoft.IoTFirmwareDefense,Microsoft.IoTFirmwareDefense/workspaces/firmwares,9,,0,,0,9,false,spec_api=2025-08-02,9,0,0,9
+Microsoft.IoTFirmwareDefense,Microsoft.IoTFirmwareDefense/workspaces,8,,0,iotfirmwaredefense.azure.hfl.dev/Workspace,7,1,false,spec_api=2025-08-02; ours_api=2025-08-02,8,0,7,1
+Microsoft.IoTFirmwareDefense,Microsoft.IoTFirmwareDefense/workspaces/firmwares,9,,0,iotfirmwaredefense.azure.hfl.dev/WorkspacesFirmware,6,3,false,spec_api=2025-08-02; ours_api=2025-08-02,9,0,6,3
 Microsoft.IoTOperations,Microsoft.IoTOperations/instances,13,,0,iotoperations.azure.hfl.dev/Instance,13,0,false,spec_api=2026-10-01; ours_api=2026-10-01,13,0,13,0
 Microsoft.IoTOperations,Microsoft.IoTOperations/instances/akriConnectorTemplates,47,,0,iotoperations.azure.hfl.dev/InstancesAkriConnectorTemplate,47,0,false,spec_api=2026-10-01; ours_api=2026-10-01,47,0,47,0
 Microsoft.IoTOperations,Microsoft.IoTOperations/instances/akriConnectorTemplates/connectors,3,,0,iotoperations.azure.hfl.dev/InstancesAkriConnectorTemplatesConnector,2,1,false,spec_api=2026-10-01; ours_api=2026-10-01,3,0,2,1
@@ -1456,7 +1456,7 @@ Microsoft.Management,Microsoft.Management/managementGroups/settings,2,,0,managem
 Microsoft.Management,Microsoft.Management/managementGroups/subscriptions,0,,0,management.azure.hfl.dev/ManagementGroupsSubscription,0,0,false,spec_api=2023-04-01; ours_api=2023-04-01,0,0,0,0
 Microsoft.Management,Microsoft.Management/serviceGroups,5,,0,management.azure.hfl.dev/ServiceGroup,5,0,false,spec_api=2026-08-01; ours_api=2026-08-01,5,0,5,0
 Microsoft.ManagementPartner,Microsoft.ManagementPartner/partners,0,,0,,0,0,false,spec_api=2018-02-01; spec-preview-only,0,0,0,0
-Microsoft.ManufacturingPlatform,Microsoft.ManufacturingPlatform/manufacturingDataServices,33,,0,,0,33,false,spec_api=2025-03-01,33,0,0,33
+Microsoft.ManufacturingPlatform,Microsoft.ManufacturingPlatform/manufacturingDataServices,33,,0,manufacturingplatform.azure.hfl.dev/ManufacturingDataService,33,0,false,spec_api=2025-03-01; ours_api=2025-03-01,33,0,33,0
 Microsoft.Maps,Microsoft.Maps/accounts,15,,0,maps.azure.hfl.dev/Account,15,0,false,spec_api=2023-06-01; ours_api=2023-06-01,15,0,15,0
 Microsoft.Maps,Microsoft.Maps/accounts/creators,3,,0,,0,3,false,spec_api=2023-06-01,3,0,0,3
 Microsoft.Marketplace,Microsoft.Marketplace/mysolutions,11,,0,,0,11,false,spec_api=2023-03-01-preview; spec-preview-only,11,0,0,11
@@ -1831,9 +1831,9 @@ Microsoft.Quota,Microsoft.Quota/groupQuotas,1,,0,,0,1,false,spec_api=2025-09-01,
 Microsoft.Quota,Microsoft.Quota/groupQuotas/resourceProviders/locationSettings,1,,0,,0,1,false,spec_api=2025-09-01,1,0,0,1
 Microsoft.Quota,Microsoft.Quota/groupQuotas/subscriptions,0,,0,,0,0,false,spec_api=2025-09-01,0,0,0,0
 Microsoft.Quota,Microsoft.Quota/quotas,6,quota.azure.com/Quota,6,,0,0,false,spec_api=2025-09-01; official_api=2025-09-01,6,6,0,0
-Microsoft.RecommendationsService,Microsoft.RecommendationsService/accounts,12,,0,,0,12,false,spec_api=2022-02-01,12,0,0,12
-Microsoft.RecommendationsService,Microsoft.RecommendationsService/accounts/modeling,6,,0,,0,6,false,spec_api=2022-02-01,6,0,0,6
-Microsoft.RecommendationsService,Microsoft.RecommendationsService/accounts/serviceEndpoints,3,,0,,0,3,false,spec_api=2022-02-01,3,0,0,3
+Microsoft.RecommendationsService,Microsoft.RecommendationsService/accounts,12,,0,recommendationsservice.azure.hfl.dev/Account,12,0,false,spec_api=2022-02-01; ours_api=2022-02-01,12,0,12,0
+Microsoft.RecommendationsService,Microsoft.RecommendationsService/accounts/modeling,6,,0,recommendationsservice.azure.hfl.dev/AccountsModeling,6,0,false,spec_api=2022-02-01; ours_api=2022-02-01,6,0,6,0
+Microsoft.RecommendationsService,Microsoft.RecommendationsService/accounts/serviceEndpoints,3,,0,recommendationsservice.azure.hfl.dev/AccountsServiceEndpoint,3,0,false,spec_api=2022-02-01; ours_api=2022-02-01,3,0,3,0
 Microsoft.RecoveryServices,Microsoft.RecoveryServices/vaults,37,,0,recoveryservices.azure.hfl.dev/Vault,35,2,false,spec_api=2026-07-01; ours_api=2026-07-01,37,0,35,2
 Microsoft.RecoveryServices,Microsoft.RecoveryServices/vaults/backupconfig,11,,0,recoveryservices.azure.hfl.dev/VaultsBackupConfig,11,0,false,spec_api=2026-10-01; ours_api=2026-07-01; ours-api-differs-from-spec,11,0,11,0
 Microsoft.RecoveryServices,Microsoft.RecoveryServices/vaults/backupEncryptionConfigs,8,,0,recoveryservices.azure.hfl.dev/VaultsBackupEncryptionConfig,8,0,false,spec_api=2026-10-01; ours_api=2026-07-01; ours-api-differs-from-spec,8,0,8,0
