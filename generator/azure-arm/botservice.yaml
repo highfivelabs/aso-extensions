@@ -369,6 +369,3 @@ groupModelConfiguration:
         $referenceType: simple # a Microsoft Entra tenant ID
       AppId:
         $referenceType: simple # the application of the site, not an ARM ID
-    PrivateEndpoint:
-      Id:
-        $referenceType: arm # the private endpoint's ARM ID
