@@ -138,9 +138,6 @@ groupModelConfiguration:
     Subnet_ServiceGateway_SubResourceEmbedded:
       Id:
         $referenceType: arm # a subnet the gateway routes for (ASO's VirtualNetworksSubnet, or an ARM ID)
-    VirtualNetwork_ServiceGateway_SubResourceEmbedded:
-      Id:
-        $referenceType: arm # the virtual network the gateway serves (ASO's VirtualNetwork, or an ARM ID)
     # Foundation row 24: DDoS custom policies and security partner providers.
     DdosCustomPolicy:
       $exportAs: DdosCustomPolicy
