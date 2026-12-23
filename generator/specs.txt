@@ -67,3 +67,5 @@ specification/machinelearningservices
 specification/netapp
 specification/databricks
 specification/relay
+specification/dashboard
+specification/desktopvirtualization

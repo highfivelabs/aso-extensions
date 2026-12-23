@@ -1,0 +1,88 @@
+# Azure Virtual Desktop (Microsoft.DesktopVirtualization, 2025-10-10, the
+# newest stable version). Azure Service Operator has none of it: host pools
+# and their MSIX packages, application groups and their applications,
+# workspaces, scaling plans and their pooled and personal schedules, app
+# attach packages, and the private endpoint connections of a host pool and a
+# workspace (docs/plan.md f102, docs/coverage/foundation.md row t21c). Owned
+# by a resource group and our HostPool, ApplicationGroup, Workspace and
+# ScalingPlan.
+#
+# Not here: a host pool's session hosts and user sessions (a virtual machine
+# registers itself with the pool's registration token; neither has a PUT).
+typeFilters:
+  - action: include
+    group: desktopvirtualization
+    version: v20251010
+    because: the newest stable version of Microsoft.DesktopVirtualization
+  - action: prune
+    group: desktopvirtualization
+    because: every other version is left alone
+# A host pool's registration token is a credential Azure makes (a machine
+# that has it joins the pool). It is not something to declare, and it must
+# not be in an object's status: it is read with the pool's
+# retrieveRegistrationToken action.
+typeTransformers:
+  - group: desktopvirtualization
+    version: v20251010
+    name: RegistrationInfo
+    property: Token
+    remove: true
+    because: a credential Azure makes, not one a user gives
+  - group: desktopvirtualization
+    version: v20251010
+    name: RegistrationInfo_STATUS
+    property: Token
+    remove: true
+    because: a credential must not be shown in the status
+groupModelConfiguration:
+  2025-10-10:
+    AppAttachPackage:
+      $exportAs: AppAttachPackage
+      $supportedFrom: v0.1.0
+    ApplicationGroup:
+      $exportAs: ApplicationGroup
+      $supportedFrom: v0.1.0
+    ApplicationGroups_Application:
+      $exportAs: ApplicationGroupsApplication
+      $supportedFrom: v0.1.0
+    HostPool:
+      $exportAs: HostPool
+      $supportedFrom: v0.1.0
+    HostPools_MsixPackage:
+      $exportAs: HostPoolsMsixPackage
+      $supportedFrom: v0.1.0
+    HostPools_PrivateEndpointConnection:
+      $exportAs: HostPoolsPrivateEndpointConnection
+      $supportedFrom: v0.1.0
+    ScalingPlan:
+      $exportAs: ScalingPlan
+      $supportedFrom: v0.1.0
+    ScalingPlans_PersonalSchedule:
+      $exportAs: ScalingPlansPersonalSchedule
+      $supportedFrom: v0.1.0
+    ScalingPlans_PooledSchedule:
+      $exportAs: ScalingPlansPooledSchedule
+      $supportedFrom: v0.1.0
+    Workspace:
+      $exportAs: Workspace
+      $supportedFrom: v0.1.0
+    Workspaces_PrivateEndpointConnection:
+      $exportAs: WorkspacesPrivateEndpointConnection
+      $supportedFrom: v0.1.0
+    AppAttachPackageProperties:
+      HostPoolReferences:
+        $referenceType: arm # the host pools the package is assigned to
+    ApplicationGroupProperties:
+      HostPoolArmPath:
+        $referenceType: arm # the pool whose desktop or applications the group publishes
+    HostPoolProperties:
+      SsoClientSecretKeyVaultPath:
+        $importSecretMode: never # where the secret is in a key vault, not the secret
+      SsoSecretType:
+        $importSecretMode: never # the kind of secret, an enum
+    ScalingHostPoolReference:
+      HostPoolArmPath:
+        $referenceType: arm # a pool the plan scales
+    WorkspaceProperties:
+      ApplicationGroupReferences:
+        $referenceType: arm # the application groups the workspace shows
