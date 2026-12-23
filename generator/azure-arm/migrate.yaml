@@ -57,12 +57,6 @@ typeTransformers:
     property: ProvisioningState
     remove: true
     because: set by Azure; should be marked readOnly
-  - group: migrate
-    version: v20240115
-    name: PrivateEndpointConnectionProperties
-    property: ProvisioningState
-    remove: true
-    because: set by Azure; should be marked readOnly
 groupModelConfiguration:
   2024-01-15:
     AssessmentProject:
