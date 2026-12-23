@@ -321,6 +321,11 @@ resources:
 - compute.azure.hfl.dev_virtualmachinescalesetsvirtualmachinesruncommands.yaml
 - compute.azure.hfl.dev_virtualmachinesdiagnosticruncommands.yaml
 - compute.azure.hfl.dev_virtualmachinesruncommands.yaml
+- computelimit.azure.hfl.dev_guestsubscriptions.yaml
+- computelimit.azure.hfl.dev_sharedlimitcaps.yaml
+- computelimit.azure.hfl.dev_sharedlimitcapsmembercapoverrides.yaml
+- computelimit.azure.hfl.dev_sharedlimits.yaml
+- computelimit.azure.hfl.dev_trustedhostsubscriptions.yaml
 - confidentialledger.azure.hfl.dev_ledgers.yaml
 - confluent.azure.hfl.dev_organizations.yaml
 - confluent.azure.hfl.dev_organizationsenvironments.yaml
@@ -531,6 +536,7 @@ resources:
 - deviceregistry.azure.hfl.dev_schemaregistriesschemas.yaml
 - deviceregistry.azure.hfl.dev_schemaregistriesschemasschemaversions.yaml
 - devices.azure.hfl.dev_iothubscertificates.yaml
+- devices.azure.hfl.dev_iothubsconsumergroups.yaml
 - devices.azure.hfl.dev_iothubsprivateendpointconnections.yaml
 - devices.azure.hfl.dev_provisioningservices.yaml
 - devices.azure.hfl.dev_provisioningservicescertificates.yaml
@@ -671,6 +677,7 @@ resources:
 - eventhub.azure.hfl.dev_namespacesschemagroups.yaml
 - extendedlocation.azure.hfl.dev_customlocations.yaml
 - fabric.azure.hfl.dev_capacities.yaml
+- features.azure.hfl.dev_subscriptionfeatureregistrations.yaml
 - fileshares.azure.hfl.dev_fileshares.yaml
 - fileshares.azure.hfl.dev_filesharesfilesharesnapshots.yaml
 - fileshares.azure.hfl.dev_filesharesprivateendpointconnections.yaml
@@ -1231,6 +1238,7 @@ resources:
 - servicefabricmanagedclusters.azure.hfl.dev_managedclustersapplicationtypes.yaml
 - servicefabricmanagedclusters.azure.hfl.dev_managedclustersapplicationtypesversions.yaml
 - servicefabricmanagedclusters.azure.hfl.dev_managedclustersnodetypes.yaml
+- servicelinker.azure.hfl.dev_connectors.yaml
 - servicenetworking.azure.hfl.dev_trafficcontrollers.yaml
 - servicenetworking.azure.hfl.dev_trafficcontrollersassociations.yaml
 - servicenetworking.azure.hfl.dev_trafficcontrollersfrontends.yaml
@@ -1259,7 +1267,9 @@ resources:
 - sql.azure.hfl.dev_managedinstancesdatabasesbackupshorttermretentionpolicies.yaml
 - sql.azure.hfl.dev_managedinstancesdatabasesledgerdigestuploads.yaml
 - sql.azure.hfl.dev_managedinstancesdatabasessecurityalertpolicies.yaml
+- sql.azure.hfl.dev_managedinstancesdatabasessensitivitylabels.yaml
 - sql.azure.hfl.dev_managedinstancesdatabasesvulnerabilityassessments.yaml
+- sql.azure.hfl.dev_managedinstancesdatabasesvulnerabilityassessmentsbaselines.yaml
 - sql.azure.hfl.dev_managedinstancesdistributedavailabilitygroups.yaml
 - sql.azure.hfl.dev_managedinstancesdnsaliases.yaml
 - sql.azure.hfl.dev_managedinstancesdtcs.yaml
@@ -1276,8 +1286,12 @@ resources:
 - sql.azure.hfl.dev_serversdatabasesgeobackuppolicies.yaml
 - sql.azure.hfl.dev_serversdatabasesledgerdigestuploads.yaml
 - sql.azure.hfl.dev_serversdatabasesmaintenancewindows.yaml
+- sql.azure.hfl.dev_serversdatabasessensitivitylabels.yaml
+- sql.azure.hfl.dev_serversdatabasessqlvulnerabilityassessmentsbaselines.yaml
+- sql.azure.hfl.dev_serversdatabasessqlvulnerabilityassessmentsbaselinesrules.yaml
 - sql.azure.hfl.dev_serversdatabasessyncgroups.yaml
 - sql.azure.hfl.dev_serversdatabasessyncgroupssyncmembers.yaml
+- sql.azure.hfl.dev_serversdatabasesvulnerabilityassessmentsbaselines.yaml
 - sql.azure.hfl.dev_serversdatabasesworkloadgroups.yaml
 - sql.azure.hfl.dev_serversdatabasesworkloadgroupsworkloadclassifiers.yaml
 - sql.azure.hfl.dev_serversdevopsauditingsettings.yaml
@@ -1293,6 +1307,7 @@ resources:
 - sql.azure.hfl.dev_serverssqlvulnerabilityassessmentsbaselines.yaml
 - sql.azure.hfl.dev_serverssqlvulnerabilityassessmentsbaselinesrules.yaml
 - sql.azure.hfl.dev_serverssyncagents.yaml
+- sql.azure.hfl.dev_servertrustgroups.yaml
 - sql.azure.hfl.dev_users.yaml
 - sqlvirtualmachine.azure.hfl.dev_sqlvirtualmachinegroups.yaml
 - sqlvirtualmachine.azure.hfl.dev_sqlvirtualmachinegroupsavailabilitygrouplisteners.yaml
@@ -1356,8 +1371,10 @@ resources:
 - synapse.azure.hfl.dev_workspacessqlpoolsgeobackuppolicies.yaml
 - synapse.azure.hfl.dev_workspacessqlpoolsmaintenancewindows.yaml
 - synapse.azure.hfl.dev_workspacessqlpoolssecurityalertpolicies.yaml
+- synapse.azure.hfl.dev_workspacessqlpoolssensitivitylabels.yaml
 - synapse.azure.hfl.dev_workspacessqlpoolstransparentdataencryptions.yaml
 - synapse.azure.hfl.dev_workspacessqlpoolsvulnerabilityassessments.yaml
+- synapse.azure.hfl.dev_workspacessqlpoolsvulnerabilityassessmentsbaselines.yaml
 - synapse.azure.hfl.dev_workspacessqlpoolsworkloadgroupclassifiers.yaml
 - synapse.azure.hfl.dev_workspacessqlpoolsworkloadgroups.yaml
 - synapse.azure.hfl.dev_workspacesvulnerabilityassessments.yaml
@@ -1386,6 +1403,7 @@ resources:
 - web.azure.hfl.dev_sitesdomainownershipidentifiers.yaml
 - web.azure.hfl.dev_sitesfunctions.yaml
 - web.azure.hfl.dev_siteshostnamebindings.yaml
+- web.azure.hfl.dev_siteshybridconnectionnamespacesrelays.yaml
 - web.azure.hfl.dev_siteshybridconnections.yaml
 - web.azure.hfl.dev_sitespremieraddons.yaml
 - web.azure.hfl.dev_sitesprivateaccesses.yaml
@@ -1401,6 +1419,7 @@ resources:
 - web.azure.hfl.dev_sitesslotsdomainownershipidentifiers.yaml
 - web.azure.hfl.dev_sitesslotsfunctions.yaml
 - web.azure.hfl.dev_sitesslotshostnamebindings.yaml
+- web.azure.hfl.dev_sitesslotshybridconnectionnamespacesrelays.yaml
 - web.azure.hfl.dev_sitesslotshybridconnections.yaml
 - web.azure.hfl.dev_sitesslotspremieraddons.yaml
 - web.azure.hfl.dev_sitesslotsprivateaccesses.yaml

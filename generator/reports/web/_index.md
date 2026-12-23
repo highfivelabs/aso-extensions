@@ -30,6 +30,7 @@ no_list: true
 | SitesFunction                                   | 2026-07-15  | v20260715   | v0.1.0         | -      |
 | SitesHostNameBinding                            | 2026-07-15  | v20260715   | v0.1.0         | -      |
 | SitesHybridConnection                           | 2026-07-15  | v20260715   | v0.1.0         | -      |
+| SitesHybridConnectionNamespacesRelay            | 2026-07-15  | v20260715   | v0.1.0         | -      |
 | SitesPremieraddon                               | 2026-07-15  | v20260715   | v0.1.0         | -      |
 | SitesPrivateAccess                              | 2026-07-15  | v20260715   | v0.1.0         | -      |
 | SitesPrivateEndpointConnection                  | 2026-07-15  | v20260715   | v0.1.0         | -      |
@@ -45,6 +46,7 @@ no_list: true
 | SitesSlotsFunction                              | 2026-07-15  | v20260715   | v0.1.0         | -      |
 | SitesSlotsHostNameBinding                       | 2026-07-15  | v20260715   | v0.1.0         | -      |
 | SitesSlotsHybridConnection                      | 2026-07-15  | v20260715   | v0.1.0         | -      |
+| SitesSlotsHybridConnectionNamespacesRelay       | 2026-07-15  | v20260715   | v0.1.0         | -      |
 | SitesSlotsPremieraddon                          | 2026-07-15  | v20260715   | v0.1.0         | -      |
 | SitesSlotsPrivateAccess                         | 2026-07-15  | v20260715   | v0.1.0         | -      |
 | SitesSlotsPrivateEndpointConnection             | 2026-07-15  | v20260715   | v0.1.0         | -      |

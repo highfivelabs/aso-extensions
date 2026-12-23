@@ -269,6 +269,8 @@
 | HttpSettingsRoutes                                                        |           | v20260715 |
 | HttpSettingsRoutes_STATUS                                                 |           | v20260715 |
 | HttpSettings_STATUS                                                       |           | v20260715 |
+| HybridConnectionProperties                                                |           | v20260715 |
+| HybridConnectionProperties_STATUS                                         |           | v20260715 |
 | IPMode                                                                    |           | v20260715 |
 | IPMode_STATUS                                                             |           | v20260715 |
 | IdentifierProperties                                                      |           | v20260715 |
@@ -420,6 +422,9 @@
 | SitesHostNameBinding_STATUS                                               |           | v20260715 |
 | SitesHostNameBinding_Spec                                                 |           | v20260715 |
 | SitesHybridConnection                                                     |           | v20260715 |
+| SitesHybridConnectionNamespacesRelay                                      |           | v20260715 |
+| SitesHybridConnectionNamespacesRelay_STATUS                               |           | v20260715 |
+| SitesHybridConnectionNamespacesRelay_Spec                                 |           | v20260715 |
 | SitesHybridConnection_STATUS                                              |           | v20260715 |
 | SitesHybridConnection_Spec                                                |           | v20260715 |
 | SitesPremieraddon                                                         |           | v20260715 |
@@ -465,6 +470,9 @@
 | SitesSlotsHostNameBinding_STATUS                                          |           | v20260715 |
 | SitesSlotsHostNameBinding_Spec                                            |           | v20260715 |
 | SitesSlotsHybridConnection                                                |           | v20260715 |
+| SitesSlotsHybridConnectionNamespacesRelay                                 |           | v20260715 |
+| SitesSlotsHybridConnectionNamespacesRelay_STATUS                          |           | v20260715 |
+| SitesSlotsHybridConnectionNamespacesRelay_Spec                            |           | v20260715 |
 | SitesSlotsHybridConnection_STATUS                                         |           | v20260715 |
 | SitesSlotsHybridConnection_Spec                                           |           | v20260715 |
 | SitesSlotsPremieraddon                                                    |           | v20260715 |

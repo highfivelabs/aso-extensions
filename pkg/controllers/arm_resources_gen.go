@@ -162,6 +162,9 @@ import (
 	compute_v20260303s "github.com/highfivelabs/aso-extensions/apis/arm/compute/v20260303/storage"
 	compute_v20260401 "github.com/highfivelabs/aso-extensions/apis/arm/compute/v20260401"
 	compute_v20260401s "github.com/highfivelabs/aso-extensions/apis/arm/compute/v20260401/storage"
+	computelimit_customizations "github.com/highfivelabs/aso-extensions/apis/arm/computelimit/customizations"
+	computelimit_v20260731 "github.com/highfivelabs/aso-extensions/apis/arm/computelimit/v20260731"
+	computelimit_v20260731s "github.com/highfivelabs/aso-extensions/apis/arm/computelimit/v20260731/storage"
 	confidentialledger_customizations "github.com/highfivelabs/aso-extensions/apis/arm/confidentialledger/customizations"
 	confidentialledger_v20260223 "github.com/highfivelabs/aso-extensions/apis/arm/confidentialledger/v20260223"
 	confidentialledger_v20260223s "github.com/highfivelabs/aso-extensions/apis/arm/confidentialledger/v20260223/storage"
@@ -320,6 +323,9 @@ import (
 	fabric_customizations "github.com/highfivelabs/aso-extensions/apis/arm/fabric/customizations"
 	fabric_v20231101 "github.com/highfivelabs/aso-extensions/apis/arm/fabric/v20231101"
 	fabric_v20231101s "github.com/highfivelabs/aso-extensions/apis/arm/fabric/v20231101/storage"
+	features_customizations "github.com/highfivelabs/aso-extensions/apis/arm/features/customizations"
+	features_v20210701 "github.com/highfivelabs/aso-extensions/apis/arm/features/v20210701"
+	features_v20210701s "github.com/highfivelabs/aso-extensions/apis/arm/features/v20210701/storage"
 	fileshares_customizations "github.com/highfivelabs/aso-extensions/apis/arm/fileshares/customizations"
 	fileshares_v20260601 "github.com/highfivelabs/aso-extensions/apis/arm/fileshares/v20260601"
 	fileshares_v20260601s "github.com/highfivelabs/aso-extensions/apis/arm/fileshares/v20260601/storage"
@@ -623,6 +629,9 @@ import (
 	servicefabricmanagedclusters_customizations "github.com/highfivelabs/aso-extensions/apis/arm/servicefabricmanagedclusters/customizations"
 	servicefabricmanagedclusters_v20260201 "github.com/highfivelabs/aso-extensions/apis/arm/servicefabricmanagedclusters/v20260201"
 	servicefabricmanagedclusters_v20260201s "github.com/highfivelabs/aso-extensions/apis/arm/servicefabricmanagedclusters/v20260201/storage"
+	servicelinker_customizations "github.com/highfivelabs/aso-extensions/apis/arm/servicelinker/customizations"
+	servicelinker_v20240401 "github.com/highfivelabs/aso-extensions/apis/arm/servicelinker/v20240401"
+	servicelinker_v20240401s "github.com/highfivelabs/aso-extensions/apis/arm/servicelinker/v20240401/storage"
 	servicenetworking_customizations "github.com/highfivelabs/aso-extensions/apis/arm/servicenetworking/customizations"
 	servicenetworking_v20260301 "github.com/highfivelabs/aso-extensions/apis/arm/servicenetworking/v20260301"
 	servicenetworking_v20260301s "github.com/highfivelabs/aso-extensions/apis/arm/servicenetworking/v20260301/storage"
@@ -2919,6 +2928,11 @@ func getKnownStorageTypes() []*registration.StorageType {
 			},
 		},
 	})
+	result = append(result, &registration.StorageType{Obj: new(computelimit_v20260731.GuestSubscription)})
+	result = append(result, &registration.StorageType{Obj: new(computelimit_v20260731.SharedLimit)})
+	result = append(result, &registration.StorageType{Obj: new(computelimit_v20260731.SharedLimitCap)})
+	result = append(result, &registration.StorageType{Obj: new(computelimit_v20260731.SharedLimitCapsMemberCapOverride)})
+	result = append(result, &registration.StorageType{Obj: new(computelimit_v20260731.TrustedHostSubscription)})
 	result = append(result, &registration.StorageType{Obj: new(confidentialledger_v20260223.Ledger)})
 	result = append(result, &registration.StorageType{
 		Obj: new(confluent_v20240701.Organization),
@@ -4769,6 +4783,7 @@ func getKnownStorageTypes() []*registration.StorageType {
 	result = append(result, &registration.StorageType{Obj: new(deviceregistry_v20261101.SchemaRegistriesSchemasSchemaVersion)})
 	result = append(result, &registration.StorageType{Obj: new(deviceregistry_v20261101.SchemaRegistry)})
 	result = append(result, &registration.StorageType{Obj: new(devices_v20230630.IotHubsCertificate)})
+	result = append(result, &registration.StorageType{Obj: new(devices_v20230630.IotHubsConsumerGroup)})
 	result = append(result, &registration.StorageType{Obj: new(devices_v20230630.IotHubsPrivateEndpointConnection)})
 	result = append(result, &registration.StorageType{
 		Obj: new(devices_v20261101.ProvisioningService),
@@ -5378,6 +5393,7 @@ func getKnownStorageTypes() []*registration.StorageType {
 		},
 	})
 	result = append(result, &registration.StorageType{Obj: new(fabric_v20231101.Capacity)})
+	result = append(result, &registration.StorageType{Obj: new(features_v20210701.SubscriptionFeatureRegistration)})
 	result = append(result, &registration.StorageType{Obj: new(fileshares_v20260601.FileShare)})
 	result = append(result, &registration.StorageType{Obj: new(fileshares_v20260601.FileSharesFileShareSnapshot)})
 	result = append(result, &registration.StorageType{Obj: new(fileshares_v20260601.FileSharesPrivateEndpointConnection)})
@@ -7622,6 +7638,82 @@ func getKnownStorageTypes() []*registration.StorageType {
 			},
 		},
 	})
+	result = append(result, &registration.StorageType{
+		Obj: new(servicelinker_v20240401.Connector),
+		Indexes: []registration.Index{
+			{
+				Key:  ".spec.authInfo.servicePrincipalCertificate.certificate",
+				Func: indexServicelinkerConnectorCertificate,
+			},
+			{
+				Key:  ".spec.authInfo.easyAuthMicrosoftEntraID.clientIdFromConfig",
+				Func: indexServicelinkerConnectorEasyAuthMicrosoftEntraIDClientIdFromConfig,
+			},
+			{
+				Key:  ".spec.authInfo.easyAuthMicrosoftEntraID.secret",
+				Func: indexServicelinkerConnectorEasyAuthMicrosoftEntraIDSecret,
+			},
+			{
+				Key:  ".spec.authInfo.servicePrincipalCertificate.clientIdFromConfig",
+				Func: indexServicelinkerConnectorServicePrincipalCertificateClientIdFromConfig,
+			},
+			{
+				Key:  ".spec.authInfo.servicePrincipalCertificate.principalIdFromConfig",
+				Func: indexServicelinkerConnectorServicePrincipalCertificatePrincipalIdFromConfig,
+			},
+			{
+				Key:  ".spec.authInfo.servicePrincipalSecret.clientIdFromConfig",
+				Func: indexServicelinkerConnectorServicePrincipalSecretClientIdFromConfig,
+			},
+			{
+				Key:  ".spec.authInfo.servicePrincipalSecret.principalIdFromConfig",
+				Func: indexServicelinkerConnectorServicePrincipalSecretPrincipalIdFromConfig,
+			},
+			{
+				Key:  ".spec.authInfo.servicePrincipalSecret.secret",
+				Func: indexServicelinkerConnectorServicePrincipalSecretSecret,
+			},
+			{
+				Key:  ".spec.authInfo.userAssignedIdentity.clientIdFromConfig",
+				Func: indexServicelinkerConnectorUserAssignedIdentityClientIdFromConfig,
+			},
+			{
+				Key:  ".spec.authInfo.userAssignedIdentity.subscriptionIdFromConfig",
+				Func: indexServicelinkerConnectorUserAssignedIdentitySubscriptionIdFromConfig,
+			},
+			{
+				Key:  ".spec.authInfo.secret.secretInfo.rawValue.value",
+				Func: indexServicelinkerConnectorValue,
+			},
+		},
+		Watches: []registration.Watch{
+			{
+				Type: &v1.Secret{},
+				MakeEventHandler: watchSecretsFactory(
+					[]string{
+						".spec.authInfo.easyAuthMicrosoftEntraID.secret",
+						".spec.authInfo.secret.secretInfo.rawValue.value",
+						".spec.authInfo.servicePrincipalCertificate.certificate",
+						".spec.authInfo.servicePrincipalSecret.secret",
+					},
+					&servicelinker_v20240401.ConnectorList{}),
+			},
+			{
+				Type: &v1.ConfigMap{},
+				MakeEventHandler: watchConfigMapsFactory(
+					[]string{
+						".spec.authInfo.easyAuthMicrosoftEntraID.clientIdFromConfig",
+						".spec.authInfo.servicePrincipalCertificate.clientIdFromConfig",
+						".spec.authInfo.servicePrincipalCertificate.principalIdFromConfig",
+						".spec.authInfo.servicePrincipalSecret.clientIdFromConfig",
+						".spec.authInfo.servicePrincipalSecret.principalIdFromConfig",
+						".spec.authInfo.userAssignedIdentity.clientIdFromConfig",
+						".spec.authInfo.userAssignedIdentity.subscriptionIdFromConfig",
+					},
+					&servicelinker_v20240401.ConnectorList{}),
+			},
+		},
+	})
 	result = append(result, &registration.StorageType{Obj: new(servicenetworking_v20260301.TrafficController)})
 	result = append(result, &registration.StorageType{Obj: new(servicenetworking_v20260301.TrafficControllersAssociation)})
 	result = append(result, &registration.StorageType{Obj: new(servicenetworking_v20260301.TrafficControllersFrontend)})
@@ -7737,6 +7829,7 @@ func getKnownStorageTypes() []*registration.StorageType {
 			},
 		},
 	})
+	result = append(result, &registration.StorageType{Obj: new(sql_v20250101.ManagedInstancesDatabasesSensitivityLabel)})
 	result = append(result, &registration.StorageType{
 		Obj: new(sql_v20250101.ManagedInstancesDatabasesVulnerabilityAssessment),
 		Indexes: []registration.Index{
@@ -7773,6 +7866,7 @@ func getKnownStorageTypes() []*registration.StorageType {
 			},
 		},
 	})
+	result = append(result, &registration.StorageType{Obj: new(sql_v20250101.ManagedInstancesDatabasesVulnerabilityAssessmentsBaseline)})
 	result = append(result, &registration.StorageType{Obj: new(sql_v20250101.ManagedInstancesDistributedAvailabilityGroup)})
 	result = append(result, &registration.StorageType{Obj: new(sql_v20250101.ManagedInstancesDnsAlias)})
 	result = append(result, &registration.StorageType{Obj: new(sql_v20250101.ManagedInstancesDtc)})
@@ -7838,10 +7932,14 @@ func getKnownStorageTypes() []*registration.StorageType {
 			},
 		},
 	})
+	result = append(result, &registration.StorageType{Obj: new(sql_v20250101.ServerTrustGroup)})
 	result = append(result, &registration.StorageType{Obj: new(sql_v20250101.ServersDatabasesDataMaskingPolicy)})
 	result = append(result, &registration.StorageType{Obj: new(sql_v20250101.ServersDatabasesGeoBackupPolicy)})
 	result = append(result, &registration.StorageType{Obj: new(sql_v20250101.ServersDatabasesLedgerDigestUpload)})
 	result = append(result, &registration.StorageType{Obj: new(sql_v20250101.ServersDatabasesMaintenanceWindow)})
+	result = append(result, &registration.StorageType{Obj: new(sql_v20250101.ServersDatabasesSensitivityLabel)})
+	result = append(result, &registration.StorageType{Obj: new(sql_v20250101.ServersDatabasesSqlVulnerabilityAssessmentsBaseline)})
+	result = append(result, &registration.StorageType{Obj: new(sql_v20250101.ServersDatabasesSqlVulnerabilityAssessmentsBaselinesRule)})
 	result = append(result, &registration.StorageType{
 		Obj: new(sql_v20250101.ServersDatabasesSyncGroup),
 		Indexes: []registration.Index{
@@ -7880,6 +7978,7 @@ func getKnownStorageTypes() []*registration.StorageType {
 			},
 		},
 	})
+	result = append(result, &registration.StorageType{Obj: new(sql_v20250101.ServersDatabasesVulnerabilityAssessmentsBaseline)})
 	result = append(result, &registration.StorageType{Obj: new(sql_v20250101.ServersDatabasesWorkloadGroup)})
 	result = append(result, &registration.StorageType{Obj: new(sql_v20250101.ServersDatabasesWorkloadGroupsWorkloadClassifier)})
 	result = append(result, &registration.StorageType{
@@ -8416,6 +8515,7 @@ func getKnownStorageTypes() []*registration.StorageType {
 			},
 		},
 	})
+	result = append(result, &registration.StorageType{Obj: new(synapse_v20210601.WorkspacesSqlPoolsSensitivityLabel)})
 	result = append(result, &registration.StorageType{Obj: new(synapse_v20210601.WorkspacesSqlPoolsTransparentDataEncryption)})
 	result = append(result, &registration.StorageType{
 		Obj: new(synapse_v20210601.WorkspacesSqlPoolsVulnerabilityAssessment),
@@ -8453,6 +8553,7 @@ func getKnownStorageTypes() []*registration.StorageType {
 			},
 		},
 	})
+	result = append(result, &registration.StorageType{Obj: new(synapse_v20210601.WorkspacesSqlPoolsVulnerabilityAssessmentsBaseline)})
 	result = append(result, &registration.StorageType{Obj: new(synapse_v20210601.WorkspacesSqlPoolsWorkloadGroup)})
 	result = append(result, &registration.StorageType{Obj: new(synapse_v20210601.WorkspacesSqlPoolsWorkloadGroupClassifier)})
 	result = append(result, &registration.StorageType{
@@ -8724,6 +8825,25 @@ func getKnownStorageTypes() []*registration.StorageType {
 			},
 		},
 	})
+	result = append(result, &registration.StorageType{
+		Obj: new(web_v20260715.SitesHybridConnectionNamespacesRelay),
+		Indexes: []registration.Index{
+			{
+				Key:  ".spec.sendKeyValue",
+				Func: indexWebSitesHybridConnectionNamespacesRelaySendKeyValue,
+			},
+		},
+		Watches: []registration.Watch{
+			{
+				Type: &v1.Secret{},
+				MakeEventHandler: watchSecretsFactory(
+					[]string{
+						".spec.sendKeyValue",
+					},
+					&web_v20260715.SitesHybridConnectionNamespacesRelayList{}),
+			},
+		},
+	})
 	result = append(result, &registration.StorageType{Obj: new(web_v20260715.SitesPremieraddon)})
 	result = append(result, &registration.StorageType{Obj: new(web_v20260715.SitesPrivateAccess)})
 	result = append(result, &registration.StorageType{Obj: new(web_v20260715.SitesPrivateEndpointConnection)})
@@ -8846,6 +8966,25 @@ func getKnownStorageTypes() []*registration.StorageType {
 						".spec.resourceConnectionString",
 					},
 					&web_v20260715.SitesSlotsHybridConnectionList{}),
+			},
+		},
+	})
+	result = append(result, &registration.StorageType{
+		Obj: new(web_v20260715.SitesSlotsHybridConnectionNamespacesRelay),
+		Indexes: []registration.Index{
+			{
+				Key:  ".spec.sendKeyValue",
+				Func: indexWebSitesSlotsHybridConnectionNamespacesRelaySendKeyValue,
+			},
+		},
+		Watches: []registration.Watch{
+			{
+				Type: &v1.Secret{},
+				MakeEventHandler: watchSecretsFactory(
+					[]string{
+						".spec.sendKeyValue",
+					},
+					&web_v20260715.SitesSlotsHybridConnectionNamespacesRelayList{}),
 			},
 		},
 	})
@@ -9907,6 +10046,20 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(compute_v20260401s.VirtualMachineScaleSetsVirtualMachinesDiagnosticRunCommand)},
 		&registration.KnownType{Obj: new(compute_v20260401s.VirtualMachineScaleSetsVirtualMachinesRunCommand)},
 		&registration.KnownType{Obj: new(compute_v20260401s.VirtualMachinesDiagnosticRunCommand)})
+	result = append(
+		result,
+		&registration.KnownType{Obj: new(computelimit_v20260731.GuestSubscription)},
+		&registration.KnownType{Obj: new(computelimit_v20260731.SharedLimit)},
+		&registration.KnownType{Obj: new(computelimit_v20260731.SharedLimitCap)},
+		&registration.KnownType{Obj: new(computelimit_v20260731.SharedLimitCapsMemberCapOverride)},
+		&registration.KnownType{Obj: new(computelimit_v20260731.TrustedHostSubscription)})
+	result = append(
+		result,
+		&registration.KnownType{Obj: new(computelimit_v20260731s.GuestSubscription)},
+		&registration.KnownType{Obj: new(computelimit_v20260731s.SharedLimit)},
+		&registration.KnownType{Obj: new(computelimit_v20260731s.SharedLimitCap)},
+		&registration.KnownType{Obj: new(computelimit_v20260731s.SharedLimitCapsMemberCapOverride)},
+		&registration.KnownType{Obj: new(computelimit_v20260731s.TrustedHostSubscription)})
 	result = append(result, &registration.KnownType{Obj: new(confidentialledger_v20260223.Ledger)})
 	result = append(result, &registration.KnownType{Obj: new(confidentialledger_v20260223s.Ledger)})
 	result = append(
@@ -10399,8 +10552,16 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(deviceregistry_v20261101s.SchemaRegistriesSchema)},
 		&registration.KnownType{Obj: new(deviceregistry_v20261101s.SchemaRegistriesSchemasSchemaVersion)},
 		&registration.KnownType{Obj: new(deviceregistry_v20261101s.SchemaRegistry)})
-	result = append(result, &registration.KnownType{Obj: new(devices_v20230630.IotHubsCertificate)}, &registration.KnownType{Obj: new(devices_v20230630.IotHubsPrivateEndpointConnection)})
-	result = append(result, &registration.KnownType{Obj: new(devices_v20230630s.IotHubsCertificate)}, &registration.KnownType{Obj: new(devices_v20230630s.IotHubsPrivateEndpointConnection)})
+	result = append(
+		result,
+		&registration.KnownType{Obj: new(devices_v20230630.IotHubsCertificate)},
+		&registration.KnownType{Obj: new(devices_v20230630.IotHubsConsumerGroup)},
+		&registration.KnownType{Obj: new(devices_v20230630.IotHubsPrivateEndpointConnection)})
+	result = append(
+		result,
+		&registration.KnownType{Obj: new(devices_v20230630s.IotHubsCertificate)},
+		&registration.KnownType{Obj: new(devices_v20230630s.IotHubsConsumerGroup)},
+		&registration.KnownType{Obj: new(devices_v20230630s.IotHubsPrivateEndpointConnection)})
 	result = append(
 		result,
 		&registration.KnownType{Obj: new(devices_v20261101.ProvisioningService)},
@@ -10727,6 +10888,8 @@ func getKnownTypes() []*registration.KnownType {
 	result = append(result, &registration.KnownType{Obj: new(extendedlocation_v20210815s.CustomLocation)})
 	result = append(result, &registration.KnownType{Obj: new(fabric_v20231101.Capacity)})
 	result = append(result, &registration.KnownType{Obj: new(fabric_v20231101s.Capacity)})
+	result = append(result, &registration.KnownType{Obj: new(features_v20210701.SubscriptionFeatureRegistration)})
+	result = append(result, &registration.KnownType{Obj: new(features_v20210701s.SubscriptionFeatureRegistration)})
 	result = append(
 		result,
 		&registration.KnownType{Obj: new(fileshares_v20260601.FileShare)},
@@ -11977,6 +12140,8 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(servicefabricmanagedclusters_v20260201s.ManagedClustersApplicationTypesVersion)},
 		&registration.KnownType{Obj: new(servicefabricmanagedclusters_v20260201s.ManagedClustersApplicationsService)},
 		&registration.KnownType{Obj: new(servicefabricmanagedclusters_v20260201s.ManagedClustersNodeType)})
+	result = append(result, &registration.KnownType{Obj: new(servicelinker_v20240401.Connector)})
+	result = append(result, &registration.KnownType{Obj: new(servicelinker_v20240401s.Connector)})
 	result = append(
 		result,
 		&registration.KnownType{Obj: new(servicenetworking_v20260301.TrafficController)},
@@ -12038,7 +12203,9 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(sql_v20250101.ManagedInstancesDatabasesBackupShortTermRetentionPolicy)},
 		&registration.KnownType{Obj: new(sql_v20250101.ManagedInstancesDatabasesLedgerDigestUpload)},
 		&registration.KnownType{Obj: new(sql_v20250101.ManagedInstancesDatabasesSecurityAlertPolicy)},
+		&registration.KnownType{Obj: new(sql_v20250101.ManagedInstancesDatabasesSensitivityLabel)},
 		&registration.KnownType{Obj: new(sql_v20250101.ManagedInstancesDatabasesVulnerabilityAssessment)},
+		&registration.KnownType{Obj: new(sql_v20250101.ManagedInstancesDatabasesVulnerabilityAssessmentsBaseline)},
 		&registration.KnownType{Obj: new(sql_v20250101.ManagedInstancesDistributedAvailabilityGroup)},
 		&registration.KnownType{Obj: new(sql_v20250101.ManagedInstancesDnsAlias)},
 		&registration.KnownType{Obj: new(sql_v20250101.ManagedInstancesDtc)},
@@ -12051,12 +12218,17 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(sql_v20250101.ManagedInstancesSqlAgent)},
 		&registration.KnownType{Obj: new(sql_v20250101.ManagedInstancesStartStopSchedule)},
 		&registration.KnownType{Obj: new(sql_v20250101.ManagedInstancesVulnerabilityAssessment)},
+		&registration.KnownType{Obj: new(sql_v20250101.ServerTrustGroup)},
 		&registration.KnownType{Obj: new(sql_v20250101.ServersDatabasesDataMaskingPolicy)},
 		&registration.KnownType{Obj: new(sql_v20250101.ServersDatabasesGeoBackupPolicy)},
 		&registration.KnownType{Obj: new(sql_v20250101.ServersDatabasesLedgerDigestUpload)},
 		&registration.KnownType{Obj: new(sql_v20250101.ServersDatabasesMaintenanceWindow)},
+		&registration.KnownType{Obj: new(sql_v20250101.ServersDatabasesSensitivityLabel)},
+		&registration.KnownType{Obj: new(sql_v20250101.ServersDatabasesSqlVulnerabilityAssessmentsBaseline)},
+		&registration.KnownType{Obj: new(sql_v20250101.ServersDatabasesSqlVulnerabilityAssessmentsBaselinesRule)},
 		&registration.KnownType{Obj: new(sql_v20250101.ServersDatabasesSyncGroup)},
 		&registration.KnownType{Obj: new(sql_v20250101.ServersDatabasesSyncGroupsSyncMember)},
+		&registration.KnownType{Obj: new(sql_v20250101.ServersDatabasesVulnerabilityAssessmentsBaseline)},
 		&registration.KnownType{Obj: new(sql_v20250101.ServersDatabasesWorkloadGroup)},
 		&registration.KnownType{Obj: new(sql_v20250101.ServersDatabasesWorkloadGroupsWorkloadClassifier)},
 		&registration.KnownType{Obj: new(sql_v20250101.ServersDevOpsAuditingSetting)},
@@ -12083,7 +12255,9 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(sql_v20250101s.ManagedInstancesDatabasesBackupShortTermRetentionPolicy)},
 		&registration.KnownType{Obj: new(sql_v20250101s.ManagedInstancesDatabasesLedgerDigestUpload)},
 		&registration.KnownType{Obj: new(sql_v20250101s.ManagedInstancesDatabasesSecurityAlertPolicy)},
+		&registration.KnownType{Obj: new(sql_v20250101s.ManagedInstancesDatabasesSensitivityLabel)},
 		&registration.KnownType{Obj: new(sql_v20250101s.ManagedInstancesDatabasesVulnerabilityAssessment)},
+		&registration.KnownType{Obj: new(sql_v20250101s.ManagedInstancesDatabasesVulnerabilityAssessmentsBaseline)},
 		&registration.KnownType{Obj: new(sql_v20250101s.ManagedInstancesDistributedAvailabilityGroup)},
 		&registration.KnownType{Obj: new(sql_v20250101s.ManagedInstancesDnsAlias)},
 		&registration.KnownType{Obj: new(sql_v20250101s.ManagedInstancesDtc)},
@@ -12096,12 +12270,17 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(sql_v20250101s.ManagedInstancesSqlAgent)},
 		&registration.KnownType{Obj: new(sql_v20250101s.ManagedInstancesStartStopSchedule)},
 		&registration.KnownType{Obj: new(sql_v20250101s.ManagedInstancesVulnerabilityAssessment)},
+		&registration.KnownType{Obj: new(sql_v20250101s.ServerTrustGroup)},
 		&registration.KnownType{Obj: new(sql_v20250101s.ServersDatabasesDataMaskingPolicy)},
 		&registration.KnownType{Obj: new(sql_v20250101s.ServersDatabasesGeoBackupPolicy)},
 		&registration.KnownType{Obj: new(sql_v20250101s.ServersDatabasesLedgerDigestUpload)},
 		&registration.KnownType{Obj: new(sql_v20250101s.ServersDatabasesMaintenanceWindow)},
+		&registration.KnownType{Obj: new(sql_v20250101s.ServersDatabasesSensitivityLabel)},
+		&registration.KnownType{Obj: new(sql_v20250101s.ServersDatabasesSqlVulnerabilityAssessmentsBaseline)},
+		&registration.KnownType{Obj: new(sql_v20250101s.ServersDatabasesSqlVulnerabilityAssessmentsBaselinesRule)},
 		&registration.KnownType{Obj: new(sql_v20250101s.ServersDatabasesSyncGroup)},
 		&registration.KnownType{Obj: new(sql_v20250101s.ServersDatabasesSyncGroupsSyncMember)},
+		&registration.KnownType{Obj: new(sql_v20250101s.ServersDatabasesVulnerabilityAssessmentsBaseline)},
 		&registration.KnownType{Obj: new(sql_v20250101s.ServersDatabasesWorkloadGroup)},
 		&registration.KnownType{Obj: new(sql_v20250101s.ServersDatabasesWorkloadGroupsWorkloadClassifier)},
 		&registration.KnownType{Obj: new(sql_v20250101s.ServersDevOpsAuditingSetting)},
@@ -12241,8 +12420,10 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(synapse_v20210601.WorkspacesSqlPoolsGeoBackupPolicy)},
 		&registration.KnownType{Obj: new(synapse_v20210601.WorkspacesSqlPoolsMaintenanceWindow)},
 		&registration.KnownType{Obj: new(synapse_v20210601.WorkspacesSqlPoolsSecurityAlertPolicy)},
+		&registration.KnownType{Obj: new(synapse_v20210601.WorkspacesSqlPoolsSensitivityLabel)},
 		&registration.KnownType{Obj: new(synapse_v20210601.WorkspacesSqlPoolsTransparentDataEncryption)},
 		&registration.KnownType{Obj: new(synapse_v20210601.WorkspacesSqlPoolsVulnerabilityAssessment)},
+		&registration.KnownType{Obj: new(synapse_v20210601.WorkspacesSqlPoolsVulnerabilityAssessmentsBaseline)},
 		&registration.KnownType{Obj: new(synapse_v20210601.WorkspacesSqlPoolsWorkloadGroup)},
 		&registration.KnownType{Obj: new(synapse_v20210601.WorkspacesSqlPoolsWorkloadGroupClassifier)},
 		&registration.KnownType{Obj: new(synapse_v20210601.WorkspacesVulnerabilityAssessment)})
@@ -12270,8 +12451,10 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(synapse_v20210601s.WorkspacesSqlPoolsGeoBackupPolicy)},
 		&registration.KnownType{Obj: new(synapse_v20210601s.WorkspacesSqlPoolsMaintenanceWindow)},
 		&registration.KnownType{Obj: new(synapse_v20210601s.WorkspacesSqlPoolsSecurityAlertPolicy)},
+		&registration.KnownType{Obj: new(synapse_v20210601s.WorkspacesSqlPoolsSensitivityLabel)},
 		&registration.KnownType{Obj: new(synapse_v20210601s.WorkspacesSqlPoolsTransparentDataEncryption)},
 		&registration.KnownType{Obj: new(synapse_v20210601s.WorkspacesSqlPoolsVulnerabilityAssessment)},
+		&registration.KnownType{Obj: new(synapse_v20210601s.WorkspacesSqlPoolsVulnerabilityAssessmentsBaseline)},
 		&registration.KnownType{Obj: new(synapse_v20210601s.WorkspacesSqlPoolsWorkloadGroup)},
 		&registration.KnownType{Obj: new(synapse_v20210601s.WorkspacesSqlPoolsWorkloadGroupClassifier)},
 		&registration.KnownType{Obj: new(synapse_v20210601s.WorkspacesVulnerabilityAssessment)})
@@ -12308,6 +12491,7 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(web_v20260715.SitesFunction)},
 		&registration.KnownType{Obj: new(web_v20260715.SitesHostNameBinding)},
 		&registration.KnownType{Obj: new(web_v20260715.SitesHybridConnection)},
+		&registration.KnownType{Obj: new(web_v20260715.SitesHybridConnectionNamespacesRelay)},
 		&registration.KnownType{Obj: new(web_v20260715.SitesPremieraddon)},
 		&registration.KnownType{Obj: new(web_v20260715.SitesPrivateAccess)},
 		&registration.KnownType{Obj: new(web_v20260715.SitesPrivateEndpointConnection)},
@@ -12323,6 +12507,7 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(web_v20260715.SitesSlotsFunction)},
 		&registration.KnownType{Obj: new(web_v20260715.SitesSlotsHostNameBinding)},
 		&registration.KnownType{Obj: new(web_v20260715.SitesSlotsHybridConnection)},
+		&registration.KnownType{Obj: new(web_v20260715.SitesSlotsHybridConnectionNamespacesRelay)},
 		&registration.KnownType{Obj: new(web_v20260715.SitesSlotsPremieraddon)},
 		&registration.KnownType{Obj: new(web_v20260715.SitesSlotsPrivateAccess)},
 		&registration.KnownType{Obj: new(web_v20260715.SitesSlotsPrivateEndpointConnection)},
@@ -12359,6 +12544,7 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(web_v20260715s.SitesFunction)},
 		&registration.KnownType{Obj: new(web_v20260715s.SitesHostNameBinding)},
 		&registration.KnownType{Obj: new(web_v20260715s.SitesHybridConnection)},
+		&registration.KnownType{Obj: new(web_v20260715s.SitesHybridConnectionNamespacesRelay)},
 		&registration.KnownType{Obj: new(web_v20260715s.SitesPremieraddon)},
 		&registration.KnownType{Obj: new(web_v20260715s.SitesPrivateAccess)},
 		&registration.KnownType{Obj: new(web_v20260715s.SitesPrivateEndpointConnection)},
@@ -12374,6 +12560,7 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(web_v20260715s.SitesSlotsFunction)},
 		&registration.KnownType{Obj: new(web_v20260715s.SitesSlotsHostNameBinding)},
 		&registration.KnownType{Obj: new(web_v20260715s.SitesSlotsHybridConnection)},
+		&registration.KnownType{Obj: new(web_v20260715s.SitesSlotsHybridConnectionNamespacesRelay)},
 		&registration.KnownType{Obj: new(web_v20260715s.SitesSlotsPremieraddon)},
 		&registration.KnownType{Obj: new(web_v20260715s.SitesSlotsPrivateAccess)},
 		&registration.KnownType{Obj: new(web_v20260715s.SitesSlotsPrivateEndpointConnection)},
@@ -12528,6 +12715,8 @@ func createScheme() *runtime.Scheme {
 	_ = compute_v20260303s.AddToScheme(scheme)
 	_ = compute_v20260401.AddToScheme(scheme)
 	_ = compute_v20260401s.AddToScheme(scheme)
+	_ = computelimit_v20260731.AddToScheme(scheme)
+	_ = computelimit_v20260731s.AddToScheme(scheme)
 	_ = confidentialledger_v20260223.AddToScheme(scheme)
 	_ = confidentialledger_v20260223s.AddToScheme(scheme)
 	_ = confluent_v20240701.AddToScheme(scheme)
@@ -12640,6 +12829,8 @@ func createScheme() *runtime.Scheme {
 	_ = extendedlocation_v20210815s.AddToScheme(scheme)
 	_ = fabric_v20231101.AddToScheme(scheme)
 	_ = fabric_v20231101s.AddToScheme(scheme)
+	_ = features_v20210701.AddToScheme(scheme)
+	_ = features_v20210701s.AddToScheme(scheme)
 	_ = fileshares_v20260601.AddToScheme(scheme)
 	_ = fileshares_v20260601s.AddToScheme(scheme)
 	_ = fluidrelay_v20220601.AddToScheme(scheme)
@@ -12870,6 +13061,8 @@ func createScheme() *runtime.Scheme {
 	_ = servicefabric_v20210601s.AddToScheme(scheme)
 	_ = servicefabricmanagedclusters_v20260201.AddToScheme(scheme)
 	_ = servicefabricmanagedclusters_v20260201s.AddToScheme(scheme)
+	_ = servicelinker_v20240401.AddToScheme(scheme)
+	_ = servicelinker_v20240401s.AddToScheme(scheme)
 	_ = servicenetworking_v20260301.AddToScheme(scheme)
 	_ = servicenetworking_v20260301s.AddToScheme(scheme)
 	_ = signalrservice_v20240301.AddToScheme(scheme)
@@ -13241,6 +13434,11 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &compute_customizations.VirtualMachineScaleSetsVirtualMachinesRunCommandExtension{})
 	result = append(result, &compute_customizations.VirtualMachinesDiagnosticRunCommandExtension{})
 	result = append(result, &compute_customizations.VirtualMachinesRunCommandExtension{})
+	result = append(result, &computelimit_customizations.GuestSubscriptionExtension{})
+	result = append(result, &computelimit_customizations.SharedLimitCapExtension{})
+	result = append(result, &computelimit_customizations.SharedLimitCapsMemberCapOverrideExtension{})
+	result = append(result, &computelimit_customizations.SharedLimitExtension{})
+	result = append(result, &computelimit_customizations.TrustedHostSubscriptionExtension{})
 	result = append(result, &confidentialledger_customizations.LedgerExtension{})
 	result = append(result, &confluent_customizations.OrganizationExtension{})
 	result = append(result, &confluent_customizations.OrganizationsEnvironmentExtension{})
@@ -13450,6 +13648,7 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &deviceregistry_customizations.SchemaRegistriesSchemasSchemaVersionExtension{})
 	result = append(result, &deviceregistry_customizations.SchemaRegistryExtension{})
 	result = append(result, &devices_customizations.IotHubsCertificateExtension{})
+	result = append(result, &devices_customizations.IotHubsConsumerGroupExtension{})
 	result = append(result, &devices_customizations.IotHubsPrivateEndpointConnectionExtension{})
 	result = append(result, &devices_customizations.ProvisioningServiceExtension{})
 	result = append(result, &devices_customizations.ProvisioningServicesCertificateExtension{})
@@ -13589,6 +13788,7 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &eventhub_customizations.NamespacesSchemaGroupExtension{})
 	result = append(result, &extendedlocation_customizations.CustomLocationExtension{})
 	result = append(result, &fabric_customizations.CapacityExtension{})
+	result = append(result, &features_customizations.SubscriptionFeatureRegistrationExtension{})
 	result = append(result, &fileshares_customizations.FileShareExtension{})
 	result = append(result, &fileshares_customizations.FileSharesFileShareSnapshotExtension{})
 	result = append(result, &fileshares_customizations.FileSharesPrivateEndpointConnectionExtension{})
@@ -14142,6 +14342,7 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &servicefabricmanagedclusters_customizations.ManagedClustersApplicationTypesVersionExtension{})
 	result = append(result, &servicefabricmanagedclusters_customizations.ManagedClustersApplicationsServiceExtension{})
 	result = append(result, &servicefabricmanagedclusters_customizations.ManagedClustersNodeTypeExtension{})
+	result = append(result, &servicelinker_customizations.ConnectorExtension{})
 	result = append(result, &servicenetworking_customizations.TrafficControllerExtension{})
 	result = append(result, &servicenetworking_customizations.TrafficControllersAssociationExtension{})
 	result = append(result, &servicenetworking_customizations.TrafficControllersFrontendExtension{})
@@ -14170,7 +14371,9 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &sql_customizations.ManagedInstancesDatabasesBackupShortTermRetentionPolicyExtension{})
 	result = append(result, &sql_customizations.ManagedInstancesDatabasesLedgerDigestUploadExtension{})
 	result = append(result, &sql_customizations.ManagedInstancesDatabasesSecurityAlertPolicyExtension{})
+	result = append(result, &sql_customizations.ManagedInstancesDatabasesSensitivityLabelExtension{})
 	result = append(result, &sql_customizations.ManagedInstancesDatabasesVulnerabilityAssessmentExtension{})
+	result = append(result, &sql_customizations.ManagedInstancesDatabasesVulnerabilityAssessmentsBaselineExtension{})
 	result = append(result, &sql_customizations.ManagedInstancesDistributedAvailabilityGroupExtension{})
 	result = append(result, &sql_customizations.ManagedInstancesDnsAliasExtension{})
 	result = append(result, &sql_customizations.ManagedInstancesDtcExtension{})
@@ -14183,12 +14386,17 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &sql_customizations.ManagedInstancesSqlAgentExtension{})
 	result = append(result, &sql_customizations.ManagedInstancesStartStopScheduleExtension{})
 	result = append(result, &sql_customizations.ManagedInstancesVulnerabilityAssessmentExtension{})
+	result = append(result, &sql_customizations.ServerTrustGroupExtension{})
 	result = append(result, &sql_customizations.ServersDatabasesDataMaskingPolicyExtension{})
 	result = append(result, &sql_customizations.ServersDatabasesGeoBackupPolicyExtension{})
 	result = append(result, &sql_customizations.ServersDatabasesLedgerDigestUploadExtension{})
 	result = append(result, &sql_customizations.ServersDatabasesMaintenanceWindowExtension{})
+	result = append(result, &sql_customizations.ServersDatabasesSensitivityLabelExtension{})
+	result = append(result, &sql_customizations.ServersDatabasesSqlVulnerabilityAssessmentsBaselineExtension{})
+	result = append(result, &sql_customizations.ServersDatabasesSqlVulnerabilityAssessmentsBaselinesRuleExtension{})
 	result = append(result, &sql_customizations.ServersDatabasesSyncGroupExtension{})
 	result = append(result, &sql_customizations.ServersDatabasesSyncGroupsSyncMemberExtension{})
+	result = append(result, &sql_customizations.ServersDatabasesVulnerabilityAssessmentsBaselineExtension{})
 	result = append(result, &sql_customizations.ServersDatabasesWorkloadGroupExtension{})
 	result = append(result, &sql_customizations.ServersDatabasesWorkloadGroupsWorkloadClassifierExtension{})
 	result = append(result, &sql_customizations.ServersDevOpsAuditingSettingExtension{})
@@ -14265,8 +14473,10 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &synapse_customizations.WorkspacesSqlPoolsGeoBackupPolicyExtension{})
 	result = append(result, &synapse_customizations.WorkspacesSqlPoolsMaintenanceWindowExtension{})
 	result = append(result, &synapse_customizations.WorkspacesSqlPoolsSecurityAlertPolicyExtension{})
+	result = append(result, &synapse_customizations.WorkspacesSqlPoolsSensitivityLabelExtension{})
 	result = append(result, &synapse_customizations.WorkspacesSqlPoolsTransparentDataEncryptionExtension{})
 	result = append(result, &synapse_customizations.WorkspacesSqlPoolsVulnerabilityAssessmentExtension{})
+	result = append(result, &synapse_customizations.WorkspacesSqlPoolsVulnerabilityAssessmentsBaselineExtension{})
 	result = append(result, &synapse_customizations.WorkspacesSqlPoolsWorkloadGroupClassifierExtension{})
 	result = append(result, &synapse_customizations.WorkspacesSqlPoolsWorkloadGroupExtension{})
 	result = append(result, &synapse_customizations.WorkspacesVulnerabilityAssessmentExtension{})
@@ -14294,6 +14504,7 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &web_customizations.SitesFunctionExtension{})
 	result = append(result, &web_customizations.SitesHostNameBindingExtension{})
 	result = append(result, &web_customizations.SitesHybridConnectionExtension{})
+	result = append(result, &web_customizations.SitesHybridConnectionNamespacesRelayExtension{})
 	result = append(result, &web_customizations.SitesPremieraddonExtension{})
 	result = append(result, &web_customizations.SitesPrivateAccessExtension{})
 	result = append(result, &web_customizations.SitesPrivateEndpointConnectionExtension{})
@@ -14309,6 +14520,7 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &web_customizations.SitesSlotsFunctionExtension{})
 	result = append(result, &web_customizations.SitesSlotsHostNameBindingExtension{})
 	result = append(result, &web_customizations.SitesSlotsHybridConnectionExtension{})
+	result = append(result, &web_customizations.SitesSlotsHybridConnectionNamespacesRelayExtension{})
 	result = append(result, &web_customizations.SitesSlotsPremieraddonExtension{})
 	result = append(result, &web_customizations.SitesSlotsPrivateAccessExtension{})
 	result = append(result, &web_customizations.SitesSlotsPrivateEndpointConnectionExtension{})
@@ -24986,6 +25198,210 @@ func indexServicefabricmanagedclustersManagedClustersNodeTypeProtectedSettings(r
 	return result
 }
 
+// indexServicelinkerConnectorCertificate an index function for servicelinker_v20240401.Connector .spec.authInfo.servicePrincipalCertificate.certificate
+func indexServicelinkerConnectorCertificate(rawObj client.Object) []string {
+	obj, ok := rawObj.(*servicelinker_v20240401.Connector)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.AuthInfo == nil {
+		return nil
+	}
+	if obj.Spec.AuthInfo.ServicePrincipalCertificate == nil {
+		return nil
+	}
+	if obj.Spec.AuthInfo.ServicePrincipalCertificate.Certificate == nil {
+		return nil
+	}
+	return obj.Spec.AuthInfo.ServicePrincipalCertificate.Certificate.Index()
+}
+
+// indexServicelinkerConnectorEasyAuthMicrosoftEntraIDClientIdFromConfig an index function for servicelinker_v20240401.Connector .spec.authInfo.easyAuthMicrosoftEntraID.clientIdFromConfig
+func indexServicelinkerConnectorEasyAuthMicrosoftEntraIDClientIdFromConfig(rawObj client.Object) []string {
+	obj, ok := rawObj.(*servicelinker_v20240401.Connector)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.AuthInfo == nil {
+		return nil
+	}
+	if obj.Spec.AuthInfo.EasyAuthMicrosoftEntraID == nil {
+		return nil
+	}
+	if obj.Spec.AuthInfo.EasyAuthMicrosoftEntraID.ClientIdFromConfig == nil {
+		return nil
+	}
+	return obj.Spec.AuthInfo.EasyAuthMicrosoftEntraID.ClientIdFromConfig.Index()
+}
+
+// indexServicelinkerConnectorEasyAuthMicrosoftEntraIDSecret an index function for servicelinker_v20240401.Connector .spec.authInfo.easyAuthMicrosoftEntraID.secret
+func indexServicelinkerConnectorEasyAuthMicrosoftEntraIDSecret(rawObj client.Object) []string {
+	obj, ok := rawObj.(*servicelinker_v20240401.Connector)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.AuthInfo == nil {
+		return nil
+	}
+	if obj.Spec.AuthInfo.EasyAuthMicrosoftEntraID == nil {
+		return nil
+	}
+	if obj.Spec.AuthInfo.EasyAuthMicrosoftEntraID.Secret == nil {
+		return nil
+	}
+	return obj.Spec.AuthInfo.EasyAuthMicrosoftEntraID.Secret.Index()
+}
+
+// indexServicelinkerConnectorServicePrincipalCertificateClientIdFromConfig an index function for servicelinker_v20240401.Connector .spec.authInfo.servicePrincipalCertificate.clientIdFromConfig
+func indexServicelinkerConnectorServicePrincipalCertificateClientIdFromConfig(rawObj client.Object) []string {
+	obj, ok := rawObj.(*servicelinker_v20240401.Connector)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.AuthInfo == nil {
+		return nil
+	}
+	if obj.Spec.AuthInfo.ServicePrincipalCertificate == nil {
+		return nil
+	}
+	if obj.Spec.AuthInfo.ServicePrincipalCertificate.ClientIdFromConfig == nil {
+		return nil
+	}
+	return obj.Spec.AuthInfo.ServicePrincipalCertificate.ClientIdFromConfig.Index()
+}
+
+// indexServicelinkerConnectorServicePrincipalCertificatePrincipalIdFromConfig an index function for servicelinker_v20240401.Connector .spec.authInfo.servicePrincipalCertificate.principalIdFromConfig
+func indexServicelinkerConnectorServicePrincipalCertificatePrincipalIdFromConfig(rawObj client.Object) []string {
+	obj, ok := rawObj.(*servicelinker_v20240401.Connector)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.AuthInfo == nil {
+		return nil
+	}
+	if obj.Spec.AuthInfo.ServicePrincipalCertificate == nil {
+		return nil
+	}
+	if obj.Spec.AuthInfo.ServicePrincipalCertificate.PrincipalIdFromConfig == nil {
+		return nil
+	}
+	return obj.Spec.AuthInfo.ServicePrincipalCertificate.PrincipalIdFromConfig.Index()
+}
+
+// indexServicelinkerConnectorServicePrincipalSecretClientIdFromConfig an index function for servicelinker_v20240401.Connector .spec.authInfo.servicePrincipalSecret.clientIdFromConfig
+func indexServicelinkerConnectorServicePrincipalSecretClientIdFromConfig(rawObj client.Object) []string {
+	obj, ok := rawObj.(*servicelinker_v20240401.Connector)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.AuthInfo == nil {
+		return nil
+	}
+	if obj.Spec.AuthInfo.ServicePrincipalSecret == nil {
+		return nil
+	}
+	if obj.Spec.AuthInfo.ServicePrincipalSecret.ClientIdFromConfig == nil {
+		return nil
+	}
+	return obj.Spec.AuthInfo.ServicePrincipalSecret.ClientIdFromConfig.Index()
+}
+
+// indexServicelinkerConnectorServicePrincipalSecretPrincipalIdFromConfig an index function for servicelinker_v20240401.Connector .spec.authInfo.servicePrincipalSecret.principalIdFromConfig
+func indexServicelinkerConnectorServicePrincipalSecretPrincipalIdFromConfig(rawObj client.Object) []string {
+	obj, ok := rawObj.(*servicelinker_v20240401.Connector)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.AuthInfo == nil {
+		return nil
+	}
+	if obj.Spec.AuthInfo.ServicePrincipalSecret == nil {
+		return nil
+	}
+	if obj.Spec.AuthInfo.ServicePrincipalSecret.PrincipalIdFromConfig == nil {
+		return nil
+	}
+	return obj.Spec.AuthInfo.ServicePrincipalSecret.PrincipalIdFromConfig.Index()
+}
+
+// indexServicelinkerConnectorServicePrincipalSecretSecret an index function for servicelinker_v20240401.Connector .spec.authInfo.servicePrincipalSecret.secret
+func indexServicelinkerConnectorServicePrincipalSecretSecret(rawObj client.Object) []string {
+	obj, ok := rawObj.(*servicelinker_v20240401.Connector)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.AuthInfo == nil {
+		return nil
+	}
+	if obj.Spec.AuthInfo.ServicePrincipalSecret == nil {
+		return nil
+	}
+	if obj.Spec.AuthInfo.ServicePrincipalSecret.Secret == nil {
+		return nil
+	}
+	return obj.Spec.AuthInfo.ServicePrincipalSecret.Secret.Index()
+}
+
+// indexServicelinkerConnectorUserAssignedIdentityClientIdFromConfig an index function for servicelinker_v20240401.Connector .spec.authInfo.userAssignedIdentity.clientIdFromConfig
+func indexServicelinkerConnectorUserAssignedIdentityClientIdFromConfig(rawObj client.Object) []string {
+	obj, ok := rawObj.(*servicelinker_v20240401.Connector)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.AuthInfo == nil {
+		return nil
+	}
+	if obj.Spec.AuthInfo.UserAssignedIdentity == nil {
+		return nil
+	}
+	if obj.Spec.AuthInfo.UserAssignedIdentity.ClientIdFromConfig == nil {
+		return nil
+	}
+	return obj.Spec.AuthInfo.UserAssignedIdentity.ClientIdFromConfig.Index()
+}
+
+// indexServicelinkerConnectorUserAssignedIdentitySubscriptionIdFromConfig an index function for servicelinker_v20240401.Connector .spec.authInfo.userAssignedIdentity.subscriptionIdFromConfig
+func indexServicelinkerConnectorUserAssignedIdentitySubscriptionIdFromConfig(rawObj client.Object) []string {
+	obj, ok := rawObj.(*servicelinker_v20240401.Connector)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.AuthInfo == nil {
+		return nil
+	}
+	if obj.Spec.AuthInfo.UserAssignedIdentity == nil {
+		return nil
+	}
+	if obj.Spec.AuthInfo.UserAssignedIdentity.SubscriptionIdFromConfig == nil {
+		return nil
+	}
+	return obj.Spec.AuthInfo.UserAssignedIdentity.SubscriptionIdFromConfig.Index()
+}
+
+// indexServicelinkerConnectorValue an index function for servicelinker_v20240401.Connector .spec.authInfo.secret.secretInfo.rawValue.value
+func indexServicelinkerConnectorValue(rawObj client.Object) []string {
+	obj, ok := rawObj.(*servicelinker_v20240401.Connector)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.AuthInfo == nil {
+		return nil
+	}
+	if obj.Spec.AuthInfo.Secret == nil {
+		return nil
+	}
+	if obj.Spec.AuthInfo.Secret.SecretInfo == nil {
+		return nil
+	}
+	if obj.Spec.AuthInfo.Secret.SecretInfo.RawValue == nil {
+		return nil
+	}
+	if obj.Spec.AuthInfo.Secret.SecretInfo.RawValue.Value == nil {
+		return nil
+	}
+	return obj.Spec.AuthInfo.Secret.SecretInfo.RawValue.Value.Index()
+}
+
 // indexSignalrserviceWebPubSubCustomCertificateKeyVaultBaseUriFromConfig an index function for signalrservice_v20240301.WebPubSubCustomCertificate .spec.keyVaultBaseUriFromConfig
 func indexSignalrserviceWebPubSubCustomCertificateKeyVaultBaseUriFromConfig(rawObj client.Object) []string {
 	obj, ok := rawObj.(*signalrservice_v20240301.WebPubSubCustomCertificate)
@@ -26671,6 +27087,18 @@ func indexWebSitesHybridConnectionEntityConnectionString(rawObj client.Object) [
 	return obj.Spec.EntityConnectionString.Index()
 }
 
+// indexWebSitesHybridConnectionNamespacesRelaySendKeyValue an index function for web_v20260715.SitesHybridConnectionNamespacesRelay .spec.sendKeyValue
+func indexWebSitesHybridConnectionNamespacesRelaySendKeyValue(rawObj client.Object) []string {
+	obj, ok := rawObj.(*web_v20260715.SitesHybridConnectionNamespacesRelay)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.SendKeyValue == nil {
+		return nil
+	}
+	return obj.Spec.SendKeyValue.Index()
+}
+
 // indexWebSitesHybridConnectionResourceConnectionString an index function for web_v20260715.SitesHybridConnection .spec.resourceConnectionString
 func indexWebSitesHybridConnectionResourceConnectionString(rawObj client.Object) []string {
 	obj, ok := rawObj.(*web_v20260715.SitesHybridConnection)
@@ -26802,6 +27230,18 @@ func indexWebSitesSlotsHybridConnectionEntityConnectionString(rawObj client.Obje
 		return nil
 	}
 	return obj.Spec.EntityConnectionString.Index()
+}
+
+// indexWebSitesSlotsHybridConnectionNamespacesRelaySendKeyValue an index function for web_v20260715.SitesSlotsHybridConnectionNamespacesRelay .spec.sendKeyValue
+func indexWebSitesSlotsHybridConnectionNamespacesRelaySendKeyValue(rawObj client.Object) []string {
+	obj, ok := rawObj.(*web_v20260715.SitesSlotsHybridConnectionNamespacesRelay)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.SendKeyValue == nil {
+		return nil
+	}
+	return obj.Spec.SendKeyValue.Index()
 }
 
 // indexWebSitesSlotsHybridConnectionResourceConnectionString an index function for web_v20260715.SitesSlotsHybridConnection .spec.resourceConnectionString

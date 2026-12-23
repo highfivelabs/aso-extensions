@@ -361,6 +361,72 @@ ManagedInstancesDatabasesSecurityAlertPolicy: Resource
     │       └── "User"
     └── Type: *string
 
+ManagedInstancesDatabasesSensitivityLabel: Resource
+├── Owner: ManagedInstances_Database
+├── Spec: Object (8 properties)
+│   ├── ClientClassificationSource: *Enum (4 values)
+│   │   ├── "MIP"
+│   │   ├── "Native"
+│   │   ├── "None"
+│   │   └── "Recommended"
+│   ├── InformationType: *string
+│   ├── InformationTypeId: *string
+│   ├── LabelId: *string
+│   ├── LabelName: *string
+│   ├── OperatorSpec: *Object (5 properties)
+│   │   ├── ColumnName: *string
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   ├── SchemaName: *string
+│   │   ├── SecretExpressions: *core.DestinationExpression[]
+│   │   └── TableName: *string
+│   ├── Owner: *genruntime.KnownResourceReference
+│   └── Rank: *Enum (5 values)
+│       ├── "Critical"
+│       ├── "High"
+│       ├── "Low"
+│       ├── "Medium"
+│       └── "None"
+└── Status: Object (16 properties)
+    ├── ClientClassificationSource: *Enum (4 values)
+    │   ├── "MIP"
+    │   ├── "Native"
+    │   ├── "None"
+    │   └── "Recommended"
+    ├── ColumnName: *string
+    ├── Conditions: conditions.Condition[]
+    ├── Id: *string
+    ├── InformationType: *string
+    ├── InformationTypeId: *string
+    ├── IsDisabled: *bool
+    ├── LabelId: *string
+    ├── LabelName: *string
+    ├── ManagedBy: *string
+    ├── Name: *string
+    ├── Rank: *Enum (5 values)
+    │   ├── "Critical"
+    │   ├── "High"
+    │   ├── "Low"
+    │   ├── "Medium"
+    │   └── "None"
+    ├── SchemaName: *string
+    ├── SystemData: *Object (6 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *Enum (4 values)
+    │   │   ├── "Application"
+    │   │   ├── "Key"
+    │   │   ├── "ManagedIdentity"
+    │   │   └── "User"
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   └── LastModifiedByType: *Enum (4 values)
+    │       ├── "Application"
+    │       ├── "Key"
+    │       ├── "ManagedIdentity"
+    │       └── "User"
+    ├── TableName: *string
+    └── Type: *string
+
 ManagedInstancesDatabasesVulnerabilityAssessment: Resource
 ├── Owner: ManagedInstances_Database
 ├── Spec: Object (7 properties)
@@ -385,6 +451,40 @@ ManagedInstancesDatabasesVulnerabilityAssessment: Resource
     │   ├── Emails: string[]
     │   └── IsEnabled: *bool
     ├── StorageContainerPath: *string
+    ├── SystemData: *Object (6 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *Enum (4 values)
+    │   │   ├── "Application"
+    │   │   ├── "Key"
+    │   │   ├── "ManagedIdentity"
+    │   │   └── "User"
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   └── LastModifiedByType: *Enum (4 values)
+    │       ├── "Application"
+    │       ├── "Key"
+    │       ├── "ManagedIdentity"
+    │       └── "User"
+    └── Type: *string
+
+ManagedInstancesDatabasesVulnerabilityAssessmentsBaseline: Resource
+├── Owner: ManagedInstancesDatabasesVulnerabilityAssessment
+├── Spec: Object (4 properties)
+│   ├── AzureName: string
+│   ├── BaselineResults: Object (1 property)[]
+│   │   └── Result: string[]
+│   ├── OperatorSpec: *Object (3 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   ├── RuleId: *string
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   └── Owner: *genruntime.KnownResourceReference
+└── Status: Object (6 properties)
+    ├── BaselineResults: Object (1 property)[]
+    │   └── Result: string[]
+    ├── Conditions: conditions.Condition[]
+    ├── Id: *string
+    ├── Name: *string
     ├── SystemData: *Object (6 properties)
     │   ├── CreatedAt: *string
     │   ├── CreatedBy: *string
@@ -971,6 +1071,46 @@ ManagedInstancesVulnerabilityAssessment: Resource
     │       └── "User"
     └── Type: *string
 
+ServerTrustGroup: Resource
+├── Owner: resources/vv20191001.ResourceGroup
+├── Spec: Object (5 properties)
+│   ├── AzureName: string
+│   ├── GroupMembers: Object (1 property)[]
+│   │   └── ServerReference: *genruntime.ResourceReference
+│   ├── OperatorSpec: *Object (3 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   ├── Location: *string
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── Owner: *genruntime.KnownResourceReference
+│   └── TrustScopes: Enum (2 values)[]
+│       ├── "GlobalTransactions"
+│       └── "ServiceBroker"
+└── Status: Object (7 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── GroupMembers: Object (1 property)[]
+    │   └── ServerId: *string
+    ├── Id: *string
+    ├── Name: *string
+    ├── SystemData: *Object (6 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *Enum (4 values)
+    │   │   ├── "Application"
+    │   │   ├── "Key"
+    │   │   ├── "ManagedIdentity"
+    │   │   └── "User"
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   └── LastModifiedByType: *Enum (4 values)
+    │       ├── "Application"
+    │       ├── "Key"
+    │       ├── "ManagedIdentity"
+    │       └── "User"
+    ├── TrustScopes: Enum (2 values)[]
+    │   ├── "GlobalTransactions"
+    │   └── "ServiceBroker"
+    └── Type: *string
+
 ServersDatabasesDataMaskingPolicy: Resource
 ├── Owner: Servers_Database
 ├── Spec: Object (4 properties)
@@ -1129,6 +1269,135 @@ ServersDatabasesMaintenanceWindow: Resource
     │   │   └── "Wednesday"
     │   ├── Duration: *string
     │   └── StartTime: *string
+    └── Type: *string
+
+ServersDatabasesSensitivityLabel: Resource
+├── Owner: Servers_Database
+├── Spec: Object (8 properties)
+│   ├── ClientClassificationSource: *Enum (4 values)
+│   │   ├── "MIP"
+│   │   ├── "Native"
+│   │   ├── "None"
+│   │   └── "Recommended"
+│   ├── InformationType: *string
+│   ├── InformationTypeId: *string
+│   ├── LabelId: *string
+│   ├── LabelName: *string
+│   ├── OperatorSpec: *Object (5 properties)
+│   │   ├── ColumnName: *string
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   ├── SchemaName: *string
+│   │   ├── SecretExpressions: *core.DestinationExpression[]
+│   │   └── TableName: *string
+│   ├── Owner: *genruntime.KnownResourceReference
+│   └── Rank: *Enum (5 values)
+│       ├── "Critical"
+│       ├── "High"
+│       ├── "Low"
+│       ├── "Medium"
+│       └── "None"
+└── Status: Object (16 properties)
+    ├── ClientClassificationSource: *Enum (4 values)
+    │   ├── "MIP"
+    │   ├── "Native"
+    │   ├── "None"
+    │   └── "Recommended"
+    ├── ColumnName: *string
+    ├── Conditions: conditions.Condition[]
+    ├── Id: *string
+    ├── InformationType: *string
+    ├── InformationTypeId: *string
+    ├── IsDisabled: *bool
+    ├── LabelId: *string
+    ├── LabelName: *string
+    ├── ManagedBy: *string
+    ├── Name: *string
+    ├── Rank: *Enum (5 values)
+    │   ├── "Critical"
+    │   ├── "High"
+    │   ├── "Low"
+    │   ├── "Medium"
+    │   └── "None"
+    ├── SchemaName: *string
+    ├── SystemData: *Object (6 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *Enum (4 values)
+    │   │   ├── "Application"
+    │   │   ├── "Key"
+    │   │   ├── "ManagedIdentity"
+    │   │   └── "User"
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   └── LastModifiedByType: *Enum (4 values)
+    │       ├── "Application"
+    │       ├── "Key"
+    │       ├── "ManagedIdentity"
+    │       └── "User"
+    ├── TableName: *string
+    └── Type: *string
+
+ServersDatabasesSqlVulnerabilityAssessmentsBaseline: Resource
+├── Owner: Servers_Database
+├── Spec: Object (4 properties)
+│   ├── LatestScan: *bool
+│   ├── OperatorSpec: *Object (2 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── Owner: *genruntime.KnownResourceReference
+│   └── Results: map[string]string[][]
+└── Status: Object (6 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── Id: *string
+    ├── Name: *string
+    ├── Results: map[string]string[][]
+    ├── SystemData: *Object (6 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *Enum (4 values)
+    │   │   ├── "Application"
+    │   │   ├── "Key"
+    │   │   ├── "ManagedIdentity"
+    │   │   └── "User"
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   └── LastModifiedByType: *Enum (4 values)
+    │       ├── "Application"
+    │       ├── "Key"
+    │       ├── "ManagedIdentity"
+    │       └── "User"
+    └── Type: *string
+
+ServersDatabasesSqlVulnerabilityAssessmentsBaselinesRule: Resource
+├── Owner: ServersDatabasesSqlVulnerabilityAssessmentsBaseline
+├── Spec: Object (5 properties)
+│   ├── AzureName: string
+│   ├── LatestScan: *bool
+│   ├── OperatorSpec: *Object (2 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── Owner: *genruntime.KnownResourceReference
+│   └── Results: string[][]
+└── Status: Object (6 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── Id: *string
+    ├── Name: *string
+    ├── Results: string[][]
+    ├── SystemData: *Object (6 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *Enum (4 values)
+    │   │   ├── "Application"
+    │   │   ├── "Key"
+    │   │   ├── "ManagedIdentity"
+    │   │   └── "User"
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   └── LastModifiedByType: *Enum (4 values)
+    │       ├── "Application"
+    │       ├── "Key"
+    │       ├── "ManagedIdentity"
+    │       └── "User"
     └── Type: *string
 
 ServersDatabasesSyncGroup: Resource
@@ -1293,6 +1562,40 @@ ServersDatabasesSyncGroupsSyncMember: Resource
     ├── Type: *string
     ├── UsePrivateLinkConnection: *bool
     └── UserName: *string
+
+ServersDatabasesVulnerabilityAssessmentsBaseline: Resource
+├── Owner: Servers_Databases_VulnerabilityAssessment
+├── Spec: Object (4 properties)
+│   ├── AzureName: string
+│   ├── BaselineResults: Object (1 property)[]
+│   │   └── Result: string[]
+│   ├── OperatorSpec: *Object (3 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   ├── RuleId: *string
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   └── Owner: *genruntime.KnownResourceReference
+└── Status: Object (6 properties)
+    ├── BaselineResults: Object (1 property)[]
+    │   └── Result: string[]
+    ├── Conditions: conditions.Condition[]
+    ├── Id: *string
+    ├── Name: *string
+    ├── SystemData: *Object (6 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *Enum (4 values)
+    │   │   ├── "Application"
+    │   │   ├── "Key"
+    │   │   ├── "ManagedIdentity"
+    │   │   └── "User"
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   └── LastModifiedByType: *Enum (4 values)
+    │       ├── "Application"
+    │       ├── "Key"
+    │       ├── "ManagedIdentity"
+    │       └── "User"
+    └── Type: *string
 
 ServersDatabasesWorkloadGroup: Resource
 ├── Owner: Servers_Database

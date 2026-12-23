@@ -667,11 +667,11 @@ Microsoft.Compute.Admin,Microsoft.Compute.Admin/locations/artifactTypes/publishe
 Microsoft.Compute.Admin,Microsoft.Compute.Admin/locations/diskmigrationjobs,4,,0,,0,4,false,spec_api=2021-09-01,4,0,0,4
 Microsoft.Compute.Admin,Microsoft.Compute.Admin/locations/quotas,9,,0,,0,9,false,spec_api=2021-01-01,9,0,0,9
 Microsoft.ComputeBulkActions,Microsoft.ComputeBulkActions/locations/launchBulkInstancesOperations,218,,0,,0,218,false,spec_api=2026-02-01-preview; spec-preview-only,213,0,0,213
-Microsoft.ComputeLimit,Microsoft.ComputeLimit/locations/guestSubscriptions,1,,0,,0,1,false,spec_api=2026-07-31,1,0,0,1
-Microsoft.ComputeLimit,Microsoft.ComputeLimit/locations/sharedLimitCaps,2,,0,,0,2,false,spec_api=2026-07-31,2,0,0,2
-Microsoft.ComputeLimit,Microsoft.ComputeLimit/locations/sharedLimitCaps/memberCapOverrides,1,,0,,0,1,false,spec_api=2026-07-31,1,0,0,1
-Microsoft.ComputeLimit,Microsoft.ComputeLimit/locations/sharedLimits,1,,0,,0,1,false,spec_api=2026-07-31,1,0,0,1
-Microsoft.ComputeLimit,Microsoft.ComputeLimit/locations/trustedHostSubscriptions,0,,0,,0,0,false,spec_api=2026-07-31,0,0,0,0
+Microsoft.ComputeLimit,Microsoft.ComputeLimit/locations/guestSubscriptions,1,,0,computelimit.azure.hfl.dev/GuestSubscription,0,1,false,spec_api=2026-07-31; ours_api=2026-07-31,1,0,0,1
+Microsoft.ComputeLimit,Microsoft.ComputeLimit/locations/sharedLimitCaps,2,,0,computelimit.azure.hfl.dev/SharedLimitCap,2,0,false,spec_api=2026-07-31; ours_api=2026-07-31,2,0,2,0
+Microsoft.ComputeLimit,Microsoft.ComputeLimit/locations/sharedLimitCaps/memberCapOverrides,1,,0,computelimit.azure.hfl.dev/SharedLimitCapsMemberCapOverride,1,0,false,spec_api=2026-07-31; ours_api=2026-07-31,1,0,1,0
+Microsoft.ComputeLimit,Microsoft.ComputeLimit/locations/sharedLimits,1,,0,computelimit.azure.hfl.dev/SharedLimit,0,1,false,spec_api=2026-07-31; ours_api=2026-07-31,1,0,0,1
+Microsoft.ComputeLimit,Microsoft.ComputeLimit/locations/trustedHostSubscriptions,0,,0,computelimit.azure.hfl.dev/TrustedHostSubscription,0,0,false,spec_api=2026-07-31; ours_api=2026-07-31,0,0,0,0
 Microsoft.ConfidentialLedger,Microsoft.ConfidentialLedger/ledgers,18,,0,confidentialledger.azure.hfl.dev/Ledger,18,0,false,spec_api=2026-02-23; ours_api=2026-02-23,18,0,18,0
 Microsoft.ConfidentialLedger,Microsoft.ConfidentialLedger/managedCCFs,10,,0,,0,10,false,spec_api=2024-09-19-preview; spec-preview-only,10,0,0,10
 Microsoft.Confluent,Microsoft.Confluent/agreements,8,,0,,0,8,false,spec_api=2024-07-01,8,0,0,8
@@ -945,7 +945,7 @@ Microsoft.DeviceRegistry,Microsoft.DeviceRegistry/schemaRegistries/schemas,5,,0,
 Microsoft.DeviceRegistry,Microsoft.DeviceRegistry/schemaRegistries/schemas/schemaVersions,2,,0,deviceregistry.azure.hfl.dev/SchemaRegistriesSchemasSchemaVersion,2,0,false,spec_api=2026-11-01; ours_api=2026-11-01,2,0,2,0
 Microsoft.Devices,Microsoft.Devices/IotHubs,114,devices.azure.com/IotHub,95,,0,19,false,spec_api=2023-06-30; official_api=2021-07-02; official-api-differs-from-spec; embedded-child=Microsoft.Devices/iotHubs/privateEndpointConnections:4,110,95,0,15
 Microsoft.Devices,Microsoft.Devices/IotHubs/certificates,2,,0,devices.azure.hfl.dev/IotHubsCertificate,2,0,false,spec_api=2023-06-30; ours_api=2023-06-30,2,0,2,0
-Microsoft.Devices,Microsoft.Devices/IotHubs/eventHubEndpoints/ConsumerGroups,1,,0,,0,1,false,spec_api=2023-06-30,1,0,0,1
+Microsoft.Devices,Microsoft.Devices/IotHubs/eventHubEndpoints/ConsumerGroups,1,,0,devices.azure.hfl.dev/IotHubsConsumerGroup,1,0,false,spec_api=2023-06-30; ours_api=2023-06-30,1,0,1,0
 Microsoft.Devices,Microsoft.Devices/iotHubs/privateEndpointConnections,4,,0,devices.azure.hfl.dev/IotHubsPrivateEndpointConnection,3,1,false,spec_api=2023-06-30; ours_api=2023-06-30,4,0,3,1
 Microsoft.Devices,Microsoft.Devices/provisioningServices,35,,0,devices.azure.hfl.dev/ProvisioningService,26,9,false,spec_api=2026-11-01; ours_api=2026-11-01; embedded-child=Microsoft.Devices/provisioningServices/privateEndpointConnections:4,31,0,26,5
 Microsoft.Devices,Microsoft.Devices/provisioningServices/certificates,2,,0,devices.azure.hfl.dev/ProvisioningServicesCertificate,2,0,false,spec_api=2026-11-01; ours_api=2026-11-01,2,0,2,0
@@ -1140,7 +1140,7 @@ Microsoft.EventHub,Microsoft.EventHub/namespaces/virtualnetworkrules,1,,0,,0,1,f
 Microsoft.ExtendedLocation,Microsoft.ExtendedLocation/customLocations,11,,0,extendedlocation.azure.hfl.dev/CustomLocation,10,1,false,spec_api=2021-08-15; ours_api=2021-08-15,11,0,10,1
 Microsoft.Fabric,Microsoft.Fabric/capacities,5,,0,fabric.azure.hfl.dev/Capacity,5,0,false,spec_api=2023-11-01; ours_api=2023-11-01,5,0,5,0
 Microsoft.Fabric.Admin,Microsoft.Fabric.Admin/fabricLocations/ipPools,8,,0,,0,8,false,spec_api=2016-05-01; spec-preview-only,8,0,0,8
-Microsoft.Features,Microsoft.Features/featureProviders/subscriptionFeatureRegistrations,5,,0,,0,5,false,spec_api=2021-07-01,5,0,0,5
+Microsoft.Features,Microsoft.Features/featureProviders/subscriptionFeatureRegistrations,5,,0,features.azure.hfl.dev/SubscriptionFeatureRegistration,3,2,false,spec_api=2021-07-01; ours_api=2021-07-01,5,0,3,2
 Microsoft.FileShares,Microsoft.FileShares/fileShares,13,,0,fileshares.azure.hfl.dev/FileShare,13,0,false,spec_api=2026-06-01; ours_api=2026-06-01,13,0,13,0
 Microsoft.FileShares,Microsoft.FileShares/fileShares/fileShareSnapshots,2,,0,fileshares.azure.hfl.dev/FileSharesFileShareSnapshot,2,0,false,spec_api=2026-06-01; ours_api=2026-06-01,2,0,2,0
 Microsoft.FileShares,Microsoft.FileShares/fileShares/privateEndpointConnections,4,,0,fileshares.azure.hfl.dev/FileSharesPrivateEndpointConnection,3,1,false,spec_api=2026-06-01; ours_api=2026-06-01,4,0,3,1
@@ -2029,7 +2029,7 @@ Microsoft.ServiceFabricMesh,Microsoft.ServiceFabricMesh/secrets/values,3,,0,,0,3
 Microsoft.ServiceFabricMesh,Microsoft.ServiceFabricMesh/volumes,7,,0,,0,7,false,spec_api=2018-09-01-preview; spec-preview-only,7,0,0,7
 Microsoft.ServiceLinker,Microsoft.ServiceLinker/dryruns,48,,0,,0,48,false,spec_api=2024-04-01,7,0,0,7
 Microsoft.ServiceLinker,Microsoft.ServiceLinker/linkers,47,servicelinker.azure.com/Linker,47,,0,0,false,spec_api=2024-04-01; official_api=2024-04-01,47,47,0,0
-Microsoft.ServiceLinker,Microsoft.ServiceLinker/locations/connectors,47,,0,,0,47,false,spec_api=2024-04-01,0,0,0,0
+Microsoft.ServiceLinker,Microsoft.ServiceLinker/locations/connectors,47,,0,servicelinker.azure.hfl.dev/Connector,47,0,false,spec_api=2024-04-01; ours_api=2024-04-01,0,0,0,0
 Microsoft.ServiceLinker,Microsoft.ServiceLinker/locations/dryruns,48,,0,,0,48,false,spec_api=2024-04-01,0,0,0,0
 Microsoft.ServiceNetworking,Microsoft.ServiceNetworking/trafficControllers,4,,0,servicenetworking.azure.hfl.dev/TrafficController,4,0,false,spec_api=2026-03-01; ours_api=2026-03-01,4,0,4,0
 Microsoft.ServiceNetworking,Microsoft.ServiceNetworking/trafficControllers/associations,4,,0,servicenetworking.azure.hfl.dev/TrafficControllersAssociation,4,0,false,spec_api=2026-03-01; ours_api=2026-03-01,4,0,4,0
@@ -2060,7 +2060,7 @@ Microsoft.Sovereign,Microsoft.Sovereign/landingZoneAccounts/landingZoneConfigura
 Microsoft.Sovereign,Microsoft.Sovereign/landingZoneAccounts/landingZoneRegistrations,4,,0,,0,4,false,spec_api=2025-02-27-preview; spec-preview-only,4,0,0,4
 Microsoft.Sql,Microsoft.Sql/instancePools,11,,0,sql.azure.hfl.dev/InstancePool,11,0,false,spec_api=2025-01-01; ours_api=2025-01-01,11,5,6,0
 Microsoft.Sql,Microsoft.Sql/locations/instanceFailoverGroups,7,sql.azure.com/InstanceFailoverGroup,7,,0,0,false,spec_api=2025-01-01; official_api=2025-01-01,7,7,0,0
-Microsoft.Sql,Microsoft.Sql/locations/serverTrustGroups,2,,0,,0,2,false,spec_api=2025-01-01,2,0,0,2
+Microsoft.Sql,Microsoft.Sql/locations/serverTrustGroups,2,,0,sql.azure.hfl.dev/ServerTrustGroup,2,0,false,spec_api=2025-01-01; ours_api=2025-01-01,2,0,2,0
 Microsoft.Sql,Microsoft.Sql/managedInstances,46,sql.azure.com/ManagedInstance,46,,0,0,false,spec_api=2025-01-01; official_api=2025-01-01,41,41,0,0
 Microsoft.Sql,Microsoft.Sql/managedInstances/administrators,4,,0,sql.azure.hfl.dev/ManagedInstancesAdministrator,4,0,false,spec_api=2025-01-01; ours_api=2025-01-01,4,0,4,0
 Microsoft.Sql,Microsoft.Sql/managedInstances/advancedThreatProtectionSettings,1,,0,sql.azure.hfl.dev/ManagedInstancesAdvancedThreatProtectionSetting,1,0,false,spec_api=2025-01-01; ours_api=2025-01-01,1,0,1,0
@@ -2070,11 +2070,11 @@ Microsoft.Sql,Microsoft.Sql/managedInstances/databases/advancedThreatProtectionS
 Microsoft.Sql,Microsoft.Sql/managedInstances/databases/backupLongTermRetentionPolicies,5,,0,sql.azure.hfl.dev/ManagedInstancesDatabasesBackupLongTermRetentionPolicy,5,0,false,spec_api=2025-01-01; ours_api=2025-01-01,5,0,5,0
 Microsoft.Sql,Microsoft.Sql/managedInstances/databases/backupShortTermRetentionPolicies,1,,0,sql.azure.hfl.dev/ManagedInstancesDatabasesBackupShortTermRetentionPolicy,1,0,false,spec_api=2025-01-01; ours_api=2025-01-01,1,0,1,0
 Microsoft.Sql,Microsoft.Sql/managedInstances/databases/ledgerDigestUploads,1,,0,sql.azure.hfl.dev/ManagedInstancesDatabasesLedgerDigestUpload,1,0,false,spec_api=2025-01-01; ours_api=2025-01-01,1,0,1,0
-Microsoft.Sql,Microsoft.Sql/managedInstances/databases/schemas/tables/columns/sensitivityLabels,6,,0,,0,6,false,spec_api=2025-01-01,6,0,0,6
+Microsoft.Sql,Microsoft.Sql/managedInstances/databases/schemas/tables/columns/sensitivityLabels,6,,0,sql.azure.hfl.dev/ManagedInstancesDatabasesSensitivityLabel,6,0,false,spec_api=2025-01-01; ours_api=2025-01-01,6,0,6,0
 Microsoft.Sql,Microsoft.Sql/managedInstances/databases/securityAlertPolicies,7,,0,sql.azure.hfl.dev/ManagedInstancesDatabasesSecurityAlertPolicy,7,0,false,spec_api=2025-01-01; ours_api=2025-01-01,7,0,7,0
 Microsoft.Sql,Microsoft.Sql/managedInstances/databases/transparentDataEncryption,1,sql.azure.com/ManagedInstancesDatabasesTransparentDataEncryption,1,,0,0,false,spec_api=2025-01-01; official_api=2025-01-01,1,1,0,0
 Microsoft.Sql,Microsoft.Sql/managedInstances/databases/vulnerabilityAssessments,6,,0,sql.azure.hfl.dev/ManagedInstancesDatabasesVulnerabilityAssessment,6,0,false,spec_api=2025-01-01; ours_api=2025-01-01,6,6,0,0
-Microsoft.Sql,Microsoft.Sql/managedInstances/databases/vulnerabilityAssessments/rules/baselines,1,,0,,0,1,false,spec_api=2025-01-01,1,0,0,1
+Microsoft.Sql,Microsoft.Sql/managedInstances/databases/vulnerabilityAssessments/rules/baselines,1,,0,sql.azure.hfl.dev/ManagedInstancesDatabasesVulnerabilityAssessmentsBaseline,1,0,false,spec_api=2025-01-01; ours_api=2025-01-01,1,0,1,0
 Microsoft.Sql,Microsoft.Sql/managedInstances/distributedAvailabilityGroups,8,,0,sql.azure.hfl.dev/ManagedInstancesDistributedAvailabilityGroup,8,0,false,spec_api=2025-01-01; ours_api=2025-01-01,8,0,8,0
 Microsoft.Sql,Microsoft.Sql/managedInstances/dnsAliases,1,,0,sql.azure.hfl.dev/ManagedInstancesDnsAlias,1,0,false,spec_api=2025-01-01; ours_api=2025-01-01,1,0,1,0
 Microsoft.Sql,Microsoft.Sql/managedInstances/dtc,9,,0,sql.azure.hfl.dev/ManagedInstancesDtc,9,0,false,spec_api=2025-01-01; ours_api=2025-01-01,9,0,9,0
@@ -2113,16 +2113,16 @@ Microsoft.Sql,Microsoft.Sql/servers/databases/geoBackupPolicies,1,,0,sql.azure.h
 Microsoft.Sql,Microsoft.Sql/servers/databases/ledgerDigestUploads,1,,0,sql.azure.hfl.dev/ServersDatabasesLedgerDigestUpload,1,0,false,spec_api=2025-01-01; ours_api=2025-01-01,1,0,1,0
 Microsoft.Sql,Microsoft.Sql/servers/databases/maintenanceWindows,3,,0,sql.azure.hfl.dev/ServersDatabasesMaintenanceWindow,3,0,false,spec_api=2025-01-01; ours_api=2025-01-01,3,0,3,0
 Microsoft.Sql,Microsoft.Sql/servers/databases/replicationLinks,1,,0,,0,1,false,spec_api=2025-01-01,1,0,0,1
-Microsoft.Sql,Microsoft.Sql/servers/databases/schemas/tables/columns/sensitivityLabels,6,,0,,0,6,false,spec_api=2025-01-01,0,0,0,0
+Microsoft.Sql,Microsoft.Sql/servers/databases/schemas/tables/columns/sensitivityLabels,6,,0,sql.azure.hfl.dev/ServersDatabasesSensitivityLabel,6,0,false,spec_api=2025-01-01; ours_api=2025-01-01,0,0,0,0
 Microsoft.Sql,Microsoft.Sql/servers/databases/securityAlertPolicies,7,sql.azure.com/ServersDatabasesSecurityAlertPolicy,7,,0,0,false,spec_api=2025-01-01; official_api=2025-01-01,0,0,0,0
-Microsoft.Sql,Microsoft.Sql/servers/databases/sqlVulnerabilityAssessments/baselines,2,,0,,0,2,false,spec_api=2025-01-01,2,0,2,0
-Microsoft.Sql,Microsoft.Sql/servers/databases/sqlVulnerabilityAssessments/baselines/rules,2,,0,,0,2,false,spec_api=2025-01-01,2,0,2,0
+Microsoft.Sql,Microsoft.Sql/servers/databases/sqlVulnerabilityAssessments/baselines,2,,0,sql.azure.hfl.dev/ServersDatabasesSqlVulnerabilityAssessmentsBaseline,2,0,false,spec_api=2025-01-01; ours_api=2025-01-01,2,0,2,0
+Microsoft.Sql,Microsoft.Sql/servers/databases/sqlVulnerabilityAssessments/baselines/rules,2,,0,sql.azure.hfl.dev/ServersDatabasesSqlVulnerabilityAssessmentsBaselinesRule,2,0,false,spec_api=2025-01-01; ours_api=2025-01-01,2,0,2,0
 Microsoft.Sql,Microsoft.Sql/servers/databases/syncGroups,18,,0,sql.azure.hfl.dev/ServersDatabasesSyncGroup,18,0,false,spec_api=2025-01-01; ours_api=2025-01-01,13,0,13,0
 Microsoft.Sql,Microsoft.Sql/servers/databases/syncGroups/syncMembers,10,,0,sql.azure.hfl.dev/ServersDatabasesSyncGroupsSyncMember,10,0,false,spec_api=2025-01-01; ours_api=2025-01-01,10,0,10,0
 Microsoft.Sql,Microsoft.Sql/servers/databases/transparentDataEncryption,2,sql.azure.com/ServersDatabasesTransparentDataEncryption,2,,0,0,false,spec_api=2025-01-01; official_api=2025-01-01,2,2,0,0
 Microsoft.Sql,Microsoft.Sql/servers/databases/users,8,,0,sql.azure.hfl.dev/User,8,0,false,"outside-denominator; a database user, not an ARM resource; ASO's Azure SQL User with Entra users (ASO pull request #5104)",0,0,0,0
 Microsoft.Sql,Microsoft.Sql/servers/databases/vulnerabilityAssessments,6,sql.azure.com/ServersDatabasesVulnerabilityAssessment,6,,0,0,false,spec_api=2025-01-01; official_api=2025-01-01,0,0,0,0
-Microsoft.Sql,Microsoft.Sql/servers/databases/vulnerabilityAssessments/rules/baselines,1,,0,,0,1,false,spec_api=2025-01-01,0,0,0,0
+Microsoft.Sql,Microsoft.Sql/servers/databases/vulnerabilityAssessments/rules/baselines,1,,0,sql.azure.hfl.dev/ServersDatabasesVulnerabilityAssessmentsBaseline,1,0,false,spec_api=2025-01-01; ours_api=2025-01-01,0,0,0,0
 Microsoft.Sql,Microsoft.Sql/servers/databases/workloadGroups,6,,0,sql.azure.hfl.dev/ServersDatabasesWorkloadGroup,6,0,false,spec_api=2025-01-01; ours_api=2025-01-01,6,0,6,0
 Microsoft.Sql,Microsoft.Sql/servers/databases/workloadGroups/workloadClassifiers,6,,0,sql.azure.hfl.dev/ServersDatabasesWorkloadGroupsWorkloadClassifier,6,0,false,spec_api=2025-01-01; ours_api=2025-01-01,6,0,6,0
 Microsoft.Sql,Microsoft.Sql/servers/devOpsAuditingSettings,6,,0,sql.azure.hfl.dev/ServersDevOpsAuditingSetting,6,0,false,spec_api=2025-01-01; ours_api=2025-01-01,6,0,6,0
@@ -2256,11 +2256,11 @@ Microsoft.Synapse,Microsoft.Synapse/workspaces/sqlPools/dataMaskingPolicies/rule
 Microsoft.Synapse,Microsoft.Synapse/workspaces/sqlPools/extendedAuditingSettings,10,,0,synapse.azure.hfl.dev/WorkspacesSqlPoolsExtendedAuditingSetting,10,0,false,spec_api=2021-06-01; ours_api=2021-06-01,10,0,10,0
 Microsoft.Synapse,Microsoft.Synapse/workspaces/sqlPools/geoBackupPolicies,1,,0,synapse.azure.hfl.dev/WorkspacesSqlPoolsGeoBackupPolicy,1,0,false,spec_api=2021-06-01; ours_api=2021-06-01,1,0,1,0
 Microsoft.Synapse,Microsoft.Synapse/workspaces/sqlPools/maintenancewindows,3,,0,synapse.azure.hfl.dev/WorkspacesSqlPoolsMaintenanceWindow,3,0,false,spec_api=2021-06-01; ours_api=2021-06-01,3,0,3,0
-Microsoft.Synapse,Microsoft.Synapse/workspaces/sqlPools/schemas/tables/columns/sensitivityLabels,5,,0,,0,5,false,spec_api=2021-06-01,5,0,0,5
+Microsoft.Synapse,Microsoft.Synapse/workspaces/sqlPools/schemas/tables/columns/sensitivityLabels,5,,0,synapse.azure.hfl.dev/WorkspacesSqlPoolsSensitivityLabel,5,0,false,spec_api=2021-06-01; ours_api=2021-06-01,5,0,5,0
 Microsoft.Synapse,Microsoft.Synapse/workspaces/sqlPools/securityAlertPolicies,7,,0,synapse.azure.hfl.dev/WorkspacesSqlPoolsSecurityAlertPolicy,7,0,false,spec_api=2021-06-01; ours_api=2021-06-01,7,0,7,0
 Microsoft.Synapse,Microsoft.Synapse/workspaces/sqlPools/transparentDataEncryption,1,,0,synapse.azure.hfl.dev/WorkspacesSqlPoolsTransparentDataEncryption,1,0,false,spec_api=2021-06-01; ours_api=2021-06-01,1,0,1,0
 Microsoft.Synapse,Microsoft.Synapse/workspaces/sqlPools/vulnerabilityAssessments,6,,0,synapse.azure.hfl.dev/WorkspacesSqlPoolsVulnerabilityAssessment,6,0,false,spec_api=2021-06-01; ours_api=2021-06-01,6,0,6,0
-Microsoft.Synapse,Microsoft.Synapse/workspaces/sqlPools/vulnerabilityAssessments/rules/baselines,1,,0,,0,1,false,spec_api=2021-06-01,1,0,0,1
+Microsoft.Synapse,Microsoft.Synapse/workspaces/sqlPools/vulnerabilityAssessments/rules/baselines,1,,0,synapse.azure.hfl.dev/WorkspacesSqlPoolsVulnerabilityAssessmentsBaseline,1,0,false,spec_api=2021-06-01; ours_api=2021-06-01,1,0,1,0
 Microsoft.Synapse,Microsoft.Synapse/workspaces/sqlPools/workloadGroups,6,,0,synapse.azure.hfl.dev/WorkspacesSqlPoolsWorkloadGroup,6,0,false,spec_api=2021-06-01; ours_api=2021-06-01,6,0,6,0
 Microsoft.Synapse,Microsoft.Synapse/workspaces/sqlPools/workloadGroups/workloadClassifiers,6,,0,synapse.azure.hfl.dev/WorkspacesSqlPoolsWorkloadGroupClassifier,6,0,false,spec_api=2021-06-01; ours_api=2021-06-01,6,0,6,0
 Microsoft.Synapse,Microsoft.Synapse/workspaces/vulnerabilityAssessments,6,,0,synapse.azure.hfl.dev/WorkspacesVulnerabilityAssessment,6,0,false,spec_api=2021-06-01; ours_api=2021-06-01,6,0,6,0
@@ -2316,7 +2316,7 @@ Microsoft.Web,Microsoft.Web/sites/functions,14,,0,web.azure.hfl.dev/SitesFunctio
 Microsoft.Web,Microsoft.Web/sites/functions/keys,1,,0,,0,1,false,spec_api=2026-07-15,1,0,0,1
 Microsoft.Web,Microsoft.Web/sites/hostNameBindings,9,,0,web.azure.hfl.dev/SitesHostNameBinding,9,0,false,spec_api=2026-07-15; ours_api=2026-07-15,9,0,9,0
 Microsoft.Web,Microsoft.Web/sites/hybridconnection,8,,0,web.azure.hfl.dev/SitesHybridConnection,8,0,false,spec_api=2026-07-15; ours_api=2026-07-15,8,0,8,0
-Microsoft.Web,Microsoft.Web/sites/hybridConnectionNamespaces/relays,9,,0,,0,9,false,spec_api=2026-07-15,9,0,0,9
+Microsoft.Web,Microsoft.Web/sites/hybridConnectionNamespaces/relays,9,,0,web.azure.hfl.dev/SitesHybridConnectionNamespacesRelay,9,0,false,spec_api=2026-07-15; ours_api=2026-07-15,9,0,9,0
 Microsoft.Web,Microsoft.Web/sites/instances/deployments,13,,0,,0,13,false,spec_api=2015-08-01,13,0,0,13
 Microsoft.Web,Microsoft.Web/sites/instances/extensions,15,,0,,0,15,false,spec_api=2026-07-15,0,0,0,0
 Microsoft.Web,Microsoft.Web/sites/networkConfig,3,,0,,0,3,false,spec_api=2026-07-15,3,0,0,3
@@ -2338,7 +2338,7 @@ Microsoft.Web,Microsoft.Web/sites/slots/functions,14,,0,web.azure.hfl.dev/SitesS
 Microsoft.Web,Microsoft.Web/sites/slots/functions/keys,1,,0,,0,1,false,spec_api=2026-07-15,0,0,0,0
 Microsoft.Web,Microsoft.Web/sites/slots/hostNameBindings,9,,0,web.azure.hfl.dev/SitesSlotsHostNameBinding,9,0,false,spec_api=2026-07-15; ours_api=2026-07-15,0,0,0,0
 Microsoft.Web,Microsoft.Web/sites/slots/hybridconnection,8,,0,web.azure.hfl.dev/SitesSlotsHybridConnection,8,0,false,spec_api=2026-07-15; ours_api=2026-07-15,0,0,0,0
-Microsoft.Web,Microsoft.Web/sites/slots/hybridConnectionNamespaces/relays,9,,0,,0,9,false,spec_api=2026-07-15,0,0,0,0
+Microsoft.Web,Microsoft.Web/sites/slots/hybridConnectionNamespaces/relays,9,,0,web.azure.hfl.dev/SitesSlotsHybridConnectionNamespacesRelay,9,0,false,spec_api=2026-07-15; ours_api=2026-07-15,0,0,0,0
 Microsoft.Web,Microsoft.Web/sites/slots/instances/deployments,13,,0,,0,13,false,spec_api=2015-08-01,0,0,0,0
 Microsoft.Web,Microsoft.Web/sites/slots/instances/extensions,15,,0,,0,15,false,spec_api=2026-07-15,0,0,0,0
 Microsoft.Web,Microsoft.Web/sites/slots/networkConfig,3,,0,,0,3,false,spec_api=2026-07-15,0,0,0,0

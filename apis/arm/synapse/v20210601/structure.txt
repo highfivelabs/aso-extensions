@@ -845,6 +845,47 @@ WorkspacesSqlPoolsSecurityAlertPolicy: Resource
     ├── StorageEndpoint: *string
     └── Type: *string
 
+WorkspacesSqlPoolsSensitivityLabel: Resource
+├── Owner: WorkspacesSqlPool
+├── Spec: Object (7 properties)
+│   ├── InformationType: *string
+│   ├── InformationTypeId: *string
+│   ├── LabelId: *string
+│   ├── LabelName: *string
+│   ├── OperatorSpec: *Object (5 properties)
+│   │   ├── ColumnName: *string
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   ├── SchemaName: *string
+│   │   ├── SecretExpressions: *core.DestinationExpression[]
+│   │   └── TableName: *string
+│   ├── Owner: *genruntime.KnownResourceReference
+│   └── Rank: *Enum (5 values)
+│       ├── "Critical"
+│       ├── "High"
+│       ├── "Low"
+│       ├── "Medium"
+│       └── "None"
+└── Status: Object (14 properties)
+    ├── ColumnName: *string
+    ├── Conditions: conditions.Condition[]
+    ├── Id: *string
+    ├── InformationType: *string
+    ├── InformationTypeId: *string
+    ├── IsDisabled: *bool
+    ├── LabelId: *string
+    ├── LabelName: *string
+    ├── ManagedBy: *string
+    ├── Name: *string
+    ├── Rank: *Enum (5 values)
+    │   ├── "Critical"
+    │   ├── "High"
+    │   ├── "Low"
+    │   ├── "Medium"
+    │   └── "None"
+    ├── SchemaName: *string
+    ├── TableName: *string
+    └── Type: *string
+
 WorkspacesSqlPoolsTransparentDataEncryption: Resource
 ├── Owner: WorkspacesSqlPool
 ├── Spec: Object (3 properties)
@@ -889,6 +930,25 @@ WorkspacesSqlPoolsVulnerabilityAssessment: Resource
     │   ├── Emails: string[]
     │   └── IsEnabled: *bool
     ├── StorageContainerPath: *string
+    └── Type: *string
+
+WorkspacesSqlPoolsVulnerabilityAssessmentsBaseline: Resource
+├── Owner: WorkspacesSqlPoolsVulnerabilityAssessment
+├── Spec: Object (4 properties)
+│   ├── AzureName: string
+│   ├── BaselineResults: Object (1 property)[]
+│   │   └── Result: string[]
+│   ├── OperatorSpec: *Object (3 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   ├── RuleId: *string
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   └── Owner: *genruntime.KnownResourceReference
+└── Status: Object (5 properties)
+    ├── BaselineResults: Object (1 property)[]
+    │   └── Result: string[]
+    ├── Conditions: conditions.Condition[]
+    ├── Id: *string
+    ├── Name: *string
     └── Type: *string
 
 WorkspacesSqlPoolsWorkloadGroup: Resource

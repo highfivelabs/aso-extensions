@@ -1239,6 +1239,52 @@ SitesHybridConnection: Resource
     │       └── "User"
     └── Type: *string
 
+SitesHybridConnectionNamespacesRelay: Resource
+├── Owner: Site
+├── Spec: Object (12 properties)
+│   ├── AzureName: string
+│   ├── Hostname: *string
+│   ├── Kind: *string
+│   ├── OperatorSpec: *Object (2 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── Port: *int
+│   ├── RelayArmUriReference: *genruntime.ResourceReference
+│   ├── RelayName: *string
+│   ├── SendKeyName: *string
+│   ├── SendKeyValue: *genruntime.SecretReference
+│   ├── ServiceBusNamespace: *string
+│   └── ServiceBusSuffix: *string
+└── Status: Object (13 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── Hostname: *string
+    ├── Id: *string
+    ├── Kind: *string
+    ├── Name: *string
+    ├── Port: *int
+    ├── RelayArmUri: *string
+    ├── RelayName: *string
+    ├── SendKeyName: *string
+    ├── ServiceBusNamespace: *string
+    ├── ServiceBusSuffix: *string
+    ├── SystemData: *Object (6 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *Enum (4 values)
+    │   │   ├── "Application"
+    │   │   ├── "Key"
+    │   │   ├── "ManagedIdentity"
+    │   │   └── "User"
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   └── LastModifiedByType: *Enum (4 values)
+    │       ├── "Application"
+    │       ├── "Key"
+    │       ├── "ManagedIdentity"
+    │       └── "User"
+    └── Type: *string
+
 SitesPremieraddon: Resource
 ├── Owner: Site
 ├── Spec: Object (11 properties)
@@ -3139,6 +3185,52 @@ SitesSlotsHybridConnection: Resource
     ├── Name: *string
     ├── Port: *int
     ├── ResourceType: *string
+    ├── SystemData: *Object (6 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *Enum (4 values)
+    │   │   ├── "Application"
+    │   │   ├── "Key"
+    │   │   ├── "ManagedIdentity"
+    │   │   └── "User"
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   └── LastModifiedByType: *Enum (4 values)
+    │       ├── "Application"
+    │       ├── "Key"
+    │       ├── "ManagedIdentity"
+    │       └── "User"
+    └── Type: *string
+
+SitesSlotsHybridConnectionNamespacesRelay: Resource
+├── Owner: SitesSlot
+├── Spec: Object (12 properties)
+│   ├── AzureName: string
+│   ├── Hostname: *string
+│   ├── Kind: *string
+│   ├── OperatorSpec: *Object (2 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── Port: *int
+│   ├── RelayArmUriReference: *genruntime.ResourceReference
+│   ├── RelayName: *string
+│   ├── SendKeyName: *string
+│   ├── SendKeyValue: *genruntime.SecretReference
+│   ├── ServiceBusNamespace: *string
+│   └── ServiceBusSuffix: *string
+└── Status: Object (13 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── Hostname: *string
+    ├── Id: *string
+    ├── Kind: *string
+    ├── Name: *string
+    ├── Port: *int
+    ├── RelayArmUri: *string
+    ├── RelayName: *string
+    ├── SendKeyName: *string
+    ├── ServiceBusNamespace: *string
+    ├── ServiceBusSuffix: *string
     ├── SystemData: *Object (6 properties)
     │   ├── CreatedAt: *string
     │   ├── CreatedBy: *string

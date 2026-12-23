@@ -11,6 +11,7 @@ no_list: true
 | Resource                                      | ARM Version | CRD Version | Supported From | Sample |
 |-----------------------------------------------|-------------|-------------|----------------|--------|
 | IotHubsCertificate                            | 2023-06-30  | v20230630   | v0.1.0         | -      |
+| IotHubsConsumerGroup                          | 2023-06-30  | v20230630   | v0.1.0         | -      |
 | IotHubsPrivateEndpointConnection              | 2023-06-30  | v20230630   | v0.1.0         | -      |
 | ProvisioningService                           | 2026-11-01  | v20261101   | v0.1.0         | -      |
 | ProvisioningServicesCertificate               | 2026-11-01  | v20261101   | v0.1.0         | -      |

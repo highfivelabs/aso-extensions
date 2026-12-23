@@ -46,6 +46,7 @@ rules:
   - community.azure.hfl.dev
   - commvault.azure.hfl.dev
   - compute.azure.hfl.dev
+  - computelimit.azure.hfl.dev
   - confidentialledger.azure.hfl.dev
   - confluent.azure.hfl.dev
   - connectedcache.azure.hfl.dev
@@ -92,6 +93,7 @@ rules:
   - eventhub.azure.hfl.dev
   - extendedlocation.azure.hfl.dev
   - fabric.azure.hfl.dev
+  - features.azure.hfl.dev
   - fileshares.azure.hfl.dev
   - fluidrelay.azure.hfl.dev
   - github.azure.hfl.dev
@@ -165,6 +167,7 @@ rules:
   - servicebus.azure.hfl.dev
   - servicefabric.azure.hfl.dev
   - servicefabricmanagedclusters.azure.hfl.dev
+  - servicelinker.azure.hfl.dev
   - servicenetworking.azure.hfl.dev
   - signalrservice.azure.hfl.dev
   - solutions.azure.hfl.dev
@@ -228,6 +231,7 @@ rules:
   - community.azure.hfl.dev
   - commvault.azure.hfl.dev
   - compute.azure.hfl.dev
+  - computelimit.azure.hfl.dev
   - confidentialledger.azure.hfl.dev
   - confluent.azure.hfl.dev
   - connectedcache.azure.hfl.dev
@@ -274,6 +278,7 @@ rules:
   - eventhub.azure.hfl.dev
   - extendedlocation.azure.hfl.dev
   - fabric.azure.hfl.dev
+  - features.azure.hfl.dev
   - fileshares.azure.hfl.dev
   - fluidrelay.azure.hfl.dev
   - github.azure.hfl.dev
@@ -347,6 +352,7 @@ rules:
   - servicebus.azure.hfl.dev
   - servicefabric.azure.hfl.dev
   - servicefabricmanagedclusters.azure.hfl.dev
+  - servicelinker.azure.hfl.dev
   - servicenetworking.azure.hfl.dev
   - signalrservice.azure.hfl.dev
   - solutions.azure.hfl.dev

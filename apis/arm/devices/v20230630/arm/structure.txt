@@ -21,6 +21,17 @@ IotHubsCertificate_Spec: Object (2 properties)
     ├── Certificate: *string
     └── IsVerified: *bool
 
+IotHubsConsumerGroup_STATUS: Object (4 properties)
+├── Etag: *string
+├── Id: *string
+├── Name: *string
+└── Type: *string
+
+IotHubsConsumerGroup_Spec: Object (2 properties)
+├── Name: string
+└── Properties: *Object (1 property)
+    └── Name: *string
+
 IotHubsPrivateEndpointConnection_STATUS: Object (4 properties)
 ├── Id: *string
 ├── Name: *string

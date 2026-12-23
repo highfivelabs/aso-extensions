@@ -1179,6 +1179,49 @@ SitesHybridConnection: Resource
     │   └── PropertyBag: genruntime.PropertyBag
     └── Type: *string
 
+SitesHybridConnectionNamespacesRelay: Resource
+├── Owner: web/v20260715.Site
+├── Spec: Object (14 properties)
+│   ├── AzureName: string
+│   ├── Hostname: *string
+│   ├── Kind: *string
+│   ├── OperatorSpec: *Object (3 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── OriginalVersion: string
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── Port: *int
+│   ├── PropertyBag: genruntime.PropertyBag
+│   ├── RelayArmUriReference: *genruntime.ResourceReference
+│   ├── RelayName: *string
+│   ├── SendKeyName: *string
+│   ├── SendKeyValue: *genruntime.SecretReference
+│   ├── ServiceBusNamespace: *string
+│   └── ServiceBusSuffix: *string
+└── Status: Object (14 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── Hostname: *string
+    ├── Id: *string
+    ├── Kind: *string
+    ├── Name: *string
+    ├── Port: *int
+    ├── PropertyBag: genruntime.PropertyBag
+    ├── RelayArmUri: *string
+    ├── RelayName: *string
+    ├── SendKeyName: *string
+    ├── ServiceBusNamespace: *string
+    ├── ServiceBusSuffix: *string
+    ├── SystemData: *Object (7 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *string
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   ├── LastModifiedByType: *string
+    │   └── PropertyBag: genruntime.PropertyBag
+    └── Type: *string
+
 SitesPremieraddon: Resource
 ├── Owner: web/v20260715.Site
 ├── Spec: Object (13 properties)
@@ -2901,6 +2944,49 @@ SitesSlotsHybridConnection: Resource
     ├── Port: *int
     ├── PropertyBag: genruntime.PropertyBag
     ├── ResourceType: *string
+    ├── SystemData: *Object (7 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *string
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   ├── LastModifiedByType: *string
+    │   └── PropertyBag: genruntime.PropertyBag
+    └── Type: *string
+
+SitesSlotsHybridConnectionNamespacesRelay: Resource
+├── Owner: web/v20260715.SitesSlot
+├── Spec: Object (14 properties)
+│   ├── AzureName: string
+│   ├── Hostname: *string
+│   ├── Kind: *string
+│   ├── OperatorSpec: *Object (3 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── OriginalVersion: string
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── Port: *int
+│   ├── PropertyBag: genruntime.PropertyBag
+│   ├── RelayArmUriReference: *genruntime.ResourceReference
+│   ├── RelayName: *string
+│   ├── SendKeyName: *string
+│   ├── SendKeyValue: *genruntime.SecretReference
+│   ├── ServiceBusNamespace: *string
+│   └── ServiceBusSuffix: *string
+└── Status: Object (14 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── Hostname: *string
+    ├── Id: *string
+    ├── Kind: *string
+    ├── Name: *string
+    ├── Port: *int
+    ├── PropertyBag: genruntime.PropertyBag
+    ├── RelayArmUri: *string
+    ├── RelayName: *string
+    ├── SendKeyName: *string
+    ├── ServiceBusNamespace: *string
+    ├── ServiceBusSuffix: *string
     ├── SystemData: *Object (7 properties)
     │   ├── CreatedAt: *string
     │   ├── CreatedBy: *string

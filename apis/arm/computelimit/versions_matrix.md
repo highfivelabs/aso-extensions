@@ -1,0 +1,29 @@
+| Type Definitions in package "computelimit"           | v20260731 |
+|------------------------------------------------------|-----------|
+| APIVersion                                           | v20260731 |
+| AzureResourceManagerResourceProvisioningState_STATUS | v20260731 |
+| GuestSubscription                                    | v20260731 |
+| GuestSubscriptionProperties_STATUS                   | v20260731 |
+| GuestSubscription_STATUS                             | v20260731 |
+| GuestSubscription_Spec                               | v20260731 |
+| LimitName_STATUS                                     | v20260731 |
+| MemberCapOverrideProperties                          | v20260731 |
+| MemberCapOverrideProperties_STATUS                   | v20260731 |
+| SharedLimit                                          | v20260731 |
+| SharedLimitCap                                       | v20260731 |
+| SharedLimitCapProperties                             | v20260731 |
+| SharedLimitCapProperties_STATUS                      | v20260731 |
+| SharedLimitCap_STATUS                                | v20260731 |
+| SharedLimitCap_Spec                                  | v20260731 |
+| SharedLimitCapsMemberCapOverride                     | v20260731 |
+| SharedLimitCapsMemberCapOverride_STATUS              | v20260731 |
+| SharedLimitCapsMemberCapOverride_Spec                | v20260731 |
+| SharedLimitProperties_STATUS                         | v20260731 |
+| SharedLimit_STATUS                                   | v20260731 |
+| SharedLimit_Spec                                     | v20260731 |
+| SystemData_CreatedByType_STATUS                      | v20260731 |
+| SystemData_LastModifiedByType_STATUS                 | v20260731 |
+| SystemData_STATUS                                    | v20260731 |
+| TrustedHostSubscription                              | v20260731 |
+| TrustedHostSubscription_STATUS                       | v20260731 |
+| TrustedHostSubscription_Spec                         | v20260731 |

@@ -207,8 +207,8 @@ Generated: every resource of the two categories, by the order of the services in
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | platform-foundation | 18 | 246 | 3,147 | 47.3% | 43.5% | 9.2% |
 | security-adjacent | 7 | 93 | 999 | 9.0% | 83.8% | 7.2% |
-| application | 35 | 823 | 9,670 | 38.3% | 41.3% | 20.4% |
-| other | 230 | 1,262 | 18,773 | 0.6% | 44.2% | 55.1% |
+| application | 35 | 823 | 9,670 | 38.3% | 41.6% | 20.1% |
+| other | 230 | 1,262 | 18,773 | 0.6% | 44.3% | 55.1% |
 
 ### platform-foundation: 246 resources (18 with no kind, 81 partly covered, 147 covered)
 
@@ -578,29 +578,29 @@ built or not and why: `docs/plan.md` f90 and f91 (2026-11-28).
 | ---: | --- | ---: | --- | ---: | --- | ---: |
 | 1 | `Microsoft.Network/vpnServerConfigurations/configurationPolicyGroups` | 1 | `azurerm_vpn_server_configuration_policy_group` | 0 | true | 1 |
 | 2 | `Microsoft.Network/virtualNetworkGateways/natRules` | 1 | `azurerm_virtual_network_gateway_nat_rule` | 0 | false | 0 |
-| 3 | `Microsoft.Web/sites/hybridConnectionNamespaces/relays` | 2 | `azurerm_function_app_hybrid_connection` | 0 | true | 1 |
-| 4 | `Microsoft.Web/sites/hybridConnectionNamespaces/relays` | 2 | `azurerm_web_app_hybrid_connection` | 0 | true | 1 |
-| 5 | `Microsoft.EventGrid/domains/eventSubscriptions` | 3 | `azurerm_eventgrid_event_subscription` | 0 | true | 2 |
-| 6 | `Microsoft.EventGrid/domains/topics/eventSubscriptions` | 3 | `azurerm_eventgrid_event_subscription` | 0 | true | 2 |
-| 7 | `Microsoft.EventGrid/topics/eventSubscriptions` | 3 | `azurerm_eventgrid_event_subscription` | 0 | true | 2 |
-| 8 | `Microsoft.HDInsight/clusters` | 3 | `azurerm_hdinsight_hadoop_cluster` | 0 | true | 2 |
-| 9 | `Microsoft.HDInsight/clusters` | 3 | `azurerm_hdinsight_hbase_cluster` | 0 | true | 2 |
-| 10 | `Microsoft.HDInsight/clusters` | 3 | `azurerm_hdinsight_interactive_query_cluster` | 0 | true | 2 |
-| 11 | `Microsoft.HDInsight/clusters` | 3 | `azurerm_hdinsight_kafka_cluster` | 0 | true | 2 |
-| 12 | `Microsoft.HDInsight/clusters` | 3 | `azurerm_hdinsight_spark_cluster` | 0 | true | 2 |
-| 13 | `Microsoft.StreamAnalytics/streamingjobs/functions` | 3 | `azurerm_stream_analytics_function_javascript_uda` | 0 | true | 2 |
-| 14 | `Microsoft.AppPlatform/Spring/apiPortals/domains` | 3 | `azurerm_spring_cloud_api_portal_custom_domain` | 0 | true | 1 |
-| 15 | `Microsoft.AppPlatform/Spring/applicationAccelerators/customizedAccelerators` | 3 | `azurerm_spring_cloud_customized_accelerator` | 0 | true | 1 |
-| 16 | `Microsoft.AppPlatform/Spring/apps/bindings` | 3 | `azurerm_spring_cloud_app_mysql_association` | 0 | true | 1 |
-| 17 | `Microsoft.AppPlatform/Spring/apps` | 3 | `azurerm_spring_cloud_app` | 0 | true | 1 |
-| 18 | `Microsoft.AppPlatform/Spring/configurationServices` | 3 | `azurerm_spring_cloud_configuration_service` | 0 | true | 1 |
-| 19 | `Microsoft.AppPlatform/Spring/gateways/domains` | 3 | `azurerm_spring_cloud_gateway_custom_domain` | 0 | true | 1 |
-| 20 | `Microsoft.AppPlatform/Spring` | 3 | `azurerm_spring_cloud_service` | 0 | true | 1 |
-| 21 | `Microsoft.CustomProviders/resourceProviders` | 3 | `azurerm_custom_provider` | 0 | true | 1 |
-| 22 | `Microsoft.HealthcareApis/services` | 3 | `azurerm_healthcare_service` | 0 | true | 1 |
-| 23 | `Microsoft.Search/searchServices/sharedPrivateLinkResources` | 3 | `azurerm_search_shared_private_link_service` | 0 | true | 1 |
-| 24 | `Microsoft.StreamAnalytics/streamingjobs/inputs` | 3 | `azurerm_stream_analytics_reference_input_blob` | 0 | true | 1 |
-| 25 | `Microsoft.StreamAnalytics/streamingjobs/inputs` | 3 | `azurerm_stream_analytics_reference_input_mssql` | 0 | true | 1 |
+| 3 | `Microsoft.EventGrid/domains/eventSubscriptions` | 3 | `azurerm_eventgrid_event_subscription` | 0 | true | 2 |
+| 4 | `Microsoft.EventGrid/domains/topics/eventSubscriptions` | 3 | `azurerm_eventgrid_event_subscription` | 0 | true | 2 |
+| 5 | `Microsoft.EventGrid/topics/eventSubscriptions` | 3 | `azurerm_eventgrid_event_subscription` | 0 | true | 2 |
+| 6 | `Microsoft.HDInsight/clusters` | 3 | `azurerm_hdinsight_hadoop_cluster` | 0 | true | 2 |
+| 7 | `Microsoft.HDInsight/clusters` | 3 | `azurerm_hdinsight_hbase_cluster` | 0 | true | 2 |
+| 8 | `Microsoft.HDInsight/clusters` | 3 | `azurerm_hdinsight_interactive_query_cluster` | 0 | true | 2 |
+| 9 | `Microsoft.HDInsight/clusters` | 3 | `azurerm_hdinsight_kafka_cluster` | 0 | true | 2 |
+| 10 | `Microsoft.HDInsight/clusters` | 3 | `azurerm_hdinsight_spark_cluster` | 0 | true | 2 |
+| 11 | `Microsoft.StreamAnalytics/streamingjobs/functions` | 3 | `azurerm_stream_analytics_function_javascript_uda` | 0 | true | 2 |
+| 12 | `Microsoft.AppPlatform/Spring/apiPortals/domains` | 3 | `azurerm_spring_cloud_api_portal_custom_domain` | 0 | true | 1 |
+| 13 | `Microsoft.AppPlatform/Spring/applicationAccelerators/customizedAccelerators` | 3 | `azurerm_spring_cloud_customized_accelerator` | 0 | true | 1 |
+| 14 | `Microsoft.AppPlatform/Spring/apps/bindings` | 3 | `azurerm_spring_cloud_app_mysql_association` | 0 | true | 1 |
+| 15 | `Microsoft.AppPlatform/Spring/apps` | 3 | `azurerm_spring_cloud_app` | 0 | true | 1 |
+| 16 | `Microsoft.AppPlatform/Spring/configurationServices` | 3 | `azurerm_spring_cloud_configuration_service` | 0 | true | 1 |
+| 17 | `Microsoft.AppPlatform/Spring/gateways/domains` | 3 | `azurerm_spring_cloud_gateway_custom_domain` | 0 | true | 1 |
+| 18 | `Microsoft.AppPlatform/Spring` | 3 | `azurerm_spring_cloud_service` | 0 | true | 1 |
+| 19 | `Microsoft.CustomProviders/resourceProviders` | 3 | `azurerm_custom_provider` | 0 | true | 1 |
+| 20 | `Microsoft.HealthcareApis/services` | 3 | `azurerm_healthcare_service` | 0 | true | 1 |
+| 21 | `Microsoft.Search/searchServices/sharedPrivateLinkResources` | 3 | `azurerm_search_shared_private_link_service` | 0 | true | 1 |
+| 22 | `Microsoft.StreamAnalytics/streamingjobs/inputs` | 3 | `azurerm_stream_analytics_reference_input_blob` | 0 | true | 1 |
+| 23 | `Microsoft.StreamAnalytics/streamingjobs/inputs` | 3 | `azurerm_stream_analytics_reference_input_mssql` | 0 | true | 1 |
+| 24 | `Microsoft.StreamAnalytics/streamingjobs/inputs` | 3 | `azurerm_stream_analytics_stream_input_blob` | 0 | true | 1 |
+| 25 | `Microsoft.StreamAnalytics/streamingjobs/inputs` | 3 | `azurerm_stream_analytics_stream_input_eventhub` | 0 | true | 1 |
 
-43 in all: [`upjet-gaps.csv`](upjet-gaps.csv).
+41 in all: [`upjet-gaps.csv`](upjet-gaps.csv).
 <!-- upjet-gaps:end -->

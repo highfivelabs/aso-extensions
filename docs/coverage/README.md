@@ -337,17 +337,17 @@ Generated; these cannot drift from the data.
 
 **Denominator.** 414 spec sets (303 with a stable version, 111 preview-only) were read through 1932 files: 2,424 resources in 280 services, 43,369 attributes. 330 of the resources are at a preview version only (no stable version of that file exists); 41 have no request body and so no attributes.
 
-**Result**, each field once ("Distinct attributes"): 32,589 attributes; official 5,400 (16.6%) in 299 resources; ours beyond official 14,509 (44.5%) in 1348 further resources; uncovered 12,680 (38.9%).
+**Result**, each field once ("Distinct attributes"): 32,589 attributes; official 5,400 (16.6%) in 299 resources; ours beyond official 14,540 (44.6%) in 1367 further resources; uncovered 12,649 (38.8%).
 
-**Per path** (one per row of `attributes.csv`): official 7,120 attributes (16.4%); ours beyond official 19,369 (44.7%); uncovered 16,880 (38.9%).
+**Per path** (one per row of `attributes.csv`): official 7,120 attributes (16.4%); ours beyond official 19,467 (44.9%); uncovered 16,782 (38.7%).
 
 **ASO.** 299 kinds in 47 API groups, read from their API types (the Go types the CRDs are generated from) and ARM wire types, one per ARM type, at the newest stable version ASO has. 299 are resources in the denominator; **unmapped: 0** (an ASO kind whose ARM type no spec read here has). In 166 of the 299 matched resources ASO's API version is not the version of the denominator (it lags, or in a few cases leads); for those the attributes are compared with the ASO version's own, so what only the newer version added counts as uncovered.
 
 **Older spec versions.** 0 resource types that ASO or we cover are not in the latest version of their spec file and were read from an older one (`not-in-latest-spec-version` in `notes`).
 
-**Tiers.** tier 1 has 17 services, 4,344 attributes, 45.4% covered by official and 38.5% more by ours; tier 2 has 18 services, 5,950 attributes, 32.6% covered by official and 51.3% more by ours; tier 3 has 245 services, 22,295 attributes, 6.7% covered by official and 43.9% more by ours.
+**Tiers.** tier 1 has 17 services, 4,344 attributes, 45.4% covered by official and 38.5% more by ours; tier 2 has 18 services, 5,950 attributes, 32.6% covered by official and 51.6% more by ours; tier 3 has 245 services, 22,295 attributes, 6.7% covered by official and 43.9% more by ours.
 
-**Categories.** platform-foundation has 18 services, 246 resources, 3,147 attributes, 47.3% covered by official and 43.5% more by ours; security-adjacent has 7 services, 93 resources, 999 attributes, 9.0% covered by official and 83.8% more by ours; application has 35 services, 823 resources, 9,670 attributes, 38.3% covered by official and 41.3% more by ours; other has 230 services, 1262 resources, 18,773 attributes, 0.6% covered by official and 44.2% more by ours.
+**Categories.** platform-foundation has 18 services, 246 resources, 3,147 attributes, 47.3% covered by official and 43.5% more by ours; security-adjacent has 7 services, 93 resources, 999 attributes, 9.0% covered by official and 83.8% more by ours; application has 35 services, 823 resources, 9,670 attributes, 38.3% covered by official and 41.6% more by ours; other has 230 services, 1262 resources, 18,773 attributes, 0.6% covered by official and 44.3% more by ours.
 
 **Ours.**
 
@@ -672,6 +672,11 @@ Generated; these cannot drift from the data.
 | `compute.azure.hfl.dev/VirtualMachineScaleSetsVirtualMachinesRunCommand` | `Microsoft.Compute/virtualMachineScaleSets/virtualMachines/runCommands` | ARM wire type of the generated kind (`apis/arm`) |
 | `compute.azure.hfl.dev/VirtualMachinesDiagnosticRunCommand` | `Microsoft.Compute/virtualMachines/diagnosticRunCommands` | ARM wire type of the generated kind (`apis/arm`) |
 | `compute.azure.hfl.dev/VirtualMachinesRunCommand` | `Microsoft.Compute/virtualMachines/runCommands` | ARM wire type of the generated kind (`apis/arm`) |
+| `computelimit.azure.hfl.dev/GuestSubscription` | `Microsoft.ComputeLimit/locations/guestSubscriptions` | ARM wire type of the generated kind (`apis/arm`) |
+| `computelimit.azure.hfl.dev/SharedLimit` | `Microsoft.ComputeLimit/locations/sharedLimits` | ARM wire type of the generated kind (`apis/arm`) |
+| `computelimit.azure.hfl.dev/SharedLimitCap` | `Microsoft.ComputeLimit/locations/sharedLimitCaps` | ARM wire type of the generated kind (`apis/arm`) |
+| `computelimit.azure.hfl.dev/SharedLimitCapsMemberCapOverride` | `Microsoft.ComputeLimit/locations/sharedLimitCaps/memberCapOverrides` | ARM wire type of the generated kind (`apis/arm`) |
+| `computelimit.azure.hfl.dev/TrustedHostSubscription` | `Microsoft.ComputeLimit/locations/trustedHostSubscriptions` | ARM wire type of the generated kind (`apis/arm`) |
 | `confidentialledger.azure.hfl.dev/Ledger` | `Microsoft.ConfidentialLedger/ledgers` | ARM wire type of the generated kind (`apis/arm`) |
 | `confluent.azure.hfl.dev/Organization` | `Microsoft.Confluent/organizations` | ARM wire type of the generated kind (`apis/arm`) |
 | `confluent.azure.hfl.dev/OrganizationsEnvironment` | `Microsoft.Confluent/organizations/environments` | ARM wire type of the generated kind (`apis/arm`) |
@@ -882,6 +887,7 @@ Generated; these cannot drift from the data.
 | `deviceregistry.azure.hfl.dev/SchemaRegistriesSchemasSchemaVersion` | `Microsoft.DeviceRegistry/schemaRegistries/schemas/schemaVersions` | ARM wire type of the generated kind (`apis/arm`) |
 | `deviceregistry.azure.hfl.dev/SchemaRegistry` | `Microsoft.DeviceRegistry/schemaRegistries` | ARM wire type of the generated kind (`apis/arm`) |
 | `devices.azure.hfl.dev/IotHubsCertificate` | `Microsoft.Devices/IotHubs/certificates` | ARM wire type of the generated kind (`apis/arm`) |
+| `devices.azure.hfl.dev/IotHubsConsumerGroup` | `Microsoft.Devices/IotHubs/eventHubEndpoints/ConsumerGroups` | ARM wire type of the generated kind (`apis/arm`) |
 | `devices.azure.hfl.dev/IotHubsPrivateEndpointConnection` | `Microsoft.Devices/iotHubs/privateEndpointConnections` | ARM wire type of the generated kind (`apis/arm`) |
 | `devices.azure.hfl.dev/ProvisioningService` | `Microsoft.Devices/provisioningServices` | ARM wire type of the generated kind (`apis/arm`) |
 | `devices.azure.hfl.dev/ProvisioningServicesCertificate` | `Microsoft.Devices/provisioningServices/certificates` | ARM wire type of the generated kind (`apis/arm`) |
@@ -1022,6 +1028,7 @@ Generated; these cannot drift from the data.
 | `eventhub.azure.hfl.dev/NamespacesSchemaGroup` | `Microsoft.EventHub/namespaces/schemagroups` | ARM wire type of the generated kind (`apis/arm`) |
 | `extendedlocation.azure.hfl.dev/CustomLocation` | `Microsoft.ExtendedLocation/customLocations` | ARM wire type of the generated kind (`apis/arm`) |
 | `fabric.azure.hfl.dev/Capacity` | `Microsoft.Fabric/capacities` | ARM wire type of the generated kind (`apis/arm`) |
+| `features.azure.hfl.dev/SubscriptionFeatureRegistration` | `Microsoft.Features/featureProviders/subscriptionFeatureRegistrations` | ARM wire type of the generated kind (`apis/arm`) |
 | `fileshares.azure.hfl.dev/FileShare` | `Microsoft.FileShares/fileShares` | ARM wire type of the generated kind (`apis/arm`) |
 | `fileshares.azure.hfl.dev/FileSharesFileShareSnapshot` | `Microsoft.FileShares/fileShares/fileShareSnapshots` | ARM wire type of the generated kind (`apis/arm`) |
 | `fileshares.azure.hfl.dev/FileSharesPrivateEndpointConnection` | `Microsoft.FileShares/fileShares/privateEndpointConnections` | ARM wire type of the generated kind (`apis/arm`) |
@@ -1583,6 +1590,7 @@ Generated; these cannot drift from the data.
 | `servicefabricmanagedclusters.azure.hfl.dev/ManagedClustersApplicationTypesVersion` | `Microsoft.ServiceFabric/managedClusters/applicationTypes/versions` | ARM wire type of the generated kind (`apis/arm`) |
 | `servicefabricmanagedclusters.azure.hfl.dev/ManagedClustersApplicationsService` | `Microsoft.ServiceFabric/managedClusters/applications/services` | ARM wire type of the generated kind (`apis/arm`) |
 | `servicefabricmanagedclusters.azure.hfl.dev/ManagedClustersNodeType` | `Microsoft.ServiceFabric/managedClusters/nodeTypes` | ARM wire type of the generated kind (`apis/arm`) |
+| `servicelinker.azure.hfl.dev/Connector` | `Microsoft.ServiceLinker/locations/connectors` | ARM wire type of the generated kind (`apis/arm`) |
 | `servicenetworking.azure.hfl.dev/TrafficController` | `Microsoft.ServiceNetworking/trafficControllers` | ARM wire type of the generated kind (`apis/arm`) |
 | `servicenetworking.azure.hfl.dev/TrafficControllersAssociation` | `Microsoft.ServiceNetworking/trafficControllers/associations` | ARM wire type of the generated kind (`apis/arm`) |
 | `servicenetworking.azure.hfl.dev/TrafficControllersFrontend` | `Microsoft.ServiceNetworking/trafficControllers/frontends` | ARM wire type of the generated kind (`apis/arm`) |
@@ -1611,7 +1619,9 @@ Generated; these cannot drift from the data.
 | `sql.azure.hfl.dev/ManagedInstancesDatabasesBackupShortTermRetentionPolicy` | `Microsoft.Sql/managedInstances/databases/backupShortTermRetentionPolicies` | ARM wire type of the generated kind (`apis/arm`) |
 | `sql.azure.hfl.dev/ManagedInstancesDatabasesLedgerDigestUpload` | `Microsoft.Sql/managedInstances/databases/ledgerDigestUploads` | ARM wire type of the generated kind (`apis/arm`) |
 | `sql.azure.hfl.dev/ManagedInstancesDatabasesSecurityAlertPolicy` | `Microsoft.Sql/managedInstances/databases/securityAlertPolicies` | ARM wire type of the generated kind (`apis/arm`) |
+| `sql.azure.hfl.dev/ManagedInstancesDatabasesSensitivityLabel` | `Microsoft.Sql/managedInstances/databases/schemas/tables/columns/sensitivityLabels` | ARM wire type of the generated kind (`apis/arm`) |
 | `sql.azure.hfl.dev/ManagedInstancesDatabasesVulnerabilityAssessment` | `Microsoft.Sql/managedInstances/databases/vulnerabilityAssessments` | ARM wire type of the generated kind (`apis/arm`) |
+| `sql.azure.hfl.dev/ManagedInstancesDatabasesVulnerabilityAssessmentsBaseline` | `Microsoft.Sql/managedInstances/databases/vulnerabilityAssessments/rules/baselines` | ARM wire type of the generated kind (`apis/arm`) |
 | `sql.azure.hfl.dev/ManagedInstancesDistributedAvailabilityGroup` | `Microsoft.Sql/managedInstances/distributedAvailabilityGroups` | ARM wire type of the generated kind (`apis/arm`) |
 | `sql.azure.hfl.dev/ManagedInstancesDnsAlias` | `Microsoft.Sql/managedInstances/dnsAliases` | ARM wire type of the generated kind (`apis/arm`) |
 | `sql.azure.hfl.dev/ManagedInstancesDtc` | `Microsoft.Sql/managedInstances/dtc` | ARM wire type of the generated kind (`apis/arm`) |
@@ -1624,12 +1634,17 @@ Generated; these cannot drift from the data.
 | `sql.azure.hfl.dev/ManagedInstancesSqlAgent` | `Microsoft.Sql/managedInstances/sqlAgent` | ARM wire type of the generated kind (`apis/arm`) |
 | `sql.azure.hfl.dev/ManagedInstancesStartStopSchedule` | `Microsoft.Sql/managedInstances/startStopSchedules` | ARM wire type of the generated kind (`apis/arm`) |
 | `sql.azure.hfl.dev/ManagedInstancesVulnerabilityAssessment` | `Microsoft.Sql/managedInstances/vulnerabilityAssessments` | ARM wire type of the generated kind (`apis/arm`) |
+| `sql.azure.hfl.dev/ServerTrustGroup` | `Microsoft.Sql/locations/serverTrustGroups` | ARM wire type of the generated kind (`apis/arm`) |
 | `sql.azure.hfl.dev/ServersDatabasesDataMaskingPolicy` | `Microsoft.Sql/servers/databases/dataMaskingPolicies` | ARM wire type of the generated kind (`apis/arm`) |
 | `sql.azure.hfl.dev/ServersDatabasesGeoBackupPolicy` | `Microsoft.Sql/servers/databases/geoBackupPolicies` | ARM wire type of the generated kind (`apis/arm`) |
 | `sql.azure.hfl.dev/ServersDatabasesLedgerDigestUpload` | `Microsoft.Sql/servers/databases/ledgerDigestUploads` | ARM wire type of the generated kind (`apis/arm`) |
 | `sql.azure.hfl.dev/ServersDatabasesMaintenanceWindow` | `Microsoft.Sql/servers/databases/maintenanceWindows` | ARM wire type of the generated kind (`apis/arm`) |
+| `sql.azure.hfl.dev/ServersDatabasesSensitivityLabel` | `Microsoft.Sql/servers/databases/schemas/tables/columns/sensitivityLabels` | ARM wire type of the generated kind (`apis/arm`) |
+| `sql.azure.hfl.dev/ServersDatabasesSqlVulnerabilityAssessmentsBaseline` | `Microsoft.Sql/servers/databases/sqlVulnerabilityAssessments/baselines` | ARM wire type of the generated kind (`apis/arm`) |
+| `sql.azure.hfl.dev/ServersDatabasesSqlVulnerabilityAssessmentsBaselinesRule` | `Microsoft.Sql/servers/databases/sqlVulnerabilityAssessments/baselines/rules` | ARM wire type of the generated kind (`apis/arm`) |
 | `sql.azure.hfl.dev/ServersDatabasesSyncGroup` | `Microsoft.Sql/servers/databases/syncGroups` | ARM wire type of the generated kind (`apis/arm`) |
 | `sql.azure.hfl.dev/ServersDatabasesSyncGroupsSyncMember` | `Microsoft.Sql/servers/databases/syncGroups/syncMembers` | ARM wire type of the generated kind (`apis/arm`) |
+| `sql.azure.hfl.dev/ServersDatabasesVulnerabilityAssessmentsBaseline` | `Microsoft.Sql/servers/databases/vulnerabilityAssessments/rules/baselines` | ARM wire type of the generated kind (`apis/arm`) |
 | `sql.azure.hfl.dev/ServersDatabasesWorkloadGroup` | `Microsoft.Sql/servers/databases/workloadGroups` | ARM wire type of the generated kind (`apis/arm`) |
 | `sql.azure.hfl.dev/ServersDatabasesWorkloadGroupsWorkloadClassifier` | `Microsoft.Sql/servers/databases/workloadGroups/workloadClassifiers` | ARM wire type of the generated kind (`apis/arm`) |
 | `sql.azure.hfl.dev/ServersDevOpsAuditingSetting` | `Microsoft.Sql/servers/devOpsAuditingSettings` | ARM wire type of the generated kind (`apis/arm`) |
@@ -1708,8 +1723,10 @@ Generated; these cannot drift from the data.
 | `synapse.azure.hfl.dev/WorkspacesSqlPoolsGeoBackupPolicy` | `Microsoft.Synapse/workspaces/sqlPools/geoBackupPolicies` | ARM wire type of the generated kind (`apis/arm`) |
 | `synapse.azure.hfl.dev/WorkspacesSqlPoolsMaintenanceWindow` | `Microsoft.Synapse/workspaces/sqlPools/maintenancewindows` | ARM wire type of the generated kind (`apis/arm`) |
 | `synapse.azure.hfl.dev/WorkspacesSqlPoolsSecurityAlertPolicy` | `Microsoft.Synapse/workspaces/sqlPools/securityAlertPolicies` | ARM wire type of the generated kind (`apis/arm`) |
+| `synapse.azure.hfl.dev/WorkspacesSqlPoolsSensitivityLabel` | `Microsoft.Synapse/workspaces/sqlPools/schemas/tables/columns/sensitivityLabels` | ARM wire type of the generated kind (`apis/arm`) |
 | `synapse.azure.hfl.dev/WorkspacesSqlPoolsTransparentDataEncryption` | `Microsoft.Synapse/workspaces/sqlPools/transparentDataEncryption` | ARM wire type of the generated kind (`apis/arm`) |
 | `synapse.azure.hfl.dev/WorkspacesSqlPoolsVulnerabilityAssessment` | `Microsoft.Synapse/workspaces/sqlPools/vulnerabilityAssessments` | ARM wire type of the generated kind (`apis/arm`) |
+| `synapse.azure.hfl.dev/WorkspacesSqlPoolsVulnerabilityAssessmentsBaseline` | `Microsoft.Synapse/workspaces/sqlPools/vulnerabilityAssessments/rules/baselines` | ARM wire type of the generated kind (`apis/arm`) |
 | `synapse.azure.hfl.dev/WorkspacesSqlPoolsWorkloadGroup` | `Microsoft.Synapse/workspaces/sqlPools/workloadGroups` | ARM wire type of the generated kind (`apis/arm`) |
 | `synapse.azure.hfl.dev/WorkspacesSqlPoolsWorkloadGroupClassifier` | `Microsoft.Synapse/workspaces/sqlPools/workloadGroups/workloadClassifiers` | ARM wire type of the generated kind (`apis/arm`) |
 | `synapse.azure.hfl.dev/WorkspacesVulnerabilityAssessment` | `Microsoft.Synapse/workspaces/vulnerabilityAssessments` | ARM wire type of the generated kind (`apis/arm`) |
@@ -1739,6 +1756,7 @@ Generated; these cannot drift from the data.
 | `web.azure.hfl.dev/SitesFunction` | `Microsoft.Web/sites/functions` | ARM wire type of the generated kind (`apis/arm`) |
 | `web.azure.hfl.dev/SitesHostNameBinding` | `Microsoft.Web/sites/hostNameBindings` | ARM wire type of the generated kind (`apis/arm`) |
 | `web.azure.hfl.dev/SitesHybridConnection` | `Microsoft.Web/sites/hybridconnection` | ARM wire type of the generated kind (`apis/arm`) |
+| `web.azure.hfl.dev/SitesHybridConnectionNamespacesRelay` | `Microsoft.Web/sites/hybridConnectionNamespaces/relays` | ARM wire type of the generated kind (`apis/arm`) |
 | `web.azure.hfl.dev/SitesPremieraddon` | `Microsoft.Web/sites/premieraddons` | ARM wire type of the generated kind (`apis/arm`) |
 | `web.azure.hfl.dev/SitesPrivateAccess` | `Microsoft.Web/sites/privateAccess` | ARM wire type of the generated kind (`apis/arm`) |
 | `web.azure.hfl.dev/SitesPrivateEndpointConnection` | `Microsoft.Web/sites/privateEndpointConnections` | ARM wire type of the generated kind (`apis/arm`) |
@@ -1754,6 +1772,7 @@ Generated; these cannot drift from the data.
 | `web.azure.hfl.dev/SitesSlotsFunction` | `Microsoft.Web/sites/slots/functions` | ARM wire type of the generated kind (`apis/arm`) |
 | `web.azure.hfl.dev/SitesSlotsHostNameBinding` | `Microsoft.Web/sites/slots/hostNameBindings` | ARM wire type of the generated kind (`apis/arm`) |
 | `web.azure.hfl.dev/SitesSlotsHybridConnection` | `Microsoft.Web/sites/slots/hybridconnection` | ARM wire type of the generated kind (`apis/arm`) |
+| `web.azure.hfl.dev/SitesSlotsHybridConnectionNamespacesRelay` | `Microsoft.Web/sites/slots/hybridConnectionNamespaces/relays` | ARM wire type of the generated kind (`apis/arm`) |
 | `web.azure.hfl.dev/SitesSlotsPremieraddon` | `Microsoft.Web/sites/slots/premieraddons` | ARM wire type of the generated kind (`apis/arm`) |
 | `web.azure.hfl.dev/SitesSlotsPrivateAccess` | `Microsoft.Web/sites/slots/privateAccess` | ARM wire type of the generated kind (`apis/arm`) |
 | `web.azure.hfl.dev/SitesSlotsPrivateEndpointConnection` | `Microsoft.Web/sites/slots/privateEndpointConnections` | ARM wire type of the generated kind (`apis/arm`) |
@@ -1848,11 +1867,11 @@ checks found:
 <!-- upjet:start -->
 | What | Count |
 | --- | ---: |
-| Kinds of ours (in the denominator) | 1418 |
-| ... with an Upjet resource | 301 |
+| Kinds of ours (in the denominator) | 1437 |
+| ... with an Upjet resource | 302 |
 | ... of which Upjet's maintainers have not tested (`externalnamenottested.go`) | 62 |
-| ... with none (`noUpjet` and unmatched) | 1117 |
-| Upjet references on our kinds | 523 |
+| ... with none (`noUpjet` and unmatched) | 1135 |
+| Upjet references on our kinds | 527 |
 | ... a Kubernetes reference here | 89 |
 | ... of which labelled from Upjet (`hack/coverage/upjet.yaml`) | 0 |
 | ... the owner (a parent or resource group) | 333 |
@@ -1860,14 +1879,14 @@ checks found:
 | ... a string here on purpose (`hack/coverage/upjet.yaml`, with the reason) | 0 |
 | ... by name, where ARM takes a name | 46 |
 | ... another value of the target (a URI, an endpoint), which no ARM reference holds | 21 |
-| ... no field of ours matches | 32 |
+| ... no field of ours matches | 36 |
 | ... on an Upjet resource of another ARM type (its ID template differs; not applied) | 0 |
 | Kinds with at least one Upjet reference that is a reference here | 59 |
 | ID templates checked against our ARM type | 276 (agree 177, differ 0; 99 name no provider path) |
 | Sensitive overrides checked | 1 (we take in plain text, undecided: 0) |
 | Late-init ignores checked (hold: ASO never late-initializes) | 7 |
 | List map keys checked | 2 (differ 2) |
-| Hand examples of our kinds | 305 |
-| ... run on the fake cloud (`TestUpjetExamplesOnFake`) | 91, of 85 kinds |
-| Resources Upjet has and neither ASO nor we serve (`upjet-gaps.csv`) | 43 |
+| Hand examples of our kinds | 307 |
+| ... run on the fake cloud (`TestUpjetExamplesOnFake`) | 93, of 86 kinds |
+| Resources Upjet has and neither ASO nor we serve (`upjet-gaps.csv`) | 41 |
 <!-- upjet:end -->

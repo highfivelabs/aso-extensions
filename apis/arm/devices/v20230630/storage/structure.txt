@@ -36,6 +36,28 @@ IotHubsCertificate: Resource
     ├── PropertyBag: genruntime.PropertyBag
     └── Type: *string
 
+IotHubsConsumerGroup: Resource
+├── Owner: devices/v20230630.IotHub
+├── Spec: Object (6 properties)
+│   ├── AzureName: string
+│   ├── OperatorSpec: *Object (3 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── OriginalVersion: string
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── Properties: *Object (2 properties)
+│   │   ├── Name: *string
+│   │   └── PropertyBag: genruntime.PropertyBag
+│   └── PropertyBag: genruntime.PropertyBag
+└── Status: Object (6 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── Etag: *string
+    ├── Id: *string
+    ├── Name: *string
+    ├── PropertyBag: genruntime.PropertyBag
+    └── Type: *string
+
 IotHubsPrivateEndpointConnection: Resource
 ├── Owner: devices/v20230630.IotHub
 ├── Spec: Object (6 properties)

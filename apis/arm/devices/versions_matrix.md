@@ -9,6 +9,7 @@
 | CertificateProperties_STATUS                                         | v20230630 | v20261101 |
 | DeviceRegistryNamespaceAuthenticationType_STATUS                     |           | v20261101 |
 | DeviceRegistryNamespaceDescription_STATUS                            |           | v20261101 |
+| EventHubConsumerGroupName                                            | v20230630 |           |
 | IotDpsPropertiesDescription                                          |           | v20261101 |
 | IotDpsPropertiesDescription_STATUS                                   |           | v20261101 |
 | IotDpsSku                                                            |           | v20261101 |
@@ -22,6 +23,9 @@
 | IotHubsCertificate                                                   | v20230630 |           |
 | IotHubsCertificate_STATUS                                            | v20230630 |           |
 | IotHubsCertificate_Spec                                              | v20230630 |           |
+| IotHubsConsumerGroup                                                 | v20230630 |           |
+| IotHubsConsumerGroup_STATUS                                          | v20230630 |           |
+| IotHubsConsumerGroup_Spec                                            | v20230630 |           |
 | IotHubsPrivateEndpointConnection                                     | v20230630 |           |
 | IotHubsPrivateEndpointConnection_STATUS                              | v20230630 |           |
 | IotHubsPrivateEndpointConnection_Spec                                | v20230630 |           |

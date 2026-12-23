@@ -1130,6 +1130,48 @@ SitesHostNameBinding_Spec: Object (3 properties)
     │   └── "SniEnabled"
     └── Thumbprint: *string
 
+SitesHybridConnectionNamespacesRelay_STATUS: Object (6 properties)
+├── Id: *string
+├── Kind: *string
+├── Name: *string
+├── Properties: *Object (7 properties)
+│   ├── Hostname: *string
+│   ├── Port: *int
+│   ├── RelayArmUri: *string
+│   ├── RelayName: *string
+│   ├── SendKeyName: *string
+│   ├── ServiceBusNamespace: *string
+│   └── ServiceBusSuffix: *string
+├── SystemData: *Object (6 properties)
+│   ├── CreatedAt: *string
+│   ├── CreatedBy: *string
+│   ├── CreatedByType: *Enum (4 values)
+│   │   ├── "Application"
+│   │   ├── "Key"
+│   │   ├── "ManagedIdentity"
+│   │   └── "User"
+│   ├── LastModifiedAt: *string
+│   ├── LastModifiedBy: *string
+│   └── LastModifiedByType: *Enum (4 values)
+│       ├── "Application"
+│       ├── "Key"
+│       ├── "ManagedIdentity"
+│       └── "User"
+└── Type: *string
+
+SitesHybridConnectionNamespacesRelay_Spec: Object (3 properties)
+├── Kind: *string
+├── Name: string
+└── Properties: *Object (8 properties)
+    ├── Hostname: *string
+    ├── Port: *int
+    ├── RelayArmUri: *string
+    ├── RelayName: *string
+    ├── SendKeyName: *string
+    ├── SendKeyValue: *string
+    ├── ServiceBusNamespace: *string
+    └── ServiceBusSuffix: *string
+
 SitesHybridConnection_STATUS: Object (6 properties)
 ├── Id: *string
 ├── Kind: *string
@@ -2978,6 +3020,48 @@ SitesSlotsHostNameBinding_Spec: Object (3 properties)
     │   ├── "IpBasedEnabled"
     │   └── "SniEnabled"
     └── Thumbprint: *string
+
+SitesSlotsHybridConnectionNamespacesRelay_STATUS: Object (6 properties)
+├── Id: *string
+├── Kind: *string
+├── Name: *string
+├── Properties: *Object (7 properties)
+│   ├── Hostname: *string
+│   ├── Port: *int
+│   ├── RelayArmUri: *string
+│   ├── RelayName: *string
+│   ├── SendKeyName: *string
+│   ├── ServiceBusNamespace: *string
+│   └── ServiceBusSuffix: *string
+├── SystemData: *Object (6 properties)
+│   ├── CreatedAt: *string
+│   ├── CreatedBy: *string
+│   ├── CreatedByType: *Enum (4 values)
+│   │   ├── "Application"
+│   │   ├── "Key"
+│   │   ├── "ManagedIdentity"
+│   │   └── "User"
+│   ├── LastModifiedAt: *string
+│   ├── LastModifiedBy: *string
+│   └── LastModifiedByType: *Enum (4 values)
+│       ├── "Application"
+│       ├── "Key"
+│       ├── "ManagedIdentity"
+│       └── "User"
+└── Type: *string
+
+SitesSlotsHybridConnectionNamespacesRelay_Spec: Object (3 properties)
+├── Kind: *string
+├── Name: string
+└── Properties: *Object (8 properties)
+    ├── Hostname: *string
+    ├── Port: *int
+    ├── RelayArmUri: *string
+    ├── RelayName: *string
+    ├── SendKeyName: *string
+    ├── SendKeyValue: *string
+    ├── ServiceBusNamespace: *string
+    └── ServiceBusSuffix: *string
 
 SitesSlotsHybridConnection_STATUS: Object (6 properties)
 ├── Id: *string

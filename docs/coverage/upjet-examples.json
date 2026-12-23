@@ -1527,6 +1527,30 @@
   ]
  },
  {
+  "group": "web.azure.hfl.dev",
+  "version": "v20260715",
+  "kind": "SitesHybridConnectionNamespacesRelay",
+  "example": "web/v1beta1/functionapphybridconnection",
+  "at": "examples/web/cluster/v1beta1/functionapphybridconnection.yaml",
+  "slice": "hack/upjet/provider-upjet-azure.json:52777",
+  "spec": {
+   "hostname": "myhostname.example",
+   "port": 8081
+  }
+ },
+ {
+  "group": "web.azure.hfl.dev",
+  "version": "v20260715",
+  "kind": "SitesHybridConnectionNamespacesRelay",
+  "example": "web/v1beta1/apphybridconnection",
+  "at": "examples/web/cluster/v1beta1/apphybridconnection.yaml",
+  "slice": "hack/upjet/provider-upjet-azure.json:52861",
+  "spec": {
+   "hostname": "myhostname.example",
+   "port": 8081
+  }
+ },
+ {
   "group": "oracle.azure.hfl.dev",
   "version": "v20260601",
   "kind": "AutonomousDatabasesAutonomousDatabaseBackup",

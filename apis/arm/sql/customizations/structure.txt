@@ -19,7 +19,11 @@ ManagedInstancesDatabasesLedgerDigestUploadExtension: Object (0 properties)
 
 ManagedInstancesDatabasesSecurityAlertPolicyExtension: Object (0 properties)
 
+ManagedInstancesDatabasesSensitivityLabelExtension: Object (0 properties)
+
 ManagedInstancesDatabasesVulnerabilityAssessmentExtension: Object (0 properties)
+
+ManagedInstancesDatabasesVulnerabilityAssessmentsBaselineExtension: Object (0 properties)
 
 ManagedInstancesDistributedAvailabilityGroupExtension: Object (0 properties)
 
@@ -45,6 +49,8 @@ ManagedInstancesStartStopScheduleExtension: Object (0 properties)
 
 ManagedInstancesVulnerabilityAssessmentExtension: Object (0 properties)
 
+ServerTrustGroupExtension: Object (0 properties)
+
 ServersDatabasesDataMaskingPolicyExtension: Object (0 properties)
 
 ServersDatabasesGeoBackupPolicyExtension: Object (0 properties)
@@ -53,9 +59,17 @@ ServersDatabasesLedgerDigestUploadExtension: Object (0 properties)
 
 ServersDatabasesMaintenanceWindowExtension: Object (0 properties)
 
+ServersDatabasesSensitivityLabelExtension: Object (0 properties)
+
+ServersDatabasesSqlVulnerabilityAssessmentsBaselineExtension: Object (0 properties)
+
+ServersDatabasesSqlVulnerabilityAssessmentsBaselinesRuleExtension: Object (0 properties)
+
 ServersDatabasesSyncGroupExtension: Object (0 properties)
 
 ServersDatabasesSyncGroupsSyncMemberExtension: Object (0 properties)
+
+ServersDatabasesVulnerabilityAssessmentsBaselineExtension: Object (0 properties)
 
 ServersDatabasesWorkloadGroupExtension: Object (0 properties)
 

@@ -41,6 +41,8 @@ SitesHostNameBindingExtension: Object (0 properties)
 
 SitesHybridConnectionExtension: Object (0 properties)
 
+SitesHybridConnectionNamespacesRelayExtension: Object (0 properties)
+
 SitesPremieraddonExtension: Object (0 properties)
 
 SitesPrivateAccessExtension: Object (0 properties)
@@ -70,6 +72,8 @@ SitesSlotsFunctionExtension: Object (0 properties)
 SitesSlotsHostNameBindingExtension: Object (0 properties)
 
 SitesSlotsHybridConnectionExtension: Object (0 properties)
+
+SitesSlotsHybridConnectionNamespacesRelayExtension: Object (0 properties)
 
 SitesSlotsPremieraddonExtension: Object (0 properties)
 
