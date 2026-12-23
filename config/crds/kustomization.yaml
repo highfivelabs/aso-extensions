@@ -390,6 +390,8 @@ resources:
 - eventhub.azure.hfl.dev_namespacesnetworkrulesets.yaml
 - eventhub.azure.hfl.dev_namespacesprivateendpointconnections.yaml
 - eventhub.azure.hfl.dev_namespacesschemagroups.yaml
+- fabric.azure.hfl.dev_capacities.yaml
+- graphservices.azure.hfl.dev_accounts.yaml
 - hardwaresecuritymodules.azure.hfl.dev_cloudhsmclusters.yaml
 - hardwaresecuritymodules.azure.hfl.dev_cloudhsmclustersprivateendpointconnections.yaml
 - hardwaresecuritymodules.azure.hfl.dev_dedicatedhsms.yaml
@@ -479,6 +481,7 @@ resources:
 - management.azure.hfl.dev_managementgroupssettings.yaml
 - management.azure.hfl.dev_managementgroupssubscriptions.yaml
 - management.azure.hfl.dev_servicegroups.yaml
+- maps.azure.hfl.dev_accounts.yaml
 - monitor.azure.hfl.dev_pipelinegroups.yaml
 - netapp.azure.hfl.dev_netappaccounts.yaml
 - netapp.azure.hfl.dev_netappaccountsbackuppolicies.yaml
@@ -578,6 +581,8 @@ resources:
 - network.azure.hfl.dev_vpngatewaysvpnconnections.yaml
 - network.azure.hfl.dev_vpnserverconfigurations.yaml
 - network.azure.hfl.dev_vpnsites.yaml
+- networkfunction.azure.hfl.dev_azuretrafficcollectors.yaml
+- networkfunction.azure.hfl.dev_azuretrafficcollectorscollectorpolicies.yaml
 - notificationhubs.azure.hfl.dev_namespacesprivateendpointconnections.yaml
 - operationalinsights.azure.hfl.dev_clusters.yaml
 - operationalinsights.azure.hfl.dev_querypacks.yaml
@@ -595,6 +600,8 @@ resources:
 - operationsmanagement.azure.hfl.dev_solutions.yaml
 - policyinsights.azure.hfl.dev_policyattestations.yaml
 - policyinsights.azure.hfl.dev_policyremediations.yaml
+- powerbidedicated.azure.hfl.dev_autoscalevcores.yaml
+- powerbidedicated.azure.hfl.dev_capacities.yaml
 - purview.azure.hfl.dev_accounts.yaml
 - purview.azure.hfl.dev_accountskafkaconfigurations.yaml
 - purview.azure.hfl.dev_accountsprivateendpointconnections.yaml
@@ -767,6 +774,8 @@ resources:
 - sqlvirtualmachine.azure.hfl.dev_sqlvirtualmachinegroups.yaml
 - sqlvirtualmachine.azure.hfl.dev_sqlvirtualmachinegroupsavailabilitygrouplisteners.yaml
 - sqlvirtualmachine.azure.hfl.dev_sqlvirtualmachines.yaml
+- standbypool.azure.hfl.dev_standbycontainergrouppools.yaml
+- standbypool.azure.hfl.dev_standbyvirtualmachinepools.yaml
 - storage.azure.hfl.dev_contextcaches.yaml
 - storage.azure.hfl.dev_contextcachescontextcachecontainers.yaml
 - storage.azure.hfl.dev_storageaccountsadvancedplatformmetrics.yaml
@@ -780,6 +789,7 @@ resources:
 - storage.azure.hfl.dev_storageaccountsobjectreplicationpolicies.yaml
 - storage.azure.hfl.dev_storageaccountsprivateendpointconnections.yaml
 - storage.azure.hfl.dev_storageaccountsstoragetaskassignments.yaml
+- storagediscovery.azure.hfl.dev_storagediscoveryworkspaces.yaml
 - storagesync.azure.hfl.dev_storagesyncservices.yaml
 - storagesync.azure.hfl.dev_storagesyncservicesprivateendpointconnections.yaml
 - storagesync.azure.hfl.dev_storagesyncservicessyncgroups.yaml
@@ -813,6 +823,8 @@ resources:
 - synapse.azure.hfl.dev_workspacessqlpoolsworkloadgroupclassifiers.yaml
 - synapse.azure.hfl.dev_workspacessqlpoolsworkloadgroups.yaml
 - synapse.azure.hfl.dev_workspacesvulnerabilityassessments.yaml
+- videoindexer.azure.hfl.dev_accounts.yaml
+- videoindexer.azure.hfl.dev_accountsprivateendpointconnections.yaml
 - web.azure.hfl.dev_aigateways.yaml
 - web.azure.hfl.dev_apiconnections.yaml
 - web.azure.hfl.dev_certificates.yaml

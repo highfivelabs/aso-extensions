@@ -1,0 +1,33 @@
+| Type Definitions in package "networkfunction" | v20221101 |
+|-----------------------------------------------|-----------|
+| APIVersion                                    | v20221101 |
+| AzureTrafficCollector                         | v20221101 |
+| AzureTrafficCollectorPropertiesFormat_STATUS  | v20221101 |
+| AzureTrafficCollector_STATUS                  | v20221101 |
+| AzureTrafficCollector_Spec                    | v20221101 |
+| AzureTrafficCollectorsCollectorPolicy         | v20221101 |
+| AzureTrafficCollectorsCollectorPolicy_STATUS  | v20221101 |
+| AzureTrafficCollectorsCollectorPolicy_Spec    | v20221101 |
+| CollectorPolicyPropertiesFormat               | v20221101 |
+| CollectorPolicyPropertiesFormat_STATUS        | v20221101 |
+| DestinationType                               | v20221101 |
+| DestinationType_STATUS                        | v20221101 |
+| EmissionPoliciesPropertiesFormat              | v20221101 |
+| EmissionPoliciesPropertiesFormat_STATUS       | v20221101 |
+| EmissionPolicyDestination                     | v20221101 |
+| EmissionPolicyDestination_STATUS              | v20221101 |
+| EmissionType                                  | v20221101 |
+| EmissionType_STATUS                           | v20221101 |
+| IngestionPolicyPropertiesFormat               | v20221101 |
+| IngestionPolicyPropertiesFormat_STATUS        | v20221101 |
+| IngestionSourcesPropertiesFormat              | v20221101 |
+| IngestionSourcesPropertiesFormat_STATUS       | v20221101 |
+| IngestionType                                 | v20221101 |
+| IngestionType_STATUS                          | v20221101 |
+| ProvisioningState_STATUS                      | v20221101 |
+| ResourceReference_STATUS                      | v20221101 |
+| SourceType                                    | v20221101 |
+| SourceType_STATUS                             | v20221101 |
+| SystemData_CreatedByType_STATUS               | v20221101 |
+| SystemData_LastModifiedByType_STATUS          | v20221101 |
+| SystemData_STATUS                             | v20221101 |

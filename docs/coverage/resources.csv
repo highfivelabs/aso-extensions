@@ -1138,7 +1138,7 @@ Microsoft.EventHub,Microsoft.EventHub/namespaces/privateEndpointConnections,4,,0
 Microsoft.EventHub,Microsoft.EventHub/namespaces/schemagroups,3,,0,eventhub.azure.hfl.dev/NamespacesSchemaGroup,3,0,false,spec_api=2026-01-01; ours_api=2026-01-01,3,0,3,0
 Microsoft.EventHub,Microsoft.EventHub/namespaces/virtualnetworkrules,1,,0,,0,1,false,spec_api=2018-01-01-preview; spec-preview-only,1,0,0,1
 Microsoft.ExtendedLocation,Microsoft.ExtendedLocation/customLocations,11,,0,,0,11,false,spec_api=2021-08-15,11,0,0,11
-Microsoft.Fabric,Microsoft.Fabric/capacities,5,,0,,0,5,false,spec_api=2023-11-01,5,0,0,5
+Microsoft.Fabric,Microsoft.Fabric/capacities,5,,0,fabric.azure.hfl.dev/Capacity,5,0,false,spec_api=2023-11-01; ours_api=2023-11-01,5,0,5,0
 Microsoft.Fabric.Admin,Microsoft.Fabric.Admin/fabricLocations/ipPools,8,,0,,0,8,false,spec_api=2016-05-01; spec-preview-only,8,0,0,8
 Microsoft.Features,Microsoft.Features/featureProviders/subscriptionFeatureRegistrations,5,,0,,0,5,false,spec_api=2021-07-01,5,0,0,5
 Microsoft.FileShares,Microsoft.FileShares/fileShares,13,,0,,0,13,false,spec_api=2026-06-01,13,0,0,13
@@ -1151,7 +1151,7 @@ Microsoft.GcpConnector,Microsoft.GcpConnector/computeInstances,179,,0,,0,179,fal
 Microsoft.GcpConnector,Microsoft.GcpConnector/containerClusters,371,,0,,0,371,false,spec_api=2027-01-01,307,0,0,307
 Microsoft.GcpConnector,Microsoft.GcpConnector/sqlAdminInstances,147,,0,,0,147,false,spec_api=2027-01-01,147,0,0,147
 Microsoft.GcpConnector,Microsoft.GcpConnector/storageBuckets,97,,0,,0,97,false,spec_api=2027-01-01,97,0,0,97
-Microsoft.GraphServices,Microsoft.GraphServices/accounts,3,,0,,0,3,false,spec_api=2023-04-13,3,0,0,3
+Microsoft.GraphServices,Microsoft.GraphServices/accounts,3,,0,graphservices.azure.hfl.dev/Account,3,0,false,spec_api=2023-04-13; ours_api=2023-04-13,3,0,3,0
 Microsoft.GuestConfiguration,Microsoft.GuestConfiguration/guestConfigurationAssignments,17,,0,,0,17,false,spec_api=2024-04-05,17,0,0,17
 Microsoft.HanaOnAzure,Microsoft.HanaOnAzure/sapMonitors,7,,0,,0,7,false,spec_api=2020-02-07-preview; spec-preview-only,7,0,0,7
 Microsoft.HanaOnAzure,Microsoft.HanaOnAzure/sapMonitors/providerInstances,3,,0,,0,3,false,spec_api=2020-02-07-preview; spec-preview-only,3,0,0,3
@@ -1457,7 +1457,7 @@ Microsoft.Management,Microsoft.Management/managementGroups/subscriptions,0,,0,ma
 Microsoft.Management,Microsoft.Management/serviceGroups,5,,0,management.azure.hfl.dev/ServiceGroup,5,0,false,spec_api=2026-08-01; ours_api=2026-08-01,5,0,5,0
 Microsoft.ManagementPartner,Microsoft.ManagementPartner/partners,0,,0,,0,0,false,spec_api=2018-02-01; spec-preview-only,0,0,0,0
 Microsoft.ManufacturingPlatform,Microsoft.ManufacturingPlatform/manufacturingDataServices,33,,0,,0,33,false,spec_api=2025-03-01,33,0,0,33
-Microsoft.Maps,Microsoft.Maps/accounts,15,,0,,0,15,false,spec_api=2023-06-01,15,0,0,15
+Microsoft.Maps,Microsoft.Maps/accounts,15,,0,maps.azure.hfl.dev/Account,15,0,false,spec_api=2023-06-01; ours_api=2023-06-01,15,0,15,0
 Microsoft.Maps,Microsoft.Maps/accounts/creators,3,,0,,0,3,false,spec_api=2023-06-01,3,0,0,3
 Microsoft.Marketplace,Microsoft.Marketplace/mysolutions,11,,0,,0,11,false,spec_api=2023-03-01-preview; spec-preview-only,11,0,0,11
 Microsoft.Marketplace,Microsoft.Marketplace/privateStores,8,,0,,0,8,false,spec_api=2025-01-01,8,0,0,8
@@ -1725,8 +1725,8 @@ Microsoft.NetworkCloud,Microsoft.NetworkCloud/trunkedNetworks,8,,0,,0,8,false,sp
 Microsoft.NetworkCloud,Microsoft.NetworkCloud/virtualMachines,44,,0,,0,44,false,spec_api=2026-07-01,44,0,0,44
 Microsoft.NetworkCloud,Microsoft.NetworkCloud/virtualMachines/consoles,7,,0,,0,7,false,spec_api=2026-07-01,7,0,0,7
 Microsoft.NetworkCloud,Microsoft.NetworkCloud/volumes,6,,0,,0,6,false,spec_api=2026-07-01,6,0,0,6
-Microsoft.NetworkFunction,Microsoft.NetworkFunction/azureTrafficCollectors,3,,0,,0,3,false,spec_api=2022-11-01,3,0,0,3
-Microsoft.NetworkFunction,Microsoft.NetworkFunction/azureTrafficCollectors/collectorPolicies,7,,0,,0,7,false,spec_api=2022-11-01,7,0,0,7
+Microsoft.NetworkFunction,Microsoft.NetworkFunction/azureTrafficCollectors,3,,0,networkfunction.azure.hfl.dev/AzureTrafficCollector,2,1,false,spec_api=2022-11-01; ours_api=2022-11-01,3,0,2,1
+Microsoft.NetworkFunction,Microsoft.NetworkFunction/azureTrafficCollectors/collectorPolicies,7,,0,networkfunction.azure.hfl.dev/AzureTrafficCollectorsCollectorPolicy,7,0,false,spec_api=2022-11-01; ours_api=2022-11-01,7,0,7,0
 Microsoft.NotificationHubs,Microsoft.NotificationHubs/namespaces,47,notificationhubs.azure.com/Namespace,45,,0,2,false,spec_api=2023-09-01; official_api=2023-09-01,34,32,0,2
 Microsoft.NotificationHubs,Microsoft.NotificationHubs/namespaces/authorizationRules,5,notificationhubs.azure.com/NamespacesAuthorizationRule,3,,0,2,false,spec_api=2023-09-01; official_api=2023-09-01,5,3,0,2
 Microsoft.NotificationHubs,Microsoft.NotificationHubs/namespaces/notificationHubs,38,notificationhubs.azure.com/NotificationHub,38,,0,0,false,spec_api=2023-09-01; official_api=2023-09-01,33,33,0,0
@@ -1796,8 +1796,8 @@ Microsoft.PortalServices,Microsoft.PortalServices/copilotSettings,1,,0,,0,1,fals
 Microsoft.PowerBI,Microsoft.PowerBI/privateLinkServicesForPowerBI,8,,0,,0,8,false,spec_api=2020-06-01; embedded-child=Microsoft.PowerBI/privateLinkServicesForPowerBI/privateEndpointConnections:5,3,0,0,3
 Microsoft.PowerBI,Microsoft.PowerBI/privateLinkServicesForPowerBI/privateEndpointConnections,5,,0,,0,5,false,spec_api=2020-06-01,5,0,0,5
 Microsoft.PowerBI,Microsoft.PowerBI/workspaceCollections,4,,0,,0,4,false,spec_api=2016-01-29,4,0,0,4
-Microsoft.PowerBIDedicated,Microsoft.PowerBIDedicated/autoScaleVCores,7,,0,,0,7,false,spec_api=2021-01-01,7,0,0,7
-Microsoft.PowerBIDedicated,Microsoft.PowerBIDedicated/capacities,7,,0,,0,7,false,spec_api=2021-01-01,7,0,0,7
+Microsoft.PowerBIDedicated,Microsoft.PowerBIDedicated/autoScaleVCores,7,,0,powerbidedicated.azure.hfl.dev/AutoScaleVCore,7,0,false,spec_api=2021-01-01; ours_api=2021-01-01,7,0,7,0
+Microsoft.PowerBIDedicated,Microsoft.PowerBIDedicated/capacities,7,,0,powerbidedicated.azure.hfl.dev/Capacity,7,0,false,spec_api=2021-01-01; ours_api=2021-01-01,7,0,7,0
 Microsoft.PowerPlatform,Microsoft.PowerPlatform/accounts,3,,0,,0,3,false,spec_api=2020-10-30-preview; spec-preview-only,3,0,0,3
 Microsoft.PowerPlatform,Microsoft.PowerPlatform/enterprisePolicies,12,,0,,0,12,false,spec_api=2020-10-30-preview; spec-preview-only,12,0,0,12
 Microsoft.PowerPlatform,Microsoft.PowerPlatform/enterprisePolicies/privateEndpointConnections,4,,0,,0,4,false,spec_api=2020-10-30-preview; spec-preview-only,4,0,0,4
@@ -2155,8 +2155,8 @@ Microsoft.Sql,Microsoft.Sql/virtualClusters,3,,0,,0,3,false,spec_api=2025-01-01,
 Microsoft.SqlVirtualMachine,Microsoft.SqlVirtualMachine/sqlVirtualMachineGroups,14,,0,sqlvirtualmachine.azure.hfl.dev/SqlVirtualMachineGroup,14,0,false,spec_api=2023-10-01; ours_api=2023-10-01,14,0,14,0
 Microsoft.SqlVirtualMachine,Microsoft.SqlVirtualMachine/sqlVirtualMachineGroups/availabilityGroupListeners,17,,0,sqlvirtualmachine.azure.hfl.dev/SqlVirtualMachineGroupsAvailabilityGroupListener,17,0,false,spec_api=2023-10-01; ours_api=2023-10-01,17,0,17,0
 Microsoft.SqlVirtualMachine,Microsoft.SqlVirtualMachine/sqlVirtualMachines,85,,0,sqlvirtualmachine.azure.hfl.dev/SqlVirtualMachine,85,0,false,spec_api=2023-10-01; ours_api=2023-10-01,85,0,85,0
-Microsoft.StandbyPool,Microsoft.StandbyPool/standbyContainerGroupPools,9,,0,,0,9,false,spec_api=2026-04-01,9,0,0,9
-Microsoft.StandbyPool,Microsoft.StandbyPool/standbyVirtualMachinePools,11,,0,,0,11,false,spec_api=2026-04-01,11,0,0,11
+Microsoft.StandbyPool,Microsoft.StandbyPool/standbyContainerGroupPools,9,,0,standbypool.azure.hfl.dev/StandbyContainerGroupPool,9,0,false,spec_api=2026-04-01; ours_api=2026-04-01,9,0,9,0
+Microsoft.StandbyPool,Microsoft.StandbyPool/standbyVirtualMachinePools,11,,0,standbypool.azure.hfl.dev/StandbyVirtualMachinePool,11,0,false,spec_api=2026-04-01; ours_api=2026-04-01,11,0,11,0
 Microsoft.Storage,Microsoft.Storage/contextCaches,12,,0,storage.azure.hfl.dev/ContextCache,11,1,false,spec_api=2026-09-01; ours_api=2026-06-01; ours-api-differs-from-spec,12,0,11,1
 Microsoft.Storage,Microsoft.Storage/contextCaches/contextCacheContainers,4,,0,storage.azure.hfl.dev/ContextCachesContextCacheContainer,4,0,false,spec_api=2026-09-01; ours_api=2026-06-01; ours-api-differs-from-spec,4,0,4,0
 Microsoft.Storage,Microsoft.Storage/storageAccounts,89,storage.azure.com/StorageAccount,86,,0,3,false,spec_api=2026-09-01; official_api=2026-06-01; official-api-differs-from-spec,89,86,0,3
@@ -2190,7 +2190,7 @@ Microsoft.StorageCache,Microsoft.StorageCache/amlFilesystems/expansionJobs,4,,0,
 Microsoft.StorageCache,Microsoft.StorageCache/amlFilesystems/importJobs,6,,0,,0,6,false,spec_api=2026-08-01,6,0,0,6
 Microsoft.StorageCache,Microsoft.StorageCache/caches,47,,0,,0,47,false,spec_api=2026-08-01,47,0,0,47
 Microsoft.StorageCache,Microsoft.StorageCache/caches/storageTargets,16,,0,,0,16,false,spec_api=2026-08-01,16,0,0,16
-Microsoft.StorageDiscovery,Microsoft.StorageDiscovery/storageDiscoveryWorkspaces,9,,0,,0,9,false,spec_api=2025-09-01,9,0,0,9
+Microsoft.StorageDiscovery,Microsoft.StorageDiscovery/storageDiscoveryWorkspaces,9,,0,storagediscovery.azure.hfl.dev/StorageDiscoveryWorkspace,9,0,false,spec_api=2025-09-01; ours_api=2025-09-01,9,0,9,0
 Microsoft.StorageMover,Microsoft.StorageMover/storageMovers,3,,0,,0,3,false,spec_api=2026-05-01,3,0,0,3
 Microsoft.StorageMover,Microsoft.StorageMover/storageMovers/agents,9,,0,,0,9,false,spec_api=2026-05-01,9,0,0,9
 Microsoft.StorageMover,Microsoft.StorageMover/storageMovers/connections,3,,0,,0,3,false,spec_api=2026-05-01,3,0,0,3
@@ -2279,8 +2279,8 @@ Microsoft.TimeSeriesInsights,Microsoft.TimeSeriesInsights/environments/accessPol
 Microsoft.TimeSeriesInsights,Microsoft.TimeSeriesInsights/environments/eventSources,16,,0,,0,16,false,spec_api=2020-05-15,16,0,0,16
 Microsoft.TimeSeriesInsights,Microsoft.TimeSeriesInsights/environments/referenceDataSets,5,,0,,0,5,false,spec_api=2020-05-15,5,0,0,5
 Microsoft.VerifiedId,Microsoft.VerifiedId/authorities,3,,0,,0,3,false,spec_api=2024-01-26-preview; spec-preview-only,3,0,0,3
-Microsoft.VideoIndexer,Microsoft.VideoIndexer/accounts,14,,0,,0,14,false,spec_api=2025-04-01; embedded-child=Microsoft.VideoIndexer/accounts/privateEndpointConnections:4,10,0,0,10
-Microsoft.VideoIndexer,Microsoft.VideoIndexer/accounts/privateEndpointConnections,4,,0,,0,4,false,spec_api=2025-04-01,4,0,0,4
+Microsoft.VideoIndexer,Microsoft.VideoIndexer/accounts,14,,0,videoindexer.azure.hfl.dev/Account,10,4,false,spec_api=2025-04-01; ours_api=2025-04-01; embedded-child=Microsoft.VideoIndexer/accounts/privateEndpointConnections:4,10,0,10,0
+Microsoft.VideoIndexer,Microsoft.VideoIndexer/accounts/privateEndpointConnections,4,,0,videoindexer.azure.hfl.dev/AccountsPrivateEndpointConnection,3,1,false,spec_api=2025-04-01; ours_api=2025-04-01,4,0,3,1
 Microsoft.VirtualMachineImages,Microsoft.VirtualMachineImages/imageTemplates,75,,0,,0,75,false,spec_api=2025-10-01,75,0,0,75
 Microsoft.VirtualMachineImages,Microsoft.VirtualMachineImages/imageTemplates/triggers,1,,0,,0,1,false,spec_api=2025-10-01,1,0,0,1
 Microsoft.VMwareCloudSimple,Microsoft.VMwareCloudSimple/dedicatedCloudNodes,13,,0,,0,13,false,spec_api=2019-04-01,13,0,0,13

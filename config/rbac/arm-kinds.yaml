@@ -42,6 +42,8 @@ rules:
   - elasticsan.azure.hfl.dev
   - eventgrid.azure.hfl.dev
   - eventhub.azure.hfl.dev
+  - fabric.azure.hfl.dev
+  - graphservices.azure.hfl.dev
   - hardwaresecuritymodules.azure.hfl.dev
   - healthcareapis.azure.hfl.dev
   - insights.azure.hfl.dev
@@ -54,13 +56,16 @@ rules:
   - maintenance.azure.hfl.dev
   - managedidentity.azure.hfl.dev
   - management.azure.hfl.dev
+  - maps.azure.hfl.dev
   - monitor.azure.hfl.dev
   - netapp.azure.hfl.dev
   - network.azure.hfl.dev
+  - networkfunction.azure.hfl.dev
   - notificationhubs.azure.hfl.dev
   - operationalinsights.azure.hfl.dev
   - operationsmanagement.azure.hfl.dev
   - policyinsights.azure.hfl.dev
+  - powerbidedicated.azure.hfl.dev
   - purview.azure.hfl.dev
   - recoveryservices.azure.hfl.dev
   - relay.azure.hfl.dev
@@ -71,10 +76,13 @@ rules:
   - signalrservice.azure.hfl.dev
   - sql.azure.hfl.dev
   - sqlvirtualmachine.azure.hfl.dev
+  - standbypool.azure.hfl.dev
   - storage.azure.hfl.dev
+  - storagediscovery.azure.hfl.dev
   - storagesync.azure.hfl.dev
   - subscription.azure.hfl.dev
   - synapse.azure.hfl.dev
+  - videoindexer.azure.hfl.dev
   - web.azure.hfl.dev
   resources: ["*"]
   verbs: ["get", "list", "watch", "create", "update", "patch", "delete"]
@@ -115,6 +123,8 @@ rules:
   - elasticsan.azure.hfl.dev
   - eventgrid.azure.hfl.dev
   - eventhub.azure.hfl.dev
+  - fabric.azure.hfl.dev
+  - graphservices.azure.hfl.dev
   - hardwaresecuritymodules.azure.hfl.dev
   - healthcareapis.azure.hfl.dev
   - insights.azure.hfl.dev
@@ -127,13 +137,16 @@ rules:
   - maintenance.azure.hfl.dev
   - managedidentity.azure.hfl.dev
   - management.azure.hfl.dev
+  - maps.azure.hfl.dev
   - monitor.azure.hfl.dev
   - netapp.azure.hfl.dev
   - network.azure.hfl.dev
+  - networkfunction.azure.hfl.dev
   - notificationhubs.azure.hfl.dev
   - operationalinsights.azure.hfl.dev
   - operationsmanagement.azure.hfl.dev
   - policyinsights.azure.hfl.dev
+  - powerbidedicated.azure.hfl.dev
   - purview.azure.hfl.dev
   - recoveryservices.azure.hfl.dev
   - relay.azure.hfl.dev
@@ -144,10 +157,13 @@ rules:
   - signalrservice.azure.hfl.dev
   - sql.azure.hfl.dev
   - sqlvirtualmachine.azure.hfl.dev
+  - standbypool.azure.hfl.dev
   - storage.azure.hfl.dev
+  - storagediscovery.azure.hfl.dev
   - storagesync.azure.hfl.dev
   - subscription.azure.hfl.dev
   - synapse.azure.hfl.dev
+  - videoindexer.azure.hfl.dev
   - web.azure.hfl.dev
   resources: ["*/status", "*/finalizers"]
   verbs: ["get", "update", "patch"]
