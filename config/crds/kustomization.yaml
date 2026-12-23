@@ -655,6 +655,11 @@ resources:
 - kusto.azure.hfl.dev_clustersmanagedprivateendpoints.yaml
 - kusto.azure.hfl.dev_clustersprivateendpointconnections.yaml
 - kusto.azure.hfl.dev_clusterssandboxcustomimages.yaml
+- labservices.azure.hfl.dev_labplans.yaml
+- labservices.azure.hfl.dev_labplansimages.yaml
+- labservices.azure.hfl.dev_labs.yaml
+- labservices.azure.hfl.dev_labsschedules.yaml
+- labservices.azure.hfl.dev_labsusers.yaml
 - lambdatest.azure.hfl.dev_organizations.yaml
 - loadtestservice.azure.hfl.dev_loadtests.yaml
 - loadtestservice.azure.hfl.dev_playwrightworkspaces.yaml
@@ -713,6 +718,15 @@ resources:
 - management.azure.hfl.dev_managementgroupssubscriptions.yaml
 - management.azure.hfl.dev_servicegroups.yaml
 - maps.azure.hfl.dev_accounts.yaml
+- mission.azure.hfl.dev_approvals.yaml
+- mission.azure.hfl.dev_communities.yaml
+- mission.azure.hfl.dev_communitiescommunityendpoints.yaml
+- mission.azure.hfl.dev_communitiesdedicatedhubs.yaml
+- mission.azure.hfl.dev_communitiestransithubs.yaml
+- mission.azure.hfl.dev_enclaveconnections.yaml
+- mission.azure.hfl.dev_virtualenclaves.yaml
+- mission.azure.hfl.dev_virtualenclavesenclaveendpoints.yaml
+- mission.azure.hfl.dev_virtualenclavesworkloads.yaml
 - mongodb.azure.hfl.dev_organizations.yaml
 - monitor.azure.hfl.dev_pipelinegroups.yaml
 - napster.azure.hfl.dev_organizations.yaml

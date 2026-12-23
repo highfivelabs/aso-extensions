@@ -337,6 +337,9 @@ import (
 	kusto_customizations "github.com/highfivelabs/aso-extensions/apis/arm/kusto/customizations"
 	kusto_v20250214 "github.com/highfivelabs/aso-extensions/apis/arm/kusto/v20250214"
 	kusto_v20250214s "github.com/highfivelabs/aso-extensions/apis/arm/kusto/v20250214/storage"
+	labservices_customizations "github.com/highfivelabs/aso-extensions/apis/arm/labservices/customizations"
+	labservices_v20230607 "github.com/highfivelabs/aso-extensions/apis/arm/labservices/v20230607"
+	labservices_v20230607s "github.com/highfivelabs/aso-extensions/apis/arm/labservices/v20230607/storage"
 	lambdatest_customizations "github.com/highfivelabs/aso-extensions/apis/arm/lambdatest/customizations"
 	lambdatest_v20240201 "github.com/highfivelabs/aso-extensions/apis/arm/lambdatest/v20240201"
 	lambdatest_v20240201s "github.com/highfivelabs/aso-extensions/apis/arm/lambdatest/v20240201/storage"
@@ -368,6 +371,9 @@ import (
 	maps_customizations "github.com/highfivelabs/aso-extensions/apis/arm/maps/customizations"
 	maps_v20230601 "github.com/highfivelabs/aso-extensions/apis/arm/maps/v20230601"
 	maps_v20230601s "github.com/highfivelabs/aso-extensions/apis/arm/maps/v20230601/storage"
+	mission_customizations "github.com/highfivelabs/aso-extensions/apis/arm/mission/customizations"
+	mission_v20260401 "github.com/highfivelabs/aso-extensions/apis/arm/mission/v20260401"
+	mission_v20260401s "github.com/highfivelabs/aso-extensions/apis/arm/mission/v20260401/storage"
 	mongodb_customizations "github.com/highfivelabs/aso-extensions/apis/arm/mongodb/customizations"
 	mongodb_v20250601 "github.com/highfivelabs/aso-extensions/apis/arm/mongodb/v20250601"
 	mongodb_v20250601s "github.com/highfivelabs/aso-extensions/apis/arm/mongodb/v20250601/storage"
@@ -4971,6 +4977,34 @@ func getKnownStorageTypes() []*registration.StorageType {
 	result = append(result, &registration.StorageType{Obj: new(kusto_v20250214.ClustersManagedPrivateEndpoint)})
 	result = append(result, &registration.StorageType{Obj: new(kusto_v20250214.ClustersPrivateEndpointConnection)})
 	result = append(result, &registration.StorageType{Obj: new(kusto_v20250214.ClustersSandboxCustomImage)})
+	result = append(result, &registration.StorageType{
+		Obj: new(labservices_v20230607.Lab),
+		Indexes: []registration.Index{
+			{
+				Key:  ".spec.virtualMachineProfile.adminUser.password",
+				Func: indexLabservicesLabAdminUserPassword,
+			},
+			{
+				Key:  ".spec.virtualMachineProfile.nonAdminUser.password",
+				Func: indexLabservicesLabNonAdminUserPassword,
+			},
+		},
+		Watches: []registration.Watch{
+			{
+				Type: &v1.Secret{},
+				MakeEventHandler: watchSecretsFactory(
+					[]string{
+						".spec.virtualMachineProfile.adminUser.password",
+						".spec.virtualMachineProfile.nonAdminUser.password",
+					},
+					&labservices_v20230607.LabList{}),
+			},
+		},
+	})
+	result = append(result, &registration.StorageType{Obj: new(labservices_v20230607.LabPlan)})
+	result = append(result, &registration.StorageType{Obj: new(labservices_v20230607.LabPlansImage)})
+	result = append(result, &registration.StorageType{Obj: new(labservices_v20230607.LabsSchedule)})
+	result = append(result, &registration.StorageType{Obj: new(labservices_v20230607.LabsUser)})
 	result = append(result, &registration.StorageType{Obj: new(lambdatest_v20240201.Organization)})
 	result = append(result, &registration.StorageType{Obj: new(loadtestservice_v20221201.LoadTest)})
 	result = append(result, &registration.StorageType{Obj: new(loadtestservice_v20250901.PlaywrightWorkspace)})
@@ -5241,6 +5275,15 @@ func getKnownStorageTypes() []*registration.StorageType {
 	result = append(result, &registration.StorageType{Obj: new(management_v20230401.ManagementGroupsSubscription)})
 	result = append(result, &registration.StorageType{Obj: new(management_v20260801.ServiceGroup)})
 	result = append(result, &registration.StorageType{Obj: new(maps_v20230601.Account)})
+	result = append(result, &registration.StorageType{Obj: new(mission_v20260401.Approval)})
+	result = append(result, &registration.StorageType{Obj: new(mission_v20260401.CommunitiesCommunityEndpoint)})
+	result = append(result, &registration.StorageType{Obj: new(mission_v20260401.CommunitiesDedicatedHub)})
+	result = append(result, &registration.StorageType{Obj: new(mission_v20260401.CommunitiesTransitHub)})
+	result = append(result, &registration.StorageType{Obj: new(mission_v20260401.Community)})
+	result = append(result, &registration.StorageType{Obj: new(mission_v20260401.EnclaveConnection)})
+	result = append(result, &registration.StorageType{Obj: new(mission_v20260401.VirtualEnclave)})
+	result = append(result, &registration.StorageType{Obj: new(mission_v20260401.VirtualEnclavesEnclaveEndpoint)})
+	result = append(result, &registration.StorageType{Obj: new(mission_v20260401.VirtualEnclavesWorkload)})
 	result = append(result, &registration.StorageType{Obj: new(mongodb_v20250601.Organization)})
 	result = append(result, &registration.StorageType{Obj: new(monitor_v20260401.PipelineGroup)})
 	result = append(result, &registration.StorageType{Obj: new(napster_v20260811.Organization)})
@@ -9372,6 +9415,20 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(kusto_v20250214s.ClustersManagedPrivateEndpoint)},
 		&registration.KnownType{Obj: new(kusto_v20250214s.ClustersPrivateEndpointConnection)},
 		&registration.KnownType{Obj: new(kusto_v20250214s.ClustersSandboxCustomImage)})
+	result = append(
+		result,
+		&registration.KnownType{Obj: new(labservices_v20230607.Lab)},
+		&registration.KnownType{Obj: new(labservices_v20230607.LabPlan)},
+		&registration.KnownType{Obj: new(labservices_v20230607.LabPlansImage)},
+		&registration.KnownType{Obj: new(labservices_v20230607.LabsSchedule)},
+		&registration.KnownType{Obj: new(labservices_v20230607.LabsUser)})
+	result = append(
+		result,
+		&registration.KnownType{Obj: new(labservices_v20230607s.Lab)},
+		&registration.KnownType{Obj: new(labservices_v20230607s.LabPlan)},
+		&registration.KnownType{Obj: new(labservices_v20230607s.LabPlansImage)},
+		&registration.KnownType{Obj: new(labservices_v20230607s.LabsSchedule)},
+		&registration.KnownType{Obj: new(labservices_v20230607s.LabsUser)})
 	result = append(result, &registration.KnownType{Obj: new(lambdatest_v20240201.Organization)})
 	result = append(result, &registration.KnownType{Obj: new(lambdatest_v20240201s.Organization)})
 	result = append(result, &registration.KnownType{Obj: new(loadtestservice_v20221201.LoadTest)})
@@ -9496,6 +9553,28 @@ func getKnownTypes() []*registration.KnownType {
 	result = append(result, &registration.KnownType{Obj: new(management_v20260801s.ServiceGroup)})
 	result = append(result, &registration.KnownType{Obj: new(maps_v20230601.Account)})
 	result = append(result, &registration.KnownType{Obj: new(maps_v20230601s.Account)})
+	result = append(
+		result,
+		&registration.KnownType{Obj: new(mission_v20260401.Approval)},
+		&registration.KnownType{Obj: new(mission_v20260401.CommunitiesCommunityEndpoint)},
+		&registration.KnownType{Obj: new(mission_v20260401.CommunitiesDedicatedHub)},
+		&registration.KnownType{Obj: new(mission_v20260401.CommunitiesTransitHub)},
+		&registration.KnownType{Obj: new(mission_v20260401.Community)},
+		&registration.KnownType{Obj: new(mission_v20260401.EnclaveConnection)},
+		&registration.KnownType{Obj: new(mission_v20260401.VirtualEnclave)},
+		&registration.KnownType{Obj: new(mission_v20260401.VirtualEnclavesEnclaveEndpoint)},
+		&registration.KnownType{Obj: new(mission_v20260401.VirtualEnclavesWorkload)})
+	result = append(
+		result,
+		&registration.KnownType{Obj: new(mission_v20260401s.Approval)},
+		&registration.KnownType{Obj: new(mission_v20260401s.CommunitiesCommunityEndpoint)},
+		&registration.KnownType{Obj: new(mission_v20260401s.CommunitiesDedicatedHub)},
+		&registration.KnownType{Obj: new(mission_v20260401s.CommunitiesTransitHub)},
+		&registration.KnownType{Obj: new(mission_v20260401s.Community)},
+		&registration.KnownType{Obj: new(mission_v20260401s.EnclaveConnection)},
+		&registration.KnownType{Obj: new(mission_v20260401s.VirtualEnclave)},
+		&registration.KnownType{Obj: new(mission_v20260401s.VirtualEnclavesEnclaveEndpoint)},
+		&registration.KnownType{Obj: new(mission_v20260401s.VirtualEnclavesWorkload)})
 	result = append(result, &registration.KnownType{Obj: new(mongodb_v20250601.Organization)})
 	result = append(result, &registration.KnownType{Obj: new(mongodb_v20250601s.Organization)})
 	result = append(result, &registration.KnownType{Obj: new(monitor_v20260401.PipelineGroup)})
@@ -10811,6 +10890,8 @@ func createScheme() *runtime.Scheme {
 	_ = kubernetesruntime_v20240301s.AddToScheme(scheme)
 	_ = kusto_v20250214.AddToScheme(scheme)
 	_ = kusto_v20250214s.AddToScheme(scheme)
+	_ = labservices_v20230607.AddToScheme(scheme)
+	_ = labservices_v20230607s.AddToScheme(scheme)
 	_ = lambdatest_v20240201.AddToScheme(scheme)
 	_ = lambdatest_v20240201s.AddToScheme(scheme)
 	_ = loadtestservice_v20221201.AddToScheme(scheme)
@@ -10833,6 +10914,8 @@ func createScheme() *runtime.Scheme {
 	_ = management_v20260801s.AddToScheme(scheme)
 	_ = maps_v20230601.AddToScheme(scheme)
 	_ = maps_v20230601s.AddToScheme(scheme)
+	_ = mission_v20260401.AddToScheme(scheme)
+	_ = mission_v20260401s.AddToScheme(scheme)
 	_ = mongodb_v20250601.AddToScheme(scheme)
 	_ = mongodb_v20250601s.AddToScheme(scheme)
 	_ = monitor_v20260401.AddToScheme(scheme)
@@ -11653,6 +11736,11 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &kusto_customizations.ClustersManagedPrivateEndpointExtension{})
 	result = append(result, &kusto_customizations.ClustersPrivateEndpointConnectionExtension{})
 	result = append(result, &kusto_customizations.ClustersSandboxCustomImageExtension{})
+	result = append(result, &labservices_customizations.LabExtension{})
+	result = append(result, &labservices_customizations.LabPlanExtension{})
+	result = append(result, &labservices_customizations.LabPlansImageExtension{})
+	result = append(result, &labservices_customizations.LabsScheduleExtension{})
+	result = append(result, &labservices_customizations.LabsUserExtension{})
 	result = append(result, &lambdatest_customizations.OrganizationExtension{})
 	result = append(result, &loadtestservice_customizations.LoadTestExtension{})
 	result = append(result, &loadtestservice_customizations.PlaywrightWorkspaceExtension{})
@@ -11711,6 +11799,15 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &management_customizations.ManagementGroupsSubscriptionExtension{})
 	result = append(result, &management_customizations.ServiceGroupExtension{})
 	result = append(result, &maps_customizations.AccountExtension{})
+	result = append(result, &mission_customizations.ApprovalExtension{})
+	result = append(result, &mission_customizations.CommunitiesCommunityEndpointExtension{})
+	result = append(result, &mission_customizations.CommunitiesDedicatedHubExtension{})
+	result = append(result, &mission_customizations.CommunitiesTransitHubExtension{})
+	result = append(result, &mission_customizations.CommunityExtension{})
+	result = append(result, &mission_customizations.EnclaveConnectionExtension{})
+	result = append(result, &mission_customizations.VirtualEnclaveExtension{})
+	result = append(result, &mission_customizations.VirtualEnclavesEnclaveEndpointExtension{})
+	result = append(result, &mission_customizations.VirtualEnclavesWorkloadExtension{})
 	result = append(result, &mongodb_customizations.OrganizationExtension{})
 	result = append(result, &monitor_customizations.PipelineGroupExtension{})
 	result = append(result, &napster_customizations.OrganizationExtension{})
@@ -19237,6 +19334,42 @@ func indexKustoClustersDatabasesScriptScriptUrlSasToken(rawObj client.Object) []
 		return nil
 	}
 	return obj.Spec.ScriptUrlSasToken.Index()
+}
+
+// indexLabservicesLabAdminUserPassword an index function for labservices_v20230607.Lab .spec.virtualMachineProfile.adminUser.password
+func indexLabservicesLabAdminUserPassword(rawObj client.Object) []string {
+	obj, ok := rawObj.(*labservices_v20230607.Lab)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.VirtualMachineProfile == nil {
+		return nil
+	}
+	if obj.Spec.VirtualMachineProfile.AdminUser == nil {
+		return nil
+	}
+	if obj.Spec.VirtualMachineProfile.AdminUser.Password == nil {
+		return nil
+	}
+	return obj.Spec.VirtualMachineProfile.AdminUser.Password.Index()
+}
+
+// indexLabservicesLabNonAdminUserPassword an index function for labservices_v20230607.Lab .spec.virtualMachineProfile.nonAdminUser.password
+func indexLabservicesLabNonAdminUserPassword(rawObj client.Object) []string {
+	obj, ok := rawObj.(*labservices_v20230607.Lab)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.VirtualMachineProfile == nil {
+		return nil
+	}
+	if obj.Spec.VirtualMachineProfile.NonAdminUser == nil {
+		return nil
+	}
+	if obj.Spec.VirtualMachineProfile.NonAdminUser.Password == nil {
+		return nil
+	}
+	return obj.Spec.VirtualMachineProfile.NonAdminUser.Password.Index()
 }
 
 // indexLogicIntegrationAccountsAgreementReceiveAgreementApplicationPassword an index function for logic_v20190501.IntegrationAccountsAgreement .spec.content.edifact.receiveAgreement.protocolSettings.envelopeOverrides.applicationPassword

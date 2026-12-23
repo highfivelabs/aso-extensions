@@ -95,6 +95,7 @@ rules:
   - kubernetesconfiguration.azure.hfl.dev
   - kubernetesruntime.azure.hfl.dev
   - kusto.azure.hfl.dev
+  - labservices.azure.hfl.dev
   - lambdatest.azure.hfl.dev
   - loadtestservice.azure.hfl.dev
   - logic.azure.hfl.dev
@@ -104,6 +105,7 @@ rules:
   - managedservices.azure.hfl.dev
   - management.azure.hfl.dev
   - maps.azure.hfl.dev
+  - mission.azure.hfl.dev
   - mongodb.azure.hfl.dev
   - monitor.azure.hfl.dev
   - napster.azure.hfl.dev
@@ -245,6 +247,7 @@ rules:
   - kubernetesconfiguration.azure.hfl.dev
   - kubernetesruntime.azure.hfl.dev
   - kusto.azure.hfl.dev
+  - labservices.azure.hfl.dev
   - lambdatest.azure.hfl.dev
   - loadtestservice.azure.hfl.dev
   - logic.azure.hfl.dev
@@ -254,6 +257,7 @@ rules:
   - managedservices.azure.hfl.dev
   - management.azure.hfl.dev
   - maps.azure.hfl.dev
+  - mission.azure.hfl.dev
   - mongodb.azure.hfl.dev
   - monitor.azure.hfl.dev
   - napster.azure.hfl.dev

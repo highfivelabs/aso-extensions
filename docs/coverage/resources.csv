@@ -1339,11 +1339,11 @@ Microsoft.LabServices,Microsoft.LabServices/labaccounts/labs,7,,0,,0,7,false,spe
 Microsoft.LabServices,Microsoft.LabServices/labaccounts/labs/environmentsettings,11,,0,,0,11,false,spec_api=2018-10-15,11,0,0,11
 Microsoft.LabServices,Microsoft.LabServices/labaccounts/labs/environmentsettings/environments,6,,0,,0,6,false,spec_api=2018-10-15,6,0,0,6
 Microsoft.LabServices,Microsoft.LabServices/labaccounts/labs/users,4,,0,,0,4,false,spec_api=2018-10-15,4,0,0,4
-Microsoft.LabServices,Microsoft.LabServices/labPlans,21,,0,,0,21,false,spec_api=2023-06-07,21,0,0,21
-Microsoft.LabServices,Microsoft.LabServices/labPlans/images,2,,0,,0,2,false,spec_api=2023-06-07,2,0,0,2
-Microsoft.LabServices,Microsoft.LabServices/labs,42,,0,,0,42,false,spec_api=2023-06-07,32,0,0,32
-Microsoft.LabServices,Microsoft.LabServices/labs/schedules,8,,0,,0,8,false,spec_api=2023-06-07,8,0,0,8
-Microsoft.LabServices,Microsoft.LabServices/labs/users,2,,0,,0,2,false,spec_api=2023-06-07,2,0,0,2
+Microsoft.LabServices,Microsoft.LabServices/labPlans,21,,0,labservices.azure.hfl.dev/LabPlan,21,0,false,spec_api=2023-06-07; ours_api=2023-06-07,21,0,21,0
+Microsoft.LabServices,Microsoft.LabServices/labPlans/images,2,,0,labservices.azure.hfl.dev/LabPlansImage,2,0,false,spec_api=2023-06-07; ours_api=2023-06-07,2,0,2,0
+Microsoft.LabServices,Microsoft.LabServices/labs,42,,0,labservices.azure.hfl.dev/Lab,42,0,false,spec_api=2023-06-07; ours_api=2023-06-07,32,0,32,0
+Microsoft.LabServices,Microsoft.LabServices/labs/schedules,8,,0,labservices.azure.hfl.dev/LabsSchedule,8,0,false,spec_api=2023-06-07; ours_api=2023-06-07,8,0,8,0
+Microsoft.LabServices,Microsoft.LabServices/labs/users,2,,0,labservices.azure.hfl.dev/LabsUser,2,0,false,spec_api=2023-06-07; ours_api=2023-06-07,2,0,2,0
 Microsoft.LoadTestService,Microsoft.LoadTestService/loadTests,8,,0,loadtestservice.azure.hfl.dev/LoadTest,8,0,false,spec_api=2022-12-01; ours_api=2022-12-01,8,0,8,0
 Microsoft.LoadTestService,Microsoft.LoadTestService/playwrightWorkspaces,4,,0,loadtestservice.azure.hfl.dev/PlaywrightWorkspace,4,0,false,spec_api=2025-09-01; ours_api=2025-09-01,4,0,4,0
 Microsoft.Logic,Microsoft.Logic/automationProjects,5,,0,,0,5,false,spec_api=2026-04-01-preview; spec-preview-only,5,0,0,5
@@ -1502,15 +1502,15 @@ Microsoft.Migrate,Microsoft.Migrate/modernizeProjects/workloadDeployments,322,,0
 Microsoft.Migrate,Microsoft.Migrate/modernizeProjects/workloadInstances,140,,0,,0,140,false,spec_api=2022-05-01-preview; spec-preview-only,70,0,0,70
 Microsoft.Migrate,Microsoft.Migrate/moveCollections,10,,0,,0,10,false,spec_api=2023-08-01,10,0,0,10
 Microsoft.Migrate,Microsoft.Migrate/moveCollections/moveResources,55,,0,,0,55,false,spec_api=2023-08-01,55,0,0,55
-Microsoft.Mission,Microsoft.Mission/approvals,12,,0,,0,12,false,spec_api=2026-04-01,12,0,0,12
-Microsoft.Mission,Microsoft.Mission/communities,48,,0,,0,48,false,spec_api=2026-04-01,48,0,0,48
-Microsoft.Mission,Microsoft.Mission/communities/communityEndpoints,9,,0,,0,9,false,spec_api=2026-04-01,9,0,0,9
-Microsoft.Mission,Microsoft.Mission/communities/dedicatedHubs,3,,0,,0,3,false,spec_api=2026-04-01,3,0,0,3
-Microsoft.Mission,Microsoft.Mission/communities/transitHubs,7,,0,,0,7,false,spec_api=2026-04-01,7,0,0,7
-Microsoft.Mission,Microsoft.Mission/enclaveConnections,6,,0,,0,6,false,spec_api=2026-04-01,6,0,0,6
-Microsoft.Mission,Microsoft.Mission/virtualEnclaves,51,,0,,0,51,false,spec_api=2026-04-01,37,0,0,37
-Microsoft.Mission,Microsoft.Mission/virtualEnclaves/enclaveEndpoints,7,,0,,0,7,false,spec_api=2026-04-01,7,0,0,7
-Microsoft.Mission,Microsoft.Mission/virtualEnclaves/workloads,3,,0,,0,3,false,spec_api=2026-04-01,3,0,0,3
+Microsoft.Mission,Microsoft.Mission/approvals,12,,0,mission.azure.hfl.dev/Approval,10,2,false,spec_api=2026-04-01; ours_api=2026-04-01,12,0,10,2
+Microsoft.Mission,Microsoft.Mission/communities,48,,0,mission.azure.hfl.dev/Community,48,0,false,spec_api=2026-04-01; ours_api=2026-04-01,48,0,48,0
+Microsoft.Mission,Microsoft.Mission/communities/communityEndpoints,9,,0,mission.azure.hfl.dev/CommunitiesCommunityEndpoint,9,0,false,spec_api=2026-04-01; ours_api=2026-04-01,9,0,9,0
+Microsoft.Mission,Microsoft.Mission/communities/dedicatedHubs,3,,0,mission.azure.hfl.dev/CommunitiesDedicatedHub,3,0,false,spec_api=2026-04-01; ours_api=2026-04-01,3,0,3,0
+Microsoft.Mission,Microsoft.Mission/communities/transitHubs,7,,0,mission.azure.hfl.dev/CommunitiesTransitHub,7,0,false,spec_api=2026-04-01; ours_api=2026-04-01,7,0,7,0
+Microsoft.Mission,Microsoft.Mission/enclaveConnections,6,,0,mission.azure.hfl.dev/EnclaveConnection,6,0,false,spec_api=2026-04-01; ours_api=2026-04-01,6,0,6,0
+Microsoft.Mission,Microsoft.Mission/virtualEnclaves,51,,0,mission.azure.hfl.dev/VirtualEnclave,51,0,false,spec_api=2026-04-01; ours_api=2026-04-01,37,0,37,0
+Microsoft.Mission,Microsoft.Mission/virtualEnclaves/enclaveEndpoints,7,,0,mission.azure.hfl.dev/VirtualEnclavesEnclaveEndpoint,7,0,false,spec_api=2026-04-01; ours_api=2026-04-01,7,0,7,0
+Microsoft.Mission,Microsoft.Mission/virtualEnclaves/workloads,3,,0,mission.azure.hfl.dev/VirtualEnclavesWorkload,3,0,false,spec_api=2026-04-01; ours_api=2026-04-01,3,0,3,0
 Microsoft.Monitor,Microsoft.Monitor/accounts,6,monitor.azure.com/Account,3,,0,3,false,spec_api=2025-10-03; official_api=2023-04-03; official-api-differs-from-spec,6,3,0,3
 Microsoft.Monitor,Microsoft.Monitor/accounts/issues,12,,0,,0,12,false,spec_api=2025-10-03,12,0,0,12
 Microsoft.Monitor,Microsoft.Monitor/accounts/metricsContainers,1,,0,,0,1,false,spec_api=2025-10-03,1,0,0,1

@@ -649,6 +649,11 @@ kusto.azure.hfl.dev/ClustersDatabasesScript,Microsoft.Kusto/clusters/databases/s
 kusto.azure.hfl.dev/ClustersManagedPrivateEndpoint,Microsoft.Kusto/clusters/managedPrivateEndpoints,conformance,azurerm_kusto_cluster_managed_private_endpoint,true,1,2,0,0,1,1,1,agrees
 kusto.azure.hfl.dev/ClustersPrivateEndpointConnection,Microsoft.Kusto/clusters/privateEndpointConnections,conformance,,no Upjet resource,,,,,,,,
 kusto.azure.hfl.dev/ClustersSandboxCustomImage,Microsoft.Kusto/clusters/sandboxCustomImages,conformance,,no Upjet resource,,,,,,,,
+labservices.azure.hfl.dev/Lab,Microsoft.LabServices/labs,conformance,,no Upjet resource,,,,,,,,
+labservices.azure.hfl.dev/LabPlan,Microsoft.LabServices/labPlans,conformance,,no Upjet resource,,,,,,,,
+labservices.azure.hfl.dev/LabPlansImage,Microsoft.LabServices/labPlans/images,conformance,,no Upjet resource,,,,,,,,
+labservices.azure.hfl.dev/LabsSchedule,Microsoft.LabServices/labs/schedules,conformance,,no Upjet resource,,,,,,,,
+labservices.azure.hfl.dev/LabsUser,Microsoft.LabServices/labs/users,conformance,,no Upjet resource,,,,,,,,
 lambdatest.azure.hfl.dev/Organization,LambdaTest.HyperExecute/organizations,conformance,,no Upjet resource,,,,,,,,
 loadtestservice.azure.hfl.dev/LoadTest,Microsoft.LoadTestService/loadTests,conformance,azurerm_load_test,true,0,1,0,0,0,1,0,agrees
 loadtestservice.azure.hfl.dev/PlaywrightWorkspace,Microsoft.LoadTestService/playwrightWorkspaces,conformance,,no Upjet resource,,,,,,,,
@@ -707,6 +712,15 @@ management.azure.hfl.dev/ManagementGroupsSetting,Microsoft.Management/management
 management.azure.hfl.dev/ManagementGroupsSubscription,Microsoft.Management/managementGroups/subscriptions,conformance,azurerm_management_group_subscription_association,true,0,2,0,0,0,1,0,n/a (custom)
 management.azure.hfl.dev/ServiceGroup,Microsoft.Management/serviceGroups,conformance,,no Upjet resource,,,,,,,,
 maps.azure.hfl.dev/Account,Microsoft.Maps/accounts,conformance,azurerm_maps_account,true,0,1,0,0,0,1,1,agrees
+mission.azure.hfl.dev/Approval,Microsoft.Mission/approvals,conformance,,no Upjet resource,,,,,,,,
+mission.azure.hfl.dev/CommunitiesCommunityEndpoint,Microsoft.Mission/communities/communityEndpoints,conformance,,no Upjet resource,,,,,,,,
+mission.azure.hfl.dev/CommunitiesDedicatedHub,Microsoft.Mission/communities/dedicatedHubs,conformance,,no Upjet resource,,,,,,,,
+mission.azure.hfl.dev/CommunitiesTransitHub,Microsoft.Mission/communities/transitHubs,conformance,,no Upjet resource,,,,,,,,
+mission.azure.hfl.dev/Community,Microsoft.Mission/communities,conformance,,no Upjet resource,,,,,,,,
+mission.azure.hfl.dev/EnclaveConnection,Microsoft.Mission/enclaveConnections,conformance,,no Upjet resource,,,,,,,,
+mission.azure.hfl.dev/VirtualEnclave,Microsoft.Mission/virtualEnclaves,conformance,,no Upjet resource,,,,,,,,
+mission.azure.hfl.dev/VirtualEnclavesEnclaveEndpoint,Microsoft.Mission/virtualEnclaves/enclaveEndpoints,conformance,,no Upjet resource,,,,,,,,
+mission.azure.hfl.dev/VirtualEnclavesWorkload,Microsoft.Mission/virtualEnclaves/workloads,conformance,,no Upjet resource,,,,,,,,
 mongodb.azure.hfl.dev/Organization,MongoDB.Atlas/organizations,conformance,,no Upjet resource,,,,,,,,
 monitor.azure.hfl.dev/PipelineGroup,Microsoft.Monitor/pipelineGroups,kind test (TestMonitorPipelineGroup),,no Upjet resource,,,,,,,,
 napster.azure.hfl.dev/Organization,Napster.CompanionAPI/organizations,conformance,,no Upjet resource,,,,,,,,
