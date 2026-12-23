@@ -1,0 +1,201 @@
+# Azure Data Box (Microsoft.DataBox, 2025-07-01, the newest
+# stable version): an order of a device that
+# carries data to or from Azure. Making one orders hardware. Azure Service Operator has none of it (docs/plan.md f140).
+# Owned by a resource group.
+typeFilters:
+  - action: include
+    group: databox
+    version: v20250701
+    because: the newest stable version
+  - action: prune
+    group: databox
+    because: every other version is left alone
+typeTransformers:
+  - group: databox
+    version: v20250701
+    name: DataBoxCustomerDiskJobDetails_STATUS
+    property: ReverseShipmentLabelSasKey
+    remove: true
+    because: a shared access key; not shown in the status
+  - group: databox
+    version: v20250701
+    name: DataBoxCustomerDiskJobDetails_STATUS
+    property: ChainOfCustodySasKey
+    remove: true
+    because: a shared access key; not shown in the status
+  - group: databox
+    version: v20250701
+    name: DataBoxDiskJobDetails_STATUS
+    property: ReverseShipmentLabelSasKey
+    remove: true
+    because: a shared access key; not shown in the status
+  - group: databox
+    version: v20250701
+    name: DataBoxDiskJobDetails_STATUS
+    property: ChainOfCustodySasKey
+    remove: true
+    because: a shared access key; not shown in the status
+  - group: databox
+    version: v20250701
+    name: DataBoxHeavyJobDetails_STATUS
+    property: ReverseShipmentLabelSasKey
+    remove: true
+    because: a shared access key; not shown in the status
+  - group: databox
+    version: v20250701
+    name: DataBoxHeavyJobDetails_STATUS
+    property: ChainOfCustodySasKey
+    remove: true
+    because: a shared access key; not shown in the status
+  - group: databox
+    version: v20250701
+    name: DataBoxJobDetails_STATUS
+    property: ReverseShipmentLabelSasKey
+    remove: true
+    because: a shared access key; not shown in the status
+  - group: databox
+    version: v20250701
+    name: DataBoxJobDetails_STATUS
+    property: ChainOfCustodySasKey
+    remove: true
+    because: a shared access key; not shown in the status
+  - group: databox
+    version: v20250701
+    name: DeviceErasureDetails_STATUS
+    property: ErasureOrDestructionCertificateSasKey
+    remove: true
+    because: a shared access key; not shown in the status
+  - group: databox
+    version: v20250701
+    name: DeviceErasureDetails_STATUS
+    property: SecureErasureCertificateSasKey
+    remove: true
+    because: a shared access key; not shown in the status
+  - group: databox
+    version: v20250701
+    name: DataBoxAccountCopyLogDetails_STATUS
+    property: CopyLogLink
+    remove: true
+    because: may carry a shared access key; not shown in the status
+  - group: databox
+    version: v20250701
+    name: DataBoxAccountCopyLogDetails_STATUS
+    property: CopyVerboseLogLink
+    remove: true
+    because: may carry a shared access key; not shown in the status
+  - group: databox
+    version: v20250701
+    name: DataBoxHeavyAccountCopyLogDetails_STATUS
+    property: CopyLogLink
+    remove: true
+    because: may carry a shared access key; not shown in the status
+  - group: databox
+    version: v20250701
+    name: DataBoxHeavyAccountCopyLogDetails_STATUS
+    property: CopyVerboseLogLink
+    remove: true
+    because: may carry a shared access key; not shown in the status
+  - group: databox
+    version: v20250701
+    name: DataBoxCustomerDiskCopyLogDetails_STATUS
+    property: ErrorLogLink
+    remove: true
+    because: may carry a shared access key; not shown in the status
+  - group: databox
+    version: v20250701
+    name: DataBoxCustomerDiskCopyLogDetails_STATUS
+    property: VerboseLogLink
+    remove: true
+    because: may carry a shared access key; not shown in the status
+  - group: databox
+    version: v20250701
+    name: DataBoxDiskCopyLogDetails_STATUS
+    property: ErrorLogLink
+    remove: true
+    because: may carry a shared access key; not shown in the status
+  - group: databox
+    version: v20250701
+    name: DataBoxDiskCopyLogDetails_STATUS
+    property: VerboseLogLink
+    remove: true
+    because: may carry a shared access key; not shown in the status
+  - group: databox
+    version: v20250701
+    name: DataBoxDiskGranularCopyLogDetails_STATUS
+    property: ErrorLogLink
+    remove: true
+    because: may carry a shared access key; not shown in the status
+  - group: databox
+    version: v20250701
+    name: DataBoxDiskGranularCopyLogDetails_STATUS
+    property: VerboseLogLink
+    remove: true
+    because: may carry a shared access key; not shown in the status
+  - group: databox
+    version: v20250701
+    name: DataBoxJobDetails_STATUS
+    property: DevicePassword
+    remove: true
+    because: a credential; not shown in the status
+  - group: databox
+    version: v20250701
+    name: DataBoxHeavyJobDetails_STATUS
+    property: DevicePassword
+    remove: true
+    because: a credential; not shown in the status
+  - group: databox
+    version: v20250701
+    name: DataBoxDiskJobDetails_STATUS
+    property: Passkey
+    remove: true
+    because: a credential; not shown in the status
+  - group: databox
+    version: v20250701
+    name: ImportDiskDetails_STATUS
+    property: BitLockerKey
+    remove: true
+    because: a credential; not shown in the status
+  - group: databox
+    version: v20250701
+    name: PackageCarrierDetails_STATUS
+    property: CarrierAccountNumber
+    remove: true
+    because: a credential; not shown in the status
+groupModelConfiguration:
+  2025-07-01:
+    Job:
+      $exportAs: Job
+      $supportedFrom: v0.1.0
+    KeyEncryptionKey:
+      KekVaultResourceID:
+        $referenceType: arm # ASO's Vault
+    ManagedDiskDetails:
+      StagingStorageAccountId:
+        $referenceType: arm # ASO's StorageAccount
+      ResourceGroupId:
+        $referenceType: arm # ASO's ResourceGroup
+      SharePassword:
+        $importSecretMode: required # the shares' password
+    StorageAccountDetails:
+      StorageAccountId:
+        $referenceType: arm # ASO's StorageAccount
+      SharePassword:
+        $importSecretMode: required # the shares' password
+    UserAssignedProperties:
+      ResourceId:
+        $referenceType: arm # ASO's UserAssignedIdentity
+    DataBoxJobDetails:
+      DevicePassword:
+        $importSecretMode: required # the device's password
+    DataBoxHeavyJobDetails:
+      DevicePassword:
+        $importSecretMode: required # the device's password
+    DataBoxDiskJobDetails:
+      Passkey:
+        $importSecretMode: required # unlocks the disks
+    ImportDiskDetails:
+      BitLockerKey:
+        $importSecretMode: required # unlocks the disk
+    PackageCarrierDetails:
+      CarrierAccountNumber:
+        $importSecretMode: required # an account number, which Azure marks as a secret

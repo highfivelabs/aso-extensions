@@ -178,3 +178,10 @@ specification/manufacturingplatform
 specification/recommendationsservice
 specification/appcomplianceautomation
 specification/migrate
+specification/billingbenefits
+specification/marketplace
+specification/databox
+specification/storageimportexport
+specification/developerhub
+specification/fluidrelay
+specification/baremetalinfrastructure

@@ -1,0 +1,23 @@
+# BareMetal storage (Microsoft.BareMetalInfrastructure, 2023-04-06, the newest
+# stable version): a storage instance. Azure Service Operator has none of it (docs/plan.md f140).
+# Owned by a resource group.
+typeFilters:
+  - action: include
+    group: baremetalinfrastructure
+    version: v20230406
+    because: the newest stable version
+  - action: prune
+    group: baremetalinfrastructure
+    because: every other version is left alone
+typeTransformers:
+  - group: baremetalinfrastructure
+    version: v20230406
+    name: StorageProperties
+    property: ProvisioningState
+    remove: true
+    because: set by Azure; should be marked readOnly
+groupModelConfiguration:
+  2023-04-06:
+    BareMetalStorageInstance:
+      $exportAs: BareMetalStorageInstance
+      $supportedFrom: v0.1.0

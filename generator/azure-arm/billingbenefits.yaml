@@ -1,0 +1,53 @@
+# Billing benefits (Microsoft.BillingBenefits, 2026-06-01, the newest
+# stable version): credits and their sources,
+# discounts, free services and commitments to spend (MACC). Azure Service Operator has none of it (docs/plan.md f140).
+# Owned by a resource group and our Credit.
+#
+# Not here: reservationOrderAliases and savingsPlanOrderAliases, which are
+# purchases with no DELETE.
+typeFilters:
+  - action: include
+    group: billingbenefits
+    version: v20260601
+    because: the newest stable version
+  - action: prune
+    group: billingbenefits
+    because: every other version is left alone
+groupModelConfiguration:
+  2026-06-01:
+    ConditionalCredit:
+      $exportAs: ConditionalCredit
+      $supportedFrom: v0.1.0
+    Credit:
+      $exportAs: Credit
+      $supportedFrom: v0.1.0
+    Credits_Source:
+      $exportAs: CreditsSource
+      $supportedFrom: v0.1.0
+    Discount:
+      $exportAs: Discount
+      $supportedFrom: v0.1.0
+    FreeService:
+      $exportAs: FreeService
+      $supportedFrom: v0.1.0
+    Macc:
+      $exportAs: Macc
+      $supportedFrom: v0.1.0
+    ConditionalCredit_Spec:
+      ManagedBy:
+        $referenceType: simple # the resource that manages this one, in Azure's own words
+    Credit_Spec:
+      ManagedBy:
+        $referenceType: simple # the resource that manages this one, in Azure's own words
+    Credits_Source_Spec:
+      ManagedBy:
+        $referenceType: simple # the resource that manages this one, in Azure's own words
+    Discount_Spec:
+      ManagedBy:
+        $referenceType: simple # the resource that manages this one, in Azure's own words
+    FreeService_Spec:
+      ManagedBy:
+        $referenceType: simple # the resource that manages this one, in Azure's own words
+    Macc_Spec:
+      ManagedBy:
+        $referenceType: simple # the resource that manages this one, in Azure's own words

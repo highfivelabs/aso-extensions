@@ -1,0 +1,99 @@
+# Azure Import/Export (Microsoft.ImportExport, 2020-08-01, the newest
+# stable version): a job that moves data on
+# disks you ship. Azure Service Operator has none of it (docs/plan.md f140).
+# Owned by a resource group.
+typeFilters:
+  - action: include
+    group: importexport
+    version: v20200801
+    because: the newest stable version
+  - action: prune
+    group: importexport
+    because: every other version is left alone
+typeTransformers:
+  - group: importexport
+    version: v20200801
+    name: JobDetails
+    property: State
+    remove: true
+    because: set by Azure; should be marked readOnly
+  - group: importexport
+    version: v20200801
+    name: JobDetails
+    property: PercentComplete
+    remove: true
+    because: set by Azure; should be marked readOnly
+  - group: importexport
+    version: v20200801
+    name: JobDetails
+    property: IncompleteBlobListUri
+    remove: true
+    because: set by Azure; should be marked readOnly
+  - group: importexport
+    version: v20200801
+    name: JobDetails
+    property: ProvisioningState
+    remove: true
+    because: set by Azure; should be marked readOnly
+  - group: importexport
+    version: v20200801
+    name: DriveStatus
+    property: State
+    remove: true
+    because: set by Azure; should be marked readOnly
+  - group: importexport
+    version: v20200801
+    name: DriveStatus
+    property: CopyStatus
+    remove: true
+    because: set by Azure; should be marked readOnly
+  - group: importexport
+    version: v20200801
+    name: DriveStatus
+    property: PercentComplete
+    remove: true
+    because: set by Azure; should be marked readOnly
+  - group: importexport
+    version: v20200801
+    name: DriveStatus
+    property: VerboseLogUri
+    remove: true
+    because: set by Azure; should be marked readOnly
+  - group: importexport
+    version: v20200801
+    name: DriveStatus
+    property: ErrorLogUri
+    remove: true
+    because: set by Azure; should be marked readOnly
+  - group: importexport
+    version: v20200801
+    name: DriveStatus
+    property: ManifestUri
+    remove: true
+    because: set by Azure; should be marked readOnly
+  - group: importexport
+    version: v20200801
+    name: DriveStatus
+    property: BytesSucceeded
+    remove: true
+    because: set by Azure; should be marked readOnly
+  - group: importexport
+    version: v20200801
+    name: DriveStatus_STATUS
+    property: BitLockerKey
+    remove: true
+    because: a credential; not shown in the status
+groupModelConfiguration:
+  2020-08-01:
+    Job:
+      $exportAs: Job
+      $supportedFrom: v0.1.0
+    JobDetails:
+      StorageAccountId:
+        $referenceType: arm # ASO's StorageAccount
+    EncryptionKeyDetails:
+      KekVaultResourceID:
+        $referenceType: arm # ASO's Vault
+    DriveStatus:
+      BitLockerKey:
+        $importSecretMode: required # unlocks the drive

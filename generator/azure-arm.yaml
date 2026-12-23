@@ -166,6 +166,13 @@ imports:
   appcomplianceautomation: azure-arm/appcomplianceautomation.yaml
   offazure: azure-arm/offazure.yaml
   migrate: azure-arm/migrate.yaml
+  billingbenefits: azure-arm/billingbenefits.yaml
+  marketplace: azure-arm/marketplace.yaml
+  databox: azure-arm/databox.yaml
+  importexport: azure-arm/importexport.yaml
+  devhub: azure-arm/devhub.yaml
+  fluidrelay: azure-arm/fluidrelay.yaml
+  baremetalinfrastructure: azure-arm/baremetalinfrastructure.yaml
   azureresiliencemanagement: azure-arm/azureresiliencemanagement.yaml
   scvmm: azure-arm/scvmm.yaml
   loadtestservice: azure-arm/loadtestservice.yaml
