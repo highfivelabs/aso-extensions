@@ -1,0 +1,28 @@
+# Azure Attestation (Microsoft.Attestation, 2021-06-01, the newest stable
+# version): attestation providers and their private endpoint connections.
+# Azure Service Operator has none of it (docs/plan.md f106,
+# docs/coverage/foundation.md row t21p). Owned by a resource group and our
+# AttestationProvider.
+typeFilters:
+  - action: include
+    group: attestation
+    version: v20210601
+    because: the newest stable version
+  - action: prune
+    group: attestation
+    because: every other version is left alone
+typeTransformers:
+  - group: attestation
+    version: v20210601
+    name: JsonWebKey
+    property: D;Dp;Dq;K;P;Q;Qi
+    remove: true
+    because: the private parts of a key; a policy signing certificate is a public key, and these would be in plain text
+groupModelConfiguration:
+  2021-06-01:
+    AttestationProvider:
+      $exportAs: AttestationProvider
+      $supportedFrom: v0.1.0
+    AttestationProviders_PrivateEndpointConnection:
+      $exportAs: AttestationProvidersPrivateEndpointConnection
+      $supportedFrom: v0.1.0

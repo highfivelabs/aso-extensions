@@ -1,0 +1,17 @@
+# Azure Confidential Ledger (Microsoft.ConfidentialLedger, 2026-02-23, the
+# newest stable version): ledgers. Azure Service Operator has none of it
+# (docs/plan.md f106, docs/coverage/foundation.md row t21p). Owned by a
+# resource group.
+typeFilters:
+  - action: include
+    group: confidentialledger
+    version: v20260223
+    because: the newest stable version
+  - action: prune
+    group: confidentialledger
+    because: every other version is left alone
+groupModelConfiguration:
+  2026-02-23:
+    Ledger:
+      $exportAs: Ledger
+      $supportedFrom: v0.1.0

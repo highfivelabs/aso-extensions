@@ -63,6 +63,12 @@ imports:
   storagesync: azure-arm/storagesync.yaml
   chaos: azure-arm/chaos.yaml
   healthcareapis: azure-arm/healthcareapis.yaml
+  analysisservices: azure-arm/analysisservices.yaml
+  attestation: azure-arm/attestation.yaml
+  codesigning: azure-arm/codesigning.yaml
+  confidentialledger: azure-arm/confidentialledger.yaml
+  digitaltwins: azure-arm/digitaltwins.yaml
+  elasticsan: azure-arm/elasticsan.yaml
   loadtestservice: azure-arm/loadtestservice.yaml
   notificationhubs: azure-arm/notificationhubs.yaml
   datafactory: azure-arm/datafactory.yaml

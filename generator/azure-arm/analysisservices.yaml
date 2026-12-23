@@ -1,0 +1,30 @@
+# Azure Analysis Services (Microsoft.AnalysisServices, 2017-08-01, the only
+# stable version since): servers. Azure Service Operator has none of it
+# (docs/plan.md f106, docs/coverage/foundation.md row t21p). Owned by a
+# resource group.
+typeFilters:
+  - action: include
+    group: analysisservices
+    version: v20170801
+    because: the newest stable version
+  - action: prune
+    group: analysisservices
+    because: every other version is left alone
+typeTransformers:
+  - group: analysisservices
+    version: v20170801
+    name: AnalysisServicesServerProperties_STATUS
+    property: BackupBlobContainerUri
+    remove: true
+    because: a SAS URI, so a credential; not shown in the status
+groupModelConfiguration:
+  2017-08-01:
+    Server:
+      $exportAs: Server
+      $supportedFrom: v0.1.0
+    GatewayDetails:
+      GatewayResourceId:
+        $referenceType: arm # the on-premises data gateway the server reads through
+    AnalysisServicesServerProperties:
+      BackupBlobContainerUri:
+        $importSecretMode: required # a container URI with its SAS token
