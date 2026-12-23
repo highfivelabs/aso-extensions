@@ -1015,6 +1015,13 @@ func init() {
 		spec: func(c *conformanceContext) map[string]any {
 			return map[string]any{"factName": "LabVmCount", "evaluatorType": "MaxValuePolicy", "threshold": "10"}
 		}}
+	// A private cloud's networks are in workloadNetworks/default, no resource
+	// of its own: the owner is the private cloud (f112).
+	for _, kind := range []string{"DhcpConfiguration", "DnsService", "DnsZone", "PortMirroringProfile", "PublicIP", "Segment", "VmGroup"} {
+		f["PrivateCloudsWorkloadNetworks"+kind] = conformanceFixture{
+			owner: func(c *conformanceContext) string { return c.add(c.in("Microsoft.AVS/privateClouds/cloud")) },
+		}
+	}
 	// Dev Center (f103).
 	for _, kind := range []string{"DevCentersCatalog", "ProjectsCatalog", "ProjectsPoolsSchedule"} {
 		f["devcenter.azure.hfl.dev/"+kind] = conformanceFixture{propertyTags: true}
