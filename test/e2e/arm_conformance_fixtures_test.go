@@ -1174,6 +1174,10 @@ func init() {
 	f["app.azure.hfl.dev/BuildersBuild"] = conformanceFixture{once: true}
 	// A validation run starts when it is made (f163).
 	f["platformvalidation.azure.hfl.dev/CloudValidationsValidationExecutionPlansExecutionPlanRun"] = conformanceFixture{once: true}
+	// An HDInsight cluster and its applications are made by one PUT and updated
+	// by none (f165).
+	f["hdinsight.azure.hfl.dev/Cluster"] = conformanceFixture{once: true}
+	f["hdinsight.azure.hfl.dev/ClustersApplication"] = conformanceFixture{once: true}
 	// Kinds whose ARM ID holds a name read from the spec, required for that
 	// (f144, generator/fixed-segments.txt).
 	inPath := func(names map[string]any) conformanceFixture {
