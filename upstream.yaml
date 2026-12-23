@@ -81,6 +81,7 @@ patches:
   - {file: patches/azure-service-operator/0078-generator-allof-in-allof.patch, pin: azure-service-operator, upstream_candidate: "yes"}
   - {file: patches/azure-service-operator/0079-generator-path-names.patch, pin: azure-service-operator, upstream_candidate: "maybe"}
   - {file: patches/azure-service-operator/0080-arm-created-once.patch, pin: azure-service-operator, upstream_candidate: "yes"}
+  - {file: patches/azure-service-operator/0081-generator-beta-versions.patch, pin: azure-service-operator, upstream_candidate: "yes"}
   - {file: patches/azure-service-operator/0081-generator-unmarshal-parameter.patch, pin: azure-service-operator, upstream_candidate: "yes"}
   - {file: patches/azure-service-operator/0083-generator-bounded-floats.patch, pin: azure-service-operator, upstream_candidate: "yes"}
   - {file: patches/azure-service-operator/0084-generator-variant-names.patch, pin: azure-service-operator, upstream_candidate: "yes"}

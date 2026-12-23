@@ -1,0 +1,52 @@
+diff --git a/v2/tools/generator/internal/codegen/pipeline/load_types.go b/v2/tools/generator/internal/codegen/pipeline/load_types.go
+index a3806c5..f26c213 100644
+--- a/v2/tools/generator/internal/codegen/pipeline/load_types.go
++++ b/v2/tools/generator/internal/codegen/pipeline/load_types.go
+@@ -974,7 +974,8 @@ func groupFromPath(filePath string, rootPath string, overrides []config.SchemaOv
+ }
+ 
+ // supports date-based versions or v1, v2 (as used by common types)
+-var swaggerVersionRegex = regexp.MustCompile(`/(\d{4}-\d{2}-\d{2}(-preview|-privatepreview)?)|(v\d+)|(\d+\.\d+)/`)
++// Modified by High Five Labs: a "-beta" version keeps its suffix, which is part of the API version Azure is sent.
++var swaggerVersionRegex = regexp.MustCompile(`/(\d{4}-\d{2}-\d{2}(-preview|-privatepreview|-beta)?)|(v\d+)|(\d+\.\d+)/`)
+ 
+ func versionFromPath(filePath string, rootPath string) string {
+ 	// we want to ignore anything in the root path, since, e.g.
+diff --git a/v2/tools/generator/internal/codegen/pipeline/version_from_path_test.go b/v2/tools/generator/internal/codegen/pipeline/version_from_path_test.go
+new file mode 100644
+index 0000000..cb11d6e
+--- /dev/null
++++ b/v2/tools/generator/internal/codegen/pipeline/version_from_path_test.go
+@@ -0,0 +1,32 @@
++/*
++ * Copyright (c) Microsoft Corporation.
++ * Licensed under the MIT license.
++ */
++
++package pipeline
++
++import (
++	"testing"
++
++	. "github.com/onsi/gomega"
++)
++
++// Modified by High Five Labs: the version of a spec's path, with the suffix that is part of it.
++func Test_VersionFromPath_KeepsSuffix(t *testing.T) {
++	t.Parallel()
++
++	cases := map[string]string{
++		"/specs/v2/saas/preview/2018-03-01-beta/saas.json":         "2018-03-01-beta",
++		"/specs/v2/logic/preview/2026-04-01-preview/logic.json":    "2026-04-01-preview",
++		"/specs/v2/logic/stable/2019-05-01/logic.json":             "2019-05-01",
++		"/specs/v2/common-types/resource-management/v3/types.json": "v3",
++	}
++
++	for path, expected := range cases {
++		t.Run(expected, func(t *testing.T) {
++			t.Parallel()
++			g := NewGomegaWithT(t)
++			g.Expect(versionFromPath(path, "/specs/v2")).To(Equal(expected))
++		})
++	}
++}
