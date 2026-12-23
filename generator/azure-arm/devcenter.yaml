@@ -7,9 +7,9 @@
 # t21d). Owned by a resource group and our DevCenter, Project and
 # ProjectsPool.
 #
-# Not here: devcenters/encryptionSets (preview only); and catalogs' tasks,
-# image definitions and image builds (Azure reads them from the catalog;
-# none has a PUT).
+# Encryption sets come from 2026-01-01-preview, the only version with them (f164).
+# Not here: catalogs' tasks, image definitions and image builds (Azure reads
+# them from the catalog; none has a PUT).
 typeFilters:
   - action: include
     group: devcenter
