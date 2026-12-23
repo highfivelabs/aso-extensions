@@ -375,6 +375,8 @@ spec:
                                 description: 'DiscountPercentage: Discount percentage
                                   provided for the customer. Validation: Required
                                   unless this is a price rule.'
+                                maximum: 100
+                                minimum: 0
                                 type: number
                               discountType:
                                 description: |-
@@ -534,6 +536,8 @@ spec:
                                 description: 'DiscountPercentage: Discount percentage
                                   provided for the customer. Validation: Required
                                   unless this is a price rule.'
+                                maximum: 100
+                                minimum: 0
                                 type: number
                               discountType:
                                 description: |-
@@ -702,6 +706,8 @@ spec:
                                 description: 'DiscountPercentage: Discount percentage
                                   provided for the customer. Validation: Required
                                   unless this is a price rule.'
+                                maximum: 100
+                                minimum: 0
                                 type: number
                               discountType:
                                 description: |-
@@ -788,6 +794,8 @@ spec:
                                 description: 'DiscountPercentage: Discount percentage
                                   provided for the customer. Validation: Required
                                   unless this is a price rule.'
+                                maximum: 100
+                                minimum: 0
                                 type: number
                               discountType:
                                 description: |-
@@ -870,6 +878,8 @@ spec:
                                 description: 'DiscountPercentage: Discount percentage
                                   provided for the customer. Validation: Required
                                   unless this is a price rule.'
+                                maximum: 100
+                                minimum: 0
                                 type: number
                               discountType:
                                 description: |-
@@ -946,6 +956,8 @@ spec:
                                 description: 'DiscountPercentage: Discount percentage
                                   provided for the customer. Validation: Required
                                   unless this is a price rule.'
+                                maximum: 100
+                                minimum: 0
                                 type: number
                               discountType:
                                 description: |-

@@ -513,7 +513,7 @@ func SamplingSettingsGenerator() gopter.Gen {
 
 // AddIndependentPropertyGeneratorsForSamplingSettings is a factory method for creating gopter generators
 func AddIndependentPropertyGeneratorsForSamplingSettings(gens map[string]gopter.Gen) {
-	gens["Percentage"] = gen.PtrOf(gen.Int())
+	gens["Percentage"] = gen.PtrOf(gen.Float64())
 	gens["SamplingType"] = gen.PtrOf(gen.OneConstOf(SamplingSettings_SamplingType_Fixed))
 }
 

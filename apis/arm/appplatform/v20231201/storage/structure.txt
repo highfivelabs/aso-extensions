@@ -882,7 +882,7 @@ SpringMonitoringSetting: Resource
 │   ├── Properties: *Object (5 properties)
 │   │   ├── AppInsightsInstrumentationKey: *string
 │   │   ├── AppInsightsInstrumentationKeyFromSecret: *genruntime.SecretReference
-│   │   ├── AppInsightsSamplingRate: *int
+│   │   ├── AppInsightsSamplingRate: *float64
 │   │   ├── PropertyBag: genruntime.PropertyBag
 │   │   └── TraceEnabled: *bool
 │   └── PropertyBag: genruntime.PropertyBag

@@ -280,7 +280,7 @@ type PipelineDiagnosticSettings_STATUS struct {
 // Storage version of v20240501.SamplingSettings
 // Sampling settings for Diagnostic.
 type SamplingSettings struct {
-	Percentage   *int                   `json:"percentage,omitempty"`
+	Percentage   *float64               `json:"percentage,omitempty"`
 	PropertyBag  genruntime.PropertyBag `json:"$propertyBag,omitempty"`
 	SamplingType *string                `json:"samplingType,omitempty"`
 }

@@ -454,7 +454,7 @@ spec:
                     description: 'Percentage: Rate of sampling for fixed-rate sampling.'
                     maximum: 100
                     minimum: 0
-                    type: integer
+                    type: number
                   samplingType:
                     description: 'SamplingType: Sampling type.'
                     enum:

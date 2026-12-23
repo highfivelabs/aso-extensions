@@ -1239,7 +1239,7 @@ WorkspaceApiDiagnostic: Resource
 │   ├── Owner: *genruntime.KnownResourceReference
 │   ├── PropertyBag: genruntime.PropertyBag
 │   ├── Sampling: *Object (3 properties)
-│   │   ├── Percentage: *int
+│   │   ├── Percentage: *float64
 │   │   ├── PropertyBag: genruntime.PropertyBag
 │   │   └── SamplingType: *string
 │   └── Verbosity: *string
@@ -1996,7 +1996,7 @@ WorkspaceDiagnostic: Resource
 │   ├── Owner: *genruntime.KnownResourceReference
 │   ├── PropertyBag: genruntime.PropertyBag
 │   ├── Sampling: *Object (3 properties)
-│   │   ├── Percentage: *int
+│   │   ├── Percentage: *float64
 │   │   ├── PropertyBag: genruntime.PropertyBag
 │   │   └── SamplingType: *string
 │   └── Verbosity: *string

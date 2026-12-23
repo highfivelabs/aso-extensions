@@ -3059,6 +3059,8 @@ type TracingConfig struct {
 	// ExporterImportPath: Custom tracing exporter import path. Should be of the form 'module.submodule.export_tracing'.
 	ExporterImportPath *string `json:"exporterImportPath,omitempty"`
 
+	// +kubebuilder:validation:Maximum=1
+	// +kubebuilder:validation:Minimum=0
 	// SamplingRatio: The sampling ratio for tracing (0.0 to 1.0). Reducing the ratio minimizes serving latency and storage
 	// overhead. Defaults to 1.0.
 	SamplingRatio *float64 `json:"samplingRatio,omitempty"`

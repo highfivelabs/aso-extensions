@@ -303,6 +303,8 @@ spec:
                   healthObjective:
                     description: 'HealthObjective: Health objective as a percentage
                       of time the entity should be healthy.'
+                    maximum: 100
+                    minimum: 0
                     type: number
                   icon:
                     description: 'Icon: Visual icon definition. If not set, a default
@@ -357,6 +359,7 @@ spec:
                             group is degraded when the healthy member count/percentage falls to or below this value. For MaxNotHealthy: group is
                             degraded when the not-healthy member count/percentage reaches or exceeds this value. Optional — if not set, the group
                             transitions directly between Healthy and Unhealthy. MUST NOT be set when aggregationType is WorstOf or BestOf.
+                          minimum: 0
                           type: number
                         displayName:
                           description: 'DisplayName: Display name'
@@ -391,6 +394,7 @@ spec:
                           description: |-
                             UnhealthyThreshold: Unhealthy threshold for threshold-bearing strategies. Required when aggregationType is MinHealthy or
                             MaxNotHealthy; MUST NOT be set otherwise.
+                          minimum: 0
                           type: number
                         unit:
                           description: |-
@@ -974,6 +978,7 @@ spec:
                               DegradedThreshold: Degraded threshold for aggregation. For MinHealthy: parent is degraded when healthy count/percentage
                               falls to or below this value. For MaxNotHealthy: parent is degraded when not-healthy count/percentage reaches or exceeds
                               this value. Optional — if not set, there is no degraded state (transitions directly from Healthy to Unhealthy).
+                            minimum: 0
                             type: number
                           ignoreUnknown:
                             description: 'IgnoreUnknown: If true, children with Unknown
@@ -985,6 +990,7 @@ spec:
                               UnhealthyThreshold: Unhealthy threshold for aggregation. For MinHealthy: parent is unhealthy when healthy
                               count/percentage falls to or below this value. For MaxNotHealthy: parent is unhealthy when not-healthy count/percentage
                               reaches or exceeds this value. Required when aggregationType is MinHealthy or MaxNotHealthy.
+                            minimum: 0
                             type: number
                           unit:
                             description: 'Unit: Unit type for the aggregation thresholds.

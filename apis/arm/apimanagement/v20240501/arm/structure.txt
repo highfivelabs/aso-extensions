@@ -975,7 +975,7 @@ WorkspaceApiDiagnostic_Spec: Object (2 properties)
     │   ├── "Name"
     │   └── "Url"
     ├── Sampling: *Object (2 properties)
-    │   ├── Percentage: *int
+    │   ├── Percentage: *float64
     │   └── SamplingType: *Enum (1 value)
     │       └── "fixed"
     └── Verbosity: *Enum (3 values)
@@ -1796,7 +1796,7 @@ WorkspaceDiagnostic_Spec: Object (2 properties)
     │   ├── "Name"
     │   └── "Url"
     ├── Sampling: *Object (2 properties)
-    │   ├── Percentage: *int
+    │   ├── Percentage: *float64
     │   └── SamplingType: *Enum (1 value)
     │       └── "fixed"
     └── Verbosity: *Enum (3 values)

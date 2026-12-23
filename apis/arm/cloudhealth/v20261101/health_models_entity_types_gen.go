@@ -745,6 +745,8 @@ type EntityProperties struct {
 	// DisplayName: Display name
 	DisplayName *string `json:"displayName,omitempty"`
 
+	// +kubebuilder:validation:Maximum=100
+	// +kubebuilder:validation:Minimum=0
 	// HealthObjective: Health objective as a percentage of time the entity should be healthy.
 	HealthObjective *float64 `json:"healthObjective,omitempty"`
 
@@ -2541,6 +2543,7 @@ type SignalAggregationGroup struct {
 	// AggregationType: Aggregation strategy applied across the members of this group.
 	AggregationType *SignalAggregationGroup_AggregationType `json:"aggregationType,omitempty"`
 
+	// +kubebuilder:validation:Minimum=0
 	// DegradedThreshold: Degraded threshold for threshold-bearing strategies (MinHealthy, MaxNotHealthy). For MinHealthy:
 	// group is degraded when the healthy member count/percentage falls to or below this value. For MaxNotHealthy: group is
 	// degraded when the not-healthy member count/percentage reaches or exceeds this value. Optional — if not set, the group
@@ -2571,6 +2574,7 @@ type SignalAggregationGroup struct {
 	// Name: Name of the aggregation group. Unique within the entity.
 	Name *SignalAggregationGroupName `json:"name,omitempty"`
 
+	// +kubebuilder:validation:Minimum=0
 	// UnhealthyThreshold: Unhealthy threshold for threshold-bearing strategies. Required when aggregationType is MinHealthy or
 	// MaxNotHealthy; MUST NOT be set otherwise.
 	UnhealthyThreshold *float64 `json:"unhealthyThreshold,omitempty"`
@@ -4866,6 +4870,7 @@ type DependenciesSignalGroupV2 struct {
 	// AggregationType: Aggregation type for child dependencies.
 	AggregationType *DependenciesSignalGroupV2_AggregationType `json:"aggregationType,omitempty"`
 
+	// +kubebuilder:validation:Minimum=0
 	// DegradedThreshold: Degraded threshold for aggregation. For MinHealthy: parent is degraded when healthy count/percentage
 	// falls to or below this value. For MaxNotHealthy: parent is degraded when not-healthy count/percentage reaches or exceeds
 	// this value. Optional — if not set, there is no degraded state (transitions directly from Healthy to Unhealthy).
@@ -4874,6 +4879,7 @@ type DependenciesSignalGroupV2 struct {
 	// IgnoreUnknown: If true, children with Unknown health state are excluded from aggregation calculations. Defaults to true.
 	IgnoreUnknown *bool `json:"ignoreUnknown,omitempty"`
 
+	// +kubebuilder:validation:Minimum=0
 	// UnhealthyThreshold: Unhealthy threshold for aggregation. For MinHealthy: parent is unhealthy when healthy
 	// count/percentage falls to or below this value. For MaxNotHealthy: parent is unhealthy when not-healthy count/percentage
 	// reaches or exceeds this value. Required when aggregationType is MinHealthy or MaxNotHealthy.

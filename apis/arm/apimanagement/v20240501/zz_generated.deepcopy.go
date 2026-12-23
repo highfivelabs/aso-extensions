@@ -6948,7 +6948,7 @@ func (in *SamplingSettings) DeepCopyInto(out *SamplingSettings) {
 	*out = *in
 	if in.Percentage != nil {
 		in, out := &in.Percentage, &out.Percentage
-		*out = new(int)
+		*out = new(float64)
 		**out = **in
 	}
 	if in.SamplingType != nil {

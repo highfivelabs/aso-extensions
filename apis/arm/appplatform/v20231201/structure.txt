@@ -916,7 +916,7 @@ SpringMonitoringSetting: Resource
 │   └── Properties: *Object (4 properties)
 │       ├── AppInsightsInstrumentationKey: *string
 │       ├── AppInsightsInstrumentationKeyFromSecret: *genruntime.SecretReference
-│       ├── AppInsightsSamplingRate: Validated<*int> (2 rules)
+│       ├── AppInsightsSamplingRate: Validated<*float64> (2 rules)
 │       │   ├── Rule 0: Maximum: 100
 │       │   └── Rule 1: Minimum: 0
 │       └── TraceEnabled: *bool

@@ -1305,7 +1305,7 @@ WorkspaceApiDiagnostic: Resource
 │   │   └── SecretExpressions: *core.DestinationExpression[]
 │   ├── Owner: *genruntime.KnownResourceReference
 │   ├── Sampling: *Object (2 properties)
-│   │   ├── Percentage: Validated<*int> (2 rules)
+│   │   ├── Percentage: Validated<*float64> (2 rules)
 │   │   │   ├── Rule 0: Maximum: 100
 │   │   │   └── Rule 1: Minimum: 0
 │   │   └── SamplingType: *Enum (1 value)
@@ -2068,7 +2068,7 @@ WorkspaceDiagnostic: Resource
 │   │   └── SecretExpressions: *core.DestinationExpression[]
 │   ├── Owner: *genruntime.KnownResourceReference
 │   ├── Sampling: *Object (2 properties)
-│   │   ├── Percentage: Validated<*int> (2 rules)
+│   │   ├── Percentage: Validated<*float64> (2 rules)
 │   │   │   ├── Rule 0: Maximum: 100
 │   │   │   └── Rule 1: Minimum: 0
 │   │   └── SamplingType: *Enum (1 value)

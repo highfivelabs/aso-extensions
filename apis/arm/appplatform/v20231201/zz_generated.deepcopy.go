@@ -2663,7 +2663,7 @@ func (in *MonitoringSettingProperties) DeepCopyInto(out *MonitoringSettingProper
 	}
 	if in.AppInsightsSamplingRate != nil {
 		in, out := &in.AppInsightsSamplingRate, &out.AppInsightsSamplingRate
-		*out = new(int)
+		*out = new(float64)
 		**out = **in
 	}
 	if in.TraceEnabled != nil {

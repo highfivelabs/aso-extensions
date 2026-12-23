@@ -117,7 +117,7 @@ func MonitoringSettingPropertiesGenerator() *rapid.Generator[MonitoringSettingPr
 	}
 
 	appInsightsInstrumentationKey := rapid.Ptr(rapid.String(), true)
-	appInsightsSamplingRate := rapid.Ptr(rapid.Int(), true)
+	appInsightsSamplingRate := rapid.Ptr(rapid.Float64(), true)
 	traceEnabled := rapid.Ptr(rapid.Bool(), true)
 
 	monitoringSettingPropertiesGenerator = rapid.Custom(func(t *rapid.T) MonitoringSettingProperties {

@@ -197,7 +197,7 @@ spec:
                       100.0]'
                     maximum: 100
                     minimum: 0
-                    type: integer
+                    type: number
                   traceEnabled:
                     description: |-
                       TraceEnabled: Indicates whether enable the trace functionality, which will be deprecated since api version

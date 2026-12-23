@@ -4089,6 +4089,8 @@ type DiscountTypeAzurePromotion struct {
 	// Required. Supported values are Stackable and BestOf.
 	DiscountCombinationRule *DiscountCombinationRule `json:"discountCombinationRule,omitempty"`
 
+	// +kubebuilder:validation:Maximum=100
+	// +kubebuilder:validation:Minimum=0
 	// DiscountPercentage: Discount percentage provided for the customer. Validation: Required unless this is a price rule.
 	DiscountPercentage *float64 `json:"discountPercentage,omitempty"`
 
@@ -4733,6 +4735,8 @@ type DiscountTypeCustomPrice struct {
 	// Required. Supported values are Stackable and BestOf.
 	DiscountCombinationRule *DiscountCombinationRule `json:"discountCombinationRule,omitempty"`
 
+	// +kubebuilder:validation:Maximum=100
+	// +kubebuilder:validation:Minimum=0
 	// DiscountPercentage: Discount percentage provided for the customer. Validation: Required unless this is a price rule.
 	DiscountPercentage *float64 `json:"discountPercentage,omitempty"`
 
@@ -5550,6 +5554,8 @@ type DiscountTypeCustomPriceMultiCurrency struct {
 	// Required. Supported values are Stackable and BestOf.
 	DiscountCombinationRule *DiscountCombinationRule `json:"discountCombinationRule,omitempty"`
 
+	// +kubebuilder:validation:Maximum=100
+	// +kubebuilder:validation:Minimum=0
 	// DiscountPercentage: Discount percentage provided for the customer. Validation: Required unless this is a price rule.
 	DiscountPercentage *float64 `json:"discountPercentage,omitempty"`
 
@@ -6364,6 +6370,8 @@ type DiscountTypeProduct struct {
 	// Required. Supported values are Stackable and BestOf.
 	DiscountCombinationRule *DiscountCombinationRule `json:"discountCombinationRule,omitempty"`
 
+	// +kubebuilder:validation:Maximum=100
+	// +kubebuilder:validation:Minimum=0
 	// DiscountPercentage: Discount percentage provided for the customer. Validation: Required unless this is a price rule.
 	DiscountPercentage *float64 `json:"discountPercentage,omitempty"`
 
@@ -7044,6 +7052,8 @@ type DiscountTypeProductFamily struct {
 	// Required. Supported values are Stackable and BestOf.
 	DiscountCombinationRule *DiscountCombinationRule `json:"discountCombinationRule,omitempty"`
 
+	// +kubebuilder:validation:Maximum=100
+	// +kubebuilder:validation:Minimum=0
 	// DiscountPercentage: Discount percentage provided for the customer. Validation: Required unless this is a price rule.
 	DiscountPercentage *float64 `json:"discountPercentage,omitempty"`
 
@@ -7685,6 +7695,8 @@ type DiscountTypeProductSku struct {
 	// Required. Supported values are Stackable and BestOf.
 	DiscountCombinationRule *DiscountCombinationRule `json:"discountCombinationRule,omitempty"`
 
+	// +kubebuilder:validation:Maximum=100
+	// +kubebuilder:validation:Minimum=0
 	// DiscountPercentage: Discount percentage provided for the customer. Validation: Required unless this is a price rule.
 	DiscountPercentage *float64 `json:"discountPercentage,omitempty"`
 

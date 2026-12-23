@@ -36,7 +36,7 @@ type MonitoringSettingProperties struct {
 	AppInsightsInstrumentationKey *string `json:"appInsightsInstrumentationKey,omitempty" optionalSecretPair:"AppInsightsInstrumentationKey"`
 
 	// AppInsightsSamplingRate: Indicates the sampling rate of application insight agent, should be in range [0.0, 100.0]
-	AppInsightsSamplingRate *int `json:"appInsightsSamplingRate,omitempty"`
+	AppInsightsSamplingRate *float64 `json:"appInsightsSamplingRate,omitempty"`
 
 	// TraceEnabled: Indicates whether enable the trace functionality, which will be deprecated since api version
 	// 2020-11-01-preview. Please leverage appInsightsInstrumentationKey to indicate if monitoringSettings enabled or not

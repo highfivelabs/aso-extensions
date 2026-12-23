@@ -8503,9 +8503,11 @@ func (details *UserAssignedIdentityDetails) AssignProperties_To_UserAssignedIden
 
 // VMAttributes using double values.
 type VMAttributeMinMaxDouble struct {
+	// +kubebuilder:validation:Minimum=0
 	// Max: Maximum value. Double.MaxValue(1.7976931348623157E+308)
 	Max *float64 `json:"max,omitempty"`
 
+	// +kubebuilder:validation:Minimum=0
 	// Min: Minimum value. default 0. Double.MinValue()
 	Min *float64 `json:"min,omitempty"`
 }

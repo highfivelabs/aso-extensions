@@ -236,7 +236,7 @@ func (setting *SpringMonitoringSetting_STATUS) ConvertStatusTo(destination genru
 type MonitoringSettingProperties struct {
 	AppInsightsInstrumentationKey           *string                     `json:"appInsightsInstrumentationKey,omitempty" optionalSecretPair:"AppInsightsInstrumentationKey"`
 	AppInsightsInstrumentationKeyFromSecret *genruntime.SecretReference `json:"appInsightsInstrumentationKeyFromSecret,omitempty" optionalSecretPair:"AppInsightsInstrumentationKey"`
-	AppInsightsSamplingRate                 *int                        `json:"appInsightsSamplingRate,omitempty"`
+	AppInsightsSamplingRate                 *float64                    `json:"appInsightsSamplingRate,omitempty"`
 	PropertyBag                             genruntime.PropertyBag      `json:"$propertyBag,omitempty"`
 	TraceEnabled                            *bool                       `json:"traceEnabled,omitempty"`
 }

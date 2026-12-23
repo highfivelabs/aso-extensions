@@ -747,7 +747,9 @@ Discount: Resource
 │   │       │   │   ├── DiscountCombinationRule: *Enum (2 values)
 │   │       │   │   │   ├── "BestOf"
 │   │       │   │   │   └── "Stackable"
-│   │       │   │   ├── DiscountPercentage: *float64
+│   │       │   │   ├── DiscountPercentage: Validated<*float64> (2 rules)
+│   │       │   │   │   ├── Rule 0: Maximum: 100
+│   │       │   │   │   └── Rule 1: Minimum: 0
 │   │       │   │   ├── DiscountType: *Enum (1 value)
 │   │       │   │   │   └── "AzurePromotion"
 │   │       │   │   ├── PriceGuaranteeProperties: *Object (2 properties)
@@ -784,7 +786,9 @@ Discount: Resource
 │   │       │   │   ├── DiscountCombinationRule: *Enum (2 values)
 │   │       │   │   │   ├── "BestOf"
 │   │       │   │   │   └── "Stackable"
-│   │       │   │   ├── DiscountPercentage: *float64
+│   │       │   │   ├── DiscountPercentage: Validated<*float64> (2 rules)
+│   │       │   │   │   ├── Rule 0: Maximum: 100
+│   │       │   │   │   └── Rule 1: Minimum: 0
 │   │       │   │   ├── DiscountType: *Enum (1 value)
 │   │       │   │   │   └── "CustomPrice"
 │   │       │   │   ├── PriceGuaranteeProperties: *Object (2 properties)
@@ -823,7 +827,9 @@ Discount: Resource
 │   │       │   │   ├── DiscountCombinationRule: *Enum (2 values)
 │   │       │   │   │   ├── "BestOf"
 │   │       │   │   │   └── "Stackable"
-│   │       │   │   ├── DiscountPercentage: *float64
+│   │       │   │   ├── DiscountPercentage: Validated<*float64> (2 rules)
+│   │       │   │   │   ├── Rule 0: Maximum: 100
+│   │       │   │   │   └── Rule 1: Minimum: 0
 │   │       │   │   ├── DiscountType: *Enum (1 value)
 │   │       │   │   │   └── "CustomPriceMultiCurrency"
 │   │       │   │   ├── PriceGuaranteeProperties: *Object (2 properties)
@@ -846,7 +852,9 @@ Discount: Resource
 │   │       │   │   ├── DiscountCombinationRule: *Enum (2 values)
 │   │       │   │   │   ├── "BestOf"
 │   │       │   │   │   └── "Stackable"
-│   │       │   │   ├── DiscountPercentage: *float64
+│   │       │   │   ├── DiscountPercentage: Validated<*float64> (2 rules)
+│   │       │   │   │   ├── Rule 0: Maximum: 100
+│   │       │   │   │   └── Rule 1: Minimum: 0
 │   │       │   │   ├── DiscountType: *Enum (1 value)
 │   │       │   │   │   └── "Product"
 │   │       │   │   ├── PriceGuaranteeProperties: *Object (2 properties)
@@ -868,7 +876,9 @@ Discount: Resource
 │   │       │   │   ├── DiscountCombinationRule: *Enum (2 values)
 │   │       │   │   │   ├── "BestOf"
 │   │       │   │   │   └── "Stackable"
-│   │       │   │   ├── DiscountPercentage: *float64
+│   │       │   │   ├── DiscountPercentage: Validated<*float64> (2 rules)
+│   │       │   │   │   ├── Rule 0: Maximum: 100
+│   │       │   │   │   └── Rule 1: Minimum: 0
 │   │       │   │   ├── DiscountType: *Enum (1 value)
 │   │       │   │   │   └── "ProductFamily"
 │   │       │   │   ├── PriceGuaranteeProperties: *Object (2 properties)
@@ -889,7 +899,9 @@ Discount: Resource
 │   │       │       ├── DiscountCombinationRule: *Enum (2 values)
 │   │       │       │   ├── "BestOf"
 │   │       │       │   └── "Stackable"
-│   │       │       ├── DiscountPercentage: *float64
+│   │       │       ├── DiscountPercentage: Validated<*float64> (2 rules)
+│   │       │       │   ├── Rule 0: Maximum: 100
+│   │       │       │   └── Rule 1: Minimum: 0
 │   │       │       ├── DiscountType: *Enum (1 value)
 │   │       │       │   └── "Sku"
 │   │       │       ├── PriceGuaranteeProperties: *Object (2 properties)

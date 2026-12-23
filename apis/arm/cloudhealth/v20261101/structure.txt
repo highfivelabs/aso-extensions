@@ -238,7 +238,9 @@ HealthModelsEntity: Resource
 │       ├── DisplayName: Validated<*string> (2 rules)
 │       │   ├── Rule 0: MaxLength: 260
 │       │   └── Rule 1: MinLength: 1
-│       ├── HealthObjective: *float64
+│       ├── HealthObjective: Validated<*float64> (2 rules)
+│       │   ├── Rule 0: Maximum: 100
+│       │   └── Rule 1: Minimum: 0
 │       ├── Icon: *Object (2 properties)
 │       │   ├── CustomData: Validated<*string> (2 rules)
 │       │   │   ├── Rule 0: MaxLength: 5000
@@ -256,7 +258,8 @@ HealthModelsEntity: Resource
 │       │   │   ├── "MaxNotHealthy"
 │       │   │   ├── "MinHealthy"
 │       │   │   └── "WorstOf"
-│       │   ├── DegradedThreshold: *float64
+│       │   ├── DegradedThreshold: Validated<*float64> (1 rule)
+│       │   │   └── Rule 0: Minimum: 0
 │       │   ├── DisplayName: Validated<*string> (2 rules)
 │       │   │   ├── Rule 0: MaxLength: 260
 │       │   │   └── Rule 1: MinLength: 1
@@ -267,7 +270,8 @@ HealthModelsEntity: Resource
 │       │   │   └── Rule 1: MinItems: 1
 │       │   ├── Name: *Validated<string> (1 rule)
 │       │   │   └── Rule 0: Pattern: "^[a-zA-Z0-9][a-zA-Z0-9-]{1,258}[a-zA-Z0-9]$"
-│       │   ├── UnhealthyThreshold: *float64
+│       │   ├── UnhealthyThreshold: Validated<*float64> (1 rule)
+│       │   │   └── Rule 0: Minimum: 0
 │       │   ├── Unit: *Enum (2 values)
 │       │   │   ├── "Absolute"
 │       │   │   └── "Percentage"
@@ -486,9 +490,11 @@ HealthModelsEntity: Resource
 │       │       │   ├── "MaxNotHealthy"
 │       │       │   ├── "MinHealthy"
 │       │       │   └── "WorstOf"
-│       │       ├── DegradedThreshold: *float64
+│       │       ├── DegradedThreshold: Validated<*float64> (1 rule)
+│       │       │   └── Rule 0: Minimum: 0
 │       │       ├── IgnoreUnknown: *bool
-│       │       ├── UnhealthyThreshold: *float64
+│       │       ├── UnhealthyThreshold: Validated<*float64> (1 rule)
+│       │       │   └── Rule 0: Minimum: 0
 │       │       └── Unit: *Enum (2 values)
 │       │           ├── "Absolute"
 │       │           └── "Percentage"

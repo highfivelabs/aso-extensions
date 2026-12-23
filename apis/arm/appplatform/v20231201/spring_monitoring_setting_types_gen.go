@@ -722,7 +722,7 @@ type MonitoringSettingProperties struct {
 	// +kubebuilder:validation:Maximum=100
 	// +kubebuilder:validation:Minimum=0
 	// AppInsightsSamplingRate: Indicates the sampling rate of application insight agent, should be in range [0.0, 100.0]
-	AppInsightsSamplingRate *int `json:"appInsightsSamplingRate,omitempty"`
+	AppInsightsSamplingRate *float64 `json:"appInsightsSamplingRate,omitempty"`
 
 	// TraceEnabled: Indicates whether enable the trace functionality, which will be deprecated since api version
 	// 2020-11-01-preview. Please leverage appInsightsInstrumentationKey to indicate if monitoringSettings enabled or not
@@ -817,7 +817,12 @@ func (properties *MonitoringSettingProperties) AssignProperties_From_MonitoringS
 	}
 
 	// AppInsightsSamplingRate
-	properties.AppInsightsSamplingRate = genruntime.ClonePointerToInt(source.AppInsightsSamplingRate)
+	if source.AppInsightsSamplingRate != nil {
+		appInsightsSamplingRate := *source.AppInsightsSamplingRate
+		properties.AppInsightsSamplingRate = &appInsightsSamplingRate
+	} else {
+		properties.AppInsightsSamplingRate = nil
+	}
 
 	// TraceEnabled
 	if source.TraceEnabled != nil {
@@ -848,7 +853,12 @@ func (properties *MonitoringSettingProperties) AssignProperties_To_MonitoringSet
 	}
 
 	// AppInsightsSamplingRate
-	destination.AppInsightsSamplingRate = genruntime.ClonePointerToInt(properties.AppInsightsSamplingRate)
+	if properties.AppInsightsSamplingRate != nil {
+		appInsightsSamplingRate := *properties.AppInsightsSamplingRate
+		destination.AppInsightsSamplingRate = &appInsightsSamplingRate
+	} else {
+		destination.AppInsightsSamplingRate = nil
+	}
 
 	// TraceEnabled
 	if properties.TraceEnabled != nil {
@@ -874,7 +884,7 @@ func (properties *MonitoringSettingProperties) Initialize_From_MonitoringSetting
 
 	// AppInsightsSamplingRate
 	if source.AppInsightsSamplingRate != nil {
-		appInsightsSamplingRate := genruntime.GetIntFromFloat(*source.AppInsightsSamplingRate)
+		appInsightsSamplingRate := *source.AppInsightsSamplingRate
 		properties.AppInsightsSamplingRate = &appInsightsSamplingRate
 	} else {
 		properties.AppInsightsSamplingRate = nil

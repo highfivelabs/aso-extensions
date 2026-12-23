@@ -778,7 +778,7 @@ SpringMonitoringSetting_Spec: Object (2 properties)
 ├── Name: string
 └── Properties: *Object (3 properties)
     ├── AppInsightsInstrumentationKey: *string
-    ├── AppInsightsSamplingRate: *int
+    ├── AppInsightsSamplingRate: *float64
     └── TraceEnabled: *bool
 
 SpringStorage_STATUS: Object (5 properties)
