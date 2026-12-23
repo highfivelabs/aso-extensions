@@ -21,3 +21,9 @@ groupModelConfiguration:
     Association_Properties_Spec:
       TargetResourceId:
         $referenceType: arm # the custom provider or resource associated
+    CustomRPActionRouteDefinition:
+      Name:
+        $referenceType: simple # the name of an action or resource type
+    CustomRPResourceTypeRouteDefinition:
+      Name:
+        $referenceType: simple # the name of an action or resource type

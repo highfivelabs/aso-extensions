@@ -233,3 +233,6 @@ groupModelConfiguration:
     ContainerApps_ResiliencyPolicy:
       $exportAs: ContainerAppsResiliencyPolicy
       $supportedFrom: v0.1.0
+    BuildProperties:
+      TokenEndpoint:
+        $importSecretMode: never # a URL, no token
