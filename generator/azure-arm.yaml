@@ -153,6 +153,7 @@ imports:
   connectedcache: azure-arm/connectedcache.yaml
   relationships: azure-arm/relationships.yaml
   edge: azure-arm/edge.yaml
+  edgeactions: azure-arm/edgeactions.yaml
   discovery: azure-arm/discovery.yaml
   managednetworkfabric: azure-arm/managednetworkfabric.yaml
   networkcloud: azure-arm/networkcloud.yaml
@@ -263,6 +264,11 @@ status:
       # a group of its own (azure-arm/azurestackhcivm.yaml)
       basePath: 'azurestackhci/resource-manager/Microsoft.AzureStackHCI/StackHCIVM',
       namespace: 'Microsoft.AzureStackHCIVM'
+    },
+    {
+      # a group of its own (azure-arm/edgeactions.yaml)
+      basePath: 'cdn/resource-manager/Microsoft.Cdn/EdgeActions',
+      namespace: 'Microsoft.EdgeActions'
     },
     {
       # a partner's provider namespace (provider-namespaces.txt)

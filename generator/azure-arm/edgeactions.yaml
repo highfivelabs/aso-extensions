@@ -1,0 +1,24 @@
+# Edge actions (Microsoft.Cdn/edgeActions, 2026-10-01, the newest stable version;
+# docs/plan.md f147): code that runs at the edge for a Front Door profile, its
+# versions and the filters that choose one. A group of its own, for the cdn
+# group's EdgeAction is a delivery rule's action. Owned by a resource group and
+# our EdgeAction. A version's code is uploaded with a POST, which is no kind.
+typeFilters:
+  - action: include
+    group: edgeactions
+    version: v20261001
+    because: the newest stable version
+  - action: prune
+    group: edgeactions
+    because: every other version is left alone
+groupModelConfiguration:
+  2026-10-01:
+    EdgeAction:
+      $exportAs: EdgeAction
+      $supportedFrom: v0.1.0
+    EdgeActions_Version:
+      $exportAs: EdgeActionsVersion
+      $supportedFrom: v0.1.0
+    EdgeActions_ExecutionFilter:
+      $exportAs: EdgeActionsExecutionFilter
+      $supportedFrom: v0.1.0
