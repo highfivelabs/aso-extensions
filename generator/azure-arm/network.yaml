@@ -392,6 +392,9 @@ groupModelConfiguration:
     FirewallPolicies_SignatureOverride:
       $exportAs: FirewallPoliciesSignatureOverride
       $supportedFrom: v0.1.0
+    ExplicitProxy:
+      PacFile:
+        $importSecretMode: optional # a URL, or one with a SAS token from a Secret
     FirewallPolicyIntrusionDetectionSignatureSpecification:
       Id:
         $referenceType: simple # an IDPS signature's ID (a number), not an ARM ID; as ASO's network.yaml labels it
@@ -756,6 +759,12 @@ groupModelConfiguration:
     PLIPForwardersCapability_STATUS:
       $resourceEmbeddedInParent: VirtualNetworkAppliances_Capability
 typeTransformers:
+  - group: network
+    version: v20260301
+    name: ExplicitProxy_STATUS
+    property: PacFile
+    remove: true
+    because: may hold a SAS token (HFL-1765)
   - group: network
     version: v20260301
     name: ExpressRouteCrossConnectionPeeringProperties_STATUS

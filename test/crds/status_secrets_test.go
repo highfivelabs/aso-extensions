@@ -25,11 +25,16 @@ const (
 type jsonSchema = apiextensionsv1.JSONSchemaProps
 
 // credentialName is a property name that says its value is a credential.
-var credentialName = regexp.MustCompile(`(?i)(password|passphrase|connectionstrings?|sharedaccesskey|accountkey|accesskey|privatekey|secretkey|clientsecret|sas(token|uri|url|key)|apikey|instrumentationkey|validationkey|decryptionkey)$`)
+var credentialName = regexp.MustCompile(`(?i)(password|passphrase|connectionstrings?|sharedaccesskey|accountkey|accesskey|privatekey|secretkey|clientsecret|sas(token|uri|url|key)|apikey|instrumentationkey|validationkey|decryptionkey)$|sas(key|token)`)
+
+// credentialText is a description that says the value is a shared access
+// signature, or a link with one.
+var credentialText = regexp.MustCompile(`(?i)\bSAS (key|token|ur[il])\b|shared access signature`)
 
 // A user may read an object without the right to read Secrets, so no status
-// shows a value that the spec takes from a Secret, nor one whose name says it
-// is a credential. A name that only looks like one is in status-names.txt.
+// shows a value that the spec takes from a Secret, nor one whose name or
+// description says it is a credential. One that only looks like one is in
+// status-names.txt.
 func TestStatusHoldsNoCredential(t *testing.T) {
 	allowed := readAllowList(t)
 	files, err := filepath.Glob(filepath.Join(crdDir, "*.yaml"))
@@ -73,7 +78,8 @@ func TestStatusHoldsNoCredential(t *testing.T) {
 }
 
 // The check finds what it is for: a value the spec reads from a Secret
-// (always, or by a FromSecret twin), in a list or a map too, and a telling name.
+// (always, or by a FromSecret twin), in a list or a map too, and a telling name
+// or description.
 func TestCredentialsFindsEachForm(t *testing.T) {
 	str := jsonSchema{Type: "string"}
 	secret := jsonSchema{Type: "object", Properties: map[string]jsonSchema{
@@ -92,14 +98,16 @@ func TestCredentialsFindsEachForm(t *testing.T) {
 		"location":          str,
 	}}
 	status := jsonSchema{Properties: map[string]jsonSchema{
-		"token":         str,
-		"headers":       stringMap,
-		"items":         list(map[string]jsonSchema{"value": str}),
-		"location":      str,
-		"adminPassword": str,
+		"token":          str,
+		"headers":        stringMap,
+		"items":          list(map[string]jsonSchema{"value": str}),
+		"location":       str,
+		"adminPassword":  str,
+		"sasKeyForLabel": str,
+		"scriptLink":     {Type: "string", Description: "A storage blob with SAS URI, or a public one."},
 	}}
 	got := strings.Join(credentials(&spec, &status, ""), " ")
-	if want := "adminPassword headers items[].value token"; got != want {
+	if want := "adminPassword headers items[].value sasKeyForLabel scriptLink token"; got != want {
 		t.Fatalf("found %q, want %q", got, want)
 	}
 }
@@ -114,7 +122,7 @@ func credentials(spec, status *jsonSchema, path string) []string {
 		at := path + name
 		sp := spec.Properties[name]
 		_, twin := spec.Properties[name+"FromSecret"]
-		if holdsText(&st) && (twin || isSecretReference(&sp) || credentialName.MatchString(name)) {
+		if holdsText(&st) && (twin || isSecretReference(&sp) || credentialName.MatchString(name) || credentialText.MatchString(st.Description)) {
 			found = append(found, at)
 			continue
 		}

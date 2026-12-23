@@ -24,6 +24,18 @@ typeFilters:
 typeTransformers:
   - group: batch
     version: v20250601
+    name: ResourceFile_STATUS
+    property: HttpUrl
+    remove: true
+    because: may hold a SAS token (HFL-1765)
+  - group: batch
+    version: v20250601
+    name: ResourceFile_STATUS
+    property: StorageContainerUrl
+    remove: true
+    because: may hold a SAS token (HFL-1765)
+  - group: batch
+    version: v20250601
     name: VMExtension
     property: ProtectedSettings
     target:
@@ -41,6 +53,11 @@ typeTransformers:
     because: protected settings are not shown in the status (ASO's compute.yaml)
 groupModelConfiguration:
   2025-06-01:
+    ResourceFile:
+      HttpUrl:
+        $importSecretMode: optional # a URL, or one with a SAS token from a Secret
+      StorageContainerUrl:
+        $importSecretMode: optional # the same
     BatchAccounts_Application:
       $exportAs: BatchAccountsApplication
       $supportedFrom: v0.1.0

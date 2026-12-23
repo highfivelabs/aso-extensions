@@ -1,5 +1,47 @@
 typeTransformers:
   - group: compute
+    version: v20260401
+    name: VirtualMachineRunCommandProperties_STATUS
+    property: OutputBlobUri
+    remove: true
+    because: may hold a SAS token (HFL-1765)
+  - group: compute
+    version: v20260401
+    name: VirtualMachineRunCommandProperties_STATUS
+    property: ErrorBlobUri
+    remove: true
+    because: may hold a SAS token (HFL-1765)
+  - group: compute
+    version: v20260401
+    name: VirtualMachineRunCommandScriptSource_STATUS
+    property: ScriptUri
+    remove: true
+    because: may hold a SAS token (HFL-1765)
+  - group: compute
+    version: v20220301
+    name: VirtualMachineRunCommandProperties_STATUS
+    property: OutputBlobUri
+    remove: true
+    because: may hold a SAS token (HFL-1765)
+  - group: compute
+    version: v20220301
+    name: VirtualMachineRunCommandProperties_STATUS
+    property: ErrorBlobUri
+    remove: true
+    because: may hold a SAS token (HFL-1765)
+  - group: compute
+    version: v20220301
+    name: VirtualMachineRunCommandScriptSource_STATUS
+    property: ScriptUri
+    remove: true
+    because: may hold a SAS token (HFL-1765)
+  - group: compute
+    version: v20260303
+    name: ScriptSource_STATUS
+    property: ScriptLink
+    remove: true
+    because: may hold a SAS token (HFL-1765)
+  - group: compute
     version: v20250401
     name: OSProfile_STATUS
     property: CustomData
@@ -109,6 +151,9 @@ groupModelConfiguration:
     Galleries_Scripts_Version:
       $exportAs: GalleriesScriptsVersion
       $supportedFrom: v0.1.0
+    ScriptSource:
+      ScriptLink:
+        $importSecretMode: optional # a URL, or one with a SAS token from a Secret
     Galleries_InVMAccessControlProfile:
       $exportAs: GalleriesInVMAccessControlProfile
       $supportedFrom: v0.1.0
@@ -150,9 +195,15 @@ groupModelConfiguration:
     VirtualMachineRunCommandProperties:
       RunAsPassword:
         $importSecretMode: optional # the password of the account the script runs as, from a Secret
+      OutputBlobUri:
+        $importSecretMode: optional # a URL, or one with a SAS token from a Secret
+      ErrorBlobUri:
+        $importSecretMode: optional # the same
     VirtualMachineRunCommandScriptSource:
       GalleryScriptReferenceId:
         $referenceType: arm # a gallery script version, our GalleriesScriptsVersion (autolabel wrote simple; reviewed)
+      ScriptUri:
+        $importSecretMode: optional # a URL, or one with a SAS token from a Secret
     # Reserved capacity with a fast interconnect (f147).
     InterconnectBlock:
       $exportAs: InterconnectBlock
@@ -167,6 +218,13 @@ groupModelConfiguration:
     VirtualMachineRunCommandProperties:
       RunAsPassword:
         $importSecretMode: optional # the password of the account the script runs as, from a Secret
+      OutputBlobUri:
+        $importSecretMode: optional # a URL, or one with a SAS token from a Secret
+      ErrorBlobUri:
+        $importSecretMode: optional # the same
+    VirtualMachineRunCommandScriptSource:
+      ScriptUri:
+        $importSecretMode: optional # a URL, or one with a SAS token from a Secret
   2025-04-01:
     # Our VirtualMachine beside ASO's (2022-03-01), 2026-11-13. Labels as
     # ASO's compute.yaml has them for its 2022-03-01 VirtualMachine.
