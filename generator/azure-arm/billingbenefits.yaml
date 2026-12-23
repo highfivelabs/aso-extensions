@@ -13,6 +13,15 @@ typeFilters:
   - action: prune
     group: billingbenefits
     because: every other version is left alone
+typeTransformers:
+  - group: billingbenefits
+    version: v20260601
+    name: DiscountTypeAzurePromotion;DiscountTypeCustomPrice;DiscountTypeCustomPriceMultiCurrency;DiscountTypeProduct;DiscountTypeProductFamily;DiscountTypeProductSku
+    property: DiscountPercentage
+    target:
+      name: float
+      optional: true
+    because: a percentage that may be a fraction; the generator makes it a whole number because its bounds are
 groupModelConfiguration:
   2026-06-01:
     ConditionalCredit:
