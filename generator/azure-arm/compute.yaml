@@ -144,9 +144,6 @@ groupModelConfiguration:
     VirtualMachineRunCommandProperties:
       RunAsPassword:
         $importSecretMode: optional # the password of the account the script runs as, from a Secret
-    VirtualMachineRunCommandProperties_STATUS:
-      RunAsPassword:
-        $importSecretMode: never
     VirtualMachineRunCommandScriptSource:
       GalleryScriptReferenceId:
         $referenceType: arm # a gallery script version, our GalleriesScriptsVersion (autolabel wrote simple; reviewed)
@@ -164,9 +161,6 @@ groupModelConfiguration:
     VirtualMachineRunCommandProperties:
       RunAsPassword:
         $importSecretMode: optional # the password of the account the script runs as, from a Secret
-    VirtualMachineRunCommandProperties_STATUS:
-      RunAsPassword:
-        $importSecretMode: never
   2025-04-01:
     # Our VirtualMachine beside ASO's (2022-03-01), 2026-11-13. Labels as
     # ASO's compute.yaml has them for its 2022-03-01 VirtualMachine.

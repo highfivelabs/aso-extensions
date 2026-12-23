@@ -302,9 +302,6 @@ groupModelConfiguration:
         $importSecretMode: required # the password of the PFX in pfxBlob
       PfxBlob:
         $importSecretMode: required # the PFX holds the private key: a Secret, not the spec
-    CertificateProperties_STATUS:
-      Password:
-        $importSecretMode: never # a status never holds the password
     OpenIdConnectConfig:
       TokenEndpoint:
         $importSecretMode: never # an OpenID Connect provider's token URL, not a secret (autolabel, reviewed)
