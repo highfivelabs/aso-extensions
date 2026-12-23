@@ -1,0 +1,85 @@
+diff --git a/b/v2/tools/generator/internal/jsonast/arbitrary_scope_test.go b/v2/tools/generator/internal/jsonast/arbitrary_scope_test.go
+new file mode 100644
+index 0000000..bc5bc31
+--- /dev/null
++++ b/v2/tools/generator/internal/jsonast/arbitrary_scope_test.go
+@@ -0,0 +1,46 @@
++/*
++ * Copyright (c) Microsoft Corporation.
++ * Licensed under the MIT license.
++ */
++
++package jsonast
++
++import (
++	"testing"
++
++	. "github.com/onsi/gomega"
++
++	"github.com/Azure/azure-service-operator/v2/tools/generator/internal/astmodel"
++)
++
++// Modified by High Five Labs: a path under one parameter is an extension resource whatever the parameter is called, its
++// child is owned by it, and a path under /providers/ stays the tenant's.
++func Test_CategorizeResourceScope_WithAnyScopeParameter_IsExtension(t *testing.T) {
++	t.Setenv("ASO_GENERATOR_MORE_EXTENSION_SCOPES", "1")
++	t.Setenv("ASO_GENERATOR_EXTENSION_CHILDREN", "1")
++
++	cases := map[string]struct {
++		uri      string
++		expected astmodel.ResourceScope
++	}{
++		"extension": {
++			"/{connectedClusterResourceUri}/providers/Microsoft.HybridContainerService/provisionedClusterInstances/default",
++			astmodel.ResourceScopeExtension,
++		},
++		"child of an extension": {
++			"/{connectedClusterResourceUri}/providers/Microsoft.HybridContainerService/provisionedClusterInstances/default/agentPools/{agentPoolName}",
++			astmodel.ResourceScopeResourceGroup,
++		},
++		"tenant": {
++			"/providers/Microsoft.Management/managementGroups/{groupId}",
++			astmodel.ResourceScopeTenant,
++		},
++	}
++
++	for name, c := range cases {
++		t.Run(name, func(t *testing.T) {
++			g := NewGomegaWithT(t)
++			g.Expect(categorizeResourceScope(c.uri)).To(Equal(c.expected))
++		})
++	}
++}
+diff --git a/v2/tools/generator/internal/jsonast/swagger_type_extractor.go b/v2/tools/generator/internal/jsonast/swagger_type_extractor.go
+index 57b9c90..b1a3087 100644
+--- a/v2/tools/generator/internal/jsonast/swagger_type_extractor.go
++++ b/v2/tools/generator/internal/jsonast/swagger_type_extractor.go
+@@ -1085,6 +1085,9 @@ var (
+ 		"/{scope}/",
+ 		"/{resourceUri}/",
+ 	}
++	// Modified by High Five Labs: a path that starts with one parameter and goes on with /providers/ is an extension
++	// resource, whatever Azure calls the parameter (AKS on Azure Local's is {connectedClusterResourceUri}).
++	arbitraryScopeRegex = regexp.MustCompile(`(?i)^/\{[^/{}]+\}/providers/`)
+ )
+ 
+ func categorizeResourceScope(armURI string) astmodel.ResourceScope {
+@@ -1122,6 +1125,9 @@ func categorizeResourceScope(armURI string) astmodel.ResourceScope {
+ 				return astmodel.ResourceScopeExtension
+ 			}
+ 		}
++		if arbitraryScopeRegex.MatchString(armURI) {
++			return astmodel.ResourceScopeExtension
++		}
+ 	}
+ 
+ 	// Modified by High Five Labs: with ASO_GENERATOR_TENANT_CHILDREN set, a
+@@ -1200,7 +1206,7 @@ func isSubscriptionScope(armURI string) bool {
+ // after the last /providers/{namespace}/ has more than one {type}/{name} pair.
+ func isExtensionChild(armURI string) bool {
+ 	lower := strings.ToLower(armURI)
+-	extension := strings.Count(lower, "/providers/") > 1
++	extension := strings.Count(lower, "/providers/") > 1 || arbitraryScopeRegex.MatchString(armURI)
+ 	for _, prefix := range append([]string{"/{resourceid}/", "/{scopeid}/"}, extensionScopePrefixes...) {
+ 		if strings.HasPrefix(lower, strings.ToLower(prefix)) {
+ 			extension = true
