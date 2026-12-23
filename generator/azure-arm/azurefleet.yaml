@@ -67,9 +67,14 @@ groupModelConfiguration:
         $referenceType: simple # a shared gallery image's unique ID, not an ARM ID
       CommunityGalleryImageId:
         $referenceType: simple # a community gallery image's unique ID, not an ARM ID
+      Version:
+        $referenceType: simple # an image version's number, not an ARM ID
     SecurityPostureReference:
       Id:
         $referenceType: simple # a path in a community gallery, not an ARM ID
+    SshPublicKey:
+      KeyData:
+        $importSecretMode: never # a public key
     KeyVaultSecretReference:
       SecretUrl:
         $importSecretMode: never # the URL of a Key Vault secret, not the secret

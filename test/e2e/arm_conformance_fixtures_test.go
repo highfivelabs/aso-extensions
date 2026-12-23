@@ -1084,11 +1084,11 @@ func init() {
 	// An image template's source and distribute are one of three kinds each:
 	// a marketplace image, made a managed image; a trigger has one kind (f114).
 	f["virtualmachineimages.azure.hfl.dev/ImageTemplate"] = conformanceFixture{spec: func(c *conformanceContext) map[string]any {
-		return map[string]any{"properties": map[string]any{
+		return map[string]any{
 			"source": map[string]any{"platformImage": map[string]any{"type": "PlatformImage", "publisher": "canonical", "offer": "ubuntu-24_04-lts", "sku": "server", "version": "latest"}},
 			"distribute": []any{map[string]any{"managedImage": map[string]any{"type": "ManagedImage", "runOutputName": "image", "location": "westus",
 				"imageReference": armRef(c.in("Microsoft.Compute/images/built"))}}},
-		}}
+		}
 	}}
 	f["virtualmachineimages.azure.hfl.dev/ImageTemplatesTrigger"] = conformanceFixture{spec: func(*conformanceContext) map[string]any {
 		return map[string]any{"properties": map[string]any{"sourceImage": map[string]any{"kind": "SourceImage"}}}
