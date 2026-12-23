@@ -255,6 +255,8 @@ import (
 	edge_customizations "github.com/highfivelabs/aso-extensions/apis/arm/edge/customizations"
 	edge_v20250601 "github.com/highfivelabs/aso-extensions/apis/arm/edge/v20250601"
 	edge_v20250601s "github.com/highfivelabs/aso-extensions/apis/arm/edge/v20250601/storage"
+	edge_v20260315 "github.com/highfivelabs/aso-extensions/apis/arm/edge/v20260315"
+	edge_v20260315s "github.com/highfivelabs/aso-extensions/apis/arm/edge/v20260315/storage"
 	edge_v20260601 "github.com/highfivelabs/aso-extensions/apis/arm/edge/v20260601"
 	edge_v20260601s "github.com/highfivelabs/aso-extensions/apis/arm/edge/v20260601/storage"
 	elastic_customizations "github.com/highfivelabs/aso-extensions/apis/arm/elastic/customizations"
@@ -4586,6 +4588,8 @@ func getKnownStorageTypes() []*registration.StorageType {
 	result = append(result, &registration.StorageType{Obj: new(dynatrace_v20240424.MonitorsSingleSignOnConfiguration)})
 	result = append(result, &registration.StorageType{Obj: new(dynatrace_v20240424.MonitorsTagRule)})
 	result = append(result, &registration.StorageType{Obj: new(edge_v20250601.Site)})
+	result = append(result, &registration.StorageType{Obj: new(edge_v20260315.DisconnectedOperation)})
+	result = append(result, &registration.StorageType{Obj: new(edge_v20260315.DisconnectedOperationsHardwareSetting)})
 	result = append(result, &registration.StorageType{Obj: new(edge_v20260601.ConfigTemplate)})
 	result = append(result, &registration.StorageType{Obj: new(edge_v20260601.ConfigTemplatesConfigTemplateMetadata)})
 	result = append(result, &registration.StorageType{Obj: new(edge_v20260601.ConfigTemplatesVersion)})
@@ -4593,6 +4597,12 @@ func getKnownStorageTypes() []*registration.StorageType {
 	result = append(result, &registration.StorageType{Obj: new(edge_v20260601.ConfigurationReference)})
 	result = append(result, &registration.StorageType{Obj: new(edge_v20260601.ConfigurationsDynamicConfiguration)})
 	result = append(result, &registration.StorageType{Obj: new(edge_v20260601.ConfigurationsDynamicConfigurationsVersion)})
+	result = append(result, &registration.StorageType{Obj: new(edge_v20260601.Context)})
+	result = append(result, &registration.StorageType{Obj: new(edge_v20260601.ContextsSiteReference)})
+	result = append(result, &registration.StorageType{Obj: new(edge_v20260601.ContextsWorkflow)})
+	result = append(result, &registration.StorageType{Obj: new(edge_v20260601.ContextsWorkflowsVersion)})
+	result = append(result, &registration.StorageType{Obj: new(edge_v20260601.ContextsWorkflowsVersionsExecution)})
+	result = append(result, &registration.StorageType{Obj: new(edge_v20260601.Diagnostic)})
 	result = append(result, &registration.StorageType{Obj: new(edge_v20260601.Schema)})
 	result = append(result, &registration.StorageType{Obj: new(edge_v20260601.SchemaReference)})
 	result = append(result, &registration.StorageType{Obj: new(edge_v20260601.SchemasDynamicSchema)})
@@ -4600,6 +4610,10 @@ func getKnownStorageTypes() []*registration.StorageType {
 	result = append(result, &registration.StorageType{Obj: new(edge_v20260601.SchemasVersion)})
 	result = append(result, &registration.StorageType{Obj: new(edge_v20260601.SolutionTemplate)})
 	result = append(result, &registration.StorageType{Obj: new(edge_v20260601.SolutionTemplatesVersion)})
+	result = append(result, &registration.StorageType{Obj: new(edge_v20260601.Target)})
+	result = append(result, &registration.StorageType{Obj: new(edge_v20260601.TargetsSolution)})
+	result = append(result, &registration.StorageType{Obj: new(edge_v20260601.TargetsSolutionsInstance)})
+	result = append(result, &registration.StorageType{Obj: new(edge_v20260601.TargetsSolutionsVersion)})
 	result = append(result, &registration.StorageType{Obj: new(elastic_v20250601.Monitor)})
 	result = append(result, &registration.StorageType{Obj: new(elastic_v20250601.MonitorsMonitoredSubscription)})
 	result = append(result, &registration.StorageType{
@@ -9346,6 +9360,8 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(dynatrace_v20240424s.MonitorsTagRule)})
 	result = append(result, &registration.KnownType{Obj: new(edge_v20250601.Site)})
 	result = append(result, &registration.KnownType{Obj: new(edge_v20250601s.Site)})
+	result = append(result, &registration.KnownType{Obj: new(edge_v20260315.DisconnectedOperation)}, &registration.KnownType{Obj: new(edge_v20260315.DisconnectedOperationsHardwareSetting)})
+	result = append(result, &registration.KnownType{Obj: new(edge_v20260315s.DisconnectedOperation)}, &registration.KnownType{Obj: new(edge_v20260315s.DisconnectedOperationsHardwareSetting)})
 	result = append(
 		result,
 		&registration.KnownType{Obj: new(edge_v20260601.ConfigTemplate)},
@@ -9355,13 +9371,23 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(edge_v20260601.ConfigurationReference)},
 		&registration.KnownType{Obj: new(edge_v20260601.ConfigurationsDynamicConfiguration)},
 		&registration.KnownType{Obj: new(edge_v20260601.ConfigurationsDynamicConfigurationsVersion)},
+		&registration.KnownType{Obj: new(edge_v20260601.Context)},
+		&registration.KnownType{Obj: new(edge_v20260601.ContextsSiteReference)},
+		&registration.KnownType{Obj: new(edge_v20260601.ContextsWorkflow)},
+		&registration.KnownType{Obj: new(edge_v20260601.ContextsWorkflowsVersion)},
+		&registration.KnownType{Obj: new(edge_v20260601.ContextsWorkflowsVersionsExecution)},
+		&registration.KnownType{Obj: new(edge_v20260601.Diagnostic)},
 		&registration.KnownType{Obj: new(edge_v20260601.Schema)},
 		&registration.KnownType{Obj: new(edge_v20260601.SchemaReference)},
 		&registration.KnownType{Obj: new(edge_v20260601.SchemasDynamicSchema)},
 		&registration.KnownType{Obj: new(edge_v20260601.SchemasDynamicSchemasVersion)},
 		&registration.KnownType{Obj: new(edge_v20260601.SchemasVersion)},
 		&registration.KnownType{Obj: new(edge_v20260601.SolutionTemplate)},
-		&registration.KnownType{Obj: new(edge_v20260601.SolutionTemplatesVersion)})
+		&registration.KnownType{Obj: new(edge_v20260601.SolutionTemplatesVersion)},
+		&registration.KnownType{Obj: new(edge_v20260601.Target)},
+		&registration.KnownType{Obj: new(edge_v20260601.TargetsSolution)},
+		&registration.KnownType{Obj: new(edge_v20260601.TargetsSolutionsInstance)},
+		&registration.KnownType{Obj: new(edge_v20260601.TargetsSolutionsVersion)})
 	result = append(
 		result,
 		&registration.KnownType{Obj: new(edge_v20260601s.ConfigTemplate)},
@@ -9371,13 +9397,23 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(edge_v20260601s.ConfigurationReference)},
 		&registration.KnownType{Obj: new(edge_v20260601s.ConfigurationsDynamicConfiguration)},
 		&registration.KnownType{Obj: new(edge_v20260601s.ConfigurationsDynamicConfigurationsVersion)},
+		&registration.KnownType{Obj: new(edge_v20260601s.Context)},
+		&registration.KnownType{Obj: new(edge_v20260601s.ContextsSiteReference)},
+		&registration.KnownType{Obj: new(edge_v20260601s.ContextsWorkflow)},
+		&registration.KnownType{Obj: new(edge_v20260601s.ContextsWorkflowsVersion)},
+		&registration.KnownType{Obj: new(edge_v20260601s.ContextsWorkflowsVersionsExecution)},
+		&registration.KnownType{Obj: new(edge_v20260601s.Diagnostic)},
 		&registration.KnownType{Obj: new(edge_v20260601s.Schema)},
 		&registration.KnownType{Obj: new(edge_v20260601s.SchemaReference)},
 		&registration.KnownType{Obj: new(edge_v20260601s.SchemasDynamicSchema)},
 		&registration.KnownType{Obj: new(edge_v20260601s.SchemasDynamicSchemasVersion)},
 		&registration.KnownType{Obj: new(edge_v20260601s.SchemasVersion)},
 		&registration.KnownType{Obj: new(edge_v20260601s.SolutionTemplate)},
-		&registration.KnownType{Obj: new(edge_v20260601s.SolutionTemplatesVersion)})
+		&registration.KnownType{Obj: new(edge_v20260601s.SolutionTemplatesVersion)},
+		&registration.KnownType{Obj: new(edge_v20260601s.Target)},
+		&registration.KnownType{Obj: new(edge_v20260601s.TargetsSolution)},
+		&registration.KnownType{Obj: new(edge_v20260601s.TargetsSolutionsInstance)},
+		&registration.KnownType{Obj: new(edge_v20260601s.TargetsSolutionsVersion)})
 	result = append(
 		result,
 		&registration.KnownType{Obj: new(elastic_v20250601.Monitor)},
@@ -11069,6 +11105,8 @@ func createScheme() *runtime.Scheme {
 	_ = dynatrace_v20240424s.AddToScheme(scheme)
 	_ = edge_v20250601.AddToScheme(scheme)
 	_ = edge_v20250601s.AddToScheme(scheme)
+	_ = edge_v20260315.AddToScheme(scheme)
+	_ = edge_v20260315s.AddToScheme(scheme)
 	_ = edge_v20260601.AddToScheme(scheme)
 	_ = edge_v20260601s.AddToScheme(scheme)
 	_ = elastic_v20250601.AddToScheme(scheme)
@@ -11896,6 +11934,14 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &edge_customizations.ConfigurationReferenceExtension{})
 	result = append(result, &edge_customizations.ConfigurationsDynamicConfigurationExtension{})
 	result = append(result, &edge_customizations.ConfigurationsDynamicConfigurationsVersionExtension{})
+	result = append(result, &edge_customizations.ContextExtension{})
+	result = append(result, &edge_customizations.ContextsSiteReferenceExtension{})
+	result = append(result, &edge_customizations.ContextsWorkflowExtension{})
+	result = append(result, &edge_customizations.ContextsWorkflowsVersionExtension{})
+	result = append(result, &edge_customizations.ContextsWorkflowsVersionsExecutionExtension{})
+	result = append(result, &edge_customizations.DiagnosticExtension{})
+	result = append(result, &edge_customizations.DisconnectedOperationExtension{})
+	result = append(result, &edge_customizations.DisconnectedOperationsHardwareSettingExtension{})
 	result = append(result, &edge_customizations.SchemaExtension{})
 	result = append(result, &edge_customizations.SchemaReferenceExtension{})
 	result = append(result, &edge_customizations.SchemasDynamicSchemaExtension{})
@@ -11904,6 +11950,10 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &edge_customizations.SiteExtension{})
 	result = append(result, &edge_customizations.SolutionTemplateExtension{})
 	result = append(result, &edge_customizations.SolutionTemplatesVersionExtension{})
+	result = append(result, &edge_customizations.TargetExtension{})
+	result = append(result, &edge_customizations.TargetsSolutionExtension{})
+	result = append(result, &edge_customizations.TargetsSolutionsInstanceExtension{})
+	result = append(result, &edge_customizations.TargetsSolutionsVersionExtension{})
 	result = append(result, &elastic_customizations.MonitorExtension{})
 	result = append(result, &elastic_customizations.MonitorsMonitoredSubscriptionExtension{})
 	result = append(result, &elastic_customizations.MonitorsOpenAIIntegrationExtension{})
