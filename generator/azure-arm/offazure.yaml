@@ -1,0 +1,113 @@
+# Azure Migrate's discovery sites (Microsoft.OffAzure, 2023-06-06, the newest
+# stable version): sites for VMware, Hyper-V, physical servers and imported
+# inventories, with what each one discovers from. Azure Service Operator has none
+# of it (docs/plan.md f138). Owned by a resource group and our sites.
+typeFilters:
+  - action: include
+    group: offazure
+    version: v20230606
+    because: the newest stable version
+  - action: prune
+    group: offazure
+    because: every other version is left alone
+typeTransformers:
+  - group: offazure
+    version: v20230606
+    name: HypervHostProperties
+    property: ProvisioningState
+    remove: true
+    because: set by Azure; should be marked readOnly
+  - group: offazure
+    version: v20230606
+    name: HypervClusterProperties
+    property: ProvisioningState
+    remove: true
+    because: set by Azure; should be marked readOnly
+  - group: offazure
+    version: v20230606
+    name: VcenterProperties
+    property: ProvisioningState
+    remove: true
+    because: set by Azure; should be marked readOnly
+  - group: offazure
+    version: v20230606
+    name: SiteSpnProperties_STATUS
+    property: RawCertData
+    remove: true
+    because: may come with its key; not shown in the status
+groupModelConfiguration:
+  2023-06-06:
+    HypervSite:
+      $exportAs: HypervSite
+      $supportedFrom: v0.1.0
+    HypervSites_Cluster:
+      $exportAs: HypervSitesCluster
+      $supportedFrom: v0.1.0
+    HypervSites_Host:
+      $exportAs: HypervSitesHost
+      $supportedFrom: v0.1.0
+    ImportSite:
+      $exportAs: ImportSite
+      $supportedFrom: v0.1.0
+    MasterSite:
+      $exportAs: MasterSite
+      $supportedFrom: v0.1.0
+    MasterSites_PrivateEndpointConnection:
+      $exportAs: MasterSitesPrivateEndpointConnection
+      $supportedFrom: v0.1.0
+    MasterSites_SqlSite:
+      $exportAs: MasterSitesSqlSite
+      $supportedFrom: v0.1.0
+    MasterSites_SqlSites_DiscoverySiteDataSource:
+      $exportAs: MasterSitesSqlSitesDiscoverySiteDataSource
+      $supportedFrom: v0.1.0
+    MasterSites_WebAppSite:
+      $exportAs: MasterSitesWebAppSite
+      $supportedFrom: v0.1.0
+    MasterSites_WebAppSites_DiscoverySiteDataSource:
+      $exportAs: MasterSitesWebAppSitesDiscoverySiteDataSource
+      $supportedFrom: v0.1.0
+    ServerSite:
+      $exportAs: ServerSite
+      $supportedFrom: v0.1.0
+    VmwareSite:
+      $exportAs: VmwareSite
+      $supportedFrom: v0.1.0
+    VmwareSites_Vcenter:
+      $exportAs: VmwareSitesVcenter
+      $supportedFrom: v0.1.0
+    ImportSiteProperties:
+      DiscoverySolutionId:
+        $referenceType: arm # our MigrateProjectsSolution
+    SiteProperties:
+      DiscoverySolutionId:
+        $referenceType: arm # our MigrateProjectsSolution
+    SitesProperties:
+      DiscoverySolutionId:
+        $referenceType: arm # our MigrateProjectsSolution
+    MasterSiteProperties:
+      CustomerStorageAccountArmId:
+        $referenceType: arm # ASO's StorageAccount
+      Sites:
+        $referenceType: arm # our sites
+    SiteAgentProperties:
+      KeyVaultId:
+        $referenceType: arm # ASO's Vault
+    SiteSpnProperties:
+      RawCertData:
+        $importSecretMode: optional # a certificate, which may come with its key
+    SqlDiscoverySiteDataSourceProperties:
+      DiscoverySiteId:
+        $referenceType: arm # our site
+    DiscoverySiteDataSourceProperties:
+      DiscoverySiteId:
+        $referenceType: arm # our site
+    HypervHostProperties:
+      RunAsAccountId:
+        $referenceType: arm # a site's account
+    HypervClusterProperties:
+      RunAsAccountId:
+        $referenceType: arm # a site's account
+    VcenterProperties:
+      RunAsAccountId:
+        $referenceType: arm # a site's account

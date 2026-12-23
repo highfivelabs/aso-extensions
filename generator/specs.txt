@@ -177,3 +177,4 @@ specification/fist
 specification/manufacturingplatform
 specification/recommendationsservice
 specification/appcomplianceautomation
+specification/migrate
