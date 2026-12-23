@@ -1030,6 +1030,19 @@ func init() {
 			owner: func(c *conformanceContext) string { return c.add(c.in("Microsoft.AVS/privateClouds/cloud")) },
 		}
 	}
+	// Billing: owned by a billing account, or a part of one, that is not made by
+	// a PUT; given by ARM ID (f141).
+	for kind, owner := range map[string]string{
+		"BillingAccountsAssociatedTenant":                        "",
+		"BillingAccountsBillingProfile":                          "",
+		"BillingAccountsBillingRoleAssignment":                   "",
+		"BillingAccountsDepartmentsBillingRoleAssignment":        "/departments/department",
+		"BillingAccountsEnrollmentAccountsBillingRoleAssignment": "/enrollmentAccounts/enrollment",
+	} {
+		f["billing.azure.hfl.dev/"+kind] = conformanceFixture{owner: func(c *conformanceContext) string {
+			return c.add("/providers/Microsoft.Billing/billingAccounts/account" + owner)
+		}}
+	}
 	// Dev Center (f103).
 	for _, kind := range []string{"DevCentersCatalog", "ProjectsCatalog", "ProjectsPoolsSchedule"} {
 		f["devcenter.azure.hfl.dev/"+kind] = conformanceFixture{propertyTags: true}

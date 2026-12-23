@@ -2,6 +2,12 @@
 # has no kind, so the owner kind the generator names is served by nobody
 # (patches/azure-service-operator/0041, ASO_GENERATOR_ARMID_OWNERS; a CEL
 # rule). A scale set instance is made by its scale set, not declared
-# (docs/plan.md f98).
+# (docs/plan.md f98). A billing account, a department and an enrollment account
+# come from an agreement, not a PUT (f141).
 Microsoft.Compute/virtualMachineScaleSets/virtualMachines/runCommands
 Microsoft.Compute/virtualMachineScaleSets/virtualMachines/diagnosticRunCommands
+Microsoft.Billing/billingAccounts/associatedTenants
+Microsoft.Billing/billingAccounts/billingProfiles
+Microsoft.Billing/billingAccounts/billingRoleAssignments
+Microsoft.Billing/billingAccounts/departments/billingRoleAssignments
+Microsoft.Billing/billingAccounts/enrollmentAccounts/billingRoleAssignments
