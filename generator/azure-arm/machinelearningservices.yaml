@@ -24,6 +24,12 @@ typeFilters:
     because: every other version is left alone (ASO has the workspace, registry, computes and connections)
 typeTransformers:
   - group: machinelearningservices
+    version: v20200901preview
+    name: LabelClass;LabelClass_STATUS
+    property: Subclasses
+    remove: true
+    because: a label class holds classes again, which a CRD's schema cannot express; a project's labels are one level deep here (f166)
+  - group: machinelearningservices
     version: v20260901
     name: AccountKeyDatastoreCredentials_STATUS;CertificateDatastoreCredentials_STATUS;SasDatastoreCredentials_STATUS;ServicePrincipalDatastoreCredentials_STATUS
     property: Secrets
