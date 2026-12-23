@@ -159,3 +159,7 @@ specification/automanage
 specification/resourcegraph
 specification/labservices
 specification/mission
+specification/sphere
+specification/azuredatatransfer
+specification/connectedcache
+specification/relationships

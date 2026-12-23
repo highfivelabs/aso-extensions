@@ -1,0 +1,55 @@
+# Azure Sphere (Microsoft.AzureSphere, 2024-04-01, the newest stable version): a
+# catalog with its images, products, device groups, deployments and devices.
+# Azure Service Operator has none of it (docs/plan.md f129). Owned by a resource
+# group and our Catalog and what is under it. Microsoft retires the service on
+# 2031-07-31.
+typeFilters:
+  - action: include
+    group: azuresphere
+    version: v20240401
+    because: the newest stable version
+  - action: prune
+    group: azuresphere
+    because: every other version is left alone
+typeTransformers:
+  - group: azuresphere
+    version: v20240401
+    name: ImageProperties_STATUS
+    property: Image
+    remove: true
+    because: the image itself in base64, or a link to it that may carry a token
+  - group: azuresphere
+    version: v20240401
+    name: ImageProperties_STATUS
+    property: Uri
+    remove: true
+    because: a link to the image that may carry a token
+groupModelConfiguration:
+  2024-04-01:
+    Catalog:
+      $exportAs: Catalog
+      $supportedFrom: v0.1.0
+    Catalogs_Image:
+      $exportAs: CatalogsImage
+      $supportedFrom: v0.1.0
+    Catalogs_Product:
+      $exportAs: CatalogsProduct
+      $supportedFrom: v0.1.0
+    Catalogs_Products_DeviceGroup:
+      $exportAs: CatalogsProductsDeviceGroup
+      $supportedFrom: v0.1.0
+    Catalogs_Products_DeviceGroups_Deployment:
+      $exportAs: CatalogsProductsDeviceGroupsDeployment
+      $supportedFrom: v0.1.0
+    Catalogs_Products_DeviceGroups_Device:
+      $exportAs: CatalogsProductsDeviceGroupsDevice
+      $supportedFrom: v0.1.0
+    ImageProperties:
+      ImageId:
+        $referenceType: simple # the image's own ID, not an ARM ID
+    DeploymentProperties:
+      DeploymentId:
+        $referenceType: simple # the deployment's own ID, not an ARM ID
+    DeviceProperties:
+      DeviceId:
+        $referenceType: simple # the device's own ID, not an ARM ID

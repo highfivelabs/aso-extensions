@@ -1,0 +1,73 @@
+# Azure Data Transfer (Microsoft.AzureDataTransfer, 2025-05-21, the newest stable
+# version): connections between clouds, their flows, and pipelines. Azure Service
+# Operator has none of it (docs/plan.md f129). Owned by a resource group and our
+# Connection.
+typeFilters:
+  - action: include
+    group: azuredatatransfer
+    version: v20250521
+    because: the newest stable version
+  - action: prune
+    group: azuredatatransfer
+    because: every other version is left alone
+typeTransformers:
+  - group: azuredatatransfer
+    version: v20250521
+    name: ConnectionProperties_STATUS
+    property: Pin
+    remove: true
+    because: a credential; not shown in the status
+  - group: azuredatatransfer
+    version: v20250521
+    name: FlowProperties_STATUS
+    property: Passphrase
+    remove: true
+    because: a credential; not shown in the status
+  - group: azuredatatransfer
+    version: v20250521
+    name: Schema_STATUS
+    property: SchemaUri
+    remove: true
+    because: a link with a SAS token; not shown in the status
+groupModelConfiguration:
+  2025-05-21:
+    Connection:
+      $exportAs: Connection
+      $supportedFrom: v0.1.0
+    Connections_Flow:
+      $exportAs: ConnectionsFlow
+      $supportedFrom: v0.1.0
+    Pipeline:
+      $exportAs: Pipeline
+      $supportedFrom: v0.1.0
+    ConnectionProperties:
+      RequirementId:
+        $referenceType: simple # a requirement's number
+      RemoteSubscriptionId:
+        $referenceType: simple # a subscription in the other cloud
+      Pin:
+        $importSecretMode: required # the PIN that links two requests
+    FlowProperties:
+      KeyVaultUri:
+        $importSecretMode: never # the URI of a Key Vault secret, not the secret
+      CustomerManagedKeyVaultUri:
+        $importSecretMode: never # the URI of a key in Key Vault, not the key
+      StreamId:
+        $referenceType: simple # a stream's name
+      Passphrase:
+        $importSecretMode: optional # the passphrase of a stream
+    Schema:
+      Id:
+        $referenceType: simple # the schema's own ID
+      ConnectionId:
+        $referenceType: simple # the connection's ID in the service, not an ARM ID
+      SchemaUri:
+        $importSecretMode: required # a link with a SAS token
+    SelectedResource:
+      Id:
+        $referenceType: arm # our Connection
+    ApiFlowOptions:
+      SenderClientId:
+        $referenceType: simple # a managed identity's client ID
+      RemoteCallingModeClientId:
+        $referenceType: simple # a Microsoft Entra application ID
