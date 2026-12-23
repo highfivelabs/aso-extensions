@@ -127,3 +127,5 @@ specification/oracle
 specification/hybridcompute
 specification/hybridconnectivity
 specification/scvmm
+specification/azurestackhci
+specification/hybridaks
