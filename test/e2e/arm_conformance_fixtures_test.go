@@ -1102,6 +1102,10 @@ func init() {
 	f["azurestackhci.azure.hfl.dev/EdgeDevice"] = conformanceFixture{spec: func(*conformanceContext) map[string]any {
 		return map[string]any{"hciEdgeDevice": map[string]any{"kind": "HCI"}}
 	}}
+	// A storage class is one of five kinds; this is an NFS share (f121).
+	f["kubernetesruntime.azure.hfl.dev/StorageClass"] = conformanceFixture{spec: func(*conformanceContext) map[string]any {
+		return map[string]any{"typeProperties": map[string]any{"nfs": map[string]any{"type": "NFS", "server": "10.0.0.4", "share": "/files"}}}
+	}}
 	for k, v := range f {
 		conformanceFixtures[k] = v
 	}
