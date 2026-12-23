@@ -116,7 +116,7 @@ groupModelConfiguration:
     PrivateLinkConfigurationProperties:
       GroupId:
         $referenceType: simple # a name such as gateway
-    Extension:
+    Clusters_Extension_Spec: # its PUT takes these itself
       PrimaryKey:
         $importSecretMode: required # the workspace's key
       WorkspaceId:
