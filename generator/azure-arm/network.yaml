@@ -135,6 +135,9 @@ groupModelConfiguration:
     Subnet_VirtualNetworkAppliance_SubResourceEmbedded:
       Id:
         $referenceType: arm # the subnet the appliance is in (ASO's VirtualNetworksSubnet, or an ARM ID)
+    Subnet_ServiceGateway_SubResourceEmbedded:
+      Id:
+        $referenceType: arm # a subnet the gateway routes for (ASO's VirtualNetworksSubnet, or an ARM ID)
     VirtualNetwork_ServiceGateway_SubResourceEmbedded:
       Id:
         $referenceType: arm # the virtual network the gateway serves (ASO's VirtualNetwork, or an ARM ID)
