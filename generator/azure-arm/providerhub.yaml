@@ -69,7 +69,7 @@ groupModelConfiguration:
     ProviderRegistrations_ResourcetypeRegistrations_Endpoint:
       $exportAs: ProviderRegistrationsResourcetypeRegistrationsEndpoint
       $supportedFrom: v0.1.0
-    ProviderRegistrations_ResourcetypeRegistrations_Sku:
+    ProviderRegistrations_ResourcetypeRegistrations_Skus:
       $exportAs: ProviderRegistrationsResourcetypeRegistrationsSku
       $supportedFrom: v0.1.0
     ProviderRegistrations_ResourcetypeRegistrations_ResourcetypeRegistration:
@@ -78,19 +78,19 @@ groupModelConfiguration:
     ProviderRegistrations_ResourcetypeRegistrations_ResourcetypeRegistrations_Endpoint:
       $exportAs: ProviderRegistrationsNestedResourcetypesEndpoint
       $supportedFrom: v0.1.0
-    ProviderRegistrations_ResourcetypeRegistrations_ResourcetypeRegistrations_Sku:
+    ProviderRegistrations_ResourcetypeRegistrations_ResourcetypeRegistrations_Skus:
       $exportAs: ProviderRegistrationsNestedResourcetypesSku
       $supportedFrom: v0.1.0
     ProviderRegistrations_ResourcetypeRegistrations_ResourcetypeRegistrations_ResourcetypeRegistrations_Endpoint:
       $exportAs: ProviderRegistrationsNestedResourcetypesSecondEndpoint
       $supportedFrom: v0.1.0
-    ProviderRegistrations_ResourcetypeRegistrations_ResourcetypeRegistrations_ResourcetypeRegistrations_Sku:
+    ProviderRegistrations_ResourcetypeRegistrations_ResourcetypeRegistrations_ResourcetypeRegistrations_Skus:
       $exportAs: ProviderRegistrationsNestedResourcetypesSecondSku
       $supportedFrom: v0.1.0
     ProviderRegistrations_ResourcetypeRegistrations_ResourcetypeRegistrations_ResourcetypeRegistrations_ResourcetypeRegistrations_Endpoint:
       $exportAs: ProviderRegistrationsNestedResourcetypesThirdEndpoint
       $supportedFrom: v0.1.0
-    ProviderRegistrations_ResourcetypeRegistrations_ResourcetypeRegistrations_ResourcetypeRegistrations_ResourcetypeRegistrations_Sku:
+    ProviderRegistrations_ResourcetypeRegistrations_ResourcetypeRegistrations_ResourcetypeRegistrations_ResourcetypeRegistrations_Skus:
       $exportAs: ProviderRegistrationsNestedResourcetypesThirdSku
       $supportedFrom: v0.1.0
     ProviderMonitorSetting:
