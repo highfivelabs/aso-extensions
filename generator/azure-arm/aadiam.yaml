@@ -35,6 +35,6 @@ groupModelConfiguration:
     PrivateLinkForAzureAd:
       $exportAs: PrivateLinkForAzureAd
       $supportedFrom: v0.1.0
-    PrivateLinkForAzureAds_PrivateEndpointConnection:
+    PrivateLinkForAzureAd_PrivateEndpointConnection:
       $exportAs: PrivateLinkForAzureAdPrivateEndpointConnection
       $supportedFrom: v0.1.0
