@@ -1213,6 +1213,9 @@ func init() {
 	} {
 		f[kind] = conformanceFixture{owner: func(c *conformanceContext) string { return c.add(c.in(owner)) }}
 	}
+	// Network leftovers (f150).
+	f["network.azure.hfl.dev/VpnGatewaysVpnConnectionsLinkSharedKey"] = inPath(map[string]any{"linkConnectionName": "link"})
+	f["sql.azure.hfl.dev/ManagedInstancesDroppedDatabasesShortTermRetentionPolicy"] = inPath(map[string]any{"restorableDroppedDatabaseId": "orders,133000000000000000"})
 	relay := conformanceFixture{spec: func(*conformanceContext) map[string]any { return map[string]any{"serviceBusNamespace": "relay"} }}
 	f["web.azure.hfl.dev/SitesHybridConnectionNamespacesRelay"] = relay
 	f["web.azure.hfl.dev/SitesSlotsHybridConnectionNamespacesRelay"] = relay

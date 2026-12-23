@@ -1,0 +1,52 @@
+# Azure Front Door (classic) with its rules engines, and Internet Analyzer
+# (Microsoft.Network, specification/frontdoor, 2026-04-01, the newest stable
+# version). A group of its own, for these share a provider with the network group.
+# Azure Service Operator has the web application firewall policy of this
+# specification and none of these (docs/plan.md f150). Microsoft retires Front
+# Door (classic) on 2027-03-31.
+typeFilters:
+  - action: include
+    group: frontdoor
+    version: v20260401
+    because: the newest stable version
+  - action: prune
+    group: frontdoor
+    because: every other version is left alone
+typeTransformers:
+  - group: frontdoor
+    version: v20260401
+    name: BackendPool;FrontendEndpoint;HealthProbeSettingsModel;LoadBalancingSettingsModel;RoutingRule
+    property: Id
+    remove: true
+    because: a part's own ARM ID, which Azure makes from its name
+groupModelConfiguration:
+  2026-04-01:
+    FrontDoor:
+      $exportAs: FrontDoor
+      $supportedFrom: v0.1.0
+    FrontDoors_RulesEngine:
+      $exportAs: FrontDoorsRulesEngine
+      $supportedFrom: v0.1.0
+    NetworkExperimentProfile:
+      $exportAs: NetworkExperimentProfile
+      $supportedFrom: v0.1.0
+    NetworkExperimentProfiles_Experiment:
+      $exportAs: NetworkExperimentProfilesExperiment
+      $supportedFrom: v0.1.0
+    SubResource:
+      Id:
+        $referenceType: arm # a part of the same Front Door, by its ARM ID
+    Backend:
+      PrivateLinkResourceId:
+        $referenceType: arm # the resource behind a private link
+      PrivateLinkLocation:
+        $referenceType: simple # a region
+    FrontendEndpointUpdateParametersWebApplicationFirewallPolicyLink:
+      Id:
+        $referenceType: arm # ASO's WebApplicationFirewallPolicy
+    RoutingRuleUpdateParametersWebApplicationFirewallPolicyLink:
+      Id:
+        $referenceType: arm # ASO's WebApplicationFirewallPolicy
+    KeyVaultCertificateSourceParametersVault:
+      Id:
+        $referenceType: arm # the key vault

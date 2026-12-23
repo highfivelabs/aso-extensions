@@ -6,8 +6,7 @@
 # (approved or rejected) and its geo-disaster recovery alias (the pairing with
 # a namespace in another region). Owned by ASO's Namespace. Not exported: the
 # 2018-01-01-preview IP filter and virtual network rules (replaced by the rule
-# set) and migration configurations (a PUT starts a Standard to Premium
-# migration).
+# set).
 typeFilters:
   - action: include
     group: servicebus
@@ -43,3 +42,10 @@ groupModelConfiguration:
     ArmDisasterRecoveryProperties:
       PartnerNamespace:
         $referenceType: arm # the paired namespace in another region (ASO's Namespace, or an ARM ID)
+    # A move of a standard namespace to a premium one (f150).
+    Namespaces_MigrationConfiguration:
+      $exportAs: NamespacesMigrationConfiguration
+      $supportedFrom: v0.1.0
+    MigrationConfigProperties_Properties:
+      TargetNamespace:
+        $referenceType: arm # the premium namespace

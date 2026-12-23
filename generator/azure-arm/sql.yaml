@@ -330,3 +330,14 @@ groupModelConfiguration:
     ServerInfo:
       ServerId:
         $referenceType: arm # a managed instance of the group
+    # The kind of a link to a replica, which the replica makes (f150).
+    Servers_Databases_ReplicationLink:
+      $exportAs: ServersDatabasesReplicationLink
+      $supportedFrom: v0.1.0
+    ManagedInstances_RestorableDroppedDatabases_BackupShortTermRetentionPolicy:
+      $exportAs: ManagedInstancesDroppedDatabasesShortTermRetentionPolicy
+      $supportedFrom: v0.1.0
+      $operatorSpecProperties:
+        - name: RestorableDroppedDatabaseId
+          type: string
+          description: 'The dropped database in the ARM ID; required, and fixed once set. <br> +kubebuilder:validation:MinLength=1 <br> +kubebuilder:validation:Pattern="^[^/?#%]+$"'

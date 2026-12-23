@@ -896,8 +896,9 @@ var fixedParents = regexp.MustCompile(`(?i)^(.+)/providers/(Microsoft\.SecurityI
 // endpoint, the Relay namespace of an app's hybrid connection, a labelled SQL
 // column, a vulnerability assessment's rule, a group quota's resource provider,
 // a vault's backup fabric, a replication fabric's storage classification and an
-// API Management notification.
-var fixedChildParents = regexp.MustCompile(`(?i)^(.+/(?:iothubs|groupquotas|vaults|replicationfabrics|service|workspaces)/[^/]+|.+/providers/microsoft\.web/sites/[^/]+(?:/slots/[^/]+)?|.+/(?:databases|sqlpools)/[^/]+(?:/vulnerabilityassessments/[^/]+)?)/(?:eventhubendpoints/events|resourceproviders/[^/]+|backupfabrics/azure|replicationstorageclassifications/[^/]+|notifications/[^/]+|hybridconnectionnamespaces/[^/]+|schemas/[^/]+/tables/[^/]+/columns/[^/]+|sqlvulnerabilityassessments/default|rules/[^/]+)$`)
+// API Management notification, a VPN connection's link and a managed instance's
+// dropped database.
+var fixedChildParents = regexp.MustCompile(`(?i)^(.+/(?:iothubs|groupquotas|vaults|replicationfabrics|service|workspaces|vpnconnections|managedinstances)/[^/]+|.+/providers/microsoft\.web/sites/[^/]+(?:/slots/[^/]+)?|.+/(?:databases|sqlpools)/[^/]+(?:/vulnerabilityassessments/[^/]+)?)/(?:eventhubendpoints/events|resourceproviders/[^/]+|backupfabrics/azure|replicationstorageclassifications/[^/]+|notifications/[^/]+|vpnlinkconnections/[^/]+|restorabledroppeddatabases/[^/]+|hybridconnectionnamespaces/[^/]+|schemas/[^/]+/tables/[^/]+/columns/[^/]+|sqlvulnerabilityassessments/default|rules/[^/]+)$`)
 
 // isFixedParent is whether scope is a fixed pair under a scope that exists.
 func (a *ARM) isFixedParent(scope string) bool {

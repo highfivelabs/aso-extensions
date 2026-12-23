@@ -182,6 +182,7 @@ imports:
   baremetalinfrastructure: azure-arm/baremetalinfrastructure.yaml
   securityandcompliance: azure-arm/securityandcompliance.yaml
   billing: azure-arm/billing.yaml
+  frontdoor: azure-arm/frontdoor.yaml
   search: azure-arm/search.yaml
   communication: azure-arm/communication.yaml
   databasewatcher: azure-arm/databasewatcher.yaml
@@ -271,6 +272,11 @@ status:
       # a group of its own (azure-arm/azurestackhcivm.yaml)
       basePath: 'azurestackhci/resource-manager/Microsoft.AzureStackHCI/StackHCIVM',
       namespace: 'Microsoft.AzureStackHCIVM'
+    },
+    {
+      # a group of its own (azure-arm/frontdoor.yaml)
+      basePath: 'frontdoor/resource-manager',
+      namespace: 'Microsoft.FrontDoor'
     },
     {
       # a group of its own (azure-arm/edgeactions.yaml)

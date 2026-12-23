@@ -51,3 +51,5 @@ service/notifications={operatorSpec.notificationName}/recipientEmails
 service/notifications={operatorSpec.notificationName}/recipientUsers
 service/workspaces/notifications={operatorSpec.notificationName}/recipientEmails
 service/workspaces/notifications={operatorSpec.notificationName}/recipientUsers
+vpnGateways/vpnConnections/vpnLinkConnections={operatorSpec.linkConnectionName}/sharedKeys
+managedInstances/restorableDroppedDatabases={operatorSpec.restorableDroppedDatabaseId}/backupShortTermRetentionPolicies

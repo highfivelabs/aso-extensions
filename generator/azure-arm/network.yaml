@@ -692,7 +692,88 @@ groupModelConfiguration:
     ConnectionMonitorDestination:
       ResourceId:
         $referenceType: arm # the destination resource of a v1 connection monitor (autolabel, reviewed)
+    # The last of the network kinds (docs/plan.md f150): answers to private endpoint
+    # connections, a provider's side of an ExpressRoute circuit with its peerings, a
+    # Microsoft service's tag, a virtual network appliance's capabilities, and who
+    # gets which addresses on a point-to-site VPN. A cross connection has no DELETE:
+    # detach-on-delete.
+    ApplicationGateways_PrivateEndpointConnection:
+      $exportAs: ApplicationGatewaysPrivateEndpointConnection
+      $supportedFrom: v0.1.0
+    PrivateLinkServices_PrivateEndpointConnection:
+      $exportAs: PrivateLinkServicesPrivateEndpointConnection
+      $supportedFrom: v0.1.0
+    ExpressRouteCrossConnection:
+      $exportAs: ExpressRouteCrossConnection
+      $supportedFrom: v0.1.0
+    ExpressRouteCrossConnections_Peering:
+      $exportAs: ExpressRouteCrossConnectionsPeering
+      $supportedFrom: v0.1.0
+    FirstPartyServiceTag:
+      $exportAs: FirstPartyServiceTag
+      $supportedFrom: v0.1.0
+    VirtualNetworkAppliances_Capability:
+      $exportAs: VirtualNetworkAppliancesCapability
+      $supportedFrom: v0.1.0
+    VpnServerConfigurations_ConfigurationPolicyGroup:
+      $exportAs: VpnServerConfigurationsConfigurationPolicyGroup
+      $supportedFrom: v0.1.0
+    ExpressRouteCrossConnectionPeering:
+      Id:
+        $referenceType: simple # a peering's own ID, in the cross connection's ARM payload only (copied from Azure by its extension)
+    ExpressRouteCrossConnectionPeeringProperties:
+      SharedKey:
+        $importSecretMode: required # the BGP session's MD5 key
+    ExpressRouteCircuitReference:
+      Id:
+        $referenceType: arm # the circuit
+    VpnGateways_VpnConnections_VpnLinkConnections_SharedKey:
+      $exportAs: VpnGatewaysVpnConnectionsLinkSharedKey
+      $supportedFrom: v0.1.0
+      $operatorSpecProperties:
+        - name: LinkConnectionName
+          type: string
+          description: 'The link connection in the ARM ID; required, and fixed once set. <br> +kubebuilder:validation:MinLength=1 <br> +kubebuilder:validation:Pattern="^[^/?#%]+$"'
+    ExpressRouteCrossConnectionProperties:
+      Peerings:
+        $resourceLifecycleOwnedByParent: ExpressRouteCrossConnection # kept on its PUT by its extension, as a circuit keeps its own
+    # Polymorphic: the resource's own body has one property per variant below,
+    # exactly one set.
+    Nat64Capability:
+      $resourceEmbeddedInParent: VirtualNetworkAppliances_Capability
+    Nat64Capability_STATUS:
+      $resourceEmbeddedInParent: VirtualNetworkAppliances_Capability
+    PLGatewayCapability:
+      $resourceEmbeddedInParent: VirtualNetworkAppliances_Capability
+    PLGatewayCapability_STATUS:
+      $resourceEmbeddedInParent: VirtualNetworkAppliances_Capability
+    PLGatewayFastpathCapability:
+      $resourceEmbeddedInParent: VirtualNetworkAppliances_Capability
+    PLGatewayFastpathCapability_STATUS:
+      $resourceEmbeddedInParent: VirtualNetworkAppliances_Capability
+    PLIPForwardersCapability:
+      $resourceEmbeddedInParent: VirtualNetworkAppliances_Capability
+    PLIPForwardersCapability_STATUS:
+      $resourceEmbeddedInParent: VirtualNetworkAppliances_Capability
 typeTransformers:
+  - group: network
+    version: v20260301
+    name: ExpressRouteCrossConnectionPeeringProperties_STATUS
+    property: SharedKey
+    remove: true
+    because: a credential; not shown in the status
+  - group: network
+    version: v20260301
+    name: ApplicationGateways_PrivateEndpointConnection_Spec;VpnServerConfigurations_ConfigurationPolicyGroup_Spec;ExpressRouteCrossConnections_Peering_Spec;ExpressRouteCrossConnection_Spec
+    property: Id
+    remove: true
+    because: the resource's own ARM ID, which Azure sets
+  - group: network
+    version: v20260301
+    name: SharedKeyProperties_STATUS
+    property: SharedKey
+    remove: true
+    because: a credential; not shown in the status
   - group: network
     version: v20180501
     name: DnsZones_SOA_Spec
