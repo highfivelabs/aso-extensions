@@ -7,3 +7,10 @@
 # the /{scope} path, which reaches a management group and the tenant too.
 /providers/Microsoft.Management/managementGroups/{groupId}/providers/Microsoft.Resources/deployments/{deploymentName}
 /providers/Microsoft.Resources/deployments/{deploymentName}
+#
+# Machine configuration assignments (docs/plan.md f115): the path under a
+# VMware virtual machine gives the name a pattern that the three under a
+# virtual machine, a scale set and an Arc machine do not have, which the
+# generator refuses too. The kind keeps the /{scope} path, which reaches any
+# resource.
+/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ConnectedVMwarevSphere/virtualmachines/{vmName}/providers/Microsoft.GuestConfiguration/guestConfigurationAssignments/{guestConfigurationAssignmentName}
