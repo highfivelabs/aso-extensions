@@ -208,7 +208,7 @@ Generated: every resource of the two categories, by the order of the services in
 | platform-foundation | 18 | 246 | 3,147 | 47.3% | 43.5% | 9.2% |
 | security-adjacent | 7 | 93 | 999 | 9.0% | 83.8% | 7.2% |
 | application | 35 | 823 | 9,670 | 38.3% | 39.7% | 21.9% |
-| other | 230 | 1,262 | 18,773 | 0.6% | 41.4% | 58.0% |
+| other | 230 | 1,262 | 18,773 | 0.6% | 43.3% | 56.1% |
 
 ### platform-foundation: 246 resources (18 with no kind, 81 partly covered, 147 covered)
 
@@ -597,10 +597,10 @@ built or not and why: `docs/plan.md` f90 and f91 (2026-11-28).
 | 19 | `Microsoft.AppPlatform/Spring/gateways/domains` | 3 | `azurerm_spring_cloud_gateway_custom_domain` | 0 | true | 1 |
 | 20 | `Microsoft.AppPlatform/Spring` | 3 | `azurerm_spring_cloud_service` | 0 | true | 1 |
 | 21 | `Microsoft.CustomProviders/resourceProviders` | 3 | `azurerm_custom_provider` | 0 | true | 1 |
-| 22 | `Microsoft.FluidRelay/fluidRelayServers` | 3 | `azurerm_fluid_relay_server` | 0 | true | 1 |
-| 23 | `Microsoft.HealthcareApis/services` | 3 | `azurerm_healthcare_service` | 0 | true | 1 |
-| 24 | `Microsoft.Search/searchServices/sharedPrivateLinkResources` | 3 | `azurerm_search_shared_private_link_service` | 0 | true | 1 |
-| 25 | `Microsoft.StreamAnalytics/streamingjobs/inputs` | 3 | `azurerm_stream_analytics_reference_input_blob` | 0 | true | 1 |
+| 22 | `Microsoft.HealthcareApis/services` | 3 | `azurerm_healthcare_service` | 0 | true | 1 |
+| 23 | `Microsoft.Search/searchServices/sharedPrivateLinkResources` | 3 | `azurerm_search_shared_private_link_service` | 0 | true | 1 |
+| 24 | `Microsoft.StreamAnalytics/streamingjobs/inputs` | 3 | `azurerm_stream_analytics_reference_input_blob` | 0 | true | 1 |
+| 25 | `Microsoft.StreamAnalytics/streamingjobs/inputs` | 3 | `azurerm_stream_analytics_reference_input_mssql` | 0 | true | 1 |
 
-44 in all: [`upjet-gaps.csv`](upjet-gaps.csv).
+43 in all: [`upjet-gaps.csv`](upjet-gaps.csv).
 <!-- upjet-gaps:end -->

@@ -1,0 +1,29 @@
+| Type Definitions in package "fluidrelay"                                            | v20220601 |
+|-------------------------------------------------------------------------------------|-----------|
+| APIVersion                                                                          | v20220601 |
+| CustomerManagedKeyEncryptionProperties                                              | v20220601 |
+| CustomerManagedKeyEncryptionProperties_KeyEncryptionKeyIdentity                     | v20220601 |
+| CustomerManagedKeyEncryptionProperties_KeyEncryptionKeyIdentity_IdentityType        | v20220601 |
+| CustomerManagedKeyEncryptionProperties_KeyEncryptionKeyIdentity_IdentityType_STATUS | v20220601 |
+| CustomerManagedKeyEncryptionProperties_KeyEncryptionKeyIdentity_STATUS              | v20220601 |
+| CustomerManagedKeyEncryptionProperties_STATUS                                       | v20220601 |
+| EncryptionProperties                                                                | v20220601 |
+| EncryptionProperties_STATUS                                                         | v20220601 |
+| FluidRelayEndpoints_STATUS                                                          | v20220601 |
+| FluidRelayServer                                                                    | v20220601 |
+| FluidRelayServerProperties                                                          | v20220601 |
+| FluidRelayServerProperties_ProvisioningState_STATUS                                 | v20220601 |
+| FluidRelayServerProperties_STATUS                                                   | v20220601 |
+| FluidRelayServerProperties_Storagesku                                               | v20220601 |
+| FluidRelayServerProperties_Storagesku_STATUS                                        | v20220601 |
+| FluidRelayServer_STATUS                                                             | v20220601 |
+| FluidRelayServer_Spec                                                               | v20220601 |
+| Identity                                                                            | v20220601 |
+| Identity_STATUS                                                                     | v20220601 |
+| Identity_Type                                                                       | v20220601 |
+| Identity_Type_STATUS                                                                | v20220601 |
+| Identity_UserAssignedIdentities_STATUS                                              | v20220601 |
+| SystemData_CreatedByType_STATUS                                                     | v20220601 |
+| SystemData_LastModifiedByType_STATUS                                                | v20220601 |
+| SystemData_STATUS                                                                   | v20220601 |
+| UserAssignedIdentityDetails                                                         | v20220601 |

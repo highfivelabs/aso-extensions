@@ -1,0 +1,35 @@
+| Type Definitions in package "devhub"         | v20230801 |
+|----------------------------------------------|-----------|
+| ACR                                          | v20230801 |
+| ACR_STATUS                                   | v20230801 |
+| APIVersion                                   | v20230801 |
+| ArtifactGenerationProperties                 | v20230801 |
+| ArtifactGenerationProperties_STATUS          | v20230801 |
+| AuthorizationStatus_STATUS                   | v20230801 |
+| DeploymentProperties                         | v20230801 |
+| DeploymentProperties_STATUS                  | v20230801 |
+| DockerfileGenerationMode                     | v20230801 |
+| DockerfileGenerationMode_STATUS              | v20230801 |
+| GenerationLanguage                           | v20230801 |
+| GenerationLanguage_STATUS                    | v20230801 |
+| GenerationManifestType                       | v20230801 |
+| GenerationManifestType_STATUS                | v20230801 |
+| GitHubWorkflowProfile                        | v20230801 |
+| GitHubWorkflowProfile_OidcCredentials        | v20230801 |
+| GitHubWorkflowProfile_OidcCredentials_STATUS | v20230801 |
+| GitHubWorkflowProfile_STATUS                 | v20230801 |
+| ManifestGenerationMode                       | v20230801 |
+| ManifestGenerationMode_STATUS                | v20230801 |
+| ManifestType                                 | v20230801 |
+| ManifestType_STATUS                          | v20230801 |
+| PullRequestStatus_STATUS                     | v20230801 |
+| SystemData_CreatedByType_STATUS              | v20230801 |
+| SystemData_LastModifiedByType_STATUS         | v20230801 |
+| SystemData_STATUS                            | v20230801 |
+| Workflow                                     | v20230801 |
+| WorkflowProperties                           | v20230801 |
+| WorkflowProperties_STATUS                    | v20230801 |
+| WorkflowRunStatus_STATUS                     | v20230801 |
+| WorkflowRun_STATUS                           | v20230801 |
+| Workflow_STATUS                              | v20230801 |
+| Workflow_Spec                                | v20230801 |

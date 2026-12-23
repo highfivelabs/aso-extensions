@@ -30,7 +30,9 @@ rules:
   - azuresphere.azure.hfl.dev
   - azurestackhci.azure.hfl.dev
   - azurestackhcivm.azure.hfl.dev
+  - baremetalinfrastructure.azure.hfl.dev
   - batch.azure.hfl.dev
+  - billingbenefits.azure.hfl.dev
   - botservice.azure.hfl.dev
   - cache.azure.hfl.dev
   - cdn.azure.hfl.dev
@@ -53,6 +55,7 @@ rules:
   - containerservice.azure.hfl.dev
   - costmanagement.azure.hfl.dev
   - dashboard.azure.hfl.dev
+  - databox.azure.hfl.dev
   - databoxedge.azure.hfl.dev
   - databricks.azure.hfl.dev
   - datadog.azure.hfl.dev
@@ -67,6 +70,7 @@ rules:
   - dell.azure.hfl.dev
   - desktopvirtualization.azure.hfl.dev
   - devcenter.azure.hfl.dev
+  - devhub.azure.hfl.dev
   - deviceregistry.azure.hfl.dev
   - devices.azure.hfl.dev
   - deviceupdate.azure.hfl.dev
@@ -87,6 +91,7 @@ rules:
   - extendedlocation.azure.hfl.dev
   - fabric.azure.hfl.dev
   - fileshares.azure.hfl.dev
+  - fluidrelay.azure.hfl.dev
   - github.azure.hfl.dev
   - graphservices.azure.hfl.dev
   - guestconfiguration.azure.hfl.dev
@@ -98,6 +103,7 @@ rules:
   - hybridconnectivity.azure.hfl.dev
   - hybridcontainerservice.azure.hfl.dev
   - hybridnetwork.azure.hfl.dev
+  - importexport.azure.hfl.dev
   - informatica.azure.hfl.dev
   - insights.azure.hfl.dev
   - iotcentral.azure.hfl.dev
@@ -120,6 +126,7 @@ rules:
   - management.azure.hfl.dev
   - manufacturingplatform.azure.hfl.dev
   - maps.azure.hfl.dev
+  - marketplace.azure.hfl.dev
   - migrate.azure.hfl.dev
   - mission.azure.hfl.dev
   - mongodb.azure.hfl.dev
@@ -202,7 +209,9 @@ rules:
   - azuresphere.azure.hfl.dev
   - azurestackhci.azure.hfl.dev
   - azurestackhcivm.azure.hfl.dev
+  - baremetalinfrastructure.azure.hfl.dev
   - batch.azure.hfl.dev
+  - billingbenefits.azure.hfl.dev
   - botservice.azure.hfl.dev
   - cache.azure.hfl.dev
   - cdn.azure.hfl.dev
@@ -225,6 +234,7 @@ rules:
   - containerservice.azure.hfl.dev
   - costmanagement.azure.hfl.dev
   - dashboard.azure.hfl.dev
+  - databox.azure.hfl.dev
   - databoxedge.azure.hfl.dev
   - databricks.azure.hfl.dev
   - datadog.azure.hfl.dev
@@ -239,6 +249,7 @@ rules:
   - dell.azure.hfl.dev
   - desktopvirtualization.azure.hfl.dev
   - devcenter.azure.hfl.dev
+  - devhub.azure.hfl.dev
   - deviceregistry.azure.hfl.dev
   - devices.azure.hfl.dev
   - deviceupdate.azure.hfl.dev
@@ -259,6 +270,7 @@ rules:
   - extendedlocation.azure.hfl.dev
   - fabric.azure.hfl.dev
   - fileshares.azure.hfl.dev
+  - fluidrelay.azure.hfl.dev
   - github.azure.hfl.dev
   - graphservices.azure.hfl.dev
   - guestconfiguration.azure.hfl.dev
@@ -270,6 +282,7 @@ rules:
   - hybridconnectivity.azure.hfl.dev
   - hybridcontainerservice.azure.hfl.dev
   - hybridnetwork.azure.hfl.dev
+  - importexport.azure.hfl.dev
   - informatica.azure.hfl.dev
   - insights.azure.hfl.dev
   - iotcentral.azure.hfl.dev
@@ -292,6 +305,7 @@ rules:
   - management.azure.hfl.dev
   - manufacturingplatform.azure.hfl.dev
   - maps.azure.hfl.dev
+  - marketplace.azure.hfl.dev
   - migrate.azure.hfl.dev
   - mission.azure.hfl.dev
   - mongodb.azure.hfl.dev

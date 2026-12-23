@@ -1,0 +1,34 @@
+| Type Definitions in package "importexport" | v20200801 |
+|--------------------------------------------|-----------|
+| APIVersion                                 | v20200801 |
+| DeliveryPackageInformation                 | v20200801 |
+| DeliveryPackageInformation_STATUS          | v20200801 |
+| DriveStatus                                | v20200801 |
+| DriveStatus_STATUS                         | v20200801 |
+| DriveStatus_State_STATUS                   | v20200801 |
+| EncryptionKeyDetails                       | v20200801 |
+| EncryptionKeyDetails_KekType               | v20200801 |
+| EncryptionKeyDetails_KekType_STATUS        | v20200801 |
+| EncryptionKeyDetails_STATUS                | v20200801 |
+| Export                                     | v20200801 |
+| Export_BlobList                            | v20200801 |
+| Export_BlobList_STATUS                     | v20200801 |
+| Export_STATUS                              | v20200801 |
+| IdentityDetails_STATUS                     | v20200801 |
+| IdentityDetails_Type_STATUS                | v20200801 |
+| Job                                        | v20200801 |
+| JobDetails                                 | v20200801 |
+| JobDetails_STATUS                          | v20200801 |
+| Job_STATUS                                 | v20200801 |
+| Job_Spec                                   | v20200801 |
+| PackageInformation                         | v20200801 |
+| PackageInformation_STATUS                  | v20200801 |
+| ReturnAddress                              | v20200801 |
+| ReturnAddress_STATUS                       | v20200801 |
+| ReturnShipping                             | v20200801 |
+| ReturnShipping_STATUS                      | v20200801 |
+| ShippingInformation                        | v20200801 |
+| ShippingInformation_STATUS                 | v20200801 |
+| SystemData_CreatedByType_STATUS            | v20200801 |
+| SystemData_LastModifiedByType_STATUS       | v20200801 |
+| SystemData_STATUS                          | v20200801 |

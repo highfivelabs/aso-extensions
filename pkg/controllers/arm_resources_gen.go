@@ -98,9 +98,15 @@ import (
 	azurestackhcivm_customizations "github.com/highfivelabs/aso-extensions/apis/arm/azurestackhcivm/customizations"
 	azurestackhcivm_v20240101 "github.com/highfivelabs/aso-extensions/apis/arm/azurestackhcivm/v20240101"
 	azurestackhcivm_v20240101s "github.com/highfivelabs/aso-extensions/apis/arm/azurestackhcivm/v20240101/storage"
+	baremetalinfrastructure_customizations "github.com/highfivelabs/aso-extensions/apis/arm/baremetalinfrastructure/customizations"
+	baremetalinfrastructure_v20230406 "github.com/highfivelabs/aso-extensions/apis/arm/baremetalinfrastructure/v20230406"
+	baremetalinfrastructure_v20230406s "github.com/highfivelabs/aso-extensions/apis/arm/baremetalinfrastructure/v20230406/storage"
 	batch_customizations "github.com/highfivelabs/aso-extensions/apis/arm/batch/customizations"
 	batch_v20250601 "github.com/highfivelabs/aso-extensions/apis/arm/batch/v20250601"
 	batch_v20250601s "github.com/highfivelabs/aso-extensions/apis/arm/batch/v20250601/storage"
+	billingbenefits_customizations "github.com/highfivelabs/aso-extensions/apis/arm/billingbenefits/customizations"
+	billingbenefits_v20260601 "github.com/highfivelabs/aso-extensions/apis/arm/billingbenefits/v20260601"
+	billingbenefits_v20260601s "github.com/highfivelabs/aso-extensions/apis/arm/billingbenefits/v20260601/storage"
 	botservice_customizations "github.com/highfivelabs/aso-extensions/apis/arm/botservice/customizations"
 	botservice_v20220915 "github.com/highfivelabs/aso-extensions/apis/arm/botservice/v20220915"
 	botservice_v20220915s "github.com/highfivelabs/aso-extensions/apis/arm/botservice/v20220915/storage"
@@ -185,6 +191,9 @@ import (
 	dashboard_customizations "github.com/highfivelabs/aso-extensions/apis/arm/dashboard/customizations"
 	dashboard_v20250801 "github.com/highfivelabs/aso-extensions/apis/arm/dashboard/v20250801"
 	dashboard_v20250801s "github.com/highfivelabs/aso-extensions/apis/arm/dashboard/v20250801/storage"
+	databox_customizations "github.com/highfivelabs/aso-extensions/apis/arm/databox/customizations"
+	databox_v20250701 "github.com/highfivelabs/aso-extensions/apis/arm/databox/v20250701"
+	databox_v20250701s "github.com/highfivelabs/aso-extensions/apis/arm/databox/v20250701/storage"
 	databoxedge_customizations "github.com/highfivelabs/aso-extensions/apis/arm/databoxedge/customizations"
 	databoxedge_v20231201 "github.com/highfivelabs/aso-extensions/apis/arm/databoxedge/v20231201"
 	databoxedge_v20231201s "github.com/highfivelabs/aso-extensions/apis/arm/databoxedge/v20231201/storage"
@@ -229,6 +238,9 @@ import (
 	devcenter_customizations "github.com/highfivelabs/aso-extensions/apis/arm/devcenter/customizations"
 	devcenter_v20250201 "github.com/highfivelabs/aso-extensions/apis/arm/devcenter/v20250201"
 	devcenter_v20250201s "github.com/highfivelabs/aso-extensions/apis/arm/devcenter/v20250201/storage"
+	devhub_customizations "github.com/highfivelabs/aso-extensions/apis/arm/devhub/customizations"
+	devhub_v20230801 "github.com/highfivelabs/aso-extensions/apis/arm/devhub/v20230801"
+	devhub_v20230801s "github.com/highfivelabs/aso-extensions/apis/arm/devhub/v20230801/storage"
 	deviceregistry_customizations "github.com/highfivelabs/aso-extensions/apis/arm/deviceregistry/customizations"
 	deviceregistry_v20261101 "github.com/highfivelabs/aso-extensions/apis/arm/deviceregistry/v20261101"
 	deviceregistry_v20261101s "github.com/highfivelabs/aso-extensions/apis/arm/deviceregistry/v20261101/storage"
@@ -301,6 +313,9 @@ import (
 	fileshares_customizations "github.com/highfivelabs/aso-extensions/apis/arm/fileshares/customizations"
 	fileshares_v20260601 "github.com/highfivelabs/aso-extensions/apis/arm/fileshares/v20260601"
 	fileshares_v20260601s "github.com/highfivelabs/aso-extensions/apis/arm/fileshares/v20260601/storage"
+	fluidrelay_customizations "github.com/highfivelabs/aso-extensions/apis/arm/fluidrelay/customizations"
+	fluidrelay_v20220601 "github.com/highfivelabs/aso-extensions/apis/arm/fluidrelay/v20220601"
+	fluidrelay_v20220601s "github.com/highfivelabs/aso-extensions/apis/arm/fluidrelay/v20220601/storage"
 	github_customizations "github.com/highfivelabs/aso-extensions/apis/arm/github/customizations"
 	github_v20240402 "github.com/highfivelabs/aso-extensions/apis/arm/github/v20240402"
 	github_v20240402s "github.com/highfivelabs/aso-extensions/apis/arm/github/v20240402/storage"
@@ -334,6 +349,9 @@ import (
 	hybridnetwork_customizations "github.com/highfivelabs/aso-extensions/apis/arm/hybridnetwork/customizations"
 	hybridnetwork_v20240415 "github.com/highfivelabs/aso-extensions/apis/arm/hybridnetwork/v20240415"
 	hybridnetwork_v20240415s "github.com/highfivelabs/aso-extensions/apis/arm/hybridnetwork/v20240415/storage"
+	importexport_customizations "github.com/highfivelabs/aso-extensions/apis/arm/importexport/customizations"
+	importexport_v20200801 "github.com/highfivelabs/aso-extensions/apis/arm/importexport/v20200801"
+	importexport_v20200801s "github.com/highfivelabs/aso-extensions/apis/arm/importexport/v20200801/storage"
 	informatica_customizations "github.com/highfivelabs/aso-extensions/apis/arm/informatica/customizations"
 	informatica_v20251127 "github.com/highfivelabs/aso-extensions/apis/arm/informatica/v20251127"
 	informatica_v20251127s "github.com/highfivelabs/aso-extensions/apis/arm/informatica/v20251127/storage"
@@ -420,6 +438,9 @@ import (
 	maps_customizations "github.com/highfivelabs/aso-extensions/apis/arm/maps/customizations"
 	maps_v20230601 "github.com/highfivelabs/aso-extensions/apis/arm/maps/v20230601"
 	maps_v20230601s "github.com/highfivelabs/aso-extensions/apis/arm/maps/v20230601/storage"
+	marketplace_customizations "github.com/highfivelabs/aso-extensions/apis/arm/marketplace/customizations"
+	marketplace_v20250101 "github.com/highfivelabs/aso-extensions/apis/arm/marketplace/v20250101"
+	marketplace_v20250101s "github.com/highfivelabs/aso-extensions/apis/arm/marketplace/v20250101/storage"
 	migrate_customizations "github.com/highfivelabs/aso-extensions/apis/arm/migrate/customizations"
 	migrate_v20230101 "github.com/highfivelabs/aso-extensions/apis/arm/migrate/v20230101"
 	migrate_v20230101s "github.com/highfivelabs/aso-extensions/apis/arm/migrate/v20230101/storage"
@@ -2022,6 +2043,7 @@ func getKnownStorageTypes() []*registration.StorageType {
 			},
 		},
 	})
+	result = append(result, &registration.StorageType{Obj: new(baremetalinfrastructure_v20230406.BareMetalStorageInstance)})
 	result = append(result, &registration.StorageType{Obj: new(batch_v20250601.BatchAccountsApplication)})
 	result = append(result, &registration.StorageType{
 		Obj: new(batch_v20250601.BatchAccountsPool),
@@ -2082,6 +2104,12 @@ func getKnownStorageTypes() []*registration.StorageType {
 			},
 		},
 	})
+	result = append(result, &registration.StorageType{Obj: new(billingbenefits_v20260601.ConditionalCredit)})
+	result = append(result, &registration.StorageType{Obj: new(billingbenefits_v20260601.Credit)})
+	result = append(result, &registration.StorageType{Obj: new(billingbenefits_v20260601.CreditsSource)})
+	result = append(result, &registration.StorageType{Obj: new(billingbenefits_v20260601.Discount)})
+	result = append(result, &registration.StorageType{Obj: new(billingbenefits_v20260601.FreeService)})
+	result = append(result, &registration.StorageType{Obj: new(billingbenefits_v20260601.Macc)})
 	result = append(result, &registration.StorageType{
 		Obj: new(botservice_v20220915.BotService),
 		Indexes: []registration.Index{
@@ -3123,6 +3151,125 @@ func getKnownStorageTypes() []*registration.StorageType {
 	result = append(result, &registration.StorageType{Obj: new(dashboard_v20250801.GrafanaIntegrationFabric)})
 	result = append(result, &registration.StorageType{Obj: new(dashboard_v20250801.GrafanaManagedPrivateEndpoint)})
 	result = append(result, &registration.StorageType{Obj: new(dashboard_v20250801.GrafanaPrivateEndpointConnection)})
+	result = append(result, &registration.StorageType{
+		Obj: new(databox_v20250701.Job),
+		Indexes: []registration.Index{
+			{
+				Key:  ".spec.details.dataBoxCustomerDisk.importDiskDetailsCollection.bitLockerKey",
+				Func: indexDataboxJobDataBoxCustomerDiskBitLockerKey,
+			},
+			{
+				Key:  ".spec.details.dataBoxCustomerDisk.returnToCustomerPackageDetails.carrierAccountNumber",
+				Func: indexDataboxJobDataBoxCustomerDiskCarrierAccountNumber,
+			},
+			{
+				Key:  ".spec.details.dataBoxCustomerDisk.dataExportDetails.accountDetails.managedDisk.sharePassword",
+				Func: indexDataboxJobDataBoxCustomerDiskDataExportDetailsManagedDiskSharePassword,
+			},
+			{
+				Key:  ".spec.details.dataBoxCustomerDisk.dataExportDetails.accountDetails.storageAccount.sharePassword",
+				Func: indexDataboxJobDataBoxCustomerDiskDataExportDetailsStorageAccountSharePassword,
+			},
+			{
+				Key:  ".spec.details.dataBoxCustomerDisk.dataImportDetails.accountDetails.managedDisk.sharePassword",
+				Func: indexDataboxJobDataBoxCustomerDiskDataImportDetailsManagedDiskSharePassword,
+			},
+			{
+				Key:  ".spec.details.dataBoxCustomerDisk.dataImportDetails.accountDetails.storageAccount.sharePassword",
+				Func: indexDataboxJobDataBoxCustomerDiskDataImportDetailsStorageAccountSharePassword,
+			},
+			{
+				Key:  ".spec.details.dataBox.dataExportDetails.accountDetails.managedDisk.sharePassword",
+				Func: indexDataboxJobDataBoxDataExportDetailsManagedDiskSharePassword,
+			},
+			{
+				Key:  ".spec.details.dataBox.dataExportDetails.accountDetails.storageAccount.sharePassword",
+				Func: indexDataboxJobDataBoxDataExportDetailsStorageAccountSharePassword,
+			},
+			{
+				Key:  ".spec.details.dataBox.dataImportDetails.accountDetails.managedDisk.sharePassword",
+				Func: indexDataboxJobDataBoxDataImportDetailsManagedDiskSharePassword,
+			},
+			{
+				Key:  ".spec.details.dataBox.dataImportDetails.accountDetails.storageAccount.sharePassword",
+				Func: indexDataboxJobDataBoxDataImportDetailsStorageAccountSharePassword,
+			},
+			{
+				Key:  ".spec.details.dataBox.devicePassword",
+				Func: indexDataboxJobDataBoxDevicePassword,
+			},
+			{
+				Key:  ".spec.details.dataBoxDisk.dataExportDetails.accountDetails.managedDisk.sharePassword",
+				Func: indexDataboxJobDataBoxDiskDataExportDetailsManagedDiskSharePassword,
+			},
+			{
+				Key:  ".spec.details.dataBoxDisk.dataExportDetails.accountDetails.storageAccount.sharePassword",
+				Func: indexDataboxJobDataBoxDiskDataExportDetailsStorageAccountSharePassword,
+			},
+			{
+				Key:  ".spec.details.dataBoxDisk.dataImportDetails.accountDetails.managedDisk.sharePassword",
+				Func: indexDataboxJobDataBoxDiskDataImportDetailsManagedDiskSharePassword,
+			},
+			{
+				Key:  ".spec.details.dataBoxDisk.dataImportDetails.accountDetails.storageAccount.sharePassword",
+				Func: indexDataboxJobDataBoxDiskDataImportDetailsStorageAccountSharePassword,
+			},
+			{
+				Key:  ".spec.details.dataBoxDisk.passkey",
+				Func: indexDataboxJobDataBoxDiskPasskey,
+			},
+			{
+				Key:  ".spec.details.dataBoxHeavy.dataExportDetails.accountDetails.managedDisk.sharePassword",
+				Func: indexDataboxJobDataBoxHeavyDataExportDetailsManagedDiskSharePassword,
+			},
+			{
+				Key:  ".spec.details.dataBoxHeavy.dataExportDetails.accountDetails.storageAccount.sharePassword",
+				Func: indexDataboxJobDataBoxHeavyDataExportDetailsStorageAccountSharePassword,
+			},
+			{
+				Key:  ".spec.details.dataBoxHeavy.dataImportDetails.accountDetails.managedDisk.sharePassword",
+				Func: indexDataboxJobDataBoxHeavyDataImportDetailsManagedDiskSharePassword,
+			},
+			{
+				Key:  ".spec.details.dataBoxHeavy.dataImportDetails.accountDetails.storageAccount.sharePassword",
+				Func: indexDataboxJobDataBoxHeavyDataImportDetailsStorageAccountSharePassword,
+			},
+			{
+				Key:  ".spec.details.dataBoxHeavy.devicePassword",
+				Func: indexDataboxJobDataBoxHeavyDevicePassword,
+			},
+		},
+		Watches: []registration.Watch{
+			{
+				Type: &v1.Secret{},
+				MakeEventHandler: watchSecretsFactory(
+					[]string{
+						".spec.details.dataBox.dataExportDetails.accountDetails.managedDisk.sharePassword",
+						".spec.details.dataBox.dataExportDetails.accountDetails.storageAccount.sharePassword",
+						".spec.details.dataBox.dataImportDetails.accountDetails.managedDisk.sharePassword",
+						".spec.details.dataBox.dataImportDetails.accountDetails.storageAccount.sharePassword",
+						".spec.details.dataBox.devicePassword",
+						".spec.details.dataBoxCustomerDisk.dataExportDetails.accountDetails.managedDisk.sharePassword",
+						".spec.details.dataBoxCustomerDisk.dataExportDetails.accountDetails.storageAccount.sharePassword",
+						".spec.details.dataBoxCustomerDisk.dataImportDetails.accountDetails.managedDisk.sharePassword",
+						".spec.details.dataBoxCustomerDisk.dataImportDetails.accountDetails.storageAccount.sharePassword",
+						".spec.details.dataBoxCustomerDisk.importDiskDetailsCollection.bitLockerKey",
+						".spec.details.dataBoxCustomerDisk.returnToCustomerPackageDetails.carrierAccountNumber",
+						".spec.details.dataBoxDisk.dataExportDetails.accountDetails.managedDisk.sharePassword",
+						".spec.details.dataBoxDisk.dataExportDetails.accountDetails.storageAccount.sharePassword",
+						".spec.details.dataBoxDisk.dataImportDetails.accountDetails.managedDisk.sharePassword",
+						".spec.details.dataBoxDisk.dataImportDetails.accountDetails.storageAccount.sharePassword",
+						".spec.details.dataBoxDisk.passkey",
+						".spec.details.dataBoxHeavy.dataExportDetails.accountDetails.managedDisk.sharePassword",
+						".spec.details.dataBoxHeavy.dataExportDetails.accountDetails.storageAccount.sharePassword",
+						".spec.details.dataBoxHeavy.dataImportDetails.accountDetails.managedDisk.sharePassword",
+						".spec.details.dataBoxHeavy.dataImportDetails.accountDetails.storageAccount.sharePassword",
+						".spec.details.dataBoxHeavy.devicePassword",
+					},
+					&databox_v20250701.JobList{}),
+			},
+		},
+	})
 	result = append(result, &registration.StorageType{Obj: new(databoxedge_v20231201.DataBoxEdgeDevice)})
 	result = append(result, &registration.StorageType{Obj: new(databoxedge_v20231201.DataBoxEdgeDevicesBandwidthSchedule)})
 	result = append(result, &registration.StorageType{Obj: new(databoxedge_v20231201.DataBoxEdgeDevicesDiagnosticProactiveLogCollectionSetting)})
@@ -4373,6 +4520,7 @@ func getKnownStorageTypes() []*registration.StorageType {
 	result = append(result, &registration.StorageType{Obj: new(devcenter_v20250201.ProjectsCatalog)})
 	result = append(result, &registration.StorageType{Obj: new(devcenter_v20250201.ProjectsPool)})
 	result = append(result, &registration.StorageType{Obj: new(devcenter_v20250201.ProjectsPoolsSchedule)})
+	result = append(result, &registration.StorageType{Obj: new(devhub_v20230801.Workflow)})
 	result = append(result, &registration.StorageType{Obj: new(deviceregistry_v20261101.Asset)})
 	result = append(result, &registration.StorageType{Obj: new(deviceregistry_v20261101.AssetEndpointProfile)})
 	result = append(result, &registration.StorageType{Obj: new(deviceregistry_v20261101.Namespace)})
@@ -4997,6 +5145,7 @@ func getKnownStorageTypes() []*registration.StorageType {
 	result = append(result, &registration.StorageType{Obj: new(fileshares_v20260601.FileShare)})
 	result = append(result, &registration.StorageType{Obj: new(fileshares_v20260601.FileSharesFileShareSnapshot)})
 	result = append(result, &registration.StorageType{Obj: new(fileshares_v20260601.FileSharesPrivateEndpointConnection)})
+	result = append(result, &registration.StorageType{Obj: new(fluidrelay_v20220601.FluidRelayServer)})
 	result = append(result, &registration.StorageType{Obj: new(github_v20240402.NetworkSetting)})
 	result = append(result, &registration.StorageType{Obj: new(graphservices_v20230413.Account)})
 	result = append(result, &registration.StorageType{
@@ -5202,6 +5351,25 @@ func getKnownStorageTypes() []*registration.StorageType {
 						".spec.properties.networkServiceDesignVersionResourceReference.secret.id",
 					},
 					&hybridnetwork_v20240415.SiteNetworkServiceList{}),
+			},
+		},
+	})
+	result = append(result, &registration.StorageType{
+		Obj: new(importexport_v20200801.Job),
+		Indexes: []registration.Index{
+			{
+				Key:  ".spec.properties.driveList.bitLockerKey",
+				Func: indexImportexportJobBitLockerKey,
+			},
+		},
+		Watches: []registration.Watch{
+			{
+				Type: &v1.Secret{},
+				MakeEventHandler: watchSecretsFactory(
+					[]string{
+						".spec.properties.driveList.bitLockerKey",
+					},
+					&importexport_v20200801.JobList{}),
 			},
 		},
 	})
@@ -5810,6 +5978,9 @@ func getKnownStorageTypes() []*registration.StorageType {
 	result = append(result, &registration.StorageType{Obj: new(management_v20260801.ServiceGroup)})
 	result = append(result, &registration.StorageType{Obj: new(manufacturingplatform_v20250301.ManufacturingDataService)})
 	result = append(result, &registration.StorageType{Obj: new(maps_v20230601.Account)})
+	result = append(result, &registration.StorageType{Obj: new(marketplace_v20250101.PrivateStore)})
+	result = append(result, &registration.StorageType{Obj: new(marketplace_v20250101.PrivateStoresCollection)})
+	result = append(result, &registration.StorageType{Obj: new(marketplace_v20250101.PrivateStoresCollectionsOffer)})
 	result = append(result, &registration.StorageType{Obj: new(migrate_v20230101.MigrateProject)})
 	result = append(result, &registration.StorageType{Obj: new(migrate_v20230101.MigrateProjectsPrivateEndpointConnection)})
 	result = append(result, &registration.StorageType{Obj: new(migrate_v20230101.MigrateProjectsSolution)})
@@ -9189,8 +9360,26 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(azurestackhcivm_v20240101s.VirtualHardDisk)},
 		&registration.KnownType{Obj: new(azurestackhcivm_v20240101s.VirtualMachineInstance)},
 		&registration.KnownType{Obj: new(azurestackhcivm_v20240101s.VirtualMachineInstancesGuestAgent)})
+	result = append(result, &registration.KnownType{Obj: new(baremetalinfrastructure_v20230406.BareMetalStorageInstance)})
+	result = append(result, &registration.KnownType{Obj: new(baremetalinfrastructure_v20230406s.BareMetalStorageInstance)})
 	result = append(result, &registration.KnownType{Obj: new(batch_v20250601.BatchAccountsApplication)}, &registration.KnownType{Obj: new(batch_v20250601.BatchAccountsPool)})
 	result = append(result, &registration.KnownType{Obj: new(batch_v20250601s.BatchAccountsApplication)}, &registration.KnownType{Obj: new(batch_v20250601s.BatchAccountsPool)})
+	result = append(
+		result,
+		&registration.KnownType{Obj: new(billingbenefits_v20260601.ConditionalCredit)},
+		&registration.KnownType{Obj: new(billingbenefits_v20260601.Credit)},
+		&registration.KnownType{Obj: new(billingbenefits_v20260601.CreditsSource)},
+		&registration.KnownType{Obj: new(billingbenefits_v20260601.Discount)},
+		&registration.KnownType{Obj: new(billingbenefits_v20260601.FreeService)},
+		&registration.KnownType{Obj: new(billingbenefits_v20260601.Macc)})
+	result = append(
+		result,
+		&registration.KnownType{Obj: new(billingbenefits_v20260601s.ConditionalCredit)},
+		&registration.KnownType{Obj: new(billingbenefits_v20260601s.Credit)},
+		&registration.KnownType{Obj: new(billingbenefits_v20260601s.CreditsSource)},
+		&registration.KnownType{Obj: new(billingbenefits_v20260601s.Discount)},
+		&registration.KnownType{Obj: new(billingbenefits_v20260601s.FreeService)},
+		&registration.KnownType{Obj: new(billingbenefits_v20260601s.Macc)})
 	result = append(
 		result,
 		&registration.KnownType{Obj: new(botservice_v20220915.BotService)},
@@ -9517,6 +9706,8 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(dashboard_v20250801s.GrafanaIntegrationFabric)},
 		&registration.KnownType{Obj: new(dashboard_v20250801s.GrafanaManagedPrivateEndpoint)},
 		&registration.KnownType{Obj: new(dashboard_v20250801s.GrafanaPrivateEndpointConnection)})
+	result = append(result, &registration.KnownType{Obj: new(databox_v20250701.Job)})
+	result = append(result, &registration.KnownType{Obj: new(databox_v20250701s.Job)})
 	result = append(
 		result,
 		&registration.KnownType{Obj: new(databoxedge_v20231201.DataBoxEdgeDevice)},
@@ -9851,6 +10042,8 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(devcenter_v20250201s.ProjectsCatalog)},
 		&registration.KnownType{Obj: new(devcenter_v20250201s.ProjectsPool)},
 		&registration.KnownType{Obj: new(devcenter_v20250201s.ProjectsPoolsSchedule)})
+	result = append(result, &registration.KnownType{Obj: new(devhub_v20230801.Workflow)})
+	result = append(result, &registration.KnownType{Obj: new(devhub_v20230801s.Workflow)})
 	result = append(
 		result,
 		&registration.KnownType{Obj: new(deviceregistry_v20261101.Asset)},
@@ -10215,6 +10408,8 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(fileshares_v20260601s.FileShare)},
 		&registration.KnownType{Obj: new(fileshares_v20260601s.FileSharesFileShareSnapshot)},
 		&registration.KnownType{Obj: new(fileshares_v20260601s.FileSharesPrivateEndpointConnection)})
+	result = append(result, &registration.KnownType{Obj: new(fluidrelay_v20220601.FluidRelayServer)})
+	result = append(result, &registration.KnownType{Obj: new(fluidrelay_v20220601s.FluidRelayServer)})
 	result = append(result, &registration.KnownType{Obj: new(github_v20240402.NetworkSetting)})
 	result = append(result, &registration.KnownType{Obj: new(github_v20240402s.NetworkSetting)})
 	result = append(result, &registration.KnownType{Obj: new(graphservices_v20230413.Account)})
@@ -10327,6 +10522,8 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(hybridnetwork_v20240415s.PublishersNetworkServiceDesignVersion)},
 		&registration.KnownType{Obj: new(hybridnetwork_v20240415s.Site)},
 		&registration.KnownType{Obj: new(hybridnetwork_v20240415s.SiteNetworkService)})
+	result = append(result, &registration.KnownType{Obj: new(importexport_v20200801.Job)})
+	result = append(result, &registration.KnownType{Obj: new(importexport_v20200801s.Job)})
 	result = append(result, &registration.KnownType{Obj: new(informatica_v20251127.Organization)}, &registration.KnownType{Obj: new(informatica_v20251127.OrganizationsServerlessRuntime)})
 	result = append(result, &registration.KnownType{Obj: new(informatica_v20251127s.Organization)}, &registration.KnownType{Obj: new(informatica_v20251127s.OrganizationsServerlessRuntime)})
 	result = append(result, &registration.KnownType{Obj: new(insights_v20160301.LogProfile)})
@@ -10623,6 +10820,16 @@ func getKnownTypes() []*registration.KnownType {
 	result = append(result, &registration.KnownType{Obj: new(manufacturingplatform_v20250301s.ManufacturingDataService)})
 	result = append(result, &registration.KnownType{Obj: new(maps_v20230601.Account)})
 	result = append(result, &registration.KnownType{Obj: new(maps_v20230601s.Account)})
+	result = append(
+		result,
+		&registration.KnownType{Obj: new(marketplace_v20250101.PrivateStore)},
+		&registration.KnownType{Obj: new(marketplace_v20250101.PrivateStoresCollection)},
+		&registration.KnownType{Obj: new(marketplace_v20250101.PrivateStoresCollectionsOffer)})
+	result = append(
+		result,
+		&registration.KnownType{Obj: new(marketplace_v20250101s.PrivateStore)},
+		&registration.KnownType{Obj: new(marketplace_v20250101s.PrivateStoresCollection)},
+		&registration.KnownType{Obj: new(marketplace_v20250101s.PrivateStoresCollectionsOffer)})
 	result = append(
 		result,
 		&registration.KnownType{Obj: new(migrate_v20230101.MigrateProject)},
@@ -11906,8 +12113,12 @@ func createScheme() *runtime.Scheme {
 	_ = azurestackhci_v20261001s.AddToScheme(scheme)
 	_ = azurestackhcivm_v20240101.AddToScheme(scheme)
 	_ = azurestackhcivm_v20240101s.AddToScheme(scheme)
+	_ = baremetalinfrastructure_v20230406.AddToScheme(scheme)
+	_ = baremetalinfrastructure_v20230406s.AddToScheme(scheme)
 	_ = batch_v20250601.AddToScheme(scheme)
 	_ = batch_v20250601s.AddToScheme(scheme)
+	_ = billingbenefits_v20260601.AddToScheme(scheme)
+	_ = billingbenefits_v20260601s.AddToScheme(scheme)
 	_ = botservice_v20220915.AddToScheme(scheme)
 	_ = botservice_v20220915s.AddToScheme(scheme)
 	_ = cache_v20241101.AddToScheme(scheme)
@@ -11970,6 +12181,8 @@ func createScheme() *runtime.Scheme {
 	_ = costmanagement_v20260601s.AddToScheme(scheme)
 	_ = dashboard_v20250801.AddToScheme(scheme)
 	_ = dashboard_v20250801s.AddToScheme(scheme)
+	_ = databox_v20250701.AddToScheme(scheme)
+	_ = databox_v20250701s.AddToScheme(scheme)
 	_ = databoxedge_v20231201.AddToScheme(scheme)
 	_ = databoxedge_v20231201s.AddToScheme(scheme)
 	_ = databricks_v20260101.AddToScheme(scheme)
@@ -12000,6 +12213,8 @@ func createScheme() *runtime.Scheme {
 	_ = desktopvirtualization_v20251010s.AddToScheme(scheme)
 	_ = devcenter_v20250201.AddToScheme(scheme)
 	_ = devcenter_v20250201s.AddToScheme(scheme)
+	_ = devhub_v20230801.AddToScheme(scheme)
+	_ = devhub_v20230801s.AddToScheme(scheme)
 	_ = deviceregistry_v20261101.AddToScheme(scheme)
 	_ = deviceregistry_v20261101s.AddToScheme(scheme)
 	_ = devices_v20230630.AddToScheme(scheme)
@@ -12052,6 +12267,8 @@ func createScheme() *runtime.Scheme {
 	_ = fabric_v20231101s.AddToScheme(scheme)
 	_ = fileshares_v20260601.AddToScheme(scheme)
 	_ = fileshares_v20260601s.AddToScheme(scheme)
+	_ = fluidrelay_v20220601.AddToScheme(scheme)
+	_ = fluidrelay_v20220601s.AddToScheme(scheme)
 	_ = github_v20240402.AddToScheme(scheme)
 	_ = github_v20240402s.AddToScheme(scheme)
 	_ = graphservices_v20230413.AddToScheme(scheme)
@@ -12074,6 +12291,8 @@ func createScheme() *runtime.Scheme {
 	_ = hybridcontainerservice_v20240101s.AddToScheme(scheme)
 	_ = hybridnetwork_v20240415.AddToScheme(scheme)
 	_ = hybridnetwork_v20240415s.AddToScheme(scheme)
+	_ = importexport_v20200801.AddToScheme(scheme)
+	_ = importexport_v20200801s.AddToScheme(scheme)
 	_ = informatica_v20251127.AddToScheme(scheme)
 	_ = informatica_v20251127s.AddToScheme(scheme)
 	_ = insights_v20160301.AddToScheme(scheme)
@@ -12138,6 +12357,8 @@ func createScheme() *runtime.Scheme {
 	_ = manufacturingplatform_v20250301s.AddToScheme(scheme)
 	_ = maps_v20230601.AddToScheme(scheme)
 	_ = maps_v20230601s.AddToScheme(scheme)
+	_ = marketplace_v20250101.AddToScheme(scheme)
+	_ = marketplace_v20250101s.AddToScheme(scheme)
 	_ = migrate_v20230101.AddToScheme(scheme)
 	_ = migrate_v20230101s.AddToScheme(scheme)
 	_ = migrate_v20240115.AddToScheme(scheme)
@@ -12537,8 +12758,15 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &azurestackhcivm_customizations.VirtualHardDiskExtension{})
 	result = append(result, &azurestackhcivm_customizations.VirtualMachineInstanceExtension{})
 	result = append(result, &azurestackhcivm_customizations.VirtualMachineInstancesGuestAgentExtension{})
+	result = append(result, &baremetalinfrastructure_customizations.BareMetalStorageInstanceExtension{})
 	result = append(result, &batch_customizations.BatchAccountsApplicationExtension{})
 	result = append(result, &batch_customizations.BatchAccountsPoolExtension{})
+	result = append(result, &billingbenefits_customizations.ConditionalCreditExtension{})
+	result = append(result, &billingbenefits_customizations.CreditExtension{})
+	result = append(result, &billingbenefits_customizations.CreditsSourceExtension{})
+	result = append(result, &billingbenefits_customizations.DiscountExtension{})
+	result = append(result, &billingbenefits_customizations.FreeServiceExtension{})
+	result = append(result, &billingbenefits_customizations.MaccExtension{})
 	result = append(result, &botservice_customizations.BotServiceExtension{})
 	result = append(result, &botservice_customizations.BotServicesChannelExtension{})
 	result = append(result, &botservice_customizations.BotServicesConnectionExtension{})
@@ -12668,6 +12896,7 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &dashboard_customizations.GrafanaIntegrationFabricExtension{})
 	result = append(result, &dashboard_customizations.GrafanaManagedPrivateEndpointExtension{})
 	result = append(result, &dashboard_customizations.GrafanaPrivateEndpointConnectionExtension{})
+	result = append(result, &databox_customizations.JobExtension{})
 	result = append(result, &databoxedge_customizations.DataBoxEdgeDeviceExtension{})
 	result = append(result, &databoxedge_customizations.DataBoxEdgeDevicesBandwidthScheduleExtension{})
 	result = append(result, &databoxedge_customizations.DataBoxEdgeDevicesDiagnosticProactiveLogCollectionSettingExtension{})
@@ -12815,6 +13044,7 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &devcenter_customizations.ProjectsCatalogExtension{})
 	result = append(result, &devcenter_customizations.ProjectsPoolExtension{})
 	result = append(result, &devcenter_customizations.ProjectsPoolsScheduleExtension{})
+	result = append(result, &devhub_customizations.WorkflowExtension{})
 	result = append(result, &deviceregistry_customizations.AssetEndpointProfileExtension{})
 	result = append(result, &deviceregistry_customizations.AssetExtension{})
 	result = append(result, &deviceregistry_customizations.NamespaceExtension{})
@@ -12969,6 +13199,7 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &fileshares_customizations.FileShareExtension{})
 	result = append(result, &fileshares_customizations.FileSharesFileShareSnapshotExtension{})
 	result = append(result, &fileshares_customizations.FileSharesPrivateEndpointConnectionExtension{})
+	result = append(result, &fluidrelay_customizations.FluidRelayServerExtension{})
 	result = append(result, &github_customizations.NetworkSettingExtension{})
 	result = append(result, &graphservices_customizations.AccountExtension{})
 	result = append(result, &guestconfiguration_customizations.GuestConfigurationAssignmentExtension{})
@@ -13014,6 +13245,7 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &hybridnetwork_customizations.PublishersNetworkServiceDesignVersionExtension{})
 	result = append(result, &hybridnetwork_customizations.SiteExtension{})
 	result = append(result, &hybridnetwork_customizations.SiteNetworkServiceExtension{})
+	result = append(result, &importexport_customizations.JobExtension{})
 	result = append(result, &informatica_customizations.OrganizationExtension{})
 	result = append(result, &informatica_customizations.OrganizationsServerlessRuntimeExtension{})
 	result = append(result, &insights_customizations.ComponentsLinkedStorageAccountExtension{})
@@ -13148,6 +13380,9 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &management_customizations.ServiceGroupExtension{})
 	result = append(result, &manufacturingplatform_customizations.ManufacturingDataServiceExtension{})
 	result = append(result, &maps_customizations.AccountExtension{})
+	result = append(result, &marketplace_customizations.PrivateStoreExtension{})
+	result = append(result, &marketplace_customizations.PrivateStoresCollectionExtension{})
+	result = append(result, &marketplace_customizations.PrivateStoresCollectionsOfferExtension{})
 	result = append(result, &migrate_customizations.AssessmentProjectExtension{})
 	result = append(result, &migrate_customizations.AssessmentProjectsAksAssessmentExtension{})
 	result = append(result, &migrate_customizations.AssessmentProjectsGroupExtension{})
@@ -17484,6 +17719,551 @@ func indexDashboardGrafanaPassword(rawObj client.Object) []string {
 	return obj.Spec.Properties.GrafanaConfigurations.Smtp.Password.Index()
 }
 
+// indexDataboxJobDataBoxCustomerDiskBitLockerKey an index function for databox_v20250701.Job .spec.details.dataBoxCustomerDisk.importDiskDetailsCollection.bitLockerKey
+func indexDataboxJobDataBoxCustomerDiskBitLockerKey(rawObj client.Object) []string {
+	obj, ok := rawObj.(*databox_v20250701.Job)
+	if !ok {
+		return nil
+	}
+	var result []string
+	if obj.Spec.Details == nil {
+		return nil
+	}
+	if obj.Spec.Details.DataBoxCustomerDisk == nil {
+		return nil
+	}
+	for _, value := range obj.Spec.Details.DataBoxCustomerDisk.ImportDiskDetailsCollection {
+		if value.BitLockerKey == nil {
+			continue
+		}
+		result = append(result, value.BitLockerKey.Index()...)
+	}
+	return result
+}
+
+// indexDataboxJobDataBoxCustomerDiskCarrierAccountNumber an index function for databox_v20250701.Job .spec.details.dataBoxCustomerDisk.returnToCustomerPackageDetails.carrierAccountNumber
+func indexDataboxJobDataBoxCustomerDiskCarrierAccountNumber(rawObj client.Object) []string {
+	obj, ok := rawObj.(*databox_v20250701.Job)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Details == nil {
+		return nil
+	}
+	if obj.Spec.Details.DataBoxCustomerDisk == nil {
+		return nil
+	}
+	if obj.Spec.Details.DataBoxCustomerDisk.ReturnToCustomerPackageDetails == nil {
+		return nil
+	}
+	if obj.Spec.Details.DataBoxCustomerDisk.ReturnToCustomerPackageDetails.CarrierAccountNumber == nil {
+		return nil
+	}
+	return obj.Spec.Details.DataBoxCustomerDisk.ReturnToCustomerPackageDetails.CarrierAccountNumber.Index()
+}
+
+// indexDataboxJobDataBoxCustomerDiskDataExportDetailsManagedDiskSharePassword an index function for databox_v20250701.Job .spec.details.dataBoxCustomerDisk.dataExportDetails.accountDetails.managedDisk.sharePassword
+func indexDataboxJobDataBoxCustomerDiskDataExportDetailsManagedDiskSharePassword(rawObj client.Object) []string {
+	obj, ok := rawObj.(*databox_v20250701.Job)
+	if !ok {
+		return nil
+	}
+	var result []string
+	if obj.Spec.Details == nil {
+		return nil
+	}
+	if obj.Spec.Details.DataBoxCustomerDisk == nil {
+		return nil
+	}
+	for _, dataExportDetailItem := range obj.Spec.Details.DataBoxCustomerDisk.DataExportDetails {
+		if dataExportDetailItem.AccountDetails == nil {
+			continue
+		}
+		if dataExportDetailItem.AccountDetails.ManagedDisk == nil {
+			continue
+		}
+		if dataExportDetailItem.AccountDetails.ManagedDisk.SharePassword == nil {
+			continue
+		}
+		result = append(result, dataExportDetailItem.AccountDetails.ManagedDisk.SharePassword.Index()...)
+	}
+	return result
+}
+
+// indexDataboxJobDataBoxCustomerDiskDataExportDetailsStorageAccountSharePassword an index function for databox_v20250701.Job .spec.details.dataBoxCustomerDisk.dataExportDetails.accountDetails.storageAccount.sharePassword
+func indexDataboxJobDataBoxCustomerDiskDataExportDetailsStorageAccountSharePassword(rawObj client.Object) []string {
+	obj, ok := rawObj.(*databox_v20250701.Job)
+	if !ok {
+		return nil
+	}
+	var result []string
+	if obj.Spec.Details == nil {
+		return nil
+	}
+	if obj.Spec.Details.DataBoxCustomerDisk == nil {
+		return nil
+	}
+	for _, dataExportDetailItem := range obj.Spec.Details.DataBoxCustomerDisk.DataExportDetails {
+		if dataExportDetailItem.AccountDetails == nil {
+			continue
+		}
+		if dataExportDetailItem.AccountDetails.StorageAccount == nil {
+			continue
+		}
+		if dataExportDetailItem.AccountDetails.StorageAccount.SharePassword == nil {
+			continue
+		}
+		result = append(result, dataExportDetailItem.AccountDetails.StorageAccount.SharePassword.Index()...)
+	}
+	return result
+}
+
+// indexDataboxJobDataBoxCustomerDiskDataImportDetailsManagedDiskSharePassword an index function for databox_v20250701.Job .spec.details.dataBoxCustomerDisk.dataImportDetails.accountDetails.managedDisk.sharePassword
+func indexDataboxJobDataBoxCustomerDiskDataImportDetailsManagedDiskSharePassword(rawObj client.Object) []string {
+	obj, ok := rawObj.(*databox_v20250701.Job)
+	if !ok {
+		return nil
+	}
+	var result []string
+	if obj.Spec.Details == nil {
+		return nil
+	}
+	if obj.Spec.Details.DataBoxCustomerDisk == nil {
+		return nil
+	}
+	for _, dataImportDetailItem := range obj.Spec.Details.DataBoxCustomerDisk.DataImportDetails {
+		if dataImportDetailItem.AccountDetails == nil {
+			continue
+		}
+		if dataImportDetailItem.AccountDetails.ManagedDisk == nil {
+			continue
+		}
+		if dataImportDetailItem.AccountDetails.ManagedDisk.SharePassword == nil {
+			continue
+		}
+		result = append(result, dataImportDetailItem.AccountDetails.ManagedDisk.SharePassword.Index()...)
+	}
+	return result
+}
+
+// indexDataboxJobDataBoxCustomerDiskDataImportDetailsStorageAccountSharePassword an index function for databox_v20250701.Job .spec.details.dataBoxCustomerDisk.dataImportDetails.accountDetails.storageAccount.sharePassword
+func indexDataboxJobDataBoxCustomerDiskDataImportDetailsStorageAccountSharePassword(rawObj client.Object) []string {
+	obj, ok := rawObj.(*databox_v20250701.Job)
+	if !ok {
+		return nil
+	}
+	var result []string
+	if obj.Spec.Details == nil {
+		return nil
+	}
+	if obj.Spec.Details.DataBoxCustomerDisk == nil {
+		return nil
+	}
+	for _, dataImportDetailItem := range obj.Spec.Details.DataBoxCustomerDisk.DataImportDetails {
+		if dataImportDetailItem.AccountDetails == nil {
+			continue
+		}
+		if dataImportDetailItem.AccountDetails.StorageAccount == nil {
+			continue
+		}
+		if dataImportDetailItem.AccountDetails.StorageAccount.SharePassword == nil {
+			continue
+		}
+		result = append(result, dataImportDetailItem.AccountDetails.StorageAccount.SharePassword.Index()...)
+	}
+	return result
+}
+
+// indexDataboxJobDataBoxDataExportDetailsManagedDiskSharePassword an index function for databox_v20250701.Job .spec.details.dataBox.dataExportDetails.accountDetails.managedDisk.sharePassword
+func indexDataboxJobDataBoxDataExportDetailsManagedDiskSharePassword(rawObj client.Object) []string {
+	obj, ok := rawObj.(*databox_v20250701.Job)
+	if !ok {
+		return nil
+	}
+	var result []string
+	if obj.Spec.Details == nil {
+		return nil
+	}
+	if obj.Spec.Details.DataBox == nil {
+		return nil
+	}
+	for _, dataExportDetailItem := range obj.Spec.Details.DataBox.DataExportDetails {
+		if dataExportDetailItem.AccountDetails == nil {
+			continue
+		}
+		if dataExportDetailItem.AccountDetails.ManagedDisk == nil {
+			continue
+		}
+		if dataExportDetailItem.AccountDetails.ManagedDisk.SharePassword == nil {
+			continue
+		}
+		result = append(result, dataExportDetailItem.AccountDetails.ManagedDisk.SharePassword.Index()...)
+	}
+	return result
+}
+
+// indexDataboxJobDataBoxDataExportDetailsStorageAccountSharePassword an index function for databox_v20250701.Job .spec.details.dataBox.dataExportDetails.accountDetails.storageAccount.sharePassword
+func indexDataboxJobDataBoxDataExportDetailsStorageAccountSharePassword(rawObj client.Object) []string {
+	obj, ok := rawObj.(*databox_v20250701.Job)
+	if !ok {
+		return nil
+	}
+	var result []string
+	if obj.Spec.Details == nil {
+		return nil
+	}
+	if obj.Spec.Details.DataBox == nil {
+		return nil
+	}
+	for _, dataExportDetailItem := range obj.Spec.Details.DataBox.DataExportDetails {
+		if dataExportDetailItem.AccountDetails == nil {
+			continue
+		}
+		if dataExportDetailItem.AccountDetails.StorageAccount == nil {
+			continue
+		}
+		if dataExportDetailItem.AccountDetails.StorageAccount.SharePassword == nil {
+			continue
+		}
+		result = append(result, dataExportDetailItem.AccountDetails.StorageAccount.SharePassword.Index()...)
+	}
+	return result
+}
+
+// indexDataboxJobDataBoxDataImportDetailsManagedDiskSharePassword an index function for databox_v20250701.Job .spec.details.dataBox.dataImportDetails.accountDetails.managedDisk.sharePassword
+func indexDataboxJobDataBoxDataImportDetailsManagedDiskSharePassword(rawObj client.Object) []string {
+	obj, ok := rawObj.(*databox_v20250701.Job)
+	if !ok {
+		return nil
+	}
+	var result []string
+	if obj.Spec.Details == nil {
+		return nil
+	}
+	if obj.Spec.Details.DataBox == nil {
+		return nil
+	}
+	for _, dataImportDetailItem := range obj.Spec.Details.DataBox.DataImportDetails {
+		if dataImportDetailItem.AccountDetails == nil {
+			continue
+		}
+		if dataImportDetailItem.AccountDetails.ManagedDisk == nil {
+			continue
+		}
+		if dataImportDetailItem.AccountDetails.ManagedDisk.SharePassword == nil {
+			continue
+		}
+		result = append(result, dataImportDetailItem.AccountDetails.ManagedDisk.SharePassword.Index()...)
+	}
+	return result
+}
+
+// indexDataboxJobDataBoxDataImportDetailsStorageAccountSharePassword an index function for databox_v20250701.Job .spec.details.dataBox.dataImportDetails.accountDetails.storageAccount.sharePassword
+func indexDataboxJobDataBoxDataImportDetailsStorageAccountSharePassword(rawObj client.Object) []string {
+	obj, ok := rawObj.(*databox_v20250701.Job)
+	if !ok {
+		return nil
+	}
+	var result []string
+	if obj.Spec.Details == nil {
+		return nil
+	}
+	if obj.Spec.Details.DataBox == nil {
+		return nil
+	}
+	for _, dataImportDetailItem := range obj.Spec.Details.DataBox.DataImportDetails {
+		if dataImportDetailItem.AccountDetails == nil {
+			continue
+		}
+		if dataImportDetailItem.AccountDetails.StorageAccount == nil {
+			continue
+		}
+		if dataImportDetailItem.AccountDetails.StorageAccount.SharePassword == nil {
+			continue
+		}
+		result = append(result, dataImportDetailItem.AccountDetails.StorageAccount.SharePassword.Index()...)
+	}
+	return result
+}
+
+// indexDataboxJobDataBoxDevicePassword an index function for databox_v20250701.Job .spec.details.dataBox.devicePassword
+func indexDataboxJobDataBoxDevicePassword(rawObj client.Object) []string {
+	obj, ok := rawObj.(*databox_v20250701.Job)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Details == nil {
+		return nil
+	}
+	if obj.Spec.Details.DataBox == nil {
+		return nil
+	}
+	if obj.Spec.Details.DataBox.DevicePassword == nil {
+		return nil
+	}
+	return obj.Spec.Details.DataBox.DevicePassword.Index()
+}
+
+// indexDataboxJobDataBoxDiskDataExportDetailsManagedDiskSharePassword an index function for databox_v20250701.Job .spec.details.dataBoxDisk.dataExportDetails.accountDetails.managedDisk.sharePassword
+func indexDataboxJobDataBoxDiskDataExportDetailsManagedDiskSharePassword(rawObj client.Object) []string {
+	obj, ok := rawObj.(*databox_v20250701.Job)
+	if !ok {
+		return nil
+	}
+	var result []string
+	if obj.Spec.Details == nil {
+		return nil
+	}
+	if obj.Spec.Details.DataBoxDisk == nil {
+		return nil
+	}
+	for _, dataExportDetailItem := range obj.Spec.Details.DataBoxDisk.DataExportDetails {
+		if dataExportDetailItem.AccountDetails == nil {
+			continue
+		}
+		if dataExportDetailItem.AccountDetails.ManagedDisk == nil {
+			continue
+		}
+		if dataExportDetailItem.AccountDetails.ManagedDisk.SharePassword == nil {
+			continue
+		}
+		result = append(result, dataExportDetailItem.AccountDetails.ManagedDisk.SharePassword.Index()...)
+	}
+	return result
+}
+
+// indexDataboxJobDataBoxDiskDataExportDetailsStorageAccountSharePassword an index function for databox_v20250701.Job .spec.details.dataBoxDisk.dataExportDetails.accountDetails.storageAccount.sharePassword
+func indexDataboxJobDataBoxDiskDataExportDetailsStorageAccountSharePassword(rawObj client.Object) []string {
+	obj, ok := rawObj.(*databox_v20250701.Job)
+	if !ok {
+		return nil
+	}
+	var result []string
+	if obj.Spec.Details == nil {
+		return nil
+	}
+	if obj.Spec.Details.DataBoxDisk == nil {
+		return nil
+	}
+	for _, dataExportDetailItem := range obj.Spec.Details.DataBoxDisk.DataExportDetails {
+		if dataExportDetailItem.AccountDetails == nil {
+			continue
+		}
+		if dataExportDetailItem.AccountDetails.StorageAccount == nil {
+			continue
+		}
+		if dataExportDetailItem.AccountDetails.StorageAccount.SharePassword == nil {
+			continue
+		}
+		result = append(result, dataExportDetailItem.AccountDetails.StorageAccount.SharePassword.Index()...)
+	}
+	return result
+}
+
+// indexDataboxJobDataBoxDiskDataImportDetailsManagedDiskSharePassword an index function for databox_v20250701.Job .spec.details.dataBoxDisk.dataImportDetails.accountDetails.managedDisk.sharePassword
+func indexDataboxJobDataBoxDiskDataImportDetailsManagedDiskSharePassword(rawObj client.Object) []string {
+	obj, ok := rawObj.(*databox_v20250701.Job)
+	if !ok {
+		return nil
+	}
+	var result []string
+	if obj.Spec.Details == nil {
+		return nil
+	}
+	if obj.Spec.Details.DataBoxDisk == nil {
+		return nil
+	}
+	for _, dataImportDetailItem := range obj.Spec.Details.DataBoxDisk.DataImportDetails {
+		if dataImportDetailItem.AccountDetails == nil {
+			continue
+		}
+		if dataImportDetailItem.AccountDetails.ManagedDisk == nil {
+			continue
+		}
+		if dataImportDetailItem.AccountDetails.ManagedDisk.SharePassword == nil {
+			continue
+		}
+		result = append(result, dataImportDetailItem.AccountDetails.ManagedDisk.SharePassword.Index()...)
+	}
+	return result
+}
+
+// indexDataboxJobDataBoxDiskDataImportDetailsStorageAccountSharePassword an index function for databox_v20250701.Job .spec.details.dataBoxDisk.dataImportDetails.accountDetails.storageAccount.sharePassword
+func indexDataboxJobDataBoxDiskDataImportDetailsStorageAccountSharePassword(rawObj client.Object) []string {
+	obj, ok := rawObj.(*databox_v20250701.Job)
+	if !ok {
+		return nil
+	}
+	var result []string
+	if obj.Spec.Details == nil {
+		return nil
+	}
+	if obj.Spec.Details.DataBoxDisk == nil {
+		return nil
+	}
+	for _, dataImportDetailItem := range obj.Spec.Details.DataBoxDisk.DataImportDetails {
+		if dataImportDetailItem.AccountDetails == nil {
+			continue
+		}
+		if dataImportDetailItem.AccountDetails.StorageAccount == nil {
+			continue
+		}
+		if dataImportDetailItem.AccountDetails.StorageAccount.SharePassword == nil {
+			continue
+		}
+		result = append(result, dataImportDetailItem.AccountDetails.StorageAccount.SharePassword.Index()...)
+	}
+	return result
+}
+
+// indexDataboxJobDataBoxDiskPasskey an index function for databox_v20250701.Job .spec.details.dataBoxDisk.passkey
+func indexDataboxJobDataBoxDiskPasskey(rawObj client.Object) []string {
+	obj, ok := rawObj.(*databox_v20250701.Job)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Details == nil {
+		return nil
+	}
+	if obj.Spec.Details.DataBoxDisk == nil {
+		return nil
+	}
+	if obj.Spec.Details.DataBoxDisk.Passkey == nil {
+		return nil
+	}
+	return obj.Spec.Details.DataBoxDisk.Passkey.Index()
+}
+
+// indexDataboxJobDataBoxHeavyDataExportDetailsManagedDiskSharePassword an index function for databox_v20250701.Job .spec.details.dataBoxHeavy.dataExportDetails.accountDetails.managedDisk.sharePassword
+func indexDataboxJobDataBoxHeavyDataExportDetailsManagedDiskSharePassword(rawObj client.Object) []string {
+	obj, ok := rawObj.(*databox_v20250701.Job)
+	if !ok {
+		return nil
+	}
+	var result []string
+	if obj.Spec.Details == nil {
+		return nil
+	}
+	if obj.Spec.Details.DataBoxHeavy == nil {
+		return nil
+	}
+	for _, dataExportDetailItem := range obj.Spec.Details.DataBoxHeavy.DataExportDetails {
+		if dataExportDetailItem.AccountDetails == nil {
+			continue
+		}
+		if dataExportDetailItem.AccountDetails.ManagedDisk == nil {
+			continue
+		}
+		if dataExportDetailItem.AccountDetails.ManagedDisk.SharePassword == nil {
+			continue
+		}
+		result = append(result, dataExportDetailItem.AccountDetails.ManagedDisk.SharePassword.Index()...)
+	}
+	return result
+}
+
+// indexDataboxJobDataBoxHeavyDataExportDetailsStorageAccountSharePassword an index function for databox_v20250701.Job .spec.details.dataBoxHeavy.dataExportDetails.accountDetails.storageAccount.sharePassword
+func indexDataboxJobDataBoxHeavyDataExportDetailsStorageAccountSharePassword(rawObj client.Object) []string {
+	obj, ok := rawObj.(*databox_v20250701.Job)
+	if !ok {
+		return nil
+	}
+	var result []string
+	if obj.Spec.Details == nil {
+		return nil
+	}
+	if obj.Spec.Details.DataBoxHeavy == nil {
+		return nil
+	}
+	for _, dataExportDetailItem := range obj.Spec.Details.DataBoxHeavy.DataExportDetails {
+		if dataExportDetailItem.AccountDetails == nil {
+			continue
+		}
+		if dataExportDetailItem.AccountDetails.StorageAccount == nil {
+			continue
+		}
+		if dataExportDetailItem.AccountDetails.StorageAccount.SharePassword == nil {
+			continue
+		}
+		result = append(result, dataExportDetailItem.AccountDetails.StorageAccount.SharePassword.Index()...)
+	}
+	return result
+}
+
+// indexDataboxJobDataBoxHeavyDataImportDetailsManagedDiskSharePassword an index function for databox_v20250701.Job .spec.details.dataBoxHeavy.dataImportDetails.accountDetails.managedDisk.sharePassword
+func indexDataboxJobDataBoxHeavyDataImportDetailsManagedDiskSharePassword(rawObj client.Object) []string {
+	obj, ok := rawObj.(*databox_v20250701.Job)
+	if !ok {
+		return nil
+	}
+	var result []string
+	if obj.Spec.Details == nil {
+		return nil
+	}
+	if obj.Spec.Details.DataBoxHeavy == nil {
+		return nil
+	}
+	for _, dataImportDetailItem := range obj.Spec.Details.DataBoxHeavy.DataImportDetails {
+		if dataImportDetailItem.AccountDetails == nil {
+			continue
+		}
+		if dataImportDetailItem.AccountDetails.ManagedDisk == nil {
+			continue
+		}
+		if dataImportDetailItem.AccountDetails.ManagedDisk.SharePassword == nil {
+			continue
+		}
+		result = append(result, dataImportDetailItem.AccountDetails.ManagedDisk.SharePassword.Index()...)
+	}
+	return result
+}
+
+// indexDataboxJobDataBoxHeavyDataImportDetailsStorageAccountSharePassword an index function for databox_v20250701.Job .spec.details.dataBoxHeavy.dataImportDetails.accountDetails.storageAccount.sharePassword
+func indexDataboxJobDataBoxHeavyDataImportDetailsStorageAccountSharePassword(rawObj client.Object) []string {
+	obj, ok := rawObj.(*databox_v20250701.Job)
+	if !ok {
+		return nil
+	}
+	var result []string
+	if obj.Spec.Details == nil {
+		return nil
+	}
+	if obj.Spec.Details.DataBoxHeavy == nil {
+		return nil
+	}
+	for _, dataImportDetailItem := range obj.Spec.Details.DataBoxHeavy.DataImportDetails {
+		if dataImportDetailItem.AccountDetails == nil {
+			continue
+		}
+		if dataImportDetailItem.AccountDetails.StorageAccount == nil {
+			continue
+		}
+		if dataImportDetailItem.AccountDetails.StorageAccount.SharePassword == nil {
+			continue
+		}
+		result = append(result, dataImportDetailItem.AccountDetails.StorageAccount.SharePassword.Index()...)
+	}
+	return result
+}
+
+// indexDataboxJobDataBoxHeavyDevicePassword an index function for databox_v20250701.Job .spec.details.dataBoxHeavy.devicePassword
+func indexDataboxJobDataBoxHeavyDevicePassword(rawObj client.Object) []string {
+	obj, ok := rawObj.(*databox_v20250701.Job)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Details == nil {
+		return nil
+	}
+	if obj.Spec.Details.DataBoxHeavy == nil {
+		return nil
+	}
+	if obj.Spec.Details.DataBoxHeavy.DevicePassword == nil {
+		return nil
+	}
+	return obj.Spec.Details.DataBoxHeavy.DevicePassword.Index()
+}
+
 // indexDataboxedgeDataBoxEdgeDevicesRoleIoTDeviceDetailsSymmetricKeyConnectionStringEncryptionCertThumbprint an index function for databoxedge_v20231201.DataBoxEdgeDevicesRole .spec.ioTRole.ioTDeviceDetails.authentication.symmetricKey.connectionString.encryptionCertThumbprint
 func indexDataboxedgeDataBoxEdgeDevicesRoleIoTDeviceDetailsSymmetricKeyConnectionStringEncryptionCertThumbprint(rawObj client.Object) []string {
 	obj, ok := rawObj.(*databoxedge_v20231201.DataBoxEdgeDevicesRole)
@@ -20973,6 +21753,25 @@ func indexHybridnetworkSiteNetworkServiceId(rawObj client.Object) []string {
 		return nil
 	}
 	return obj.Spec.Properties.NetworkServiceDesignVersionResourceReference.Secret.Id.Index()
+}
+
+// indexImportexportJobBitLockerKey an index function for importexport_v20200801.Job .spec.properties.driveList.bitLockerKey
+func indexImportexportJobBitLockerKey(rawObj client.Object) []string {
+	obj, ok := rawObj.(*importexport_v20200801.Job)
+	if !ok {
+		return nil
+	}
+	var result []string
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	for _, driveListItem := range obj.Spec.Properties.DriveList {
+		if driveListItem.BitLockerKey == nil {
+			continue
+		}
+		result = append(result, driveListItem.BitLockerKey.Index()...)
+	}
+	return result
 }
 
 // indexInformaticaOrganizationToken an index function for informatica_v20251127.Organization .spec.linkOrganization.token

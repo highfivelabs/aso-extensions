@@ -215,8 +215,15 @@ resources:
 - azurestackhcivm.azure.hfl.dev_virtualharddisks.yaml
 - azurestackhcivm.azure.hfl.dev_virtualmachineinstances.yaml
 - azurestackhcivm.azure.hfl.dev_virtualmachineinstancesguestagents.yaml
+- baremetalinfrastructure.azure.hfl.dev_baremetalstorageinstances.yaml
 - batch.azure.hfl.dev_batchaccountsapplications.yaml
 - batch.azure.hfl.dev_batchaccountspools.yaml
+- billingbenefits.azure.hfl.dev_conditionalcredits.yaml
+- billingbenefits.azure.hfl.dev_credits.yaml
+- billingbenefits.azure.hfl.dev_creditssources.yaml
+- billingbenefits.azure.hfl.dev_discounts.yaml
+- billingbenefits.azure.hfl.dev_freeservices.yaml
+- billingbenefits.azure.hfl.dev_maccs.yaml
 - botservice.azure.hfl.dev_botservices.yaml
 - botservice.azure.hfl.dev_botserviceschannels.yaml
 - botservice.azure.hfl.dev_botservicesconnections.yaml
@@ -346,6 +353,7 @@ resources:
 - dashboard.azure.hfl.dev_grafanamanagedprivateendpoints.yaml
 - dashboard.azure.hfl.dev_grafanaprivateendpointconnections.yaml
 - dashboard.azure.hfl.dev_grafanas.yaml
+- databox.azure.hfl.dev_jobs.yaml
 - databoxedge.azure.hfl.dev_databoxedgedevices.yaml
 - databoxedge.azure.hfl.dev_databoxedgedevicesbandwidthschedules.yaml
 - databoxedge.azure.hfl.dev_databoxedgedevicesdiagnosticproactivelogcollectionsettings.yaml
@@ -494,6 +502,7 @@ resources:
 - devcenter.azure.hfl.dev_projectscatalogs.yaml
 - devcenter.azure.hfl.dev_projectspools.yaml
 - devcenter.azure.hfl.dev_projectspoolsschedules.yaml
+- devhub.azure.hfl.dev_workflows.yaml
 - deviceregistry.azure.hfl.dev_assetendpointprofiles.yaml
 - deviceregistry.azure.hfl.dev_assets.yaml
 - deviceregistry.azure.hfl.dev_namespaces.yaml
@@ -649,6 +658,7 @@ resources:
 - fileshares.azure.hfl.dev_fileshares.yaml
 - fileshares.azure.hfl.dev_filesharesfilesharesnapshots.yaml
 - fileshares.azure.hfl.dev_filesharesprivateendpointconnections.yaml
+- fluidrelay.azure.hfl.dev_fluidrelayservers.yaml
 - github.azure.hfl.dev_networksettings.yaml
 - graphservices.azure.hfl.dev_accounts.yaml
 - guestconfiguration.azure.hfl.dev_guestconfigurationassignments.yaml
@@ -694,6 +704,7 @@ resources:
 - hybridnetwork.azure.hfl.dev_publishersnetworkservicedesignversions.yaml
 - hybridnetwork.azure.hfl.dev_sitenetworkservices.yaml
 - hybridnetwork.azure.hfl.dev_sites.yaml
+- importexport.azure.hfl.dev_jobs.yaml
 - informatica.azure.hfl.dev_organizations.yaml
 - informatica.azure.hfl.dev_organizationsserverlessruntimes.yaml
 - insights.azure.hfl.dev_componentsanalyticsitems.yaml
@@ -831,6 +842,9 @@ resources:
 - management.azure.hfl.dev_servicegroups.yaml
 - manufacturingplatform.azure.hfl.dev_manufacturingdataservices.yaml
 - maps.azure.hfl.dev_accounts.yaml
+- marketplace.azure.hfl.dev_privatestores.yaml
+- marketplace.azure.hfl.dev_privatestorescollections.yaml
+- marketplace.azure.hfl.dev_privatestorescollectionsoffers.yaml
 - migrate.azure.hfl.dev_assessmentprojects.yaml
 - migrate.azure.hfl.dev_assessmentprojectsaksassessments.yaml
 - migrate.azure.hfl.dev_assessmentprojectsgroups.yaml
