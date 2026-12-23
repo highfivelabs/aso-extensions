@@ -16,6 +16,7 @@ rules:
   - app.azure.hfl.dev
   - appcomplianceautomation.azure.hfl.dev
   - appconfiguration.azure.hfl.dev
+  - appplatform.azure.hfl.dev
   - arize.azure.hfl.dev
   - attestation.azure.hfl.dev
   - authorization.azure.hfl.dev
@@ -201,6 +202,7 @@ rules:
   - app.azure.hfl.dev
   - appcomplianceautomation.azure.hfl.dev
   - appconfiguration.azure.hfl.dev
+  - appplatform.azure.hfl.dev
   - arize.azure.hfl.dev
   - attestation.azure.hfl.dev
   - authorization.azure.hfl.dev

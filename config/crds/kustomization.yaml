@@ -116,6 +116,17 @@ resources:
 - appcomplianceautomation.azure.hfl.dev_reportsscopingconfigurations.yaml
 - appcomplianceautomation.azure.hfl.dev_reportswebhooks.yaml
 - appconfiguration.azure.hfl.dev_configurationstoresprivateendpointconnections.yaml
+- appplatform.azure.hfl.dev_springapms.yaml
+- appplatform.azure.hfl.dev_springapps.yaml
+- appplatform.azure.hfl.dev_springappsbindings.yaml
+- appplatform.azure.hfl.dev_springappsdeployments.yaml
+- appplatform.azure.hfl.dev_springappsdomains.yaml
+- appplatform.azure.hfl.dev_springcertificates.yaml
+- appplatform.azure.hfl.dev_springconfigservers.yaml
+- appplatform.azure.hfl.dev_springcontainerregistries.yaml
+- appplatform.azure.hfl.dev_springmonitoringsettings.yaml
+- appplatform.azure.hfl.dev_springs.yaml
+- appplatform.azure.hfl.dev_springstorages.yaml
 - arize.azure.hfl.dev_organizations.yaml
 - attestation.azure.hfl.dev_attestationproviders.yaml
 - attestation.azure.hfl.dev_attestationprovidersprivateendpointconnections.yaml
