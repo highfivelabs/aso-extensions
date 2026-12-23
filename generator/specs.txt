@@ -188,3 +188,5 @@ specification/baremetalinfrastructure
 specification/securityandcompliance
 specification/billing
 specification/databasewatcher
+specification/servicelinker
+specification/computelimit

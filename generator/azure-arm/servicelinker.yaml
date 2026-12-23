@@ -1,0 +1,48 @@
+# Connections of Service Connector kept in a resource group rather than on an app
+# (Microsoft.ServiceLinker/locations/connectors, 2024-04-01, the newest stable
+# version). Azure Service Operator has the Linker, on an app, and not this
+# (docs/plan.md f144); the labels are its servicelinker.yaml's.
+typeFilters:
+  - action: include
+    group: servicelinker
+    version: v20240401
+    because: the newest stable version
+  - action: prune
+    group: servicelinker
+    because: every other version is left alone
+groupModelConfiguration:
+  2024-04-01:
+    Locations_Connector:
+      $exportAs: Connector
+      $supportedFrom: v0.1.0
+      $operatorSpecProperties:
+        - name: Location
+          type: string
+          description: 'The Azure region in the ARM ID (where the connection is kept); required, and fixed once set. <br> +kubebuilder:validation:MinLength=1 <br> +kubebuilder:validation:Pattern="^[^/?#%]+$"'
+    AzureResource:
+      Id:
+        $referenceType: arm # the target resource
+    ConfigurationStore:
+      AppConfigurationId:
+        $referenceType: arm # the App Configuration store
+    SecretStore:
+      KeyVaultId:
+        $referenceType: arm # the key vault
+    EasyAuthMicrosoftEntraIDAuthInfo:
+      ClientId:
+        $importConfigMapMode: optional
+    ServicePrincipalCertificateAuthInfo:
+      ClientId:
+        $importConfigMapMode: optional
+      PrincipalId:
+        $importConfigMapMode: optional
+    ServicePrincipalSecretAuthInfo:
+      ClientId:
+        $importConfigMapMode: optional
+      PrincipalId:
+        $importConfigMapMode: optional
+    UserAssignedIdentityAuthInfo:
+      ClientId:
+        $importConfigMapMode: optional
+      SubscriptionId:
+        $importConfigMapMode: optional

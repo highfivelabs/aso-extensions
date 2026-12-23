@@ -1,0 +1,27 @@
+# Preview features a subscription registers (Microsoft.Features, 2021-07-01, the
+# newest stable version). Azure Service Operator has none of it (docs/plan.md
+# f144). Owned by the subscription; named after the feature.
+typeFilters:
+  - action: include
+    group: features
+    version: v20210701
+    because: the newest stable version
+  - action: prune
+    group: features
+    because: every other version is left alone
+typeTransformers:
+  - group: features
+    version: v20210701
+    name: SubscriptionFeatureRegistration_Properties_Spec
+    property: State
+    remove: true
+    because: set by Azure; should be marked readOnly
+groupModelConfiguration:
+  2021-07-01:
+    FeatureProviders_SubscriptionFeatureRegistration:
+      $exportAs: SubscriptionFeatureRegistration
+      $supportedFrom: v0.1.0
+      $operatorSpecProperties:
+        - name: ProviderNamespace
+          type: string
+          description: 'The resource provider namespace in the ARM ID (such as Microsoft.Compute); required, and fixed once set. <br> +kubebuilder:validation:MinLength=1 <br> +kubebuilder:validation:Pattern="^[^/?#%]+$"'

@@ -1,6 +1,12 @@
 typeTransformers:
   - group: web
     version: v20260715
+    name: HybridConnectionProperties_STATUS
+    property: SendKeyValue
+    remove: true
+    because: a Relay key; the status never holds it
+  - group: web
+    version: v20260715
     name: AzureBlobStorageApplicationLogsConfig_STATUS;AzureBlobStorageHttpLogsConfig_STATUS;AzureTableStorageApplicationLogsConfig_STATUS
     property: SasUrl
     remove: true
@@ -49,6 +55,21 @@ typeFilters:
     because: every other version is left alone
 groupModelConfiguration:
   2026-07-15:
+    # Hybrid connections of an app and of a slot: the namespace in the path is
+    # the spec's serviceBusNamespace, no resource (generator/fixed-segments.txt).
+    Sites_HybridConnectionNamespaces_Relay:
+      $exportAs: SitesHybridConnectionNamespacesRelay
+      $supportedFrom: v0.1.0
+    Sites_Slots_HybridConnectionNamespaces_Relay:
+      $exportAs: SitesSlotsHybridConnectionNamespacesRelay
+      $supportedFrom: v0.1.0
+    HybridConnectionProperties:
+      RelayArmUri:
+        $referenceType: arm # the hybrid connection in Azure Relay, our NamespacesHybridConnection
+      SendKeyName:
+        $importSecretMode: never # the name of a key
+      SendKeyValue:
+        $importSecretMode: required # the key: from a Secret
     Certificate:
       $exportAs: Certificate
       $supportedFrom: v0.1.0

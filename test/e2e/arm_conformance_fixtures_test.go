@@ -1149,6 +1149,35 @@ func init() {
 	f["edgeorder.azure.hfl.dev/OrderItem"] = conformanceFixture{once: true}
 	// A Data Box job is made by one PUT and updated by none (f140).
 	f["databox.azure.hfl.dev/Job"] = conformanceFixture{once: true}
+	// Kinds whose ARM ID holds a name read from the spec, required for that
+	// (f144, generator/fixed-segments.txt).
+	inPath := func(names map[string]any) conformanceFixture {
+		return conformanceFixture{spec: func(*conformanceContext) map[string]any { return map[string]any{"operatorSpec": names} }}
+	}
+	region := map[string]any{"location": "westeurope"}
+	column := map[string]any{"schemaName": "dbo", "tableName": "customers", "columnName": "email"}
+	rule := map[string]any{"ruleId": "VA2065"}
+	for kind, names := range map[string]map[string]any{
+		"sql.azure.hfl.dev/ServerTrustGroup":                                               region,
+		"servicelinker.azure.hfl.dev/Connector":                                            region,
+		"computelimit.azure.hfl.dev/GuestSubscription":                                     region,
+		"computelimit.azure.hfl.dev/SharedLimitCap":                                        region,
+		"computelimit.azure.hfl.dev/SharedLimitCapsMemberCapOverride":                      region,
+		"computelimit.azure.hfl.dev/SharedLimit":                                           region,
+		"computelimit.azure.hfl.dev/TrustedHostSubscription":                               region,
+		"features.azure.hfl.dev/SubscriptionFeatureRegistration":                           {"providerNamespace": "Microsoft.Compute"},
+		"sql.azure.hfl.dev/ServersDatabasesSensitivityLabel":                               column,
+		"sql.azure.hfl.dev/ManagedInstancesDatabasesSensitivityLabel":                      column,
+		"synapse.azure.hfl.dev/WorkspacesSqlPoolsSensitivityLabel":                         column,
+		"sql.azure.hfl.dev/ServersDatabasesVulnerabilityAssessmentsRulesBaseline":          rule,
+		"sql.azure.hfl.dev/ManagedInstancesDatabasesVulnerabilityAssessmentsRulesBaseline": rule,
+		"synapse.azure.hfl.dev/WorkspacesSqlPoolsVulnerabilityAssessmentsRulesBaseline":    rule,
+	} {
+		f[kind] = inPath(names)
+	}
+	relay := conformanceFixture{spec: func(*conformanceContext) map[string]any { return map[string]any{"serviceBusNamespace": "relay"} }}
+	f["web.azure.hfl.dev/SitesHybridConnectionNamespacesRelay"] = relay
+	f["web.azure.hfl.dev/SitesSlotsHybridConnectionNamespacesRelay"] = relay
 	for k, v := range f {
 		conformanceFixtures[k] = v
 	}

@@ -1,0 +1,49 @@
+# Compute limits a host subscription shares with guest subscriptions
+# (Microsoft.ComputeLimit, 2026-07-31, the newest stable version). Azure Service
+# Operator has none of it (docs/plan.md f144). Owned by the subscription; a
+# member's cap by our SharedLimitCap.
+typeFilters:
+  - action: include
+    group: computelimit
+    version: v20260731
+    because: the newest stable version
+  - action: prune
+    group: computelimit
+    because: every other version is left alone
+groupModelConfiguration:
+  2026-07-31:
+    Locations_GuestSubscription:
+      $exportAs: GuestSubscription
+      $supportedFrom: v0.1.0
+      $operatorSpecProperties:
+        - name: Location
+          type: string
+          description: 'The Azure region in the ARM ID (the region the limit is for); required, and fixed once set. <br> +kubebuilder:validation:MinLength=1 <br> +kubebuilder:validation:Pattern="^[^/?#%]+$"'
+    Locations_SharedLimitCap:
+      $exportAs: SharedLimitCap
+      $supportedFrom: v0.1.0
+      $operatorSpecProperties:
+        - name: Location
+          type: string
+          description: 'The Azure region in the ARM ID (the region the limit is for); required, and fixed once set. <br> +kubebuilder:validation:MinLength=1 <br> +kubebuilder:validation:Pattern="^[^/?#%]+$"'
+    Locations_SharedLimit:
+      $exportAs: SharedLimit
+      $supportedFrom: v0.1.0
+      $operatorSpecProperties:
+        - name: Location
+          type: string
+          description: 'The Azure region in the ARM ID (the region the limit is for); required, and fixed once set. <br> +kubebuilder:validation:MinLength=1 <br> +kubebuilder:validation:Pattern="^[^/?#%]+$"'
+    Locations_TrustedHostSubscription:
+      $exportAs: TrustedHostSubscription
+      $supportedFrom: v0.1.0
+      $operatorSpecProperties:
+        - name: Location
+          type: string
+          description: 'The Azure region in the ARM ID (the region the limit is for); required, and fixed once set. <br> +kubebuilder:validation:MinLength=1 <br> +kubebuilder:validation:Pattern="^[^/?#%]+$"'
+    Locations_SharedLimitCaps_MemberCapOverride:
+      $exportAs: SharedLimitCapsMemberCapOverride
+      $supportedFrom: v0.1.0
+      $operatorSpecProperties:
+        - name: Location
+          type: string
+          description: 'The Azure region in the ARM ID (the region of its SharedLimitCap); required, and fixed once set. <br> +kubebuilder:validation:MinLength=1 <br> +kubebuilder:validation:Pattern="^[^/?#%]+$"'

@@ -8,6 +8,26 @@
 # at the pin). The catalog's avm-res-sql-server needs both (2026-11-13).
 # Owned by ASO's Server and ServersDatabase.
 typeTransformers:
+  - name: Servers_Databases_VulnerabilityAssessments_Rules_Baseline_Name_Spec
+    group: sql
+    version: v20250101
+    target:
+      name: string
+    because: >-
+      A baseline is named master or default. ASO's generator keeps such an
+      enum in the storage version, which then imports the API version that
+      imports it, an import cycle (as operationalinsights.yaml says). A
+      string it is; Azure refuses any other name.
+  - name: ManagedInstances_Databases_VulnerabilityAssessments_Rules_Baseline_Name_Spec
+    group: sql
+    version: v20250101
+    target:
+      name: string
+    because: >-
+      A baseline is named master or default. ASO's generator keeps such an
+      enum in the storage version, which then imports the API version that
+      imports it, an import cycle (as operationalinsights.yaml says). A
+      string it is; Azure refuses any other name.
   - group: sql
     version: v20250101
     name: SecurityAlertPolicyProperties_STATUS;SecurityAlertsPolicyProperties_STATUS
@@ -253,3 +273,60 @@ groupModelConfiguration:
         $referenceType: arm # the member database
       Password:
         $importSecretMode: required # the member database user's password
+    # Below segments that are no resource (generator/fixed-segments.txt).
+    Locations_ServerTrustGroup:
+      $exportAs: ServerTrustGroup
+      $supportedFrom: v0.1.0
+      $operatorSpecProperties:
+        - name: Location
+          type: string
+          description: 'The Azure region in the ARM ID (the region of the group's managed instances); required, and fixed once set. <br> +kubebuilder:validation:MinLength=1 <br> +kubebuilder:validation:Pattern="^[^/?#%]+$"'
+    Servers_Databases_Schemas_Tables_Columns_SensitivityLabel:
+      $exportAs: ServersDatabasesSensitivityLabel
+      $supportedFrom: v0.1.0
+      $operatorSpecProperties:
+        - name: SchemaName
+          type: string
+          description: 'The schema in the ARM ID (the schema of the labelled column); required, and fixed once set. <br> +kubebuilder:validation:MinLength=1 <br> +kubebuilder:validation:Pattern="^[^/?#%]+$"'
+        - name: TableName
+          type: string
+          description: 'The table in the ARM ID (the table of the labelled column); required, and fixed once set. <br> +kubebuilder:validation:MinLength=1 <br> +kubebuilder:validation:Pattern="^[^/?#%]+$"'
+        - name: ColumnName
+          type: string
+          description: 'The column in the ARM ID (the labelled column); required, and fixed once set. <br> +kubebuilder:validation:MinLength=1 <br> +kubebuilder:validation:Pattern="^[^/?#%]+$"'
+    ManagedInstances_Databases_Schemas_Tables_Columns_SensitivityLabel:
+      $exportAs: ManagedInstancesDatabasesSensitivityLabel
+      $supportedFrom: v0.1.0
+      $operatorSpecProperties:
+        - name: SchemaName
+          type: string
+          description: 'The schema in the ARM ID (the schema of the labelled column); required, and fixed once set. <br> +kubebuilder:validation:MinLength=1 <br> +kubebuilder:validation:Pattern="^[^/?#%]+$"'
+        - name: TableName
+          type: string
+          description: 'The table in the ARM ID (the table of the labelled column); required, and fixed once set. <br> +kubebuilder:validation:MinLength=1 <br> +kubebuilder:validation:Pattern="^[^/?#%]+$"'
+        - name: ColumnName
+          type: string
+          description: 'The column in the ARM ID (the labelled column); required, and fixed once set. <br> +kubebuilder:validation:MinLength=1 <br> +kubebuilder:validation:Pattern="^[^/?#%]+$"'
+    Servers_Databases_VulnerabilityAssessments_Rules_Baseline:
+      $exportAs: ServersDatabasesVulnerabilityAssessmentsRulesBaseline
+      $supportedFrom: v0.1.0
+      $operatorSpecProperties:
+        - name: RuleId
+          type: string
+          description: 'The vulnerability assessment rule in the ARM ID (such as VA2065); required, and fixed once set. <br> +kubebuilder:validation:MinLength=1 <br> +kubebuilder:validation:Pattern="^[^/?#%]+$"'
+    ManagedInstances_Databases_VulnerabilityAssessments_Rules_Baseline:
+      $exportAs: ManagedInstancesDatabasesVulnerabilityAssessmentsRulesBaseline
+      $supportedFrom: v0.1.0
+      $operatorSpecProperties:
+        - name: RuleId
+          type: string
+          description: 'The vulnerability assessment rule in the ARM ID (such as VA2065); required, and fixed once set. <br> +kubebuilder:validation:MinLength=1 <br> +kubebuilder:validation:Pattern="^[^/?#%]+$"'
+    Servers_Databases_SqlVulnerabilityAssessments_Baseline:
+      $exportAs: ServersDatabasesSqlVulnerabilityAssessmentsBaseline
+      $supportedFrom: v0.1.0
+    Servers_Databases_SqlVulnerabilityAssessments_Baselines_Rule:
+      $exportAs: ServersDatabasesSqlVulnerabilityAssessmentsBaselinesRule
+      $supportedFrom: v0.1.0
+    ServerInfo:
+      ServerId:
+        $referenceType: arm # a managed instance of the group

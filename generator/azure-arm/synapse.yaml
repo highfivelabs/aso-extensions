@@ -31,6 +31,16 @@ typeFilters:
     group: synapse
     because: every other version is left alone (ASO has the workspace and its Spark pools)
 typeTransformers:
+  - name: Workspaces_SqlPools_VulnerabilityAssessments_Rules_Baseline_Name_Spec
+    group: synapse
+    version: v20210601
+    target:
+      name: string
+    because: >-
+      A baseline is named master or default. ASO's generator keeps such an
+      enum in the storage version, which then imports the API version that
+      imports it, an import cycle (as operationalinsights.yaml says). A
+      string it is; Azure refuses any other name.
   - group: synapse
     version: v20210601
     name: ServerBlobAuditingPolicyProperties_STATUS;ExtendedServerBlobAuditingPolicyProperties_STATUS;ServerSecurityAlertPolicyProperties_STATUS
@@ -215,3 +225,24 @@ groupModelConfiguration:
         $referenceType: arm # the pool restored or copied from (as ASO's sql.yaml labels a database's)
       RecoverableDatabaseId:
         $referenceType: arm # the geo-backup a pool is recovered from
+    # Below segments that are no resource (generator/fixed-segments.txt).
+    Workspaces_SqlPools_Schemas_Tables_Columns_SensitivityLabel:
+      $exportAs: WorkspacesSqlPoolsSensitivityLabel
+      $supportedFrom: v0.1.0
+      $operatorSpecProperties:
+        - name: SchemaName
+          type: string
+          description: 'The schema in the ARM ID (the schema of the labelled column); required, and fixed once set. <br> +kubebuilder:validation:MinLength=1 <br> +kubebuilder:validation:Pattern="^[^/?#%]+$"'
+        - name: TableName
+          type: string
+          description: 'The table in the ARM ID (the table of the labelled column); required, and fixed once set. <br> +kubebuilder:validation:MinLength=1 <br> +kubebuilder:validation:Pattern="^[^/?#%]+$"'
+        - name: ColumnName
+          type: string
+          description: 'The column in the ARM ID (the labelled column); required, and fixed once set. <br> +kubebuilder:validation:MinLength=1 <br> +kubebuilder:validation:Pattern="^[^/?#%]+$"'
+    Workspaces_SqlPools_VulnerabilityAssessments_Rules_Baseline:
+      $exportAs: WorkspacesSqlPoolsVulnerabilityAssessmentsRulesBaseline
+      $supportedFrom: v0.1.0
+      $operatorSpecProperties:
+        - name: RuleId
+          type: string
+          description: 'The vulnerability assessment rule in the ARM ID (such as VA2065); required, and fixed once set. <br> +kubebuilder:validation:MinLength=1 <br> +kubebuilder:validation:Pattern="^[^/?#%]+$"'

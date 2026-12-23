@@ -885,7 +885,12 @@ func (a *ARM) exists(scope string) bool {
 // a Sentinel workspace's threatIntelligence/main (its indicators) and a
 // Defender for Cloud location in a resource group, locations/{l} (its JIT
 // network access policies). Each is there when the scope above it is.
-var fixedParents = regexp.MustCompile(`(?i)^(.+)/providers/(Microsoft\.SecurityInsights/threatIntelligence/main|Microsoft\.Security/locations/[^/]+)$`)
+var fixedParents = regexp.MustCompile(`(?i)^(.+)/providers/(Microsoft\.SecurityInsights/threatIntelligence/main|Microsoft\.(?:Security|Sql|ServiceLinker|ComputeLimit)/locations/[^/]+|Microsoft\.Features/featureProviders/[^/]+)$`)
+
+// fixedChildParents are such pairs below a resource: an IoT hub's built-in
+// endpoint, the Relay namespace of an app's hybrid connection, a labelled SQL
+// column and a vulnerability assessment's rule.
+var fixedChildParents = regexp.MustCompile(`(?i)^(.+/(?:iothubs/[^/]+)|.+/providers/microsoft\.web/sites/[^/]+(?:/slots/[^/]+)?|.+/(?:databases|sqlpools)/[^/]+(?:/vulnerabilityassessments/[^/]+)?)/(?:eventhubendpoints/events|hybridconnectionnamespaces/[^/]+|schemas/[^/]+/tables/[^/]+/columns/[^/]+|sqlvulnerabilityassessments/default|rules/[^/]+)$`)
 
 // isFixedParent is whether scope is a fixed pair under a scope that exists.
 func (a *ARM) isFixedParent(scope string) bool {
@@ -895,6 +900,9 @@ func (a *ARM) isFixedParent(scope string) bool {
 	}
 	if m == nil {
 		m = avsWorkloadNetwork.FindStringSubmatch(scope)
+	}
+	if m == nil {
+		m = fixedChildParents.FindStringSubmatch(scope)
 	}
 	return m != nil && a.exists(m[1])
 }
