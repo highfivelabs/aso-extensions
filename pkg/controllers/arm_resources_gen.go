@@ -69,6 +69,8 @@ import (
 	automanage_v20220504 "github.com/highfivelabs/aso-extensions/apis/arm/automanage/v20220504"
 	automanage_v20220504s "github.com/highfivelabs/aso-extensions/apis/arm/automanage/v20220504/storage"
 	automation_customizations "github.com/highfivelabs/aso-extensions/apis/arm/automation/customizations"
+	automation_v20231101 "github.com/highfivelabs/aso-extensions/apis/arm/automation/v20231101"
+	automation_v20231101s "github.com/highfivelabs/aso-extensions/apis/arm/automation/v20231101/storage"
 	automation_v20241023 "github.com/highfivelabs/aso-extensions/apis/arm/automation/v20241023"
 	automation_v20241023s "github.com/highfivelabs/aso-extensions/apis/arm/automation/v20241023/storage"
 	avs_customizations "github.com/highfivelabs/aso-extensions/apis/arm/avs/customizations"
@@ -194,6 +196,9 @@ import (
 	dashboard_customizations "github.com/highfivelabs/aso-extensions/apis/arm/dashboard/customizations"
 	dashboard_v20250801 "github.com/highfivelabs/aso-extensions/apis/arm/dashboard/v20250801"
 	dashboard_v20250801s "github.com/highfivelabs/aso-extensions/apis/arm/dashboard/v20250801/storage"
+	databasewatcher_customizations "github.com/highfivelabs/aso-extensions/apis/arm/databasewatcher/customizations"
+	databasewatcher_v20250102 "github.com/highfivelabs/aso-extensions/apis/arm/databasewatcher/v20250102"
+	databasewatcher_v20250102s "github.com/highfivelabs/aso-extensions/apis/arm/databasewatcher/v20250102/storage"
 	databox_customizations "github.com/highfivelabs/aso-extensions/apis/arm/databox/customizations"
 	databox_v20250701 "github.com/highfivelabs/aso-extensions/apis/arm/databox/v20250701"
 	databox_v20250701s "github.com/highfivelabs/aso-extensions/apis/arm/databox/v20250701/storage"
@@ -1482,6 +1487,7 @@ func getKnownStorageTypes() []*registration.StorageType {
 	result = append(result, &registration.StorageType{Obj: new(automanage_v20220504.ConfigurationProfile)})
 	result = append(result, &registration.StorageType{Obj: new(automanage_v20220504.ConfigurationProfileAssignment)})
 	result = append(result, &registration.StorageType{Obj: new(automanage_v20220504.ConfigurationProfilesVersion)})
+	result = append(result, &registration.StorageType{Obj: new(automation_v20231101.AutomationAccountsPowerShell72Module)})
 	result = append(result, &registration.StorageType{Obj: new(automation_v20241023.AutomationAccount)})
 	result = append(result, &registration.StorageType{
 		Obj: new(automation_v20241023.AutomationAccountsCertificate),
@@ -1547,6 +1553,7 @@ func getKnownStorageTypes() []*registration.StorageType {
 	result = append(result, &registration.StorageType{Obj: new(automation_v20241023.AutomationAccountsJobSchedule)})
 	result = append(result, &registration.StorageType{Obj: new(automation_v20241023.AutomationAccountsModule)})
 	result = append(result, &registration.StorageType{Obj: new(automation_v20241023.AutomationAccountsPrivateEndpointConnection)})
+	result = append(result, &registration.StorageType{Obj: new(automation_v20241023.AutomationAccountsPython3Package)})
 	result = append(result, &registration.StorageType{Obj: new(automation_v20241023.AutomationAccountsRunbook)})
 	result = append(result, &registration.StorageType{Obj: new(automation_v20241023.AutomationAccountsRuntimeEnvironment)})
 	result = append(result, &registration.StorageType{Obj: new(automation_v20241023.AutomationAccountsRuntimeEnvironmentsPackage)})
@@ -3163,6 +3170,7 @@ func getKnownStorageTypes() []*registration.StorageType {
 	result = append(result, &registration.StorageType{Obj: new(dashboard_v20250801.GrafanaIntegrationFabric)})
 	result = append(result, &registration.StorageType{Obj: new(dashboard_v20250801.GrafanaManagedPrivateEndpoint)})
 	result = append(result, &registration.StorageType{Obj: new(dashboard_v20250801.GrafanaPrivateEndpointConnection)})
+	result = append(result, &registration.StorageType{Obj: new(databasewatcher_v20250102.WatchersAlertRuleResource)})
 	result = append(result, &registration.StorageType{
 		Obj: new(databox_v20250701.Job),
 		Indexes: []registration.Index{
@@ -6055,6 +6063,7 @@ func getKnownStorageTypes() []*registration.StorageType {
 	result = append(result, &registration.StorageType{Obj: new(netapp_v20260801.NetAppAccountsBackupVault)})
 	result = append(result, &registration.StorageType{Obj: new(netapp_v20260801.NetAppAccountsBackupVaultsBackup)})
 	result = append(result, &registration.StorageType{Obj: new(netapp_v20260801.NetAppAccountsCapacityPool)})
+	result = append(result, &registration.StorageType{Obj: new(netapp_v20260801.NetAppAccountsCapacityPoolsCache)})
 	result = append(result, &registration.StorageType{Obj: new(netapp_v20260801.NetAppAccountsCapacityPoolsVolume)})
 	result = append(result, &registration.StorageType{
 		Obj: new(netapp_v20260801.NetAppAccountsCapacityPoolsVolumesBucket),
@@ -6132,6 +6141,7 @@ func getKnownStorageTypes() []*registration.StorageType {
 		},
 	})
 	result = append(result, &registration.StorageType{Obj: new(network_v20260301.ApplicationSecurityGroupsAddressPrefixSet)})
+	result = append(result, &registration.StorageType{Obj: new(network_v20260301.AuthenticationPolicy)})
 	result = append(result, &registration.StorageType{Obj: new(network_v20260301.CustomIpPrefix)})
 	result = append(result, &registration.StorageType{Obj: new(network_v20260301.DdosCustomPolicy)})
 	result = append(result, &registration.StorageType{Obj: new(network_v20260301.DscpConfiguration)})
@@ -7616,6 +7626,44 @@ func getKnownStorageTypes() []*registration.StorageType {
 	result = append(result, &registration.StorageType{Obj: new(sql_v20250101.ServersDatabasesGeoBackupPolicy)})
 	result = append(result, &registration.StorageType{Obj: new(sql_v20250101.ServersDatabasesLedgerDigestUpload)})
 	result = append(result, &registration.StorageType{Obj: new(sql_v20250101.ServersDatabasesMaintenanceWindow)})
+	result = append(result, &registration.StorageType{
+		Obj: new(sql_v20250101.ServersDatabasesSyncGroup),
+		Indexes: []registration.Index{
+			{
+				Key:  ".spec.hubDatabasePassword",
+				Func: indexSqlServersDatabasesSyncGroupHubDatabasePassword,
+			},
+		},
+		Watches: []registration.Watch{
+			{
+				Type: &v1.Secret{},
+				MakeEventHandler: watchSecretsFactory(
+					[]string{
+						".spec.hubDatabasePassword",
+					},
+					&sql_v20250101.ServersDatabasesSyncGroupList{}),
+			},
+		},
+	})
+	result = append(result, &registration.StorageType{
+		Obj: new(sql_v20250101.ServersDatabasesSyncGroupsSyncMember),
+		Indexes: []registration.Index{
+			{
+				Key:  ".spec.password",
+				Func: indexSqlServersDatabasesSyncGroupsSyncMemberPassword,
+			},
+		},
+		Watches: []registration.Watch{
+			{
+				Type: &v1.Secret{},
+				MakeEventHandler: watchSecretsFactory(
+					[]string{
+						".spec.password",
+					},
+					&sql_v20250101.ServersDatabasesSyncGroupsSyncMemberList{}),
+			},
+		},
+	})
 	result = append(result, &registration.StorageType{Obj: new(sql_v20250101.ServersDatabasesWorkloadGroup)})
 	result = append(result, &registration.StorageType{Obj: new(sql_v20250101.ServersDatabasesWorkloadGroupsWorkloadClassifier)})
 	result = append(result, &registration.StorageType{
@@ -7666,6 +7714,7 @@ func getKnownStorageTypes() []*registration.StorageType {
 	result = append(result, &registration.StorageType{Obj: new(sql_v20250101.ServersSqlVulnerabilityAssessment)})
 	result = append(result, &registration.StorageType{Obj: new(sql_v20250101.ServersSqlVulnerabilityAssessmentsBaseline)})
 	result = append(result, &registration.StorageType{Obj: new(sql_v20250101.ServersSqlVulnerabilityAssessmentsBaselinesRule)})
+	result = append(result, &registration.StorageType{Obj: new(sql_v20250101.ServersSyncAgent)})
 	result = append(result, &registration.StorageType{
 		Obj: new(sqlvirtualmachine_v20231001.SqlVirtualMachine),
 		Indexes: []registration.Index{
@@ -9186,6 +9235,8 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(automanage_v20220504s.ConfigurationProfile)},
 		&registration.KnownType{Obj: new(automanage_v20220504s.ConfigurationProfileAssignment)},
 		&registration.KnownType{Obj: new(automanage_v20220504s.ConfigurationProfilesVersion)})
+	result = append(result, &registration.KnownType{Obj: new(automation_v20231101.AutomationAccountsPowerShell72Module)})
+	result = append(result, &registration.KnownType{Obj: new(automation_v20231101s.AutomationAccountsPowerShell72Module)})
 	result = append(
 		result,
 		&registration.KnownType{Obj: new(automation_v20241023.AutomationAccount)},
@@ -9199,6 +9250,7 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(automation_v20241023.AutomationAccountsJobSchedule)},
 		&registration.KnownType{Obj: new(automation_v20241023.AutomationAccountsModule)},
 		&registration.KnownType{Obj: new(automation_v20241023.AutomationAccountsPrivateEndpointConnection)},
+		&registration.KnownType{Obj: new(automation_v20241023.AutomationAccountsPython3Package)},
 		&registration.KnownType{Obj: new(automation_v20241023.AutomationAccountsRunbook)},
 		&registration.KnownType{Obj: new(automation_v20241023.AutomationAccountsRuntimeEnvironment)},
 		&registration.KnownType{Obj: new(automation_v20241023.AutomationAccountsRuntimeEnvironmentsPackage)},
@@ -9221,6 +9273,7 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(automation_v20241023s.AutomationAccountsJobSchedule)},
 		&registration.KnownType{Obj: new(automation_v20241023s.AutomationAccountsModule)},
 		&registration.KnownType{Obj: new(automation_v20241023s.AutomationAccountsPrivateEndpointConnection)},
+		&registration.KnownType{Obj: new(automation_v20241023s.AutomationAccountsPython3Package)},
 		&registration.KnownType{Obj: new(automation_v20241023s.AutomationAccountsRunbook)},
 		&registration.KnownType{Obj: new(automation_v20241023s.AutomationAccountsRuntimeEnvironment)},
 		&registration.KnownType{Obj: new(automation_v20241023s.AutomationAccountsRuntimeEnvironmentsPackage)},
@@ -9746,6 +9799,8 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(dashboard_v20250801s.GrafanaIntegrationFabric)},
 		&registration.KnownType{Obj: new(dashboard_v20250801s.GrafanaManagedPrivateEndpoint)},
 		&registration.KnownType{Obj: new(dashboard_v20250801s.GrafanaPrivateEndpointConnection)})
+	result = append(result, &registration.KnownType{Obj: new(databasewatcher_v20250102.WatchersAlertRuleResource)})
+	result = append(result, &registration.KnownType{Obj: new(databasewatcher_v20250102s.WatchersAlertRuleResource)})
 	result = append(result, &registration.KnownType{Obj: new(databox_v20250701.Job)})
 	result = append(result, &registration.KnownType{Obj: new(databox_v20250701s.Job)})
 	result = append(
@@ -10947,6 +11002,7 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(netapp_v20260801.NetAppAccountsBackupVault)},
 		&registration.KnownType{Obj: new(netapp_v20260801.NetAppAccountsBackupVaultsBackup)},
 		&registration.KnownType{Obj: new(netapp_v20260801.NetAppAccountsCapacityPool)},
+		&registration.KnownType{Obj: new(netapp_v20260801.NetAppAccountsCapacityPoolsCache)},
 		&registration.KnownType{Obj: new(netapp_v20260801.NetAppAccountsCapacityPoolsVolume)},
 		&registration.KnownType{Obj: new(netapp_v20260801.NetAppAccountsCapacityPoolsVolumesBucket)},
 		&registration.KnownType{Obj: new(netapp_v20260801.NetAppAccountsCapacityPoolsVolumesSnapshot)},
@@ -10961,6 +11017,7 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(netapp_v20260801s.NetAppAccountsBackupVault)},
 		&registration.KnownType{Obj: new(netapp_v20260801s.NetAppAccountsBackupVaultsBackup)},
 		&registration.KnownType{Obj: new(netapp_v20260801s.NetAppAccountsCapacityPool)},
+		&registration.KnownType{Obj: new(netapp_v20260801s.NetAppAccountsCapacityPoolsCache)},
 		&registration.KnownType{Obj: new(netapp_v20260801s.NetAppAccountsCapacityPoolsVolume)},
 		&registration.KnownType{Obj: new(netapp_v20260801s.NetAppAccountsCapacityPoolsVolumesBucket)},
 		&registration.KnownType{Obj: new(netapp_v20260801s.NetAppAccountsCapacityPoolsVolumesSnapshot)},
@@ -11000,6 +11057,7 @@ func getKnownTypes() []*registration.KnownType {
 		result,
 		&registration.KnownType{Obj: new(network_v20260301.ApplicationGateway)},
 		&registration.KnownType{Obj: new(network_v20260301.ApplicationSecurityGroupsAddressPrefixSet)},
+		&registration.KnownType{Obj: new(network_v20260301.AuthenticationPolicy)},
 		&registration.KnownType{Obj: new(network_v20260301.CustomIpPrefix)},
 		&registration.KnownType{Obj: new(network_v20260301.DdosCustomPolicy)},
 		&registration.KnownType{Obj: new(network_v20260301.DscpConfiguration)},
@@ -11082,6 +11140,7 @@ func getKnownTypes() []*registration.KnownType {
 		result,
 		&registration.KnownType{Obj: new(network_v20260301s.ApplicationGateway)},
 		&registration.KnownType{Obj: new(network_v20260301s.ApplicationSecurityGroupsAddressPrefixSet)},
+		&registration.KnownType{Obj: new(network_v20260301s.AuthenticationPolicy)},
 		&registration.KnownType{Obj: new(network_v20260301s.CustomIpPrefix)},
 		&registration.KnownType{Obj: new(network_v20260301s.DdosCustomPolicy)},
 		&registration.KnownType{Obj: new(network_v20260301s.DscpConfiguration)},
@@ -11762,6 +11821,8 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(sql_v20250101.ServersDatabasesGeoBackupPolicy)},
 		&registration.KnownType{Obj: new(sql_v20250101.ServersDatabasesLedgerDigestUpload)},
 		&registration.KnownType{Obj: new(sql_v20250101.ServersDatabasesMaintenanceWindow)},
+		&registration.KnownType{Obj: new(sql_v20250101.ServersDatabasesSyncGroup)},
+		&registration.KnownType{Obj: new(sql_v20250101.ServersDatabasesSyncGroupsSyncMember)},
 		&registration.KnownType{Obj: new(sql_v20250101.ServersDatabasesWorkloadGroup)},
 		&registration.KnownType{Obj: new(sql_v20250101.ServersDatabasesWorkloadGroupsWorkloadClassifier)},
 		&registration.KnownType{Obj: new(sql_v20250101.ServersDevOpsAuditingSetting)},
@@ -11775,7 +11836,8 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(sql_v20250101.ServersPrivateEndpointConnection)},
 		&registration.KnownType{Obj: new(sql_v20250101.ServersSqlVulnerabilityAssessment)},
 		&registration.KnownType{Obj: new(sql_v20250101.ServersSqlVulnerabilityAssessmentsBaseline)},
-		&registration.KnownType{Obj: new(sql_v20250101.ServersSqlVulnerabilityAssessmentsBaselinesRule)})
+		&registration.KnownType{Obj: new(sql_v20250101.ServersSqlVulnerabilityAssessmentsBaselinesRule)},
+		&registration.KnownType{Obj: new(sql_v20250101.ServersSyncAgent)})
 	result = append(
 		result,
 		&registration.KnownType{Obj: new(sql_v20250101s.InstancePool)},
@@ -11804,6 +11866,8 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(sql_v20250101s.ServersDatabasesGeoBackupPolicy)},
 		&registration.KnownType{Obj: new(sql_v20250101s.ServersDatabasesLedgerDigestUpload)},
 		&registration.KnownType{Obj: new(sql_v20250101s.ServersDatabasesMaintenanceWindow)},
+		&registration.KnownType{Obj: new(sql_v20250101s.ServersDatabasesSyncGroup)},
+		&registration.KnownType{Obj: new(sql_v20250101s.ServersDatabasesSyncGroupsSyncMember)},
 		&registration.KnownType{Obj: new(sql_v20250101s.ServersDatabasesWorkloadGroup)},
 		&registration.KnownType{Obj: new(sql_v20250101s.ServersDatabasesWorkloadGroupsWorkloadClassifier)},
 		&registration.KnownType{Obj: new(sql_v20250101s.ServersDevOpsAuditingSetting)},
@@ -11817,7 +11881,8 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(sql_v20250101s.ServersPrivateEndpointConnection)},
 		&registration.KnownType{Obj: new(sql_v20250101s.ServersSqlVulnerabilityAssessment)},
 		&registration.KnownType{Obj: new(sql_v20250101s.ServersSqlVulnerabilityAssessmentsBaseline)},
-		&registration.KnownType{Obj: new(sql_v20250101s.ServersSqlVulnerabilityAssessmentsBaselinesRule)})
+		&registration.KnownType{Obj: new(sql_v20250101s.ServersSqlVulnerabilityAssessmentsBaselinesRule)},
+		&registration.KnownType{Obj: new(sql_v20250101s.ServersSyncAgent)})
 	result = append(
 		result,
 		&registration.KnownType{Obj: new(sqlvirtualmachine_v20231001.SqlVirtualMachine)},
@@ -12161,6 +12226,8 @@ func createScheme() *runtime.Scheme {
 	_ = authorization_v20260701s.AddToScheme(scheme)
 	_ = automanage_v20220504.AddToScheme(scheme)
 	_ = automanage_v20220504s.AddToScheme(scheme)
+	_ = automation_v20231101.AddToScheme(scheme)
+	_ = automation_v20231101s.AddToScheme(scheme)
 	_ = automation_v20241023.AddToScheme(scheme)
 	_ = automation_v20241023s.AddToScheme(scheme)
 	_ = avs_v20260301.AddToScheme(scheme)
@@ -12251,6 +12318,8 @@ func createScheme() *runtime.Scheme {
 	_ = costmanagement_v20260601s.AddToScheme(scheme)
 	_ = dashboard_v20250801.AddToScheme(scheme)
 	_ = dashboard_v20250801s.AddToScheme(scheme)
+	_ = databasewatcher_v20250102.AddToScheme(scheme)
+	_ = databasewatcher_v20250102s.AddToScheme(scheme)
 	_ = databox_v20250701.AddToScheme(scheme)
 	_ = databox_v20250701s.AddToScheme(scheme)
 	_ = databoxedge_v20231201.AddToScheme(scheme)
@@ -12756,7 +12825,9 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &automation_customizations.AutomationAccountsHybridRunbookWorkerGroupExtension{})
 	result = append(result, &automation_customizations.AutomationAccountsJobScheduleExtension{})
 	result = append(result, &automation_customizations.AutomationAccountsModuleExtension{})
+	result = append(result, &automation_customizations.AutomationAccountsPowerShell72ModuleExtension{})
 	result = append(result, &automation_customizations.AutomationAccountsPrivateEndpointConnectionExtension{})
+	result = append(result, &automation_customizations.AutomationAccountsPython3PackageExtension{})
 	result = append(result, &automation_customizations.AutomationAccountsRunbookExtension{})
 	result = append(result, &automation_customizations.AutomationAccountsRuntimeEnvironmentExtension{})
 	result = append(result, &automation_customizations.AutomationAccountsRuntimeEnvironmentsPackageExtension{})
@@ -12974,6 +13045,7 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &dashboard_customizations.GrafanaIntegrationFabricExtension{})
 	result = append(result, &dashboard_customizations.GrafanaManagedPrivateEndpointExtension{})
 	result = append(result, &dashboard_customizations.GrafanaPrivateEndpointConnectionExtension{})
+	result = append(result, &databasewatcher_customizations.WatchersAlertRuleResourceExtension{})
 	result = append(result, &databox_customizations.JobExtension{})
 	result = append(result, &databoxedge_customizations.DataBoxEdgeDeviceExtension{})
 	result = append(result, &databoxedge_customizations.DataBoxEdgeDevicesBandwidthScheduleExtension{})
@@ -13495,6 +13567,7 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &netapp_customizations.NetAppAccountsBackupVaultExtension{})
 	result = append(result, &netapp_customizations.NetAppAccountsBackupVaultsBackupExtension{})
 	result = append(result, &netapp_customizations.NetAppAccountsCapacityPoolExtension{})
+	result = append(result, &netapp_customizations.NetAppAccountsCapacityPoolsCacheExtension{})
 	result = append(result, &netapp_customizations.NetAppAccountsCapacityPoolsVolumeExtension{})
 	result = append(result, &netapp_customizations.NetAppAccountsCapacityPoolsVolumesBucketExtension{})
 	result = append(result, &netapp_customizations.NetAppAccountsCapacityPoolsVolumesSnapshotExtension{})
@@ -13504,6 +13577,7 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &netapp_customizations.NetAppAccountsVolumeGroupExtension{})
 	result = append(result, &network_customizations.ApplicationGatewayExtension{})
 	result = append(result, &network_customizations.ApplicationSecurityGroupsAddressPrefixSetExtension{})
+	result = append(result, &network_customizations.AuthenticationPolicyExtension{})
 	result = append(result, &network_customizations.CustomIpPrefixExtension{})
 	result = append(result, &network_customizations.DdosCustomPolicyExtension{})
 	result = append(result, &network_customizations.DnsResolverDomainListExtension{})
@@ -13870,6 +13944,8 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &sql_customizations.ServersDatabasesGeoBackupPolicyExtension{})
 	result = append(result, &sql_customizations.ServersDatabasesLedgerDigestUploadExtension{})
 	result = append(result, &sql_customizations.ServersDatabasesMaintenanceWindowExtension{})
+	result = append(result, &sql_customizations.ServersDatabasesSyncGroupExtension{})
+	result = append(result, &sql_customizations.ServersDatabasesSyncGroupsSyncMemberExtension{})
 	result = append(result, &sql_customizations.ServersDatabasesWorkloadGroupExtension{})
 	result = append(result, &sql_customizations.ServersDatabasesWorkloadGroupsWorkloadClassifierExtension{})
 	result = append(result, &sql_customizations.ServersDevOpsAuditingSettingExtension{})
@@ -13884,6 +13960,7 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &sql_customizations.ServersSqlVulnerabilityAssessmentExtension{})
 	result = append(result, &sql_customizations.ServersSqlVulnerabilityAssessmentsBaselineExtension{})
 	result = append(result, &sql_customizations.ServersSqlVulnerabilityAssessmentsBaselinesRuleExtension{})
+	result = append(result, &sql_customizations.ServersSyncAgentExtension{})
 	result = append(result, &sqlvirtualmachine_customizations.SqlVirtualMachineExtension{})
 	result = append(result, &sqlvirtualmachine_customizations.SqlVirtualMachineGroupExtension{})
 	result = append(result, &sqlvirtualmachine_customizations.SqlVirtualMachineGroupsAvailabilityGroupListenerExtension{})
@@ -24488,6 +24565,30 @@ func indexSqlManagedInstancesVulnerabilityAssessmentStorageContainerSasKey(rawOb
 		return nil
 	}
 	return obj.Spec.StorageContainerSasKey.Index()
+}
+
+// indexSqlServersDatabasesSyncGroupHubDatabasePassword an index function for sql_v20250101.ServersDatabasesSyncGroup .spec.hubDatabasePassword
+func indexSqlServersDatabasesSyncGroupHubDatabasePassword(rawObj client.Object) []string {
+	obj, ok := rawObj.(*sql_v20250101.ServersDatabasesSyncGroup)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.HubDatabasePassword == nil {
+		return nil
+	}
+	return obj.Spec.HubDatabasePassword.Index()
+}
+
+// indexSqlServersDatabasesSyncGroupsSyncMemberPassword an index function for sql_v20250101.ServersDatabasesSyncGroupsSyncMember .spec.password
+func indexSqlServersDatabasesSyncGroupsSyncMemberPassword(rawObj client.Object) []string {
+	obj, ok := rawObj.(*sql_v20250101.ServersDatabasesSyncGroupsSyncMember)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Password == nil {
+		return nil
+	}
+	return obj.Spec.Password.Index()
 }
 
 // indexSqlServersDevOpsAuditingSettingStorageAccountAccessKey an index function for sql_v20250101.ServersDevOpsAuditingSetting .spec.storageAccountAccessKey

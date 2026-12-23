@@ -276,10 +276,10 @@ Microsoft.Automation,Microsoft.Automation/automationAccounts/jobs,3,,0,,0,3,fals
 Microsoft.Automation,Microsoft.Automation/automationAccounts/jobSchedules,4,,0,automation.azure.hfl.dev/AutomationAccountsJobSchedule,4,0,false,spec_api=2024-10-23; ours_api=2024-10-23,4,0,4,0
 Microsoft.Automation,Microsoft.Automation/automationAccounts/modules,6,,0,automation.azure.hfl.dev/AutomationAccountsModule,6,0,false,spec_api=2024-10-23; ours_api=2024-10-23,6,0,6,0
 Microsoft.Automation,Microsoft.Automation/automationAccounts/nodeConfigurations,8,,0,,0,8,false,spec_api=2024-10-23,3,0,0,3
-Microsoft.Automation,Microsoft.Automation/automationAccounts/powerShell72Modules,6,,0,,0,6,false,spec_api=2023-11-01,6,0,0,6
+Microsoft.Automation,Microsoft.Automation/automationAccounts/powerShell72Modules,6,,0,automation.azure.hfl.dev/AutomationAccountsPowerShell72Module,6,0,false,spec_api=2023-11-01; ours_api=2023-11-01,6,0,6,0
 Microsoft.Automation,Microsoft.Automation/automationAccounts/privateEndpointConnections,4,,0,automation.azure.hfl.dev/AutomationAccountsPrivateEndpointConnection,4,0,false,spec_api=2024-10-23; ours_api=2024-10-23,4,0,4,0
-Microsoft.Automation,Microsoft.Automation/automationAccounts/python2Packages,5,,0,,0,5,false,spec_api=2024-10-23,1,0,0,1
-Microsoft.Automation,Microsoft.Automation/automationAccounts/python3Packages,5,,0,,0,5,false,spec_api=2024-10-23,0,0,0,0
+Microsoft.Automation,Microsoft.Automation/automationAccounts/python2Packages,5,,0,,0,5,false,spec_api=2024-10-23,1,0,1,0
+Microsoft.Automation,Microsoft.Automation/automationAccounts/python3Packages,5,,0,automation.azure.hfl.dev/AutomationAccountsPython3Package,5,0,false,spec_api=2024-10-23; ours_api=2024-10-23,0,0,0,0
 Microsoft.Automation,Microsoft.Automation/automationAccounts/runbooks,24,,0,automation.azure.hfl.dev/AutomationAccountsRunbook,24,0,false,spec_api=2024-10-23; ours_api=2024-10-23,16,0,16,0
 Microsoft.Automation,Microsoft.Automation/automationAccounts/runbooks/draft,3,,0,,0,3,false,spec_api=2024-10-23,3,0,0,3
 Microsoft.Automation,Microsoft.Automation/automationAccounts/runtimeEnvironments,6,,0,automation.azure.hfl.dev/AutomationAccountsRuntimeEnvironment,6,0,false,spec_api=2024-10-23; ours_api=2024-10-23,6,0,6,0
@@ -772,7 +772,7 @@ Microsoft.DatabaseFleetManager,Microsoft.DatabaseFleetManager/fleets/fleetspaces
 Microsoft.DatabaseFleetManager,Microsoft.DatabaseFleetManager/fleets/fleetspaces/firewallRules,2,,0,,0,2,false,spec_api=2025-02-01-preview; spec-preview-only,2,0,0,2
 Microsoft.DatabaseFleetManager,Microsoft.DatabaseFleetManager/fleets/tiers,11,,0,,0,11,false,spec_api=2025-02-01-preview; spec-preview-only,11,0,0,11
 Microsoft.DatabaseWatcher,Microsoft.DatabaseWatcher/watchers,12,databasewatcher.azure.com/Watcher,12,,0,0,false,spec_api=2025-01-02; official_api=2024-10-01-preview; official-api-differs-from-spec,12,12,0,0
-Microsoft.DatabaseWatcher,Microsoft.DatabaseWatcher/watchers/alertRuleResources,5,,0,,0,5,false,spec_api=2025-01-02,5,0,0,5
+Microsoft.DatabaseWatcher,Microsoft.DatabaseWatcher/watchers/alertRuleResources,5,,0,databasewatcher.azure.hfl.dev/WatchersAlertRuleResource,5,0,false,spec_api=2025-01-02; ours_api=2025-01-02,5,0,5,0
 Microsoft.DatabaseWatcher,Microsoft.DatabaseWatcher/watchers/sharedPrivateLinkResources,4,databasewatcher.azure.com/SharedPrivateLink,4,,0,0,false,spec_api=2025-01-02; official_api=2024-10-01-preview; official-api-differs-from-spec,4,4,0,0
 Microsoft.DatabaseWatcher,Microsoft.DatabaseWatcher/watchers/targets,12,databasewatcher.azure.com/Target,12,,0,0,false,spec_api=2025-01-02; official_api=2024-10-01-preview; official-api-differs-from-spec,12,12,0,0
 Microsoft.DataBox,Microsoft.DataBox/jobs,94,,0,databox.azure.hfl.dev/Job,94,0,false,spec_api=2025-07-01; ours_api=2025-07-01,77,0,77,0
@@ -1524,7 +1524,7 @@ Microsoft.NetApp,Microsoft.NetApp/netAppAccounts/backupPolicies,6,,0,netapp.azur
 Microsoft.NetApp,Microsoft.NetApp/netAppAccounts/backupVaults,3,,0,netapp.azure.hfl.dev/NetAppAccountsBackupVault,2,1,false,spec_api=2026-08-01; ours_api=2026-08-01,3,0,2,1
 Microsoft.NetApp,Microsoft.NetApp/netAppAccounts/backupVaults/backups,4,,0,netapp.azure.hfl.dev/NetAppAccountsBackupVaultsBackup,4,0,false,spec_api=2026-08-01; ours_api=2026-08-01,4,0,4,0
 Microsoft.NetApp,Microsoft.NetApp/netAppAccounts/capacityPools,8,,0,netapp.azure.hfl.dev/NetAppAccountsCapacityPool,8,0,false,spec_api=2026-08-01; ours_api=2026-08-01,8,0,8,0
-Microsoft.NetApp,Microsoft.NetApp/netAppAccounts/capacityPools/caches,39,,0,,0,39,false,spec_api=2026-08-01,39,0,15,24
+Microsoft.NetApp,Microsoft.NetApp/netAppAccounts/capacityPools/caches,39,,0,netapp.azure.hfl.dev/NetAppAccountsCapacityPoolsCache,39,0,false,spec_api=2026-08-01; ours_api=2026-08-01,39,0,39,0
 Microsoft.NetApp,Microsoft.NetApp/netAppAccounts/capacityPools/volumes,69,,0,netapp.azure.hfl.dev/NetAppAccountsCapacityPoolsVolume,69,0,false,spec_api=2026-08-01; ours_api=2026-08-01,54,0,54,0
 Microsoft.NetApp,Microsoft.NetApp/netAppAccounts/capacityPools/volumes/buckets,12,,0,netapp.azure.hfl.dev/NetAppAccountsCapacityPoolsVolumesBucket,12,0,false,spec_api=2026-08-01; ours_api=2026-08-01,12,0,12,0
 Microsoft.NetApp,Microsoft.NetApp/netAppAccounts/capacityPools/volumes/snapshots,2,,0,netapp.azure.hfl.dev/NetAppAccountsCapacityPoolsVolumesSnapshot,1,1,false,spec_api=2026-08-01; ours_api=2026-08-01,2,0,1,1
@@ -1537,7 +1537,7 @@ Microsoft.Network,Microsoft.Network/applicationGateways/privateEndpointConnectio
 Microsoft.Network,Microsoft.Network/ApplicationGatewayWebApplicationFirewallPolicies,57,network.azure.com/WebApplicationFirewallPolicy,45,,0,12,false,spec_api=2026-03-01; official_api=2024-01-01; official-api-differs-from-spec,53,45,0,8
 Microsoft.Network,Microsoft.Network/applicationSecurityGroups,3,network.azure.com/ApplicationSecurityGroup,2,,0,1,false,spec_api=2026-03-01; official_api=2024-01-01; official-api-differs-from-spec,3,3,0,0
 Microsoft.Network,Microsoft.Network/applicationSecurityGroups/addressPrefixSets,1,,0,network.azure.hfl.dev/ApplicationSecurityGroupsAddressPrefixSet,1,0,false,spec_api=2026-03-01; ours_api=2026-03-01,1,0,1,0
-Microsoft.Network,Microsoft.Network/authenticationPolicies,14,,0,,0,14,false,spec_api=2026-03-01,14,0,0,14
+Microsoft.Network,Microsoft.Network/authenticationPolicies,14,,0,network.azure.hfl.dev/AuthenticationPolicy,14,0,false,spec_api=2026-03-01; ours_api=2026-03-01,14,0,14,0
 Microsoft.Network,Microsoft.Network/azureFirewalls,64,network.azure.com/AzureFirewall,58,,0,6,false,spec_api=2026-03-01; official_api=2025-03-01; official-api-differs-from-spec,64,58,0,6
 Microsoft.Network,Microsoft.Network/bastionHosts,26,network.azure.com/BastionHost,20,,0,6,false,spec_api=2026-03-01; official_api=2025-03-01; official-api-differs-from-spec,26,20,0,6
 Microsoft.Network,Microsoft.Network/cloudServiceSlots,1,,0,,0,1,false,spec_api=2026-03-01,1,0,0,1
@@ -2117,8 +2117,8 @@ Microsoft.Sql,Microsoft.Sql/servers/databases/schemas/tables/columns/sensitivity
 Microsoft.Sql,Microsoft.Sql/servers/databases/securityAlertPolicies,7,sql.azure.com/ServersDatabasesSecurityAlertPolicy,7,,0,0,false,spec_api=2025-01-01; official_api=2025-01-01,0,0,0,0
 Microsoft.Sql,Microsoft.Sql/servers/databases/sqlVulnerabilityAssessments/baselines,2,,0,,0,2,false,spec_api=2025-01-01,2,0,2,0
 Microsoft.Sql,Microsoft.Sql/servers/databases/sqlVulnerabilityAssessments/baselines/rules,2,,0,,0,2,false,spec_api=2025-01-01,2,0,2,0
-Microsoft.Sql,Microsoft.Sql/servers/databases/syncGroups,18,,0,,0,18,false,spec_api=2025-01-01,13,0,0,13
-Microsoft.Sql,Microsoft.Sql/servers/databases/syncGroups/syncMembers,10,,0,,0,10,false,spec_api=2025-01-01,10,0,0,10
+Microsoft.Sql,Microsoft.Sql/servers/databases/syncGroups,18,,0,sql.azure.hfl.dev/ServersDatabasesSyncGroup,18,0,false,spec_api=2025-01-01; ours_api=2025-01-01,13,0,13,0
+Microsoft.Sql,Microsoft.Sql/servers/databases/syncGroups/syncMembers,10,,0,sql.azure.hfl.dev/ServersDatabasesSyncGroupsSyncMember,10,0,false,spec_api=2025-01-01; ours_api=2025-01-01,10,0,10,0
 Microsoft.Sql,Microsoft.Sql/servers/databases/transparentDataEncryption,2,sql.azure.com/ServersDatabasesTransparentDataEncryption,2,,0,0,false,spec_api=2025-01-01; official_api=2025-01-01,2,2,0,0
 Microsoft.Sql,Microsoft.Sql/servers/databases/users,8,,0,sql.azure.hfl.dev/User,8,0,false,"outside-denominator; a database user, not an ARM resource; ASO's Azure SQL User with Entra users (ASO pull request #5104)",0,0,0,0
 Microsoft.Sql,Microsoft.Sql/servers/databases/vulnerabilityAssessments,6,sql.azure.com/ServersDatabasesVulnerabilityAssessment,6,,0,0,false,spec_api=2025-01-01; official_api=2025-01-01,0,0,0,0
@@ -2148,7 +2148,7 @@ Microsoft.Sql,Microsoft.Sql/servers/securityAlertPolicies,7,sql.azure.com/Server
 Microsoft.Sql,Microsoft.Sql/servers/sqlVulnerabilityAssessments,1,,0,sql.azure.hfl.dev/ServersSqlVulnerabilityAssessment,1,0,false,spec_api=2025-01-01; ours_api=2025-01-01,1,0,1,0
 Microsoft.Sql,Microsoft.Sql/servers/sqlVulnerabilityAssessments/baselines,2,,0,sql.azure.hfl.dev/ServersSqlVulnerabilityAssessmentsBaseline,2,0,false,spec_api=2025-01-01; ours_api=2025-01-01,0,0,0,0
 Microsoft.Sql,Microsoft.Sql/servers/sqlVulnerabilityAssessments/baselines/rules,2,,0,sql.azure.hfl.dev/ServersSqlVulnerabilityAssessmentsBaselinesRule,2,0,false,spec_api=2025-01-01; ours_api=2025-01-01,0,0,0,0
-Microsoft.Sql,Microsoft.Sql/servers/syncAgents,1,,0,,0,1,false,spec_api=2025-01-01,1,0,0,1
+Microsoft.Sql,Microsoft.Sql/servers/syncAgents,1,,0,sql.azure.hfl.dev/ServersSyncAgent,1,0,false,spec_api=2025-01-01; ours_api=2025-01-01,1,0,1,0
 Microsoft.Sql,Microsoft.Sql/servers/virtualNetworkRules,2,sql.azure.com/ServersVirtualNetworkRule,2,,0,0,false,spec_api=2025-01-01; official_api=2025-01-01,2,2,0,0
 Microsoft.Sql,Microsoft.Sql/servers/vulnerabilityAssessments,6,sql.azure.com/ServersVulnerabilityAssessment,6,,0,0,false,spec_api=2025-01-01; official_api=2025-01-01,6,6,0,0
 Microsoft.Sql,Microsoft.Sql/virtualClusters,3,,0,,0,3,false,spec_api=2025-01-01,3,0,0,3

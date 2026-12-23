@@ -240,6 +240,15 @@
 | ApplicationSecurityGroupsAddressPrefixSet_Spec                                                         |           |           |           | v20260301 |
 | AssociationAccessMode                                                                                  |           |           | v20250501 |           |
 | AssociationAccessMode_STATUS                                                                           |           |           | v20250501 |           |
+| AuthenticationPolicy                                                                                   |           |           |           | v20260301 |
+| AuthenticationPolicyPropertiesFormat                                                                   |           |           |           | v20260301 |
+| AuthenticationPolicyPropertiesFormat_STATUS                                                            |           |           |           | v20260301 |
+| AuthenticationPolicy_STATUS                                                                            |           |           |           | v20260301 |
+| AuthenticationPolicy_Spec                                                                              |           |           |           | v20260301 |
+| AuthenticationProviderProperties                                                                       |           |           |           | v20260301 |
+| AuthenticationProviderProperties_STATUS                                                                |           |           |           | v20260301 |
+| AuthenticationScope                                                                                    |           |           |           | v20260301 |
+| AuthenticationScope_STATUS                                                                             |           |           |           | v20260301 |
 | AuthorizationPropertiesFormat                                                                          |           |           |           | v20260301 |
 | AuthorizationPropertiesFormat_STATUS                                                                   |           |           |           | v20260301 |
 | AuthorizationUseStatus                                                                                 |           |           |           | v20260301 |
@@ -957,6 +966,8 @@
 | Office365PolicyProperties                                                                              |           |           |           | v20260301 |
 | Office365PolicyProperties_STATUS                                                                       |           |           |           | v20260301 |
 | OfficeTrafficCategory_STATUS                                                                           |           |           |           | v20260301 |
+| OnUnauthenticatedRequest                                                                               |           |           |           | v20260301 |
+| OnUnauthenticatedRequest_STATUS                                                                        |           |           |           | v20260301 |
 | OpenapiActionType                                                                                      |           |           | v20250501 |           |
 | OpenapiActionType_STATUS                                                                               |           |           | v20250501 |           |
 | OpenapiSubResource                                                                                     |           |           | v20250501 |           |
@@ -1174,6 +1185,8 @@
 | UseHubGateway                                                                                          |           |           |           | v20260301 |
 | UseHubGateway_STATUS                                                                                   |           |           |           | v20260301 |
 | UserAssignedIdentityDetails                                                                            |           |           |           | v20260301 |
+| UserTrustProviderType                                                                                  |           |           |           | v20260301 |
+| UserTrustProviderType_STATUS                                                                           |           |           |           | v20260301 |
 | VerifierWorkspaceProperties                                                                            |           |           |           | v20260301 |
 | VerifierWorkspaceProperties_STATUS                                                                     |           |           |           | v20260301 |
 | VirtualApplianceAdditionalNicProperties                                                                |           |           |           | v20260301 |

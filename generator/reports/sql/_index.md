@@ -36,6 +36,8 @@ no_list: true
 | ServersDatabasesGeoBackupPolicy                          | 2025-01-01  | v20250101   | v0.1.0         | -      |
 | ServersDatabasesLedgerDigestUpload                       | 2025-01-01  | v20250101   | v0.1.0         | -      |
 | ServersDatabasesMaintenanceWindow                        | 2025-01-01  | v20250101   | v0.1.0         | -      |
+| ServersDatabasesSyncGroup                                | 2025-01-01  | v20250101   | v0.1.0         | -      |
+| ServersDatabasesSyncGroupsSyncMember                     | 2025-01-01  | v20250101   | v0.1.0         | -      |
 | ServersDatabasesWorkloadGroup                            | 2025-01-01  | v20250101   | v0.1.0         | -      |
 | ServersDatabasesWorkloadGroupsWorkloadClassifier         | 2025-01-01  | v20250101   | v0.1.0         | -      |
 | ServersDevOpsAuditingSetting                             | 2025-01-01  | v20250101   | v0.1.0         | -      |
@@ -50,4 +52,5 @@ no_list: true
 | ServersSqlVulnerabilityAssessment                        | 2025-01-01  | v20250101   | v0.1.0         | -      |
 | ServersSqlVulnerabilityAssessmentsBaseline               | 2025-01-01  | v20250101   | v0.1.0         | -      |
 | ServersSqlVulnerabilityAssessmentsBaselinesRule          | 2025-01-01  | v20250101   | v0.1.0         | -      |
+| ServersSyncAgent                                         | 2025-01-01  | v20250101   | v0.1.0         | -      |
 

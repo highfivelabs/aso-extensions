@@ -1037,6 +1037,160 @@ ServersDatabasesMaintenanceWindow_Spec: Object (2 properties)
         ├── Duration: *string
         └── StartTime: *string
 
+ServersDatabasesSyncGroup_STATUS: Object (6 properties)
+├── Id: *string
+├── Name: *string
+├── Properties: *Object (11 properties)
+│   ├── ConflictLoggingRetentionInDays: *int
+│   ├── ConflictResolutionPolicy: *Enum (2 values)
+│   │   ├── "HubWin"
+│   │   └── "MemberWin"
+│   ├── EnableConflictLogging: *bool
+│   ├── HubDatabaseUserName: *string
+│   ├── Interval: *int
+│   ├── LastSyncTime: *string
+│   ├── PrivateEndpointName: *string
+│   ├── Schema: *Object (2 properties)
+│   │   ├── MasterSyncMemberName: *string
+│   │   └── Tables: Object (2 properties)[]
+│   │       ├── Columns: Object (3 properties)[]
+│   │       │   ├── DataSize: *string
+│   │       │   ├── DataType: *string
+│   │       │   └── QuotedName: *string
+│   │       └── QuotedName: *string
+│   ├── SyncDatabaseId: *string
+│   ├── SyncState: *Enum (5 values)
+│   │   ├── "Error"
+│   │   ├── "Good"
+│   │   ├── "NotReady"
+│   │   ├── "Progressing"
+│   │   └── "Warning"
+│   └── UsePrivateLinkConnection: *bool
+├── Sku: *Object (5 properties)
+│   ├── Capacity: *int
+│   ├── Family: *string
+│   ├── Name: *string
+│   ├── Size: *string
+│   └── Tier: *string
+├── SystemData: *Object (6 properties)
+│   ├── CreatedAt: *string
+│   ├── CreatedBy: *string
+│   ├── CreatedByType: *Enum (4 values)
+│   │   ├── "Application"
+│   │   ├── "Key"
+│   │   ├── "ManagedIdentity"
+│   │   └── "User"
+│   ├── LastModifiedAt: *string
+│   ├── LastModifiedBy: *string
+│   └── LastModifiedByType: *Enum (4 values)
+│       ├── "Application"
+│       ├── "Key"
+│       ├── "ManagedIdentity"
+│       └── "User"
+└── Type: *string
+
+ServersDatabasesSyncGroup_Spec: Object (3 properties)
+├── Name: string
+├── Properties: *Object (9 properties)
+│   ├── ConflictLoggingRetentionInDays: *int
+│   ├── ConflictResolutionPolicy: *Enum (2 values)
+│   │   ├── "HubWin"
+│   │   └── "MemberWin"
+│   ├── EnableConflictLogging: *bool
+│   ├── HubDatabasePassword: *string
+│   ├── HubDatabaseUserName: *string
+│   ├── Interval: *int
+│   ├── Schema: *Object (2 properties)
+│   │   ├── MasterSyncMemberName: *string
+│   │   └── Tables: Object (2 properties)[]
+│   │       ├── Columns: Object (3 properties)[]
+│   │       │   ├── DataSize: *string
+│   │       │   ├── DataType: *string
+│   │       │   └── QuotedName: *string
+│   │       └── QuotedName: *string
+│   ├── SyncDatabaseId: *string
+│   └── UsePrivateLinkConnection: *bool
+└── Sku: *Object (5 properties)
+    ├── Capacity: *int
+    ├── Family: *string
+    ├── Name: *string
+    ├── Size: *string
+    └── Tier: *string
+
+ServersDatabasesSyncGroupsSyncMember_STATUS: Object (5 properties)
+├── Id: *string
+├── Name: *string
+├── Properties: *Object (11 properties)
+│   ├── DatabaseName: *string
+│   ├── DatabaseType: *Enum (2 values)
+│   │   ├── "AzureSqlDatabase"
+│   │   └── "SqlServerDatabase"
+│   ├── PrivateEndpointName: *string
+│   ├── ServerName: *string
+│   ├── SqlServerDatabaseId: *string
+│   ├── SyncAgentId: *string
+│   ├── SyncDirection: *Enum (3 values)
+│   │   ├── "Bidirectional"
+│   │   ├── "OneWayHubToMember"
+│   │   └── "OneWayMemberToHub"
+│   ├── SyncMemberAzureDatabaseResourceId: *string
+│   ├── SyncState: *Enum (18 values)
+│   │   ├── "DeProvisionFailed"
+│   │   ├── "DeProvisioned"
+│   │   ├── "DeProvisioning"
+│   │   ├── "DisabledBackupRestore"
+│   │   ├── "DisabledTombstoneCleanup"
+│   │   ├── "ProvisionFailed"
+│   │   ├── "Provisioned"
+│   │   ├── "Provisioning"
+│   │   ├── "ReprovisionFailed"
+│   │   ├── "Reprovisioning"
+│   │   ├── "SyncCancelled"
+│   │   ├── "SyncCancelling"
+│   │   ├── "SyncFailed"
+│   │   ├── "SyncInProgress"
+│   │   ├── "SyncSucceeded"
+│   │   ├── "SyncSucceededWithWarnings"
+│   │   ├── "UnProvisioned"
+│   │   └── "UnReprovisioned"
+│   ├── UsePrivateLinkConnection: *bool
+│   └── UserName: *string
+├── SystemData: *Object (6 properties)
+│   ├── CreatedAt: *string
+│   ├── CreatedBy: *string
+│   ├── CreatedByType: *Enum (4 values)
+│   │   ├── "Application"
+│   │   ├── "Key"
+│   │   ├── "ManagedIdentity"
+│   │   └── "User"
+│   ├── LastModifiedAt: *string
+│   ├── LastModifiedBy: *string
+│   └── LastModifiedByType: *Enum (4 values)
+│       ├── "Application"
+│       ├── "Key"
+│       ├── "ManagedIdentity"
+│       └── "User"
+└── Type: *string
+
+ServersDatabasesSyncGroupsSyncMember_Spec: Object (2 properties)
+├── Name: string
+└── Properties: *Object (10 properties)
+    ├── DatabaseName: *string
+    ├── DatabaseType: *Enum (2 values)
+    │   ├── "AzureSqlDatabase"
+    │   └── "SqlServerDatabase"
+    ├── Password: *string
+    ├── ServerName: *string
+    ├── SqlServerDatabaseId: *string
+    ├── SyncAgentId: *string
+    ├── SyncDirection: *Enum (3 values)
+    │   ├── "Bidirectional"
+    │   ├── "OneWayHubToMember"
+    │   └── "OneWayMemberToHub"
+    ├── SyncMemberAzureDatabaseResourceId: *string
+    ├── UsePrivateLinkConnection: *bool
+    └── UserName: *string
+
 ServersDatabasesWorkloadGroup_STATUS: Object (5 properties)
 ├── Id: *string
 ├── Name: *string
@@ -1611,4 +1765,40 @@ ServersSqlVulnerabilityAssessmentsBaselinesRule_Spec: Object (2 properties)
 └── Properties: *Object (2 properties)
     ├── LatestScan: *bool
     └── Results: string[][]
+
+ServersSyncAgent_STATUS: Object (5 properties)
+├── Id: *string
+├── Name: *string
+├── Properties: *Object (7 properties)
+│   ├── ExpiryTime: *string
+│   ├── IsUpToDate: *bool
+│   ├── LastAliveTime: *string
+│   ├── Name: *string
+│   ├── State: *Enum (3 values)
+│   │   ├── "NeverConnected"
+│   │   ├── "Offline"
+│   │   └── "Online"
+│   ├── SyncDatabaseId: *string
+│   └── Version: *string
+├── SystemData: *Object (6 properties)
+│   ├── CreatedAt: *string
+│   ├── CreatedBy: *string
+│   ├── CreatedByType: *Enum (4 values)
+│   │   ├── "Application"
+│   │   ├── "Key"
+│   │   ├── "ManagedIdentity"
+│   │   └── "User"
+│   ├── LastModifiedAt: *string
+│   ├── LastModifiedBy: *string
+│   └── LastModifiedByType: *Enum (4 values)
+│       ├── "Application"
+│       ├── "Key"
+│       ├── "ManagedIdentity"
+│       └── "User"
+└── Type: *string
+
+ServersSyncAgent_Spec: Object (2 properties)
+├── Name: string
+└── Properties: *Object (1 property)
+    └── SyncDatabaseId: *string
 

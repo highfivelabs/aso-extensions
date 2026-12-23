@@ -1160,6 +1160,83 @@ ApplicationSecurityGroupsAddressPrefixSet: Resource
     ├── PropertyBag: genruntime.PropertyBag
     └── Type: *string
 
+AuthenticationPolicy: Resource
+├── Owner: resources/vv20191001.ResourceGroup
+├── Spec: Object (9 properties)
+│   ├── AzureName: string
+│   ├── Identity: *Object (3 properties)
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   ├── Type: *string
+│   │   └── UserAssignedIdentities: Object (2 properties)[]
+│   │       ├── PropertyBag: genruntime.PropertyBag
+│   │       └── Reference: genruntime.ResourceReference
+│   ├── Location: *string
+│   ├── OperatorSpec: *Object (3 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── OriginalVersion: string
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── Properties: *Object (4 properties)
+│   │   ├── AuthenticationProperties: *Object (9 properties)
+│   │   │   ├── Audience: *string
+│   │   │   ├── ClientId: *string
+│   │   │   ├── ClientSecret: *string
+│   │   │   ├── Issuer: *string
+│   │   │   ├── JwksUri: *string
+│   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   ├── Scope: string[]
+│   │   │   ├── SessionCookieName: *string
+│   │   │   └── SessionTimeout: *string
+│   │   ├── OnUnauthenticatedRequest: *string
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── UserTrustProviderType: *string
+│   ├── PropertyBag: genruntime.PropertyBag
+│   └── Tags: map[string]string
+└── Status: Object (11 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── Etag: *string
+    ├── Id: *string
+    ├── Identity: *Object (5 properties)
+    │   ├── PrincipalId: *string
+    │   ├── PropertyBag: genruntime.PropertyBag
+    │   ├── TenantId: *string
+    │   ├── Type: *string
+    │   └── UserAssignedIdentities: map[string]Object (3 properties)
+    │       ├── ClientId: *string
+    │       ├── PrincipalId: *string
+    │       └── PropertyBag: genruntime.PropertyBag
+    ├── Location: *string
+    ├── Name: *string
+    ├── Properties: *Object (7 properties)
+    │   ├── AssociatedResources: string[]
+    │   ├── AuthenticationProperties: *Object (9 properties)
+    │   │   ├── Audience: *string
+    │   │   ├── ClientId: *string
+    │   │   ├── ClientSecret: *string
+    │   │   ├── Issuer: *string
+    │   │   ├── JwksUri: *string
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   ├── Scope: string[]
+    │   │   ├── SessionCookieName: *string
+    │   │   └── SessionTimeout: *string
+    │   ├── OnUnauthenticatedRequest: *string
+    │   ├── PropertyBag: genruntime.PropertyBag
+    │   ├── ProvisioningState: *string
+    │   ├── ResourceGuid: *string
+    │   └── UserTrustProviderType: *string
+    ├── PropertyBag: genruntime.PropertyBag
+    ├── SystemData: *Object (7 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *string
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   ├── LastModifiedByType: *string
+    │   └── PropertyBag: genruntime.PropertyBag
+    ├── Tags: map[string]string
+    └── Type: *string
+
 CustomIpPrefix: Resource
 ├── Owner: resources/vv20191001.ResourceGroup
 ├── Spec: Object (19 properties)

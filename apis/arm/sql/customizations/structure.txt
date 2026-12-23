@@ -53,6 +53,10 @@ ServersDatabasesLedgerDigestUploadExtension: Object (0 properties)
 
 ServersDatabasesMaintenanceWindowExtension: Object (0 properties)
 
+ServersDatabasesSyncGroupExtension: Object (0 properties)
+
+ServersDatabasesSyncGroupsSyncMemberExtension: Object (0 properties)
+
 ServersDatabasesWorkloadGroupExtension: Object (0 properties)
 
 ServersDatabasesWorkloadGroupsWorkloadClassifierExtension: Object (0 properties)
@@ -80,4 +84,6 @@ ServersSqlVulnerabilityAssessmentExtension: Object (0 properties)
 ServersSqlVulnerabilityAssessmentsBaselineExtension: Object (0 properties)
 
 ServersSqlVulnerabilityAssessmentsBaselinesRuleExtension: Object (0 properties)
+
+ServersSyncAgentExtension: Object (0 properties)
 

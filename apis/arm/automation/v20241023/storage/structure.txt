@@ -534,6 +534,65 @@ AutomationAccountsPrivateEndpointConnection: Resource
     │   └── PropertyBag: genruntime.PropertyBag
     └── Type: *string
 
+AutomationAccountsPython3Package: Resource
+├── Owner: automation/v20241023.AutomationAccount
+├── Spec: Object (7 properties)
+│   ├── AzureName: string
+│   ├── ContentLink: *Object (4 properties)
+│   │   ├── ContentHash: *Object (3 properties)
+│   │   │   ├── Algorithm: *string
+│   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   └── Value: *string
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   ├── Uri: *string
+│   │   └── Version: *string
+│   ├── OperatorSpec: *Object (3 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── OriginalVersion: string
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── PropertyBag: genruntime.PropertyBag
+│   └── Tags: map[string]string
+└── Status: Object (20 properties)
+    ├── ActivityCount: *int
+    ├── Conditions: conditions.Condition[]
+    ├── ContentLink: *Object (4 properties)
+    │   ├── ContentHash: *Object (3 properties)
+    │   │   ├── Algorithm: *string
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   └── Value: *string
+    │   ├── PropertyBag: genruntime.PropertyBag
+    │   ├── Uri: *string
+    │   └── Version: *string
+    ├── CreationTime: *string
+    ├── Description: *string
+    ├── Error: *Object (3 properties)
+    │   ├── Code: *string
+    │   ├── Message: *string
+    │   └── PropertyBag: genruntime.PropertyBag
+    ├── Etag: *string
+    ├── Id: *string
+    ├── IsComposite: *bool
+    ├── IsGlobal: *bool
+    ├── LastModifiedTime: *string
+    ├── Location: *string
+    ├── Name: *string
+    ├── PropertyBag: genruntime.PropertyBag
+    ├── ProvisioningState: *string
+    ├── SizeInBytes: *int
+    ├── SystemData: *Object (7 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *string
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   ├── LastModifiedByType: *string
+    │   └── PropertyBag: genruntime.PropertyBag
+    ├── Tags: map[string]string
+    ├── Type: *string
+    └── Version: *string
+
 AutomationAccountsRunbook: Resource
 ├── Owner: automation/v20241023.AutomationAccount
 ├── Spec: Object (15 properties)

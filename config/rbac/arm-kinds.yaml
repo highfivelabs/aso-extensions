@@ -56,6 +56,7 @@ rules:
   - containerservice.azure.hfl.dev
   - costmanagement.azure.hfl.dev
   - dashboard.azure.hfl.dev
+  - databasewatcher.azure.hfl.dev
   - databox.azure.hfl.dev
   - databoxedge.azure.hfl.dev
   - databricks.azure.hfl.dev
@@ -237,6 +238,7 @@ rules:
   - containerservice.azure.hfl.dev
   - costmanagement.azure.hfl.dev
   - dashboard.azure.hfl.dev
+  - databasewatcher.azure.hfl.dev
   - databox.azure.hfl.dev
   - databoxedge.azure.hfl.dev
   - databricks.azure.hfl.dev

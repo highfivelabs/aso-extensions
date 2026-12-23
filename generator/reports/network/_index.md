@@ -12,6 +12,7 @@ no_list: true
 |--------------------------------------------------------|-------------|-------------|----------------|--------|
 | ApplicationGateway                                     | 2026-03-01  | v20260301   | v0.1.0         | -      |
 | ApplicationSecurityGroupsAddressPrefixSet              | 2026-03-01  | v20260301   | v0.1.0         | -      |
+| AuthenticationPolicy                                   | 2026-03-01  | v20260301   | v0.1.0         | -      |
 | CustomIpPrefix                                         | 2026-03-01  | v20260301   | v0.1.0         | -      |
 | DdosCustomPolicy                                       | 2026-03-01  | v20260301   | v0.1.0         | -      |
 | DnsResolverDomainList                                  | 2025-05-01  | v20250501   | v0.1.0         | -      |

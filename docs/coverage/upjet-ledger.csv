@@ -138,7 +138,9 @@ automation.azure.hfl.dev/AutomationAccountsHybridRunbookWorker,Microsoft.Automat
 automation.azure.hfl.dev/AutomationAccountsHybridRunbookWorkerGroup,Microsoft.Automation/automationAccounts/hybridRunbookWorkerGroups,conformance,azurerm_automation_hybrid_runbook_worker_group,true,0,2,0,0,0,1,0,n/a (provider)
 automation.azure.hfl.dev/AutomationAccountsJobSchedule,Microsoft.Automation/automationAccounts/jobSchedules,conformance,,no Upjet resource,,,,,,,,
 automation.azure.hfl.dev/AutomationAccountsModule,Microsoft.Automation/automationAccounts/modules,conformance,,no Upjet resource,,,,,,,,
+automation.azure.hfl.dev/AutomationAccountsPowerShell72Module,Microsoft.Automation/automationAccounts/powerShell72Modules,conformance,,no Upjet resource,,,,,,,,
 automation.azure.hfl.dev/AutomationAccountsPrivateEndpointConnection,Microsoft.Automation/automationAccounts/privateEndpointConnections,conformance,,no Upjet resource,,,,,,,,
+automation.azure.hfl.dev/AutomationAccountsPython3Package,Microsoft.Automation/automationAccounts/python3Packages,conformance,,no Upjet resource,,,,,,,,
 automation.azure.hfl.dev/AutomationAccountsRunbook,Microsoft.Automation/automationAccounts/runbooks,conformance,azurerm_automation_runbook,true,0,2,0,0,0,1,1,n/a (provider)
 automation.azure.hfl.dev/AutomationAccountsRuntimeEnvironment,Microsoft.Automation/automationAccounts/runtimeEnvironments,conformance,,no Upjet resource,,,,,,,,
 automation.azure.hfl.dev/AutomationAccountsRuntimeEnvironmentsPackage,Microsoft.Automation/automationAccounts/runtimeEnvironments/packages,conformance,,no Upjet resource,,,,,,,,
@@ -356,6 +358,7 @@ dashboard.azure.hfl.dev/Grafana,Microsoft.Dashboard/grafana,conformance,azurerm_
 dashboard.azure.hfl.dev/GrafanaIntegrationFabric,Microsoft.Dashboard/grafana/integrationFabrics,conformance,,no Upjet resource,,,,,,,,
 dashboard.azure.hfl.dev/GrafanaManagedPrivateEndpoint,Microsoft.Dashboard/grafana/managedPrivateEndpoints,conformance,azurerm_dashboard_grafana_managed_private_endpoint,true,1,2,0,0,0,1,1,n/a (no provider path)
 dashboard.azure.hfl.dev/GrafanaPrivateEndpointConnection,Microsoft.Dashboard/grafana/privateEndpointConnections,conformance,,no Upjet resource,,,,,,,,
+databasewatcher.azure.hfl.dev/WatchersAlertRuleResource,Microsoft.DatabaseWatcher/watchers/alertRuleResources,conformance,,no Upjet resource,,,,,,,,
 databox.azure.hfl.dev/Job,Microsoft.DataBox/jobs,conformance,,no Upjet resource,,,,,,,,
 databoxedge.azure.hfl.dev/DataBoxEdgeDevice,Microsoft.DataBoxEdge/dataBoxEdgeDevices,conformance,,no Upjet resource,,,,,,,,
 databoxedge.azure.hfl.dev/DataBoxEdgeDevicesBandwidthSchedule,Microsoft.DataBoxEdge/dataBoxEdgeDevices/bandwidthSchedules,conformance,,no Upjet resource,,,,,,,,
@@ -879,6 +882,7 @@ netapp.azure.hfl.dev/NetAppAccountsBackupPolicy,Microsoft.NetApp/netAppAccounts/
 netapp.azure.hfl.dev/NetAppAccountsBackupVault,Microsoft.NetApp/netAppAccounts/backupVaults,conformance,azurerm_netapp_backup_vault,false,0,0,0,0,0,0,0,agrees
 netapp.azure.hfl.dev/NetAppAccountsBackupVaultsBackup,Microsoft.NetApp/netAppAccounts/backupVaults/backups,conformance,,no Upjet resource,,,,,,,,
 netapp.azure.hfl.dev/NetAppAccountsCapacityPool,Microsoft.NetApp/netAppAccounts/capacityPools,conformance,azurerm_netapp_pool,true,0,2,0,0,0,1,1,agrees
+netapp.azure.hfl.dev/NetAppAccountsCapacityPoolsCache,Microsoft.NetApp/netAppAccounts/capacityPools/caches,conformance,,no Upjet resource,,,,,,,,
 netapp.azure.hfl.dev/NetAppAccountsCapacityPoolsVolume,Microsoft.NetApp/netAppAccounts/capacityPools/volumes,conformance,azurerm_netapp_volume,true,4,3,0,0,0,2,1,agrees
 netapp.azure.hfl.dev/NetAppAccountsCapacityPoolsVolumesBucket,Microsoft.NetApp/netAppAccounts/capacityPools/volumes/buckets,conformance,,no Upjet resource,,,,,,,,
 netapp.azure.hfl.dev/NetAppAccountsCapacityPoolsVolumesSnapshot,Microsoft.NetApp/netAppAccounts/capacityPools/volumes/snapshots,conformance,azurerm_netapp_snapshot,true,0,4,0,0,0,1,0,agrees
@@ -888,6 +892,7 @@ netapp.azure.hfl.dev/NetAppAccountsSnapshotPolicy,Microsoft.NetApp/netAppAccount
 netapp.azure.hfl.dev/NetAppAccountsVolumeGroup,Microsoft.NetApp/netAppAccounts/volumeGroups,conformance,azurerm_netapp_volume_group_oracle,false,0,0,0,0,0,0,0,agrees
 network.azure.hfl.dev/ApplicationGateway,Microsoft.Network/applicationGateways,conformance,azurerm_application_gateway,true,4,1,0,0,0,2,1,agrees
 network.azure.hfl.dev/ApplicationSecurityGroupsAddressPrefixSet,Microsoft.Network/applicationSecurityGroups/addressPrefixSets,conformance,,no Upjet resource,,,,,,,,
+network.azure.hfl.dev/AuthenticationPolicy,Microsoft.Network/authenticationPolicies,conformance,,no Upjet resource,,,,,,,,
 network.azure.hfl.dev/CustomIpPrefix,Microsoft.Network/customIpPrefixes,conformance,,no Upjet resource,,,,,,,,
 network.azure.hfl.dev/DdosCustomPolicy,Microsoft.Network/ddosCustomPolicies,conformance,,no Upjet resource,,,,,,,,
 network.azure.hfl.dev/DnsResolverDomainList,Microsoft.Network/dnsResolverDomainLists,conformance,,no Upjet resource,,,,,,,,
@@ -1258,6 +1263,8 @@ sql.azure.hfl.dev/ServersDatabasesDataMaskingPolicy,Microsoft.Sql/servers/databa
 sql.azure.hfl.dev/ServersDatabasesGeoBackupPolicy,Microsoft.Sql/servers/databases/geoBackupPolicies,conformance,,no Upjet resource,,,,,,,,
 sql.azure.hfl.dev/ServersDatabasesLedgerDigestUpload,Microsoft.Sql/servers/databases/ledgerDigestUploads,conformance,,no Upjet resource,,,,,,,,
 sql.azure.hfl.dev/ServersDatabasesMaintenanceWindow,Microsoft.Sql/servers/databases/maintenanceWindows,conformance,,no Upjet resource,,,,,,,,
+sql.azure.hfl.dev/ServersDatabasesSyncGroup,Microsoft.Sql/servers/databases/syncGroups,conformance,,no Upjet resource,,,,,,,,
+sql.azure.hfl.dev/ServersDatabasesSyncGroupsSyncMember,Microsoft.Sql/servers/databases/syncGroups/syncMembers,conformance,,no Upjet resource,,,,,,,,
 sql.azure.hfl.dev/ServersDatabasesWorkloadGroup,Microsoft.Sql/servers/databases/workloadGroups,conformance,,no Upjet resource,,,,,,,,
 sql.azure.hfl.dev/ServersDatabasesWorkloadGroupsWorkloadClassifier,Microsoft.Sql/servers/databases/workloadGroups/workloadClassifiers,conformance,,no Upjet resource,,,,,,,,
 sql.azure.hfl.dev/ServersDevOpsAuditingSetting,Microsoft.Sql/servers/devOpsAuditingSettings,conformance,,no Upjet resource,,,,,,,,
@@ -1272,6 +1279,7 @@ sql.azure.hfl.dev/ServersPrivateEndpointConnection,Microsoft.Sql/servers/private
 sql.azure.hfl.dev/ServersSqlVulnerabilityAssessment,Microsoft.Sql/servers/sqlVulnerabilityAssessments,conformance,,no Upjet resource,,,,,,,,
 sql.azure.hfl.dev/ServersSqlVulnerabilityAssessmentsBaseline,Microsoft.Sql/servers/sqlVulnerabilityAssessments/baselines,conformance,,no Upjet resource,,,,,,,,
 sql.azure.hfl.dev/ServersSqlVulnerabilityAssessmentsBaselinesRule,Microsoft.Sql/servers/sqlVulnerabilityAssessments/baselines/rules,conformance,,no Upjet resource,,,,,,,,
+sql.azure.hfl.dev/ServersSyncAgent,Microsoft.Sql/servers/syncAgents,conformance,,no Upjet resource,,,,,,,,
 sqlvirtualmachine.azure.hfl.dev/SqlVirtualMachine,Microsoft.SqlVirtualMachine/sqlVirtualMachines,conformance,azurerm_mssql_virtual_machine,false,0,0,0,0,0,0,0,agrees
 sqlvirtualmachine.azure.hfl.dev/SqlVirtualMachineGroup,Microsoft.SqlVirtualMachine/sqlVirtualMachineGroups,conformance,,no Upjet resource,,,,,,,,
 sqlvirtualmachine.azure.hfl.dev/SqlVirtualMachineGroupsAvailabilityGroupListener,Microsoft.SqlVirtualMachine/sqlVirtualMachineGroups/availabilityGroupListeners,conformance,,no Upjet resource,,,,,,,,

@@ -5,6 +5,8 @@ ApplicationGatewayExtension: Object (0 properties)
 
 ApplicationSecurityGroupsAddressPrefixSetExtension: Object (0 properties)
 
+AuthenticationPolicyExtension: Object (0 properties)
+
 CustomIpPrefixExtension: Object (0 properties)
 
 DdosCustomPolicyExtension: Object (0 properties)

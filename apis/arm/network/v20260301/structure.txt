@@ -1468,6 +1468,123 @@ ApplicationSecurityGroupsAddressPrefixSet: Resource
     │       └── "Updating"
     └── Type: *string
 
+AuthenticationPolicy: Resource
+├── Owner: resources/vv20191001.ResourceGroup
+├── Spec: Object (7 properties)
+│   ├── AzureName: Validated<string> (2 rules)
+│   │   ├── Rule 0: MaxLength: 80
+│   │   └── Rule 1: Pattern: "^[A-Za-z0-9_-]{1,80}$"
+│   ├── Identity: *Object (2 properties)
+│   │   ├── Type: *Enum (4 values)
+│   │   │   ├── "None"
+│   │   │   ├── "SystemAssigned"
+│   │   │   ├── "SystemAssigned, UserAssigned"
+│   │   │   └── "UserAssigned"
+│   │   └── UserAssignedIdentities: Object (1 property)[]
+│   │       └── Reference: genruntime.ResourceReference
+│   ├── Location: *string
+│   ├── OperatorSpec: *Object (2 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── Properties: *Object (3 properties)
+│   │   ├── AuthenticationProperties: *Object (8 properties)
+│   │   │   ├── Audience: Validated<*string> (1 rule)
+│   │   │   │   └── Rule 0: MaxLength: 2048
+│   │   │   ├── ClientId: Validated<*string> (1 rule)
+│   │   │   │   └── Rule 0: Pattern: "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
+│   │   │   ├── ClientSecret: Validated<*string> (2 rules)
+│   │   │   │   ├── Rule 0: Pattern: "^[Hh][Tt][Tt][Pp][Ss]://"
+│   │   │   │   └── Rule 1: Pattern: "^[a-zA-Z][a-zA-Z0-9+-.]*:[^\\s]*$"
+│   │   │   ├── Issuer: Validated<*string> (3 rules)
+│   │   │   │   ├── Rule 0: MaxLength: 2048
+│   │   │   │   ├── Rule 1: Pattern: "^[Hh][Tt][Tt][Pp][Ss]://"
+│   │   │   │   └── Rule 2: Pattern: "^[a-zA-Z][a-zA-Z0-9+-.]*:[^\\s]*$"
+│   │   │   ├── JwksUri: Validated<*string> (3 rules)
+│   │   │   │   ├── Rule 0: MaxLength: 2048
+│   │   │   │   ├── Rule 1: Pattern: "^[Hh][Tt][Tt][Pp][Ss]://"
+│   │   │   │   └── Rule 2: Pattern: "^[a-zA-Z][a-zA-Z0-9+-.]*:[^\\s]*$"
+│   │   │   ├── Scope: Validated<Validated<string> (3 rules)[]> (1 rule)
+│   │   │   │   ├── Rule 0: MaxLength: 128
+│   │   │   │   ├── Rule 1: MinLength: 1
+│   │   │   │   ├── Rule 2: Pattern: "^[A-Za-z0-9_.:/-]+$"
+│   │   │   │   └── Rule 0: MaxItems: 10
+│   │   │   ├── SessionCookieName: Validated<*string> (2 rules)
+│   │   │   │   ├── Rule 0: MaxLength: 256
+│   │   │   │   └── Rule 1: Pattern: "^[A-Za-z0-9_-]+$"
+│   │   │   └── SessionTimeout: Validated<*string> (2 rules)
+│   │   │       ├── Rule 0: MaxLength: 6
+│   │   │       └── Rule 1: Pattern: "^[1-9][0-9]{0,5}$"
+│   │   ├── OnUnauthenticatedRequest: *Enum (3 values)
+│   │   │   ├── "allow"
+│   │   │   ├── "authenticate"
+│   │   │   └── "deny"
+│   │   └── UserTrustProviderType: *Enum (1 value)
+│   │       └── "entra"
+│   └── Tags: map[string]string
+└── Status: Object (10 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── Etag: *string
+    ├── Id: *string
+    ├── Identity: *Object (4 properties)
+    │   ├── PrincipalId: *string
+    │   ├── TenantId: *string
+    │   ├── Type: *Enum (4 values)
+    │   │   ├── "None"
+    │   │   ├── "SystemAssigned"
+    │   │   ├── "SystemAssigned, UserAssigned"
+    │   │   └── "UserAssigned"
+    │   └── UserAssignedIdentities: map[string]Object (2 properties)
+    │       ├── ClientId: *string
+    │       └── PrincipalId: *string
+    ├── Location: *string
+    ├── Name: *string
+    ├── Properties: *Object (6 properties)
+    │   ├── AssociatedResources: string[]
+    │   ├── AuthenticationProperties: *Object (8 properties)
+    │   │   ├── Audience: *string
+    │   │   ├── ClientId: *string
+    │   │   ├── ClientSecret: *string
+    │   │   ├── Issuer: *string
+    │   │   ├── JwksUri: *string
+    │   │   ├── Scope: Validated<string> (3 rules)[]
+    │   │   │   ├── Rule 0: MaxLength: 128
+    │   │   │   ├── Rule 1: MinLength: 1
+    │   │   │   └── Rule 2: Pattern: "^[A-Za-z0-9_.:/-]+$"
+    │   │   ├── SessionCookieName: *string
+    │   │   └── SessionTimeout: *string
+    │   ├── OnUnauthenticatedRequest: *Enum (3 values)
+    │   │   ├── "allow"
+    │   │   ├── "authenticate"
+    │   │   └── "deny"
+    │   ├── ProvisioningState: *Enum (6 values)
+    │   │   ├── "Canceled"
+    │   │   ├── "Creating"
+    │   │   ├── "Deleting"
+    │   │   ├── "Failed"
+    │   │   ├── "Succeeded"
+    │   │   └── "Updating"
+    │   ├── ResourceGuid: *string
+    │   └── UserTrustProviderType: *Enum (1 value)
+    │       └── "entra"
+    ├── SystemData: *Object (6 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *Enum (4 values)
+    │   │   ├── "Application"
+    │   │   ├── "Key"
+    │   │   ├── "ManagedIdentity"
+    │   │   └── "User"
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   └── LastModifiedByType: *Enum (4 values)
+    │       ├── "Application"
+    │       ├── "Key"
+    │       ├── "ManagedIdentity"
+    │       └── "User"
+    ├── Tags: map[string]string
+    └── Type: *string
+
 CustomIpPrefix: Resource
 ├── Owner: resources/vv20191001.ResourceGroup
 ├── Spec: Object (17 properties)

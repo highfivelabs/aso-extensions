@@ -141,7 +141,9 @@ resources:
 - automation.azure.hfl.dev_automationaccountshybridrunbookworkers.yaml
 - automation.azure.hfl.dev_automationaccountsjobschedules.yaml
 - automation.azure.hfl.dev_automationaccountsmodules.yaml
+- automation.azure.hfl.dev_automationaccountspowershell72modules.yaml
 - automation.azure.hfl.dev_automationaccountsprivateendpointconnections.yaml
+- automation.azure.hfl.dev_automationaccountspython3packages.yaml
 - automation.azure.hfl.dev_automationaccountsrunbooks.yaml
 - automation.azure.hfl.dev_automationaccountsruntimeenvironments.yaml
 - automation.azure.hfl.dev_automationaccountsruntimeenvironmentspackages.yaml
@@ -359,6 +361,7 @@ resources:
 - dashboard.azure.hfl.dev_grafanamanagedprivateendpoints.yaml
 - dashboard.azure.hfl.dev_grafanaprivateendpointconnections.yaml
 - dashboard.azure.hfl.dev_grafanas.yaml
+- databasewatcher.azure.hfl.dev_watchersalertruleresources.yaml
 - databox.azure.hfl.dev_jobs.yaml
 - databoxedge.azure.hfl.dev_databoxedgedevices.yaml
 - databoxedge.azure.hfl.dev_databoxedgedevicesbandwidthschedules.yaml
@@ -885,6 +888,7 @@ resources:
 - netapp.azure.hfl.dev_netappaccountsbackupvaults.yaml
 - netapp.azure.hfl.dev_netappaccountsbackupvaultsbackups.yaml
 - netapp.azure.hfl.dev_netappaccountscapacitypools.yaml
+- netapp.azure.hfl.dev_netappaccountscapacitypoolscaches.yaml
 - netapp.azure.hfl.dev_netappaccountscapacitypoolsvolumes.yaml
 - netapp.azure.hfl.dev_netappaccountscapacitypoolsvolumesbuckets.yaml
 - netapp.azure.hfl.dev_netappaccountscapacitypoolsvolumessnapshots.yaml
@@ -894,6 +898,7 @@ resources:
 - netapp.azure.hfl.dev_netappaccountsvolumegroups.yaml
 - network.azure.hfl.dev_applicationgateways.yaml
 - network.azure.hfl.dev_applicationsecuritygroupsaddressprefixsets.yaml
+- network.azure.hfl.dev_authenticationpolicies.yaml
 - network.azure.hfl.dev_customipprefixes.yaml
 - network.azure.hfl.dev_ddoscustompolicies.yaml
 - network.azure.hfl.dev_dnsresolverdomainlists.yaml
@@ -1264,6 +1269,8 @@ resources:
 - sql.azure.hfl.dev_serversdatabasesgeobackuppolicies.yaml
 - sql.azure.hfl.dev_serversdatabasesledgerdigestuploads.yaml
 - sql.azure.hfl.dev_serversdatabasesmaintenancewindows.yaml
+- sql.azure.hfl.dev_serversdatabasessyncgroups.yaml
+- sql.azure.hfl.dev_serversdatabasessyncgroupssyncmembers.yaml
 - sql.azure.hfl.dev_serversdatabasesworkloadgroups.yaml
 - sql.azure.hfl.dev_serversdatabasesworkloadgroupsworkloadclassifiers.yaml
 - sql.azure.hfl.dev_serversdevopsauditingsettings.yaml
@@ -1278,6 +1285,7 @@ resources:
 - sql.azure.hfl.dev_serverssqlvulnerabilityassessments.yaml
 - sql.azure.hfl.dev_serverssqlvulnerabilityassessmentsbaselines.yaml
 - sql.azure.hfl.dev_serverssqlvulnerabilityassessmentsbaselinesrules.yaml
+- sql.azure.hfl.dev_serverssyncagents.yaml
 - sql.azure.hfl.dev_users.yaml
 - sqlvirtualmachine.azure.hfl.dev_sqlvirtualmachinegroups.yaml
 - sqlvirtualmachine.azure.hfl.dev_sqlvirtualmachinegroupsavailabilitygrouplisteners.yaml

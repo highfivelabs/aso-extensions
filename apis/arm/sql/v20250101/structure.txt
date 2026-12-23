@@ -1131,6 +1131,169 @@ ServersDatabasesMaintenanceWindow: Resource
     │   └── StartTime: *string
     └── Type: *string
 
+ServersDatabasesSyncGroup: Resource
+├── Owner: Servers_Database
+├── Spec: Object (13 properties)
+│   ├── AzureName: string
+│   ├── ConflictLoggingRetentionInDays: *int
+│   ├── ConflictResolutionPolicy: *Enum (2 values)
+│   │   ├── "HubWin"
+│   │   └── "MemberWin"
+│   ├── EnableConflictLogging: *bool
+│   ├── HubDatabasePassword: *genruntime.SecretReference
+│   ├── HubDatabaseUserName: *string
+│   ├── Interval: *int
+│   ├── OperatorSpec: *Object (2 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── Schema: *Object (2 properties)
+│   │   ├── MasterSyncMemberName: *string
+│   │   └── Tables: Object (2 properties)[]
+│   │       ├── Columns: Object (3 properties)[]
+│   │       │   ├── DataSize: *string
+│   │       │   ├── DataType: *string
+│   │       │   └── QuotedName: *string
+│   │       └── QuotedName: *string
+│   ├── Sku: *Object (5 properties)
+│   │   ├── Capacity: *int
+│   │   ├── Family: *string
+│   │   ├── Name: *string
+│   │   ├── Size: *string
+│   │   └── Tier: *string
+│   ├── SyncDatabaseReference: *genruntime.ResourceReference
+│   └── UsePrivateLinkConnection: *bool
+└── Status: Object (17 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── ConflictLoggingRetentionInDays: *int
+    ├── ConflictResolutionPolicy: *Enum (2 values)
+    │   ├── "HubWin"
+    │   └── "MemberWin"
+    ├── EnableConflictLogging: *bool
+    ├── HubDatabaseUserName: *string
+    ├── Id: *string
+    ├── Interval: *int
+    ├── LastSyncTime: *string
+    ├── Name: *string
+    ├── PrivateEndpointName: *string
+    ├── Schema: *Object (2 properties)
+    │   ├── MasterSyncMemberName: *string
+    │   └── Tables: Object (2 properties)[]
+    │       ├── Columns: Object (3 properties)[]
+    │       │   ├── DataSize: *string
+    │       │   ├── DataType: *string
+    │       │   └── QuotedName: *string
+    │       └── QuotedName: *string
+    ├── Sku: *Object (5 properties)
+    │   ├── Capacity: *int
+    │   ├── Family: *string
+    │   ├── Name: *string
+    │   ├── Size: *string
+    │   └── Tier: *string
+    ├── SyncDatabaseId: *string
+    ├── SyncState: *Enum (5 values)
+    │   ├── "Error"
+    │   ├── "Good"
+    │   ├── "NotReady"
+    │   ├── "Progressing"
+    │   └── "Warning"
+    ├── SystemData: *Object (6 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *Enum (4 values)
+    │   │   ├── "Application"
+    │   │   ├── "Key"
+    │   │   ├── "ManagedIdentity"
+    │   │   └── "User"
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   └── LastModifiedByType: *Enum (4 values)
+    │       ├── "Application"
+    │       ├── "Key"
+    │       ├── "ManagedIdentity"
+    │       └── "User"
+    ├── Type: *string
+    └── UsePrivateLinkConnection: *bool
+
+ServersDatabasesSyncGroupsSyncMember: Resource
+├── Owner: ServersDatabasesSyncGroup
+├── Spec: Object (13 properties)
+│   ├── AzureName: string
+│   ├── DatabaseName: *string
+│   ├── DatabaseType: *Enum (2 values)
+│   │   ├── "AzureSqlDatabase"
+│   │   └── "SqlServerDatabase"
+│   ├── OperatorSpec: *Object (2 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── Password: *genruntime.SecretReference
+│   ├── ServerName: *string
+│   ├── SqlServerDatabaseId: *Validated<string> (1 rule)
+│   │   └── Rule 0: Pattern: "^[0-9a-fA-F]{8}(-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}$"
+│   ├── SyncAgentReference: *genruntime.ResourceReference
+│   ├── SyncDirection: *Enum (3 values)
+│   │   ├── "Bidirectional"
+│   │   ├── "OneWayHubToMember"
+│   │   └── "OneWayMemberToHub"
+│   ├── SyncMemberAzureDatabaseResourceReference: *genruntime.ResourceReference
+│   ├── UsePrivateLinkConnection: *bool
+│   └── UserName: *string
+└── Status: Object (16 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── DatabaseName: *string
+    ├── DatabaseType: *Enum (2 values)
+    │   ├── "AzureSqlDatabase"
+    │   └── "SqlServerDatabase"
+    ├── Id: *string
+    ├── Name: *string
+    ├── PrivateEndpointName: *string
+    ├── ServerName: *string
+    ├── SqlServerDatabaseId: *string
+    ├── SyncAgentId: *string
+    ├── SyncDirection: *Enum (3 values)
+    │   ├── "Bidirectional"
+    │   ├── "OneWayHubToMember"
+    │   └── "OneWayMemberToHub"
+    ├── SyncMemberAzureDatabaseResourceId: *string
+    ├── SyncState: *Enum (18 values)
+    │   ├── "DeProvisionFailed"
+    │   ├── "DeProvisioned"
+    │   ├── "DeProvisioning"
+    │   ├── "DisabledBackupRestore"
+    │   ├── "DisabledTombstoneCleanup"
+    │   ├── "ProvisionFailed"
+    │   ├── "Provisioned"
+    │   ├── "Provisioning"
+    │   ├── "ReprovisionFailed"
+    │   ├── "Reprovisioning"
+    │   ├── "SyncCancelled"
+    │   ├── "SyncCancelling"
+    │   ├── "SyncFailed"
+    │   ├── "SyncInProgress"
+    │   ├── "SyncSucceeded"
+    │   ├── "SyncSucceededWithWarnings"
+    │   ├── "UnProvisioned"
+    │   └── "UnReprovisioned"
+    ├── SystemData: *Object (6 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *Enum (4 values)
+    │   │   ├── "Application"
+    │   │   ├── "Key"
+    │   │   ├── "ManagedIdentity"
+    │   │   └── "User"
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   └── LastModifiedByType: *Enum (4 values)
+    │       ├── "Application"
+    │       ├── "Key"
+    │       ├── "ManagedIdentity"
+    │       └── "User"
+    ├── Type: *string
+    ├── UsePrivateLinkConnection: *bool
+    └── UserName: *string
+
 ServersDatabasesWorkloadGroup: Resource
 ├── Owner: Servers_Database
 ├── Spec: Object (9 properties)
@@ -1763,4 +1926,44 @@ ServersSqlVulnerabilityAssessmentsBaselinesRule: Resource
     │       ├── "ManagedIdentity"
     │       └── "User"
     └── Type: *string
+
+ServersSyncAgent: Resource
+├── Owner: Server
+├── Spec: Object (4 properties)
+│   ├── AzureName: string
+│   ├── OperatorSpec: *Object (2 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── Owner: *genruntime.KnownResourceReference
+│   └── SyncDatabaseReference: *genruntime.ResourceReference
+└── Status: Object (12 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── ExpiryTime: *string
+    ├── Id: *string
+    ├── IsUpToDate: *bool
+    ├── LastAliveTime: *string
+    ├── Name: *string
+    ├── PropertiesName: *string
+    ├── State: *Enum (3 values)
+    │   ├── "NeverConnected"
+    │   ├── "Offline"
+    │   └── "Online"
+    ├── SyncDatabaseId: *string
+    ├── SystemData: *Object (6 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *Enum (4 values)
+    │   │   ├── "Application"
+    │   │   ├── "Key"
+    │   │   ├── "ManagedIdentity"
+    │   │   └── "User"
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   └── LastModifiedByType: *Enum (4 values)
+    │       ├── "Application"
+    │       ├── "Key"
+    │       ├── "ManagedIdentity"
+    │       └── "User"
+    ├── Type: *string
+    └── Version: *string
 

@@ -11,6 +11,8 @@ NetAppAccountsBackupVaultsBackupExtension: Object (0 properties)
 
 NetAppAccountsCapacityPoolExtension: Object (0 properties)
 
+NetAppAccountsCapacityPoolsCacheExtension: Object (0 properties)
+
 NetAppAccountsCapacityPoolsVolumeExtension: Object (0 properties)
 
 NetAppAccountsCapacityPoolsVolumesBucketExtension: Object (0 properties)

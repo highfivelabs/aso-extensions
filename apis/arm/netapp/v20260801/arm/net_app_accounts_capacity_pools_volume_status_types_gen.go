@@ -539,56 +539,6 @@ var volumeStorageToNetworkProximity_STATUS_Values = map[string]VolumeStorageToNe
 	"t2":       VolumeStorageToNetworkProximity_STATUS_T2,
 }
 
-// Volume Export Policy Rule
-type ExportPolicyRule_STATUS struct {
-	// AllowedClients: Client ingress specification as comma separated string with IPv4 CIDRs, IPv4 host addresses and host
-	// names
-	AllowedClients *string `json:"allowedClients,omitempty"`
-
-	// ChownMode: This parameter specifies who is authorized to change the ownership of a file. restricted - Only root user can
-	// change the ownership of the file. unrestricted - Non-root users can change ownership of files that they own.
-	ChownMode *ExportPolicyRule_ChownMode_STATUS `json:"chownMode,omitempty"`
-
-	// Cifs: Allows CIFS protocol
-	Cifs *bool `json:"cifs,omitempty"`
-
-	// HasRootAccess: Has root access to volume
-	HasRootAccess *bool `json:"hasRootAccess,omitempty"`
-
-	// Kerberos5IReadOnly: Kerberos5i Read only access. To be use with swagger version 2020-05-01 or later
-	Kerberos5IReadOnly *bool `json:"kerberos5iReadOnly,omitempty"`
-
-	// Kerberos5IReadWrite: Kerberos5i Read and write access. To be use with swagger version 2020-05-01 or later
-	Kerberos5IReadWrite *bool `json:"kerberos5iReadWrite,omitempty"`
-
-	// Kerberos5PReadOnly: Kerberos5p Read only access. To be use with swagger version 2020-05-01 or later
-	Kerberos5PReadOnly *bool `json:"kerberos5pReadOnly,omitempty"`
-
-	// Kerberos5PReadWrite: Kerberos5p Read and write access. To be use with swagger version 2020-05-01 or later
-	Kerberos5PReadWrite *bool `json:"kerberos5pReadWrite,omitempty"`
-
-	// Kerberos5ReadOnly: Kerberos5 Read only access. To be use with swagger version 2020-05-01 or later
-	Kerberos5ReadOnly *bool `json:"kerberos5ReadOnly,omitempty"`
-
-	// Kerberos5ReadWrite: Kerberos5 Read and write access. To be use with swagger version 2020-05-01 or later
-	Kerberos5ReadWrite *bool `json:"kerberos5ReadWrite,omitempty"`
-
-	// Nfsv3: Allows NFSv3 protocol. Enable only for NFSv3 type volumes
-	Nfsv3 *bool `json:"nfsv3,omitempty"`
-
-	// Nfsv41: Allows NFSv4.1 protocol. Enable only for NFSv4.1 type volumes
-	Nfsv41 *bool `json:"nfsv41,omitempty"`
-
-	// RuleIndex: Order index
-	RuleIndex *int `json:"ruleIndex,omitempty"`
-
-	// UnixReadOnly: Read only access
-	UnixReadOnly *bool `json:"unixReadOnly,omitempty"`
-
-	// UnixReadWrite: Read and write access
-	UnixReadWrite *bool `json:"unixReadWrite,omitempty"`
-}
-
 // Advanced Ransomware Protection reports (ARP) settings
 type RansomwareProtectionSettings_STATUS struct {
 	// ActualRansomwareProtectionState: The actual state of the Advanced Ransomware Protection feature currently active on the
@@ -726,19 +676,6 @@ const (
 var endpointType_STATUS_Values = map[string]EndpointType_STATUS{
 	"dst": EndpointType_STATUS_Dst,
 	"src": EndpointType_STATUS_Src,
-}
-
-type ExportPolicyRule_ChownMode_STATUS string
-
-const (
-	ExportPolicyRule_ChownMode_STATUS_Restricted   = ExportPolicyRule_ChownMode_STATUS("Restricted")
-	ExportPolicyRule_ChownMode_STATUS_Unrestricted = ExportPolicyRule_ChownMode_STATUS("Unrestricted")
-)
-
-// Mapping from string to ExportPolicyRule_ChownMode_STATUS
-var exportPolicyRule_ChownMode_STATUS_Values = map[string]ExportPolicyRule_ChownMode_STATUS{
-	"restricted":   ExportPolicyRule_ChownMode_STATUS_Restricted,
-	"unrestricted": ExportPolicyRule_ChownMode_STATUS_Unrestricted,
 }
 
 // Property that only applies to external replications. Provides a machine-readable value for the status of the external
