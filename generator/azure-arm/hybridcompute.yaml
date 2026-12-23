@@ -122,3 +122,9 @@ groupModelConfiguration:
     MachineProperties:
       HardwareResourceId:
         $referenceType: arm # the hardware the machine is on
+    LicenseProfileArmEsuProperties:
+      AssignedLicense:
+        $referenceType: arm # our License
+    PrivateEndpointProperty:
+      Id:
+        $referenceType: arm # the private endpoint's ARM ID

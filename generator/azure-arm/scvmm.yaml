@@ -83,3 +83,6 @@ groupModelConfiguration:
     VmmCredential:
       Password:
         $importSecretMode: required # the password Azure connects to the server with
+    StorageQosPolicyDetails:
+      Id:
+        $referenceType: simple # a policy's ID in System Center, not an ARM ID
