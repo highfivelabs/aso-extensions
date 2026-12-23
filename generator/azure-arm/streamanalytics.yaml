@@ -77,6 +77,24 @@ typeTransformers:
     property: ApiKey
     remove: true
     because: a credential; not shown in the status
+  - group: streamanalytics
+    version: v20200301
+    name: PowerBIOutputDataSourceProperties_STATUS
+    property: RefreshToken
+    remove: true
+    because: a credential; not shown in the status
+  - group: streamanalytics
+    version: v20200301
+    name: AzureDataLakeStoreOutputDataSourceProperties_STATUS
+    property: RefreshToken
+    remove: true
+    because: a credential; not shown in the status
+  - group: streamanalytics
+    version: v20200301
+    name: ClusterProperties
+    property: ProvisioningState
+    remove: true
+    because: set by Azure; should be marked readOnly
 groupModelConfiguration:
   2020-03-01:
     Streamingjob:
@@ -106,37 +124,61 @@ groupModelConfiguration:
       $resourceEmbeddedInParent: Streamingjob
     AzureTableOutputDataSourceProperties:
       AccountKey:
-        $importSecretMode: optional # a credential; not used with a managed identity
+        $importSecretMode: required # a credential; not used with a managed identity
     AzureSynapseDataSourceProperties:
       Password:
-        $importSecretMode: optional # a credential; not used with a managed identity
+        $importSecretMode: required # a credential; not used with a managed identity
     DocumentDbOutputDataSourceProperties:
       AccountKey:
-        $importSecretMode: optional # a credential; not used with a managed identity
+        $importSecretMode: required # a credential; not used with a managed identity
     AzureFunctionOutputDataSourceProperties:
       ApiKey:
-        $importSecretMode: optional # a credential; not used with a managed identity
+        $importSecretMode: required # a credential; not used with a managed identity
     AzureSqlDatabaseDataSourceProperties:
       Password:
-        $importSecretMode: optional # a credential; not used with a managed identity
+        $importSecretMode: required # a credential; not used with a managed identity
     AzureSqlReferenceInputDataSourceProperties:
       Password:
-        $importSecretMode: optional # a credential; not used with a managed identity
+        $importSecretMode: required # a credential; not used with a managed identity
     IoTHubStreamInputDataSourceProperties:
       SharedAccessPolicyKey:
-        $importSecretMode: optional # a credential; not used with a managed identity
+        $importSecretMode: required # a credential; not used with a managed identity
     StorageAccount:
       AccountKey:
-        $importSecretMode: optional # a credential; not used with a managed identity
+        $importSecretMode: required # a credential; not used with a managed identity
     JobStorageAccount:
       AccountKey:
-        $importSecretMode: optional # a credential; not used with a managed identity
+        $importSecretMode: required # a credential; not used with a managed identity
     AzureMachineLearningWebServiceFunctionBindingProperties:
       ApiKey:
-        $importSecretMode: optional # a credential; not used with a managed identity
+        $importSecretMode: required # a credential; not used with a managed identity
     ClusterInfo:
       Id:
         $referenceType: arm # the cluster the job runs on (our Cluster)
     PrivateLinkServiceConnectionProperties:
       PrivateLinkServiceId:
         $referenceType: arm # the resource the private endpoint reaches
+    PowerBIOutputDataSourceProperties:
+      RefreshToken:
+        $importSecretMode: required # a credential that signs in as a user; a managed identity needs none
+      TokenUserPrincipalName:
+        $importSecretMode: never # whose token it is, a name
+      TokenUserDisplayName:
+        $importSecretMode: never # the same
+    PowerBIOutputDataSourceProperties_STATUS:
+      TokenUserPrincipalName:
+        $importSecretMode: never # the same
+      TokenUserDisplayName:
+        $importSecretMode: never # the same
+    AzureDataLakeStoreOutputDataSourceProperties:
+      RefreshToken:
+        $importSecretMode: required # a credential that signs in as a user; a managed identity needs none
+      TokenUserPrincipalName:
+        $importSecretMode: never # whose token it is, a name
+      TokenUserDisplayName:
+        $importSecretMode: never # the same
+    AzureDataLakeStoreOutputDataSourceProperties_STATUS:
+      TokenUserPrincipalName:
+        $importSecretMode: never # the same
+      TokenUserDisplayName:
+        $importSecretMode: never # the same
