@@ -42,8 +42,8 @@ groupModelConfiguration:
     ProvisionedClusterInstances_AgentPool:
       $exportAs: ProvisionedClusterInstancesAgentPool
       $supportedFrom: v0.1.0
-    ProvisionedClusterInstances_HybridIdentityMetadatum:
-      $exportAs: ProvisionedClusterInstancesHybridIdentityMetadatum
+    ProvisionedClusterInstances_HybridIdentityMetadatum: # the generator singularizes metadata
+      $exportAs: ProvisionedClusterInstancesHybridIdentityMetadata
       $supportedFrom: v0.1.0
     VirtualNetwork:
       $exportAs: VirtualNetwork
