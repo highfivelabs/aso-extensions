@@ -77,6 +77,12 @@ typeTransformers:
     property: SubStages
     remove: true
     because: a step nests itself, which a CRD's schema cannot say; the outer steps stay
+  - group: azurestackhci
+    version: v20261001
+    name: WebProxyConfiguration_STATUS
+    property: ConnectionUri
+    remove: true
+    because: may hold the proxy's credentials
 groupModelConfiguration:
   2026-10-01:
     Cluster:
@@ -138,3 +144,6 @@ groupModelConfiguration:
       $resourceEmbeddedInParent: EdgeDevice
     HciEdgeDevice_STATUS:
       $resourceEmbeddedInParent: EdgeDevice
+    WebProxyConfiguration:
+      ConnectionUri:
+        $importSecretMode: optional # may hold the proxy's credentials

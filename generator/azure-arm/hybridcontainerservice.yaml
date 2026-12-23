@@ -34,6 +34,18 @@ typeTransformers:
     property: Status
     remove: true
     because: set by Azure; should be marked readOnly
+  - group: hybridcontainerservice
+    version: v20240101
+    name: ProvisionedClusterInstances_HybridIdentityMetadatum_Spec
+    property: SystemData
+    remove: true
+    because: set by Azure; should be marked readOnly
+  - group: hybridcontainerservice
+    version: v20240101
+    name: HybridIdentityMetadataProperties
+    property: ProvisioningState
+    remove: true
+    because: set by Azure; should be marked readOnly
 groupModelConfiguration:
   2024-01-01:
     ProvisionedClusterInstance:

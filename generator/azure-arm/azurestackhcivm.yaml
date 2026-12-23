@@ -81,6 +81,12 @@ typeTransformers:
     property: HttpsProxy
     remove: true
     because: may hold the proxy's credentials
+  - group: azurestackhcivm
+    version: v20240101
+    name: VirtualMachineInstances_GuestAgent_Spec
+    property: SystemData
+    remove: true
+    because: set by Azure; should be marked readOnly
 groupModelConfiguration:
   2024-01-01:
     GalleryImage:
