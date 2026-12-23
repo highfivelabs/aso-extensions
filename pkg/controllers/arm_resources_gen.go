@@ -77,9 +77,15 @@ import (
 	azurearcdata_customizations "github.com/highfivelabs/aso-extensions/apis/arm/azurearcdata/customizations"
 	azurearcdata_v20260101 "github.com/highfivelabs/aso-extensions/apis/arm/azurearcdata/v20260101"
 	azurearcdata_v20260101s "github.com/highfivelabs/aso-extensions/apis/arm/azurearcdata/v20260101/storage"
+	azuredatatransfer_customizations "github.com/highfivelabs/aso-extensions/apis/arm/azuredatatransfer/customizations"
+	azuredatatransfer_v20250521 "github.com/highfivelabs/aso-extensions/apis/arm/azuredatatransfer/v20250521"
+	azuredatatransfer_v20250521s "github.com/highfivelabs/aso-extensions/apis/arm/azuredatatransfer/v20250521/storage"
 	azurefleet_customizations "github.com/highfivelabs/aso-extensions/apis/arm/azurefleet/customizations"
 	azurefleet_v20260801 "github.com/highfivelabs/aso-extensions/apis/arm/azurefleet/v20260801"
 	azurefleet_v20260801s "github.com/highfivelabs/aso-extensions/apis/arm/azurefleet/v20260801/storage"
+	azuresphere_customizations "github.com/highfivelabs/aso-extensions/apis/arm/azuresphere/customizations"
+	azuresphere_v20240401 "github.com/highfivelabs/aso-extensions/apis/arm/azuresphere/v20240401"
+	azuresphere_v20240401s "github.com/highfivelabs/aso-extensions/apis/arm/azuresphere/v20240401/storage"
 	azurestackhci_customizations "github.com/highfivelabs/aso-extensions/apis/arm/azurestackhci/customizations"
 	azurestackhci_v20261001 "github.com/highfivelabs/aso-extensions/apis/arm/azurestackhci/v20261001"
 	azurestackhci_v20261001s "github.com/highfivelabs/aso-extensions/apis/arm/azurestackhci/v20261001/storage"
@@ -140,6 +146,9 @@ import (
 	confluent_customizations "github.com/highfivelabs/aso-extensions/apis/arm/confluent/customizations"
 	confluent_v20240701 "github.com/highfivelabs/aso-extensions/apis/arm/confluent/v20240701"
 	confluent_v20240701s "github.com/highfivelabs/aso-extensions/apis/arm/confluent/v20240701/storage"
+	connectedcache_customizations "github.com/highfivelabs/aso-extensions/apis/arm/connectedcache/customizations"
+	connectedcache_v20260601 "github.com/highfivelabs/aso-extensions/apis/arm/connectedcache/v20260601"
+	connectedcache_v20260601s "github.com/highfivelabs/aso-extensions/apis/arm/connectedcache/v20260601/storage"
 	connectedvmwarevsphere_customizations "github.com/highfivelabs/aso-extensions/apis/arm/connectedvmwarevsphere/customizations"
 	connectedvmwarevsphere_v20231201 "github.com/highfivelabs/aso-extensions/apis/arm/connectedvmwarevsphere/v20231201"
 	connectedvmwarevsphere_v20231201s "github.com/highfivelabs/aso-extensions/apis/arm/connectedvmwarevsphere/v20231201/storage"
@@ -437,6 +446,9 @@ import (
 	recoveryservices_customizations "github.com/highfivelabs/aso-extensions/apis/arm/recoveryservices/customizations"
 	recoveryservices_v20260701 "github.com/highfivelabs/aso-extensions/apis/arm/recoveryservices/v20260701"
 	recoveryservices_v20260701s "github.com/highfivelabs/aso-extensions/apis/arm/recoveryservices/v20260701/storage"
+	relationships_customizations "github.com/highfivelabs/aso-extensions/apis/arm/relationships/customizations"
+	relationships_v20260801 "github.com/highfivelabs/aso-extensions/apis/arm/relationships/v20260801"
+	relationships_v20260801s "github.com/highfivelabs/aso-extensions/apis/arm/relationships/v20260801/storage"
 	relay_customizations "github.com/highfivelabs/aso-extensions/apis/arm/relay/customizations"
 	relay_v20260101 "github.com/highfivelabs/aso-extensions/apis/arm/relay/v20260101"
 	relay_v20260101s "github.com/highfivelabs/aso-extensions/apis/arm/relay/v20260101/storage"
@@ -1693,6 +1705,55 @@ func getKnownStorageTypes() []*registration.StorageType {
 	result = append(result, &registration.StorageType{Obj: new(azurearcdata_v20260101.SqlServerInstancesDatabase)})
 	result = append(result, &registration.StorageType{Obj: new(azurearcdata_v20260101.SqlServerLicense)})
 	result = append(result, &registration.StorageType{
+		Obj: new(azuredatatransfer_v20250521.Connection),
+		Indexes: []registration.Index{
+			{
+				Key:  ".spec.properties.pin",
+				Func: indexAzuredatatransferConnectionPin,
+			},
+			{
+				Key:  ".spec.properties.schemas.schemaUri",
+				Func: indexAzuredatatransferConnectionSchemaUri,
+			},
+		},
+		Watches: []registration.Watch{
+			{
+				Type: &v1.Secret{},
+				MakeEventHandler: watchSecretsFactory(
+					[]string{
+						".spec.properties.pin",
+						".spec.properties.schemas.schemaUri",
+					},
+					&azuredatatransfer_v20250521.ConnectionList{}),
+			},
+		},
+	})
+	result = append(result, &registration.StorageType{
+		Obj: new(azuredatatransfer_v20250521.ConnectionsFlow),
+		Indexes: []registration.Index{
+			{
+				Key:  ".spec.properties.passphraseFromSecret",
+				Func: indexAzuredatatransferConnectionsFlowPassphraseFromSecret,
+			},
+			{
+				Key:  ".spec.properties.schema.schemaUri",
+				Func: indexAzuredatatransferConnectionsFlowSchemaUri,
+			},
+		},
+		Watches: []registration.Watch{
+			{
+				Type: &v1.Secret{},
+				MakeEventHandler: watchSecretsFactory(
+					[]string{
+						".spec.properties.passphraseFromSecret",
+						".spec.properties.schema.schemaUri",
+					},
+					&azuredatatransfer_v20250521.ConnectionsFlowList{}),
+			},
+		},
+	})
+	result = append(result, &registration.StorageType{Obj: new(azuredatatransfer_v20250521.Pipeline)})
+	result = append(result, &registration.StorageType{
 		Obj: new(azurefleet_v20260801.Fleet),
 		Indexes: []registration.Index{
 			{
@@ -1746,6 +1807,12 @@ func getKnownStorageTypes() []*registration.StorageType {
 			},
 		},
 	})
+	result = append(result, &registration.StorageType{Obj: new(azuresphere_v20240401.Catalog)})
+	result = append(result, &registration.StorageType{Obj: new(azuresphere_v20240401.CatalogsImage)})
+	result = append(result, &registration.StorageType{Obj: new(azuresphere_v20240401.CatalogsProduct)})
+	result = append(result, &registration.StorageType{Obj: new(azuresphere_v20240401.CatalogsProductsDeviceGroup)})
+	result = append(result, &registration.StorageType{Obj: new(azuresphere_v20240401.CatalogsProductsDeviceGroupsDeployment)})
+	result = append(result, &registration.StorageType{Obj: new(azuresphere_v20240401.CatalogsProductsDeviceGroupsDevice)})
 	result = append(result, &registration.StorageType{Obj: new(azurestackhci_v20261001.Cluster)})
 	result = append(result, &registration.StorageType{Obj: new(azurestackhci_v20261001.ClustersArcSetting)})
 	result = append(result, &registration.StorageType{
@@ -2596,6 +2663,82 @@ func getKnownStorageTypes() []*registration.StorageType {
 		},
 	})
 	result = append(result, &registration.StorageType{Obj: new(confluent_v20240701.OrganizationsEnvironmentsClustersTopic)})
+	result = append(result, &registration.StorageType{
+		Obj: new(connectedcache_v20260601.EnterpriseMccCustomer),
+		Indexes: []registration.Index{
+			{
+				Key:  ".spec.properties.customer.verifySignupPhrase",
+				Func: indexConnectedcacheEnterpriseMccCustomerVerifySignupPhrase,
+			},
+		},
+		Watches: []registration.Watch{
+			{
+				Type: &v1.Secret{},
+				MakeEventHandler: watchSecretsFactory(
+					[]string{
+						".spec.properties.customer.verifySignupPhrase",
+					},
+					&connectedcache_v20260601.EnterpriseMccCustomerList{}),
+			},
+		},
+	})
+	result = append(result, &registration.StorageType{
+		Obj: new(connectedcache_v20260601.EnterpriseMccCustomersEnterpriseMccCacheNode),
+		Indexes: []registration.Index{
+			{
+				Key:  ".spec.properties.additionalCacheNodeProperties.proxyUrlConfiguration.proxyUrlFromSecret",
+				Func: indexConnectedcacheEnterpriseMccCustomersEnterpriseMccCacheNodeProxyUrlFromSecret,
+			},
+		},
+		Watches: []registration.Watch{
+			{
+				Type: &v1.Secret{},
+				MakeEventHandler: watchSecretsFactory(
+					[]string{
+						".spec.properties.additionalCacheNodeProperties.proxyUrlConfiguration.proxyUrlFromSecret",
+					},
+					&connectedcache_v20260601.EnterpriseMccCustomersEnterpriseMccCacheNodeList{}),
+			},
+		},
+	})
+	result = append(result, &registration.StorageType{
+		Obj: new(connectedcache_v20260601.IspCustomer),
+		Indexes: []registration.Index{
+			{
+				Key:  ".spec.properties.customer.verifySignupPhrase",
+				Func: indexConnectedcacheIspCustomerVerifySignupPhrase,
+			},
+		},
+		Watches: []registration.Watch{
+			{
+				Type: &v1.Secret{},
+				MakeEventHandler: watchSecretsFactory(
+					[]string{
+						".spec.properties.customer.verifySignupPhrase",
+					},
+					&connectedcache_v20260601.IspCustomerList{}),
+			},
+		},
+	})
+	result = append(result, &registration.StorageType{
+		Obj: new(connectedcache_v20260601.IspCustomersIspCacheNode),
+		Indexes: []registration.Index{
+			{
+				Key:  ".spec.properties.additionalCacheNodeProperties.proxyUrlConfiguration.proxyUrlFromSecret",
+				Func: indexConnectedcacheIspCustomersIspCacheNodeProxyUrlFromSecret,
+			},
+		},
+		Watches: []registration.Watch{
+			{
+				Type: &v1.Secret{},
+				MakeEventHandler: watchSecretsFactory(
+					[]string{
+						".spec.properties.additionalCacheNodeProperties.proxyUrlConfiguration.proxyUrlFromSecret",
+					},
+					&connectedcache_v20260601.IspCustomersIspCacheNodeList{}),
+			},
+		},
+	})
 	result = append(result, &registration.StorageType{Obj: new(connectedvmwarevsphere_v20231201.Cluster)})
 	result = append(result, &registration.StorageType{Obj: new(connectedvmwarevsphere_v20231201.Datastore)})
 	result = append(result, &registration.StorageType{Obj: new(connectedvmwarevsphere_v20231201.Host)})
@@ -5955,6 +6098,8 @@ func getKnownStorageTypes() []*registration.StorageType {
 	result = append(result, &registration.StorageType{Obj: new(recoveryservices_v20260701.VaultsReplicationRecoveryServicesProvider)})
 	result = append(result, &registration.StorageType{Obj: new(recoveryservices_v20260701.VaultsReplicationVaultSetting)})
 	result = append(result, &registration.StorageType{Obj: new(recoveryservices_v20260701.VaultsReplicationvCenter)})
+	result = append(result, &registration.StorageType{Obj: new(relationships_v20260801.DependencyOf)})
+	result = append(result, &registration.StorageType{Obj: new(relationships_v20260801.ServiceGroupMember)})
 	result = append(result, &registration.StorageType{Obj: new(relay_v20260101.Namespace)})
 	result = append(result, &registration.StorageType{Obj: new(relay_v20260101.NamespacesAuthorizationRule)})
 	result = append(result, &registration.StorageType{Obj: new(relay_v20260101.NamespacesHybridConnection)})
@@ -8285,8 +8430,34 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(azurearcdata_v20260101s.SqlServerInstancesAvailabilityGroup)},
 		&registration.KnownType{Obj: new(azurearcdata_v20260101s.SqlServerInstancesDatabase)},
 		&registration.KnownType{Obj: new(azurearcdata_v20260101s.SqlServerLicense)})
+	result = append(
+		result,
+		&registration.KnownType{Obj: new(azuredatatransfer_v20250521.Connection)},
+		&registration.KnownType{Obj: new(azuredatatransfer_v20250521.ConnectionsFlow)},
+		&registration.KnownType{Obj: new(azuredatatransfer_v20250521.Pipeline)})
+	result = append(
+		result,
+		&registration.KnownType{Obj: new(azuredatatransfer_v20250521s.Connection)},
+		&registration.KnownType{Obj: new(azuredatatransfer_v20250521s.ConnectionsFlow)},
+		&registration.KnownType{Obj: new(azuredatatransfer_v20250521s.Pipeline)})
 	result = append(result, &registration.KnownType{Obj: new(azurefleet_v20260801.Fleet)})
 	result = append(result, &registration.KnownType{Obj: new(azurefleet_v20260801s.Fleet)})
+	result = append(
+		result,
+		&registration.KnownType{Obj: new(azuresphere_v20240401.Catalog)},
+		&registration.KnownType{Obj: new(azuresphere_v20240401.CatalogsImage)},
+		&registration.KnownType{Obj: new(azuresphere_v20240401.CatalogsProduct)},
+		&registration.KnownType{Obj: new(azuresphere_v20240401.CatalogsProductsDeviceGroup)},
+		&registration.KnownType{Obj: new(azuresphere_v20240401.CatalogsProductsDeviceGroupsDeployment)},
+		&registration.KnownType{Obj: new(azuresphere_v20240401.CatalogsProductsDeviceGroupsDevice)})
+	result = append(
+		result,
+		&registration.KnownType{Obj: new(azuresphere_v20240401s.Catalog)},
+		&registration.KnownType{Obj: new(azuresphere_v20240401s.CatalogsImage)},
+		&registration.KnownType{Obj: new(azuresphere_v20240401s.CatalogsProduct)},
+		&registration.KnownType{Obj: new(azuresphere_v20240401s.CatalogsProductsDeviceGroup)},
+		&registration.KnownType{Obj: new(azuresphere_v20240401s.CatalogsProductsDeviceGroupsDeployment)},
+		&registration.KnownType{Obj: new(azuresphere_v20240401s.CatalogsProductsDeviceGroupsDevice)})
 	result = append(
 		result,
 		&registration.KnownType{Obj: new(azurestackhci_v20261001.Cluster)},
@@ -8547,6 +8718,18 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(confluent_v20240701s.OrganizationsEnvironmentsCluster)},
 		&registration.KnownType{Obj: new(confluent_v20240701s.OrganizationsEnvironmentsClustersConnector)},
 		&registration.KnownType{Obj: new(confluent_v20240701s.OrganizationsEnvironmentsClustersTopic)})
+	result = append(
+		result,
+		&registration.KnownType{Obj: new(connectedcache_v20260601.EnterpriseMccCustomer)},
+		&registration.KnownType{Obj: new(connectedcache_v20260601.EnterpriseMccCustomersEnterpriseMccCacheNode)},
+		&registration.KnownType{Obj: new(connectedcache_v20260601.IspCustomer)},
+		&registration.KnownType{Obj: new(connectedcache_v20260601.IspCustomersIspCacheNode)})
+	result = append(
+		result,
+		&registration.KnownType{Obj: new(connectedcache_v20260601s.EnterpriseMccCustomer)},
+		&registration.KnownType{Obj: new(connectedcache_v20260601s.EnterpriseMccCustomersEnterpriseMccCacheNode)},
+		&registration.KnownType{Obj: new(connectedcache_v20260601s.IspCustomer)},
+		&registration.KnownType{Obj: new(connectedcache_v20260601s.IspCustomersIspCacheNode)})
 	result = append(
 		result,
 		&registration.KnownType{Obj: new(connectedvmwarevsphere_v20231201.Cluster)},
@@ -9975,6 +10158,8 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(recoveryservices_v20260701s.VaultsReplicationRecoveryServicesProvider)},
 		&registration.KnownType{Obj: new(recoveryservices_v20260701s.VaultsReplicationVaultSetting)},
 		&registration.KnownType{Obj: new(recoveryservices_v20260701s.VaultsReplicationvCenter)})
+	result = append(result, &registration.KnownType{Obj: new(relationships_v20260801.DependencyOf)}, &registration.KnownType{Obj: new(relationships_v20260801.ServiceGroupMember)})
+	result = append(result, &registration.KnownType{Obj: new(relationships_v20260801s.DependencyOf)}, &registration.KnownType{Obj: new(relationships_v20260801s.ServiceGroupMember)})
 	result = append(
 		result,
 		&registration.KnownType{Obj: new(relay_v20260101.Namespace)},
@@ -10702,8 +10887,12 @@ func createScheme() *runtime.Scheme {
 	_ = azureactivedirectory_v20210401s.AddToScheme(scheme)
 	_ = azurearcdata_v20260101.AddToScheme(scheme)
 	_ = azurearcdata_v20260101s.AddToScheme(scheme)
+	_ = azuredatatransfer_v20250521.AddToScheme(scheme)
+	_ = azuredatatransfer_v20250521s.AddToScheme(scheme)
 	_ = azurefleet_v20260801.AddToScheme(scheme)
 	_ = azurefleet_v20260801s.AddToScheme(scheme)
+	_ = azuresphere_v20240401.AddToScheme(scheme)
+	_ = azuresphere_v20240401s.AddToScheme(scheme)
 	_ = azurestackhci_v20261001.AddToScheme(scheme)
 	_ = azurestackhci_v20261001s.AddToScheme(scheme)
 	_ = azurestackhcivm_v20240101.AddToScheme(scheme)
@@ -10748,6 +10937,8 @@ func createScheme() *runtime.Scheme {
 	_ = confidentialledger_v20260223s.AddToScheme(scheme)
 	_ = confluent_v20240701.AddToScheme(scheme)
 	_ = confluent_v20240701s.AddToScheme(scheme)
+	_ = connectedcache_v20260601.AddToScheme(scheme)
+	_ = connectedcache_v20260601s.AddToScheme(scheme)
 	_ = connectedvmwarevsphere_v20231201.AddToScheme(scheme)
 	_ = connectedvmwarevsphere_v20231201s.AddToScheme(scheme)
 	_ = consumption_v20260601.AddToScheme(scheme)
@@ -10960,6 +11151,8 @@ func createScheme() *runtime.Scheme {
 	_ = qumulo_v20260416s.AddToScheme(scheme)
 	_ = recoveryservices_v20260701.AddToScheme(scheme)
 	_ = recoveryservices_v20260701s.AddToScheme(scheme)
+	_ = relationships_v20260801.AddToScheme(scheme)
+	_ = relationships_v20260801s.AddToScheme(scheme)
 	_ = relay_v20260101.AddToScheme(scheme)
 	_ = relay_v20260101s.AddToScheme(scheme)
 	_ = resourceconnector_v20221027.AddToScheme(scheme)
@@ -11264,7 +11457,16 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &azurearcdata_customizations.SqlServerInstancesAvailabilityGroupExtension{})
 	result = append(result, &azurearcdata_customizations.SqlServerInstancesDatabaseExtension{})
 	result = append(result, &azurearcdata_customizations.SqlServerLicenseExtension{})
+	result = append(result, &azuredatatransfer_customizations.ConnectionExtension{})
+	result = append(result, &azuredatatransfer_customizations.ConnectionsFlowExtension{})
+	result = append(result, &azuredatatransfer_customizations.PipelineExtension{})
 	result = append(result, &azurefleet_customizations.FleetExtension{})
+	result = append(result, &azuresphere_customizations.CatalogExtension{})
+	result = append(result, &azuresphere_customizations.CatalogsImageExtension{})
+	result = append(result, &azuresphere_customizations.CatalogsProductExtension{})
+	result = append(result, &azuresphere_customizations.CatalogsProductsDeviceGroupExtension{})
+	result = append(result, &azuresphere_customizations.CatalogsProductsDeviceGroupsDeploymentExtension{})
+	result = append(result, &azuresphere_customizations.CatalogsProductsDeviceGroupsDeviceExtension{})
 	result = append(result, &azurestackhci_customizations.ClusterExtension{})
 	result = append(result, &azurestackhci_customizations.ClustersArcSettingExtension{})
 	result = append(result, &azurestackhci_customizations.ClustersArcSettingsExtensionExtension{})
@@ -11372,6 +11574,10 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &confluent_customizations.OrganizationsEnvironmentsClusterExtension{})
 	result = append(result, &confluent_customizations.OrganizationsEnvironmentsClustersConnectorExtension{})
 	result = append(result, &confluent_customizations.OrganizationsEnvironmentsClustersTopicExtension{})
+	result = append(result, &connectedcache_customizations.EnterpriseMccCustomerExtension{})
+	result = append(result, &connectedcache_customizations.EnterpriseMccCustomersEnterpriseMccCacheNodeExtension{})
+	result = append(result, &connectedcache_customizations.IspCustomerExtension{})
+	result = append(result, &connectedcache_customizations.IspCustomersIspCacheNodeExtension{})
 	result = append(result, &connectedvmwarevsphere_customizations.ClusterExtension{})
 	result = append(result, &connectedvmwarevsphere_customizations.DatastoreExtension{})
 	result = append(result, &connectedvmwarevsphere_customizations.HostExtension{})
@@ -11990,6 +12196,8 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &recoveryservices_customizations.VaultsReplicationRecoveryServicesProviderExtension{})
 	result = append(result, &recoveryservices_customizations.VaultsReplicationVaultSettingExtension{})
 	result = append(result, &recoveryservices_customizations.VaultsReplicationvCenterExtension{})
+	result = append(result, &relationships_customizations.DependencyOfExtension{})
+	result = append(result, &relationships_customizations.ServiceGroupMemberExtension{})
 	result = append(result, &relay_customizations.NamespaceExtension{})
 	result = append(result, &relay_customizations.NamespacesAuthorizationRuleExtension{})
 	result = append(result, &relay_customizations.NamespacesHybridConnectionExtension{})
@@ -13406,6 +13614,73 @@ func indexAzurearcdataSqlManagedInstancePassword(rawObj client.Object) []string 
 		return nil
 	}
 	return obj.Spec.Properties.BasicLoginInformation.Password.Index()
+}
+
+// indexAzuredatatransferConnectionPin an index function for azuredatatransfer_v20250521.Connection .spec.properties.pin
+func indexAzuredatatransferConnectionPin(rawObj client.Object) []string {
+	obj, ok := rawObj.(*azuredatatransfer_v20250521.Connection)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.Pin == nil {
+		return nil
+	}
+	return obj.Spec.Properties.Pin.Index()
+}
+
+// indexAzuredatatransferConnectionSchemaUri an index function for azuredatatransfer_v20250521.Connection .spec.properties.schemas.schemaUri
+func indexAzuredatatransferConnectionSchemaUri(rawObj client.Object) []string {
+	obj, ok := rawObj.(*azuredatatransfer_v20250521.Connection)
+	if !ok {
+		return nil
+	}
+	var result []string
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	for _, schemaItem := range obj.Spec.Properties.Schemas {
+		if schemaItem.SchemaUri == nil {
+			continue
+		}
+		result = append(result, schemaItem.SchemaUri.Index()...)
+	}
+	return result
+}
+
+// indexAzuredatatransferConnectionsFlowPassphraseFromSecret an index function for azuredatatransfer_v20250521.ConnectionsFlow .spec.properties.passphraseFromSecret
+func indexAzuredatatransferConnectionsFlowPassphraseFromSecret(rawObj client.Object) []string {
+	obj, ok := rawObj.(*azuredatatransfer_v20250521.ConnectionsFlow)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.PassphraseFromSecret == nil {
+		return nil
+	}
+	return obj.Spec.Properties.PassphraseFromSecret.Index()
+}
+
+// indexAzuredatatransferConnectionsFlowSchemaUri an index function for azuredatatransfer_v20250521.ConnectionsFlow .spec.properties.schema.schemaUri
+func indexAzuredatatransferConnectionsFlowSchemaUri(rawObj client.Object) []string {
+	obj, ok := rawObj.(*azuredatatransfer_v20250521.ConnectionsFlow)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.Schema == nil {
+		return nil
+	}
+	if obj.Spec.Properties.Schema.SchemaUri == nil {
+		return nil
+	}
+	return obj.Spec.Properties.Schema.SchemaUri.Index()
 }
 
 // indexAzurefleetFleetBaseVirtualMachineProfileAdminPassword an index function for azurefleet_v20260801.Fleet .spec.computeProfile.baseVirtualMachineProfile.osProfile.adminPassword
@@ -15447,6 +15722,84 @@ func indexConfluentOrganizationsEnvironmentsClustersConnectorSynapseSqlPassword(
 		return nil
 	}
 	return obj.Spec.ConnectorServiceTypeInfo.AzureSynapseAnalyticsSink.SynapseSqlPassword.Index()
+}
+
+// indexConnectedcacheEnterpriseMccCustomerVerifySignupPhrase an index function for connectedcache_v20260601.EnterpriseMccCustomer .spec.properties.customer.verifySignupPhrase
+func indexConnectedcacheEnterpriseMccCustomerVerifySignupPhrase(rawObj client.Object) []string {
+	obj, ok := rawObj.(*connectedcache_v20260601.EnterpriseMccCustomer)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.Customer == nil {
+		return nil
+	}
+	if obj.Spec.Properties.Customer.VerifySignupPhrase == nil {
+		return nil
+	}
+	return obj.Spec.Properties.Customer.VerifySignupPhrase.Index()
+}
+
+// indexConnectedcacheEnterpriseMccCustomersEnterpriseMccCacheNodeProxyUrlFromSecret an index function for connectedcache_v20260601.EnterpriseMccCustomersEnterpriseMccCacheNode .spec.properties.additionalCacheNodeProperties.proxyUrlConfiguration.proxyUrlFromSecret
+func indexConnectedcacheEnterpriseMccCustomersEnterpriseMccCacheNodeProxyUrlFromSecret(rawObj client.Object) []string {
+	obj, ok := rawObj.(*connectedcache_v20260601.EnterpriseMccCustomersEnterpriseMccCacheNode)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.AdditionalCacheNodeProperties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.AdditionalCacheNodeProperties.ProxyUrlConfiguration == nil {
+		return nil
+	}
+	if obj.Spec.Properties.AdditionalCacheNodeProperties.ProxyUrlConfiguration.ProxyUrlFromSecret == nil {
+		return nil
+	}
+	return obj.Spec.Properties.AdditionalCacheNodeProperties.ProxyUrlConfiguration.ProxyUrlFromSecret.Index()
+}
+
+// indexConnectedcacheIspCustomerVerifySignupPhrase an index function for connectedcache_v20260601.IspCustomer .spec.properties.customer.verifySignupPhrase
+func indexConnectedcacheIspCustomerVerifySignupPhrase(rawObj client.Object) []string {
+	obj, ok := rawObj.(*connectedcache_v20260601.IspCustomer)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.Customer == nil {
+		return nil
+	}
+	if obj.Spec.Properties.Customer.VerifySignupPhrase == nil {
+		return nil
+	}
+	return obj.Spec.Properties.Customer.VerifySignupPhrase.Index()
+}
+
+// indexConnectedcacheIspCustomersIspCacheNodeProxyUrlFromSecret an index function for connectedcache_v20260601.IspCustomersIspCacheNode .spec.properties.additionalCacheNodeProperties.proxyUrlConfiguration.proxyUrlFromSecret
+func indexConnectedcacheIspCustomersIspCacheNodeProxyUrlFromSecret(rawObj client.Object) []string {
+	obj, ok := rawObj.(*connectedcache_v20260601.IspCustomersIspCacheNode)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.AdditionalCacheNodeProperties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.AdditionalCacheNodeProperties.ProxyUrlConfiguration == nil {
+		return nil
+	}
+	if obj.Spec.Properties.AdditionalCacheNodeProperties.ProxyUrlConfiguration.ProxyUrlFromSecret == nil {
+		return nil
+	}
+	return obj.Spec.Properties.AdditionalCacheNodeProperties.ProxyUrlConfiguration.ProxyUrlFromSecret.Index()
 }
 
 // indexConnectedvmwarevsphereVCenterPassword an index function for connectedvmwarevsphere_v20231201.VCenter .spec.credentials.password

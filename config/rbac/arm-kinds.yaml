@@ -23,7 +23,9 @@ rules:
   - avs.azure.hfl.dev
   - azureactivedirectory.azure.hfl.dev
   - azurearcdata.azure.hfl.dev
+  - azuredatatransfer.azure.hfl.dev
   - azurefleet.azure.hfl.dev
+  - azuresphere.azure.hfl.dev
   - azurestackhci.azure.hfl.dev
   - azurestackhcivm.azure.hfl.dev
   - batch.azure.hfl.dev
@@ -40,6 +42,7 @@ rules:
   - compute.azure.hfl.dev
   - confidentialledger.azure.hfl.dev
   - confluent.azure.hfl.dev
+  - connectedcache.azure.hfl.dev
   - connectedvmwarevsphere.azure.hfl.dev
   - consumption.azure.hfl.dev
   - containerinstance.azure.hfl.dev
@@ -125,6 +128,7 @@ rules:
   - purview.azure.hfl.dev
   - qumulo.azure.hfl.dev
   - recoveryservices.azure.hfl.dev
+  - relationships.azure.hfl.dev
   - relay.azure.hfl.dev
   - resourceconnector.azure.hfl.dev
   - resourcegraph.azure.hfl.dev
@@ -175,7 +179,9 @@ rules:
   - avs.azure.hfl.dev
   - azureactivedirectory.azure.hfl.dev
   - azurearcdata.azure.hfl.dev
+  - azuredatatransfer.azure.hfl.dev
   - azurefleet.azure.hfl.dev
+  - azuresphere.azure.hfl.dev
   - azurestackhci.azure.hfl.dev
   - azurestackhcivm.azure.hfl.dev
   - batch.azure.hfl.dev
@@ -192,6 +198,7 @@ rules:
   - compute.azure.hfl.dev
   - confidentialledger.azure.hfl.dev
   - confluent.azure.hfl.dev
+  - connectedcache.azure.hfl.dev
   - connectedvmwarevsphere.azure.hfl.dev
   - consumption.azure.hfl.dev
   - containerinstance.azure.hfl.dev
@@ -277,6 +284,7 @@ rules:
   - purview.azure.hfl.dev
   - qumulo.azure.hfl.dev
   - recoveryservices.azure.hfl.dev
+  - relationships.azure.hfl.dev
   - relay.azure.hfl.dev
   - resourceconnector.azure.hfl.dev
   - resourcegraph.azure.hfl.dev

@@ -175,7 +175,16 @@ azurearcdata.azure.hfl.dev/SqlServerInstance,Microsoft.AzureArcData/sqlServerIns
 azurearcdata.azure.hfl.dev/SqlServerInstancesAvailabilityGroup,Microsoft.AzureArcData/sqlServerInstances/availabilityGroups,conformance,,no Upjet resource,,,,,,,,
 azurearcdata.azure.hfl.dev/SqlServerInstancesDatabase,Microsoft.AzureArcData/sqlServerInstances/databases,conformance,,no Upjet resource,,,,,,,,
 azurearcdata.azure.hfl.dev/SqlServerLicense,Microsoft.AzureArcData/sqlServerLicenses,conformance,,no Upjet resource,,,,,,,,
+azuredatatransfer.azure.hfl.dev/Connection,Microsoft.AzureDataTransfer/connections,conformance,,no Upjet resource,,,,,,,,
+azuredatatransfer.azure.hfl.dev/ConnectionsFlow,Microsoft.AzureDataTransfer/connections/flows,conformance,,no Upjet resource,,,,,,,,
+azuredatatransfer.azure.hfl.dev/Pipeline,Microsoft.AzureDataTransfer/pipelines,conformance,,no Upjet resource,,,,,,,,
 azurefleet.azure.hfl.dev/Fleet,Microsoft.AzureFleet/fleets,conformance,,no Upjet resource,,,,,,,,
+azuresphere.azure.hfl.dev/Catalog,Microsoft.AzureSphere/catalogs,conformance,,no Upjet resource,,,,,,,,
+azuresphere.azure.hfl.dev/CatalogsImage,Microsoft.AzureSphere/catalogs/images,conformance,,no Upjet resource,,,,,,,,
+azuresphere.azure.hfl.dev/CatalogsProduct,Microsoft.AzureSphere/catalogs/products,conformance,,no Upjet resource,,,,,,,,
+azuresphere.azure.hfl.dev/CatalogsProductsDeviceGroup,Microsoft.AzureSphere/catalogs/products/deviceGroups,conformance,,no Upjet resource,,,,,,,,
+azuresphere.azure.hfl.dev/CatalogsProductsDeviceGroupsDeployment,Microsoft.AzureSphere/catalogs/products/deviceGroups/deployments,conformance,,no Upjet resource,,,,,,,,
+azuresphere.azure.hfl.dev/CatalogsProductsDeviceGroupsDevice,Microsoft.AzureSphere/catalogs/products/deviceGroups/devices,conformance,,no Upjet resource,,,,,,,,
 azurestackhci.azure.hfl.dev/Cluster,Microsoft.AzureStackHCI/clusters,conformance,azurerm_stack_hci_cluster,true,0,1,0,0,0,1,0,agrees
 azurestackhci.azure.hfl.dev/ClustersArcSetting,Microsoft.AzureStackHCI/clusters/arcSettings,conformance,,no Upjet resource,,,,,,,,
 azurestackhci.azure.hfl.dev/ClustersArcSettingsExtension,Microsoft.AzureStackHCI/clusters/arcSettings/extensions,conformance,azurerm_stack_hci_extension,false,0,0,0,0,0,0,0,n/a (no provider path)
@@ -283,6 +292,10 @@ confluent.azure.hfl.dev/OrganizationsEnvironment,Microsoft.Confluent/organizatio
 confluent.azure.hfl.dev/OrganizationsEnvironmentsCluster,Microsoft.Confluent/organizations/environments/clusters,conformance,,no Upjet resource,,,,,,,,
 confluent.azure.hfl.dev/OrganizationsEnvironmentsClustersConnector,Microsoft.Confluent/organizations/environments/clusters/connectors,conformance,,no Upjet resource,,,,,,,,
 confluent.azure.hfl.dev/OrganizationsEnvironmentsClustersTopic,Microsoft.Confluent/organizations/environments/clusters/topics,conformance,,no Upjet resource,,,,,,,,
+connectedcache.azure.hfl.dev/EnterpriseMccCustomer,Microsoft.ConnectedCache/enterpriseMccCustomers,conformance,,no Upjet resource,,,,,,,,
+connectedcache.azure.hfl.dev/EnterpriseMccCustomersEnterpriseMccCacheNode,Microsoft.ConnectedCache/enterpriseMccCustomers/enterpriseMccCacheNodes,conformance,,no Upjet resource,,,,,,,,
+connectedcache.azure.hfl.dev/IspCustomer,Microsoft.ConnectedCache/ispCustomers,conformance,,no Upjet resource,,,,,,,,
+connectedcache.azure.hfl.dev/IspCustomersIspCacheNode,Microsoft.ConnectedCache/ispCustomers/ispCacheNodes,conformance,,no Upjet resource,,,,,,,,
 connectedvmwarevsphere.azure.hfl.dev/Cluster,Microsoft.ConnectedVMwarevSphere/clusters,conformance,,no Upjet resource,,,,,,,,
 connectedvmwarevsphere.azure.hfl.dev/Datastore,Microsoft.ConnectedVMwarevSphere/datastores,conformance,,no Upjet resource,,,,,,,,
 connectedvmwarevsphere.azure.hfl.dev/Host,Microsoft.ConnectedVMwarevSphere/hosts,conformance,,no Upjet resource,,,,,,,,
@@ -907,6 +920,8 @@ recoveryservices.azure.hfl.dev/VaultsReplicationRecoveryPlan,Microsoft.RecoveryS
 recoveryservices.azure.hfl.dev/VaultsReplicationRecoveryServicesProvider,Microsoft.RecoveryServices/vaults/replicationFabrics/replicationRecoveryServicesProviders,conformance,,no Upjet resource,,,,,,,,
 recoveryservices.azure.hfl.dev/VaultsReplicationVaultSetting,Microsoft.RecoveryServices/vaults/replicationVaultSettings,conformance,,no Upjet resource,,,,,,,,
 recoveryservices.azure.hfl.dev/VaultsReplicationvCenter,Microsoft.RecoveryServices/vaults/replicationFabrics/replicationvCenters,conformance,,no Upjet resource,,,,,,,,
+relationships.azure.hfl.dev/DependencyOf,Microsoft.Relationships/dependencyOf,conformance,,no Upjet resource,,,,,,,,
+relationships.azure.hfl.dev/ServiceGroupMember,Microsoft.Relationships/serviceGroupMember,conformance,,no Upjet resource,,,,,,,,
 relay.azure.hfl.dev/Namespace,Microsoft.Relay/namespaces,conformance,azurerm_relay_namespace,true,0,1,0,0,0,1,1,agrees
 relay.azure.hfl.dev/NamespacesAuthorizationRule,Microsoft.Relay/namespaces/authorizationRules,conformance,azurerm_relay_namespace_authorization_rule,true,0,2,0,0,0,1,0,agrees
 relay.azure.hfl.dev/NamespacesHybridConnection,Microsoft.Relay/namespaces/hybridConnections,conformance,azurerm_relay_hybrid_connection,true,0,2,0,0,0,1,1,n/a (provider)

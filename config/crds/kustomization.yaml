@@ -178,7 +178,16 @@ resources:
 - azurearcdata.azure.hfl.dev_sqlserverinstancesavailabilitygroups.yaml
 - azurearcdata.azure.hfl.dev_sqlserverinstancesdatabases.yaml
 - azurearcdata.azure.hfl.dev_sqlserverlicenses.yaml
+- azuredatatransfer.azure.hfl.dev_connections.yaml
+- azuredatatransfer.azure.hfl.dev_connectionsflows.yaml
+- azuredatatransfer.azure.hfl.dev_pipelines.yaml
 - azurefleet.azure.hfl.dev_fleets.yaml
+- azuresphere.azure.hfl.dev_catalogs.yaml
+- azuresphere.azure.hfl.dev_catalogsimages.yaml
+- azuresphere.azure.hfl.dev_catalogsproducts.yaml
+- azuresphere.azure.hfl.dev_catalogsproductsdevicegroups.yaml
+- azuresphere.azure.hfl.dev_catalogsproductsdevicegroupsdeployments.yaml
+- azuresphere.azure.hfl.dev_catalogsproductsdevicegroupsdevices.yaml
 - azurestackhci.azure.hfl.dev_clusters.yaml
 - azurestackhci.azure.hfl.dev_clustersarcsettings.yaml
 - azurestackhci.azure.hfl.dev_clustersarcsettingsextensions.yaml
@@ -286,6 +295,10 @@ resources:
 - confluent.azure.hfl.dev_organizationsenvironmentsclusters.yaml
 - confluent.azure.hfl.dev_organizationsenvironmentsclustersconnectors.yaml
 - confluent.azure.hfl.dev_organizationsenvironmentsclusterstopics.yaml
+- connectedcache.azure.hfl.dev_enterprisemcccustomers.yaml
+- connectedcache.azure.hfl.dev_enterprisemcccustomersenterprisemcccachenodes.yaml
+- connectedcache.azure.hfl.dev_ispcustomers.yaml
+- connectedcache.azure.hfl.dev_ispcustomersispcachenodes.yaml
 - connectedvmwarevsphere.azure.hfl.dev_clusters.yaml
 - connectedvmwarevsphere.azure.hfl.dev_datastores.yaml
 - connectedvmwarevsphere.azure.hfl.dev_hosts.yaml
@@ -913,6 +926,8 @@ resources:
 - recoveryservices.azure.hfl.dev_vaultsreplicationrecoveryservicesproviders.yaml
 - recoveryservices.azure.hfl.dev_vaultsreplicationvaultsettings.yaml
 - recoveryservices.azure.hfl.dev_vaultsreplicationvcenters.yaml
+- relationships.azure.hfl.dev_dependencyofs.yaml
+- relationships.azure.hfl.dev_servicegroupmembers.yaml
 - relay.azure.hfl.dev_namespaces.yaml
 - relay.azure.hfl.dev_namespacesauthorizationrules.yaml
 - relay.azure.hfl.dev_namespaceshybridconnections.yaml
