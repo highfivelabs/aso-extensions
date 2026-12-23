@@ -1,0 +1,55 @@
+diff --git a/v2/tools/generator/internal/codegen/pipeline/report_group_spelling_test.go b/v2/tools/generator/internal/codegen/pipeline/report_group_spelling_test.go
+new file mode 100644
+index 0000000..44eeeb2
+--- /dev/null
++++ b/v2/tools/generator/internal/codegen/pipeline/report_group_spelling_test.go
+@@ -0,0 +1,34 @@
++/*
++ * Copyright (c) Microsoft Corporation.
++ * Licensed under the MIT license.
++ */
++
++package pipeline
++
++import (
++	"testing"
++
++	. "github.com/onsi/gomega"
++
++	"github.com/Azure/azure-service-operator/v2/internal/set"
++)
++
++// Modified by High Five Labs: a group whose resources spell the provider in
++// two ways gets the same title in every run. The set's order is random, so
++// the check repeats.
++func Test_ResourceVersionsReportGroupInfo_WithTwoSpellings_IsStable(t *testing.T) {
++	t.Parallel()
++	g := NewGomegaWithT(t)
++
++	items := set.Make(
++		resourceVersionsReportItem{armType: "Microsoft.Aad/domainServices/ouContainer"},
++		resourceVersionsReportItem{armType: "Microsoft.AAD/domainServices"},
++	)
++
++	report := &ResourceVersionsReport{}
++	for range 100 {
++		info := report.groupInfo("aad", items)
++		g.Expect(info.Title).To(Equal("AAD"))
++		g.Expect(info.Provider).To(Equal("Microsoft.AAD"))
++	}
++}
+diff --git a/v2/tools/generator/internal/codegen/pipeline/report_resource_versions.go b/v2/tools/generator/internal/codegen/pipeline/report_resource_versions.go
+index 6d64f0e..f1167f0 100644
+--- a/v2/tools/generator/internal/codegen/pipeline/report_resource_versions.go
++++ b/v2/tools/generator/internal/codegen/pipeline/report_resource_versions.go
+@@ -763,7 +763,9 @@ func (report *ResourceVersionsReport) groupInfo(
+ 		provider string,
+ 		quality reportMetadataQuality,
+ 	) {
+-		if quality > currentQuality {
++		// Modified by High Five Labs: between two spellings of equal quality (Microsoft.AAD and Microsoft.Aad), take
++		// the first in byte order. Items come from a set, in random order, so the report changed from run to run.
++		if quality > currentQuality || (quality == currentQuality && title < result.Title) {
+ 			result.Title = title
+ 			result.Provider = provider
+ 			currentQuality = quality
