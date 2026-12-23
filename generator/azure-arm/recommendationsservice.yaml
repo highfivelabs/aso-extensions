@@ -1,0 +1,33 @@
+# Intelligent Recommendations (Microsoft.RecommendationsService, 2022-02-01, the newest
+# stable version): accounts,
+# models and service endpoints. Azure Service Operator has none of it (docs/plan.md f137).
+# Owned by a resource group and our Account.
+typeFilters:
+  - action: include
+    group: recommendationsservice
+    version: v20220201
+    because: the newest stable version
+  - action: prune
+    group: recommendationsservice
+    because: every other version is left alone
+typeTransformers:
+  - group: recommendationsservice
+    version: v20220201
+    name: ModelingInputData_STATUS
+    property: ConnectionString
+    remove: true
+    because: a credential; not shown in the status
+groupModelConfiguration:
+  2022-02-01:
+    Account:
+      $exportAs: Account
+      $supportedFrom: v0.1.0
+    Accounts_Modeling:
+      $exportAs: AccountsModeling
+      $supportedFrom: v0.1.0
+    Accounts_ServiceEndpoint:
+      $exportAs: AccountsServiceEndpoint
+      $supportedFrom: v0.1.0
+    ModelingInputData:
+      ConnectionString:
+        $importSecretMode: required # the storage account's key or a SAS token

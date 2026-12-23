@@ -1,0 +1,30 @@
+# Private links for Power BI (Microsoft.PowerBI, 2020-06-01, the newest
+# stable version): a tenant's private link service
+# and its private endpoint connections. Azure Service Operator has none of it (docs/plan.md f137).
+# Owned by a resource group and our private link service.
+typeFilters:
+  - action: include
+    group: powerbi
+    version: v20200601
+    because: the newest stable version
+  - action: prune
+    group: powerbi
+    because: every other version is left alone
+typeTransformers:
+  - group: powerbi
+    version: v20200601
+    name: PrivateEndpointConnectionProperties
+    property: ProvisioningState
+    remove: true
+    because: set by Azure; should be marked readOnly
+groupModelConfiguration:
+  2020-06-01:
+    PrivateLinkServicesForPowerBI:
+      $exportAs: PrivateLinkServicesForPowerBI
+      $supportedFrom: v0.1.0
+    PrivateLinkServicesForPowerBI_PrivateEndpointConnection:
+      $exportAs: PrivateLinkServicesForPowerBIPrivateEndpointConnection
+      $supportedFrom: v0.1.0
+    PrivateEndpoint:
+      Id:
+        $referenceType: arm # the private endpoint

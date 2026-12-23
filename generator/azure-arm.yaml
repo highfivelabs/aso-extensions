@@ -157,6 +157,14 @@ imports:
   networkcloud: azure-arm/networkcloud.yaml
   hybridnetwork: azure-arm/hybridnetwork.yaml
   datareplication: azure-arm/datareplication.yaml
+  community: azure-arm/community.yaml
+  delegatednetwork: azure-arm/delegatednetwork.yaml
+  edgeorder: azure-arm/edgeorder.yaml
+  iotfirmwaredefense: azure-arm/iotfirmwaredefense.yaml
+  manufacturingplatform: azure-arm/manufacturingplatform.yaml
+  powerbi: azure-arm/powerbi.yaml
+  recommendationsservice: azure-arm/recommendationsservice.yaml
+  appcomplianceautomation: azure-arm/appcomplianceautomation.yaml
   azureresiliencemanagement: azure-arm/azureresiliencemanagement.yaml
   scvmm: azure-arm/scvmm.yaml
   loadtestservice: azure-arm/loadtestservice.yaml

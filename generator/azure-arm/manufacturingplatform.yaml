@@ -1,0 +1,22 @@
+# Manufacturing data solutions (Microsoft.ManufacturingPlatform, 2025-03-01, the newest
+# stable version): an instance. Azure Service Operator has none of it (docs/plan.md f137).
+# Owned by a resource group.
+typeFilters:
+  - action: include
+    group: manufacturingplatform
+    version: v20250301
+    because: the newest stable version
+  - action: prune
+    group: manufacturingplatform
+    because: every other version is left alone
+groupModelConfiguration:
+  2025-03-01:
+    ManufacturingDataService:
+      $exportAs: ManufacturingDataService
+      $supportedFrom: v0.1.0
+    UserManagedOpenAIProfile:
+      Id:
+        $referenceType: arm # ASO's CognitiveServices Account
+    DenyAssignmentExclusion:
+      Id:
+        $referenceType: simple # an identity's object ID

@@ -1,0 +1,23 @@
+# Azure Edge Hardware Center (Microsoft.EdgeOrder, 2024-02-01, the newest
+# stable version): addresses and order items.
+# Making an order item orders hardware. Azure Service Operator has none of it (docs/plan.md f137).
+# Owned by a resource group.
+typeFilters:
+  - action: include
+    group: edgeorder
+    version: v20240201
+    because: the newest stable version
+  - action: prune
+    group: edgeorder
+    because: every other version is left alone
+groupModelConfiguration:
+  2024-02-01:
+    Address:
+      $exportAs: Address
+      $supportedFrom: v0.1.0
+    OrderItem:
+      $exportAs: OrderItem
+      $supportedFrom: v0.1.0
+    ManagementResourcePreferences:
+      PreferredManagementResourceId:
+        $referenceType: arm # the resource that manages the device
