@@ -54,3 +54,6 @@ groupModelConfiguration:
     VirtualNetwork_ExtendedLocation_Spec:
       Name:
         $referenceType: arm # the custom location (our CustomLocation)
+    LinuxProfileProperties_Ssh_PublicKeys:
+      KeyData:
+        $importSecretMode: never # a public key
