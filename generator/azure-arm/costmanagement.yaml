@@ -31,7 +31,7 @@ groupModelConfiguration:
       $supportedFrom: v0.1.0
     # Saved views of cost analysis (docs/plan.md f104), shared at a scope: an
     # extension resource, as Export. An update needs the view's latest eTag
-    # (view_extensions.go).
+    # (etag_extensions.go, which serves Export too).
     View:
       $exportAs: View
       $supportedFrom: v0.1.0
