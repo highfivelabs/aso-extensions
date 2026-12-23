@@ -191,6 +191,12 @@ imports:
   offazurespringboot: azure-arm/offazurespringboot.yaml
   mysqldiscovery: azure-arm/mysqldiscovery.yaml
   dependencymap: azure-arm/dependencymap.yaml
+  easm: azure-arm/easm.yaml
+  powerplatform: azure-arm/powerplatform.yaml
+  sovereign: azure-arm/sovereign.yaml
+  onlineexperimentation: azure-arm/onlineexperimentation.yaml
+  programmableconnectivity: azure-arm/programmableconnectivity.yaml
+  agentplatform: azure-arm/agentplatform.yaml
   billing: azure-arm/billing.yaml
   serialconsole: azure-arm/serialconsole.yaml
   capacity: azure-arm/capacity.yaml

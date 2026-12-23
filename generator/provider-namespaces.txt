@@ -9,6 +9,7 @@ Dell.Storage
 Dynatrace.Observability
 GitHub.Network
 Informatica.DataManagement
+Kore.AgentPlatform
 LambdaTest.HyperExecute
 MongoDB.Atlas
 Napster.CompanionAPI

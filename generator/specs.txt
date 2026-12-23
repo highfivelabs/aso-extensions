@@ -218,3 +218,9 @@ specification/impact
 specification/offazurespringboot
 specification/mysqldiscovery
 specification/azuredependencymap
+specification/riskiq
+specification/powerplatform
+specification/sovereign
+specification/onlineexperimentation
+specification/programmableconnectivity
+specification/azure-native-integrations/resource-manager/Kore.AgentPlatform

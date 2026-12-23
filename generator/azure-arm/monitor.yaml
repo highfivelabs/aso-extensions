@@ -9,6 +9,14 @@
 typeFilters:
   - action: include
     group: monitor
+    version: v20250301preview
+    because: the newest version with these resources, which no stable version has (docs/plan.md f162)
+  - action: include
+    group: monitor
+    version: v20260501preview
+    because: the newest version with these resources, which no stable version has (docs/plan.md f162)
+  - action: include
+    group: monitor
     version: v20251003
     because: the newest stable version of an Azure Monitor workspace's children
   - action: include
@@ -35,3 +43,16 @@ groupModelConfiguration:
     Notifications:
       ActionGroupIds:
         $referenceType: arm # action groups
+  2026-05-01-preview:
+    # An agent that looks into an Azure Monitor workspace's issues. Preview only (f162).
+    ObservabilityAgent:
+      $exportAs: ObservabilityAgent
+      $supportedFrom: v0.1.0
+  2025-03-01-preview:
+    # A service level indicator of a service group. Preview only (f162).
+    Sli:
+      $exportAs: Sli
+      $supportedFrom: v0.1.0
+    SignalSource:
+      SignalSourceId:
+        $referenceType: simple # a name within the indicator
