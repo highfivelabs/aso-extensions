@@ -108,6 +108,6 @@ groupModelConfiguration:
     Devcenters_EncryptionSet:
       $exportAs: DevcentersEncryptionSet
       $supportedFrom: v0.1.0
-    KeyEncryptionKeyIdentity:
-      FederatedClientId:
-        $referenceType: simple # a Microsoft Entra application
+    KeyEncryptionKeyIdentityUpdate:
+      UserAssignedIdentityResourceId:
+        $referenceType: arm # ASO's UserAssignedIdentity

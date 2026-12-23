@@ -19,3 +19,29 @@ groupModelConfiguration:
         - name: Location
           type: string
           description: 'The region in the ARM ID; required, and fixed once set. <br> +kubebuilder:validation:MinLength=1 <br> +kubebuilder:validation:Pattern="^[^/?#%]+$"'
+    HostEndpointSettings:
+      InVMAccessControlProfileReferenceId:
+        $referenceType: arm # a gallery access control profile version
+    NetworkInterfaceReference:
+      Id:
+        $referenceType: arm # ASO's NetworkInterface
+    ImageReference:
+      Id:
+        $referenceType: arm # an image or a gallery image
+      Version:
+        $referenceType: simple # a version
+    EncryptionIdentity:
+      UserAssignedIdentityResourceId:
+        $referenceType: arm # ASO's UserAssignedIdentity
+    VMGalleryApplication:
+      PackageReferenceId:
+        $referenceType: arm # a gallery application version
+    ManagedDiskParameters:
+      Id:
+        $referenceType: arm # ASO's Disk
+    ApiEntityReference:
+      Id:
+        $referenceType: arm # a health probe
+    SubResource:
+      Id:
+        $referenceType: arm # a subnet, a load balancer pool, a disk encryption set or the like
