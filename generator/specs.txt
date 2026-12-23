@@ -209,3 +209,7 @@ specification/customproviders
 specification/managednetwork
 specification/hybridcloud
 specification/m365securityandcompliance
+specification/horizondb
+specification/databasefleetmanager
+specification/containerstorage
+specification/applink

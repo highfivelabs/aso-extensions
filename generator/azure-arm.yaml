@@ -182,6 +182,10 @@ imports:
   baremetalinfrastructure: azure-arm/baremetalinfrastructure.yaml
   securityandcompliance: azure-arm/securityandcompliance.yaml
   m365securityandcompliance: azure-arm/m365securityandcompliance.yaml
+  horizondb: azure-arm/horizondb.yaml
+  databasefleetmanager: azure-arm/databasefleetmanager.yaml
+  containerstorage: azure-arm/containerstorage.yaml
+  applink: azure-arm/applink.yaml
   billing: azure-arm/billing.yaml
   serialconsole: azure-arm/serialconsole.yaml
   capacity: azure-arm/capacity.yaml
