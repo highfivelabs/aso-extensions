@@ -1669,14 +1669,14 @@ type Schema struct {
 var _ genruntime.ARMTransformer = &Schema{}
 
 // ConvertToARM converts from a Kubernetes CRD object to an ARM object
-func (schema *Schema) ConvertToARM(resolved genruntime.ConvertToARMResolvedDetails) (interface{}, error) {
-	if schema == nil {
+func (schemaValue *Schema) ConvertToARM(resolved genruntime.ConvertToARMResolvedDetails) (interface{}, error) {
+	if schemaValue == nil {
 		return nil, nil
 	}
 	result := &arm.Schema{}
 
 	// Set property "Columns":
-	for _, item := range schema.Columns {
+	for _, item := range schemaValue.Columns {
 		item_ARM, err := item.ConvertToARM(resolved)
 		if err != nil {
 			return nil, err
@@ -1685,32 +1685,32 @@ func (schema *Schema) ConvertToARM(resolved genruntime.ConvertToARMResolvedDetai
 	}
 
 	// Set property "Description":
-	if schema.Description != nil {
-		description := *schema.Description
+	if schemaValue.Description != nil {
+		description := *schemaValue.Description
 		result.Description = &description
 	}
 
 	// Set property "DisplayName":
-	if schema.DisplayName != nil {
-		displayName := *schema.DisplayName
+	if schemaValue.DisplayName != nil {
+		displayName := *schemaValue.DisplayName
 		result.DisplayName = &displayName
 	}
 
 	// Set property "Name":
-	if schema.Name != nil {
-		name := *schema.Name
+	if schemaValue.Name != nil {
+		name := *schemaValue.Name
 		result.Name = &name
 	}
 	return result, nil
 }
 
 // NewEmptyARMValue returns an empty ARM value suitable for deserializing into
-func (schema *Schema) NewEmptyARMValue() genruntime.ARMResourceStatus {
+func (schemaValue *Schema) NewEmptyARMValue() genruntime.ARMResourceStatus {
 	return &arm.Schema{}
 }
 
 // PopulateFromARM populates a Kubernetes CRD object from an Azure ARM object
-func (schema *Schema) PopulateFromARM(owner genruntime.ArbitraryOwnerReference, armInput interface{}) error {
+func (schemaValue *Schema) PopulateFromARM(owner genruntime.ArbitraryOwnerReference, armInput interface{}) error {
 	typedInput, ok := armInput.(arm.Schema)
 	if !ok {
 		return fmt.Errorf("unexpected type supplied for PopulateFromARM() function. Expected arm.Schema, got %T", armInput)
@@ -1723,25 +1723,25 @@ func (schema *Schema) PopulateFromARM(owner genruntime.ArbitraryOwnerReference, 
 		if err != nil {
 			return err
 		}
-		schema.Columns = append(schema.Columns, item1)
+		schemaValue.Columns = append(schemaValue.Columns, item1)
 	}
 
 	// Set property "Description":
 	if typedInput.Description != nil {
 		description := *typedInput.Description
-		schema.Description = &description
+		schemaValue.Description = &description
 	}
 
 	// Set property "DisplayName":
 	if typedInput.DisplayName != nil {
 		displayName := *typedInput.DisplayName
-		schema.DisplayName = &displayName
+		schemaValue.DisplayName = &displayName
 	}
 
 	// Set property "Name":
 	if typedInput.Name != nil {
 		name := *typedInput.Name
-		schema.Name = &name
+		schemaValue.Name = &name
 	}
 
 	// No error
@@ -1749,7 +1749,7 @@ func (schema *Schema) PopulateFromARM(owner genruntime.ArbitraryOwnerReference, 
 }
 
 // AssignProperties_From_Schema populates our Schema from the provided source Schema
-func (schema *Schema) AssignProperties_From_Schema(source *storage.Schema) error {
+func (schemaValue *Schema) AssignProperties_From_Schema(source *storage.Schema) error {
 
 	// Columns
 	if source.Columns != nil {
@@ -1762,33 +1762,33 @@ func (schema *Schema) AssignProperties_From_Schema(source *storage.Schema) error
 			}
 			columnList[columnIndex] = column
 		}
-		schema.Columns = columnList
+		schemaValue.Columns = columnList
 	} else {
-		schema.Columns = nil
+		schemaValue.Columns = nil
 	}
 
 	// Description
-	schema.Description = genruntime.ClonePointerToString(source.Description)
+	schemaValue.Description = genruntime.ClonePointerToString(source.Description)
 
 	// DisplayName
-	schema.DisplayName = genruntime.ClonePointerToString(source.DisplayName)
+	schemaValue.DisplayName = genruntime.ClonePointerToString(source.DisplayName)
 
 	// Name
-	schema.Name = genruntime.ClonePointerToString(source.Name)
+	schemaValue.Name = genruntime.ClonePointerToString(source.Name)
 
 	// No error
 	return nil
 }
 
 // AssignProperties_To_Schema populates the provided destination Schema from our Schema
-func (schema *Schema) AssignProperties_To_Schema(destination *storage.Schema) error {
+func (schemaValue *Schema) AssignProperties_To_Schema(destination *storage.Schema) error {
 	// Create a new property bag
 	propertyBag := genruntime.NewPropertyBag()
 
 	// Columns
-	if schema.Columns != nil {
-		columnList := make([]storage.Column, len(schema.Columns))
-		for columnIndex, columnItem := range schema.Columns {
+	if schemaValue.Columns != nil {
+		columnList := make([]storage.Column, len(schemaValue.Columns))
+		for columnIndex, columnItem := range schemaValue.Columns {
 			var column storage.Column
 			err := columnItem.AssignProperties_To_Column(&column)
 			if err != nil {
@@ -1802,13 +1802,13 @@ func (schema *Schema) AssignProperties_To_Schema(destination *storage.Schema) er
 	}
 
 	// Description
-	destination.Description = genruntime.ClonePointerToString(schema.Description)
+	destination.Description = genruntime.ClonePointerToString(schemaValue.Description)
 
 	// DisplayName
-	destination.DisplayName = genruntime.ClonePointerToString(schema.DisplayName)
+	destination.DisplayName = genruntime.ClonePointerToString(schemaValue.DisplayName)
 
 	// Name
-	destination.Name = genruntime.ClonePointerToString(schema.Name)
+	destination.Name = genruntime.ClonePointerToString(schemaValue.Name)
 
 	// Update the property bag
 	if len(propertyBag) > 0 {
@@ -1822,7 +1822,7 @@ func (schema *Schema) AssignProperties_To_Schema(destination *storage.Schema) er
 }
 
 // Initialize_From_Schema_STATUS populates our Schema from the provided source Schema_STATUS
-func (schema *Schema) Initialize_From_Schema_STATUS(source *Schema_STATUS) error {
+func (schemaValue *Schema) Initialize_From_Schema_STATUS(source *Schema_STATUS) error {
 
 	// Columns
 	if source.Columns != nil {
@@ -1835,19 +1835,19 @@ func (schema *Schema) Initialize_From_Schema_STATUS(source *Schema_STATUS) error
 			}
 			columnList[columnIndex] = column
 		}
-		schema.Columns = columnList
+		schemaValue.Columns = columnList
 	} else {
-		schema.Columns = nil
+		schemaValue.Columns = nil
 	}
 
 	// Description
-	schema.Description = genruntime.ClonePointerToString(source.Description)
+	schemaValue.Description = genruntime.ClonePointerToString(source.Description)
 
 	// DisplayName
-	schema.DisplayName = genruntime.ClonePointerToString(source.DisplayName)
+	schemaValue.DisplayName = genruntime.ClonePointerToString(source.DisplayName)
 
 	// Name
-	schema.Name = genruntime.ClonePointerToString(source.Name)
+	schemaValue.Name = genruntime.ClonePointerToString(source.Name)
 
 	// No error
 	return nil
@@ -1893,12 +1893,12 @@ type Schema_STATUS struct {
 var _ genruntime.FromARMConverter = &Schema_STATUS{}
 
 // NewEmptyARMValue returns an empty ARM value suitable for deserializing into
-func (schema *Schema_STATUS) NewEmptyARMValue() genruntime.ARMResourceStatus {
+func (schemaValue *Schema_STATUS) NewEmptyARMValue() genruntime.ARMResourceStatus {
 	return &arm.Schema_STATUS{}
 }
 
 // PopulateFromARM populates a Kubernetes CRD object from an Azure ARM object
-func (schema *Schema_STATUS) PopulateFromARM(owner genruntime.ArbitraryOwnerReference, armInput interface{}) error {
+func (schemaValue *Schema_STATUS) PopulateFromARM(owner genruntime.ArbitraryOwnerReference, armInput interface{}) error {
 	typedInput, ok := armInput.(arm.Schema_STATUS)
 	if !ok {
 		return fmt.Errorf("unexpected type supplied for PopulateFromARM() function. Expected arm.Schema_STATUS, got %T", armInput)
@@ -1906,7 +1906,7 @@ func (schema *Schema_STATUS) PopulateFromARM(owner genruntime.ArbitraryOwnerRefe
 
 	// Set property "Categories":
 	for _, item := range typedInput.Categories {
-		schema.Categories = append(schema.Categories, item)
+		schemaValue.Categories = append(schemaValue.Categories, item)
 	}
 
 	// Set property "Columns":
@@ -1916,35 +1916,35 @@ func (schema *Schema_STATUS) PopulateFromARM(owner genruntime.ArbitraryOwnerRefe
 		if err != nil {
 			return err
 		}
-		schema.Columns = append(schema.Columns, item1)
+		schemaValue.Columns = append(schemaValue.Columns, item1)
 	}
 
 	// Set property "Description":
 	if typedInput.Description != nil {
 		description := *typedInput.Description
-		schema.Description = &description
+		schemaValue.Description = &description
 	}
 
 	// Set property "DisplayName":
 	if typedInput.DisplayName != nil {
 		displayName := *typedInput.DisplayName
-		schema.DisplayName = &displayName
+		schemaValue.DisplayName = &displayName
 	}
 
 	// Set property "Labels":
 	for _, item := range typedInput.Labels {
-		schema.Labels = append(schema.Labels, item)
+		schemaValue.Labels = append(schemaValue.Labels, item)
 	}
 
 	// Set property "Name":
 	if typedInput.Name != nil {
 		name := *typedInput.Name
-		schema.Name = &name
+		schemaValue.Name = &name
 	}
 
 	// Set property "Solutions":
 	for _, item := range typedInput.Solutions {
-		schema.Solutions = append(schema.Solutions, item)
+		schemaValue.Solutions = append(schemaValue.Solutions, item)
 	}
 
 	// Set property "Source":
@@ -1952,7 +1952,7 @@ func (schema *Schema_STATUS) PopulateFromARM(owner genruntime.ArbitraryOwnerRefe
 		var temp string
 		temp = string(*typedInput.Source)
 		source := SourceEnum_STATUS(temp)
-		schema.Source = &source
+		schemaValue.Source = &source
 	}
 
 	// Set property "StandardColumns":
@@ -1962,7 +1962,7 @@ func (schema *Schema_STATUS) PopulateFromARM(owner genruntime.ArbitraryOwnerRefe
 		if err != nil {
 			return err
 		}
-		schema.StandardColumns = append(schema.StandardColumns, item1)
+		schemaValue.StandardColumns = append(schemaValue.StandardColumns, item1)
 	}
 
 	// Set property "TableSubType":
@@ -1970,7 +1970,7 @@ func (schema *Schema_STATUS) PopulateFromARM(owner genruntime.ArbitraryOwnerRefe
 		var temp string
 		temp = string(*typedInput.TableSubType)
 		tableSubType := TableSubTypeEnum_STATUS(temp)
-		schema.TableSubType = &tableSubType
+		schemaValue.TableSubType = &tableSubType
 	}
 
 	// Set property "TableType":
@@ -1978,7 +1978,7 @@ func (schema *Schema_STATUS) PopulateFromARM(owner genruntime.ArbitraryOwnerRefe
 		var temp string
 		temp = string(*typedInput.TableType)
 		tableType := TableTypeEnum_STATUS(temp)
-		schema.TableType = &tableType
+		schemaValue.TableType = &tableType
 	}
 
 	// No error
@@ -1986,10 +1986,10 @@ func (schema *Schema_STATUS) PopulateFromARM(owner genruntime.ArbitraryOwnerRefe
 }
 
 // AssignProperties_From_Schema_STATUS populates our Schema_STATUS from the provided source Schema_STATUS
-func (schema *Schema_STATUS) AssignProperties_From_Schema_STATUS(source *storage.Schema_STATUS) error {
+func (schemaValue *Schema_STATUS) AssignProperties_From_Schema_STATUS(source *storage.Schema_STATUS) error {
 
 	// Categories
-	schema.Categories = genruntime.CloneSliceOfString(source.Categories)
+	schemaValue.Categories = genruntime.CloneSliceOfString(source.Categories)
 
 	// Columns
 	if source.Columns != nil {
@@ -2002,33 +2002,33 @@ func (schema *Schema_STATUS) AssignProperties_From_Schema_STATUS(source *storage
 			}
 			columnList[columnIndex] = column
 		}
-		schema.Columns = columnList
+		schemaValue.Columns = columnList
 	} else {
-		schema.Columns = nil
+		schemaValue.Columns = nil
 	}
 
 	// Description
-	schema.Description = genruntime.ClonePointerToString(source.Description)
+	schemaValue.Description = genruntime.ClonePointerToString(source.Description)
 
 	// DisplayName
-	schema.DisplayName = genruntime.ClonePointerToString(source.DisplayName)
+	schemaValue.DisplayName = genruntime.ClonePointerToString(source.DisplayName)
 
 	// Labels
-	schema.Labels = genruntime.CloneSliceOfString(source.Labels)
+	schemaValue.Labels = genruntime.CloneSliceOfString(source.Labels)
 
 	// Name
-	schema.Name = genruntime.ClonePointerToString(source.Name)
+	schemaValue.Name = genruntime.ClonePointerToString(source.Name)
 
 	// Solutions
-	schema.Solutions = genruntime.CloneSliceOfString(source.Solutions)
+	schemaValue.Solutions = genruntime.CloneSliceOfString(source.Solutions)
 
 	// Source
 	if source.Source != nil {
 		sourceValue := *source.Source
 		sourceTemp := genruntime.ToEnum(sourceValue, sourceEnum_STATUS_Values)
-		schema.Source = &sourceTemp
+		schemaValue.Source = &sourceTemp
 	} else {
-		schema.Source = nil
+		schemaValue.Source = nil
 	}
 
 	// StandardColumns
@@ -2042,27 +2042,27 @@ func (schema *Schema_STATUS) AssignProperties_From_Schema_STATUS(source *storage
 			}
 			standardColumnList[standardColumnIndex] = standardColumn
 		}
-		schema.StandardColumns = standardColumnList
+		schemaValue.StandardColumns = standardColumnList
 	} else {
-		schema.StandardColumns = nil
+		schemaValue.StandardColumns = nil
 	}
 
 	// TableSubType
 	if source.TableSubType != nil {
 		tableSubType := *source.TableSubType
 		tableSubTypeTemp := genruntime.ToEnum(tableSubType, tableSubTypeEnum_STATUS_Values)
-		schema.TableSubType = &tableSubTypeTemp
+		schemaValue.TableSubType = &tableSubTypeTemp
 	} else {
-		schema.TableSubType = nil
+		schemaValue.TableSubType = nil
 	}
 
 	// TableType
 	if source.TableType != nil {
 		tableType := *source.TableType
 		tableTypeTemp := genruntime.ToEnum(tableType, tableTypeEnum_STATUS_Values)
-		schema.TableType = &tableTypeTemp
+		schemaValue.TableType = &tableTypeTemp
 	} else {
-		schema.TableType = nil
+		schemaValue.TableType = nil
 	}
 
 	// No error
@@ -2070,17 +2070,17 @@ func (schema *Schema_STATUS) AssignProperties_From_Schema_STATUS(source *storage
 }
 
 // AssignProperties_To_Schema_STATUS populates the provided destination Schema_STATUS from our Schema_STATUS
-func (schema *Schema_STATUS) AssignProperties_To_Schema_STATUS(destination *storage.Schema_STATUS) error {
+func (schemaValue *Schema_STATUS) AssignProperties_To_Schema_STATUS(destination *storage.Schema_STATUS) error {
 	// Create a new property bag
 	propertyBag := genruntime.NewPropertyBag()
 
 	// Categories
-	destination.Categories = genruntime.CloneSliceOfString(schema.Categories)
+	destination.Categories = genruntime.CloneSliceOfString(schemaValue.Categories)
 
 	// Columns
-	if schema.Columns != nil {
-		columnList := make([]storage.Column_STATUS, len(schema.Columns))
-		for columnIndex, columnItem := range schema.Columns {
+	if schemaValue.Columns != nil {
+		columnList := make([]storage.Column_STATUS, len(schemaValue.Columns))
+		for columnIndex, columnItem := range schemaValue.Columns {
 			var column storage.Column_STATUS
 			err := columnItem.AssignProperties_To_Column_STATUS(&column)
 			if err != nil {
@@ -2094,32 +2094,32 @@ func (schema *Schema_STATUS) AssignProperties_To_Schema_STATUS(destination *stor
 	}
 
 	// Description
-	destination.Description = genruntime.ClonePointerToString(schema.Description)
+	destination.Description = genruntime.ClonePointerToString(schemaValue.Description)
 
 	// DisplayName
-	destination.DisplayName = genruntime.ClonePointerToString(schema.DisplayName)
+	destination.DisplayName = genruntime.ClonePointerToString(schemaValue.DisplayName)
 
 	// Labels
-	destination.Labels = genruntime.CloneSliceOfString(schema.Labels)
+	destination.Labels = genruntime.CloneSliceOfString(schemaValue.Labels)
 
 	// Name
-	destination.Name = genruntime.ClonePointerToString(schema.Name)
+	destination.Name = genruntime.ClonePointerToString(schemaValue.Name)
 
 	// Solutions
-	destination.Solutions = genruntime.CloneSliceOfString(schema.Solutions)
+	destination.Solutions = genruntime.CloneSliceOfString(schemaValue.Solutions)
 
 	// Source
-	if schema.Source != nil {
-		source := string(*schema.Source)
+	if schemaValue.Source != nil {
+		source := string(*schemaValue.Source)
 		destination.Source = &source
 	} else {
 		destination.Source = nil
 	}
 
 	// StandardColumns
-	if schema.StandardColumns != nil {
-		standardColumnList := make([]storage.Column_STATUS, len(schema.StandardColumns))
-		for standardColumnIndex, standardColumnItem := range schema.StandardColumns {
+	if schemaValue.StandardColumns != nil {
+		standardColumnList := make([]storage.Column_STATUS, len(schemaValue.StandardColumns))
+		for standardColumnIndex, standardColumnItem := range schemaValue.StandardColumns {
 			var standardColumn storage.Column_STATUS
 			err := standardColumnItem.AssignProperties_To_Column_STATUS(&standardColumn)
 			if err != nil {
@@ -2133,16 +2133,16 @@ func (schema *Schema_STATUS) AssignProperties_To_Schema_STATUS(destination *stor
 	}
 
 	// TableSubType
-	if schema.TableSubType != nil {
-		tableSubType := string(*schema.TableSubType)
+	if schemaValue.TableSubType != nil {
+		tableSubType := string(*schemaValue.TableSubType)
 		destination.TableSubType = &tableSubType
 	} else {
 		destination.TableSubType = nil
 	}
 
 	// TableType
-	if schema.TableType != nil {
-		tableType := string(*schema.TableType)
+	if schemaValue.TableType != nil {
+		tableType := string(*schemaValue.TableType)
 		destination.TableType = &tableType
 	} else {
 		destination.TableType = nil

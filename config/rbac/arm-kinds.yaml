@@ -72,6 +72,7 @@ rules:
   - domainregistration.azure.hfl.dev
   - durabletask.azure.hfl.dev
   - dynatrace.azure.hfl.dev
+  - edge.azure.hfl.dev
   - elastic.azure.hfl.dev
   - elasticsan.azure.hfl.dev
   - eventgrid.azure.hfl.dev
@@ -228,6 +229,7 @@ rules:
   - domainregistration.azure.hfl.dev
   - durabletask.azure.hfl.dev
   - dynatrace.azure.hfl.dev
+  - edge.azure.hfl.dev
   - elastic.azure.hfl.dev
   - elasticsan.azure.hfl.dev
   - eventgrid.azure.hfl.dev
