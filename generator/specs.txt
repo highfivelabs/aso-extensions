@@ -95,3 +95,6 @@ specification/storagecache
 specification/datashare
 specification/deviceupdate
 specification/solutions
+specification/devopsinfrastructure
+specification/servicefabric
+specification/servicefabricmanagedclusters

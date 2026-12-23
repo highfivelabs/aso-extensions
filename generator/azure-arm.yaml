@@ -83,6 +83,8 @@ imports:
   datashare: azure-arm/datashare.yaml
   deviceupdate: azure-arm/deviceupdate.yaml
   solutions: azure-arm/solutions.yaml
+  devopsinfrastructure: azure-arm/devopsinfrastructure.yaml
+  servicefabric: azure-arm/servicefabric.yaml
   loadtestservice: azure-arm/loadtestservice.yaml
   notificationhubs: azure-arm/notificationhubs.yaml
   datafactory: azure-arm/datafactory.yaml

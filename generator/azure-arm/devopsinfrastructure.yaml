@@ -1,0 +1,29 @@
+# Managed DevOps Pools (Microsoft.DevOpsInfrastructure, 2026-06-02, the newest
+# stable version): pools of build agents. Azure Service Operator has none of
+# it (docs/plan.md f110,
+# docs/coverage/foundation.md row t21p). Owned by a resource
+# group.
+typeFilters:
+  - action: include
+    group: devopsinfrastructure
+    version: v20260602
+    because: the newest stable version
+  - action: prune
+    group: devopsinfrastructure
+    because: every other version is left alone
+groupModelConfiguration:
+  2026-06-02:
+    Pool:
+      $exportAs: Pool
+      $supportedFrom: v0.1.0
+    PoolProperties:
+      DevCenterProjectResourceId:
+        $referenceType: arm # the dev center project the pool belongs to (our Project)
+    NetworkProfile:
+      SubnetId:
+        $referenceType: arm # the subnet the agents join
+    PoolImage:
+      ResourceId:
+        $referenceType: arm # the image the agents run
+      ProvisioningScriptManagedIdentityClientId:
+        $referenceType: simple # the client ID of the identity that reads the script
