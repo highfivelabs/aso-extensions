@@ -2,8 +2,18 @@
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 resources:
+- aad.azure.hfl.dev_domainservices.yaml
+- aad.azure.hfl.dev_domainservicesoucontainers.yaml
 - alertsmanagement.azure.hfl.dev_actionrules.yaml
 - analysisservices.azure.hfl.dev_servers.yaml
+- apicenter.azure.hfl.dev_services.yaml
+- apicenter.azure.hfl.dev_servicesmetadataschemas.yaml
+- apicenter.azure.hfl.dev_servicesworkspaces.yaml
+- apicenter.azure.hfl.dev_servicesworkspacesapis.yaml
+- apicenter.azure.hfl.dev_servicesworkspacesapisdeployments.yaml
+- apicenter.azure.hfl.dev_servicesworkspacesapisversions.yaml
+- apicenter.azure.hfl.dev_servicesworkspacesapisversionsdefinitions.yaml
+- apicenter.azure.hfl.dev_servicesworkspacesenvironments.yaml
 - apimanagement.azure.hfl.dev_apioperationpolicies.yaml
 - apimanagement.azure.hfl.dev_apioperations.yaml
 - apimanagement.azure.hfl.dev_apioperationtags.yaml
@@ -141,6 +151,7 @@ resources:
 - avs.azure.hfl.dev_privatecloudsworkloadnetworkspublicips.yaml
 - avs.azure.hfl.dev_privatecloudsworkloadnetworkssegments.yaml
 - avs.azure.hfl.dev_privatecloudsworkloadnetworksvmgroups.yaml
+- azurefleet.azure.hfl.dev_fleets.yaml
 - batch.azure.hfl.dev_batchaccountsapplications.yaml
 - batch.azure.hfl.dev_batchaccountspools.yaml
 - cache.azure.hfl.dev_redisenterpriseprivateendpointconnections.yaml
@@ -461,6 +472,7 @@ resources:
 - keyvault.azure.hfl.dev_vaultcertificates.yaml
 - keyvault.azure.hfl.dev_vaultsecrets.yaml
 - keyvault.azure.hfl.dev_vaultsprivateendpointconnections.yaml
+- kubernetes.azure.hfl.dev_connectedclusters.yaml
 - kubernetesconfiguration.azure.hfl.dev_privatelinkscopes.yaml
 - kubernetesconfiguration.azure.hfl.dev_privatelinkscopesprivateendpointconnections.yaml
 - kubernetesconfiguration.azure.hfl.dev_sourcecontrolconfigurations.yaml
@@ -784,6 +796,11 @@ resources:
 - servicefabricmanagedclusters.azure.hfl.dev_managedclustersapplicationtypes.yaml
 - servicefabricmanagedclusters.azure.hfl.dev_managedclustersapplicationtypesversions.yaml
 - servicefabricmanagedclusters.azure.hfl.dev_managedclustersnodetypes.yaml
+- servicenetworking.azure.hfl.dev_trafficcontrollers.yaml
+- servicenetworking.azure.hfl.dev_trafficcontrollersassociations.yaml
+- servicenetworking.azure.hfl.dev_trafficcontrollersfrontends.yaml
+- servicenetworking.azure.hfl.dev_trafficcontrollersprivateendpointconnections.yaml
+- servicenetworking.azure.hfl.dev_trafficcontrollerssecuritypolicies.yaml
 - signalrservice.azure.hfl.dev_signalrprivateendpointconnections.yaml
 - signalrservice.azure.hfl.dev_signalrreplicassharedprivatelinkresources.yaml
 - signalrservice.azure.hfl.dev_signalrsharedprivatelinkresources.yaml
@@ -907,6 +924,8 @@ resources:
 - synapse.azure.hfl.dev_workspacesvulnerabilityassessments.yaml
 - videoindexer.azure.hfl.dev_accounts.yaml
 - videoindexer.azure.hfl.dev_accountsprivateendpointconnections.yaml
+- virtualmachineimages.azure.hfl.dev_imagetemplates.yaml
+- virtualmachineimages.azure.hfl.dev_imagetemplatestriggers.yaml
 - web.azure.hfl.dev_aigateways.yaml
 - web.azure.hfl.dev_apiconnections.yaml
 - web.azure.hfl.dev_certificates.yaml

@@ -6,8 +6,10 @@ metadata:
   name: arm-kinds
 rules:
 - apiGroups:
+  - aad.azure.hfl.dev
   - alertsmanagement.azure.hfl.dev
   - analysisservices.azure.hfl.dev
+  - apicenter.azure.hfl.dev
   - apimanagement.azure.hfl.dev
   - app.azure.hfl.dev
   - appconfiguration.azure.hfl.dev
@@ -15,6 +17,7 @@ rules:
   - authorization.azure.hfl.dev
   - automation.azure.hfl.dev
   - avs.azure.hfl.dev
+  - azurefleet.azure.hfl.dev
   - batch.azure.hfl.dev
   - cache.azure.hfl.dev
   - cdn.azure.hfl.dev
@@ -55,6 +58,7 @@ rules:
   - healthcareapis.azure.hfl.dev
   - insights.azure.hfl.dev
   - keyvault.azure.hfl.dev
+  - kubernetes.azure.hfl.dev
   - kubernetesconfiguration.azure.hfl.dev
   - kusto.azure.hfl.dev
   - loadtestservice.azure.hfl.dev
@@ -84,6 +88,7 @@ rules:
   - servicebus.azure.hfl.dev
   - servicefabric.azure.hfl.dev
   - servicefabricmanagedclusters.azure.hfl.dev
+  - servicenetworking.azure.hfl.dev
   - signalrservice.azure.hfl.dev
   - solutions.azure.hfl.dev
   - sql.azure.hfl.dev
@@ -98,12 +103,15 @@ rules:
   - subscription.azure.hfl.dev
   - synapse.azure.hfl.dev
   - videoindexer.azure.hfl.dev
+  - virtualmachineimages.azure.hfl.dev
   - web.azure.hfl.dev
   resources: ["*"]
   verbs: ["get", "list", "watch", "create", "update", "patch", "delete"]
 - apiGroups:
+  - aad.azure.hfl.dev
   - alertsmanagement.azure.hfl.dev
   - analysisservices.azure.hfl.dev
+  - apicenter.azure.hfl.dev
   - apimanagement.azure.hfl.dev
   - app.azure.hfl.dev
   - appconfiguration.azure.hfl.dev
@@ -111,6 +119,7 @@ rules:
   - authorization.azure.hfl.dev
   - automation.azure.hfl.dev
   - avs.azure.hfl.dev
+  - azurefleet.azure.hfl.dev
   - batch.azure.hfl.dev
   - cache.azure.hfl.dev
   - cdn.azure.hfl.dev
@@ -151,6 +160,7 @@ rules:
   - healthcareapis.azure.hfl.dev
   - insights.azure.hfl.dev
   - keyvault.azure.hfl.dev
+  - kubernetes.azure.hfl.dev
   - kubernetesconfiguration.azure.hfl.dev
   - kusto.azure.hfl.dev
   - loadtestservice.azure.hfl.dev
@@ -180,6 +190,7 @@ rules:
   - servicebus.azure.hfl.dev
   - servicefabric.azure.hfl.dev
   - servicefabricmanagedclusters.azure.hfl.dev
+  - servicenetworking.azure.hfl.dev
   - signalrservice.azure.hfl.dev
   - solutions.azure.hfl.dev
   - sql.azure.hfl.dev
@@ -194,6 +205,7 @@ rules:
   - subscription.azure.hfl.dev
   - synapse.azure.hfl.dev
   - videoindexer.azure.hfl.dev
+  - virtualmachineimages.azure.hfl.dev
   - web.azure.hfl.dev
   resources: ["*/status", "*/finalizers"]
   verbs: ["get", "update", "patch"]

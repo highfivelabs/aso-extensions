@@ -6,12 +6,18 @@ package controllers
 import (
 	"github.com/Azure/azure-service-operator/v2/pkg/genruntime"
 	"github.com/Azure/azure-service-operator/v2/pkg/genruntime/registration"
+	aad_customizations "github.com/highfivelabs/aso-extensions/apis/arm/aad/customizations"
+	aad_v20221201 "github.com/highfivelabs/aso-extensions/apis/arm/aad/v20221201"
+	aad_v20221201s "github.com/highfivelabs/aso-extensions/apis/arm/aad/v20221201/storage"
 	alertsmanagement_customizations "github.com/highfivelabs/aso-extensions/apis/arm/alertsmanagement/customizations"
 	alertsmanagement_v20210808 "github.com/highfivelabs/aso-extensions/apis/arm/alertsmanagement/v20210808"
 	alertsmanagement_v20210808s "github.com/highfivelabs/aso-extensions/apis/arm/alertsmanagement/v20210808/storage"
 	analysisservices_customizations "github.com/highfivelabs/aso-extensions/apis/arm/analysisservices/customizations"
 	analysisservices_v20170801 "github.com/highfivelabs/aso-extensions/apis/arm/analysisservices/v20170801"
 	analysisservices_v20170801s "github.com/highfivelabs/aso-extensions/apis/arm/analysisservices/v20170801/storage"
+	apicenter_customizations "github.com/highfivelabs/aso-extensions/apis/arm/apicenter/customizations"
+	apicenter_v20240301 "github.com/highfivelabs/aso-extensions/apis/arm/apicenter/v20240301"
+	apicenter_v20240301s "github.com/highfivelabs/aso-extensions/apis/arm/apicenter/v20240301/storage"
 	apimanagement_customizations "github.com/highfivelabs/aso-extensions/apis/arm/apimanagement/customizations"
 	apimanagement_v20240501 "github.com/highfivelabs/aso-extensions/apis/arm/apimanagement/v20240501"
 	apimanagement_v20240501s "github.com/highfivelabs/aso-extensions/apis/arm/apimanagement/v20240501/storage"
@@ -51,6 +57,9 @@ import (
 	avs_customizations "github.com/highfivelabs/aso-extensions/apis/arm/avs/customizations"
 	avs_v20260301 "github.com/highfivelabs/aso-extensions/apis/arm/avs/v20260301"
 	avs_v20260301s "github.com/highfivelabs/aso-extensions/apis/arm/avs/v20260301/storage"
+	azurefleet_customizations "github.com/highfivelabs/aso-extensions/apis/arm/azurefleet/customizations"
+	azurefleet_v20260801 "github.com/highfivelabs/aso-extensions/apis/arm/azurefleet/v20260801"
+	azurefleet_v20260801s "github.com/highfivelabs/aso-extensions/apis/arm/azurefleet/v20260801/storage"
 	batch_customizations "github.com/highfivelabs/aso-extensions/apis/arm/batch/customizations"
 	batch_v20250601 "github.com/highfivelabs/aso-extensions/apis/arm/batch/v20250601"
 	batch_v20250601s "github.com/highfivelabs/aso-extensions/apis/arm/batch/v20250601/storage"
@@ -213,6 +222,9 @@ import (
 	keyvault_customizations "github.com/highfivelabs/aso-extensions/apis/arm/keyvault/customizations"
 	keyvault_v20260515 "github.com/highfivelabs/aso-extensions/apis/arm/keyvault/v20260515"
 	keyvault_v20260515s "github.com/highfivelabs/aso-extensions/apis/arm/keyvault/v20260515/storage"
+	kubernetes_customizations "github.com/highfivelabs/aso-extensions/apis/arm/kubernetes/customizations"
+	kubernetes_v20260501 "github.com/highfivelabs/aso-extensions/apis/arm/kubernetes/v20260501"
+	kubernetes_v20260501s "github.com/highfivelabs/aso-extensions/apis/arm/kubernetes/v20260501/storage"
 	kubernetesconfiguration_customizations "github.com/highfivelabs/aso-extensions/apis/arm/kubernetesconfiguration/customizations"
 	kubernetesconfiguration_v20230501 "github.com/highfivelabs/aso-extensions/apis/arm/kubernetesconfiguration/v20230501"
 	kubernetesconfiguration_v20230501s "github.com/highfivelabs/aso-extensions/apis/arm/kubernetesconfiguration/v20230501/storage"
@@ -368,6 +380,9 @@ import (
 	servicefabricmanagedclusters_customizations "github.com/highfivelabs/aso-extensions/apis/arm/servicefabricmanagedclusters/customizations"
 	servicefabricmanagedclusters_v20260201 "github.com/highfivelabs/aso-extensions/apis/arm/servicefabricmanagedclusters/v20260201"
 	servicefabricmanagedclusters_v20260201s "github.com/highfivelabs/aso-extensions/apis/arm/servicefabricmanagedclusters/v20260201/storage"
+	servicenetworking_customizations "github.com/highfivelabs/aso-extensions/apis/arm/servicenetworking/customizations"
+	servicenetworking_v20260301 "github.com/highfivelabs/aso-extensions/apis/arm/servicenetworking/v20260301"
+	servicenetworking_v20260301s "github.com/highfivelabs/aso-extensions/apis/arm/servicenetworking/v20260301/storage"
 	signalrservice_customizations "github.com/highfivelabs/aso-extensions/apis/arm/signalrservice/customizations"
 	signalrservice_v20240301 "github.com/highfivelabs/aso-extensions/apis/arm/signalrservice/v20240301"
 	signalrservice_v20240301s "github.com/highfivelabs/aso-extensions/apis/arm/signalrservice/v20240301/storage"
@@ -412,6 +427,9 @@ import (
 	videoindexer_customizations "github.com/highfivelabs/aso-extensions/apis/arm/videoindexer/customizations"
 	videoindexer_v20250401 "github.com/highfivelabs/aso-extensions/apis/arm/videoindexer/v20250401"
 	videoindexer_v20250401s "github.com/highfivelabs/aso-extensions/apis/arm/videoindexer/v20250401/storage"
+	virtualmachineimages_customizations "github.com/highfivelabs/aso-extensions/apis/arm/virtualmachineimages/customizations"
+	virtualmachineimages_v20251001 "github.com/highfivelabs/aso-extensions/apis/arm/virtualmachineimages/v20251001"
+	virtualmachineimages_v20251001s "github.com/highfivelabs/aso-extensions/apis/arm/virtualmachineimages/v20251001/storage"
 	web_customizations "github.com/highfivelabs/aso-extensions/apis/arm/web/customizations"
 	web_v20160601 "github.com/highfivelabs/aso-extensions/apis/arm/web/v20160601"
 	web_v20160601s "github.com/highfivelabs/aso-extensions/apis/arm/web/v20160601/storage"
@@ -426,6 +444,54 @@ import (
 // getKnownStorageTypes returns the list of storage types which can be reconciled.
 func getKnownStorageTypes() []*registration.StorageType {
 	var result []*registration.StorageType
+	result = append(result, &registration.StorageType{
+		Obj: new(aad_v20221201.DomainService),
+		Indexes: []registration.Index{
+			{
+				Key:  ".spec.ldapsSettings.pfxCertificate",
+				Func: indexAadDomainServicePfxCertificate,
+			},
+			{
+				Key:  ".spec.ldapsSettings.pfxCertificatePassword",
+				Func: indexAadDomainServicePfxCertificatePassword,
+			},
+			{
+				Key:  ".spec.resourceForestSettings.settings.trustPassword",
+				Func: indexAadDomainServiceTrustPassword,
+			},
+		},
+		Watches: []registration.Watch{
+			{
+				Type: &v1.Secret{},
+				MakeEventHandler: watchSecretsFactory(
+					[]string{
+						".spec.ldapsSettings.pfxCertificate",
+						".spec.ldapsSettings.pfxCertificatePassword",
+						".spec.resourceForestSettings.settings.trustPassword",
+					},
+					&aad_v20221201.DomainServiceList{}),
+			},
+		},
+	})
+	result = append(result, &registration.StorageType{
+		Obj: new(aad_v20221201.DomainServicesOuContainer),
+		Indexes: []registration.Index{
+			{
+				Key:  ".spec.password",
+				Func: indexAadDomainServicesOuContainerPassword,
+			},
+		},
+		Watches: []registration.Watch{
+			{
+				Type: &v1.Secret{},
+				MakeEventHandler: watchSecretsFactory(
+					[]string{
+						".spec.password",
+					},
+					&aad_v20221201.DomainServicesOuContainerList{}),
+			},
+		},
+	})
 	result = append(result, &registration.StorageType{Obj: new(alertsmanagement_v20210808.ActionRule)})
 	result = append(result, &registration.StorageType{
 		Obj: new(analysisservices_v20170801.Server),
@@ -446,6 +512,14 @@ func getKnownStorageTypes() []*registration.StorageType {
 			},
 		},
 	})
+	result = append(result, &registration.StorageType{Obj: new(apicenter_v20240301.Service)})
+	result = append(result, &registration.StorageType{Obj: new(apicenter_v20240301.ServicesMetadataSchema)})
+	result = append(result, &registration.StorageType{Obj: new(apicenter_v20240301.ServicesWorkspace)})
+	result = append(result, &registration.StorageType{Obj: new(apicenter_v20240301.ServicesWorkspacesApi)})
+	result = append(result, &registration.StorageType{Obj: new(apicenter_v20240301.ServicesWorkspacesApisDeployment)})
+	result = append(result, &registration.StorageType{Obj: new(apicenter_v20240301.ServicesWorkspacesApisVersion)})
+	result = append(result, &registration.StorageType{Obj: new(apicenter_v20240301.ServicesWorkspacesApisVersionsDefinition)})
+	result = append(result, &registration.StorageType{Obj: new(apicenter_v20240301.ServicesWorkspacesEnvironment)})
 	result = append(result, &registration.StorageType{Obj: new(apimanagement_v20240501.ApiOperation)})
 	result = append(result, &registration.StorageType{Obj: new(apimanagement_v20240501.ApiOperationPolicy)})
 	result = append(result, &registration.StorageType{Obj: new(apimanagement_v20240501.ApiOperationTag)})
@@ -1299,6 +1373,60 @@ func getKnownStorageTypes() []*registration.StorageType {
 	result = append(result, &registration.StorageType{Obj: new(avs_v20260301.PrivateCloudsWorkloadNetworksPublicIP)})
 	result = append(result, &registration.StorageType{Obj: new(avs_v20260301.PrivateCloudsWorkloadNetworksSegment)})
 	result = append(result, &registration.StorageType{Obj: new(avs_v20260301.PrivateCloudsWorkloadNetworksVmGroup)})
+	result = append(result, &registration.StorageType{
+		Obj: new(azurefleet_v20260801.Fleet),
+		Indexes: []registration.Index{
+			{
+				Key:  ".spec.computeProfile.baseVirtualMachineProfile.osProfile.adminPassword",
+				Func: indexAzurefleetFleetBaseVirtualMachineProfileAdminPassword,
+			},
+			{
+				Key:  ".spec.computeProfile.baseVirtualMachineProfile.osProfile.windowsConfiguration.additionalUnattendContent.content",
+				Func: indexAzurefleetFleetBaseVirtualMachineProfileContent,
+			},
+			{
+				Key:  ".spec.computeProfile.baseVirtualMachineProfile.osProfile.customData",
+				Func: indexAzurefleetFleetBaseVirtualMachineProfileCustomData,
+			},
+			{
+				Key:  ".spec.computeProfile.baseVirtualMachineProfile.extensionProfile.extensions.properties.protectedSettings",
+				Func: indexAzurefleetFleetBaseVirtualMachineProfileProtectedSettings,
+			},
+			{
+				Key:  ".spec.additionalLocationsProfile.locationProfiles.virtualMachineProfileOverride.osProfile.adminPassword",
+				Func: indexAzurefleetFleetVirtualMachineProfileOverrideAdminPassword,
+			},
+			{
+				Key:  ".spec.additionalLocationsProfile.locationProfiles.virtualMachineProfileOverride.osProfile.windowsConfiguration.additionalUnattendContent.content",
+				Func: indexAzurefleetFleetVirtualMachineProfileOverrideContent,
+			},
+			{
+				Key:  ".spec.additionalLocationsProfile.locationProfiles.virtualMachineProfileOverride.osProfile.customData",
+				Func: indexAzurefleetFleetVirtualMachineProfileOverrideCustomData,
+			},
+			{
+				Key:  ".spec.additionalLocationsProfile.locationProfiles.virtualMachineProfileOverride.extensionProfile.extensions.properties.protectedSettings",
+				Func: indexAzurefleetFleetVirtualMachineProfileOverrideProtectedSettings,
+			},
+		},
+		Watches: []registration.Watch{
+			{
+				Type: &v1.Secret{},
+				MakeEventHandler: watchSecretsFactory(
+					[]string{
+						".spec.additionalLocationsProfile.locationProfiles.virtualMachineProfileOverride.extensionProfile.extensions.properties.protectedSettings",
+						".spec.additionalLocationsProfile.locationProfiles.virtualMachineProfileOverride.osProfile.adminPassword",
+						".spec.additionalLocationsProfile.locationProfiles.virtualMachineProfileOverride.osProfile.customData",
+						".spec.additionalLocationsProfile.locationProfiles.virtualMachineProfileOverride.osProfile.windowsConfiguration.additionalUnattendContent.content",
+						".spec.computeProfile.baseVirtualMachineProfile.extensionProfile.extensions.properties.protectedSettings",
+						".spec.computeProfile.baseVirtualMachineProfile.osProfile.adminPassword",
+						".spec.computeProfile.baseVirtualMachineProfile.osProfile.customData",
+						".spec.computeProfile.baseVirtualMachineProfile.osProfile.windowsConfiguration.additionalUnattendContent.content",
+					},
+					&azurefleet_v20260801.FleetList{}),
+			},
+		},
+	})
 	result = append(result, &registration.StorageType{Obj: new(batch_v20250601.BatchAccountsApplication)})
 	result = append(result, &registration.StorageType{
 		Obj: new(batch_v20250601.BatchAccountsPool),
@@ -3383,6 +3511,25 @@ func getKnownStorageTypes() []*registration.StorageType {
 	result = append(result, &registration.StorageType{Obj: new(keyvault_v20260515.ManagedHSMsPrivateEndpointConnection)})
 	result = append(result, &registration.StorageType{Obj: new(keyvault_v20260515.VaultsPrivateEndpointConnection)})
 	result = append(result, &registration.StorageType{
+		Obj: new(kubernetes_v20260501.ConnectedCluster),
+		Indexes: []registration.Index{
+			{
+				Key:  ".spec.arcAgentryConfigurations.protectedSettings",
+				Func: indexKubernetesConnectedClusterProtectedSettings,
+			},
+		},
+		Watches: []registration.Watch{
+			{
+				Type: &v1.Secret{},
+				MakeEventHandler: watchSecretsFactory(
+					[]string{
+						".spec.arcAgentryConfigurations.protectedSettings",
+					},
+					&kubernetes_v20260501.ConnectedClusterList{}),
+			},
+		},
+	})
+	result = append(result, &registration.StorageType{
 		Obj: new(kubernetesconfiguration_v20230501.SourceControlConfiguration),
 		Indexes: []registration.Index{
 			{
@@ -4558,6 +4705,11 @@ func getKnownStorageTypes() []*registration.StorageType {
 			},
 		},
 	})
+	result = append(result, &registration.StorageType{Obj: new(servicenetworking_v20260301.TrafficController)})
+	result = append(result, &registration.StorageType{Obj: new(servicenetworking_v20260301.TrafficControllersAssociation)})
+	result = append(result, &registration.StorageType{Obj: new(servicenetworking_v20260301.TrafficControllersFrontend)})
+	result = append(result, &registration.StorageType{Obj: new(servicenetworking_v20260301.TrafficControllersPrivateEndpointConnection)})
+	result = append(result, &registration.StorageType{Obj: new(servicenetworking_v20260301.TrafficControllersSecurityPolicy)})
 	result = append(result, &registration.StorageType{Obj: new(signalrservice_v20240301.SignalRPrivateEndpointConnection)})
 	result = append(result, &registration.StorageType{Obj: new(signalrservice_v20240301.SignalRReplicasSharedPrivateLinkResource)})
 	result = append(result, &registration.StorageType{Obj: new(signalrservice_v20240301.SignalRSharedPrivateLinkResource)})
@@ -5385,6 +5537,56 @@ func getKnownStorageTypes() []*registration.StorageType {
 	result = append(result, &registration.StorageType{Obj: new(videoindexer_v20250401.Account)})
 	result = append(result, &registration.StorageType{Obj: new(videoindexer_v20250401.AccountsPrivateEndpointConnection)})
 	result = append(result, &registration.StorageType{
+		Obj: new(virtualmachineimages_v20251001.ImageTemplate),
+		Indexes: []registration.Index{
+			{
+				Key:  ".spec.customize.powerShell.scriptUriFromSecret",
+				Func: indexVirtualmachineimagesImageTemplateCustomizePowerShellScriptUriFromSecret,
+			},
+			{
+				Key:  ".spec.customize.shell.scriptUriFromSecret",
+				Func: indexVirtualmachineimagesImageTemplateCustomizeShellScriptUriFromSecret,
+			},
+			{
+				Key:  ".spec.customize.file.sourceUriFromSecret",
+				Func: indexVirtualmachineimagesImageTemplateCustomizeSourceUriFromSecret,
+			},
+			{
+				Key:  ".spec.validate.inVMValidations.powerShell.scriptUriFromSecret",
+				Func: indexVirtualmachineimagesImageTemplateInVMValidationsPowerShellScriptUriFromSecret,
+			},
+			{
+				Key:  ".spec.validate.inVMValidations.shell.scriptUriFromSecret",
+				Func: indexVirtualmachineimagesImageTemplateInVMValidationsShellScriptUriFromSecret,
+			},
+			{
+				Key:  ".spec.validate.inVMValidations.file.sourceUriFromSecret",
+				Func: indexVirtualmachineimagesImageTemplateInVMValidationsSourceUriFromSecret,
+			},
+			{
+				Key:  ".spec.optimize.workload.scriptUriFromSecret",
+				Func: indexVirtualmachineimagesImageTemplateWorkloadScriptUriFromSecret,
+			},
+		},
+		Watches: []registration.Watch{
+			{
+				Type: &v1.Secret{},
+				MakeEventHandler: watchSecretsFactory(
+					[]string{
+						".spec.customize.file.sourceUriFromSecret",
+						".spec.customize.powerShell.scriptUriFromSecret",
+						".spec.customize.shell.scriptUriFromSecret",
+						".spec.optimize.workload.scriptUriFromSecret",
+						".spec.validate.inVMValidations.file.sourceUriFromSecret",
+						".spec.validate.inVMValidations.powerShell.scriptUriFromSecret",
+						".spec.validate.inVMValidations.shell.scriptUriFromSecret",
+					},
+					&virtualmachineimages_v20251001.ImageTemplateList{}),
+			},
+		},
+	})
+	result = append(result, &registration.StorageType{Obj: new(virtualmachineimages_v20251001.ImageTemplatesTrigger)})
+	result = append(result, &registration.StorageType{
 		Obj: new(web_v20160601.ApiConnection),
 		Indexes: []registration.Index{
 			{
@@ -5803,10 +6005,32 @@ func getKnownStorageTypes() []*registration.StorageType {
 // getKnownTypes returns the list of all types and their webhooks
 func getKnownTypes() []*registration.KnownType {
 	var result []*registration.KnownType
+	result = append(result, &registration.KnownType{Obj: new(aad_v20221201.DomainService)}, &registration.KnownType{Obj: new(aad_v20221201.DomainServicesOuContainer)})
+	result = append(result, &registration.KnownType{Obj: new(aad_v20221201s.DomainService)}, &registration.KnownType{Obj: new(aad_v20221201s.DomainServicesOuContainer)})
 	result = append(result, &registration.KnownType{Obj: new(alertsmanagement_v20210808.ActionRule)})
 	result = append(result, &registration.KnownType{Obj: new(alertsmanagement_v20210808s.ActionRule)})
 	result = append(result, &registration.KnownType{Obj: new(analysisservices_v20170801.Server)})
 	result = append(result, &registration.KnownType{Obj: new(analysisservices_v20170801s.Server)})
+	result = append(
+		result,
+		&registration.KnownType{Obj: new(apicenter_v20240301.Service)},
+		&registration.KnownType{Obj: new(apicenter_v20240301.ServicesMetadataSchema)},
+		&registration.KnownType{Obj: new(apicenter_v20240301.ServicesWorkspace)},
+		&registration.KnownType{Obj: new(apicenter_v20240301.ServicesWorkspacesApi)},
+		&registration.KnownType{Obj: new(apicenter_v20240301.ServicesWorkspacesApisDeployment)},
+		&registration.KnownType{Obj: new(apicenter_v20240301.ServicesWorkspacesApisVersion)},
+		&registration.KnownType{Obj: new(apicenter_v20240301.ServicesWorkspacesApisVersionsDefinition)},
+		&registration.KnownType{Obj: new(apicenter_v20240301.ServicesWorkspacesEnvironment)})
+	result = append(
+		result,
+		&registration.KnownType{Obj: new(apicenter_v20240301s.Service)},
+		&registration.KnownType{Obj: new(apicenter_v20240301s.ServicesMetadataSchema)},
+		&registration.KnownType{Obj: new(apicenter_v20240301s.ServicesWorkspace)},
+		&registration.KnownType{Obj: new(apicenter_v20240301s.ServicesWorkspacesApi)},
+		&registration.KnownType{Obj: new(apicenter_v20240301s.ServicesWorkspacesApisDeployment)},
+		&registration.KnownType{Obj: new(apicenter_v20240301s.ServicesWorkspacesApisVersion)},
+		&registration.KnownType{Obj: new(apicenter_v20240301s.ServicesWorkspacesApisVersionsDefinition)},
+		&registration.KnownType{Obj: new(apicenter_v20240301s.ServicesWorkspacesEnvironment)})
 	result = append(
 		result,
 		&registration.KnownType{Obj: new(apimanagement_v20240501.ApiOperation)},
@@ -6117,6 +6341,8 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(avs_v20260301s.PrivateCloudsWorkloadNetworksPublicIP)},
 		&registration.KnownType{Obj: new(avs_v20260301s.PrivateCloudsWorkloadNetworksSegment)},
 		&registration.KnownType{Obj: new(avs_v20260301s.PrivateCloudsWorkloadNetworksVmGroup)})
+	result = append(result, &registration.KnownType{Obj: new(azurefleet_v20260801.Fleet)})
+	result = append(result, &registration.KnownType{Obj: new(azurefleet_v20260801s.Fleet)})
 	result = append(result, &registration.KnownType{Obj: new(batch_v20250601.BatchAccountsApplication)}, &registration.KnownType{Obj: new(batch_v20250601.BatchAccountsPool)})
 	result = append(result, &registration.KnownType{Obj: new(batch_v20250601s.BatchAccountsApplication)}, &registration.KnownType{Obj: new(batch_v20250601s.BatchAccountsPool)})
 	result = append(result, &registration.KnownType{Obj: new(cache_v20241101.RedisPrivateEndpointConnection)})
@@ -6867,6 +7093,8 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(keyvault_v20260515s.ManagedHSMsKey)},
 		&registration.KnownType{Obj: new(keyvault_v20260515s.ManagedHSMsPrivateEndpointConnection)},
 		&registration.KnownType{Obj: new(keyvault_v20260515s.VaultsPrivateEndpointConnection)})
+	result = append(result, &registration.KnownType{Obj: new(kubernetes_v20260501.ConnectedCluster)})
+	result = append(result, &registration.KnownType{Obj: new(kubernetes_v20260501s.ConnectedCluster)})
 	result = append(result, &registration.KnownType{Obj: new(kubernetesconfiguration_v20230501.SourceControlConfiguration)})
 	result = append(result, &registration.KnownType{Obj: new(kubernetesconfiguration_v20230501s.SourceControlConfiguration)})
 	result = append(result, &registration.KnownType{Obj: new(kubernetesconfiguration_v20241101p.PrivateLinkScope)}, &registration.KnownType{Obj: new(kubernetesconfiguration_v20241101p.PrivateLinkScopesPrivateEndpointConnection)})
@@ -7565,6 +7793,20 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(servicefabricmanagedclusters_v20260201s.ManagedClustersNodeType)})
 	result = append(
 		result,
+		&registration.KnownType{Obj: new(servicenetworking_v20260301.TrafficController)},
+		&registration.KnownType{Obj: new(servicenetworking_v20260301.TrafficControllersAssociation)},
+		&registration.KnownType{Obj: new(servicenetworking_v20260301.TrafficControllersFrontend)},
+		&registration.KnownType{Obj: new(servicenetworking_v20260301.TrafficControllersPrivateEndpointConnection)},
+		&registration.KnownType{Obj: new(servicenetworking_v20260301.TrafficControllersSecurityPolicy)})
+	result = append(
+		result,
+		&registration.KnownType{Obj: new(servicenetworking_v20260301s.TrafficController)},
+		&registration.KnownType{Obj: new(servicenetworking_v20260301s.TrafficControllersAssociation)},
+		&registration.KnownType{Obj: new(servicenetworking_v20260301s.TrafficControllersFrontend)},
+		&registration.KnownType{Obj: new(servicenetworking_v20260301s.TrafficControllersPrivateEndpointConnection)},
+		&registration.KnownType{Obj: new(servicenetworking_v20260301s.TrafficControllersSecurityPolicy)})
+	result = append(
+		result,
 		&registration.KnownType{Obj: new(signalrservice_v20240301.SignalRPrivateEndpointConnection)},
 		&registration.KnownType{Obj: new(signalrservice_v20240301.SignalRReplicasSharedPrivateLinkResource)},
 		&registration.KnownType{Obj: new(signalrservice_v20240301.SignalRSharedPrivateLinkResource)},
@@ -7841,6 +8083,8 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(synapse_v20210601s.WorkspacesVulnerabilityAssessment)})
 	result = append(result, &registration.KnownType{Obj: new(videoindexer_v20250401.Account)}, &registration.KnownType{Obj: new(videoindexer_v20250401.AccountsPrivateEndpointConnection)})
 	result = append(result, &registration.KnownType{Obj: new(videoindexer_v20250401s.Account)}, &registration.KnownType{Obj: new(videoindexer_v20250401s.AccountsPrivateEndpointConnection)})
+	result = append(result, &registration.KnownType{Obj: new(virtualmachineimages_v20251001.ImageTemplate)}, &registration.KnownType{Obj: new(virtualmachineimages_v20251001.ImageTemplatesTrigger)})
+	result = append(result, &registration.KnownType{Obj: new(virtualmachineimages_v20251001s.ImageTemplate)}, &registration.KnownType{Obj: new(virtualmachineimages_v20251001s.ImageTemplatesTrigger)})
 	result = append(
 		result,
 		&registration.KnownType{Obj: new(web_v20160601.ApiConnection)},
@@ -7960,10 +8204,14 @@ func getKnownTypes() []*registration.KnownType {
 func createScheme() *runtime.Scheme {
 	scheme := runtime.NewScheme()
 	_ = clientgoscheme.AddToScheme(scheme)
+	_ = aad_v20221201.AddToScheme(scheme)
+	_ = aad_v20221201s.AddToScheme(scheme)
 	_ = alertsmanagement_v20210808.AddToScheme(scheme)
 	_ = alertsmanagement_v20210808s.AddToScheme(scheme)
 	_ = analysisservices_v20170801.AddToScheme(scheme)
 	_ = analysisservices_v20170801s.AddToScheme(scheme)
+	_ = apicenter_v20240301.AddToScheme(scheme)
+	_ = apicenter_v20240301s.AddToScheme(scheme)
 	_ = apimanagement_v20240501.AddToScheme(scheme)
 	_ = apimanagement_v20240501s.AddToScheme(scheme)
 	_ = app_v20250101.AddToScheme(scheme)
@@ -7996,6 +8244,8 @@ func createScheme() *runtime.Scheme {
 	_ = automation_v20241023s.AddToScheme(scheme)
 	_ = avs_v20260301.AddToScheme(scheme)
 	_ = avs_v20260301s.AddToScheme(scheme)
+	_ = azurefleet_v20260801.AddToScheme(scheme)
+	_ = azurefleet_v20260801s.AddToScheme(scheme)
 	_ = batch_v20250601.AddToScheme(scheme)
 	_ = batch_v20250601s.AddToScheme(scheme)
 	_ = cache_v20241101.AddToScheme(scheme)
@@ -8118,6 +8368,8 @@ func createScheme() *runtime.Scheme {
 	_ = insights_v20230301ps.AddToScheme(scheme)
 	_ = keyvault_v20260515.AddToScheme(scheme)
 	_ = keyvault_v20260515s.AddToScheme(scheme)
+	_ = kubernetes_v20260501.AddToScheme(scheme)
+	_ = kubernetes_v20260501s.AddToScheme(scheme)
 	_ = kubernetesconfiguration_v20230501.AddToScheme(scheme)
 	_ = kubernetesconfiguration_v20230501s.AddToScheme(scheme)
 	_ = kubernetesconfiguration_v20241101p.AddToScheme(scheme)
@@ -8244,6 +8496,8 @@ func createScheme() *runtime.Scheme {
 	_ = servicefabric_v20210601s.AddToScheme(scheme)
 	_ = servicefabricmanagedclusters_v20260201.AddToScheme(scheme)
 	_ = servicefabricmanagedclusters_v20260201s.AddToScheme(scheme)
+	_ = servicenetworking_v20260301.AddToScheme(scheme)
+	_ = servicenetworking_v20260301s.AddToScheme(scheme)
 	_ = signalrservice_v20240301.AddToScheme(scheme)
 	_ = signalrservice_v20240301s.AddToScheme(scheme)
 	_ = solutions_v20210701.AddToScheme(scheme)
@@ -8274,6 +8528,8 @@ func createScheme() *runtime.Scheme {
 	_ = synapse_v20210601s.AddToScheme(scheme)
 	_ = videoindexer_v20250401.AddToScheme(scheme)
 	_ = videoindexer_v20250401s.AddToScheme(scheme)
+	_ = virtualmachineimages_v20251001.AddToScheme(scheme)
+	_ = virtualmachineimages_v20251001s.AddToScheme(scheme)
 	_ = web_v20160601.AddToScheme(scheme)
 	_ = web_v20160601s.AddToScheme(scheme)
 	_ = web_v20260715.AddToScheme(scheme)
@@ -8284,8 +8540,18 @@ func createScheme() *runtime.Scheme {
 // getResourceExtensions returns a list of resource extensions
 func getResourceExtensions() []genruntime.ResourceExtension {
 	var result []genruntime.ResourceExtension
+	result = append(result, &aad_customizations.DomainServiceExtension{})
+	result = append(result, &aad_customizations.DomainServicesOuContainerExtension{})
 	result = append(result, &alertsmanagement_customizations.ActionRuleExtension{})
 	result = append(result, &analysisservices_customizations.ServerExtension{})
+	result = append(result, &apicenter_customizations.ServiceExtension{})
+	result = append(result, &apicenter_customizations.ServicesMetadataSchemaExtension{})
+	result = append(result, &apicenter_customizations.ServicesWorkspaceExtension{})
+	result = append(result, &apicenter_customizations.ServicesWorkspacesApiExtension{})
+	result = append(result, &apicenter_customizations.ServicesWorkspacesApisDeploymentExtension{})
+	result = append(result, &apicenter_customizations.ServicesWorkspacesApisVersionExtension{})
+	result = append(result, &apicenter_customizations.ServicesWorkspacesApisVersionsDefinitionExtension{})
+	result = append(result, &apicenter_customizations.ServicesWorkspacesEnvironmentExtension{})
 	result = append(result, &apimanagement_customizations.ApiOperationExtension{})
 	result = append(result, &apimanagement_customizations.ApiOperationPolicyExtension{})
 	result = append(result, &apimanagement_customizations.ApiOperationTagExtension{})
@@ -8423,6 +8689,7 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &avs_customizations.PrivateCloudsWorkloadNetworksPublicIPExtension{})
 	result = append(result, &avs_customizations.PrivateCloudsWorkloadNetworksSegmentExtension{})
 	result = append(result, &avs_customizations.PrivateCloudsWorkloadNetworksVmGroupExtension{})
+	result = append(result, &azurefleet_customizations.FleetExtension{})
 	result = append(result, &batch_customizations.BatchAccountsApplicationExtension{})
 	result = append(result, &batch_customizations.BatchAccountsPoolExtension{})
 	result = append(result, &cache_customizations.RedisEnterprisePrivateEndpointConnectionExtension{})
@@ -8738,6 +9005,7 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &keyvault_customizations.ManagedHSMsKeyExtension{})
 	result = append(result, &keyvault_customizations.ManagedHSMsPrivateEndpointConnectionExtension{})
 	result = append(result, &keyvault_customizations.VaultsPrivateEndpointConnectionExtension{})
+	result = append(result, &kubernetes_customizations.ConnectedClusterExtension{})
 	result = append(result, &kubernetesconfiguration_customizations.PrivateLinkScopeExtension{})
 	result = append(result, &kubernetesconfiguration_customizations.PrivateLinkScopesPrivateEndpointConnectionExtension{})
 	result = append(result, &kubernetesconfiguration_customizations.SourceControlConfigurationExtension{})
@@ -9057,6 +9325,11 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &servicefabricmanagedclusters_customizations.ManagedClustersApplicationTypesVersionExtension{})
 	result = append(result, &servicefabricmanagedclusters_customizations.ManagedClustersApplicationsServiceExtension{})
 	result = append(result, &servicefabricmanagedclusters_customizations.ManagedClustersNodeTypeExtension{})
+	result = append(result, &servicenetworking_customizations.TrafficControllerExtension{})
+	result = append(result, &servicenetworking_customizations.TrafficControllersAssociationExtension{})
+	result = append(result, &servicenetworking_customizations.TrafficControllersFrontendExtension{})
+	result = append(result, &servicenetworking_customizations.TrafficControllersPrivateEndpointConnectionExtension{})
+	result = append(result, &servicenetworking_customizations.TrafficControllersSecurityPolicyExtension{})
 	result = append(result, &signalrservice_customizations.SignalRPrivateEndpointConnectionExtension{})
 	result = append(result, &signalrservice_customizations.SignalRReplicasSharedPrivateLinkResourceExtension{})
 	result = append(result, &signalrservice_customizations.SignalRSharedPrivateLinkResourceExtension{})
@@ -9178,6 +9451,8 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &synapse_customizations.WorkspacesVulnerabilityAssessmentExtension{})
 	result = append(result, &videoindexer_customizations.AccountExtension{})
 	result = append(result, &videoindexer_customizations.AccountsPrivateEndpointConnectionExtension{})
+	result = append(result, &virtualmachineimages_customizations.ImageTemplateExtension{})
+	result = append(result, &virtualmachineimages_customizations.ImageTemplatesTriggerExtension{})
 	result = append(result, &web_customizations.AiGatewayExtension{})
 	result = append(result, &web_customizations.ApiConnectionExtension{})
 	result = append(result, &web_customizations.CertificateExtension{})
@@ -9231,6 +9506,67 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &web_customizations.StaticSitesPrivateEndpointConnectionExtension{})
 	result = append(result, &web_customizations.StaticSitesUserProvidedFunctionAppExtension{})
 	return result
+}
+
+// indexAadDomainServicePfxCertificate an index function for aad_v20221201.DomainService .spec.ldapsSettings.pfxCertificate
+func indexAadDomainServicePfxCertificate(rawObj client.Object) []string {
+	obj, ok := rawObj.(*aad_v20221201.DomainService)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.LdapsSettings == nil {
+		return nil
+	}
+	if obj.Spec.LdapsSettings.PfxCertificate == nil {
+		return nil
+	}
+	return obj.Spec.LdapsSettings.PfxCertificate.Index()
+}
+
+// indexAadDomainServicePfxCertificatePassword an index function for aad_v20221201.DomainService .spec.ldapsSettings.pfxCertificatePassword
+func indexAadDomainServicePfxCertificatePassword(rawObj client.Object) []string {
+	obj, ok := rawObj.(*aad_v20221201.DomainService)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.LdapsSettings == nil {
+		return nil
+	}
+	if obj.Spec.LdapsSettings.PfxCertificatePassword == nil {
+		return nil
+	}
+	return obj.Spec.LdapsSettings.PfxCertificatePassword.Index()
+}
+
+// indexAadDomainServiceTrustPassword an index function for aad_v20221201.DomainService .spec.resourceForestSettings.settings.trustPassword
+func indexAadDomainServiceTrustPassword(rawObj client.Object) []string {
+	obj, ok := rawObj.(*aad_v20221201.DomainService)
+	if !ok {
+		return nil
+	}
+	var result []string
+	if obj.Spec.ResourceForestSettings == nil {
+		return nil
+	}
+	for _, settingItem := range obj.Spec.ResourceForestSettings.Settings {
+		if settingItem.TrustPassword == nil {
+			continue
+		}
+		result = append(result, settingItem.TrustPassword.Index()...)
+	}
+	return result
+}
+
+// indexAadDomainServicesOuContainerPassword an index function for aad_v20221201.DomainServicesOuContainer .spec.password
+func indexAadDomainServicesOuContainerPassword(rawObj client.Object) []string {
+	obj, ok := rawObj.(*aad_v20221201.DomainServicesOuContainer)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Password == nil {
+		return nil
+	}
+	return obj.Spec.Password.Index()
 }
 
 // indexAnalysisservicesServerBackupBlobContainerUri an index function for analysisservices_v20170801.Server .spec.backupBlobContainerUri
@@ -10070,6 +10406,214 @@ func indexAvsPrivateCloudsLicenseLicenseKey(rawObj client.Object) []string {
 		return nil
 	}
 	return obj.Spec.Properties.VmwareFirewall.LicenseKey.Index()
+}
+
+// indexAzurefleetFleetBaseVirtualMachineProfileAdminPassword an index function for azurefleet_v20260801.Fleet .spec.computeProfile.baseVirtualMachineProfile.osProfile.adminPassword
+func indexAzurefleetFleetBaseVirtualMachineProfileAdminPassword(rawObj client.Object) []string {
+	obj, ok := rawObj.(*azurefleet_v20260801.Fleet)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.ComputeProfile == nil {
+		return nil
+	}
+	if obj.Spec.ComputeProfile.BaseVirtualMachineProfile == nil {
+		return nil
+	}
+	if obj.Spec.ComputeProfile.BaseVirtualMachineProfile.OsProfile == nil {
+		return nil
+	}
+	if obj.Spec.ComputeProfile.BaseVirtualMachineProfile.OsProfile.AdminPassword == nil {
+		return nil
+	}
+	return obj.Spec.ComputeProfile.BaseVirtualMachineProfile.OsProfile.AdminPassword.Index()
+}
+
+// indexAzurefleetFleetBaseVirtualMachineProfileContent an index function for azurefleet_v20260801.Fleet .spec.computeProfile.baseVirtualMachineProfile.osProfile.windowsConfiguration.additionalUnattendContent.content
+func indexAzurefleetFleetBaseVirtualMachineProfileContent(rawObj client.Object) []string {
+	obj, ok := rawObj.(*azurefleet_v20260801.Fleet)
+	if !ok {
+		return nil
+	}
+	var result []string
+	if obj.Spec.ComputeProfile == nil {
+		return nil
+	}
+	if obj.Spec.ComputeProfile.BaseVirtualMachineProfile == nil {
+		return nil
+	}
+	if obj.Spec.ComputeProfile.BaseVirtualMachineProfile.OsProfile == nil {
+		return nil
+	}
+	if obj.Spec.ComputeProfile.BaseVirtualMachineProfile.OsProfile.WindowsConfiguration == nil {
+		return nil
+	}
+	for _, additionalUnattendContentItem := range obj.Spec.ComputeProfile.BaseVirtualMachineProfile.OsProfile.WindowsConfiguration.AdditionalUnattendContent {
+		if additionalUnattendContentItem.Content == nil {
+			continue
+		}
+		result = append(result, additionalUnattendContentItem.Content.Index()...)
+	}
+	return result
+}
+
+// indexAzurefleetFleetBaseVirtualMachineProfileCustomData an index function for azurefleet_v20260801.Fleet .spec.computeProfile.baseVirtualMachineProfile.osProfile.customData
+func indexAzurefleetFleetBaseVirtualMachineProfileCustomData(rawObj client.Object) []string {
+	obj, ok := rawObj.(*azurefleet_v20260801.Fleet)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.ComputeProfile == nil {
+		return nil
+	}
+	if obj.Spec.ComputeProfile.BaseVirtualMachineProfile == nil {
+		return nil
+	}
+	if obj.Spec.ComputeProfile.BaseVirtualMachineProfile.OsProfile == nil {
+		return nil
+	}
+	if obj.Spec.ComputeProfile.BaseVirtualMachineProfile.OsProfile.CustomData == nil {
+		return nil
+	}
+	return obj.Spec.ComputeProfile.BaseVirtualMachineProfile.OsProfile.CustomData.Index()
+}
+
+// indexAzurefleetFleetBaseVirtualMachineProfileProtectedSettings an index function for azurefleet_v20260801.Fleet .spec.computeProfile.baseVirtualMachineProfile.extensionProfile.extensions.properties.protectedSettings
+func indexAzurefleetFleetBaseVirtualMachineProfileProtectedSettings(rawObj client.Object) []string {
+	obj, ok := rawObj.(*azurefleet_v20260801.Fleet)
+	if !ok {
+		return nil
+	}
+	var result []string
+	if obj.Spec.ComputeProfile == nil {
+		return nil
+	}
+	if obj.Spec.ComputeProfile.BaseVirtualMachineProfile == nil {
+		return nil
+	}
+	if obj.Spec.ComputeProfile.BaseVirtualMachineProfile.ExtensionProfile == nil {
+		return nil
+	}
+	for _, extensionItem := range obj.Spec.ComputeProfile.BaseVirtualMachineProfile.ExtensionProfile.Extensions {
+		if extensionItem.Properties == nil {
+			continue
+		}
+		if extensionItem.Properties.ProtectedSettings == nil {
+			continue
+		}
+		result = append(result, extensionItem.Properties.ProtectedSettings.Index()...)
+	}
+	return result
+}
+
+// indexAzurefleetFleetVirtualMachineProfileOverrideAdminPassword an index function for azurefleet_v20260801.Fleet .spec.additionalLocationsProfile.locationProfiles.virtualMachineProfileOverride.osProfile.adminPassword
+func indexAzurefleetFleetVirtualMachineProfileOverrideAdminPassword(rawObj client.Object) []string {
+	obj, ok := rawObj.(*azurefleet_v20260801.Fleet)
+	if !ok {
+		return nil
+	}
+	var result []string
+	if obj.Spec.AdditionalLocationsProfile == nil {
+		return nil
+	}
+	for _, locationProfileItem := range obj.Spec.AdditionalLocationsProfile.LocationProfiles {
+		if locationProfileItem.VirtualMachineProfileOverride == nil {
+			continue
+		}
+		if locationProfileItem.VirtualMachineProfileOverride.OsProfile == nil {
+			continue
+		}
+		if locationProfileItem.VirtualMachineProfileOverride.OsProfile.AdminPassword == nil {
+			continue
+		}
+		result = append(result, locationProfileItem.VirtualMachineProfileOverride.OsProfile.AdminPassword.Index()...)
+	}
+	return result
+}
+
+// indexAzurefleetFleetVirtualMachineProfileOverrideContent an index function for azurefleet_v20260801.Fleet .spec.additionalLocationsProfile.locationProfiles.virtualMachineProfileOverride.osProfile.windowsConfiguration.additionalUnattendContent.content
+func indexAzurefleetFleetVirtualMachineProfileOverrideContent(rawObj client.Object) []string {
+	obj, ok := rawObj.(*azurefleet_v20260801.Fleet)
+	if !ok {
+		return nil
+	}
+	var result []string
+	if obj.Spec.AdditionalLocationsProfile == nil {
+		return nil
+	}
+	for _, locationProfileItem := range obj.Spec.AdditionalLocationsProfile.LocationProfiles {
+		if locationProfileItem.VirtualMachineProfileOverride == nil {
+			continue
+		}
+		if locationProfileItem.VirtualMachineProfileOverride.OsProfile == nil {
+			continue
+		}
+		if locationProfileItem.VirtualMachineProfileOverride.OsProfile.WindowsConfiguration == nil {
+			continue
+		}
+		for _, additionalUnattendContentItem := range locationProfileItem.VirtualMachineProfileOverride.OsProfile.WindowsConfiguration.AdditionalUnattendContent {
+			if additionalUnattendContentItem.Content == nil {
+				continue
+			}
+			result = append(result, additionalUnattendContentItem.Content.Index()...)
+		}
+	}
+	return result
+}
+
+// indexAzurefleetFleetVirtualMachineProfileOverrideCustomData an index function for azurefleet_v20260801.Fleet .spec.additionalLocationsProfile.locationProfiles.virtualMachineProfileOverride.osProfile.customData
+func indexAzurefleetFleetVirtualMachineProfileOverrideCustomData(rawObj client.Object) []string {
+	obj, ok := rawObj.(*azurefleet_v20260801.Fleet)
+	if !ok {
+		return nil
+	}
+	var result []string
+	if obj.Spec.AdditionalLocationsProfile == nil {
+		return nil
+	}
+	for _, locationProfileItem := range obj.Spec.AdditionalLocationsProfile.LocationProfiles {
+		if locationProfileItem.VirtualMachineProfileOverride == nil {
+			continue
+		}
+		if locationProfileItem.VirtualMachineProfileOverride.OsProfile == nil {
+			continue
+		}
+		if locationProfileItem.VirtualMachineProfileOverride.OsProfile.CustomData == nil {
+			continue
+		}
+		result = append(result, locationProfileItem.VirtualMachineProfileOverride.OsProfile.CustomData.Index()...)
+	}
+	return result
+}
+
+// indexAzurefleetFleetVirtualMachineProfileOverrideProtectedSettings an index function for azurefleet_v20260801.Fleet .spec.additionalLocationsProfile.locationProfiles.virtualMachineProfileOverride.extensionProfile.extensions.properties.protectedSettings
+func indexAzurefleetFleetVirtualMachineProfileOverrideProtectedSettings(rawObj client.Object) []string {
+	obj, ok := rawObj.(*azurefleet_v20260801.Fleet)
+	if !ok {
+		return nil
+	}
+	var result []string
+	if obj.Spec.AdditionalLocationsProfile == nil {
+		return nil
+	}
+	for _, locationProfileItem := range obj.Spec.AdditionalLocationsProfile.LocationProfiles {
+		if locationProfileItem.VirtualMachineProfileOverride == nil {
+			continue
+		}
+		if locationProfileItem.VirtualMachineProfileOverride.ExtensionProfile == nil {
+			continue
+		}
+		for _, extensionItem := range locationProfileItem.VirtualMachineProfileOverride.ExtensionProfile.Extensions {
+			if extensionItem.Properties == nil {
+				continue
+			}
+			if extensionItem.Properties.ProtectedSettings == nil {
+				continue
+			}
+			result = append(result, extensionItem.Properties.ProtectedSettings.Index()...)
+		}
+	}
+	return result
 }
 
 // indexBatchBatchAccountsPoolAzureBlobFileSystemConfigurationAccountKey an index function for batch_v20250601.BatchAccountsPool .spec.mountConfiguration.azureBlobFileSystemConfiguration.accountKey
@@ -13775,6 +14319,22 @@ func indexKeyvaultManagedHSMTenantIdFromConfig(rawObj client.Object) []string {
 	return obj.Spec.Properties.TenantIdFromConfig.Index()
 }
 
+// indexKubernetesConnectedClusterProtectedSettings an index function for kubernetes_v20260501.ConnectedCluster .spec.arcAgentryConfigurations.protectedSettings
+func indexKubernetesConnectedClusterProtectedSettings(rawObj client.Object) []string {
+	obj, ok := rawObj.(*kubernetes_v20260501.ConnectedCluster)
+	if !ok {
+		return nil
+	}
+	var result []string
+	for _, arcAgentryConfigurationItem := range obj.Spec.ArcAgentryConfigurations {
+		if arcAgentryConfigurationItem.ProtectedSettings == nil {
+			continue
+		}
+		result = append(result, arcAgentryConfigurationItem.ProtectedSettings.Index()...)
+	}
+	return result
+}
+
 // indexKubernetesconfigurationSourceControlConfigurationConfigurationProtectedSettings an index function for kubernetesconfiguration_v20230501.SourceControlConfiguration .spec.configurationProtectedSettings
 func indexKubernetesconfigurationSourceControlConfigurationConfigurationProtectedSettings(rawObj client.Object) []string {
 	obj, ok := rawObj.(*kubernetesconfiguration_v20230501.SourceControlConfiguration)
@@ -16708,6 +17268,147 @@ func indexSynapseWorkspacesVulnerabilityAssessmentStorageContainerSasKey(rawObj 
 		return nil
 	}
 	return obj.Spec.StorageContainerSasKey.Index()
+}
+
+// indexVirtualmachineimagesImageTemplateCustomizePowerShellScriptUriFromSecret an index function for virtualmachineimages_v20251001.ImageTemplate .spec.customize.powerShell.scriptUriFromSecret
+func indexVirtualmachineimagesImageTemplateCustomizePowerShellScriptUriFromSecret(rawObj client.Object) []string {
+	obj, ok := rawObj.(*virtualmachineimages_v20251001.ImageTemplate)
+	if !ok {
+		return nil
+	}
+	var result []string
+	for _, customizeItem := range obj.Spec.Customize {
+		if customizeItem.PowerShell == nil {
+			continue
+		}
+		if customizeItem.PowerShell.ScriptUriFromSecret == nil {
+			continue
+		}
+		result = append(result, customizeItem.PowerShell.ScriptUriFromSecret.Index()...)
+	}
+	return result
+}
+
+// indexVirtualmachineimagesImageTemplateCustomizeShellScriptUriFromSecret an index function for virtualmachineimages_v20251001.ImageTemplate .spec.customize.shell.scriptUriFromSecret
+func indexVirtualmachineimagesImageTemplateCustomizeShellScriptUriFromSecret(rawObj client.Object) []string {
+	obj, ok := rawObj.(*virtualmachineimages_v20251001.ImageTemplate)
+	if !ok {
+		return nil
+	}
+	var result []string
+	for _, customizeItem := range obj.Spec.Customize {
+		if customizeItem.Shell == nil {
+			continue
+		}
+		if customizeItem.Shell.ScriptUriFromSecret == nil {
+			continue
+		}
+		result = append(result, customizeItem.Shell.ScriptUriFromSecret.Index()...)
+	}
+	return result
+}
+
+// indexVirtualmachineimagesImageTemplateCustomizeSourceUriFromSecret an index function for virtualmachineimages_v20251001.ImageTemplate .spec.customize.file.sourceUriFromSecret
+func indexVirtualmachineimagesImageTemplateCustomizeSourceUriFromSecret(rawObj client.Object) []string {
+	obj, ok := rawObj.(*virtualmachineimages_v20251001.ImageTemplate)
+	if !ok {
+		return nil
+	}
+	var result []string
+	for _, customizeItem := range obj.Spec.Customize {
+		if customizeItem.File == nil {
+			continue
+		}
+		if customizeItem.File.SourceUriFromSecret == nil {
+			continue
+		}
+		result = append(result, customizeItem.File.SourceUriFromSecret.Index()...)
+	}
+	return result
+}
+
+// indexVirtualmachineimagesImageTemplateInVMValidationsPowerShellScriptUriFromSecret an index function for virtualmachineimages_v20251001.ImageTemplate .spec.validate.inVMValidations.powerShell.scriptUriFromSecret
+func indexVirtualmachineimagesImageTemplateInVMValidationsPowerShellScriptUriFromSecret(rawObj client.Object) []string {
+	obj, ok := rawObj.(*virtualmachineimages_v20251001.ImageTemplate)
+	if !ok {
+		return nil
+	}
+	var result []string
+	if obj.Spec.Validate == nil {
+		return nil
+	}
+	for _, inVMValidationItem := range obj.Spec.Validate.InVMValidations {
+		if inVMValidationItem.PowerShell == nil {
+			continue
+		}
+		if inVMValidationItem.PowerShell.ScriptUriFromSecret == nil {
+			continue
+		}
+		result = append(result, inVMValidationItem.PowerShell.ScriptUriFromSecret.Index()...)
+	}
+	return result
+}
+
+// indexVirtualmachineimagesImageTemplateInVMValidationsShellScriptUriFromSecret an index function for virtualmachineimages_v20251001.ImageTemplate .spec.validate.inVMValidations.shell.scriptUriFromSecret
+func indexVirtualmachineimagesImageTemplateInVMValidationsShellScriptUriFromSecret(rawObj client.Object) []string {
+	obj, ok := rawObj.(*virtualmachineimages_v20251001.ImageTemplate)
+	if !ok {
+		return nil
+	}
+	var result []string
+	if obj.Spec.Validate == nil {
+		return nil
+	}
+	for _, inVMValidationItem := range obj.Spec.Validate.InVMValidations {
+		if inVMValidationItem.Shell == nil {
+			continue
+		}
+		if inVMValidationItem.Shell.ScriptUriFromSecret == nil {
+			continue
+		}
+		result = append(result, inVMValidationItem.Shell.ScriptUriFromSecret.Index()...)
+	}
+	return result
+}
+
+// indexVirtualmachineimagesImageTemplateInVMValidationsSourceUriFromSecret an index function for virtualmachineimages_v20251001.ImageTemplate .spec.validate.inVMValidations.file.sourceUriFromSecret
+func indexVirtualmachineimagesImageTemplateInVMValidationsSourceUriFromSecret(rawObj client.Object) []string {
+	obj, ok := rawObj.(*virtualmachineimages_v20251001.ImageTemplate)
+	if !ok {
+		return nil
+	}
+	var result []string
+	if obj.Spec.Validate == nil {
+		return nil
+	}
+	for _, inVMValidationItem := range obj.Spec.Validate.InVMValidations {
+		if inVMValidationItem.File == nil {
+			continue
+		}
+		if inVMValidationItem.File.SourceUriFromSecret == nil {
+			continue
+		}
+		result = append(result, inVMValidationItem.File.SourceUriFromSecret.Index()...)
+	}
+	return result
+}
+
+// indexVirtualmachineimagesImageTemplateWorkloadScriptUriFromSecret an index function for virtualmachineimages_v20251001.ImageTemplate .spec.optimize.workload.scriptUriFromSecret
+func indexVirtualmachineimagesImageTemplateWorkloadScriptUriFromSecret(rawObj client.Object) []string {
+	obj, ok := rawObj.(*virtualmachineimages_v20251001.ImageTemplate)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Optimize == nil {
+		return nil
+	}
+	if obj.Spec.Optimize.Workload == nil {
+		return nil
+	}
+	if obj.Spec.Optimize.Workload.ScriptUriFromSecret == nil {
+		return nil
+	}
+	return obj.Spec.Optimize.Workload.ScriptUriFromSecret.Index()
 }
 
 // indexWebApiConnectionCustomParameterValues an index function for web_v20160601.ApiConnection .spec.properties.customParameterValues

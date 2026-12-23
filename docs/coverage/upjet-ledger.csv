@@ -1,6 +1,16 @@
 kind,arm_type,tested_here,upjet_terraform,upjet_tested,refs_reference,refs_owner,refs_string,refs_kept,refs_other,upjet_hand_examples,upjet_examples_on_fake,upjet_id_check
+aad.azure.hfl.dev/DomainService,Microsoft.AAD/domainServices,conformance,,no Upjet resource,,,,,,,,
+aad.azure.hfl.dev/DomainServicesOuContainer,Microsoft.Aad/domainServices/ouContainer,conformance,,no Upjet resource,,,,,,,,
 alertsmanagement.azure.hfl.dev/ActionRule,Microsoft.AlertsManagement/actionRules,conformance,,no Upjet resource,,,,,,,,
 analysisservices.azure.hfl.dev/Server,Microsoft.AnalysisServices/servers,conformance,azurerm_analysis_services_server,true,0,1,0,0,0,1,0,n/a (provider)
+apicenter.azure.hfl.dev/Service,Microsoft.ApiCenter/services,conformance,,no Upjet resource,,,,,,,,
+apicenter.azure.hfl.dev/ServicesMetadataSchema,Microsoft.ApiCenter/services/metadataSchemas,conformance,,no Upjet resource,,,,,,,,
+apicenter.azure.hfl.dev/ServicesWorkspace,Microsoft.ApiCenter/services/workspaces,conformance,,no Upjet resource,,,,,,,,
+apicenter.azure.hfl.dev/ServicesWorkspacesApi,Microsoft.ApiCenter/services/workspaces/apis,conformance,,no Upjet resource,,,,,,,,
+apicenter.azure.hfl.dev/ServicesWorkspacesApisDeployment,Microsoft.ApiCenter/services/workspaces/apis/deployments,conformance,,no Upjet resource,,,,,,,,
+apicenter.azure.hfl.dev/ServicesWorkspacesApisVersion,Microsoft.ApiCenter/services/workspaces/apis/versions,conformance,,no Upjet resource,,,,,,,,
+apicenter.azure.hfl.dev/ServicesWorkspacesApisVersionsDefinition,Microsoft.ApiCenter/services/workspaces/apis/versions/definitions,conformance,,no Upjet resource,,,,,,,,
+apicenter.azure.hfl.dev/ServicesWorkspacesEnvironment,Microsoft.ApiCenter/services/workspaces/environments,conformance,,no Upjet resource,,,,,,,,
 apimanagement.azure.hfl.dev/ApiOperation,Microsoft.ApiManagement/service/apis/operations,conformance,azurerm_api_management_api_operation,true,0,3,0,0,0,1,1,agrees
 apimanagement.azure.hfl.dev/ApiOperationPolicy,Microsoft.ApiManagement/service/apis/operations/policies,conformance,,no Upjet resource,,,,,,,,
 apimanagement.azure.hfl.dev/ApiOperationTag,Microsoft.ApiManagement/service/apis/operations/tags,conformance,azurerm_api_management_api_operation_tag,true,0,1,0,0,0,1,0,n/a (no provider path)
@@ -138,6 +148,7 @@ avs.azure.hfl.dev/PrivateCloudsWorkloadNetworksPortMirroringProfile,Microsoft.AV
 avs.azure.hfl.dev/PrivateCloudsWorkloadNetworksPublicIP,Microsoft.AVS/privateClouds/workloadNetworks/publicIPs,conformance,,no Upjet resource,,,,,,,,
 avs.azure.hfl.dev/PrivateCloudsWorkloadNetworksSegment,Microsoft.AVS/privateClouds/workloadNetworks/segments,conformance,,no Upjet resource,,,,,,,,
 avs.azure.hfl.dev/PrivateCloudsWorkloadNetworksVmGroup,Microsoft.AVS/privateClouds/workloadNetworks/vmGroups,conformance,,no Upjet resource,,,,,,,,
+azurefleet.azure.hfl.dev/Fleet,Microsoft.AzureFleet/fleets,conformance,,no Upjet resource,,,,,,,,
 batch.azure.hfl.dev/BatchAccountsApplication,Microsoft.Batch/batchAccounts/applications,conformance,azurerm_batch_application,false,0,0,0,0,0,0,0,agrees
 batch.azure.hfl.dev/BatchAccountsPool,Microsoft.Batch/batchAccounts/pools,conformance,azurerm_batch_pool,false,0,0,0,0,0,0,0,agrees
 cache.azure.hfl.dev/RedisEnterprisePrivateEndpointConnection,Microsoft.Cache/redisEnterprise/privateEndpointConnections,conformance,,no Upjet resource,,,,,,,,
@@ -455,6 +466,7 @@ keyvault.azure.hfl.dev/ManagedHSM,Microsoft.KeyVault/managedHSMs,conformance,azu
 keyvault.azure.hfl.dev/ManagedHSMsKey,Microsoft.KeyVault/managedHSMs/keys,conformance,azurerm_key_vault_key,true,0,0,0,0,1,1,0,n/a (custom)
 keyvault.azure.hfl.dev/ManagedHSMsPrivateEndpointConnection,Microsoft.KeyVault/managedHSMs/privateEndpointConnections,conformance,,no Upjet resource,,,,,,,,
 keyvault.azure.hfl.dev/VaultsPrivateEndpointConnection,Microsoft.KeyVault/vaults/privateEndpointConnections,conformance,,no Upjet resource,,,,,,,,
+kubernetes.azure.hfl.dev/ConnectedCluster,Microsoft.Kubernetes/connectedClusters,conformance,,no Upjet resource,,,,,,,,
 kubernetesconfiguration.azure.hfl.dev/PrivateLinkScope,Microsoft.KubernetesConfiguration/privateLinkScopes,conformance,,no Upjet resource,,,,,,,,
 kubernetesconfiguration.azure.hfl.dev/PrivateLinkScopesPrivateEndpointConnection,Microsoft.KubernetesConfiguration/privateLinkScopes/privateEndpointConnections,conformance,,no Upjet resource,,,,,,,,
 kubernetesconfiguration.azure.hfl.dev/SourceControlConfiguration,Microsoft.KubernetesConfiguration/sourceControlConfigurations,conformance,,no Upjet resource,,,,,,,,
@@ -778,6 +790,11 @@ servicefabricmanagedclusters.azure.hfl.dev/ManagedClustersApplicationType,Micros
 servicefabricmanagedclusters.azure.hfl.dev/ManagedClustersApplicationTypesVersion,Microsoft.ServiceFabric/managedClusters/applicationTypes/versions,conformance,,no Upjet resource,,,,,,,,
 servicefabricmanagedclusters.azure.hfl.dev/ManagedClustersApplicationsService,Microsoft.ServiceFabric/managedClusters/applications/services,conformance,,no Upjet resource,,,,,,,,
 servicefabricmanagedclusters.azure.hfl.dev/ManagedClustersNodeType,Microsoft.ServiceFabric/managedClusters/nodeTypes,conformance,,no Upjet resource,,,,,,,,
+servicenetworking.azure.hfl.dev/TrafficController,Microsoft.ServiceNetworking/trafficControllers,conformance,,no Upjet resource,,,,,,,,
+servicenetworking.azure.hfl.dev/TrafficControllersAssociation,Microsoft.ServiceNetworking/trafficControllers/associations,conformance,,no Upjet resource,,,,,,,,
+servicenetworking.azure.hfl.dev/TrafficControllersFrontend,Microsoft.ServiceNetworking/trafficControllers/frontends,conformance,,no Upjet resource,,,,,,,,
+servicenetworking.azure.hfl.dev/TrafficControllersPrivateEndpointConnection,Microsoft.ServiceNetworking/trafficControllers/privateEndpointConnections,conformance,,no Upjet resource,,,,,,,,
+servicenetworking.azure.hfl.dev/TrafficControllersSecurityPolicy,Microsoft.ServiceNetworking/trafficControllers/securityPolicies,conformance,,no Upjet resource,,,,,,,,
 signalrservice.azure.hfl.dev/SignalRPrivateEndpointConnection,Microsoft.SignalRService/signalR/privateEndpointConnections,conformance,,no Upjet resource,,,,,,,,
 signalrservice.azure.hfl.dev/SignalRReplicasSharedPrivateLinkResource,Microsoft.SignalRService/signalR/replicas/sharedPrivateLinkResources,conformance,,no Upjet resource,,,,,,,,
 signalrservice.azure.hfl.dev/SignalRSharedPrivateLinkResource,Microsoft.SignalRService/signalR/sharedPrivateLinkResources,conformance,azurerm_signalr_shared_private_link_resource,true,0,1,0,0,1,1,0,n/a (provider)
@@ -900,6 +917,8 @@ synapse.azure.hfl.dev/WorkspacesSqlPoolsWorkloadGroupClassifier,Microsoft.Synaps
 synapse.azure.hfl.dev/WorkspacesVulnerabilityAssessment,Microsoft.Synapse/workspaces/vulnerabilityAssessments,conformance,azurerm_synapse_workspace_vulnerability_assessment,true,0,0,0,0,1,1,1,n/a (provider)
 videoindexer.azure.hfl.dev/Account,Microsoft.VideoIndexer/accounts,conformance,azurerm_video_indexer_account,false,0,0,0,0,0,0,0,agrees
 videoindexer.azure.hfl.dev/AccountsPrivateEndpointConnection,Microsoft.VideoIndexer/accounts/privateEndpointConnections,conformance,,no Upjet resource,,,,,,,,
+virtualmachineimages.azure.hfl.dev/ImageTemplate,Microsoft.VirtualMachineImages/imageTemplates,conformance,,no Upjet resource,,,,,,,,
+virtualmachineimages.azure.hfl.dev/ImageTemplatesTrigger,Microsoft.VirtualMachineImages/imageTemplates/triggers,conformance,,no Upjet resource,,,,,,,,
 web.azure.hfl.dev/AiGateway,Microsoft.Web/aigateways,conformance,,no Upjet resource,,,,,,,,
 web.azure.hfl.dev/ApiConnection,Microsoft.Web/connections,conformance,,no Upjet resource,,,,,,,,
 web.azure.hfl.dev/Certificate,Microsoft.Web/certificates,conformance,azurerm_app_service_certificate;azurerm_app_service_certificate_binding;azurerm_app_service_managed_certificate,false;true,0,0,0,0,3,2,0,n/a (provider)
