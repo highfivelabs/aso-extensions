@@ -18,9 +18,6 @@ groupModelConfiguration:
     StoragePool:
       $exportAs: StoragePool
       $supportedFrom: v0.1.0
-    LiftrBaseMarketplaceDetails:
-      SubscriptionId:
-        $referenceType: simple # a subscription ID
     StoragePoolProperties:
       ReservationResourceId:
         $referenceType: arm # our Reservation
