@@ -252,9 +252,11 @@ type ManagedClustersApplicationTypesVersionList struct {
 }
 
 type ManagedClustersApplicationTypesVersion_Spec struct {
-	// +kubebuilder:validation:Required
 	// AppPackageUrl: The URL to the application package
-	AppPackageUrl *string `json:"appPackageUrl,omitempty"`
+	AppPackageUrl *string `json:"appPackageUrl,omitempty" optionalSecretPair:"AppPackageUrl"`
+
+	// AppPackageUrlFromSecret: The URL to the application package
+	AppPackageUrlFromSecret *genruntime.SecretReference `json:"appPackageUrlFromSecret,omitempty" optionalSecretPair:"AppPackageUrl"`
 
 	// AzureName: The name of the resource in Azure. This is often the same as the name of the resource in Kubernetes but it
 	// doesn't have to be.
@@ -296,11 +298,19 @@ func (version *ManagedClustersApplicationTypesVersion_Spec) ConvertToARM(resolve
 	result.Name = resolved.Name
 
 	// Set property "Properties":
-	if version.AppPackageUrl != nil {
+	if version.AppPackageUrl != nil || version.AppPackageUrlFromSecret != nil {
 		result.Properties = &arm.ApplicationTypeVersionResourceProperties{}
 	}
 	if version.AppPackageUrl != nil {
 		appPackageUrl := *version.AppPackageUrl
+		result.Properties.AppPackageUrl = &appPackageUrl
+	}
+	if version.AppPackageUrlFromSecret != nil {
+		appPackageUrlSecret, err := resolved.ResolvedSecrets.Lookup(*version.AppPackageUrlFromSecret)
+		if err != nil {
+			return nil, eris.Wrap(err, "looking up secret for property AppPackageUrl")
+		}
+		appPackageUrl := appPackageUrlSecret
 		result.Properties.AppPackageUrl = &appPackageUrl
 	}
 
@@ -334,6 +344,8 @@ func (version *ManagedClustersApplicationTypesVersion_Spec) PopulateFromARM(owne
 			version.AppPackageUrl = &appPackageUrl
 		}
 	}
+
+	// no assignment for property "AppPackageUrlFromSecret"
 
 	// Set property "AzureName":
 	version.SetAzureName(genruntime.ExtractKubernetesResourceNameFromARMName(typedInput.Name))
@@ -420,6 +432,14 @@ func (version *ManagedClustersApplicationTypesVersion_Spec) AssignProperties_Fro
 	// AppPackageUrl
 	version.AppPackageUrl = genruntime.ClonePointerToString(source.AppPackageUrl)
 
+	// AppPackageUrlFromSecret
+	if source.AppPackageUrlFromSecret != nil {
+		appPackageUrlFromSecret := source.AppPackageUrlFromSecret.Copy()
+		version.AppPackageUrlFromSecret = &appPackageUrlFromSecret
+	} else {
+		version.AppPackageUrlFromSecret = nil
+	}
+
 	// AzureName
 	version.AzureName = source.AzureName
 
@@ -460,6 +480,14 @@ func (version *ManagedClustersApplicationTypesVersion_Spec) AssignProperties_To_
 
 	// AppPackageUrl
 	destination.AppPackageUrl = genruntime.ClonePointerToString(version.AppPackageUrl)
+
+	// AppPackageUrlFromSecret
+	if version.AppPackageUrlFromSecret != nil {
+		appPackageUrlFromSecret := version.AppPackageUrlFromSecret.Copy()
+		destination.AppPackageUrlFromSecret = &appPackageUrlFromSecret
+	} else {
+		destination.AppPackageUrlFromSecret = nil
+	}
 
 	// AzureName
 	destination.AzureName = version.AzureName
@@ -507,9 +535,6 @@ func (version *ManagedClustersApplicationTypesVersion_Spec) AssignProperties_To_
 // Initialize_From_ManagedClustersApplicationTypesVersion_STATUS populates our ManagedClustersApplicationTypesVersion_Spec from the provided source ManagedClustersApplicationTypesVersion_STATUS
 func (version *ManagedClustersApplicationTypesVersion_Spec) Initialize_From_ManagedClustersApplicationTypesVersion_STATUS(source *ManagedClustersApplicationTypesVersion_STATUS) error {
 
-	// AppPackageUrl
-	version.AppPackageUrl = genruntime.ClonePointerToString(source.AppPackageUrl)
-
 	// Location
 	version.Location = genruntime.ClonePointerToString(source.Location)
 
@@ -531,9 +556,6 @@ func (version *ManagedClustersApplicationTypesVersion_Spec) SetAzureName(azureNa
 }
 
 type ManagedClustersApplicationTypesVersion_STATUS struct {
-	// AppPackageUrl: The URL to the application package
-	AppPackageUrl *string `json:"appPackageUrl,omitempty"`
-
 	// Conditions: The observed state of the resource
 	Conditions []conditions.Condition `json:"conditions,omitempty"`
 
@@ -624,15 +646,6 @@ func (version *ManagedClustersApplicationTypesVersion_STATUS) PopulateFromARM(ow
 		return fmt.Errorf("unexpected type supplied for PopulateFromARM() function. Expected arm.ManagedClustersApplicationTypesVersion_STATUS, got %T", armInput)
 	}
 
-	// Set property "AppPackageUrl":
-	// copying flattened property:
-	if typedInput.Properties != nil {
-		if typedInput.Properties.AppPackageUrl != nil {
-			appPackageUrl := *typedInput.Properties.AppPackageUrl
-			version.AppPackageUrl = &appPackageUrl
-		}
-	}
-
 	// no assignment for property "Conditions"
 
 	// Set property "Id":
@@ -694,9 +707,6 @@ func (version *ManagedClustersApplicationTypesVersion_STATUS) PopulateFromARM(ow
 // AssignProperties_From_ManagedClustersApplicationTypesVersion_STATUS populates our ManagedClustersApplicationTypesVersion_STATUS from the provided source ManagedClustersApplicationTypesVersion_STATUS
 func (version *ManagedClustersApplicationTypesVersion_STATUS) AssignProperties_From_ManagedClustersApplicationTypesVersion_STATUS(source *storage.ManagedClustersApplicationTypesVersion_STATUS) error {
 
-	// AppPackageUrl
-	version.AppPackageUrl = genruntime.ClonePointerToString(source.AppPackageUrl)
-
 	// Conditions
 	version.Conditions = genruntime.CloneSliceOfCondition(source.Conditions)
 
@@ -738,9 +748,6 @@ func (version *ManagedClustersApplicationTypesVersion_STATUS) AssignProperties_F
 func (version *ManagedClustersApplicationTypesVersion_STATUS) AssignProperties_To_ManagedClustersApplicationTypesVersion_STATUS(destination *storage.ManagedClustersApplicationTypesVersion_STATUS) error {
 	// Create a new property bag
 	propertyBag := genruntime.NewPropertyBag()
-
-	// AppPackageUrl
-	destination.AppPackageUrl = genruntime.ClonePointerToString(version.AppPackageUrl)
 
 	// Conditions
 	destination.Conditions = genruntime.CloneSliceOfCondition(version.Conditions)

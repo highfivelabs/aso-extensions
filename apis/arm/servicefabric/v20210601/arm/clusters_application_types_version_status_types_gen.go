@@ -31,8 +31,6 @@ type ClustersApplicationTypesVersion_STATUS struct {
 
 // The properties of the application type version resource.
 type ApplicationTypeVersionResourceProperties_STATUS struct {
-	// AppPackageUrl: The URL to the application package
-	AppPackageUrl        *string           `json:"appPackageUrl,omitempty"`
 	DefaultParameterList map[string]string `json:"defaultParameterList,omitempty"`
 
 	// ProvisioningState: The current deployment or provisioning state, which only appears in the response

@@ -6,13 +6,12 @@ APIVersion: Enum (1 value)
 
 Cluster: Resource
 ├── Owner: resources/vv20191001.ResourceGroup
-├── Spec: Object (33 properties)
+├── Spec: Object (32 properties)
 │   ├── AddOnFeatures: Enum (4 values)[]
 │   │   ├── "BackupRestoreService"
 │   │   ├── "DnsService"
 │   │   ├── "RepairManager"
 │   │   └── "ResourceMonitorService"
-│   ├── AdditionalProperties: map[string]v1.JSON
 │   ├── ApplicationTypeVersionsCleanupPolicy: *Object (1 property)
 │   │   └── MaxUnusedVersionsToKeep: Validated<*int> (1 rule)
 │   │       └── Rule 0: Minimum: 0
@@ -201,13 +200,12 @@ Cluster: Resource
 │   │   ├── "Hierarchical"
 │   │   └── "Parallel"
 │   └── WaveUpgradePaused: *bool
-└── Status: Object (41 properties)
+└── Status: Object (40 properties)
     ├── AddOnFeatures: Enum (4 values)[]
     │   ├── "BackupRestoreService"
     │   ├── "DnsService"
     │   ├── "RepairManager"
     │   └── "ResourceMonitorService"
-    ├── AdditionalProperties: map[string]v1.JSON
     ├── ApplicationTypeVersionsCleanupPolicy: *Object (1 property)
     │   └── MaxUnusedVersionsToKeep: *int
     ├── AvailableClusterVersions: Object (3 properties)[]
@@ -582,8 +580,9 @@ ClustersApplicationType: Resource
 
 ClustersApplicationTypesVersion: Resource
 ├── Owner: ClustersApplicationType
-├── Spec: Object (6 properties)
+├── Spec: Object (7 properties)
 │   ├── AppPackageUrl: *string
+│   ├── AppPackageUrlFromSecret: *genruntime.SecretReference
 │   ├── AzureName: string
 │   ├── Location: *string
 │   ├── OperatorSpec: *Object (2 properties)
@@ -591,8 +590,7 @@ ClustersApplicationTypesVersion: Resource
 │   │   └── SecretExpressions: *core.DestinationExpression[]
 │   ├── Owner: *genruntime.KnownResourceReference
 │   └── Tags: map[string]string
-└── Status: Object (11 properties)
-    ├── AppPackageUrl: *string
+└── Status: Object (10 properties)
     ├── Conditions: conditions.Condition[]
     ├── DefaultParameterList: map[string]string
     ├── Etag: *string

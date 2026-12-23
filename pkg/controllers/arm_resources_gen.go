@@ -1443,7 +1443,25 @@ func getKnownStorageTypes() []*registration.StorageType {
 			},
 		},
 	})
-	result = append(result, &registration.StorageType{Obj: new(compute_v20220301.VirtualMachinesRunCommand)})
+	result = append(result, &registration.StorageType{
+		Obj: new(compute_v20220301.VirtualMachinesRunCommand),
+		Indexes: []registration.Index{
+			{
+				Key:  ".spec.runAsPasswordFromSecret",
+				Func: indexComputeVirtualMachinesRunCommandRunAsPasswordFromSecret,
+			},
+		},
+		Watches: []registration.Watch{
+			{
+				Type: &v1.Secret{},
+				MakeEventHandler: watchSecretsFactory(
+					[]string{
+						".spec.runAsPasswordFromSecret",
+					},
+					&compute_v20220301.VirtualMachinesRunCommandList{}),
+			},
+		},
+	})
 	result = append(result, &registration.StorageType{Obj: new(compute_v20250401.HostGroup)})
 	result = append(result, &registration.StorageType{Obj: new(compute_v20250401.HostGroupsHost)})
 	result = append(result, &registration.StorageType{Obj: new(compute_v20250401.ProximityPlacementGroup)})
@@ -1479,9 +1497,63 @@ func getKnownStorageTypes() []*registration.StorageType {
 	result = append(result, &registration.StorageType{Obj: new(compute_v20260303.GalleriesScript)})
 	result = append(result, &registration.StorageType{Obj: new(compute_v20260303.GalleriesScriptsVersion)})
 	result = append(result, &registration.StorageType{Obj: new(compute_v20260303.Gallery)})
-	result = append(result, &registration.StorageType{Obj: new(compute_v20260401.VirtualMachineScaleSetsVirtualMachinesDiagnosticRunCommand)})
-	result = append(result, &registration.StorageType{Obj: new(compute_v20260401.VirtualMachineScaleSetsVirtualMachinesRunCommand)})
-	result = append(result, &registration.StorageType{Obj: new(compute_v20260401.VirtualMachinesDiagnosticRunCommand)})
+	result = append(result, &registration.StorageType{
+		Obj: new(compute_v20260401.VirtualMachineScaleSetsVirtualMachinesDiagnosticRunCommand),
+		Indexes: []registration.Index{
+			{
+				Key:  ".spec.properties.runAsPasswordFromSecret",
+				Func: indexComputeVirtualMachineScaleSetsVirtualMachinesDiagnosticRunCommandRunAsPasswordFromSecret,
+			},
+		},
+		Watches: []registration.Watch{
+			{
+				Type: &v1.Secret{},
+				MakeEventHandler: watchSecretsFactory(
+					[]string{
+						".spec.properties.runAsPasswordFromSecret",
+					},
+					&compute_v20260401.VirtualMachineScaleSetsVirtualMachinesDiagnosticRunCommandList{}),
+			},
+		},
+	})
+	result = append(result, &registration.StorageType{
+		Obj: new(compute_v20260401.VirtualMachineScaleSetsVirtualMachinesRunCommand),
+		Indexes: []registration.Index{
+			{
+				Key:  ".spec.runAsPasswordFromSecret",
+				Func: indexComputeVirtualMachineScaleSetsVirtualMachinesRunCommandRunAsPasswordFromSecret,
+			},
+		},
+		Watches: []registration.Watch{
+			{
+				Type: &v1.Secret{},
+				MakeEventHandler: watchSecretsFactory(
+					[]string{
+						".spec.runAsPasswordFromSecret",
+					},
+					&compute_v20260401.VirtualMachineScaleSetsVirtualMachinesRunCommandList{}),
+			},
+		},
+	})
+	result = append(result, &registration.StorageType{
+		Obj: new(compute_v20260401.VirtualMachinesDiagnosticRunCommand),
+		Indexes: []registration.Index{
+			{
+				Key:  ".spec.properties.runAsPasswordFromSecret",
+				Func: indexComputeVirtualMachinesDiagnosticRunCommandRunAsPasswordFromSecret,
+			},
+		},
+		Watches: []registration.Watch{
+			{
+				Type: &v1.Secret{},
+				MakeEventHandler: watchSecretsFactory(
+					[]string{
+						".spec.properties.runAsPasswordFromSecret",
+					},
+					&compute_v20260401.VirtualMachinesDiagnosticRunCommandList{}),
+			},
+		},
+	})
 	result = append(result, &registration.StorageType{Obj: new(confidentialledger_v20260223.Ledger)})
 	result = append(result, &registration.StorageType{Obj: new(consumption_v20260601.Budget)})
 	result = append(result, &registration.StorageType{
@@ -4170,7 +4242,25 @@ func getKnownStorageTypes() []*registration.StorageType {
 	result = append(result, &registration.StorageType{Obj: new(servicefabric_v20210601.Cluster)})
 	result = append(result, &registration.StorageType{Obj: new(servicefabric_v20210601.ClustersApplication)})
 	result = append(result, &registration.StorageType{Obj: new(servicefabric_v20210601.ClustersApplicationType)})
-	result = append(result, &registration.StorageType{Obj: new(servicefabric_v20210601.ClustersApplicationTypesVersion)})
+	result = append(result, &registration.StorageType{
+		Obj: new(servicefabric_v20210601.ClustersApplicationTypesVersion),
+		Indexes: []registration.Index{
+			{
+				Key:  ".spec.appPackageUrlFromSecret",
+				Func: indexServicefabricClustersApplicationTypesVersionAppPackageUrlFromSecret,
+			},
+		},
+		Watches: []registration.Watch{
+			{
+				Type: &v1.Secret{},
+				MakeEventHandler: watchSecretsFactory(
+					[]string{
+						".spec.appPackageUrlFromSecret",
+					},
+					&servicefabric_v20210601.ClustersApplicationTypesVersionList{}),
+			},
+		},
+	})
 	result = append(result, &registration.StorageType{Obj: new(servicefabric_v20210601.ClustersApplicationsService)})
 	result = append(result, &registration.StorageType{
 		Obj: new(servicefabricmanagedclusters_v20260201.ManagedCluster),
@@ -4193,7 +4283,25 @@ func getKnownStorageTypes() []*registration.StorageType {
 	})
 	result = append(result, &registration.StorageType{Obj: new(servicefabricmanagedclusters_v20260201.ManagedClustersApplication)})
 	result = append(result, &registration.StorageType{Obj: new(servicefabricmanagedclusters_v20260201.ManagedClustersApplicationType)})
-	result = append(result, &registration.StorageType{Obj: new(servicefabricmanagedclusters_v20260201.ManagedClustersApplicationTypesVersion)})
+	result = append(result, &registration.StorageType{
+		Obj: new(servicefabricmanagedclusters_v20260201.ManagedClustersApplicationTypesVersion),
+		Indexes: []registration.Index{
+			{
+				Key:  ".spec.appPackageUrlFromSecret",
+				Func: indexServicefabricmanagedclustersManagedClustersApplicationTypesVersionAppPackageUrlFromSecret,
+			},
+		},
+		Watches: []registration.Watch{
+			{
+				Type: &v1.Secret{},
+				MakeEventHandler: watchSecretsFactory(
+					[]string{
+						".spec.appPackageUrlFromSecret",
+					},
+					&servicefabricmanagedclusters_v20260201.ManagedClustersApplicationTypesVersionList{}),
+			},
+		},
+	})
 	result = append(result, &registration.StorageType{Obj: new(servicefabricmanagedclusters_v20260201.ManagedClustersApplicationsService)})
 	result = append(result, &registration.StorageType{
 		Obj: new(servicefabricmanagedclusters_v20260201.ManagedClustersNodeType),
@@ -4244,7 +4352,35 @@ func getKnownStorageTypes() []*registration.StorageType {
 	result = append(result, &registration.StorageType{Obj: new(signalrservice_v20240301.WebPubSubReplicasSharedPrivateLinkResource)})
 	result = append(result, &registration.StorageType{Obj: new(signalrservice_v20240301.WebPubSubSharedPrivateLinkResource)})
 	result = append(result, &registration.StorageType{Obj: new(solutions_v20210701.Application)})
-	result = append(result, &registration.StorageType{Obj: new(solutions_v20210701.ApplicationDefinition)})
+	result = append(result, &registration.StorageType{
+		Obj: new(solutions_v20210701.ApplicationDefinition),
+		Indexes: []registration.Index{
+			{
+				Key:  ".spec.artifacts.uriFromSecret",
+				Func: indexSolutionsApplicationDefinitionArtifactsUriFromSecret,
+			},
+			{
+				Key:  ".spec.notificationPolicy.notificationEndpoints.uriFromSecret",
+				Func: indexSolutionsApplicationDefinitionNotificationEndpointsUriFromSecret,
+			},
+			{
+				Key:  ".spec.packageFileUriFromSecret",
+				Func: indexSolutionsApplicationDefinitionPackageFileUriFromSecret,
+			},
+		},
+		Watches: []registration.Watch{
+			{
+				Type: &v1.Secret{},
+				MakeEventHandler: watchSecretsFactory(
+					[]string{
+						".spec.artifacts.uriFromSecret",
+						".spec.notificationPolicy.notificationEndpoints.uriFromSecret",
+						".spec.packageFileUriFromSecret",
+					},
+					&solutions_v20210701.ApplicationDefinitionList{}),
+			},
+		},
+	})
 	result = append(result, &registration.StorageType{Obj: new(solutions_v20210701.JitRequest)})
 	result = append(result, &registration.StorageType{Obj: new(sql_v20250101.InstancePool)})
 	result = append(result, &registration.StorageType{
@@ -10115,6 +10251,60 @@ func indexComputeVirtualMachineAdminPassword(rawObj client.Object) []string {
 	return obj.Spec.OsProfile.AdminPassword.Index()
 }
 
+// indexComputeVirtualMachineScaleSetsVirtualMachinesDiagnosticRunCommandRunAsPasswordFromSecret an index function for compute_v20260401.VirtualMachineScaleSetsVirtualMachinesDiagnosticRunCommand .spec.properties.runAsPasswordFromSecret
+func indexComputeVirtualMachineScaleSetsVirtualMachinesDiagnosticRunCommandRunAsPasswordFromSecret(rawObj client.Object) []string {
+	obj, ok := rawObj.(*compute_v20260401.VirtualMachineScaleSetsVirtualMachinesDiagnosticRunCommand)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.RunAsPasswordFromSecret == nil {
+		return nil
+	}
+	return obj.Spec.Properties.RunAsPasswordFromSecret.Index()
+}
+
+// indexComputeVirtualMachineScaleSetsVirtualMachinesRunCommandRunAsPasswordFromSecret an index function for compute_v20260401.VirtualMachineScaleSetsVirtualMachinesRunCommand .spec.runAsPasswordFromSecret
+func indexComputeVirtualMachineScaleSetsVirtualMachinesRunCommandRunAsPasswordFromSecret(rawObj client.Object) []string {
+	obj, ok := rawObj.(*compute_v20260401.VirtualMachineScaleSetsVirtualMachinesRunCommand)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.RunAsPasswordFromSecret == nil {
+		return nil
+	}
+	return obj.Spec.RunAsPasswordFromSecret.Index()
+}
+
+// indexComputeVirtualMachinesDiagnosticRunCommandRunAsPasswordFromSecret an index function for compute_v20260401.VirtualMachinesDiagnosticRunCommand .spec.properties.runAsPasswordFromSecret
+func indexComputeVirtualMachinesDiagnosticRunCommandRunAsPasswordFromSecret(rawObj client.Object) []string {
+	obj, ok := rawObj.(*compute_v20260401.VirtualMachinesDiagnosticRunCommand)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.RunAsPasswordFromSecret == nil {
+		return nil
+	}
+	return obj.Spec.Properties.RunAsPasswordFromSecret.Index()
+}
+
+// indexComputeVirtualMachinesRunCommandRunAsPasswordFromSecret an index function for compute_v20220301.VirtualMachinesRunCommand .spec.runAsPasswordFromSecret
+func indexComputeVirtualMachinesRunCommandRunAsPasswordFromSecret(rawObj client.Object) []string {
+	obj, ok := rawObj.(*compute_v20220301.VirtualMachinesRunCommand)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.RunAsPasswordFromSecret == nil {
+		return nil
+	}
+	return obj.Spec.RunAsPasswordFromSecret.Index()
+}
+
 // indexContainerinstanceContainerGroupProfileContainersSecureValue an index function for containerinstance_v20260701.ContainerGroupProfile .spec.containers.environmentVariables.secureValue
 func indexContainerinstanceContainerGroupProfileContainersSecureValue(rawObj client.Object) []string {
 	obj, ok := rawObj.(*containerinstance_v20260701.ContainerGroupProfile)
@@ -14393,6 +14583,18 @@ func indexSecurityinsightsSourceControlToken(rawObj client.Object) []string {
 	return obj.Spec.RepositoryAccess.Token.Index()
 }
 
+// indexServicefabricClustersApplicationTypesVersionAppPackageUrlFromSecret an index function for servicefabric_v20210601.ClustersApplicationTypesVersion .spec.appPackageUrlFromSecret
+func indexServicefabricClustersApplicationTypesVersionAppPackageUrlFromSecret(rawObj client.Object) []string {
+	obj, ok := rawObj.(*servicefabric_v20210601.ClustersApplicationTypesVersion)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.AppPackageUrlFromSecret == nil {
+		return nil
+	}
+	return obj.Spec.AppPackageUrlFromSecret.Index()
+}
+
 // indexServicefabricmanagedclustersManagedClusterAdminPassword an index function for servicefabricmanagedclusters_v20260201.ManagedCluster .spec.adminPassword
 func indexServicefabricmanagedclustersManagedClusterAdminPassword(rawObj client.Object) []string {
 	obj, ok := rawObj.(*servicefabricmanagedclusters_v20260201.ManagedCluster)
@@ -14403,6 +14605,18 @@ func indexServicefabricmanagedclustersManagedClusterAdminPassword(rawObj client.
 		return nil
 	}
 	return obj.Spec.AdminPassword.Index()
+}
+
+// indexServicefabricmanagedclustersManagedClustersApplicationTypesVersionAppPackageUrlFromSecret an index function for servicefabricmanagedclusters_v20260201.ManagedClustersApplicationTypesVersion .spec.appPackageUrlFromSecret
+func indexServicefabricmanagedclustersManagedClustersApplicationTypesVersionAppPackageUrlFromSecret(rawObj client.Object) []string {
+	obj, ok := rawObj.(*servicefabricmanagedclusters_v20260201.ManagedClustersApplicationTypesVersion)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.AppPackageUrlFromSecret == nil {
+		return nil
+	}
+	return obj.Spec.AppPackageUrlFromSecret.Index()
 }
 
 // indexServicefabricmanagedclustersManagedClustersNodeTypeProtectedSettings an index function for servicefabricmanagedclusters_v20260201.ManagedClustersNodeType .spec.vmExtensions.protectedSettings
@@ -14431,6 +14645,53 @@ func indexSignalrserviceWebPubSubCustomCertificateKeyVaultBaseUriFromConfig(rawO
 		return nil
 	}
 	return obj.Spec.KeyVaultBaseUriFromConfig.Index()
+}
+
+// indexSolutionsApplicationDefinitionArtifactsUriFromSecret an index function for solutions_v20210701.ApplicationDefinition .spec.artifacts.uriFromSecret
+func indexSolutionsApplicationDefinitionArtifactsUriFromSecret(rawObj client.Object) []string {
+	obj, ok := rawObj.(*solutions_v20210701.ApplicationDefinition)
+	if !ok {
+		return nil
+	}
+	var result []string
+	for _, artifactItem := range obj.Spec.Artifacts {
+		if artifactItem.UriFromSecret == nil {
+			continue
+		}
+		result = append(result, artifactItem.UriFromSecret.Index()...)
+	}
+	return result
+}
+
+// indexSolutionsApplicationDefinitionNotificationEndpointsUriFromSecret an index function for solutions_v20210701.ApplicationDefinition .spec.notificationPolicy.notificationEndpoints.uriFromSecret
+func indexSolutionsApplicationDefinitionNotificationEndpointsUriFromSecret(rawObj client.Object) []string {
+	obj, ok := rawObj.(*solutions_v20210701.ApplicationDefinition)
+	if !ok {
+		return nil
+	}
+	var result []string
+	if obj.Spec.NotificationPolicy == nil {
+		return nil
+	}
+	for _, notificationEndpointItem := range obj.Spec.NotificationPolicy.NotificationEndpoints {
+		if notificationEndpointItem.UriFromSecret == nil {
+			continue
+		}
+		result = append(result, notificationEndpointItem.UriFromSecret.Index()...)
+	}
+	return result
+}
+
+// indexSolutionsApplicationDefinitionPackageFileUriFromSecret an index function for solutions_v20210701.ApplicationDefinition .spec.packageFileUriFromSecret
+func indexSolutionsApplicationDefinitionPackageFileUriFromSecret(rawObj client.Object) []string {
+	obj, ok := rawObj.(*solutions_v20210701.ApplicationDefinition)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.PackageFileUriFromSecret == nil {
+		return nil
+	}
+	return obj.Spec.PackageFileUriFromSecret.Index()
 }
 
 // indexSqlManagedInstancesAdministratorSidFromConfig an index function for sql_v20250101.ManagedInstancesAdministrator .spec.sidFromConfig

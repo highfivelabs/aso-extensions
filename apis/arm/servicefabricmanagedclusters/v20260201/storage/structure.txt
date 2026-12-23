@@ -414,8 +414,9 @@ ManagedClustersApplicationType: Resource
 
 ManagedClustersApplicationTypesVersion: Resource
 ├── Owner: servicefabricmanagedclusters/v20260201.ManagedClustersApplicationType
-├── Spec: Object (8 properties)
+├── Spec: Object (9 properties)
 │   ├── AppPackageUrl: *string
+│   ├── AppPackageUrlFromSecret: *genruntime.SecretReference
 │   ├── AzureName: string
 │   ├── Location: *string
 │   ├── OperatorSpec: *Object (3 properties)
@@ -426,8 +427,7 @@ ManagedClustersApplicationTypesVersion: Resource
 │   ├── Owner: *genruntime.KnownResourceReference
 │   ├── PropertyBag: genruntime.PropertyBag
 │   └── Tags: map[string]string
-└── Status: Object (10 properties)
-    ├── AppPackageUrl: *string
+└── Status: Object (9 properties)
     ├── Conditions: conditions.Condition[]
     ├── Id: *string
     ├── Location: *string

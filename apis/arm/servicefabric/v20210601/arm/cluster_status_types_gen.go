@@ -3,12 +3,8 @@
 // Licensed under the MIT license.
 package arm
 
-import "k8s.io/apiextensions-apiserver/pkg/apis/apiextensions/v1"
-
 // The cluster resource
 type Cluster_STATUS struct {
-	AdditionalProperties map[string]v1.JSON `json:"additionalProperties,omitempty"`
-
 	// Etag: Azure resource etag.
 	Etag *string `json:"etag,omitempty"`
 

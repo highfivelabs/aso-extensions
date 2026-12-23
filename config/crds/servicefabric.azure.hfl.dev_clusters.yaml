@@ -69,10 +69,6 @@ spec:
                   - ResourceMonitorService
                   type: string
                 type: array
-              additionalProperties:
-                additionalProperties:
-                  x-kubernetes-preserve-unknown-fields: true
-                type: object
               applicationTypeVersionsCleanupPolicy:
                 description: 'ApplicationTypeVersionsCleanupPolicy: The policy used
                   to clean up unused versions.'
@@ -940,10 +936,6 @@ spec:
                   description: Available cluster add-on features
                   type: string
                 type: array
-              additionalProperties:
-                additionalProperties:
-                  x-kubernetes-preserve-unknown-fields: true
-                type: object
               applicationTypeVersionsCleanupPolicy:
                 description: 'ApplicationTypeVersionsCleanupPolicy: The policy used
                   to clean up unused versions.'

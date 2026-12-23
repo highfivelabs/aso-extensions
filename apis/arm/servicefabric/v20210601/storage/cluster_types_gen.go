@@ -10,7 +10,6 @@ import (
 	"github.com/Azure/azure-service-operator/v2/pkg/genruntime/core"
 	"github.com/Azure/azure-service-operator/v2/pkg/genruntime/secrets"
 	"github.com/rotisserie/eris"
-	"k8s.io/apiextensions-apiserver/pkg/apis/apiextensions/v1"
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 )
@@ -181,7 +180,6 @@ const APIVersion_Value = APIVersion("2021-06-01")
 // Storage version of v20210601.Cluster_Spec
 type Cluster_Spec struct {
 	AddOnFeatures                        []string                              `json:"addOnFeatures,omitempty"`
-	AdditionalProperties                 map[string]v1.JSON                    `json:"additionalProperties,omitempty"`
 	ApplicationTypeVersionsCleanupPolicy *ApplicationTypeVersionsCleanupPolicy `json:"applicationTypeVersionsCleanupPolicy,omitempty"`
 	AzureActiveDirectory                 *AzureActiveDirectory                 `json:"azureActiveDirectory,omitempty"`
 
@@ -249,7 +247,6 @@ func (cluster *Cluster_Spec) ConvertSpecTo(destination genruntime.ConvertibleSpe
 // The cluster resource
 type Cluster_STATUS struct {
 	AddOnFeatures                        []string                                     `json:"addOnFeatures,omitempty"`
-	AdditionalProperties                 map[string]v1.JSON                           `json:"additionalProperties,omitempty"`
 	ApplicationTypeVersionsCleanupPolicy *ApplicationTypeVersionsCleanupPolicy_STATUS `json:"applicationTypeVersionsCleanupPolicy,omitempty"`
 	AvailableClusterVersions             []ClusterVersionDetails_STATUS               `json:"availableClusterVersions,omitempty"`
 	AzureActiveDirectory                 *AzureActiveDirectory_STATUS                 `json:"azureActiveDirectory,omitempty"`

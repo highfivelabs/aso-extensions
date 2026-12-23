@@ -173,7 +173,8 @@ type ClustersApplicationTypesVersionList struct {
 
 // Storage version of v20210601.ClustersApplicationTypesVersion_Spec
 type ClustersApplicationTypesVersion_Spec struct {
-	AppPackageUrl *string `json:"appPackageUrl,omitempty"`
+	AppPackageUrl           *string                     `json:"appPackageUrl,omitempty" optionalSecretPair:"AppPackageUrl"`
+	AppPackageUrlFromSecret *genruntime.SecretReference `json:"appPackageUrlFromSecret,omitempty" optionalSecretPair:"AppPackageUrl"`
 
 	// AzureName: The name of the resource in Azure. This is often the same as the name of the resource in Kubernetes but it
 	// doesn't have to be.
@@ -213,7 +214,6 @@ func (version *ClustersApplicationTypesVersion_Spec) ConvertSpecTo(destination g
 
 // Storage version of v20210601.ClustersApplicationTypesVersion_STATUS
 type ClustersApplicationTypesVersion_STATUS struct {
-	AppPackageUrl        *string                `json:"appPackageUrl,omitempty"`
 	Conditions           []conditions.Condition `json:"conditions,omitempty"`
 	DefaultParameterList map[string]string      `json:"defaultParameterList,omitempty"`
 	Etag                 *string                `json:"etag,omitempty"`

@@ -6,9 +6,8 @@ APIVersion: Enum (1 value)
 
 Cluster: Resource
 ├── Owner: resources/vv20191001.ResourceGroup
-├── Spec: Object (35 properties)
+├── Spec: Object (34 properties)
 │   ├── AddOnFeatures: string[]
-│   ├── AdditionalProperties: map[string]v1.JSON
 │   ├── ApplicationTypeVersionsCleanupPolicy: *Object (2 properties)
 │   │   ├── MaxUnusedVersionsToKeep: *int
 │   │   └── PropertyBag: genruntime.PropertyBag
@@ -152,9 +151,8 @@ Cluster: Resource
 │   ├── VmImage: *string
 │   ├── VmssZonalUpgradeMode: *string
 │   └── WaveUpgradePaused: *bool
-└── Status: Object (42 properties)
+└── Status: Object (41 properties)
     ├── AddOnFeatures: string[]
-    ├── AdditionalProperties: map[string]v1.JSON
     ├── ApplicationTypeVersionsCleanupPolicy: *Object (2 properties)
     │   ├── MaxUnusedVersionsToKeep: *int
     │   └── PropertyBag: genruntime.PropertyBag
@@ -483,8 +481,9 @@ ClustersApplicationType: Resource
 
 ClustersApplicationTypesVersion: Resource
 ├── Owner: servicefabric/v20210601.ClustersApplicationType
-├── Spec: Object (8 properties)
+├── Spec: Object (9 properties)
 │   ├── AppPackageUrl: *string
+│   ├── AppPackageUrlFromSecret: *genruntime.SecretReference
 │   ├── AzureName: string
 │   ├── Location: *string
 │   ├── OperatorSpec: *Object (3 properties)
@@ -495,8 +494,7 @@ ClustersApplicationTypesVersion: Resource
 │   ├── Owner: *genruntime.KnownResourceReference
 │   ├── PropertyBag: genruntime.PropertyBag
 │   └── Tags: map[string]string
-└── Status: Object (12 properties)
-    ├── AppPackageUrl: *string
+└── Status: Object (11 properties)
     ├── Conditions: conditions.Condition[]
     ├── DefaultParameterList: map[string]string
     ├── Etag: *string

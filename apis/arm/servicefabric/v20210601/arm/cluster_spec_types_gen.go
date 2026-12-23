@@ -3,14 +3,9 @@
 // Licensed under the MIT license.
 package arm
 
-import (
-	"github.com/Azure/azure-service-operator/v2/pkg/genruntime"
-	"k8s.io/apiextensions-apiserver/pkg/apis/apiextensions/v1"
-)
+import "github.com/Azure/azure-service-operator/v2/pkg/genruntime"
 
 type Cluster_Spec struct {
-	AdditionalProperties map[string]v1.JSON `json:"additionalProperties,omitempty"`
-
 	// Location: Azure resource location.
 	Location *string `json:"location,omitempty"`
 	Name     string  `json:"name,omitempty"`

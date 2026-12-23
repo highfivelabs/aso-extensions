@@ -512,8 +512,9 @@ ManagedClustersApplicationType: Resource
 
 ManagedClustersApplicationTypesVersion: Resource
 ├── Owner: ManagedClustersApplicationType
-├── Spec: Object (6 properties)
+├── Spec: Object (7 properties)
 │   ├── AppPackageUrl: *string
+│   ├── AppPackageUrlFromSecret: *genruntime.SecretReference
 │   ├── AzureName: string
 │   ├── Location: *string
 │   ├── OperatorSpec: *Object (2 properties)
@@ -521,8 +522,7 @@ ManagedClustersApplicationTypesVersion: Resource
 │   │   └── SecretExpressions: *core.DestinationExpression[]
 │   ├── Owner: *genruntime.KnownResourceReference
 │   └── Tags: map[string]string
-└── Status: Object (9 properties)
-    ├── AppPackageUrl: *string
+└── Status: Object (8 properties)
     ├── Conditions: conditions.Condition[]
     ├── Id: *string
     ├── Location: *string

@@ -322,15 +322,14 @@ func ClustersApplicationTypesVersion_STATUSGenerator() *rapid.Generator[Clusters
 		return clustersApplicationTypesVersion_STATUSGenerator
 	}
 
-	ptrString := rapid.Ptr(rapid.String(), true)
 	mapOfStringToString := rapid.MapOf(
 		rapid.String(),
 		rapid.String())
+	ptrString := rapid.Ptr(rapid.String(), true)
 	systemData := rapid.Ptr(SystemData_STATUSGenerator(), true)
 
 	clustersApplicationTypesVersion_STATUSGenerator = rapid.Custom(func(t *rapid.T) ClustersApplicationTypesVersion_STATUS {
 		var result ClustersApplicationTypesVersion_STATUS
-		result.AppPackageUrl = ptrString.Draw(t, "AppPackageUrl")
 		result.DefaultParameterList = mapOfStringToString.Draw(t, "DefaultParameterList")
 		result.Etag = ptrString.Draw(t, "Etag")
 		result.Id = ptrString.Draw(t, "Id")

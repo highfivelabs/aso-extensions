@@ -37,5 +37,5 @@ func (version *ClustersApplicationTypesVersion_Spec) GetType() string {
 // The properties of the application type version resource.
 type ApplicationTypeVersionResourceProperties struct {
 	// AppPackageUrl: The URL to the application package
-	AppPackageUrl *string `json:"appPackageUrl,omitempty"`
+	AppPackageUrl *string `json:"appPackageUrl,omitempty" optionalSecretPair:"AppPackageUrl"`
 }

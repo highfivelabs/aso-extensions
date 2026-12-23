@@ -330,7 +330,6 @@ func ManagedClustersApplicationTypesVersion_STATUSGenerator() *rapid.Generator[M
 
 	managedClustersApplicationTypesVersion_STATUSGenerator = rapid.Custom(func(t *rapid.T) ManagedClustersApplicationTypesVersion_STATUS {
 		var result ManagedClustersApplicationTypesVersion_STATUS
-		result.AppPackageUrl = ptrString.Draw(t, "AppPackageUrl")
 		result.Id = ptrString.Draw(t, "Id")
 		result.Location = ptrString.Draw(t, "Location")
 		result.Name = ptrString.Draw(t, "Name")

@@ -13,7 +13,6 @@ import (
 	arm "github.com/highfivelabs/aso-extensions/apis/arm/servicefabric/v20210601/arm"
 	storage "github.com/highfivelabs/aso-extensions/apis/arm/servicefabric/v20210601/storage"
 	"github.com/rotisserie/eris"
-	"k8s.io/apiextensions-apiserver/pkg/apis/apiextensions/v1"
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 	"sigs.k8s.io/controller-runtime/pkg/conversion"
@@ -259,8 +258,7 @@ const APIVersion_Value = APIVersion("2021-06-01")
 
 type Cluster_Spec struct {
 	// AddOnFeatures: The list of add-on features to enable in the cluster.
-	AddOnFeatures        []AddOnFeatures    `json:"addOnFeatures,omitempty"`
-	AdditionalProperties map[string]v1.JSON `json:"additionalProperties,omitempty"`
+	AddOnFeatures []AddOnFeatures `json:"addOnFeatures,omitempty"`
 
 	// ApplicationTypeVersionsCleanupPolicy: The policy used to clean up unused versions.
 	ApplicationTypeVersionsCleanupPolicy *ApplicationTypeVersionsCleanupPolicy `json:"applicationTypeVersionsCleanupPolicy,omitempty"`
@@ -391,14 +389,6 @@ func (cluster *Cluster_Spec) ConvertToARM(resolved genruntime.ConvertToARMResolv
 		return nil, nil
 	}
 	result := &arm.Cluster_Spec{}
-
-	// Set property "AdditionalProperties":
-	if cluster.AdditionalProperties != nil {
-		result.AdditionalProperties = make(map[string]v1.JSON, len(cluster.AdditionalProperties))
-		for key, value := range cluster.AdditionalProperties {
-			result.AdditionalProperties[key] = *value.DeepCopy()
-		}
-	}
 
 	// Set property "Location":
 	if cluster.Location != nil {
@@ -635,14 +625,6 @@ func (cluster *Cluster_Spec) PopulateFromARM(owner genruntime.ArbitraryOwnerRefe
 			var temp string
 			temp = string(item)
 			cluster.AddOnFeatures = append(cluster.AddOnFeatures, AddOnFeatures(temp))
-		}
-	}
-
-	// Set property "AdditionalProperties":
-	if typedInput.AdditionalProperties != nil {
-		cluster.AdditionalProperties = make(map[string]v1.JSON, len(typedInput.AdditionalProperties))
-		for key, value := range typedInput.AdditionalProperties {
-			cluster.AdditionalProperties[key] = *value.DeepCopy()
 		}
 	}
 
@@ -1043,17 +1025,6 @@ func (cluster *Cluster_Spec) AssignProperties_From_Cluster_Spec(source *storage.
 		cluster.AddOnFeatures = nil
 	}
 
-	// AdditionalProperties
-	if source.AdditionalProperties != nil {
-		additionalPropertyMap := make(map[string]v1.JSON, len(source.AdditionalProperties))
-		for additionalPropertyKey, additionalPropertyValue := range source.AdditionalProperties {
-			additionalPropertyMap[additionalPropertyKey] = *additionalPropertyValue.DeepCopy()
-		}
-		cluster.AdditionalProperties = additionalPropertyMap
-	} else {
-		cluster.AdditionalProperties = nil
-	}
-
 	// ApplicationTypeVersionsCleanupPolicy
 	if source.ApplicationTypeVersionsCleanupPolicy != nil {
 		var applicationTypeVersionsCleanupPolicy ApplicationTypeVersionsCleanupPolicy
@@ -1361,17 +1332,6 @@ func (cluster *Cluster_Spec) AssignProperties_To_Cluster_Spec(destination *stora
 		destination.AddOnFeatures = addOnFeatureList
 	} else {
 		destination.AddOnFeatures = nil
-	}
-
-	// AdditionalProperties
-	if cluster.AdditionalProperties != nil {
-		additionalPropertyMap := make(map[string]v1.JSON, len(cluster.AdditionalProperties))
-		for additionalPropertyKey, additionalPropertyValue := range cluster.AdditionalProperties {
-			additionalPropertyMap[additionalPropertyKey] = *additionalPropertyValue.DeepCopy()
-		}
-		destination.AdditionalProperties = additionalPropertyMap
-	} else {
-		destination.AdditionalProperties = nil
 	}
 
 	// ApplicationTypeVersionsCleanupPolicy
@@ -1687,17 +1647,6 @@ func (cluster *Cluster_Spec) Initialize_From_Cluster_STATUS(source *Cluster_STAT
 		cluster.AddOnFeatures = nil
 	}
 
-	// AdditionalProperties
-	if source.AdditionalProperties != nil {
-		additionalPropertyMap := make(map[string]v1.JSON, len(source.AdditionalProperties))
-		for additionalPropertyKey, additionalPropertyValue := range source.AdditionalProperties {
-			additionalPropertyMap[additionalPropertyKey] = *additionalPropertyValue.DeepCopy()
-		}
-		cluster.AdditionalProperties = additionalPropertyMap
-	} else {
-		cluster.AdditionalProperties = nil
-	}
-
 	// ApplicationTypeVersionsCleanupPolicy
 	if source.ApplicationTypeVersionsCleanupPolicy != nil {
 		var applicationTypeVersionsCleanupPolicy ApplicationTypeVersionsCleanupPolicy
@@ -1974,8 +1923,7 @@ func (cluster *Cluster_Spec) SetAzureName(azureName string) { cluster.AzureName 
 // The cluster resource
 type Cluster_STATUS struct {
 	// AddOnFeatures: The list of add-on features to enable in the cluster.
-	AddOnFeatures        []AddOnFeatures_STATUS `json:"addOnFeatures,omitempty"`
-	AdditionalProperties map[string]v1.JSON     `json:"additionalProperties,omitempty"`
+	AddOnFeatures []AddOnFeatures_STATUS `json:"addOnFeatures,omitempty"`
 
 	// ApplicationTypeVersionsCleanupPolicy: The policy used to clean up unused versions.
 	ApplicationTypeVersionsCleanupPolicy *ApplicationTypeVersionsCleanupPolicy_STATUS `json:"applicationTypeVersionsCleanupPolicy,omitempty"`
@@ -2201,14 +2149,6 @@ func (cluster *Cluster_STATUS) PopulateFromARM(owner genruntime.ArbitraryOwnerRe
 			var temp string
 			temp = string(item)
 			cluster.AddOnFeatures = append(cluster.AddOnFeatures, AddOnFeatures_STATUS(temp))
-		}
-	}
-
-	// Set property "AdditionalProperties":
-	if typedInput.AdditionalProperties != nil {
-		cluster.AdditionalProperties = make(map[string]v1.JSON, len(typedInput.AdditionalProperties))
-		for key, value := range typedInput.AdditionalProperties {
-			cluster.AdditionalProperties[key] = *value.DeepCopy()
 		}
 	}
 
@@ -2638,17 +2578,6 @@ func (cluster *Cluster_STATUS) AssignProperties_From_Cluster_STATUS(source *stor
 		cluster.AddOnFeatures = nil
 	}
 
-	// AdditionalProperties
-	if source.AdditionalProperties != nil {
-		additionalPropertyMap := make(map[string]v1.JSON, len(source.AdditionalProperties))
-		for additionalPropertyKey, additionalPropertyValue := range source.AdditionalProperties {
-			additionalPropertyMap[additionalPropertyKey] = *additionalPropertyValue.DeepCopy()
-		}
-		cluster.AdditionalProperties = additionalPropertyMap
-	} else {
-		cluster.AdditionalProperties = nil
-	}
-
 	// ApplicationTypeVersionsCleanupPolicy
 	if source.ApplicationTypeVersionsCleanupPolicy != nil {
 		var applicationTypeVersionsCleanupPolicy ApplicationTypeVersionsCleanupPolicy_STATUS
@@ -3000,17 +2929,6 @@ func (cluster *Cluster_STATUS) AssignProperties_To_Cluster_STATUS(destination *s
 		destination.AddOnFeatures = addOnFeatureList
 	} else {
 		destination.AddOnFeatures = nil
-	}
-
-	// AdditionalProperties
-	if cluster.AdditionalProperties != nil {
-		additionalPropertyMap := make(map[string]v1.JSON, len(cluster.AdditionalProperties))
-		for additionalPropertyKey, additionalPropertyValue := range cluster.AdditionalProperties {
-			additionalPropertyMap[additionalPropertyKey] = *additionalPropertyValue.DeepCopy()
-		}
-		destination.AdditionalProperties = additionalPropertyMap
-	} else {
-		destination.AdditionalProperties = nil
 	}
 
 	// ApplicationTypeVersionsCleanupPolicy

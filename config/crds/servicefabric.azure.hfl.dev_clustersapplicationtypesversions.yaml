@@ -60,6 +60,22 @@ spec:
               appPackageUrl:
                 description: 'AppPackageUrl: The URL to the application package'
                 type: string
+              appPackageUrlFromSecret:
+                description: 'AppPackageUrlFromSecret: The URL to the application
+                  package'
+                properties:
+                  key:
+                    description: Key is the key in the Kubernetes secret being referenced
+                    type: string
+                  name:
+                    description: |-
+                      Name is the name of the Kubernetes secret being referenced.
+                      The secret must be in the same namespace as the resource
+                    type: string
+                required:
+                - key
+                - name
+                type: object
               azureName:
                 description: |-
                   AzureName: The name of the resource in Azure. This is often the same as the name of the resource in Kubernetes but it
@@ -183,14 +199,10 @@ spec:
                 description: 'Tags: Azure resource tags.'
                 type: object
             required:
-            - appPackageUrl
             - owner
             type: object
           status:
             properties:
-              appPackageUrl:
-                description: 'AppPackageUrl: The URL to the application package'
-                type: string
               conditions:
                 description: 'Conditions: The observed state of the resource'
                 items:

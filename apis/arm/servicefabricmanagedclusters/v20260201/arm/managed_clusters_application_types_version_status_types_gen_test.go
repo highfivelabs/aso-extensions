@@ -59,12 +59,11 @@ func ApplicationTypeVersionResourceProperties_STATUSGenerator() *rapid.Generator
 		return applicationTypeVersionResourceProperties_STATUSGenerator
 	}
 
-	ptrString := rapid.Ptr(rapid.String(), true)
+	provisioningState := rapid.Ptr(rapid.String(), true)
 
 	applicationTypeVersionResourceProperties_STATUSGenerator = rapid.Custom(func(t *rapid.T) ApplicationTypeVersionResourceProperties_STATUS {
 		var result ApplicationTypeVersionResourceProperties_STATUS
-		result.AppPackageUrl = ptrString.Draw(t, "AppPackageUrl")
-		result.ProvisioningState = ptrString.Draw(t, "ProvisioningState")
+		result.ProvisioningState = provisioningState.Draw(t, "ProvisioningState")
 		return result
 	})
 
