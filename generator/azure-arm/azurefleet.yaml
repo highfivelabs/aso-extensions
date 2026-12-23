@@ -46,6 +46,12 @@ typeTransformers:
     property: Content
     remove: true
     because: a credential; not shown in the status
+  - group: azurefleet
+    version: v20260801
+    name: LocationProfile_STATUS
+    property: VirtualMachineProfileOverride
+    remove: true
+    because: a second copy of the whole machine profile makes the CRD too large for kubectl apply (262144 bytes); the spec has it
 groupModelConfiguration:
   2026-08-01:
     Fleet:

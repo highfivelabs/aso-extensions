@@ -600,11 +600,6 @@ var localStorageDiskType_STATUS_Values = map[string]LocalStorageDiskType_STATUS{
 type LocationProfile_STATUS struct {
 	// Location: The ARM location name of the additional region. If LocationProfile is specified, then location is required.
 	Location *string `json:"location,omitempty"`
-
-	// VirtualMachineProfileOverride: An override for computeProfile.baseVirtualMachineProfile specific to this region.
-	// This override is merged with the base virtual machine profile to define the final virtual machine profile for the
-	// resources deployed in this location.
-	VirtualMachineProfileOverride *BaseVirtualMachineProfile_STATUS `json:"virtualMachineProfileOverride,omitempty"`
 }
 
 // Regular VM Allocation strategy types for Compute Fleet
