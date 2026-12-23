@@ -38,7 +38,7 @@ groupModelConfiguration:
     Communities_TransitHub:
       $exportAs: CommunitiesTransitHub
       $supportedFrom: v0.1.0
-    VirtualEnclave:
+    VirtualEnclafe: # the generator's singular of virtualEnclaves
       $exportAs: VirtualEnclave
       $supportedFrom: v0.1.0
     VirtualEnclaves_EnclaveEndpoint:
