@@ -52,14 +52,6 @@ typeTransformers:
     property: VirtualMachineProfileOverride
     remove: true
     because: a second copy of the whole machine profile makes the CRD too large for kubectl apply (262144 bytes); the spec has it
-  - group: azurefleet
-    version: v20260801
-    name: VMAttributeMinMaxDouble
-    property: Min;Max
-    target:
-      name: float
-      optional: true
-    because: a memory or bandwidth limit may be a fraction (3.5 GiB); the generator makes it a whole number because its bound is one
 groupModelConfiguration:
   2026-08-01:
     Fleet:

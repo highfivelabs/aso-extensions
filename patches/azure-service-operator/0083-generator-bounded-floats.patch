@@ -1,0 +1,79 @@
+diff --git a/v2/tools/generator/internal/codegen/pipeline/transform_validated_floats.go b/v2/tools/generator/internal/codegen/pipeline/transform_validated_floats.go
+index 85d3185..6bfa3eb 100644
+--- a/v2/tools/generator/internal/codegen/pipeline/transform_validated_floats.go
++++ b/v2/tools/generator/internal/codegen/pipeline/transform_validated_floats.go
+@@ -47,7 +47,12 @@ func getFloatTransformations(definitions astmodel.TypeDefinitionSet) (astmodel.T
+ }
+ 
+ func visitValidatedType(this *astmodel.TypeVisitor[any], validated *astmodel.ValidatedType, ctx any) (astmodel.Type, error) {
+-	return astmodel.IdentityVisitOfValidatedType(this, validated, true) // Pass ctx so that transformFloatToInt can use it
++	// Modified by High Five Labs: only a number that is a multiple of a whole number is whole. Bounds such as
++	// 0 and 100 say nothing about its fraction, and controller-gen v0.19.0 takes them on a float.
++	numbers, ok := validated.Validations().(astmodel.NumberValidations)
++	var whole any = ok && numbers.MultipleOf != nil
++
++	return astmodel.IdentityVisitOfValidatedType(this, validated, whole) // Pass ctx so that transformFloatToInt can use it
+ }
+ 
+ // transformFloatToInt transforms all the validated FloatTypes to IntegerTypes
+diff --git a/v2/tools/generator/internal/codegen/pipeline/transform_validated_floats_test.go b/v2/tools/generator/internal/codegen/pipeline/transform_validated_floats_test.go
+new file mode 100644
+index 0000000..09825e3
+--- /dev/null
++++ b/v2/tools/generator/internal/codegen/pipeline/transform_validated_floats_test.go
+@@ -0,0 +1,55 @@
++/*
++ * Copyright (c) Microsoft Corporation.
++ * Licensed under the MIT license.
++ */
++
++package pipeline
++
++import (
++	"math/big"
++	"testing"
++
++	. "github.com/onsi/gomega"
++
++	"github.com/Azure/azure-service-operator/v2/tools/generator/internal/astmodel"
++	"github.com/Azure/azure-service-operator/v2/tools/generator/internal/test"
++)
++
++// Modified by High Five Labs: a bounded number keeps its fraction; a multiple of a whole number is whole.
++func Test_TransformValidatedFloats_KeepsFractions(t *testing.T) {
++	t.Parallel()
++
++	cases := map[string]struct {
++		validations astmodel.NumberValidations
++		expected    astmodel.Type
++	}{
++		"bounds":            {astmodel.NumberValidations{Minimum: big.NewRat(0, 1), Maximum: big.NewRat(100, 1)}, astmodel.FloatType},
++		"multiple of whole": {astmodel.NumberValidations{Minimum: big.NewRat(0, 1), MultipleOf: big.NewRat(1, 1)}, astmodel.IntType},
++	}
++
++	for name, c := range cases {
++		t.Run(name, func(t *testing.T) {
++			t.Parallel()
++			g := NewGomegaWithT(t)
++
++			rate := astmodel.NewPropertyDefinition("Rate", "rate", astmodel.NewValidatedType(astmodel.FloatType, c.validations))
++			spec := test.CreateSpec(test.Pkg2020, "Person", rate)
++			status := test.CreateStatus(test.Pkg2020, "Person")
++			resource := test.CreateResource(test.Pkg2020, "Person", spec, status)
++
++			state := NewState(astmodel.MakeTypeDefinitionSetFromDefinitions(resource, spec, status))
++			result, err := RunTestPipeline(state, RemoveStatusValidations(), TransformValidatedFloats())
++			g.Expect(err).To(BeNil())
++
++			transformed := result.Definitions()[spec.Name()]
++			object, ok := astmodel.AsObjectType(transformed.Type())
++			g.Expect(ok).To(BeTrue())
++			property, ok := object.Property("Rate")
++			g.Expect(ok).To(BeTrue())
++			validated, ok := property.PropertyType().(*astmodel.ValidatedType)
++			g.Expect(ok).To(BeTrue())
++			g.Expect(validated.ElementType()).To(Equal(c.expected))
++			g.Expect(validated.Validations().Equals(c.validations)).To(BeTrue())
++		})
++	}
++}
