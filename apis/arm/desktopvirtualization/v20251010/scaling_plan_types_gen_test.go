@@ -643,7 +643,6 @@ func ScalingPlan_SpecGenerator() *rapid.Generator[ScalingPlan_Spec] {
 	kind := rapid.Ptr(rapid.String(), true)
 	operatorSpec := rapid.Ptr(ScalingPlanOperatorSpecGenerator(), true)
 	plan := rapid.Ptr(PlanGenerator(), true)
-	schedules := rapid.SliceOf(ScalingScheduleGenerator())
 	sku := rapid.Ptr(SkuGenerator(), true)
 	tags := rapid.MapOf(
 		rapid.String(),
@@ -663,7 +662,6 @@ func ScalingPlan_SpecGenerator() *rapid.Generator[ScalingPlan_Spec] {
 		result.ManagedBy = ptrString.Draw(t, "ManagedBy")
 		result.OperatorSpec = operatorSpec.Draw(t, "OperatorSpec")
 		result.Plan = plan.Draw(t, "Plan")
-		result.Schedules = schedules.Draw(t, "Schedules")
 		result.Sku = sku.Draw(t, "Sku")
 		result.Tags = tags.Draw(t, "Tags")
 		result.TimeZone = ptrString.Draw(t, "TimeZone")
@@ -671,127 +669,6 @@ func ScalingPlan_SpecGenerator() *rapid.Generator[ScalingPlan_Spec] {
 	})
 
 	return scalingPlan_SpecGenerator
-}
-
-// Test_ScalingSchedule_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of ScalingSchedule can be assigned to storage and back losslessly
-func Test_ScalingSchedule_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
-	t.Parallel()
-
-	if testing.Short() {
-		return
-	}
-
-	rapid.Check(t, func(t *rapid.T) {
-		subject := ScalingScheduleGenerator().Draw(t, "subject")
-		// Copy subject to make sure assignment doesn't modify it
-		copied := subject.DeepCopy()
-
-		// Use AssignPropertiesTo() for the first stage of conversion
-		var other storage.ScalingSchedule
-		err := copied.AssignProperties_To_ScalingSchedule(&other)
-		if err != nil {
-			t.Fatal("AssignPropertiesTo: " + err.Error())
-		}
-
-		// Use AssignPropertiesFrom() to convert back to our original type
-		var actual ScalingSchedule
-		err = actual.AssignProperties_From_ScalingSchedule(&other)
-		if err != nil {
-			t.Fatal("AssignPropertiesFrom: " + err.Error())
-		}
-
-		// Check for a match
-		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-		if !match {
-			actualFmt := pretty.Sprint(actual)
-			subjectFmt := pretty.Sprint(subject)
-			result := diff.Diff(subjectFmt, actualFmt)
-			t.Error(result)
-		}
-	})
-}
-
-func Test_ScalingSchedule_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
-	t.Parallel()
-
-	if testing.Short() {
-		return
-	}
-
-	rapid.Check(t, RunJSONSerializationTestForScalingSchedule)
-}
-
-// RunJSONSerializationTestForScalingSchedule runs a test to see if a specific instance of ScalingSchedule round trips to JSON and back losslessly
-func RunJSONSerializationTestForScalingSchedule(t *rapid.T) {
-	subject := ScalingScheduleGenerator().Draw(t, "subject")
-	// Serialize to JSON
-	bin, err := json.Marshal(subject)
-	if err != nil {
-		t.Fatal(err)
-	}
-
-	// Deserialize back into memory
-	var actual ScalingSchedule
-	err = json.Unmarshal(bin, &actual)
-	if err != nil {
-		t.Fatal(err)
-	}
-
-	// Check for outcome
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		t.Error(result)
-	}
-}
-
-// Generator of ScalingSchedule instances for property testing - lazily instantiated by ScalingScheduleGenerator()
-var scalingScheduleGenerator *rapid.Generator[ScalingSchedule]
-
-// ScalingScheduleGenerator returns a generator of ScalingSchedule instances for property testing.
-func ScalingScheduleGenerator() *rapid.Generator[ScalingSchedule] {
-	if scalingScheduleGenerator != nil {
-		return scalingScheduleGenerator
-	}
-
-	ptrString := rapid.Ptr(rapid.String(), true)
-	ptrTime := rapid.Ptr(TimeGenerator(), true)
-	ptrInt := rapid.Ptr(rapid.Int(), true)
-	daysOfWeek := rapid.SliceOf(rapid.SampledFrom([]ScalingSchedule_DaysOfWeek{ScalingSchedule_DaysOfWeek_Friday, ScalingSchedule_DaysOfWeek_Monday, ScalingSchedule_DaysOfWeek_Saturday, ScalingSchedule_DaysOfWeek_Sunday, ScalingSchedule_DaysOfWeek_Thursday, ScalingSchedule_DaysOfWeek_Tuesday, ScalingSchedule_DaysOfWeek_Wednesday}))
-	offPeakLoadBalancingAlgorithm := rapid.Ptr(rapid.SampledFrom([]ScalingSchedule_OffPeakLoadBalancingAlgorithm{ScalingSchedule_OffPeakLoadBalancingAlgorithm_BreadthFirst, ScalingSchedule_OffPeakLoadBalancingAlgorithm_DepthFirst}), true)
-	peakLoadBalancingAlgorithm := rapid.Ptr(rapid.SampledFrom([]ScalingSchedule_PeakLoadBalancingAlgorithm{ScalingSchedule_PeakLoadBalancingAlgorithm_BreadthFirst, ScalingSchedule_PeakLoadBalancingAlgorithm_DepthFirst}), true)
-	rampDownForceLogoffUsers := rapid.Ptr(rapid.Bool(), true)
-	rampDownLoadBalancingAlgorithm := rapid.Ptr(rapid.SampledFrom([]ScalingSchedule_RampDownLoadBalancingAlgorithm{ScalingSchedule_RampDownLoadBalancingAlgorithm_BreadthFirst, ScalingSchedule_RampDownLoadBalancingAlgorithm_DepthFirst}), true)
-	rampDownStopHostsWhen := rapid.Ptr(rapid.SampledFrom([]ScalingSchedule_RampDownStopHostsWhen{ScalingSchedule_RampDownStopHostsWhen_ZeroActiveSessions, ScalingSchedule_RampDownStopHostsWhen_ZeroSessions}), true)
-	rampDownWaitTimeMinutes := rapid.Ptr(rapid.Int(), true)
-	rampUpLoadBalancingAlgorithm := rapid.Ptr(rapid.SampledFrom([]ScalingSchedule_RampUpLoadBalancingAlgorithm{ScalingSchedule_RampUpLoadBalancingAlgorithm_BreadthFirst, ScalingSchedule_RampUpLoadBalancingAlgorithm_DepthFirst}), true)
-
-	scalingScheduleGenerator = rapid.Custom(func(t *rapid.T) ScalingSchedule {
-		var result ScalingSchedule
-		result.DaysOfWeek = daysOfWeek.Draw(t, "DaysOfWeek")
-		result.Name = ptrString.Draw(t, "Name")
-		result.OffPeakLoadBalancingAlgorithm = offPeakLoadBalancingAlgorithm.Draw(t, "OffPeakLoadBalancingAlgorithm")
-		result.OffPeakStartTime = ptrTime.Draw(t, "OffPeakStartTime")
-		result.PeakLoadBalancingAlgorithm = peakLoadBalancingAlgorithm.Draw(t, "PeakLoadBalancingAlgorithm")
-		result.PeakStartTime = ptrTime.Draw(t, "PeakStartTime")
-		result.RampDownCapacityThresholdPct = ptrInt.Draw(t, "RampDownCapacityThresholdPct")
-		result.RampDownForceLogoffUsers = rampDownForceLogoffUsers.Draw(t, "RampDownForceLogoffUsers")
-		result.RampDownLoadBalancingAlgorithm = rampDownLoadBalancingAlgorithm.Draw(t, "RampDownLoadBalancingAlgorithm")
-		result.RampDownMinimumHostsPct = ptrInt.Draw(t, "RampDownMinimumHostsPct")
-		result.RampDownNotificationMessage = ptrString.Draw(t, "RampDownNotificationMessage")
-		result.RampDownStartTime = ptrTime.Draw(t, "RampDownStartTime")
-		result.RampDownStopHostsWhen = rampDownStopHostsWhen.Draw(t, "RampDownStopHostsWhen")
-		result.RampDownWaitTimeMinutes = rampDownWaitTimeMinutes.Draw(t, "RampDownWaitTimeMinutes")
-		result.RampUpCapacityThresholdPct = ptrInt.Draw(t, "RampUpCapacityThresholdPct")
-		result.RampUpLoadBalancingAlgorithm = rampUpLoadBalancingAlgorithm.Draw(t, "RampUpLoadBalancingAlgorithm")
-		result.RampUpMinimumHostsPct = ptrInt.Draw(t, "RampUpMinimumHostsPct")
-		result.RampUpStartTime = ptrTime.Draw(t, "RampUpStartTime")
-		return result
-	})
-
-	return scalingScheduleGenerator
 }
 
 // Test_ScalingSchedule_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of ScalingSchedule_STATUS can be assigned to storage and back losslessly

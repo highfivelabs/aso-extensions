@@ -624,7 +624,7 @@ HostPoolsPrivateEndpointConnection: Resource
 
 ScalingPlan: Resource
 ├── Owner: resources/vv20191001.ResourceGroup
-├── Spec: Object (17 properties)
+├── Spec: Object (16 properties)
 │   ├── AzureName: Validated<string> (3 rules)
 │   │   ├── Rule 0: MaxLength: 64
 │   │   ├── Rule 1: MinLength: 3
@@ -655,74 +655,6 @@ ScalingPlan: Resource
 │   │   ├── PromotionCode: *string
 │   │   ├── Publisher: *string
 │   │   └── Version: *string
-│   ├── Schedules: Object (18 properties)[]
-│   │   ├── DaysOfWeek: Enum (7 values)[]
-│   │   │   ├── "Friday"
-│   │   │   ├── "Monday"
-│   │   │   ├── "Saturday"
-│   │   │   ├── "Sunday"
-│   │   │   ├── "Thursday"
-│   │   │   ├── "Tuesday"
-│   │   │   └── "Wednesday"
-│   │   ├── Name: *string
-│   │   ├── OffPeakLoadBalancingAlgorithm: *Enum (2 values)
-│   │   │   ├── "BreadthFirst"
-│   │   │   └── "DepthFirst"
-│   │   ├── OffPeakStartTime: *Object (2 properties)
-│   │   │   ├── Hour: Validated<*int> (2 rules)
-│   │   │   │   ├── Rule 0: Maximum: 23
-│   │   │   │   └── Rule 1: Minimum: 0
-│   │   │   └── Minute: Validated<*int> (2 rules)
-│   │   │       ├── Rule 0: Maximum: 59
-│   │   │       └── Rule 1: Minimum: 0
-│   │   ├── PeakLoadBalancingAlgorithm: *Enum (2 values)
-│   │   │   ├── "BreadthFirst"
-│   │   │   └── "DepthFirst"
-│   │   ├── PeakStartTime: *Object (2 properties)
-│   │   │   ├── Hour: Validated<*int> (2 rules)
-│   │   │   │   ├── Rule 0: Maximum: 23
-│   │   │   │   └── Rule 1: Minimum: 0
-│   │   │   └── Minute: Validated<*int> (2 rules)
-│   │   │       ├── Rule 0: Maximum: 59
-│   │   │       └── Rule 1: Minimum: 0
-│   │   ├── RampDownCapacityThresholdPct: Validated<*int> (2 rules)
-│   │   │   ├── Rule 0: Maximum: 100
-│   │   │   └── Rule 1: Minimum: 1
-│   │   ├── RampDownForceLogoffUsers: *bool
-│   │   ├── RampDownLoadBalancingAlgorithm: *Enum (2 values)
-│   │   │   ├── "BreadthFirst"
-│   │   │   └── "DepthFirst"
-│   │   ├── RampDownMinimumHostsPct: Validated<*int> (2 rules)
-│   │   │   ├── Rule 0: Maximum: 100
-│   │   │   └── Rule 1: Minimum: 0
-│   │   ├── RampDownNotificationMessage: *string
-│   │   ├── RampDownStartTime: *Object (2 properties)
-│   │   │   ├── Hour: Validated<*int> (2 rules)
-│   │   │   │   ├── Rule 0: Maximum: 23
-│   │   │   │   └── Rule 1: Minimum: 0
-│   │   │   └── Minute: Validated<*int> (2 rules)
-│   │   │       ├── Rule 0: Maximum: 59
-│   │   │       └── Rule 1: Minimum: 0
-│   │   ├── RampDownStopHostsWhen: *Enum (2 values)
-│   │   │   ├── "ZeroActiveSessions"
-│   │   │   └── "ZeroSessions"
-│   │   ├── RampDownWaitTimeMinutes: *int
-│   │   ├── RampUpCapacityThresholdPct: Validated<*int> (2 rules)
-│   │   │   ├── Rule 0: Maximum: 100
-│   │   │   └── Rule 1: Minimum: 1
-│   │   ├── RampUpLoadBalancingAlgorithm: *Enum (2 values)
-│   │   │   ├── "BreadthFirst"
-│   │   │   └── "DepthFirst"
-│   │   ├── RampUpMinimumHostsPct: Validated<*int> (2 rules)
-│   │   │   ├── Rule 0: Maximum: 100
-│   │   │   └── Rule 1: Minimum: 0
-│   │   └── RampUpStartTime: *Object (2 properties)
-│   │       ├── Hour: Validated<*int> (2 rules)
-│   │       │   ├── Rule 0: Maximum: 23
-│   │       │   └── Rule 1: Minimum: 0
-│   │       └── Minute: Validated<*int> (2 rules)
-│   │           ├── Rule 0: Maximum: 59
-│   │           └── Rule 1: Minimum: 0
 │   ├── Sku: *Object (5 properties)
 │   │   ├── Capacity: *int
 │   │   ├── Family: *string

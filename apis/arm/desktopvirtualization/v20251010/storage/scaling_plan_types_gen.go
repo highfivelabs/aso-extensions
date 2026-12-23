@@ -195,7 +195,6 @@ type ScalingPlan_Spec struct {
 	Owner       *genruntime.KnownResourceReference `group:"resources.azure.com" json:"owner,omitempty" kind:"ResourceGroup"`
 	Plan        *Plan                              `json:"plan,omitempty"`
 	PropertyBag genruntime.PropertyBag             `json:"$propertyBag,omitempty"`
-	Schedules   []ScalingSchedule                  `json:"schedules,omitempty"`
 	Sku         *Sku                               `json:"sku,omitempty"`
 	Tags        map[string]string                  `json:"tags,omitempty"`
 	TimeZone    *string                            `json:"timeZone,omitempty"`
@@ -291,30 +290,6 @@ type ScalingPlanOperatorSpec struct {
 	ConfigMapExpressions []*core.DestinationExpression `json:"configMapExpressions,omitempty"`
 	PropertyBag          genruntime.PropertyBag        `json:"$propertyBag,omitempty"`
 	SecretExpressions    []*core.DestinationExpression `json:"secretExpressions,omitempty"`
-}
-
-// Storage version of v20251010.ScalingSchedule
-// A ScalingPlanPooledSchedule.
-type ScalingSchedule struct {
-	DaysOfWeek                     []string               `json:"daysOfWeek,omitempty"`
-	Name                           *string                `json:"name,omitempty"`
-	OffPeakLoadBalancingAlgorithm  *string                `json:"offPeakLoadBalancingAlgorithm,omitempty"`
-	OffPeakStartTime               *Time                  `json:"offPeakStartTime,omitempty"`
-	PeakLoadBalancingAlgorithm     *string                `json:"peakLoadBalancingAlgorithm,omitempty"`
-	PeakStartTime                  *Time                  `json:"peakStartTime,omitempty"`
-	PropertyBag                    genruntime.PropertyBag `json:"$propertyBag,omitempty"`
-	RampDownCapacityThresholdPct   *int                   `json:"rampDownCapacityThresholdPct,omitempty"`
-	RampDownForceLogoffUsers       *bool                  `json:"rampDownForceLogoffUsers,omitempty"`
-	RampDownLoadBalancingAlgorithm *string                `json:"rampDownLoadBalancingAlgorithm,omitempty"`
-	RampDownMinimumHostsPct        *int                   `json:"rampDownMinimumHostsPct,omitempty"`
-	RampDownNotificationMessage    *string                `json:"rampDownNotificationMessage,omitempty"`
-	RampDownStartTime              *Time                  `json:"rampDownStartTime,omitempty"`
-	RampDownStopHostsWhen          *string                `json:"rampDownStopHostsWhen,omitempty"`
-	RampDownWaitTimeMinutes        *int                   `json:"rampDownWaitTimeMinutes,omitempty"`
-	RampUpCapacityThresholdPct     *int                   `json:"rampUpCapacityThresholdPct,omitempty"`
-	RampUpLoadBalancingAlgorithm   *string                `json:"rampUpLoadBalancingAlgorithm,omitempty"`
-	RampUpMinimumHostsPct          *int                   `json:"rampUpMinimumHostsPct,omitempty"`
-	RampUpStartTime                *Time                  `json:"rampUpStartTime,omitempty"`
 }
 
 // Storage version of v20251010.ScalingSchedule_STATUS

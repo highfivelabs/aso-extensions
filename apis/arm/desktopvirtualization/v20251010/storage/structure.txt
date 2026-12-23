@@ -494,7 +494,7 @@ HostPoolsPrivateEndpointConnection: Resource
 
 ScalingPlan: Resource
 ├── Owner: resources/vv20191001.ResourceGroup
-├── Spec: Object (19 properties)
+├── Spec: Object (18 properties)
 │   ├── AzureName: string
 │   ├── Description: *string
 │   ├── ExclusionTag: *string
@@ -524,38 +524,6 @@ ScalingPlan: Resource
 │   │   ├── Publisher: *string
 │   │   └── Version: *string
 │   ├── PropertyBag: genruntime.PropertyBag
-│   ├── Schedules: Object (19 properties)[]
-│   │   ├── DaysOfWeek: string[]
-│   │   ├── Name: *string
-│   │   ├── OffPeakLoadBalancingAlgorithm: *string
-│   │   ├── OffPeakStartTime: *Object (3 properties)
-│   │   │   ├── Hour: *int
-│   │   │   ├── Minute: *int
-│   │   │   └── PropertyBag: genruntime.PropertyBag
-│   │   ├── PeakLoadBalancingAlgorithm: *string
-│   │   ├── PeakStartTime: *Object (3 properties)
-│   │   │   ├── Hour: *int
-│   │   │   ├── Minute: *int
-│   │   │   └── PropertyBag: genruntime.PropertyBag
-│   │   ├── PropertyBag: genruntime.PropertyBag
-│   │   ├── RampDownCapacityThresholdPct: *int
-│   │   ├── RampDownForceLogoffUsers: *bool
-│   │   ├── RampDownLoadBalancingAlgorithm: *string
-│   │   ├── RampDownMinimumHostsPct: *int
-│   │   ├── RampDownNotificationMessage: *string
-│   │   ├── RampDownStartTime: *Object (3 properties)
-│   │   │   ├── Hour: *int
-│   │   │   ├── Minute: *int
-│   │   │   └── PropertyBag: genruntime.PropertyBag
-│   │   ├── RampDownStopHostsWhen: *string
-│   │   ├── RampDownWaitTimeMinutes: *int
-│   │   ├── RampUpCapacityThresholdPct: *int
-│   │   ├── RampUpLoadBalancingAlgorithm: *string
-│   │   ├── RampUpMinimumHostsPct: *int
-│   │   └── RampUpStartTime: *Object (3 properties)
-│   │       ├── Hour: *int
-│   │       ├── Minute: *int
-│   │       └── PropertyBag: genruntime.PropertyBag
 │   ├── Sku: *Object (6 properties)
 │   │   ├── Capacity: *int
 │   │   ├── Family: *string

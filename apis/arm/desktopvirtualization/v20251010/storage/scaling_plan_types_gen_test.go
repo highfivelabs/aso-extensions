@@ -373,7 +373,6 @@ func ScalingPlan_SpecGenerator() *rapid.Generator[ScalingPlan_Spec] {
 	identity := rapid.Ptr(SystemAssignedServiceIdentityGenerator(), true)
 	operatorSpec := rapid.Ptr(ScalingPlanOperatorSpecGenerator(), true)
 	plan := rapid.Ptr(PlanGenerator(), true)
-	schedules := rapid.SliceOf(ScalingScheduleGenerator())
 	sku := rapid.Ptr(SkuGenerator(), true)
 	tags := rapid.MapOf(
 		rapid.String(),
@@ -394,7 +393,6 @@ func ScalingPlan_SpecGenerator() *rapid.Generator[ScalingPlan_Spec] {
 		result.OperatorSpec = operatorSpec.Draw(t, "OperatorSpec")
 		result.OriginalVersion = genString.Draw(t, "OriginalVersion")
 		result.Plan = plan.Draw(t, "Plan")
-		result.Schedules = schedules.Draw(t, "Schedules")
 		result.Sku = sku.Draw(t, "Sku")
 		result.Tags = tags.Draw(t, "Tags")
 		result.TimeZone = ptrString.Draw(t, "TimeZone")
@@ -402,83 +400,6 @@ func ScalingPlan_SpecGenerator() *rapid.Generator[ScalingPlan_Spec] {
 	})
 
 	return scalingPlan_SpecGenerator
-}
-
-func Test_ScalingSchedule_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
-	t.Parallel()
-
-	if testing.Short() {
-		return
-	}
-
-	rapid.Check(t, RunJSONSerializationTestForScalingSchedule)
-}
-
-// RunJSONSerializationTestForScalingSchedule runs a test to see if a specific instance of ScalingSchedule round trips to JSON and back losslessly
-func RunJSONSerializationTestForScalingSchedule(t *rapid.T) {
-	subject := ScalingScheduleGenerator().Draw(t, "subject")
-	// Serialize to JSON
-	bin, err := json.Marshal(subject)
-	if err != nil {
-		t.Fatal(err)
-	}
-
-	// Deserialize back into memory
-	var actual ScalingSchedule
-	err = json.Unmarshal(bin, &actual)
-	if err != nil {
-		t.Fatal(err)
-	}
-
-	// Check for outcome
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		t.Error(result)
-	}
-}
-
-// Generator of ScalingSchedule instances for property testing - lazily instantiated by ScalingScheduleGenerator()
-var scalingScheduleGenerator *rapid.Generator[ScalingSchedule]
-
-// ScalingScheduleGenerator returns a generator of ScalingSchedule instances for property testing.
-func ScalingScheduleGenerator() *rapid.Generator[ScalingSchedule] {
-	if scalingScheduleGenerator != nil {
-		return scalingScheduleGenerator
-	}
-
-	ptrString := rapid.Ptr(rapid.String(), true)
-	ptrTime := rapid.Ptr(TimeGenerator(), true)
-	ptrInt := rapid.Ptr(rapid.Int(), true)
-	daysOfWeek := rapid.SliceOf(rapid.String())
-	rampDownForceLogoffUsers := rapid.Ptr(rapid.Bool(), true)
-
-	scalingScheduleGenerator = rapid.Custom(func(t *rapid.T) ScalingSchedule {
-		var result ScalingSchedule
-		result.DaysOfWeek = daysOfWeek.Draw(t, "DaysOfWeek")
-		result.Name = ptrString.Draw(t, "Name")
-		result.OffPeakLoadBalancingAlgorithm = ptrString.Draw(t, "OffPeakLoadBalancingAlgorithm")
-		result.OffPeakStartTime = ptrTime.Draw(t, "OffPeakStartTime")
-		result.PeakLoadBalancingAlgorithm = ptrString.Draw(t, "PeakLoadBalancingAlgorithm")
-		result.PeakStartTime = ptrTime.Draw(t, "PeakStartTime")
-		result.RampDownCapacityThresholdPct = ptrInt.Draw(t, "RampDownCapacityThresholdPct")
-		result.RampDownForceLogoffUsers = rampDownForceLogoffUsers.Draw(t, "RampDownForceLogoffUsers")
-		result.RampDownLoadBalancingAlgorithm = ptrString.Draw(t, "RampDownLoadBalancingAlgorithm")
-		result.RampDownMinimumHostsPct = ptrInt.Draw(t, "RampDownMinimumHostsPct")
-		result.RampDownNotificationMessage = ptrString.Draw(t, "RampDownNotificationMessage")
-		result.RampDownStartTime = ptrTime.Draw(t, "RampDownStartTime")
-		result.RampDownStopHostsWhen = ptrString.Draw(t, "RampDownStopHostsWhen")
-		result.RampDownWaitTimeMinutes = ptrInt.Draw(t, "RampDownWaitTimeMinutes")
-		result.RampUpCapacityThresholdPct = ptrInt.Draw(t, "RampUpCapacityThresholdPct")
-		result.RampUpLoadBalancingAlgorithm = ptrString.Draw(t, "RampUpLoadBalancingAlgorithm")
-		result.RampUpMinimumHostsPct = ptrInt.Draw(t, "RampUpMinimumHostsPct")
-		result.RampUpStartTime = ptrTime.Draw(t, "RampUpStartTime")
-		return result
-	})
-
-	return scalingScheduleGenerator
 }
 
 func Test_ScalingSchedule_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
