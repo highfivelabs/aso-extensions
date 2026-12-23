@@ -24,6 +24,7 @@ func TestTrafficManagerUserMetricsKey(t *testing.T) {
 	trustNamespace(ns)
 
 	obj := &unstructured.Unstructured{Object: map[string]any{"spec": map[string]any{
+		"owner":        map[string]any{"armId": "/subscriptions/" + subID},
 		"operatorSpec": map[string]any{"secrets": map[string]any{"key": map[string]any{"name": "measurements", "key": "key"}}},
 	}}}
 	obj.SetGroupVersionKind(schema.GroupVersionKind{Group: "network.azure.hfl.dev", Version: "v20260901", Kind: "TrafficManagerUserMetricsKey"})
