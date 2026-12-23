@@ -33,3 +33,5 @@ Microsoft.Search/searchServices/privateEndpointConnections
 Microsoft.Search/searchServices/sharedPrivateLinkResources
 Microsoft.Communication/communicationServices/smtpUsernames
 Microsoft.Communication/emailServices/domains/suppressionLists
+# A private link service is ASO's: read by name, the manager would need one more rule.
+Microsoft.Network/privateLinkServices/privateEndpointConnections
