@@ -17,3 +17,6 @@ Microsoft.DatabaseWatcher/watchers/alertRuleResources
 # A database's vulnerability assessment is ASO's: read by name, it would need the
 # manager to list and watch another kind (f144).
 Microsoft.Sql/servers/databases/vulnerabilityAssessments/rules/baselines
+# Our Dapr component is a kind of an older API version, whose name the generator does not
+# connect with the newer version's child (docs/plan.md f49).
+Microsoft.App/managedEnvironments/daprComponents/resiliencyPolicies
