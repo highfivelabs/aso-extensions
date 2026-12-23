@@ -13,6 +13,18 @@ typeFilters:
     group: botservice
     because: every other version is left alone
 typeTransformers:
+  - group: botservice
+    version: v20220915
+    name: ConnectionSettingProperties
+    property: ProvisioningState
+    remove: true
+    because: set by Azure; should be marked readOnly
+  - group: botservice
+    version: v20220915
+    name: PrivateEndpointConnectionProperties
+    property: ProvisioningState
+    remove: true
+    because: set by Azure; should be marked readOnly
   - name: BotServices_Channel_Name_Spec
     group: botservice
     version: v20220915
