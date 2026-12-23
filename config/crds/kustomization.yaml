@@ -9,6 +9,14 @@ resources:
 - aadiam.azure.hfl.dev_privatelinkforazureads.yaml
 - alertsmanagement.azure.hfl.dev_actionrules.yaml
 - analysisservices.azure.hfl.dev_servers.yaml
+- anyscale.azure.hfl.dev_clouds.yaml
+- anyscale.azure.hfl.dev_cloudscloudresources.yaml
+- anyscale.azure.hfl.dev_cloudscomputeconfigs.yaml
+- anyscale.azure.hfl.dev_cloudscontainerimages.yaml
+- anyscale.azure.hfl.dev_cloudsprojects.yaml
+- anyscale.azure.hfl.dev_cloudsprojectsjobs.yaml
+- anyscale.azure.hfl.dev_cloudsprojectsservices.yaml
+- anyscale.azure.hfl.dev_cloudsprojectsworkspaces.yaml
 - apicenter.azure.hfl.dev_services.yaml
 - apicenter.azure.hfl.dev_servicesmetadataschemas.yaml
 - apicenter.azure.hfl.dev_servicesworkspaces.yaml
@@ -191,6 +199,8 @@ resources:
 - cache.azure.hfl.dev_redisenterpriseprivateendpointconnections.yaml
 - cache.azure.hfl.dev_redisprivateendpointconnections.yaml
 - cdn.azure.hfl.dev_cdnwebapplicationfirewallpolicies.yaml
+- certificateregistration.azure.hfl.dev_certificateorders.yaml
+- certificateregistration.azure.hfl.dev_certificateorderscertificates.yaml
 - chaos.azure.hfl.dev_experiments.yaml
 - chaos.azure.hfl.dev_targets.yaml
 - chaos.azure.hfl.dev_targetscapabilities.yaml
@@ -478,6 +488,8 @@ resources:
 - documentdb.azure.hfl.dev_fleetsfleetspacesfleetspaceaccounts.yaml
 - documentdb.azure.hfl.dev_mongoclustersprivateendpointconnections.yaml
 - documentdb.azure.hfl.dev_mongoclustersusers.yaml
+- domainregistration.azure.hfl.dev_domains.yaml
+- domainregistration.azure.hfl.dev_domainsdomainownershipidentifiers.yaml
 - durabletask.azure.hfl.dev_schedulers.yaml
 - durabletask.azure.hfl.dev_schedulersprivateendpointconnections.yaml
 - durabletask.azure.hfl.dev_schedulersretentionpolicies.yaml
@@ -791,6 +803,13 @@ resources:
 - oracle.azure.hfl.dev_networkanchors.yaml
 - oracle.azure.hfl.dev_oraclesubscriptions.yaml
 - oracle.azure.hfl.dev_resourceanchors.yaml
+- peering.azure.hfl.dev_peerasns.yaml
+- peering.azure.hfl.dev_peerings.yaml
+- peering.azure.hfl.dev_peeringservices.yaml
+- peering.azure.hfl.dev_peeringservicesconnectionmonitortests.yaml
+- peering.azure.hfl.dev_peeringservicesprefixes.yaml
+- peering.azure.hfl.dev_peeringsregisteredasns.yaml
+- peering.azure.hfl.dev_peeringsregisteredprefixes.yaml
 - policyinsights.azure.hfl.dev_policyattestations.yaml
 - policyinsights.azure.hfl.dev_policyremediations.yaml
 - powerbidedicated.azure.hfl.dev_autoscalevcores.yaml

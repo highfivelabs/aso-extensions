@@ -1,0 +1,31 @@
+| Type Definitions in package "domainregistration" | v20241101 |
+|--------------------------------------------------|-----------|
+| APIVersion                                       | v20241101 |
+| Address                                          | v20241101 |
+| Address_STATUS                                   | v20241101 |
+| AzureResourceType_STATUS                         | v20241101 |
+| Contact                                          | v20241101 |
+| Contact_STATUS                                   | v20241101 |
+| CustomHostNameDnsRecordType_STATUS               | v20241101 |
+| DnsType                                          | v20241101 |
+| DnsType_STATUS                                   | v20241101 |
+| Domain                                           | v20241101 |
+| DomainOwnershipIdentifierProperties              | v20241101 |
+| DomainOwnershipIdentifierProperties_STATUS       | v20241101 |
+| DomainProperties                                 | v20241101 |
+| DomainProperties_STATUS                          | v20241101 |
+| DomainPurchaseConsent                            | v20241101 |
+| DomainPurchaseConsent_STATUS                     | v20241101 |
+| DomainStatus_STATUS                              | v20241101 |
+| Domain_STATUS                                    | v20241101 |
+| Domain_Spec                                      | v20241101 |
+| DomainsDomainOwnershipIdentifier                 | v20241101 |
+| DomainsDomainOwnershipIdentifier_STATUS          | v20241101 |
+| DomainsDomainOwnershipIdentifier_Spec            | v20241101 |
+| HostNameType_STATUS                              | v20241101 |
+| HostName_STATUS                                  | v20241101 |
+| ProvisioningState_STATUS                         | v20241101 |
+| ResourceNotRenewableReason_STATUS                | v20241101 |
+| SystemData_CreatedByType_STATUS                  | v20241101 |
+| SystemData_LastModifiedByType_STATUS             | v20241101 |
+| SystemData_STATUS                                | v20241101 |

@@ -20,6 +20,9 @@ import (
 	analysisservices_customizations "github.com/highfivelabs/aso-extensions/apis/arm/analysisservices/customizations"
 	analysisservices_v20170801 "github.com/highfivelabs/aso-extensions/apis/arm/analysisservices/v20170801"
 	analysisservices_v20170801s "github.com/highfivelabs/aso-extensions/apis/arm/analysisservices/v20170801/storage"
+	anyscale_customizations "github.com/highfivelabs/aso-extensions/apis/arm/anyscale/customizations"
+	anyscale_v20260901 "github.com/highfivelabs/aso-extensions/apis/arm/anyscale/v20260901"
+	anyscale_v20260901s "github.com/highfivelabs/aso-extensions/apis/arm/anyscale/v20260901/storage"
 	apicenter_customizations "github.com/highfivelabs/aso-extensions/apis/arm/apicenter/customizations"
 	apicenter_v20240301 "github.com/highfivelabs/aso-extensions/apis/arm/apicenter/v20240301"
 	apicenter_v20240301s "github.com/highfivelabs/aso-extensions/apis/arm/apicenter/v20240301/storage"
@@ -91,6 +94,9 @@ import (
 	cdn_customizations "github.com/highfivelabs/aso-extensions/apis/arm/cdn/customizations"
 	cdn_v20261001 "github.com/highfivelabs/aso-extensions/apis/arm/cdn/v20261001"
 	cdn_v20261001s "github.com/highfivelabs/aso-extensions/apis/arm/cdn/v20261001/storage"
+	certificateregistration_customizations "github.com/highfivelabs/aso-extensions/apis/arm/certificateregistration/customizations"
+	certificateregistration_v20241101 "github.com/highfivelabs/aso-extensions/apis/arm/certificateregistration/v20241101"
+	certificateregistration_v20241101s "github.com/highfivelabs/aso-extensions/apis/arm/certificateregistration/v20241101/storage"
 	chaos_customizations "github.com/highfivelabs/aso-extensions/apis/arm/chaos/customizations"
 	chaos_v20250101 "github.com/highfivelabs/aso-extensions/apis/arm/chaos/v20250101"
 	chaos_v20250101s "github.com/highfivelabs/aso-extensions/apis/arm/chaos/v20250101/storage"
@@ -210,6 +216,9 @@ import (
 	documentdb_v20260315s "github.com/highfivelabs/aso-extensions/apis/arm/documentdb/v20260315/storage"
 	documentdb_v20260601 "github.com/highfivelabs/aso-extensions/apis/arm/documentdb/v20260601"
 	documentdb_v20260601s "github.com/highfivelabs/aso-extensions/apis/arm/documentdb/v20260601/storage"
+	domainregistration_customizations "github.com/highfivelabs/aso-extensions/apis/arm/domainregistration/customizations"
+	domainregistration_v20241101 "github.com/highfivelabs/aso-extensions/apis/arm/domainregistration/v20241101"
+	domainregistration_v20241101s "github.com/highfivelabs/aso-extensions/apis/arm/domainregistration/v20241101/storage"
 	durabletask_customizations "github.com/highfivelabs/aso-extensions/apis/arm/durabletask/customizations"
 	durabletask_v20260201 "github.com/highfivelabs/aso-extensions/apis/arm/durabletask/v20260201"
 	durabletask_v20260201s "github.com/highfivelabs/aso-extensions/apis/arm/durabletask/v20260201/storage"
@@ -380,6 +389,9 @@ import (
 	oracle_customizations "github.com/highfivelabs/aso-extensions/apis/arm/oracle/customizations"
 	oracle_v20260601 "github.com/highfivelabs/aso-extensions/apis/arm/oracle/v20260601"
 	oracle_v20260601s "github.com/highfivelabs/aso-extensions/apis/arm/oracle/v20260601/storage"
+	peering_customizations "github.com/highfivelabs/aso-extensions/apis/arm/peering/customizations"
+	peering_v20250501 "github.com/highfivelabs/aso-extensions/apis/arm/peering/v20250501"
+	peering_v20250501s "github.com/highfivelabs/aso-extensions/apis/arm/peering/v20250501/storage"
 	policyinsights_customizations "github.com/highfivelabs/aso-extensions/apis/arm/policyinsights/customizations"
 	policyinsights_v20241001 "github.com/highfivelabs/aso-extensions/apis/arm/policyinsights/v20241001"
 	policyinsights_v20241001s "github.com/highfivelabs/aso-extensions/apis/arm/policyinsights/v20241001/storage"
@@ -622,6 +634,55 @@ func getKnownStorageTypes() []*registration.StorageType {
 			},
 		},
 	})
+	result = append(result, &registration.StorageType{Obj: new(anyscale_v20260901.Cloud)})
+	result = append(result, &registration.StorageType{Obj: new(anyscale_v20260901.CloudsCloudResource)})
+	result = append(result, &registration.StorageType{Obj: new(anyscale_v20260901.CloudsComputeConfig)})
+	result = append(result, &registration.StorageType{Obj: new(anyscale_v20260901.CloudsContainerImage)})
+	result = append(result, &registration.StorageType{Obj: new(anyscale_v20260901.CloudsProject)})
+	result = append(result, &registration.StorageType{
+		Obj: new(anyscale_v20260901.CloudsProjectsJob),
+		Indexes: []registration.Index{
+			{
+				Key:  ".spec.properties.config.envVarsFromSecret",
+				Func: indexAnyscaleCloudsProjectsJobEnvVarsFromSecret,
+			},
+			{
+				Key:  ".spec.properties.config.workingDirFromSecret",
+				Func: indexAnyscaleCloudsProjectsJobWorkingDirFromSecret,
+			},
+		},
+		Watches: []registration.Watch{
+			{
+				Type: &v1.Secret{},
+				MakeEventHandler: watchSecretsFactory(
+					[]string{
+						".spec.properties.config.envVarsFromSecret",
+						".spec.properties.config.workingDirFromSecret",
+					},
+					&anyscale_v20260901.CloudsProjectsJobList{}),
+			},
+		},
+	})
+	result = append(result, &registration.StorageType{
+		Obj: new(anyscale_v20260901.CloudsProjectsService),
+		Indexes: []registration.Index{
+			{
+				Key:  ".spec.properties.deploymentConfig.envVarsFromSecret",
+				Func: indexAnyscaleCloudsProjectsServiceEnvVarsFromSecret,
+			},
+		},
+		Watches: []registration.Watch{
+			{
+				Type: &v1.Secret{},
+				MakeEventHandler: watchSecretsFactory(
+					[]string{
+						".spec.properties.deploymentConfig.envVarsFromSecret",
+					},
+					&anyscale_v20260901.CloudsProjectsServiceList{}),
+			},
+		},
+	})
+	result = append(result, &registration.StorageType{Obj: new(anyscale_v20260901.CloudsProjectsWorkspace)})
 	result = append(result, &registration.StorageType{Obj: new(apicenter_v20240301.Service)})
 	result = append(result, &registration.StorageType{Obj: new(apicenter_v20240301.ServicesMetadataSchema)})
 	result = append(result, &registration.StorageType{Obj: new(apicenter_v20240301.ServicesWorkspace)})
@@ -1833,6 +1894,8 @@ func getKnownStorageTypes() []*registration.StorageType {
 	result = append(result, &registration.StorageType{Obj: new(cache_v20241101.RedisPrivateEndpointConnection)})
 	result = append(result, &registration.StorageType{Obj: new(cache_v20250401.RedisEnterprisePrivateEndpointConnection)})
 	result = append(result, &registration.StorageType{Obj: new(cdn_v20261001.CdnWebApplicationFirewallPolicy)})
+	result = append(result, &registration.StorageType{Obj: new(certificateregistration_v20241101.CertificateOrder)})
+	result = append(result, &registration.StorageType{Obj: new(certificateregistration_v20241101.CertificateOrdersCertificate)})
 	result = append(result, &registration.StorageType{Obj: new(chaos_v20250101.Experiment)})
 	result = append(result, &registration.StorageType{Obj: new(chaos_v20250101.Target)})
 	result = append(result, &registration.StorageType{Obj: new(chaos_v20250101.TargetsCapability)})
@@ -3895,6 +3958,26 @@ func getKnownStorageTypes() []*registration.StorageType {
 	result = append(result, &registration.StorageType{Obj: new(documentdb_v20260315.FleetsFleetspace)})
 	result = append(result, &registration.StorageType{Obj: new(documentdb_v20260315.FleetsFleetspacesFleetspaceAccount)})
 	result = append(result, &registration.StorageType{Obj: new(documentdb_v20260601.MongoClustersUser)})
+	result = append(result, &registration.StorageType{
+		Obj: new(domainregistration_v20241101.Domain),
+		Indexes: []registration.Index{
+			{
+				Key:  ".spec.authCode",
+				Func: indexDomainregistrationDomainAuthCode,
+			},
+		},
+		Watches: []registration.Watch{
+			{
+				Type: &v1.Secret{},
+				MakeEventHandler: watchSecretsFactory(
+					[]string{
+						".spec.authCode",
+					},
+					&domainregistration_v20241101.DomainList{}),
+			},
+		},
+	})
+	result = append(result, &registration.StorageType{Obj: new(domainregistration_v20241101.DomainsDomainOwnershipIdentifier)})
 	result = append(result, &registration.StorageType{Obj: new(durabletask_v20260201.Scheduler)})
 	result = append(result, &registration.StorageType{Obj: new(durabletask_v20260201.SchedulersPrivateEndpointConnection)})
 	result = append(result, &registration.StorageType{Obj: new(durabletask_v20260201.SchedulersRetentionPolicy)})
@@ -5252,6 +5335,54 @@ func getKnownStorageTypes() []*registration.StorageType {
 	result = append(result, &registration.StorageType{Obj: new(oracle_v20260601.NetworkAnchor)})
 	result = append(result, &registration.StorageType{Obj: new(oracle_v20260601.OracleSubscription)})
 	result = append(result, &registration.StorageType{Obj: new(oracle_v20260601.ResourceAnchor)})
+	result = append(result, &registration.StorageType{Obj: new(peering_v20250501.PeerAsn)})
+	result = append(result, &registration.StorageType{
+		Obj: new(peering_v20250501.Peering),
+		Indexes: []registration.Index{
+			{
+				Key:  ".spec.direct.connections.bgpSession.md5AuthenticationKey",
+				Func: indexPeeringPeeringDirectMd5AuthenticationKey,
+			},
+			{
+				Key:  ".spec.exchange.connections.bgpSession.md5AuthenticationKey",
+				Func: indexPeeringPeeringExchangeMd5AuthenticationKey,
+			},
+		},
+		Watches: []registration.Watch{
+			{
+				Type: &v1.Secret{},
+				MakeEventHandler: watchSecretsFactory(
+					[]string{
+						".spec.direct.connections.bgpSession.md5AuthenticationKey",
+						".spec.exchange.connections.bgpSession.md5AuthenticationKey",
+					},
+					&peering_v20250501.PeeringList{}),
+			},
+		},
+	})
+	result = append(result, &registration.StorageType{Obj: new(peering_v20250501.PeeringService)})
+	result = append(result, &registration.StorageType{Obj: new(peering_v20250501.PeeringServicesConnectionMonitorTest)})
+	result = append(result, &registration.StorageType{
+		Obj: new(peering_v20250501.PeeringServicesPrefix),
+		Indexes: []registration.Index{
+			{
+				Key:  ".spec.peeringServicePrefixKey",
+				Func: indexPeeringPeeringServicesPrefixPeeringServicePrefixKey,
+			},
+		},
+		Watches: []registration.Watch{
+			{
+				Type: &v1.Secret{},
+				MakeEventHandler: watchSecretsFactory(
+					[]string{
+						".spec.peeringServicePrefixKey",
+					},
+					&peering_v20250501.PeeringServicesPrefixList{}),
+			},
+		},
+	})
+	result = append(result, &registration.StorageType{Obj: new(peering_v20250501.PeeringsRegisteredAsn)})
+	result = append(result, &registration.StorageType{Obj: new(peering_v20250501.PeeringsRegisteredPrefix)})
 	result = append(result, &registration.StorageType{Obj: new(policyinsights_v20241001.PolicyAttestation)})
 	result = append(result, &registration.StorageType{Obj: new(policyinsights_v20241001.PolicyRemediation)})
 	result = append(result, &registration.StorageType{Obj: new(powerbidedicated_v20210101.AutoScaleVCore)})
@@ -7058,6 +7189,26 @@ func getKnownTypes() []*registration.KnownType {
 	result = append(result, &registration.KnownType{Obj: new(analysisservices_v20170801s.Server)})
 	result = append(
 		result,
+		&registration.KnownType{Obj: new(anyscale_v20260901.Cloud)},
+		&registration.KnownType{Obj: new(anyscale_v20260901.CloudsCloudResource)},
+		&registration.KnownType{Obj: new(anyscale_v20260901.CloudsComputeConfig)},
+		&registration.KnownType{Obj: new(anyscale_v20260901.CloudsContainerImage)},
+		&registration.KnownType{Obj: new(anyscale_v20260901.CloudsProject)},
+		&registration.KnownType{Obj: new(anyscale_v20260901.CloudsProjectsJob)},
+		&registration.KnownType{Obj: new(anyscale_v20260901.CloudsProjectsService)},
+		&registration.KnownType{Obj: new(anyscale_v20260901.CloudsProjectsWorkspace)})
+	result = append(
+		result,
+		&registration.KnownType{Obj: new(anyscale_v20260901s.Cloud)},
+		&registration.KnownType{Obj: new(anyscale_v20260901s.CloudsCloudResource)},
+		&registration.KnownType{Obj: new(anyscale_v20260901s.CloudsComputeConfig)},
+		&registration.KnownType{Obj: new(anyscale_v20260901s.CloudsContainerImage)},
+		&registration.KnownType{Obj: new(anyscale_v20260901s.CloudsProject)},
+		&registration.KnownType{Obj: new(anyscale_v20260901s.CloudsProjectsJob)},
+		&registration.KnownType{Obj: new(anyscale_v20260901s.CloudsProjectsService)},
+		&registration.KnownType{Obj: new(anyscale_v20260901s.CloudsProjectsWorkspace)})
+	result = append(
+		result,
 		&registration.KnownType{Obj: new(apicenter_v20240301.Service)},
 		&registration.KnownType{Obj: new(apicenter_v20240301.ServicesMetadataSchema)},
 		&registration.KnownType{Obj: new(apicenter_v20240301.ServicesWorkspace)},
@@ -7468,6 +7619,8 @@ func getKnownTypes() []*registration.KnownType {
 	result = append(result, &registration.KnownType{Obj: new(cache_v20250401s.RedisEnterprisePrivateEndpointConnection)})
 	result = append(result, &registration.KnownType{Obj: new(cdn_v20261001.CdnWebApplicationFirewallPolicy)})
 	result = append(result, &registration.KnownType{Obj: new(cdn_v20261001s.CdnWebApplicationFirewallPolicy)})
+	result = append(result, &registration.KnownType{Obj: new(certificateregistration_v20241101.CertificateOrder)}, &registration.KnownType{Obj: new(certificateregistration_v20241101.CertificateOrdersCertificate)})
+	result = append(result, &registration.KnownType{Obj: new(certificateregistration_v20241101s.CertificateOrder)}, &registration.KnownType{Obj: new(certificateregistration_v20241101s.CertificateOrdersCertificate)})
 	result = append(
 		result,
 		&registration.KnownType{Obj: new(chaos_v20250101.Experiment)},
@@ -8144,6 +8297,8 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(documentdb_v20260315s.FleetsFleetspacesFleetspaceAccount)})
 	result = append(result, &registration.KnownType{Obj: new(documentdb_v20260601.MongoClustersUser)})
 	result = append(result, &registration.KnownType{Obj: new(documentdb_v20260601s.MongoClustersUser)})
+	result = append(result, &registration.KnownType{Obj: new(domainregistration_v20241101.Domain)}, &registration.KnownType{Obj: new(domainregistration_v20241101.DomainsDomainOwnershipIdentifier)})
+	result = append(result, &registration.KnownType{Obj: new(domainregistration_v20241101s.Domain)}, &registration.KnownType{Obj: new(domainregistration_v20241101s.DomainsDomainOwnershipIdentifier)})
 	result = append(
 		result,
 		&registration.KnownType{Obj: new(durabletask_v20260201.Scheduler)},
@@ -8856,6 +9011,24 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(oracle_v20260601s.NetworkAnchor)},
 		&registration.KnownType{Obj: new(oracle_v20260601s.OracleSubscription)},
 		&registration.KnownType{Obj: new(oracle_v20260601s.ResourceAnchor)})
+	result = append(
+		result,
+		&registration.KnownType{Obj: new(peering_v20250501.PeerAsn)},
+		&registration.KnownType{Obj: new(peering_v20250501.Peering)},
+		&registration.KnownType{Obj: new(peering_v20250501.PeeringService)},
+		&registration.KnownType{Obj: new(peering_v20250501.PeeringServicesConnectionMonitorTest)},
+		&registration.KnownType{Obj: new(peering_v20250501.PeeringServicesPrefix)},
+		&registration.KnownType{Obj: new(peering_v20250501.PeeringsRegisteredAsn)},
+		&registration.KnownType{Obj: new(peering_v20250501.PeeringsRegisteredPrefix)})
+	result = append(
+		result,
+		&registration.KnownType{Obj: new(peering_v20250501s.PeerAsn)},
+		&registration.KnownType{Obj: new(peering_v20250501s.Peering)},
+		&registration.KnownType{Obj: new(peering_v20250501s.PeeringService)},
+		&registration.KnownType{Obj: new(peering_v20250501s.PeeringServicesConnectionMonitorTest)},
+		&registration.KnownType{Obj: new(peering_v20250501s.PeeringServicesPrefix)},
+		&registration.KnownType{Obj: new(peering_v20250501s.PeeringsRegisteredAsn)},
+		&registration.KnownType{Obj: new(peering_v20250501s.PeeringsRegisteredPrefix)})
 	result = append(result, &registration.KnownType{Obj: new(policyinsights_v20241001.PolicyAttestation)}, &registration.KnownType{Obj: new(policyinsights_v20241001.PolicyRemediation)})
 	result = append(result, &registration.KnownType{Obj: new(policyinsights_v20241001s.PolicyAttestation)}, &registration.KnownType{Obj: new(policyinsights_v20241001s.PolicyRemediation)})
 	result = append(result, &registration.KnownType{Obj: new(powerbidedicated_v20210101.AutoScaleVCore)}, &registration.KnownType{Obj: new(powerbidedicated_v20210101.Capacity)})
@@ -9587,6 +9760,8 @@ func createScheme() *runtime.Scheme {
 	_ = alertsmanagement_v20210808s.AddToScheme(scheme)
 	_ = analysisservices_v20170801.AddToScheme(scheme)
 	_ = analysisservices_v20170801s.AddToScheme(scheme)
+	_ = anyscale_v20260901.AddToScheme(scheme)
+	_ = anyscale_v20260901s.AddToScheme(scheme)
 	_ = apicenter_v20240301.AddToScheme(scheme)
 	_ = apicenter_v20240301s.AddToScheme(scheme)
 	_ = apimanagement_v20240501.AddToScheme(scheme)
@@ -9641,6 +9816,8 @@ func createScheme() *runtime.Scheme {
 	_ = cache_v20250401s.AddToScheme(scheme)
 	_ = cdn_v20261001.AddToScheme(scheme)
 	_ = cdn_v20261001s.AddToScheme(scheme)
+	_ = certificateregistration_v20241101.AddToScheme(scheme)
+	_ = certificateregistration_v20241101s.AddToScheme(scheme)
 	_ = chaos_v20250101.AddToScheme(scheme)
 	_ = chaos_v20250101s.AddToScheme(scheme)
 	_ = cloudngfw_v20260601.AddToScheme(scheme)
@@ -9729,6 +9906,8 @@ func createScheme() *runtime.Scheme {
 	_ = documentdb_v20260315s.AddToScheme(scheme)
 	_ = documentdb_v20260601.AddToScheme(scheme)
 	_ = documentdb_v20260601s.AddToScheme(scheme)
+	_ = domainregistration_v20241101.AddToScheme(scheme)
+	_ = domainregistration_v20241101s.AddToScheme(scheme)
 	_ = durabletask_v20260201.AddToScheme(scheme)
 	_ = durabletask_v20260201s.AddToScheme(scheme)
 	_ = dynatrace_v20240424.AddToScheme(scheme)
@@ -9851,6 +10030,8 @@ func createScheme() *runtime.Scheme {
 	_ = operationsmanagement_v20151101ps.AddToScheme(scheme)
 	_ = oracle_v20260601.AddToScheme(scheme)
 	_ = oracle_v20260601s.AddToScheme(scheme)
+	_ = peering_v20250501.AddToScheme(scheme)
+	_ = peering_v20250501s.AddToScheme(scheme)
 	_ = policyinsights_v20241001.AddToScheme(scheme)
 	_ = policyinsights_v20241001s.AddToScheme(scheme)
 	_ = powerbidedicated_v20210101.AddToScheme(scheme)
@@ -9992,6 +10173,14 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &aadiam_customizations.PrivateLinkForAzureAdPrivateEndpointConnectionExtension{})
 	result = append(result, &alertsmanagement_customizations.ActionRuleExtension{})
 	result = append(result, &analysisservices_customizations.ServerExtension{})
+	result = append(result, &anyscale_customizations.CloudExtension{})
+	result = append(result, &anyscale_customizations.CloudsCloudResourceExtension{})
+	result = append(result, &anyscale_customizations.CloudsComputeConfigExtension{})
+	result = append(result, &anyscale_customizations.CloudsContainerImageExtension{})
+	result = append(result, &anyscale_customizations.CloudsProjectExtension{})
+	result = append(result, &anyscale_customizations.CloudsProjectsJobExtension{})
+	result = append(result, &anyscale_customizations.CloudsProjectsServiceExtension{})
+	result = append(result, &anyscale_customizations.CloudsProjectsWorkspaceExtension{})
 	result = append(result, &apicenter_customizations.ServiceExtension{})
 	result = append(result, &apicenter_customizations.ServicesMetadataSchemaExtension{})
 	result = append(result, &apicenter_customizations.ServicesWorkspaceExtension{})
@@ -10174,6 +10363,8 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &cache_customizations.RedisEnterprisePrivateEndpointConnectionExtension{})
 	result = append(result, &cache_customizations.RedisPrivateEndpointConnectionExtension{})
 	result = append(result, &cdn_customizations.CdnWebApplicationFirewallPolicyExtension{})
+	result = append(result, &certificateregistration_customizations.CertificateOrderExtension{})
+	result = append(result, &certificateregistration_customizations.CertificateOrdersCertificateExtension{})
 	result = append(result, &chaos_customizations.ExperimentExtension{})
 	result = append(result, &chaos_customizations.TargetExtension{})
 	result = append(result, &chaos_customizations.TargetsCapabilityExtension{})
@@ -10460,6 +10651,8 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &documentdb_customizations.FleetsFleetspacesFleetspaceAccountExtension{})
 	result = append(result, &documentdb_customizations.MongoClustersPrivateEndpointConnectionExtension{})
 	result = append(result, &documentdb_customizations.MongoClustersUserExtension{})
+	result = append(result, &domainregistration_customizations.DomainExtension{})
+	result = append(result, &domainregistration_customizations.DomainsDomainOwnershipIdentifierExtension{})
 	result = append(result, &durabletask_customizations.SchedulerExtension{})
 	result = append(result, &durabletask_customizations.SchedulersPrivateEndpointConnectionExtension{})
 	result = append(result, &durabletask_customizations.SchedulersRetentionPolicyExtension{})
@@ -10769,6 +10962,13 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &oracle_customizations.NetworkAnchorExtension{})
 	result = append(result, &oracle_customizations.OracleSubscriptionExtension{})
 	result = append(result, &oracle_customizations.ResourceAnchorExtension{})
+	result = append(result, &peering_customizations.PeerAsnExtension{})
+	result = append(result, &peering_customizations.PeeringExtension{})
+	result = append(result, &peering_customizations.PeeringServiceExtension{})
+	result = append(result, &peering_customizations.PeeringServicesConnectionMonitorTestExtension{})
+	result = append(result, &peering_customizations.PeeringServicesPrefixExtension{})
+	result = append(result, &peering_customizations.PeeringsRegisteredAsnExtension{})
+	result = append(result, &peering_customizations.PeeringsRegisteredPrefixExtension{})
 	result = append(result, &policyinsights_customizations.PolicyAttestationExtension{})
 	result = append(result, &policyinsights_customizations.PolicyRemediationExtension{})
 	result = append(result, &powerbidedicated_customizations.AutoScaleVCoreExtension{})
@@ -11164,6 +11364,60 @@ func indexAnalysisservicesServerBackupBlobContainerUri(rawObj client.Object) []s
 		return nil
 	}
 	return obj.Spec.BackupBlobContainerUri.Index()
+}
+
+// indexAnyscaleCloudsProjectsJobEnvVarsFromSecret an index function for anyscale_v20260901.CloudsProjectsJob .spec.properties.config.envVarsFromSecret
+func indexAnyscaleCloudsProjectsJobEnvVarsFromSecret(rawObj client.Object) []string {
+	obj, ok := rawObj.(*anyscale_v20260901.CloudsProjectsJob)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.Config == nil {
+		return nil
+	}
+	if obj.Spec.Properties.Config.EnvVarsFromSecret == nil {
+		return nil
+	}
+	return obj.Spec.Properties.Config.EnvVarsFromSecret.Index()
+}
+
+// indexAnyscaleCloudsProjectsJobWorkingDirFromSecret an index function for anyscale_v20260901.CloudsProjectsJob .spec.properties.config.workingDirFromSecret
+func indexAnyscaleCloudsProjectsJobWorkingDirFromSecret(rawObj client.Object) []string {
+	obj, ok := rawObj.(*anyscale_v20260901.CloudsProjectsJob)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.Config == nil {
+		return nil
+	}
+	if obj.Spec.Properties.Config.WorkingDirFromSecret == nil {
+		return nil
+	}
+	return obj.Spec.Properties.Config.WorkingDirFromSecret.Index()
+}
+
+// indexAnyscaleCloudsProjectsServiceEnvVarsFromSecret an index function for anyscale_v20260901.CloudsProjectsService .spec.properties.deploymentConfig.envVarsFromSecret
+func indexAnyscaleCloudsProjectsServiceEnvVarsFromSecret(rawObj client.Object) []string {
+	obj, ok := rawObj.(*anyscale_v20260901.CloudsProjectsService)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.DeploymentConfig == nil {
+		return nil
+	}
+	if obj.Spec.Properties.DeploymentConfig.EnvVarsFromSecret == nil {
+		return nil
+	}
+	return obj.Spec.Properties.DeploymentConfig.EnvVarsFromSecret.Index()
 }
 
 // indexApimanagementAuthorizationServerClientSecret an index function for apimanagement_v20240501.AuthorizationServer .spec.clientSecret
@@ -16237,6 +16491,18 @@ func indexDocumentdbDatabaseAccountsTableRoleAssignmentPrincipalIdFromConfig(raw
 	return obj.Spec.PrincipalIdFromConfig.Index()
 }
 
+// indexDomainregistrationDomainAuthCode an index function for domainregistration_v20241101.Domain .spec.authCode
+func indexDomainregistrationDomainAuthCode(rawObj client.Object) []string {
+	obj, ok := rawObj.(*domainregistration_v20241101.Domain)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.AuthCode == nil {
+		return nil
+	}
+	return obj.Spec.AuthCode.Index()
+}
+
 // indexElasticMonitorsOpenAIIntegrationKey an index function for elastic_v20250601.MonitorsOpenAIIntegration .spec.properties.key
 func indexElasticMonitorsOpenAIIntegrationKey(rawObj client.Object) []string {
 	obj, ok := rawObj.(*elastic_v20250601.MonitorsOpenAIIntegration)
@@ -18277,6 +18543,62 @@ func indexOracleGoldenGateDeploymentKey(rawObj client.Object) []string {
 		return nil
 	}
 	return obj.Spec.Properties.OggData.GroupToRolesMapping.Key.Index()
+}
+
+// indexPeeringPeeringDirectMd5AuthenticationKey an index function for peering_v20250501.Peering .spec.direct.connections.bgpSession.md5AuthenticationKey
+func indexPeeringPeeringDirectMd5AuthenticationKey(rawObj client.Object) []string {
+	obj, ok := rawObj.(*peering_v20250501.Peering)
+	if !ok {
+		return nil
+	}
+	var result []string
+	if obj.Spec.Direct == nil {
+		return nil
+	}
+	for _, connectionItem := range obj.Spec.Direct.Connections {
+		if connectionItem.BgpSession == nil {
+			continue
+		}
+		if connectionItem.BgpSession.Md5AuthenticationKey == nil {
+			continue
+		}
+		result = append(result, connectionItem.BgpSession.Md5AuthenticationKey.Index()...)
+	}
+	return result
+}
+
+// indexPeeringPeeringExchangeMd5AuthenticationKey an index function for peering_v20250501.Peering .spec.exchange.connections.bgpSession.md5AuthenticationKey
+func indexPeeringPeeringExchangeMd5AuthenticationKey(rawObj client.Object) []string {
+	obj, ok := rawObj.(*peering_v20250501.Peering)
+	if !ok {
+		return nil
+	}
+	var result []string
+	if obj.Spec.Exchange == nil {
+		return nil
+	}
+	for _, connectionItem := range obj.Spec.Exchange.Connections {
+		if connectionItem.BgpSession == nil {
+			continue
+		}
+		if connectionItem.BgpSession.Md5AuthenticationKey == nil {
+			continue
+		}
+		result = append(result, connectionItem.BgpSession.Md5AuthenticationKey.Index()...)
+	}
+	return result
+}
+
+// indexPeeringPeeringServicesPrefixPeeringServicePrefixKey an index function for peering_v20250501.PeeringServicesPrefix .spec.peeringServicePrefixKey
+func indexPeeringPeeringServicesPrefixPeeringServicePrefixKey(rawObj client.Object) []string {
+	obj, ok := rawObj.(*peering_v20250501.PeeringServicesPrefix)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.PeeringServicePrefixKey == nil {
+		return nil
+	}
+	return obj.Spec.PeeringServicePrefixKey.Index()
 }
 
 // indexQumuloFileSystemAdminPassword an index function for qumulo_v20260416.FileSystem .spec.adminPassword

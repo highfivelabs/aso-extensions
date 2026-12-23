@@ -1,13 +1,13 @@
 service,resource,attributes_total,official_kinds,attributes_official,ours_kinds,attributes_ours_beyond,attributes_uncovered,ours_from_upstream_pr,notes,attributes_distinct_total,attributes_distinct_official,attributes_distinct_ours_beyond,attributes_distinct_uncovered
 Anyscale.Platform,Anyscale.Platform/agreements,1,,0,,0,1,false,spec_api=2026-09-01,1,0,0,1
-Anyscale.Platform,Anyscale.Platform/clouds,3,,0,,0,3,false,spec_api=2026-09-01,3,0,0,3
-Anyscale.Platform,Anyscale.Platform/clouds/cloudResources,9,,0,,0,9,false,spec_api=2026-09-01,9,0,0,9
-Anyscale.Platform,Anyscale.Platform/clouds/computeConfigs,41,,0,,0,41,false,spec_api=2026-09-01,30,0,0,30
-Anyscale.Platform,Anyscale.Platform/clouds/containerImages,2,,0,,0,2,false,spec_api=2026-09-01,2,0,0,2
-Anyscale.Platform,Anyscale.Platform/clouds/projects,1,,0,,0,1,false,spec_api=2026-09-01,1,0,0,1
-Anyscale.Platform,Anyscale.Platform/clouds/projects/jobs,50,,0,,0,50,false,spec_api=2026-09-01,8,0,0,8
-Anyscale.Platform,Anyscale.Platform/clouds/projects/services,61,,0,,0,61,false,spec_api=2026-09-01,19,0,0,19
-Anyscale.Platform,Anyscale.Platform/clouds/projects/workspaces,44,,0,,0,44,false,spec_api=2026-09-01,3,0,0,3
+Anyscale.Platform,Anyscale.Platform/clouds,3,,0,anyscale.azure.hfl.dev/Cloud,3,0,false,spec_api=2026-09-01; ours_api=2026-09-01,3,0,3,0
+Anyscale.Platform,Anyscale.Platform/clouds/cloudResources,9,,0,anyscale.azure.hfl.dev/CloudsCloudResource,9,0,false,spec_api=2026-09-01; ours_api=2026-09-01,9,0,9,0
+Anyscale.Platform,Anyscale.Platform/clouds/computeConfigs,41,,0,anyscale.azure.hfl.dev/CloudsComputeConfig,41,0,false,spec_api=2026-09-01; ours_api=2026-09-01,30,0,30,0
+Anyscale.Platform,Anyscale.Platform/clouds/containerImages,2,,0,anyscale.azure.hfl.dev/CloudsContainerImage,2,0,false,spec_api=2026-09-01; ours_api=2026-09-01,2,0,2,0
+Anyscale.Platform,Anyscale.Platform/clouds/projects,1,,0,anyscale.azure.hfl.dev/CloudsProject,0,1,false,spec_api=2026-09-01; ours_api=2026-09-01,1,0,0,1
+Anyscale.Platform,Anyscale.Platform/clouds/projects/jobs,50,,0,anyscale.azure.hfl.dev/CloudsProjectsJob,50,0,false,spec_api=2026-09-01; ours_api=2026-09-01,8,0,8,0
+Anyscale.Platform,Anyscale.Platform/clouds/projects/services,61,,0,anyscale.azure.hfl.dev/CloudsProjectsService,61,0,false,spec_api=2026-09-01; ours_api=2026-09-01,19,0,19,0
+Anyscale.Platform,Anyscale.Platform/clouds/projects/workspaces,44,,0,anyscale.azure.hfl.dev/CloudsProjectsWorkspace,44,0,false,spec_api=2026-09-01; ours_api=2026-09-01,3,0,3,0
 ArizeAi.ObservabilityEval,ArizeAi.ObservabilityEval/organizations,22,,0,arize.azure.hfl.dev/Organization,22,0,false,spec_api=2024-10-01; ours_api=2024-10-01,22,0,22,0
 Commvault.ContentStore,Commvault.ContentStore/cloudAccounts,29,,0,commvault.azure.hfl.dev/CloudAccount,29,0,false,spec_api=2026-09-30; ours_api=2026-09-30,29,0,29,0
 Commvault.ContentStore,Commvault.ContentStore/cloudAccounts/plans,22,,0,commvault.azure.hfl.dev/CloudAccountsPlan,22,0,false,spec_api=2026-09-30; ours_api=2026-09-30,22,0,22,0
@@ -573,8 +573,8 @@ Microsoft.Cdn,Microsoft.Cdn/profiles/ruleSets,15,cdn.azure.com/RuleSet,0,,0,15,f
 Microsoft.Cdn,Microsoft.Cdn/profiles/ruleSets/rules,13,cdn.azure.com/Rule,7,,0,6,false,spec_api=2026-10-01; official_api=2023-05-01; official-api-differs-from-spec,13,13,0,0
 Microsoft.Cdn,Microsoft.Cdn/profiles/secrets,6,cdn.azure.com/Secret,6,,0,0,false,spec_api=2026-10-01; official_api=2023-05-01; official-api-differs-from-spec,6,6,0,0
 Microsoft.Cdn,Microsoft.Cdn/profiles/securityPolicies,6,cdn.azure.com/SecurityPolicy,4,,0,2,false,spec_api=2026-10-01; official_api=2023-05-01; official-api-differs-from-spec,6,4,0,2
-Microsoft.CertificateRegistration,Microsoft.CertificateRegistration/certificateOrders,11,,0,,0,11,false,spec_api=2024-11-01,11,0,0,11
-Microsoft.CertificateRegistration,Microsoft.CertificateRegistration/certificateOrders/certificates,5,,0,,0,5,false,spec_api=2024-11-01,5,0,0,5
+Microsoft.CertificateRegistration,Microsoft.CertificateRegistration/certificateOrders,11,,0,certificateregistration.azure.hfl.dev/CertificateOrder,11,0,false,spec_api=2024-11-01; ours_api=2024-11-01,11,0,11,0
+Microsoft.CertificateRegistration,Microsoft.CertificateRegistration/certificateOrders/certificates,5,,0,certificateregistration.azure.hfl.dev/CertificateOrdersCertificate,5,0,false,spec_api=2024-11-01; ours_api=2024-11-01,5,0,5,0
 Microsoft.Chaos,Microsoft.Chaos/experiments,20,,0,chaos.azure.hfl.dev/Experiment,20,0,false,spec_api=2025-01-01; ours_api=2025-01-01,20,0,20,0
 Microsoft.Chaos,Microsoft.Chaos/privateAccesses,3,,0,,0,3,false,spec_api=2024-03-22-preview; spec-preview-only,3,0,0,3
 Microsoft.Chaos,Microsoft.Chaos/targets,2,,0,chaos.azure.hfl.dev/Target,2,0,false,spec_api=2025-01-01; ours_api=2025-01-01,2,0,2,0
@@ -1044,8 +1044,8 @@ Microsoft.DocumentDB,Microsoft.DocumentDB/mongoClusters/privateEndpointConnectio
 Microsoft.DocumentDB,Microsoft.DocumentDB/mongoClusters/users,4,,0,documentdb.azure.hfl.dev/MongoClustersUser,4,0,false,spec_api=2026-06-01; ours_api=2026-06-01,4,0,4,0
 Microsoft.DocumentDB,Microsoft.DocumentDB/throughputPools,3,,0,,0,3,false,spec_api=2025-05-01-preview; spec-preview-only,3,0,0,3
 Microsoft.DocumentDB,Microsoft.DocumentDB/throughputPools/throughputPoolAccounts,2,,0,,0,2,false,spec_api=2025-05-01-preview; spec-preview-only,2,0,0,2
-Microsoft.DomainRegistration,Microsoft.DomainRegistration/domains,68,,0,,0,68,false,spec_api=2024-11-01,50,0,0,50
-Microsoft.DomainRegistration,Microsoft.DomainRegistration/domains/domainOwnershipIdentifiers,2,,0,,0,2,false,spec_api=2024-11-01,2,0,0,2
+Microsoft.DomainRegistration,Microsoft.DomainRegistration/domains,68,,0,domainregistration.azure.hfl.dev/Domain,68,0,false,spec_api=2024-11-01; ours_api=2024-11-01,50,0,50,0
+Microsoft.DomainRegistration,Microsoft.DomainRegistration/domains/domainOwnershipIdentifiers,2,,0,domainregistration.azure.hfl.dev/DomainsDomainOwnershipIdentifier,2,0,false,spec_api=2024-11-01; ours_api=2024-11-01,2,0,2,0
 Microsoft.DurableTask,Microsoft.DurableTask/schedulers,6,,0,durabletask.azure.hfl.dev/Scheduler,6,0,false,spec_api=2026-02-01; ours_api=2026-02-01,6,0,6,0
 Microsoft.DurableTask,Microsoft.DurableTask/schedulers/privateEndpointConnections,4,,0,durabletask.azure.hfl.dev/SchedulersPrivateEndpointConnection,3,1,false,spec_api=2026-02-01; ours_api=2026-02-01,4,0,3,1
 Microsoft.DurableTask,Microsoft.DurableTask/schedulers/retentionPolicies,2,,0,durabletask.azure.hfl.dev/SchedulersRetentionPolicy,2,0,false,spec_api=2026-02-01; ours_api=2026-02-01,2,0,2,0
@@ -1774,13 +1774,13 @@ Microsoft.Orbital,Microsoft.Orbital/groundStations,9,,0,,0,9,false,spec_api=2024
 Microsoft.Orbital,Microsoft.Orbital/l2Connections,7,,0,,0,7,false,spec_api=2024-03-01,7,0,0,7
 Microsoft.Orbital,Microsoft.Orbital/spacecrafts,12,,0,,0,12,false,spec_api=2022-11-01,12,0,0,12
 Microsoft.Orbital,Microsoft.Orbital/spacecrafts/contacts,5,,0,,0,5,false,spec_api=2022-11-01,5,0,0,5
-Microsoft.Peering,Microsoft.Peering/peerAsns,5,,0,,0,5,false,spec_api=2025-05-01,5,0,0,5
-Microsoft.Peering,Microsoft.Peering/peerings,36,,0,,0,36,false,spec_api=2025-05-01,27,0,0,27
-Microsoft.Peering,Microsoft.Peering/peerings/registeredAsns,1,,0,,0,1,false,spec_api=2025-05-01,1,0,0,1
-Microsoft.Peering,Microsoft.Peering/peerings/registeredPrefixes,1,,0,,0,1,false,spec_api=2025-05-01,1,0,0,1
-Microsoft.Peering,Microsoft.Peering/peeringServices,8,,0,,0,8,false,spec_api=2025-05-01,8,0,0,8
-Microsoft.Peering,Microsoft.Peering/peeringServices/connectionMonitorTests,4,,0,,0,4,false,spec_api=2025-05-01,4,0,0,4
-Microsoft.Peering,Microsoft.Peering/peeringServices/prefixes,2,,0,,0,2,false,spec_api=2025-05-01,2,0,0,2
+Microsoft.Peering,Microsoft.Peering/peerAsns,5,,0,peering.azure.hfl.dev/PeerAsn,5,0,false,spec_api=2025-05-01; ours_api=2025-05-01,5,0,5,0
+Microsoft.Peering,Microsoft.Peering/peerings,36,,0,peering.azure.hfl.dev/Peering,36,0,false,spec_api=2025-05-01; ours_api=2025-05-01,27,0,27,0
+Microsoft.Peering,Microsoft.Peering/peerings/registeredAsns,1,,0,peering.azure.hfl.dev/PeeringsRegisteredAsn,1,0,false,spec_api=2025-05-01; ours_api=2025-05-01,1,0,1,0
+Microsoft.Peering,Microsoft.Peering/peerings/registeredPrefixes,1,,0,peering.azure.hfl.dev/PeeringsRegisteredPrefix,1,0,false,spec_api=2025-05-01; ours_api=2025-05-01,1,0,1,0
+Microsoft.Peering,Microsoft.Peering/peeringServices,8,,0,peering.azure.hfl.dev/PeeringService,7,1,false,spec_api=2025-05-01; ours_api=2025-05-01,8,0,7,1
+Microsoft.Peering,Microsoft.Peering/peeringServices/connectionMonitorTests,4,,0,peering.azure.hfl.dev/PeeringServicesConnectionMonitorTest,4,0,false,spec_api=2025-05-01; ours_api=2025-05-01,4,0,4,0
+Microsoft.Peering,Microsoft.Peering/peeringServices/prefixes,2,,0,peering.azure.hfl.dev/PeeringServicesPrefix,2,0,false,spec_api=2025-05-01; ours_api=2025-05-01,2,0,2,0
 Microsoft.PlatformValidation,Microsoft.PlatformValidation/cloudValidations,3,,0,,0,3,false,spec_api=2026-08-01-preview; spec-preview-only,3,0,0,3
 Microsoft.PlatformValidation,Microsoft.PlatformValidation/cloudValidations/validationExecutionPlans,5,,0,,0,5,false,spec_api=2026-08-01-preview; spec-preview-only,5,0,0,5
 Microsoft.PlatformValidation,Microsoft.PlatformValidation/cloudValidations/validationExecutionPlans/executionPlanRuns,1,,0,,0,1,false,spec_api=2026-08-01-preview; spec-preview-only,1,0,0,1
