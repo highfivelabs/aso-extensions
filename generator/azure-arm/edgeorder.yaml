@@ -1,6 +1,7 @@
 # Azure Edge Hardware Center (Microsoft.EdgeOrder, 2024-02-01, the newest
 # stable version): addresses and order items.
-# Making an order item orders hardware. Azure Service Operator has none of it (docs/plan.md f137).
+# Making an order item orders hardware. A PUT creates either and updates
+# neither, so each is sent once (generator/write-once.txt). Azure Service Operator has none of it (docs/plan.md f137).
 # Owned by a resource group.
 typeFilters:
   - action: include
@@ -10,6 +11,13 @@ typeFilters:
   - action: prune
     group: edgeorder
     because: every other version is left alone
+typeTransformers:
+  - group: edgeorder
+    version: v20240201
+    name: ReverseShippingDetails_STATUS
+    property: SasKeyForLabel
+    remove: true
+    because: a shared access key; not shown in the status
 groupModelConfiguration:
   2024-02-01:
     Address:

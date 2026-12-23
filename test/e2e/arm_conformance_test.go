@@ -143,6 +143,9 @@ type conformanceFixture struct {
 	// keeps: a PUT on the resource once made changes nothing (Azure says
 	// so), so the change of tags is not checked.
 	keeps bool
+	// once: a PUT creates the resource and cannot update it, so a change
+	// of tags is refused and no reconcile sends a second PUT.
+	once bool
 	// propertyTags: the kind's tags are in the resource's properties, not
 	// beside them (Dev Center's catalogs and schedules, Device
 	// Registry's schemas).
@@ -298,7 +301,25 @@ func conformance(t *testing.T, gvk schema.GroupVersionKind, meta genruntime.ARMM
 		}
 	}
 
-	if hasTagMap(specSchema) && !fix.keeps {
+	if fix.once {
+		refused(t, change(t, obj, func(obj *unstructured.Unstructured) {
+			if err := unstructured.SetNestedField(obj.Object, map[string]any{"conformance": "2"}, "spec", "tags"); err != nil {
+				t.Fatal(err)
+			}
+		}), "changed tags", "spec.tags cannot be changed")
+		if err := change(t, obj, func(obj *unstructured.Unstructured) {
+			if err := unstructured.SetNestedField(obj.Object, map[string]any{}, "spec", "operatorSpec"); err != nil {
+				t.Fatal(err)
+			}
+		}); err != nil {
+			t.Fatal(err)
+		}
+		eventually(t, timeout, gvk.Kind+" Ready after another reconcile", readyUnstructured(obj))
+		if n := requests("PUT", id); n != 1 {
+			t.Fatalf("%s: %d PUTs, want 1", gvk.Kind, n)
+		}
+	}
+	if hasTagMap(specSchema) && !fix.keeps && !fix.once {
 		if err := change(t, obj, func(obj *unstructured.Unstructured) {
 			if err := unstructured.SetNestedField(obj.Object, map[string]any{"conformance": "2"}, "spec", "tags"); err != nil {
 				t.Fatal(err)

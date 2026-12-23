@@ -1131,6 +1131,9 @@ func init() {
 			"sourceInfo": map[string]any{"startTime": "2027-01-01T00:00:00Z", "schedule": "0.1:0:0"},
 			"sinkInfo":   map[string]any{"roleReference": armRef(c.in("Microsoft.DataBoxEdge/dataBoxEdgeDevices/edge/roles/compute"))}}}
 	}}
+	// An address and an order are made by one PUT and updated by none (f137).
+	f["edgeorder.azure.hfl.dev/Address"] = conformanceFixture{once: true}
+	f["edgeorder.azure.hfl.dev/OrderItem"] = conformanceFixture{once: true}
 	for k, v := range f {
 		conformanceFixtures[k] = v
 	}
