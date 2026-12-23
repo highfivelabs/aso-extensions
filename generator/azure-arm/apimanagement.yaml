@@ -48,14 +48,6 @@ typeFilters:
 typeTransformers:
   - group: apimanagement
     version: v20240501
-    name: SamplingSettings
-    property: Percentage
-    target:
-      name: float
-      optional: true
-    because: a percentage may be a fraction; the generator makes it a whole number because its bounds are (HFL-1765)
-  - group: apimanagement
-    version: v20240501
     name: LoggerContractProperties_STATUS
     property: Credentials
     remove: true
