@@ -3,8 +3,8 @@
 # assignments. Azure Service Operator has none of it (docs/plan.md f141). A
 # billing account, a department and an enrollment account are no kinds.
 #
-# Not here: policies, transfers, billing requests and subscription aliases, which
-# have no DELETE.
+# Not here: transfers and billing requests, which ask another person for an
+# answer.
 typeFilters:
   - action: include
     group: billing
@@ -33,3 +33,37 @@ groupModelConfiguration:
     BillingAccounts_EnrollmentAccounts_BillingRoleAssignment:
       $exportAs: BillingAccountsEnrollmentAccountsBillingRoleAssignment
       $supportedFrom: v0.1.0
+    # What an account, a profile and a customer allow, and the terms of a seat-based
+    # subscription (f149). None has a DELETE: detach-on-delete.
+    BillingAccounts_Policy:
+      $exportAs: BillingAccountsPolicy
+      $supportedFrom: v0.1.0
+    BillingAccounts_BillingProfiles_Policy:
+      $exportAs: BillingAccountsBillingProfilesPolicy
+      $supportedFrom: v0.1.0
+    BillingAccounts_Customers_Policy:
+      $exportAs: BillingAccountsCustomersPolicy
+      $supportedFrom: v0.1.0
+    BillingAccounts_BillingSubscriptionAlias:
+      $exportAs: BillingAccountsBillingSubscriptionAlias
+      $supportedFrom: v0.1.0
+    BillingSubscriptionAliasProperties:
+      BeneficiaryTenantId:
+        $referenceType: simple # a tenant's identifier
+      BillingProfileId:
+        $referenceType: arm # our BillingAccountsBillingProfile
+      CustomerId:
+        $referenceType: arm # a customer of the billing account
+      InvoiceSectionId:
+        $referenceType: arm # our BillingAccountsBillingProfilesInvoiceSection
+      ProductTypeId:
+        $referenceType: simple # a product's own identifier
+      SkuId:
+        $referenceType: simple # a SKU's own identifier
+      ProvisioningTenantId:
+        $referenceType: simple # a tenant's identifier
+    Beneficiary:
+      TenantId:
+        $referenceType: simple # a tenant's identifier
+      ObjectId:
+        $referenceType: simple # a user's identifier

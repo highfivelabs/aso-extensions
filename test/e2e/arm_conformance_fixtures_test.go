@@ -1187,6 +1187,29 @@ func init() {
 			return c.add(c.in("Microsoft.Monitor/accounts/workspace"))
 		}}
 	}
+	// Billing settings, recovery, API Management recipients, and children of
+	// services the manager does not read by name (f149).
+	f["recoveryservices.azure.hfl.dev/VaultsReplicationStorageClassificationMapping"] = inPath(map[string]any{"storageClassificationName": "standard"})
+	for _, kind := range []string{"ServiceNotificationsRecipientEmail", "ServiceNotificationsRecipientUser", "ServiceWorkspacesNotificationsRecipientEmail", "ServiceWorkspacesNotificationsRecipientUser"} {
+		f["apimanagement.azure.hfl.dev/"+kind] = inPath(map[string]any{"notificationName": "RequestPublisherNotificationMessage"})
+	}
+	for kind, owner := range map[string]string{
+		"billing.azure.hfl.dev/BillingAccountsPolicy":                   "",
+		"billing.azure.hfl.dev/BillingAccountsCustomersPolicy":          "/customers/customer",
+		"billing.azure.hfl.dev/BillingAccountsBillingSubscriptionAlias": "",
+	} {
+		f[kind] = conformanceFixture{owner: func(c *conformanceContext) string {
+			return c.add("/providers/Microsoft.Billing/billingAccounts/account" + owner)
+		}}
+	}
+	for kind, owner := range map[string]string{
+		"search.azure.hfl.dev/SearchServicesPrivateEndpointConnection":    "Microsoft.Search/searchServices/search",
+		"search.azure.hfl.dev/SearchServicesSharedPrivateLinkResource":    "Microsoft.Search/searchServices/search",
+		"communication.azure.hfl.dev/CommunicationServicesSmtpUsername":   "Microsoft.Communication/communicationServices/service",
+		"communication.azure.hfl.dev/EmailServicesDomainsSuppressionList": "Microsoft.Communication/emailServices/mail/domains/contoso.example",
+	} {
+		f[kind] = conformanceFixture{owner: func(c *conformanceContext) string { return c.add(c.in(owner)) }}
+	}
 	relay := conformanceFixture{spec: func(*conformanceContext) map[string]any { return map[string]any{"serviceBusNamespace": "relay"} }}
 	f["web.azure.hfl.dev/SitesHybridConnectionNamespacesRelay"] = relay
 	f["web.azure.hfl.dev/SitesSlotsHybridConnectionNamespacesRelay"] = relay

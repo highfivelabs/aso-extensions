@@ -1,10 +1,7 @@
 # Billing benefits (Microsoft.BillingBenefits, 2026-06-01, the newest
 # stable version): credits and their sources,
-# discounts, free services and commitments to spend (MACC). Azure Service Operator has none of it (docs/plan.md f140).
+# discounts, free services, commitments to spend (MACC), reservations and savings plans. Azure Service Operator has none of it (docs/plan.md f140).
 # Owned by a resource group and our Credit.
-#
-# Not here: reservationOrderAliases and savingsPlanOrderAliases, which are
-# purchases with no DELETE.
 typeFilters:
   - action: include
     group: billingbenefits
@@ -51,3 +48,26 @@ groupModelConfiguration:
     Macc_Spec:
       ManagedBy:
         $referenceType: simple # the resource that manages this one, in Azure's own words
+    # A reservation and a savings plan (f149): creating the object buys one, for one
+    # or more years, and there is no DELETE: detach-on-delete.
+    ReservationOrderAlias:
+      $exportAs: ReservationOrderAlias
+      $supportedFrom: v0.1.0
+    SavingsPlanOrderAlias:
+      $exportAs: SavingsPlanOrderAlias
+      $supportedFrom: v0.1.0
+    ReservationOrderAliasRequestProperties:
+      BillingScopeId:
+        $referenceType: arm # the subscription that pays
+    SavingsPlanOrderAliasProperties:
+      BillingScopeId:
+        $referenceType: arm # the subscription that pays
+    AppliedScopeProperties:
+      ManagementGroupId:
+        $referenceType: arm # our ManagementGroup
+      SubscriptionId:
+        $referenceType: arm # a subscription
+      ResourceGroupId:
+        $referenceType: arm # ASO's ResourceGroup
+      TenantId:
+        $referenceType: simple # a tenant's identifier

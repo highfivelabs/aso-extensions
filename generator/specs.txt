@@ -197,3 +197,5 @@ specification/softwareplan
 specification/azurestack
 specification/marketplaceordering
 specification/resourcemover
+specification/search
+specification/communication

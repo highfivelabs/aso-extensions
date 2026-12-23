@@ -894,8 +894,10 @@ var fixedParents = regexp.MustCompile(`(?i)^(.+)/providers/(Microsoft\.SecurityI
 
 // fixedChildParents are such pairs below a resource: an IoT hub's built-in
 // endpoint, the Relay namespace of an app's hybrid connection, a labelled SQL
-// column, a vulnerability assessment's rule and a group quota's resource provider.
-var fixedChildParents = regexp.MustCompile(`(?i)^(.+/(?:iothubs|groupquotas)/[^/]+|.+/providers/microsoft\.web/sites/[^/]+(?:/slots/[^/]+)?|.+/(?:databases|sqlpools)/[^/]+(?:/vulnerabilityassessments/[^/]+)?)/(?:eventhubendpoints/events|resourceproviders/[^/]+|hybridconnectionnamespaces/[^/]+|schemas/[^/]+/tables/[^/]+/columns/[^/]+|sqlvulnerabilityassessments/default|rules/[^/]+)$`)
+// column, a vulnerability assessment's rule, a group quota's resource provider,
+// a vault's backup fabric, a replication fabric's storage classification and an
+// API Management notification.
+var fixedChildParents = regexp.MustCompile(`(?i)^(.+/(?:iothubs|groupquotas|vaults|replicationfabrics|service|workspaces)/[^/]+|.+/providers/microsoft\.web/sites/[^/]+(?:/slots/[^/]+)?|.+/(?:databases|sqlpools)/[^/]+(?:/vulnerabilityassessments/[^/]+)?)/(?:eventhubendpoints/events|resourceproviders/[^/]+|backupfabrics/azure|replicationstorageclassifications/[^/]+|notifications/[^/]+|hybridconnectionnamespaces/[^/]+|schemas/[^/]+/tables/[^/]+/columns/[^/]+|sqlvulnerabilityassessments/default|rules/[^/]+)$`)
 
 // isFixedParent is whether scope is a fixed pair under a scope that exists.
 func (a *ARM) isFixedParent(scope string) bool {

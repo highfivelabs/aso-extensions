@@ -1,0 +1,51 @@
+# Private links of an AI Search service (Microsoft.Search, 2026-11-01, the newest
+# stable version): a connection to it, and one from it to a resource it reads.
+# Azure Service Operator has the service and neither (docs/plan.md f149). Owned by
+# the service's ARM ID: read by name, it would need the manager to list and watch
+# another API group.
+typeFilters:
+  - action: include
+    group: search
+    version: v20261101
+    because: the newest stable version
+  - action: prune
+    group: search
+    because: every other version is left alone
+typeTransformers:
+  - group: search
+    version: v20261101
+    name: PrivateEndpointConnectionProperties
+    property: ProvisioningState
+    remove: true
+    because: set by Azure; should be marked readOnly
+  - group: search
+    version: v20261101
+    name: SharedPrivateLinkResourceProperties
+    property: ProvisioningState
+    remove: true
+    because: set by Azure; should be marked readOnly
+  - group: search
+    version: v20261101
+    name: SharedPrivateLinkResourceProperties
+    property: Status
+    remove: true
+    because: set by Azure; should be marked readOnly
+groupModelConfiguration:
+  2026-11-01:
+    SearchServices_PrivateEndpointConnection:
+      $exportAs: SearchServicesPrivateEndpointConnection
+      $supportedFrom: v0.1.0
+    SearchServices_SharedPrivateLinkResource:
+      $exportAs: SearchServicesSharedPrivateLinkResource
+      $supportedFrom: v0.1.0
+    PrivateEndpointConnectionProperties_PrivateEndpoint:
+      Id:
+        $referenceType: arm # the private endpoint
+    PrivateEndpointConnectionProperties:
+      GroupId:
+        $referenceType: simple # the name of a sub-resource
+    SharedPrivateLinkResourceProperties:
+      PrivateLinkResourceId:
+        $referenceType: arm # the resource the search service reads
+      GroupId:
+        $referenceType: simple # the name of a sub-resource

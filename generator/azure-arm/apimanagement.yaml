@@ -405,6 +405,35 @@ groupModelConfiguration:
     ContentTypeContractProperties:
       Id:
         $referenceType: simple # the content type's own identifier
+    # Who is told of an event: an address, or a user of the service (f149).
+    Service_Notifications_RecipientEmail:
+      $exportAs: ServiceNotificationsRecipientEmail
+      $supportedFrom: v0.1.0
+      $operatorSpecProperties:
+        - name: NotificationName
+          type: string
+          description: 'The notification (such as RequestPublisherNotificationMessage) in the ARM ID; required, and fixed once set. <br> +kubebuilder:validation:MinLength=1 <br> +kubebuilder:validation:Pattern="^[^/?#%]+$"'
+    Service_Notifications_RecipientUser:
+      $exportAs: ServiceNotificationsRecipientUser
+      $supportedFrom: v0.1.0
+      $operatorSpecProperties:
+        - name: NotificationName
+          type: string
+          description: 'The notification (such as RequestPublisherNotificationMessage) in the ARM ID; required, and fixed once set. <br> +kubebuilder:validation:MinLength=1 <br> +kubebuilder:validation:Pattern="^[^/?#%]+$"'
+    Service_Workspaces_Notifications_RecipientEmail:
+      $exportAs: ServiceWorkspacesNotificationsRecipientEmail
+      $supportedFrom: v0.1.0
+      $operatorSpecProperties:
+        - name: NotificationName
+          type: string
+          description: 'The notification (such as RequestPublisherNotificationMessage) in the ARM ID; required, and fixed once set. <br> +kubebuilder:validation:MinLength=1 <br> +kubebuilder:validation:Pattern="^[^/?#%]+$"'
+    Service_Workspaces_Notifications_RecipientUser:
+      $exportAs: ServiceWorkspacesNotificationsRecipientUser
+      $supportedFrom: v0.1.0
+      $operatorSpecProperties:
+        - name: NotificationName
+          type: string
+          description: 'The notification (such as RequestPublisherNotificationMessage) in the ARM ID; required, and fixed once set. <br> +kubebuilder:validation:MinLength=1 <br> +kubebuilder:validation:Pattern="^[^/?#%]+$"'
   2026-11-01:
     Aigateway:
       $exportAs: AiGateway

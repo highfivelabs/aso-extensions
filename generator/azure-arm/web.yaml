@@ -334,6 +334,13 @@ groupModelConfiguration:
     StaticSiteBasicAuthPropertiesARMResourceProperties:
       Password:
         $importSecretMode: required # the static web app's basic authentication password: from a Secret
+    # An extension installed on an app and on a slot, named after it (f149).
+    Sites_Siteextension:
+      $exportAs: SitesSiteextension
+      $supportedFrom: v0.1.0
+    Sites_Slots_Siteextension:
+      $exportAs: SitesSlotsSiteextension
+      $supportedFrom: v0.1.0
   # Logic Apps API connections, custom APIs (custom connectors) and on-premises
   # data gateways (logicAppsManagementClient.json, 2016-06-01, their only
   # version; docs/plan.md f56). In a resource group.

@@ -45,3 +45,9 @@ featureProviders={operatorSpec.providerNamespace}/subscriptionFeatureRegistratio
 groupQuotas/resourceProviders={operatorSpec.resourceProviderName}/locationSettings
 recommendations={operatorSpec.recommendationId}/suppressions
 offerTypes=virtualmachine/publishers={operatorSpec.publisherId}/offers={operatorSpec.offerId}/plans={operatorSpec.planId}/agreements
+vaults/backupFabrics=Azure/backupProtectionIntent
+vaults/replicationFabrics/replicationStorageClassifications={operatorSpec.storageClassificationName}/replicationStorageClassificationMappings
+service/notifications={operatorSpec.notificationName}/recipientEmails
+service/notifications={operatorSpec.notificationName}/recipientUsers
+service/workspaces/notifications={operatorSpec.notificationName}/recipientEmails
+service/workspaces/notifications={operatorSpec.notificationName}/recipientUsers
