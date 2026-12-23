@@ -238,3 +238,4 @@ specification/saas
 specification/syntex
 specification/verifiedid
 specification/computebulkactions
+specification/hdinsight
