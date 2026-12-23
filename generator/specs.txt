@@ -202,3 +202,5 @@ specification/communication
 specification/frontdoor
 specification/serialconsole
 specification/providerhub
+specification/reservations/resource-manager/Microsoft.Capacity
+specification/trafficmanager

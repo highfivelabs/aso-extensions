@@ -53,3 +53,8 @@ service/workspaces/notifications={operatorSpec.notificationName}/recipientEmails
 service/workspaces/notifications={operatorSpec.notificationName}/recipientUsers
 vpnGateways/vpnConnections/vpnLinkConnections={operatorSpec.linkConnectionName}/sharedKeys
 managedInstances/restorableDroppedDatabases={operatorSpec.restorableDroppedDatabaseId}/backupShortTermRetentionPolicies
+staticSites/builds={operatorSpec.buildName}/databaseConnections
+staticSites/builds={operatorSpec.buildName}/linkedBackends
+staticSites/builds={operatorSpec.buildName}/userProvidedFunctionApps
+serverfarms/virtualNetworkConnections={operatorSpec.virtualNetworkConnectionName}/routes
+resourceProviders={operatorSpec.resourceProviderName}/locations={operatorSpec.location}/serviceLimits

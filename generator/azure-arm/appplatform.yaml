@@ -413,3 +413,7 @@ groupModelConfiguration:
     ApiPortalProperties:
       GatewayIds:
         $referenceType: arm # our SpringGateway
+    # The Enterprise tier's service registry (f154), named default, with no body.
+    Spring_ServiceRegistry:
+      $exportAs: SpringServiceRegistry
+      $supportedFrom: v0.1.0

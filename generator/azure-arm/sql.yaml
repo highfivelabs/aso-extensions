@@ -8,6 +8,12 @@
 # at the pin). The catalog's avm-res-sql-server needs both (2026-11-13).
 # Owned by ASO's Server and ServersDatabase.
 typeTransformers:
+  - group: sql
+    version: v20250101
+    name: ExtendedServerBlobAuditingPolicyProperties_STATUS;ExtendedDatabaseBlobAuditingPolicyProperties_STATUS
+    property: StorageAccountAccessKey
+    remove: true
+    because: a credential; not shown in the status
   - name: Servers_Databases_VulnerabilityAssessments_Rules_Baseline_Name_Spec
     group: sql
     version: v20250101
@@ -341,3 +347,20 @@ groupModelConfiguration:
         - name: RestorableDroppedDatabaseId
           type: string
           description: 'The dropped database in the ARM ID; required, and fixed once set. <br> +kubebuilder:validation:MinLength=1 <br> +kubebuilder:validation:Pattern="^[^/?#%]+$"'
+    # Auditing with a filter, of a server and of a database, and the cluster that holds a
+    # subnet's managed instances (f154).
+    Servers_ExtendedAuditingSetting:
+      $exportAs: ServersExtendedAuditingSetting
+      $supportedFrom: v0.1.0
+    Servers_Databases_ExtendedAuditingSetting:
+      $exportAs: ServersDatabasesExtendedAuditingSetting
+      $supportedFrom: v0.1.0
+    VirtualCluster:
+      $exportAs: VirtualCluster
+      $supportedFrom: v0.1.0
+    ExtendedServerBlobAuditingPolicyProperties:
+      StorageAccountAccessKey:
+        $importSecretMode: required # a storage account key
+    ExtendedDatabaseBlobAuditingPolicyProperties:
+      StorageAccountAccessKey:
+        $importSecretMode: required # a storage account key

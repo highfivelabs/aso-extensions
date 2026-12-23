@@ -1,6 +1,12 @@
 typeTransformers:
   - group: web
     version: v20260715
+    name: SourceControlProperties_STATUS
+    property: Token;TokenSecret;RefreshToken
+    remove: true
+    because: a credential; not shown in the status
+  - group: web
+    version: v20260715
     name: ContainerAppsConfiguration_STATUS
     property: DaprAIInstrumentationKey
     remove: true
@@ -365,6 +371,55 @@ groupModelConfiguration:
     ConnStringInfo:
       ConnectionString:
         $importSecretMode: optional # from a Secret (connectionStringFromSecret)
+    # An app's place in a virtual network, for the app and a slot, and the token App Service
+    # reads a code host with (f154). The token is the tenant's, one per host: GitHub, Bitbucket.
+    Sites_NetworkConfig:
+      $exportAs: SitesNetworkConfig
+      $supportedFrom: v0.1.0
+    Sites_Slots_NetworkConfig:
+      $exportAs: SitesSlotsNetworkConfig
+      $supportedFrom: v0.1.0
+    Sourcecontrol:
+      $exportAs: Sourcecontrol
+      $supportedFrom: v0.1.0
+    SwiftVirtualNetworkProperties:
+      SubnetResourceId:
+        $referenceType: arm # the subnet the app joins
+    SourceControlProperties:
+      Token:
+        $importSecretMode: required # an access token
+      TokenSecret:
+        $importSecretMode: required # an access token secret
+      RefreshToken:
+        $importSecretMode: required # a refresh token
+    StaticSites_Builds_DatabaseConnection:
+      $exportAs: StaticSitesBuildsDatabaseConnection
+      $supportedFrom: v0.1.0
+      $operatorSpecProperties:
+        - name: BuildName
+          type: string
+          description: 'The name of the build of the static web app, default for production, in the ARM ID; required, and fixed once set. <br> +kubebuilder:validation:MinLength=1 <br> +kubebuilder:validation:Pattern="^[^/?#%]+$"'
+    StaticSites_Builds_LinkedBackend:
+      $exportAs: StaticSitesBuildsLinkedBackend
+      $supportedFrom: v0.1.0
+      $operatorSpecProperties:
+        - name: BuildName
+          type: string
+          description: 'The name of the build of the static web app, default for production, in the ARM ID; required, and fixed once set. <br> +kubebuilder:validation:MinLength=1 <br> +kubebuilder:validation:Pattern="^[^/?#%]+$"'
+    StaticSites_Builds_UserProvidedFunctionApp:
+      $exportAs: StaticSitesBuildsUserProvidedFunctionApp
+      $supportedFrom: v0.1.0
+      $operatorSpecProperties:
+        - name: BuildName
+          type: string
+          description: 'The name of the build of the static web app, default for production, in the ARM ID; required, and fixed once set. <br> +kubebuilder:validation:MinLength=1 <br> +kubebuilder:validation:Pattern="^[^/?#%]+$"'
+    Serverfarms_VirtualNetworkConnections_Route:
+      $exportAs: ServerfarmsVirtualNetworkConnectionsRoute
+      $supportedFrom: v0.1.0
+      $operatorSpecProperties:
+        - name: VirtualNetworkConnectionName
+          type: string
+          description: 'The name of the connection of the plan to a virtual network in the ARM ID; required, and fixed once set. <br> +kubebuilder:validation:MinLength=1 <br> +kubebuilder:validation:Pattern="^[^/?#%]+$"'
   # Logic Apps API connections, custom APIs (custom connectors) and on-premises
   # data gateways (logicAppsManagementClient.json, 2016-06-01, their only
   # version; docs/plan.md f56). In a resource group.

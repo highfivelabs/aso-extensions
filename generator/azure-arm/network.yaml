@@ -1,6 +1,10 @@
 typeFilters:
   - action: include
     group: network
+    version: v20260901
+    because: the newest stable version of Traffic Manager, for its user metrics key
+  - action: include
+    group: network
     version: v20250501
     because: a stable version of the network security perimeter (2025-03-01, the version of ASO's network kinds, loses the spec side of these)
   - action: include
@@ -760,6 +764,12 @@ groupModelConfiguration:
       $resourceEmbeddedInParent: VirtualNetworkAppliances_Capability
 typeTransformers:
   - group: network
+    version: v20260901
+    name: UserMetricsProperties_STATUS
+    property: Key
+    remove: true
+    because: a credential; not shown in the status
+  - group: network
     version: v20260301
     name: ExplicitProxy_STATUS
     property: PacFile
@@ -875,3 +885,10 @@ typeTransformers:
     property: Id
     remove: true
     because: a child resource's own ARM ID (the spec's SubResource), which Azure sets; ASO's subnets and routes have none in their spec either
+  2026-09-01:
+    # The key a web page reports Real User Measurements to Traffic Manager with (f154).
+    TrafficManagerUserMetricsKey:
+      $exportAs: TrafficManagerUserMetricsKey
+      $supportedFrom: v0.1.0
+      $azureGeneratedSecrets:
+        - Key # made by Azure; a page sends it with its measurements

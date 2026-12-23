@@ -27,3 +27,5 @@ workspaces/sqlAdministrators/activeDirectory
 service/portalsettings/delegation
 service/portalsettings/signin
 service/portalsettings/signup
+sites/networkConfig/virtualNetwork
+sites/slots/networkConfig/virtualNetwork

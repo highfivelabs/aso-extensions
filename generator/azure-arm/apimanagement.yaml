@@ -440,6 +440,10 @@ groupModelConfiguration:
         - name: NotificationName
           type: string
           description: 'The notification (such as RequestPublisherNotificationMessage) in the ARM ID; required, and fixed once set. <br> +kubebuilder:validation:MinLength=1 <br> +kubebuilder:validation:Pattern="^[^/?#%]+$"'
+    # A user in a group (f154): the pair of names, with no body.
+    Service_Groups_User:
+      $exportAs: ServiceGroupsUser
+      $supportedFrom: v0.1.0
   2026-11-01:
     Aigateway:
       $exportAs: AiGateway

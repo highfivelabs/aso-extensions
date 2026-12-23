@@ -1,0 +1,25 @@
+# The limits of a subscription in a region (Microsoft.Capacity, 2020-10-25, the
+# newest stable version that has them): a PUT asks for a new limit. Azure
+# Service Operator has none of it (docs/plan.md f154). Reservation orders of the
+# same provider are bought at a price an action works out, so they are not here.
+# No DELETE: detach-on-delete.
+typeFilters:
+  - action: include
+    group: capacity
+    version: v20201025
+    because: the newest stable version
+  - action: prune
+    group: capacity
+    because: every other version is left alone
+groupModelConfiguration:
+  2020-10-25:
+    ResourceProviders_Locations_ServiceLimit:
+      $exportAs: ServiceLimit
+      $supportedFrom: v0.1.0
+      $operatorSpecProperties:
+        - name: ResourceProviderName
+          type: string
+          description: 'The resource provider the limit is of, such as Microsoft.Compute, in the ARM ID; required, and fixed once set. <br> +kubebuilder:validation:MinLength=1 <br> +kubebuilder:validation:Pattern="^[^/?#%]+$"'
+        - name: Location
+          type: string
+          description: 'The region in the ARM ID; required, and fixed once set. <br> +kubebuilder:validation:MinLength=1 <br> +kubebuilder:validation:Pattern="^[^/?#%]+$"'
