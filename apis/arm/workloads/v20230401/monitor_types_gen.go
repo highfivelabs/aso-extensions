@@ -1330,12 +1330,12 @@ type Error_STATUS struct {
 var _ genruntime.FromARMConverter = &Error_STATUS{}
 
 // NewEmptyARMValue returns an empty ARM value suitable for deserializing into
-func (error *Error_STATUS) NewEmptyARMValue() genruntime.ARMResourceStatus {
+func (errorValue *Error_STATUS) NewEmptyARMValue() genruntime.ARMResourceStatus {
 	return &arm.Error_STATUS{}
 }
 
 // PopulateFromARM populates a Kubernetes CRD object from an Azure ARM object
-func (error *Error_STATUS) PopulateFromARM(owner genruntime.ArbitraryOwnerReference, armInput interface{}) error {
+func (errorValue *Error_STATUS) PopulateFromARM(owner genruntime.ArbitraryOwnerReference, armInput interface{}) error {
 	typedInput, ok := armInput.(arm.Error_STATUS)
 	if !ok {
 		return fmt.Errorf("unexpected type supplied for PopulateFromARM() function. Expected arm.Error_STATUS, got %T", armInput)
@@ -1344,7 +1344,7 @@ func (error *Error_STATUS) PopulateFromARM(owner genruntime.ArbitraryOwnerRefere
 	// Set property "Code":
 	if typedInput.Code != nil {
 		code := *typedInput.Code
-		error.Code = &code
+		errorValue.Code = &code
 	}
 
 	// Set property "Details":
@@ -1354,19 +1354,19 @@ func (error *Error_STATUS) PopulateFromARM(owner genruntime.ArbitraryOwnerRefere
 		if err != nil {
 			return err
 		}
-		error.Details = append(error.Details, item1)
+		errorValue.Details = append(errorValue.Details, item1)
 	}
 
 	// Set property "Message":
 	if typedInput.Message != nil {
 		message := *typedInput.Message
-		error.Message = &message
+		errorValue.Message = &message
 	}
 
 	// Set property "Target":
 	if typedInput.Target != nil {
 		target := *typedInput.Target
-		error.Target = &target
+		errorValue.Target = &target
 	}
 
 	// No error
@@ -1374,10 +1374,10 @@ func (error *Error_STATUS) PopulateFromARM(owner genruntime.ArbitraryOwnerRefere
 }
 
 // AssignProperties_From_Error_STATUS populates our Error_STATUS from the provided source Error_STATUS
-func (error *Error_STATUS) AssignProperties_From_Error_STATUS(source *storage.Error_STATUS) error {
+func (errorValue *Error_STATUS) AssignProperties_From_Error_STATUS(source *storage.Error_STATUS) error {
 
 	// Code
-	error.Code = genruntime.ClonePointerToString(source.Code)
+	errorValue.Code = genruntime.ClonePointerToString(source.Code)
 
 	// Details
 	if source.Details != nil {
@@ -1390,33 +1390,33 @@ func (error *Error_STATUS) AssignProperties_From_Error_STATUS(source *storage.Er
 			}
 			detailList[detailIndex] = detail
 		}
-		error.Details = detailList
+		errorValue.Details = detailList
 	} else {
-		error.Details = nil
+		errorValue.Details = nil
 	}
 
 	// Message
-	error.Message = genruntime.ClonePointerToString(source.Message)
+	errorValue.Message = genruntime.ClonePointerToString(source.Message)
 
 	// Target
-	error.Target = genruntime.ClonePointerToString(source.Target)
+	errorValue.Target = genruntime.ClonePointerToString(source.Target)
 
 	// No error
 	return nil
 }
 
 // AssignProperties_To_Error_STATUS populates the provided destination Error_STATUS from our Error_STATUS
-func (error *Error_STATUS) AssignProperties_To_Error_STATUS(destination *storage.Error_STATUS) error {
+func (errorValue *Error_STATUS) AssignProperties_To_Error_STATUS(destination *storage.Error_STATUS) error {
 	// Create a new property bag
 	propertyBag := genruntime.NewPropertyBag()
 
 	// Code
-	destination.Code = genruntime.ClonePointerToString(error.Code)
+	destination.Code = genruntime.ClonePointerToString(errorValue.Code)
 
 	// Details
-	if error.Details != nil {
-		detailList := make([]storage.Error_STATUS_Unrolled, len(error.Details))
-		for detailIndex, detailItem := range error.Details {
+	if errorValue.Details != nil {
+		detailList := make([]storage.Error_STATUS_Unrolled, len(errorValue.Details))
+		for detailIndex, detailItem := range errorValue.Details {
 			var detail storage.Error_STATUS_Unrolled
 			err := detailItem.AssignProperties_To_Error_STATUS_Unrolled(&detail)
 			if err != nil {
@@ -1430,10 +1430,10 @@ func (error *Error_STATUS) AssignProperties_To_Error_STATUS(destination *storage
 	}
 
 	// Message
-	destination.Message = genruntime.ClonePointerToString(error.Message)
+	destination.Message = genruntime.ClonePointerToString(errorValue.Message)
 
 	// Target
-	destination.Target = genruntime.ClonePointerToString(error.Target)
+	destination.Target = genruntime.ClonePointerToString(errorValue.Target)
 
 	// Update the property bag
 	if len(propertyBag) > 0 {

@@ -2587,55 +2587,55 @@ type Schema struct {
 var _ genruntime.ARMTransformer = &Schema{}
 
 // ConvertToARM converts from a Kubernetes CRD object to an ARM object
-func (schema *Schema) ConvertToARM(resolved genruntime.ConvertToARMResolvedDetails) (interface{}, error) {
-	if schema == nil {
+func (schemaValue *Schema) ConvertToARM(resolved genruntime.ConvertToARMResolvedDetails) (interface{}, error) {
+	if schemaValue == nil {
 		return nil, nil
 	}
 	result := &arm.Schema{}
 
 	// Set property "ConnectionId":
-	if schema.ConnectionId != nil {
-		connectionId := *schema.ConnectionId
+	if schemaValue.ConnectionId != nil {
+		connectionId := *schemaValue.ConnectionId
 		result.ConnectionId = &connectionId
 	}
 
 	// Set property "Content":
-	if schema.Content != nil {
-		content := *schema.Content
+	if schemaValue.Content != nil {
+		content := *schemaValue.Content
 		result.Content = &content
 	}
 
 	// Set property "Direction":
-	if schema.Direction != nil {
+	if schemaValue.Direction != nil {
 		var temp string
-		temp = string(*schema.Direction)
+		temp = string(*schemaValue.Direction)
 		direction := arm.Direction(temp)
 		result.Direction = &direction
 	}
 
 	// Set property "Id":
-	if schema.Id != nil {
-		id := *schema.Id
+	if schemaValue.Id != nil {
+		id := *schemaValue.Id
 		result.Id = &id
 	}
 
 	// Set property "Name":
-	if schema.Name != nil {
-		name := *schema.Name
+	if schemaValue.Name != nil {
+		name := *schemaValue.Name
 		result.Name = &name
 	}
 
 	// Set property "SchemaType":
-	if schema.SchemaType != nil {
+	if schemaValue.SchemaType != nil {
 		var temp string
-		temp = string(*schema.SchemaType)
+		temp = string(*schemaValue.SchemaType)
 		schemaType := arm.SchemaType(temp)
 		result.SchemaType = &schemaType
 	}
 
 	// Set property "SchemaUri":
-	if schema.SchemaUri != nil {
-		schemaUriSecret, err := resolved.ResolvedSecrets.Lookup(*schema.SchemaUri)
+	if schemaValue.SchemaUri != nil {
+		schemaUriSecret, err := resolved.ResolvedSecrets.Lookup(*schemaValue.SchemaUri)
 		if err != nil {
 			return nil, eris.Wrap(err, "looking up secret for property SchemaUri")
 		}
@@ -2644,9 +2644,9 @@ func (schema *Schema) ConvertToARM(resolved genruntime.ConvertToARMResolvedDetai
 	}
 
 	// Set property "Status":
-	if schema.Status != nil {
+	if schemaValue.Status != nil {
 		var temp string
-		temp = string(*schema.Status)
+		temp = string(*schemaValue.Status)
 		status := arm.SchemaStatus(temp)
 		result.Status = &status
 	}
@@ -2654,12 +2654,12 @@ func (schema *Schema) ConvertToARM(resolved genruntime.ConvertToARMResolvedDetai
 }
 
 // NewEmptyARMValue returns an empty ARM value suitable for deserializing into
-func (schema *Schema) NewEmptyARMValue() genruntime.ARMResourceStatus {
+func (schemaValue *Schema) NewEmptyARMValue() genruntime.ARMResourceStatus {
 	return &arm.Schema{}
 }
 
 // PopulateFromARM populates a Kubernetes CRD object from an Azure ARM object
-func (schema *Schema) PopulateFromARM(owner genruntime.ArbitraryOwnerReference, armInput interface{}) error {
+func (schemaValue *Schema) PopulateFromARM(owner genruntime.ArbitraryOwnerReference, armInput interface{}) error {
 	typedInput, ok := armInput.(arm.Schema)
 	if !ok {
 		return fmt.Errorf("unexpected type supplied for PopulateFromARM() function. Expected arm.Schema, got %T", armInput)
@@ -2668,13 +2668,13 @@ func (schema *Schema) PopulateFromARM(owner genruntime.ArbitraryOwnerReference, 
 	// Set property "ConnectionId":
 	if typedInput.ConnectionId != nil {
 		connectionId := *typedInput.ConnectionId
-		schema.ConnectionId = &connectionId
+		schemaValue.ConnectionId = &connectionId
 	}
 
 	// Set property "Content":
 	if typedInput.Content != nil {
 		content := *typedInput.Content
-		schema.Content = &content
+		schemaValue.Content = &content
 	}
 
 	// Set property "Direction":
@@ -2682,19 +2682,19 @@ func (schema *Schema) PopulateFromARM(owner genruntime.ArbitraryOwnerReference, 
 		var temp string
 		temp = string(*typedInput.Direction)
 		direction := Direction(temp)
-		schema.Direction = &direction
+		schemaValue.Direction = &direction
 	}
 
 	// Set property "Id":
 	if typedInput.Id != nil {
 		id := *typedInput.Id
-		schema.Id = &id
+		schemaValue.Id = &id
 	}
 
 	// Set property "Name":
 	if typedInput.Name != nil {
 		name := *typedInput.Name
-		schema.Name = &name
+		schemaValue.Name = &name
 	}
 
 	// Set property "SchemaType":
@@ -2702,7 +2702,7 @@ func (schema *Schema) PopulateFromARM(owner genruntime.ArbitraryOwnerReference, 
 		var temp string
 		temp = string(*typedInput.SchemaType)
 		schemaType := SchemaType(temp)
-		schema.SchemaType = &schemaType
+		schemaValue.SchemaType = &schemaType
 	}
 
 	// no assignment for property "SchemaUri"
@@ -2712,7 +2712,7 @@ func (schema *Schema) PopulateFromARM(owner genruntime.ArbitraryOwnerReference, 
 		var temp string
 		temp = string(*typedInput.Status)
 		status := SchemaStatus(temp)
-		schema.Status = &status
+		schemaValue.Status = &status
 	}
 
 	// No error
@@ -2720,53 +2720,53 @@ func (schema *Schema) PopulateFromARM(owner genruntime.ArbitraryOwnerReference, 
 }
 
 // AssignProperties_From_Schema populates our Schema from the provided source Schema
-func (schema *Schema) AssignProperties_From_Schema(source *storage.Schema) error {
+func (schemaValue *Schema) AssignProperties_From_Schema(source *storage.Schema) error {
 
 	// ConnectionId
-	schema.ConnectionId = genruntime.ClonePointerToString(source.ConnectionId)
+	schemaValue.ConnectionId = genruntime.ClonePointerToString(source.ConnectionId)
 
 	// Content
-	schema.Content = genruntime.ClonePointerToString(source.Content)
+	schemaValue.Content = genruntime.ClonePointerToString(source.Content)
 
 	// Direction
 	if source.Direction != nil {
 		direction := *source.Direction
 		directionTemp := genruntime.ToEnum(direction, direction_Values)
-		schema.Direction = &directionTemp
+		schemaValue.Direction = &directionTemp
 	} else {
-		schema.Direction = nil
+		schemaValue.Direction = nil
 	}
 
 	// Id
-	schema.Id = genruntime.ClonePointerToString(source.Id)
+	schemaValue.Id = genruntime.ClonePointerToString(source.Id)
 
 	// Name
-	schema.Name = genruntime.ClonePointerToString(source.Name)
+	schemaValue.Name = genruntime.ClonePointerToString(source.Name)
 
 	// SchemaType
 	if source.SchemaType != nil {
 		schemaType := *source.SchemaType
 		schemaTypeTemp := genruntime.ToEnum(schemaType, schemaType_Values)
-		schema.SchemaType = &schemaTypeTemp
+		schemaValue.SchemaType = &schemaTypeTemp
 	} else {
-		schema.SchemaType = nil
+		schemaValue.SchemaType = nil
 	}
 
 	// SchemaUri
 	if source.SchemaUri != nil {
 		schemaUri := source.SchemaUri.Copy()
-		schema.SchemaUri = &schemaUri
+		schemaValue.SchemaUri = &schemaUri
 	} else {
-		schema.SchemaUri = nil
+		schemaValue.SchemaUri = nil
 	}
 
 	// Status
 	if source.Status != nil {
 		status := *source.Status
 		statusTemp := genruntime.ToEnum(status, schemaStatus_Values)
-		schema.Status = &statusTemp
+		schemaValue.Status = &statusTemp
 	} else {
-		schema.Status = nil
+		schemaValue.Status = nil
 	}
 
 	// No error
@@ -2774,49 +2774,49 @@ func (schema *Schema) AssignProperties_From_Schema(source *storage.Schema) error
 }
 
 // AssignProperties_To_Schema populates the provided destination Schema from our Schema
-func (schema *Schema) AssignProperties_To_Schema(destination *storage.Schema) error {
+func (schemaValue *Schema) AssignProperties_To_Schema(destination *storage.Schema) error {
 	// Create a new property bag
 	propertyBag := genruntime.NewPropertyBag()
 
 	// ConnectionId
-	destination.ConnectionId = genruntime.ClonePointerToString(schema.ConnectionId)
+	destination.ConnectionId = genruntime.ClonePointerToString(schemaValue.ConnectionId)
 
 	// Content
-	destination.Content = genruntime.ClonePointerToString(schema.Content)
+	destination.Content = genruntime.ClonePointerToString(schemaValue.Content)
 
 	// Direction
-	if schema.Direction != nil {
-		direction := string(*schema.Direction)
+	if schemaValue.Direction != nil {
+		direction := string(*schemaValue.Direction)
 		destination.Direction = &direction
 	} else {
 		destination.Direction = nil
 	}
 
 	// Id
-	destination.Id = genruntime.ClonePointerToString(schema.Id)
+	destination.Id = genruntime.ClonePointerToString(schemaValue.Id)
 
 	// Name
-	destination.Name = genruntime.ClonePointerToString(schema.Name)
+	destination.Name = genruntime.ClonePointerToString(schemaValue.Name)
 
 	// SchemaType
-	if schema.SchemaType != nil {
-		schemaType := string(*schema.SchemaType)
+	if schemaValue.SchemaType != nil {
+		schemaType := string(*schemaValue.SchemaType)
 		destination.SchemaType = &schemaType
 	} else {
 		destination.SchemaType = nil
 	}
 
 	// SchemaUri
-	if schema.SchemaUri != nil {
-		schemaUri := schema.SchemaUri.Copy()
+	if schemaValue.SchemaUri != nil {
+		schemaUri := schemaValue.SchemaUri.Copy()
 		destination.SchemaUri = &schemaUri
 	} else {
 		destination.SchemaUri = nil
 	}
 
 	// Status
-	if schema.Status != nil {
-		status := string(*schema.Status)
+	if schemaValue.Status != nil {
+		status := string(*schemaValue.Status)
 		destination.Status = &status
 	} else {
 		destination.Status = nil
@@ -2834,42 +2834,42 @@ func (schema *Schema) AssignProperties_To_Schema(destination *storage.Schema) er
 }
 
 // Initialize_From_Schema_STATUS populates our Schema from the provided source Schema_STATUS
-func (schema *Schema) Initialize_From_Schema_STATUS(source *Schema_STATUS) error {
+func (schemaValue *Schema) Initialize_From_Schema_STATUS(source *Schema_STATUS) error {
 
 	// ConnectionId
-	schema.ConnectionId = genruntime.ClonePointerToString(source.ConnectionId)
+	schemaValue.ConnectionId = genruntime.ClonePointerToString(source.ConnectionId)
 
 	// Content
-	schema.Content = genruntime.ClonePointerToString(source.Content)
+	schemaValue.Content = genruntime.ClonePointerToString(source.Content)
 
 	// Direction
 	if source.Direction != nil {
 		direction := genruntime.ToEnum(string(*source.Direction), direction_Values)
-		schema.Direction = &direction
+		schemaValue.Direction = &direction
 	} else {
-		schema.Direction = nil
+		schemaValue.Direction = nil
 	}
 
 	// Id
-	schema.Id = genruntime.ClonePointerToString(source.Id)
+	schemaValue.Id = genruntime.ClonePointerToString(source.Id)
 
 	// Name
-	schema.Name = genruntime.ClonePointerToString(source.Name)
+	schemaValue.Name = genruntime.ClonePointerToString(source.Name)
 
 	// SchemaType
 	if source.SchemaType != nil {
 		schemaType := genruntime.ToEnum(string(*source.SchemaType), schemaType_Values)
-		schema.SchemaType = &schemaType
+		schemaValue.SchemaType = &schemaType
 	} else {
-		schema.SchemaType = nil
+		schemaValue.SchemaType = nil
 	}
 
 	// Status
 	if source.Status != nil {
 		status := genruntime.ToEnum(string(*source.Status), schemaStatus_Values)
-		schema.Status = &status
+		schemaValue.Status = &status
 	} else {
-		schema.Status = nil
+		schemaValue.Status = nil
 	}
 
 	// No error
@@ -2904,12 +2904,12 @@ type Schema_STATUS struct {
 var _ genruntime.FromARMConverter = &Schema_STATUS{}
 
 // NewEmptyARMValue returns an empty ARM value suitable for deserializing into
-func (schema *Schema_STATUS) NewEmptyARMValue() genruntime.ARMResourceStatus {
+func (schemaValue *Schema_STATUS) NewEmptyARMValue() genruntime.ARMResourceStatus {
 	return &arm.Schema_STATUS{}
 }
 
 // PopulateFromARM populates a Kubernetes CRD object from an Azure ARM object
-func (schema *Schema_STATUS) PopulateFromARM(owner genruntime.ArbitraryOwnerReference, armInput interface{}) error {
+func (schemaValue *Schema_STATUS) PopulateFromARM(owner genruntime.ArbitraryOwnerReference, armInput interface{}) error {
 	typedInput, ok := armInput.(arm.Schema_STATUS)
 	if !ok {
 		return fmt.Errorf("unexpected type supplied for PopulateFromARM() function. Expected arm.Schema_STATUS, got %T", armInput)
@@ -2918,13 +2918,13 @@ func (schema *Schema_STATUS) PopulateFromARM(owner genruntime.ArbitraryOwnerRefe
 	// Set property "ConnectionId":
 	if typedInput.ConnectionId != nil {
 		connectionId := *typedInput.ConnectionId
-		schema.ConnectionId = &connectionId
+		schemaValue.ConnectionId = &connectionId
 	}
 
 	// Set property "Content":
 	if typedInput.Content != nil {
 		content := *typedInput.Content
-		schema.Content = &content
+		schemaValue.Content = &content
 	}
 
 	// Set property "Direction":
@@ -2932,19 +2932,19 @@ func (schema *Schema_STATUS) PopulateFromARM(owner genruntime.ArbitraryOwnerRefe
 		var temp string
 		temp = string(*typedInput.Direction)
 		direction := Direction_STATUS(temp)
-		schema.Direction = &direction
+		schemaValue.Direction = &direction
 	}
 
 	// Set property "Id":
 	if typedInput.Id != nil {
 		id := *typedInput.Id
-		schema.Id = &id
+		schemaValue.Id = &id
 	}
 
 	// Set property "Name":
 	if typedInput.Name != nil {
 		name := *typedInput.Name
-		schema.Name = &name
+		schemaValue.Name = &name
 	}
 
 	// Set property "SchemaType":
@@ -2952,7 +2952,7 @@ func (schema *Schema_STATUS) PopulateFromARM(owner genruntime.ArbitraryOwnerRefe
 		var temp string
 		temp = string(*typedInput.SchemaType)
 		schemaType := SchemaType_STATUS(temp)
-		schema.SchemaType = &schemaType
+		schemaValue.SchemaType = &schemaType
 	}
 
 	// Set property "Status":
@@ -2960,7 +2960,7 @@ func (schema *Schema_STATUS) PopulateFromARM(owner genruntime.ArbitraryOwnerRefe
 		var temp string
 		temp = string(*typedInput.Status)
 		status := SchemaStatus_STATUS(temp)
-		schema.Status = &status
+		schemaValue.Status = &status
 	}
 
 	// No error
@@ -2968,45 +2968,45 @@ func (schema *Schema_STATUS) PopulateFromARM(owner genruntime.ArbitraryOwnerRefe
 }
 
 // AssignProperties_From_Schema_STATUS populates our Schema_STATUS from the provided source Schema_STATUS
-func (schema *Schema_STATUS) AssignProperties_From_Schema_STATUS(source *storage.Schema_STATUS) error {
+func (schemaValue *Schema_STATUS) AssignProperties_From_Schema_STATUS(source *storage.Schema_STATUS) error {
 
 	// ConnectionId
-	schema.ConnectionId = genruntime.ClonePointerToString(source.ConnectionId)
+	schemaValue.ConnectionId = genruntime.ClonePointerToString(source.ConnectionId)
 
 	// Content
-	schema.Content = genruntime.ClonePointerToString(source.Content)
+	schemaValue.Content = genruntime.ClonePointerToString(source.Content)
 
 	// Direction
 	if source.Direction != nil {
 		direction := *source.Direction
 		directionTemp := genruntime.ToEnum(direction, direction_STATUS_Values)
-		schema.Direction = &directionTemp
+		schemaValue.Direction = &directionTemp
 	} else {
-		schema.Direction = nil
+		schemaValue.Direction = nil
 	}
 
 	// Id
-	schema.Id = genruntime.ClonePointerToString(source.Id)
+	schemaValue.Id = genruntime.ClonePointerToString(source.Id)
 
 	// Name
-	schema.Name = genruntime.ClonePointerToString(source.Name)
+	schemaValue.Name = genruntime.ClonePointerToString(source.Name)
 
 	// SchemaType
 	if source.SchemaType != nil {
 		schemaType := *source.SchemaType
 		schemaTypeTemp := genruntime.ToEnum(schemaType, schemaType_STATUS_Values)
-		schema.SchemaType = &schemaTypeTemp
+		schemaValue.SchemaType = &schemaTypeTemp
 	} else {
-		schema.SchemaType = nil
+		schemaValue.SchemaType = nil
 	}
 
 	// Status
 	if source.Status != nil {
 		status := *source.Status
 		statusTemp := genruntime.ToEnum(status, schemaStatus_STATUS_Values)
-		schema.Status = &statusTemp
+		schemaValue.Status = &statusTemp
 	} else {
-		schema.Status = nil
+		schemaValue.Status = nil
 	}
 
 	// No error
@@ -3014,41 +3014,41 @@ func (schema *Schema_STATUS) AssignProperties_From_Schema_STATUS(source *storage
 }
 
 // AssignProperties_To_Schema_STATUS populates the provided destination Schema_STATUS from our Schema_STATUS
-func (schema *Schema_STATUS) AssignProperties_To_Schema_STATUS(destination *storage.Schema_STATUS) error {
+func (schemaValue *Schema_STATUS) AssignProperties_To_Schema_STATUS(destination *storage.Schema_STATUS) error {
 	// Create a new property bag
 	propertyBag := genruntime.NewPropertyBag()
 
 	// ConnectionId
-	destination.ConnectionId = genruntime.ClonePointerToString(schema.ConnectionId)
+	destination.ConnectionId = genruntime.ClonePointerToString(schemaValue.ConnectionId)
 
 	// Content
-	destination.Content = genruntime.ClonePointerToString(schema.Content)
+	destination.Content = genruntime.ClonePointerToString(schemaValue.Content)
 
 	// Direction
-	if schema.Direction != nil {
-		direction := string(*schema.Direction)
+	if schemaValue.Direction != nil {
+		direction := string(*schemaValue.Direction)
 		destination.Direction = &direction
 	} else {
 		destination.Direction = nil
 	}
 
 	// Id
-	destination.Id = genruntime.ClonePointerToString(schema.Id)
+	destination.Id = genruntime.ClonePointerToString(schemaValue.Id)
 
 	// Name
-	destination.Name = genruntime.ClonePointerToString(schema.Name)
+	destination.Name = genruntime.ClonePointerToString(schemaValue.Name)
 
 	// SchemaType
-	if schema.SchemaType != nil {
-		schemaType := string(*schema.SchemaType)
+	if schemaValue.SchemaType != nil {
+		schemaType := string(*schemaValue.SchemaType)
 		destination.SchemaType = &schemaType
 	} else {
 		destination.SchemaType = nil
 	}
 
 	// Status
-	if schema.Status != nil {
-		status := string(*schema.Status)
+	if schemaValue.Status != nil {
+		status := string(*schemaValue.Status)
 		destination.Status = &status
 	} else {
 		destination.Status = nil
