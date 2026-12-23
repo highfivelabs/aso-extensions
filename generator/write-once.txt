@@ -31,3 +31,5 @@ Microsoft.ProviderHub/providerRegistrations/defaultRollouts
 Microsoft.DataMigration/databaseMigrations
 # A build runs when it is made, and another PUT could start it again (docs/plan.md f157).
 Microsoft.App/builders/builds
+# A validation run starts when it is made, and another PUT could start it again (docs/plan.md f163).
+Microsoft.PlatformValidation/cloudValidations/validationExecutionPlans/executionPlanRuns
