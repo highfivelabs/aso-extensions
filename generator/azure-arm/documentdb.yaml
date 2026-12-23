@@ -12,6 +12,10 @@
 typeFilters:
   - action: include
     group: documentdb
+    version: v20250501preview
+    because: the newest version with these resources, which no stable version has (docs/plan.md f156)
+  - action: include
+    group: documentdb
     version: v20240815
     because: the version of ASO's DatabaseAccount (v1api20240815, its storage version)
   - action: include
@@ -182,3 +186,14 @@ groupModelConfiguration:
     MongoClusters_User:
       $exportAs: MongoClustersUser
       $supportedFrom: v0.1.0
+  2025-05-01-preview:
+    # Throughput shared by Cosmos DB accounts. Preview only (f156).
+    ThroughputPool:
+      $exportAs: ThroughputPool
+      $supportedFrom: v0.1.0
+    ThroughputPools_ThroughputPoolAccount:
+      $exportAs: ThroughputPoolsThroughputPoolAccount
+      $supportedFrom: v0.1.0
+    ThroughputPoolAccountProperties:
+      AccountResourceIdentifier:
+        $referenceType: arm # the Cosmos DB account in the pool

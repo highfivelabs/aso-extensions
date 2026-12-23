@@ -1,6 +1,10 @@
 typeFilters:
   - action: include
     group: network
+    version: v20261001preview
+    because: the newest version with these resources, which no stable version has (docs/plan.md f156)
+  - action: include
+    group: network
     version: v20260901
     because: the newest stable version of Traffic Manager, for its user metrics key
   - action: include
@@ -770,6 +774,26 @@ groupModelConfiguration:
       $azureGeneratedSecrets:
         - Key # made by Azure; a page sends it with its measurements
 
+  2026-10-01-preview:
+    # Traffic Manager for private networks. Preview only (f156).
+    PrivateTrafficManagerProfile:
+      $exportAs: PrivateTrafficManagerProfile
+      $supportedFrom: v0.1.0
+    PrivateTrafficManagerProfiles_Endpoint:
+      $exportAs: PrivateTrafficManagerProfilesEndpoint
+      $supportedFrom: v0.1.0
+    PrivateTrafficManagerProfiles_HealthPolicy:
+      $exportAs: PrivateTrafficManagerProfilesHealthPolicy
+      $supportedFrom: v0.1.0
+    PrivateTrafficManagerProfiles_ProbingGateway:
+      $exportAs: PrivateTrafficManagerProfilesProbingGateway
+      $supportedFrom: v0.1.0
+    TopologyMap:
+      $exportAs: TopologyMap
+      $supportedFrom: v0.1.0
+    TopologyMaps_Site:
+      $exportAs: TopologyMapsSite
+      $supportedFrom: v0.1.0
 typeTransformers:
   - group: network
     version: v20260901

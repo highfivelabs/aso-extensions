@@ -36,6 +36,10 @@
 typeFilters:
   - action: include
     group: apimanagement
+    version: v20250901preview
+    because: the newest version with these resources, which no stable version has (docs/plan.md f156)
+  - action: include
+    group: apimanagement
     version: v20261101
     because: the only stable version of the AI gateways
   - action: include
@@ -46,6 +50,12 @@ typeFilters:
     group: apimanagement
     because: every other version is left alone (ASO has the service and most of its children)
 typeTransformers:
+  - group: apimanagement
+    version: v20250901preview
+    name: GatewayHostnameBindingKeyVault
+    property: LastStatus
+    remove: true
+    because: set by Azure; should be marked readOnly
   - group: apimanagement
     version: v20240501
     name: LoggerContractProperties_STATUS
@@ -478,3 +488,30 @@ groupModelConfiguration:
     AiGatewayToolServerOauth2Authentication:
       TokenUrl:
         $importSecretMode: never # the address tokens come from
+  2025-09-01-preview:
+    # A workspace gateway's host names, MCP tools, and client applications.
+    # Preview only (f156).
+    Gateways_HostnameBinding:
+      $exportAs: GatewaysHostnameBinding
+      $supportedFrom: v0.1.0
+    Service_Apis_Tool:
+      $exportAs: ServiceApisTool
+      $supportedFrom: v0.1.0
+    Service_ClientApplication:
+      $exportAs: ServiceClientApplication
+      $supportedFrom: v0.1.0
+    Service_ClientApplications_ProductLink:
+      $exportAs: ServiceClientApplicationsProductLink
+      $supportedFrom: v0.1.0
+    ToolContractProperties:
+      OperationId:
+        $referenceType: arm # the operation the tool calls
+    ClientApplicationContractProperties:
+      OwnerId:
+        $referenceType: arm # the user who owns the application
+    ClientApplicationProductLinkContractProperties:
+      ProductId:
+        $referenceType: arm # the product
+    GatewayHostnameBindingKeyVault:
+      IdentityClientId:
+        $importConfigMapMode: optional # the client ID of a managed identity
