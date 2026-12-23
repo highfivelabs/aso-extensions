@@ -1,0 +1,947 @@
+---
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  annotations:
+    controller-gen.kubebuilder.io/version: v0.19.0
+  name: assessmentprojectsgroupssqlassessments.migrate.azure.hfl.dev
+spec:
+  group: migrate.azure.hfl.dev
+  names:
+    categories:
+    - azure
+    - migrate
+    kind: AssessmentProjectsGroupsSqlAssessment
+    listKind: AssessmentProjectsGroupsSqlAssessmentList
+    plural: assessmentprojectsgroupssqlassessments
+    singular: assessmentprojectsgroupssqlassessment
+  scope: Namespaced
+  versions:
+  - additionalPrinterColumns:
+    - jsonPath: .status.conditions[?(@.type=='Ready')].status
+      name: Ready
+      type: string
+    - jsonPath: .status.conditions[?(@.type=='Ready')].severity
+      name: Severity
+      type: string
+    - jsonPath: .status.conditions[?(@.type=='Ready')].reason
+      name: Reason
+      type: string
+    - jsonPath: .status.conditions[?(@.type=='Ready')].message
+      name: Message
+      type: string
+    name: v20240115
+    schema:
+      openAPIV3Schema:
+        description: |-
+          Generator information:
+          - Generated from: /migrate/resource-manager/Microsoft.Migrate/AssessmentProjects/stable/2024-01-15/migrate.json
+          - ARM URI: /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Migrate/assessmentProjects/{projectName}/groups/{groupName}/sqlAssessments/{assessmentName}
+        properties:
+          apiVersion:
+            description: |-
+              APIVersion defines the versioned schema of this representation of an object.
+              Servers should convert recognized schemas to the latest internal value, and
+              may reject unrecognized values.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
+            type: string
+          kind:
+            description: |-
+              Kind is a string value representing the REST resource this object represents.
+              Servers may infer this from the endpoint the client submits requests to.
+              Cannot be updated.
+              In CamelCase.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
+            type: string
+          metadata:
+            type: object
+          spec:
+            properties:
+              assessmentType:
+                description: 'AssessmentType: Assessment type of the assessment.'
+                enum:
+                - AvsAssessment
+                - MachineAssessment
+                - SqlAssessment
+                - Unknown
+                - WebAppAssessment
+                type: string
+              asyncCommitModeIntent:
+                description: 'AsyncCommitModeIntent: Gets or sets user preference
+                  indicating intent of async commit mode.'
+                enum:
+                - DisasterRecovery
+                - HighAvailability
+                - None
+                type: string
+              azureLocation:
+                description: 'AzureLocation: Azure Location or Azure region where
+                  to which the machines will be migrated.'
+                type: string
+              azureName:
+                description: |-
+                  AzureName: The name of the resource in Azure. This is often the same as the name of the resource in Kubernetes but it
+                  doesn't have to be.
+                pattern: ^[^<>&:\?/#]{1,260}$
+                type: string
+              azureOfferCode:
+                description: 'AzureOfferCode: Azure Offer Code.'
+                enum:
+                - EA
+                - MSAZR0003P
+                - MSAZR0022P
+                - MSAZR0023P
+                - MSAZR0025P
+                - MSAZR0029P
+                - MSAZR0036P
+                - MSAZR0044P
+                - MSAZR0059P
+                - MSAZR0060P
+                - MSAZR0062P
+                - MSAZR0063P
+                - MSAZR0064P
+                - MSAZR0111P
+                - MSAZR0120P
+                - MSAZR0121P
+                - MSAZR0122P
+                - MSAZR0123P
+                - MSAZR0124P
+                - MSAZR0125P
+                - MSAZR0126P
+                - MSAZR0127P
+                - MSAZR0128P
+                - MSAZR0129P
+                - MSAZR0130P
+                - MSAZR0144P
+                - MSAZR0148P
+                - MSAZR0149P
+                - MSAZR0243P
+                - MSAZRDE0003P
+                - MSAZRDE0044P
+                - MSAZRUSGOV0003P
+                - MSMCAZR0044P
+                - MSMCAZR0059P
+                - MSMCAZR0060P
+                - MSMCAZR0063P
+                - MSMCAZR0120P
+                - MSMCAZR0121P
+                - MSMCAZR0125P
+                - MSMCAZR0128P
+                - SavingsPlan1Year
+                - SavingsPlan3Year
+                - Unknown
+                type: string
+              azureOfferCodeForVm:
+                description: 'AzureOfferCodeForVm: Gets or sets Azure Offer Code for
+                  VM.'
+                enum:
+                - EA
+                - MSAZR0003P
+                - MSAZR0022P
+                - MSAZR0023P
+                - MSAZR0025P
+                - MSAZR0029P
+                - MSAZR0036P
+                - MSAZR0044P
+                - MSAZR0059P
+                - MSAZR0060P
+                - MSAZR0062P
+                - MSAZR0063P
+                - MSAZR0064P
+                - MSAZR0111P
+                - MSAZR0120P
+                - MSAZR0121P
+                - MSAZR0122P
+                - MSAZR0123P
+                - MSAZR0124P
+                - MSAZR0125P
+                - MSAZR0126P
+                - MSAZR0127P
+                - MSAZR0128P
+                - MSAZR0129P
+                - MSAZR0130P
+                - MSAZR0144P
+                - MSAZR0148P
+                - MSAZR0149P
+                - MSAZR0243P
+                - MSAZRDE0003P
+                - MSAZRDE0044P
+                - MSAZRUSGOV0003P
+                - MSMCAZR0044P
+                - MSMCAZR0059P
+                - MSMCAZR0060P
+                - MSMCAZR0063P
+                - MSMCAZR0120P
+                - MSMCAZR0121P
+                - MSMCAZR0125P
+                - MSMCAZR0128P
+                - SavingsPlan1Year
+                - SavingsPlan3Year
+                - Unknown
+                type: string
+              azureSecurityOfferingType:
+                description: 'AzureSecurityOfferingType: Gets or sets a value indicating
+                  azure security offering type.'
+                enum:
+                - MDC
+                - "NO"
+                type: string
+              azureSqlDatabaseSettings:
+                description: 'AzureSqlDatabaseSettings: Gets or sets user configurable
+                  SQL database settings.'
+                properties:
+                  azureSqlComputeTier:
+                    description: 'AzureSqlComputeTier: Gets or sets the azure SQL
+                      compute tier.'
+                    enum:
+                    - Automatic
+                    - Provisioned
+                    - Serverless
+                    - Unknown
+                    type: string
+                  azureSqlDataBaseType:
+                    description: 'AzureSqlDataBaseType: Gets or sets the azure PAAS
+                      SQL instance type.'
+                    enum:
+                    - Automatic
+                    - ElasticPool
+                    - SingleDatabase
+                    - Unknown
+                    type: string
+                  azureSqlPurchaseModel:
+                    description: 'AzureSqlPurchaseModel: Gets or sets the azure SQL
+                      purchase model.'
+                    enum:
+                    - DTU
+                    - Unknown
+                    - VCore
+                    type: string
+                  azureSqlServiceTier:
+                    description: 'AzureSqlServiceTier: Gets or sets the azure SQL
+                      service tier.'
+                    enum:
+                    - Automatic
+                    - BusinessCritical
+                    - GeneralPurpose
+                    - HyperScale
+                    - Unknown
+                    type: string
+                type: object
+              azureSqlManagedInstanceSettings:
+                description: 'AzureSqlManagedInstanceSettings: Gets or sets user configurable
+                  SQL managed instance settings.'
+                properties:
+                  azureSqlInstanceType:
+                    description: 'AzureSqlInstanceType: Gets or sets the azure PAAS
+                      SQL instance type.'
+                    enum:
+                    - Automatic
+                    - InstancePools
+                    - SingleInstance
+                    - Unknown
+                    type: string
+                  azureSqlServiceTier:
+                    description: 'AzureSqlServiceTier: Gets or sets the azure SQL
+                      service tier.'
+                    enum:
+                    - Automatic
+                    - BusinessCritical
+                    - GeneralPurpose
+                    - HyperScale
+                    - Unknown
+                    type: string
+                type: object
+              azureSqlVmSettings:
+                description: 'AzureSqlVmSettings: Gets or sets user configurable SQL
+                  VM settings.'
+                properties:
+                  instanceSeries:
+                    description: |-
+                      InstanceSeries: Gets or sets the Azure VM families (calling instance series to keep it
+                      consistent with other targets).
+                    items:
+                      enum:
+                      - Av2_series
+                      - Basic_A0_A4
+                      - DC_Series
+                      - DS_series
+                      - DSv2_series
+                      - D_series
+                      - Dadsv5_series
+                      - Dasv4_series
+                      - Dasv5_series
+                      - Dav4_series
+                      - Ddsv4_series
+                      - Ddsv5_series
+                      - Ddv4_series
+                      - Ddv5_series
+                      - Dsv3_series
+                      - Dsv4_series
+                      - Dsv5_series
+                      - Dv2_series
+                      - Dv3_series
+                      - Dv4_series
+                      - Dv5_series
+                      - Eadsv5_series
+                      - Easv4_series
+                      - Easv5_series
+                      - Eav4_series
+                      - Ebdsv5_series
+                      - Ebsv5_series
+                      - Edsv4_series
+                      - Edsv5_series
+                      - Edv4_series
+                      - Edv5_series
+                      - Esv3_series
+                      - Esv4_series
+                      - Esv5_series
+                      - Ev3_series
+                      - Ev4_series
+                      - Ev5_series
+                      - F_series
+                      - Fs_series
+                      - Fsv2_series
+                      - GS_series
+                      - G_series
+                      - H_series
+                      - Ls_series
+                      - Lsv2_series
+                      - M_series
+                      - Mdsv2_series
+                      - Msv2_series
+                      - Mv2_series
+                      - Standard_A0_A7
+                      - Standard_A8_A11
+                      - Unknown
+                      type: string
+                    type: array
+                type: object
+              confidenceRatingInPercentage:
+                description: 'ConfidenceRatingInPercentage: Confidence Rating in Percentage.'
+                type: number
+              currency:
+                description: 'Currency: Currency in which prices should be reported.'
+                enum:
+                - ARS
+                - AUD
+                - BRL
+                - CAD
+                - CHF
+                - CNY
+                - DKK
+                - EUR
+                - GBP
+                - HKD
+                - IDR
+                - INR
+                - JPY
+                - KRW
+                - MXN
+                - MYR
+                - NOK
+                - NZD
+                - RUB
+                - SAR
+                - SEK
+                - TRY
+                - TWD
+                - USD
+                - Unknown
+                - ZAR
+                type: string
+              disasterRecoveryLocation:
+                description: |-
+                  DisasterRecoveryLocation: Gets or sets the Azure Location or Azure region where to which the machines
+                  will be migrated.
+                enum:
+                - AustraliaCentral
+                - AustraliaCentral2
+                - AustraliaEast
+                - AustraliaSoutheast
+                - BrazilSouth
+                - CanadaCentral
+                - CanadaEast
+                - CentralIndia
+                - CentralUs
+                - ChinaEast
+                - ChinaEast2
+                - ChinaNorth
+                - ChinaNorth2
+                - EastAsia
+                - EastUs
+                - EastUs2
+                - FranceCentral
+                - FranceSouth
+                - GermanyCentral
+                - GermanyNorth
+                - GermanyNortheast
+                - GermanyWestCentral
+                - JapanEast
+                - JapanWest
+                - KoreaCentral
+                - KoreaSouth
+                - NorthCentralUs
+                - NorthEurope
+                - NorwayEast
+                - NorwayWest
+                - QatarCentral
+                - SouthAfricaNorth
+                - SouthAfricaWest
+                - SouthCentralUs
+                - SouthIndia
+                - SoutheastAsia
+                - SwedenCentral
+                - SwitzerlandNorth
+                - SwitzerlandWest
+                - UAECentral
+                - UAENorth
+                - USDoDCentral
+                - USDoDEast
+                - USGovArizona
+                - USGovIowa
+                - USGovTexas
+                - USGovVirginia
+                - UkSouth
+                - UkWest
+                - Unknown
+                - UsNatEast
+                - UsNatWest
+                - UsSecCentral
+                - UsSecEast
+                - UsSecWest
+                - WestCentralUs
+                - WestEurope
+                - WestIndia
+                - WestUs
+                - WestUs2
+                type: string
+              discountPercentage:
+                description: 'DiscountPercentage: Custom discount percentage.'
+                type: number
+              eaSubscriptionId:
+                description: 'EaSubscriptionId: Gets or sets the Enterprise agreement
+                  subscription id.'
+                type: string
+              enableHadrAssessment:
+                description: 'EnableHadrAssessment: Gets or sets a value indicating
+                  whether HADR assessments needs to be created.'
+                type: boolean
+              entityUptime:
+                description: |-
+                  EntityUptime: Gets or sets the duration for which the entity (SQL, VMs) are up in the
+                  on-premises environment.
+                properties:
+                  daysPerMonth:
+                    description: 'DaysPerMonth: Gets the days per month.'
+                    type: integer
+                  hoursPerDay:
+                    description: 'HoursPerDay: Gets the hours per day.'
+                    type: integer
+                type: object
+              environmentType:
+                description: 'EnvironmentType: Gets or sets user configurable setting
+                  to display the environment type.'
+                enum:
+                - Production
+                - Test
+                type: string
+              groupType:
+                description: 'GroupType: Gets the group type for the assessment.'
+                enum:
+                - Default
+                - Import
+                type: string
+              isInternetAccessAvailable:
+                description: 'IsInternetAccessAvailable: Gets or sets a value indicating
+                  whether internet access is available.'
+                type: boolean
+              multiSubnetIntent:
+                description: 'MultiSubnetIntent: Gets or sets user preference indicating
+                  intent of multi-subnet configuration.'
+                enum:
+                - DisasterRecovery
+                - HighAvailability
+                - None
+                type: string
+              operatorSpec:
+                description: |-
+                  OperatorSpec: The specification for configuring operator behavior. This field is interpreted by the operator and not
+                  passed directly to Azure
+                properties:
+                  configMapExpressions:
+                    description: 'ConfigMapExpressions: configures where to place
+                      operator written dynamic ConfigMaps (created with CEL expressions).'
+                    items:
+                      description: |-
+                        DestinationExpression is a CEL expression and a destination to store the result in. The destination may
+                        be a secret or a configmap. The value of the expression is stored at the specified location in
+                        the destination.
+                      properties:
+                        annotations:
+                          additionalProperties:
+                            type: string
+                          description: Annotations is an optional set of annotations
+                            to apply to the destination resource.
+                          type: object
+                        key:
+                          description: |-
+                            Key is the key in the ConfigMap or Secret being written to. If the CEL expression in Value returns a string
+                            this is required to identify what key to write to. If the CEL expression in Value returns a map[string]string
+                            Key must not be set, instead the keys written will be determined dynamically based on the keys of the resulting
+                            map[string]string.
+                          type: string
+                        labels:
+                          additionalProperties:
+                            type: string
+                          description: Labels is an optional set of labels to apply
+                            to the destination resource.
+                          type: object
+                        name:
+                          description: |-
+                            Name is the name of the Kubernetes configmap or secret to write to.
+                            The configmap or secret will be created in the same namespace as the resource.
+                          type: string
+                        value:
+                          description: |-
+                            Value is a CEL expression. The CEL expression may return a string or a map[string]string. For more information
+                            on CEL in ASO see https://azure.github.io/azure-service-operator/guide/expressions/
+                          type: string
+                      required:
+                      - name
+                      - value
+                      type: object
+                    type: array
+                  secretExpressions:
+                    description: 'SecretExpressions: configures where to place operator
+                      written dynamic secrets (created with CEL expressions).'
+                    items:
+                      description: |-
+                        DestinationExpression is a CEL expression and a destination to store the result in. The destination may
+                        be a secret or a configmap. The value of the expression is stored at the specified location in
+                        the destination.
+                      properties:
+                        annotations:
+                          additionalProperties:
+                            type: string
+                          description: Annotations is an optional set of annotations
+                            to apply to the destination resource.
+                          type: object
+                        key:
+                          description: |-
+                            Key is the key in the ConfigMap or Secret being written to. If the CEL expression in Value returns a string
+                            this is required to identify what key to write to. If the CEL expression in Value returns a map[string]string
+                            Key must not be set, instead the keys written will be determined dynamically based on the keys of the resulting
+                            map[string]string.
+                          type: string
+                        labels:
+                          additionalProperties:
+                            type: string
+                          description: Labels is an optional set of labels to apply
+                            to the destination resource.
+                          type: object
+                        name:
+                          description: |-
+                            Name is the name of the Kubernetes configmap or secret to write to.
+                            The configmap or secret will be created in the same namespace as the resource.
+                          type: string
+                        value:
+                          description: |-
+                            Value is a CEL expression. The CEL expression may return a string or a map[string]string. For more information
+                            on CEL in ASO see https://azure.github.io/azure-service-operator/guide/expressions/
+                          type: string
+                      required:
+                      - name
+                      - value
+                      type: object
+                    type: array
+                type: object
+              optimizationLogic:
+                description: 'OptimizationLogic: Gets or sets SQL optimization logic.'
+                enum:
+                - MinimizeCost
+                - ModernizeToAzureSqlDb
+                - ModernizeToAzureSqlMi
+                - ModernizeToPaaS
+                type: string
+              osLicense:
+                description: 'OsLicense: Gets or sets user configurable setting to
+                  display the azure hybrid use benefit.'
+                enum:
+                - "No"
+                - Unknown
+                - "Yes"
+                type: string
+              owner:
+                description: |-
+                  Owner: The owner of the resource. The owner controls where the resource goes when it is deployed. The owner also
+                  controls the resources lifecycle. When the owner is deleted the resource will also be deleted. Owner is expected to be a
+                  reference to a migrate.azure.hfl.dev/AssessmentProjectsGroup resource
+                properties:
+                  armId:
+                    pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                    type: string
+                  name:
+                    description: This is the name of the Kubernetes resource to reference.
+                    type: string
+                type: object
+                x-kubernetes-validations:
+                - message: set exactly one of name and armId
+                  rule: has(self.name) != has(self.armId)
+              percentile:
+                description: |-
+                  Percentile: Percentile of the utilization data values to be considered while assessing
+                  machines.
+                enum:
+                - Percentile50
+                - Percentile90
+                - Percentile95
+                - Percentile99
+                type: string
+              perfDataEndTime:
+                description: 'PerfDataEndTime: Gets or sets the end time to consider
+                  performance data for assessment.'
+                type: string
+              perfDataStartTime:
+                description: 'PerfDataStartTime: Gets or sets the start time to consider
+                  performance data for assessment.'
+                type: string
+              reservedInstance:
+                description: 'ReservedInstance: Reserved instance.'
+                enum:
+                - None
+                - RI1Year
+                - RI3Year
+                type: string
+              reservedInstanceForVm:
+                description: 'ReservedInstanceForVm: Gets or sets azure reserved instance
+                  for VM.'
+                enum:
+                - None
+                - RI1Year
+                - RI3Year
+                type: string
+              scalingFactor:
+                description: |-
+                  ScalingFactor: Percentage of buffer that user wants on performance metrics when recommending
+                  Azure sizes.
+                type: number
+              sizingCriterion:
+                description: 'SizingCriterion: Assessment sizing criterion.'
+                enum:
+                - AsOnPremises
+                - PerformanceBased
+                type: string
+              sqlServerLicense:
+                description: 'SqlServerLicense: SQL server license.'
+                enum:
+                - "No"
+                - Unknown
+                - "Yes"
+                type: string
+              timeRange:
+                description: |-
+                  TimeRange: Time Range for which the historic utilization data should be considered for
+                  assessment.
+                enum:
+                - Custom
+                - Day
+                - Month
+                - Week
+                type: string
+            required:
+            - owner
+            type: object
+          status:
+            properties:
+              assessmentType:
+                description: 'AssessmentType: Assessment type of the assessment.'
+                type: string
+              asyncCommitModeIntent:
+                description: 'AsyncCommitModeIntent: Gets or sets user preference
+                  indicating intent of async commit mode.'
+                type: string
+              azureLocation:
+                description: 'AzureLocation: Azure Location or Azure region where
+                  to which the machines will be migrated.'
+                type: string
+              azureOfferCode:
+                description: 'AzureOfferCode: Azure Offer Code.'
+                type: string
+              azureOfferCodeForVm:
+                description: 'AzureOfferCodeForVm: Gets or sets Azure Offer Code for
+                  VM.'
+                type: string
+              azureSecurityOfferingType:
+                description: 'AzureSecurityOfferingType: Gets or sets a value indicating
+                  azure security offering type.'
+                type: string
+              azureSqlDatabaseSettings:
+                description: 'AzureSqlDatabaseSettings: Gets or sets user configurable
+                  SQL database settings.'
+                properties:
+                  azureSqlComputeTier:
+                    description: 'AzureSqlComputeTier: Gets or sets the azure SQL
+                      compute tier.'
+                    type: string
+                  azureSqlDataBaseType:
+                    description: 'AzureSqlDataBaseType: Gets or sets the azure PAAS
+                      SQL instance type.'
+                    type: string
+                  azureSqlPurchaseModel:
+                    description: 'AzureSqlPurchaseModel: Gets or sets the azure SQL
+                      purchase model.'
+                    type: string
+                  azureSqlServiceTier:
+                    description: 'AzureSqlServiceTier: Gets or sets the azure SQL
+                      service tier.'
+                    type: string
+                type: object
+              azureSqlManagedInstanceSettings:
+                description: 'AzureSqlManagedInstanceSettings: Gets or sets user configurable
+                  SQL managed instance settings.'
+                properties:
+                  azureSqlInstanceType:
+                    description: 'AzureSqlInstanceType: Gets or sets the azure PAAS
+                      SQL instance type.'
+                    type: string
+                  azureSqlServiceTier:
+                    description: 'AzureSqlServiceTier: Gets or sets the azure SQL
+                      service tier.'
+                    type: string
+                type: object
+              azureSqlVmSettings:
+                description: 'AzureSqlVmSettings: Gets or sets user configurable SQL
+                  VM settings.'
+                properties:
+                  instanceSeries:
+                    description: |-
+                      InstanceSeries: Gets or sets the Azure VM families (calling instance series to keep it
+                      consistent with other targets).
+                    items:
+                      type: string
+                    type: array
+                type: object
+              conditions:
+                description: 'Conditions: The observed state of the resource'
+                items:
+                  description: Condition defines an extension to status (an observation)
+                    of a resource
+                  properties:
+                    lastTransitionTime:
+                      description: LastTransitionTime is the last time the condition
+                        transitioned from one status to another.
+                      format: date-time
+                      type: string
+                    message:
+                      description: Message is a human readable message indicating
+                        details about the transition. This field may be empty.
+                      type: string
+                    observedGeneration:
+                      description: |-
+                        ObservedGeneration is the .metadata.generation that the condition was set based upon. For instance, if
+                        .metadata.generation is currently 12, but the .status.condition[x].observedGeneration is 9, the condition is out of date
+                        with respect to the current state of the instance.
+                      format: int64
+                      type: integer
+                    reason:
+                      description: |-
+                        Reason for the condition's last transition.
+                        Reasons are upper CamelCase (PascalCase) with no spaces. A reason is always provided, this field will not be empty.
+                      type: string
+                    severity:
+                      description: |-
+                        Severity with which to treat failures of this type of condition.
+                        For conditions which have positive polarity (Status == True is their normal/healthy state), this will be omitted when Status == True
+                        For conditions which have negative polarity (Status == False is their normal/healthy state), this will be omitted when Status == False.
+                        This is omitted in all cases when Status == Unknown
+                      type: string
+                    status:
+                      description: Status of the condition, one of True, False, or
+                        Unknown.
+                      type: string
+                    type:
+                      description: Type of condition.
+                      type: string
+                  required:
+                  - lastTransitionTime
+                  - reason
+                  - status
+                  - type
+                  type: object
+                type: array
+              confidenceRatingInPercentage:
+                description: 'ConfidenceRatingInPercentage: Confidence Rating in Percentage.'
+                type: number
+              createdTimestamp:
+                description: 'CreatedTimestamp: Date and Time when assessment was
+                  created.'
+                type: string
+              currency:
+                description: 'Currency: Currency in which prices should be reported.'
+                type: string
+              disasterRecoveryLocation:
+                description: |-
+                  DisasterRecoveryLocation: Gets or sets the Azure Location or Azure region where to which the machines
+                  will be migrated.
+                type: string
+              discountPercentage:
+                description: 'DiscountPercentage: Custom discount percentage.'
+                type: number
+              eaSubscriptionId:
+                description: 'EaSubscriptionId: Gets or sets the Enterprise agreement
+                  subscription id.'
+                type: string
+              enableHadrAssessment:
+                description: 'EnableHadrAssessment: Gets or sets a value indicating
+                  whether HADR assessments needs to be created.'
+                type: boolean
+              entityUptime:
+                description: |-
+                  EntityUptime: Gets or sets the duration for which the entity (SQL, VMs) are up in the
+                  on-premises environment.
+                properties:
+                  daysPerMonth:
+                    description: 'DaysPerMonth: Gets the days per month.'
+                    type: integer
+                  hoursPerDay:
+                    description: 'HoursPerDay: Gets the hours per day.'
+                    type: integer
+                type: object
+              environmentType:
+                description: 'EnvironmentType: Gets or sets user configurable setting
+                  to display the environment type.'
+                type: string
+              groupType:
+                description: 'GroupType: Gets the group type for the assessment.'
+                type: string
+              id:
+                description: |-
+                  Id: Fully qualified resource ID for the resource. E.g.
+                  "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}"
+                type: string
+              isInternetAccessAvailable:
+                description: 'IsInternetAccessAvailable: Gets or sets a value indicating
+                  whether internet access is available.'
+                type: boolean
+              multiSubnetIntent:
+                description: 'MultiSubnetIntent: Gets or sets user preference indicating
+                  intent of multi-subnet configuration.'
+                type: string
+              name:
+                description: 'Name: The name of the resource'
+                type: string
+              optimizationLogic:
+                description: 'OptimizationLogic: Gets or sets SQL optimization logic.'
+                type: string
+              osLicense:
+                description: 'OsLicense: Gets or sets user configurable setting to
+                  display the azure hybrid use benefit.'
+                type: string
+              percentile:
+                description: |-
+                  Percentile: Percentile of the utilization data values to be considered while assessing
+                  machines.
+                type: string
+              perfDataEndTime:
+                description: 'PerfDataEndTime: Gets or sets the end time to consider
+                  performance data for assessment.'
+                type: string
+              perfDataStartTime:
+                description: 'PerfDataStartTime: Gets or sets the start time to consider
+                  performance data for assessment.'
+                type: string
+              pricesTimestamp:
+                description: 'PricesTimestamp: Last time when rates were queried.'
+                type: string
+              provisioningState:
+                description: 'ProvisioningState: The status of the last operation.'
+                type: string
+              reservedInstance:
+                description: 'ReservedInstance: Reserved instance.'
+                type: string
+              reservedInstanceForVm:
+                description: 'ReservedInstanceForVm: Gets or sets azure reserved instance
+                  for VM.'
+                type: string
+              scalingFactor:
+                description: |-
+                  ScalingFactor: Percentage of buffer that user wants on performance metrics when recommending
+                  Azure sizes.
+                type: number
+              schemaVersion:
+                description: 'SchemaVersion: Schema version.'
+                type: string
+              sizingCriterion:
+                description: 'SizingCriterion: Assessment sizing criterion.'
+                type: string
+              sqlServerLicense:
+                description: 'SqlServerLicense: SQL server license.'
+                type: string
+              stage:
+                description: 'Stage: User configurable setting to display the Stage
+                  of Assessment.'
+                type: string
+              status:
+                description: 'Status: Whether assessment is in valid state and all
+                  machines have been assessed.'
+                type: string
+              systemData:
+                description: 'SystemData: Azure Resource Manager metadata containing
+                  createdBy and modifiedBy information.'
+                properties:
+                  createdAt:
+                    description: 'CreatedAt: The timestamp of resource creation (UTC).'
+                    type: string
+                  createdBy:
+                    description: 'CreatedBy: The identity that created the resource.'
+                    type: string
+                  createdByType:
+                    description: 'CreatedByType: The type of identity that created
+                      the resource.'
+                    type: string
+                  lastModifiedAt:
+                    description: 'LastModifiedAt: The timestamp of resource last modification
+                      (UTC)'
+                    type: string
+                  lastModifiedBy:
+                    description: 'LastModifiedBy: The identity that last modified
+                      the resource.'
+                    type: string
+                  lastModifiedByType:
+                    description: 'LastModifiedByType: The type of identity that last
+                      modified the resource.'
+                    type: string
+                type: object
+              timeRange:
+                description: |-
+                  TimeRange: Time Range for which the historic utilization data should be considered for
+                  assessment.
+                type: string
+              type:
+                description: 'Type: The type of the resource. E.g. "Microsoft.Compute/virtualMachines"
+                  or "Microsoft.Storage/storageAccounts"'
+                type: string
+              updatedTimestamp:
+                description: 'UpdatedTimestamp: Date and Time when assessment was
+                  last updated.'
+                type: string
+            type: object
+        type: object
+        x-kubernetes-validations:
+        - fieldPath: .spec.owner
+          message: spec.owner cannot be changed or removed; delete the object and
+            create it again
+          reason: FieldValueForbidden
+          rule: '!has(oldSelf.spec) || !has(oldSelf.spec.owner) || (has(self.spec)
+            && has(self.spec.owner) && self.spec.owner == oldSelf.spec.owner)'
+        - fieldPath: .spec.azureName
+          message: spec.azureName cannot be changed or removed once set; delete the
+            object and create it again
+          reason: FieldValueForbidden
+          rule: '!has(oldSelf.spec) || !has(oldSelf.spec.azureName) || size(oldSelf.spec.azureName)
+            == 0 || (has(self.spec) && has(self.spec.azureName) && self.spec.azureName
+            == oldSelf.spec.azureName)'
+    served: true
+    storage: true
+    subresources:
+      status: {}

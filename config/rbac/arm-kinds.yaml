@@ -120,6 +120,7 @@ rules:
   - management.azure.hfl.dev
   - manufacturingplatform.azure.hfl.dev
   - maps.azure.hfl.dev
+  - migrate.azure.hfl.dev
   - mission.azure.hfl.dev
   - mongodb.azure.hfl.dev
   - monitor.azure.hfl.dev
@@ -291,6 +292,7 @@ rules:
   - management.azure.hfl.dev
   - manufacturingplatform.azure.hfl.dev
   - maps.azure.hfl.dev
+  - migrate.azure.hfl.dev
   - mission.azure.hfl.dev
   - mongodb.azure.hfl.dev
   - monitor.azure.hfl.dev
