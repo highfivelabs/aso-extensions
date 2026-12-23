@@ -1,0 +1,134 @@
+# Azure Stream Analytics (Microsoft.StreamAnalytics, 2020-03-01, the newest
+# stable version): jobs, dedicated clusters and their private endpoints. Azure
+# Service Operator has none of it (docs/plan.md f111, docs/coverage/foundation.md
+# row t21b). Owned by a resource group and our Cluster.
+#
+# A job's inputs, outputs, functions and query (transformation) are declared
+# in the job, not as kinds of their own. Azure's PUT of a job replaces it, with
+# the lists its body carries, and a GET never returns their keys, so a job kept
+# beside separate children could only be PUT without them, or with children
+# that have lost their keys.
+typeFilters:
+  - action: include
+    group: streamanalytics
+    version: v20200301
+    because: the newest stable version
+  - action: prune
+    group: streamanalytics
+    because: every other version is left alone
+typeTransformers:
+  - group: streamanalytics
+    version: v20200301
+    name: AzureTableOutputDataSourceProperties_STATUS
+    property: AccountKey
+    remove: true
+    because: a credential; not shown in the status
+  - group: streamanalytics
+    version: v20200301
+    name: AzureSynapseDataSourceProperties_STATUS
+    property: Password
+    remove: true
+    because: a credential; not shown in the status
+  - group: streamanalytics
+    version: v20200301
+    name: DocumentDbOutputDataSourceProperties_STATUS
+    property: AccountKey
+    remove: true
+    because: a credential; not shown in the status
+  - group: streamanalytics
+    version: v20200301
+    name: AzureFunctionOutputDataSourceProperties_STATUS
+    property: ApiKey
+    remove: true
+    because: a credential; not shown in the status
+  - group: streamanalytics
+    version: v20200301
+    name: AzureSqlDatabaseDataSourceProperties_STATUS
+    property: Password
+    remove: true
+    because: a credential; not shown in the status
+  - group: streamanalytics
+    version: v20200301
+    name: AzureSqlReferenceInputDataSourceProperties_STATUS
+    property: Password
+    remove: true
+    because: a credential; not shown in the status
+  - group: streamanalytics
+    version: v20200301
+    name: IoTHubStreamInputDataSourceProperties_STATUS
+    property: SharedAccessPolicyKey
+    remove: true
+    because: a credential; not shown in the status
+  - group: streamanalytics
+    version: v20200301
+    name: StorageAccount_STATUS
+    property: AccountKey
+    remove: true
+    because: a credential; not shown in the status
+  - group: streamanalytics
+    version: v20200301
+    name: JobStorageAccount_STATUS
+    property: AccountKey
+    remove: true
+    because: a credential; not shown in the status
+  - group: streamanalytics
+    version: v20200301
+    name: AzureMachineLearningWebServiceFunctionBindingProperties_STATUS
+    property: ApiKey
+    remove: true
+    because: a credential; not shown in the status
+groupModelConfiguration:
+  2020-03-01:
+    Streamingjob:
+      $exportAs: StreamingJob
+      $supportedFrom: v0.1.0
+    Cluster:
+      $exportAs: Cluster
+      $supportedFrom: v0.1.0
+    Clusters_PrivateEndpoint:
+      $exportAs: ClustersPrivateEndpoint
+      $supportedFrom: v0.1.0
+    Streamingjobs_Input:
+      $resourceEmbeddedInParent: Streamingjob # declared in the job (above)
+    Streamingjobs_Output:
+      $resourceEmbeddedInParent: Streamingjob # declared in the job (above)
+    Streamingjobs_Function:
+      $resourceEmbeddedInParent: Streamingjob # declared in the job (above)
+    Streamingjobs_Transformation:
+      $resourceEmbeddedInParent: Streamingjob # declared in the job (above)
+    AzureTableOutputDataSourceProperties:
+      AccountKey:
+        $importSecretMode: optional # a credential; not used with a managed identity
+    AzureSynapseDataSourceProperties:
+      Password:
+        $importSecretMode: optional # a credential; not used with a managed identity
+    DocumentDbOutputDataSourceProperties:
+      AccountKey:
+        $importSecretMode: optional # a credential; not used with a managed identity
+    AzureFunctionOutputDataSourceProperties:
+      ApiKey:
+        $importSecretMode: optional # a credential; not used with a managed identity
+    AzureSqlDatabaseDataSourceProperties:
+      Password:
+        $importSecretMode: optional # a credential; not used with a managed identity
+    AzureSqlReferenceInputDataSourceProperties:
+      Password:
+        $importSecretMode: optional # a credential; not used with a managed identity
+    IoTHubStreamInputDataSourceProperties:
+      SharedAccessPolicyKey:
+        $importSecretMode: optional # a credential; not used with a managed identity
+    StorageAccount:
+      AccountKey:
+        $importSecretMode: optional # a credential; not used with a managed identity
+    JobStorageAccount:
+      AccountKey:
+        $importSecretMode: optional # a credential; not used with a managed identity
+    AzureMachineLearningWebServiceFunctionBindingProperties:
+      ApiKey:
+        $importSecretMode: optional # a credential; not used with a managed identity
+    ClusterInfo:
+      Id:
+        $referenceType: arm # the cluster the job runs on (our Cluster)
+    PrivateLinkServiceConnectionProperties:
+      PrivateLinkServiceId:
+        $referenceType: arm # the resource the private endpoint reaches
