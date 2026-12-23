@@ -1,0 +1,16 @@
+# Azure Resource Graph (Microsoft.ResourceGraph, 2024-04-01, the newest stable
+# version): shared queries. Azure Service Operator has none of it (docs/plan.md
+# f127). Owned by a resource group. Making a Query saves it; it runs nothing.
+typeFilters:
+  - action: include
+    group: resourcegraph
+    version: v20240401
+    because: the newest stable version
+  - action: prune
+    group: resourcegraph
+    because: every other version is left alone
+groupModelConfiguration:
+  2024-04-01:
+    Query:
+      $exportAs: Query
+      $supportedFrom: v0.1.0

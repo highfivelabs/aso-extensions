@@ -1,0 +1,125 @@
+# Azure Stack Edge and Data Box Gateway (Microsoft.DataBoxEdge, 2023-12-01, the
+# newest stable version): a device, its order, compute roles and their add-ons,
+# shares, storage accounts, triggers and users. Azure Service Operator has none
+# of it (docs/plan.md f127). Owned by a resource group and our
+# DataBoxEdgeDevice and what is under it. A DataBoxEdgeDevice is the record of a
+# device: a person activates the device itself.
+typeFilters:
+  - action: include
+    group: databoxedge
+    version: v20231201
+    because: the newest stable version
+  - action: prune
+    group: databoxedge
+    because: every other version is left alone
+typeTransformers:
+  - group: databoxedge
+    version: v20231201
+    name: AsymmetricEncryptedSecret_STATUS
+    property: Value
+    remove: true
+    because: a credential; not shown in the status
+  - group: databoxedge
+    version: v20231201
+    name: AsymmetricEncryptedSecret_STATUS
+    property: EncryptionCertThumbprint
+    remove: true
+    because: a credential; not shown in the status
+  - group: databoxedge
+    version: v20231201
+    name: ShareProperties
+    property: RefreshDetails
+    remove: true
+    because: set by Azure; should be marked readOnly
+  - group: databoxedge
+    version: v20231201
+    name: StorageAccountCredentialProperties_STATUS
+    property: ConnectionString
+    remove: true
+    because: a credential; not shown in the status
+groupModelConfiguration:
+  2023-12-01:
+    DataBoxEdgeDevice:
+      $exportAs: DataBoxEdgeDevice
+      $supportedFrom: v0.1.0
+    DataBoxEdgeDevices_BandwidthSchedule:
+      $exportAs: DataBoxEdgeDevicesBandwidthSchedule
+      $supportedFrom: v0.1.0
+    DataBoxEdgeDevices_DiagnosticProactiveLogCollectionSetting:
+      $exportAs: DataBoxEdgeDevicesDiagnosticProactiveLogCollectionSetting
+      $supportedFrom: v0.1.0
+    DataBoxEdgeDevices_DiagnosticRemoteSupportSetting:
+      $exportAs: DataBoxEdgeDevicesDiagnosticRemoteSupportSetting
+      $supportedFrom: v0.1.0
+    DataBoxEdgeDevices_Order:
+      $exportAs: DataBoxEdgeDevicesOrder
+      $supportedFrom: v0.1.0
+    DataBoxEdgeDevices_Role:
+      $exportAs: DataBoxEdgeDevicesRole
+      $supportedFrom: v0.1.0
+    DataBoxEdgeDevices_Roles_Addon:
+      $exportAs: DataBoxEdgeDevicesRolesAddon
+      $supportedFrom: v0.1.0
+    DataBoxEdgeDevices_Roles_MonitoringConfig:
+      $exportAs: DataBoxEdgeDevicesRolesMonitoringConfig
+      $supportedFrom: v0.1.0
+    DataBoxEdgeDevices_Share:
+      $exportAs: DataBoxEdgeDevicesShare
+      $supportedFrom: v0.1.0
+    DataBoxEdgeDevices_StorageAccount:
+      $exportAs: DataBoxEdgeDevicesStorageAccount
+      $supportedFrom: v0.1.0
+    DataBoxEdgeDevices_StorageAccountCredential:
+      $exportAs: DataBoxEdgeDevicesStorageAccountCredential
+      $supportedFrom: v0.1.0
+    DataBoxEdgeDevices_StorageAccounts_Container:
+      $exportAs: DataBoxEdgeDevicesStorageAccountsContainer
+      $supportedFrom: v0.1.0
+    DataBoxEdgeDevices_Trigger:
+      $exportAs: DataBoxEdgeDevicesTrigger
+      $supportedFrom: v0.1.0
+    DataBoxEdgeDevices_User:
+      $exportAs: DataBoxEdgeDevicesUser
+      $supportedFrom: v0.1.0
+    AsymmetricEncryptedSecret:
+      Value:
+        $importSecretMode: required # a password, key or connection string, encrypted with the device's key
+      EncryptionCertThumbprint:
+        $importSecretMode: required # the thumbprint of the device's certificate, which Azure treats as a secret
+    StorageAccountCredentialProperties:
+      ConnectionString:
+        $importSecretMode: required # a storage account's connection string
+      StorageAccountId:
+        $referenceType: arm # ASO's StorageAccount
+    StorageAccountProperties:
+      StorageAccountCredentialId:
+        $referenceType: arm # our DataBoxEdgeDevicesStorageAccountCredential
+    AzureContainerInfo:
+      StorageAccountCredentialId:
+        $referenceType: arm # our DataBoxEdgeDevicesStorageAccountCredential
+    ArcAddonProperties:
+      SubscriptionId:
+        $referenceType: simple # the subscription of the Arc-enabled cluster
+    MECRoleProperties:
+      ResourceUniqueId:
+        $referenceType: simple # the resource's unique ID, not an ARM ID
+    MetricConfiguration:
+      ResourceId:
+        $referenceType: arm # the resource whose metrics go out
+    UserAccessRight:
+      UserId:
+        $referenceType: arm # our DataBoxEdgeDevicesUser
+    MountPointMap:
+      ShareId:
+        $referenceType: arm # our DataBoxEdgeDevicesShare
+    FileSourceInfo:
+      ShareId:
+        $referenceType: arm # our DataBoxEdgeDevicesShare
+    RoleSinkInfo:
+      RoleId:
+        $referenceType: arm # our DataBoxEdgeDevicesRole
+    IoTDeviceInfo:
+      DeviceId:
+        $referenceType: simple # a device's name in IoT Hub
+      IoTHostHubId:
+        $referenceType: arm # ASO's IotHub

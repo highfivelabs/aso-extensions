@@ -154,3 +154,6 @@ specification/iotoperations
 specification/botservice
 specification/datamigration
 specification/workloads
+specification/databoxedge
+specification/automanage
+specification/resourcegraph
