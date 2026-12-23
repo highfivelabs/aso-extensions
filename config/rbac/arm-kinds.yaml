@@ -57,6 +57,7 @@ rules:
   - datafactory.azure.hfl.dev
   - datamigration.azure.hfl.dev
   - dataprotection.azure.hfl.dev
+  - datareplication.azure.hfl.dev
   - datashare.azure.hfl.dev
   - dbformysql.azure.hfl.dev
   - dbforpostgresql.azure.hfl.dev
@@ -92,6 +93,7 @@ rules:
   - hybridcompute.azure.hfl.dev
   - hybridconnectivity.azure.hfl.dev
   - hybridcontainerservice.azure.hfl.dev
+  - hybridnetwork.azure.hfl.dev
   - informatica.azure.hfl.dev
   - insights.azure.hfl.dev
   - iotcentral.azure.hfl.dev
@@ -218,6 +220,7 @@ rules:
   - datafactory.azure.hfl.dev
   - datamigration.azure.hfl.dev
   - dataprotection.azure.hfl.dev
+  - datareplication.azure.hfl.dev
   - datashare.azure.hfl.dev
   - dbformysql.azure.hfl.dev
   - dbforpostgresql.azure.hfl.dev
@@ -253,6 +256,7 @@ rules:
   - hybridcompute.azure.hfl.dev
   - hybridconnectivity.azure.hfl.dev
   - hybridcontainerservice.azure.hfl.dev
+  - hybridnetwork.azure.hfl.dev
   - informatica.azure.hfl.dev
   - insights.azure.hfl.dev
   - iotcentral.azure.hfl.dev

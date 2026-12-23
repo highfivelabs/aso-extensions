@@ -197,6 +197,9 @@ import (
 	dataprotection_customizations "github.com/highfivelabs/aso-extensions/apis/arm/dataprotection/customizations"
 	dataprotection_v20260701 "github.com/highfivelabs/aso-extensions/apis/arm/dataprotection/v20260701"
 	dataprotection_v20260701s "github.com/highfivelabs/aso-extensions/apis/arm/dataprotection/v20260701/storage"
+	datareplication_customizations "github.com/highfivelabs/aso-extensions/apis/arm/datareplication/customizations"
+	datareplication_v20260501 "github.com/highfivelabs/aso-extensions/apis/arm/datareplication/v20260501"
+	datareplication_v20260501s "github.com/highfivelabs/aso-extensions/apis/arm/datareplication/v20260501/storage"
 	datashare_customizations "github.com/highfivelabs/aso-extensions/apis/arm/datashare/customizations"
 	datashare_v20210801 "github.com/highfivelabs/aso-extensions/apis/arm/datashare/v20210801"
 	datashare_v20210801s "github.com/highfivelabs/aso-extensions/apis/arm/datashare/v20210801/storage"
@@ -316,6 +319,9 @@ import (
 	hybridcontainerservice_customizations "github.com/highfivelabs/aso-extensions/apis/arm/hybridcontainerservice/customizations"
 	hybridcontainerservice_v20240101 "github.com/highfivelabs/aso-extensions/apis/arm/hybridcontainerservice/v20240101"
 	hybridcontainerservice_v20240101s "github.com/highfivelabs/aso-extensions/apis/arm/hybridcontainerservice/v20240101/storage"
+	hybridnetwork_customizations "github.com/highfivelabs/aso-extensions/apis/arm/hybridnetwork/customizations"
+	hybridnetwork_v20240415 "github.com/highfivelabs/aso-extensions/apis/arm/hybridnetwork/v20240415"
+	hybridnetwork_v20240415s "github.com/highfivelabs/aso-extensions/apis/arm/hybridnetwork/v20240415/storage"
 	informatica_customizations "github.com/highfivelabs/aso-extensions/apis/arm/informatica/customizations"
 	informatica_v20251127 "github.com/highfivelabs/aso-extensions/apis/arm/informatica/v20251127"
 	informatica_v20251127s "github.com/highfivelabs/aso-extensions/apis/arm/informatica/v20251127/storage"
@@ -4146,6 +4152,37 @@ func getKnownStorageTypes() []*registration.StorageType {
 	result = append(result, &registration.StorageType{Obj: new(datamigration_v20250630.SqlMigrationService)})
 	result = append(result, &registration.StorageType{Obj: new(dataprotection_v20260701.BackupVaultsBackupResourceGuardProxy)})
 	result = append(result, &registration.StorageType{Obj: new(dataprotection_v20260701.ResourceGuard)})
+	result = append(result, &registration.StorageType{Obj: new(datareplication_v20260501.ReplicationFabric)})
+	result = append(result, &registration.StorageType{Obj: new(datareplication_v20260501.ReplicationFabricsFabricAgent)})
+	result = append(result, &registration.StorageType{Obj: new(datareplication_v20260501.ReplicationVault)})
+	result = append(result, &registration.StorageType{Obj: new(datareplication_v20260501.ReplicationVaultsAlertSetting)})
+	result = append(result, &registration.StorageType{Obj: new(datareplication_v20260501.ReplicationVaultsPrivateEndpointConnection)})
+	result = append(result, &registration.StorageType{Obj: new(datareplication_v20260501.ReplicationVaultsProtectedItem)})
+	result = append(result, &registration.StorageType{
+		Obj: new(datareplication_v20260501.ReplicationVaultsReplicationExtension),
+		Indexes: []registration.Index{
+			{
+				Key:  ".spec.properties.customProperties.hyperVToAzStackHCI.storageAccountSasSecretNameFromSecret",
+				Func: indexDatareplicationReplicationVaultsReplicationExtensionHyperVStorageAccountSasSecretNameFromSecret,
+			},
+			{
+				Key:  ".spec.properties.customProperties.vMwareToAzStackHCI.storageAccountSasSecretNameFromSecret",
+				Func: indexDatareplicationReplicationVaultsReplicationExtensionVMwareStorageAccountSasSecretNameFromSecret,
+			},
+		},
+		Watches: []registration.Watch{
+			{
+				Type: &v1.Secret{},
+				MakeEventHandler: watchSecretsFactory(
+					[]string{
+						".spec.properties.customProperties.hyperVToAzStackHCI.storageAccountSasSecretNameFromSecret",
+						".spec.properties.customProperties.vMwareToAzStackHCI.storageAccountSasSecretNameFromSecret",
+					},
+					&datareplication_v20260501.ReplicationVaultsReplicationExtensionList{}),
+			},
+		},
+	})
+	result = append(result, &registration.StorageType{Obj: new(datareplication_v20260501.ReplicationVaultsReplicationPolicy)})
 	result = append(result, &registration.StorageType{Obj: new(datashare_v20210801.Account)})
 	result = append(result, &registration.StorageType{Obj: new(datashare_v20210801.AccountsShare)})
 	result = append(result, &registration.StorageType{Obj: new(datashare_v20210801.AccountsShareSubscription)})
@@ -5002,6 +5039,92 @@ func getKnownStorageTypes() []*registration.StorageType {
 	result = append(result, &registration.StorageType{Obj: new(hybridcontainerservice_v20240101.ProvisionedClusterInstancesAgentPool)})
 	result = append(result, &registration.StorageType{Obj: new(hybridcontainerservice_v20240101.ProvisionedClusterInstancesHybridIdentityMetadata)})
 	result = append(result, &registration.StorageType{Obj: new(hybridcontainerservice_v20240101.VirtualNetwork)})
+	result = append(result, &registration.StorageType{
+		Obj: new(hybridnetwork_v20240415.ConfigurationGroupValue),
+		Indexes: []registration.Index{
+			{
+				Key:  ".spec.properties.open.configurationGroupSchemaResourceReference.secret.id",
+				Func: indexHybridnetworkConfigurationGroupValueOpenId,
+			},
+			{
+				Key:  ".spec.properties.secret.configurationGroupSchemaResourceReference.secret.id",
+				Func: indexHybridnetworkConfigurationGroupValueSecretId,
+			},
+			{
+				Key:  ".spec.properties.secret.secretConfigurationValue",
+				Func: indexHybridnetworkConfigurationGroupValueSecretSecretConfigurationValue,
+			},
+		},
+		Watches: []registration.Watch{
+			{
+				Type: &v1.Secret{},
+				MakeEventHandler: watchSecretsFactory(
+					[]string{
+						".spec.properties.open.configurationGroupSchemaResourceReference.secret.id",
+						".spec.properties.secret.configurationGroupSchemaResourceReference.secret.id",
+						".spec.properties.secret.secretConfigurationValue",
+					},
+					&hybridnetwork_v20240415.ConfigurationGroupValueList{}),
+			},
+		},
+	})
+	result = append(result, &registration.StorageType{
+		Obj: new(hybridnetwork_v20240415.NetworkFunction),
+		Indexes: []registration.Index{
+			{
+				Key:  ".spec.properties.open.networkFunctionDefinitionVersionResourceReference.secret.id",
+				Func: indexHybridnetworkNetworkFunctionOpenId,
+			},
+			{
+				Key:  ".spec.properties.secret.networkFunctionDefinitionVersionResourceReference.secret.id",
+				Func: indexHybridnetworkNetworkFunctionSecretId,
+			},
+			{
+				Key:  ".spec.properties.secret.secretDeploymentValues",
+				Func: indexHybridnetworkNetworkFunctionSecretSecretDeploymentValues,
+			},
+		},
+		Watches: []registration.Watch{
+			{
+				Type: &v1.Secret{},
+				MakeEventHandler: watchSecretsFactory(
+					[]string{
+						".spec.properties.open.networkFunctionDefinitionVersionResourceReference.secret.id",
+						".spec.properties.secret.networkFunctionDefinitionVersionResourceReference.secret.id",
+						".spec.properties.secret.secretDeploymentValues",
+					},
+					&hybridnetwork_v20240415.NetworkFunctionList{}),
+			},
+		},
+	})
+	result = append(result, &registration.StorageType{Obj: new(hybridnetwork_v20240415.Publisher)})
+	result = append(result, &registration.StorageType{Obj: new(hybridnetwork_v20240415.PublishersArtifactStore)})
+	result = append(result, &registration.StorageType{Obj: new(hybridnetwork_v20240415.PublishersArtifactStoresArtifactManifest)})
+	result = append(result, &registration.StorageType{Obj: new(hybridnetwork_v20240415.PublishersConfigurationGroupSchema)})
+	result = append(result, &registration.StorageType{Obj: new(hybridnetwork_v20240415.PublishersNetworkFunctionDefinitionGroup)})
+	result = append(result, &registration.StorageType{Obj: new(hybridnetwork_v20240415.PublishersNetworkFunctionDefinitionVersion)})
+	result = append(result, &registration.StorageType{Obj: new(hybridnetwork_v20240415.PublishersNetworkServiceDesignGroup)})
+	result = append(result, &registration.StorageType{Obj: new(hybridnetwork_v20240415.PublishersNetworkServiceDesignVersion)})
+	result = append(result, &registration.StorageType{Obj: new(hybridnetwork_v20240415.Site)})
+	result = append(result, &registration.StorageType{
+		Obj: new(hybridnetwork_v20240415.SiteNetworkService),
+		Indexes: []registration.Index{
+			{
+				Key:  ".spec.properties.networkServiceDesignVersionResourceReference.secret.id",
+				Func: indexHybridnetworkSiteNetworkServiceId,
+			},
+		},
+		Watches: []registration.Watch{
+			{
+				Type: &v1.Secret{},
+				MakeEventHandler: watchSecretsFactory(
+					[]string{
+						".spec.properties.networkServiceDesignVersionResourceReference.secret.id",
+					},
+					&hybridnetwork_v20240415.SiteNetworkServiceList{}),
+			},
+		},
+	})
 	result = append(result, &registration.StorageType{
 		Obj: new(informatica_v20251127.Organization),
 		Indexes: []registration.Index{
@@ -9350,6 +9473,26 @@ func getKnownTypes() []*registration.KnownType {
 	result = append(result, &registration.KnownType{Obj: new(dataprotection_v20260701s.BackupVaultsBackupResourceGuardProxy)}, &registration.KnownType{Obj: new(dataprotection_v20260701s.ResourceGuard)})
 	result = append(
 		result,
+		&registration.KnownType{Obj: new(datareplication_v20260501.ReplicationFabric)},
+		&registration.KnownType{Obj: new(datareplication_v20260501.ReplicationFabricsFabricAgent)},
+		&registration.KnownType{Obj: new(datareplication_v20260501.ReplicationVault)},
+		&registration.KnownType{Obj: new(datareplication_v20260501.ReplicationVaultsAlertSetting)},
+		&registration.KnownType{Obj: new(datareplication_v20260501.ReplicationVaultsPrivateEndpointConnection)},
+		&registration.KnownType{Obj: new(datareplication_v20260501.ReplicationVaultsProtectedItem)},
+		&registration.KnownType{Obj: new(datareplication_v20260501.ReplicationVaultsReplicationExtension)},
+		&registration.KnownType{Obj: new(datareplication_v20260501.ReplicationVaultsReplicationPolicy)})
+	result = append(
+		result,
+		&registration.KnownType{Obj: new(datareplication_v20260501s.ReplicationFabric)},
+		&registration.KnownType{Obj: new(datareplication_v20260501s.ReplicationFabricsFabricAgent)},
+		&registration.KnownType{Obj: new(datareplication_v20260501s.ReplicationVault)},
+		&registration.KnownType{Obj: new(datareplication_v20260501s.ReplicationVaultsAlertSetting)},
+		&registration.KnownType{Obj: new(datareplication_v20260501s.ReplicationVaultsPrivateEndpointConnection)},
+		&registration.KnownType{Obj: new(datareplication_v20260501s.ReplicationVaultsProtectedItem)},
+		&registration.KnownType{Obj: new(datareplication_v20260501s.ReplicationVaultsReplicationExtension)},
+		&registration.KnownType{Obj: new(datareplication_v20260501s.ReplicationVaultsReplicationPolicy)})
+	result = append(
+		result,
 		&registration.KnownType{Obj: new(datashare_v20210801.Account)},
 		&registration.KnownType{Obj: new(datashare_v20210801.AccountsShare)},
 		&registration.KnownType{Obj: new(datashare_v20210801.AccountsShareSubscription)},
@@ -9888,6 +10031,34 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(hybridcontainerservice_v20240101s.ProvisionedClusterInstancesAgentPool)},
 		&registration.KnownType{Obj: new(hybridcontainerservice_v20240101s.ProvisionedClusterInstancesHybridIdentityMetadata)},
 		&registration.KnownType{Obj: new(hybridcontainerservice_v20240101s.VirtualNetwork)})
+	result = append(
+		result,
+		&registration.KnownType{Obj: new(hybridnetwork_v20240415.ConfigurationGroupValue)},
+		&registration.KnownType{Obj: new(hybridnetwork_v20240415.NetworkFunction)},
+		&registration.KnownType{Obj: new(hybridnetwork_v20240415.Publisher)},
+		&registration.KnownType{Obj: new(hybridnetwork_v20240415.PublishersArtifactStore)},
+		&registration.KnownType{Obj: new(hybridnetwork_v20240415.PublishersArtifactStoresArtifactManifest)},
+		&registration.KnownType{Obj: new(hybridnetwork_v20240415.PublishersConfigurationGroupSchema)},
+		&registration.KnownType{Obj: new(hybridnetwork_v20240415.PublishersNetworkFunctionDefinitionGroup)},
+		&registration.KnownType{Obj: new(hybridnetwork_v20240415.PublishersNetworkFunctionDefinitionVersion)},
+		&registration.KnownType{Obj: new(hybridnetwork_v20240415.PublishersNetworkServiceDesignGroup)},
+		&registration.KnownType{Obj: new(hybridnetwork_v20240415.PublishersNetworkServiceDesignVersion)},
+		&registration.KnownType{Obj: new(hybridnetwork_v20240415.Site)},
+		&registration.KnownType{Obj: new(hybridnetwork_v20240415.SiteNetworkService)})
+	result = append(
+		result,
+		&registration.KnownType{Obj: new(hybridnetwork_v20240415s.ConfigurationGroupValue)},
+		&registration.KnownType{Obj: new(hybridnetwork_v20240415s.NetworkFunction)},
+		&registration.KnownType{Obj: new(hybridnetwork_v20240415s.Publisher)},
+		&registration.KnownType{Obj: new(hybridnetwork_v20240415s.PublishersArtifactStore)},
+		&registration.KnownType{Obj: new(hybridnetwork_v20240415s.PublishersArtifactStoresArtifactManifest)},
+		&registration.KnownType{Obj: new(hybridnetwork_v20240415s.PublishersConfigurationGroupSchema)},
+		&registration.KnownType{Obj: new(hybridnetwork_v20240415s.PublishersNetworkFunctionDefinitionGroup)},
+		&registration.KnownType{Obj: new(hybridnetwork_v20240415s.PublishersNetworkFunctionDefinitionVersion)},
+		&registration.KnownType{Obj: new(hybridnetwork_v20240415s.PublishersNetworkServiceDesignGroup)},
+		&registration.KnownType{Obj: new(hybridnetwork_v20240415s.PublishersNetworkServiceDesignVersion)},
+		&registration.KnownType{Obj: new(hybridnetwork_v20240415s.Site)},
+		&registration.KnownType{Obj: new(hybridnetwork_v20240415s.SiteNetworkService)})
 	result = append(result, &registration.KnownType{Obj: new(informatica_v20251127.Organization)}, &registration.KnownType{Obj: new(informatica_v20251127.OrganizationsServerlessRuntime)})
 	result = append(result, &registration.KnownType{Obj: new(informatica_v20251127s.Organization)}, &registration.KnownType{Obj: new(informatica_v20251127s.OrganizationsServerlessRuntime)})
 	result = append(result, &registration.KnownType{Obj: new(insights_v20160301.LogProfile)})
@@ -11453,6 +11624,8 @@ func createScheme() *runtime.Scheme {
 	_ = datamigration_v20250630s.AddToScheme(scheme)
 	_ = dataprotection_v20260701.AddToScheme(scheme)
 	_ = dataprotection_v20260701s.AddToScheme(scheme)
+	_ = datareplication_v20260501.AddToScheme(scheme)
+	_ = datareplication_v20260501s.AddToScheme(scheme)
 	_ = datashare_v20210801.AddToScheme(scheme)
 	_ = datashare_v20210801s.AddToScheme(scheme)
 	_ = dbformysql_v20241230.AddToScheme(scheme)
@@ -11537,6 +11710,8 @@ func createScheme() *runtime.Scheme {
 	_ = hybridconnectivity_v20270101s.AddToScheme(scheme)
 	_ = hybridcontainerservice_v20240101.AddToScheme(scheme)
 	_ = hybridcontainerservice_v20240101s.AddToScheme(scheme)
+	_ = hybridnetwork_v20240415.AddToScheme(scheme)
+	_ = hybridnetwork_v20240415s.AddToScheme(scheme)
 	_ = informatica_v20251127.AddToScheme(scheme)
 	_ = informatica_v20251127s.AddToScheme(scheme)
 	_ = insights_v20160301.AddToScheme(scheme)
@@ -12210,6 +12385,14 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &datamigration_customizations.SqlMigrationServiceExtension{})
 	result = append(result, &dataprotection_customizations.BackupVaultsBackupResourceGuardProxyExtension{})
 	result = append(result, &dataprotection_customizations.ResourceGuardExtension{})
+	result = append(result, &datareplication_customizations.ReplicationFabricExtension{})
+	result = append(result, &datareplication_customizations.ReplicationFabricsFabricAgentExtension{})
+	result = append(result, &datareplication_customizations.ReplicationVaultExtension{})
+	result = append(result, &datareplication_customizations.ReplicationVaultsAlertSettingExtension{})
+	result = append(result, &datareplication_customizations.ReplicationVaultsPrivateEndpointConnectionExtension{})
+	result = append(result, &datareplication_customizations.ReplicationVaultsProtectedItemExtension{})
+	result = append(result, &datareplication_customizations.ReplicationVaultsReplicationExtensionExtension{})
+	result = append(result, &datareplication_customizations.ReplicationVaultsReplicationPolicyExtension{})
 	result = append(result, &datashare_customizations.AccountExtension{})
 	result = append(result, &datashare_customizations.AccountsShareExtension{})
 	result = append(result, &datashare_customizations.AccountsShareSubscriptionExtension{})
@@ -12435,6 +12618,18 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &hybridcontainerservice_customizations.ProvisionedClusterInstancesAgentPoolExtension{})
 	result = append(result, &hybridcontainerservice_customizations.ProvisionedClusterInstancesHybridIdentityMetadataExtension{})
 	result = append(result, &hybridcontainerservice_customizations.VirtualNetworkExtension{})
+	result = append(result, &hybridnetwork_customizations.ConfigurationGroupValueExtension{})
+	result = append(result, &hybridnetwork_customizations.NetworkFunctionExtension{})
+	result = append(result, &hybridnetwork_customizations.PublisherExtension{})
+	result = append(result, &hybridnetwork_customizations.PublishersArtifactStoreExtension{})
+	result = append(result, &hybridnetwork_customizations.PublishersArtifactStoresArtifactManifestExtension{})
+	result = append(result, &hybridnetwork_customizations.PublishersConfigurationGroupSchemaExtension{})
+	result = append(result, &hybridnetwork_customizations.PublishersNetworkFunctionDefinitionGroupExtension{})
+	result = append(result, &hybridnetwork_customizations.PublishersNetworkFunctionDefinitionVersionExtension{})
+	result = append(result, &hybridnetwork_customizations.PublishersNetworkServiceDesignGroupExtension{})
+	result = append(result, &hybridnetwork_customizations.PublishersNetworkServiceDesignVersionExtension{})
+	result = append(result, &hybridnetwork_customizations.SiteExtension{})
+	result = append(result, &hybridnetwork_customizations.SiteNetworkServiceExtension{})
 	result = append(result, &informatica_customizations.OrganizationExtension{})
 	result = append(result, &informatica_customizations.OrganizationsServerlessRuntimeExtension{})
 	result = append(result, &insights_customizations.ComponentsLinkedStorageAccountExtension{})
@@ -19146,6 +19341,48 @@ func indexDatamigrationServicesProjectTargetConnectionInfoSqlPassword(rawObj cli
 	return obj.Spec.TargetConnectionInfo.Sql.Password.Index()
 }
 
+// indexDatareplicationReplicationVaultsReplicationExtensionHyperVStorageAccountSasSecretNameFromSecret an index function for datareplication_v20260501.ReplicationVaultsReplicationExtension .spec.properties.customProperties.hyperVToAzStackHCI.storageAccountSasSecretNameFromSecret
+func indexDatareplicationReplicationVaultsReplicationExtensionHyperVStorageAccountSasSecretNameFromSecret(rawObj client.Object) []string {
+	obj, ok := rawObj.(*datareplication_v20260501.ReplicationVaultsReplicationExtension)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.CustomProperties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.CustomProperties.HyperV == nil {
+		return nil
+	}
+	if obj.Spec.Properties.CustomProperties.HyperV.StorageAccountSasSecretNameFromSecret == nil {
+		return nil
+	}
+	return obj.Spec.Properties.CustomProperties.HyperV.StorageAccountSasSecretNameFromSecret.Index()
+}
+
+// indexDatareplicationReplicationVaultsReplicationExtensionVMwareStorageAccountSasSecretNameFromSecret an index function for datareplication_v20260501.ReplicationVaultsReplicationExtension .spec.properties.customProperties.vMwareToAzStackHCI.storageAccountSasSecretNameFromSecret
+func indexDatareplicationReplicationVaultsReplicationExtensionVMwareStorageAccountSasSecretNameFromSecret(rawObj client.Object) []string {
+	obj, ok := rawObj.(*datareplication_v20260501.ReplicationVaultsReplicationExtension)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.CustomProperties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.CustomProperties.VMware == nil {
+		return nil
+	}
+	if obj.Spec.Properties.CustomProperties.VMware.StorageAccountSasSecretNameFromSecret == nil {
+		return nil
+	}
+	return obj.Spec.Properties.CustomProperties.VMware.StorageAccountSasSecretNameFromSecret.Index()
+}
+
 // indexDbforpostgresqlServerGroupsv2AdministratorLoginPassword an index function for dbforpostgresql_v20221108.ServerGroupsv2 .spec.administratorLoginPassword
 func indexDbforpostgresqlServerGroupsv2AdministratorLoginPassword(rawObj client.Object) []string {
 	obj, ok := rawObj.(*dbforpostgresql_v20221108.ServerGroupsv2)
@@ -20124,6 +20361,159 @@ func indexHybridcomputeMachinesRunCommandScriptUriFromSecret(rawObj client.Objec
 		return nil
 	}
 	return obj.Spec.Source.ScriptUriFromSecret.Index()
+}
+
+// indexHybridnetworkConfigurationGroupValueOpenId an index function for hybridnetwork_v20240415.ConfigurationGroupValue .spec.properties.open.configurationGroupSchemaResourceReference.secret.id
+func indexHybridnetworkConfigurationGroupValueOpenId(rawObj client.Object) []string {
+	obj, ok := rawObj.(*hybridnetwork_v20240415.ConfigurationGroupValue)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.Open == nil {
+		return nil
+	}
+	if obj.Spec.Properties.Open.ConfigurationGroupSchemaResourceReference == nil {
+		return nil
+	}
+	if obj.Spec.Properties.Open.ConfigurationGroupSchemaResourceReference.Secret == nil {
+		return nil
+	}
+	if obj.Spec.Properties.Open.ConfigurationGroupSchemaResourceReference.Secret.Id == nil {
+		return nil
+	}
+	return obj.Spec.Properties.Open.ConfigurationGroupSchemaResourceReference.Secret.Id.Index()
+}
+
+// indexHybridnetworkConfigurationGroupValueSecretId an index function for hybridnetwork_v20240415.ConfigurationGroupValue .spec.properties.secret.configurationGroupSchemaResourceReference.secret.id
+func indexHybridnetworkConfigurationGroupValueSecretId(rawObj client.Object) []string {
+	obj, ok := rawObj.(*hybridnetwork_v20240415.ConfigurationGroupValue)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.Secret == nil {
+		return nil
+	}
+	if obj.Spec.Properties.Secret.ConfigurationGroupSchemaResourceReference == nil {
+		return nil
+	}
+	if obj.Spec.Properties.Secret.ConfigurationGroupSchemaResourceReference.Secret == nil {
+		return nil
+	}
+	if obj.Spec.Properties.Secret.ConfigurationGroupSchemaResourceReference.Secret.Id == nil {
+		return nil
+	}
+	return obj.Spec.Properties.Secret.ConfigurationGroupSchemaResourceReference.Secret.Id.Index()
+}
+
+// indexHybridnetworkConfigurationGroupValueSecretSecretConfigurationValue an index function for hybridnetwork_v20240415.ConfigurationGroupValue .spec.properties.secret.secretConfigurationValue
+func indexHybridnetworkConfigurationGroupValueSecretSecretConfigurationValue(rawObj client.Object) []string {
+	obj, ok := rawObj.(*hybridnetwork_v20240415.ConfigurationGroupValue)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.Secret == nil {
+		return nil
+	}
+	if obj.Spec.Properties.Secret.SecretConfigurationValue == nil {
+		return nil
+	}
+	return obj.Spec.Properties.Secret.SecretConfigurationValue.Index()
+}
+
+// indexHybridnetworkNetworkFunctionOpenId an index function for hybridnetwork_v20240415.NetworkFunction .spec.properties.open.networkFunctionDefinitionVersionResourceReference.secret.id
+func indexHybridnetworkNetworkFunctionOpenId(rawObj client.Object) []string {
+	obj, ok := rawObj.(*hybridnetwork_v20240415.NetworkFunction)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.Open == nil {
+		return nil
+	}
+	if obj.Spec.Properties.Open.NetworkFunctionDefinitionVersionResourceReference == nil {
+		return nil
+	}
+	if obj.Spec.Properties.Open.NetworkFunctionDefinitionVersionResourceReference.Secret == nil {
+		return nil
+	}
+	if obj.Spec.Properties.Open.NetworkFunctionDefinitionVersionResourceReference.Secret.Id == nil {
+		return nil
+	}
+	return obj.Spec.Properties.Open.NetworkFunctionDefinitionVersionResourceReference.Secret.Id.Index()
+}
+
+// indexHybridnetworkNetworkFunctionSecretId an index function for hybridnetwork_v20240415.NetworkFunction .spec.properties.secret.networkFunctionDefinitionVersionResourceReference.secret.id
+func indexHybridnetworkNetworkFunctionSecretId(rawObj client.Object) []string {
+	obj, ok := rawObj.(*hybridnetwork_v20240415.NetworkFunction)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.Secret == nil {
+		return nil
+	}
+	if obj.Spec.Properties.Secret.NetworkFunctionDefinitionVersionResourceReference == nil {
+		return nil
+	}
+	if obj.Spec.Properties.Secret.NetworkFunctionDefinitionVersionResourceReference.Secret == nil {
+		return nil
+	}
+	if obj.Spec.Properties.Secret.NetworkFunctionDefinitionVersionResourceReference.Secret.Id == nil {
+		return nil
+	}
+	return obj.Spec.Properties.Secret.NetworkFunctionDefinitionVersionResourceReference.Secret.Id.Index()
+}
+
+// indexHybridnetworkNetworkFunctionSecretSecretDeploymentValues an index function for hybridnetwork_v20240415.NetworkFunction .spec.properties.secret.secretDeploymentValues
+func indexHybridnetworkNetworkFunctionSecretSecretDeploymentValues(rawObj client.Object) []string {
+	obj, ok := rawObj.(*hybridnetwork_v20240415.NetworkFunction)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.Secret == nil {
+		return nil
+	}
+	if obj.Spec.Properties.Secret.SecretDeploymentValues == nil {
+		return nil
+	}
+	return obj.Spec.Properties.Secret.SecretDeploymentValues.Index()
+}
+
+// indexHybridnetworkSiteNetworkServiceId an index function for hybridnetwork_v20240415.SiteNetworkService .spec.properties.networkServiceDesignVersionResourceReference.secret.id
+func indexHybridnetworkSiteNetworkServiceId(rawObj client.Object) []string {
+	obj, ok := rawObj.(*hybridnetwork_v20240415.SiteNetworkService)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.NetworkServiceDesignVersionResourceReference == nil {
+		return nil
+	}
+	if obj.Spec.Properties.NetworkServiceDesignVersionResourceReference.Secret == nil {
+		return nil
+	}
+	if obj.Spec.Properties.NetworkServiceDesignVersionResourceReference.Secret.Id == nil {
+		return nil
+	}
+	return obj.Spec.Properties.NetworkServiceDesignVersionResourceReference.Secret.Id.Index()
 }
 
 // indexInformaticaOrganizationToken an index function for informatica_v20251127.Organization .spec.linkOrganization.token

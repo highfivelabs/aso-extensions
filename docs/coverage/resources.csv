@@ -835,14 +835,14 @@ Microsoft.DataProtection,Microsoft.DataProtection/backupVaults/backupInstances,5
 Microsoft.DataProtection,Microsoft.DataProtection/backupVaults/backupPolicies,21,dataprotection.azure.com/BackupVaultsBackupPolicy,21,,0,0,false,spec_api=2026-07-01; official_api=2023-11-01; official-api-differs-from-spec,21,21,0,0
 Microsoft.DataProtection,Microsoft.DataProtection/backupVaults/backupResourceGuardProxies,5,,0,dataprotection.azure.hfl.dev/BackupVaultsBackupResourceGuardProxy,5,0,false,spec_api=2026-07-01; ours_api=2026-07-01,5,0,5,0
 Microsoft.DataProtection,Microsoft.DataProtection/resourceGuards,4,,0,dataprotection.azure.hfl.dev/ResourceGuard,4,0,false,spec_api=2026-07-01; ours_api=2026-07-01,4,0,4,0
-Microsoft.DataReplication,Microsoft.DataReplication/replicationFabrics,12,,0,,0,12,false,spec_api=2026-05-01,12,0,0,12
-Microsoft.DataReplication,Microsoft.DataReplication/replicationFabrics/fabricAgents,19,,0,,0,19,false,spec_api=2026-05-01,19,0,0,19
-Microsoft.DataReplication,Microsoft.DataReplication/replicationVaults,6,,0,,0,6,false,spec_api=2026-05-01,6,0,0,6
-Microsoft.DataReplication,Microsoft.DataReplication/replicationVaults/alertSettings,3,,0,,0,3,false,spec_api=2026-05-01,3,0,0,3
-Microsoft.DataReplication,Microsoft.DataReplication/replicationVaults/privateEndpointConnections,4,,0,,0,4,false,spec_api=2026-05-01,4,0,0,4
-Microsoft.DataReplication,Microsoft.DataReplication/replicationVaults/protectedItems,45,,0,,0,45,false,spec_api=2026-05-01,45,0,0,45
-Microsoft.DataReplication,Microsoft.DataReplication/replicationVaults/replicationExtensions,6,,0,,0,6,false,spec_api=2026-05-01,6,0,0,6
-Microsoft.DataReplication,Microsoft.DataReplication/replicationVaults/replicationPolicies,4,,0,,0,4,false,spec_api=2026-05-01,4,0,0,4
+Microsoft.DataReplication,Microsoft.DataReplication/replicationFabrics,12,,0,datareplication.azure.hfl.dev/ReplicationFabric,12,0,false,spec_api=2026-05-01; ours_api=2026-05-01,12,0,12,0
+Microsoft.DataReplication,Microsoft.DataReplication/replicationFabrics/fabricAgents,19,,0,datareplication.azure.hfl.dev/ReplicationFabricsFabricAgent,19,0,false,spec_api=2026-05-01; ours_api=2026-05-01,19,0,19,0
+Microsoft.DataReplication,Microsoft.DataReplication/replicationVaults,6,,0,datareplication.azure.hfl.dev/ReplicationVault,6,0,false,spec_api=2026-05-01; ours_api=2026-05-01,6,0,6,0
+Microsoft.DataReplication,Microsoft.DataReplication/replicationVaults/alertSettings,3,,0,datareplication.azure.hfl.dev/ReplicationVaultsAlertSetting,3,0,false,spec_api=2026-05-01; ours_api=2026-05-01,3,0,3,0
+Microsoft.DataReplication,Microsoft.DataReplication/replicationVaults/privateEndpointConnections,4,,0,datareplication.azure.hfl.dev/ReplicationVaultsPrivateEndpointConnection,4,0,false,spec_api=2026-05-01; ours_api=2026-05-01,4,0,4,0
+Microsoft.DataReplication,Microsoft.DataReplication/replicationVaults/protectedItems,45,,0,datareplication.azure.hfl.dev/ReplicationVaultsProtectedItem,45,0,false,spec_api=2026-05-01; ours_api=2026-05-01,45,0,45,0
+Microsoft.DataReplication,Microsoft.DataReplication/replicationVaults/replicationExtensions,6,,0,datareplication.azure.hfl.dev/ReplicationVaultsReplicationExtension,6,0,false,spec_api=2026-05-01; ours_api=2026-05-01,6,0,6,0
+Microsoft.DataReplication,Microsoft.DataReplication/replicationVaults/replicationPolicies,4,,0,datareplication.azure.hfl.dev/ReplicationVaultsReplicationPolicy,4,0,false,spec_api=2026-05-01; ours_api=2026-05-01,4,0,4,0
 Microsoft.DataShare,Microsoft.DataShare/accounts,4,,0,datashare.azure.hfl.dev/Account,3,1,false,spec_api=2021-08-01; ours_api=2021-08-01,4,0,3,1
 Microsoft.DataShare,Microsoft.DataShare/accounts/shares,3,,0,datashare.azure.hfl.dev/AccountsShare,3,0,false,spec_api=2021-08-01; ours_api=2021-08-01,3,0,3,0
 Microsoft.DataShare,Microsoft.DataShare/accounts/shares/dataSets,6,,0,datashare.azure.hfl.dev/AccountsSharesDataSet,0,6,false,spec_api=2021-08-01; ours_api=2021-08-01,6,0,0,6
@@ -1208,20 +1208,20 @@ Microsoft.HybridContainerService,Microsoft.HybridContainerService/provisionedClu
 Microsoft.HybridContainerService,Microsoft.HybridContainerService/provisionedClusterInstances/hybridIdentityMetadata,2,,0,hybridcontainerservice.azure.hfl.dev/ProvisionedClusterInstancesHybridIdentityMetadata,2,0,false,spec_api=2024-01-01; ours_api=2024-01-01,2,0,2,0
 Microsoft.HybridContainerService,Microsoft.HybridContainerService/skus,2,,0,,0,2,false,spec_api=2024-01-01,2,0,0,2
 Microsoft.HybridContainerService,Microsoft.HybridContainerService/virtualNetworks,15,,0,hybridcontainerservice.azure.hfl.dev/VirtualNetwork,15,0,false,spec_api=2024-01-01; ours_api=2024-01-01,15,0,15,0
-Microsoft.HybridNetwork,Microsoft.HybridNetwork/configurationGroupValues,7,,0,,0,7,false,spec_api=2024-04-15,7,0,0,7
+Microsoft.HybridNetwork,Microsoft.HybridNetwork/configurationGroupValues,7,,0,hybridnetwork.azure.hfl.dev/ConfigurationGroupValue,7,0,false,spec_api=2024-04-15; ours_api=2024-04-15,7,0,7,0
 Microsoft.HybridNetwork,Microsoft.HybridNetwork/devices,4,,0,,0,4,false,spec_api=2021-05-01,4,0,0,4
 Microsoft.HybridNetwork,Microsoft.HybridNetwork/locations/vendors/networkFunctions,16,,0,,0,16,false,spec_api=2021-05-01,16,0,0,16
-Microsoft.HybridNetwork,Microsoft.HybridNetwork/networkFunctions,19,,0,,0,19,false,spec_api=2024-04-15,19,0,0,19
-Microsoft.HybridNetwork,Microsoft.HybridNetwork/publishers,5,,0,,0,5,false,spec_api=2024-04-15,5,0,0,5
-Microsoft.HybridNetwork,Microsoft.HybridNetwork/publishers/artifactStores,7,,0,,0,7,false,spec_api=2024-04-15,7,0,0,7
-Microsoft.HybridNetwork,Microsoft.HybridNetwork/publishers/artifactStores/artifactManifests,5,,0,,0,5,false,spec_api=2024-04-15,5,0,0,5
-Microsoft.HybridNetwork,Microsoft.HybridNetwork/publishers/configurationGroupSchemas,4,,0,,0,4,false,spec_api=2024-04-15,4,0,0,4
-Microsoft.HybridNetwork,Microsoft.HybridNetwork/publishers/networkFunctionDefinitionGroups,3,,0,,0,3,false,spec_api=2024-04-15,3,0,0,3
-Microsoft.HybridNetwork,Microsoft.HybridNetwork/publishers/networkFunctionDefinitionGroups/networkFunctionDefinitionVersions,27,,0,,0,27,false,spec_api=2024-04-15,27,0,0,27
-Microsoft.HybridNetwork,Microsoft.HybridNetwork/publishers/networkServiceDesignGroups,3,,0,,0,3,false,spec_api=2024-04-15,3,0,0,3
-Microsoft.HybridNetwork,Microsoft.HybridNetwork/publishers/networkServiceDesignGroups/networkServiceDesignVersions,16,,0,,0,16,false,spec_api=2024-04-15,16,0,0,16
-Microsoft.HybridNetwork,Microsoft.HybridNetwork/siteNetworkServices,11,,0,,0,11,false,spec_api=2024-04-15,11,0,0,11
-Microsoft.HybridNetwork,Microsoft.HybridNetwork/sites,6,,0,,0,6,false,spec_api=2024-04-15,6,0,0,6
+Microsoft.HybridNetwork,Microsoft.HybridNetwork/networkFunctions,19,,0,hybridnetwork.azure.hfl.dev/NetworkFunction,18,1,false,spec_api=2024-04-15; ours_api=2024-04-15,19,0,18,1
+Microsoft.HybridNetwork,Microsoft.HybridNetwork/publishers,5,,0,hybridnetwork.azure.hfl.dev/Publisher,5,0,false,spec_api=2024-04-15; ours_api=2024-04-15,5,0,5,0
+Microsoft.HybridNetwork,Microsoft.HybridNetwork/publishers/artifactStores,7,,0,hybridnetwork.azure.hfl.dev/PublishersArtifactStore,7,0,false,spec_api=2024-04-15; ours_api=2024-04-15,7,0,7,0
+Microsoft.HybridNetwork,Microsoft.HybridNetwork/publishers/artifactStores/artifactManifests,5,,0,hybridnetwork.azure.hfl.dev/PublishersArtifactStoresArtifactManifest,5,0,false,spec_api=2024-04-15; ours_api=2024-04-15,5,0,5,0
+Microsoft.HybridNetwork,Microsoft.HybridNetwork/publishers/configurationGroupSchemas,4,,0,hybridnetwork.azure.hfl.dev/PublishersConfigurationGroupSchema,4,0,false,spec_api=2024-04-15; ours_api=2024-04-15,4,0,4,0
+Microsoft.HybridNetwork,Microsoft.HybridNetwork/publishers/networkFunctionDefinitionGroups,3,,0,hybridnetwork.azure.hfl.dev/PublishersNetworkFunctionDefinitionGroup,3,0,false,spec_api=2024-04-15; ours_api=2024-04-15,3,0,3,0
+Microsoft.HybridNetwork,Microsoft.HybridNetwork/publishers/networkFunctionDefinitionGroups/networkFunctionDefinitionVersions,27,,0,hybridnetwork.azure.hfl.dev/PublishersNetworkFunctionDefinitionVersion,27,0,false,spec_api=2024-04-15; ours_api=2024-04-15,27,0,27,0
+Microsoft.HybridNetwork,Microsoft.HybridNetwork/publishers/networkServiceDesignGroups,3,,0,hybridnetwork.azure.hfl.dev/PublishersNetworkServiceDesignGroup,3,0,false,spec_api=2024-04-15; ours_api=2024-04-15,3,0,3,0
+Microsoft.HybridNetwork,Microsoft.HybridNetwork/publishers/networkServiceDesignGroups/networkServiceDesignVersions,16,,0,hybridnetwork.azure.hfl.dev/PublishersNetworkServiceDesignVersion,16,0,false,spec_api=2024-04-15; ours_api=2024-04-15,16,0,16,0
+Microsoft.HybridNetwork,Microsoft.HybridNetwork/siteNetworkServices,11,,0,hybridnetwork.azure.hfl.dev/SiteNetworkService,11,0,false,spec_api=2024-04-15; ours_api=2024-04-15,11,0,11,0
+Microsoft.HybridNetwork,Microsoft.HybridNetwork/sites,6,,0,hybridnetwork.azure.hfl.dev/Site,6,0,false,spec_api=2024-04-15; ours_api=2024-04-15,6,0,6,0
 Microsoft.HybridNetwork,Microsoft.HybridNetwork/vendors,1,,0,,0,1,false,spec_api=2021-05-01,1,0,0,1
 Microsoft.HybridNetwork,Microsoft.HybridNetwork/vendors/vendorSkus,38,,0,,0,38,false,spec_api=2021-05-01,24,0,0,24
 Microsoft.HybridNetwork,Microsoft.HybridNetwork/vendors/vendorSkus/previewSubscriptions,1,,0,,0,1,false,spec_api=2021-05-01,1,0,0,1

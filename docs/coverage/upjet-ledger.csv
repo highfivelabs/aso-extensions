@@ -434,6 +434,14 @@ datamigration.azure.hfl.dev/ServicesProject,Microsoft.DataMigration/services/pro
 datamigration.azure.hfl.dev/SqlMigrationService,Microsoft.DataMigration/sqlMigrationServices,conformance,,no Upjet resource,,,,,,,,
 dataprotection.azure.hfl.dev/BackupVaultsBackupResourceGuardProxy,Microsoft.DataProtection/backupVaults/backupResourceGuardProxies,conformance,,no Upjet resource,,,,,,,,
 dataprotection.azure.hfl.dev/ResourceGuard,Microsoft.DataProtection/resourceGuards,conformance,azurerm_data_protection_resource_guard,true,0,1,0,0,0,1,0,agrees
+datareplication.azure.hfl.dev/ReplicationFabric,Microsoft.DataReplication/replicationFabrics,conformance,,no Upjet resource,,,,,,,,
+datareplication.azure.hfl.dev/ReplicationFabricsFabricAgent,Microsoft.DataReplication/replicationFabrics/fabricAgents,conformance,,no Upjet resource,,,,,,,,
+datareplication.azure.hfl.dev/ReplicationVault,Microsoft.DataReplication/replicationVaults,conformance,,no Upjet resource,,,,,,,,
+datareplication.azure.hfl.dev/ReplicationVaultsAlertSetting,Microsoft.DataReplication/replicationVaults/alertSettings,conformance,,no Upjet resource,,,,,,,,
+datareplication.azure.hfl.dev/ReplicationVaultsPrivateEndpointConnection,Microsoft.DataReplication/replicationVaults/privateEndpointConnections,conformance,,no Upjet resource,,,,,,,,
+datareplication.azure.hfl.dev/ReplicationVaultsProtectedItem,Microsoft.DataReplication/replicationVaults/protectedItems,conformance,,no Upjet resource,,,,,,,,
+datareplication.azure.hfl.dev/ReplicationVaultsReplicationExtension,Microsoft.DataReplication/replicationVaults/replicationExtensions,conformance,,no Upjet resource,,,,,,,,
+datareplication.azure.hfl.dev/ReplicationVaultsReplicationPolicy,Microsoft.DataReplication/replicationVaults/replicationPolicies,conformance,,no Upjet resource,,,,,,,,
 datashare.azure.hfl.dev/Account,Microsoft.DataShare/accounts,conformance,azurerm_data_share_account,true,0,1,0,0,0,1,1,agrees
 datashare.azure.hfl.dev/AccountsShare,Microsoft.DataShare/accounts/shares,conformance,azurerm_data_share,true,0,1,0,0,0,1,1,n/a (no provider path)
 datashare.azure.hfl.dev/AccountsShareSubscription,Microsoft.DataShare/accounts/shareSubscriptions,conformance,,no Upjet resource,,,,,,,,
@@ -659,6 +667,18 @@ hybridcontainerservice.azure.hfl.dev/ProvisionedClusterInstance,Microsoft.Hybrid
 hybridcontainerservice.azure.hfl.dev/ProvisionedClusterInstancesAgentPool,Microsoft.HybridContainerService/provisionedClusterInstances/agentPools,conformance,,no Upjet resource,,,,,,,,
 hybridcontainerservice.azure.hfl.dev/ProvisionedClusterInstancesHybridIdentityMetadata,Microsoft.HybridContainerService/provisionedClusterInstances/hybridIdentityMetadata,conformance,,no Upjet resource,,,,,,,,
 hybridcontainerservice.azure.hfl.dev/VirtualNetwork,Microsoft.HybridContainerService/virtualNetworks,conformance,,no Upjet resource,,,,,,,,
+hybridnetwork.azure.hfl.dev/ConfigurationGroupValue,Microsoft.HybridNetwork/configurationGroupValues,conformance,,no Upjet resource,,,,,,,,
+hybridnetwork.azure.hfl.dev/NetworkFunction,Microsoft.HybridNetwork/networkFunctions,conformance,,no Upjet resource,,,,,,,,
+hybridnetwork.azure.hfl.dev/Publisher,Microsoft.HybridNetwork/publishers,conformance,,no Upjet resource,,,,,,,,
+hybridnetwork.azure.hfl.dev/PublishersArtifactStore,Microsoft.HybridNetwork/publishers/artifactStores,conformance,,no Upjet resource,,,,,,,,
+hybridnetwork.azure.hfl.dev/PublishersArtifactStoresArtifactManifest,Microsoft.HybridNetwork/publishers/artifactStores/artifactManifests,conformance,,no Upjet resource,,,,,,,,
+hybridnetwork.azure.hfl.dev/PublishersConfigurationGroupSchema,Microsoft.HybridNetwork/publishers/configurationGroupSchemas,conformance,,no Upjet resource,,,,,,,,
+hybridnetwork.azure.hfl.dev/PublishersNetworkFunctionDefinitionGroup,Microsoft.HybridNetwork/publishers/networkFunctionDefinitionGroups,conformance,,no Upjet resource,,,,,,,,
+hybridnetwork.azure.hfl.dev/PublishersNetworkFunctionDefinitionVersion,Microsoft.HybridNetwork/publishers/networkFunctionDefinitionGroups/networkFunctionDefinitionVersions,conformance,,no Upjet resource,,,,,,,,
+hybridnetwork.azure.hfl.dev/PublishersNetworkServiceDesignGroup,Microsoft.HybridNetwork/publishers/networkServiceDesignGroups,conformance,,no Upjet resource,,,,,,,,
+hybridnetwork.azure.hfl.dev/PublishersNetworkServiceDesignVersion,Microsoft.HybridNetwork/publishers/networkServiceDesignGroups/networkServiceDesignVersions,conformance,,no Upjet resource,,,,,,,,
+hybridnetwork.azure.hfl.dev/Site,Microsoft.HybridNetwork/sites,conformance,,no Upjet resource,,,,,,,,
+hybridnetwork.azure.hfl.dev/SiteNetworkService,Microsoft.HybridNetwork/siteNetworkServices,conformance,,no Upjet resource,,,,,,,,
 informatica.azure.hfl.dev/Organization,Informatica.DataManagement/organizations,conformance,,no Upjet resource,,,,,,,,
 informatica.azure.hfl.dev/OrganizationsServerlessRuntime,Informatica.DataManagement/organizations/serverlessRuntimes,conformance,,no Upjet resource,,,,,,,,
 insights.azure.hfl.dev/ComponentsAnalyticsItem,Microsoft.Insights/components/analyticsItems,kind test,azurerm_application_insights_analytics_item,true,0,0,0,0,1,1,0,n/a (provider)
