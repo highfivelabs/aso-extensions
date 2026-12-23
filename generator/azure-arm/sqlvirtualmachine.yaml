@@ -1,0 +1,103 @@
+# SQL Server on Azure VMs (Microsoft.SqlVirtualMachine, 2023-10-01, the
+# newest stable version): the SQL side of a virtual machine (patching,
+# backup, storage, Key Vault credentials), a group of them in a Windows
+# failover cluster, and the group's availability group listeners. Azure
+# Service Operator has none of it (docs/plan.md f104,
+# docs/coverage/foundation.md row t21g). Owned by a resource group and our
+# SqlVirtualMachineGroup.
+#
+# Every password and key is read from a Secret and is in no status: Azure
+# does not return them (x-ms-mutability has no read), and the transformers
+# below take them out of the status types.
+typeFilters:
+  - action: include
+    group: sqlvirtualmachine
+    version: v20231001
+    because: the newest stable version of Microsoft.SqlVirtualMachine
+  - action: prune
+    group: sqlvirtualmachine
+    because: every other version is left alone
+typeTransformers:
+  - group: sqlvirtualmachine
+    version: v20231001
+    name: AutoBackupSettings_STATUS
+    property: Password;StorageAccessKey
+    remove: true
+    because: credentials; not shown in the status
+  - group: sqlvirtualmachine
+    version: v20231001
+    name: KeyVaultCredentialSettings_STATUS
+    property: ServicePrincipalSecret
+    remove: true
+    because: a credential; not shown in the status
+  - group: sqlvirtualmachine
+    version: v20231001
+    name: SqlVirtualMachineProperties_STATUS
+    property: WsfcDomainCredentials
+    remove: true
+    because: three passwords and nothing else; not shown in the status
+  - group: sqlvirtualmachine
+    version: v20231001
+    name: WsfcDomainProfile_STATUS
+    property: StorageAccountPrimaryKey
+    remove: true
+    because: a credential; not shown in the status
+  - group: sqlvirtualmachine
+    version: v20231001
+    name: SqlConnectivityUpdateSettings_STATUS
+    property: SqlAuthUpdatePassword
+    remove: true
+    because: a credential; not shown in the status
+groupModelConfiguration:
+  2023-10-01:
+    SqlVirtualMachine:
+      $exportAs: SqlVirtualMachine
+      $supportedFrom: v0.1.0
+    SqlVirtualMachineGroup:
+      $exportAs: SqlVirtualMachineGroup
+      $supportedFrom: v0.1.0
+    SqlVirtualMachineGroups_AvailabilityGroupListener:
+      $exportAs: SqlVirtualMachineGroupsAvailabilityGroupListener
+      $supportedFrom: v0.1.0
+    AutoBackupSettings:
+      Password:
+        $importSecretMode: required
+      StorageAccessKey:
+        $importSecretMode: required
+    KeyVaultCredentialSettings:
+      ServicePrincipalSecret:
+        $importSecretMode: required
+    WsfcDomainCredentials:
+      ClusterBootstrapAccountPassword:
+        $importSecretMode: required
+      ClusterOperatorAccountPassword:
+        $importSecretMode: required
+      SqlServiceAccountPassword:
+        $importSecretMode: required
+    WsfcDomainProfile:
+      StorageAccountPrimaryKey:
+        $importSecretMode: required
+    SqlConnectivityUpdateSettings:
+      SqlAuthUpdatePassword:
+        $importSecretMode: required
+    SqlVirtualMachineProperties:
+      VirtualMachineResourceId:
+        $referenceType: arm # the virtual machine SQL Server runs on: ASO's VirtualMachine
+      SqlVirtualMachineGroupResourceId:
+        $referenceType: arm # the failover cluster group it is in: our SqlVirtualMachineGroup
+    AgReplica:
+      SqlVirtualMachineInstanceId:
+        $referenceType: arm # a replica's SQL virtual machine
+    LoadBalancerConfiguration:
+      LoadBalancerResourceId:
+        $referenceType: arm # the load balancer in front of the listener
+      PublicIpAddressResourceId:
+        $referenceType: arm # the listener's public address
+      SqlVirtualMachineInstances:
+        $referenceType: arm # the SQL virtual machines behind the load balancer
+    MultiSubnetIpConfiguration:
+      SqlVirtualMachineInstance:
+        $referenceType: arm # the SQL virtual machine with this address
+    PrivateIPAddress:
+      SubnetResourceId:
+        $referenceType: arm # the subnet the address is in

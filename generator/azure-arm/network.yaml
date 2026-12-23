@@ -374,6 +374,12 @@ groupModelConfiguration:
     ApplicationSecurityGroups_AddressPrefixSet:
       $exportAs: ApplicationSecurityGroupsAddressPrefixSet
       $supportedFrom: v0.1.0
+    # Connection analyzers (docs/plan.md f104): one-off or repeated checks of
+    # a path between two endpoints, kept until expiryInDays, their results
+    # written to a storage account.
+    NetworkWatchers_ConnectionAnalyzer:
+      $exportAs: NetworkWatchersConnectionAnalyzer
+      $supportedFrom: v0.1.0
     NetworkWatchers_ConnectionMonitor:
       $exportAs: NetworkWatchersConnectionMonitor
       $supportedFrom: v0.1.0

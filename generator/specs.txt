@@ -71,3 +71,5 @@ specification/dashboard
 specification/desktopvirtualization
 specification/devcenter
 specification/loadtestservice
+specification/sqlvirtualmachine
+specification/storagesync
