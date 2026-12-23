@@ -576,31 +576,31 @@ built or not and why: `docs/plan.md` f90 and f91 (2026-11-28).
 <!-- upjet-gaps:start -->
 | # | Resource | Tier | Upjet resource | Referenced by what we serve | Tested by Upjet | Hand examples |
 | ---: | --- | ---: | --- | ---: | --- | ---: |
-| 1 | `Microsoft.DBforMySQL/servers/databases` | 3 | `azurerm_mssql_database` | 4 | true | 1 |
-| 2 | `Microsoft.AppPlatform/Spring/apps` | 3 | `azurerm_spring_cloud_app` | 1 | true | 2 |
-| 3 | `Microsoft.EventGrid/domains/eventSubscriptions` | 3 | `azurerm_eventgrid_event_subscription` | 0 | true | 2 |
-| 4 | `Microsoft.EventGrid/domains/topics/eventSubscriptions` | 3 | `azurerm_eventgrid_event_subscription` | 0 | true | 2 |
-| 5 | `Microsoft.EventGrid/topics/eventSubscriptions` | 3 | `azurerm_eventgrid_event_subscription` | 0 | true | 2 |
-| 6 | `Microsoft.Cdn/profiles/endpoints/customDomains` | 3 | `azurerm_cdn_frontdoor_custom_domain` | 0 | true | 2 |
-| 7 | `Microsoft.AppPlatform/Spring/applicationAccelerators/customizedAccelerators` | 3 | `azurerm_spring_cloud_customized_accelerator` | 0 | true | 2 |
-| 8 | `Microsoft.AppPlatform/spring` | 3 | `azurerm_spring_cloud_service` | 0 | true | 2 |
-| 9 | `Microsoft.AzureStackHCI/virtualMachines/extensions` | 3 | `azurerm_virtual_machine_extension` | 0 | true | 2 |
-| 10 | `Microsoft.DataShare/accounts` | 3 | `azurerm_data_share_account` | 0 | true | 2 |
-| 11 | `Microsoft.Databricks/accessConnectors` | 3 | `azurerm_databricks_access_connector` | 0 | true | 2 |
-| 12 | `Microsoft.Databricks/workspaces` | 3 | `azurerm_databricks_workspace` | 0 | true | 2 |
-| 13 | `Microsoft.DeviceUpdate/accounts` | 3 | `azurerm_iothub_device_update_account` | 0 | true | 2 |
-| 14 | `Microsoft.DeviceUpdate/updateInstances` | 3 | `azurerm_iothub_device_update_instance` | 0 | true | 2 |
-| 15 | `Microsoft.DigitalTwins/digitalTwinsInstances` | 3 | `azurerm_digital_twins_instance` | 0 | true | 2 |
-| 16 | `Microsoft.FluidRelay/fluidRelayServers` | 3 | `azurerm_fluid_relay_server` | 0 | true | 2 |
-| 17 | `Microsoft.GuestConfiguration/guestConfigurationAssignments` | 3 | `azurerm_policy_virtual_machine_configuration_assignment` | 0 | true | 2 |
-| 18 | `Microsoft.HDInsight/clusters` | 3 | `azurerm_hdinsight_hadoop_cluster` | 0 | true | 2 |
-| 19 | `Microsoft.HDInsight/clusters` | 3 | `azurerm_hdinsight_hbase_cluster` | 0 | true | 2 |
-| 20 | `Microsoft.HDInsight/clusters` | 3 | `azurerm_hdinsight_interactive_query_cluster` | 0 | true | 2 |
-| 21 | `Microsoft.HDInsight/clusters` | 3 | `azurerm_hdinsight_kafka_cluster` | 0 | true | 2 |
-| 22 | `Microsoft.HDInsight/clusters` | 3 | `azurerm_hdinsight_spark_cluster` | 0 | true | 2 |
-| 23 | `Microsoft.HealthcareApis/services` | 3 | `azurerm_healthcare_service` | 0 | true | 2 |
-| 24 | `Microsoft.HealthcareApis/workspaces` | 3 | `azurerm_healthcare_dicom_service` | 0 | true | 2 |
-| 25 | `Microsoft.HealthcareApis/workspaces` | 3 | `azurerm_healthcare_fhir_service` | 0 | true | 2 |
+| 1 | `Microsoft.Network/vpnServerConfigurations/configurationPolicyGroups` | 1 | `azurerm_vpn_server_configuration_policy_group` | 0 | true | 1 |
+| 2 | `Microsoft.Network/virtualNetworkGateways/natRules` | 1 | `azurerm_virtual_network_gateway_nat_rule` | 0 | false | 0 |
+| 3 | `Microsoft.Web/sites/hybridConnectionNamespaces/relays` | 2 | `azurerm_function_app_hybrid_connection` | 0 | true | 1 |
+| 4 | `Microsoft.Web/sites/hybridConnectionNamespaces/relays` | 2 | `azurerm_web_app_hybrid_connection` | 0 | true | 1 |
+| 5 | `Microsoft.EventGrid/domains/eventSubscriptions` | 3 | `azurerm_eventgrid_event_subscription` | 0 | true | 2 |
+| 6 | `Microsoft.EventGrid/domains/topics/eventSubscriptions` | 3 | `azurerm_eventgrid_event_subscription` | 0 | true | 2 |
+| 7 | `Microsoft.EventGrid/topics/eventSubscriptions` | 3 | `azurerm_eventgrid_event_subscription` | 0 | true | 2 |
+| 8 | `Microsoft.BotService/botServices` | 3 | `azurerm_bot_channels_registration` | 0 | true | 2 |
+| 9 | `Microsoft.HDInsight/clusters` | 3 | `azurerm_hdinsight_hadoop_cluster` | 0 | true | 2 |
+| 10 | `Microsoft.HDInsight/clusters` | 3 | `azurerm_hdinsight_hbase_cluster` | 0 | true | 2 |
+| 11 | `Microsoft.HDInsight/clusters` | 3 | `azurerm_hdinsight_interactive_query_cluster` | 0 | true | 2 |
+| 12 | `Microsoft.HDInsight/clusters` | 3 | `azurerm_hdinsight_kafka_cluster` | 0 | true | 2 |
+| 13 | `Microsoft.HDInsight/clusters` | 3 | `azurerm_hdinsight_spark_cluster` | 0 | true | 2 |
+| 14 | `Microsoft.StreamAnalytics/streamingjobs/functions` | 3 | `azurerm_stream_analytics_function_javascript_uda` | 0 | true | 2 |
+| 15 | `Microsoft.AnalysisServices/servers` | 3 | `azurerm_analysis_services_server` | 0 | true | 1 |
+| 16 | `Microsoft.AppPlatform/Spring/apiPortals/domains` | 3 | `azurerm_spring_cloud_api_portal_custom_domain` | 0 | true | 1 |
+| 17 | `Microsoft.AppPlatform/Spring/applicationAccelerators/customizedAccelerators` | 3 | `azurerm_spring_cloud_customized_accelerator` | 0 | true | 1 |
+| 18 | `Microsoft.AppPlatform/Spring/apps/bindings` | 3 | `azurerm_spring_cloud_app_mysql_association` | 0 | true | 1 |
+| 19 | `Microsoft.AppPlatform/Spring/apps` | 3 | `azurerm_spring_cloud_app` | 0 | true | 1 |
+| 20 | `Microsoft.AppPlatform/Spring/configurationServices` | 3 | `azurerm_spring_cloud_configuration_service` | 0 | true | 1 |
+| 21 | `Microsoft.AppPlatform/Spring/gateways/domains` | 3 | `azurerm_spring_cloud_gateway_custom_domain` | 0 | true | 1 |
+| 22 | `Microsoft.AppPlatform/Spring` | 3 | `azurerm_spring_cloud_service` | 0 | true | 1 |
+| 23 | `Microsoft.Attestation/attestationProviders` | 3 | `azurerm_attestation_provider` | 0 | true | 1 |
+| 24 | `Microsoft.AzureStackHCI/clusters` | 3 | `azurerm_stack_hci_cluster` | 0 | true | 1 |
+| 25 | `Microsoft.BotService/botServices/connections` | 3 | `azurerm_bot_connection` | 0 | true | 1 |
 
-142 in all: [`upjet-gaps.csv`](upjet-gaps.csv).
+116 in all: [`upjet-gaps.csv`](upjet-gaps.csv).
 <!-- upjet-gaps:end -->
