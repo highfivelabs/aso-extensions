@@ -5,6 +5,18 @@
 typeFilters:
   - action: include
     group: migrate
+    version: v20220501preview
+    because: the newest version with these resources, which no stable version has (docs/plan.md f159)
+  - action: include
+    group: migrate
+    version: v20260601preview
+    because: the newest version with these resources, which no stable version has (docs/plan.md f159)
+  - action: include
+    group: migrate
+    version: v20240303preview
+    because: the newest version with these resources, which no stable version has (docs/plan.md f159)
+  - action: include
+    group: migrate
     version: v20230801
     because: the newest stable version of Azure Resource Mover
   - action: include
@@ -182,3 +194,58 @@ groupModelConfiguration:
         $referenceType: simple # of the identity
       TenantId:
         $referenceType: simple # the identity's tenant
+  2024-03-03-preview:
+    # Assessments of machines, databases and web apps, business cases and a
+    # collector. Preview only (f159).
+    AssessmentProjects_Assessment:
+      $exportAs: AssessmentProjectsAssessment
+      $supportedFrom: v0.1.0
+    AssessmentProjects_AvsAssessment:
+      $exportAs: AssessmentProjectsAvsAssessment
+      $supportedFrom: v0.1.0
+    AssessmentProjects_BusinessCase:
+      $exportAs: AssessmentProjectsBusinessCase
+      $supportedFrom: v0.1.0
+    AssessmentProjects_HeterogeneousAssessment:
+      $exportAs: AssessmentProjectsHeterogeneousAssessment
+      $supportedFrom: v0.1.0
+    AssessmentProjects_ImportSqlCollector:
+      $exportAs: AssessmentProjectsImportSqlCollector
+      $supportedFrom: v0.1.0
+    AssessmentProjects_SqlAssessment:
+      $exportAs: AssessmentProjectsSqlAssessment
+      $supportedFrom: v0.1.0
+    AssessmentProjects_WebAppAssessment:
+      $exportAs: AssessmentProjectsWebAppAssessment
+      $supportedFrom: v0.1.0
+    AssessmentProjects_WebAppCompoundAssessment:
+      $exportAs: AssessmentProjectsWebAppCompoundAssessment
+      $supportedFrom: v0.1.0
+  2026-06-01-preview:
+    # Migration waves with their tasks and what each moves. Preview only (f159).
+    MigrateProjects_MigrationEntity:
+      $exportAs: MigrateProjectsMigrationEntity
+      $supportedFrom: v0.1.0
+    MigrateProjects_MigrationEntityGroup:
+      $exportAs: MigrateProjectsMigrationEntityGroup
+      $supportedFrom: v0.1.0
+    MigrateProjects_Task:
+      $exportAs: MigrateProjectsTask
+      $supportedFrom: v0.1.0
+    MigrateProjects_Wave:
+      $exportAs: MigrateProjectsWave
+      $supportedFrom: v0.1.0
+  2022-05-01-preview:
+    # Moving web apps to AKS. Preview only (f159).
+    ModernizeProject:
+      $exportAs: ModernizeProject
+      $supportedFrom: v0.1.0
+    ModernizeProjects_MigrateAgent:
+      $exportAs: ModernizeProjectsMigrateAgent
+      $supportedFrom: v0.1.0
+    ModernizeProjects_WorkloadDeployment:
+      $exportAs: ModernizeProjectsWorkloadDeployment
+      $supportedFrom: v0.1.0
+    ModernizeProjects_WorkloadInstance:
+      $exportAs: ModernizeProjectsWorkloadInstance
+      $supportedFrom: v0.1.0
