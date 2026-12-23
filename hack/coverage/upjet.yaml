@@ -59,3 +59,17 @@ examples:
       (pkg/fakecloud/arm: a lab's schedules are LabVmsShutdown with
       LabVmsShutdownTask and LabVmAutoStart with LabVmsStartupTask, as
       Azure documents them); whether Azure takes Unknown needs a live run
+  - kind: network.azure.hfl.dev/NetworkWatchersConnectionMonitor
+    example: examples/network/cluster/v1beta2/connectionmonitor.yaml
+    skip: >-
+      Terraform names a test group's sources, destinations and test
+      configurations differently from ARM (source_endpoints,
+      destination_endpoints, test_configuration_names), so they do not map,
+      and a test group needs all three; TestNetworkWatcherAndAddressPrefixSets
+      runs the kind with them
+  - kind: network.azure.hfl.dev/VirtualHubsHubRouteTable
+    example: examples/network/cluster/v1beta1/virtualhubroutetable.yaml
+    skip: >-
+      a route's destinations_type (ARM's destinationType) does not map and
+      its next hop is a reference with no value in the example, and a route
+      needs both

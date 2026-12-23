@@ -741,49 +741,6 @@
  {
   "group": "network.azure.hfl.dev",
   "version": "v20260301",
-  "kind": "NetworkWatchersConnectionMonitor",
-  "example": "network/v1beta2/connectionmonitor",
-  "at": "examples/network/cluster/v1beta2/connectionmonitor.yaml",
-  "slice": "hack/upjet/provider-upjet-azure.json:34202",
-  "spec": {
-   "endpoints": [
-    {
-     "name": "source"
-    },
-    {
-     "address": "terraform.io",
-     "name": "destination"
-    }
-   ],
-   "notes": "examplenote",
-   "testConfigurations": [
-    {
-     "name": "tcpName",
-     "protocol": "Tcp",
-     "tcpConfiguration": {
-      "port": 80
-     }
-    }
-   ],
-   "testGroups": [
-    {
-     "name": "exampletg"
-    }
-   ]
-  },
-  "dropped": [
-   "endpoint.target_resource_id",
-   "endpoint.target_resource_type",
-   "location",
-   "test_configuration.test_frequency_in_seconds",
-   "test_group.destination_endpoints",
-   "test_group.source_endpoints",
-   "test_group.test_configuration_names"
-  ]
- },
- {
-  "group": "network.azure.hfl.dev",
-  "version": "v20260301",
   "kind": "SecurityPartnerProvider",
   "example": "network/v1beta1/virtualhubsecuritypartnerprovider",
   "at": "examples/network/cluster/v1beta1/virtualhubsecuritypartnerprovider.yaml",
@@ -836,31 +793,6 @@
    "peerAsn": 65501,
    "peerIp": "169.254.21.5"
   }
- },
- {
-  "group": "network.azure.hfl.dev",
-  "version": "v20260301",
-  "kind": "VirtualHubsHubRouteTable",
-  "example": "network/v1beta1/virtualhubroutetable",
-  "at": "examples/network/cluster/v1beta1/virtualhubroutetable.yaml",
-  "slice": "hack/upjet/provider-upjet-azure.json:37132",
-  "spec": {
-   "labels": [
-    "label1"
-   ],
-   "routes": [
-    {
-     "destinations": [
-      "10.0.0.0/16"
-     ],
-     "name": "example-route",
-     "nextHopType": "ResourceId"
-    }
-   ]
-  },
-  "dropped": [
-   "route.destinations_type"
-  ]
  },
  {
   "group": "network.azure.hfl.dev",
