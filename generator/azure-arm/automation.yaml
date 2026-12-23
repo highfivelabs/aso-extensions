@@ -36,6 +36,12 @@ typeTransformers:
     property: Uri
     remove: true
     because: it may hold a SAS token; not shown in the status
+  - group: automation
+    version: v20241023
+    name: DscNodeConfigurationProperties_STATUS
+    property: Source
+    remove: true
+    because: a plain string in the answer and an object in the request
 groupModelConfiguration:
   2024-10-23:
     AutomationAccount:
