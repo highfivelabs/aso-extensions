@@ -1,4 +1,4 @@
-# Spec paths that are a resource of their own name (patch 0078,
+# Spec paths that are a resource of their own name (patch 0079,
 # ASO_GENERATOR_PATH_NAMES), one PATH=Name a line, the name as the generator
 # would write it (Parent_Child). The kind is still chosen in
 # generator/azure-arm/.

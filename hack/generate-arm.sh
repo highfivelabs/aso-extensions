@@ -70,7 +70,7 @@ export ASO_GENERATOR_SPLIT_ONEOF="$(sed -e 's/#.*//' -e 's/[[:space:]]//g' gener
 export ASO_GENERATOR_KIND_CEL_RULES="${REPO_ROOT}/generator/kind-cel-rules.txt"
 # Spec paths not read as resources (patch 0061; generator/skip-paths.txt).
 export ASO_GENERATOR_SKIP_PATHS="$(sed -e 's/#.*//' -e 's/[[:space:]]//g' generator/skip-paths.txt | grep . | paste -sd, -)"
-# Spec paths that are a resource of their own name (patch 0078; generator/path-names.txt).
+# Spec paths that are a resource of their own name (patch 0079; generator/path-names.txt).
 export ASO_GENERATOR_PATH_NAMES="$(sed -e 's/#.*//' -e 's/[[:space:]]//g' generator/path-names.txt | grep . | paste -sd, -)"
 # Provider namespaces outside Microsoft.* (patch 0066; generator/provider-namespaces.txt).
 export ASO_GENERATOR_PROVIDER_NAMESPACES="$(sed -e 's/#.*//' -e 's/[[:space:]]//g' generator/provider-namespaces.txt | grep . | paste -sd, -)"
