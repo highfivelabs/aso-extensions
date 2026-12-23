@@ -56,5 +56,4 @@ managedInstances/restorableDroppedDatabases={operatorSpec.restorableDroppedDatab
 staticSites/builds={operatorSpec.buildName}/databaseConnections
 staticSites/builds={operatorSpec.buildName}/linkedBackends
 staticSites/builds={operatorSpec.buildName}/userProvidedFunctionApps
-serverfarms/virtualNetworkConnections={operatorSpec.virtualNetworkConnectionName}/routes
 resourceProviders={operatorSpec.resourceProviderName}/locations={operatorSpec.location}/serviceLimits

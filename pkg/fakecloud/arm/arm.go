@@ -908,9 +908,8 @@ var fixedParents = regexp.MustCompile(`(?i)^(.+)/providers/(Microsoft\.SecurityI
 // dropped database.
 var fixedChildParents = regexp.MustCompile(`(?i)^(.+/(?:iothubs|groupquotas|vaults|replicationfabrics|service|workspaces|vpnconnections|managedinstances)/[^/]+|.+/providers/microsoft\.web/sites/[^/]+(?:/slots/[^/]+)?|.+/(?:databases|sqlpools)/[^/]+(?:/vulnerabilityassessments/[^/]+)?)/(?:eventhubendpoints/events|resourceproviders/[^/]+|backupfabrics/azure|replicationstorageclassifications/[^/]+|notifications/[^/]+|vpnlinkconnections/[^/]+|restorabledroppeddatabases/[^/]+|hybridconnectionnamespaces/[^/]+|schemas/[^/]+/tables/[^/]+/columns/[^/]+|sqlvulnerabilityassessments/default|rules/[^/]+)$`)
 
-// fixedWebParents are such pairs of App Service: a build of a static web app and
-// a plan's virtual network connection.
-var fixedWebParents = regexp.MustCompile(`(?i)^(.+/providers/microsoft\.web/(?:staticsites|serverfarms)/[^/]+)/(?:builds|virtualnetworkconnections)/[^/]+$`)
+// staticSiteBuild is such a pair too: a static web app's build.
+var staticSiteBuild = regexp.MustCompile(`(?i)^(.+/providers/microsoft\.web/staticsites/[^/]+)/builds/[^/]+$`)
 
 // isFixedParent is whether scope is a fixed pair under a scope that exists.
 func (a *ARM) isFixedParent(scope string) bool {
@@ -925,7 +924,7 @@ func (a *ARM) isFixedParent(scope string) bool {
 		m = fixedChildParents.FindStringSubmatch(scope)
 	}
 	if m == nil {
-		m = fixedWebParents.FindStringSubmatch(scope)
+		m = staticSiteBuild.FindStringSubmatch(scope)
 	}
 	return m != nil && a.exists(m[1])
 }

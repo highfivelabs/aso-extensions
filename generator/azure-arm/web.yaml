@@ -373,10 +373,10 @@ groupModelConfiguration:
         $importSecretMode: optional # from a Secret (connectionStringFromSecret)
     # An app's place in a virtual network, for the app and a slot, and the token App Service
     # reads a code host with (f154). The token is the tenant's, one per host: GitHub, Bitbucket.
-    Sites_NetworkConfig:
+    Sites_NetworkConfig_VirtualNetwork:
       $exportAs: SitesNetworkConfig
       $supportedFrom: v0.1.0
-    Sites_Slots_NetworkConfig:
+    Sites_Slots_NetworkConfig_VirtualNetwork:
       $exportAs: SitesSlotsNetworkConfig
       $supportedFrom: v0.1.0
     Sourcecontrol:
@@ -413,13 +413,6 @@ groupModelConfiguration:
         - name: BuildName
           type: string
           description: 'The name of the build of the static web app, default for production, in the ARM ID; required, and fixed once set. <br> +kubebuilder:validation:MinLength=1 <br> +kubebuilder:validation:Pattern="^[^/?#%]+$"'
-    Serverfarms_VirtualNetworkConnections_Route:
-      $exportAs: ServerfarmsVirtualNetworkConnectionsRoute
-      $supportedFrom: v0.1.0
-      $operatorSpecProperties:
-        - name: VirtualNetworkConnectionName
-          type: string
-          description: 'The name of the connection of the plan to a virtual network in the ARM ID; required, and fixed once set. <br> +kubebuilder:validation:MinLength=1 <br> +kubebuilder:validation:Pattern="^[^/?#%]+$"'
   # Logic Apps API connections, custom APIs (custom connectors) and on-premises
   # data gateways (logicAppsManagementClient.json, 2016-06-01, their only
   # version; docs/plan.md f56). In a resource group.

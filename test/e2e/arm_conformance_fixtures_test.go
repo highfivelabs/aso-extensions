@@ -1258,12 +1258,6 @@ func init() {
 			return map[string]any{"operatorSpec": map[string]any{"buildName": "default"}, field: armRef(c.ref)}
 		}}
 	}
-	f["web.azure.hfl.dev/ServerfarmsVirtualNetworkConnectionsRoute"] = conformanceFixture{
-		spec: func(*conformanceContext) map[string]any {
-			return map[string]any{"operatorSpec": map[string]any{"virtualNetworkConnectionName": "hub"}}
-		},
-		owner: func(c *conformanceContext) string { return c.add(c.in("Microsoft.Web/serverfarms/plan")) },
-	}
 	f["apimanagement.azure.hfl.dev/ServiceGroupsUser"] = conformanceFixture{owner: func(c *conformanceContext) string {
 		return c.add(c.in("Microsoft.ApiManagement/service/api/groups/partners"))
 	}}
