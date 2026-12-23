@@ -21,6 +21,12 @@ typeFilters:
     group: devices
     because: every other version is left alone (ASO has the IoT hub)
 typeTransformers:
+  - group: devices
+    version: v20230630
+    name: EventHubConsumerGroupInfo_STATUS
+    property: Properties
+    remove: true
+    because: free-form in the answer and typed in the request; it repeats the group's name
   # Copied from ASO's v2/azure-arm/devices.yaml (at the pin), where it is
   # done for the IoT hub's authorization rules: the keys of a provisioning
   # service's shared access policies are made by Azure.
