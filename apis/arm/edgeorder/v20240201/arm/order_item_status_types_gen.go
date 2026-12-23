@@ -309,9 +309,6 @@ type ReverseShippingDetails_STATUS struct {
 	// CarrierName: Name of the carrier.
 	CarrierName *string `json:"carrierName,omitempty"`
 
-	// SasKeyForLabel: SAS key to download the reverse shipment label of the package.
-	SasKeyForLabel *string `json:"sasKeyForLabel,omitempty"`
-
 	// TrackingId: TrackingId of the package.
 	TrackingId *string `json:"trackingId,omitempty"`
 

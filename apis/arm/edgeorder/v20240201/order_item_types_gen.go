@@ -24,6 +24,12 @@ import (
 // +kubebuilder:subresource:status
 // +kubebuilder:validation:XValidation:rule="!has(oldSelf.spec) || !has(oldSelf.spec.owner) || (has(self.spec) && has(self.spec.owner) && self.spec.owner == oldSelf.spec.owner)",message="spec.owner cannot be changed or removed; delete the object and create it again",fieldPath=".spec.owner",reason=FieldValueForbidden
 // +kubebuilder:validation:XValidation:rule="!has(oldSelf.spec) || !has(oldSelf.spec.azureName) || size(oldSelf.spec.azureName) == 0 || (has(self.spec) && has(self.spec.azureName) && self.spec.azureName == oldSelf.spec.azureName)",message="spec.azureName cannot be changed or removed once set; delete the object and create it again",fieldPath=".spec.azureName",reason=FieldValueForbidden
+// +kubebuilder:validation:XValidation:rule="!has(oldSelf.spec) || (has(self.spec) && has(self.spec.addressDetails) == has(oldSelf.spec.addressDetails) && (!has(self.spec.addressDetails) || self.spec.addressDetails == oldSelf.spec.addressDetails))",message="spec.addressDetails cannot be changed, added or removed after create: Azure takes no change to this resource; delete the object and create it again",fieldPath=".spec.addressDetails",reason=FieldValueForbidden
+// +kubebuilder:validation:XValidation:rule="!has(oldSelf.spec) || (has(self.spec) && has(self.spec.identity) == has(oldSelf.spec.identity) && (!has(self.spec.identity) || self.spec.identity == oldSelf.spec.identity))",message="spec.identity cannot be changed, added or removed after create: Azure takes no change to this resource; delete the object and create it again",fieldPath=".spec.identity",reason=FieldValueForbidden
+// +kubebuilder:validation:XValidation:rule="!has(oldSelf.spec) || (has(self.spec) && has(self.spec.location) == has(oldSelf.spec.location) && (!has(self.spec.location) || self.spec.location == oldSelf.spec.location))",message="spec.location cannot be changed, added or removed after create: Azure takes no change to this resource; delete the object and create it again",fieldPath=".spec.location",reason=FieldValueForbidden
+// +kubebuilder:validation:XValidation:rule="!has(oldSelf.spec) || (has(self.spec) && has(self.spec.orderId) == has(oldSelf.spec.orderId) && (!has(self.spec.orderId) || self.spec.orderId == oldSelf.spec.orderId))",message="spec.orderId cannot be changed, added or removed after create: Azure takes no change to this resource; delete the object and create it again",fieldPath=".spec.orderId",reason=FieldValueForbidden
+// +kubebuilder:validation:XValidation:rule="!has(oldSelf.spec) || (has(self.spec) && has(self.spec.orderItemDetails) == has(oldSelf.spec.orderItemDetails) && (!has(self.spec.orderItemDetails) || self.spec.orderItemDetails == oldSelf.spec.orderItemDetails))",message="spec.orderItemDetails cannot be changed, added or removed after create: Azure takes no change to this resource; delete the object and create it again",fieldPath=".spec.orderItemDetails",reason=FieldValueForbidden
+// +kubebuilder:validation:XValidation:rule="!has(oldSelf.spec) || (has(self.spec) && has(self.spec.tags) == has(oldSelf.spec.tags) && (!has(self.spec.tags) || self.spec.tags == oldSelf.spec.tags))",message="spec.tags cannot be changed, added or removed after create: Azure takes no change to this resource; delete the object and create it again",fieldPath=".spec.tags",reason=FieldValueForbidden
 // +kubebuilder:printcolumn:name="Ready",type="string",JSONPath=".status.conditions[?(@.type=='Ready')].status"
 // +kubebuilder:printcolumn:name="Severity",type="string",JSONPath=".status.conditions[?(@.type=='Ready')].severity"
 // +kubebuilder:printcolumn:name="Reason",type="string",JSONPath=".status.conditions[?(@.type=='Ready')].reason"
@@ -4809,9 +4815,6 @@ type ReverseShippingDetails_STATUS struct {
 	// CarrierName: Name of the carrier.
 	CarrierName *string `json:"carrierName,omitempty"`
 
-	// SasKeyForLabel: SAS key to download the reverse shipment label of the package.
-	SasKeyForLabel *string `json:"sasKeyForLabel,omitempty"`
-
 	// TrackingId: TrackingId of the package.
 	TrackingId *string `json:"trackingId,omitempty"`
 
@@ -4845,12 +4848,6 @@ func (details *ReverseShippingDetails_STATUS) PopulateFromARM(owner genruntime.A
 		details.CarrierName = &carrierName
 	}
 
-	// Set property "SasKeyForLabel":
-	if typedInput.SasKeyForLabel != nil {
-		sasKeyForLabel := *typedInput.SasKeyForLabel
-		details.SasKeyForLabel = &sasKeyForLabel
-	}
-
 	// Set property "TrackingId":
 	if typedInput.TrackingId != nil {
 		trackingId := *typedInput.TrackingId
@@ -4876,9 +4873,6 @@ func (details *ReverseShippingDetails_STATUS) AssignProperties_From_ReverseShipp
 	// CarrierName
 	details.CarrierName = genruntime.ClonePointerToString(source.CarrierName)
 
-	// SasKeyForLabel
-	details.SasKeyForLabel = genruntime.ClonePointerToString(source.SasKeyForLabel)
-
 	// TrackingId
 	details.TrackingId = genruntime.ClonePointerToString(source.TrackingId)
 
@@ -4899,9 +4893,6 @@ func (details *ReverseShippingDetails_STATUS) AssignProperties_To_ReverseShippin
 
 	// CarrierName
 	destination.CarrierName = genruntime.ClonePointerToString(details.CarrierName)
-
-	// SasKeyForLabel
-	destination.SasKeyForLabel = genruntime.ClonePointerToString(details.SasKeyForLabel)
 
 	// TrackingId
 	destination.TrackingId = genruntime.ClonePointerToString(details.TrackingId)
