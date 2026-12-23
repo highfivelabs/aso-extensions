@@ -36,6 +36,14 @@ groupModelConfiguration:
     SubResource:
       Id:
         $referenceType: arm # a part of the same Front Door, by its ARM ID
+    # A Front Door's PUT holds its endpoints; they have no PUT of their own.
+    FrontendEndpoint:
+      $isResource: false
+    FrontendEndpoint_STATUS:
+      $isResource: false
+    FrontendEndpointUpdateParametersWebApplicationFirewallPolicyLink:
+      Id:
+        $referenceType: arm # ASO's WebApplicationFirewallPolicy
     Backend:
       PrivateLinkResourceId:
         $referenceType: arm # the resource behind a private link
