@@ -123,3 +123,37 @@ groupModelConfiguration:
         $referenceType: simple # a device's name in IoT Hub
       IoTHostHubId:
         $referenceType: arm # ASO's IotHub
+    # Polymorphic: the resource's own body has one property per variant below,
+    # exactly one set.
+    CloudEdgeManagementRole:
+      $resourceEmbeddedInParent: DataBoxEdgeDevices_Role
+    CloudEdgeManagementRole_STATUS:
+      $resourceEmbeddedInParent: DataBoxEdgeDevices_Role
+    IoTRole:
+      $resourceEmbeddedInParent: DataBoxEdgeDevices_Role
+    IoTRole_STATUS:
+      $resourceEmbeddedInParent: DataBoxEdgeDevices_Role
+    KubernetesRole:
+      $resourceEmbeddedInParent: DataBoxEdgeDevices_Role
+    KubernetesRole_STATUS:
+      $resourceEmbeddedInParent: DataBoxEdgeDevices_Role
+    MECRole:
+      $resourceEmbeddedInParent: DataBoxEdgeDevices_Role
+    MECRole_STATUS:
+      $resourceEmbeddedInParent: DataBoxEdgeDevices_Role
+    ArcAddon:
+      $resourceEmbeddedInParent: DataBoxEdgeDevices_Roles_Addon
+    ArcAddon_STATUS:
+      $resourceEmbeddedInParent: DataBoxEdgeDevices_Roles_Addon
+    IoTAddon:
+      $resourceEmbeddedInParent: DataBoxEdgeDevices_Roles_Addon
+    IoTAddon_STATUS:
+      $resourceEmbeddedInParent: DataBoxEdgeDevices_Roles_Addon
+    FileEventTrigger:
+      $resourceEmbeddedInParent: DataBoxEdgeDevices_Trigger
+    FileEventTrigger_STATUS:
+      $resourceEmbeddedInParent: DataBoxEdgeDevices_Trigger
+    PeriodicTimerEventTrigger:
+      $resourceEmbeddedInParent: DataBoxEdgeDevices_Trigger
+    PeriodicTimerEventTrigger_STATUS:
+      $resourceEmbeddedInParent: DataBoxEdgeDevices_Trigger
