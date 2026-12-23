@@ -18,6 +18,10 @@ typeTransformers:
 typeFilters:
   - action: include
     group: app
+    version: v20250202preview
+    because: the newest version with these resources, which no stable version has (docs/plan.md f157)
+  - action: include
+    group: app
     version: v20250101
     because: the version of the owner, ASO's ManagedEnvironment, and the newest stable one with the children we generate
   - action: include
@@ -216,4 +220,16 @@ groupModelConfiguration:
     # How calls through a Dapr component are retried and timed out (f147).
     ManagedEnvironments_DaprComponents_ResiliencyPolicy:
       $exportAs: ManagedEnvironmentsDaprComponentsResiliencyPolicy
+      $supportedFrom: v0.1.0
+  2025-02-02-preview:
+    # Container Apps builders and builds, and an app's resiliency policies.
+    # Preview only (f157).
+    Builder:
+      $exportAs: Builder
+      $supportedFrom: v0.1.0
+    Builders_Build:
+      $exportAs: BuildersBuild
+      $supportedFrom: v0.1.0
+    ContainerApps_ResiliencyPolicy:
+      $exportAs: ContainerAppsResiliencyPolicy
       $supportedFrom: v0.1.0

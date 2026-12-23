@@ -98,6 +98,10 @@ typeTransformers:
 typeFilters:
   - action: include
     group: compute
+    version: v20261101preview
+    because: the newest version with these resources, which no stable version has (docs/plan.md f157)
+  - action: include
+    group: compute
     version: v20241104
     because: the newest stable version of Cloud Services (extended support)
   - action: include
@@ -328,3 +332,17 @@ groupModelConfiguration:
     LoadBalancerConfiguration:
       Id:
         $referenceType: simple # the configuration's own ID
+  2026-11-01-preview:
+    # Workload spaces: where agent and batch runtimes run. Preview only (f157).
+    WorkloadSpace:
+      $exportAs: WorkloadSpace
+      $supportedFrom: v0.1.0
+    WorkloadSpaces_Capability:
+      $exportAs: WorkloadSpacesCapability
+      $supportedFrom: v0.1.0
+    WorkloadSpaces_RuntimeBinding:
+      $exportAs: WorkloadSpacesRuntimeBinding
+      $supportedFrom: v0.1.0
+    WorkloadSpaces_RuntimeLink:
+      $exportAs: WorkloadSpacesRuntimeLink
+      $supportedFrom: v0.1.0

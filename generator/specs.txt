@@ -205,3 +205,6 @@ specification/providerhub
 specification/reservations/resource-manager/Microsoft.Capacity
 specification/trafficmanager
 specification/privatetrafficmanager
+specification/customproviders
+specification/managednetwork
+specification/hybridcloud

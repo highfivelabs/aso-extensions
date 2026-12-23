@@ -185,6 +185,9 @@ imports:
   serialconsole: azure-arm/serialconsole.yaml
   capacity: azure-arm/capacity.yaml
   providerhub: azure-arm/providerhub.yaml
+  customproviders: azure-arm/customproviders.yaml
+  managednetwork: azure-arm/managednetwork.yaml
+  hybridcloud: azure-arm/hybridcloud.yaml
   frontdoor: azure-arm/frontdoor.yaml
   search: azure-arm/search.yaml
   communication: azure-arm/communication.yaml
