@@ -32,3 +32,6 @@ groupModelConfiguration:
     MySQLSites_MySQLServer:
       $exportAs: MySQLSitesMySQLServer
       $supportedFrom: v0.1.0
+    Error:
+      Id:
+        $referenceType: simple # an error's number

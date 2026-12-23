@@ -17,3 +17,6 @@ groupModelConfiguration:
     Maps_DiscoverySource:
       $exportAs: DependencyMapsDiscoverySource
       $supportedFrom: v0.1.0
+    OffAzureDiscoverySourceResourceProperties:
+      SourceId:
+        $referenceType: arm # our MasterSite

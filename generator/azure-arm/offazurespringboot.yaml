@@ -11,6 +11,13 @@ typeFilters:
   - action: prune
     group: offazurespringboot
     because: every other version is left alone
+typeTransformers:
+  - group: offazurespringboot
+    version: v20240401preview
+    name: SpringbootappsProperties;SpringbootappsProperties_STATUS
+    property: ConnectionStrings
+    remove: true
+    because: a list of connection strings, which may hold credentials; no Secret can give a list
 groupModelConfiguration:
   2024-04-01-preview:
     Springbootsite:
@@ -22,3 +29,12 @@ groupModelConfiguration:
     Springbootsites_Springbootserver:
       $exportAs: SpringBootSitesServer
       $supportedFrom: v0.1.0
+    SpringbootappsProperties:
+      MachineArmIds:
+        $referenceType: arm # the machines found
+    SpringbootappsProperties_Instances:
+      MachineArmId:
+        $referenceType: arm # the machine found
+    SpringbootserversProperties:
+      MachineArmId:
+        $referenceType: arm # the machine found
