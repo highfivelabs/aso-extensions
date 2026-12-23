@@ -359,13 +359,3 @@ groupModelConfiguration:
         $importSecretMode: required # the Speech resource's key
       CognitiveServiceResourceId:
         $referenceType: arm # the Speech resource (ASO's cognitive services Account)
-    DirectLineSite:
-      TenantId:
-        $referenceType: simple # a Microsoft Entra tenant ID
-      AppId:
-        $referenceType: simple # the application of the site, not an ARM ID
-    WebChatSite:
-      TenantId:
-        $referenceType: simple # a Microsoft Entra tenant ID
-      AppId:
-        $referenceType: simple # the application of the site, not an ARM ID
