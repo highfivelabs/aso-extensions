@@ -1,0 +1,1351 @@
+---
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  annotations:
+    controller-gen.kubebuilder.io/version: v0.19.0
+  name: pools.devopsinfrastructure.azure.hfl.dev
+spec:
+  group: devopsinfrastructure.azure.hfl.dev
+  names:
+    categories:
+    - azure
+    - devopsinfrastructure
+    kind: Pool
+    listKind: PoolList
+    plural: pools
+    singular: pool
+  scope: Namespaced
+  versions:
+  - additionalPrinterColumns:
+    - jsonPath: .status.conditions[?(@.type=='Ready')].status
+      name: Ready
+      type: string
+    - jsonPath: .status.conditions[?(@.type=='Ready')].severity
+      name: Severity
+      type: string
+    - jsonPath: .status.conditions[?(@.type=='Ready')].reason
+      name: Reason
+      type: string
+    - jsonPath: .status.conditions[?(@.type=='Ready')].message
+      name: Message
+      type: string
+    name: v20260602
+    schema:
+      openAPIV3Schema:
+        description: |-
+          Generator information:
+          - Generated from: /devopsinfrastructure/resource-manager/Microsoft.DevOpsInfrastructure/DevOpsInfrastructure/stable/2026-06-02/devopsinfrastructure.json
+          - ARM URI: /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DevOpsInfrastructure/pools/{poolName}
+        properties:
+          apiVersion:
+            description: |-
+              APIVersion defines the versioned schema of this representation of an object.
+              Servers should convert recognized schemas to the latest internal value, and
+              may reject unrecognized values.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
+            type: string
+          kind:
+            description: |-
+              Kind is a string value representing the REST resource this object represents.
+              Servers may infer this from the endpoint the client submits requests to.
+              Cannot be updated.
+              In CamelCase.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
+            type: string
+          metadata:
+            type: object
+          spec:
+            properties:
+              agentProfile:
+                description: 'AgentProfile: Defines how the machine will be handled
+                  once it executed a job.'
+                properties:
+                  stateful:
+                    description: 'Stateful: Mutually exclusive with all other properties'
+                    properties:
+                      gracePeriodTimeSpan:
+                        description: |-
+                          GracePeriodTimeSpan: How long should the machine be kept around after it ran a workload when there are no stand-by
+                          agents. The maximum is one week.
+                        type: string
+                      kind:
+                        description: 'Kind: Discriminator property for AgentProfile.'
+                        enum:
+                        - Stateful
+                        type: string
+                      maxAgentLifetime:
+                        description: 'MaxAgentLifetime: How long should stateful machines
+                          be kept around. The maximum is one week.'
+                        type: string
+                      resourcePredictions:
+                        additionalProperties:
+                          x-kubernetes-preserve-unknown-fields: true
+                        description: 'ResourcePredictions: Defines pool buffer/stand-by
+                          agents.'
+                        type: object
+                      resourcePredictionsProfile:
+                        description: 'ResourcePredictionsProfile: Defines how the
+                          pool buffer/stand-by agents is provided.'
+                        properties:
+                          automatic:
+                            description: 'Automatic: Mutually exclusive with all other
+                              properties'
+                            properties:
+                              kind:
+                                description: 'Kind: Determines how the stand-by scheme
+                                  should be provided.'
+                                enum:
+                                - Automatic
+                                type: string
+                              predictionPreference:
+                                description: 'PredictionPreference: Determines the
+                                  balance between cost and performance.'
+                                enum:
+                                - Balanced
+                                - BestPerformance
+                                - MoreCostEffective
+                                - MorePerformance
+                                - MostCostEffective
+                                type: string
+                            required:
+                            - kind
+                            type: object
+                          manual:
+                            description: 'Manual: Mutually exclusive with all other
+                              properties'
+                            properties:
+                              kind:
+                                description: 'Kind: Determines how the stand-by scheme
+                                  should be provided.'
+                                enum:
+                                - Manual
+                                type: string
+                            required:
+                            - kind
+                            type: object
+                        type: object
+                    required:
+                    - kind
+                    type: object
+                  stateless:
+                    description: 'Stateless: Mutually exclusive with all other properties'
+                    properties:
+                      kind:
+                        description: 'Kind: Discriminator property for AgentProfile.'
+                        enum:
+                        - Stateless
+                        type: string
+                      resourcePredictions:
+                        additionalProperties:
+                          x-kubernetes-preserve-unknown-fields: true
+                        description: 'ResourcePredictions: Defines pool buffer/stand-by
+                          agents.'
+                        type: object
+                      resourcePredictionsProfile:
+                        description: 'ResourcePredictionsProfile: Defines how the
+                          pool buffer/stand-by agents is provided.'
+                        properties:
+                          automatic:
+                            description: 'Automatic: Mutually exclusive with all other
+                              properties'
+                            properties:
+                              kind:
+                                description: 'Kind: Determines how the stand-by scheme
+                                  should be provided.'
+                                enum:
+                                - Automatic
+                                type: string
+                              predictionPreference:
+                                description: 'PredictionPreference: Determines the
+                                  balance between cost and performance.'
+                                enum:
+                                - Balanced
+                                - BestPerformance
+                                - MoreCostEffective
+                                - MorePerformance
+                                - MostCostEffective
+                                type: string
+                            required:
+                            - kind
+                            type: object
+                          manual:
+                            description: 'Manual: Mutually exclusive with all other
+                              properties'
+                            properties:
+                              kind:
+                                description: 'Kind: Determines how the stand-by scheme
+                                  should be provided.'
+                                enum:
+                                - Manual
+                                type: string
+                            required:
+                            - kind
+                            type: object
+                        type: object
+                    required:
+                    - kind
+                    type: object
+                type: object
+              azureName:
+                description: |-
+                  AzureName: The name of the resource in Azure. This is often the same as the name of the resource in Kubernetes but it
+                  doesn't have to be.
+                pattern: ^[a-zA-Z0-9][a-zA-Z0-9-.]*$
+                type: string
+              devCenterProjectResourceReference:
+                description: 'DevCenterProjectResourceReference: The resource id of
+                  the DevCenter Project the pool belongs to.'
+                properties:
+                  armId:
+                    description: |-
+                      ARMID is a string of the form /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}.
+                      The /resourcegroups/{resourceGroupName} bit is optional as some resources are scoped at the subscription level
+                      ARMID is mutually exclusive with Group, Kind, Namespace and Name.
+                    pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                    type: string
+                  group:
+                    description: Group is the Kubernetes group of the resource.
+                    type: string
+                  kind:
+                    description: Kind is the Kubernetes kind of the resource.
+                    type: string
+                  name:
+                    description: Name is the Kubernetes name of the resource.
+                    type: string
+                type: object
+              fabricProfile:
+                description: 'FabricProfile: Defines the type of fabric the agent
+                  will run on.'
+                properties:
+                  vmss:
+                    description: 'Vmss: Mutually exclusive with all other properties'
+                    properties:
+                      images:
+                        description: 'Images: The VM images of the machines in the
+                          pool.'
+                        items:
+                          description: The VM image of the machines in the pool.
+                          properties:
+                            aliases:
+                              description: 'Aliases: List of aliases to reference
+                                the image by.'
+                              items:
+                                type: string
+                              type: array
+                            buffer:
+                              description: 'Buffer: The percentage of the buffer to
+                                be allocated to this image.'
+                              type: string
+                            ephemeralType:
+                              description: 'EphemeralType: The ephemeral type of the
+                                image.'
+                              enum:
+                              - Automatic
+                              - CacheDisk
+                              - ResourceDisk
+                              type: string
+                            provisioningScriptEntryPoint:
+                              description: 'ProvisioningScriptEntryPoint: The provisioning
+                                script entry point for this image.'
+                              type: string
+                            provisioningScriptManagedIdentityClientId:
+                              description: |-
+                                ProvisioningScriptManagedIdentityClientId: The managed identity client ID used to access provisioning script content for
+                                this image.
+                              type: string
+                            provisioningScriptShouldRestart:
+                              description: |-
+                                ProvisioningScriptShouldRestart: Determines whether the machine should be restarted after provisioning script execution
+                                for this image.
+                              type: boolean
+                            provisioningScriptStorageAccountResourceReference:
+                              description: |-
+                                ProvisioningScriptStorageAccountResourceReference: The ARM resource ID of the storage account hosting provisioning
+                                scripts for this image.
+                              properties:
+                                armId:
+                                  description: |-
+                                    ARMID is a string of the form /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}.
+                                    The /resourcegroups/{resourceGroupName} bit is optional as some resources are scoped at the subscription level
+                                    ARMID is mutually exclusive with Group, Kind, Namespace and Name.
+                                  pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                                  type: string
+                                group:
+                                  description: Group is the Kubernetes group of the
+                                    resource.
+                                  type: string
+                                kind:
+                                  description: Kind is the Kubernetes kind of the
+                                    resource.
+                                  type: string
+                                name:
+                                  description: Name is the Kubernetes name of the
+                                    resource.
+                                  type: string
+                              type: object
+                            resourceReference:
+                              description: 'ResourceReference: The resource id of
+                                the image.'
+                              properties:
+                                armId:
+                                  description: |-
+                                    ARMID is a string of the form /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}.
+                                    The /resourcegroups/{resourceGroupName} bit is optional as some resources are scoped at the subscription level
+                                    ARMID is mutually exclusive with Group, Kind, Namespace and Name.
+                                  pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                                  type: string
+                                group:
+                                  description: Group is the Kubernetes group of the
+                                    resource.
+                                  type: string
+                                kind:
+                                  description: Kind is the Kubernetes kind of the
+                                    resource.
+                                  type: string
+                                name:
+                                  description: Name is the Kubernetes name of the
+                                    resource.
+                                  type: string
+                              type: object
+                            wellKnownImageName:
+                              description: 'WellKnownImageName: The image to use from
+                                a well-known set of images made available to customers.'
+                              type: string
+                          type: object
+                        type: array
+                      kind:
+                        description: 'Kind: Discriminator property for FabricProfile.'
+                        enum:
+                        - Vmss
+                        type: string
+                      networkProfile:
+                        description: 'NetworkProfile: The network profile of the machines
+                          in the pool.'
+                        properties:
+                          staticIpAddressCount:
+                            description: 'StaticIpAddressCount: The number of static
+                              public IP addresses for outgoing connections assigned
+                              to the pool.'
+                            type: integer
+                          subnetReference:
+                            description: 'SubnetReference: The subnet id on which
+                              to put all machines created in the pool.'
+                            properties:
+                              armId:
+                                description: |-
+                                  ARMID is a string of the form /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}.
+                                  The /resourcegroups/{resourceGroupName} bit is optional as some resources are scoped at the subscription level
+                                  ARMID is mutually exclusive with Group, Kind, Namespace and Name.
+                                pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                                type: string
+                              group:
+                                description: Group is the Kubernetes group of the
+                                  resource.
+                                type: string
+                              kind:
+                                description: Kind is the Kubernetes kind of the resource.
+                                type: string
+                              name:
+                                description: Name is the Kubernetes name of the resource.
+                                type: string
+                            type: object
+                        type: object
+                      osProfile:
+                        description: 'OsProfile: The OS profile of the machines in
+                          the pool.'
+                        properties:
+                          logonType:
+                            description: 'LogonType: Determines how the service should
+                              be run. By default, this will be set to Service.'
+                            enum:
+                            - Interactive
+                            - Service
+                            type: string
+                          secretsManagementSettings:
+                            description: 'SecretsManagementSettings: The secret management
+                              settings of the machines in the pool.'
+                            properties:
+                              certificateStoreLocation:
+                                description: 'CertificateStoreLocation: Where to store
+                                  certificates on the machine.'
+                                type: string
+                              certificateStoreName:
+                                description: 'CertificateStoreName: Name of the certificate
+                                  store to use on the machine, currently ''My'' and
+                                  ''Root'' are supported.'
+                                enum:
+                                - My
+                                - Root
+                                type: string
+                              keyExportable:
+                                description: 'KeyExportable: Defines if the key of
+                                  the certificates should be exportable.'
+                                type: boolean
+                              observedCertificates:
+                                description: 'ObservedCertificates: The list of certificates
+                                  to install on all machines in the pool.'
+                                items:
+                                  pattern: ^[a-zA-Z][a-zA-Z0-9+-.]*:[^\s]*$
+                                  type: string
+                                type: array
+                            required:
+                            - keyExportable
+                            - observedCertificates
+                            type: object
+                        type: object
+                      sku:
+                        description: 'Sku: The Azure SKU of the machines in the pool.'
+                        properties:
+                          linuxNvmePath:
+                            description: |-
+                              LinuxNvmePath: The mount path for the NVMe striped volume on Linux (e.g., '/mnt/azure_nvme_temp'). Defaults to
+                              '/mnt/azure_nvme_temp' when not specified.
+                            type: string
+                          name:
+                            description: 'Name: The Azure SKU name of the machines
+                              in the pool.'
+                            type: string
+                          vmSizes:
+                            description: 'VmSizes: Specifies VM sizes for instance-mix
+                              allocation.'
+                            items:
+                              description: Specifies the VM Size.
+                              properties:
+                                name:
+                                  description: 'Name: Specifies the name of the VM
+                                    Size.'
+                                  type: string
+                              type: object
+                            type: array
+                          windowsNvmeDrive:
+                            description: |-
+                              WindowsNvmeDrive: The drive letter for the NVMe striped volume on Windows (e.g., 'N'). Defaults to 'N' when not
+                              specified.
+                            type: string
+                        required:
+                        - name
+                        type: object
+                      storageProfile:
+                        description: 'StorageProfile: The storage profile of the machines
+                          in the pool.'
+                        properties:
+                          dataDisks:
+                            description: 'DataDisks: A list of empty data disks to
+                              attach.'
+                            items:
+                              description: The data disk of the VMSS.
+                              properties:
+                                caching:
+                                  description: |-
+                                    Caching: The type of caching to be enabled for the data disks. The default value for caching is readwrite. For
+                                    information about the caching options see:
+                                    https://blogs.msdn.microsoft.com/windowsazurestorage/2012/06/27/exploring-windows-azure-drives-disks-and-images/.
+                                  enum:
+                                  - None
+                                  - ReadOnly
+                                  - ReadWrite
+                                  type: string
+                                diskSizeGiB:
+                                  description: 'DiskSizeGiB: The initial disk size
+                                    in gigabytes.'
+                                  type: integer
+                                driveLetter:
+                                  description: 'DriveLetter: The drive letter for
+                                    the empty data disk. If not specified, it will
+                                    be the first available letter.'
+                                  type: string
+                                storageAccountType:
+                                  description: 'StorageAccountType: The storage Account
+                                    type to be used for the data disk. If omitted,
+                                    the default is "standard_lrs".'
+                                  enum:
+                                  - Premium_LRS
+                                  - Premium_ZRS
+                                  - StandardSSD_LRS
+                                  - StandardSSD_ZRS
+                                  - Standard_LRS
+                                  type: string
+                              type: object
+                            type: array
+                          osDiskStorageAccountType:
+                            description: 'OsDiskStorageAccountType: The Azure SKU
+                              name of the machines in the pool.'
+                            enum:
+                            - Premium
+                            - Standard
+                            - StandardSSD
+                            type: string
+                        type: object
+                    required:
+                    - images
+                    - kind
+                    - sku
+                    type: object
+                type: object
+              identity:
+                description: 'Identity: The managed service identities assigned to
+                  this resource.'
+                properties:
+                  type:
+                    description: 'Type: Type of managed service identity (where both
+                      SystemAssigned and UserAssigned types are allowed).'
+                    enum:
+                    - None
+                    - SystemAssigned
+                    - SystemAssigned,UserAssigned
+                    - UserAssigned
+                    type: string
+                  userAssignedIdentities:
+                    description: |-
+                      UserAssignedIdentities: The set of user assigned identities associated with the resource. The userAssignedIdentities
+                      dictionary keys will be ARM resource ids in the form:
+                      '/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ManagedIdentity/userAssignedIdentities/{identityName}.
+                      The dictionary values can be empty objects ({}) in requests.
+                    items:
+                      description: Information about the user assigned identity for
+                        the resource
+                      properties:
+                        reference:
+                          description: ResourceReference represents a resource reference,
+                            either to a Kubernetes resource or directly to an Azure
+                            resource via ARMID
+                          properties:
+                            armId:
+                              description: |-
+                                ARMID is a string of the form /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}.
+                                The /resourcegroups/{resourceGroupName} bit is optional as some resources are scoped at the subscription level
+                                ARMID is mutually exclusive with Group, Kind, Namespace and Name.
+                              pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                              type: string
+                            group:
+                              description: Group is the Kubernetes group of the resource.
+                              type: string
+                            kind:
+                              description: Kind is the Kubernetes kind of the resource.
+                              type: string
+                            name:
+                              description: Name is the Kubernetes name of the resource.
+                              type: string
+                          type: object
+                      type: object
+                    type: array
+                required:
+                - type
+                type: object
+              location:
+                description: 'Location: The geo-location where the resource lives'
+                type: string
+              maximumConcurrency:
+                description: 'MaximumConcurrency: Defines how many resources can there
+                  be created at any given time.'
+                maximum: 10000
+                minimum: 1
+                type: integer
+              operatorSpec:
+                description: |-
+                  OperatorSpec: The specification for configuring operator behavior. This field is interpreted by the operator and not
+                  passed directly to Azure
+                properties:
+                  configMapExpressions:
+                    description: 'ConfigMapExpressions: configures where to place
+                      operator written dynamic ConfigMaps (created with CEL expressions).'
+                    items:
+                      description: |-
+                        DestinationExpression is a CEL expression and a destination to store the result in. The destination may
+                        be a secret or a configmap. The value of the expression is stored at the specified location in
+                        the destination.
+                      properties:
+                        annotations:
+                          additionalProperties:
+                            type: string
+                          description: Annotations is an optional set of annotations
+                            to apply to the destination resource.
+                          type: object
+                        key:
+                          description: |-
+                            Key is the key in the ConfigMap or Secret being written to. If the CEL expression in Value returns a string
+                            this is required to identify what key to write to. If the CEL expression in Value returns a map[string]string
+                            Key must not be set, instead the keys written will be determined dynamically based on the keys of the resulting
+                            map[string]string.
+                          type: string
+                        labels:
+                          additionalProperties:
+                            type: string
+                          description: Labels is an optional set of labels to apply
+                            to the destination resource.
+                          type: object
+                        name:
+                          description: |-
+                            Name is the name of the Kubernetes configmap or secret to write to.
+                            The configmap or secret will be created in the same namespace as the resource.
+                          type: string
+                        value:
+                          description: |-
+                            Value is a CEL expression. The CEL expression may return a string or a map[string]string. For more information
+                            on CEL in ASO see https://azure.github.io/azure-service-operator/guide/expressions/
+                          type: string
+                      required:
+                      - name
+                      - value
+                      type: object
+                    type: array
+                  secretExpressions:
+                    description: 'SecretExpressions: configures where to place operator
+                      written dynamic secrets (created with CEL expressions).'
+                    items:
+                      description: |-
+                        DestinationExpression is a CEL expression and a destination to store the result in. The destination may
+                        be a secret or a configmap. The value of the expression is stored at the specified location in
+                        the destination.
+                      properties:
+                        annotations:
+                          additionalProperties:
+                            type: string
+                          description: Annotations is an optional set of annotations
+                            to apply to the destination resource.
+                          type: object
+                        key:
+                          description: |-
+                            Key is the key in the ConfigMap or Secret being written to. If the CEL expression in Value returns a string
+                            this is required to identify what key to write to. If the CEL expression in Value returns a map[string]string
+                            Key must not be set, instead the keys written will be determined dynamically based on the keys of the resulting
+                            map[string]string.
+                          type: string
+                        labels:
+                          additionalProperties:
+                            type: string
+                          description: Labels is an optional set of labels to apply
+                            to the destination resource.
+                          type: object
+                        name:
+                          description: |-
+                            Name is the name of the Kubernetes configmap or secret to write to.
+                            The configmap or secret will be created in the same namespace as the resource.
+                          type: string
+                        value:
+                          description: |-
+                            Value is a CEL expression. The CEL expression may return a string or a map[string]string. For more information
+                            on CEL in ASO see https://azure.github.io/azure-service-operator/guide/expressions/
+                          type: string
+                      required:
+                      - name
+                      - value
+                      type: object
+                    type: array
+                type: object
+              organizationProfile:
+                description: 'OrganizationProfile: Defines the organization in which
+                  the pool will be used.'
+                properties:
+                  azureDevOps:
+                    description: 'AzureDevOps: Mutually exclusive with all other properties'
+                    properties:
+                      alias:
+                        description: 'Alias: An alias to reference the Azure DevOps
+                          pool name.'
+                        type: string
+                      description:
+                        description: 'Description: An extra description to add to
+                          the Azure DevOps pool.'
+                        type: string
+                      kind:
+                        description: 'Kind: Discriminator property for OrganizationProfile.'
+                        enum:
+                        - AzureDevOps
+                        type: string
+                      organizations:
+                        description: 'Organizations: The list of Azure DevOps organizations
+                          the pool should be present in.'
+                        items:
+                          description: Defines an Azure DevOps organization.
+                          properties:
+                            alias:
+                              description: 'Alias: An alias to reference the Azure
+                                DevOps pool name.'
+                              type: string
+                            openAccess:
+                              description: 'OpenAccess: Determines if the pool should
+                                have open access to all projects in this organization.'
+                              type: boolean
+                            parallelism:
+                              description: 'Parallelism: How many machines can be
+                                created at maximum in this organization out of the
+                                maximumConcurrency of the pool.'
+                              type: integer
+                            projects:
+                              description: 'Projects: Optional list of projects in
+                                which the pool should be created.'
+                              items:
+                                type: string
+                              type: array
+                            url:
+                              description: 'Url: The Azure DevOps organization URL
+                                in which the pool should be created.'
+                              pattern: ^[a-zA-Z][a-zA-Z0-9+-.]*:[^\s]*$
+                              type: string
+                          required:
+                          - url
+                          type: object
+                        type: array
+                      permissionProfile:
+                        description: 'PermissionProfile: The type of permission which
+                          determines which accounts are admins on the Azure DevOps
+                          pool.'
+                        properties:
+                          groups:
+                            description: 'Groups: Group email addresses'
+                            items:
+                              type: string
+                            type: array
+                          kind:
+                            description: 'Kind: Determines who has admin permissions
+                              to the Azure DevOps pool.'
+                            enum:
+                            - CreatorOnly
+                            - Inherit
+                            - SpecificAccounts
+                            type: string
+                          users:
+                            description: 'Users: User email addresses'
+                            items:
+                              type: string
+                            type: array
+                        required:
+                        - kind
+                        type: object
+                      updateDescription:
+                        description: 'UpdateDescription: Determines whether the service
+                          updates the Azure DevOps pool description.'
+                        type: boolean
+                    required:
+                    - kind
+                    - organizations
+                    type: object
+                  gitHub:
+                    description: 'GitHub: Mutually exclusive with all other properties'
+                    properties:
+                      kind:
+                        description: 'Kind: Discriminator property for OrganizationProfile.'
+                        enum:
+                        - GitHub
+                        type: string
+                      organizations:
+                        description: 'Organizations: The list of GitHub organizations/repositories
+                          the pool should be present in.'
+                        items:
+                          description: Defines a GitHub organization
+                          properties:
+                            repositories:
+                              description: 'Repositories: Optional list of repositories
+                                in which the pool should be created.'
+                              items:
+                                type: string
+                              type: array
+                            url:
+                              description: 'Url: The GitHub organization URL in which
+                                the pool should be created.'
+                              pattern: ^[a-zA-Z][a-zA-Z0-9+-.]*:[^\s]*$
+                              type: string
+                          required:
+                          - url
+                          type: object
+                        type: array
+                    required:
+                    - kind
+                    - organizations
+                    type: object
+                type: object
+              owner:
+                description: |-
+                  Owner: The owner of the resource. The owner controls where the resource goes when it is deployed. The owner also
+                  controls the resources lifecycle. When the owner is deleted the resource will also be deleted. Owner is expected to be a
+                  reference to a resources.azure.com/ResourceGroup resource
+                properties:
+                  armId:
+                    pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                    type: string
+                  name:
+                    description: This is the name of the Kubernetes resource to reference.
+                    type: string
+                type: object
+                x-kubernetes-validations:
+                - message: set exactly one of name and armId
+                  rule: has(self.name) != has(self.armId)
+              runtimeConfiguration:
+                description: 'RuntimeConfiguration: The runtime configuration of the
+                  pool.'
+                properties:
+                  workFolder:
+                    description: 'WorkFolder: The target work folder of the task agent
+                      on the machine.'
+                    type: string
+                type: object
+              tags:
+                additionalProperties:
+                  type: string
+                description: 'Tags: Resource tags.'
+                type: object
+            required:
+            - agentProfile
+            - fabricProfile
+            - location
+            - maximumConcurrency
+            - organizationProfile
+            - owner
+            type: object
+          status:
+            description: Concrete tracked resource types can be created by aliasing
+              this type using a specific property type.
+            properties:
+              agentProfile:
+                description: 'AgentProfile: Defines how the machine will be handled
+                  once it executed a job.'
+                properties:
+                  stateful:
+                    description: 'Stateful: Mutually exclusive with all other properties'
+                    properties:
+                      gracePeriodTimeSpan:
+                        description: |-
+                          GracePeriodTimeSpan: How long should the machine be kept around after it ran a workload when there are no stand-by
+                          agents. The maximum is one week.
+                        type: string
+                      kind:
+                        description: 'Kind: Discriminator property for AgentProfile.'
+                        type: string
+                      maxAgentLifetime:
+                        description: 'MaxAgentLifetime: How long should stateful machines
+                          be kept around. The maximum is one week.'
+                        type: string
+                      resourcePredictions:
+                        additionalProperties:
+                          x-kubernetes-preserve-unknown-fields: true
+                        description: 'ResourcePredictions: Defines pool buffer/stand-by
+                          agents.'
+                        type: object
+                      resourcePredictionsProfile:
+                        description: 'ResourcePredictionsProfile: Defines how the
+                          pool buffer/stand-by agents is provided.'
+                        properties:
+                          automatic:
+                            description: 'Automatic: Mutually exclusive with all other
+                              properties'
+                            properties:
+                              kind:
+                                description: 'Kind: Determines how the stand-by scheme
+                                  should be provided.'
+                                type: string
+                              predictionPreference:
+                                description: 'PredictionPreference: Determines the
+                                  balance between cost and performance.'
+                                type: string
+                            type: object
+                          manual:
+                            description: 'Manual: Mutually exclusive with all other
+                              properties'
+                            properties:
+                              kind:
+                                description: 'Kind: Determines how the stand-by scheme
+                                  should be provided.'
+                                type: string
+                            type: object
+                        type: object
+                    type: object
+                  stateless:
+                    description: 'Stateless: Mutually exclusive with all other properties'
+                    properties:
+                      kind:
+                        description: 'Kind: Discriminator property for AgentProfile.'
+                        type: string
+                      resourcePredictions:
+                        additionalProperties:
+                          x-kubernetes-preserve-unknown-fields: true
+                        description: 'ResourcePredictions: Defines pool buffer/stand-by
+                          agents.'
+                        type: object
+                      resourcePredictionsProfile:
+                        description: 'ResourcePredictionsProfile: Defines how the
+                          pool buffer/stand-by agents is provided.'
+                        properties:
+                          automatic:
+                            description: 'Automatic: Mutually exclusive with all other
+                              properties'
+                            properties:
+                              kind:
+                                description: 'Kind: Determines how the stand-by scheme
+                                  should be provided.'
+                                type: string
+                              predictionPreference:
+                                description: 'PredictionPreference: Determines the
+                                  balance between cost and performance.'
+                                type: string
+                            type: object
+                          manual:
+                            description: 'Manual: Mutually exclusive with all other
+                              properties'
+                            properties:
+                              kind:
+                                description: 'Kind: Determines how the stand-by scheme
+                                  should be provided.'
+                                type: string
+                            type: object
+                        type: object
+                    type: object
+                type: object
+              conditions:
+                description: 'Conditions: The observed state of the resource'
+                items:
+                  description: Condition defines an extension to status (an observation)
+                    of a resource
+                  properties:
+                    lastTransitionTime:
+                      description: LastTransitionTime is the last time the condition
+                        transitioned from one status to another.
+                      format: date-time
+                      type: string
+                    message:
+                      description: Message is a human readable message indicating
+                        details about the transition. This field may be empty.
+                      type: string
+                    observedGeneration:
+                      description: |-
+                        ObservedGeneration is the .metadata.generation that the condition was set based upon. For instance, if
+                        .metadata.generation is currently 12, but the .status.condition[x].observedGeneration is 9, the condition is out of date
+                        with respect to the current state of the instance.
+                      format: int64
+                      type: integer
+                    reason:
+                      description: |-
+                        Reason for the condition's last transition.
+                        Reasons are upper CamelCase (PascalCase) with no spaces. A reason is always provided, this field will not be empty.
+                      type: string
+                    severity:
+                      description: |-
+                        Severity with which to treat failures of this type of condition.
+                        For conditions which have positive polarity (Status == True is their normal/healthy state), this will be omitted when Status == True
+                        For conditions which have negative polarity (Status == False is their normal/healthy state), this will be omitted when Status == False.
+                        This is omitted in all cases when Status == Unknown
+                      type: string
+                    status:
+                      description: Status of the condition, one of True, False, or
+                        Unknown.
+                      type: string
+                    type:
+                      description: Type of condition.
+                      type: string
+                  required:
+                  - lastTransitionTime
+                  - reason
+                  - status
+                  - type
+                  type: object
+                type: array
+              devCenterProjectResourceId:
+                description: 'DevCenterProjectResourceId: The resource id of the DevCenter
+                  Project the pool belongs to.'
+                type: string
+              fabricProfile:
+                description: 'FabricProfile: Defines the type of fabric the agent
+                  will run on.'
+                properties:
+                  vmss:
+                    description: 'Vmss: Mutually exclusive with all other properties'
+                    properties:
+                      images:
+                        description: 'Images: The VM images of the machines in the
+                          pool.'
+                        items:
+                          description: The VM image of the machines in the pool.
+                          properties:
+                            aliases:
+                              description: 'Aliases: List of aliases to reference
+                                the image by.'
+                              items:
+                                type: string
+                              type: array
+                            buffer:
+                              description: 'Buffer: The percentage of the buffer to
+                                be allocated to this image.'
+                              type: string
+                            ephemeralType:
+                              description: 'EphemeralType: The ephemeral type of the
+                                image.'
+                              type: string
+                            isEphemeral:
+                              description: 'IsEphemeral: Read only. Determines if
+                                the image is ephemeral.'
+                              type: boolean
+                            provisioningScriptEntryPoint:
+                              description: 'ProvisioningScriptEntryPoint: The provisioning
+                                script entry point for this image.'
+                              type: string
+                            provisioningScriptManagedIdentityClientId:
+                              description: |-
+                                ProvisioningScriptManagedIdentityClientId: The managed identity client ID used to access provisioning script content for
+                                this image.
+                              type: string
+                            provisioningScriptShouldRestart:
+                              description: |-
+                                ProvisioningScriptShouldRestart: Determines whether the machine should be restarted after provisioning script execution
+                                for this image.
+                              type: boolean
+                            provisioningScriptStorageAccountResourceId:
+                              description: |-
+                                ProvisioningScriptStorageAccountResourceId: The ARM resource ID of the storage account hosting provisioning scripts for
+                                this image.
+                              type: string
+                            resourceId:
+                              description: 'ResourceId: The resource id of the image.'
+                              type: string
+                            wellKnownImageName:
+                              description: 'WellKnownImageName: The image to use from
+                                a well-known set of images made available to customers.'
+                              type: string
+                          type: object
+                        type: array
+                      kind:
+                        description: 'Kind: Discriminator property for FabricProfile.'
+                        type: string
+                      networkProfile:
+                        description: 'NetworkProfile: The network profile of the machines
+                          in the pool.'
+                        properties:
+                          ipAddresses:
+                            description: 'IpAddresses: Read only. The list of static
+                              public IP addresses for outgoing connections assigned
+                              to the pool.'
+                            items:
+                              type: string
+                            type: array
+                          staticIpAddressCount:
+                            description: 'StaticIpAddressCount: The number of static
+                              public IP addresses for outgoing connections assigned
+                              to the pool.'
+                            type: integer
+                          subnetId:
+                            description: 'SubnetId: The subnet id on which to put
+                              all machines created in the pool.'
+                            type: string
+                        type: object
+                      osProfile:
+                        description: 'OsProfile: The OS profile of the machines in
+                          the pool.'
+                        properties:
+                          logonType:
+                            description: 'LogonType: Determines how the service should
+                              be run. By default, this will be set to Service.'
+                            type: string
+                          secretsManagementSettings:
+                            description: 'SecretsManagementSettings: The secret management
+                              settings of the machines in the pool.'
+                            properties:
+                              certificateStoreLocation:
+                                description: 'CertificateStoreLocation: Where to store
+                                  certificates on the machine.'
+                                type: string
+                              certificateStoreName:
+                                description: 'CertificateStoreName: Name of the certificate
+                                  store to use on the machine, currently ''My'' and
+                                  ''Root'' are supported.'
+                                type: string
+                              keyExportable:
+                                description: 'KeyExportable: Defines if the key of
+                                  the certificates should be exportable.'
+                                type: boolean
+                              observedCertificates:
+                                description: 'ObservedCertificates: The list of certificates
+                                  to install on all machines in the pool.'
+                                items:
+                                  type: string
+                                type: array
+                            type: object
+                        type: object
+                      sku:
+                        description: 'Sku: The Azure SKU of the machines in the pool.'
+                        properties:
+                          linuxNvmePath:
+                            description: |-
+                              LinuxNvmePath: The mount path for the NVMe striped volume on Linux (e.g., '/mnt/azure_nvme_temp'). Defaults to
+                              '/mnt/azure_nvme_temp' when not specified.
+                            type: string
+                          name:
+                            description: 'Name: The Azure SKU name of the machines
+                              in the pool.'
+                            type: string
+                          vmSizes:
+                            description: 'VmSizes: Specifies VM sizes for instance-mix
+                              allocation.'
+                            items:
+                              description: Specifies the VM Size.
+                              properties:
+                                name:
+                                  description: 'Name: Specifies the name of the VM
+                                    Size.'
+                                  type: string
+                              type: object
+                            type: array
+                          windowsNvmeDrive:
+                            description: |-
+                              WindowsNvmeDrive: The drive letter for the NVMe striped volume on Windows (e.g., 'N'). Defaults to 'N' when not
+                              specified.
+                            type: string
+                        type: object
+                      storageProfile:
+                        description: 'StorageProfile: The storage profile of the machines
+                          in the pool.'
+                        properties:
+                          dataDisks:
+                            description: 'DataDisks: A list of empty data disks to
+                              attach.'
+                            items:
+                              description: The data disk of the VMSS.
+                              properties:
+                                caching:
+                                  description: |-
+                                    Caching: The type of caching to be enabled for the data disks. The default value for caching is readwrite. For
+                                    information about the caching options see:
+                                    https://blogs.msdn.microsoft.com/windowsazurestorage/2012/06/27/exploring-windows-azure-drives-disks-and-images/.
+                                  type: string
+                                diskSizeGiB:
+                                  description: 'DiskSizeGiB: The initial disk size
+                                    in gigabytes.'
+                                  type: integer
+                                driveLetter:
+                                  description: 'DriveLetter: The drive letter for
+                                    the empty data disk. If not specified, it will
+                                    be the first available letter.'
+                                  type: string
+                                storageAccountType:
+                                  description: 'StorageAccountType: The storage Account
+                                    type to be used for the data disk. If omitted,
+                                    the default is "standard_lrs".'
+                                  type: string
+                              type: object
+                            type: array
+                          osDiskStorageAccountType:
+                            description: 'OsDiskStorageAccountType: The Azure SKU
+                              name of the machines in the pool.'
+                            type: string
+                        type: object
+                    type: object
+                type: object
+              id:
+                description: |-
+                  Id: Fully qualified resource ID for the resource. E.g.
+                  "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}"
+                type: string
+              identity:
+                description: 'Identity: The managed service identities assigned to
+                  this resource.'
+                properties:
+                  principalId:
+                    description: |-
+                      PrincipalId: The service principal ID of the system assigned identity. This property will only be provided for a system
+                      assigned identity.
+                    type: string
+                  tenantId:
+                    description: |-
+                      TenantId: The tenant ID of the system assigned identity. This property will only be provided for a system assigned
+                      identity.
+                    type: string
+                  type:
+                    description: 'Type: Type of managed service identity (where both
+                      SystemAssigned and UserAssigned types are allowed).'
+                    type: string
+                  userAssignedIdentities:
+                    additionalProperties:
+                      description: User assigned identity properties
+                      properties:
+                        clientId:
+                          description: 'ClientId: The client ID of the assigned identity.'
+                          type: string
+                        principalId:
+                          description: 'PrincipalId: The principal ID of the assigned
+                            identity.'
+                          type: string
+                      type: object
+                    description: |-
+                      UserAssignedIdentities: The set of user assigned identities associated with the resource. The userAssignedIdentities
+                      dictionary keys will be ARM resource ids in the form:
+                      '/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ManagedIdentity/userAssignedIdentities/{identityName}.
+                      The dictionary values can be empty objects ({}) in requests.
+                    type: object
+                type: object
+              location:
+                description: 'Location: The geo-location where the resource lives'
+                type: string
+              maximumConcurrency:
+                description: 'MaximumConcurrency: Defines how many resources can there
+                  be created at any given time.'
+                type: integer
+              name:
+                description: 'Name: The name of the resource'
+                type: string
+              organizationProfile:
+                description: 'OrganizationProfile: Defines the organization in which
+                  the pool will be used.'
+                properties:
+                  azureDevOps:
+                    description: 'AzureDevOps: Mutually exclusive with all other properties'
+                    properties:
+                      alias:
+                        description: 'Alias: An alias to reference the Azure DevOps
+                          pool name.'
+                        type: string
+                      description:
+                        description: 'Description: An extra description to add to
+                          the Azure DevOps pool.'
+                        type: string
+                      kind:
+                        description: 'Kind: Discriminator property for OrganizationProfile.'
+                        type: string
+                      organizations:
+                        description: 'Organizations: The list of Azure DevOps organizations
+                          the pool should be present in.'
+                        items:
+                          description: Defines an Azure DevOps organization.
+                          properties:
+                            alias:
+                              description: 'Alias: An alias to reference the Azure
+                                DevOps pool name.'
+                              type: string
+                            openAccess:
+                              description: 'OpenAccess: Determines if the pool should
+                                have open access to all projects in this organization.'
+                              type: boolean
+                            parallelism:
+                              description: 'Parallelism: How many machines can be
+                                created at maximum in this organization out of the
+                                maximumConcurrency of the pool.'
+                              type: integer
+                            projects:
+                              description: 'Projects: Optional list of projects in
+                                which the pool should be created.'
+                              items:
+                                type: string
+                              type: array
+                            url:
+                              description: 'Url: The Azure DevOps organization URL
+                                in which the pool should be created.'
+                              type: string
+                          type: object
+                        type: array
+                      permissionProfile:
+                        description: 'PermissionProfile: The type of permission which
+                          determines which accounts are admins on the Azure DevOps
+                          pool.'
+                        properties:
+                          groups:
+                            description: 'Groups: Group email addresses'
+                            items:
+                              type: string
+                            type: array
+                          kind:
+                            description: 'Kind: Determines who has admin permissions
+                              to the Azure DevOps pool.'
+                            type: string
+                          users:
+                            description: 'Users: User email addresses'
+                            items:
+                              type: string
+                            type: array
+                        type: object
+                      updateDescription:
+                        description: 'UpdateDescription: Determines whether the service
+                          updates the Azure DevOps pool description.'
+                        type: boolean
+                    type: object
+                  gitHub:
+                    description: 'GitHub: Mutually exclusive with all other properties'
+                    properties:
+                      kind:
+                        description: 'Kind: Discriminator property for OrganizationProfile.'
+                        type: string
+                      organizations:
+                        description: 'Organizations: The list of GitHub organizations/repositories
+                          the pool should be present in.'
+                        items:
+                          description: Defines a GitHub organization
+                          properties:
+                            repositories:
+                              description: 'Repositories: Optional list of repositories
+                                in which the pool should be created.'
+                              items:
+                                type: string
+                              type: array
+                            url:
+                              description: 'Url: The GitHub organization URL in which
+                                the pool should be created.'
+                              type: string
+                          type: object
+                        type: array
+                    type: object
+                type: object
+              provisioningState:
+                description: 'ProvisioningState: The status of the current operation.'
+                type: string
+              runtimeConfiguration:
+                description: 'RuntimeConfiguration: The runtime configuration of the
+                  pool.'
+                properties:
+                  workFolder:
+                    description: 'WorkFolder: The target work folder of the task agent
+                      on the machine.'
+                    type: string
+                type: object
+              systemData:
+                description: 'SystemData: Azure Resource Manager metadata containing
+                  createdBy and modifiedBy information.'
+                properties:
+                  createdAt:
+                    description: 'CreatedAt: The timestamp of resource creation (UTC).'
+                    type: string
+                  createdBy:
+                    description: 'CreatedBy: The identity that created the resource.'
+                    type: string
+                  createdByType:
+                    description: 'CreatedByType: The type of identity that created
+                      the resource.'
+                    type: string
+                  lastModifiedAt:
+                    description: 'LastModifiedAt: The timestamp of resource last modification
+                      (UTC)'
+                    type: string
+                  lastModifiedBy:
+                    description: 'LastModifiedBy: The identity that last modified
+                      the resource.'
+                    type: string
+                  lastModifiedByType:
+                    description: 'LastModifiedByType: The type of identity that last
+                      modified the resource.'
+                    type: string
+                type: object
+              tags:
+                additionalProperties:
+                  type: string
+                description: 'Tags: Resource tags.'
+                type: object
+              type:
+                description: 'Type: The type of the resource. E.g. "Microsoft.Compute/virtualMachines"
+                  or "Microsoft.Storage/storageAccounts"'
+                type: string
+            type: object
+        type: object
+        x-kubernetes-validations:
+        - fieldPath: .spec.owner
+          message: spec.owner cannot be changed or removed; delete the object and
+            create it again
+          reason: FieldValueForbidden
+          rule: '!has(oldSelf.spec) || !has(oldSelf.spec.owner) || (has(self.spec)
+            && has(self.spec.owner) && self.spec.owner == oldSelf.spec.owner)'
+        - fieldPath: .spec.azureName
+          message: spec.azureName cannot be changed or removed once set; delete the
+            object and create it again
+          reason: FieldValueForbidden
+          rule: '!has(oldSelf.spec) || !has(oldSelf.spec.azureName) || size(oldSelf.spec.azureName)
+            == 0 || (has(self.spec) && has(self.spec.azureName) && self.spec.azureName
+            == oldSelf.spec.azureName)'
+    served: true
+    storage: true
+    subresources:
+      status: {}

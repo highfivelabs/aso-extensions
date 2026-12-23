@@ -956,7 +956,7 @@ Microsoft.DeviceUpdate,Microsoft.DeviceUpdate/accounts/privateEndpointConnection
 Microsoft.DeviceUpdate,Microsoft.DeviceUpdate/accounts/privateEndpointConnections,5,,0,deviceupdate.azure.hfl.dev/AccountsPrivateEndpointConnection,4,1,false,spec_api=2023-07-01; ours_api=2023-07-01,5,0,4,1
 Microsoft.DeviceUpdate,Microsoft.DeviceUpdate/updateInstances,5,,0,,0,5,false,spec_api=2026-11-02-preview; spec-preview-only,5,0,0,5
 Microsoft.DevOps,Microsoft.DevOps/pipelines,19,,0,,0,19,false,spec_api=2020-07-13-preview; spec-preview-only,13,0,0,13
-Microsoft.DevOpsInfrastructure,Microsoft.DevOpsInfrastructure/pools,52,,0,,0,52,false,spec_api=2026-06-02,52,0,0,52
+Microsoft.DevOpsInfrastructure,Microsoft.DevOpsInfrastructure/pools,52,,0,devopsinfrastructure.azure.hfl.dev/Pool,51,1,false,spec_api=2026-06-02; ours_api=2026-06-02,52,0,51,1
 Microsoft.DevSpaces,Microsoft.DevSpaces/controllers,6,,0,,0,6,false,spec_api=2019-04-01,6,0,0,6
 Microsoft.DevTestLab,Microsoft.DevTestLab/labs,15,,0,devtestlab.azure.hfl.dev/Lab,15,0,false,spec_api=2018-09-15; ours_api=2018-09-15,15,0,15,0
 Microsoft.DevTestLab,Microsoft.DevTestLab/labs/artifactsources,10,,0,devtestlab.azure.hfl.dev/LabsArtifactSource,10,0,false,spec_api=2018-09-15; ours_api=2018-09-15,10,0,10,0
@@ -2010,17 +2010,17 @@ Microsoft.ServiceBus,Microsoft.ServiceBus/namespaces/topics/authorizationRules,1
 Microsoft.ServiceBus,Microsoft.ServiceBus/namespaces/topics/subscriptions,17,servicebus.azure.com/NamespacesTopicsSubscription,15,,0,2,false,spec_api=2026-01-01; official_api=2024-01-01; official-api-differs-from-spec,17,15,0,2
 Microsoft.ServiceBus,Microsoft.ServiceBus/namespaces/topics/subscriptions/rules,17,servicebus.azure.com/NamespacesTopicsSubscriptionsRule,17,,0,0,false,spec_api=2026-01-01; official_api=2024-01-01; official-api-differs-from-spec,17,17,0,0
 Microsoft.ServiceBus,Microsoft.ServiceBus/namespaces/virtualnetworkrules,1,,0,,0,1,false,spec_api=2018-01-01-preview; spec-preview-only,1,0,0,1
-Microsoft.ServiceFabric,Microsoft.ServiceFabric/clusters,82,,0,,0,82,false,spec_api=2021-06-01,82,0,0,82
-Microsoft.ServiceFabric,Microsoft.ServiceFabric/clusters/applications,34,,0,,0,34,false,spec_api=2021-06-01,34,0,0,34
-Microsoft.ServiceFabric,Microsoft.ServiceFabric/clusters/applications/services,29,,0,,0,29,false,spec_api=2021-06-01,29,0,0,29
-Microsoft.ServiceFabric,Microsoft.ServiceFabric/clusters/applicationTypes,3,,0,,0,3,false,spec_api=2021-06-01,3,0,0,3
-Microsoft.ServiceFabric,Microsoft.ServiceFabric/clusters/applicationTypes/versions,3,,0,,0,3,false,spec_api=2021-06-01,3,0,0,3
-Microsoft.ServiceFabric,Microsoft.ServiceFabric/managedClusters,84,,0,,0,84,false,spec_api=2026-02-01,84,0,0,84
-Microsoft.ServiceFabric,Microsoft.ServiceFabric/managedclusters/applications,27,,0,,0,27,false,spec_api=2026-02-01,27,0,0,27
-Microsoft.ServiceFabric,Microsoft.ServiceFabric/managedclusters/applications/services,44,,0,,0,44,false,spec_api=2026-02-01,44,0,0,44
-Microsoft.ServiceFabric,Microsoft.ServiceFabric/managedclusters/applicationTypes,3,,0,,0,3,false,spec_api=2026-02-01,3,0,0,3
-Microsoft.ServiceFabric,Microsoft.ServiceFabric/managedclusters/applicationTypes/versions,3,,0,,0,3,false,spec_api=2026-02-01,3,0,0,3
-Microsoft.ServiceFabric,Microsoft.ServiceFabric/managedClusters/nodeTypes,112,,0,,0,112,false,spec_api=2026-02-01,98,0,0,98
+Microsoft.ServiceFabric,Microsoft.ServiceFabric/clusters,82,,0,servicefabric.azure.hfl.dev/Cluster,82,0,false,spec_api=2021-06-01; ours_api=2021-06-01,82,0,82,0
+Microsoft.ServiceFabric,Microsoft.ServiceFabric/clusters/applications,34,,0,servicefabric.azure.hfl.dev/ClustersApplication,34,0,false,spec_api=2021-06-01; ours_api=2021-06-01,34,0,34,0
+Microsoft.ServiceFabric,Microsoft.ServiceFabric/clusters/applications/services,29,,0,servicefabric.azure.hfl.dev/ClustersApplicationsService,28,1,false,spec_api=2021-06-01; ours_api=2021-06-01,29,0,28,1
+Microsoft.ServiceFabric,Microsoft.ServiceFabric/clusters/applicationTypes,3,,0,servicefabric.azure.hfl.dev/ClustersApplicationType,2,1,false,spec_api=2021-06-01; ours_api=2021-06-01,3,0,2,1
+Microsoft.ServiceFabric,Microsoft.ServiceFabric/clusters/applicationTypes/versions,3,,0,servicefabric.azure.hfl.dev/ClustersApplicationTypesVersion,3,0,false,spec_api=2021-06-01; ours_api=2021-06-01,3,0,3,0
+Microsoft.ServiceFabric,Microsoft.ServiceFabric/managedClusters,84,,0,servicefabricmanagedclusters.azure.hfl.dev/ManagedCluster,84,0,false,spec_api=2026-02-01; ours_api=2026-02-01,84,0,84,0
+Microsoft.ServiceFabric,Microsoft.ServiceFabric/managedclusters/applications,27,,0,servicefabricmanagedclusters.azure.hfl.dev/ManagedClustersApplication,27,0,false,spec_api=2026-02-01; ours_api=2026-02-01,27,0,27,0
+Microsoft.ServiceFabric,Microsoft.ServiceFabric/managedclusters/applications/services,44,,0,servicefabricmanagedclusters.azure.hfl.dev/ManagedClustersApplicationsService,44,0,false,spec_api=2026-02-01; ours_api=2026-02-01,44,0,44,0
+Microsoft.ServiceFabric,Microsoft.ServiceFabric/managedclusters/applicationTypes,3,,0,servicefabricmanagedclusters.azure.hfl.dev/ManagedClustersApplicationType,2,1,false,spec_api=2026-02-01; ours_api=2026-02-01,3,0,2,1
+Microsoft.ServiceFabric,Microsoft.ServiceFabric/managedclusters/applicationTypes/versions,3,,0,servicefabricmanagedclusters.azure.hfl.dev/ManagedClustersApplicationTypesVersion,3,0,false,spec_api=2026-02-01; ours_api=2026-02-01,3,0,3,0
+Microsoft.ServiceFabric,Microsoft.ServiceFabric/managedClusters/nodeTypes,112,,0,servicefabricmanagedclusters.azure.hfl.dev/ManagedClustersNodeType,112,0,false,spec_api=2026-02-01; ours_api=2026-02-01,98,0,98,0
 Microsoft.ServiceFabricMesh,Microsoft.ServiceFabricMesh/applications,65,,0,,0,65,false,spec_api=2018-09-01-preview; spec-preview-only,65,0,0,65
 Microsoft.ServiceFabricMesh,Microsoft.ServiceFabricMesh/gateways,25,,0,,0,25,false,spec_api=2018-09-01-preview; spec-preview-only,25,0,0,25
 Microsoft.ServiceFabricMesh,Microsoft.ServiceFabricMesh/networks,4,,0,,0,4,false,spec_api=2018-09-01-preview; spec-preview-only,4,0,0,4

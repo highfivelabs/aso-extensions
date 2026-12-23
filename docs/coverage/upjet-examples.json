@@ -538,6 +538,22 @@
   ]
  },
  {
+  "group": "devopsinfrastructure.azure.hfl.dev",
+  "version": "v20260602",
+  "kind": "Pool",
+  "example": "devopsinfrastructure/v1beta1/manageddevopspool",
+  "at": "examples/devopsinfrastructure/cluster/v1beta1/manageddevopspool.yaml",
+  "slice": "hack/upjet/provider-upjet-azure.json:15373",
+  "spec": {
+   "maximumConcurrency": 1
+  },
+  "dropped": [
+   "azure_devops_organization",
+   "location",
+   "virtual_machine_scale_set_fabric"
+  ]
+ },
+ {
   "group": "devtestlab.azure.hfl.dev",
   "version": "v20180915",
   "kind": "LabsPolicysetsPolicy",
@@ -1231,6 +1247,50 @@
    "alert_notifications",
    "alerts_to_admins",
    "name"
+  ]
+ },
+ {
+  "group": "servicefabric.azure.hfl.dev",
+  "version": "v20210601",
+  "kind": "Cluster",
+  "example": "servicefabric/v1beta2/cluster",
+  "at": "examples/servicefabric/cluster/v1beta2/cluster.yaml",
+  "slice": "hack/upjet/provider-upjet-azure.json:45055",
+  "spec": {
+   "clusterCodeVersion": "8.2.1235.9590",
+   "managementEndpoint": "https://example:80",
+   "nodeTypes": [
+    {
+     "isPrimary": true,
+     "name": "first"
+    }
+   ],
+   "reliabilityLevel": "Bronze",
+   "upgradeMode": "Manual",
+   "vmImage": "Windows"
+  },
+  "dropped": [
+   "location",
+   "node_type.client_endpoint_port",
+   "node_type.http_endpoint_port",
+   "node_type.instance_count"
+  ]
+ },
+ {
+  "group": "servicefabricmanagedclusters.azure.hfl.dev",
+  "version": "v20260201",
+  "kind": "ManagedCluster",
+  "example": "servicefabric/v1beta2/managedcluster",
+  "at": "examples/servicefabric/cluster/v1beta2/managedcluster.yaml",
+  "slice": "hack/upjet/provider-upjet-azure.json:45172",
+  "spec": {
+   "clientConnectionPort": 12345
+  },
+  "dropped": [
+   "http_gateway_port",
+   "lb_rule",
+   "location",
+   "username"
   ]
  },
  {

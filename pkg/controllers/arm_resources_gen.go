@@ -142,6 +142,9 @@ import (
 	deviceupdate_customizations "github.com/highfivelabs/aso-extensions/apis/arm/deviceupdate/customizations"
 	deviceupdate_v20230701 "github.com/highfivelabs/aso-extensions/apis/arm/deviceupdate/v20230701"
 	deviceupdate_v20230701s "github.com/highfivelabs/aso-extensions/apis/arm/deviceupdate/v20230701/storage"
+	devopsinfrastructure_customizations "github.com/highfivelabs/aso-extensions/apis/arm/devopsinfrastructure/customizations"
+	devopsinfrastructure_v20260602 "github.com/highfivelabs/aso-extensions/apis/arm/devopsinfrastructure/v20260602"
+	devopsinfrastructure_v20260602s "github.com/highfivelabs/aso-extensions/apis/arm/devopsinfrastructure/v20260602/storage"
 	devtestlab_customizations "github.com/highfivelabs/aso-extensions/apis/arm/devtestlab/customizations"
 	devtestlab_v20180915 "github.com/highfivelabs/aso-extensions/apis/arm/devtestlab/v20180915"
 	devtestlab_v20180915s "github.com/highfivelabs/aso-extensions/apis/arm/devtestlab/v20180915/storage"
@@ -344,6 +347,12 @@ import (
 	servicebus_customizations "github.com/highfivelabs/aso-extensions/apis/arm/servicebus/customizations"
 	servicebus_v20260101 "github.com/highfivelabs/aso-extensions/apis/arm/servicebus/v20260101"
 	servicebus_v20260101s "github.com/highfivelabs/aso-extensions/apis/arm/servicebus/v20260101/storage"
+	servicefabric_customizations "github.com/highfivelabs/aso-extensions/apis/arm/servicefabric/customizations"
+	servicefabric_v20210601 "github.com/highfivelabs/aso-extensions/apis/arm/servicefabric/v20210601"
+	servicefabric_v20210601s "github.com/highfivelabs/aso-extensions/apis/arm/servicefabric/v20210601/storage"
+	servicefabricmanagedclusters_customizations "github.com/highfivelabs/aso-extensions/apis/arm/servicefabricmanagedclusters/customizations"
+	servicefabricmanagedclusters_v20260201 "github.com/highfivelabs/aso-extensions/apis/arm/servicefabricmanagedclusters/v20260201"
+	servicefabricmanagedclusters_v20260201s "github.com/highfivelabs/aso-extensions/apis/arm/servicefabricmanagedclusters/v20260201/storage"
 	signalrservice_customizations "github.com/highfivelabs/aso-extensions/apis/arm/signalrservice/customizations"
 	signalrservice_v20240301 "github.com/highfivelabs/aso-extensions/apis/arm/signalrservice/v20240301"
 	signalrservice_v20240301s "github.com/highfivelabs/aso-extensions/apis/arm/signalrservice/v20240301/storage"
@@ -2651,6 +2660,7 @@ func getKnownStorageTypes() []*registration.StorageType {
 		},
 	})
 	result = append(result, &registration.StorageType{Obj: new(deviceupdate_v20230701.AccountsPrivateEndpointConnection)})
+	result = append(result, &registration.StorageType{Obj: new(devopsinfrastructure_v20260602.Pool)})
 	result = append(result, &registration.StorageType{Obj: new(devtestlab_v20180915.Lab)})
 	result = append(result, &registration.StorageType{
 		Obj: new(devtestlab_v20180915.LabsArtifactSource),
@@ -4157,6 +4167,53 @@ func getKnownStorageTypes() []*registration.StorageType {
 	result = append(result, &registration.StorageType{Obj: new(servicebus_v20260101.NamespacesDisasterRecoveryConfig)})
 	result = append(result, &registration.StorageType{Obj: new(servicebus_v20260101.NamespacesNetworkRuleSet)})
 	result = append(result, &registration.StorageType{Obj: new(servicebus_v20260101.NamespacesPrivateEndpointConnection)})
+	result = append(result, &registration.StorageType{Obj: new(servicefabric_v20210601.Cluster)})
+	result = append(result, &registration.StorageType{Obj: new(servicefabric_v20210601.ClustersApplication)})
+	result = append(result, &registration.StorageType{Obj: new(servicefabric_v20210601.ClustersApplicationType)})
+	result = append(result, &registration.StorageType{Obj: new(servicefabric_v20210601.ClustersApplicationTypesVersion)})
+	result = append(result, &registration.StorageType{Obj: new(servicefabric_v20210601.ClustersApplicationsService)})
+	result = append(result, &registration.StorageType{
+		Obj: new(servicefabricmanagedclusters_v20260201.ManagedCluster),
+		Indexes: []registration.Index{
+			{
+				Key:  ".spec.adminPassword",
+				Func: indexServicefabricmanagedclustersManagedClusterAdminPassword,
+			},
+		},
+		Watches: []registration.Watch{
+			{
+				Type: &v1.Secret{},
+				MakeEventHandler: watchSecretsFactory(
+					[]string{
+						".spec.adminPassword",
+					},
+					&servicefabricmanagedclusters_v20260201.ManagedClusterList{}),
+			},
+		},
+	})
+	result = append(result, &registration.StorageType{Obj: new(servicefabricmanagedclusters_v20260201.ManagedClustersApplication)})
+	result = append(result, &registration.StorageType{Obj: new(servicefabricmanagedclusters_v20260201.ManagedClustersApplicationType)})
+	result = append(result, &registration.StorageType{Obj: new(servicefabricmanagedclusters_v20260201.ManagedClustersApplicationTypesVersion)})
+	result = append(result, &registration.StorageType{Obj: new(servicefabricmanagedclusters_v20260201.ManagedClustersApplicationsService)})
+	result = append(result, &registration.StorageType{
+		Obj: new(servicefabricmanagedclusters_v20260201.ManagedClustersNodeType),
+		Indexes: []registration.Index{
+			{
+				Key:  ".spec.vmExtensions.protectedSettings",
+				Func: indexServicefabricmanagedclustersManagedClustersNodeTypeProtectedSettings,
+			},
+		},
+		Watches: []registration.Watch{
+			{
+				Type: &v1.Secret{},
+				MakeEventHandler: watchSecretsFactory(
+					[]string{
+						".spec.vmExtensions.protectedSettings",
+					},
+					&servicefabricmanagedclusters_v20260201.ManagedClustersNodeTypeList{}),
+			},
+		},
+	})
 	result = append(result, &registration.StorageType{Obj: new(signalrservice_v20240301.SignalRPrivateEndpointConnection)})
 	result = append(result, &registration.StorageType{Obj: new(signalrservice_v20240301.SignalRReplicasSharedPrivateLinkResource)})
 	result = append(result, &registration.StorageType{Obj: new(signalrservice_v20240301.SignalRSharedPrivateLinkResource)})
@@ -5995,6 +6052,8 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(deviceupdate_v20230701s.Account)},
 		&registration.KnownType{Obj: new(deviceupdate_v20230701s.AccountsInstance)},
 		&registration.KnownType{Obj: new(deviceupdate_v20230701s.AccountsPrivateEndpointConnection)})
+	result = append(result, &registration.KnownType{Obj: new(devopsinfrastructure_v20260602.Pool)})
+	result = append(result, &registration.KnownType{Obj: new(devopsinfrastructure_v20260602s.Pool)})
 	result = append(
 		result,
 		&registration.KnownType{Obj: new(devtestlab_v20180915.Lab)},
@@ -6889,6 +6948,36 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(servicebus_v20260101s.NamespacesPrivateEndpointConnection)})
 	result = append(
 		result,
+		&registration.KnownType{Obj: new(servicefabric_v20210601.Cluster)},
+		&registration.KnownType{Obj: new(servicefabric_v20210601.ClustersApplication)},
+		&registration.KnownType{Obj: new(servicefabric_v20210601.ClustersApplicationType)},
+		&registration.KnownType{Obj: new(servicefabric_v20210601.ClustersApplicationTypesVersion)},
+		&registration.KnownType{Obj: new(servicefabric_v20210601.ClustersApplicationsService)})
+	result = append(
+		result,
+		&registration.KnownType{Obj: new(servicefabric_v20210601s.Cluster)},
+		&registration.KnownType{Obj: new(servicefabric_v20210601s.ClustersApplication)},
+		&registration.KnownType{Obj: new(servicefabric_v20210601s.ClustersApplicationType)},
+		&registration.KnownType{Obj: new(servicefabric_v20210601s.ClustersApplicationTypesVersion)},
+		&registration.KnownType{Obj: new(servicefabric_v20210601s.ClustersApplicationsService)})
+	result = append(
+		result,
+		&registration.KnownType{Obj: new(servicefabricmanagedclusters_v20260201.ManagedCluster)},
+		&registration.KnownType{Obj: new(servicefabricmanagedclusters_v20260201.ManagedClustersApplication)},
+		&registration.KnownType{Obj: new(servicefabricmanagedclusters_v20260201.ManagedClustersApplicationType)},
+		&registration.KnownType{Obj: new(servicefabricmanagedclusters_v20260201.ManagedClustersApplicationTypesVersion)},
+		&registration.KnownType{Obj: new(servicefabricmanagedclusters_v20260201.ManagedClustersApplicationsService)},
+		&registration.KnownType{Obj: new(servicefabricmanagedclusters_v20260201.ManagedClustersNodeType)})
+	result = append(
+		result,
+		&registration.KnownType{Obj: new(servicefabricmanagedclusters_v20260201s.ManagedCluster)},
+		&registration.KnownType{Obj: new(servicefabricmanagedclusters_v20260201s.ManagedClustersApplication)},
+		&registration.KnownType{Obj: new(servicefabricmanagedclusters_v20260201s.ManagedClustersApplicationType)},
+		&registration.KnownType{Obj: new(servicefabricmanagedclusters_v20260201s.ManagedClustersApplicationTypesVersion)},
+		&registration.KnownType{Obj: new(servicefabricmanagedclusters_v20260201s.ManagedClustersApplicationsService)},
+		&registration.KnownType{Obj: new(servicefabricmanagedclusters_v20260201s.ManagedClustersNodeType)})
+	result = append(
+		result,
 		&registration.KnownType{Obj: new(signalrservice_v20240301.SignalRPrivateEndpointConnection)},
 		&registration.KnownType{Obj: new(signalrservice_v20240301.SignalRReplicasSharedPrivateLinkResource)},
 		&registration.KnownType{Obj: new(signalrservice_v20240301.SignalRSharedPrivateLinkResource)},
@@ -7378,6 +7467,8 @@ func createScheme() *runtime.Scheme {
 	_ = devices_v20261101s.AddToScheme(scheme)
 	_ = deviceupdate_v20230701.AddToScheme(scheme)
 	_ = deviceupdate_v20230701s.AddToScheme(scheme)
+	_ = devopsinfrastructure_v20260602.AddToScheme(scheme)
+	_ = devopsinfrastructure_v20260602s.AddToScheme(scheme)
 	_ = devtestlab_v20180915.AddToScheme(scheme)
 	_ = devtestlab_v20180915s.AddToScheme(scheme)
 	_ = digitaltwins_v20230131.AddToScheme(scheme)
@@ -7542,6 +7633,10 @@ func createScheme() *runtime.Scheme {
 	_ = securityinsights_v20251001ps.AddToScheme(scheme)
 	_ = servicebus_v20260101.AddToScheme(scheme)
 	_ = servicebus_v20260101s.AddToScheme(scheme)
+	_ = servicefabric_v20210601.AddToScheme(scheme)
+	_ = servicefabric_v20210601s.AddToScheme(scheme)
+	_ = servicefabricmanagedclusters_v20260201.AddToScheme(scheme)
+	_ = servicefabricmanagedclusters_v20260201s.AddToScheme(scheme)
 	_ = signalrservice_v20240301.AddToScheme(scheme)
 	_ = signalrservice_v20240301s.AddToScheme(scheme)
 	_ = solutions_v20210701.AddToScheme(scheme)
@@ -7902,6 +7997,7 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &deviceupdate_customizations.AccountExtension{})
 	result = append(result, &deviceupdate_customizations.AccountsInstanceExtension{})
 	result = append(result, &deviceupdate_customizations.AccountsPrivateEndpointConnectionExtension{})
+	result = append(result, &devopsinfrastructure_customizations.PoolExtension{})
 	result = append(result, &devtestlab_customizations.LabExtension{})
 	result = append(result, &devtestlab_customizations.LabsArtifactSourceExtension{})
 	result = append(result, &devtestlab_customizations.LabsCostExtension{})
@@ -8302,6 +8398,17 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &servicebus_customizations.NamespacesDisasterRecoveryConfigExtension{})
 	result = append(result, &servicebus_customizations.NamespacesNetworkRuleSetExtension{})
 	result = append(result, &servicebus_customizations.NamespacesPrivateEndpointConnectionExtension{})
+	result = append(result, &servicefabric_customizations.ClusterExtension{})
+	result = append(result, &servicefabric_customizations.ClustersApplicationExtension{})
+	result = append(result, &servicefabric_customizations.ClustersApplicationTypeExtension{})
+	result = append(result, &servicefabric_customizations.ClustersApplicationTypesVersionExtension{})
+	result = append(result, &servicefabric_customizations.ClustersApplicationsServiceExtension{})
+	result = append(result, &servicefabricmanagedclusters_customizations.ManagedClusterExtension{})
+	result = append(result, &servicefabricmanagedclusters_customizations.ManagedClustersApplicationExtension{})
+	result = append(result, &servicefabricmanagedclusters_customizations.ManagedClustersApplicationTypeExtension{})
+	result = append(result, &servicefabricmanagedclusters_customizations.ManagedClustersApplicationTypesVersionExtension{})
+	result = append(result, &servicefabricmanagedclusters_customizations.ManagedClustersApplicationsServiceExtension{})
+	result = append(result, &servicefabricmanagedclusters_customizations.ManagedClustersNodeTypeExtension{})
 	result = append(result, &signalrservice_customizations.SignalRPrivateEndpointConnectionExtension{})
 	result = append(result, &signalrservice_customizations.SignalRReplicasSharedPrivateLinkResourceExtension{})
 	result = append(result, &signalrservice_customizations.SignalRSharedPrivateLinkResourceExtension{})
@@ -14284,6 +14391,34 @@ func indexSecurityinsightsSourceControlToken(rawObj client.Object) []string {
 		return nil
 	}
 	return obj.Spec.RepositoryAccess.Token.Index()
+}
+
+// indexServicefabricmanagedclustersManagedClusterAdminPassword an index function for servicefabricmanagedclusters_v20260201.ManagedCluster .spec.adminPassword
+func indexServicefabricmanagedclustersManagedClusterAdminPassword(rawObj client.Object) []string {
+	obj, ok := rawObj.(*servicefabricmanagedclusters_v20260201.ManagedCluster)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.AdminPassword == nil {
+		return nil
+	}
+	return obj.Spec.AdminPassword.Index()
+}
+
+// indexServicefabricmanagedclustersManagedClustersNodeTypeProtectedSettings an index function for servicefabricmanagedclusters_v20260201.ManagedClustersNodeType .spec.vmExtensions.protectedSettings
+func indexServicefabricmanagedclustersManagedClustersNodeTypeProtectedSettings(rawObj client.Object) []string {
+	obj, ok := rawObj.(*servicefabricmanagedclusters_v20260201.ManagedClustersNodeType)
+	if !ok {
+		return nil
+	}
+	var result []string
+	for _, vmExtensionItem := range obj.Spec.VmExtensions {
+		if vmExtensionItem.ProtectedSettings == nil {
+			continue
+		}
+		result = append(result, vmExtensionItem.ProtectedSettings.Index()...)
+	}
+	return result
 }
 
 // indexSignalrserviceWebPubSubCustomCertificateKeyVaultBaseUriFromConfig an index function for signalrservice_v20240301.WebPubSubCustomCertificate .spec.keyVaultBaseUriFromConfig

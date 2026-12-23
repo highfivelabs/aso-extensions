@@ -325,6 +325,7 @@ resources:
 - deviceupdate.azure.hfl.dev_accounts.yaml
 - deviceupdate.azure.hfl.dev_accountsinstances.yaml
 - deviceupdate.azure.hfl.dev_accountsprivateendpointconnections.yaml
+- devopsinfrastructure.azure.hfl.dev_pools.yaml
 - devtestlab.azure.hfl.dev_labs.yaml
 - devtestlab.azure.hfl.dev_labsartifactsources.yaml
 - devtestlab.azure.hfl.dev_labscosts.yaml
@@ -733,6 +734,17 @@ resources:
 - servicebus.azure.hfl.dev_namespacesdisasterrecoveryconfigs.yaml
 - servicebus.azure.hfl.dev_namespacesnetworkrulesets.yaml
 - servicebus.azure.hfl.dev_namespacesprivateendpointconnections.yaml
+- servicefabric.azure.hfl.dev_clusters.yaml
+- servicefabric.azure.hfl.dev_clustersapplications.yaml
+- servicefabric.azure.hfl.dev_clustersapplicationsservices.yaml
+- servicefabric.azure.hfl.dev_clustersapplicationtypes.yaml
+- servicefabric.azure.hfl.dev_clustersapplicationtypesversions.yaml
+- servicefabricmanagedclusters.azure.hfl.dev_managedclusters.yaml
+- servicefabricmanagedclusters.azure.hfl.dev_managedclustersapplications.yaml
+- servicefabricmanagedclusters.azure.hfl.dev_managedclustersapplicationsservices.yaml
+- servicefabricmanagedclusters.azure.hfl.dev_managedclustersapplicationtypes.yaml
+- servicefabricmanagedclusters.azure.hfl.dev_managedclustersapplicationtypesversions.yaml
+- servicefabricmanagedclusters.azure.hfl.dev_managedclustersnodetypes.yaml
 - signalrservice.azure.hfl.dev_signalrprivateendpointconnections.yaml
 - signalrservice.azure.hfl.dev_signalrreplicassharedprivatelinkresources.yaml
 - signalrservice.azure.hfl.dev_signalrsharedprivatelinkresources.yaml

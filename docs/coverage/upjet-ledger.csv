@@ -321,6 +321,7 @@ devices.azure.hfl.dev/ProvisioningServicesPrivateEndpointConnection,Microsoft.De
 deviceupdate.azure.hfl.dev/Account,Microsoft.DeviceUpdate/accounts,conformance,azurerm_iothub_device_update_account,true,0,1,0,0,0,1,1,agrees
 deviceupdate.azure.hfl.dev/AccountsInstance,Microsoft.DeviceUpdate/accounts/instances,conformance,azurerm_iothub_device_update_instance,true,2,1,0,0,0,1,0,n/a (no provider path)
 deviceupdate.azure.hfl.dev/AccountsPrivateEndpointConnection,Microsoft.DeviceUpdate/accounts/privateEndpointConnections,conformance,,no Upjet resource,,,,,,,,
+devopsinfrastructure.azure.hfl.dev/Pool,Microsoft.DevOpsInfrastructure/pools,conformance,azurerm_managed_devops_pool,true,2,1,0,0,0,1,1,agrees
 devtestlab.azure.hfl.dev/Lab,Microsoft.DevTestLab/labs,conformance,azurerm_dev_test_lab,true,0,1,0,0,0,1,0,agrees
 devtestlab.azure.hfl.dev/LabsArtifactSource,Microsoft.DevTestLab/labs/artifactsources,conformance,,no Upjet resource,,,,,,,,
 devtestlab.azure.hfl.dev/LabsCost,Microsoft.DevTestLab/labs/costs,conformance,,no Upjet resource,,,,,,,,
@@ -727,6 +728,17 @@ securityinsights.azure.hfl.dev/WorkspaceManagerMember,Microsoft.SecurityInsights
 servicebus.azure.hfl.dev/NamespacesDisasterRecoveryConfig,Microsoft.ServiceBus/namespaces/disasterRecoveryConfigs,conformance,azurerm_servicebus_namespace_disaster_recovery_config,true,0,2,0,0,1,1,0,n/a (no provider path)
 servicebus.azure.hfl.dev/NamespacesNetworkRuleSet,Microsoft.ServiceBus/namespaces/networkRuleSets,conformance,,no Upjet resource,,,,,,,,
 servicebus.azure.hfl.dev/NamespacesPrivateEndpointConnection,Microsoft.ServiceBus/namespaces/privateEndpointConnections,conformance,,no Upjet resource,,,,,,,,
+servicefabric.azure.hfl.dev/Cluster,Microsoft.ServiceFabric/clusters,conformance,azurerm_service_fabric_cluster,true,0,1,0,0,0,1,1,agrees
+servicefabric.azure.hfl.dev/ClustersApplication,Microsoft.ServiceFabric/clusters/applications,conformance,,no Upjet resource,,,,,,,,
+servicefabric.azure.hfl.dev/ClustersApplicationType,Microsoft.ServiceFabric/clusters/applicationTypes,conformance,,no Upjet resource,,,,,,,,
+servicefabric.azure.hfl.dev/ClustersApplicationTypesVersion,Microsoft.ServiceFabric/clusters/applicationTypes/versions,conformance,,no Upjet resource,,,,,,,,
+servicefabric.azure.hfl.dev/ClustersApplicationsService,Microsoft.ServiceFabric/clusters/applications/services,conformance,,no Upjet resource,,,,,,,,
+servicefabricmanagedclusters.azure.hfl.dev/ManagedCluster,Microsoft.ServiceFabric/managedClusters,conformance,azurerm_service_fabric_managed_cluster,true,1,1,0,0,0,1,1,agrees
+servicefabricmanagedclusters.azure.hfl.dev/ManagedClustersApplication,Microsoft.ServiceFabric/managedClusters/applications,conformance,,no Upjet resource,,,,,,,,
+servicefabricmanagedclusters.azure.hfl.dev/ManagedClustersApplicationType,Microsoft.ServiceFabric/managedClusters/applicationTypes,conformance,,no Upjet resource,,,,,,,,
+servicefabricmanagedclusters.azure.hfl.dev/ManagedClustersApplicationTypesVersion,Microsoft.ServiceFabric/managedClusters/applicationTypes/versions,conformance,,no Upjet resource,,,,,,,,
+servicefabricmanagedclusters.azure.hfl.dev/ManagedClustersApplicationsService,Microsoft.ServiceFabric/managedClusters/applications/services,conformance,,no Upjet resource,,,,,,,,
+servicefabricmanagedclusters.azure.hfl.dev/ManagedClustersNodeType,Microsoft.ServiceFabric/managedClusters/nodeTypes,conformance,,no Upjet resource,,,,,,,,
 signalrservice.azure.hfl.dev/SignalRPrivateEndpointConnection,Microsoft.SignalRService/signalR/privateEndpointConnections,conformance,,no Upjet resource,,,,,,,,
 signalrservice.azure.hfl.dev/SignalRReplicasSharedPrivateLinkResource,Microsoft.SignalRService/signalR/replicas/sharedPrivateLinkResources,conformance,,no Upjet resource,,,,,,,,
 signalrservice.azure.hfl.dev/SignalRSharedPrivateLinkResource,Microsoft.SignalRService/signalR/sharedPrivateLinkResources,conformance,azurerm_signalr_shared_private_link_resource,true,0,1,0,0,1,1,0,n/a (provider)
