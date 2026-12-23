@@ -11,6 +11,13 @@ typeFilters:
   - action: prune
     group: hybridnetwork
     because: every other version is left alone
+typeTransformers:
+  - group: hybridnetwork
+    version: v20240415
+    name: NetworkFunction_Spec
+    property: Etag
+    remove: true
+    because: set by Azure; should be marked readOnly
 groupModelConfiguration:
   2024-04-15:
     ConfigurationGroupValue:

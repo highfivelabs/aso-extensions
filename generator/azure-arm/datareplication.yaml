@@ -53,9 +53,37 @@ groupModelConfiguration:
     PrivateEndpoint:
       Id:
         $referenceType: arm # the private endpoint
+    HyperVToAzStackHCINicInput:
+      TargetNetworkId:
+        $referenceType: arm # an Azure Local logical network
+      TestNetworkId:
+        $referenceType: arm # an Azure Local logical network
+    HyperVToAzStackHCIProtectedItemModelCustomProperties:
+      TargetNetworkId:
+        $referenceType: arm # an Azure Local logical network
+      TestNetworkId:
+        $referenceType: arm # an Azure Local logical network
+      RunAsAccountId:
+        $referenceType: arm # the site's run as account
     HyperVToAzStackHCIReplicationExtensionModelCustomProperties:
+      StorageAccountId:
+        $referenceType: arm # the storage account that holds replicated data
       StorageAccountSasSecretName:
         $importSecretMode: optional # named as a secret, described as the token itself
+    VMwareToAzStackHCINicInput:
+      TargetNetworkId:
+        $referenceType: arm # an Azure Local logical network
+      TestNetworkId:
+        $referenceType: arm # an Azure Local logical network
+    VMwareToAzStackHCIProtectedItemModelCustomProperties:
+      TargetNetworkId:
+        $referenceType: arm # an Azure Local logical network
+      TestNetworkId:
+        $referenceType: arm # an Azure Local logical network
+      RunAsAccountId:
+        $referenceType: arm # the site's run as account
     VMwareToAzStackHCIReplicationExtensionModelCustomProperties:
+      StorageAccountId:
+        $referenceType: arm # the storage account that holds replicated data
       StorageAccountSasSecretName:
         $importSecretMode: optional # named as a secret, described as the token itself
