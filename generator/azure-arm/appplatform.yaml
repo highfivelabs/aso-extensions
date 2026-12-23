@@ -1,0 +1,221 @@
+# Azure Spring Apps (Microsoft.AppPlatform, 2023-12-01, the newest stable
+# version): a service instance, its apps, their deployments, bindings and domains,
+# and what the apps share (docs/plan.md f145). Azure Service Operator has none of
+# it. Owned by a resource group, our Spring and our SpringApp. Azure takes no new
+# customers for it since 2025-03-17 and ends it on 2028-03-31; those who have it
+# still change it until then.
+typeFilters:
+  - action: include
+    group: appplatform
+    version: v20231201
+    because: the newest stable version
+  - action: prune
+    group: appplatform
+    because: every other version is left alone
+typeTransformers:
+  - group: appplatform
+    version: v20231201
+    name: Spring_Spec
+    property: SystemData
+    remove: true
+    because: set by Azure; should be marked readOnly
+  - group: appplatform
+    version: v20231201
+    name: Spring_Apm_Spec
+    property: SystemData
+    remove: true
+    because: set by Azure; should be marked readOnly
+  - group: appplatform
+    version: v20231201
+    name: Spring_App_Spec
+    property: SystemData
+    remove: true
+    because: set by Azure; should be marked readOnly
+  - group: appplatform
+    version: v20231201
+    name: Spring_Apps_Binding_Spec
+    property: SystemData
+    remove: true
+    because: set by Azure; should be marked readOnly
+  - group: appplatform
+    version: v20231201
+    name: Spring_Apps_Deployment_Spec
+    property: SystemData
+    remove: true
+    because: set by Azure; should be marked readOnly
+  - group: appplatform
+    version: v20231201
+    name: Spring_Apps_Domain_Spec
+    property: SystemData
+    remove: true
+    because: set by Azure; should be marked readOnly
+  - group: appplatform
+    version: v20231201
+    name: Spring_Certificate_Spec
+    property: SystemData
+    remove: true
+    because: set by Azure; should be marked readOnly
+  - group: appplatform
+    version: v20231201
+    name: Spring_ConfigServer_Spec
+    property: SystemData
+    remove: true
+    because: set by Azure; should be marked readOnly
+  - group: appplatform
+    version: v20231201
+    name: Spring_ContainerRegistry_Spec
+    property: SystemData
+    remove: true
+    because: set by Azure; should be marked readOnly
+  - group: appplatform
+    version: v20231201
+    name: Spring_MonitoringSetting_Spec
+    property: SystemData
+    remove: true
+    because: set by Azure; should be marked readOnly
+  - group: appplatform
+    version: v20231201
+    name: Spring_Storage_Spec
+    property: SystemData
+    remove: true
+    because: set by Azure; should be marked readOnly
+  - group: appplatform
+    version: v20231201
+    name: ManagedIdentityProperties
+    property: PrincipalId;TenantId
+    remove: true
+    because: set by Azure; should be marked readOnly
+  - group: appplatform
+    version: v20231201
+    name: ConfigServerProperties
+    property: Error
+    remove: true
+    because: set by Azure; should be marked readOnly
+  - group: appplatform
+    version: v20231201
+    name: MonitoringSettingProperties
+    property: Error
+    remove: true
+    because: set by Azure; should be marked readOnly
+  - group: appplatform
+    version: v20231201
+    name: BindingResourceProperties_STATUS
+    property: Key
+    remove: true
+    because: a credential; not shown in the status
+  - group: appplatform
+    version: v20231201
+    name: DeploymentSettings_STATUS
+    property: EnvironmentVariables
+    remove: true
+    because: may hold credentials
+  - group: appplatform
+    version: v20231201
+    name: ImageRegistryCredential_STATUS
+    property: Password
+    remove: true
+    because: a credential; not shown in the status
+  - group: appplatform
+    version: v20231201
+    name: ConfigServerGitProperty_STATUS
+    property: Password;PrivateKey
+    remove: true
+    because: a credential; not shown in the status
+  - group: appplatform
+    version: v20231201
+    name: GitPatternRepository_STATUS
+    property: Password;PrivateKey
+    remove: true
+    because: a credential; not shown in the status
+  - group: appplatform
+    version: v20231201
+    name: MonitoringSettingProperties_STATUS
+    property: AppInsightsInstrumentationKey
+    remove: true
+    because: a credential; not shown in the status
+groupModelConfiguration:
+  2023-12-01:
+    Spring:
+      $exportAs: Spring
+      $supportedFrom: v0.1.0
+    Spring_Apm:
+      $exportAs: SpringApm
+      $supportedFrom: v0.1.0
+    Spring_App:
+      $exportAs: SpringApp
+      $supportedFrom: v0.1.0
+    Spring_Apps_Binding:
+      $exportAs: SpringAppsBinding
+      $supportedFrom: v0.1.0
+    Spring_Apps_Deployment:
+      $exportAs: SpringAppsDeployment
+      $supportedFrom: v0.1.0
+    Spring_Apps_Domain:
+      $exportAs: SpringAppsDomain
+      $supportedFrom: v0.1.0
+    Spring_Certificate:
+      $exportAs: SpringCertificate
+      $supportedFrom: v0.1.0
+    Spring_ConfigServer:
+      $exportAs: SpringConfigServer
+      $supportedFrom: v0.1.0
+    Spring_ContainerRegistry:
+      $exportAs: SpringContainerRegistry
+      $supportedFrom: v0.1.0
+    Spring_MonitoringSetting:
+      $exportAs: SpringMonitoringSetting
+      $supportedFrom: v0.1.0
+    Spring_Storage:
+      $exportAs: SpringStorage
+      $supportedFrom: v0.1.0
+    NetworkProfile:
+      ServiceRuntimeSubnetId:
+        $referenceType: arm # the subnet of the service's own runtime
+      AppSubnetId:
+        $referenceType: arm # the subnet of the apps
+    ApmProperties:
+      Secrets:
+        $importSecretMode: required # the monitoring agent's keys and tokens
+    LoadedCertificate:
+      ResourceId:
+        $referenceType: arm # our SpringCertificate
+    CustomPersistentDiskResource:
+      StorageId:
+        $referenceType: arm # our SpringStorage
+    BindingResourceProperties:
+      ResourceId:
+        $referenceType: arm # the bound resource
+      Key:
+        $importSecretMode: required # the bound resource's key
+    DeploymentSettings:
+      EnvironmentVariables:
+        $importSecretMode: optional # plain values, or credentials from a Secret
+    ImageRegistryCredential:
+      Password:
+        $importSecretMode: required # the registry user's password
+    BuildResultUserSourceInfo:
+      BuildResultId:
+        $referenceType: arm # a build result of the same service
+    ContentCertificateProperties:
+      Content:
+        $importSecretMode: optional # a certificate; usually public
+    ConfigServerGitProperty:
+      Password:
+        $importSecretMode: required # the Git user's password or token
+      PrivateKey:
+        $importSecretMode: required # the SSH key
+      HostKey:
+        $importSecretMode: never # the Git server's public key
+    GitPatternRepository:
+      Password:
+        $importSecretMode: required # the Git user's password or token
+      PrivateKey:
+        $importSecretMode: required # the SSH key
+      HostKey:
+        $importSecretMode: never # the Git server's public key
+    IngressSettings_ClientAuth:
+      Certificates:
+        $referenceType: arm # our SpringCertificate
+    MonitoringSettingProperties:
+      AppInsightsInstrumentationKey:
+        $importSecretMode: optional # an instrumentation key or a connection string

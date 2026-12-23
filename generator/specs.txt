@@ -190,3 +190,4 @@ specification/billing
 specification/databasewatcher
 specification/servicelinker
 specification/computelimit
+specification/appplatform

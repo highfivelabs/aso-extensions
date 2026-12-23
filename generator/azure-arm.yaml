@@ -46,6 +46,7 @@ imports:
   eventhub: azure-arm/eventhub.yaml
   eventgrid: azure-arm/eventgrid.yaml
   apimanagement: azure-arm/apimanagement.yaml
+  appplatform: azure-arm/appplatform.yaml
   dbformysql: azure-arm/dbformysql.yaml
   containerinstance: azure-arm/containerinstance.yaml
   signalrservice: azure-arm/signalrservice.yaml
