@@ -85,7 +85,6 @@ func ConnectionProperties_STATUSGenerator() *rapid.Generator[ConnectionPropertie
 		result.ProvisioningState = provisioningState.Draw(t, "ProvisioningState")
 		result.RemoteSubscriptionId = ptrString.Draw(t, "RemoteSubscriptionId")
 		result.RequirementId = ptrString.Draw(t, "RequirementId")
-		result.SchemaUris = sliceOfString.Draw(t, "SchemaUris")
 		result.Schemas = schemas.Draw(t, "Schemas")
 		result.SecondaryContacts = sliceOfString.Draw(t, "SecondaryContacts")
 		result.Status = status.Draw(t, "Status")

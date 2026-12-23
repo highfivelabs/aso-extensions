@@ -273,7 +273,6 @@ type ConnectionProperties struct {
 	PropertyBag          genruntime.PropertyBag      `json:"$propertyBag,omitempty"`
 	RemoteSubscriptionId *string                     `json:"remoteSubscriptionId,omitempty"`
 	RequirementId        *string                     `json:"requirementId,omitempty"`
-	SchemaUris           []string                    `json:"schemaUris,omitempty"`
 	Schemas              []Schema                    `json:"schemas,omitempty"`
 	SecondaryContacts    []string                    `json:"secondaryContacts,omitempty"`
 }
@@ -296,7 +295,6 @@ type ConnectionProperties_STATUS struct {
 	ProvisioningState    *string                `json:"provisioningState,omitempty"`
 	RemoteSubscriptionId *string                `json:"remoteSubscriptionId,omitempty"`
 	RequirementId        *string                `json:"requirementId,omitempty"`
-	SchemaUris           []string               `json:"schemaUris,omitempty"`
 	Schemas              []Schema_STATUS        `json:"schemas,omitempty"`
 	SecondaryContacts    []string               `json:"secondaryContacts,omitempty"`
 	Status               *string                `json:"status,omitempty"`

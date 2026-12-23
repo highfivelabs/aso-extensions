@@ -296,14 +296,6 @@ spec:
                   requirementId:
                     description: 'RequirementId: Requirement ID of the connection'
                     type: string
-                  schemaUris:
-                    description: |-
-                      SchemaUris: The schema URIs for this connection. The schemaUris property has reached end of life support starting
-                      version 2025-05-30-preview. Please create and use a FlowProfile resource instead.
-                    items:
-                      pattern: ^[a-zA-Z][a-zA-Z0-9+-.]*:[^\s]*$
-                      type: string
-                    type: array
                   schemas:
                     description: |-
                       Schemas: The schemas for this connection. The schemas property has reached end of life support starting version
@@ -540,13 +532,6 @@ spec:
                   requirementId:
                     description: 'RequirementId: Requirement ID of the connection'
                     type: string
-                  schemaUris:
-                    description: |-
-                      SchemaUris: The schema URIs for this connection. The schemaUris property has reached end of life support starting
-                      version 2025-05-30-preview. Please create and use a FlowProfile resource instead.
-                    items:
-                      type: string
-                    type: array
                   schemas:
                     description: |-
                       Schemas: The schemas for this connection. The schemas property has reached end of life support starting version

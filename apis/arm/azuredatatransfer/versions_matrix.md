@@ -8,7 +8,6 @@
 | Connection                                      | v20250521 |
 | ConnectionProperties                            | v20250521 |
 | ConnectionProperties_STATUS                     | v20250521 |
-| ConnectionProperties_SchemaUris                 | v20250521 |
 | ConnectionStatus_STATUS                         | v20250521 |
 | Connection_STATUS                               | v20250521 |
 | Connection_Spec                                 | v20250521 |

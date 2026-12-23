@@ -183,11 +183,17 @@ func Image_STATUSGenerator() *rapid.Generator[Image_STATUS] {
 		return image_STATUSGenerator
 	}
 
-	id := rapid.Ptr(rapid.String(), true)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	properties := rapid.Ptr(ImageProperties_STATUSGenerator(), true)
+	systemData := rapid.Ptr(SystemData_STATUSGenerator(), true)
 
 	image_STATUSGenerator = rapid.Custom(func(t *rapid.T) Image_STATUS {
 		var result Image_STATUS
-		result.Id = id.Draw(t, "Id")
+		result.Id = ptrString.Draw(t, "Id")
+		result.Name = ptrString.Draw(t, "Name")
+		result.Properties = properties.Draw(t, "Properties")
+		result.SystemData = systemData.Draw(t, "SystemData")
+		result.Type = ptrString.Draw(t, "Type")
 		return result
 	})
 

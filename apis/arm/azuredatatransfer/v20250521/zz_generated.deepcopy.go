@@ -259,11 +259,6 @@ func (in *ConnectionProperties) DeepCopyInto(out *ConnectionProperties) {
 		*out = new(string)
 		**out = **in
 	}
-	if in.SchemaUris != nil {
-		in, out := &in.SchemaUris, &out.SchemaUris
-		*out = make([]ConnectionProperties_SchemaUris, len(*in))
-		copy(*out, *in)
-	}
 	if in.Schemas != nil {
 		in, out := &in.Schemas, &out.Schemas
 		*out = make([]Schema, len(*in))
@@ -360,11 +355,6 @@ func (in *ConnectionProperties_STATUS) DeepCopyInto(out *ConnectionProperties_ST
 		in, out := &in.RequirementId, &out.RequirementId
 		*out = new(string)
 		**out = **in
-	}
-	if in.SchemaUris != nil {
-		in, out := &in.SchemaUris, &out.SchemaUris
-		*out = make([]string, len(*in))
-		copy(*out, *in)
 	}
 	if in.Schemas != nil {
 		in, out := &in.Schemas, &out.Schemas

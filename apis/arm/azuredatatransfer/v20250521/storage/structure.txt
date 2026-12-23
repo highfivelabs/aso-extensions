@@ -21,7 +21,7 @@ Connection: Resource
 │   │   └── SecretExpressions: *core.DestinationExpression[]
 │   ├── OriginalVersion: string
 │   ├── Owner: *genruntime.KnownResourceReference
-│   ├── Properties: *Object (13 properties)
+│   ├── Properties: *Object (12 properties)
 │   │   ├── Direction: *string
 │   │   ├── FlowTypes: string[]
 │   │   ├── Justification: *string
@@ -32,7 +32,6 @@ Connection: Resource
 │   │   ├── PropertyBag: genruntime.PropertyBag
 │   │   ├── RemoteSubscriptionId: *string
 │   │   ├── RequirementId: *string
-│   │   ├── SchemaUris: string[]
 │   │   ├── Schemas: Object (9 properties)[]
 │   │   │   ├── ConnectionId: *string
 │   │   │   ├── Content: *string
@@ -60,7 +59,7 @@ Connection: Resource
     │       └── PropertyBag: genruntime.PropertyBag
     ├── Location: *string
     ├── Name: *string
-    ├── Properties: *Object (20 properties)
+    ├── Properties: *Object (19 properties)
     │   ├── Approver: *string
     │   ├── DateSubmitted: *string
     │   ├── Direction: *string
@@ -76,7 +75,6 @@ Connection: Resource
     │   ├── ProvisioningState: *string
     │   ├── RemoteSubscriptionId: *string
     │   ├── RequirementId: *string
-    │   ├── SchemaUris: string[]
     │   ├── Schemas: Object (8 properties)[]
     │   │   ├── ConnectionId: *string
     │   │   ├── Content: *string

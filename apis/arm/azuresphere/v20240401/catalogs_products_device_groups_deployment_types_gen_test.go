@@ -428,18 +428,117 @@ func CatalogsProductsDeviceGroupsDeployment_SpecGenerator() *rapid.Generator[Cat
 	}
 
 	azureName := rapid.String()
+	deployedImages := rapid.SliceOf(ImageGenerator())
 	deploymentId := rapid.Ptr(rapid.String(), true)
 	operatorSpec := rapid.Ptr(CatalogsProductsDeviceGroupsDeploymentOperatorSpecGenerator(), true)
 
 	catalogsProductsDeviceGroupsDeployment_SpecGenerator = rapid.Custom(func(t *rapid.T) CatalogsProductsDeviceGroupsDeployment_Spec {
 		var result CatalogsProductsDeviceGroupsDeployment_Spec
 		result.AzureName = azureName.Draw(t, "AzureName")
+		result.DeployedImages = deployedImages.Draw(t, "DeployedImages")
 		result.DeploymentId = deploymentId.Draw(t, "DeploymentId")
 		result.OperatorSpec = operatorSpec.Draw(t, "OperatorSpec")
 		return result
 	})
 
 	return catalogsProductsDeviceGroupsDeployment_SpecGenerator
+}
+
+// Test_Image_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of Image can be assigned to storage and back losslessly
+func Test_Image_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
+	t.Parallel()
+
+	if testing.Short() {
+		return
+	}
+
+	rapid.Check(t, func(t *rapid.T) {
+		subject := ImageGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
+
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.Image
+		err := copied.AssignProperties_To_Image(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
+
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual Image
+		err = actual.AssignProperties_From_Image(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
+
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
+}
+
+func Test_Image_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
+	t.Parallel()
+
+	if testing.Short() {
+		return
+	}
+
+	rapid.Check(t, RunJSONSerializationTestForImage)
+}
+
+// RunJSONSerializationTestForImage runs a test to see if a specific instance of Image round trips to JSON and back losslessly
+func RunJSONSerializationTestForImage(t *rapid.T) {
+	subject := ImageGenerator().Draw(t, "subject")
+	// Serialize to JSON
+	bin, err := json.Marshal(subject)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	// Deserialize back into memory
+	var actual Image
+	err = json.Unmarshal(bin, &actual)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	// Check for outcome
+	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+	if !match {
+		actualFmt := pretty.Sprint(actual)
+		subjectFmt := pretty.Sprint(subject)
+		result := diff.Diff(subjectFmt, actualFmt)
+		t.Error(result)
+	}
+}
+
+// Generator of Image instances for property testing - lazily instantiated by ImageGenerator()
+var imageGenerator *rapid.Generator[Image]
+
+// ImageGenerator returns a generator of Image instances for property testing.
+func ImageGenerator() *rapid.Generator[Image] {
+	if imageGenerator != nil {
+		return imageGenerator
+	}
+
+	ptrString := rapid.Ptr(rapid.String(), true)
+	regionalDataBoundary := rapid.Ptr(rapid.SampledFrom([]RegionalDataBoundary{RegionalDataBoundary_EU, RegionalDataBoundary_None}), true)
+
+	imageGenerator = rapid.Custom(func(t *rapid.T) Image {
+		var result Image
+		result.Image = ptrString.Draw(t, "Image")
+		result.ImageId = ptrString.Draw(t, "ImageId")
+		result.RegionalDataBoundary = regionalDataBoundary.Draw(t, "RegionalDataBoundary")
+		return result
+	})
+
+	return imageGenerator
 }
 
 // Test_Image_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of Image_STATUS can be assigned to storage and back losslessly
@@ -525,11 +624,25 @@ func Image_STATUSGenerator() *rapid.Generator[Image_STATUS] {
 		return image_STATUSGenerator
 	}
 
-	id := rapid.Ptr(rapid.String(), true)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	imageType := rapid.Ptr(rapid.SampledFrom([]ImageType_STATUS{ImageType_STATUS_Applications, ImageType_STATUS_BaseSystemUpdateManifest, ImageType_STATUS_BootManifest, ImageType_STATUS_CustomerBoardConfig, ImageType_STATUS_CustomerUpdateManifest, ImageType_STATUS_FirmwareUpdateManifest, ImageType_STATUS_FwConfig, ImageType_STATUS_InvalidImageType, ImageType_STATUS_ManifestSet, ImageType_STATUS_NormalWorldDtb, ImageType_STATUS_NormalWorldKernel, ImageType_STATUS_NormalWorldLoader, ImageType_STATUS_Nwfs, ImageType_STATUS_OneBl, ImageType_STATUS_Other, ImageType_STATUS_PlutonRuntime, ImageType_STATUS_Policy, ImageType_STATUS_RecoveryManifest, ImageType_STATUS_RootFs, ImageType_STATUS_SecurityMonitor, ImageType_STATUS_Services, ImageType_STATUS_TrustedKeystore, ImageType_STATUS_UpdateCertStore, ImageType_STATUS_WifiFirmware}), true)
+	provisioningState := rapid.Ptr(rapid.SampledFrom([]ProvisioningState_STATUS{ProvisioningState_STATUS_Accepted, ProvisioningState_STATUS_Canceled, ProvisioningState_STATUS_Deleting, ProvisioningState_STATUS_Failed, ProvisioningState_STATUS_Provisioning, ProvisioningState_STATUS_Succeeded, ProvisioningState_STATUS_Updating}), true)
+	regionalDataBoundary := rapid.Ptr(rapid.SampledFrom([]RegionalDataBoundary_STATUS{RegionalDataBoundary_STATUS_EU, RegionalDataBoundary_STATUS_None}), true)
+	systemData := rapid.Ptr(SystemData_STATUSGenerator(), true)
 
 	image_STATUSGenerator = rapid.Custom(func(t *rapid.T) Image_STATUS {
 		var result Image_STATUS
-		result.Id = id.Draw(t, "Id")
+		result.ComponentId = ptrString.Draw(t, "ComponentId")
+		result.Description = ptrString.Draw(t, "Description")
+		result.Id = ptrString.Draw(t, "Id")
+		result.ImageId = ptrString.Draw(t, "ImageId")
+		result.ImageName = ptrString.Draw(t, "ImageName")
+		result.ImageType = imageType.Draw(t, "ImageType")
+		result.Name = ptrString.Draw(t, "Name")
+		result.ProvisioningState = provisioningState.Draw(t, "ProvisioningState")
+		result.RegionalDataBoundary = regionalDataBoundary.Draw(t, "RegionalDataBoundary")
+		result.SystemData = systemData.Draw(t, "SystemData")
+		result.Type = ptrString.Draw(t, "Type")
 		return result
 	})
 

@@ -141,8 +141,13 @@ CatalogsProductsDeviceGroup: Resource
 
 CatalogsProductsDeviceGroupsDeployment: Resource
 ├── Owner: azuresphere/v20240401.CatalogsProductsDeviceGroup
-├── Spec: Object (6 properties)
+├── Spec: Object (7 properties)
 │   ├── AzureName: string
+│   ├── DeployedImages: Object (4 properties)[]
+│   │   ├── Image: *string
+│   │   ├── ImageId: *string
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── RegionalDataBoundary: *string
 │   ├── DeploymentId: *string
 │   ├── OperatorSpec: *Object (3 properties)
 │   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
@@ -153,9 +158,26 @@ CatalogsProductsDeviceGroupsDeployment: Resource
 │   └── PropertyBag: genruntime.PropertyBag
 └── Status: Object (10 properties)
     ├── Conditions: conditions.Condition[]
-    ├── DeployedImages: Object (2 properties)[]
+    ├── DeployedImages: Object (12 properties)[]
+    │   ├── ComponentId: *string
+    │   ├── Description: *string
     │   ├── Id: *string
-    │   └── PropertyBag: genruntime.PropertyBag
+    │   ├── ImageId: *string
+    │   ├── ImageName: *string
+    │   ├── ImageType: *string
+    │   ├── Name: *string
+    │   ├── PropertyBag: genruntime.PropertyBag
+    │   ├── ProvisioningState: *string
+    │   ├── RegionalDataBoundary: *string
+    │   ├── SystemData: *Object (7 properties)
+    │   │   ├── CreatedAt: *string
+    │   │   ├── CreatedBy: *string
+    │   │   ├── CreatedByType: *string
+    │   │   ├── LastModifiedAt: *string
+    │   │   ├── LastModifiedBy: *string
+    │   │   ├── LastModifiedByType: *string
+    │   │   └── PropertyBag: genruntime.PropertyBag
+    │   └── Type: *string
     ├── DeploymentDateUtc: *string
     ├── DeploymentId: *string
     ├── Id: *string

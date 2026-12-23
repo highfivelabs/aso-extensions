@@ -256,6 +256,9 @@ type CatalogsProductsDeviceGroupsDeployment_Spec struct {
 	// doesn't have to be.
 	AzureName string `json:"azureName,omitempty"`
 
+	// DeployedImages: Images deployed
+	DeployedImages []Image `json:"deployedImages,omitempty"`
+
 	// DeploymentId: Deployment ID
 	DeploymentId *string `json:"deploymentId,omitempty"`
 
@@ -283,8 +286,15 @@ func (deployment *CatalogsProductsDeviceGroupsDeployment_Spec) ConvertToARM(reso
 	result.Name = resolved.Name
 
 	// Set property "Properties":
-	if deployment.DeploymentId != nil {
+	if deployment.DeployedImages != nil || deployment.DeploymentId != nil {
 		result.Properties = &arm.DeploymentProperties{}
+	}
+	for _, item := range deployment.DeployedImages {
+		item_ARM, err := item.ConvertToARM(resolved)
+		if err != nil {
+			return nil, err
+		}
+		result.Properties.DeployedImages = append(result.Properties.DeployedImages, *item_ARM.(*arm.Image))
 	}
 	if deployment.DeploymentId != nil {
 		deploymentId := *deployment.DeploymentId
@@ -307,6 +317,19 @@ func (deployment *CatalogsProductsDeviceGroupsDeployment_Spec) PopulateFromARM(o
 
 	// Set property "AzureName":
 	deployment.SetAzureName(genruntime.ExtractKubernetesResourceNameFromARMName(typedInput.Name))
+
+	// Set property "DeployedImages":
+	// copying flattened property:
+	if typedInput.Properties != nil {
+		for _, item := range typedInput.Properties.DeployedImages {
+			var item1 Image
+			err := item1.PopulateFromARM(owner, item)
+			if err != nil {
+				return err
+			}
+			deployment.DeployedImages = append(deployment.DeployedImages, item1)
+		}
+	}
 
 	// Set property "DeploymentId":
 	// copying flattened property:
@@ -385,6 +408,22 @@ func (deployment *CatalogsProductsDeviceGroupsDeployment_Spec) AssignProperties_
 	// AzureName
 	deployment.AzureName = source.AzureName
 
+	// DeployedImages
+	if source.DeployedImages != nil {
+		deployedImageList := make([]Image, len(source.DeployedImages))
+		for deployedImageIndex, deployedImageItem := range source.DeployedImages {
+			var deployedImage Image
+			err := deployedImage.AssignProperties_From_Image(&deployedImageItem)
+			if err != nil {
+				return eris.Wrap(err, "calling AssignProperties_From_Image() to populate field DeployedImages")
+			}
+			deployedImageList[deployedImageIndex] = deployedImage
+		}
+		deployment.DeployedImages = deployedImageList
+	} else {
+		deployment.DeployedImages = nil
+	}
+
 	// DeploymentId
 	deployment.DeploymentId = genruntime.ClonePointerToString(source.DeploymentId)
 
@@ -419,6 +458,22 @@ func (deployment *CatalogsProductsDeviceGroupsDeployment_Spec) AssignProperties_
 
 	// AzureName
 	destination.AzureName = deployment.AzureName
+
+	// DeployedImages
+	if deployment.DeployedImages != nil {
+		deployedImageList := make([]storage.Image, len(deployment.DeployedImages))
+		for deployedImageIndex, deployedImageItem := range deployment.DeployedImages {
+			var deployedImage storage.Image
+			err := deployedImageItem.AssignProperties_To_Image(&deployedImage)
+			if err != nil {
+				return eris.Wrap(err, "calling AssignProperties_To_Image() to populate field DeployedImages")
+			}
+			deployedImageList[deployedImageIndex] = deployedImage
+		}
+		destination.DeployedImages = deployedImageList
+	} else {
+		destination.DeployedImages = nil
+	}
 
 	// DeploymentId
 	destination.DeploymentId = genruntime.ClonePointerToString(deployment.DeploymentId)
@@ -459,6 +514,22 @@ func (deployment *CatalogsProductsDeviceGroupsDeployment_Spec) AssignProperties_
 
 // Initialize_From_CatalogsProductsDeviceGroupsDeployment_STATUS populates our CatalogsProductsDeviceGroupsDeployment_Spec from the provided source CatalogsProductsDeviceGroupsDeployment_STATUS
 func (deployment *CatalogsProductsDeviceGroupsDeployment_Spec) Initialize_From_CatalogsProductsDeviceGroupsDeployment_STATUS(source *CatalogsProductsDeviceGroupsDeployment_STATUS) error {
+
+	// DeployedImages
+	if source.DeployedImages != nil {
+		deployedImageList := make([]Image, len(source.DeployedImages))
+		for deployedImageIndex, deployedImageItem := range source.DeployedImages {
+			var deployedImage Image
+			err := deployedImage.Initialize_From_Image_STATUS(&deployedImageItem)
+			if err != nil {
+				return eris.Wrap(err, "calling Initialize_From_Image_STATUS() to populate field DeployedImages")
+			}
+			deployedImageList[deployedImageIndex] = deployedImage
+		}
+		deployment.DeployedImages = deployedImageList
+	} else {
+		deployment.DeployedImages = nil
+	}
 
 	// DeploymentId
 	deployment.DeploymentId = genruntime.ClonePointerToString(source.DeploymentId)
@@ -877,10 +948,199 @@ func (operator *CatalogsProductsDeviceGroupsDeploymentOperatorSpec) AssignProper
 }
 
 // An image resource belonging to a catalog resource.
+type Image struct {
+	// Image: Image as a UTF-8 encoded base 64 string on image create. This field contains the image URI on image reads.
+	Image *string `json:"image,omitempty"`
+
+	// ImageId: Image ID
+	ImageId *string `json:"imageId,omitempty"`
+
+	// RegionalDataBoundary: Regional data boundary for an image
+	RegionalDataBoundary *RegionalDataBoundary `json:"regionalDataBoundary,omitempty"`
+}
+
+var _ genruntime.ARMTransformer = &Image{}
+
+// ConvertToARM converts from a Kubernetes CRD object to an ARM object
+func (image *Image) ConvertToARM(resolved genruntime.ConvertToARMResolvedDetails) (interface{}, error) {
+	if image == nil {
+		return nil, nil
+	}
+	result := &arm.Image{}
+
+	// Set property "Properties":
+	if image.Image != nil ||
+		image.ImageId != nil ||
+		image.RegionalDataBoundary != nil {
+		result.Properties = &arm.ImageProperties{}
+	}
+	if image.Image != nil {
+		image1 := *image.Image
+		result.Properties.Image = &image1
+	}
+	if image.ImageId != nil {
+		imageId := *image.ImageId
+		result.Properties.ImageId = &imageId
+	}
+	if image.RegionalDataBoundary != nil {
+		var temp string
+		temp = string(*image.RegionalDataBoundary)
+		regionalDataBoundary := arm.RegionalDataBoundary(temp)
+		result.Properties.RegionalDataBoundary = &regionalDataBoundary
+	}
+	return result, nil
+}
+
+// NewEmptyARMValue returns an empty ARM value suitable for deserializing into
+func (image *Image) NewEmptyARMValue() genruntime.ARMResourceStatus {
+	return &arm.Image{}
+}
+
+// PopulateFromARM populates a Kubernetes CRD object from an Azure ARM object
+func (image *Image) PopulateFromARM(owner genruntime.ArbitraryOwnerReference, armInput interface{}) error {
+	typedInput, ok := armInput.(arm.Image)
+	if !ok {
+		return fmt.Errorf("unexpected type supplied for PopulateFromARM() function. Expected arm.Image, got %T", armInput)
+	}
+
+	// Set property "Image":
+	// copying flattened property:
+	if typedInput.Properties != nil {
+		if typedInput.Properties.Image != nil {
+			image1 := *typedInput.Properties.Image
+			image.Image = &image1
+		}
+	}
+
+	// Set property "ImageId":
+	// copying flattened property:
+	if typedInput.Properties != nil {
+		if typedInput.Properties.ImageId != nil {
+			imageId := *typedInput.Properties.ImageId
+			image.ImageId = &imageId
+		}
+	}
+
+	// Set property "RegionalDataBoundary":
+	// copying flattened property:
+	if typedInput.Properties != nil {
+		if typedInput.Properties.RegionalDataBoundary != nil {
+			var temp string
+			temp = string(*typedInput.Properties.RegionalDataBoundary)
+			regionalDataBoundary := RegionalDataBoundary(temp)
+			image.RegionalDataBoundary = &regionalDataBoundary
+		}
+	}
+
+	// No error
+	return nil
+}
+
+// AssignProperties_From_Image populates our Image from the provided source Image
+func (image *Image) AssignProperties_From_Image(source *storage.Image) error {
+
+	// Image
+	image.Image = genruntime.ClonePointerToString(source.Image)
+
+	// ImageId
+	image.ImageId = genruntime.ClonePointerToString(source.ImageId)
+
+	// RegionalDataBoundary
+	if source.RegionalDataBoundary != nil {
+		regionalDataBoundary := *source.RegionalDataBoundary
+		regionalDataBoundaryTemp := genruntime.ToEnum(regionalDataBoundary, regionalDataBoundary_Values)
+		image.RegionalDataBoundary = &regionalDataBoundaryTemp
+	} else {
+		image.RegionalDataBoundary = nil
+	}
+
+	// No error
+	return nil
+}
+
+// AssignProperties_To_Image populates the provided destination Image from our Image
+func (image *Image) AssignProperties_To_Image(destination *storage.Image) error {
+	// Create a new property bag
+	propertyBag := genruntime.NewPropertyBag()
+
+	// Image
+	destination.Image = genruntime.ClonePointerToString(image.Image)
+
+	// ImageId
+	destination.ImageId = genruntime.ClonePointerToString(image.ImageId)
+
+	// RegionalDataBoundary
+	if image.RegionalDataBoundary != nil {
+		regionalDataBoundary := string(*image.RegionalDataBoundary)
+		destination.RegionalDataBoundary = &regionalDataBoundary
+	} else {
+		destination.RegionalDataBoundary = nil
+	}
+
+	// Update the property bag
+	if len(propertyBag) > 0 {
+		destination.PropertyBag = propertyBag
+	} else {
+		destination.PropertyBag = nil
+	}
+
+	// No error
+	return nil
+}
+
+// Initialize_From_Image_STATUS populates our Image from the provided source Image_STATUS
+func (image *Image) Initialize_From_Image_STATUS(source *Image_STATUS) error {
+
+	// ImageId
+	image.ImageId = genruntime.ClonePointerToString(source.ImageId)
+
+	// RegionalDataBoundary
+	if source.RegionalDataBoundary != nil {
+		regionalDataBoundary := genruntime.ToEnum(string(*source.RegionalDataBoundary), regionalDataBoundary_Values)
+		image.RegionalDataBoundary = &regionalDataBoundary
+	} else {
+		image.RegionalDataBoundary = nil
+	}
+
+	// No error
+	return nil
+}
+
+// An image resource belonging to a catalog resource.
 type Image_STATUS struct {
+	// ComponentId: The image component id.
+	ComponentId *string `json:"componentId,omitempty"`
+
+	// Description: The image description.
+	Description *string `json:"description,omitempty"`
+
 	// Id: Fully qualified resource ID for the resource. Ex -
 	// /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}
 	Id *string `json:"id,omitempty"`
+
+	// ImageId: Image ID
+	ImageId *string `json:"imageId,omitempty"`
+
+	// ImageName: Image name
+	ImageName *string `json:"imageName,omitempty"`
+
+	// ImageType: The image type.
+	ImageType *ImageType_STATUS `json:"imageType,omitempty"`
+
+	// Name: The name of the resource
+	Name *string `json:"name,omitempty"`
+
+	// ProvisioningState: The status of the last operation.
+	ProvisioningState *ProvisioningState_STATUS `json:"provisioningState,omitempty"`
+
+	// RegionalDataBoundary: Regional data boundary for an image
+	RegionalDataBoundary *RegionalDataBoundary_STATUS `json:"regionalDataBoundary,omitempty"`
+
+	// SystemData: Azure Resource Manager metadata containing createdBy and modifiedBy information.
+	SystemData *SystemData_STATUS `json:"systemData,omitempty"`
+
+	// Type: The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
+	Type *string `json:"type,omitempty"`
 }
 
 var _ genruntime.FromARMConverter = &Image_STATUS{}
@@ -897,10 +1157,102 @@ func (image *Image_STATUS) PopulateFromARM(owner genruntime.ArbitraryOwnerRefere
 		return fmt.Errorf("unexpected type supplied for PopulateFromARM() function. Expected arm.Image_STATUS, got %T", armInput)
 	}
 
+	// Set property "ComponentId":
+	// copying flattened property:
+	if typedInput.Properties != nil {
+		if typedInput.Properties.ComponentId != nil {
+			componentId := *typedInput.Properties.ComponentId
+			image.ComponentId = &componentId
+		}
+	}
+
+	// Set property "Description":
+	// copying flattened property:
+	if typedInput.Properties != nil {
+		if typedInput.Properties.Description != nil {
+			description := *typedInput.Properties.Description
+			image.Description = &description
+		}
+	}
+
 	// Set property "Id":
 	if typedInput.Id != nil {
 		id := *typedInput.Id
 		image.Id = &id
+	}
+
+	// Set property "ImageId":
+	// copying flattened property:
+	if typedInput.Properties != nil {
+		if typedInput.Properties.ImageId != nil {
+			imageId := *typedInput.Properties.ImageId
+			image.ImageId = &imageId
+		}
+	}
+
+	// Set property "ImageName":
+	// copying flattened property:
+	if typedInput.Properties != nil {
+		if typedInput.Properties.ImageName != nil {
+			imageName := *typedInput.Properties.ImageName
+			image.ImageName = &imageName
+		}
+	}
+
+	// Set property "ImageType":
+	// copying flattened property:
+	if typedInput.Properties != nil {
+		if typedInput.Properties.ImageType != nil {
+			var temp string
+			temp = string(*typedInput.Properties.ImageType)
+			imageType := ImageType_STATUS(temp)
+			image.ImageType = &imageType
+		}
+	}
+
+	// Set property "Name":
+	if typedInput.Name != nil {
+		name := *typedInput.Name
+		image.Name = &name
+	}
+
+	// Set property "ProvisioningState":
+	// copying flattened property:
+	if typedInput.Properties != nil {
+		if typedInput.Properties.ProvisioningState != nil {
+			var temp string
+			temp = string(*typedInput.Properties.ProvisioningState)
+			provisioningState := ProvisioningState_STATUS(temp)
+			image.ProvisioningState = &provisioningState
+		}
+	}
+
+	// Set property "RegionalDataBoundary":
+	// copying flattened property:
+	if typedInput.Properties != nil {
+		if typedInput.Properties.RegionalDataBoundary != nil {
+			var temp string
+			temp = string(*typedInput.Properties.RegionalDataBoundary)
+			regionalDataBoundary := RegionalDataBoundary_STATUS(temp)
+			image.RegionalDataBoundary = &regionalDataBoundary
+		}
+	}
+
+	// Set property "SystemData":
+	if typedInput.SystemData != nil {
+		var systemData1 SystemData_STATUS
+		err := systemData1.PopulateFromARM(owner, *typedInput.SystemData)
+		if err != nil {
+			return err
+		}
+		systemData := systemData1
+		image.SystemData = &systemData
+	}
+
+	// Set property "Type":
+	if typedInput.Type != nil {
+		typeVar := *typedInput.Type
+		image.Type = &typeVar
 	}
 
 	// No error
@@ -910,8 +1262,65 @@ func (image *Image_STATUS) PopulateFromARM(owner genruntime.ArbitraryOwnerRefere
 // AssignProperties_From_Image_STATUS populates our Image_STATUS from the provided source Image_STATUS
 func (image *Image_STATUS) AssignProperties_From_Image_STATUS(source *storage.Image_STATUS) error {
 
+	// ComponentId
+	image.ComponentId = genruntime.ClonePointerToString(source.ComponentId)
+
+	// Description
+	image.Description = genruntime.ClonePointerToString(source.Description)
+
 	// Id
 	image.Id = genruntime.ClonePointerToString(source.Id)
+
+	// ImageId
+	image.ImageId = genruntime.ClonePointerToString(source.ImageId)
+
+	// ImageName
+	image.ImageName = genruntime.ClonePointerToString(source.ImageName)
+
+	// ImageType
+	if source.ImageType != nil {
+		imageType := *source.ImageType
+		imageTypeTemp := genruntime.ToEnum(imageType, imageType_STATUS_Values)
+		image.ImageType = &imageTypeTemp
+	} else {
+		image.ImageType = nil
+	}
+
+	// Name
+	image.Name = genruntime.ClonePointerToString(source.Name)
+
+	// ProvisioningState
+	if source.ProvisioningState != nil {
+		provisioningState := *source.ProvisioningState
+		provisioningStateTemp := genruntime.ToEnum(provisioningState, provisioningState_STATUS_Values)
+		image.ProvisioningState = &provisioningStateTemp
+	} else {
+		image.ProvisioningState = nil
+	}
+
+	// RegionalDataBoundary
+	if source.RegionalDataBoundary != nil {
+		regionalDataBoundary := *source.RegionalDataBoundary
+		regionalDataBoundaryTemp := genruntime.ToEnum(regionalDataBoundary, regionalDataBoundary_STATUS_Values)
+		image.RegionalDataBoundary = &regionalDataBoundaryTemp
+	} else {
+		image.RegionalDataBoundary = nil
+	}
+
+	// SystemData
+	if source.SystemData != nil {
+		var systemDatum SystemData_STATUS
+		err := systemDatum.AssignProperties_From_SystemData_STATUS(source.SystemData)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_From_SystemData_STATUS() to populate field SystemData")
+		}
+		image.SystemData = &systemDatum
+	} else {
+		image.SystemData = nil
+	}
+
+	// Type
+	image.Type = genruntime.ClonePointerToString(source.Type)
 
 	// No error
 	return nil
@@ -922,8 +1331,62 @@ func (image *Image_STATUS) AssignProperties_To_Image_STATUS(destination *storage
 	// Create a new property bag
 	propertyBag := genruntime.NewPropertyBag()
 
+	// ComponentId
+	destination.ComponentId = genruntime.ClonePointerToString(image.ComponentId)
+
+	// Description
+	destination.Description = genruntime.ClonePointerToString(image.Description)
+
 	// Id
 	destination.Id = genruntime.ClonePointerToString(image.Id)
+
+	// ImageId
+	destination.ImageId = genruntime.ClonePointerToString(image.ImageId)
+
+	// ImageName
+	destination.ImageName = genruntime.ClonePointerToString(image.ImageName)
+
+	// ImageType
+	if image.ImageType != nil {
+		imageType := string(*image.ImageType)
+		destination.ImageType = &imageType
+	} else {
+		destination.ImageType = nil
+	}
+
+	// Name
+	destination.Name = genruntime.ClonePointerToString(image.Name)
+
+	// ProvisioningState
+	if image.ProvisioningState != nil {
+		provisioningState := string(*image.ProvisioningState)
+		destination.ProvisioningState = &provisioningState
+	} else {
+		destination.ProvisioningState = nil
+	}
+
+	// RegionalDataBoundary
+	if image.RegionalDataBoundary != nil {
+		regionalDataBoundary := string(*image.RegionalDataBoundary)
+		destination.RegionalDataBoundary = &regionalDataBoundary
+	} else {
+		destination.RegionalDataBoundary = nil
+	}
+
+	// SystemData
+	if image.SystemData != nil {
+		var systemDatum storage.SystemData_STATUS
+		err := image.SystemData.AssignProperties_To_SystemData_STATUS(&systemDatum)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_To_SystemData_STATUS() to populate field SystemData")
+		}
+		destination.SystemData = &systemDatum
+	} else {
+		destination.SystemData = nil
+	}
+
+	// Type
+	destination.Type = genruntime.ClonePointerToString(image.Type)
 
 	// Update the property bag
 	if len(propertyBag) > 0 {

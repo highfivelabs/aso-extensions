@@ -68,10 +68,6 @@ type ConnectionProperties struct {
 	// RequirementId: Requirement ID of the connection
 	RequirementId *string `json:"requirementId,omitempty"`
 
-	// SchemaUris: The schema URIs for this connection. The schemaUris property has reached end of life support starting
-	// version 2025-05-30-preview. Please create and use a FlowProfile resource instead.
-	SchemaUris []string `json:"schemaUris,omitempty"`
-
 	// Schemas: The schemas for this connection. The schemas property has reached end of life support starting version
 	// 2025-05-30-preview. Please create and use a FlowProfile resource instead.
 	Schemas []Schema `json:"schemas,omitempty"`

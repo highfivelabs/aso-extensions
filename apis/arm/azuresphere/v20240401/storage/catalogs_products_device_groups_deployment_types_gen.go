@@ -176,6 +176,7 @@ type CatalogsProductsDeviceGroupsDeployment_Spec struct {
 	// AzureName: The name of the resource in Azure. This is often the same as the name of the resource in Kubernetes but it
 	// doesn't have to be.
 	AzureName       string                                              `json:"azureName,omitempty"`
+	DeployedImages  []Image                                             `json:"deployedImages,omitempty"`
 	DeploymentId    *string                                             `json:"deploymentId,omitempty"`
 	OperatorSpec    *CatalogsProductsDeviceGroupsDeploymentOperatorSpec `json:"operatorSpec,omitempty"`
 	OriginalVersion string                                              `json:"originalVersion,omitempty"`
@@ -250,11 +251,30 @@ type CatalogsProductsDeviceGroupsDeploymentOperatorSpec struct {
 	SecretExpressions    []*core.DestinationExpression `json:"secretExpressions,omitempty"`
 }
 
+// Storage version of v20240401.Image
+// An image resource belonging to a catalog resource.
+type Image struct {
+	Image                *string                `json:"image,omitempty"`
+	ImageId              *string                `json:"imageId,omitempty"`
+	PropertyBag          genruntime.PropertyBag `json:"$propertyBag,omitempty"`
+	RegionalDataBoundary *string                `json:"regionalDataBoundary,omitempty"`
+}
+
 // Storage version of v20240401.Image_STATUS
 // An image resource belonging to a catalog resource.
 type Image_STATUS struct {
-	Id          *string                `json:"id,omitempty"`
-	PropertyBag genruntime.PropertyBag `json:"$propertyBag,omitempty"`
+	ComponentId          *string                `json:"componentId,omitempty"`
+	Description          *string                `json:"description,omitempty"`
+	Id                   *string                `json:"id,omitempty"`
+	ImageId              *string                `json:"imageId,omitempty"`
+	ImageName            *string                `json:"imageName,omitempty"`
+	ImageType            *string                `json:"imageType,omitempty"`
+	Name                 *string                `json:"name,omitempty"`
+	PropertyBag          genruntime.PropertyBag `json:"$propertyBag,omitempty"`
+	ProvisioningState    *string                `json:"provisioningState,omitempty"`
+	RegionalDataBoundary *string                `json:"regionalDataBoundary,omitempty"`
+	SystemData           *SystemData_STATUS     `json:"systemData,omitempty"`
+	Type                 *string                `json:"type,omitempty"`
 }
 
 func init() {

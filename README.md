@@ -333,7 +333,7 @@ By service, tier first and then attributes covered (every tier 1 and 2 service, 
 | 3 | `Microsoft.ScVmm` | other | ![Microsoft.ScVmm](docs/coverage/bars/Microsoft.ScVmm.svg) | 0.0% | 94.6% | 5.4% | 92 | 92 | ~0.0% |
 | 3 | `Microsoft.DevCenter` | other | ![Microsoft.DevCenter](docs/coverage/bars/Microsoft.DevCenter.svg) | 0.0% | 80.8% | 19.2% | 99 | 114 | ~21.9% |
 | 3 | `Microsoft.Databricks` | other | ![Microsoft.Databricks](docs/coverage/bars/Microsoft.Databricks.svg) | 0.0% | 92.9% | 7.1% | 85 | 85 | ~12.9% |
-| 3 | `Microsoft.AzureDataTransfer` | other | ![Microsoft.AzureDataTransfer](docs/coverage/bars/Microsoft.AzureDataTransfer.svg) | 0.0% | 100.0% | 0.0% | 78 | 86 | ~0.0% |
+| 3 | `Microsoft.AzureDataTransfer` | other | ![Microsoft.AzureDataTransfer](docs/coverage/bars/Microsoft.AzureDataTransfer.svg) | 0.0% | 98.7% | 1.3% | 78 | 86 | ~0.0% |
 | 3 | `Microsoft.ConnectedCache` | other | ![Microsoft.ConnectedCache](docs/coverage/bars/Microsoft.ConnectedCache.svg) | 0.0% | 95.0% | 5.0% | 80 | 152 | ~0.0% |
 | 3 | `Microsoft.VirtualMachineImages` | other | ![Microsoft.VirtualMachineImages](docs/coverage/bars/Microsoft.VirtualMachineImages.svg) | 0.0% | 100.0% | 0.0% | 76 | 76 | ~0.0% |
 | 3 | `Anyscale.Platform` | other | ![Anyscale.Platform](docs/coverage/bars/Anyscale.Platform.svg) | 0.0% | 97.4% | 2.6% | 76 | 212 | ~0.0% |
@@ -389,11 +389,11 @@ By service, tier first and then attributes covered (every tier 1 and 2 service, 
 | 3 | `Microsoft.Attestation` | other | ![Microsoft.Attestation](docs/coverage/bars/Microsoft.Attestation.svg) | 0.0% | 68.0% | 32.0% | 25 | 25 | ~8.0% |
 | 3 | `Microsoft.Portal` | other | ![Microsoft.Portal](docs/coverage/bars/Microsoft.Portal.svg) | 58.6% | 0.0% | 41.4% | 29 | 37 | ~5.4% |
 | 3 | `Qumulo.Storage` | other | ![Qumulo.Storage](docs/coverage/bars/Qumulo.Storage.svg) | 0.0% | 100.0% | 0.0% | 17 | 17 | ~23.5% |
+| 3 | `Microsoft.AzureSphere` | other | ![Microsoft.AzureSphere](docs/coverage/bars/Microsoft.AzureSphere.svg) | 0.0% | 94.1% | 5.9% | 17 | 17 | ~0.0% |
 | 3 | `Microsoft.CertificateRegistration` | other | ![Microsoft.CertificateRegistration](docs/coverage/bars/Microsoft.CertificateRegistration.svg) | 0.0% | 100.0% | 0.0% | 16 | 16 | ~50.0% |
 | 3 | `Microsoft.Communication` | other | ![Microsoft.Communication](docs/coverage/bars/Microsoft.Communication.svg) | 60.0% | 0.0% | 40.0% | 25 | 25 | ~28.0% |
 | 3 | `Microsoft.Maps` | other | ![Microsoft.Maps](docs/coverage/bars/Microsoft.Maps.svg) | 0.0% | 83.3% | 16.7% | 18 | 18 | ~22.2% |
 | 3 | `Microsoft.PowerBIDedicated` | other | ![Microsoft.PowerBIDedicated](docs/coverage/bars/Microsoft.PowerBIDedicated.svg) | 0.0% | 100.0% | 0.0% | 14 | 14 | ~28.6% |
-| 3 | `Microsoft.AzureSphere` | other | ![Microsoft.AzureSphere](docs/coverage/bars/Microsoft.AzureSphere.svg) | 0.0% | 76.5% | 23.5% | 17 | 17 | ~0.0% |
 | 3 | `Microsoft.GuestConfiguration` | other | ![Microsoft.GuestConfiguration](docs/coverage/bars/Microsoft.GuestConfiguration.svg) | 0.0% | 76.5% | 23.5% | 17 | 17 | ~5.9% |
 | 3 | `Microsoft.Search` | other | ![Microsoft.Search](docs/coverage/bars/Microsoft.Search.svg) | 39.4% | 0.0% | 60.6% | 33 | 33 | ~21.2% |
 | 3 | `Microsoft.VideoIndexer` | other | ![Microsoft.VideoIndexer](docs/coverage/bars/Microsoft.VideoIndexer.svg) | 0.0% | 92.9% | 7.1% | 14 | 18 | ~22.2% |

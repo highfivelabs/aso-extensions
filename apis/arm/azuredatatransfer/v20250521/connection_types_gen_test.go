@@ -325,9 +325,6 @@ func ConnectionPropertiesGenerator() *rapid.Generator[ConnectionProperties] {
 	sliceOfString := rapid.SliceOf(rapid.String())
 	direction := rapid.Ptr(rapid.SampledFrom([]Direction{Direction_Receive, Direction_Send}), true)
 	flowTypes := rapid.SliceOf(rapid.SampledFrom([]FlowType{FlowType_API, FlowType_BasicFiles, FlowType_Complex, FlowType_Data, FlowType_DevSecOps, FlowType_DiskImages, FlowType_Messaging, FlowType_MicrosoftInternal, FlowType_Mission, FlowType_MissionOpaqueXML, FlowType_Opaque, FlowType_Standard, FlowType_StreamingVideo, FlowType_Unknown}))
-	schemaUris := rapid.SliceOf(rapid.Map(rapid.String(), func(it string) ConnectionProperties_SchemaUris {
-		return ConnectionProperties_SchemaUris(it)
-	}))
 	schemas := rapid.SliceOf(SchemaGenerator())
 
 	connectionPropertiesGenerator = rapid.Custom(func(t *rapid.T) ConnectionProperties {
@@ -340,7 +337,6 @@ func ConnectionPropertiesGenerator() *rapid.Generator[ConnectionProperties] {
 		result.PrimaryContact = ptrString.Draw(t, "PrimaryContact")
 		result.RemoteSubscriptionId = ptrString.Draw(t, "RemoteSubscriptionId")
 		result.RequirementId = ptrString.Draw(t, "RequirementId")
-		result.SchemaUris = schemaUris.Draw(t, "SchemaUris")
 		result.Schemas = schemas.Draw(t, "Schemas")
 		result.SecondaryContacts = sliceOfString.Draw(t, "SecondaryContacts")
 		return result
@@ -459,7 +455,6 @@ func ConnectionProperties_STATUSGenerator() *rapid.Generator[ConnectionPropertie
 		result.ProvisioningState = provisioningState.Draw(t, "ProvisioningState")
 		result.RemoteSubscriptionId = ptrString.Draw(t, "RemoteSubscriptionId")
 		result.RequirementId = ptrString.Draw(t, "RequirementId")
-		result.SchemaUris = sliceOfString.Draw(t, "SchemaUris")
 		result.Schemas = schemas.Draw(t, "Schemas")
 		result.SecondaryContacts = sliceOfString.Draw(t, "SecondaryContacts")
 		result.Status = status.Draw(t, "Status")

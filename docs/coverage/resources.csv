@@ -439,7 +439,7 @@ Microsoft.AzureBridge.Admin,Microsoft.AzureBridge.Admin/activations,6,,0,,0,6,fa
 Microsoft.AzureBridge.Admin,Microsoft.AzureBridge.Admin/activations/downloadedProducts,28,,0,,0,28,false,spec_api=2016-01-01; spec-preview-only,28,0,0,28
 Microsoft.AzureData,Microsoft.AzureData/sqlServerRegistrations,5,,0,,0,5,false,spec_api=2019-07-24-preview; spec-preview-only,5,0,0,5
 Microsoft.AzureData,Microsoft.AzureData/sqlServerRegistrations/sqlServers,5,,0,,0,5,false,spec_api=2019-07-24-preview; spec-preview-only,5,0,0,5
-Microsoft.AzureDataTransfer,Microsoft.AzureDataTransfer/connections,23,,0,azuredatatransfer.azure.hfl.dev/Connection,23,0,false,spec_api=2025-05-21; ours_api=2025-05-21,23,0,23,0
+Microsoft.AzureDataTransfer,Microsoft.AzureDataTransfer/connections,23,,0,azuredatatransfer.azure.hfl.dev/Connection,22,1,false,spec_api=2025-05-21; ours_api=2025-05-21,23,0,22,1
 Microsoft.AzureDataTransfer,Microsoft.AzureDataTransfer/connections/flows,49,,0,azuredatatransfer.azure.hfl.dev/ConnectionsFlow,49,0,false,spec_api=2025-05-21; ours_api=2025-05-21,41,0,41,0
 Microsoft.AzureDataTransfer,Microsoft.AzureDataTransfer/pipelines,14,,0,azuredatatransfer.azure.hfl.dev/Pipeline,14,0,false,spec_api=2025-05-21; ours_api=2025-05-21,14,0,14,0
 Microsoft.AzureFleet,Microsoft.AzureFleet/fleets,346,,0,azurefleet.azure.hfl.dev/Fleet,344,2,false,spec_api=2026-08-01; ours_api=2026-08-01,198,0,197,1
@@ -453,7 +453,7 @@ Microsoft.AzureSphere,Microsoft.AzureSphere/catalogs,3,,0,azuresphere.azure.hfl.
 Microsoft.AzureSphere,Microsoft.AzureSphere/catalogs/images,3,,0,azuresphere.azure.hfl.dev/CatalogsImage,3,0,false,spec_api=2024-04-01; ours_api=2024-04-01,3,0,3,0
 Microsoft.AzureSphere,Microsoft.AzureSphere/catalogs/products,1,,0,azuresphere.azure.hfl.dev/CatalogsProduct,1,0,false,spec_api=2024-04-01; ours_api=2024-04-01,1,0,1,0
 Microsoft.AzureSphere,Microsoft.AzureSphere/catalogs/products/deviceGroups,5,,0,azuresphere.azure.hfl.dev/CatalogsProductsDeviceGroup,5,0,false,spec_api=2024-04-01; ours_api=2024-04-01,5,0,5,0
-Microsoft.AzureSphere,Microsoft.AzureSphere/catalogs/products/deviceGroups/deployments,4,,0,azuresphere.azure.hfl.dev/CatalogsProductsDeviceGroupsDeployment,1,3,false,spec_api=2024-04-01; ours_api=2024-04-01; embedded-child=Microsoft.AzureSphere/catalogs/images:3,4,0,1,3
+Microsoft.AzureSphere,Microsoft.AzureSphere/catalogs/products/deviceGroups/deployments,4,,0,azuresphere.azure.hfl.dev/CatalogsProductsDeviceGroupsDeployment,4,0,false,spec_api=2024-04-01; ours_api=2024-04-01; embedded-child=Microsoft.AzureSphere/catalogs/images:3,4,0,4,0
 Microsoft.AzureSphere,Microsoft.AzureSphere/catalogs/products/deviceGroups/devices,1,,0,azuresphere.azure.hfl.dev/CatalogsProductsDeviceGroupsDevice,1,0,false,spec_api=2024-04-01; ours_api=2024-04-01,1,0,1,0
 Microsoft.AzureStack,Microsoft.AzureStack/linkedSubscriptions,3,,0,,0,3,false,spec_api=2020-06-01-preview; spec-preview-only,3,0,0,3
 Microsoft.AzureStack,Microsoft.AzureStack/registrations,2,,0,,0,2,false,spec_api=2022-06-01,2,0,0,2

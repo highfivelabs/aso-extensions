@@ -31,6 +31,15 @@ func (deployment *CatalogsProductsDeviceGroupsDeployment_Spec) GetType() string 
 
 // The properties of deployment
 type DeploymentProperties struct {
+	// DeployedImages: Images deployed
+	DeployedImages []Image `json:"deployedImages,omitempty"`
+
 	// DeploymentId: Deployment ID
 	DeploymentId *string `json:"deploymentId,omitempty"`
+}
+
+// An image resource belonging to a catalog resource.
+type Image struct {
+	// Properties: The resource-specific properties for this resource.
+	Properties *ImageProperties `json:"properties,omitempty"`
 }

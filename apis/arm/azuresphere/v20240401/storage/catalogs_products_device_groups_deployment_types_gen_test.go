@@ -236,12 +236,14 @@ func CatalogsProductsDeviceGroupsDeployment_SpecGenerator() *rapid.Generator[Cat
 	}
 
 	genString := rapid.String()
+	deployedImages := rapid.SliceOf(ImageGenerator())
 	deploymentId := rapid.Ptr(rapid.String(), true)
 	operatorSpec := rapid.Ptr(CatalogsProductsDeviceGroupsDeploymentOperatorSpecGenerator(), true)
 
 	catalogsProductsDeviceGroupsDeployment_SpecGenerator = rapid.Custom(func(t *rapid.T) CatalogsProductsDeviceGroupsDeployment_Spec {
 		var result CatalogsProductsDeviceGroupsDeployment_Spec
 		result.AzureName = genString.Draw(t, "AzureName")
+		result.DeployedImages = deployedImages.Draw(t, "DeployedImages")
 		result.DeploymentId = deploymentId.Draw(t, "DeploymentId")
 		result.OperatorSpec = operatorSpec.Draw(t, "OperatorSpec")
 		result.OriginalVersion = genString.Draw(t, "OriginalVersion")
@@ -249,6 +251,64 @@ func CatalogsProductsDeviceGroupsDeployment_SpecGenerator() *rapid.Generator[Cat
 	})
 
 	return catalogsProductsDeviceGroupsDeployment_SpecGenerator
+}
+
+func Test_Image_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
+	t.Parallel()
+
+	if testing.Short() {
+		return
+	}
+
+	rapid.Check(t, RunJSONSerializationTestForImage)
+}
+
+// RunJSONSerializationTestForImage runs a test to see if a specific instance of Image round trips to JSON and back losslessly
+func RunJSONSerializationTestForImage(t *rapid.T) {
+	subject := ImageGenerator().Draw(t, "subject")
+	// Serialize to JSON
+	bin, err := json.Marshal(subject)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	// Deserialize back into memory
+	var actual Image
+	err = json.Unmarshal(bin, &actual)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	// Check for outcome
+	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+	if !match {
+		actualFmt := pretty.Sprint(actual)
+		subjectFmt := pretty.Sprint(subject)
+		result := diff.Diff(subjectFmt, actualFmt)
+		t.Error(result)
+	}
+}
+
+// Generator of Image instances for property testing - lazily instantiated by ImageGenerator()
+var imageGenerator *rapid.Generator[Image]
+
+// ImageGenerator returns a generator of Image instances for property testing.
+func ImageGenerator() *rapid.Generator[Image] {
+	if imageGenerator != nil {
+		return imageGenerator
+	}
+
+	ptrString := rapid.Ptr(rapid.String(), true)
+
+	imageGenerator = rapid.Custom(func(t *rapid.T) Image {
+		var result Image
+		result.Image = ptrString.Draw(t, "Image")
+		result.ImageId = ptrString.Draw(t, "ImageId")
+		result.RegionalDataBoundary = ptrString.Draw(t, "RegionalDataBoundary")
+		return result
+	})
+
+	return imageGenerator
 }
 
 func Test_Image_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -296,11 +356,22 @@ func Image_STATUSGenerator() *rapid.Generator[Image_STATUS] {
 		return image_STATUSGenerator
 	}
 
-	id := rapid.Ptr(rapid.String(), true)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	systemData := rapid.Ptr(SystemData_STATUSGenerator(), true)
 
 	image_STATUSGenerator = rapid.Custom(func(t *rapid.T) Image_STATUS {
 		var result Image_STATUS
-		result.Id = id.Draw(t, "Id")
+		result.ComponentId = ptrString.Draw(t, "ComponentId")
+		result.Description = ptrString.Draw(t, "Description")
+		result.Id = ptrString.Draw(t, "Id")
+		result.ImageId = ptrString.Draw(t, "ImageId")
+		result.ImageName = ptrString.Draw(t, "ImageName")
+		result.ImageType = ptrString.Draw(t, "ImageType")
+		result.Name = ptrString.Draw(t, "Name")
+		result.ProvisioningState = ptrString.Draw(t, "ProvisioningState")
+		result.RegionalDataBoundary = ptrString.Draw(t, "RegionalDataBoundary")
+		result.SystemData = systemData.Draw(t, "SystemData")
+		result.Type = ptrString.Draw(t, "Type")
 		return result
 	})
 

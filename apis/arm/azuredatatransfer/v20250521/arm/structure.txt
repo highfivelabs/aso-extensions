@@ -16,7 +16,7 @@ Connection_STATUS: Object (8 properties)
 │       └── PrincipalId: *string
 ├── Location: *string
 ├── Name: *string
-├── Properties: *Object (19 properties)
+├── Properties: *Object (18 properties)
 │   ├── Approver: *string
 │   ├── DateSubmitted: *string
 │   ├── Direction: *Enum (2 values)
@@ -55,7 +55,6 @@ Connection_STATUS: Object (8 properties)
 │   │   └── "Succeeded"
 │   ├── RemoteSubscriptionId: *string
 │   ├── RequirementId: *string
-│   ├── SchemaUris: string[]
 │   ├── Schemas: Object (7 properties)[]
 │   │   ├── ConnectionId: *string
 │   │   ├── Content: *string
@@ -105,7 +104,7 @@ Connection_Spec: Object (5 properties)
 │   └── UserAssignedIdentities: map[string]Object (0 properties)
 ├── Location: *string
 ├── Name: string
-├── Properties: *Object (12 properties)
+├── Properties: *Object (11 properties)
 │   ├── Direction: *Enum (2 values)
 │   │   ├── "Receive"
 │   │   └── "Send"
@@ -131,7 +130,6 @@ Connection_Spec: Object (5 properties)
 │   ├── PrimaryContact: *string
 │   ├── RemoteSubscriptionId: *string
 │   ├── RequirementId: *string
-│   ├── SchemaUris: string[]
 │   ├── Schemas: Object (8 properties)[]
 │   │   ├── ConnectionId: *string
 │   │   ├── Content: *string

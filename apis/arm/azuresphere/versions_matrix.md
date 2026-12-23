@@ -28,6 +28,7 @@
 | DeviceGroupProperties_STATUS                  | v20240401 |
 | DeviceProperties                              | v20240401 |
 | DeviceProperties_STATUS                       | v20240401 |
+| Image                                         | v20240401 |
 | ImageProperties                               | v20240401 |
 | ImageProperties_STATUS                        | v20240401 |
 | ImageType_STATUS                              | v20240401 |

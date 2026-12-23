@@ -228,8 +228,14 @@ CatalogsProductsDeviceGroup: Resource
 
 CatalogsProductsDeviceGroupsDeployment: Resource
 ├── Owner: CatalogsProductsDeviceGroup
-├── Spec: Object (4 properties)
+├── Spec: Object (5 properties)
 │   ├── AzureName: string
+│   ├── DeployedImages: Object (3 properties)[]
+│   │   ├── Image: *string
+│   │   ├── ImageId: *string
+│   │   └── RegionalDataBoundary: *Enum (2 values)
+│   │       ├── "EU"
+│   │       └── "None"
 │   ├── DeploymentId: *string
 │   ├── OperatorSpec: *Object (2 properties)
 │   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
@@ -237,8 +243,65 @@ CatalogsProductsDeviceGroupsDeployment: Resource
 │   └── Owner: *genruntime.KnownResourceReference
 └── Status: Object (9 properties)
     ├── Conditions: conditions.Condition[]
-    ├── DeployedImages: Object (1 property)[]
-    │   └── Id: *string
+    ├── DeployedImages: Object (11 properties)[]
+    │   ├── ComponentId: *string
+    │   ├── Description: *string
+    │   ├── Id: *string
+    │   ├── ImageId: *string
+    │   ├── ImageName: *string
+    │   ├── ImageType: *Enum (24 values)
+    │   │   ├── "Applications"
+    │   │   ├── "BaseSystemUpdateManifest"
+    │   │   ├── "BootManifest"
+    │   │   ├── "CustomerBoardConfig"
+    │   │   ├── "CustomerUpdateManifest"
+    │   │   ├── "FirmwareUpdateManifest"
+    │   │   ├── "FwConfig"
+    │   │   ├── "InvalidImageType"
+    │   │   ├── "ManifestSet"
+    │   │   ├── "NormalWorldDtb"
+    │   │   ├── "NormalWorldKernel"
+    │   │   ├── "NormalWorldLoader"
+    │   │   ├── "Nwfs"
+    │   │   ├── "OneBl"
+    │   │   ├── "Other"
+    │   │   ├── "PlutonRuntime"
+    │   │   ├── "Policy"
+    │   │   ├── "RecoveryManifest"
+    │   │   ├── "RootFs"
+    │   │   ├── "SecurityMonitor"
+    │   │   ├── "Services"
+    │   │   ├── "TrustedKeystore"
+    │   │   ├── "UpdateCertStore"
+    │   │   └── "WifiFirmware"
+    │   ├── Name: *string
+    │   ├── ProvisioningState: *Enum (7 values)
+    │   │   ├── "Accepted"
+    │   │   ├── "Canceled"
+    │   │   ├── "Deleting"
+    │   │   ├── "Failed"
+    │   │   ├── "Provisioning"
+    │   │   ├── "Succeeded"
+    │   │   └── "Updating"
+    │   ├── RegionalDataBoundary: *Enum (2 values)
+    │   │   ├── "EU"
+    │   │   └── "None"
+    │   ├── SystemData: *Object (6 properties)
+    │   │   ├── CreatedAt: *string
+    │   │   ├── CreatedBy: *string
+    │   │   ├── CreatedByType: *Enum (4 values)
+    │   │   │   ├── "Application"
+    │   │   │   ├── "Key"
+    │   │   │   ├── "ManagedIdentity"
+    │   │   │   └── "User"
+    │   │   ├── LastModifiedAt: *string
+    │   │   ├── LastModifiedBy: *string
+    │   │   └── LastModifiedByType: *Enum (4 values)
+    │   │       ├── "Application"
+    │   │       ├── "Key"
+    │   │       ├── "ManagedIdentity"
+    │   │       └── "User"
+    │   └── Type: *string
     ├── DeploymentDateUtc: *string
     ├── DeploymentId: *string
     ├── Id: *string

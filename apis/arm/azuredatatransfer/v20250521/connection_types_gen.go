@@ -1051,10 +1051,6 @@ type ConnectionProperties struct {
 	// RequirementId: Requirement ID of the connection
 	RequirementId *string `json:"requirementId,omitempty"`
 
-	// SchemaUris: The schema URIs for this connection. The schemaUris property has reached end of life support starting
-	// version 2025-05-30-preview. Please create and use a FlowProfile resource instead.
-	SchemaUris []ConnectionProperties_SchemaUris `json:"schemaUris,omitempty"`
-
 	// Schemas: The schemas for this connection. The schemas property has reached end of life support starting version
 	// 2025-05-30-preview. Please create and use a FlowProfile resource instead.
 	Schemas []Schema `json:"schemas,omitempty"`
@@ -1130,11 +1126,6 @@ func (properties *ConnectionProperties) ConvertToARM(resolved genruntime.Convert
 	if properties.RequirementId != nil {
 		requirementId := *properties.RequirementId
 		result.RequirementId = &requirementId
-	}
-
-	// Set property "SchemaUris":
-	for _, item := range properties.SchemaUris {
-		result.SchemaUris = append(result.SchemaUris, string(item))
 	}
 
 	// Set property "Schemas":
@@ -1217,11 +1208,6 @@ func (properties *ConnectionProperties) PopulateFromARM(owner genruntime.Arbitra
 		properties.RequirementId = &requirementId
 	}
 
-	// Set property "SchemaUris":
-	for _, item := range typedInput.SchemaUris {
-		properties.SchemaUris = append(properties.SchemaUris, ConnectionProperties_SchemaUris(item))
-	}
-
 	// Set property "Schemas":
 	for _, item := range typedInput.Schemas {
 		var item1 Schema
@@ -1289,17 +1275,6 @@ func (properties *ConnectionProperties) AssignProperties_From_ConnectionProperti
 
 	// RequirementId
 	properties.RequirementId = genruntime.ClonePointerToString(source.RequirementId)
-
-	// SchemaUris
-	if source.SchemaUris != nil {
-		schemaUriList := make([]ConnectionProperties_SchemaUris, len(source.SchemaUris))
-		for schemaUriIndex, schemaUriItem := range source.SchemaUris {
-			schemaUriList[schemaUriIndex] = ConnectionProperties_SchemaUris(schemaUriItem)
-		}
-		properties.SchemaUris = schemaUriList
-	} else {
-		properties.SchemaUris = nil
-	}
 
 	// Schemas
 	if source.Schemas != nil {
@@ -1374,17 +1349,6 @@ func (properties *ConnectionProperties) AssignProperties_To_ConnectionProperties
 	// RequirementId
 	destination.RequirementId = genruntime.ClonePointerToString(properties.RequirementId)
 
-	// SchemaUris
-	if properties.SchemaUris != nil {
-		schemaUriList := make([]string, len(properties.SchemaUris))
-		for schemaUriIndex, schemaUriItem := range properties.SchemaUris {
-			schemaUriList[schemaUriIndex] = string(schemaUriItem)
-		}
-		destination.SchemaUris = schemaUriList
-	} else {
-		destination.SchemaUris = nil
-	}
-
 	// Schemas
 	if properties.Schemas != nil {
 		schemaList := make([]storage.Schema, len(properties.Schemas))
@@ -1456,17 +1420,6 @@ func (properties *ConnectionProperties) Initialize_From_ConnectionProperties_STA
 	// RequirementId
 	properties.RequirementId = genruntime.ClonePointerToString(source.RequirementId)
 
-	// SchemaUris
-	if source.SchemaUris != nil {
-		schemaUriList := make([]ConnectionProperties_SchemaUris, len(source.SchemaUris))
-		for schemaUriIndex, schemaUriItem := range source.SchemaUris {
-			schemaUriList[schemaUriIndex] = ConnectionProperties_SchemaUris(schemaUriItem)
-		}
-		properties.SchemaUris = schemaUriList
-	} else {
-		properties.SchemaUris = nil
-	}
-
 	// Schemas
 	if source.Schemas != nil {
 		schemaList := make([]Schema, len(source.Schemas))
@@ -1535,10 +1488,6 @@ type ConnectionProperties_STATUS struct {
 
 	// RequirementId: Requirement ID of the connection
 	RequirementId *string `json:"requirementId,omitempty"`
-
-	// SchemaUris: The schema URIs for this connection. The schemaUris property has reached end of life support starting
-	// version 2025-05-30-preview. Please create and use a FlowProfile resource instead.
-	SchemaUris []string `json:"schemaUris,omitempty"`
 
 	// Schemas: The schemas for this connection. The schemas property has reached end of life support starting version
 	// 2025-05-30-preview. Please create and use a FlowProfile resource instead.
@@ -1659,11 +1608,6 @@ func (properties *ConnectionProperties_STATUS) PopulateFromARM(owner genruntime.
 		properties.RequirementId = &requirementId
 	}
 
-	// Set property "SchemaUris":
-	for _, item := range typedInput.SchemaUris {
-		properties.SchemaUris = append(properties.SchemaUris, item)
-	}
-
 	// Set property "Schemas":
 	for _, item := range typedInput.Schemas {
 		var item1 Schema_STATUS
@@ -1775,9 +1719,6 @@ func (properties *ConnectionProperties_STATUS) AssignProperties_From_ConnectionP
 
 	// RequirementId
 	properties.RequirementId = genruntime.ClonePointerToString(source.RequirementId)
-
-	// SchemaUris
-	properties.SchemaUris = genruntime.CloneSliceOfString(source.SchemaUris)
 
 	// Schemas
 	if source.Schemas != nil {
@@ -1891,9 +1832,6 @@ func (properties *ConnectionProperties_STATUS) AssignProperties_To_ConnectionPro
 
 	// RequirementId
 	destination.RequirementId = genruntime.ClonePointerToString(properties.RequirementId)
-
-	// SchemaUris
-	destination.SchemaUris = genruntime.CloneSliceOfString(properties.SchemaUris)
 
 	// Schemas
 	if properties.Schemas != nil {
@@ -2408,9 +2346,6 @@ func (data *SystemData_STATUS) AssignProperties_To_SystemData_STATUS(destination
 	// No error
 	return nil
 }
-
-// +kubebuilder:validation:Pattern="^[a-zA-Z][a-zA-Z0-9+-.]*:[^\\s]*$"
-type ConnectionProperties_SchemaUris string
 
 // Status of the connection
 type ConnectionStatus_STATUS string

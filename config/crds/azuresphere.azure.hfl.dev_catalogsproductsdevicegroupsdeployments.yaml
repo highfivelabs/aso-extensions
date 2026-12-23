@@ -62,6 +62,28 @@ spec:
                   AzureName: The name of the resource in Azure. This is often the same as the name of the resource in Kubernetes but it
                   doesn't have to be.
                 type: string
+              deployedImages:
+                description: 'DeployedImages: Images deployed'
+                items:
+                  description: An image resource belonging to a catalog resource.
+                  properties:
+                    image:
+                      description: 'Image: Image as a UTF-8 encoded base 64 string
+                        on image create. This field contains the image URI on image
+                        reads.'
+                      type: string
+                    imageId:
+                      description: 'ImageId: Image ID'
+                      type: string
+                    regionalDataBoundary:
+                      description: 'RegionalDataBoundary: Regional data boundary for
+                        an image'
+                      enum:
+                      - EU
+                      - None
+                      type: string
+                  type: object
+                type: array
               deploymentId:
                 description: 'DeploymentId: Deployment ID'
                 type: string
@@ -231,10 +253,67 @@ spec:
                 items:
                   description: An image resource belonging to a catalog resource.
                   properties:
+                    componentId:
+                      description: 'ComponentId: The image component id.'
+                      type: string
+                    description:
+                      description: 'Description: The image description.'
+                      type: string
                     id:
                       description: |-
                         Id: Fully qualified resource ID for the resource. Ex -
                         /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}
+                      type: string
+                    imageId:
+                      description: 'ImageId: Image ID'
+                      type: string
+                    imageName:
+                      description: 'ImageName: Image name'
+                      type: string
+                    imageType:
+                      description: 'ImageType: The image type.'
+                      type: string
+                    name:
+                      description: 'Name: The name of the resource'
+                      type: string
+                    provisioningState:
+                      description: 'ProvisioningState: The status of the last operation.'
+                      type: string
+                    regionalDataBoundary:
+                      description: 'RegionalDataBoundary: Regional data boundary for
+                        an image'
+                      type: string
+                    systemData:
+                      description: 'SystemData: Azure Resource Manager metadata containing
+                        createdBy and modifiedBy information.'
+                      properties:
+                        createdAt:
+                          description: 'CreatedAt: The timestamp of resource creation
+                            (UTC).'
+                          type: string
+                        createdBy:
+                          description: 'CreatedBy: The identity that created the resource.'
+                          type: string
+                        createdByType:
+                          description: 'CreatedByType: The type of identity that created
+                            the resource.'
+                          type: string
+                        lastModifiedAt:
+                          description: 'LastModifiedAt: The timestamp of resource
+                            last modification (UTC)'
+                          type: string
+                        lastModifiedBy:
+                          description: 'LastModifiedBy: The identity that last modified
+                            the resource.'
+                          type: string
+                        lastModifiedByType:
+                          description: 'LastModifiedByType: The type of identity that
+                            last modified the resource.'
+                          type: string
+                      type: object
+                    type:
+                      description: 'Type: The type of the resource. E.g. "Microsoft.Compute/virtualMachines"
+                        or "Microsoft.Storage/storageAccounts"'
                       type: string
                   type: object
                 type: array

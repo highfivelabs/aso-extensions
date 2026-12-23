@@ -76,7 +76,6 @@ func ConnectionPropertiesGenerator() *rapid.Generator[ConnectionProperties] {
 		result.PrimaryContact = ptrString.Draw(t, "PrimaryContact")
 		result.RemoteSubscriptionId = ptrString.Draw(t, "RemoteSubscriptionId")
 		result.RequirementId = ptrString.Draw(t, "RequirementId")
-		result.SchemaUris = sliceOfString.Draw(t, "SchemaUris")
 		result.Schemas = schemas.Draw(t, "Schemas")
 		result.SecondaryContacts = sliceOfString.Draw(t, "SecondaryContacts")
 		return result

@@ -24,7 +24,7 @@ Connection: Resource
 │   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
 │   │   └── SecretExpressions: *core.DestinationExpression[]
 │   ├── Owner: *genruntime.KnownResourceReference
-│   ├── Properties: *Object (12 properties)
+│   ├── Properties: *Object (11 properties)
 │   │   ├── Direction: *Enum (2 values)
 │   │   │   ├── "Receive"
 │   │   │   └── "Send"
@@ -50,8 +50,6 @@ Connection: Resource
 │   │   ├── PrimaryContact: *string
 │   │   ├── RemoteSubscriptionId: *string
 │   │   ├── RequirementId: *string
-│   │   ├── SchemaUris: Validated<string> (1 rule)[]
-│   │   │   └── Rule 0: Pattern: "^[a-zA-Z][a-zA-Z0-9+-.]*:[^\\s]*$"
 │   │   ├── Schemas: Object (8 properties)[]
 │   │   │   ├── ConnectionId: *string
 │   │   │   ├── Content: *string
@@ -85,7 +83,7 @@ Connection: Resource
     │       └── PrincipalId: *string
     ├── Location: *string
     ├── Name: *string
-    ├── Properties: *Object (19 properties)
+    ├── Properties: *Object (18 properties)
     │   ├── Approver: *string
     │   ├── DateSubmitted: *string
     │   ├── Direction: *Enum (2 values)
@@ -124,7 +122,6 @@ Connection: Resource
     │   │   └── "Succeeded"
     │   ├── RemoteSubscriptionId: *string
     │   ├── RequirementId: *string
-    │   ├── SchemaUris: string[]
     │   ├── Schemas: Object (7 properties)[]
     │   │   ├── ConnectionId: *string
     │   │   ├── Content: *string
