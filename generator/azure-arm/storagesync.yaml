@@ -22,12 +22,9 @@ typeTransformers:
     property: Properties
     remove: true
     because: the spec gives it no type and names nothing to set in it; a sync group is its name
-  - group: storagesync
-    version: v20251201
-    name: PrivateEndpointConnectionProperties
-    property: ProvisioningState
-    remove: true
-    because: set by Azure; should be marked readOnly (as servicebus.yaml removes it)
+  # A connection's provisioningState stays in its spec: it comes from the
+  # common types, shared with other groups, and is removable only there
+  # (kubernetesconfiguration.yaml). Azure ignores it on a PUT.
 groupModelConfiguration:
   2025-12-01:
     StorageSyncService:
