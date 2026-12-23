@@ -23,6 +23,19 @@ typeFilters:
     group: automation
     because: every other version is left alone
 
+typeTransformers:
+  - group: automation
+    version: v20241023
+    name: ContentLink_STATUS
+    property: Uri
+    remove: true
+    because: it may hold a SAS token; not shown in the status
+  - group: automation
+    version: v20231101
+    name: ContentLink_STATUS
+    property: Uri
+    remove: true
+    because: it may hold a SAS token; not shown in the status
 groupModelConfiguration:
   2024-10-23:
     AutomationAccount:
@@ -131,6 +144,9 @@ groupModelConfiguration:
     HybridRunbookWorkerCreateOrUpdateParameters:
       VmResourceId:
         $referenceType: arm
+    ContentLink:
+      Uri:
+        $importSecretMode: optional # a public URL, or one with a SAS token from a Secret
     AutomationAccounts_Python3Package:
       $exportAs: AutomationAccountsPython3Package
       $supportedFrom: v0.1.0
@@ -138,3 +154,6 @@ groupModelConfiguration:
     AutomationAccounts_PowerShell72Module:
       $exportAs: AutomationAccountsPowerShell72Module
       $supportedFrom: v0.1.0
+    ContentLink:
+      Uri:
+        $importSecretMode: optional # a public URL, or one with a SAS token from a Secret

@@ -11,3 +11,6 @@ Microsoft.Billing/billingAccounts/billingProfiles
 Microsoft.Billing/billingAccounts/billingRoleAssignments
 Microsoft.Billing/billingAccounts/departments/billingRoleAssignments
 Microsoft.Billing/billingAccounts/enrollmentAccounts/billingRoleAssignments
+# A database watcher is ASO's: read by name, it would need the manager to list and
+# watch another API group (f142).
+Microsoft.DatabaseWatcher/watchers/alertRuleResources
