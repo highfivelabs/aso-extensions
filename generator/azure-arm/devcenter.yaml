@@ -1,13 +1,15 @@
 # Dev Center (Microsoft.DevCenter, 2025-02-01, the newest stable version):
-# Microsoft Dev Box and Azure Deployment Environments. Azure Service Operator
-# has none of it: a dev center with its catalogs, dev box definitions,
-# environment types, galleries, attached networks and project policies; a
-# network connection; a project with its catalogs, environment types, pools
-# and their schedules (docs/plan.md f103, docs/coverage/foundation.md row
+# Microsoft Dev Box, which Microsoft retires on 2028-09-18; these kinds go
+# with it. Azure Service Operator has none of it: a dev center with its
+# catalogs, dev box definitions, galleries, attached networks and project
+# policies; a network connection; a project with its catalogs, pools and
+# their schedules (docs/plan.md f103, docs/coverage/foundation.md row
 # t21d). Owned by a resource group and our DevCenter, Project and
 # ProjectsPool.
 #
-# Not here: devcenters/encryptionSets (preview only), and catalogs' tasks,
+# Not here: environment types, of a dev center and of a project, which only
+# Azure Deployment Environments uses (retired 2027-02-22, its writes blocked
+# from then); devcenters/encryptionSets (preview only); and catalogs' tasks,
 # image definitions and image builds (Azure reads them from the catalog;
 # none has a PUT).
 typeFilters:
@@ -18,6 +20,13 @@ typeFilters:
   - action: prune
     group: devcenter
     because: every other version is left alone
+typeTransformers:
+  - group: devcenter
+    version: v20250201
+    name: NetworkProperties_STATUS
+    property: DomainPassword
+    remove: true
+    because: a password; not shown in the status
 groupModelConfiguration:
   2025-02-01:
     Devcenter:
@@ -31,9 +40,6 @@ groupModelConfiguration:
       $supportedFrom: v0.1.0
     Devcenters_Devboxdefinition:
       $exportAs: DevCentersDevBoxDefinition
-      $supportedFrom: v0.1.0
-    Devcenters_EnvironmentType:
-      $exportAs: DevCentersEnvironmentType
       $supportedFrom: v0.1.0
     Devcenters_Gallery:
       $exportAs: DevCentersGallery
@@ -50,9 +56,6 @@ groupModelConfiguration:
     Projects_Catalog:
       $exportAs: ProjectsCatalog
       $supportedFrom: v0.1.0
-    Projects_EnvironmentType:
-      $exportAs: ProjectsEnvironmentType
-      $supportedFrom: v0.1.0
     Projects_Pool:
       $exportAs: ProjectsPool
       $supportedFrom: v0.1.0
@@ -62,6 +65,9 @@ groupModelConfiguration:
     AttachedNetworkConnectionProperties:
       NetworkConnectionId:
         $referenceType: arm # the network connection the dev center uses
+    CustomerManagedKeyEncryption_KeyEncryptionKeyIdentity:
+      DelegatedIdentityClientId:
+        $referenceType: simple # an identity's client ID, from another tenant
     GalleryProperties:
       GalleryResourceId:
         $referenceType: arm # an Azure Compute Gallery (ASO's Gallery)
@@ -76,9 +82,6 @@ groupModelConfiguration:
         $importSecretMode: required # marked a password in the spec
       SubnetId:
         $referenceType: arm # the subnet dev boxes join
-    ProjectEnvironmentTypeProperties:
-      DeploymentTargetId:
-        $referenceType: arm # the subscription environments are made in, by ARM ID
     ProjectProperties:
       DevCenterId:
         $referenceType: arm # the project's dev center
