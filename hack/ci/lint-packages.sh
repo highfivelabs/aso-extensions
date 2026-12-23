@@ -2,7 +2,8 @@
 # Copyright 2026 High Five Labs
 # SPDX-License-Identifier: Apache-2.0
 #
-# Root-module Go packages a pull request changes, for golangci-lint (HFL-1247).
+# Root-module Go packages a pull request or a push changes, for golangci-lint
+# (HFL-1247, HFL-1315).
 #
 #   hack/ci/lint-packages.sh BASE HEAD   packages touched by git diff BASE...HEAD
 #   hack/ci/lint-packages.sh --files     packages for repo-relative paths on stdin
@@ -12,16 +13,15 @@
 # needs linting.
 #
 # Why changed packages only (without reverse importers):
-# - On pull requests, krm-ci invokes golangci-lint with --new-from-merge-base,
-#   which filters reported diagnostics to lines changed in the diff while
-#   golangci-lint still loads each target package's transitive imports for full
-#   type checking.
+# - krm-ci invokes golangci-lint with --new-from-merge-base (the pull request's
+#   base, or the push's before), which filters reported diagnostics to lines
+#   changed in the diff while golangci-lint still loads each target package's
+#   transitive imports for full type checking.
 # - Including reverse importers (such as test/e2e or pkg/controllers, which
 #   import all generated apis/arm packages) pulls ~222 MB of generated Go code
 #   back into every pkg/ pull request and exceeds the 30-minute lint job limit.
 # - Full-module compilation and vetting (task build, go vet ./...) catch
-#   cross-package breaks in importers; pushes to main and lint-weekly.yml lint
-#   ./... in full.
+#   cross-package breaks in importers; lint-weekly.yml lints ./... in full.
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
