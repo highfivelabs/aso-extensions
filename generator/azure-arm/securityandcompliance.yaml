@@ -14,12 +14,6 @@ typeFilters:
 typeTransformers:
   - group: securityandcompliance
     version: v20210308
-    name: PrivateEndpointConnectionProperties
-    property: ProvisioningState
-    remove: true
-    because: set by Azure; should be marked readOnly
-  - group: securityandcompliance
-    version: v20210308
     name: PrivateLinkServicesForEDMUpload_Spec
     property: SystemData
     remove: true
