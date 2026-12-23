@@ -270,7 +270,6 @@ type Target_Spec struct {
 	// extension resource, which means that any other Azure resource can be its owner.
 	Owner *genruntime.ArbitraryOwnerReference `json:"owner,omitempty"`
 
-	// +kubebuilder:validation:Required
 	// Properties: The properties of the target resource.
 	Properties map[string]v1.JSON `json:"properties,omitempty"`
 }
