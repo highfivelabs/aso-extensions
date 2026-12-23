@@ -8,3 +8,6 @@ Microsoft.Network/networkWatchers/packetCaptures
 # update it, and making an order item orders hardware (docs/plan.md f137).
 Microsoft.EdgeOrder/addresses
 Microsoft.EdgeOrder/orderItems
+# Azure's spec: a PUT of a Data Box job cannot update it, and making one orders
+# a device (docs/plan.md f140).
+Microsoft.DataBox/jobs

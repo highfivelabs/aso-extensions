@@ -1134,6 +1134,8 @@ func init() {
 	// An address and an order are made by one PUT and updated by none (f137).
 	f["edgeorder.azure.hfl.dev/Address"] = conformanceFixture{once: true}
 	f["edgeorder.azure.hfl.dev/OrderItem"] = conformanceFixture{once: true}
+	// A Data Box job is made by one PUT and updated by none (f140).
+	f["databox.azure.hfl.dev/Job"] = conformanceFixture{once: true}
 	for k, v := range f {
 		conformanceFixtures[k] = v
 	}

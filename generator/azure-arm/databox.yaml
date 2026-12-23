@@ -1,6 +1,7 @@
 # Azure Data Box (Microsoft.DataBox, 2025-07-01, the newest
 # stable version): an order of a device that
-# carries data to or from Azure. Making one orders hardware. Azure Service Operator has none of it (docs/plan.md f140).
+# carries data to or from Azure. Making one orders hardware. A PUT creates a job and does not
+# update it, so it is sent once (generator/write-once.txt). Azure Service Operator has none of it (docs/plan.md f140).
 # Owned by a resource group.
 typeFilters:
   - action: include
