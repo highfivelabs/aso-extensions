@@ -1351,6 +1351,6 @@ checks found:
 | Late-init ignores checked (hold: ASO never late-initializes) | 6 |
 | List map keys checked | 2 (differ 2) |
 | Hand examples of our kinds | 287 |
-| ... run on the fake cloud (`TestUpjetExamplesOnFake`) | 86, of 80 kinds |
+| ... run on the fake cloud (`TestUpjetExamplesOnFake`) | 85, of 79 kinds |
 | Resources Upjet has and neither ASO nor we serve (`upjet-gaps.csv`) | 86 |
 <!-- upjet:end -->

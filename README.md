@@ -292,7 +292,7 @@ resource and whether its maintainers tested it); the Upjet facts and what
 they found are in [docs/coverage/README.md, "Upjet"](docs/coverage/README.md#upjet).
 
 <!-- upjet-summary:start -->
-263 of our 901 kinds have an Upjet resource (37 of them untested by Upjet's maintainers); 86 Upjet hand examples run on the fake cloud for 80 kinds; 82 of Upjet's references on our kinds are references here and 315 are the owner, 0 are strings here (0 kept on purpose); 86 resources Upjet has are served neither by ASO nor here ([`upjet-gaps.csv`](docs/coverage/upjet-gaps.csv)).
+263 of our 901 kinds have an Upjet resource (37 of them untested by Upjet's maintainers); 85 Upjet hand examples run on the fake cloud for 79 kinds; 82 of Upjet's references on our kinds are references here and 315 are the owner, 0 are strings here (0 kept on purpose); 86 resources Upjet has are served neither by ASO nor here ([`upjet-gaps.csv`](docs/coverage/upjet-gaps.csv)).
 <!-- upjet-summary:end -->
 
 ## Where it sits

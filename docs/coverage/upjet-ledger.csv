@@ -739,7 +739,7 @@ signalrservice.azure.hfl.dev/WebPubSubReplica,Microsoft.SignalRService/webPubSub
 signalrservice.azure.hfl.dev/WebPubSubReplicasSharedPrivateLinkResource,Microsoft.SignalRService/webPubSub/replicas/sharedPrivateLinkResources,conformance,,no Upjet resource,,,,,,,,
 signalrservice.azure.hfl.dev/WebPubSubSharedPrivateLinkResource,Microsoft.SignalRService/webPubSub/sharedPrivateLinkResources,conformance,azurerm_web_pubsub_shared_private_link_resource,false,0,0,0,0,0,0,0,n/a (no provider path)
 solutions.azure.hfl.dev/Application,Microsoft.Solutions/applications,conformance,,no Upjet resource,,,,,,,,
-solutions.azure.hfl.dev/ApplicationDefinition,Microsoft.Solutions/applicationDefinitions,conformance,azurerm_managed_application_definition,true,0,1,0,0,0,1,1,agrees
+solutions.azure.hfl.dev/ApplicationDefinition,Microsoft.Solutions/applicationDefinitions,conformance,azurerm_managed_application_definition,true,0,1,0,0,0,1,0,agrees
 solutions.azure.hfl.dev/JitRequest,Microsoft.Solutions/jitRequests,conformance,,no Upjet resource,,,,,,,,
 sql.azure.hfl.dev/InstancePool,Microsoft.Sql/instancePools,conformance,,no Upjet resource,,,,,,,,
 sql.azure.hfl.dev/ManagedInstancesAdministrator,Microsoft.Sql/managedInstances/administrators,conformance,,no Upjet resource,,,,,,,,
