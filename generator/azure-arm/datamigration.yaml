@@ -48,18 +48,6 @@ typeTransformers:
     because: a credential; not shown in the status
   - group: datamigration
     version: v20250630
-    name: MongoDbConnectionInfo_STATUS
-    property: Password
-    remove: true
-    because: a credential; not shown in the status
-  - group: datamigration
-    version: v20250630
-    name: MongoDbConnectionInfo_STATUS
-    property: ConnectionString
-    remove: true
-    because: a credential; not shown in the status
-  - group: datamigration
-    version: v20250630
     name: AzureActiveDirectoryApp_STATUS
     property: AppKey
     remove: true
@@ -97,11 +85,6 @@ groupModelConfiguration:
         $importSecretMode: required # the login's password
       ManagedInstanceResourceId:
         $referenceType: arm # the SQL managed instance
-    MongoDbConnectionInfo:
-      Password:
-        $importSecretMode: required # the login's password
-      ConnectionString:
-        $importSecretMode: required # may hold the login or a SAS token
     AzureActiveDirectoryApp:
       ApplicationId:
         $referenceType: simple # a Microsoft Entra application ID
