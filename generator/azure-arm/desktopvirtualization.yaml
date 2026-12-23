@@ -69,6 +69,18 @@ groupModelConfiguration:
     Workspaces_PrivateEndpointConnection:
       $exportAs: WorkspacesPrivateEndpointConnection
       $supportedFrom: v0.1.0
+    ApplicationGroup_Spec:
+      ManagedBy:
+        $referenceType: simple # the resource that manages this one, in Azure's own words; not one this object depends on
+    HostPool_Spec:
+      ManagedBy:
+        $referenceType: simple # the resource that manages this one, in Azure's own words; not one this object depends on
+    ScalingPlan_Spec:
+      ManagedBy:
+        $referenceType: simple # the resource that manages this one, in Azure's own words; not one this object depends on
+    Workspace_Spec:
+      ManagedBy:
+        $referenceType: simple # the resource that manages this one, in Azure's own words; not one this object depends on
     AppAttachPackageProperties:
       HostPoolReferences:
         $referenceType: arm # the host pools the package is assigned to

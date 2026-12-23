@@ -32,11 +32,6 @@ groupModelConfiguration:
     AzureMonitorWorkspaceIntegration:
       AzureMonitorWorkspaceResourceId:
         $referenceType: arm # an Azure Monitor workspace Grafana reads
-    IntegrationFabricProperties:
-      DataSourceResourceId:
-        $referenceType: arm # what the data source reads: a workspace, a Data Explorer cluster
-      TargetResourceId:
-        $referenceType: arm # the resource integrated with Grafana, such as an AKS cluster
     ManagedGrafanaProperties:
       ApiKey:
         $importSecretMode: never # Enabled or Disabled: whether API keys may be used, not a key
