@@ -88,14 +88,22 @@ groupModelConfiguration:
     Clusters_PrivateEndpoint:
       $exportAs: ClustersPrivateEndpoint
       $supportedFrom: v0.1.0
-    Streamingjobs_Input:
+    Input:
       $resourceEmbeddedInParent: Streamingjob # declared in the job (above)
-    Streamingjobs_Output:
+    Input_STATUS:
+      $resourceEmbeddedInParent: Streamingjob
+    Output:
       $resourceEmbeddedInParent: Streamingjob # declared in the job (above)
-    Streamingjobs_Function:
+    Output_STATUS:
+      $resourceEmbeddedInParent: Streamingjob
+    Function:
       $resourceEmbeddedInParent: Streamingjob # declared in the job (above)
-    Streamingjobs_Transformation:
+    Function_STATUS:
+      $resourceEmbeddedInParent: Streamingjob
+    Transformation:
       $resourceEmbeddedInParent: Streamingjob # declared in the job (above)
+    Transformation_STATUS:
+      $resourceEmbeddedInParent: Streamingjob
     AzureTableOutputDataSourceProperties:
       AccountKey:
         $importSecretMode: optional # a credential; not used with a managed identity
