@@ -119,6 +119,8 @@ imports:
   hybridcontainerservice: azure-arm/hybridcontainerservice.yaml
   azurearcdata: azure-arm/azurearcdata.yaml
   azureactivedirectory: azure-arm/azureactivedirectory.yaml
+  connectedvmwarevsphere: azure-arm/connectedvmwarevsphere.yaml
+  kubernetesruntime: azure-arm/kubernetesruntime.yaml
   scvmm: azure-arm/scvmm.yaml
   loadtestservice: azure-arm/loadtestservice.yaml
   notificationhubs: azure-arm/notificationhubs.yaml
