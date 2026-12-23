@@ -762,6 +762,14 @@ groupModelConfiguration:
       $resourceEmbeddedInParent: VirtualNetworkAppliances_Capability
     PLIPForwardersCapability_STATUS:
       $resourceEmbeddedInParent: VirtualNetworkAppliances_Capability
+  2026-09-01:
+    # The key a web page reports Real User Measurements to Traffic Manager with (f154).
+    TrafficManagerUserMetricsKey:
+      $exportAs: TrafficManagerUserMetricsKey
+      $supportedFrom: v0.1.0
+      $azureGeneratedSecrets:
+        - Key # made by Azure; a page sends it with its measurements
+
 typeTransformers:
   - group: network
     version: v20260901
@@ -885,10 +893,3 @@ typeTransformers:
     property: Id
     remove: true
     because: a child resource's own ARM ID (the spec's SubResource), which Azure sets; ASO's subnets and routes have none in their spec either
-  2026-09-01:
-    # The key a web page reports Real User Measurements to Traffic Manager with (f154).
-    TrafficManagerUserMetricsKey:
-      $exportAs: TrafficManagerUserMetricsKey
-      $supportedFrom: v0.1.0
-      $azureGeneratedSecrets:
-        - Key # made by Azure; a page sends it with its measurements
