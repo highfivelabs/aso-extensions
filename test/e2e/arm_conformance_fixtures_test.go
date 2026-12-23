@@ -1170,6 +1170,8 @@ func init() {
 	f["datamigration.azure.hfl.dev/ManagedInstancesDatabaseMigration"] = conformanceFixture{once: true}
 	f["datamigration.azure.hfl.dev/SqlVirtualMachinesDatabaseMigration"] = conformanceFixture{once: true}
 	f["datamigration.azure.hfl.dev/MongoDatabaseMigration"] = conformanceFixture{once: true}
+	// A build runs when it is made (f157).
+	f["app.azure.hfl.dev/BuildersBuild"] = conformanceFixture{once: true}
 	// Kinds whose ARM ID holds a name read from the spec, required for that
 	// (f144, generator/fixed-segments.txt).
 	inPath := func(names map[string]any) conformanceFixture {

@@ -29,3 +29,5 @@ Microsoft.ProviderHub/providerRegistrations/customRollouts
 Microsoft.ProviderHub/providerRegistrations/defaultRollouts
 # A database migration starts when it is made, and another PUT could start it again (docs/plan.md f155).
 Microsoft.DataMigration/databaseMigrations
+# A build runs when it is made, and another PUT could start it again (docs/plan.md f157).
+Microsoft.App/builders/builds
