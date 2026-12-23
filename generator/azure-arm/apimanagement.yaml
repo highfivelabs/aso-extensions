@@ -89,6 +89,18 @@ typeTransformers:
     property: LoginLink
     remove: true
     because: a link that signs a person in; not shown in the status
+  - group: apimanagement
+    version: v20240501
+    name: Service_Template_Name_Spec
+    target:
+      name: string
+    because: the resource's name; an enum of its own would import its own package
+  - group: apimanagement
+    version: v20240501
+    name: Service_Tenant_Name_Spec
+    target:
+      name: string
+    because: the resource's name; an enum of its own would import its own package
 groupModelConfiguration:
   2024-05-01:
     Service_Apis_Operation:
@@ -342,6 +354,57 @@ groupModelConfiguration:
     OpenidConnectProviderContractProperties:
       ClientSecret:
         $importSecretMode: required
+    # The developer portal's configuration, its sign-in, sign-up and delegation
+    # settings, its content types and items, the emails it sends, the issues of an
+    # API with their comments and files, and direct access to the management API
+    # (f147). Portal settings and tenant access have no DELETE: detach-on-delete.
+    Service_Template:
+      $exportAs: ServiceTemplate
+      $supportedFrom: v0.1.0
+    Service_Portalconfig:
+      $exportAs: ServicePortalconfig
+      $supportedFrom: v0.1.0
+    Service_Portalsettings_Delegation:
+      $exportAs: ServicePortalsettingsDelegation
+      $supportedFrom: v0.1.0
+    Service_Portalsettings_Signin:
+      $exportAs: ServicePortalsettingsSignin
+      $supportedFrom: v0.1.0
+    Service_Portalsettings_Signup:
+      $exportAs: ServicePortalsettingsSignup
+      $supportedFrom: v0.1.0
+    Service_Tenant:
+      $exportAs: ServiceTenant
+      $supportedFrom: v0.1.0
+    Service_ContentType:
+      $exportAs: ServiceContentType
+      $supportedFrom: v0.1.0
+    Service_ContentTypes_ContentItem:
+      $exportAs: ServiceContentTypesContentItem
+      $supportedFrom: v0.1.0
+    Service_Apis_Issue:
+      $exportAs: ServiceApisIssue
+      $supportedFrom: v0.1.0
+    Service_Apis_Issues_Comment:
+      $exportAs: ServiceApisIssuesComment
+      $supportedFrom: v0.1.0
+    Service_Apis_Issues_Attachment:
+      $exportAs: ServiceApisIssuesAttachment
+      $supportedFrom: v0.1.0
+    IssueContractProperties:
+      ApiId:
+        $referenceType: arm # the API (ASO's Api)
+      UserId:
+        $referenceType: arm # the user who raised it
+    IssueCommentContractProperties:
+      UserId:
+        $referenceType: arm # the user who wrote it
+    AccessInformationCreateParameterProperties:
+      PrincipalId:
+        $referenceType: simple # a user's own identifier
+    ContentTypeContractProperties:
+      Id:
+        $referenceType: simple # the content type's own identifier
   2026-11-01:
     Aigateway:
       $exportAs: AiGateway

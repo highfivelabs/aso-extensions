@@ -23,6 +23,13 @@ groupModelConfiguration:
     FlexibleServers_PrivateEndpointConnection:
       $exportAs: FlexibleServersPrivateEndpointConnection
       $supportedFrom: v0.1.0
+    # A migration into a flexible server (f147): it runs once started.
+    FlexibleServers_Migration:
+      $exportAs: FlexibleServersMigration
+      $supportedFrom: v0.1.0
+    MigrationProperties:
+      SourceDbServerResourceId:
+        $referenceType: simple # a resource ID, or address:port@user for a server outside Azure
   2022-11-08:
     ServerGroupsv2:
       $exportAs: ServerGroupsv2

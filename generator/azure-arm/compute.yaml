@@ -106,6 +106,10 @@ groupModelConfiguration:
     VirtualMachineRunCommandScriptSource:
       GalleryScriptReferenceId:
         $referenceType: arm # a gallery script version, our GalleriesScriptsVersion (autolabel wrote simple; reviewed)
+    # Reserved capacity with a fast interconnect (f147).
+    InterconnectBlock:
+      $exportAs: InterconnectBlock
+      $supportedFrom: v0.1.0
   2022-03-01:
     VirtualMachines_RunCommand:
       $exportAs: VirtualMachinesRunCommand

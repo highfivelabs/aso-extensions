@@ -215,3 +215,7 @@ groupModelConfiguration:
     ManagedEnvironments_DotNetComponent:
       $exportAs: ManagedEnvironmentsDotNetComponent
       $supportedFrom: v0.1.0
+    # How calls through a Dapr component are retried and timed out (f147).
+    ManagedEnvironments_DaprComponents_ResiliencyPolicy:
+      $exportAs: ManagedEnvironmentsDaprComponentsResiliencyPolicy
+      $supportedFrom: v0.1.0

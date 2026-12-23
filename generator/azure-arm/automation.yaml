@@ -150,6 +150,13 @@ groupModelConfiguration:
     AutomationAccounts_Python3Package:
       $exportAs: AutomationAccountsPython3Package
       $supportedFrom: v0.1.0
+    # Python 2 packages and compiled DSC node configurations (f147).
+    AutomationAccounts_Python2Package:
+      $exportAs: AutomationAccountsPython2Package
+      $supportedFrom: v0.1.0
+    AutomationAccounts_NodeConfiguration:
+      $exportAs: AutomationAccountsNodeConfiguration
+      $supportedFrom: v0.1.0
   2023-11-01:
     AutomationAccounts_PowerShell72Module:
       $exportAs: AutomationAccountsPowerShell72Module

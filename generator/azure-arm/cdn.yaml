@@ -19,3 +19,14 @@ groupModelConfiguration:
     CdnWebApplicationFirewallPolicy:
       $exportAs: CdnWebApplicationFirewallPolicy
       $supportedFrom: v0.1.0
+    # Code that runs at the edge for a Front Door profile, its versions and the filters
+    # that choose one (f147). A version's code is uploaded with a POST, which is no kind.
+    EdgeAction:
+      $exportAs: EdgeAction
+      $supportedFrom: v0.1.0
+    EdgeActions_Version:
+      $exportAs: EdgeActionsVersion
+      $supportedFrom: v0.1.0
+    EdgeActions_ExecutionFilter:
+      $exportAs: EdgeActionsExecutionFilter
+      $supportedFrom: v0.1.0
