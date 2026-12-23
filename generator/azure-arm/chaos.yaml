@@ -26,3 +26,9 @@ groupModelConfiguration:
     Targets_Capability:
       $exportAs: TargetsCapability
       $supportedFrom: v0.1.0
+    ChaosTargetListSelector:
+      Id:
+        $referenceType: simple # the selector's name in the experiment, which its actions give
+    ChaosTargetQuerySelector:
+      Id:
+        $referenceType: simple # the selector's name in the experiment, which its actions give

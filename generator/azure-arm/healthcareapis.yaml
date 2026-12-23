@@ -15,6 +15,27 @@ typeFilters:
   - action: prune
     group: healthcareapis
     because: every other version is left alone
+typeTransformers:
+  - group: healthcareapis
+    version: v20240331
+    name: Workspace_Spec;Workspaces_Dicomservice_Spec;Workspaces_Fhirservice_Spec;Workspaces_Iotconnector_Spec;Workspaces_Iotconnectors_Fhirdestination_Spec;Workspaces_PrivateEndpointConnection_Spec
+    property: SystemData
+    remove: true
+    because: set by Azure; should be marked readOnly
+  - group: healthcareapis
+    version: v20240331
+    name: Workspace_Spec;Workspaces_Dicomservice_Spec;Workspaces_Fhirservice_Spec;Workspaces_Iotconnector_Spec;Workspaces_Iotconnectors_Fhirdestination_Spec
+    property: Etag
+    remove: true
+    because: >-
+      it changes with every write, so one in a spec would fail the next PUT;
+      the status has it
+  - group: healthcareapis
+    version: v20240331
+    name: Workspace_Properties_Spec;DicomServiceProperties;FhirServiceProperties;IotConnectorProperties;IotFhirDestinationProperties;PrivateEndpointConnectionProperties
+    property: ProvisioningState
+    remove: true
+    because: set by Azure; should be marked readOnly
 groupModelConfiguration:
   2024-03-31:
     Workspace:

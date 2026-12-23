@@ -1019,6 +1019,19 @@ func init() {
 	for _, kind := range []string{"DevCentersCatalog", "ProjectsCatalog", "ProjectsPoolsSchedule"} {
 		f["devcenter.azure.hfl.dev/"+kind] = conformanceFixture{propertyTags: true}
 	}
+	// Chaos Studio: a selector is one of two shapes, so the smallest spec
+	// has neither; this is one shutdown of one machine (f105).
+	f["chaos.azure.hfl.dev/Experiment"] = conformanceFixture{spec: func(c *conformanceContext) map[string]any {
+		target := c.add(c.in("Microsoft.Compute/virtualMachines/vm") + "/providers/Microsoft.Chaos/targets/Microsoft-VirtualMachine")
+		return map[string]any{
+			"selectors": []any{map[string]any{"list": map[string]any{"type": "List", "id": "machines",
+				"targets": []any{map[string]any{"type": "ChaosTarget", "reference": armRef(target)}}}}},
+			"steps": []any{map[string]any{"name": "one", "branches": []any{map[string]any{"name": "one", "actions": []any{
+				map[string]any{"continuous": map[string]any{"type": "continuous", "name": "urn:csci:microsoft:virtualMachine:shutdown/1.0",
+					"duration": "PT10M", "selectorId": "machines", "parameters": []any{map[string]any{"key": "abruptShutdown", "value": "false"}}}},
+			}}}}},
+		}
+	}}
 	for k, v := range f {
 		conformanceFixtures[k] = v
 	}
