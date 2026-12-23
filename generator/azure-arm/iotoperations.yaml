@@ -90,11 +90,15 @@ groupModelConfiguration:
       SecretRef:
         $importSecretMode: never # the name of a secret in the cluster, not the secret
     DataflowEndpointAuthenticationUserAssignedManagedIdentity:
+      Scope:
+        $referenceType: simple # a token's scope, not an ARM ID
       ClientId:
         $referenceType: simple # a managed identity's client ID
       TenantId:
         $referenceType: simple # a Microsoft Entra tenant ID
     RegistryEndpointUserAssignedManagedIdentitySettings:
+      Scope:
+        $referenceType: simple # a token's scope, not an ARM ID
       ClientId:
         $referenceType: simple # a managed identity's client ID
       TenantId:
