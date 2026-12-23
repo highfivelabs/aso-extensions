@@ -12,7 +12,7 @@ typeFilters:
 typeTransformers:
   - group: features
     version: v20210701
-    name: SubscriptionFeatureRegistration_Properties_Spec
+    name: FeatureProviders_SubscriptionFeatureRegistration_Properties_Spec
     property: State
     remove: true
     because: set by Azure; should be marked readOnly
