@@ -142,3 +142,6 @@ groupModelConfiguration:
     VirtualMachineInstanceProperties_StorageProfile_OsDisk:
       Id:
         $referenceType: arm # our VirtualHardDisk
+    SshPublicKey:
+      KeyData:
+        $importSecretMode: never # a public key
