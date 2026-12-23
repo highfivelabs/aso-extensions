@@ -19,6 +19,18 @@ typeTransformers:
     property: SystemData
     remove: true
     because: set by Azure; should be marked readOnly
+  - group: servicefabric
+    version: v20210601
+    name: ApplicationTypeVersionResourceProperties_STATUS
+    property: AppPackageUrl
+    remove: true
+    because: the URL may carry a token
+  - group: servicefabric
+    version: v20210601
+    name: Cluster_Spec;Cluster_STATUS
+    property: AdditionalProperties
+    remove: true
+    because: made from the spec's empty allOf members; Azure has no such property
 groupModelConfiguration:
   2021-06-01:
     Cluster:
@@ -36,6 +48,9 @@ groupModelConfiguration:
     Clusters_Applications_Service:
       $exportAs: ClustersApplicationsService
       $supportedFrom: v0.1.0
+    ApplicationTypeVersionResourceProperties:
+      AppPackageUrl:
+        $importSecretMode: optional # a public URL, or one with a SAS token from a Secret
     AzureActiveDirectory:
       TenantId:
         $referenceType: simple # a Microsoft Entra tenant ID

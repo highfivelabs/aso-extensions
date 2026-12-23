@@ -43,6 +43,12 @@ typeTransformers:
     property: ProtectedSettings
     remove: true
     because: a credential; not shown in the status
+  - group: servicefabricmanagedclusters
+    version: v20260201
+    name: ApplicationTypeVersionResourceProperties_STATUS
+    property: AppPackageUrl
+    remove: true
+    because: the URL may carry a token
 groupModelConfiguration:
   2026-02-01:
     ManagedCluster:
@@ -71,6 +77,9 @@ groupModelConfiguration:
     VMSSExtensionProperties:
       ProtectedSettings:
         $importSecretMode: required # a node extension's credentials
+    ApplicationTypeVersionResourceProperties:
+      AppPackageUrl:
+        $importSecretMode: optional # a public URL, or one with a SAS token from a Secret
     ApplicationResourceProperties:
       Version:
         $referenceType: arm # the application type version it runs, by ARM ID (our ManagedClustersApplicationTypesVersion)
