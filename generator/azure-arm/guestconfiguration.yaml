@@ -1,0 +1,39 @@
+# Azure Machine Configuration (Microsoft.GuestConfiguration, 2024-04-05, the
+# newest stable version): the assignment of a configuration to a machine. Azure Service
+# Operator has none of it (docs/plan.md f115). 
+# An extension resource of a virtual machine, a scale set or an Azure Arc
+# machine.
+typeFilters:
+  - action: include
+    group: guestconfiguration
+    version: v20240405
+    because: the newest stable version
+  - action: prune
+    group: guestconfiguration
+    because: every other version is left alone
+typeTransformers:
+  - group: guestconfiguration
+    version: v20240405
+    name: GuestConfigurationNavigation_STATUS
+    property: ContentUri
+    remove: true
+    because: the URL may carry a token
+  - group: guestconfiguration
+    version: v20240405
+    name: GuestConfigurationNavigation_STATUS
+    property: ConfigurationProtectedParameter
+    remove: true
+    because: its values are credentials
+groupModelConfiguration:
+  2024-04-05:
+    GuestConfigurationAssignment:
+      $exportAs: GuestConfigurationAssignment
+      $supportedFrom: v0.1.0
+    ConfigurationParameter:
+      Value:
+        $importSecretMode: optional # a parameter's value; a protected one's from a Secret (both lists have this type)
+    GuestConfigurationNavigation:
+      ContentUri:
+        $importSecretMode: optional # a public URL, or one with a SAS token from a Secret
+      ContentManagedIdentity:
+        $referenceType: arm # the identity that reads the package

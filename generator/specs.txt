@@ -110,3 +110,13 @@ specification/domainservices
 specification/hybridkubernetes
 specification/imagebuilder
 specification/servicenetworking
+specification/azureactivedirectory
+specification/durabletask
+specification/extendedlocation
+specification/guestconfiguration
+specification/healthbot
+specification/healthdataaiservices
+specification/iotcentral
+specification/managedservices
+specification/resourceconnector
+specification/storageactions

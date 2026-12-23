@@ -1,0 +1,17 @@
+# Azure Arc resource bridge (Microsoft.ResourceConnector, 2022-10-27, the newest
+# stable version): the resource an appliance on premises is managed through. Azure Service
+# Operator has none of it (docs/plan.md f115). 
+# Owned by a resource group. Making it installs no appliance.
+typeFilters:
+  - action: include
+    group: resourceconnector
+    version: v20221027
+    because: the newest stable version
+  - action: prune
+    group: resourceconnector
+    because: every other version is left alone
+groupModelConfiguration:
+  2022-10-27:
+    Appliance:
+      $exportAs: Appliance
+      $supportedFrom: v0.1.0

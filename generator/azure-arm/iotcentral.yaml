@@ -1,0 +1,17 @@
+# Azure IoT Central (Microsoft.IoTCentral, 2021-06-01, the newest stable
+# version): applications. Azure Service
+# Operator has none of it (docs/plan.md f115). 
+# Owned by a resource group.
+typeFilters:
+  - action: include
+    group: iotcentral
+    version: v20210601
+    because: the newest stable version
+  - action: prune
+    group: iotcentral
+    because: every other version is left alone
+groupModelConfiguration:
+  2021-06-01:
+    IotApp:
+      $exportAs: IotApp
+      $supportedFrom: v0.1.0

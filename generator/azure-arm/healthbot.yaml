@@ -1,0 +1,22 @@
+# Azure AI Health Bot (Microsoft.HealthBot, 2025-11-01, the newest stable
+# version). Azure Service
+# Operator has none of it (docs/plan.md f115). 
+# Owned by a resource group.
+typeFilters:
+  - action: include
+    group: healthbot
+    version: v20251101
+    because: the newest stable version
+  - action: prune
+    group: healthbot
+    because: every other version is left alone
+groupModelConfiguration:
+  2025-11-01:
+    HealthBot:
+      $exportAs: HealthBot
+      $supportedFrom: v0.1.0
+    KeyVaultProperties:
+      UserIdentity:
+        $referenceType: arm # the identity that reads the key
+      KeyName:
+        $importSecretMode: never # the name of a Key Vault key

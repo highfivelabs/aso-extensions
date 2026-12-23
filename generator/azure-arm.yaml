@@ -98,6 +98,16 @@ imports:
   kubernetes: azure-arm/kubernetes.yaml
   servicenetworking: azure-arm/servicenetworking.yaml
   virtualmachineimages: azure-arm/virtualmachineimages.yaml
+  aadiam: azure-arm/aadiam.yaml
+  durabletask: azure-arm/durabletask.yaml
+  extendedlocation: azure-arm/extendedlocation.yaml
+  guestconfiguration: azure-arm/guestconfiguration.yaml
+  healthbot: azure-arm/healthbot.yaml
+  healthdataaiservices: azure-arm/healthdataaiservices.yaml
+  iotcentral: azure-arm/iotcentral.yaml
+  managedservices: azure-arm/managedservices.yaml
+  resourceconnector: azure-arm/resourceconnector.yaml
+  storageactions: azure-arm/storageactions.yaml
   loadtestservice: azure-arm/loadtestservice.yaml
   notificationhubs: azure-arm/notificationhubs.yaml
   datafactory: azure-arm/datafactory.yaml

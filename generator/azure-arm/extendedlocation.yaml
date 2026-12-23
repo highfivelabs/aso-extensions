@@ -1,0 +1,39 @@
+# Azure Arc custom locations (Microsoft.ExtendedLocation, 2021-08-15, the newest
+# stable version): a namespace of an Azure Arc-enabled cluster that Azure
+# resources are deployed to. Azure Service
+# Operator has none of it (docs/plan.md f115). 
+# Owned by a resource group.
+typeFilters:
+  - action: include
+    group: extendedlocation
+    version: v20210815
+    because: the newest stable version
+  - action: prune
+    group: extendedlocation
+    because: every other version is left alone
+typeTransformers:
+  - group: extendedlocation
+    version: v20210815
+    name: CustomLocationProperties
+    property: ProvisioningState
+    remove: true
+    because: set by Azure; should be marked readOnly
+  - group: extendedlocation
+    version: v20210815
+    name: CustomLocationProperties_Authentication_STATUS
+    property: Value
+    remove: true
+    because: a credential; not shown in the status
+groupModelConfiguration:
+  2021-08-15:
+    CustomLocation:
+      $exportAs: CustomLocation
+      $supportedFrom: v0.1.0
+    CustomLocationProperties:
+      ClusterExtensionIds:
+        $referenceType: arm # extensions on the cluster (ours or ASO's Extension)
+      HostResourceId:
+        $referenceType: arm # the Azure Arc-enabled cluster (our ConnectedCluster)
+    CustomLocationProperties_Authentication:
+      Value:
+        $importSecretMode: required # a kubeconfig

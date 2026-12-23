@@ -1,0 +1,40 @@
+# Microsoft Entra's Azure resources (microsoft.aadiam): where the tenant's
+# sign-in and audit logs go (2017-04-01, the only stable version), and private
+# links to Microsoft Entra with their endpoint connections (2020-03-01, the
+# newest). Azure Service
+# Operator has none of it (docs/plan.md f115). 
+# A diagnostic setting is on the tenant and has no owner; the rest are owned by
+# a resource group and our PrivateLinkForAzureAd.
+typeFilters:
+  - action: include
+    group: aadiam
+    version: v20170401
+    because: the newest stable version of its resources
+  - action: include
+    group: aadiam
+    version: v20200301
+    because: the newest stable version of its resources
+  - action: prune
+    group: aadiam
+    because: every other version is left alone
+groupModelConfiguration:
+  2017-04-01:
+    DiagnosticSetting:
+      $exportAs: DiagnosticSetting
+      $supportedFrom: v0.1.0
+    DiagnosticSettings:
+      StorageAccountId:
+        $referenceType: arm # the storage account the logs go to
+      ServiceBusRuleId:
+        $referenceType: arm # the Service Bus rule they go through
+      WorkspaceId:
+        $referenceType: arm # the Log Analytics workspace they go to
+      EventHubAuthorizationRuleId:
+        $referenceType: arm # the Event Hubs rule they go through
+  2020-03-01:
+    PrivateLinkForAzureAd:
+      $exportAs: PrivateLinkForAzureAd
+      $supportedFrom: v0.1.0
+    PrivateLinkForAzureAds_PrivateEndpointConnection:
+      $exportAs: PrivateLinkForAzureAdPrivateEndpointConnection
+      $supportedFrom: v0.1.0

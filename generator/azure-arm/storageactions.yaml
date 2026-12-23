@@ -1,0 +1,18 @@
+# Azure Storage Actions (Microsoft.StorageActions, 2026-03-01, the newest stable
+# version): storage tasks. Azure Service
+# Operator has none of it (docs/plan.md f115). 
+# Owned by a resource group. A task runs only where a storage account has an
+# assignment of it.
+typeFilters:
+  - action: include
+    group: storageactions
+    version: v20260301
+    because: the newest stable version
+  - action: prune
+    group: storageactions
+    because: every other version is left alone
+groupModelConfiguration:
+  2026-03-01:
+    StorageTask:
+      $exportAs: StorageTask
+      $supportedFrom: v0.1.0
