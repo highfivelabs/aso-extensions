@@ -69,3 +69,5 @@ specification/databricks
 specification/relay
 specification/dashboard
 specification/desktopvirtualization
+specification/devcenter
+specification/loadtestservice

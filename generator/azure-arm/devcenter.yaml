@@ -1,0 +1,84 @@
+# Dev Center (Microsoft.DevCenter, 2025-02-01, the newest stable version):
+# Microsoft Dev Box and Azure Deployment Environments. Azure Service Operator
+# has none of it: a dev center with its catalogs, dev box definitions,
+# environment types, galleries, attached networks and project policies; a
+# network connection; a project with its catalogs, environment types, pools
+# and their schedules (docs/plan.md f103, docs/coverage/foundation.md row
+# t21d). Owned by a resource group and our DevCenter, Project and
+# ProjectsPool.
+#
+# Not here: devcenters/encryptionSets (preview only), and catalogs' tasks,
+# image definitions and image builds (Azure reads them from the catalog;
+# none has a PUT).
+typeFilters:
+  - action: include
+    group: devcenter
+    version: v20250201
+    because: the newest stable version of Microsoft.DevCenter
+  - action: prune
+    group: devcenter
+    because: every other version is left alone
+groupModelConfiguration:
+  2025-02-01:
+    Devcenter:
+      $exportAs: DevCenter
+      $supportedFrom: v0.1.0
+    Devcenters_Attachednetwork:
+      $exportAs: DevCentersAttachedNetwork
+      $supportedFrom: v0.1.0
+    Devcenters_Catalog:
+      $exportAs: DevCentersCatalog
+      $supportedFrom: v0.1.0
+    Devcenters_Devboxdefinition:
+      $exportAs: DevCentersDevBoxDefinition
+      $supportedFrom: v0.1.0
+    Devcenters_EnvironmentType:
+      $exportAs: DevCentersEnvironmentType
+      $supportedFrom: v0.1.0
+    Devcenters_Gallery:
+      $exportAs: DevCentersGallery
+      $supportedFrom: v0.1.0
+    Devcenters_ProjectPolicy:
+      $exportAs: DevCentersProjectPolicy
+      $supportedFrom: v0.1.0
+    NetworkConnection:
+      $exportAs: NetworkConnection
+      $supportedFrom: v0.1.0
+    Project:
+      $exportAs: Project
+      $supportedFrom: v0.1.0
+    Projects_Catalog:
+      $exportAs: ProjectsCatalog
+      $supportedFrom: v0.1.0
+    Projects_EnvironmentType:
+      $exportAs: ProjectsEnvironmentType
+      $supportedFrom: v0.1.0
+    Projects_Pool:
+      $exportAs: ProjectsPool
+      $supportedFrom: v0.1.0
+    Projects_Pools_Schedule:
+      $exportAs: ProjectsPoolsSchedule
+      $supportedFrom: v0.1.0
+    AttachedNetworkConnectionProperties:
+      NetworkConnectionId:
+        $referenceType: arm # the network connection the dev center uses
+    GalleryProperties:
+      GalleryResourceId:
+        $referenceType: arm # an Azure Compute Gallery (ASO's Gallery)
+    GitCatalog:
+      SecretIdentifier:
+        $importSecretMode: never # the URI of a Key Vault secret, not the secret
+    ImageReference:
+      Id:
+        $referenceType: arm # an image of one of the dev center's galleries
+    NetworkProperties:
+      DomainPassword:
+        $importSecretMode: required # marked a password in the spec
+      SubnetId:
+        $referenceType: arm # the subnet dev boxes join
+    ProjectEnvironmentTypeProperties:
+      DeploymentTargetId:
+        $referenceType: arm # the subscription environments are made in, by ARM ID
+    ProjectProperties:
+      DevCenterId:
+        $referenceType: arm # the project's dev center

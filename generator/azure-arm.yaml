@@ -58,6 +58,8 @@ imports:
   relay: azure-arm/relay.yaml
   dashboard: azure-arm/dashboard.yaml
   desktopvirtualization: azure-arm/desktopvirtualization.yaml
+  devcenter: azure-arm/devcenter.yaml
+  loadtestservice: azure-arm/loadtestservice.yaml
   notificationhubs: azure-arm/notificationhubs.yaml
   datafactory: azure-arm/datafactory.yaml
   synapse: azure-arm/synapse.yaml
