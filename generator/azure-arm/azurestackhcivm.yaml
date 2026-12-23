@@ -124,3 +124,21 @@ groupModelConfiguration:
     VirtualMachineInstanceProperties_OsProfile:
       AdminPassword:
         $importSecretMode: required # the administrator's password
+    IPConfiguration_Properties_Subnet:
+      Id:
+        $referenceType: arm # our LogicalNetwork
+    SubnetPropertiesFormat_IpConfigurationReferences:
+      ID:
+        $referenceType: arm # an IP configuration's ARM ID
+    VirtualMachineInstanceProperties_NetworkProfile_NetworkInterfaces:
+      Id:
+        $referenceType: arm # our NetworkInterface
+    VirtualMachineInstanceProperties_StorageProfile_DataDisks:
+      Id:
+        $referenceType: arm # our VirtualHardDisk
+    VirtualMachineInstanceProperties_StorageProfile_ImageReference:
+      Id:
+        $referenceType: arm # our GalleryImage or MarketplaceGalleryImage
+    VirtualMachineInstanceProperties_StorageProfile_OsDisk:
+      Id:
+        $referenceType: arm # our VirtualHardDisk

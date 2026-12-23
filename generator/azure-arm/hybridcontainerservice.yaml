@@ -51,9 +51,6 @@ groupModelConfiguration:
     ExtendedLocation:
       Name:
         $referenceType: arm # the custom location (our CustomLocation)
-    VirtualNetwork_ExtendedLocation:
+    VirtualNetwork_ExtendedLocation_Spec:
       Name:
         $referenceType: arm # the custom location (our CustomLocation)
-    CloudProviderProfile_InfraNetworkProfile:
-      VnetSubnetIds:
-        $referenceType: arm # our azurestackhcivm LogicalNetwork
