@@ -1,0 +1,47 @@
+diff --git a/v2/tools/generator/internal/codegen/pipeline/convert_allof_and_oneof_to_objects.go b/v2/tools/generator/internal/codegen/pipeline/convert_allof_and_oneof_to_objects.go
+index 9ed5a4d..7d40b0c 100644
+--- a/v2/tools/generator/internal/codegen/pipeline/convert_allof_and_oneof_to_objects.go
++++ b/v2/tools/generator/internal/codegen/pipeline/convert_allof_and_oneof_to_objects.go
+@@ -267,7 +267,9 @@ func (s synthesizer) getOneOfName(t astmodel.Type, propIndex int) (propertyNames
+ 	switch concreteType := t.(type) {
+ 	case astmodel.InternalTypeName:
+ 
+-		if def, ok := s.lookupDefinition(concreteType); ok {
++		// Modified by High Five Labs: look at the original definition, not at one that merging has rewritten as an
++		// object, which has lost its discriminator value. Whether it is rewritten yet depends on the order of a map.
++		if def, ok := s.defs[concreteType]; ok {
+ 			// TypeName represents one of our definitions; if we can get a good name from the content
+ 			// (say, from a OneOf discriminator), we should use that
+ 			names, err := s.getOneOfName(def.Type(), propIndex)
+diff --git a/v2/tools/generator/internal/codegen/pipeline/convert_allof_and_oneof_to_objects_test.go b/v2/tools/generator/internal/codegen/pipeline/convert_allof_and_oneof_to_objects_test.go
+index d4a2e47..fec5fd2 100644
+--- a/v2/tools/generator/internal/codegen/pipeline/convert_allof_and_oneof_to_objects_test.go
++++ b/v2/tools/generator/internal/codegen/pipeline/convert_allof_and_oneof_to_objects_test.go
+@@ -600,6 +600,27 @@ func TestSynthesizerOneOfObject_GivenOneOfUsingDiscriminatorValues_ReturnsExpect
+ 	test.AssertPropertyExists(t, actual, "Minima")
+ }
+ 
++// Modified by High Five Labs: an option's name comes from its original definition. Merging may already have rewritten
++// the option as an object, which happens before or after the root is converted depending on the order of a map.
++func TestSynthesizerOneOfObject_WhenAnOptionWasAlreadyRewritten_KeepsTheDiscriminatorValueAsItsName(t *testing.T) {
++	t.Parallel()
++	g := NewGomegaWithT(t)
++
++	parent := createTestLeafOneOfDefinition("Parent", "", "Maxima", emptyObject, test.PostalAddress2021)
++	child := createTestLeafOneOfDefinition("Child", "", "Minima", emptyObject, test.KnownAsProperty)
++	person := createTestRootOneOfDefinition("Person", "Kind", parent.Name(), child.Name())
++
++	synth := makeSynth(parent, child, person)
++	synth.updatedDefs.Add(parent.WithType(test.CreateObjectType(test.PostalAddress2021)))
++
++	actual, err := synth.oneOfToObject(person.Type().(*astmodel.OneOfType))
++	g.Expect(err).ToNot(HaveOccurred())
++
++	test.AssertPropertyCount(t, actual, 2)
++	test.AssertPropertyExists(t, actual, "Maxima")
++	test.AssertPropertyExists(t, actual, "Minima")
++}
++
+ func createTestRootOneOfDefinition(
+ 	name string,
+ 	discriminatorProperty string,
