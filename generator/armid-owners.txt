@@ -14,3 +14,6 @@ Microsoft.Billing/billingAccounts/enrollmentAccounts/billingRoleAssignments
 # A database watcher is ASO's: read by name, it would need the manager to list and
 # watch another API group (f142).
 Microsoft.DatabaseWatcher/watchers/alertRuleResources
+# A database's vulnerability assessment is ASO's: read by name, it would need the
+# manager to list and watch another kind (f144).
+Microsoft.Sql/servers/databases/vulnerabilityAssessments/rules/baselines
