@@ -14,7 +14,7 @@ groupModelConfiguration:
     Organization:
       $exportAs: Organization
       $supportedFrom: v0.1.0
-    OfferDetails:
+    LiftrBaseOfferDetails:
       PublisherId:
         $referenceType: simple # of a marketplace offer
       OfferId:
@@ -23,9 +23,9 @@ groupModelConfiguration:
         $referenceType: simple # of a marketplace offer
       TermId:
         $referenceType: simple # of a marketplace offer
-    MarketplaceDetails:
+    LiftrBaseMarketplaceDetails:
       SubscriptionId:
         $referenceType: simple # the subscription the offer is bought from
-    SingleSignOnPropertiesV2:
+    LiftrBaseSingleSignOnPropertiesV2:
       EnterpriseAppId:
         $referenceType: simple # a Microsoft Entra application
