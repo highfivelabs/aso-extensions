@@ -18,6 +18,13 @@ typeFilters:
   - action: prune
     group: dbforpostgresql
     because: every other version is left alone
+typeTransformers:
+  - group: dbforpostgresql
+    version: v20250801
+    name: MigrationSecretParameters_STATUS
+    property: AdminCredentials
+    remove: true
+    because: a migration's administrator passwords are not shown in the status
 groupModelConfiguration:
   2025-08-01:
     FlexibleServers_PrivateEndpointConnection:
@@ -30,6 +37,14 @@ groupModelConfiguration:
     MigrationProperties:
       SourceDbServerResourceId:
         $referenceType: simple # a resource ID, or address:port@user for a server outside Azure
+    MigrationSecretParameters:
+      AdminCredentials:
+        $importSecretMode: never # an object; each password in it comes from a Secret
+    AdminCredentials:
+      SourceServerPassword:
+        $importSecretMode: required
+      TargetServerPassword:
+        $importSecretMode: required
   2022-11-08:
     ServerGroupsv2:
       $exportAs: ServerGroupsv2
