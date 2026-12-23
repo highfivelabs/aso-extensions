@@ -64,9 +64,12 @@ spec:
           readOnlyRootFilesystem: true
           capabilities:
             drop: ["ALL"]
+        # The manager watches every kind whose CRD is installed, and its memory
+        # grows with them: with all of them it peaked at 776 MiB just after its
+        # start (1,407 CRDs, measured 2026-12-23), and a limit of 512Mi had it killed five times in one run.
         resources:
           requests:
             cpu: 50m
-            memory: 128Mi
+            memory: 768Mi
           limits:
-            memory: 512Mi
+            memory: 2Gi
