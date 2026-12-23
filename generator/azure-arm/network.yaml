@@ -794,6 +794,11 @@ groupModelConfiguration:
     TopologyMaps_Site:
       $exportAs: TopologyMapsSite
       $supportedFrom: v0.1.0
+    # The one variant of a health policy, no resource of its own.
+    ProbeHealthPolicy:
+      $resourceEmbeddedInParent: PrivateTrafficManagerProfiles_HealthPolicy
+    ProbeHealthPolicy_STATUS:
+      $resourceEmbeddedInParent: PrivateTrafficManagerProfiles_HealthPolicy
 typeTransformers:
   - group: network
     version: v20260901
