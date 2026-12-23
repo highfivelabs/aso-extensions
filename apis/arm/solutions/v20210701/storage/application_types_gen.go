@@ -286,7 +286,6 @@ type ApplicationArtifact_STATUS struct {
 	Name        *string                `json:"name,omitempty"`
 	PropertyBag genruntime.PropertyBag `json:"$propertyBag,omitempty"`
 	Type        *string                `json:"type,omitempty"`
-	Uri         *string                `json:"uri,omitempty"`
 }
 
 // Storage version of v20210701.ApplicationAuthorization_STATUS

@@ -234,13 +234,11 @@ func ApplicationArtifact_STATUSGenerator() *rapid.Generator[ApplicationArtifact_
 
 	name := rapid.Ptr(rapid.SampledFrom([]ApplicationArtifactName_STATUS{ApplicationArtifactName_STATUS_Authorizations, ApplicationArtifactName_STATUS_CustomRoleDefinition, ApplicationArtifactName_STATUS_NotSpecified, ApplicationArtifactName_STATUS_ViewDefinition}), true)
 	typeVar := rapid.Ptr(rapid.SampledFrom([]ApplicationArtifactType_STATUS{ApplicationArtifactType_STATUS_Custom, ApplicationArtifactType_STATUS_NotSpecified, ApplicationArtifactType_STATUS_Template}), true)
-	uri := rapid.Ptr(rapid.String(), true)
 
 	applicationArtifact_STATUSGenerator = rapid.Custom(func(t *rapid.T) ApplicationArtifact_STATUS {
 		var result ApplicationArtifact_STATUS
 		result.Name = name.Draw(t, "Name")
 		result.Type = typeVar.Draw(t, "Type")
-		result.Uri = uri.Draw(t, "Uri")
 		return result
 	})
 

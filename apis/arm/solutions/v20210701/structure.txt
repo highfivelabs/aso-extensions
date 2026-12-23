@@ -58,17 +58,16 @@ Application: Resource
 │   └── Tags: map[string]string
 └── Status: Object (25 properties)
     ├── ApplicationDefinitionId: *string
-    ├── Artifacts: Object (3 properties)[]
+    ├── Artifacts: Object (2 properties)[]
     │   ├── Name: *Enum (4 values)
     │   │   ├── "Authorizations"
     │   │   ├── "CustomRoleDefinition"
     │   │   ├── "NotSpecified"
     │   │   └── "ViewDefinition"
-    │   ├── Type: *Enum (3 values)
-    │   │   ├── "Custom"
-    │   │   ├── "NotSpecified"
-    │   │   └── "Template"
-    │   └── Uri: *string
+    │   └── Type: *Enum (3 values)
+    │       ├── "Custom"
+    │       ├── "NotSpecified"
+    │       └── "Template"
     ├── Authorizations: Object (2 properties)[]
     │   ├── PrincipalId: *string
     │   └── RoleDefinitionId: *string
@@ -168,8 +167,8 @@ Application: Resource
 
 ApplicationDefinition: Resource
 ├── Owner: resources/vv20191001.ResourceGroup
-├── Spec: Object (22 properties)
-│   ├── Artifacts: Object (3 properties)[]
+├── Spec: Object (23 properties)
+│   ├── Artifacts: Object (4 properties)[]
 │   │   ├── Name: *Enum (4 values)
 │   │   │   ├── "ApplicationResourceTemplate"
 │   │   │   ├── "CreateUiDefinition"
@@ -179,7 +178,8 @@ ApplicationDefinition: Resource
 │   │   │   ├── "Custom"
 │   │   │   ├── "NotSpecified"
 │   │   │   └── "Template"
-│   │   └── Uri: *string
+│   │   ├── Uri: *string
+│   │   └── UriFromSecret: *genruntime.SecretReference
 │   ├── Authorizations: Object (2 properties)[]
 │   │   ├── PrincipalId: *string
 │   │   └── RoleDefinitionId: *string
@@ -211,13 +211,15 @@ ApplicationDefinition: Resource
 │   │       ├── "NotSpecified"
 │   │       └── "Unmanaged"
 │   ├── NotificationPolicy: *Object (1 property)
-│   │   └── NotificationEndpoints: Object (1 property)[]
-│   │       └── Uri: *string
+│   │   └── NotificationEndpoints: Object (2 properties)[]
+│   │       ├── Uri: *string
+│   │       └── UriFromSecret: *genruntime.SecretReference
 │   ├── OperatorSpec: *Object (2 properties)
 │   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
 │   │   └── SecretExpressions: *core.DestinationExpression[]
 │   ├── Owner: *genruntime.KnownResourceReference
 │   ├── PackageFileUri: *string
+│   ├── PackageFileUriFromSecret: *genruntime.SecretReference
 │   ├── Policies: Object (3 properties)[]
 │   │   ├── Name: *string
 │   │   ├── Parameters: *string
@@ -231,18 +233,17 @@ ApplicationDefinition: Resource
 │   │   └── Tier: *string
 │   ├── StorageAccountReference: *genruntime.ResourceReference
 │   └── Tags: map[string]string
-└── Status: Object (24 properties)
-    ├── Artifacts: Object (3 properties)[]
+└── Status: Object (22 properties)
+    ├── Artifacts: Object (2 properties)[]
     │   ├── Name: *Enum (4 values)
     │   │   ├── "ApplicationResourceTemplate"
     │   │   ├── "CreateUiDefinition"
     │   │   ├── "MainTemplateParameters"
     │   │   └── "NotSpecified"
-    │   ├── Type: *Enum (3 values)
-    │   │   ├── "Custom"
-    │   │   ├── "NotSpecified"
-    │   │   └── "Template"
-    │   └── Uri: *string
+    │   └── Type: *Enum (3 values)
+    │       ├── "Custom"
+    │       ├── "NotSpecified"
+    │       └── "Template"
     ├── Authorizations: Object (2 properties)[]
     │   ├── PrincipalId: *string
     │   └── RoleDefinitionId: *string
@@ -273,10 +274,6 @@ ApplicationDefinition: Resource
     │       ├── "NotSpecified"
     │       └── "Unmanaged"
     ├── Name: *string
-    ├── NotificationPolicy: *Object (1 property)
-    │   └── NotificationEndpoints: Object (1 property)[]
-    │       └── Uri: *string
-    ├── PackageFileUri: *string
     ├── Policies: Object (3 properties)[]
     │   ├── Name: *string
     │   ├── Parameters: *string

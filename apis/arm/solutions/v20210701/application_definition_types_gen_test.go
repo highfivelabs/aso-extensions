@@ -430,13 +430,11 @@ func ApplicationDefinitionArtifact_STATUSGenerator() *rapid.Generator[Applicatio
 
 	name := rapid.Ptr(rapid.SampledFrom([]ApplicationDefinitionArtifactName_STATUS{ApplicationDefinitionArtifactName_STATUS_ApplicationResourceTemplate, ApplicationDefinitionArtifactName_STATUS_CreateUiDefinition, ApplicationDefinitionArtifactName_STATUS_MainTemplateParameters, ApplicationDefinitionArtifactName_STATUS_NotSpecified}), true)
 	typeVar := rapid.Ptr(rapid.SampledFrom([]ApplicationArtifactType_STATUS{ApplicationArtifactType_STATUS_Custom, ApplicationArtifactType_STATUS_NotSpecified, ApplicationArtifactType_STATUS_Template}), true)
-	uri := rapid.Ptr(rapid.String(), true)
 
 	applicationDefinitionArtifact_STATUSGenerator = rapid.Custom(func(t *rapid.T) ApplicationDefinitionArtifact_STATUS {
 		var result ApplicationDefinitionArtifact_STATUS
 		result.Name = name.Draw(t, "Name")
 		result.Type = typeVar.Draw(t, "Type")
-		result.Uri = uri.Draw(t, "Uri")
 		return result
 	})
 
@@ -624,7 +622,6 @@ func ApplicationDefinition_STATUSGenerator() *rapid.Generator[ApplicationDefinit
 	lockLevel := rapid.Ptr(rapid.SampledFrom([]ApplicationLockLevel_STATUS{ApplicationLockLevel_STATUS_CanNotDelete, ApplicationLockLevel_STATUS_None, ApplicationLockLevel_STATUS_ReadOnly}), true)
 	lockingPolicy := rapid.Ptr(ApplicationPackageLockingPolicyDefinition_STATUSGenerator(), true)
 	managementPolicy := rapid.Ptr(ApplicationManagementPolicy_STATUSGenerator(), true)
-	notificationPolicy := rapid.Ptr(ApplicationNotificationPolicy_STATUSGenerator(), true)
 	policies := rapid.SliceOf(ApplicationPolicy_STATUSGenerator())
 	sku := rapid.Ptr(Sku_STATUSGenerator(), true)
 	systemData := rapid.Ptr(SystemData_STATUSGenerator(), true)
@@ -647,8 +644,6 @@ func ApplicationDefinition_STATUSGenerator() *rapid.Generator[ApplicationDefinit
 		result.ManagedBy = ptrString.Draw(t, "ManagedBy")
 		result.ManagementPolicy = managementPolicy.Draw(t, "ManagementPolicy")
 		result.Name = ptrString.Draw(t, "Name")
-		result.NotificationPolicy = notificationPolicy.Draw(t, "NotificationPolicy")
-		result.PackageFileUri = ptrString.Draw(t, "PackageFileUri")
 		result.Policies = policies.Draw(t, "Policies")
 		result.Sku = sku.Draw(t, "Sku")
 		result.StorageAccountId = ptrString.Draw(t, "StorageAccountId")
@@ -1263,101 +1258,6 @@ func ApplicationNotificationEndpointGenerator() *rapid.Generator[ApplicationNoti
 	return applicationNotificationEndpointGenerator
 }
 
-// Test_ApplicationNotificationEndpoint_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of ApplicationNotificationEndpoint_STATUS can be assigned to storage and back losslessly
-func Test_ApplicationNotificationEndpoint_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
-	t.Parallel()
-
-	if testing.Short() {
-		return
-	}
-
-	rapid.Check(t, func(t *rapid.T) {
-		subject := ApplicationNotificationEndpoint_STATUSGenerator().Draw(t, "subject")
-		// Copy subject to make sure assignment doesn't modify it
-		copied := subject.DeepCopy()
-
-		// Use AssignPropertiesTo() for the first stage of conversion
-		var other storage.ApplicationNotificationEndpoint_STATUS
-		err := copied.AssignProperties_To_ApplicationNotificationEndpoint_STATUS(&other)
-		if err != nil {
-			t.Fatal("AssignPropertiesTo: " + err.Error())
-		}
-
-		// Use AssignPropertiesFrom() to convert back to our original type
-		var actual ApplicationNotificationEndpoint_STATUS
-		err = actual.AssignProperties_From_ApplicationNotificationEndpoint_STATUS(&other)
-		if err != nil {
-			t.Fatal("AssignPropertiesFrom: " + err.Error())
-		}
-
-		// Check for a match
-		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-		if !match {
-			actualFmt := pretty.Sprint(actual)
-			subjectFmt := pretty.Sprint(subject)
-			result := diff.Diff(subjectFmt, actualFmt)
-			t.Error(result)
-		}
-	})
-}
-
-func Test_ApplicationNotificationEndpoint_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
-	t.Parallel()
-
-	if testing.Short() {
-		return
-	}
-
-	rapid.Check(t, RunJSONSerializationTestForApplicationNotificationEndpoint_STATUS)
-}
-
-// RunJSONSerializationTestForApplicationNotificationEndpoint_STATUS runs a test to see if a specific instance of ApplicationNotificationEndpoint_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForApplicationNotificationEndpoint_STATUS(t *rapid.T) {
-	subject := ApplicationNotificationEndpoint_STATUSGenerator().Draw(t, "subject")
-	// Serialize to JSON
-	bin, err := json.Marshal(subject)
-	if err != nil {
-		t.Fatal(err)
-	}
-
-	// Deserialize back into memory
-	var actual ApplicationNotificationEndpoint_STATUS
-	err = json.Unmarshal(bin, &actual)
-	if err != nil {
-		t.Fatal(err)
-	}
-
-	// Check for outcome
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		t.Error(result)
-	}
-}
-
-// Generator of ApplicationNotificationEndpoint_STATUS instances for property testing - lazily instantiated by
-// ApplicationNotificationEndpoint_STATUSGenerator()
-var applicationNotificationEndpoint_STATUSGenerator *rapid.Generator[ApplicationNotificationEndpoint_STATUS]
-
-// ApplicationNotificationEndpoint_STATUSGenerator returns a generator of ApplicationNotificationEndpoint_STATUS instances for property testing.
-func ApplicationNotificationEndpoint_STATUSGenerator() *rapid.Generator[ApplicationNotificationEndpoint_STATUS] {
-	if applicationNotificationEndpoint_STATUSGenerator != nil {
-		return applicationNotificationEndpoint_STATUSGenerator
-	}
-
-	uri := rapid.Ptr(rapid.String(), true)
-
-	applicationNotificationEndpoint_STATUSGenerator = rapid.Custom(func(t *rapid.T) ApplicationNotificationEndpoint_STATUS {
-		var result ApplicationNotificationEndpoint_STATUS
-		result.Uri = uri.Draw(t, "Uri")
-		return result
-	})
-
-	return applicationNotificationEndpoint_STATUSGenerator
-}
-
 // Test_ApplicationNotificationPolicy_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of ApplicationNotificationPolicy can be assigned to storage and back losslessly
 func Test_ApplicationNotificationPolicy_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
@@ -1451,101 +1351,6 @@ func ApplicationNotificationPolicyGenerator() *rapid.Generator[ApplicationNotifi
 	})
 
 	return applicationNotificationPolicyGenerator
-}
-
-// Test_ApplicationNotificationPolicy_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of ApplicationNotificationPolicy_STATUS can be assigned to storage and back losslessly
-func Test_ApplicationNotificationPolicy_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
-	t.Parallel()
-
-	if testing.Short() {
-		return
-	}
-
-	rapid.Check(t, func(t *rapid.T) {
-		subject := ApplicationNotificationPolicy_STATUSGenerator().Draw(t, "subject")
-		// Copy subject to make sure assignment doesn't modify it
-		copied := subject.DeepCopy()
-
-		// Use AssignPropertiesTo() for the first stage of conversion
-		var other storage.ApplicationNotificationPolicy_STATUS
-		err := copied.AssignProperties_To_ApplicationNotificationPolicy_STATUS(&other)
-		if err != nil {
-			t.Fatal("AssignPropertiesTo: " + err.Error())
-		}
-
-		// Use AssignPropertiesFrom() to convert back to our original type
-		var actual ApplicationNotificationPolicy_STATUS
-		err = actual.AssignProperties_From_ApplicationNotificationPolicy_STATUS(&other)
-		if err != nil {
-			t.Fatal("AssignPropertiesFrom: " + err.Error())
-		}
-
-		// Check for a match
-		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-		if !match {
-			actualFmt := pretty.Sprint(actual)
-			subjectFmt := pretty.Sprint(subject)
-			result := diff.Diff(subjectFmt, actualFmt)
-			t.Error(result)
-		}
-	})
-}
-
-func Test_ApplicationNotificationPolicy_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
-	t.Parallel()
-
-	if testing.Short() {
-		return
-	}
-
-	rapid.Check(t, RunJSONSerializationTestForApplicationNotificationPolicy_STATUS)
-}
-
-// RunJSONSerializationTestForApplicationNotificationPolicy_STATUS runs a test to see if a specific instance of ApplicationNotificationPolicy_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForApplicationNotificationPolicy_STATUS(t *rapid.T) {
-	subject := ApplicationNotificationPolicy_STATUSGenerator().Draw(t, "subject")
-	// Serialize to JSON
-	bin, err := json.Marshal(subject)
-	if err != nil {
-		t.Fatal(err)
-	}
-
-	// Deserialize back into memory
-	var actual ApplicationNotificationPolicy_STATUS
-	err = json.Unmarshal(bin, &actual)
-	if err != nil {
-		t.Fatal(err)
-	}
-
-	// Check for outcome
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		t.Error(result)
-	}
-}
-
-// Generator of ApplicationNotificationPolicy_STATUS instances for property testing - lazily instantiated by
-// ApplicationNotificationPolicy_STATUSGenerator()
-var applicationNotificationPolicy_STATUSGenerator *rapid.Generator[ApplicationNotificationPolicy_STATUS]
-
-// ApplicationNotificationPolicy_STATUSGenerator returns a generator of ApplicationNotificationPolicy_STATUS instances for property testing.
-func ApplicationNotificationPolicy_STATUSGenerator() *rapid.Generator[ApplicationNotificationPolicy_STATUS] {
-	if applicationNotificationPolicy_STATUSGenerator != nil {
-		return applicationNotificationPolicy_STATUSGenerator
-	}
-
-	notificationEndpoints := rapid.SliceOf(ApplicationNotificationEndpoint_STATUSGenerator())
-
-	applicationNotificationPolicy_STATUSGenerator = rapid.Custom(func(t *rapid.T) ApplicationNotificationPolicy_STATUS {
-		var result ApplicationNotificationPolicy_STATUS
-		result.NotificationEndpoints = notificationEndpoints.Draw(t, "NotificationEndpoints")
-		return result
-	})
-
-	return applicationNotificationPolicy_STATUSGenerator
 }
 
 // Test_ApplicationPackageLockingPolicyDefinition_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of ApplicationPackageLockingPolicyDefinition can be assigned to storage and back losslessly

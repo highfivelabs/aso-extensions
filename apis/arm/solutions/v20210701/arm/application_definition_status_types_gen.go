@@ -74,12 +74,6 @@ type ApplicationDefinitionProperties_STATUS struct {
 	// group.
 	ManagementPolicy *ApplicationManagementPolicy_STATUS `json:"managementPolicy,omitempty"`
 
-	// NotificationPolicy: The managed application notification policy.
-	NotificationPolicy *ApplicationNotificationPolicy_STATUS `json:"notificationPolicy,omitempty"`
-
-	// PackageFileUri: The managed application definition package file Uri. Use this element
-	PackageFileUri *string `json:"packageFileUri,omitempty"`
-
 	// Policies: The managed application provider policies.
 	Policies []ApplicationPolicy_STATUS `json:"policies,omitempty"`
 
@@ -148,9 +142,6 @@ type ApplicationDefinitionArtifact_STATUS struct {
 
 	// Type: The managed application definition artifact type.
 	Type *ApplicationArtifactType_STATUS `json:"type,omitempty"`
-
-	// Uri: The managed application definition artifact blob uri.
-	Uri *string `json:"uri,omitempty"`
 }
 
 // Managed application deployment policy.
@@ -179,12 +170,6 @@ var applicationLockLevel_STATUS_Values = map[string]ApplicationLockLevel_STATUS{
 type ApplicationManagementPolicy_STATUS struct {
 	// Mode: The managed application management mode.
 	Mode *ApplicationManagementMode_STATUS `json:"mode,omitempty"`
-}
-
-// Managed application notification policy.
-type ApplicationNotificationPolicy_STATUS struct {
-	// NotificationEndpoints: The managed application notification endpoint.
-	NotificationEndpoints []ApplicationNotificationEndpoint_STATUS `json:"notificationEndpoints,omitempty"`
 }
 
 // Managed application locking policy.
@@ -274,12 +259,6 @@ var applicationDefinitionArtifactName_STATUS_Values = map[string]ApplicationDefi
 	"createuidefinition":          ApplicationDefinitionArtifactName_STATUS_CreateUiDefinition,
 	"maintemplateparameters":      ApplicationDefinitionArtifactName_STATUS_MainTemplateParameters,
 	"notspecified":                ApplicationDefinitionArtifactName_STATUS_NotSpecified,
-}
-
-// Managed application notification endpoint.
-type ApplicationNotificationEndpoint_STATUS struct {
-	// Uri: The managed application notification endpoint uri.
-	Uri *string `json:"uri,omitempty"`
 }
 
 // The deployment mode.

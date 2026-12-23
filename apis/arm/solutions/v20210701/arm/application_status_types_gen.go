@@ -126,9 +126,6 @@ type ApplicationArtifact_STATUS struct {
 
 	// Type: The managed application artifact type.
 	Type *ApplicationArtifactType_STATUS `json:"type,omitempty"`
-
-	// Uri: The managed application artifact blob uri.
-	Uri *string `json:"uri,omitempty"`
 }
 
 // Managed application billing details definition.

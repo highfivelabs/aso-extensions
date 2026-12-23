@@ -86,7 +86,7 @@ type ApplicationDefinitionProperties struct {
 	NotificationPolicy *ApplicationNotificationPolicy `json:"notificationPolicy,omitempty"`
 
 	// PackageFileUri: The managed application definition package file Uri. Use this element
-	PackageFileUri *string `json:"packageFileUri,omitempty"`
+	PackageFileUri *string `json:"packageFileUri,omitempty" optionalSecretPair:"PackageFileUri"`
 
 	// Policies: The managed application provider policies.
 	Policies []ApplicationPolicy `json:"policies,omitempty"`
@@ -137,7 +137,7 @@ type ApplicationDefinitionArtifact struct {
 	Type *ApplicationArtifactType `json:"type,omitempty"`
 
 	// Uri: The managed application definition artifact blob uri.
-	Uri *string `json:"uri,omitempty"`
+	Uri *string `json:"uri,omitempty" optionalSecretPair:"Uri"`
 }
 
 // Managed application deployment policy.
@@ -252,7 +252,7 @@ var applicationManagementMode_Values = map[string]ApplicationManagementMode{
 // Managed application notification endpoint.
 type ApplicationNotificationEndpoint struct {
 	// Uri: The managed application notification endpoint uri.
-	Uri *string `json:"uri,omitempty"`
+	Uri *string `json:"uri,omitempty" optionalSecretPair:"Uri"`
 }
 
 // The deployment mode.

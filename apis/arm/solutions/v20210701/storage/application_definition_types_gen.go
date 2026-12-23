@@ -199,11 +199,12 @@ type ApplicationDefinition_Spec struct {
 	// Owner: The owner of the resource. The owner controls where the resource goes when it is deployed. The owner also
 	// controls the resources lifecycle. When the owner is deleted the resource will also be deleted. Owner is expected to be a
 	// reference to a resources.azure.com/ResourceGroup resource
-	Owner          *genruntime.KnownResourceReference `group:"resources.azure.com" json:"owner,omitempty" kind:"ResourceGroup"`
-	PackageFileUri *string                            `json:"packageFileUri,omitempty"`
-	Policies       []ApplicationPolicy                `json:"policies,omitempty"`
-	PropertyBag    genruntime.PropertyBag             `json:"$propertyBag,omitempty"`
-	Sku            *Sku                               `json:"sku,omitempty"`
+	Owner                    *genruntime.KnownResourceReference `group:"resources.azure.com" json:"owner,omitempty" kind:"ResourceGroup"`
+	PackageFileUri           *string                            `json:"packageFileUri,omitempty" optionalSecretPair:"PackageFileUri"`
+	PackageFileUriFromSecret *genruntime.SecretReference        `json:"packageFileUriFromSecret,omitempty" optionalSecretPair:"PackageFileUri"`
+	Policies                 []ApplicationPolicy                `json:"policies,omitempty"`
+	PropertyBag              genruntime.PropertyBag             `json:"$propertyBag,omitempty"`
+	Sku                      *Sku                               `json:"sku,omitempty"`
 
 	// StorageAccountReference: The storage account id for bring your own storage scenario.
 	StorageAccountReference *genruntime.ResourceReference `armReference:"StorageAccountId" json:"storageAccountReference,omitempty"`
@@ -249,8 +250,6 @@ type ApplicationDefinition_STATUS struct {
 	ManagedBy          *string                                           `json:"managedBy,omitempty"`
 	ManagementPolicy   *ApplicationManagementPolicy_STATUS               `json:"managementPolicy,omitempty"`
 	Name               *string                                           `json:"name,omitempty"`
-	NotificationPolicy *ApplicationNotificationPolicy_STATUS             `json:"notificationPolicy,omitempty"`
-	PackageFileUri     *string                                           `json:"packageFileUri,omitempty"`
 	Policies           []ApplicationPolicy_STATUS                        `json:"policies,omitempty"`
 	PropertyBag        genruntime.PropertyBag                            `json:"$propertyBag,omitempty"`
 	Sku                *Sku_STATUS                                       `json:"sku,omitempty"`
@@ -291,10 +290,11 @@ type ApplicationAuthorization struct {
 // Storage version of v20210701.ApplicationDefinitionArtifact
 // Application definition artifact.
 type ApplicationDefinitionArtifact struct {
-	Name        *string                `json:"name,omitempty"`
-	PropertyBag genruntime.PropertyBag `json:"$propertyBag,omitempty"`
-	Type        *string                `json:"type,omitempty"`
-	Uri         *string                `json:"uri,omitempty"`
+	Name          *string                     `json:"name,omitempty"`
+	PropertyBag   genruntime.PropertyBag      `json:"$propertyBag,omitempty"`
+	Type          *string                     `json:"type,omitempty"`
+	Uri           *string                     `json:"uri,omitempty" optionalSecretPair:"Uri"`
+	UriFromSecret *genruntime.SecretReference `json:"uriFromSecret,omitempty" optionalSecretPair:"Uri"`
 }
 
 // Storage version of v20210701.ApplicationDefinitionArtifact_STATUS
@@ -303,7 +303,6 @@ type ApplicationDefinitionArtifact_STATUS struct {
 	Name        *string                `json:"name,omitempty"`
 	PropertyBag genruntime.PropertyBag `json:"$propertyBag,omitempty"`
 	Type        *string                `json:"type,omitempty"`
-	Uri         *string                `json:"uri,omitempty"`
 }
 
 // Storage version of v20210701.ApplicationDefinitionOperatorSpec
@@ -349,13 +348,6 @@ type ApplicationNotificationPolicy struct {
 	PropertyBag           genruntime.PropertyBag            `json:"$propertyBag,omitempty"`
 }
 
-// Storage version of v20210701.ApplicationNotificationPolicy_STATUS
-// Managed application notification policy.
-type ApplicationNotificationPolicy_STATUS struct {
-	NotificationEndpoints []ApplicationNotificationEndpoint_STATUS `json:"notificationEndpoints,omitempty"`
-	PropertyBag           genruntime.PropertyBag                   `json:"$propertyBag,omitempty"`
-}
-
 // Storage version of v20210701.ApplicationPackageLockingPolicyDefinition
 // Managed application locking policy.
 type ApplicationPackageLockingPolicyDefinition struct {
@@ -395,15 +387,9 @@ type ApplicationPolicy_STATUS struct {
 // Storage version of v20210701.ApplicationNotificationEndpoint
 // Managed application notification endpoint.
 type ApplicationNotificationEndpoint struct {
-	PropertyBag genruntime.PropertyBag `json:"$propertyBag,omitempty"`
-	Uri         *string                `json:"uri,omitempty"`
-}
-
-// Storage version of v20210701.ApplicationNotificationEndpoint_STATUS
-// Managed application notification endpoint.
-type ApplicationNotificationEndpoint_STATUS struct {
-	PropertyBag genruntime.PropertyBag `json:"$propertyBag,omitempty"`
-	Uri         *string                `json:"uri,omitempty"`
+	PropertyBag   genruntime.PropertyBag      `json:"$propertyBag,omitempty"`
+	Uri           *string                     `json:"uri,omitempty" optionalSecretPair:"Uri"`
+	UriFromSecret *genruntime.SecretReference `json:"uriFromSecret,omitempty" optionalSecretPair:"Uri"`
 }
 
 func init() {

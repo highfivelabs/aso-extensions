@@ -85,10 +85,26 @@ spec:
                       description: 'Uri: The managed application definition artifact
                         blob uri.'
                       type: string
+                    uriFromSecret:
+                      description: 'UriFromSecret: The managed application definition
+                        artifact blob uri.'
+                      properties:
+                        key:
+                          description: Key is the key in the Kubernetes secret being
+                            referenced
+                          type: string
+                        name:
+                          description: |-
+                            Name is the name of the Kubernetes secret being referenced.
+                            The secret must be in the same namespace as the resource
+                          type: string
+                      required:
+                      - key
+                      - name
+                      type: object
                   required:
                   - name
                   - type
-                  - uri
                   type: object
                 type: array
               authorizations:
@@ -214,8 +230,23 @@ spec:
                           description: 'Uri: The managed application notification
                             endpoint uri.'
                           type: string
-                      required:
-                      - uri
+                        uriFromSecret:
+                          description: 'UriFromSecret: The managed application notification
+                            endpoint uri.'
+                          properties:
+                            key:
+                              description: Key is the key in the Kubernetes secret
+                                being referenced
+                              type: string
+                            name:
+                              description: |-
+                                Name is the name of the Kubernetes secret being referenced.
+                                The secret must be in the same namespace as the resource
+                              type: string
+                          required:
+                          - key
+                          - name
+                          type: object
                       type: object
                     type: array
                 required:
@@ -333,6 +364,22 @@ spec:
                 description: 'PackageFileUri: The managed application definition package
                   file Uri. Use this element'
                 type: string
+              packageFileUriFromSecret:
+                description: 'PackageFileUriFromSecret: The managed application definition
+                  package file Uri. Use this element'
+                properties:
+                  key:
+                    description: Key is the key in the Kubernetes secret being referenced
+                    type: string
+                  name:
+                    description: |-
+                      Name is the name of the Kubernetes secret being referenced.
+                      The secret must be in the same namespace as the resource
+                    type: string
+                required:
+                - key
+                - name
+                type: object
               policies:
                 description: 'Policies: The managed application provider policies.'
                 items:
@@ -438,10 +485,6 @@ spec:
                     type:
                       description: 'Type: The managed application definition artifact
                         type.'
-                      type: string
-                    uri:
-                      description: 'Uri: The managed application definition artifact
-                        blob uri.'
                       type: string
                   type: object
                 type: array
@@ -583,27 +626,6 @@ spec:
                 type: object
               name:
                 description: 'Name: Resource name'
-                type: string
-              notificationPolicy:
-                description: 'NotificationPolicy: The managed application notification
-                  policy.'
-                properties:
-                  notificationEndpoints:
-                    description: 'NotificationEndpoints: The managed application notification
-                      endpoint.'
-                    items:
-                      description: Managed application notification endpoint.
-                      properties:
-                        uri:
-                          description: 'Uri: The managed application notification
-                            endpoint uri.'
-                          type: string
-                      type: object
-                    type: array
-                type: object
-              packageFileUri:
-                description: 'PackageFileUri: The managed application definition package
-                  file Uri. Use this element'
                 type: string
               policies:
                 description: 'Policies: The managed application provider policies.'

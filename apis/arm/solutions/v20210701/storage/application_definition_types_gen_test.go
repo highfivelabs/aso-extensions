@@ -241,7 +241,6 @@ func ApplicationDefinitionArtifact_STATUSGenerator() *rapid.Generator[Applicatio
 		var result ApplicationDefinitionArtifact_STATUS
 		result.Name = ptrString.Draw(t, "Name")
 		result.Type = ptrString.Draw(t, "Type")
-		result.Uri = ptrString.Draw(t, "Uri")
 		return result
 	})
 
@@ -352,7 +351,6 @@ func ApplicationDefinition_STATUSGenerator() *rapid.Generator[ApplicationDefinit
 	isEnabled := rapid.Ptr(rapid.Bool(), true)
 	lockingPolicy := rapid.Ptr(ApplicationPackageLockingPolicyDefinition_STATUSGenerator(), true)
 	managementPolicy := rapid.Ptr(ApplicationManagementPolicy_STATUSGenerator(), true)
-	notificationPolicy := rapid.Ptr(ApplicationNotificationPolicy_STATUSGenerator(), true)
 	policies := rapid.SliceOf(ApplicationPolicy_STATUSGenerator())
 	sku := rapid.Ptr(Sku_STATUSGenerator(), true)
 	systemData := rapid.Ptr(SystemData_STATUSGenerator(), true)
@@ -375,8 +373,6 @@ func ApplicationDefinition_STATUSGenerator() *rapid.Generator[ApplicationDefinit
 		result.ManagedBy = ptrString.Draw(t, "ManagedBy")
 		result.ManagementPolicy = managementPolicy.Draw(t, "ManagementPolicy")
 		result.Name = ptrString.Draw(t, "Name")
-		result.NotificationPolicy = notificationPolicy.Draw(t, "NotificationPolicy")
-		result.PackageFileUri = ptrString.Draw(t, "PackageFileUri")
 		result.Policies = policies.Draw(t, "Policies")
 		result.Sku = sku.Draw(t, "Sku")
 		result.StorageAccountId = ptrString.Draw(t, "StorageAccountId")
@@ -763,63 +759,6 @@ func ApplicationNotificationEndpointGenerator() *rapid.Generator[ApplicationNoti
 	return applicationNotificationEndpointGenerator
 }
 
-func Test_ApplicationNotificationEndpoint_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
-	t.Parallel()
-
-	if testing.Short() {
-		return
-	}
-
-	rapid.Check(t, RunJSONSerializationTestForApplicationNotificationEndpoint_STATUS)
-}
-
-// RunJSONSerializationTestForApplicationNotificationEndpoint_STATUS runs a test to see if a specific instance of ApplicationNotificationEndpoint_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForApplicationNotificationEndpoint_STATUS(t *rapid.T) {
-	subject := ApplicationNotificationEndpoint_STATUSGenerator().Draw(t, "subject")
-	// Serialize to JSON
-	bin, err := json.Marshal(subject)
-	if err != nil {
-		t.Fatal(err)
-	}
-
-	// Deserialize back into memory
-	var actual ApplicationNotificationEndpoint_STATUS
-	err = json.Unmarshal(bin, &actual)
-	if err != nil {
-		t.Fatal(err)
-	}
-
-	// Check for outcome
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		t.Error(result)
-	}
-}
-
-// Generator of ApplicationNotificationEndpoint_STATUS instances for property testing - lazily instantiated by
-// ApplicationNotificationEndpoint_STATUSGenerator()
-var applicationNotificationEndpoint_STATUSGenerator *rapid.Generator[ApplicationNotificationEndpoint_STATUS]
-
-// ApplicationNotificationEndpoint_STATUSGenerator returns a generator of ApplicationNotificationEndpoint_STATUS instances for property testing.
-func ApplicationNotificationEndpoint_STATUSGenerator() *rapid.Generator[ApplicationNotificationEndpoint_STATUS] {
-	if applicationNotificationEndpoint_STATUSGenerator != nil {
-		return applicationNotificationEndpoint_STATUSGenerator
-	}
-
-	uri := rapid.Ptr(rapid.String(), true)
-
-	applicationNotificationEndpoint_STATUSGenerator = rapid.Custom(func(t *rapid.T) ApplicationNotificationEndpoint_STATUS {
-		var result ApplicationNotificationEndpoint_STATUS
-		result.Uri = uri.Draw(t, "Uri")
-		return result
-	})
-
-	return applicationNotificationEndpoint_STATUSGenerator
-}
-
 func Test_ApplicationNotificationPolicy_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
 	t.Parallel()
 
@@ -875,63 +814,6 @@ func ApplicationNotificationPolicyGenerator() *rapid.Generator[ApplicationNotifi
 	})
 
 	return applicationNotificationPolicyGenerator
-}
-
-func Test_ApplicationNotificationPolicy_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
-	t.Parallel()
-
-	if testing.Short() {
-		return
-	}
-
-	rapid.Check(t, RunJSONSerializationTestForApplicationNotificationPolicy_STATUS)
-}
-
-// RunJSONSerializationTestForApplicationNotificationPolicy_STATUS runs a test to see if a specific instance of ApplicationNotificationPolicy_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForApplicationNotificationPolicy_STATUS(t *rapid.T) {
-	subject := ApplicationNotificationPolicy_STATUSGenerator().Draw(t, "subject")
-	// Serialize to JSON
-	bin, err := json.Marshal(subject)
-	if err != nil {
-		t.Fatal(err)
-	}
-
-	// Deserialize back into memory
-	var actual ApplicationNotificationPolicy_STATUS
-	err = json.Unmarshal(bin, &actual)
-	if err != nil {
-		t.Fatal(err)
-	}
-
-	// Check for outcome
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		t.Error(result)
-	}
-}
-
-// Generator of ApplicationNotificationPolicy_STATUS instances for property testing - lazily instantiated by
-// ApplicationNotificationPolicy_STATUSGenerator()
-var applicationNotificationPolicy_STATUSGenerator *rapid.Generator[ApplicationNotificationPolicy_STATUS]
-
-// ApplicationNotificationPolicy_STATUSGenerator returns a generator of ApplicationNotificationPolicy_STATUS instances for property testing.
-func ApplicationNotificationPolicy_STATUSGenerator() *rapid.Generator[ApplicationNotificationPolicy_STATUS] {
-	if applicationNotificationPolicy_STATUSGenerator != nil {
-		return applicationNotificationPolicy_STATUSGenerator
-	}
-
-	notificationEndpoints := rapid.SliceOf(ApplicationNotificationEndpoint_STATUSGenerator())
-
-	applicationNotificationPolicy_STATUSGenerator = rapid.Custom(func(t *rapid.T) ApplicationNotificationPolicy_STATUS {
-		var result ApplicationNotificationPolicy_STATUS
-		result.NotificationEndpoints = notificationEndpoints.Draw(t, "NotificationEndpoints")
-		return result
-	})
-
-	return applicationNotificationPolicy_STATUSGenerator
 }
 
 func Test_ApplicationPackageLockingPolicyDefinition_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {

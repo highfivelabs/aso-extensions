@@ -123,7 +123,6 @@ func ApplicationArtifact_STATUSGenerator() *rapid.Generator[ApplicationArtifact_
 		var result ApplicationArtifact_STATUS
 		result.Name = ptrString.Draw(t, "Name")
 		result.Type = ptrString.Draw(t, "Type")
-		result.Uri = ptrString.Draw(t, "Uri")
 		return result
 	})
 

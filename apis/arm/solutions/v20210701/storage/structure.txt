@@ -55,11 +55,10 @@ Application: Resource
 │   └── Tags: map[string]string
 └── Status: Object (26 properties)
     ├── ApplicationDefinitionId: *string
-    ├── Artifacts: Object (4 properties)[]
+    ├── Artifacts: Object (3 properties)[]
     │   ├── Name: *string
     │   ├── PropertyBag: genruntime.PropertyBag
-    │   ├── Type: *string
-    │   └── Uri: *string
+    │   └── Type: *string
     ├── Authorizations: Object (3 properties)[]
     │   ├── PrincipalId: *string
     │   ├── PropertyBag: genruntime.PropertyBag
@@ -144,12 +143,13 @@ Application: Resource
 
 ApplicationDefinition: Resource
 ├── Owner: resources/vv20191001.ResourceGroup
-├── Spec: Object (24 properties)
-│   ├── Artifacts: Object (4 properties)[]
+├── Spec: Object (25 properties)
+│   ├── Artifacts: Object (5 properties)[]
 │   │   ├── Name: *string
 │   │   ├── PropertyBag: genruntime.PropertyBag
 │   │   ├── Type: *string
-│   │   └── Uri: *string
+│   │   ├── Uri: *string
+│   │   └── UriFromSecret: *genruntime.SecretReference
 │   ├── Authorizations: Object (3 properties)[]
 │   │   ├── PrincipalId: *string
 │   │   ├── PropertyBag: genruntime.PropertyBag
@@ -174,9 +174,10 @@ ApplicationDefinition: Resource
 │   │   ├── Mode: *string
 │   │   └── PropertyBag: genruntime.PropertyBag
 │   ├── NotificationPolicy: *Object (2 properties)
-│   │   ├── NotificationEndpoints: Object (2 properties)[]
+│   │   ├── NotificationEndpoints: Object (3 properties)[]
 │   │   │   ├── PropertyBag: genruntime.PropertyBag
-│   │   │   └── Uri: *string
+│   │   │   ├── Uri: *string
+│   │   │   └── UriFromSecret: *genruntime.SecretReference
 │   │   └── PropertyBag: genruntime.PropertyBag
 │   ├── OperatorSpec: *Object (3 properties)
 │   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
@@ -185,6 +186,7 @@ ApplicationDefinition: Resource
 │   ├── OriginalVersion: string
 │   ├── Owner: *genruntime.KnownResourceReference
 │   ├── PackageFileUri: *string
+│   ├── PackageFileUriFromSecret: *genruntime.SecretReference
 │   ├── Policies: Object (4 properties)[]
 │   │   ├── Name: *string
 │   │   ├── Parameters: *string
@@ -201,12 +203,11 @@ ApplicationDefinition: Resource
 │   │   └── Tier: *string
 │   ├── StorageAccountReference: *genruntime.ResourceReference
 │   └── Tags: map[string]string
-└── Status: Object (25 properties)
-    ├── Artifacts: Object (4 properties)[]
+└── Status: Object (23 properties)
+    ├── Artifacts: Object (3 properties)[]
     │   ├── Name: *string
     │   ├── PropertyBag: genruntime.PropertyBag
-    │   ├── Type: *string
-    │   └── Uri: *string
+    │   └── Type: *string
     ├── Authorizations: Object (3 properties)[]
     │   ├── PrincipalId: *string
     │   ├── PropertyBag: genruntime.PropertyBag
@@ -232,12 +233,6 @@ ApplicationDefinition: Resource
     │   ├── Mode: *string
     │   └── PropertyBag: genruntime.PropertyBag
     ├── Name: *string
-    ├── NotificationPolicy: *Object (2 properties)
-    │   ├── NotificationEndpoints: Object (2 properties)[]
-    │   │   ├── PropertyBag: genruntime.PropertyBag
-    │   │   └── Uri: *string
-    │   └── PropertyBag: genruntime.PropertyBag
-    ├── PackageFileUri: *string
     ├── Policies: Object (4 properties)[]
     │   ├── Name: *string
     │   ├── Parameters: *string

@@ -30,9 +30,7 @@
 | ApplicationManagementPolicy                      | v20210701 |
 | ApplicationManagementPolicy_STATUS               | v20210701 |
 | ApplicationNotificationEndpoint                  | v20210701 |
-| ApplicationNotificationEndpoint_STATUS           | v20210701 |
 | ApplicationNotificationPolicy                    | v20210701 |
-| ApplicationNotificationPolicy_STATUS             | v20210701 |
 | ApplicationPackageContact_STATUS                 | v20210701 |
 | ApplicationPackageLockingPolicyDefinition        | v20210701 |
 | ApplicationPackageLockingPolicyDefinition_STATUS | v20210701 |

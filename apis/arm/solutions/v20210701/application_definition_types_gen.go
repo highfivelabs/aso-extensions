@@ -317,7 +317,10 @@ type ApplicationDefinition_Spec struct {
 	Owner *genruntime.KnownResourceReference `group:"resources.azure.com" json:"owner,omitempty" kind:"ResourceGroup"`
 
 	// PackageFileUri: The managed application definition package file Uri. Use this element
-	PackageFileUri *string `json:"packageFileUri,omitempty"`
+	PackageFileUri *string `json:"packageFileUri,omitempty" optionalSecretPair:"PackageFileUri"`
+
+	// PackageFileUriFromSecret: The managed application definition package file Uri. Use this element
+	PackageFileUriFromSecret *genruntime.SecretReference `json:"packageFileUriFromSecret,omitempty" optionalSecretPair:"PackageFileUri"`
 
 	// Policies: The managed application provider policies.
 	Policies []ApplicationPolicy `json:"policies,omitempty"`
@@ -370,6 +373,7 @@ func (definition *ApplicationDefinition_Spec) ConvertToARM(resolved genruntime.C
 		definition.ManagementPolicy != nil ||
 		definition.NotificationPolicy != nil ||
 		definition.PackageFileUri != nil ||
+		definition.PackageFileUriFromSecret != nil ||
 		definition.Policies != nil ||
 		definition.StorageAccountReference != nil {
 		result.Properties = &arm.ApplicationDefinitionProperties{}
@@ -452,6 +456,14 @@ func (definition *ApplicationDefinition_Spec) ConvertToARM(resolved genruntime.C
 	}
 	if definition.PackageFileUri != nil {
 		packageFileUri := *definition.PackageFileUri
+		result.Properties.PackageFileUri = &packageFileUri
+	}
+	if definition.PackageFileUriFromSecret != nil {
+		packageFileUriSecret, err := resolved.ResolvedSecrets.Lookup(*definition.PackageFileUriFromSecret)
+		if err != nil {
+			return nil, eris.Wrap(err, "looking up secret for property PackageFileUri")
+		}
+		packageFileUri := packageFileUriSecret
 		result.Properties.PackageFileUri = &packageFileUri
 	}
 	for _, item := range definition.Policies {
@@ -675,6 +687,8 @@ func (definition *ApplicationDefinition_Spec) PopulateFromARM(owner genruntime.A
 			definition.PackageFileUri = &packageFileUri
 		}
 	}
+
+	// no assignment for property "PackageFileUriFromSecret"
 
 	// Set property "Policies":
 	// copying flattened property:
@@ -924,6 +938,14 @@ func (definition *ApplicationDefinition_Spec) AssignProperties_From_ApplicationD
 	// PackageFileUri
 	definition.PackageFileUri = genruntime.ClonePointerToString(source.PackageFileUri)
 
+	// PackageFileUriFromSecret
+	if source.PackageFileUriFromSecret != nil {
+		packageFileUriFromSecret := source.PackageFileUriFromSecret.Copy()
+		definition.PackageFileUriFromSecret = &packageFileUriFromSecret
+	} else {
+		definition.PackageFileUriFromSecret = nil
+	}
+
 	// Policies
 	if source.Policies != nil {
 		policyList := make([]ApplicationPolicy, len(source.Policies))
@@ -1131,6 +1153,14 @@ func (definition *ApplicationDefinition_Spec) AssignProperties_To_ApplicationDef
 	// PackageFileUri
 	destination.PackageFileUri = genruntime.ClonePointerToString(definition.PackageFileUri)
 
+	// PackageFileUriFromSecret
+	if definition.PackageFileUriFromSecret != nil {
+		packageFileUriFromSecret := definition.PackageFileUriFromSecret.Copy()
+		destination.PackageFileUriFromSecret = &packageFileUriFromSecret
+	} else {
+		destination.PackageFileUriFromSecret = nil
+	}
+
 	// Policies
 	if definition.Policies != nil {
 		policyList := make([]storage.ApplicationPolicy, len(definition.Policies))
@@ -1302,21 +1332,6 @@ func (definition *ApplicationDefinition_Spec) Initialize_From_ApplicationDefinit
 		definition.ManagementPolicy = nil
 	}
 
-	// NotificationPolicy
-	if source.NotificationPolicy != nil {
-		var notificationPolicy ApplicationNotificationPolicy
-		err := notificationPolicy.Initialize_From_ApplicationNotificationPolicy_STATUS(source.NotificationPolicy)
-		if err != nil {
-			return eris.Wrap(err, "calling Initialize_From_ApplicationNotificationPolicy_STATUS() to populate field NotificationPolicy")
-		}
-		definition.NotificationPolicy = &notificationPolicy
-	} else {
-		definition.NotificationPolicy = nil
-	}
-
-	// PackageFileUri
-	definition.PackageFileUri = genruntime.ClonePointerToString(source.PackageFileUri)
-
 	// Policies
 	if source.Policies != nil {
 		policyList := make([]ApplicationPolicy, len(source.Policies))
@@ -1423,12 +1438,6 @@ type ApplicationDefinition_STATUS struct {
 
 	// Name: Resource name
 	Name *string `json:"name,omitempty"`
-
-	// NotificationPolicy: The managed application notification policy.
-	NotificationPolicy *ApplicationNotificationPolicy_STATUS `json:"notificationPolicy,omitempty"`
-
-	// PackageFileUri: The managed application definition package file Uri. Use this element
-	PackageFileUri *string `json:"packageFileUri,omitempty"`
 
 	// Policies: The managed application provider policies.
 	Policies []ApplicationPolicy_STATUS `json:"policies,omitempty"`
@@ -1667,29 +1676,6 @@ func (definition *ApplicationDefinition_STATUS) PopulateFromARM(owner genruntime
 		definition.Name = &name
 	}
 
-	// Set property "NotificationPolicy":
-	// copying flattened property:
-	if typedInput.Properties != nil {
-		if typedInput.Properties.NotificationPolicy != nil {
-			var notificationPolicy1 ApplicationNotificationPolicy_STATUS
-			err := notificationPolicy1.PopulateFromARM(owner, *typedInput.Properties.NotificationPolicy)
-			if err != nil {
-				return err
-			}
-			notificationPolicy := notificationPolicy1
-			definition.NotificationPolicy = &notificationPolicy
-		}
-	}
-
-	// Set property "PackageFileUri":
-	// copying flattened property:
-	if typedInput.Properties != nil {
-		if typedInput.Properties.PackageFileUri != nil {
-			packageFileUri := *typedInput.Properties.PackageFileUri
-			definition.PackageFileUri = &packageFileUri
-		}
-	}
-
 	// Set property "Policies":
 	// copying flattened property:
 	if typedInput.Properties != nil {
@@ -1883,21 +1869,6 @@ func (definition *ApplicationDefinition_STATUS) AssignProperties_From_Applicatio
 	// Name
 	definition.Name = genruntime.ClonePointerToString(source.Name)
 
-	// NotificationPolicy
-	if source.NotificationPolicy != nil {
-		var notificationPolicy ApplicationNotificationPolicy_STATUS
-		err := notificationPolicy.AssignProperties_From_ApplicationNotificationPolicy_STATUS(source.NotificationPolicy)
-		if err != nil {
-			return eris.Wrap(err, "calling AssignProperties_From_ApplicationNotificationPolicy_STATUS() to populate field NotificationPolicy")
-		}
-		definition.NotificationPolicy = &notificationPolicy
-	} else {
-		definition.NotificationPolicy = nil
-	}
-
-	// PackageFileUri
-	definition.PackageFileUri = genruntime.ClonePointerToString(source.PackageFileUri)
-
 	// Policies
 	if source.Policies != nil {
 		policyList := make([]ApplicationPolicy_STATUS, len(source.Policies))
@@ -2083,21 +2054,6 @@ func (definition *ApplicationDefinition_STATUS) AssignProperties_To_ApplicationD
 	// Name
 	destination.Name = genruntime.ClonePointerToString(definition.Name)
 
-	// NotificationPolicy
-	if definition.NotificationPolicy != nil {
-		var notificationPolicy storage.ApplicationNotificationPolicy_STATUS
-		err := definition.NotificationPolicy.AssignProperties_To_ApplicationNotificationPolicy_STATUS(&notificationPolicy)
-		if err != nil {
-			return eris.Wrap(err, "calling AssignProperties_To_ApplicationNotificationPolicy_STATUS() to populate field NotificationPolicy")
-		}
-		destination.NotificationPolicy = &notificationPolicy
-	} else {
-		destination.NotificationPolicy = nil
-	}
-
-	// PackageFileUri
-	destination.PackageFileUri = genruntime.ClonePointerToString(definition.PackageFileUri)
-
 	// Policies
 	if definition.Policies != nil {
 		policyList := make([]storage.ApplicationPolicy_STATUS, len(definition.Policies))
@@ -2281,9 +2237,11 @@ type ApplicationDefinitionArtifact struct {
 	// Type: The managed application definition artifact type.
 	Type *ApplicationArtifactType `json:"type,omitempty"`
 
-	// +kubebuilder:validation:Required
 	// Uri: The managed application definition artifact blob uri.
-	Uri *string `json:"uri,omitempty"`
+	Uri *string `json:"uri,omitempty" optionalSecretPair:"Uri"`
+
+	// UriFromSecret: The managed application definition artifact blob uri.
+	UriFromSecret *genruntime.SecretReference `json:"uriFromSecret,omitempty" optionalSecretPair:"Uri"`
 }
 
 var _ genruntime.ARMTransformer = &ApplicationDefinitionArtifact{}
@@ -2314,6 +2272,14 @@ func (artifact *ApplicationDefinitionArtifact) ConvertToARM(resolved genruntime.
 	// Set property "Uri":
 	if artifact.Uri != nil {
 		uri := *artifact.Uri
+		result.Uri = &uri
+	}
+	if artifact.UriFromSecret != nil {
+		uriSecret, err := resolved.ResolvedSecrets.Lookup(*artifact.UriFromSecret)
+		if err != nil {
+			return nil, eris.Wrap(err, "looking up secret for property Uri")
+		}
+		uri := uriSecret
 		result.Uri = &uri
 	}
 	return result, nil
@@ -2353,6 +2319,8 @@ func (artifact *ApplicationDefinitionArtifact) PopulateFromARM(owner genruntime.
 		artifact.Uri = &uri
 	}
 
+	// no assignment for property "UriFromSecret"
+
 	// No error
 	return nil
 }
@@ -2381,6 +2349,14 @@ func (artifact *ApplicationDefinitionArtifact) AssignProperties_From_Application
 	// Uri
 	artifact.Uri = genruntime.ClonePointerToString(source.Uri)
 
+	// UriFromSecret
+	if source.UriFromSecret != nil {
+		uriFromSecret := source.UriFromSecret.Copy()
+		artifact.UriFromSecret = &uriFromSecret
+	} else {
+		artifact.UriFromSecret = nil
+	}
+
 	// No error
 	return nil
 }
@@ -2408,6 +2384,14 @@ func (artifact *ApplicationDefinitionArtifact) AssignProperties_To_ApplicationDe
 
 	// Uri
 	destination.Uri = genruntime.ClonePointerToString(artifact.Uri)
+
+	// UriFromSecret
+	if artifact.UriFromSecret != nil {
+		uriFromSecret := artifact.UriFromSecret.Copy()
+		destination.UriFromSecret = &uriFromSecret
+	} else {
+		destination.UriFromSecret = nil
+	}
 
 	// Update the property bag
 	if len(propertyBag) > 0 {
@@ -2439,9 +2423,6 @@ func (artifact *ApplicationDefinitionArtifact) Initialize_From_ApplicationDefini
 		artifact.Type = nil
 	}
 
-	// Uri
-	artifact.Uri = genruntime.ClonePointerToString(source.Uri)
-
 	// No error
 	return nil
 }
@@ -2453,9 +2434,6 @@ type ApplicationDefinitionArtifact_STATUS struct {
 
 	// Type: The managed application definition artifact type.
 	Type *ApplicationArtifactType_STATUS `json:"type,omitempty"`
-
-	// Uri: The managed application definition artifact blob uri.
-	Uri *string `json:"uri,omitempty"`
 }
 
 var _ genruntime.FromARMConverter = &ApplicationDefinitionArtifact_STATUS{}
@@ -2488,12 +2466,6 @@ func (artifact *ApplicationDefinitionArtifact_STATUS) PopulateFromARM(owner genr
 		artifact.Type = &typeVar
 	}
 
-	// Set property "Uri":
-	if typedInput.Uri != nil {
-		uri := *typedInput.Uri
-		artifact.Uri = &uri
-	}
-
 	// No error
 	return nil
 }
@@ -2519,9 +2491,6 @@ func (artifact *ApplicationDefinitionArtifact_STATUS) AssignProperties_From_Appl
 		artifact.Type = nil
 	}
 
-	// Uri
-	artifact.Uri = genruntime.ClonePointerToString(source.Uri)
-
 	// No error
 	return nil
 }
@@ -2546,9 +2515,6 @@ func (artifact *ApplicationDefinitionArtifact_STATUS) AssignProperties_To_Applic
 	} else {
 		destination.Type = nil
 	}
-
-	// Uri
-	destination.Uri = genruntime.ClonePointerToString(artifact.Uri)
 
 	// Update the property bag
 	if len(propertyBag) > 0 {
@@ -3151,118 +3117,6 @@ func (policy *ApplicationNotificationPolicy) AssignProperties_To_ApplicationNoti
 	return nil
 }
 
-// Initialize_From_ApplicationNotificationPolicy_STATUS populates our ApplicationNotificationPolicy from the provided source ApplicationNotificationPolicy_STATUS
-func (policy *ApplicationNotificationPolicy) Initialize_From_ApplicationNotificationPolicy_STATUS(source *ApplicationNotificationPolicy_STATUS) error {
-
-	// NotificationEndpoints
-	if source.NotificationEndpoints != nil {
-		notificationEndpointList := make([]ApplicationNotificationEndpoint, len(source.NotificationEndpoints))
-		for notificationEndpointIndex, notificationEndpointItem := range source.NotificationEndpoints {
-			var notificationEndpoint ApplicationNotificationEndpoint
-			err := notificationEndpoint.Initialize_From_ApplicationNotificationEndpoint_STATUS(&notificationEndpointItem)
-			if err != nil {
-				return eris.Wrap(err, "calling Initialize_From_ApplicationNotificationEndpoint_STATUS() to populate field NotificationEndpoints")
-			}
-			notificationEndpointList[notificationEndpointIndex] = notificationEndpoint
-		}
-		policy.NotificationEndpoints = notificationEndpointList
-	} else {
-		policy.NotificationEndpoints = nil
-	}
-
-	// No error
-	return nil
-}
-
-// Managed application notification policy.
-type ApplicationNotificationPolicy_STATUS struct {
-	// NotificationEndpoints: The managed application notification endpoint.
-	NotificationEndpoints []ApplicationNotificationEndpoint_STATUS `json:"notificationEndpoints,omitempty"`
-}
-
-var _ genruntime.FromARMConverter = &ApplicationNotificationPolicy_STATUS{}
-
-// NewEmptyARMValue returns an empty ARM value suitable for deserializing into
-func (policy *ApplicationNotificationPolicy_STATUS) NewEmptyARMValue() genruntime.ARMResourceStatus {
-	return &arm.ApplicationNotificationPolicy_STATUS{}
-}
-
-// PopulateFromARM populates a Kubernetes CRD object from an Azure ARM object
-func (policy *ApplicationNotificationPolicy_STATUS) PopulateFromARM(owner genruntime.ArbitraryOwnerReference, armInput interface{}) error {
-	typedInput, ok := armInput.(arm.ApplicationNotificationPolicy_STATUS)
-	if !ok {
-		return fmt.Errorf("unexpected type supplied for PopulateFromARM() function. Expected arm.ApplicationNotificationPolicy_STATUS, got %T", armInput)
-	}
-
-	// Set property "NotificationEndpoints":
-	for _, item := range typedInput.NotificationEndpoints {
-		var item1 ApplicationNotificationEndpoint_STATUS
-		err := item1.PopulateFromARM(owner, item)
-		if err != nil {
-			return err
-		}
-		policy.NotificationEndpoints = append(policy.NotificationEndpoints, item1)
-	}
-
-	// No error
-	return nil
-}
-
-// AssignProperties_From_ApplicationNotificationPolicy_STATUS populates our ApplicationNotificationPolicy_STATUS from the provided source ApplicationNotificationPolicy_STATUS
-func (policy *ApplicationNotificationPolicy_STATUS) AssignProperties_From_ApplicationNotificationPolicy_STATUS(source *storage.ApplicationNotificationPolicy_STATUS) error {
-
-	// NotificationEndpoints
-	if source.NotificationEndpoints != nil {
-		notificationEndpointList := make([]ApplicationNotificationEndpoint_STATUS, len(source.NotificationEndpoints))
-		for notificationEndpointIndex, notificationEndpointItem := range source.NotificationEndpoints {
-			var notificationEndpoint ApplicationNotificationEndpoint_STATUS
-			err := notificationEndpoint.AssignProperties_From_ApplicationNotificationEndpoint_STATUS(&notificationEndpointItem)
-			if err != nil {
-				return eris.Wrap(err, "calling AssignProperties_From_ApplicationNotificationEndpoint_STATUS() to populate field NotificationEndpoints")
-			}
-			notificationEndpointList[notificationEndpointIndex] = notificationEndpoint
-		}
-		policy.NotificationEndpoints = notificationEndpointList
-	} else {
-		policy.NotificationEndpoints = nil
-	}
-
-	// No error
-	return nil
-}
-
-// AssignProperties_To_ApplicationNotificationPolicy_STATUS populates the provided destination ApplicationNotificationPolicy_STATUS from our ApplicationNotificationPolicy_STATUS
-func (policy *ApplicationNotificationPolicy_STATUS) AssignProperties_To_ApplicationNotificationPolicy_STATUS(destination *storage.ApplicationNotificationPolicy_STATUS) error {
-	// Create a new property bag
-	propertyBag := genruntime.NewPropertyBag()
-
-	// NotificationEndpoints
-	if policy.NotificationEndpoints != nil {
-		notificationEndpointList := make([]storage.ApplicationNotificationEndpoint_STATUS, len(policy.NotificationEndpoints))
-		for notificationEndpointIndex, notificationEndpointItem := range policy.NotificationEndpoints {
-			var notificationEndpoint storage.ApplicationNotificationEndpoint_STATUS
-			err := notificationEndpointItem.AssignProperties_To_ApplicationNotificationEndpoint_STATUS(&notificationEndpoint)
-			if err != nil {
-				return eris.Wrap(err, "calling AssignProperties_To_ApplicationNotificationEndpoint_STATUS() to populate field NotificationEndpoints")
-			}
-			notificationEndpointList[notificationEndpointIndex] = notificationEndpoint
-		}
-		destination.NotificationEndpoints = notificationEndpointList
-	} else {
-		destination.NotificationEndpoints = nil
-	}
-
-	// Update the property bag
-	if len(propertyBag) > 0 {
-		destination.PropertyBag = propertyBag
-	} else {
-		destination.PropertyBag = nil
-	}
-
-	// No error
-	return nil
-}
-
 // Managed application locking policy.
 type ApplicationPackageLockingPolicyDefinition struct {
 	// AllowedActions: The deny assignment excluded actions.
@@ -3748,9 +3602,11 @@ var applicationManagementMode_Values = map[string]ApplicationManagementMode{
 
 // Managed application notification endpoint.
 type ApplicationNotificationEndpoint struct {
-	// +kubebuilder:validation:Required
 	// Uri: The managed application notification endpoint uri.
-	Uri *string `json:"uri,omitempty"`
+	Uri *string `json:"uri,omitempty" optionalSecretPair:"Uri"`
+
+	// UriFromSecret: The managed application notification endpoint uri.
+	UriFromSecret *genruntime.SecretReference `json:"uriFromSecret,omitempty" optionalSecretPair:"Uri"`
 }
 
 var _ genruntime.ARMTransformer = &ApplicationNotificationEndpoint{}
@@ -3765,6 +3621,14 @@ func (endpoint *ApplicationNotificationEndpoint) ConvertToARM(resolved genruntim
 	// Set property "Uri":
 	if endpoint.Uri != nil {
 		uri := *endpoint.Uri
+		result.Uri = &uri
+	}
+	if endpoint.UriFromSecret != nil {
+		uriSecret, err := resolved.ResolvedSecrets.Lookup(*endpoint.UriFromSecret)
+		if err != nil {
+			return nil, eris.Wrap(err, "looking up secret for property Uri")
+		}
+		uri := uriSecret
 		result.Uri = &uri
 	}
 	return result, nil
@@ -3788,6 +3652,8 @@ func (endpoint *ApplicationNotificationEndpoint) PopulateFromARM(owner genruntim
 		endpoint.Uri = &uri
 	}
 
+	// no assignment for property "UriFromSecret"
+
 	// No error
 	return nil
 }
@@ -3797,6 +3663,14 @@ func (endpoint *ApplicationNotificationEndpoint) AssignProperties_From_Applicati
 
 	// Uri
 	endpoint.Uri = genruntime.ClonePointerToString(source.Uri)
+
+	// UriFromSecret
+	if source.UriFromSecret != nil {
+		uriFromSecret := source.UriFromSecret.Copy()
+		endpoint.UriFromSecret = &uriFromSecret
+	} else {
+		endpoint.UriFromSecret = nil
+	}
 
 	// No error
 	return nil
@@ -3810,74 +3684,13 @@ func (endpoint *ApplicationNotificationEndpoint) AssignProperties_To_Application
 	// Uri
 	destination.Uri = genruntime.ClonePointerToString(endpoint.Uri)
 
-	// Update the property bag
-	if len(propertyBag) > 0 {
-		destination.PropertyBag = propertyBag
+	// UriFromSecret
+	if endpoint.UriFromSecret != nil {
+		uriFromSecret := endpoint.UriFromSecret.Copy()
+		destination.UriFromSecret = &uriFromSecret
 	} else {
-		destination.PropertyBag = nil
+		destination.UriFromSecret = nil
 	}
-
-	// No error
-	return nil
-}
-
-// Initialize_From_ApplicationNotificationEndpoint_STATUS populates our ApplicationNotificationEndpoint from the provided source ApplicationNotificationEndpoint_STATUS
-func (endpoint *ApplicationNotificationEndpoint) Initialize_From_ApplicationNotificationEndpoint_STATUS(source *ApplicationNotificationEndpoint_STATUS) error {
-
-	// Uri
-	endpoint.Uri = genruntime.ClonePointerToString(source.Uri)
-
-	// No error
-	return nil
-}
-
-// Managed application notification endpoint.
-type ApplicationNotificationEndpoint_STATUS struct {
-	// Uri: The managed application notification endpoint uri.
-	Uri *string `json:"uri,omitempty"`
-}
-
-var _ genruntime.FromARMConverter = &ApplicationNotificationEndpoint_STATUS{}
-
-// NewEmptyARMValue returns an empty ARM value suitable for deserializing into
-func (endpoint *ApplicationNotificationEndpoint_STATUS) NewEmptyARMValue() genruntime.ARMResourceStatus {
-	return &arm.ApplicationNotificationEndpoint_STATUS{}
-}
-
-// PopulateFromARM populates a Kubernetes CRD object from an Azure ARM object
-func (endpoint *ApplicationNotificationEndpoint_STATUS) PopulateFromARM(owner genruntime.ArbitraryOwnerReference, armInput interface{}) error {
-	typedInput, ok := armInput.(arm.ApplicationNotificationEndpoint_STATUS)
-	if !ok {
-		return fmt.Errorf("unexpected type supplied for PopulateFromARM() function. Expected arm.ApplicationNotificationEndpoint_STATUS, got %T", armInput)
-	}
-
-	// Set property "Uri":
-	if typedInput.Uri != nil {
-		uri := *typedInput.Uri
-		endpoint.Uri = &uri
-	}
-
-	// No error
-	return nil
-}
-
-// AssignProperties_From_ApplicationNotificationEndpoint_STATUS populates our ApplicationNotificationEndpoint_STATUS from the provided source ApplicationNotificationEndpoint_STATUS
-func (endpoint *ApplicationNotificationEndpoint_STATUS) AssignProperties_From_ApplicationNotificationEndpoint_STATUS(source *storage.ApplicationNotificationEndpoint_STATUS) error {
-
-	// Uri
-	endpoint.Uri = genruntime.ClonePointerToString(source.Uri)
-
-	// No error
-	return nil
-}
-
-// AssignProperties_To_ApplicationNotificationEndpoint_STATUS populates the provided destination ApplicationNotificationEndpoint_STATUS from our ApplicationNotificationEndpoint_STATUS
-func (endpoint *ApplicationNotificationEndpoint_STATUS) AssignProperties_To_ApplicationNotificationEndpoint_STATUS(destination *storage.ApplicationNotificationEndpoint_STATUS) error {
-	// Create a new property bag
-	propertyBag := genruntime.NewPropertyBag()
-
-	// Uri
-	destination.Uri = genruntime.ClonePointerToString(endpoint.Uri)
 
 	// Update the property bag
 	if len(propertyBag) > 0 {

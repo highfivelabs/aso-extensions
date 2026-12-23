@@ -1752,9 +1752,6 @@ type ApplicationArtifact_STATUS struct {
 
 	// Type: The managed application artifact type.
 	Type *ApplicationArtifactType_STATUS `json:"type,omitempty"`
-
-	// Uri: The managed application artifact blob uri.
-	Uri *string `json:"uri,omitempty"`
 }
 
 var _ genruntime.FromARMConverter = &ApplicationArtifact_STATUS{}
@@ -1787,12 +1784,6 @@ func (artifact *ApplicationArtifact_STATUS) PopulateFromARM(owner genruntime.Arb
 		artifact.Type = &typeVar
 	}
 
-	// Set property "Uri":
-	if typedInput.Uri != nil {
-		uri := *typedInput.Uri
-		artifact.Uri = &uri
-	}
-
 	// No error
 	return nil
 }
@@ -1818,9 +1809,6 @@ func (artifact *ApplicationArtifact_STATUS) AssignProperties_From_ApplicationArt
 		artifact.Type = nil
 	}
 
-	// Uri
-	artifact.Uri = genruntime.ClonePointerToString(source.Uri)
-
 	// No error
 	return nil
 }
@@ -1845,9 +1833,6 @@ func (artifact *ApplicationArtifact_STATUS) AssignProperties_To_ApplicationArtif
 	} else {
 		destination.Type = nil
 	}
-
-	// Uri
-	destination.Uri = genruntime.ClonePointerToString(artifact.Uri)
 
 	// Update the property bag
 	if len(propertyBag) > 0 {
