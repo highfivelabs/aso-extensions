@@ -1,0 +1,1768 @@
+---
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  annotations:
+    controller-gen.kubebuilder.io/version: v0.19.0
+  name: edgemachines.azurestackhci.azure.hfl.dev
+spec:
+  group: azurestackhci.azure.hfl.dev
+  names:
+    categories:
+    - azure
+    - azurestackhci
+    kind: EdgeMachine
+    listKind: EdgeMachineList
+    plural: edgemachines
+    singular: edgemachine
+  scope: Namespaced
+  versions:
+  - additionalPrinterColumns:
+    - jsonPath: .status.conditions[?(@.type=='Ready')].status
+      name: Ready
+      type: string
+    - jsonPath: .status.conditions[?(@.type=='Ready')].severity
+      name: Severity
+      type: string
+    - jsonPath: .status.conditions[?(@.type=='Ready')].reason
+      name: Reason
+      type: string
+    - jsonPath: .status.conditions[?(@.type=='Ready')].message
+      name: Message
+      type: string
+    name: v20261001
+    schema:
+      openAPIV3Schema:
+        description: |-
+          Generator information:
+          - Generated from: /azurestackhci/resource-manager/Microsoft.AzureStackHCI/StackHCI/stable/2026-10-01/hci.json
+          - ARM URI: /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureStackHCI/edgeMachines/{edgeMachineName}
+        properties:
+          apiVersion:
+            description: |-
+              APIVersion defines the versioned schema of this representation of an object.
+              Servers should convert recognized schemas to the latest internal value, and
+              may reject unrecognized values.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
+            type: string
+          kind:
+            description: |-
+              Kind is a string value representing the REST resource this object represents.
+              Servers may infer this from the endpoint the client submits requests to.
+              Cannot be updated.
+              In CamelCase.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
+            type: string
+          metadata:
+            type: object
+          spec:
+            properties:
+              azureName:
+                description: |-
+                  AzureName: The name of the resource in Azure. This is often the same as the name of the resource in Kubernetes but it
+                  doesn't have to be.
+                pattern: ^[a-zA-Z0-9-_]{3,63}$
+                type: string
+              identity:
+                description: 'Identity: The managed service identities assigned to
+                  this resource.'
+                properties:
+                  type:
+                    description: 'Type: Type of managed service identity (where both
+                      SystemAssigned and UserAssigned types are allowed).'
+                    enum:
+                    - None
+                    - SystemAssigned
+                    - SystemAssigned,UserAssigned
+                    - UserAssigned
+                    type: string
+                  userAssignedIdentities:
+                    description: |-
+                      UserAssignedIdentities: The set of user assigned identities associated with the resource. The userAssignedIdentities
+                      dictionary keys will be ARM resource ids in the form:
+                      '/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ManagedIdentity/userAssignedIdentities/{identityName}.
+                      The dictionary values can be empty objects ({}) in requests.
+                    items:
+                      description: Information about the user assigned identity for
+                        the resource
+                      properties:
+                        reference:
+                          description: ResourceReference represents a resource reference,
+                            either to a Kubernetes resource or directly to an Azure
+                            resource via ARMID
+                          properties:
+                            armId:
+                              description: |-
+                                ARMID is a string of the form /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}.
+                                The /resourcegroups/{resourceGroupName} bit is optional as some resources are scoped at the subscription level
+                                ARMID is mutually exclusive with Group, Kind, Namespace and Name.
+                              pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                              type: string
+                            group:
+                              description: Group is the Kubernetes group of the resource.
+                              type: string
+                            kind:
+                              description: Kind is the Kubernetes kind of the resource.
+                              type: string
+                            name:
+                              description: Name is the Kubernetes name of the resource.
+                              type: string
+                          type: object
+                      type: object
+                    type: array
+                required:
+                - type
+                type: object
+              location:
+                description: 'Location: The geo-location where the resource lives'
+                type: string
+              operatorSpec:
+                description: |-
+                  OperatorSpec: The specification for configuring operator behavior. This field is interpreted by the operator and not
+                  passed directly to Azure
+                properties:
+                  configMapExpressions:
+                    description: 'ConfigMapExpressions: configures where to place
+                      operator written dynamic ConfigMaps (created with CEL expressions).'
+                    items:
+                      description: |-
+                        DestinationExpression is a CEL expression and a destination to store the result in. The destination may
+                        be a secret or a configmap. The value of the expression is stored at the specified location in
+                        the destination.
+                      properties:
+                        annotations:
+                          additionalProperties:
+                            type: string
+                          description: Annotations is an optional set of annotations
+                            to apply to the destination resource.
+                          type: object
+                        key:
+                          description: |-
+                            Key is the key in the ConfigMap or Secret being written to. If the CEL expression in Value returns a string
+                            this is required to identify what key to write to. If the CEL expression in Value returns a map[string]string
+                            Key must not be set, instead the keys written will be determined dynamically based on the keys of the resulting
+                            map[string]string.
+                          type: string
+                        labels:
+                          additionalProperties:
+                            type: string
+                          description: Labels is an optional set of labels to apply
+                            to the destination resource.
+                          type: object
+                        name:
+                          description: |-
+                            Name is the name of the Kubernetes configmap or secret to write to.
+                            The configmap or secret will be created in the same namespace as the resource.
+                          type: string
+                        value:
+                          description: |-
+                            Value is a CEL expression. The CEL expression may return a string or a map[string]string. For more information
+                            on CEL in ASO see https://azure.github.io/azure-service-operator/guide/expressions/
+                          type: string
+                      required:
+                      - name
+                      - value
+                      type: object
+                    type: array
+                  secretExpressions:
+                    description: 'SecretExpressions: configures where to place operator
+                      written dynamic secrets (created with CEL expressions).'
+                    items:
+                      description: |-
+                        DestinationExpression is a CEL expression and a destination to store the result in. The destination may
+                        be a secret or a configmap. The value of the expression is stored at the specified location in
+                        the destination.
+                      properties:
+                        annotations:
+                          additionalProperties:
+                            type: string
+                          description: Annotations is an optional set of annotations
+                            to apply to the destination resource.
+                          type: object
+                        key:
+                          description: |-
+                            Key is the key in the ConfigMap or Secret being written to. If the CEL expression in Value returns a string
+                            this is required to identify what key to write to. If the CEL expression in Value returns a map[string]string
+                            Key must not be set, instead the keys written will be determined dynamically based on the keys of the resulting
+                            map[string]string.
+                          type: string
+                        labels:
+                          additionalProperties:
+                            type: string
+                          description: Labels is an optional set of labels to apply
+                            to the destination resource.
+                          type: object
+                        name:
+                          description: |-
+                            Name is the name of the Kubernetes configmap or secret to write to.
+                            The configmap or secret will be created in the same namespace as the resource.
+                          type: string
+                        value:
+                          description: |-
+                            Value is a CEL expression. The CEL expression may return a string or a map[string]string. For more information
+                            on CEL in ASO see https://azure.github.io/azure-service-operator/guide/expressions/
+                          type: string
+                      required:
+                      - name
+                      - value
+                      type: object
+                    type: array
+                type: object
+              owner:
+                description: |-
+                  Owner: The owner of the resource. The owner controls where the resource goes when it is deployed. The owner also
+                  controls the resources lifecycle. When the owner is deleted the resource will also be deleted. Owner is expected to be a
+                  reference to a resources.azure.com/ResourceGroup resource
+                properties:
+                  armId:
+                    pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                    type: string
+                  name:
+                    description: This is the name of the Kubernetes resource to reference.
+                    type: string
+                type: object
+                x-kubernetes-validations:
+                - message: set exactly one of name and armId
+                  rule: has(self.name) != has(self.armId)
+              properties:
+                description: 'Properties: The resource-specific properties for this
+                  resource.'
+                properties:
+                  arcGatewayResourceReference:
+                    description: 'ArcGatewayResourceReference: Link to Arc Gateway
+                      ARM resource Id'
+                    properties:
+                      armId:
+                        description: |-
+                          ARMID is a string of the form /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}.
+                          The /resourcegroups/{resourceGroupName} bit is optional as some resources are scoped at the subscription level
+                          ARMID is mutually exclusive with Group, Kind, Namespace and Name.
+                        pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                        type: string
+                      group:
+                        description: Group is the Kubernetes group of the resource.
+                        type: string
+                      kind:
+                        description: Kind is the Kubernetes kind of the resource.
+                        type: string
+                      name:
+                        description: Name is the Kubernetes name of the resource.
+                        type: string
+                    type: object
+                  arcMachineResourceGroupReference:
+                    description: 'ArcMachineResourceGroupReference: Optional property
+                      to create arc machine in custom resource group.'
+                    properties:
+                      armId:
+                        description: |-
+                          ARMID is a string of the form /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}.
+                          The /resourcegroups/{resourceGroupName} bit is optional as some resources are scoped at the subscription level
+                          ARMID is mutually exclusive with Group, Kind, Namespace and Name.
+                        pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                        type: string
+                      group:
+                        description: Group is the Kubernetes group of the resource.
+                        type: string
+                      kind:
+                        description: Kind is the Kubernetes kind of the resource.
+                        type: string
+                      name:
+                        description: Name is the Kubernetes name of the resource.
+                        type: string
+                    type: object
+                  arcMachineResourceReference:
+                    description: 'ArcMachineResourceReference: Arc machine instance
+                      resource id.'
+                    properties:
+                      armId:
+                        description: |-
+                          ARMID is a string of the form /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}.
+                          The /resourcegroups/{resourceGroupName} bit is optional as some resources are scoped at the subscription level
+                          ARMID is mutually exclusive with Group, Kind, Namespace and Name.
+                        pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                        type: string
+                      group:
+                        description: Group is the Kubernetes group of the resource.
+                        type: string
+                      kind:
+                        description: Kind is the Kubernetes kind of the resource.
+                        type: string
+                      name:
+                        description: Name is the Kubernetes name of the resource.
+                        type: string
+                    type: object
+                  edgeMachineKind:
+                    description: 'EdgeMachineKind: Edge Machine type.'
+                    enum:
+                    - Dedicated
+                    - Standard
+                    type: string
+                  ownershipVoucherDetails:
+                    description: 'OwnershipVoucherDetails: Ownership voucher details
+                      for provisioned machine.'
+                    properties:
+                      ownerKeyType:
+                        description: 'OwnerKeyType: Owner key type'
+                        enum:
+                        - MicrosoftManaged
+                        type: string
+                      ownershipVoucher:
+                        description: 'OwnershipVoucher: Ownership voucher in base64
+                          encoded format'
+                        properties:
+                          key:
+                            description: Key is the key in the Kubernetes secret being
+                              referenced
+                            type: string
+                          name:
+                            description: |-
+                              Name is the name of the Kubernetes secret being referenced.
+                              The secret must be in the same namespace as the resource
+                            type: string
+                        required:
+                        - key
+                        - name
+                        type: object
+                    required:
+                    - ownerKeyType
+                    - ownershipVoucher
+                    type: object
+                  provisioningDetails:
+                    description: 'ProvisioningDetails: Details for device provisioning.'
+                    properties:
+                      osProfile:
+                        description: 'OsProfile: Operating system profile.'
+                        properties:
+                          gpgPubKey:
+                            description: 'GpgPubKey: GPG Public Key used for package
+                              verification'
+                            type: string
+                          imageHash:
+                            description: 'ImageHash: Hash of the OS package downloaded'
+                            type: string
+                          operationType:
+                            description: 'OperationType: Operation sub type of OS
+                              Provisioning'
+                            enum:
+                            - Provision
+                            - ReImage
+                            - Reset
+                            - Update
+                            type: string
+                          osImageLocation:
+                            description: 'OsImageLocation: Location of the operating
+                              system image.'
+                            type: string
+                          osName:
+                            description: 'OsName: Name of the operating system.'
+                            type: string
+                          osType:
+                            description: 'OsType: Type of the operating system.'
+                            type: string
+                          osVersion:
+                            description: 'OsVersion: Version of the operating system.'
+                            type: string
+                          vsrVersion:
+                            description: 'VsrVersion: Validated Solution Recipe version
+                              to be used for the job'
+                            type: string
+                        type: object
+                      userDetails:
+                        description: 'UserDetails: User configuration.'
+                        items:
+                          description: User configuration.
+                          properties:
+                            secretLocation:
+                              description: 'SecretLocation: Location of the secret
+                                used for authentication.'
+                              type: string
+                            secretType:
+                              description: 'SecretType: Type of the secret used for
+                                authentication.'
+                              enum:
+                              - KeyVault
+                              - SshPubKey
+                              type: string
+                            sshPubKey:
+                              description: 'SshPubKey: SSH Public Key for the user.'
+                              items:
+                                type: string
+                              type: array
+                            userName:
+                              description: 'UserName: Name of the user.'
+                              type: string
+                          required:
+                          - secretType
+                          - userName
+                          type: object
+                        minItems: 1
+                        type: array
+                    required:
+                    - osProfile
+                    type: object
+                  siteDetails:
+                    description: 'SiteDetails: Service fetches common configuration
+                      from site.'
+                    properties:
+                      deviceConfiguration:
+                        description: 'DeviceConfiguration: Edge Device configuration
+                          received from site common configuration.'
+                        properties:
+                          hostName:
+                            description: 'HostName: Hostname of the device.'
+                            type: string
+                          network:
+                            description: 'Network: Network configuration.'
+                            properties:
+                              networkAdapters:
+                                description: 'NetworkAdapters: List of network adapters.'
+                                items:
+                                  description: Network adapter configuration.
+                                  properties:
+                                    adapterName:
+                                      description: 'AdapterName: Adapter Name.'
+                                      type: string
+                                    dnsAddressArray:
+                                      description: 'DnsAddressArray: Array of DNS
+                                        addresses.'
+                                      items:
+                                        type: string
+                                      type: array
+                                    gateway:
+                                      description: 'Gateway: Gateway id.'
+                                      type: string
+                                    ipAddress:
+                                      description: 'IpAddress: IP address.'
+                                      type: string
+                                    ipAddressRange:
+                                      description: 'IpAddressRange: IP address range.'
+                                      properties:
+                                        endIp:
+                                          description: 'EndIp: End IP address.'
+                                          type: string
+                                        startIp:
+                                          description: 'StartIp: Start IP address.'
+                                          type: string
+                                      required:
+                                      - endIp
+                                      - startIp
+                                      type: object
+                                    ipAssignmentType:
+                                      description: 'IpAssignmentType: Type of IP assignment.'
+                                      enum:
+                                      - Automatic
+                                      - Manual
+                                      type: string
+                                    macAddress:
+                                      description: 'MacAddress: MAC address.'
+                                      type: string
+                                    subnetMask:
+                                      description: 'SubnetMask: Subnet mask.'
+                                      type: string
+                                    vlanId:
+                                      description: 'VlanId: VLAN ID for the network
+                                        setup.'
+                                      type: string
+                                  required:
+                                  - ipAssignmentType
+                                  type: object
+                                type: array
+                            type: object
+                          storage:
+                            description: 'Storage: Storage configuration.'
+                            properties:
+                              partitionSize:
+                                description: 'PartitionSize: Partition size.'
+                                type: string
+                            type: object
+                          time:
+                            description: 'Time: Time configuration.'
+                            properties:
+                              primaryTimeServer:
+                                description: 'PrimaryTimeServer: Primary NTP server.'
+                                type: string
+                              secondaryTimeServer:
+                                description: 'SecondaryTimeServer: Secondary NTP server.'
+                                type: string
+                              timeZone:
+                                description: 'TimeZone: Time zone.'
+                                type: string
+                            type: object
+                          webProxy:
+                            description: 'WebProxy: Web proxy configuration.'
+                            properties:
+                              bypassList:
+                                description: 'BypassList: Bypass list for the web
+                                  proxy.'
+                                items:
+                                  pattern: ^[a-zA-Z][a-zA-Z0-9+-.]*:[^\s]*$
+                                  type: string
+                                type: array
+                              connectionUri:
+                                description: 'ConnectionUri: Connection URI of the
+                                  web proxy.'
+                                pattern: ^[a-zA-Z][a-zA-Z0-9+-.]*:[^\s]*$
+                                type: string
+                              connectionUriFromSecret:
+                                description: 'ConnectionUriFromSecret: Connection
+                                  URI of the web proxy.'
+                                properties:
+                                  key:
+                                    description: Key is the key in the Kubernetes
+                                      secret being referenced
+                                    type: string
+                                  name:
+                                    description: |-
+                                      Name is the name of the Kubernetes secret being referenced.
+                                      The secret must be in the same namespace as the resource
+                                    type: string
+                                required:
+                                - key
+                                - name
+                                type: object
+                              port:
+                                description: 'Port: Port of the web proxy.'
+                                pattern: ^[0-9]{0,5}$
+                                type: string
+                            type: object
+                        type: object
+                      siteResourceReference:
+                        description: 'SiteResourceReference: Site resource Id to be
+                          set during Edge Machine resource creation.'
+                        properties:
+                          armId:
+                            description: |-
+                              ARMID is a string of the form /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}.
+                              The /resourcegroups/{resourceGroupName} bit is optional as some resources are scoped at the subscription level
+                              ARMID is mutually exclusive with Group, Kind, Namespace and Name.
+                            pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                            type: string
+                          group:
+                            description: Group is the Kubernetes group of the resource.
+                            type: string
+                          kind:
+                            description: Kind is the Kubernetes kind of the resource.
+                            type: string
+                          name:
+                            description: Name is the Kubernetes name of the resource.
+                            type: string
+                        type: object
+                    required:
+                    - siteResourceReference
+                    type: object
+                type: object
+              tags:
+                additionalProperties:
+                  type: string
+                description: 'Tags: Resource tags.'
+                type: object
+            required:
+            - location
+            - owner
+            type: object
+          status:
+            description: EdgeMachine details.
+            properties:
+              conditions:
+                description: 'Conditions: The observed state of the resource'
+                items:
+                  description: Condition defines an extension to status (an observation)
+                    of a resource
+                  properties:
+                    lastTransitionTime:
+                      description: LastTransitionTime is the last time the condition
+                        transitioned from one status to another.
+                      format: date-time
+                      type: string
+                    message:
+                      description: Message is a human readable message indicating
+                        details about the transition. This field may be empty.
+                      type: string
+                    observedGeneration:
+                      description: |-
+                        ObservedGeneration is the .metadata.generation that the condition was set based upon. For instance, if
+                        .metadata.generation is currently 12, but the .status.condition[x].observedGeneration is 9, the condition is out of date
+                        with respect to the current state of the instance.
+                      format: int64
+                      type: integer
+                    reason:
+                      description: |-
+                        Reason for the condition's last transition.
+                        Reasons are upper CamelCase (PascalCase) with no spaces. A reason is always provided, this field will not be empty.
+                      type: string
+                    severity:
+                      description: |-
+                        Severity with which to treat failures of this type of condition.
+                        For conditions which have positive polarity (Status == True is their normal/healthy state), this will be omitted when Status == True
+                        For conditions which have negative polarity (Status == False is their normal/healthy state), this will be omitted when Status == False.
+                        This is omitted in all cases when Status == Unknown
+                      type: string
+                    status:
+                      description: Status of the condition, one of True, False, or
+                        Unknown.
+                      type: string
+                    type:
+                      description: Type of condition.
+                      type: string
+                  required:
+                  - lastTransitionTime
+                  - reason
+                  - status
+                  - type
+                  type: object
+                type: array
+              id:
+                description: |-
+                  Id: Fully qualified resource ID for the resource. E.g.
+                  "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}"
+                type: string
+              identity:
+                description: 'Identity: The managed service identities assigned to
+                  this resource.'
+                properties:
+                  principalId:
+                    description: |-
+                      PrincipalId: The service principal ID of the system assigned identity. This property will only be provided for a system
+                      assigned identity.
+                    type: string
+                  tenantId:
+                    description: |-
+                      TenantId: The tenant ID of the system assigned identity. This property will only be provided for a system assigned
+                      identity.
+                    type: string
+                  type:
+                    description: 'Type: Type of managed service identity (where both
+                      SystemAssigned and UserAssigned types are allowed).'
+                    type: string
+                  userAssignedIdentities:
+                    additionalProperties:
+                      description: User assigned identity properties
+                      properties:
+                        clientId:
+                          description: 'ClientId: The client ID of the assigned identity.'
+                          type: string
+                        principalId:
+                          description: 'PrincipalId: The principal ID of the assigned
+                            identity.'
+                          type: string
+                      type: object
+                    description: |-
+                      UserAssignedIdentities: The set of user assigned identities associated with the resource. The userAssignedIdentities
+                      dictionary keys will be ARM resource ids in the form:
+                      '/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ManagedIdentity/userAssignedIdentities/{identityName}.
+                      The dictionary values can be empty objects ({}) in requests.
+                    type: object
+                type: object
+              location:
+                description: 'Location: The geo-location where the resource lives'
+                type: string
+              name:
+                description: 'Name: The name of the resource'
+                type: string
+              properties:
+                description: 'Properties: The resource-specific properties for this
+                  resource.'
+                properties:
+                  arcGatewayResourceId:
+                    description: 'ArcGatewayResourceId: Link to Arc Gateway ARM resource
+                      Id'
+                    type: string
+                  arcMachineResourceGroupId:
+                    description: 'ArcMachineResourceGroupId: Optional property to
+                      create arc machine in custom resource group.'
+                    type: string
+                  arcMachineResourceId:
+                    description: 'ArcMachineResourceId: Arc machine instance resource
+                      id.'
+                    type: string
+                  claimedBy:
+                    description: 'ClaimedBy: Tracks the ID of the consuming resource,
+                      setting the machine as in-use.'
+                    type: string
+                  cloudId:
+                    description: 'CloudId: Unique, immutable resource id.'
+                    type: string
+                  connectivityStatus:
+                    description: 'ConnectivityStatus: machine connectivity status'
+                    type: string
+                  devicePoolResourceId:
+                    description: 'DevicePoolResourceId: A machine can only be assigned
+                      to single device pool'
+                    type: string
+                  edgeMachineKind:
+                    description: 'EdgeMachineKind: Edge Machine type.'
+                    type: string
+                  lastSyncTimestamp:
+                    description: 'LastSyncTimestamp: Last time data updated to service.'
+                    type: string
+                  lifecycleDetails:
+                    description: 'LifecycleDetails: Lifecycle details of the resource'
+                    properties:
+                      lifecycleStages:
+                        description: 'LifecycleStages: List of lifecycle stages for
+                          the edge machine.'
+                        items:
+                          description: Lifecycle stage details for a resource.
+                          properties:
+                            description:
+                              description: 'Description: Description of the stage.'
+                              type: string
+                            endTimeUtc:
+                              description: 'EndTimeUtc: End time of the stage.'
+                              type: string
+                            error:
+                              description: 'Error: Error details.'
+                              properties:
+                                additionalInfo:
+                                  description: 'AdditionalInfo: The error additional
+                                    info.'
+                                  items:
+                                    description: The resource management error additional
+                                      info.
+                                    properties:
+                                      info:
+                                        additionalProperties:
+                                          x-kubernetes-preserve-unknown-fields: true
+                                        description: 'Info: The additional info.'
+                                        type: object
+                                      type:
+                                        description: 'Type: The additional info type.'
+                                        type: string
+                                    type: object
+                                  type: array
+                                code:
+                                  description: 'Code: The error code.'
+                                  type: string
+                                details:
+                                  description: 'Details: The error details.'
+                                  items:
+                                    properties:
+                                      additionalInfo:
+                                        description: 'AdditionalInfo: The error additional
+                                          info.'
+                                        items:
+                                          description: The resource management error
+                                            additional info.
+                                          properties:
+                                            info:
+                                              additionalProperties:
+                                                x-kubernetes-preserve-unknown-fields: true
+                                              description: 'Info: The additional info.'
+                                              type: object
+                                            type:
+                                              description: 'Type: The additional info
+                                                type.'
+                                              type: string
+                                          type: object
+                                        type: array
+                                      code:
+                                        description: 'Code: The error code.'
+                                        type: string
+                                      message:
+                                        description: 'Message: The error message.'
+                                        type: string
+                                      target:
+                                        description: 'Target: The error target.'
+                                        type: string
+                                    type: object
+                                  type: array
+                                message:
+                                  description: 'Message: The error message.'
+                                  type: string
+                                target:
+                                  description: 'Target: The error target.'
+                                  type: string
+                              type: object
+                            lastUpdatedUtc:
+                              description: 'LastUpdatedUtc: Last time the stage was
+                                updated.'
+                              type: string
+                            name:
+                              description: 'Name: Name of the stage.'
+                              type: string
+                            startTimeUtc:
+                              description: 'StartTimeUtc: Start time of the stage.'
+                              type: string
+                            status:
+                              description: 'Status: Status of the stage.'
+                              type: string
+                          type: object
+                        type: array
+                      lifecycleStatus:
+                        description: 'LifecycleStatus: Overall lifecycle status of
+                          the edge machine.'
+                        properties:
+                          lastUpdatedUtc:
+                            description: 'LastUpdatedUtc: Last time the lifecycle
+                              status was updated.'
+                            type: string
+                          message:
+                            description: 'Message: Message to provide more details
+                              on lifecycle status, especially in case of failures.'
+                            type: string
+                          recommendedSteps:
+                            description: 'RecommendedSteps: Recommended steps to resolve
+                              failures.'
+                            items:
+                              type: string
+                            type: array
+                          stage:
+                            description: 'Stage: Depicts what is the current ongoing
+                              stage.'
+                            type: string
+                          status:
+                            description: 'Status: Overall lifecycle status of the
+                              edge machine.'
+                            type: string
+                        type: object
+                    type: object
+                  machineState:
+                    description: 'MachineState: OS configuration status details'
+                    type: string
+                  operationDetails:
+                    description: 'OperationDetails: operation status details for edge
+                      machine.'
+                    items:
+                      description: operation detail.
+                      properties:
+                        description:
+                          description: 'Description: operation description.'
+                          type: string
+                        error:
+                          description: 'Error: error details.'
+                          properties:
+                            additionalInfo:
+                              description: 'AdditionalInfo: The error additional info.'
+                              items:
+                                description: The resource management error additional
+                                  info.
+                                properties:
+                                  info:
+                                    additionalProperties:
+                                      x-kubernetes-preserve-unknown-fields: true
+                                    description: 'Info: The additional info.'
+                                    type: object
+                                  type:
+                                    description: 'Type: The additional info type.'
+                                    type: string
+                                type: object
+                              type: array
+                            code:
+                              description: 'Code: The error code.'
+                              type: string
+                            details:
+                              description: 'Details: The error details.'
+                              items:
+                                properties:
+                                  additionalInfo:
+                                    description: 'AdditionalInfo: The error additional
+                                      info.'
+                                    items:
+                                      description: The resource management error additional
+                                        info.
+                                      properties:
+                                        info:
+                                          additionalProperties:
+                                            x-kubernetes-preserve-unknown-fields: true
+                                          description: 'Info: The additional info.'
+                                          type: object
+                                        type:
+                                          description: 'Type: The additional info
+                                            type.'
+                                          type: string
+                                      type: object
+                                    type: array
+                                  code:
+                                    description: 'Code: The error code.'
+                                    type: string
+                                  message:
+                                    description: 'Message: The error message.'
+                                    type: string
+                                  target:
+                                    description: 'Target: The error target.'
+                                    type: string
+                                type: object
+                              type: array
+                            message:
+                              description: 'Message: The error message.'
+                              type: string
+                            target:
+                              description: 'Target: The error target.'
+                              type: string
+                          type: object
+                        id:
+                          description: 'Id: operation id.'
+                          type: string
+                        name:
+                          description: 'Name: operation name.'
+                          type: string
+                        resourceId:
+                          description: 'ResourceId: operation resource id.'
+                          type: string
+                        status:
+                          description: 'Status: operation status.'
+                          type: string
+                        type:
+                          description: 'Type: operation type.'
+                          type: string
+                      type: object
+                    type: array
+                  ownershipVoucherDetails:
+                    description: 'OwnershipVoucherDetails: Ownership voucher details
+                      for provisioned machine.'
+                    properties:
+                      ownerKeyType:
+                        description: 'OwnerKeyType: Owner key type'
+                        type: string
+                      validationDetails:
+                        description: 'ValidationDetails: Ownership Voucher Validation
+                          Details'
+                        properties:
+                          architecture:
+                            description: 'Architecture: CPU architecture of the device,
+                              for example amd64 or arm64.'
+                            type: string
+                          azureMachineId:
+                            description: 'AzureMachineId: Azure Machine Id of the
+                              Ownership voucher'
+                            type: string
+                          error:
+                            description: 'Error: Error details if the validation failed.'
+                            properties:
+                              additionalInfo:
+                                description: 'AdditionalInfo: The error additional
+                                  info.'
+                                items:
+                                  description: The resource management error additional
+                                    info.
+                                  properties:
+                                    info:
+                                      additionalProperties:
+                                        x-kubernetes-preserve-unknown-fields: true
+                                      description: 'Info: The additional info.'
+                                      type: object
+                                    type:
+                                      description: 'Type: The additional info type.'
+                                      type: string
+                                  type: object
+                                type: array
+                              code:
+                                description: 'Code: The error code.'
+                                type: string
+                              details:
+                                description: 'Details: The error details.'
+                                items:
+                                  properties:
+                                    additionalInfo:
+                                      description: 'AdditionalInfo: The error additional
+                                        info.'
+                                      items:
+                                        description: The resource management error
+                                          additional info.
+                                        properties:
+                                          info:
+                                            additionalProperties:
+                                              x-kubernetes-preserve-unknown-fields: true
+                                            description: 'Info: The additional info.'
+                                            type: object
+                                          type:
+                                            description: 'Type: The additional info
+                                              type.'
+                                            type: string
+                                        type: object
+                                      type: array
+                                    code:
+                                      description: 'Code: The error code.'
+                                      type: string
+                                    message:
+                                      description: 'Message: The error message.'
+                                      type: string
+                                    target:
+                                      description: 'Target: The error target.'
+                                      type: string
+                                  type: object
+                                type: array
+                              message:
+                                description: 'Message: The error message.'
+                                type: string
+                              target:
+                                description: 'Target: The error target.'
+                                type: string
+                            type: object
+                          id:
+                            description: 'Id: FDO guid of the Ownership Voucher.'
+                            type: string
+                          manufacturer:
+                            description: 'Manufacturer: Name of the manufacturer.'
+                            type: string
+                          modelName:
+                            description: 'ModelName: Name of the model.'
+                            type: string
+                          serialNumber:
+                            description: 'SerialNumber: Serial number of the device.'
+                            type: string
+                          validationStatus:
+                            description: 'ValidationStatus: The ownership voucher
+                              validation status.'
+                            type: string
+                          version:
+                            description: 'Version: Version of the Ownership Voucher
+                              format'
+                            type: string
+                        type: object
+                    type: object
+                  provisioningDetails:
+                    description: 'ProvisioningDetails: Details for device provisioning.'
+                    properties:
+                      osProfile:
+                        description: 'OsProfile: Operating system profile.'
+                        properties:
+                          gpgPubKey:
+                            description: 'GpgPubKey: GPG Public Key used for package
+                              verification'
+                            type: string
+                          imageHash:
+                            description: 'ImageHash: Hash of the OS package downloaded'
+                            type: string
+                          operationType:
+                            description: 'OperationType: Operation sub type of OS
+                              Provisioning'
+                            type: string
+                          osImageLocation:
+                            description: 'OsImageLocation: Location of the operating
+                              system image.'
+                            type: string
+                          osName:
+                            description: 'OsName: Name of the operating system.'
+                            type: string
+                          osType:
+                            description: 'OsType: Type of the operating system.'
+                            type: string
+                          osVersion:
+                            description: 'OsVersion: Version of the operating system.'
+                            type: string
+                          vsrVersion:
+                            description: 'VsrVersion: Validated Solution Recipe version
+                              to be used for the job'
+                            type: string
+                        type: object
+                      userDetails:
+                        description: 'UserDetails: User configuration.'
+                        items:
+                          description: User configuration.
+                          properties:
+                            secretLocation:
+                              description: 'SecretLocation: Location of the secret
+                                used for authentication.'
+                              type: string
+                            secretType:
+                              description: 'SecretType: Type of the secret used for
+                                authentication.'
+                              type: string
+                            sshPubKey:
+                              description: 'SshPubKey: SSH Public Key for the user.'
+                              items:
+                                type: string
+                              type: array
+                            userName:
+                              description: 'UserName: Name of the user.'
+                              type: string
+                          type: object
+                        type: array
+                    type: object
+                  provisioningState:
+                    description: 'ProvisioningState: The provisioning state of a resource.'
+                    type: string
+                  reportedProperties:
+                    description: 'ReportedProperties: Reported properties for edge
+                      machine.'
+                    properties:
+                      extensionProfile:
+                        description: 'ExtensionProfile: Extension details for edge
+                          machine.'
+                        properties:
+                          extensions:
+                            description: 'Extensions: List of Arc extensions installed
+                              on edge device.'
+                            items:
+                              description: Arc extension installed on edge device.
+                              properties:
+                                errorDetails:
+                                  description: 'ErrorDetails: Error details while
+                                    installing Arc extension.'
+                                  items:
+                                    description: details of validation failure
+                                    properties:
+                                      exception:
+                                        description: 'Exception: Exception details
+                                          while installing extension.'
+                                        type: string
+                                    type: object
+                                  type: array
+                                extensionName:
+                                  description: 'ExtensionName: Arc extension name
+                                    installed on edge device.'
+                                  type: string
+                                extensionResourceId:
+                                  description: 'ExtensionResourceId: Arc Extension
+                                    Azure resource id.'
+                                  type: string
+                                managedBy:
+                                  description: 'ManagedBy: Indicates whether the extension
+                                    is managed by the user or by Azure.'
+                                  type: string
+                                state:
+                                  description: 'State: Arc extension state from arc
+                                    machine extension.'
+                                  type: string
+                                typeHandlerVersion:
+                                  description: 'TypeHandlerVersion: Extension version
+                                    installed.'
+                                  type: string
+                              type: object
+                            type: array
+                        type: object
+                      hardwareProfile:
+                        description: 'HardwareProfile: Hardware related information
+                          for edge machine.'
+                        properties:
+                          architecture:
+                            description: 'Architecture: CPU architecture of the machine,
+                              for example amd64 or arm64.'
+                            type: string
+                          cpuCores:
+                            description: 'CpuCores: Number of cpu cores in the machine'
+                            type: integer
+                          cpuSockets:
+                            description: 'CpuSockets: Number of cpu sockets in the
+                              machine'
+                            type: integer
+                          manufacturer:
+                            description: 'Manufacturer: manufacturer info of the machine'
+                            type: string
+                          memoryCapacityInGb:
+                            description: 'MemoryCapacityInGb: Memory capacity of the
+                              machine'
+                            type: integer
+                          model:
+                            description: 'Model: Model info of the machine'
+                            type: string
+                          processorType:
+                            description: 'ProcessorType: Process type of the machine'
+                            type: string
+                          serialNumber:
+                            description: 'SerialNumber: Serial number of the machine'
+                            type: string
+                        type: object
+                      lastUpdated:
+                        description: 'LastUpdated: Last time data reported.'
+                        type: string
+                      networkProfile:
+                        description: 'NetworkProfile: Network details for edge machine.'
+                        properties:
+                          hostNetwork:
+                            description: 'HostNetwork: HostNetwork configuration reported
+                              for the edge machine.'
+                            properties:
+                              enableStorageAutoIp:
+                                description: |-
+                                  EnableStorageAutoIp: Optional parameter required only for 3 Nodes Switchless deployments. This allows users to specify
+                                  IPs and Mask for Storage NICs when Network ATC is not assigning the IPs for storage automatically.
+                                type: boolean
+                              intents:
+                                description: |-
+                                  Intents: The network intents assigned to the network reference pattern used for the deployment. Each intent will define
+                                  its own name, traffic type, adapter names, and overrides as recommended by your OEM.
+                                items:
+                                  description: The network intent reported for the
+                                    edge machine.
+                                  properties:
+                                    adapterPropertyOverrides:
+                                      description: 'AdapterPropertyOverrides: Set
+                                        Adapter PropertyOverrides for cluster.'
+                                      properties:
+                                        jumboPacket:
+                                          description: |-
+                                            JumboPacket: This parameter should only be modified based on your OEM guidance. Do not modify this parameter without OEM
+                                            validation.
+                                          type: string
+                                        networkDirect:
+                                          description: |-
+                                            NetworkDirect: This parameter should only be modified based on your OEM guidance. Do not modify this parameter without
+                                            OEM validation.
+                                          type: string
+                                        networkDirectTechnology:
+                                          description: |-
+                                            NetworkDirectTechnology: This parameter should only be modified based on your OEM guidance. Do not modify this parameter
+                                            without OEM validation. Expected values are 'iWARP', 'RoCEv2', 'RoCE'
+                                          type: string
+                                      type: object
+                                    intentAdapters:
+                                      description: 'IntentAdapters: Array of adapters
+                                        used for the network intent.'
+                                      items:
+                                        type: string
+                                      type: array
+                                    intentName:
+                                      description: 'IntentName: Name of the network
+                                        intent you wish to create.'
+                                      type: string
+                                    intentType:
+                                      description: 'IntentType: IntentType for host
+                                        network intent.'
+                                      type: integer
+                                    isComputeIntentSet:
+                                      description: 'IsComputeIntentSet: IsComputeIntentSet
+                                        for host network intent.'
+                                      type: boolean
+                                    isManagementIntentSet:
+                                      description: 'IsManagementIntentSet: IsManagementIntentSet
+                                        for host network intent.'
+                                      type: boolean
+                                    isNetworkIntentType:
+                                      description: 'IsNetworkIntentType: IsNetworkIntentType
+                                        for host network intent.'
+                                      type: boolean
+                                    isOnlyStorage:
+                                      description: 'IsOnlyStorage: IntentType for
+                                        host network intent.'
+                                      type: boolean
+                                    isOnlyStretch:
+                                      description: 'IsOnlyStretch: IsOnlyStretch for
+                                        host network intent.'
+                                      type: boolean
+                                    isStorageIntentSet:
+                                      description: 'IsStorageIntentSet: IsStorageIntentSet
+                                        for host network intent.'
+                                      type: boolean
+                                    isStretchIntentSet:
+                                      description: 'IsStretchIntentSet: IsStretchIntentSet
+                                        for host network intent.'
+                                      type: boolean
+                                    overrideAdapterProperty:
+                                      description: |-
+                                        OverrideAdapterProperty: This parameter should only be modified based on your OEM guidance. Do not modify this parameter
+                                        without OEM validation.
+                                      type: boolean
+                                    overrideQosPolicy:
+                                      description: |-
+                                        OverrideQosPolicy: This parameter should only be modified based on your OEM guidance. Do not modify this parameter
+                                        without OEM validation.
+                                      type: boolean
+                                    overrideVirtualSwitchConfiguration:
+                                      description: |-
+                                        OverrideVirtualSwitchConfiguration: This parameter should only be modified based on your OEM guidance. Do not modify
+                                        this parameter without OEM validation.
+                                      type: boolean
+                                    qosPolicyOverrides:
+                                      description: 'QosPolicyOverrides: Set QoS PolicyOverrides
+                                        for cluster.'
+                                      properties:
+                                        bandwidthPercentage_SMB:
+                                          description: |-
+                                            BandwidthPercentage_SMB: This parameter should only be modified based on your OEM guidance. Do not modify this parameter
+                                            without OEM validation.
+                                          type: string
+                                        priorityValue8021Action_Cluster:
+                                          description: |-
+                                            PriorityValue8021Action_Cluster: This parameter should only be modified based on your OEM guidance. Do not modify this
+                                            parameter without OEM validation.
+                                          type: string
+                                        priorityValue8021Action_SMB:
+                                          description: |-
+                                            PriorityValue8021Action_SMB: This parameter should only be modified based on your OEM guidance. Do not modify this
+                                            parameter without OEM validation.
+                                          type: string
+                                      type: object
+                                    scope:
+                                      description: 'Scope: Scope for host network
+                                        intent.'
+                                      type: integer
+                                    virtualSwitchConfigurationOverrides:
+                                      description: 'VirtualSwitchConfigurationOverrides:
+                                        Set virtualSwitch ConfigurationOverrides for
+                                        cluster.'
+                                      properties:
+                                        enableIov:
+                                          description: 'EnableIov: Enable IoV for
+                                            Virtual Switch'
+                                          type: string
+                                        loadBalancingAlgorithm:
+                                          description: 'LoadBalancingAlgorithm: Load
+                                            Balancing Algorithm for Virtual Switch'
+                                          type: string
+                                      type: object
+                                  type: object
+                                type: array
+                              storageConnectivitySwitchless:
+                                description: 'StorageConnectivitySwitchless: Defines
+                                  how the storage adapters between nodes are connected
+                                  either switch or switch less.'
+                                type: boolean
+                              storageNetworks:
+                                description: 'StorageNetworks: List of StorageNetworks
+                                  config to deploy AzureStackHCI Cluster.'
+                                items:
+                                  description: The StorageNetworks reported for the
+                                    edge machine.
+                                  properties:
+                                    name:
+                                      description: 'Name: Name of the storage network.'
+                                      type: string
+                                    networkAdapterName:
+                                      description: 'NetworkAdapterName: Name of the
+                                        storage network adapter.'
+                                      type: string
+                                    storageAdapterIPInfo:
+                                      description: 'StorageAdapterIPInfo: List of
+                                        Storage adapter physical nodes config to deploy
+                                        AzureStackHCI Cluster.'
+                                      items:
+                                        description: The StorageAdapter physical nodes
+                                          reported for the edge machine.
+                                        properties:
+                                          ipv4Address:
+                                            description: 'Ipv4Address: The IPv4 address
+                                              assigned to each storage adapter physical
+                                              node on your Azure Stack HCI cluster.'
+                                            type: string
+                                          physicalNode:
+                                            description: 'PhysicalNode: storage adapter
+                                              physical node name.'
+                                            type: string
+                                          subnetMask:
+                                            description: 'SubnetMask: The SubnetMask
+                                              address assigned to each storage adapter
+                                              physical node on your Azure Stack HCI
+                                              cluster.'
+                                            type: string
+                                        type: object
+                                      type: array
+                                    storageVlanId:
+                                      description: |-
+                                        StorageVlanId: ID specified for the VLAN storage network. This setting is applied to the network interfaces that route
+                                        the storage and VM migration traffic.
+                                      type: string
+                                  type: object
+                                type: array
+                            type: object
+                          nicDetails:
+                            description: 'NicDetails: List of Network Interface Card
+                              (NIC) Details of edge machine.'
+                            items:
+                              description: Network Interface Card (NIC) Details of
+                                edge machine.
+                              properties:
+                                adapterName:
+                                  description: 'AdapterName: Adapter Name of NIC'
+                                  type: string
+                                componentId:
+                                  description: 'ComponentId: Component Id of NIC'
+                                  type: string
+                                defaultGateway:
+                                  description: 'DefaultGateway: Default Gateway of
+                                    NIC'
+                                  type: string
+                                defaultIsolationId:
+                                  description: 'DefaultIsolationId: Default Isolation
+                                    of Management NIC'
+                                  type: string
+                                dnsServers:
+                                  description: 'DnsServers: DNS Servers for NIC'
+                                  items:
+                                    type: string
+                                  type: array
+                                driverVersion:
+                                  description: 'DriverVersion: Driver Version of NIC'
+                                  type: string
+                                interfaceDescription:
+                                  description: 'InterfaceDescription: Interface Description
+                                    of NIC'
+                                  type: string
+                                ip4Address:
+                                  description: 'Ip4Address: Subnet Mask of NIC'
+                                  type: string
+                                macAddress:
+                                  description: 'MacAddress: MAC address information
+                                    of NIC.'
+                                  type: string
+                                nicStatus:
+                                  description: 'NicStatus: The status of NIC, up,
+                                    disconnected.'
+                                  type: string
+                                nicType:
+                                  description: 'NicType: The type of NIC, physical,
+                                    virtual, management.'
+                                  type: string
+                                rdmaCapability:
+                                  description: 'RdmaCapability: Describes the RDMA
+                                    capability of the network adapter.'
+                                  type: string
+                                slot:
+                                  description: 'Slot: The slot attached to the NIC.'
+                                  type: string
+                                subnetMask:
+                                  description: 'SubnetMask: Subnet Mask of NIC'
+                                  type: string
+                                switchName:
+                                  description: 'SwitchName: The switch attached to
+                                    the NIC, if any.'
+                                  type: string
+                                vlanId:
+                                  description: 'VlanId: The VLAN ID of the physical
+                                    NIC.'
+                                  type: string
+                              type: object
+                            type: array
+                          sdnProperties:
+                            description: 'SdnProperties: Software Defined Networking
+                              (SDN) properties reported for the edge machine.'
+                            properties:
+                              sdnApiAddress:
+                                description: 'SdnApiAddress: Represents the API address
+                                  for the SDN deployment.'
+                                type: string
+                              sdnDomainName:
+                                description: |-
+                                  SdnDomainName: The fully qualified domain name (FQDN) associated with the SDN deployment. This value is propagated from
+                                  the Device Management Extension to the cluster resource. It is typically in the format `<sdnPrefix>-nc.<domain>` when
+                                  SDN is enabled. May be null or absent in unsupported or disabled states.
+                                type: string
+                              sdnStatus:
+                                description: |-
+                                  SdnStatus: Indicates the current Software Defined Networking (SDN) status of the resource, which may be an individual
+                                  device or a cluster.
+                                type: string
+                            type: object
+                          switchDetails:
+                            description: 'SwitchDetails: List of switch Details of
+                              edge machine.'
+                            items:
+                              description: List of switch details for edge device.
+                              properties:
+                                extensions:
+                                  description: 'Extensions: This represents extensions
+                                    installed on virtualSwitch.'
+                                  items:
+                                    description: This represents extensions installed
+                                      on virtualSwitch.
+                                    properties:
+                                      extensionEnabled:
+                                        description: 'ExtensionEnabled: This represents
+                                          whether extension is enabled on virtualSwitch.'
+                                        type: boolean
+                                      extensionName:
+                                        description: 'ExtensionName: This will show
+                                          extension name for virtualSwitch.'
+                                        type: string
+                                      switchId:
+                                        description: 'SwitchId: Unique identifier
+                                          for virtualSwitch.'
+                                        type: string
+                                    type: object
+                                  type: array
+                                switchName:
+                                  description: 'SwitchName: The name of the switch.'
+                                  type: string
+                                switchType:
+                                  description: 'SwitchType: The type of the switch.
+                                    e.g. external, internal.'
+                                  type: string
+                              type: object
+                            type: array
+                        type: object
+                      osProfile:
+                        description: 'OsProfile: OS Properties for edge machine.'
+                        properties:
+                          assemblyVersion:
+                            description: 'AssemblyVersion: Version of assembly present
+                              on device'
+                            type: string
+                          baseImageVersion:
+                            description: 'BaseImageVersion: OS Base Image Version'
+                            type: string
+                          bootType:
+                            description: 'BootType: The boot type of the device. e.g.
+                              UEFI, Legacy etc'
+                            type: string
+                          buildNumber:
+                            description: 'BuildNumber: OS Build Number'
+                            type: string
+                          imageVersion:
+                            description: 'ImageVersion: OS Image Version'
+                            type: string
+                          osSku:
+                            description: 'OsSku: OS SKU (e.g., “ Microsoft Azure Linux
+                              ROE“, “Azure Stack HCI", "Microsoft Azure Linux 3.0")'
+                            type: string
+                          osType:
+                            description: 'OsType: OS type (“windows", “linux”)'
+                            type: string
+                          osVersion:
+                            description: 'OsVersion: OS Version'
+                            type: string
+                        type: object
+                      sbeDeploymentPackageInfo:
+                        description: 'SbeDeploymentPackageInfo: Solution builder extension
+                          (SBE) deployment package information.'
+                        properties:
+                          code:
+                            description: 'Code: SBE deployment validation code.'
+                            type: string
+                          message:
+                            description: 'Message: A detailed message that explains
+                              the SBE package validation result.'
+                            type: string
+                          sbeManifest:
+                            description: 'SbeManifest: This represents discovered
+                              update results for matching updates and store it as
+                              SBE manifest.'
+                            type: string
+                        type: object
+                      storageInitiators:
+                        description: 'StorageInitiators: Storage fabric initiator
+                          ports (iSCSI or Fibre Channel) discovered on the edge machine.'
+                        items:
+                          description: A storage fabric initiator port (iSCSI or Fibre
+                            Channel) discovered on the edge machine.
+                          properties:
+                            ethernetAdapterMacAddress:
+                              description: |-
+                                EthernetAdapterMacAddress: MAC address of the Ethernet adapter the iSCSI initiator is bound to. Populated for iSCSI
+                                initiators only; matches EdgeMachineNicDetail.macAddress.
+                              type: string
+                            ethernetAdapterName:
+                              description: |-
+                                EthernetAdapterName: Name of the Ethernet adapter the iSCSI initiator is bound to. Populated for iSCSI initiators only;
+                                matches EdgeMachineNicDetail.adapterName.
+                              type: string
+                            initiatorIdentifier:
+                              description: |-
+                                InitiatorIdentifier: Node identifier of the initiator. IQN for iSCSI or node WWN (WWNN) for Fibre Channel. Corresponds
+                                to the NodeAddress reported by Get-InitiatorPort.
+                              type: string
+                            initiatorType:
+                              description: 'InitiatorType: Transport type of the initiator
+                                port.'
+                              type: string
+                            operationalStatus:
+                              description: |-
+                                OperationalStatus: Operational status of the initiator port as reported by the host. Corresponds to OperationalStatus
+                                from Get-InitiatorPort.
+                              type: string
+                            portWorldWideName:
+                              description: |-
+                                PortWorldWideName: Fibre Channel port World Wide Name (WWPN). Populated for FibreChannel initiators only; corresponds to
+                                the PortAddress reported by Get-InitiatorPort.
+                              type: string
+                          type: object
+                        type: array
+                      storageProfile:
+                        description: 'StorageProfile: Storage related information
+                          for edge machine.'
+                        properties:
+                          poolableDisksCount:
+                            description: 'PoolableDisksCount: Number of storage disks
+                              in the device with $CanPool as true.'
+                            type: integer
+                        type: object
+                      workloadInventory:
+                        description: |-
+                          WorkloadInventory: Read-only Hyper-V VM inventory reported by the device management extension for VMs visible on this
+                          node.
+                        items:
+                          description: |-
+                            Represents a single workload (Hyper-V VM) inventory entry reported by the device management extension running on the
+                            edge machine.
+                          properties:
+                            memoryInBytes:
+                              description: 'MemoryInBytes: Maximum memory the VM can
+                                consume, in bytes.'
+                              type: string
+                            name:
+                              description: 'Name: Hyper-V VM name.'
+                              type: string
+                            resourceId:
+                              description: 'ResourceId: Optional ARM resource ID when
+                                the service can map the local VM to an ARM resource.'
+                              type: string
+                            state:
+                              description: 'State: Hyper-V VM state reported by the
+                                node.'
+                              type: string
+                            virtualProcessorCount:
+                              description: 'VirtualProcessorCount: Configured virtual
+                                processor count from Hyper-V.'
+                              type: string
+                            workloadId:
+                              description: 'WorkloadId: Stable device-reported workload
+                                identifier, such as the Hyper-V VM ID when available.'
+                              type: string
+                            workloadType:
+                              description: 'WorkloadType: Workload type. For v1 this
+                                should be VirtualMachine.'
+                              type: string
+                          type: object
+                        type: array
+                      workloadInventoryLastUpdated:
+                        description: 'WorkloadInventoryLastUpdated: Last time the
+                          device management extension refreshed the local Hyper-V
+                          workload inventory.'
+                        type: string
+                    type: object
+                  siteDetails:
+                    description: 'SiteDetails: Service fetches common configuration
+                      from site.'
+                    properties:
+                      deviceConfiguration:
+                        description: 'DeviceConfiguration: Edge Device configuration
+                          received from site common configuration.'
+                        properties:
+                          hostName:
+                            description: 'HostName: Hostname of the device.'
+                            type: string
+                          network:
+                            description: 'Network: Network configuration.'
+                            properties:
+                              networkAdapters:
+                                description: 'NetworkAdapters: List of network adapters.'
+                                items:
+                                  description: Network adapter configuration.
+                                  properties:
+                                    adapterName:
+                                      description: 'AdapterName: Adapter Name.'
+                                      type: string
+                                    dnsAddressArray:
+                                      description: 'DnsAddressArray: Array of DNS
+                                        addresses.'
+                                      items:
+                                        type: string
+                                      type: array
+                                    gateway:
+                                      description: 'Gateway: Gateway id.'
+                                      type: string
+                                    ipAddress:
+                                      description: 'IpAddress: IP address.'
+                                      type: string
+                                    ipAddressRange:
+                                      description: 'IpAddressRange: IP address range.'
+                                      properties:
+                                        endIp:
+                                          description: 'EndIp: End IP address.'
+                                          type: string
+                                        startIp:
+                                          description: 'StartIp: Start IP address.'
+                                          type: string
+                                      type: object
+                                    ipAssignmentType:
+                                      description: 'IpAssignmentType: Type of IP assignment.'
+                                      type: string
+                                    macAddress:
+                                      description: 'MacAddress: MAC address.'
+                                      type: string
+                                    subnetMask:
+                                      description: 'SubnetMask: Subnet mask.'
+                                      type: string
+                                    vlanId:
+                                      description: 'VlanId: VLAN ID for the network
+                                        setup.'
+                                      type: string
+                                  type: object
+                                type: array
+                            type: object
+                          storage:
+                            description: 'Storage: Storage configuration.'
+                            properties:
+                              partitionSize:
+                                description: 'PartitionSize: Partition size.'
+                                type: string
+                            type: object
+                          time:
+                            description: 'Time: Time configuration.'
+                            properties:
+                              primaryTimeServer:
+                                description: 'PrimaryTimeServer: Primary NTP server.'
+                                type: string
+                              secondaryTimeServer:
+                                description: 'SecondaryTimeServer: Secondary NTP server.'
+                                type: string
+                              timeZone:
+                                description: 'TimeZone: Time zone.'
+                                type: string
+                            type: object
+                          webProxy:
+                            description: 'WebProxy: Web proxy configuration.'
+                            properties:
+                              bypassList:
+                                description: 'BypassList: Bypass list for the web
+                                  proxy.'
+                                items:
+                                  type: string
+                                type: array
+                              port:
+                                description: 'Port: Port of the web proxy.'
+                                type: string
+                            type: object
+                        type: object
+                      siteResourceId:
+                        description: 'SiteResourceId: Site resource Id to be set during
+                          Edge Machine resource creation.'
+                        type: string
+                    type: object
+                type: object
+              systemData:
+                description: 'SystemData: Azure Resource Manager metadata containing
+                  createdBy and modifiedBy information.'
+                properties:
+                  createdAt:
+                    description: 'CreatedAt: The timestamp of resource creation (UTC).'
+                    type: string
+                  createdBy:
+                    description: 'CreatedBy: The identity that created the resource.'
+                    type: string
+                  createdByType:
+                    description: 'CreatedByType: The type of identity that created
+                      the resource.'
+                    type: string
+                  lastModifiedAt:
+                    description: 'LastModifiedAt: The timestamp of resource last modification
+                      (UTC)'
+                    type: string
+                  lastModifiedBy:
+                    description: 'LastModifiedBy: The identity that last modified
+                      the resource.'
+                    type: string
+                  lastModifiedByType:
+                    description: 'LastModifiedByType: The type of identity that last
+                      modified the resource.'
+                    type: string
+                type: object
+              tags:
+                additionalProperties:
+                  type: string
+                description: 'Tags: Resource tags.'
+                type: object
+              type:
+                description: 'Type: The type of the resource. E.g. "Microsoft.Compute/virtualMachines"
+                  or "Microsoft.Storage/storageAccounts"'
+                type: string
+            type: object
+        type: object
+        x-kubernetes-validations:
+        - fieldPath: .spec.owner
+          message: spec.owner cannot be changed or removed; delete the object and
+            create it again
+          reason: FieldValueForbidden
+          rule: '!has(oldSelf.spec) || !has(oldSelf.spec.owner) || (has(self.spec)
+            && has(self.spec.owner) && self.spec.owner == oldSelf.spec.owner)'
+        - fieldPath: .spec.azureName
+          message: spec.azureName cannot be changed or removed once set; delete the
+            object and create it again
+          reason: FieldValueForbidden
+          rule: '!has(oldSelf.spec) || !has(oldSelf.spec.azureName) || size(oldSelf.spec.azureName)
+            == 0 || (has(self.spec) && has(self.spec.azureName) && self.spec.azureName
+            == oldSelf.spec.azureName)'
+    served: true
+    storage: true
+    subresources:
+      status: {}

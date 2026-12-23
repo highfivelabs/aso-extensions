@@ -152,6 +152,24 @@ avs.azure.hfl.dev/PrivateCloudsWorkloadNetworksPublicIP,Microsoft.AVS/privateClo
 avs.azure.hfl.dev/PrivateCloudsWorkloadNetworksSegment,Microsoft.AVS/privateClouds/workloadNetworks/segments,conformance,,no Upjet resource,,,,,,,,
 avs.azure.hfl.dev/PrivateCloudsWorkloadNetworksVmGroup,Microsoft.AVS/privateClouds/workloadNetworks/vmGroups,conformance,,no Upjet resource,,,,,,,,
 azurefleet.azure.hfl.dev/Fleet,Microsoft.AzureFleet/fleets,conformance,,no Upjet resource,,,,,,,,
+azurestackhci.azure.hfl.dev/Cluster,Microsoft.AzureStackHCI/clusters,conformance,azurerm_stack_hci_cluster,true,0,1,0,0,0,1,0,agrees
+azurestackhci.azure.hfl.dev/ClustersArcSetting,Microsoft.AzureStackHCI/clusters/arcSettings,conformance,,no Upjet resource,,,,,,,,
+azurestackhci.azure.hfl.dev/ClustersArcSettingsExtension,Microsoft.AzureStackHCI/clusters/arcSettings/extensions,conformance,azurerm_stack_hci_extension,false,0,0,0,0,0,0,0,n/a (no provider path)
+azurestackhci.azure.hfl.dev/ClustersDeploymentSetting,Microsoft.AzureStackHCI/clusters/deploymentSettings,conformance,azurerm_stack_hci_deployment_setting,false,0,0,0,0,0,0,0,n/a (no provider path)
+azurestackhci.azure.hfl.dev/ClustersSecuritySetting,Microsoft.AzureStackHCI/clusters/securitySettings,conformance,,no Upjet resource,,,,,,,,
+azurestackhci.azure.hfl.dev/EdgeDevice,Microsoft.AzureStackHCI/edgeDevices,conformance,,no Upjet resource,,,,,,,,
+azurestackhci.azure.hfl.dev/EdgeMachine,Microsoft.AzureStackHCI/edgeMachines,conformance,,no Upjet resource,,,,,,,,
+azurestackhci.azure.hfl.dev/EdgeMachinesDeploymentSetting,Microsoft.AzureStackHCI/edgeMachines/deploymentSettings,conformance,,no Upjet resource,,,,,,,,
+azurestackhci.azure.hfl.dev/EdgeMachinesDisk,Microsoft.AzureStackHCI/edgeMachines/disks,conformance,,no Upjet resource,,,,,,,,
+azurestackhci.azure.hfl.dev/EdgeMachinesSecuritySetting,Microsoft.AzureStackHCI/edgeMachines/securitySettings,conformance,,no Upjet resource,,,,,,,,
+azurestackhcivm.azure.hfl.dev/GalleryImage,Microsoft.AzureStackHCI/galleryImages,conformance,,no Upjet resource,,,,,,,,
+azurestackhcivm.azure.hfl.dev/LogicalNetwork,Microsoft.AzureStackHCI/logicalNetworks,conformance,,no Upjet resource,,,,,,,,
+azurestackhcivm.azure.hfl.dev/MarketplaceGalleryImage,Microsoft.AzureStackHCI/marketplaceGalleryImages,conformance,azurerm_stack_hci_marketplace_gallery_image,false,0,0,0,0,0,0,0,agrees
+azurestackhcivm.azure.hfl.dev/NetworkInterface,Microsoft.AzureStackHCI/networkInterfaces,conformance,azurerm_stack_hci_network_interface,false,0,0,0,0,0,0,0,agrees
+azurestackhcivm.azure.hfl.dev/StorageContainer,Microsoft.AzureStackHCI/storageContainers,conformance,azurerm_stack_hci_storage_path,false,0,0,0,0,0,0,0,agrees
+azurestackhcivm.azure.hfl.dev/VirtualHardDisk,Microsoft.AzureStackHCI/virtualHardDisks,conformance,azurerm_stack_hci_virtual_hard_disk,false,0,0,0,0,0,0,0,agrees
+azurestackhcivm.azure.hfl.dev/VirtualMachineInstance,Microsoft.AzureStackHCI/virtualMachineInstances,conformance,,no Upjet resource,,,,,,,,
+azurestackhcivm.azure.hfl.dev/VirtualMachineInstancesGuestAgent,Microsoft.AzureStackHCI/virtualMachineInstances/guestAgents,conformance,,no Upjet resource,,,,,,,,
 batch.azure.hfl.dev/BatchAccountsApplication,Microsoft.Batch/batchAccounts/applications,conformance,azurerm_batch_application,false,0,0,0,0,0,0,0,agrees
 batch.azure.hfl.dev/BatchAccountsPool,Microsoft.Batch/batchAccounts/pools,conformance,azurerm_batch_pool,false,0,0,0,0,0,0,0,agrees
 cache.azure.hfl.dev/RedisEnterprisePrivateEndpointConnection,Microsoft.Cache/redisEnterprise/privateEndpointConnections,conformance,,no Upjet resource,,,,,,,,
@@ -493,6 +511,10 @@ hybridconnectivity.azure.hfl.dev/Endpoint,Microsoft.HybridConnectivity/endpoints
 hybridconnectivity.azure.hfl.dev/EndpointsServiceConfiguration,Microsoft.HybridConnectivity/endpoints/serviceConfigurations,conformance,,no Upjet resource,,,,,,,,
 hybridconnectivity.azure.hfl.dev/PublicCloudConnector,Microsoft.HybridConnectivity/publicCloudConnectors,conformance,,no Upjet resource,,,,,,,,
 hybridconnectivity.azure.hfl.dev/SolutionConfiguration,Microsoft.HybridConnectivity/solutionConfigurations,conformance,,no Upjet resource,,,,,,,,
+hybridcontainerservice.azure.hfl.dev/ProvisionedClusterInstance,Microsoft.HybridContainerService/provisionedClusterInstances,conformance,,no Upjet resource,,,,,,,,
+hybridcontainerservice.azure.hfl.dev/ProvisionedClusterInstancesAgentPool,Microsoft.HybridContainerService/provisionedClusterInstances/agentPools,conformance,,no Upjet resource,,,,,,,,
+hybridcontainerservice.azure.hfl.dev/ProvisionedClusterInstancesHybridIdentityMetadata,Microsoft.HybridContainerService/provisionedClusterInstances/hybridIdentityMetadata,conformance,,no Upjet resource,,,,,,,,
+hybridcontainerservice.azure.hfl.dev/VirtualNetwork,Microsoft.HybridContainerService/virtualNetworks,conformance,,no Upjet resource,,,,,,,,
 insights.azure.hfl.dev/ComponentsAnalyticsItem,Microsoft.Insights/components/analyticsItems,kind test,azurerm_application_insights_analytics_item,true,0,0,0,0,1,1,0,n/a (provider)
 insights.azure.hfl.dev/ComponentsAnalyticsItem,Microsoft.Insights/components/myanalyticsItems,kind test,azurerm_application_insights_analytics_item,true,0,0,0,0,1,1,0,n/a (provider)
 insights.azure.hfl.dev/ComponentsLinkedStorageAccount,Microsoft.Insights/components/linkedStorageAccounts,conformance,,no Upjet resource,,,,,,,,

@@ -1,0 +1,925 @@
+---
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  annotations:
+    controller-gen.kubebuilder.io/version: v0.19.0
+  name: clusters.azurestackhci.azure.hfl.dev
+spec:
+  group: azurestackhci.azure.hfl.dev
+  names:
+    categories:
+    - azure
+    - azurestackhci
+    kind: Cluster
+    listKind: ClusterList
+    plural: clusters
+    singular: cluster
+  scope: Namespaced
+  versions:
+  - additionalPrinterColumns:
+    - jsonPath: .status.conditions[?(@.type=='Ready')].status
+      name: Ready
+      type: string
+    - jsonPath: .status.conditions[?(@.type=='Ready')].severity
+      name: Severity
+      type: string
+    - jsonPath: .status.conditions[?(@.type=='Ready')].reason
+      name: Reason
+      type: string
+    - jsonPath: .status.conditions[?(@.type=='Ready')].message
+      name: Message
+      type: string
+    name: v20261001
+    schema:
+      openAPIV3Schema:
+        description: |-
+          Generator information:
+          - Generated from: /azurestackhci/resource-manager/Microsoft.AzureStackHCI/StackHCI/stable/2026-10-01/hci.json
+          - ARM URI: /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureStackHCI/clusters/{clusterName}
+        properties:
+          apiVersion:
+            description: |-
+              APIVersion defines the versioned schema of this representation of an object.
+              Servers should convert recognized schemas to the latest internal value, and
+              may reject unrecognized values.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
+            type: string
+          kind:
+            description: |-
+              Kind is a string value representing the REST resource this object represents.
+              Servers may infer this from the endpoint the client submits requests to.
+              Cannot be updated.
+              In CamelCase.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
+            type: string
+          metadata:
+            type: object
+          spec:
+            properties:
+              aadApplicationObjectId:
+                description: 'AadApplicationObjectId: Object id of cluster AAD identity.'
+                type: string
+              aadClientId:
+                description: 'AadClientId: App id of cluster AAD identity.'
+                type: string
+              aadServicePrincipalObjectId:
+                description: 'AadServicePrincipalObjectId: Id of cluster identity
+                  service principal.'
+                type: string
+              aadTenantId:
+                description: 'AadTenantId: Tenant id of cluster AAD identity.'
+                type: string
+              azureName:
+                description: |-
+                  AzureName: The name of the resource in Azure. This is often the same as the name of the resource in Kubernetes but it
+                  doesn't have to be.
+                type: string
+              cloudManagementEndpoint:
+                description: 'CloudManagementEndpoint: Endpoint configured for management
+                  from the Azure portal.'
+                type: string
+              desiredProperties:
+                description: 'DesiredProperties: Desired properties of the cluster.'
+                properties:
+                  diagnosticLevel:
+                    description: 'DiagnosticLevel: Desired level of diagnostic data
+                      emitted by the cluster.'
+                    enum:
+                    - Basic
+                    - Enhanced
+                    - "Off"
+                    type: string
+                  windowsServerSubscription:
+                    description: 'WindowsServerSubscription: Desired state of Windows
+                      Server Subscription.'
+                    enum:
+                    - Disabled
+                    - Enabled
+                    type: string
+                type: object
+              kind:
+                description: 'Kind: This property identifies the purpose of the Cluster
+                  deployment. For example, a valid value is AzureLocal'
+                pattern: ^[-\w\._,\(\\\)]+$
+                type: string
+              localAvailabilityZones:
+                description: 'LocalAvailabilityZones: Local Availability Zone information
+                  for HCI cluster'
+                items:
+                  description: Local Availability Zone information for HCI cluster
+                  properties:
+                    localAvailabilityZoneName:
+                      description: 'LocalAvailabilityZoneName: Local Availability
+                        Zone name for HCI cluster'
+                      type: string
+                    nodes:
+                      description: 'Nodes: Nodes belonging to a particular zone'
+                      items:
+                        type: string
+                      type: array
+                  type: object
+                type: array
+              location:
+                description: 'Location: The geo-location where the resource lives'
+                type: string
+              operatorSpec:
+                description: |-
+                  OperatorSpec: The specification for configuring operator behavior. This field is interpreted by the operator and not
+                  passed directly to Azure
+                properties:
+                  configMapExpressions:
+                    description: 'ConfigMapExpressions: configures where to place
+                      operator written dynamic ConfigMaps (created with CEL expressions).'
+                    items:
+                      description: |-
+                        DestinationExpression is a CEL expression and a destination to store the result in. The destination may
+                        be a secret or a configmap. The value of the expression is stored at the specified location in
+                        the destination.
+                      properties:
+                        annotations:
+                          additionalProperties:
+                            type: string
+                          description: Annotations is an optional set of annotations
+                            to apply to the destination resource.
+                          type: object
+                        key:
+                          description: |-
+                            Key is the key in the ConfigMap or Secret being written to. If the CEL expression in Value returns a string
+                            this is required to identify what key to write to. If the CEL expression in Value returns a map[string]string
+                            Key must not be set, instead the keys written will be determined dynamically based on the keys of the resulting
+                            map[string]string.
+                          type: string
+                        labels:
+                          additionalProperties:
+                            type: string
+                          description: Labels is an optional set of labels to apply
+                            to the destination resource.
+                          type: object
+                        name:
+                          description: |-
+                            Name is the name of the Kubernetes configmap or secret to write to.
+                            The configmap or secret will be created in the same namespace as the resource.
+                          type: string
+                        value:
+                          description: |-
+                            Value is a CEL expression. The CEL expression may return a string or a map[string]string. For more information
+                            on CEL in ASO see https://azure.github.io/azure-service-operator/guide/expressions/
+                          type: string
+                      required:
+                      - name
+                      - value
+                      type: object
+                    type: array
+                  secretExpressions:
+                    description: 'SecretExpressions: configures where to place operator
+                      written dynamic secrets (created with CEL expressions).'
+                    items:
+                      description: |-
+                        DestinationExpression is a CEL expression and a destination to store the result in. The destination may
+                        be a secret or a configmap. The value of the expression is stored at the specified location in
+                        the destination.
+                      properties:
+                        annotations:
+                          additionalProperties:
+                            type: string
+                          description: Annotations is an optional set of annotations
+                            to apply to the destination resource.
+                          type: object
+                        key:
+                          description: |-
+                            Key is the key in the ConfigMap or Secret being written to. If the CEL expression in Value returns a string
+                            this is required to identify what key to write to. If the CEL expression in Value returns a map[string]string
+                            Key must not be set, instead the keys written will be determined dynamically based on the keys of the resulting
+                            map[string]string.
+                          type: string
+                        labels:
+                          additionalProperties:
+                            type: string
+                          description: Labels is an optional set of labels to apply
+                            to the destination resource.
+                          type: object
+                        name:
+                          description: |-
+                            Name is the name of the Kubernetes configmap or secret to write to.
+                            The configmap or secret will be created in the same namespace as the resource.
+                          type: string
+                        value:
+                          description: |-
+                            Value is a CEL expression. The CEL expression may return a string or a map[string]string. For more information
+                            on CEL in ASO see https://azure.github.io/azure-service-operator/guide/expressions/
+                          type: string
+                      required:
+                      - name
+                      - value
+                      type: object
+                    type: array
+                type: object
+              owner:
+                description: |-
+                  Owner: The owner of the resource. The owner controls where the resource goes when it is deployed. The owner also
+                  controls the resources lifecycle. When the owner is deleted the resource will also be deleted. Owner is expected to be a
+                  reference to a resources.azure.com/ResourceGroup resource
+                properties:
+                  armId:
+                    pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                    type: string
+                  name:
+                    description: This is the name of the Kubernetes resource to reference.
+                    type: string
+                type: object
+                x-kubernetes-validations:
+                - message: set exactly one of name and armId
+                  rule: has(self.name) != has(self.armId)
+              secretsLocations:
+                description: 'SecretsLocations: List of secret locations.'
+                items:
+                  description: Secrets location details
+                  properties:
+                    secretsLocation:
+                      description: 'SecretsLocation: secrets location'
+                      type: string
+                    secretsType:
+                      description: 'SecretsType: Type of secrets to store'
+                      enum:
+                      - BackupSecrets
+                      type: string
+                  required:
+                  - secretsLocation
+                  - secretsType
+                  type: object
+                type: array
+              softwareAssuranceProperties:
+                description: 'SoftwareAssuranceProperties: Software Assurance properties
+                  of the cluster.'
+                properties:
+                  softwareAssuranceIntent:
+                    description: 'SoftwareAssuranceIntent: Customer Intent for Software
+                      Assurance Benefit.'
+                    enum:
+                    - Disable
+                    - Enable
+                    type: string
+                type: object
+              tags:
+                additionalProperties:
+                  type: string
+                description: 'Tags: Resource tags.'
+                type: object
+              type:
+                description: 'Type: Type of managed service identity (where both SystemAssigned
+                  and UserAssigned types are allowed).'
+                enum:
+                - None
+                - SystemAssigned
+                - SystemAssigned,UserAssigned
+                - UserAssigned
+                type: string
+              userAssignedIdentities:
+                description: |-
+                  UserAssignedIdentities: The set of user assigned identities associated with the resource. The userAssignedIdentities
+                  dictionary keys will be ARM resource ids in the form:
+                  '/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ManagedIdentity/userAssignedIdentities/{identityName}.
+                  The dictionary values can be empty objects ({}) in requests.
+                items:
+                  description: Information about the user assigned identity for the
+                    resource
+                  properties:
+                    reference:
+                      description: ResourceReference represents a resource reference,
+                        either to a Kubernetes resource or directly to an Azure resource
+                        via ARMID
+                      properties:
+                        armId:
+                          description: |-
+                            ARMID is a string of the form /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}.
+                            The /resourcegroups/{resourceGroupName} bit is optional as some resources are scoped at the subscription level
+                            ARMID is mutually exclusive with Group, Kind, Namespace and Name.
+                          pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                          type: string
+                        group:
+                          description: Group is the Kubernetes group of the resource.
+                          type: string
+                        kind:
+                          description: Kind is the Kubernetes kind of the resource.
+                          type: string
+                        name:
+                          description: Name is the Kubernetes name of the resource.
+                          type: string
+                      type: object
+                  type: object
+                type: array
+            required:
+            - location
+            - owner
+            - type
+            type: object
+          status:
+            description: Cluster details.
+            properties:
+              aadApplicationObjectId:
+                description: 'AadApplicationObjectId: Object id of cluster AAD identity.'
+                type: string
+              aadClientId:
+                description: 'AadClientId: App id of cluster AAD identity.'
+                type: string
+              aadServicePrincipalObjectId:
+                description: 'AadServicePrincipalObjectId: Id of cluster identity
+                  service principal.'
+                type: string
+              aadTenantId:
+                description: 'AadTenantId: Tenant id of cluster AAD identity.'
+                type: string
+              billingModel:
+                description: 'BillingModel: Type of billing applied to the resource.'
+                type: string
+              billingProperties:
+                description: 'BillingProperties: Billing properties of the cluster,
+                  including upcoming billing model details.'
+                properties:
+                  nextBillingModel:
+                    description: 'NextBillingModel: The next billing model to be applied
+                      to the cluster.'
+                    properties:
+                      billingModel:
+                        description: 'BillingModel: Type of billing model.'
+                        type: string
+                      capabilitiesEnabled:
+                        description: 'CapabilitiesEnabled: Capabilities enabled under
+                          this billing model.'
+                        items:
+                          type: string
+                        type: array
+                      trialDaysRemaining:
+                        description: 'TrialDaysRemaining: Number of days remaining
+                          in the trial period.'
+                        type: number
+                    type: object
+                type: object
+              cloudId:
+                description: 'CloudId: Unique, immutable resource id.'
+                type: string
+              cloudManagementEndpoint:
+                description: 'CloudManagementEndpoint: Endpoint configured for management
+                  from the Azure portal.'
+                type: string
+              clusterPattern:
+                description: 'ClusterPattern: Supported Storage Type for HCI Cluster'
+                type: string
+              conditions:
+                description: 'Conditions: The observed state of the resource'
+                items:
+                  description: Condition defines an extension to status (an observation)
+                    of a resource
+                  properties:
+                    lastTransitionTime:
+                      description: LastTransitionTime is the last time the condition
+                        transitioned from one status to another.
+                      format: date-time
+                      type: string
+                    message:
+                      description: Message is a human readable message indicating
+                        details about the transition. This field may be empty.
+                      type: string
+                    observedGeneration:
+                      description: |-
+                        ObservedGeneration is the .metadata.generation that the condition was set based upon. For instance, if
+                        .metadata.generation is currently 12, but the .status.condition[x].observedGeneration is 9, the condition is out of date
+                        with respect to the current state of the instance.
+                      format: int64
+                      type: integer
+                    reason:
+                      description: |-
+                        Reason for the condition's last transition.
+                        Reasons are upper CamelCase (PascalCase) with no spaces. A reason is always provided, this field will not be empty.
+                      type: string
+                    severity:
+                      description: |-
+                        Severity with which to treat failures of this type of condition.
+                        For conditions which have positive polarity (Status == True is their normal/healthy state), this will be omitted when Status == True
+                        For conditions which have negative polarity (Status == False is their normal/healthy state), this will be omitted when Status == False.
+                        This is omitted in all cases when Status == Unknown
+                      type: string
+                    status:
+                      description: Status of the condition, one of True, False, or
+                        Unknown.
+                      type: string
+                    type:
+                      description: Type of condition.
+                      type: string
+                  required:
+                  - lastTransitionTime
+                  - reason
+                  - status
+                  - type
+                  type: object
+                type: array
+              connectivityStatus:
+                description: |-
+                  ConnectivityStatus: Overall connectivity status for the cluster resource. Indicates whether the cluster is connected to
+                  Azure, partially connected, or has not recently communicated.
+                type: string
+              desiredProperties:
+                description: 'DesiredProperties: Desired properties of the cluster.'
+                properties:
+                  diagnosticLevel:
+                    description: 'DiagnosticLevel: Desired level of diagnostic data
+                      emitted by the cluster.'
+                    type: string
+                  windowsServerSubscription:
+                    description: 'WindowsServerSubscription: Desired state of Windows
+                      Server Subscription.'
+                    type: string
+                type: object
+              id:
+                description: |-
+                  Id: Fully qualified resource ID for the resource. E.g.
+                  "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}"
+                type: string
+              identity_type:
+                description: 'IdentityType: Type of managed service identity (where
+                  both SystemAssigned and UserAssigned types are allowed).'
+                type: string
+              identityProvider:
+                description: 'IdentityProvider: Identity Provider for the cluster'
+                type: string
+              isManagementCluster:
+                description: 'IsManagementCluster: Is Management Cluster, when true
+                  indicates that the cluster is used for managing other clusters'
+                type: boolean
+              isolatedVmAttestationConfiguration:
+                description: 'IsolatedVmAttestationConfiguration: Attestation configurations
+                  for isolated VM (e.g. TVM, CVM) of the cluster.'
+                properties:
+                  attestationResourceId:
+                    description: |-
+                      AttestationResourceId: Fully qualified Azure resource id of the Microsoft Azure attestation resource associated with
+                      this cluster.
+                    type: string
+                  attestationServiceEndpoint:
+                    description: 'AttestationServiceEndpoint: Region specific endpoint
+                      for Microsoft Azure Attestation service for the cluster'
+                    type: string
+                  relyingPartyServiceEndpoint:
+                    description: 'RelyingPartyServiceEndpoint: Region specific endpoint
+                      for relying party service.'
+                    type: string
+                type: object
+              kind:
+                description: 'Kind: This property identifies the purpose of the Cluster
+                  deployment. For example, a valid value is AzureLocal'
+                type: string
+              lastBillingTimestamp:
+                description: 'LastBillingTimestamp: Most recent billing meter timestamp.'
+                type: string
+              lastSyncTimestamp:
+                description: 'LastSyncTimestamp: Most recent cluster sync timestamp.'
+                type: string
+              localAvailabilityZones:
+                description: 'LocalAvailabilityZones: Local Availability Zone information
+                  for HCI cluster'
+                items:
+                  description: Local Availability Zone information for HCI cluster
+                  properties:
+                    localAvailabilityZoneName:
+                      description: 'LocalAvailabilityZoneName: Local Availability
+                        Zone name for HCI cluster'
+                      type: string
+                    nodes:
+                      description: 'Nodes: Nodes belonging to a particular zone'
+                      items:
+                        type: string
+                      type: array
+                  type: object
+                type: array
+              location:
+                description: 'Location: The geo-location where the resource lives'
+                type: string
+              logCollectionProperties:
+                description: 'LogCollectionProperties: Log Collection properties of
+                  the cluster.'
+                properties:
+                  fromDate:
+                    description: 'FromDate: From DateTimeStamp from when logs need
+                      to be connected'
+                    type: string
+                  lastLogGenerated:
+                    description: 'LastLogGenerated: Recent DateTimeStamp where logs
+                      are successfully generated'
+                    type: string
+                  logCollectionSessionDetails:
+                    items:
+                      description: Log Collection Session details of the cluster.
+                      properties:
+                        correlationId:
+                          description: 'CorrelationId: CorrelationId of the log collection'
+                          type: string
+                        endTimeCollected:
+                          description: 'EndTimeCollected: End Time of the logs when
+                            it was collected'
+                          type: string
+                        logCollectionError:
+                          description: 'LogCollectionError: Log Collection Error details
+                            of the cluster.'
+                          properties:
+                            errorCode:
+                              description: 'ErrorCode: Error Code of the log collection'
+                              type: string
+                            errorMessage:
+                              description: 'ErrorMessage: Error Message of the log
+                                collection'
+                              type: string
+                          type: object
+                        logCollectionJobType:
+                          description: |-
+                            LogCollectionJobType: Specifies the type of log collection job. Determines whether the logs are collected immediately on
+                            demand or as part of a scheduled operation.
+                          type: string
+                        logCollectionStatus:
+                          description: 'LogCollectionStatus: LogCollection status'
+                          type: string
+                        logEndTime:
+                          description: 'LogEndTime: End Time of the logs when it was
+                            collected'
+                          type: string
+                        logSize:
+                          description: 'LogSize: Size of the logs collected'
+                          type: integer
+                        logStartTime:
+                          description: 'LogStartTime: Start Time of the logs when
+                            it was collected'
+                          type: string
+                        timeCollected:
+                          description: 'TimeCollected: Duration of logs collected'
+                          type: string
+                      type: object
+                    type: array
+                  toDate:
+                    description: 'ToDate: To DateTimeStamp till when logs need to
+                      be connected'
+                    type: string
+                type: object
+              name:
+                description: 'Name: The name of the resource'
+                type: string
+              principalId:
+                description: |-
+                  PrincipalId: The service principal ID of the system assigned identity. This property will only be provided for a system
+                  assigned identity.
+                type: string
+              provisioningState:
+                description: |-
+                  ProvisioningState: Provisioning state. Indicates the current lifecycle status of the resource, including creation,
+                  update, deletion, connectivity, and error states.
+                type: string
+              registrationTimestamp:
+                description: 'RegistrationTimestamp: First cluster sync timestamp.'
+                type: string
+              remoteSupportProperties:
+                description: 'RemoteSupportProperties: RemoteSupport properties of
+                  the cluster.'
+                properties:
+                  accessLevel:
+                    description: 'AccessLevel: Remote Support Access Level'
+                    type: string
+                  expirationTimeStamp:
+                    description: 'ExpirationTimeStamp: Expiration DateTimeStamp when
+                      Remote Support Access will be expired'
+                    type: string
+                  remoteSupportNodeSettings:
+                    items:
+                      description: Remote Support Node Settings of the cluster.
+                      properties:
+                        arcResourceId:
+                          description: 'ArcResourceId: Arc ResourceId of the Node'
+                          type: string
+                        connectionErrorMessage:
+                          description: 'ConnectionErrorMessage: Remote Support Access
+                            Connection Error Message on the Node'
+                          type: string
+                        connectionStatus:
+                          description: 'ConnectionStatus: Remote Support Access Connection
+                            Status on the Node'
+                          type: string
+                        createdAt:
+                          description: 'CreatedAt: Remote Support Enablement Request
+                            Created TimeStamp on the Node'
+                          type: string
+                        state:
+                          description: 'State: Remote Support Access Connection State
+                            on the Node'
+                          type: string
+                        transcriptLocation:
+                          description: 'TranscriptLocation: Remote Support Transcript
+                            location on the node'
+                          type: string
+                        updatedAt:
+                          description: 'UpdatedAt: Remote Support Enablement Request
+                            Updated TimeStamp on the Node'
+                          type: string
+                      type: object
+                    type: array
+                  remoteSupportProvisioningState:
+                    description: 'RemoteSupportProvisioningState: Remote Support Provisioning
+                      State'
+                    type: string
+                  remoteSupportSessionDetails:
+                    items:
+                      description: Remote Support Node Session Details on the Node.
+                      properties:
+                        accessLevel:
+                          description: 'AccessLevel: Remote Support Access Level'
+                          type: string
+                        duration:
+                          description: 'Duration: Duration of Remote Support Enablement'
+                          type: integer
+                        nodeName:
+                          description: 'NodeName: Name of the node'
+                          type: string
+                        sessionEndTime:
+                          description: 'SessionEndTime: Remote Support Session EndTime
+                            on the Node'
+                          type: string
+                        sessionStartTime:
+                          description: 'SessionStartTime: Remote Support Session StartTime
+                            on the Node'
+                          type: string
+                        transcriptLocation:
+                          description: 'TranscriptLocation: The location where the
+                            session transcript is stored.'
+                          type: string
+                      type: object
+                    type: array
+                  remoteSupportType:
+                    description: 'RemoteSupportType: Remote Support Type for cluster'
+                    type: string
+                type: object
+              reportedProperties:
+                description: 'ReportedProperties: Properties reported by cluster agent.'
+                properties:
+                  clusterId:
+                    description: 'ClusterId: Unique id generated by the on-prem cluster.'
+                    type: string
+                  clusterName:
+                    description: 'ClusterName: Name of the on-prem cluster connected
+                      to this resource.'
+                    type: string
+                  clusterType:
+                    description: |-
+                      ClusterType: Specifies the type of hardware vendor for all nodes in the cluster. Indicates whether the nodes are
+                      provided by Microsoft or a third-party vendor.
+                    type: string
+                  clusterVersion:
+                    description: 'ClusterVersion: Version of the cluster software.'
+                    type: string
+                  diagnosticLevel:
+                    description: 'DiagnosticLevel: Level of diagnostic data emitted
+                      by the cluster.'
+                    type: string
+                  hardwareClass:
+                    description: 'HardwareClass: Hardware class of the cluster.'
+                    type: string
+                  imdsAttestation:
+                    description: 'ImdsAttestation: IMDS attestation status of the
+                      cluster.'
+                    type: string
+                  lastUpdated:
+                    description: 'LastUpdated: Last time the cluster reported the
+                      data.'
+                    type: string
+                  manufacturer:
+                    description: 'Manufacturer: The manufacturer of all the nodes
+                      of the cluster.'
+                    type: string
+                  msiExpirationTimeStamp:
+                    description: |-
+                      MsiExpirationTimeStamp: Specifies the expiration timestamp of the cluster's Managed Service Identity (MSI). The value is
+                      expressed in Coordinated Universal Time (UTC).
+                    type: string
+                  nodes:
+                    description: 'Nodes: List of nodes reported by the cluster.'
+                    items:
+                      description: Cluster node details.
+                      properties:
+                        coreCount:
+                          description: 'CoreCount: Number of physical cores on the
+                            cluster node.'
+                          type: number
+                        ehcResourceId:
+                          description: 'EhcResourceId: Edge Hardware Center Resource
+                            Id'
+                          type: string
+                        id:
+                          description: 'Id: Id of the node in the cluster.'
+                          type: number
+                        lastLicensingTimestamp:
+                          description: 'LastLicensingTimestamp: Most recent licensing
+                            timestamp.'
+                          type: string
+                        manufacturer:
+                          description: 'Manufacturer: Manufacturer of the cluster
+                            node hardware.'
+                          type: string
+                        memoryInGiB:
+                          description: 'MemoryInGiB: Total available memory on the
+                            cluster node (in GiB).'
+                          type: number
+                        model:
+                          description: 'Model: Model name of the cluster node hardware.'
+                          type: string
+                        name:
+                          description: 'Name: Name of the cluster node.'
+                          type: string
+                        nodeType:
+                          description: 'NodeType: Type of the cluster node hardware.'
+                          type: string
+                        oemActivation:
+                          description: 'OemActivation: OEM activation status of the
+                            node.'
+                          type: string
+                        osDisplayVersion:
+                          description: 'OsDisplayVersion: Display version of the operating
+                            system running on the cluster node.'
+                          type: string
+                        osName:
+                          description: 'OsName: Operating system running on the cluster
+                            node.'
+                          type: string
+                        osVersion:
+                          description: 'OsVersion: Version of the operating system
+                            running on the cluster node.'
+                          type: string
+                        serialNumber:
+                          description: 'SerialNumber: Immutable id of the cluster
+                            node.'
+                          type: string
+                        windowsServerSubscription:
+                          description: 'WindowsServerSubscription: State of Windows
+                            Server Subscription.'
+                          type: string
+                      type: object
+                    type: array
+                  oemActivation:
+                    description: 'OemActivation: OEM activation status of the cluster.'
+                    type: string
+                  supportedCapabilities:
+                    description: 'SupportedCapabilities: Capabilities supported by
+                      the cluster.'
+                    items:
+                      type: string
+                    type: array
+                type: object
+              resourceProviderObjectId:
+                description: 'ResourceProviderObjectId: Object id of RP Service Principal'
+                type: string
+              sdnProperties:
+                description: 'SdnProperties: Software Defined Networking Properties
+                  of the cluster'
+                properties:
+                  sdnApiAddress:
+                    description: 'SdnApiAddress: Represents the API address for the
+                      SDN deployment.'
+                    type: string
+                  sdnDomainName:
+                    description: |-
+                      SdnDomainName: The fully qualified domain name (FQDN) associated with the SDN deployment. This value is propagated from
+                      the Device Management Extension to the cluster resource. It is typically in the format `<sdnPrefix>-nc.<domain>` when
+                      SDN is enabled. May be null or absent in unsupported or disabled states.
+                    type: string
+                  sdnIntegrationIntent:
+                    description: |-
+                      SdnIntegrationIntent: Indicates whether Software Defined Networking (SDN) integration should be enabled or disabled for
+                      this deployment.
+                    type: string
+                  sdnStatus:
+                    description: |-
+                      SdnStatus: Indicates the current Software Defined Networking (SDN) status of the resource, which may be an individual
+                      device or a cluster.
+                    type: string
+                type: object
+              secretsLocations:
+                description: 'SecretsLocations: List of secret locations.'
+                items:
+                  description: Secrets location details
+                  properties:
+                    secretsLocation:
+                      description: 'SecretsLocation: secrets location'
+                      type: string
+                    secretsType:
+                      description: 'SecretsType: Type of secrets to store'
+                      type: string
+                  type: object
+                type: array
+              serviceEndpoint:
+                description: 'ServiceEndpoint: Region specific DataPath Endpoint of
+                  the cluster.'
+                type: string
+              softwareAssuranceProperties:
+                description: 'SoftwareAssuranceProperties: Software Assurance properties
+                  of the cluster.'
+                properties:
+                  lastUpdated:
+                    description: 'LastUpdated: TimeStamp denoting the latest SA benefit
+                      applicability is validated.'
+                    type: string
+                  softwareAssuranceIntent:
+                    description: 'SoftwareAssuranceIntent: Customer Intent for Software
+                      Assurance Benefit.'
+                    type: string
+                  softwareAssuranceStatus:
+                    description: 'SoftwareAssuranceStatus: Status of the Software
+                      Assurance for the cluster.'
+                    type: string
+                type: object
+              status:
+                description: |-
+                  Status: Status of the cluster agent. Indicates the current connectivity, validation, and deployment state of the agent
+                  within the cluster.
+                type: string
+              storageType:
+                description: 'StorageType: Storage type of the cluster. Indicates
+                  whether the cluster uses S2D, SAN, or a combination.'
+                type: string
+              systemData:
+                description: 'SystemData: Azure Resource Manager metadata containing
+                  createdBy and modifiedBy information.'
+                properties:
+                  createdAt:
+                    description: 'CreatedAt: The timestamp of resource creation (UTC).'
+                    type: string
+                  createdBy:
+                    description: 'CreatedBy: The identity that created the resource.'
+                    type: string
+                  createdByType:
+                    description: 'CreatedByType: The type of identity that created
+                      the resource.'
+                    type: string
+                  lastModifiedAt:
+                    description: 'LastModifiedAt: The timestamp of resource last modification
+                      (UTC)'
+                    type: string
+                  lastModifiedBy:
+                    description: 'LastModifiedBy: The identity that last modified
+                      the resource.'
+                    type: string
+                  lastModifiedByType:
+                    description: 'LastModifiedByType: The type of identity that last
+                      modified the resource.'
+                    type: string
+                type: object
+              tags:
+                additionalProperties:
+                  type: string
+                description: 'Tags: Resource tags.'
+                type: object
+              tenantId:
+                description: |-
+                  TenantId: The tenant ID of the system assigned identity. This property will only be provided for a system assigned
+                  identity.
+                type: string
+              trialDaysRemaining:
+                description: 'TrialDaysRemaining: Number of days remaining in the
+                  trial period.'
+                type: number
+              type:
+                description: 'Type: The type of the resource. E.g. "Microsoft.Compute/virtualMachines"
+                  or "Microsoft.Storage/storageAccounts"'
+                type: string
+              userAssignedIdentities:
+                additionalProperties:
+                  description: User assigned identity properties
+                  properties:
+                    clientId:
+                      description: 'ClientId: The client ID of the assigned identity.'
+                      type: string
+                    principalId:
+                      description: 'PrincipalId: The principal ID of the assigned
+                        identity.'
+                      type: string
+                  type: object
+                description: |-
+                  UserAssignedIdentities: The set of user assigned identities associated with the resource. The userAssignedIdentities
+                  dictionary keys will be ARM resource ids in the form:
+                  '/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ManagedIdentity/userAssignedIdentities/{identityName}.
+                  The dictionary values can be empty objects ({}) in requests.
+                type: object
+            type: object
+        type: object
+        x-kubernetes-validations:
+        - fieldPath: .spec.owner
+          message: spec.owner cannot be changed or removed; delete the object and
+            create it again
+          reason: FieldValueForbidden
+          rule: '!has(oldSelf.spec) || !has(oldSelf.spec.owner) || (has(self.spec)
+            && has(self.spec.owner) && self.spec.owner == oldSelf.spec.owner)'
+        - fieldPath: .spec.azureName
+          message: spec.azureName cannot be changed or removed once set; delete the
+            object and create it again
+          reason: FieldValueForbidden
+          rule: '!has(oldSelf.spec) || !has(oldSelf.spec.azureName) || size(oldSelf.spec.azureName)
+            == 0 || (has(self.spec) && has(self.spec.azureName) && self.spec.azureName
+            == oldSelf.spec.azureName)'
+    served: true
+    storage: true
+    subresources:
+      status: {}

@@ -1,0 +1,1953 @@
+---
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  annotations:
+    controller-gen.kubebuilder.io/version: v0.19.0
+  name: clustersdeploymentsettings.azurestackhci.azure.hfl.dev
+spec:
+  group: azurestackhci.azure.hfl.dev
+  names:
+    categories:
+    - azure
+    - azurestackhci
+    kind: ClustersDeploymentSetting
+    listKind: ClustersDeploymentSettingList
+    plural: clustersdeploymentsettings
+    singular: clustersdeploymentsetting
+  scope: Namespaced
+  versions:
+  - additionalPrinterColumns:
+    - jsonPath: .status.conditions[?(@.type=='Ready')].status
+      name: Ready
+      type: string
+    - jsonPath: .status.conditions[?(@.type=='Ready')].severity
+      name: Severity
+      type: string
+    - jsonPath: .status.conditions[?(@.type=='Ready')].reason
+      name: Reason
+      type: string
+    - jsonPath: .status.conditions[?(@.type=='Ready')].message
+      name: Message
+      type: string
+    name: v20261001
+    schema:
+      openAPIV3Schema:
+        description: |-
+          Generator information:
+          - Generated from: /azurestackhci/resource-manager/Microsoft.AzureStackHCI/StackHCI/stable/2026-10-01/hci.json
+          - ARM URI: /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureStackHCI/clusters/{clusterName}/deploymentSettings/{deploymentSettingsName}
+        properties:
+          apiVersion:
+            description: |-
+              APIVersion defines the versioned schema of this representation of an object.
+              Servers should convert recognized schemas to the latest internal value, and
+              may reject unrecognized values.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
+            type: string
+          kind:
+            description: |-
+              Kind is a string value representing the REST resource this object represents.
+              Servers may infer this from the endpoint the client submits requests to.
+              Cannot be updated.
+              In CamelCase.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
+            type: string
+          metadata:
+            type: object
+          spec:
+            properties:
+              arcNodeResourceReferences:
+                description: 'ArcNodeResourceReferences: Azure resource ids of Arc
+                  machines to be part of cluster.'
+                items:
+                  description: ResourceReference represents a resource reference,
+                    either to a Kubernetes resource or directly to an Azure resource
+                    via ARMID
+                  properties:
+                    armId:
+                      description: |-
+                        ARMID is a string of the form /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}.
+                        The /resourcegroups/{resourceGroupName} bit is optional as some resources are scoped at the subscription level
+                        ARMID is mutually exclusive with Group, Kind, Namespace and Name.
+                      pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                      type: string
+                    group:
+                      description: Group is the Kubernetes group of the resource.
+                      type: string
+                    kind:
+                      description: Kind is the Kubernetes kind of the resource.
+                      type: string
+                    name:
+                      description: Name is the Kubernetes name of the resource.
+                      type: string
+                  type: object
+                type: array
+              azureName:
+                description: |-
+                  AzureName: The name of the resource in Azure. This is often the same as the name of the resource in Kubernetes but it
+                  doesn't have to be.
+                pattern: ^[a-zA-Z0-9-]{3,24}$
+                type: string
+              deploymentConfiguration:
+                description: 'DeploymentConfiguration: Scale units will contains list
+                  of deployment data'
+                properties:
+                  scaleUnits:
+                    description: 'ScaleUnits: Scale units will contains list of deployment
+                      data'
+                    items:
+                      description: Scale units will contains list of deployment data
+                      properties:
+                        deploymentData:
+                          description: 'DeploymentData: Deployment Data to deploy
+                            AzureStackHCI Cluster.'
+                          properties:
+                            adouPath:
+                              description: 'AdouPath: The path to the Active Directory
+                                Organizational Unit container object prepared for
+                                the deployment.'
+                              type: string
+                            cluster:
+                              description: 'Cluster: Observability config to deploy
+                                AzureStackHCI Cluster.'
+                              properties:
+                                azureServiceEndpoint:
+                                  description: |-
+                                    AzureServiceEndpoint: For Azure blob service endpoint type, select either Default or Custom domain. If you selected
+                                    Custom domain, enter the domain for the blob service in this format core.windows.net.
+                                  type: string
+                                cloudAccountName:
+                                  description: 'CloudAccountName: Specify the Azure
+                                    Storage account name for cloud witness for your
+                                    Azure Stack HCI cluster.'
+                                  type: string
+                                clusterPattern:
+                                  description: 'ClusterPattern: Cluster Pattern supported.'
+                                  enum:
+                                  - RackAware
+                                  - Standard
+                                  type: string
+                                name:
+                                  description: 'Name: The cluster name provided when
+                                    preparing Active Directory.'
+                                  type: string
+                                witnessPath:
+                                  description: 'WitnessPath: Specify the fileshare
+                                    path for the local witness for your Azure Stack
+                                    HCI cluster.'
+                                  type: string
+                                witnessType:
+                                  description: |-
+                                    WitnessType: Use a cloud witness if you have internet access and if you use an Azure Storage account to provide a vote
+                                    on cluster quorum. A cloud witness uses Azure Blob Storage to read or write a blob file and then uses it to arbitrate in
+                                    split-brain resolution. Only allowed values are 'Cloud', 'FileShare'.
+                                  type: string
+                              type: object
+                            domainFqdn:
+                              description: 'DomainFqdn: FQDN to deploy cluster'
+                              type: string
+                            hostNetwork:
+                              description: 'HostNetwork: HostNetwork config to deploy
+                                AzureStackHCI Cluster.'
+                              properties:
+                                enableStorageAutoIp:
+                                  description: |-
+                                    EnableStorageAutoIp: Optional parameter required only for 3 Nodes Switchless deployments. This allows users to specify
+                                    IPs and Mask for Storage NICs when Network ATC is not assigning the IPs for storage automatically.
+                                  type: boolean
+                                intents:
+                                  description: |-
+                                    Intents: The network intents assigned to the network reference pattern used for the deployment. Each intent will define
+                                    its own name, traffic type, adapter names, and overrides as recommended by your OEM.
+                                  items:
+                                    description: The Intents of a cluster.
+                                    properties:
+                                      adapter:
+                                        description: 'Adapter: Array of network interfaces
+                                          used for the network intent.'
+                                        items:
+                                          type: string
+                                        type: array
+                                      adapterPropertyOverrides:
+                                        description: 'AdapterPropertyOverrides: Set
+                                          Adapter PropertyOverrides for cluster.'
+                                        properties:
+                                          jumboPacket:
+                                            description: |-
+                                              JumboPacket: This parameter should only be modified based on your OEM guidance. Do not modify this parameter without OEM
+                                              validation.
+                                            type: string
+                                          networkDirect:
+                                            description: |-
+                                              NetworkDirect: This parameter should only be modified based on your OEM guidance. Do not modify this parameter without
+                                              OEM validation.
+                                            type: string
+                                          networkDirectTechnology:
+                                            description: |-
+                                              NetworkDirectTechnology: This parameter should only be modified based on your OEM guidance. Do not modify this parameter
+                                              without OEM validation. Expected values are 'iWARP', 'RoCEv2', 'RoCE'
+                                            type: string
+                                        type: object
+                                      name:
+                                        description: 'Name: Name of the network intent
+                                          you wish to create.'
+                                        type: string
+                                      overrideAdapterProperty:
+                                        description: |-
+                                          OverrideAdapterProperty: This parameter should only be modified based on your OEM guidance. Do not modify this parameter
+                                          without OEM validation.
+                                        type: boolean
+                                      overrideQosPolicy:
+                                        description: |-
+                                          OverrideQosPolicy: This parameter should only be modified based on your OEM guidance. Do not modify this parameter
+                                          without OEM validation.
+                                        type: boolean
+                                      overrideVirtualSwitchConfiguration:
+                                        description: |-
+                                          OverrideVirtualSwitchConfiguration: This parameter should only be modified based on your OEM guidance. Do not modify
+                                          this parameter without OEM validation.
+                                        type: boolean
+                                      qosPolicyOverrides:
+                                        description: 'QosPolicyOverrides: Set QoS
+                                          PolicyOverrides for cluster.'
+                                        properties:
+                                          bandwidthPercentage_SMB:
+                                            description: |-
+                                              BandwidthPercentage_SMB: This parameter should only be modified based on your OEM guidance. Do not modify this parameter
+                                              without OEM validation.
+                                            type: string
+                                          priorityValue8021Action_Cluster:
+                                            description: |-
+                                              PriorityValue8021Action_Cluster: This parameter should only be modified based on your OEM guidance. Do not modify this
+                                              parameter without OEM validation.
+                                            type: string
+                                          priorityValue8021Action_SMB:
+                                            description: |-
+                                              PriorityValue8021Action_SMB: This parameter should only be modified based on your OEM guidance. Do not modify this
+                                              parameter without OEM validation.
+                                            type: string
+                                        type: object
+                                      trafficType:
+                                        description: 'TrafficType: List of network
+                                          traffic types. Only allowed values are ''Compute'',
+                                          ''Storage'', ''Management''.'
+                                        items:
+                                          type: string
+                                        type: array
+                                      virtualSwitchConfigurationOverrides:
+                                        description: 'VirtualSwitchConfigurationOverrides:
+                                          Set virtualSwitch ConfigurationOverrides
+                                          for cluster.'
+                                        properties:
+                                          enableIov:
+                                            description: 'EnableIov: Enable IoV for
+                                              Virtual Switch'
+                                            type: string
+                                          loadBalancingAlgorithm:
+                                            description: 'LoadBalancingAlgorithm:
+                                              Load Balancing Algorithm for Virtual
+                                              Switch'
+                                            type: string
+                                        type: object
+                                    type: object
+                                  type: array
+                                sanNetworks:
+                                  description: 'SanNetworks: SAN network configuration
+                                    for the host network. Applicable when StorageType
+                                    is ''SAN'' or ''SANS2D''.'
+                                  properties:
+                                    clusterNetworkConfig:
+                                      description: 'ClusterNetworkConfig: Cluster
+                                        (CSV/LiveMig) network configuration for SAN
+                                        deployments.'
+                                      properties:
+                                        adapterIPConfig:
+                                          description: 'AdapterIPConfig: Per-adapter
+                                            IP configuration for the cluster network.'
+                                          items:
+                                            description: Per-adapter IP configuration
+                                              for SAN cluster network.
+                                            properties:
+                                              addressPrefix:
+                                                description: 'AddressPrefix: Subnet
+                                                  address prefix in CIDR notation
+                                                  (e.g., 10.10.30.0/24).'
+                                                type: string
+                                              name:
+                                                description: 'Name: Logical name of
+                                                  the adapter IP configuration (e.g.,
+                                                  clusterNetwork-A).'
+                                                type: string
+                                              networkAdapterName:
+                                                description: 'NetworkAdapterName:
+                                                  Physical NIC name (e.g., ethernet
+                                                  3).'
+                                                type: string
+                                              vlanId:
+                                                description: 'VlanId: VLAN ID (0-4095).
+                                                  Value of 0 or omitted means untagged.'
+                                                type: integer
+                                            type: object
+                                          type: array
+                                        adapterProperties:
+                                          description: 'AdapterProperties: QoS and
+                                            adapter overrides for the cluster network.'
+                                          properties:
+                                            bandwidthPercentageSmb:
+                                              description: 'BandwidthPercentageSmb:
+                                                SMB bandwidth percentage (1-97).'
+                                              type: integer
+                                            jumboPacket:
+                                              description: 'JumboPacket: Jumbo frame
+                                                size in bytes.'
+                                              type: integer
+                                            priorityValue8021ActionCluster:
+                                              description: 'PriorityValue8021ActionCluster:
+                                                802.1p priority value for cluster
+                                                traffic.'
+                                              type: integer
+                                            priorityValue8021ActionSmb:
+                                              description: 'PriorityValue8021ActionSmb:
+                                                802.1p priority value for SMB traffic.'
+                                              type: integer
+                                          type: object
+                                      type: object
+                                  type: object
+                                storageConnectivitySwitchless:
+                                  description: |-
+                                    StorageConnectivitySwitchless: Defines how the storage adapters between nodes are connected either switch or switch
+                                    less..
+                                  type: boolean
+                                storageNetworks:
+                                  description: 'StorageNetworks: List of StorageNetworks
+                                    config to deploy AzureStackHCI Cluster.'
+                                  items:
+                                    description: The StorageNetworks of a cluster.
+                                    properties:
+                                      name:
+                                        description: 'Name: Name of the storage network.'
+                                        type: string
+                                      networkAdapterName:
+                                        description: 'NetworkAdapterName: Name of
+                                          the storage network adapter.'
+                                        type: string
+                                      storageAdapterIPInfo:
+                                        description: 'StorageAdapterIPInfo: List of
+                                          Storage adapter physical nodes config to
+                                          deploy AzureStackHCI Cluster.'
+                                        items:
+                                          description: The StorageAdapter physical
+                                            nodes of a cluster.
+                                          properties:
+                                            ipv4Address:
+                                              description: 'Ipv4Address: The IPv4
+                                                address assigned to each storage adapter
+                                                physical node on your Azure Stack
+                                                HCI cluster.'
+                                              type: string
+                                            physicalNode:
+                                              description: 'PhysicalNode: storage
+                                                adapter physical node name.'
+                                              type: string
+                                            subnetMask:
+                                              description: 'SubnetMask: The SubnetMask
+                                                address assigned to each storage adapter
+                                                physical node on your Azure Stack
+                                                HCI cluster.'
+                                              type: string
+                                          type: object
+                                        type: array
+                                      vlanId:
+                                        description: |-
+                                          VlanId: ID specified for the VLAN storage network. This setting is applied to the network interfaces that route the
+                                          storage and VM migration traffic.
+                                        type: string
+                                    type: object
+                                  type: array
+                              type: object
+                            identityProvider:
+                              description: 'IdentityProvider: Identity Provider for
+                                the cluster'
+                              enum:
+                              - ActiveDirectory
+                              - LocalIdentity
+                              type: string
+                            infrastructureNetwork:
+                              description: 'InfrastructureNetwork: InfrastructureNetwork
+                                config to deploy AzureStackHCI Cluster.'
+                              items:
+                                description: The InfrastructureNetwork of a AzureStackHCI
+                                  Cluster.
+                                properties:
+                                  dnsServerConfig:
+                                    description: |-
+                                      DnsServerConfig: Specifies how DNS servers are configured for the infrastructure network. Allowed values are
+                                      'UseDnsServer' to use the provided DNS servers, and 'UseForwarder' to use DNS forwarders.
+                                    enum:
+                                    - UseDnsServer
+                                    - UseForwarder
+                                    type: string
+                                  dnsServers:
+                                    description: 'DnsServers: IPv4 address of the
+                                      DNS servers in your environment.'
+                                    items:
+                                      type: string
+                                    type: array
+                                  dnsZones:
+                                    description: 'DnsZones: Details of the DNS Zones
+                                      to be configured.'
+                                    items:
+                                      description: Details of the DNS Zones to be
+                                        configured.
+                                      properties:
+                                        dnsForwarder:
+                                          description: 'DnsForwarder: Forwarder details
+                                            of the DNS Zone to be configured.'
+                                          items:
+                                            type: string
+                                          type: array
+                                        dnsZoneName:
+                                          description: 'DnsZoneName: Name of the DNS
+                                            Zone to be configured.'
+                                          type: string
+                                      type: object
+                                    type: array
+                                  gateway:
+                                    description: 'Gateway: Default gateway that should
+                                      be used for the provided IP address space.'
+                                    type: string
+                                  ipPools:
+                                    description: 'IpPools: Range of IP addresses from
+                                      which addresses are allocated for nodes within
+                                      a subnet.'
+                                    items:
+                                      description: The dnsServers of a device.
+                                      properties:
+                                        endingAddress:
+                                          description: |-
+                                            EndingAddress: Ending IP address for the management network. A minimum of six free, contiguous IPv4 addresses (excluding
+                                            your host IPs) are needed for infrastructure services such as clustering.
+                                          type: string
+                                        startingAddress:
+                                          description: |-
+                                            StartingAddress: Starting IP address for the management network. A minimum of six free, contiguous IPv4 addresses
+                                            (excluding your host IPs) are needed for infrastructure services such as clustering.
+                                          type: string
+                                      type: object
+                                    type: array
+                                  subnetMask:
+                                    description: 'SubnetMask: Subnet mask that matches
+                                      the provided IP address space.'
+                                    type: string
+                                  useDhcp:
+                                    description: |-
+                                      UseDhcp: Allows customers to use DHCP for Hosts and Cluster IPs. If not declared, the deployment will default to static
+                                      IPs. When true, GW and DNS servers are not required
+                                    type: boolean
+                                type: object
+                              type: array
+                            isManagementCluster:
+                              description: 'IsManagementCluster: Is Management Cluster,
+                                when true indicates that the cluster is used for managing
+                                other clusters'
+                              type: boolean
+                            localAvailabilityZones:
+                              description: 'LocalAvailabilityZones: Local Availability
+                                Zone information for HCI cluster'
+                              items:
+                                description: Local Availability Zone information for
+                                  HCI cluster
+                                properties:
+                                  localAvailabilityZoneName:
+                                    description: 'LocalAvailabilityZoneName: Local
+                                      Availability Zone name for HCI cluster'
+                                    type: string
+                                  nodes:
+                                    description: 'Nodes: Nodes belonging to a particular
+                                      zone'
+                                    items:
+                                      type: string
+                                    type: array
+                                type: object
+                              type: array
+                            namingPrefix:
+                              description: 'NamingPrefix: naming prefix to deploy
+                                cluster.'
+                              pattern: ^[a-zA-Z0-9-]{1,8}$
+                              type: string
+                            observability:
+                              description: 'Observability: Observability config to
+                                deploy AzureStackHCI Cluster.'
+                              properties:
+                                episodicDataUpload:
+                                  description: 'EpisodicDataUpload: When set to true,
+                                    collects log data to facilitate quicker issue
+                                    resolution.'
+                                  type: boolean
+                                euLocation:
+                                  description: |-
+                                    EuLocation: Location of your cluster. The log and diagnostic data is sent to the appropriate diagnostics servers
+                                    depending upon where your cluster resides. Setting this to false results in all data sent to Microsoft to be stored
+                                    outside of the EU.
+                                  type: boolean
+                                streamingDataClient:
+                                  description: 'StreamingDataClient: Enables telemetry
+                                    data to be sent to Microsoft'
+                                  type: boolean
+                              type: object
+                            optionalServices:
+                              description: 'OptionalServices: OptionalServices config
+                                to deploy AzureStackHCI Cluster.'
+                              properties:
+                                customLocation:
+                                  description: 'CustomLocation: The name of custom
+                                    location.'
+                                  type: string
+                              type: object
+                            physicalNodes:
+                              description: 'PhysicalNodes: list of physical nodes
+                                config to deploy AzureStackHCI Cluster.'
+                              items:
+                                description: The PhysicalNodes of a cluster.
+                                properties:
+                                  ipv4Address:
+                                    description: 'Ipv4Address: The IPv4 address assigned
+                                      to each physical server on your Azure Stack
+                                      HCI cluster.'
+                                    type: string
+                                  name:
+                                    description: 'Name: NETBIOS name of each physical
+                                      server on your Azure Stack HCI cluster.'
+                                    type: string
+                                type: object
+                              type: array
+                            sdnIntegration:
+                              description: 'SdnIntegration: SDN Integration config
+                                to deploy AzureStackHCI Cluster.'
+                              properties:
+                                networkController:
+                                  description: 'NetworkController: network controller
+                                    config for SDN Integration to deploy AzureStackHCI
+                                    Cluster.'
+                                  properties:
+                                    macAddressPoolStart:
+                                      description: 'MacAddressPoolStart: macAddressPoolStart
+                                        of network controller used for SDN Integration.'
+                                      type: string
+                                    macAddressPoolStop:
+                                      description: 'MacAddressPoolStop: macAddressPoolStop
+                                        of network controller used for SDN Integration.'
+                                      type: string
+                                    networkVirtualizationEnabled:
+                                      description: 'NetworkVirtualizationEnabled:
+                                        NetworkVirtualizationEnabled of network controller
+                                        used for SDN Integration.'
+                                      type: boolean
+                                  type: object
+                              type: object
+                            secrets:
+                              description: 'Secrets: secrets used for cloud deployment.'
+                              items:
+                                description: Protected parameters list stored in keyvault.
+                                properties:
+                                  eceSecretName:
+                                    description: 'EceSecretName: Secret name expected
+                                      for Enterprise Cloud Engine (ECE) deployment.'
+                                    enum:
+                                    - AzureStackLCMUserCredential
+                                    - chapCredential
+                                    - DefaultARBApplication
+                                    - LocalAdminCredential
+                                    - mutualChapCredential
+                                    - WitnessStorageKey
+                                    type: string
+                                  secretLocation:
+                                    description: 'SecretLocation: Secret URI stored
+                                      in keyvault.'
+                                    pattern: ^[a-zA-Z][a-zA-Z0-9+-.]*:[^\s]*$
+                                    type: string
+                                  secretName:
+                                    description: 'SecretName: Secret name stored in
+                                      keyvault.'
+                                    type: string
+                                type: object
+                              type: array
+                            secretsLocation:
+                              description: |-
+                                SecretsLocation: Azure key vault endpoint. This property is deprecated from 2023-12-01-preview. Please use secrets
+                                property instead.
+                              type: string
+                            securitySettings:
+                              description: 'SecuritySettings: SecuritySettings to
+                                deploy AzureStackHCI Cluster.'
+                              properties:
+                                bitlockerBootVolume:
+                                  description: |-
+                                    BitlockerBootVolume: When set to true, BitLocker XTS_AES 256-bit encryption is enabled for all data-at-rest on the OS
+                                    volume of your Azure Stack HCI cluster. This setting is TPM-hardware dependent.
+                                  type: boolean
+                                bitlockerDataVolumes:
+                                  description: |-
+                                    BitlockerDataVolumes: When set to true, BitLocker XTS-AES 256-bit encryption is enabled for all data-at-rest on your
+                                    Azure Stack HCI cluster shared volumes.
+                                  type: boolean
+                                credentialGuardEnforced:
+                                  description: 'CredentialGuardEnforced: When set
+                                    to true, Credential Guard is enabled.'
+                                  type: boolean
+                                driftControlEnforced:
+                                  description: 'DriftControlEnforced: When set to
+                                    true, the security baseline is re-applied regularly.'
+                                  type: boolean
+                                drtmProtection:
+                                  description: 'DrtmProtection: By default, Secure
+                                    Boot is enabled on your Azure HCI cluster. This
+                                    setting is hardware dependent.'
+                                  type: boolean
+                                hvciProtection:
+                                  description: 'HvciProtection: By default, Hypervisor-protected
+                                    Code Integrity is enabled on your Azure HCI cluster.'
+                                  type: boolean
+                                sideChannelMitigationEnforced:
+                                  description: 'SideChannelMitigationEnforced: When
+                                    set to true, all the side channel mitigations
+                                    are enabled'
+                                  type: boolean
+                                smbClusterEncryption:
+                                  description: 'SmbClusterEncryption: When set to
+                                    true, cluster east-west traffic is encrypted.'
+                                  type: boolean
+                                smbSigningEnforced:
+                                  description: 'SmbSigningEnforced: When set to true,
+                                    the SMB default instance requires sign in for
+                                    the client and server services.'
+                                  type: boolean
+                                wdacEnforced:
+                                  description: |-
+                                    WdacEnforced: WDAC is enabled by default and limits the applications and the code that you can run on your Azure Stack
+                                    HCI cluster.
+                                  type: boolean
+                              type: object
+                            storage:
+                              description: 'Storage: Storage config to deploy AzureStackHCI
+                                Cluster.'
+                              properties:
+                                configurationMode:
+                                  description: |-
+                                    ConfigurationMode: By default, this mode is set to Express and your storage is configured as per best practices based on
+                                    the number of nodes in the cluster. Allowed values are 'Express','InfraOnly', 'KeepStorage'
+                                  type: string
+                                s2d:
+                                  description: 'S2D: S2D (Storage Spaces Direct) configuration.
+                                    Applicable when StorageType is ''S2D'' or ''SANS2D''.'
+                                  properties:
+                                    overprovisioningRatio:
+                                      description: 'OverprovisioningRatio: Overprovisioning
+                                        ratio for S2D storage. Allowed values are
+                                        ''0'', ''1'', ''2''.'
+                                      enum:
+                                      - "0"
+                                      - "1"
+                                      - "2"
+                                      type: string
+                                    volumeType:
+                                      description: 'VolumeType: Volume provisioning
+                                        type. Allowed values are ''Fixed'', ''ThinProvisioned''.'
+                                      enum:
+                                      - Fixed
+                                      - ThinProvisioned
+                                      type: string
+                                  type: object
+                                san:
+                                  description: 'San: SAN (Storage Area Network) configuration.
+                                    Applicable when StorageType is ''SAN'' or ''SANS2D''.'
+                                  properties:
+                                    infraPerfLunId:
+                                      description: 'InfraPerfLunId: Infrastructure
+                                        performance LUN ID.'
+                                      type: string
+                                    infraVolLunId:
+                                      description: 'InfraVolLunId: Infrastructure
+                                        volume LUN ID (e.g. PURE1234567890ABCDEF).'
+                                      type: string
+                                  type: object
+                                storageType:
+                                  description: 'StorageType: Storage type for the
+                                    HCI Cluster. Allowed values are ''S2D'', ''SAN'',
+                                    ''SANS2D''.'
+                                  enum:
+                                  - S2D
+                                  - SAN
+                                  - SANS2D
+                                  type: string
+                              type: object
+                          type: object
+                        sbePartnerInfo:
+                          description: 'SbePartnerInfo: Solution builder extension
+                            (SBE) partner properties'
+                          properties:
+                            credentialList:
+                              description: 'CredentialList: SBE credentials list for
+                                AzureStackHCI cluster deployment.'
+                              items:
+                                description: secrets used for solution builder extension
+                                  (SBE) partner extensibility.
+                                properties:
+                                  eceSecretName:
+                                    description: 'EceSecretName: secret name expected
+                                      for Enterprise Cloud Engine (ECE).'
+                                    type: string
+                                  secretLocation:
+                                    description: 'SecretLocation: secret URI stored
+                                      in keyvault.'
+                                    pattern: ^[a-zA-Z][a-zA-Z0-9+-.]*:[^\s]*$
+                                    type: string
+                                  secretName:
+                                    description: 'SecretName: secret name stored in
+                                      keyvault.'
+                                    type: string
+                                type: object
+                              type: array
+                            partnerProperties:
+                              description: 'PartnerProperties: List of SBE partner
+                                properties for AzureStackHCI cluster deployment.'
+                              items:
+                                description: Solution builder extension (SBE) partner
+                                  properties object.
+                                properties:
+                                  name:
+                                    description: 'Name: SBE partner property name.'
+                                    type: string
+                                  value:
+                                    description: 'Value: SBE partner property value.'
+                                    type: string
+                                type: object
+                              type: array
+                            sbeDeploymentInfo:
+                              description: |-
+                                SbeDeploymentInfo: SBE package and manifest information for the solution Builder Extension staged for AzureStackHCI
+                                cluster deployment.
+                              properties:
+                                family:
+                                  description: 'Family: SBE family name.'
+                                  type: string
+                                publisher:
+                                  description: 'Publisher: SBE manifest publisher.'
+                                  type: string
+                                sbeManifestCreationDate:
+                                  description: 'SbeManifestCreationDate: SBE Manifest
+                                    Creation Date.'
+                                  type: string
+                                sbeManifestSource:
+                                  description: 'SbeManifestSource: SBE Manifest Source.'
+                                  type: string
+                                version:
+                                  description: 'Version: SBE package version.'
+                                  type: string
+                              type: object
+                          type: object
+                      required:
+                      - deploymentData
+                      type: object
+                    type: array
+                  version:
+                    description: 'Version: deployment template version'
+                    type: string
+                required:
+                - scaleUnits
+                type: object
+              deploymentMode:
+                description: 'DeploymentMode: The deployment mode for cluster deployment.'
+                enum:
+                - Deploy
+                - Validate
+                type: string
+              operationType:
+                description: 'OperationType: The intended operation for a cluster.'
+                enum:
+                - ClusterProvisioning
+                - ClusterUpgrade
+                type: string
+              operatorSpec:
+                description: |-
+                  OperatorSpec: The specification for configuring operator behavior. This field is interpreted by the operator and not
+                  passed directly to Azure
+                properties:
+                  configMapExpressions:
+                    description: 'ConfigMapExpressions: configures where to place
+                      operator written dynamic ConfigMaps (created with CEL expressions).'
+                    items:
+                      description: |-
+                        DestinationExpression is a CEL expression and a destination to store the result in. The destination may
+                        be a secret or a configmap. The value of the expression is stored at the specified location in
+                        the destination.
+                      properties:
+                        annotations:
+                          additionalProperties:
+                            type: string
+                          description: Annotations is an optional set of annotations
+                            to apply to the destination resource.
+                          type: object
+                        key:
+                          description: |-
+                            Key is the key in the ConfigMap or Secret being written to. If the CEL expression in Value returns a string
+                            this is required to identify what key to write to. If the CEL expression in Value returns a map[string]string
+                            Key must not be set, instead the keys written will be determined dynamically based on the keys of the resulting
+                            map[string]string.
+                          type: string
+                        labels:
+                          additionalProperties:
+                            type: string
+                          description: Labels is an optional set of labels to apply
+                            to the destination resource.
+                          type: object
+                        name:
+                          description: |-
+                            Name is the name of the Kubernetes configmap or secret to write to.
+                            The configmap or secret will be created in the same namespace as the resource.
+                          type: string
+                        value:
+                          description: |-
+                            Value is a CEL expression. The CEL expression may return a string or a map[string]string. For more information
+                            on CEL in ASO see https://azure.github.io/azure-service-operator/guide/expressions/
+                          type: string
+                      required:
+                      - name
+                      - value
+                      type: object
+                    type: array
+                  secretExpressions:
+                    description: 'SecretExpressions: configures where to place operator
+                      written dynamic secrets (created with CEL expressions).'
+                    items:
+                      description: |-
+                        DestinationExpression is a CEL expression and a destination to store the result in. The destination may
+                        be a secret or a configmap. The value of the expression is stored at the specified location in
+                        the destination.
+                      properties:
+                        annotations:
+                          additionalProperties:
+                            type: string
+                          description: Annotations is an optional set of annotations
+                            to apply to the destination resource.
+                          type: object
+                        key:
+                          description: |-
+                            Key is the key in the ConfigMap or Secret being written to. If the CEL expression in Value returns a string
+                            this is required to identify what key to write to. If the CEL expression in Value returns a map[string]string
+                            Key must not be set, instead the keys written will be determined dynamically based on the keys of the resulting
+                            map[string]string.
+                          type: string
+                        labels:
+                          additionalProperties:
+                            type: string
+                          description: Labels is an optional set of labels to apply
+                            to the destination resource.
+                          type: object
+                        name:
+                          description: |-
+                            Name is the name of the Kubernetes configmap or secret to write to.
+                            The configmap or secret will be created in the same namespace as the resource.
+                          type: string
+                        value:
+                          description: |-
+                            Value is a CEL expression. The CEL expression may return a string or a map[string]string. For more information
+                            on CEL in ASO see https://azure.github.io/azure-service-operator/guide/expressions/
+                          type: string
+                      required:
+                      - name
+                      - value
+                      type: object
+                    type: array
+                type: object
+              owner:
+                description: |-
+                  Owner: The owner of the resource. The owner controls where the resource goes when it is deployed. The owner also
+                  controls the resources lifecycle. When the owner is deleted the resource will also be deleted. Owner is expected to be a
+                  reference to a azurestackhci.azure.hfl.dev/Cluster resource
+                properties:
+                  armId:
+                    pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                    type: string
+                  name:
+                    description: This is the name of the Kubernetes resource to reference.
+                    type: string
+                type: object
+                x-kubernetes-validations:
+                - message: set exactly one of name and armId
+                  rule: has(self.name) != has(self.armId)
+            required:
+            - arcNodeResourceReferences
+            - deploymentConfiguration
+            - deploymentMode
+            - owner
+            type: object
+          status:
+            properties:
+              arcNodeResourceIds:
+                description: 'ArcNodeResourceIds: Azure resource ids of Arc machines
+                  to be part of cluster.'
+                items:
+                  type: string
+                type: array
+              conditions:
+                description: 'Conditions: The observed state of the resource'
+                items:
+                  description: Condition defines an extension to status (an observation)
+                    of a resource
+                  properties:
+                    lastTransitionTime:
+                      description: LastTransitionTime is the last time the condition
+                        transitioned from one status to another.
+                      format: date-time
+                      type: string
+                    message:
+                      description: Message is a human readable message indicating
+                        details about the transition. This field may be empty.
+                      type: string
+                    observedGeneration:
+                      description: |-
+                        ObservedGeneration is the .metadata.generation that the condition was set based upon. For instance, if
+                        .metadata.generation is currently 12, but the .status.condition[x].observedGeneration is 9, the condition is out of date
+                        with respect to the current state of the instance.
+                      format: int64
+                      type: integer
+                    reason:
+                      description: |-
+                        Reason for the condition's last transition.
+                        Reasons are upper CamelCase (PascalCase) with no spaces. A reason is always provided, this field will not be empty.
+                      type: string
+                    severity:
+                      description: |-
+                        Severity with which to treat failures of this type of condition.
+                        For conditions which have positive polarity (Status == True is their normal/healthy state), this will be omitted when Status == True
+                        For conditions which have negative polarity (Status == False is their normal/healthy state), this will be omitted when Status == False.
+                        This is omitted in all cases when Status == Unknown
+                      type: string
+                    status:
+                      description: Status of the condition, one of True, False, or
+                        Unknown.
+                      type: string
+                    type:
+                      description: Type of condition.
+                      type: string
+                  required:
+                  - lastTransitionTime
+                  - reason
+                  - status
+                  - type
+                  type: object
+                type: array
+              deploymentConfiguration:
+                description: 'DeploymentConfiguration: Scale units will contains list
+                  of deployment data'
+                properties:
+                  scaleUnits:
+                    description: 'ScaleUnits: Scale units will contains list of deployment
+                      data'
+                    items:
+                      description: Scale units will contains list of deployment data
+                      properties:
+                        deploymentData:
+                          description: 'DeploymentData: Deployment Data to deploy
+                            AzureStackHCI Cluster.'
+                          properties:
+                            adouPath:
+                              description: 'AdouPath: The path to the Active Directory
+                                Organizational Unit container object prepared for
+                                the deployment.'
+                              type: string
+                            assemblyInfo:
+                              description: 'AssemblyInfo: Assembly Package details
+                                for Validated Solution Recipe for AzureStackHCI Cluster'
+                              properties:
+                                packageVersion:
+                                  description: 'PackageVersion: Assembly Package version
+                                    for Validated Solution Recipe for AzureStackHCI
+                                    Cluster'
+                                  type: string
+                                payload:
+                                  description: 'Payload: Payload properties for Validated
+                                    Solution Recipe for AzureStackHCI Cluster'
+                                  items:
+                                    description: Payload properties for Validated
+                                      Solution Recipe for AzureStackHCI Cluster
+                                    properties:
+                                      fileName:
+                                        description: 'FileName: File name of assembly
+                                          package for Validated Solution Recipe for
+                                          AzureStackHCI Cluster'
+                                        type: string
+                                      hash:
+                                        description: 'Hash: Hash of assembly package
+                                          for Validated Solution Recipe for AzureStackHCI
+                                          Cluster'
+                                        type: string
+                                      identifier:
+                                        description: 'Identifier: assembly identifier
+                                          for Validated Solution Recipe for AzureStackHCI
+                                          Cluster'
+                                        type: string
+                                      url:
+                                        description: 'Url: Url of assembly package
+                                          for Validated Solution Recipe for AzureStackHCI
+                                          Cluster'
+                                        type: string
+                                    type: object
+                                  type: array
+                              type: object
+                            cluster:
+                              description: 'Cluster: Observability config to deploy
+                                AzureStackHCI Cluster.'
+                              properties:
+                                azureServiceEndpoint:
+                                  description: |-
+                                    AzureServiceEndpoint: For Azure blob service endpoint type, select either Default or Custom domain. If you selected
+                                    Custom domain, enter the domain for the blob service in this format core.windows.net.
+                                  type: string
+                                cloudAccountName:
+                                  description: 'CloudAccountName: Specify the Azure
+                                    Storage account name for cloud witness for your
+                                    Azure Stack HCI cluster.'
+                                  type: string
+                                clusterPattern:
+                                  description: 'ClusterPattern: Cluster Pattern supported.'
+                                  type: string
+                                hardwareClass:
+                                  description: 'HardwareClass: Hardware class of the
+                                    cluster.'
+                                  type: string
+                                name:
+                                  description: 'Name: The cluster name provided when
+                                    preparing Active Directory.'
+                                  type: string
+                                witnessPath:
+                                  description: 'WitnessPath: Specify the fileshare
+                                    path for the local witness for your Azure Stack
+                                    HCI cluster.'
+                                  type: string
+                                witnessType:
+                                  description: |-
+                                    WitnessType: Use a cloud witness if you have internet access and if you use an Azure Storage account to provide a vote
+                                    on cluster quorum. A cloud witness uses Azure Blob Storage to read or write a blob file and then uses it to arbitrate in
+                                    split-brain resolution. Only allowed values are 'Cloud', 'FileShare'.
+                                  type: string
+                              type: object
+                            domainFqdn:
+                              description: 'DomainFqdn: FQDN to deploy cluster'
+                              type: string
+                            hostNetwork:
+                              description: 'HostNetwork: HostNetwork config to deploy
+                                AzureStackHCI Cluster.'
+                              properties:
+                                enableStorageAutoIp:
+                                  description: |-
+                                    EnableStorageAutoIp: Optional parameter required only for 3 Nodes Switchless deployments. This allows users to specify
+                                    IPs and Mask for Storage NICs when Network ATC is not assigning the IPs for storage automatically.
+                                  type: boolean
+                                intents:
+                                  description: |-
+                                    Intents: The network intents assigned to the network reference pattern used for the deployment. Each intent will define
+                                    its own name, traffic type, adapter names, and overrides as recommended by your OEM.
+                                  items:
+                                    description: The Intents of a cluster.
+                                    properties:
+                                      adapter:
+                                        description: 'Adapter: Array of network interfaces
+                                          used for the network intent.'
+                                        items:
+                                          type: string
+                                        type: array
+                                      adapterPropertyOverrides:
+                                        description: 'AdapterPropertyOverrides: Set
+                                          Adapter PropertyOverrides for cluster.'
+                                        properties:
+                                          jumboPacket:
+                                            description: |-
+                                              JumboPacket: This parameter should only be modified based on your OEM guidance. Do not modify this parameter without OEM
+                                              validation.
+                                            type: string
+                                          networkDirect:
+                                            description: |-
+                                              NetworkDirect: This parameter should only be modified based on your OEM guidance. Do not modify this parameter without
+                                              OEM validation.
+                                            type: string
+                                          networkDirectTechnology:
+                                            description: |-
+                                              NetworkDirectTechnology: This parameter should only be modified based on your OEM guidance. Do not modify this parameter
+                                              without OEM validation. Expected values are 'iWARP', 'RoCEv2', 'RoCE'
+                                            type: string
+                                        type: object
+                                      name:
+                                        description: 'Name: Name of the network intent
+                                          you wish to create.'
+                                        type: string
+                                      overrideAdapterProperty:
+                                        description: |-
+                                          OverrideAdapterProperty: This parameter should only be modified based on your OEM guidance. Do not modify this parameter
+                                          without OEM validation.
+                                        type: boolean
+                                      overrideQosPolicy:
+                                        description: |-
+                                          OverrideQosPolicy: This parameter should only be modified based on your OEM guidance. Do not modify this parameter
+                                          without OEM validation.
+                                        type: boolean
+                                      overrideVirtualSwitchConfiguration:
+                                        description: |-
+                                          OverrideVirtualSwitchConfiguration: This parameter should only be modified based on your OEM guidance. Do not modify
+                                          this parameter without OEM validation.
+                                        type: boolean
+                                      qosPolicyOverrides:
+                                        description: 'QosPolicyOverrides: Set QoS
+                                          PolicyOverrides for cluster.'
+                                        properties:
+                                          bandwidthPercentage_SMB:
+                                            description: |-
+                                              BandwidthPercentage_SMB: This parameter should only be modified based on your OEM guidance. Do not modify this parameter
+                                              without OEM validation.
+                                            type: string
+                                          priorityValue8021Action_Cluster:
+                                            description: |-
+                                              PriorityValue8021Action_Cluster: This parameter should only be modified based on your OEM guidance. Do not modify this
+                                              parameter without OEM validation.
+                                            type: string
+                                          priorityValue8021Action_SMB:
+                                            description: |-
+                                              PriorityValue8021Action_SMB: This parameter should only be modified based on your OEM guidance. Do not modify this
+                                              parameter without OEM validation.
+                                            type: string
+                                        type: object
+                                      trafficType:
+                                        description: 'TrafficType: List of network
+                                          traffic types. Only allowed values are ''Compute'',
+                                          ''Storage'', ''Management''.'
+                                        items:
+                                          type: string
+                                        type: array
+                                      virtualSwitchConfigurationOverrides:
+                                        description: 'VirtualSwitchConfigurationOverrides:
+                                          Set virtualSwitch ConfigurationOverrides
+                                          for cluster.'
+                                        properties:
+                                          enableIov:
+                                            description: 'EnableIov: Enable IoV for
+                                              Virtual Switch'
+                                            type: string
+                                          loadBalancingAlgorithm:
+                                            description: 'LoadBalancingAlgorithm:
+                                              Load Balancing Algorithm for Virtual
+                                              Switch'
+                                            type: string
+                                        type: object
+                                    type: object
+                                  type: array
+                                sanNetworks:
+                                  description: 'SanNetworks: SAN network configuration
+                                    for the host network. Applicable when StorageType
+                                    is ''SAN'' or ''SANS2D''.'
+                                  properties:
+                                    clusterNetworkConfig:
+                                      description: 'ClusterNetworkConfig: Cluster
+                                        (CSV/LiveMig) network configuration for SAN
+                                        deployments.'
+                                      properties:
+                                        adapterIPConfig:
+                                          description: 'AdapterIPConfig: Per-adapter
+                                            IP configuration for the cluster network.'
+                                          items:
+                                            description: Per-adapter IP configuration
+                                              for SAN cluster network.
+                                            properties:
+                                              addressPrefix:
+                                                description: 'AddressPrefix: Subnet
+                                                  address prefix in CIDR notation
+                                                  (e.g., 10.10.30.0/24).'
+                                                type: string
+                                              name:
+                                                description: 'Name: Logical name of
+                                                  the adapter IP configuration (e.g.,
+                                                  clusterNetwork-A).'
+                                                type: string
+                                              networkAdapterName:
+                                                description: 'NetworkAdapterName:
+                                                  Physical NIC name (e.g., ethernet
+                                                  3).'
+                                                type: string
+                                              vlanId:
+                                                description: 'VlanId: VLAN ID (0-4095).
+                                                  Value of 0 or omitted means untagged.'
+                                                type: integer
+                                            type: object
+                                          type: array
+                                        adapterProperties:
+                                          description: 'AdapterProperties: QoS and
+                                            adapter overrides for the cluster network.'
+                                          properties:
+                                            bandwidthPercentageSmb:
+                                              description: 'BandwidthPercentageSmb:
+                                                SMB bandwidth percentage (1-97).'
+                                              type: integer
+                                            jumboPacket:
+                                              description: 'JumboPacket: Jumbo frame
+                                                size in bytes.'
+                                              type: integer
+                                            priorityValue8021ActionCluster:
+                                              description: 'PriorityValue8021ActionCluster:
+                                                802.1p priority value for cluster
+                                                traffic.'
+                                              type: integer
+                                            priorityValue8021ActionSmb:
+                                              description: 'PriorityValue8021ActionSmb:
+                                                802.1p priority value for SMB traffic.'
+                                              type: integer
+                                          type: object
+                                      type: object
+                                  type: object
+                                storageConnectivitySwitchless:
+                                  description: |-
+                                    StorageConnectivitySwitchless: Defines how the storage adapters between nodes are connected either switch or switch
+                                    less..
+                                  type: boolean
+                                storageNetworks:
+                                  description: 'StorageNetworks: List of StorageNetworks
+                                    config to deploy AzureStackHCI Cluster.'
+                                  items:
+                                    description: The StorageNetworks of a cluster.
+                                    properties:
+                                      name:
+                                        description: 'Name: Name of the storage network.'
+                                        type: string
+                                      networkAdapterName:
+                                        description: 'NetworkAdapterName: Name of
+                                          the storage network adapter.'
+                                        type: string
+                                      storageAdapterIPInfo:
+                                        description: 'StorageAdapterIPInfo: List of
+                                          Storage adapter physical nodes config to
+                                          deploy AzureStackHCI Cluster.'
+                                        items:
+                                          description: The StorageAdapter physical
+                                            nodes of a cluster.
+                                          properties:
+                                            ipv4Address:
+                                              description: 'Ipv4Address: The IPv4
+                                                address assigned to each storage adapter
+                                                physical node on your Azure Stack
+                                                HCI cluster.'
+                                              type: string
+                                            physicalNode:
+                                              description: 'PhysicalNode: storage
+                                                adapter physical node name.'
+                                              type: string
+                                            subnetMask:
+                                              description: 'SubnetMask: The SubnetMask
+                                                address assigned to each storage adapter
+                                                physical node on your Azure Stack
+                                                HCI cluster.'
+                                              type: string
+                                          type: object
+                                        type: array
+                                      vlanId:
+                                        description: |-
+                                          VlanId: ID specified for the VLAN storage network. This setting is applied to the network interfaces that route the
+                                          storage and VM migration traffic.
+                                        type: string
+                                    type: object
+                                  type: array
+                              type: object
+                            identityProvider:
+                              description: 'IdentityProvider: Identity Provider for
+                                the cluster'
+                              type: string
+                            infrastructureNetwork:
+                              description: 'InfrastructureNetwork: InfrastructureNetwork
+                                config to deploy AzureStackHCI Cluster.'
+                              items:
+                                description: The InfrastructureNetwork of a AzureStackHCI
+                                  Cluster.
+                                properties:
+                                  dnsServerConfig:
+                                    description: |-
+                                      DnsServerConfig: Specifies how DNS servers are configured for the infrastructure network. Allowed values are
+                                      'UseDnsServer' to use the provided DNS servers, and 'UseForwarder' to use DNS forwarders.
+                                    type: string
+                                  dnsServers:
+                                    description: 'DnsServers: IPv4 address of the
+                                      DNS servers in your environment.'
+                                    items:
+                                      type: string
+                                    type: array
+                                  dnsZones:
+                                    description: 'DnsZones: Details of the DNS Zones
+                                      to be configured.'
+                                    items:
+                                      description: Details of the DNS Zones to be
+                                        configured.
+                                      properties:
+                                        dnsForwarder:
+                                          description: 'DnsForwarder: Forwarder details
+                                            of the DNS Zone to be configured.'
+                                          items:
+                                            type: string
+                                          type: array
+                                        dnsZoneName:
+                                          description: 'DnsZoneName: Name of the DNS
+                                            Zone to be configured.'
+                                          type: string
+                                      type: object
+                                    type: array
+                                  gateway:
+                                    description: 'Gateway: Default gateway that should
+                                      be used for the provided IP address space.'
+                                    type: string
+                                  ipPools:
+                                    description: 'IpPools: Range of IP addresses from
+                                      which addresses are allocated for nodes within
+                                      a subnet.'
+                                    items:
+                                      description: The dnsServers of a device.
+                                      properties:
+                                        endingAddress:
+                                          description: |-
+                                            EndingAddress: Ending IP address for the management network. A minimum of six free, contiguous IPv4 addresses (excluding
+                                            your host IPs) are needed for infrastructure services such as clustering.
+                                          type: string
+                                        startingAddress:
+                                          description: |-
+                                            StartingAddress: Starting IP address for the management network. A minimum of six free, contiguous IPv4 addresses
+                                            (excluding your host IPs) are needed for infrastructure services such as clustering.
+                                          type: string
+                                      type: object
+                                    type: array
+                                  subnetMask:
+                                    description: 'SubnetMask: Subnet mask that matches
+                                      the provided IP address space.'
+                                    type: string
+                                  useDhcp:
+                                    description: |-
+                                      UseDhcp: Allows customers to use DHCP for Hosts and Cluster IPs. If not declared, the deployment will default to static
+                                      IPs. When true, GW and DNS servers are not required
+                                    type: boolean
+                                type: object
+                              type: array
+                            isManagementCluster:
+                              description: 'IsManagementCluster: Is Management Cluster,
+                                when true indicates that the cluster is used for managing
+                                other clusters'
+                              type: boolean
+                            localAvailabilityZones:
+                              description: 'LocalAvailabilityZones: Local Availability
+                                Zone information for HCI cluster'
+                              items:
+                                description: Local Availability Zone information for
+                                  HCI cluster
+                                properties:
+                                  localAvailabilityZoneName:
+                                    description: 'LocalAvailabilityZoneName: Local
+                                      Availability Zone name for HCI cluster'
+                                    type: string
+                                  nodes:
+                                    description: 'Nodes: Nodes belonging to a particular
+                                      zone'
+                                    items:
+                                      type: string
+                                    type: array
+                                type: object
+                              type: array
+                            namingPrefix:
+                              description: 'NamingPrefix: naming prefix to deploy
+                                cluster.'
+                              type: string
+                            observability:
+                              description: 'Observability: Observability config to
+                                deploy AzureStackHCI Cluster.'
+                              properties:
+                                episodicDataUpload:
+                                  description: 'EpisodicDataUpload: When set to true,
+                                    collects log data to facilitate quicker issue
+                                    resolution.'
+                                  type: boolean
+                                euLocation:
+                                  description: |-
+                                    EuLocation: Location of your cluster. The log and diagnostic data is sent to the appropriate diagnostics servers
+                                    depending upon where your cluster resides. Setting this to false results in all data sent to Microsoft to be stored
+                                    outside of the EU.
+                                  type: boolean
+                                streamingDataClient:
+                                  description: 'StreamingDataClient: Enables telemetry
+                                    data to be sent to Microsoft'
+                                  type: boolean
+                              type: object
+                            optionalServices:
+                              description: 'OptionalServices: OptionalServices config
+                                to deploy AzureStackHCI Cluster.'
+                              properties:
+                                customLocation:
+                                  description: 'CustomLocation: The name of custom
+                                    location.'
+                                  type: string
+                              type: object
+                            physicalNodes:
+                              description: 'PhysicalNodes: list of physical nodes
+                                config to deploy AzureStackHCI Cluster.'
+                              items:
+                                description: The PhysicalNodes of a cluster.
+                                properties:
+                                  ipv4Address:
+                                    description: 'Ipv4Address: The IPv4 address assigned
+                                      to each physical server on your Azure Stack
+                                      HCI cluster.'
+                                    type: string
+                                  name:
+                                    description: 'Name: NETBIOS name of each physical
+                                      server on your Azure Stack HCI cluster.'
+                                    type: string
+                                type: object
+                              type: array
+                            sdnIntegration:
+                              description: 'SdnIntegration: SDN Integration config
+                                to deploy AzureStackHCI Cluster.'
+                              properties:
+                                networkController:
+                                  description: 'NetworkController: network controller
+                                    config for SDN Integration to deploy AzureStackHCI
+                                    Cluster.'
+                                  properties:
+                                    macAddressPoolStart:
+                                      description: 'MacAddressPoolStart: macAddressPoolStart
+                                        of network controller used for SDN Integration.'
+                                      type: string
+                                    macAddressPoolStop:
+                                      description: 'MacAddressPoolStop: macAddressPoolStop
+                                        of network controller used for SDN Integration.'
+                                      type: string
+                                    networkVirtualizationEnabled:
+                                      description: 'NetworkVirtualizationEnabled:
+                                        NetworkVirtualizationEnabled of network controller
+                                        used for SDN Integration.'
+                                      type: boolean
+                                  type: object
+                              type: object
+                            secrets:
+                              description: 'Secrets: secrets used for cloud deployment.'
+                              items:
+                                description: Protected parameters list stored in keyvault.
+                                properties:
+                                  eceSecretName:
+                                    description: 'EceSecretName: Secret name expected
+                                      for Enterprise Cloud Engine (ECE) deployment.'
+                                    type: string
+                                  secretLocation:
+                                    description: 'SecretLocation: Secret URI stored
+                                      in keyvault.'
+                                    type: string
+                                  secretName:
+                                    description: 'SecretName: Secret name stored in
+                                      keyvault.'
+                                    type: string
+                                type: object
+                              type: array
+                            secretsLocation:
+                              description: |-
+                                SecretsLocation: Azure key vault endpoint. This property is deprecated from 2023-12-01-preview. Please use secrets
+                                property instead.
+                              type: string
+                            securitySettings:
+                              description: 'SecuritySettings: SecuritySettings to
+                                deploy AzureStackHCI Cluster.'
+                              properties:
+                                bitlockerBootVolume:
+                                  description: |-
+                                    BitlockerBootVolume: When set to true, BitLocker XTS_AES 256-bit encryption is enabled for all data-at-rest on the OS
+                                    volume of your Azure Stack HCI cluster. This setting is TPM-hardware dependent.
+                                  type: boolean
+                                bitlockerDataVolumes:
+                                  description: |-
+                                    BitlockerDataVolumes: When set to true, BitLocker XTS-AES 256-bit encryption is enabled for all data-at-rest on your
+                                    Azure Stack HCI cluster shared volumes.
+                                  type: boolean
+                                credentialGuardEnforced:
+                                  description: 'CredentialGuardEnforced: When set
+                                    to true, Credential Guard is enabled.'
+                                  type: boolean
+                                driftControlEnforced:
+                                  description: 'DriftControlEnforced: When set to
+                                    true, the security baseline is re-applied regularly.'
+                                  type: boolean
+                                drtmProtection:
+                                  description: 'DrtmProtection: By default, Secure
+                                    Boot is enabled on your Azure HCI cluster. This
+                                    setting is hardware dependent.'
+                                  type: boolean
+                                hvciProtection:
+                                  description: 'HvciProtection: By default, Hypervisor-protected
+                                    Code Integrity is enabled on your Azure HCI cluster.'
+                                  type: boolean
+                                sideChannelMitigationEnforced:
+                                  description: 'SideChannelMitigationEnforced: When
+                                    set to true, all the side channel mitigations
+                                    are enabled'
+                                  type: boolean
+                                smbClusterEncryption:
+                                  description: 'SmbClusterEncryption: When set to
+                                    true, cluster east-west traffic is encrypted.'
+                                  type: boolean
+                                smbSigningEnforced:
+                                  description: 'SmbSigningEnforced: When set to true,
+                                    the SMB default instance requires sign in for
+                                    the client and server services.'
+                                  type: boolean
+                                wdacEnforced:
+                                  description: |-
+                                    WdacEnforced: WDAC is enabled by default and limits the applications and the code that you can run on your Azure Stack
+                                    HCI cluster.
+                                  type: boolean
+                              type: object
+                            storage:
+                              description: 'Storage: Storage config to deploy AzureStackHCI
+                                Cluster.'
+                              properties:
+                                configurationMode:
+                                  description: |-
+                                    ConfigurationMode: By default, this mode is set to Express and your storage is configured as per best practices based on
+                                    the number of nodes in the cluster. Allowed values are 'Express','InfraOnly', 'KeepStorage'
+                                  type: string
+                                s2d:
+                                  description: 'S2D: S2D (Storage Spaces Direct) configuration.
+                                    Applicable when StorageType is ''S2D'' or ''SANS2D''.'
+                                  properties:
+                                    overprovisioningRatio:
+                                      description: 'OverprovisioningRatio: Overprovisioning
+                                        ratio for S2D storage. Allowed values are
+                                        ''0'', ''1'', ''2''.'
+                                      type: string
+                                    volumeType:
+                                      description: 'VolumeType: Volume provisioning
+                                        type. Allowed values are ''Fixed'', ''ThinProvisioned''.'
+                                      type: string
+                                  type: object
+                                san:
+                                  description: 'San: SAN (Storage Area Network) configuration.
+                                    Applicable when StorageType is ''SAN'' or ''SANS2D''.'
+                                  properties:
+                                    infraPerfLunId:
+                                      description: 'InfraPerfLunId: Infrastructure
+                                        performance LUN ID.'
+                                      type: string
+                                    infraVolLunId:
+                                      description: 'InfraVolLunId: Infrastructure
+                                        volume LUN ID (e.g. PURE1234567890ABCDEF).'
+                                      type: string
+                                  type: object
+                                storageType:
+                                  description: 'StorageType: Storage type for the
+                                    HCI Cluster. Allowed values are ''S2D'', ''SAN'',
+                                    ''SANS2D''.'
+                                  type: string
+                              type: object
+                          type: object
+                        sbePartnerInfo:
+                          description: 'SbePartnerInfo: Solution builder extension
+                            (SBE) partner properties'
+                          properties:
+                            credentialList:
+                              description: 'CredentialList: SBE credentials list for
+                                AzureStackHCI cluster deployment.'
+                              items:
+                                description: secrets used for solution builder extension
+                                  (SBE) partner extensibility.
+                                properties:
+                                  eceSecretName:
+                                    description: 'EceSecretName: secret name expected
+                                      for Enterprise Cloud Engine (ECE).'
+                                    type: string
+                                  secretLocation:
+                                    description: 'SecretLocation: secret URI stored
+                                      in keyvault.'
+                                    type: string
+                                  secretName:
+                                    description: 'SecretName: secret name stored in
+                                      keyvault.'
+                                    type: string
+                                type: object
+                              type: array
+                            partnerProperties:
+                              description: 'PartnerProperties: List of SBE partner
+                                properties for AzureStackHCI cluster deployment.'
+                              items:
+                                description: Solution builder extension (SBE) partner
+                                  properties object.
+                                properties:
+                                  name:
+                                    description: 'Name: SBE partner property name.'
+                                    type: string
+                                  value:
+                                    description: 'Value: SBE partner property value.'
+                                    type: string
+                                type: object
+                              type: array
+                            sbeDeploymentInfo:
+                              description: |-
+                                SbeDeploymentInfo: SBE package and manifest information for the solution Builder Extension staged for AzureStackHCI
+                                cluster deployment.
+                              properties:
+                                family:
+                                  description: 'Family: SBE family name.'
+                                  type: string
+                                publisher:
+                                  description: 'Publisher: SBE manifest publisher.'
+                                  type: string
+                                sbeManifestCreationDate:
+                                  description: 'SbeManifestCreationDate: SBE Manifest
+                                    Creation Date.'
+                                  type: string
+                                sbeManifestSource:
+                                  description: 'SbeManifestSource: SBE Manifest Source.'
+                                  type: string
+                                version:
+                                  description: 'Version: SBE package version.'
+                                  type: string
+                              type: object
+                          type: object
+                      type: object
+                    type: array
+                  version:
+                    description: 'Version: deployment template version'
+                    type: string
+                type: object
+              deploymentMode:
+                description: 'DeploymentMode: The deployment mode for cluster deployment.'
+                type: string
+              id:
+                description: |-
+                  Id: Fully qualified resource ID for the resource. E.g.
+                  "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}"
+                type: string
+              name:
+                description: 'Name: The name of the resource'
+                type: string
+              operationType:
+                description: 'OperationType: The intended operation for a cluster.'
+                type: string
+              provisioningState:
+                description: 'ProvisioningState: DeploymentSetting provisioning state'
+                type: string
+              reportedProperties:
+                description: 'ReportedProperties: Deployment Status reported from
+                  cluster.'
+                properties:
+                  deploymentStatus:
+                    description: 'DeploymentStatus: Deployment status of AzureStackHCI
+                      Cluster Deployment.'
+                    properties:
+                      status:
+                        description: 'Status: Status of ECE action AzureStackHCI Cluster
+                          Deployment.'
+                        type: string
+                      steps:
+                        description: 'Steps: List of steps of AzureStackHCI Cluster
+                          Deployment.'
+                        items:
+                          description: The Step of AzureStackHCI Cluster.
+                          properties:
+                            additionalData:
+                              description: 'AdditionalData: Additional metadata associated
+                                with the step.'
+                              items:
+                                description: Metadata associated with a deployment
+                                  step.
+                                properties:
+                                  key:
+                                    description: 'Key: The key of the metadata entry.'
+                                    type: string
+                                  value:
+                                    description: 'Value: The value of the metadata
+                                      entry.'
+                                    type: string
+                                type: object
+                              type: array
+                            description:
+                              description: 'Description: Description of step.'
+                              type: string
+                            endTimeUtc:
+                              description: 'EndTimeUtc: End time of step.'
+                              type: string
+                            error:
+                              description: 'Error: error details.'
+                              properties:
+                                additionalInfo:
+                                  description: 'AdditionalInfo: The error additional
+                                    info.'
+                                  items:
+                                    description: The resource management error additional
+                                      info.
+                                    properties:
+                                      info:
+                                        additionalProperties:
+                                          x-kubernetes-preserve-unknown-fields: true
+                                        description: 'Info: The additional info.'
+                                        type: object
+                                      type:
+                                        description: 'Type: The additional info type.'
+                                        type: string
+                                    type: object
+                                  type: array
+                                code:
+                                  description: 'Code: The error code.'
+                                  type: string
+                                details:
+                                  description: 'Details: The error details.'
+                                  items:
+                                    properties:
+                                      additionalInfo:
+                                        description: 'AdditionalInfo: The error additional
+                                          info.'
+                                        items:
+                                          description: The resource management error
+                                            additional info.
+                                          properties:
+                                            info:
+                                              additionalProperties:
+                                                x-kubernetes-preserve-unknown-fields: true
+                                              description: 'Info: The additional info.'
+                                              type: object
+                                            type:
+                                              description: 'Type: The additional info
+                                                type.'
+                                              type: string
+                                          type: object
+                                        type: array
+                                      code:
+                                        description: 'Code: The error code.'
+                                        type: string
+                                      message:
+                                        description: 'Message: The error message.'
+                                        type: string
+                                      target:
+                                        description: 'Target: The error target.'
+                                        type: string
+                                    type: object
+                                  type: array
+                                message:
+                                  description: 'Message: The error message.'
+                                  type: string
+                                target:
+                                  description: 'Target: The error target.'
+                                  type: string
+                              type: object
+                            exception:
+                              description: 'Exception: List of exceptions in AzureStackHCI
+                                Cluster Deployment.'
+                              items:
+                                type: string
+                              type: array
+                            fullStepIndex:
+                              description: 'FullStepIndex: FullStepIndex of step.'
+                              type: string
+                            name:
+                              description: 'Name: Name of step.'
+                              type: string
+                            percentComplete:
+                              description: 'PercentComplete: The progress percentage
+                                of the step.'
+                              type: integer
+                            recommendedSteps:
+                              description: 'RecommendedSteps: Recommended steps to
+                                resolve failures in this step.'
+                              items:
+                                type: string
+                              type: array
+                            startTimeUtc:
+                              description: 'StartTimeUtc: Start time of step.'
+                              type: string
+                            status:
+                              description: 'Status: Status of step. Allowed values
+                                are ''Error'', ''Success'', ''InProgress'''
+                              type: string
+                          type: object
+                        type: array
+                    type: object
+                  validationStatus:
+                    description: 'ValidationStatus: validation status of AzureStackHCI
+                      Cluster Deployment.'
+                    properties:
+                      status:
+                        description: 'Status: Status of ECE action AzureStackHCI Cluster
+                          Deployment.'
+                        type: string
+                      steps:
+                        description: 'Steps: List of steps of AzureStackHCI Cluster
+                          Deployment.'
+                        items:
+                          description: The Step of AzureStackHCI Cluster.
+                          properties:
+                            additionalData:
+                              description: 'AdditionalData: Additional metadata associated
+                                with the step.'
+                              items:
+                                description: Metadata associated with a deployment
+                                  step.
+                                properties:
+                                  key:
+                                    description: 'Key: The key of the metadata entry.'
+                                    type: string
+                                  value:
+                                    description: 'Value: The value of the metadata
+                                      entry.'
+                                    type: string
+                                type: object
+                              type: array
+                            description:
+                              description: 'Description: Description of step.'
+                              type: string
+                            endTimeUtc:
+                              description: 'EndTimeUtc: End time of step.'
+                              type: string
+                            error:
+                              description: 'Error: error details.'
+                              properties:
+                                additionalInfo:
+                                  description: 'AdditionalInfo: The error additional
+                                    info.'
+                                  items:
+                                    description: The resource management error additional
+                                      info.
+                                    properties:
+                                      info:
+                                        additionalProperties:
+                                          x-kubernetes-preserve-unknown-fields: true
+                                        description: 'Info: The additional info.'
+                                        type: object
+                                      type:
+                                        description: 'Type: The additional info type.'
+                                        type: string
+                                    type: object
+                                  type: array
+                                code:
+                                  description: 'Code: The error code.'
+                                  type: string
+                                details:
+                                  description: 'Details: The error details.'
+                                  items:
+                                    properties:
+                                      additionalInfo:
+                                        description: 'AdditionalInfo: The error additional
+                                          info.'
+                                        items:
+                                          description: The resource management error
+                                            additional info.
+                                          properties:
+                                            info:
+                                              additionalProperties:
+                                                x-kubernetes-preserve-unknown-fields: true
+                                              description: 'Info: The additional info.'
+                                              type: object
+                                            type:
+                                              description: 'Type: The additional info
+                                                type.'
+                                              type: string
+                                          type: object
+                                        type: array
+                                      code:
+                                        description: 'Code: The error code.'
+                                        type: string
+                                      message:
+                                        description: 'Message: The error message.'
+                                        type: string
+                                      target:
+                                        description: 'Target: The error target.'
+                                        type: string
+                                    type: object
+                                  type: array
+                                message:
+                                  description: 'Message: The error message.'
+                                  type: string
+                                target:
+                                  description: 'Target: The error target.'
+                                  type: string
+                              type: object
+                            exception:
+                              description: 'Exception: List of exceptions in AzureStackHCI
+                                Cluster Deployment.'
+                              items:
+                                type: string
+                              type: array
+                            fullStepIndex:
+                              description: 'FullStepIndex: FullStepIndex of step.'
+                              type: string
+                            name:
+                              description: 'Name: Name of step.'
+                              type: string
+                            percentComplete:
+                              description: 'PercentComplete: The progress percentage
+                                of the step.'
+                              type: integer
+                            recommendedSteps:
+                              description: 'RecommendedSteps: Recommended steps to
+                                resolve failures in this step.'
+                              items:
+                                type: string
+                              type: array
+                            startTimeUtc:
+                              description: 'StartTimeUtc: Start time of step.'
+                              type: string
+                            status:
+                              description: 'Status: Status of step. Allowed values
+                                are ''Error'', ''Success'', ''InProgress'''
+                              type: string
+                          type: object
+                        type: array
+                    type: object
+                type: object
+              systemData:
+                description: 'SystemData: Azure Resource Manager metadata containing
+                  createdBy and modifiedBy information.'
+                properties:
+                  createdAt:
+                    description: 'CreatedAt: The timestamp of resource creation (UTC).'
+                    type: string
+                  createdBy:
+                    description: 'CreatedBy: The identity that created the resource.'
+                    type: string
+                  createdByType:
+                    description: 'CreatedByType: The type of identity that created
+                      the resource.'
+                    type: string
+                  lastModifiedAt:
+                    description: 'LastModifiedAt: The timestamp of resource last modification
+                      (UTC)'
+                    type: string
+                  lastModifiedBy:
+                    description: 'LastModifiedBy: The identity that last modified
+                      the resource.'
+                    type: string
+                  lastModifiedByType:
+                    description: 'LastModifiedByType: The type of identity that last
+                      modified the resource.'
+                    type: string
+                type: object
+              type:
+                description: 'Type: The type of the resource. E.g. "Microsoft.Compute/virtualMachines"
+                  or "Microsoft.Storage/storageAccounts"'
+                type: string
+            type: object
+        type: object
+        x-kubernetes-validations:
+        - fieldPath: .spec.owner
+          message: spec.owner cannot be changed or removed; delete the object and
+            create it again
+          reason: FieldValueForbidden
+          rule: '!has(oldSelf.spec) || !has(oldSelf.spec.owner) || (has(self.spec)
+            && has(self.spec.owner) && self.spec.owner == oldSelf.spec.owner)'
+        - fieldPath: .spec.azureName
+          message: spec.azureName cannot be changed or removed once set; delete the
+            object and create it again
+          reason: FieldValueForbidden
+          rule: '!has(oldSelf.spec) || !has(oldSelf.spec.azureName) || size(oldSelf.spec.azureName)
+            == 0 || (has(self.spec) && has(self.spec.azureName) && self.spec.azureName
+            == oldSelf.spec.azureName)'
+    served: true
+    storage: true
+    subresources:
+      status: {}
