@@ -35,6 +35,15 @@ groupModelConfiguration:
     View:
       $exportAs: View
       $supportedFrom: v0.1.0
+    # Cost allocation rules and markup rules (docs/plan.md f105): extension
+    # resources of a billing account and of a billing profile, which no kind
+    # serves, so their owner is given by ARM ID (owner.armId).
+    CostAllocationRule:
+      $exportAs: CostAllocationRule
+      $supportedFrom: v0.1.0
+    MarkupRule:
+      $exportAs: MarkupRule
+      $supportedFrom: v0.1.0
     # Cost Management settings at a scope (/{scope}/...: an extension
     # resource, owner a subscription or billing scope by ARM ID): tag
     # inheritance, polymorphic by kind.
@@ -47,6 +56,11 @@ groupModelConfiguration:
       $resourceEmbeddedInParent: Setting
     TagInheritanceSetting_STATUS:
       $resourceEmbeddedInParent: Setting
+    CustomerMetadata:
+      BillingAccountId:
+        $referenceType: simple # the customer's billing account, by its ID or name; no kind serves it
+      BillingProfileId:
+        $referenceType: simple # the customer's billing profile, the same
     ExportDeliveryDestination:
       ResourceId:
         $referenceType: arm # the storage account the export writes to: ASO's StorageAccount, or an ARM ID
