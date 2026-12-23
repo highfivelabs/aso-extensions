@@ -32,3 +32,9 @@ groupModelConfiguration:
     InfrastructureResourceProperties:
       ResourceId:
         $referenceType: arm # a resource the applications share
+    TrackingDataStore:
+      DataStoreResourceId:
+        $referenceType: arm # ASO's Kusto cluster or database
+    BusinessProcessMappingItem:
+      LogicAppResourceId:
+        $referenceType: arm # a logic app
