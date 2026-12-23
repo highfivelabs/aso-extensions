@@ -60,6 +60,18 @@ typeTransformers:
     property: DomainUserPassword
     remove: true
     because: a credential; not shown in the status
+  - group: hdinsight
+    version: v20210601
+    name: ScriptAction_STATUS
+    property: Parameters
+    remove: true
+    because: may hold a password; not shown in the status
+  - group: hdinsight
+    version: v20210601
+    name: RuntimeScriptAction_STATUS
+    property: Parameters
+    remove: true
+    because: may hold a password; not shown in the status
 groupModelConfiguration:
   2021-06-01:
     Cluster:
@@ -77,6 +89,12 @@ groupModelConfiguration:
     ClusterDefinition:
       Configurations:
         $importSecretMode: required # a section for each key; the gateway section holds a password
+    ScriptAction:
+      Parameters:
+        $importSecretMode: optional # a script may be given a password
+    RuntimeScriptAction:
+      Parameters:
+        $importSecretMode: optional # a script may be given a password
     Role:
       ScriptActions:
         $importSecretMode: never # a list of scripts; the specification marks the whole list as secret
