@@ -23,7 +23,7 @@ typeFilters:
 typeTransformers:
   - group: devices
     version: v20230630
-    name: IotHubs_ConsumerGroup_STATUS
+    name: IotHubs_EventHubEndpoints_ConsumerGroup_STATUS
     property: Properties
     remove: true
     because: free-form in the answer and typed in the request; it repeats the group's name
