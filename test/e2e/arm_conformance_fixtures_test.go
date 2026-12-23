@@ -1185,6 +1185,9 @@ func init() {
 	for kind, names := range map[string]map[string]any{
 		"sql.azure.hfl.dev/ServerTrustGroup":                                          region,
 		"servicelinker.azure.hfl.dev/Connector":                                       region,
+		"computebulkactions.azure.hfl.dev/LaunchBulkInstancesOperation":               region,
+		"resourcegraph.azure.hfl.dev/OfferingsOntologiesActivation":                   region,
+		"resourcegraph.azure.hfl.dev/OfferingsQueryEndpointsActivation":               region,
 		"computelimit.azure.hfl.dev/GuestSubscription":                                region,
 		"computelimit.azure.hfl.dev/SharedLimitCap":                                   region,
 		"computelimit.azure.hfl.dev/SharedLimitCapsMemberCapOverride":                 region,
