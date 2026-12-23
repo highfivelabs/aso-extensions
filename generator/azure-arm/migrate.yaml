@@ -221,6 +221,34 @@ groupModelConfiguration:
     AssessmentProjects_WebAppCompoundAssessment:
       $exportAs: AssessmentProjectsWebAppCompoundAssessment
       $supportedFrom: v0.1.0
+    Scope:
+      ServerGroupId:
+        $referenceType: arm # our AssessmentProjectsGroup
+    TargetAssessmentArmIds:
+      Aks:
+        $referenceType: arm # our AssessmentProjectsAksAssessment
+      AzureAppService:
+        $referenceType: arm # our AssessmentProjectsWebAppAssessment
+      AzureAppServiceContainer:
+        $referenceType: arm # the same
+    ImportSqlCollectorProperties:
+      DiscoverySiteId:
+        $referenceType: arm # our MasterSitesSqlSite
+    HeterogeneousAssessmentProperties:
+      AssessmentArmIds:
+        $referenceType: arm # our assessments
+    CompoundAssessmentProperties:
+      FallbackMachineAssessmentArmId:
+        $referenceType: arm # our AssessmentProjectsAssessment
+    AvsAssessmentPropertiesV2:
+      FallbackMachineAssessmentArmId:
+        $referenceType: arm # our AssessmentProjectsAssessment
+    WebAppAssessmentV3Properties:
+      FallbackMachineAssessmentArmId:
+        $referenceType: arm # our AssessmentProjectsAssessment
+    SqlAssessmentV3Properties:
+      FallbackMachineAssessmentArmId:
+        $referenceType: arm # our AssessmentProjectsAssessment
   2026-06-01-preview:
     # Migration waves with their tasks and what each moves. Preview only (f159).
     MigrateProjects_MigrationEntity:
@@ -235,6 +263,15 @@ groupModelConfiguration:
     MigrateProjects_Wafe: # the generator's singular of waves
       $exportAs: MigrateProjectsWave
       $supportedFrom: v0.1.0
+    MigrationEntityProperties:
+      AssociatedInventoryResourceId:
+        $referenceType: arm # the machine or workload found
+      PartnerResourceArmId:
+        $referenceType: arm # a partner's resource
+      TargetAzureResourceArmId:
+        $referenceType: arm # the resource it became
+      AssessedEntityArmId:
+        $referenceType: arm # what was assessed
   2022-05-01-preview:
     # Moving web apps to AKS. Preview only (f159).
     ModernizeProject:
@@ -249,3 +286,13 @@ groupModelConfiguration:
     ModernizeProjects_WorkloadInstance:
       $exportAs: ModernizeProjectsWorkloadInstance
       $supportedFrom: v0.1.0
+    MigrationConfiguration:
+      MigrationSolutionResourceId:
+        $referenceType: arm # our MigrateProjectsSolution
+      StorageAccountResourceId:
+        $referenceType: arm # ASO's StorageAccount
+      KeyVaultResourceId:
+        $referenceType: arm # ASO's Vault
+    WorkloadInstanceModelCustomProperties:
+      WebAppArmId:
+        $referenceType: arm # the web app found
