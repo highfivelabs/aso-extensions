@@ -1,0 +1,29 @@
+diff --git a/v2/tools/generator/internal/astmodel/identifier_factory.go b/v2/tools/generator/internal/astmodel/identifier_factory.go
+index b8fd47d..e8c1705 100644
+--- a/v2/tools/generator/internal/astmodel/identifier_factory.go
++++ b/v2/tools/generator/internal/astmodel/identifier_factory.go
+@@ -248,6 +248,10 @@ func (factory *identifierFactory) CreateReceiver(name string) string {
+ 				base = words[i] + base
+ 			}
+ 		}
++	} else if forbiddenReceiverNames.Contains(strings.ToLower(base)) {
++		// Modified by High Five Labs: a type named after one of those packages alone (Azure Local's Storage) has no word
++		// before it to add, so it takes one after.
++		base += "Value"
+ 	}
+ 
+ 	result = factory.CreateLocal(base)
+diff --git a/v2/tools/generator/internal/astmodel/identifier_factory_test.go b/v2/tools/generator/internal/astmodel/identifier_factory_test.go
+index 423f12a..86b9ba2 100644
+--- a/v2/tools/generator/internal/astmodel/identifier_factory_test.go
++++ b/v2/tools/generator/internal/astmodel/identifier_factory_test.go
+@@ -227,6 +227,9 @@ func Test_CreateReceiver_GivenTypeName_ReturnsExpectedResult(t *testing.T) {
+ 		// Conflicts with conversion-package import aliases (arm/storage) need more detail
+ 		{"FunctionsDeployment_Storage", "deploymentStorage"},
+ 		{"FunctionsDeployment_Storage" + StatusSuffix, "deploymentStorage"},
++		// Modified by High Five Labs: the same conflict, with no other word in the name
++		{"Storage", "storageValue"},
++		{"Storage" + StatusSuffix, "storageValue"},
+ 	}
+ 
+ 	factory := NewIdentifierFactory()
