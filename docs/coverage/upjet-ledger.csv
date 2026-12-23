@@ -1,6 +1,9 @@
 kind,arm_type,tested_here,upjet_terraform,upjet_tested,refs_reference,refs_owner,refs_string,refs_kept,refs_other,upjet_hand_examples,upjet_examples_on_fake,upjet_id_check
 aad.azure.hfl.dev/DomainService,Microsoft.AAD/domainServices,conformance,,no Upjet resource,,,,,,,,
 aad.azure.hfl.dev/DomainServicesOuContainer,Microsoft.Aad/domainServices/ouContainer,conformance,,no Upjet resource,,,,,,,,
+aadiam.azure.hfl.dev/DiagnosticSetting,microsoft.aadiam/diagnosticSettings,conformance,azurerm_monitor_aad_diagnostic_setting,false,0,0,0,0,0,0,0,agrees (case)
+aadiam.azure.hfl.dev/PrivateLinkForAzureAd,microsoft.aadiam/privateLinkForAzureAd,conformance,,no Upjet resource,,,,,,,,
+aadiam.azure.hfl.dev/PrivateLinkForAzureAdPrivateEndpointConnection,microsoft.aadiam/privateLinkForAzureAd/privateEndpointConnections,conformance,,no Upjet resource,,,,,,,,
 alertsmanagement.azure.hfl.dev/ActionRule,Microsoft.AlertsManagement/actionRules,conformance,,no Upjet resource,,,,,,,,
 analysisservices.azure.hfl.dev/Server,Microsoft.AnalysisServices/servers,conformance,azurerm_analysis_services_server,true,0,1,0,0,0,1,0,n/a (provider)
 apicenter.azure.hfl.dev/Service,Microsoft.ApiCenter/services,conformance,,no Upjet resource,,,,,,,,
@@ -406,6 +409,10 @@ documentdb.azure.hfl.dev/FleetsFleetspace,Microsoft.DocumentDB/fleets/fleetspace
 documentdb.azure.hfl.dev/FleetsFleetspacesFleetspaceAccount,Microsoft.DocumentDB/fleets/fleetspaces/fleetspaceAccounts,conformance,,no Upjet resource,,,,,,,,
 documentdb.azure.hfl.dev/MongoClustersPrivateEndpointConnection,Microsoft.DocumentDB/mongoClusters/privateEndpointConnections,conformance,,no Upjet resource,,,,,,,,
 documentdb.azure.hfl.dev/MongoClustersUser,Microsoft.DocumentDB/mongoClusters/users,conformance,,no Upjet resource,,,,,,,,
+durabletask.azure.hfl.dev/Scheduler,Microsoft.DurableTask/schedulers,conformance,,no Upjet resource,,,,,,,,
+durabletask.azure.hfl.dev/SchedulersPrivateEndpointConnection,Microsoft.DurableTask/schedulers/privateEndpointConnections,conformance,,no Upjet resource,,,,,,,,
+durabletask.azure.hfl.dev/SchedulersRetentionPolicy,Microsoft.DurableTask/schedulers/retentionPolicies,conformance,,no Upjet resource,,,,,,,,
+durabletask.azure.hfl.dev/SchedulersTaskHub,Microsoft.DurableTask/schedulers/taskHubs,conformance,,no Upjet resource,,,,,,,,
 dynatrace.azure.hfl.dev/Monitor,Dynatrace.Observability/monitors,conformance,azurerm_dynatrace_monitor,false,0,0,0,0,0,0,0,agrees
 dynatrace.azure.hfl.dev/MonitorsMonitoredSubscription,Dynatrace.Observability/monitors/monitoredSubscriptions,conformance,,no Upjet resource,,,,,,,,
 dynatrace.azure.hfl.dev/MonitorsSingleSignOnConfiguration,Dynatrace.Observability/monitors/singleSignOnConfigurations,conformance,,no Upjet resource,,,,,,,,
@@ -435,20 +442,25 @@ eventhub.azure.hfl.dev/NamespacesDisasterRecoveryConfig,Microsoft.EventHub/names
 eventhub.azure.hfl.dev/NamespacesNetworkRuleSet,Microsoft.EventHub/namespaces/networkRuleSets,conformance,,no Upjet resource,,,,,,,,
 eventhub.azure.hfl.dev/NamespacesPrivateEndpointConnection,Microsoft.EventHub/namespaces/privateEndpointConnections,conformance,,no Upjet resource,,,,,,,,
 eventhub.azure.hfl.dev/NamespacesSchemaGroup,Microsoft.EventHub/namespaces/schemagroups,conformance,,no Upjet resource,,,,,,,,
+extendedlocation.azure.hfl.dev/CustomLocation,Microsoft.ExtendedLocation/customLocations,conformance,,no Upjet resource,,,,,,,,
 fabric.azure.hfl.dev/Capacity,Microsoft.Fabric/capacities,conformance,azurerm_fabric_capacity,true,0,1,0,0,0,1,1,agrees
 fileshares.azure.hfl.dev/FileShare,Microsoft.FileShares/fileShares,conformance,,no Upjet resource,,,,,,,,
 fileshares.azure.hfl.dev/FileSharesFileShareSnapshot,Microsoft.FileShares/fileShares/fileShareSnapshots,conformance,,no Upjet resource,,,,,,,,
 fileshares.azure.hfl.dev/FileSharesPrivateEndpointConnection,Microsoft.FileShares/fileShares/privateEndpointConnections,conformance,,no Upjet resource,,,,,,,,
 graphservices.azure.hfl.dev/Account,Microsoft.GraphServices/accounts,conformance,,no Upjet resource,,,,,,,,
+guestconfiguration.azure.hfl.dev/GuestConfigurationAssignment,Microsoft.GuestConfiguration/guestConfigurationAssignments,conformance,azurerm_policy_virtual_machine_configuration_assignment,true,0,0,0,0,1,1,0,agrees
 hardwaresecuritymodules.azure.hfl.dev/CloudHsmCluster,Microsoft.HardwareSecurityModules/cloudHsmClusters,conformance,,no Upjet resource,,,,,,,,
 hardwaresecuritymodules.azure.hfl.dev/CloudHsmClustersPrivateEndpointConnection,Microsoft.HardwareSecurityModules/cloudHsmClusters/privateEndpointConnections,conformance,,no Upjet resource,,,,,,,,
 hardwaresecuritymodules.azure.hfl.dev/DedicatedHsm,Microsoft.HardwareSecurityModules/dedicatedHSMs,conformance,azurerm_dedicated_hardware_security_module,false,0,0,0,0,0,0,0,agrees
+healthbot.azure.hfl.dev/HealthBot,Microsoft.HealthBot/healthBots,conformance,,no Upjet resource,,,,,,,,
 healthcareapis.azure.hfl.dev/Workspace,Microsoft.HealthcareApis/workspaces,conformance,azurerm_healthcare_workspace,true,0,1,0,0,0,1,0,agrees
 healthcareapis.azure.hfl.dev/WorkspacesDicomservice,Microsoft.HealthcareApis/workspaces/dicomservices,conformance,azurerm_healthcare_dicom_service,true,0,1,0,0,0,1,1,n/a (no provider path)
 healthcareapis.azure.hfl.dev/WorkspacesFhirservice,Microsoft.HealthcareApis/workspaces/fhirservices,conformance,azurerm_healthcare_fhir_service,true,0,2,0,0,0,1,1,n/a (no provider path)
 healthcareapis.azure.hfl.dev/WorkspacesIotconnector,Microsoft.HealthcareApis/workspaces/iotconnectors,conformance,azurerm_healthcare_medtech_service,true,0,1,0,0,3,1,1,n/a (no provider path)
 healthcareapis.azure.hfl.dev/WorkspacesIotconnectorsFhirdestination,Microsoft.HealthcareApis/workspaces/iotconnectors/fhirdestinations,conformance,azurerm_healthcare_medtech_service_fhir_destination,true,1,1,0,0,0,1,0,n/a (no provider path)
 healthcareapis.azure.hfl.dev/WorkspacesPrivateEndpointConnection,Microsoft.HealthcareApis/workspaces/privateEndpointConnections,conformance,,no Upjet resource,,,,,,,,
+healthdataaiservices.azure.hfl.dev/DeidService,Microsoft.HealthDataAIServices/deidServices,conformance,,no Upjet resource,,,,,,,,
+healthdataaiservices.azure.hfl.dev/DeidServicesPrivateEndpointConnection,Microsoft.HealthDataAIServices/deidServices/privateEndpointConnections,conformance,,no Upjet resource,,,,,,,,
 insights.azure.hfl.dev/ComponentsAnalyticsItem,Microsoft.Insights/components/analyticsItems,kind test,azurerm_application_insights_analytics_item,true,0,0,0,0,1,1,0,n/a (provider)
 insights.azure.hfl.dev/ComponentsAnalyticsItem,Microsoft.Insights/components/myanalyticsItems,kind test,azurerm_application_insights_analytics_item,true,0,0,0,0,1,1,0,n/a (provider)
 insights.azure.hfl.dev/ComponentsLinkedStorageAccount,Microsoft.Insights/components/linkedStorageAccounts,conformance,,no Upjet resource,,,,,,,,
@@ -462,6 +474,7 @@ insights.azure.hfl.dev/PrivateLinkScopesPrivateEndpointConnection,Microsoft.Insi
 insights.azure.hfl.dev/PrivateLinkScopesScopedResource,Microsoft.Insights/privateLinkScopes/scopedResources,conformance,azurerm_monitor_private_link_scoped_service,true,1,1,0,0,1,1,0,agrees
 insights.azure.hfl.dev/TenantActionGroup,Microsoft.Insights/tenantActionGroups,conformance,,no Upjet resource,,,,,,,,
 insights.azure.hfl.dev/WorkbookTemplate,Microsoft.Insights/workbooktemplates,conformance,,no Upjet resource,,,,,,,,
+iotcentral.azure.hfl.dev/IotApp,Microsoft.IoTCentral/iotApps,conformance,,no Upjet resource,,,,,,,,
 keyvault.azure.hfl.dev/ManagedHSM,Microsoft.KeyVault/managedHSMs,conformance,azurerm_key_vault_managed_hardware_security_module;azurerm_key_vault_managed_hardware_security_module_key;azurerm_key_vault_managed_hardware_security_module_role_assignment,true,0,1,0,0,5,4,1,n/a (custom)
 keyvault.azure.hfl.dev/ManagedHSMsKey,Microsoft.KeyVault/managedHSMs/keys,conformance,azurerm_key_vault_key,true,0,0,0,0,1,1,0,n/a (custom)
 keyvault.azure.hfl.dev/ManagedHSMsPrivateEndpointConnection,Microsoft.KeyVault/managedHSMs/privateEndpointConnections,conformance,,no Upjet resource,,,,,,,,
@@ -525,6 +538,8 @@ machinelearningservices.azure.hfl.dev/WorkspacesServerlessEndpoint,Microsoft.Mac
 maintenance.azure.hfl.dev/ConfigurationAssignment,Microsoft.Maintenance/configurationAssignments,conformance,azurerm_maintenance_assignment_dedicated_host;azurerm_maintenance_assignment_virtual_machine;azurerm_maintenance_assignment_virtual_machine_scale_set,true;false,2,2,0,0,0,2,0,n/a (no provider path)
 maintenance.azure.hfl.dev/MaintenanceConfiguration,Microsoft.Maintenance/maintenanceConfigurations,conformance,azurerm_maintenance_configuration,true,0,1,0,0,0,1,0,agrees
 managedidentity.azure.hfl.dev/UserAssignedIdentity,Microsoft.ManagedIdentity/userAssignedIdentities,conformance,azurerm_user_assigned_identity,true,0,1,0,0,0,1,0,n/a (provider)
+managedservices.azure.hfl.dev/RegistrationAssignment,Microsoft.ManagedServices/registrationAssignments,conformance,,no Upjet resource,,,,,,,,
+managedservices.azure.hfl.dev/RegistrationDefinition,Microsoft.ManagedServices/registrationDefinitions,conformance,,no Upjet resource,,,,,,,,
 management.azure.hfl.dev/ManagementGroup,Microsoft.Management/managementGroups,conformance,azurerm_management_group,true,1,0,0,0,0,2,2,agrees
 management.azure.hfl.dev/ManagementGroupsSetting,Microsoft.Management/managementGroups/settings,conformance,,no Upjet resource,,,,,,,,
 management.azure.hfl.dev/ManagementGroupsSubscription,Microsoft.Management/managementGroups/subscriptions,conformance,azurerm_management_group_subscription_association,true,0,2,0,0,0,1,0,n/a (custom)
@@ -697,6 +712,7 @@ relay.azure.hfl.dev/NamespacesNetworkRuleSet,Microsoft.Relay/namespaces/networkR
 relay.azure.hfl.dev/NamespacesPrivateEndpointConnection,Microsoft.Relay/namespaces/privateEndpointConnections,conformance,,no Upjet resource,,,,,,,,
 relay.azure.hfl.dev/NamespacesWcfRelay,Microsoft.Relay/namespaces/wcfRelays,conformance,,no Upjet resource,,,,,,,,
 relay.azure.hfl.dev/NamespacesWcfRelaysAuthorizationRule,Microsoft.Relay/namespaces/wcfRelays/authorizationRules,conformance,,no Upjet resource,,,,,,,,
+resourceconnector.azure.hfl.dev/Appliance,Microsoft.ResourceConnector/appliances,conformance,,no Upjet resource,,,,,,,,
 resources.azure.hfl.dev/DeploymentScript,Microsoft.Resources/deploymentScripts,conformance,azurerm_resource_deployment_script_azure_cli;azurerm_resource_deployment_script_azure_power_shell,true,2,2,0,0,0,2,0,n/a (provider)
 resources.azure.hfl.dev/DeploymentStack,Microsoft.Resources/deploymentStacks,conformance,,no Upjet resource,,,,,,,,
 resources.azure.hfl.dev/TagSet,Microsoft.Resources/tags,conformance,,no Upjet resource,,,,,,,,
@@ -867,6 +883,7 @@ storage.azure.hfl.dev/StorageAccountsLocalUser,Microsoft.Storage/storageAccounts
 storage.azure.hfl.dev/StorageAccountsObjectReplicationPolicy,Microsoft.Storage/storageAccounts/objectReplicationPolicies,conformance,,no Upjet resource,,,,,,,,
 storage.azure.hfl.dev/StorageAccountsPrivateEndpointConnection,Microsoft.Storage/storageAccounts/privateEndpointConnections,conformance,,no Upjet resource,,,,,,,,
 storage.azure.hfl.dev/StorageAccountsStorageTaskAssignment,Microsoft.Storage/storageAccounts/storageTaskAssignments,conformance,,no Upjet resource,,,,,,,,
+storageactions.azure.hfl.dev/StorageTask,Microsoft.StorageActions/storageTasks,conformance,,no Upjet resource,,,,,,,,
 storagecache.azure.hfl.dev/AmlFilesystem,Microsoft.StorageCache/amlFilesystems,conformance,,no Upjet resource,,,,,,,,
 storagecache.azure.hfl.dev/AmlFilesystemsAutoExportJob,Microsoft.StorageCache/amlFilesystems/autoExportJobs,conformance,,no Upjet resource,,,,,,,,
 storagecache.azure.hfl.dev/AmlFilesystemsAutoImportJob,Microsoft.StorageCache/amlFilesystems/autoImportJobs,conformance,,no Upjet resource,,,,,,,,

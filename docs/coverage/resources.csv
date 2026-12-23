@@ -29,9 +29,9 @@ Microsoft Graph roleManagement,Microsoft Graph roleManagement/directory/roleAssi
 Microsoft.AAD,Microsoft.AAD/domainServices,38,,0,aad.azure.hfl.dev/DomainService,31,7,false,spec_api=2022-12-01; ours_api=2022-12-01,38,0,31,7
 Microsoft.AAD,Microsoft.AAD/domainServices/ouContainer,3,,0,aad.azure.hfl.dev/DomainServicesOuContainer,3,0,false,spec_api=2022-12-01; ours_api=2022-12-01,3,0,3,0
 microsoft.aadiam,microsoft.aadiam/azureADMetrics,3,,0,,0,3,false,spec_api=2020-07-01-preview; spec-preview-only,3,0,0,3
-microsoft.aadiam,microsoft.aadiam/diagnosticSettings,9,,0,,0,9,false,spec_api=2017-04-01,9,0,0,9
-microsoft.aadiam,microsoft.aadiam/privateLinkForAzureAd,7,,0,,0,7,false,spec_api=2020-03-01,7,0,0,7
-microsoft.aadiam,microsoft.aadiam/privateLinkForAzureAd/privateEndpointConnections,5,,0,,0,5,false,spec_api=2020-03-01,5,0,0,5
+microsoft.aadiam,microsoft.aadiam/diagnosticSettings,9,,0,aadiam.azure.hfl.dev/DiagnosticSetting,9,0,false,spec_api=2017-04-01; ours_api=2017-04-01,9,0,9,0
+microsoft.aadiam,microsoft.aadiam/privateLinkForAzureAd,7,,0,aadiam.azure.hfl.dev/PrivateLinkForAzureAd,7,0,false,spec_api=2020-03-01; ours_api=2020-03-01,7,0,7,0
+microsoft.aadiam,microsoft.aadiam/privateLinkForAzureAd/privateEndpointConnections,5,,0,aadiam.azure.hfl.dev/PrivateLinkForAzureAdPrivateEndpointConnection,5,0,false,spec_api=2020-03-01; ours_api=2020-03-01,5,0,5,0
 Microsoft.Addons,Microsoft.Addons/supportProviders/supportPlanTypes,0,,0,,0,0,false,spec_api=2018-03-01; spec-preview-only,0,0,0,0
 Microsoft.Advisor,Microsoft.Advisor/assessments,3,,0,,0,3,false,spec_api=2024-11-18-preview; spec-preview-only,3,0,0,3
 Microsoft.Advisor,Microsoft.Advisor/configurations,9,,0,,0,9,false,spec_api=2026-10-01,9,0,0,9
@@ -1046,10 +1046,10 @@ Microsoft.DocumentDB,Microsoft.DocumentDB/throughputPools,3,,0,,0,3,false,spec_a
 Microsoft.DocumentDB,Microsoft.DocumentDB/throughputPools/throughputPoolAccounts,2,,0,,0,2,false,spec_api=2025-05-01-preview; spec-preview-only,2,0,0,2
 Microsoft.DomainRegistration,Microsoft.DomainRegistration/domains,68,,0,,0,68,false,spec_api=2024-11-01,50,0,0,50
 Microsoft.DomainRegistration,Microsoft.DomainRegistration/domains/domainOwnershipIdentifiers,2,,0,,0,2,false,spec_api=2024-11-01,2,0,0,2
-Microsoft.DurableTask,Microsoft.DurableTask/schedulers,6,,0,,0,6,false,spec_api=2026-02-01,6,0,0,6
-Microsoft.DurableTask,Microsoft.DurableTask/schedulers/privateEndpointConnections,4,,0,,0,4,false,spec_api=2026-02-01,4,0,0,4
-Microsoft.DurableTask,Microsoft.DurableTask/schedulers/retentionPolicies,2,,0,,0,2,false,spec_api=2026-02-01,2,0,0,2
-Microsoft.DurableTask,Microsoft.DurableTask/schedulers/taskHubs,1,,0,,0,1,false,spec_api=2026-02-01,1,0,0,1
+Microsoft.DurableTask,Microsoft.DurableTask/schedulers,6,,0,durabletask.azure.hfl.dev/Scheduler,6,0,false,spec_api=2026-02-01; ours_api=2026-02-01,6,0,6,0
+Microsoft.DurableTask,Microsoft.DurableTask/schedulers/privateEndpointConnections,4,,0,durabletask.azure.hfl.dev/SchedulersPrivateEndpointConnection,3,1,false,spec_api=2026-02-01; ours_api=2026-02-01,4,0,3,1
+Microsoft.DurableTask,Microsoft.DurableTask/schedulers/retentionPolicies,2,,0,durabletask.azure.hfl.dev/SchedulersRetentionPolicy,2,0,false,spec_api=2026-02-01; ours_api=2026-02-01,2,0,2,0
+Microsoft.DurableTask,Microsoft.DurableTask/schedulers/taskHubs,1,,0,durabletask.azure.hfl.dev/SchedulersTaskHub,0,1,false,spec_api=2026-02-01; ours_api=2026-02-01,1,0,0,1
 Microsoft.Dynamics365FraudProtection,Microsoft.Dynamics365FraudProtection/instances,3,,0,,0,3,false,spec_api=2021-02-01-preview; spec-preview-only,3,0,0,3
 Microsoft.Easm,Microsoft.Easm/workspaces,3,,0,,0,3,false,spec_api=2023-04-01-preview; spec-preview-only,3,0,0,3
 Microsoft.Easm,Microsoft.Easm/workspaces/labels,2,,0,,0,2,false,spec_api=2023-04-01-preview; spec-preview-only,2,0,0,2
@@ -1137,7 +1137,7 @@ Microsoft.EventHub,Microsoft.EventHub/namespaces/networkRuleSets,7,,0,eventhub.a
 Microsoft.EventHub,Microsoft.EventHub/namespaces/privateEndpointConnections,4,,0,eventhub.azure.hfl.dev/NamespacesPrivateEndpointConnection,3,1,false,spec_api=2026-01-01; ours_api=2026-01-01,4,0,3,1
 Microsoft.EventHub,Microsoft.EventHub/namespaces/schemagroups,3,,0,eventhub.azure.hfl.dev/NamespacesSchemaGroup,3,0,false,spec_api=2026-01-01; ours_api=2026-01-01,3,0,3,0
 Microsoft.EventHub,Microsoft.EventHub/namespaces/virtualnetworkrules,1,,0,,0,1,false,spec_api=2018-01-01-preview; spec-preview-only,1,0,0,1
-Microsoft.ExtendedLocation,Microsoft.ExtendedLocation/customLocations,11,,0,,0,11,false,spec_api=2021-08-15,11,0,0,11
+Microsoft.ExtendedLocation,Microsoft.ExtendedLocation/customLocations,11,,0,extendedlocation.azure.hfl.dev/CustomLocation,10,1,false,spec_api=2021-08-15; ours_api=2021-08-15,11,0,10,1
 Microsoft.Fabric,Microsoft.Fabric/capacities,5,,0,fabric.azure.hfl.dev/Capacity,5,0,false,spec_api=2023-11-01; ours_api=2023-11-01,5,0,5,0
 Microsoft.Fabric.Admin,Microsoft.Fabric.Admin/fabricLocations/ipPools,8,,0,,0,8,false,spec_api=2016-05-01; spec-preview-only,8,0,0,8
 Microsoft.Features,Microsoft.Features/featureProviders/subscriptionFeatureRegistrations,5,,0,,0,5,false,spec_api=2021-07-01,5,0,0,5
@@ -1152,7 +1152,7 @@ Microsoft.GcpConnector,Microsoft.GcpConnector/containerClusters,371,,0,,0,371,fa
 Microsoft.GcpConnector,Microsoft.GcpConnector/sqlAdminInstances,147,,0,,0,147,false,spec_api=2027-01-01,147,0,0,147
 Microsoft.GcpConnector,Microsoft.GcpConnector/storageBuckets,97,,0,,0,97,false,spec_api=2027-01-01,97,0,0,97
 Microsoft.GraphServices,Microsoft.GraphServices/accounts,3,,0,graphservices.azure.hfl.dev/Account,3,0,false,spec_api=2023-04-13; ours_api=2023-04-13,3,0,3,0
-Microsoft.GuestConfiguration,Microsoft.GuestConfiguration/guestConfigurationAssignments,17,,0,,0,17,false,spec_api=2024-04-05,17,0,0,17
+Microsoft.GuestConfiguration,Microsoft.GuestConfiguration/guestConfigurationAssignments,17,,0,guestconfiguration.azure.hfl.dev/GuestConfigurationAssignment,13,4,false,spec_api=2024-04-05; ours_api=2024-04-05,17,0,13,4
 Microsoft.HanaOnAzure,Microsoft.HanaOnAzure/sapMonitors,7,,0,,0,7,false,spec_api=2020-02-07-preview; spec-preview-only,7,0,0,7
 Microsoft.HanaOnAzure,Microsoft.HanaOnAzure/sapMonitors/providerInstances,3,,0,,0,3,false,spec_api=2020-02-07-preview; spec-preview-only,3,0,0,3
 Microsoft.HardwareSecurityModules,Microsoft.HardwareSecurityModules/cloudHsmClusters,9,,0,hardwaresecuritymodules.azure.hfl.dev/CloudHsmCluster,9,0,false,spec_api=2025-03-31; ours_api=2025-03-31,9,0,9,0
@@ -1162,7 +1162,7 @@ Microsoft.HDInsight,Microsoft.HDInsight/clusters,74,,0,,0,74,false,spec_api=2021
 Microsoft.HDInsight,Microsoft.HDInsight/clusters/applications,51,,0,,0,51,false,spec_api=2021-06-01,22,0,0,22
 Microsoft.HDInsight,Microsoft.HDInsight/clusters/extensions,5,,0,,0,5,false,spec_api=2021-06-01,5,0,0,5
 Microsoft.HDInsight,Microsoft.HDInsight/clusters/privateEndpointConnections,3,,0,,0,3,false,spec_api=2021-06-01,3,0,0,3
-Microsoft.HealthBot,Microsoft.HealthBot/healthBots,9,,0,,0,9,false,spec_api=2025-11-01,9,0,0,9
+Microsoft.HealthBot,Microsoft.HealthBot/healthBots,9,,0,healthbot.azure.hfl.dev/HealthBot,9,0,false,spec_api=2025-11-01; ours_api=2025-11-01,9,0,9,0
 Microsoft.HealthcareApis,Microsoft.HealthcareApis/services,30,,0,,0,30,false,spec_api=2024-03-31; embedded-child=Microsoft.HealthcareApis/services/privateEndpointConnections:4,26,0,0,26
 Microsoft.HealthcareApis,Microsoft.HealthcareApis/services/privateEndpointConnections,4,,0,,0,4,false,spec_api=2024-03-31,4,0,3,1
 Microsoft.HealthcareApis,Microsoft.HealthcareApis/workspaces,4,,0,healthcareapis.azure.hfl.dev/Workspace,3,1,false,spec_api=2024-03-31; ours_api=2024-03-31,4,0,3,1
@@ -1171,8 +1171,8 @@ Microsoft.HealthcareApis,Microsoft.HealthcareApis/workspaces/fhirservices,30,,0,
 Microsoft.HealthcareApis,Microsoft.HealthcareApis/workspaces/iotconnectors,9,,0,healthcareapis.azure.hfl.dev/WorkspacesIotconnector,8,1,false,spec_api=2024-03-31; ours_api=2024-03-31,9,0,8,1
 Microsoft.HealthcareApis,Microsoft.HealthcareApis/workspaces/iotconnectors/fhirdestinations,5,,0,healthcareapis.azure.hfl.dev/WorkspacesIotconnectorsFhirdestination,4,1,false,spec_api=2024-03-31; ours_api=2024-03-31,5,0,4,1
 Microsoft.HealthcareApis,Microsoft.HealthcareApis/workspaces/privateEndpointConnections,4,,0,healthcareapis.azure.hfl.dev/WorkspacesPrivateEndpointConnection,3,1,false,spec_api=2024-03-31; ours_api=2024-03-31,0,0,0,0
-Microsoft.HealthDataAIServices,Microsoft.HealthDataAIServices/deidServices,5,,0,,0,5,false,spec_api=2024-09-20,5,0,0,5
-Microsoft.HealthDataAIServices,Microsoft.HealthDataAIServices/deidServices/privateEndpointConnections,4,,0,,0,4,false,spec_api=2024-09-20,4,0,0,4
+Microsoft.HealthDataAIServices,Microsoft.HealthDataAIServices/deidServices,5,,0,healthdataaiservices.azure.hfl.dev/DeidService,5,0,false,spec_api=2024-09-20; ours_api=2024-09-20,5,0,5,0
+Microsoft.HealthDataAIServices,Microsoft.HealthDataAIServices/deidServices/privateEndpointConnections,4,,0,healthdataaiservices.azure.hfl.dev/DeidServicesPrivateEndpointConnection,3,1,false,spec_api=2024-09-20; ours_api=2024-09-20,4,0,3,1
 Microsoft.Help,Microsoft.Help/diagnostics,3,,0,,0,3,false,spec_api=2023-06-01,3,0,0,3
 Microsoft.HorizonDb,Microsoft.HorizonDb/clusters,16,,0,,0,16,false,spec_api=2026-10-01-preview; spec-preview-only,16,0,0,16
 Microsoft.HorizonDb,Microsoft.HorizonDb/clusters/authentications,3,,0,,0,3,false,spec_api=2026-10-01-preview; spec-preview-only,3,0,0,3
@@ -1269,7 +1269,7 @@ Microsoft.Intune,Microsoft.Intune/locations/androidPolicies/groups,1,,0,,0,1,fal
 Microsoft.Intune,Microsoft.Intune/locations/iosPolicies,19,,0,,0,19,false,spec_api=2015-01-14-preview; spec-preview-only,19,0,0,19
 Microsoft.Intune,Microsoft.Intune/locations/iosPolicies/apps,1,,0,,0,1,false,spec_api=2015-01-14-preview; spec-preview-only,0,0,0,0
 Microsoft.Intune,Microsoft.Intune/locations/iosPolicies/groups,1,,0,,0,1,false,spec_api=2015-01-14-preview; spec-preview-only,0,0,0,0
-Microsoft.IoTCentral,Microsoft.IoTCentral/iotApps,7,,0,,0,7,false,spec_api=2021-06-01,7,0,0,7
+Microsoft.IoTCentral,Microsoft.IoTCentral/iotApps,7,,0,iotcentral.azure.hfl.dev/IotApp,7,0,false,spec_api=2021-06-01; ours_api=2021-06-01,7,0,7,0
 Microsoft.IoTFirmwareDefense,Microsoft.IoTFirmwareDefense/workspaces,8,,0,,0,8,false,spec_api=2025-08-02,8,0,0,8
 Microsoft.IoTFirmwareDefense,Microsoft.IoTFirmwareDefense/workspaces/firmwares,9,,0,,0,9,false,spec_api=2025-08-02,9,0,0,9
 Microsoft.IoTOperations,Microsoft.IoTOperations/instances,13,,0,,0,13,false,spec_api=2026-10-01,13,0,0,13
@@ -1449,8 +1449,8 @@ Microsoft.ManagedNetworkFabric,Microsoft.ManagedNetworkFabric/networkTapRules,40
 Microsoft.ManagedNetworkFabric,Microsoft.ManagedNetworkFabric/networkTaps,13,,0,,0,13,false,spec_api=2025-07-15,13,0,0,13
 Microsoft.ManagedNetworkFabric,Microsoft.ManagedNetworkFabric/routePolicies,20,,0,,0,20,false,spec_api=2025-07-15,20,0,0,20
 Microsoft.ManagedOps,Microsoft.ManagedOps/managedOps,7,,0,,0,7,false,spec_api=2026-01-06-preview; spec-preview-only,7,0,0,7
-Microsoft.ManagedServices,Microsoft.ManagedServices/registrationAssignments,1,,0,,0,1,false,spec_api=2022-10-01,1,0,0,1
-Microsoft.ManagedServices,Microsoft.ManagedServices/registrationDefinitions,18,,0,,0,18,false,spec_api=2022-10-01,18,0,0,18
+Microsoft.ManagedServices,Microsoft.ManagedServices/registrationAssignments,1,,0,managedservices.azure.hfl.dev/RegistrationAssignment,1,0,false,spec_api=2022-10-01; ours_api=2022-10-01,1,0,1,0
+Microsoft.ManagedServices,Microsoft.ManagedServices/registrationDefinitions,18,,0,managedservices.azure.hfl.dev/RegistrationDefinition,18,0,false,spec_api=2022-10-01; ours_api=2022-10-01,18,0,18,0
 Microsoft.Management,Microsoft.Management/managementGroups,2,,0,management.azure.hfl.dev/ManagementGroup,2,0,false,spec_api=2023-04-01; ours_api=2023-04-01,2,0,2,0
 Microsoft.Management,Microsoft.Management/managementGroups/settings,2,,0,management.azure.hfl.dev/ManagementGroupsSetting,2,0,false,spec_api=2023-04-01; ours_api=2023-04-01,2,0,2,0
 Microsoft.Management,Microsoft.Management/managementGroups/subscriptions,0,,0,management.azure.hfl.dev/ManagementGroupsSubscription,0,0,false,spec_api=2023-04-01; ours_api=2023-04-01,0,0,0,0
@@ -1875,7 +1875,7 @@ Microsoft.Relay,Microsoft.Relay/namespaces/networkRuleSets,5,,0,relay.azure.hfl.
 Microsoft.Relay,Microsoft.Relay/namespaces/privateEndpointConnections,4,,0,relay.azure.hfl.dev/NamespacesPrivateEndpointConnection,3,1,false,spec_api=2026-01-01; ours_api=2026-01-01,4,0,3,1
 Microsoft.Relay,Microsoft.Relay/namespaces/wcfRelays,4,,0,relay.azure.hfl.dev/NamespacesWcfRelay,4,0,false,spec_api=2026-01-01; ours_api=2026-01-01,4,0,4,0
 Microsoft.Relay,Microsoft.Relay/namespaces/wcfRelays/authorizationRules,1,,0,relay.azure.hfl.dev/NamespacesWcfRelaysAuthorizationRule,1,0,false,spec_api=2026-01-01; ours_api=2026-01-01,0,0,0,0
-Microsoft.ResourceConnector,Microsoft.ResourceConnector/appliances,7,,0,,0,7,false,spec_api=2022-10-27,7,0,0,7
+Microsoft.ResourceConnector,Microsoft.ResourceConnector/appliances,7,,0,resourceconnector.azure.hfl.dev/Appliance,7,0,false,spec_api=2022-10-27; ours_api=2022-10-27,7,0,7,0
 Microsoft.ResourceGraph,Microsoft.ResourceGraph/offerings,8,,0,,0,8,false,spec_api=2026-05-01-preview; spec-preview-only,8,0,0,8
 Microsoft.ResourceGraph,Microsoft.ResourceGraph/offerings/ontologies,7,,0,,0,7,false,spec_api=2026-05-01-preview; spec-preview-only,7,0,0,7
 Microsoft.ResourceGraph,Microsoft.ResourceGraph/offerings/ontologies/locations/activation,5,,0,,0,5,false,spec_api=2026-05-01-preview; spec-preview-only,5,0,0,5
@@ -2182,7 +2182,7 @@ Microsoft.Storage,Microsoft.Storage/storageAccounts/tableServices,5,storage.azur
 Microsoft.Storage,Microsoft.Storage/storageAccounts/tableServices/tables,4,storage.azure.com/StorageAccountsTableServicesTable,4,,0,0,false,spec_api=2026-09-01; official_api=2026-06-01; official-api-differs-from-spec,4,4,0,0
 Microsoft.Storage.Admin,Microsoft.Storage.Admin/locations/quotas,2,,0,,0,2,false,spec_api=2019-08-08; spec-preview-only,2,0,0,2
 Microsoft.Storage.Admin,Microsoft.Storage.Admin/storageServices,0,,0,,0,0,false,spec_api=2019-08-08; spec-preview-only,0,0,0,0
-Microsoft.StorageActions,Microsoft.StorageActions/storageTasks,15,,0,,0,15,false,spec_api=2026-03-01,11,0,0,11
+Microsoft.StorageActions,Microsoft.StorageActions/storageTasks,15,,0,storageactions.azure.hfl.dev/StorageTask,15,0,false,spec_api=2026-03-01; ours_api=2026-03-01,11,0,11,0
 Microsoft.StorageCache,Microsoft.StorageCache/amlFilesystems,20,,0,storagecache.azure.hfl.dev/AmlFilesystem,20,0,false,spec_api=2026-08-01; ours_api=2026-08-01,20,0,20,0
 Microsoft.StorageCache,Microsoft.StorageCache/amlFilesystems/autoExportJobs,4,,0,storagecache.azure.hfl.dev/AmlFilesystemsAutoExportJob,4,0,false,spec_api=2026-08-01; ours_api=2026-08-01,4,0,4,0
 Microsoft.StorageCache,Microsoft.StorageCache/amlFilesystems/autoImportJobs,7,,0,storagecache.azure.hfl.dev/AmlFilesystemsAutoImportJob,7,0,false,spec_api=2026-08-01; ours_api=2026-08-01,7,0,7,0

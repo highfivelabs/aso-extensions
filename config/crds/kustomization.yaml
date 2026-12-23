@@ -4,6 +4,9 @@ kind: Kustomization
 resources:
 - aad.azure.hfl.dev_domainservices.yaml
 - aad.azure.hfl.dev_domainservicesoucontainers.yaml
+- aadiam.azure.hfl.dev_diagnosticsettings.yaml
+- aadiam.azure.hfl.dev_privatelinkforazureadprivateendpointconnections.yaml
+- aadiam.azure.hfl.dev_privatelinkforazureads.yaml
 - alertsmanagement.azure.hfl.dev_actionrules.yaml
 - analysisservices.azure.hfl.dev_servers.yaml
 - apicenter.azure.hfl.dev_services.yaml
@@ -410,6 +413,10 @@ resources:
 - documentdb.azure.hfl.dev_fleetsfleetspacesfleetspaceaccounts.yaml
 - documentdb.azure.hfl.dev_mongoclustersprivateendpointconnections.yaml
 - documentdb.azure.hfl.dev_mongoclustersusers.yaml
+- durabletask.azure.hfl.dev_schedulers.yaml
+- durabletask.azure.hfl.dev_schedulersprivateendpointconnections.yaml
+- durabletask.azure.hfl.dev_schedulersretentionpolicies.yaml
+- durabletask.azure.hfl.dev_schedulerstaskhubs.yaml
 - dynatrace.azure.hfl.dev_monitors.yaml
 - dynatrace.azure.hfl.dev_monitorsmonitoredsubscriptions.yaml
 - dynatrace.azure.hfl.dev_monitorssinglesignonconfigurations.yaml
@@ -440,20 +447,25 @@ resources:
 - eventhub.azure.hfl.dev_namespacesnetworkrulesets.yaml
 - eventhub.azure.hfl.dev_namespacesprivateendpointconnections.yaml
 - eventhub.azure.hfl.dev_namespacesschemagroups.yaml
+- extendedlocation.azure.hfl.dev_customlocations.yaml
 - fabric.azure.hfl.dev_capacities.yaml
 - fileshares.azure.hfl.dev_fileshares.yaml
 - fileshares.azure.hfl.dev_filesharesfilesharesnapshots.yaml
 - fileshares.azure.hfl.dev_filesharesprivateendpointconnections.yaml
 - graphservices.azure.hfl.dev_accounts.yaml
+- guestconfiguration.azure.hfl.dev_guestconfigurationassignments.yaml
 - hardwaresecuritymodules.azure.hfl.dev_cloudhsmclusters.yaml
 - hardwaresecuritymodules.azure.hfl.dev_cloudhsmclustersprivateendpointconnections.yaml
 - hardwaresecuritymodules.azure.hfl.dev_dedicatedhsms.yaml
+- healthbot.azure.hfl.dev_healthbots.yaml
 - healthcareapis.azure.hfl.dev_workspaces.yaml
 - healthcareapis.azure.hfl.dev_workspacesdicomservices.yaml
 - healthcareapis.azure.hfl.dev_workspacesfhirservices.yaml
 - healthcareapis.azure.hfl.dev_workspacesiotconnectors.yaml
 - healthcareapis.azure.hfl.dev_workspacesiotconnectorsfhirdestinations.yaml
 - healthcareapis.azure.hfl.dev_workspacesprivateendpointconnections.yaml
+- healthdataaiservices.azure.hfl.dev_deidservices.yaml
+- healthdataaiservices.azure.hfl.dev_deidservicesprivateendpointconnections.yaml
 - insights.azure.hfl.dev_componentsanalyticsitems.yaml
 - insights.azure.hfl.dev_componentslinkedstorageaccounts.yaml
 - insights.azure.hfl.dev_componentsproactivedetectionconfigs.yaml
@@ -466,6 +478,7 @@ resources:
 - insights.azure.hfl.dev_privatelinkscopesscopedresources.yaml
 - insights.azure.hfl.dev_tenantactiongroups.yaml
 - insights.azure.hfl.dev_workbooktemplates.yaml
+- iotcentral.azure.hfl.dev_iotapps.yaml
 - keyvault.azure.hfl.dev_managedhsms.yaml
 - keyvault.azure.hfl.dev_managedhsmskeys.yaml
 - keyvault.azure.hfl.dev_managedhsmsprivateendpointconnections.yaml
@@ -531,6 +544,8 @@ resources:
 - maintenance.azure.hfl.dev_configurationassignments.yaml
 - maintenance.azure.hfl.dev_maintenanceconfigurations.yaml
 - managedidentity.azure.hfl.dev_userassignedidentities.yaml
+- managedservices.azure.hfl.dev_registrationassignments.yaml
+- managedservices.azure.hfl.dev_registrationdefinitions.yaml
 - management.azure.hfl.dev_managementgroups.yaml
 - management.azure.hfl.dev_managementgroupssettings.yaml
 - management.azure.hfl.dev_managementgroupssubscriptions.yaml
@@ -703,6 +718,7 @@ resources:
 - relay.azure.hfl.dev_namespacesprivateendpointconnections.yaml
 - relay.azure.hfl.dev_namespaceswcfrelays.yaml
 - relay.azure.hfl.dev_namespaceswcfrelaysauthorizationrules.yaml
+- resourceconnector.azure.hfl.dev_appliances.yaml
 - resources.azure.hfl.dev_deploymentscripts.yaml
 - resources.azure.hfl.dev_deploymentstacks.yaml
 - resources.azure.hfl.dev_tagsets.yaml
@@ -874,6 +890,7 @@ resources:
 - storage.azure.hfl.dev_storageaccountsobjectreplicationpolicies.yaml
 - storage.azure.hfl.dev_storageaccountsprivateendpointconnections.yaml
 - storage.azure.hfl.dev_storageaccountsstoragetaskassignments.yaml
+- storageactions.azure.hfl.dev_storagetasks.yaml
 - storagecache.azure.hfl.dev_amlfilesystems.yaml
 - storagecache.azure.hfl.dev_amlfilesystemsautoexportjobs.yaml
 - storagecache.azure.hfl.dev_amlfilesystemsautoimportjobs.yaml
