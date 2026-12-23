@@ -75,6 +75,8 @@ groupModelConfiguration:
       SqlServiceAccountPassword:
         $importSecretMode: required
     WsfcDomainProfile:
+      StorageAccountUrl:
+        $referenceType: simple # the witness storage account's blob URL
       StorageAccountPrimaryKey:
         $importSecretMode: required
     SqlConnectivityUpdateSettings:
