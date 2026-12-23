@@ -155,7 +155,7 @@ groupModelConfiguration:
       ExpressRouteId:
         $referenceType: arm # the private cloud's own circuit
       AuthorizationKey:
-        $importSecretMode: optional # the peer circuit's authorization key, when it is in another subscription
+        $importSecretMode: required # the peer circuit's authorization key, when it is in another subscription
     PureStoragePolicyProperties:
       StoragePoolId:
         $referenceType: arm # the Pure Storage pool
@@ -167,22 +167,22 @@ groupModelConfiguration:
         $referenceType: arm # virtual machines of the cluster
     PrivateCloudProperties:
       VcenterPassword:
-        $importSecretMode: optional # the vCenter administrator's password; Azure makes one when there is none
+        $importSecretMode: required # the vCenter administrator's password; Azure makes one when there is none
       NsxtPassword:
-        $importSecretMode: optional # the NSX administrator's password, the same
+        $importSecretMode: required # the NSX administrator's password, the same
     IdentitySource:
       Password:
-        $importSecretMode: optional # the directory account's password
+        $importSecretMode: required # the directory account's password
     AddonSrmProperties:
       LicenseKey:
-        $importSecretMode: optional # the Site Recovery Manager license
+        $importSecretMode: required # the Site Recovery Manager license
     Vcf5License:
       LicenseKey:
-        $importSecretMode: optional # the VMware Cloud Foundation license
+        $importSecretMode: required # the VMware Cloud Foundation license
       BroadcomSiteId:
         $referenceType: simple # a Broadcom site number
     VmwareFirewallLicenseProperties:
       LicenseKey:
-        $importSecretMode: optional # the firewall license
+        $importSecretMode: required # the firewall license
       BroadcomSiteId:
         $referenceType: simple # a Broadcom site number
