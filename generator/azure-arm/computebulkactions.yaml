@@ -10,6 +10,42 @@ typeFilters:
   - action: prune
     group: computebulkactions
     because: every other version is left alone
+typeTransformers:
+  - group: computebulkactions
+    version: v20260201preview
+    name: VirtualMachineExtensionProperties
+    property: ProtectedSettings
+    target:
+      map:
+        key:
+          name: string
+        value:
+          name: string
+    because: a credential, read from a Secret, as ASO has a scale set extension's
+  - group: computebulkactions
+    version: v20260201preview
+    name: VirtualMachineExtensionProperties_STATUS
+    property: ProtectedSettings
+    remove: true
+    because: a credential; not shown in the status
+  - group: computebulkactions
+    version: v20260201preview
+    name: OSProfile_STATUS
+    property: AdminPassword
+    remove: true
+    because: a credential; not shown in the status
+  - group: computebulkactions
+    version: v20260201preview
+    name: OSProfile_STATUS
+    property: CustomData
+    remove: true
+    because: a credential; not shown in the status
+  - group: computebulkactions
+    version: v20260201preview
+    name: AdditionalUnattendContent_STATUS
+    property: Content
+    remove: true
+    because: a credential; not shown in the status
 groupModelConfiguration:
   2026-02-01-preview:
     Locations_LaunchBulkInstancesOperation:
@@ -45,3 +81,17 @@ groupModelConfiguration:
     SubResource:
       Id:
         $referenceType: arm # a subnet, a load balancer pool, a disk encryption set or the like
+    AdditionalUnattendContent:
+      Content:
+        $importSecretMode: required # may hold a password (the AutoLogon setting)
+    OSProfile:
+      AdminPassword:
+        $importSecretMode: required # the administrator's password
+      CustomData:
+        $importSecretMode: required # may hold a credential, as in ASO
+    VirtualMachineExtensionProperties:
+      ProtectedSettings:
+        $importSecretMode: required # an extension's credentials
+    SshPublicKey:
+      KeyData:
+        $importSecretMode: never # a public key
