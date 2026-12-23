@@ -337,17 +337,17 @@ Generated; these cannot drift from the data.
 
 **Denominator.** 414 spec sets (303 with a stable version, 111 preview-only) were read through 1932 files: 2,424 resources in 280 services, 43,369 attributes. 330 of the resources are at a preview version only (no stable version of that file exists); 41 have no request body and so no attributes.
 
-**Result**, each field once ("Distinct attributes"): 32,589 attributes; official 5,400 (16.6%) in 299 resources; ours beyond official 11,814 (36.3%) in 1105 further resources; uncovered 15,375 (47.2%).
+**Result**, each field once ("Distinct attributes"): 32,589 attributes; official 5,400 (16.6%) in 299 resources; ours beyond official 11,889 (36.5%) in 1123 further resources; uncovered 15,300 (46.9%).
 
-**Per path** (one per row of `attributes.csv`): official 7,120 attributes (16.4%); ours beyond official 16,089 (37.1%); uncovered 20,160 (46.5%).
+**Per path** (one per row of `attributes.csv`): official 7,120 attributes (16.4%); ours beyond official 16,167 (37.3%); uncovered 20,082 (46.3%).
 
 **ASO.** 299 kinds in 47 API groups, read from their API types (the Go types the CRDs are generated from) and ARM wire types, one per ARM type, at the newest stable version ASO has. 299 are resources in the denominator; **unmapped: 0** (an ASO kind whose ARM type no spec read here has). In 166 of the 299 matched resources ASO's API version is not the version of the denominator (it lags, or in a few cases leads); for those the attributes are compared with the ASO version's own, so what only the newer version added counts as uncovered.
 
 **Older spec versions.** 0 resource types that ASO or we cover are not in the latest version of their spec file and were read from an older one (`not-in-latest-spec-version` in `notes`).
 
-**Tiers.** tier 1 has 17 services, 4,344 attributes, 45.4% covered by official and 38.2% more by ours; tier 2 has 18 services, 5,950 attributes, 32.6% covered by official and 50.9% more by ours; tier 3 has 245 services, 22,295 attributes, 6.7% covered by official and 32.0% more by ours.
+**Tiers.** tier 1 has 17 services, 4,344 attributes, 45.4% covered by official and 38.2% more by ours; tier 2 has 18 services, 5,950 attributes, 32.6% covered by official and 50.9% more by ours; tier 3 has 245 services, 22,295 attributes, 6.7% covered by official and 32.3% more by ours.
 
-**Categories.** platform-foundation has 18 services, 246 resources, 3,147 attributes, 47.3% covered by official and 43.5% more by ours; security-adjacent has 7 services, 93 resources, 999 attributes, 9.0% covered by official and 83.8% more by ours; application has 35 services, 823 resources, 9,670 attributes, 38.3% covered by official and 39.7% more by ours; other has 230 services, 1262 resources, 18,773 attributes, 0.6% covered by official and 30.7% more by ours.
+**Categories.** platform-foundation has 18 services, 246 resources, 3,147 attributes, 47.3% covered by official and 43.5% more by ours; security-adjacent has 7 services, 93 resources, 999 attributes, 9.0% covered by official and 83.8% more by ours; application has 35 services, 823 resources, 9,670 attributes, 38.3% covered by official and 39.7% more by ours; other has 230 services, 1262 resources, 18,773 attributes, 0.6% covered by official and 31.1% more by ours.
 
 **Ours.**
 
@@ -475,6 +475,9 @@ Generated; these cannot drift from the data.
 | `authorization.azure.hfl.dev/RoleAssignmentScheduleRequest` | `Microsoft.Authorization/roleAssignmentScheduleRequests` | ARM wire type of the generated kind (`apis/arm`) |
 | `authorization.azure.hfl.dev/RoleEligibilityScheduleRequest` | `Microsoft.Authorization/roleEligibilityScheduleRequests` | ARM wire type of the generated kind (`apis/arm`) |
 | `authorization.azure.hfl.dev/RoleManagementPolicyAssignment` | `Microsoft.Authorization/roleManagementPolicyAssignments` | ARM wire type of the generated kind (`apis/arm`) |
+| `automanage.azure.hfl.dev/ConfigurationProfile` | `Microsoft.Automanage/configurationProfiles` | ARM wire type of the generated kind (`apis/arm`) |
+| `automanage.azure.hfl.dev/ConfigurationProfileAssignment` | `Microsoft.Automanage/configurationProfileAssignments` | ARM wire type of the generated kind (`apis/arm`) |
+| `automanage.azure.hfl.dev/ConfigurationProfilesVersion` | `Microsoft.Automanage/configurationProfiles/versions` | ARM wire type of the generated kind (`apis/arm`) |
 | `automation.azure.hfl.dev/AutomationAccount` | `Microsoft.Automation/automationAccounts` | ARM wire type of the generated kind (`apis/arm`) |
 | `automation.azure.hfl.dev/AutomationAccountsCertificate` | `Microsoft.Automation/automationAccounts/certificates` | ARM wire type of the generated kind (`apis/arm`) |
 | `automation.azure.hfl.dev/AutomationAccountsConfiguration` | `Microsoft.Automation/automationAccounts/configurations` | ARM wire type of the generated kind (`apis/arm`) |
@@ -671,6 +674,20 @@ Generated; these cannot drift from the data.
 | `dashboard.azure.hfl.dev/GrafanaIntegrationFabric` | `Microsoft.Dashboard/grafana/integrationFabrics` | ARM wire type of the generated kind (`apis/arm`) |
 | `dashboard.azure.hfl.dev/GrafanaManagedPrivateEndpoint` | `Microsoft.Dashboard/grafana/managedPrivateEndpoints` | ARM wire type of the generated kind (`apis/arm`) |
 | `dashboard.azure.hfl.dev/GrafanaPrivateEndpointConnection` | `Microsoft.Dashboard/grafana/privateEndpointConnections` | ARM wire type of the generated kind (`apis/arm`) |
+| `databoxedge.azure.hfl.dev/DataBoxEdgeDevice` | `Microsoft.DataBoxEdge/dataBoxEdgeDevices` | ARM wire type of the generated kind (`apis/arm`) |
+| `databoxedge.azure.hfl.dev/DataBoxEdgeDevicesBandwidthSchedule` | `Microsoft.DataBoxEdge/dataBoxEdgeDevices/bandwidthSchedules` | ARM wire type of the generated kind (`apis/arm`) |
+| `databoxedge.azure.hfl.dev/DataBoxEdgeDevicesDiagnosticProactiveLogCollectionSetting` | `Microsoft.DataBoxEdge/dataBoxEdgeDevices/diagnosticProactiveLogCollectionSettings` | ARM wire type of the generated kind (`apis/arm`) |
+| `databoxedge.azure.hfl.dev/DataBoxEdgeDevicesDiagnosticRemoteSupportSetting` | `Microsoft.DataBoxEdge/dataBoxEdgeDevices/diagnosticRemoteSupportSettings` | ARM wire type of the generated kind (`apis/arm`) |
+| `databoxedge.azure.hfl.dev/DataBoxEdgeDevicesOrder` | `Microsoft.DataBoxEdge/dataBoxEdgeDevices/orders` | ARM wire type of the generated kind (`apis/arm`) |
+| `databoxedge.azure.hfl.dev/DataBoxEdgeDevicesRole` | `Microsoft.DataBoxEdge/dataBoxEdgeDevices/roles` | ARM wire type of the generated kind (`apis/arm`) |
+| `databoxedge.azure.hfl.dev/DataBoxEdgeDevicesRolesAddon` | `Microsoft.DataBoxEdge/dataBoxEdgeDevices/roles/addons` | ARM wire type of the generated kind (`apis/arm`) |
+| `databoxedge.azure.hfl.dev/DataBoxEdgeDevicesRolesMonitoringConfig` | `Microsoft.DataBoxEdge/dataBoxEdgeDevices/roles/monitoringConfig` | ARM wire type of the generated kind (`apis/arm`) |
+| `databoxedge.azure.hfl.dev/DataBoxEdgeDevicesShare` | `Microsoft.DataBoxEdge/dataBoxEdgeDevices/shares` | ARM wire type of the generated kind (`apis/arm`) |
+| `databoxedge.azure.hfl.dev/DataBoxEdgeDevicesStorageAccount` | `Microsoft.DataBoxEdge/dataBoxEdgeDevices/storageAccounts` | ARM wire type of the generated kind (`apis/arm`) |
+| `databoxedge.azure.hfl.dev/DataBoxEdgeDevicesStorageAccountCredential` | `Microsoft.DataBoxEdge/dataBoxEdgeDevices/storageAccountCredentials` | ARM wire type of the generated kind (`apis/arm`) |
+| `databoxedge.azure.hfl.dev/DataBoxEdgeDevicesStorageAccountsContainer` | `Microsoft.DataBoxEdge/dataBoxEdgeDevices/storageAccounts/containers` | ARM wire type of the generated kind (`apis/arm`) |
+| `databoxedge.azure.hfl.dev/DataBoxEdgeDevicesTrigger` | `Microsoft.DataBoxEdge/dataBoxEdgeDevices/triggers` | ARM wire type of the generated kind (`apis/arm`) |
+| `databoxedge.azure.hfl.dev/DataBoxEdgeDevicesUser` | `Microsoft.DataBoxEdge/dataBoxEdgeDevices/users` | ARM wire type of the generated kind (`apis/arm`) |
 | `databricks.azure.hfl.dev/AccessConnector` | `Microsoft.Databricks/accessConnectors` | ARM wire type of the generated kind (`apis/arm`) |
 | `databricks.azure.hfl.dev/Workspace` | `Microsoft.Databricks/workspaces` | ARM wire type of the generated kind (`apis/arm`) |
 | `databricks.azure.hfl.dev/WorkspacesPrivateEndpointConnection` | `Microsoft.Databricks/workspaces/privateEndpointConnections` | ARM wire type of the generated kind (`apis/arm`) |
@@ -1243,6 +1260,7 @@ Generated; these cannot drift from the data.
 | `relay.azure.hfl.dev/NamespacesWcfRelay` | `Microsoft.Relay/namespaces/wcfRelays` | ARM wire type of the generated kind (`apis/arm`) |
 | `relay.azure.hfl.dev/NamespacesWcfRelaysAuthorizationRule` | `Microsoft.Relay/namespaces/wcfRelays/authorizationRules` | ARM wire type of the generated kind (`apis/arm`) |
 | `resourceconnector.azure.hfl.dev/Appliance` | `Microsoft.ResourceConnector/appliances` | ARM wire type of the generated kind (`apis/arm`) |
+| `resourcegraph.azure.hfl.dev/Query` | `Microsoft.ResourceGraph/queries` | ARM wire type of the generated kind (`apis/arm`) |
 | `resources.azure.hfl.dev/DeploymentScript` | `Microsoft.Resources/deploymentScripts` | ARM wire type of the generated kind (`apis/arm`) |
 | `resources.azure.hfl.dev/DeploymentStack` | `Microsoft.Resources/deploymentStacks` | ARM wire type of the generated kind (`apis/arm`) |
 | `resources.azure.hfl.dev/TagSet` | `Microsoft.Resources/tags` | ARM wire type of the generated kind (`apis/arm`) |
@@ -1605,10 +1623,10 @@ checks found:
 <!-- upjet:start -->
 | What | Count |
 | --- | ---: |
-| Kinds of ours (in the denominator) | 1175 |
+| Kinds of ours (in the denominator) | 1193 |
 | ... with an Upjet resource | 300 |
 | ... of which Upjet's maintainers have not tested (`externalnamenottested.go`) | 62 |
-| ... with none (`noUpjet` and unmatched) | 875 |
+| ... with none (`noUpjet` and unmatched) | 893 |
 | Upjet references on our kinds | 522 |
 | ... a Kubernetes reference here | 89 |
 | ... of which labelled from Upjet (`hack/coverage/upjet.yaml`) | 0 |

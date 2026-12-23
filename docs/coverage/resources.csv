@@ -260,9 +260,9 @@ Microsoft.Authorization,Microsoft.Authorization/roleEligibilityScheduleRequests,
 Microsoft.Authorization,Microsoft.Authorization/roleManagementPolicyAssignments,3,,0,authorization.azure.hfl.dev/RoleManagementPolicyAssignment,3,0,false,spec_api=2020-10-01; ours_api=2020-10-01,3,0,3,0
 Microsoft.Authorization,Microsoft.Authorization/variables,1,,0,authorization.azure.hfl.dev/PolicyVariable,1,0,false,spec_api=2024-12-01-preview; spec-preview-only; ours_api=2024-12-01-preview,1,0,1,0
 Microsoft.Authorization,Microsoft.Authorization/variables/values,2,,0,,0,2,false,spec_api=2024-12-01-preview; spec-preview-only,2,0,0,2
-Microsoft.Automanage,Microsoft.Automanage/configurationProfileAssignments,1,,0,,0,1,false,spec_api=2022-05-04,1,0,0,1
-Microsoft.Automanage,Microsoft.Automanage/configurationProfiles,3,,0,,0,3,false,spec_api=2022-05-04,3,0,0,3
-Microsoft.Automanage,Microsoft.Automanage/configurationProfiles/versions,3,,0,,0,3,false,spec_api=2022-05-04,0,0,0,0
+Microsoft.Automanage,Microsoft.Automanage/configurationProfileAssignments,1,,0,automanage.azure.hfl.dev/ConfigurationProfileAssignment,1,0,false,spec_api=2022-05-04; ours_api=2022-05-04,1,0,1,0
+Microsoft.Automanage,Microsoft.Automanage/configurationProfiles,3,,0,automanage.azure.hfl.dev/ConfigurationProfile,3,0,false,spec_api=2022-05-04; ours_api=2022-05-04,3,0,3,0
+Microsoft.Automanage,Microsoft.Automanage/configurationProfiles/versions,3,,0,automanage.azure.hfl.dev/ConfigurationProfilesVersion,3,0,false,spec_api=2022-05-04; ours_api=2022-05-04,0,0,0,0
 Microsoft.Automation,Microsoft.Automation/automationAccounts,14,,0,automation.azure.hfl.dev/AutomationAccount,14,0,false,spec_api=2024-10-23; ours_api=2024-10-23,14,0,14,0
 Microsoft.Automation,Microsoft.Automation/automationAccounts/certificates,4,,0,automation.azure.hfl.dev/AutomationAccountsCertificate,4,0,false,spec_api=2024-10-23; ours_api=2024-10-23,4,0,4,0
 Microsoft.Automation,Microsoft.Automation/automationAccounts/compilationjobs,5,,0,,0,5,false,spec_api=2019-06-01,5,0,0,5
@@ -776,20 +776,20 @@ Microsoft.DatabaseWatcher,Microsoft.DatabaseWatcher/watchers/alertRuleResources,
 Microsoft.DatabaseWatcher,Microsoft.DatabaseWatcher/watchers/sharedPrivateLinkResources,4,databasewatcher.azure.com/SharedPrivateLink,4,,0,0,false,spec_api=2025-01-02; official_api=2024-10-01-preview; official-api-differs-from-spec,4,4,0,0
 Microsoft.DatabaseWatcher,Microsoft.DatabaseWatcher/watchers/targets,12,databasewatcher.azure.com/Target,12,,0,0,false,spec_api=2025-01-02; official_api=2024-10-01-preview; official-api-differs-from-spec,12,12,0,0
 Microsoft.DataBox,Microsoft.DataBox/jobs,94,,0,,0,94,false,spec_api=2025-07-01,77,0,0,77
-Microsoft.DataBoxEdge,Microsoft.DataBoxEdge/dataBoxEdgeDevices,7,,0,,0,7,false,spec_api=2023-12-01,7,0,0,7
-Microsoft.DataBoxEdge,Microsoft.DataBoxEdge/dataBoxEdgeDevices/bandwidthSchedules,4,,0,,0,4,false,spec_api=2023-12-01,4,0,0,4
-Microsoft.DataBoxEdge,Microsoft.DataBoxEdge/dataBoxEdgeDevices/diagnosticProactiveLogCollectionSettings,1,,0,,0,1,false,spec_api=2023-12-01,1,0,0,1
-Microsoft.DataBoxEdge,Microsoft.DataBoxEdge/dataBoxEdgeDevices/diagnosticRemoteSupportSettings,3,,0,,0,3,false,spec_api=2023-12-01,3,0,0,3
-Microsoft.DataBoxEdge,Microsoft.DataBoxEdge/dataBoxEdgeDevices/orders,12,,0,,0,12,false,spec_api=2023-12-01,12,0,0,12
-Microsoft.DataBoxEdge,Microsoft.DataBoxEdge/dataBoxEdgeDevices/roles,2,,0,,0,2,false,spec_api=2023-12-01,2,0,0,2
-Microsoft.DataBoxEdge,Microsoft.DataBoxEdge/dataBoxEdgeDevices/roles/addons,5,,0,,0,5,false,spec_api=2023-12-01,5,0,0,5
-Microsoft.DataBoxEdge,Microsoft.DataBoxEdge/dataBoxEdgeDevices/roles/monitoringConfig,9,,0,,0,9,false,spec_api=2023-12-01,9,0,0,9
-Microsoft.DataBoxEdge,Microsoft.DataBoxEdge/dataBoxEdgeDevices/shares,16,,0,,0,16,false,spec_api=2023-12-01,16,0,0,16
-Microsoft.DataBoxEdge,Microsoft.DataBoxEdge/dataBoxEdgeDevices/storageAccountCredentials,10,,0,,0,10,false,spec_api=2023-12-01,10,0,0,10
-Microsoft.DataBoxEdge,Microsoft.DataBoxEdge/dataBoxEdgeDevices/storageAccounts,4,,0,,0,4,false,spec_api=2023-12-01,4,0,0,4
-Microsoft.DataBoxEdge,Microsoft.DataBoxEdge/dataBoxEdgeDevices/storageAccounts/containers,1,,0,,0,1,false,spec_api=2023-12-01,1,0,0,1
-Microsoft.DataBoxEdge,Microsoft.DataBoxEdge/dataBoxEdgeDevices/triggers,4,,0,,0,4,false,spec_api=2023-12-01,4,0,0,4
-Microsoft.DataBoxEdge,Microsoft.DataBoxEdge/dataBoxEdgeDevices/users,4,,0,,0,4,false,spec_api=2023-12-01,4,0,0,4
+Microsoft.DataBoxEdge,Microsoft.DataBoxEdge/dataBoxEdgeDevices,7,,0,databoxedge.azure.hfl.dev/DataBoxEdgeDevice,7,0,false,spec_api=2023-12-01; ours_api=2023-12-01,7,0,7,0
+Microsoft.DataBoxEdge,Microsoft.DataBoxEdge/dataBoxEdgeDevices/bandwidthSchedules,4,,0,databoxedge.azure.hfl.dev/DataBoxEdgeDevicesBandwidthSchedule,4,0,false,spec_api=2023-12-01; ours_api=2023-12-01,4,0,4,0
+Microsoft.DataBoxEdge,Microsoft.DataBoxEdge/dataBoxEdgeDevices/diagnosticProactiveLogCollectionSettings,1,,0,databoxedge.azure.hfl.dev/DataBoxEdgeDevicesDiagnosticProactiveLogCollectionSetting,1,0,false,spec_api=2023-12-01; ours_api=2023-12-01,1,0,1,0
+Microsoft.DataBoxEdge,Microsoft.DataBoxEdge/dataBoxEdgeDevices/diagnosticRemoteSupportSettings,3,,0,databoxedge.azure.hfl.dev/DataBoxEdgeDevicesDiagnosticRemoteSupportSetting,3,0,false,spec_api=2023-12-01; ours_api=2023-12-01,3,0,3,0
+Microsoft.DataBoxEdge,Microsoft.DataBoxEdge/dataBoxEdgeDevices/orders,12,,0,databoxedge.azure.hfl.dev/DataBoxEdgeDevicesOrder,12,0,false,spec_api=2023-12-01; ours_api=2023-12-01,12,0,12,0
+Microsoft.DataBoxEdge,Microsoft.DataBoxEdge/dataBoxEdgeDevices/roles,2,,0,databoxedge.azure.hfl.dev/DataBoxEdgeDevicesRole,0,2,false,spec_api=2023-12-01; ours_api=2023-12-01,2,0,0,2
+Microsoft.DataBoxEdge,Microsoft.DataBoxEdge/dataBoxEdgeDevices/roles/addons,5,,0,databoxedge.azure.hfl.dev/DataBoxEdgeDevicesRolesAddon,0,5,false,spec_api=2023-12-01; ours_api=2023-12-01,5,0,0,5
+Microsoft.DataBoxEdge,Microsoft.DataBoxEdge/dataBoxEdgeDevices/roles/monitoringConfig,9,,0,databoxedge.azure.hfl.dev/DataBoxEdgeDevicesRolesMonitoringConfig,9,0,false,spec_api=2023-12-01; ours_api=2023-12-01,9,0,9,0
+Microsoft.DataBoxEdge,Microsoft.DataBoxEdge/dataBoxEdgeDevices/shares,16,,0,databoxedge.azure.hfl.dev/DataBoxEdgeDevicesShare,12,4,false,spec_api=2023-12-01; ours_api=2023-12-01,16,0,12,4
+Microsoft.DataBoxEdge,Microsoft.DataBoxEdge/dataBoxEdgeDevices/storageAccountCredentials,10,,0,databoxedge.azure.hfl.dev/DataBoxEdgeDevicesStorageAccountCredential,10,0,false,spec_api=2023-12-01; ours_api=2023-12-01,10,0,10,0
+Microsoft.DataBoxEdge,Microsoft.DataBoxEdge/dataBoxEdgeDevices/storageAccounts,4,,0,databoxedge.azure.hfl.dev/DataBoxEdgeDevicesStorageAccount,3,1,false,spec_api=2023-12-01; ours_api=2023-12-01,4,0,3,1
+Microsoft.DataBoxEdge,Microsoft.DataBoxEdge/dataBoxEdgeDevices/storageAccounts/containers,1,,0,databoxedge.azure.hfl.dev/DataBoxEdgeDevicesStorageAccountsContainer,1,0,false,spec_api=2023-12-01; ours_api=2023-12-01,1,0,1,0
+Microsoft.DataBoxEdge,Microsoft.DataBoxEdge/dataBoxEdgeDevices/triggers,4,,0,databoxedge.azure.hfl.dev/DataBoxEdgeDevicesTrigger,0,4,false,spec_api=2023-12-01; ours_api=2023-12-01,4,0,0,4
+Microsoft.DataBoxEdge,Microsoft.DataBoxEdge/dataBoxEdgeDevices/users,4,,0,databoxedge.azure.hfl.dev/DataBoxEdgeDevicesUser,4,0,false,spec_api=2023-12-01; ours_api=2023-12-01,4,0,4,0
 Microsoft.Databricks,Microsoft.Databricks/accessConnectors,5,,0,databricks.azure.hfl.dev/AccessConnector,4,1,false,spec_api=2026-01-01; ours_api=2026-01-01,5,0,4,1
 Microsoft.Databricks,Microsoft.Databricks/workspaces,67,,0,databricks.azure.hfl.dev/Workspace,63,4,false,spec_api=2026-01-01; ours_api=2026-01-01,67,0,63,4
 Microsoft.Databricks,Microsoft.Databricks/workspaces/privateEndpointConnections,5,,0,databricks.azure.hfl.dev/WorkspacesPrivateEndpointConnection,4,1,false,spec_api=2026-01-01; ours_api=2026-01-01,5,0,4,1
@@ -1881,7 +1881,7 @@ Microsoft.ResourceGraph,Microsoft.ResourceGraph/offerings/ontologies,7,,0,,0,7,f
 Microsoft.ResourceGraph,Microsoft.ResourceGraph/offerings/ontologies/locations/activation,5,,0,,0,5,false,spec_api=2026-05-01-preview; spec-preview-only,5,0,0,5
 Microsoft.ResourceGraph,Microsoft.ResourceGraph/offerings/queryEndpoints,5,,0,,0,5,false,spec_api=2026-05-01-preview; spec-preview-only,5,0,0,5
 Microsoft.ResourceGraph,Microsoft.ResourceGraph/offerings/queryEndpoints/locations/activation,1,,0,,0,1,false,spec_api=2026-05-01-preview; spec-preview-only,1,0,0,1
-Microsoft.ResourceGraph,Microsoft.ResourceGraph/queries,5,,0,,0,5,false,spec_api=2024-04-01,5,0,0,5
+Microsoft.ResourceGraph,Microsoft.ResourceGraph/queries,5,,0,resourcegraph.azure.hfl.dev/Query,5,0,false,spec_api=2024-04-01; ours_api=2024-04-01,5,0,5,0
 Microsoft.Resources,Microsoft.Resources/dataBoundaries,1,,0,,0,1,false,spec_api=2024-08-01,1,0,0,1
 Microsoft.Resources,Microsoft.Resources/deployments,30,,0,resources.azure.hfl.dev/TemplateDeployment,30,0,false,spec_api=2026-06-01; ours_api=2025-04-01; ours-api-differs-from-spec,30,0,30,0
 Microsoft.Resources,Microsoft.Resources/deploymentScripts,22,,0,resources.azure.hfl.dev/DeploymentScript,0,22,false,spec_api=2023-08-01; ours_api=2023-08-01,22,0,0,22

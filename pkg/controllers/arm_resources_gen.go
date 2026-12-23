@@ -62,6 +62,9 @@ import (
 	authorization_v20260101ps "github.com/highfivelabs/aso-extensions/apis/arm/authorization/v20260101preview/storage"
 	authorization_v20260701 "github.com/highfivelabs/aso-extensions/apis/arm/authorization/v20260701"
 	authorization_v20260701s "github.com/highfivelabs/aso-extensions/apis/arm/authorization/v20260701/storage"
+	automanage_customizations "github.com/highfivelabs/aso-extensions/apis/arm/automanage/customizations"
+	automanage_v20220504 "github.com/highfivelabs/aso-extensions/apis/arm/automanage/v20220504"
+	automanage_v20220504s "github.com/highfivelabs/aso-extensions/apis/arm/automanage/v20220504/storage"
 	automation_customizations "github.com/highfivelabs/aso-extensions/apis/arm/automation/customizations"
 	automation_v20241023 "github.com/highfivelabs/aso-extensions/apis/arm/automation/v20241023"
 	automation_v20241023s "github.com/highfivelabs/aso-extensions/apis/arm/automation/v20241023/storage"
@@ -164,6 +167,9 @@ import (
 	dashboard_customizations "github.com/highfivelabs/aso-extensions/apis/arm/dashboard/customizations"
 	dashboard_v20250801 "github.com/highfivelabs/aso-extensions/apis/arm/dashboard/v20250801"
 	dashboard_v20250801s "github.com/highfivelabs/aso-extensions/apis/arm/dashboard/v20250801/storage"
+	databoxedge_customizations "github.com/highfivelabs/aso-extensions/apis/arm/databoxedge/customizations"
+	databoxedge_v20231201 "github.com/highfivelabs/aso-extensions/apis/arm/databoxedge/v20231201"
+	databoxedge_v20231201s "github.com/highfivelabs/aso-extensions/apis/arm/databoxedge/v20231201/storage"
 	databricks_customizations "github.com/highfivelabs/aso-extensions/apis/arm/databricks/customizations"
 	databricks_v20260101 "github.com/highfivelabs/aso-extensions/apis/arm/databricks/v20260101"
 	databricks_v20260101s "github.com/highfivelabs/aso-extensions/apis/arm/databricks/v20260101/storage"
@@ -431,6 +437,9 @@ import (
 	resourceconnector_customizations "github.com/highfivelabs/aso-extensions/apis/arm/resourceconnector/customizations"
 	resourceconnector_v20221027 "github.com/highfivelabs/aso-extensions/apis/arm/resourceconnector/v20221027"
 	resourceconnector_v20221027s "github.com/highfivelabs/aso-extensions/apis/arm/resourceconnector/v20221027/storage"
+	resourcegraph_customizations "github.com/highfivelabs/aso-extensions/apis/arm/resourcegraph/customizations"
+	resourcegraph_v20240401 "github.com/highfivelabs/aso-extensions/apis/arm/resourcegraph/v20240401"
+	resourcegraph_v20240401s "github.com/highfivelabs/aso-extensions/apis/arm/resourcegraph/v20240401/storage"
 	resources_customizations "github.com/highfivelabs/aso-extensions/apis/arm/resources/customizations"
 	resources_v20220201 "github.com/highfivelabs/aso-extensions/apis/arm/resources/v20220201"
 	resources_v20220201s "github.com/highfivelabs/aso-extensions/apis/arm/resources/v20220201/storage"
@@ -1344,6 +1353,9 @@ func getKnownStorageTypes() []*registration.StorageType {
 	result = append(result, &registration.StorageType{Obj: new(authorization_v20260701.PolicyDefinitionsVersion)})
 	result = append(result, &registration.StorageType{Obj: new(authorization_v20260701.PolicySetDefinition)})
 	result = append(result, &registration.StorageType{Obj: new(authorization_v20260701.PolicySetDefinitionsVersion)})
+	result = append(result, &registration.StorageType{Obj: new(automanage_v20220504.ConfigurationProfile)})
+	result = append(result, &registration.StorageType{Obj: new(automanage_v20220504.ConfigurationProfileAssignment)})
+	result = append(result, &registration.StorageType{Obj: new(automanage_v20220504.ConfigurationProfilesVersion)})
 	result = append(result, &registration.StorageType{Obj: new(automation_v20241023.AutomationAccount)})
 	result = append(result, &registration.StorageType{
 		Obj: new(automation_v20241023.AutomationAccountsCertificate),
@@ -2857,6 +2869,157 @@ func getKnownStorageTypes() []*registration.StorageType {
 	result = append(result, &registration.StorageType{Obj: new(dashboard_v20250801.GrafanaIntegrationFabric)})
 	result = append(result, &registration.StorageType{Obj: new(dashboard_v20250801.GrafanaManagedPrivateEndpoint)})
 	result = append(result, &registration.StorageType{Obj: new(dashboard_v20250801.GrafanaPrivateEndpointConnection)})
+	result = append(result, &registration.StorageType{Obj: new(databoxedge_v20231201.DataBoxEdgeDevice)})
+	result = append(result, &registration.StorageType{Obj: new(databoxedge_v20231201.DataBoxEdgeDevicesBandwidthSchedule)})
+	result = append(result, &registration.StorageType{Obj: new(databoxedge_v20231201.DataBoxEdgeDevicesDiagnosticProactiveLogCollectionSetting)})
+	result = append(result, &registration.StorageType{Obj: new(databoxedge_v20231201.DataBoxEdgeDevicesDiagnosticRemoteSupportSetting)})
+	result = append(result, &registration.StorageType{Obj: new(databoxedge_v20231201.DataBoxEdgeDevicesOrder)})
+	result = append(result, &registration.StorageType{
+		Obj: new(databoxedge_v20231201.DataBoxEdgeDevicesRole),
+		Indexes: []registration.Index{
+			{
+				Key:  ".spec.ioTRole.ioTDeviceDetails.authentication.symmetricKey.connectionString.encryptionCertThumbprint",
+				Func: indexDataboxedgeDataBoxEdgeDevicesRoleIoTDeviceDetailsSymmetricKeyConnectionStringEncryptionCertThumbprint,
+			},
+			{
+				Key:  ".spec.ioTRole.ioTDeviceDetails.authentication.symmetricKey.connectionString.value",
+				Func: indexDataboxedgeDataBoxEdgeDevicesRoleIoTDeviceDetailsSymmetricKeyConnectionStringValue,
+			},
+			{
+				Key:  ".spec.ioTRole.ioTEdgeDeviceDetails.authentication.symmetricKey.connectionString.encryptionCertThumbprint",
+				Func: indexDataboxedgeDataBoxEdgeDevicesRoleIoTEdgeDeviceDetailsSymmetricKeyConnectionStringEncryptionCertThumbprint,
+			},
+			{
+				Key:  ".spec.ioTRole.ioTEdgeDeviceDetails.authentication.symmetricKey.connectionString.value",
+				Func: indexDataboxedgeDataBoxEdgeDevicesRoleIoTEdgeDeviceDetailsSymmetricKeyConnectionStringValue,
+			},
+			{
+				Key:  ".spec.mecRole.connectionString.encryptionCertThumbprint",
+				Func: indexDataboxedgeDataBoxEdgeDevicesRoleMECConnectionStringEncryptionCertThumbprint,
+			},
+			{
+				Key:  ".spec.mecRole.connectionString.value",
+				Func: indexDataboxedgeDataBoxEdgeDevicesRoleMECConnectionStringValue,
+			},
+			{
+				Key:  ".spec.ioTRole.ioTEdgeAgentInfo.imageRepository.password.encryptionCertThumbprint",
+				Func: indexDataboxedgeDataBoxEdgeDevicesRolePasswordEncryptionCertThumbprint,
+			},
+			{
+				Key:  ".spec.ioTRole.ioTEdgeAgentInfo.imageRepository.password.value",
+				Func: indexDataboxedgeDataBoxEdgeDevicesRolePasswordValue,
+			},
+		},
+		Watches: []registration.Watch{
+			{
+				Type: &v1.Secret{},
+				MakeEventHandler: watchSecretsFactory(
+					[]string{
+						".spec.ioTRole.ioTDeviceDetails.authentication.symmetricKey.connectionString.encryptionCertThumbprint",
+						".spec.ioTRole.ioTDeviceDetails.authentication.symmetricKey.connectionString.value",
+						".spec.ioTRole.ioTEdgeAgentInfo.imageRepository.password.encryptionCertThumbprint",
+						".spec.ioTRole.ioTEdgeAgentInfo.imageRepository.password.value",
+						".spec.ioTRole.ioTEdgeDeviceDetails.authentication.symmetricKey.connectionString.encryptionCertThumbprint",
+						".spec.ioTRole.ioTEdgeDeviceDetails.authentication.symmetricKey.connectionString.value",
+						".spec.mecRole.connectionString.encryptionCertThumbprint",
+						".spec.mecRole.connectionString.value",
+					},
+					&databoxedge_v20231201.DataBoxEdgeDevicesRoleList{}),
+			},
+		},
+	})
+	result = append(result, &registration.StorageType{
+		Obj: new(databoxedge_v20231201.DataBoxEdgeDevicesRolesAddon),
+		Indexes: []registration.Index{
+			{
+				Key:  ".spec.ioTAddon.ioTDeviceDetails.authentication.symmetricKey.connectionString.encryptionCertThumbprint",
+				Func: indexDataboxedgeDataBoxEdgeDevicesRolesAddonIoTDeviceDetailsEncryptionCertThumbprint,
+			},
+			{
+				Key:  ".spec.ioTAddon.ioTDeviceDetails.authentication.symmetricKey.connectionString.value",
+				Func: indexDataboxedgeDataBoxEdgeDevicesRolesAddonIoTDeviceDetailsValue,
+			},
+			{
+				Key:  ".spec.ioTAddon.ioTEdgeDeviceDetails.authentication.symmetricKey.connectionString.encryptionCertThumbprint",
+				Func: indexDataboxedgeDataBoxEdgeDevicesRolesAddonIoTEdgeDeviceDetailsEncryptionCertThumbprint,
+			},
+			{
+				Key:  ".spec.ioTAddon.ioTEdgeDeviceDetails.authentication.symmetricKey.connectionString.value",
+				Func: indexDataboxedgeDataBoxEdgeDevicesRolesAddonIoTEdgeDeviceDetailsValue,
+			},
+		},
+		Watches: []registration.Watch{
+			{
+				Type: &v1.Secret{},
+				MakeEventHandler: watchSecretsFactory(
+					[]string{
+						".spec.ioTAddon.ioTDeviceDetails.authentication.symmetricKey.connectionString.encryptionCertThumbprint",
+						".spec.ioTAddon.ioTDeviceDetails.authentication.symmetricKey.connectionString.value",
+						".spec.ioTAddon.ioTEdgeDeviceDetails.authentication.symmetricKey.connectionString.encryptionCertThumbprint",
+						".spec.ioTAddon.ioTEdgeDeviceDetails.authentication.symmetricKey.connectionString.value",
+					},
+					&databoxedge_v20231201.DataBoxEdgeDevicesRolesAddonList{}),
+			},
+		},
+	})
+	result = append(result, &registration.StorageType{Obj: new(databoxedge_v20231201.DataBoxEdgeDevicesRolesMonitoringConfig)})
+	result = append(result, &registration.StorageType{Obj: new(databoxedge_v20231201.DataBoxEdgeDevicesShare)})
+	result = append(result, &registration.StorageType{Obj: new(databoxedge_v20231201.DataBoxEdgeDevicesStorageAccount)})
+	result = append(result, &registration.StorageType{
+		Obj: new(databoxedge_v20231201.DataBoxEdgeDevicesStorageAccountCredential),
+		Indexes: []registration.Index{
+			{
+				Key:  ".spec.connectionString",
+				Func: indexDataboxedgeDataBoxEdgeDevicesStorageAccountCredentialConnectionString,
+			},
+			{
+				Key:  ".spec.accountKey.encryptionCertThumbprint",
+				Func: indexDataboxedgeDataBoxEdgeDevicesStorageAccountCredentialEncryptionCertThumbprint,
+			},
+			{
+				Key:  ".spec.accountKey.value",
+				Func: indexDataboxedgeDataBoxEdgeDevicesStorageAccountCredentialValue,
+			},
+		},
+		Watches: []registration.Watch{
+			{
+				Type: &v1.Secret{},
+				MakeEventHandler: watchSecretsFactory(
+					[]string{
+						".spec.accountKey.encryptionCertThumbprint",
+						".spec.accountKey.value",
+						".spec.connectionString",
+					},
+					&databoxedge_v20231201.DataBoxEdgeDevicesStorageAccountCredentialList{}),
+			},
+		},
+	})
+	result = append(result, &registration.StorageType{Obj: new(databoxedge_v20231201.DataBoxEdgeDevicesStorageAccountsContainer)})
+	result = append(result, &registration.StorageType{Obj: new(databoxedge_v20231201.DataBoxEdgeDevicesTrigger)})
+	result = append(result, &registration.StorageType{
+		Obj: new(databoxedge_v20231201.DataBoxEdgeDevicesUser),
+		Indexes: []registration.Index{
+			{
+				Key:  ".spec.encryptedPassword.encryptionCertThumbprint",
+				Func: indexDataboxedgeDataBoxEdgeDevicesUserEncryptionCertThumbprint,
+			},
+			{
+				Key:  ".spec.encryptedPassword.value",
+				Func: indexDataboxedgeDataBoxEdgeDevicesUserValue,
+			},
+		},
+		Watches: []registration.Watch{
+			{
+				Type: &v1.Secret{},
+				MakeEventHandler: watchSecretsFactory(
+					[]string{
+						".spec.encryptedPassword.encryptionCertThumbprint",
+						".spec.encryptedPassword.value",
+					},
+					&databoxedge_v20231201.DataBoxEdgeDevicesUserList{}),
+			},
+		},
+	})
 	result = append(result, &registration.StorageType{Obj: new(databricks_v20260101.AccessConnector)})
 	result = append(result, &registration.StorageType{Obj: new(databricks_v20260101.Workspace)})
 	result = append(result, &registration.StorageType{Obj: new(databricks_v20260101.WorkspacesPrivateEndpointConnection)})
@@ -5758,6 +5921,7 @@ func getKnownStorageTypes() []*registration.StorageType {
 	result = append(result, &registration.StorageType{Obj: new(relay_v20260101.NamespacesWcfRelay)})
 	result = append(result, &registration.StorageType{Obj: new(relay_v20260101.NamespacesWcfRelaysAuthorizationRule)})
 	result = append(result, &registration.StorageType{Obj: new(resourceconnector_v20221027.Appliance)})
+	result = append(result, &registration.StorageType{Obj: new(resourcegraph_v20240401.Query)})
 	result = append(result, &registration.StorageType{Obj: new(resources_v20220201.TemplateSpec)})
 	result = append(result, &registration.StorageType{Obj: new(resources_v20220201.TemplateSpecsVersion)})
 	result = append(result, &registration.StorageType{
@@ -7958,6 +8122,16 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(authorization_v20260701s.PolicySetDefinitionsVersion)})
 	result = append(
 		result,
+		&registration.KnownType{Obj: new(automanage_v20220504.ConfigurationProfile)},
+		&registration.KnownType{Obj: new(automanage_v20220504.ConfigurationProfileAssignment)},
+		&registration.KnownType{Obj: new(automanage_v20220504.ConfigurationProfilesVersion)})
+	result = append(
+		result,
+		&registration.KnownType{Obj: new(automanage_v20220504s.ConfigurationProfile)},
+		&registration.KnownType{Obj: new(automanage_v20220504s.ConfigurationProfileAssignment)},
+		&registration.KnownType{Obj: new(automanage_v20220504s.ConfigurationProfilesVersion)})
+	result = append(
+		result,
 		&registration.KnownType{Obj: new(automation_v20241023.AutomationAccount)},
 		&registration.KnownType{Obj: new(automation_v20241023.AutomationAccountsCertificate)},
 		&registration.KnownType{Obj: new(automation_v20241023.AutomationAccountsConfiguration)},
@@ -8428,6 +8602,38 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(dashboard_v20250801s.GrafanaIntegrationFabric)},
 		&registration.KnownType{Obj: new(dashboard_v20250801s.GrafanaManagedPrivateEndpoint)},
 		&registration.KnownType{Obj: new(dashboard_v20250801s.GrafanaPrivateEndpointConnection)})
+	result = append(
+		result,
+		&registration.KnownType{Obj: new(databoxedge_v20231201.DataBoxEdgeDevice)},
+		&registration.KnownType{Obj: new(databoxedge_v20231201.DataBoxEdgeDevicesBandwidthSchedule)},
+		&registration.KnownType{Obj: new(databoxedge_v20231201.DataBoxEdgeDevicesDiagnosticProactiveLogCollectionSetting)},
+		&registration.KnownType{Obj: new(databoxedge_v20231201.DataBoxEdgeDevicesDiagnosticRemoteSupportSetting)},
+		&registration.KnownType{Obj: new(databoxedge_v20231201.DataBoxEdgeDevicesOrder)},
+		&registration.KnownType{Obj: new(databoxedge_v20231201.DataBoxEdgeDevicesRole)},
+		&registration.KnownType{Obj: new(databoxedge_v20231201.DataBoxEdgeDevicesRolesAddon)},
+		&registration.KnownType{Obj: new(databoxedge_v20231201.DataBoxEdgeDevicesRolesMonitoringConfig)},
+		&registration.KnownType{Obj: new(databoxedge_v20231201.DataBoxEdgeDevicesShare)},
+		&registration.KnownType{Obj: new(databoxedge_v20231201.DataBoxEdgeDevicesStorageAccount)},
+		&registration.KnownType{Obj: new(databoxedge_v20231201.DataBoxEdgeDevicesStorageAccountCredential)},
+		&registration.KnownType{Obj: new(databoxedge_v20231201.DataBoxEdgeDevicesStorageAccountsContainer)},
+		&registration.KnownType{Obj: new(databoxedge_v20231201.DataBoxEdgeDevicesTrigger)},
+		&registration.KnownType{Obj: new(databoxedge_v20231201.DataBoxEdgeDevicesUser)})
+	result = append(
+		result,
+		&registration.KnownType{Obj: new(databoxedge_v20231201s.DataBoxEdgeDevice)},
+		&registration.KnownType{Obj: new(databoxedge_v20231201s.DataBoxEdgeDevicesBandwidthSchedule)},
+		&registration.KnownType{Obj: new(databoxedge_v20231201s.DataBoxEdgeDevicesDiagnosticProactiveLogCollectionSetting)},
+		&registration.KnownType{Obj: new(databoxedge_v20231201s.DataBoxEdgeDevicesDiagnosticRemoteSupportSetting)},
+		&registration.KnownType{Obj: new(databoxedge_v20231201s.DataBoxEdgeDevicesOrder)},
+		&registration.KnownType{Obj: new(databoxedge_v20231201s.DataBoxEdgeDevicesRole)},
+		&registration.KnownType{Obj: new(databoxedge_v20231201s.DataBoxEdgeDevicesRolesAddon)},
+		&registration.KnownType{Obj: new(databoxedge_v20231201s.DataBoxEdgeDevicesRolesMonitoringConfig)},
+		&registration.KnownType{Obj: new(databoxedge_v20231201s.DataBoxEdgeDevicesShare)},
+		&registration.KnownType{Obj: new(databoxedge_v20231201s.DataBoxEdgeDevicesStorageAccount)},
+		&registration.KnownType{Obj: new(databoxedge_v20231201s.DataBoxEdgeDevicesStorageAccountCredential)},
+		&registration.KnownType{Obj: new(databoxedge_v20231201s.DataBoxEdgeDevicesStorageAccountsContainer)},
+		&registration.KnownType{Obj: new(databoxedge_v20231201s.DataBoxEdgeDevicesTrigger)},
+		&registration.KnownType{Obj: new(databoxedge_v20231201s.DataBoxEdgeDevicesUser)})
 	result = append(
 		result,
 		&registration.KnownType{Obj: new(databricks_v20260101.AccessConnector)},
@@ -9712,6 +9918,8 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(relay_v20260101s.NamespacesWcfRelaysAuthorizationRule)})
 	result = append(result, &registration.KnownType{Obj: new(resourceconnector_v20221027.Appliance)})
 	result = append(result, &registration.KnownType{Obj: new(resourceconnector_v20221027s.Appliance)})
+	result = append(result, &registration.KnownType{Obj: new(resourcegraph_v20240401.Query)})
+	result = append(result, &registration.KnownType{Obj: new(resourcegraph_v20240401s.Query)})
 	result = append(result, &registration.KnownType{Obj: new(resources_v20220201.TemplateSpec)}, &registration.KnownType{Obj: new(resources_v20220201.TemplateSpecsVersion)})
 	result = append(result, &registration.KnownType{Obj: new(resources_v20220201s.TemplateSpec)}, &registration.KnownType{Obj: new(resources_v20220201s.TemplateSpecsVersion)})
 	result = append(result, &registration.KnownType{Obj: new(resources_v20230801.DeploymentScript)})
@@ -10405,6 +10613,8 @@ func createScheme() *runtime.Scheme {
 	_ = authorization_v20260101ps.AddToScheme(scheme)
 	_ = authorization_v20260701.AddToScheme(scheme)
 	_ = authorization_v20260701s.AddToScheme(scheme)
+	_ = automanage_v20220504.AddToScheme(scheme)
+	_ = automanage_v20220504s.AddToScheme(scheme)
 	_ = automation_v20241023.AddToScheme(scheme)
 	_ = automation_v20241023s.AddToScheme(scheme)
 	_ = avs_v20260301.AddToScheme(scheme)
@@ -10479,6 +10689,8 @@ func createScheme() *runtime.Scheme {
 	_ = costmanagement_v20260601s.AddToScheme(scheme)
 	_ = dashboard_v20250801.AddToScheme(scheme)
 	_ = dashboard_v20250801s.AddToScheme(scheme)
+	_ = databoxedge_v20231201.AddToScheme(scheme)
+	_ = databoxedge_v20231201s.AddToScheme(scheme)
 	_ = databricks_v20260101.AddToScheme(scheme)
 	_ = databricks_v20260101s.AddToScheme(scheme)
 	_ = datadog_v20250611.AddToScheme(scheme)
@@ -10669,6 +10881,8 @@ func createScheme() *runtime.Scheme {
 	_ = relay_v20260101s.AddToScheme(scheme)
 	_ = resourceconnector_v20221027.AddToScheme(scheme)
 	_ = resourceconnector_v20221027s.AddToScheme(scheme)
+	_ = resourcegraph_v20240401.AddToScheme(scheme)
+	_ = resourcegraph_v20240401s.AddToScheme(scheme)
 	_ = resources_v20220201.AddToScheme(scheme)
 	_ = resources_v20220201s.AddToScheme(scheme)
 	_ = resources_v20230801.AddToScheme(scheme)
@@ -10913,6 +11127,9 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &authorization_customizations.RoleAssignmentScheduleRequestExtension{})
 	result = append(result, &authorization_customizations.RoleEligibilityScheduleRequestExtension{})
 	result = append(result, &authorization_customizations.RoleManagementPolicyAssignmentExtension{})
+	result = append(result, &automanage_customizations.ConfigurationProfileAssignmentExtension{})
+	result = append(result, &automanage_customizations.ConfigurationProfileExtension{})
+	result = append(result, &automanage_customizations.ConfigurationProfilesVersionExtension{})
 	result = append(result, &automation_customizations.AutomationAccountExtension{})
 	result = append(result, &automation_customizations.AutomationAccountsCertificateExtension{})
 	result = append(result, &automation_customizations.AutomationAccountsConfigurationExtension{})
@@ -11109,6 +11326,20 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &dashboard_customizations.GrafanaIntegrationFabricExtension{})
 	result = append(result, &dashboard_customizations.GrafanaManagedPrivateEndpointExtension{})
 	result = append(result, &dashboard_customizations.GrafanaPrivateEndpointConnectionExtension{})
+	result = append(result, &databoxedge_customizations.DataBoxEdgeDeviceExtension{})
+	result = append(result, &databoxedge_customizations.DataBoxEdgeDevicesBandwidthScheduleExtension{})
+	result = append(result, &databoxedge_customizations.DataBoxEdgeDevicesDiagnosticProactiveLogCollectionSettingExtension{})
+	result = append(result, &databoxedge_customizations.DataBoxEdgeDevicesDiagnosticRemoteSupportSettingExtension{})
+	result = append(result, &databoxedge_customizations.DataBoxEdgeDevicesOrderExtension{})
+	result = append(result, &databoxedge_customizations.DataBoxEdgeDevicesRoleExtension{})
+	result = append(result, &databoxedge_customizations.DataBoxEdgeDevicesRolesAddonExtension{})
+	result = append(result, &databoxedge_customizations.DataBoxEdgeDevicesRolesMonitoringConfigExtension{})
+	result = append(result, &databoxedge_customizations.DataBoxEdgeDevicesShareExtension{})
+	result = append(result, &databoxedge_customizations.DataBoxEdgeDevicesStorageAccountCredentialExtension{})
+	result = append(result, &databoxedge_customizations.DataBoxEdgeDevicesStorageAccountExtension{})
+	result = append(result, &databoxedge_customizations.DataBoxEdgeDevicesStorageAccountsContainerExtension{})
+	result = append(result, &databoxedge_customizations.DataBoxEdgeDevicesTriggerExtension{})
+	result = append(result, &databoxedge_customizations.DataBoxEdgeDevicesUserExtension{})
 	result = append(result, &databricks_customizations.AccessConnectorExtension{})
 	result = append(result, &databricks_customizations.WorkspaceExtension{})
 	result = append(result, &databricks_customizations.WorkspacesPrivateEndpointConnectionExtension{})
@@ -11671,6 +11902,7 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &relay_customizations.NamespacesWcfRelayExtension{})
 	result = append(result, &relay_customizations.NamespacesWcfRelaysAuthorizationRuleExtension{})
 	result = append(result, &resourceconnector_customizations.ApplianceExtension{})
+	result = append(result, &resourcegraph_customizations.QueryExtension{})
 	result = append(result, &resources_customizations.DeploymentScriptExtension{})
 	result = append(result, &resources_customizations.DeploymentStackExtension{})
 	result = append(result, &resources_customizations.TagSetExtension{})
@@ -15569,6 +15801,378 @@ func indexDashboardGrafanaPassword(rawObj client.Object) []string {
 		return nil
 	}
 	return obj.Spec.Properties.GrafanaConfigurations.Smtp.Password.Index()
+}
+
+// indexDataboxedgeDataBoxEdgeDevicesRoleIoTDeviceDetailsSymmetricKeyConnectionStringEncryptionCertThumbprint an index function for databoxedge_v20231201.DataBoxEdgeDevicesRole .spec.ioTRole.ioTDeviceDetails.authentication.symmetricKey.connectionString.encryptionCertThumbprint
+func indexDataboxedgeDataBoxEdgeDevicesRoleIoTDeviceDetailsSymmetricKeyConnectionStringEncryptionCertThumbprint(rawObj client.Object) []string {
+	obj, ok := rawObj.(*databoxedge_v20231201.DataBoxEdgeDevicesRole)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.IoT == nil {
+		return nil
+	}
+	if obj.Spec.IoT.IoTDeviceDetails == nil {
+		return nil
+	}
+	if obj.Spec.IoT.IoTDeviceDetails.Authentication == nil {
+		return nil
+	}
+	if obj.Spec.IoT.IoTDeviceDetails.Authentication.SymmetricKey == nil {
+		return nil
+	}
+	if obj.Spec.IoT.IoTDeviceDetails.Authentication.SymmetricKey.ConnectionString == nil {
+		return nil
+	}
+	if obj.Spec.IoT.IoTDeviceDetails.Authentication.SymmetricKey.ConnectionString.EncryptionCertThumbprint == nil {
+		return nil
+	}
+	return obj.Spec.IoT.IoTDeviceDetails.Authentication.SymmetricKey.ConnectionString.EncryptionCertThumbprint.Index()
+}
+
+// indexDataboxedgeDataBoxEdgeDevicesRoleIoTDeviceDetailsSymmetricKeyConnectionStringValue an index function for databoxedge_v20231201.DataBoxEdgeDevicesRole .spec.ioTRole.ioTDeviceDetails.authentication.symmetricKey.connectionString.value
+func indexDataboxedgeDataBoxEdgeDevicesRoleIoTDeviceDetailsSymmetricKeyConnectionStringValue(rawObj client.Object) []string {
+	obj, ok := rawObj.(*databoxedge_v20231201.DataBoxEdgeDevicesRole)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.IoT == nil {
+		return nil
+	}
+	if obj.Spec.IoT.IoTDeviceDetails == nil {
+		return nil
+	}
+	if obj.Spec.IoT.IoTDeviceDetails.Authentication == nil {
+		return nil
+	}
+	if obj.Spec.IoT.IoTDeviceDetails.Authentication.SymmetricKey == nil {
+		return nil
+	}
+	if obj.Spec.IoT.IoTDeviceDetails.Authentication.SymmetricKey.ConnectionString == nil {
+		return nil
+	}
+	if obj.Spec.IoT.IoTDeviceDetails.Authentication.SymmetricKey.ConnectionString.Value == nil {
+		return nil
+	}
+	return obj.Spec.IoT.IoTDeviceDetails.Authentication.SymmetricKey.ConnectionString.Value.Index()
+}
+
+// indexDataboxedgeDataBoxEdgeDevicesRoleIoTEdgeDeviceDetailsSymmetricKeyConnectionStringEncryptionCertThumbprint an index function for databoxedge_v20231201.DataBoxEdgeDevicesRole .spec.ioTRole.ioTEdgeDeviceDetails.authentication.symmetricKey.connectionString.encryptionCertThumbprint
+func indexDataboxedgeDataBoxEdgeDevicesRoleIoTEdgeDeviceDetailsSymmetricKeyConnectionStringEncryptionCertThumbprint(rawObj client.Object) []string {
+	obj, ok := rawObj.(*databoxedge_v20231201.DataBoxEdgeDevicesRole)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.IoT == nil {
+		return nil
+	}
+	if obj.Spec.IoT.IoTEdgeDeviceDetails == nil {
+		return nil
+	}
+	if obj.Spec.IoT.IoTEdgeDeviceDetails.Authentication == nil {
+		return nil
+	}
+	if obj.Spec.IoT.IoTEdgeDeviceDetails.Authentication.SymmetricKey == nil {
+		return nil
+	}
+	if obj.Spec.IoT.IoTEdgeDeviceDetails.Authentication.SymmetricKey.ConnectionString == nil {
+		return nil
+	}
+	if obj.Spec.IoT.IoTEdgeDeviceDetails.Authentication.SymmetricKey.ConnectionString.EncryptionCertThumbprint == nil {
+		return nil
+	}
+	return obj.Spec.IoT.IoTEdgeDeviceDetails.Authentication.SymmetricKey.ConnectionString.EncryptionCertThumbprint.Index()
+}
+
+// indexDataboxedgeDataBoxEdgeDevicesRoleIoTEdgeDeviceDetailsSymmetricKeyConnectionStringValue an index function for databoxedge_v20231201.DataBoxEdgeDevicesRole .spec.ioTRole.ioTEdgeDeviceDetails.authentication.symmetricKey.connectionString.value
+func indexDataboxedgeDataBoxEdgeDevicesRoleIoTEdgeDeviceDetailsSymmetricKeyConnectionStringValue(rawObj client.Object) []string {
+	obj, ok := rawObj.(*databoxedge_v20231201.DataBoxEdgeDevicesRole)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.IoT == nil {
+		return nil
+	}
+	if obj.Spec.IoT.IoTEdgeDeviceDetails == nil {
+		return nil
+	}
+	if obj.Spec.IoT.IoTEdgeDeviceDetails.Authentication == nil {
+		return nil
+	}
+	if obj.Spec.IoT.IoTEdgeDeviceDetails.Authentication.SymmetricKey == nil {
+		return nil
+	}
+	if obj.Spec.IoT.IoTEdgeDeviceDetails.Authentication.SymmetricKey.ConnectionString == nil {
+		return nil
+	}
+	if obj.Spec.IoT.IoTEdgeDeviceDetails.Authentication.SymmetricKey.ConnectionString.Value == nil {
+		return nil
+	}
+	return obj.Spec.IoT.IoTEdgeDeviceDetails.Authentication.SymmetricKey.ConnectionString.Value.Index()
+}
+
+// indexDataboxedgeDataBoxEdgeDevicesRoleMECConnectionStringEncryptionCertThumbprint an index function for databoxedge_v20231201.DataBoxEdgeDevicesRole .spec.mecRole.connectionString.encryptionCertThumbprint
+func indexDataboxedgeDataBoxEdgeDevicesRoleMECConnectionStringEncryptionCertThumbprint(rawObj client.Object) []string {
+	obj, ok := rawObj.(*databoxedge_v20231201.DataBoxEdgeDevicesRole)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.MEC == nil {
+		return nil
+	}
+	if obj.Spec.MEC.ConnectionString == nil {
+		return nil
+	}
+	if obj.Spec.MEC.ConnectionString.EncryptionCertThumbprint == nil {
+		return nil
+	}
+	return obj.Spec.MEC.ConnectionString.EncryptionCertThumbprint.Index()
+}
+
+// indexDataboxedgeDataBoxEdgeDevicesRoleMECConnectionStringValue an index function for databoxedge_v20231201.DataBoxEdgeDevicesRole .spec.mecRole.connectionString.value
+func indexDataboxedgeDataBoxEdgeDevicesRoleMECConnectionStringValue(rawObj client.Object) []string {
+	obj, ok := rawObj.(*databoxedge_v20231201.DataBoxEdgeDevicesRole)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.MEC == nil {
+		return nil
+	}
+	if obj.Spec.MEC.ConnectionString == nil {
+		return nil
+	}
+	if obj.Spec.MEC.ConnectionString.Value == nil {
+		return nil
+	}
+	return obj.Spec.MEC.ConnectionString.Value.Index()
+}
+
+// indexDataboxedgeDataBoxEdgeDevicesRolePasswordEncryptionCertThumbprint an index function for databoxedge_v20231201.DataBoxEdgeDevicesRole .spec.ioTRole.ioTEdgeAgentInfo.imageRepository.password.encryptionCertThumbprint
+func indexDataboxedgeDataBoxEdgeDevicesRolePasswordEncryptionCertThumbprint(rawObj client.Object) []string {
+	obj, ok := rawObj.(*databoxedge_v20231201.DataBoxEdgeDevicesRole)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.IoT == nil {
+		return nil
+	}
+	if obj.Spec.IoT.IoTEdgeAgentInfo == nil {
+		return nil
+	}
+	if obj.Spec.IoT.IoTEdgeAgentInfo.ImageRepository == nil {
+		return nil
+	}
+	if obj.Spec.IoT.IoTEdgeAgentInfo.ImageRepository.Password == nil {
+		return nil
+	}
+	if obj.Spec.IoT.IoTEdgeAgentInfo.ImageRepository.Password.EncryptionCertThumbprint == nil {
+		return nil
+	}
+	return obj.Spec.IoT.IoTEdgeAgentInfo.ImageRepository.Password.EncryptionCertThumbprint.Index()
+}
+
+// indexDataboxedgeDataBoxEdgeDevicesRolePasswordValue an index function for databoxedge_v20231201.DataBoxEdgeDevicesRole .spec.ioTRole.ioTEdgeAgentInfo.imageRepository.password.value
+func indexDataboxedgeDataBoxEdgeDevicesRolePasswordValue(rawObj client.Object) []string {
+	obj, ok := rawObj.(*databoxedge_v20231201.DataBoxEdgeDevicesRole)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.IoT == nil {
+		return nil
+	}
+	if obj.Spec.IoT.IoTEdgeAgentInfo == nil {
+		return nil
+	}
+	if obj.Spec.IoT.IoTEdgeAgentInfo.ImageRepository == nil {
+		return nil
+	}
+	if obj.Spec.IoT.IoTEdgeAgentInfo.ImageRepository.Password == nil {
+		return nil
+	}
+	if obj.Spec.IoT.IoTEdgeAgentInfo.ImageRepository.Password.Value == nil {
+		return nil
+	}
+	return obj.Spec.IoT.IoTEdgeAgentInfo.ImageRepository.Password.Value.Index()
+}
+
+// indexDataboxedgeDataBoxEdgeDevicesRolesAddonIoTDeviceDetailsEncryptionCertThumbprint an index function for databoxedge_v20231201.DataBoxEdgeDevicesRolesAddon .spec.ioTAddon.ioTDeviceDetails.authentication.symmetricKey.connectionString.encryptionCertThumbprint
+func indexDataboxedgeDataBoxEdgeDevicesRolesAddonIoTDeviceDetailsEncryptionCertThumbprint(rawObj client.Object) []string {
+	obj, ok := rawObj.(*databoxedge_v20231201.DataBoxEdgeDevicesRolesAddon)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.IoT == nil {
+		return nil
+	}
+	if obj.Spec.IoT.IoTDeviceDetails == nil {
+		return nil
+	}
+	if obj.Spec.IoT.IoTDeviceDetails.Authentication == nil {
+		return nil
+	}
+	if obj.Spec.IoT.IoTDeviceDetails.Authentication.SymmetricKey == nil {
+		return nil
+	}
+	if obj.Spec.IoT.IoTDeviceDetails.Authentication.SymmetricKey.ConnectionString == nil {
+		return nil
+	}
+	if obj.Spec.IoT.IoTDeviceDetails.Authentication.SymmetricKey.ConnectionString.EncryptionCertThumbprint == nil {
+		return nil
+	}
+	return obj.Spec.IoT.IoTDeviceDetails.Authentication.SymmetricKey.ConnectionString.EncryptionCertThumbprint.Index()
+}
+
+// indexDataboxedgeDataBoxEdgeDevicesRolesAddonIoTDeviceDetailsValue an index function for databoxedge_v20231201.DataBoxEdgeDevicesRolesAddon .spec.ioTAddon.ioTDeviceDetails.authentication.symmetricKey.connectionString.value
+func indexDataboxedgeDataBoxEdgeDevicesRolesAddonIoTDeviceDetailsValue(rawObj client.Object) []string {
+	obj, ok := rawObj.(*databoxedge_v20231201.DataBoxEdgeDevicesRolesAddon)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.IoT == nil {
+		return nil
+	}
+	if obj.Spec.IoT.IoTDeviceDetails == nil {
+		return nil
+	}
+	if obj.Spec.IoT.IoTDeviceDetails.Authentication == nil {
+		return nil
+	}
+	if obj.Spec.IoT.IoTDeviceDetails.Authentication.SymmetricKey == nil {
+		return nil
+	}
+	if obj.Spec.IoT.IoTDeviceDetails.Authentication.SymmetricKey.ConnectionString == nil {
+		return nil
+	}
+	if obj.Spec.IoT.IoTDeviceDetails.Authentication.SymmetricKey.ConnectionString.Value == nil {
+		return nil
+	}
+	return obj.Spec.IoT.IoTDeviceDetails.Authentication.SymmetricKey.ConnectionString.Value.Index()
+}
+
+// indexDataboxedgeDataBoxEdgeDevicesRolesAddonIoTEdgeDeviceDetailsEncryptionCertThumbprint an index function for databoxedge_v20231201.DataBoxEdgeDevicesRolesAddon .spec.ioTAddon.ioTEdgeDeviceDetails.authentication.symmetricKey.connectionString.encryptionCertThumbprint
+func indexDataboxedgeDataBoxEdgeDevicesRolesAddonIoTEdgeDeviceDetailsEncryptionCertThumbprint(rawObj client.Object) []string {
+	obj, ok := rawObj.(*databoxedge_v20231201.DataBoxEdgeDevicesRolesAddon)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.IoT == nil {
+		return nil
+	}
+	if obj.Spec.IoT.IoTEdgeDeviceDetails == nil {
+		return nil
+	}
+	if obj.Spec.IoT.IoTEdgeDeviceDetails.Authentication == nil {
+		return nil
+	}
+	if obj.Spec.IoT.IoTEdgeDeviceDetails.Authentication.SymmetricKey == nil {
+		return nil
+	}
+	if obj.Spec.IoT.IoTEdgeDeviceDetails.Authentication.SymmetricKey.ConnectionString == nil {
+		return nil
+	}
+	if obj.Spec.IoT.IoTEdgeDeviceDetails.Authentication.SymmetricKey.ConnectionString.EncryptionCertThumbprint == nil {
+		return nil
+	}
+	return obj.Spec.IoT.IoTEdgeDeviceDetails.Authentication.SymmetricKey.ConnectionString.EncryptionCertThumbprint.Index()
+}
+
+// indexDataboxedgeDataBoxEdgeDevicesRolesAddonIoTEdgeDeviceDetailsValue an index function for databoxedge_v20231201.DataBoxEdgeDevicesRolesAddon .spec.ioTAddon.ioTEdgeDeviceDetails.authentication.symmetricKey.connectionString.value
+func indexDataboxedgeDataBoxEdgeDevicesRolesAddonIoTEdgeDeviceDetailsValue(rawObj client.Object) []string {
+	obj, ok := rawObj.(*databoxedge_v20231201.DataBoxEdgeDevicesRolesAddon)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.IoT == nil {
+		return nil
+	}
+	if obj.Spec.IoT.IoTEdgeDeviceDetails == nil {
+		return nil
+	}
+	if obj.Spec.IoT.IoTEdgeDeviceDetails.Authentication == nil {
+		return nil
+	}
+	if obj.Spec.IoT.IoTEdgeDeviceDetails.Authentication.SymmetricKey == nil {
+		return nil
+	}
+	if obj.Spec.IoT.IoTEdgeDeviceDetails.Authentication.SymmetricKey.ConnectionString == nil {
+		return nil
+	}
+	if obj.Spec.IoT.IoTEdgeDeviceDetails.Authentication.SymmetricKey.ConnectionString.Value == nil {
+		return nil
+	}
+	return obj.Spec.IoT.IoTEdgeDeviceDetails.Authentication.SymmetricKey.ConnectionString.Value.Index()
+}
+
+// indexDataboxedgeDataBoxEdgeDevicesStorageAccountCredentialConnectionString an index function for databoxedge_v20231201.DataBoxEdgeDevicesStorageAccountCredential .spec.connectionString
+func indexDataboxedgeDataBoxEdgeDevicesStorageAccountCredentialConnectionString(rawObj client.Object) []string {
+	obj, ok := rawObj.(*databoxedge_v20231201.DataBoxEdgeDevicesStorageAccountCredential)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.ConnectionString == nil {
+		return nil
+	}
+	return obj.Spec.ConnectionString.Index()
+}
+
+// indexDataboxedgeDataBoxEdgeDevicesStorageAccountCredentialEncryptionCertThumbprint an index function for databoxedge_v20231201.DataBoxEdgeDevicesStorageAccountCredential .spec.accountKey.encryptionCertThumbprint
+func indexDataboxedgeDataBoxEdgeDevicesStorageAccountCredentialEncryptionCertThumbprint(rawObj client.Object) []string {
+	obj, ok := rawObj.(*databoxedge_v20231201.DataBoxEdgeDevicesStorageAccountCredential)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.AccountKey == nil {
+		return nil
+	}
+	if obj.Spec.AccountKey.EncryptionCertThumbprint == nil {
+		return nil
+	}
+	return obj.Spec.AccountKey.EncryptionCertThumbprint.Index()
+}
+
+// indexDataboxedgeDataBoxEdgeDevicesStorageAccountCredentialValue an index function for databoxedge_v20231201.DataBoxEdgeDevicesStorageAccountCredential .spec.accountKey.value
+func indexDataboxedgeDataBoxEdgeDevicesStorageAccountCredentialValue(rawObj client.Object) []string {
+	obj, ok := rawObj.(*databoxedge_v20231201.DataBoxEdgeDevicesStorageAccountCredential)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.AccountKey == nil {
+		return nil
+	}
+	if obj.Spec.AccountKey.Value == nil {
+		return nil
+	}
+	return obj.Spec.AccountKey.Value.Index()
+}
+
+// indexDataboxedgeDataBoxEdgeDevicesUserEncryptionCertThumbprint an index function for databoxedge_v20231201.DataBoxEdgeDevicesUser .spec.encryptedPassword.encryptionCertThumbprint
+func indexDataboxedgeDataBoxEdgeDevicesUserEncryptionCertThumbprint(rawObj client.Object) []string {
+	obj, ok := rawObj.(*databoxedge_v20231201.DataBoxEdgeDevicesUser)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.EncryptedPassword == nil {
+		return nil
+	}
+	if obj.Spec.EncryptedPassword.EncryptionCertThumbprint == nil {
+		return nil
+	}
+	return obj.Spec.EncryptedPassword.EncryptionCertThumbprint.Index()
+}
+
+// indexDataboxedgeDataBoxEdgeDevicesUserValue an index function for databoxedge_v20231201.DataBoxEdgeDevicesUser .spec.encryptedPassword.value
+func indexDataboxedgeDataBoxEdgeDevicesUserValue(rawObj client.Object) []string {
+	obj, ok := rawObj.(*databoxedge_v20231201.DataBoxEdgeDevicesUser)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.EncryptedPassword == nil {
+		return nil
+	}
+	if obj.Spec.EncryptedPassword.Value == nil {
+		return nil
+	}
+	return obj.Spec.EncryptedPassword.Value.Index()
 }
 
 // indexDatadogMonitorApiKey an index function for datadog_v20250611.Monitor .spec.properties.datadogOrganizationProperties.apiKey
