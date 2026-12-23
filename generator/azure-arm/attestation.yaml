@@ -18,6 +18,12 @@ typeTransformers:
     property: D;Dp;Dq;K;P;Q;Qi
     remove: true
     because: the private parts of a key; a policy signing certificate is a public key, and these would be in plain text
+  - group: attestation
+    version: v20210601
+    name: PrivateEndpointConnectionProperties
+    property: ProvisioningState
+    remove: true
+    because: set by Azure; should be marked readOnly (as servicebus.yaml removes it)
 groupModelConfiguration:
   2021-06-01:
     AttestationProvider:
