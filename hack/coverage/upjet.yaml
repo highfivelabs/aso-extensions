@@ -73,3 +73,17 @@ examples:
       a route's destinations_type (ARM's destinationType) does not map and
       its next hop is a reference with no value in the example, and a route
       needs both
+  - kind: solutions.azure.hfl.dev/ApplicationDefinition
+    example: examples/solutions/cluster/v1beta1/managedapplicationdefinition.yaml
+    skip: >-
+      Terraform calls an authorization's principal service_principal_id
+      (ARM's principalId), so it does not map, and an authorization needs
+      it; the conformance test runs the kind
+  - kind: servicefabric.azure.hfl.dev/Cluster
+    example: examples/servicefabric/cluster/v1beta2/cluster.yaml
+    skip: >-
+      Terraform calls a node type's ports and size client_endpoint_port,
+      http_endpoint_port and instance_count (ARM's
+      clientConnectionEndpointPort, httpGatewayEndpointPort and
+      vmInstanceCount), so they do not map, and a node type needs all three;
+      the conformance test runs the kind
