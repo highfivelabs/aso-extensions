@@ -308,14 +308,14 @@ groupModelConfiguration:
           type: string
           description: 'The column in the ARM ID (the labelled column); required, and fixed once set. <br> +kubebuilder:validation:MinLength=1 <br> +kubebuilder:validation:Pattern="^[^/?#%]+$"'
     Servers_Databases_VulnerabilityAssessments_Rules_Baseline:
-      $exportAs: ServersDatabasesVulnerabilityAssessmentsRulesBaseline
+      $exportAs: ServersDatabasesVulnerabilityAssessmentsBaseline
       $supportedFrom: v0.1.0
       $operatorSpecProperties:
         - name: RuleId
           type: string
           description: 'The vulnerability assessment rule in the ARM ID (such as VA2065); required, and fixed once set. <br> +kubebuilder:validation:MinLength=1 <br> +kubebuilder:validation:Pattern="^[^/?#%]+$"'
     ManagedInstances_Databases_VulnerabilityAssessments_Rules_Baseline:
-      $exportAs: ManagedInstancesDatabasesVulnerabilityAssessmentsRulesBaseline
+      $exportAs: ManagedInstancesDatabasesVulnerabilityAssessmentsBaseline
       $supportedFrom: v0.1.0
       $operatorSpecProperties:
         - name: RuleId

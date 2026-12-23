@@ -1169,9 +1169,9 @@ func init() {
 		"sql.azure.hfl.dev/ServersDatabasesSensitivityLabel":                               column,
 		"sql.azure.hfl.dev/ManagedInstancesDatabasesSensitivityLabel":                      column,
 		"synapse.azure.hfl.dev/WorkspacesSqlPoolsSensitivityLabel":                         column,
-		"sql.azure.hfl.dev/ServersDatabasesVulnerabilityAssessmentsRulesBaseline":          rule,
-		"sql.azure.hfl.dev/ManagedInstancesDatabasesVulnerabilityAssessmentsRulesBaseline": rule,
-		"synapse.azure.hfl.dev/WorkspacesSqlPoolsVulnerabilityAssessmentsRulesBaseline":    rule,
+		"sql.azure.hfl.dev/ServersDatabasesVulnerabilityAssessmentsBaseline":          rule,
+		"sql.azure.hfl.dev/ManagedInstancesDatabasesVulnerabilityAssessmentsBaseline": rule,
+		"synapse.azure.hfl.dev/WorkspacesSqlPoolsVulnerabilityAssessmentsBaseline":    rule,
 	} {
 		f[kind] = inPath(names)
 	}
