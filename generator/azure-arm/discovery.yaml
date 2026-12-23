@@ -14,12 +14,6 @@ typeFilters:
 typeTransformers:
   - group: discovery
     version: v20260601
-    name: PrivateEndpointConnectionProperties
-    property: ProvisioningState
-    remove: true
-    because: set by Azure; should be marked readOnly
-  - group: discovery
-    version: v20260601
     name: ToolProperties_STATUS
     property: EnvironmentVariables
     remove: true
