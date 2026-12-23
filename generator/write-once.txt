@@ -16,3 +16,5 @@ Microsoft.DBforPostgreSQL/flexibleServers/migrations
 # Making a reservation or a savings plan buys it, and another PUT could buy again (docs/plan.md f149).
 Microsoft.BillingBenefits/reservationOrderAliases
 Microsoft.BillingBenefits/savingsPlanOrderAliases
+# A PUT starts a move between caches, and another PUT could start it again (docs/plan.md f151).
+Microsoft.Cache/redisEnterprise/migrations

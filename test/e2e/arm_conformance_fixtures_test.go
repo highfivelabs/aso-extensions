@@ -1154,6 +1154,8 @@ func init() {
 	f["billingbenefits.azure.hfl.dev/SavingsPlanOrderAlias"] = conformanceFixture{once: true}
 	// A PostgreSQL migration starts when it is made (f147).
 	f["dbforpostgresql.azure.hfl.dev/FlexibleServersMigration"] = conformanceFixture{once: true}
+	// A PUT starts a move between caches (f151).
+	f["cache.azure.hfl.dev/RedisEnterpriseMigration"] = conformanceFixture{once: true}
 	// Kinds whose ARM ID holds a name read from the spec, required for that
 	// (f144, generator/fixed-segments.txt).
 	inPath := func(names map[string]any) conformanceFixture {
