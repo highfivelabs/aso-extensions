@@ -162,7 +162,6 @@ imports:
   edgeorder: azure-arm/edgeorder.yaml
   iotfirmwaredefense: azure-arm/iotfirmwaredefense.yaml
   manufacturingplatform: azure-arm/manufacturingplatform.yaml
-  powerbi: azure-arm/powerbi.yaml
   recommendationsservice: azure-arm/recommendationsservice.yaml
   appcomplianceautomation: azure-arm/appcomplianceautomation.yaml
   azureresiliencemanagement: azure-arm/azureresiliencemanagement.yaml

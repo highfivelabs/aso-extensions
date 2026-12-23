@@ -175,6 +175,5 @@ specification/dnc
 specification/edgeorder
 specification/fist
 specification/manufacturingplatform
-specification/powerbiprivatelinks
 specification/recommendationsservice
 specification/appcomplianceautomation
