@@ -30,12 +30,9 @@ groupModelConfiguration:
     Healthmodels_Signaldefinition:
       $exportAs: HealthModelsSignalDefinition
       $supportedFrom: v0.1.0
-    AlertConfiguration:
-      ActionGroupIds:
-        $referenceType: arm # action groups
-    AzureMonitorWorkspaceSignals:
-      AzureMonitorWorkspaceResourceId:
-        $referenceType: arm # an Azure Monitor workspace
-    LogAnalyticsSignals:
-      LogAnalyticsWorkspaceResourceId:
-        $referenceType: arm # a Log Analytics workspace
+    ManagedIdentityAuthenticationSettingProperties:
+      ManagedIdentityName:
+        $referenceType: simple # SystemAssigned, or a user-assigned identity's ARM ID
+    ResourceGraphQuerySpecification:
+      ResourceGraphQuery:
+        $referenceType: simple # the text of a query
