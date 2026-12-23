@@ -8196,18 +8196,6 @@ func (profile *LocationProfile) Initialize_From_LocationProfile_STATUS(source *L
 	// Location
 	profile.Location = genruntime.ClonePointerToString(source.Location)
 
-	// VirtualMachineProfileOverride
-	if source.VirtualMachineProfileOverride != nil {
-		var virtualMachineProfileOverride BaseVirtualMachineProfile
-		err := virtualMachineProfileOverride.Initialize_From_BaseVirtualMachineProfile_STATUS(source.VirtualMachineProfileOverride)
-		if err != nil {
-			return eris.Wrap(err, "calling Initialize_From_BaseVirtualMachineProfile_STATUS() to populate field VirtualMachineProfileOverride")
-		}
-		profile.VirtualMachineProfileOverride = &virtualMachineProfileOverride
-	} else {
-		profile.VirtualMachineProfileOverride = nil
-	}
-
 	// No error
 	return nil
 }
@@ -8217,11 +8205,6 @@ func (profile *LocationProfile) Initialize_From_LocationProfile_STATUS(source *L
 type LocationProfile_STATUS struct {
 	// Location: The ARM location name of the additional region. If LocationProfile is specified, then location is required.
 	Location *string `json:"location,omitempty"`
-
-	// VirtualMachineProfileOverride: An override for computeProfile.baseVirtualMachineProfile specific to this region.
-	// This override is merged with the base virtual machine profile to define the final virtual machine profile for the
-	// resources deployed in this location.
-	VirtualMachineProfileOverride *BaseVirtualMachineProfile_STATUS `json:"virtualMachineProfileOverride,omitempty"`
 }
 
 var _ genruntime.FromARMConverter = &LocationProfile_STATUS{}
@@ -8244,17 +8227,6 @@ func (profile *LocationProfile_STATUS) PopulateFromARM(owner genruntime.Arbitrar
 		profile.Location = &location
 	}
 
-	// Set property "VirtualMachineProfileOverride":
-	if typedInput.VirtualMachineProfileOverride != nil {
-		var virtualMachineProfileOverride1 BaseVirtualMachineProfile_STATUS
-		err := virtualMachineProfileOverride1.PopulateFromARM(owner, *typedInput.VirtualMachineProfileOverride)
-		if err != nil {
-			return err
-		}
-		virtualMachineProfileOverride := virtualMachineProfileOverride1
-		profile.VirtualMachineProfileOverride = &virtualMachineProfileOverride
-	}
-
 	// No error
 	return nil
 }
@@ -8264,18 +8236,6 @@ func (profile *LocationProfile_STATUS) AssignProperties_From_LocationProfile_STA
 
 	// Location
 	profile.Location = genruntime.ClonePointerToString(source.Location)
-
-	// VirtualMachineProfileOverride
-	if source.VirtualMachineProfileOverride != nil {
-		var virtualMachineProfileOverride BaseVirtualMachineProfile_STATUS
-		err := virtualMachineProfileOverride.AssignProperties_From_BaseVirtualMachineProfile_STATUS(source.VirtualMachineProfileOverride)
-		if err != nil {
-			return eris.Wrap(err, "calling AssignProperties_From_BaseVirtualMachineProfile_STATUS() to populate field VirtualMachineProfileOverride")
-		}
-		profile.VirtualMachineProfileOverride = &virtualMachineProfileOverride
-	} else {
-		profile.VirtualMachineProfileOverride = nil
-	}
 
 	// No error
 	return nil
@@ -8288,18 +8248,6 @@ func (profile *LocationProfile_STATUS) AssignProperties_To_LocationProfile_STATU
 
 	// Location
 	destination.Location = genruntime.ClonePointerToString(profile.Location)
-
-	// VirtualMachineProfileOverride
-	if profile.VirtualMachineProfileOverride != nil {
-		var virtualMachineProfileOverride storage.BaseVirtualMachineProfile_STATUS
-		err := profile.VirtualMachineProfileOverride.AssignProperties_To_BaseVirtualMachineProfile_STATUS(&virtualMachineProfileOverride)
-		if err != nil {
-			return eris.Wrap(err, "calling AssignProperties_To_BaseVirtualMachineProfile_STATUS() to populate field VirtualMachineProfileOverride")
-		}
-		destination.VirtualMachineProfileOverride = &virtualMachineProfileOverride
-	} else {
-		destination.VirtualMachineProfileOverride = nil
-	}
 
 	// Update the property bag
 	if len(propertyBag) > 0 {
