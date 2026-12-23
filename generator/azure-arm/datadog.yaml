@@ -38,6 +38,18 @@ typeTransformers:
     property: ApplicationKey
     remove: true
     because: a credential; not shown in the status
+  - group: datadog
+    version: v20250611
+    name: MonitoredSubscription
+    property: Error
+    remove: true
+    because: set by Azure; the specification does not mark it readOnly
+  - group: datadog
+    version: v20250611
+    name: MonitoredSubscription
+    property: Status
+    remove: true
+    because: set by Azure; the specification does not mark it readOnly
 groupModelConfiguration:
   2025-06-11:
     Monitor:

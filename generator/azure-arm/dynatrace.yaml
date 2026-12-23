@@ -13,6 +13,31 @@ typeFilters:
   - action: prune
     group: dynatrace
     because: every other version is left alone
+typeTransformers:
+  - group: dynatrace
+    version: v20240424
+    name: MonitoredSubscription
+    property: Error
+    remove: true
+    because: set by Azure; the specification does not mark it readOnly
+  - group: dynatrace
+    version: v20240424
+    name: MonitoredSubscription
+    property: Status
+    remove: true
+    because: set by Azure; the specification does not mark it readOnly
+  - group: dynatrace
+    version: v20240424
+    name: EnvironmentInfo
+    property: IngestionKey
+    remove: true
+    because: set by Azure; the specification marks it readOnly on the type it refers to
+  - group: dynatrace
+    version: v20240424
+    name: EnvironmentInfo_STATUS
+    property: IngestionKey
+    remove: true
+    because: a credential; not shown in the status
 groupModelConfiguration:
   2024-04-24:
     Monitor:
