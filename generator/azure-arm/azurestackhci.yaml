@@ -132,3 +132,9 @@ groupModelConfiguration:
     DeploymentSettingsProperties:
       ArcNodeResourceIds:
         $referenceType: arm # the cluster's machines (our hybridcompute Machine)
+    # Polymorphic: the resource's own body has one property per variant below,
+    # exactly one set.
+    HciEdgeDevice:
+      $resourceEmbeddedInParent: EdgeDevice
+    HciEdgeDevice_STATUS:
+      $resourceEmbeddedInParent: EdgeDevice
