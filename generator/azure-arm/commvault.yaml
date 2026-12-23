@@ -1,0 +1,40 @@
+# Commvault Cloud backup (Commvault.ContentStore, 2026-09-30, the newest stable
+# version): a cloud account, its plans, storage, protection groups and roles.
+# Azure Service Operator has none of it (docs/plan.md f122).
+# Owned by a resource group and our CloudAccount.
+typeFilters:
+  - action: include
+    group: commvault
+    version: v20260930
+    because: the newest stable version
+  - action: prune
+    group: commvault
+    because: every other version is left alone
+groupModelConfiguration:
+  2026-09-30:
+    CloudAccount:
+      $exportAs: CloudAccount
+      $supportedFrom: v0.1.0
+    CloudAccounts_Plan:
+      $exportAs: CloudAccountsPlan
+      $supportedFrom: v0.1.0
+    CloudAccounts_ProtectionGroup:
+      $exportAs: CloudAccountsProtectionGroup
+      $supportedFrom: v0.1.0
+    CloudAccounts_RoleMapping:
+      $exportAs: CloudAccountsRoleMapping
+      $supportedFrom: v0.1.0
+    CloudAccounts_Storage:
+      $exportAs: CloudAccountsStorage
+      $supportedFrom: v0.1.0
+    EntityInfo:
+      Id:
+        $referenceType: simple # a user's or group's ID in Microsoft Entra
+    LiftrBaseMarketplaceDetails:
+      SubscriptionId:
+        $referenceType: simple # a subscription ID
+      SaasResourceId:
+        $referenceType: arm # the marketplace SaaS resource it is billed through
+    StoragePlan:
+      StoragePoolId:
+        $referenceType: simple # the pool's ID in Commvault

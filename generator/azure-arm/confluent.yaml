@@ -1,0 +1,273 @@
+# Apache Kafka on Confluent Cloud (Microsoft.Confluent, 2024-07-01, the newest
+# stable version): an organization, its environments, clusters, topics and
+# connectors.
+# Azure Service Operator has none of it (docs/plan.md f122).
+# Owned by a resource group and our Organization.
+#
+# Not here: agreements/default (a PUT that accepts the marketplace terms, with
+# no GET of its own).
+typeFilters:
+  - action: include
+    group: confluent
+    version: v20240701
+    because: the newest stable version
+  - action: prune
+    group: confluent
+    because: every other version is left alone
+typeTransformers:
+  - group: confluent
+    version: v20240701
+    name: LinkOrganization_STATUS
+    property: Token
+    remove: true
+    because: a credential; not shown in the status
+  - group: confluent
+    version: v20240701
+    name: AzureBlobStorageSinkConnectorServiceInfo_STATUS
+    property: StorageAccountKey
+    remove: true
+    because: a credential; not shown in the status
+  - group: confluent
+    version: v20240701
+    name: AzureBlobStorageSourceConnectorServiceInfo_STATUS
+    property: StorageAccountKey
+    remove: true
+    because: a credential; not shown in the status
+  - group: confluent
+    version: v20240701
+    name: AzureCosmosDBSinkConnectorServiceInfo_STATUS
+    property: CosmosMasterKey
+    remove: true
+    because: a credential; not shown in the status
+  - group: confluent
+    version: v20240701
+    name: AzureCosmosDBSourceConnectorServiceInfo_STATUS
+    property: CosmosMasterKey
+    remove: true
+    because: a credential; not shown in the status
+  - group: confluent
+    version: v20240701
+    name: AzureSynapseAnalyticsSinkConnectorServiceInfo_STATUS
+    property: SynapseSqlPassword
+    remove: true
+    because: a credential; not shown in the status
+  - group: confluent
+    version: v20240701
+    name: KafkaAzureBlobStorageSinkConnectorInfo_STATUS
+    property: ApiKey
+    remove: true
+    because: a credential; not shown in the status
+  - group: confluent
+    version: v20240701
+    name: KafkaAzureBlobStorageSinkConnectorInfo_STATUS
+    property: ApiSecret
+    remove: true
+    because: a credential; not shown in the status
+  - group: confluent
+    version: v20240701
+    name: KafkaAzureBlobStorageSourceConnectorInfo_STATUS
+    property: ApiKey
+    remove: true
+    because: a credential; not shown in the status
+  - group: confluent
+    version: v20240701
+    name: KafkaAzureBlobStorageSourceConnectorInfo_STATUS
+    property: ApiSecret
+    remove: true
+    because: a credential; not shown in the status
+  - group: confluent
+    version: v20240701
+    name: KafkaAzureCosmosDBSinkConnectorInfo_STATUS
+    property: ApiKey
+    remove: true
+    because: a credential; not shown in the status
+  - group: confluent
+    version: v20240701
+    name: KafkaAzureCosmosDBSinkConnectorInfo_STATUS
+    property: ApiSecret
+    remove: true
+    because: a credential; not shown in the status
+  - group: confluent
+    version: v20240701
+    name: KafkaAzureCosmosDBSourceConnectorInfo_STATUS
+    property: ApiKey
+    remove: true
+    because: a credential; not shown in the status
+  - group: confluent
+    version: v20240701
+    name: KafkaAzureCosmosDBSourceConnectorInfo_STATUS
+    property: ApiSecret
+    remove: true
+    because: a credential; not shown in the status
+  - group: confluent
+    version: v20240701
+    name: KafkaAzureSynapseAnalyticsSinkConnectorInfo_STATUS
+    property: ApiKey
+    remove: true
+    because: a credential; not shown in the status
+  - group: confluent
+    version: v20240701
+    name: KafkaAzureSynapseAnalyticsSinkConnectorInfo_STATUS
+    property: ApiSecret
+    remove: true
+    because: a credential; not shown in the status
+  - group: confluent
+    version: v20240701
+    name: OfferDetail
+    property: Status
+    remove: true
+    because: set by Confluent; the specification does not mark it readOnly
+  - group: confluent
+    version: v20240701
+    name: EnvironmentProperties
+    property: Metadata
+    remove: true
+    because: set by Confluent; the specification does not mark it readOnly
+  - group: confluent
+    version: v20240701
+    name: ClusterProperties
+    property: Metadata
+    remove: true
+    because: set by Confluent; the specification does not mark it readOnly
+  - group: confluent
+    version: v20240701
+    name: ClusterProperties
+    property: Status
+    remove: true
+    because: set by Confluent; the specification does not mark it readOnly
+  - group: confluent
+    version: v20240701
+    name: SCClusterSpecEntity
+    property: KafkaBootstrapEndpoint
+    remove: true
+    because: set by Confluent; the specification does not mark it readOnly
+  - group: confluent
+    version: v20240701
+    name: SCClusterSpecEntity
+    property: HttpEndpoint
+    remove: true
+    because: set by Confluent; the specification does not mark it readOnly
+  - group: confluent
+    version: v20240701
+    name: SCClusterSpecEntity
+    property: ApiEndpoint
+    remove: true
+    because: set by Confluent; the specification does not mark it readOnly
+  - group: confluent
+    version: v20240701
+    name: ConnectorInfoBase
+    property: ConnectorId
+    remove: true
+    because: set by Confluent; the specification does not mark it readOnly
+  - group: confluent
+    version: v20240701
+    name: ConnectorInfoBase
+    property: ConnectorState
+    remove: true
+    because: set by Confluent; the specification does not mark it readOnly
+  - group: confluent
+    version: v20240701
+    name: TopicProperties
+    property: TopicId
+    remove: true
+    because: set by Confluent; the specification does not mark it readOnly
+  - group: confluent
+    version: v20240701
+    name: TopicProperties
+    property: Metadata
+    remove: true
+    because: set by Confluent; the specification does not mark it readOnly
+  - group: confluent
+    version: v20240701
+    name: TopicProperties
+    property: Partitions
+    remove: true
+    because: set by Confluent; the specification does not mark it readOnly
+  - group: confluent
+    version: v20240701
+    name: TopicProperties
+    property: Configs
+    remove: true
+    because: set by Confluent; the specification does not mark it readOnly
+  - group: confluent
+    version: v20240701
+    name: TopicProperties
+    property: PartitionsReassignments
+    remove: true
+    because: set by Confluent; the specification does not mark it readOnly
+groupModelConfiguration:
+  2024-07-01:
+    Organization:
+      $exportAs: Organization
+      $supportedFrom: v0.1.0
+    Organizations_Environment:
+      $exportAs: OrganizationsEnvironment
+      $supportedFrom: v0.1.0
+    Organizations_Environments_Cluster:
+      $exportAs: OrganizationsEnvironmentsCluster
+      $supportedFrom: v0.1.0
+    Organizations_Environments_Clusters_Connector:
+      $exportAs: OrganizationsEnvironmentsClustersConnector
+      $supportedFrom: v0.1.0
+    Organizations_Environments_Clusters_Topic:
+      $exportAs: OrganizationsEnvironmentsClustersTopic
+      $supportedFrom: v0.1.0
+    LinkOrganization:
+      Token:
+        $importSecretMode: required # signs in to the organization to link
+    AzureBlobStorageSinkConnectorServiceInfo:
+      StorageAccountKey:
+        $importSecretMode: required # the storage account's key
+    AzureBlobStorageSourceConnectorServiceInfo:
+      StorageAccountKey:
+        $importSecretMode: required # the storage account's key
+    AzureCosmosDBSinkConnectorServiceInfo:
+      CosmosMasterKey:
+        $importSecretMode: required # the Cosmos DB account's key
+    AzureCosmosDBSourceConnectorServiceInfo:
+      CosmosMasterKey:
+        $importSecretMode: required # the Cosmos DB account's key
+    AzureSynapseAnalyticsSinkConnectorServiceInfo:
+      SynapseSqlPassword:
+        $importSecretMode: required # the SQL account's password
+    KafkaAzureBlobStorageSinkConnectorInfo:
+      ApiKey:
+        $importSecretMode: required # a Kafka API key
+      ApiSecret:
+        $importSecretMode: required # the Kafka API key's secret
+      ServiceAccountId:
+        $referenceType: simple # a service account's ID in Confluent
+    KafkaAzureBlobStorageSourceConnectorInfo:
+      ApiKey:
+        $importSecretMode: required # a Kafka API key
+      ApiSecret:
+        $importSecretMode: required # the Kafka API key's secret
+      ServiceAccountId:
+        $referenceType: simple # a service account's ID in Confluent
+    KafkaAzureCosmosDBSinkConnectorInfo:
+      ApiKey:
+        $importSecretMode: required # a Kafka API key
+      ApiSecret:
+        $importSecretMode: required # the Kafka API key's secret
+      ServiceAccountId:
+        $referenceType: simple # a service account's ID in Confluent
+    KafkaAzureCosmosDBSourceConnectorInfo:
+      ApiKey:
+        $importSecretMode: required # a Kafka API key
+      ApiSecret:
+        $importSecretMode: required # the Kafka API key's secret
+      ServiceAccountId:
+        $referenceType: simple # a service account's ID in Confluent
+    KafkaAzureSynapseAnalyticsSinkConnectorInfo:
+      ApiKey:
+        $importSecretMode: required # a Kafka API key
+      ApiSecret:
+        $importSecretMode: required # the Kafka API key's secret
+      ServiceAccountId:
+        $referenceType: simple # a service account's ID in Confluent
+    SCClusterNetworkEnvironmentEntity:
+      Id:
+        $referenceType: simple # the object's ID in Confluent
+    SCClusterByokEntity:
+      Id:
+        $referenceType: simple # the object's ID in Confluent

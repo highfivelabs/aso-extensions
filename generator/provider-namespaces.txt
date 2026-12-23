@@ -2,9 +2,18 @@
 # (patch 0066, ASO_GENERATOR_PROVIDER_NAMESPACES), one per line, as the spec's
 # folder and its paths write them. Each has its group's name in the
 # status.overrides of azure-arm.yaml (Nginx.NginxPlus is group nginx).
+ArizeAi.ObservabilityEval
+Commvault.ContentStore
+Dell.Storage
 Dynatrace.Observability
+GitHub.Network
+Informatica.DataManagement
+LambdaTest.HyperExecute
+MongoDB.Atlas
+Napster.CompanionAPI
 NewRelic.Observability
 Nginx.NginxPlus
 Oracle.Database
 PaloAltoNetworks.Cloudngfw
+PureStorage.Block
 Qumulo.Storage

@@ -121,6 +121,17 @@ imports:
   azureactivedirectory: azure-arm/azureactivedirectory.yaml
   connectedvmwarevsphere: azure-arm/connectedvmwarevsphere.yaml
   kubernetesruntime: azure-arm/kubernetesruntime.yaml
+  confluent: azure-arm/confluent.yaml
+  mongodb: azure-arm/mongodb.yaml
+  informatica: azure-arm/informatica.yaml
+  purestorage: azure-arm/purestorage.yaml
+  dell: azure-arm/dell.yaml
+  arize: azure-arm/arize.yaml
+  lambdatest: azure-arm/lambdatest.yaml
+  weightsandbiases: azure-arm/weightsandbiases.yaml
+  napster: azure-arm/napster.yaml
+  commvault: azure-arm/commvault.yaml
+  github: azure-arm/github.yaml
   scvmm: azure-arm/scvmm.yaml
   loadtestservice: azure-arm/loadtestservice.yaml
   notificationhubs: azure-arm/notificationhubs.yaml
@@ -233,5 +244,50 @@ status:
       # a partner's provider namespace (provider-namespaces.txt)
       basePath: 'paloaltonetworks/resource-manager',
       namespace: 'Cloudngfw'
+    },
+    {
+      # a partner's provider namespace (provider-namespaces.txt)
+      basePath: 'liftrmongodb/resource-manager',
+      namespace: 'MongoDB'
+    },
+    {
+      # a partner's provider namespace (provider-namespaces.txt)
+      basePath: 'informatica/resource-manager',
+      namespace: 'Informatica'
+    },
+    {
+      # a partner's provider namespace (provider-namespaces.txt)
+      basePath: 'purestorage/resource-manager',
+      namespace: 'PureStorage'
+    },
+    {
+      # a partner's provider namespace (provider-namespaces.txt)
+      basePath: 'dell/resource-manager',
+      namespace: 'Dell'
+    },
+    {
+      # a partner's provider namespace (provider-namespaces.txt)
+      basePath: 'liftrarize/resource-manager',
+      namespace: 'Arize'
+    },
+    {
+      # a partner's provider namespace (provider-namespaces.txt)
+      basePath: 'liftrhyperexecute/resource-manager',
+      namespace: 'LambdaTest'
+    },
+    {
+      # a partner's provider namespace (provider-namespaces.txt)
+      basePath: 'napster/resource-manager',
+      namespace: 'Napster'
+    },
+    {
+      # a partner's provider namespace (provider-namespaces.txt)
+      basePath: 'liftrcommvault/resource-manager',
+      namespace: 'Commvault'
+    },
+    {
+      # a partner's provider namespace (provider-namespaces.txt)
+      basePath: 'github-network/resource-manager',
+      namespace: 'GitHub'
     },
   ]

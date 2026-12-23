@@ -1,0 +1,41 @@
+# Dell PowerScale file systems (Dell.Storage, 2025-03-21, the newest stable
+# version).
+# Azure Service Operator has none of it (docs/plan.md f122). Owned by a
+# resource group.
+typeFilters:
+  - action: include
+    group: dell
+    version: v20250321
+    because: the newest stable version
+  - action: prune
+    group: dell
+    because: every other version is left alone
+typeTransformers:
+  - group: dell
+    version: v20250321
+    name: LiftrBaseUserDetails_STATUS
+    property: Email
+    remove: true
+    because: a credential; not shown in the status
+groupModelConfiguration:
+  2025-03-21:
+    Filesystem:
+      $exportAs: Filesystem
+      $supportedFrom: v0.1.0
+    LiftrBaseEncryptionIdentityProperties:
+      IdentityResourceId:
+        $referenceType: arm # a user-assigned identity
+    LiftrBaseEncryptionProperties:
+      KeyUrl:
+        $importSecretMode: never # a Key Vault key's URI, not the key
+    LiftrBaseMarketplaceDetails:
+      MarketplaceSubscriptionId:
+        $referenceType: simple # the marketplace subscription's own ID
+    LiftrBaseStorageFileSystemResourceProperties:
+      DelegatedSubnetId:
+        $referenceType: arm # the subnet delegated to Dell
+      FileSystemId:
+        $referenceType: simple # the file system's ID in Dell
+    LiftrBaseUserDetails:
+      Email:
+        $importSecretMode: required # the owner's address, which the spec marks a secret

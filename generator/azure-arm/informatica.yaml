@@ -1,0 +1,51 @@
+# Informatica Intelligent Data Management Cloud (Informatica.DataManagement,
+# 2025-11-27, the newest stable version): an organization and its serverless
+# runtimes.
+# Azure Service Operator has none of it (docs/plan.md f122).
+# Owned by a resource group and our Organization.
+typeFilters:
+  - action: include
+    group: informatica
+    version: v20251127
+    because: the newest stable version
+  - action: prune
+    group: informatica
+    because: every other version is left alone
+typeTransformers:
+  - group: informatica
+    version: v20251127
+    name: LinkOrganization_STATUS
+    property: Token
+    remove: true
+    because: a credential; not shown in the status
+  - group: informatica
+    version: v20251127
+    name: ServerlessRuntimeUserContextProperties_STATUS
+    property: UserContextToken
+    remove: true
+    because: a credential; not shown in the status
+groupModelConfiguration:
+  2025-11-27:
+    Organization:
+      $exportAs: Organization
+      $supportedFrom: v0.1.0
+    Organizations_ServerlessRuntime:
+      $exportAs: OrganizationsServerlessRuntime
+      $supportedFrom: v0.1.0
+    InformaticaProperties:
+      OrganizationId:
+        $referenceType: simple # the organization's ID in Informatica
+    LinkOrganization:
+      Token:
+        $importSecretMode: required # signs in to the organization to link
+    MarketplaceDetails:
+      MarketplaceSubscriptionId:
+        $referenceType: simple # the marketplace subscription's own ID
+    NetworkInterfaceConfiguration:
+      VnetId:
+        $referenceType: arm # the virtual network
+      VnetResourceGuid:
+        $referenceType: simple # the virtual network's own GUID
+    ServerlessRuntimeUserContextProperties:
+      UserContextToken:
+        $importSecretMode: required # a user's token

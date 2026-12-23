@@ -133,3 +133,14 @@ specification/azurearcdata
 specification/cpim
 specification/connectedvmware
 specification/kubernetesruntime
+specification/confluent
+specification/liftrmongodb
+specification/informatica
+specification/purestorage
+specification/dell
+specification/liftrarize
+specification/liftrhyperexecute
+specification/liftrweightsandbiases
+specification/napster
+specification/liftrcommvault
+specification/github-network
