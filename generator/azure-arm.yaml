@@ -257,6 +257,13 @@ typeTransformers:
         value:
           name: string
     because: Tags is defined as map[string]interface{} when it should be map[string]string
+  # The shared types stay in a group of their own until a late stage: a rule on
+  # one names that group, and holds for every service.
+  - group: common
+    name: PrivateEndpointConnectionProperties
+    property: ProvisioningState
+    remove: true
+    because: set by Azure; should be marked readOnly
 
 status:
   overrides: [
