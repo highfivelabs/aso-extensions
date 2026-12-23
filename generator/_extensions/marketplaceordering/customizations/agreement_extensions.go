@@ -35,7 +35,7 @@ func (extension *AgreementExtension) ModifyARMResource(
 	resolver *outoftree.Resolver,
 	log logr.Logger,
 ) (genruntime.ARMResource, error) {
-	spec, ok := armObj.Spec().(*arm.OfferTypes_Publishers_Offers_Plans_Agreement_Spec)
+	spec, ok := armObj.Spec().(*arm.Agreement_Spec)
 	if !ok {
 		return nil, eris.Errorf("cannot run on unknown resource type %T", armObj.Spec())
 	}
