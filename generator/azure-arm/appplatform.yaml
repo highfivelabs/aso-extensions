@@ -1,6 +1,7 @@
 # Azure Spring Apps (Microsoft.AppPlatform, 2023-12-01, the newest stable
 # version): a service instance, its apps, their deployments, bindings and domains,
-# and what the apps share (docs/plan.md f145). Azure Service Operator has none of
+# and what the apps share (docs/plan.md f145), and the Enterprise plan's
+# components and build service (f146). Azure Service Operator has none of
 # it. Owned by a resource group, our Spring and our SpringApp. Azure takes no new
 # customers for it since 2025-03-17 and ends it on 2028-03-31; those who have it
 # still change it until then.
@@ -139,6 +140,114 @@ typeTransformers:
     property: AppInsightsInstrumentationKey
     remove: true
     because: a credential; not shown in the status
+  - group: appplatform
+    version: v20231201
+    name: Spring_ApiPortal_Spec
+    property: SystemData
+    remove: true
+    because: set by Azure; should be marked readOnly
+  - group: appplatform
+    version: v20231201
+    name: Spring_ApiPortals_Domain_Spec
+    property: SystemData
+    remove: true
+    because: set by Azure; should be marked readOnly
+  - group: appplatform
+    version: v20231201
+    name: Spring_ApplicationAccelerator_Spec
+    property: SystemData
+    remove: true
+    because: set by Azure; should be marked readOnly
+  - group: appplatform
+    version: v20231201
+    name: Spring_ApplicationAccelerators_CustomizedAccelerator_Spec
+    property: SystemData
+    remove: true
+    because: set by Azure; should be marked readOnly
+  - group: appplatform
+    version: v20231201
+    name: Spring_ApplicationLiveView_Spec
+    property: SystemData
+    remove: true
+    because: set by Azure; should be marked readOnly
+  - group: appplatform
+    version: v20231201
+    name: Spring_BuildService_Spec
+    property: SystemData
+    remove: true
+    because: set by Azure; should be marked readOnly
+  - group: appplatform
+    version: v20231201
+    name: Spring_BuildServices_AgentPool_Spec
+    property: SystemData
+    remove: true
+    because: set by Azure; should be marked readOnly
+  - group: appplatform
+    version: v20231201
+    name: Spring_BuildServices_Builder_Spec
+    property: SystemData
+    remove: true
+    because: set by Azure; should be marked readOnly
+  - group: appplatform
+    version: v20231201
+    name: Spring_BuildServices_Builders_BuildpackBinding_Spec
+    property: SystemData
+    remove: true
+    because: set by Azure; should be marked readOnly
+  - group: appplatform
+    version: v20231201
+    name: Spring_ConfigurationService_Spec
+    property: SystemData
+    remove: true
+    because: set by Azure; should be marked readOnly
+  - group: appplatform
+    version: v20231201
+    name: Spring_DevToolPortal_Spec
+    property: SystemData
+    remove: true
+    because: set by Azure; should be marked readOnly
+  - group: appplatform
+    version: v20231201
+    name: Spring_Gateway_Spec
+    property: SystemData
+    remove: true
+    because: set by Azure; should be marked readOnly
+  - group: appplatform
+    version: v20231201
+    name: Spring_Gateways_Domain_Spec
+    property: SystemData
+    remove: true
+    because: set by Azure; should be marked readOnly
+  - group: appplatform
+    version: v20231201
+    name: Spring_Gateways_RouteConfig_Spec
+    property: SystemData
+    remove: true
+    because: set by Azure; should be marked readOnly
+  - group: appplatform
+    version: v20231201
+    name: BuildpackBindingLaunchProperties_STATUS
+    property: Secrets
+    remove: true
+    because: a credential; not shown in the status
+  - group: appplatform
+    version: v20231201
+    name: SsoProperties_STATUS
+    property: ClientSecret
+    remove: true
+    because: a credential; not shown in the status
+  - group: appplatform
+    version: v20231201
+    name: GatewayProperties_EnvironmentVariables_STATUS
+    property: Secrets
+    remove: true
+    because: a credential; not shown in the status
+  - group: appplatform
+    version: v20231201
+    name: ConfigurationServiceGitRepository_STATUS
+    property: Password;PrivateKey
+    remove: true
+    because: a credential; not shown in the status
 groupModelConfiguration:
   2023-12-01:
     Spring:
@@ -225,3 +334,82 @@ groupModelConfiguration:
     MonitoringSettingProperties:
       AppInsightsInstrumentationKey:
         $importSecretMode: optional # an instrumentation key or a connection string
+    # The Enterprise plan: Tanzu components and the build service (f146).
+    Spring_ApiPortal:
+      $exportAs: SpringApiPortal
+      $supportedFrom: v0.1.0
+    Spring_ApiPortals_Domain:
+      $exportAs: SpringApiPortalsDomain
+      $supportedFrom: v0.1.0
+    Spring_ApplicationAccelerator:
+      $exportAs: SpringApplicationAccelerator
+      $supportedFrom: v0.1.0
+    Spring_ApplicationAccelerators_CustomizedAccelerator:
+      $exportAs: SpringApplicationAcceleratorsCustomizedAccelerator
+      $supportedFrom: v0.1.0
+    Spring_ApplicationLiveView:
+      $exportAs: SpringApplicationLiveView
+      $supportedFrom: v0.1.0
+    Spring_BuildService:
+      $exportAs: SpringBuildService
+      $supportedFrom: v0.1.0
+    Spring_BuildServices_AgentPool:
+      $exportAs: SpringBuildServicesAgentPool
+      $supportedFrom: v0.1.0
+    Spring_BuildServices_Builder:
+      $exportAs: SpringBuildServicesBuilder
+      $supportedFrom: v0.1.0
+    Spring_BuildServices_Builders_BuildpackBinding:
+      $exportAs: SpringBuildServicesBuildersBuildpackBinding
+      $supportedFrom: v0.1.0
+    Spring_ConfigurationService:
+      $exportAs: SpringConfigurationService
+      $supportedFrom: v0.1.0
+    Spring_DevToolPortal:
+      $exportAs: SpringDevToolPortal
+      $supportedFrom: v0.1.0
+    Spring_Gateway:
+      $exportAs: SpringGateway
+      $supportedFrom: v0.1.0
+    Spring_Gateways_Domain:
+      $exportAs: SpringGatewaysDomain
+      $supportedFrom: v0.1.0
+    Spring_Gateways_RouteConfig:
+      $exportAs: SpringGatewaysRouteConfig
+      $supportedFrom: v0.1.0
+    GatewayProperties_ClientAuth:
+      Certificates:
+        $referenceType: arm # our SpringCertificate
+    GatewayProperties_EnvironmentVariables:
+      Secrets:
+        $importSecretMode: required # the variables that are credentials
+    BuildServiceProperties:
+      ContainerRegistry:
+        $referenceType: arm # our SpringContainerRegistry
+    StackProperties:
+      Id:
+        $referenceType: simple # a stack's own identifier
+    BuildpackProperties:
+      Id:
+        $referenceType: simple # a buildpack's own identifier
+    BuildpackBindingLaunchProperties:
+      Secrets:
+        $importSecretMode: required # the binding's keys and tokens
+    ConfigurationServiceGitRepository:
+      Password:
+        $importSecretMode: required # the Git user's password or token
+      PrivateKey:
+        $importSecretMode: required # the SSH key
+      HostKey:
+        $importSecretMode: never # the Git server's public key
+      CaCertResourceId:
+        $referenceType: arm # our SpringCertificate
+    SsoProperties:
+      ClientSecret:
+        $importSecretMode: required # the application's client secret
+    GatewayRouteConfigProperties:
+      AppResourceId:
+        $referenceType: arm # our SpringApp
+    ApiPortalProperties:
+      GatewayIds:
+        $referenceType: arm # our SpringGateway
