@@ -15,8 +15,9 @@ func init() {
 	f := map[string]conformanceFixture{
 		// These share a kind's name with another service's entry below, and need
 		// nothing of their own.
-		"hybridcompute.azure.hfl.dev/Setting": {},
-		"azurestackhci.azure.hfl.dev/Cluster": {},
+		"hybridcompute.azure.hfl.dev/Setting":          {},
+		"azurestackhci.azure.hfl.dev/Cluster":          {},
+		"connectedvmwarevsphere.azure.hfl.dev/Cluster": {},
 
 		// Template deployments: the CRD refuses mode Complete (the
 		// smallest object's enum value), and a run needs a template. Its
