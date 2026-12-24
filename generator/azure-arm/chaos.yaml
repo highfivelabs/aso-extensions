@@ -5,9 +5,15 @@
 # resource group; a target is an extension resource of the resource it is
 # for (a virtual machine, a cluster), its owner; a capability is owned by
 # our Target. Making an experiment does not run it: running is an action.
-#
-# Not here: privateAccesses (a preview version only).
+# Private access comes from 2024-03-22-preview, the only version with it (f164).
 typeFilters:
+  # The preview's experiment narrows the shared identity type to one identity,
+  # and the generator then narrows it for every service that uses that type.
+  - action: prune
+    group: chaos
+    version: v20240322preview
+    name: Experiment*
+    because: experiments come from the stable version
   - action: include
     group: chaos
     version: v20240322preview
