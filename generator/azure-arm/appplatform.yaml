@@ -16,6 +16,12 @@ typeFilters:
 typeTransformers:
   - group: appplatform
     version: v20231201
+    name: Spring_BuildServices_Build_Spec
+    property: SystemData
+    remove: true
+    because: set by Azure; should be marked readOnly
+  - group: appplatform
+    version: v20231201
     name: BuildProperties
     property: TriggeredBuildResult
     remove: true
