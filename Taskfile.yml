@@ -122,16 +122,25 @@ tasks:
       - task: go:test-envtest
         vars:
           ENVTEST_K8S_VERSION: '{{.ENVTEST_K8S_VERSION}}'
-          # test/e2e is one package past go test's default 10m (about 11m
-          # on a GitHub runner); the job's own limit is hfl-ci.yml's.
-          CMD: go test ./... -count=1 -timeout 30m {{.CLI_ARGS}}
+          # test/e2e is one package past go test's default 10m (24m on a
+          # GitHub runner on 2026-12-23, and more with each new kind); the
+          # job's own limit is hfl-ci.yml's.
+          # PKGS: one CI shard's packages (hack/ci/select.sh full).
+          CMD: go test {{.PKGS | default "./..."}} -count=1 -timeout 60m {{.CLI_ARGS}}
 
   check:
     desc: Everything that must hold before a commit
     cmds:
+      - task: check:untested
+      - task: test
+
+  # The first of CI's test shards runs this beside its share of the test
+  # packages (hack/ci/select.sh full).
+  "check:untested":
+    desc: 'What check runs before the tests: check:static and build'
+    cmds:
       - task: check:static
       - task: build
-      - task: test
 
   # check without build and the tests: what every pull request runs, whatever
   # it changed (hack/ci/select.sh; a kind's own tests follow).
@@ -180,7 +189,7 @@ tasks:
           go test ./... -count=1 -timeout 30m{{if .RUN}} -run '{{.RUN}}'{{end}}
         else
           KUBEBUILDER_ASSETS="$({{.BIN}}/setup-envtest use {{.ENVTEST_K8S_VERSION}} --bin-dir {{.BIN}}/envtest -p path)" \
-            go test {{.PKGS}} -count=1 -timeout 30m{{if .RUN}} -run '{{.RUN}}'{{end}}
+            go test {{.PKGS}} -count=1 -timeout 60m{{if .RUN}} -run '{{.RUN}}'{{end}}
         fi
 
   # The slot move (docs/plan.md, "Moving resources between slots"): part of
@@ -280,7 +289,7 @@ tasks:
     cmds:
       - |
         case "{{.MODE}}" in
-          full) "{{.TASK_EXE}}" check ;;
+          full) if [ "${KRM_SHARDS:-1}" = 1 ]; then "{{.TASK_EXE}}" check; else hack/ci/select.sh full; fi ;;
           groups) hack/ci/select.sh run {{.GROUPS}} ;;
           none) echo "ci:check: docs only, nothing to run" ;;
           *) echo "ci:check: MODE is full, groups or none, not '{{.MODE}}'"; exit 2 ;;
