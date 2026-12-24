@@ -31,3 +31,4 @@ sites/networkConfig/virtualNetwork
 sites/slots/networkConfig/virtualNetwork
 clusters/authentications/microsoftEntra
 clusters/authentications/passwordMethod
+networkConfigurations/current

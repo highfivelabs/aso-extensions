@@ -252,3 +252,4 @@ specification/vmwarecloudsimple
 specification/storagepool
 specification/engagementfabric
 specification/intune
+specification/portalservices

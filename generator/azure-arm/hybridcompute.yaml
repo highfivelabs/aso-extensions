@@ -10,6 +10,10 @@
 typeFilters:
   - action: include
     group: hybridcompute
+    version: v20250113
+    because: the only version with network configurations (docs/plan.md f168)
+  - action: include
+    group: hybridcompute
     version: v20260901
     because: the newest stable version
   - action: prune
@@ -125,3 +129,13 @@ groupModelConfiguration:
     PrivateEndpointProperty:
       Id:
         $referenceType: arm # the private endpoint's ARM ID
+  2025-01-13:
+    # The private link scope an Arc machine uses. Only this version has it (f168).
+    Machines_NetworkConfiguration:
+      $exportAs: MachinesNetworkConfiguration
+      $supportedFrom: v0.1.0
+    NetworkConfigurationProperties:
+      NetworkConfigurationScopeId:
+        $referenceType: simple # the scope's own GUID
+      NetworkConfigurationScopeResourceId:
+        $referenceType: arm # our PrivateLinkScope

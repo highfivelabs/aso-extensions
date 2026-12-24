@@ -23,3 +23,5 @@
 /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HorizonDb/clusters/{clusterName}/authentications/passwordMethod=Clusters_PasswordAuthentication
 # A container app's Logic App is an extension of it, in the same provider (docs/plan.md f166).
 /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.App/containerApps/{containerAppName}/providers/Microsoft.App/logicApps/{logicAppName}=ContainerApps_LogicApp
+# An Arc machine's network configuration is an extension of it, in the same provider (docs/plan.md f168).
+/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridCompute/machines/{machineName}/providers/Microsoft.HybridCompute/networkConfigurations/current=Machines_NetworkConfiguration

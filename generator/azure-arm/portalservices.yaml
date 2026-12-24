@@ -1,0 +1,16 @@
+# Who may use Copilot in Azure in a tenant (Microsoft.PortalServices, 2024-04-01,
+# the newest stable version). Azure Service Operator has none of it
+# (docs/plan.md f168). Owned by the tenant, which holds one, named default.
+typeFilters:
+  - action: include
+    group: portalservices
+    version: v20240401
+    because: the newest stable version
+  - action: prune
+    group: portalservices
+    because: every other version is left alone
+groupModelConfiguration:
+  2024-04-01:
+    CopilotSetting:
+      $exportAs: CopilotSetting
+      $supportedFrom: v0.1.0
