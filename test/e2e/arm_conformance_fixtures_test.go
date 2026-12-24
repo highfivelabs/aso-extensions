@@ -1015,6 +1015,10 @@ func init() {
 		spec: func(c *conformanceContext) map[string]any {
 			return map[string]any{"factName": "LabVmCount", "evaluatorType": "MaxValuePolicy", "threshold": "10"}
 		}}
+	// Dev Center (f103).
+	for _, kind := range []string{"DevCentersCatalog", "ProjectsCatalog", "ProjectsPoolsSchedule"} {
+		f["devcenter.azure.hfl.dev/"+kind] = conformanceFixture{propertyTags: true}
+	}
 	for k, v := range f {
 		conformanceFixtures[k] = v
 	}

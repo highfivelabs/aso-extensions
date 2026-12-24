@@ -1,0 +1,29 @@
+# Azure Load Testing (Microsoft.LoadTestService loadTests, 2022-12-01) and
+# Playwright Workspaces (playwrightWorkspaces, 2025-09-01), each at its newest
+# stable version. Azure Service Operator has neither (docs/plan.md f103,
+# docs/coverage/foundation.md row t21l). Owned by a resource group. The tests
+# themselves are the service's data plane, not ARM resources.
+typeFilters:
+  - action: include
+    group: loadtestservice
+    version: v20221201
+    because: the newest stable version of loadTests
+  - action: include
+    group: loadtestservice
+    version: v20250901
+    because: the newest stable version of playwrightWorkspaces
+  - action: prune
+    group: loadtestservice
+    because: every other version is left alone
+groupModelConfiguration:
+  2022-12-01:
+    LoadTest:
+      $exportAs: LoadTest
+      $supportedFrom: v0.1.0
+    EncryptionPropertiesIdentity:
+      ResourceId:
+        $referenceType: arm # the user-assigned identity that reads the key
+  2025-09-01:
+    PlaywrightWorkspace:
+      $exportAs: PlaywrightWorkspace
+      $supportedFrom: v0.1.0

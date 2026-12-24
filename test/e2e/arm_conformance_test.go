@@ -143,6 +143,9 @@ type conformanceFixture struct {
 	// keeps: a PUT on the resource once made changes nothing (Azure says
 	// so), so the change of tags is not checked.
 	keeps bool
+	// propertyTags: the kind's tags are in the resource's properties, not
+	// beside them (Dev Center's catalogs and schedules).
+	propertyTags bool
 	// coveredBy names the test in test/e2e that runs the kind instead,
 	// for a kind whose smallest valid object is a graph of other kinds
 	// (the test checks that the named test exists).
@@ -303,6 +306,9 @@ func conformance(t *testing.T, gvk schema.GroupVersionKind, meta genruntime.ARMM
 			t.Fatal(err)
 		}
 		expectResource(t, id, func(r map[string]any) error {
+			if fix.propertyTags {
+				r = properties(r)
+			}
 			if tags, _ := r["tags"].(map[string]any); tags["conformance"] != "2" {
 				return fmt.Errorf("tags not changed: %v", r["tags"])
 			}

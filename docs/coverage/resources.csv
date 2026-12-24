@@ -914,20 +914,20 @@ Microsoft.DesktopVirtualization,Microsoft.DesktopVirtualization/scalingPlans/per
 Microsoft.DesktopVirtualization,Microsoft.DesktopVirtualization/scalingPlans/pooledSchedules,21,,0,desktopvirtualization.azure.hfl.dev/ScalingPlansPooledSchedule,21,0,false,spec_api=2025-10-10; ours_api=2025-10-10,21,0,21,0
 Microsoft.DesktopVirtualization,Microsoft.DesktopVirtualization/workspaces,19,,0,desktopvirtualization.azure.hfl.dev/Workspace,19,0,false,spec_api=2025-10-10; ours_api=2025-10-10,9,0,9,0
 Microsoft.DesktopVirtualization,Microsoft.DesktopVirtualization/workspaces/privateEndpointConnections,4,,0,desktopvirtualization.azure.hfl.dev/WorkspacesPrivateEndpointConnection,3,1,false,spec_api=2025-10-10; ours_api=2025-10-10,0,0,0,0
-Microsoft.DevCenter,Microsoft.DevCenter/devcenters,12,,0,,0,12,false,spec_api=2025-02-01,12,0,0,12
-Microsoft.DevCenter,Microsoft.DevCenter/devcenters/attachednetworks,1,,0,,0,1,false,spec_api=2025-02-01,1,0,0,1
-Microsoft.DevCenter,Microsoft.DevCenter/devcenters/catalogs,10,,0,,0,10,false,spec_api=2025-02-01,10,0,0,10
-Microsoft.DevCenter,Microsoft.DevCenter/devcenters/devboxdefinitions,10,,0,,0,10,false,spec_api=2025-02-01,10,0,0,10
+Microsoft.DevCenter,Microsoft.DevCenter/devcenters,12,,0,devcenter.azure.hfl.dev/DevCenter,12,0,false,spec_api=2025-02-01; ours_api=2025-02-01,12,0,12,0
+Microsoft.DevCenter,Microsoft.DevCenter/devcenters/attachednetworks,1,,0,devcenter.azure.hfl.dev/DevCentersAttachedNetwork,1,0,false,spec_api=2025-02-01; ours_api=2025-02-01,1,0,1,0
+Microsoft.DevCenter,Microsoft.DevCenter/devcenters/catalogs,10,,0,devcenter.azure.hfl.dev/DevCentersCatalog,10,0,false,spec_api=2025-02-01; ours_api=2025-02-01,10,0,10,0
+Microsoft.DevCenter,Microsoft.DevCenter/devcenters/devboxdefinitions,10,,0,devcenter.azure.hfl.dev/DevCentersDevBoxDefinition,10,0,false,spec_api=2025-02-01; ours_api=2025-02-01,10,0,10,0
 Microsoft.DevCenter,Microsoft.DevCenter/devcenters/encryptionSets,8,,0,,0,8,false,spec_api=2026-01-01-preview; spec-preview-only,8,0,0,8
 Microsoft.DevCenter,Microsoft.DevCenter/devcenters/environmentTypes,2,,0,,0,2,false,spec_api=2025-02-01,2,0,0,2
-Microsoft.DevCenter,Microsoft.DevCenter/devcenters/galleries,1,,0,,0,1,false,spec_api=2025-02-01,1,0,0,1
-Microsoft.DevCenter,Microsoft.DevCenter/devcenters/projectPolicies,5,,0,,0,5,false,spec_api=2025-02-01,5,0,0,5
-Microsoft.DevCenter,Microsoft.DevCenter/networkConnections,9,,0,,0,9,false,spec_api=2025-02-01,9,0,0,9
-Microsoft.DevCenter,Microsoft.DevCenter/projects,9,,0,,0,9,false,spec_api=2025-02-01,9,0,0,9
-Microsoft.DevCenter,Microsoft.DevCenter/projects/catalogs,10,,0,,0,10,false,spec_api=2025-02-01,0,0,0,0
+Microsoft.DevCenter,Microsoft.DevCenter/devcenters/galleries,1,,0,devcenter.azure.hfl.dev/DevCentersGallery,1,0,false,spec_api=2025-02-01; ours_api=2025-02-01,1,0,1,0
+Microsoft.DevCenter,Microsoft.DevCenter/devcenters/projectPolicies,5,,0,devcenter.azure.hfl.dev/DevCentersProjectPolicy,5,0,false,spec_api=2025-02-01; ours_api=2025-02-01,5,0,5,0
+Microsoft.DevCenter,Microsoft.DevCenter/networkConnections,9,,0,devcenter.azure.hfl.dev/NetworkConnection,9,0,false,spec_api=2025-02-01; ours_api=2025-02-01,9,0,9,0
+Microsoft.DevCenter,Microsoft.DevCenter/projects,9,,0,devcenter.azure.hfl.dev/Project,9,0,false,spec_api=2025-02-01; ours_api=2025-02-01,9,0,9,0
+Microsoft.DevCenter,Microsoft.DevCenter/projects/catalogs,10,,0,devcenter.azure.hfl.dev/ProjectsCatalog,10,0,false,spec_api=2025-02-01; ours_api=2025-02-01,0,0,0,0
 Microsoft.DevCenter,Microsoft.DevCenter/projects/environmentTypes,9,,0,,0,9,false,spec_api=2025-02-01,9,0,0,9
-Microsoft.DevCenter,Microsoft.DevCenter/projects/pools,21,,0,,0,21,false,spec_api=2025-02-01,16,0,0,16
-Microsoft.DevCenter,Microsoft.DevCenter/projects/pools/schedules,7,,0,,0,7,false,spec_api=2025-02-01,7,0,0,7
+Microsoft.DevCenter,Microsoft.DevCenter/projects/pools,21,,0,devcenter.azure.hfl.dev/ProjectsPool,21,0,false,spec_api=2025-02-01; ours_api=2025-02-01,16,0,16,0
+Microsoft.DevCenter,Microsoft.DevCenter/projects/pools/schedules,7,,0,devcenter.azure.hfl.dev/ProjectsPoolsSchedule,7,0,false,spec_api=2025-02-01; ours_api=2025-02-01,7,0,7,0
 Microsoft.DevHub,Microsoft.DevHub/iacProfiles,20,,0,,0,20,false,spec_api=2025-03-01-preview; spec-preview-only,20,0,0,20
 Microsoft.DevHub,Microsoft.DevHub/workflows,34,,0,,0,34,false,spec_api=2023-08-01,34,0,0,34
 Microsoft.DeviceRegistry,Microsoft.DeviceRegistry/assetEndpointProfiles,12,,0,,0,12,false,spec_api=2026-11-01,12,0,0,12
@@ -1344,8 +1344,8 @@ Microsoft.LabServices,Microsoft.LabServices/labPlans/images,2,,0,,0,2,false,spec
 Microsoft.LabServices,Microsoft.LabServices/labs,42,,0,,0,42,false,spec_api=2023-06-07,32,0,0,32
 Microsoft.LabServices,Microsoft.LabServices/labs/schedules,8,,0,,0,8,false,spec_api=2023-06-07,8,0,0,8
 Microsoft.LabServices,Microsoft.LabServices/labs/users,2,,0,,0,2,false,spec_api=2023-06-07,2,0,0,2
-Microsoft.LoadTestService,Microsoft.LoadTestService/loadTests,8,,0,,0,8,false,spec_api=2022-12-01,8,0,0,8
-Microsoft.LoadTestService,Microsoft.LoadTestService/playwrightWorkspaces,4,,0,,0,4,false,spec_api=2025-09-01,4,0,0,4
+Microsoft.LoadTestService,Microsoft.LoadTestService/loadTests,8,,0,loadtestservice.azure.hfl.dev/LoadTest,8,0,false,spec_api=2022-12-01; ours_api=2022-12-01,8,0,8,0
+Microsoft.LoadTestService,Microsoft.LoadTestService/playwrightWorkspaces,4,,0,loadtestservice.azure.hfl.dev/PlaywrightWorkspace,4,0,false,spec_api=2025-09-01; ours_api=2025-09-01,4,0,4,0
 Microsoft.Logic,Microsoft.Logic/automationProjects,5,,0,,0,5,false,spec_api=2026-04-01-preview; spec-preview-only,5,0,0,5
 Microsoft.Logic,Microsoft.Logic/integrationAccounts,5,,0,logic.azure.hfl.dev/IntegrationAccount,4,1,false,spec_api=2019-05-01; ours_api=2019-05-01,5,0,4,1
 Microsoft.Logic,Microsoft.Logic/integrationAccounts/agreements,560,,0,logic.azure.hfl.dev/IntegrationAccountsAgreement,560,0,false,spec_api=2019-05-01; ours_api=2019-05-01,297,0,297,0

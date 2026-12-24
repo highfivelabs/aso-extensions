@@ -180,7 +180,7 @@ adds a kind to these services but #5843 (`botservice` `BotService`,
 | t21a | Azure NetApp Files: `NetAppAccount`, `...CapacityPool`, `...Volume`, volume snapshots, subvolumes, quota rules and buckets, snapshot and backup policies, backup vaults and backups, volume groups (**built 2026-11-28**, `docs/plan.md` f93, but caches) | `netAppAccounts` and 12 children (295); 2026-08-01 | none | `capacityPools/caches` (new, a cache of an on-premises ONTAP volume: later in the row) | 9 resources | an account and a policy are free; a capacity pool bills its provisioned size by the hour from 1 TiB (not live) | L |
 | t21b | Stream Analytics: `StreamingJob` and its `Input`, `Output`, `Function`, `Transformation`; `Cluster` and its private endpoints (read 2026-11-28, not built yet: a job's PUT "creates a streaming job or replaces an already existing" one, and its inputs, outputs, functions and transformation are lists in the job's body that only a PUT sets, so ASO's reconciler, which PUTs the job on every change, would drop the children made as their own kinds; the job needs `$resourceLifecycleOwnedByParent` on the four lists and an `ARMResourceModifier` that copies them from a GET, as ExpressRoute circuits keep their peerings, `generator/_extensions/network/customizations/express_route_children.go`) | `streamingjobs` and 4 children, `clusters` and 1 (122); 2020-03-01 | none | none | 6 | a job that is never started bills nothing; a cluster bills by the hour (not live) | M (inputs and outputs are unions: measure) |
 | t21c | Azure Virtual Desktop: `HostPool`, `ApplicationGroup` and its `Application`, `Workspace`, `ScalingPlan` and its pooled and personal schedules, app attach and MSIX packages, private endpoint connections (**built 2026-12-23**, `docs/plan.md` f102) | 11 types (241); 2025-10-10 | none | none | 5 | the control plane is free (session hosts are VMs, not made) | M |
-| t21d | Dev Center: `DevCenter` and its catalogs, dev box definitions, environment types, galleries, attached networks, project policies; `NetworkConnection`; `Project` and its catalogs, environment types, pools and their schedules | 13 types (106); 2025-02-01 | none | `devcenters/encryptionSets` (preview only) | 5 | a dev center, project and environment type are free; pools bill dev boxes (none made) | M |
+| t21d | Dev Center: `DevCenter` and its catalogs, dev box definitions, environment types, galleries, attached networks, project policies; `NetworkConnection`; `Project` and its catalogs, environment types, pools and their schedules (**built 2026-12-23**, `docs/plan.md` f103; but environment types) | 13 types (106); 2025-02-01 | none | `devcenters/encryptionSets` (preview only) | 5 | a dev center, project and environment type are free; pools bill dev boxes (none made) | M |
 | t21e | Azure Databricks: `Workspace`, `AccessConnector`, `WorkspacesVirtualNetworkPeering`, private endpoint connections | 4 types (85); 2026-01-01 | none | none | 3 | an access connector is free; a workspace bills nothing until clusters run (its managed resource group holds storage: cents) | S |
 | t21f | Azure Health Data Services: `Workspace` and its `DicomService`, `FhirService`, `IotConnector` (MedTech) and its FHIR destinations, private endpoint connections | 6 of 8 types (67); 2024-03-31 | none | `services` and its connections (Azure API for FHIR, which Microsoft retires on 2026-09-30) | 3 | a workspace is free; a FHIR or DICOM service bills by the hour (cents a run) | M |
 | t21g | SQL Server on Azure VMs: `SqlVirtualMachine`, `SqlVirtualMachineGroup`, `...AvailabilityGroupListener` | 3 types (116); 2023-10-01 | none | none | 3 | a SQL Server VM image (a VM by the hour, plus the licence): not cheap | M |
@@ -188,7 +188,7 @@ adds a kind to these services but #5843 (`botservice` `BotService`,
 | t21i | Azure File Sync: `StorageSyncService`, `SyncGroup` and its cloud endpoints, private endpoint connections | 4 of 6 types (16); 2025-12-01 | none | `registeredServers` and `serverEndpoints` (a server registers itself with the agent; a server endpoint needs one) | 3 | a sync service and group are free until servers register | S |
 | t21j | Azure Relay: `Namespace` and its hybrid connections, WCF relays, authorization rules (namespace, connection, relay), network rule set, private endpoint connections | 8 types (28); 2026-01-01 | none | none | 2 | a Standard namespace bills listener hours (none) | S |
 | t21k | Azure Managed Grafana: `Grafana` and its managed private endpoints, integration fabrics, private endpoint connections; `Dashboard` (**built 2026-12-23**, `docs/plan.md` f102) | 5 types (50); 2025-08-01 | none | none | 2 | an Essential instance (cents an hour) | S |
-| t21l | Azure Load Testing and Playwright: `LoadTest`, `PlaywrightWorkspace` | 2 types (12); 2022-12-01, 2025-09-01 | none | none | 2 | free until a test runs | S |
+| t21l | Azure Load Testing and Playwright: `LoadTest`, `PlaywrightWorkspace` (**built 2026-12-23**, `docs/plan.md` f103) | 2 types (12); 2022-12-01, 2025-09-01 | none | none | 2 | free until a test runs | S |
 | t21m | Service Fabric: `ManagedCluster` and its node types, application types and versions, applications and services; classic `Cluster` and its applications | 11 types (424); 2026-02-01, 2021-06-01 | none | none | 2 | a cluster runs VMs (not live) | L |
 | t21n | Azure AI Search, beyond ASO's service: shared private link resources, private endpoint connections | 2 types (12); 2026-11-01 | `SearchService` (2023-11-01) | none | 1 | a Basic service (cents an hour) | S |
 | t21o | Communication Services, beyond ASO's: SMTP usernames, suppression lists and their addresses | 3 types (8); 2026-03-18 | `CommunicationService`, `EmailService`, `Domain`, `SenderUsername` (2023-04-01) | none | 0 | free | S |
@@ -208,7 +208,7 @@ Generated: every resource of the two categories, by the order of the services in
 | platform-foundation | 18 | 246 | 3,147 | 47.3% | 41.0% | 11.7% |
 | security-adjacent | 7 | 93 | 999 | 9.0% | 83.8% | 7.2% |
 | application | 35 | 823 | 9,670 | 38.3% | 39.7% | 21.9% |
-| other | 230 | 1,262 | 18,773 | 0.6% | 4.1% | 95.3% |
+| other | 230 | 1,262 | 18,773 | 0.6% | 4.6% | 94.8% |
 
 ### platform-foundation: 246 resources (22 with no kind, 81 partly covered, 143 covered)
 
@@ -602,5 +602,5 @@ built or not and why: `docs/plan.md` f90 and f91 (2026-11-28).
 | 24 | `Microsoft.AzureStackHCI/clusters` | 3 | `azurerm_stack_hci_cluster` | 0 | true | 1 |
 | 25 | `Microsoft.BotService/botServices/connections` | 3 | `azurerm_bot_connection` | 0 | true | 1 |
 
-111 in all: [`upjet-gaps.csv`](upjet-gaps.csv).
+108 in all: [`upjet-gaps.csv`](upjet-gaps.csv).
 <!-- upjet-gaps:end -->

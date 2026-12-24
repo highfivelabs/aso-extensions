@@ -282,6 +282,17 @@ desktopvirtualization.azure.hfl.dev/ScalingPlansPersonalSchedule,Microsoft.Deskt
 desktopvirtualization.azure.hfl.dev/ScalingPlansPooledSchedule,Microsoft.DesktopVirtualization/scalingPlans/pooledSchedules,conformance,,no Upjet resource,,,,,,,,
 desktopvirtualization.azure.hfl.dev/Workspace,Microsoft.DesktopVirtualization/workspaces,conformance,azurerm_virtual_desktop_workspace,true,0,1,0,0,0,1,1,agrees
 desktopvirtualization.azure.hfl.dev/WorkspacesPrivateEndpointConnection,Microsoft.DesktopVirtualization/workspaces/privateEndpointConnections,conformance,,no Upjet resource,,,,,,,,
+devcenter.azure.hfl.dev/DevCenter,Microsoft.DevCenter/devcenters,conformance,,no Upjet resource,,,,,,,,
+devcenter.azure.hfl.dev/DevCentersAttachedNetwork,Microsoft.DevCenter/devcenters/attachednetworks,conformance,,no Upjet resource,,,,,,,,
+devcenter.azure.hfl.dev/DevCentersCatalog,Microsoft.DevCenter/devcenters/catalogs,conformance,,no Upjet resource,,,,,,,,
+devcenter.azure.hfl.dev/DevCentersDevBoxDefinition,Microsoft.DevCenter/devcenters/devboxdefinitions,conformance,,no Upjet resource,,,,,,,,
+devcenter.azure.hfl.dev/DevCentersGallery,Microsoft.DevCenter/devcenters/galleries,conformance,,no Upjet resource,,,,,,,,
+devcenter.azure.hfl.dev/DevCentersProjectPolicy,Microsoft.DevCenter/devcenters/projectPolicies,conformance,,no Upjet resource,,,,,,,,
+devcenter.azure.hfl.dev/NetworkConnection,Microsoft.DevCenter/networkConnections,conformance,,no Upjet resource,,,,,,,,
+devcenter.azure.hfl.dev/Project,Microsoft.DevCenter/projects,conformance,azurerm_dev_center_project,true,1,1,0,0,0,1,0,agrees
+devcenter.azure.hfl.dev/ProjectsCatalog,Microsoft.DevCenter/projects/catalogs,conformance,,no Upjet resource,,,,,,,,
+devcenter.azure.hfl.dev/ProjectsPool,Microsoft.DevCenter/projects/pools,conformance,azurerm_dev_center_project_pool,false,0,0,0,0,0,0,0,n/a (no provider path)
+devcenter.azure.hfl.dev/ProjectsPoolsSchedule,Microsoft.DevCenter/projects/pools/schedules,conformance,,no Upjet resource,,,,,,,,
 devices.azure.hfl.dev/IotHubsCertificate,Microsoft.Devices/IotHubs/certificates,conformance,,no Upjet resource,,,,,,,,
 devices.azure.hfl.dev/IotHubsPrivateEndpointConnection,Microsoft.Devices/iotHubs/privateEndpointConnections,conformance,,no Upjet resource,,,,,,,,
 devices.azure.hfl.dev/ProvisioningService,Microsoft.Devices/provisioningServices,conformance,,no Upjet resource,,,,,,,,
@@ -381,6 +392,8 @@ kusto.azure.hfl.dev/ClustersDatabasesScript,Microsoft.Kusto/clusters/databases/s
 kusto.azure.hfl.dev/ClustersManagedPrivateEndpoint,Microsoft.Kusto/clusters/managedPrivateEndpoints,conformance,azurerm_kusto_cluster_managed_private_endpoint,true,1,2,0,0,1,1,1,agrees
 kusto.azure.hfl.dev/ClustersPrivateEndpointConnection,Microsoft.Kusto/clusters/privateEndpointConnections,conformance,,no Upjet resource,,,,,,,,
 kusto.azure.hfl.dev/ClustersSandboxCustomImage,Microsoft.Kusto/clusters/sandboxCustomImages,conformance,,no Upjet resource,,,,,,,,
+loadtestservice.azure.hfl.dev/LoadTest,Microsoft.LoadTestService/loadTests,conformance,azurerm_load_test,true,0,1,0,0,0,1,0,agrees
+loadtestservice.azure.hfl.dev/PlaywrightWorkspace,Microsoft.LoadTestService/playwrightWorkspaces,conformance,,no Upjet resource,,,,,,,,
 logic.azure.hfl.dev/IntegrationAccount,Microsoft.Logic/integrationAccounts,conformance,azurerm_logic_app_integration_account,true,0,1,0,0,0,1,1,n/a (provider)
 logic.azure.hfl.dev/IntegrationAccountsAgreement,Microsoft.Logic/integrationAccounts/agreements,kind test (TestLogicWorkflowAndIntegrationAccount),,no Upjet resource,,,,,,,,
 logic.azure.hfl.dev/IntegrationAccountsAssembly,Microsoft.Logic/integrationAccounts/assemblies,conformance,azurerm_logic_app_integration_account_assembly,false,0,0,0,0,0,0,0,agrees
