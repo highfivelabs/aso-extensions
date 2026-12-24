@@ -307,15 +307,15 @@ func conformance(t *testing.T, gvk schema.GroupVersionKind, meta genruntime.ARMM
 		if err != nil {
 			t.Fatal(err)
 		}
-		path, value := onceChange(c, specSchema, spec)
-		if len(path) == 0 {
-			t.Fatalf("%s: no field of the spec to change", gvk.Kind)
+		if path, value := onceChange(c, specSchema, spec); len(path) > 0 {
+			refused(t, change(t, obj, func(obj *unstructured.Unstructured) {
+				if err := unstructured.SetNestedField(obj.Object, value, append([]string{"spec"}, path...)...); err != nil {
+					t.Fatal(err)
+				}
+			}), "changed "+strings.Join(path, "."), "spec."+path[0]+" cannot be changed")
+		} else if fields := azureFields(specSchema); len(fields) > 0 {
+			t.Fatalf("%s: no change to try in %v", gvk.Kind, fields)
 		}
-		refused(t, change(t, obj, func(obj *unstructured.Unstructured) {
-			if err := unstructured.SetNestedField(obj.Object, value, append([]string{"spec"}, path...)...); err != nil {
-				t.Fatal(err)
-			}
-		}), "changed "+strings.Join(path, "."), "spec."+path[0]+" cannot be changed")
 		if err := change(t, obj, func(obj *unstructured.Unstructured) {
 			if err := unstructured.SetNestedField(obj.Object, map[string]any{}, "spec", "operatorSpec"); err != nil {
 				t.Fatal(err)
@@ -413,19 +413,12 @@ func hasTagMap(s apiextensionsv1.JSONSchemaProps) bool {
 
 // onceChange is a change of the spec the schema accepts, so that only a
 // write-once rule refuses it: other tags, or else a field the object does not
-// set, or else another value of a free string it does. The fields that have
-// rules of their own (the owner, the name) or are not Azure's (operatorSpec)
-// do not count.
+// set, or else another value of a free string it does.
 func onceChange(c *conformanceContext, s apiextensionsv1.JSONSchemaProps, spec map[string]any) ([]string, any) {
 	if hasTagMap(s) {
 		return []string{"tags"}, map[string]any{"conformance": "2"}
 	}
-	var names []string
-	for _, name := range sortedNames(s.Properties) {
-		if name != "owner" && name != "azureName" && name != "operatorSpec" {
-			names = append(names, name)
-		}
-	}
+	names := azureFields(s)
 	for _, name := range names {
 		if _, set := spec[name]; !set {
 			return []string{name}, conformanceValue(c, name, s.Properties[name])
@@ -437,6 +430,18 @@ func onceChange(c *conformanceContext, s apiextensionsv1.JSONSchemaProps, spec m
 		}
 	}
 	return nil, nil
+}
+
+// azureFields are the spec's fields without those that have rules of their own
+// (the owner, the name) or are not Azure's (operatorSpec).
+func azureFields(s apiextensionsv1.JSONSchemaProps) []string {
+	var names []string
+	for _, name := range sortedNames(s.Properties) {
+		if name != "owner" && name != "azureName" && name != "operatorSpec" {
+			names = append(names, name)
+		}
+	}
+	return names
 }
 
 // freeString is the path below s of a string that takes any value and that

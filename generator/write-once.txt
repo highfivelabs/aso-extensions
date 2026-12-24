@@ -20,3 +20,7 @@ Microsoft.BillingBenefits/savingsPlanOrderAliases
 Microsoft.ServiceBus/namespaces/migrationConfigurations
 # A PUT starts a move between caches, and another PUT could start it again (docs/plan.md f151).
 Microsoft.Cache/redisEnterprise/migrations
+# Making a backup backs the server up now, and another PUT would replace what it holds (docs/plan.md f151).
+Microsoft.DBforMySQL/flexibleServers/backups
+Microsoft.DBforMySQL/flexibleServers/backupsV2
+Microsoft.DBforPostgreSQL/flexibleServers/backups

@@ -1158,6 +1158,10 @@ func init() {
 	f["dbforpostgresql.azure.hfl.dev/FlexibleServersMigration"] = conformanceFixture{once: true}
 	// A PUT starts a move between caches (f151).
 	f["cache.azure.hfl.dev/RedisEnterpriseMigration"] = conformanceFixture{once: true}
+	// Making a backup backs the server up now (f151).
+	f["dbformysql.azure.hfl.dev/FlexibleServersBackup"] = conformanceFixture{once: true}
+	f["dbformysql.azure.hfl.dev/FlexibleServersBackupsV2"] = conformanceFixture{once: true}
+	f["dbforpostgresql.azure.hfl.dev/FlexibleServersBackup"] = conformanceFixture{once: true}
 	// Kinds whose ARM ID holds a name read from the spec, required for that
 	// (f144, generator/fixed-segments.txt).
 	inPath := func(names map[string]any) conformanceFixture {
