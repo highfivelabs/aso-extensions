@@ -20,3 +20,22 @@ groupModelConfiguration:
     DiskPools_IscsiTarget:
       $exportAs: DiskPoolsIscsiTarget
       $supportedFrom: v0.1.0
+    DiskPool_Spec:
+      ManagedBy:
+        $referenceType: arm # the resource that manages the pool
+      ManagedByExtended:
+        $referenceType: arm # the resources that manage the pool
+    DiskPools_IscsiTarget_Spec:
+      ManagedBy:
+        $referenceType: arm # the resource that manages the target
+      ManagedByExtended:
+        $referenceType: arm # the resources that manage the target
+    DiskPoolCreateProperties:
+      SubnetId:
+        $referenceType: arm # a subnet
+    Disk:
+      Id:
+        $referenceType: arm # a managed disk
+    IscsiLun:
+      ManagedDiskAzureResourceId:
+        $referenceType: arm # a managed disk
