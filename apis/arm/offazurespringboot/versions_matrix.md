@@ -22,13 +22,11 @@
 | SpringbootappsProperties_ProvisioningState_STATUS         | v20240401preview |
 | SpringbootappsProperties_STATUS                           | v20240401preview |
 | SpringbootserversProperties                               | v20240401preview |
-| SpringbootserversProperties_ProvisioningState             | v20240401preview |
 | SpringbootserversProperties_ProvisioningState_STATUS      | v20240401preview |
 | SpringbootserversProperties_STATUS                        | v20240401preview |
 | Springbootsite_ExtendedLocation_STATUS                    | v20240401preview |
 | Springbootsite_ExtendedLocation_Spec                      | v20240401preview |
 | SpringbootsitesProperties                                 | v20240401preview |
-| SpringbootsitesProperties_ProvisioningState               | v20240401preview |
 | SpringbootsitesProperties_ProvisioningState_STATUS        | v20240401preview |
 | SpringbootsitesProperties_STATUS                          | v20240401preview |
 | SystemData_CreatedByType_STATUS                           | v20240401preview |

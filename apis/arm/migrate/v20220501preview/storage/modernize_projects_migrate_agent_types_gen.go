@@ -320,14 +320,14 @@ type IdentityModel_STATUS struct {
 
 // Storage version of v20220501preview.MigrateAgentModelCustomProperties
 type MigrateAgentModelCustomProperties struct {
-	InstanceType *string                `json:"instanceType,omitempty"`
-	PropertyBag  genruntime.PropertyBag `json:"$propertyBag,omitempty"`
+	PropertyBag                             genruntime.PropertyBag                   `json:"$propertyBag,omitempty"`
+	VMwareMigrateAgentModelCustomProperties *VMwareMigrateAgentModelCustomProperties `json:"vMwareMigrateAgentModelCustomProperties,omitempty"`
 }
 
 // Storage version of v20220501preview.MigrateAgentModelCustomProperties_STATUS
 type MigrateAgentModelCustomProperties_STATUS struct {
-	InstanceType *string                `json:"instanceType,omitempty"`
-	PropertyBag  genruntime.PropertyBag `json:"$propertyBag,omitempty"`
+	PropertyBag                             genruntime.PropertyBag                          `json:"$propertyBag,omitempty"`
+	VMwareMigrateAgentModelCustomProperties *VMwareMigrateAgentModelCustomProperties_STATUS `json:"vMwareMigrateAgentModelCustomProperties,omitempty"`
 }
 
 // Storage version of v20220501preview.InnerHealthErrorModel_STATUS
@@ -346,6 +346,24 @@ type InnerHealthErrorModel_STATUS struct {
 	Severity             *string                `json:"severity,omitempty"`
 	Source               *string                `json:"source,omitempty"`
 	Summary              *string                `json:"summary,omitempty"`
+}
+
+// Storage version of v20220501preview.VMwareMigrateAgentModelCustomProperties
+type VMwareMigrateAgentModelCustomProperties struct {
+	FabricFriendlyName *string                `json:"fabricFriendlyName,omitempty"`
+	InstanceType       *string                `json:"instanceType,omitempty"`
+	PropertyBag        genruntime.PropertyBag `json:"$propertyBag,omitempty"`
+
+	// VmwareSiteReference: Gets or sets the master Site Id of the Migrate Agent.
+	VmwareSiteReference *genruntime.ResourceReference `armReference:"VmwareSiteId" json:"vmwareSiteReference,omitempty"`
+}
+
+// Storage version of v20220501preview.VMwareMigrateAgentModelCustomProperties_STATUS
+type VMwareMigrateAgentModelCustomProperties_STATUS struct {
+	FabricFriendlyName *string                `json:"fabricFriendlyName,omitempty"`
+	InstanceType       *string                `json:"instanceType,omitempty"`
+	PropertyBag        genruntime.PropertyBag `json:"$propertyBag,omitempty"`
+	VmwareSiteId       *string                `json:"vmwareSiteId,omitempty"`
 }
 
 func init() {
