@@ -15,8 +15,9 @@ func init() {
 	f := map[string]conformanceFixture{
 		// These share a kind's name with another service's entry below, and need
 		// nothing of their own.
-		"hybridcompute.azure.hfl.dev/Setting": {},
-		"azurestackhci.azure.hfl.dev/Cluster": {},
+		"hybridcompute.azure.hfl.dev/Setting":          {},
+		"azurestackhci.azure.hfl.dev/Cluster":          {},
+		"connectedvmwarevsphere.azure.hfl.dev/Cluster": {},
 
 		// Template deployments: the CRD refuses mode Complete (the
 		// smallest object's enum value), and a run needs a template. Its
@@ -1101,6 +1102,10 @@ func init() {
 	// An edge device has one kind, HCI (f119).
 	f["azurestackhci.azure.hfl.dev/EdgeDevice"] = conformanceFixture{spec: func(*conformanceContext) map[string]any {
 		return map[string]any{"hciEdgeDevice": map[string]any{"kind": "HCI"}}
+	}}
+	// A storage class is one of five kinds; this is an NFS share (f121).
+	f["kubernetesruntime.azure.hfl.dev/StorageClass"] = conformanceFixture{spec: func(*conformanceContext) map[string]any {
+		return map[string]any{"typeProperties": map[string]any{"nfs": map[string]any{"type": "NFS", "server": "10.0.0.4", "share": "/files"}}}
 	}}
 	for k, v := range f {
 		conformanceFixtures[k] = v

@@ -337,17 +337,17 @@ Generated; these cannot drift from the data.
 
 **Denominator.** 414 spec sets (303 with a stable version, 111 preview-only) were read through 1932 files: 2,424 resources in 280 services, 43,369 attributes. 330 of the resources are at a preview version only (no stable version of that file exists); 41 have no request body and so no attributes.
 
-**Result**, each field once ("Distinct attributes"): 32,589 attributes; official 5,400 (16.6%) in 299 resources; ours beyond official 10,247 (31.4%) in 1010 further resources; uncovered 16,942 (52.0%).
+**Result**, each field once ("Distinct attributes"): 32,589 attributes; official 5,400 (16.6%) in 299 resources; ours beyond official 10,389 (31.9%) in 1023 further resources; uncovered 16,800 (51.6%).
 
-**Per path** (one per row of `attributes.csv`): official 7,120 attributes (16.4%); ours beyond official 14,257 (32.9%); uncovered 21,992 (50.7%).
+**Per path** (one per row of `attributes.csv`): official 7,120 attributes (16.4%); ours beyond official 14,399 (33.2%); uncovered 21,850 (50.4%).
 
 **ASO.** 299 kinds in 47 API groups, read from their API types (the Go types the CRDs are generated from) and ARM wire types, one per ARM type, at the newest stable version ASO has. 299 are resources in the denominator; **unmapped: 0** (an ASO kind whose ARM type no spec read here has). In 166 of the 299 matched resources ASO's API version is not the version of the denominator (it lags, or in a few cases leads); for those the attributes are compared with the ASO version's own, so what only the newer version added counts as uncovered.
 
 **Older spec versions.** 0 resource types that ASO or we cover are not in the latest version of their spec file and were read from an older one (`not-in-latest-spec-version` in `notes`).
 
-**Tiers.** tier 1 has 17 services, 4,344 attributes, 45.4% covered by official and 38.2% more by ours; tier 2 has 18 services, 5,950 attributes, 32.6% covered by official and 50.9% more by ours; tier 3 has 245 services, 22,295 attributes, 6.7% covered by official and 24.9% more by ours.
+**Tiers.** tier 1 has 17 services, 4,344 attributes, 45.4% covered by official and 38.2% more by ours; tier 2 has 18 services, 5,950 attributes, 32.6% covered by official and 50.9% more by ours; tier 3 has 245 services, 22,295 attributes, 6.7% covered by official and 25.6% more by ours.
 
-**Categories.** platform-foundation has 18 services, 246 resources, 3,147 attributes, 47.3% covered by official and 43.5% more by ours; security-adjacent has 7 services, 93 resources, 999 attributes, 9.0% covered by official and 83.8% more by ours; application has 35 services, 823 resources, 9,670 attributes, 38.3% covered by official and 39.7% more by ours; other has 230 services, 1262 resources, 18,773 attributes, 0.6% covered by official and 22.4% more by ours.
+**Categories.** platform-foundation has 18 services, 246 resources, 3,147 attributes, 47.3% covered by official and 43.5% more by ours; security-adjacent has 7 services, 93 resources, 999 attributes, 9.0% covered by official and 83.8% more by ours; application has 35 services, 823 resources, 9,670 attributes, 38.3% covered by official and 39.7% more by ours; other has 230 services, 1262 resources, 18,773 attributes, 0.6% covered by official and 23.1% more by ours.
 
 **Ours.**
 
@@ -603,6 +603,15 @@ Generated; these cannot drift from the data.
 | `compute.azure.hfl.dev/VirtualMachinesDiagnosticRunCommand` | `Microsoft.Compute/virtualMachines/diagnosticRunCommands` | ARM wire type of the generated kind (`apis/arm`) |
 | `compute.azure.hfl.dev/VirtualMachinesRunCommand` | `Microsoft.Compute/virtualMachines/runCommands` | ARM wire type of the generated kind (`apis/arm`) |
 | `confidentialledger.azure.hfl.dev/Ledger` | `Microsoft.ConfidentialLedger/ledgers` | ARM wire type of the generated kind (`apis/arm`) |
+| `connectedvmwarevsphere.azure.hfl.dev/Cluster` | `Microsoft.ConnectedVMwarevSphere/clusters` | ARM wire type of the generated kind (`apis/arm`) |
+| `connectedvmwarevsphere.azure.hfl.dev/Datastore` | `Microsoft.ConnectedVMwarevSphere/datastores` | ARM wire type of the generated kind (`apis/arm`) |
+| `connectedvmwarevsphere.azure.hfl.dev/Host` | `Microsoft.ConnectedVMwarevSphere/hosts` | ARM wire type of the generated kind (`apis/arm`) |
+| `connectedvmwarevsphere.azure.hfl.dev/ResourcePool` | `Microsoft.ConnectedVMwarevSphere/resourcePools` | ARM wire type of the generated kind (`apis/arm`) |
+| `connectedvmwarevsphere.azure.hfl.dev/VCenter` | `Microsoft.ConnectedVMwarevSphere/vcenters` | ARM wire type of the generated kind (`apis/arm`) |
+| `connectedvmwarevsphere.azure.hfl.dev/VirtualMachineInstance` | `Microsoft.ConnectedVMwarevSphere/virtualMachineInstances` | ARM wire type of the generated kind (`apis/arm`) |
+| `connectedvmwarevsphere.azure.hfl.dev/VirtualMachineInstancesGuestAgent` | `Microsoft.ConnectedVMwarevSphere/virtualMachineInstances/guestAgents` | ARM wire type of the generated kind (`apis/arm`) |
+| `connectedvmwarevsphere.azure.hfl.dev/VirtualMachineTemplate` | `Microsoft.ConnectedVMwarevSphere/virtualMachineTemplates` | ARM wire type of the generated kind (`apis/arm`) |
+| `connectedvmwarevsphere.azure.hfl.dev/VirtualNetwork` | `Microsoft.ConnectedVMwarevSphere/virtualNetworks` | ARM wire type of the generated kind (`apis/arm`) |
 | `consumption.azure.hfl.dev/Budget` | `Microsoft.Consumption/budgets` | ARM wire type of the generated kind (`apis/arm`) |
 | `containerinstance.azure.hfl.dev/ContainerGroupProfile` | `Microsoft.ContainerInstance/containerGroupProfiles` | ARM wire type of the generated kind (`apis/arm`) |
 | `containerinstance.azure.hfl.dev/NGroup` | `Microsoft.ContainerInstance/ngroups` | ARM wire type of the generated kind (`apis/arm`) |
@@ -907,6 +916,10 @@ Generated; these cannot drift from the data.
 | `kubernetesconfiguration.azure.hfl.dev/PrivateLinkScope` | `Microsoft.KubernetesConfiguration/privateLinkScopes` | ARM wire type of the generated kind (`apis/arm`) |
 | `kubernetesconfiguration.azure.hfl.dev/PrivateLinkScopesPrivateEndpointConnection` | `Microsoft.KubernetesConfiguration/privateLinkScopes/privateEndpointConnections` | ARM wire type of the generated kind (`apis/arm`) |
 | `kubernetesconfiguration.azure.hfl.dev/SourceControlConfiguration` | `Microsoft.KubernetesConfiguration/sourceControlConfigurations` | ARM wire type of the generated kind (`apis/arm`) |
+| `kubernetesruntime.azure.hfl.dev/BgpPeer` | `Microsoft.KubernetesRuntime/bgpPeers` | ARM wire type of the generated kind (`apis/arm`) |
+| `kubernetesruntime.azure.hfl.dev/LoadBalancer` | `Microsoft.KubernetesRuntime/loadBalancers` | ARM wire type of the generated kind (`apis/arm`) |
+| `kubernetesruntime.azure.hfl.dev/Service` | `Microsoft.KubernetesRuntime/services` | ARM wire type of the generated kind (`apis/arm`) |
+| `kubernetesruntime.azure.hfl.dev/StorageClass` | `Microsoft.KubernetesRuntime/storageClasses` | ARM wire type of the generated kind (`apis/arm`) |
 | `kusto.azure.hfl.dev/ClustersAttachedDatabaseConfiguration` | `Microsoft.Kusto/clusters/attachedDatabaseConfigurations` | ARM wire type of the generated kind (`apis/arm`) |
 | `kusto.azure.hfl.dev/ClustersDatabasesScript` | `Microsoft.Kusto/clusters/databases/scripts` | ARM wire type of the generated kind (`apis/arm`) |
 | `kusto.azure.hfl.dev/ClustersManagedPrivateEndpoint` | `Microsoft.Kusto/clusters/managedPrivateEndpoints` | ARM wire type of the generated kind (`apis/arm`) |
@@ -1510,10 +1523,10 @@ checks found:
 <!-- upjet:start -->
 | What | Count |
 | --- | ---: |
-| Kinds of ours (in the denominator) | 1080 |
+| Kinds of ours (in the denominator) | 1093 |
 | ... with an Upjet resource | 296 |
 | ... of which Upjet's maintainers have not tested (`externalnamenottested.go`) | 61 |
-| ... with none (`noUpjet` and unmatched) | 784 |
+| ... with none (`noUpjet` and unmatched) | 797 |
 | Upjet references on our kinds | 516 |
 | ... a Kubernetes reference here | 88 |
 | ... of which labelled from Upjet (`hack/coverage/upjet.yaml`) | 0 |

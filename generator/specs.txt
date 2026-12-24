@@ -131,3 +131,5 @@ specification/azurestackhci
 specification/hybridaks
 specification/azurearcdata
 specification/cpim
+specification/connectedvmware
+specification/kubernetesruntime

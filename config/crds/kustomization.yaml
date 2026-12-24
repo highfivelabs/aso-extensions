@@ -252,6 +252,15 @@ resources:
 - compute.azure.hfl.dev_virtualmachinesdiagnosticruncommands.yaml
 - compute.azure.hfl.dev_virtualmachinesruncommands.yaml
 - confidentialledger.azure.hfl.dev_ledgers.yaml
+- connectedvmwarevsphere.azure.hfl.dev_clusters.yaml
+- connectedvmwarevsphere.azure.hfl.dev_datastores.yaml
+- connectedvmwarevsphere.azure.hfl.dev_hosts.yaml
+- connectedvmwarevsphere.azure.hfl.dev_resourcepools.yaml
+- connectedvmwarevsphere.azure.hfl.dev_vcenters.yaml
+- connectedvmwarevsphere.azure.hfl.dev_virtualmachineinstances.yaml
+- connectedvmwarevsphere.azure.hfl.dev_virtualmachineinstancesguestagents.yaml
+- connectedvmwarevsphere.azure.hfl.dev_virtualmachinetemplates.yaml
+- connectedvmwarevsphere.azure.hfl.dev_virtualnetworks.yaml
 - consumption.azure.hfl.dev_budgets.yaml
 - containerinstance.azure.hfl.dev_containergroupprofiles.yaml
 - containerinstance.azure.hfl.dev_ngroups.yaml
@@ -555,6 +564,10 @@ resources:
 - kubernetesconfiguration.azure.hfl.dev_privatelinkscopes.yaml
 - kubernetesconfiguration.azure.hfl.dev_privatelinkscopesprivateendpointconnections.yaml
 - kubernetesconfiguration.azure.hfl.dev_sourcecontrolconfigurations.yaml
+- kubernetesruntime.azure.hfl.dev_bgppeers.yaml
+- kubernetesruntime.azure.hfl.dev_loadbalancers.yaml
+- kubernetesruntime.azure.hfl.dev_services.yaml
+- kubernetesruntime.azure.hfl.dev_storageclasses.yaml
 - kusto.azure.hfl.dev_clustersattacheddatabaseconfigurations.yaml
 - kusto.azure.hfl.dev_clustersdatabasesscripts.yaml
 - kusto.azure.hfl.dev_clustersmanagedprivateendpoints.yaml

@@ -116,6 +116,9 @@ import (
 	confidentialledger_customizations "github.com/highfivelabs/aso-extensions/apis/arm/confidentialledger/customizations"
 	confidentialledger_v20260223 "github.com/highfivelabs/aso-extensions/apis/arm/confidentialledger/v20260223"
 	confidentialledger_v20260223s "github.com/highfivelabs/aso-extensions/apis/arm/confidentialledger/v20260223/storage"
+	connectedvmwarevsphere_customizations "github.com/highfivelabs/aso-extensions/apis/arm/connectedvmwarevsphere/customizations"
+	connectedvmwarevsphere_v20231201 "github.com/highfivelabs/aso-extensions/apis/arm/connectedvmwarevsphere/v20231201"
+	connectedvmwarevsphere_v20231201s "github.com/highfivelabs/aso-extensions/apis/arm/connectedvmwarevsphere/v20231201/storage"
 	consumption_customizations "github.com/highfivelabs/aso-extensions/apis/arm/consumption/customizations"
 	consumption_v20260601 "github.com/highfivelabs/aso-extensions/apis/arm/consumption/v20260601"
 	consumption_v20260601s "github.com/highfivelabs/aso-extensions/apis/arm/consumption/v20260601/storage"
@@ -280,6 +283,9 @@ import (
 	kubernetesconfiguration_v20230501s "github.com/highfivelabs/aso-extensions/apis/arm/kubernetesconfiguration/v20230501/storage"
 	kubernetesconfiguration_v20241101p "github.com/highfivelabs/aso-extensions/apis/arm/kubernetesconfiguration/v20241101preview"
 	kubernetesconfiguration_v20241101ps "github.com/highfivelabs/aso-extensions/apis/arm/kubernetesconfiguration/v20241101preview/storage"
+	kubernetesruntime_customizations "github.com/highfivelabs/aso-extensions/apis/arm/kubernetesruntime/customizations"
+	kubernetesruntime_v20240301 "github.com/highfivelabs/aso-extensions/apis/arm/kubernetesruntime/v20240301"
+	kubernetesruntime_v20240301s "github.com/highfivelabs/aso-extensions/apis/arm/kubernetesruntime/v20240301/storage"
 	kusto_customizations "github.com/highfivelabs/aso-extensions/apis/arm/kusto/customizations"
 	kusto_v20250214 "github.com/highfivelabs/aso-extensions/apis/arm/kusto/v20250214"
 	kusto_v20250214s "github.com/highfivelabs/aso-extensions/apis/arm/kusto/v20250214/storage"
@@ -2160,6 +2166,89 @@ func getKnownStorageTypes() []*registration.StorageType {
 		},
 	})
 	result = append(result, &registration.StorageType{Obj: new(confidentialledger_v20260223.Ledger)})
+	result = append(result, &registration.StorageType{Obj: new(connectedvmwarevsphere_v20231201.Cluster)})
+	result = append(result, &registration.StorageType{Obj: new(connectedvmwarevsphere_v20231201.Datastore)})
+	result = append(result, &registration.StorageType{Obj: new(connectedvmwarevsphere_v20231201.Host)})
+	result = append(result, &registration.StorageType{Obj: new(connectedvmwarevsphere_v20231201.ResourcePool)})
+	result = append(result, &registration.StorageType{
+		Obj: new(connectedvmwarevsphere_v20231201.VCenter),
+		Indexes: []registration.Index{
+			{
+				Key:  ".spec.credentials.password",
+				Func: indexConnectedvmwarevsphereVCenterPassword,
+			},
+		},
+		Watches: []registration.Watch{
+			{
+				Type: &v1.Secret{},
+				MakeEventHandler: watchSecretsFactory(
+					[]string{
+						".spec.credentials.password",
+					},
+					&connectedvmwarevsphere_v20231201.VCenterList{}),
+			},
+		},
+	})
+	result = append(result, &registration.StorageType{
+		Obj: new(connectedvmwarevsphere_v20231201.VirtualMachineInstance),
+		Indexes: []registration.Index{
+			{
+				Key:  ".spec.osProfile.adminPassword",
+				Func: indexConnectedvmwarevsphereVirtualMachineInstanceAdminPassword,
+			},
+			{
+				Key:  ".spec.osProfile.windowsConfiguration.domainUserPassword",
+				Func: indexConnectedvmwarevsphereVirtualMachineInstanceDomainUserPassword,
+			},
+			{
+				Key:  ".spec.osProfile.windowsConfiguration.productId",
+				Func: indexConnectedvmwarevsphereVirtualMachineInstanceProductId,
+			},
+		},
+		Watches: []registration.Watch{
+			{
+				Type: &v1.Secret{},
+				MakeEventHandler: watchSecretsFactory(
+					[]string{
+						".spec.osProfile.adminPassword",
+						".spec.osProfile.windowsConfiguration.domainUserPassword",
+						".spec.osProfile.windowsConfiguration.productId",
+					},
+					&connectedvmwarevsphere_v20231201.VirtualMachineInstanceList{}),
+			},
+		},
+	})
+	result = append(result, &registration.StorageType{
+		Obj: new(connectedvmwarevsphere_v20231201.VirtualMachineInstancesGuestAgent),
+		Indexes: []registration.Index{
+			{
+				Key:  ".spec.httpProxyConfig.httpsProxyFromSecret",
+				Func: indexConnectedvmwarevsphereVirtualMachineInstancesGuestAgentHttpsProxyFromSecret,
+			},
+			{
+				Key:  ".spec.credentials.password",
+				Func: indexConnectedvmwarevsphereVirtualMachineInstancesGuestAgentPassword,
+			},
+			{
+				Key:  ".spec.credentials.privateKey",
+				Func: indexConnectedvmwarevsphereVirtualMachineInstancesGuestAgentPrivateKey,
+			},
+		},
+		Watches: []registration.Watch{
+			{
+				Type: &v1.Secret{},
+				MakeEventHandler: watchSecretsFactory(
+					[]string{
+						".spec.credentials.password",
+						".spec.credentials.privateKey",
+						".spec.httpProxyConfig.httpsProxyFromSecret",
+					},
+					&connectedvmwarevsphere_v20231201.VirtualMachineInstancesGuestAgentList{}),
+			},
+		},
+	})
+	result = append(result, &registration.StorageType{Obj: new(connectedvmwarevsphere_v20231201.VirtualMachineTemplate)})
+	result = append(result, &registration.StorageType{Obj: new(connectedvmwarevsphere_v20231201.VirtualNetwork)})
 	result = append(result, &registration.StorageType{Obj: new(consumption_v20260601.Budget)})
 	result = append(result, &registration.StorageType{
 		Obj: new(containerinstance_v20260701.ContainerGroupProfile),
@@ -4060,6 +4149,33 @@ func getKnownStorageTypes() []*registration.StorageType {
 	})
 	result = append(result, &registration.StorageType{Obj: new(kubernetesconfiguration_v20241101p.PrivateLinkScope)})
 	result = append(result, &registration.StorageType{Obj: new(kubernetesconfiguration_v20241101p.PrivateLinkScopesPrivateEndpointConnection)})
+	result = append(result, &registration.StorageType{Obj: new(kubernetesruntime_v20240301.BgpPeer)})
+	result = append(result, &registration.StorageType{Obj: new(kubernetesruntime_v20240301.LoadBalancer)})
+	result = append(result, &registration.StorageType{Obj: new(kubernetesruntime_v20240301.Service)})
+	result = append(result, &registration.StorageType{
+		Obj: new(kubernetesruntime_v20240301.StorageClass),
+		Indexes: []registration.Index{
+			{
+				Key:  ".spec.typeProperties.blob.azureStorageAccountKey",
+				Func: indexKubernetesruntimeStorageClassAzureStorageAccountKey,
+			},
+			{
+				Key:  ".spec.typeProperties.smb.password",
+				Func: indexKubernetesruntimeStorageClassPassword,
+			},
+		},
+		Watches: []registration.Watch{
+			{
+				Type: &v1.Secret{},
+				MakeEventHandler: watchSecretsFactory(
+					[]string{
+						".spec.typeProperties.blob.azureStorageAccountKey",
+						".spec.typeProperties.smb.password",
+					},
+					&kubernetesruntime_v20240301.StorageClassList{}),
+			},
+		},
+	})
 	result = append(result, &registration.StorageType{Obj: new(kusto_v20250214.ClustersAttachedDatabaseConfiguration)})
 	result = append(result, &registration.StorageType{
 		Obj: new(kusto_v20250214.ClustersDatabasesScript),
@@ -7286,6 +7402,28 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(compute_v20260401s.VirtualMachinesDiagnosticRunCommand)})
 	result = append(result, &registration.KnownType{Obj: new(confidentialledger_v20260223.Ledger)})
 	result = append(result, &registration.KnownType{Obj: new(confidentialledger_v20260223s.Ledger)})
+	result = append(
+		result,
+		&registration.KnownType{Obj: new(connectedvmwarevsphere_v20231201.Cluster)},
+		&registration.KnownType{Obj: new(connectedvmwarevsphere_v20231201.Datastore)},
+		&registration.KnownType{Obj: new(connectedvmwarevsphere_v20231201.Host)},
+		&registration.KnownType{Obj: new(connectedvmwarevsphere_v20231201.ResourcePool)},
+		&registration.KnownType{Obj: new(connectedvmwarevsphere_v20231201.VCenter)},
+		&registration.KnownType{Obj: new(connectedvmwarevsphere_v20231201.VirtualMachineInstance)},
+		&registration.KnownType{Obj: new(connectedvmwarevsphere_v20231201.VirtualMachineInstancesGuestAgent)},
+		&registration.KnownType{Obj: new(connectedvmwarevsphere_v20231201.VirtualMachineTemplate)},
+		&registration.KnownType{Obj: new(connectedvmwarevsphere_v20231201.VirtualNetwork)})
+	result = append(
+		result,
+		&registration.KnownType{Obj: new(connectedvmwarevsphere_v20231201s.Cluster)},
+		&registration.KnownType{Obj: new(connectedvmwarevsphere_v20231201s.Datastore)},
+		&registration.KnownType{Obj: new(connectedvmwarevsphere_v20231201s.Host)},
+		&registration.KnownType{Obj: new(connectedvmwarevsphere_v20231201s.ResourcePool)},
+		&registration.KnownType{Obj: new(connectedvmwarevsphere_v20231201s.VCenter)},
+		&registration.KnownType{Obj: new(connectedvmwarevsphere_v20231201s.VirtualMachineInstance)},
+		&registration.KnownType{Obj: new(connectedvmwarevsphere_v20231201s.VirtualMachineInstancesGuestAgent)},
+		&registration.KnownType{Obj: new(connectedvmwarevsphere_v20231201s.VirtualMachineTemplate)},
+		&registration.KnownType{Obj: new(connectedvmwarevsphere_v20231201s.VirtualNetwork)})
 	result = append(result, &registration.KnownType{Obj: new(consumption_v20260601.Budget)})
 	result = append(result, &registration.KnownType{Obj: new(consumption_v20260601s.Budget)})
 	result = append(
@@ -7998,6 +8136,18 @@ func getKnownTypes() []*registration.KnownType {
 	result = append(result, &registration.KnownType{Obj: new(kubernetesconfiguration_v20230501s.SourceControlConfiguration)})
 	result = append(result, &registration.KnownType{Obj: new(kubernetesconfiguration_v20241101p.PrivateLinkScope)}, &registration.KnownType{Obj: new(kubernetesconfiguration_v20241101p.PrivateLinkScopesPrivateEndpointConnection)})
 	result = append(result, &registration.KnownType{Obj: new(kubernetesconfiguration_v20241101ps.PrivateLinkScope)}, &registration.KnownType{Obj: new(kubernetesconfiguration_v20241101ps.PrivateLinkScopesPrivateEndpointConnection)})
+	result = append(
+		result,
+		&registration.KnownType{Obj: new(kubernetesruntime_v20240301.BgpPeer)},
+		&registration.KnownType{Obj: new(kubernetesruntime_v20240301.LoadBalancer)},
+		&registration.KnownType{Obj: new(kubernetesruntime_v20240301.Service)},
+		&registration.KnownType{Obj: new(kubernetesruntime_v20240301.StorageClass)})
+	result = append(
+		result,
+		&registration.KnownType{Obj: new(kubernetesruntime_v20240301s.BgpPeer)},
+		&registration.KnownType{Obj: new(kubernetesruntime_v20240301s.LoadBalancer)},
+		&registration.KnownType{Obj: new(kubernetesruntime_v20240301s.Service)},
+		&registration.KnownType{Obj: new(kubernetesruntime_v20240301s.StorageClass)})
 	result = append(
 		result,
 		&registration.KnownType{Obj: new(kusto_v20250214.ClustersAttachedDatabaseConfiguration)},
@@ -9251,6 +9401,8 @@ func createScheme() *runtime.Scheme {
 	_ = compute_v20260401s.AddToScheme(scheme)
 	_ = confidentialledger_v20260223.AddToScheme(scheme)
 	_ = confidentialledger_v20260223s.AddToScheme(scheme)
+	_ = connectedvmwarevsphere_v20231201.AddToScheme(scheme)
+	_ = connectedvmwarevsphere_v20231201s.AddToScheme(scheme)
 	_ = consumption_v20260601.AddToScheme(scheme)
 	_ = consumption_v20260601s.AddToScheme(scheme)
 	_ = containerinstance_v20260701.AddToScheme(scheme)
@@ -9371,6 +9523,8 @@ func createScheme() *runtime.Scheme {
 	_ = kubernetesconfiguration_v20230501s.AddToScheme(scheme)
 	_ = kubernetesconfiguration_v20241101p.AddToScheme(scheme)
 	_ = kubernetesconfiguration_v20241101ps.AddToScheme(scheme)
+	_ = kubernetesruntime_v20240301.AddToScheme(scheme)
+	_ = kubernetesruntime_v20240301s.AddToScheme(scheme)
 	_ = kusto_v20250214.AddToScheme(scheme)
 	_ = kusto_v20250214s.AddToScheme(scheme)
 	_ = loadtestservice_v20221201.AddToScheme(scheme)
@@ -9799,6 +9953,15 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &compute_customizations.VirtualMachinesDiagnosticRunCommandExtension{})
 	result = append(result, &compute_customizations.VirtualMachinesRunCommandExtension{})
 	result = append(result, &confidentialledger_customizations.LedgerExtension{})
+	result = append(result, &connectedvmwarevsphere_customizations.ClusterExtension{})
+	result = append(result, &connectedvmwarevsphere_customizations.DatastoreExtension{})
+	result = append(result, &connectedvmwarevsphere_customizations.HostExtension{})
+	result = append(result, &connectedvmwarevsphere_customizations.ResourcePoolExtension{})
+	result = append(result, &connectedvmwarevsphere_customizations.VCenterExtension{})
+	result = append(result, &connectedvmwarevsphere_customizations.VirtualMachineInstanceExtension{})
+	result = append(result, &connectedvmwarevsphere_customizations.VirtualMachineInstancesGuestAgentExtension{})
+	result = append(result, &connectedvmwarevsphere_customizations.VirtualMachineTemplateExtension{})
+	result = append(result, &connectedvmwarevsphere_customizations.VirtualNetworkExtension{})
 	result = append(result, &consumption_customizations.BudgetExtension{})
 	result = append(result, &containerinstance_customizations.ContainerGroupProfileExtension{})
 	result = append(result, &containerinstance_customizations.NGroupExtension{})
@@ -10097,6 +10260,10 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &kubernetesconfiguration_customizations.PrivateLinkScopeExtension{})
 	result = append(result, &kubernetesconfiguration_customizations.PrivateLinkScopesPrivateEndpointConnectionExtension{})
 	result = append(result, &kubernetesconfiguration_customizations.SourceControlConfigurationExtension{})
+	result = append(result, &kubernetesruntime_customizations.BgpPeerExtension{})
+	result = append(result, &kubernetesruntime_customizations.LoadBalancerExtension{})
+	result = append(result, &kubernetesruntime_customizations.ServiceExtension{})
+	result = append(result, &kubernetesruntime_customizations.StorageClassExtension{})
 	result = append(result, &kusto_customizations.ClustersAttachedDatabaseConfigurationExtension{})
 	result = append(result, &kusto_customizations.ClustersDatabasesScriptExtension{})
 	result = append(result, &kusto_customizations.ClustersManagedPrivateEndpointExtension{})
@@ -12904,6 +13071,117 @@ func indexComputeVirtualMachinesRunCommandRunAsPasswordFromSecret(rawObj client.
 		return nil
 	}
 	return obj.Spec.RunAsPasswordFromSecret.Index()
+}
+
+// indexConnectedvmwarevsphereVCenterPassword an index function for connectedvmwarevsphere_v20231201.VCenter .spec.credentials.password
+func indexConnectedvmwarevsphereVCenterPassword(rawObj client.Object) []string {
+	obj, ok := rawObj.(*connectedvmwarevsphere_v20231201.VCenter)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Credentials == nil {
+		return nil
+	}
+	if obj.Spec.Credentials.Password == nil {
+		return nil
+	}
+	return obj.Spec.Credentials.Password.Index()
+}
+
+// indexConnectedvmwarevsphereVirtualMachineInstanceAdminPassword an index function for connectedvmwarevsphere_v20231201.VirtualMachineInstance .spec.osProfile.adminPassword
+func indexConnectedvmwarevsphereVirtualMachineInstanceAdminPassword(rawObj client.Object) []string {
+	obj, ok := rawObj.(*connectedvmwarevsphere_v20231201.VirtualMachineInstance)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.OsProfile == nil {
+		return nil
+	}
+	if obj.Spec.OsProfile.AdminPassword == nil {
+		return nil
+	}
+	return obj.Spec.OsProfile.AdminPassword.Index()
+}
+
+// indexConnectedvmwarevsphereVirtualMachineInstanceDomainUserPassword an index function for connectedvmwarevsphere_v20231201.VirtualMachineInstance .spec.osProfile.windowsConfiguration.domainUserPassword
+func indexConnectedvmwarevsphereVirtualMachineInstanceDomainUserPassword(rawObj client.Object) []string {
+	obj, ok := rawObj.(*connectedvmwarevsphere_v20231201.VirtualMachineInstance)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.OsProfile == nil {
+		return nil
+	}
+	if obj.Spec.OsProfile.WindowsConfiguration == nil {
+		return nil
+	}
+	if obj.Spec.OsProfile.WindowsConfiguration.DomainUserPassword == nil {
+		return nil
+	}
+	return obj.Spec.OsProfile.WindowsConfiguration.DomainUserPassword.Index()
+}
+
+// indexConnectedvmwarevsphereVirtualMachineInstanceProductId an index function for connectedvmwarevsphere_v20231201.VirtualMachineInstance .spec.osProfile.windowsConfiguration.productId
+func indexConnectedvmwarevsphereVirtualMachineInstanceProductId(rawObj client.Object) []string {
+	obj, ok := rawObj.(*connectedvmwarevsphere_v20231201.VirtualMachineInstance)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.OsProfile == nil {
+		return nil
+	}
+	if obj.Spec.OsProfile.WindowsConfiguration == nil {
+		return nil
+	}
+	if obj.Spec.OsProfile.WindowsConfiguration.ProductId == nil {
+		return nil
+	}
+	return obj.Spec.OsProfile.WindowsConfiguration.ProductId.Index()
+}
+
+// indexConnectedvmwarevsphereVirtualMachineInstancesGuestAgentHttpsProxyFromSecret an index function for connectedvmwarevsphere_v20231201.VirtualMachineInstancesGuestAgent .spec.httpProxyConfig.httpsProxyFromSecret
+func indexConnectedvmwarevsphereVirtualMachineInstancesGuestAgentHttpsProxyFromSecret(rawObj client.Object) []string {
+	obj, ok := rawObj.(*connectedvmwarevsphere_v20231201.VirtualMachineInstancesGuestAgent)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.HttpProxyConfig == nil {
+		return nil
+	}
+	if obj.Spec.HttpProxyConfig.HttpsProxyFromSecret == nil {
+		return nil
+	}
+	return obj.Spec.HttpProxyConfig.HttpsProxyFromSecret.Index()
+}
+
+// indexConnectedvmwarevsphereVirtualMachineInstancesGuestAgentPassword an index function for connectedvmwarevsphere_v20231201.VirtualMachineInstancesGuestAgent .spec.credentials.password
+func indexConnectedvmwarevsphereVirtualMachineInstancesGuestAgentPassword(rawObj client.Object) []string {
+	obj, ok := rawObj.(*connectedvmwarevsphere_v20231201.VirtualMachineInstancesGuestAgent)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Credentials == nil {
+		return nil
+	}
+	if obj.Spec.Credentials.Password == nil {
+		return nil
+	}
+	return obj.Spec.Credentials.Password.Index()
+}
+
+// indexConnectedvmwarevsphereVirtualMachineInstancesGuestAgentPrivateKey an index function for connectedvmwarevsphere_v20231201.VirtualMachineInstancesGuestAgent .spec.credentials.privateKey
+func indexConnectedvmwarevsphereVirtualMachineInstancesGuestAgentPrivateKey(rawObj client.Object) []string {
+	obj, ok := rawObj.(*connectedvmwarevsphere_v20231201.VirtualMachineInstancesGuestAgent)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Credentials == nil {
+		return nil
+	}
+	if obj.Spec.Credentials.PrivateKey == nil {
+		return nil
+	}
+	return obj.Spec.Credentials.PrivateKey.Index()
 }
 
 // indexContainerinstanceContainerGroupProfileContainersSecureValue an index function for containerinstance_v20260701.ContainerGroupProfile .spec.containers.environmentVariables.secureValue
@@ -15971,6 +16249,42 @@ func indexKubernetesconfigurationSourceControlConfigurationConfigurationProtecte
 		return nil
 	}
 	return obj.Spec.ConfigurationProtectedSettings.Index()
+}
+
+// indexKubernetesruntimeStorageClassAzureStorageAccountKey an index function for kubernetesruntime_v20240301.StorageClass .spec.typeProperties.blob.azureStorageAccountKey
+func indexKubernetesruntimeStorageClassAzureStorageAccountKey(rawObj client.Object) []string {
+	obj, ok := rawObj.(*kubernetesruntime_v20240301.StorageClass)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.TypeProperties == nil {
+		return nil
+	}
+	if obj.Spec.TypeProperties.Blob == nil {
+		return nil
+	}
+	if obj.Spec.TypeProperties.Blob.AzureStorageAccountKey == nil {
+		return nil
+	}
+	return obj.Spec.TypeProperties.Blob.AzureStorageAccountKey.Index()
+}
+
+// indexKubernetesruntimeStorageClassPassword an index function for kubernetesruntime_v20240301.StorageClass .spec.typeProperties.smb.password
+func indexKubernetesruntimeStorageClassPassword(rawObj client.Object) []string {
+	obj, ok := rawObj.(*kubernetesruntime_v20240301.StorageClass)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.TypeProperties == nil {
+		return nil
+	}
+	if obj.Spec.TypeProperties.SMB == nil {
+		return nil
+	}
+	if obj.Spec.TypeProperties.SMB.Password == nil {
+		return nil
+	}
+	return obj.Spec.TypeProperties.SMB.Password.Index()
 }
 
 // indexKustoClustersDatabasesScriptScriptContent an index function for kusto_v20250214.ClustersDatabasesScript .spec.scriptContent
