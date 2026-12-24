@@ -1,0 +1,768 @@
+---
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  annotations:
+    controller-gen.kubebuilder.io/version: v0.19.0
+  name: hostpools.desktopvirtualization.azure.hfl.dev
+spec:
+  group: desktopvirtualization.azure.hfl.dev
+  names:
+    categories:
+    - azure
+    - desktopvirtualization
+    kind: HostPool
+    listKind: HostPoolList
+    plural: hostpools
+    singular: hostpool
+  scope: Namespaced
+  versions:
+  - additionalPrinterColumns:
+    - jsonPath: .status.conditions[?(@.type=='Ready')].status
+      name: Ready
+      type: string
+    - jsonPath: .status.conditions[?(@.type=='Ready')].severity
+      name: Severity
+      type: string
+    - jsonPath: .status.conditions[?(@.type=='Ready')].reason
+      name: Reason
+      type: string
+    - jsonPath: .status.conditions[?(@.type=='Ready')].message
+      name: Message
+      type: string
+    name: v20251010
+    schema:
+      openAPIV3Schema:
+        description: |-
+          Generator information:
+          - Generated from: /desktopvirtualization/resource-manager/Microsoft.DesktopVirtualization/DesktopVirtualization/stable/2025-10-10/desktopvirtualization.json
+          - ARM URI: /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DesktopVirtualization/hostPools/{hostPoolName}
+        properties:
+          apiVersion:
+            description: |-
+              APIVersion defines the versioned schema of this representation of an object.
+              Servers should convert recognized schemas to the latest internal value, and
+              may reject unrecognized values.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
+            type: string
+          kind:
+            description: |-
+              Kind is a string value representing the REST resource this object represents.
+              Servers may infer this from the endpoint the client submits requests to.
+              Cannot be updated.
+              In CamelCase.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
+            type: string
+          metadata:
+            type: object
+          spec:
+            properties:
+              agentUpdate:
+                description: 'AgentUpdate: The session host configuration for updating
+                  agent, monitoring agent, and stack component.'
+                properties:
+                  maintenanceWindowTimeZone:
+                    description: |-
+                      MaintenanceWindowTimeZone: Time zone for maintenance as defined in
+                      https://docs.microsoft.com/en-us/dotnet/api/system.timezoneinfo.findsystemtimezonebyid?view=net-5.0. Must be set if
+                      useLocalTime is true.
+                    type: string
+                  maintenanceWindows:
+                    description: 'MaintenanceWindows: List of maintenance windows.
+                      Maintenance windows are 2 hours long.'
+                    items:
+                      description: Maintenance window starting hour and day of week.
+                      properties:
+                        dayOfWeek:
+                          description: 'DayOfWeek: Day of the week.'
+                          enum:
+                          - Friday
+                          - Monday
+                          - Saturday
+                          - Sunday
+                          - Thursday
+                          - Tuesday
+                          - Wednesday
+                          type: string
+                        hour:
+                          description: 'Hour: The update start hour of the day. (0
+                            - 23)'
+                          type: integer
+                      type: object
+                    type: array
+                  type:
+                    description: 'Type: The type of maintenance for session host components.'
+                    enum:
+                    - Default
+                    - Scheduled
+                    type: string
+                  useSessionHostLocalTime:
+                    description: 'UseSessionHostLocalTime: Whether to use localTime
+                      of the virtual machine.'
+                    type: boolean
+                type: object
+              azureName:
+                description: |-
+                  AzureName: The name of the resource in Azure. This is often the same as the name of the resource in Kubernetes but it
+                  doesn't have to be.
+                maxLength: 64
+                minLength: 3
+                pattern: ^[A-Za-z0-9@.\-_ ]*$
+                type: string
+              customRdpProperty:
+                description: 'CustomRdpProperty: Custom rdp property of HostPool.'
+                type: string
+              description:
+                description: 'Description: Description of HostPool.'
+                type: string
+              friendlyName:
+                description: 'FriendlyName: Friendly name of HostPool.'
+                type: string
+              hostPoolType:
+                description: 'HostPoolType: HostPool type for desktop.'
+                enum:
+                - BYODesktop
+                - Personal
+                - Pooled
+                type: string
+              identity:
+                description: 'Identity: The managed service identities assigned to
+                  this resource.'
+                properties:
+                  type:
+                    description: 'Type: Type of managed service identity (either system
+                      assigned, or none).'
+                    enum:
+                    - None
+                    - SystemAssigned
+                    type: string
+                required:
+                - type
+                type: object
+              kind:
+                description: |-
+                  Kind: Metadata used by portal/tooling/etc to render different UX experiences for resources of the same type; e.g.
+                  ApiApps are a kind of Microsoft.Web/sites type.  If supported, the resource provider must validate and persist this
+                  value.
+                pattern: ^[-\w\._,\(\)]+$
+                type: string
+              loadBalancerType:
+                description: 'LoadBalancerType: The type of the load balancer.'
+                enum:
+                - BreadthFirst
+                - DepthFirst
+                - MultiplePersistent
+                - Persistent
+                type: string
+              location:
+                description: 'Location: The geo-location where the resource lives'
+                type: string
+              managedBy:
+                description: |-
+                  ManagedBy: The fully qualified resource ID of the resource that manages this resource. Indicates if this resource is
+                  managed by another Azure resource. If this is present, complete mode deployment will not delete the resource if it is
+                  removed from the template since it is managed by another resource.
+                type: string
+              maxSessionLimit:
+                description: 'MaxSessionLimit: The max session limit of HostPool.'
+                type: integer
+              operatorSpec:
+                description: |-
+                  OperatorSpec: The specification for configuring operator behavior. This field is interpreted by the operator and not
+                  passed directly to Azure
+                properties:
+                  configMapExpressions:
+                    description: 'ConfigMapExpressions: configures where to place
+                      operator written dynamic ConfigMaps (created with CEL expressions).'
+                    items:
+                      description: |-
+                        DestinationExpression is a CEL expression and a destination to store the result in. The destination may
+                        be a secret or a configmap. The value of the expression is stored at the specified location in
+                        the destination.
+                      properties:
+                        annotations:
+                          additionalProperties:
+                            type: string
+                          description: Annotations is an optional set of annotations
+                            to apply to the destination resource.
+                          type: object
+                        key:
+                          description: |-
+                            Key is the key in the ConfigMap or Secret being written to. If the CEL expression in Value returns a string
+                            this is required to identify what key to write to. If the CEL expression in Value returns a map[string]string
+                            Key must not be set, instead the keys written will be determined dynamically based on the keys of the resulting
+                            map[string]string.
+                          type: string
+                        labels:
+                          additionalProperties:
+                            type: string
+                          description: Labels is an optional set of labels to apply
+                            to the destination resource.
+                          type: object
+                        name:
+                          description: |-
+                            Name is the name of the Kubernetes configmap or secret to write to.
+                            The configmap or secret will be created in the same namespace as the resource.
+                          type: string
+                        value:
+                          description: |-
+                            Value is a CEL expression. The CEL expression may return a string or a map[string]string. For more information
+                            on CEL in ASO see https://azure.github.io/azure-service-operator/guide/expressions/
+                          type: string
+                      required:
+                      - name
+                      - value
+                      type: object
+                    type: array
+                  secretExpressions:
+                    description: 'SecretExpressions: configures where to place operator
+                      written dynamic secrets (created with CEL expressions).'
+                    items:
+                      description: |-
+                        DestinationExpression is a CEL expression and a destination to store the result in. The destination may
+                        be a secret or a configmap. The value of the expression is stored at the specified location in
+                        the destination.
+                      properties:
+                        annotations:
+                          additionalProperties:
+                            type: string
+                          description: Annotations is an optional set of annotations
+                            to apply to the destination resource.
+                          type: object
+                        key:
+                          description: |-
+                            Key is the key in the ConfigMap or Secret being written to. If the CEL expression in Value returns a string
+                            this is required to identify what key to write to. If the CEL expression in Value returns a map[string]string
+                            Key must not be set, instead the keys written will be determined dynamically based on the keys of the resulting
+                            map[string]string.
+                          type: string
+                        labels:
+                          additionalProperties:
+                            type: string
+                          description: Labels is an optional set of labels to apply
+                            to the destination resource.
+                          type: object
+                        name:
+                          description: |-
+                            Name is the name of the Kubernetes configmap or secret to write to.
+                            The configmap or secret will be created in the same namespace as the resource.
+                          type: string
+                        value:
+                          description: |-
+                            Value is a CEL expression. The CEL expression may return a string or a map[string]string. For more information
+                            on CEL in ASO see https://azure.github.io/azure-service-operator/guide/expressions/
+                          type: string
+                      required:
+                      - name
+                      - value
+                      type: object
+                    type: array
+                type: object
+              owner:
+                description: |-
+                  Owner: The owner of the resource. The owner controls where the resource goes when it is deployed. The owner also
+                  controls the resources lifecycle. When the owner is deleted the resource will also be deleted. Owner is expected to be a
+                  reference to a resources.azure.com/ResourceGroup resource
+                properties:
+                  armId:
+                    pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                    type: string
+                  name:
+                    description: This is the name of the Kubernetes resource to reference.
+                    type: string
+                type: object
+                x-kubernetes-validations:
+                - message: set exactly one of name and armId
+                  rule: has(self.name) != has(self.armId)
+              personalDesktopAssignmentType:
+                description: 'PersonalDesktopAssignmentType: PersonalDesktopAssignment
+                  type for HostPool.'
+                enum:
+                - Automatic
+                - Direct
+                type: string
+              plan:
+                description: 'Plan: Plan for the resource.'
+                properties:
+                  name:
+                    description: 'Name: A user defined name of the 3rd Party Artifact
+                      that is being procured.'
+                    type: string
+                  product:
+                    description: |-
+                      Product: The 3rd Party artifact that is being procured. E.g. NewRelic. Product maps to the OfferID specified for the
+                      artifact at the time of Data Market onboarding.
+                    type: string
+                  promotionCode:
+                    description: 'PromotionCode: A publisher provided promotion code
+                      as provisioned in Data Market for the said product/artifact.'
+                    type: string
+                  publisher:
+                    description: 'Publisher: The publisher of the 3rd Party Artifact
+                      that is being bought. E.g. NewRelic'
+                    type: string
+                  version:
+                    description: 'Version: The version of the desired product/artifact.'
+                    type: string
+                required:
+                - name
+                - product
+                - publisher
+                type: object
+              preferredAppGroupType:
+                description: 'PreferredAppGroupType: The type of preferred application
+                  group type, default to Desktop Application Group'
+                enum:
+                - Desktop
+                - None
+                - RailApplications
+                type: string
+              publicNetworkAccess:
+                description: |-
+                  PublicNetworkAccess: Enabled allows this resource to be accessed from both public and private networks, Disabled allows
+                  this resource to only be accessed via private endpoints
+                enum:
+                - Disabled
+                - Enabled
+                - EnabledForClientsOnly
+                - EnabledForSessionHostsOnly
+                type: string
+              registrationInfo:
+                description: 'RegistrationInfo: The registration info of HostPool.'
+                properties:
+                  expirationTime:
+                    description: 'ExpirationTime: Expiration time of registration
+                      token.'
+                    type: string
+                  registrationTokenOperation:
+                    description: 'RegistrationTokenOperation: The type of resetting
+                      the token.'
+                    enum:
+                    - Delete
+                    - None
+                    - Update
+                    type: string
+                type: object
+              ring:
+                description: 'Ring: The ring number of HostPool.'
+                type: integer
+              sku:
+                description: 'Sku: The resource model definition representing SKU'
+                properties:
+                  capacity:
+                    description: |-
+                      Capacity: If the SKU supports scale out/in then the capacity integer should be included. If scale out/in is not possible
+                      for the resource this may be omitted.
+                    type: integer
+                  family:
+                    description: 'Family: If the service has different generations
+                      of hardware, for the same SKU, then that can be captured here.'
+                    type: string
+                  name:
+                    description: 'Name: The name of the SKU. E.g. P3. It is typically
+                      a letter+number code'
+                    type: string
+                  size:
+                    description: |-
+                      Size: The SKU size. When the name field is the combination of tier and some other value, this would be the standalone
+                      code.
+                    type: string
+                  tier:
+                    description: |-
+                      Tier: This field is required to be implemented by the Resource Provider if the service has more than one tier, but is
+                      not  required on a PUT.
+                    enum:
+                    - Basic
+                    - Free
+                    - Premium
+                    - Standard
+                    type: string
+                required:
+                - name
+                type: object
+              ssoClientId:
+                description: 'SsoClientId: ClientId for the registered Relying Party
+                  used to issue WVD SSO certificates.'
+                type: string
+              ssoClientSecretKeyVaultPath:
+                description: 'SsoClientSecretKeyVaultPath: Path to Azure KeyVault
+                  storing the secret used for communication to ADFS.'
+                type: string
+              ssoSecretType:
+                description: 'SsoSecretType: The type of single sign on Secret Type.'
+                enum:
+                - Certificate
+                - CertificateInKeyVault
+                - SharedKey
+                - SharedKeyInKeyVault
+                type: string
+              ssoadfsAuthority:
+                description: 'SsoadfsAuthority: URL to customer ADFS server for signing
+                  WVD SSO certificates.'
+                type: string
+              startVMOnConnect:
+                description: 'StartVMOnConnect: The flag to turn on/off StartVMOnConnect
+                  feature.'
+                type: boolean
+              tags:
+                additionalProperties:
+                  type: string
+                description: 'Tags: Resource tags.'
+                type: object
+              validationEnvironment:
+                description: 'ValidationEnvironment: Is validation environment.'
+                type: boolean
+              vmTemplate:
+                description: 'VmTemplate: VM template for sessionhosts configuration
+                  within hostpool.'
+                type: string
+            required:
+            - hostPoolType
+            - loadBalancerType
+            - location
+            - owner
+            - preferredAppGroupType
+            type: object
+          status:
+            description: Represents a HostPool definition.
+            properties:
+              agentUpdate:
+                description: 'AgentUpdate: The session host configuration for updating
+                  agent, monitoring agent, and stack component.'
+                properties:
+                  maintenanceWindowTimeZone:
+                    description: |-
+                      MaintenanceWindowTimeZone: Time zone for maintenance as defined in
+                      https://docs.microsoft.com/en-us/dotnet/api/system.timezoneinfo.findsystemtimezonebyid?view=net-5.0. Must be set if
+                      useLocalTime is true.
+                    type: string
+                  maintenanceWindows:
+                    description: 'MaintenanceWindows: List of maintenance windows.
+                      Maintenance windows are 2 hours long.'
+                    items:
+                      description: Maintenance window starting hour and day of week.
+                      properties:
+                        dayOfWeek:
+                          description: 'DayOfWeek: Day of the week.'
+                          type: string
+                        hour:
+                          description: 'Hour: The update start hour of the day. (0
+                            - 23)'
+                          type: integer
+                      type: object
+                    type: array
+                  type:
+                    description: 'Type: The type of maintenance for session host components.'
+                    type: string
+                  useSessionHostLocalTime:
+                    description: 'UseSessionHostLocalTime: Whether to use localTime
+                      of the virtual machine.'
+                    type: boolean
+                type: object
+              appAttachPackageReferences:
+                description: 'AppAttachPackageReferences: List of App Attach Package
+                  links.'
+                items:
+                  type: string
+                type: array
+              applicationGroupReferences:
+                description: 'ApplicationGroupReferences: List of applicationGroup
+                  links.'
+                items:
+                  type: string
+                type: array
+              cloudPcResource:
+                description: 'CloudPcResource: Is cloud pc resource.'
+                type: boolean
+              conditions:
+                description: 'Conditions: The observed state of the resource'
+                items:
+                  description: Condition defines an extension to status (an observation)
+                    of a resource
+                  properties:
+                    lastTransitionTime:
+                      description: LastTransitionTime is the last time the condition
+                        transitioned from one status to another.
+                      format: date-time
+                      type: string
+                    message:
+                      description: Message is a human readable message indicating
+                        details about the transition. This field may be empty.
+                      type: string
+                    observedGeneration:
+                      description: |-
+                        ObservedGeneration is the .metadata.generation that the condition was set based upon. For instance, if
+                        .metadata.generation is currently 12, but the .status.condition[x].observedGeneration is 9, the condition is out of date
+                        with respect to the current state of the instance.
+                      format: int64
+                      type: integer
+                    reason:
+                      description: |-
+                        Reason for the condition's last transition.
+                        Reasons are upper CamelCase (PascalCase) with no spaces. A reason is always provided, this field will not be empty.
+                      type: string
+                    severity:
+                      description: |-
+                        Severity with which to treat failures of this type of condition.
+                        For conditions which have positive polarity (Status == True is their normal/healthy state), this will be omitted when Status == True
+                        For conditions which have negative polarity (Status == False is their normal/healthy state), this will be omitted when Status == False.
+                        This is omitted in all cases when Status == Unknown
+                      type: string
+                    status:
+                      description: Status of the condition, one of True, False, or
+                        Unknown.
+                      type: string
+                    type:
+                      description: Type of condition.
+                      type: string
+                  required:
+                  - lastTransitionTime
+                  - reason
+                  - status
+                  - type
+                  type: object
+                type: array
+              customRdpProperty:
+                description: 'CustomRdpProperty: Custom rdp property of HostPool.'
+                type: string
+              description:
+                description: 'Description: Description of HostPool.'
+                type: string
+              etag:
+                description: |-
+                  Etag: The etag field is *not* required. If it is provided in the response body, it must also be provided as a header per
+                  the normal etag convention.  Entity tags are used for comparing two or more entities from the same requested resource.
+                  HTTP/1.1 uses entity tags in the etag (section 14.19), If-Match (section 14.24), If-None-Match (section 14.26), and
+                  If-Range (section 14.27) header fields.
+                type: string
+              friendlyName:
+                description: 'FriendlyName: Friendly name of HostPool.'
+                type: string
+              hostPoolType:
+                description: 'HostPoolType: HostPool type for desktop.'
+                type: string
+              id:
+                description: |-
+                  Id: Fully qualified resource ID for the resource. E.g.
+                  "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}"
+                type: string
+              identity:
+                description: 'Identity: The managed service identities assigned to
+                  this resource.'
+                properties:
+                  principalId:
+                    description: |-
+                      PrincipalId: The service principal ID of the system assigned identity. This property will only be provided for a system
+                      assigned identity.
+                    type: string
+                  tenantId:
+                    description: |-
+                      TenantId: The tenant ID of the system assigned identity. This property will only be provided for a system assigned
+                      identity.
+                    type: string
+                  type:
+                    description: 'Type: Type of managed service identity (either system
+                      assigned, or none).'
+                    type: string
+                type: object
+              kind:
+                description: |-
+                  Kind: Metadata used by portal/tooling/etc to render different UX experiences for resources of the same type; e.g.
+                  ApiApps are a kind of Microsoft.Web/sites type.  If supported, the resource provider must validate and persist this
+                  value.
+                type: string
+              loadBalancerType:
+                description: 'LoadBalancerType: The type of the load balancer.'
+                type: string
+              location:
+                description: 'Location: The geo-location where the resource lives'
+                type: string
+              managedBy:
+                description: |-
+                  ManagedBy: The fully qualified resource ID of the resource that manages this resource. Indicates if this resource is
+                  managed by another Azure resource. If this is present, complete mode deployment will not delete the resource if it is
+                  removed from the template since it is managed by another resource.
+                type: string
+              maxSessionLimit:
+                description: 'MaxSessionLimit: The max session limit of HostPool.'
+                type: integer
+              name:
+                description: 'Name: The name of the resource'
+                type: string
+              objectId:
+                description: 'ObjectId: ObjectId of HostPool. (internal use)'
+                type: string
+              personalDesktopAssignmentType:
+                description: 'PersonalDesktopAssignmentType: PersonalDesktopAssignment
+                  type for HostPool.'
+                type: string
+              plan:
+                description: 'Plan: Plan for the resource.'
+                properties:
+                  name:
+                    description: 'Name: A user defined name of the 3rd Party Artifact
+                      that is being procured.'
+                    type: string
+                  product:
+                    description: |-
+                      Product: The 3rd Party artifact that is being procured. E.g. NewRelic. Product maps to the OfferID specified for the
+                      artifact at the time of Data Market onboarding.
+                    type: string
+                  promotionCode:
+                    description: 'PromotionCode: A publisher provided promotion code
+                      as provisioned in Data Market for the said product/artifact.'
+                    type: string
+                  publisher:
+                    description: 'Publisher: The publisher of the 3rd Party Artifact
+                      that is being bought. E.g. NewRelic'
+                    type: string
+                  version:
+                    description: 'Version: The version of the desired product/artifact.'
+                    type: string
+                type: object
+              preferredAppGroupType:
+                description: 'PreferredAppGroupType: The type of preferred application
+                  group type, default to Desktop Application Group'
+                type: string
+              privateEndpointConnections:
+                description: 'PrivateEndpointConnections: List of private endpoint
+                  connection associated with the specified resource'
+                items:
+                  description: The private endpoint connection resource.
+                  properties:
+                    id:
+                      description: |-
+                        Id: Fully qualified resource ID for the resource. E.g.
+                        "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}"
+                      type: string
+                  type: object
+                type: array
+              publicNetworkAccess:
+                description: |-
+                  PublicNetworkAccess: Enabled allows this resource to be accessed from both public and private networks, Disabled allows
+                  this resource to only be accessed via private endpoints
+                type: string
+              registrationInfo:
+                description: 'RegistrationInfo: The registration info of HostPool.'
+                properties:
+                  expirationTime:
+                    description: 'ExpirationTime: Expiration time of registration
+                      token.'
+                    type: string
+                  registrationTokenOperation:
+                    description: 'RegistrationTokenOperation: The type of resetting
+                      the token.'
+                    type: string
+                type: object
+              ring:
+                description: 'Ring: The ring number of HostPool.'
+                type: integer
+              sku:
+                description: 'Sku: The resource model definition representing SKU'
+                properties:
+                  capacity:
+                    description: |-
+                      Capacity: If the SKU supports scale out/in then the capacity integer should be included. If scale out/in is not possible
+                      for the resource this may be omitted.
+                    type: integer
+                  family:
+                    description: 'Family: If the service has different generations
+                      of hardware, for the same SKU, then that can be captured here.'
+                    type: string
+                  name:
+                    description: 'Name: The name of the SKU. E.g. P3. It is typically
+                      a letter+number code'
+                    type: string
+                  size:
+                    description: |-
+                      Size: The SKU size. When the name field is the combination of tier and some other value, this would be the standalone
+                      code.
+                    type: string
+                  tier:
+                    description: |-
+                      Tier: This field is required to be implemented by the Resource Provider if the service has more than one tier, but is
+                      not  required on a PUT.
+                    type: string
+                type: object
+              ssoClientId:
+                description: 'SsoClientId: ClientId for the registered Relying Party
+                  used to issue WVD SSO certificates.'
+                type: string
+              ssoClientSecretKeyVaultPath:
+                description: 'SsoClientSecretKeyVaultPath: Path to Azure KeyVault
+                  storing the secret used for communication to ADFS.'
+                type: string
+              ssoSecretType:
+                description: 'SsoSecretType: The type of single sign on Secret Type.'
+                type: string
+              ssoadfsAuthority:
+                description: 'SsoadfsAuthority: URL to customer ADFS server for signing
+                  WVD SSO certificates.'
+                type: string
+              startVMOnConnect:
+                description: 'StartVMOnConnect: The flag to turn on/off StartVMOnConnect
+                  feature.'
+                type: boolean
+              systemData:
+                description: 'SystemData: Azure Resource Manager metadata containing
+                  createdBy and modifiedBy information.'
+                properties:
+                  createdAt:
+                    description: 'CreatedAt: The timestamp of resource creation (UTC).'
+                    type: string
+                  createdBy:
+                    description: 'CreatedBy: The identity that created the resource.'
+                    type: string
+                  createdByType:
+                    description: 'CreatedByType: The type of identity that created
+                      the resource.'
+                    type: string
+                  lastModifiedAt:
+                    description: 'LastModifiedAt: The timestamp of resource last modification
+                      (UTC)'
+                    type: string
+                  lastModifiedBy:
+                    description: 'LastModifiedBy: The identity that last modified
+                      the resource.'
+                    type: string
+                  lastModifiedByType:
+                    description: 'LastModifiedByType: The type of identity that last
+                      modified the resource.'
+                    type: string
+                type: object
+              tags:
+                additionalProperties:
+                  type: string
+                description: 'Tags: Resource tags.'
+                type: object
+              type:
+                description: 'Type: The type of the resource. E.g. "Microsoft.Compute/virtualMachines"
+                  or "Microsoft.Storage/storageAccounts"'
+                type: string
+              validationEnvironment:
+                description: 'ValidationEnvironment: Is validation environment.'
+                type: boolean
+              vmTemplate:
+                description: 'VmTemplate: VM template for sessionhosts configuration
+                  within hostpool.'
+                type: string
+            type: object
+        type: object
+        x-kubernetes-validations:
+        - fieldPath: .spec.owner
+          message: spec.owner cannot be changed or removed; delete the object and
+            create it again
+          reason: FieldValueForbidden
+          rule: '!has(oldSelf.spec) || !has(oldSelf.spec.owner) || (has(self.spec)
+            && has(self.spec.owner) && self.spec.owner == oldSelf.spec.owner)'
+        - fieldPath: .spec.azureName
+          message: spec.azureName cannot be changed or removed once set; delete the
+            object and create it again
+          reason: FieldValueForbidden
+          rule: '!has(oldSelf.spec) || !has(oldSelf.spec.azureName) || size(oldSelf.spec.azureName)
+            == 0 || (has(self.spec) && has(self.spec.azureName) && self.spec.azureName
+            == oldSelf.spec.azureName)'
+    served: true
+    storage: true
+    subresources:
+      status: {}

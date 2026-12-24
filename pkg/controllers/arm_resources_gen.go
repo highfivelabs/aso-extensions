@@ -90,6 +90,9 @@ import (
 	costmanagement_customizations "github.com/highfivelabs/aso-extensions/apis/arm/costmanagement/customizations"
 	costmanagement_v20260601 "github.com/highfivelabs/aso-extensions/apis/arm/costmanagement/v20260601"
 	costmanagement_v20260601s "github.com/highfivelabs/aso-extensions/apis/arm/costmanagement/v20260601/storage"
+	dashboard_customizations "github.com/highfivelabs/aso-extensions/apis/arm/dashboard/customizations"
+	dashboard_v20250801 "github.com/highfivelabs/aso-extensions/apis/arm/dashboard/v20250801"
+	dashboard_v20250801s "github.com/highfivelabs/aso-extensions/apis/arm/dashboard/v20250801/storage"
 	databricks_customizations "github.com/highfivelabs/aso-extensions/apis/arm/databricks/customizations"
 	databricks_v20260101 "github.com/highfivelabs/aso-extensions/apis/arm/databricks/v20260101"
 	databricks_v20260101s "github.com/highfivelabs/aso-extensions/apis/arm/databricks/v20260101/storage"
@@ -107,6 +110,9 @@ import (
 	dbforpostgresql_v20221108s "github.com/highfivelabs/aso-extensions/apis/arm/dbforpostgresql/v20221108/storage"
 	dbforpostgresql_v20250801 "github.com/highfivelabs/aso-extensions/apis/arm/dbforpostgresql/v20250801"
 	dbforpostgresql_v20250801s "github.com/highfivelabs/aso-extensions/apis/arm/dbforpostgresql/v20250801/storage"
+	desktopvirtualization_customizations "github.com/highfivelabs/aso-extensions/apis/arm/desktopvirtualization/customizations"
+	desktopvirtualization_v20251010 "github.com/highfivelabs/aso-extensions/apis/arm/desktopvirtualization/v20251010"
+	desktopvirtualization_v20251010s "github.com/highfivelabs/aso-extensions/apis/arm/desktopvirtualization/v20251010/storage"
 	devices_customizations "github.com/highfivelabs/aso-extensions/apis/arm/devices/customizations"
 	devices_v20230630 "github.com/highfivelabs/aso-extensions/apis/arm/devices/v20230630"
 	devices_v20230630s "github.com/highfivelabs/aso-extensions/apis/arm/devices/v20230630/storage"
@@ -1531,6 +1537,29 @@ func getKnownStorageTypes() []*registration.StorageType {
 	})
 	result = append(result, &registration.StorageType{Obj: new(costmanagement_v20260601.ScheduledAction)})
 	result = append(result, &registration.StorageType{Obj: new(costmanagement_v20260601.Setting)})
+	result = append(result, &registration.StorageType{Obj: new(dashboard_v20250801.Dashboard)})
+	result = append(result, &registration.StorageType{
+		Obj: new(dashboard_v20250801.Grafana),
+		Indexes: []registration.Index{
+			{
+				Key:  ".spec.properties.grafanaConfigurations.smtp.password",
+				Func: indexDashboardGrafanaPassword,
+			},
+		},
+		Watches: []registration.Watch{
+			{
+				Type: &v1.Secret{},
+				MakeEventHandler: watchSecretsFactory(
+					[]string{
+						".spec.properties.grafanaConfigurations.smtp.password",
+					},
+					&dashboard_v20250801.GrafanaList{}),
+			},
+		},
+	})
+	result = append(result, &registration.StorageType{Obj: new(dashboard_v20250801.GrafanaIntegrationFabric)})
+	result = append(result, &registration.StorageType{Obj: new(dashboard_v20250801.GrafanaManagedPrivateEndpoint)})
+	result = append(result, &registration.StorageType{Obj: new(dashboard_v20250801.GrafanaPrivateEndpointConnection)})
 	result = append(result, &registration.StorageType{Obj: new(databricks_v20260101.AccessConnector)})
 	result = append(result, &registration.StorageType{Obj: new(databricks_v20260101.Workspace)})
 	result = append(result, &registration.StorageType{Obj: new(databricks_v20260101.WorkspacesPrivateEndpointConnection)})
@@ -2420,6 +2449,17 @@ func getKnownStorageTypes() []*registration.StorageType {
 		},
 	})
 	result = append(result, &registration.StorageType{Obj: new(dbforpostgresql_v20250801.FlexibleServersPrivateEndpointConnection)})
+	result = append(result, &registration.StorageType{Obj: new(desktopvirtualization_v20251010.AppAttachPackage)})
+	result = append(result, &registration.StorageType{Obj: new(desktopvirtualization_v20251010.ApplicationGroup)})
+	result = append(result, &registration.StorageType{Obj: new(desktopvirtualization_v20251010.ApplicationGroupsApplication)})
+	result = append(result, &registration.StorageType{Obj: new(desktopvirtualization_v20251010.HostPool)})
+	result = append(result, &registration.StorageType{Obj: new(desktopvirtualization_v20251010.HostPoolsMsixPackage)})
+	result = append(result, &registration.StorageType{Obj: new(desktopvirtualization_v20251010.HostPoolsPrivateEndpointConnection)})
+	result = append(result, &registration.StorageType{Obj: new(desktopvirtualization_v20251010.ScalingPlan)})
+	result = append(result, &registration.StorageType{Obj: new(desktopvirtualization_v20251010.ScalingPlansPersonalSchedule)})
+	result = append(result, &registration.StorageType{Obj: new(desktopvirtualization_v20251010.ScalingPlansPooledSchedule)})
+	result = append(result, &registration.StorageType{Obj: new(desktopvirtualization_v20251010.Workspace)})
+	result = append(result, &registration.StorageType{Obj: new(desktopvirtualization_v20251010.WorkspacesPrivateEndpointConnection)})
 	result = append(result, &registration.StorageType{Obj: new(devices_v20230630.IotHubsCertificate)})
 	result = append(result, &registration.StorageType{Obj: new(devices_v20230630.IotHubsPrivateEndpointConnection)})
 	result = append(result, &registration.StorageType{
@@ -5304,6 +5344,20 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(costmanagement_v20260601s.Setting)})
 	result = append(
 		result,
+		&registration.KnownType{Obj: new(dashboard_v20250801.Dashboard)},
+		&registration.KnownType{Obj: new(dashboard_v20250801.Grafana)},
+		&registration.KnownType{Obj: new(dashboard_v20250801.GrafanaIntegrationFabric)},
+		&registration.KnownType{Obj: new(dashboard_v20250801.GrafanaManagedPrivateEndpoint)},
+		&registration.KnownType{Obj: new(dashboard_v20250801.GrafanaPrivateEndpointConnection)})
+	result = append(
+		result,
+		&registration.KnownType{Obj: new(dashboard_v20250801s.Dashboard)},
+		&registration.KnownType{Obj: new(dashboard_v20250801s.Grafana)},
+		&registration.KnownType{Obj: new(dashboard_v20250801s.GrafanaIntegrationFabric)},
+		&registration.KnownType{Obj: new(dashboard_v20250801s.GrafanaManagedPrivateEndpoint)},
+		&registration.KnownType{Obj: new(dashboard_v20250801s.GrafanaPrivateEndpointConnection)})
+	result = append(
+		result,
 		&registration.KnownType{Obj: new(databricks_v20260101.AccessConnector)},
 		&registration.KnownType{Obj: new(databricks_v20260101.Workspace)},
 		&registration.KnownType{Obj: new(databricks_v20260101.WorkspacesPrivateEndpointConnection)},
@@ -5476,6 +5530,32 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(dbforpostgresql_v20221108s.ServerGroupsv2Role)})
 	result = append(result, &registration.KnownType{Obj: new(dbforpostgresql_v20250801.FlexibleServersPrivateEndpointConnection)})
 	result = append(result, &registration.KnownType{Obj: new(dbforpostgresql_v20250801s.FlexibleServersPrivateEndpointConnection)})
+	result = append(
+		result,
+		&registration.KnownType{Obj: new(desktopvirtualization_v20251010.AppAttachPackage)},
+		&registration.KnownType{Obj: new(desktopvirtualization_v20251010.ApplicationGroup)},
+		&registration.KnownType{Obj: new(desktopvirtualization_v20251010.ApplicationGroupsApplication)},
+		&registration.KnownType{Obj: new(desktopvirtualization_v20251010.HostPool)},
+		&registration.KnownType{Obj: new(desktopvirtualization_v20251010.HostPoolsMsixPackage)},
+		&registration.KnownType{Obj: new(desktopvirtualization_v20251010.HostPoolsPrivateEndpointConnection)},
+		&registration.KnownType{Obj: new(desktopvirtualization_v20251010.ScalingPlan)},
+		&registration.KnownType{Obj: new(desktopvirtualization_v20251010.ScalingPlansPersonalSchedule)},
+		&registration.KnownType{Obj: new(desktopvirtualization_v20251010.ScalingPlansPooledSchedule)},
+		&registration.KnownType{Obj: new(desktopvirtualization_v20251010.Workspace)},
+		&registration.KnownType{Obj: new(desktopvirtualization_v20251010.WorkspacesPrivateEndpointConnection)})
+	result = append(
+		result,
+		&registration.KnownType{Obj: new(desktopvirtualization_v20251010s.AppAttachPackage)},
+		&registration.KnownType{Obj: new(desktopvirtualization_v20251010s.ApplicationGroup)},
+		&registration.KnownType{Obj: new(desktopvirtualization_v20251010s.ApplicationGroupsApplication)},
+		&registration.KnownType{Obj: new(desktopvirtualization_v20251010s.HostPool)},
+		&registration.KnownType{Obj: new(desktopvirtualization_v20251010s.HostPoolsMsixPackage)},
+		&registration.KnownType{Obj: new(desktopvirtualization_v20251010s.HostPoolsPrivateEndpointConnection)},
+		&registration.KnownType{Obj: new(desktopvirtualization_v20251010s.ScalingPlan)},
+		&registration.KnownType{Obj: new(desktopvirtualization_v20251010s.ScalingPlansPersonalSchedule)},
+		&registration.KnownType{Obj: new(desktopvirtualization_v20251010s.ScalingPlansPooledSchedule)},
+		&registration.KnownType{Obj: new(desktopvirtualization_v20251010s.Workspace)},
+		&registration.KnownType{Obj: new(desktopvirtualization_v20251010s.WorkspacesPrivateEndpointConnection)})
 	result = append(result, &registration.KnownType{Obj: new(devices_v20230630.IotHubsCertificate)}, &registration.KnownType{Obj: new(devices_v20230630.IotHubsPrivateEndpointConnection)})
 	result = append(result, &registration.KnownType{Obj: new(devices_v20230630s.IotHubsCertificate)}, &registration.KnownType{Obj: new(devices_v20230630s.IotHubsPrivateEndpointConnection)})
 	result = append(
@@ -6697,6 +6777,8 @@ func createScheme() *runtime.Scheme {
 	_ = containerservice_v20260601s.AddToScheme(scheme)
 	_ = costmanagement_v20260601.AddToScheme(scheme)
 	_ = costmanagement_v20260601s.AddToScheme(scheme)
+	_ = dashboard_v20250801.AddToScheme(scheme)
+	_ = dashboard_v20250801s.AddToScheme(scheme)
 	_ = databricks_v20260101.AddToScheme(scheme)
 	_ = databricks_v20260101s.AddToScheme(scheme)
 	_ = datafactory_v20180601.AddToScheme(scheme)
@@ -6709,6 +6791,8 @@ func createScheme() *runtime.Scheme {
 	_ = dbforpostgresql_v20221108s.AddToScheme(scheme)
 	_ = dbforpostgresql_v20250801.AddToScheme(scheme)
 	_ = dbforpostgresql_v20250801s.AddToScheme(scheme)
+	_ = desktopvirtualization_v20251010.AddToScheme(scheme)
+	_ = desktopvirtualization_v20251010s.AddToScheme(scheme)
 	_ = devices_v20230630.AddToScheme(scheme)
 	_ = devices_v20230630s.AddToScheme(scheme)
 	_ = devices_v20261101.AddToScheme(scheme)
@@ -7061,6 +7145,11 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &costmanagement_customizations.ExportExtension{})
 	result = append(result, &costmanagement_customizations.ScheduledActionExtension{})
 	result = append(result, &costmanagement_customizations.SettingExtension{})
+	result = append(result, &dashboard_customizations.DashboardExtension{})
+	result = append(result, &dashboard_customizations.GrafanaExtension{})
+	result = append(result, &dashboard_customizations.GrafanaIntegrationFabricExtension{})
+	result = append(result, &dashboard_customizations.GrafanaManagedPrivateEndpointExtension{})
+	result = append(result, &dashboard_customizations.GrafanaPrivateEndpointConnectionExtension{})
 	result = append(result, &databricks_customizations.AccessConnectorExtension{})
 	result = append(result, &databricks_customizations.WorkspaceExtension{})
 	result = append(result, &databricks_customizations.WorkspacesPrivateEndpointConnectionExtension{})
@@ -7144,6 +7233,17 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &dbforpostgresql_customizations.ServerGroupsv2NodeConfigurationExtension{})
 	result = append(result, &dbforpostgresql_customizations.ServerGroupsv2PrivateEndpointConnectionExtension{})
 	result = append(result, &dbforpostgresql_customizations.ServerGroupsv2RoleExtension{})
+	result = append(result, &desktopvirtualization_customizations.AppAttachPackageExtension{})
+	result = append(result, &desktopvirtualization_customizations.ApplicationGroupExtension{})
+	result = append(result, &desktopvirtualization_customizations.ApplicationGroupsApplicationExtension{})
+	result = append(result, &desktopvirtualization_customizations.HostPoolExtension{})
+	result = append(result, &desktopvirtualization_customizations.HostPoolsMsixPackageExtension{})
+	result = append(result, &desktopvirtualization_customizations.HostPoolsPrivateEndpointConnectionExtension{})
+	result = append(result, &desktopvirtualization_customizations.ScalingPlanExtension{})
+	result = append(result, &desktopvirtualization_customizations.ScalingPlansPersonalScheduleExtension{})
+	result = append(result, &desktopvirtualization_customizations.ScalingPlansPooledScheduleExtension{})
+	result = append(result, &desktopvirtualization_customizations.WorkspaceExtension{})
+	result = append(result, &desktopvirtualization_customizations.WorkspacesPrivateEndpointConnectionExtension{})
 	result = append(result, &devices_customizations.IotHubsCertificateExtension{})
 	result = append(result, &devices_customizations.IotHubsPrivateEndpointConnectionExtension{})
 	result = append(result, &devices_customizations.ProvisioningServiceExtension{})
@@ -9505,6 +9605,27 @@ func indexCostmanagementExportSasToken(rawObj client.Object) []string {
 		return nil
 	}
 	return obj.Spec.DeliveryInfo.Destination.SasToken.Index()
+}
+
+// indexDashboardGrafanaPassword an index function for dashboard_v20250801.Grafana .spec.properties.grafanaConfigurations.smtp.password
+func indexDashboardGrafanaPassword(rawObj client.Object) []string {
+	obj, ok := rawObj.(*dashboard_v20250801.Grafana)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.GrafanaConfigurations == nil {
+		return nil
+	}
+	if obj.Spec.Properties.GrafanaConfigurations.Smtp == nil {
+		return nil
+	}
+	if obj.Spec.Properties.GrafanaConfigurations.Smtp.Password == nil {
+		return nil
+	}
+	return obj.Spec.Properties.GrafanaConfigurations.Smtp.Password.Index()
 }
 
 // indexDatafactoryFactoriesIntegrationRuntimeCatalogAdminPasswordValue an index function for datafactory_v20180601.FactoriesIntegrationRuntime .spec.properties.managed.ssisProperties.catalogInfo.catalogAdminPassword.value

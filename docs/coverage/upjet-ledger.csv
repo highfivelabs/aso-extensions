@@ -183,6 +183,11 @@ costmanagement.azure.hfl.dev/Budget,Microsoft.CostManagement/budgets,conformance
 costmanagement.azure.hfl.dev/Export,Microsoft.CostManagement/exports,conformance,,no Upjet resource,,,,,,,,
 costmanagement.azure.hfl.dev/ScheduledAction,Microsoft.CostManagement/scheduledActions,conformance,,no Upjet resource,,,,,,,,
 costmanagement.azure.hfl.dev/Setting,Microsoft.CostManagement/settings,conformance,,no Upjet resource,,,,,,,,
+dashboard.azure.hfl.dev/Dashboard,Microsoft.Dashboard/dashboards,conformance,,no Upjet resource,,,,,,,,
+dashboard.azure.hfl.dev/Grafana,Microsoft.Dashboard/grafana,conformance,azurerm_dashboard_grafana,true,2,1,0,0,0,1,1,agrees
+dashboard.azure.hfl.dev/GrafanaIntegrationFabric,Microsoft.Dashboard/grafana/integrationFabrics,conformance,,no Upjet resource,,,,,,,,
+dashboard.azure.hfl.dev/GrafanaManagedPrivateEndpoint,Microsoft.Dashboard/grafana/managedPrivateEndpoints,conformance,azurerm_dashboard_grafana_managed_private_endpoint,true,1,2,0,0,0,1,1,n/a (no provider path)
+dashboard.azure.hfl.dev/GrafanaPrivateEndpointConnection,Microsoft.Dashboard/grafana/privateEndpointConnections,conformance,,no Upjet resource,,,,,,,,
 databricks.azure.hfl.dev/AccessConnector,Microsoft.Databricks/accessConnectors,conformance,azurerm_databricks_access_connector,true,0,1,0,0,0,1,1,agrees
 databricks.azure.hfl.dev/Workspace,Microsoft.Databricks/workspaces,conformance,azurerm_databricks_workspace,true,0,2,0,0,2,1,0,agrees
 databricks.azure.hfl.dev/WorkspacesPrivateEndpointConnection,Microsoft.Databricks/workspaces/privateEndpointConnections,conformance,,no Upjet resource,,,,,,,,
@@ -266,6 +271,17 @@ dbforpostgresql.azure.hfl.dev/ServerGroupsv2FirewallRule,Microsoft.DBforPostgreS
 dbforpostgresql.azure.hfl.dev/ServerGroupsv2NodeConfiguration,Microsoft.DBforPostgreSQL/serverGroupsv2/nodeConfigurations,conformance,,no Upjet resource,,,,,,,,
 dbforpostgresql.azure.hfl.dev/ServerGroupsv2PrivateEndpointConnection,Microsoft.DBforPostgreSQL/serverGroupsv2/privateEndpointConnections,conformance,,no Upjet resource,,,,,,,,
 dbforpostgresql.azure.hfl.dev/ServerGroupsv2Role,Microsoft.DBforPostgreSQL/serverGroupsv2/roles,conformance,,no Upjet resource,,,,,,,,
+desktopvirtualization.azure.hfl.dev/AppAttachPackage,Microsoft.DesktopVirtualization/appAttachPackages,conformance,,no Upjet resource,,,,,,,,
+desktopvirtualization.azure.hfl.dev/ApplicationGroup,Microsoft.DesktopVirtualization/applicationGroups,conformance,azurerm_virtual_desktop_application_group,true,0,1,0,0,1,1,1,agrees
+desktopvirtualization.azure.hfl.dev/ApplicationGroupsApplication,Microsoft.DesktopVirtualization/applicationGroups/applications,conformance,,no Upjet resource,,,,,,,,
+desktopvirtualization.azure.hfl.dev/HostPool,Microsoft.DesktopVirtualization/hostPools,conformance,azurerm_virtual_desktop_host_pool,true,0,1,0,0,0,1,1,agrees
+desktopvirtualization.azure.hfl.dev/HostPoolsMsixPackage,Microsoft.DesktopVirtualization/hostPools/msixPackages,conformance,,no Upjet resource,,,,,,,,
+desktopvirtualization.azure.hfl.dev/HostPoolsPrivateEndpointConnection,Microsoft.DesktopVirtualization/hostPools/privateEndpointConnections,conformance,,no Upjet resource,,,,,,,,
+desktopvirtualization.azure.hfl.dev/ScalingPlan,Microsoft.DesktopVirtualization/scalingPlans,conformance,,no Upjet resource,,,,,,,,
+desktopvirtualization.azure.hfl.dev/ScalingPlansPersonalSchedule,Microsoft.DesktopVirtualization/scalingPlans/personalSchedules,conformance,,no Upjet resource,,,,,,,,
+desktopvirtualization.azure.hfl.dev/ScalingPlansPooledSchedule,Microsoft.DesktopVirtualization/scalingPlans/pooledSchedules,conformance,,no Upjet resource,,,,,,,,
+desktopvirtualization.azure.hfl.dev/Workspace,Microsoft.DesktopVirtualization/workspaces,conformance,azurerm_virtual_desktop_workspace,true,0,1,0,0,0,1,1,agrees
+desktopvirtualization.azure.hfl.dev/WorkspacesPrivateEndpointConnection,Microsoft.DesktopVirtualization/workspaces/privateEndpointConnections,conformance,,no Upjet resource,,,,,,,,
 devices.azure.hfl.dev/IotHubsCertificate,Microsoft.Devices/IotHubs/certificates,conformance,,no Upjet resource,,,,,,,,
 devices.azure.hfl.dev/IotHubsPrivateEndpointConnection,Microsoft.Devices/iotHubs/privateEndpointConnections,conformance,,no Upjet resource,,,,,,,,
 devices.azure.hfl.dev/ProvisioningService,Microsoft.Devices/provisioningServices,conformance,,no Upjet resource,,,,,,,,

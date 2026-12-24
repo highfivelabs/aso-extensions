@@ -399,6 +399,42 @@
   ]
  },
  {
+  "group": "dashboard.azure.hfl.dev",
+  "version": "v20250801",
+  "kind": "Grafana",
+  "example": "dashboard/v1beta1/grafana",
+  "at": "examples/dashboard/cluster/v1beta1/grafana.yaml",
+  "slice": "hack/upjet/provider-upjet-azure.json:13380",
+  "spec": {
+   "identity": {
+    "type": "SystemAssigned"
+   }
+  },
+  "dropped": [
+   "api_key_enabled",
+   "deterministic_outbound_ip_enabled",
+   "grafana_major_version",
+   "location",
+   "public_network_access_enabled"
+  ]
+ },
+ {
+  "group": "dashboard.azure.hfl.dev",
+  "version": "v20250801",
+  "kind": "GrafanaManagedPrivateEndpoint",
+  "example": "dashboard/v1beta1/grafanamanagedprivateendpoint",
+  "at": "examples/dashboard/cluster/v1beta1/grafanamanagedprivateendpoint.yaml",
+  "slice": "hack/upjet/provider-upjet-azure.json:13492",
+  "spec": {
+   "groupIds": [
+    "prometheusMetrics"
+   ]
+  },
+  "dropped": [
+   "location"
+  ]
+ },
+ {
   "group": "databricks.azure.hfl.dev",
   "version": "v20260101",
   "kind": "AccessConnector",
@@ -413,6 +449,59 @@
   "dropped": [
    "location",
    "tags"
+  ]
+ },
+ {
+  "group": "desktopvirtualization.azure.hfl.dev",
+  "version": "v20251010",
+  "kind": "ApplicationGroup",
+  "example": "desktopvirtualization/v1beta1/virtualdesktopapplicationgroup",
+  "at": "examples/desktopvirtualization/cluster/v1beta1/virtualdesktopapplicationgroup.yaml",
+  "slice": "hack/upjet/provider-upjet-azure.json:14981",
+  "spec": {
+   "description": "Acceptance Test: An application group",
+   "friendlyName": "TestAppGroup"
+  },
+  "dropped": [
+   "location",
+   "type"
+  ]
+ },
+ {
+  "group": "desktopvirtualization.azure.hfl.dev",
+  "version": "v20251010",
+  "kind": "HostPool",
+  "example": "desktopvirtualization/v1beta1/virtualdesktophostpool",
+  "at": "examples/desktopvirtualization/cluster/v1beta1/virtualdesktophostpool.yaml",
+  "slice": "hack/upjet/provider-upjet-azure.json:15073",
+  "spec": {
+   "description": "Acceptance Test: A pooled host pool - pooleddepthfirst",
+   "friendlyName": "pooleddepthfirst",
+   "loadBalancerType": "DepthFirst",
+   "startVMOnConnect": true
+  },
+  "dropped": [
+   "custom_rdp_properties",
+   "location",
+   "maximum_sessions_allowed",
+   "scheduled_agent_updates",
+   "type",
+   "validate_environment"
+  ]
+ },
+ {
+  "group": "desktopvirtualization.azure.hfl.dev",
+  "version": "v20251010",
+  "kind": "Workspace",
+  "example": "desktopvirtualization/v1beta1/virtualdesktopworkspace",
+  "at": "examples/desktopvirtualization/cluster/v1beta1/virtualdesktopworkspace.yaml",
+  "slice": "hack/upjet/provider-upjet-azure.json:15176",
+  "spec": {
+   "description": "A description of my workspace",
+   "friendlyName": "FriendlyName"
+  },
+  "dropped": [
+   "location"
   ]
  },
  {

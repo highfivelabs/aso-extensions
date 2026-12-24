@@ -1,0 +1,43 @@
+# Azure Managed Grafana (Microsoft.Dashboard, 2025-08-01, the newest stable
+# version). Azure Service Operator has none of it: a Grafana workspace, its
+# integration fabrics, managed private endpoints and private endpoint
+# connections, and an Azure Monitor dashboard with Grafana
+# (docs/plan.md f102, docs/coverage/foundation.md row t21k). Owned by a
+# resource group and our Grafana.
+typeFilters:
+  - action: include
+    group: dashboard
+    version: v20250801
+    because: the newest stable version of Microsoft.Dashboard
+  - action: prune
+    group: dashboard
+    because: every other version is left alone
+groupModelConfiguration:
+  2025-08-01:
+    Dashboard:
+      $exportAs: Dashboard
+      $supportedFrom: v0.1.0
+    Grafana:
+      $exportAs: Grafana
+      $supportedFrom: v0.1.0
+    Grafana_IntegrationFabric:
+      $exportAs: GrafanaIntegrationFabric
+      $supportedFrom: v0.1.0
+    Grafana_ManagedPrivateEndpoint:
+      $exportAs: GrafanaManagedPrivateEndpoint
+      $supportedFrom: v0.1.0
+    Grafana_PrivateEndpointConnection:
+      $exportAs: GrafanaPrivateEndpointConnection
+      $supportedFrom: v0.1.0
+    AzureMonitorWorkspaceIntegration:
+      AzureMonitorWorkspaceResourceId:
+        $referenceType: arm # an Azure Monitor workspace Grafana reads
+    ManagedGrafanaProperties:
+      ApiKey:
+        $importSecretMode: never # Enabled or Disabled: whether API keys may be used, not a key
+    ManagedPrivateEndpointModelProperties:
+      PrivateLinkResourceId:
+        $referenceType: arm # the resource Grafana reaches privately
+    Smtp:
+      Password:
+        $importSecretMode: required # marked a password in the spec
