@@ -18,6 +18,7 @@ import (
 	"github.com/Azure/azure-service-operator/v2/pkg/genruntime"
 	"github.com/Azure/azure-service-operator/v2/pkg/genruntime/conditions"
 	"github.com/Azure/azure-service-operator/v2/pkg/genruntime/extensions"
+	"github.com/Azure/azure-service-operator/v2/pkg/genruntime/retry"
 	"github.com/Azure/azure-service-operator/v2/pkg/outoftree"
 
 	"github.com/highfivelabs/aso-extensions/apis/arm/hdinsight/v20210601/arm"
@@ -78,7 +79,7 @@ func configurationSections(configurations map[string]string) (map[string]json.Ra
 			return nil, conditions.NewReadyConditionImpactingError(
 				eris.Errorf("configurations: the Secret's key %q is not a JSON object", name),
 				conditions.ConditionSeverityWarning,
-				conditions.MakeReason("InvalidConfigurations"))
+				conditions.MakeReason("InvalidConfigurations", retry.Slow))
 		}
 		sections[name] = json.RawMessage(text)
 	}
