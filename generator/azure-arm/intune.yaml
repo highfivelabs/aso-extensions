@@ -1,9 +1,7 @@
 # Intune's app protection policies as Azure resources (Microsoft.Intune,
 # 2015-01-14-preview, the newest version). Azure Service Operator has none of it
-# (docs/plan.md f167). Owned by the
-# tenant.
-#
-# Not here: a policy's apps and groups. Nothing reads one of them back.
+# (docs/plan.md f167). A policy belongs to the tenant; the apps it protects and
+# the groups it is for belong to the policy, and are read from its lists (f171).
 typeFilters:
   - action: include
     group: intune
@@ -28,3 +26,34 @@ groupModelConfiguration:
         - name: HostName
           type: string
           description: 'The location in the ARM ID (the host name of the Intune service); required, and fixed once set. <br> +kubebuilder:validation:MinLength=1 <br> +kubebuilder:validation:Pattern="^[^/?#%]+$"'
+    Locations_AndroidPolicies_App:
+      $exportAs: AndroidPoliciesApp
+      $supportedFrom: v0.1.0
+      $operatorSpecProperties:
+        - name: HostName
+          type: string
+          description: 'The location in the ARM ID (the host name of its policy); required, and fixed once set. <br> +kubebuilder:validation:MinLength=1 <br> +kubebuilder:validation:Pattern="^[^/?#%]+$"'
+    Locations_AndroidPolicies_Group:
+      $exportAs: AndroidPoliciesGroup
+      $supportedFrom: v0.1.0
+      $operatorSpecProperties:
+        - name: HostName
+          type: string
+          description: 'The location in the ARM ID (the host name of its policy); required, and fixed once set. <br> +kubebuilder:validation:MinLength=1 <br> +kubebuilder:validation:Pattern="^[^/?#%]+$"'
+    Locations_IosPolicies_App:
+      $exportAs: IosPoliciesApp
+      $supportedFrom: v0.1.0
+      $operatorSpecProperties:
+        - name: HostName
+          type: string
+          description: 'The location in the ARM ID (the host name of its policy); required, and fixed once set. <br> +kubebuilder:validation:MinLength=1 <br> +kubebuilder:validation:Pattern="^[^/?#%]+$"'
+    Locations_IosPolicies_Group:
+      $exportAs: IosPoliciesGroup
+      $supportedFrom: v0.1.0
+      $operatorSpecProperties:
+        - name: HostName
+          type: string
+          description: 'The location in the ARM ID (the host name of its policy); required, and fixed once set. <br> +kubebuilder:validation:MinLength=1 <br> +kubebuilder:validation:Pattern="^[^/?#%]+$"'
+    ApplicationProperties:
+      AppId:
+        $referenceType: simple # an app store's ID

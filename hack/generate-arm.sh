@@ -72,6 +72,8 @@ export ASO_GENERATOR_KIND_CEL_RULES="${REPO_ROOT}/generator/kind-cel-rules.txt"
 export ASO_GENERATOR_SKIP_PATHS="$(sed -e 's/#.*//' -e 's/[[:space:]]//g' generator/skip-paths.txt | grep . | paste -sd, -)"
 # Spec paths that are a resource of their own name (patch 0079; generator/path-names.txt).
 export ASO_GENERATOR_PATH_NAMES="$(sed -e 's/#.*//' -e 's/[[:space:]]//g' generator/path-names.txt | grep . | paste -sd, -)"
+# Resources read from the list of their siblings (patch 0090; generator/list-reads.txt).
+export ASO_GENERATOR_LIST_READS="$(sed -e 's/#.*//' -e 's/[[:space:]]//g' generator/list-reads.txt | grep . | paste -sd, -)"
 # Provider namespaces outside Microsoft.* (patch 0066; generator/provider-namespaces.txt).
 export ASO_GENERATOR_PROVIDER_NAMESPACES="$(sed -e 's/#.*//' -e 's/[[:space:]]//g' generator/provider-namespaces.txt | grep . | paste -sd, -)"
 # Discriminator values the spec describes nowhere (patch 0076; generator/enum-variants.txt).

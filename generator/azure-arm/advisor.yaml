@@ -19,6 +19,14 @@ groupModelConfiguration:
     SuppressionProperties:
       SuppressionId:
         $referenceType: simple # the suppression's own identifier
+    # What Advisor leaves out and how often it sends a digest, for a
+    # subscription or a resource group. Returned only in a list (f171).
+    Configuration:
+      $exportAs: Configuration
+      $supportedFrom: v0.1.0
+    DigestConfig:
+      ActionGroupResourceId:
+        $referenceType: arm
     Recommendations_Suppression:
       $exportAs: RecommendationsSuppression
       $supportedFrom: v0.1.0

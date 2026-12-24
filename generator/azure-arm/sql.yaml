@@ -14,6 +14,12 @@ typeTransformers:
     property: StorageAccountAccessKey
     remove: true
     because: a credential; not shown in the status
+  - group: sql
+    version: v20250101
+    name: DataMaskingRuleProperties
+    property: RuleState
+    remove: true
+    because: a rule is there when its object is; Disabled is how Azure deletes one (docs/plan.md f171)
   - name: Servers_Databases_VulnerabilityAssessments_Rules_Baseline_Name_Spec
     group: sql
     version: v20250101
@@ -184,6 +190,10 @@ groupModelConfiguration:
       $supportedFrom: v0.1.0
     Servers_Databases_DataMaskingPolicy:
       $exportAs: ServersDatabasesDataMaskingPolicy
+      $supportedFrom: v0.1.0
+    # Its rules, which Azure returns only in a list (docs/plan.md f171).
+    Servers_Databases_DataMaskingPolicies_Rule:
+      $exportAs: ServersDatabasesDataMaskingPolicyRule
       $supportedFrom: v0.1.0
     Servers_Databases_MaintenanceWindow:
       $exportAs: ServersDatabasesMaintenanceWindow
