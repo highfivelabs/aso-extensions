@@ -4,6 +4,12 @@
 # ASO_GENERATOR_ENUM_VARIANTS). One "group/Definition=Value" per line. Not
 # listed: placeholders (Unknown, Invalid), and values whose settings the spec
 # leaves out (Oracle's other connection types).
+#
+# "group/Definition=Value@Variant" names the definition that describes the
+# value, where the spec has one but does not say so with
+# x-ms-discriminator-value (patches/azure-service-operator/0091). The values
+# of Migrate's are the discriminator's enum's, except its agent's, which has
+# no enum: there the value is the definition's name, as Swagger 2.0 has it.
 iotoperations/BrokerRetainMessagesPolicy=All
 iotoperations/BrokerRetainMessagesPolicy=None
 iotoperations/BrokerStateStorePolicy=All
@@ -12,3 +18,8 @@ iotoperations/BrokerSubscriberQueuePolicy=All
 iotoperations/BrokerSubscriberQueuePolicy=None
 cloudhealth/SignalDefinitionProperties=External
 azureresiliencemanagement/ResourceBaseProtectionSolutionSetting=None
+migrate/WorkloadDeploymentModelCustomProperties=IISAKSWorkloadDeployment@IISAKSWorkloadDeploymentModelCustomProperties
+migrate/WorkloadDeploymentModelCustomProperties=ApacheTomcatAKSWorkloadDeployment@ApacheTomcatAKSWorkloadDeploymentModelCustomProperties
+migrate/WorkloadInstanceModelCustomProperties=IISWorkload@IISWorkloadInstanceModelCustomProperties
+migrate/WorkloadInstanceModelCustomProperties=ApacheTomcatWorkload@ApacheTomcatWorkloadInstanceModelCustomProperties
+migrate/MigrateAgentModelCustomProperties=VMwareMigrateAgentModelCustomProperties@VMwareMigrateAgentModelCustomProperties
