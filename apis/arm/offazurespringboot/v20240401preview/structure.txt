@@ -19,17 +19,9 @@ SpringBootSite: Resource
 │   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
 │   │   └── SecretExpressions: *core.DestinationExpression[]
 │   ├── Owner: *genruntime.KnownResourceReference
-│   ├── Properties: *Object (3 properties)
-│   │   ├── MasterSiteId: *string
-│   │   ├── MigrateProjectId: *string
-│   │   └── ProvisioningState: *Enum (7 values)
-│   │       ├── "Accepted"
-│   │       ├── "Canceled"
-│   │       ├── "Deleting"
-│   │       ├── "Failed"
-│   │       ├── "Provisioning"
-│   │       ├── "Succeeded"
-│   │       └── "Unknown"
+│   ├── Properties: *Object (2 properties)
+│   │   ├── MasterSiteReference: *genruntime.ResourceReference
+│   │   └── MigrateProjectReference: *genruntime.ResourceReference
 │   └── Tags: map[string]string
 └── Status: Object (9 properties)
     ├── Conditions: conditions.Condition[]
@@ -205,7 +197,7 @@ SpringBootSitesServer: Resource
 │   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
 │   │   └── SecretExpressions: *core.DestinationExpression[]
 │   ├── Owner: *genruntime.KnownResourceReference
-│   └── Properties: *Object (9 properties)
+│   └── Properties: *Object (8 properties)
 │       ├── Errors: Object (9 properties)[]
 │       │   ├── Code: *string
 │       │   ├── Id: *int
@@ -220,14 +212,6 @@ SpringBootSitesServer: Resource
 │       ├── Labels: map[string]string
 │       ├── MachineArmReference: *genruntime.ResourceReference
 │       ├── Port: *int
-│       ├── ProvisioningState: *Enum (7 values)
-│       │   ├── "Accepted"
-│       │   ├── "Canceled"
-│       │   ├── "Deleting"
-│       │   ├── "Failed"
-│       │   ├── "Provisioning"
-│       │   ├── "Succeeded"
-│       │   └── "Unknown"
 │       ├── Server: *string
 │       ├── SpringBootApps: *int
 │       └── TotalApps: *int

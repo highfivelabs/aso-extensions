@@ -424,15 +424,7 @@ func SpringbootsitesPropertiesGenerator() *rapid.Generator[SpringbootsitesProper
 		return springbootsitesPropertiesGenerator
 	}
 
-	ptrString := rapid.Ptr(rapid.String(), true)
-
-	springbootsitesPropertiesGenerator = rapid.Custom(func(t *rapid.T) SpringbootsitesProperties {
-		var result SpringbootsitesProperties
-		result.MasterSiteId = ptrString.Draw(t, "MasterSiteId")
-		result.MigrateProjectId = ptrString.Draw(t, "MigrateProjectId")
-		result.ProvisioningState = ptrString.Draw(t, "ProvisioningState")
-		return result
-	})
+	springbootsitesPropertiesGenerator = rapid.Just(SpringbootsitesProperties{})
 
 	return springbootsitesPropertiesGenerator
 }

@@ -470,9 +470,9 @@ By service, tier first and then attributes covered (every tier 1 and 2 service, 
 | 3 | `Microsoft.BotService` | other | ![Microsoft.BotService](docs/coverage/bars/Microsoft.BotService.svg) | 0.0% | 93.5% | 6.5% | 62 | 62 | ~29.0% |
 | 3 | `Microsoft.Solutions` | other | ![Microsoft.Solutions](docs/coverage/bars/Microsoft.Solutions.svg) | 0.0% | 100.0% | 0.0% | 58 | 64 | ~14.1% |
 | 3 | `Microsoft.AzureResilienceManagement` | other | ![Microsoft.AzureResilienceManagement](docs/coverage/bars/Microsoft.AzureResilienceManagement.svg) | 0.0% | 100.0% | 0.0% | 53 | 72 | ~0.0% |
-| 3 | `Microsoft.OffAzureSpringBoot` | other | ![Microsoft.OffAzureSpringBoot](docs/coverage/bars/Microsoft.OffAzureSpringBoot.svg) | 0.0% | 98.1% | 1.9% | 54 | 63 | ~0.0% |
 | 3 | `Microsoft.DomainRegistration` | other | ![Microsoft.DomainRegistration](docs/coverage/bars/Microsoft.DomainRegistration.svg) | 0.0% | 100.0% | 0.0% | 52 | 70 | ~0.0% |
 | 3 | `Microsoft.DevOpsInfrastructure` | other | ![Microsoft.DevOpsInfrastructure](docs/coverage/bars/Microsoft.DevOpsInfrastructure.svg) | 0.0% | 98.1% | 1.9% | 52 | 52 | ~0.0% |
+| 3 | `Microsoft.OffAzureSpringBoot` | other | ![Microsoft.OffAzureSpringBoot](docs/coverage/bars/Microsoft.OffAzureSpringBoot.svg) | 0.0% | 94.4% | 5.6% | 54 | 63 | ~0.0% |
 | 3 | `Microsoft.HorizonDb` | other | ![Microsoft.HorizonDb](docs/coverage/bars/Microsoft.HorizonDb.svg) | 0.0% | 89.3% | 10.7% | 56 | 56 | ~0.0% |
 | 3 | `Microsoft.EdgeOrder` | other | ![Microsoft.EdgeOrder](docs/coverage/bars/Microsoft.EdgeOrder.svg) | 0.0% | 96.0% | 4.0% | 50 | 80 | ~0.0% |
 | 3 | `Microsoft.OffAzure` | other | ![Microsoft.OffAzure](docs/coverage/bars/Microsoft.OffAzure.svg) | 0.0% | 90.6% | 9.4% | 53 | 84 | ~0.0% |

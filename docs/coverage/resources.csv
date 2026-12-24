@@ -1745,9 +1745,9 @@ Microsoft.OffAzure,Microsoft.OffAzure/masterSites/webAppSites/discoverySiteDataS
 Microsoft.OffAzure,Microsoft.OffAzure/serverSites,12,,0,offazure.azure.hfl.dev/ServerSite,12,0,false,spec_api=2023-06-06; ours_api=2023-06-06,6,0,6,0
 Microsoft.OffAzure,Microsoft.OffAzure/vmwareSites,12,,0,offazure.azure.hfl.dev/VmwareSite,12,0,false,spec_api=2023-06-06; ours_api=2023-06-06,2,0,2,0
 Microsoft.OffAzure,Microsoft.OffAzure/vmwareSites/vcenters,5,,0,offazure.azure.hfl.dev/VmwareSitesVcenter,4,1,false,spec_api=2023-06-06; ours_api=2023-06-06,5,0,4,1
-Microsoft.OffAzureSpringBoot,Microsoft.OffAzureSpringBoot/springbootsites,7,,0,offazurespringboot.azure.hfl.dev/SpringBootSite,7,0,false,spec_api=2024-04-01-preview; spec-preview-only; ours_api=2024-04-01-preview,7,0,7,0
+Microsoft.OffAzureSpringBoot,Microsoft.OffAzureSpringBoot/springbootsites,7,,0,offazurespringboot.azure.hfl.dev/SpringBootSite,6,1,false,spec_api=2024-04-01-preview; spec-preview-only; ours_api=2024-04-01-preview,7,0,6,1
 Microsoft.OffAzureSpringBoot,Microsoft.OffAzureSpringBoot/springbootsites/springbootapps,39,,0,offazurespringboot.azure.hfl.dev/SpringBootSitesApp,38,1,false,spec_api=2024-04-01-preview; spec-preview-only; ours_api=2024-04-01-preview,39,0,38,1
-Microsoft.OffAzureSpringBoot,Microsoft.OffAzureSpringBoot/springbootsites/springbootservers,17,,0,offazurespringboot.azure.hfl.dev/SpringBootSitesServer,17,0,false,spec_api=2024-04-01-preview; spec-preview-only; ours_api=2024-04-01-preview,8,0,8,0
+Microsoft.OffAzureSpringBoot,Microsoft.OffAzureSpringBoot/springbootsites/springbootservers,17,,0,offazurespringboot.azure.hfl.dev/SpringBootSitesServer,16,1,false,spec_api=2024-04-01-preview; spec-preview-only; ours_api=2024-04-01-preview,8,0,7,1
 Microsoft.OnlineExperimentation,Microsoft.OnlineExperimentation/workspaces,13,,0,,0,13,false,spec_api=2025-08-01-preview; spec-preview-only,13,0,0,13
 Microsoft.OnlineExperimentation,Microsoft.OnlineExperimentation/workspaces/privateEndpointConnections,4,,0,,0,4,false,spec_api=2025-08-01-preview; spec-preview-only,4,0,0,4
 Microsoft.OpenEnergyPlatform,Microsoft.OpenEnergyPlatform/energyServices,4,,0,,0,4,false,spec_api=2022-04-04-preview; spec-preview-only,4,0,0,4
