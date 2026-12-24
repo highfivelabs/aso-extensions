@@ -188,9 +188,8 @@ type ThroughputPoolsThroughputPoolAccount_Spec struct {
 	// Owner: The owner of the resource. The owner controls where the resource goes when it is deployed. The owner also
 	// controls the resources lifecycle. When the owner is deleted the resource will also be deleted. Owner is expected to be a
 	// reference to a documentdb.azure.hfl.dev/ThroughputPool resource
-	Owner             *genruntime.KnownResourceReference `group:"documentdb.azure.hfl.dev" json:"owner,omitempty" kind:"ThroughputPool"`
-	PropertyBag       genruntime.PropertyBag             `json:"$propertyBag,omitempty"`
-	ProvisioningState *string                            `json:"provisioningState,omitempty"`
+	Owner       *genruntime.KnownResourceReference `group:"documentdb.azure.hfl.dev" json:"owner,omitempty" kind:"ThroughputPool"`
+	PropertyBag genruntime.PropertyBag             `json:"$propertyBag,omitempty"`
 }
 
 var _ genruntime.ConvertibleSpec = &ThroughputPoolsThroughputPoolAccount_Spec{}

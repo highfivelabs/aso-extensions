@@ -74,11 +74,12 @@ BuildersBuild: Resource
 │   │   ├── PlatformVersion: *string
 │   │   ├── PreBuildSteps: Object (4 properties)[]
 │   │   │   ├── Description: *string
-│   │   │   ├── HttpGet: *Object (4 properties)
+│   │   │   ├── HttpGet: *Object (5 properties)
 │   │   │   │   ├── FileName: *string
 │   │   │   │   ├── Headers: string[]
 │   │   │   │   ├── PropertyBag: genruntime.PropertyBag
-│   │   │   │   └── Url: *string
+│   │   │   │   ├── Url: *string
+│   │   │   │   └── UrlFromSecret: *genruntime.SecretReference
 │   │   │   ├── PropertyBag: genruntime.PropertyBag
 │   │   │   └── Scripts: string[]
 │   │   └── PropertyBag: genruntime.PropertyBag
@@ -106,11 +107,9 @@ BuildersBuild: Resource
     │   ├── PlatformVersion: *string
     │   ├── PreBuildSteps: Object (4 properties)[]
     │   │   ├── Description: *string
-    │   │   ├── HttpGet: *Object (4 properties)
+    │   │   ├── HttpGet: *Object (2 properties)
     │   │   │   ├── FileName: *string
-    │   │   │   ├── Headers: string[]
-    │   │   │   ├── PropertyBag: genruntime.PropertyBag
-    │   │   │   └── Url: *string
+    │   │   │   └── PropertyBag: genruntime.PropertyBag
     │   │   ├── PropertyBag: genruntime.PropertyBag
     │   │   └── Scripts: string[]
     │   └── PropertyBag: genruntime.PropertyBag

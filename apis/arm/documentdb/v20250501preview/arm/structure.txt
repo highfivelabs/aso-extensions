@@ -33,13 +33,8 @@ ThroughputPool_STATUS: Object (7 properties)
 ThroughputPool_Spec: Object (4 properties)
 ├── Location: *string
 ├── Name: string
-├── Properties: *Object (2 properties)
-│   ├── MaxThroughput: *int
-│   └── ProvisioningState: *Enum (4 values)
-│       ├── "Canceled"
-│       ├── "Failed"
-│       ├── "Succeeded"
-│       └── "Updating"
+├── Properties: *Object (1 property)
+│   └── MaxThroughput: *int
 └── Tags: map[string]string
 
 ThroughputPoolsThroughputPoolAccount_STATUS: Object (5 properties)
@@ -73,12 +68,7 @@ ThroughputPoolsThroughputPoolAccount_STATUS: Object (5 properties)
 
 ThroughputPoolsThroughputPoolAccount_Spec: Object (2 properties)
 ├── Name: string
-└── Properties: *Object (3 properties)
+└── Properties: *Object (2 properties)
     ├── AccountLocation: *string
-    ├── AccountResourceIdentifier: *string
-    └── ProvisioningState: *Enum (4 values)
-        ├── "Canceled"
-        ├── "Failed"
-        ├── "Succeeded"
-        └── "Updating"
+    └── AccountResourceIdentifier: *string
 
