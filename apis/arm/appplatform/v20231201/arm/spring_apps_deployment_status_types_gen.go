@@ -141,22 +141,22 @@ type DeploymentSettings_STATUS struct {
 
 type UserSourceInfo_STATUS struct {
 	// BuildResult: Mutually exclusive with all other properties
-	BuildResult *BuildResultUserSourceInfo_STATUS `json:"buildResult,omitempty"`
+	BuildResult *BuildResultUserSourceInfo_STATUS `json:"buildResultUserSourceInfo_STATUS,omitempty"`
 
-	// Container: Mutually exclusive with all other properties
-	Container *CustomContainerUserSourceInfo_STATUS `json:"container,omitempty"`
+	// CustomContainer: Mutually exclusive with all other properties
+	CustomContainer *CustomContainerUserSourceInfo_STATUS `json:"customContainerUserSourceInfo_STATUS,omitempty"`
 
-	// Jar: Mutually exclusive with all other properties
-	Jar *JarUploadedUserSourceInfo_STATUS `json:"jar,omitempty"`
+	// JarUploaded: Mutually exclusive with all other properties
+	JarUploaded *JarUploadedUserSourceInfo_STATUS `json:"jarUploadedUserSourceInfo_STATUS,omitempty"`
 
-	// NetCoreZip: Mutually exclusive with all other properties
-	NetCoreZip *NetCoreZipUploadedUserSourceInfo_STATUS `json:"netCoreZip,omitempty"`
+	// NetCoreZipUploaded: Mutually exclusive with all other properties
+	NetCoreZipUploaded *NetCoreZipUploadedUserSourceInfo_STATUS `json:"netCoreZipUploadedUserSourceInfo_STATUS,omitempty"`
 
-	// Source: Mutually exclusive with all other properties
-	Source *SourceUploadedUserSourceInfo_STATUS `json:"source,omitempty"`
+	// SourceUploaded: Mutually exclusive with all other properties
+	SourceUploaded *SourceUploadedUserSourceInfo_STATUS `json:"sourceUploadedUserSourceInfo_STATUS,omitempty"`
 
-	// War: Mutually exclusive with all other properties
-	War *WarUploadedUserSourceInfo_STATUS `json:"war,omitempty"`
+	// WarUploaded: Mutually exclusive with all other properties
+	WarUploaded *WarUploadedUserSourceInfo_STATUS `json:"warUploadedUserSourceInfo_STATUS,omitempty"`
 }
 
 // MarshalJSON defers JSON marshaling to the first non-nil property, because UserSourceInfo_STATUS represents a discriminated union (JSON OneOf)
@@ -165,24 +165,24 @@ func (info UserSourceInfo_STATUS) MarshalJSON() ([]byte, error) {
 		return json.Marshal(info.BuildResult)
 	}
 
-	if info.Container != nil {
-		return json.Marshal(info.Container)
+	if info.CustomContainer != nil {
+		return json.Marshal(info.CustomContainer)
 	}
 
-	if info.Jar != nil {
-		return json.Marshal(info.Jar)
+	if info.JarUploaded != nil {
+		return json.Marshal(info.JarUploaded)
 	}
 
-	if info.NetCoreZip != nil {
-		return json.Marshal(info.NetCoreZip)
+	if info.NetCoreZipUploaded != nil {
+		return json.Marshal(info.NetCoreZipUploaded)
 	}
 
-	if info.Source != nil {
-		return json.Marshal(info.Source)
+	if info.SourceUploaded != nil {
+		return json.Marshal(info.SourceUploaded)
 	}
 
-	if info.War != nil {
-		return json.Marshal(info.War)
+	if info.WarUploaded != nil {
+		return json.Marshal(info.WarUploaded)
 	}
 
 	return nil, nil
@@ -201,24 +201,24 @@ func (info *UserSourceInfo_STATUS) UnmarshalJSON(data []byte) error {
 		return json.Unmarshal(data, info.BuildResult)
 	}
 	if discriminator == "Container" {
-		info.Container = &CustomContainerUserSourceInfo_STATUS{}
-		return json.Unmarshal(data, info.Container)
+		info.CustomContainer = &CustomContainerUserSourceInfo_STATUS{}
+		return json.Unmarshal(data, info.CustomContainer)
 	}
 	if discriminator == "Jar" {
-		info.Jar = &JarUploadedUserSourceInfo_STATUS{}
-		return json.Unmarshal(data, info.Jar)
+		info.JarUploaded = &JarUploadedUserSourceInfo_STATUS{}
+		return json.Unmarshal(data, info.JarUploaded)
 	}
 	if discriminator == "NetCoreZip" {
-		info.NetCoreZip = &NetCoreZipUploadedUserSourceInfo_STATUS{}
-		return json.Unmarshal(data, info.NetCoreZip)
+		info.NetCoreZipUploaded = &NetCoreZipUploadedUserSourceInfo_STATUS{}
+		return json.Unmarshal(data, info.NetCoreZipUploaded)
 	}
 	if discriminator == "Source" {
-		info.Source = &SourceUploadedUserSourceInfo_STATUS{}
-		return json.Unmarshal(data, info.Source)
+		info.SourceUploaded = &SourceUploadedUserSourceInfo_STATUS{}
+		return json.Unmarshal(data, info.SourceUploaded)
 	}
 	if discriminator == "War" {
-		info.War = &WarUploadedUserSourceInfo_STATUS{}
-		return json.Unmarshal(data, info.War)
+		info.WarUploaded = &WarUploadedUserSourceInfo_STATUS{}
+		return json.Unmarshal(data, info.WarUploaded)
 	}
 
 	// No error
