@@ -794,7 +794,7 @@ groupModelConfiguration:
     TopologyMaps_Site:
       $exportAs: TopologyMapsSite
       $supportedFrom: v0.1.0
-    PrivateTrafficManagerProfileProperties:
+    ProfileProperties:
       Endpoints:
         $resourceLifecycleOwnedByParent: PrivateTrafficManagerProfile # endpoints, kept on a profile's PUT by its extension, as a circuit keeps its peerings
     TopologyMapProperties:
