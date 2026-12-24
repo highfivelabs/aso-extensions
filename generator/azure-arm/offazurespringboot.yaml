@@ -20,10 +20,10 @@ typeTransformers:
     because: set by Azure; should be marked readOnly
   - group: offazurespringboot
     version: v20240401preview
-    name: SpringbootappsProperties;SpringbootappsProperties_STATUS
-    property: ConnectionStrings
+    name: SpringbootappsProperties_STATUS
+    property: ConnectionStrings;Environments;JvmOptions
     remove: true
-    because: a list of connection strings, which may hold credentials; no Secret can give a list
+    because: may hold credentials; not shown in the status
 groupModelConfiguration:
   2024-04-01-preview:
     Springbootsite:
@@ -43,6 +43,12 @@ groupModelConfiguration:
     SpringbootappsProperties:
       MachineArmIds:
         $referenceType: arm # the machines found
+      ConnectionStrings:
+        $importSecretMode: required # may hold a password
+      Environments:
+        $importSecretMode: optional # an environment variable may hold a password
+      JvmOptions:
+        $importSecretMode: optional # an option may hold a password
     SpringbootappsProperties_Instances:
       MachineArmId:
         $referenceType: arm # the machine found

@@ -1,8 +1,14 @@
 typeTransformers:
   - group: app
-    version: v20250202preview
+    version: v20260302preview
     name: HttpGet_STATUS
     property: Url;Headers
+    remove: true
+    because: may hold a credential
+  - group: app
+    version: v20260302preview
+    name: EnvironmentVariable_STATUS
+    property: Value
     remove: true
     because: may hold a credential
   # As ASO's app.yaml: 2026-01-01 (and 2026-03-02-preview, with its Builder) imports ManagedServiceIdentity from two
@@ -24,10 +30,6 @@ typeTransformers:
 typeFilters:
   - action: include
     group: app
-    version: v20250202preview
-    because: the newest version with these resources, which no stable version has (docs/plan.md f157)
-  - action: include
-    group: app
     version: v20250101
     because: the version of the owner, ASO's ManagedEnvironment, and the newest stable one with the children we generate
   - action: include
@@ -44,7 +46,7 @@ typeFilters:
     group: app
     version: v20260302preview
     because: >-
-      the newest preview, for what no stable version has: Dapr subscriptions, and Java components of the Nacos and Spring Cloud Gateway types (the catalog's avm-res-app-managedenvironment, 2026-11-13)
+      the newest preview, for what no stable version has: Dapr subscriptions, builders and builds, an app's resiliency policies (docs/plan.md f157), and Java components of the Nacos and Spring Cloud Gateway types (the catalog's avm-res-app-managedenvironment, 2026-11-13)
   - action: include
     group: app
     version: v20260701
@@ -126,6 +128,28 @@ groupModelConfiguration:
       Identity:
         $referenceType: arm+wellknown # permits `system` to use a system-assigned identity (autolabel wrote simple)
   2026-03-02-preview:
+    # Container Apps builders and builds, and an app's resiliency policies.
+    # Preview only (f157).
+    Builder:
+      $exportAs: Builder
+      $supportedFrom: v0.1.0
+    Builders_Build:
+      $exportAs: BuildersBuild
+      $supportedFrom: v0.1.0
+    ContainerApps_ResiliencyPolicy:
+      $exportAs: ContainerAppsResiliencyPolicy
+      $supportedFrom: v0.1.0
+    BuildProperties:
+      TokenEndpoint:
+        $importSecretMode: never # a URL, no token
+    HttpGet:
+      Url:
+        $importSecretMode: optional # a URL, or one with a SAS token from a Secret
+      Headers:
+        $importSecretMode: optional # may hold an Authorization header
+    EnvironmentVariable:
+      Value:
+        $importSecretMode: optional # may hold a password
     # Moved from 2025-01-01 (2026-11-13): the Nacos and Spring Cloud Gateway
     # component types, and ingress on the types that have it.
     ManagedEnvironments_JavaComponent:
@@ -231,21 +255,3 @@ groupModelConfiguration:
     ContainerApps_LogicApp:
       $exportAs: ContainerAppsLogicApp
       $supportedFrom: v0.1.0
-  2025-02-02-preview:
-    # Container Apps builders and builds, and an app's resiliency policies.
-    # Preview only (f157).
-    Builder:
-      $exportAs: Builder
-      $supportedFrom: v0.1.0
-    Builders_Build:
-      $exportAs: BuildersBuild
-      $supportedFrom: v0.1.0
-    ContainerApps_ResiliencyPolicy:
-      $exportAs: ContainerAppsResiliencyPolicy
-      $supportedFrom: v0.1.0
-    BuildProperties:
-      TokenEndpoint:
-        $importSecretMode: never # a URL, no token
-    HttpGet:
-      Url:
-        $importSecretMode: optional # a URL, or one with a SAS token from a Secret

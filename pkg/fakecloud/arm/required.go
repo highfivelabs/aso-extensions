@@ -30,6 +30,26 @@ var requiredParameters = []requiredParameter{
 		methods: []string{http.MethodGet, http.MethodDelete}, name: "userId",
 	},
 	{
+		path:    onResource(`Microsoft\.Sql/servers/[^/]+/databases/[^/]+/maintenanceWindows`),
+		methods: []string{http.MethodGet, http.MethodPut}, name: "maintenanceWindowName",
+	},
+	{
+		path:    onResource(`Microsoft\.Synapse/workspaces/[^/]+/sqlPools/[^/]+/maintenancewindows`),
+		methods: []string{http.MethodGet, http.MethodPut}, name: "maintenanceWindowName",
+	},
+	{
+		path:    onResource(`Microsoft\.Sql/servers/[^/]+/sqlVulnerabilityAssessments/[^/]+/baselines(?:/[^/]+/rules)?`),
+		methods: []string{http.MethodGet, http.MethodPut, http.MethodDelete}, name: "systemDatabaseName", value: regexp.MustCompile(`^master$`),
+	},
+	{
+		path:    onResource(`NewRelic\.Observability/monitors`),
+		methods: []string{http.MethodDelete}, name: "userEmail",
+	},
+	{
+		path:    onResource(`Microsoft\.ApiManagement/service/[^/]+/(?:tenant|portalconfigs)`),
+		methods: []string{http.MethodPut}, header: true, name: "If-Match",
+	},
+	{
 		path:    onResource(`Microsoft\.VMwareCloudSimple/dedicatedCloudNodes`),
 		methods: []string{http.MethodPut}, header: true, name: "Referer",
 	},
