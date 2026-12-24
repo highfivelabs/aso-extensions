@@ -334,6 +334,4 @@ open:
   Microsoft.Web/serverfarms/virtualNetworkConnections/routes: "the specification says its GET answers a list; a live read has to say whether that is so"
   Microsoft.Web/sites/functions/keys: "a key, read back with a POST that lists every key; a kind needs a reader of its own and an export to a Secret"
   Microsoft.Web/sites/slots/functions/keys: "a key, read back with a POST that lists every key; a kind needs a reader of its own and an export to a Secret"
-  Microsoft.Web/staticSites/builds/config: "settings that may be secret, read back with a POST; a kind needs a reader of its own"
-  Microsoft.Web/staticSites/config: "settings that may be secret, read back with a POST; a kind needs a reader of its own"
   Microsoft.WindowsESU/multipleActivationKeys: "the key it makes is read back with it; a kind needs an export to a Secret"

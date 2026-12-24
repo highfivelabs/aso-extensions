@@ -71,3 +71,41 @@ func TestWebConfigSections(t *testing.T) {
 		t.Fatal("the sections outlived the app")
 	}
 }
+
+// A static web app's app settings, and those of a build: PUT replaces the set,
+// POST listAppSettings beside the section reads it, no GET or DELETE, the
+// app must exist, and one environment's settings are not another's.
+func TestStaticSiteAppSettings(t *testing.T) {
+	a := New(func(string) bool { return true })
+	rg := "/subscriptions/" + sub1 + "/resourceGroups/web"
+	a.AddResource(rg)
+	site := rg + "/providers/Microsoft.Web/staticSites/app"
+	settings := site + "/config/appsettings"
+
+	code, resp := do(t, a, http.MethodPut, settings, `{"properties":{"A":"1"}}`)
+	expect(t, "settings of a missing app", code, resp, http.StatusNotFound)
+	a.AddResource(site)
+
+	code, resp = do(t, a, http.MethodPut, settings, `{"properties":{"A":"1","B":"2"}}`)
+	expect(t, "put settings", code, resp, http.StatusOK)
+	code, resp = do(t, a, http.MethodPut, settings, `{"properties":{"B":"3"}}`)
+	expect(t, "replace settings", code, resp, http.StatusOK)
+	code, resp = do(t, a, http.MethodPost, site+"/listAppSettings", ``)
+	expect(t, "list settings", code, resp, http.StatusOK)
+	if !strings.Contains(resp, `"properties":{"B":"3"}`) || !strings.Contains(resp, `"type":"Microsoft.Web/staticSites/config"`) {
+		t.Fatalf("the PUT replaces the whole set: %s", resp)
+	}
+	code, resp = do(t, a, http.MethodPost, site+"/builds/12/listAppSettings", ``)
+	expect(t, "list a build's settings", code, resp, http.StatusOK)
+	if !strings.Contains(resp, `"properties":{}`) || !strings.Contains(resp, `"type":"Microsoft.Web/staticSites/builds/config"`) {
+		t.Fatalf("a build's settings are its own: %s", resp)
+	}
+	for _, method := range []string{http.MethodGet, http.MethodDelete} {
+		code, resp = do(t, a, method, settings, ``)
+		expect(t, method, code, resp, http.StatusMethodNotAllowed)
+	}
+	code, resp = do(t, a, http.MethodPost, settings+"/list", ``)
+	if code == http.StatusOK {
+		t.Fatalf("a static web app has no .../list: %s", resp)
+	}
+}

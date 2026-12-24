@@ -40,6 +40,32 @@ kinds:
       settings[].valueFromConfig.name: properties{}
       settings[].valueFromConfig.key: properties{}
       settings[].template: properties{}
+  - crd: config/crds/web.azure.hfl.dev_staticsitesconfigappsettings.yaml
+    armType: Microsoft.Web/staticSites/config
+    api: "2026-07-15"
+    note: "appsettings (f170): PUT and POST listAppSettings, no GET; each value plain or from a Secret or ConfigMap"
+    ignore: [owner, buildName]
+    map:
+      settings[].name: properties{}
+      settings[].value: properties{}
+      settings[].valueFromSecret.name: properties{}
+      settings[].valueFromSecret.key: properties{}
+      settings[].valueFromConfig.name: properties{}
+      settings[].valueFromConfig.key: properties{}
+      settings[].template: properties{}
+  - crd: config/crds/web.azure.hfl.dev_staticsitesconfigappsettings.yaml
+    armType: Microsoft.Web/staticSites/builds/config
+    api: "2026-07-15"
+    note: "the same kind with buildName, for a preview environment"
+    ignore: [owner, buildName]
+    map:
+      settings[].name: properties{}
+      settings[].value: properties{}
+      settings[].valueFromSecret.name: properties{}
+      settings[].valueFromSecret.key: properties{}
+      settings[].valueFromConfig.name: properties{}
+      settings[].valueFromConfig.key: properties{}
+      settings[].template: properties{}
   - crd: config/crds/web.azure.hfl.dev_sitesconfigconnectionstrings.yaml
     armType: Microsoft.Web/sites/config
     api: "2026-07-15"

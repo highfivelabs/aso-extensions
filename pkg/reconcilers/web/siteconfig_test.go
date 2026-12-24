@@ -25,3 +25,30 @@ func TestIsApp(t *testing.T) {
 		}
 	}
 }
+
+// staticSiteSection takes a static web app's ARM ID and a build's name, and
+// nothing that could change the request URL they are put into.
+func TestStaticSiteSection(t *testing.T) {
+	site := "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-1.(a)/providers/Microsoft.Web/staticSites/app-1"
+	build := func(s string) *string { return &s }
+	for _, c := range []struct {
+		site  string
+		build *string
+		want  string
+	}{
+		{site, nil, site + "/config/appsettings"},
+		{site, build("12"), site + "/builds/12/config/appsettings"},
+		{site, build("../x"), ""},
+		{site, build("a/b"), ""},
+		{site, build("a?b"), ""},
+		{site, build(""), ""},
+		{site + "?x=1", nil, ""},
+		{site + "/builds/12", nil, ""},
+		{"/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg/providers/Microsoft.Web/sites/app", nil, ""},
+	} {
+		got, err := staticSiteSection(c.site, c.build, "appsettings")
+		if got != c.want || (err != nil) != (c.want == "") {
+			t.Errorf("staticSiteSection(%q, %v) = %q, %v; want %q", c.site, c.build, got, err, c.want)
+		}
+	}
+}
