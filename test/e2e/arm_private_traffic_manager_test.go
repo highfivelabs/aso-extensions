@@ -1,0 +1,83 @@
+// Copyright 2026 High Five Labs
+// SPDX-License-Identifier: Apache-2.0
+
+package e2e
+
+import (
+	"context"
+	"fmt"
+	"testing"
+
+	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
+	"sigs.k8s.io/controller-runtime/pkg/client"
+
+	"github.com/Azure/azure-service-operator/v2/pkg/genruntime"
+
+	network "github.com/highfivelabs/aso-extensions/apis/arm/network/v20261001preview"
+)
+
+// A private Traffic Manager profile with an endpoint, and a topology map with a
+// site, each its own object: changing the parent sends the list Azure holds, so
+// the child stays (docs/plan.md f172).
+func TestPrivateTrafficManagerKeepsChildren(t *testing.T) {
+	ctx := context.Background()
+	ns := namespace(t, "private-tm")
+	strictCredential(t, ns, clientA)
+	trustNamespace(ns)
+	rgID := "/subscriptions/" + subID + "/resourceGroups/" + ns + "-rg"
+	armFake.AddResource(rgID)
+	resourceGroup(t, ns, "rg", ns+"-rg")
+	nw := rgID + "/providers/Microsoft.Network/"
+
+	topology := &network.TopologyMap{
+		ObjectMeta: metav1.ObjectMeta{Namespace: ns, Name: "offices"},
+		Spec:       network.TopologyMap_Spec{Owner: &genruntime.KnownResourceReference{Name: "rg"}, Location: ptr("westeurope")},
+	}
+	site := &network.TopologyMapsSite{
+		ObjectMeta: metav1.ObjectMeta{Namespace: ns, Name: "oslo"},
+		Spec:       network.TopologyMapsSite_Spec{Owner: &genruntime.KnownResourceReference{Name: "offices"}},
+	}
+	profile := &network.PrivateTrafficManagerProfile{
+		ObjectMeta: metav1.ObjectMeta{Namespace: ns, Name: "orders"},
+		Spec:       network.PrivateTrafficManagerProfile_Spec{Owner: &genruntime.KnownResourceReference{Name: "rg"}, Location: ptr("westeurope")},
+	}
+	endpoint := &network.PrivateTrafficManagerProfilesEndpoint{
+		ObjectMeta: metav1.ObjectMeta{Namespace: ns, Name: "primary"},
+		Spec:       network.PrivateTrafficManagerProfilesEndpoint_Spec{Owner: &genruntime.KnownResourceReference{Name: "orders"}},
+	}
+	objs := []conditioned{topology, site, profile, endpoint}
+	for _, o := range objs {
+		if err := k8s.Create(ctx, o); err != nil {
+			t.Fatal(err)
+		}
+	}
+	for _, o := range objs {
+		eventually(t, timeout, o.GetName()+" Ready", ready(o))
+	}
+
+	if err := change(t, topology, func(o *network.TopologyMap) { o.Spec.Tags = map[string]string{"team": "network"} }); err != nil {
+		t.Fatal(err)
+	}
+	if err := change(t, profile, func(o *network.PrivateTrafficManagerProfile) { o.Spec.Tags = map[string]string{"team": "network"} }); err != nil {
+		t.Fatal(err)
+	}
+	mapID, profileID := nw+"topologyMaps/offices", nw+"privateTrafficManagerProfiles/orders"
+	for parent, child := range map[string]string{mapID: mapID + "/sites/oslo", profileID: profileID + "/endpoints/primary"} {
+		expectResource(t, parent, func(r map[string]any) error {
+			if tags, _ := r["tags"].(map[string]any); tags["team"] != "network" {
+				return fmt.Errorf("resource: %v", r)
+			}
+			return nil
+		})
+		if !armFake.HasResource(child) {
+			t.Fatalf("a PUT of %s removed %s", parent, child)
+		}
+	}
+
+	for _, o := range []client.Object{endpoint, profile, site, topology} {
+		if err := k8s.Delete(ctx, o); err != nil {
+			t.Fatal(err)
+		}
+		eventually(t, timeout, o.GetName()+" gone", gone(o))
+	}
+}

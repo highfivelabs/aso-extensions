@@ -109,6 +109,12 @@ typeFilters:
 typeTransformers:
   - group: security
     version: v20231201preview
+    name: AutomationActionLogicApp_STATUS
+    property: Uri
+    remove: true
+    because: a trigger link with a signature; not shown in the status
+  - group: security
+    version: v20231201preview
     name: AutomationActionEventHub_STATUS
     property: ConnectionString
     remove: true
@@ -413,6 +419,8 @@ groupModelConfiguration:
       WorkspaceResourceId:
         $referenceType: arm # autolabel: review
     AutomationActionLogicApp:
+      Uri:
+        $importSecretMode: optional # a trigger link, which has a signature: from a Secret (uriFromSecret)
       LogicAppResourceId:
         $referenceType: arm # autolabel: review
   2023-05-01:

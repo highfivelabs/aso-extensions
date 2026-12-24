@@ -49,7 +49,16 @@ var (
 	seResource        = regexp.MustCompile(`(?i)^/subscriptions/[^/]+(/resourcegroups/[^/]+(/providers/microsoft\.storage/storageaccounts/[^/]+)?)?$`)
 )
 
+// A private Traffic Manager profile lists its endpoints, and a topology map its
+// sites, in the same way (docs/plan.md f156).
+var (
+	privateTMProfile = regexp.MustCompile(`(?i)/providers/microsoft\.network/privatetrafficmanagerprofiles/[^/]+$`)
+	topologyMap      = regexp.MustCompile(`(?i)/providers/microsoft\.network/topologymaps/[^/]+$`)
+)
+
 func init() {
+	erChildLists[privateTMProfile] = []string{"endpoints"}
+	erChildLists[topologyMap] = []string{"sites"}
 	erChildLists[routeFilter] = []string{"rules"}
 	erChildLists[sePolicy] = []string{"serviceEndpointPolicyDefinitions"}
 	childSegment[routeFilter] = map[string]string{"rules": "routeFilterRules"}

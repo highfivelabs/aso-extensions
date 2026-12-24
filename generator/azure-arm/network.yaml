@@ -794,6 +794,12 @@ groupModelConfiguration:
     TopologyMaps_Site:
       $exportAs: TopologyMapsSite
       $supportedFrom: v0.1.0
+    PrivateTrafficManagerProfileProperties:
+      Endpoints:
+        $resourceLifecycleOwnedByParent: PrivateTrafficManagerProfile # endpoints, kept on a profile's PUT by its extension, as a circuit keeps its peerings
+    TopologyMapProperties:
+      Sites:
+        $resourceLifecycleOwnedByParent: TopologyMap # sites, kept on a map's PUT by its extension
     # The one variant of a health policy, no resource of its own.
     ProbeHealthPolicy:
       $resourceEmbeddedInParent: PrivateTrafficManagerProfiles_HealthPolicy

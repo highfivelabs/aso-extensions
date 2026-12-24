@@ -25,9 +25,6 @@ typeTransformers:
     property: SystemData
     remove: true
     because: Azure sets it; the spec does not mark it read-only (as ASO's FluxConfiguration_Spec)
-  # A connection's provisioningState stays in its spec: it comes from
-  # common-types v3's PrivateEndpointConnectionProperties, shared with other
-  # groups, and is removable only there. Azure ignores it on a PUT.
 
 groupModelConfiguration:
   2023-05-01:

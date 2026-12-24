@@ -31,6 +31,10 @@ var credentialName = regexp.MustCompile(`(?i)(password|passphrase|connectionstri
 // signature, or a link with one.
 var credentialText = regexp.MustCompile(`(?i)\bSAS (key|token|ur[il])\b|shared access signature`)
 
+// protectedName is a property that Azure itself calls protected, an extension's
+// settings or a script's parameters, whatever its type.
+var protectedName = regexp.MustCompile(`(?i)protected(settings|parameters)$`)
+
 // A user may read an object without the right to read Secrets, so no status
 // shows a value that the spec takes from a Secret, nor one whose name or
 // description says it is a credential. One that only looks like one is in
@@ -98,16 +102,18 @@ func TestCredentialsFindsEachForm(t *testing.T) {
 		"location":          str,
 	}}
 	status := jsonSchema{Properties: map[string]jsonSchema{
-		"token":          str,
-		"headers":        stringMap,
-		"items":          list(map[string]jsonSchema{"value": str}),
-		"location":       str,
-		"adminPassword":  str,
-		"sasKeyForLabel": str,
-		"scriptLink":     {Type: "string", Description: "A storage blob with SAS URI, or a public one."},
+		"token":               str,
+		"headers":             stringMap,
+		"items":               list(map[string]jsonSchema{"value": str}),
+		"location":            str,
+		"adminPassword":       str,
+		"sasKeyForLabel":      str,
+		"scriptLink":          {Type: "string", Description: "A storage blob with SAS URI, or a public one."},
+		"protectedSettings":   {},
+		"protectedParameters": list(map[string]jsonSchema{"name": str, "value": str}),
 	}}
 	got := strings.Join(credentials(&spec, &status, ""), " ")
-	if want := "adminPassword headers items[].value sasKeyForLabel scriptLink token"; got != want {
+	if want := "adminPassword headers items[].value protectedParameters protectedSettings sasKeyForLabel scriptLink token"; got != want {
 		t.Fatalf("found %q, want %q", got, want)
 	}
 }
@@ -122,7 +128,7 @@ func credentials(spec, status *jsonSchema, path string) []string {
 		at := path + name
 		sp := spec.Properties[name]
 		_, twin := spec.Properties[name+"FromSecret"]
-		if holdsText(&st) && (twin || isSecretReference(&sp) || credentialName.MatchString(name) || credentialText.MatchString(st.Description)) {
+		if protectedName.MatchString(name) || holdsText(&st) && (twin || isSecretReference(&sp) || credentialName.MatchString(name) || credentialText.MatchString(st.Description)) {
 			found = append(found, at)
 			continue
 		}

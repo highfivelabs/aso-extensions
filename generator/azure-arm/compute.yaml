@@ -1,6 +1,30 @@
 typeTransformers:
   - group: compute
     version: v20260401
+    name: VirtualMachineRunCommandProperties_STATUS
+    property: ProtectedParameters
+    remove: true
+    because: a credential; not shown in the status
+  - group: compute
+    version: v20220301
+    name: VirtualMachineRunCommandProperties_STATUS
+    property: ProtectedParameters
+    remove: true
+    because: a credential; not shown in the status
+  - group: compute
+    version: v20250401
+    name: VirtualMachineExtensionProperties_STATUS
+    property: ProtectedSettings
+    remove: true
+    because: a credential; not shown in the status
+  - group: compute
+    version: v20250401
+    name: AdditionalUnattendContent_STATUS
+    property: Content
+    remove: true
+    because: may hold a password (the AutoLogon setting)
+  - group: compute
+    version: v20260401
     name: VirtualMachineExtensionProperties
     property: ProtectedSettings
     target:
@@ -220,6 +244,9 @@ groupModelConfiguration:
         $importSecretMode: optional # a URL, or one with a SAS token from a Secret
       ErrorBlobUri:
         $importSecretMode: optional # the same
+    RunCommandInputParameter:
+      Value:
+        $importSecretMode: optional # a parameter's value; a protected one's from a Secret (both lists have this type)
     VirtualMachineRunCommandScriptSource:
       GalleryScriptReferenceId:
         $referenceType: arm # a gallery script version, our GalleriesScriptsVersion (autolabel wrote simple; reviewed)
@@ -254,6 +281,9 @@ groupModelConfiguration:
         $importSecretMode: optional # a URL, or one with a SAS token from a Secret
       ErrorBlobUri:
         $importSecretMode: optional # the same
+    RunCommandInputParameter:
+      Value:
+        $importSecretMode: optional # a parameter's value; a protected one's from a Secret (both lists have this type)
     VirtualMachineRunCommandScriptSource:
       ScriptUri:
         $importSecretMode: optional # a URL, or one with a SAS token from a Secret
@@ -347,6 +377,9 @@ groupModelConfiguration:
     SubResource:
       Id:
         $referenceType: arm # a load balancer part, a subnet, a vault or another cloud service
+    AdditionalUnattendContent:
+      Content:
+        $importSecretMode: optional # may hold a password (the AutoLogon setting): from a Secret (contentFromSecret)
     CloudServiceProperties:
       PackageUrl:
         $importSecretMode: required # a link that may carry a SAS token
