@@ -29,6 +29,8 @@ ManagedInstancesDistributedAvailabilityGroupExtension: Object (0 properties)
 
 ManagedInstancesDnsAliasExtension: Object (0 properties)
 
+ManagedInstancesDroppedDatabasesShortTermRetentionPolicyExtension: Object (0 properties)
+
 ManagedInstancesDtcExtension: Object (0 properties)
 
 ManagedInstancesEncryptionProtectorExtension: Object (0 properties)
@@ -58,6 +60,8 @@ ServersDatabasesGeoBackupPolicyExtension: Object (0 properties)
 ServersDatabasesLedgerDigestUploadExtension: Object (0 properties)
 
 ServersDatabasesMaintenanceWindowExtension: Object (0 properties)
+
+ServersDatabasesReplicationLinkExtension: Object (0 properties)
 
 ServersDatabasesSensitivityLabelExtension: Object (0 properties)
 

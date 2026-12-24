@@ -347,6 +347,9 @@ import (
 	fluidrelay_customizations "github.com/highfivelabs/aso-extensions/apis/arm/fluidrelay/customizations"
 	fluidrelay_v20220601 "github.com/highfivelabs/aso-extensions/apis/arm/fluidrelay/v20220601"
 	fluidrelay_v20220601s "github.com/highfivelabs/aso-extensions/apis/arm/fluidrelay/v20220601/storage"
+	frontdoor_customizations "github.com/highfivelabs/aso-extensions/apis/arm/frontdoor/customizations"
+	frontdoor_v20260401 "github.com/highfivelabs/aso-extensions/apis/arm/frontdoor/v20260401"
+	frontdoor_v20260401s "github.com/highfivelabs/aso-extensions/apis/arm/frontdoor/v20260401/storage"
 	github_customizations "github.com/highfivelabs/aso-extensions/apis/arm/github/customizations"
 	github_v20240402 "github.com/highfivelabs/aso-extensions/apis/arm/github/v20240402"
 	github_v20240402s "github.com/highfivelabs/aso-extensions/apis/arm/github/v20240402/storage"
@@ -5906,6 +5909,10 @@ func getKnownStorageTypes() []*registration.StorageType {
 	result = append(result, &registration.StorageType{Obj: new(fileshares_v20260601.FileSharesFileShareSnapshot)})
 	result = append(result, &registration.StorageType{Obj: new(fileshares_v20260601.FileSharesPrivateEndpointConnection)})
 	result = append(result, &registration.StorageType{Obj: new(fluidrelay_v20220601.FluidRelayServer)})
+	result = append(result, &registration.StorageType{Obj: new(frontdoor_v20260401.FrontDoor)})
+	result = append(result, &registration.StorageType{Obj: new(frontdoor_v20260401.FrontDoorsRulesEngine)})
+	result = append(result, &registration.StorageType{Obj: new(frontdoor_v20260401.NetworkExperimentProfile)})
+	result = append(result, &registration.StorageType{Obj: new(frontdoor_v20260401.NetworkExperimentProfilesExperiment)})
 	result = append(result, &registration.StorageType{Obj: new(github_v20240402.NetworkSetting)})
 	result = append(result, &registration.StorageType{Obj: new(graphservices_v20230413.Account)})
 	result = append(result, &registration.StorageType{
@@ -6885,6 +6892,7 @@ func getKnownStorageTypes() []*registration.StorageType {
 			},
 		},
 	})
+	result = append(result, &registration.StorageType{Obj: new(network_v20260301.ApplicationGatewaysPrivateEndpointConnection)})
 	result = append(result, &registration.StorageType{Obj: new(network_v20260301.ApplicationSecurityGroupsAddressPrefixSet)})
 	result = append(result, &registration.StorageType{Obj: new(network_v20260301.AuthenticationPolicy)})
 	result = append(result, &registration.StorageType{Obj: new(network_v20260301.CustomIpPrefix)})
@@ -6953,6 +6961,26 @@ func getKnownStorageTypes() []*registration.StorageType {
 			},
 		},
 	})
+	result = append(result, &registration.StorageType{Obj: new(network_v20260301.ExpressRouteCrossConnection)})
+	result = append(result, &registration.StorageType{
+		Obj: new(network_v20260301.ExpressRouteCrossConnectionsPeering),
+		Indexes: []registration.Index{
+			{
+				Key:  ".spec.sharedKey",
+				Func: indexNetworkExpressRouteCrossConnectionsPeeringSharedKey,
+			},
+		},
+		Watches: []registration.Watch{
+			{
+				Type: &v1.Secret{},
+				MakeEventHandler: watchSecretsFactory(
+					[]string{
+						".spec.sharedKey",
+					},
+					&network_v20260301.ExpressRouteCrossConnectionsPeeringList{}),
+			},
+		},
+	})
 	result = append(result, &registration.StorageType{Obj: new(network_v20260301.ExpressRouteGateway)})
 	result = append(result, &registration.StorageType{
 		Obj: new(network_v20260301.ExpressRouteGatewaysExpressRouteConnection),
@@ -6981,6 +7009,7 @@ func getKnownStorageTypes() []*registration.StorageType {
 	result = append(result, &registration.StorageType{Obj: new(network_v20260301.FirewallPoliciesKubeSelectorGroup)})
 	result = append(result, &registration.StorageType{Obj: new(network_v20260301.FirewallPoliciesRuleCollectionGroupDraft)})
 	result = append(result, &registration.StorageType{Obj: new(network_v20260301.FirewallPoliciesSignatureOverride)})
+	result = append(result, &registration.StorageType{Obj: new(network_v20260301.FirstPartyServiceTag)})
 	result = append(result, &registration.StorageType{Obj: new(network_v20260301.InterconnectGroup)})
 	result = append(result, &registration.StorageType{Obj: new(network_v20260301.IpAllocation)})
 	result = append(result, &registration.StorageType{Obj: new(network_v20260301.IpGroup)})
@@ -7034,6 +7063,7 @@ func getKnownStorageTypes() []*registration.StorageType {
 	result = append(result, &registration.StorageType{Obj: new(network_v20260301.NetworkWatchersConnectionMonitor)})
 	result = append(result, &registration.StorageType{Obj: new(network_v20260301.NetworkWatchersPacketCapture)})
 	result = append(result, &registration.StorageType{Obj: new(network_v20260301.P2sVpnGateway)})
+	result = append(result, &registration.StorageType{Obj: new(network_v20260301.PrivateLinkServicesPrivateEndpointConnection)})
 	result = append(result, &registration.StorageType{Obj: new(network_v20260301.RouteFilter)})
 	result = append(result, &registration.StorageType{Obj: new(network_v20260301.RouteFiltersRouteFilterRule)})
 	result = append(result, &registration.StorageType{Obj: new(network_v20260301.SecurityPartnerProvider)})
@@ -7050,6 +7080,7 @@ func getKnownStorageTypes() []*registration.StorageType {
 	result = append(result, &registration.StorageType{Obj: new(network_v20260301.VirtualHubsRouteTable)})
 	result = append(result, &registration.StorageType{Obj: new(network_v20260301.VirtualHubsRoutingIntent)})
 	result = append(result, &registration.StorageType{Obj: new(network_v20260301.VirtualNetworkAppliance)})
+	result = append(result, &registration.StorageType{Obj: new(network_v20260301.VirtualNetworkAppliancesCapability)})
 	result = append(result, &registration.StorageType{
 		Obj: new(network_v20260301.VirtualNetworkGatewayConnection),
 		Indexes: []registration.Index{
@@ -7100,6 +7131,25 @@ func getKnownStorageTypes() []*registration.StorageType {
 		},
 	})
 	result = append(result, &registration.StorageType{
+		Obj: new(network_v20260301.VpnGatewaysVpnConnectionsLinkSharedKey),
+		Indexes: []registration.Index{
+			{
+				Key:  ".spec.properties.sharedKey",
+				Func: indexNetworkVpnGatewaysVpnConnectionsLinkSharedKeySharedKey,
+			},
+		},
+		Watches: []registration.Watch{
+			{
+				Type: &v1.Secret{},
+				MakeEventHandler: watchSecretsFactory(
+					[]string{
+						".spec.properties.sharedKey",
+					},
+					&network_v20260301.VpnGatewaysVpnConnectionsLinkSharedKeyList{}),
+			},
+		},
+	})
+	result = append(result, &registration.StorageType{
 		Obj: new(network_v20260301.VpnServerConfiguration),
 		Indexes: []registration.Index{
 			{
@@ -7123,6 +7173,7 @@ func getKnownStorageTypes() []*registration.StorageType {
 			},
 		},
 	})
+	result = append(result, &registration.StorageType{Obj: new(network_v20260301.VpnServerConfigurationsConfigurationPolicyGroup)})
 	result = append(result, &registration.StorageType{
 		Obj: new(network_v20260301.VpnSite),
 		Indexes: []registration.Index{
@@ -8073,6 +8124,7 @@ func getKnownStorageTypes() []*registration.StorageType {
 	result = append(result, &registration.StorageType{Obj: new(securityinsights_v20251001p.WorkspaceManagerGroup)})
 	result = append(result, &registration.StorageType{Obj: new(securityinsights_v20251001p.WorkspaceManagerMember)})
 	result = append(result, &registration.StorageType{Obj: new(servicebus_v20260101.NamespacesDisasterRecoveryConfig)})
+	result = append(result, &registration.StorageType{Obj: new(servicebus_v20260101.NamespacesMigrationConfiguration)})
 	result = append(result, &registration.StorageType{Obj: new(servicebus_v20260101.NamespacesNetworkRuleSet)})
 	result = append(result, &registration.StorageType{Obj: new(servicebus_v20260101.NamespacesPrivateEndpointConnection)})
 	result = append(result, &registration.StorageType{Obj: new(servicefabric_v20210601.Cluster)})
@@ -8390,6 +8442,7 @@ func getKnownStorageTypes() []*registration.StorageType {
 	result = append(result, &registration.StorageType{Obj: new(sql_v20250101.ManagedInstancesDatabasesVulnerabilityAssessmentsBaseline)})
 	result = append(result, &registration.StorageType{Obj: new(sql_v20250101.ManagedInstancesDistributedAvailabilityGroup)})
 	result = append(result, &registration.StorageType{Obj: new(sql_v20250101.ManagedInstancesDnsAlias)})
+	result = append(result, &registration.StorageType{Obj: new(sql_v20250101.ManagedInstancesDroppedDatabasesShortTermRetentionPolicy)})
 	result = append(result, &registration.StorageType{Obj: new(sql_v20250101.ManagedInstancesDtc)})
 	result = append(result, &registration.StorageType{Obj: new(sql_v20250101.ManagedInstancesEncryptionProtector)})
 	result = append(result, &registration.StorageType{Obj: new(sql_v20250101.ManagedInstancesKey)})
@@ -8458,6 +8511,7 @@ func getKnownStorageTypes() []*registration.StorageType {
 	result = append(result, &registration.StorageType{Obj: new(sql_v20250101.ServersDatabasesGeoBackupPolicy)})
 	result = append(result, &registration.StorageType{Obj: new(sql_v20250101.ServersDatabasesLedgerDigestUpload)})
 	result = append(result, &registration.StorageType{Obj: new(sql_v20250101.ServersDatabasesMaintenanceWindow)})
+	result = append(result, &registration.StorageType{Obj: new(sql_v20250101.ServersDatabasesReplicationLink)})
 	result = append(result, &registration.StorageType{Obj: new(sql_v20250101.ServersDatabasesSensitivityLabel)})
 	result = append(result, &registration.StorageType{Obj: new(sql_v20250101.ServersDatabasesSqlVulnerabilityAssessmentsBaseline)})
 	result = append(result, &registration.StorageType{Obj: new(sql_v20250101.ServersDatabasesSqlVulnerabilityAssessmentsBaselinesRule)})
@@ -11557,6 +11611,18 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(fileshares_v20260601s.FileSharesPrivateEndpointConnection)})
 	result = append(result, &registration.KnownType{Obj: new(fluidrelay_v20220601.FluidRelayServer)})
 	result = append(result, &registration.KnownType{Obj: new(fluidrelay_v20220601s.FluidRelayServer)})
+	result = append(
+		result,
+		&registration.KnownType{Obj: new(frontdoor_v20260401.FrontDoor)},
+		&registration.KnownType{Obj: new(frontdoor_v20260401.FrontDoorsRulesEngine)},
+		&registration.KnownType{Obj: new(frontdoor_v20260401.NetworkExperimentProfile)},
+		&registration.KnownType{Obj: new(frontdoor_v20260401.NetworkExperimentProfilesExperiment)})
+	result = append(
+		result,
+		&registration.KnownType{Obj: new(frontdoor_v20260401s.FrontDoor)},
+		&registration.KnownType{Obj: new(frontdoor_v20260401s.FrontDoorsRulesEngine)},
+		&registration.KnownType{Obj: new(frontdoor_v20260401s.NetworkExperimentProfile)},
+		&registration.KnownType{Obj: new(frontdoor_v20260401s.NetworkExperimentProfilesExperiment)})
 	result = append(result, &registration.KnownType{Obj: new(github_v20240402.NetworkSetting)})
 	result = append(result, &registration.KnownType{Obj: new(github_v20240402s.NetworkSetting)})
 	result = append(result, &registration.KnownType{Obj: new(graphservices_v20230413.Account)})
@@ -12114,6 +12180,7 @@ func getKnownTypes() []*registration.KnownType {
 	result = append(
 		result,
 		&registration.KnownType{Obj: new(network_v20260301.ApplicationGateway)},
+		&registration.KnownType{Obj: new(network_v20260301.ApplicationGatewaysPrivateEndpointConnection)},
 		&registration.KnownType{Obj: new(network_v20260301.ApplicationSecurityGroupsAddressPrefixSet)},
 		&registration.KnownType{Obj: new(network_v20260301.AuthenticationPolicy)},
 		&registration.KnownType{Obj: new(network_v20260301.CustomIpPrefix)},
@@ -12123,6 +12190,8 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(network_v20260301.ExpressRouteCircuitsAuthorization)},
 		&registration.KnownType{Obj: new(network_v20260301.ExpressRouteCircuitsPeering)},
 		&registration.KnownType{Obj: new(network_v20260301.ExpressRouteCircuitsPeeringsConnection)},
+		&registration.KnownType{Obj: new(network_v20260301.ExpressRouteCrossConnection)},
+		&registration.KnownType{Obj: new(network_v20260301.ExpressRouteCrossConnectionsPeering)},
 		&registration.KnownType{Obj: new(network_v20260301.ExpressRouteGateway)},
 		&registration.KnownType{Obj: new(network_v20260301.ExpressRouteGatewaysExpressRouteConnection)},
 		&registration.KnownType{Obj: new(network_v20260301.ExpressRouteLag)},
@@ -12133,6 +12202,7 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(network_v20260301.FirewallPoliciesKubeSelectorGroup)},
 		&registration.KnownType{Obj: new(network_v20260301.FirewallPoliciesRuleCollectionGroupDraft)},
 		&registration.KnownType{Obj: new(network_v20260301.FirewallPoliciesSignatureOverride)},
+		&registration.KnownType{Obj: new(network_v20260301.FirstPartyServiceTag)},
 		&registration.KnownType{Obj: new(network_v20260301.InterconnectGroup)},
 		&registration.KnownType{Obj: new(network_v20260301.IpAllocation)},
 		&registration.KnownType{Obj: new(network_v20260301.IpGroup)},
@@ -12168,6 +12238,7 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(network_v20260301.NetworkWatchersConnectionMonitor)},
 		&registration.KnownType{Obj: new(network_v20260301.NetworkWatchersPacketCapture)},
 		&registration.KnownType{Obj: new(network_v20260301.P2sVpnGateway)},
+		&registration.KnownType{Obj: new(network_v20260301.PrivateLinkServicesPrivateEndpointConnection)},
 		&registration.KnownType{Obj: new(network_v20260301.RouteFilter)},
 		&registration.KnownType{Obj: new(network_v20260301.RouteFiltersRouteFilterRule)},
 		&registration.KnownType{Obj: new(network_v20260301.SecurityPartnerProvider)},
@@ -12184,6 +12255,7 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(network_v20260301.VirtualHubsRouteTable)},
 		&registration.KnownType{Obj: new(network_v20260301.VirtualHubsRoutingIntent)},
 		&registration.KnownType{Obj: new(network_v20260301.VirtualNetworkAppliance)},
+		&registration.KnownType{Obj: new(network_v20260301.VirtualNetworkAppliancesCapability)},
 		&registration.KnownType{Obj: new(network_v20260301.VirtualNetworkGatewayConnection)},
 		&registration.KnownType{Obj: new(network_v20260301.VirtualNetworkTap)},
 		&registration.KnownType{Obj: new(network_v20260301.VirtualRouter)},
@@ -12192,11 +12264,14 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(network_v20260301.VpnGateway)},
 		&registration.KnownType{Obj: new(network_v20260301.VpnGatewaysNatRule)},
 		&registration.KnownType{Obj: new(network_v20260301.VpnGatewaysVpnConnection)},
+		&registration.KnownType{Obj: new(network_v20260301.VpnGatewaysVpnConnectionsLinkSharedKey)},
 		&registration.KnownType{Obj: new(network_v20260301.VpnServerConfiguration)},
+		&registration.KnownType{Obj: new(network_v20260301.VpnServerConfigurationsConfigurationPolicyGroup)},
 		&registration.KnownType{Obj: new(network_v20260301.VpnSite)})
 	result = append(
 		result,
 		&registration.KnownType{Obj: new(network_v20260301s.ApplicationGateway)},
+		&registration.KnownType{Obj: new(network_v20260301s.ApplicationGatewaysPrivateEndpointConnection)},
 		&registration.KnownType{Obj: new(network_v20260301s.ApplicationSecurityGroupsAddressPrefixSet)},
 		&registration.KnownType{Obj: new(network_v20260301s.AuthenticationPolicy)},
 		&registration.KnownType{Obj: new(network_v20260301s.CustomIpPrefix)},
@@ -12206,6 +12281,8 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(network_v20260301s.ExpressRouteCircuitsAuthorization)},
 		&registration.KnownType{Obj: new(network_v20260301s.ExpressRouteCircuitsPeering)},
 		&registration.KnownType{Obj: new(network_v20260301s.ExpressRouteCircuitsPeeringsConnection)},
+		&registration.KnownType{Obj: new(network_v20260301s.ExpressRouteCrossConnection)},
+		&registration.KnownType{Obj: new(network_v20260301s.ExpressRouteCrossConnectionsPeering)},
 		&registration.KnownType{Obj: new(network_v20260301s.ExpressRouteGateway)},
 		&registration.KnownType{Obj: new(network_v20260301s.ExpressRouteGatewaysExpressRouteConnection)},
 		&registration.KnownType{Obj: new(network_v20260301s.ExpressRouteLag)},
@@ -12216,6 +12293,7 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(network_v20260301s.FirewallPoliciesKubeSelectorGroup)},
 		&registration.KnownType{Obj: new(network_v20260301s.FirewallPoliciesRuleCollectionGroupDraft)},
 		&registration.KnownType{Obj: new(network_v20260301s.FirewallPoliciesSignatureOverride)},
+		&registration.KnownType{Obj: new(network_v20260301s.FirstPartyServiceTag)},
 		&registration.KnownType{Obj: new(network_v20260301s.InterconnectGroup)},
 		&registration.KnownType{Obj: new(network_v20260301s.IpAllocation)},
 		&registration.KnownType{Obj: new(network_v20260301s.IpGroup)},
@@ -12251,6 +12329,7 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(network_v20260301s.NetworkWatchersConnectionMonitor)},
 		&registration.KnownType{Obj: new(network_v20260301s.NetworkWatchersPacketCapture)},
 		&registration.KnownType{Obj: new(network_v20260301s.P2sVpnGateway)},
+		&registration.KnownType{Obj: new(network_v20260301s.PrivateLinkServicesPrivateEndpointConnection)},
 		&registration.KnownType{Obj: new(network_v20260301s.RouteFilter)},
 		&registration.KnownType{Obj: new(network_v20260301s.RouteFiltersRouteFilterRule)},
 		&registration.KnownType{Obj: new(network_v20260301s.SecurityPartnerProvider)},
@@ -12267,6 +12346,7 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(network_v20260301s.VirtualHubsRouteTable)},
 		&registration.KnownType{Obj: new(network_v20260301s.VirtualHubsRoutingIntent)},
 		&registration.KnownType{Obj: new(network_v20260301s.VirtualNetworkAppliance)},
+		&registration.KnownType{Obj: new(network_v20260301s.VirtualNetworkAppliancesCapability)},
 		&registration.KnownType{Obj: new(network_v20260301s.VirtualNetworkGatewayConnection)},
 		&registration.KnownType{Obj: new(network_v20260301s.VirtualNetworkTap)},
 		&registration.KnownType{Obj: new(network_v20260301s.VirtualRouter)},
@@ -12275,7 +12355,9 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(network_v20260301s.VpnGateway)},
 		&registration.KnownType{Obj: new(network_v20260301s.VpnGatewaysNatRule)},
 		&registration.KnownType{Obj: new(network_v20260301s.VpnGatewaysVpnConnection)},
+		&registration.KnownType{Obj: new(network_v20260301s.VpnGatewaysVpnConnectionsLinkSharedKey)},
 		&registration.KnownType{Obj: new(network_v20260301s.VpnServerConfiguration)},
+		&registration.KnownType{Obj: new(network_v20260301s.VpnServerConfigurationsConfigurationPolicyGroup)},
 		&registration.KnownType{Obj: new(network_v20260301s.VpnSite)})
 	result = append(
 		result,
@@ -12780,11 +12862,13 @@ func getKnownTypes() []*registration.KnownType {
 	result = append(
 		result,
 		&registration.KnownType{Obj: new(servicebus_v20260101.NamespacesDisasterRecoveryConfig)},
+		&registration.KnownType{Obj: new(servicebus_v20260101.NamespacesMigrationConfiguration)},
 		&registration.KnownType{Obj: new(servicebus_v20260101.NamespacesNetworkRuleSet)},
 		&registration.KnownType{Obj: new(servicebus_v20260101.NamespacesPrivateEndpointConnection)})
 	result = append(
 		result,
 		&registration.KnownType{Obj: new(servicebus_v20260101s.NamespacesDisasterRecoveryConfig)},
+		&registration.KnownType{Obj: new(servicebus_v20260101s.NamespacesMigrationConfiguration)},
 		&registration.KnownType{Obj: new(servicebus_v20260101s.NamespacesNetworkRuleSet)},
 		&registration.KnownType{Obj: new(servicebus_v20260101s.NamespacesPrivateEndpointConnection)})
 	result = append(
@@ -12887,6 +12971,7 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(sql_v20250101.ManagedInstancesDatabasesVulnerabilityAssessmentsBaseline)},
 		&registration.KnownType{Obj: new(sql_v20250101.ManagedInstancesDistributedAvailabilityGroup)},
 		&registration.KnownType{Obj: new(sql_v20250101.ManagedInstancesDnsAlias)},
+		&registration.KnownType{Obj: new(sql_v20250101.ManagedInstancesDroppedDatabasesShortTermRetentionPolicy)},
 		&registration.KnownType{Obj: new(sql_v20250101.ManagedInstancesDtc)},
 		&registration.KnownType{Obj: new(sql_v20250101.ManagedInstancesEncryptionProtector)},
 		&registration.KnownType{Obj: new(sql_v20250101.ManagedInstancesKey)},
@@ -12902,6 +12987,7 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(sql_v20250101.ServersDatabasesGeoBackupPolicy)},
 		&registration.KnownType{Obj: new(sql_v20250101.ServersDatabasesLedgerDigestUpload)},
 		&registration.KnownType{Obj: new(sql_v20250101.ServersDatabasesMaintenanceWindow)},
+		&registration.KnownType{Obj: new(sql_v20250101.ServersDatabasesReplicationLink)},
 		&registration.KnownType{Obj: new(sql_v20250101.ServersDatabasesSensitivityLabel)},
 		&registration.KnownType{Obj: new(sql_v20250101.ServersDatabasesSqlVulnerabilityAssessmentsBaseline)},
 		&registration.KnownType{Obj: new(sql_v20250101.ServersDatabasesSqlVulnerabilityAssessmentsBaselinesRule)},
@@ -12939,6 +13025,7 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(sql_v20250101s.ManagedInstancesDatabasesVulnerabilityAssessmentsBaseline)},
 		&registration.KnownType{Obj: new(sql_v20250101s.ManagedInstancesDistributedAvailabilityGroup)},
 		&registration.KnownType{Obj: new(sql_v20250101s.ManagedInstancesDnsAlias)},
+		&registration.KnownType{Obj: new(sql_v20250101s.ManagedInstancesDroppedDatabasesShortTermRetentionPolicy)},
 		&registration.KnownType{Obj: new(sql_v20250101s.ManagedInstancesDtc)},
 		&registration.KnownType{Obj: new(sql_v20250101s.ManagedInstancesEncryptionProtector)},
 		&registration.KnownType{Obj: new(sql_v20250101s.ManagedInstancesKey)},
@@ -12954,6 +13041,7 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(sql_v20250101s.ServersDatabasesGeoBackupPolicy)},
 		&registration.KnownType{Obj: new(sql_v20250101s.ServersDatabasesLedgerDigestUpload)},
 		&registration.KnownType{Obj: new(sql_v20250101s.ServersDatabasesMaintenanceWindow)},
+		&registration.KnownType{Obj: new(sql_v20250101s.ServersDatabasesReplicationLink)},
 		&registration.KnownType{Obj: new(sql_v20250101s.ServersDatabasesSensitivityLabel)},
 		&registration.KnownType{Obj: new(sql_v20250101s.ServersDatabasesSqlVulnerabilityAssessmentsBaseline)},
 		&registration.KnownType{Obj: new(sql_v20250101s.ServersDatabasesSqlVulnerabilityAssessmentsBaselinesRule)},
@@ -13528,6 +13616,8 @@ func createScheme() *runtime.Scheme {
 	_ = fileshares_v20260601s.AddToScheme(scheme)
 	_ = fluidrelay_v20220601.AddToScheme(scheme)
 	_ = fluidrelay_v20220601s.AddToScheme(scheme)
+	_ = frontdoor_v20260401.AddToScheme(scheme)
+	_ = frontdoor_v20260401s.AddToScheme(scheme)
 	_ = github_v20240402.AddToScheme(scheme)
 	_ = github_v20240402s.AddToScheme(scheme)
 	_ = graphservices_v20230413.AddToScheme(scheme)
@@ -14560,6 +14650,10 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &fileshares_customizations.FileSharesFileShareSnapshotExtension{})
 	result = append(result, &fileshares_customizations.FileSharesPrivateEndpointConnectionExtension{})
 	result = append(result, &fluidrelay_customizations.FluidRelayServerExtension{})
+	result = append(result, &frontdoor_customizations.FrontDoorExtension{})
+	result = append(result, &frontdoor_customizations.FrontDoorsRulesEngineExtension{})
+	result = append(result, &frontdoor_customizations.NetworkExperimentProfileExtension{})
+	result = append(result, &frontdoor_customizations.NetworkExperimentProfilesExperimentExtension{})
 	result = append(result, &github_customizations.NetworkSettingExtension{})
 	result = append(result, &graphservices_customizations.AccountExtension{})
 	result = append(result, &guestconfiguration_customizations.GuestConfigurationAssignmentExtension{})
@@ -14791,6 +14885,7 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &netapp_customizations.NetAppAccountsSnapshotPolicyExtension{})
 	result = append(result, &netapp_customizations.NetAppAccountsVolumeGroupExtension{})
 	result = append(result, &network_customizations.ApplicationGatewayExtension{})
+	result = append(result, &network_customizations.ApplicationGatewaysPrivateEndpointConnectionExtension{})
 	result = append(result, &network_customizations.ApplicationSecurityGroupsAddressPrefixSetExtension{})
 	result = append(result, &network_customizations.AuthenticationPolicyExtension{})
 	result = append(result, &network_customizations.CustomIpPrefixExtension{})
@@ -14805,6 +14900,8 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &network_customizations.ExpressRouteCircuitsAuthorizationExtension{})
 	result = append(result, &network_customizations.ExpressRouteCircuitsPeeringExtension{})
 	result = append(result, &network_customizations.ExpressRouteCircuitsPeeringsConnectionExtension{})
+	result = append(result, &network_customizations.ExpressRouteCrossConnectionExtension{})
+	result = append(result, &network_customizations.ExpressRouteCrossConnectionsPeeringExtension{})
 	result = append(result, &network_customizations.ExpressRouteGatewayExtension{})
 	result = append(result, &network_customizations.ExpressRouteGatewaysExpressRouteConnectionExtension{})
 	result = append(result, &network_customizations.ExpressRouteLagExtension{})
@@ -14815,6 +14912,7 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &network_customizations.FirewallPoliciesKubeSelectorGroupExtension{})
 	result = append(result, &network_customizations.FirewallPoliciesRuleCollectionGroupDraftExtension{})
 	result = append(result, &network_customizations.FirewallPoliciesSignatureOverrideExtension{})
+	result = append(result, &network_customizations.FirstPartyServiceTagExtension{})
 	result = append(result, &network_customizations.InterconnectGroupExtension{})
 	result = append(result, &network_customizations.IpAllocationExtension{})
 	result = append(result, &network_customizations.IpGroupExtension{})
@@ -14857,6 +14955,7 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &network_customizations.NetworkWatchersPacketCaptureExtension{})
 	result = append(result, &network_customizations.P2sVpnGatewayExtension{})
 	result = append(result, &network_customizations.PrivateDnsZonesSOARecordExtension{})
+	result = append(result, &network_customizations.PrivateLinkServicesPrivateEndpointConnectionExtension{})
 	result = append(result, &network_customizations.RouteFilterExtension{})
 	result = append(result, &network_customizations.RouteFiltersRouteFilterRuleExtension{})
 	result = append(result, &network_customizations.SecurityPartnerProviderExtension{})
@@ -14873,6 +14972,7 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &network_customizations.VirtualHubsRouteTableExtension{})
 	result = append(result, &network_customizations.VirtualHubsRoutingIntentExtension{})
 	result = append(result, &network_customizations.VirtualNetworkApplianceExtension{})
+	result = append(result, &network_customizations.VirtualNetworkAppliancesCapabilityExtension{})
 	result = append(result, &network_customizations.VirtualNetworkGatewayConnectionExtension{})
 	result = append(result, &network_customizations.VirtualNetworkTapExtension{})
 	result = append(result, &network_customizations.VirtualRouterExtension{})
@@ -14881,7 +14981,9 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &network_customizations.VpnGatewayExtension{})
 	result = append(result, &network_customizations.VpnGatewaysNatRuleExtension{})
 	result = append(result, &network_customizations.VpnGatewaysVpnConnectionExtension{})
+	result = append(result, &network_customizations.VpnGatewaysVpnConnectionsLinkSharedKeyExtension{})
 	result = append(result, &network_customizations.VpnServerConfigurationExtension{})
+	result = append(result, &network_customizations.VpnServerConfigurationsConfigurationPolicyGroupExtension{})
 	result = append(result, &network_customizations.VpnSiteExtension{})
 	result = append(result, &networkcloud_customizations.AccessBridgeExtension{})
 	result = append(result, &networkcloud_customizations.CloudServicesNetworkExtension{})
@@ -15108,6 +15210,7 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &securityinsights_customizations.WorkspaceManagerGroupExtension{})
 	result = append(result, &securityinsights_customizations.WorkspaceManagerMemberExtension{})
 	result = append(result, &servicebus_customizations.NamespacesDisasterRecoveryConfigExtension{})
+	result = append(result, &servicebus_customizations.NamespacesMigrationConfigurationExtension{})
 	result = append(result, &servicebus_customizations.NamespacesNetworkRuleSetExtension{})
 	result = append(result, &servicebus_customizations.NamespacesPrivateEndpointConnectionExtension{})
 	result = append(result, &servicefabric_customizations.ClusterExtension{})
@@ -15156,6 +15259,7 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &sql_customizations.ManagedInstancesDatabasesVulnerabilityAssessmentsBaselineExtension{})
 	result = append(result, &sql_customizations.ManagedInstancesDistributedAvailabilityGroupExtension{})
 	result = append(result, &sql_customizations.ManagedInstancesDnsAliasExtension{})
+	result = append(result, &sql_customizations.ManagedInstancesDroppedDatabasesShortTermRetentionPolicyExtension{})
 	result = append(result, &sql_customizations.ManagedInstancesDtcExtension{})
 	result = append(result, &sql_customizations.ManagedInstancesEncryptionProtectorExtension{})
 	result = append(result, &sql_customizations.ManagedInstancesKeyExtension{})
@@ -15171,6 +15275,7 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &sql_customizations.ServersDatabasesGeoBackupPolicyExtension{})
 	result = append(result, &sql_customizations.ServersDatabasesLedgerDigestUploadExtension{})
 	result = append(result, &sql_customizations.ServersDatabasesMaintenanceWindowExtension{})
+	result = append(result, &sql_customizations.ServersDatabasesReplicationLinkExtension{})
 	result = append(result, &sql_customizations.ServersDatabasesSensitivityLabelExtension{})
 	result = append(result, &sql_customizations.ServersDatabasesSqlVulnerabilityAssessmentsBaselineExtension{})
 	result = append(result, &sql_customizations.ServersDatabasesSqlVulnerabilityAssessmentsBaselinesRuleExtension{})
@@ -16585,19 +16690,19 @@ func indexAppplatformSpringAppsDeploymentPassword(rawObj client.Object) []string
 	if obj.Spec.Properties.Source == nil {
 		return nil
 	}
-	if obj.Spec.Properties.Source.CustomContainer == nil {
+	if obj.Spec.Properties.Source.Container == nil {
 		return nil
 	}
-	if obj.Spec.Properties.Source.CustomContainer.CustomContainer == nil {
+	if obj.Spec.Properties.Source.Container.CustomContainer == nil {
 		return nil
 	}
-	if obj.Spec.Properties.Source.CustomContainer.CustomContainer.ImageRegistryCredential == nil {
+	if obj.Spec.Properties.Source.Container.CustomContainer.ImageRegistryCredential == nil {
 		return nil
 	}
-	if obj.Spec.Properties.Source.CustomContainer.CustomContainer.ImageRegistryCredential.Password == nil {
+	if obj.Spec.Properties.Source.Container.CustomContainer.ImageRegistryCredential.Password == nil {
 		return nil
 	}
-	return obj.Spec.Properties.Source.CustomContainer.CustomContainer.ImageRegistryCredential.Password.Index()
+	return obj.Spec.Properties.Source.Container.CustomContainer.ImageRegistryCredential.Password.Index()
 }
 
 // indexAppplatformSpringBuildServicesBuildersBuildpackBindingSecrets an index function for appplatform_v20231201.SpringBuildServicesBuildersBuildpackBinding .spec.properties.launchProperties.secrets
@@ -25419,6 +25524,18 @@ func indexNetworkExpressRouteCircuitsPeeringsConnectionAuthorizationKey(rawObj c
 	return obj.Spec.AuthorizationKey.Index()
 }
 
+// indexNetworkExpressRouteCrossConnectionsPeeringSharedKey an index function for network_v20260301.ExpressRouteCrossConnectionsPeering .spec.sharedKey
+func indexNetworkExpressRouteCrossConnectionsPeeringSharedKey(rawObj client.Object) []string {
+	obj, ok := rawObj.(*network_v20260301.ExpressRouteCrossConnectionsPeering)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.SharedKey == nil {
+		return nil
+	}
+	return obj.Spec.SharedKey.Index()
+}
+
 // indexNetworkExpressRouteGatewaysExpressRouteConnectionAuthorizationKey an index function for network_v20260301.ExpressRouteGatewaysExpressRouteConnection .spec.authorizationKey
 func indexNetworkExpressRouteGatewaysExpressRouteConnectionAuthorizationKey(rawObj client.Object) []string {
 	obj, ok := rawObj.(*network_v20260301.ExpressRouteGatewaysExpressRouteConnection)
@@ -25481,6 +25598,21 @@ func indexNetworkVpnGatewaysVpnConnectionSharedKey(rawObj client.Object) []strin
 		result = append(result, vpnLinkConnectionItem.SharedKey.Index()...)
 	}
 	return result
+}
+
+// indexNetworkVpnGatewaysVpnConnectionsLinkSharedKeySharedKey an index function for network_v20260301.VpnGatewaysVpnConnectionsLinkSharedKey .spec.properties.sharedKey
+func indexNetworkVpnGatewaysVpnConnectionsLinkSharedKeySharedKey(rawObj client.Object) []string {
+	obj, ok := rawObj.(*network_v20260301.VpnGatewaysVpnConnectionsLinkSharedKey)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.SharedKey == nil {
+		return nil
+	}
+	return obj.Spec.Properties.SharedKey.Index()
 }
 
 // indexNetworkVpnServerConfigurationRadiusServerSecret an index function for network_v20260301.VpnServerConfiguration .spec.radiusServerSecret

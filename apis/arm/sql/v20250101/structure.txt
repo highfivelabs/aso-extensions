@@ -629,6 +629,37 @@ ManagedInstancesDnsAlias: Resource
     │       └── "User"
     └── Type: *string
 
+ManagedInstancesDroppedDatabasesShortTermRetentionPolicy: Resource
+├── Owner: ManagedInstance
+├── Spec: Object (3 properties)
+│   ├── OperatorSpec: *Object (3 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   ├── RestorableDroppedDatabaseId: *string
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── Owner: *genruntime.KnownResourceReference
+│   └── RetentionDays: *int
+└── Status: Object (6 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── Id: *string
+    ├── Name: *string
+    ├── RetentionDays: *int
+    ├── SystemData: *Object (6 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *Enum (4 values)
+    │   │   ├── "Application"
+    │   │   ├── "Key"
+    │   │   ├── "ManagedIdentity"
+    │   │   └── "User"
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   └── LastModifiedByType: *Enum (4 values)
+    │       ├── "Application"
+    │       ├── "Key"
+    │       ├── "ManagedIdentity"
+    │       └── "User"
+    └── Type: *string
+
 ManagedInstancesDtc: Resource
 ├── Owner: ManagedInstance
 ├── Spec: Object (5 properties)
@@ -1269,6 +1300,68 @@ ServersDatabasesMaintenanceWindow: Resource
     │   │   └── "Wednesday"
     │   ├── Duration: *string
     │   └── StartTime: *string
+    └── Type: *string
+
+ServersDatabasesReplicationLink: Resource
+├── Owner: Servers_Database
+├── Spec: Object (4 properties)
+│   ├── AzureName: string
+│   ├── LinkType: *Enum (3 values)
+│   │   ├── "GEO"
+│   │   ├── "NAMED"
+│   │   └── "STANDBY"
+│   ├── OperatorSpec: *Object (2 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   └── Owner: *genruntime.KnownResourceReference
+└── Status: Object (17 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── Id: *string
+    ├── IsTerminationAllowed: *bool
+    ├── LinkType: *Enum (3 values)
+    │   ├── "GEO"
+    │   ├── "NAMED"
+    │   └── "STANDBY"
+    ├── Name: *string
+    ├── PartnerDatabase: *string
+    ├── PartnerDatabaseId: *string
+    ├── PartnerLocation: *string
+    ├── PartnerRole: *Enum (5 values)
+    │   ├── "Copy"
+    │   ├── "NonReadableSecondary"
+    │   ├── "Primary"
+    │   ├── "Secondary"
+    │   └── "Source"
+    ├── PartnerServer: *string
+    ├── PercentComplete: *int
+    ├── ReplicationMode: *string
+    ├── ReplicationState: *Enum (4 values)
+    │   ├── "CATCH_UP"
+    │   ├── "PENDING"
+    │   ├── "SEEDING"
+    │   └── "SUSPENDED"
+    ├── Role: *Enum (5 values)
+    │   ├── "Copy"
+    │   ├── "NonReadableSecondary"
+    │   ├── "Primary"
+    │   ├── "Secondary"
+    │   └── "Source"
+    ├── StartTime: *string
+    ├── SystemData: *Object (6 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *Enum (4 values)
+    │   │   ├── "Application"
+    │   │   ├── "Key"
+    │   │   ├── "ManagedIdentity"
+    │   │   └── "User"
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   └── LastModifiedByType: *Enum (4 values)
+    │       ├── "Application"
+    │       ├── "Key"
+    │       ├── "ManagedIdentity"
+    │       └── "User"
     └── Type: *string
 
 ServersDatabasesSensitivityLabel: Resource

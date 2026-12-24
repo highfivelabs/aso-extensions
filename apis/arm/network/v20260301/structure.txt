@@ -1440,6 +1440,39 @@ ApplicationGateway: Resource
     │   └── RuleSetVersion: *string
     └── Zones: string[]
 
+ApplicationGatewaysPrivateEndpointConnection: Resource
+├── Owner: ApplicationGateway
+├── Spec: Object (4 properties)
+│   ├── AzureName: string
+│   ├── OperatorSpec: *Object (2 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── Owner: *genruntime.KnownResourceReference
+│   └── PrivateLinkServiceConnectionState: *Object (3 properties)
+│       ├── ActionsRequired: *string
+│       ├── Description: *string
+│       └── Status: *string
+└── Status: Object (9 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── Etag: *string
+    ├── Id: *string
+    ├── LinkIdentifier: *string
+    ├── Name: *string
+    ├── PrivateEndpoint: *Object (1 property)
+    │   └── Id: *string
+    ├── PrivateLinkServiceConnectionState: *Object (3 properties)
+    │   ├── ActionsRequired: *string
+    │   ├── Description: *string
+    │   └── Status: *string
+    ├── ProvisioningState: *Enum (6 values)
+    │   ├── "Canceled"
+    │   ├── "Creating"
+    │   ├── "Deleting"
+    │   ├── "Failed"
+    │   ├── "Succeeded"
+    │   └── "Updating"
+    └── Type: *string
+
 ApplicationSecurityGroupsAddressPrefixSet: Resource
 ├── Owner: ApplicationSecurityGroup
 ├── Spec: Object (4 properties)
@@ -2296,6 +2329,282 @@ ExpressRouteCircuitsPeeringsConnection: Resource
     │   ├── "Succeeded"
     │   └── "Updating"
     └── Type: *string
+
+ExpressRouteCrossConnection: Resource
+├── Owner: resources/vv20191001.ResourceGroup
+├── Spec: Object (8 properties)
+│   ├── AzureName: string
+│   ├── ExpressRouteCircuit: *Object (1 property)
+│   │   └── Reference: *genruntime.ResourceReference
+│   ├── Location: *string
+│   ├── OperatorSpec: *Object (2 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── ServiceProviderNotes: *string
+│   ├── ServiceProviderProvisioningState: *Enum (5 values)
+│   │   ├── "DeProvisioned"
+│   │   ├── "Deprovisioning"
+│   │   ├── "NotProvisioned"
+│   │   ├── "Provisioned"
+│   │   └── "Provisioning"
+│   └── Tags: map[string]string
+└── Status: Object (17 properties)
+    ├── BandwidthInMbps: *int
+    ├── Conditions: conditions.Condition[]
+    ├── Etag: *string
+    ├── ExpressRouteCircuit: *Object (1 property)
+    │   └── Id: *string
+    ├── Id: *string
+    ├── Location: *string
+    ├── Name: *string
+    ├── PeeringLocation: *string
+    ├── Peerings: Object (17 properties)[]
+    │   ├── AzureASN: *int
+    │   ├── Etag: *string
+    │   ├── GatewayManagerEtag: *string
+    │   ├── Id: *string
+    │   ├── Ipv6PeeringConfig: *Object (5 properties)
+    │   │   ├── MicrosoftPeeringConfig: *Object (7 properties)
+    │   │   │   ├── AdvertisedCommunities: string[]
+    │   │   │   ├── AdvertisedPublicPrefixInfo: Object (4 properties)[]
+    │   │   │   │   ├── Prefix: *string
+    │   │   │   │   ├── Signature: *string
+    │   │   │   │   ├── ValidationId: *string
+    │   │   │   │   └── ValidationState: *Enum (10 values)
+    │   │   │   │       ├── "AsnValidationFailed"
+    │   │   │   │       ├── "CertificateMissingInRoutingRegistry"
+    │   │   │   │       ├── "Configured"
+    │   │   │   │       ├── "Configuring"
+    │   │   │   │       ├── "InvalidSignatureEncoding"
+    │   │   │   │       ├── "ManualValidationNeeded"
+    │   │   │   │       ├── "NotConfigured"
+    │   │   │   │       ├── "SignatureVerificationFailed"
+    │   │   │   │       ├── "ValidationFailed"
+    │   │   │   │       └── "ValidationNeeded"
+    │   │   │   ├── AdvertisedPublicPrefixes: string[]
+    │   │   │   ├── AdvertisedPublicPrefixesState: *Enum (4 values)
+    │   │   │   │   ├── "Configured"
+    │   │   │   │   ├── "Configuring"
+    │   │   │   │   ├── "NotConfigured"
+    │   │   │   │   └── "ValidationNeeded"
+    │   │   │   ├── CustomerASN: *int
+    │   │   │   ├── LegacyMode: *int
+    │   │   │   └── RoutingRegistryName: *string
+    │   │   ├── PrimaryPeerAddressPrefix: *string
+    │   │   ├── RouteFilter: *Object (1 property)
+    │   │   │   └── Id: *string
+    │   │   ├── SecondaryPeerAddressPrefix: *string
+    │   │   └── State: *Enum (2 values)
+    │   │       ├── "Disabled"
+    │   │       └── "Enabled"
+    │   ├── LastModifiedBy: *string
+    │   ├── MicrosoftPeeringConfig: *Object (7 properties)
+    │   │   ├── AdvertisedCommunities: string[]
+    │   │   ├── AdvertisedPublicPrefixInfo: Object (4 properties)[]
+    │   │   │   ├── Prefix: *string
+    │   │   │   ├── Signature: *string
+    │   │   │   ├── ValidationId: *string
+    │   │   │   └── ValidationState: *Enum (10 values)
+    │   │   │       ├── "AsnValidationFailed"
+    │   │   │       ├── "CertificateMissingInRoutingRegistry"
+    │   │   │       ├── "Configured"
+    │   │   │       ├── "Configuring"
+    │   │   │       ├── "InvalidSignatureEncoding"
+    │   │   │       ├── "ManualValidationNeeded"
+    │   │   │       ├── "NotConfigured"
+    │   │   │       ├── "SignatureVerificationFailed"
+    │   │   │       ├── "ValidationFailed"
+    │   │   │       └── "ValidationNeeded"
+    │   │   ├── AdvertisedPublicPrefixes: string[]
+    │   │   ├── AdvertisedPublicPrefixesState: *Enum (4 values)
+    │   │   │   ├── "Configured"
+    │   │   │   ├── "Configuring"
+    │   │   │   ├── "NotConfigured"
+    │   │   │   └── "ValidationNeeded"
+    │   │   ├── CustomerASN: *int
+    │   │   ├── LegacyMode: *int
+    │   │   └── RoutingRegistryName: *string
+    │   ├── Name: *string
+    │   ├── PeerASN: *int
+    │   ├── PeeringType: *Enum (3 values)
+    │   │   ├── "AzurePrivatePeering"
+    │   │   ├── "AzurePublicPeering"
+    │   │   └── "MicrosoftPeering"
+    │   ├── PrimaryAzurePort: *string
+    │   ├── PrimaryPeerAddressPrefix: *string
+    │   ├── ProvisioningState: *Enum (6 values)
+    │   │   ├── "Canceled"
+    │   │   ├── "Creating"
+    │   │   ├── "Deleting"
+    │   │   ├── "Failed"
+    │   │   ├── "Succeeded"
+    │   │   └── "Updating"
+    │   ├── SecondaryAzurePort: *string
+    │   ├── SecondaryPeerAddressPrefix: *string
+    │   ├── State: *Enum (2 values)
+    │   │   ├── "Disabled"
+    │   │   └── "Enabled"
+    │   └── VlanId: *int
+    ├── PrimaryAzurePort: *string
+    ├── ProvisioningState: *Enum (6 values)
+    │   ├── "Canceled"
+    │   ├── "Creating"
+    │   ├── "Deleting"
+    │   ├── "Failed"
+    │   ├── "Succeeded"
+    │   └── "Updating"
+    ├── STag: *int
+    ├── SecondaryAzurePort: *string
+    ├── ServiceProviderNotes: *string
+    ├── ServiceProviderProvisioningState: *Enum (5 values)
+    │   ├── "DeProvisioned"
+    │   ├── "Deprovisioning"
+    │   ├── "NotProvisioned"
+    │   ├── "Provisioned"
+    │   └── "Provisioning"
+    ├── Tags: map[string]string
+    └── Type: *string
+
+ExpressRouteCrossConnectionsPeering: Resource
+├── Owner: ExpressRouteCrossConnection
+├── Spec: Object (13 properties)
+│   ├── AzureName: string
+│   ├── GatewayManagerEtag: *string
+│   ├── Ipv6PeeringConfig: *Object (5 properties)
+│   │   ├── MicrosoftPeeringConfig: *Object (6 properties)
+│   │   │   ├── AdvertisedCommunities: string[]
+│   │   │   ├── AdvertisedPublicPrefixInfo: Object (3 properties)[]
+│   │   │   │   ├── Prefix: *string
+│   │   │   │   ├── Signature: *string
+│   │   │   │   └── ValidationId: *string
+│   │   │   ├── AdvertisedPublicPrefixes: string[]
+│   │   │   ├── CustomerASN: *int
+│   │   │   ├── LegacyMode: *int
+│   │   │   └── RoutingRegistryName: *string
+│   │   ├── PrimaryPeerAddressPrefix: *string
+│   │   ├── RouteFilter: *Object (1 property)
+│   │   │   └── Reference: *genruntime.ResourceReference
+│   │   ├── SecondaryPeerAddressPrefix: *string
+│   │   └── State: *Enum (2 values)
+│   │       ├── "Disabled"
+│   │       └── "Enabled"
+│   ├── MicrosoftPeeringConfig: *Object (6 properties)
+│   │   ├── AdvertisedCommunities: string[]
+│   │   ├── AdvertisedPublicPrefixInfo: Object (3 properties)[]
+│   │   │   ├── Prefix: *string
+│   │   │   ├── Signature: *string
+│   │   │   └── ValidationId: *string
+│   │   ├── AdvertisedPublicPrefixes: string[]
+│   │   ├── CustomerASN: *int
+│   │   ├── LegacyMode: *int
+│   │   └── RoutingRegistryName: *string
+│   ├── OperatorSpec: *Object (2 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── PeerASN: Validated<*int> (2 rules)
+│   │   ├── Rule 0: Maximum: 4294967295
+│   │   └── Rule 1: Minimum: 1
+│   ├── PeeringType: *Enum (3 values)
+│   │   ├── "AzurePrivatePeering"
+│   │   ├── "AzurePublicPeering"
+│   │   └── "MicrosoftPeering"
+│   ├── PrimaryPeerAddressPrefix: *string
+│   ├── SecondaryPeerAddressPrefix: *string
+│   ├── SharedKey: *genruntime.SecretReference
+│   ├── State: *Enum (2 values)
+│   │   ├── "Disabled"
+│   │   └── "Enabled"
+│   └── VlanId: *int
+└── Status: Object (18 properties)
+    ├── AzureASN: *int
+    ├── Conditions: conditions.Condition[]
+    ├── Etag: *string
+    ├── GatewayManagerEtag: *string
+    ├── Id: *string
+    ├── Ipv6PeeringConfig: *Object (5 properties)
+    │   ├── MicrosoftPeeringConfig: *Object (7 properties)
+    │   │   ├── AdvertisedCommunities: string[]
+    │   │   ├── AdvertisedPublicPrefixInfo: Object (4 properties)[]
+    │   │   │   ├── Prefix: *string
+    │   │   │   ├── Signature: *string
+    │   │   │   ├── ValidationId: *string
+    │   │   │   └── ValidationState: *Enum (10 values)
+    │   │   │       ├── "AsnValidationFailed"
+    │   │   │       ├── "CertificateMissingInRoutingRegistry"
+    │   │   │       ├── "Configured"
+    │   │   │       ├── "Configuring"
+    │   │   │       ├── "InvalidSignatureEncoding"
+    │   │   │       ├── "ManualValidationNeeded"
+    │   │   │       ├── "NotConfigured"
+    │   │   │       ├── "SignatureVerificationFailed"
+    │   │   │       ├── "ValidationFailed"
+    │   │   │       └── "ValidationNeeded"
+    │   │   ├── AdvertisedPublicPrefixes: string[]
+    │   │   ├── AdvertisedPublicPrefixesState: *Enum (4 values)
+    │   │   │   ├── "Configured"
+    │   │   │   ├── "Configuring"
+    │   │   │   ├── "NotConfigured"
+    │   │   │   └── "ValidationNeeded"
+    │   │   ├── CustomerASN: *int
+    │   │   ├── LegacyMode: *int
+    │   │   └── RoutingRegistryName: *string
+    │   ├── PrimaryPeerAddressPrefix: *string
+    │   ├── RouteFilter: *Object (1 property)
+    │   │   └── Id: *string
+    │   ├── SecondaryPeerAddressPrefix: *string
+    │   └── State: *Enum (2 values)
+    │       ├── "Disabled"
+    │       └── "Enabled"
+    ├── LastModifiedBy: *string
+    ├── MicrosoftPeeringConfig: *Object (7 properties)
+    │   ├── AdvertisedCommunities: string[]
+    │   ├── AdvertisedPublicPrefixInfo: Object (4 properties)[]
+    │   │   ├── Prefix: *string
+    │   │   ├── Signature: *string
+    │   │   ├── ValidationId: *string
+    │   │   └── ValidationState: *Enum (10 values)
+    │   │       ├── "AsnValidationFailed"
+    │   │       ├── "CertificateMissingInRoutingRegistry"
+    │   │       ├── "Configured"
+    │   │       ├── "Configuring"
+    │   │       ├── "InvalidSignatureEncoding"
+    │   │       ├── "ManualValidationNeeded"
+    │   │       ├── "NotConfigured"
+    │   │       ├── "SignatureVerificationFailed"
+    │   │       ├── "ValidationFailed"
+    │   │       └── "ValidationNeeded"
+    │   ├── AdvertisedPublicPrefixes: string[]
+    │   ├── AdvertisedPublicPrefixesState: *Enum (4 values)
+    │   │   ├── "Configured"
+    │   │   ├── "Configuring"
+    │   │   ├── "NotConfigured"
+    │   │   └── "ValidationNeeded"
+    │   ├── CustomerASN: *int
+    │   ├── LegacyMode: *int
+    │   └── RoutingRegistryName: *string
+    ├── Name: *string
+    ├── PeerASN: *int
+    ├── PeeringType: *Enum (3 values)
+    │   ├── "AzurePrivatePeering"
+    │   ├── "AzurePublicPeering"
+    │   └── "MicrosoftPeering"
+    ├── PrimaryAzurePort: *string
+    ├── PrimaryPeerAddressPrefix: *string
+    ├── ProvisioningState: *Enum (6 values)
+    │   ├── "Canceled"
+    │   ├── "Creating"
+    │   ├── "Deleting"
+    │   ├── "Failed"
+    │   ├── "Succeeded"
+    │   └── "Updating"
+    ├── SecondaryAzurePort: *string
+    ├── SecondaryPeerAddressPrefix: *string
+    ├── State: *Enum (2 values)
+    │   ├── "Disabled"
+    │   └── "Enabled"
+    └── VlanId: *int
 
 ExpressRouteGateway: Resource
 ├── Owner: resources/vv20191001.ResourceGroup
@@ -3329,6 +3638,40 @@ FirewallPoliciesSignatureOverride: Resource
     ├── Name: *string
     ├── Properties: *Object (1 property)
     │   └── Signatures: map[string]string
+    └── Type: *string
+
+FirstPartyServiceTag: Resource
+├── Owner: resources/vv20191001.ResourceGroup
+├── Spec: Object (6 properties)
+│   ├── AzureName: Validated<string> (2 rules)
+│   │   ├── Rule 0: MaxLength: 80
+│   │   └── Rule 1: Pattern: "^[a-zA-Z0-9][a-zA-Z0-9_.-]{0,79}$"
+│   ├── Location: *string
+│   ├── OperatorSpec: *Object (2 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── Properties: *Object (1 property)
+│   │   └── Value: *string
+│   └── Tags: map[string]string
+└── Status: Object (8 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── Etag: *string
+    ├── Id: *string
+    ├── Location: *string
+    ├── Name: *string
+    ├── Properties: *Object (4 properties)
+    │   ├── FailedReason: *string
+    │   ├── ProvisioningState: *Enum (6 values)
+    │   │   ├── "Canceled"
+    │   │   ├── "Creating"
+    │   │   ├── "Deleting"
+    │   │   ├── "Failed"
+    │   │   ├── "Succeeded"
+    │   │   └── "Updating"
+    │   ├── ResourceGuid: *string
+    │   └── Value: *string
+    ├── Tags: map[string]string
     └── Type: *string
 
 InterconnectGroup: Resource
@@ -5865,6 +6208,40 @@ P2sVpnGateway: Resource
     └── VpnServerConfiguration: *Object (1 property)
         └── Id: *string
 
+PrivateLinkServicesPrivateEndpointConnection: Resource
+├── Owner: PrivateLinkService
+├── Spec: Object (4 properties)
+│   ├── AzureName: string
+│   ├── OperatorSpec: *Object (2 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── Owner: *genruntime.KnownResourceReference
+│   └── PrivateLinkServiceConnectionState: *Object (3 properties)
+│       ├── ActionsRequired: *string
+│       ├── Description: *string
+│       └── Status: *string
+└── Status: Object (10 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── Etag: *string
+    ├── Id: *string
+    ├── LinkIdentifier: *string
+    ├── Name: *string
+    ├── PrivateEndpoint: *Object (1 property)
+    │   └── Id: *string
+    ├── PrivateEndpointLocation: *string
+    ├── PrivateLinkServiceConnectionState: *Object (3 properties)
+    │   ├── ActionsRequired: *string
+    │   ├── Description: *string
+    │   └── Status: *string
+    ├── ProvisioningState: *Enum (6 values)
+    │   ├── "Canceled"
+    │   ├── "Creating"
+    │   ├── "Deleting"
+    │   ├── "Failed"
+    │   ├── "Succeeded"
+    │   └── "Updating"
+    └── Type: *string
+
 RouteFilter: Resource
 ├── Owner: resources/vv20191001.ResourceGroup
 ├── Spec: Object (5 properties)
@@ -6779,6 +7156,175 @@ VirtualNetworkAppliance: Resource
     │   └── Id: *string
     ├── Tags: map[string]string
     └── Type: *string
+
+VirtualNetworkAppliancesCapability: Resource
+├── Owner: VirtualNetworkAppliance
+├── Spec: Object (7 properties)
+│   ├── AzureName: Validated<string> (1 rule)
+│   │   └── Rule 0: Pattern: "^[0-9a-zA-Z]([0-9a-zA-Z_.-]{0,62}[0-9a-zA-Z_])?$"
+│   ├── Nat64: *Object (2 properties)
+│   │   ├── Kind: *Enum (1 value)
+│   │   │   └── "NAT64"
+│   │   └── Properties: *Object (1 property)
+│   │       └── IpVersion: *Enum (2 values)
+│   │           ├── "DualStack"
+│   │           └── "IPv6"
+│   ├── OperatorSpec: *Object (2 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── PLGateway: *Object (2 properties)
+│   │   ├── Kind: *Enum (1 value)
+│   │   │   └── "PLGateway"
+│   │   └── Properties: *Object (1 property)
+│   │       └── IpVersion: *Enum (2 values)
+│   │           ├── "DualStack"
+│   │           └── "IPv6"
+│   ├── PLGatewayFastpath: *Object (2 properties)
+│   │   ├── Kind: *Enum (1 value)
+│   │   │   └── "PLGatewayFastpath"
+│   │   └── Properties: *Object (1 property)
+│   │       └── IpVersion: *Enum (2 values)
+│   │           ├── "DualStack"
+│   │           └── "IPv6"
+│   └── PLIPForwarders: *Object (2 properties)
+│       ├── Kind: *Enum (1 value)
+│       │   └── "PLIPForwarders"
+│       └── Properties: *Object (1 property)
+│           └── IpVersion: *Enum (2 values)
+│               ├── "DualStack"
+│               └── "IPv6"
+└── Status: Object (6 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── NAT64: *Object (5 properties)
+    │   ├── Id: *string
+    │   ├── Kind: *Enum (1 value)
+    │   │   └── "NAT64"
+    │   ├── Properties: *Object (3 properties)
+    │   │   ├── IpVersion: *Enum (2 values)
+    │   │   │   ├── "DualStack"
+    │   │   │   └── "IPv6"
+    │   │   ├── LinkedResourceId: *string
+    │   │   └── ProvisioningState: *Enum (6 values)
+    │   │       ├── "Canceled"
+    │   │       ├── "Creating"
+    │   │       ├── "Deleting"
+    │   │       ├── "Failed"
+    │   │       ├── "Succeeded"
+    │   │       └── "Updating"
+    │   ├── SystemData: *Object (6 properties)
+    │   │   ├── CreatedAt: *string
+    │   │   ├── CreatedBy: *string
+    │   │   ├── CreatedByType: *Enum (4 values)
+    │   │   │   ├── "Application"
+    │   │   │   ├── "Key"
+    │   │   │   ├── "ManagedIdentity"
+    │   │   │   └── "User"
+    │   │   ├── LastModifiedAt: *string
+    │   │   ├── LastModifiedBy: *string
+    │   │   └── LastModifiedByType: *Enum (4 values)
+    │   │       ├── "Application"
+    │   │       ├── "Key"
+    │   │       ├── "ManagedIdentity"
+    │   │       └── "User"
+    │   └── Type: *string
+    ├── Name: *string
+    ├── PLGateway: *Object (5 properties)
+    │   ├── Id: *string
+    │   ├── Kind: *Enum (1 value)
+    │   │   └── "PLGateway"
+    │   ├── Properties: *Object (3 properties)
+    │   │   ├── IpVersion: *Enum (2 values)
+    │   │   │   ├── "DualStack"
+    │   │   │   └── "IPv6"
+    │   │   ├── LinkedResourceId: *string
+    │   │   └── ProvisioningState: *Enum (6 values)
+    │   │       ├── "Canceled"
+    │   │       ├── "Creating"
+    │   │       ├── "Deleting"
+    │   │       ├── "Failed"
+    │   │       ├── "Succeeded"
+    │   │       └── "Updating"
+    │   ├── SystemData: *Object (6 properties)
+    │   │   ├── CreatedAt: *string
+    │   │   ├── CreatedBy: *string
+    │   │   ├── CreatedByType: *Enum (4 values)
+    │   │   │   ├── "Application"
+    │   │   │   ├── "Key"
+    │   │   │   ├── "ManagedIdentity"
+    │   │   │   └── "User"
+    │   │   ├── LastModifiedAt: *string
+    │   │   ├── LastModifiedBy: *string
+    │   │   └── LastModifiedByType: *Enum (4 values)
+    │   │       ├── "Application"
+    │   │       ├── "Key"
+    │   │       ├── "ManagedIdentity"
+    │   │       └── "User"
+    │   └── Type: *string
+    ├── PLGatewayFastpath: *Object (5 properties)
+    │   ├── Id: *string
+    │   ├── Kind: *Enum (1 value)
+    │   │   └── "PLGatewayFastpath"
+    │   ├── Properties: *Object (3 properties)
+    │   │   ├── IpVersion: *Enum (2 values)
+    │   │   │   ├── "DualStack"
+    │   │   │   └── "IPv6"
+    │   │   ├── LinkedResourceId: *string
+    │   │   └── ProvisioningState: *Enum (6 values)
+    │   │       ├── "Canceled"
+    │   │       ├── "Creating"
+    │   │       ├── "Deleting"
+    │   │       ├── "Failed"
+    │   │       ├── "Succeeded"
+    │   │       └── "Updating"
+    │   ├── SystemData: *Object (6 properties)
+    │   │   ├── CreatedAt: *string
+    │   │   ├── CreatedBy: *string
+    │   │   ├── CreatedByType: *Enum (4 values)
+    │   │   │   ├── "Application"
+    │   │   │   ├── "Key"
+    │   │   │   ├── "ManagedIdentity"
+    │   │   │   └── "User"
+    │   │   ├── LastModifiedAt: *string
+    │   │   ├── LastModifiedBy: *string
+    │   │   └── LastModifiedByType: *Enum (4 values)
+    │   │       ├── "Application"
+    │   │       ├── "Key"
+    │   │       ├── "ManagedIdentity"
+    │   │       └── "User"
+    │   └── Type: *string
+    └── PLIPForwarders: *Object (5 properties)
+        ├── Id: *string
+        ├── Kind: *Enum (1 value)
+        │   └── "PLIPForwarders"
+        ├── Properties: *Object (3 properties)
+        │   ├── IpVersion: *Enum (2 values)
+        │   │   ├── "DualStack"
+        │   │   └── "IPv6"
+        │   ├── LinkedResourceId: *string
+        │   └── ProvisioningState: *Enum (6 values)
+        │       ├── "Canceled"
+        │       ├── "Creating"
+        │       ├── "Deleting"
+        │       ├── "Failed"
+        │       ├── "Succeeded"
+        │       └── "Updating"
+        ├── SystemData: *Object (6 properties)
+        │   ├── CreatedAt: *string
+        │   ├── CreatedBy: *string
+        │   ├── CreatedByType: *Enum (4 values)
+        │   │   ├── "Application"
+        │   │   ├── "Key"
+        │   │   ├── "ManagedIdentity"
+        │   │   └── "User"
+        │   ├── LastModifiedAt: *string
+        │   ├── LastModifiedBy: *string
+        │   └── LastModifiedByType: *Enum (4 values)
+        │       ├── "Application"
+        │       ├── "Key"
+        │       ├── "ManagedIdentity"
+        │       └── "User"
+        └── Type: *string
 
 VirtualNetworkGatewayConnection: Resource
 ├── Owner: resources/vv20191001.ResourceGroup
@@ -7927,6 +8473,34 @@ VpnGatewaysVpnConnection: Resource
         └── VpnSiteLink: *Object (1 property)
             └── Id: *string
 
+VpnGatewaysVpnConnectionsLinkSharedKey: Resource
+├── Owner: VpnGatewaysVpnConnection
+├── Spec: Object (3 properties)
+│   ├── OperatorSpec: *Object (3 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   ├── LinkConnectionName: *string
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── Owner: *genruntime.KnownResourceReference
+│   └── Properties: *Object (2 properties)
+│       ├── SharedKey: *genruntime.SecretReference
+│       └── SharedKeyLength: Validated<*int> (2 rules)
+│           ├── Rule 0: Maximum: 128
+│           └── Rule 1: Minimum: 1
+└── Status: Object (5 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── Id: *string
+    ├── Name: *string
+    ├── Properties: *Object (2 properties)
+    │   ├── ProvisioningState: *Enum (6 values)
+    │   │   ├── "Canceled"
+    │   │   ├── "Creating"
+    │   │   ├── "Deleting"
+    │   │   ├── "Failed"
+    │   │   ├── "Succeeded"
+    │   │   └── "Updating"
+    │   └── SharedKeyLength: *int
+    └── Type: *string
+
 VpnServerConfiguration: Resource
 ├── Owner: resources/vv20191001.ResourceGroup
 ├── Spec: Object (18 properties)
@@ -8148,6 +8722,48 @@ VpnServerConfiguration: Resource
     └── VpnProtocols: Enum (2 values)[]
         ├── "IkeV2"
         └── "OpenVPN"
+
+VpnServerConfigurationsConfigurationPolicyGroup: Resource
+├── Owner: VpnServerConfiguration
+├── Spec: Object (6 properties)
+│   ├── AzureName: string
+│   ├── IsDefault: *bool
+│   ├── OperatorSpec: *Object (2 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── PolicyMembers: Object (3 properties)[]
+│   │   ├── AttributeType: *Enum (3 values)
+│   │   │   ├── "AADGroupId"
+│   │   │   ├── "CertificateGroupId"
+│   │   │   └── "RadiusAzureGroupId"
+│   │   ├── AttributeValue: *string
+│   │   └── Name: *string
+│   └── Priority: *int
+└── Status: Object (10 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── Etag: *string
+    ├── Id: *string
+    ├── IsDefault: *bool
+    ├── Name: *string
+    ├── P2SConnectionConfigurations: Object (1 property)[]
+    │   └── Id: *string
+    ├── PolicyMembers: Object (3 properties)[]
+    │   ├── AttributeType: *Enum (3 values)
+    │   │   ├── "AADGroupId"
+    │   │   ├── "CertificateGroupId"
+    │   │   └── "RadiusAzureGroupId"
+    │   ├── AttributeValue: *string
+    │   └── Name: *string
+    ├── Priority: *int
+    ├── ProvisioningState: *Enum (6 values)
+    │   ├── "Canceled"
+    │   ├── "Creating"
+    │   ├── "Deleting"
+    │   ├── "Failed"
+    │   ├── "Succeeded"
+    │   └── "Updating"
+    └── Type: *string
 
 VpnSite: Resource
 ├── Owner: resources/vv20191001.ResourceGroup

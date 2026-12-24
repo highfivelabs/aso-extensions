@@ -24,6 +24,7 @@ no_list: true
 | ManagedInstancesDatabasesVulnerabilityAssessmentsBaseline | 2025-01-01  | v20250101   | v0.1.0         | -      |
 | ManagedInstancesDistributedAvailabilityGroup              | 2025-01-01  | v20250101   | v0.1.0         | -      |
 | ManagedInstancesDnsAlias                                  | 2025-01-01  | v20250101   | v0.1.0         | -      |
+| ManagedInstancesDroppedDatabasesShortTermRetentionPolicy  | 2025-01-01  | v20250101   | v0.1.0         | -      |
 | ManagedInstancesDtc                                       | 2025-01-01  | v20250101   | v0.1.0         | -      |
 | ManagedInstancesEncryptionProtector                       | 2025-01-01  | v20250101   | v0.1.0         | -      |
 | ManagedInstancesKey                                       | 2025-01-01  | v20250101   | v0.1.0         | -      |
@@ -39,6 +40,7 @@ no_list: true
 | ServersDatabasesGeoBackupPolicy                           | 2025-01-01  | v20250101   | v0.1.0         | -      |
 | ServersDatabasesLedgerDigestUpload                        | 2025-01-01  | v20250101   | v0.1.0         | -      |
 | ServersDatabasesMaintenanceWindow                         | 2025-01-01  | v20250101   | v0.1.0         | -      |
+| ServersDatabasesReplicationLink                           | 2025-01-01  | v20250101   | v0.1.0         | -      |
 | ServersDatabasesSensitivityLabel                          | 2025-01-01  | v20250101   | v0.1.0         | -      |
 | ServersDatabasesSqlVulnerabilityAssessmentsBaseline       | 2025-01-01  | v20250101   | v0.1.0         | -      |
 | ServersDatabasesSqlVulnerabilityAssessmentsBaselinesRule  | 2025-01-01  | v20250101   | v0.1.0         | -      |

@@ -101,6 +101,7 @@ rules:
   - features.azure.hfl.dev
   - fileshares.azure.hfl.dev
   - fluidrelay.azure.hfl.dev
+  - frontdoor.azure.hfl.dev
   - github.azure.hfl.dev
   - graphservices.azure.hfl.dev
   - guestconfiguration.azure.hfl.dev
@@ -295,6 +296,7 @@ rules:
   - features.azure.hfl.dev
   - fileshares.azure.hfl.dev
   - fluidrelay.azure.hfl.dev
+  - frontdoor.azure.hfl.dev
   - github.azure.hfl.dev
   - graphservices.azure.hfl.dev
   - guestconfiguration.azure.hfl.dev

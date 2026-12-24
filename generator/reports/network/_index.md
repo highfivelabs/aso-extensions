@@ -11,6 +11,7 @@ no_list: true
 | Resource                                               | ARM Version | CRD Version | Supported From | Sample |
 |--------------------------------------------------------|-------------|-------------|----------------|--------|
 | ApplicationGateway                                     | 2026-03-01  | v20260301   | v0.1.0         | -      |
+| ApplicationGatewaysPrivateEndpointConnection           | 2026-03-01  | v20260301   | v0.1.0         | -      |
 | ApplicationSecurityGroupsAddressPrefixSet              | 2026-03-01  | v20260301   | v0.1.0         | -      |
 | AuthenticationPolicy                                   | 2026-03-01  | v20260301   | v0.1.0         | -      |
 | CustomIpPrefix                                         | 2026-03-01  | v20260301   | v0.1.0         | -      |
@@ -25,6 +26,8 @@ no_list: true
 | ExpressRouteCircuitsAuthorization                      | 2026-03-01  | v20260301   | v0.1.0         | -      |
 | ExpressRouteCircuitsPeering                            | 2026-03-01  | v20260301   | v0.1.0         | -      |
 | ExpressRouteCircuitsPeeringsConnection                 | 2026-03-01  | v20260301   | v0.1.0         | -      |
+| ExpressRouteCrossConnection                            | 2026-03-01  | v20260301   | v0.1.0         | -      |
+| ExpressRouteCrossConnectionsPeering                    | 2026-03-01  | v20260301   | v0.1.0         | -      |
 | ExpressRouteGateway                                    | 2026-03-01  | v20260301   | v0.1.0         | -      |
 | ExpressRouteGatewaysExpressRouteConnection             | 2026-03-01  | v20260301   | v0.1.0         | -      |
 | ExpressRouteLag                                        | 2026-03-01  | v20260301   | v0.1.0         | -      |
@@ -35,6 +38,7 @@ no_list: true
 | FirewallPoliciesKubeSelectorGroup                      | 2026-03-01  | v20260301   | v0.1.0         | -      |
 | FirewallPoliciesRuleCollectionGroupDraft               | 2026-03-01  | v20260301   | v0.1.0         | -      |
 | FirewallPoliciesSignatureOverride                      | 2026-03-01  | v20260301   | v0.1.0         | -      |
+| FirstPartyServiceTag                                   | 2026-03-01  | v20260301   | v0.1.0         | -      |
 | InterconnectGroup                                      | 2026-03-01  | v20260301   | v0.1.0         | -      |
 | IpAllocation                                           | 2026-03-01  | v20260301   | v0.1.0         | -      |
 | IpGroup                                                | 2026-03-01  | v20260301   | v0.1.0         | -      |
@@ -77,6 +81,7 @@ no_list: true
 | NetworkWatchersPacketCapture                           | 2026-03-01  | v20260301   | v0.1.0         | -      |
 | P2sVpnGateway                                          | 2026-03-01  | v20260301   | v0.1.0         | -      |
 | PrivateDnsZonesSOARecord                               | 2024-06-01  | v20240601   | v0.1.0         | -      |
+| PrivateLinkServicesPrivateEndpointConnection           | 2026-03-01  | v20260301   | v0.1.0         | -      |
 | RouteFilter                                            | 2026-03-01  | v20260301   | v0.1.0         | -      |
 | RouteFiltersRouteFilterRule                            | 2026-03-01  | v20260301   | v0.1.0         | -      |
 | SecurityPartnerProvider                                | 2026-03-01  | v20260301   | v0.1.0         | -      |
@@ -93,6 +98,7 @@ no_list: true
 | VirtualHubsRouteTable                                  | 2026-03-01  | v20260301   | v0.1.0         | -      |
 | VirtualHubsRoutingIntent                               | 2026-03-01  | v20260301   | v0.1.0         | -      |
 | VirtualNetworkAppliance                                | 2026-03-01  | v20260301   | v0.1.0         | -      |
+| VirtualNetworkAppliancesCapability                     | 2026-03-01  | v20260301   | v0.1.0         | -      |
 | VirtualNetworkGatewayConnection                        | 2026-03-01  | v20260301   | v0.1.0         | -      |
 | VirtualNetworkTap                                      | 2026-03-01  | v20260301   | v0.1.0         | -      |
 | VirtualRouter                                          | 2026-03-01  | v20260301   | v0.1.0         | -      |
@@ -101,6 +107,8 @@ no_list: true
 | VpnGateway                                             | 2026-03-01  | v20260301   | v0.1.0         | -      |
 | VpnGatewaysNatRule                                     | 2026-03-01  | v20260301   | v0.1.0         | -      |
 | VpnGatewaysVpnConnection                               | 2026-03-01  | v20260301   | v0.1.0         | -      |
+| VpnGatewaysVpnConnectionsLinkSharedKey                 | 2026-03-01  | v20260301   | v0.1.0         | -      |
 | VpnServerConfiguration                                 | 2026-03-01  | v20260301   | v0.1.0         | -      |
+| VpnServerConfigurationsConfigurationPolicyGroup        | 2026-03-01  | v20260301   | v0.1.0         | -      |
 | VpnSite                                                | 2026-03-01  | v20260301   | v0.1.0         | -      |
 

@@ -49,6 +49,42 @@ NamespacesDisasterRecoveryConfig: Resource
     │       └── "User"
     └── Type: *string
 
+NamespacesMigrationConfiguration: Resource
+├── Owner: Namespace
+├── Spec: Object (4 properties)
+│   ├── OperatorSpec: *Object (2 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── PostMigrationName: *string
+│   └── TargetNamespaceReference: *genruntime.ResourceReference
+└── Status: Object (11 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── Id: *string
+    ├── Location: *string
+    ├── MigrationState: *string
+    ├── Name: *string
+    ├── PendingReplicationOperationsCount: *int
+    ├── PostMigrationName: *string
+    ├── ProvisioningState: *string
+    ├── SystemData: *Object (6 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *Enum (4 values)
+    │   │   ├── "Application"
+    │   │   ├── "Key"
+    │   │   ├── "ManagedIdentity"
+    │   │   └── "User"
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   └── LastModifiedByType: *Enum (4 values)
+    │       ├── "Application"
+    │       ├── "Key"
+    │       ├── "ManagedIdentity"
+    │       └── "User"
+    ├── TargetNamespace: *string
+    └── Type: *string
+
 NamespacesNetworkRuleSet: Resource
 ├── Owner: Namespace
 ├── Spec: Object (7 properties)

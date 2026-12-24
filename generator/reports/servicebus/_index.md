@@ -11,6 +11,7 @@ no_list: true
 | Resource                            | ARM Version | CRD Version | Supported From | Sample |
 |-------------------------------------|-------------|-------------|----------------|--------|
 | NamespacesDisasterRecoveryConfig    | 2026-01-01  | v20260101   | v0.1.0         | -      |
+| NamespacesMigrationConfiguration    | 2026-01-01  | v20260101   | v0.1.0         | -      |
 | NamespacesNetworkRuleSet            | 2026-01-01  | v20260101   | v0.1.0         | -      |
 | NamespacesPrivateEndpointConnection | 2026-01-01  | v20260101   | v0.1.0         | -      |
 

@@ -739,6 +739,10 @@ fileshares.azure.hfl.dev/FileShare,Microsoft.FileShares/fileShares,conformance,,
 fileshares.azure.hfl.dev/FileSharesFileShareSnapshot,Microsoft.FileShares/fileShares/fileShareSnapshots,conformance,,no Upjet resource,,,,,,,,
 fileshares.azure.hfl.dev/FileSharesPrivateEndpointConnection,Microsoft.FileShares/fileShares/privateEndpointConnections,conformance,,no Upjet resource,,,,,,,,
 fluidrelay.azure.hfl.dev/FluidRelayServer,Microsoft.FluidRelay/fluidRelayServers,conformance,azurerm_fluid_relay_server,true,0,1,0,0,0,1,0,n/a (provider)
+frontdoor.azure.hfl.dev/FrontDoor,Microsoft.Network/frontDoors,conformance,,no Upjet resource,,,,,,,,
+frontdoor.azure.hfl.dev/FrontDoorsRulesEngine,Microsoft.Network/frontDoors/rulesEngines,conformance,,no Upjet resource,,,,,,,,
+frontdoor.azure.hfl.dev/NetworkExperimentProfile,Microsoft.Network/NetworkExperimentProfiles,conformance,,no Upjet resource,,,,,,,,
+frontdoor.azure.hfl.dev/NetworkExperimentProfilesExperiment,Microsoft.Network/NetworkExperimentProfiles/Experiments,conformance,,no Upjet resource,,,,,,,,
 github.azure.hfl.dev/NetworkSetting,GitHub.Network/networkSettings,conformance,,no Upjet resource,,,,,,,,
 graphservices.azure.hfl.dev/Account,Microsoft.GraphServices/accounts,conformance,,no Upjet resource,,,,,,,,
 guestconfiguration.azure.hfl.dev/GuestConfigurationAssignment,Microsoft.GuestConfiguration/guestConfigurationAssignments,conformance,azurerm_policy_virtual_machine_configuration_assignment,true,0,0,0,0,1,1,0,agrees
@@ -972,6 +976,7 @@ netapp.azure.hfl.dev/NetAppAccountsCapacityPoolsVolumesVolumeQuotaRule,Microsoft
 netapp.azure.hfl.dev/NetAppAccountsSnapshotPolicy,Microsoft.NetApp/netAppAccounts/snapshotPolicies,conformance,azurerm_netapp_snapshot_policy,true,0,2,0,0,0,1,1,agrees
 netapp.azure.hfl.dev/NetAppAccountsVolumeGroup,Microsoft.NetApp/netAppAccounts/volumeGroups,conformance,azurerm_netapp_volume_group_oracle,false,0,0,0,0,0,0,0,agrees
 network.azure.hfl.dev/ApplicationGateway,Microsoft.Network/applicationGateways,conformance,azurerm_application_gateway,true,4,1,0,0,0,2,1,agrees
+network.azure.hfl.dev/ApplicationGatewaysPrivateEndpointConnection,Microsoft.Network/applicationGateways/privateEndpointConnections,conformance,,no Upjet resource,,,,,,,,
 network.azure.hfl.dev/ApplicationSecurityGroupsAddressPrefixSet,Microsoft.Network/applicationSecurityGroups/addressPrefixSets,conformance,,no Upjet resource,,,,,,,,
 network.azure.hfl.dev/AuthenticationPolicy,Microsoft.Network/authenticationPolicies,conformance,,no Upjet resource,,,,,,,,
 network.azure.hfl.dev/CustomIpPrefix,Microsoft.Network/customIpPrefixes,conformance,,no Upjet resource,,,,,,,,
@@ -986,6 +991,8 @@ network.azure.hfl.dev/ExpressRouteCircuit,Microsoft.Network/expressRouteCircuits
 network.azure.hfl.dev/ExpressRouteCircuitsAuthorization,Microsoft.Network/expressRouteCircuits/authorizations,conformance,,no Upjet resource,,,,,,,,
 network.azure.hfl.dev/ExpressRouteCircuitsPeering,Microsoft.Network/expressRouteCircuits/peerings,kind test (TestExpressRouteCircuit),azurerm_express_route_circuit_peering,true,0,2,0,0,0,1,0,agrees
 network.azure.hfl.dev/ExpressRouteCircuitsPeeringsConnection,Microsoft.Network/expressRouteCircuits/peerings/connections,kind test (TestExpressRouteCircuit),,no Upjet resource,,,,,,,,
+network.azure.hfl.dev/ExpressRouteCrossConnection,Microsoft.Network/expressRouteCrossConnections,conformance,,no Upjet resource,,,,,,,,
+network.azure.hfl.dev/ExpressRouteCrossConnectionsPeering,Microsoft.Network/expressRouteCrossConnections/peerings,conformance,,no Upjet resource,,,,,,,,
 network.azure.hfl.dev/ExpressRouteGateway,Microsoft.Network/expressRouteGateways,kind test (TestExpressRouteGateway),azurerm_express_route_gateway,true,1,1,0,0,0,1,0,agrees
 network.azure.hfl.dev/ExpressRouteGatewaysExpressRouteConnection,Microsoft.Network/expressRouteGateways/expressRouteConnections,kind test (TestExpressRouteGateway),azurerm_express_route_connection,true,1,1,0,0,0,2,0,n/a (no provider path)
 network.azure.hfl.dev/ExpressRouteLag,Microsoft.Network/expressRouteLags,conformance,,no Upjet resource,,,,,,,,
@@ -996,6 +1003,7 @@ network.azure.hfl.dev/FirewallPoliciesFirewallPolicyDraft,Microsoft.Network/fire
 network.azure.hfl.dev/FirewallPoliciesKubeSelectorGroup,Microsoft.Network/firewallPolicies/kubeSelectorGroups,conformance,,no Upjet resource,,,,,,,,
 network.azure.hfl.dev/FirewallPoliciesRuleCollectionGroupDraft,Microsoft.Network/firewallPolicies/ruleCollectionGroups/ruleCollectionGroupDrafts,conformance,,no Upjet resource,,,,,,,,
 network.azure.hfl.dev/FirewallPoliciesSignatureOverride,Microsoft.Network/firewallPolicies/signatureOverrides,conformance,,no Upjet resource,,,,,,,,
+network.azure.hfl.dev/FirstPartyServiceTag,Microsoft.Network/firstPartyServiceTags,conformance,,no Upjet resource,,,,,,,,
 network.azure.hfl.dev/InterconnectGroup,Microsoft.Network/interconnectGroups,conformance,,no Upjet resource,,,,,,,,
 network.azure.hfl.dev/IpAllocation,Microsoft.Network/IpAllocations,conformance,,no Upjet resource,,,,,,,,
 network.azure.hfl.dev/IpGroup,Microsoft.Network/ipGroups,conformance,azurerm_ip_group,true,0,1,0,0,0,1,0,agrees
@@ -1038,6 +1046,7 @@ network.azure.hfl.dev/NetworkWatchersConnectionMonitor,Microsoft.Network/network
 network.azure.hfl.dev/NetworkWatchersPacketCapture,Microsoft.Network/networkWatchers/packetCaptures,kind test (TestNetworkWatcherPacketCapture),azurerm_virtual_machine_packet_capture;azurerm_virtual_machine_scale_set_packet_capture,false,0,0,0,0,0,0,0,n/a (no provider path)
 network.azure.hfl.dev/P2sVpnGateway,Microsoft.Network/p2svpnGateways,kind test (TestVPNGateway),azurerm_point_to_site_vpn_gateway,true,2,1,0,0,0,1,0,agrees (case)
 network.azure.hfl.dev/PrivateDnsZonesSOARecord,Microsoft.Network/privateDnsZones/SOA,conformance,,no Upjet resource,,,,,,,,
+network.azure.hfl.dev/PrivateLinkServicesPrivateEndpointConnection,Microsoft.Network/privateLinkServices/privateEndpointConnections,conformance,,no Upjet resource,,,,,,,,
 network.azure.hfl.dev/RouteFilter,Microsoft.Network/routeFilters,conformance,azurerm_route_filter,true,0,1,0,0,0,1,0,agrees
 network.azure.hfl.dev/RouteFiltersRouteFilterRule,Microsoft.Network/routeFilters/routeFilterRules,conformance,,no Upjet resource,,,,,,,,
 network.azure.hfl.dev/SecurityPartnerProvider,Microsoft.Network/securityPartnerProviders,conformance,azurerm_virtual_hub_security_partner_provider,true,1,1,0,0,0,1,1,agrees
@@ -1054,6 +1063,7 @@ network.azure.hfl.dev/VirtualHubsRouteMap,Microsoft.Network/virtualHubs/routeMap
 network.azure.hfl.dev/VirtualHubsRouteTable,Microsoft.Network/virtualHubs/routeTables,conformance,,no Upjet resource,,,,,,,,
 network.azure.hfl.dev/VirtualHubsRoutingIntent,Microsoft.Network/virtualHubs/routingIntent,conformance,azurerm_virtual_hub_routing_intent,true,1,1,0,0,0,1,0,n/a (no provider path)
 network.azure.hfl.dev/VirtualNetworkAppliance,Microsoft.Network/virtualNetworkAppliances,conformance,,no Upjet resource,,,,,,,,
+network.azure.hfl.dev/VirtualNetworkAppliancesCapability,Microsoft.Network/virtualNetworkAppliances/capabilities,conformance,,no Upjet resource,,,,,,,,
 network.azure.hfl.dev/VirtualNetworkGatewayConnection,Microsoft.Network/connections,kind test (TestVPNConnection),azurerm_virtual_network_gateway_connection,true,1,1,0,0,2,2,0,agrees
 network.azure.hfl.dev/VirtualNetworkTap,Microsoft.Network/virtualNetworkTaps,conformance,,no Upjet resource,,,,,,,,
 network.azure.hfl.dev/VirtualRouter,Microsoft.Network/virtualRouters,conformance,,no Upjet resource,,,,,,,,
@@ -1062,7 +1072,9 @@ network.azure.hfl.dev/VirtualWan,Microsoft.Network/virtualWans,conformance,azure
 network.azure.hfl.dev/VpnGateway,Microsoft.Network/vpnGateways,kind test (TestVPNGateway),azurerm_vpn_gateway,true,1,1,0,0,0,1,0,agrees
 network.azure.hfl.dev/VpnGatewaysNatRule,Microsoft.Network/vpnGateways/natRules,conformance,azurerm_vpn_gateway_nat_rule,false,0,0,0,0,0,0,0,n/a (no provider path)
 network.azure.hfl.dev/VpnGatewaysVpnConnection,Microsoft.Network/vpnGateways/vpnConnections,kind test (TestVPNGateway),azurerm_vpn_gateway_connection,true,1,1,0,0,0,1,0,n/a (no provider path)
+network.azure.hfl.dev/VpnGatewaysVpnConnectionsLinkSharedKey,Microsoft.Network/vpnGateways/vpnConnections/vpnLinkConnections/sharedKeys,conformance,,no Upjet resource,,,,,,,,
 network.azure.hfl.dev/VpnServerConfiguration,Microsoft.Network/vpnServerConfigurations,kind test (TestVPNGateway),azurerm_vpn_server_configuration,true,0,1,0,0,0,1,0,agrees
+network.azure.hfl.dev/VpnServerConfigurationsConfigurationPolicyGroup,Microsoft.Network/vpnServerConfigurations/configurationPolicyGroups,conformance,azurerm_vpn_server_configuration_policy_group,true,0,1,0,0,0,1,0,n/a (no provider path)
 network.azure.hfl.dev/VpnSite,Microsoft.Network/vpnSites,conformance,azurerm_vpn_site,true,1,1,0,0,0,1,0,agrees
 networkcloud.azure.hfl.dev/AccessBridge,Microsoft.NetworkCloud/accessBridges,conformance,,no Upjet resource,,,,,,,,
 networkcloud.azure.hfl.dev/CloudServicesNetwork,Microsoft.NetworkCloud/cloudServicesNetworks,conformance,,no Upjet resource,,,,,,,,
@@ -1293,6 +1305,7 @@ securityinsights.azure.hfl.dev/WorkspaceManagerConfiguration,Microsoft.SecurityI
 securityinsights.azure.hfl.dev/WorkspaceManagerGroup,Microsoft.SecurityInsights/workspaceManagerGroups,conformance,,no Upjet resource,,,,,,,,
 securityinsights.azure.hfl.dev/WorkspaceManagerMember,Microsoft.SecurityInsights/workspaceManagerMembers,conformance,,no Upjet resource,,,,,,,,
 servicebus.azure.hfl.dev/NamespacesDisasterRecoveryConfig,Microsoft.ServiceBus/namespaces/disasterRecoveryConfigs,conformance,azurerm_servicebus_namespace_disaster_recovery_config,true,0,2,0,0,1,1,0,n/a (no provider path)
+servicebus.azure.hfl.dev/NamespacesMigrationConfiguration,Microsoft.ServiceBus/namespaces/migrationConfigurations,conformance,,no Upjet resource,,,,,,,,
 servicebus.azure.hfl.dev/NamespacesNetworkRuleSet,Microsoft.ServiceBus/namespaces/networkRuleSets,conformance,,no Upjet resource,,,,,,,,
 servicebus.azure.hfl.dev/NamespacesPrivateEndpointConnection,Microsoft.ServiceBus/namespaces/privateEndpointConnections,conformance,,no Upjet resource,,,,,,,,
 servicefabric.azure.hfl.dev/Cluster,Microsoft.ServiceFabric/clusters,conformance,azurerm_service_fabric_cluster,true,0,1,0,0,0,1,0,agrees
@@ -1341,6 +1354,7 @@ sql.azure.hfl.dev/ManagedInstancesDatabasesVulnerabilityAssessment,Microsoft.Sql
 sql.azure.hfl.dev/ManagedInstancesDatabasesVulnerabilityAssessmentsBaseline,Microsoft.Sql/managedInstances/databases/vulnerabilityAssessments/rules/baselines,conformance,,no Upjet resource,,,,,,,,
 sql.azure.hfl.dev/ManagedInstancesDistributedAvailabilityGroup,Microsoft.Sql/managedInstances/distributedAvailabilityGroups,conformance,,no Upjet resource,,,,,,,,
 sql.azure.hfl.dev/ManagedInstancesDnsAlias,Microsoft.Sql/managedInstances/dnsAliases,conformance,,no Upjet resource,,,,,,,,
+sql.azure.hfl.dev/ManagedInstancesDroppedDatabasesShortTermRetentionPolicy,Microsoft.Sql/managedInstances/restorableDroppedDatabases/backupShortTermRetentionPolicies,conformance,,no Upjet resource,,,,,,,,
 sql.azure.hfl.dev/ManagedInstancesDtc,Microsoft.Sql/managedInstances/dtc,conformance,,no Upjet resource,,,,,,,,
 sql.azure.hfl.dev/ManagedInstancesEncryptionProtector,Microsoft.Sql/managedInstances/encryptionProtector,conformance,,no Upjet resource,,,,,,,,
 sql.azure.hfl.dev/ManagedInstancesKey,Microsoft.Sql/managedInstances/keys,conformance,,no Upjet resource,,,,,,,,
@@ -1356,6 +1370,7 @@ sql.azure.hfl.dev/ServersDatabasesDataMaskingPolicy,Microsoft.Sql/servers/databa
 sql.azure.hfl.dev/ServersDatabasesGeoBackupPolicy,Microsoft.Sql/servers/databases/geoBackupPolicies,conformance,,no Upjet resource,,,,,,,,
 sql.azure.hfl.dev/ServersDatabasesLedgerDigestUpload,Microsoft.Sql/servers/databases/ledgerDigestUploads,conformance,,no Upjet resource,,,,,,,,
 sql.azure.hfl.dev/ServersDatabasesMaintenanceWindow,Microsoft.Sql/servers/databases/maintenanceWindows,conformance,,no Upjet resource,,,,,,,,
+sql.azure.hfl.dev/ServersDatabasesReplicationLink,Microsoft.Sql/servers/databases/replicationLinks,conformance,,no Upjet resource,,,,,,,,
 sql.azure.hfl.dev/ServersDatabasesSensitivityLabel,Microsoft.Sql/servers/databases/schemas/tables/columns/sensitivityLabels,conformance,,no Upjet resource,,,,,,,,
 sql.azure.hfl.dev/ServersDatabasesSqlVulnerabilityAssessmentsBaseline,Microsoft.Sql/servers/databases/sqlVulnerabilityAssessments/baselines,conformance,,no Upjet resource,,,,,,,,
 sql.azure.hfl.dev/ServersDatabasesSqlVulnerabilityAssessmentsBaselinesRule,Microsoft.Sql/servers/databases/sqlVulnerabilityAssessments/baselines/rules,conformance,,no Upjet resource,,,,,,,,

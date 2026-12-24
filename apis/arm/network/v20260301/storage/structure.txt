@@ -1134,6 +1134,40 @@ ApplicationGateway: Resource
     │   └── RuleSetVersion: *string
     └── Zones: string[]
 
+ApplicationGatewaysPrivateEndpointConnection: Resource
+├── Owner: network/v20260301.ApplicationGateway
+├── Spec: Object (6 properties)
+│   ├── AzureName: string
+│   ├── OperatorSpec: *Object (3 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── OriginalVersion: string
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── PrivateLinkServiceConnectionState: *Object (4 properties)
+│   │   ├── ActionsRequired: *string
+│   │   ├── Description: *string
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── Status: *string
+│   └── PropertyBag: genruntime.PropertyBag
+└── Status: Object (10 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── Etag: *string
+    ├── Id: *string
+    ├── LinkIdentifier: *string
+    ├── Name: *string
+    ├── PrivateEndpoint: *Object (2 properties)
+    │   ├── Id: *string
+    │   └── PropertyBag: genruntime.PropertyBag
+    ├── PrivateLinkServiceConnectionState: *Object (4 properties)
+    │   ├── ActionsRequired: *string
+    │   ├── Description: *string
+    │   ├── PropertyBag: genruntime.PropertyBag
+    │   └── Status: *string
+    ├── PropertyBag: genruntime.PropertyBag
+    ├── ProvisioningState: *string
+    └── Type: *string
+
 ApplicationSecurityGroupsAddressPrefixSet: Resource
 ├── Owner: network/v20260301.ApplicationSecurityGroup
 ├── Spec: Object (6 properties)
@@ -1823,6 +1857,204 @@ ExpressRouteCircuitsPeeringsConnection: Resource
     ├── PropertyBag: genruntime.PropertyBag
     ├── ProvisioningState: *string
     └── Type: *string
+
+ExpressRouteCrossConnection: Resource
+├── Owner: resources/vv20191001.ResourceGroup
+├── Spec: Object (10 properties)
+│   ├── AzureName: string
+│   ├── ExpressRouteCircuit: *Object (2 properties)
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── Reference: *genruntime.ResourceReference
+│   ├── Location: *string
+│   ├── OperatorSpec: *Object (3 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── OriginalVersion: string
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── PropertyBag: genruntime.PropertyBag
+│   ├── ServiceProviderNotes: *string
+│   ├── ServiceProviderProvisioningState: *string
+│   └── Tags: map[string]string
+└── Status: Object (18 properties)
+    ├── BandwidthInMbps: *int
+    ├── Conditions: conditions.Condition[]
+    ├── Etag: *string
+    ├── ExpressRouteCircuit: *Object (2 properties)
+    │   ├── Id: *string
+    │   └── PropertyBag: genruntime.PropertyBag
+    ├── Id: *string
+    ├── Location: *string
+    ├── Name: *string
+    ├── PeeringLocation: *string
+    ├── Peerings: Object (18 properties)[]
+    │   ├── AzureASN: *int
+    │   ├── Etag: *string
+    │   ├── GatewayManagerEtag: *string
+    │   ├── Id: *string
+    │   ├── Ipv6PeeringConfig: *Object (6 properties)
+    │   │   ├── MicrosoftPeeringConfig: *Object (8 properties)
+    │   │   │   ├── AdvertisedCommunities: string[]
+    │   │   │   ├── AdvertisedPublicPrefixInfo: Object (5 properties)[]
+    │   │   │   │   ├── Prefix: *string
+    │   │   │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   │   │   ├── Signature: *string
+    │   │   │   │   ├── ValidationId: *string
+    │   │   │   │   └── ValidationState: *string
+    │   │   │   ├── AdvertisedPublicPrefixes: string[]
+    │   │   │   ├── AdvertisedPublicPrefixesState: *string
+    │   │   │   ├── CustomerASN: *int
+    │   │   │   ├── LegacyMode: *int
+    │   │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   │   └── RoutingRegistryName: *string
+    │   │   ├── PrimaryPeerAddressPrefix: *string
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   ├── RouteFilter: *Object (2 properties)
+    │   │   │   ├── Id: *string
+    │   │   │   └── PropertyBag: genruntime.PropertyBag
+    │   │   ├── SecondaryPeerAddressPrefix: *string
+    │   │   └── State: *string
+    │   ├── LastModifiedBy: *string
+    │   ├── MicrosoftPeeringConfig: *Object (8 properties)
+    │   │   ├── AdvertisedCommunities: string[]
+    │   │   ├── AdvertisedPublicPrefixInfo: Object (5 properties)[]
+    │   │   │   ├── Prefix: *string
+    │   │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   │   ├── Signature: *string
+    │   │   │   ├── ValidationId: *string
+    │   │   │   └── ValidationState: *string
+    │   │   ├── AdvertisedPublicPrefixes: string[]
+    │   │   ├── AdvertisedPublicPrefixesState: *string
+    │   │   ├── CustomerASN: *int
+    │   │   ├── LegacyMode: *int
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   └── RoutingRegistryName: *string
+    │   ├── Name: *string
+    │   ├── PeerASN: *int
+    │   ├── PeeringType: *string
+    │   ├── PrimaryAzurePort: *string
+    │   ├── PrimaryPeerAddressPrefix: *string
+    │   ├── PropertyBag: genruntime.PropertyBag
+    │   ├── ProvisioningState: *string
+    │   ├── SecondaryAzurePort: *string
+    │   ├── SecondaryPeerAddressPrefix: *string
+    │   ├── State: *string
+    │   └── VlanId: *int
+    ├── PrimaryAzurePort: *string
+    ├── PropertyBag: genruntime.PropertyBag
+    ├── ProvisioningState: *string
+    ├── STag: *int
+    ├── SecondaryAzurePort: *string
+    ├── ServiceProviderNotes: *string
+    ├── ServiceProviderProvisioningState: *string
+    ├── Tags: map[string]string
+    └── Type: *string
+
+ExpressRouteCrossConnectionsPeering: Resource
+├── Owner: network/v20260301.ExpressRouteCrossConnection
+├── Spec: Object (15 properties)
+│   ├── AzureName: string
+│   ├── GatewayManagerEtag: *string
+│   ├── Ipv6PeeringConfig: *Object (6 properties)
+│   │   ├── MicrosoftPeeringConfig: *Object (7 properties)
+│   │   │   ├── AdvertisedCommunities: string[]
+│   │   │   ├── AdvertisedPublicPrefixInfo: Object (4 properties)[]
+│   │   │   │   ├── Prefix: *string
+│   │   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   │   ├── Signature: *string
+│   │   │   │   └── ValidationId: *string
+│   │   │   ├── AdvertisedPublicPrefixes: string[]
+│   │   │   ├── CustomerASN: *int
+│   │   │   ├── LegacyMode: *int
+│   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   └── RoutingRegistryName: *string
+│   │   ├── PrimaryPeerAddressPrefix: *string
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   ├── RouteFilter: *Object (2 properties)
+│   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   └── Reference: *genruntime.ResourceReference
+│   │   ├── SecondaryPeerAddressPrefix: *string
+│   │   └── State: *string
+│   ├── MicrosoftPeeringConfig: *Object (7 properties)
+│   │   ├── AdvertisedCommunities: string[]
+│   │   ├── AdvertisedPublicPrefixInfo: Object (4 properties)[]
+│   │   │   ├── Prefix: *string
+│   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   ├── Signature: *string
+│   │   │   └── ValidationId: *string
+│   │   ├── AdvertisedPublicPrefixes: string[]
+│   │   ├── CustomerASN: *int
+│   │   ├── LegacyMode: *int
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── RoutingRegistryName: *string
+│   ├── OperatorSpec: *Object (3 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── OriginalVersion: string
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── PeerASN: *int
+│   ├── PeeringType: *string
+│   ├── PrimaryPeerAddressPrefix: *string
+│   ├── PropertyBag: genruntime.PropertyBag
+│   ├── SecondaryPeerAddressPrefix: *string
+│   ├── SharedKey: *genruntime.SecretReference
+│   ├── State: *string
+│   └── VlanId: *int
+└── Status: Object (19 properties)
+    ├── AzureASN: *int
+    ├── Conditions: conditions.Condition[]
+    ├── Etag: *string
+    ├── GatewayManagerEtag: *string
+    ├── Id: *string
+    ├── Ipv6PeeringConfig: *Object (6 properties)
+    │   ├── MicrosoftPeeringConfig: *Object (8 properties)
+    │   │   ├── AdvertisedCommunities: string[]
+    │   │   ├── AdvertisedPublicPrefixInfo: Object (5 properties)[]
+    │   │   │   ├── Prefix: *string
+    │   │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   │   ├── Signature: *string
+    │   │   │   ├── ValidationId: *string
+    │   │   │   └── ValidationState: *string
+    │   │   ├── AdvertisedPublicPrefixes: string[]
+    │   │   ├── AdvertisedPublicPrefixesState: *string
+    │   │   ├── CustomerASN: *int
+    │   │   ├── LegacyMode: *int
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   └── RoutingRegistryName: *string
+    │   ├── PrimaryPeerAddressPrefix: *string
+    │   ├── PropertyBag: genruntime.PropertyBag
+    │   ├── RouteFilter: *Object (2 properties)
+    │   │   ├── Id: *string
+    │   │   └── PropertyBag: genruntime.PropertyBag
+    │   ├── SecondaryPeerAddressPrefix: *string
+    │   └── State: *string
+    ├── LastModifiedBy: *string
+    ├── MicrosoftPeeringConfig: *Object (8 properties)
+    │   ├── AdvertisedCommunities: string[]
+    │   ├── AdvertisedPublicPrefixInfo: Object (5 properties)[]
+    │   │   ├── Prefix: *string
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   ├── Signature: *string
+    │   │   ├── ValidationId: *string
+    │   │   └── ValidationState: *string
+    │   ├── AdvertisedPublicPrefixes: string[]
+    │   ├── AdvertisedPublicPrefixesState: *string
+    │   ├── CustomerASN: *int
+    │   ├── LegacyMode: *int
+    │   ├── PropertyBag: genruntime.PropertyBag
+    │   └── RoutingRegistryName: *string
+    ├── Name: *string
+    ├── PeerASN: *int
+    ├── PeeringType: *string
+    ├── PrimaryAzurePort: *string
+    ├── PrimaryPeerAddressPrefix: *string
+    ├── PropertyBag: genruntime.PropertyBag
+    ├── ProvisioningState: *string
+    ├── SecondaryAzurePort: *string
+    ├── SecondaryPeerAddressPrefix: *string
+    ├── State: *string
+    └── VlanId: *int
 
 ExpressRouteGateway: Resource
 ├── Owner: resources/vv20191001.ResourceGroup
@@ -2747,6 +2979,38 @@ FirewallPoliciesSignatureOverride: Resource
     │   ├── PropertyBag: genruntime.PropertyBag
     │   └── Signatures: map[string]string
     ├── PropertyBag: genruntime.PropertyBag
+    └── Type: *string
+
+FirstPartyServiceTag: Resource
+├── Owner: resources/vv20191001.ResourceGroup
+├── Spec: Object (8 properties)
+│   ├── AzureName: string
+│   ├── Location: *string
+│   ├── OperatorSpec: *Object (3 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── OriginalVersion: string
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── Properties: *Object (2 properties)
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── Value: *string
+│   ├── PropertyBag: genruntime.PropertyBag
+│   └── Tags: map[string]string
+└── Status: Object (9 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── Etag: *string
+    ├── Id: *string
+    ├── Location: *string
+    ├── Name: *string
+    ├── Properties: *Object (5 properties)
+    │   ├── FailedReason: *string
+    │   ├── PropertyBag: genruntime.PropertyBag
+    │   ├── ProvisioningState: *string
+    │   ├── ResourceGuid: *string
+    │   └── Value: *string
+    ├── PropertyBag: genruntime.PropertyBag
+    ├── Tags: map[string]string
     └── Type: *string
 
 InterconnectGroup: Resource
@@ -4832,6 +5096,41 @@ P2sVpnGateway: Resource
         ├── Id: *string
         └── PropertyBag: genruntime.PropertyBag
 
+PrivateLinkServicesPrivateEndpointConnection: Resource
+├── Owner: network/v20260301.PrivateLinkService
+├── Spec: Object (6 properties)
+│   ├── AzureName: string
+│   ├── OperatorSpec: *Object (3 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── OriginalVersion: string
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── PrivateLinkServiceConnectionState: *Object (4 properties)
+│   │   ├── ActionsRequired: *string
+│   │   ├── Description: *string
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── Status: *string
+│   └── PropertyBag: genruntime.PropertyBag
+└── Status: Object (11 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── Etag: *string
+    ├── Id: *string
+    ├── LinkIdentifier: *string
+    ├── Name: *string
+    ├── PrivateEndpoint: *Object (2 properties)
+    │   ├── Id: *string
+    │   └── PropertyBag: genruntime.PropertyBag
+    ├── PrivateEndpointLocation: *string
+    ├── PrivateLinkServiceConnectionState: *Object (4 properties)
+    │   ├── ActionsRequired: *string
+    │   ├── Description: *string
+    │   ├── PropertyBag: genruntime.PropertyBag
+    │   └── Status: *string
+    ├── PropertyBag: genruntime.PropertyBag
+    ├── ProvisioningState: *string
+    └── Type: *string
+
 RouteFilter: Resource
 ├── Owner: resources/vv20191001.ResourceGroup
 ├── Spec: Object (7 properties)
@@ -5716,6 +6015,118 @@ VirtualNetworkAppliance: Resource
     ├── Tags: map[string]string
     └── Type: *string
 
+VirtualNetworkAppliancesCapability: Resource
+├── Owner: network/v20260301.VirtualNetworkAppliance
+├── Spec: Object (9 properties)
+│   ├── AzureName: string
+│   ├── Nat64: *Object (3 properties)
+│   │   ├── Kind: *string
+│   │   ├── Properties: *Object (2 properties)
+│   │   │   ├── IpVersion: *string
+│   │   │   └── PropertyBag: genruntime.PropertyBag
+│   │   └── PropertyBag: genruntime.PropertyBag
+│   ├── OperatorSpec: *Object (3 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── OriginalVersion: string
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── PLGateway: *Object (3 properties)
+│   │   ├── Kind: *string
+│   │   ├── Properties: *Object (2 properties)
+│   │   │   ├── IpVersion: *string
+│   │   │   └── PropertyBag: genruntime.PropertyBag
+│   │   └── PropertyBag: genruntime.PropertyBag
+│   ├── PLGatewayFastpath: *Object (3 properties)
+│   │   ├── Kind: *string
+│   │   ├── Properties: *Object (2 properties)
+│   │   │   ├── IpVersion: *string
+│   │   │   └── PropertyBag: genruntime.PropertyBag
+│   │   └── PropertyBag: genruntime.PropertyBag
+│   ├── PLIPForwarders: *Object (3 properties)
+│   │   ├── Kind: *string
+│   │   ├── Properties: *Object (2 properties)
+│   │   │   ├── IpVersion: *string
+│   │   │   └── PropertyBag: genruntime.PropertyBag
+│   │   └── PropertyBag: genruntime.PropertyBag
+│   └── PropertyBag: genruntime.PropertyBag
+└── Status: Object (7 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── NAT64: *Object (6 properties)
+    │   ├── Id: *string
+    │   ├── Kind: *string
+    │   ├── Properties: *Object (4 properties)
+    │   │   ├── IpVersion: *string
+    │   │   ├── LinkedResourceId: *string
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   └── ProvisioningState: *string
+    │   ├── PropertyBag: genruntime.PropertyBag
+    │   ├── SystemData: *Object (7 properties)
+    │   │   ├── CreatedAt: *string
+    │   │   ├── CreatedBy: *string
+    │   │   ├── CreatedByType: *string
+    │   │   ├── LastModifiedAt: *string
+    │   │   ├── LastModifiedBy: *string
+    │   │   ├── LastModifiedByType: *string
+    │   │   └── PropertyBag: genruntime.PropertyBag
+    │   └── Type: *string
+    ├── Name: *string
+    ├── PLGateway: *Object (6 properties)
+    │   ├── Id: *string
+    │   ├── Kind: *string
+    │   ├── Properties: *Object (4 properties)
+    │   │   ├── IpVersion: *string
+    │   │   ├── LinkedResourceId: *string
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   └── ProvisioningState: *string
+    │   ├── PropertyBag: genruntime.PropertyBag
+    │   ├── SystemData: *Object (7 properties)
+    │   │   ├── CreatedAt: *string
+    │   │   ├── CreatedBy: *string
+    │   │   ├── CreatedByType: *string
+    │   │   ├── LastModifiedAt: *string
+    │   │   ├── LastModifiedBy: *string
+    │   │   ├── LastModifiedByType: *string
+    │   │   └── PropertyBag: genruntime.PropertyBag
+    │   └── Type: *string
+    ├── PLGatewayFastpath: *Object (6 properties)
+    │   ├── Id: *string
+    │   ├── Kind: *string
+    │   ├── Properties: *Object (4 properties)
+    │   │   ├── IpVersion: *string
+    │   │   ├── LinkedResourceId: *string
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   └── ProvisioningState: *string
+    │   ├── PropertyBag: genruntime.PropertyBag
+    │   ├── SystemData: *Object (7 properties)
+    │   │   ├── CreatedAt: *string
+    │   │   ├── CreatedBy: *string
+    │   │   ├── CreatedByType: *string
+    │   │   ├── LastModifiedAt: *string
+    │   │   ├── LastModifiedBy: *string
+    │   │   ├── LastModifiedByType: *string
+    │   │   └── PropertyBag: genruntime.PropertyBag
+    │   └── Type: *string
+    ├── PLIPForwarders: *Object (6 properties)
+    │   ├── Id: *string
+    │   ├── Kind: *string
+    │   ├── Properties: *Object (4 properties)
+    │   │   ├── IpVersion: *string
+    │   │   ├── LinkedResourceId: *string
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   └── ProvisioningState: *string
+    │   ├── PropertyBag: genruntime.PropertyBag
+    │   ├── SystemData: *Object (7 properties)
+    │   │   ├── CreatedAt: *string
+    │   │   ├── CreatedBy: *string
+    │   │   ├── CreatedByType: *string
+    │   │   ├── LastModifiedAt: *string
+    │   │   ├── LastModifiedBy: *string
+    │   │   ├── LastModifiedByType: *string
+    │   │   └── PropertyBag: genruntime.PropertyBag
+    │   └── Type: *string
+    └── PropertyBag: genruntime.PropertyBag
+
 VirtualNetworkGatewayConnection: Resource
 ├── Owner: resources/vv20191001.ResourceGroup
 ├── Spec: Object (32 properties)
@@ -6504,6 +6915,32 @@ VpnGatewaysVpnConnection: Resource
             ├── Id: *string
             └── PropertyBag: genruntime.PropertyBag
 
+VpnGatewaysVpnConnectionsLinkSharedKey: Resource
+├── Owner: network/v20260301.VpnGatewaysVpnConnection
+├── Spec: Object (5 properties)
+│   ├── OperatorSpec: *Object (4 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   ├── LinkConnectionName: *string
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── OriginalVersion: string
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── Properties: *Object (3 properties)
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   ├── SharedKey: *genruntime.SecretReference
+│   │   └── SharedKeyLength: *int
+│   └── PropertyBag: genruntime.PropertyBag
+└── Status: Object (6 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── Id: *string
+    ├── Name: *string
+    ├── Properties: *Object (3 properties)
+    │   ├── PropertyBag: genruntime.PropertyBag
+    │   ├── ProvisioningState: *string
+    │   └── SharedKeyLength: *int
+    ├── PropertyBag: genruntime.PropertyBag
+    └── Type: *string
+
 VpnServerConfiguration: Resource
 ├── Owner: resources/vv20191001.ResourceGroup
 ├── Spec: Object (20 properties)
@@ -6636,6 +7073,43 @@ VpnServerConfiguration: Resource
     │   ├── PropertyBag: genruntime.PropertyBag
     │   └── PublicCertData: *string
     └── VpnProtocols: string[]
+
+VpnServerConfigurationsConfigurationPolicyGroup: Resource
+├── Owner: network/v20260301.VpnServerConfiguration
+├── Spec: Object (8 properties)
+│   ├── AzureName: string
+│   ├── IsDefault: *bool
+│   ├── OperatorSpec: *Object (3 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── OriginalVersion: string
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── PolicyMembers: Object (4 properties)[]
+│   │   ├── AttributeType: *string
+│   │   ├── AttributeValue: *string
+│   │   ├── Name: *string
+│   │   └── PropertyBag: genruntime.PropertyBag
+│   ├── Priority: *int
+│   └── PropertyBag: genruntime.PropertyBag
+└── Status: Object (11 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── Etag: *string
+    ├── Id: *string
+    ├── IsDefault: *bool
+    ├── Name: *string
+    ├── P2SConnectionConfigurations: Object (2 properties)[]
+    │   ├── Id: *string
+    │   └── PropertyBag: genruntime.PropertyBag
+    ├── PolicyMembers: Object (4 properties)[]
+    │   ├── AttributeType: *string
+    │   ├── AttributeValue: *string
+    │   ├── Name: *string
+    │   └── PropertyBag: genruntime.PropertyBag
+    ├── Priority: *int
+    ├── PropertyBag: genruntime.PropertyBag
+    ├── ProvisioningState: *string
+    └── Type: *string
 
 VpnSite: Resource
 ├── Owner: resources/vv20191001.ResourceGroup

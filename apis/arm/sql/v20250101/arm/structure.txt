@@ -570,6 +570,33 @@ ManagedInstancesDnsAlias_Spec: Object (2 properties)
 ├── CreateDnsRecord: *bool
 └── Name: string
 
+ManagedInstancesDroppedDatabasesShortTermRetentionPolicy_STATUS: Object (5 properties)
+├── Id: *string
+├── Name: *string
+├── Properties: *Object (1 property)
+│   └── RetentionDays: *int
+├── SystemData: *Object (6 properties)
+│   ├── CreatedAt: *string
+│   ├── CreatedBy: *string
+│   ├── CreatedByType: *Enum (4 values)
+│   │   ├── "Application"
+│   │   ├── "Key"
+│   │   ├── "ManagedIdentity"
+│   │   └── "User"
+│   ├── LastModifiedAt: *string
+│   ├── LastModifiedBy: *string
+│   └── LastModifiedByType: *Enum (4 values)
+│       ├── "Application"
+│       ├── "Key"
+│       ├── "ManagedIdentity"
+│       └── "User"
+└── Type: *string
+
+ManagedInstancesDroppedDatabasesShortTermRetentionPolicy_Spec: Object (2 properties)
+├── Name: string
+└── Properties: *Object (1 property)
+    └── RetentionDays: *int
+
 ManagedInstancesDtc_STATUS: Object (5 properties)
 ├── Id: *string
 ├── Name: *string
@@ -1160,6 +1187,64 @@ ServersDatabasesMaintenanceWindow_Spec: Object (2 properties)
         │   └── "Wednesday"
         ├── Duration: *string
         └── StartTime: *string
+
+ServersDatabasesReplicationLink_STATUS: Object (5 properties)
+├── Id: *string
+├── Name: *string
+├── Properties: *Object (12 properties)
+│   ├── IsTerminationAllowed: *bool
+│   ├── LinkType: *Enum (3 values)
+│   │   ├── "GEO"
+│   │   ├── "NAMED"
+│   │   └── "STANDBY"
+│   ├── PartnerDatabase: *string
+│   ├── PartnerDatabaseId: *string
+│   ├── PartnerLocation: *string
+│   ├── PartnerRole: *Enum (5 values)
+│   │   ├── "Copy"
+│   │   ├── "NonReadableSecondary"
+│   │   ├── "Primary"
+│   │   ├── "Secondary"
+│   │   └── "Source"
+│   ├── PartnerServer: *string
+│   ├── PercentComplete: *int
+│   ├── ReplicationMode: *string
+│   ├── ReplicationState: *Enum (4 values)
+│   │   ├── "CATCH_UP"
+│   │   ├── "PENDING"
+│   │   ├── "SEEDING"
+│   │   └── "SUSPENDED"
+│   ├── Role: *Enum (5 values)
+│   │   ├── "Copy"
+│   │   ├── "NonReadableSecondary"
+│   │   ├── "Primary"
+│   │   ├── "Secondary"
+│   │   └── "Source"
+│   └── StartTime: *string
+├── SystemData: *Object (6 properties)
+│   ├── CreatedAt: *string
+│   ├── CreatedBy: *string
+│   ├── CreatedByType: *Enum (4 values)
+│   │   ├── "Application"
+│   │   ├── "Key"
+│   │   ├── "ManagedIdentity"
+│   │   └── "User"
+│   ├── LastModifiedAt: *string
+│   ├── LastModifiedBy: *string
+│   └── LastModifiedByType: *Enum (4 values)
+│       ├── "Application"
+│       ├── "Key"
+│       ├── "ManagedIdentity"
+│       └── "User"
+└── Type: *string
+
+ServersDatabasesReplicationLink_Spec: Object (2 properties)
+├── Name: string
+└── Properties: *Object (1 property)
+    └── LinkType: *Enum (3 values)
+        ├── "GEO"
+        ├── "NAMED"
+        └── "STANDBY"
 
 ServersDatabasesSensitivityLabel_STATUS: Object (6 properties)
 ├── Id: *string
