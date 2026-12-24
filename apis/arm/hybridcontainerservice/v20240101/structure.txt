@@ -4,6 +4,67 @@ github.com/highfivelabs/aso-extensions/apis/arm/hybridcontainerservice/v20240101
 APIVersion: Enum (1 value)
 └── "2024-01-01"
 
+KubernetesVersion: Resource
+├── Spec: Object (3 properties)
+│   ├── ExtendedLocation: *Object (2 properties)
+│   │   ├── NameReference: *genruntime.ResourceReference
+│   │   └── Type: *Enum (1 value)
+│   │       └── "CustomLocation"
+│   ├── OperatorSpec: *Object (2 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   └── Owner: *genruntime.ArbitraryOwnerReference
+└── Status: Object (7 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── ExtendedLocation: *Object (2 properties)
+    │   ├── Name: *string
+    │   └── Type: *Enum (1 value)
+    │       └── "CustomLocation"
+    ├── Id: *string
+    ├── Name: *string
+    ├── Properties: *Object (2 properties)
+    │   ├── ProvisioningState: *Enum (9 values)
+    │   │   ├── "Accepted"
+    │   │   ├── "Canceled"
+    │   │   ├── "Creating"
+    │   │   ├── "Deleting"
+    │   │   ├── "Failed"
+    │   │   ├── "Pending"
+    │   │   ├── "Succeeded"
+    │   │   ├── "Updating"
+    │   │   └── "Upgrading"
+    │   └── Values: Object (3 properties)[]
+    │       ├── IsPreview: *bool
+    │       ├── PatchVersions: map[string]Object (2 properties)
+    │       │   ├── Readiness: Object (4 properties)[]
+    │       │   │   ├── ErrorMessage: *string
+    │       │   │   ├── OsSku: *Enum (3 values)
+    │       │   │   │   ├── "CBLMariner"
+    │       │   │   │   ├── "Windows2019"
+    │       │   │   │   └── "Windows2022"
+    │       │   │   ├── OsType: *Enum (2 values)
+    │       │   │   │   ├── "Linux"
+    │       │   │   │   └── "Windows"
+    │       │   │   └── Ready: *bool
+    │       │   └── Upgrades: string[]
+    │       └── Version: *string
+    ├── SystemData: *Object (6 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *Enum (4 values)
+    │   │   ├── "Application"
+    │   │   ├── "Key"
+    │   │   ├── "ManagedIdentity"
+    │   │   └── "User"
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   └── LastModifiedByType: *Enum (4 values)
+    │       ├── "Application"
+    │       ├── "Key"
+    │       ├── "ManagedIdentity"
+    │       └── "User"
+    └── Type: *string
+
 ProvisionedClusterInstance: Resource
 ├── Spec: Object (4 properties)
 │   ├── ExtendedLocation: *Object (2 properties)
@@ -341,6 +402,60 @@ ProvisionedClusterInstancesHybridIdentityMetadata: Resource
     │   └── "Upgrading"
     ├── PublicKey: *string
     ├── ResourceUid: *string
+    ├── SystemData: *Object (6 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *Enum (4 values)
+    │   │   ├── "Application"
+    │   │   ├── "Key"
+    │   │   ├── "ManagedIdentity"
+    │   │   └── "User"
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   └── LastModifiedByType: *Enum (4 values)
+    │       ├── "Application"
+    │       ├── "Key"
+    │       ├── "ManagedIdentity"
+    │       └── "User"
+    └── Type: *string
+
+Skus: Resource
+├── Spec: Object (3 properties)
+│   ├── ExtendedLocation: *Object (2 properties)
+│   │   ├── NameReference: *genruntime.ResourceReference
+│   │   └── Type: *Enum (1 value)
+│   │       └── "CustomLocation"
+│   ├── OperatorSpec: *Object (2 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   └── Owner: *genruntime.ArbitraryOwnerReference
+└── Status: Object (7 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── ExtendedLocation: *Object (2 properties)
+    │   ├── Name: *string
+    │   └── Type: *Enum (1 value)
+    │       └── "CustomLocation"
+    ├── Id: *string
+    ├── Name: *string
+    ├── Properties: *Object (2 properties)
+    │   ├── ProvisioningState: *Enum (9 values)
+    │   │   ├── "Accepted"
+    │   │   ├── "Canceled"
+    │   │   ├── "Creating"
+    │   │   ├── "Deleting"
+    │   │   ├── "Failed"
+    │   │   ├── "Pending"
+    │   │   ├── "Succeeded"
+    │   │   ├── "Updating"
+    │   │   └── "Upgrading"
+    │   └── Values: Object (5 properties)[]
+    │       ├── Capabilities: Object (2 properties)[]
+    │       │   ├── Name: *string
+    │       │   └── Value: *string
+    │       ├── Name: *string
+    │       ├── ResourceType: *string
+    │       ├── Size: *string
+    │       └── Tier: *string
     ├── SystemData: *Object (6 properties)
     │   ├── CreatedAt: *string
     │   ├── CreatedBy: *string

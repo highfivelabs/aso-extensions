@@ -104,6 +104,9 @@
 | ContainerAppRunningStatus_STATUS                                                 |           |                  |                  |           |                  | v20260701 |
 | ContainerApp_STATUS                                                              |           |                  |                  |           |                  | v20260701 |
 | ContainerApp_Spec                                                                |           |                  |                  |           |                  | v20260701 |
+| ContainerAppsLogicApp                                                            |           |                  |                  |           |                  | v20260701 |
+| ContainerAppsLogicApp_STATUS                                                     |           |                  |                  |           |                  | v20260701 |
+| ContainerAppsLogicApp_Spec                                                       |           |                  |                  |           |                  | v20260701 |
 | ContainerAppsPrivateEndpointConnection                                           |           |                  |                  |           |                  | v20260701 |
 | ContainerAppsPrivateEndpointConnection_STATUS                                    |           |                  |                  |           |                  | v20260701 |
 | ContainerAppsPrivateEndpointConnection_Spec                                      |           |                  |                  |           |                  | v20260701 |

@@ -1,0 +1,628 @@
+---
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  annotations:
+    controller-gen.kubebuilder.io/version: v0.19.0
+  name: workspaceslabelingjobs.machinelearningservices.azure.hfl.dev
+spec:
+  group: machinelearningservices.azure.hfl.dev
+  names:
+    categories:
+    - azure
+    - machinelearningservices
+    kind: WorkspacesLabelingJob
+    listKind: WorkspacesLabelingJobList
+    plural: workspaceslabelingjobs
+    singular: workspaceslabelingjob
+  scope: Namespaced
+  versions:
+  - additionalPrinterColumns:
+    - jsonPath: .status.conditions[?(@.type=='Ready')].status
+      name: Ready
+      type: string
+    - jsonPath: .status.conditions[?(@.type=='Ready')].severity
+      name: Severity
+      type: string
+    - jsonPath: .status.conditions[?(@.type=='Ready')].reason
+      name: Reason
+      type: string
+    - jsonPath: .status.conditions[?(@.type=='Ready')].message
+      name: Message
+      type: string
+    name: v20200901preview
+    schema:
+      openAPIV3Schema:
+        description: |-
+          Generator information:
+          - Generated from: /machinelearningservices/resource-manager/Microsoft.MachineLearningServices/MachineLearningServices/preview/2020-09-01-preview/jobs.json
+          - ARM URI: /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/workspaces/{workspaceName}/labelingJobs/{labelingJobId}
+        properties:
+          apiVersion:
+            description: |-
+              APIVersion defines the versioned schema of this representation of an object.
+              Servers should convert recognized schemas to the latest internal value, and
+              may reject unrecognized values.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
+            type: string
+          kind:
+            description: |-
+              Kind is a string value representing the REST resource this object represents.
+              Servers may infer this from the endpoint the client submits requests to.
+              Cannot be updated.
+              In CamelCase.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
+            type: string
+          metadata:
+            type: object
+          spec:
+            properties:
+              azureName:
+                description: |-
+                  AzureName: The name of the resource in Azure. This is often the same as the name of the resource in Kubernetes but it
+                  doesn't have to be.
+                type: string
+              operatorSpec:
+                description: |-
+                  OperatorSpec: The specification for configuring operator behavior. This field is interpreted by the operator and not
+                  passed directly to Azure
+                properties:
+                  configMapExpressions:
+                    description: 'ConfigMapExpressions: configures where to place
+                      operator written dynamic ConfigMaps (created with CEL expressions).'
+                    items:
+                      description: |-
+                        DestinationExpression is a CEL expression and a destination to store the result in. The destination may
+                        be a secret or a configmap. The value of the expression is stored at the specified location in
+                        the destination.
+                      properties:
+                        annotations:
+                          additionalProperties:
+                            type: string
+                          description: Annotations is an optional set of annotations
+                            to apply to the destination resource.
+                          type: object
+                        key:
+                          description: |-
+                            Key is the key in the ConfigMap or Secret being written to. If the CEL expression in Value returns a string
+                            this is required to identify what key to write to. If the CEL expression in Value returns a map[string]string
+                            Key must not be set, instead the keys written will be determined dynamically based on the keys of the resulting
+                            map[string]string.
+                          type: string
+                        labels:
+                          additionalProperties:
+                            type: string
+                          description: Labels is an optional set of labels to apply
+                            to the destination resource.
+                          type: object
+                        name:
+                          description: |-
+                            Name is the name of the Kubernetes configmap or secret to write to.
+                            The configmap or secret will be created in the same namespace as the resource.
+                          type: string
+                        value:
+                          description: |-
+                            Value is a CEL expression. The CEL expression may return a string or a map[string]string. For more information
+                            on CEL in ASO see https://azure.github.io/azure-service-operator/guide/expressions/
+                          type: string
+                      required:
+                      - name
+                      - value
+                      type: object
+                    type: array
+                  secretExpressions:
+                    description: 'SecretExpressions: configures where to place operator
+                      written dynamic secrets (created with CEL expressions).'
+                    items:
+                      description: |-
+                        DestinationExpression is a CEL expression and a destination to store the result in. The destination may
+                        be a secret or a configmap. The value of the expression is stored at the specified location in
+                        the destination.
+                      properties:
+                        annotations:
+                          additionalProperties:
+                            type: string
+                          description: Annotations is an optional set of annotations
+                            to apply to the destination resource.
+                          type: object
+                        key:
+                          description: |-
+                            Key is the key in the ConfigMap or Secret being written to. If the CEL expression in Value returns a string
+                            this is required to identify what key to write to. If the CEL expression in Value returns a map[string]string
+                            Key must not be set, instead the keys written will be determined dynamically based on the keys of the resulting
+                            map[string]string.
+                          type: string
+                        labels:
+                          additionalProperties:
+                            type: string
+                          description: Labels is an optional set of labels to apply
+                            to the destination resource.
+                          type: object
+                        name:
+                          description: |-
+                            Name is the name of the Kubernetes configmap or secret to write to.
+                            The configmap or secret will be created in the same namespace as the resource.
+                          type: string
+                        value:
+                          description: |-
+                            Value is a CEL expression. The CEL expression may return a string or a map[string]string. For more information
+                            on CEL in ASO see https://azure.github.io/azure-service-operator/guide/expressions/
+                          type: string
+                      required:
+                      - name
+                      - value
+                      type: object
+                    type: array
+                type: object
+              owner:
+                description: |-
+                  Owner: The owner of the resource. The owner controls where the resource goes when it is deployed. The owner also
+                  controls the resources lifecycle. When the owner is deleted the resource will also be deleted. Owner is expected to be a
+                  reference to a machinelearningservices.azure.com/Workspace resource
+                properties:
+                  armId:
+                    pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                    type: string
+                  name:
+                    description: This is the name of the Kubernetes resource to reference.
+                    type: string
+                type: object
+                x-kubernetes-validations:
+                - message: set exactly one of name and armId
+                  rule: has(self.name) != has(self.armId)
+              properties:
+                description: 'Properties: Definition of a labeling job.'
+                properties:
+                  datasetConfiguration:
+                    description: 'DatasetConfiguration: Dataset configuration for
+                      the job.'
+                    properties:
+                      assetName:
+                        description: 'AssetName: Name of the data asset to perform
+                          labeling.'
+                        type: string
+                      datasetVersion:
+                        description: 'DatasetVersion: AML dataset version.'
+                        type: string
+                      enableIncrementalDatasetRefresh:
+                        description: 'EnableIncrementalDatasetRefresh: Indicates whether
+                          to enable incremental dataset refresh.'
+                        type: boolean
+                    required:
+                    - assetName
+                    - datasetVersion
+                    type: object
+                  jobInstructions:
+                    description: 'JobInstructions: Instructions for the job.'
+                    properties:
+                      uri:
+                        description: 'Uri: The link to a page with detailed labeling
+                          instructions for labelers.'
+                        type: string
+                    type: object
+                  labelCategories:
+                    additionalProperties:
+                      description: Represents a category of labels in a labeling job.
+                      properties:
+                        allowMultiSelect:
+                          description: 'AllowMultiSelect: Indicates whether it is
+                            allowed to select multiple classes in this category.'
+                          type: boolean
+                        classes:
+                          additionalProperties:
+                            description: Represents a label or a category of labels
+                              in a labeling job.
+                            properties:
+                              displayName:
+                                description: 'DisplayName: Display name of the label
+                                  class.'
+                                type: string
+                            type: object
+                          description: 'Classes: Dictionary of label classes in this
+                            category.'
+                          type: object
+                        displayName:
+                          description: 'DisplayName: Display name of the label category.'
+                          type: string
+                      required:
+                      - classes
+                      type: object
+                    description: 'LabelCategories: Label categories of the job.'
+                    type: object
+                  labelingJobMediaProperties:
+                    description: 'LabelingJobMediaProperties: Media specific properties
+                      in a labeling job.'
+                    properties:
+                      annotationType:
+                        description: 'AnnotationType: Annotation type of image labeling
+                          tasks.'
+                        enum:
+                        - BoundingBox
+                        - Classification
+                        - InstanceSegmentation
+                        type: string
+                      mediaType:
+                        description: 'MediaType: Media type of data asset.'
+                        enum:
+                        - Image
+                        - Text
+                        type: string
+                    required:
+                    - mediaType
+                    type: object
+                  mlAssistConfiguration:
+                    description: 'MlAssistConfiguration: Machine learning assisted
+                      configuration for the job.'
+                    properties:
+                      inferencingComputeBinding:
+                        description: 'InferencingComputeBinding: The compute designated
+                          for inferencing.'
+                        properties:
+                          computeReference:
+                            description: 'ComputeReference: ID of the compute resource.'
+                            properties:
+                              armId:
+                                description: |-
+                                  ARMID is a string of the form /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}.
+                                  The /resourcegroups/{resourceGroupName} bit is optional as some resources are scoped at the subscription level
+                                  ARMID is mutually exclusive with Group, Kind, Namespace and Name.
+                                pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                                type: string
+                              group:
+                                description: Group is the Kubernetes group of the
+                                  resource.
+                                type: string
+                              kind:
+                                description: Kind is the Kubernetes kind of the resource.
+                                type: string
+                              name:
+                                description: Name is the Kubernetes name of the resource.
+                                type: string
+                            type: object
+                          nodeCount:
+                            description: 'NodeCount: Number of nodes.'
+                            type: integer
+                        type: object
+                      mlAssistEnabled:
+                        description: 'MlAssistEnabled: Indicates whether MLAssist
+                          feature is enabled.'
+                        type: boolean
+                      modelNamePrefix:
+                        description: |-
+                          ModelNamePrefix: Name prefix to use for machine learning model. For each iteration modelName will be appended with
+                          iteration e.g.{modelName}_{i}.
+                        type: string
+                      prelabelAccuracyThreshold:
+                        description: 'PrelabelAccuracyThreshold: Prelabel accuracy
+                          threshold used in MLAssist feature.'
+                        type: number
+                      trainingComputeBinding:
+                        description: 'TrainingComputeBinding: The compute designated
+                          for training.'
+                        properties:
+                          computeReference:
+                            description: 'ComputeReference: ID of the compute resource.'
+                            properties:
+                              armId:
+                                description: |-
+                                  ARMID is a string of the form /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}.
+                                  The /resourcegroups/{resourceGroupName} bit is optional as some resources are scoped at the subscription level
+                                  ARMID is mutually exclusive with Group, Kind, Namespace and Name.
+                                pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                                type: string
+                              group:
+                                description: Group is the Kubernetes group of the
+                                  resource.
+                                type: string
+                              kind:
+                                description: Kind is the Kubernetes kind of the resource.
+                                type: string
+                              name:
+                                description: Name is the Kubernetes name of the resource.
+                                type: string
+                            type: object
+                          nodeCount:
+                            description: 'NodeCount: Number of nodes.'
+                            type: integer
+                        type: object
+                    required:
+                    - inferencingComputeBinding
+                    - modelNamePrefix
+                    - trainingComputeBinding
+                    type: object
+                  properties:
+                    additionalProperties:
+                      type: string
+                    description: 'Properties: The job property dictionary. Properties
+                      can be added, but not removed or altered.'
+                    type: object
+                  tags:
+                    additionalProperties:
+                      type: string
+                    description: 'Tags: The job tag dictionary. Tags can be added,
+                      removed, and updated.'
+                    type: object
+                required:
+                - datasetConfiguration
+                - jobInstructions
+                - labelCategories
+                - labelingJobMediaProperties
+                type: object
+            required:
+            - owner
+            type: object
+          status:
+            properties:
+              conditions:
+                description: 'Conditions: The observed state of the resource'
+                items:
+                  description: Condition defines an extension to status (an observation)
+                    of a resource
+                  properties:
+                    lastTransitionTime:
+                      description: LastTransitionTime is the last time the condition
+                        transitioned from one status to another.
+                      format: date-time
+                      type: string
+                    message:
+                      description: Message is a human readable message indicating
+                        details about the transition. This field may be empty.
+                      type: string
+                    observedGeneration:
+                      description: |-
+                        ObservedGeneration is the .metadata.generation that the condition was set based upon. For instance, if
+                        .metadata.generation is currently 12, but the .status.condition[x].observedGeneration is 9, the condition is out of date
+                        with respect to the current state of the instance.
+                      format: int64
+                      type: integer
+                    reason:
+                      description: |-
+                        Reason for the condition's last transition.
+                        Reasons are upper CamelCase (PascalCase) with no spaces. A reason is always provided, this field will not be empty.
+                      type: string
+                    severity:
+                      description: |-
+                        Severity with which to treat failures of this type of condition.
+                        For conditions which have positive polarity (Status == True is their normal/healthy state), this will be omitted when Status == True
+                        For conditions which have negative polarity (Status == False is their normal/healthy state), this will be omitted when Status == False.
+                        This is omitted in all cases when Status == Unknown
+                      type: string
+                    status:
+                      description: Status of the condition, one of True, False, or
+                        Unknown.
+                      type: string
+                    type:
+                      description: Type of condition.
+                      type: string
+                  required:
+                  - lastTransitionTime
+                  - reason
+                  - status
+                  - type
+                  type: object
+                type: array
+              id:
+                description: 'Id: The resource URL of the entity (not URL encoded).'
+                type: string
+              name:
+                description: 'Name: The name of the resource entity.'
+                type: string
+              properties:
+                description: 'Properties: Definition of a labeling job.'
+                properties:
+                  createdTimeUtc:
+                    description: 'CreatedTimeUtc: Created time of the job in UTC timezone.'
+                    type: string
+                  datasetConfiguration:
+                    description: 'DatasetConfiguration: Dataset configuration for
+                      the job.'
+                    properties:
+                      assetName:
+                        description: 'AssetName: Name of the data asset to perform
+                          labeling.'
+                        type: string
+                      datasetVersion:
+                        description: 'DatasetVersion: AML dataset version.'
+                        type: string
+                      enableIncrementalDatasetRefresh:
+                        description: 'EnableIncrementalDatasetRefresh: Indicates whether
+                          to enable incremental dataset refresh.'
+                        type: boolean
+                    type: object
+                  jobInstructions:
+                    description: 'JobInstructions: Instructions for the job.'
+                    properties:
+                      uri:
+                        description: 'Uri: The link to a page with detailed labeling
+                          instructions for labelers.'
+                        type: string
+                    type: object
+                  labelCategories:
+                    additionalProperties:
+                      description: Represents a category of labels in a labeling job.
+                      properties:
+                        allowMultiSelect:
+                          description: 'AllowMultiSelect: Indicates whether it is
+                            allowed to select multiple classes in this category.'
+                          type: boolean
+                        classes:
+                          additionalProperties:
+                            description: Represents a label or a category of labels
+                              in a labeling job.
+                            properties:
+                              displayName:
+                                description: 'DisplayName: Display name of the label
+                                  class.'
+                                type: string
+                            type: object
+                          description: 'Classes: Dictionary of label classes in this
+                            category.'
+                          type: object
+                        displayName:
+                          description: 'DisplayName: Display name of the label category.'
+                          type: string
+                      type: object
+                    description: 'LabelCategories: Label categories of the job.'
+                    type: object
+                  labelingJobMediaProperties:
+                    description: 'LabelingJobMediaProperties: Media specific properties
+                      in a labeling job.'
+                    properties:
+                      annotationType:
+                        description: 'AnnotationType: Annotation type of image labeling
+                          tasks.'
+                        type: string
+                      mediaType:
+                        description: 'MediaType: Media type of data asset.'
+                        type: string
+                    type: object
+                  mlAssistConfiguration:
+                    description: 'MlAssistConfiguration: Machine learning assisted
+                      configuration for the job.'
+                    properties:
+                      inferencingComputeBinding:
+                        description: 'InferencingComputeBinding: The compute designated
+                          for inferencing.'
+                        properties:
+                          computeId:
+                            description: 'ComputeId: ID of the compute resource.'
+                            type: string
+                          nodeCount:
+                            description: 'NodeCount: Number of nodes.'
+                            type: integer
+                        type: object
+                      mlAssistEnabled:
+                        description: 'MlAssistEnabled: Indicates whether MLAssist
+                          feature is enabled.'
+                        type: boolean
+                      modelNamePrefix:
+                        description: |-
+                          ModelNamePrefix: Name prefix to use for machine learning model. For each iteration modelName will be appended with
+                          iteration e.g.{modelName}_{i}.
+                        type: string
+                      prelabelAccuracyThreshold:
+                        description: 'PrelabelAccuracyThreshold: Prelabel accuracy
+                          threshold used in MLAssist feature.'
+                        type: number
+                      trainingComputeBinding:
+                        description: 'TrainingComputeBinding: The compute designated
+                          for training.'
+                        properties:
+                          computeId:
+                            description: 'ComputeId: ID of the compute resource.'
+                            type: string
+                          nodeCount:
+                            description: 'NodeCount: Number of nodes.'
+                            type: integer
+                        type: object
+                    type: object
+                  progressMetrics:
+                    description: 'ProgressMetrics: Progress metrics of the job.'
+                    properties:
+                      completedDatapointCount:
+                        description: 'CompletedDatapointCount: The completed datapoint
+                          count.'
+                        type: integer
+                      incrementalDatasetLastRefreshTime:
+                        description: 'IncrementalDatasetLastRefreshTime: The time
+                          of last successful incremental dataset refresh in UTC.'
+                        type: string
+                      skippedDatapointCount:
+                        description: 'SkippedDatapointCount: The skipped datapoint
+                          count.'
+                        type: integer
+                      totalDatapointCount:
+                        description: 'TotalDatapointCount: The total datapoint count.'
+                        type: integer
+                    type: object
+                  projectId:
+                    description: 'ProjectId: Internal id of the job(Previously called
+                      project).'
+                    type: string
+                  properties:
+                    additionalProperties:
+                      type: string
+                    description: 'Properties: The job property dictionary. Properties
+                      can be added, but not removed or altered.'
+                    type: object
+                  status:
+                    description: 'Status: Status of the job.'
+                    type: string
+                  statusMessages:
+                    description: 'StatusMessages: Status messages of the job.'
+                    items:
+                      description: Active message associated with project.
+                      properties:
+                        code:
+                          description: 'Code: Service-defined message code.'
+                          type: string
+                        createdTimeUtc:
+                          description: 'CreatedTimeUtc: Time in UTC at which the message
+                            was created.'
+                          type: string
+                        level:
+                          description: 'Level: Severity level of the status message.'
+                          type: string
+                        message:
+                          description: 'Message: A human-readable representation of
+                            the message code.'
+                          type: string
+                      type: object
+                    type: array
+                  tags:
+                    additionalProperties:
+                      type: string
+                    description: 'Tags: The job tag dictionary. Tags can be added,
+                      removed, and updated.'
+                    type: object
+                type: object
+              systemData:
+                description: 'SystemData: Metadata pertaining to creation and last
+                  modification of the resource.'
+                properties:
+                  createdAt:
+                    description: 'CreatedAt: The timestamp of resource creation (UTC).'
+                    type: string
+                  createdBy:
+                    description: 'CreatedBy: The identity that created the resource.'
+                    type: string
+                  createdByType:
+                    description: 'CreatedByType: The type of identity that created
+                      the resource.'
+                    type: string
+                  lastModifiedAt:
+                    description: 'LastModifiedAt: The timestamp of resource last modification
+                      (UTC)'
+                    type: string
+                  lastModifiedBy:
+                    description: 'LastModifiedBy: The identity that last modified
+                      the resource.'
+                    type: string
+                  lastModifiedByType:
+                    description: 'LastModifiedByType: The type of identity that last
+                      modified the resource.'
+                    type: string
+                type: object
+              type:
+                description: 'Type: The resource provider and type.'
+                type: string
+            type: object
+        type: object
+        x-kubernetes-validations:
+        - fieldPath: .spec.owner
+          message: spec.owner cannot be changed or removed; delete the object and
+            create it again
+          reason: FieldValueForbidden
+          rule: '!has(oldSelf.spec) || !has(oldSelf.spec.owner) || (has(self.spec)
+            && has(self.spec.owner) && self.spec.owner == oldSelf.spec.owner)'
+        - fieldPath: .spec.azureName
+          message: spec.azureName cannot be changed or removed once set; delete the
+            object and create it again
+          reason: FieldValueForbidden
+          rule: '!has(oldSelf.spec) || !has(oldSelf.spec.azureName) || size(oldSelf.spec.azureName)
+            == 0 || (has(self.spec) && has(self.spec.azureName) && self.spec.azureName
+            == oldSelf.spec.azureName)'
+    served: true
+    storage: true
+    subresources:
+      status: {}

@@ -3,8 +3,12 @@
 | APIVersion                                                     | v20261001preview |
 | AiModelManagementStatus                                        | v20261001preview |
 | AiModelManagementStatus_STATUS                                 | v20261001preview |
+| AuthenticationState                                            | v20261001preview |
+| AuthenticationState_STATUS                                     | v20261001preview |
 | BackupProperties                                               | v20261001preview |
 | BackupProperties_STATUS                                        | v20261001preview |
+| ChangeDataCaptureCapabilityProperties                          | v20261001preview |
+| ChangeDataCaptureCapabilityProperties_STATUS                   | v20261001preview |
 | ChangeDataCaptureConfigurationProperties                       | v20261001preview |
 | ChangeDataCaptureConfigurationProperties_STATUS                | v20261001preview |
 | ChangeDataCaptureDesiredState                                  | v20261001preview |
@@ -17,6 +21,7 @@
 | ChangeDataCaptureDestinationType                               | v20261001preview |
 | ChangeDataCaptureDestinationType_STATUS                        | v20261001preview |
 | ChangeDataCaptureEffectiveState_STATUS                         | v20261001preview |
+| ChangeDataCaptureEngineConfigurationState_STATUS               | v20261001preview |
 | ChangeDataCaptureExtensionState_STATUS                         | v20261001preview |
 | ChangeDataCaptureExtensionStatus_STATUS                        | v20261001preview |
 | ChangeDataCaptureIdentityActivationState_STATUS                | v20261001preview |
@@ -24,8 +29,11 @@
 | ChangeDataCaptureIdentityAssignmentProperties_STATUS           | v20261001preview |
 | ChangeDataCaptureIdentityAssignmentState_STATUS                | v20261001preview |
 | ChangeDataCaptureIdentityValidationState_STATUS                | v20261001preview |
+| ChangeDataCapturePrerequisiteStatus_STATUS                     | v20261001preview |
 | ChangeDataCaptureProtocol                                      | v20261001preview |
 | ChangeDataCaptureProtocol_STATUS                               | v20261001preview |
+| ChangeDataCaptureReadWriteEndpointState_STATUS                 | v20261001preview |
+| ChangeDataCaptureReplicationArchitecture_STATUS                | v20261001preview |
 | ChangeDataCaptureReplicationState_STATUS                       | v20261001preview |
 | ChangeDataCaptureReplicationStatus_STATUS                      | v20261001preview |
 | ChangeDataCaptureStatus_STATUS                                 | v20261001preview |
@@ -41,6 +49,7 @@
 | ClusterState_STATUS                                            | v20261001preview |
 | Cluster_STATUS                                                 | v20261001preview |
 | Cluster_Spec                                                   | v20261001preview |
+| ClustersChangeDataCapture                                      | v20261001preview |
 | ClustersChangeDataCaptureConfiguration                         | v20261001preview |
 | ClustersChangeDataCaptureConfiguration_STATUS                  | v20261001preview |
 | ClustersChangeDataCaptureConfiguration_Spec                    | v20261001preview |
@@ -50,9 +59,17 @@
 | ClustersChangeDataCaptureDestinationsIdentityAssignment        | v20261001preview |
 | ClustersChangeDataCaptureDestinationsIdentityAssignment_STATUS | v20261001preview |
 | ClustersChangeDataCaptureDestinationsIdentityAssignment_Spec   | v20261001preview |
+| ClustersChangeDataCapture_STATUS                               | v20261001preview |
+| ClustersChangeDataCapture_Spec                                 | v20261001preview |
 | ClustersMicrosoftEntraAdministrator                            | v20261001preview |
 | ClustersMicrosoftEntraAdministrator_STATUS                     | v20261001preview |
 | ClustersMicrosoftEntraAdministrator_Spec                       | v20261001preview |
+| ClustersMicrosoftEntraAuthentication                           | v20261001preview |
+| ClustersMicrosoftEntraAuthentication_STATUS                    | v20261001preview |
+| ClustersMicrosoftEntraAuthentication_Spec                      | v20261001preview |
+| ClustersPasswordAuthentication                                 | v20261001preview |
+| ClustersPasswordAuthentication_STATUS                          | v20261001preview |
+| ClustersPasswordAuthentication_Spec                            | v20261001preview |
 | ClustersPool                                                   | v20261001preview |
 | ClustersPool_STATUS                                            | v20261001preview |
 | ClustersPool_Spec                                              | v20261001preview |
@@ -62,6 +79,9 @@
 | ClustersPrivateEndpointConnection                              | v20261001preview |
 | ClustersPrivateEndpointConnection_STATUS                       | v20261001preview |
 | ClustersPrivateEndpointConnection_Spec                         | v20261001preview |
+| Clusters_ChangeDataCapture_Name_Spec                           | v20261001preview |
+| Clusters_MicrosoftEntraAuthentication_Name_Spec                | v20261001preview |
+| Clusters_PasswordAuthentication_Name_Spec                      | v20261001preview |
 | ComputeProcessorType                                           | v20261001preview |
 | ComputeProcessorType_STATUS                                    | v20261001preview |
 | DottedDecimalIpv4Address                                       | v20261001preview |
@@ -86,6 +106,8 @@
 | IdentityValidationStatus_STATUS                                | v20261001preview |
 | MicrosoftEntraAdministratorPropertiesForAdd                    | v20261001preview |
 | MicrosoftEntraAdministratorProperties_STATUS                   | v20261001preview |
+| MicrosoftEntraAuthenticationProperties                         | v20261001preview |
+| MicrosoftEntraAuthenticationProperties_STATUS                  | v20261001preview |
 | Network                                                        | v20261001preview |
 | Network_PublicAccess                                           | v20261001preview |
 | Network_PublicAccess_STATUS                                    | v20261001preview |
@@ -101,6 +123,8 @@
 | ParameterProperties                                            | v20261001preview |
 | ParameterProperties_STATUS                                     | v20261001preview |
 | ParameterValueSource_STATUS                                    | v20261001preview |
+| PasswordAuthenticationProperties                               | v20261001preview |
+| PasswordAuthenticationProperties_STATUS                        | v20261001preview |
 | PoolComputeModel                                               | v20261001preview |
 | PoolComputeModelType                                           | v20261001preview |
 | PoolComputeModelType_STATUS                                    | v20261001preview |

@@ -341,6 +341,81 @@ ClustersChangeDataCaptureDestinationsIdentityAssignment_Spec: Object (2 properti
 └── Properties: *Object (1 property)
     └── IdentityResourceId: *string
 
+ClustersChangeDataCapture_STATUS: Object (6 properties)
+├── ETag: *string
+├── Id: *string
+├── Name: *string
+├── Properties: *Object (10 properties)
+│   ├── AutoUpgradeExtension: *bool
+│   ├── ConfigurationCount: *int
+│   ├── DesiredState: *Enum (2 values)
+│   │   ├── "Disabled"
+│   │   └── "Enabled"
+│   ├── DestinationCount: *int
+│   ├── EffectiveState: *Enum (6 values)
+│   │   ├── "Degraded"
+│   │   ├── "Disabled"
+│   │   ├── "Disabling"
+│   │   ├── "Enabled"
+│   │   ├── "Enabling"
+│   │   └── "Failed"
+│   ├── Extension: *Object (3 properties)
+│   │   ├── Name: *string
+│   │   ├── State: *Enum (6 values)
+│   │   │   ├── "Failed"
+│   │   │   ├── "Installing"
+│   │   │   ├── "NotInstalled"
+│   │   │   ├── "Ready"
+│   │   │   ├── "Removing"
+│   │   │   └── "Upgrading"
+│   │   └── Version: *string
+│   ├── Prerequisites: *Object (2 properties)
+│   │   ├── EngineConfigurationState: *Enum (4 values)
+│   │   │   ├── "Failed"
+│   │   │   ├── "NotReady"
+│   │   │   ├── "Ready"
+│   │   │   └── "Reconciling"
+│   │   └── ReadWriteEndpointState: *Enum (2 values)
+│   │       ├── "Ready"
+│   │       └── "Unavailable"
+│   ├── ProvisioningState: *Enum (5 values)
+│   │   ├── "Canceled"
+│   │   ├── "Failed"
+│   │   ├── "InProgress"
+│   │   ├── "Provisioning"
+│   │   └── "Succeeded"
+│   ├── ReplicationArchitecture: *Enum (3 values)
+│   │   ├── "ComputeBased"
+│   │   ├── "Hybrid"
+│   │   └── "StorageBased"
+│   └── Status: *Object (2 properties)
+│       ├── Code: *string
+│       └── Message: *string
+├── SystemData: *Object (6 properties)
+│   ├── CreatedAt: *string
+│   ├── CreatedBy: *string
+│   ├── CreatedByType: *Enum (4 values)
+│   │   ├── "Application"
+│   │   ├── "Key"
+│   │   ├── "ManagedIdentity"
+│   │   └── "User"
+│   ├── LastModifiedAt: *string
+│   ├── LastModifiedBy: *string
+│   └── LastModifiedByType: *Enum (4 values)
+│       ├── "Application"
+│       ├── "Key"
+│       ├── "ManagedIdentity"
+│       └── "User"
+└── Type: *string
+
+ClustersChangeDataCapture_Spec: Object (2 properties)
+├── Name: string
+└── Properties: *Object (2 properties)
+    ├── AutoUpgradeExtension: *bool
+    └── DesiredState: *Enum (2 values)
+        ├── "Disabled"
+        └── "Enabled"
+
 ClustersMicrosoftEntraAdministrator_STATUS: Object (5 properties)
 ├── Id: *string
 ├── Name: *string
@@ -386,6 +461,82 @@ ClustersMicrosoftEntraAdministrator_Spec: Object (2 properties)
     │   ├── "Unknown"
     │   └── "User"
     └── TenantId: *string
+
+ClustersMicrosoftEntraAuthentication_STATUS: Object (5 properties)
+├── Id: *string
+├── Name: *string
+├── Properties: *Object (2 properties)
+│   ├── ProvisioningState: *Enum (5 values)
+│   │   ├── "Canceled"
+│   │   ├── "Failed"
+│   │   ├── "InProgress"
+│   │   ├── "Provisioning"
+│   │   └── "Succeeded"
+│   └── State: *Enum (2 values)
+│       ├── "Disabled"
+│       └── "Enabled"
+├── SystemData: *Object (6 properties)
+│   ├── CreatedAt: *string
+│   ├── CreatedBy: *string
+│   ├── CreatedByType: *Enum (4 values)
+│   │   ├── "Application"
+│   │   ├── "Key"
+│   │   ├── "ManagedIdentity"
+│   │   └── "User"
+│   ├── LastModifiedAt: *string
+│   ├── LastModifiedBy: *string
+│   └── LastModifiedByType: *Enum (4 values)
+│       ├── "Application"
+│       ├── "Key"
+│       ├── "ManagedIdentity"
+│       └── "User"
+└── Type: *string
+
+ClustersMicrosoftEntraAuthentication_Spec: Object (2 properties)
+├── Name: string
+└── Properties: *Object (1 property)
+    └── State: *Enum (2 values)
+        ├── "Disabled"
+        └── "Enabled"
+
+ClustersPasswordAuthentication_STATUS: Object (5 properties)
+├── Id: *string
+├── Name: *string
+├── Properties: *Object (2 properties)
+│   ├── ProvisioningState: *Enum (5 values)
+│   │   ├── "Canceled"
+│   │   ├── "Failed"
+│   │   ├── "InProgress"
+│   │   ├── "Provisioning"
+│   │   └── "Succeeded"
+│   └── State: *Enum (2 values)
+│       ├── "Disabled"
+│       └── "Enabled"
+├── SystemData: *Object (6 properties)
+│   ├── CreatedAt: *string
+│   ├── CreatedBy: *string
+│   ├── CreatedByType: *Enum (4 values)
+│   │   ├── "Application"
+│   │   ├── "Key"
+│   │   ├── "ManagedIdentity"
+│   │   └── "User"
+│   ├── LastModifiedAt: *string
+│   ├── LastModifiedBy: *string
+│   └── LastModifiedByType: *Enum (4 values)
+│       ├── "Application"
+│       ├── "Key"
+│       ├── "ManagedIdentity"
+│       └── "User"
+└── Type: *string
+
+ClustersPasswordAuthentication_Spec: Object (2 properties)
+├── Name: string
+└── Properties: *Object (3 properties)
+    ├── AdministratorLogin: *string
+    ├── AdministratorLoginPassword: *string
+    └── State: *Enum (2 values)
+        ├── "Disabled"
+        └── "Enabled"
 
 ClustersPool_STATUS: Object (6 properties)
 ├── Id: *string

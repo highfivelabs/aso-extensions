@@ -11,10 +11,13 @@ no_list: true
 | Resource                                                | ARM Version        | CRD Version      | Supported From | Sample |
 |---------------------------------------------------------|--------------------|------------------|----------------|--------|
 | Cluster                                                 | 2026-10-01-preview | v20261001preview | v0.1.0         | -      |
+| ClustersChangeDataCapture                               | 2026-10-01-preview | v20261001preview | v0.1.0         | -      |
 | ClustersChangeDataCaptureConfiguration                  | 2026-10-01-preview | v20261001preview | v0.1.0         | -      |
 | ClustersChangeDataCaptureDestination                    | 2026-10-01-preview | v20261001preview | v0.1.0         | -      |
 | ClustersChangeDataCaptureDestinationsIdentityAssignment | 2026-10-01-preview | v20261001preview | v0.1.0         | -      |
 | ClustersMicrosoftEntraAdministrator                     | 2026-10-01-preview | v20261001preview | v0.1.0         | -      |
+| ClustersMicrosoftEntraAuthentication                    | 2026-10-01-preview | v20261001preview | v0.1.0         | -      |
+| ClustersPasswordAuthentication                          | 2026-10-01-preview | v20261001preview | v0.1.0         | -      |
 | ClustersPool                                            | 2026-10-01-preview | v20261001preview | v0.1.0         | -      |
 | ClustersPoolsFirewallRule                               | 2026-10-01-preview | v20261001preview | v0.1.0         | -      |
 | ClustersPrivateEndpointConnection                       | 2026-10-01-preview | v20261001preview | v0.1.0         | -      |

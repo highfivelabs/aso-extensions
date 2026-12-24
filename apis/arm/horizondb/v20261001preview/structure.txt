@@ -132,6 +132,86 @@ Cluster: Resource
     ├── Tags: map[string]string
     └── Type: *string
 
+ClustersChangeDataCapture: Resource
+├── Owner: Cluster
+├── Spec: Object (3 properties)
+│   ├── OperatorSpec: *Object (2 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── Owner: *genruntime.KnownResourceReference
+│   └── Properties: *Object (2 properties)
+│       ├── AutoUpgradeExtension: *bool
+│       └── DesiredState: *Enum (2 values)
+│           ├── "Disabled"
+│           └── "Enabled"
+└── Status: Object (7 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── ETag: *string
+    ├── Id: *string
+    ├── Name: *string
+    ├── Properties: *Object (10 properties)
+    │   ├── AutoUpgradeExtension: *bool
+    │   ├── ConfigurationCount: *int
+    │   ├── DesiredState: *Enum (2 values)
+    │   │   ├── "Disabled"
+    │   │   └── "Enabled"
+    │   ├── DestinationCount: *int
+    │   ├── EffectiveState: *Enum (6 values)
+    │   │   ├── "Degraded"
+    │   │   ├── "Disabled"
+    │   │   ├── "Disabling"
+    │   │   ├── "Enabled"
+    │   │   ├── "Enabling"
+    │   │   └── "Failed"
+    │   ├── Extension: *Object (3 properties)
+    │   │   ├── Name: *string
+    │   │   ├── State: *Enum (6 values)
+    │   │   │   ├── "Failed"
+    │   │   │   ├── "Installing"
+    │   │   │   ├── "NotInstalled"
+    │   │   │   ├── "Ready"
+    │   │   │   ├── "Removing"
+    │   │   │   └── "Upgrading"
+    │   │   └── Version: *string
+    │   ├── Prerequisites: *Object (2 properties)
+    │   │   ├── EngineConfigurationState: *Enum (4 values)
+    │   │   │   ├── "Failed"
+    │   │   │   ├── "NotReady"
+    │   │   │   ├── "Ready"
+    │   │   │   └── "Reconciling"
+    │   │   └── ReadWriteEndpointState: *Enum (2 values)
+    │   │       ├── "Ready"
+    │   │       └── "Unavailable"
+    │   ├── ProvisioningState: *Enum (5 values)
+    │   │   ├── "Canceled"
+    │   │   ├── "Failed"
+    │   │   ├── "InProgress"
+    │   │   ├── "Provisioning"
+    │   │   └── "Succeeded"
+    │   ├── ReplicationArchitecture: *Enum (3 values)
+    │   │   ├── "ComputeBased"
+    │   │   ├── "Hybrid"
+    │   │   └── "StorageBased"
+    │   └── Status: *Object (2 properties)
+    │       ├── Code: *string
+    │       └── Message: *string
+    ├── SystemData: *Object (6 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *Enum (4 values)
+    │   │   ├── "Application"
+    │   │   ├── "Key"
+    │   │   ├── "ManagedIdentity"
+    │   │   └── "User"
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   └── LastModifiedByType: *Enum (4 values)
+    │       ├── "Application"
+    │       ├── "Key"
+    │       ├── "ManagedIdentity"
+    │       └── "User"
+    └── Type: *string
+
 ClustersChangeDataCaptureConfiguration: Resource
 ├── Owner: Cluster
 ├── Spec: Object (4 properties)
@@ -422,6 +502,95 @@ ClustersMicrosoftEntraAdministrator: Resource
     │   │   ├── "Provisioning"
     │   │   └── "Succeeded"
     │   └── TenantId: *string
+    ├── SystemData: *Object (6 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *Enum (4 values)
+    │   │   ├── "Application"
+    │   │   ├── "Key"
+    │   │   ├── "ManagedIdentity"
+    │   │   └── "User"
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   └── LastModifiedByType: *Enum (4 values)
+    │       ├── "Application"
+    │       ├── "Key"
+    │       ├── "ManagedIdentity"
+    │       └── "User"
+    └── Type: *string
+
+ClustersMicrosoftEntraAuthentication: Resource
+├── Owner: Cluster
+├── Spec: Object (3 properties)
+│   ├── OperatorSpec: *Object (2 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── Owner: *genruntime.KnownResourceReference
+│   └── Properties: *Object (1 property)
+│       └── State: *Enum (2 values)
+│           ├── "Disabled"
+│           └── "Enabled"
+└── Status: Object (6 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── Id: *string
+    ├── Name: *string
+    ├── Properties: *Object (2 properties)
+    │   ├── ProvisioningState: *Enum (5 values)
+    │   │   ├── "Canceled"
+    │   │   ├── "Failed"
+    │   │   ├── "InProgress"
+    │   │   ├── "Provisioning"
+    │   │   └── "Succeeded"
+    │   └── State: *Enum (2 values)
+    │       ├── "Disabled"
+    │       └── "Enabled"
+    ├── SystemData: *Object (6 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *Enum (4 values)
+    │   │   ├── "Application"
+    │   │   ├── "Key"
+    │   │   ├── "ManagedIdentity"
+    │   │   └── "User"
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   └── LastModifiedByType: *Enum (4 values)
+    │       ├── "Application"
+    │       ├── "Key"
+    │       ├── "ManagedIdentity"
+    │       └── "User"
+    └── Type: *string
+
+ClustersPasswordAuthentication: Resource
+├── Owner: Cluster
+├── Spec: Object (3 properties)
+│   ├── OperatorSpec: *Object (2 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── Owner: *genruntime.KnownResourceReference
+│   └── Properties: *Object (4 properties)
+│       ├── AdministratorLogin: Validated<*string> (2 rules)
+│       │   ├── Rule 0: MaxLength: 63
+│       │   └── Rule 1: MinLength: 1
+│       ├── AdministratorLoginFromSecret: *genruntime.SecretReference
+│       ├── AdministratorLoginPassword: *genruntime.SecretReference
+│       └── State: *Enum (2 values)
+│           ├── "Disabled"
+│           └── "Enabled"
+└── Status: Object (6 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── Id: *string
+    ├── Name: *string
+    ├── Properties: *Object (2 properties)
+    │   ├── ProvisioningState: *Enum (5 values)
+    │   │   ├── "Canceled"
+    │   │   ├── "Failed"
+    │   │   ├── "InProgress"
+    │   │   ├── "Provisioning"
+    │   │   └── "Succeeded"
+    │   └── State: *Enum (2 values)
+    │       ├── "Disabled"
+    │       └── "Enabled"
     ├── SystemData: *Object (6 properties)
     │   ├── CreatedAt: *string
     │   ├── CreatedBy: *string

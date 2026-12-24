@@ -386,3 +386,54 @@ PhpWorkload: Resource
             └── Version: *Enum (1 value)
                 └── "latest"
 
+PhpWorkloadsWordpressInstance: Resource
+├── Owner: PhpWorkload
+├── Spec: Object (5 properties)
+│   ├── DatabaseName: *string
+│   ├── DatabaseUser: *string
+│   ├── OperatorSpec: *Object (2 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── Owner: *genruntime.KnownResourceReference
+│   └── Version: *Enum (4 values)
+│       ├── "5.4"
+│       ├── "5.4.1"
+│       ├── "5.4.2"
+│       └── "5.4.3"
+└── Status: Object (10 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── DatabaseName: *string
+    ├── DatabaseUser: *string
+    ├── Id: *string
+    ├── Name: *string
+    ├── ProvisioningState: *Enum (7 values)
+    │   ├── "Accepted"
+    │   ├── "Canceled"
+    │   ├── "Created"
+    │   ├── "Failed"
+    │   ├── "Installing"
+    │   ├── "NotSpecified"
+    │   └── "Succeeded"
+    ├── SiteUrl: *string
+    ├── SystemData: *Object (6 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *Enum (4 values)
+    │   │   ├── "Application"
+    │   │   ├── "Key"
+    │   │   ├── "ManagedIdentity"
+    │   │   └── "User"
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   └── LastModifiedByType: *Enum (4 values)
+    │       ├── "Application"
+    │       ├── "Key"
+    │       ├── "ManagedIdentity"
+    │       └── "User"
+    ├── Type: *string
+    └── Version: *Enum (4 values)
+        ├── "5.4"
+        ├── "5.4.1"
+        ├── "5.4.2"
+        └── "5.4.3"
+

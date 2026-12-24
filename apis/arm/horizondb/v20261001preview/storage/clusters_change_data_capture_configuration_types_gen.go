@@ -279,15 +279,6 @@ type ClustersChangeDataCaptureConfigurationOperatorSpec struct {
 	SecretExpressions    []*core.DestinationExpression `json:"secretExpressions,omitempty"`
 }
 
-// Storage version of v20261001preview.ChangeDataCaptureExtensionStatus_STATUS
-// The installed HorizonDB change data capture extension and its current state.
-type ChangeDataCaptureExtensionStatus_STATUS struct {
-	Name        *string                `json:"name,omitempty"`
-	PropertyBag genruntime.PropertyBag `json:"$propertyBag,omitempty"`
-	State       *string                `json:"state,omitempty"`
-	Version     *string                `json:"version,omitempty"`
-}
-
 // Storage version of v20261001preview.ChangeDataCaptureReplicationStatus_STATUS
 // The destination-owned replication-session status known to HorizonDB.
 type ChangeDataCaptureReplicationStatus_STATUS struct {
@@ -295,14 +286,6 @@ type ChangeDataCaptureReplicationStatus_STATUS struct {
 	LastConnectedAtUtc *string                `json:"lastConnectedAtUtc,omitempty"`
 	PropertyBag        genruntime.PropertyBag `json:"$propertyBag,omitempty"`
 	State              *string                `json:"state,omitempty"`
-}
-
-// Storage version of v20261001preview.ChangeDataCaptureStatus_STATUS
-// Customer-safe health information for a HorizonDB change data capture resource.
-type ChangeDataCaptureStatus_STATUS struct {
-	Code        *string                `json:"code,omitempty"`
-	Message     *string                `json:"message,omitempty"`
-	PropertyBag genruntime.PropertyBag `json:"$propertyBag,omitempty"`
 }
 
 // Storage version of v20261001preview.ChangeDataCaptureTopologyBindingStatus_STATUS

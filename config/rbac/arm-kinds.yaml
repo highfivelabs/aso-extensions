@@ -8,6 +8,7 @@ rules:
 - apiGroups:
   - aad.azure.hfl.dev
   - aadiam.azure.hfl.dev
+  - addons.azure.hfl.dev
   - advisor.azure.hfl.dev
   - agricultureplatform.azure.hfl.dev
   - alertsmanagement.azure.hfl.dev
@@ -28,6 +29,7 @@ rules:
   - avs.azure.hfl.dev
   - azureactivedirectory.azure.hfl.dev
   - azurearcdata.azure.hfl.dev
+  - azuredata.azure.hfl.dev
   - azuredatatransfer.azure.hfl.dev
   - azurefleet.azure.hfl.dev
   - azureresiliencemanagement.azure.hfl.dev
@@ -39,6 +41,7 @@ rules:
   - batch.azure.hfl.dev
   - billing.azure.hfl.dev
   - billingbenefits.azure.hfl.dev
+  - billingtrust.azure.hfl.dev
   - botservice.azure.hfl.dev
   - cache.azure.hfl.dev
   - capacity.azure.hfl.dev
@@ -100,9 +103,12 @@ rules:
   - easm.azure.hfl.dev
   - edge.azure.hfl.dev
   - edgeactions.azure.hfl.dev
+  - edgeoperator.azure.hfl.dev
   - edgeorder.azure.hfl.dev
+  - education.azure.hfl.dev
   - elastic.azure.hfl.dev
   - elasticsan.azure.hfl.dev
+  - enterpriseknowledgegraph.azure.hfl.dev
   - eventgrid.azure.hfl.dev
   - eventhub.azure.hfl.dev
   - extendedlocation.azure.hfl.dev
@@ -183,6 +189,7 @@ rules:
   - portal.azure.hfl.dev
   - powerbidedicated.azure.hfl.dev
   - powerplatform.azure.hfl.dev
+  - professionalservice.azure.hfl.dev
   - programenrollment.azure.hfl.dev
   - programmableconnectivity.azure.hfl.dev
   - providerhub.azure.hfl.dev
@@ -240,6 +247,7 @@ rules:
 - apiGroups:
   - aad.azure.hfl.dev
   - aadiam.azure.hfl.dev
+  - addons.azure.hfl.dev
   - advisor.azure.hfl.dev
   - agricultureplatform.azure.hfl.dev
   - alertsmanagement.azure.hfl.dev
@@ -260,6 +268,7 @@ rules:
   - avs.azure.hfl.dev
   - azureactivedirectory.azure.hfl.dev
   - azurearcdata.azure.hfl.dev
+  - azuredata.azure.hfl.dev
   - azuredatatransfer.azure.hfl.dev
   - azurefleet.azure.hfl.dev
   - azureresiliencemanagement.azure.hfl.dev
@@ -271,6 +280,7 @@ rules:
   - batch.azure.hfl.dev
   - billing.azure.hfl.dev
   - billingbenefits.azure.hfl.dev
+  - billingtrust.azure.hfl.dev
   - botservice.azure.hfl.dev
   - cache.azure.hfl.dev
   - capacity.azure.hfl.dev
@@ -332,9 +342,12 @@ rules:
   - easm.azure.hfl.dev
   - edge.azure.hfl.dev
   - edgeactions.azure.hfl.dev
+  - edgeoperator.azure.hfl.dev
   - edgeorder.azure.hfl.dev
+  - education.azure.hfl.dev
   - elastic.azure.hfl.dev
   - elasticsan.azure.hfl.dev
+  - enterpriseknowledgegraph.azure.hfl.dev
   - eventgrid.azure.hfl.dev
   - eventhub.azure.hfl.dev
   - extendedlocation.azure.hfl.dev
@@ -415,6 +428,7 @@ rules:
   - portal.azure.hfl.dev
   - powerbidedicated.azure.hfl.dev
   - powerplatform.azure.hfl.dev
+  - professionalservice.azure.hfl.dev
   - programenrollment.azure.hfl.dev
   - programmableconnectivity.azure.hfl.dev
   - providerhub.azure.hfl.dev

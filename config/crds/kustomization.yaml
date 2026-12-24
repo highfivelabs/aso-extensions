@@ -8,6 +8,7 @@ resources:
 - aadiam.azure.hfl.dev_diagnosticsettings.yaml
 - aadiam.azure.hfl.dev_privatelinkforazureadprivateendpointconnections.yaml
 - aadiam.azure.hfl.dev_privatelinkforazureads.yaml
+- addons.azure.hfl.dev_supportplantypes.yaml
 - advisor.azure.hfl.dev_recommendationssuppressions.yaml
 - agricultureplatform.azure.hfl.dev_agriservices.yaml
 - alertsmanagement.azure.hfl.dev_actionrules.yaml
@@ -122,6 +123,7 @@ resources:
 - app.azure.hfl.dev_connectedenvironmentsdaprcomponents.yaml
 - app.azure.hfl.dev_connectedenvironmentsstorages.yaml
 - app.azure.hfl.dev_containerapps.yaml
+- app.azure.hfl.dev_containerappslogicapps.yaml
 - app.azure.hfl.dev_containerappsprivateendpointconnections.yaml
 - app.azure.hfl.dev_containerappsresiliencypolicies.yaml
 - app.azure.hfl.dev_containerappssourcecontrols.yaml
@@ -251,6 +253,8 @@ resources:
 - azurearcdata.azure.hfl.dev_sqlserverinstancesavailabilitygroups.yaml
 - azurearcdata.azure.hfl.dev_sqlserverinstancesdatabases.yaml
 - azurearcdata.azure.hfl.dev_sqlserverlicenses.yaml
+- azuredata.azure.hfl.dev_sqlserverregistrations.yaml
+- azuredata.azure.hfl.dev_sqlserverregistrationssqlservers.yaml
 - azuredatatransfer.azure.hfl.dev_connections.yaml
 - azuredatatransfer.azure.hfl.dev_connectionsflows.yaml
 - azuredatatransfer.azure.hfl.dev_pipelines.yaml
@@ -318,6 +322,7 @@ resources:
 - billingbenefits.azure.hfl.dev_maccs.yaml
 - billingbenefits.azure.hfl.dev_reservationorderaliases.yaml
 - billingbenefits.azure.hfl.dev_savingsplanorderaliases.yaml
+- billingtrust.azure.hfl.dev_assessments.yaml
 - botservice.azure.hfl.dev_botservices.yaml
 - botservice.azure.hfl.dev_botserviceschannels.yaml
 - botservice.azure.hfl.dev_botservicesconnections.yaml
@@ -775,8 +780,11 @@ resources:
 - edgeactions.azure.hfl.dev_edgeactions.yaml
 - edgeactions.azure.hfl.dev_edgeactionsexecutionfilters.yaml
 - edgeactions.azure.hfl.dev_edgeactionsversions.yaml
+- edgeoperator.azure.hfl.dev_systemconfigurations.yaml
 - edgeorder.azure.hfl.dev_addresses.yaml
 - edgeorder.azure.hfl.dev_orderitems.yaml
+- education.azure.hfl.dev_labs.yaml
+- education.azure.hfl.dev_labsstudents.yaml
 - elastic.azure.hfl.dev_monitors.yaml
 - elastic.azure.hfl.dev_monitorsmonitoredsubscriptions.yaml
 - elastic.azure.hfl.dev_monitorsopenaiintegrations.yaml
@@ -786,6 +794,7 @@ resources:
 - elasticsan.azure.hfl.dev_elasticsansvolumegroups.yaml
 - elasticsan.azure.hfl.dev_elasticsansvolumegroupssnapshots.yaml
 - elasticsan.azure.hfl.dev_elasticsansvolumegroupsvolumes.yaml
+- enterpriseknowledgegraph.azure.hfl.dev_services.yaml
 - entra.azure.hfl.dev_directoryroleassignments.yaml
 - eventgrid.azure.hfl.dev_domainsprivateendpointconnections.yaml
 - eventgrid.azure.hfl.dev_namespacescacertificates.yaml
@@ -845,7 +854,10 @@ resources:
 - horizondb.azure.hfl.dev_clusterschangedatacaptureconfigurations.yaml
 - horizondb.azure.hfl.dev_clusterschangedatacapturedestinations.yaml
 - horizondb.azure.hfl.dev_clusterschangedatacapturedestinationsidentityassignments.yaml
+- horizondb.azure.hfl.dev_clusterschangedatacaptures.yaml
 - horizondb.azure.hfl.dev_clustersmicrosoftentraadministrators.yaml
+- horizondb.azure.hfl.dev_clustersmicrosoftentraauthentications.yaml
+- horizondb.azure.hfl.dev_clusterspasswordauthentications.yaml
 - horizondb.azure.hfl.dev_clusterspools.yaml
 - horizondb.azure.hfl.dev_clusterspoolsfirewallrules.yaml
 - horizondb.azure.hfl.dev_clustersprivateendpointconnections.yaml
@@ -866,9 +878,11 @@ resources:
 - hybridconnectivity.azure.hfl.dev_endpointsserviceconfigurations.yaml
 - hybridconnectivity.azure.hfl.dev_publiccloudconnectors.yaml
 - hybridconnectivity.azure.hfl.dev_solutionconfigurations.yaml
+- hybridcontainerservice.azure.hfl.dev_kubernetesversions.yaml
 - hybridcontainerservice.azure.hfl.dev_provisionedclusterinstances.yaml
 - hybridcontainerservice.azure.hfl.dev_provisionedclusterinstancesagentpools.yaml
 - hybridcontainerservice.azure.hfl.dev_provisionedclusterinstanceshybrididentitymetadata.yaml
+- hybridcontainerservice.azure.hfl.dev_skuses.yaml
 - hybridcontainerservice.azure.hfl.dev_virtualnetworks.yaml
 - hybridnetwork.azure.hfl.dev_configurationgroupvalues.yaml
 - hybridnetwork.azure.hfl.dev_networkfunctions.yaml
@@ -999,6 +1013,7 @@ resources:
 - machinelearningservices.azure.hfl.dev_workspacesfeaturestoreentities.yaml
 - machinelearningservices.azure.hfl.dev_workspacesfeaturestoreentitiesversions.yaml
 - machinelearningservices.azure.hfl.dev_workspacesjobs.yaml
+- machinelearningservices.azure.hfl.dev_workspaceslabelingjobs.yaml
 - machinelearningservices.azure.hfl.dev_workspacesmarketplacesubscriptions.yaml
 - machinelearningservices.azure.hfl.dev_workspacesmodels.yaml
 - machinelearningservices.azure.hfl.dev_workspacesmodelsversions.yaml
@@ -1318,6 +1333,7 @@ resources:
 - powerplatform.azure.hfl.dev_accounts.yaml
 - powerplatform.azure.hfl.dev_enterprisepolicies.yaml
 - powerplatform.azure.hfl.dev_enterprisepoliciesprivateendpointconnections.yaml
+- professionalservice.azure.hfl.dev_resources.yaml
 - programenrollment.azure.hfl.dev_eduenrollments.yaml
 - programmableconnectivity.azure.hfl.dev_gateways.yaml
 - programmableconnectivity.azure.hfl.dev_operatorapiconnections.yaml
@@ -1744,5 +1760,6 @@ resources:
 - workloads.azure.hfl.dev_monitorsproviderinstances.yaml
 - workloads.azure.hfl.dev_monitorssaplandscapemonitors.yaml
 - workloads.azure.hfl.dev_phpworkloads.yaml
+- workloads.azure.hfl.dev_phpworkloadswordpressinstances.yaml
 - workloads.azure.hfl.dev_sapdiscoverysites.yaml
 - workloads.azure.hfl.dev_sapvirtualinstances.yaml

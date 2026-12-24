@@ -287,6 +287,39 @@ PhpWorkload: Resource
         │   └── Version: *string
         └── PropertyBag: genruntime.PropertyBag
 
+PhpWorkloadsWordpressInstance: Resource
+├── Owner: workloads/v20211201preview.PhpWorkload
+├── Spec: Object (7 properties)
+│   ├── DatabaseName: *string
+│   ├── DatabaseUser: *string
+│   ├── OperatorSpec: *Object (3 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── OriginalVersion: string
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── PropertyBag: genruntime.PropertyBag
+│   └── Version: *string
+└── Status: Object (11 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── DatabaseName: *string
+    ├── DatabaseUser: *string
+    ├── Id: *string
+    ├── Name: *string
+    ├── PropertyBag: genruntime.PropertyBag
+    ├── ProvisioningState: *string
+    ├── SiteUrl: *string
+    ├── SystemData: *Object (7 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *string
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   ├── LastModifiedByType: *string
+    │   └── PropertyBag: genruntime.PropertyBag
+    ├── Type: *string
+    └── Version: *string
+
 augmentConversionForManagedRGConfiguration: Interface
 
 augmentConversionForManagedRGConfiguration_STATUS: Interface

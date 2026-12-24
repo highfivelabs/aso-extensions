@@ -261,6 +261,10 @@
 | PhpWorkload_Kind_Spec                                                          | v20211201preview |           |                  |                  |           |
 | PhpWorkload_STATUS                                                             | v20211201preview |           |                  |                  |           |
 | PhpWorkload_Spec                                                               | v20211201preview |           |                  |                  |           |
+| PhpWorkloadsWordpressInstance                                                  | v20211201preview |           |                  |                  |           |
+| PhpWorkloadsWordpressInstance_STATUS                                           | v20211201preview |           |                  |                  |           |
+| PhpWorkloadsWordpressInstance_Spec                                             | v20211201preview |           |                  |                  |           |
+| PhpWorkloads_WordpressInstance_Name_Spec                                       | v20211201preview |           |                  |                  |           |
 | PrometheusHaClusterProviderInstanceProperties                                  |                  | v20230401 |                  |                  |           |
 | PrometheusHaClusterProviderInstanceProperties_ProviderType                     |                  | v20230401 |                  |                  |           |
 | PrometheusHaClusterProviderInstanceProperties_ProviderType_STATUS              |                  | v20230401 |                  |                  |           |
@@ -467,6 +471,11 @@
 | WindowsConfiguration_OsType                                                    |                  |           |                  |                  | v20240901 |
 | WindowsConfiguration_OsType_STATUS                                             |                  |           |                  |                  | v20240901 |
 | WindowsConfiguration_STATUS                                                    |                  |           |                  |                  | v20240901 |
+| WordpressInstanceResourceProperties                                            | v20211201preview |           |                  |                  |           |
+| WordpressInstanceResourceProperties_ProvisioningState_STATUS                   | v20211201preview |           |                  |                  |           |
+| WordpressInstanceResourceProperties_STATUS                                     | v20211201preview |           |                  |                  |           |
+| WordpressInstanceResourceProperties_Version                                    | v20211201preview |           |                  |                  |           |
+| WordpressInstanceResourceProperties_Version_STATUS                             | v20211201preview |           |                  |                  |           |
 | WorkloadMonitorProvisioningState_STATUS                                        |                  |           |                  | v20240201preview |           |
 | YearlyRetentionSchedule                                                        |                  |           | v20231001preview |                  |           |
 | YearlyRetentionSchedule_MonthsOfYear                                           |                  |           | v20231001preview |                  |           |

@@ -143,65 +143,6 @@ func ChangeDataCaptureConfigurationProperties_STATUSGenerator() *rapid.Generator
 	return changeDataCaptureConfigurationProperties_STATUSGenerator
 }
 
-func Test_ChangeDataCaptureExtensionStatus_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
-	t.Parallel()
-
-	if testing.Short() {
-		return
-	}
-
-	rapid.Check(t, RunJSONSerializationTestForChangeDataCaptureExtensionStatus_STATUS)
-}
-
-// RunJSONSerializationTestForChangeDataCaptureExtensionStatus_STATUS runs a test to see if a specific instance of ChangeDataCaptureExtensionStatus_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForChangeDataCaptureExtensionStatus_STATUS(t *rapid.T) {
-	subject := ChangeDataCaptureExtensionStatus_STATUSGenerator().Draw(t, "subject")
-	// Serialize to JSON
-	bin, err := json.Marshal(subject)
-	if err != nil {
-		t.Fatal(err)
-	}
-
-	// Deserialize back into memory
-	var actual ChangeDataCaptureExtensionStatus_STATUS
-	err = json.Unmarshal(bin, &actual)
-	if err != nil {
-		t.Fatal(err)
-	}
-
-	// Check for outcome
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		t.Error(result)
-	}
-}
-
-// Generator of ChangeDataCaptureExtensionStatus_STATUS instances for property testing - lazily instantiated by
-// ChangeDataCaptureExtensionStatus_STATUSGenerator()
-var changeDataCaptureExtensionStatus_STATUSGenerator *rapid.Generator[ChangeDataCaptureExtensionStatus_STATUS]
-
-// ChangeDataCaptureExtensionStatus_STATUSGenerator returns a generator of ChangeDataCaptureExtensionStatus_STATUS instances for property testing.
-func ChangeDataCaptureExtensionStatus_STATUSGenerator() *rapid.Generator[ChangeDataCaptureExtensionStatus_STATUS] {
-	if changeDataCaptureExtensionStatus_STATUSGenerator != nil {
-		return changeDataCaptureExtensionStatus_STATUSGenerator
-	}
-
-	ptrString := rapid.Ptr(rapid.String(), true)
-
-	changeDataCaptureExtensionStatus_STATUSGenerator = rapid.Custom(func(t *rapid.T) ChangeDataCaptureExtensionStatus_STATUS {
-		var result ChangeDataCaptureExtensionStatus_STATUS
-		result.Name = ptrString.Draw(t, "Name")
-		result.State = ptrString.Draw(t, "State")
-		result.Version = ptrString.Draw(t, "Version")
-		return result
-	})
-
-	return changeDataCaptureExtensionStatus_STATUSGenerator
-}
-
 func Test_ChangeDataCaptureReplicationStatus_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
 	t.Parallel()
 
@@ -259,64 +200,6 @@ func ChangeDataCaptureReplicationStatus_STATUSGenerator() *rapid.Generator[Chang
 	})
 
 	return changeDataCaptureReplicationStatus_STATUSGenerator
-}
-
-func Test_ChangeDataCaptureStatus_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
-	t.Parallel()
-
-	if testing.Short() {
-		return
-	}
-
-	rapid.Check(t, RunJSONSerializationTestForChangeDataCaptureStatus_STATUS)
-}
-
-// RunJSONSerializationTestForChangeDataCaptureStatus_STATUS runs a test to see if a specific instance of ChangeDataCaptureStatus_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForChangeDataCaptureStatus_STATUS(t *rapid.T) {
-	subject := ChangeDataCaptureStatus_STATUSGenerator().Draw(t, "subject")
-	// Serialize to JSON
-	bin, err := json.Marshal(subject)
-	if err != nil {
-		t.Fatal(err)
-	}
-
-	// Deserialize back into memory
-	var actual ChangeDataCaptureStatus_STATUS
-	err = json.Unmarshal(bin, &actual)
-	if err != nil {
-		t.Fatal(err)
-	}
-
-	// Check for outcome
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		t.Error(result)
-	}
-}
-
-// Generator of ChangeDataCaptureStatus_STATUS instances for property testing - lazily instantiated by
-// ChangeDataCaptureStatus_STATUSGenerator()
-var changeDataCaptureStatus_STATUSGenerator *rapid.Generator[ChangeDataCaptureStatus_STATUS]
-
-// ChangeDataCaptureStatus_STATUSGenerator returns a generator of ChangeDataCaptureStatus_STATUS instances for property testing.
-func ChangeDataCaptureStatus_STATUSGenerator() *rapid.Generator[ChangeDataCaptureStatus_STATUS] {
-	if changeDataCaptureStatus_STATUSGenerator != nil {
-		return changeDataCaptureStatus_STATUSGenerator
-	}
-
-	ptrString := rapid.Ptr(rapid.String(), true)
-
-	changeDataCaptureStatus_STATUSGenerator = rapid.Custom(func(t *rapid.T) ChangeDataCaptureStatus_STATUS {
-		var result ChangeDataCaptureStatus_STATUS
-		result.Code = ptrString.Draw(t, "Code")
-		result.Message = ptrString.Draw(t, "Message")
-		return result
-	})
-
-	return changeDataCaptureStatus_STATUSGenerator
 }
 
 func Test_ChangeDataCaptureTopologyBindingStatus_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {

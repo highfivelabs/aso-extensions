@@ -1,0 +1,29 @@
+| Type Definitions in package "billingtrust" | v20260317preview |
+|--------------------------------------------|------------------|
+| APIVersion                                 | v20260317preview |
+| Assessment                                 | v20260317preview |
+| AssessmentProperties                       | v20260317preview |
+| AssessmentProperties_STATUS                | v20260317preview |
+| AssessmentState_STATUS                     | v20260317preview |
+| AssessmentType                             | v20260317preview |
+| AssessmentType_STATUS                      | v20260317preview |
+| Assessment_Name_Spec                       | v20260317preview |
+| Assessment_STATUS                          | v20260317preview |
+| Assessment_Spec                            | v20260317preview |
+| AzureCoreUuid                              | v20260317preview |
+| DomainEntry                                | v20260317preview |
+| DomainEntryState_STATUS                    | v20260317preview |
+| DomainEntry_STATUS                         | v20260317preview |
+| EduInitialValue                            | v20260317preview |
+| EduInitialValue_Kind                       | v20260317preview |
+| EduInitialValue_Kind_STATUS                | v20260317preview |
+| EduInitialValue_STATUS                     | v20260317preview |
+| ErrorAdditionalInfo_STATUS                 | v20260317preview |
+| ErrorDetail_STATUS                         | v20260317preview |
+| ErrorDetail_STATUS_Unrolled                | v20260317preview |
+| InitialRuleValueBase                       | v20260317preview |
+| InitialRuleValueBase_STATUS                | v20260317preview |
+| ProvisioningState_STATUS                   | v20260317preview |
+| SystemData_CreatedByType_STATUS            | v20260317preview |
+| SystemData_LastModifiedByType_STATUS       | v20260317preview |
+| SystemData_STATUS                          | v20260317preview |

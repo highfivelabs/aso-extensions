@@ -4,6 +4,54 @@ github.com/highfivelabs/aso-extensions/apis/arm/hybridcontainerservice/v20240101
 APIVersion: Enum (1 value)
 └── "2024-01-01"
 
+KubernetesVersion: Resource
+├── Spec: Object (5 properties)
+│   ├── ExtendedLocation: *Object (3 properties)
+│   │   ├── NameReference: *genruntime.ResourceReference
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── Type: *string
+│   ├── OperatorSpec: *Object (3 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── OriginalVersion: string
+│   ├── Owner: *genruntime.ArbitraryOwnerReference
+│   └── PropertyBag: genruntime.PropertyBag
+└── Status: Object (8 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── ExtendedLocation: *Object (3 properties)
+    │   ├── Name: *string
+    │   ├── PropertyBag: genruntime.PropertyBag
+    │   └── Type: *string
+    ├── Id: *string
+    ├── Name: *string
+    ├── Properties: *Object (3 properties)
+    │   ├── PropertyBag: genruntime.PropertyBag
+    │   ├── ProvisioningState: *string
+    │   └── Values: Object (4 properties)[]
+    │       ├── IsPreview: *bool
+    │       ├── PatchVersions: map[string]Object (3 properties)
+    │       │   ├── PropertyBag: genruntime.PropertyBag
+    │       │   ├── Readiness: Object (5 properties)[]
+    │       │   │   ├── ErrorMessage: *string
+    │       │   │   ├── OsSku: *string
+    │       │   │   ├── OsType: *string
+    │       │   │   ├── PropertyBag: genruntime.PropertyBag
+    │       │   │   └── Ready: *bool
+    │       │   └── Upgrades: string[]
+    │       ├── PropertyBag: genruntime.PropertyBag
+    │       └── Version: *string
+    ├── PropertyBag: genruntime.PropertyBag
+    ├── SystemData: *Object (7 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *string
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   ├── LastModifiedByType: *string
+    │   └── PropertyBag: genruntime.PropertyBag
+    └── Type: *string
+
 ProvisionedClusterInstance: Resource
 ├── Spec: Object (6 properties)
 │   ├── ExtendedLocation: *Object (3 properties)
@@ -285,6 +333,51 @@ ProvisionedClusterInstancesHybridIdentityMetadata: Resource
     ├── ProvisioningState: *string
     ├── PublicKey: *string
     ├── ResourceUid: *string
+    ├── SystemData: *Object (7 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *string
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   ├── LastModifiedByType: *string
+    │   └── PropertyBag: genruntime.PropertyBag
+    └── Type: *string
+
+Skus: Resource
+├── Spec: Object (5 properties)
+│   ├── ExtendedLocation: *Object (3 properties)
+│   │   ├── NameReference: *genruntime.ResourceReference
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── Type: *string
+│   ├── OperatorSpec: *Object (3 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── OriginalVersion: string
+│   ├── Owner: *genruntime.ArbitraryOwnerReference
+│   └── PropertyBag: genruntime.PropertyBag
+└── Status: Object (8 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── ExtendedLocation: *Object (3 properties)
+    │   ├── Name: *string
+    │   ├── PropertyBag: genruntime.PropertyBag
+    │   └── Type: *string
+    ├── Id: *string
+    ├── Name: *string
+    ├── Properties: *Object (3 properties)
+    │   ├── PropertyBag: genruntime.PropertyBag
+    │   ├── ProvisioningState: *string
+    │   └── Values: Object (6 properties)[]
+    │       ├── Capabilities: Object (3 properties)[]
+    │       │   ├── Name: *string
+    │       │   ├── PropertyBag: genruntime.PropertyBag
+    │       │   └── Value: *string
+    │       ├── Name: *string
+    │       ├── PropertyBag: genruntime.PropertyBag
+    │       ├── ResourceType: *string
+    │       ├── Size: *string
+    │       └── Tier: *string
+    ├── PropertyBag: genruntime.PropertyBag
     ├── SystemData: *Object (7 properties)
     │   ├── CreatedAt: *string
     │   ├── CreatedBy: *string

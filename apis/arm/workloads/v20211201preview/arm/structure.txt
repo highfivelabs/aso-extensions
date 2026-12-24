@@ -374,3 +374,51 @@ PhpWorkload_Spec: Object (7 properties)
 │       └── "Standard"
 └── Tags: map[string]string
 
+PhpWorkloadsWordpressInstance_STATUS: Object (5 properties)
+├── Id: *string
+├── Name: *string
+├── Properties: *Object (5 properties)
+│   ├── DatabaseName: *string
+│   ├── DatabaseUser: *string
+│   ├── ProvisioningState: *Enum (7 values)
+│   │   ├── "Accepted"
+│   │   ├── "Canceled"
+│   │   ├── "Created"
+│   │   ├── "Failed"
+│   │   ├── "Installing"
+│   │   ├── "NotSpecified"
+│   │   └── "Succeeded"
+│   ├── SiteUrl: *string
+│   └── Version: *Enum (4 values)
+│       ├── "5.4"
+│       ├── "5.4.1"
+│       ├── "5.4.2"
+│       └── "5.4.3"
+├── SystemData: *Object (6 properties)
+│   ├── CreatedAt: *string
+│   ├── CreatedBy: *string
+│   ├── CreatedByType: *Enum (4 values)
+│   │   ├── "Application"
+│   │   ├── "Key"
+│   │   ├── "ManagedIdentity"
+│   │   └── "User"
+│   ├── LastModifiedAt: *string
+│   ├── LastModifiedBy: *string
+│   └── LastModifiedByType: *Enum (4 values)
+│       ├── "Application"
+│       ├── "Key"
+│       ├── "ManagedIdentity"
+│       └── "User"
+└── Type: *string
+
+PhpWorkloadsWordpressInstance_Spec: Object (2 properties)
+├── Name: string
+└── Properties: *Object (3 properties)
+    ├── DatabaseName: *string
+    ├── DatabaseUser: *string
+    └── Version: *Enum (4 values)
+        ├── "5.4"
+        ├── "5.4.1"
+        ├── "5.4.2"
+        └── "5.4.3"
+

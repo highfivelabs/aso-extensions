@@ -19,6 +19,7 @@ no_list: true
 | ConnectedEnvironmentsDaprComponent                | 2026-01-01         | v20260101        | v0.1.0         | -      |
 | ConnectedEnvironmentsStorage                      | 2026-01-01         | v20260101        | v0.1.0         | -      |
 | ContainerApp                                      | 2026-07-01         | v20260701        | v0.1.0         | -      |
+| ContainerAppsLogicApp                             | 2026-07-01         | v20260701        | v0.1.0         | -      |
 | ContainerAppsPrivateEndpointConnection            | 2026-07-01         | v20260701        | v0.1.0         | -      |
 | ContainerAppsResiliencyPolicy                     | 2025-02-02-preview | v20250202preview | v0.1.0         | -      |
 | ContainerAppsSourceControl                        | 2026-01-01         | v20260101        | v0.1.0         | -      |

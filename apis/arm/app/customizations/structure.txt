@@ -19,6 +19,8 @@ ConnectedEnvironmentsStorageExtension: Object (0 properties)
 
 ContainerAppExtension: Object (0 properties)
 
+ContainerAppsLogicAppExtension: Object (0 properties)
+
 ContainerAppsPrivateEndpointConnectionExtension: Object (0 properties)
 
 ContainerAppsResiliencyPolicyExtension: Object (0 properties)

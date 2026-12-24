@@ -8,15 +8,16 @@ no_list: true
 
 ### Released
 
-| Resource                    | ARM Version        | CRD Version      | Supported From | Sample |
-|-----------------------------|--------------------|------------------|----------------|--------|
-| Connector                   | 2023-10-01-preview | v20231001preview | v0.1.0         | -      |
-| ConnectorsAcssBackup        | 2023-10-01-preview | v20231001preview | v0.1.0         | -      |
-| Monitor                     | 2023-04-01         | v20230401        | v0.1.0         | -      |
-| MonitorsAlert               | 2024-02-01-preview | v20240201preview | v0.1.0         | -      |
-| MonitorsProviderInstance    | 2023-04-01         | v20230401        | v0.1.0         | -      |
-| MonitorsSapLandscapeMonitor | 2023-04-01         | v20230401        | v0.1.0         | -      |
-| PhpWorkload                 | 2021-12-01-preview | v20211201preview | v0.1.0         | -      |
-| SapDiscoverySite            | 2023-10-01-preview | v20231001preview | v0.1.0         | -      |
-| SapVirtualInstance          | 2024-09-01         | v20240901        | v0.1.0         | -      |
+| Resource                      | ARM Version        | CRD Version      | Supported From | Sample |
+|-------------------------------|--------------------|------------------|----------------|--------|
+| Connector                     | 2023-10-01-preview | v20231001preview | v0.1.0         | -      |
+| ConnectorsAcssBackup          | 2023-10-01-preview | v20231001preview | v0.1.0         | -      |
+| Monitor                       | 2023-04-01         | v20230401        | v0.1.0         | -      |
+| MonitorsAlert                 | 2024-02-01-preview | v20240201preview | v0.1.0         | -      |
+| MonitorsProviderInstance      | 2023-04-01         | v20230401        | v0.1.0         | -      |
+| MonitorsSapLandscapeMonitor   | 2023-04-01         | v20230401        | v0.1.0         | -      |
+| PhpWorkload                   | 2021-12-01-preview | v20211201preview | v0.1.0         | -      |
+| PhpWorkloadsWordpressInstance | 2021-12-01-preview | v20211201preview | v0.1.0         | -      |
+| SapDiscoverySite              | 2023-10-01-preview | v20231001preview | v0.1.0         | -      |
+| SapVirtualInstance            | 2024-09-01         | v20240901        | v0.1.0         | -      |
 

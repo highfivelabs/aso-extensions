@@ -16,6 +16,9 @@ import (
 	aadiam_v20200301s "github.com/highfivelabs/aso-extensions/apis/arm/aadiam/v20200301/storage"
 	aadiam_v20200701p "github.com/highfivelabs/aso-extensions/apis/arm/aadiam/v20200701preview"
 	aadiam_v20200701ps "github.com/highfivelabs/aso-extensions/apis/arm/aadiam/v20200701preview/storage"
+	addons_customizations "github.com/highfivelabs/aso-extensions/apis/arm/addons/customizations"
+	addons_v20180301 "github.com/highfivelabs/aso-extensions/apis/arm/addons/v20180301"
+	addons_v20180301s "github.com/highfivelabs/aso-extensions/apis/arm/addons/v20180301/storage"
 	advisor_customizations "github.com/highfivelabs/aso-extensions/apis/arm/advisor/customizations"
 	advisor_v20261001 "github.com/highfivelabs/aso-extensions/apis/arm/advisor/v20261001"
 	advisor_v20261001s "github.com/highfivelabs/aso-extensions/apis/arm/advisor/v20261001/storage"
@@ -106,6 +109,9 @@ import (
 	azurearcdata_customizations "github.com/highfivelabs/aso-extensions/apis/arm/azurearcdata/customizations"
 	azurearcdata_v20260101 "github.com/highfivelabs/aso-extensions/apis/arm/azurearcdata/v20260101"
 	azurearcdata_v20260101s "github.com/highfivelabs/aso-extensions/apis/arm/azurearcdata/v20260101/storage"
+	azuredata_customizations "github.com/highfivelabs/aso-extensions/apis/arm/azuredata/customizations"
+	azuredata_v20190724p "github.com/highfivelabs/aso-extensions/apis/arm/azuredata/v20190724preview"
+	azuredata_v20190724ps "github.com/highfivelabs/aso-extensions/apis/arm/azuredata/v20190724preview/storage"
 	azuredatatransfer_customizations "github.com/highfivelabs/aso-extensions/apis/arm/azuredatatransfer/customizations"
 	azuredatatransfer_v20250521 "github.com/highfivelabs/aso-extensions/apis/arm/azuredatatransfer/v20250521"
 	azuredatatransfer_v20250521s "github.com/highfivelabs/aso-extensions/apis/arm/azuredatatransfer/v20250521/storage"
@@ -143,6 +149,9 @@ import (
 	billingbenefits_customizations "github.com/highfivelabs/aso-extensions/apis/arm/billingbenefits/customizations"
 	billingbenefits_v20260601 "github.com/highfivelabs/aso-extensions/apis/arm/billingbenefits/v20260601"
 	billingbenefits_v20260601s "github.com/highfivelabs/aso-extensions/apis/arm/billingbenefits/v20260601/storage"
+	billingtrust_customizations "github.com/highfivelabs/aso-extensions/apis/arm/billingtrust/customizations"
+	billingtrust_v20260317p "github.com/highfivelabs/aso-extensions/apis/arm/billingtrust/v20260317preview"
+	billingtrust_v20260317ps "github.com/highfivelabs/aso-extensions/apis/arm/billingtrust/v20260317preview/storage"
 	botservice_customizations "github.com/highfivelabs/aso-extensions/apis/arm/botservice/customizations"
 	botservice_v20220915 "github.com/highfivelabs/aso-extensions/apis/arm/botservice/v20220915"
 	botservice_v20220915s "github.com/highfivelabs/aso-extensions/apis/arm/botservice/v20220915/storage"
@@ -382,15 +391,24 @@ import (
 	edgeactions_customizations "github.com/highfivelabs/aso-extensions/apis/arm/edgeactions/customizations"
 	edgeactions_v20261001 "github.com/highfivelabs/aso-extensions/apis/arm/edgeactions/v20261001"
 	edgeactions_v20261001s "github.com/highfivelabs/aso-extensions/apis/arm/edgeactions/v20261001/storage"
+	edgeoperator_customizations "github.com/highfivelabs/aso-extensions/apis/arm/edgeoperator/customizations"
+	edgeoperator_v20260601p "github.com/highfivelabs/aso-extensions/apis/arm/edgeoperator/v20260601preview"
+	edgeoperator_v20260601ps "github.com/highfivelabs/aso-extensions/apis/arm/edgeoperator/v20260601preview/storage"
 	edgeorder_customizations "github.com/highfivelabs/aso-extensions/apis/arm/edgeorder/customizations"
 	edgeorder_v20240201 "github.com/highfivelabs/aso-extensions/apis/arm/edgeorder/v20240201"
 	edgeorder_v20240201s "github.com/highfivelabs/aso-extensions/apis/arm/edgeorder/v20240201/storage"
+	education_customizations "github.com/highfivelabs/aso-extensions/apis/arm/education/customizations"
+	education_v20211201p "github.com/highfivelabs/aso-extensions/apis/arm/education/v20211201preview"
+	education_v20211201ps "github.com/highfivelabs/aso-extensions/apis/arm/education/v20211201preview/storage"
 	elastic_customizations "github.com/highfivelabs/aso-extensions/apis/arm/elastic/customizations"
 	elastic_v20250601 "github.com/highfivelabs/aso-extensions/apis/arm/elastic/v20250601"
 	elastic_v20250601s "github.com/highfivelabs/aso-extensions/apis/arm/elastic/v20250601/storage"
 	elasticsan_customizations "github.com/highfivelabs/aso-extensions/apis/arm/elasticsan/customizations"
 	elasticsan_v20250901 "github.com/highfivelabs/aso-extensions/apis/arm/elasticsan/v20250901"
 	elasticsan_v20250901s "github.com/highfivelabs/aso-extensions/apis/arm/elasticsan/v20250901/storage"
+	enterpriseknowledgegraph_customizations "github.com/highfivelabs/aso-extensions/apis/arm/enterpriseknowledgegraph/customizations"
+	enterpriseknowledgegraph_v20181203 "github.com/highfivelabs/aso-extensions/apis/arm/enterpriseknowledgegraph/v20181203"
+	enterpriseknowledgegraph_v20181203s "github.com/highfivelabs/aso-extensions/apis/arm/enterpriseknowledgegraph/v20181203/storage"
 	eventgrid_customizations "github.com/highfivelabs/aso-extensions/apis/arm/eventgrid/customizations"
 	eventgrid_v20250215 "github.com/highfivelabs/aso-extensions/apis/arm/eventgrid/v20250215"
 	eventgrid_v20250215s "github.com/highfivelabs/aso-extensions/apis/arm/eventgrid/v20250215/storage"
@@ -535,6 +553,8 @@ import (
 	m365securityandcompliance_v20210325p "github.com/highfivelabs/aso-extensions/apis/arm/m365securityandcompliance/v20210325preview"
 	m365securityandcompliance_v20210325ps "github.com/highfivelabs/aso-extensions/apis/arm/m365securityandcompliance/v20210325preview/storage"
 	machinelearningservices_customizations "github.com/highfivelabs/aso-extensions/apis/arm/machinelearningservices/customizations"
+	machinelearningservices_v20200901p "github.com/highfivelabs/aso-extensions/apis/arm/machinelearningservices/v20200901preview"
+	machinelearningservices_v20200901ps "github.com/highfivelabs/aso-extensions/apis/arm/machinelearningservices/v20200901preview/storage"
 	machinelearningservices_v20260901 "github.com/highfivelabs/aso-extensions/apis/arm/machinelearningservices/v20260901"
 	machinelearningservices_v20260901s "github.com/highfivelabs/aso-extensions/apis/arm/machinelearningservices/v20260901/storage"
 	maintenance_customizations "github.com/highfivelabs/aso-extensions/apis/arm/maintenance/customizations"
@@ -679,6 +699,9 @@ import (
 	powerplatform_customizations "github.com/highfivelabs/aso-extensions/apis/arm/powerplatform/customizations"
 	powerplatform_v20201030p "github.com/highfivelabs/aso-extensions/apis/arm/powerplatform/v20201030preview"
 	powerplatform_v20201030ps "github.com/highfivelabs/aso-extensions/apis/arm/powerplatform/v20201030preview/storage"
+	professionalservice_customizations "github.com/highfivelabs/aso-extensions/apis/arm/professionalservice/customizations"
+	professionalservice_v20230701p "github.com/highfivelabs/aso-extensions/apis/arm/professionalservice/v20230701preview"
+	professionalservice_v20230701ps "github.com/highfivelabs/aso-extensions/apis/arm/professionalservice/v20230701preview/storage"
 	programenrollment_customizations "github.com/highfivelabs/aso-extensions/apis/arm/programenrollment/customizations"
 	programenrollment_v20260301p "github.com/highfivelabs/aso-extensions/apis/arm/programenrollment/v20260301preview"
 	programenrollment_v20260301ps "github.com/highfivelabs/aso-extensions/apis/arm/programenrollment/v20260301preview/storage"
@@ -970,6 +993,7 @@ func getKnownStorageTypes() []*registration.StorageType {
 	result = append(result, &registration.StorageType{Obj: new(aadiam_v20200301.PrivateLinkForAzureAd)})
 	result = append(result, &registration.StorageType{Obj: new(aadiam_v20200301.PrivateLinkForAzureAdPrivateEndpointConnection)})
 	result = append(result, &registration.StorageType{Obj: new(aadiam_v20200701p.AzureADMetrics)})
+	result = append(result, &registration.StorageType{Obj: new(addons_v20180301.SupportPlanType)})
 	result = append(result, &registration.StorageType{Obj: new(advisor_v20261001.RecommendationsSuppression)})
 	result = append(result, &registration.StorageType{Obj: new(agricultureplatform_v20240601p.AgriService)})
 	result = append(result, &registration.StorageType{Obj: new(alertsmanagement_v20210808.ActionRule)})
@@ -1843,6 +1867,7 @@ func getKnownStorageTypes() []*registration.StorageType {
 			},
 		},
 	})
+	result = append(result, &registration.StorageType{Obj: new(app_v20260701.ContainerAppsLogicApp)})
 	result = append(result, &registration.StorageType{Obj: new(app_v20260701.ContainerAppsPrivateEndpointConnection)})
 	result = append(result, &registration.StorageType{Obj: new(app_v20260701.ManagedEnvironmentsDaprComponentsResiliencyPolicy)})
 	result = append(result, &registration.StorageType{Obj: new(app_v20260701.ManagedEnvironmentsDotNetComponent)})
@@ -2707,6 +2732,8 @@ func getKnownStorageTypes() []*registration.StorageType {
 	result = append(result, &registration.StorageType{Obj: new(azurearcdata_v20260101.SqlServerInstancesAvailabilityGroup)})
 	result = append(result, &registration.StorageType{Obj: new(azurearcdata_v20260101.SqlServerInstancesDatabase)})
 	result = append(result, &registration.StorageType{Obj: new(azurearcdata_v20260101.SqlServerLicense)})
+	result = append(result, &registration.StorageType{Obj: new(azuredata_v20190724p.SqlServerRegistration)})
+	result = append(result, &registration.StorageType{Obj: new(azuredata_v20190724p.SqlServerRegistrationsSqlServer)})
 	result = append(result, &registration.StorageType{
 		Obj: new(azuredatatransfer_v20250521.Connection),
 		Indexes: []registration.Index{
@@ -3064,6 +3091,7 @@ func getKnownStorageTypes() []*registration.StorageType {
 	result = append(result, &registration.StorageType{Obj: new(billingbenefits_v20260601.Macc)})
 	result = append(result, &registration.StorageType{Obj: new(billingbenefits_v20260601.ReservationOrderAlias)})
 	result = append(result, &registration.StorageType{Obj: new(billingbenefits_v20260601.SavingsPlanOrderAlias)})
+	result = append(result, &registration.StorageType{Obj: new(billingtrust_v20260317p.Assessment)})
 	result = append(result, &registration.StorageType{
 		Obj: new(botservice_v20220915.BotService),
 		Indexes: []registration.Index{
@@ -6249,8 +6277,11 @@ func getKnownStorageTypes() []*registration.StorageType {
 	result = append(result, &registration.StorageType{Obj: new(edgeactions_v20261001.EdgeAction)})
 	result = append(result, &registration.StorageType{Obj: new(edgeactions_v20261001.EdgeActionsExecutionFilter)})
 	result = append(result, &registration.StorageType{Obj: new(edgeactions_v20261001.EdgeActionsVersion)})
+	result = append(result, &registration.StorageType{Obj: new(edgeoperator_v20260601p.SystemConfiguration)})
 	result = append(result, &registration.StorageType{Obj: new(edgeorder_v20240201.Address)})
 	result = append(result, &registration.StorageType{Obj: new(edgeorder_v20240201.OrderItem)})
+	result = append(result, &registration.StorageType{Obj: new(education_v20211201p.Lab)})
+	result = append(result, &registration.StorageType{Obj: new(education_v20211201p.LabsStudent)})
 	result = append(result, &registration.StorageType{Obj: new(elastic_v20250601.Monitor)})
 	result = append(result, &registration.StorageType{Obj: new(elastic_v20250601.MonitorsMonitoredSubscription)})
 	result = append(result, &registration.StorageType{
@@ -6278,6 +6309,7 @@ func getKnownStorageTypes() []*registration.StorageType {
 	result = append(result, &registration.StorageType{Obj: new(elasticsan_v20250901.ElasticSansVolumegroup)})
 	result = append(result, &registration.StorageType{Obj: new(elasticsan_v20250901.ElasticSansVolumegroupsSnapshot)})
 	result = append(result, &registration.StorageType{Obj: new(elasticsan_v20250901.ElasticSansVolumegroupsVolume)})
+	result = append(result, &registration.StorageType{Obj: new(enterpriseknowledgegraph_v20181203.Service)})
 	result = append(result, &registration.StorageType{Obj: new(eventgrid_v20250215.DomainsPrivateEndpointConnection)})
 	result = append(result, &registration.StorageType{Obj: new(eventgrid_v20250215.NamespacesCaCertificate)})
 	result = append(result, &registration.StorageType{Obj: new(eventgrid_v20250215.NamespacesClient)})
@@ -6623,10 +6655,36 @@ func getKnownStorageTypes() []*registration.StorageType {
 	result = append(result, &registration.StorageType{Obj: new(healthdataaiservices_v20240920.DeidService)})
 	result = append(result, &registration.StorageType{Obj: new(healthdataaiservices_v20240920.DeidServicesPrivateEndpointConnection)})
 	result = append(result, &registration.StorageType{Obj: new(horizondb_v20261001p.Cluster)})
+	result = append(result, &registration.StorageType{Obj: new(horizondb_v20261001p.ClustersChangeDataCapture)})
 	result = append(result, &registration.StorageType{Obj: new(horizondb_v20261001p.ClustersChangeDataCaptureConfiguration)})
 	result = append(result, &registration.StorageType{Obj: new(horizondb_v20261001p.ClustersChangeDataCaptureDestination)})
 	result = append(result, &registration.StorageType{Obj: new(horizondb_v20261001p.ClustersChangeDataCaptureDestinationsIdentityAssignment)})
 	result = append(result, &registration.StorageType{Obj: new(horizondb_v20261001p.ClustersMicrosoftEntraAdministrator)})
+	result = append(result, &registration.StorageType{Obj: new(horizondb_v20261001p.ClustersMicrosoftEntraAuthentication)})
+	result = append(result, &registration.StorageType{
+		Obj: new(horizondb_v20261001p.ClustersPasswordAuthentication),
+		Indexes: []registration.Index{
+			{
+				Key:  ".spec.properties.administratorLoginFromSecret",
+				Func: indexHorizondbClustersPasswordAuthenticationAdministratorLoginFromSecret,
+			},
+			{
+				Key:  ".spec.properties.administratorLoginPassword",
+				Func: indexHorizondbClustersPasswordAuthenticationAdministratorLoginPassword,
+			},
+		},
+		Watches: []registration.Watch{
+			{
+				Type: &v1.Secret{},
+				MakeEventHandler: watchSecretsFactory(
+					[]string{
+						".spec.properties.administratorLoginFromSecret",
+						".spec.properties.administratorLoginPassword",
+					},
+					&horizondb_v20261001p.ClustersPasswordAuthenticationList{}),
+			},
+		},
+	})
 	result = append(result, &registration.StorageType{Obj: new(horizondb_v20261001p.ClustersPool)})
 	result = append(result, &registration.StorageType{Obj: new(horizondb_v20261001p.ClustersPoolsFirewallRule)})
 	result = append(result, &registration.StorageType{Obj: new(horizondb_v20261001p.ClustersPrivateEndpointConnection)})
@@ -6726,9 +6784,11 @@ func getKnownStorageTypes() []*registration.StorageType {
 	result = append(result, &registration.StorageType{Obj: new(hybridconnectivity_v20270101.EndpointsServiceConfiguration)})
 	result = append(result, &registration.StorageType{Obj: new(hybridconnectivity_v20270101.PublicCloudConnector)})
 	result = append(result, &registration.StorageType{Obj: new(hybridconnectivity_v20270101.SolutionConfiguration)})
+	result = append(result, &registration.StorageType{Obj: new(hybridcontainerservice_v20240101.KubernetesVersion)})
 	result = append(result, &registration.StorageType{Obj: new(hybridcontainerservice_v20240101.ProvisionedClusterInstance)})
 	result = append(result, &registration.StorageType{Obj: new(hybridcontainerservice_v20240101.ProvisionedClusterInstancesAgentPool)})
 	result = append(result, &registration.StorageType{Obj: new(hybridcontainerservice_v20240101.ProvisionedClusterInstancesHybridIdentityMetadata)})
+	result = append(result, &registration.StorageType{Obj: new(hybridcontainerservice_v20240101.Skus)})
 	result = append(result, &registration.StorageType{Obj: new(hybridcontainerservice_v20240101.VirtualNetwork)})
 	result = append(result, &registration.StorageType{
 		Obj: new(hybridnetwork_v20240415.ConfigurationGroupValue),
@@ -7151,6 +7211,7 @@ func getKnownStorageTypes() []*registration.StorageType {
 	result = append(result, &registration.StorageType{Obj: new(m365securityandcompliance_v20210325p.PrivateLinkServicesForO365ManagementActivityAPI)})
 	result = append(result, &registration.StorageType{Obj: new(m365securityandcompliance_v20210325p.PrivateLinkServicesForSCCPowershell)})
 	result = append(result, &registration.StorageType{Obj: new(m365securityandcompliance_v20210325p.SCCPowershellPrivateEndpointConnection)})
+	result = append(result, &registration.StorageType{Obj: new(machinelearningservices_v20200901p.WorkspacesLabelingJob)})
 	result = append(result, &registration.StorageType{Obj: new(machinelearningservices_v20260901.RegistriesCode)})
 	result = append(result, &registration.StorageType{Obj: new(machinelearningservices_v20260901.RegistriesCodesVersion)})
 	result = append(result, &registration.StorageType{Obj: new(machinelearningservices_v20260901.RegistriesComponent)})
@@ -8442,6 +8503,7 @@ func getKnownStorageTypes() []*registration.StorageType {
 	result = append(result, &registration.StorageType{Obj: new(powerplatform_v20201030p.Account)})
 	result = append(result, &registration.StorageType{Obj: new(powerplatform_v20201030p.EnterprisePoliciesPrivateEndpointConnection)})
 	result = append(result, &registration.StorageType{Obj: new(powerplatform_v20201030p.EnterprisePolicy)})
+	result = append(result, &registration.StorageType{Obj: new(professionalservice_v20230701p.Resource)})
 	result = append(result, &registration.StorageType{Obj: new(programenrollment_v20260301p.EduEnrollment)})
 	result = append(result, &registration.StorageType{Obj: new(programmableconnectivity_v20250330p.Gateway)})
 	result = append(result, &registration.StorageType{Obj: new(programmableconnectivity_v20250330p.OperatorApiConnection)})
@@ -10668,6 +10730,7 @@ func getKnownStorageTypes() []*registration.StorageType {
 	result = append(result, &registration.StorageType{Obj: new(web_v20260715.StaticSitesUserProvidedFunctionApp)})
 	result = append(result, &registration.StorageType{Obj: new(weightsandbiases_v20240918.Instance)})
 	result = append(result, &registration.StorageType{Obj: new(workloads_v20211201p.PhpWorkload)})
+	result = append(result, &registration.StorageType{Obj: new(workloads_v20211201p.PhpWorkloadsWordpressInstance)})
 	result = append(result, &registration.StorageType{Obj: new(workloads_v20230401.Monitor)})
 	result = append(result, &registration.StorageType{
 		Obj: new(workloads_v20230401.MonitorsProviderInstance),
@@ -10876,6 +10939,8 @@ func getKnownTypes() []*registration.KnownType {
 	result = append(result, &registration.KnownType{Obj: new(aadiam_v20200301s.PrivateLinkForAzureAd)}, &registration.KnownType{Obj: new(aadiam_v20200301s.PrivateLinkForAzureAdPrivateEndpointConnection)})
 	result = append(result, &registration.KnownType{Obj: new(aadiam_v20200701p.AzureADMetrics)})
 	result = append(result, &registration.KnownType{Obj: new(aadiam_v20200701ps.AzureADMetrics)})
+	result = append(result, &registration.KnownType{Obj: new(addons_v20180301.SupportPlanType)})
+	result = append(result, &registration.KnownType{Obj: new(addons_v20180301s.SupportPlanType)})
 	result = append(result, &registration.KnownType{Obj: new(advisor_v20261001.RecommendationsSuppression)})
 	result = append(result, &registration.KnownType{Obj: new(advisor_v20261001s.RecommendationsSuppression)})
 	result = append(result, &registration.KnownType{Obj: new(agricultureplatform_v20240601p.AgriService)})
@@ -11159,6 +11224,7 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(app_v20260701.Agent)},
 		&registration.KnownType{Obj: new(app_v20260701.AgentsConnector)},
 		&registration.KnownType{Obj: new(app_v20260701.ContainerApp)},
+		&registration.KnownType{Obj: new(app_v20260701.ContainerAppsLogicApp)},
 		&registration.KnownType{Obj: new(app_v20260701.ContainerAppsPrivateEndpointConnection)},
 		&registration.KnownType{Obj: new(app_v20260701.ManagedEnvironmentsDaprComponentsResiliencyPolicy)},
 		&registration.KnownType{Obj: new(app_v20260701.ManagedEnvironmentsDotNetComponent)},
@@ -11169,6 +11235,7 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(app_v20260701s.Agent)},
 		&registration.KnownType{Obj: new(app_v20260701s.AgentsConnector)},
 		&registration.KnownType{Obj: new(app_v20260701s.ContainerApp)},
+		&registration.KnownType{Obj: new(app_v20260701s.ContainerAppsLogicApp)},
 		&registration.KnownType{Obj: new(app_v20260701s.ContainerAppsPrivateEndpointConnection)},
 		&registration.KnownType{Obj: new(app_v20260701s.ManagedEnvironmentsDaprComponentsResiliencyPolicy)},
 		&registration.KnownType{Obj: new(app_v20260701s.ManagedEnvironmentsDotNetComponent)},
@@ -11428,6 +11495,8 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(azurearcdata_v20260101s.SqlServerInstancesAvailabilityGroup)},
 		&registration.KnownType{Obj: new(azurearcdata_v20260101s.SqlServerInstancesDatabase)},
 		&registration.KnownType{Obj: new(azurearcdata_v20260101s.SqlServerLicense)})
+	result = append(result, &registration.KnownType{Obj: new(azuredata_v20190724p.SqlServerRegistration)}, &registration.KnownType{Obj: new(azuredata_v20190724p.SqlServerRegistrationsSqlServer)})
+	result = append(result, &registration.KnownType{Obj: new(azuredata_v20190724ps.SqlServerRegistration)}, &registration.KnownType{Obj: new(azuredata_v20190724ps.SqlServerRegistrationsSqlServer)})
 	result = append(
 		result,
 		&registration.KnownType{Obj: new(azuredatatransfer_v20250521.Connection)},
@@ -11590,6 +11659,8 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(billingbenefits_v20260601s.Macc)},
 		&registration.KnownType{Obj: new(billingbenefits_v20260601s.ReservationOrderAlias)},
 		&registration.KnownType{Obj: new(billingbenefits_v20260601s.SavingsPlanOrderAlias)})
+	result = append(result, &registration.KnownType{Obj: new(billingtrust_v20260317p.Assessment)})
+	result = append(result, &registration.KnownType{Obj: new(billingtrust_v20260317ps.Assessment)})
 	result = append(
 		result,
 		&registration.KnownType{Obj: new(botservice_v20220915.BotService)},
@@ -12678,8 +12749,12 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(edgeactions_v20261001s.EdgeAction)},
 		&registration.KnownType{Obj: new(edgeactions_v20261001s.EdgeActionsExecutionFilter)},
 		&registration.KnownType{Obj: new(edgeactions_v20261001s.EdgeActionsVersion)})
+	result = append(result, &registration.KnownType{Obj: new(edgeoperator_v20260601p.SystemConfiguration)})
+	result = append(result, &registration.KnownType{Obj: new(edgeoperator_v20260601ps.SystemConfiguration)})
 	result = append(result, &registration.KnownType{Obj: new(edgeorder_v20240201.Address)}, &registration.KnownType{Obj: new(edgeorder_v20240201.OrderItem)})
 	result = append(result, &registration.KnownType{Obj: new(edgeorder_v20240201s.Address)}, &registration.KnownType{Obj: new(edgeorder_v20240201s.OrderItem)})
+	result = append(result, &registration.KnownType{Obj: new(education_v20211201p.Lab)}, &registration.KnownType{Obj: new(education_v20211201p.LabsStudent)})
+	result = append(result, &registration.KnownType{Obj: new(education_v20211201ps.Lab)}, &registration.KnownType{Obj: new(education_v20211201ps.LabsStudent)})
 	result = append(
 		result,
 		&registration.KnownType{Obj: new(elastic_v20250601.Monitor)},
@@ -12706,6 +12781,8 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(elasticsan_v20250901s.ElasticSansVolumegroup)},
 		&registration.KnownType{Obj: new(elasticsan_v20250901s.ElasticSansVolumegroupsSnapshot)},
 		&registration.KnownType{Obj: new(elasticsan_v20250901s.ElasticSansVolumegroupsVolume)})
+	result = append(result, &registration.KnownType{Obj: new(enterpriseknowledgegraph_v20181203.Service)})
+	result = append(result, &registration.KnownType{Obj: new(enterpriseknowledgegraph_v20181203s.Service)})
 	result = append(
 		result,
 		&registration.KnownType{Obj: new(eventgrid_v20250215.DomainsPrivateEndpointConnection)},
@@ -12843,10 +12920,13 @@ func getKnownTypes() []*registration.KnownType {
 	result = append(
 		result,
 		&registration.KnownType{Obj: new(horizondb_v20261001p.Cluster)},
+		&registration.KnownType{Obj: new(horizondb_v20261001p.ClustersChangeDataCapture)},
 		&registration.KnownType{Obj: new(horizondb_v20261001p.ClustersChangeDataCaptureConfiguration)},
 		&registration.KnownType{Obj: new(horizondb_v20261001p.ClustersChangeDataCaptureDestination)},
 		&registration.KnownType{Obj: new(horizondb_v20261001p.ClustersChangeDataCaptureDestinationsIdentityAssignment)},
 		&registration.KnownType{Obj: new(horizondb_v20261001p.ClustersMicrosoftEntraAdministrator)},
+		&registration.KnownType{Obj: new(horizondb_v20261001p.ClustersMicrosoftEntraAuthentication)},
+		&registration.KnownType{Obj: new(horizondb_v20261001p.ClustersPasswordAuthentication)},
 		&registration.KnownType{Obj: new(horizondb_v20261001p.ClustersPool)},
 		&registration.KnownType{Obj: new(horizondb_v20261001p.ClustersPoolsFirewallRule)},
 		&registration.KnownType{Obj: new(horizondb_v20261001p.ClustersPrivateEndpointConnection)},
@@ -12854,10 +12934,13 @@ func getKnownTypes() []*registration.KnownType {
 	result = append(
 		result,
 		&registration.KnownType{Obj: new(horizondb_v20261001ps.Cluster)},
+		&registration.KnownType{Obj: new(horizondb_v20261001ps.ClustersChangeDataCapture)},
 		&registration.KnownType{Obj: new(horizondb_v20261001ps.ClustersChangeDataCaptureConfiguration)},
 		&registration.KnownType{Obj: new(horizondb_v20261001ps.ClustersChangeDataCaptureDestination)},
 		&registration.KnownType{Obj: new(horizondb_v20261001ps.ClustersChangeDataCaptureDestinationsIdentityAssignment)},
 		&registration.KnownType{Obj: new(horizondb_v20261001ps.ClustersMicrosoftEntraAdministrator)},
+		&registration.KnownType{Obj: new(horizondb_v20261001ps.ClustersMicrosoftEntraAuthentication)},
+		&registration.KnownType{Obj: new(horizondb_v20261001ps.ClustersPasswordAuthentication)},
 		&registration.KnownType{Obj: new(horizondb_v20261001ps.ClustersPool)},
 		&registration.KnownType{Obj: new(horizondb_v20261001ps.ClustersPoolsFirewallRule)},
 		&registration.KnownType{Obj: new(horizondb_v20261001ps.ClustersPrivateEndpointConnection)},
@@ -12902,15 +12985,19 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(hybridconnectivity_v20270101s.SolutionConfiguration)})
 	result = append(
 		result,
+		&registration.KnownType{Obj: new(hybridcontainerservice_v20240101.KubernetesVersion)},
 		&registration.KnownType{Obj: new(hybridcontainerservice_v20240101.ProvisionedClusterInstance)},
 		&registration.KnownType{Obj: new(hybridcontainerservice_v20240101.ProvisionedClusterInstancesAgentPool)},
 		&registration.KnownType{Obj: new(hybridcontainerservice_v20240101.ProvisionedClusterInstancesHybridIdentityMetadata)},
+		&registration.KnownType{Obj: new(hybridcontainerservice_v20240101.Skus)},
 		&registration.KnownType{Obj: new(hybridcontainerservice_v20240101.VirtualNetwork)})
 	result = append(
 		result,
+		&registration.KnownType{Obj: new(hybridcontainerservice_v20240101s.KubernetesVersion)},
 		&registration.KnownType{Obj: new(hybridcontainerservice_v20240101s.ProvisionedClusterInstance)},
 		&registration.KnownType{Obj: new(hybridcontainerservice_v20240101s.ProvisionedClusterInstancesAgentPool)},
 		&registration.KnownType{Obj: new(hybridcontainerservice_v20240101s.ProvisionedClusterInstancesHybridIdentityMetadata)},
+		&registration.KnownType{Obj: new(hybridcontainerservice_v20240101s.Skus)},
 		&registration.KnownType{Obj: new(hybridcontainerservice_v20240101s.VirtualNetwork)})
 	result = append(
 		result,
@@ -13138,6 +13225,8 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(m365securityandcompliance_v20210325ps.PrivateLinkServicesForO365ManagementActivityAPI)},
 		&registration.KnownType{Obj: new(m365securityandcompliance_v20210325ps.PrivateLinkServicesForSCCPowershell)},
 		&registration.KnownType{Obj: new(m365securityandcompliance_v20210325ps.SCCPowershellPrivateEndpointConnection)})
+	result = append(result, &registration.KnownType{Obj: new(machinelearningservices_v20200901p.WorkspacesLabelingJob)})
+	result = append(result, &registration.KnownType{Obj: new(machinelearningservices_v20200901ps.WorkspacesLabelingJob)})
 	result = append(
 		result,
 		&registration.KnownType{Obj: new(machinelearningservices_v20260901.RegistriesCode)},
@@ -13916,6 +14005,8 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(powerplatform_v20201030ps.Account)},
 		&registration.KnownType{Obj: new(powerplatform_v20201030ps.EnterprisePoliciesPrivateEndpointConnection)},
 		&registration.KnownType{Obj: new(powerplatform_v20201030ps.EnterprisePolicy)})
+	result = append(result, &registration.KnownType{Obj: new(professionalservice_v20230701p.Resource)})
+	result = append(result, &registration.KnownType{Obj: new(professionalservice_v20230701ps.Resource)})
 	result = append(result, &registration.KnownType{Obj: new(programenrollment_v20260301p.EduEnrollment)})
 	result = append(result, &registration.KnownType{Obj: new(programenrollment_v20260301ps.EduEnrollment)})
 	result = append(result, &registration.KnownType{Obj: new(programmableconnectivity_v20250330p.Gateway)}, &registration.KnownType{Obj: new(programmableconnectivity_v20250330p.OperatorApiConnection)})
@@ -14830,8 +14921,8 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(web_v20260715s.StaticSitesUserProvidedFunctionApp)})
 	result = append(result, &registration.KnownType{Obj: new(weightsandbiases_v20240918.Instance)})
 	result = append(result, &registration.KnownType{Obj: new(weightsandbiases_v20240918s.Instance)})
-	result = append(result, &registration.KnownType{Obj: new(workloads_v20211201p.PhpWorkload)})
-	result = append(result, &registration.KnownType{Obj: new(workloads_v20211201ps.PhpWorkload)})
+	result = append(result, &registration.KnownType{Obj: new(workloads_v20211201p.PhpWorkload)}, &registration.KnownType{Obj: new(workloads_v20211201p.PhpWorkloadsWordpressInstance)})
+	result = append(result, &registration.KnownType{Obj: new(workloads_v20211201ps.PhpWorkload)}, &registration.KnownType{Obj: new(workloads_v20211201ps.PhpWorkloadsWordpressInstance)})
 	result = append(
 		result,
 		&registration.KnownType{Obj: new(workloads_v20230401.Monitor)},
@@ -14871,6 +14962,8 @@ func createScheme() *runtime.Scheme {
 	_ = aadiam_v20200301s.AddToScheme(scheme)
 	_ = aadiam_v20200701p.AddToScheme(scheme)
 	_ = aadiam_v20200701ps.AddToScheme(scheme)
+	_ = addons_v20180301.AddToScheme(scheme)
+	_ = addons_v20180301s.AddToScheme(scheme)
 	_ = advisor_v20261001.AddToScheme(scheme)
 	_ = advisor_v20261001s.AddToScheme(scheme)
 	_ = agricultureplatform_v20240601p.AddToScheme(scheme)
@@ -14941,6 +15034,8 @@ func createScheme() *runtime.Scheme {
 	_ = azureactivedirectory_v20210401s.AddToScheme(scheme)
 	_ = azurearcdata_v20260101.AddToScheme(scheme)
 	_ = azurearcdata_v20260101s.AddToScheme(scheme)
+	_ = azuredata_v20190724p.AddToScheme(scheme)
+	_ = azuredata_v20190724ps.AddToScheme(scheme)
 	_ = azuredatatransfer_v20250521.AddToScheme(scheme)
 	_ = azuredatatransfer_v20250521s.AddToScheme(scheme)
 	_ = azurefleet_v20260801.AddToScheme(scheme)
@@ -14967,6 +15062,8 @@ func createScheme() *runtime.Scheme {
 	_ = billing_v20240401s.AddToScheme(scheme)
 	_ = billingbenefits_v20260601.AddToScheme(scheme)
 	_ = billingbenefits_v20260601s.AddToScheme(scheme)
+	_ = billingtrust_v20260317p.AddToScheme(scheme)
+	_ = billingtrust_v20260317ps.AddToScheme(scheme)
 	_ = botservice_v20220915.AddToScheme(scheme)
 	_ = botservice_v20220915s.AddToScheme(scheme)
 	_ = cache_v20241101.AddToScheme(scheme)
@@ -15145,12 +15242,18 @@ func createScheme() *runtime.Scheme {
 	_ = edge_v20260601s.AddToScheme(scheme)
 	_ = edgeactions_v20261001.AddToScheme(scheme)
 	_ = edgeactions_v20261001s.AddToScheme(scheme)
+	_ = edgeoperator_v20260601p.AddToScheme(scheme)
+	_ = edgeoperator_v20260601ps.AddToScheme(scheme)
 	_ = edgeorder_v20240201.AddToScheme(scheme)
 	_ = edgeorder_v20240201s.AddToScheme(scheme)
+	_ = education_v20211201p.AddToScheme(scheme)
+	_ = education_v20211201ps.AddToScheme(scheme)
 	_ = elastic_v20250601.AddToScheme(scheme)
 	_ = elastic_v20250601s.AddToScheme(scheme)
 	_ = elasticsan_v20250901.AddToScheme(scheme)
 	_ = elasticsan_v20250901s.AddToScheme(scheme)
+	_ = enterpriseknowledgegraph_v20181203.AddToScheme(scheme)
+	_ = enterpriseknowledgegraph_v20181203s.AddToScheme(scheme)
 	_ = eventgrid_v20250215.AddToScheme(scheme)
 	_ = eventgrid_v20250215s.AddToScheme(scheme)
 	_ = eventhub_v20260101.AddToScheme(scheme)
@@ -15253,6 +15356,8 @@ func createScheme() *runtime.Scheme {
 	_ = logic_v20260401ps.AddToScheme(scheme)
 	_ = m365securityandcompliance_v20210325p.AddToScheme(scheme)
 	_ = m365securityandcompliance_v20210325ps.AddToScheme(scheme)
+	_ = machinelearningservices_v20200901p.AddToScheme(scheme)
+	_ = machinelearningservices_v20200901ps.AddToScheme(scheme)
 	_ = machinelearningservices_v20260901.AddToScheme(scheme)
 	_ = machinelearningservices_v20260901s.AddToScheme(scheme)
 	_ = maintenance_v20230401.AddToScheme(scheme)
@@ -15359,6 +15464,8 @@ func createScheme() *runtime.Scheme {
 	_ = powerbidedicated_v20210101s.AddToScheme(scheme)
 	_ = powerplatform_v20201030p.AddToScheme(scheme)
 	_ = powerplatform_v20201030ps.AddToScheme(scheme)
+	_ = professionalservice_v20230701p.AddToScheme(scheme)
+	_ = professionalservice_v20230701ps.AddToScheme(scheme)
 	_ = programenrollment_v20260301p.AddToScheme(scheme)
 	_ = programenrollment_v20260301ps.AddToScheme(scheme)
 	_ = programmableconnectivity_v20250330p.AddToScheme(scheme)
@@ -15549,6 +15656,7 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &aadiam_customizations.DiagnosticSettingExtension{})
 	result = append(result, &aadiam_customizations.PrivateLinkForAzureAdExtension{})
 	result = append(result, &aadiam_customizations.PrivateLinkForAzureAdPrivateEndpointConnectionExtension{})
+	result = append(result, &addons_customizations.SupportPlanTypeExtension{})
 	result = append(result, &advisor_customizations.RecommendationsSuppressionExtension{})
 	result = append(result, &agricultureplatform_customizations.AgriServiceExtension{})
 	result = append(result, &alertsmanagement_customizations.ActionRuleExtension{})
@@ -15663,6 +15771,7 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &app_customizations.ConnectedEnvironmentsDaprComponentExtension{})
 	result = append(result, &app_customizations.ConnectedEnvironmentsStorageExtension{})
 	result = append(result, &app_customizations.ContainerAppExtension{})
+	result = append(result, &app_customizations.ContainerAppsLogicAppExtension{})
 	result = append(result, &app_customizations.ContainerAppsPrivateEndpointConnectionExtension{})
 	result = append(result, &app_customizations.ContainerAppsResiliencyPolicyExtension{})
 	result = append(result, &app_customizations.ContainerAppsSourceControlExtension{})
@@ -15792,6 +15901,8 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &azurearcdata_customizations.SqlServerInstancesAvailabilityGroupExtension{})
 	result = append(result, &azurearcdata_customizations.SqlServerInstancesDatabaseExtension{})
 	result = append(result, &azurearcdata_customizations.SqlServerLicenseExtension{})
+	result = append(result, &azuredata_customizations.SqlServerRegistrationExtension{})
+	result = append(result, &azuredata_customizations.SqlServerRegistrationsSqlServerExtension{})
 	result = append(result, &azuredatatransfer_customizations.ConnectionExtension{})
 	result = append(result, &azuredatatransfer_customizations.ConnectionsFlowExtension{})
 	result = append(result, &azuredatatransfer_customizations.PipelineExtension{})
@@ -15859,6 +15970,7 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &billingbenefits_customizations.MaccExtension{})
 	result = append(result, &billingbenefits_customizations.ReservationOrderAliasExtension{})
 	result = append(result, &billingbenefits_customizations.SavingsPlanOrderAliasExtension{})
+	result = append(result, &billingtrust_customizations.AssessmentExtension{})
 	result = append(result, &botservice_customizations.BotServiceExtension{})
 	result = append(result, &botservice_customizations.BotServicesChannelExtension{})
 	result = append(result, &botservice_customizations.BotServicesConnectionExtension{})
@@ -16315,8 +16427,11 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &edgeactions_customizations.EdgeActionExtension{})
 	result = append(result, &edgeactions_customizations.EdgeActionsExecutionFilterExtension{})
 	result = append(result, &edgeactions_customizations.EdgeActionsVersionExtension{})
+	result = append(result, &edgeoperator_customizations.SystemConfigurationExtension{})
 	result = append(result, &edgeorder_customizations.AddressExtension{})
 	result = append(result, &edgeorder_customizations.OrderItemExtension{})
+	result = append(result, &education_customizations.LabExtension{})
+	result = append(result, &education_customizations.LabsStudentExtension{})
 	result = append(result, &elastic_customizations.MonitorExtension{})
 	result = append(result, &elastic_customizations.MonitorsMonitoredSubscriptionExtension{})
 	result = append(result, &elastic_customizations.MonitorsOpenAIIntegrationExtension{})
@@ -16326,6 +16441,7 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &elasticsan_customizations.ElasticSansVolumegroupExtension{})
 	result = append(result, &elasticsan_customizations.ElasticSansVolumegroupsSnapshotExtension{})
 	result = append(result, &elasticsan_customizations.ElasticSansVolumegroupsVolumeExtension{})
+	result = append(result, &enterpriseknowledgegraph_customizations.ServiceExtension{})
 	result = append(result, &eventgrid_customizations.DomainsPrivateEndpointConnectionExtension{})
 	result = append(result, &eventgrid_customizations.NamespacesCaCertificateExtension{})
 	result = append(result, &eventgrid_customizations.NamespacesClientExtension{})
@@ -16384,7 +16500,10 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &horizondb_customizations.ClustersChangeDataCaptureConfigurationExtension{})
 	result = append(result, &horizondb_customizations.ClustersChangeDataCaptureDestinationExtension{})
 	result = append(result, &horizondb_customizations.ClustersChangeDataCaptureDestinationsIdentityAssignmentExtension{})
+	result = append(result, &horizondb_customizations.ClustersChangeDataCaptureExtension{})
 	result = append(result, &horizondb_customizations.ClustersMicrosoftEntraAdministratorExtension{})
+	result = append(result, &horizondb_customizations.ClustersMicrosoftEntraAuthenticationExtension{})
+	result = append(result, &horizondb_customizations.ClustersPasswordAuthenticationExtension{})
 	result = append(result, &horizondb_customizations.ClustersPoolExtension{})
 	result = append(result, &horizondb_customizations.ClustersPoolsFirewallRuleExtension{})
 	result = append(result, &horizondb_customizations.ClustersPrivateEndpointConnectionExtension{})
@@ -16405,9 +16524,11 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &hybridconnectivity_customizations.EndpointsServiceConfigurationExtension{})
 	result = append(result, &hybridconnectivity_customizations.PublicCloudConnectorExtension{})
 	result = append(result, &hybridconnectivity_customizations.SolutionConfigurationExtension{})
+	result = append(result, &hybridcontainerservice_customizations.KubernetesVersionExtension{})
 	result = append(result, &hybridcontainerservice_customizations.ProvisionedClusterInstanceExtension{})
 	result = append(result, &hybridcontainerservice_customizations.ProvisionedClusterInstancesAgentPoolExtension{})
 	result = append(result, &hybridcontainerservice_customizations.ProvisionedClusterInstancesHybridIdentityMetadataExtension{})
+	result = append(result, &hybridcontainerservice_customizations.SkusExtension{})
 	result = append(result, &hybridcontainerservice_customizations.VirtualNetworkExtension{})
 	result = append(result, &hybridnetwork_customizations.ConfigurationGroupValueExtension{})
 	result = append(result, &hybridnetwork_customizations.NetworkFunctionExtension{})
@@ -16535,6 +16656,7 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &machinelearningservices_customizations.WorkspacesFeaturestoreEntitiesVersionExtension{})
 	result = append(result, &machinelearningservices_customizations.WorkspacesFeaturestoreEntityExtension{})
 	result = append(result, &machinelearningservices_customizations.WorkspacesJobExtension{})
+	result = append(result, &machinelearningservices_customizations.WorkspacesLabelingJobExtension{})
 	result = append(result, &machinelearningservices_customizations.WorkspacesMarketplaceSubscriptionExtension{})
 	result = append(result, &machinelearningservices_customizations.WorkspacesModelExtension{})
 	result = append(result, &machinelearningservices_customizations.WorkspacesModelsVersionExtension{})
@@ -16854,6 +16976,7 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &powerplatform_customizations.AccountExtension{})
 	result = append(result, &powerplatform_customizations.EnterprisePoliciesPrivateEndpointConnectionExtension{})
 	result = append(result, &powerplatform_customizations.EnterprisePolicyExtension{})
+	result = append(result, &professionalservice_customizations.ResourceExtension{})
 	result = append(result, &programenrollment_customizations.EduEnrollmentExtension{})
 	result = append(result, &programmableconnectivity_customizations.GatewayExtension{})
 	result = append(result, &programmableconnectivity_customizations.OperatorApiConnectionExtension{})
@@ -17272,6 +17395,7 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &workloads_customizations.MonitorsProviderInstanceExtension{})
 	result = append(result, &workloads_customizations.MonitorsSapLandscapeMonitorExtension{})
 	result = append(result, &workloads_customizations.PhpWorkloadExtension{})
+	result = append(result, &workloads_customizations.PhpWorkloadsWordpressInstanceExtension{})
 	result = append(result, &workloads_customizations.SapDiscoverySiteExtension{})
 	result = append(result, &workloads_customizations.SapVirtualInstanceExtension{})
 	return result
@@ -26761,6 +26885,36 @@ func indexHdinsightClustersExtensionPrimaryKey(rawObj client.Object) []string {
 		return nil
 	}
 	return obj.Spec.PrimaryKey.Index()
+}
+
+// indexHorizondbClustersPasswordAuthenticationAdministratorLoginFromSecret an index function for horizondb_v20261001p.ClustersPasswordAuthentication .spec.properties.administratorLoginFromSecret
+func indexHorizondbClustersPasswordAuthenticationAdministratorLoginFromSecret(rawObj client.Object) []string {
+	obj, ok := rawObj.(*horizondb_v20261001p.ClustersPasswordAuthentication)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.AdministratorLoginFromSecret == nil {
+		return nil
+	}
+	return obj.Spec.Properties.AdministratorLoginFromSecret.Index()
+}
+
+// indexHorizondbClustersPasswordAuthenticationAdministratorLoginPassword an index function for horizondb_v20261001p.ClustersPasswordAuthentication .spec.properties.administratorLoginPassword
+func indexHorizondbClustersPasswordAuthenticationAdministratorLoginPassword(rawObj client.Object) []string {
+	obj, ok := rawObj.(*horizondb_v20261001p.ClustersPasswordAuthentication)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.AdministratorLoginPassword == nil {
+		return nil
+	}
+	return obj.Spec.Properties.AdministratorLoginPassword.Index()
 }
 
 // indexHybridcloudCloudConnectionSharedKeyFromSecret an index function for hybridcloud_v20230101p.CloudConnection .spec.sharedKeyFromSecret
