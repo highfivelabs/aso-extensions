@@ -898,7 +898,7 @@ func (a *ARM) exists(scope string) bool {
 // a Sentinel workspace's threatIntelligence/main (its indicators) and a
 // Defender for Cloud location in a resource group, locations/{l} (its JIT
 // network access policies). Each is there when the scope above it is.
-var fixedParents = regexp.MustCompile(`(?i)^(.+)/providers/(Microsoft\.SecurityInsights/threatIntelligence/main|Microsoft\.(?:Security|Sql|ServiceLinker|ComputeLimit|ComputeBulkActions)/locations/[^/]+|Microsoft\.Features/featureProviders/[^/]+|Microsoft\.MarketplaceOrdering/offerTypes/[^/]+/publishers/[^/]+/offers/[^/]+/plans/[^/]+|Microsoft\.Advisor/recommendations/[^/]+|Microsoft\.Capacity/resourceProviders/[^/]+/locations/[^/]+)$`)
+var fixedParents = regexp.MustCompile(`(?i)^(.+)/providers/(Microsoft\.SecurityInsights/threatIntelligence/main|Microsoft\.(?:Security|Sql|ServiceLinker|ComputeLimit|ComputeBulkActions)/locations/[^/]+|Microsoft\.Features/featureProviders/[^/]+|Microsoft\.MarketplaceOrdering/offerTypes/[^/]+/publishers/[^/]+/offers/[^/]+/plans/[^/]+|Microsoft\.Advisor/recommendations/[^/]+|Microsoft\.Addons/supportProviders/[^/]+|Microsoft\.Capacity/resourceProviders/[^/]+/locations/[^/]+)$`)
 
 // fixedChildParents are such pairs below a resource: an IoT hub's built-in
 // endpoint, the Relay namespace of an app's hybrid connection, a labelled SQL

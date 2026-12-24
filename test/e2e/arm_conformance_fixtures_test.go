@@ -1284,7 +1284,9 @@ func init() {
 	relay := conformanceFixture{spec: func(*conformanceContext) map[string]any { return map[string]any{"serviceBusNamespace": "relay"} }}
 	f["web.azure.hfl.dev/SitesHybridConnectionNamespacesRelay"] = relay
 	f["web.azure.hfl.dev/SitesSlotsHybridConnectionNamespacesRelay"] = relay
-	f["addons.azure.hfl.dev/SupportPlanType"] = inPath(map[string]any{"providerName": "Canonical"})
+	f["addons.azure.hfl.dev/SupportPlanType"] = conformanceFixture{spec: func(*conformanceContext) map[string]any {
+		return map[string]any{"azureName": "Standard", "operatorSpec": map[string]any{"providerName": "Canonical"}}
+	}}
 	for k, v := range f {
 		conformanceFixtures[k] = v
 	}
