@@ -1,0 +1,42 @@
+# Azure Arc-enabled Kubernetes (Microsoft.Kubernetes, 2026-05-01, the newest
+# stable version): the resource a cluster outside Azure is managed through. Azure Service
+# Operator has none of it (docs/plan.md f114). 
+# Owned by a resource group. The agent in the cluster holds the private
+# key of agentPublicKeyCertificate; making this resource installs no agent.
+typeFilters:
+  - action: include
+    group: kubernetes
+    version: v20260501
+    because: the newest stable version
+  - action: prune
+    group: kubernetes
+    because: every other version is left alone
+typeTransformers:
+  - group: kubernetes
+    version: v20260501
+    name: ConnectedClusterProperties
+    property: ProvisioningState
+    remove: true
+    because: Azure makes it; its file does not mark it read-only
+  - group: kubernetes
+    version: v20260501
+    name: ArcAgentryConfigurations_STATUS
+    property: ProtectedSettings
+    remove: true
+    because: a credential; not shown in the status
+groupModelConfiguration:
+  2026-05-01:
+    ConnectedCluster:
+      $exportAs: ConnectedCluster
+      $supportedFrom: v0.1.0
+    AadProfile:
+      AdminGroupObjectIDs:
+        $referenceType: simple # group object IDs in Microsoft Entra
+      TenantID:
+        $referenceType: simple # a Microsoft Entra tenant ID
+    ArcAgentryConfigurations:
+      ProtectedSettings:
+        $importSecretMode: required # the settings of a feature that are credentials
+    ConnectedClusterProperties:
+      PrivateLinkScopeResourceId:
+        $referenceType: arm # the Azure Arc private link scope (Microsoft.HybridCompute's)
