@@ -1,0 +1,79 @@
+# Azure Digital Twins (Microsoft.DigitalTwins, 2023-01-31, the newest stable
+# version): instances, their endpoints (Event Hubs, Event Grid, Service Bus),
+# time series database connections (Azure Data Explorer) and private endpoint
+# connections. Azure Service Operator has none of it (docs/plan.md f106,
+# docs/coverage/foundation.md row t21p). Owned by a resource group and our
+# DigitalTwinsInstance.
+#
+# An endpoint's connection strings and keys come from Secrets. Azure returns
+# them obfuscated; they are left out of the status all the same.
+typeFilters:
+  - action: include
+    group: digitaltwins
+    version: v20230131
+    because: the newest stable version
+  - action: prune
+    group: digitaltwins
+    because: every other version is left alone
+typeTransformers:
+  - group: digitaltwins
+    version: v20230131
+    name: ServiceBus_STATUS
+    property: DeadLetterSecret;PrimaryConnectionString;SecondaryConnectionString
+    remove: true
+    because: credentials; not shown in the status
+  - group: digitaltwins
+    version: v20230131
+    name: EventHub_STATUS
+    property: DeadLetterSecret;ConnectionStringPrimaryKey;ConnectionStringSecondaryKey
+    remove: true
+    because: credentials; not shown in the status
+  - group: digitaltwins
+    version: v20230131
+    name: EventGrid_STATUS
+    property: DeadLetterSecret;AccessKey1;AccessKey2
+    remove: true
+    because: credentials; not shown in the status
+groupModelConfiguration:
+  2023-01-31:
+    DigitalTwinsInstance:
+      $exportAs: DigitalTwinsInstance
+      $supportedFrom: v0.1.0
+    DigitalTwinsInstances_Endpoint:
+      $exportAs: DigitalTwinsInstancesEndpoint
+      $supportedFrom: v0.1.0
+    DigitalTwinsInstances_PrivateEndpointConnection:
+      $exportAs: DigitalTwinsInstancesPrivateEndpointConnection
+      $supportedFrom: v0.1.0
+    DigitalTwinsInstances_TimeSeriesDatabaseConnection:
+      $exportAs: DigitalTwinsInstancesTimeSeriesDatabaseConnection
+      $supportedFrom: v0.1.0
+    ServiceBus:
+      DeadLetterSecret:
+        $importSecretMode: required
+      PrimaryConnectionString:
+        $importSecretMode: required
+      SecondaryConnectionString:
+        $importSecretMode: required
+    EventHub:
+      DeadLetterSecret:
+        $importSecretMode: required
+      ConnectionStringPrimaryKey:
+        $importSecretMode: required
+      ConnectionStringSecondaryKey:
+        $importSecretMode: required
+    EventGrid:
+      DeadLetterSecret:
+        $importSecretMode: required
+      AccessKey1:
+        $importSecretMode: required
+      AccessKey2:
+        $importSecretMode: required
+    AzureDataExplorerConnectionProperties:
+      AdxResourceId:
+        $referenceType: arm # the Data Explorer cluster
+      EventHubNamespaceResourceId:
+        $referenceType: arm # the Event Hubs namespace
+    ManagedIdentityReference:
+      UserAssignedIdentity:
+        $referenceType: arm # the user-assigned identity

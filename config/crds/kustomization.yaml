@@ -3,6 +3,7 @@ apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 resources:
 - alertsmanagement.azure.hfl.dev_actionrules.yaml
+- analysisservices.azure.hfl.dev_servers.yaml
 - apimanagement.azure.hfl.dev_apioperationpolicies.yaml
 - apimanagement.azure.hfl.dev_apioperations.yaml
 - apimanagement.azure.hfl.dev_apioperationtags.yaml
@@ -83,6 +84,8 @@ resources:
 - app.azure.hfl.dev_sandboxgroupsvnetconnections.yaml
 - app.azure.hfl.dev_sessionpools.yaml
 - appconfiguration.azure.hfl.dev_configurationstoresprivateendpointconnections.yaml
+- attestation.azure.hfl.dev_attestationproviders.yaml
+- attestation.azure.hfl.dev_attestationprovidersprivateendpointconnections.yaml
 - authorization.azure.hfl.dev_accessreviewhistorydefinitions.yaml
 - authorization.azure.hfl.dev_accessreviewscheduledefinitions.yaml
 - authorization.azure.hfl.dev_accessreviewschedulesettings.yaml
@@ -127,6 +130,8 @@ resources:
 - chaos.azure.hfl.dev_experiments.yaml
 - chaos.azure.hfl.dev_targets.yaml
 - chaos.azure.hfl.dev_targetscapabilities.yaml
+- codesigning.azure.hfl.dev_codesigningaccounts.yaml
+- codesigning.azure.hfl.dev_codesigningaccountscertificateprofiles.yaml
 - cognitiveservices.azure.hfl.dev_accountscapabilityhosts.yaml
 - cognitiveservices.azure.hfl.dev_accountscommitmentplans.yaml
 - cognitiveservices.azure.hfl.dev_accountsconnections.yaml
@@ -169,6 +174,7 @@ resources:
 - compute.azure.hfl.dev_virtualmachinescalesetsvirtualmachinesruncommands.yaml
 - compute.azure.hfl.dev_virtualmachinesdiagnosticruncommands.yaml
 - compute.azure.hfl.dev_virtualmachinesruncommands.yaml
+- confidentialledger.azure.hfl.dev_ledgers.yaml
 - consumption.azure.hfl.dev_budgets.yaml
 - containerinstance.azure.hfl.dev_containergroupprofiles.yaml
 - containerinstance.azure.hfl.dev_ngroups.yaml
@@ -327,6 +333,10 @@ resources:
 - devtestlab.azure.hfl.dev_labsvirtualmachinesschedules.yaml
 - devtestlab.azure.hfl.dev_labsvirtualnetworks.yaml
 - devtestlab.azure.hfl.dev_schedules.yaml
+- digitaltwins.azure.hfl.dev_digitaltwinsinstances.yaml
+- digitaltwins.azure.hfl.dev_digitaltwinsinstancesendpoints.yaml
+- digitaltwins.azure.hfl.dev_digitaltwinsinstancesprivateendpointconnections.yaml
+- digitaltwins.azure.hfl.dev_digitaltwinsinstancestimeseriesdatabaseconnections.yaml
 - documentdb.azure.hfl.dev_databaseaccountscassandrakeyspaces.yaml
 - documentdb.azure.hfl.dev_databaseaccountscassandrakeyspacestables.yaml
 - documentdb.azure.hfl.dev_databaseaccountscassandrakeyspacestablesthroughputsettings.yaml
@@ -354,6 +364,11 @@ resources:
 - documentdb.azure.hfl.dev_fleetsfleetspacesfleetspaceaccounts.yaml
 - documentdb.azure.hfl.dev_mongoclustersprivateendpointconnections.yaml
 - documentdb.azure.hfl.dev_mongoclustersusers.yaml
+- elasticsan.azure.hfl.dev_elasticsans.yaml
+- elasticsan.azure.hfl.dev_elasticsansprivateendpointconnections.yaml
+- elasticsan.azure.hfl.dev_elasticsansvolumegroups.yaml
+- elasticsan.azure.hfl.dev_elasticsansvolumegroupssnapshots.yaml
+- elasticsan.azure.hfl.dev_elasticsansvolumegroupsvolumes.yaml
 - entra.azure.hfl.dev_directoryroleassignments.yaml
 - eventgrid.azure.hfl.dev_namespacescacertificates.yaml
 - eventgrid.azure.hfl.dev_namespacesclientgroups.yaml

@@ -1,0 +1,45 @@
+# Azure Elastic SAN (Microsoft.ElasticSan, 2025-09-01, the newest stable
+# version): SANs, their volume groups, volumes and snapshots, and private
+# endpoint connections. Azure Service Operator has none of it (docs/plan.md
+# f106, docs/coverage/foundation.md row t21p). Owned by a resource group and
+# our ElasticSan and ElasticSansVolumegroup.
+typeFilters:
+  - action: include
+    group: elasticsan
+    version: v20250901
+    because: the newest stable version
+  - action: prune
+    group: elasticsan
+    because: every other version is left alone
+groupModelConfiguration:
+  2025-09-01:
+    ElasticSan:
+      $exportAs: ElasticSan
+      $supportedFrom: v0.1.0
+    ElasticSans_PrivateEndpointConnection:
+      $exportAs: ElasticSansPrivateEndpointConnection
+      $supportedFrom: v0.1.0
+    ElasticSans_Volumegroup:
+      $exportAs: ElasticSansVolumegroup
+      $supportedFrom: v0.1.0
+    ElasticSans_Volumegroups_Snapshot:
+      $exportAs: ElasticSansVolumegroupsSnapshot
+      $supportedFrom: v0.1.0
+    ElasticSans_Volumegroups_Volume:
+      $exportAs: ElasticSansVolumegroupsVolume
+      $supportedFrom: v0.1.0
+    EncryptionIdentity:
+      UserAssignedIdentity:
+        $referenceType: arm # the identity that reads the key
+    SnapshotCreationData:
+      SourceId:
+        $referenceType: arm # the volume the snapshot is of
+    SourceCreationData:
+      SourceId:
+        $referenceType: arm # the volume, disk or snapshot the volume is made from
+    VirtualNetworkRule:
+      Id:
+        $referenceType: arm # the subnet let in
+    ManagedByInfo:
+      ResourceId:
+        $referenceType: simple # set by Azure's own services only

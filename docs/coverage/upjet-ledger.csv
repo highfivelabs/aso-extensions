@@ -1,5 +1,6 @@
 kind,arm_type,tested_here,upjet_terraform,upjet_tested,refs_reference,refs_owner,refs_string,refs_kept,refs_other,upjet_hand_examples,upjet_examples_on_fake,upjet_id_check
 alertsmanagement.azure.hfl.dev/ActionRule,Microsoft.AlertsManagement/actionRules,conformance,,no Upjet resource,,,,,,,,
+analysisservices.azure.hfl.dev/Server,Microsoft.AnalysisServices/servers,conformance,azurerm_analysis_services_server,true,0,1,0,0,0,1,0,n/a (provider)
 apimanagement.azure.hfl.dev/ApiOperation,Microsoft.ApiManagement/service/apis/operations,conformance,azurerm_api_management_api_operation,true,0,3,0,0,0,1,1,agrees
 apimanagement.azure.hfl.dev/ApiOperationPolicy,Microsoft.ApiManagement/service/apis/operations/policies,conformance,,no Upjet resource,,,,,,,,
 apimanagement.azure.hfl.dev/ApiOperationTag,Microsoft.ApiManagement/service/apis/operations/tags,conformance,azurerm_api_management_api_operation_tag,true,0,1,0,0,0,1,0,n/a (no provider path)
@@ -80,6 +81,8 @@ app.azure.hfl.dev/SandboxGroup,Microsoft.App/sandboxGroups,conformance,,no Upjet
 app.azure.hfl.dev/SandboxGroupsVnetConnection,Microsoft.App/sandboxGroups/vnetConnections,conformance,,no Upjet resource,,,,,,,,
 app.azure.hfl.dev/SessionPool,Microsoft.App/sessionPools,conformance,,no Upjet resource,,,,,,,,
 appconfiguration.azure.hfl.dev/ConfigurationStoresPrivateEndpointConnection,Microsoft.AppConfiguration/configurationStores/privateEndpointConnections,conformance,,no Upjet resource,,,,,,,,
+attestation.azure.hfl.dev/AttestationProvider,Microsoft.Attestation/attestationProviders,conformance,azurerm_attestation_provider,true,0,1,0,0,0,1,0,agrees
+attestation.azure.hfl.dev/AttestationProvidersPrivateEndpointConnection,Microsoft.Attestation/attestationProviders/privateEndpointConnections,conformance,,no Upjet resource,,,,,,,,
 authorization.azure.hfl.dev/AccessReviewHistoryDefinition,Microsoft.Authorization/accessReviewHistoryDefinitions,conformance,,no Upjet resource,,,,,,,,
 authorization.azure.hfl.dev/AccessReviewScheduleDefinition,Microsoft.Authorization/accessReviewScheduleDefinitions,conformance,,no Upjet resource,,,,,,,,
 authorization.azure.hfl.dev/AccessReviewScheduleSetting,Microsoft.Authorization/accessReviewScheduleSettings,conformance,,no Upjet resource,,,,,,,,
@@ -124,6 +127,8 @@ cdn.azure.hfl.dev/CdnWebApplicationFirewallPolicy,Microsoft.Cdn/cdnWebApplicatio
 chaos.azure.hfl.dev/Experiment,Microsoft.Chaos/experiments,conformance,,no Upjet resource,,,,,,,,
 chaos.azure.hfl.dev/Target,Microsoft.Chaos/targets,conformance,,no Upjet resource,,,,,,,,
 chaos.azure.hfl.dev/TargetsCapability,Microsoft.Chaos/targets/capabilities,conformance,,no Upjet resource,,,,,,,,
+codesigning.azure.hfl.dev/CodeSigningAccount,Microsoft.CodeSigning/codeSigningAccounts,conformance,azurerm_trusted_signing_account,false,0,0,0,0,0,0,0,agrees
+codesigning.azure.hfl.dev/CodeSigningAccountsCertificateProfile,Microsoft.CodeSigning/codeSigningAccounts/certificateProfiles,conformance,,no Upjet resource,,,,,,,,
 cognitiveservices.azure.hfl.dev/AccountsCapabilityHost,Microsoft.CognitiveServices/accounts/capabilityHosts,conformance,,no Upjet resource,,,,,,,,
 cognitiveservices.azure.hfl.dev/AccountsCommitmentPlan,Microsoft.CognitiveServices/accounts/commitmentPlans,conformance,,no Upjet resource,,,,,,,,
 cognitiveservices.azure.hfl.dev/AccountsConnection,Microsoft.CognitiveServices/accounts/connections,conformance,azurerm_cognitive_account_connection_account_key;azurerm_cognitive_account_connection_account_managed_identity;azurerm_cognitive_account_connection_api_key;azurerm_cognitive_account_connection_custom_keys;azurerm_cognitive_account_connection_entra_id,true,0,8,0,0,2,5,0,n/a (no provider path)
@@ -166,6 +171,7 @@ compute.azure.hfl.dev/VirtualMachineScaleSetsVirtualMachinesDiagnosticRunCommand
 compute.azure.hfl.dev/VirtualMachineScaleSetsVirtualMachinesRunCommand,Microsoft.Compute/virtualMachineScaleSets/virtualMachines/runCommands,conformance,,no Upjet resource,,,,,,,,
 compute.azure.hfl.dev/VirtualMachinesDiagnosticRunCommand,Microsoft.Compute/virtualMachines/diagnosticRunCommands,conformance,,no Upjet resource,,,,,,,,
 compute.azure.hfl.dev/VirtualMachinesRunCommand,Microsoft.Compute/virtualMachines/runCommands,conformance,azurerm_virtual_machine_run_command,true,0,1,0,0,3,1,1,n/a (no provider path)
+confidentialledger.azure.hfl.dev/Ledger,Microsoft.ConfidentialLedger/ledgers,conformance,azurerm_confidential_ledger,true,0,1,0,0,0,1,0,agrees
 consumption.azure.hfl.dev/Budget,Microsoft.Consumption/budgets,conformance,azurerm_consumption_budget_management_group;azurerm_consumption_budget_resource_group;azurerm_consumption_budget_subscription,true,2,4,0,0,1,3,3,agrees
 containerinstance.azure.hfl.dev/ContainerGroupProfile,Microsoft.ContainerInstance/containerGroupProfiles,conformance,,no Upjet resource,,,,,,,,
 containerinstance.azure.hfl.dev/NGroup,Microsoft.ContainerInstance/ngroups,conformance,,no Upjet resource,,,,,,,,
@@ -323,6 +329,10 @@ devtestlab.azure.hfl.dev/LabsVirtualMachine,Microsoft.DevTestLab/labs/virtualmac
 devtestlab.azure.hfl.dev/LabsVirtualNetwork,Microsoft.DevTestLab/labs/virtualnetworks,conformance,,no Upjet resource,,,,,,,,
 devtestlab.azure.hfl.dev/LabsVirtualmachinesSchedule,Microsoft.DevTestLab/labs/virtualmachines/schedules,conformance,,no Upjet resource,,,,,,,,
 devtestlab.azure.hfl.dev/Schedule,Microsoft.DevTestLab/schedules,conformance,,no Upjet resource,,,,,,,,
+digitaltwins.azure.hfl.dev/DigitalTwinsInstance,Microsoft.DigitalTwins/digitalTwinsInstances,conformance,azurerm_digital_twins_instance,true,0,1,0,0,0,1,0,agrees
+digitaltwins.azure.hfl.dev/DigitalTwinsInstancesEndpoint,Microsoft.DigitalTwins/digitalTwinsInstances/endpoints,conformance,,no Upjet resource,,,,,,,,
+digitaltwins.azure.hfl.dev/DigitalTwinsInstancesPrivateEndpointConnection,Microsoft.DigitalTwins/digitalTwinsInstances/privateEndpointConnections,conformance,,no Upjet resource,,,,,,,,
+digitaltwins.azure.hfl.dev/DigitalTwinsInstancesTimeSeriesDatabaseConnection,Microsoft.DigitalTwins/digitalTwinsInstances/timeSeriesDatabaseConnections,conformance,,no Upjet resource,,,,,,,,
 documentdb.azure.hfl.dev/DatabaseAccountsCassandraKeyspace,Microsoft.DocumentDB/databaseAccounts/cassandraKeyspaces,conformance,,no Upjet resource,,,,,,,,
 documentdb.azure.hfl.dev/DatabaseAccountsCassandraKeyspacesTable,Microsoft.DocumentDB/databaseAccounts/cassandraKeyspaces/tables,conformance,,no Upjet resource,,,,,,,,
 documentdb.azure.hfl.dev/DatabaseAccountsCassandraKeyspacesTablesThroughputSetting,Microsoft.DocumentDB/databaseAccounts/cassandraKeyspaces/tables/throughputSettings,conformance,,no Upjet resource,,,,,,,,
@@ -350,6 +360,11 @@ documentdb.azure.hfl.dev/FleetsFleetspace,Microsoft.DocumentDB/fleets/fleetspace
 documentdb.azure.hfl.dev/FleetsFleetspacesFleetspaceAccount,Microsoft.DocumentDB/fleets/fleetspaces/fleetspaceAccounts,conformance,,no Upjet resource,,,,,,,,
 documentdb.azure.hfl.dev/MongoClustersPrivateEndpointConnection,Microsoft.DocumentDB/mongoClusters/privateEndpointConnections,conformance,,no Upjet resource,,,,,,,,
 documentdb.azure.hfl.dev/MongoClustersUser,Microsoft.DocumentDB/mongoClusters/users,conformance,,no Upjet resource,,,,,,,,
+elasticsan.azure.hfl.dev/ElasticSan,Microsoft.ElasticSan/elasticSans,conformance,,no Upjet resource,,,,,,,,
+elasticsan.azure.hfl.dev/ElasticSansPrivateEndpointConnection,Microsoft.ElasticSan/elasticSans/privateEndpointConnections,conformance,,no Upjet resource,,,,,,,,
+elasticsan.azure.hfl.dev/ElasticSansVolumegroup,Microsoft.ElasticSan/elasticSans/volumegroups,conformance,,no Upjet resource,,,,,,,,
+elasticsan.azure.hfl.dev/ElasticSansVolumegroupsSnapshot,Microsoft.ElasticSan/elasticSans/volumegroups/snapshots,conformance,,no Upjet resource,,,,,,,,
+elasticsan.azure.hfl.dev/ElasticSansVolumegroupsVolume,Microsoft.ElasticSan/elasticSans/volumegroups/volumes,conformance,,no Upjet resource,,,,,,,,
 eventgrid.azure.hfl.dev/NamespacesCaCertificate,Microsoft.EventGrid/namespaces/caCertificates,conformance,,no Upjet resource,,,,,,,,
 eventgrid.azure.hfl.dev/NamespacesClient,Microsoft.EventGrid/namespaces/clients,conformance,,no Upjet resource,,,,,,,,
 eventgrid.azure.hfl.dev/NamespacesClientGroup,Microsoft.EventGrid/namespaces/clientGroups,conformance,,no Upjet resource,,,,,,,,

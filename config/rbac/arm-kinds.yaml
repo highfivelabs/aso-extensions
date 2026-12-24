@@ -7,17 +7,21 @@ metadata:
 rules:
 - apiGroups:
   - alertsmanagement.azure.hfl.dev
+  - analysisservices.azure.hfl.dev
   - apimanagement.azure.hfl.dev
   - app.azure.hfl.dev
   - appconfiguration.azure.hfl.dev
+  - attestation.azure.hfl.dev
   - authorization.azure.hfl.dev
   - automation.azure.hfl.dev
   - batch.azure.hfl.dev
   - cache.azure.hfl.dev
   - cdn.azure.hfl.dev
   - chaos.azure.hfl.dev
+  - codesigning.azure.hfl.dev
   - cognitiveservices.azure.hfl.dev
   - compute.azure.hfl.dev
+  - confidentialledger.azure.hfl.dev
   - consumption.azure.hfl.dev
   - containerinstance.azure.hfl.dev
   - containerregistry.azure.hfl.dev
@@ -33,7 +37,9 @@ rules:
   - devcenter.azure.hfl.dev
   - devices.azure.hfl.dev
   - devtestlab.azure.hfl.dev
+  - digitaltwins.azure.hfl.dev
   - documentdb.azure.hfl.dev
+  - elasticsan.azure.hfl.dev
   - eventgrid.azure.hfl.dev
   - eventhub.azure.hfl.dev
   - hardwaresecuritymodules.azure.hfl.dev
@@ -74,17 +80,21 @@ rules:
   verbs: ["get", "list", "watch", "create", "update", "patch", "delete"]
 - apiGroups:
   - alertsmanagement.azure.hfl.dev
+  - analysisservices.azure.hfl.dev
   - apimanagement.azure.hfl.dev
   - app.azure.hfl.dev
   - appconfiguration.azure.hfl.dev
+  - attestation.azure.hfl.dev
   - authorization.azure.hfl.dev
   - automation.azure.hfl.dev
   - batch.azure.hfl.dev
   - cache.azure.hfl.dev
   - cdn.azure.hfl.dev
   - chaos.azure.hfl.dev
+  - codesigning.azure.hfl.dev
   - cognitiveservices.azure.hfl.dev
   - compute.azure.hfl.dev
+  - confidentialledger.azure.hfl.dev
   - consumption.azure.hfl.dev
   - containerinstance.azure.hfl.dev
   - containerregistry.azure.hfl.dev
@@ -100,7 +110,9 @@ rules:
   - devcenter.azure.hfl.dev
   - devices.azure.hfl.dev
   - devtestlab.azure.hfl.dev
+  - digitaltwins.azure.hfl.dev
   - documentdb.azure.hfl.dev
+  - elasticsan.azure.hfl.dev
   - eventgrid.azure.hfl.dev
   - eventhub.azure.hfl.dev
   - hardwaresecuritymodules.azure.hfl.dev

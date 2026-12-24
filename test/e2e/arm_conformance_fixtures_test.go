@@ -1032,6 +1032,13 @@ func init() {
 			}}}}},
 		}
 	}}
+	// A Digital Twins endpoint is one of three kinds of destination, so the
+	// smallest spec has none; this is an event hub reached by identity (f106).
+	f["digitaltwins.azure.hfl.dev/DigitalTwinsInstancesEndpoint"] = conformanceFixture{spec: func(c *conformanceContext) map[string]any {
+		return map[string]any{"properties": map[string]any{"eventHub": map[string]any{
+			"endpointType": "EventHub", "authenticationType": "IdentityBased",
+			"endpointUri": "sb://events.servicebus.windows.net", "entityPath": "twins"}}}
+	}}
 	for k, v := range f {
 		conformanceFixtures[k] = v
 	}

@@ -1,0 +1,23 @@
+# Trusted Signing (Microsoft.CodeSigning, 2025-10-13, the newest stable
+# version): accounts and their certificate profiles. Azure Service Operator
+# has none of it (docs/plan.md f106, docs/coverage/foundation.md row t21p).
+# Owned by a resource group and our CodeSigningAccount.
+typeFilters:
+  - action: include
+    group: codesigning
+    version: v20251013
+    because: the newest stable version
+  - action: prune
+    group: codesigning
+    because: every other version is left alone
+groupModelConfiguration:
+  2025-10-13:
+    CodeSigningAccount:
+      $exportAs: CodeSigningAccount
+      $supportedFrom: v0.1.0
+    CodeSigningAccounts_CertificateProfile:
+      $exportAs: CodeSigningAccountsCertificateProfile
+      $supportedFrom: v0.1.0
+    CertificateProfileProperties:
+      IdentityValidationId:
+        $referenceType: simple # an identity validation made in the portal, a GUID

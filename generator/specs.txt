@@ -75,3 +75,9 @@ specification/sqlvirtualmachine
 specification/storagesync
 specification/chaos
 specification/healthcareapis
+specification/analysisservices
+specification/attestation
+specification/codesigning
+specification/confidentialledger
+specification/digitaltwins
+specification/elasticsan
