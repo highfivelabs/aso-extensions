@@ -170,14 +170,15 @@ run_groups() {
     task check:static
     task build
   fi
+  # hack/coverage is a module of its own: go can't test it beside the
+  # root module's packages, and share can't list it.
+  local cov=" ./hack/coverage/... "
+  if [[ " $units " == *"$cov"* ]]; then
+    units=" $units "
+    units="$(echo "${units//"$cov"/ }" | xargs)"
+    if first; then task test:pkgs PKGS=./hack/coverage/...; fi
+  fi
   if sharded; then
-    # hack/coverage is a module of its own, which share can't list: shard 1.
-    local cov=" ./hack/coverage/... "
-    if [[ " $units " == *"$cov"* ]]; then
-      units=" $units "
-      units="$(echo "${units//"$cov"/ }" | xargs)"
-      if first; then task test:pkgs PKGS=./hack/coverage/...; fi
-    fi
     # shellcheck disable=SC2086
     if [[ -n "$units" ]]; then units="$(share $units | xargs)"; fi
     if ! last; then tests=""; fi

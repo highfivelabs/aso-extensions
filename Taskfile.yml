@@ -285,7 +285,7 @@ tasks:
     cmds:
       - |
         case "{{.MODE}}" in
-          full) hack/ci/select.sh full ;;
+          full) if [ "${KRM_SHARDS:-1}" = 1 ]; then "{{.TASK_EXE}}" check; else hack/ci/select.sh full; fi ;;
           groups) hack/ci/select.sh run {{.GROUPS}} ;;
           none) echo "ci:check: docs only, nothing to run" ;;
           *) echo "ci:check: MODE is full, groups or none, not '{{.MODE}}'"; exit 2 ;;
