@@ -1,0 +1,71 @@
+# AKS on Azure Local (Microsoft.HybridContainerService, 2024-01-01, the newest
+# stable version): Kubernetes clusters on Azure Local or VMware, their agent
+# pools and networks. Azure Service
+# Operator has none of it (docs/plan.md f119). 
+# A ProvisionedClusterInstance is an extension resource of a connected cluster
+# (our ConnectedCluster) and owns its agent pools; a VirtualNetwork is owned by
+# a resource group.
+#
+# Not here: kubernetesVersions and skus, whose PUT refreshes a list.
+typeFilters:
+  - action: include
+    group: hybridcontainerservice
+    version: v20240101
+    because: the newest stable version
+  - action: prune
+    group: hybridcontainerservice
+    because: every other version is left alone
+typeTransformers:
+  - group: hybridcontainerservice
+    version: v20240101
+    name: ProvisionedClusterProperties
+    property: ProvisioningState
+    remove: true
+    because: set by Azure; should be marked readOnly
+  - group: hybridcontainerservice
+    version: v20240101
+    name: AgentPoolProperties
+    property: ProvisioningState
+    remove: true
+    because: set by Azure; should be marked readOnly
+  - group: hybridcontainerservice
+    version: v20240101
+    name: AgentPoolProperties
+    property: Status
+    remove: true
+    because: set by Azure; should be marked readOnly
+  - group: hybridcontainerservice
+    version: v20240101
+    name: ProvisionedClusterInstances_HybridIdentityMetadatum_Spec
+    property: SystemData
+    remove: true
+    because: set by Azure; should be marked readOnly
+  - group: hybridcontainerservice
+    version: v20240101
+    name: HybridIdentityMetadataProperties
+    property: ProvisioningState
+    remove: true
+    because: set by Azure; should be marked readOnly
+groupModelConfiguration:
+  2024-01-01:
+    ProvisionedClusterInstance:
+      $exportAs: ProvisionedClusterInstance
+      $supportedFrom: v0.1.0
+    ProvisionedClusterInstances_AgentPool:
+      $exportAs: ProvisionedClusterInstancesAgentPool
+      $supportedFrom: v0.1.0
+    ProvisionedClusterInstances_HybridIdentityMetadatum: # the generator singularizes metadata
+      $exportAs: ProvisionedClusterInstancesHybridIdentityMetadata
+      $supportedFrom: v0.1.0
+    VirtualNetwork:
+      $exportAs: VirtualNetwork
+      $supportedFrom: v0.1.0
+    ExtendedLocation:
+      Name:
+        $referenceType: arm # the custom location (our CustomLocation)
+    VirtualNetwork_ExtendedLocation_Spec:
+      Name:
+        $referenceType: arm # the custom location (our CustomLocation)
+    LinuxProfileProperties_Ssh_PublicKeys:
+      KeyData:
+        $importSecretMode: never # a public key

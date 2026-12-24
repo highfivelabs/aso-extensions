@@ -1,0 +1,153 @@
+# Azure Local virtual machines (Microsoft.AzureStackHCI's StackHCIVM
+# specification, 2024-01-01, the newest stable version): images, disks,
+# storage paths, networks, and virtual machine instances with their guest
+# agents. Azure Service
+# Operator has none of it (docs/plan.md f119). A group of its
+# own: the types it shares by name with azurestackhci.yaml differ. Owned by a
+# resource group; an instance is an extension resource of an Azure Arc machine
+# (our hybridcompute Machine) and owns its guest agent.
+typeFilters:
+  - action: include
+    group: azurestackhcivm
+    version: v20240101
+    because: the newest stable version
+  - action: prune
+    group: azurestackhcivm
+    because: every other version is left alone
+typeTransformers:
+  - group: azurestackhcivm
+    version: v20240101
+    name: GalleryImageProperties
+    property: Status
+    remove: true
+    because: set by Azure; should be marked readOnly
+  - group: azurestackhcivm
+    version: v20240101
+    name: LogicalNetworkProperties
+    property: Status
+    remove: true
+    because: set by Azure; should be marked readOnly
+  - group: azurestackhcivm
+    version: v20240101
+    name: MarketplaceGalleryImageProperties
+    property: Status
+    remove: true
+    because: set by Azure; should be marked readOnly
+  - group: azurestackhcivm
+    version: v20240101
+    name: NetworkInterfaceProperties
+    property: Status
+    remove: true
+    because: set by Azure; should be marked readOnly
+  - group: azurestackhcivm
+    version: v20240101
+    name: StorageContainerProperties
+    property: Status
+    remove: true
+    because: set by Azure; should be marked readOnly
+  - group: azurestackhcivm
+    version: v20240101
+    name: VirtualHardDiskProperties
+    property: Status
+    remove: true
+    because: set by Azure; should be marked readOnly
+  - group: azurestackhcivm
+    version: v20240101
+    name: VirtualMachineInstanceProperties
+    property: Status
+    remove: true
+    because: set by Azure; should be marked readOnly
+  - group: azurestackhcivm
+    version: v20240101
+    name: VirtualMachineInstanceProperties
+    property: GuestAgentInstallStatus
+    remove: true
+    because: set by Azure; should be marked readOnly
+  - group: azurestackhcivm
+    version: v20240101
+    name: GalleryImageProperties_STATUS
+    property: ImagePath
+    remove: true
+    because: may hold a SAS token
+  - group: azurestackhcivm
+    version: v20240101
+    name: HttpProxyConfiguration_STATUS
+    property: HttpProxy
+    remove: true
+    because: may hold the proxy's credentials
+  - group: azurestackhcivm
+    version: v20240101
+    name: HttpProxyConfiguration_STATUS
+    property: HttpsProxy
+    remove: true
+    because: may hold the proxy's credentials
+  - group: azurestackhcivm
+    version: v20240101
+    name: VirtualMachineInstances_GuestAgent_Spec
+    property: SystemData
+    remove: true
+    because: set by Azure; should be marked readOnly
+groupModelConfiguration:
+  2024-01-01:
+    GalleryImage:
+      $exportAs: GalleryImage
+      $supportedFrom: v0.1.0
+    LogicalNetwork:
+      $exportAs: LogicalNetwork
+      $supportedFrom: v0.1.0
+    MarketplaceGalleryImage:
+      $exportAs: MarketplaceGalleryImage
+      $supportedFrom: v0.1.0
+    NetworkInterface:
+      $exportAs: NetworkInterface
+      $supportedFrom: v0.1.0
+    StorageContainer:
+      $exportAs: StorageContainer
+      $supportedFrom: v0.1.0
+    VirtualHardDisk:
+      $exportAs: VirtualHardDisk
+      $supportedFrom: v0.1.0
+    VirtualMachineInstance:
+      $exportAs: VirtualMachineInstance
+      $supportedFrom: v0.1.0
+    VirtualMachineInstances_GuestAgent:
+      $exportAs: VirtualMachineInstancesGuestAgent
+      $supportedFrom: v0.1.0
+    ExtendedLocation:
+      Name:
+        $referenceType: arm # the custom location (our CustomLocation)
+    GalleryImageProperties:
+      ImagePath:
+        $importSecretMode: optional # a path or URL, or one with a SAS token from a Secret
+    GuestCredential:
+      Password:
+        $importSecretMode: required # the guest administrator's password
+    HttpProxyConfiguration:
+      HttpProxy:
+        $importSecretMode: optional # a proxy URL, or one with credentials from a Secret
+      HttpsProxy:
+        $importSecretMode: optional # the same
+    VirtualMachineInstanceProperties_OsProfile:
+      AdminPassword:
+        $importSecretMode: required # the administrator's password
+    IPConfiguration_Properties_Subnet:
+      Id:
+        $referenceType: arm # our LogicalNetwork
+    SubnetPropertiesFormat_IpConfigurationReferences:
+      ID:
+        $referenceType: arm # an IP configuration's ARM ID
+    VirtualMachineInstanceProperties_NetworkProfile_NetworkInterfaces:
+      Id:
+        $referenceType: arm # our NetworkInterface
+    VirtualMachineInstanceProperties_StorageProfile_DataDisks:
+      Id:
+        $referenceType: arm # our VirtualHardDisk
+    VirtualMachineInstanceProperties_StorageProfile_ImageReference:
+      Id:
+        $referenceType: arm # our GalleryImage or MarketplaceGalleryImage
+    VirtualMachineInstanceProperties_StorageProfile_OsDisk:
+      Id:
+        $referenceType: arm # our VirtualHardDisk
+    SshPublicKey:
+      KeyData:
+        $importSecretMode: never # a public key

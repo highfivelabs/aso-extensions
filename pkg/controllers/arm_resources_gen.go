@@ -65,6 +65,12 @@ import (
 	azurefleet_customizations "github.com/highfivelabs/aso-extensions/apis/arm/azurefleet/customizations"
 	azurefleet_v20260801 "github.com/highfivelabs/aso-extensions/apis/arm/azurefleet/v20260801"
 	azurefleet_v20260801s "github.com/highfivelabs/aso-extensions/apis/arm/azurefleet/v20260801/storage"
+	azurestackhci_customizations "github.com/highfivelabs/aso-extensions/apis/arm/azurestackhci/customizations"
+	azurestackhci_v20261001 "github.com/highfivelabs/aso-extensions/apis/arm/azurestackhci/v20261001"
+	azurestackhci_v20261001s "github.com/highfivelabs/aso-extensions/apis/arm/azurestackhci/v20261001/storage"
+	azurestackhcivm_customizations "github.com/highfivelabs/aso-extensions/apis/arm/azurestackhcivm/customizations"
+	azurestackhcivm_v20240101 "github.com/highfivelabs/aso-extensions/apis/arm/azurestackhcivm/v20240101"
+	azurestackhcivm_v20240101s "github.com/highfivelabs/aso-extensions/apis/arm/azurestackhcivm/v20240101/storage"
 	batch_customizations "github.com/highfivelabs/aso-extensions/apis/arm/batch/customizations"
 	batch_v20250601 "github.com/highfivelabs/aso-extensions/apis/arm/batch/v20250601"
 	batch_v20250601s "github.com/highfivelabs/aso-extensions/apis/arm/batch/v20250601/storage"
@@ -234,6 +240,9 @@ import (
 	hybridconnectivity_customizations "github.com/highfivelabs/aso-extensions/apis/arm/hybridconnectivity/customizations"
 	hybridconnectivity_v20270101 "github.com/highfivelabs/aso-extensions/apis/arm/hybridconnectivity/v20270101"
 	hybridconnectivity_v20270101s "github.com/highfivelabs/aso-extensions/apis/arm/hybridconnectivity/v20270101/storage"
+	hybridcontainerservice_customizations "github.com/highfivelabs/aso-extensions/apis/arm/hybridcontainerservice/customizations"
+	hybridcontainerservice_v20240101 "github.com/highfivelabs/aso-extensions/apis/arm/hybridcontainerservice/v20240101"
+	hybridcontainerservice_v20240101s "github.com/highfivelabs/aso-extensions/apis/arm/hybridcontainerservice/v20240101/storage"
 	insights_customizations "github.com/highfivelabs/aso-extensions/apis/arm/insights/customizations"
 	insights_v20160301 "github.com/highfivelabs/aso-extensions/apis/arm/insights/v20160301"
 	insights_v20160301s "github.com/highfivelabs/aso-extensions/apis/arm/insights/v20160301/storage"
@@ -1480,6 +1489,129 @@ func getKnownStorageTypes() []*registration.StorageType {
 						".spec.computeProfile.baseVirtualMachineProfile.osProfile.windowsConfiguration.additionalUnattendContent.content",
 					},
 					&azurefleet_v20260801.FleetList{}),
+			},
+		},
+	})
+	result = append(result, &registration.StorageType{Obj: new(azurestackhci_v20261001.Cluster)})
+	result = append(result, &registration.StorageType{Obj: new(azurestackhci_v20261001.ClustersArcSetting)})
+	result = append(result, &registration.StorageType{
+		Obj: new(azurestackhci_v20261001.ClustersArcSettingsExtension),
+		Indexes: []registration.Index{
+			{
+				Key:  ".spec.extensionParameters.protectedSettings",
+				Func: indexAzurestackhciClustersArcSettingsExtensionProtectedSettings,
+			},
+		},
+		Watches: []registration.Watch{
+			{
+				Type: &v1.Secret{},
+				MakeEventHandler: watchSecretsFactory(
+					[]string{
+						".spec.extensionParameters.protectedSettings",
+					},
+					&azurestackhci_v20261001.ClustersArcSettingsExtensionList{}),
+			},
+		},
+	})
+	result = append(result, &registration.StorageType{Obj: new(azurestackhci_v20261001.ClustersDeploymentSetting)})
+	result = append(result, &registration.StorageType{Obj: new(azurestackhci_v20261001.ClustersSecuritySetting)})
+	result = append(result, &registration.StorageType{Obj: new(azurestackhci_v20261001.EdgeDevice)})
+	result = append(result, &registration.StorageType{
+		Obj: new(azurestackhci_v20261001.EdgeMachine),
+		Indexes: []registration.Index{
+			{
+				Key:  ".spec.properties.siteDetails.deviceConfiguration.webProxy.connectionUriFromSecret",
+				Func: indexAzurestackhciEdgeMachineConnectionUriFromSecret,
+			},
+			{
+				Key:  ".spec.properties.ownershipVoucherDetails.ownershipVoucher",
+				Func: indexAzurestackhciEdgeMachineOwnershipVoucher,
+			},
+		},
+		Watches: []registration.Watch{
+			{
+				Type: &v1.Secret{},
+				MakeEventHandler: watchSecretsFactory(
+					[]string{
+						".spec.properties.ownershipVoucherDetails.ownershipVoucher",
+						".spec.properties.siteDetails.deviceConfiguration.webProxy.connectionUriFromSecret",
+					},
+					&azurestackhci_v20261001.EdgeMachineList{}),
+			},
+		},
+	})
+	result = append(result, &registration.StorageType{Obj: new(azurestackhci_v20261001.EdgeMachinesDeploymentSetting)})
+	result = append(result, &registration.StorageType{Obj: new(azurestackhci_v20261001.EdgeMachinesDisk)})
+	result = append(result, &registration.StorageType{Obj: new(azurestackhci_v20261001.EdgeMachinesSecuritySetting)})
+	result = append(result, &registration.StorageType{
+		Obj: new(azurestackhcivm_v20240101.GalleryImage),
+		Indexes: []registration.Index{
+			{
+				Key:  ".spec.imagePathFromSecret",
+				Func: indexAzurestackhcivmGalleryImageImagePathFromSecret,
+			},
+		},
+		Watches: []registration.Watch{
+			{
+				Type: &v1.Secret{},
+				MakeEventHandler: watchSecretsFactory(
+					[]string{
+						".spec.imagePathFromSecret",
+					},
+					&azurestackhcivm_v20240101.GalleryImageList{}),
+			},
+		},
+	})
+	result = append(result, &registration.StorageType{Obj: new(azurestackhcivm_v20240101.LogicalNetwork)})
+	result = append(result, &registration.StorageType{Obj: new(azurestackhcivm_v20240101.MarketplaceGalleryImage)})
+	result = append(result, &registration.StorageType{Obj: new(azurestackhcivm_v20240101.NetworkInterface)})
+	result = append(result, &registration.StorageType{Obj: new(azurestackhcivm_v20240101.StorageContainer)})
+	result = append(result, &registration.StorageType{Obj: new(azurestackhcivm_v20240101.VirtualHardDisk)})
+	result = append(result, &registration.StorageType{
+		Obj: new(azurestackhcivm_v20240101.VirtualMachineInstance),
+		Indexes: []registration.Index{
+			{
+				Key:  ".spec.osProfile.adminPassword",
+				Func: indexAzurestackhcivmVirtualMachineInstanceAdminPassword,
+			},
+			{
+				Key:  ".spec.httpProxyConfig.httpProxyFromSecret",
+				Func: indexAzurestackhcivmVirtualMachineInstanceHttpProxyFromSecret,
+			},
+			{
+				Key:  ".spec.httpProxyConfig.httpsProxyFromSecret",
+				Func: indexAzurestackhcivmVirtualMachineInstanceHttpsProxyFromSecret,
+			},
+		},
+		Watches: []registration.Watch{
+			{
+				Type: &v1.Secret{},
+				MakeEventHandler: watchSecretsFactory(
+					[]string{
+						".spec.httpProxyConfig.httpProxyFromSecret",
+						".spec.httpProxyConfig.httpsProxyFromSecret",
+						".spec.osProfile.adminPassword",
+					},
+					&azurestackhcivm_v20240101.VirtualMachineInstanceList{}),
+			},
+		},
+	})
+	result = append(result, &registration.StorageType{
+		Obj: new(azurestackhcivm_v20240101.VirtualMachineInstancesGuestAgent),
+		Indexes: []registration.Index{
+			{
+				Key:  ".spec.credentials.password",
+				Func: indexAzurestackhcivmVirtualMachineInstancesGuestAgentPassword,
+			},
+		},
+		Watches: []registration.Watch{
+			{
+				Type: &v1.Secret{},
+				MakeEventHandler: watchSecretsFactory(
+					[]string{
+						".spec.credentials.password",
+					},
+					&azurestackhcivm_v20240101.VirtualMachineInstancesGuestAgentList{}),
 			},
 		},
 	})
@@ -3735,6 +3867,10 @@ func getKnownStorageTypes() []*registration.StorageType {
 	result = append(result, &registration.StorageType{Obj: new(hybridconnectivity_v20270101.EndpointsServiceConfiguration)})
 	result = append(result, &registration.StorageType{Obj: new(hybridconnectivity_v20270101.PublicCloudConnector)})
 	result = append(result, &registration.StorageType{Obj: new(hybridconnectivity_v20270101.SolutionConfiguration)})
+	result = append(result, &registration.StorageType{Obj: new(hybridcontainerservice_v20240101.ProvisionedClusterInstance)})
+	result = append(result, &registration.StorageType{Obj: new(hybridcontainerservice_v20240101.ProvisionedClusterInstancesAgentPool)})
+	result = append(result, &registration.StorageType{Obj: new(hybridcontainerservice_v20240101.ProvisionedClusterInstancesHybridIdentityMetadata)})
+	result = append(result, &registration.StorageType{Obj: new(hybridcontainerservice_v20240101.VirtualNetwork)})
 	result = append(result, &registration.StorageType{Obj: new(insights_v20160301.LogProfile)})
 	result = append(result, &registration.StorageType{Obj: new(insights_v20180501p.ComponentsProactiveDetectionConfig)})
 	result = append(result, &registration.StorageType{Obj: new(insights_v20180601p.GuestDiagnosticSetting)})
@@ -6807,6 +6943,50 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(avs_v20260301s.PrivateCloudsWorkloadNetworksVmGroup)})
 	result = append(result, &registration.KnownType{Obj: new(azurefleet_v20260801.Fleet)})
 	result = append(result, &registration.KnownType{Obj: new(azurefleet_v20260801s.Fleet)})
+	result = append(
+		result,
+		&registration.KnownType{Obj: new(azurestackhci_v20261001.Cluster)},
+		&registration.KnownType{Obj: new(azurestackhci_v20261001.ClustersArcSetting)},
+		&registration.KnownType{Obj: new(azurestackhci_v20261001.ClustersArcSettingsExtension)},
+		&registration.KnownType{Obj: new(azurestackhci_v20261001.ClustersDeploymentSetting)},
+		&registration.KnownType{Obj: new(azurestackhci_v20261001.ClustersSecuritySetting)},
+		&registration.KnownType{Obj: new(azurestackhci_v20261001.EdgeDevice)},
+		&registration.KnownType{Obj: new(azurestackhci_v20261001.EdgeMachine)},
+		&registration.KnownType{Obj: new(azurestackhci_v20261001.EdgeMachinesDeploymentSetting)},
+		&registration.KnownType{Obj: new(azurestackhci_v20261001.EdgeMachinesDisk)},
+		&registration.KnownType{Obj: new(azurestackhci_v20261001.EdgeMachinesSecuritySetting)})
+	result = append(
+		result,
+		&registration.KnownType{Obj: new(azurestackhci_v20261001s.Cluster)},
+		&registration.KnownType{Obj: new(azurestackhci_v20261001s.ClustersArcSetting)},
+		&registration.KnownType{Obj: new(azurestackhci_v20261001s.ClustersArcSettingsExtension)},
+		&registration.KnownType{Obj: new(azurestackhci_v20261001s.ClustersDeploymentSetting)},
+		&registration.KnownType{Obj: new(azurestackhci_v20261001s.ClustersSecuritySetting)},
+		&registration.KnownType{Obj: new(azurestackhci_v20261001s.EdgeDevice)},
+		&registration.KnownType{Obj: new(azurestackhci_v20261001s.EdgeMachine)},
+		&registration.KnownType{Obj: new(azurestackhci_v20261001s.EdgeMachinesDeploymentSetting)},
+		&registration.KnownType{Obj: new(azurestackhci_v20261001s.EdgeMachinesDisk)},
+		&registration.KnownType{Obj: new(azurestackhci_v20261001s.EdgeMachinesSecuritySetting)})
+	result = append(
+		result,
+		&registration.KnownType{Obj: new(azurestackhcivm_v20240101.GalleryImage)},
+		&registration.KnownType{Obj: new(azurestackhcivm_v20240101.LogicalNetwork)},
+		&registration.KnownType{Obj: new(azurestackhcivm_v20240101.MarketplaceGalleryImage)},
+		&registration.KnownType{Obj: new(azurestackhcivm_v20240101.NetworkInterface)},
+		&registration.KnownType{Obj: new(azurestackhcivm_v20240101.StorageContainer)},
+		&registration.KnownType{Obj: new(azurestackhcivm_v20240101.VirtualHardDisk)},
+		&registration.KnownType{Obj: new(azurestackhcivm_v20240101.VirtualMachineInstance)},
+		&registration.KnownType{Obj: new(azurestackhcivm_v20240101.VirtualMachineInstancesGuestAgent)})
+	result = append(
+		result,
+		&registration.KnownType{Obj: new(azurestackhcivm_v20240101s.GalleryImage)},
+		&registration.KnownType{Obj: new(azurestackhcivm_v20240101s.LogicalNetwork)},
+		&registration.KnownType{Obj: new(azurestackhcivm_v20240101s.MarketplaceGalleryImage)},
+		&registration.KnownType{Obj: new(azurestackhcivm_v20240101s.NetworkInterface)},
+		&registration.KnownType{Obj: new(azurestackhcivm_v20240101s.StorageContainer)},
+		&registration.KnownType{Obj: new(azurestackhcivm_v20240101s.VirtualHardDisk)},
+		&registration.KnownType{Obj: new(azurestackhcivm_v20240101s.VirtualMachineInstance)},
+		&registration.KnownType{Obj: new(azurestackhcivm_v20240101s.VirtualMachineInstancesGuestAgent)})
 	result = append(result, &registration.KnownType{Obj: new(batch_v20250601.BatchAccountsApplication)}, &registration.KnownType{Obj: new(batch_v20250601.BatchAccountsPool)})
 	result = append(result, &registration.KnownType{Obj: new(batch_v20250601s.BatchAccountsApplication)}, &registration.KnownType{Obj: new(batch_v20250601s.BatchAccountsPool)})
 	result = append(result, &registration.KnownType{Obj: new(cache_v20241101.RedisPrivateEndpointConnection)})
@@ -7621,6 +7801,18 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(hybridconnectivity_v20270101s.EndpointsServiceConfiguration)},
 		&registration.KnownType{Obj: new(hybridconnectivity_v20270101s.PublicCloudConnector)},
 		&registration.KnownType{Obj: new(hybridconnectivity_v20270101s.SolutionConfiguration)})
+	result = append(
+		result,
+		&registration.KnownType{Obj: new(hybridcontainerservice_v20240101.ProvisionedClusterInstance)},
+		&registration.KnownType{Obj: new(hybridcontainerservice_v20240101.ProvisionedClusterInstancesAgentPool)},
+		&registration.KnownType{Obj: new(hybridcontainerservice_v20240101.ProvisionedClusterInstancesHybridIdentityMetadata)},
+		&registration.KnownType{Obj: new(hybridcontainerservice_v20240101.VirtualNetwork)})
+	result = append(
+		result,
+		&registration.KnownType{Obj: new(hybridcontainerservice_v20240101s.ProvisionedClusterInstance)},
+		&registration.KnownType{Obj: new(hybridcontainerservice_v20240101s.ProvisionedClusterInstancesAgentPool)},
+		&registration.KnownType{Obj: new(hybridcontainerservice_v20240101s.ProvisionedClusterInstancesHybridIdentityMetadata)},
+		&registration.KnownType{Obj: new(hybridcontainerservice_v20240101s.VirtualNetwork)})
 	result = append(result, &registration.KnownType{Obj: new(insights_v20160301.LogProfile)})
 	result = append(result, &registration.KnownType{Obj: new(insights_v20160301s.LogProfile)})
 	result = append(result, &registration.KnownType{Obj: new(insights_v20180501p.ComponentsProactiveDetectionConfig)})
@@ -8880,6 +9072,10 @@ func createScheme() *runtime.Scheme {
 	_ = avs_v20260301s.AddToScheme(scheme)
 	_ = azurefleet_v20260801.AddToScheme(scheme)
 	_ = azurefleet_v20260801s.AddToScheme(scheme)
+	_ = azurestackhci_v20261001.AddToScheme(scheme)
+	_ = azurestackhci_v20261001s.AddToScheme(scheme)
+	_ = azurestackhcivm_v20240101.AddToScheme(scheme)
+	_ = azurestackhcivm_v20240101s.AddToScheme(scheme)
 	_ = batch_v20250601.AddToScheme(scheme)
 	_ = batch_v20250601s.AddToScheme(scheme)
 	_ = cache_v20241101.AddToScheme(scheme)
@@ -9002,6 +9198,8 @@ func createScheme() *runtime.Scheme {
 	_ = hybridcompute_v20260901s.AddToScheme(scheme)
 	_ = hybridconnectivity_v20270101.AddToScheme(scheme)
 	_ = hybridconnectivity_v20270101s.AddToScheme(scheme)
+	_ = hybridcontainerservice_v20240101.AddToScheme(scheme)
+	_ = hybridcontainerservice_v20240101s.AddToScheme(scheme)
 	_ = insights_v20160301.AddToScheme(scheme)
 	_ = insights_v20160301s.AddToScheme(scheme)
 	_ = insights_v20180501p.AddToScheme(scheme)
@@ -9359,6 +9557,24 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &avs_customizations.PrivateCloudsWorkloadNetworksSegmentExtension{})
 	result = append(result, &avs_customizations.PrivateCloudsWorkloadNetworksVmGroupExtension{})
 	result = append(result, &azurefleet_customizations.FleetExtension{})
+	result = append(result, &azurestackhci_customizations.ClusterExtension{})
+	result = append(result, &azurestackhci_customizations.ClustersArcSettingExtension{})
+	result = append(result, &azurestackhci_customizations.ClustersArcSettingsExtensionExtension{})
+	result = append(result, &azurestackhci_customizations.ClustersDeploymentSettingExtension{})
+	result = append(result, &azurestackhci_customizations.ClustersSecuritySettingExtension{})
+	result = append(result, &azurestackhci_customizations.EdgeDeviceExtension{})
+	result = append(result, &azurestackhci_customizations.EdgeMachineExtension{})
+	result = append(result, &azurestackhci_customizations.EdgeMachinesDeploymentSettingExtension{})
+	result = append(result, &azurestackhci_customizations.EdgeMachinesDiskExtension{})
+	result = append(result, &azurestackhci_customizations.EdgeMachinesSecuritySettingExtension{})
+	result = append(result, &azurestackhcivm_customizations.GalleryImageExtension{})
+	result = append(result, &azurestackhcivm_customizations.LogicalNetworkExtension{})
+	result = append(result, &azurestackhcivm_customizations.MarketplaceGalleryImageExtension{})
+	result = append(result, &azurestackhcivm_customizations.NetworkInterfaceExtension{})
+	result = append(result, &azurestackhcivm_customizations.StorageContainerExtension{})
+	result = append(result, &azurestackhcivm_customizations.VirtualHardDiskExtension{})
+	result = append(result, &azurestackhcivm_customizations.VirtualMachineInstanceExtension{})
+	result = append(result, &azurestackhcivm_customizations.VirtualMachineInstancesGuestAgentExtension{})
 	result = append(result, &batch_customizations.BatchAccountsApplicationExtension{})
 	result = append(result, &batch_customizations.BatchAccountsPoolExtension{})
 	result = append(result, &cache_customizations.RedisEnterprisePrivateEndpointConnectionExtension{})
@@ -9700,6 +9916,10 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &hybridconnectivity_customizations.EndpointsServiceConfigurationExtension{})
 	result = append(result, &hybridconnectivity_customizations.PublicCloudConnectorExtension{})
 	result = append(result, &hybridconnectivity_customizations.SolutionConfigurationExtension{})
+	result = append(result, &hybridcontainerservice_customizations.ProvisionedClusterInstanceExtension{})
+	result = append(result, &hybridcontainerservice_customizations.ProvisionedClusterInstancesAgentPoolExtension{})
+	result = append(result, &hybridcontainerservice_customizations.ProvisionedClusterInstancesHybridIdentityMetadataExtension{})
+	result = append(result, &hybridcontainerservice_customizations.VirtualNetworkExtension{})
 	result = append(result, &insights_customizations.ComponentsLinkedStorageAccountExtension{})
 	result = append(result, &insights_customizations.ComponentsProactiveDetectionConfigExtension{})
 	result = append(result, &insights_customizations.GuestDiagnosticSettingExtension{})
@@ -11352,6 +11572,135 @@ func indexAzurefleetFleetVirtualMachineProfileOverrideProtectedSettings(rawObj c
 		}
 	}
 	return result
+}
+
+// indexAzurestackhciClustersArcSettingsExtensionProtectedSettings an index function for azurestackhci_v20261001.ClustersArcSettingsExtension .spec.extensionParameters.protectedSettings
+func indexAzurestackhciClustersArcSettingsExtensionProtectedSettings(rawObj client.Object) []string {
+	obj, ok := rawObj.(*azurestackhci_v20261001.ClustersArcSettingsExtension)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.ExtensionParameters == nil {
+		return nil
+	}
+	if obj.Spec.ExtensionParameters.ProtectedSettings == nil {
+		return nil
+	}
+	return obj.Spec.ExtensionParameters.ProtectedSettings.Index()
+}
+
+// indexAzurestackhciEdgeMachineConnectionUriFromSecret an index function for azurestackhci_v20261001.EdgeMachine .spec.properties.siteDetails.deviceConfiguration.webProxy.connectionUriFromSecret
+func indexAzurestackhciEdgeMachineConnectionUriFromSecret(rawObj client.Object) []string {
+	obj, ok := rawObj.(*azurestackhci_v20261001.EdgeMachine)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.SiteDetails == nil {
+		return nil
+	}
+	if obj.Spec.Properties.SiteDetails.DeviceConfiguration == nil {
+		return nil
+	}
+	if obj.Spec.Properties.SiteDetails.DeviceConfiguration.WebProxy == nil {
+		return nil
+	}
+	if obj.Spec.Properties.SiteDetails.DeviceConfiguration.WebProxy.ConnectionUriFromSecret == nil {
+		return nil
+	}
+	return obj.Spec.Properties.SiteDetails.DeviceConfiguration.WebProxy.ConnectionUriFromSecret.Index()
+}
+
+// indexAzurestackhciEdgeMachineOwnershipVoucher an index function for azurestackhci_v20261001.EdgeMachine .spec.properties.ownershipVoucherDetails.ownershipVoucher
+func indexAzurestackhciEdgeMachineOwnershipVoucher(rawObj client.Object) []string {
+	obj, ok := rawObj.(*azurestackhci_v20261001.EdgeMachine)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.OwnershipVoucherDetails == nil {
+		return nil
+	}
+	if obj.Spec.Properties.OwnershipVoucherDetails.OwnershipVoucher == nil {
+		return nil
+	}
+	return obj.Spec.Properties.OwnershipVoucherDetails.OwnershipVoucher.Index()
+}
+
+// indexAzurestackhcivmGalleryImageImagePathFromSecret an index function for azurestackhcivm_v20240101.GalleryImage .spec.imagePathFromSecret
+func indexAzurestackhcivmGalleryImageImagePathFromSecret(rawObj client.Object) []string {
+	obj, ok := rawObj.(*azurestackhcivm_v20240101.GalleryImage)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.ImagePathFromSecret == nil {
+		return nil
+	}
+	return obj.Spec.ImagePathFromSecret.Index()
+}
+
+// indexAzurestackhcivmVirtualMachineInstanceAdminPassword an index function for azurestackhcivm_v20240101.VirtualMachineInstance .spec.osProfile.adminPassword
+func indexAzurestackhcivmVirtualMachineInstanceAdminPassword(rawObj client.Object) []string {
+	obj, ok := rawObj.(*azurestackhcivm_v20240101.VirtualMachineInstance)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.OsProfile == nil {
+		return nil
+	}
+	if obj.Spec.OsProfile.AdminPassword == nil {
+		return nil
+	}
+	return obj.Spec.OsProfile.AdminPassword.Index()
+}
+
+// indexAzurestackhcivmVirtualMachineInstanceHttpProxyFromSecret an index function for azurestackhcivm_v20240101.VirtualMachineInstance .spec.httpProxyConfig.httpProxyFromSecret
+func indexAzurestackhcivmVirtualMachineInstanceHttpProxyFromSecret(rawObj client.Object) []string {
+	obj, ok := rawObj.(*azurestackhcivm_v20240101.VirtualMachineInstance)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.HttpProxyConfig == nil {
+		return nil
+	}
+	if obj.Spec.HttpProxyConfig.HttpProxyFromSecret == nil {
+		return nil
+	}
+	return obj.Spec.HttpProxyConfig.HttpProxyFromSecret.Index()
+}
+
+// indexAzurestackhcivmVirtualMachineInstanceHttpsProxyFromSecret an index function for azurestackhcivm_v20240101.VirtualMachineInstance .spec.httpProxyConfig.httpsProxyFromSecret
+func indexAzurestackhcivmVirtualMachineInstanceHttpsProxyFromSecret(rawObj client.Object) []string {
+	obj, ok := rawObj.(*azurestackhcivm_v20240101.VirtualMachineInstance)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.HttpProxyConfig == nil {
+		return nil
+	}
+	if obj.Spec.HttpProxyConfig.HttpsProxyFromSecret == nil {
+		return nil
+	}
+	return obj.Spec.HttpProxyConfig.HttpsProxyFromSecret.Index()
+}
+
+// indexAzurestackhcivmVirtualMachineInstancesGuestAgentPassword an index function for azurestackhcivm_v20240101.VirtualMachineInstancesGuestAgent .spec.credentials.password
+func indexAzurestackhcivmVirtualMachineInstancesGuestAgentPassword(rawObj client.Object) []string {
+	obj, ok := rawObj.(*azurestackhcivm_v20240101.VirtualMachineInstancesGuestAgent)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Credentials == nil {
+		return nil
+	}
+	if obj.Spec.Credentials.Password == nil {
+		return nil
+	}
+	return obj.Spec.Credentials.Password.Index()
 }
 
 // indexBatchBatchAccountsPoolAzureBlobFileSystemConfigurationAccountKey an index function for batch_v20250601.BatchAccountsPool .spec.mountConfiguration.azureBlobFileSystemConfiguration.accountKey

@@ -1,0 +1,1116 @@
+---
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  annotations:
+    controller-gen.kubebuilder.io/version: v0.19.0
+  name: virtualmachineinstances.azurestackhcivm.azure.hfl.dev
+spec:
+  group: azurestackhcivm.azure.hfl.dev
+  names:
+    categories:
+    - azure
+    - azurestackhcivm
+    kind: VirtualMachineInstance
+    listKind: VirtualMachineInstanceList
+    plural: virtualmachineinstances
+    singular: virtualmachineinstance
+  scope: Namespaced
+  versions:
+  - additionalPrinterColumns:
+    - jsonPath: .status.conditions[?(@.type=='Ready')].status
+      name: Ready
+      type: string
+    - jsonPath: .status.conditions[?(@.type=='Ready')].severity
+      name: Severity
+      type: string
+    - jsonPath: .status.conditions[?(@.type=='Ready')].reason
+      name: Reason
+      type: string
+    - jsonPath: .status.conditions[?(@.type=='Ready')].message
+      name: Message
+      type: string
+    name: v20240101
+    schema:
+      openAPIV3Schema:
+        description: |-
+          Generator information:
+          - Generated from: /azurestackhci/resource-manager/Microsoft.AzureStackHCI/StackHCIVM/stable/2024-01-01/virtualMachineInstances.json
+          - ARM URI: /{resourceUri}/providers/Microsoft.AzureStackHCI/virtualMachineInstances/default
+        properties:
+          apiVersion:
+            description: |-
+              APIVersion defines the versioned schema of this representation of an object.
+              Servers should convert recognized schemas to the latest internal value, and
+              may reject unrecognized values.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
+            type: string
+          kind:
+            description: |-
+              Kind is a string value representing the REST resource this object represents.
+              Servers may infer this from the endpoint the client submits requests to.
+              Cannot be updated.
+              In CamelCase.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
+            type: string
+          metadata:
+            type: object
+          spec:
+            properties:
+              extendedLocation:
+                description: 'ExtendedLocation: The extendedLocation of the resource.'
+                properties:
+                  nameReference:
+                    description: 'NameReference: The name of the extended location.'
+                    properties:
+                      armId:
+                        description: |-
+                          ARMID is a string of the form /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}.
+                          The /resourcegroups/{resourceGroupName} bit is optional as some resources are scoped at the subscription level
+                          ARMID is mutually exclusive with Group, Kind, Namespace and Name.
+                        pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                        type: string
+                      group:
+                        description: Group is the Kubernetes group of the resource.
+                        type: string
+                      kind:
+                        description: Kind is the Kubernetes kind of the resource.
+                        type: string
+                      name:
+                        description: Name is the Kubernetes name of the resource.
+                        type: string
+                    type: object
+                  type:
+                    description: 'Type: The type of the extended location.'
+                    enum:
+                    - CustomLocation
+                    type: string
+                type: object
+              hardwareProfile:
+                description: 'HardwareProfile: HardwareProfile - Specifies the hardware
+                  settings for the virtual machine instance.'
+                properties:
+                  dynamicMemoryConfig:
+                    properties:
+                      maximumMemoryMB:
+                        type: integer
+                      minimumMemoryMB:
+                        type: integer
+                      targetMemoryBuffer:
+                        description: |-
+                          TargetMemoryBuffer: Defines the amount of extra memory that should be reserved for a virtual machine instance at
+                          runtime, as a percentage of the total memory that the virtual machine instance is thought to need. This only applies to
+                          virtual systems with dynamic memory enabled. This property can be in the range of 5 to 2000.
+                        type: integer
+                    type: object
+                  memoryMB:
+                    description: 'MemoryMB: RAM in MB for the virtual machine instance'
+                    type: integer
+                  processors:
+                    description: 'Processors: number of processors for the virtual
+                      machine instance'
+                    type: integer
+                  vmSize:
+                    enum:
+                    - Custom
+                    - Default
+                    - Standard_A2_v2
+                    - Standard_A4_v2
+                    - Standard_D16s_v3
+                    - Standard_D2s_v3
+                    - Standard_D32s_v3
+                    - Standard_D4s_v3
+                    - Standard_D8s_v3
+                    - Standard_DS13_v2
+                    - Standard_DS2_v2
+                    - Standard_DS3_v2
+                    - Standard_DS4_v2
+                    - Standard_DS5_v2
+                    - Standard_K8S2_v1
+                    - Standard_K8S3_v1
+                    - Standard_K8S4_v1
+                    - Standard_K8S5_v1
+                    - Standard_K8S_v1
+                    - Standard_NK12
+                    - Standard_NK6
+                    - Standard_NV12
+                    - Standard_NV6
+                    type: string
+                type: object
+              httpProxyConfig:
+                description: 'HttpProxyConfig: HTTP Proxy configuration for the VM.'
+                properties:
+                  httpProxy:
+                    description: 'HttpProxy: The HTTP proxy server endpoint to use.'
+                    type: string
+                  httpProxyFromSecret:
+                    description: 'HttpProxyFromSecret: The HTTP proxy server endpoint
+                      to use.'
+                    properties:
+                      key:
+                        description: Key is the key in the Kubernetes secret being
+                          referenced
+                        type: string
+                      name:
+                        description: |-
+                          Name is the name of the Kubernetes secret being referenced.
+                          The secret must be in the same namespace as the resource
+                        type: string
+                    required:
+                    - key
+                    - name
+                    type: object
+                  httpsProxy:
+                    description: 'HttpsProxy: The HTTPS proxy server endpoint to use.'
+                    type: string
+                  httpsProxyFromSecret:
+                    description: 'HttpsProxyFromSecret: The HTTPS proxy server endpoint
+                      to use.'
+                    properties:
+                      key:
+                        description: Key is the key in the Kubernetes secret being
+                          referenced
+                        type: string
+                      name:
+                        description: |-
+                          Name is the name of the Kubernetes secret being referenced.
+                          The secret must be in the same namespace as the resource
+                        type: string
+                    required:
+                    - key
+                    - name
+                    type: object
+                  noProxy:
+                    description: 'NoProxy: The endpoints that should not go through
+                      proxy.'
+                    items:
+                      type: string
+                    type: array
+                  trustedCa:
+                    description: 'TrustedCa: Alternative CA cert to use for connecting
+                      to proxy servers.'
+                    type: string
+                type: object
+              identity:
+                description: 'Identity: Identity for the resource.'
+                properties:
+                  type:
+                    description: 'Type: The identity type.'
+                    enum:
+                    - SystemAssigned
+                    type: string
+                type: object
+              networkProfile:
+                description: 'NetworkProfile: NetworkProfile - describes the network
+                  configuration the virtual machine instance'
+                properties:
+                  networkInterfaces:
+                    description: 'NetworkInterfaces: NetworkInterfaces - list of network
+                      interfaces to be attached to the virtual machine instance'
+                    items:
+                      properties:
+                        reference:
+                          description: 'Reference: ID - Resource Id of the network
+                            interface'
+                          properties:
+                            armId:
+                              description: |-
+                                ARMID is a string of the form /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}.
+                                The /resourcegroups/{resourceGroupName} bit is optional as some resources are scoped at the subscription level
+                                ARMID is mutually exclusive with Group, Kind, Namespace and Name.
+                              pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                              type: string
+                            group:
+                              description: Group is the Kubernetes group of the resource.
+                              type: string
+                            kind:
+                              description: Kind is the Kubernetes kind of the resource.
+                              type: string
+                            name:
+                              description: Name is the Kubernetes name of the resource.
+                              type: string
+                          type: object
+                      type: object
+                    type: array
+                type: object
+              operatorSpec:
+                description: |-
+                  OperatorSpec: The specification for configuring operator behavior. This field is interpreted by the operator and not
+                  passed directly to Azure
+                properties:
+                  configMapExpressions:
+                    description: 'ConfigMapExpressions: configures where to place
+                      operator written dynamic ConfigMaps (created with CEL expressions).'
+                    items:
+                      description: |-
+                        DestinationExpression is a CEL expression and a destination to store the result in. The destination may
+                        be a secret or a configmap. The value of the expression is stored at the specified location in
+                        the destination.
+                      properties:
+                        annotations:
+                          additionalProperties:
+                            type: string
+                          description: Annotations is an optional set of annotations
+                            to apply to the destination resource.
+                          type: object
+                        key:
+                          description: |-
+                            Key is the key in the ConfigMap or Secret being written to. If the CEL expression in Value returns a string
+                            this is required to identify what key to write to. If the CEL expression in Value returns a map[string]string
+                            Key must not be set, instead the keys written will be determined dynamically based on the keys of the resulting
+                            map[string]string.
+                          type: string
+                        labels:
+                          additionalProperties:
+                            type: string
+                          description: Labels is an optional set of labels to apply
+                            to the destination resource.
+                          type: object
+                        name:
+                          description: |-
+                            Name is the name of the Kubernetes configmap or secret to write to.
+                            The configmap or secret will be created in the same namespace as the resource.
+                          type: string
+                        value:
+                          description: |-
+                            Value is a CEL expression. The CEL expression may return a string or a map[string]string. For more information
+                            on CEL in ASO see https://azure.github.io/azure-service-operator/guide/expressions/
+                          type: string
+                      required:
+                      - name
+                      - value
+                      type: object
+                    type: array
+                  secretExpressions:
+                    description: 'SecretExpressions: configures where to place operator
+                      written dynamic secrets (created with CEL expressions).'
+                    items:
+                      description: |-
+                        DestinationExpression is a CEL expression and a destination to store the result in. The destination may
+                        be a secret or a configmap. The value of the expression is stored at the specified location in
+                        the destination.
+                      properties:
+                        annotations:
+                          additionalProperties:
+                            type: string
+                          description: Annotations is an optional set of annotations
+                            to apply to the destination resource.
+                          type: object
+                        key:
+                          description: |-
+                            Key is the key in the ConfigMap or Secret being written to. If the CEL expression in Value returns a string
+                            this is required to identify what key to write to. If the CEL expression in Value returns a map[string]string
+                            Key must not be set, instead the keys written will be determined dynamically based on the keys of the resulting
+                            map[string]string.
+                          type: string
+                        labels:
+                          additionalProperties:
+                            type: string
+                          description: Labels is an optional set of labels to apply
+                            to the destination resource.
+                          type: object
+                        name:
+                          description: |-
+                            Name is the name of the Kubernetes configmap or secret to write to.
+                            The configmap or secret will be created in the same namespace as the resource.
+                          type: string
+                        value:
+                          description: |-
+                            Value is a CEL expression. The CEL expression may return a string or a map[string]string. For more information
+                            on CEL in ASO see https://azure.github.io/azure-service-operator/guide/expressions/
+                          type: string
+                      required:
+                      - name
+                      - value
+                      type: object
+                    type: array
+                type: object
+              osProfile:
+                description: 'OsProfile: OsProfile - describes the configuration of
+                  the operating system and sets login data'
+                properties:
+                  adminPassword:
+                    description: 'AdminPassword: AdminPassword - admin password'
+                    properties:
+                      key:
+                        description: Key is the key in the Kubernetes secret being
+                          referenced
+                        type: string
+                      name:
+                        description: |-
+                          Name is the name of the Kubernetes secret being referenced.
+                          The secret must be in the same namespace as the resource
+                        type: string
+                    required:
+                    - key
+                    - name
+                    type: object
+                  adminUsername:
+                    description: 'AdminUsername: AdminUsername - admin username'
+                    type: string
+                  computerName:
+                    description: 'ComputerName: ComputerName - name of the compute'
+                    type: string
+                  linuxConfiguration:
+                    description: 'LinuxConfiguration: LinuxConfiguration - linux specific
+                      configuration values for the virtual machine instance'
+                    properties:
+                      disablePasswordAuthentication:
+                        description: 'DisablePasswordAuthentication: DisablePasswordAuthentication
+                          - whether password authentication should be disabled'
+                        type: boolean
+                      provisionVMAgent:
+                        description: |-
+                          ProvisionVMAgent: Used to indicate whether Arc for Servers agent onboarding should be triggered during the virtual
+                          machine instance creation process.
+                        type: boolean
+                      provisionVMConfigAgent:
+                        description: |-
+                          ProvisionVMConfigAgent: Used to indicate whether the VM Config Agent should be installed during the virtual machine
+                          creation process.
+                        type: boolean
+                      ssh:
+                        description: 'Ssh: Specifies the ssh key configuration for
+                          a Linux OS.'
+                        properties:
+                          publicKeys:
+                            description: 'PublicKeys: The list of SSH public keys
+                              used to authenticate with linux based VMs.'
+                            items:
+                              description: Contains information about SSH certificate
+                                public key and the path on the Linux VM where the
+                                public key is placed.
+                              properties:
+                                keyData:
+                                  description: |-
+                                    KeyData: SSH public key certificate used to authenticate with the VM through ssh. The key needs to be at least 2048-bit
+                                    and in ssh-rsa format.
+                                    For creating ssh keys, see [Create SSH keys on Linux and Mac for Linux VMs in
+                                    Azure]https://docs.microsoft.com/azure/virtual-machines/linux/create-ssh-keys-detailed).
+                                  type: string
+                                path:
+                                  description: |-
+                                    Path: Specifies the full path on the created VM where ssh public key is stored. If the file already exists, the
+                                    specified key is appended to the file. Example: /home/user/.ssh/authorized_keys
+                                  type: string
+                              type: object
+                            type: array
+                        type: object
+                    type: object
+                  windowsConfiguration:
+                    description: 'WindowsConfiguration: Windows Configuration for
+                      the virtual machine instance'
+                    properties:
+                      enableAutomaticUpdates:
+                        description: 'EnableAutomaticUpdates: Whether to EnableAutomaticUpdates
+                          on the machine'
+                        type: boolean
+                      provisionVMAgent:
+                        description: |-
+                          ProvisionVMAgent: Used to indicate whether Arc for Servers agent onboarding should be triggered during the virtual
+                          machine instance creation process.
+                        type: boolean
+                      provisionVMConfigAgent:
+                        description: |-
+                          ProvisionVMConfigAgent: Used to indicate whether the VM Config Agent should be installed during the virtual machine
+                          creation process.
+                        type: boolean
+                      ssh:
+                        description: 'Ssh: Specifies the ssh key configuration for
+                          Windows OS.'
+                        properties:
+                          publicKeys:
+                            description: 'PublicKeys: The list of SSH public keys
+                              used to authenticate with linux based VMs.'
+                            items:
+                              description: Contains information about SSH certificate
+                                public key and the path on the Linux VM where the
+                                public key is placed.
+                              properties:
+                                keyData:
+                                  description: |-
+                                    KeyData: SSH public key certificate used to authenticate with the VM through ssh. The key needs to be at least 2048-bit
+                                    and in ssh-rsa format.
+                                    For creating ssh keys, see [Create SSH keys on Linux and Mac for Linux VMs in
+                                    Azure]https://docs.microsoft.com/azure/virtual-machines/linux/create-ssh-keys-detailed).
+                                  type: string
+                                path:
+                                  description: |-
+                                    Path: Specifies the full path on the created VM where ssh public key is stored. If the file already exists, the
+                                    specified key is appended to the file. Example: /home/user/.ssh/authorized_keys
+                                  type: string
+                              type: object
+                            type: array
+                        type: object
+                      timeZone:
+                        description: 'TimeZone: TimeZone for the virtual machine instance'
+                        type: string
+                    type: object
+                type: object
+              owner:
+                description: |-
+                  Owner: The owner of the resource. The owner controls where the resource goes when it is deployed. The owner also
+                  controls the resources lifecycle. When the owner is deleted the resource will also be deleted. This resource is an
+                  extension resource, which means that any other Azure resource can be its owner.
+                properties:
+                  armId:
+                    description: Ownership across namespaces is not supported.
+                    pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                    type: string
+                  group:
+                    description: Group is the Kubernetes group of the resource.
+                    type: string
+                  kind:
+                    description: Kind is the Kubernetes kind of the resource.
+                    type: string
+                  name:
+                    description: This is the name of the Kubernetes resource to reference.
+                    type: string
+                type: object
+                x-kubernetes-validations:
+                - message: set armId alone, or group, kind and name together
+                  rule: 'has(self.armId) ? !(has(self.group) || has(self.kind) ||
+                    has(self.name)) : (has(self.group) && has(self.kind) && has(self.name))'
+              resourceUid:
+                description: 'ResourceUid: Unique identifier defined by ARC to identify
+                  the guest of the VM.'
+                type: string
+              securityProfile:
+                description: 'SecurityProfile: SecurityProfile - Specifies the security
+                  settings for the virtual machine instance.'
+                properties:
+                  enableTPM:
+                    type: boolean
+                  securityType:
+                    description: |-
+                      SecurityType: Specifies the SecurityType of the virtual machine. EnableTPM and SecureBootEnabled must be set to true for
+                      SecurityType to function.
+                    enum:
+                    - ConfidentialVM
+                    - TrustedLaunch
+                    type: string
+                  uefiSettings:
+                    properties:
+                      secureBootEnabled:
+                        description: 'SecureBootEnabled: Specifies whether secure
+                          boot should be enabled on the virtual machine instance.'
+                        type: boolean
+                    type: object
+                type: object
+              storageProfile:
+                description: |-
+                  StorageProfile: StorageProfile - contains information about the disks and storage information for the virtual machine
+                  instance
+                properties:
+                  dataDisks:
+                    description: 'DataDisks: adds data disks to the virtual machine
+                      instance'
+                    items:
+                      properties:
+                        reference:
+                          description: 'Reference: Resource ID of the data disk'
+                          properties:
+                            armId:
+                              description: |-
+                                ARMID is a string of the form /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}.
+                                The /resourcegroups/{resourceGroupName} bit is optional as some resources are scoped at the subscription level
+                                ARMID is mutually exclusive with Group, Kind, Namespace and Name.
+                              pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                              type: string
+                            group:
+                              description: Group is the Kubernetes group of the resource.
+                              type: string
+                            kind:
+                              description: Kind is the Kubernetes kind of the resource.
+                              type: string
+                            name:
+                              description: Name is the Kubernetes name of the resource.
+                              type: string
+                          type: object
+                      type: object
+                    type: array
+                  imageReference:
+                    description: 'ImageReference: Which Image to use for the virtual
+                      machine instance'
+                    properties:
+                      reference:
+                        description: 'Reference: Resource ID of the image'
+                        properties:
+                          armId:
+                            description: |-
+                              ARMID is a string of the form /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}.
+                              The /resourcegroups/{resourceGroupName} bit is optional as some resources are scoped at the subscription level
+                              ARMID is mutually exclusive with Group, Kind, Namespace and Name.
+                            pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                            type: string
+                          group:
+                            description: Group is the Kubernetes group of the resource.
+                            type: string
+                          kind:
+                            description: Kind is the Kubernetes kind of the resource.
+                            type: string
+                          name:
+                            description: Name is the Kubernetes name of the resource.
+                            type: string
+                        type: object
+                    type: object
+                  osDisk:
+                    description: 'OsDisk: VHD to attach as OS disk'
+                    properties:
+                      osType:
+                        description: |-
+                          OsType: This property allows you to specify the type of the OS that is included in the disk if creating a VM from
+                          user-image or a specialized VHD. Possible values are: Windows, Linux.
+                        enum:
+                        - Linux
+                        - Windows
+                        type: string
+                      reference:
+                        description: 'Reference: Resource ID of the OS disk'
+                        properties:
+                          armId:
+                            description: |-
+                              ARMID is a string of the form /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}.
+                              The /resourcegroups/{resourceGroupName} bit is optional as some resources are scoped at the subscription level
+                              ARMID is mutually exclusive with Group, Kind, Namespace and Name.
+                            pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                            type: string
+                          group:
+                            description: Group is the Kubernetes group of the resource.
+                            type: string
+                          kind:
+                            description: Kind is the Kubernetes kind of the resource.
+                            type: string
+                          name:
+                            description: Name is the Kubernetes name of the resource.
+                            type: string
+                        type: object
+                    type: object
+                  vmConfigStoragePathReference:
+                    description: 'VmConfigStoragePathReference: Id of the storage
+                      container that hosts the VM configuration file'
+                    properties:
+                      armId:
+                        description: |-
+                          ARMID is a string of the form /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}.
+                          The /resourcegroups/{resourceGroupName} bit is optional as some resources are scoped at the subscription level
+                          ARMID is mutually exclusive with Group, Kind, Namespace and Name.
+                        pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                        type: string
+                      group:
+                        description: Group is the Kubernetes group of the resource.
+                        type: string
+                      kind:
+                        description: Kind is the Kubernetes kind of the resource.
+                        type: string
+                      name:
+                        description: Name is the Kubernetes name of the resource.
+                        type: string
+                    type: object
+                type: object
+            required:
+            - owner
+            type: object
+          status:
+            description: The virtual machine instance resource definition.
+            properties:
+              conditions:
+                description: 'Conditions: The observed state of the resource'
+                items:
+                  description: Condition defines an extension to status (an observation)
+                    of a resource
+                  properties:
+                    lastTransitionTime:
+                      description: LastTransitionTime is the last time the condition
+                        transitioned from one status to another.
+                      format: date-time
+                      type: string
+                    message:
+                      description: Message is a human readable message indicating
+                        details about the transition. This field may be empty.
+                      type: string
+                    observedGeneration:
+                      description: |-
+                        ObservedGeneration is the .metadata.generation that the condition was set based upon. For instance, if
+                        .metadata.generation is currently 12, but the .status.condition[x].observedGeneration is 9, the condition is out of date
+                        with respect to the current state of the instance.
+                      format: int64
+                      type: integer
+                    reason:
+                      description: |-
+                        Reason for the condition's last transition.
+                        Reasons are upper CamelCase (PascalCase) with no spaces. A reason is always provided, this field will not be empty.
+                      type: string
+                    severity:
+                      description: |-
+                        Severity with which to treat failures of this type of condition.
+                        For conditions which have positive polarity (Status == True is their normal/healthy state), this will be omitted when Status == True
+                        For conditions which have negative polarity (Status == False is their normal/healthy state), this will be omitted when Status == False.
+                        This is omitted in all cases when Status == Unknown
+                      type: string
+                    status:
+                      description: Status of the condition, one of True, False, or
+                        Unknown.
+                      type: string
+                    type:
+                      description: Type of condition.
+                      type: string
+                  required:
+                  - lastTransitionTime
+                  - reason
+                  - status
+                  - type
+                  type: object
+                type: array
+              extendedLocation:
+                description: 'ExtendedLocation: The extendedLocation of the resource.'
+                properties:
+                  name:
+                    description: 'Name: The name of the extended location.'
+                    type: string
+                  type:
+                    description: 'Type: The type of the extended location.'
+                    type: string
+                type: object
+              guestAgentInstallStatus:
+                description: 'GuestAgentInstallStatus: Guest agent install status.'
+                properties:
+                  agentVersion:
+                    description: 'AgentVersion: The hybrid machine agent full version.'
+                    type: string
+                  errorDetails:
+                    description: 'ErrorDetails: Details about the error state.'
+                    items:
+                      description: The error detail.
+                      properties:
+                        additionalInfo:
+                          description: 'AdditionalInfo: The error additional info.'
+                          items:
+                            description: The resource management error additional
+                              info.
+                            properties:
+                              info:
+                                additionalProperties:
+                                  x-kubernetes-preserve-unknown-fields: true
+                                description: 'Info: The additional info.'
+                                type: object
+                              type:
+                                description: 'Type: The additional info type.'
+                                type: string
+                            type: object
+                          type: array
+                        code:
+                          description: 'Code: The error code.'
+                          type: string
+                        details:
+                          description: 'Details: The error details.'
+                          items:
+                            properties:
+                              additionalInfo:
+                                description: 'AdditionalInfo: The error additional
+                                  info.'
+                                items:
+                                  description: The resource management error additional
+                                    info.
+                                  properties:
+                                    info:
+                                      additionalProperties:
+                                        x-kubernetes-preserve-unknown-fields: true
+                                      description: 'Info: The additional info.'
+                                      type: object
+                                    type:
+                                      description: 'Type: The additional info type.'
+                                      type: string
+                                  type: object
+                                type: array
+                              code:
+                                description: 'Code: The error code.'
+                                type: string
+                              message:
+                                description: 'Message: The error message.'
+                                type: string
+                              target:
+                                description: 'Target: The error target.'
+                                type: string
+                            type: object
+                          type: array
+                        message:
+                          description: 'Message: The error message.'
+                          type: string
+                        target:
+                          description: 'Target: The error target.'
+                          type: string
+                      type: object
+                    type: array
+                  lastStatusChange:
+                    description: 'LastStatusChange: The time of the last status change.'
+                    type: string
+                  status:
+                    description: 'Status: The installation status of the hybrid machine
+                      agent installation.'
+                    type: string
+                  vmUuid:
+                    description: 'VmUuid: Specifies the VM''s unique SMBIOS ID.'
+                    type: string
+                type: object
+              hardwareProfile:
+                description: 'HardwareProfile: HardwareProfile - Specifies the hardware
+                  settings for the virtual machine instance.'
+                properties:
+                  dynamicMemoryConfig:
+                    properties:
+                      maximumMemoryMB:
+                        type: integer
+                      minimumMemoryMB:
+                        type: integer
+                      targetMemoryBuffer:
+                        description: |-
+                          TargetMemoryBuffer: Defines the amount of extra memory that should be reserved for a virtual machine instance at
+                          runtime, as a percentage of the total memory that the virtual machine instance is thought to need. This only applies to
+                          virtual systems with dynamic memory enabled. This property can be in the range of 5 to 2000.
+                        type: integer
+                    type: object
+                  memoryMB:
+                    description: 'MemoryMB: RAM in MB for the virtual machine instance'
+                    type: integer
+                  processors:
+                    description: 'Processors: number of processors for the virtual
+                      machine instance'
+                    type: integer
+                  vmSize:
+                    type: string
+                type: object
+              httpProxyConfig:
+                description: 'HttpProxyConfig: HTTP Proxy configuration for the VM.'
+                properties:
+                  noProxy:
+                    description: 'NoProxy: The endpoints that should not go through
+                      proxy.'
+                    items:
+                      type: string
+                    type: array
+                  trustedCa:
+                    description: 'TrustedCa: Alternative CA cert to use for connecting
+                      to proxy servers.'
+                    type: string
+                type: object
+              id:
+                description: |-
+                  Id: Fully qualified resource ID for the resource. Ex -
+                  /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}
+                type: string
+              identity:
+                description: 'Identity: Identity for the resource.'
+                properties:
+                  principalId:
+                    description: 'PrincipalId: The principal ID of resource identity.'
+                    type: string
+                  tenantId:
+                    description: 'TenantId: The tenant ID of resource.'
+                    type: string
+                  type:
+                    description: 'Type: The identity type.'
+                    type: string
+                type: object
+              instanceView:
+                description: 'InstanceView: The virtual machine instance view.'
+                properties:
+                  vmAgent:
+                    description: 'VmAgent: The VM Config Agent running on the virtual
+                      machine.'
+                    properties:
+                      statuses:
+                        description: 'Statuses: The resource status information.'
+                        items:
+                          description: Instance view status.
+                          properties:
+                            code:
+                              description: 'Code: The status code.'
+                              type: string
+                            displayStatus:
+                              description: 'DisplayStatus: The short localizable label
+                                for the status.'
+                              type: string
+                            level:
+                              description: 'Level: The level code.'
+                              type: string
+                            message:
+                              description: 'Message: The detailed status message,
+                                including for alerts and error messages.'
+                              type: string
+                            time:
+                              description: 'Time: The time of the status.'
+                              type: string
+                          type: object
+                        type: array
+                      vmConfigAgentVersion:
+                        description: 'VmConfigAgentVersion: The VM Config Agent full
+                          version.'
+                        type: string
+                    type: object
+                type: object
+              name:
+                description: 'Name: The name of the resource'
+                type: string
+              networkProfile:
+                description: 'NetworkProfile: NetworkProfile - describes the network
+                  configuration the virtual machine instance'
+                properties:
+                  networkInterfaces:
+                    description: 'NetworkInterfaces: NetworkInterfaces - list of network
+                      interfaces to be attached to the virtual machine instance'
+                    items:
+                      properties:
+                        id:
+                          description: 'Id: ID - Resource Id of the network interface'
+                          type: string
+                      type: object
+                    type: array
+                type: object
+              osProfile:
+                description: 'OsProfile: OsProfile - describes the configuration of
+                  the operating system and sets login data'
+                properties:
+                  adminUsername:
+                    description: 'AdminUsername: AdminUsername - admin username'
+                    type: string
+                  computerName:
+                    description: 'ComputerName: ComputerName - name of the compute'
+                    type: string
+                  linuxConfiguration:
+                    description: 'LinuxConfiguration: LinuxConfiguration - linux specific
+                      configuration values for the virtual machine instance'
+                    properties:
+                      disablePasswordAuthentication:
+                        description: 'DisablePasswordAuthentication: DisablePasswordAuthentication
+                          - whether password authentication should be disabled'
+                        type: boolean
+                      provisionVMAgent:
+                        description: |-
+                          ProvisionVMAgent: Used to indicate whether Arc for Servers agent onboarding should be triggered during the virtual
+                          machine instance creation process.
+                        type: boolean
+                      provisionVMConfigAgent:
+                        description: |-
+                          ProvisionVMConfigAgent: Used to indicate whether the VM Config Agent should be installed during the virtual machine
+                          creation process.
+                        type: boolean
+                      ssh:
+                        description: 'Ssh: Specifies the ssh key configuration for
+                          a Linux OS.'
+                        properties:
+                          publicKeys:
+                            description: 'PublicKeys: The list of SSH public keys
+                              used to authenticate with linux based VMs.'
+                            items:
+                              description: Contains information about SSH certificate
+                                public key and the path on the Linux VM where the
+                                public key is placed.
+                              properties:
+                                keyData:
+                                  description: |-
+                                    KeyData: SSH public key certificate used to authenticate with the VM through ssh. The key needs to be at least 2048-bit
+                                    and in ssh-rsa format.
+                                    For creating ssh keys, see [Create SSH keys on Linux and Mac for Linux VMs in
+                                    Azure]https://docs.microsoft.com/azure/virtual-machines/linux/create-ssh-keys-detailed).
+                                  type: string
+                                path:
+                                  description: |-
+                                    Path: Specifies the full path on the created VM where ssh public key is stored. If the file already exists, the
+                                    specified key is appended to the file. Example: /home/user/.ssh/authorized_keys
+                                  type: string
+                              type: object
+                            type: array
+                        type: object
+                    type: object
+                  windowsConfiguration:
+                    description: 'WindowsConfiguration: Windows Configuration for
+                      the virtual machine instance'
+                    properties:
+                      enableAutomaticUpdates:
+                        description: 'EnableAutomaticUpdates: Whether to EnableAutomaticUpdates
+                          on the machine'
+                        type: boolean
+                      provisionVMAgent:
+                        description: |-
+                          ProvisionVMAgent: Used to indicate whether Arc for Servers agent onboarding should be triggered during the virtual
+                          machine instance creation process.
+                        type: boolean
+                      provisionVMConfigAgent:
+                        description: |-
+                          ProvisionVMConfigAgent: Used to indicate whether the VM Config Agent should be installed during the virtual machine
+                          creation process.
+                        type: boolean
+                      ssh:
+                        description: 'Ssh: Specifies the ssh key configuration for
+                          Windows OS.'
+                        properties:
+                          publicKeys:
+                            description: 'PublicKeys: The list of SSH public keys
+                              used to authenticate with linux based VMs.'
+                            items:
+                              description: Contains information about SSH certificate
+                                public key and the path on the Linux VM where the
+                                public key is placed.
+                              properties:
+                                keyData:
+                                  description: |-
+                                    KeyData: SSH public key certificate used to authenticate with the VM through ssh. The key needs to be at least 2048-bit
+                                    and in ssh-rsa format.
+                                    For creating ssh keys, see [Create SSH keys on Linux and Mac for Linux VMs in
+                                    Azure]https://docs.microsoft.com/azure/virtual-machines/linux/create-ssh-keys-detailed).
+                                  type: string
+                                path:
+                                  description: |-
+                                    Path: Specifies the full path on the created VM where ssh public key is stored. If the file already exists, the
+                                    specified key is appended to the file. Example: /home/user/.ssh/authorized_keys
+                                  type: string
+                              type: object
+                            type: array
+                        type: object
+                      timeZone:
+                        description: 'TimeZone: TimeZone for the virtual machine instance'
+                        type: string
+                    type: object
+                type: object
+              provisioningState:
+                description: 'ProvisioningState: Provisioning state of the virtual
+                  machine instance.'
+                type: string
+              resourceUid:
+                description: 'ResourceUid: Unique identifier defined by ARC to identify
+                  the guest of the VM.'
+                type: string
+              securityProfile:
+                description: 'SecurityProfile: SecurityProfile - Specifies the security
+                  settings for the virtual machine instance.'
+                properties:
+                  enableTPM:
+                    type: boolean
+                  securityType:
+                    description: |-
+                      SecurityType: Specifies the SecurityType of the virtual machine. EnableTPM and SecureBootEnabled must be set to true for
+                      SecurityType to function.
+                    type: string
+                  uefiSettings:
+                    properties:
+                      secureBootEnabled:
+                        description: 'SecureBootEnabled: Specifies whether secure
+                          boot should be enabled on the virtual machine instance.'
+                        type: boolean
+                    type: object
+                type: object
+              status:
+                description: 'Status: The observed state of virtual machine instances'
+                properties:
+                  errorCode:
+                    description: 'ErrorCode: VirtualMachine provisioning error code'
+                    type: string
+                  errorMessage:
+                    description: 'ErrorMessage: Descriptive error message'
+                    type: string
+                  powerState:
+                    description: 'PowerState: The power state of the virtual machine
+                      instance'
+                    type: string
+                  provisioningStatus:
+                    properties:
+                      operationId:
+                        description: 'OperationId: The ID of the operation performed
+                          on the virtual machine instance'
+                        type: string
+                      status:
+                        description: 'Status: The status of the operation performed
+                          on the virtual machine instance [Succeeded, Failed, InProgress]'
+                        type: string
+                    type: object
+                type: object
+              storageProfile:
+                description: |-
+                  StorageProfile: StorageProfile - contains information about the disks and storage information for the virtual machine
+                  instance
+                properties:
+                  dataDisks:
+                    description: 'DataDisks: adds data disks to the virtual machine
+                      instance'
+                    items:
+                      properties:
+                        id:
+                          description: 'Id: Resource ID of the data disk'
+                          type: string
+                      type: object
+                    type: array
+                  imageReference:
+                    description: 'ImageReference: Which Image to use for the virtual
+                      machine instance'
+                    properties:
+                      id:
+                        description: 'Id: Resource ID of the image'
+                        type: string
+                    type: object
+                  osDisk:
+                    description: 'OsDisk: VHD to attach as OS disk'
+                    properties:
+                      id:
+                        description: 'Id: Resource ID of the OS disk'
+                        type: string
+                      osType:
+                        description: |-
+                          OsType: This property allows you to specify the type of the OS that is included in the disk if creating a VM from
+                          user-image or a specialized VHD. Possible values are: Windows, Linux.
+                        type: string
+                    type: object
+                  vmConfigStoragePathId:
+                    description: 'VmConfigStoragePathId: Id of the storage container
+                      that hosts the VM configuration file'
+                    type: string
+                type: object
+              systemData:
+                description: 'SystemData: Azure Resource Manager metadata containing
+                  createdBy and modifiedBy information.'
+                properties:
+                  createdAt:
+                    description: 'CreatedAt: The timestamp of resource creation (UTC).'
+                    type: string
+                  createdBy:
+                    description: 'CreatedBy: The identity that created the resource.'
+                    type: string
+                  createdByType:
+                    description: 'CreatedByType: The type of identity that created
+                      the resource.'
+                    type: string
+                  lastModifiedAt:
+                    description: 'LastModifiedAt: The timestamp of resource last modification
+                      (UTC)'
+                    type: string
+                  lastModifiedBy:
+                    description: 'LastModifiedBy: The identity that last modified
+                      the resource.'
+                    type: string
+                  lastModifiedByType:
+                    description: 'LastModifiedByType: The type of identity that last
+                      modified the resource.'
+                    type: string
+                type: object
+              type:
+                description: 'Type: The type of the resource. E.g. "Microsoft.Compute/virtualMachines"
+                  or "Microsoft.Storage/storageAccounts"'
+                type: string
+              vmId:
+                description: |-
+                  VmId: The SMBIOS GUID of the VM (hybrid compute identity). This is null for non-secure VMs and is populated for
+                  TrustedLaunch and ConfidentialVM VMs.
+                type: string
+            type: object
+        type: object
+        x-kubernetes-validations:
+        - fieldPath: .spec.owner
+          message: spec.owner cannot be changed or removed; delete the object and
+            create it again
+          reason: FieldValueForbidden
+          rule: '!has(oldSelf.spec) || !has(oldSelf.spec.owner) || (has(self.spec)
+            && has(self.spec.owner) && self.spec.owner == oldSelf.spec.owner)'
+    served: true
+    storage: true
+    subresources:
+      status: {}

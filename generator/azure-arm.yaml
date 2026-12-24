@@ -114,6 +114,9 @@ imports:
   oracle: azure-arm/oracle.yaml
   hybridcompute: azure-arm/hybridcompute.yaml
   hybridconnectivity: azure-arm/hybridconnectivity.yaml
+  azurestackhci: azure-arm/azurestackhci.yaml
+  azurestackhcivm: azure-arm/azurestackhcivm.yaml
+  hybridcontainerservice: azure-arm/hybridcontainerservice.yaml
   scvmm: azure-arm/scvmm.yaml
   loadtestservice: azure-arm/loadtestservice.yaml
   notificationhubs: azure-arm/notificationhubs.yaml
@@ -191,6 +194,11 @@ status:
       # a group of its own (azure-arm/servicefabricmanagedclusters.yaml)
       basePath: 'servicefabricmanagedclusters/resource-manager',
       namespace: 'Microsoft.ServiceFabricManagedClusters'
+    },
+    {
+      # a group of its own (azure-arm/azurestackhcivm.yaml)
+      basePath: 'azurestackhci/resource-manager/Microsoft.AzureStackHCI/StackHCIVM',
+      namespace: 'Microsoft.AzureStackHCIVM'
     },
     {
       # a partner's provider namespace (provider-namespaces.txt)

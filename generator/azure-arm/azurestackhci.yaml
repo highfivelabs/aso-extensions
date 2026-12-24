@@ -1,0 +1,149 @@
+# Azure Local (Microsoft.AzureStackHCI, 2026-10-01, the newest stable version):
+# clusters with their deployment, Azure Arc and security settings and
+# extensions, and edge devices and machines. Azure Service
+# Operator has none of it (docs/plan.md f119). 
+# Its virtual machines are azurestackhcivm.yaml. Owned by a resource group, our
+# Cluster, ClustersArcSetting and EdgeMachine; an EdgeDevice is an extension
+# resource of an Azure Arc machine.
+#
+# Not here: the jobs of clusters, devices, machines, disks and network adapters
+# (actions); updates, updateRuns and updateSummaries (what the update service
+# reports); edgeMachines/volumes (its only setting is reserved).
+typeFilters:
+  - action: include
+    group: azurestackhci
+    version: v20261001
+    because: the newest stable version
+  - action: prune
+    group: azurestackhci
+    because: every other version is left alone
+typeTransformers:
+  - group: azurestackhci
+    version: v20261001
+    name: ExtensionParameters
+    property: ProtectedSettings
+    target:
+      map:
+        key:
+          name: string
+        value:
+          name: string
+    because: a credential, read from a Secret, as ASO has a scale set extension's
+  - group: azurestackhci
+    version: v20261001
+    name: ExtensionParameters_STATUS
+    property: ProtectedSettings
+    remove: true
+    because: a credential; not shown in the status
+  - group: azurestackhci
+    version: v20261001
+    name: OwnershipVoucherDetails_STATUS
+    property: OwnershipVoucher
+    remove: true
+    because: a credential; not shown in the status
+  - group: azurestackhci
+    version: v20261001
+    name: Step
+    property: Steps
+    remove: true
+    because: a step nests itself, which a CRD's schema cannot say; the outer steps stay
+  - group: azurestackhci
+    version: v20261001
+    name: Step_STATUS
+    property: Steps
+    remove: true
+    because: a step nests itself, which a CRD's schema cannot say; the outer steps stay
+  - group: azurestackhci
+    version: v20261001
+    name: DeploymentStep_STATUS
+    property: Steps
+    remove: true
+    because: a step nests itself, which a CRD's schema cannot say; the outer steps stay
+  - group: azurestackhci
+    version: v20261001
+    name: DiskDeploymentStep_STATUS
+    property: Steps
+    remove: true
+    because: a step nests itself, which a CRD's schema cannot say; the outer steps stay
+  - group: azurestackhci
+    version: v20261001
+    name: NetworkAdapterDeploymentStep_STATUS
+    property: Steps
+    remove: true
+    because: a step nests itself, which a CRD's schema cannot say; the outer steps stay
+  - group: azurestackhci
+    version: v20261001
+    name: LifecycleStage_STATUS
+    property: SubStages
+    remove: true
+    because: a step nests itself, which a CRD's schema cannot say; the outer steps stay
+  - group: azurestackhci
+    version: v20261001
+    name: WebProxyConfiguration_STATUS
+    property: ConnectionUri
+    remove: true
+    because: may hold the proxy's credentials
+groupModelConfiguration:
+  2026-10-01:
+    Cluster:
+      $exportAs: Cluster
+      $supportedFrom: v0.1.0
+    Clusters_ArcSetting:
+      $exportAs: ClustersArcSetting
+      $supportedFrom: v0.1.0
+    Clusters_ArcSettings_Extension:
+      $exportAs: ClustersArcSettingsExtension
+      $supportedFrom: v0.1.0
+    Clusters_DeploymentSetting:
+      $exportAs: ClustersDeploymentSetting
+      $supportedFrom: v0.1.0
+    Clusters_SecuritySetting:
+      $exportAs: ClustersSecuritySetting
+      $supportedFrom: v0.1.0
+    EdgeDevice:
+      $exportAs: EdgeDevice
+      $supportedFrom: v0.1.0
+    EdgeMachine:
+      $exportAs: EdgeMachine
+      $supportedFrom: v0.1.0
+    EdgeMachines_DeploymentSetting:
+      $exportAs: EdgeMachinesDeploymentSetting
+      $supportedFrom: v0.1.0
+    EdgeMachines_Disk:
+      $exportAs: EdgeMachinesDisk
+      $supportedFrom: v0.1.0
+    EdgeMachines_SecuritySetting:
+      $exportAs: EdgeMachinesSecuritySetting
+      $supportedFrom: v0.1.0
+    EceDeploymentSecrets:
+      SecretName:
+        $importSecretMode: never # a Key Vault secret's name
+      EceSecretName:
+        $importSecretMode: never # which secret it is, not the secret
+      SecretLocation:
+        $importSecretMode: never # a Key Vault secret's URI, not the secret
+    SbeCredentials:
+      SecretName:
+        $importSecretMode: never # a Key Vault secret's name
+      EceSecretName:
+        $importSecretMode: never # which secret it is, not the secret
+      SecretLocation:
+        $importSecretMode: never # a Key Vault secret's URI, not the secret
+    ExtensionParameters:
+      ProtectedSettings:
+        $importSecretMode: required # an extension's credentials
+    OwnershipVoucherDetails:
+      OwnershipVoucher:
+        $importSecretMode: required # proves who owns the machine
+    DeploymentSettingsProperties:
+      ArcNodeResourceIds:
+        $referenceType: arm # the cluster's machines (our hybridcompute Machine)
+    # Polymorphic: the resource's own body has one property per variant below,
+    # exactly one set.
+    HciEdgeDevice:
+      $resourceEmbeddedInParent: EdgeDevice
+    HciEdgeDevice_STATUS:
+      $resourceEmbeddedInParent: EdgeDevice
+    WebProxyConfiguration:
+      ConnectionUri:
+        $importSecretMode: optional # may hold the proxy's credentials

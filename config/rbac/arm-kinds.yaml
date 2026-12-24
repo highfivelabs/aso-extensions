@@ -19,6 +19,8 @@ rules:
   - automation.azure.hfl.dev
   - avs.azure.hfl.dev
   - azurefleet.azure.hfl.dev
+  - azurestackhci.azure.hfl.dev
+  - azurestackhcivm.azure.hfl.dev
   - batch.azure.hfl.dev
   - cache.azure.hfl.dev
   - cdn.azure.hfl.dev
@@ -66,6 +68,7 @@ rules:
   - healthdataaiservices.azure.hfl.dev
   - hybridcompute.azure.hfl.dev
   - hybridconnectivity.azure.hfl.dev
+  - hybridcontainerservice.azure.hfl.dev
   - insights.azure.hfl.dev
   - iotcentral.azure.hfl.dev
   - keyvault.azure.hfl.dev
@@ -138,6 +141,8 @@ rules:
   - automation.azure.hfl.dev
   - avs.azure.hfl.dev
   - azurefleet.azure.hfl.dev
+  - azurestackhci.azure.hfl.dev
+  - azurestackhcivm.azure.hfl.dev
   - batch.azure.hfl.dev
   - cache.azure.hfl.dev
   - cdn.azure.hfl.dev
@@ -185,6 +190,7 @@ rules:
   - healthdataaiservices.azure.hfl.dev
   - hybridcompute.azure.hfl.dev
   - hybridconnectivity.azure.hfl.dev
+  - hybridcontainerservice.azure.hfl.dev
   - insights.azure.hfl.dev
   - iotcentral.azure.hfl.dev
   - keyvault.azure.hfl.dev

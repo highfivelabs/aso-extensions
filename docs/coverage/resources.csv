@@ -458,41 +458,41 @@ Microsoft.AzureSphere,Microsoft.AzureSphere/catalogs/products/deviceGroups/devic
 Microsoft.AzureStack,Microsoft.AzureStack/linkedSubscriptions,3,,0,,0,3,false,spec_api=2020-06-01-preview; spec-preview-only,3,0,0,3
 Microsoft.AzureStack,Microsoft.AzureStack/registrations,2,,0,,0,2,false,spec_api=2022-06-01,2,0,0,2
 Microsoft.AzureStack,Microsoft.AzureStack/registrations/customerSubscriptions,2,,0,,0,2,false,spec_api=2022-06-01,2,0,0,2
-Microsoft.AzureStackHCI,Microsoft.AzureStackHCI/clusters,19,,0,,0,19,false,spec_api=2026-10-01,19,0,0,19
-Microsoft.AzureStackHCI,Microsoft.AzureStackHCI/clusters/arcSettings,8,,0,,0,8,false,spec_api=2026-10-01,8,0,0,8
-Microsoft.AzureStackHCI,Microsoft.AzureStackHCI/clusters/arcSettings/extensions,8,,0,,0,8,false,spec_api=2026-10-01,8,0,0,8
-Microsoft.AzureStackHCI,Microsoft.AzureStackHCI/clusters/deploymentSettings,96,,0,,0,96,false,spec_api=2026-10-01,96,0,0,96
+Microsoft.AzureStackHCI,Microsoft.AzureStackHCI/clusters,19,,0,azurestackhci.azure.hfl.dev/Cluster,15,4,false,spec_api=2026-10-01; ours_api=2026-10-01,19,0,15,4
+Microsoft.AzureStackHCI,Microsoft.AzureStackHCI/clusters/arcSettings,8,,0,azurestackhci.azure.hfl.dev/ClustersArcSetting,8,0,false,spec_api=2026-10-01; ours_api=2026-10-01,8,0,8,0
+Microsoft.AzureStackHCI,Microsoft.AzureStackHCI/clusters/arcSettings/extensions,8,,0,azurestackhci.azure.hfl.dev/ClustersArcSettingsExtension,8,0,false,spec_api=2026-10-01; ours_api=2026-10-01,8,0,8,0
+Microsoft.AzureStackHCI,Microsoft.AzureStackHCI/clusters/deploymentSettings,96,,0,azurestackhci.azure.hfl.dev/ClustersDeploymentSetting,95,1,false,spec_api=2026-10-01; ours_api=2026-10-01,96,0,95,1
 Microsoft.AzureStackHCI,Microsoft.AzureStackHCI/clusters/jobs,13,,0,,0,13,false,spec_api=2026-10-01,13,0,0,13
-Microsoft.AzureStackHCI,Microsoft.AzureStackHCI/clusters/securitySettings,3,,0,,0,3,false,spec_api=2026-10-01,3,0,0,3
+Microsoft.AzureStackHCI,Microsoft.AzureStackHCI/clusters/securitySettings,3,,0,azurestackhci.azure.hfl.dev/ClustersSecuritySetting,3,0,false,spec_api=2026-10-01; ours_api=2026-10-01,3,0,3,0
 Microsoft.AzureStackHCI,Microsoft.AzureStackHCI/clusters/updates,41,,0,,0,41,false,spec_api=2026-10-01,41,0,0,41
 Microsoft.AzureStackHCI,Microsoft.AzureStackHCI/clusters/updates/updateRuns,13,,0,,0,13,false,spec_api=2026-10-01,13,0,0,13
 Microsoft.AzureStackHCI,Microsoft.AzureStackHCI/clusters/updateSummaries,30,,0,,0,30,false,spec_api=2026-10-01,14,0,0,14
-Microsoft.AzureStackHCI,Microsoft.AzureStackHCI/edgeDevices,11,,0,,0,11,false,spec_api=2026-10-01,11,0,0,11
+Microsoft.AzureStackHCI,Microsoft.AzureStackHCI/edgeDevices,11,,0,azurestackhci.azure.hfl.dev/EdgeDevice,11,0,false,spec_api=2026-10-01; ours_api=2026-10-01,11,0,11,0
 Microsoft.AzureStackHCI,Microsoft.AzureStackHCI/edgeDevices/jobs,8,,0,,0,8,false,spec_api=2026-10-01,8,0,0,8
-Microsoft.AzureStackHCI,Microsoft.AzureStackHCI/edgeMachines,41,,0,,0,41,false,spec_api=2026-10-01,41,0,0,41
-Microsoft.AzureStackHCI,Microsoft.AzureStackHCI/edgeMachines/deploymentSettings,15,,0,,0,15,false,spec_api=2026-10-01,15,0,0,15
-Microsoft.AzureStackHCI,Microsoft.AzureStackHCI/edgeMachines/disks,3,,0,,0,3,false,spec_api=2026-10-01,3,0,0,3
+Microsoft.AzureStackHCI,Microsoft.AzureStackHCI/edgeMachines,41,,0,azurestackhci.azure.hfl.dev/EdgeMachine,41,0,false,spec_api=2026-10-01; ours_api=2026-10-01,41,0,41,0
+Microsoft.AzureStackHCI,Microsoft.AzureStackHCI/edgeMachines/deploymentSettings,15,,0,azurestackhci.azure.hfl.dev/EdgeMachinesDeploymentSetting,15,0,false,spec_api=2026-10-01; ours_api=2026-10-01,15,0,15,0
+Microsoft.AzureStackHCI,Microsoft.AzureStackHCI/edgeMachines/disks,3,,0,azurestackhci.azure.hfl.dev/EdgeMachinesDisk,3,0,false,spec_api=2026-10-01; ours_api=2026-10-01,3,0,3,0
 Microsoft.AzureStackHCI,Microsoft.AzureStackHCI/edgeMachines/disks/jobs,6,,0,,0,6,false,spec_api=2026-10-01,6,0,0,6
 Microsoft.AzureStackHCI,Microsoft.AzureStackHCI/edgeMachines/disks/privilegedJobs,4,,0,,0,4,false,spec_api=2026-10-01,4,0,0,4
 Microsoft.AzureStackHCI,Microsoft.AzureStackHCI/edgeMachines/jobs,53,,0,,0,53,false,spec_api=2026-10-01,23,0,0,23
 Microsoft.AzureStackHCI,Microsoft.AzureStackHCI/edgeMachines/networkAdapters/jobs,18,,0,,0,18,false,spec_api=2026-10-01,18,0,0,18
-Microsoft.AzureStackHCI,Microsoft.AzureStackHCI/edgeMachines/securitySettings,1,,0,,0,1,false,spec_api=2026-10-01,1,0,0,1
+Microsoft.AzureStackHCI,Microsoft.AzureStackHCI/edgeMachines/securitySettings,1,,0,azurestackhci.azure.hfl.dev/EdgeMachinesSecuritySetting,0,1,false,spec_api=2026-10-01; ours_api=2026-10-01,1,0,0,1
 Microsoft.AzureStackHCI,Microsoft.AzureStackHCI/edgeMachines/volumes,1,,0,,0,1,false,spec_api=2026-10-01,1,0,0,1
-Microsoft.AzureStackHCI,Microsoft.AzureStackHCI/galleryImages,14,,0,,0,14,false,spec_api=2024-01-01,14,0,0,14
+Microsoft.AzureStackHCI,Microsoft.AzureStackHCI/galleryImages,14,,0,azurestackhcivm.azure.hfl.dev/GalleryImage,13,1,false,spec_api=2024-01-01; ours_api=2024-01-01,14,0,13,1
 Microsoft.AzureStackHCI,Microsoft.AzureStackHCI/loadBalancers,30,,0,,0,30,false,spec_api=2026-07-01-preview; spec-preview-only,30,0,0,30
-Microsoft.AzureStackHCI,Microsoft.AzureStackHCI/logicalNetworks,20,,0,,0,20,false,spec_api=2024-01-01,20,0,0,20
-Microsoft.AzureStackHCI,Microsoft.AzureStackHCI/marketplaceGalleryImages,13,,0,,0,13,false,spec_api=2024-01-01,13,0,0,13
+Microsoft.AzureStackHCI,Microsoft.AzureStackHCI/logicalNetworks,20,,0,azurestackhcivm.azure.hfl.dev/LogicalNetwork,19,1,false,spec_api=2024-01-01; ours_api=2024-01-01,20,0,19,1
+Microsoft.AzureStackHCI,Microsoft.AzureStackHCI/marketplaceGalleryImages,13,,0,azurestackhcivm.azure.hfl.dev/MarketplaceGalleryImage,12,1,false,spec_api=2024-01-01; ours_api=2024-01-01,13,0,12,1
 Microsoft.AzureStackHCI,Microsoft.AzureStackHCI/natGateways,5,,0,,0,5,false,spec_api=2026-07-01-preview; spec-preview-only,5,0,0,5
 Microsoft.AzureStackHCI,Microsoft.AzureStackHCI/natGateways/inboundRules,7,,0,,0,7,false,spec_api=2026-07-01-preview; spec-preview-only,7,0,0,7
-Microsoft.AzureStackHCI,Microsoft.AzureStackHCI/networkInterfaces,9,,0,,0,9,false,spec_api=2024-01-01,9,0,0,9
+Microsoft.AzureStackHCI,Microsoft.AzureStackHCI/networkInterfaces,9,,0,azurestackhcivm.azure.hfl.dev/NetworkInterface,9,0,false,spec_api=2024-01-01; ours_api=2024-01-01,9,0,9,0
 Microsoft.AzureStackHCI,Microsoft.AzureStackHCI/networkSecurityGroups,5,,0,,0,5,false,spec_api=2026-07-01-preview; spec-preview-only,5,0,0,5
 Microsoft.AzureStackHCI,Microsoft.AzureStackHCI/networkSecurityGroups/securityRules,11,,0,,0,11,false,spec_api=2026-07-01-preview; spec-preview-only,11,0,0,11
 Microsoft.AzureStackHCI,Microsoft.AzureStackHCI/publicIPAddresses,7,,0,,0,7,false,spec_api=2026-07-01-preview; spec-preview-only,7,0,0,7
 Microsoft.AzureStackHCI,Microsoft.AzureStackHCI/snapshots,6,,0,,0,6,false,spec_api=2026-07-01-preview; spec-preview-only,6,0,0,6
-Microsoft.AzureStackHCI,Microsoft.AzureStackHCI/storageContainers,5,,0,,0,5,false,spec_api=2024-01-01,5,0,0,5
-Microsoft.AzureStackHCI,Microsoft.AzureStackHCI/virtualHardDisks,12,,0,,0,12,false,spec_api=2024-01-01,12,0,0,12
-Microsoft.AzureStackHCI,Microsoft.AzureStackHCI/virtualMachineInstances,38,,0,,0,38,false,spec_api=2024-01-01,38,0,0,38
-Microsoft.AzureStackHCI,Microsoft.AzureStackHCI/virtualMachineInstances/guestAgents,3,,0,,0,3,false,spec_api=2024-01-01,3,0,0,3
+Microsoft.AzureStackHCI,Microsoft.AzureStackHCI/storageContainers,5,,0,azurestackhcivm.azure.hfl.dev/StorageContainer,5,0,false,spec_api=2024-01-01; ours_api=2024-01-01,5,0,5,0
+Microsoft.AzureStackHCI,Microsoft.AzureStackHCI/virtualHardDisks,12,,0,azurestackhcivm.azure.hfl.dev/VirtualHardDisk,12,0,false,spec_api=2024-01-01; ours_api=2024-01-01,12,0,12,0
+Microsoft.AzureStackHCI,Microsoft.AzureStackHCI/virtualMachineInstances,38,,0,azurestackhcivm.azure.hfl.dev/VirtualMachineInstance,37,1,false,spec_api=2024-01-01; ours_api=2024-01-01,38,0,37,1
+Microsoft.AzureStackHCI,Microsoft.AzureStackHCI/virtualMachineInstances/guestAgents,3,,0,azurestackhcivm.azure.hfl.dev/VirtualMachineInstancesGuestAgent,3,0,false,spec_api=2024-01-01; ours_api=2024-01-01,3,0,3,0
 Microsoft.AzureStackHCI,Microsoft.AzureStackHCI/virtualMachines,32,,0,,0,32,false,spec_api=2022-12-15-preview; spec-preview-only,32,0,0,32
 Microsoft.AzureStackHCI,Microsoft.AzureStackHCI/virtualMachines/extensions,10,,0,,0,10,false,spec_api=2022-12-15-preview; spec-preview-only,10,0,0,10
 Microsoft.AzureStackHCI,Microsoft.AzureStackHCI/virtualMachines/guestAgents,4,,0,,0,4,false,spec_api=2022-12-15-preview; spec-preview-only,4,0,0,4
@@ -1203,11 +1203,11 @@ Microsoft.HybridConnectivity,Microsoft.HybridConnectivity/endpoints/serviceConfi
 Microsoft.HybridConnectivity,Microsoft.HybridConnectivity/publicCloudConnectors,13,,0,hybridconnectivity.azure.hfl.dev/PublicCloudConnector,13,0,false,spec_api=2027-01-01; ours_api=2027-01-01,13,0,13,0
 Microsoft.HybridConnectivity,Microsoft.HybridConnectivity/solutionConfigurations,2,,0,hybridconnectivity.azure.hfl.dev/SolutionConfiguration,2,0,false,spec_api=2027-01-01; ours_api=2027-01-01,2,0,2,0
 Microsoft.HybridContainerService,Microsoft.HybridContainerService/kubernetesVersions,2,,0,,0,2,false,spec_api=2024-01-01,2,0,0,2
-Microsoft.HybridContainerService,Microsoft.HybridContainerService/provisionedClusterInstances,43,,0,,0,43,false,spec_api=2024-01-01,43,0,0,43
-Microsoft.HybridContainerService,Microsoft.HybridContainerService/provisionedClusterInstances/agentPools,16,,0,,0,16,false,spec_api=2024-01-01,16,0,0,16
-Microsoft.HybridContainerService,Microsoft.HybridContainerService/provisionedClusterInstances/hybridIdentityMetadata,2,,0,,0,2,false,spec_api=2024-01-01,2,0,0,2
+Microsoft.HybridContainerService,Microsoft.HybridContainerService/provisionedClusterInstances,43,,0,hybridcontainerservice.azure.hfl.dev/ProvisionedClusterInstance,43,0,false,spec_api=2024-01-01; ours_api=2024-01-01,43,0,43,0
+Microsoft.HybridContainerService,Microsoft.HybridContainerService/provisionedClusterInstances/agentPools,16,,0,hybridcontainerservice.azure.hfl.dev/ProvisionedClusterInstancesAgentPool,13,3,false,spec_api=2024-01-01; ours_api=2024-01-01,16,0,13,3
+Microsoft.HybridContainerService,Microsoft.HybridContainerService/provisionedClusterInstances/hybridIdentityMetadata,2,,0,hybridcontainerservice.azure.hfl.dev/ProvisionedClusterInstancesHybridIdentityMetadata,2,0,false,spec_api=2024-01-01; ours_api=2024-01-01,2,0,2,0
 Microsoft.HybridContainerService,Microsoft.HybridContainerService/skus,2,,0,,0,2,false,spec_api=2024-01-01,2,0,0,2
-Microsoft.HybridContainerService,Microsoft.HybridContainerService/virtualNetworks,15,,0,,0,15,false,spec_api=2024-01-01,15,0,0,15
+Microsoft.HybridContainerService,Microsoft.HybridContainerService/virtualNetworks,15,,0,hybridcontainerservice.azure.hfl.dev/VirtualNetwork,15,0,false,spec_api=2024-01-01; ours_api=2024-01-01,15,0,15,0
 Microsoft.HybridNetwork,Microsoft.HybridNetwork/configurationGroupValues,7,,0,,0,7,false,spec_api=2024-04-15,7,0,0,7
 Microsoft.HybridNetwork,Microsoft.HybridNetwork/devices,4,,0,,0,4,false,spec_api=2021-05-01,4,0,0,4
 Microsoft.HybridNetwork,Microsoft.HybridNetwork/locations/vendors/networkFunctions,16,,0,,0,16,false,spec_api=2021-05-01,16,0,0,16
