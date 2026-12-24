@@ -834,6 +834,9 @@ type SignalDefinitionProperties struct {
 	// AzureResourceMetric: Mutually exclusive with all other properties
 	AzureResourceMetric *ResourceMetricSignalDefinitionProperties `json:"azureResourceMetric,omitempty"`
 
+	// External: Mutually exclusive with all other properties
+	External *SignalDefinitionPropertiesExternal `json:"external,omitempty"`
+
 	// LogAnalyticsQuery: Mutually exclusive with all other properties
 	LogAnalyticsQuery *LogAnalyticsQuerySignalDefinitionProperties `json:"logAnalyticsQuery,omitempty"`
 
@@ -858,6 +861,16 @@ func (properties *SignalDefinitionProperties) ConvertToARM(resolved genruntime.C
 		}
 		azureResourceMetric := *azureResourceMetric_ARM.(*arm.ResourceMetricSignalDefinitionProperties)
 		result.AzureResourceMetric = &azureResourceMetric
+	}
+
+	// Set property "External":
+	if properties.External != nil {
+		external_ARM, err := properties.External.ConvertToARM(resolved)
+		if err != nil {
+			return nil, err
+		}
+		external := *external_ARM.(*arm.SignalDefinitionPropertiesExternal)
+		result.External = &external
 	}
 
 	// Set property "LogAnalyticsQuery":
@@ -905,6 +918,17 @@ func (properties *SignalDefinitionProperties) PopulateFromARM(owner genruntime.A
 		properties.AzureResourceMetric = &azureResourceMetric
 	}
 
+	// Set property "External":
+	if typedInput.External != nil {
+		var external1 SignalDefinitionPropertiesExternal
+		err := external1.PopulateFromARM(owner, *typedInput.External)
+		if err != nil {
+			return err
+		}
+		external := external1
+		properties.External = &external
+	}
+
 	// Set property "LogAnalyticsQuery":
 	if typedInput.LogAnalyticsQuery != nil {
 		var logAnalyticsQuery1 LogAnalyticsQuerySignalDefinitionProperties
@@ -944,6 +968,18 @@ func (properties *SignalDefinitionProperties) AssignProperties_From_SignalDefini
 		properties.AzureResourceMetric = &azureResourceMetric
 	} else {
 		properties.AzureResourceMetric = nil
+	}
+
+	// External
+	if source.External != nil {
+		var external SignalDefinitionPropertiesExternal
+		err := external.AssignProperties_From_SignalDefinitionPropertiesExternal(source.External)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_From_SignalDefinitionPropertiesExternal() to populate field External")
+		}
+		properties.External = &external
+	} else {
+		properties.External = nil
 	}
 
 	// LogAnalyticsQuery
@@ -989,6 +1025,18 @@ func (properties *SignalDefinitionProperties) AssignProperties_To_SignalDefiniti
 		destination.AzureResourceMetric = &azureResourceMetric
 	} else {
 		destination.AzureResourceMetric = nil
+	}
+
+	// External
+	if properties.External != nil {
+		var external storage.SignalDefinitionPropertiesExternal
+		err := properties.External.AssignProperties_To_SignalDefinitionPropertiesExternal(&external)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_To_SignalDefinitionPropertiesExternal() to populate field External")
+		}
+		destination.External = &external
+	} else {
+		destination.External = nil
 	}
 
 	// LogAnalyticsQuery
@@ -1041,6 +1089,18 @@ func (properties *SignalDefinitionProperties) Initialize_From_SignalDefinitionPr
 		properties.AzureResourceMetric = nil
 	}
 
+	// External
+	if source.External != nil {
+		var external SignalDefinitionPropertiesExternal
+		err := external.Initialize_From_SignalDefinitionPropertiesExternal_STATUS(source.External)
+		if err != nil {
+			return eris.Wrap(err, "calling Initialize_From_SignalDefinitionPropertiesExternal_STATUS() to populate field External")
+		}
+		properties.External = &external
+	} else {
+		properties.External = nil
+	}
+
 	// LogAnalyticsQuery
 	if source.LogAnalyticsQuery != nil {
 		var logAnalyticsQuery LogAnalyticsQuerySignalDefinitionProperties
@@ -1073,6 +1133,9 @@ type SignalDefinitionProperties_STATUS struct {
 	// AzureResourceMetric: Mutually exclusive with all other properties
 	AzureResourceMetric *ResourceMetricSignalDefinitionProperties_STATUS `json:"azureResourceMetric,omitempty"`
 
+	// External: Mutually exclusive with all other properties
+	External *SignalDefinitionPropertiesExternal_STATUS `json:"external,omitempty"`
+
 	// LogAnalyticsQuery: Mutually exclusive with all other properties
 	LogAnalyticsQuery *LogAnalyticsQuerySignalDefinitionProperties_STATUS `json:"logAnalyticsQuery,omitempty"`
 
@@ -1103,6 +1166,17 @@ func (properties *SignalDefinitionProperties_STATUS) PopulateFromARM(owner genru
 		}
 		azureResourceMetric := azureResourceMetric1
 		properties.AzureResourceMetric = &azureResourceMetric
+	}
+
+	// Set property "External":
+	if typedInput.External != nil {
+		var external1 SignalDefinitionPropertiesExternal_STATUS
+		err := external1.PopulateFromARM(owner, *typedInput.External)
+		if err != nil {
+			return err
+		}
+		external := external1
+		properties.External = &external
 	}
 
 	// Set property "LogAnalyticsQuery":
@@ -1144,6 +1218,18 @@ func (properties *SignalDefinitionProperties_STATUS) AssignProperties_From_Signa
 		properties.AzureResourceMetric = &azureResourceMetric
 	} else {
 		properties.AzureResourceMetric = nil
+	}
+
+	// External
+	if source.External != nil {
+		var external SignalDefinitionPropertiesExternal_STATUS
+		err := external.AssignProperties_From_SignalDefinitionPropertiesExternal_STATUS(source.External)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_From_SignalDefinitionPropertiesExternal_STATUS() to populate field External")
+		}
+		properties.External = &external
+	} else {
+		properties.External = nil
 	}
 
 	// LogAnalyticsQuery
@@ -1189,6 +1275,18 @@ func (properties *SignalDefinitionProperties_STATUS) AssignProperties_To_SignalD
 		destination.AzureResourceMetric = &azureResourceMetric
 	} else {
 		destination.AzureResourceMetric = nil
+	}
+
+	// External
+	if properties.External != nil {
+		var external storage.SignalDefinitionPropertiesExternal_STATUS
+		err := properties.External.AssignProperties_To_SignalDefinitionPropertiesExternal_STATUS(&external)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_To_SignalDefinitionPropertiesExternal_STATUS() to populate field External")
+		}
+		destination.External = &external
+	} else {
+		destination.External = nil
 	}
 
 	// LogAnalyticsQuery
@@ -3249,6 +3347,530 @@ func (properties *ResourceMetricSignalDefinitionProperties_STATUS) AssignPropert
 	return nil
 }
 
+type SignalDefinitionPropertiesExternal struct {
+	// +kubebuilder:validation:MaxLength=100
+	// +kubebuilder:validation:MinLength=1
+	// DataUnit: Unit of the signal result (e.g. Bytes, MilliSeconds, Percent, Count))
+	DataUnit *string `json:"dataUnit,omitempty"`
+
+	// +kubebuilder:validation:MaxLength=260
+	// +kubebuilder:validation:MinLength=1
+	// DisplayName: Display name
+	DisplayName *string `json:"displayName,omitempty"`
+
+	// +kubebuilder:validation:Required
+	// EvaluationRules: Evaluation rules for the signal definition
+	EvaluationRules *EvaluationRule `json:"evaluationRules,omitempty"`
+
+	// RefreshInterval: Interval in which the signal is being evaluated. Defaults to PT1M (1 minute).
+	RefreshInterval *SignalDefinitionPropertiesExternal_RefreshInterval `json:"refreshInterval,omitempty"`
+
+	// +kubebuilder:validation:Required
+	// SignalKind: Kind of the signal definition
+	SignalKind *SignalDefinitionPropertiesExternal_SignalKind `json:"signalKind,omitempty"`
+
+	// Tags: Optional set of tags (key-value pairs)
+	Tags map[string]String4096 `json:"tags,omitempty"`
+}
+
+var _ genruntime.ARMTransformer = &SignalDefinitionPropertiesExternal{}
+
+// ConvertToARM converts from a Kubernetes CRD object to an ARM object
+func (external *SignalDefinitionPropertiesExternal) ConvertToARM(resolved genruntime.ConvertToARMResolvedDetails) (interface{}, error) {
+	if external == nil {
+		return nil, nil
+	}
+	result := &arm.SignalDefinitionPropertiesExternal{}
+
+	// Set property "DataUnit":
+	if external.DataUnit != nil {
+		dataUnit := *external.DataUnit
+		result.DataUnit = &dataUnit
+	}
+
+	// Set property "DisplayName":
+	if external.DisplayName != nil {
+		displayName := *external.DisplayName
+		result.DisplayName = &displayName
+	}
+
+	// Set property "EvaluationRules":
+	if external.EvaluationRules != nil {
+		evaluationRules_ARM, err := external.EvaluationRules.ConvertToARM(resolved)
+		if err != nil {
+			return nil, err
+		}
+		evaluationRules := *evaluationRules_ARM.(*arm.EvaluationRule)
+		result.EvaluationRules = &evaluationRules
+	}
+
+	// Set property "RefreshInterval":
+	if external.RefreshInterval != nil {
+		var temp string
+		temp = string(*external.RefreshInterval)
+		refreshInterval := arm.SignalDefinitionPropertiesExternal_RefreshInterval(temp)
+		result.RefreshInterval = &refreshInterval
+	}
+
+	// Set property "SignalKind":
+	if external.SignalKind != nil {
+		var temp arm.SignalDefinitionPropertiesExternal_SignalKind
+		var temp1 string
+		temp1 = string(*external.SignalKind)
+		temp = arm.SignalDefinitionPropertiesExternal_SignalKind(temp1)
+		result.SignalKind = temp
+	}
+
+	// Set property "Tags":
+	if external.Tags != nil {
+		result.Tags = make(map[string]string, len(external.Tags))
+		for key, value := range external.Tags {
+			result.Tags[key] = string(value)
+		}
+	}
+	return result, nil
+}
+
+// NewEmptyARMValue returns an empty ARM value suitable for deserializing into
+func (external *SignalDefinitionPropertiesExternal) NewEmptyARMValue() genruntime.ARMResourceStatus {
+	return &arm.SignalDefinitionPropertiesExternal{}
+}
+
+// PopulateFromARM populates a Kubernetes CRD object from an Azure ARM object
+func (external *SignalDefinitionPropertiesExternal) PopulateFromARM(owner genruntime.ArbitraryOwnerReference, armInput interface{}) error {
+	typedInput, ok := armInput.(arm.SignalDefinitionPropertiesExternal)
+	if !ok {
+		return fmt.Errorf("unexpected type supplied for PopulateFromARM() function. Expected arm.SignalDefinitionPropertiesExternal, got %T", armInput)
+	}
+
+	// Set property "DataUnit":
+	if typedInput.DataUnit != nil {
+		dataUnit := *typedInput.DataUnit
+		external.DataUnit = &dataUnit
+	}
+
+	// Set property "DisplayName":
+	if typedInput.DisplayName != nil {
+		displayName := *typedInput.DisplayName
+		external.DisplayName = &displayName
+	}
+
+	// Set property "EvaluationRules":
+	if typedInput.EvaluationRules != nil {
+		var evaluationRules1 EvaluationRule
+		err := evaluationRules1.PopulateFromARM(owner, *typedInput.EvaluationRules)
+		if err != nil {
+			return err
+		}
+		evaluationRules := evaluationRules1
+		external.EvaluationRules = &evaluationRules
+	}
+
+	// Set property "RefreshInterval":
+	if typedInput.RefreshInterval != nil {
+		var temp string
+		temp = string(*typedInput.RefreshInterval)
+		refreshInterval := SignalDefinitionPropertiesExternal_RefreshInterval(temp)
+		external.RefreshInterval = &refreshInterval
+	}
+
+	// Set property "SignalKind":
+	var temp SignalDefinitionPropertiesExternal_SignalKind
+	var temp1 string
+	temp1 = string(typedInput.SignalKind)
+	temp = SignalDefinitionPropertiesExternal_SignalKind(temp1)
+	external.SignalKind = &temp
+
+	// Set property "Tags":
+	if typedInput.Tags != nil {
+		external.Tags = make(map[string]String4096, len(typedInput.Tags))
+		for key, value := range typedInput.Tags {
+			external.Tags[key] = String4096(value)
+		}
+	}
+
+	// No error
+	return nil
+}
+
+// AssignProperties_From_SignalDefinitionPropertiesExternal populates our SignalDefinitionPropertiesExternal from the provided source SignalDefinitionPropertiesExternal
+func (external *SignalDefinitionPropertiesExternal) AssignProperties_From_SignalDefinitionPropertiesExternal(source *storage.SignalDefinitionPropertiesExternal) error {
+
+	// DataUnit
+	external.DataUnit = genruntime.ClonePointerToString(source.DataUnit)
+
+	// DisplayName
+	external.DisplayName = genruntime.ClonePointerToString(source.DisplayName)
+
+	// EvaluationRules
+	if source.EvaluationRules != nil {
+		var evaluationRule EvaluationRule
+		err := evaluationRule.AssignProperties_From_EvaluationRule(source.EvaluationRules)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_From_EvaluationRule() to populate field EvaluationRules")
+		}
+		external.EvaluationRules = &evaluationRule
+	} else {
+		external.EvaluationRules = nil
+	}
+
+	// RefreshInterval
+	if source.RefreshInterval != nil {
+		refreshInterval := *source.RefreshInterval
+		refreshIntervalTemp := genruntime.ToEnum(refreshInterval, signalDefinitionPropertiesExternal_RefreshInterval_Values)
+		external.RefreshInterval = &refreshIntervalTemp
+	} else {
+		external.RefreshInterval = nil
+	}
+
+	// SignalKind
+	if source.SignalKind != nil {
+		signalKind := *source.SignalKind
+		signalKindTemp := genruntime.ToEnum(signalKind, signalDefinitionPropertiesExternal_SignalKind_Values)
+		external.SignalKind = &signalKindTemp
+	} else {
+		external.SignalKind = nil
+	}
+
+	// Tags
+	if source.Tags != nil {
+		tagMap := make(map[string]String4096, len(source.Tags))
+		for tagKey, tagValue := range source.Tags {
+			tagMap[tagKey] = String4096(tagValue)
+		}
+		external.Tags = tagMap
+	} else {
+		external.Tags = nil
+	}
+
+	// No error
+	return nil
+}
+
+// AssignProperties_To_SignalDefinitionPropertiesExternal populates the provided destination SignalDefinitionPropertiesExternal from our SignalDefinitionPropertiesExternal
+func (external *SignalDefinitionPropertiesExternal) AssignProperties_To_SignalDefinitionPropertiesExternal(destination *storage.SignalDefinitionPropertiesExternal) error {
+	// Create a new property bag
+	propertyBag := genruntime.NewPropertyBag()
+
+	// DataUnit
+	destination.DataUnit = genruntime.ClonePointerToString(external.DataUnit)
+
+	// DisplayName
+	destination.DisplayName = genruntime.ClonePointerToString(external.DisplayName)
+
+	// EvaluationRules
+	if external.EvaluationRules != nil {
+		var evaluationRule storage.EvaluationRule
+		err := external.EvaluationRules.AssignProperties_To_EvaluationRule(&evaluationRule)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_To_EvaluationRule() to populate field EvaluationRules")
+		}
+		destination.EvaluationRules = &evaluationRule
+	} else {
+		destination.EvaluationRules = nil
+	}
+
+	// RefreshInterval
+	if external.RefreshInterval != nil {
+		refreshInterval := string(*external.RefreshInterval)
+		destination.RefreshInterval = &refreshInterval
+	} else {
+		destination.RefreshInterval = nil
+	}
+
+	// SignalKind
+	if external.SignalKind != nil {
+		signalKind := string(*external.SignalKind)
+		destination.SignalKind = &signalKind
+	} else {
+		destination.SignalKind = nil
+	}
+
+	// Tags
+	if external.Tags != nil {
+		tagMap := make(map[string]string, len(external.Tags))
+		for tagKey, tagValue := range external.Tags {
+			tagMap[tagKey] = string(tagValue)
+		}
+		destination.Tags = tagMap
+	} else {
+		destination.Tags = nil
+	}
+
+	// Update the property bag
+	if len(propertyBag) > 0 {
+		destination.PropertyBag = propertyBag
+	} else {
+		destination.PropertyBag = nil
+	}
+
+	// No error
+	return nil
+}
+
+// Initialize_From_SignalDefinitionPropertiesExternal_STATUS populates our SignalDefinitionPropertiesExternal from the provided source SignalDefinitionPropertiesExternal_STATUS
+func (external *SignalDefinitionPropertiesExternal) Initialize_From_SignalDefinitionPropertiesExternal_STATUS(source *SignalDefinitionPropertiesExternal_STATUS) error {
+
+	// DataUnit
+	external.DataUnit = genruntime.ClonePointerToString(source.DataUnit)
+
+	// DisplayName
+	external.DisplayName = genruntime.ClonePointerToString(source.DisplayName)
+
+	// EvaluationRules
+	if source.EvaluationRules != nil {
+		var evaluationRule EvaluationRule
+		err := evaluationRule.Initialize_From_EvaluationRule_STATUS(source.EvaluationRules)
+		if err != nil {
+			return eris.Wrap(err, "calling Initialize_From_EvaluationRule_STATUS() to populate field EvaluationRules")
+		}
+		external.EvaluationRules = &evaluationRule
+	} else {
+		external.EvaluationRules = nil
+	}
+
+	// RefreshInterval
+	if source.RefreshInterval != nil {
+		refreshInterval := genruntime.ToEnum(string(*source.RefreshInterval), signalDefinitionPropertiesExternal_RefreshInterval_Values)
+		external.RefreshInterval = &refreshInterval
+	} else {
+		external.RefreshInterval = nil
+	}
+
+	// SignalKind
+	if source.SignalKind != nil {
+		signalKind := genruntime.ToEnum(string(*source.SignalKind), signalDefinitionPropertiesExternal_SignalKind_Values)
+		external.SignalKind = &signalKind
+	} else {
+		external.SignalKind = nil
+	}
+
+	// Tags
+	if source.Tags != nil {
+		tagMap := make(map[string]String4096, len(source.Tags))
+		for tagKey, tagValue := range source.Tags {
+			tagMap[tagKey] = String4096(tagValue)
+		}
+		external.Tags = tagMap
+	} else {
+		external.Tags = nil
+	}
+
+	// No error
+	return nil
+}
+
+type SignalDefinitionPropertiesExternal_STATUS struct {
+	// DataUnit: Unit of the signal result (e.g. Bytes, MilliSeconds, Percent, Count))
+	DataUnit *string `json:"dataUnit,omitempty"`
+
+	// DisplayName: Display name
+	DisplayName *string `json:"displayName,omitempty"`
+
+	// EvaluationRules: Evaluation rules for the signal definition
+	EvaluationRules *EvaluationRule_STATUS `json:"evaluationRules,omitempty"`
+
+	// ProvisioningState: The status of the last operation.
+	ProvisioningState *HealthModelProvisioningState_STATUS `json:"provisioningState,omitempty"`
+
+	// RefreshInterval: Interval in which the signal is being evaluated. Defaults to PT1M (1 minute).
+	RefreshInterval *SignalDefinitionPropertiesExternal_RefreshInterval_STATUS `json:"refreshInterval,omitempty"`
+
+	// SignalKind: Kind of the signal definition
+	SignalKind *SignalDefinitionPropertiesExternal_SignalKind_STATUS `json:"signalKind,omitempty"`
+
+	// Tags: Optional set of tags (key-value pairs)
+	Tags map[string]string `json:"tags,omitempty"`
+}
+
+var _ genruntime.FromARMConverter = &SignalDefinitionPropertiesExternal_STATUS{}
+
+// NewEmptyARMValue returns an empty ARM value suitable for deserializing into
+func (external *SignalDefinitionPropertiesExternal_STATUS) NewEmptyARMValue() genruntime.ARMResourceStatus {
+	return &arm.SignalDefinitionPropertiesExternal_STATUS{}
+}
+
+// PopulateFromARM populates a Kubernetes CRD object from an Azure ARM object
+func (external *SignalDefinitionPropertiesExternal_STATUS) PopulateFromARM(owner genruntime.ArbitraryOwnerReference, armInput interface{}) error {
+	typedInput, ok := armInput.(arm.SignalDefinitionPropertiesExternal_STATUS)
+	if !ok {
+		return fmt.Errorf("unexpected type supplied for PopulateFromARM() function. Expected arm.SignalDefinitionPropertiesExternal_STATUS, got %T", armInput)
+	}
+
+	// Set property "DataUnit":
+	if typedInput.DataUnit != nil {
+		dataUnit := *typedInput.DataUnit
+		external.DataUnit = &dataUnit
+	}
+
+	// Set property "DisplayName":
+	if typedInput.DisplayName != nil {
+		displayName := *typedInput.DisplayName
+		external.DisplayName = &displayName
+	}
+
+	// Set property "EvaluationRules":
+	if typedInput.EvaluationRules != nil {
+		var evaluationRules1 EvaluationRule_STATUS
+		err := evaluationRules1.PopulateFromARM(owner, *typedInput.EvaluationRules)
+		if err != nil {
+			return err
+		}
+		evaluationRules := evaluationRules1
+		external.EvaluationRules = &evaluationRules
+	}
+
+	// Set property "ProvisioningState":
+	if typedInput.ProvisioningState != nil {
+		var temp string
+		temp = string(*typedInput.ProvisioningState)
+		provisioningState := HealthModelProvisioningState_STATUS(temp)
+		external.ProvisioningState = &provisioningState
+	}
+
+	// Set property "RefreshInterval":
+	if typedInput.RefreshInterval != nil {
+		var temp string
+		temp = string(*typedInput.RefreshInterval)
+		refreshInterval := SignalDefinitionPropertiesExternal_RefreshInterval_STATUS(temp)
+		external.RefreshInterval = &refreshInterval
+	}
+
+	// Set property "SignalKind":
+	var temp SignalDefinitionPropertiesExternal_SignalKind_STATUS
+	var temp1 string
+	temp1 = string(typedInput.SignalKind)
+	temp = SignalDefinitionPropertiesExternal_SignalKind_STATUS(temp1)
+	external.SignalKind = &temp
+
+	// Set property "Tags":
+	if typedInput.Tags != nil {
+		external.Tags = make(map[string]string, len(typedInput.Tags))
+		for key, value := range typedInput.Tags {
+			external.Tags[key] = value
+		}
+	}
+
+	// No error
+	return nil
+}
+
+// AssignProperties_From_SignalDefinitionPropertiesExternal_STATUS populates our SignalDefinitionPropertiesExternal_STATUS from the provided source SignalDefinitionPropertiesExternal_STATUS
+func (external *SignalDefinitionPropertiesExternal_STATUS) AssignProperties_From_SignalDefinitionPropertiesExternal_STATUS(source *storage.SignalDefinitionPropertiesExternal_STATUS) error {
+
+	// DataUnit
+	external.DataUnit = genruntime.ClonePointerToString(source.DataUnit)
+
+	// DisplayName
+	external.DisplayName = genruntime.ClonePointerToString(source.DisplayName)
+
+	// EvaluationRules
+	if source.EvaluationRules != nil {
+		var evaluationRule EvaluationRule_STATUS
+		err := evaluationRule.AssignProperties_From_EvaluationRule_STATUS(source.EvaluationRules)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_From_EvaluationRule_STATUS() to populate field EvaluationRules")
+		}
+		external.EvaluationRules = &evaluationRule
+	} else {
+		external.EvaluationRules = nil
+	}
+
+	// ProvisioningState
+	if source.ProvisioningState != nil {
+		provisioningState := *source.ProvisioningState
+		provisioningStateTemp := genruntime.ToEnum(provisioningState, healthModelProvisioningState_STATUS_Values)
+		external.ProvisioningState = &provisioningStateTemp
+	} else {
+		external.ProvisioningState = nil
+	}
+
+	// RefreshInterval
+	if source.RefreshInterval != nil {
+		refreshInterval := *source.RefreshInterval
+		refreshIntervalTemp := genruntime.ToEnum(refreshInterval, signalDefinitionPropertiesExternal_RefreshInterval_STATUS_Values)
+		external.RefreshInterval = &refreshIntervalTemp
+	} else {
+		external.RefreshInterval = nil
+	}
+
+	// SignalKind
+	if source.SignalKind != nil {
+		signalKind := *source.SignalKind
+		signalKindTemp := genruntime.ToEnum(signalKind, signalDefinitionPropertiesExternal_SignalKind_STATUS_Values)
+		external.SignalKind = &signalKindTemp
+	} else {
+		external.SignalKind = nil
+	}
+
+	// Tags
+	external.Tags = genruntime.CloneMapOfStringToString(source.Tags)
+
+	// No error
+	return nil
+}
+
+// AssignProperties_To_SignalDefinitionPropertiesExternal_STATUS populates the provided destination SignalDefinitionPropertiesExternal_STATUS from our SignalDefinitionPropertiesExternal_STATUS
+func (external *SignalDefinitionPropertiesExternal_STATUS) AssignProperties_To_SignalDefinitionPropertiesExternal_STATUS(destination *storage.SignalDefinitionPropertiesExternal_STATUS) error {
+	// Create a new property bag
+	propertyBag := genruntime.NewPropertyBag()
+
+	// DataUnit
+	destination.DataUnit = genruntime.ClonePointerToString(external.DataUnit)
+
+	// DisplayName
+	destination.DisplayName = genruntime.ClonePointerToString(external.DisplayName)
+
+	// EvaluationRules
+	if external.EvaluationRules != nil {
+		var evaluationRule storage.EvaluationRule_STATUS
+		err := external.EvaluationRules.AssignProperties_To_EvaluationRule_STATUS(&evaluationRule)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_To_EvaluationRule_STATUS() to populate field EvaluationRules")
+		}
+		destination.EvaluationRules = &evaluationRule
+	} else {
+		destination.EvaluationRules = nil
+	}
+
+	// ProvisioningState
+	if external.ProvisioningState != nil {
+		provisioningState := string(*external.ProvisioningState)
+		destination.ProvisioningState = &provisioningState
+	} else {
+		destination.ProvisioningState = nil
+	}
+
+	// RefreshInterval
+	if external.RefreshInterval != nil {
+		refreshInterval := string(*external.RefreshInterval)
+		destination.RefreshInterval = &refreshInterval
+	} else {
+		destination.RefreshInterval = nil
+	}
+
+	// SignalKind
+	if external.SignalKind != nil {
+		signalKind := string(*external.SignalKind)
+		destination.SignalKind = &signalKind
+	} else {
+		destination.SignalKind = nil
+	}
+
+	// Tags
+	destination.Tags = genruntime.CloneMapOfStringToString(external.Tags)
+
+	// Update the property bag
+	if len(propertyBag) > 0 {
+		destination.PropertyBag = propertyBag
+	} else {
+		destination.PropertyBag = nil
+	}
+
+	// No error
+	return nil
+}
+
 // Evaluation rule for a signal definition
 type EvaluationRule struct {
 	// DegradedRule: Degraded rule with static threshold.
@@ -3791,6 +4413,72 @@ const ResourceMetricSignalDefinitionProperties_SignalKind_STATUS_AzureResourceMe
 // Mapping from string to ResourceMetricSignalDefinitionProperties_SignalKind_STATUS
 var resourceMetricSignalDefinitionProperties_SignalKind_STATUS_Values = map[string]ResourceMetricSignalDefinitionProperties_SignalKind_STATUS{
 	"azureresourcemetric": ResourceMetricSignalDefinitionProperties_SignalKind_STATUS_AzureResourceMetric,
+}
+
+// +kubebuilder:validation:Enum={"PT10M","PT15M","PT1H","PT1M","PT2H","PT30M","PT5M"}
+type SignalDefinitionPropertiesExternal_RefreshInterval string
+
+const (
+	SignalDefinitionPropertiesExternal_RefreshInterval_PT10M = SignalDefinitionPropertiesExternal_RefreshInterval("PT10M")
+	SignalDefinitionPropertiesExternal_RefreshInterval_PT15M = SignalDefinitionPropertiesExternal_RefreshInterval("PT15M")
+	SignalDefinitionPropertiesExternal_RefreshInterval_PT1H  = SignalDefinitionPropertiesExternal_RefreshInterval("PT1H")
+	SignalDefinitionPropertiesExternal_RefreshInterval_PT1M  = SignalDefinitionPropertiesExternal_RefreshInterval("PT1M")
+	SignalDefinitionPropertiesExternal_RefreshInterval_PT2H  = SignalDefinitionPropertiesExternal_RefreshInterval("PT2H")
+	SignalDefinitionPropertiesExternal_RefreshInterval_PT30M = SignalDefinitionPropertiesExternal_RefreshInterval("PT30M")
+	SignalDefinitionPropertiesExternal_RefreshInterval_PT5M  = SignalDefinitionPropertiesExternal_RefreshInterval("PT5M")
+)
+
+// Mapping from string to SignalDefinitionPropertiesExternal_RefreshInterval
+var signalDefinitionPropertiesExternal_RefreshInterval_Values = map[string]SignalDefinitionPropertiesExternal_RefreshInterval{
+	"pt10m": SignalDefinitionPropertiesExternal_RefreshInterval_PT10M,
+	"pt15m": SignalDefinitionPropertiesExternal_RefreshInterval_PT15M,
+	"pt1h":  SignalDefinitionPropertiesExternal_RefreshInterval_PT1H,
+	"pt1m":  SignalDefinitionPropertiesExternal_RefreshInterval_PT1M,
+	"pt2h":  SignalDefinitionPropertiesExternal_RefreshInterval_PT2H,
+	"pt30m": SignalDefinitionPropertiesExternal_RefreshInterval_PT30M,
+	"pt5m":  SignalDefinitionPropertiesExternal_RefreshInterval_PT5M,
+}
+
+type SignalDefinitionPropertiesExternal_RefreshInterval_STATUS string
+
+const (
+	SignalDefinitionPropertiesExternal_RefreshInterval_STATUS_PT10M = SignalDefinitionPropertiesExternal_RefreshInterval_STATUS("PT10M")
+	SignalDefinitionPropertiesExternal_RefreshInterval_STATUS_PT15M = SignalDefinitionPropertiesExternal_RefreshInterval_STATUS("PT15M")
+	SignalDefinitionPropertiesExternal_RefreshInterval_STATUS_PT1H  = SignalDefinitionPropertiesExternal_RefreshInterval_STATUS("PT1H")
+	SignalDefinitionPropertiesExternal_RefreshInterval_STATUS_PT1M  = SignalDefinitionPropertiesExternal_RefreshInterval_STATUS("PT1M")
+	SignalDefinitionPropertiesExternal_RefreshInterval_STATUS_PT2H  = SignalDefinitionPropertiesExternal_RefreshInterval_STATUS("PT2H")
+	SignalDefinitionPropertiesExternal_RefreshInterval_STATUS_PT30M = SignalDefinitionPropertiesExternal_RefreshInterval_STATUS("PT30M")
+	SignalDefinitionPropertiesExternal_RefreshInterval_STATUS_PT5M  = SignalDefinitionPropertiesExternal_RefreshInterval_STATUS("PT5M")
+)
+
+// Mapping from string to SignalDefinitionPropertiesExternal_RefreshInterval_STATUS
+var signalDefinitionPropertiesExternal_RefreshInterval_STATUS_Values = map[string]SignalDefinitionPropertiesExternal_RefreshInterval_STATUS{
+	"pt10m": SignalDefinitionPropertiesExternal_RefreshInterval_STATUS_PT10M,
+	"pt15m": SignalDefinitionPropertiesExternal_RefreshInterval_STATUS_PT15M,
+	"pt1h":  SignalDefinitionPropertiesExternal_RefreshInterval_STATUS_PT1H,
+	"pt1m":  SignalDefinitionPropertiesExternal_RefreshInterval_STATUS_PT1M,
+	"pt2h":  SignalDefinitionPropertiesExternal_RefreshInterval_STATUS_PT2H,
+	"pt30m": SignalDefinitionPropertiesExternal_RefreshInterval_STATUS_PT30M,
+	"pt5m":  SignalDefinitionPropertiesExternal_RefreshInterval_STATUS_PT5M,
+}
+
+// +kubebuilder:validation:Enum={"External"}
+type SignalDefinitionPropertiesExternal_SignalKind string
+
+const SignalDefinitionPropertiesExternal_SignalKind_External = SignalDefinitionPropertiesExternal_SignalKind("External")
+
+// Mapping from string to SignalDefinitionPropertiesExternal_SignalKind
+var signalDefinitionPropertiesExternal_SignalKind_Values = map[string]SignalDefinitionPropertiesExternal_SignalKind{
+	"external": SignalDefinitionPropertiesExternal_SignalKind_External,
+}
+
+type SignalDefinitionPropertiesExternal_SignalKind_STATUS string
+
+const SignalDefinitionPropertiesExternal_SignalKind_STATUS_External = SignalDefinitionPropertiesExternal_SignalKind_STATUS("External")
+
+// Mapping from string to SignalDefinitionPropertiesExternal_SignalKind_STATUS
+var signalDefinitionPropertiesExternal_SignalKind_STATUS_Values = map[string]SignalDefinitionPropertiesExternal_SignalKind_STATUS{
+	"external": SignalDefinitionPropertiesExternal_SignalKind_STATUS_External,
 }
 
 // Threshold-based evaluation rule for a signal definition

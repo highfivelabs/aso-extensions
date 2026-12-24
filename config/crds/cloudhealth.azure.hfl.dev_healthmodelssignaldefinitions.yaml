@@ -323,6 +323,116 @@ spec:
                     - signalKind
                     - timeGrain
                     type: object
+                  external:
+                    description: 'External: Mutually exclusive with all other properties'
+                    properties:
+                      dataUnit:
+                        description: 'DataUnit: Unit of the signal result (e.g. Bytes,
+                          MilliSeconds, Percent, Count))'
+                        maxLength: 100
+                        minLength: 1
+                        type: string
+                      displayName:
+                        description: 'DisplayName: Display name'
+                        maxLength: 260
+                        minLength: 1
+                        type: string
+                      evaluationRules:
+                        description: 'EvaluationRules: Evaluation rules for the signal
+                          definition'
+                        properties:
+                          degradedRule:
+                            description: 'DegradedRule: Degraded rule with static
+                              threshold.'
+                            properties:
+                              operator:
+                                description: 'Operator: Operator how to compare the
+                                  signal value with the threshold'
+                                enum:
+                                - Dynamic
+                                - Equal
+                                - GreaterThan
+                                - GreaterThanOrEqual
+                                - LessThan
+                                - LessThanOrEqual
+                                - NotEqual
+                                type: string
+                              sensitivity:
+                                description: 'Sensitivity: Sensitivity level for dynamic
+                                  threshold detection. Only applicable when operator
+                                  is Dynamic.'
+                                enum:
+                                - High
+                                - Low
+                                - Medium
+                                type: string
+                              threshold:
+                                description: 'Threshold: Threshold value'
+                                type: number
+                            required:
+                            - operator
+                            type: object
+                          unhealthyRule:
+                            description: 'UnhealthyRule: Unhealthy rule with static
+                              threshold.'
+                            properties:
+                              operator:
+                                description: 'Operator: Operator how to compare the
+                                  signal value with the threshold'
+                                enum:
+                                - Dynamic
+                                - Equal
+                                - GreaterThan
+                                - GreaterThanOrEqual
+                                - LessThan
+                                - LessThanOrEqual
+                                - NotEqual
+                                type: string
+                              sensitivity:
+                                description: 'Sensitivity: Sensitivity level for dynamic
+                                  threshold detection. Only applicable when operator
+                                  is Dynamic.'
+                                enum:
+                                - High
+                                - Low
+                                - Medium
+                                type: string
+                              threshold:
+                                description: 'Threshold: Threshold value'
+                                type: number
+                            required:
+                            - operator
+                            type: object
+                        required:
+                        - unhealthyRule
+                        type: object
+                      refreshInterval:
+                        description: 'RefreshInterval: Interval in which the signal
+                          is being evaluated. Defaults to PT1M (1 minute).'
+                        enum:
+                        - PT10M
+                        - PT15M
+                        - PT1H
+                        - PT1M
+                        - PT2H
+                        - PT30M
+                        - PT5M
+                        type: string
+                      signalKind:
+                        description: 'SignalKind: Kind of the signal definition'
+                        enum:
+                        - External
+                        type: string
+                      tags:
+                        additionalProperties:
+                          maxLength: 4096
+                          type: string
+                        description: 'Tags: Optional set of tags (key-value pairs)'
+                        type: object
+                    required:
+                    - evaluationRules
+                    - signalKind
+                    type: object
                   logAnalyticsQuery:
                     description: 'LogAnalyticsQuery: Mutually exclusive with all other
                       properties'
@@ -726,6 +836,71 @@ spec:
                         description: 'TimeGrain: Time range of signal. ISO duration
                           format like PT10M.'
                         type: string
+                    type: object
+                  external:
+                    description: 'External: Mutually exclusive with all other properties'
+                    properties:
+                      dataUnit:
+                        description: 'DataUnit: Unit of the signal result (e.g. Bytes,
+                          MilliSeconds, Percent, Count))'
+                        type: string
+                      displayName:
+                        description: 'DisplayName: Display name'
+                        type: string
+                      evaluationRules:
+                        description: 'EvaluationRules: Evaluation rules for the signal
+                          definition'
+                        properties:
+                          degradedRule:
+                            description: 'DegradedRule: Degraded rule with static
+                              threshold.'
+                            properties:
+                              operator:
+                                description: 'Operator: Operator how to compare the
+                                  signal value with the threshold'
+                                type: string
+                              sensitivity:
+                                description: 'Sensitivity: Sensitivity level for dynamic
+                                  threshold detection. Only applicable when operator
+                                  is Dynamic.'
+                                type: string
+                              threshold:
+                                description: 'Threshold: Threshold value'
+                                type: number
+                            type: object
+                          unhealthyRule:
+                            description: 'UnhealthyRule: Unhealthy rule with static
+                              threshold.'
+                            properties:
+                              operator:
+                                description: 'Operator: Operator how to compare the
+                                  signal value with the threshold'
+                                type: string
+                              sensitivity:
+                                description: 'Sensitivity: Sensitivity level for dynamic
+                                  threshold detection. Only applicable when operator
+                                  is Dynamic.'
+                                type: string
+                              threshold:
+                                description: 'Threshold: Threshold value'
+                                type: number
+                            type: object
+                        type: object
+                      provisioningState:
+                        description: 'ProvisioningState: The status of the last operation.'
+                        type: string
+                      refreshInterval:
+                        description: 'RefreshInterval: Interval in which the signal
+                          is being evaluated. Defaults to PT1M (1 minute).'
+                        type: string
+                      signalKind:
+                        description: 'SignalKind: Kind of the signal definition'
+                        type: string
+                      tags:
+                        additionalProperties:
+                          type: string
+                        description: 'Tags: Optional set of tags (key-value pairs)'
+                        type: object
                     type: object
                   logAnalyticsQuery:
                     description: 'LogAnalyticsQuery: Mutually exclusive with all other

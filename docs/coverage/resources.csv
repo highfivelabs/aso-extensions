@@ -1272,19 +1272,19 @@ Microsoft.Intune,Microsoft.Intune/locations/iosPolicies/groups,1,,0,,0,1,false,s
 Microsoft.IoTCentral,Microsoft.IoTCentral/iotApps,7,,0,iotcentral.azure.hfl.dev/IotApp,7,0,false,spec_api=2021-06-01; ours_api=2021-06-01,7,0,7,0
 Microsoft.IoTFirmwareDefense,Microsoft.IoTFirmwareDefense/workspaces,8,,0,,0,8,false,spec_api=2025-08-02,8,0,0,8
 Microsoft.IoTFirmwareDefense,Microsoft.IoTFirmwareDefense/workspaces/firmwares,9,,0,,0,9,false,spec_api=2025-08-02,9,0,0,9
-Microsoft.IoTOperations,Microsoft.IoTOperations/instances,13,,0,,0,13,false,spec_api=2026-10-01,13,0,0,13
-Microsoft.IoTOperations,Microsoft.IoTOperations/instances/akriConnectorTemplates,47,,0,,0,47,false,spec_api=2026-10-01,47,0,0,47
-Microsoft.IoTOperations,Microsoft.IoTOperations/instances/akriConnectorTemplates/connectors,3,,0,,0,3,false,spec_api=2026-10-01,3,0,0,3
-Microsoft.IoTOperations,Microsoft.IoTOperations/instances/akriServices,3,,0,,0,3,false,spec_api=2026-10-01,3,0,0,3
-Microsoft.IoTOperations,Microsoft.IoTOperations/instances/brokers,99,,0,,0,99,false,spec_api=2026-10-01,83,0,0,83
-Microsoft.IoTOperations,Microsoft.IoTOperations/instances/brokers/authentications,12,,0,,0,12,false,spec_api=2026-10-01,12,0,0,12
-Microsoft.IoTOperations,Microsoft.IoTOperations/instances/brokers/authorizations,12,,0,,0,12,false,spec_api=2026-10-01,12,0,0,12
-Microsoft.IoTOperations,Microsoft.IoTOperations/instances/brokers/listeners,21,,0,,0,21,false,spec_api=2026-10-01,21,0,0,21
-Microsoft.IoTOperations,Microsoft.IoTOperations/instances/dataflowEndpoints,82,,0,,0,82,false,spec_api=2026-10-01,82,0,0,82
-Microsoft.IoTOperations,Microsoft.IoTOperations/instances/dataflowProfiles,5,,0,,0,5,false,spec_api=2026-10-01,5,0,0,5
-Microsoft.IoTOperations,Microsoft.IoTOperations/instances/dataflowProfiles/dataflowGraphs,24,,0,,0,24,false,spec_api=2026-10-01,24,0,0,24
-Microsoft.IoTOperations,Microsoft.IoTOperations/instances/dataflowProfiles/dataflows,32,,0,,0,32,false,spec_api=2026-10-01,32,0,0,32
-Microsoft.IoTOperations,Microsoft.IoTOperations/instances/registryEndpoints,13,,0,,0,13,false,spec_api=2026-10-01,13,0,0,13
+Microsoft.IoTOperations,Microsoft.IoTOperations/instances,13,,0,iotoperations.azure.hfl.dev/Instance,13,0,false,spec_api=2026-10-01; ours_api=2026-10-01,13,0,13,0
+Microsoft.IoTOperations,Microsoft.IoTOperations/instances/akriConnectorTemplates,47,,0,iotoperations.azure.hfl.dev/InstancesAkriConnectorTemplate,47,0,false,spec_api=2026-10-01; ours_api=2026-10-01,47,0,47,0
+Microsoft.IoTOperations,Microsoft.IoTOperations/instances/akriConnectorTemplates/connectors,3,,0,iotoperations.azure.hfl.dev/InstancesAkriConnectorTemplatesConnector,2,1,false,spec_api=2026-10-01; ours_api=2026-10-01,3,0,2,1
+Microsoft.IoTOperations,Microsoft.IoTOperations/instances/akriServices,3,,0,iotoperations.azure.hfl.dev/InstancesAkriService,2,1,false,spec_api=2026-10-01; ours_api=2026-10-01,3,0,2,1
+Microsoft.IoTOperations,Microsoft.IoTOperations/instances/brokers,99,,0,iotoperations.azure.hfl.dev/InstancesBroker,99,0,false,spec_api=2026-10-01; ours_api=2026-10-01,83,0,83,0
+Microsoft.IoTOperations,Microsoft.IoTOperations/instances/brokers/authentications,12,,0,iotoperations.azure.hfl.dev/InstancesBrokersAuthentication,12,0,false,spec_api=2026-10-01; ours_api=2026-10-01,12,0,12,0
+Microsoft.IoTOperations,Microsoft.IoTOperations/instances/brokers/authorizations,12,,0,iotoperations.azure.hfl.dev/InstancesBrokersAuthorization,12,0,false,spec_api=2026-10-01; ours_api=2026-10-01,12,0,12,0
+Microsoft.IoTOperations,Microsoft.IoTOperations/instances/brokers/listeners,21,,0,iotoperations.azure.hfl.dev/InstancesBrokersListener,21,0,false,spec_api=2026-10-01; ours_api=2026-10-01,21,0,21,0
+Microsoft.IoTOperations,Microsoft.IoTOperations/instances/dataflowEndpoints,82,,0,iotoperations.azure.hfl.dev/InstancesDataflowEndpoint,81,1,false,spec_api=2026-10-01; ours_api=2026-10-01,82,0,81,1
+Microsoft.IoTOperations,Microsoft.IoTOperations/instances/dataflowProfiles,5,,0,iotoperations.azure.hfl.dev/InstancesDataflowProfile,5,0,false,spec_api=2026-10-01; ours_api=2026-10-01,5,0,5,0
+Microsoft.IoTOperations,Microsoft.IoTOperations/instances/dataflowProfiles/dataflowGraphs,24,,0,iotoperations.azure.hfl.dev/InstancesDataflowProfilesDataflowGraph,24,0,false,spec_api=2026-10-01; ours_api=2026-10-01,24,0,24,0
+Microsoft.IoTOperations,Microsoft.IoTOperations/instances/dataflowProfiles/dataflows,32,,0,iotoperations.azure.hfl.dev/InstancesDataflowProfilesDataflow,32,0,false,spec_api=2026-10-01; ours_api=2026-10-01,32,0,32,0
+Microsoft.IoTOperations,Microsoft.IoTOperations/instances/registryEndpoints,13,,0,iotoperations.azure.hfl.dev/InstancesRegistryEndpoint,12,1,false,spec_api=2026-10-01; ours_api=2026-10-01,13,0,12,1
 Microsoft.IoTOperationsDataProcessor,Microsoft.IoTOperationsDataProcessor/instances,5,,0,,0,5,false,spec_api=2023-10-04-preview; spec-preview-only,5,0,0,5
 Microsoft.IoTOperationsDataProcessor,Microsoft.IoTOperationsDataProcessor/instances/datasets,10,,0,,0,10,false,spec_api=2023-10-04-preview; spec-preview-only,10,0,0,10
 Microsoft.IoTOperationsDataProcessor,Microsoft.IoTOperationsDataProcessor/instances/pipelines,14,,0,,0,14,false,spec_api=2023-10-04-preview; spec-preview-only,14,0,0,14

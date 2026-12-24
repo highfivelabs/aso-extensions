@@ -1,0 +1,1542 @@
+---
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  annotations:
+    controller-gen.kubebuilder.io/version: v0.19.0
+  name: instancesdataflowendpoints.iotoperations.azure.hfl.dev
+spec:
+  group: iotoperations.azure.hfl.dev
+  names:
+    categories:
+    - azure
+    - iotoperations
+    kind: InstancesDataflowEndpoint
+    listKind: InstancesDataflowEndpointList
+    plural: instancesdataflowendpoints
+    singular: instancesdataflowendpoint
+  scope: Namespaced
+  versions:
+  - additionalPrinterColumns:
+    - jsonPath: .status.conditions[?(@.type=='Ready')].status
+      name: Ready
+      type: string
+    - jsonPath: .status.conditions[?(@.type=='Ready')].severity
+      name: Severity
+      type: string
+    - jsonPath: .status.conditions[?(@.type=='Ready')].reason
+      name: Reason
+      type: string
+    - jsonPath: .status.conditions[?(@.type=='Ready')].message
+      name: Message
+      type: string
+    name: v20261001
+    schema:
+      openAPIV3Schema:
+        description: |-
+          Generator information:
+          - Generated from: /iotoperations/resource-manager/Microsoft.IoTOperations/IoTOperations/stable/2026-10-01/iotoperations.json
+          - ARM URI: /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.IoTOperations/instances/{instanceName}/dataflowEndpoints/{dataflowEndpointName}
+        properties:
+          apiVersion:
+            description: |-
+              APIVersion defines the versioned schema of this representation of an object.
+              Servers should convert recognized schemas to the latest internal value, and
+              may reject unrecognized values.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
+            type: string
+          kind:
+            description: |-
+              Kind is a string value representing the REST resource this object represents.
+              Servers may infer this from the endpoint the client submits requests to.
+              Cannot be updated.
+              In CamelCase.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
+            type: string
+          metadata:
+            type: object
+          spec:
+            properties:
+              azureName:
+                description: |-
+                  AzureName: The name of the resource in Azure. This is often the same as the name of the resource in Kubernetes but it
+                  doesn't have to be.
+                maxLength: 63
+                minLength: 3
+                pattern: ^[a-z0-9][a-z0-9-]*[a-z0-9]$
+                type: string
+              extendedLocation:
+                description: 'ExtendedLocation: Edge location of the resource.'
+                properties:
+                  nameReference:
+                    description: 'NameReference: The name of the extended location.'
+                    properties:
+                      armId:
+                        description: |-
+                          ARMID is a string of the form /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}.
+                          The /resourcegroups/{resourceGroupName} bit is optional as some resources are scoped at the subscription level
+                          ARMID is mutually exclusive with Group, Kind, Namespace and Name.
+                        pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                        type: string
+                      group:
+                        description: Group is the Kubernetes group of the resource.
+                        type: string
+                      kind:
+                        description: Kind is the Kubernetes kind of the resource.
+                        type: string
+                      name:
+                        description: Name is the Kubernetes name of the resource.
+                        type: string
+                    type: object
+                  type:
+                    description: 'Type: Type of ExtendedLocation.'
+                    enum:
+                    - CustomLocation
+                    type: string
+                required:
+                - nameReference
+                - type
+                type: object
+              operatorSpec:
+                description: |-
+                  OperatorSpec: The specification for configuring operator behavior. This field is interpreted by the operator and not
+                  passed directly to Azure
+                properties:
+                  configMapExpressions:
+                    description: 'ConfigMapExpressions: configures where to place
+                      operator written dynamic ConfigMaps (created with CEL expressions).'
+                    items:
+                      description: |-
+                        DestinationExpression is a CEL expression and a destination to store the result in. The destination may
+                        be a secret or a configmap. The value of the expression is stored at the specified location in
+                        the destination.
+                      properties:
+                        annotations:
+                          additionalProperties:
+                            type: string
+                          description: Annotations is an optional set of annotations
+                            to apply to the destination resource.
+                          type: object
+                        key:
+                          description: |-
+                            Key is the key in the ConfigMap or Secret being written to. If the CEL expression in Value returns a string
+                            this is required to identify what key to write to. If the CEL expression in Value returns a map[string]string
+                            Key must not be set, instead the keys written will be determined dynamically based on the keys of the resulting
+                            map[string]string.
+                          type: string
+                        labels:
+                          additionalProperties:
+                            type: string
+                          description: Labels is an optional set of labels to apply
+                            to the destination resource.
+                          type: object
+                        name:
+                          description: |-
+                            Name is the name of the Kubernetes configmap or secret to write to.
+                            The configmap or secret will be created in the same namespace as the resource.
+                          type: string
+                        value:
+                          description: |-
+                            Value is a CEL expression. The CEL expression may return a string or a map[string]string. For more information
+                            on CEL in ASO see https://azure.github.io/azure-service-operator/guide/expressions/
+                          type: string
+                      required:
+                      - name
+                      - value
+                      type: object
+                    type: array
+                  secretExpressions:
+                    description: 'SecretExpressions: configures where to place operator
+                      written dynamic secrets (created with CEL expressions).'
+                    items:
+                      description: |-
+                        DestinationExpression is a CEL expression and a destination to store the result in. The destination may
+                        be a secret or a configmap. The value of the expression is stored at the specified location in
+                        the destination.
+                      properties:
+                        annotations:
+                          additionalProperties:
+                            type: string
+                          description: Annotations is an optional set of annotations
+                            to apply to the destination resource.
+                          type: object
+                        key:
+                          description: |-
+                            Key is the key in the ConfigMap or Secret being written to. If the CEL expression in Value returns a string
+                            this is required to identify what key to write to. If the CEL expression in Value returns a map[string]string
+                            Key must not be set, instead the keys written will be determined dynamically based on the keys of the resulting
+                            map[string]string.
+                          type: string
+                        labels:
+                          additionalProperties:
+                            type: string
+                          description: Labels is an optional set of labels to apply
+                            to the destination resource.
+                          type: object
+                        name:
+                          description: |-
+                            Name is the name of the Kubernetes configmap or secret to write to.
+                            The configmap or secret will be created in the same namespace as the resource.
+                          type: string
+                        value:
+                          description: |-
+                            Value is a CEL expression. The CEL expression may return a string or a map[string]string. For more information
+                            on CEL in ASO see https://azure.github.io/azure-service-operator/guide/expressions/
+                          type: string
+                      required:
+                      - name
+                      - value
+                      type: object
+                    type: array
+                type: object
+              owner:
+                description: |-
+                  Owner: The owner of the resource. The owner controls where the resource goes when it is deployed. The owner also
+                  controls the resources lifecycle. When the owner is deleted the resource will also be deleted. Owner is expected to be a
+                  reference to a iotoperations.azure.hfl.dev/Instance resource
+                properties:
+                  armId:
+                    pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                    type: string
+                  name:
+                    description: This is the name of the Kubernetes resource to reference.
+                    type: string
+                type: object
+                x-kubernetes-validations:
+                - message: set exactly one of name and armId
+                  rule: has(self.name) != has(self.armId)
+              properties:
+                description: 'Properties: The resource-specific properties for this
+                  resource.'
+                properties:
+                  dataExplorerSettings:
+                    description: 'DataExplorerSettings: Azure Data Explorer endpoint.'
+                    properties:
+                      authentication:
+                        description: 'Authentication: Authentication configuration.
+                          NOTE - only authentication property is allowed per entry.'
+                        properties:
+                          method:
+                            description: 'Method: Mode of Authentication.'
+                            enum:
+                            - SystemAssignedManagedIdentity
+                            - UserAssignedManagedIdentity
+                            type: string
+                          systemAssignedManagedIdentitySettings:
+                            description: 'SystemAssignedManagedIdentitySettings: System-assigned
+                              managed identity authentication.'
+                            properties:
+                              audience:
+                                description: |-
+                                  Audience: Audience of the service to authenticate against. Optional; defaults to the audience for Service host
+                                  configuration.
+                                type: string
+                            type: object
+                          userAssignedManagedIdentitySettings:
+                            description: 'UserAssignedManagedIdentitySettings: User-assigned
+                              managed identity authentication.'
+                            properties:
+                              clientId:
+                                description: 'ClientId: Client ID for the user-assigned
+                                  managed identity.'
+                                type: string
+                              scope:
+                                description: 'Scope: Resource identifier (application
+                                  ID URI) of the resource, affixed with the .default
+                                  suffix.'
+                                type: string
+                              tenantId:
+                                description: 'TenantId: Tenant ID.'
+                                type: string
+                            required:
+                            - clientId
+                            - tenantId
+                            type: object
+                        required:
+                        - method
+                        type: object
+                      batching:
+                        description: 'Batching: Azure Data Explorer endpoint batching
+                          configuration.'
+                        properties:
+                          latencySeconds:
+                            description: 'LatencySeconds: Batching latency in seconds.'
+                            maximum: 65535
+                            minimum: 0
+                            type: integer
+                          maxMessages:
+                            description: 'MaxMessages: Maximum number of messages
+                              in a batch.'
+                            minimum: 0
+                            type: integer
+                        type: object
+                      database:
+                        description: 'Database: Database name.'
+                        type: string
+                      host:
+                        description: |-
+                          Host: Host of the Azure Data Explorer in the form of <cluster>.<region>.kusto.windows.net (Azure Public) or
+                          <cluster>.<region>.kusto.usgovcloudapi.net (Azure US Government). This will be validated by the regex
+                          `.*\.*\.kusto\.(windows\.net|usgovcloudapi\.net)`.
+                        type: string
+                    required:
+                    - authentication
+                    - database
+                    - host
+                    type: object
+                  dataLakeStorageSettings:
+                    description: 'DataLakeStorageSettings: Azure Data Lake endpoint.'
+                    properties:
+                      authentication:
+                        description: 'Authentication: Authentication configuration.
+                          NOTE - only authentication property is allowed per entry.'
+                        properties:
+                          accessTokenSettings:
+                            description: 'AccessTokenSettings: SAS token authentication.'
+                            properties:
+                              secretRef:
+                                description: 'SecretRef: Token secret name.'
+                                type: string
+                            required:
+                            - secretRef
+                            type: object
+                          method:
+                            description: 'Method: Mode of Authentication.'
+                            enum:
+                            - AccessToken
+                            - SystemAssignedManagedIdentity
+                            - UserAssignedManagedIdentity
+                            type: string
+                          systemAssignedManagedIdentitySettings:
+                            description: 'SystemAssignedManagedIdentitySettings: System-assigned
+                              managed identity authentication.'
+                            properties:
+                              audience:
+                                description: |-
+                                  Audience: Audience of the service to authenticate against. Optional; defaults to the audience for Service host
+                                  configuration.
+                                type: string
+                            type: object
+                          userAssignedManagedIdentitySettings:
+                            description: 'UserAssignedManagedIdentitySettings: User-assigned
+                              managed identity authentication.'
+                            properties:
+                              clientId:
+                                description: 'ClientId: Client ID for the user-assigned
+                                  managed identity.'
+                                type: string
+                              scope:
+                                description: 'Scope: Resource identifier (application
+                                  ID URI) of the resource, affixed with the .default
+                                  suffix.'
+                                type: string
+                              tenantId:
+                                description: 'TenantId: Tenant ID.'
+                                type: string
+                            required:
+                            - clientId
+                            - tenantId
+                            type: object
+                        required:
+                        - method
+                        type: object
+                      batching:
+                        description: 'Batching: Azure Data Lake endpoint batching
+                          configuration.'
+                        properties:
+                          latencySeconds:
+                            description: 'LatencySeconds: Batching latency in seconds.'
+                            maximum: 65535
+                            minimum: 0
+                            type: integer
+                          maxMessages:
+                            description: 'MaxMessages: Maximum number of messages
+                              in a batch.'
+                            minimum: 0
+                            type: integer
+                        type: object
+                      host:
+                        description: |-
+                          Host: Host of the Azure Data Lake in the form of <account>.blob.core.windows.net (Azure Public) or
+                          <account>.blob.core.usgovcloudapi.net (Azure US Government). This will be validated by the regex
+                          `.*\.blob\.core\.(windows\.net|usgovcloudapi\.net)`.
+                        type: string
+                    required:
+                    - authentication
+                    - host
+                    type: object
+                  endpointType:
+                    description: 'EndpointType: Endpoint Type.'
+                    enum:
+                    - DataExplorer
+                    - DataLakeStorage
+                    - FabricOneLake
+                    - Kafka
+                    - LocalStorage
+                    - Mqtt
+                    - OpenTelemetry
+                    type: string
+                  fabricOneLakeSettings:
+                    description: 'FabricOneLakeSettings: Microsoft Fabric endpoint.'
+                    properties:
+                      authentication:
+                        description: 'Authentication: Authentication configuration.
+                          NOTE - only one authentication property is allowed per entry.'
+                        properties:
+                          method:
+                            description: 'Method: Mode of Authentication.'
+                            enum:
+                            - SystemAssignedManagedIdentity
+                            - UserAssignedManagedIdentity
+                            type: string
+                          systemAssignedManagedIdentitySettings:
+                            description: 'SystemAssignedManagedIdentitySettings: System-assigned
+                              managed identity authentication.'
+                            properties:
+                              audience:
+                                description: |-
+                                  Audience: Audience of the service to authenticate against. Optional; defaults to the audience for Service host
+                                  configuration.
+                                type: string
+                            type: object
+                          userAssignedManagedIdentitySettings:
+                            description: 'UserAssignedManagedIdentitySettings: User-assigned
+                              managed identity authentication.'
+                            properties:
+                              clientId:
+                                description: 'ClientId: Client ID for the user-assigned
+                                  managed identity.'
+                                type: string
+                              scope:
+                                description: 'Scope: Resource identifier (application
+                                  ID URI) of the resource, affixed with the .default
+                                  suffix.'
+                                type: string
+                              tenantId:
+                                description: 'TenantId: Tenant ID.'
+                                type: string
+                            required:
+                            - clientId
+                            - tenantId
+                            type: object
+                        required:
+                        - method
+                        type: object
+                      batching:
+                        description: 'Batching: Batching configuration.'
+                        properties:
+                          latencySeconds:
+                            description: 'LatencySeconds: Batching latency in seconds.'
+                            maximum: 65535
+                            minimum: 0
+                            type: integer
+                          maxMessages:
+                            description: 'MaxMessages: Maximum number of messages
+                              in a batch.'
+                            minimum: 0
+                            type: integer
+                        type: object
+                      host:
+                        description: |-
+                          Host: Host of the Microsoft Fabric in the form of https://<host>.fabric.microsoft.com (Azure Public) or
+                          https://<host>.fabric.microsoft.us (Azure US Government). This will be validated by the regex
+                          `.*\.fabric\.microsoft\.(com|us)`.
+                        type: string
+                      names:
+                        description: 'Names: Names of the workspace and lakehouse.'
+                        properties:
+                          lakehouseName:
+                            description: 'LakehouseName: Lakehouse name.'
+                            type: string
+                          workspaceName:
+                            description: 'WorkspaceName: Workspace name.'
+                            type: string
+                        required:
+                        - lakehouseName
+                        - workspaceName
+                        type: object
+                      oneLakePathType:
+                        description: 'OneLakePathType: Type of location of the data
+                          in the workspace. Can be either tables or files.'
+                        enum:
+                        - Files
+                        - Tables
+                        type: string
+                    required:
+                    - authentication
+                    - host
+                    - names
+                    - oneLakePathType
+                    type: object
+                  hostType:
+                    description: 'HostType: The type of the Kafka host. E.g FabricRT,
+                      EventGrid.'
+                    enum:
+                    - CustomKafka
+                    - CustomMqtt
+                    - EventGrid
+                    - Eventhub
+                    - FabricRT
+                    - LocalBroker
+                    type: string
+                  kafkaSettings:
+                    description: 'KafkaSettings: Kafka endpoint.'
+                    properties:
+                      authentication:
+                        description: 'Authentication: Authentication configuration.
+                          NOTE - only authentication property is allowed per entry.'
+                        properties:
+                          method:
+                            description: 'Method: Mode of Authentication.'
+                            enum:
+                            - Anonymous
+                            - Sasl
+                            - SystemAssignedManagedIdentity
+                            - UserAssignedManagedIdentity
+                            - X509Certificate
+                            type: string
+                          saslSettings:
+                            description: 'SaslSettings: SASL authentication.'
+                            properties:
+                              saslType:
+                                description: 'SaslType: Type of SASL authentication.
+                                  Can be PLAIN, SCRAM-SHA-256, or SCRAM-SHA-512.'
+                                enum:
+                                - Plain
+                                - ScramSha256
+                                - ScramSha512
+                                type: string
+                              secretRef:
+                                description: 'SecretRef: Token secret name.'
+                                type: string
+                            required:
+                            - saslType
+                            - secretRef
+                            type: object
+                          systemAssignedManagedIdentitySettings:
+                            description: 'SystemAssignedManagedIdentitySettings: System-assigned
+                              managed identity authentication.'
+                            properties:
+                              audience:
+                                description: |-
+                                  Audience: Audience of the service to authenticate against. Optional; defaults to the audience for Service host
+                                  configuration.
+                                type: string
+                            type: object
+                          userAssignedManagedIdentitySettings:
+                            description: 'UserAssignedManagedIdentitySettings: User-assigned
+                              managed identity authentication.'
+                            properties:
+                              clientId:
+                                description: 'ClientId: Client ID for the user-assigned
+                                  managed identity.'
+                                type: string
+                              scope:
+                                description: 'Scope: Resource identifier (application
+                                  ID URI) of the resource, affixed with the .default
+                                  suffix.'
+                                type: string
+                              tenantId:
+                                description: 'TenantId: Tenant ID.'
+                                type: string
+                            required:
+                            - clientId
+                            - tenantId
+                            type: object
+                          x509CertificateSettings:
+                            description: 'X509CertificateSettings: X.509 certificate
+                              authentication.'
+                            properties:
+                              secretRef:
+                                description: 'SecretRef: Secret reference of the X.509
+                                  certificate.'
+                                type: string
+                            required:
+                            - secretRef
+                            type: object
+                        required:
+                        - method
+                        type: object
+                      batching:
+                        description: 'Batching: Batching configuration.'
+                        properties:
+                          latencyMs:
+                            description: 'LatencyMs: Batching latency in milliseconds.'
+                            maximum: 65535
+                            minimum: 0
+                            type: integer
+                          maxBytes:
+                            description: 'MaxBytes: Maximum number of bytes in a batch.'
+                            minimum: 0
+                            type: integer
+                          maxMessages:
+                            description: 'MaxMessages: Maximum number of messages
+                              in a batch.'
+                            minimum: 0
+                            type: integer
+                          mode:
+                            description: 'Mode: Mode for batching.'
+                            enum:
+                            - Disabled
+                            - Enabled
+                            type: string
+                        type: object
+                      cloudEventAttributes:
+                        description: 'CloudEventAttributes: Cloud event mapping config.'
+                        enum:
+                        - CreateOrRemap
+                        - Propagate
+                        type: string
+                      compression:
+                        description: 'Compression: Compression. Can be none, gzip,
+                          lz4, or snappy. No effect if the endpoint is used as a source.'
+                        enum:
+                        - Gzip
+                        - Lz4
+                        - None
+                        - Snappy
+                        type: string
+                      consumerGroupId:
+                        description: 'ConsumerGroupId: Consumer group ID.'
+                        type: string
+                      copyMqttProperties:
+                        description: |-
+                          CopyMqttProperties: Copy Broker properties. No effect if the endpoint is used as a source or if the dataflow doesn't
+                          have an Broker source.
+                        enum:
+                        - Disabled
+                        - Enabled
+                        type: string
+                      host:
+                        description: 'Host: Kafka endpoint host.'
+                        type: string
+                      kafkaAcks:
+                        description: 'KafkaAcks: Kafka acks. Can be all, one, or zero.
+                          No effect if the endpoint is used as a source.'
+                        enum:
+                        - All
+                        - One
+                        - Zero
+                        type: string
+                      partitionStrategy:
+                        description: 'PartitionStrategy: Partition handling strategy.
+                          Can be default or static. No effect if the endpoint is used
+                          as a source.'
+                        enum:
+                        - Default
+                        - Property
+                        - Static
+                        - Topic
+                        type: string
+                      tls:
+                        description: 'Tls: TLS configuration.'
+                        properties:
+                          mode:
+                            description: 'Mode: Mode for TLS.'
+                            enum:
+                            - Disabled
+                            - Enabled
+                            type: string
+                          trustedCaCertificateConfigMapRef:
+                            description: 'TrustedCaCertificateConfigMapRef: Trusted
+                              CA certificate config map.'
+                            type: string
+                        type: object
+                    required:
+                    - authentication
+                    - host
+                    type: object
+                  localStorageSettings:
+                    description: 'LocalStorageSettings: Local persistent volume endpoint.'
+                    properties:
+                      persistentVolumeClaimRef:
+                        description: 'PersistentVolumeClaimRef: Persistent volume
+                          claim name.'
+                        type: string
+                    required:
+                    - persistentVolumeClaimRef
+                    type: object
+                  mqttSettings:
+                    description: 'MqttSettings: Broker endpoint.'
+                    properties:
+                      authentication:
+                        description: |-
+                          Authentication: authentication properties. DEFAULT: kubernetes.audience=aio-internal. NOTE - Enum field only property is
+                          allowed
+                        properties:
+                          method:
+                            description: 'Method: Mode of Authentication.'
+                            enum:
+                            - Anonymous
+                            - ServiceAccountToken
+                            - SystemAssignedManagedIdentity
+                            - UserAssignedManagedIdentity
+                            - X509Certificate
+                            type: string
+                          serviceAccountTokenSettings:
+                            description: 'ServiceAccountTokenSettings: Kubernetes
+                              service account token authentication. Default audience
+                              if not set is aio-internal'
+                            properties:
+                              audience:
+                                description: 'Audience: Audience of the service account.
+                                  Optional, defaults to the broker internal service
+                                  account audience.'
+                                type: string
+                            required:
+                            - audience
+                            type: object
+                          systemAssignedManagedIdentitySettings:
+                            description: 'SystemAssignedManagedIdentitySettings: System-assigned
+                              managed identity authentication.'
+                            properties:
+                              audience:
+                                description: |-
+                                  Audience: Audience of the service to authenticate against. Optional; defaults to the audience for Service host
+                                  configuration.
+                                type: string
+                            type: object
+                          userAssignedManagedIdentitySettings:
+                            description: 'UserAssignedManagedIdentitySettings: User-assigned
+                              managed identity authentication.'
+                            properties:
+                              clientId:
+                                description: 'ClientId: Client ID for the user-assigned
+                                  managed identity.'
+                                type: string
+                              scope:
+                                description: 'Scope: Resource identifier (application
+                                  ID URI) of the resource, affixed with the .default
+                                  suffix.'
+                                type: string
+                              tenantId:
+                                description: 'TenantId: Tenant ID.'
+                                type: string
+                            required:
+                            - clientId
+                            - tenantId
+                            type: object
+                          x509CertificateSettings:
+                            description: 'X509CertificateSettings: X.509 certificate
+                              authentication.'
+                            properties:
+                              secretRef:
+                                description: 'SecretRef: Secret reference of the X.509
+                                  certificate.'
+                                type: string
+                            required:
+                            - secretRef
+                            type: object
+                        required:
+                        - method
+                        type: object
+                      clientIdPrefix:
+                        description: 'ClientIdPrefix: Client ID prefix. Client ID
+                          generated by the dataflow is <prefix>-TBD. Optional; no
+                          prefix if omitted.'
+                        type: string
+                      cloudEventAttributes:
+                        description: 'CloudEventAttributes: Cloud event mapping config.'
+                        enum:
+                        - CreateOrRemap
+                        - Propagate
+                        type: string
+                      host:
+                        description: 'Host: Host of the Broker in the form of <hostname>:<port>.
+                          Optional; connects to Broker if omitted.'
+                        type: string
+                      keepAliveSeconds:
+                        description: 'KeepAliveSeconds: Broker KeepAlive for connection
+                          in seconds.'
+                        minimum: 0
+                        type: integer
+                      maxInflightMessages:
+                        description: |-
+                          MaxInflightMessages: The max number of messages to keep in flight. For subscribe, this is the receive maximum. For
+                          publish, this is the maximum number of messages to send before waiting for an ack.
+                        minimum: 0
+                        type: integer
+                      protocol:
+                        description: 'Protocol: Enable or disable websockets.'
+                        enum:
+                        - Mqtt
+                        - WebSockets
+                        type: string
+                      qos:
+                        description: 'Qos: Qos for Broker connection.'
+                        maximum: 1
+                        minimum: 0
+                        type: integer
+                      retain:
+                        description: 'Retain: Whether or not to keep the retain setting.'
+                        enum:
+                        - Keep
+                        - Never
+                        type: string
+                      sessionExpirySeconds:
+                        description: 'SessionExpirySeconds: Session expiry in seconds.'
+                        minimum: 0
+                        type: integer
+                      tls:
+                        description: 'Tls: TLS configuration.'
+                        properties:
+                          mode:
+                            description: 'Mode: Mode for TLS.'
+                            enum:
+                            - Disabled
+                            - Enabled
+                            type: string
+                          trustedCaCertificateConfigMapRef:
+                            description: 'TrustedCaCertificateConfigMapRef: Trusted
+                              CA certificate config map.'
+                            type: string
+                        type: object
+                    required:
+                    - authentication
+                    type: object
+                  openTelemetrySettings:
+                    description: 'OpenTelemetrySettings: OpenTelemetry endpoint.'
+                    properties:
+                      authentication:
+                        description: 'Authentication: Authentication properties for
+                          OpenTelemetry endpoints'
+                        properties:
+                          anonymous:
+                            description: 'Anonymous: Mutually exclusive with all other
+                              properties'
+                            properties:
+                              method:
+                                description: 'Method: The authentication method.'
+                                enum:
+                                - Anonymous
+                                type: string
+                            required:
+                            - method
+                            type: object
+                          serviceAccountToken:
+                            description: 'ServiceAccountToken: Mutually exclusive
+                              with all other properties'
+                            properties:
+                              method:
+                                description: 'Method: The authentication method.'
+                                enum:
+                                - ServiceAccountToken
+                                type: string
+                              serviceAccountTokenSettings:
+                                description: 'ServiceAccountTokenSettings: Kubernetes
+                                  service account token authentication.'
+                                properties:
+                                  audience:
+                                    description: 'Audience: Audience of the service
+                                      account. Optional, defaults to the broker internal
+                                      service account audience.'
+                                    type: string
+                                required:
+                                - audience
+                                type: object
+                            required:
+                            - method
+                            - serviceAccountTokenSettings
+                            type: object
+                          x509Certificate:
+                            description: 'X509Certificate: Mutually exclusive with
+                              all other properties'
+                            properties:
+                              method:
+                                description: 'Method: The authentication method.'
+                                enum:
+                                - X509Certificate
+                                type: string
+                              x509CertificateSettings:
+                                description: 'X509CertificateSettings: X.509 certificate
+                                  authentication settings.'
+                                properties:
+                                  secretRef:
+                                    description: 'SecretRef: Secret reference of the
+                                      X.509 certificate.'
+                                    type: string
+                                required:
+                                - secretRef
+                                type: object
+                            required:
+                            - method
+                            - x509CertificateSettings
+                            type: object
+                        type: object
+                      batching:
+                        description: 'Batching: Batching configuration.'
+                        properties:
+                          latencySeconds:
+                            description: 'LatencySeconds: Batching latency in seconds.'
+                            maximum: 65535
+                            minimum: 0
+                            type: integer
+                          maxMessages:
+                            description: 'MaxMessages: Maximum number of messages
+                              in a batch.'
+                            minimum: 0
+                            type: integer
+                        type: object
+                      host:
+                        description: 'Host: Host of the OpenTelemetry in the form
+                          of <host>:<port>.'
+                        type: string
+                      tls:
+                        description: 'Tls: TLS configuration.'
+                        properties:
+                          mode:
+                            description: 'Mode: Mode for TLS.'
+                            enum:
+                            - Disabled
+                            - Enabled
+                            type: string
+                          trustedCaCertificateConfigMapRef:
+                            description: 'TrustedCaCertificateConfigMapRef: Trusted
+                              CA certificate config map.'
+                            type: string
+                        type: object
+                    required:
+                    - authentication
+                    - host
+                    type: object
+                required:
+                - endpointType
+                type: object
+            required:
+            - owner
+            type: object
+          status:
+            properties:
+              conditions:
+                description: 'Conditions: The observed state of the resource'
+                items:
+                  description: Condition defines an extension to status (an observation)
+                    of a resource
+                  properties:
+                    lastTransitionTime:
+                      description: LastTransitionTime is the last time the condition
+                        transitioned from one status to another.
+                      format: date-time
+                      type: string
+                    message:
+                      description: Message is a human readable message indicating
+                        details about the transition. This field may be empty.
+                      type: string
+                    observedGeneration:
+                      description: |-
+                        ObservedGeneration is the .metadata.generation that the condition was set based upon. For instance, if
+                        .metadata.generation is currently 12, but the .status.condition[x].observedGeneration is 9, the condition is out of date
+                        with respect to the current state of the instance.
+                      format: int64
+                      type: integer
+                    reason:
+                      description: |-
+                        Reason for the condition's last transition.
+                        Reasons are upper CamelCase (PascalCase) with no spaces. A reason is always provided, this field will not be empty.
+                      type: string
+                    severity:
+                      description: |-
+                        Severity with which to treat failures of this type of condition.
+                        For conditions which have positive polarity (Status == True is their normal/healthy state), this will be omitted when Status == True
+                        For conditions which have negative polarity (Status == False is their normal/healthy state), this will be omitted when Status == False.
+                        This is omitted in all cases when Status == Unknown
+                      type: string
+                    status:
+                      description: Status of the condition, one of True, False, or
+                        Unknown.
+                      type: string
+                    type:
+                      description: Type of condition.
+                      type: string
+                  required:
+                  - lastTransitionTime
+                  - reason
+                  - status
+                  - type
+                  type: object
+                type: array
+              extendedLocation:
+                description: 'ExtendedLocation: Edge location of the resource.'
+                properties:
+                  name:
+                    description: 'Name: The name of the extended location.'
+                    type: string
+                  type:
+                    description: 'Type: Type of ExtendedLocation.'
+                    type: string
+                type: object
+              id:
+                description: |-
+                  Id: Fully qualified resource ID for the resource. E.g.
+                  "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}"
+                type: string
+              name:
+                description: 'Name: The name of the resource'
+                type: string
+              properties:
+                description: 'Properties: The resource-specific properties for this
+                  resource.'
+                properties:
+                  dataExplorerSettings:
+                    description: 'DataExplorerSettings: Azure Data Explorer endpoint.'
+                    properties:
+                      authentication:
+                        description: 'Authentication: Authentication configuration.
+                          NOTE - only authentication property is allowed per entry.'
+                        properties:
+                          method:
+                            description: 'Method: Mode of Authentication.'
+                            type: string
+                          systemAssignedManagedIdentitySettings:
+                            description: 'SystemAssignedManagedIdentitySettings: System-assigned
+                              managed identity authentication.'
+                            properties:
+                              audience:
+                                description: |-
+                                  Audience: Audience of the service to authenticate against. Optional; defaults to the audience for Service host
+                                  configuration.
+                                type: string
+                            type: object
+                          userAssignedManagedIdentitySettings:
+                            description: 'UserAssignedManagedIdentitySettings: User-assigned
+                              managed identity authentication.'
+                            properties:
+                              clientId:
+                                description: 'ClientId: Client ID for the user-assigned
+                                  managed identity.'
+                                type: string
+                              scope:
+                                description: 'Scope: Resource identifier (application
+                                  ID URI) of the resource, affixed with the .default
+                                  suffix.'
+                                type: string
+                              tenantId:
+                                description: 'TenantId: Tenant ID.'
+                                type: string
+                            type: object
+                        type: object
+                      batching:
+                        description: 'Batching: Azure Data Explorer endpoint batching
+                          configuration.'
+                        properties:
+                          latencySeconds:
+                            description: 'LatencySeconds: Batching latency in seconds.'
+                            type: integer
+                          maxMessages:
+                            description: 'MaxMessages: Maximum number of messages
+                              in a batch.'
+                            type: integer
+                        type: object
+                      database:
+                        description: 'Database: Database name.'
+                        type: string
+                      host:
+                        description: |-
+                          Host: Host of the Azure Data Explorer in the form of <cluster>.<region>.kusto.windows.net (Azure Public) or
+                          <cluster>.<region>.kusto.usgovcloudapi.net (Azure US Government). This will be validated by the regex
+                          `.*\.*\.kusto\.(windows\.net|usgovcloudapi\.net)`.
+                        type: string
+                    type: object
+                  dataLakeStorageSettings:
+                    description: 'DataLakeStorageSettings: Azure Data Lake endpoint.'
+                    properties:
+                      authentication:
+                        description: 'Authentication: Authentication configuration.
+                          NOTE - only authentication property is allowed per entry.'
+                        properties:
+                          accessTokenSettings:
+                            description: 'AccessTokenSettings: SAS token authentication.'
+                            properties:
+                              secretRef:
+                                description: 'SecretRef: Token secret name.'
+                                type: string
+                            type: object
+                          method:
+                            description: 'Method: Mode of Authentication.'
+                            type: string
+                          systemAssignedManagedIdentitySettings:
+                            description: 'SystemAssignedManagedIdentitySettings: System-assigned
+                              managed identity authentication.'
+                            properties:
+                              audience:
+                                description: |-
+                                  Audience: Audience of the service to authenticate against. Optional; defaults to the audience for Service host
+                                  configuration.
+                                type: string
+                            type: object
+                          userAssignedManagedIdentitySettings:
+                            description: 'UserAssignedManagedIdentitySettings: User-assigned
+                              managed identity authentication.'
+                            properties:
+                              clientId:
+                                description: 'ClientId: Client ID for the user-assigned
+                                  managed identity.'
+                                type: string
+                              scope:
+                                description: 'Scope: Resource identifier (application
+                                  ID URI) of the resource, affixed with the .default
+                                  suffix.'
+                                type: string
+                              tenantId:
+                                description: 'TenantId: Tenant ID.'
+                                type: string
+                            type: object
+                        type: object
+                      batching:
+                        description: 'Batching: Azure Data Lake endpoint batching
+                          configuration.'
+                        properties:
+                          latencySeconds:
+                            description: 'LatencySeconds: Batching latency in seconds.'
+                            type: integer
+                          maxMessages:
+                            description: 'MaxMessages: Maximum number of messages
+                              in a batch.'
+                            type: integer
+                        type: object
+                      host:
+                        description: |-
+                          Host: Host of the Azure Data Lake in the form of <account>.blob.core.windows.net (Azure Public) or
+                          <account>.blob.core.usgovcloudapi.net (Azure US Government). This will be validated by the regex
+                          `.*\.blob\.core\.(windows\.net|usgovcloudapi\.net)`.
+                        type: string
+                    type: object
+                  endpointType:
+                    description: 'EndpointType: Endpoint Type.'
+                    type: string
+                  fabricOneLakeSettings:
+                    description: 'FabricOneLakeSettings: Microsoft Fabric endpoint.'
+                    properties:
+                      authentication:
+                        description: 'Authentication: Authentication configuration.
+                          NOTE - only one authentication property is allowed per entry.'
+                        properties:
+                          method:
+                            description: 'Method: Mode of Authentication.'
+                            type: string
+                          systemAssignedManagedIdentitySettings:
+                            description: 'SystemAssignedManagedIdentitySettings: System-assigned
+                              managed identity authentication.'
+                            properties:
+                              audience:
+                                description: |-
+                                  Audience: Audience of the service to authenticate against. Optional; defaults to the audience for Service host
+                                  configuration.
+                                type: string
+                            type: object
+                          userAssignedManagedIdentitySettings:
+                            description: 'UserAssignedManagedIdentitySettings: User-assigned
+                              managed identity authentication.'
+                            properties:
+                              clientId:
+                                description: 'ClientId: Client ID for the user-assigned
+                                  managed identity.'
+                                type: string
+                              scope:
+                                description: 'Scope: Resource identifier (application
+                                  ID URI) of the resource, affixed with the .default
+                                  suffix.'
+                                type: string
+                              tenantId:
+                                description: 'TenantId: Tenant ID.'
+                                type: string
+                            type: object
+                        type: object
+                      batching:
+                        description: 'Batching: Batching configuration.'
+                        properties:
+                          latencySeconds:
+                            description: 'LatencySeconds: Batching latency in seconds.'
+                            type: integer
+                          maxMessages:
+                            description: 'MaxMessages: Maximum number of messages
+                              in a batch.'
+                            type: integer
+                        type: object
+                      host:
+                        description: |-
+                          Host: Host of the Microsoft Fabric in the form of https://<host>.fabric.microsoft.com (Azure Public) or
+                          https://<host>.fabric.microsoft.us (Azure US Government). This will be validated by the regex
+                          `.*\.fabric\.microsoft\.(com|us)`.
+                        type: string
+                      names:
+                        description: 'Names: Names of the workspace and lakehouse.'
+                        properties:
+                          lakehouseName:
+                            description: 'LakehouseName: Lakehouse name.'
+                            type: string
+                          workspaceName:
+                            description: 'WorkspaceName: Workspace name.'
+                            type: string
+                        type: object
+                      oneLakePathType:
+                        description: 'OneLakePathType: Type of location of the data
+                          in the workspace. Can be either tables or files.'
+                        type: string
+                    type: object
+                  healthState:
+                    description: 'HealthState: The health state of the resource.'
+                    type: string
+                  hostType:
+                    description: 'HostType: The type of the Kafka host. E.g FabricRT,
+                      EventGrid.'
+                    type: string
+                  kafkaSettings:
+                    description: 'KafkaSettings: Kafka endpoint.'
+                    properties:
+                      authentication:
+                        description: 'Authentication: Authentication configuration.
+                          NOTE - only authentication property is allowed per entry.'
+                        properties:
+                          method:
+                            description: 'Method: Mode of Authentication.'
+                            type: string
+                          saslSettings:
+                            description: 'SaslSettings: SASL authentication.'
+                            properties:
+                              saslType:
+                                description: 'SaslType: Type of SASL authentication.
+                                  Can be PLAIN, SCRAM-SHA-256, or SCRAM-SHA-512.'
+                                type: string
+                              secretRef:
+                                description: 'SecretRef: Token secret name.'
+                                type: string
+                            type: object
+                          systemAssignedManagedIdentitySettings:
+                            description: 'SystemAssignedManagedIdentitySettings: System-assigned
+                              managed identity authentication.'
+                            properties:
+                              audience:
+                                description: |-
+                                  Audience: Audience of the service to authenticate against. Optional; defaults to the audience for Service host
+                                  configuration.
+                                type: string
+                            type: object
+                          userAssignedManagedIdentitySettings:
+                            description: 'UserAssignedManagedIdentitySettings: User-assigned
+                              managed identity authentication.'
+                            properties:
+                              clientId:
+                                description: 'ClientId: Client ID for the user-assigned
+                                  managed identity.'
+                                type: string
+                              scope:
+                                description: 'Scope: Resource identifier (application
+                                  ID URI) of the resource, affixed with the .default
+                                  suffix.'
+                                type: string
+                              tenantId:
+                                description: 'TenantId: Tenant ID.'
+                                type: string
+                            type: object
+                          x509CertificateSettings:
+                            description: 'X509CertificateSettings: X.509 certificate
+                              authentication.'
+                            properties:
+                              secretRef:
+                                description: 'SecretRef: Secret reference of the X.509
+                                  certificate.'
+                                type: string
+                            type: object
+                        type: object
+                      batching:
+                        description: 'Batching: Batching configuration.'
+                        properties:
+                          latencyMs:
+                            description: 'LatencyMs: Batching latency in milliseconds.'
+                            type: integer
+                          maxBytes:
+                            description: 'MaxBytes: Maximum number of bytes in a batch.'
+                            type: integer
+                          maxMessages:
+                            description: 'MaxMessages: Maximum number of messages
+                              in a batch.'
+                            type: integer
+                          mode:
+                            description: 'Mode: Mode for batching.'
+                            type: string
+                        type: object
+                      cloudEventAttributes:
+                        description: 'CloudEventAttributes: Cloud event mapping config.'
+                        type: string
+                      compression:
+                        description: 'Compression: Compression. Can be none, gzip,
+                          lz4, or snappy. No effect if the endpoint is used as a source.'
+                        type: string
+                      consumerGroupId:
+                        description: 'ConsumerGroupId: Consumer group ID.'
+                        type: string
+                      copyMqttProperties:
+                        description: |-
+                          CopyMqttProperties: Copy Broker properties. No effect if the endpoint is used as a source or if the dataflow doesn't
+                          have an Broker source.
+                        type: string
+                      host:
+                        description: 'Host: Kafka endpoint host.'
+                        type: string
+                      kafkaAcks:
+                        description: 'KafkaAcks: Kafka acks. Can be all, one, or zero.
+                          No effect if the endpoint is used as a source.'
+                        type: string
+                      partitionStrategy:
+                        description: 'PartitionStrategy: Partition handling strategy.
+                          Can be default or static. No effect if the endpoint is used
+                          as a source.'
+                        type: string
+                      tls:
+                        description: 'Tls: TLS configuration.'
+                        properties:
+                          mode:
+                            description: 'Mode: Mode for TLS.'
+                            type: string
+                          trustedCaCertificateConfigMapRef:
+                            description: 'TrustedCaCertificateConfigMapRef: Trusted
+                              CA certificate config map.'
+                            type: string
+                        type: object
+                    type: object
+                  localStorageSettings:
+                    description: 'LocalStorageSettings: Local persistent volume endpoint.'
+                    properties:
+                      persistentVolumeClaimRef:
+                        description: 'PersistentVolumeClaimRef: Persistent volume
+                          claim name.'
+                        type: string
+                    type: object
+                  mqttSettings:
+                    description: 'MqttSettings: Broker endpoint.'
+                    properties:
+                      authentication:
+                        description: |-
+                          Authentication: authentication properties. DEFAULT: kubernetes.audience=aio-internal. NOTE - Enum field only property is
+                          allowed
+                        properties:
+                          method:
+                            description: 'Method: Mode of Authentication.'
+                            type: string
+                          serviceAccountTokenSettings:
+                            description: 'ServiceAccountTokenSettings: Kubernetes
+                              service account token authentication. Default audience
+                              if not set is aio-internal'
+                            properties:
+                              audience:
+                                description: 'Audience: Audience of the service account.
+                                  Optional, defaults to the broker internal service
+                                  account audience.'
+                                type: string
+                            type: object
+                          systemAssignedManagedIdentitySettings:
+                            description: 'SystemAssignedManagedIdentitySettings: System-assigned
+                              managed identity authentication.'
+                            properties:
+                              audience:
+                                description: |-
+                                  Audience: Audience of the service to authenticate against. Optional; defaults to the audience for Service host
+                                  configuration.
+                                type: string
+                            type: object
+                          userAssignedManagedIdentitySettings:
+                            description: 'UserAssignedManagedIdentitySettings: User-assigned
+                              managed identity authentication.'
+                            properties:
+                              clientId:
+                                description: 'ClientId: Client ID for the user-assigned
+                                  managed identity.'
+                                type: string
+                              scope:
+                                description: 'Scope: Resource identifier (application
+                                  ID URI) of the resource, affixed with the .default
+                                  suffix.'
+                                type: string
+                              tenantId:
+                                description: 'TenantId: Tenant ID.'
+                                type: string
+                            type: object
+                          x509CertificateSettings:
+                            description: 'X509CertificateSettings: X.509 certificate
+                              authentication.'
+                            properties:
+                              secretRef:
+                                description: 'SecretRef: Secret reference of the X.509
+                                  certificate.'
+                                type: string
+                            type: object
+                        type: object
+                      clientIdPrefix:
+                        description: 'ClientIdPrefix: Client ID prefix. Client ID
+                          generated by the dataflow is <prefix>-TBD. Optional; no
+                          prefix if omitted.'
+                        type: string
+                      cloudEventAttributes:
+                        description: 'CloudEventAttributes: Cloud event mapping config.'
+                        type: string
+                      host:
+                        description: 'Host: Host of the Broker in the form of <hostname>:<port>.
+                          Optional; connects to Broker if omitted.'
+                        type: string
+                      keepAliveSeconds:
+                        description: 'KeepAliveSeconds: Broker KeepAlive for connection
+                          in seconds.'
+                        type: integer
+                      maxInflightMessages:
+                        description: |-
+                          MaxInflightMessages: The max number of messages to keep in flight. For subscribe, this is the receive maximum. For
+                          publish, this is the maximum number of messages to send before waiting for an ack.
+                        type: integer
+                      protocol:
+                        description: 'Protocol: Enable or disable websockets.'
+                        type: string
+                      qos:
+                        description: 'Qos: Qos for Broker connection.'
+                        type: integer
+                      retain:
+                        description: 'Retain: Whether or not to keep the retain setting.'
+                        type: string
+                      sessionExpirySeconds:
+                        description: 'SessionExpirySeconds: Session expiry in seconds.'
+                        type: integer
+                      tls:
+                        description: 'Tls: TLS configuration.'
+                        properties:
+                          mode:
+                            description: 'Mode: Mode for TLS.'
+                            type: string
+                          trustedCaCertificateConfigMapRef:
+                            description: 'TrustedCaCertificateConfigMapRef: Trusted
+                              CA certificate config map.'
+                            type: string
+                        type: object
+                    type: object
+                  openTelemetrySettings:
+                    description: 'OpenTelemetrySettings: OpenTelemetry endpoint.'
+                    properties:
+                      authentication:
+                        description: 'Authentication: Authentication properties for
+                          OpenTelemetry endpoints'
+                        properties:
+                          anonymous:
+                            description: 'Anonymous: Mutually exclusive with all other
+                              properties'
+                            properties:
+                              method:
+                                description: 'Method: The authentication method.'
+                                type: string
+                            type: object
+                          serviceAccountToken:
+                            description: 'ServiceAccountToken: Mutually exclusive
+                              with all other properties'
+                            properties:
+                              method:
+                                description: 'Method: The authentication method.'
+                                type: string
+                              serviceAccountTokenSettings:
+                                description: 'ServiceAccountTokenSettings: Kubernetes
+                                  service account token authentication.'
+                                properties:
+                                  audience:
+                                    description: 'Audience: Audience of the service
+                                      account. Optional, defaults to the broker internal
+                                      service account audience.'
+                                    type: string
+                                type: object
+                            type: object
+                          x509Certificate:
+                            description: 'X509Certificate: Mutually exclusive with
+                              all other properties'
+                            properties:
+                              method:
+                                description: 'Method: The authentication method.'
+                                type: string
+                              x509CertificateSettings:
+                                description: 'X509CertificateSettings: X.509 certificate
+                                  authentication settings.'
+                                properties:
+                                  secretRef:
+                                    description: 'SecretRef: Secret reference of the
+                                      X.509 certificate.'
+                                    type: string
+                                type: object
+                            type: object
+                        type: object
+                      batching:
+                        description: 'Batching: Batching configuration.'
+                        properties:
+                          latencySeconds:
+                            description: 'LatencySeconds: Batching latency in seconds.'
+                            type: integer
+                          maxMessages:
+                            description: 'MaxMessages: Maximum number of messages
+                              in a batch.'
+                            type: integer
+                        type: object
+                      host:
+                        description: 'Host: Host of the OpenTelemetry in the form
+                          of <host>:<port>.'
+                        type: string
+                      tls:
+                        description: 'Tls: TLS configuration.'
+                        properties:
+                          mode:
+                            description: 'Mode: Mode for TLS.'
+                            type: string
+                          trustedCaCertificateConfigMapRef:
+                            description: 'TrustedCaCertificateConfigMapRef: Trusted
+                              CA certificate config map.'
+                            type: string
+                        type: object
+                    type: object
+                  provisioningState:
+                    description: 'ProvisioningState: The status of the last operation.'
+                    type: string
+                type: object
+              systemData:
+                description: 'SystemData: Azure Resource Manager metadata containing
+                  createdBy and modifiedBy information.'
+                properties:
+                  createdAt:
+                    description: 'CreatedAt: The timestamp of resource creation (UTC).'
+                    type: string
+                  createdBy:
+                    description: 'CreatedBy: The identity that created the resource.'
+                    type: string
+                  createdByType:
+                    description: 'CreatedByType: The type of identity that created
+                      the resource.'
+                    type: string
+                  lastModifiedAt:
+                    description: 'LastModifiedAt: The timestamp of resource last modification
+                      (UTC)'
+                    type: string
+                  lastModifiedBy:
+                    description: 'LastModifiedBy: The identity that last modified
+                      the resource.'
+                    type: string
+                  lastModifiedByType:
+                    description: 'LastModifiedByType: The type of identity that last
+                      modified the resource.'
+                    type: string
+                type: object
+              type:
+                description: 'Type: The type of the resource. E.g. "Microsoft.Compute/virtualMachines"
+                  or "Microsoft.Storage/storageAccounts"'
+                type: string
+            type: object
+        type: object
+        x-kubernetes-validations:
+        - fieldPath: .spec.owner
+          message: spec.owner cannot be changed or removed; delete the object and
+            create it again
+          reason: FieldValueForbidden
+          rule: '!has(oldSelf.spec) || !has(oldSelf.spec.owner) || (has(self.spec)
+            && has(self.spec.owner) && self.spec.owner == oldSelf.spec.owner)'
+        - fieldPath: .spec.azureName
+          message: spec.azureName cannot be changed or removed once set; delete the
+            object and create it again
+          reason: FieldValueForbidden
+          rule: '!has(oldSelf.spec) || !has(oldSelf.spec.azureName) || size(oldSelf.spec.azureName)
+            == 0 || (has(self.spec) && has(self.spec.azureName) && self.spec.azureName
+            == oldSelf.spec.azureName)'
+    served: true
+    storage: true
+    subresources:
+      status: {}

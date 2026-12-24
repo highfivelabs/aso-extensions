@@ -355,6 +355,76 @@ func ResourceMetricSignalDefinitionProperties_STATUSGenerator() *rapid.Generator
 	return resourceMetricSignalDefinitionProperties_STATUSGenerator
 }
 
+func Test_SignalDefinitionPropertiesExternal_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
+	t.Parallel()
+
+	if testing.Short() {
+		return
+	}
+
+	rapid.Check(t, RunJSONSerializationTestForSignalDefinitionPropertiesExternal_STATUS)
+}
+
+// RunJSONSerializationTestForSignalDefinitionPropertiesExternal_STATUS runs a test to see if a specific instance of SignalDefinitionPropertiesExternal_STATUS round trips to JSON and back losslessly
+func RunJSONSerializationTestForSignalDefinitionPropertiesExternal_STATUS(t *rapid.T) {
+	subject := SignalDefinitionPropertiesExternal_STATUSGenerator().Draw(t, "subject")
+	// Serialize to JSON
+	bin, err := json.Marshal(subject)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	// Deserialize back into memory
+	var actual SignalDefinitionPropertiesExternal_STATUS
+	err = json.Unmarshal(bin, &actual)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	// Check for outcome
+	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+	if !match {
+		actualFmt := pretty.Sprint(actual)
+		subjectFmt := pretty.Sprint(subject)
+		result := diff.Diff(subjectFmt, actualFmt)
+		t.Error(result)
+	}
+}
+
+// Generator of SignalDefinitionPropertiesExternal_STATUS instances for property testing - lazily instantiated by
+// SignalDefinitionPropertiesExternal_STATUSGenerator()
+var signalDefinitionPropertiesExternal_STATUSGenerator *rapid.Generator[SignalDefinitionPropertiesExternal_STATUS]
+
+// SignalDefinitionPropertiesExternal_STATUSGenerator returns a generator of SignalDefinitionPropertiesExternal_STATUS instances for property testing.
+func SignalDefinitionPropertiesExternal_STATUSGenerator() *rapid.Generator[SignalDefinitionPropertiesExternal_STATUS] {
+	if signalDefinitionPropertiesExternal_STATUSGenerator != nil {
+		return signalDefinitionPropertiesExternal_STATUSGenerator
+	}
+
+	ptrString := rapid.Ptr(rapid.String(), true)
+	evaluationRules := rapid.Ptr(EvaluationRule_STATUSGenerator(), true)
+	provisioningState := rapid.Ptr(rapid.SampledFrom([]HealthModelProvisioningState_STATUS{HealthModelProvisioningState_STATUS_Canceled, HealthModelProvisioningState_STATUS_Creating, HealthModelProvisioningState_STATUS_Deleting, HealthModelProvisioningState_STATUS_Failed, HealthModelProvisioningState_STATUS_Succeeded}), true)
+	refreshInterval := rapid.Ptr(rapid.SampledFrom([]SignalDefinitionPropertiesExternal_RefreshInterval_STATUS{SignalDefinitionPropertiesExternal_RefreshInterval_STATUS_PT10M, SignalDefinitionPropertiesExternal_RefreshInterval_STATUS_PT15M, SignalDefinitionPropertiesExternal_RefreshInterval_STATUS_PT1H, SignalDefinitionPropertiesExternal_RefreshInterval_STATUS_PT1M, SignalDefinitionPropertiesExternal_RefreshInterval_STATUS_PT2H, SignalDefinitionPropertiesExternal_RefreshInterval_STATUS_PT30M, SignalDefinitionPropertiesExternal_RefreshInterval_STATUS_PT5M}), true)
+	signalKind := rapid.SampledFrom([]SignalDefinitionPropertiesExternal_SignalKind_STATUS{SignalDefinitionPropertiesExternal_SignalKind_STATUS_External})
+	tags := rapid.MapOf(
+		rapid.String(),
+		rapid.String())
+
+	signalDefinitionPropertiesExternal_STATUSGenerator = rapid.Custom(func(t *rapid.T) SignalDefinitionPropertiesExternal_STATUS {
+		var result SignalDefinitionPropertiesExternal_STATUS
+		result.DataUnit = ptrString.Draw(t, "DataUnit")
+		result.DisplayName = ptrString.Draw(t, "DisplayName")
+		result.EvaluationRules = evaluationRules.Draw(t, "EvaluationRules")
+		result.ProvisioningState = provisioningState.Draw(t, "ProvisioningState")
+		result.RefreshInterval = refreshInterval.Draw(t, "RefreshInterval")
+		result.SignalKind = signalKind.Draw(t, "SignalKind")
+		result.Tags = tags.Draw(t, "Tags")
+		return result
+	})
+
+	return signalDefinitionPropertiesExternal_STATUSGenerator
+}
+
 func Test_SignalDefinitionProperties_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
 	t.Parallel()
 
@@ -409,6 +479,14 @@ func SignalDefinitionProperties_STATUSGenerator() *rapid.Generator[SignalDefinit
 			return &it
 		}). // generate one case for OneOf type
 			Draw(t, "AzureResourceMetric")
+		return result
+	}))
+	gens = append(gens, rapid.Custom(func(t *rapid.T) SignalDefinitionProperties_STATUS {
+		var result SignalDefinitionProperties_STATUS
+		result.External = rapid.Map(SignalDefinitionPropertiesExternal_STATUSGenerator(), func(it SignalDefinitionPropertiesExternal_STATUS) *SignalDefinitionPropertiesExternal_STATUS {
+			return &it
+		}). // generate one case for OneOf type
+			Draw(t, "External")
 		return result
 	}))
 	gens = append(gens, rapid.Custom(func(t *rapid.T) SignalDefinitionProperties_STATUS {

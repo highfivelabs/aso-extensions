@@ -1,0 +1,13 @@
+# Values of a union's discriminator that no definition in the spec describes,
+# because they have no properties of their own, each given a variant so that a
+# user can ask for it (patches/azure-service-operator/0076,
+# ASO_GENERATOR_ENUM_VARIANTS). One "group/Definition=Value" per line. Not
+# listed: placeholders (Unknown, Invalid), and values whose settings the spec
+# leaves out (Oracle's other connection types).
+iotoperations/BrokerRetainMessagesPolicy=All
+iotoperations/BrokerRetainMessagesPolicy=None
+iotoperations/BrokerStateStorePolicy=All
+iotoperations/BrokerStateStorePolicy=None
+iotoperations/BrokerSubscriberQueuePolicy=All
+iotoperations/BrokerSubscriberQueuePolicy=None
+cloudhealth/SignalDefinitionProperties=External

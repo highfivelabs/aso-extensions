@@ -250,6 +250,7 @@ type HealthModelsSignalDefinitionOperatorSpec struct {
 // Storage version of v20261101.SignalDefinitionProperties
 type SignalDefinitionProperties struct {
 	AzureResourceMetric    *ResourceMetricSignalDefinitionProperties    `json:"azureResourceMetric,omitempty"`
+	External               *SignalDefinitionPropertiesExternal          `json:"external,omitempty"`
 	LogAnalyticsQuery      *LogAnalyticsQuerySignalDefinitionProperties `json:"logAnalyticsQuery,omitempty"`
 	PrometheusMetricsQuery *PrometheusMetricsSignalDefinitionProperties `json:"prometheusMetricsQuery,omitempty"`
 	PropertyBag            genruntime.PropertyBag                       `json:"$propertyBag,omitempty"`
@@ -258,6 +259,7 @@ type SignalDefinitionProperties struct {
 // Storage version of v20261101.SignalDefinitionProperties_STATUS
 type SignalDefinitionProperties_STATUS struct {
 	AzureResourceMetric    *ResourceMetricSignalDefinitionProperties_STATUS    `json:"azureResourceMetric,omitempty"`
+	External               *SignalDefinitionPropertiesExternal_STATUS          `json:"external,omitempty"`
 	LogAnalyticsQuery      *LogAnalyticsQuerySignalDefinitionProperties_STATUS `json:"logAnalyticsQuery,omitempty"`
 	PrometheusMetricsQuery *PrometheusMetricsSignalDefinitionProperties_STATUS `json:"prometheusMetricsQuery,omitempty"`
 	PropertyBag            genruntime.PropertyBag                              `json:"$propertyBag,omitempty"`
@@ -350,6 +352,29 @@ type ResourceMetricSignalDefinitionProperties_STATUS struct {
 	SignalKind        *string                `json:"signalKind,omitempty"`
 	Tags              map[string]string      `json:"tags,omitempty"`
 	TimeGrain         *string                `json:"timeGrain,omitempty"`
+}
+
+// Storage version of v20261101.SignalDefinitionPropertiesExternal
+type SignalDefinitionPropertiesExternal struct {
+	DataUnit        *string                `json:"dataUnit,omitempty"`
+	DisplayName     *string                `json:"displayName,omitempty"`
+	EvaluationRules *EvaluationRule        `json:"evaluationRules,omitempty"`
+	PropertyBag     genruntime.PropertyBag `json:"$propertyBag,omitempty"`
+	RefreshInterval *string                `json:"refreshInterval,omitempty"`
+	SignalKind      *string                `json:"signalKind,omitempty"`
+	Tags            map[string]string      `json:"tags,omitempty"`
+}
+
+// Storage version of v20261101.SignalDefinitionPropertiesExternal_STATUS
+type SignalDefinitionPropertiesExternal_STATUS struct {
+	DataUnit          *string                `json:"dataUnit,omitempty"`
+	DisplayName       *string                `json:"displayName,omitempty"`
+	EvaluationRules   *EvaluationRule_STATUS `json:"evaluationRules,omitempty"`
+	PropertyBag       genruntime.PropertyBag `json:"$propertyBag,omitempty"`
+	ProvisioningState *string                `json:"provisioningState,omitempty"`
+	RefreshInterval   *string                `json:"refreshInterval,omitempty"`
+	SignalKind        *string                `json:"signalKind,omitempty"`
+	Tags              map[string]string      `json:"tags,omitempty"`
 }
 
 // Storage version of v20261101.EvaluationRule
