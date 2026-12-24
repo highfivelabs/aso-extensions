@@ -10,7 +10,7 @@ index 6d96e45..3d312c2 100644
  	"net/http"
  	"strings"
  	"time"
-@@ -390,6 +391,53 @@ func (client *GenericClient) getByIDHandleResponse(resp *http.Response, resource
+@@ -390,6 +391,69 @@ func (client *GenericClient) getByIDHandleResponse(resp *http.Response, resource
  	return nil
  }
  
@@ -48,6 +48,10 @@ index 6d96e45..3d312c2 100644
 +			!strings.EqualFold(identity.ID[strings.LastIndex(identity.ID, "/")+1:], name) {
 +			continue
 +		}
++		// A subscription's list may hold the resources of its resource groups too.
++		if identity.ID != "" && !strings.EqualFold(resourceGroupOf(identity.ID), resourceGroupOf(resourceID)) {
++			continue
++		}
 +		if found != nil {
 +			return zeroDuration, eris.Errorf("the list %q has more than one resource called %q", containerID, name)
 +		}
@@ -61,6 +65,18 @@ index 6d96e45..3d312c2 100644
 +	return zeroDuration, json.Unmarshal(found, resource)
 +}
 +
++// resourceGroupOf is the name of the resource group in an ARM ID, empty where it has none.
++func resourceGroupOf(id string) string {
++	segments := strings.Split(id, "/")
++	for i := 0; i+1 < len(segments); i++ {
++		if strings.EqualFold(segments[i], "resourceGroups") {
++			return segments[i+1]
++		}
++	}
++
++	return ""
++}
++
  // CheckExistenceByID - Heads a resource by ID.
  // If the operation fails it returns the *CloudError error type.
  func (client *GenericClient) CheckExistenceByID(
@@ -69,7 +85,7 @@ new file mode 100644
 index 0000000..95dd30b
 --- /dev/null
 +++ b/v2/internal/genericarmclient/get_from_list_test.go
-@@ -0,0 +1,59 @@
+@@ -0,0 +1,63 @@
 +/*
 + * Copyright (c) Microsoft Corporation.
 + * Licensed under the MIT license.
@@ -102,7 +118,7 @@ index 0000000..95dd30b
 +		g.Expect(r.URL.Path).To(Equal(container))
 +		w.WriteHeader(http.StatusOK)
 +		if r.URL.Query().Get("page") == "2" {
-+			_, _ = fmt.Fprintf(w, `{"value":[{"name":null,"id":"/x%s/Second","color":"blue"},{"name":"twice"},{"name":"twice"}]}`, container)
++			_, _ = fmt.Fprintf(w, `{"value":[{"name":null,"id":"/x%s/Second","color":"blue"},{"name":"twice"},{"name":"twice"},{"name":"elsewhere","id":"/subscriptions/12345/resourceGroups/other/providers/Microsoft.Fake/parents/p/rules/elsewhere"}]}`, container)
 +			return
 +		}
 +		_, _ = fmt.Fprintf(w, `{"value":[{"name":"first","color":"red"}],"nextLink":"%s%s?page=2"}`, server.URL, container)
@@ -123,6 +139,10 @@ index 0000000..95dd30b
 +	_, err := client.GetFromListByID(ctx, container+"/third", postActionAPIVersion, &ignored)
 +	g.Expect(genericarmclient.IsNotFoundError(err)).To(BeTrue())
 +	g.Expect(err.Error()).To(ContainSubstring("ResourceNotFound"))
++
++	// Another resource group's resource of the same name is not this one, though the list has it.
++	_, err = client.GetFromListByID(ctx, container+"/elsewhere", postActionAPIVersion, &ignored)
++	g.Expect(genericarmclient.IsNotFoundError(err)).To(BeTrue())
 +
 +	// Two of one name: not a guess.
 +	_, err = client.GetFromListByID(ctx, container+"/twice", postActionAPIVersion, &ignored)
