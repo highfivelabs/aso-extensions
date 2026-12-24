@@ -433,7 +433,6 @@ func PrivateAccess_SpecGenerator() *rapid.Generator[PrivateAccess_Spec] {
 	azureName := rapid.String()
 	location := rapid.Ptr(rapid.String(), true)
 	operatorSpec := rapid.Ptr(PrivateAccessOperatorSpecGenerator(), true)
-	provisioningState := rapid.Ptr(rapid.SampledFrom([]ProvisioningState{ProvisioningState_Canceled, ProvisioningState_Creating, ProvisioningState_Deleting, ProvisioningState_Failed, ProvisioningState_Succeeded, ProvisioningState_Updating}), true)
 	publicNetworkAccess := rapid.Ptr(rapid.SampledFrom([]PrivateAccessProperties_PublicNetworkAccess{PrivateAccessProperties_PublicNetworkAccess_Disabled, PrivateAccessProperties_PublicNetworkAccess_Enabled}), true)
 	tags := rapid.MapOf(
 		rapid.String(),
@@ -444,7 +443,6 @@ func PrivateAccess_SpecGenerator() *rapid.Generator[PrivateAccess_Spec] {
 		result.AzureName = azureName.Draw(t, "AzureName")
 		result.Location = location.Draw(t, "Location")
 		result.OperatorSpec = operatorSpec.Draw(t, "OperatorSpec")
-		result.ProvisioningState = provisioningState.Draw(t, "ProvisioningState")
 		result.PublicNetworkAccess = publicNetworkAccess.Draw(t, "PublicNetworkAccess")
 		result.Tags = tags.Draw(t, "Tags")
 		return result
