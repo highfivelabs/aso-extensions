@@ -59,12 +59,10 @@ func PrivateAccessPropertiesGenerator() *rapid.Generator[PrivateAccessProperties
 		return privateAccessPropertiesGenerator
 	}
 
-	provisioningState := rapid.Ptr(rapid.SampledFrom([]ProvisioningState{ProvisioningState_Canceled, ProvisioningState_Creating, ProvisioningState_Deleting, ProvisioningState_Failed, ProvisioningState_Succeeded, ProvisioningState_Updating}), true)
 	publicNetworkAccess := rapid.Ptr(rapid.SampledFrom([]PrivateAccessProperties_PublicNetworkAccess{PrivateAccessProperties_PublicNetworkAccess_Disabled, PrivateAccessProperties_PublicNetworkAccess_Enabled}), true)
 
 	privateAccessPropertiesGenerator = rapid.Custom(func(t *rapid.T) PrivateAccessProperties {
 		var result PrivateAccessProperties
-		result.ProvisioningState = provisioningState.Draw(t, "ProvisioningState")
 		result.PublicNetworkAccess = publicNetworkAccess.Draw(t, "PublicNetworkAccess")
 		return result
 	})

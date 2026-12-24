@@ -82,11 +82,6 @@ func ThroughputPoolAccountPropertiesGenerator() gopter.Gen {
 func AddIndependentPropertyGeneratorsForThroughputPoolAccountProperties(gens map[string]gopter.Gen) {
 	gens["AccountLocation"] = gen.PtrOf(gen.AlphaString())
 	gens["AccountResourceIdentifier"] = gen.PtrOf(gen.AlphaString())
-	gens["ProvisioningState"] = gen.PtrOf(gen.OneConstOf(
-		ThroughputpoolProvisioningState_Canceled,
-		ThroughputpoolProvisioningState_Failed,
-		ThroughputpoolProvisioningState_Succeeded,
-		ThroughputpoolProvisioningState_Updating))
 }
 
 func Test_ThroughputPoolsThroughputPoolAccount_Spec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {

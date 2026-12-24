@@ -36,7 +36,4 @@ type ThroughputPoolAccountProperties struct {
 
 	// AccountResourceIdentifier: The resource identifier of global database account in the throughputPool.
 	AccountResourceIdentifier *string `json:"accountResourceIdentifier,omitempty"`
-
-	// ProvisioningState: A provisioning state of the ThroughputPool Account.
-	ProvisioningState *ThroughputpoolProvisioningState `json:"provisioningState,omitempty"`
 }

@@ -125,7 +125,6 @@ func SpringbootserversPropertiesGenerator() *rapid.Generator[SpringbootserversPr
 	labels := rapid.MapOf(
 		rapid.String(),
 		rapid.String())
-	provisioningState := rapid.Ptr(rapid.SampledFrom([]SpringbootserversProperties_ProvisioningState{SpringbootserversProperties_ProvisioningState_Accepted, SpringbootserversProperties_ProvisioningState_Canceled, SpringbootserversProperties_ProvisioningState_Deleting, SpringbootserversProperties_ProvisioningState_Failed, SpringbootserversProperties_ProvisioningState_Provisioning, SpringbootserversProperties_ProvisioningState_Succeeded, SpringbootserversProperties_ProvisioningState_Unknown}), true)
 
 	springbootserversPropertiesGenerator = rapid.Custom(func(t *rapid.T) SpringbootserversProperties {
 		var result SpringbootserversProperties
@@ -134,7 +133,6 @@ func SpringbootserversPropertiesGenerator() *rapid.Generator[SpringbootserversPr
 		result.Labels = labels.Draw(t, "Labels")
 		result.MachineArmId = ptrString.Draw(t, "MachineArmId")
 		result.Port = ptrInt.Draw(t, "Port")
-		result.ProvisioningState = provisioningState.Draw(t, "ProvisioningState")
 		result.Server = ptrString.Draw(t, "Server")
 		result.SpringBootApps = ptrInt.Draw(t, "SpringBootApps")
 		result.TotalApps = ptrInt.Draw(t, "TotalApps")

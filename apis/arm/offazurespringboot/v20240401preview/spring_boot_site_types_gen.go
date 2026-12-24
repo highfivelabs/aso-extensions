@@ -1200,14 +1200,11 @@ func (operator *SpringBootSiteOperatorSpec) AssignProperties_To_SpringBootSiteOp
 
 // The springbootsites resource definition.
 type SpringbootsitesProperties struct {
-	// MasterSiteId: The master site ID from Azure Migrate.
-	MasterSiteId *string `json:"masterSiteId,omitempty"`
+	// MasterSiteReference: The master site ID from Azure Migrate.
+	MasterSiteReference *genruntime.ResourceReference `armReference:"MasterSiteId" json:"masterSiteReference,omitempty"`
 
-	// MigrateProjectId: The migrate project ID from Azure Migrate.
-	MigrateProjectId *string `json:"migrateProjectId,omitempty"`
-
-	// ProvisioningState: The resource provisioning state.
-	ProvisioningState *SpringbootsitesProperties_ProvisioningState `json:"provisioningState,omitempty"`
+	// MigrateProjectReference: The migrate project ID from Azure Migrate.
+	MigrateProjectReference *genruntime.ResourceReference `armReference:"MigrateProjectId" json:"migrateProjectReference,omitempty"`
 }
 
 var _ genruntime.ARMTransformer = &SpringbootsitesProperties{}
@@ -1220,23 +1217,23 @@ func (properties *SpringbootsitesProperties) ConvertToARM(resolved genruntime.Co
 	result := &arm.SpringbootsitesProperties{}
 
 	// Set property "MasterSiteId":
-	if properties.MasterSiteId != nil {
-		masterSiteId := *properties.MasterSiteId
-		result.MasterSiteId = &masterSiteId
+	if properties.MasterSiteReference != nil {
+		masterSiteReferenceARMID, err := resolved.ResolvedReferences.Lookup(*properties.MasterSiteReference)
+		if err != nil {
+			return nil, err
+		}
+		masterSiteReference := masterSiteReferenceARMID
+		result.MasterSiteId = &masterSiteReference
 	}
 
 	// Set property "MigrateProjectId":
-	if properties.MigrateProjectId != nil {
-		migrateProjectId := *properties.MigrateProjectId
-		result.MigrateProjectId = &migrateProjectId
-	}
-
-	// Set property "ProvisioningState":
-	if properties.ProvisioningState != nil {
-		var temp string
-		temp = string(*properties.ProvisioningState)
-		provisioningState := arm.SpringbootsitesProperties_ProvisioningState(temp)
-		result.ProvisioningState = &provisioningState
+	if properties.MigrateProjectReference != nil {
+		migrateProjectReferenceARMID, err := resolved.ResolvedReferences.Lookup(*properties.MigrateProjectReference)
+		if err != nil {
+			return nil, err
+		}
+		migrateProjectReference := migrateProjectReferenceARMID
+		result.MigrateProjectId = &migrateProjectReference
 	}
 	return result, nil
 }
@@ -1248,30 +1245,14 @@ func (properties *SpringbootsitesProperties) NewEmptyARMValue() genruntime.ARMRe
 
 // PopulateFromARM populates a Kubernetes CRD object from an Azure ARM object
 func (properties *SpringbootsitesProperties) PopulateFromARM(owner genruntime.ArbitraryOwnerReference, armInput interface{}) error {
-	typedInput, ok := armInput.(arm.SpringbootsitesProperties)
+	_, ok := armInput.(arm.SpringbootsitesProperties)
 	if !ok {
 		return fmt.Errorf("unexpected type supplied for PopulateFromARM() function. Expected arm.SpringbootsitesProperties, got %T", armInput)
 	}
 
-	// Set property "MasterSiteId":
-	if typedInput.MasterSiteId != nil {
-		masterSiteId := *typedInput.MasterSiteId
-		properties.MasterSiteId = &masterSiteId
-	}
+	// no assignment for property "MasterSiteReference"
 
-	// Set property "MigrateProjectId":
-	if typedInput.MigrateProjectId != nil {
-		migrateProjectId := *typedInput.MigrateProjectId
-		properties.MigrateProjectId = &migrateProjectId
-	}
-
-	// Set property "ProvisioningState":
-	if typedInput.ProvisioningState != nil {
-		var temp string
-		temp = string(*typedInput.ProvisioningState)
-		provisioningState := SpringbootsitesProperties_ProvisioningState(temp)
-		properties.ProvisioningState = &provisioningState
-	}
+	// no assignment for property "MigrateProjectReference"
 
 	// No error
 	return nil
@@ -1280,19 +1261,20 @@ func (properties *SpringbootsitesProperties) PopulateFromARM(owner genruntime.Ar
 // AssignProperties_From_SpringbootsitesProperties populates our SpringbootsitesProperties from the provided source SpringbootsitesProperties
 func (properties *SpringbootsitesProperties) AssignProperties_From_SpringbootsitesProperties(source *storage.SpringbootsitesProperties) error {
 
-	// MasterSiteId
-	properties.MasterSiteId = genruntime.ClonePointerToString(source.MasterSiteId)
-
-	// MigrateProjectId
-	properties.MigrateProjectId = genruntime.ClonePointerToString(source.MigrateProjectId)
-
-	// ProvisioningState
-	if source.ProvisioningState != nil {
-		provisioningState := *source.ProvisioningState
-		provisioningStateTemp := genruntime.ToEnum(provisioningState, springbootsitesProperties_ProvisioningState_Values)
-		properties.ProvisioningState = &provisioningStateTemp
+	// MasterSiteReference
+	if source.MasterSiteReference != nil {
+		masterSiteReference := source.MasterSiteReference.Copy()
+		properties.MasterSiteReference = &masterSiteReference
 	} else {
-		properties.ProvisioningState = nil
+		properties.MasterSiteReference = nil
+	}
+
+	// MigrateProjectReference
+	if source.MigrateProjectReference != nil {
+		migrateProjectReference := source.MigrateProjectReference.Copy()
+		properties.MigrateProjectReference = &migrateProjectReference
+	} else {
+		properties.MigrateProjectReference = nil
 	}
 
 	// No error
@@ -1304,18 +1286,20 @@ func (properties *SpringbootsitesProperties) AssignProperties_To_Springbootsites
 	// Create a new property bag
 	propertyBag := genruntime.NewPropertyBag()
 
-	// MasterSiteId
-	destination.MasterSiteId = genruntime.ClonePointerToString(properties.MasterSiteId)
-
-	// MigrateProjectId
-	destination.MigrateProjectId = genruntime.ClonePointerToString(properties.MigrateProjectId)
-
-	// ProvisioningState
-	if properties.ProvisioningState != nil {
-		provisioningState := string(*properties.ProvisioningState)
-		destination.ProvisioningState = &provisioningState
+	// MasterSiteReference
+	if properties.MasterSiteReference != nil {
+		masterSiteReference := properties.MasterSiteReference.Copy()
+		destination.MasterSiteReference = &masterSiteReference
 	} else {
-		destination.ProvisioningState = nil
+		destination.MasterSiteReference = nil
+	}
+
+	// MigrateProjectReference
+	if properties.MigrateProjectReference != nil {
+		migrateProjectReference := properties.MigrateProjectReference.Copy()
+		destination.MigrateProjectReference = &migrateProjectReference
+	} else {
+		destination.MigrateProjectReference = nil
 	}
 
 	// Update the property bag
@@ -1332,18 +1316,20 @@ func (properties *SpringbootsitesProperties) AssignProperties_To_Springbootsites
 // Initialize_From_SpringbootsitesProperties_STATUS populates our SpringbootsitesProperties from the provided source SpringbootsitesProperties_STATUS
 func (properties *SpringbootsitesProperties) Initialize_From_SpringbootsitesProperties_STATUS(source *SpringbootsitesProperties_STATUS) error {
 
-	// MasterSiteId
-	properties.MasterSiteId = genruntime.ClonePointerToString(source.MasterSiteId)
-
-	// MigrateProjectId
-	properties.MigrateProjectId = genruntime.ClonePointerToString(source.MigrateProjectId)
-
-	// ProvisioningState
-	if source.ProvisioningState != nil {
-		provisioningState := genruntime.ToEnum(string(*source.ProvisioningState), springbootsitesProperties_ProvisioningState_Values)
-		properties.ProvisioningState = &provisioningState
+	// MasterSiteReference
+	if source.MasterSiteId != nil {
+		masterSiteReference := genruntime.CreateResourceReferenceFromARMID(*source.MasterSiteId)
+		properties.MasterSiteReference = &masterSiteReference
 	} else {
-		properties.ProvisioningState = nil
+		properties.MasterSiteReference = nil
+	}
+
+	// MigrateProjectReference
+	if source.MigrateProjectId != nil {
+		migrateProjectReference := genruntime.CreateResourceReferenceFromARMID(*source.MigrateProjectId)
+		properties.MigrateProjectReference = &migrateProjectReference
+	} else {
+		properties.MigrateProjectReference = nil
 	}
 
 	// No error
@@ -1610,30 +1596,6 @@ func (data *SystemData_STATUS) AssignProperties_To_SystemData_STATUS(destination
 
 	// No error
 	return nil
-}
-
-// +kubebuilder:validation:Enum={"Accepted","Canceled","Deleting","Failed","Provisioning","Succeeded","Unknown"}
-type SpringbootsitesProperties_ProvisioningState string
-
-const (
-	SpringbootsitesProperties_ProvisioningState_Accepted     = SpringbootsitesProperties_ProvisioningState("Accepted")
-	SpringbootsitesProperties_ProvisioningState_Canceled     = SpringbootsitesProperties_ProvisioningState("Canceled")
-	SpringbootsitesProperties_ProvisioningState_Deleting     = SpringbootsitesProperties_ProvisioningState("Deleting")
-	SpringbootsitesProperties_ProvisioningState_Failed       = SpringbootsitesProperties_ProvisioningState("Failed")
-	SpringbootsitesProperties_ProvisioningState_Provisioning = SpringbootsitesProperties_ProvisioningState("Provisioning")
-	SpringbootsitesProperties_ProvisioningState_Succeeded    = SpringbootsitesProperties_ProvisioningState("Succeeded")
-	SpringbootsitesProperties_ProvisioningState_Unknown      = SpringbootsitesProperties_ProvisioningState("Unknown")
-)
-
-// Mapping from string to SpringbootsitesProperties_ProvisioningState
-var springbootsitesProperties_ProvisioningState_Values = map[string]SpringbootsitesProperties_ProvisioningState{
-	"accepted":     SpringbootsitesProperties_ProvisioningState_Accepted,
-	"canceled":     SpringbootsitesProperties_ProvisioningState_Canceled,
-	"deleting":     SpringbootsitesProperties_ProvisioningState_Deleting,
-	"failed":       SpringbootsitesProperties_ProvisioningState_Failed,
-	"provisioning": SpringbootsitesProperties_ProvisioningState_Provisioning,
-	"succeeded":    SpringbootsitesProperties_ProvisioningState_Succeeded,
-	"unknown":      SpringbootsitesProperties_ProvisioningState_Unknown,
 }
 
 type SpringbootsitesProperties_ProvisioningState_STATUS string

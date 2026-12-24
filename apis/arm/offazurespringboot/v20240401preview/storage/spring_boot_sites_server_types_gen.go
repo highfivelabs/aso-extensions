@@ -250,7 +250,6 @@ type SpringbootserversProperties struct {
 	MachineArmReference *genruntime.ResourceReference `armReference:"MachineArmId" json:"machineArmReference,omitempty"`
 	Port                *int                          `json:"port,omitempty"`
 	PropertyBag         genruntime.PropertyBag        `json:"$propertyBag,omitempty"`
-	ProvisioningState   *string                       `json:"provisioningState,omitempty"`
 	Server              *string                       `json:"server,omitempty"`
 	SpringBootApps      *int                          `json:"springBootApps,omitempty"`
 	TotalApps           *int                          `json:"totalApps,omitempty"`

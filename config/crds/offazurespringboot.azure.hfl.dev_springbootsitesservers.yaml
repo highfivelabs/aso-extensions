@@ -245,17 +245,6 @@ spec:
                   port:
                     description: 'Port: Target server port for remote login'
                     type: integer
-                  provisioningState:
-                    description: 'ProvisioningState: The resource provisioning state.'
-                    enum:
-                    - Accepted
-                    - Canceled
-                    - Deleting
-                    - Failed
-                    - Provisioning
-                    - Succeeded
-                    - Unknown
-                    type: string
                   server:
                     description: 'Server: Server is the target server name or ip address
                       to discover of SpringBootServer.'

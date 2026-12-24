@@ -277,9 +277,6 @@ type PrivateAccess_Spec struct {
 	// reference to a resources.azure.com/ResourceGroup resource
 	Owner *genruntime.KnownResourceReference `group:"resources.azure.com" json:"owner,omitempty" kind:"ResourceGroup"`
 
-	// ProvisioningState: Most recent provisioning state for the given privateAccess resource.
-	ProvisioningState *ProvisioningState `json:"provisioningState,omitempty"`
-
 	// PublicNetworkAccess: Public Network Access Control for PrivateAccess resource.
 	PublicNetworkAccess *PrivateAccessProperties_PublicNetworkAccess `json:"publicNetworkAccess,omitempty"`
 
@@ -306,14 +303,8 @@ func (access *PrivateAccess_Spec) ConvertToARM(resolved genruntime.ConvertToARMR
 	result.Name = resolved.Name
 
 	// Set property "Properties":
-	if access.ProvisioningState != nil || access.PublicNetworkAccess != nil {
+	if access.PublicNetworkAccess != nil {
 		result.Properties = &arm.PrivateAccessProperties{}
-	}
-	if access.ProvisioningState != nil {
-		var temp string
-		temp = string(*access.ProvisioningState)
-		provisioningState := arm.ProvisioningState(temp)
-		result.Properties.ProvisioningState = &provisioningState
 	}
 	if access.PublicNetworkAccess != nil {
 		var temp string
@@ -359,17 +350,6 @@ func (access *PrivateAccess_Spec) PopulateFromARM(owner genruntime.ArbitraryOwne
 	access.Owner = &genruntime.KnownResourceReference{
 		Name:  owner.Name,
 		ARMID: owner.ARMID,
-	}
-
-	// Set property "ProvisioningState":
-	// copying flattened property:
-	if typedInput.Properties != nil {
-		if typedInput.Properties.ProvisioningState != nil {
-			var temp string
-			temp = string(*typedInput.Properties.ProvisioningState)
-			provisioningState := ProvisioningState(temp)
-			access.ProvisioningState = &provisioningState
-		}
 	}
 
 	// Set property "PublicNetworkAccess":
@@ -474,15 +454,6 @@ func (access *PrivateAccess_Spec) AssignProperties_From_PrivateAccess_Spec(sourc
 		access.Owner = nil
 	}
 
-	// ProvisioningState
-	if source.ProvisioningState != nil {
-		provisioningState := *source.ProvisioningState
-		provisioningStateTemp := genruntime.ToEnum(provisioningState, provisioningState_Values)
-		access.ProvisioningState = &provisioningStateTemp
-	} else {
-		access.ProvisioningState = nil
-	}
-
 	// PublicNetworkAccess
 	if source.PublicNetworkAccess != nil {
 		publicNetworkAccess := *source.PublicNetworkAccess
@@ -533,14 +504,6 @@ func (access *PrivateAccess_Spec) AssignProperties_To_PrivateAccess_Spec(destina
 		destination.Owner = nil
 	}
 
-	// ProvisioningState
-	if access.ProvisioningState != nil {
-		provisioningState := string(*access.ProvisioningState)
-		destination.ProvisioningState = &provisioningState
-	} else {
-		destination.ProvisioningState = nil
-	}
-
 	// PublicNetworkAccess
 	if access.PublicNetworkAccess != nil {
 		publicNetworkAccess := string(*access.PublicNetworkAccess)
@@ -568,14 +531,6 @@ func (access *PrivateAccess_Spec) Initialize_From_PrivateAccess_STATUS(source *P
 
 	// Location
 	access.Location = genruntime.ClonePointerToString(source.Location)
-
-	// ProvisioningState
-	if source.ProvisioningState != nil {
-		provisioningState := genruntime.ToEnum(string(*source.ProvisioningState), provisioningState_Values)
-		access.ProvisioningState = &provisioningState
-	} else {
-		access.ProvisioningState = nil
-	}
 
 	// PublicNetworkAccess
 	if source.PublicNetworkAccess != nil {
@@ -1113,29 +1068,6 @@ func (connection *PrivateEndpointConnection_STATUS) AssignProperties_To_PrivateE
 
 	// No error
 	return nil
-}
-
-// Current provisioning state for a given Azure Chaos resource.
-// +kubebuilder:validation:Enum={"Canceled","Creating","Deleting","Failed","Succeeded","Updating"}
-type ProvisioningState string
-
-const (
-	ProvisioningState_Canceled  = ProvisioningState("Canceled")
-	ProvisioningState_Creating  = ProvisioningState("Creating")
-	ProvisioningState_Deleting  = ProvisioningState("Deleting")
-	ProvisioningState_Failed    = ProvisioningState("Failed")
-	ProvisioningState_Succeeded = ProvisioningState("Succeeded")
-	ProvisioningState_Updating  = ProvisioningState("Updating")
-)
-
-// Mapping from string to ProvisioningState
-var provisioningState_Values = map[string]ProvisioningState{
-	"canceled":  ProvisioningState_Canceled,
-	"creating":  ProvisioningState_Creating,
-	"deleting":  ProvisioningState_Deleting,
-	"failed":    ProvisioningState_Failed,
-	"succeeded": ProvisioningState_Succeeded,
-	"updating":  ProvisioningState_Updating,
 }
 
 // Current provisioning state for a given Azure Chaos resource.

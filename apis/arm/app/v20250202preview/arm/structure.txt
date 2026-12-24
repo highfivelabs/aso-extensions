@@ -82,10 +82,8 @@ BuildersBuild_STATUS: Object (5 properties)
 │   │   ├── PlatformVersion: *string
 │   │   └── PreBuildSteps: Object (3 properties)[]
 │   │       ├── Description: *string
-│   │       ├── HttpGet: *Object (3 properties)
-│   │       │   ├── FileName: *string
-│   │       │   ├── Headers: string[]
-│   │       │   └── Url: *string
+│   │       ├── HttpGet: *Object (1 property)
+│   │       │   └── FileName: *string
 │   │       └── Scripts: string[]
 │   ├── DestinationContainerRegistry: *Object (2 properties)
 │   │   ├── Image: *string
