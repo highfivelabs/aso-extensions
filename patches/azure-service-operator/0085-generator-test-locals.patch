@@ -1,0 +1,51 @@
+diff --git a/v2/tools/generator/internal/testcases/rapid_json_serialization_test_case.go b/v2/tools/generator/internal/testcases/rapid_json_serialization_test_case.go
+index 5eea622..aaf976b 100644
+--- a/v2/tools/generator/internal/testcases/rapid_json_serialization_test_case.go
++++ b/v2/tools/generator/internal/testcases/rapid_json_serialization_test_case.go
+@@ -916,6 +916,10 @@
+ //   - "property named" variables for single-use generators (named after the property they populate)
+ func hoistGenerators(allGens []generatorAssignment, idFactory astmodel.IdentifierFactory) []dst.Stmt {
+ 	locals := astmodel.NewKnownLocalsSet(idFactory)
++
++	// Modified by High Five Labs: names the function given to rapid.Custom() uses. A generator hoisted for a property
++	// called Result would be hidden there by the result itself.
++	locals.Add("result", "t")
+ 
+ 	// Group generators by expression key, preserving first-seen order
+ 	type genGroup struct {
+diff --git a/v2/tools/generator/internal/testcases/rapid_json_serialization_test_case_test.go b/v2/tools/generator/internal/testcases/rapid_json_serialization_test_case_test.go
+new file mode 100644
+index 0000000..215d056
+--- /dev/null
++++ b/v2/tools/generator/internal/testcases/rapid_json_serialization_test_case_test.go
+@@ -0,0 +1,30 @@
++/*
++ * Copyright (c) Microsoft Corporation.
++ * Licensed under the MIT license.
++ */
++
++package testcases
++
++import (
++	"testing"
++
++	"github.com/dave/dst"
++	. "github.com/onsi/gomega"
++
++	"github.com/Azure/azure-service-operator/v2/tools/generator/internal/astmodel"
++)
++
++func TestHoistGenerators_WhenAPropertyIsCalledResult_DoesNotReuseALocalOfTheGenerator(t *testing.T) {
++	t.Parallel()
++	g := NewGomegaWithT(t)
++
++	gens := []generatorAssignment{
++		{propertyName: "Result", propertyType: astmodel.StringType, genExpr: dst.NewIdent("strings")},
++		{propertyName: "T", propertyType: astmodel.IntType, genExpr: dst.NewIdent("integers")},
++	}
++
++	hoistGenerators(gens, astmodel.NewIdentifierFactory())
++
++	g.Expect(gens[0].genExpr.(*dst.Ident).Name).NotTo(Equal("result"))
++	g.Expect(gens[1].genExpr.(*dst.Ident).Name).NotTo(Equal("t"))
++}
