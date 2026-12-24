@@ -1,0 +1,35 @@
+| Type Definitions in package "standbypool"          | v20260401 |
+|----------------------------------------------------|-----------|
+| APIVersion                                         | v20260401 |
+| ContainerGroupProfile                              | v20260401 |
+| ContainerGroupProfile_STATUS                       | v20260401 |
+| ContainerGroupProperties                           | v20260401 |
+| ContainerGroupProperties_STATUS                    | v20260401 |
+| DynamicSizing                                      | v20260401 |
+| DynamicSizing_STATUS                               | v20260401 |
+| ProvisioningState_STATUS                           | v20260401 |
+| RefillPolicy                                       | v20260401 |
+| RefillPolicy_STATUS                                | v20260401 |
+| StandbyContainerGroupPool                          | v20260401 |
+| StandbyContainerGroupPoolElasticityProfile         | v20260401 |
+| StandbyContainerGroupPoolElasticityProfile_STATUS  | v20260401 |
+| StandbyContainerGroupPoolResourceProperties        | v20260401 |
+| StandbyContainerGroupPoolResourceProperties_STATUS | v20260401 |
+| StandbyContainerGroupPool_STATUS                   | v20260401 |
+| StandbyContainerGroupPool_Spec                     | v20260401 |
+| StandbyVirtualMachinePool                          | v20260401 |
+| StandbyVirtualMachinePoolElasticityProfile         | v20260401 |
+| StandbyVirtualMachinePoolElasticityProfile_STATUS  | v20260401 |
+| StandbyVirtualMachinePoolResourceProperties        | v20260401 |
+| StandbyVirtualMachinePoolResourceProperties_STATUS | v20260401 |
+| StandbyVirtualMachinePool_STATUS                   | v20260401 |
+| StandbyVirtualMachinePool_Spec                     | v20260401 |
+| Subnet                                             | v20260401 |
+| Subnet_STATUS                                      | v20260401 |
+| SystemData_CreatedByType_STATUS                    | v20260401 |
+| SystemData_LastModifiedByType_STATUS               | v20260401 |
+| SystemData_STATUS                                  | v20260401 |
+| VirtualMachineState                                | v20260401 |
+| VirtualMachineState_STATUS                         | v20260401 |
+| VmStateDistribution                                | v20260401 |
+| VmStateDistribution_STATUS                         | v20260401 |

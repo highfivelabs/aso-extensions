@@ -160,6 +160,12 @@ import (
 	eventhub_customizations "github.com/highfivelabs/aso-extensions/apis/arm/eventhub/customizations"
 	eventhub_v20260101 "github.com/highfivelabs/aso-extensions/apis/arm/eventhub/v20260101"
 	eventhub_v20260101s "github.com/highfivelabs/aso-extensions/apis/arm/eventhub/v20260101/storage"
+	fabric_customizations "github.com/highfivelabs/aso-extensions/apis/arm/fabric/customizations"
+	fabric_v20231101 "github.com/highfivelabs/aso-extensions/apis/arm/fabric/v20231101"
+	fabric_v20231101s "github.com/highfivelabs/aso-extensions/apis/arm/fabric/v20231101/storage"
+	graphservices_customizations "github.com/highfivelabs/aso-extensions/apis/arm/graphservices/customizations"
+	graphservices_v20230413 "github.com/highfivelabs/aso-extensions/apis/arm/graphservices/v20230413"
+	graphservices_v20230413s "github.com/highfivelabs/aso-extensions/apis/arm/graphservices/v20230413/storage"
 	hardwaresecuritymodules_customizations "github.com/highfivelabs/aso-extensions/apis/arm/hardwaresecuritymodules/customizations"
 	hardwaresecuritymodules_v20250331 "github.com/highfivelabs/aso-extensions/apis/arm/hardwaresecuritymodules/v20250331"
 	hardwaresecuritymodules_v20250331s "github.com/highfivelabs/aso-extensions/apis/arm/hardwaresecuritymodules/v20250331/storage"
@@ -216,6 +222,9 @@ import (
 	management_v20230401s "github.com/highfivelabs/aso-extensions/apis/arm/management/v20230401/storage"
 	management_v20260801 "github.com/highfivelabs/aso-extensions/apis/arm/management/v20260801"
 	management_v20260801s "github.com/highfivelabs/aso-extensions/apis/arm/management/v20260801/storage"
+	maps_customizations "github.com/highfivelabs/aso-extensions/apis/arm/maps/customizations"
+	maps_v20230601 "github.com/highfivelabs/aso-extensions/apis/arm/maps/v20230601"
+	maps_v20230601s "github.com/highfivelabs/aso-extensions/apis/arm/maps/v20230601/storage"
 	monitor_customizations "github.com/highfivelabs/aso-extensions/apis/arm/monitor/customizations"
 	monitor_v20260401 "github.com/highfivelabs/aso-extensions/apis/arm/monitor/v20260401"
 	monitor_v20260401s "github.com/highfivelabs/aso-extensions/apis/arm/monitor/v20260401/storage"
@@ -231,6 +240,9 @@ import (
 	network_v20250501s "github.com/highfivelabs/aso-extensions/apis/arm/network/v20250501/storage"
 	network_v20260301 "github.com/highfivelabs/aso-extensions/apis/arm/network/v20260301"
 	network_v20260301s "github.com/highfivelabs/aso-extensions/apis/arm/network/v20260301/storage"
+	networkfunction_customizations "github.com/highfivelabs/aso-extensions/apis/arm/networkfunction/customizations"
+	networkfunction_v20221101 "github.com/highfivelabs/aso-extensions/apis/arm/networkfunction/v20221101"
+	networkfunction_v20221101s "github.com/highfivelabs/aso-extensions/apis/arm/networkfunction/v20221101/storage"
 	notificationhubs_customizations "github.com/highfivelabs/aso-extensions/apis/arm/notificationhubs/customizations"
 	notificationhubs_v20230901 "github.com/highfivelabs/aso-extensions/apis/arm/notificationhubs/v20230901"
 	notificationhubs_v20230901s "github.com/highfivelabs/aso-extensions/apis/arm/notificationhubs/v20230901/storage"
@@ -243,6 +255,9 @@ import (
 	policyinsights_customizations "github.com/highfivelabs/aso-extensions/apis/arm/policyinsights/customizations"
 	policyinsights_v20241001 "github.com/highfivelabs/aso-extensions/apis/arm/policyinsights/v20241001"
 	policyinsights_v20241001s "github.com/highfivelabs/aso-extensions/apis/arm/policyinsights/v20241001/storage"
+	powerbidedicated_customizations "github.com/highfivelabs/aso-extensions/apis/arm/powerbidedicated/customizations"
+	powerbidedicated_v20210101 "github.com/highfivelabs/aso-extensions/apis/arm/powerbidedicated/v20210101"
+	powerbidedicated_v20210101s "github.com/highfivelabs/aso-extensions/apis/arm/powerbidedicated/v20210101/storage"
 	purview_customizations "github.com/highfivelabs/aso-extensions/apis/arm/purview/customizations"
 	purview_v20211201 "github.com/highfivelabs/aso-extensions/apis/arm/purview/v20211201"
 	purview_v20211201s "github.com/highfivelabs/aso-extensions/apis/arm/purview/v20211201/storage"
@@ -329,11 +344,17 @@ import (
 	sqlvirtualmachine_customizations "github.com/highfivelabs/aso-extensions/apis/arm/sqlvirtualmachine/customizations"
 	sqlvirtualmachine_v20231001 "github.com/highfivelabs/aso-extensions/apis/arm/sqlvirtualmachine/v20231001"
 	sqlvirtualmachine_v20231001s "github.com/highfivelabs/aso-extensions/apis/arm/sqlvirtualmachine/v20231001/storage"
+	standbypool_customizations "github.com/highfivelabs/aso-extensions/apis/arm/standbypool/customizations"
+	standbypool_v20260401 "github.com/highfivelabs/aso-extensions/apis/arm/standbypool/v20260401"
+	standbypool_v20260401s "github.com/highfivelabs/aso-extensions/apis/arm/standbypool/v20260401/storage"
 	storage_customizations "github.com/highfivelabs/aso-extensions/apis/arm/storage/customizations"
 	storage_v20260601 "github.com/highfivelabs/aso-extensions/apis/arm/storage/v20260601"
 	storage_v20260601s "github.com/highfivelabs/aso-extensions/apis/arm/storage/v20260601/storage"
 	storage_v20260901 "github.com/highfivelabs/aso-extensions/apis/arm/storage/v20260901"
 	storage_v20260901s "github.com/highfivelabs/aso-extensions/apis/arm/storage/v20260901/storage"
+	storagediscovery_customizations "github.com/highfivelabs/aso-extensions/apis/arm/storagediscovery/customizations"
+	storagediscovery_v20250901 "github.com/highfivelabs/aso-extensions/apis/arm/storagediscovery/v20250901"
+	storagediscovery_v20250901s "github.com/highfivelabs/aso-extensions/apis/arm/storagediscovery/v20250901/storage"
 	storagesync_customizations "github.com/highfivelabs/aso-extensions/apis/arm/storagesync/customizations"
 	storagesync_v20251201 "github.com/highfivelabs/aso-extensions/apis/arm/storagesync/v20251201"
 	storagesync_v20251201s "github.com/highfivelabs/aso-extensions/apis/arm/storagesync/v20251201/storage"
@@ -343,6 +364,9 @@ import (
 	synapse_customizations "github.com/highfivelabs/aso-extensions/apis/arm/synapse/customizations"
 	synapse_v20210601 "github.com/highfivelabs/aso-extensions/apis/arm/synapse/v20210601"
 	synapse_v20210601s "github.com/highfivelabs/aso-extensions/apis/arm/synapse/v20210601/storage"
+	videoindexer_customizations "github.com/highfivelabs/aso-extensions/apis/arm/videoindexer/customizations"
+	videoindexer_v20250401 "github.com/highfivelabs/aso-extensions/apis/arm/videoindexer/v20250401"
+	videoindexer_v20250401s "github.com/highfivelabs/aso-extensions/apis/arm/videoindexer/v20250401/storage"
 	web_customizations "github.com/highfivelabs/aso-extensions/apis/arm/web/customizations"
 	web_v20160601 "github.com/highfivelabs/aso-extensions/apis/arm/web/v20160601"
 	web_v20160601s "github.com/highfivelabs/aso-extensions/apis/arm/web/v20160601/storage"
@@ -3017,6 +3041,8 @@ func getKnownStorageTypes() []*registration.StorageType {
 	result = append(result, &registration.StorageType{Obj: new(eventhub_v20260101.NamespacesNetworkRuleSet)})
 	result = append(result, &registration.StorageType{Obj: new(eventhub_v20260101.NamespacesPrivateEndpointConnection)})
 	result = append(result, &registration.StorageType{Obj: new(eventhub_v20260101.NamespacesSchemaGroup)})
+	result = append(result, &registration.StorageType{Obj: new(fabric_v20231101.Capacity)})
+	result = append(result, &registration.StorageType{Obj: new(graphservices_v20230413.Account)})
 	result = append(result, &registration.StorageType{Obj: new(hardwaresecuritymodules_v20250331.CloudHsmCluster)})
 	result = append(result, &registration.StorageType{Obj: new(hardwaresecuritymodules_v20250331.CloudHsmClustersPrivateEndpointConnection)})
 	result = append(result, &registration.StorageType{Obj: new(hardwaresecuritymodules_v20250331.DedicatedHsm)})
@@ -3374,6 +3400,7 @@ func getKnownStorageTypes() []*registration.StorageType {
 	result = append(result, &registration.StorageType{Obj: new(management_v20230401.ManagementGroupsSetting)})
 	result = append(result, &registration.StorageType{Obj: new(management_v20230401.ManagementGroupsSubscription)})
 	result = append(result, &registration.StorageType{Obj: new(management_v20260801.ServiceGroup)})
+	result = append(result, &registration.StorageType{Obj: new(maps_v20230601.Account)})
 	result = append(result, &registration.StorageType{Obj: new(monitor_v20260401.PipelineGroup)})
 	result = append(result, &registration.StorageType{
 		Obj: new(netapp_v20260801.NetAppAccount),
@@ -3734,6 +3761,8 @@ func getKnownStorageTypes() []*registration.StorageType {
 			},
 		},
 	})
+	result = append(result, &registration.StorageType{Obj: new(networkfunction_v20221101.AzureTrafficCollector)})
+	result = append(result, &registration.StorageType{Obj: new(networkfunction_v20221101.AzureTrafficCollectorsCollectorPolicy)})
 	result = append(result, &registration.StorageType{Obj: new(notificationhubs_v20230901.NamespacesPrivateEndpointConnection)})
 	result = append(result, &registration.StorageType{Obj: new(operationalinsights_v20250701.Cluster)})
 	result = append(result, &registration.StorageType{Obj: new(operationalinsights_v20250701.QueryPack)})
@@ -3769,6 +3798,8 @@ func getKnownStorageTypes() []*registration.StorageType {
 	result = append(result, &registration.StorageType{Obj: new(operationsmanagement_v20151101p.Solution)})
 	result = append(result, &registration.StorageType{Obj: new(policyinsights_v20241001.PolicyAttestation)})
 	result = append(result, &registration.StorageType{Obj: new(policyinsights_v20241001.PolicyRemediation)})
+	result = append(result, &registration.StorageType{Obj: new(powerbidedicated_v20210101.AutoScaleVCore)})
+	result = append(result, &registration.StorageType{Obj: new(powerbidedicated_v20210101.Capacity)})
 	result = append(result, &registration.StorageType{Obj: new(purview_v20211201.Account)})
 	result = append(result, &registration.StorageType{Obj: new(purview_v20211201.AccountsKafkaConfiguration)})
 	result = append(result, &registration.StorageType{Obj: new(purview_v20211201.AccountsPrivateEndpointConnection)})
@@ -4379,6 +4410,8 @@ func getKnownStorageTypes() []*registration.StorageType {
 		},
 	})
 	result = append(result, &registration.StorageType{Obj: new(sqlvirtualmachine_v20231001.SqlVirtualMachineGroupsAvailabilityGroupListener)})
+	result = append(result, &registration.StorageType{Obj: new(standbypool_v20260401.StandbyContainerGroupPool)})
+	result = append(result, &registration.StorageType{Obj: new(standbypool_v20260401.StandbyVirtualMachinePool)})
 	result = append(result, &registration.StorageType{Obj: new(storage_v20260601.ContextCache)})
 	result = append(result, &registration.StorageType{Obj: new(storage_v20260601.ContextCachesContextCacheContainer)})
 	result = append(result, &registration.StorageType{Obj: new(storage_v20260601.StorageAccountsAdvancedPlatformMetric)})
@@ -4439,6 +4472,7 @@ func getKnownStorageTypes() []*registration.StorageType {
 			},
 		},
 	})
+	result = append(result, &registration.StorageType{Obj: new(storagediscovery_v20250901.StorageDiscoveryWorkspace)})
 	result = append(result, &registration.StorageType{Obj: new(storagesync_v20251201.StorageSyncService)})
 	result = append(result, &registration.StorageType{Obj: new(storagesync_v20251201.StorageSyncServicesPrivateEndpointConnection)})
 	result = append(result, &registration.StorageType{Obj: new(storagesync_v20251201.StorageSyncServicesSyncGroup)})
@@ -4734,6 +4768,8 @@ func getKnownStorageTypes() []*registration.StorageType {
 			},
 		},
 	})
+	result = append(result, &registration.StorageType{Obj: new(videoindexer_v20250401.Account)})
+	result = append(result, &registration.StorageType{Obj: new(videoindexer_v20250401.AccountsPrivateEndpointConnection)})
 	result = append(result, &registration.StorageType{
 		Obj: new(web_v20160601.ApiConnection),
 		Indexes: []registration.Index{
@@ -6043,6 +6079,10 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(eventhub_v20260101s.NamespacesNetworkRuleSet)},
 		&registration.KnownType{Obj: new(eventhub_v20260101s.NamespacesPrivateEndpointConnection)},
 		&registration.KnownType{Obj: new(eventhub_v20260101s.NamespacesSchemaGroup)})
+	result = append(result, &registration.KnownType{Obj: new(fabric_v20231101.Capacity)})
+	result = append(result, &registration.KnownType{Obj: new(fabric_v20231101s.Capacity)})
+	result = append(result, &registration.KnownType{Obj: new(graphservices_v20230413.Account)})
+	result = append(result, &registration.KnownType{Obj: new(graphservices_v20230413s.Account)})
 	result = append(
 		result,
 		&registration.KnownType{Obj: new(hardwaresecuritymodules_v20250331.CloudHsmCluster)},
@@ -6241,6 +6281,8 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(management_v20230401s.ManagementGroupsSubscription)})
 	result = append(result, &registration.KnownType{Obj: new(management_v20260801.ServiceGroup)})
 	result = append(result, &registration.KnownType{Obj: new(management_v20260801s.ServiceGroup)})
+	result = append(result, &registration.KnownType{Obj: new(maps_v20230601.Account)})
+	result = append(result, &registration.KnownType{Obj: new(maps_v20230601s.Account)})
 	result = append(result, &registration.KnownType{Obj: new(monitor_v20260401.PipelineGroup)})
 	result = append(result, &registration.KnownType{Obj: new(monitor_v20260401s.PipelineGroup)})
 	result = append(
@@ -6451,6 +6493,8 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(network_v20260301s.VpnGatewaysVpnConnection)},
 		&registration.KnownType{Obj: new(network_v20260301s.VpnServerConfiguration)},
 		&registration.KnownType{Obj: new(network_v20260301s.VpnSite)})
+	result = append(result, &registration.KnownType{Obj: new(networkfunction_v20221101.AzureTrafficCollector)}, &registration.KnownType{Obj: new(networkfunction_v20221101.AzureTrafficCollectorsCollectorPolicy)})
+	result = append(result, &registration.KnownType{Obj: new(networkfunction_v20221101s.AzureTrafficCollector)}, &registration.KnownType{Obj: new(networkfunction_v20221101s.AzureTrafficCollectorsCollectorPolicy)})
 	result = append(result, &registration.KnownType{Obj: new(notificationhubs_v20230901.NamespacesPrivateEndpointConnection)})
 	result = append(result, &registration.KnownType{Obj: new(notificationhubs_v20230901s.NamespacesPrivateEndpointConnection)})
 	result = append(
@@ -6491,6 +6535,8 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(operationsmanagement_v20151101ps.Solution)})
 	result = append(result, &registration.KnownType{Obj: new(policyinsights_v20241001.PolicyAttestation)}, &registration.KnownType{Obj: new(policyinsights_v20241001.PolicyRemediation)})
 	result = append(result, &registration.KnownType{Obj: new(policyinsights_v20241001s.PolicyAttestation)}, &registration.KnownType{Obj: new(policyinsights_v20241001s.PolicyRemediation)})
+	result = append(result, &registration.KnownType{Obj: new(powerbidedicated_v20210101.AutoScaleVCore)}, &registration.KnownType{Obj: new(powerbidedicated_v20210101.Capacity)})
+	result = append(result, &registration.KnownType{Obj: new(powerbidedicated_v20210101s.AutoScaleVCore)}, &registration.KnownType{Obj: new(powerbidedicated_v20210101s.Capacity)})
 	result = append(
 		result,
 		&registration.KnownType{Obj: new(purview_v20211201.Account)},
@@ -6857,6 +6903,8 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(sqlvirtualmachine_v20231001s.SqlVirtualMachine)},
 		&registration.KnownType{Obj: new(sqlvirtualmachine_v20231001s.SqlVirtualMachineGroup)},
 		&registration.KnownType{Obj: new(sqlvirtualmachine_v20231001s.SqlVirtualMachineGroupsAvailabilityGroupListener)})
+	result = append(result, &registration.KnownType{Obj: new(standbypool_v20260401.StandbyContainerGroupPool)}, &registration.KnownType{Obj: new(standbypool_v20260401.StandbyVirtualMachinePool)})
+	result = append(result, &registration.KnownType{Obj: new(standbypool_v20260401s.StandbyContainerGroupPool)}, &registration.KnownType{Obj: new(standbypool_v20260401s.StandbyVirtualMachinePool)})
 	result = append(
 		result,
 		&registration.KnownType{Obj: new(storage_v20260601.ContextCache)},
@@ -6885,6 +6933,8 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(storage_v20260601s.StorageAccountsStorageTaskAssignment)})
 	result = append(result, &registration.KnownType{Obj: new(storage_v20260901.StorageAccountsBlobAccessPointConfiguration)})
 	result = append(result, &registration.KnownType{Obj: new(storage_v20260901s.StorageAccountsBlobAccessPointConfiguration)})
+	result = append(result, &registration.KnownType{Obj: new(storagediscovery_v20250901.StorageDiscoveryWorkspace)})
+	result = append(result, &registration.KnownType{Obj: new(storagediscovery_v20250901s.StorageDiscoveryWorkspace)})
 	result = append(
 		result,
 		&registration.KnownType{Obj: new(storagesync_v20251201.StorageSyncService)},
@@ -6959,6 +7009,8 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(synapse_v20210601s.WorkspacesSqlPoolsWorkloadGroup)},
 		&registration.KnownType{Obj: new(synapse_v20210601s.WorkspacesSqlPoolsWorkloadGroupClassifier)},
 		&registration.KnownType{Obj: new(synapse_v20210601s.WorkspacesVulnerabilityAssessment)})
+	result = append(result, &registration.KnownType{Obj: new(videoindexer_v20250401.Account)}, &registration.KnownType{Obj: new(videoindexer_v20250401.AccountsPrivateEndpointConnection)})
+	result = append(result, &registration.KnownType{Obj: new(videoindexer_v20250401s.Account)}, &registration.KnownType{Obj: new(videoindexer_v20250401s.AccountsPrivateEndpointConnection)})
 	result = append(
 		result,
 		&registration.KnownType{Obj: new(web_v20160601.ApiConnection)},
@@ -7196,6 +7248,10 @@ func createScheme() *runtime.Scheme {
 	_ = eventgrid_v20250215s.AddToScheme(scheme)
 	_ = eventhub_v20260101.AddToScheme(scheme)
 	_ = eventhub_v20260101s.AddToScheme(scheme)
+	_ = fabric_v20231101.AddToScheme(scheme)
+	_ = fabric_v20231101s.AddToScheme(scheme)
+	_ = graphservices_v20230413.AddToScheme(scheme)
+	_ = graphservices_v20230413s.AddToScheme(scheme)
 	_ = hardwaresecuritymodules_v20250331.AddToScheme(scheme)
 	_ = hardwaresecuritymodules_v20250331s.AddToScheme(scheme)
 	_ = healthcareapis_v20240331.AddToScheme(scheme)
@@ -7240,6 +7296,8 @@ func createScheme() *runtime.Scheme {
 	_ = management_v20230401s.AddToScheme(scheme)
 	_ = management_v20260801.AddToScheme(scheme)
 	_ = management_v20260801s.AddToScheme(scheme)
+	_ = maps_v20230601.AddToScheme(scheme)
+	_ = maps_v20230601s.AddToScheme(scheme)
 	_ = monitor_v20260401.AddToScheme(scheme)
 	_ = monitor_v20260401s.AddToScheme(scheme)
 	_ = netapp_v20260801.AddToScheme(scheme)
@@ -7252,6 +7310,8 @@ func createScheme() *runtime.Scheme {
 	_ = network_v20250501s.AddToScheme(scheme)
 	_ = network_v20260301.AddToScheme(scheme)
 	_ = network_v20260301s.AddToScheme(scheme)
+	_ = networkfunction_v20221101.AddToScheme(scheme)
+	_ = networkfunction_v20221101s.AddToScheme(scheme)
 	_ = notificationhubs_v20230901.AddToScheme(scheme)
 	_ = notificationhubs_v20230901s.AddToScheme(scheme)
 	_ = operationalinsights_v20250701.AddToScheme(scheme)
@@ -7260,6 +7320,8 @@ func createScheme() *runtime.Scheme {
 	_ = operationsmanagement_v20151101ps.AddToScheme(scheme)
 	_ = policyinsights_v20241001.AddToScheme(scheme)
 	_ = policyinsights_v20241001s.AddToScheme(scheme)
+	_ = powerbidedicated_v20210101.AddToScheme(scheme)
+	_ = powerbidedicated_v20210101s.AddToScheme(scheme)
 	_ = purview_v20211201.AddToScheme(scheme)
 	_ = purview_v20211201s.AddToScheme(scheme)
 	_ = recoveryservices_v20260701.AddToScheme(scheme)
@@ -7336,16 +7398,22 @@ func createScheme() *runtime.Scheme {
 	_ = sql_v20250101s.AddToScheme(scheme)
 	_ = sqlvirtualmachine_v20231001.AddToScheme(scheme)
 	_ = sqlvirtualmachine_v20231001s.AddToScheme(scheme)
+	_ = standbypool_v20260401.AddToScheme(scheme)
+	_ = standbypool_v20260401s.AddToScheme(scheme)
 	_ = storage_v20260601.AddToScheme(scheme)
 	_ = storage_v20260601s.AddToScheme(scheme)
 	_ = storage_v20260901.AddToScheme(scheme)
 	_ = storage_v20260901s.AddToScheme(scheme)
+	_ = storagediscovery_v20250901.AddToScheme(scheme)
+	_ = storagediscovery_v20250901s.AddToScheme(scheme)
 	_ = storagesync_v20251201.AddToScheme(scheme)
 	_ = storagesync_v20251201s.AddToScheme(scheme)
 	_ = subscription_v20211001.AddToScheme(scheme)
 	_ = subscription_v20211001s.AddToScheme(scheme)
 	_ = synapse_v20210601.AddToScheme(scheme)
 	_ = synapse_v20210601s.AddToScheme(scheme)
+	_ = videoindexer_v20250401.AddToScheme(scheme)
+	_ = videoindexer_v20250401s.AddToScheme(scheme)
 	_ = web_v20160601.AddToScheme(scheme)
 	_ = web_v20160601s.AddToScheme(scheme)
 	_ = web_v20260715.AddToScheme(scheme)
@@ -7742,6 +7810,8 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &eventhub_customizations.NamespacesNetworkRuleSetExtension{})
 	result = append(result, &eventhub_customizations.NamespacesPrivateEndpointConnectionExtension{})
 	result = append(result, &eventhub_customizations.NamespacesSchemaGroupExtension{})
+	result = append(result, &fabric_customizations.CapacityExtension{})
+	result = append(result, &graphservices_customizations.AccountExtension{})
 	result = append(result, &hardwaresecuritymodules_customizations.CloudHsmClusterExtension{})
 	result = append(result, &hardwaresecuritymodules_customizations.CloudHsmClustersPrivateEndpointConnectionExtension{})
 	result = append(result, &hardwaresecuritymodules_customizations.DedicatedHsmExtension{})
@@ -7828,6 +7898,7 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &management_customizations.ManagementGroupsSettingExtension{})
 	result = append(result, &management_customizations.ManagementGroupsSubscriptionExtension{})
 	result = append(result, &management_customizations.ServiceGroupExtension{})
+	result = append(result, &maps_customizations.AccountExtension{})
 	result = append(result, &monitor_customizations.PipelineGroupExtension{})
 	result = append(result, &netapp_customizations.NetAppAccountExtension{})
 	result = append(result, &netapp_customizations.NetAppAccountsBackupPolicyExtension{})
@@ -7927,6 +7998,8 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &network_customizations.VpnGatewaysVpnConnectionExtension{})
 	result = append(result, &network_customizations.VpnServerConfigurationExtension{})
 	result = append(result, &network_customizations.VpnSiteExtension{})
+	result = append(result, &networkfunction_customizations.AzureTrafficCollectorExtension{})
+	result = append(result, &networkfunction_customizations.AzureTrafficCollectorsCollectorPolicyExtension{})
 	result = append(result, &notificationhubs_customizations.NamespacesPrivateEndpointConnectionExtension{})
 	result = append(result, &operationalinsights_customizations.ClusterExtension{})
 	result = append(result, &operationalinsights_customizations.QueryPackExtension{})
@@ -7944,6 +8017,8 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &operationsmanagement_customizations.SolutionExtension{})
 	result = append(result, &policyinsights_customizations.PolicyAttestationExtension{})
 	result = append(result, &policyinsights_customizations.PolicyRemediationExtension{})
+	result = append(result, &powerbidedicated_customizations.AutoScaleVCoreExtension{})
+	result = append(result, &powerbidedicated_customizations.CapacityExtension{})
 	result = append(result, &purview_customizations.AccountExtension{})
 	result = append(result, &purview_customizations.AccountsKafkaConfigurationExtension{})
 	result = append(result, &purview_customizations.AccountsPrivateEndpointConnectionExtension{})
@@ -8111,6 +8186,8 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &sqlvirtualmachine_customizations.SqlVirtualMachineExtension{})
 	result = append(result, &sqlvirtualmachine_customizations.SqlVirtualMachineGroupExtension{})
 	result = append(result, &sqlvirtualmachine_customizations.SqlVirtualMachineGroupsAvailabilityGroupListenerExtension{})
+	result = append(result, &standbypool_customizations.StandbyContainerGroupPoolExtension{})
+	result = append(result, &standbypool_customizations.StandbyVirtualMachinePoolExtension{})
 	result = append(result, &storage_customizations.ContextCacheExtension{})
 	result = append(result, &storage_customizations.ContextCachesContextCacheContainerExtension{})
 	result = append(result, &storage_customizations.StorageAccountsAdvancedPlatformMetricExtension{})
@@ -8123,6 +8200,7 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &storage_customizations.StorageAccountsObjectReplicationPolicyExtension{})
 	result = append(result, &storage_customizations.StorageAccountsPrivateEndpointConnectionExtension{})
 	result = append(result, &storage_customizations.StorageAccountsStorageTaskAssignmentExtension{})
+	result = append(result, &storagediscovery_customizations.StorageDiscoveryWorkspaceExtension{})
 	result = append(result, &storagesync_customizations.StorageSyncServiceExtension{})
 	result = append(result, &storagesync_customizations.StorageSyncServicesPrivateEndpointConnectionExtension{})
 	result = append(result, &storagesync_customizations.StorageSyncServicesSyncGroupExtension{})
@@ -8156,6 +8234,8 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &synapse_customizations.WorkspacesSqlPoolsWorkloadGroupClassifierExtension{})
 	result = append(result, &synapse_customizations.WorkspacesSqlPoolsWorkloadGroupExtension{})
 	result = append(result, &synapse_customizations.WorkspacesVulnerabilityAssessmentExtension{})
+	result = append(result, &videoindexer_customizations.AccountExtension{})
+	result = append(result, &videoindexer_customizations.AccountsPrivateEndpointConnectionExtension{})
 	result = append(result, &web_customizations.AiGatewayExtension{})
 	result = append(result, &web_customizations.ApiConnectionExtension{})
 	result = append(result, &web_customizations.CertificateExtension{})

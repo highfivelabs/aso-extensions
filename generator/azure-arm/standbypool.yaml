@@ -1,0 +1,21 @@
+# Standby Pools (Microsoft.StandbyPool, 2026-04-01, the newest stable
+# version): pools of warm container groups and of warm virtual machines for a
+# scale set. Azure Service Operator has none of it (docs/plan.md f107,
+# docs/coverage/foundation.md row t21p). Owned by a resource
+# group.
+typeFilters:
+  - action: include
+    group: standbypool
+    version: v20260401
+    because: the newest stable version
+  - action: prune
+    group: standbypool
+    because: every other version is left alone
+groupModelConfiguration:
+  2026-04-01:
+    StandbyContainerGroupPool:
+      $exportAs: StandbyContainerGroupPool
+      $supportedFrom: v0.1.0
+    StandbyVirtualMachinePool:
+      $exportAs: StandbyVirtualMachinePool
+      $supportedFrom: v0.1.0

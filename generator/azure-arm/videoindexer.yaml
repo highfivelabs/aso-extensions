@@ -1,0 +1,39 @@
+# Azure AI Video Indexer (Microsoft.VideoIndexer, 2025-04-01, the newest
+# stable version): accounts and their private endpoint connections. Azure
+# Service Operator has none of it (docs/plan.md f107,
+# docs/coverage/foundation.md row t21p). Owned by a resource group and our
+# Account.
+typeFilters:
+  - action: include
+    group: videoindexer
+    version: v20250401
+    because: the newest stable version
+  - action: prune
+    group: videoindexer
+    because: every other version is left alone
+typeTransformers:
+  - group: videoindexer
+    version: v20250401
+    name: AccountPropertiesForPutRequest
+    property: PrivateEndpointConnections
+    remove: true
+    because: >-
+      a private endpoint makes a connection; one is approved as a resource of
+      its own (AccountsPrivateEndpointConnection)
+groupModelConfiguration:
+  2025-04-01:
+    Account:
+      $exportAs: Account
+      $supportedFrom: v0.1.0
+    Accounts_PrivateEndpointConnection:
+      $exportAs: AccountsPrivateEndpointConnection
+      $supportedFrom: v0.1.0
+    AccountPropertiesForPutRequest:
+      AccountId:
+        $referenceType: simple # the data plane's ID of a classic account to connect
+    StorageServicesForPutRequest:
+      UserAssignedIdentity:
+        $referenceType: arm # the identity that reads the storage account
+    OpenAiServicesForPutRequest:
+      UserAssignedIdentity:
+        $referenceType: arm # the identity that calls the Azure OpenAI account

@@ -1,0 +1,20 @@
+# Power BI Embedded (Microsoft.PowerBIDedicated, 2021-01-01, the newest
+# stable version): capacities and the v-cores one may scale out to. Azure
+# Service Operator has none of it (docs/plan.md f107,
+# docs/coverage/foundation.md row t21p). Owned by a resource group.
+typeFilters:
+  - action: include
+    group: powerbidedicated
+    version: v20210101
+    because: the newest stable version
+  - action: prune
+    group: powerbidedicated
+    because: every other version is left alone
+groupModelConfiguration:
+  2021-01-01:
+    AutoScaleVCore:
+      $exportAs: AutoScaleVCore
+      $supportedFrom: v0.1.0
+    Capacity:
+      $exportAs: Capacity
+      $supportedFrom: v0.1.0

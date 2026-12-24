@@ -1,0 +1,31 @@
+| Type Definitions in package "powerbidedicated" | v20210101 |
+|------------------------------------------------|-----------|
+| APIVersion                                     | v20210101 |
+| AutoScaleVCore                                 | v20210101 |
+| AutoScaleVCoreProperties                       | v20210101 |
+| AutoScaleVCoreProperties_STATUS                | v20210101 |
+| AutoScaleVCoreSku                              | v20210101 |
+| AutoScaleVCoreSku_STATUS                       | v20210101 |
+| AutoScaleVCore_STATUS                          | v20210101 |
+| AutoScaleVCore_Spec                            | v20210101 |
+| Capacity                                       | v20210101 |
+| CapacityProvisioningState_STATUS               | v20210101 |
+| CapacitySku                                    | v20210101 |
+| CapacitySkuTier                                | v20210101 |
+| CapacitySkuTier_STATUS                         | v20210101 |
+| CapacitySku_STATUS                             | v20210101 |
+| Capacity_STATUS                                | v20210101 |
+| Capacity_Spec                                  | v20210101 |
+| DedicatedCapacityAdministrators                | v20210101 |
+| DedicatedCapacityAdministrators_STATUS         | v20210101 |
+| DedicatedCapacityProperties                    | v20210101 |
+| DedicatedCapacityProperties_STATUS             | v20210101 |
+| Mode                                           | v20210101 |
+| Mode_STATUS                                    | v20210101 |
+| State_STATUS                                   | v20210101 |
+| SystemData_CreatedByType_STATUS                | v20210101 |
+| SystemData_LastModifiedByType_STATUS           | v20210101 |
+| SystemData_STATUS                              | v20210101 |
+| VCoreProvisioningState_STATUS                  | v20210101 |
+| VCoreSkuTier                                   | v20210101 |
+| VCoreSkuTier_STATUS                            | v20210101 |

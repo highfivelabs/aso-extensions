@@ -69,6 +69,14 @@ imports:
   confidentialledger: azure-arm/confidentialledger.yaml
   digitaltwins: azure-arm/digitaltwins.yaml
   elasticsan: azure-arm/elasticsan.yaml
+  fabric: azure-arm/fabric.yaml
+  graphservices: azure-arm/graphservices.yaml
+  maps: azure-arm/maps.yaml
+  networkfunction: azure-arm/networkfunction.yaml
+  powerbidedicated: azure-arm/powerbidedicated.yaml
+  standbypool: azure-arm/standbypool.yaml
+  storagediscovery: azure-arm/storagediscovery.yaml
+  videoindexer: azure-arm/videoindexer.yaml
   loadtestservice: azure-arm/loadtestservice.yaml
   notificationhubs: azure-arm/notificationhubs.yaml
   datafactory: azure-arm/datafactory.yaml

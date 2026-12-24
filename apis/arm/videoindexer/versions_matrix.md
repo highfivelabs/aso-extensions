@@ -1,0 +1,37 @@
+| Type Definitions in package "videoindexer"                | v20250401 |
+|-----------------------------------------------------------|-----------|
+| APIVersion                                                | v20250401 |
+| Account                                                   | v20250401 |
+| AccountPropertiesForPutRequest                            | v20250401 |
+| AccountPropertiesForPutRequest_ProvisioningState_STATUS   | v20250401 |
+| AccountPropertiesForPutRequest_PublicNetworkAccess        | v20250401 |
+| AccountPropertiesForPutRequest_PublicNetworkAccess_STATUS | v20250401 |
+| AccountPropertiesForPutRequest_STATUS                     | v20250401 |
+| Account_STATUS                                            | v20250401 |
+| Account_Spec                                              | v20250401 |
+| AccountsPrivateEndpointConnection                         | v20250401 |
+| AccountsPrivateEndpointConnection_STATUS                  | v20250401 |
+| AccountsPrivateEndpointConnection_Spec                    | v20250401 |
+| ManagedServiceIdentity                                    | v20250401 |
+| ManagedServiceIdentityType                                | v20250401 |
+| ManagedServiceIdentityType_STATUS                         | v20250401 |
+| ManagedServiceIdentity_STATUS                             | v20250401 |
+| OpenAiServicesForPutRequest                               | v20250401 |
+| OpenAiServicesForPutRequest_STATUS                        | v20250401 |
+| PrivateEndpointConnectionProperties                       | v20250401 |
+| PrivateEndpointConnectionProperties_STATUS                | v20250401 |
+| PrivateEndpointConnectionProvisioningState                | v20250401 |
+| PrivateEndpointConnectionProvisioningState_STATUS         | v20250401 |
+| PrivateEndpointConnection_STATUS                          | v20250401 |
+| PrivateEndpointServiceConnectionStatus                    | v20250401 |
+| PrivateEndpointServiceConnectionStatus_STATUS             | v20250401 |
+| PrivateEndpoint_STATUS                                    | v20250401 |
+| PrivateLinkServiceConnectionState                         | v20250401 |
+| PrivateLinkServiceConnectionState_STATUS                  | v20250401 |
+| StorageServicesForPutRequest                              | v20250401 |
+| StorageServicesForPutRequest_STATUS                       | v20250401 |
+| SystemData_CreatedByType_STATUS                           | v20250401 |
+| SystemData_LastModifiedByType_STATUS                      | v20250401 |
+| SystemData_STATUS                                         | v20250401 |
+| UserAssignedIdentityDetails                               | v20250401 |
+| UserAssignedIdentity_STATUS                               | v20250401 |

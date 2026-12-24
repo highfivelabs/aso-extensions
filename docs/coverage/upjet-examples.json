@@ -537,6 +537,24 @@
   ]
  },
  {
+  "group": "fabric.azure.hfl.dev",
+  "version": "v20231101",
+  "kind": "Capacity",
+  "example": "fabric/v1beta1/capacity",
+  "at": "examples/fabric/cluster/v1beta1/capacity.yaml",
+  "slice": "hack/upjet/provider-upjet-azure.json:18085",
+  "spec": {
+   "sku": {
+    "name": "F2",
+    "tier": "Fabric"
+   }
+  },
+  "dropped": [
+   "administration_members",
+   "location"
+  ]
+ },
+ {
   "group": "healthcareapis.azure.hfl.dev",
   "version": "v20240331",
   "kind": "WorkspacesDicomservice",
@@ -674,6 +692,23 @@
   "spec": {
    "displayName": "ParentGroup"
   }
+ },
+ {
+  "group": "maps.azure.hfl.dev",
+  "version": "v20230601",
+  "kind": "Account",
+  "example": "maps/v1beta1/account",
+  "at": "examples/maps/cluster/v1beta1/account.yaml",
+  "slice": "hack/upjet/provider-upjet-azure.json:27130",
+  "spec": {
+   "sku": {
+    "name": "G2"
+   }
+  },
+  "dropped": [
+   "location",
+   "tags"
+  ]
  },
  {
   "group": "netapp.azure.hfl.dev",
@@ -1023,6 +1058,23 @@
   }
  },
  {
+  "group": "powerbidedicated.azure.hfl.dev",
+  "version": "v20210101",
+  "kind": "Capacity",
+  "example": "powerbidedicated/v1beta1/powerbiembedded",
+  "at": "examples/powerbidedicated/cluster/v1beta1/powerbiembedded.yaml",
+  "slice": "hack/upjet/provider-upjet-azure.json:40664",
+  "spec": {
+   "sku": {
+    "name": "A1"
+   }
+  },
+  "dropped": [
+   "administrators",
+   "location"
+  ]
+ },
+ {
   "group": "purview.azure.hfl.dev",
   "version": "v20211201",
   "kind": "Account",
@@ -1150,6 +1202,25 @@
   },
   "dropped": [
    "recurring_scans.enabled"
+  ]
+ },
+ {
+  "group": "standbypool.azure.hfl.dev",
+  "version": "v20260401",
+  "kind": "StandbyVirtualMachinePool",
+  "example": "compute/v1beta1/virtualmachinescalesetstandbypool",
+  "at": "examples/compute/cluster/v1beta1/virtualmachinescalesetstandbypool.yaml",
+  "slice": "hack/upjet/provider-upjet-azure.json:47430",
+  "spec": {
+   "elasticityProfile": {
+    "maxReadyCapacity": 20,
+    "minReadyCapacity": 5
+   },
+   "virtualMachineState": "Running"
+  },
+  "dropped": [
+   "location",
+   "tags"
   ]
  },
  {

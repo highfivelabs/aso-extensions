@@ -1,0 +1,17 @@
+# Azure Storage Discovery (Microsoft.StorageDiscovery, 2025-09-01, the only
+# stable version): workspaces. Azure Service Operator has none of it (docs/plan.md f107,
+# docs/coverage/foundation.md row t21p). Owned
+# by a resource group.
+typeFilters:
+  - action: include
+    group: storagediscovery
+    version: v20250901
+    because: the newest stable version
+  - action: prune
+    group: storagediscovery
+    because: every other version is left alone
+groupModelConfiguration:
+  2025-09-01:
+    StorageDiscoveryWorkspace:
+      $exportAs: StorageDiscoveryWorkspace
+      $supportedFrom: v0.1.0

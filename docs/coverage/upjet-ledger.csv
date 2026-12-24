@@ -385,6 +385,8 @@ eventhub.azure.hfl.dev/NamespacesDisasterRecoveryConfig,Microsoft.EventHub/names
 eventhub.azure.hfl.dev/NamespacesNetworkRuleSet,Microsoft.EventHub/namespaces/networkRuleSets,conformance,,no Upjet resource,,,,,,,,
 eventhub.azure.hfl.dev/NamespacesPrivateEndpointConnection,Microsoft.EventHub/namespaces/privateEndpointConnections,conformance,,no Upjet resource,,,,,,,,
 eventhub.azure.hfl.dev/NamespacesSchemaGroup,Microsoft.EventHub/namespaces/schemagroups,conformance,,no Upjet resource,,,,,,,,
+fabric.azure.hfl.dev/Capacity,Microsoft.Fabric/capacities,conformance,azurerm_fabric_capacity,true,0,1,0,0,0,1,1,agrees
+graphservices.azure.hfl.dev/Account,Microsoft.GraphServices/accounts,conformance,,no Upjet resource,,,,,,,,
 hardwaresecuritymodules.azure.hfl.dev/CloudHsmCluster,Microsoft.HardwareSecurityModules/cloudHsmClusters,conformance,,no Upjet resource,,,,,,,,
 hardwaresecuritymodules.azure.hfl.dev/CloudHsmClustersPrivateEndpointConnection,Microsoft.HardwareSecurityModules/cloudHsmClusters/privateEndpointConnections,conformance,,no Upjet resource,,,,,,,,
 hardwaresecuritymodules.azure.hfl.dev/DedicatedHsm,Microsoft.HardwareSecurityModules/dedicatedHSMs,conformance,azurerm_dedicated_hardware_security_module,false,0,0,0,0,0,0,0,agrees
@@ -473,6 +475,7 @@ management.azure.hfl.dev/ManagementGroup,Microsoft.Management/managementGroups,c
 management.azure.hfl.dev/ManagementGroupsSetting,Microsoft.Management/managementGroups/settings,conformance,,no Upjet resource,,,,,,,,
 management.azure.hfl.dev/ManagementGroupsSubscription,Microsoft.Management/managementGroups/subscriptions,conformance,azurerm_management_group_subscription_association,true,0,2,0,0,0,1,0,n/a (custom)
 management.azure.hfl.dev/ServiceGroup,Microsoft.Management/serviceGroups,conformance,,no Upjet resource,,,,,,,,
+maps.azure.hfl.dev/Account,Microsoft.Maps/accounts,conformance,azurerm_maps_account,true,0,1,0,0,0,1,1,agrees
 monitor.azure.hfl.dev/PipelineGroup,Microsoft.Monitor/pipelineGroups,kind test (TestMonitorPipelineGroup),,no Upjet resource,,,,,,,,
 netapp.azure.hfl.dev/NetAppAccount,Microsoft.NetApp/netAppAccounts,conformance,azurerm_netapp_account,true,1,1,0,0,0,1,0,agrees
 netapp.azure.hfl.dev/NetAppAccountsBackupPolicy,Microsoft.NetApp/netAppAccounts/backupPolicies,conformance,azurerm_netapp_backup_policy,false,0,0,0,0,0,0,0,agrees
@@ -572,6 +575,8 @@ network.azure.hfl.dev/VpnGatewaysNatRule,Microsoft.Network/vpnGateways/natRules,
 network.azure.hfl.dev/VpnGatewaysVpnConnection,Microsoft.Network/vpnGateways/vpnConnections,kind test (TestVPNGateway),azurerm_vpn_gateway_connection,true,1,1,0,0,0,1,0,n/a (no provider path)
 network.azure.hfl.dev/VpnServerConfiguration,Microsoft.Network/vpnServerConfigurations,kind test (TestVPNGateway),azurerm_vpn_server_configuration,true,0,1,0,0,0,1,0,agrees
 network.azure.hfl.dev/VpnSite,Microsoft.Network/vpnSites,conformance,azurerm_vpn_site,true,1,1,0,0,0,1,0,agrees
+networkfunction.azure.hfl.dev/AzureTrafficCollector,Microsoft.NetworkFunction/azureTrafficCollectors,conformance,,no Upjet resource,,,,,,,,
+networkfunction.azure.hfl.dev/AzureTrafficCollectorsCollectorPolicy,Microsoft.NetworkFunction/azureTrafficCollectors/collectorPolicies,conformance,,no Upjet resource,,,,,,,,
 notificationhubs.azure.hfl.dev/NamespacesPrivateEndpointConnection,Microsoft.NotificationHubs/namespaces/privateEndpointConnections,conformance,,no Upjet resource,,,,,,,,
 operationalinsights.azure.hfl.dev/Cluster,Microsoft.OperationalInsights/clusters,conformance,azurerm_log_analytics_cluster,false,0,0,0,0,0,0,0,agrees
 operationalinsights.azure.hfl.dev/QueryPack,Microsoft.OperationalInsights/queryPacks,conformance,azurerm_log_analytics_query_pack,true,0,1,0,0,0,1,0,agrees
@@ -589,6 +594,8 @@ operationsmanagement.azure.hfl.dev/ManagementConfiguration,Microsoft.OperationsM
 operationsmanagement.azure.hfl.dev/Solution,Microsoft.OperationsManagement/solutions,kind test (TestOperationsManagementSolution),azurerm_log_analytics_solution,true,1,1,0,0,1,1,0,n/a (provider)
 policyinsights.azure.hfl.dev/PolicyAttestation,Microsoft.PolicyInsights/attestations,kind test (TestPolicyRemediationAndAttestation),,no Upjet resource,,,,,,,,
 policyinsights.azure.hfl.dev/PolicyRemediation,Microsoft.PolicyInsights/remediations,kind test (TestPolicyRemediationAndAttestation),azurerm_management_group_policy_remediation;azurerm_resource_group_policy_remediation;azurerm_resource_policy_remediation;azurerm_subscription_policy_remediation,false;true,3,0,0,0,0,2,0,agrees
+powerbidedicated.azure.hfl.dev/AutoScaleVCore,Microsoft.PowerBIDedicated/autoScaleVCores,conformance,,no Upjet resource,,,,,,,,
+powerbidedicated.azure.hfl.dev/Capacity,Microsoft.PowerBIDedicated/capacities,conformance,azurerm_powerbi_embedded,true,0,1,0,0,0,1,1,agrees
 purview.azure.hfl.dev/Account,Microsoft.Purview/accounts,conformance,azurerm_purview_account,true,0,2,0,0,0,1,1,agrees
 purview.azure.hfl.dev/AccountsKafkaConfiguration,Microsoft.Purview/accounts/kafkaConfigurations,conformance,,no Upjet resource,,,,,,,,
 purview.azure.hfl.dev/AccountsPrivateEndpointConnection,Microsoft.Purview/accounts/privateEndpointConnections,conformance,,no Upjet resource,,,,,,,,
@@ -760,6 +767,8 @@ sql.azure.hfl.dev/ServersSqlVulnerabilityAssessmentsBaselinesRule,Microsoft.Sql/
 sqlvirtualmachine.azure.hfl.dev/SqlVirtualMachine,Microsoft.SqlVirtualMachine/sqlVirtualMachines,conformance,azurerm_mssql_virtual_machine,false,0,0,0,0,0,0,0,agrees
 sqlvirtualmachine.azure.hfl.dev/SqlVirtualMachineGroup,Microsoft.SqlVirtualMachine/sqlVirtualMachineGroups,conformance,,no Upjet resource,,,,,,,,
 sqlvirtualmachine.azure.hfl.dev/SqlVirtualMachineGroupsAvailabilityGroupListener,Microsoft.SqlVirtualMachine/sqlVirtualMachineGroups/availabilityGroupListeners,conformance,,no Upjet resource,,,,,,,,
+standbypool.azure.hfl.dev/StandbyContainerGroupPool,Microsoft.StandbyPool/standbyContainerGroupPools,conformance,,no Upjet resource,,,,,,,,
+standbypool.azure.hfl.dev/StandbyVirtualMachinePool,Microsoft.StandbyPool/standbyVirtualMachinePools,conformance,azurerm_virtual_machine_scale_set_standby_pool,true,1,1,0,0,0,1,1,agrees
 storage.azure.hfl.dev/ContextCache,Microsoft.Storage/contextCaches,conformance,,no Upjet resource,,,,,,,,
 storage.azure.hfl.dev/ContextCachesContextCacheContainer,Microsoft.Storage/contextCaches/contextCacheContainers,conformance,,no Upjet resource,,,,,,,,
 storage.azure.hfl.dev/StorageAccountsAdvancedPlatformMetric,Microsoft.Storage/storageAccounts/advancedPlatformMetrics,conformance,,no Upjet resource,,,,,,,,
@@ -773,6 +782,7 @@ storage.azure.hfl.dev/StorageAccountsLocalUser,Microsoft.Storage/storageAccounts
 storage.azure.hfl.dev/StorageAccountsObjectReplicationPolicy,Microsoft.Storage/storageAccounts/objectReplicationPolicies,conformance,,no Upjet resource,,,,,,,,
 storage.azure.hfl.dev/StorageAccountsPrivateEndpointConnection,Microsoft.Storage/storageAccounts/privateEndpointConnections,conformance,,no Upjet resource,,,,,,,,
 storage.azure.hfl.dev/StorageAccountsStorageTaskAssignment,Microsoft.Storage/storageAccounts/storageTaskAssignments,conformance,,no Upjet resource,,,,,,,,
+storagediscovery.azure.hfl.dev/StorageDiscoveryWorkspace,Microsoft.StorageDiscovery/storageDiscoveryWorkspaces,conformance,,no Upjet resource,,,,,,,,
 storagesync.azure.hfl.dev/StorageSyncService,Microsoft.StorageSync/storageSyncServices,conformance,azurerm_storage_sync,true,0,1,0,0,0,1,0,agrees
 storagesync.azure.hfl.dev/StorageSyncServicesPrivateEndpointConnection,Microsoft.StorageSync/storageSyncServices/privateEndpointConnections,conformance,,no Upjet resource,,,,,,,,
 storagesync.azure.hfl.dev/StorageSyncServicesSyncGroup,Microsoft.StorageSync/storageSyncServices/syncGroups,conformance,,no Upjet resource,,,,,,,,
@@ -806,6 +816,8 @@ synapse.azure.hfl.dev/WorkspacesSqlPoolsVulnerabilityAssessment,Microsoft.Synaps
 synapse.azure.hfl.dev/WorkspacesSqlPoolsWorkloadGroup,Microsoft.Synapse/workspaces/sqlPools/workloadGroups,conformance,azurerm_synapse_sql_pool_workload_group,true,0,1,0,0,0,1,1,n/a (no provider path)
 synapse.azure.hfl.dev/WorkspacesSqlPoolsWorkloadGroupClassifier,Microsoft.Synapse/workspaces/sqlPools/workloadGroups/workloadClassifiers,conformance,azurerm_synapse_sql_pool_workload_classifier,true,0,1,0,0,0,1,1,n/a (no provider path)
 synapse.azure.hfl.dev/WorkspacesVulnerabilityAssessment,Microsoft.Synapse/workspaces/vulnerabilityAssessments,conformance,azurerm_synapse_workspace_vulnerability_assessment,true,0,0,0,0,1,1,1,n/a (provider)
+videoindexer.azure.hfl.dev/Account,Microsoft.VideoIndexer/accounts,conformance,azurerm_video_indexer_account,false,0,0,0,0,0,0,0,agrees
+videoindexer.azure.hfl.dev/AccountsPrivateEndpointConnection,Microsoft.VideoIndexer/accounts/privateEndpointConnections,conformance,,no Upjet resource,,,,,,,,
 web.azure.hfl.dev/AiGateway,Microsoft.Web/aigateways,conformance,,no Upjet resource,,,,,,,,
 web.azure.hfl.dev/ApiConnection,Microsoft.Web/connections,conformance,,no Upjet resource,,,,,,,,
 web.azure.hfl.dev/Certificate,Microsoft.Web/certificates,conformance,azurerm_app_service_certificate;azurerm_app_service_certificate_binding;azurerm_app_service_managed_certificate,false;true,0,0,0,0,3,2,0,n/a (provider)

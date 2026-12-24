@@ -1,0 +1,24 @@
+# Azure Traffic Collector (Microsoft.NetworkFunction, 2022-11-01, the newest
+# stable version): collectors of ExpressRoute flow logs and their policies.
+# Azure Service Operator has none of it (docs/plan.md f107,
+# docs/coverage/foundation.md row t21p). Owned by a resource group and
+# our AzureTrafficCollector.
+typeFilters:
+  - action: include
+    group: networkfunction
+    version: v20221101
+    because: the newest stable version
+  - action: prune
+    group: networkfunction
+    because: every other version is left alone
+groupModelConfiguration:
+  2022-11-01:
+    AzureTrafficCollector:
+      $exportAs: AzureTrafficCollector
+      $supportedFrom: v0.1.0
+    AzureTrafficCollectors_CollectorPolicy:
+      $exportAs: AzureTrafficCollectorsCollectorPolicy
+      $supportedFrom: v0.1.0
+    IngestionSourcesPropertiesFormat:
+      ResourceId:
+        $referenceType: arm # the ExpressRoute circuit whose flows are collected
