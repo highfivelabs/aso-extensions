@@ -15,7 +15,7 @@
 # test_shards; KRM_SHARD of KRM_SHARDS, HFL-1800): every shard tests its
 # share of the packages (krm-ci's ci/krm/shard.sh: each package in exactly
 # one shard), shard 1 also does everything that is not a package's tests,
-# and the last shard runs the groups' test/e2e tests.
+# and the last shard always has test/e2e.
 #
 # The plan, as GITHUB_OUTPUT lines:
 #   mode=none    docs only: nothing heavy runs
@@ -149,7 +149,11 @@ share() { "${KRM_CI_DIR:?}/ci/krm/shard.sh" "$@"; }
 run_full() {
   if ! sharded; then task check; return; fi
   local mine
-  mine="$(share ./... | xargs)"
+  # test/e2e, about 23 minutes and by far the slowest package, goes to the
+  # last shard whatever its place in the list, so that it never lands on
+  # shard 1 beside the static checks and the build.
+  mine="$(share ./... | sed "\\|^$MODULE/test/e2e\$|d" | xargs)"
+  if last; then mine="$mine $MODULE/test/e2e"; fi
   # The module has far more packages with tests than there are shards.
   [[ -n "$mine" ]] || { echo "select.sh full: shard ${KRM_SHARD} of ${KRM_SHARDS} has no packages" >&2; exit 1; }
   if first; then task check:untested; fi
