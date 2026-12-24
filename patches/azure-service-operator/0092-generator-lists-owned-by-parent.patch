@@ -1,5 +1,5 @@
 diff --git a/v2/tools/generator/internal/codegen/pipeline/prune_resources_with_lifecycle_owned_by_parent.go b/v2/tools/generator/internal/codegen/pipeline/prune_resources_with_lifecycle_owned_by_parent.go
-index 49933b8..e28b46e 100644
+index 49933b8..7dfb610 100644
 --- a/v2/tools/generator/internal/codegen/pipeline/prune_resources_with_lifecycle_owned_by_parent.go
 +++ b/v2/tools/generator/internal/codegen/pipeline/prune_resources_with_lifecycle_owned_by_parent.go
 @@ -76,6 +76,12 @@ func PruneResourcesWithLifecycleOwnedByParent(configuration *config.Configuratio
@@ -15,7 +15,7 @@ index 49933b8..e28b46e 100644
  			err = configuration.ObjectModelConfiguration.ResourceLifecycleOwnedByParent.VerifyConsumed()
  			if err != nil {
  				return nil, err
-@@ -116,9 +122,43 @@ func flagPrunedEmptyProperties(
+@@ -116,9 +122,46 @@ func flagPrunedEmptyProperties(
  	return result, nil
  }
  
@@ -26,27 +26,30 @@ index 49933b8..e28b46e 100644
 +	defs astmodel.TypeDefinitionSet,
 +	pruned map[astmodel.InternalTypeName][]astmodel.PropertyName,
 +) error {
++	visitor := astmodel.TypeVisitorBuilder[[]astmodel.PropertyName]{
++		VisitObjectType: func(it *astmodel.ObjectType, properties []astmodel.PropertyName) (astmodel.Type, error) {
++			for _, name := range properties {
++				if prop, ok := it.Property(name); ok {
++					it = it.WithProperty(prop.WithTag(armconversion.ConversionTag, armconversion.NoARMConversionValue))
++				}
++			}
++
++			return it, nil
++		},
++	}.Build()
++
 +	for name, properties := range pruned {
 +		armDef, ok := LookupARMTypeDefinition(name, defs)
 +		if !ok {
 +			return eris.Errorf("couldn't find ARM definition for %s", name)
 +		}
 +
-+		object, ok := astmodel.AsObjectType(armDef.Type())
-+		if !ok {
-+			return eris.Errorf("%s is not an object", armDef.Name())
++		flagged, err := visitor.VisitDefinition(armDef, properties)
++		if err != nil {
++			return eris.Wrapf(err, "marking what was pruned from %s", name)
 +		}
 +
-+		for _, property := range properties {
-+			prop, ok := object.Property(property)
-+			if !ok {
-+				continue
-+			}
-+
-+			object = object.WithProperty(prop.WithTag(armconversion.ConversionTag, armconversion.NoARMConversionValue))
-+		}
-+
-+		defs[armDef.Name()] = armDef.WithType(object)
++		defs[armDef.Name()] = flagged
 +	}
 +
 +	return nil
@@ -59,7 +62,7 @@ index 49933b8..e28b46e 100644
  	visitor               astmodel.TypeVisitor[astmodel.InternalTypeName]
  }
  
-@@ -128,6 +168,7 @@ func newMisbehavingEmbeddedTypeVisitor(
+@@ -128,6 +171,7 @@ func newMisbehavingEmbeddedTypeVisitor(
  	pruner := &misbehavingEmbeddedTypePruner{
  		configuration:         configuration,
  		emptyPrunedProperties: astmodel.NewInternalTypeNameSet(),
@@ -67,7 +70,7 @@ index 49933b8..e28b46e 100644
  	}
  
  	visitor := astmodel.TypeVisitorBuilder[astmodel.InternalTypeName]{
-@@ -175,6 +216,7 @@ func (m *misbehavingEmbeddedTypePruner) pruneMisbehavingEmbeddedResourceProperti
+@@ -175,6 +219,7 @@ func (m *misbehavingEmbeddedTypePruner) pruneMisbehavingEmbeddedResourceProperti
  		if it.Properties().Len() == 0 {
  			m.emptyPrunedProperties.Add(ctx)
  		}
