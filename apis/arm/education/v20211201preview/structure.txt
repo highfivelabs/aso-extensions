@@ -16,7 +16,7 @@ Lab: Resource
 │   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
 │   │   └── SecretExpressions: *core.DestinationExpression[]
 │   └── Owner: *genruntime.ArbitraryOwnerReference
-└── Status: Object (15 properties)
+└── Status: Object (14 properties)
     ├── BudgetPerStudent: *Object (2 properties)
     │   ├── Currency: *string
     │   └── Value: *float64
@@ -26,7 +26,6 @@ Lab: Resource
     ├── EffectiveDate: *string
     ├── ExpirationDate: *string
     ├── Id: *string
-    ├── InvitationCode: *string
     ├── MaxStudentCount: *float64
     ├── Name: *string
     ├── Status: *Enum (3 values)
