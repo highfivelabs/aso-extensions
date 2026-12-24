@@ -40,61 +40,63 @@ type Hub struct {
 var _ conditions.Conditioner = &Hub{}
 
 // GetConditions returns the conditions of the resource
-func (hub *Hub) GetConditions() conditions.Conditions {
-	return hub.Status.Conditions
+func (hubValue *Hub) GetConditions() conditions.Conditions {
+	return hubValue.Status.Conditions
 }
 
 // SetConditions sets the conditions on the resource status
-func (hub *Hub) SetConditions(conditions conditions.Conditions) { hub.Status.Conditions = conditions }
+func (hubValue *Hub) SetConditions(conditions conditions.Conditions) {
+	hubValue.Status.Conditions = conditions
+}
 
 var _ conversion.Convertible = &Hub{}
 
 // ConvertFrom populates our Hub from the provided hub Hub
-func (hub *Hub) ConvertFrom(hub conversion.Hub) error {
+func (hubValue *Hub) ConvertFrom(hub conversion.Hub) error {
 	source, ok := hub.(*storage.Hub)
 	if !ok {
 		return fmt.Errorf("expected customerinsights/v20170426/storage/Hub but received %T instead", hub)
 	}
 
-	return hub.AssignProperties_From_Hub(source)
+	return hubValue.AssignProperties_From_Hub(source)
 }
 
 // ConvertTo populates the provided hub Hub from our Hub
-func (hub *Hub) ConvertTo(hub conversion.Hub) error {
+func (hubValue *Hub) ConvertTo(hub conversion.Hub) error {
 	destination, ok := hub.(*storage.Hub)
 	if !ok {
 		return fmt.Errorf("expected customerinsights/v20170426/storage/Hub but received %T instead", hub)
 	}
 
-	return hub.AssignProperties_To_Hub(destination)
+	return hubValue.AssignProperties_To_Hub(destination)
 }
 
 var _ configmaps.Exporter = &Hub{}
 
 // ConfigMapDestinationExpressions returns the Spec.OperatorSpec.ConfigMapExpressions property
-func (hub *Hub) ConfigMapDestinationExpressions() []*core.DestinationExpression {
-	if hub.Spec.OperatorSpec == nil {
+func (hubValue *Hub) ConfigMapDestinationExpressions() []*core.DestinationExpression {
+	if hubValue.Spec.OperatorSpec == nil {
 		return nil
 	}
-	return hub.Spec.OperatorSpec.ConfigMapExpressions
+	return hubValue.Spec.OperatorSpec.ConfigMapExpressions
 }
 
 var _ secrets.Exporter = &Hub{}
 
 // SecretDestinationExpressions returns the Spec.OperatorSpec.SecretExpressions property
-func (hub *Hub) SecretDestinationExpressions() []*core.DestinationExpression {
-	if hub.Spec.OperatorSpec == nil {
+func (hubValue *Hub) SecretDestinationExpressions() []*core.DestinationExpression {
+	if hubValue.Spec.OperatorSpec == nil {
 		return nil
 	}
-	return hub.Spec.OperatorSpec.SecretExpressions
+	return hubValue.Spec.OperatorSpec.SecretExpressions
 }
 
 var _ genruntime.ImportableResource = &Hub{}
 
 // InitializeSpec initializes the spec for this resource from the given status
-func (hub *Hub) InitializeSpec(status genruntime.ConvertibleStatus) error {
+func (hubValue *Hub) InitializeSpec(status genruntime.ConvertibleStatus) error {
 	if s, ok := status.(*Hub_STATUS); ok {
-		return hub.Spec.Initialize_From_Hub_STATUS(s)
+		return hubValue.Spec.Initialize_From_Hub_STATUS(s)
 	}
 
 	return fmt.Errorf("expected Status of type Hub_STATUS but received %T instead", status)
@@ -103,35 +105,35 @@ func (hub *Hub) InitializeSpec(status genruntime.ConvertibleStatus) error {
 var _ genruntime.KubernetesResource = &Hub{}
 
 // AzureName returns the Azure name of the resource
-func (hub *Hub) AzureName() string {
-	if hub.Spec.AzureName != "" {
-		return hub.Spec.AzureName
+func (hubValue *Hub) AzureName() string {
+	if hubValue.Spec.AzureName != "" {
+		return hubValue.Spec.AzureName
 	}
-	return hub.Name
+	return hubValue.Name
 }
 
 // GetAPIVersion returns the ARM API version of the resource. This is always "2017-04-26"
-func (hub Hub) GetAPIVersion() string {
+func (hubValue Hub) GetAPIVersion() string {
 	return "2017-04-26"
 }
 
 // GetResourceScope returns the scope of the resource
-func (hub *Hub) GetResourceScope() genruntime.ResourceScope {
+func (hubValue *Hub) GetResourceScope() genruntime.ResourceScope {
 	return genruntime.ResourceScopeResourceGroup
 }
 
 // GetSpec returns the specification of this resource
-func (hub *Hub) GetSpec() genruntime.ConvertibleSpec {
-	return &hub.Spec
+func (hubValue *Hub) GetSpec() genruntime.ConvertibleSpec {
+	return &hubValue.Spec
 }
 
 // GetStatus returns the status of this resource
-func (hub *Hub) GetStatus() genruntime.ConvertibleStatus {
-	return &hub.Status
+func (hubValue *Hub) GetStatus() genruntime.ConvertibleStatus {
+	return &hubValue.Status
 }
 
 // GetSupportedOperations returns the operations supported by the resource
-func (hub *Hub) GetSupportedOperations() []genruntime.ResourceOperation {
+func (hubValue *Hub) GetSupportedOperations() []genruntime.ResourceOperation {
 	return []genruntime.ResourceOperation{
 		genruntime.ResourceOperationDelete,
 		genruntime.ResourceOperationGet,
@@ -140,30 +142,30 @@ func (hub *Hub) GetSupportedOperations() []genruntime.ResourceOperation {
 }
 
 // GetType returns the ARM Type of the resource. This is always "Microsoft.CustomerInsights/hubs"
-func (hub *Hub) GetType() string {
+func (hubValue *Hub) GetType() string {
 	return "Microsoft.CustomerInsights/hubs"
 }
 
 // NewEmptyStatus returns a new empty (blank) status
-func (hub *Hub) NewEmptyStatus() genruntime.ConvertibleStatus {
+func (hubValue *Hub) NewEmptyStatus() genruntime.ConvertibleStatus {
 	return &Hub_STATUS{}
 }
 
 // Owner returns the ResourceReference of the owner
-func (hub *Hub) Owner() *genruntime.ResourceReference {
-	if hub.Spec.Owner == nil {
+func (hubValue *Hub) Owner() *genruntime.ResourceReference {
+	if hubValue.Spec.Owner == nil {
 		return nil
 	}
 
-	group, kind := genruntime.LookupOwnerGroupKind(hub.Spec)
-	return hub.Spec.Owner.AsResourceReference(group, kind)
+	group, kind := genruntime.LookupOwnerGroupKind(hubValue.Spec)
+	return hubValue.Spec.Owner.AsResourceReference(group, kind)
 }
 
 // SetStatus sets the status of this resource
-func (hub *Hub) SetStatus(status genruntime.ConvertibleStatus) error {
+func (hubValue *Hub) SetStatus(status genruntime.ConvertibleStatus) error {
 	// If we have exactly the right type of status, assign it
 	if st, ok := status.(*Hub_STATUS); ok {
-		hub.Status = *st
+		hubValue.Status = *st
 		return nil
 	}
 
@@ -174,15 +176,15 @@ func (hub *Hub) SetStatus(status genruntime.ConvertibleStatus) error {
 		return eris.Wrap(err, "failed to convert status")
 	}
 
-	hub.Status = st
+	hubValue.Status = st
 	return nil
 }
 
 // AssignProperties_From_Hub populates our Hub from the provided source Hub
-func (hub *Hub) AssignProperties_From_Hub(source *storage.Hub) error {
+func (hubValue *Hub) AssignProperties_From_Hub(source *storage.Hub) error {
 
 	// ObjectMeta
-	hub.ObjectMeta = *source.ObjectMeta.DeepCopy()
+	hubValue.ObjectMeta = *source.ObjectMeta.DeepCopy()
 
 	// Spec
 	var spec Hub_Spec
@@ -190,7 +192,7 @@ func (hub *Hub) AssignProperties_From_Hub(source *storage.Hub) error {
 	if err != nil {
 		return eris.Wrap(err, "calling AssignProperties_From_Hub_Spec() to populate field Spec")
 	}
-	hub.Spec = spec
+	hubValue.Spec = spec
 
 	// Status
 	var status Hub_STATUS
@@ -198,21 +200,21 @@ func (hub *Hub) AssignProperties_From_Hub(source *storage.Hub) error {
 	if err != nil {
 		return eris.Wrap(err, "calling AssignProperties_From_Hub_STATUS() to populate field Status")
 	}
-	hub.Status = status
+	hubValue.Status = status
 
 	// No error
 	return nil
 }
 
 // AssignProperties_To_Hub populates the provided destination Hub from our Hub
-func (hub *Hub) AssignProperties_To_Hub(destination *storage.Hub) error {
+func (hubValue *Hub) AssignProperties_To_Hub(destination *storage.Hub) error {
 
 	// ObjectMeta
-	destination.ObjectMeta = *hub.ObjectMeta.DeepCopy()
+	destination.ObjectMeta = *hubValue.ObjectMeta.DeepCopy()
 
 	// Spec
 	var spec storage.Hub_Spec
-	err := hub.Spec.AssignProperties_To_Hub_Spec(&spec)
+	err := hubValue.Spec.AssignProperties_To_Hub_Spec(&spec)
 	if err != nil {
 		return eris.Wrap(err, "calling AssignProperties_To_Hub_Spec() to populate field Spec")
 	}
@@ -220,7 +222,7 @@ func (hub *Hub) AssignProperties_To_Hub(destination *storage.Hub) error {
 
 	// Status
 	var status storage.Hub_STATUS
-	err = hub.Status.AssignProperties_To_Hub_STATUS(&status)
+	err = hubValue.Status.AssignProperties_To_Hub_STATUS(&status)
 	if err != nil {
 		return eris.Wrap(err, "calling AssignProperties_To_Hub_STATUS() to populate field Status")
 	}
@@ -231,10 +233,10 @@ func (hub *Hub) AssignProperties_To_Hub(destination *storage.Hub) error {
 }
 
 // OriginalGVK returns a GroupValueKind for the original API version used to create the resource
-func (hub *Hub) OriginalGVK() *schema.GroupVersionKind {
+func (hubValue *Hub) OriginalGVK() *schema.GroupVersionKind {
 	return &schema.GroupVersionKind{
 		Group:   GroupVersion.Group,
-		Version: hub.Spec.OriginalVersion(),
+		Version: hubValue.Spec.OriginalVersion(),
 		Kind:    "Hub",
 	}
 }
@@ -289,15 +291,15 @@ type Hub_Spec struct {
 var _ genruntime.ARMTransformer = &Hub_Spec{}
 
 // ConvertToARM converts from a Kubernetes CRD object to an ARM object
-func (hub *Hub_Spec) ConvertToARM(resolved genruntime.ConvertToARMResolvedDetails) (interface{}, error) {
-	if hub == nil {
+func (hubValue *Hub_Spec) ConvertToARM(resolved genruntime.ConvertToARMResolvedDetails) (interface{}, error) {
+	if hubValue == nil {
 		return nil, nil
 	}
 	result := &arm.Hub_Spec{}
 
 	// Set property "Location":
-	if hub.Location != nil {
-		location := *hub.Location
+	if hubValue.Location != nil {
+		location := *hubValue.Location
 		result.Location = &location
 	}
 
@@ -305,26 +307,26 @@ func (hub *Hub_Spec) ConvertToARM(resolved genruntime.ConvertToARMResolvedDetail
 	result.Name = resolved.Name
 
 	// Set property "Properties":
-	if hub.HubBillingInfo != nil || hub.TenantFeatures != nil {
+	if hubValue.HubBillingInfo != nil || hubValue.TenantFeatures != nil {
 		result.Properties = &arm.HubPropertiesFormat{}
 	}
-	if hub.HubBillingInfo != nil {
-		hubBillingInfo_ARM, err := hub.HubBillingInfo.ConvertToARM(resolved)
+	if hubValue.HubBillingInfo != nil {
+		hubBillingInfo_ARM, err := hubValue.HubBillingInfo.ConvertToARM(resolved)
 		if err != nil {
 			return nil, err
 		}
 		hubBillingInfo := *hubBillingInfo_ARM.(*arm.HubBillingInfoFormat)
 		result.Properties.HubBillingInfo = &hubBillingInfo
 	}
-	if hub.TenantFeatures != nil {
-		tenantFeatures := *hub.TenantFeatures
+	if hubValue.TenantFeatures != nil {
+		tenantFeatures := *hubValue.TenantFeatures
 		result.Properties.TenantFeatures = &tenantFeatures
 	}
 
 	// Set property "Tags":
-	if hub.Tags != nil {
-		result.Tags = make(map[string]string, len(hub.Tags))
-		for key, value := range hub.Tags {
+	if hubValue.Tags != nil {
+		result.Tags = make(map[string]string, len(hubValue.Tags))
+		for key, value := range hubValue.Tags {
 			result.Tags[key] = value
 		}
 	}
@@ -332,19 +334,19 @@ func (hub *Hub_Spec) ConvertToARM(resolved genruntime.ConvertToARMResolvedDetail
 }
 
 // NewEmptyARMValue returns an empty ARM value suitable for deserializing into
-func (hub *Hub_Spec) NewEmptyARMValue() genruntime.ARMResourceStatus {
+func (hubValue *Hub_Spec) NewEmptyARMValue() genruntime.ARMResourceStatus {
 	return &arm.Hub_Spec{}
 }
 
 // PopulateFromARM populates a Kubernetes CRD object from an Azure ARM object
-func (hub *Hub_Spec) PopulateFromARM(owner genruntime.ArbitraryOwnerReference, armInput interface{}) error {
+func (hubValue *Hub_Spec) PopulateFromARM(owner genruntime.ArbitraryOwnerReference, armInput interface{}) error {
 	typedInput, ok := armInput.(arm.Hub_Spec)
 	if !ok {
 		return fmt.Errorf("unexpected type supplied for PopulateFromARM() function. Expected arm.Hub_Spec, got %T", armInput)
 	}
 
 	// Set property "AzureName":
-	hub.SetAzureName(genruntime.ExtractKubernetesResourceNameFromARMName(typedInput.Name))
+	hubValue.SetAzureName(genruntime.ExtractKubernetesResourceNameFromARMName(typedInput.Name))
 
 	// Set property "HubBillingInfo":
 	// copying flattened property:
@@ -356,29 +358,29 @@ func (hub *Hub_Spec) PopulateFromARM(owner genruntime.ArbitraryOwnerReference, a
 				return err
 			}
 			hubBillingInfo := hubBillingInfo1
-			hub.HubBillingInfo = &hubBillingInfo
+			hubValue.HubBillingInfo = &hubBillingInfo
 		}
 	}
 
 	// Set property "Location":
 	if typedInput.Location != nil {
 		location := *typedInput.Location
-		hub.Location = &location
+		hubValue.Location = &location
 	}
 
 	// no assignment for property "OperatorSpec"
 
 	// Set property "Owner":
-	hub.Owner = &genruntime.KnownResourceReference{
+	hubValue.Owner = &genruntime.KnownResourceReference{
 		Name:  owner.Name,
 		ARMID: owner.ARMID,
 	}
 
 	// Set property "Tags":
 	if typedInput.Tags != nil {
-		hub.Tags = make(map[string]string, len(typedInput.Tags))
+		hubValue.Tags = make(map[string]string, len(typedInput.Tags))
 		for key, value := range typedInput.Tags {
-			hub.Tags[key] = value
+			hubValue.Tags[key] = value
 		}
 	}
 
@@ -387,7 +389,7 @@ func (hub *Hub_Spec) PopulateFromARM(owner genruntime.ArbitraryOwnerReference, a
 	if typedInput.Properties != nil {
 		if typedInput.Properties.TenantFeatures != nil {
 			tenantFeatures := *typedInput.Properties.TenantFeatures
-			hub.TenantFeatures = &tenantFeatures
+			hubValue.TenantFeatures = &tenantFeatures
 		}
 	}
 
@@ -398,11 +400,11 @@ func (hub *Hub_Spec) PopulateFromARM(owner genruntime.ArbitraryOwnerReference, a
 var _ genruntime.ConvertibleSpec = &Hub_Spec{}
 
 // ConvertSpecFrom populates our Hub_Spec from the provided source
-func (hub *Hub_Spec) ConvertSpecFrom(source genruntime.ConvertibleSpec) error {
+func (hubValue *Hub_Spec) ConvertSpecFrom(source genruntime.ConvertibleSpec) error {
 	src, ok := source.(*storage.Hub_Spec)
 	if ok {
 		// Populate our instance from source
-		return hub.AssignProperties_From_Hub_Spec(src)
+		return hubValue.AssignProperties_From_Hub_Spec(src)
 	}
 
 	// Convert to an intermediate form
@@ -413,7 +415,7 @@ func (hub *Hub_Spec) ConvertSpecFrom(source genruntime.ConvertibleSpec) error {
 	}
 
 	// Update our instance from src
-	err = hub.AssignProperties_From_Hub_Spec(src)
+	err = hubValue.AssignProperties_From_Hub_Spec(src)
 	if err != nil {
 		return eris.Wrap(err, "final step of conversion in ConvertSpecFrom()")
 	}
@@ -422,16 +424,16 @@ func (hub *Hub_Spec) ConvertSpecFrom(source genruntime.ConvertibleSpec) error {
 }
 
 // ConvertSpecTo populates the provided destination from our Hub_Spec
-func (hub *Hub_Spec) ConvertSpecTo(destination genruntime.ConvertibleSpec) error {
+func (hubValue *Hub_Spec) ConvertSpecTo(destination genruntime.ConvertibleSpec) error {
 	dst, ok := destination.(*storage.Hub_Spec)
 	if ok {
 		// Populate destination from our instance
-		return hub.AssignProperties_To_Hub_Spec(dst)
+		return hubValue.AssignProperties_To_Hub_Spec(dst)
 	}
 
 	// Convert to an intermediate form
 	dst = &storage.Hub_Spec{}
-	err := hub.AssignProperties_To_Hub_Spec(dst)
+	err := hubValue.AssignProperties_To_Hub_Spec(dst)
 	if err != nil {
 		return eris.Wrap(err, "initial step of conversion in ConvertSpecTo()")
 	}
@@ -446,10 +448,10 @@ func (hub *Hub_Spec) ConvertSpecTo(destination genruntime.ConvertibleSpec) error
 }
 
 // AssignProperties_From_Hub_Spec populates our Hub_Spec from the provided source Hub_Spec
-func (hub *Hub_Spec) AssignProperties_From_Hub_Spec(source *storage.Hub_Spec) error {
+func (hubValue *Hub_Spec) AssignProperties_From_Hub_Spec(source *storage.Hub_Spec) error {
 
 	// AzureName
-	hub.AzureName = source.AzureName
+	hubValue.AzureName = source.AzureName
 
 	// HubBillingInfo
 	if source.HubBillingInfo != nil {
@@ -458,13 +460,13 @@ func (hub *Hub_Spec) AssignProperties_From_Hub_Spec(source *storage.Hub_Spec) er
 		if err != nil {
 			return eris.Wrap(err, "calling AssignProperties_From_HubBillingInfoFormat() to populate field HubBillingInfo")
 		}
-		hub.HubBillingInfo = &hubBillingInfo
+		hubValue.HubBillingInfo = &hubBillingInfo
 	} else {
-		hub.HubBillingInfo = nil
+		hubValue.HubBillingInfo = nil
 	}
 
 	// Location
-	hub.Location = genruntime.ClonePointerToString(source.Location)
+	hubValue.Location = genruntime.ClonePointerToString(source.Location)
 
 	// OperatorSpec
 	if source.OperatorSpec != nil {
@@ -473,41 +475,41 @@ func (hub *Hub_Spec) AssignProperties_From_Hub_Spec(source *storage.Hub_Spec) er
 		if err != nil {
 			return eris.Wrap(err, "calling AssignProperties_From_HubOperatorSpec() to populate field OperatorSpec")
 		}
-		hub.OperatorSpec = &operatorSpec
+		hubValue.OperatorSpec = &operatorSpec
 	} else {
-		hub.OperatorSpec = nil
+		hubValue.OperatorSpec = nil
 	}
 
 	// Owner
 	if source.Owner != nil {
 		owner := source.Owner.Copy()
-		hub.Owner = &owner
+		hubValue.Owner = &owner
 	} else {
-		hub.Owner = nil
+		hubValue.Owner = nil
 	}
 
 	// Tags
-	hub.Tags = genruntime.CloneMapOfStringToString(source.Tags)
+	hubValue.Tags = genruntime.CloneMapOfStringToString(source.Tags)
 
 	// TenantFeatures
-	hub.TenantFeatures = genruntime.ClonePointerToInt(source.TenantFeatures)
+	hubValue.TenantFeatures = genruntime.ClonePointerToInt(source.TenantFeatures)
 
 	// No error
 	return nil
 }
 
 // AssignProperties_To_Hub_Spec populates the provided destination Hub_Spec from our Hub_Spec
-func (hub *Hub_Spec) AssignProperties_To_Hub_Spec(destination *storage.Hub_Spec) error {
+func (hubValue *Hub_Spec) AssignProperties_To_Hub_Spec(destination *storage.Hub_Spec) error {
 	// Create a new property bag
 	propertyBag := genruntime.NewPropertyBag()
 
 	// AzureName
-	destination.AzureName = hub.AzureName
+	destination.AzureName = hubValue.AzureName
 
 	// HubBillingInfo
-	if hub.HubBillingInfo != nil {
+	if hubValue.HubBillingInfo != nil {
 		var hubBillingInfo storage.HubBillingInfoFormat
-		err := hub.HubBillingInfo.AssignProperties_To_HubBillingInfoFormat(&hubBillingInfo)
+		err := hubValue.HubBillingInfo.AssignProperties_To_HubBillingInfoFormat(&hubBillingInfo)
 		if err != nil {
 			return eris.Wrap(err, "calling AssignProperties_To_HubBillingInfoFormat() to populate field HubBillingInfo")
 		}
@@ -517,12 +519,12 @@ func (hub *Hub_Spec) AssignProperties_To_Hub_Spec(destination *storage.Hub_Spec)
 	}
 
 	// Location
-	destination.Location = genruntime.ClonePointerToString(hub.Location)
+	destination.Location = genruntime.ClonePointerToString(hubValue.Location)
 
 	// OperatorSpec
-	if hub.OperatorSpec != nil {
+	if hubValue.OperatorSpec != nil {
 		var operatorSpec storage.HubOperatorSpec
-		err := hub.OperatorSpec.AssignProperties_To_HubOperatorSpec(&operatorSpec)
+		err := hubValue.OperatorSpec.AssignProperties_To_HubOperatorSpec(&operatorSpec)
 		if err != nil {
 			return eris.Wrap(err, "calling AssignProperties_To_HubOperatorSpec() to populate field OperatorSpec")
 		}
@@ -532,21 +534,21 @@ func (hub *Hub_Spec) AssignProperties_To_Hub_Spec(destination *storage.Hub_Spec)
 	}
 
 	// OriginalVersion
-	destination.OriginalVersion = hub.OriginalVersion()
+	destination.OriginalVersion = hubValue.OriginalVersion()
 
 	// Owner
-	if hub.Owner != nil {
-		owner := hub.Owner.Copy()
+	if hubValue.Owner != nil {
+		owner := hubValue.Owner.Copy()
 		destination.Owner = &owner
 	} else {
 		destination.Owner = nil
 	}
 
 	// Tags
-	destination.Tags = genruntime.CloneMapOfStringToString(hub.Tags)
+	destination.Tags = genruntime.CloneMapOfStringToString(hubValue.Tags)
 
 	// TenantFeatures
-	destination.TenantFeatures = genruntime.ClonePointerToInt(hub.TenantFeatures)
+	destination.TenantFeatures = genruntime.ClonePointerToInt(hubValue.TenantFeatures)
 
 	// Update the property bag
 	if len(propertyBag) > 0 {
@@ -560,7 +562,7 @@ func (hub *Hub_Spec) AssignProperties_To_Hub_Spec(destination *storage.Hub_Spec)
 }
 
 // Initialize_From_Hub_STATUS populates our Hub_Spec from the provided source Hub_STATUS
-func (hub *Hub_Spec) Initialize_From_Hub_STATUS(source *Hub_STATUS) error {
+func (hubValue *Hub_Spec) Initialize_From_Hub_STATUS(source *Hub_STATUS) error {
 
 	// HubBillingInfo
 	if source.HubBillingInfo != nil {
@@ -569,31 +571,31 @@ func (hub *Hub_Spec) Initialize_From_Hub_STATUS(source *Hub_STATUS) error {
 		if err != nil {
 			return eris.Wrap(err, "calling Initialize_From_HubBillingInfoFormat_STATUS() to populate field HubBillingInfo")
 		}
-		hub.HubBillingInfo = &hubBillingInfo
+		hubValue.HubBillingInfo = &hubBillingInfo
 	} else {
-		hub.HubBillingInfo = nil
+		hubValue.HubBillingInfo = nil
 	}
 
 	// Location
-	hub.Location = genruntime.ClonePointerToString(source.Location)
+	hubValue.Location = genruntime.ClonePointerToString(source.Location)
 
 	// Tags
-	hub.Tags = genruntime.CloneMapOfStringToString(source.Tags)
+	hubValue.Tags = genruntime.CloneMapOfStringToString(source.Tags)
 
 	// TenantFeatures
-	hub.TenantFeatures = genruntime.ClonePointerToInt(source.TenantFeatures)
+	hubValue.TenantFeatures = genruntime.ClonePointerToInt(source.TenantFeatures)
 
 	// No error
 	return nil
 }
 
 // OriginalVersion returns the original API version used to create the resource.
-func (hub *Hub_Spec) OriginalVersion() string {
+func (hubValue *Hub_Spec) OriginalVersion() string {
 	return GroupVersion.Version
 }
 
 // SetAzureName sets the Azure name of the resource
-func (hub *Hub_Spec) SetAzureName(azureName string) { hub.AzureName = azureName }
+func (hubValue *Hub_Spec) SetAzureName(azureName string) { hubValue.AzureName = azureName }
 
 // Hub resource.
 type Hub_STATUS struct {
@@ -635,11 +637,11 @@ type Hub_STATUS struct {
 var _ genruntime.ConvertibleStatus = &Hub_STATUS{}
 
 // ConvertStatusFrom populates our Hub_STATUS from the provided source
-func (hub *Hub_STATUS) ConvertStatusFrom(source genruntime.ConvertibleStatus) error {
+func (hubValue *Hub_STATUS) ConvertStatusFrom(source genruntime.ConvertibleStatus) error {
 	src, ok := source.(*storage.Hub_STATUS)
 	if ok {
 		// Populate our instance from source
-		return hub.AssignProperties_From_Hub_STATUS(src)
+		return hubValue.AssignProperties_From_Hub_STATUS(src)
 	}
 
 	// Convert to an intermediate form
@@ -650,7 +652,7 @@ func (hub *Hub_STATUS) ConvertStatusFrom(source genruntime.ConvertibleStatus) er
 	}
 
 	// Update our instance from src
-	err = hub.AssignProperties_From_Hub_STATUS(src)
+	err = hubValue.AssignProperties_From_Hub_STATUS(src)
 	if err != nil {
 		return eris.Wrap(err, "final step of conversion in ConvertStatusFrom()")
 	}
@@ -659,16 +661,16 @@ func (hub *Hub_STATUS) ConvertStatusFrom(source genruntime.ConvertibleStatus) er
 }
 
 // ConvertStatusTo populates the provided destination from our Hub_STATUS
-func (hub *Hub_STATUS) ConvertStatusTo(destination genruntime.ConvertibleStatus) error {
+func (hubValue *Hub_STATUS) ConvertStatusTo(destination genruntime.ConvertibleStatus) error {
 	dst, ok := destination.(*storage.Hub_STATUS)
 	if ok {
 		// Populate destination from our instance
-		return hub.AssignProperties_To_Hub_STATUS(dst)
+		return hubValue.AssignProperties_To_Hub_STATUS(dst)
 	}
 
 	// Convert to an intermediate form
 	dst = &storage.Hub_STATUS{}
-	err := hub.AssignProperties_To_Hub_STATUS(dst)
+	err := hubValue.AssignProperties_To_Hub_STATUS(dst)
 	if err != nil {
 		return eris.Wrap(err, "initial step of conversion in ConvertStatusTo()")
 	}
@@ -685,12 +687,12 @@ func (hub *Hub_STATUS) ConvertStatusTo(destination genruntime.ConvertibleStatus)
 var _ genruntime.FromARMConverter = &Hub_STATUS{}
 
 // NewEmptyARMValue returns an empty ARM value suitable for deserializing into
-func (hub *Hub_STATUS) NewEmptyARMValue() genruntime.ARMResourceStatus {
+func (hubValue *Hub_STATUS) NewEmptyARMValue() genruntime.ARMResourceStatus {
 	return &arm.Hub_STATUS{}
 }
 
 // PopulateFromARM populates a Kubernetes CRD object from an Azure ARM object
-func (hub *Hub_STATUS) PopulateFromARM(owner genruntime.ArbitraryOwnerReference, armInput interface{}) error {
+func (hubValue *Hub_STATUS) PopulateFromARM(owner genruntime.ArbitraryOwnerReference, armInput interface{}) error {
 	typedInput, ok := armInput.(arm.Hub_STATUS)
 	if !ok {
 		return fmt.Errorf("unexpected type supplied for PopulateFromARM() function. Expected arm.Hub_STATUS, got %T", armInput)
@@ -701,7 +703,7 @@ func (hub *Hub_STATUS) PopulateFromARM(owner genruntime.ArbitraryOwnerReference,
 	if typedInput.Properties != nil {
 		if typedInput.Properties.ApiEndpoint != nil {
 			apiEndpoint := *typedInput.Properties.ApiEndpoint
-			hub.ApiEndpoint = &apiEndpoint
+			hubValue.ApiEndpoint = &apiEndpoint
 		}
 	}
 
@@ -717,26 +719,26 @@ func (hub *Hub_STATUS) PopulateFromARM(owner genruntime.ArbitraryOwnerReference,
 				return err
 			}
 			hubBillingInfo := hubBillingInfo1
-			hub.HubBillingInfo = &hubBillingInfo
+			hubValue.HubBillingInfo = &hubBillingInfo
 		}
 	}
 
 	// Set property "Id":
 	if typedInput.Id != nil {
 		id := *typedInput.Id
-		hub.Id = &id
+		hubValue.Id = &id
 	}
 
 	// Set property "Location":
 	if typedInput.Location != nil {
 		location := *typedInput.Location
-		hub.Location = &location
+		hubValue.Location = &location
 	}
 
 	// Set property "Name":
 	if typedInput.Name != nil {
 		name := *typedInput.Name
-		hub.Name = &name
+		hubValue.Name = &name
 	}
 
 	// Set property "ProvisioningState":
@@ -744,15 +746,15 @@ func (hub *Hub_STATUS) PopulateFromARM(owner genruntime.ArbitraryOwnerReference,
 	if typedInput.Properties != nil {
 		if typedInput.Properties.ProvisioningState != nil {
 			provisioningState := *typedInput.Properties.ProvisioningState
-			hub.ProvisioningState = &provisioningState
+			hubValue.ProvisioningState = &provisioningState
 		}
 	}
 
 	// Set property "Tags":
 	if typedInput.Tags != nil {
-		hub.Tags = make(map[string]string, len(typedInput.Tags))
+		hubValue.Tags = make(map[string]string, len(typedInput.Tags))
 		for key, value := range typedInput.Tags {
-			hub.Tags[key] = value
+			hubValue.Tags[key] = value
 		}
 	}
 
@@ -761,14 +763,14 @@ func (hub *Hub_STATUS) PopulateFromARM(owner genruntime.ArbitraryOwnerReference,
 	if typedInput.Properties != nil {
 		if typedInput.Properties.TenantFeatures != nil {
 			tenantFeatures := *typedInput.Properties.TenantFeatures
-			hub.TenantFeatures = &tenantFeatures
+			hubValue.TenantFeatures = &tenantFeatures
 		}
 	}
 
 	// Set property "Type":
 	if typedInput.Type != nil {
 		typeVar := *typedInput.Type
-		hub.Type = &typeVar
+		hubValue.Type = &typeVar
 	}
 
 	// Set property "WebEndpoint":
@@ -776,7 +778,7 @@ func (hub *Hub_STATUS) PopulateFromARM(owner genruntime.ArbitraryOwnerReference,
 	if typedInput.Properties != nil {
 		if typedInput.Properties.WebEndpoint != nil {
 			webEndpoint := *typedInput.Properties.WebEndpoint
-			hub.WebEndpoint = &webEndpoint
+			hubValue.WebEndpoint = &webEndpoint
 		}
 	}
 
@@ -785,13 +787,13 @@ func (hub *Hub_STATUS) PopulateFromARM(owner genruntime.ArbitraryOwnerReference,
 }
 
 // AssignProperties_From_Hub_STATUS populates our Hub_STATUS from the provided source Hub_STATUS
-func (hub *Hub_STATUS) AssignProperties_From_Hub_STATUS(source *storage.Hub_STATUS) error {
+func (hubValue *Hub_STATUS) AssignProperties_From_Hub_STATUS(source *storage.Hub_STATUS) error {
 
 	// ApiEndpoint
-	hub.ApiEndpoint = genruntime.ClonePointerToString(source.ApiEndpoint)
+	hubValue.ApiEndpoint = genruntime.ClonePointerToString(source.ApiEndpoint)
 
 	// Conditions
-	hub.Conditions = genruntime.CloneSliceOfCondition(source.Conditions)
+	hubValue.Conditions = genruntime.CloneSliceOfCondition(source.Conditions)
 
 	// HubBillingInfo
 	if source.HubBillingInfo != nil {
@@ -800,54 +802,54 @@ func (hub *Hub_STATUS) AssignProperties_From_Hub_STATUS(source *storage.Hub_STAT
 		if err != nil {
 			return eris.Wrap(err, "calling AssignProperties_From_HubBillingInfoFormat_STATUS() to populate field HubBillingInfo")
 		}
-		hub.HubBillingInfo = &hubBillingInfo
+		hubValue.HubBillingInfo = &hubBillingInfo
 	} else {
-		hub.HubBillingInfo = nil
+		hubValue.HubBillingInfo = nil
 	}
 
 	// Id
-	hub.Id = genruntime.ClonePointerToString(source.Id)
+	hubValue.Id = genruntime.ClonePointerToString(source.Id)
 
 	// Location
-	hub.Location = genruntime.ClonePointerToString(source.Location)
+	hubValue.Location = genruntime.ClonePointerToString(source.Location)
 
 	// Name
-	hub.Name = genruntime.ClonePointerToString(source.Name)
+	hubValue.Name = genruntime.ClonePointerToString(source.Name)
 
 	// ProvisioningState
-	hub.ProvisioningState = genruntime.ClonePointerToString(source.ProvisioningState)
+	hubValue.ProvisioningState = genruntime.ClonePointerToString(source.ProvisioningState)
 
 	// Tags
-	hub.Tags = genruntime.CloneMapOfStringToString(source.Tags)
+	hubValue.Tags = genruntime.CloneMapOfStringToString(source.Tags)
 
 	// TenantFeatures
-	hub.TenantFeatures = genruntime.ClonePointerToInt(source.TenantFeatures)
+	hubValue.TenantFeatures = genruntime.ClonePointerToInt(source.TenantFeatures)
 
 	// Type
-	hub.Type = genruntime.ClonePointerToString(source.Type)
+	hubValue.Type = genruntime.ClonePointerToString(source.Type)
 
 	// WebEndpoint
-	hub.WebEndpoint = genruntime.ClonePointerToString(source.WebEndpoint)
+	hubValue.WebEndpoint = genruntime.ClonePointerToString(source.WebEndpoint)
 
 	// No error
 	return nil
 }
 
 // AssignProperties_To_Hub_STATUS populates the provided destination Hub_STATUS from our Hub_STATUS
-func (hub *Hub_STATUS) AssignProperties_To_Hub_STATUS(destination *storage.Hub_STATUS) error {
+func (hubValue *Hub_STATUS) AssignProperties_To_Hub_STATUS(destination *storage.Hub_STATUS) error {
 	// Create a new property bag
 	propertyBag := genruntime.NewPropertyBag()
 
 	// ApiEndpoint
-	destination.ApiEndpoint = genruntime.ClonePointerToString(hub.ApiEndpoint)
+	destination.ApiEndpoint = genruntime.ClonePointerToString(hubValue.ApiEndpoint)
 
 	// Conditions
-	destination.Conditions = genruntime.CloneSliceOfCondition(hub.Conditions)
+	destination.Conditions = genruntime.CloneSliceOfCondition(hubValue.Conditions)
 
 	// HubBillingInfo
-	if hub.HubBillingInfo != nil {
+	if hubValue.HubBillingInfo != nil {
 		var hubBillingInfo storage.HubBillingInfoFormat_STATUS
-		err := hub.HubBillingInfo.AssignProperties_To_HubBillingInfoFormat_STATUS(&hubBillingInfo)
+		err := hubValue.HubBillingInfo.AssignProperties_To_HubBillingInfoFormat_STATUS(&hubBillingInfo)
 		if err != nil {
 			return eris.Wrap(err, "calling AssignProperties_To_HubBillingInfoFormat_STATUS() to populate field HubBillingInfo")
 		}
@@ -857,28 +859,28 @@ func (hub *Hub_STATUS) AssignProperties_To_Hub_STATUS(destination *storage.Hub_S
 	}
 
 	// Id
-	destination.Id = genruntime.ClonePointerToString(hub.Id)
+	destination.Id = genruntime.ClonePointerToString(hubValue.Id)
 
 	// Location
-	destination.Location = genruntime.ClonePointerToString(hub.Location)
+	destination.Location = genruntime.ClonePointerToString(hubValue.Location)
 
 	// Name
-	destination.Name = genruntime.ClonePointerToString(hub.Name)
+	destination.Name = genruntime.ClonePointerToString(hubValue.Name)
 
 	// ProvisioningState
-	destination.ProvisioningState = genruntime.ClonePointerToString(hub.ProvisioningState)
+	destination.ProvisioningState = genruntime.ClonePointerToString(hubValue.ProvisioningState)
 
 	// Tags
-	destination.Tags = genruntime.CloneMapOfStringToString(hub.Tags)
+	destination.Tags = genruntime.CloneMapOfStringToString(hubValue.Tags)
 
 	// TenantFeatures
-	destination.TenantFeatures = genruntime.ClonePointerToInt(hub.TenantFeatures)
+	destination.TenantFeatures = genruntime.ClonePointerToInt(hubValue.TenantFeatures)
 
 	// Type
-	destination.Type = genruntime.ClonePointerToString(hub.Type)
+	destination.Type = genruntime.ClonePointerToString(hubValue.Type)
 
 	// WebEndpoint
-	destination.WebEndpoint = genruntime.ClonePointerToString(hub.WebEndpoint)
+	destination.WebEndpoint = genruntime.ClonePointerToString(hubValue.WebEndpoint)
 
 	// Update the property bag
 	if len(propertyBag) > 0 {

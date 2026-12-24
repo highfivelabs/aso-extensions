@@ -41,65 +41,67 @@ type Hub struct {
 var _ conditions.Conditioner = &Hub{}
 
 // GetConditions returns the conditions of the resource
-func (hub *Hub) GetConditions() conditions.Conditions {
-	return hub.Status.Conditions
+func (hubValue *Hub) GetConditions() conditions.Conditions {
+	return hubValue.Status.Conditions
 }
 
 // SetConditions sets the conditions on the resource status
-func (hub *Hub) SetConditions(conditions conditions.Conditions) { hub.Status.Conditions = conditions }
+func (hubValue *Hub) SetConditions(conditions conditions.Conditions) {
+	hubValue.Status.Conditions = conditions
+}
 
 var _ configmaps.Exporter = &Hub{}
 
 // ConfigMapDestinationExpressions returns the Spec.OperatorSpec.ConfigMapExpressions property
-func (hub *Hub) ConfigMapDestinationExpressions() []*core.DestinationExpression {
-	if hub.Spec.OperatorSpec == nil {
+func (hubValue *Hub) ConfigMapDestinationExpressions() []*core.DestinationExpression {
+	if hubValue.Spec.OperatorSpec == nil {
 		return nil
 	}
-	return hub.Spec.OperatorSpec.ConfigMapExpressions
+	return hubValue.Spec.OperatorSpec.ConfigMapExpressions
 }
 
 var _ secrets.Exporter = &Hub{}
 
 // SecretDestinationExpressions returns the Spec.OperatorSpec.SecretExpressions property
-func (hub *Hub) SecretDestinationExpressions() []*core.DestinationExpression {
-	if hub.Spec.OperatorSpec == nil {
+func (hubValue *Hub) SecretDestinationExpressions() []*core.DestinationExpression {
+	if hubValue.Spec.OperatorSpec == nil {
 		return nil
 	}
-	return hub.Spec.OperatorSpec.SecretExpressions
+	return hubValue.Spec.OperatorSpec.SecretExpressions
 }
 
 var _ genruntime.KubernetesResource = &Hub{}
 
 // AzureName returns the Azure name of the resource
-func (hub *Hub) AzureName() string {
-	if hub.Spec.AzureName != "" {
-		return hub.Spec.AzureName
+func (hubValue *Hub) AzureName() string {
+	if hubValue.Spec.AzureName != "" {
+		return hubValue.Spec.AzureName
 	}
-	return hub.Name
+	return hubValue.Name
 }
 
 // GetAPIVersion returns the ARM API version of the resource. This is always "2017-04-26"
-func (hub Hub) GetAPIVersion() string {
+func (hubValue Hub) GetAPIVersion() string {
 	return "2017-04-26"
 }
 
 // GetResourceScope returns the scope of the resource
-func (hub *Hub) GetResourceScope() genruntime.ResourceScope {
+func (hubValue *Hub) GetResourceScope() genruntime.ResourceScope {
 	return genruntime.ResourceScopeResourceGroup
 }
 
 // GetSpec returns the specification of this resource
-func (hub *Hub) GetSpec() genruntime.ConvertibleSpec {
-	return &hub.Spec
+func (hubValue *Hub) GetSpec() genruntime.ConvertibleSpec {
+	return &hubValue.Spec
 }
 
 // GetStatus returns the status of this resource
-func (hub *Hub) GetStatus() genruntime.ConvertibleStatus {
-	return &hub.Status
+func (hubValue *Hub) GetStatus() genruntime.ConvertibleStatus {
+	return &hubValue.Status
 }
 
 // GetSupportedOperations returns the operations supported by the resource
-func (hub *Hub) GetSupportedOperations() []genruntime.ResourceOperation {
+func (hubValue *Hub) GetSupportedOperations() []genruntime.ResourceOperation {
 	return []genruntime.ResourceOperation{
 		genruntime.ResourceOperationDelete,
 		genruntime.ResourceOperationGet,
@@ -108,30 +110,30 @@ func (hub *Hub) GetSupportedOperations() []genruntime.ResourceOperation {
 }
 
 // GetType returns the ARM Type of the resource. This is always "Microsoft.CustomerInsights/hubs"
-func (hub *Hub) GetType() string {
+func (hubValue *Hub) GetType() string {
 	return "Microsoft.CustomerInsights/hubs"
 }
 
 // NewEmptyStatus returns a new empty (blank) status
-func (hub *Hub) NewEmptyStatus() genruntime.ConvertibleStatus {
+func (hubValue *Hub) NewEmptyStatus() genruntime.ConvertibleStatus {
 	return &Hub_STATUS{}
 }
 
 // Owner returns the ResourceReference of the owner
-func (hub *Hub) Owner() *genruntime.ResourceReference {
-	if hub.Spec.Owner == nil {
+func (hubValue *Hub) Owner() *genruntime.ResourceReference {
+	if hubValue.Spec.Owner == nil {
 		return nil
 	}
 
-	group, kind := genruntime.LookupOwnerGroupKind(hub.Spec)
-	return hub.Spec.Owner.AsResourceReference(group, kind)
+	group, kind := genruntime.LookupOwnerGroupKind(hubValue.Spec)
+	return hubValue.Spec.Owner.AsResourceReference(group, kind)
 }
 
 // SetStatus sets the status of this resource
-func (hub *Hub) SetStatus(status genruntime.ConvertibleStatus) error {
+func (hubValue *Hub) SetStatus(status genruntime.ConvertibleStatus) error {
 	// If we have exactly the right type of status, assign it
 	if st, ok := status.(*Hub_STATUS); ok {
-		hub.Status = *st
+		hubValue.Status = *st
 		return nil
 	}
 
@@ -142,18 +144,18 @@ func (hub *Hub) SetStatus(status genruntime.ConvertibleStatus) error {
 		return eris.Wrap(err, "failed to convert status")
 	}
 
-	hub.Status = st
+	hubValue.Status = st
 	return nil
 }
 
 // Hub marks that this Hub is the hub type for conversion
-func (hub *Hub) Hub() {}
+func (hubValue *Hub) Hub() {}
 
 // OriginalGVK returns a GroupValueKind for the original API version used to create the resource
-func (hub *Hub) OriginalGVK() *schema.GroupVersionKind {
+func (hubValue *Hub) OriginalGVK() *schema.GroupVersionKind {
 	return &schema.GroupVersionKind{
 		Group:   GroupVersion.Group,
-		Version: hub.Spec.OriginalVersion,
+		Version: hubValue.Spec.OriginalVersion,
 		Kind:    "Hub",
 	}
 }
@@ -198,21 +200,21 @@ type Hub_Spec struct {
 var _ genruntime.ConvertibleSpec = &Hub_Spec{}
 
 // ConvertSpecFrom populates our Hub_Spec from the provided source
-func (hub *Hub_Spec) ConvertSpecFrom(source genruntime.ConvertibleSpec) error {
-	if source == hub {
+func (hubValue *Hub_Spec) ConvertSpecFrom(source genruntime.ConvertibleSpec) error {
+	if source == hubValue {
 		return eris.New("attempted conversion between unrelated implementations of github.com/Azure/azure-service-operator/v2/pkg/genruntime/ConvertibleSpec")
 	}
 
-	return source.ConvertSpecTo(hub)
+	return source.ConvertSpecTo(hubValue)
 }
 
 // ConvertSpecTo populates the provided destination from our Hub_Spec
-func (hub *Hub_Spec) ConvertSpecTo(destination genruntime.ConvertibleSpec) error {
-	if destination == hub {
+func (hubValue *Hub_Spec) ConvertSpecTo(destination genruntime.ConvertibleSpec) error {
+	if destination == hubValue {
 		return eris.New("attempted conversion between unrelated implementations of github.com/Azure/azure-service-operator/v2/pkg/genruntime/ConvertibleSpec")
 	}
 
-	return destination.ConvertSpecFrom(hub)
+	return destination.ConvertSpecFrom(hubValue)
 }
 
 // Storage version of v20170426.Hub_STATUS
@@ -235,21 +237,21 @@ type Hub_STATUS struct {
 var _ genruntime.ConvertibleStatus = &Hub_STATUS{}
 
 // ConvertStatusFrom populates our Hub_STATUS from the provided source
-func (hub *Hub_STATUS) ConvertStatusFrom(source genruntime.ConvertibleStatus) error {
-	if source == hub {
+func (hubValue *Hub_STATUS) ConvertStatusFrom(source genruntime.ConvertibleStatus) error {
+	if source == hubValue {
 		return eris.New("attempted conversion between unrelated implementations of github.com/Azure/azure-service-operator/v2/pkg/genruntime/ConvertibleStatus")
 	}
 
-	return source.ConvertStatusTo(hub)
+	return source.ConvertStatusTo(hubValue)
 }
 
 // ConvertStatusTo populates the provided destination from our Hub_STATUS
-func (hub *Hub_STATUS) ConvertStatusTo(destination genruntime.ConvertibleStatus) error {
-	if destination == hub {
+func (hubValue *Hub_STATUS) ConvertStatusTo(destination genruntime.ConvertibleStatus) error {
+	if destination == hubValue {
 		return eris.New("attempted conversion between unrelated implementations of github.com/Azure/azure-service-operator/v2/pkg/genruntime/ConvertibleStatus")
 	}
 
-	return destination.ConvertStatusFrom(hub)
+	return destination.ConvertStatusFrom(hubValue)
 }
 
 // Storage version of v20170426.HubBillingInfoFormat

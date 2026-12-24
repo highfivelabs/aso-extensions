@@ -20,17 +20,17 @@ type Hub_Spec struct {
 var _ genruntime.ARMResourceSpec = &Hub_Spec{}
 
 // GetAPIVersion returns the ARM API version of the resource. This is always "2017-04-26"
-func (hub Hub_Spec) GetAPIVersion() string {
+func (hubValue Hub_Spec) GetAPIVersion() string {
 	return "2017-04-26"
 }
 
 // GetName returns the Name of the resource
-func (hub *Hub_Spec) GetName() string {
-	return hub.Name
+func (hubValue *Hub_Spec) GetName() string {
+	return hubValue.Name
 }
 
 // GetType returns the ARM Type of the resource. This is always "Microsoft.CustomerInsights/hubs"
-func (hub *Hub_Spec) GetType() string {
+func (hubValue *Hub_Spec) GetType() string {
 	return "Microsoft.CustomerInsights/hubs"
 }
 

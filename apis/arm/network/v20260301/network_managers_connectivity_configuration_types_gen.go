@@ -2097,15 +2097,15 @@ type Hub struct {
 var _ genruntime.ARMTransformer = &Hub{}
 
 // ConvertToARM converts from a Kubernetes CRD object to an ARM object
-func (hub *Hub) ConvertToARM(resolved genruntime.ConvertToARMResolvedDetails) (interface{}, error) {
-	if hub == nil {
+func (hubValue *Hub) ConvertToARM(resolved genruntime.ConvertToARMResolvedDetails) (interface{}, error) {
+	if hubValue == nil {
 		return nil, nil
 	}
 	result := &arm.Hub{}
 
 	// Set property "ResourceId":
-	if hub.ResourceReference != nil {
-		resourceReferenceARMID, err := resolved.ResolvedReferences.Lookup(*hub.ResourceReference)
+	if hubValue.ResourceReference != nil {
+		resourceReferenceARMID, err := resolved.ResolvedReferences.Lookup(*hubValue.ResourceReference)
 		if err != nil {
 			return nil, err
 		}
@@ -2114,20 +2114,20 @@ func (hub *Hub) ConvertToARM(resolved genruntime.ConvertToARMResolvedDetails) (i
 	}
 
 	// Set property "ResourceType":
-	if hub.ResourceType != nil {
-		resourceType := *hub.ResourceType
+	if hubValue.ResourceType != nil {
+		resourceType := *hubValue.ResourceType
 		result.ResourceType = &resourceType
 	}
 	return result, nil
 }
 
 // NewEmptyARMValue returns an empty ARM value suitable for deserializing into
-func (hub *Hub) NewEmptyARMValue() genruntime.ARMResourceStatus {
+func (hubValue *Hub) NewEmptyARMValue() genruntime.ARMResourceStatus {
 	return &arm.Hub{}
 }
 
 // PopulateFromARM populates a Kubernetes CRD object from an Azure ARM object
-func (hub *Hub) PopulateFromARM(owner genruntime.ArbitraryOwnerReference, armInput interface{}) error {
+func (hubValue *Hub) PopulateFromARM(owner genruntime.ArbitraryOwnerReference, armInput interface{}) error {
 	typedInput, ok := armInput.(arm.Hub)
 	if !ok {
 		return fmt.Errorf("unexpected type supplied for PopulateFromARM() function. Expected arm.Hub, got %T", armInput)
@@ -2138,7 +2138,7 @@ func (hub *Hub) PopulateFromARM(owner genruntime.ArbitraryOwnerReference, armInp
 	// Set property "ResourceType":
 	if typedInput.ResourceType != nil {
 		resourceType := *typedInput.ResourceType
-		hub.ResourceType = &resourceType
+		hubValue.ResourceType = &resourceType
 	}
 
 	// No error
@@ -2146,38 +2146,38 @@ func (hub *Hub) PopulateFromARM(owner genruntime.ArbitraryOwnerReference, armInp
 }
 
 // AssignProperties_From_Hub populates our Hub from the provided source Hub
-func (hub *Hub) AssignProperties_From_Hub(source *storage.Hub) error {
+func (hubValue *Hub) AssignProperties_From_Hub(source *storage.Hub) error {
 
 	// ResourceReference
 	if source.ResourceReference != nil {
 		resourceReference := source.ResourceReference.Copy()
-		hub.ResourceReference = &resourceReference
+		hubValue.ResourceReference = &resourceReference
 	} else {
-		hub.ResourceReference = nil
+		hubValue.ResourceReference = nil
 	}
 
 	// ResourceType
-	hub.ResourceType = genruntime.ClonePointerToString(source.ResourceType)
+	hubValue.ResourceType = genruntime.ClonePointerToString(source.ResourceType)
 
 	// No error
 	return nil
 }
 
 // AssignProperties_To_Hub populates the provided destination Hub from our Hub
-func (hub *Hub) AssignProperties_To_Hub(destination *storage.Hub) error {
+func (hubValue *Hub) AssignProperties_To_Hub(destination *storage.Hub) error {
 	// Create a new property bag
 	propertyBag := genruntime.NewPropertyBag()
 
 	// ResourceReference
-	if hub.ResourceReference != nil {
-		resourceReference := hub.ResourceReference.Copy()
+	if hubValue.ResourceReference != nil {
+		resourceReference := hubValue.ResourceReference.Copy()
 		destination.ResourceReference = &resourceReference
 	} else {
 		destination.ResourceReference = nil
 	}
 
 	// ResourceType
-	destination.ResourceType = genruntime.ClonePointerToString(hub.ResourceType)
+	destination.ResourceType = genruntime.ClonePointerToString(hubValue.ResourceType)
 
 	// Update the property bag
 	if len(propertyBag) > 0 {
@@ -2191,18 +2191,18 @@ func (hub *Hub) AssignProperties_To_Hub(destination *storage.Hub) error {
 }
 
 // Initialize_From_Hub_STATUS populates our Hub from the provided source Hub_STATUS
-func (hub *Hub) Initialize_From_Hub_STATUS(source *Hub_STATUS) error {
+func (hubValue *Hub) Initialize_From_Hub_STATUS(source *Hub_STATUS) error {
 
 	// ResourceReference
 	if source.ResourceId != nil {
 		resourceReference := genruntime.CreateResourceReferenceFromARMID(*source.ResourceId)
-		hub.ResourceReference = &resourceReference
+		hubValue.ResourceReference = &resourceReference
 	} else {
-		hub.ResourceReference = nil
+		hubValue.ResourceReference = nil
 	}
 
 	// ResourceType
-	hub.ResourceType = genruntime.ClonePointerToString(source.ResourceType)
+	hubValue.ResourceType = genruntime.ClonePointerToString(source.ResourceType)
 
 	// No error
 	return nil
@@ -2220,12 +2220,12 @@ type Hub_STATUS struct {
 var _ genruntime.FromARMConverter = &Hub_STATUS{}
 
 // NewEmptyARMValue returns an empty ARM value suitable for deserializing into
-func (hub *Hub_STATUS) NewEmptyARMValue() genruntime.ARMResourceStatus {
+func (hubValue *Hub_STATUS) NewEmptyARMValue() genruntime.ARMResourceStatus {
 	return &arm.Hub_STATUS{}
 }
 
 // PopulateFromARM populates a Kubernetes CRD object from an Azure ARM object
-func (hub *Hub_STATUS) PopulateFromARM(owner genruntime.ArbitraryOwnerReference, armInput interface{}) error {
+func (hubValue *Hub_STATUS) PopulateFromARM(owner genruntime.ArbitraryOwnerReference, armInput interface{}) error {
 	typedInput, ok := armInput.(arm.Hub_STATUS)
 	if !ok {
 		return fmt.Errorf("unexpected type supplied for PopulateFromARM() function. Expected arm.Hub_STATUS, got %T", armInput)
@@ -2234,13 +2234,13 @@ func (hub *Hub_STATUS) PopulateFromARM(owner genruntime.ArbitraryOwnerReference,
 	// Set property "ResourceId":
 	if typedInput.ResourceId != nil {
 		resourceId := *typedInput.ResourceId
-		hub.ResourceId = &resourceId
+		hubValue.ResourceId = &resourceId
 	}
 
 	// Set property "ResourceType":
 	if typedInput.ResourceType != nil {
 		resourceType := *typedInput.ResourceType
-		hub.ResourceType = &resourceType
+		hubValue.ResourceType = &resourceType
 	}
 
 	// No error
@@ -2248,28 +2248,28 @@ func (hub *Hub_STATUS) PopulateFromARM(owner genruntime.ArbitraryOwnerReference,
 }
 
 // AssignProperties_From_Hub_STATUS populates our Hub_STATUS from the provided source Hub_STATUS
-func (hub *Hub_STATUS) AssignProperties_From_Hub_STATUS(source *storage.Hub_STATUS) error {
+func (hubValue *Hub_STATUS) AssignProperties_From_Hub_STATUS(source *storage.Hub_STATUS) error {
 
 	// ResourceId
-	hub.ResourceId = genruntime.ClonePointerToString(source.ResourceId)
+	hubValue.ResourceId = genruntime.ClonePointerToString(source.ResourceId)
 
 	// ResourceType
-	hub.ResourceType = genruntime.ClonePointerToString(source.ResourceType)
+	hubValue.ResourceType = genruntime.ClonePointerToString(source.ResourceType)
 
 	// No error
 	return nil
 }
 
 // AssignProperties_To_Hub_STATUS populates the provided destination Hub_STATUS from our Hub_STATUS
-func (hub *Hub_STATUS) AssignProperties_To_Hub_STATUS(destination *storage.Hub_STATUS) error {
+func (hubValue *Hub_STATUS) AssignProperties_To_Hub_STATUS(destination *storage.Hub_STATUS) error {
 	// Create a new property bag
 	propertyBag := genruntime.NewPropertyBag()
 
 	// ResourceId
-	destination.ResourceId = genruntime.ClonePointerToString(hub.ResourceId)
+	destination.ResourceId = genruntime.ClonePointerToString(hubValue.ResourceId)
 
 	// ResourceType
-	destination.ResourceType = genruntime.ClonePointerToString(hub.ResourceType)
+	destination.ResourceType = genruntime.ClonePointerToString(hubValue.ResourceType)
 
 	// Update the property bag
 	if len(propertyBag) > 0 {
