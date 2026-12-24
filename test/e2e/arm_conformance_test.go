@@ -317,7 +317,17 @@ func conformance(t *testing.T, gvk schema.GroupVersionKind, meta genruntime.ARMM
 			t.Fatalf("%s: no change to try in %v", gvk.Kind, fields)
 		}
 		if err := change(t, obj, func(obj *unstructured.Unstructured) {
-			if err := unstructured.SetNestedField(obj.Object, map[string]any{}, "spec", "operatorSpec"); err != nil {
+			// What is ours may change; what names a part of the ARM ID stays.
+			ours, set, err := unstructured.NestedMap(obj.Object, "spec", "operatorSpec")
+			if err != nil {
+				t.Fatal(err)
+			}
+			if set {
+				ours["secretExpressions"] = []any{}
+			} else {
+				ours = map[string]any{}
+			}
+			if err := unstructured.SetNestedMap(obj.Object, ours, "spec", "operatorSpec"); err != nil {
 				t.Fatal(err)
 			}
 		}); err != nil {
