@@ -295,6 +295,7 @@ resources:
 - botservice.azure.hfl.dev_botserviceschannels.yaml
 - botservice.azure.hfl.dev_botservicesconnections.yaml
 - botservice.azure.hfl.dev_botservicesprivateendpointconnections.yaml
+- cache.azure.hfl.dev_redisenterprisemigrations.yaml
 - cache.azure.hfl.dev_redisenterpriseprivateendpointconnections.yaml
 - cache.azure.hfl.dev_redisprivateendpointconnections.yaml
 - cdn.azure.hfl.dev_cdnwebapplicationfirewallpolicies.yaml
@@ -355,6 +356,7 @@ resources:
 - commvault.azure.hfl.dev_cloudaccountsprotectiongroups.yaml
 - commvault.azure.hfl.dev_cloudaccountsrolemappings.yaml
 - commvault.azure.hfl.dev_cloudaccountsstorages.yaml
+- compute.azure.hfl.dev_cloudservices.yaml
 - compute.azure.hfl.dev_diskaccessesprivateendpointconnections.yaml
 - compute.azure.hfl.dev_galleries.yaml
 - compute.azure.hfl.dev_galleriesapplications.yaml
@@ -544,7 +546,10 @@ resources:
 - datashare.azure.hfl.dev_accountssharesubscriptionsdatasetmappings.yaml
 - datashare.azure.hfl.dev_accountssharesubscriptionstriggers.yaml
 - dbformysql.azure.hfl.dev_flexibleserversadvancedthreatprotectionsettings.yaml
+- dbformysql.azure.hfl.dev_flexibleserversbackups.yaml
+- dbformysql.azure.hfl.dev_flexibleserversbackupsv2s.yaml
 - dbformysql.azure.hfl.dev_flexibleserversprivateendpointconnections.yaml
+- dbforpostgresql.azure.hfl.dev_flexibleserversbackups.yaml
 - dbforpostgresql.azure.hfl.dev_flexibleserversmigrations.yaml
 - dbforpostgresql.azure.hfl.dev_flexibleserversprivateendpointconnections.yaml
 - dbforpostgresql.azure.hfl.dev_servergroupsv2coordinatorconfigurations.yaml
@@ -717,20 +722,24 @@ resources:
 - elasticsan.azure.hfl.dev_elasticsansvolumegroupssnapshots.yaml
 - elasticsan.azure.hfl.dev_elasticsansvolumegroupsvolumes.yaml
 - entra.azure.hfl.dev_directoryroleassignments.yaml
+- eventgrid.azure.hfl.dev_domainsprivateendpointconnections.yaml
 - eventgrid.azure.hfl.dev_namespacescacertificates.yaml
 - eventgrid.azure.hfl.dev_namespacesclientgroups.yaml
 - eventgrid.azure.hfl.dev_namespacesclients.yaml
 - eventgrid.azure.hfl.dev_namespacespermissionbindings.yaml
+- eventgrid.azure.hfl.dev_namespacesprivateendpointconnections.yaml
 - eventgrid.azure.hfl.dev_namespacestopicseventsubscriptions.yaml
 - eventgrid.azure.hfl.dev_namespacestopicspaces.yaml
 - eventgrid.azure.hfl.dev_partnerconfigurations.yaml
 - eventgrid.azure.hfl.dev_partnernamespaces.yaml
 - eventgrid.azure.hfl.dev_partnernamespaceschannels.yaml
+- eventgrid.azure.hfl.dev_partnernamespacesprivateendpointconnections.yaml
 - eventgrid.azure.hfl.dev_partnerregistrations.yaml
 - eventgrid.azure.hfl.dev_partnertopics.yaml
 - eventgrid.azure.hfl.dev_partnertopicseventsubscriptions.yaml
 - eventgrid.azure.hfl.dev_systemtopics.yaml
 - eventgrid.azure.hfl.dev_systemtopicseventsubscriptions.yaml
+- eventgrid.azure.hfl.dev_topicsprivateendpointconnections.yaml
 - eventhub.azure.hfl.dev_clusters.yaml
 - eventhub.azure.hfl.dev_namespacesapplicationgroups.yaml
 - eventhub.azure.hfl.dev_namespacesdisasterrecoveryconfigs.yaml
@@ -888,6 +897,7 @@ resources:
 - machinelearningservices.azure.hfl.dev_workspacesfeaturestoreentities.yaml
 - machinelearningservices.azure.hfl.dev_workspacesfeaturestoreentitiesversions.yaml
 - machinelearningservices.azure.hfl.dev_workspacesjobs.yaml
+- machinelearningservices.azure.hfl.dev_workspacesmarketplacesubscriptions.yaml
 - machinelearningservices.azure.hfl.dev_workspacesmodels.yaml
 - machinelearningservices.azure.hfl.dev_workspacesmodelsversions.yaml
 - machinelearningservices.azure.hfl.dev_workspacesonlineendpoints.yaml
@@ -1210,6 +1220,7 @@ resources:
 - relay.azure.hfl.dev_namespaceswcfrelaysauthorizationrules.yaml
 - resourceconnector.azure.hfl.dev_appliances.yaml
 - resourcegraph.azure.hfl.dev_queries.yaml
+- resources.azure.hfl.dev_databoundaries.yaml
 - resources.azure.hfl.dev_deploymentscripts.yaml
 - resources.azure.hfl.dev_deploymentstacks.yaml
 - resources.azure.hfl.dev_tagsets.yaml
@@ -1310,6 +1321,7 @@ resources:
 - securityinsights.azure.hfl.dev_workspacemanagerconfigurations.yaml
 - securityinsights.azure.hfl.dev_workspacemanagergroups.yaml
 - securityinsights.azure.hfl.dev_workspacemanagermembers.yaml
+- serialconsole.azure.hfl.dev_serialports.yaml
 - servicebus.azure.hfl.dev_namespacesdisasterrecoveryconfigs.yaml
 - servicebus.azure.hfl.dev_namespacesmigrationconfigurations.yaml
 - servicebus.azure.hfl.dev_namespacesnetworkrulesets.yaml

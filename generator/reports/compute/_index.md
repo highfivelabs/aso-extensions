@@ -10,6 +10,7 @@ no_list: true
 
 | Resource                                                   | ARM Version | CRD Version | Supported From | Sample |
 |------------------------------------------------------------|-------------|-------------|----------------|--------|
+| CloudService                                               | 2024-11-04  | v20241104   | v0.1.0         | -      |
 | DiskAccessesPrivateEndpointConnection                      | 2026-03-02  | v20260302   | v0.1.0         | -      |
 | GalleriesApplication                                       | 2026-03-03  | v20260303   | v0.1.0         | -      |
 | GalleriesApplicationsVersion                               | 2026-03-03  | v20260303   | v0.1.0         | -      |

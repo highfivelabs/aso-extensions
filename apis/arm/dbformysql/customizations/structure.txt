@@ -3,5 +3,9 @@ github.com/highfivelabs/aso-extensions/apis/arm/dbformysql/customizations
 -------------------------------------------------------------------------
 FlexibleServersAdvancedThreatProtectionSettingExtension: Object (0 properties)
 
+FlexibleServersBackupExtension: Object (0 properties)
+
+FlexibleServersBackupsV2Extension: Object (0 properties)
+
 FlexibleServersPrivateEndpointConnectionExtension: Object (0 properties)
 

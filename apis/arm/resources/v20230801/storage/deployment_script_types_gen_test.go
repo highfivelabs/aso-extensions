@@ -7,6 +7,7 @@ import (
 	"encoding/json"
 	"github.com/google/go-cmp/cmp"
 	"github.com/google/go-cmp/cmp/cmpopts"
+	v20240801s "github.com/highfivelabs/aso-extensions/apis/arm/resources/v20240801/storage"
 	v20250401s "github.com/highfivelabs/aso-extensions/apis/arm/resources/v20250401/storage"
 	v20250701s "github.com/highfivelabs/aso-extensions/apis/arm/resources/v20250701/storage"
 	"github.com/kr/pretty"
@@ -1558,7 +1559,7 @@ func Test_SystemData_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss(t *tes
 		copied := subject.DeepCopy()
 
 		// Use AssignPropertiesTo() for the first stage of conversion
-		var other v20250401s.SystemData_STATUS
+		var other v20240801s.SystemData_STATUS
 		err := copied.AssignProperties_To_SystemData_STATUS(&other)
 		if err != nil {
 			t.Fatal("AssignPropertiesTo: " + err.Error())

@@ -171,12 +171,6 @@ type NamespacesCaCertificateList struct {
 	Items           []NamespacesCaCertificate `json:"items"`
 }
 
-// Storage version of v20250215.APIVersion
-// +kubebuilder:validation:Enum={"2025-02-15"}
-type APIVersion string
-
-const APIVersion_Value = APIVersion("2025-02-15")
-
 // Storage version of v20250215.NamespacesCaCertificate_Spec
 type NamespacesCaCertificate_Spec struct {
 	// AzureName: The name of the resource in Azure. This is often the same as the name of the resource in Kubernetes but it

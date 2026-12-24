@@ -11,5 +11,7 @@ no_list: true
 | Resource                                       | ARM Version | CRD Version | Supported From | Sample |
 |------------------------------------------------|-------------|-------------|----------------|--------|
 | FlexibleServersAdvancedThreatProtectionSetting | 2024-12-30  | v20241230   | v0.1.0         | -      |
+| FlexibleServersBackup                          | 2024-12-30  | v20241230   | v0.1.0         | -      |
+| FlexibleServersBackupsV2                       | 2024-12-30  | v20241230   | v0.1.0         | -      |
 | FlexibleServersPrivateEndpointConnection       | 2024-12-30  | v20241230   | v0.1.0         | -      |
 

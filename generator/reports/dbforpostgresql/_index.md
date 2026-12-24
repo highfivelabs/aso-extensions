@@ -10,6 +10,7 @@ no_list: true
 
 | Resource                                 | ARM Version | CRD Version | Supported From | Sample |
 |------------------------------------------|-------------|-------------|----------------|--------|
+| FlexibleServersBackup                    | 2026-10-01  | v20261001   | v0.1.0         | -      |
 | FlexibleServersMigration                 | 2025-08-01  | v20250801   | v0.1.0         | -      |
 | FlexibleServersPrivateEndpointConnection | 2025-08-01  | v20250801   | v0.1.0         | -      |
 | ServerGroupsv2                           | 2022-11-08  | v20221108   | v0.1.0         | -      |

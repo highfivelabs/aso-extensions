@@ -10,6 +10,7 @@ no_list: true
 
 | Resource                                 | ARM Version | CRD Version | Supported From | Sample |
 |------------------------------------------|-------------|-------------|----------------|--------|
+| RedisEnterpriseMigration                 | 2026-09-01  | v20260901   | v0.1.0         | -      |
 | RedisEnterprisePrivateEndpointConnection | 2025-04-01  | v20250401   | v0.1.0         | -      |
 | RedisPrivateEndpointConnection           | 2024-11-01  | v20241101   | v0.1.0         | -      |
 

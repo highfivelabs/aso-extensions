@@ -501,6 +501,11 @@
 | ManagedServiceIdentityType                                      | v20260901 |
 | ManagedServiceIdentityType_STATUS                               | v20260901 |
 | ManagedServiceIdentity_STATUS                                   | v20260901 |
+| MarketplacePlan_STATUS                                          | v20260901 |
+| MarketplaceSubscriptionProperties                               | v20260901 |
+| MarketplaceSubscriptionProperties_STATUS                        | v20260901 |
+| MarketplaceSubscriptionProvisioningState_STATUS                 | v20260901 |
+| MarketplaceSubscriptionStatus_STATUS                            | v20260901 |
 | MaterializationComputeResource                                  | v20260901 |
 | MaterializationComputeResource_STATUS                           | v20260901 |
 | MaterializationSettings                                         | v20260901 |
@@ -946,6 +951,9 @@
 | WorkspacesJob                                                   | v20260901 |
 | WorkspacesJob_STATUS                                            | v20260901 |
 | WorkspacesJob_Spec                                              | v20260901 |
+| WorkspacesMarketplaceSubscription                               | v20260901 |
+| WorkspacesMarketplaceSubscription_STATUS                        | v20260901 |
+| WorkspacesMarketplaceSubscription_Spec                          | v20260901 |
 | WorkspacesModel                                                 | v20260901 |
 | WorkspacesModel_STATUS                                          | v20260901 |
 | WorkspacesModel_Spec                                            | v20260901 |

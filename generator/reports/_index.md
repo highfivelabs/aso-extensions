@@ -591,6 +591,7 @@ title: Supported Resources
 
 | Resource                                 | ARM Version | CRD Version | Supported From | Sample |
 |------------------------------------------|-------------|-------------|----------------|--------|
+| RedisEnterpriseMigration                 | 2026-09-01  | v20260901   | v0.1.0         | -      |
 | RedisEnterprisePrivateEndpointConnection | 2025-04-01  | v20250401   | v0.1.0         | -      |
 | RedisPrivateEndpointConnection           | 2024-11-01  | v20241101   | v0.1.0         | -      |
 
@@ -750,6 +751,7 @@ title: Supported Resources
 
 | Resource                                                   | ARM Version | CRD Version | Supported From | Sample |
 |------------------------------------------------------------|-------------|-------------|----------------|--------|
+| CloudService                                               | 2024-11-04  | v20241104   | v0.1.0         | -      |
 | DiskAccessesPrivateEndpointConnection                      | 2026-03-02  | v20260302   | v0.1.0         | -      |
 | GalleriesApplication                                       | 2026-03-03  | v20260303   | v0.1.0         | -      |
 | GalleriesApplicationsVersion                               | 2026-03-03  | v20260303   | v0.1.0         | -      |
@@ -1137,6 +1139,8 @@ title: Supported Resources
 | Resource                                       | ARM Version | CRD Version | Supported From | Sample |
 |------------------------------------------------|-------------|-------------|----------------|--------|
 | FlexibleServersAdvancedThreatProtectionSetting | 2024-12-30  | v20241230   | v0.1.0         | -      |
+| FlexibleServersBackup                          | 2024-12-30  | v20241230   | v0.1.0         | -      |
+| FlexibleServersBackupsV2                       | 2024-12-30  | v20241230   | v0.1.0         | -      |
 | FlexibleServersPrivateEndpointConnection       | 2024-12-30  | v20241230   | v0.1.0         | -      |
 
 ## DBforPostgreSQL
@@ -1147,6 +1151,7 @@ title: Supported Resources
 
 | Resource                                 | ARM Version | CRD Version | Supported From | Sample |
 |------------------------------------------|-------------|-------------|----------------|--------|
+| FlexibleServersBackup                    | 2026-10-01  | v20261001   | v0.1.0         | -      |
 | FlexibleServersMigration                 | 2025-08-01  | v20250801   | v0.1.0         | -      |
 | FlexibleServersPrivateEndpointConnection | 2025-08-01  | v20250801   | v0.1.0         | -      |
 | ServerGroupsv2                           | 2022-11-08  | v20221108   | v0.1.0         | -      |
@@ -1513,22 +1518,26 @@ title: Supported Resources
 
 ### Released
 
-| Resource                          | ARM Version | CRD Version | Supported From | Sample |
-|-----------------------------------|-------------|-------------|----------------|--------|
-| NamespacesCaCertificate           | 2025-02-15  | v20250215   | v0.1.0         | -      |
-| NamespacesClient                  | 2025-02-15  | v20250215   | v0.1.0         | -      |
-| NamespacesClientGroup             | 2025-02-15  | v20250215   | v0.1.0         | -      |
-| NamespacesPermissionBinding       | 2025-02-15  | v20250215   | v0.1.0         | -      |
-| NamespacesTopicSpace              | 2025-02-15  | v20250215   | v0.1.0         | -      |
-| NamespacesTopicsEventSubscription | 2025-02-15  | v20250215   | v0.1.0         | -      |
-| PartnerConfiguration              | 2025-02-15  | v20250215   | v0.1.0         | -      |
-| PartnerNamespace                  | 2025-02-15  | v20250215   | v0.1.0         | -      |
-| PartnerNamespacesChannel          | 2025-02-15  | v20250215   | v0.1.0         | -      |
-| PartnerRegistration               | 2025-02-15  | v20250215   | v0.1.0         | -      |
-| PartnerTopic                      | 2025-02-15  | v20250215   | v0.1.0         | -      |
-| PartnerTopicsEventSubscription    | 2025-02-15  | v20250215   | v0.1.0         | -      |
-| SystemTopic                       | 2025-02-15  | v20250215   | v0.1.0         | -      |
-| SystemTopicsEventSubscription     | 2025-02-15  | v20250215   | v0.1.0         | -      |
+| Resource                                   | ARM Version | CRD Version | Supported From | Sample |
+|--------------------------------------------|-------------|-------------|----------------|--------|
+| DomainsPrivateEndpointConnection           | 2025-02-15  | v20250215   | v0.1.0         | -      |
+| NamespacesCaCertificate                    | 2025-02-15  | v20250215   | v0.1.0         | -      |
+| NamespacesClient                           | 2025-02-15  | v20250215   | v0.1.0         | -      |
+| NamespacesClientGroup                      | 2025-02-15  | v20250215   | v0.1.0         | -      |
+| NamespacesPermissionBinding                | 2025-02-15  | v20250215   | v0.1.0         | -      |
+| NamespacesPrivateEndpointConnection        | 2025-02-15  | v20250215   | v0.1.0         | -      |
+| NamespacesTopicSpace                       | 2025-02-15  | v20250215   | v0.1.0         | -      |
+| NamespacesTopicsEventSubscription          | 2025-02-15  | v20250215   | v0.1.0         | -      |
+| PartnerConfiguration                       | 2025-02-15  | v20250215   | v0.1.0         | -      |
+| PartnerNamespace                           | 2025-02-15  | v20250215   | v0.1.0         | -      |
+| PartnerNamespacesChannel                   | 2025-02-15  | v20250215   | v0.1.0         | -      |
+| PartnerNamespacesPrivateEndpointConnection | 2025-02-15  | v20250215   | v0.1.0         | -      |
+| PartnerRegistration                        | 2025-02-15  | v20250215   | v0.1.0         | -      |
+| PartnerTopic                               | 2025-02-15  | v20250215   | v0.1.0         | -      |
+| PartnerTopicsEventSubscription             | 2025-02-15  | v20250215   | v0.1.0         | -      |
+| SystemTopic                                | 2025-02-15  | v20250215   | v0.1.0         | -      |
+| SystemTopicsEventSubscription              | 2025-02-15  | v20250215   | v0.1.0         | -      |
+| TopicsPrivateEndpointConnection            | 2025-02-15  | v20250215   | v0.1.0         | -      |
 
 ## EventHub
 
@@ -1989,6 +1998,7 @@ title: Supported Resources
 | WorkspacesFeaturestoreEntitiesVersion | 2026-09-01  | v20260901   | v0.1.0         | -      |
 | WorkspacesFeaturestoreEntity          | 2026-09-01  | v20260901   | v0.1.0         | -      |
 | WorkspacesJob                         | 2026-09-01  | v20260901   | v0.1.0         | -      |
+| WorkspacesMarketplaceSubscription     | 2026-09-01  | v20260901   | v0.1.0         | -      |
 | WorkspacesModel                       | 2026-09-01  | v20260901   | v0.1.0         | -      |
 | WorkspacesModelsVersion               | 2026-09-01  | v20260901   | v0.1.0         | -      |
 | WorkspacesOnlineEndpoint              | 2026-09-01  | v20260901   | v0.1.0         | -      |
@@ -2658,6 +2668,7 @@ title: Supported Resources
 
 | Resource             | ARM Version | CRD Version | Supported From | Sample |
 |----------------------|-------------|-------------|----------------|--------|
+| DataBoundary         | 2024-08-01  | v20240801   | v0.1.0         | -      |
 | DeploymentScript     | 2023-08-01  | v20230801   | v0.1.0         | -      |
 | DeploymentStack      | 2025-07-01  | v20250701   | v0.1.0         | -      |
 | TagSet               | 2025-04-01  | v20250401   | v0.1.0         | -      |
@@ -2803,6 +2814,16 @@ title: Supported Resources
 | WorkspaceManagerConfiguration | 2025-10-01-preview | v20251001preview | v0.1.0         | -      |
 | WorkspaceManagerGroup         | 2025-10-01-preview | v20251001preview | v0.1.0         | -      |
 | WorkspaceManagerMember        | 2025-10-01-preview | v20251001preview | v0.1.0         | -      |
+
+## SerialConsole
+
+<!-- Documentation generated by azure-service-operator-codegen. DO NOT EDIT. -->
+
+### Released
+
+| Resource   | ARM Version | CRD Version | Supported From | Sample |
+|------------|-------------|-------------|----------------|--------|
+| SerialPort | 2024-07-01  | v20240701   | v0.1.0         | -      |
 
 ## ServiceBus
 

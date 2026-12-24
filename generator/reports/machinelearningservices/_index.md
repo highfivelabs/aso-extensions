@@ -37,6 +37,7 @@ no_list: true
 | WorkspacesFeaturestoreEntitiesVersion | 2026-09-01  | v20260901   | v0.1.0         | -      |
 | WorkspacesFeaturestoreEntity          | 2026-09-01  | v20260901   | v0.1.0         | -      |
 | WorkspacesJob                         | 2026-09-01  | v20260901   | v0.1.0         | -      |
+| WorkspacesMarketplaceSubscription     | 2026-09-01  | v20260901   | v0.1.0         | -      |
 | WorkspacesModel                       | 2026-09-01  | v20260901   | v0.1.0         | -      |
 | WorkspacesModelsVersion               | 2026-09-01  | v20260901   | v0.1.0         | -      |
 | WorkspacesOnlineEndpoint              | 2026-09-01  | v20260901   | v0.1.0         | -      |

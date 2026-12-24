@@ -251,11 +251,6 @@ type NamespacesCaCertificateList struct {
 	Items           []NamespacesCaCertificate `json:"items"`
 }
 
-// +kubebuilder:validation:Enum={"2025-02-15"}
-type APIVersion string
-
-const APIVersion_Value = APIVersion("2025-02-15")
-
 type NamespacesCaCertificate_Spec struct {
 	// +kubebuilder:validation:MaxLength=50
 	// +kubebuilder:validation:MinLength=3

@@ -27,6 +27,12 @@ The following resources have newer versions available in the Azure REST API spec
 |------|----------------|------------------|------------------|------------------------|--------------------|
 | 💡    | PolicyVariable | -                | -                | **2026-01-01-preview** | 2024-12-01-preview |
 
+## cache
+
+|      | Resource                                 | Available Stable | Supported Stable | Available Preview | Supported Preview |
+|------|------------------------------------------|------------------|------------------|-------------------|-------------------|
+| 💡    | RedisEnterprisePrivateEndpointConnection | **2026-09-01**   | 2025-04-01       | -                 | -                 |
+
 ## cognitiveservices
 
 |      | Resource                              | Available Stable | Supported Stable | Available Preview | Supported Preview |
@@ -65,6 +71,13 @@ The following resources have newer versions available in the Azure REST API spec
 |  | ManagedClustersManagedNamespace          | 2026-06-01       | 2026-05-01       | -                 | -                 |
 |  | ManagedClustersPrivateEndpointConnection | 2026-06-01       | 2026-05-01       | -                 | -                 |
 |  | Snapshot                                 | 2026-06-01       | 2026-05-01       | -                 | -                 |
+
+## dbforpostgresql
+
+|      | Resource                                 | Available Stable | Supported Stable | Available Preview | Supported Preview |
+|------|------------------------------------------|------------------|------------------|-------------------|-------------------|
+| 💡    | FlexibleServersMigration                 | **2026-10-01**   | 2025-08-01       | -                 | -                 |
+| 💡    | FlexibleServersPrivateEndpointConnection | **2026-10-01**   | 2025-08-01       | -                 | -                 |
 
 ## documentdb
 

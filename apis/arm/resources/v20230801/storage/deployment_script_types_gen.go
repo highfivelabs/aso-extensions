@@ -9,6 +9,7 @@ import (
 	"github.com/Azure/azure-service-operator/v2/pkg/genruntime/configmaps"
 	"github.com/Azure/azure-service-operator/v2/pkg/genruntime/core"
 	"github.com/Azure/azure-service-operator/v2/pkg/genruntime/secrets"
+	v20240801s "github.com/highfivelabs/aso-extensions/apis/arm/resources/v20240801/storage"
 	v20250401s "github.com/highfivelabs/aso-extensions/apis/arm/resources/v20250401/storage"
 	v20250701s "github.com/highfivelabs/aso-extensions/apis/arm/resources/v20250701/storage"
 	"github.com/rotisserie/eris"
@@ -442,7 +443,7 @@ type SystemData_STATUS struct {
 }
 
 // AssignProperties_From_SystemData_STATUS populates our SystemData_STATUS from the provided source SystemData_STATUS
-func (data *SystemData_STATUS) AssignProperties_From_SystemData_STATUS(source *v20250401s.SystemData_STATUS) error {
+func (data *SystemData_STATUS) AssignProperties_From_SystemData_STATUS(source *v20240801s.SystemData_STATUS) error {
 	// Clone the existing property bag
 	propertyBag := genruntime.NewPropertyBag(source.PropertyBag)
 
@@ -485,7 +486,7 @@ func (data *SystemData_STATUS) AssignProperties_From_SystemData_STATUS(source *v
 }
 
 // AssignProperties_To_SystemData_STATUS populates the provided destination SystemData_STATUS from our SystemData_STATUS
-func (data *SystemData_STATUS) AssignProperties_To_SystemData_STATUS(destination *v20250401s.SystemData_STATUS) error {
+func (data *SystemData_STATUS) AssignProperties_To_SystemData_STATUS(destination *v20240801s.SystemData_STATUS) error {
 	// Clone the existing property bag
 	propertyBag := genruntime.NewPropertyBag(data.PropertyBag)
 
@@ -528,8 +529,8 @@ func (data *SystemData_STATUS) AssignProperties_To_SystemData_STATUS(destination
 }
 
 type augmentConversionForSystemData_STATUS interface {
-	AssignPropertiesFrom(src *v20250401s.SystemData_STATUS) error
-	AssignPropertiesTo(dst *v20250401s.SystemData_STATUS) error
+	AssignPropertiesFrom(src *v20240801s.SystemData_STATUS) error
+	AssignPropertiesTo(dst *v20240801s.SystemData_STATUS) error
 }
 
 // Storage version of v20230801.ContainerGroupSubnetId

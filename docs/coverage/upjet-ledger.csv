@@ -292,6 +292,7 @@ botservice.azure.hfl.dev/BotService,Microsoft.BotService/botServices,conformance
 botservice.azure.hfl.dev/BotServicesChannel,Microsoft.BotService/botServices/channels,conformance,,no Upjet resource,,,,,,,,
 botservice.azure.hfl.dev/BotServicesConnection,Microsoft.BotService/botServices/connections,conformance,azurerm_bot_connection,true,0,2,0,0,0,1,0,agrees
 botservice.azure.hfl.dev/BotServicesPrivateEndpointConnection,Microsoft.BotService/botServices/privateEndpointConnections,conformance,,no Upjet resource,,,,,,,,
+cache.azure.hfl.dev/RedisEnterpriseMigration,Microsoft.Cache/redisEnterprise/migrations,conformance,,no Upjet resource,,,,,,,,
 cache.azure.hfl.dev/RedisEnterprisePrivateEndpointConnection,Microsoft.Cache/redisEnterprise/privateEndpointConnections,conformance,,no Upjet resource,,,,,,,,
 cache.azure.hfl.dev/RedisPrivateEndpointConnection,Microsoft.Cache/redis/privateEndpointConnections,conformance,,no Upjet resource,,,,,,,,
 cdn.azure.hfl.dev/CdnWebApplicationFirewallPolicy,Microsoft.Cdn/cdnWebApplicationFirewallPolicies,conformance,,no Upjet resource,,,,,,,,
@@ -352,6 +353,7 @@ commvault.azure.hfl.dev/CloudAccountsPlan,Commvault.ContentStore/cloudAccounts/p
 commvault.azure.hfl.dev/CloudAccountsProtectionGroup,Commvault.ContentStore/cloudAccounts/protectionGroups,conformance,,no Upjet resource,,,,,,,,
 commvault.azure.hfl.dev/CloudAccountsRoleMapping,Commvault.ContentStore/cloudAccounts/roleMappings,conformance,,no Upjet resource,,,,,,,,
 commvault.azure.hfl.dev/CloudAccountsStorage,Commvault.ContentStore/cloudAccounts/storages,conformance,,no Upjet resource,,,,,,,,
+compute.azure.hfl.dev/CloudService,Microsoft.Compute/cloudServices,conformance,,no Upjet resource,,,,,,,,
 compute.azure.hfl.dev/DiskAccessesPrivateEndpointConnection,Microsoft.Compute/diskAccesses/privateEndpointConnections,conformance,,no Upjet resource,,,,,,,,
 compute.azure.hfl.dev/GalleriesApplication,Microsoft.Compute/galleries/applications,conformance,azurerm_gallery_application,true,0,1,0,0,0,1,1,n/a (no provider path)
 compute.azure.hfl.dev/GalleriesApplicationsVersion,Microsoft.Compute/galleries/applications/versions,conformance,,no Upjet resource,,,,,,,,
@@ -541,7 +543,10 @@ datashare.azure.hfl.dev/AccountsSharesDataSet,Microsoft.DataShare/accounts/share
 datashare.azure.hfl.dev/AccountsSharesInvitation,Microsoft.DataShare/accounts/shares/invitations,conformance,,no Upjet resource,,,,,,,,
 datashare.azure.hfl.dev/AccountsSharesSynchronizationSetting,Microsoft.DataShare/accounts/shares/synchronizationSettings,conformance,,no Upjet resource,,,,,,,,
 dbformysql.azure.hfl.dev/FlexibleServersAdvancedThreatProtectionSetting,Microsoft.DBforMySQL/flexibleServers/advancedThreatProtectionSettings,conformance,,no Upjet resource,,,,,,,,
+dbformysql.azure.hfl.dev/FlexibleServersBackup,Microsoft.DBforMySQL/flexibleServers/backups,conformance,,no Upjet resource,,,,,,,,
+dbformysql.azure.hfl.dev/FlexibleServersBackupsV2,Microsoft.DBforMySQL/flexibleServers/backupsV2,conformance,,no Upjet resource,,,,,,,,
 dbformysql.azure.hfl.dev/FlexibleServersPrivateEndpointConnection,Microsoft.DBforMySQL/flexibleServers/privateEndpointConnections,conformance,,no Upjet resource,,,,,,,,
+dbforpostgresql.azure.hfl.dev/FlexibleServersBackup,Microsoft.DBforPostgreSQL/flexibleServers/backups,conformance,,no Upjet resource,,,,,,,,
 dbforpostgresql.azure.hfl.dev/FlexibleServersMigration,Microsoft.DBforPostgreSQL/flexibleServers/migrations,conformance,,no Upjet resource,,,,,,,,
 dbforpostgresql.azure.hfl.dev/FlexibleServersPrivateEndpointConnection,Microsoft.DBforPostgreSQL/flexibleServers/privateEndpointConnections,conformance,,no Upjet resource,,,,,,,,
 dbforpostgresql.azure.hfl.dev/ServerGroupsv2,Microsoft.DBforPostgreSQL/serverGroupsv2,conformance,,no Upjet resource,,,,,,,,
@@ -712,20 +717,24 @@ elasticsan.azure.hfl.dev/ElasticSansPrivateEndpointConnection,Microsoft.ElasticS
 elasticsan.azure.hfl.dev/ElasticSansVolumegroup,Microsoft.ElasticSan/elasticSans/volumegroups,conformance,,no Upjet resource,,,,,,,,
 elasticsan.azure.hfl.dev/ElasticSansVolumegroupsSnapshot,Microsoft.ElasticSan/elasticSans/volumegroups/snapshots,conformance,,no Upjet resource,,,,,,,,
 elasticsan.azure.hfl.dev/ElasticSansVolumegroupsVolume,Microsoft.ElasticSan/elasticSans/volumegroups/volumes,conformance,,no Upjet resource,,,,,,,,
+eventgrid.azure.hfl.dev/DomainsPrivateEndpointConnection,Microsoft.EventGrid/domains/privateEndpointConnections,conformance,,no Upjet resource,,,,,,,,
 eventgrid.azure.hfl.dev/NamespacesCaCertificate,Microsoft.EventGrid/namespaces/caCertificates,conformance,,no Upjet resource,,,,,,,,
 eventgrid.azure.hfl.dev/NamespacesClient,Microsoft.EventGrid/namespaces/clients,conformance,,no Upjet resource,,,,,,,,
 eventgrid.azure.hfl.dev/NamespacesClientGroup,Microsoft.EventGrid/namespaces/clientGroups,conformance,,no Upjet resource,,,,,,,,
 eventgrid.azure.hfl.dev/NamespacesPermissionBinding,Microsoft.EventGrid/namespaces/permissionBindings,conformance,,no Upjet resource,,,,,,,,
+eventgrid.azure.hfl.dev/NamespacesPrivateEndpointConnection,Microsoft.EventGrid/namespaces/privateEndpointConnections,conformance,,no Upjet resource,,,,,,,,
 eventgrid.azure.hfl.dev/NamespacesTopicSpace,Microsoft.EventGrid/namespaces/topicSpaces,conformance,,no Upjet resource,,,,,,,,
 eventgrid.azure.hfl.dev/NamespacesTopicsEventSubscription,Microsoft.EventGrid/namespaces/topics/eventSubscriptions,conformance,,no Upjet resource,,,,,,,,
 eventgrid.azure.hfl.dev/PartnerConfiguration,Microsoft.EventGrid/partnerConfigurations,conformance,azurerm_eventgrid_partner_configuration,true,0,1,0,0,0,1,0,n/a (no provider path)
 eventgrid.azure.hfl.dev/PartnerNamespace,Microsoft.EventGrid/partnerNamespaces,conformance,,no Upjet resource,,,,,,,,
 eventgrid.azure.hfl.dev/PartnerNamespacesChannel,Microsoft.EventGrid/partnerNamespaces/channels,conformance,,no Upjet resource,,,,,,,,
+eventgrid.azure.hfl.dev/PartnerNamespacesPrivateEndpointConnection,Microsoft.EventGrid/partnerNamespaces/privateEndpointConnections,conformance,,no Upjet resource,,,,,,,,
 eventgrid.azure.hfl.dev/PartnerRegistration,Microsoft.EventGrid/partnerRegistrations,conformance,,no Upjet resource,,,,,,,,
 eventgrid.azure.hfl.dev/PartnerTopic,Microsoft.EventGrid/partnerTopics,conformance,,no Upjet resource,,,,,,,,
 eventgrid.azure.hfl.dev/PartnerTopicsEventSubscription,Microsoft.EventGrid/partnerTopics/eventSubscriptions,conformance,azurerm_eventgrid_event_subscription,true,0,1,0,0,2,2,0,n/a (provider)
 eventgrid.azure.hfl.dev/SystemTopic,Microsoft.EventGrid/systemTopics,conformance,azurerm_eventgrid_system_topic,true,1,1,0,0,0,2,1,agrees
 eventgrid.azure.hfl.dev/SystemTopicsEventSubscription,Microsoft.EventGrid/systemTopics/eventSubscriptions,conformance,azurerm_eventgrid_event_subscription;azurerm_eventgrid_system_topic_event_subscription,true,2,3,0,0,2,4,0,agrees
+eventgrid.azure.hfl.dev/TopicsPrivateEndpointConnection,Microsoft.EventGrid/topics/privateEndpointConnections,conformance,,no Upjet resource,,,,,,,,
 eventhub.azure.hfl.dev/Cluster,Microsoft.EventHub/clusters,conformance,azurerm_eventhub_cluster,true,0,1,0,0,0,1,0,agrees
 eventhub.azure.hfl.dev/NamespacesApplicationGroup,Microsoft.EventHub/namespaces/applicationGroups,conformance,,no Upjet resource,,,,,,,,
 eventhub.azure.hfl.dev/NamespacesDisasterRecoveryConfig,Microsoft.EventHub/namespaces/disasterRecoveryConfigs,conformance,azurerm_eventhub_namespace_disaster_recovery_config,true,0,3,0,0,0,1,0,agrees
@@ -882,6 +891,7 @@ machinelearningservices.azure.hfl.dev/WorkspacesFeaturesetsVersion,Microsoft.Mac
 machinelearningservices.azure.hfl.dev/WorkspacesFeaturestoreEntitiesVersion,Microsoft.MachineLearningServices/workspaces/featurestoreEntities/versions,conformance,,no Upjet resource,,,,,,,,
 machinelearningservices.azure.hfl.dev/WorkspacesFeaturestoreEntity,Microsoft.MachineLearningServices/workspaces/featurestoreEntities,conformance,,no Upjet resource,,,,,,,,
 machinelearningservices.azure.hfl.dev/WorkspacesJob,Microsoft.MachineLearningServices/workspaces/jobs,conformance,,no Upjet resource,,,,,,,,
+machinelearningservices.azure.hfl.dev/WorkspacesMarketplaceSubscription,Microsoft.MachineLearningServices/workspaces/marketplaceSubscriptions,conformance,,no Upjet resource,,,,,,,,
 machinelearningservices.azure.hfl.dev/WorkspacesModel,Microsoft.MachineLearningServices/workspaces/models,conformance,,no Upjet resource,,,,,,,,
 machinelearningservices.azure.hfl.dev/WorkspacesModelsVersion,Microsoft.MachineLearningServices/workspaces/models/versions,conformance,,no Upjet resource,,,,,,,,
 machinelearningservices.azure.hfl.dev/WorkspacesOnlineEndpoint,Microsoft.MachineLearningServices/workspaces/onlineEndpoints,conformance,,no Upjet resource,,,,,,,,
@@ -1204,6 +1214,7 @@ relay.azure.hfl.dev/NamespacesWcfRelay,Microsoft.Relay/namespaces/wcfRelays,conf
 relay.azure.hfl.dev/NamespacesWcfRelaysAuthorizationRule,Microsoft.Relay/namespaces/wcfRelays/authorizationRules,conformance,,no Upjet resource,,,,,,,,
 resourceconnector.azure.hfl.dev/Appliance,Microsoft.ResourceConnector/appliances,conformance,,no Upjet resource,,,,,,,,
 resourcegraph.azure.hfl.dev/Query,Microsoft.ResourceGraph/queries,conformance,,no Upjet resource,,,,,,,,
+resources.azure.hfl.dev/DataBoundary,Microsoft.Resources/dataBoundaries,conformance,,no Upjet resource,,,,,,,,
 resources.azure.hfl.dev/DeploymentScript,Microsoft.Resources/deploymentScripts,conformance,azurerm_resource_deployment_script_azure_cli;azurerm_resource_deployment_script_azure_power_shell,true,2,2,0,0,0,2,0,n/a (provider)
 resources.azure.hfl.dev/DeploymentStack,Microsoft.Resources/deploymentStacks,conformance,,no Upjet resource,,,,,,,,
 resources.azure.hfl.dev/TagSet,Microsoft.Resources/tags,conformance,,no Upjet resource,,,,,,,,
@@ -1304,6 +1315,7 @@ securityinsights.azure.hfl.dev/WorkspaceManagerAssignment,Microsoft.SecurityInsi
 securityinsights.azure.hfl.dev/WorkspaceManagerConfiguration,Microsoft.SecurityInsights/workspaceManagerConfigurations,conformance,,no Upjet resource,,,,,,,,
 securityinsights.azure.hfl.dev/WorkspaceManagerGroup,Microsoft.SecurityInsights/workspaceManagerGroups,conformance,,no Upjet resource,,,,,,,,
 securityinsights.azure.hfl.dev/WorkspaceManagerMember,Microsoft.SecurityInsights/workspaceManagerMembers,conformance,,no Upjet resource,,,,,,,,
+serialconsole.azure.hfl.dev/SerialPort,Microsoft.SerialConsole/serialPorts,conformance,,no Upjet resource,,,,,,,,
 servicebus.azure.hfl.dev/NamespacesDisasterRecoveryConfig,Microsoft.ServiceBus/namespaces/disasterRecoveryConfigs,conformance,azurerm_servicebus_namespace_disaster_recovery_config,true,0,2,0,0,1,1,0,n/a (no provider path)
 servicebus.azure.hfl.dev/NamespacesMigrationConfiguration,Microsoft.ServiceBus/namespaces/migrationConfigurations,conformance,,no Upjet resource,,,,,,,,
 servicebus.azure.hfl.dev/NamespacesNetworkRuleSet,Microsoft.ServiceBus/namespaces/networkRuleSets,conformance,,no Upjet resource,,,,,,,,

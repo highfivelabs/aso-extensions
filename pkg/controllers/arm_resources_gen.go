@@ -131,6 +131,8 @@ import (
 	cache_v20241101s "github.com/highfivelabs/aso-extensions/apis/arm/cache/v20241101/storage"
 	cache_v20250401 "github.com/highfivelabs/aso-extensions/apis/arm/cache/v20250401"
 	cache_v20250401s "github.com/highfivelabs/aso-extensions/apis/arm/cache/v20250401/storage"
+	cache_v20260901 "github.com/highfivelabs/aso-extensions/apis/arm/cache/v20260901"
+	cache_v20260901s "github.com/highfivelabs/aso-extensions/apis/arm/cache/v20260901/storage"
 	cdn_customizations "github.com/highfivelabs/aso-extensions/apis/arm/cdn/customizations"
 	cdn_v20261001 "github.com/highfivelabs/aso-extensions/apis/arm/cdn/v20261001"
 	cdn_v20261001s "github.com/highfivelabs/aso-extensions/apis/arm/cdn/v20261001/storage"
@@ -166,6 +168,8 @@ import (
 	compute_customizations "github.com/highfivelabs/aso-extensions/apis/arm/compute/customizations"
 	compute_v20220301 "github.com/highfivelabs/aso-extensions/apis/arm/compute/v20220301"
 	compute_v20220301s "github.com/highfivelabs/aso-extensions/apis/arm/compute/v20220301/storage"
+	compute_v20241104 "github.com/highfivelabs/aso-extensions/apis/arm/compute/v20241104"
+	compute_v20241104s "github.com/highfivelabs/aso-extensions/apis/arm/compute/v20241104/storage"
 	compute_v20250401 "github.com/highfivelabs/aso-extensions/apis/arm/compute/v20250401"
 	compute_v20250401s "github.com/highfivelabs/aso-extensions/apis/arm/compute/v20250401/storage"
 	compute_v20260302 "github.com/highfivelabs/aso-extensions/apis/arm/compute/v20260302"
@@ -251,6 +255,8 @@ import (
 	dbforpostgresql_v20221108s "github.com/highfivelabs/aso-extensions/apis/arm/dbforpostgresql/v20221108/storage"
 	dbforpostgresql_v20250801 "github.com/highfivelabs/aso-extensions/apis/arm/dbforpostgresql/v20250801"
 	dbforpostgresql_v20250801s "github.com/highfivelabs/aso-extensions/apis/arm/dbforpostgresql/v20250801/storage"
+	dbforpostgresql_v20261001 "github.com/highfivelabs/aso-extensions/apis/arm/dbforpostgresql/v20261001"
+	dbforpostgresql_v20261001s "github.com/highfivelabs/aso-extensions/apis/arm/dbforpostgresql/v20261001/storage"
 	delegatednetwork_customizations "github.com/highfivelabs/aso-extensions/apis/arm/delegatednetwork/customizations"
 	delegatednetwork_v20210315 "github.com/highfivelabs/aso-extensions/apis/arm/delegatednetwork/v20210315"
 	delegatednetwork_v20210315s "github.com/highfivelabs/aso-extensions/apis/arm/delegatednetwork/v20210315/storage"
@@ -582,6 +588,8 @@ import (
 	resources_v20220201s "github.com/highfivelabs/aso-extensions/apis/arm/resources/v20220201/storage"
 	resources_v20230801 "github.com/highfivelabs/aso-extensions/apis/arm/resources/v20230801"
 	resources_v20230801s "github.com/highfivelabs/aso-extensions/apis/arm/resources/v20230801/storage"
+	resources_v20240801 "github.com/highfivelabs/aso-extensions/apis/arm/resources/v20240801"
+	resources_v20240801s "github.com/highfivelabs/aso-extensions/apis/arm/resources/v20240801/storage"
 	resources_v20250401 "github.com/highfivelabs/aso-extensions/apis/arm/resources/v20250401"
 	resources_v20250401s "github.com/highfivelabs/aso-extensions/apis/arm/resources/v20250401/storage"
 	resources_v20250701 "github.com/highfivelabs/aso-extensions/apis/arm/resources/v20250701"
@@ -651,6 +659,9 @@ import (
 	securityinsights_v20250901s "github.com/highfivelabs/aso-extensions/apis/arm/securityinsights/v20250901/storage"
 	securityinsights_v20251001p "github.com/highfivelabs/aso-extensions/apis/arm/securityinsights/v20251001preview"
 	securityinsights_v20251001ps "github.com/highfivelabs/aso-extensions/apis/arm/securityinsights/v20251001preview/storage"
+	serialconsole_customizations "github.com/highfivelabs/aso-extensions/apis/arm/serialconsole/customizations"
+	serialconsole_v20240701 "github.com/highfivelabs/aso-extensions/apis/arm/serialconsole/v20240701"
+	serialconsole_v20240701s "github.com/highfivelabs/aso-extensions/apis/arm/serialconsole/v20240701/storage"
 	servicebus_customizations "github.com/highfivelabs/aso-extensions/apis/arm/servicebus/customizations"
 	servicebus_v20260101 "github.com/highfivelabs/aso-extensions/apis/arm/servicebus/v20260101"
 	servicebus_v20260101s "github.com/highfivelabs/aso-extensions/apis/arm/servicebus/v20260101/storage"
@@ -3007,6 +3018,7 @@ func getKnownStorageTypes() []*registration.StorageType {
 	result = append(result, &registration.StorageType{Obj: new(botservice_v20220915.BotServicesPrivateEndpointConnection)})
 	result = append(result, &registration.StorageType{Obj: new(cache_v20241101.RedisPrivateEndpointConnection)})
 	result = append(result, &registration.StorageType{Obj: new(cache_v20250401.RedisEnterprisePrivateEndpointConnection)})
+	result = append(result, &registration.StorageType{Obj: new(cache_v20260901.RedisEnterpriseMigration)})
 	result = append(result, &registration.StorageType{Obj: new(cdn_v20261001.CdnWebApplicationFirewallPolicy)})
 	result = append(result, &registration.StorageType{Obj: new(certificateregistration_v20241101.CertificateOrder)})
 	result = append(result, &registration.StorageType{Obj: new(certificateregistration_v20241101.CertificateOrdersCertificate)})
@@ -3314,6 +3326,40 @@ func getKnownStorageTypes() []*registration.StorageType {
 						".spec.runAsPasswordFromSecret",
 					},
 					&compute_v20220301.VirtualMachinesRunCommandList{}),
+			},
+		},
+	})
+	result = append(result, &registration.StorageType{
+		Obj: new(compute_v20241104.CloudService),
+		Indexes: []registration.Index{
+			{
+				Key:  ".spec.properties.configuration",
+				Func: indexComputeCloudServiceConfiguration,
+			},
+			{
+				Key:  ".spec.properties.configurationUrl",
+				Func: indexComputeCloudServiceConfigurationUrl,
+			},
+			{
+				Key:  ".spec.properties.packageUrl",
+				Func: indexComputeCloudServicePackageUrl,
+			},
+			{
+				Key:  ".spec.properties.extensionProfile.extensions.properties.protectedSettings",
+				Func: indexComputeCloudServiceProtectedSettings,
+			},
+		},
+		Watches: []registration.Watch{
+			{
+				Type: &v1.Secret{},
+				MakeEventHandler: watchSecretsFactory(
+					[]string{
+						".spec.properties.configuration",
+						".spec.properties.configurationUrl",
+						".spec.properties.extensionProfile.extensions.properties.protectedSettings",
+						".spec.properties.packageUrl",
+					},
+					&compute_v20241104.CloudServiceList{}),
 			},
 		},
 	})
@@ -5146,6 +5192,8 @@ func getKnownStorageTypes() []*registration.StorageType {
 	result = append(result, &registration.StorageType{Obj: new(datashare_v20210801.AccountsSharesInvitation)})
 	result = append(result, &registration.StorageType{Obj: new(datashare_v20210801.AccountsSharesSynchronizationSetting)})
 	result = append(result, &registration.StorageType{Obj: new(dbformysql_v20241230.FlexibleServersAdvancedThreatProtectionSetting)})
+	result = append(result, &registration.StorageType{Obj: new(dbformysql_v20241230.FlexibleServersBackup)})
+	result = append(result, &registration.StorageType{Obj: new(dbformysql_v20241230.FlexibleServersBackupsV2)})
 	result = append(result, &registration.StorageType{Obj: new(dbformysql_v20241230.FlexibleServersPrivateEndpointConnection)})
 	result = append(result, &registration.StorageType{
 		Obj: new(dbforpostgresql_v20221108.ServerGroupsv2),
@@ -5214,6 +5262,7 @@ func getKnownStorageTypes() []*registration.StorageType {
 		},
 	})
 	result = append(result, &registration.StorageType{Obj: new(dbforpostgresql_v20250801.FlexibleServersPrivateEndpointConnection)})
+	result = append(result, &registration.StorageType{Obj: new(dbforpostgresql_v20261001.FlexibleServersBackup)})
 	result = append(result, &registration.StorageType{Obj: new(delegatednetwork_v20210315.Controller)})
 	result = append(result, &registration.StorageType{Obj: new(delegatednetwork_v20210315.DelegatedSubnet)})
 	result = append(result, &registration.StorageType{Obj: new(delegatednetwork_v20210315.Orchestrator)})
@@ -5714,10 +5763,12 @@ func getKnownStorageTypes() []*registration.StorageType {
 	result = append(result, &registration.StorageType{Obj: new(elasticsan_v20250901.ElasticSansVolumegroup)})
 	result = append(result, &registration.StorageType{Obj: new(elasticsan_v20250901.ElasticSansVolumegroupsSnapshot)})
 	result = append(result, &registration.StorageType{Obj: new(elasticsan_v20250901.ElasticSansVolumegroupsVolume)})
+	result = append(result, &registration.StorageType{Obj: new(eventgrid_v20250215.DomainsPrivateEndpointConnection)})
 	result = append(result, &registration.StorageType{Obj: new(eventgrid_v20250215.NamespacesCaCertificate)})
 	result = append(result, &registration.StorageType{Obj: new(eventgrid_v20250215.NamespacesClient)})
 	result = append(result, &registration.StorageType{Obj: new(eventgrid_v20250215.NamespacesClientGroup)})
 	result = append(result, &registration.StorageType{Obj: new(eventgrid_v20250215.NamespacesPermissionBinding)})
+	result = append(result, &registration.StorageType{Obj: new(eventgrid_v20250215.NamespacesPrivateEndpointConnection)})
 	result = append(result, &registration.StorageType{Obj: new(eventgrid_v20250215.NamespacesTopicSpace)})
 	result = append(result, &registration.StorageType{
 		Obj: new(eventgrid_v20250215.NamespacesTopicsEventSubscription),
@@ -5773,6 +5824,7 @@ func getKnownStorageTypes() []*registration.StorageType {
 	result = append(result, &registration.StorageType{Obj: new(eventgrid_v20250215.PartnerConfiguration)})
 	result = append(result, &registration.StorageType{Obj: new(eventgrid_v20250215.PartnerNamespace)})
 	result = append(result, &registration.StorageType{Obj: new(eventgrid_v20250215.PartnerNamespacesChannel)})
+	result = append(result, &registration.StorageType{Obj: new(eventgrid_v20250215.PartnerNamespacesPrivateEndpointConnection)})
 	result = append(result, &registration.StorageType{Obj: new(eventgrid_v20250215.PartnerRegistration)})
 	result = append(result, &registration.StorageType{Obj: new(eventgrid_v20250215.PartnerTopic)})
 	result = append(result, &registration.StorageType{
@@ -5878,6 +5930,7 @@ func getKnownStorageTypes() []*registration.StorageType {
 			},
 		},
 	})
+	result = append(result, &registration.StorageType{Obj: new(eventgrid_v20250215.TopicsPrivateEndpointConnection)})
 	result = append(result, &registration.StorageType{Obj: new(eventhub_v20260101.Cluster)})
 	result = append(result, &registration.StorageType{Obj: new(eventhub_v20260101.NamespacesApplicationGroup)})
 	result = append(result, &registration.StorageType{Obj: new(eventhub_v20260101.NamespacesDisasterRecoveryConfig)})
@@ -6597,6 +6650,7 @@ func getKnownStorageTypes() []*registration.StorageType {
 	result = append(result, &registration.StorageType{Obj: new(machinelearningservices_v20260901.WorkspacesFeaturestoreEntitiesVersion)})
 	result = append(result, &registration.StorageType{Obj: new(machinelearningservices_v20260901.WorkspacesFeaturestoreEntity)})
 	result = append(result, &registration.StorageType{Obj: new(machinelearningservices_v20260901.WorkspacesJob)})
+	result = append(result, &registration.StorageType{Obj: new(machinelearningservices_v20260901.WorkspacesMarketplaceSubscription)})
 	result = append(result, &registration.StorageType{Obj: new(machinelearningservices_v20260901.WorkspacesModel)})
 	result = append(result, &registration.StorageType{Obj: new(machinelearningservices_v20260901.WorkspacesModelsVersion)})
 	result = append(result, &registration.StorageType{
@@ -7801,6 +7855,7 @@ func getKnownStorageTypes() []*registration.StorageType {
 			},
 		},
 	})
+	result = append(result, &registration.StorageType{Obj: new(resources_v20240801.DataBoundary)})
 	result = append(result, &registration.StorageType{Obj: new(resources_v20250401.TagSet)})
 	result = append(result, &registration.StorageType{Obj: new(resources_v20250401.TemplateDeployment)})
 	result = append(result, &registration.StorageType{Obj: new(resources_v20250701.DeploymentStack)})
@@ -8123,6 +8178,7 @@ func getKnownStorageTypes() []*registration.StorageType {
 	result = append(result, &registration.StorageType{Obj: new(securityinsights_v20251001p.WorkspaceManagerConfiguration)})
 	result = append(result, &registration.StorageType{Obj: new(securityinsights_v20251001p.WorkspaceManagerGroup)})
 	result = append(result, &registration.StorageType{Obj: new(securityinsights_v20251001p.WorkspaceManagerMember)})
+	result = append(result, &registration.StorageType{Obj: new(serialconsole_v20240701.SerialPort)})
 	result = append(result, &registration.StorageType{Obj: new(servicebus_v20260101.NamespacesDisasterRecoveryConfig)})
 	result = append(result, &registration.StorageType{Obj: new(servicebus_v20260101.NamespacesMigrationConfiguration)})
 	result = append(result, &registration.StorageType{Obj: new(servicebus_v20260101.NamespacesNetworkRuleSet)})
@@ -10545,6 +10601,8 @@ func getKnownTypes() []*registration.KnownType {
 	result = append(result, &registration.KnownType{Obj: new(cache_v20241101s.RedisPrivateEndpointConnection)})
 	result = append(result, &registration.KnownType{Obj: new(cache_v20250401.RedisEnterprisePrivateEndpointConnection)})
 	result = append(result, &registration.KnownType{Obj: new(cache_v20250401s.RedisEnterprisePrivateEndpointConnection)})
+	result = append(result, &registration.KnownType{Obj: new(cache_v20260901.RedisEnterpriseMigration)})
+	result = append(result, &registration.KnownType{Obj: new(cache_v20260901s.RedisEnterpriseMigration)})
 	result = append(result, &registration.KnownType{Obj: new(cdn_v20261001.CdnWebApplicationFirewallPolicy)})
 	result = append(result, &registration.KnownType{Obj: new(cdn_v20261001s.CdnWebApplicationFirewallPolicy)})
 	result = append(result, &registration.KnownType{Obj: new(certificateregistration_v20241101.CertificateOrder)}, &registration.KnownType{Obj: new(certificateregistration_v20241101.CertificateOrdersCertificate)})
@@ -10687,6 +10745,8 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(commvault_v20260930s.CloudAccountsStorage)})
 	result = append(result, &registration.KnownType{Obj: new(compute_v20220301.VirtualMachinesRunCommand)})
 	result = append(result, &registration.KnownType{Obj: new(compute_v20220301s.VirtualMachinesRunCommand)})
+	result = append(result, &registration.KnownType{Obj: new(compute_v20241104.CloudService)})
+	result = append(result, &registration.KnownType{Obj: new(compute_v20241104s.CloudService)})
 	result = append(
 		result,
 		&registration.KnownType{Obj: new(compute_v20250401.HostGroup)},
@@ -11135,8 +11195,18 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(datashare_v20210801s.AccountsSharesDataSet)},
 		&registration.KnownType{Obj: new(datashare_v20210801s.AccountsSharesInvitation)},
 		&registration.KnownType{Obj: new(datashare_v20210801s.AccountsSharesSynchronizationSetting)})
-	result = append(result, &registration.KnownType{Obj: new(dbformysql_v20241230.FlexibleServersAdvancedThreatProtectionSetting)}, &registration.KnownType{Obj: new(dbformysql_v20241230.FlexibleServersPrivateEndpointConnection)})
-	result = append(result, &registration.KnownType{Obj: new(dbformysql_v20241230s.FlexibleServersAdvancedThreatProtectionSetting)}, &registration.KnownType{Obj: new(dbformysql_v20241230s.FlexibleServersPrivateEndpointConnection)})
+	result = append(
+		result,
+		&registration.KnownType{Obj: new(dbformysql_v20241230.FlexibleServersAdvancedThreatProtectionSetting)},
+		&registration.KnownType{Obj: new(dbformysql_v20241230.FlexibleServersBackup)},
+		&registration.KnownType{Obj: new(dbformysql_v20241230.FlexibleServersBackupsV2)},
+		&registration.KnownType{Obj: new(dbformysql_v20241230.FlexibleServersPrivateEndpointConnection)})
+	result = append(
+		result,
+		&registration.KnownType{Obj: new(dbformysql_v20241230s.FlexibleServersAdvancedThreatProtectionSetting)},
+		&registration.KnownType{Obj: new(dbformysql_v20241230s.FlexibleServersBackup)},
+		&registration.KnownType{Obj: new(dbformysql_v20241230s.FlexibleServersBackupsV2)},
+		&registration.KnownType{Obj: new(dbformysql_v20241230s.FlexibleServersPrivateEndpointConnection)})
 	result = append(
 		result,
 		&registration.KnownType{Obj: new(dbforpostgresql_v20221108.ServerGroupsv2)},
@@ -11155,6 +11225,8 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(dbforpostgresql_v20221108s.ServerGroupsv2Role)})
 	result = append(result, &registration.KnownType{Obj: new(dbforpostgresql_v20250801.FlexibleServersMigration)}, &registration.KnownType{Obj: new(dbforpostgresql_v20250801.FlexibleServersPrivateEndpointConnection)})
 	result = append(result, &registration.KnownType{Obj: new(dbforpostgresql_v20250801s.FlexibleServersMigration)}, &registration.KnownType{Obj: new(dbforpostgresql_v20250801s.FlexibleServersPrivateEndpointConnection)})
+	result = append(result, &registration.KnownType{Obj: new(dbforpostgresql_v20261001.FlexibleServersBackup)})
+	result = append(result, &registration.KnownType{Obj: new(dbforpostgresql_v20261001s.FlexibleServersBackup)})
 	result = append(
 		result,
 		&registration.KnownType{Obj: new(delegatednetwork_v20210315.Controller)},
@@ -11547,36 +11619,44 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(elasticsan_v20250901s.ElasticSansVolumegroupsVolume)})
 	result = append(
 		result,
+		&registration.KnownType{Obj: new(eventgrid_v20250215.DomainsPrivateEndpointConnection)},
 		&registration.KnownType{Obj: new(eventgrid_v20250215.NamespacesCaCertificate)},
 		&registration.KnownType{Obj: new(eventgrid_v20250215.NamespacesClient)},
 		&registration.KnownType{Obj: new(eventgrid_v20250215.NamespacesClientGroup)},
 		&registration.KnownType{Obj: new(eventgrid_v20250215.NamespacesPermissionBinding)},
+		&registration.KnownType{Obj: new(eventgrid_v20250215.NamespacesPrivateEndpointConnection)},
 		&registration.KnownType{Obj: new(eventgrid_v20250215.NamespacesTopicSpace)},
 		&registration.KnownType{Obj: new(eventgrid_v20250215.NamespacesTopicsEventSubscription)},
 		&registration.KnownType{Obj: new(eventgrid_v20250215.PartnerConfiguration)},
 		&registration.KnownType{Obj: new(eventgrid_v20250215.PartnerNamespace)},
 		&registration.KnownType{Obj: new(eventgrid_v20250215.PartnerNamespacesChannel)},
+		&registration.KnownType{Obj: new(eventgrid_v20250215.PartnerNamespacesPrivateEndpointConnection)},
 		&registration.KnownType{Obj: new(eventgrid_v20250215.PartnerRegistration)},
 		&registration.KnownType{Obj: new(eventgrid_v20250215.PartnerTopic)},
 		&registration.KnownType{Obj: new(eventgrid_v20250215.PartnerTopicsEventSubscription)},
 		&registration.KnownType{Obj: new(eventgrid_v20250215.SystemTopic)},
-		&registration.KnownType{Obj: new(eventgrid_v20250215.SystemTopicsEventSubscription)})
+		&registration.KnownType{Obj: new(eventgrid_v20250215.SystemTopicsEventSubscription)},
+		&registration.KnownType{Obj: new(eventgrid_v20250215.TopicsPrivateEndpointConnection)})
 	result = append(
 		result,
+		&registration.KnownType{Obj: new(eventgrid_v20250215s.DomainsPrivateEndpointConnection)},
 		&registration.KnownType{Obj: new(eventgrid_v20250215s.NamespacesCaCertificate)},
 		&registration.KnownType{Obj: new(eventgrid_v20250215s.NamespacesClient)},
 		&registration.KnownType{Obj: new(eventgrid_v20250215s.NamespacesClientGroup)},
 		&registration.KnownType{Obj: new(eventgrid_v20250215s.NamespacesPermissionBinding)},
+		&registration.KnownType{Obj: new(eventgrid_v20250215s.NamespacesPrivateEndpointConnection)},
 		&registration.KnownType{Obj: new(eventgrid_v20250215s.NamespacesTopicSpace)},
 		&registration.KnownType{Obj: new(eventgrid_v20250215s.NamespacesTopicsEventSubscription)},
 		&registration.KnownType{Obj: new(eventgrid_v20250215s.PartnerConfiguration)},
 		&registration.KnownType{Obj: new(eventgrid_v20250215s.PartnerNamespace)},
 		&registration.KnownType{Obj: new(eventgrid_v20250215s.PartnerNamespacesChannel)},
+		&registration.KnownType{Obj: new(eventgrid_v20250215s.PartnerNamespacesPrivateEndpointConnection)},
 		&registration.KnownType{Obj: new(eventgrid_v20250215s.PartnerRegistration)},
 		&registration.KnownType{Obj: new(eventgrid_v20250215s.PartnerTopic)},
 		&registration.KnownType{Obj: new(eventgrid_v20250215s.PartnerTopicsEventSubscription)},
 		&registration.KnownType{Obj: new(eventgrid_v20250215s.SystemTopic)},
-		&registration.KnownType{Obj: new(eventgrid_v20250215s.SystemTopicsEventSubscription)})
+		&registration.KnownType{Obj: new(eventgrid_v20250215s.SystemTopicsEventSubscription)},
+		&registration.KnownType{Obj: new(eventgrid_v20250215s.TopicsPrivateEndpointConnection)})
 	result = append(
 		result,
 		&registration.KnownType{Obj: new(eventhub_v20260101.Cluster)},
@@ -11914,6 +11994,7 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(machinelearningservices_v20260901.WorkspacesFeaturestoreEntitiesVersion)},
 		&registration.KnownType{Obj: new(machinelearningservices_v20260901.WorkspacesFeaturestoreEntity)},
 		&registration.KnownType{Obj: new(machinelearningservices_v20260901.WorkspacesJob)},
+		&registration.KnownType{Obj: new(machinelearningservices_v20260901.WorkspacesMarketplaceSubscription)},
 		&registration.KnownType{Obj: new(machinelearningservices_v20260901.WorkspacesModel)},
 		&registration.KnownType{Obj: new(machinelearningservices_v20260901.WorkspacesModelsVersion)},
 		&registration.KnownType{Obj: new(machinelearningservices_v20260901.WorkspacesOnlineEndpoint)},
@@ -11951,6 +12032,7 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(machinelearningservices_v20260901s.WorkspacesFeaturestoreEntitiesVersion)},
 		&registration.KnownType{Obj: new(machinelearningservices_v20260901s.WorkspacesFeaturestoreEntity)},
 		&registration.KnownType{Obj: new(machinelearningservices_v20260901s.WorkspacesJob)},
+		&registration.KnownType{Obj: new(machinelearningservices_v20260901s.WorkspacesMarketplaceSubscription)},
 		&registration.KnownType{Obj: new(machinelearningservices_v20260901s.WorkspacesModel)},
 		&registration.KnownType{Obj: new(machinelearningservices_v20260901s.WorkspacesModelsVersion)},
 		&registration.KnownType{Obj: new(machinelearningservices_v20260901s.WorkspacesOnlineEndpoint)},
@@ -12653,6 +12735,8 @@ func getKnownTypes() []*registration.KnownType {
 	result = append(result, &registration.KnownType{Obj: new(resources_v20220201s.TemplateSpec)}, &registration.KnownType{Obj: new(resources_v20220201s.TemplateSpecsVersion)})
 	result = append(result, &registration.KnownType{Obj: new(resources_v20230801.DeploymentScript)})
 	result = append(result, &registration.KnownType{Obj: new(resources_v20230801s.DeploymentScript)})
+	result = append(result, &registration.KnownType{Obj: new(resources_v20240801.DataBoundary)})
+	result = append(result, &registration.KnownType{Obj: new(resources_v20240801s.DataBoundary)})
 	result = append(result, &registration.KnownType{Obj: new(resources_v20250401.TagSet)}, &registration.KnownType{Obj: new(resources_v20250401.TemplateDeployment)})
 	result = append(result, &registration.KnownType{Obj: new(resources_v20250401s.TagSet)}, &registration.KnownType{Obj: new(resources_v20250401s.TemplateDeployment)})
 	result = append(result, &registration.KnownType{Obj: new(resources_v20250701.DeploymentStack)})
@@ -12859,6 +12943,8 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(securityinsights_v20251001ps.WorkspaceManagerConfiguration)},
 		&registration.KnownType{Obj: new(securityinsights_v20251001ps.WorkspaceManagerGroup)},
 		&registration.KnownType{Obj: new(securityinsights_v20251001ps.WorkspaceManagerMember)})
+	result = append(result, &registration.KnownType{Obj: new(serialconsole_v20240701.SerialPort)})
+	result = append(result, &registration.KnownType{Obj: new(serialconsole_v20240701s.SerialPort)})
 	result = append(
 		result,
 		&registration.KnownType{Obj: new(servicebus_v20260101.NamespacesDisasterRecoveryConfig)},
@@ -13462,6 +13548,8 @@ func createScheme() *runtime.Scheme {
 	_ = cache_v20241101s.AddToScheme(scheme)
 	_ = cache_v20250401.AddToScheme(scheme)
 	_ = cache_v20250401s.AddToScheme(scheme)
+	_ = cache_v20260901.AddToScheme(scheme)
+	_ = cache_v20260901s.AddToScheme(scheme)
 	_ = cdn_v20261001.AddToScheme(scheme)
 	_ = cdn_v20261001s.AddToScheme(scheme)
 	_ = certificateregistration_v20241101.AddToScheme(scheme)
@@ -13486,6 +13574,8 @@ func createScheme() *runtime.Scheme {
 	_ = commvault_v20260930s.AddToScheme(scheme)
 	_ = compute_v20220301.AddToScheme(scheme)
 	_ = compute_v20220301s.AddToScheme(scheme)
+	_ = compute_v20241104.AddToScheme(scheme)
+	_ = compute_v20241104s.AddToScheme(scheme)
 	_ = compute_v20250401.AddToScheme(scheme)
 	_ = compute_v20250401s.AddToScheme(scheme)
 	_ = compute_v20260302.AddToScheme(scheme)
@@ -13548,6 +13638,8 @@ func createScheme() *runtime.Scheme {
 	_ = dbforpostgresql_v20221108s.AddToScheme(scheme)
 	_ = dbforpostgresql_v20250801.AddToScheme(scheme)
 	_ = dbforpostgresql_v20250801s.AddToScheme(scheme)
+	_ = dbforpostgresql_v20261001.AddToScheme(scheme)
+	_ = dbforpostgresql_v20261001s.AddToScheme(scheme)
 	_ = delegatednetwork_v20210315.AddToScheme(scheme)
 	_ = delegatednetwork_v20210315s.AddToScheme(scheme)
 	_ = dell_v20250321.AddToScheme(scheme)
@@ -13784,6 +13876,8 @@ func createScheme() *runtime.Scheme {
 	_ = resources_v20220201s.AddToScheme(scheme)
 	_ = resources_v20230801.AddToScheme(scheme)
 	_ = resources_v20230801s.AddToScheme(scheme)
+	_ = resources_v20240801.AddToScheme(scheme)
+	_ = resources_v20240801s.AddToScheme(scheme)
 	_ = resources_v20250401.AddToScheme(scheme)
 	_ = resources_v20250401s.AddToScheme(scheme)
 	_ = resources_v20250701.AddToScheme(scheme)
@@ -13848,6 +13942,8 @@ func createScheme() *runtime.Scheme {
 	_ = securityinsights_v20250901s.AddToScheme(scheme)
 	_ = securityinsights_v20251001p.AddToScheme(scheme)
 	_ = securityinsights_v20251001ps.AddToScheme(scheme)
+	_ = serialconsole_v20240701.AddToScheme(scheme)
+	_ = serialconsole_v20240701s.AddToScheme(scheme)
 	_ = servicebus_v20260101.AddToScheme(scheme)
 	_ = servicebus_v20260101s.AddToScheme(scheme)
 	_ = servicefabric_v20210601.AddToScheme(scheme)
@@ -14203,6 +14299,7 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &botservice_customizations.BotServicesChannelExtension{})
 	result = append(result, &botservice_customizations.BotServicesConnectionExtension{})
 	result = append(result, &botservice_customizations.BotServicesPrivateEndpointConnectionExtension{})
+	result = append(result, &cache_customizations.RedisEnterpriseMigrationExtension{})
 	result = append(result, &cache_customizations.RedisEnterprisePrivateEndpointConnectionExtension{})
 	result = append(result, &cache_customizations.RedisPrivateEndpointConnectionExtension{})
 	result = append(result, &cdn_customizations.CdnWebApplicationFirewallPolicyExtension{})
@@ -14263,6 +14360,7 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &commvault_customizations.CloudAccountsProtectionGroupExtension{})
 	result = append(result, &commvault_customizations.CloudAccountsRoleMappingExtension{})
 	result = append(result, &commvault_customizations.CloudAccountsStorageExtension{})
+	result = append(result, &compute_customizations.CloudServiceExtension{})
 	result = append(result, &compute_customizations.DiskAccessesPrivateEndpointConnectionExtension{})
 	result = append(result, &compute_customizations.GalleriesApplicationExtension{})
 	result = append(result, &compute_customizations.GalleriesApplicationsVersionExtension{})
@@ -14452,7 +14550,10 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &datashare_customizations.AccountsSharesInvitationExtension{})
 	result = append(result, &datashare_customizations.AccountsSharesSynchronizationSettingExtension{})
 	result = append(result, &dbformysql_customizations.FlexibleServersAdvancedThreatProtectionSettingExtension{})
+	result = append(result, &dbformysql_customizations.FlexibleServersBackupExtension{})
+	result = append(result, &dbformysql_customizations.FlexibleServersBackupsV2Extension{})
 	result = append(result, &dbformysql_customizations.FlexibleServersPrivateEndpointConnectionExtension{})
+	result = append(result, &dbforpostgresql_customizations.FlexibleServersBackupExtension{})
 	result = append(result, &dbforpostgresql_customizations.FlexibleServersMigrationExtension{})
 	result = append(result, &dbforpostgresql_customizations.FlexibleServersPrivateEndpointConnectionExtension{})
 	result = append(result, &dbforpostgresql_customizations.ServerGroupsv2CoordinatorConfigurationExtension{})
@@ -14623,20 +14724,24 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &elasticsan_customizations.ElasticSansVolumegroupExtension{})
 	result = append(result, &elasticsan_customizations.ElasticSansVolumegroupsSnapshotExtension{})
 	result = append(result, &elasticsan_customizations.ElasticSansVolumegroupsVolumeExtension{})
+	result = append(result, &eventgrid_customizations.DomainsPrivateEndpointConnectionExtension{})
 	result = append(result, &eventgrid_customizations.NamespacesCaCertificateExtension{})
 	result = append(result, &eventgrid_customizations.NamespacesClientExtension{})
 	result = append(result, &eventgrid_customizations.NamespacesClientGroupExtension{})
 	result = append(result, &eventgrid_customizations.NamespacesPermissionBindingExtension{})
+	result = append(result, &eventgrid_customizations.NamespacesPrivateEndpointConnectionExtension{})
 	result = append(result, &eventgrid_customizations.NamespacesTopicSpaceExtension{})
 	result = append(result, &eventgrid_customizations.NamespacesTopicsEventSubscriptionExtension{})
 	result = append(result, &eventgrid_customizations.PartnerConfigurationExtension{})
 	result = append(result, &eventgrid_customizations.PartnerNamespaceExtension{})
 	result = append(result, &eventgrid_customizations.PartnerNamespacesChannelExtension{})
+	result = append(result, &eventgrid_customizations.PartnerNamespacesPrivateEndpointConnectionExtension{})
 	result = append(result, &eventgrid_customizations.PartnerRegistrationExtension{})
 	result = append(result, &eventgrid_customizations.PartnerTopicExtension{})
 	result = append(result, &eventgrid_customizations.PartnerTopicsEventSubscriptionExtension{})
 	result = append(result, &eventgrid_customizations.SystemTopicExtension{})
 	result = append(result, &eventgrid_customizations.SystemTopicsEventSubscriptionExtension{})
+	result = append(result, &eventgrid_customizations.TopicsPrivateEndpointConnectionExtension{})
 	result = append(result, &eventhub_customizations.ClusterExtension{})
 	result = append(result, &eventhub_customizations.NamespacesApplicationGroupExtension{})
 	result = append(result, &eventhub_customizations.NamespacesDisasterRecoveryConfigExtension{})
@@ -14791,6 +14896,7 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &machinelearningservices_customizations.WorkspacesFeaturestoreEntitiesVersionExtension{})
 	result = append(result, &machinelearningservices_customizations.WorkspacesFeaturestoreEntityExtension{})
 	result = append(result, &machinelearningservices_customizations.WorkspacesJobExtension{})
+	result = append(result, &machinelearningservices_customizations.WorkspacesMarketplaceSubscriptionExtension{})
 	result = append(result, &machinelearningservices_customizations.WorkspacesModelExtension{})
 	result = append(result, &machinelearningservices_customizations.WorkspacesModelsVersionExtension{})
 	result = append(result, &machinelearningservices_customizations.WorkspacesOnlineEndpointExtension{})
@@ -15109,6 +15215,7 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &relay_customizations.NamespacesWcfRelaysAuthorizationRuleExtension{})
 	result = append(result, &resourceconnector_customizations.ApplianceExtension{})
 	result = append(result, &resourcegraph_customizations.QueryExtension{})
+	result = append(result, &resources_customizations.DataBoundaryExtension{})
 	result = append(result, &resources_customizations.DeploymentScriptExtension{})
 	result = append(result, &resources_customizations.DeploymentStackExtension{})
 	result = append(result, &resources_customizations.TagSetExtension{})
@@ -15209,6 +15316,7 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &securityinsights_customizations.WorkspaceManagerConfigurationExtension{})
 	result = append(result, &securityinsights_customizations.WorkspaceManagerGroupExtension{})
 	result = append(result, &securityinsights_customizations.WorkspaceManagerMemberExtension{})
+	result = append(result, &serialconsole_customizations.SerialPortExtension{})
 	result = append(result, &servicebus_customizations.NamespacesDisasterRecoveryConfigExtension{})
 	result = append(result, &servicebus_customizations.NamespacesMigrationConfigurationExtension{})
 	result = append(result, &servicebus_customizations.NamespacesNetworkRuleSetExtension{})
@@ -19251,6 +19359,76 @@ func indexCommunityCommunityTrainingClientSecret(rawObj client.Object) []string 
 		return nil
 	}
 	return obj.Spec.IdentityConfiguration.ClientSecret.Index()
+}
+
+// indexComputeCloudServiceConfiguration an index function for compute_v20241104.CloudService .spec.properties.configuration
+func indexComputeCloudServiceConfiguration(rawObj client.Object) []string {
+	obj, ok := rawObj.(*compute_v20241104.CloudService)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.Configuration == nil {
+		return nil
+	}
+	return obj.Spec.Properties.Configuration.Index()
+}
+
+// indexComputeCloudServiceConfigurationUrl an index function for compute_v20241104.CloudService .spec.properties.configurationUrl
+func indexComputeCloudServiceConfigurationUrl(rawObj client.Object) []string {
+	obj, ok := rawObj.(*compute_v20241104.CloudService)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.ConfigurationUrl == nil {
+		return nil
+	}
+	return obj.Spec.Properties.ConfigurationUrl.Index()
+}
+
+// indexComputeCloudServicePackageUrl an index function for compute_v20241104.CloudService .spec.properties.packageUrl
+func indexComputeCloudServicePackageUrl(rawObj client.Object) []string {
+	obj, ok := rawObj.(*compute_v20241104.CloudService)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.PackageUrl == nil {
+		return nil
+	}
+	return obj.Spec.Properties.PackageUrl.Index()
+}
+
+// indexComputeCloudServiceProtectedSettings an index function for compute_v20241104.CloudService .spec.properties.extensionProfile.extensions.properties.protectedSettings
+func indexComputeCloudServiceProtectedSettings(rawObj client.Object) []string {
+	obj, ok := rawObj.(*compute_v20241104.CloudService)
+	if !ok {
+		return nil
+	}
+	var result []string
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.ExtensionProfile == nil {
+		return nil
+	}
+	for _, extensionItem := range obj.Spec.Properties.ExtensionProfile.Extensions {
+		if extensionItem.Properties == nil {
+			continue
+		}
+		if extensionItem.Properties.ProtectedSettings == nil {
+			continue
+		}
+		result = append(result, extensionItem.Properties.ProtectedSettings.Index()...)
+	}
+	return result
 }
 
 // indexComputeVirtualMachineAdminPassword an index function for compute_v20250401.VirtualMachine .spec.osProfile.adminPassword

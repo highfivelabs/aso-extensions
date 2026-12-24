@@ -173,6 +173,7 @@ rules:
   - security.azure.hfl.dev
   - securityandcompliance.azure.hfl.dev
   - securityinsights.azure.hfl.dev
+  - serialconsole.azure.hfl.dev
   - servicebus.azure.hfl.dev
   - servicefabric.azure.hfl.dev
   - servicefabricmanagedclusters.azure.hfl.dev
@@ -368,6 +369,7 @@ rules:
   - security.azure.hfl.dev
   - securityandcompliance.azure.hfl.dev
   - securityinsights.azure.hfl.dev
+  - serialconsole.azure.hfl.dev
   - servicebus.azure.hfl.dev
   - servicefabric.azure.hfl.dev
   - servicefabricmanagedclusters.azure.hfl.dev

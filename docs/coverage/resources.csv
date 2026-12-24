@@ -551,7 +551,7 @@ Microsoft.Cache,Microsoft.Cache/redis/privateEndpointConnections,4,,0,cache.azur
 Microsoft.Cache,Microsoft.Cache/redisEnterprise,17,cache.azure.com/RedisEnterprise,13,,0,4,false,spec_api=2026-09-01; official_api=2025-07-01; official-api-differs-from-spec,17,13,0,4
 Microsoft.Cache,Microsoft.Cache/redisEnterprise/databases,15,cache.azure.com/RedisEnterpriseDatabase,14,,0,1,false,spec_api=2026-09-01; official_api=2025-07-01; official-api-differs-from-spec,15,14,0,1
 Microsoft.Cache,Microsoft.Cache/redisEnterprise/databases/accessPolicyAssignments,2,cache.azure.com/RedisEnterpriseDatabaseAccessPolicyAssignment,2,,0,0,false,spec_api=2026-09-01; official_api=2025-07-01; official-api-differs-from-spec,2,2,0,0
-Microsoft.Cache,Microsoft.Cache/redisEnterprise/migrations,5,,0,,0,5,false,spec_api=2026-09-01,5,0,0,5
+Microsoft.Cache,Microsoft.Cache/redisEnterprise/migrations,5,,0,cache.azure.hfl.dev/RedisEnterpriseMigration,5,0,false,spec_api=2026-09-01; ours_api=2026-09-01,5,0,5,0
 Microsoft.Cache,Microsoft.Cache/redisEnterprise/privateEndpointConnections,4,,0,cache.azure.hfl.dev/RedisEnterprisePrivateEndpointConnection,3,1,false,spec_api=2026-09-01; ours_api=2025-04-01; ours-api-differs-from-spec,4,0,3,1
 Microsoft.Capacity,Microsoft.Capacity/reservationOrders,18,,0,,0,18,false,spec_api=2022-11-01,18,0,0,18
 Microsoft.Capacity,Microsoft.Capacity/resourceProviders/locations/serviceLimits,5,,0,,0,5,false,spec_api=2020-10-25,5,0,0,5
@@ -624,7 +624,7 @@ Microsoft.Community,Microsoft.Community/communityTrainings,22,,0,community.azure
 Microsoft.Compute,Microsoft.Compute/availabilitySets,14,compute.azure.com/AvailabilitySet,11,,0,3,false,spec_api=2026-04-01; official_api=2024-11-01; official-api-differs-from-spec,14,11,2,1
 Microsoft.Compute,Microsoft.Compute/capacityReservationGroups,5,compute.azure.com/CapacityReservationGroup,5,,0,0,false,spec_api=2026-04-01; official_api=2025-04-01; official-api-differs-from-spec,5,5,0,0
 Microsoft.Compute,Microsoft.Compute/capacityReservationGroups/capacityReservations,9,compute.azure.com/CapacityReservation,8,,0,1,false,spec_api=2026-04-01; official_api=2025-04-01; official-api-differs-from-spec,9,8,0,1
-Microsoft.Compute,Microsoft.Compute/cloudServices,35,,0,,0,35,false,spec_api=2024-11-04,35,0,0,35
+Microsoft.Compute,Microsoft.Compute/cloudServices,35,,0,compute.azure.hfl.dev/CloudService,35,0,false,spec_api=2024-11-04; ours_api=2024-11-04,35,0,35,0
 Microsoft.Compute,Microsoft.Compute/cloudServices/updateDomains,0,,0,,0,0,false,spec_api=2024-11-04,0,0,0,0
 Microsoft.Compute,Microsoft.Compute/diskAccesses,5,compute.azure.com/DiskAccess,4,,0,1,false,spec_api=2026-03-02; official_api=2024-03-02; official-api-differs-from-spec,5,4,0,1
 Microsoft.Compute,Microsoft.Compute/diskAccesses/privateEndpointConnections,3,,0,compute.azure.hfl.dev/DiskAccessesPrivateEndpointConnection,3,0,false,spec_api=2026-03-02; ours_api=2026-03-02,3,0,3,0
@@ -862,8 +862,8 @@ Microsoft.DBforMariaDB,Microsoft.DBforMariaDB/servers/virtualNetworkRules,2,,0,,
 Microsoft.DBforMySQL,Microsoft.DBforMySQL/flexibleServers,44,dbformysql.azure.com/FlexibleServer,44,,0,0,false,spec_api=2024-12-30; official_api=2024-12-30,44,44,0,0
 Microsoft.DBforMySQL,Microsoft.DBforMySQL/flexibleServers/administrators,5,dbformysql.azure.com/FlexibleServersAdministrator,5,,0,0,false,spec_api=2024-12-30; official_api=2024-12-30,5,5,0,0
 Microsoft.DBforMySQL,Microsoft.DBforMySQL/flexibleServers/advancedThreatProtectionSettings,1,,0,dbformysql.azure.hfl.dev/FlexibleServersAdvancedThreatProtectionSetting,1,0,false,spec_api=2024-12-30; ours_api=2024-12-30,1,0,1,0
-Microsoft.DBforMySQL,Microsoft.DBforMySQL/flexibleServers/backups,0,,0,,0,0,false,spec_api=2024-12-30,0,0,0,0
-Microsoft.DBforMySQL,Microsoft.DBforMySQL/flexibleServers/backupsV2,4,,0,,0,4,false,spec_api=2024-12-30,4,0,0,4
+Microsoft.DBforMySQL,Microsoft.DBforMySQL/flexibleServers/backups,0,,0,dbformysql.azure.hfl.dev/FlexibleServersBackup,0,0,false,spec_api=2024-12-30; ours_api=2024-12-30,0,0,0,0
+Microsoft.DBforMySQL,Microsoft.DBforMySQL/flexibleServers/backupsV2,4,,0,dbformysql.azure.hfl.dev/FlexibleServersBackupsV2,3,1,false,spec_api=2024-12-30; ours_api=2024-12-30,4,0,3,1
 Microsoft.DBforMySQL,Microsoft.DBforMySQL/flexibleServers/configurations,3,dbformysql.azure.com/FlexibleServersConfiguration,3,,0,0,false,spec_api=2024-12-30; official_api=2024-12-30,3,3,0,0
 Microsoft.DBforMySQL,Microsoft.DBforMySQL/flexibleServers/databases,2,dbformysql.azure.com/FlexibleServersDatabase,2,,0,0,false,spec_api=2024-12-30; official_api=2024-12-30,2,2,0,0
 Microsoft.DBforMySQL,Microsoft.DBforMySQL/flexibleServers/firewallRules,2,dbformysql.azure.com/FlexibleServersFirewallRule,2,,0,0,false,spec_api=2024-12-30; official_api=2024-12-30,2,2,0,0
@@ -880,7 +880,7 @@ Microsoft.DBforMySQL,Microsoft.DBforMySQL/servers/virtualNetworkRules,2,,0,,0,2,
 Microsoft.DBforPostgreSQL,Microsoft.DBforPostgreSQL/flexibleServers,52,dbforpostgresql.azure.com/FlexibleServer,44,,0,8,false,spec_api=2026-10-01; official_api=2025-08-01; official-api-differs-from-spec,52,44,0,8
 Microsoft.DBforPostgreSQL,Microsoft.DBforPostgreSQL/flexibleServers/administrators,3,dbforpostgresql.azure.com/FlexibleServersAdministrator,3,,0,0,false,spec_api=2026-10-01; official_api=2025-08-01; official-api-differs-from-spec,3,3,0,0
 Microsoft.DBforPostgreSQL,Microsoft.DBforPostgreSQL/flexibleServers/advancedThreatProtectionSettings,1,dbforpostgresql.azure.com/FlexibleServersAdvancedThreatProtectionSettings,1,,0,0,false,spec_api=2026-10-01; official_api=2025-08-01; official-api-differs-from-spec,1,1,0,0
-Microsoft.DBforPostgreSQL,Microsoft.DBforPostgreSQL/flexibleServers/backups,0,dbforpostgresql.azure.com/FlexibleServersBackup,0,,0,0,false,spec_api=2026-10-01; official_api=2025-08-01; official-api-differs-from-spec,0,0,0,0
+Microsoft.DBforPostgreSQL,Microsoft.DBforPostgreSQL/flexibleServers/backups,0,dbforpostgresql.azure.com/FlexibleServersBackup,0,dbforpostgresql.azure.hfl.dev/FlexibleServersBackup,0,0,false,spec_api=2026-10-01; official_api=2025-08-01; official-api-differs-from-spec; ours_api=2026-10-01,0,0,0,0
 Microsoft.DBforPostgreSQL,Microsoft.DBforPostgreSQL/flexibleServers/configurations,2,dbforpostgresql.azure.com/FlexibleServersConfiguration,2,,0,0,false,spec_api=2026-10-01; official_api=2025-08-01; official-api-differs-from-spec,2,2,0,0
 Microsoft.DBforPostgreSQL,Microsoft.DBforPostgreSQL/flexibleServers/databases,2,dbforpostgresql.azure.com/FlexibleServersDatabase,2,,0,0,false,spec_api=2026-10-01; official_api=2025-08-01; official-api-differs-from-spec,2,2,0,0
 Microsoft.DBforPostgreSQL,Microsoft.DBforPostgreSQL/flexibleServers/firewallRules,2,dbforpostgresql.azure.com/FlexibleServersFirewallRule,2,,0,0,false,spec_api=2026-10-01; official_api=2025-08-01; official-api-differs-from-spec,2,2,0,0
@@ -1099,7 +1099,7 @@ Microsoft.EngagementFabric,Microsoft.EngagementFabric/Accounts/Channels,3,,0,,0,
 Microsoft.EnterpriseKnowledgeGraph,Microsoft.EnterpriseKnowledgeGraph/services,6,,0,,0,6,false,spec_api=2018-12-03; spec-preview-only,6,0,0,6
 Microsoft.EventGrid,Microsoft.EventGrid/domains,31,eventgrid.azure.com/Domain,27,,0,4,false,spec_api=2025-02-15; official_api=2025-02-15,31,27,0,4
 Microsoft.EventGrid,Microsoft.EventGrid/domains/eventSubscriptions,38,,0,,0,38,false,spec_api=2025-02-15,31,31,0,0
-Microsoft.EventGrid,Microsoft.EventGrid/domains/privateEndpointConnections,6,,0,,0,6,false,spec_api=2025-02-15,6,0,0,6
+Microsoft.EventGrid,Microsoft.EventGrid/domains/privateEndpointConnections,6,,0,eventgrid.azure.hfl.dev/DomainsPrivateEndpointConnection,5,1,false,spec_api=2025-02-15; ours_api=2025-02-15,6,0,5,1
 Microsoft.EventGrid,Microsoft.EventGrid/domains/topics,0,eventgrid.azure.com/DomainsTopic,0,,0,0,false,spec_api=2025-02-15; official_api=2025-02-15,0,0,0,0
 Microsoft.EventGrid,Microsoft.EventGrid/domains/topics/eventSubscriptions,38,,0,,0,38,false,spec_api=2025-02-15,0,0,0,0
 Microsoft.EventGrid,Microsoft.EventGrid/eventSubscriptions,38,eventgrid.azure.com/EventSubscription,38,,0,0,false,spec_api=2025-02-15; official_api=2025-02-15,0,0,0,0
@@ -1108,14 +1108,14 @@ Microsoft.EventGrid,Microsoft.EventGrid/namespaces/caCertificates,2,,0,eventgrid
 Microsoft.EventGrid,Microsoft.EventGrid/namespaces/clientGroups,2,,0,eventgrid.azure.hfl.dev/NamespacesClientGroup,2,0,false,spec_api=2025-02-15; ours_api=2025-02-15,2,0,2,0
 Microsoft.EventGrid,Microsoft.EventGrid/namespaces/clients,6,,0,eventgrid.azure.hfl.dev/NamespacesClient,6,0,false,spec_api=2025-02-15; ours_api=2025-02-15,6,0,6,0
 Microsoft.EventGrid,Microsoft.EventGrid/namespaces/permissionBindings,4,,0,eventgrid.azure.hfl.dev/NamespacesPermissionBinding,4,0,false,spec_api=2025-02-15; ours_api=2025-02-15,4,0,4,0
-Microsoft.EventGrid,Microsoft.EventGrid/namespaces/privateEndpointConnections,6,,0,,0,6,false,spec_api=2025-02-15,0,0,0,0
+Microsoft.EventGrid,Microsoft.EventGrid/namespaces/privateEndpointConnections,6,,0,eventgrid.azure.hfl.dev/NamespacesPrivateEndpointConnection,5,1,false,spec_api=2025-02-15; ours_api=2025-02-15,0,0,0,0
 Microsoft.EventGrid,Microsoft.EventGrid/namespaces/topics,3,eventgrid.azure.com/NamespaceTopic,3,,0,0,false,spec_api=2025-02-15; official_api=2025-02-15,3,3,0,0
 Microsoft.EventGrid,Microsoft.EventGrid/namespaces/topics/eventSubscriptions,39,,0,eventgrid.azure.hfl.dev/NamespacesTopicsEventSubscription,39,0,false,spec_api=2025-02-15; ours_api=2025-02-15,13,0,13,0
 Microsoft.EventGrid,Microsoft.EventGrid/namespaces/topicSpaces,2,,0,eventgrid.azure.hfl.dev/NamespacesTopicSpace,2,0,false,spec_api=2025-02-15; ours_api=2025-02-15,2,0,2,0
 Microsoft.EventGrid,Microsoft.EventGrid/partnerConfigurations,7,,0,eventgrid.azure.hfl.dev/PartnerConfiguration,7,0,false,spec_api=2025-02-15; ours_api=2025-02-15,7,0,7,0
 Microsoft.EventGrid,Microsoft.EventGrid/partnerNamespaces,9,,0,eventgrid.azure.hfl.dev/PartnerNamespace,9,0,false,spec_api=2025-02-15; ours_api=2025-02-15,9,0,9,0
 Microsoft.EventGrid,Microsoft.EventGrid/partnerNamespaces/channels,14,,0,eventgrid.azure.hfl.dev/PartnerNamespacesChannel,14,0,false,spec_api=2025-02-15; ours_api=2025-02-15,9,0,9,0
-Microsoft.EventGrid,Microsoft.EventGrid/partnerNamespaces/privateEndpointConnections,6,,0,,0,6,false,spec_api=2025-02-15,0,0,0,0
+Microsoft.EventGrid,Microsoft.EventGrid/partnerNamespaces/privateEndpointConnections,6,,0,eventgrid.azure.hfl.dev/PartnerNamespacesPrivateEndpointConnection,5,1,false,spec_api=2025-02-15; ours_api=2025-02-15,0,0,0,0
 Microsoft.EventGrid,Microsoft.EventGrid/partnerRegistrations,3,,0,eventgrid.azure.hfl.dev/PartnerRegistration,3,0,false,spec_api=2025-02-15; ours_api=2025-02-15,3,0,3,0
 Microsoft.EventGrid,Microsoft.EventGrid/partnerTopics,18,,0,eventgrid.azure.hfl.dev/PartnerTopic,14,4,false,spec_api=2025-02-15; ours_api=2025-02-15,8,0,8,0
 Microsoft.EventGrid,Microsoft.EventGrid/partnerTopics/eventSubscriptions,38,,0,eventgrid.azure.hfl.dev/PartnerTopicsEventSubscription,38,0,false,spec_api=2025-02-15; ours_api=2025-02-15,0,0,0,0
@@ -1123,7 +1123,7 @@ Microsoft.EventGrid,Microsoft.EventGrid/systemTopics,9,,0,eventgrid.azure.hfl.de
 Microsoft.EventGrid,Microsoft.EventGrid/systemTopics/eventSubscriptions,38,,0,eventgrid.azure.hfl.dev/SystemTopicsEventSubscription,38,0,false,spec_api=2025-02-15; ours_api=2025-02-15,0,0,0,0
 Microsoft.EventGrid,Microsoft.EventGrid/topics,29,eventgrid.azure.com/Topic,25,,0,4,false,spec_api=2025-02-15; official_api=2025-02-15,9,9,0,0
 Microsoft.EventGrid,Microsoft.EventGrid/topics/eventSubscriptions,38,,0,,0,38,false,spec_api=2025-02-15,0,0,0,0
-Microsoft.EventGrid,Microsoft.EventGrid/topics/privateEndpointConnections,6,,0,,0,6,false,spec_api=2025-02-15,0,0,0,0
+Microsoft.EventGrid,Microsoft.EventGrid/topics/privateEndpointConnections,6,,0,eventgrid.azure.hfl.dev/TopicsPrivateEndpointConnection,5,1,false,spec_api=2025-02-15; ours_api=2025-02-15,0,0,0,0
 Microsoft.EventHub,Microsoft.EventHub/clusters,7,,0,eventhub.azure.hfl.dev/Cluster,7,0,false,spec_api=2026-01-01; ours_api=2026-01-01,7,0,7,0
 Microsoft.EventHub,Microsoft.EventHub/namespaces,32,eventhub.azure.com/Namespace,22,,0,10,false,spec_api=2026-01-01; official_api=2024-01-01; official-api-differs-from-spec; embedded-child=Microsoft.EventHub/namespaces/privateEndpointConnections:4,28,22,0,6
 Microsoft.EventHub,Microsoft.EventHub/namespaces/applicationGroups,6,,0,eventhub.azure.hfl.dev/NamespacesApplicationGroup,6,0,false,spec_api=2026-01-01; ours_api=2026-01-01,6,0,6,0
@@ -1406,7 +1406,7 @@ Microsoft.MachineLearningServices,Microsoft.MachineLearningServices/workspaces/f
 Microsoft.MachineLearningServices,Microsoft.MachineLearningServices/workspaces/featurestoreEntities/versions,8,,0,machinelearningservices.azure.hfl.dev/WorkspacesFeaturestoreEntitiesVersion,8,0,false,spec_api=2026-09-01; ours_api=2026-09-01,8,0,8,0
 Microsoft.MachineLearningServices,Microsoft.MachineLearningServices/workspaces/jobs,230,,0,machinelearningservices.azure.hfl.dev/WorkspacesJob,1,229,false,spec_api=2026-09-01; ours_api=2026-09-01,214,0,3,211
 Microsoft.MachineLearningServices,Microsoft.MachineLearningServices/workspaces/labelingJobs,19,,0,,0,19,false,spec_api=2020-09-01-preview; spec-preview-only,19,0,0,19
-Microsoft.MachineLearningServices,Microsoft.MachineLearningServices/workspaces/marketplaceSubscriptions,1,,0,,0,1,false,spec_api=2026-09-01,1,0,0,1
+Microsoft.MachineLearningServices,Microsoft.MachineLearningServices/workspaces/marketplaceSubscriptions,1,,0,machinelearningservices.azure.hfl.dev/WorkspacesMarketplaceSubscription,1,0,false,spec_api=2026-09-01; ours_api=2026-09-01,1,0,1,0
 Microsoft.MachineLearningServices,Microsoft.MachineLearningServices/workspaces/models,4,,0,machinelearningservices.azure.hfl.dev/WorkspacesModel,4,0,false,spec_api=2026-09-01; ours_api=2026-09-01,0,0,0,0
 Microsoft.MachineLearningServices,Microsoft.MachineLearningServices/workspaces/models/versions,12,,0,machinelearningservices.azure.hfl.dev/WorkspacesModelsVersion,12,0,false,spec_api=2026-09-01; ours_api=2026-09-01,0,0,0,0
 Microsoft.MachineLearningServices,Microsoft.MachineLearningServices/workspaces/onlineEndpoints,19,,0,machinelearningservices.azure.hfl.dev/WorkspacesOnlineEndpoint,19,0,false,spec_api=2026-09-01; ours_api=2026-09-01,14,0,14,0
@@ -1882,7 +1882,7 @@ Microsoft.ResourceGraph,Microsoft.ResourceGraph/offerings/ontologies/locations/a
 Microsoft.ResourceGraph,Microsoft.ResourceGraph/offerings/queryEndpoints,5,,0,,0,5,false,spec_api=2026-05-01-preview; spec-preview-only,5,0,0,5
 Microsoft.ResourceGraph,Microsoft.ResourceGraph/offerings/queryEndpoints/locations/activation,1,,0,,0,1,false,spec_api=2026-05-01-preview; spec-preview-only,1,0,0,1
 Microsoft.ResourceGraph,Microsoft.ResourceGraph/queries,5,,0,resourcegraph.azure.hfl.dev/Query,5,0,false,spec_api=2024-04-01; ours_api=2024-04-01,5,0,5,0
-Microsoft.Resources,Microsoft.Resources/dataBoundaries,1,,0,,0,1,false,spec_api=2024-08-01,1,0,0,1
+Microsoft.Resources,Microsoft.Resources/dataBoundaries,1,,0,resources.azure.hfl.dev/DataBoundary,1,0,false,spec_api=2024-08-01; ours_api=2024-08-01,1,0,1,0
 Microsoft.Resources,Microsoft.Resources/deployments,30,,0,resources.azure.hfl.dev/TemplateDeployment,30,0,false,spec_api=2026-06-01; ours_api=2025-04-01; ours-api-differs-from-spec,30,0,30,0
 Microsoft.Resources,Microsoft.Resources/deploymentScripts,22,,0,resources.azure.hfl.dev/DeploymentScript,0,22,false,spec_api=2023-08-01; ours_api=2023-08-01,22,0,0,22
 Microsoft.Resources,Microsoft.Resources/deploymentStacks,36,,0,resources.azure.hfl.dev/DeploymentStack,36,0,false,spec_api=2025-07-01; ours_api=2025-07-01,36,0,36,0
@@ -1995,7 +1995,7 @@ Microsoft.SecurityInsights,Microsoft.SecurityInsights/workspaceManagerAssignment
 Microsoft.SecurityInsights,Microsoft.SecurityInsights/workspaceManagerConfigurations,1,,0,securityinsights.azure.hfl.dev/WorkspaceManagerConfiguration,1,0,false,spec_api=2025-04-01-preview; spec-preview-only; ours_api=2025-10-01-preview; ours-api-differs-from-spec,1,0,1,0
 Microsoft.SecurityInsights,Microsoft.SecurityInsights/workspaceManagerGroups,3,,0,securityinsights.azure.hfl.dev/WorkspaceManagerGroup,3,0,false,spec_api=2025-04-01-preview; spec-preview-only; ours_api=2025-10-01-preview; ours-api-differs-from-spec,3,0,3,0
 Microsoft.SecurityInsights,Microsoft.SecurityInsights/workspaceManagerMembers,2,,0,securityinsights.azure.hfl.dev/WorkspaceManagerMember,2,0,false,spec_api=2025-04-01-preview; spec-preview-only; ours_api=2025-10-01-preview; ours-api-differs-from-spec,2,0,2,0
-Microsoft.SerialConsole,Microsoft.SerialConsole/serialPorts,2,,0,,0,2,false,spec_api=2024-07-01,2,0,0,2
+Microsoft.SerialConsole,Microsoft.SerialConsole/serialPorts,2,,0,serialconsole.azure.hfl.dev/SerialPort,1,1,false,spec_api=2024-07-01; ours_api=2024-07-01,2,0,1,1
 Microsoft.ServiceBus,Microsoft.ServiceBus/namespaces,28,servicebus.azure.com/Namespace,19,,0,9,false,spec_api=2026-01-01; official_api=2024-01-01; official-api-differs-from-spec; embedded-child=Microsoft.ServiceBus/namespaces/privateEndpointConnections:4,24,19,0,5
 Microsoft.ServiceBus,Microsoft.ServiceBus/namespaces/AuthorizationRules,1,servicebus.azure.com/NamespacesAuthorizationRule,1,,0,0,false,spec_api=2026-01-01; official_api=2024-01-01; official-api-differs-from-spec,1,1,0,0
 Microsoft.ServiceBus,Microsoft.ServiceBus/namespaces/disasterRecoveryConfigs,2,,0,servicebus.azure.hfl.dev/NamespacesDisasterRecoveryConfig,2,0,false,spec_api=2026-01-01; ours_api=2026-01-01,2,0,2,0

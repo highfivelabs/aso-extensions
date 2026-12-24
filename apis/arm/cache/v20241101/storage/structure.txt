@@ -52,3 +52,5 @@ augmentConversionForPrivateLinkServiceConnectionState: Interface
 
 augmentConversionForPrivateLinkServiceConnectionState_STATUS: Interface
 
+augmentConversionForSystemData_STATUS: Interface
+
