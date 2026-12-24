@@ -145,7 +145,7 @@ type conformanceFixture struct {
 	// so), so the change of tags is not checked.
 	keeps bool
 	// once: a PUT creates the resource and cannot update it, so a change
-	// of tags is refused and no reconcile sends a second PUT.
+	// of the spec is refused and no reconcile sends a second PUT.
 	once bool
 	// propertyTags: the kind's tags are in the resource's properties, not
 	// beside them (Dev Center's catalogs and schedules, Device
@@ -303,11 +303,19 @@ func conformance(t *testing.T, gvk schema.GroupVersionKind, meta genruntime.ARMM
 	}
 
 	if fix.once {
+		spec, _, err := unstructured.NestedMap(obj.Object, "spec")
+		if err != nil {
+			t.Fatal(err)
+		}
+		path, value := onceChange(specSchema, spec)
+		if len(path) == 0 {
+			t.Fatalf("%s: no field of the spec to change", gvk.Kind)
+		}
 		refused(t, change(t, obj, func(obj *unstructured.Unstructured) {
-			if err := unstructured.SetNestedField(obj.Object, map[string]any{"conformance": "2"}, "spec", "tags"); err != nil {
+			if err := unstructured.SetNestedField(obj.Object, value, append([]string{"spec"}, path...)...); err != nil {
 				t.Fatal(err)
 			}
-		}), "changed tags", "spec.tags cannot be changed")
+		}), "changed "+strings.Join(path, "."), "spec."+path[0]+" cannot be changed")
 		if err := change(t, obj, func(obj *unstructured.Unstructured) {
 			if err := unstructured.SetNestedField(obj.Object, map[string]any{}, "spec", "operatorSpec"); err != nil {
 				t.Fatal(err)
@@ -401,6 +409,56 @@ func hasTagMap(s apiextensionsv1.JSONSchemaProps) bool {
 	tags, ok := s.Properties["tags"]
 	return ok && tags.Type == "object" && tags.AdditionalProperties != nil &&
 		tags.AdditionalProperties.Schema != nil && tags.AdditionalProperties.Schema.Type == "string"
+}
+
+// onceChange is a change of the spec the schema accepts, so that only a
+// write-once rule refuses it: the tags, or else the first free string outside
+// the fields that have rules of their own (the owner, the name) or are not
+// Azure's (operatorSpec).
+func onceChange(s apiextensionsv1.JSONSchemaProps, spec map[string]any) ([]string, any) {
+	if hasTagMap(s) {
+		return []string{"tags"}, map[string]any{"conformance": "2"}
+	}
+	for _, name := range sortedNames(s.Properties) {
+		if name == "owner" || name == "azureName" || name == "operatorSpec" {
+			continue
+		}
+		if path := freeString(s.Properties[name], spec[name]); path != nil {
+			return append([]string{name}, path...), "conformance-changed"
+		}
+	}
+	return nil, nil
+}
+
+// freeString is the path below s of a string that takes any value, or nil.
+// value is what the object has at s. An object it lacks counts only when the
+// string alone makes a valid one.
+func freeString(s apiextensionsv1.JSONSchemaProps, value any) []string {
+	if s.Type == "string" {
+		if len(s.Enum) > 0 || s.Pattern != "" || s.Format != "" || s.MaxLength != nil {
+			return nil
+		}
+		return []string{}
+	}
+	set, _ := value.(map[string]any)
+	for _, name := range sortedNames(s.Properties) {
+		if set == nil && (len(s.Required) > 1 || len(s.Required) == 1 && s.Required[0] != name) {
+			continue
+		}
+		if path := freeString(s.Properties[name], set[name]); path != nil {
+			return append([]string{name}, path...)
+		}
+	}
+	return nil
+}
+
+func sortedNames(m map[string]apiextensionsv1.JSONSchemaProps) []string {
+	names := make([]string, 0, len(m))
+	for name := range m {
+		names = append(names, name)
+	}
+	sort.Strings(names)
+	return names
 }
 
 // testExists is whether test/e2e has a test function of that name.

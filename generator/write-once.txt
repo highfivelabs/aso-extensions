@@ -13,3 +13,6 @@ Microsoft.EdgeOrder/orderItems
 Microsoft.DataBox/jobs
 # A PostgreSQL migration starts when it is made, and another PUT could start it again (docs/plan.md f147).
 Microsoft.DBforPostgreSQL/flexibleServers/migrations
+# Making a reservation or a savings plan buys it, and another PUT could buy again (docs/plan.md f149).
+Microsoft.BillingBenefits/reservationOrderAliases
+Microsoft.BillingBenefits/savingsPlanOrderAliases

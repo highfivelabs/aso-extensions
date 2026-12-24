@@ -1149,6 +1149,9 @@ func init() {
 	f["edgeorder.azure.hfl.dev/OrderItem"] = conformanceFixture{once: true}
 	// A Data Box job is made by one PUT and updated by none (f140).
 	f["databox.azure.hfl.dev/Job"] = conformanceFixture{once: true}
+	// Making a reservation or a savings plan buys it (f149).
+	f["billingbenefits.azure.hfl.dev/ReservationOrderAlias"] = conformanceFixture{once: true}
+	f["billingbenefits.azure.hfl.dev/SavingsPlanOrderAlias"] = conformanceFixture{once: true}
 	// A PostgreSQL migration starts when it is made (f147).
 	f["dbforpostgresql.azure.hfl.dev/FlexibleServersMigration"] = conformanceFixture{once: true}
 	// Kinds whose ARM ID holds a name read from the spec, required for that

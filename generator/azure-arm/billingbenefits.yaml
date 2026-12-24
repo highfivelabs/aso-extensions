@@ -49,7 +49,8 @@ groupModelConfiguration:
       ManagedBy:
         $referenceType: simple # the resource that manages this one, in Azure's own words
     # A reservation and a savings plan (f149): creating the object buys one, for one
-    # or more years, and there is no DELETE: detach-on-delete.
+    # or more years. The PUT is sent once (generator/write-once.txt and a
+    # CreatedOnce extension). There is no DELETE: detach-on-delete.
     ReservationOrderAlias:
       $exportAs: ReservationOrderAlias
       $supportedFrom: v0.1.0
