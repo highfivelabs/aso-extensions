@@ -219,11 +219,6 @@ func (in *CloudConnection_Spec) DeepCopyInto(out *CloudConnection_Spec) {
 	}
 	if in.SharedKey != nil {
 		in, out := &in.SharedKey, &out.SharedKey
-		*out = new(string)
-		**out = **in
-	}
-	if in.SharedKeyFromSecret != nil {
-		in, out := &in.SharedKeyFromSecret, &out.SharedKeyFromSecret
 		*out = new(genruntime.SecretReference)
 		**out = **in
 	}

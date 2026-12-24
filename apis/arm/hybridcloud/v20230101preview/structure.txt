@@ -6,7 +6,7 @@ APIVersion: Enum (1 value)
 
 CloudConnection: Resource
 ├── Owner: resources/vv20191001.ResourceGroup
-├── Spec: Object (10 properties)
+├── Spec: Object (9 properties)
 │   ├── AzureName: Validated<string> (1 rule)
 │   │   └── Rule 0: Pattern: "^[a-z][A-Za-z0-9]*$"
 │   ├── CloudConnector: *Object (1 property)
@@ -17,8 +17,7 @@ CloudConnection: Resource
 │   │   └── SecretExpressions: *core.DestinationExpression[]
 │   ├── Owner: *genruntime.KnownResourceReference
 │   ├── RemoteResourceId: *string
-│   ├── SharedKey: *string
-│   ├── SharedKeyFromSecret: *genruntime.SecretReference
+│   ├── SharedKey: *genruntime.SecretReference
 │   ├── Tags: map[string]string
 │   └── VirtualHub: *Object (1 property)
 │       └── Reference: *genruntime.ResourceReference
