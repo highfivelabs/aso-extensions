@@ -1287,8 +1287,17 @@ func init() {
 	f["addons.azure.hfl.dev/SupportPlanType"] = conformanceFixture{spec: func(*conformanceContext) map[string]any {
 		return map[string]any{"azureName": "Standard", "operatorSpec": map[string]any{"providerName": "Canonical"}}
 	}}
-	for _, kind := range []string{"AndroidPolicy", "IosPolicy", "AndroidPoliciesApp", "AndroidPoliciesGroup", "IosPoliciesApp", "IosPoliciesGroup"} {
-		f["intune.azure.hfl.dev/"+kind] = inPath(map[string]any{"hostName": "fef.msua01.manage.microsoft.com"})
+	// Intune's policies are the tenant's, and so are their apps and groups.
+	const intuneHost = "fef.msua01.manage.microsoft.com"
+	for _, platform := range []string{"Android", "Ios"} {
+		policy := inPath(map[string]any{"hostName": intuneHost})
+		f["intune.azure.hfl.dev/"+platform+"Policy"] = policy
+		child := policy
+		child.owner = func(c *conformanceContext) string {
+			return c.add("/providers/Microsoft.Intune/locations/" + intuneHost + "/" + strings.ToLower(platform) + "Policies/protected")
+		}
+		f["intune.azure.hfl.dev/"+platform+"PoliciesApp"] = child
+		f["intune.azure.hfl.dev/"+platform+"PoliciesGroup"] = child
 	}
 	f["azurestack.azure.hfl.dev/LinkedSubscription"] = conformanceFixture{spec: func(*conformanceContext) map[string]any { return map[string]any{"location": "global"} }}
 	for k, v := range f {
