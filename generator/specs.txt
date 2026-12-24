@@ -89,3 +89,6 @@ specification/powerbidedicated
 specification/standbypool
 specification/storagediscovery
 specification/vi
+specification/storagemover
+specification/fileshares
+specification/storagecache

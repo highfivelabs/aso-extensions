@@ -1039,6 +1039,13 @@ func init() {
 			"endpointType": "EventHub", "authenticationType": "IdentityBased",
 			"endpointUri": "sb://events.servicebus.windows.net", "entityPath": "twins"}}}
 	}}
+	// A Storage Mover endpoint is one of seven kinds of source or target; this
+	// is a blob container (f108).
+	f["storagemover.azure.hfl.dev/StorageMoversEndpoint"] = conformanceFixture{spec: func(c *conformanceContext) map[string]any {
+		return map[string]any{"properties": map[string]any{"azureStorageBlobContainer": map[string]any{
+			"endpointType": "AzureStorageBlobContainer", "blobContainerName": "files",
+			"storageAccountResourceReference": armRef(c.add(c.in("Microsoft.Storage/storageAccounts/files")))}}}
+	}}
 	for k, v := range f {
 		conformanceFixtures[k] = v
 	}

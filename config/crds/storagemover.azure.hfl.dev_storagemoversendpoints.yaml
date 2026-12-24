@@ -1,0 +1,1113 @@
+---
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  annotations:
+    controller-gen.kubebuilder.io/version: v0.19.0
+  name: storagemoversendpoints.storagemover.azure.hfl.dev
+spec:
+  group: storagemover.azure.hfl.dev
+  names:
+    categories:
+    - azure
+    - storagemover
+    kind: StorageMoversEndpoint
+    listKind: StorageMoversEndpointList
+    plural: storagemoversendpoints
+    singular: storagemoversendpoint
+  scope: Namespaced
+  versions:
+  - additionalPrinterColumns:
+    - jsonPath: .status.conditions[?(@.type=='Ready')].status
+      name: Ready
+      type: string
+    - jsonPath: .status.conditions[?(@.type=='Ready')].severity
+      name: Severity
+      type: string
+    - jsonPath: .status.conditions[?(@.type=='Ready')].reason
+      name: Reason
+      type: string
+    - jsonPath: .status.conditions[?(@.type=='Ready')].message
+      name: Message
+      type: string
+    name: v20260501
+    schema:
+      openAPIV3Schema:
+        description: |-
+          Generator information:
+          - Generated from: /storagemover/resource-manager/Microsoft.StorageMover/StorageMover/stable/2026-05-01/storagemover.json
+          - ARM URI: /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.StorageMover/storageMovers/{storageMoverName}/endpoints/{endpointName}
+        properties:
+          apiVersion:
+            description: |-
+              APIVersion defines the versioned schema of this representation of an object.
+              Servers should convert recognized schemas to the latest internal value, and
+              may reject unrecognized values.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
+            type: string
+          kind:
+            description: |-
+              Kind is a string value representing the REST resource this object represents.
+              Servers may infer this from the endpoint the client submits requests to.
+              Cannot be updated.
+              In CamelCase.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
+            type: string
+          metadata:
+            type: object
+          spec:
+            properties:
+              azureName:
+                description: |-
+                  AzureName: The name of the resource in Azure. This is often the same as the name of the resource in Kubernetes but it
+                  doesn't have to be.
+                pattern: ^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$
+                type: string
+              identity:
+                description: 'Identity: The managed service identity of the resource.
+                  This property is only available on the latest version.'
+                properties:
+                  type:
+                    description: 'Type: Type of managed service identity (where both
+                      SystemAssigned and UserAssigned types are allowed).'
+                    enum:
+                    - None
+                    - SystemAssigned
+                    - SystemAssigned,UserAssigned
+                    - UserAssigned
+                    type: string
+                  userAssignedIdentities:
+                    items:
+                      description: Information about the user assigned identity for
+                        the resource
+                      properties:
+                        reference:
+                          description: ResourceReference represents a resource reference,
+                            either to a Kubernetes resource or directly to an Azure
+                            resource via ARMID
+                          properties:
+                            armId:
+                              description: |-
+                                ARMID is a string of the form /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}.
+                                The /resourcegroups/{resourceGroupName} bit is optional as some resources are scoped at the subscription level
+                                ARMID is mutually exclusive with Group, Kind, Namespace and Name.
+                              pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                              type: string
+                            group:
+                              description: Group is the Kubernetes group of the resource.
+                              type: string
+                            kind:
+                              description: Kind is the Kubernetes kind of the resource.
+                              type: string
+                            name:
+                              description: Name is the Kubernetes name of the resource.
+                              type: string
+                          type: object
+                      type: object
+                    type: array
+                required:
+                - type
+                type: object
+              operatorSpec:
+                description: |-
+                  OperatorSpec: The specification for configuring operator behavior. This field is interpreted by the operator and not
+                  passed directly to Azure
+                properties:
+                  configMapExpressions:
+                    description: 'ConfigMapExpressions: configures where to place
+                      operator written dynamic ConfigMaps (created with CEL expressions).'
+                    items:
+                      description: |-
+                        DestinationExpression is a CEL expression and a destination to store the result in. The destination may
+                        be a secret or a configmap. The value of the expression is stored at the specified location in
+                        the destination.
+                      properties:
+                        annotations:
+                          additionalProperties:
+                            type: string
+                          description: Annotations is an optional set of annotations
+                            to apply to the destination resource.
+                          type: object
+                        key:
+                          description: |-
+                            Key is the key in the ConfigMap or Secret being written to. If the CEL expression in Value returns a string
+                            this is required to identify what key to write to. If the CEL expression in Value returns a map[string]string
+                            Key must not be set, instead the keys written will be determined dynamically based on the keys of the resulting
+                            map[string]string.
+                          type: string
+                        labels:
+                          additionalProperties:
+                            type: string
+                          description: Labels is an optional set of labels to apply
+                            to the destination resource.
+                          type: object
+                        name:
+                          description: |-
+                            Name is the name of the Kubernetes configmap or secret to write to.
+                            The configmap or secret will be created in the same namespace as the resource.
+                          type: string
+                        value:
+                          description: |-
+                            Value is a CEL expression. The CEL expression may return a string or a map[string]string. For more information
+                            on CEL in ASO see https://azure.github.io/azure-service-operator/guide/expressions/
+                          type: string
+                      required:
+                      - name
+                      - value
+                      type: object
+                    type: array
+                  secretExpressions:
+                    description: 'SecretExpressions: configures where to place operator
+                      written dynamic secrets (created with CEL expressions).'
+                    items:
+                      description: |-
+                        DestinationExpression is a CEL expression and a destination to store the result in. The destination may
+                        be a secret or a configmap. The value of the expression is stored at the specified location in
+                        the destination.
+                      properties:
+                        annotations:
+                          additionalProperties:
+                            type: string
+                          description: Annotations is an optional set of annotations
+                            to apply to the destination resource.
+                          type: object
+                        key:
+                          description: |-
+                            Key is the key in the ConfigMap or Secret being written to. If the CEL expression in Value returns a string
+                            this is required to identify what key to write to. If the CEL expression in Value returns a map[string]string
+                            Key must not be set, instead the keys written will be determined dynamically based on the keys of the resulting
+                            map[string]string.
+                          type: string
+                        labels:
+                          additionalProperties:
+                            type: string
+                          description: Labels is an optional set of labels to apply
+                            to the destination resource.
+                          type: object
+                        name:
+                          description: |-
+                            Name is the name of the Kubernetes configmap or secret to write to.
+                            The configmap or secret will be created in the same namespace as the resource.
+                          type: string
+                        value:
+                          description: |-
+                            Value is a CEL expression. The CEL expression may return a string or a map[string]string. For more information
+                            on CEL in ASO see https://azure.github.io/azure-service-operator/guide/expressions/
+                          type: string
+                      required:
+                      - name
+                      - value
+                      type: object
+                    type: array
+                type: object
+              owner:
+                description: |-
+                  Owner: The owner of the resource. The owner controls where the resource goes when it is deployed. The owner also
+                  controls the resources lifecycle. When the owner is deleted the resource will also be deleted. Owner is expected to be a
+                  reference to a storagemover.azure.hfl.dev/StorageMover resource
+                properties:
+                  armId:
+                    pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                    type: string
+                  name:
+                    description: This is the name of the Kubernetes resource to reference.
+                    type: string
+                type: object
+                x-kubernetes-validations:
+                - message: set exactly one of name and armId
+                  rule: has(self.name) != has(self.armId)
+              properties:
+                description: 'Properties: The resource specific properties for the
+                  Storage Mover resource.'
+                properties:
+                  azureMultiCloudConnector:
+                    description: 'AzureMultiCloudConnector: Mutually exclusive with
+                      all other properties'
+                    properties:
+                      awsS3BucketReference:
+                        description: 'AwsS3BucketReference: The AWS S3 bucket ARM
+                          resource Id.'
+                        properties:
+                          armId:
+                            description: |-
+                              ARMID is a string of the form /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}.
+                              The /resourcegroups/{resourceGroupName} bit is optional as some resources are scoped at the subscription level
+                              ARMID is mutually exclusive with Group, Kind, Namespace and Name.
+                            pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                            type: string
+                          group:
+                            description: Group is the Kubernetes group of the resource.
+                            type: string
+                          kind:
+                            description: Kind is the Kubernetes kind of the resource.
+                            type: string
+                          name:
+                            description: Name is the Kubernetes name of the resource.
+                            type: string
+                        type: object
+                      description:
+                        description: 'Description: A description for the Endpoint.'
+                        type: string
+                      endpointKind:
+                        description: 'EndpointKind: The Endpoint resource kind source
+                          or target.'
+                        enum:
+                        - Source
+                        - Target
+                        type: string
+                      endpointType:
+                        description: 'EndpointType: The Endpoint resource type.'
+                        enum:
+                        - AzureMultiCloudConnector
+                        type: string
+                      multiCloudConnectorReference:
+                        description: 'MultiCloudConnectorReference: The Azure Resource
+                          ID of the MultiCloud Connector resource.'
+                        properties:
+                          armId:
+                            description: |-
+                              ARMID is a string of the form /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}.
+                              The /resourcegroups/{resourceGroupName} bit is optional as some resources are scoped at the subscription level
+                              ARMID is mutually exclusive with Group, Kind, Namespace and Name.
+                            pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                            type: string
+                          group:
+                            description: Group is the Kubernetes group of the resource.
+                            type: string
+                          kind:
+                            description: Kind is the Kubernetes kind of the resource.
+                            type: string
+                          name:
+                            description: Name is the Kubernetes name of the resource.
+                            type: string
+                        type: object
+                    required:
+                    - awsS3BucketReference
+                    - endpointType
+                    - multiCloudConnectorReference
+                    type: object
+                  azureStorageBlobContainer:
+                    description: 'AzureStorageBlobContainer: Mutually exclusive with
+                      all other properties'
+                    properties:
+                      allowedStorageAccountsReferences:
+                        description: |-
+                          AllowedStorageAccountsReferences: Full ARM resource IDs of partner-tenant storage accounts that are allowed
+                          to be the other side of a cross-tenant data transfer pair with this
+                          endpoint. For a source endpoint this lists allowed target storage accounts;
+                          for a target endpoint this lists allowed source storage accounts.
+                          The full list is replaced on PATCH (omit an entry to remove it; include
+                          an entry to add it). Mutual presence in both endpoints' allow lists is
+                          re-validated at every job run start, so removing an entry blocks future
+                          runs that reference the removed storage account.
+                        items:
+                          description: ResourceReference represents a resource reference,
+                            either to a Kubernetes resource or directly to an Azure
+                            resource via ARMID
+                          properties:
+                            armId:
+                              description: |-
+                                ARMID is a string of the form /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}.
+                                The /resourcegroups/{resourceGroupName} bit is optional as some resources are scoped at the subscription level
+                                ARMID is mutually exclusive with Group, Kind, Namespace and Name.
+                              pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                              type: string
+                            group:
+                              description: Group is the Kubernetes group of the resource.
+                              type: string
+                            kind:
+                              description: Kind is the Kubernetes kind of the resource.
+                              type: string
+                            name:
+                              description: Name is the Kubernetes name of the resource.
+                              type: string
+                          type: object
+                        type: array
+                      blobContainerName:
+                        description: 'BlobContainerName: The name of the Storage blob
+                          container that is the target destination.'
+                        type: string
+                      description:
+                        description: 'Description: A description for the Endpoint.'
+                        type: string
+                      enableCrossTenantTransfer:
+                        description: |-
+                          EnableCrossTenantTransfer: Opt-in flag enabling this endpoint to be used as one side of a cross-tenant
+                          data transfer pair. When set to true, RBAC for the endpoint's managed
+                          identity is granted on the customer's storage account so that authorization
+                          can be performed entirely in the tenant where this endpoint lives. Defaults
+                          to false. Can be updated via PATCH.
+                        type: boolean
+                      endpointKind:
+                        description: 'EndpointKind: The Endpoint resource kind source
+                          or target.'
+                        enum:
+                        - Source
+                        - Target
+                        type: string
+                      endpointType:
+                        description: 'EndpointType: The Endpoint resource type.'
+                        enum:
+                        - AzureStorageBlobContainer
+                        type: string
+                      storageAccountResourceReference:
+                        description: 'StorageAccountResourceReference: The Azure Resource
+                          ID of the storage account that is the target destination.'
+                        properties:
+                          armId:
+                            description: |-
+                              ARMID is a string of the form /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}.
+                              The /resourcegroups/{resourceGroupName} bit is optional as some resources are scoped at the subscription level
+                              ARMID is mutually exclusive with Group, Kind, Namespace and Name.
+                            pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                            type: string
+                          group:
+                            description: Group is the Kubernetes group of the resource.
+                            type: string
+                          kind:
+                            description: Kind is the Kubernetes kind of the resource.
+                            type: string
+                          name:
+                            description: Name is the Kubernetes name of the resource.
+                            type: string
+                        type: object
+                    required:
+                    - blobContainerName
+                    - endpointType
+                    - storageAccountResourceReference
+                    type: object
+                  azureStorageNfsFileShare:
+                    description: 'AzureStorageNfsFileShare: Mutually exclusive with
+                      all other properties'
+                    properties:
+                      description:
+                        description: 'Description: A description for the Endpoint.'
+                        type: string
+                      endpointKind:
+                        description: 'EndpointKind: The Endpoint resource kind source
+                          or target.'
+                        enum:
+                        - Source
+                        - Target
+                        type: string
+                      endpointType:
+                        description: 'EndpointType: The Endpoint resource type.'
+                        enum:
+                        - AzureStorageNfsFileShare
+                        type: string
+                      fileShareName:
+                        description: 'FileShareName: The name of the Azure Storage
+                          NFS file share.'
+                        type: string
+                      storageAccountResourceReference:
+                        description: 'StorageAccountResourceReference: The Azure Resource
+                          ID of the storage account.'
+                        properties:
+                          armId:
+                            description: |-
+                              ARMID is a string of the form /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}.
+                              The /resourcegroups/{resourceGroupName} bit is optional as some resources are scoped at the subscription level
+                              ARMID is mutually exclusive with Group, Kind, Namespace and Name.
+                            pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                            type: string
+                          group:
+                            description: Group is the Kubernetes group of the resource.
+                            type: string
+                          kind:
+                            description: Kind is the Kubernetes kind of the resource.
+                            type: string
+                          name:
+                            description: Name is the Kubernetes name of the resource.
+                            type: string
+                        type: object
+                    required:
+                    - endpointType
+                    - fileShareName
+                    - storageAccountResourceReference
+                    type: object
+                  azureStorageSmbFileShare:
+                    description: 'AzureStorageSmbFileShare: Mutually exclusive with
+                      all other properties'
+                    properties:
+                      allowedStorageAccountsReferences:
+                        description: |-
+                          AllowedStorageAccountsReferences: Full ARM resource IDs of partner-tenant storage accounts that are allowed
+                          to be the other side of a cross-tenant data transfer pair with this
+                          endpoint. For a source endpoint this lists allowed target storage accounts;
+                          for a target endpoint this lists allowed source storage accounts.
+                          The full list is replaced on PATCH (omit an entry to remove it; include
+                          an entry to add it). Mutual presence in both endpoints' allow lists is
+                          re-validated at every job run start, so removing an entry blocks future
+                          runs that reference the removed storage account.
+                        items:
+                          description: ResourceReference represents a resource reference,
+                            either to a Kubernetes resource or directly to an Azure
+                            resource via ARMID
+                          properties:
+                            armId:
+                              description: |-
+                                ARMID is a string of the form /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}.
+                                The /resourcegroups/{resourceGroupName} bit is optional as some resources are scoped at the subscription level
+                                ARMID is mutually exclusive with Group, Kind, Namespace and Name.
+                              pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                              type: string
+                            group:
+                              description: Group is the Kubernetes group of the resource.
+                              type: string
+                            kind:
+                              description: Kind is the Kubernetes kind of the resource.
+                              type: string
+                            name:
+                              description: Name is the Kubernetes name of the resource.
+                              type: string
+                          type: object
+                        type: array
+                      description:
+                        description: 'Description: A description for the Endpoint.'
+                        type: string
+                      enableCrossTenantTransfer:
+                        description: |-
+                          EnableCrossTenantTransfer: Opt-in flag enabling this endpoint to be used as one side of a cross-tenant
+                          data transfer pair. When set to true, RBAC for the endpoint's managed
+                          identity is granted on the customer's storage account so that authorization
+                          can be performed entirely in the tenant where this endpoint lives. Defaults
+                          to false. Can be updated via PATCH.
+                        type: boolean
+                      endpointKind:
+                        description: 'EndpointKind: The Endpoint resource kind source
+                          or target.'
+                        enum:
+                        - Source
+                        - Target
+                        type: string
+                      endpointType:
+                        description: 'EndpointType: The Endpoint resource type.'
+                        enum:
+                        - AzureStorageSmbFileShare
+                        type: string
+                      fileShareName:
+                        description: 'FileShareName: The name of the Azure Storage
+                          file share.'
+                        type: string
+                      storageAccountResourceReference:
+                        description: 'StorageAccountResourceReference: The Azure Resource
+                          ID of the storage account.'
+                        properties:
+                          armId:
+                            description: |-
+                              ARMID is a string of the form /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}.
+                              The /resourcegroups/{resourceGroupName} bit is optional as some resources are scoped at the subscription level
+                              ARMID is mutually exclusive with Group, Kind, Namespace and Name.
+                            pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                            type: string
+                          group:
+                            description: Group is the Kubernetes group of the resource.
+                            type: string
+                          kind:
+                            description: Kind is the Kubernetes kind of the resource.
+                            type: string
+                          name:
+                            description: Name is the Kubernetes name of the resource.
+                            type: string
+                        type: object
+                    required:
+                    - endpointType
+                    - fileShareName
+                    - storageAccountResourceReference
+                    type: object
+                  nfsMount:
+                    description: 'NfsMount: Mutually exclusive with all other properties'
+                    properties:
+                      description:
+                        description: 'Description: A description for the Endpoint.'
+                        type: string
+                      endpointKind:
+                        description: 'EndpointKind: The Endpoint resource kind source
+                          or target.'
+                        enum:
+                        - Source
+                        - Target
+                        type: string
+                      endpointType:
+                        description: 'EndpointType: The Endpoint resource type.'
+                        enum:
+                        - NfsMount
+                        type: string
+                      export:
+                        description: 'Export: The directory being exported from the
+                          server.'
+                        type: string
+                      host:
+                        description: 'Host: The host name or IP address of the server
+                          exporting the file system.'
+                        type: string
+                      nfsVersion:
+                        description: 'NfsVersion: The NFS protocol version.'
+                        enum:
+                        - NFSauto
+                        - NFSv3
+                        - NFSv4
+                        - NFSv4_1
+                        type: string
+                      sourceType:
+                        description: 'SourceType: Source type to differentiate NFSMount
+                          and FSX-SMB endpoints. Default is NFSMount.'
+                        enum:
+                        - FSX-EFS
+                        - NfsMount
+                        type: string
+                    required:
+                    - endpointType
+                    - export
+                    - host
+                    type: object
+                  s3WithHMAC:
+                    description: 'S3WithHMAC: Mutually exclusive with all other properties'
+                    properties:
+                      credentials:
+                        description: |-
+                          Credentials: The Azure Key Vault credentials which stores the access key and secret key. Use empty string to clean-up
+                          existing value.
+                        properties:
+                          accessKeyUri:
+                            description: 'AccessKeyUri: The Azure Key Vault secret
+                              URI which stores the username. Use empty string to clean-up
+                              existing value.'
+                            type: string
+                          secretKeyUri:
+                            description: 'SecretKeyUri: The Azure Key Vault secret
+                              URI which stores the password. Use empty string to clean-up
+                              existing value.'
+                            type: string
+                          type:
+                            description: 'Type: The Credentials type.'
+                            enum:
+                            - AzureKeyVaultS3WithHMAC
+                            type: string
+                        required:
+                        - type
+                        type: object
+                      description:
+                        description: 'Description: A description for the Endpoint.'
+                        type: string
+                      endpointKind:
+                        description: 'EndpointKind: The Endpoint resource kind source
+                          or target.'
+                        enum:
+                        - Source
+                        - Target
+                        type: string
+                      endpointType:
+                        description: 'EndpointType: The Endpoint resource type.'
+                        enum:
+                        - S3WithHMAC
+                        type: string
+                      otherSourceTypeDescription:
+                        description: 'OtherSourceTypeDescription: The description
+                          for other source type of S3WithHmac endpoint.'
+                        type: string
+                      sourceType:
+                        description: 'SourceType: The source type of S3WithHmac endpoint.'
+                        enum:
+                        - ALIBABA
+                        - DELL_EMC
+                        - GCS
+                        - IBM
+                        - MINIO
+                        - OTHER
+                        type: string
+                      sourceUri:
+                        description: 'SourceUri: The  URI which points to the source.'
+                        type: string
+                    required:
+                    - endpointType
+                    type: object
+                  smbMount:
+                    description: 'SmbMount: Mutually exclusive with all other properties'
+                    properties:
+                      credentials:
+                        description: 'Credentials: The Azure Key Vault secret URIs
+                          which store the required credentials to access the SMB share.'
+                        properties:
+                          passwordUri:
+                            description: 'PasswordUri: The Azure Key Vault secret
+                              URI which stores the password. Use empty string to clean-up
+                              existing value.'
+                            type: string
+                          type:
+                            description: 'Type: The Credentials type.'
+                            enum:
+                            - AzureKeyVaultSmb
+                            type: string
+                          usernameUri:
+                            description: 'UsernameUri: The Azure Key Vault secret
+                              URI which stores the username. Use empty string to clean-up
+                              existing value.'
+                            type: string
+                        required:
+                        - type
+                        type: object
+                      description:
+                        description: 'Description: A description for the Endpoint.'
+                        type: string
+                      endpointKind:
+                        description: 'EndpointKind: The Endpoint resource kind source
+                          or target.'
+                        enum:
+                        - Source
+                        - Target
+                        type: string
+                      endpointType:
+                        description: 'EndpointType: The Endpoint resource type.'
+                        enum:
+                        - SmbMount
+                        type: string
+                      host:
+                        description: 'Host: The host name or IP address of the server
+                          exporting the file system.'
+                        type: string
+                      shareName:
+                        description: 'ShareName: The name of the SMB share being exported
+                          from the server.'
+                        type: string
+                      sourceType:
+                        description: 'SourceType: Source type to differentiate SMBMount
+                          and FSX-SMB endpoints. Default is SMBMount.'
+                        enum:
+                        - FSX-SMB
+                        - SmbMount
+                        type: string
+                    required:
+                    - endpointType
+                    - host
+                    - shareName
+                    type: object
+                type: object
+            required:
+            - owner
+            - properties
+            type: object
+          status:
+            properties:
+              conditions:
+                description: 'Conditions: The observed state of the resource'
+                items:
+                  description: Condition defines an extension to status (an observation)
+                    of a resource
+                  properties:
+                    lastTransitionTime:
+                      description: LastTransitionTime is the last time the condition
+                        transitioned from one status to another.
+                      format: date-time
+                      type: string
+                    message:
+                      description: Message is a human readable message indicating
+                        details about the transition. This field may be empty.
+                      type: string
+                    observedGeneration:
+                      description: |-
+                        ObservedGeneration is the .metadata.generation that the condition was set based upon. For instance, if
+                        .metadata.generation is currently 12, but the .status.condition[x].observedGeneration is 9, the condition is out of date
+                        with respect to the current state of the instance.
+                      format: int64
+                      type: integer
+                    reason:
+                      description: |-
+                        Reason for the condition's last transition.
+                        Reasons are upper CamelCase (PascalCase) with no spaces. A reason is always provided, this field will not be empty.
+                      type: string
+                    severity:
+                      description: |-
+                        Severity with which to treat failures of this type of condition.
+                        For conditions which have positive polarity (Status == True is their normal/healthy state), this will be omitted when Status == True
+                        For conditions which have negative polarity (Status == False is their normal/healthy state), this will be omitted when Status == False.
+                        This is omitted in all cases when Status == Unknown
+                      type: string
+                    status:
+                      description: Status of the condition, one of True, False, or
+                        Unknown.
+                      type: string
+                    type:
+                      description: Type of condition.
+                      type: string
+                  required:
+                  - lastTransitionTime
+                  - reason
+                  - status
+                  - type
+                  type: object
+                type: array
+              id:
+                description: |-
+                  Id: Fully qualified resource ID for the resource. Ex -
+                  /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}
+                type: string
+              identity:
+                description: 'Identity: The managed service identity of the resource.
+                  This property is only available on the latest version.'
+                properties:
+                  principalId:
+                    description: |-
+                      PrincipalId: The service principal ID of the system assigned identity. This property will only be provided for a system
+                      assigned identity.
+                    type: string
+                  tenantId:
+                    description: |-
+                      TenantId: The tenant ID of the system assigned identity. This property will only be provided for a system assigned
+                      identity.
+                    type: string
+                  type:
+                    description: 'Type: Type of managed service identity (where both
+                      SystemAssigned and UserAssigned types are allowed).'
+                    type: string
+                  userAssignedIdentities:
+                    additionalProperties:
+                      description: User assigned identity properties
+                      properties:
+                        clientId:
+                          description: 'ClientId: The client ID of the assigned identity.'
+                          type: string
+                        principalId:
+                          description: 'PrincipalId: The principal ID of the assigned
+                            identity.'
+                          type: string
+                      type: object
+                    type: object
+                type: object
+              name:
+                description: 'Name: The name of the resource'
+                type: string
+              properties:
+                description: 'Properties: The resource specific properties for the
+                  Storage Mover resource.'
+                properties:
+                  azureMultiCloudConnector:
+                    description: 'AzureMultiCloudConnector: Mutually exclusive with
+                      all other properties'
+                    properties:
+                      awsS3BucketId:
+                        description: 'AwsS3BucketId: The AWS S3 bucket ARM resource
+                          Id.'
+                        type: string
+                      description:
+                        description: 'Description: A description for the Endpoint.'
+                        type: string
+                      endpointKind:
+                        description: 'EndpointKind: The Endpoint resource kind source
+                          or target.'
+                        type: string
+                      endpointType:
+                        description: 'EndpointType: The Endpoint resource type.'
+                        type: string
+                      multiCloudConnectorId:
+                        description: 'MultiCloudConnectorId: The Azure Resource ID
+                          of the MultiCloud Connector resource.'
+                        type: string
+                      provisioningState:
+                        description: 'ProvisioningState: The provisioning state of
+                          this resource.'
+                        type: string
+                    type: object
+                  azureStorageBlobContainer:
+                    description: 'AzureStorageBlobContainer: Mutually exclusive with
+                      all other properties'
+                    properties:
+                      allowedStorageAccounts:
+                        description: |-
+                          AllowedStorageAccounts: Full ARM resource IDs of partner-tenant storage accounts that are allowed
+                          to be the other side of a cross-tenant data transfer pair with this
+                          endpoint. For a source endpoint this lists allowed target storage accounts;
+                          for a target endpoint this lists allowed source storage accounts.
+                          The full list is replaced on PATCH (omit an entry to remove it; include
+                          an entry to add it). Mutual presence in both endpoints' allow lists is
+                          re-validated at every job run start, so removing an entry blocks future
+                          runs that reference the removed storage account.
+                        items:
+                          type: string
+                        type: array
+                      blobContainerName:
+                        description: 'BlobContainerName: The name of the Storage blob
+                          container that is the target destination.'
+                        type: string
+                      description:
+                        description: 'Description: A description for the Endpoint.'
+                        type: string
+                      enableCrossTenantTransfer:
+                        description: |-
+                          EnableCrossTenantTransfer: Opt-in flag enabling this endpoint to be used as one side of a cross-tenant
+                          data transfer pair. When set to true, RBAC for the endpoint's managed
+                          identity is granted on the customer's storage account so that authorization
+                          can be performed entirely in the tenant where this endpoint lives. Defaults
+                          to false. Can be updated via PATCH.
+                        type: boolean
+                      endpointKind:
+                        description: 'EndpointKind: The Endpoint resource kind source
+                          or target.'
+                        type: string
+                      endpointType:
+                        description: 'EndpointType: The Endpoint resource type.'
+                        type: string
+                      provisioningState:
+                        description: 'ProvisioningState: The provisioning state of
+                          this resource.'
+                        type: string
+                      storageAccountResourceId:
+                        description: 'StorageAccountResourceId: The Azure Resource
+                          ID of the storage account that is the target destination.'
+                        type: string
+                    type: object
+                  azureStorageNfsFileShare:
+                    description: 'AzureStorageNfsFileShare: Mutually exclusive with
+                      all other properties'
+                    properties:
+                      description:
+                        description: 'Description: A description for the Endpoint.'
+                        type: string
+                      endpointKind:
+                        description: 'EndpointKind: The Endpoint resource kind source
+                          or target.'
+                        type: string
+                      endpointType:
+                        description: 'EndpointType: The Endpoint resource type.'
+                        type: string
+                      fileShareName:
+                        description: 'FileShareName: The name of the Azure Storage
+                          NFS file share.'
+                        type: string
+                      provisioningState:
+                        description: 'ProvisioningState: The provisioning state of
+                          this resource.'
+                        type: string
+                      storageAccountResourceId:
+                        description: 'StorageAccountResourceId: The Azure Resource
+                          ID of the storage account.'
+                        type: string
+                    type: object
+                  azureStorageSmbFileShare:
+                    description: 'AzureStorageSmbFileShare: Mutually exclusive with
+                      all other properties'
+                    properties:
+                      allowedStorageAccounts:
+                        description: |-
+                          AllowedStorageAccounts: Full ARM resource IDs of partner-tenant storage accounts that are allowed
+                          to be the other side of a cross-tenant data transfer pair with this
+                          endpoint. For a source endpoint this lists allowed target storage accounts;
+                          for a target endpoint this lists allowed source storage accounts.
+                          The full list is replaced on PATCH (omit an entry to remove it; include
+                          an entry to add it). Mutual presence in both endpoints' allow lists is
+                          re-validated at every job run start, so removing an entry blocks future
+                          runs that reference the removed storage account.
+                        items:
+                          type: string
+                        type: array
+                      description:
+                        description: 'Description: A description for the Endpoint.'
+                        type: string
+                      enableCrossTenantTransfer:
+                        description: |-
+                          EnableCrossTenantTransfer: Opt-in flag enabling this endpoint to be used as one side of a cross-tenant
+                          data transfer pair. When set to true, RBAC for the endpoint's managed
+                          identity is granted on the customer's storage account so that authorization
+                          can be performed entirely in the tenant where this endpoint lives. Defaults
+                          to false. Can be updated via PATCH.
+                        type: boolean
+                      endpointKind:
+                        description: 'EndpointKind: The Endpoint resource kind source
+                          or target.'
+                        type: string
+                      endpointType:
+                        description: 'EndpointType: The Endpoint resource type.'
+                        type: string
+                      fileShareName:
+                        description: 'FileShareName: The name of the Azure Storage
+                          file share.'
+                        type: string
+                      provisioningState:
+                        description: 'ProvisioningState: The provisioning state of
+                          this resource.'
+                        type: string
+                      storageAccountResourceId:
+                        description: 'StorageAccountResourceId: The Azure Resource
+                          ID of the storage account.'
+                        type: string
+                    type: object
+                  nfsMount:
+                    description: 'NfsMount: Mutually exclusive with all other properties'
+                    properties:
+                      description:
+                        description: 'Description: A description for the Endpoint.'
+                        type: string
+                      endpointKind:
+                        description: 'EndpointKind: The Endpoint resource kind source
+                          or target.'
+                        type: string
+                      endpointType:
+                        description: 'EndpointType: The Endpoint resource type.'
+                        type: string
+                      export:
+                        description: 'Export: The directory being exported from the
+                          server.'
+                        type: string
+                      host:
+                        description: 'Host: The host name or IP address of the server
+                          exporting the file system.'
+                        type: string
+                      nfsVersion:
+                        description: 'NfsVersion: The NFS protocol version.'
+                        type: string
+                      provisioningState:
+                        description: 'ProvisioningState: The provisioning state of
+                          this resource.'
+                        type: string
+                      sourceType:
+                        description: 'SourceType: Source type to differentiate NFSMount
+                          and FSX-SMB endpoints. Default is NFSMount.'
+                        type: string
+                    type: object
+                  s3WithHMAC:
+                    description: 'S3WithHMAC: Mutually exclusive with all other properties'
+                    properties:
+                      credentials:
+                        description: |-
+                          Credentials: The Azure Key Vault credentials which stores the access key and secret key. Use empty string to clean-up
+                          existing value.
+                        properties:
+                          accessKeyUri:
+                            description: 'AccessKeyUri: The Azure Key Vault secret
+                              URI which stores the username. Use empty string to clean-up
+                              existing value.'
+                            type: string
+                          secretKeyUri:
+                            description: 'SecretKeyUri: The Azure Key Vault secret
+                              URI which stores the password. Use empty string to clean-up
+                              existing value.'
+                            type: string
+                          type:
+                            description: 'Type: The Credentials type.'
+                            type: string
+                        type: object
+                      description:
+                        description: 'Description: A description for the Endpoint.'
+                        type: string
+                      endpointKind:
+                        description: 'EndpointKind: The Endpoint resource kind source
+                          or target.'
+                        type: string
+                      endpointType:
+                        description: 'EndpointType: The Endpoint resource type.'
+                        type: string
+                      otherSourceTypeDescription:
+                        description: 'OtherSourceTypeDescription: The description
+                          for other source type of S3WithHmac endpoint.'
+                        type: string
+                      provisioningState:
+                        description: 'ProvisioningState: The provisioning state of
+                          this resource.'
+                        type: string
+                      sourceType:
+                        description: 'SourceType: The source type of S3WithHmac endpoint.'
+                        type: string
+                      sourceUri:
+                        description: 'SourceUri: The  URI which points to the source.'
+                        type: string
+                    type: object
+                  smbMount:
+                    description: 'SmbMount: Mutually exclusive with all other properties'
+                    properties:
+                      credentials:
+                        description: 'Credentials: The Azure Key Vault secret URIs
+                          which store the required credentials to access the SMB share.'
+                        properties:
+                          passwordUri:
+                            description: 'PasswordUri: The Azure Key Vault secret
+                              URI which stores the password. Use empty string to clean-up
+                              existing value.'
+                            type: string
+                          type:
+                            description: 'Type: The Credentials type.'
+                            type: string
+                          usernameUri:
+                            description: 'UsernameUri: The Azure Key Vault secret
+                              URI which stores the username. Use empty string to clean-up
+                              existing value.'
+                            type: string
+                        type: object
+                      description:
+                        description: 'Description: A description for the Endpoint.'
+                        type: string
+                      endpointKind:
+                        description: 'EndpointKind: The Endpoint resource kind source
+                          or target.'
+                        type: string
+                      endpointType:
+                        description: 'EndpointType: The Endpoint resource type.'
+                        type: string
+                      host:
+                        description: 'Host: The host name or IP address of the server
+                          exporting the file system.'
+                        type: string
+                      provisioningState:
+                        description: 'ProvisioningState: The provisioning state of
+                          this resource.'
+                        type: string
+                      shareName:
+                        description: 'ShareName: The name of the SMB share being exported
+                          from the server.'
+                        type: string
+                      sourceType:
+                        description: 'SourceType: Source type to differentiate SMBMount
+                          and FSX-SMB endpoints. Default is SMBMount.'
+                        type: string
+                    type: object
+                type: object
+              systemData:
+                description: 'SystemData: Azure Resource Manager metadata containing
+                  createdBy and modifiedBy information.'
+                properties:
+                  createdAt:
+                    description: 'CreatedAt: The timestamp of resource creation (UTC).'
+                    type: string
+                  createdBy:
+                    description: 'CreatedBy: The identity that created the resource.'
+                    type: string
+                  createdByType:
+                    description: 'CreatedByType: The type of identity that created
+                      the resource.'
+                    type: string
+                  lastModifiedAt:
+                    description: 'LastModifiedAt: The timestamp of resource last modification
+                      (UTC)'
+                    type: string
+                  lastModifiedBy:
+                    description: 'LastModifiedBy: The identity that last modified
+                      the resource.'
+                    type: string
+                  lastModifiedByType:
+                    description: 'LastModifiedByType: The type of identity that last
+                      modified the resource.'
+                    type: string
+                type: object
+              type:
+                description: 'Type: The type of the resource. E.g. "Microsoft.Compute/virtualMachines"
+                  or "Microsoft.Storage/storageAccounts"'
+                type: string
+            type: object
+        type: object
+        x-kubernetes-validations:
+        - fieldPath: .spec.owner
+          message: spec.owner cannot be changed or removed; delete the object and
+            create it again
+          reason: FieldValueForbidden
+          rule: '!has(oldSelf.spec) || !has(oldSelf.spec.owner) || (has(self.spec)
+            && has(self.spec.owner) && self.spec.owner == oldSelf.spec.owner)'
+        - fieldPath: .spec.azureName
+          message: spec.azureName cannot be changed or removed once set; delete the
+            object and create it again
+          reason: FieldValueForbidden
+          rule: '!has(oldSelf.spec) || !has(oldSelf.spec.azureName) || size(oldSelf.spec.azureName)
+            == 0 || (has(self.spec) && has(self.spec.azureName) && self.spec.azureName
+            == oldSelf.spec.azureName)'
+    served: true
+    storage: true
+    subresources:
+      status: {}

@@ -77,6 +77,9 @@ imports:
   standbypool: azure-arm/standbypool.yaml
   storagediscovery: azure-arm/storagediscovery.yaml
   videoindexer: azure-arm/videoindexer.yaml
+  storagemover: azure-arm/storagemover.yaml
+  fileshares: azure-arm/fileshares.yaml
+  storagecache: azure-arm/storagecache.yaml
   loadtestservice: azure-arm/loadtestservice.yaml
   notificationhubs: azure-arm/notificationhubs.yaml
   datafactory: azure-arm/datafactory.yaml

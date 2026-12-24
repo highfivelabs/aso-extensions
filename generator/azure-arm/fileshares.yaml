@@ -1,0 +1,31 @@
+# Azure Files as its own resource (Microsoft.FileShares, 2026-06-01, the only
+# stable version): file shares without a storage account, their snapshots and
+# private endpoint connections. Azure Service Operator has none of it
+# (docs/plan.md f108,
+# docs/coverage/foundation.md row t21p). Owned by a resource
+# group and our FileShare.
+typeFilters:
+  - action: include
+    group: fileshares
+    version: v20260601
+    because: the newest stable version
+  - action: prune
+    group: fileshares
+    because: every other version is left alone
+groupModelConfiguration:
+  2026-06-01:
+    FileShare:
+      $exportAs: FileShare
+      $supportedFrom: v0.1.0
+    FileShares_FileShareSnapshot:
+      $exportAs: FileSharesFileShareSnapshot
+      $supportedFrom: v0.1.0
+    FileShares_PrivateEndpointConnection:
+      $exportAs: FileSharesPrivateEndpointConnection
+      $supportedFrom: v0.1.0
+    FileShareSnapshotProperties:
+      InitiatorId:
+        $referenceType: simple # a value of the user's own
+    PublicAccessProperties:
+      AllowedSubnets:
+        $referenceType: arm # the subnets let in
