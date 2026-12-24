@@ -55,6 +55,10 @@ typeTransformers:
 typeFilters:
   - action: include
     group: sql
+    version: v20140401
+    because: the only version with communication links (docs/plan.md f168)
+  - action: include
+    group: sql
     version: v20250101
     because: the version of ASO's Server and ServersDatabase (v20250101)
   - action: prune
@@ -364,3 +368,9 @@ groupModelConfiguration:
     ExtendedDatabaseBlobAuditingPolicyProperties:
       StorageAccountAccessKey:
         $importSecretMode: required # a storage account key
+  2014-04-01:
+    # A link that lets one transaction span databases of two servers. Only this version
+    # has it (f168).
+    Servers_CommunicationLink:
+      $exportAs: ServersCommunicationLink
+      $supportedFrom: v0.1.0

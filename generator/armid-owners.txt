@@ -43,3 +43,5 @@ Microsoft.ProviderHub/providerRegistrations/resourcetypeRegistrations/resourcety
 Microsoft.ProviderHub/providerRegistrations/resourcetypeRegistrations/resourcetypeRegistrations/resourcetypeRegistrations/resourcetypeRegistrations/endpoints
 Microsoft.ProviderHub/providerRegistrations/resourcetypeRegistrations/resourcetypeRegistrations/resourcetypeRegistrations/resourcetypeRegistrations/skus
 Microsoft.ApiManagement/service/groups/users
+# An extension of an instance of a scale set, as its run commands (docs/plan.md f168).
+Microsoft.Compute/virtualMachineScaleSets/virtualMachines/extensions

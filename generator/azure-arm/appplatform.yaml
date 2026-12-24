@@ -16,6 +16,12 @@ typeFilters:
 typeTransformers:
   - group: appplatform
     version: v20231201
+    name: BuildProperties_STATUS
+    property: Env
+    remove: true
+    because: a credential; not shown in the status
+  - group: appplatform
+    version: v20231201
     name: ApmProperties_STATUS
     property: Secrets
     remove: true
@@ -417,3 +423,14 @@ groupModelConfiguration:
     Spring_ServiceRegistry:
       $exportAs: SpringServiceRegistry
       $supportedFrom: v0.1.0
+    # A build of an uploaded source by the build service (f168).
+    Spring_BuildServices_Build:
+      $exportAs: SpringBuildServicesBuild
+      $supportedFrom: v0.1.0
+    BuildProperties:
+      Builder:
+        $referenceType: arm # our SpringBuildServicesBuilder
+      AgentPool:
+        $referenceType: arm # our SpringBuildServicesAgentPool
+      Env:
+        $importSecretMode: optional # may hold a password

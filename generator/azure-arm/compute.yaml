@@ -1,6 +1,23 @@
 typeTransformers:
   - group: compute
     version: v20260401
+    name: VirtualMachineExtensionProperties
+    property: ProtectedSettings
+    target:
+      map:
+        key:
+          name: string
+        value:
+          name: string
+    because: a credential, read from a Secret, as ASO has a scale set extension's
+  - group: compute
+    version: v20260401
+    name: VirtualMachineExtensionProperties_STATUS
+    property: ProtectedSettings
+    remove: true
+    because: a credential; not shown in the status
+  - group: compute
+    version: v20260401
     name: VirtualMachineRunCommandProperties_STATUS
     property: OutputBlobUri
     remove: true
@@ -215,6 +232,14 @@ groupModelConfiguration:
     ApiEntityReference:
       Id:
         $referenceType: arm # the subnet or health probe of a scale set, by its ARM ID
+    # An extension of one instance of a scale set, owned by its ARM ID as the
+    # instance's run commands are (f168).
+    VirtualMachineScaleSets_VirtualMachines_Extension:
+      $exportAs: VirtualMachineScaleSetsVirtualMachinesExtension
+      $supportedFrom: v0.1.0
+    VirtualMachineExtensionProperties:
+      ProtectedSettings:
+        $importSecretMode: required # an extension's credentials
   2022-03-01:
     VirtualMachines_RunCommand:
       $exportAs: VirtualMachinesRunCommand
