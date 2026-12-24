@@ -20,6 +20,9 @@
 | BillingAccountsBillingProfile                                 | v20240401 |
 | BillingAccountsBillingProfile_STATUS                          | v20240401 |
 | BillingAccountsBillingProfile_Spec                            | v20240401 |
+| BillingAccountsBillingProfilesCustomersPolicy                 | v20240401 |
+| BillingAccountsBillingProfilesCustomersPolicy_STATUS          | v20240401 |
+| BillingAccountsBillingProfilesCustomersPolicy_Spec            | v20240401 |
 | BillingAccountsBillingProfilesInvoiceSection                  | v20240401 |
 | BillingAccountsBillingProfilesInvoiceSection_STATUS           | v20240401 |
 | BillingAccountsBillingProfilesInvoiceSection_Spec             | v20240401 |
@@ -44,6 +47,7 @@
 | BillingAccountsPolicy                                         | v20240401 |
 | BillingAccountsPolicy_STATUS                                  | v20240401 |
 | BillingAccountsPolicy_Spec                                    | v20240401 |
+| BillingAccounts_BillingProfiles_Customers_Policy_Name_Spec    | v20240401 |
 | BillingAccounts_BillingProfiles_Policy_Name_Spec              | v20240401 |
 | BillingAccounts_Customers_Policy_Name_Spec                    | v20240401 |
 | BillingAccounts_Policy_Name_Spec                              | v20240401 |

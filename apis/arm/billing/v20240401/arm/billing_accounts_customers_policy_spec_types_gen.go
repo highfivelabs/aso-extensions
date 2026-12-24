@@ -33,13 +33,3 @@ func (policy *BillingAccountsCustomersPolicy_Spec) GetName() string {
 func (policy *BillingAccountsCustomersPolicy_Spec) GetType() string {
 	return "Microsoft.Billing/billingAccounts/customers/policies"
 }
-
-// A policy at customer scope.
-type CustomerPolicyProperties struct {
-	// Policies: List of all policies defined at the billing scope.
-	Policies []PolicySummary `json:"policies,omitempty"`
-
-	// ViewCharges: The policy that controls whether the users in customer's organization can view charges at pay-as-you-go
-	// prices.
-	ViewCharges *ViewChargesPolicy `json:"viewCharges,omitempty"`
-}

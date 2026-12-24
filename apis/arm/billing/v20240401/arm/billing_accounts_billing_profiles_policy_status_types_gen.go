@@ -103,21 +103,6 @@ var marketplacePurchasesPolicy_STATUS_Values = map[string]MarketplacePurchasesPo
 	"other":           MarketplacePurchasesPolicy_STATUS_Other,
 }
 
-// The summary of the policy.
-type PolicySummary_STATUS struct {
-	// Name: The name of the policy.
-	Name *string `json:"name,omitempty"`
-
-	// PolicyType: The type of the policy.
-	PolicyType *PolicyType_STATUS `json:"policyType,omitempty"`
-
-	// Scope: The scope at which the policy is defined.
-	Scope *string `json:"scope,omitempty"`
-
-	// Value: The value of the policy.
-	Value *string `json:"value,omitempty"`
-}
-
 // The policy that controls whether Azure reservation purchases are allowed.
 type ReservationPurchasesPolicy_STATUS string
 
@@ -152,22 +137,6 @@ var savingsPlanPurchasesPolicy_STATUS_Values = map[string]SavingsPlanPurchasesPo
 	"disabled":   SavingsPlanPurchasesPolicy_STATUS_Disabled,
 	"notallowed": SavingsPlanPurchasesPolicy_STATUS_NotAllowed,
 	"other":      SavingsPlanPurchasesPolicy_STATUS_Other,
-}
-
-// The policy that controls whether the users in customer's organization can view charges at pay-as-you-go prices.
-type ViewChargesPolicy_STATUS string
-
-const (
-	ViewChargesPolicy_STATUS_Allowed    = ViewChargesPolicy_STATUS("Allowed")
-	ViewChargesPolicy_STATUS_NotAllowed = ViewChargesPolicy_STATUS("NotAllowed")
-	ViewChargesPolicy_STATUS_Other      = ViewChargesPolicy_STATUS("Other")
-)
-
-// Mapping from string to ViewChargesPolicy_STATUS
-var viewChargesPolicy_STATUS_Values = map[string]ViewChargesPolicy_STATUS{
-	"allowed":    ViewChargesPolicy_STATUS_Allowed,
-	"notallowed": ViewChargesPolicy_STATUS_NotAllowed,
-	"other":      ViewChargesPolicy_STATUS_Other,
 }
 
 // The policy that controls whether account owner can view charges.
@@ -224,20 +193,4 @@ var enrollmentDepartmentAdminViewCharges_STATUS_Values = map[string]EnrollmentDe
 	"disabled":   EnrollmentDepartmentAdminViewCharges_STATUS_Disabled,
 	"notallowed": EnrollmentDepartmentAdminViewCharges_STATUS_NotAllowed,
 	"other":      EnrollmentDepartmentAdminViewCharges_STATUS_Other,
-}
-
-// The type of the policy.
-type PolicyType_STATUS string
-
-const (
-	PolicyType_STATUS_Other            = PolicyType_STATUS("Other")
-	PolicyType_STATUS_SystemControlled = PolicyType_STATUS("SystemControlled")
-	PolicyType_STATUS_UserControlled   = PolicyType_STATUS("UserControlled")
-)
-
-// Mapping from string to PolicyType_STATUS
-var policyType_STATUS_Values = map[string]PolicyType_STATUS{
-	"other":            PolicyType_STATUS_Other,
-	"systemcontrolled": PolicyType_STATUS_SystemControlled,
-	"usercontrolled":   PolicyType_STATUS_UserControlled,
 }

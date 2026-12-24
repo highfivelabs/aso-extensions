@@ -245,6 +245,52 @@ BillingAccountsBillingProfile: Resource
     ├── Tags: map[string]string
     └── Type: *string
 
+BillingAccountsBillingProfilesCustomersPolicy: Resource
+├── Owner: resources/vv20191001.ResourceGroup
+├── Spec: Object (6 properties)
+│   ├── OperatorSpec: *Object (3 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── OriginalVersion: string
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── Properties: *Object (3 properties)
+│   │   ├── Policies: Object (5 properties)[]
+│   │   │   ├── Name: *string
+│   │   │   ├── PolicyType: *string
+│   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   ├── Scope: *string
+│   │   │   └── Value: *string
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── ViewCharges: *string
+│   ├── PropertyBag: genruntime.PropertyBag
+│   └── Tags: map[string]string
+└── Status: Object (8 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── Id: *string
+    ├── Name: *string
+    ├── Properties: *Object (4 properties)
+    │   ├── Policies: Object (5 properties)[]
+    │   │   ├── Name: *string
+    │   │   ├── PolicyType: *string
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   ├── Scope: *string
+    │   │   └── Value: *string
+    │   ├── PropertyBag: genruntime.PropertyBag
+    │   ├── ProvisioningState: *string
+    │   └── ViewCharges: *string
+    ├── PropertyBag: genruntime.PropertyBag
+    ├── SystemData: *Object (7 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *string
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   ├── LastModifiedByType: *string
+    │   └── PropertyBag: genruntime.PropertyBag
+    ├── Tags: map[string]string
+    └── Type: *string
+
 BillingAccountsBillingProfilesInvoiceSection: Resource
 ├── Owner: billing/v20240401.BillingAccountsBillingProfile
 ├── Spec: Object (7 properties)

@@ -2847,6 +2847,7 @@ func getKnownStorageTypes() []*registration.StorageType {
 	})
 	result = append(result, &registration.StorageType{Obj: new(billing_v20240401.BillingAccountsAssociatedTenant)})
 	result = append(result, &registration.StorageType{Obj: new(billing_v20240401.BillingAccountsBillingProfile)})
+	result = append(result, &registration.StorageType{Obj: new(billing_v20240401.BillingAccountsBillingProfilesCustomersPolicy)})
 	result = append(result, &registration.StorageType{Obj: new(billing_v20240401.BillingAccountsBillingProfilesInvoiceSection)})
 	result = append(result, &registration.StorageType{Obj: new(billing_v20240401.BillingAccountsBillingProfilesPolicy)})
 	result = append(result, &registration.StorageType{Obj: new(billing_v20240401.BillingAccountsBillingRoleAssignment)})
@@ -5183,7 +5184,99 @@ func getKnownStorageTypes() []*registration.StorageType {
 	})
 	result = append(result, &registration.StorageType{Obj: new(datafactory_v20180601.FactoriesPrivateEndpointConnection)})
 	result = append(result, &registration.StorageType{Obj: new(datafactory_v20180601.FactoriesTrigger)})
+	result = append(result, &registration.StorageType{
+		Obj: new(datamigration_v20250630.ManagedInstancesDatabaseMigration),
+		Indexes: []registration.Index{
+			{
+				Key:  ".spec.properties.backupConfiguration.sourceLocation.azureBlob.accountKey",
+				Func: indexDatamigrationManagedInstancesDatabaseMigrationAzureBlobAccountKey,
+			},
+			{
+				Key:  ".spec.properties.backupConfiguration.sourceLocation.fileShare.password",
+				Func: indexDatamigrationManagedInstancesDatabaseMigrationFileSharePassword,
+			},
+			{
+				Key:  ".spec.properties.sourceSqlConnection.password",
+				Func: indexDatamigrationManagedInstancesDatabaseMigrationSourceSqlConnectionPassword,
+			},
+			{
+				Key:  ".spec.properties.backupConfiguration.targetLocation.accountKey",
+				Func: indexDatamigrationManagedInstancesDatabaseMigrationTargetLocationAccountKey,
+			},
+		},
+		Watches: []registration.Watch{
+			{
+				Type: &v1.Secret{},
+				MakeEventHandler: watchSecretsFactory(
+					[]string{
+						".spec.properties.backupConfiguration.sourceLocation.azureBlob.accountKey",
+						".spec.properties.backupConfiguration.sourceLocation.fileShare.password",
+						".spec.properties.backupConfiguration.targetLocation.accountKey",
+						".spec.properties.sourceSqlConnection.password",
+					},
+					&datamigration_v20250630.ManagedInstancesDatabaseMigrationList{}),
+			},
+		},
+	})
 	result = append(result, &registration.StorageType{Obj: new(datamigration_v20250630.MigrationService)})
+	result = append(result, &registration.StorageType{
+		Obj: new(datamigration_v20250630.MongoDatabaseMigration),
+		Indexes: []registration.Index{
+			{
+				Key:  ".spec.sourceMongoConnection.connectionString",
+				Func: indexDatamigrationMongoDatabaseMigrationSourceMongoConnectionConnectionString,
+			},
+			{
+				Key:  ".spec.sourceMongoConnection.password",
+				Func: indexDatamigrationMongoDatabaseMigrationSourceMongoConnectionPassword,
+			},
+			{
+				Key:  ".spec.targetMongoConnection.connectionString",
+				Func: indexDatamigrationMongoDatabaseMigrationTargetMongoConnectionConnectionString,
+			},
+			{
+				Key:  ".spec.targetMongoConnection.password",
+				Func: indexDatamigrationMongoDatabaseMigrationTargetMongoConnectionPassword,
+			},
+		},
+		Watches: []registration.Watch{
+			{
+				Type: &v1.Secret{},
+				MakeEventHandler: watchSecretsFactory(
+					[]string{
+						".spec.sourceMongoConnection.connectionString",
+						".spec.sourceMongoConnection.password",
+						".spec.targetMongoConnection.connectionString",
+						".spec.targetMongoConnection.password",
+					},
+					&datamigration_v20250630.MongoDatabaseMigrationList{}),
+			},
+		},
+	})
+	result = append(result, &registration.StorageType{
+		Obj: new(datamigration_v20250630.ServersDatabaseMigration),
+		Indexes: []registration.Index{
+			{
+				Key:  ".spec.properties.sourceSqlConnection.password",
+				Func: indexDatamigrationServersDatabaseMigrationSourceSqlConnectionPassword,
+			},
+			{
+				Key:  ".spec.properties.targetSqlConnection.password",
+				Func: indexDatamigrationServersDatabaseMigrationTargetSqlConnectionPassword,
+			},
+		},
+		Watches: []registration.Watch{
+			{
+				Type: &v1.Secret{},
+				MakeEventHandler: watchSecretsFactory(
+					[]string{
+						".spec.properties.sourceSqlConnection.password",
+						".spec.properties.targetSqlConnection.password",
+					},
+					&datamigration_v20250630.ServersDatabaseMigrationList{}),
+			},
+		},
+	})
 	result = append(result, &registration.StorageType{Obj: new(datamigration_v20250630.Service)})
 	result = append(result, &registration.StorageType{
 		Obj: new(datamigration_v20250630.ServicesProject),
@@ -5255,6 +5348,40 @@ func getKnownStorageTypes() []*registration.StorageType {
 		},
 	})
 	result = append(result, &registration.StorageType{Obj: new(datamigration_v20250630.SqlMigrationService)})
+	result = append(result, &registration.StorageType{
+		Obj: new(datamigration_v20250630.SqlVirtualMachinesDatabaseMigration),
+		Indexes: []registration.Index{
+			{
+				Key:  ".spec.properties.backupConfiguration.sourceLocation.azureBlob.accountKey",
+				Func: indexDatamigrationSqlVirtualMachinesDatabaseMigrationAzureBlobAccountKey,
+			},
+			{
+				Key:  ".spec.properties.backupConfiguration.sourceLocation.fileShare.password",
+				Func: indexDatamigrationSqlVirtualMachinesDatabaseMigrationFileSharePassword,
+			},
+			{
+				Key:  ".spec.properties.sourceSqlConnection.password",
+				Func: indexDatamigrationSqlVirtualMachinesDatabaseMigrationSourceSqlConnectionPassword,
+			},
+			{
+				Key:  ".spec.properties.backupConfiguration.targetLocation.accountKey",
+				Func: indexDatamigrationSqlVirtualMachinesDatabaseMigrationTargetLocationAccountKey,
+			},
+		},
+		Watches: []registration.Watch{
+			{
+				Type: &v1.Secret{},
+				MakeEventHandler: watchSecretsFactory(
+					[]string{
+						".spec.properties.backupConfiguration.sourceLocation.azureBlob.accountKey",
+						".spec.properties.backupConfiguration.sourceLocation.fileShare.password",
+						".spec.properties.backupConfiguration.targetLocation.accountKey",
+						".spec.properties.sourceSqlConnection.password",
+					},
+					&datamigration_v20250630.SqlVirtualMachinesDatabaseMigrationList{}),
+			},
+		},
+	})
 	result = append(result, &registration.StorageType{Obj: new(dataprotection_v20260701.BackupVaultsBackupResourceGuardProxy)})
 	result = append(result, &registration.StorageType{Obj: new(dataprotection_v20260701.ResourceGuard)})
 	result = append(result, &registration.StorageType{Obj: new(datareplication_v20260501.ReplicationFabric)})
@@ -10864,6 +10991,7 @@ func getKnownTypes() []*registration.KnownType {
 		result,
 		&registration.KnownType{Obj: new(billing_v20240401.BillingAccountsAssociatedTenant)},
 		&registration.KnownType{Obj: new(billing_v20240401.BillingAccountsBillingProfile)},
+		&registration.KnownType{Obj: new(billing_v20240401.BillingAccountsBillingProfilesCustomersPolicy)},
 		&registration.KnownType{Obj: new(billing_v20240401.BillingAccountsBillingProfilesInvoiceSection)},
 		&registration.KnownType{Obj: new(billing_v20240401.BillingAccountsBillingProfilesPolicy)},
 		&registration.KnownType{Obj: new(billing_v20240401.BillingAccountsBillingRoleAssignment)},
@@ -10876,6 +11004,7 @@ func getKnownTypes() []*registration.KnownType {
 		result,
 		&registration.KnownType{Obj: new(billing_v20240401s.BillingAccountsAssociatedTenant)},
 		&registration.KnownType{Obj: new(billing_v20240401s.BillingAccountsBillingProfile)},
+		&registration.KnownType{Obj: new(billing_v20240401s.BillingAccountsBillingProfilesCustomersPolicy)},
 		&registration.KnownType{Obj: new(billing_v20240401s.BillingAccountsBillingProfilesInvoiceSection)},
 		&registration.KnownType{Obj: new(billing_v20240401s.BillingAccountsBillingProfilesPolicy)},
 		&registration.KnownType{Obj: new(billing_v20240401s.BillingAccountsBillingRoleAssignment)},
@@ -11466,16 +11595,24 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(datafactory_v20180601s.FactoriesTrigger)})
 	result = append(
 		result,
+		&registration.KnownType{Obj: new(datamigration_v20250630.ManagedInstancesDatabaseMigration)},
 		&registration.KnownType{Obj: new(datamigration_v20250630.MigrationService)},
+		&registration.KnownType{Obj: new(datamigration_v20250630.MongoDatabaseMigration)},
+		&registration.KnownType{Obj: new(datamigration_v20250630.ServersDatabaseMigration)},
 		&registration.KnownType{Obj: new(datamigration_v20250630.Service)},
 		&registration.KnownType{Obj: new(datamigration_v20250630.ServicesProject)},
-		&registration.KnownType{Obj: new(datamigration_v20250630.SqlMigrationService)})
+		&registration.KnownType{Obj: new(datamigration_v20250630.SqlMigrationService)},
+		&registration.KnownType{Obj: new(datamigration_v20250630.SqlVirtualMachinesDatabaseMigration)})
 	result = append(
 		result,
+		&registration.KnownType{Obj: new(datamigration_v20250630s.ManagedInstancesDatabaseMigration)},
 		&registration.KnownType{Obj: new(datamigration_v20250630s.MigrationService)},
+		&registration.KnownType{Obj: new(datamigration_v20250630s.MongoDatabaseMigration)},
+		&registration.KnownType{Obj: new(datamigration_v20250630s.ServersDatabaseMigration)},
 		&registration.KnownType{Obj: new(datamigration_v20250630s.Service)},
 		&registration.KnownType{Obj: new(datamigration_v20250630s.ServicesProject)},
-		&registration.KnownType{Obj: new(datamigration_v20250630s.SqlMigrationService)})
+		&registration.KnownType{Obj: new(datamigration_v20250630s.SqlMigrationService)},
+		&registration.KnownType{Obj: new(datamigration_v20250630s.SqlVirtualMachinesDatabaseMigration)})
 	result = append(result, &registration.KnownType{Obj: new(dataprotection_v20260701.BackupVaultsBackupResourceGuardProxy)}, &registration.KnownType{Obj: new(dataprotection_v20260701.ResourceGuard)})
 	result = append(result, &registration.KnownType{Obj: new(dataprotection_v20260701s.BackupVaultsBackupResourceGuardProxy)}, &registration.KnownType{Obj: new(dataprotection_v20260701s.ResourceGuard)})
 	result = append(
@@ -14670,6 +14807,7 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &batch_customizations.BatchAccountsPoolExtension{})
 	result = append(result, &billing_customizations.BillingAccountsAssociatedTenantExtension{})
 	result = append(result, &billing_customizations.BillingAccountsBillingProfileExtension{})
+	result = append(result, &billing_customizations.BillingAccountsBillingProfilesCustomersPolicyExtension{})
 	result = append(result, &billing_customizations.BillingAccountsBillingProfilesInvoiceSectionExtension{})
 	result = append(result, &billing_customizations.BillingAccountsBillingProfilesPolicyExtension{})
 	result = append(result, &billing_customizations.BillingAccountsBillingRoleAssignmentExtension{})
@@ -14920,10 +15058,14 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &datafactory_customizations.FactoriesPipelineExtension{})
 	result = append(result, &datafactory_customizations.FactoriesPrivateEndpointConnectionExtension{})
 	result = append(result, &datafactory_customizations.FactoriesTriggerExtension{})
+	result = append(result, &datamigration_customizations.ManagedInstancesDatabaseMigrationExtension{})
 	result = append(result, &datamigration_customizations.MigrationServiceExtension{})
+	result = append(result, &datamigration_customizations.MongoDatabaseMigrationExtension{})
+	result = append(result, &datamigration_customizations.ServersDatabaseMigrationExtension{})
 	result = append(result, &datamigration_customizations.ServiceExtension{})
 	result = append(result, &datamigration_customizations.ServicesProjectExtension{})
 	result = append(result, &datamigration_customizations.SqlMigrationServiceExtension{})
+	result = append(result, &datamigration_customizations.SqlVirtualMachinesDatabaseMigrationExtension{})
 	result = append(result, &dataprotection_customizations.BackupVaultsBackupResourceGuardProxyExtension{})
 	result = append(result, &dataprotection_customizations.ResourceGuardExtension{})
 	result = append(result, &datareplication_customizations.ReplicationFabricExtension{})
@@ -23649,6 +23791,189 @@ func indexDatafactoryFactoriesPipelineWebHookPfxValue(rawObj client.Object) []st
 	return result
 }
 
+// indexDatamigrationManagedInstancesDatabaseMigrationAzureBlobAccountKey an index function for datamigration_v20250630.ManagedInstancesDatabaseMigration .spec.properties.backupConfiguration.sourceLocation.azureBlob.accountKey
+func indexDatamigrationManagedInstancesDatabaseMigrationAzureBlobAccountKey(rawObj client.Object) []string {
+	obj, ok := rawObj.(*datamigration_v20250630.ManagedInstancesDatabaseMigration)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.BackupConfiguration == nil {
+		return nil
+	}
+	if obj.Spec.Properties.BackupConfiguration.SourceLocation == nil {
+		return nil
+	}
+	if obj.Spec.Properties.BackupConfiguration.SourceLocation.AzureBlob == nil {
+		return nil
+	}
+	if obj.Spec.Properties.BackupConfiguration.SourceLocation.AzureBlob.AccountKey == nil {
+		return nil
+	}
+	return obj.Spec.Properties.BackupConfiguration.SourceLocation.AzureBlob.AccountKey.Index()
+}
+
+// indexDatamigrationManagedInstancesDatabaseMigrationFileSharePassword an index function for datamigration_v20250630.ManagedInstancesDatabaseMigration .spec.properties.backupConfiguration.sourceLocation.fileShare.password
+func indexDatamigrationManagedInstancesDatabaseMigrationFileSharePassword(rawObj client.Object) []string {
+	obj, ok := rawObj.(*datamigration_v20250630.ManagedInstancesDatabaseMigration)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.BackupConfiguration == nil {
+		return nil
+	}
+	if obj.Spec.Properties.BackupConfiguration.SourceLocation == nil {
+		return nil
+	}
+	if obj.Spec.Properties.BackupConfiguration.SourceLocation.FileShare == nil {
+		return nil
+	}
+	if obj.Spec.Properties.BackupConfiguration.SourceLocation.FileShare.Password == nil {
+		return nil
+	}
+	return obj.Spec.Properties.BackupConfiguration.SourceLocation.FileShare.Password.Index()
+}
+
+// indexDatamigrationManagedInstancesDatabaseMigrationSourceSqlConnectionPassword an index function for datamigration_v20250630.ManagedInstancesDatabaseMigration .spec.properties.sourceSqlConnection.password
+func indexDatamigrationManagedInstancesDatabaseMigrationSourceSqlConnectionPassword(rawObj client.Object) []string {
+	obj, ok := rawObj.(*datamigration_v20250630.ManagedInstancesDatabaseMigration)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.SourceSqlConnection == nil {
+		return nil
+	}
+	if obj.Spec.Properties.SourceSqlConnection.Password == nil {
+		return nil
+	}
+	return obj.Spec.Properties.SourceSqlConnection.Password.Index()
+}
+
+// indexDatamigrationManagedInstancesDatabaseMigrationTargetLocationAccountKey an index function for datamigration_v20250630.ManagedInstancesDatabaseMigration .spec.properties.backupConfiguration.targetLocation.accountKey
+func indexDatamigrationManagedInstancesDatabaseMigrationTargetLocationAccountKey(rawObj client.Object) []string {
+	obj, ok := rawObj.(*datamigration_v20250630.ManagedInstancesDatabaseMigration)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.BackupConfiguration == nil {
+		return nil
+	}
+	if obj.Spec.Properties.BackupConfiguration.TargetLocation == nil {
+		return nil
+	}
+	if obj.Spec.Properties.BackupConfiguration.TargetLocation.AccountKey == nil {
+		return nil
+	}
+	return obj.Spec.Properties.BackupConfiguration.TargetLocation.AccountKey.Index()
+}
+
+// indexDatamigrationMongoDatabaseMigrationSourceMongoConnectionConnectionString an index function for datamigration_v20250630.MongoDatabaseMigration .spec.sourceMongoConnection.connectionString
+func indexDatamigrationMongoDatabaseMigrationSourceMongoConnectionConnectionString(rawObj client.Object) []string {
+	obj, ok := rawObj.(*datamigration_v20250630.MongoDatabaseMigration)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.SourceMongoConnection == nil {
+		return nil
+	}
+	if obj.Spec.SourceMongoConnection.ConnectionString == nil {
+		return nil
+	}
+	return obj.Spec.SourceMongoConnection.ConnectionString.Index()
+}
+
+// indexDatamigrationMongoDatabaseMigrationSourceMongoConnectionPassword an index function for datamigration_v20250630.MongoDatabaseMigration .spec.sourceMongoConnection.password
+func indexDatamigrationMongoDatabaseMigrationSourceMongoConnectionPassword(rawObj client.Object) []string {
+	obj, ok := rawObj.(*datamigration_v20250630.MongoDatabaseMigration)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.SourceMongoConnection == nil {
+		return nil
+	}
+	if obj.Spec.SourceMongoConnection.Password == nil {
+		return nil
+	}
+	return obj.Spec.SourceMongoConnection.Password.Index()
+}
+
+// indexDatamigrationMongoDatabaseMigrationTargetMongoConnectionConnectionString an index function for datamigration_v20250630.MongoDatabaseMigration .spec.targetMongoConnection.connectionString
+func indexDatamigrationMongoDatabaseMigrationTargetMongoConnectionConnectionString(rawObj client.Object) []string {
+	obj, ok := rawObj.(*datamigration_v20250630.MongoDatabaseMigration)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.TargetMongoConnection == nil {
+		return nil
+	}
+	if obj.Spec.TargetMongoConnection.ConnectionString == nil {
+		return nil
+	}
+	return obj.Spec.TargetMongoConnection.ConnectionString.Index()
+}
+
+// indexDatamigrationMongoDatabaseMigrationTargetMongoConnectionPassword an index function for datamigration_v20250630.MongoDatabaseMigration .spec.targetMongoConnection.password
+func indexDatamigrationMongoDatabaseMigrationTargetMongoConnectionPassword(rawObj client.Object) []string {
+	obj, ok := rawObj.(*datamigration_v20250630.MongoDatabaseMigration)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.TargetMongoConnection == nil {
+		return nil
+	}
+	if obj.Spec.TargetMongoConnection.Password == nil {
+		return nil
+	}
+	return obj.Spec.TargetMongoConnection.Password.Index()
+}
+
+// indexDatamigrationServersDatabaseMigrationSourceSqlConnectionPassword an index function for datamigration_v20250630.ServersDatabaseMigration .spec.properties.sourceSqlConnection.password
+func indexDatamigrationServersDatabaseMigrationSourceSqlConnectionPassword(rawObj client.Object) []string {
+	obj, ok := rawObj.(*datamigration_v20250630.ServersDatabaseMigration)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.SourceSqlConnection == nil {
+		return nil
+	}
+	if obj.Spec.Properties.SourceSqlConnection.Password == nil {
+		return nil
+	}
+	return obj.Spec.Properties.SourceSqlConnection.Password.Index()
+}
+
+// indexDatamigrationServersDatabaseMigrationTargetSqlConnectionPassword an index function for datamigration_v20250630.ServersDatabaseMigration .spec.properties.targetSqlConnection.password
+func indexDatamigrationServersDatabaseMigrationTargetSqlConnectionPassword(rawObj client.Object) []string {
+	obj, ok := rawObj.(*datamigration_v20250630.ServersDatabaseMigration)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.TargetSqlConnection == nil {
+		return nil
+	}
+	if obj.Spec.Properties.TargetSqlConnection.Password == nil {
+		return nil
+	}
+	return obj.Spec.Properties.TargetSqlConnection.Password.Index()
+}
+
 // indexDatamigrationServicesProjectAppKey an index function for datamigration_v20250630.ServicesProject .spec.azureAuthenticationInfo.appKey
 func indexDatamigrationServicesProjectAppKey(rawObj client.Object) []string {
 	obj, ok := rawObj.(*datamigration_v20250630.ServicesProject)
@@ -23842,6 +24167,93 @@ func indexDatamigrationServicesProjectTargetConnectionInfoSqlPassword(rawObj cli
 		return nil
 	}
 	return obj.Spec.TargetConnectionInfo.Sql.Password.Index()
+}
+
+// indexDatamigrationSqlVirtualMachinesDatabaseMigrationAzureBlobAccountKey an index function for datamigration_v20250630.SqlVirtualMachinesDatabaseMigration .spec.properties.backupConfiguration.sourceLocation.azureBlob.accountKey
+func indexDatamigrationSqlVirtualMachinesDatabaseMigrationAzureBlobAccountKey(rawObj client.Object) []string {
+	obj, ok := rawObj.(*datamigration_v20250630.SqlVirtualMachinesDatabaseMigration)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.BackupConfiguration == nil {
+		return nil
+	}
+	if obj.Spec.Properties.BackupConfiguration.SourceLocation == nil {
+		return nil
+	}
+	if obj.Spec.Properties.BackupConfiguration.SourceLocation.AzureBlob == nil {
+		return nil
+	}
+	if obj.Spec.Properties.BackupConfiguration.SourceLocation.AzureBlob.AccountKey == nil {
+		return nil
+	}
+	return obj.Spec.Properties.BackupConfiguration.SourceLocation.AzureBlob.AccountKey.Index()
+}
+
+// indexDatamigrationSqlVirtualMachinesDatabaseMigrationFileSharePassword an index function for datamigration_v20250630.SqlVirtualMachinesDatabaseMigration .spec.properties.backupConfiguration.sourceLocation.fileShare.password
+func indexDatamigrationSqlVirtualMachinesDatabaseMigrationFileSharePassword(rawObj client.Object) []string {
+	obj, ok := rawObj.(*datamigration_v20250630.SqlVirtualMachinesDatabaseMigration)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.BackupConfiguration == nil {
+		return nil
+	}
+	if obj.Spec.Properties.BackupConfiguration.SourceLocation == nil {
+		return nil
+	}
+	if obj.Spec.Properties.BackupConfiguration.SourceLocation.FileShare == nil {
+		return nil
+	}
+	if obj.Spec.Properties.BackupConfiguration.SourceLocation.FileShare.Password == nil {
+		return nil
+	}
+	return obj.Spec.Properties.BackupConfiguration.SourceLocation.FileShare.Password.Index()
+}
+
+// indexDatamigrationSqlVirtualMachinesDatabaseMigrationSourceSqlConnectionPassword an index function for datamigration_v20250630.SqlVirtualMachinesDatabaseMigration .spec.properties.sourceSqlConnection.password
+func indexDatamigrationSqlVirtualMachinesDatabaseMigrationSourceSqlConnectionPassword(rawObj client.Object) []string {
+	obj, ok := rawObj.(*datamigration_v20250630.SqlVirtualMachinesDatabaseMigration)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.SourceSqlConnection == nil {
+		return nil
+	}
+	if obj.Spec.Properties.SourceSqlConnection.Password == nil {
+		return nil
+	}
+	return obj.Spec.Properties.SourceSqlConnection.Password.Index()
+}
+
+// indexDatamigrationSqlVirtualMachinesDatabaseMigrationTargetLocationAccountKey an index function for datamigration_v20250630.SqlVirtualMachinesDatabaseMigration .spec.properties.backupConfiguration.targetLocation.accountKey
+func indexDatamigrationSqlVirtualMachinesDatabaseMigrationTargetLocationAccountKey(rawObj client.Object) []string {
+	obj, ok := rawObj.(*datamigration_v20250630.SqlVirtualMachinesDatabaseMigration)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.BackupConfiguration == nil {
+		return nil
+	}
+	if obj.Spec.Properties.BackupConfiguration.TargetLocation == nil {
+		return nil
+	}
+	if obj.Spec.Properties.BackupConfiguration.TargetLocation.AccountKey == nil {
+		return nil
+	}
+	return obj.Spec.Properties.BackupConfiguration.TargetLocation.AccountKey.Index()
 }
 
 // indexDatareplicationReplicationVaultsReplicationExtensionHyperVStorageAccountSasSecretNameFromSecret an index function for datareplication_v20260501.ReplicationVaultsReplicationExtension .spec.properties.customProperties.hyperVToAzStackHCI.storageAccountSasSecretNameFromSecret

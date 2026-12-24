@@ -546,6 +546,7 @@ title: Supported Resources
 |--------------------------------------------------------|-------------|-------------|----------------|--------|
 | BillingAccountsAssociatedTenant                        | 2024-04-01  | v20240401   | v0.1.0         | -      |
 | BillingAccountsBillingProfile                          | 2024-04-01  | v20240401   | v0.1.0         | -      |
+| BillingAccountsBillingProfilesCustomersPolicy          | 2024-04-01  | v20240401   | v0.1.0         | -      |
 | BillingAccountsBillingProfilesInvoiceSection           | 2024-04-01  | v20240401   | v0.1.0         | -      |
 | BillingAccountsBillingProfilesPolicy                   | 2024-04-01  | v20240401   | v0.1.0         | -      |
 | BillingAccountsBillingRoleAssignment                   | 2024-04-01  | v20240401   | v0.1.0         | -      |
@@ -1091,12 +1092,16 @@ title: Supported Resources
 
 ### Released
 
-| Resource            | ARM Version | CRD Version | Supported From | Sample |
-|---------------------|-------------|-------------|----------------|--------|
-| MigrationService    | 2025-06-30  | v20250630   | v0.1.0         | -      |
-| Service             | 2025-06-30  | v20250630   | v0.1.0         | -      |
-| ServicesProject     | 2025-06-30  | v20250630   | v0.1.0         | -      |
-| SqlMigrationService | 2025-06-30  | v20250630   | v0.1.0         | -      |
+| Resource                            | ARM Version | CRD Version | Supported From | Sample |
+|-------------------------------------|-------------|-------------|----------------|--------|
+| ManagedInstancesDatabaseMigration   | 2025-06-30  | v20250630   | v0.1.0         | -      |
+| MigrationService                    | 2025-06-30  | v20250630   | v0.1.0         | -      |
+| MongoDatabaseMigration              | 2025-06-30  | v20250630   | v0.1.0         | -      |
+| ServersDatabaseMigration            | 2025-06-30  | v20250630   | v0.1.0         | -      |
+| Service                             | 2025-06-30  | v20250630   | v0.1.0         | -      |
+| ServicesProject                     | 2025-06-30  | v20250630   | v0.1.0         | -      |
+| SqlMigrationService                 | 2025-06-30  | v20250630   | v0.1.0         | -      |
+| SqlVirtualMachinesDatabaseMigration | 2025-06-30  | v20250630   | v0.1.0         | -      |
 
 ## DataProtection
 

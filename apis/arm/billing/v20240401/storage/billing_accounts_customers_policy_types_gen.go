@@ -242,23 +242,6 @@ type BillingAccountsCustomersPolicyOperatorSpec struct {
 	SecretExpressions    []*core.DestinationExpression `json:"secretExpressions,omitempty"`
 }
 
-// Storage version of v20240401.CustomerPolicyProperties
-// A policy at customer scope.
-type CustomerPolicyProperties struct {
-	Policies    []PolicySummary        `json:"policies,omitempty"`
-	PropertyBag genruntime.PropertyBag `json:"$propertyBag,omitempty"`
-	ViewCharges *string                `json:"viewCharges,omitempty"`
-}
-
-// Storage version of v20240401.CustomerPolicyProperties_STATUS
-// A policy at customer scope.
-type CustomerPolicyProperties_STATUS struct {
-	Policies          []PolicySummary_STATUS `json:"policies,omitempty"`
-	PropertyBag       genruntime.PropertyBag `json:"$propertyBag,omitempty"`
-	ProvisioningState *string                `json:"provisioningState,omitempty"`
-	ViewCharges       *string                `json:"viewCharges,omitempty"`
-}
-
 func init() {
 	SchemeBuilder.Register(&BillingAccountsCustomersPolicy{}, &BillingAccountsCustomersPolicyList{})
 }

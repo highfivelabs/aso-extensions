@@ -4,6 +4,209 @@ github.com/highfivelabs/aso-extensions/apis/arm/datamigration/v20250630/storage
 APIVersion: Enum (1 value)
 └── "2025-06-30"
 
+ManagedInstancesDatabaseMigration: Resource
+├── Spec: Object (6 properties)
+│   ├── AzureName: string
+│   ├── OperatorSpec: *Object (3 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── OriginalVersion: string
+│   ├── Owner: *genruntime.ArbitraryOwnerReference
+│   ├── Properties: *Object (10 properties)
+│   │   ├── BackupConfiguration: *Object (3 properties)
+│   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   ├── SourceLocation: *Object (3 properties)
+│   │   │   │   ├── AzureBlob: *Object (6 properties)
+│   │   │   │   │   ├── AccountKey: *genruntime.SecretReference
+│   │   │   │   │   ├── AuthType: *string
+│   │   │   │   │   ├── BlobContainerName: *string
+│   │   │   │   │   ├── Identity: *Object (3 properties)
+│   │   │   │   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   │   │   │   ├── Type: *string
+│   │   │   │   │   │   └── UserAssignedIdentities: Object (2 properties)[]
+│   │   │   │   │   │       ├── PropertyBag: genruntime.PropertyBag
+│   │   │   │   │   │       └── Reference: genruntime.ResourceReference
+│   │   │   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   │   │   └── StorageAccountResourceReference: *genruntime.ResourceReference
+│   │   │   │   ├── FileShare: *Object (4 properties)
+│   │   │   │   │   ├── Password: *genruntime.SecretReference
+│   │   │   │   │   ├── Path: *string
+│   │   │   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   │   │   └── Username: *string
+│   │   │   │   └── PropertyBag: genruntime.PropertyBag
+│   │   │   └── TargetLocation: *Object (3 properties)
+│   │   │       ├── AccountKey: *genruntime.SecretReference
+│   │   │       ├── PropertyBag: genruntime.PropertyBag
+│   │   │       └── StorageAccountResourceReference: *genruntime.ResourceReference
+│   │   ├── Kind: *string
+│   │   ├── MigrationOperationId: *string
+│   │   ├── MigrationServiceReference: *genruntime.ResourceReference
+│   │   ├── OfflineConfiguration: *Object (3 properties)
+│   │   │   ├── LastBackupName: *string
+│   │   │   ├── Offline: *bool
+│   │   │   └── PropertyBag: genruntime.PropertyBag
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   ├── ScopeReference: *genruntime.ResourceReference
+│   │   ├── SourceDatabaseName: *string
+│   │   ├── SourceSqlConnection: *Object (7 properties)
+│   │   │   ├── Authentication: *string
+│   │   │   ├── DataSource: *string
+│   │   │   ├── EncryptConnection: *bool
+│   │   │   ├── Password: *genruntime.SecretReference
+│   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   ├── TrustServerCertificate: *bool
+│   │   │   └── UserName: *string
+│   │   └── TargetDatabaseCollation: *string
+│   └── PropertyBag: genruntime.PropertyBag
+└── Status: Object (7 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── Id: *string
+    ├── Name: *string
+    ├── Properties: *Object (18 properties)
+    │   ├── BackupConfiguration: *Object (3 properties)
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   ├── SourceLocation: *Object (4 properties)
+    │   │   │   ├── AzureBlob: *Object (5 properties)
+    │   │   │   │   ├── AuthType: *string
+    │   │   │   │   ├── BlobContainerName: *string
+    │   │   │   │   ├── Identity: *Object (5 properties)
+    │   │   │   │   │   ├── PrincipalId: *string
+    │   │   │   │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   │   │   │   ├── TenantId: *string
+    │   │   │   │   │   ├── Type: *string
+    │   │   │   │   │   └── UserAssignedIdentities: map[string]Object (3 properties)
+    │   │   │   │   │       ├── ClientId: *string
+    │   │   │   │   │       ├── PrincipalId: *string
+    │   │   │   │   │       └── PropertyBag: genruntime.PropertyBag
+    │   │   │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   │   │   └── StorageAccountResourceId: *string
+    │   │   │   ├── FileShare: *Object (3 properties)
+    │   │   │   │   ├── Path: *string
+    │   │   │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   │   │   └── Username: *string
+    │   │   │   ├── FileStorageType: *string
+    │   │   │   └── PropertyBag: genruntime.PropertyBag
+    │   │   └── TargetLocation: *Object (2 properties)
+    │   │       ├── PropertyBag: genruntime.PropertyBag
+    │   │       └── StorageAccountResourceId: *string
+    │   ├── EndedOn: *string
+    │   ├── Kind: *string
+    │   ├── MigrationFailureError: *Object (3 properties)
+    │   │   ├── Code: *string
+    │   │   ├── Message: *string
+    │   │   └── PropertyBag: genruntime.PropertyBag
+    │   ├── MigrationOperationId: *string
+    │   ├── MigrationService: *string
+    │   ├── MigrationStatus: *string
+    │   ├── MigrationStatusDetails: *Object (14 properties)
+    │   │   ├── ActiveBackupSets: Object (12 properties)[]
+    │   │   │   ├── BackupFinishDate: *string
+    │   │   │   ├── BackupSetId: *string
+    │   │   │   ├── BackupStartDate: *string
+    │   │   │   ├── BackupType: *string
+    │   │   │   ├── FamilyCount: *int
+    │   │   │   ├── FirstLSN: *string
+    │   │   │   ├── HasBackupChecksums: *bool
+    │   │   │   ├── IgnoreReasons: string[]
+    │   │   │   ├── IsBackupRestored: *bool
+    │   │   │   ├── LastLSN: *string
+    │   │   │   ├── ListOfBackupFiles: Object (9 properties)[]
+    │   │   │   │   ├── CopyDuration: *int
+    │   │   │   │   ├── CopyThroughput: *float64
+    │   │   │   │   ├── DataRead: *int
+    │   │   │   │   ├── DataWritten: *int
+    │   │   │   │   ├── FamilySequenceNumber: *int
+    │   │   │   │   ├── FileName: *string
+    │   │   │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   │   │   ├── Status: *string
+    │   │   │   │   └── TotalSize: *int
+    │   │   │   └── PropertyBag: genruntime.PropertyBag
+    │   │   ├── BlobContainerName: *string
+    │   │   ├── CompleteRestoreErrorMessage: *string
+    │   │   ├── CurrentRestoringFilename: *string
+    │   │   ├── FileUploadBlockingErrors: string[]
+    │   │   ├── FullBackupSetInfo: *Object (12 properties)
+    │   │   │   ├── BackupFinishDate: *string
+    │   │   │   ├── BackupSetId: *string
+    │   │   │   ├── BackupStartDate: *string
+    │   │   │   ├── BackupType: *string
+    │   │   │   ├── FamilyCount: *int
+    │   │   │   ├── FirstLSN: *string
+    │   │   │   ├── HasBackupChecksums: *bool
+    │   │   │   ├── IgnoreReasons: string[]
+    │   │   │   ├── IsBackupRestored: *bool
+    │   │   │   ├── LastLSN: *string
+    │   │   │   ├── ListOfBackupFiles: Object (9 properties)[]
+    │   │   │   │   ├── CopyDuration: *int
+    │   │   │   │   ├── CopyThroughput: *float64
+    │   │   │   │   ├── DataRead: *int
+    │   │   │   │   ├── DataWritten: *int
+    │   │   │   │   ├── FamilySequenceNumber: *int
+    │   │   │   │   ├── FileName: *string
+    │   │   │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   │   │   ├── Status: *string
+    │   │   │   │   └── TotalSize: *int
+    │   │   │   └── PropertyBag: genruntime.PropertyBag
+    │   │   ├── InvalidFiles: string[]
+    │   │   ├── IsFullBackupRestored: *bool
+    │   │   ├── LastRestoredBackupSetInfo: *Object (12 properties)
+    │   │   │   ├── BackupFinishDate: *string
+    │   │   │   ├── BackupSetId: *string
+    │   │   │   ├── BackupStartDate: *string
+    │   │   │   ├── BackupType: *string
+    │   │   │   ├── FamilyCount: *int
+    │   │   │   ├── FirstLSN: *string
+    │   │   │   ├── HasBackupChecksums: *bool
+    │   │   │   ├── IgnoreReasons: string[]
+    │   │   │   ├── IsBackupRestored: *bool
+    │   │   │   ├── LastLSN: *string
+    │   │   │   ├── ListOfBackupFiles: Object (9 properties)[]
+    │   │   │   │   ├── CopyDuration: *int
+    │   │   │   │   ├── CopyThroughput: *float64
+    │   │   │   │   ├── DataRead: *int
+    │   │   │   │   ├── DataWritten: *int
+    │   │   │   │   ├── FamilySequenceNumber: *int
+    │   │   │   │   ├── FileName: *string
+    │   │   │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   │   │   ├── Status: *string
+    │   │   │   │   └── TotalSize: *int
+    │   │   │   └── PropertyBag: genruntime.PropertyBag
+    │   │   ├── LastRestoredFilename: *string
+    │   │   ├── MigrationState: *string
+    │   │   ├── PendingLogBackupsCount: *int
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   └── RestoreBlockingReason: *string
+    │   ├── OfflineConfiguration: *Object (3 properties)
+    │   │   ├── LastBackupName: *string
+    │   │   ├── Offline: *bool
+    │   │   └── PropertyBag: genruntime.PropertyBag
+    │   ├── PropertyBag: genruntime.PropertyBag
+    │   ├── ProvisioningError: *string
+    │   ├── ProvisioningState: *string
+    │   ├── Scope: *string
+    │   ├── SourceDatabaseName: *string
+    │   ├── SourceServerName: *string
+    │   ├── SourceSqlConnection: *Object (6 properties)
+    │   │   ├── Authentication: *string
+    │   │   ├── DataSource: *string
+    │   │   ├── EncryptConnection: *bool
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   ├── TrustServerCertificate: *bool
+    │   │   └── UserName: *string
+    │   ├── StartedOn: *string
+    │   └── TargetDatabaseCollation: *string
+    ├── PropertyBag: genruntime.PropertyBag
+    ├── SystemData: *Object (7 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *string
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   ├── LastModifiedByType: *string
+    │   └── PropertyBag: genruntime.PropertyBag
+    └── Type: *string
+
 MigrationService: Resource
 ├── Owner: resources/vv20191001.ResourceGroup
 ├── Spec: Object (7 properties)
@@ -34,6 +237,198 @@ MigrationService: Resource
     │   ├── LastModifiedByType: *string
     │   └── PropertyBag: genruntime.PropertyBag
     ├── Tags: map[string]string
+    └── Type: *string
+
+MongoDatabaseMigration: Resource
+├── Spec: Object (12 properties)
+│   ├── AzureName: string
+│   ├── CollectionList: Object (5 properties)[]
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   ├── SourceCollection: *string
+│   │   ├── SourceDatabase: *string
+│   │   ├── TargetCollection: *string
+│   │   └── TargetDatabase: *string
+│   ├── Kind: *string
+│   ├── MigrationOperationId: *string
+│   ├── MigrationServiceReference: *genruntime.ResourceReference
+│   ├── OperatorSpec: *Object (3 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── OriginalVersion: string
+│   ├── Owner: *genruntime.ArbitraryOwnerReference
+│   ├── PropertyBag: genruntime.PropertyBag
+│   ├── ScopeReference: *genruntime.ResourceReference
+│   ├── SourceMongoConnection: *Object (7 properties)
+│   │   ├── ConnectionString: *genruntime.SecretReference
+│   │   ├── Host: *string
+│   │   ├── Password: *genruntime.SecretReference
+│   │   ├── Port: *int
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   ├── UseSsl: *bool
+│   │   └── UserName: *string
+│   └── TargetMongoConnection: *Object (7 properties)
+│       ├── ConnectionString: *genruntime.SecretReference
+│       ├── Host: *string
+│       ├── Password: *genruntime.SecretReference
+│       ├── Port: *int
+│       ├── PropertyBag: genruntime.PropertyBag
+│       ├── UseSsl: *bool
+│       └── UserName: *string
+└── Status: Object (19 properties)
+    ├── CollectionList: Object (6 properties)[]
+    │   ├── MigrationProgressDetails: *Object (6 properties)
+    │   │   ├── DurationInSeconds: *int
+    │   │   ├── MigrationError: *string
+    │   │   ├── MigrationStatus: *string
+    │   │   ├── ProcessedDocumentCount: *int
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   └── SourceDocumentCount: *int
+    │   ├── PropertyBag: genruntime.PropertyBag
+    │   ├── SourceCollection: *string
+    │   ├── SourceDatabase: *string
+    │   ├── TargetCollection: *string
+    │   └── TargetDatabase: *string
+    ├── Conditions: conditions.Condition[]
+    ├── EndedOn: *string
+    ├── Id: *string
+    ├── Kind: *string
+    ├── MigrationFailureError: *Object (3 properties)
+    │   ├── Code: *string
+    │   ├── Message: *string
+    │   └── PropertyBag: genruntime.PropertyBag
+    ├── MigrationOperationId: *string
+    ├── MigrationService: *string
+    ├── MigrationStatus: *string
+    ├── Name: *string
+    ├── PropertyBag: genruntime.PropertyBag
+    ├── ProvisioningError: *string
+    ├── ProvisioningState: *string
+    ├── Scope: *string
+    ├── SourceMongoConnection: *Object (5 properties)
+    │   ├── Host: *string
+    │   ├── Port: *int
+    │   ├── PropertyBag: genruntime.PropertyBag
+    │   ├── UseSsl: *bool
+    │   └── UserName: *string
+    ├── StartedOn: *string
+    ├── SystemData: *Object (7 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *string
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   ├── LastModifiedByType: *string
+    │   └── PropertyBag: genruntime.PropertyBag
+    ├── TargetMongoConnection: *Object (5 properties)
+    │   ├── Host: *string
+    │   ├── Port: *int
+    │   ├── PropertyBag: genruntime.PropertyBag
+    │   ├── UseSsl: *bool
+    │   └── UserName: *string
+    └── Type: *string
+
+ServersDatabaseMigration: Resource
+├── Spec: Object (6 properties)
+│   ├── AzureName: string
+│   ├── OperatorSpec: *Object (3 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── OriginalVersion: string
+│   ├── Owner: *genruntime.ArbitraryOwnerReference
+│   ├── Properties: *Object (10 properties)
+│   │   ├── Kind: *string
+│   │   ├── MigrationOperationId: *string
+│   │   ├── MigrationServiceReference: *genruntime.ResourceReference
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   ├── ScopeReference: *genruntime.ResourceReference
+│   │   ├── SourceDatabaseName: *string
+│   │   ├── SourceSqlConnection: *Object (7 properties)
+│   │   │   ├── Authentication: *string
+│   │   │   ├── DataSource: *string
+│   │   │   ├── EncryptConnection: *bool
+│   │   │   ├── Password: *genruntime.SecretReference
+│   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   ├── TrustServerCertificate: *bool
+│   │   │   └── UserName: *string
+│   │   ├── TableList: string[]
+│   │   ├── TargetDatabaseCollation: *string
+│   │   └── TargetSqlConnection: *Object (7 properties)
+│   │       ├── Authentication: *string
+│   │       ├── DataSource: *string
+│   │       ├── EncryptConnection: *bool
+│   │       ├── Password: *genruntime.SecretReference
+│   │       ├── PropertyBag: genruntime.PropertyBag
+│   │       ├── TrustServerCertificate: *bool
+│   │       └── UserName: *string
+│   └── PropertyBag: genruntime.PropertyBag
+└── Status: Object (7 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── Id: *string
+    ├── Name: *string
+    ├── Properties: *Object (19 properties)
+    │   ├── EndedOn: *string
+    │   ├── Kind: *string
+    │   ├── MigrationFailureError: *Object (3 properties)
+    │   │   ├── Code: *string
+    │   │   ├── Message: *string
+    │   │   └── PropertyBag: genruntime.PropertyBag
+    │   ├── MigrationOperationId: *string
+    │   ├── MigrationService: *string
+    │   ├── MigrationStatus: *string
+    │   ├── MigrationStatusDetails: *Object (4 properties)
+    │   │   ├── ListOfCopyProgressDetails: Object (12 properties)[]
+    │   │   │   ├── CopyDuration: *int
+    │   │   │   ├── CopyStart: *string
+    │   │   │   ├── CopyThroughput: *float64
+    │   │   │   ├── DataRead: *int
+    │   │   │   ├── DataWritten: *int
+    │   │   │   ├── ParallelCopyType: *string
+    │   │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   │   ├── RowsCopied: *int
+    │   │   │   ├── RowsRead: *int
+    │   │   │   ├── Status: *string
+    │   │   │   ├── TableName: *string
+    │   │   │   └── UsedParallelCopies: *int
+    │   │   ├── MigrationState: *string
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   └── SqlDataCopyErrors: string[]
+    │   ├── OfflineConfiguration: *Object (2 properties)
+    │   │   ├── Offline: *bool
+    │   │   └── PropertyBag: genruntime.PropertyBag
+    │   ├── PropertyBag: genruntime.PropertyBag
+    │   ├── ProvisioningError: *string
+    │   ├── ProvisioningState: *string
+    │   ├── Scope: *string
+    │   ├── SourceDatabaseName: *string
+    │   ├── SourceServerName: *string
+    │   ├── SourceSqlConnection: *Object (6 properties)
+    │   │   ├── Authentication: *string
+    │   │   ├── DataSource: *string
+    │   │   ├── EncryptConnection: *bool
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   ├── TrustServerCertificate: *bool
+    │   │   └── UserName: *string
+    │   ├── StartedOn: *string
+    │   ├── TableList: string[]
+    │   ├── TargetDatabaseCollation: *string
+    │   └── TargetSqlConnection: *Object (6 properties)
+    │       ├── Authentication: *string
+    │       ├── DataSource: *string
+    │       ├── EncryptConnection: *bool
+    │       ├── PropertyBag: genruntime.PropertyBag
+    │       ├── TrustServerCertificate: *bool
+    │       └── UserName: *string
+    ├── PropertyBag: genruntime.PropertyBag
+    ├── SystemData: *Object (7 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *string
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   ├── LastModifiedByType: *string
+    │   └── PropertyBag: genruntime.PropertyBag
     └── Type: *string
 
 Service: Resource
@@ -410,5 +805,208 @@ SqlMigrationService: Resource
     │   ├── LastModifiedByType: *string
     │   └── PropertyBag: genruntime.PropertyBag
     ├── Tags: map[string]string
+    └── Type: *string
+
+SqlVirtualMachinesDatabaseMigration: Resource
+├── Spec: Object (6 properties)
+│   ├── AzureName: string
+│   ├── OperatorSpec: *Object (3 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── OriginalVersion: string
+│   ├── Owner: *genruntime.ArbitraryOwnerReference
+│   ├── Properties: *Object (10 properties)
+│   │   ├── BackupConfiguration: *Object (3 properties)
+│   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   ├── SourceLocation: *Object (3 properties)
+│   │   │   │   ├── AzureBlob: *Object (6 properties)
+│   │   │   │   │   ├── AccountKey: *genruntime.SecretReference
+│   │   │   │   │   ├── AuthType: *string
+│   │   │   │   │   ├── BlobContainerName: *string
+│   │   │   │   │   ├── Identity: *Object (3 properties)
+│   │   │   │   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   │   │   │   ├── Type: *string
+│   │   │   │   │   │   └── UserAssignedIdentities: Object (2 properties)[]
+│   │   │   │   │   │       ├── PropertyBag: genruntime.PropertyBag
+│   │   │   │   │   │       └── Reference: genruntime.ResourceReference
+│   │   │   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   │   │   └── StorageAccountResourceReference: *genruntime.ResourceReference
+│   │   │   │   ├── FileShare: *Object (4 properties)
+│   │   │   │   │   ├── Password: *genruntime.SecretReference
+│   │   │   │   │   ├── Path: *string
+│   │   │   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   │   │   └── Username: *string
+│   │   │   │   └── PropertyBag: genruntime.PropertyBag
+│   │   │   └── TargetLocation: *Object (3 properties)
+│   │   │       ├── AccountKey: *genruntime.SecretReference
+│   │   │       ├── PropertyBag: genruntime.PropertyBag
+│   │   │       └── StorageAccountResourceReference: *genruntime.ResourceReference
+│   │   ├── Kind: *string
+│   │   ├── MigrationOperationId: *string
+│   │   ├── MigrationServiceReference: *genruntime.ResourceReference
+│   │   ├── OfflineConfiguration: *Object (3 properties)
+│   │   │   ├── LastBackupName: *string
+│   │   │   ├── Offline: *bool
+│   │   │   └── PropertyBag: genruntime.PropertyBag
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   ├── ScopeReference: *genruntime.ResourceReference
+│   │   ├── SourceDatabaseName: *string
+│   │   ├── SourceSqlConnection: *Object (7 properties)
+│   │   │   ├── Authentication: *string
+│   │   │   ├── DataSource: *string
+│   │   │   ├── EncryptConnection: *bool
+│   │   │   ├── Password: *genruntime.SecretReference
+│   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   ├── TrustServerCertificate: *bool
+│   │   │   └── UserName: *string
+│   │   └── TargetDatabaseCollation: *string
+│   └── PropertyBag: genruntime.PropertyBag
+└── Status: Object (7 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── Id: *string
+    ├── Name: *string
+    ├── Properties: *Object (18 properties)
+    │   ├── BackupConfiguration: *Object (3 properties)
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   ├── SourceLocation: *Object (4 properties)
+    │   │   │   ├── AzureBlob: *Object (5 properties)
+    │   │   │   │   ├── AuthType: *string
+    │   │   │   │   ├── BlobContainerName: *string
+    │   │   │   │   ├── Identity: *Object (5 properties)
+    │   │   │   │   │   ├── PrincipalId: *string
+    │   │   │   │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   │   │   │   ├── TenantId: *string
+    │   │   │   │   │   ├── Type: *string
+    │   │   │   │   │   └── UserAssignedIdentities: map[string]Object (3 properties)
+    │   │   │   │   │       ├── ClientId: *string
+    │   │   │   │   │       ├── PrincipalId: *string
+    │   │   │   │   │       └── PropertyBag: genruntime.PropertyBag
+    │   │   │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   │   │   └── StorageAccountResourceId: *string
+    │   │   │   ├── FileShare: *Object (3 properties)
+    │   │   │   │   ├── Path: *string
+    │   │   │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   │   │   └── Username: *string
+    │   │   │   ├── FileStorageType: *string
+    │   │   │   └── PropertyBag: genruntime.PropertyBag
+    │   │   └── TargetLocation: *Object (2 properties)
+    │   │       ├── PropertyBag: genruntime.PropertyBag
+    │   │       └── StorageAccountResourceId: *string
+    │   ├── EndedOn: *string
+    │   ├── Kind: *string
+    │   ├── MigrationFailureError: *Object (3 properties)
+    │   │   ├── Code: *string
+    │   │   ├── Message: *string
+    │   │   └── PropertyBag: genruntime.PropertyBag
+    │   ├── MigrationOperationId: *string
+    │   ├── MigrationService: *string
+    │   ├── MigrationStatus: *string
+    │   ├── MigrationStatusDetails: *Object (14 properties)
+    │   │   ├── ActiveBackupSets: Object (12 properties)[]
+    │   │   │   ├── BackupFinishDate: *string
+    │   │   │   ├── BackupSetId: *string
+    │   │   │   ├── BackupStartDate: *string
+    │   │   │   ├── BackupType: *string
+    │   │   │   ├── FamilyCount: *int
+    │   │   │   ├── FirstLSN: *string
+    │   │   │   ├── HasBackupChecksums: *bool
+    │   │   │   ├── IgnoreReasons: string[]
+    │   │   │   ├── IsBackupRestored: *bool
+    │   │   │   ├── LastLSN: *string
+    │   │   │   ├── ListOfBackupFiles: Object (9 properties)[]
+    │   │   │   │   ├── CopyDuration: *int
+    │   │   │   │   ├── CopyThroughput: *float64
+    │   │   │   │   ├── DataRead: *int
+    │   │   │   │   ├── DataWritten: *int
+    │   │   │   │   ├── FamilySequenceNumber: *int
+    │   │   │   │   ├── FileName: *string
+    │   │   │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   │   │   ├── Status: *string
+    │   │   │   │   └── TotalSize: *int
+    │   │   │   └── PropertyBag: genruntime.PropertyBag
+    │   │   ├── BlobContainerName: *string
+    │   │   ├── CompleteRestoreErrorMessage: *string
+    │   │   ├── CurrentRestoringFilename: *string
+    │   │   ├── FileUploadBlockingErrors: string[]
+    │   │   ├── FullBackupSetInfo: *Object (12 properties)
+    │   │   │   ├── BackupFinishDate: *string
+    │   │   │   ├── BackupSetId: *string
+    │   │   │   ├── BackupStartDate: *string
+    │   │   │   ├── BackupType: *string
+    │   │   │   ├── FamilyCount: *int
+    │   │   │   ├── FirstLSN: *string
+    │   │   │   ├── HasBackupChecksums: *bool
+    │   │   │   ├── IgnoreReasons: string[]
+    │   │   │   ├── IsBackupRestored: *bool
+    │   │   │   ├── LastLSN: *string
+    │   │   │   ├── ListOfBackupFiles: Object (9 properties)[]
+    │   │   │   │   ├── CopyDuration: *int
+    │   │   │   │   ├── CopyThroughput: *float64
+    │   │   │   │   ├── DataRead: *int
+    │   │   │   │   ├── DataWritten: *int
+    │   │   │   │   ├── FamilySequenceNumber: *int
+    │   │   │   │   ├── FileName: *string
+    │   │   │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   │   │   ├── Status: *string
+    │   │   │   │   └── TotalSize: *int
+    │   │   │   └── PropertyBag: genruntime.PropertyBag
+    │   │   ├── InvalidFiles: string[]
+    │   │   ├── IsFullBackupRestored: *bool
+    │   │   ├── LastRestoredBackupSetInfo: *Object (12 properties)
+    │   │   │   ├── BackupFinishDate: *string
+    │   │   │   ├── BackupSetId: *string
+    │   │   │   ├── BackupStartDate: *string
+    │   │   │   ├── BackupType: *string
+    │   │   │   ├── FamilyCount: *int
+    │   │   │   ├── FirstLSN: *string
+    │   │   │   ├── HasBackupChecksums: *bool
+    │   │   │   ├── IgnoreReasons: string[]
+    │   │   │   ├── IsBackupRestored: *bool
+    │   │   │   ├── LastLSN: *string
+    │   │   │   ├── ListOfBackupFiles: Object (9 properties)[]
+    │   │   │   │   ├── CopyDuration: *int
+    │   │   │   │   ├── CopyThroughput: *float64
+    │   │   │   │   ├── DataRead: *int
+    │   │   │   │   ├── DataWritten: *int
+    │   │   │   │   ├── FamilySequenceNumber: *int
+    │   │   │   │   ├── FileName: *string
+    │   │   │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   │   │   ├── Status: *string
+    │   │   │   │   └── TotalSize: *int
+    │   │   │   └── PropertyBag: genruntime.PropertyBag
+    │   │   ├── LastRestoredFilename: *string
+    │   │   ├── MigrationState: *string
+    │   │   ├── PendingLogBackupsCount: *int
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   └── RestoreBlockingReason: *string
+    │   ├── OfflineConfiguration: *Object (3 properties)
+    │   │   ├── LastBackupName: *string
+    │   │   ├── Offline: *bool
+    │   │   └── PropertyBag: genruntime.PropertyBag
+    │   ├── PropertyBag: genruntime.PropertyBag
+    │   ├── ProvisioningError: *string
+    │   ├── ProvisioningState: *string
+    │   ├── Scope: *string
+    │   ├── SourceDatabaseName: *string
+    │   ├── SourceServerName: *string
+    │   ├── SourceSqlConnection: *Object (6 properties)
+    │   │   ├── Authentication: *string
+    │   │   ├── DataSource: *string
+    │   │   ├── EncryptConnection: *bool
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   ├── TrustServerCertificate: *bool
+    │   │   └── UserName: *string
+    │   ├── StartedOn: *string
+    │   └── TargetDatabaseCollation: *string
+    ├── PropertyBag: genruntime.PropertyBag
+    ├── SystemData: *Object (7 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *string
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   ├── LastModifiedByType: *string
+    │   └── PropertyBag: genruntime.PropertyBag
     └── Type: *string
 

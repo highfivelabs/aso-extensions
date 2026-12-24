@@ -302,6 +302,69 @@ BillingAccountsBillingProfile_Spec: Object (3 properties)
 │   └── Tags: map[string]string
 └── Tags: map[string]string
 
+BillingAccountsBillingProfilesCustomersPolicy_STATUS: Object (6 properties)
+├── Id: *string
+├── Name: *string
+├── Properties: *Object (3 properties)
+│   ├── Policies: Object (4 properties)[]
+│   │   ├── Name: *string
+│   │   ├── PolicyType: *Enum (3 values)
+│   │   │   ├── "Other"
+│   │   │   ├── "SystemControlled"
+│   │   │   └── "UserControlled"
+│   │   ├── Scope: *string
+│   │   └── Value: *string
+│   ├── ProvisioningState: *Enum (11 values)
+│   │   ├── "Canceled"
+│   │   ├── "ConfirmedBilling"
+│   │   ├── "Created"
+│   │   ├── "Creating"
+│   │   ├── "Expired"
+│   │   ├── "Failed"
+│   │   ├── "New"
+│   │   ├── "Pending"
+│   │   ├── "PendingBilling"
+│   │   ├── "Provisioning"
+│   │   └── "Succeeded"
+│   └── ViewCharges: *Enum (3 values)
+│       ├── "Allowed"
+│       ├── "NotAllowed"
+│       └── "Other"
+├── SystemData: *Object (6 properties)
+│   ├── CreatedAt: *string
+│   ├── CreatedBy: *string
+│   ├── CreatedByType: *Enum (4 values)
+│   │   ├── "Application"
+│   │   ├── "Key"
+│   │   ├── "ManagedIdentity"
+│   │   └── "User"
+│   ├── LastModifiedAt: *string
+│   ├── LastModifiedBy: *string
+│   └── LastModifiedByType: *Enum (4 values)
+│       ├── "Application"
+│       ├── "Key"
+│       ├── "ManagedIdentity"
+│       └── "User"
+├── Tags: map[string]string
+└── Type: *string
+
+BillingAccountsBillingProfilesCustomersPolicy_Spec: Object (3 properties)
+├── Name: string
+├── Properties: *Object (2 properties)
+│   ├── Policies: Object (4 properties)[]
+│   │   ├── Name: *string
+│   │   ├── PolicyType: *Enum (3 values)
+│   │   │   ├── "Other"
+│   │   │   ├── "SystemControlled"
+│   │   │   └── "UserControlled"
+│   │   ├── Scope: *string
+│   │   └── Value: *string
+│   └── ViewCharges: *Enum (3 values)
+│       ├── "Allowed"
+│       ├── "NotAllowed"
+│       └── "Other"
+└── Tags: map[string]string
+
 BillingAccountsBillingProfilesInvoiceSection_STATUS: Object (6 properties)
 ├── Id: *string
 ├── Name: *string

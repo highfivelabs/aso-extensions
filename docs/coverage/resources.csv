@@ -508,7 +508,7 @@ Microsoft.Batch,Microsoft.Batch/batchAccounts/certificates,5,,0,,0,5,false,spec_
 Microsoft.Batch,Microsoft.Batch/batchAccounts/pools,154,,0,batch.azure.hfl.dev/BatchAccountsPool,154,0,false,spec_api=2025-06-01; ours_api=2025-06-01,146,0,146,0
 Microsoft.Billing,Microsoft.Billing/billingAccounts/associatedTenants,5,,0,billing.azure.hfl.dev/BillingAccountsAssociatedTenant,5,0,false,spec_api=2024-04-01; ours_api=2024-04-01,5,0,5,0
 Microsoft.Billing,Microsoft.Billing/billingAccounts/billingProfiles,60,,0,billing.azure.hfl.dev/BillingAccountsBillingProfile,60,0,false,spec_api=2024-04-01; ours_api=2024-04-01,60,0,60,0
-Microsoft.Billing,Microsoft.Billing/billingAccounts/billingProfiles/customers/policies,6,,0,,0,6,false,spec_api=2024-04-01,6,0,6,0
+Microsoft.Billing,Microsoft.Billing/billingAccounts/billingProfiles/customers/policies,6,,0,billing.azure.hfl.dev/BillingAccountsBillingProfilesCustomersPolicy,6,0,false,spec_api=2024-04-01; ours_api=2024-04-01,6,0,6,0
 Microsoft.Billing,Microsoft.Billing/billingAccounts/billingProfiles/customers/transfers,2,,0,,0,2,false,spec_api=2024-04-01,2,0,0,2
 Microsoft.Billing,Microsoft.Billing/billingAccounts/billingProfiles/instructions,4,,0,,0,4,false,spec_api=2020-05-01,4,0,0,4
 Microsoft.Billing,Microsoft.Billing/billingAccounts/billingProfiles/invoiceSections,6,,0,billing.azure.hfl.dev/BillingAccountsBillingProfilesInvoiceSection,6,0,false,spec_api=2024-04-01; ours_api=2024-04-01,6,0,6,0
@@ -822,7 +822,7 @@ Microsoft.DataLakeStore,Microsoft.DataLakeStore/accounts,20,,0,,0,20,false,spec_
 Microsoft.DataLakeStore,Microsoft.DataLakeStore/accounts/firewallRules,2,,0,,0,2,false,spec_api=2016-11-01,2,0,0,2
 Microsoft.DataLakeStore,Microsoft.DataLakeStore/accounts/trustedIdProviders,1,,0,,0,1,false,spec_api=2016-11-01,1,0,0,1
 Microsoft.DataLakeStore,Microsoft.DataLakeStore/accounts/virtualNetworkRules,1,,0,,0,1,false,spec_api=2016-11-01,1,0,0,1
-Microsoft.DataMigration,Microsoft.DataMigration/databaseMigrations,49,,0,,0,49,false,spec_api=2025-06-30,43,0,0,43
+Microsoft.DataMigration,Microsoft.DataMigration/databaseMigrations,49,,0,datamigration.azure.hfl.dev/ManagedInstancesDatabaseMigration;datamigration.azure.hfl.dev/MongoDatabaseMigration;datamigration.azure.hfl.dev/ServersDatabaseMigration;datamigration.azure.hfl.dev/SqlVirtualMachinesDatabaseMigration,48,1,false,spec_api=2025-06-30; ours_api=2025-06-30,43,0,42,1
 Microsoft.DataMigration,Microsoft.DataMigration/migrationServices,3,,0,datamigration.azure.hfl.dev/MigrationService,2,1,false,spec_api=2025-06-30; ours_api=2025-06-30,3,0,2,1
 Microsoft.DataMigration,Microsoft.DataMigration/services,14,,0,datamigration.azure.hfl.dev/Service,14,0,false,spec_api=2025-06-30; ours_api=2025-06-30,14,0,14,0
 Microsoft.DataMigration,Microsoft.DataMigration/services/projects,46,,0,datamigration.azure.hfl.dev/ServicesProject,42,4,false,spec_api=2025-06-30; ours_api=2025-06-30,46,0,42,4

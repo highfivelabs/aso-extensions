@@ -286,26 +286,6 @@ type EnterpriseAgreementPolicies_STATUS struct {
 	PropertyBag                genruntime.PropertyBag `json:"$propertyBag,omitempty"`
 }
 
-// Storage version of v20240401.PolicySummary
-// The summary of the policy.
-type PolicySummary struct {
-	Name        *string                `json:"name,omitempty"`
-	PolicyType  *string                `json:"policyType,omitempty"`
-	PropertyBag genruntime.PropertyBag `json:"$propertyBag,omitempty"`
-	Scope       *string                `json:"scope,omitempty"`
-	Value       *string                `json:"value,omitempty"`
-}
-
-// Storage version of v20240401.PolicySummary_STATUS
-// The summary of the policy.
-type PolicySummary_STATUS struct {
-	Name        *string                `json:"name,omitempty"`
-	PolicyType  *string                `json:"policyType,omitempty"`
-	PropertyBag genruntime.PropertyBag `json:"$propertyBag,omitempty"`
-	Scope       *string                `json:"scope,omitempty"`
-	Value       *string                `json:"value,omitempty"`
-}
-
 func init() {
 	SchemeBuilder.Register(&BillingAccountsBillingProfilesPolicy{}, &BillingAccountsBillingProfilesPolicyList{})
 }

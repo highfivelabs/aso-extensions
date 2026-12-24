@@ -274,6 +274,7 @@ batch.azure.hfl.dev/BatchAccountsApplication,Microsoft.Batch/batchAccounts/appli
 batch.azure.hfl.dev/BatchAccountsPool,Microsoft.Batch/batchAccounts/pools,conformance,azurerm_batch_pool,false,0,0,0,0,0,0,0,agrees
 billing.azure.hfl.dev/BillingAccountsAssociatedTenant,Microsoft.Billing/billingAccounts/associatedTenants,conformance,,no Upjet resource,,,,,,,,
 billing.azure.hfl.dev/BillingAccountsBillingProfile,Microsoft.Billing/billingAccounts/billingProfiles,conformance,,no Upjet resource,,,,,,,,
+billing.azure.hfl.dev/BillingAccountsBillingProfilesCustomersPolicy,Microsoft.Billing/billingAccounts/billingProfiles/customers/policies,conformance,,no Upjet resource,,,,,,,,
 billing.azure.hfl.dev/BillingAccountsBillingProfilesInvoiceSection,Microsoft.Billing/billingAccounts/billingProfiles/invoiceSections,conformance,,no Upjet resource,,,,,,,,
 billing.azure.hfl.dev/BillingAccountsBillingProfilesPolicy,Microsoft.Billing/billingAccounts/billingProfiles/policies,conformance,,no Upjet resource,,,,,,,,
 billing.azure.hfl.dev/BillingAccountsBillingRoleAssignment,Microsoft.Billing/billingAccounts/billingRoleAssignments,conformance,,no Upjet resource,,,,,,,,
@@ -524,10 +525,14 @@ datafactory.azure.hfl.dev/FactoriesManagedVirtualNetworksManagedPrivateEndpoint,
 datafactory.azure.hfl.dev/FactoriesPipeline,Microsoft.DataFactory/factories/pipelines,conformance,azurerm_data_factory_pipeline,true,0,1,0,0,0,2,0,n/a (no provider path)
 datafactory.azure.hfl.dev/FactoriesPrivateEndpointConnection,Microsoft.DataFactory/factories/privateEndpointConnections,conformance,,no Upjet resource,,,,,,,,
 datafactory.azure.hfl.dev/FactoriesTrigger,Microsoft.DataFactory/factories/triggers,conformance,azurerm_data_factory_trigger_blob_event;azurerm_data_factory_trigger_custom_event;azurerm_data_factory_trigger_schedule,true,2,3,0,0,3,3,0,n/a (no provider path)
+datamigration.azure.hfl.dev/ManagedInstancesDatabaseMigration,Microsoft.DataMigration/databaseMigrations,conformance,,no Upjet resource,,,,,,,,
 datamigration.azure.hfl.dev/MigrationService,Microsoft.DataMigration/migrationServices,conformance,,no Upjet resource,,,,,,,,
+datamigration.azure.hfl.dev/MongoDatabaseMigration,Microsoft.DataMigration/databaseMigrations,conformance,,no Upjet resource,,,,,,,,
+datamigration.azure.hfl.dev/ServersDatabaseMigration,Microsoft.DataMigration/databaseMigrations,conformance,,no Upjet resource,,,,,,,,
 datamigration.azure.hfl.dev/Service,Microsoft.DataMigration/services,conformance,azurerm_database_migration_service,true,1,1,0,0,0,1,1,agrees
 datamigration.azure.hfl.dev/ServicesProject,Microsoft.DataMigration/services/projects,conformance,,no Upjet resource,,,,,,,,
 datamigration.azure.hfl.dev/SqlMigrationService,Microsoft.DataMigration/sqlMigrationServices,conformance,,no Upjet resource,,,,,,,,
+datamigration.azure.hfl.dev/SqlVirtualMachinesDatabaseMigration,Microsoft.DataMigration/databaseMigrations,conformance,,no Upjet resource,,,,,,,,
 dataprotection.azure.hfl.dev/BackupVaultsBackupResourceGuardProxy,Microsoft.DataProtection/backupVaults/backupResourceGuardProxies,conformance,,no Upjet resource,,,,,,,,
 dataprotection.azure.hfl.dev/ResourceGuard,Microsoft.DataProtection/resourceGuards,conformance,azurerm_data_protection_resource_guard,true,0,1,0,0,0,1,0,agrees
 datareplication.azure.hfl.dev/ReplicationFabric,Microsoft.DataReplication/replicationFabrics,conformance,,no Upjet resource,,,,,,,,

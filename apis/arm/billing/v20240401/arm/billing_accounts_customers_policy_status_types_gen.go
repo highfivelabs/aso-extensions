@@ -25,16 +25,3 @@ type BillingAccountsCustomersPolicy_STATUS struct {
 	// Type: The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
 	Type *string `json:"type,omitempty"`
 }
-
-// A policy at customer scope.
-type CustomerPolicyProperties_STATUS struct {
-	// Policies: List of all policies defined at the billing scope.
-	Policies []PolicySummary_STATUS `json:"policies,omitempty"`
-
-	// ProvisioningState: The provisioning state of the resource during a long-running operation.
-	ProvisioningState *ProvisioningState_STATUS `json:"provisioningState,omitempty"`
-
-	// ViewCharges: The policy that controls whether the users in customer's organization can view charges at pay-as-you-go
-	// prices.
-	ViewCharges *ViewChargesPolicy_STATUS `json:"viewCharges,omitempty"`
-}

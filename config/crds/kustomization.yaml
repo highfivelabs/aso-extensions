@@ -277,6 +277,7 @@ resources:
 - batch.azure.hfl.dev_batchaccountspools.yaml
 - billing.azure.hfl.dev_billingaccountsassociatedtenants.yaml
 - billing.azure.hfl.dev_billingaccountsbillingprofiles.yaml
+- billing.azure.hfl.dev_billingaccountsbillingprofilescustomerspolicies.yaml
 - billing.azure.hfl.dev_billingaccountsbillingprofilesinvoicesections.yaml
 - billing.azure.hfl.dev_billingaccountsbillingprofilespolicies.yaml
 - billing.azure.hfl.dev_billingaccountsbillingroleassignments.yaml
@@ -527,10 +528,14 @@ resources:
 - datafactory.azure.hfl.dev_factoriespipelines.yaml
 - datafactory.azure.hfl.dev_factoriesprivateendpointconnections.yaml
 - datafactory.azure.hfl.dev_factoriestriggers.yaml
+- datamigration.azure.hfl.dev_managedinstancesdatabasemigrations.yaml
 - datamigration.azure.hfl.dev_migrationservices.yaml
+- datamigration.azure.hfl.dev_mongodatabasemigrations.yaml
+- datamigration.azure.hfl.dev_serversdatabasemigrations.yaml
 - datamigration.azure.hfl.dev_services.yaml
 - datamigration.azure.hfl.dev_servicesprojects.yaml
 - datamigration.azure.hfl.dev_sqlmigrationservices.yaml
+- datamigration.azure.hfl.dev_sqlvirtualmachinesdatabasemigrations.yaml
 - dataprotection.azure.hfl.dev_backupvaultsbackupresourceguardproxies.yaml
 - dataprotection.azure.hfl.dev_resourceguards.yaml
 - datareplication.azure.hfl.dev_replicationfabrics.yaml

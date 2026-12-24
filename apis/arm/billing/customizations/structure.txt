@@ -5,6 +5,8 @@ BillingAccountsAssociatedTenantExtension: Object (0 properties)
 
 BillingAccountsBillingProfileExtension: Object (0 properties)
 
+BillingAccountsBillingProfilesCustomersPolicyExtension: Object (0 properties)
+
 BillingAccountsBillingProfilesInvoiceSectionExtension: Object (0 properties)
 
 BillingAccountsBillingProfilesPolicyExtension: Object (0 properties)

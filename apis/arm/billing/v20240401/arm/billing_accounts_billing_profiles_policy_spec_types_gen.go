@@ -110,21 +110,6 @@ var marketplacePurchasesPolicy_Values = map[string]MarketplacePurchasesPolicy{
 	"other":           MarketplacePurchasesPolicy_Other,
 }
 
-// The summary of the policy.
-type PolicySummary struct {
-	// Name: The name of the policy.
-	Name *string `json:"name,omitempty"`
-
-	// PolicyType: The type of the policy.
-	PolicyType *PolicyType `json:"policyType,omitempty"`
-
-	// Scope: The scope at which the policy is defined.
-	Scope *string `json:"scope,omitempty"`
-
-	// Value: The value of the policy.
-	Value *string `json:"value,omitempty"`
-}
-
 // The policy that controls whether Azure reservation purchases are allowed.
 // +kubebuilder:validation:Enum={"Allowed","Disabled","NotAllowed","Other"}
 type ReservationPurchasesPolicy string
@@ -161,23 +146,6 @@ var savingsPlanPurchasesPolicy_Values = map[string]SavingsPlanPurchasesPolicy{
 	"disabled":   SavingsPlanPurchasesPolicy_Disabled,
 	"notallowed": SavingsPlanPurchasesPolicy_NotAllowed,
 	"other":      SavingsPlanPurchasesPolicy_Other,
-}
-
-// The policy that controls whether the users in customer's organization can view charges at pay-as-you-go prices.
-// +kubebuilder:validation:Enum={"Allowed","NotAllowed","Other"}
-type ViewChargesPolicy string
-
-const (
-	ViewChargesPolicy_Allowed    = ViewChargesPolicy("Allowed")
-	ViewChargesPolicy_NotAllowed = ViewChargesPolicy("NotAllowed")
-	ViewChargesPolicy_Other      = ViewChargesPolicy("Other")
-)
-
-// Mapping from string to ViewChargesPolicy
-var viewChargesPolicy_Values = map[string]ViewChargesPolicy{
-	"allowed":    ViewChargesPolicy_Allowed,
-	"notallowed": ViewChargesPolicy_NotAllowed,
-	"other":      ViewChargesPolicy_Other,
 }
 
 // The policy that controls whether account owner can view charges.
@@ -237,21 +205,4 @@ var enrollmentDepartmentAdminViewCharges_Values = map[string]EnrollmentDepartmen
 	"disabled":   EnrollmentDepartmentAdminViewCharges_Disabled,
 	"notallowed": EnrollmentDepartmentAdminViewCharges_NotAllowed,
 	"other":      EnrollmentDepartmentAdminViewCharges_Other,
-}
-
-// The type of the policy.
-// +kubebuilder:validation:Enum={"Other","SystemControlled","UserControlled"}
-type PolicyType string
-
-const (
-	PolicyType_Other            = PolicyType("Other")
-	PolicyType_SystemControlled = PolicyType("SystemControlled")
-	PolicyType_UserControlled   = PolicyType("UserControlled")
-)
-
-// Mapping from string to PolicyType
-var policyType_Values = map[string]PolicyType{
-	"other":            PolicyType_Other,
-	"systemcontrolled": PolicyType_SystemControlled,
-	"usercontrolled":   PolicyType_UserControlled,
 }

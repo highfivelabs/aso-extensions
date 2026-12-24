@@ -325,6 +325,74 @@ BillingAccountsBillingProfile: Resource
     ├── Tags: map[string]string
     └── Type: *string
 
+BillingAccountsBillingProfilesCustomersPolicy: Resource
+├── Owner: resources/vv20191001.ResourceGroup
+├── Spec: Object (4 properties)
+│   ├── OperatorSpec: *Object (2 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── Properties: *Object (2 properties)
+│   │   ├── Policies: Object (4 properties)[]
+│   │   │   ├── Name: *string
+│   │   │   ├── PolicyType: *Enum (3 values)
+│   │   │   │   ├── "Other"
+│   │   │   │   ├── "SystemControlled"
+│   │   │   │   └── "UserControlled"
+│   │   │   ├── Scope: *string
+│   │   │   └── Value: *string
+│   │   └── ViewCharges: *Enum (3 values)
+│   │       ├── "Allowed"
+│   │       ├── "NotAllowed"
+│   │       └── "Other"
+│   └── Tags: map[string]string
+└── Status: Object (7 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── Id: *string
+    ├── Name: *string
+    ├── Properties: *Object (3 properties)
+    │   ├── Policies: Object (4 properties)[]
+    │   │   ├── Name: *string
+    │   │   ├── PolicyType: *Enum (3 values)
+    │   │   │   ├── "Other"
+    │   │   │   ├── "SystemControlled"
+    │   │   │   └── "UserControlled"
+    │   │   ├── Scope: *string
+    │   │   └── Value: *string
+    │   ├── ProvisioningState: *Enum (11 values)
+    │   │   ├── "Canceled"
+    │   │   ├── "ConfirmedBilling"
+    │   │   ├── "Created"
+    │   │   ├── "Creating"
+    │   │   ├── "Expired"
+    │   │   ├── "Failed"
+    │   │   ├── "New"
+    │   │   ├── "Pending"
+    │   │   ├── "PendingBilling"
+    │   │   ├── "Provisioning"
+    │   │   └── "Succeeded"
+    │   └── ViewCharges: *Enum (3 values)
+    │       ├── "Allowed"
+    │       ├── "NotAllowed"
+    │       └── "Other"
+    ├── SystemData: *Object (6 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *Enum (4 values)
+    │   │   ├── "Application"
+    │   │   ├── "Key"
+    │   │   ├── "ManagedIdentity"
+    │   │   └── "User"
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   └── LastModifiedByType: *Enum (4 values)
+    │       ├── "Application"
+    │       ├── "Key"
+    │       ├── "ManagedIdentity"
+    │       └── "User"
+    ├── Tags: map[string]string
+    └── Type: *string
+
 BillingAccountsBillingProfilesInvoiceSection: Resource
 ├── Owner: BillingAccountsBillingProfile
 ├── Spec: Object (5 properties)
