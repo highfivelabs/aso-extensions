@@ -53,6 +53,7 @@ rules:
   - community.azure.hfl.dev
   - commvault.azure.hfl.dev
   - compute.azure.hfl.dev
+  - computebulkactions.azure.hfl.dev
   - computelimit.azure.hfl.dev
   - confidentialledger.azure.hfl.dev
   - confluent.azure.hfl.dev
@@ -147,6 +148,7 @@ rules:
   - managedidentity.azure.hfl.dev
   - managednetwork.azure.hfl.dev
   - managednetworkfabric.azure.hfl.dev
+  - managedops.azure.hfl.dev
   - managedservices.azure.hfl.dev
   - management.azure.hfl.dev
   - manufacturingplatform.azure.hfl.dev
@@ -177,12 +179,15 @@ rules:
   - pinecone.azure.hfl.dev
   - platformvalidation.azure.hfl.dev
   - policyinsights.azure.hfl.dev
+  - portal.azure.hfl.dev
   - powerbidedicated.azure.hfl.dev
   - powerplatform.azure.hfl.dev
+  - programenrollment.azure.hfl.dev
   - programmableconnectivity.azure.hfl.dev
   - providerhub.azure.hfl.dev
   - purestorage.azure.hfl.dev
   - purview.azure.hfl.dev
+  - quantum.azure.hfl.dev
   - qumulo.azure.hfl.dev
   - quota.azure.hfl.dev
   - recommendationsservice.azure.hfl.dev
@@ -192,6 +197,7 @@ rules:
   - resourceconnector.azure.hfl.dev
   - resourcegraph.azure.hfl.dev
   - resources.azure.hfl.dev
+  - saas.azure.hfl.dev
   - scvmm.azure.hfl.dev
   - search.azure.hfl.dev
   - secretsynccontroller.azure.hfl.dev
@@ -221,6 +227,8 @@ rules:
   - streamanalytics.azure.hfl.dev
   - subscription.azure.hfl.dev
   - synapse.azure.hfl.dev
+  - syntex.azure.hfl.dev
+  - verifiedid.azure.hfl.dev
   - videoindexer.azure.hfl.dev
   - virtualmachineimages.azure.hfl.dev
   - web.azure.hfl.dev
@@ -276,6 +284,7 @@ rules:
   - community.azure.hfl.dev
   - commvault.azure.hfl.dev
   - compute.azure.hfl.dev
+  - computebulkactions.azure.hfl.dev
   - computelimit.azure.hfl.dev
   - confidentialledger.azure.hfl.dev
   - confluent.azure.hfl.dev
@@ -370,6 +379,7 @@ rules:
   - managedidentity.azure.hfl.dev
   - managednetwork.azure.hfl.dev
   - managednetworkfabric.azure.hfl.dev
+  - managedops.azure.hfl.dev
   - managedservices.azure.hfl.dev
   - management.azure.hfl.dev
   - manufacturingplatform.azure.hfl.dev
@@ -400,12 +410,15 @@ rules:
   - pinecone.azure.hfl.dev
   - platformvalidation.azure.hfl.dev
   - policyinsights.azure.hfl.dev
+  - portal.azure.hfl.dev
   - powerbidedicated.azure.hfl.dev
   - powerplatform.azure.hfl.dev
+  - programenrollment.azure.hfl.dev
   - programmableconnectivity.azure.hfl.dev
   - providerhub.azure.hfl.dev
   - purestorage.azure.hfl.dev
   - purview.azure.hfl.dev
+  - quantum.azure.hfl.dev
   - qumulo.azure.hfl.dev
   - quota.azure.hfl.dev
   - recommendationsservice.azure.hfl.dev
@@ -415,6 +428,7 @@ rules:
   - resourceconnector.azure.hfl.dev
   - resourcegraph.azure.hfl.dev
   - resources.azure.hfl.dev
+  - saas.azure.hfl.dev
   - scvmm.azure.hfl.dev
   - search.azure.hfl.dev
   - secretsynccontroller.azure.hfl.dev
@@ -444,6 +458,8 @@ rules:
   - streamanalytics.azure.hfl.dev
   - subscription.azure.hfl.dev
   - synapse.azure.hfl.dev
+  - syntex.azure.hfl.dev
+  - verifiedid.azure.hfl.dev
   - videoindexer.azure.hfl.dev
   - virtualmachineimages.azure.hfl.dev
   - web.azure.hfl.dev

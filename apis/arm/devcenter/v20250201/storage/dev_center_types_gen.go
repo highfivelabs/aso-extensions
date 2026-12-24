@@ -222,6 +222,7 @@ func (center *DevCenter_Spec) ConvertSpecTo(destination genruntime.ConvertibleSp
 }
 
 // Storage version of v20250201.DevCenter_STATUS
+// Represents a devcenter resource.
 type DevCenter_STATUS struct {
 	Conditions                 []conditions.Condition                  `json:"conditions,omitempty"`
 	DevBoxProvisioningSettings *DevBoxProvisioningSettings_STATUS      `json:"devBoxProvisioningSettings,omitempty"`

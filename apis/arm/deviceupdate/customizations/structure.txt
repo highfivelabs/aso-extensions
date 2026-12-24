@@ -7,3 +7,5 @@ AccountsInstanceExtension: Object (0 properties)
 
 AccountsPrivateEndpointConnectionExtension: Object (0 properties)
 
+UpdateInstanceExtension: Object (0 properties)
+

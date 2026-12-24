@@ -522,7 +522,7 @@ Microsoft.Billing,Microsoft.Billing/billingAccounts/enrollmentAccounts/billingRo
 Microsoft.Billing,Microsoft.Billing/billingAccounts/migrations,3,,0,,0,3,false,spec_api=2024-08-01-preview; spec-preview-only,3,0,0,3
 Microsoft.Billing,Microsoft.Billing/billingAccounts/policies,11,,0,billing.azure.hfl.dev/BillingAccountsPolicy,11,0,false,spec_api=2024-04-01; ours_api=2024-04-01,7,0,7,0
 Microsoft.Billing,Microsoft.Billing/billingRequests,19,,0,,0,19,false,spec_api=2024-04-01,19,0,0,19
-Microsoft.Billing,Microsoft.Billing/promotions,4,,0,,0,4,false,spec_api=2020-11-01-preview; spec-preview-only,4,0,0,4
+Microsoft.Billing,Microsoft.Billing/promotions,4,,0,billing.azure.hfl.dev/Promotion,3,1,false,spec_api=2020-11-01-preview; spec-preview-only; ours_api=2020-11-01-preview,4,0,3,1
 Microsoft.BillingBenefits,Microsoft.BillingBenefits/conditionalCredits,30,,0,billingbenefits.azure.hfl.dev/ConditionalCredit,30,0,false,spec_api=2026-06-01; ours_api=2026-06-01,30,0,30,0
 Microsoft.BillingBenefits,Microsoft.BillingBenefits/credits,40,,0,billingbenefits.azure.hfl.dev/Credit,40,0,false,spec_api=2026-06-01; ours_api=2026-06-01,30,0,30,0
 Microsoft.BillingBenefits,Microsoft.BillingBenefits/credits/sources,21,,0,billingbenefits.azure.hfl.dev/CreditsSource,21,0,false,spec_api=2026-06-01; ours_api=2026-06-01,11,0,11,0
@@ -576,7 +576,7 @@ Microsoft.Cdn,Microsoft.Cdn/profiles/securityPolicies,6,cdn.azure.com/SecurityPo
 Microsoft.CertificateRegistration,Microsoft.CertificateRegistration/certificateOrders,11,,0,certificateregistration.azure.hfl.dev/CertificateOrder,11,0,false,spec_api=2024-11-01; ours_api=2024-11-01,11,0,11,0
 Microsoft.CertificateRegistration,Microsoft.CertificateRegistration/certificateOrders/certificates,5,,0,certificateregistration.azure.hfl.dev/CertificateOrdersCertificate,5,0,false,spec_api=2024-11-01; ours_api=2024-11-01,5,0,5,0
 Microsoft.Chaos,Microsoft.Chaos/experiments,20,,0,chaos.azure.hfl.dev/Experiment,20,0,false,spec_api=2025-01-01; ours_api=2025-01-01,20,0,20,0
-Microsoft.Chaos,Microsoft.Chaos/privateAccesses,3,,0,,0,3,false,spec_api=2024-03-22-preview; spec-preview-only,3,0,0,3
+Microsoft.Chaos,Microsoft.Chaos/privateAccesses,3,,0,chaos.azure.hfl.dev/PrivateAccess,3,0,false,spec_api=2024-03-22-preview; spec-preview-only; ours_api=2024-03-22-preview,3,0,3,0
 Microsoft.Chaos,Microsoft.Chaos/targets,2,,0,chaos.azure.hfl.dev/Target,2,0,false,spec_api=2025-01-01; ours_api=2025-01-01,2,0,2,0
 Microsoft.Chaos,Microsoft.Chaos/targets/capabilities,1,,0,chaos.azure.hfl.dev/TargetsCapability,0,1,false,spec_api=2025-01-01; ours_api=2025-01-01,1,0,0,1
 Microsoft.CloudHealth,Microsoft.CloudHealth/healthmodels,5,,0,cloudhealth.azure.hfl.dev/HealthModel,4,1,false,spec_api=2026-11-01; ours_api=2026-11-01,5,0,4,1
@@ -666,7 +666,7 @@ Microsoft.Compute.Admin,Microsoft.Compute.Admin/locations/artifactTypes/publishe
 Microsoft.Compute.Admin,Microsoft.Compute.Admin/locations/artifactTypes/publishers/types/versions,8,,0,,0,8,false,spec_api=2015-12-01-preview; spec-preview-only,8,0,0,8
 Microsoft.Compute.Admin,Microsoft.Compute.Admin/locations/diskmigrationjobs,4,,0,,0,4,false,spec_api=2021-09-01,4,0,0,4
 Microsoft.Compute.Admin,Microsoft.Compute.Admin/locations/quotas,9,,0,,0,9,false,spec_api=2021-01-01,9,0,0,9
-Microsoft.ComputeBulkActions,Microsoft.ComputeBulkActions/locations/launchBulkInstancesOperations,218,,0,,0,218,false,spec_api=2026-02-01-preview; spec-preview-only,213,0,0,213
+Microsoft.ComputeBulkActions,Microsoft.ComputeBulkActions/locations/launchBulkInstancesOperations,218,,0,computebulkactions.azure.hfl.dev/LaunchBulkInstancesOperation,217,1,false,spec_api=2026-02-01-preview; spec-preview-only; ours_api=2026-02-01-preview,213,0,212,1
 Microsoft.ComputeLimit,Microsoft.ComputeLimit/locations/guestSubscriptions,1,,0,computelimit.azure.hfl.dev/GuestSubscription,0,1,false,spec_api=2026-07-31; ours_api=2026-07-31,1,0,0,1
 Microsoft.ComputeLimit,Microsoft.ComputeLimit/locations/sharedLimitCaps,2,,0,computelimit.azure.hfl.dev/SharedLimitCap,2,0,false,spec_api=2026-07-31; ours_api=2026-07-31,2,0,2,0
 Microsoft.ComputeLimit,Microsoft.ComputeLimit/locations/sharedLimitCaps/memberCapOverrides,1,,0,computelimit.azure.hfl.dev/SharedLimitCapsMemberCapOverride,1,0,false,spec_api=2026-07-31; ours_api=2026-07-31,1,0,1,0
@@ -918,7 +918,7 @@ Microsoft.DevCenter,Microsoft.DevCenter/devcenters,12,,0,devcenter.azure.hfl.dev
 Microsoft.DevCenter,Microsoft.DevCenter/devcenters/attachednetworks,1,,0,devcenter.azure.hfl.dev/DevCentersAttachedNetwork,1,0,false,spec_api=2025-02-01; ours_api=2025-02-01,1,0,1,0
 Microsoft.DevCenter,Microsoft.DevCenter/devcenters/catalogs,10,,0,devcenter.azure.hfl.dev/DevCentersCatalog,10,0,false,spec_api=2025-02-01; ours_api=2025-02-01,10,0,10,0
 Microsoft.DevCenter,Microsoft.DevCenter/devcenters/devboxdefinitions,10,,0,devcenter.azure.hfl.dev/DevCentersDevBoxDefinition,10,0,false,spec_api=2025-02-01; ours_api=2025-02-01,10,0,10,0
-Microsoft.DevCenter,Microsoft.DevCenter/devcenters/encryptionSets,8,,0,,0,8,false,spec_api=2026-01-01-preview; spec-preview-only,8,0,0,8
+Microsoft.DevCenter,Microsoft.DevCenter/devcenters/encryptionSets,8,,0,devcenter.azure.hfl.dev/DevCentersEncryptionSet,8,0,false,spec_api=2026-01-01-preview; spec-preview-only; ours_api=2026-01-01-preview,8,0,8,0
 Microsoft.DevCenter,Microsoft.DevCenter/devcenters/environmentTypes,2,,0,devcenter.azure.hfl.dev/DevCentersEnvironmentType,2,0,false,spec_api=2025-02-01; ours_api=2025-02-01,2,0,2,0
 Microsoft.DevCenter,Microsoft.DevCenter/devcenters/galleries,1,,0,devcenter.azure.hfl.dev/DevCentersGallery,1,0,false,spec_api=2025-02-01; ours_api=2025-02-01,1,0,1,0
 Microsoft.DevCenter,Microsoft.DevCenter/devcenters/projectPolicies,5,,0,devcenter.azure.hfl.dev/DevCentersProjectPolicy,5,0,false,spec_api=2025-02-01; ours_api=2025-02-01,5,0,5,0
@@ -928,7 +928,7 @@ Microsoft.DevCenter,Microsoft.DevCenter/projects/catalogs,10,,0,devcenter.azure.
 Microsoft.DevCenter,Microsoft.DevCenter/projects/environmentTypes,9,,0,devcenter.azure.hfl.dev/ProjectsEnvironmentType,7,2,false,spec_api=2025-02-01; ours_api=2025-02-01,9,0,7,2
 Microsoft.DevCenter,Microsoft.DevCenter/projects/pools,21,,0,devcenter.azure.hfl.dev/ProjectsPool,21,0,false,spec_api=2025-02-01; ours_api=2025-02-01,16,0,16,0
 Microsoft.DevCenter,Microsoft.DevCenter/projects/pools/schedules,7,,0,devcenter.azure.hfl.dev/ProjectsPoolsSchedule,7,0,false,spec_api=2025-02-01; ours_api=2025-02-01,7,0,7,0
-Microsoft.DevHub,Microsoft.DevHub/iacProfiles,20,,0,,0,20,false,spec_api=2025-03-01-preview; spec-preview-only,20,0,0,20
+Microsoft.DevHub,Microsoft.DevHub/iacProfiles,20,,0,devhub.azure.hfl.dev/IacProfile,20,0,false,spec_api=2025-03-01-preview; spec-preview-only; ours_api=2025-03-01-preview,20,0,20,0
 Microsoft.DevHub,Microsoft.DevHub/workflows,34,,0,devhub.azure.hfl.dev/Workflow,33,1,false,spec_api=2023-08-01; ours_api=2023-08-01,34,0,33,1
 Microsoft.DeviceRegistry,Microsoft.DeviceRegistry/assetEndpointProfiles,12,,0,deviceregistry.azure.hfl.dev/AssetEndpointProfile,12,0,false,spec_api=2026-11-01; ours_api=2026-11-01,12,0,12,0
 Microsoft.DeviceRegistry,Microsoft.DeviceRegistry/assets,37,,0,deviceregistry.azure.hfl.dev/Asset,37,0,false,spec_api=2026-11-01; ours_api=2026-11-01,37,0,37,0
@@ -954,7 +954,7 @@ Microsoft.DeviceUpdate,Microsoft.DeviceUpdate/accounts,13,,0,deviceupdate.azure.
 Microsoft.DeviceUpdate,Microsoft.DeviceUpdate/accounts/instances,7,,0,deviceupdate.azure.hfl.dev/AccountsInstance,7,0,false,spec_api=2023-07-01; ours_api=2023-07-01,7,0,7,0
 Microsoft.DeviceUpdate,Microsoft.DeviceUpdate/accounts/privateEndpointConnectionProxies,22,,0,,0,22,false,spec_api=2023-07-01,22,0,0,22
 Microsoft.DeviceUpdate,Microsoft.DeviceUpdate/accounts/privateEndpointConnections,5,,0,deviceupdate.azure.hfl.dev/AccountsPrivateEndpointConnection,4,1,false,spec_api=2023-07-01; ours_api=2023-07-01,5,0,4,1
-Microsoft.DeviceUpdate,Microsoft.DeviceUpdate/updateInstances,5,,0,,0,5,false,spec_api=2026-11-02-preview; spec-preview-only,5,0,0,5
+Microsoft.DeviceUpdate,Microsoft.DeviceUpdate/updateInstances,5,,0,deviceupdate.azure.hfl.dev/UpdateInstance,4,1,false,spec_api=2026-11-02-preview; spec-preview-only; ours_api=2026-11-02-preview,5,0,4,1
 Microsoft.DevOps,Microsoft.DevOps/pipelines,19,,0,,0,19,false,spec_api=2020-07-13-preview; spec-preview-only,13,0,0,13
 Microsoft.DevOpsInfrastructure,Microsoft.DevOpsInfrastructure/pools,52,,0,devopsinfrastructure.azure.hfl.dev/Pool,51,1,false,spec_api=2026-06-02; ours_api=2026-06-02,52,0,51,1
 Microsoft.DevSpaces,Microsoft.DevSpaces/controllers,6,,0,,0,6,false,spec_api=2019-04-01,6,0,0,6
@@ -1346,7 +1346,7 @@ Microsoft.LabServices,Microsoft.LabServices/labs/schedules,8,,0,labservices.azur
 Microsoft.LabServices,Microsoft.LabServices/labs/users,2,,0,labservices.azure.hfl.dev/LabsUser,2,0,false,spec_api=2023-06-07; ours_api=2023-06-07,2,0,2,0
 Microsoft.LoadTestService,Microsoft.LoadTestService/loadTests,8,,0,loadtestservice.azure.hfl.dev/LoadTest,8,0,false,spec_api=2022-12-01; ours_api=2022-12-01,8,0,8,0
 Microsoft.LoadTestService,Microsoft.LoadTestService/playwrightWorkspaces,4,,0,loadtestservice.azure.hfl.dev/PlaywrightWorkspace,4,0,false,spec_api=2025-09-01; ours_api=2025-09-01,4,0,4,0
-Microsoft.Logic,Microsoft.Logic/automationProjects,5,,0,,0,5,false,spec_api=2026-04-01-preview; spec-preview-only,5,0,0,5
+Microsoft.Logic,Microsoft.Logic/automationProjects,5,,0,logic.azure.hfl.dev/AutomationProject,5,0,false,spec_api=2026-04-01-preview; spec-preview-only; ours_api=2026-04-01-preview,5,0,5,0
 Microsoft.Logic,Microsoft.Logic/integrationAccounts,5,,0,logic.azure.hfl.dev/IntegrationAccount,4,1,false,spec_api=2019-05-01; ours_api=2019-05-01,5,0,4,1
 Microsoft.Logic,Microsoft.Logic/integrationAccounts/agreements,560,,0,logic.azure.hfl.dev/IntegrationAccountsAgreement,560,0,false,spec_api=2019-05-01; ours_api=2019-05-01,297,0,297,0
 Microsoft.Logic,Microsoft.Logic/integrationAccounts/assemblies,12,,0,logic.azure.hfl.dev/IntegrationAccountsAssembly,12,0,false,spec_api=2019-05-01; ours_api=2019-05-01,12,0,12,0
@@ -1448,7 +1448,7 @@ Microsoft.ManagedNetworkFabric,Microsoft.ManagedNetworkFabric/networkRacks,5,,0,
 Microsoft.ManagedNetworkFabric,Microsoft.ManagedNetworkFabric/networkTapRules,40,,0,managednetworkfabric.azure.hfl.dev/NetworkTapRule,40,0,false,spec_api=2025-07-15; ours_api=2025-07-15,29,0,29,0
 Microsoft.ManagedNetworkFabric,Microsoft.ManagedNetworkFabric/networkTaps,13,,0,managednetworkfabric.azure.hfl.dev/NetworkTap,13,0,false,spec_api=2025-07-15; ours_api=2025-07-15,13,0,13,0
 Microsoft.ManagedNetworkFabric,Microsoft.ManagedNetworkFabric/routePolicies,20,,0,managednetworkfabric.azure.hfl.dev/RoutePolicy,20,0,false,spec_api=2025-07-15; ours_api=2025-07-15,20,0,20,0
-Microsoft.ManagedOps,Microsoft.ManagedOps/managedOps,7,,0,,0,7,false,spec_api=2026-01-06-preview; spec-preview-only,7,0,0,7
+Microsoft.ManagedOps,Microsoft.ManagedOps/managedOps,7,,0,managedops.azure.hfl.dev/ManagedOp,7,0,false,spec_api=2026-01-06-preview; spec-preview-only; ours_api=2026-01-06-preview,7,0,7,0
 Microsoft.ManagedServices,Microsoft.ManagedServices/registrationAssignments,1,,0,managedservices.azure.hfl.dev/RegistrationAssignment,1,0,false,spec_api=2022-10-01; ours_api=2022-10-01,1,0,1,0
 Microsoft.ManagedServices,Microsoft.ManagedServices/registrationDefinitions,18,,0,managedservices.azure.hfl.dev/RegistrationDefinition,18,0,false,spec_api=2022-10-01; ours_api=2022-10-01,18,0,18,0
 Microsoft.Management,Microsoft.Management/managementGroups,2,,0,management.azure.hfl.dev/ManagementGroup,2,0,false,spec_api=2023-04-01; ours_api=2023-04-01,2,0,2,0
@@ -1790,7 +1790,7 @@ Microsoft.Portal,Microsoft.Portal/consoles,3,,0,,0,3,false,spec_api=2018-10-01,3
 Microsoft.Portal,Microsoft.Portal/dashboards,17,portal.azure.com/Dashboard,17,,0,0,false,spec_api=2025-04-01-preview; spec-preview-only; official_api=2025-04-01-preview,17,17,0,0
 Microsoft.Portal,Microsoft.Portal/locations/consoles,0,,0,,0,0,false,spec_api=2018-10-01,0,0,0,0
 Microsoft.Portal,Microsoft.Portal/locations/userSettings,8,,0,,0,8,false,spec_api=2018-10-01,8,0,0,8
-Microsoft.Portal,Microsoft.Portal/tenantConfigurations,1,,0,,0,1,false,spec_api=2025-04-01-preview; spec-preview-only,1,0,0,1
+Microsoft.Portal,Microsoft.Portal/tenantConfigurations,1,,0,portal.azure.hfl.dev/TenantConfiguration,1,0,false,spec_api=2025-04-01-preview; spec-preview-only; ours_api=2025-04-01-preview,1,0,1,0
 Microsoft.Portal,Microsoft.Portal/userSettings,8,,0,,0,8,false,spec_api=2018-10-01,0,0,0,0
 Microsoft.PortalServices,Microsoft.PortalServices/copilotSettings,1,,0,,0,1,false,spec_api=2024-04-01,1,0,0,1
 Microsoft.PowerBI,Microsoft.PowerBI/privateLinkServicesForPowerBI,8,,0,,0,8,false,spec_api=2020-06-01; embedded-child=Microsoft.PowerBI/privateLinkServicesForPowerBI/privateEndpointConnections:5,3,0,0,3
@@ -1802,7 +1802,7 @@ Microsoft.PowerPlatform,Microsoft.PowerPlatform/accounts,3,,0,powerplatform.azur
 Microsoft.PowerPlatform,Microsoft.PowerPlatform/enterprisePolicies,12,,0,powerplatform.azure.hfl.dev/EnterprisePolicy,10,2,false,spec_api=2020-10-30-preview; spec-preview-only; ours_api=2020-10-30-preview,12,0,10,2
 Microsoft.PowerPlatform,Microsoft.PowerPlatform/enterprisePolicies/privateEndpointConnections,4,,0,powerplatform.azure.hfl.dev/EnterprisePoliciesPrivateEndpointConnection,3,1,false,spec_api=2020-10-30-preview; spec-preview-only; ours_api=2020-10-30-preview,4,0,3,1
 Microsoft.ProfessionalService,Microsoft.ProfessionalService/resources,10,,0,,0,10,false,spec_api=2023-07-01-preview; spec-preview-only,10,0,0,10
-Microsoft.ProgramEnrollment,Microsoft.ProgramEnrollment/eduEnrollments,4,,0,,0,4,false,spec_api=2026-03-01-preview; spec-preview-only,4,0,0,4
+Microsoft.ProgramEnrollment,Microsoft.ProgramEnrollment/eduEnrollments,4,,0,programenrollment.azure.hfl.dev/EduEnrollment,4,0,false,spec_api=2026-03-01-preview; spec-preview-only; ours_api=2026-03-01-preview,4,0,4,0
 Microsoft.ProgrammableConnectivity,Microsoft.ProgrammableConnectivity/gateways,39,,0,programmableconnectivity.azure.hfl.dev/Gateway,39,0,false,spec_api=2025-03-30-preview; spec-preview-only; ours_api=2025-03-30-preview,39,0,39,0
 Microsoft.ProgrammableConnectivity,Microsoft.ProgrammableConnectivity/operatorApiConnections,19,,0,programmableconnectivity.azure.hfl.dev/OperatorApiConnection,19,0,false,spec_api=2025-03-30-preview; spec-preview-only; ours_api=2025-03-30-preview,19,0,19,0
 Microsoft.ProviderHub,Microsoft.ProviderHub/providerMonitorSettings,3,,0,providerhub.azure.hfl.dev/ProviderMonitorSetting,2,1,false,spec_api=2026-10-01; ours_api=2026-10-01,3,0,2,1
@@ -1826,7 +1826,7 @@ Microsoft.ProviderHub,Microsoft.ProviderHub/providerRegistrations/resourcetypeRe
 Microsoft.Purview,Microsoft.Purview/accounts,9,,0,purview.azure.hfl.dev/Account,8,1,false,spec_api=2021-12-01; ours_api=2021-12-01,9,0,8,1
 Microsoft.Purview,Microsoft.Purview/accounts/kafkaConfigurations,8,,0,purview.azure.hfl.dev/AccountsKafkaConfiguration,8,0,false,spec_api=2021-12-01; ours_api=2021-12-01,8,0,8,0
 Microsoft.Purview,Microsoft.Purview/accounts/privateEndpointConnections,4,,0,purview.azure.hfl.dev/AccountsPrivateEndpointConnection,4,0,false,spec_api=2021-12-01; ours_api=2021-12-01,4,0,4,0
-Microsoft.Quantum,Microsoft.Quantum/workspaces,18,,0,,0,18,false,spec_api=2026-06-15-preview; spec-preview-only,18,0,0,18
+Microsoft.Quantum,Microsoft.Quantum/workspaces,18,,0,quantum.azure.hfl.dev/Workspace,17,1,false,spec_api=2026-06-15-preview; spec-preview-only; ours_api=2026-06-15-preview,18,0,17,1
 Microsoft.Quota,Microsoft.Quota/groupQuotas,1,,0,quota.azure.hfl.dev/GroupQuota,1,0,false,spec_api=2025-09-01; ours_api=2025-09-01,1,0,1,0
 Microsoft.Quota,Microsoft.Quota/groupQuotas/resourceProviders/locationSettings,1,,0,quota.azure.hfl.dev/GroupQuotasLocationSetting,1,0,false,spec_api=2025-09-01; ours_api=2025-09-01,1,0,1,0
 Microsoft.Quota,Microsoft.Quota/groupQuotas/subscriptions,0,,0,quota.azure.hfl.dev/GroupQuotasSubscription,0,0,false,spec_api=2025-09-01; ours_api=2025-09-01,0,0,0,0
@@ -1876,11 +1876,11 @@ Microsoft.Relay,Microsoft.Relay/namespaces/privateEndpointConnections,4,,0,relay
 Microsoft.Relay,Microsoft.Relay/namespaces/wcfRelays,4,,0,relay.azure.hfl.dev/NamespacesWcfRelay,4,0,false,spec_api=2026-01-01; ours_api=2026-01-01,4,0,4,0
 Microsoft.Relay,Microsoft.Relay/namespaces/wcfRelays/authorizationRules,1,,0,relay.azure.hfl.dev/NamespacesWcfRelaysAuthorizationRule,1,0,false,spec_api=2026-01-01; ours_api=2026-01-01,0,0,0,0
 Microsoft.ResourceConnector,Microsoft.ResourceConnector/appliances,7,,0,resourceconnector.azure.hfl.dev/Appliance,7,0,false,spec_api=2022-10-27; ours_api=2022-10-27,7,0,7,0
-Microsoft.ResourceGraph,Microsoft.ResourceGraph/offerings,8,,0,,0,8,false,spec_api=2026-05-01-preview; spec-preview-only,8,0,0,8
-Microsoft.ResourceGraph,Microsoft.ResourceGraph/offerings/ontologies,7,,0,,0,7,false,spec_api=2026-05-01-preview; spec-preview-only,7,0,0,7
-Microsoft.ResourceGraph,Microsoft.ResourceGraph/offerings/ontologies/locations/activation,5,,0,,0,5,false,spec_api=2026-05-01-preview; spec-preview-only,5,0,0,5
-Microsoft.ResourceGraph,Microsoft.ResourceGraph/offerings/queryEndpoints,5,,0,,0,5,false,spec_api=2026-05-01-preview; spec-preview-only,5,0,0,5
-Microsoft.ResourceGraph,Microsoft.ResourceGraph/offerings/queryEndpoints/locations/activation,1,,0,,0,1,false,spec_api=2026-05-01-preview; spec-preview-only,1,0,0,1
+Microsoft.ResourceGraph,Microsoft.ResourceGraph/offerings,8,,0,resourcegraph.azure.hfl.dev/Offering,8,0,false,spec_api=2026-05-01-preview; spec-preview-only; ours_api=2026-05-01-preview,8,0,8,0
+Microsoft.ResourceGraph,Microsoft.ResourceGraph/offerings/ontologies,7,,0,resourcegraph.azure.hfl.dev/OfferingsOntology,7,0,false,spec_api=2026-05-01-preview; spec-preview-only; ours_api=2026-05-01-preview,7,0,7,0
+Microsoft.ResourceGraph,Microsoft.ResourceGraph/offerings/ontologies/locations/activation,5,,0,resourcegraph.azure.hfl.dev/OfferingsOntologiesActivation,5,0,false,spec_api=2026-05-01-preview; spec-preview-only; ours_api=2026-05-01-preview,5,0,5,0
+Microsoft.ResourceGraph,Microsoft.ResourceGraph/offerings/queryEndpoints,5,,0,resourcegraph.azure.hfl.dev/OfferingsQueryEndpoint,5,0,false,spec_api=2026-05-01-preview; spec-preview-only; ours_api=2026-05-01-preview,5,0,5,0
+Microsoft.ResourceGraph,Microsoft.ResourceGraph/offerings/queryEndpoints/locations/activation,1,,0,resourcegraph.azure.hfl.dev/OfferingsQueryEndpointsActivation,0,1,false,spec_api=2026-05-01-preview; spec-preview-only; ours_api=2026-05-01-preview,1,0,0,1
 Microsoft.ResourceGraph,Microsoft.ResourceGraph/queries,5,,0,resourcegraph.azure.hfl.dev/Query,5,0,false,spec_api=2024-04-01; ours_api=2024-04-01,5,0,5,0
 Microsoft.Resources,Microsoft.Resources/dataBoundaries,1,,0,resources.azure.hfl.dev/DataBoundary,1,0,false,spec_api=2024-08-01; ours_api=2024-08-01,1,0,1,0
 Microsoft.Resources,Microsoft.Resources/deployments,30,,0,resources.azure.hfl.dev/TemplateDeployment,30,0,false,spec_api=2026-06-01; ours_api=2025-04-01; ours-api-differs-from-spec,30,0,30,0
@@ -1891,7 +1891,7 @@ Microsoft.Resources,Microsoft.Resources/resourceGroups,4,resources.azure.com/Res
 Microsoft.Resources,Microsoft.Resources/tags,1,,0,resources.azure.hfl.dev/TagSet,1,0,false,spec_api=2025-04-01; ours_api=2025-04-01,1,0,1,0
 Microsoft.Resources,Microsoft.Resources/templateSpecs,5,,0,resources.azure.hfl.dev/TemplateSpec,5,0,false,spec_api=2022-02-01; ours_api=2022-02-01,5,0,5,0
 Microsoft.Resources,Microsoft.Resources/templateSpecs/versions,8,,0,resources.azure.hfl.dev/TemplateSpecsVersion,8,0,false,spec_api=2022-02-01; ours_api=2022-02-01,8,0,8,0
-Microsoft.SaaS,Microsoft.SaaS/resources,14,,0,,0,14,false,spec_api=2018-03-01-beta; spec-preview-only,14,0,0,14
+Microsoft.SaaS,Microsoft.SaaS/resources,14,,0,saas.azure.hfl.dev/Resource,14,0,false,spec_api=2018-03-01-beta; spec-preview-only; ours_api=2018-03-01-beta,14,0,14,0
 Microsoft.Scheduler,Microsoft.Scheduler/jobCollections,8,,0,,0,8,false,spec_api=2016-03-01,8,0,0,8
 Microsoft.Scheduler,Microsoft.Scheduler/jobCollections/jobs,142,,0,,0,142,false,spec_api=2016-03-01,68,0,0,68
 Microsoft.Scom,Microsoft.Scom/managedInstances,19,,0,,0,19,false,spec_api=2023-07-07-preview; spec-preview-only,19,0,0,19
@@ -2248,7 +2248,7 @@ Microsoft.Synapse,Microsoft.Synapse/workspaces/managedIdentitySqlControlSettings
 Microsoft.Synapse,Microsoft.Synapse/workspaces/privateEndpointConnections,3,,0,synapse.azure.hfl.dev/WorkspacesPrivateEndpointConnection,2,1,false,spec_api=2021-06-01; ours_api=2021-06-01,3,0,2,1
 Microsoft.Synapse,Microsoft.Synapse/workspaces/securityAlertPolicies,7,,0,synapse.azure.hfl.dev/WorkspacesSecurityAlertPolicy,7,0,false,spec_api=2021-06-01; ours_api=2021-06-01,7,0,7,0
 Microsoft.Synapse,Microsoft.Synapse/workspaces/sqlAdministrators,4,,0,synapse.azure.hfl.dev/WorkspacesSqlAdministrator,4,0,false,spec_api=2021-06-01; ours_api=2021-06-01,0,0,0,0
-Microsoft.Synapse,Microsoft.Synapse/workspaces/sqlDatabases,6,,0,,0,6,false,spec_api=2020-04-01-preview; spec-preview-only,6,0,0,6
+Microsoft.Synapse,Microsoft.Synapse/workspaces/sqlDatabases,6,,0,synapse.azure.hfl.dev/WorkspacesSqlDatabase,6,0,false,spec_api=2020-04-01-preview; spec-preview-only; ours_api=2020-04-01-preview,6,0,6,0
 Microsoft.Synapse,Microsoft.Synapse/workspaces/sqlPools,14,,0,synapse.azure.hfl.dev/WorkspacesSqlPool,13,1,false,spec_api=2021-06-01; ours_api=2021-06-01,14,0,13,1
 Microsoft.Synapse,Microsoft.Synapse/workspaces/sqlPools/auditingSettings,8,,0,synapse.azure.hfl.dev/WorkspacesSqlPoolsAuditingSetting,8,0,false,spec_api=2021-06-01; ours_api=2021-06-01,8,0,8,0
 Microsoft.Synapse,Microsoft.Synapse/workspaces/sqlPools/dataMaskingPolicies,2,,0,synapse.azure.hfl.dev/WorkspacesSqlPoolsDataMaskingPolicy,2,0,false,spec_api=2021-06-01; ours_api=2021-06-01,2,0,2,0
@@ -2264,7 +2264,7 @@ Microsoft.Synapse,Microsoft.Synapse/workspaces/sqlPools/vulnerabilityAssessments
 Microsoft.Synapse,Microsoft.Synapse/workspaces/sqlPools/workloadGroups,6,,0,synapse.azure.hfl.dev/WorkspacesSqlPoolsWorkloadGroup,6,0,false,spec_api=2021-06-01; ours_api=2021-06-01,6,0,6,0
 Microsoft.Synapse,Microsoft.Synapse/workspaces/sqlPools/workloadGroups/workloadClassifiers,6,,0,synapse.azure.hfl.dev/WorkspacesSqlPoolsWorkloadGroupClassifier,6,0,false,spec_api=2021-06-01; ours_api=2021-06-01,6,0,6,0
 Microsoft.Synapse,Microsoft.Synapse/workspaces/vulnerabilityAssessments,6,,0,synapse.azure.hfl.dev/WorkspacesVulnerabilityAssessment,6,0,false,spec_api=2021-06-01; ours_api=2021-06-01,6,0,6,0
-Microsoft.Syntex,Microsoft.Syntex/documentProcessors,4,,0,,0,4,false,spec_api=2022-09-15-preview; spec-preview-only,4,0,0,4
+Microsoft.Syntex,Microsoft.Syntex/documentProcessors,4,,0,syntex.azure.hfl.dev/DocumentProcessor,4,0,false,spec_api=2022-09-15-preview; spec-preview-only; ours_api=2022-09-15-preview,4,0,4,0
 Microsoft.TestBase,Microsoft.TestBase/testBaseAccounts,7,,0,,0,7,false,spec_api=2023-11-01-preview; spec-preview-only,7,0,0,7
 Microsoft.TestBase,Microsoft.TestBase/testBaseAccounts/actionRequests,10,,0,,0,10,false,spec_api=2023-11-01-preview; spec-preview-only,10,0,0,10
 Microsoft.TestBase,Microsoft.TestBase/testBaseAccounts/credentials,4,,0,,0,4,false,spec_api=2023-11-01-preview; spec-preview-only,4,0,0,4
@@ -2278,7 +2278,7 @@ Microsoft.TimeSeriesInsights,Microsoft.TimeSeriesInsights/environments,9,,0,,0,9
 Microsoft.TimeSeriesInsights,Microsoft.TimeSeriesInsights/environments/accessPolicies,3,,0,,0,3,false,spec_api=2020-05-15,3,0,0,3
 Microsoft.TimeSeriesInsights,Microsoft.TimeSeriesInsights/environments/eventSources,16,,0,,0,16,false,spec_api=2020-05-15,16,0,0,16
 Microsoft.TimeSeriesInsights,Microsoft.TimeSeriesInsights/environments/referenceDataSets,5,,0,,0,5,false,spec_api=2020-05-15,5,0,0,5
-Microsoft.VerifiedId,Microsoft.VerifiedId/authorities,3,,0,,0,3,false,spec_api=2024-01-26-preview; spec-preview-only,3,0,0,3
+Microsoft.VerifiedId,Microsoft.VerifiedId/authorities,3,,0,verifiedid.azure.hfl.dev/Authority,2,1,false,spec_api=2024-01-26-preview; spec-preview-only; ours_api=2024-01-26-preview,3,0,2,1
 Microsoft.VideoIndexer,Microsoft.VideoIndexer/accounts,14,,0,videoindexer.azure.hfl.dev/Account,10,4,false,spec_api=2025-04-01; ours_api=2025-04-01; embedded-child=Microsoft.VideoIndexer/accounts/privateEndpointConnections:4,10,0,10,0
 Microsoft.VideoIndexer,Microsoft.VideoIndexer/accounts/privateEndpointConnections,4,,0,videoindexer.azure.hfl.dev/AccountsPrivateEndpointConnection,3,1,false,spec_api=2025-04-01; ours_api=2025-04-01,4,0,3,1
 Microsoft.VirtualMachineImages,Microsoft.VirtualMachineImages/imageTemplates,75,,0,virtualmachineimages.azure.hfl.dev/ImageTemplate,75,0,false,spec_api=2025-10-01; ours_api=2025-10-01,75,0,75,0

@@ -8,7 +8,12 @@ no_list: true
 
 ### Released
 
-| Resource | ARM Version | CRD Version | Supported From | Sample |
-|----------|-------------|-------------|----------------|--------|
-| Query    | 2024-04-01  | v20240401   | v0.1.0         | -      |
+| Resource                          | ARM Version        | CRD Version      | Supported From | Sample |
+|-----------------------------------|--------------------|------------------|----------------|--------|
+| Offering                          | 2026-05-01-preview | v20260501preview | v0.1.0         | -      |
+| OfferingsOntologiesActivation     | 2026-05-01-preview | v20260501preview | v0.1.0         | -      |
+| OfferingsOntology                 | 2026-05-01-preview | v20260501preview | v0.1.0         | -      |
+| OfferingsQueryEndpoint            | 2026-05-01-preview | v20260501preview | v0.1.0         | -      |
+| OfferingsQueryEndpointsActivation | 2026-05-01-preview | v20260501preview | v0.1.0         | -      |
+| Query                             | 2024-04-01         | v20240401        | v0.1.0         | -      |
 

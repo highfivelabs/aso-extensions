@@ -26,5 +26,4 @@ rank,service,resource,tier,terraform,upjet_tested,referenced_by_served,upjet_ref
 25,Microsoft.StreamAnalytics,Microsoft.StreamAnalytics/streamingjobs/outputs,3,azurerm_stream_analytics_output_table,true,0,3,azurerm_resource_group;azurerm_storage_account;azurerm_storage_table,1,template,,hack/upjet/provider-upjet-azure.json:50668
 26,Microsoft.Cdn,Microsoft.Cdn/profiles/endpoints/customDomains,3,azurerm_cdn_endpoint_custom_domain,false,0,0,,0,template,,hack/upjet/provider-upjet-azure.json:8206
 27,Microsoft.Blueprint,Microsoft.Blueprint/blueprintAssignments,3,azurerm_blueprint_assignment,false,0,0,,0,template,,hack/upjet/provider-upjet-azure.json:7014
-28,Microsoft.Portal,Microsoft.Portal/tenantConfigurations,3,azurerm_portal_tenant_configuration,false,0,0,,0,provider,,hack/upjet/provider-upjet-azure.json:40602
-29,Microsoft.StreamAnalytics,Microsoft.StreamAnalytics/streamingjobs/inputs,3,azurerm_stream_analytics_stream_input_eventhub_v2,false,0,1,azurerm_stream_analytics_job,0,template,,hack/upjet/provider-upjet-azure.json:49660
+28,Microsoft.StreamAnalytics,Microsoft.StreamAnalytics/streamingjobs/inputs,3,azurerm_stream_analytics_stream_input_eventhub_v2,false,0,1,azurerm_stream_analytics_job,0,template,,hack/upjet/provider-upjet-azure.json:49660

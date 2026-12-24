@@ -8,17 +8,18 @@ no_list: true
 
 ### Released
 
-| Resource                                               | ARM Version | CRD Version | Supported From | Sample |
-|--------------------------------------------------------|-------------|-------------|----------------|--------|
-| BillingAccountsAssociatedTenant                        | 2024-04-01  | v20240401   | v0.1.0         | -      |
-| BillingAccountsBillingProfile                          | 2024-04-01  | v20240401   | v0.1.0         | -      |
-| BillingAccountsBillingProfilesCustomersPolicy          | 2024-04-01  | v20240401   | v0.1.0         | -      |
-| BillingAccountsBillingProfilesInvoiceSection           | 2024-04-01  | v20240401   | v0.1.0         | -      |
-| BillingAccountsBillingProfilesPolicy                   | 2024-04-01  | v20240401   | v0.1.0         | -      |
-| BillingAccountsBillingRoleAssignment                   | 2024-04-01  | v20240401   | v0.1.0         | -      |
-| BillingAccountsBillingSubscriptionAlias                | 2024-04-01  | v20240401   | v0.1.0         | -      |
-| BillingAccountsCustomersPolicy                         | 2024-04-01  | v20240401   | v0.1.0         | -      |
-| BillingAccountsDepartmentsBillingRoleAssignment        | 2024-04-01  | v20240401   | v0.1.0         | -      |
-| BillingAccountsEnrollmentAccountsBillingRoleAssignment | 2024-04-01  | v20240401   | v0.1.0         | -      |
-| BillingAccountsPolicy                                  | 2024-04-01  | v20240401   | v0.1.0         | -      |
+| Resource                                               | ARM Version        | CRD Version      | Supported From | Sample |
+|--------------------------------------------------------|--------------------|------------------|----------------|--------|
+| BillingAccountsAssociatedTenant                        | 2024-04-01         | v20240401        | v0.1.0         | -      |
+| BillingAccountsBillingProfile                          | 2024-04-01         | v20240401        | v0.1.0         | -      |
+| BillingAccountsBillingProfilesCustomersPolicy          | 2024-04-01         | v20240401        | v0.1.0         | -      |
+| BillingAccountsBillingProfilesInvoiceSection           | 2024-04-01         | v20240401        | v0.1.0         | -      |
+| BillingAccountsBillingProfilesPolicy                   | 2024-04-01         | v20240401        | v0.1.0         | -      |
+| BillingAccountsBillingRoleAssignment                   | 2024-04-01         | v20240401        | v0.1.0         | -      |
+| BillingAccountsBillingSubscriptionAlias                | 2024-04-01         | v20240401        | v0.1.0         | -      |
+| BillingAccountsCustomersPolicy                         | 2024-04-01         | v20240401        | v0.1.0         | -      |
+| BillingAccountsDepartmentsBillingRoleAssignment        | 2024-04-01         | v20240401        | v0.1.0         | -      |
+| BillingAccountsEnrollmentAccountsBillingRoleAssignment | 2024-04-01         | v20240401        | v0.1.0         | -      |
+| BillingAccountsPolicy                                  | 2024-04-01         | v20240401        | v0.1.0         | -      |
+| Promotion                                              | 2020-11-01-preview | v20201101preview | v0.1.0         | -      |
 

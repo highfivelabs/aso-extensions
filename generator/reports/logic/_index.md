@@ -8,16 +8,17 @@ no_list: true
 
 ### Released
 
-| Resource                              | ARM Version | CRD Version | Supported From | Sample |
-|---------------------------------------|-------------|-------------|----------------|--------|
-| IntegrationAccount                    | 2019-05-01  | v20190501   | v0.1.0         | -      |
-| IntegrationAccountsAgreement          | 2019-05-01  | v20190501   | v0.1.0         | -      |
-| IntegrationAccountsAssembly           | 2019-05-01  | v20190501   | v0.1.0         | -      |
-| IntegrationAccountsBatchConfiguration | 2019-05-01  | v20190501   | v0.1.0         | -      |
-| IntegrationAccountsCertificate        | 2019-05-01  | v20190501   | v0.1.0         | -      |
-| IntegrationAccountsMap                | 2019-05-01  | v20190501   | v0.1.0         | -      |
-| IntegrationAccountsPartner            | 2019-05-01  | v20190501   | v0.1.0         | -      |
-| IntegrationAccountsSchema             | 2019-05-01  | v20190501   | v0.1.0         | -      |
-| IntegrationAccountsSession            | 2019-05-01  | v20190501   | v0.1.0         | -      |
-| Workflow                              | 2019-05-01  | v20190501   | v0.1.0         | -      |
+| Resource                              | ARM Version        | CRD Version      | Supported From | Sample |
+|---------------------------------------|--------------------|------------------|----------------|--------|
+| AutomationProject                     | 2026-04-01-preview | v20260401preview | v0.1.0         | -      |
+| IntegrationAccount                    | 2019-05-01         | v20190501        | v0.1.0         | -      |
+| IntegrationAccountsAgreement          | 2019-05-01         | v20190501        | v0.1.0         | -      |
+| IntegrationAccountsAssembly           | 2019-05-01         | v20190501        | v0.1.0         | -      |
+| IntegrationAccountsBatchConfiguration | 2019-05-01         | v20190501        | v0.1.0         | -      |
+| IntegrationAccountsCertificate        | 2019-05-01         | v20190501        | v0.1.0         | -      |
+| IntegrationAccountsMap                | 2019-05-01         | v20190501        | v0.1.0         | -      |
+| IntegrationAccountsPartner            | 2019-05-01         | v20190501        | v0.1.0         | -      |
+| IntegrationAccountsSchema             | 2019-05-01         | v20190501        | v0.1.0         | -      |
+| IntegrationAccountsSession            | 2019-05-01         | v20190501        | v0.1.0         | -      |
+| Workflow                              | 2019-05-01         | v20190501        | v0.1.0         | -      |
 

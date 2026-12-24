@@ -29,6 +29,8 @@ WorkspacesSecurityAlertPolicyExtension: Object (0 properties)
 
 WorkspacesSqlAdministratorExtension: Object (0 properties)
 
+WorkspacesSqlDatabaseExtension: Object (0 properties)
+
 WorkspacesSqlPoolExtension: Object (0 properties)
 
 WorkspacesSqlPoolsAuditingSettingExtension: Object (0 properties)

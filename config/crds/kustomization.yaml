@@ -309,6 +309,7 @@ resources:
 - billing.azure.hfl.dev_billingaccountsdepartmentsbillingroleassignments.yaml
 - billing.azure.hfl.dev_billingaccountsenrollmentaccountsbillingroleassignments.yaml
 - billing.azure.hfl.dev_billingaccountspolicies.yaml
+- billing.azure.hfl.dev_promotions.yaml
 - billingbenefits.azure.hfl.dev_conditionalcredits.yaml
 - billingbenefits.azure.hfl.dev_credits.yaml
 - billingbenefits.azure.hfl.dev_creditssources.yaml
@@ -329,6 +330,7 @@ resources:
 - certificateregistration.azure.hfl.dev_certificateorders.yaml
 - certificateregistration.azure.hfl.dev_certificateorderscertificates.yaml
 - chaos.azure.hfl.dev_experiments.yaml
+- chaos.azure.hfl.dev_privateaccesses.yaml
 - chaos.azure.hfl.dev_targets.yaml
 - chaos.azure.hfl.dev_targetscapabilities.yaml
 - cloudhealth.azure.hfl.dev_healthmodels.yaml
@@ -411,6 +413,7 @@ resources:
 - compute.azure.hfl.dev_workloadspacescapabilities.yaml
 - compute.azure.hfl.dev_workloadspacesruntimebindings.yaml
 - compute.azure.hfl.dev_workloadspacesruntimelinks.yaml
+- computebulkactions.azure.hfl.dev_launchbulkinstancesoperations.yaml
 - computelimit.azure.hfl.dev_guestsubscriptions.yaml
 - computelimit.azure.hfl.dev_sharedlimitcaps.yaml
 - computelimit.azure.hfl.dev_sharedlimitcapsmembercapoverrides.yaml
@@ -633,6 +636,7 @@ resources:
 - devcenter.azure.hfl.dev_devcentersattachednetworks.yaml
 - devcenter.azure.hfl.dev_devcenterscatalogs.yaml
 - devcenter.azure.hfl.dev_devcentersdevboxdefinitions.yaml
+- devcenter.azure.hfl.dev_devcentersencryptionsets.yaml
 - devcenter.azure.hfl.dev_devcentersenvironmenttypes.yaml
 - devcenter.azure.hfl.dev_devcentersgalleries.yaml
 - devcenter.azure.hfl.dev_devcentersprojectpolicies.yaml
@@ -642,6 +646,7 @@ resources:
 - devcenter.azure.hfl.dev_projectsenvironmenttypes.yaml
 - devcenter.azure.hfl.dev_projectspools.yaml
 - devcenter.azure.hfl.dev_projectspoolsschedules.yaml
+- devhub.azure.hfl.dev_iacprofiles.yaml
 - devhub.azure.hfl.dev_workflows.yaml
 - deviceregistry.azure.hfl.dev_assetendpointprofiles.yaml
 - deviceregistry.azure.hfl.dev_assets.yaml
@@ -663,6 +668,7 @@ resources:
 - deviceupdate.azure.hfl.dev_accounts.yaml
 - deviceupdate.azure.hfl.dev_accountsinstances.yaml
 - deviceupdate.azure.hfl.dev_accountsprivateendpointconnections.yaml
+- deviceupdate.azure.hfl.dev_updateinstances.yaml
 - devopsinfrastructure.azure.hfl.dev_pools.yaml
 - devtestlab.azure.hfl.dev_labs.yaml
 - devtestlab.azure.hfl.dev_labsartifactsources.yaml
@@ -939,6 +945,7 @@ resources:
 - lambdatest.azure.hfl.dev_organizations.yaml
 - loadtestservice.azure.hfl.dev_loadtests.yaml
 - loadtestservice.azure.hfl.dev_playwrightworkspaces.yaml
+- logic.azure.hfl.dev_automationprojects.yaml
 - logic.azure.hfl.dev_integrationaccounts.yaml
 - logic.azure.hfl.dev_integrationaccountsagreements.yaml
 - logic.azure.hfl.dev_integrationaccountsassemblies.yaml
@@ -1028,6 +1035,7 @@ resources:
 - managednetworkfabric.azure.hfl.dev_networktaprules.yaml
 - managednetworkfabric.azure.hfl.dev_networktaps.yaml
 - managednetworkfabric.azure.hfl.dev_routepolicies.yaml
+- managedops.azure.hfl.dev_managedops.yaml
 - managedservices.azure.hfl.dev_registrationassignments.yaml
 - managedservices.azure.hfl.dev_registrationdefinitions.yaml
 - management.azure.hfl.dev_managementgroups.yaml
@@ -1300,11 +1308,13 @@ resources:
 - platformvalidation.azure.hfl.dev_cloudvalidationsvalidationexecutionplansexecutionplanruns.yaml
 - policyinsights.azure.hfl.dev_policyattestations.yaml
 - policyinsights.azure.hfl.dev_policyremediations.yaml
+- portal.azure.hfl.dev_tenantconfigurations.yaml
 - powerbidedicated.azure.hfl.dev_autoscalevcores.yaml
 - powerbidedicated.azure.hfl.dev_capacities.yaml
 - powerplatform.azure.hfl.dev_accounts.yaml
 - powerplatform.azure.hfl.dev_enterprisepolicies.yaml
 - powerplatform.azure.hfl.dev_enterprisepoliciesprivateendpointconnections.yaml
+- programenrollment.azure.hfl.dev_eduenrollments.yaml
 - programmableconnectivity.azure.hfl.dev_gateways.yaml
 - programmableconnectivity.azure.hfl.dev_operatorapiconnections.yaml
 - providerhub.azure.hfl.dev_providermonitorsettings.yaml
@@ -1330,6 +1340,7 @@ resources:
 - purview.azure.hfl.dev_accounts.yaml
 - purview.azure.hfl.dev_accountskafkaconfigurations.yaml
 - purview.azure.hfl.dev_accountsprivateendpointconnections.yaml
+- quantum.azure.hfl.dev_workspaces.yaml
 - qumulo.azure.hfl.dev_filesystems.yaml
 - quota.azure.hfl.dev_groupquotas.yaml
 - quota.azure.hfl.dev_groupquotaslocationsettings.yaml
@@ -1374,6 +1385,11 @@ resources:
 - relay.azure.hfl.dev_namespaceswcfrelays.yaml
 - relay.azure.hfl.dev_namespaceswcfrelaysauthorizationrules.yaml
 - resourceconnector.azure.hfl.dev_appliances.yaml
+- resourcegraph.azure.hfl.dev_offerings.yaml
+- resourcegraph.azure.hfl.dev_offeringsontologies.yaml
+- resourcegraph.azure.hfl.dev_offeringsontologiesactivations.yaml
+- resourcegraph.azure.hfl.dev_offeringsqueryendpoints.yaml
+- resourcegraph.azure.hfl.dev_offeringsqueryendpointsactivations.yaml
 - resourcegraph.azure.hfl.dev_queries.yaml
 - resources.azure.hfl.dev_databoundaries.yaml
 - resources.azure.hfl.dev_deploymentscripts.yaml
@@ -1382,6 +1398,7 @@ resources:
 - resources.azure.hfl.dev_templatedeployments.yaml
 - resources.azure.hfl.dev_templatespecs.yaml
 - resources.azure.hfl.dev_templatespecsversions.yaml
+- saas.azure.hfl.dev_resources.yaml
 - scvmm.azure.hfl.dev_availabilitysets.yaml
 - scvmm.azure.hfl.dev_clouds.yaml
 - scvmm.azure.hfl.dev_virtualmachineinstances.yaml
@@ -1629,6 +1646,7 @@ resources:
 - synapse.azure.hfl.dev_workspacesprivateendpointconnections.yaml
 - synapse.azure.hfl.dev_workspacessecurityalertpolicies.yaml
 - synapse.azure.hfl.dev_workspacessqladministrators.yaml
+- synapse.azure.hfl.dev_workspacessqldatabases.yaml
 - synapse.azure.hfl.dev_workspacessqlpools.yaml
 - synapse.azure.hfl.dev_workspacessqlpoolsauditingsettings.yaml
 - synapse.azure.hfl.dev_workspacessqlpoolsdatamaskingpolicies.yaml
@@ -1644,6 +1662,8 @@ resources:
 - synapse.azure.hfl.dev_workspacessqlpoolsworkloadgroupclassifiers.yaml
 - synapse.azure.hfl.dev_workspacessqlpoolsworkloadgroups.yaml
 - synapse.azure.hfl.dev_workspacesvulnerabilityassessments.yaml
+- syntex.azure.hfl.dev_documentprocessors.yaml
+- verifiedid.azure.hfl.dev_authorities.yaml
 - videoindexer.azure.hfl.dev_accounts.yaml
 - videoindexer.azure.hfl.dev_accountsprivateendpointconnections.yaml
 - virtualmachineimages.azure.hfl.dev_imagetemplates.yaml

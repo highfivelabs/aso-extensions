@@ -207,8 +207,8 @@ Generated: every resource of the two categories, by the order of the services in
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | platform-foundation | 18 | 246 | 3,147 | 47.3% | 46.2% | 6.5% |
 | security-adjacent | 7 | 93 | 999 | 9.0% | 83.8% | 7.2% |
-| application | 35 | 823 | 9,670 | 38.3% | 45.6% | 16.1% |
-| other | 230 | 1,262 | 18,773 | 0.6% | 55.7% | 43.7% |
+| application | 35 | 823 | 9,670 | 38.3% | 45.7% | 16.0% |
+| other | 230 | 1,262 | 18,773 | 0.6% | 57.4% | 42.0% |
 
 ### platform-foundation: 246 resources (8 with no kind, 83 partly covered, 155 covered)
 
@@ -602,5 +602,5 @@ built or not and why: `docs/plan.md` f90 and f91 (2026-11-28).
 | 24 | `Microsoft.StreamAnalytics/streamingjobs/outputs` | 3 | `azurerm_stream_analytics_output_synapse` | 0 | true | 1 |
 | 25 | `Microsoft.StreamAnalytics/streamingjobs/outputs` | 3 | `azurerm_stream_analytics_output_table` | 0 | true | 1 |
 
-29 in all: [`upjet-gaps.csv`](upjet-gaps.csv).
+28 in all: [`upjet-gaps.csv`](upjet-gaps.csv).
 <!-- upjet-gaps:end -->

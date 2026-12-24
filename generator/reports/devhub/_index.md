@@ -8,7 +8,8 @@ no_list: true
 
 ### Released
 
-| Resource | ARM Version | CRD Version | Supported From | Sample |
-|----------|-------------|-------------|----------------|--------|
-| Workflow | 2023-08-01  | v20230801   | v0.1.0         | -      |
+| Resource   | ARM Version        | CRD Version      | Supported From | Sample |
+|------------|--------------------|------------------|----------------|--------|
+| IacProfile | 2025-03-01-preview | v20250301preview | v0.1.0         | -      |
+| Workflow   | 2023-08-01         | v20230801        | v0.1.0         | -      |
 

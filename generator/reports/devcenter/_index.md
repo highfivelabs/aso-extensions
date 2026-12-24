@@ -8,19 +8,20 @@ no_list: true
 
 ### Released
 
-| Resource                   | ARM Version | CRD Version | Supported From | Sample |
-|----------------------------|-------------|-------------|----------------|--------|
-| DevCenter                  | 2025-02-01  | v20250201   | v0.1.0         | -      |
-| DevCentersAttachedNetwork  | 2025-02-01  | v20250201   | v0.1.0         | -      |
-| DevCentersCatalog          | 2025-02-01  | v20250201   | v0.1.0         | -      |
-| DevCentersDevBoxDefinition | 2025-02-01  | v20250201   | v0.1.0         | -      |
-| DevCentersEnvironmentType  | 2025-02-01  | v20250201   | v0.1.0         | -      |
-| DevCentersGallery          | 2025-02-01  | v20250201   | v0.1.0         | -      |
-| DevCentersProjectPolicy    | 2025-02-01  | v20250201   | v0.1.0         | -      |
-| NetworkConnection          | 2025-02-01  | v20250201   | v0.1.0         | -      |
-| Project                    | 2025-02-01  | v20250201   | v0.1.0         | -      |
-| ProjectsCatalog            | 2025-02-01  | v20250201   | v0.1.0         | -      |
-| ProjectsEnvironmentType    | 2025-02-01  | v20250201   | v0.1.0         | -      |
-| ProjectsPool               | 2025-02-01  | v20250201   | v0.1.0         | -      |
-| ProjectsPoolsSchedule      | 2025-02-01  | v20250201   | v0.1.0         | -      |
+| Resource                   | ARM Version        | CRD Version      | Supported From | Sample |
+|----------------------------|--------------------|------------------|----------------|--------|
+| DevCenter                  | 2025-02-01         | v20250201        | v0.1.0         | -      |
+| DevCentersAttachedNetwork  | 2025-02-01         | v20250201        | v0.1.0         | -      |
+| DevCentersCatalog          | 2025-02-01         | v20250201        | v0.1.0         | -      |
+| DevCentersDevBoxDefinition | 2025-02-01         | v20250201        | v0.1.0         | -      |
+| DevCentersEncryptionSet    | 2026-01-01-preview | v20260101preview | v0.1.0         | -      |
+| DevCentersEnvironmentType  | 2025-02-01         | v20250201        | v0.1.0         | -      |
+| DevCentersGallery          | 2025-02-01         | v20250201        | v0.1.0         | -      |
+| DevCentersProjectPolicy    | 2025-02-01         | v20250201        | v0.1.0         | -      |
+| NetworkConnection          | 2025-02-01         | v20250201        | v0.1.0         | -      |
+| Project                    | 2025-02-01         | v20250201        | v0.1.0         | -      |
+| ProjectsCatalog            | 2025-02-01         | v20250201        | v0.1.0         | -      |
+| ProjectsEnvironmentType    | 2025-02-01         | v20250201        | v0.1.0         | -      |
+| ProjectsPool               | 2025-02-01         | v20250201        | v0.1.0         | -      |
+| ProjectsPoolsSchedule      | 2025-02-01         | v20250201        | v0.1.0         | -      |
 

@@ -9,6 +9,8 @@ DevCentersCatalogExtension: Object (0 properties)
 
 DevCentersDevBoxDefinitionExtension: Object (0 properties)
 
+DevCentersEncryptionSetExtension: Object (0 properties)
+
 DevCentersEnvironmentTypeExtension: Object (0 properties)
 
 DevCentersGalleryExtension: Object (0 properties)

@@ -1,0 +1,540 @@
+---
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  annotations:
+    controller-gen.kubebuilder.io/version: v0.19.0
+  name: offeringsontologiesactivations.resourcegraph.azure.hfl.dev
+spec:
+  group: resourcegraph.azure.hfl.dev
+  names:
+    categories:
+    - azure
+    - resourcegraph
+    kind: OfferingsOntologiesActivation
+    listKind: OfferingsOntologiesActivationList
+    plural: offeringsontologiesactivations
+    singular: offeringsontologiesactivation
+  scope: Namespaced
+  versions:
+  - additionalPrinterColumns:
+    - jsonPath: .status.conditions[?(@.type=='Ready')].status
+      name: Ready
+      type: string
+    - jsonPath: .status.conditions[?(@.type=='Ready')].severity
+      name: Severity
+      type: string
+    - jsonPath: .status.conditions[?(@.type=='Ready')].reason
+      name: Reason
+      type: string
+    - jsonPath: .status.conditions[?(@.type=='Ready')].message
+      name: Message
+      type: string
+    name: v20260501preview
+    schema:
+      openAPIV3Schema:
+        description: |-
+          Generator information:
+          - Generated from: /resourcegraph/resource-manager/Microsoft.ResourceGraph/ResourceGraph/preview/2026-05-01-preview/OnboardingApi-aggregate.json
+          - ARM URI: /subscriptions/{subscriptionId}/providers/Microsoft.ResourceGraph/offerings/{offeringName}/ontologies/{ontologyName}/locations/{location}/activation/default
+        properties:
+          apiVersion:
+            description: |-
+              APIVersion defines the versioned schema of this representation of an object.
+              Servers should convert recognized schemas to the latest internal value, and
+              may reject unrecognized values.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
+            type: string
+          kind:
+            description: |-
+              Kind is a string value representing the REST resource this object represents.
+              Servers may infer this from the endpoint the client submits requests to.
+              Cannot be updated.
+              In CamelCase.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
+            type: string
+          metadata:
+            type: object
+          spec:
+            properties:
+              operatorSpec:
+                description: |-
+                  OperatorSpec: The specification for configuring operator behavior. This field is interpreted by the operator and not
+                  passed directly to Azure
+                properties:
+                  configMapExpressions:
+                    description: 'ConfigMapExpressions: configures where to place
+                      operator written dynamic ConfigMaps (created with CEL expressions).'
+                    items:
+                      description: |-
+                        DestinationExpression is a CEL expression and a destination to store the result in. The destination may
+                        be a secret or a configmap. The value of the expression is stored at the specified location in
+                        the destination.
+                      properties:
+                        annotations:
+                          additionalProperties:
+                            type: string
+                          description: Annotations is an optional set of annotations
+                            to apply to the destination resource.
+                          type: object
+                        key:
+                          description: |-
+                            Key is the key in the ConfigMap or Secret being written to. If the CEL expression in Value returns a string
+                            this is required to identify what key to write to. If the CEL expression in Value returns a map[string]string
+                            Key must not be set, instead the keys written will be determined dynamically based on the keys of the resulting
+                            map[string]string.
+                          type: string
+                        labels:
+                          additionalProperties:
+                            type: string
+                          description: Labels is an optional set of labels to apply
+                            to the destination resource.
+                          type: object
+                        name:
+                          description: |-
+                            Name is the name of the Kubernetes configmap or secret to write to.
+                            The configmap or secret will be created in the same namespace as the resource.
+                          type: string
+                        value:
+                          description: |-
+                            Value is a CEL expression. The CEL expression may return a string or a map[string]string. For more information
+                            on CEL in ASO see https://azure.github.io/azure-service-operator/guide/expressions/
+                          type: string
+                      required:
+                      - name
+                      - value
+                      type: object
+                    type: array
+                  location:
+                    description: 'Location: The region in the ARM ID; required, and
+                      fixed once set.'
+                    minLength: 1
+                    pattern: ^[^/?#%]+$
+                    type: string
+                  secretExpressions:
+                    description: 'SecretExpressions: configures where to place operator
+                      written dynamic secrets (created with CEL expressions).'
+                    items:
+                      description: |-
+                        DestinationExpression is a CEL expression and a destination to store the result in. The destination may
+                        be a secret or a configmap. The value of the expression is stored at the specified location in
+                        the destination.
+                      properties:
+                        annotations:
+                          additionalProperties:
+                            type: string
+                          description: Annotations is an optional set of annotations
+                            to apply to the destination resource.
+                          type: object
+                        key:
+                          description: |-
+                            Key is the key in the ConfigMap or Secret being written to. If the CEL expression in Value returns a string
+                            this is required to identify what key to write to. If the CEL expression in Value returns a map[string]string
+                            Key must not be set, instead the keys written will be determined dynamically based on the keys of the resulting
+                            map[string]string.
+                          type: string
+                        labels:
+                          additionalProperties:
+                            type: string
+                          description: Labels is an optional set of labels to apply
+                            to the destination resource.
+                          type: object
+                        name:
+                          description: |-
+                            Name is the name of the Kubernetes configmap or secret to write to.
+                            The configmap or secret will be created in the same namespace as the resource.
+                          type: string
+                        value:
+                          description: |-
+                            Value is a CEL expression. The CEL expression may return a string or a map[string]string. For more information
+                            on CEL in ASO see https://azure.github.io/azure-service-operator/guide/expressions/
+                          type: string
+                      required:
+                      - name
+                      - value
+                      type: object
+                    type: array
+                type: object
+              owner:
+                description: |-
+                  Owner: The owner of the resource. The owner controls where the resource goes when it is deployed. The owner also
+                  controls the resources lifecycle. When the owner is deleted the resource will also be deleted. Owner is expected to be a
+                  reference to a resourcegraph.azure.hfl.dev/OfferingsOntology resource
+                properties:
+                  armId:
+                    pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                    type: string
+                  name:
+                    description: This is the name of the Kubernetes resource to reference.
+                    type: string
+                type: object
+                x-kubernetes-validations:
+                - message: set exactly one of name and armId
+                  rule: has(self.name) != has(self.armId)
+              properties:
+                description: 'Properties: The resource-specific properties for this
+                  resource.'
+                properties:
+                  ontologySnapshot:
+                    description: |-
+                      OntologySnapshot: The snapshot of the ontology body this activation was generated from. When supplied on create
+                      or update, Azure Resource Graph compares it against the currently approved global ontology and
+                      rejects the activation if they differ, enforcing the one-active-rollout invariant. When
+                      omitted, the drift check is skipped. It is persisted and returned on read.
+                    properties:
+                      edgeTypeRefs:
+                        description: 'EdgeTypeRefs: The edge types declared by the
+                          ontology at snapshot time.'
+                        items:
+                          description: An edge-type reference declared on an ontology.
+                          properties:
+                            relationshipType:
+                              description: |-
+                                RelationshipType: The fully qualified relationship type that connects the source and target node types.
+                                Its own provider namespace identifies the publisher.
+                              pattern: ^[A-Za-z][A-Za-z0-9.]+/[A-Za-z0-9._/-]+$
+                              type: string
+                            sourceNodeType:
+                              description: 'SourceNodeType: The source node''s Azure
+                                resource type or its ontology-local alias.'
+                              type: string
+                            targetNodeType:
+                              description: 'TargetNodeType: The target node''s Azure
+                                resource type or its ontology-local alias.'
+                              type: string
+                          required:
+                          - relationshipType
+                          - sourceNodeType
+                          - targetNodeType
+                          type: object
+                        type: array
+                      nodeTypeRefs:
+                        description: 'NodeTypeRefs: The node types declared by the
+                          ontology at snapshot time.'
+                        items:
+                          description: A node-type reference declared on an ontology.
+                          properties:
+                            alias:
+                              description: 'Alias: An optional partner-facing alias
+                                for the node type.'
+                              type: string
+                            resourceType:
+                              description: 'ResourceType: The fully qualified Azure
+                                resource type, for example `microsoft.compute/virtualmachines`.'
+                              pattern: ^[A-Za-z][A-Za-z0-9.]+/[A-Za-z0-9._/-]+$
+                              type: string
+                          required:
+                          - resourceType
+                          type: object
+                        type: array
+                    type: object
+                type: object
+            required:
+            - owner
+            type: object
+          status:
+            properties:
+              conditions:
+                description: 'Conditions: The observed state of the resource'
+                items:
+                  description: Condition defines an extension to status (an observation)
+                    of a resource
+                  properties:
+                    lastTransitionTime:
+                      description: LastTransitionTime is the last time the condition
+                        transitioned from one status to another.
+                      format: date-time
+                      type: string
+                    message:
+                      description: Message is a human readable message indicating
+                        details about the transition. This field may be empty.
+                      type: string
+                    observedGeneration:
+                      description: |-
+                        ObservedGeneration is the .metadata.generation that the condition was set based upon. For instance, if
+                        .metadata.generation is currently 12, but the .status.condition[x].observedGeneration is 9, the condition is out of date
+                        with respect to the current state of the instance.
+                      format: int64
+                      type: integer
+                    reason:
+                      description: |-
+                        Reason for the condition's last transition.
+                        Reasons are upper CamelCase (PascalCase) with no spaces. A reason is always provided, this field will not be empty.
+                      type: string
+                    severity:
+                      description: |-
+                        Severity with which to treat failures of this type of condition.
+                        For conditions which have positive polarity (Status == True is their normal/healthy state), this will be omitted when Status == True
+                        For conditions which have negative polarity (Status == False is their normal/healthy state), this will be omitted when Status == False.
+                        This is omitted in all cases when Status == Unknown
+                      type: string
+                    status:
+                      description: Status of the condition, one of True, False, or
+                        Unknown.
+                      type: string
+                    type:
+                      description: Type of condition.
+                      type: string
+                  required:
+                  - lastTransitionTime
+                  - reason
+                  - status
+                  - type
+                  type: object
+                type: array
+              id:
+                description: |-
+                  Id: Fully qualified resource ID for the resource. E.g.
+                  "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}"
+                type: string
+              name:
+                description: 'Name: The name of the resource'
+                type: string
+              properties:
+                description: 'Properties: The resource-specific properties for this
+                  resource.'
+                properties:
+                  assignments:
+                    description: |-
+                      Assignments: The approved storage assignments this region has to execute, copied from the parent data
+                      onboarding's approved configuration so that a regional record is self-describing. It is also
+                      what a re-activation compares against to decide whether a region that already reported
+                      `Executed` still is. Empty for an ontology activation.
+                    items:
+                      description: |-
+                        An operator-assigned physical storage placement for one ontology node or edge. Read-only on the
+                        API surface: it is set
+                        when an operator approves the parent data onboarding and is copied onto
+                        each regional activation so that a regional
+                        record is self-describing.
+                      properties:
+                        dataset:
+                          description: 'Dataset: The dataset the type is placed in.'
+                          type: string
+                        kind:
+                          description: 'Kind: Whether this assignment covers a node
+                            type or an edge type.'
+                          type: string
+                        logicalTableName:
+                          description: 'LogicalTableName: The logical table name the
+                            type is written to.'
+                          type: string
+                        lookbackHours:
+                          description: 'LookbackHours: How far back, in hours, the
+                            type''s data is retained for reconciliation.'
+                          type: integer
+                        physicalTableName:
+                          description: 'PhysicalTableName: The physical table name
+                            backing the logical table.'
+                          type: string
+                        relationshipType:
+                          description: 'RelationshipType: The relationship type. Edge
+                            assignments only.'
+                          type: string
+                        resourceType:
+                          description: 'ResourceType: The Azure resource type. Node
+                            assignments only.'
+                          type: string
+                        scaleUnit:
+                          description: 'ScaleUnit: The scale unit the type is placed
+                            on.'
+                          type: string
+                        sourceNodeType:
+                          description: 'SourceNodeType: The Azure resource type at
+                            the source of the relationship. Edge assignments only.'
+                          type: string
+                        targetNodeType:
+                          description: 'TargetNodeType: The Azure resource type at
+                            the target of the relationship. Edge assignments only.'
+                          type: string
+                      type: object
+                    type: array
+                  ingestionEndpoint:
+                    description: 'IngestionEndpoint: The ingestion endpoint resolved
+                      for this region.'
+                    properties:
+                      supportedFormats:
+                        description: 'SupportedFormats: The notification payload formats
+                          the endpoint accepts.'
+                        items:
+                          type: string
+                        type: array
+                      uri:
+                        description: 'Uri: The URI the publisher sends notifications
+                          to.'
+                        type: string
+                    type: object
+                  materializedDataOnboardingRefs:
+                    description: |-
+                      MaterializedDataOnboardingRefs: ARM resource identifiers of the data onboardings materialized for this region as a side
+                      effect
+                      of the activation. Empty when nothing was materialized.
+                    items:
+                      type: string
+                    type: array
+                  ontologySnapshot:
+                    description: |-
+                      OntologySnapshot: The snapshot of the ontology body this activation was generated from. When supplied on create
+                      or update, Azure Resource Graph compares it against the currently approved global ontology and
+                      rejects the activation if they differ, enforcing the one-active-rollout invariant. When
+                      omitted, the drift check is skipped. It is persisted and returned on read.
+                    properties:
+                      edgeTypeRefs:
+                        description: 'EdgeTypeRefs: The edge types declared by the
+                          ontology at snapshot time.'
+                        items:
+                          description: An edge-type reference declared on an ontology.
+                          properties:
+                            relationshipType:
+                              description: |-
+                                RelationshipType: The fully qualified relationship type that connects the source and target node types.
+                                Its own provider namespace identifies the publisher.
+                              type: string
+                            sourceNodeType:
+                              description: 'SourceNodeType: The source node''s Azure
+                                resource type or its ontology-local alias.'
+                              type: string
+                            targetNodeType:
+                              description: 'TargetNodeType: The target node''s Azure
+                                resource type or its ontology-local alias.'
+                              type: string
+                          type: object
+                        type: array
+                      nodeTypeRefs:
+                        description: 'NodeTypeRefs: The node types declared by the
+                          ontology at snapshot time.'
+                        items:
+                          description: A node-type reference declared on an ontology.
+                          properties:
+                            alias:
+                              description: 'Alias: An optional partner-facing alias
+                                for the node type.'
+                              type: string
+                            resourceType:
+                              description: 'ResourceType: The fully qualified Azure
+                                resource type, for example `microsoft.compute/virtualmachines`.'
+                              type: string
+                          type: object
+                        type: array
+                    type: object
+                  provisioningState:
+                    description: 'ProvisioningState: The provisioning state of the
+                      activation.'
+                    type: string
+                  region:
+                    description: |-
+                      Region: The Azure region this activation covers. It matches the `locations` segment of the resource
+                      identifier.
+                    type: string
+                  reviewStatus:
+                    description: |-
+                      ReviewStatus: For data-onboarding activations, `UnderExecution` until the operator closes the region out
+                      as `Executed`; approval happens globally on the supply record. The shared field is unused
+                      for ontology activations and is returned with its default value, `Submitted`.
+                    type: string
+                  validationDetails:
+                    description: 'ValidationDetails: The per-type gap-analysis results
+                      for this region.'
+                    items:
+                      description: |-
+                        Per-type gap-analysis result. Carries the resolved data onboarding reference when the type is
+                        (being) onboarded, which
+                        is how a partner discovers the supply record covering a type they
+                        declared.
+                      properties:
+                        availability:
+                          description: 'Availability: The availability of the type.'
+                          type: string
+                        dataOnboardingRef:
+                          description: 'DataOnboardingRef: The ARM resource identifier
+                            of the data onboarding that covers this type.'
+                          type: string
+                        kind:
+                          description: 'Kind: Whether this detail describes a declared
+                            node type or edge type.'
+                          type: string
+                        message:
+                          description: |-
+                            Message: A human-readable explanation of the availability result. Emitted only when `availability` is
+                            not `Available`, that is, only when there is something to explain.
+                          type: string
+                        relationshipType:
+                          description: 'RelationshipType: The relationship type. Edge
+                            entries only.'
+                          type: string
+                        resourceType:
+                          description: 'ResourceType: The Azure resource type. Node
+                            entries only.'
+                          type: string
+                        reviewStatus:
+                          description: |-
+                            ReviewStatus: The review status of the data onboarding named by `dataOnboardingRef`. The ontology's own
+                            `reviewStatus` is a roll-up of these: it reads `Approved` only when every entry does, and
+                            regional activation is rejected while any entry is still `Submitted`.
+                          type: string
+                        sourceNodeType:
+                          description: 'SourceNodeType: The Azure resource type at
+                            the source of the relationship. Edge entries only.'
+                          type: string
+                        targetNodeType:
+                          description: 'TargetNodeType: The Azure resource type at
+                            the target of the relationship. Edge entries only.'
+                          type: string
+                      type: object
+                    type: array
+                type: object
+              systemData:
+                description: 'SystemData: Azure Resource Manager metadata containing
+                  createdBy and modifiedBy information.'
+                properties:
+                  createdAt:
+                    description: 'CreatedAt: The timestamp of resource creation (UTC).'
+                    type: string
+                  createdBy:
+                    description: 'CreatedBy: The identity that created the resource.'
+                    type: string
+                  createdByType:
+                    description: 'CreatedByType: The type of identity that created
+                      the resource.'
+                    type: string
+                  lastModifiedAt:
+                    description: 'LastModifiedAt: The timestamp of resource last modification
+                      (UTC)'
+                    type: string
+                  lastModifiedBy:
+                    description: 'LastModifiedBy: The identity that last modified
+                      the resource.'
+                    type: string
+                  lastModifiedByType:
+                    description: 'LastModifiedByType: The type of identity that last
+                      modified the resource.'
+                    type: string
+                type: object
+              type:
+                description: 'Type: The type of the resource. E.g. "Microsoft.Compute/virtualMachines"
+                  or "Microsoft.Storage/storageAccounts"'
+                type: string
+            type: object
+        type: object
+        x-kubernetes-validations:
+        - fieldPath: .spec.owner
+          message: spec.owner cannot be changed or removed; delete the object and
+            create it again
+          reason: FieldValueForbidden
+          rule: '!has(oldSelf.spec) || !has(oldSelf.spec.owner) || (has(self.spec)
+            && has(self.spec.owner) && self.spec.owner == oldSelf.spec.owner)'
+        - fieldPath: .spec
+          message: 'operatorSpec.location is required: it is part of the ARM ID'
+          reason: FieldValueRequired
+          rule: has(self.spec.operatorSpec) && has(self.spec.operatorSpec.location)
+        - fieldPath: .spec
+          message: 'operatorSpec.location cannot be changed or removed: it is part
+            of the ARM ID; delete the object and create it again'
+          reason: FieldValueForbidden
+          rule: '!(has(oldSelf.spec.operatorSpec) && has(oldSelf.spec.operatorSpec.location))
+            || (has(self.spec.operatorSpec) && has(self.spec.operatorSpec.location)
+            && self.spec.operatorSpec.location == oldSelf.spec.operatorSpec.location)'
+    served: true
+    storage: true
+    subresources:
+      status: {}

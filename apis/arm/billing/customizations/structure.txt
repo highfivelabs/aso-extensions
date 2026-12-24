@@ -23,3 +23,5 @@ BillingAccountsEnrollmentAccountsBillingRoleAssignmentExtension: Object (0 prope
 
 BillingAccountsPolicyExtension: Object (0 properties)
 
+PromotionExtension: Object (0 properties)
+

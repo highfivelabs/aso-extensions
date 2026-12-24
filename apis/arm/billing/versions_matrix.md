@@ -1,122 +1,128 @@
-| Type Definitions in package "billing"                         | v20240401 |
-|---------------------------------------------------------------|-----------|
-| APIVersion                                                    | v20240401 |
-| AddressDetails                                                | v20240401 |
-| AddressDetails_STATUS                                         | v20240401 |
-| Amount_STATUS                                                 | v20240401 |
-| AssociatedTenantProperties                                    | v20240401 |
-| AssociatedTenantProperties_STATUS                             | v20240401 |
-| AutoRenew                                                     | v20240401 |
-| AutoRenew_STATUS                                              | v20240401 |
-| AzurePlan                                                     | v20240401 |
-| AzurePlan_STATUS                                              | v20240401 |
-| Beneficiary                                                   | v20240401 |
-| Beneficiary_STATUS                                            | v20240401 |
-| BillingAccountPolicyProperties                                | v20240401 |
-| BillingAccountPolicyProperties_STATUS                         | v20240401 |
-| BillingAccountsAssociatedTenant                               | v20240401 |
-| BillingAccountsAssociatedTenant_STATUS                        | v20240401 |
-| BillingAccountsAssociatedTenant_Spec                          | v20240401 |
-| BillingAccountsBillingProfile                                 | v20240401 |
-| BillingAccountsBillingProfile_STATUS                          | v20240401 |
-| BillingAccountsBillingProfile_Spec                            | v20240401 |
-| BillingAccountsBillingProfilesCustomersPolicy                 | v20240401 |
-| BillingAccountsBillingProfilesCustomersPolicy_STATUS          | v20240401 |
-| BillingAccountsBillingProfilesCustomersPolicy_Spec            | v20240401 |
-| BillingAccountsBillingProfilesInvoiceSection                  | v20240401 |
-| BillingAccountsBillingProfilesInvoiceSection_STATUS           | v20240401 |
-| BillingAccountsBillingProfilesInvoiceSection_Spec             | v20240401 |
-| BillingAccountsBillingProfilesPolicy                          | v20240401 |
-| BillingAccountsBillingProfilesPolicy_STATUS                   | v20240401 |
-| BillingAccountsBillingProfilesPolicy_Spec                     | v20240401 |
-| BillingAccountsBillingRoleAssignment                          | v20240401 |
-| BillingAccountsBillingRoleAssignment_STATUS                   | v20240401 |
-| BillingAccountsBillingRoleAssignment_Spec                     | v20240401 |
-| BillingAccountsBillingSubscriptionAlias                       | v20240401 |
-| BillingAccountsBillingSubscriptionAlias_STATUS                | v20240401 |
-| BillingAccountsBillingSubscriptionAlias_Spec                  | v20240401 |
-| BillingAccountsCustomersPolicy                                | v20240401 |
-| BillingAccountsCustomersPolicy_STATUS                         | v20240401 |
-| BillingAccountsCustomersPolicy_Spec                           | v20240401 |
-| BillingAccountsDepartmentsBillingRoleAssignment               | v20240401 |
-| BillingAccountsDepartmentsBillingRoleAssignment_STATUS        | v20240401 |
-| BillingAccountsDepartmentsBillingRoleAssignment_Spec          | v20240401 |
-| BillingAccountsEnrollmentAccountsBillingRoleAssignment        | v20240401 |
-| BillingAccountsEnrollmentAccountsBillingRoleAssignment_STATUS | v20240401 |
-| BillingAccountsEnrollmentAccountsBillingRoleAssignment_Spec   | v20240401 |
-| BillingAccountsPolicy                                         | v20240401 |
-| BillingAccountsPolicy_STATUS                                  | v20240401 |
-| BillingAccountsPolicy_Spec                                    | v20240401 |
-| BillingAccounts_BillingProfiles_Customers_Policy_Name_Spec    | v20240401 |
-| BillingAccounts_BillingProfiles_Policy_Name_Spec              | v20240401 |
-| BillingAccounts_Customers_Policy_Name_Spec                    | v20240401 |
-| BillingAccounts_Policy_Name_Spec                              | v20240401 |
-| BillingManagementTenantState                                  | v20240401 |
-| BillingManagementTenantState_STATUS                           | v20240401 |
-| BillingProfilePolicyProperties                                | v20240401 |
-| BillingProfilePolicyProperties_STATUS                         | v20240401 |
-| BillingProfileProperties                                      | v20240401 |
-| BillingProfileProperties_STATUS                               | v20240401 |
-| BillingProfileStatusReasonCode_STATUS                         | v20240401 |
-| BillingProfileStatus_STATUS                                   | v20240401 |
-| BillingRelationshipType_STATUS                                | v20240401 |
-| BillingRoleAssignmentProperties                               | v20240401 |
-| BillingRoleAssignmentProperties_STATUS                        | v20240401 |
-| BillingSubscriptionAliasProperties                            | v20240401 |
-| BillingSubscriptionAliasProperties_STATUS                     | v20240401 |
-| BillingSubscriptionOperationStatus_STATUS                     | v20240401 |
-| BillingSubscriptionStatusDetails_STATUS                       | v20240401 |
-| BillingSubscriptionStatus_STATUS                              | v20240401 |
-| Cancellation_STATUS                                           | v20240401 |
-| CustomerPolicyProperties                                      | v20240401 |
-| CustomerPolicyProperties_STATUS                               | v20240401 |
-| EnrollmentAccountOwnerViewCharges                             | v20240401 |
-| EnrollmentAccountOwnerViewCharges_STATUS                      | v20240401 |
-| EnrollmentAccountSubscriptionDetails_STATUS                   | v20240401 |
-| EnrollmentAuthLevelState                                      | v20240401 |
-| EnrollmentAuthLevelState_STATUS                               | v20240401 |
-| EnrollmentDepartmentAdminViewCharges                          | v20240401 |
-| EnrollmentDepartmentAdminViewCharges_STATUS                   | v20240401 |
-| EnterpriseAgreementPolicies                                   | v20240401 |
-| EnterpriseAgreementPolicies_STATUS                            | v20240401 |
-| IndirectRelationshipInfo                                      | v20240401 |
-| IndirectRelationshipInfo_STATUS                               | v20240401 |
-| InvoiceSectionLabelManagementPolicy                           | v20240401 |
-| InvoiceSectionLabelManagementPolicy_STATUS                    | v20240401 |
-| InvoiceSectionProperties                                      | v20240401 |
-| InvoiceSectionProperties_STATUS                               | v20240401 |
-| InvoiceSectionState                                           | v20240401 |
-| InvoiceSectionStateReasonCode                                 | v20240401 |
-| InvoiceSectionStateReasonCode_STATUS                          | v20240401 |
-| InvoiceSectionState_STATUS                                    | v20240401 |
-| MarketplacePurchasesPolicy                                    | v20240401 |
-| MarketplacePurchasesPolicy_STATUS                             | v20240401 |
-| NextBillingCycleDetails_STATUS                                | v20240401 |
-| PaymentTerm                                                   | v20240401 |
-| PaymentTerm_STATUS                                            | v20240401 |
-| PolicySummary                                                 | v20240401 |
-| PolicySummary_STATUS                                          | v20240401 |
-| PolicyType                                                    | v20240401 |
-| PolicyType_STATUS                                             | v20240401 |
-| PrincipalType_STATUS                                          | v20240401 |
-| ProvisioningState_STATUS                                      | v20240401 |
-| ProvisioningTenantState                                       | v20240401 |
-| ProvisioningTenantState_STATUS                                | v20240401 |
-| RenewalTermDetails_STATUS                                     | v20240401 |
-| Reseller_STATUS                                               | v20240401 |
-| ReservationPurchasesPolicy                                    | v20240401 |
-| ReservationPurchasesPolicy_STATUS                             | v20240401 |
-| SavingsPlanPurchasesPolicy                                    | v20240401 |
-| SavingsPlanPurchasesPolicy_STATUS                             | v20240401 |
-| SpendingLimitDetails_STATUS                                   | v20240401 |
-| SpendingLimitStatus_STATUS                                    | v20240401 |
-| SpendingLimitType_STATUS                                      | v20240401 |
-| SpendingLimit_STATUS                                          | v20240401 |
-| SubscriptionEnrollmentAccountStatus_STATUS                    | v20240401 |
-| SubscriptionStatusReason_STATUS                               | v20240401 |
-| SystemData_CreatedByType_STATUS                               | v20240401 |
-| SystemData_LastModifiedByType_STATUS                          | v20240401 |
-| SystemData_STATUS                                             | v20240401 |
-| SystemOverrides_STATUS                                        | v20240401 |
-| ViewChargesPolicy                                             | v20240401 |
-| ViewChargesPolicy_STATUS                                      | v20240401 |
+| Type Definitions in package "billing"                         | v20201101preview | v20240401 |
+|---------------------------------------------------------------|------------------|-----------|
+| APIVersion                                                    | v20201101preview | v20240401 |
+| AddressDetails                                                |                  | v20240401 |
+| AddressDetails_STATUS                                         |                  | v20240401 |
+| Amount_STATUS                                                 |                  | v20240401 |
+| AssociatedTenantProperties                                    |                  | v20240401 |
+| AssociatedTenantProperties_STATUS                             |                  | v20240401 |
+| AutoRenew                                                     |                  | v20240401 |
+| AutoRenew_STATUS                                              |                  | v20240401 |
+| AzurePlan                                                     |                  | v20240401 |
+| AzurePlan_STATUS                                              |                  | v20240401 |
+| Beneficiary                                                   |                  | v20240401 |
+| Beneficiary_STATUS                                            |                  | v20240401 |
+| BillingAccountPolicyProperties                                |                  | v20240401 |
+| BillingAccountPolicyProperties_STATUS                         |                  | v20240401 |
+| BillingAccountsAssociatedTenant                               |                  | v20240401 |
+| BillingAccountsAssociatedTenant_STATUS                        |                  | v20240401 |
+| BillingAccountsAssociatedTenant_Spec                          |                  | v20240401 |
+| BillingAccountsBillingProfile                                 |                  | v20240401 |
+| BillingAccountsBillingProfile_STATUS                          |                  | v20240401 |
+| BillingAccountsBillingProfile_Spec                            |                  | v20240401 |
+| BillingAccountsBillingProfilesCustomersPolicy                 |                  | v20240401 |
+| BillingAccountsBillingProfilesCustomersPolicy_STATUS          |                  | v20240401 |
+| BillingAccountsBillingProfilesCustomersPolicy_Spec            |                  | v20240401 |
+| BillingAccountsBillingProfilesInvoiceSection                  |                  | v20240401 |
+| BillingAccountsBillingProfilesInvoiceSection_STATUS           |                  | v20240401 |
+| BillingAccountsBillingProfilesInvoiceSection_Spec             |                  | v20240401 |
+| BillingAccountsBillingProfilesPolicy                          |                  | v20240401 |
+| BillingAccountsBillingProfilesPolicy_STATUS                   |                  | v20240401 |
+| BillingAccountsBillingProfilesPolicy_Spec                     |                  | v20240401 |
+| BillingAccountsBillingRoleAssignment                          |                  | v20240401 |
+| BillingAccountsBillingRoleAssignment_STATUS                   |                  | v20240401 |
+| BillingAccountsBillingRoleAssignment_Spec                     |                  | v20240401 |
+| BillingAccountsBillingSubscriptionAlias                       |                  | v20240401 |
+| BillingAccountsBillingSubscriptionAlias_STATUS                |                  | v20240401 |
+| BillingAccountsBillingSubscriptionAlias_Spec                  |                  | v20240401 |
+| BillingAccountsCustomersPolicy                                |                  | v20240401 |
+| BillingAccountsCustomersPolicy_STATUS                         |                  | v20240401 |
+| BillingAccountsCustomersPolicy_Spec                           |                  | v20240401 |
+| BillingAccountsDepartmentsBillingRoleAssignment               |                  | v20240401 |
+| BillingAccountsDepartmentsBillingRoleAssignment_STATUS        |                  | v20240401 |
+| BillingAccountsDepartmentsBillingRoleAssignment_Spec          |                  | v20240401 |
+| BillingAccountsEnrollmentAccountsBillingRoleAssignment        |                  | v20240401 |
+| BillingAccountsEnrollmentAccountsBillingRoleAssignment_STATUS |                  | v20240401 |
+| BillingAccountsEnrollmentAccountsBillingRoleAssignment_Spec   |                  | v20240401 |
+| BillingAccountsPolicy                                         |                  | v20240401 |
+| BillingAccountsPolicy_STATUS                                  |                  | v20240401 |
+| BillingAccountsPolicy_Spec                                    |                  | v20240401 |
+| BillingAccounts_BillingProfiles_Customers_Policy_Name_Spec    |                  | v20240401 |
+| BillingAccounts_BillingProfiles_Policy_Name_Spec              |                  | v20240401 |
+| BillingAccounts_Customers_Policy_Name_Spec                    |                  | v20240401 |
+| BillingAccounts_Policy_Name_Spec                              |                  | v20240401 |
+| BillingManagementTenantState                                  |                  | v20240401 |
+| BillingManagementTenantState_STATUS                           |                  | v20240401 |
+| BillingProfilePolicyProperties                                |                  | v20240401 |
+| BillingProfilePolicyProperties_STATUS                         |                  | v20240401 |
+| BillingProfileProperties                                      |                  | v20240401 |
+| BillingProfileProperties_STATUS                               |                  | v20240401 |
+| BillingProfileStatusReasonCode_STATUS                         |                  | v20240401 |
+| BillingProfileStatus_STATUS                                   |                  | v20240401 |
+| BillingRelationshipType_STATUS                                |                  | v20240401 |
+| BillingRoleAssignmentProperties                               |                  | v20240401 |
+| BillingRoleAssignmentProperties_STATUS                        |                  | v20240401 |
+| BillingSubscriptionAliasProperties                            |                  | v20240401 |
+| BillingSubscriptionAliasProperties_STATUS                     |                  | v20240401 |
+| BillingSubscriptionOperationStatus_STATUS                     |                  | v20240401 |
+| BillingSubscriptionStatusDetails_STATUS                       |                  | v20240401 |
+| BillingSubscriptionStatus_STATUS                              |                  | v20240401 |
+| Cancellation_STATUS                                           |                  | v20240401 |
+| CustomerPolicyProperties                                      |                  | v20240401 |
+| CustomerPolicyProperties_STATUS                               |                  | v20240401 |
+| EnrollmentAccountOwnerViewCharges                             |                  | v20240401 |
+| EnrollmentAccountOwnerViewCharges_STATUS                      |                  | v20240401 |
+| EnrollmentAccountSubscriptionDetails_STATUS                   |                  | v20240401 |
+| EnrollmentAuthLevelState                                      |                  | v20240401 |
+| EnrollmentAuthLevelState_STATUS                               |                  | v20240401 |
+| EnrollmentDepartmentAdminViewCharges                          |                  | v20240401 |
+| EnrollmentDepartmentAdminViewCharges_STATUS                   |                  | v20240401 |
+| EnterpriseAgreementPolicies                                   |                  | v20240401 |
+| EnterpriseAgreementPolicies_STATUS                            |                  | v20240401 |
+| IndirectRelationshipInfo                                      |                  | v20240401 |
+| IndirectRelationshipInfo_STATUS                               |                  | v20240401 |
+| InvoiceSectionLabelManagementPolicy                           |                  | v20240401 |
+| InvoiceSectionLabelManagementPolicy_STATUS                    |                  | v20240401 |
+| InvoiceSectionProperties                                      |                  | v20240401 |
+| InvoiceSectionProperties_STATUS                               |                  | v20240401 |
+| InvoiceSectionState                                           |                  | v20240401 |
+| InvoiceSectionStateReasonCode                                 |                  | v20240401 |
+| InvoiceSectionStateReasonCode_STATUS                          |                  | v20240401 |
+| InvoiceSectionState_STATUS                                    |                  | v20240401 |
+| MarketplacePurchasesPolicy                                    |                  | v20240401 |
+| MarketplacePurchasesPolicy_STATUS                             |                  | v20240401 |
+| NextBillingCycleDetails_STATUS                                |                  | v20240401 |
+| PaymentTerm                                                   |                  | v20240401 |
+| PaymentTerm_STATUS                                            |                  | v20240401 |
+| PolicySummary                                                 |                  | v20240401 |
+| PolicySummary_STATUS                                          |                  | v20240401 |
+| PolicyType                                                    |                  | v20240401 |
+| PolicyType_STATUS                                             |                  | v20240401 |
+| PrincipalType_STATUS                                          |                  | v20240401 |
+| Promotion                                                     | v20201101preview |           |
+| PromotionCreateRequestProperties                              | v20201101preview |           |
+| PromotionCreateSkuNameRequestProperties                       | v20201101preview |           |
+| PromotionResponseProperties_STATUS                            | v20201101preview |           |
+| Promotion_STATUS                                              | v20201101preview |           |
+| Promotion_Spec                                                | v20201101preview |           |
+| ProvisioningState_STATUS                                      |                  | v20240401 |
+| ProvisioningTenantState                                       |                  | v20240401 |
+| ProvisioningTenantState_STATUS                                |                  | v20240401 |
+| RenewalTermDetails_STATUS                                     |                  | v20240401 |
+| Reseller_STATUS                                               |                  | v20240401 |
+| ReservationPurchasesPolicy                                    |                  | v20240401 |
+| ReservationPurchasesPolicy_STATUS                             |                  | v20240401 |
+| SavingsPlanPurchasesPolicy                                    |                  | v20240401 |
+| SavingsPlanPurchasesPolicy_STATUS                             |                  | v20240401 |
+| SpendingLimitDetails_STATUS                                   |                  | v20240401 |
+| SpendingLimitStatus_STATUS                                    |                  | v20240401 |
+| SpendingLimitType_STATUS                                      |                  | v20240401 |
+| SpendingLimit_STATUS                                          |                  | v20240401 |
+| SubscriptionEnrollmentAccountStatus_STATUS                    |                  | v20240401 |
+| SubscriptionStatusReason_STATUS                               |                  | v20240401 |
+| SystemData_CreatedByType_STATUS                               |                  | v20240401 |
+| SystemData_LastModifiedByType_STATUS                          |                  | v20240401 |
+| SystemData_STATUS                                             |                  | v20240401 |
+| SystemOverrides_STATUS                                        |                  | v20240401 |
+| ViewChargesPolicy                                             |                  | v20240401 |
+| ViewChargesPolicy_STATUS                                      |                  | v20240401 |
