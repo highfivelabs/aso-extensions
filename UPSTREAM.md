@@ -175,6 +175,7 @@ groups).
 | `0085-generator-test-locals.patch` | ASO's generator, `testcases/rapid_json_serialization_test_case.go`, and a new test beside it: a generated property test keeps the names `result` and `t` for itself. A type with a property called `Result` got a test that does not compile (a Synapse SQL pool's vulnerability baseline). |
 | `0086-generator-enum-azure-names.patch` | ASO's generator, `codegen/storage/property_converter.go`, and a new test beside it: a name in Azure that is one of a few values (a support plan of `Microsoft.Addons`) is a string in the storage version, as any other enum is. It kept the enum type of the API package, which imports the storage package: an import cycle. |
 | `0087-generator-discriminator-order.patch` | ASO's generator, `astmodel/oneof_helpers.go`, and a new test beside it: of two properties that could each tell the variants of a union apart, the discriminator is always the first by name. It took them in the order of a Go map, so HorizonDB's change data capture destination was read by `destinationType` in one run and by `protocol` in the next. |
+| `0088-generator-receiver-hub.patch` | ASO's generator, `astmodel/identifier_factory.go` and its test: a type called `Hub` (Customer Insights) does not name its methods' receiver `hub`, which is what they call the hub version they convert to and from. The generated code did not compile. |
 
 
 ## Moving the pin

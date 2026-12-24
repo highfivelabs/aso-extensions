@@ -1,0 +1,36 @@
+diff --git a/v2/tools/generator/internal/astmodel/identifier_factory.go b/v2/tools/generator/internal/astmodel/identifier_factory.go
+index dfdad07..6338eeb 100644
+--- a/v2/tools/generator/internal/astmodel/identifier_factory.go
++++ b/v2/tools/generator/internal/astmodel/identifier_factory.go
+@@ -322,7 +322,8 @@ var forbiddenReceiverNames = set.Make(strings.ToLower(ARMPackageName), strings.T
+ // or after the "schema" package a resource's methods use (API Management's
+ // Service_Apis_Schema yielded "schema"), nor (2026-11-24) after a Go
+ // predeclared identifier the generated code uses (Synapse's SecureString
+-// yielded "string", which shadowed the type): the generated code did not
++// yielded "string", which shadowed the type), nor after the hub a resource is
++// converted to and from (Customer Insights' Hub): the generated code did not
+ // compile.
+ func isForbiddenReceiverName(lowerBase string) bool {
+ 	if forbiddenReceiverNames.Contains(lowerBase) {
+@@ -333,7 +334,8 @@ func isForbiddenReceiverName(lowerBase string) bool {
+ 		return false
+ 	}
+ 
+-	return lowerBase == "source" || lowerBase == "destination" || lowerBase == "schema" || predeclaredIdentifiers.Contains(lowerBase)
++	return lowerBase == "source" || lowerBase == "destination" || lowerBase == "schema" || lowerBase == "hub" ||
++		predeclaredIdentifiers.Contains(lowerBase)
+ }
+ 
+ // receiverStartsWithDigit is whether a receiver's base starts with a digit,
+diff --git a/v2/tools/generator/internal/astmodel/identifier_factory_test.go b/v2/tools/generator/internal/astmodel/identifier_factory_test.go
+index 99c1975..a8974f0 100644
+--- a/v2/tools/generator/internal/astmodel/identifier_factory_test.go
++++ b/v2/tools/generator/internal/astmodel/identifier_factory_test.go
+@@ -283,5 +283,7 @@ func Test_CreateReceiver_GivenForbiddenSingleWord_AddsWord(t *testing.T) {
+ 	g.Expect(factory.CreateReceiver("Schema")).To(Equal("schemaValue"))
+ 	g.Expect(factory.CreateReceiver("Schema" + StatusSuffix)).To(Equal("schemaValue"))
+ 	g.Expect(factory.CreateReceiver("Service_Apis_Schema")).To(Equal("apisSchema"))
++	g.Expect(factory.CreateReceiver("Hub")).To(Equal("hubValue"))
++	g.Expect(factory.CreateReceiver("Hub" + StatusSuffix)).To(Equal("hubValue"))
+ 	g.Expect(factory.CreateReceiver("Site")).To(Equal("site"))
+ }
