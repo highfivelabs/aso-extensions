@@ -5,8 +5,7 @@ APIVersion: Enum (1 value)
 └── "2015-01-14-preview"
 
 AndroidPolicy: Resource
-├── Owner: resources/vv20191001.ResourceGroup
-├── Spec: Object (22 properties)
+├── Spec: Object (21 properties)
 │   ├── AccessRecheckOfflineTimeout: *string
 │   ├── AccessRecheckOnlineTimeout: *string
 │   ├── AppSharingFromLevel: *Enum (3 values)
@@ -49,7 +48,6 @@ AndroidPolicy: Resource
 │   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
 │   │   ├── HostName: *string
 │   │   └── SecretExpressions: *core.DestinationExpression[]
-│   ├── Owner: *genruntime.KnownResourceReference
 │   ├── Pin: *Enum (2 values)
 │   │   ├── "notRequired"
 │   │   └── "required"
@@ -115,8 +113,7 @@ AndroidPolicy: Resource
     └── Type: *string
 
 IosPolicy: Resource
-├── Owner: resources/vv20191001.ResourceGroup
-├── Spec: Object (22 properties)
+├── Spec: Object (21 properties)
 │   ├── AccessRecheckOfflineTimeout: *string
 │   ├── AccessRecheckOnlineTimeout: *string
 │   ├── AppSharingFromLevel: *Enum (3 values)
@@ -161,7 +158,6 @@ IosPolicy: Resource
 │   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
 │   │   ├── HostName: *string
 │   │   └── SecretExpressions: *core.DestinationExpression[]
-│   ├── Owner: *genruntime.KnownResourceReference
 │   ├── Pin: *Enum (2 values)
 │   │   ├── "notRequired"
 │   │   └── "required"

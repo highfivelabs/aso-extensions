@@ -8,7 +8,6 @@
 package v20150114preview
 
 import (
-	"github.com/Azure/azure-service-operator/v2/pkg/genruntime"
 	"github.com/Azure/azure-service-operator/v2/pkg/genruntime/conditions"
 	"github.com/Azure/azure-service-operator/v2/pkg/genruntime/core"
 	runtime "k8s.io/apimachinery/pkg/runtime"
@@ -346,11 +345,6 @@ func (in *AndroidPolicy_Spec) DeepCopyInto(out *AndroidPolicy_Spec) {
 		in, out := &in.OperatorSpec, &out.OperatorSpec
 		*out = new(AndroidPolicyOperatorSpec)
 		(*in).DeepCopyInto(*out)
-	}
-	if in.Owner != nil {
-		in, out := &in.Owner, &out.Owner
-		*out = new(genruntime.KnownResourceReference)
-		**out = **in
 	}
 	if in.Pin != nil {
 		in, out := &in.Pin, &out.Pin
@@ -718,11 +712,6 @@ func (in *IosPolicy_Spec) DeepCopyInto(out *IosPolicy_Spec) {
 		in, out := &in.OperatorSpec, &out.OperatorSpec
 		*out = new(IosPolicyOperatorSpec)
 		(*in).DeepCopyInto(*out)
-	}
-	if in.Owner != nil {
-		in, out := &in.Owner, &out.Owner
-		*out = new(genruntime.KnownResourceReference)
-		**out = **in
 	}
 	if in.Pin != nil {
 		in, out := &in.Pin, &out.Pin

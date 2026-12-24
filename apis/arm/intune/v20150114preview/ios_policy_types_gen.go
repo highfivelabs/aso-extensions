@@ -21,7 +21,6 @@ import (
 // +kubebuilder:object:root=true
 // +kubebuilder:resource:categories={azure,intune}
 // +kubebuilder:subresource:status
-// +kubebuilder:validation:XValidation:rule="!has(oldSelf.spec) || !has(oldSelf.spec.owner) || (has(self.spec) && has(self.spec.owner) && self.spec.owner == oldSelf.spec.owner)",message="spec.owner cannot be changed or removed; delete the object and create it again",fieldPath=".spec.owner",reason=FieldValueForbidden
 // +kubebuilder:validation:XValidation:rule="!has(oldSelf.spec) || !has(oldSelf.spec.azureName) || size(oldSelf.spec.azureName) == 0 || (has(self.spec) && has(self.spec.azureName) && self.spec.azureName == oldSelf.spec.azureName)",message="spec.azureName cannot be changed or removed once set; delete the object and create it again",fieldPath=".spec.azureName",reason=FieldValueForbidden
 // +kubebuilder:validation:XValidation:rule="has(self.spec.operatorSpec) && has(self.spec.operatorSpec.hostName)",message="operatorSpec.hostName is required: it is part of the ARM ID",fieldPath=".spec",reason=FieldValueRequired
 // +kubebuilder:validation:XValidation:rule="!(has(oldSelf.spec.operatorSpec) && has(oldSelf.spec.operatorSpec.hostName)) || (has(self.spec.operatorSpec) && has(self.spec.operatorSpec.hostName) && self.spec.operatorSpec.hostName == oldSelf.spec.operatorSpec.hostName)",message="operatorSpec.hostName cannot be changed or removed: it is part of the ARM ID; delete the object and create it again",fieldPath=".spec",reason=FieldValueForbidden
@@ -126,7 +125,7 @@ func (policy IosPolicy) GetAPIVersion() string {
 
 // GetResourceScope returns the scope of the resource
 func (policy *IosPolicy) GetResourceScope() genruntime.ResourceScope {
-	return genruntime.ResourceScopeResourceGroup
+	return genruntime.ResourceScopeTenant
 }
 
 // GetSpec returns the specification of this resource
@@ -158,14 +157,9 @@ func (policy *IosPolicy) NewEmptyStatus() genruntime.ConvertibleStatus {
 	return &IosPolicy_STATUS{}
 }
 
-// Owner returns the ResourceReference of the owner
+// Owner returns nil as Tenant scoped resources never have an owner
 func (policy *IosPolicy) Owner() *genruntime.ResourceReference {
-	if policy.Spec.Owner == nil {
-		return nil
-	}
-
-	group, kind := genruntime.LookupOwnerGroupKind(policy.Spec)
-	return policy.Spec.Owner.AsResourceReference(group, kind)
+	return nil
 }
 
 // SetStatus sets the status of this resource
@@ -285,15 +279,9 @@ type IosPolicy_Spec struct {
 
 	// OperatorSpec: The specification for configuring operator behavior. This field is interpreted by the operator and not
 	// passed directly to Azure
-	OperatorSpec *IosPolicyOperatorSpec `json:"operatorSpec,omitempty"`
-
-	// +kubebuilder:validation:Required
-	// Owner: The owner of the resource. The owner controls where the resource goes when it is deployed. The owner also
-	// controls the resources lifecycle. When the owner is deleted the resource will also be deleted. Owner is expected to be a
-	// reference to a resources.azure.com/ResourceGroup resource
-	Owner       *genruntime.KnownResourceReference `group:"resources.azure.com" json:"owner,omitempty" kind:"ResourceGroup"`
-	Pin         *IOSMAMPolicyProperties_Pin        `json:"pin,omitempty"`
-	PinNumRetry *int                               `json:"pinNumRetry,omitempty"`
+	OperatorSpec *IosPolicyOperatorSpec      `json:"operatorSpec,omitempty"`
+	Pin          *IOSMAMPolicyProperties_Pin `json:"pin,omitempty"`
+	PinNumRetry  *int                        `json:"pinNumRetry,omitempty"`
 
 	// Tags: Resource Tags
 	Tags    map[string]string               `json:"tags,omitempty"`
@@ -606,12 +594,6 @@ func (policy *IosPolicy_Spec) PopulateFromARM(owner genruntime.ArbitraryOwnerRef
 
 	// no assignment for property "OperatorSpec"
 
-	// Set property "Owner":
-	policy.Owner = &genruntime.KnownResourceReference{
-		Name:  owner.Name,
-		ARMID: owner.ARMID,
-	}
-
 	// Set property "Pin":
 	// copying flattened property:
 	if typedInput.Properties != nil {
@@ -822,14 +804,6 @@ func (policy *IosPolicy_Spec) AssignProperties_From_IosPolicy_Spec(source *stora
 		policy.OperatorSpec = nil
 	}
 
-	// Owner
-	if source.Owner != nil {
-		owner := source.Owner.Copy()
-		policy.Owner = &owner
-	} else {
-		policy.Owner = nil
-	}
-
 	// Pin
 	if source.Pin != nil {
 		pin := *source.Pin
@@ -970,14 +944,6 @@ func (policy *IosPolicy_Spec) AssignProperties_To_IosPolicy_Spec(destination *st
 
 	// OriginalVersion
 	destination.OriginalVersion = policy.OriginalVersion()
-
-	// Owner
-	if policy.Owner != nil {
-		owner := policy.Owner.Copy()
-		destination.Owner = &owner
-	} else {
-		destination.Owner = nil
-	}
 
 	// Pin
 	if policy.Pin != nil {

@@ -361,11 +361,6 @@ func (in *AndroidPolicy_Spec) DeepCopyInto(out *AndroidPolicy_Spec) {
 		*out = new(AndroidPolicyOperatorSpec)
 		(*in).DeepCopyInto(*out)
 	}
-	if in.Owner != nil {
-		in, out := &in.Owner, &out.Owner
-		*out = new(genruntime.KnownResourceReference)
-		**out = **in
-	}
 	if in.Pin != nil {
 		in, out := &in.Pin, &out.Pin
 		*out = new(string)
@@ -753,11 +748,6 @@ func (in *IosPolicy_Spec) DeepCopyInto(out *IosPolicy_Spec) {
 		in, out := &in.OperatorSpec, &out.OperatorSpec
 		*out = new(IosPolicyOperatorSpec)
 		(*in).DeepCopyInto(*out)
-	}
-	if in.Owner != nil {
-		in, out := &in.Owner, &out.Owner
-		*out = new(genruntime.KnownResourceReference)
-		**out = **in
 	}
 	if in.Pin != nil {
 		in, out := &in.Pin, &out.Pin

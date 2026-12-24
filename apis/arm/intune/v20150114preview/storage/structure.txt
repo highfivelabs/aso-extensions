@@ -5,8 +5,7 @@ APIVersion: Enum (1 value)
 └── "2015-01-14-preview"
 
 AndroidPolicy: Resource
-├── Owner: resources/vv20191001.ResourceGroup
-├── Spec: Object (24 properties)
+├── Spec: Object (23 properties)
 │   ├── AccessRecheckOfflineTimeout: *string
 │   ├── AccessRecheckOnlineTimeout: *string
 │   ├── AppSharingFromLevel: *string
@@ -29,7 +28,6 @@ AndroidPolicy: Resource
 │   │   ├── PropertyBag: genruntime.PropertyBag
 │   │   └── SecretExpressions: *core.DestinationExpression[]
 │   ├── OriginalVersion: string
-│   ├── Owner: *genruntime.KnownResourceReference
 │   ├── Pin: *string
 │   ├── PinNumRetry: *int
 │   ├── PropertyBag: genruntime.PropertyBag
@@ -65,8 +63,7 @@ AndroidPolicy: Resource
     └── Type: *string
 
 IosPolicy: Resource
-├── Owner: resources/vv20191001.ResourceGroup
-├── Spec: Object (24 properties)
+├── Spec: Object (23 properties)
 │   ├── AccessRecheckOfflineTimeout: *string
 │   ├── AccessRecheckOnlineTimeout: *string
 │   ├── AppSharingFromLevel: *string
@@ -89,7 +86,6 @@ IosPolicy: Resource
 │   │   ├── PropertyBag: genruntime.PropertyBag
 │   │   └── SecretExpressions: *core.DestinationExpression[]
 │   ├── OriginalVersion: string
-│   ├── Owner: *genruntime.KnownResourceReference
 │   ├── Pin: *string
 │   ├── PinNumRetry: *int
 │   ├── PropertyBag: genruntime.PropertyBag

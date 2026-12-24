@@ -222,22 +222,6 @@ spec:
                       type: object
                     type: array
                 type: object
-              owner:
-                description: |-
-                  Owner: The owner of the resource. The owner controls where the resource goes when it is deployed. The owner also
-                  controls the resources lifecycle. When the owner is deleted the resource will also be deleted. Owner is expected to be a
-                  reference to a resources.azure.com/ResourceGroup resource
-                properties:
-                  armId:
-                    pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
-                    type: string
-                  name:
-                    description: This is the name of the Kubernetes resource to reference.
-                    type: string
-                type: object
-                x-kubernetes-validations:
-                - message: set exactly one of name and armId
-                  rule: has(self.name) != has(self.armId)
               pin:
                 enum:
                 - notRequired
@@ -257,7 +241,6 @@ spec:
                 type: object
             required:
             - friendlyName
-            - owner
             type: object
           status:
             properties:
@@ -369,12 +352,6 @@ spec:
             type: object
         type: object
         x-kubernetes-validations:
-        - fieldPath: .spec.owner
-          message: spec.owner cannot be changed or removed; delete the object and
-            create it again
-          reason: FieldValueForbidden
-          rule: '!has(oldSelf.spec) || !has(oldSelf.spec.owner) || (has(self.spec)
-            && has(self.spec.owner) && self.spec.owner == oldSelf.spec.owner)'
         - fieldPath: .spec.azureName
           message: spec.azureName cannot be changed or removed once set; delete the
             object and create it again
