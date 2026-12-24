@@ -20,7 +20,7 @@ Lab: Resource
 │   ├── OriginalVersion: string
 │   ├── Owner: *genruntime.ArbitraryOwnerReference
 │   └── PropertyBag: genruntime.PropertyBag
-└── Status: Object (16 properties)
+└── Status: Object (15 properties)
     ├── BudgetPerStudent: *Object (3 properties)
     │   ├── Currency: *string
     │   ├── PropertyBag: genruntime.PropertyBag
@@ -31,7 +31,6 @@ Lab: Resource
     ├── EffectiveDate: *string
     ├── ExpirationDate: *string
     ├── Id: *string
-    ├── InvitationCode: *string
     ├── MaxStudentCount: *float64
     ├── Name: *string
     ├── PropertyBag: genruntime.PropertyBag

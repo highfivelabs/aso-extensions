@@ -38,9 +38,6 @@ type LabProperties_STATUS struct {
 	// ExpirationDate: Default expiration date for each student in this lab
 	ExpirationDate *string `json:"expirationDate,omitempty"`
 
-	// InvitationCode: invitation code for redeemable lab
-	InvitationCode *string `json:"invitationCode,omitempty"`
-
 	// MaxStudentCount: the total number of students that can be accepted to the lab.
 	MaxStudentCount *float64 `json:"maxStudentCount,omitempty"`
 
