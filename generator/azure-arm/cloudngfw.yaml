@@ -1,0 +1,151 @@
+# Cloud NGFW by Palo Alto Networks (PaloAltoNetworks.Cloudngfw, 2026-06-01, the
+# newest stable version): firewalls, their metrics destination and packet
+# capture, and local and global rulestacks with their rules, certificates and
+# lists. Azure Service
+# Operator has none of it (docs/plan.md f116). 
+# Owned by a resource group, our Firewall and LocalRulestack; a GlobalRulestack
+# is on the tenant and has no owner. A rule's azureName is its priority.
+# A partner's service: its provider namespace is not under Microsoft
+# (generator/provider-namespaces.txt, patch 0066), and creating one is a
+# marketplace purchase, whose terms are accepted once per subscription.
+typeFilters:
+  - action: include
+    group: cloudngfw
+    version: v20260601
+    because: the newest stable version
+  - action: prune
+    group: cloudngfw
+    because: every other version is left alone
+typeTransformers:
+  - group: cloudngfw
+    version: v20260601
+    name: PanoramaConfig_STATUS
+    property: ConfigString
+    remove: true
+    because: a credential; not shown in the status
+  - group: cloudngfw
+    version: v20260601
+    name: PanoramaConfig_STATUS
+    property: VmAuthKey
+    remove: true
+    because: a credential; not shown in the status
+  - group: cloudngfw
+    version: v20260601
+    name: MetricsObject_STATUS
+    property: ApplicationInsightsConnectionString
+    remove: true
+    because: a credential; not shown in the status
+  - group: cloudngfw
+    version: v20260601
+    name: CertificateObject
+    property: Etag
+    remove: true
+    because: set by Azure; should be marked readOnly
+  - group: cloudngfw
+    version: v20260601
+    name: FqdnObject
+    property: Etag
+    remove: true
+    because: set by Azure; should be marked readOnly
+  - group: cloudngfw
+    version: v20260601
+    name: PrefixObject
+    property: Etag
+    remove: true
+    because: set by Azure; should be marked readOnly
+  - group: cloudngfw
+    version: v20260601
+    name: RuleEntry
+    property: Etag
+    remove: true
+    because: set by Azure; should be marked readOnly
+  - group: cloudngfw
+    version: v20260601
+    name: FirewallDeploymentProperties
+    property: PanEtag
+    remove: true
+    because: set by Azure; should be marked readOnly
+  - group: cloudngfw
+    version: v20260601
+    name: MetricsObject
+    property: PanEtag
+    remove: true
+    because: set by Azure; should be marked readOnly
+  - group: cloudngfw
+    version: v20260601
+    name: RulestackProperties
+    property: PanEtag
+    remove: true
+    because: set by Azure; should be marked readOnly
+groupModelConfiguration:
+  2026-06-01:
+    Firewall:
+      $exportAs: Firewall
+      $supportedFrom: v0.1.0
+    Firewalls_CustomCaptureConfiguration:
+      $exportAs: FirewallsCustomCaptureConfiguration
+      $supportedFrom: v0.1.0
+    Firewalls_Metric:
+      $exportAs: FirewallsMetric
+      $supportedFrom: v0.1.0
+    GlobalRulestack:
+      $exportAs: GlobalRulestack
+      $supportedFrom: v0.1.0
+    GlobalRulestacks_Certificate:
+      $exportAs: GlobalRulestacksCertificate
+      $supportedFrom: v0.1.0
+    GlobalRulestacks_Fqdnlist:
+      $exportAs: GlobalRulestacksFqdnlist
+      $supportedFrom: v0.1.0
+    GlobalRulestacks_PostRule:
+      $exportAs: GlobalRulestacksPostRule
+      $supportedFrom: v0.1.0
+    GlobalRulestacks_PreRule:
+      $exportAs: GlobalRulestacksPreRule
+      $supportedFrom: v0.1.0
+    GlobalRulestacks_Prefixlist:
+      $exportAs: GlobalRulestacksPrefixlist
+      $supportedFrom: v0.1.0
+    LocalRulestack:
+      $exportAs: LocalRulestack
+      $supportedFrom: v0.1.0
+    LocalRulestacks_Certificate:
+      $exportAs: LocalRulestacksCertificate
+      $supportedFrom: v0.1.0
+    LocalRulestacks_Fqdnlist:
+      $exportAs: LocalRulestacksFqdnlist
+      $supportedFrom: v0.1.0
+    LocalRulestacks_LocalRule:
+      $exportAs: LocalRulestacksLocalRule
+      $supportedFrom: v0.1.0
+    LocalRulestacks_Prefixlist:
+      $exportAs: LocalRulestacksPrefixlist
+      $supportedFrom: v0.1.0
+    PanoramaConfig:
+      ConfigString:
+        $importSecretMode: required # Panorama's bootstrap string, which holds a key that registers a firewall
+    MetricsObject:
+      ApplicationInsightsResourceId:
+        $referenceType: arm # the Application Insights resource the metrics go to
+      ApplicationInsightsConnectionString:
+        $importSecretMode: required # its connection string
+    CertificateObject:
+      CertificateSignerResourceId:
+        $referenceType: simple # the URI of a Key Vault certificate, not an ARM ID
+    CustomCaptureConfigurationsProperties:
+      StorageAccountResourceId:
+        $referenceType: arm # the storage account the capture goes to
+    IPAddress:
+      ResourceId:
+        $referenceType: arm # a public IP address, or another address resource
+    IPAddressSpace:
+      ResourceId:
+        $referenceType: arm # a virtual network, a subnet or a virtual hub
+    RulestackDetails:
+      ResourceId:
+        $referenceType: arm # our LocalRulestack or GlobalRulestack
+      RulestackId:
+        $referenceType: simple # the rulestack's name in Palo Alto Networks' service
+    VwanConfiguration:
+      NetworkVirtualApplianceId:
+        $referenceType: arm # the network virtual appliance in the virtual hub

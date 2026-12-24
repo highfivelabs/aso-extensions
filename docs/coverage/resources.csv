@@ -1085,10 +1085,10 @@ Microsoft.EdgeOrder,Microsoft.EdgeOrder/addresses,18,,0,,0,18,false,spec_api=202
 Microsoft.EdgeOrder,Microsoft.EdgeOrder/orderItems,62,,0,,0,62,false,spec_api=2024-02-01,32,0,0,32
 Microsoft.Education,Microsoft.Education/labs,5,,0,,0,5,false,spec_api=2021-12-01-preview; spec-preview-only,5,0,0,5
 Microsoft.Education,Microsoft.Education/labs/students,9,,0,,0,9,false,spec_api=2021-12-01-preview; spec-preview-only,9,0,0,9
-Microsoft.Elastic,Microsoft.Elastic/monitors,31,,0,,0,31,false,spec_api=2025-06-01,31,0,0,31
-Microsoft.Elastic,Microsoft.Elastic/monitors/monitoredSubscriptions,10,,0,,0,10,false,spec_api=2025-06-01,4,0,0,4
-Microsoft.Elastic,Microsoft.Elastic/monitors/openAIIntegrations,4,,0,,0,4,false,spec_api=2025-06-01,4,0,0,4
-Microsoft.Elastic,Microsoft.Elastic/monitors/tagRules,6,,0,,0,6,false,spec_api=2025-06-01,6,0,0,6
+Microsoft.Elastic,Microsoft.Elastic/monitors,31,,0,elastic.azure.hfl.dev/Monitor,29,2,false,spec_api=2025-06-01; ours_api=2025-06-01,31,0,29,2
+Microsoft.Elastic,Microsoft.Elastic/monitors/monitoredSubscriptions,10,,0,elastic.azure.hfl.dev/MonitorsMonitoredSubscription,8,2,false,spec_api=2025-06-01; ours_api=2025-06-01,4,0,2,2
+Microsoft.Elastic,Microsoft.Elastic/monitors/openAIIntegrations,4,,0,elastic.azure.hfl.dev/MonitorsOpenAIIntegration,4,0,false,spec_api=2025-06-01; ours_api=2025-06-01,4,0,4,0
+Microsoft.Elastic,Microsoft.Elastic/monitors/tagRules,6,,0,elastic.azure.hfl.dev/MonitorsTagRule,6,0,false,spec_api=2025-06-01; ours_api=2025-06-01,6,0,6,0
 Microsoft.ElasticSan,Microsoft.ElasticSan/elasticSans,12,,0,elasticsan.azure.hfl.dev/ElasticSan,12,0,false,spec_api=2025-09-01; ours_api=2025-09-01,12,0,12,0
 Microsoft.ElasticSan,Microsoft.ElasticSan/elasticSans/privateEndpointConnections,5,,0,elasticsan.azure.hfl.dev/ElasticSansPrivateEndpointConnection,4,1,false,spec_api=2025-09-01; ours_api=2025-09-01,5,0,4,1
 Microsoft.ElasticSan,Microsoft.ElasticSan/elasticSans/volumegroups,11,,0,elasticsan.azure.hfl.dev/ElasticSansVolumegroup,11,0,false,spec_api=2025-09-01; ours_api=2025-09-01,11,0,11,0
@@ -2388,9 +2388,9 @@ Microsoft.Workloads,Microsoft.Workloads/sapVirtualInstances/centralInstances,6,,
 Microsoft.Workloads,Microsoft.Workloads/sapVirtualInstances/databaseInstances,3,,0,,0,3,false,spec_api=2024-09-01,3,0,0,3
 MongoDB.Atlas,MongoDB.Atlas/organizations,20,,0,,0,20,false,spec_api=2025-06-01,20,0,0,20
 Napster.CompanionAPI,Napster.CompanionAPI/organizations,23,,0,,0,23,false,spec_api=2026-08-11,23,0,0,23
-NewRelic.Observability,NewRelic.Observability/monitors,27,,0,,0,27,false,spec_api=2026-06-01,27,0,0,27
-NewRelic.Observability,NewRelic.Observability/monitors/monitoredSubscriptions,15,,0,,0,15,false,spec_api=2026-06-01,4,0,0,4
-NewRelic.Observability,NewRelic.Observability/monitors/tagRules,11,,0,,0,11,false,spec_api=2026-06-01,11,0,0,11
+NewRelic.Observability,NewRelic.Observability/monitors,27,,0,newrelic.azure.hfl.dev/Monitor,26,1,false,spec_api=2026-06-01; ours_api=2026-06-01,27,0,26,1
+NewRelic.Observability,NewRelic.Observability/monitors/monitoredSubscriptions,15,,0,newrelic.azure.hfl.dev/MonitorsMonitoredSubscription,13,2,false,spec_api=2026-06-01; ours_api=2026-06-01,4,0,2,2
+NewRelic.Observability,NewRelic.Observability/monitors/tagRules,11,,0,newrelic.azure.hfl.dev/MonitorsTagRule,11,0,false,spec_api=2026-06-01; ours_api=2026-06-01,11,0,11,0
 Nginx.NginxPlus,Nginx.NginxPlus/nginxDeployments,20,,0,nginx.azure.hfl.dev/NginxDeployment,16,4,false,spec_api=2025-11-01; ours_api=2025-11-01,20,0,16,4
 Nginx.NginxPlus,Nginx.NginxPlus/nginxDeployments/apiKeys,2,,0,nginx.azure.hfl.dev/NginxDeploymentsApiKey,2,0,false,spec_api=2025-11-01; ours_api=2025-11-01,2,0,2,0
 Nginx.NginxPlus,Nginx.NginxPlus/nginxDeployments/certificates,6,,0,nginx.azure.hfl.dev/NginxDeploymentsCertificate,4,2,false,spec_api=2025-11-01; ours_api=2025-11-01,6,0,4,2
@@ -2409,20 +2409,20 @@ Oracle.Database,Oracle.Database/goldenGateDeployments,41,,0,,0,41,false,spec_api
 Oracle.Database,Oracle.Database/networkAnchors,16,,0,,0,16,false,spec_api=2026-06-01,16,0,0,16
 Oracle.Database,Oracle.Database/oracleSubscriptions,8,,0,,0,8,false,spec_api=2026-06-01,8,0,0,8
 Oracle.Database,Oracle.Database/resourceAnchors,3,,0,,0,3,false,spec_api=2026-06-01,3,0,0,3
-PaloAltoNetworks.Cloudngfw,PaloAltoNetworks.Cloudngfw/firewalls,57,,0,,0,57,false,spec_api=2026-06-01,57,0,0,57
-PaloAltoNetworks.Cloudngfw,PaloAltoNetworks.Cloudngfw/firewalls/customCaptureConfigurations,8,,0,,0,8,false,spec_api=2026-06-01,8,0,0,8
-PaloAltoNetworks.Cloudngfw,PaloAltoNetworks.Cloudngfw/firewalls/metrics,3,,0,,0,3,false,spec_api=2026-06-01,3,0,0,3
-PaloAltoNetworks.Cloudngfw,PaloAltoNetworks.Cloudngfw/globalRulestacks,19,,0,,0,19,false,spec_api=2026-06-01,19,0,0,19
-PaloAltoNetworks.Cloudngfw,PaloAltoNetworks.Cloudngfw/globalRulestacks/certificates,5,,0,,0,5,false,spec_api=2026-06-01,5,0,0,5
-PaloAltoNetworks.Cloudngfw,PaloAltoNetworks.Cloudngfw/globalRulestacks/fqdnlists,4,,0,,0,4,false,spec_api=2026-06-01,4,0,0,4
-PaloAltoNetworks.Cloudngfw,PaloAltoNetworks.Cloudngfw/globalRulestacks/postRules,27,,0,,0,27,false,spec_api=2026-06-01,27,0,0,27
-PaloAltoNetworks.Cloudngfw,PaloAltoNetworks.Cloudngfw/globalRulestacks/prefixlists,4,,0,,0,4,false,spec_api=2026-06-01,4,0,0,4
-PaloAltoNetworks.Cloudngfw,PaloAltoNetworks.Cloudngfw/globalRulestacks/preRules,27,,0,,0,27,false,spec_api=2026-06-01,0,0,0,0
-PaloAltoNetworks.Cloudngfw,PaloAltoNetworks.Cloudngfw/localRulestacks,20,,0,,0,20,false,spec_api=2026-06-01,5,0,0,5
-PaloAltoNetworks.Cloudngfw,PaloAltoNetworks.Cloudngfw/localRulestacks/certificates,5,,0,,0,5,false,spec_api=2026-06-01,0,0,0,0
-PaloAltoNetworks.Cloudngfw,PaloAltoNetworks.Cloudngfw/localRulestacks/fqdnlists,4,,0,,0,4,false,spec_api=2026-06-01,0,0,0,0
-PaloAltoNetworks.Cloudngfw,PaloAltoNetworks.Cloudngfw/localRulestacks/localRules,27,,0,,0,27,false,spec_api=2026-06-01,0,0,0,0
-PaloAltoNetworks.Cloudngfw,PaloAltoNetworks.Cloudngfw/localRulestacks/prefixlists,4,,0,,0,4,false,spec_api=2026-06-01,0,0,0,0
+PaloAltoNetworks.Cloudngfw,PaloAltoNetworks.Cloudngfw/firewalls,57,,0,cloudngfw.azure.hfl.dev/Firewall,54,3,false,spec_api=2026-06-01; ours_api=2026-06-01,57,0,54,3
+PaloAltoNetworks.Cloudngfw,PaloAltoNetworks.Cloudngfw/firewalls/customCaptureConfigurations,8,,0,cloudngfw.azure.hfl.dev/FirewallsCustomCaptureConfiguration,8,0,false,spec_api=2026-06-01; ours_api=2026-06-01,8,0,8,0
+PaloAltoNetworks.Cloudngfw,PaloAltoNetworks.Cloudngfw/firewalls/metrics,3,,0,cloudngfw.azure.hfl.dev/FirewallsMetric,2,1,false,spec_api=2026-06-01; ours_api=2026-06-01,3,0,2,1
+PaloAltoNetworks.Cloudngfw,PaloAltoNetworks.Cloudngfw/globalRulestacks,19,,0,cloudngfw.azure.hfl.dev/GlobalRulestack,16,3,false,spec_api=2026-06-01; ours_api=2026-06-01,19,0,16,3
+PaloAltoNetworks.Cloudngfw,PaloAltoNetworks.Cloudngfw/globalRulestacks/certificates,5,,0,cloudngfw.azure.hfl.dev/GlobalRulestacksCertificate,4,1,false,spec_api=2026-06-01; ours_api=2026-06-01,5,0,4,1
+PaloAltoNetworks.Cloudngfw,PaloAltoNetworks.Cloudngfw/globalRulestacks/fqdnlists,4,,0,cloudngfw.azure.hfl.dev/GlobalRulestacksFqdnlist,3,1,false,spec_api=2026-06-01; ours_api=2026-06-01,4,0,3,1
+PaloAltoNetworks.Cloudngfw,PaloAltoNetworks.Cloudngfw/globalRulestacks/postRules,27,,0,cloudngfw.azure.hfl.dev/GlobalRulestacksPostRule,26,1,false,spec_api=2026-06-01; ours_api=2026-06-01,27,0,26,1
+PaloAltoNetworks.Cloudngfw,PaloAltoNetworks.Cloudngfw/globalRulestacks/prefixlists,4,,0,cloudngfw.azure.hfl.dev/GlobalRulestacksPrefixlist,3,1,false,spec_api=2026-06-01; ours_api=2026-06-01,4,0,3,1
+PaloAltoNetworks.Cloudngfw,PaloAltoNetworks.Cloudngfw/globalRulestacks/preRules,27,,0,cloudngfw.azure.hfl.dev/GlobalRulestacksPreRule,26,1,false,spec_api=2026-06-01; ours_api=2026-06-01,0,0,0,0
+PaloAltoNetworks.Cloudngfw,PaloAltoNetworks.Cloudngfw/localRulestacks,20,,0,cloudngfw.azure.hfl.dev/LocalRulestack,17,3,false,spec_api=2026-06-01; ours_api=2026-06-01,5,0,3,2
+PaloAltoNetworks.Cloudngfw,PaloAltoNetworks.Cloudngfw/localRulestacks/certificates,5,,0,cloudngfw.azure.hfl.dev/LocalRulestacksCertificate,4,1,false,spec_api=2026-06-01; ours_api=2026-06-01,0,0,0,0
+PaloAltoNetworks.Cloudngfw,PaloAltoNetworks.Cloudngfw/localRulestacks/fqdnlists,4,,0,cloudngfw.azure.hfl.dev/LocalRulestacksFqdnlist,3,1,false,spec_api=2026-06-01; ours_api=2026-06-01,0,0,0,0
+PaloAltoNetworks.Cloudngfw,PaloAltoNetworks.Cloudngfw/localRulestacks/localRules,27,,0,cloudngfw.azure.hfl.dev/LocalRulestacksLocalRule,26,1,false,spec_api=2026-06-01; ours_api=2026-06-01,0,0,0,0
+PaloAltoNetworks.Cloudngfw,PaloAltoNetworks.Cloudngfw/localRulestacks/prefixlists,4,,0,cloudngfw.azure.hfl.dev/LocalRulestacksPrefixlist,3,1,false,spec_api=2026-06-01; ours_api=2026-06-01,0,0,0,0
 Pinecone.VectorDb,Pinecone.VectorDb/organizations,22,,0,,0,22,false,spec_api=2024-10-22-preview; spec-preview-only,22,0,0,22
 PureStorage.Block,PureStorage.Block/reservations,21,,0,,0,21,false,spec_api=2024-11-01,21,0,0,21
 PureStorage.Block,PureStorage.Block/storagePools,9,,0,,0,9,false,spec_api=2024-11-01,9,0,0,9

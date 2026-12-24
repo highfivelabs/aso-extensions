@@ -120,3 +120,6 @@ specification/iotcentral
 specification/managedservices
 specification/resourceconnector
 specification/storageactions
+specification/elastic
+specification/newrelic
+specification/paloaltonetworks

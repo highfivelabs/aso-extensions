@@ -337,17 +337,17 @@ Generated; these cannot drift from the data.
 
 **Denominator.** 414 spec sets (303 with a stable version, 111 preview-only) were read through 1932 files: 2,424 resources in 280 services, 43,369 attributes. 330 of the resources are at a preview version only (no stable version of that file exists); 41 have no request body and so no attributes.
 
-**Result**, each field once ("Distinct attributes"): 32,589 attributes; official 5,400 (16.6%) in 299 resources; ours beyond official 8,927 (27.4%) in 921 further resources; uncovered 18,262 (56.0%).
+**Result**, each field once ("Distinct attributes"): 32,589 attributes; official 5,400 (16.6%) in 299 resources; ours beyond official 9,126 (28.0%) in 942 further resources; uncovered 18,063 (55.4%).
 
-**Per path** (one per row of `attributes.csv`): official 7,120 attributes (16.4%); ours beyond official 12,836 (29.6%); uncovered 23,413 (54.0%).
+**Per path** (one per row of `attributes.csv`): official 7,120 attributes (16.4%); ours beyond official 13,128 (30.3%); uncovered 23,121 (53.3%).
 
 **ASO.** 299 kinds in 47 API groups, read from their API types (the Go types the CRDs are generated from) and ARM wire types, one per ARM type, at the newest stable version ASO has. 299 are resources in the denominator; **unmapped: 0** (an ASO kind whose ARM type no spec read here has). In 166 of the 299 matched resources ASO's API version is not the version of the denominator (it lags, or in a few cases leads); for those the attributes are compared with the ASO version's own, so what only the newer version added counts as uncovered.
 
 **Older spec versions.** 0 resource types that ASO or we cover are not in the latest version of their spec file and were read from an older one (`not-in-latest-spec-version` in `notes`).
 
-**Tiers.** tier 1 has 17 services, 4,344 attributes, 45.4% covered by official and 38.2% more by ours; tier 2 has 18 services, 5,950 attributes, 32.6% covered by official and 50.9% more by ours; tier 3 has 245 services, 22,295 attributes, 6.7% covered by official and 19.0% more by ours.
+**Tiers.** tier 1 has 17 services, 4,344 attributes, 45.4% covered by official and 38.2% more by ours; tier 2 has 18 services, 5,950 attributes, 32.6% covered by official and 50.9% more by ours; tier 3 has 245 services, 22,295 attributes, 6.7% covered by official and 19.9% more by ours.
 
-**Categories.** platform-foundation has 18 services, 246 resources, 3,147 attributes, 47.3% covered by official and 43.5% more by ours; security-adjacent has 7 services, 93 resources, 999 attributes, 9.0% covered by official and 83.8% more by ours; application has 35 services, 823 resources, 9,670 attributes, 38.3% covered by official and 39.7% more by ours; other has 230 services, 1262 resources, 18,773 attributes, 0.6% covered by official and 15.3% more by ours.
+**Categories.** platform-foundation has 18 services, 246 resources, 3,147 attributes, 47.3% covered by official and 43.5% more by ours; security-adjacent has 7 services, 93 resources, 999 attributes, 9.0% covered by official and 83.8% more by ours; application has 35 services, 823 resources, 9,670 attributes, 38.3% covered by official and 39.7% more by ours; other has 230 services, 1262 resources, 18,773 attributes, 0.6% covered by official and 16.4% more by ours.
 
 **Ours.**
 
@@ -514,6 +514,20 @@ Generated; these cannot drift from the data.
 | `chaos.azure.hfl.dev/Experiment` | `Microsoft.Chaos/experiments` | ARM wire type of the generated kind (`apis/arm`) |
 | `chaos.azure.hfl.dev/Target` | `Microsoft.Chaos/targets` | ARM wire type of the generated kind (`apis/arm`) |
 | `chaos.azure.hfl.dev/TargetsCapability` | `Microsoft.Chaos/targets/capabilities` | ARM wire type of the generated kind (`apis/arm`) |
+| `cloudngfw.azure.hfl.dev/Firewall` | `PaloAltoNetworks.Cloudngfw/firewalls` | ARM wire type of the generated kind (`apis/arm`) |
+| `cloudngfw.azure.hfl.dev/FirewallsCustomCaptureConfiguration` | `PaloAltoNetworks.Cloudngfw/firewalls/customCaptureConfigurations` | ARM wire type of the generated kind (`apis/arm`) |
+| `cloudngfw.azure.hfl.dev/FirewallsMetric` | `PaloAltoNetworks.Cloudngfw/firewalls/metrics` | ARM wire type of the generated kind (`apis/arm`) |
+| `cloudngfw.azure.hfl.dev/GlobalRulestack` | `PaloAltoNetworks.Cloudngfw/globalRulestacks` | ARM wire type of the generated kind (`apis/arm`) |
+| `cloudngfw.azure.hfl.dev/GlobalRulestacksCertificate` | `PaloAltoNetworks.Cloudngfw/globalRulestacks/certificates` | ARM wire type of the generated kind (`apis/arm`) |
+| `cloudngfw.azure.hfl.dev/GlobalRulestacksFqdnlist` | `PaloAltoNetworks.Cloudngfw/globalRulestacks/fqdnlists` | ARM wire type of the generated kind (`apis/arm`) |
+| `cloudngfw.azure.hfl.dev/GlobalRulestacksPostRule` | `PaloAltoNetworks.Cloudngfw/globalRulestacks/postRules` | ARM wire type of the generated kind (`apis/arm`) |
+| `cloudngfw.azure.hfl.dev/GlobalRulestacksPreRule` | `PaloAltoNetworks.Cloudngfw/globalRulestacks/preRules` | ARM wire type of the generated kind (`apis/arm`) |
+| `cloudngfw.azure.hfl.dev/GlobalRulestacksPrefixlist` | `PaloAltoNetworks.Cloudngfw/globalRulestacks/prefixlists` | ARM wire type of the generated kind (`apis/arm`) |
+| `cloudngfw.azure.hfl.dev/LocalRulestack` | `PaloAltoNetworks.Cloudngfw/localRulestacks` | ARM wire type of the generated kind (`apis/arm`) |
+| `cloudngfw.azure.hfl.dev/LocalRulestacksCertificate` | `PaloAltoNetworks.Cloudngfw/localRulestacks/certificates` | ARM wire type of the generated kind (`apis/arm`) |
+| `cloudngfw.azure.hfl.dev/LocalRulestacksFqdnlist` | `PaloAltoNetworks.Cloudngfw/localRulestacks/fqdnlists` | ARM wire type of the generated kind (`apis/arm`) |
+| `cloudngfw.azure.hfl.dev/LocalRulestacksLocalRule` | `PaloAltoNetworks.Cloudngfw/localRulestacks/localRules` | ARM wire type of the generated kind (`apis/arm`) |
+| `cloudngfw.azure.hfl.dev/LocalRulestacksPrefixlist` | `PaloAltoNetworks.Cloudngfw/localRulestacks/prefixlists` | ARM wire type of the generated kind (`apis/arm`) |
 | `codesigning.azure.hfl.dev/CodeSigningAccount` | `Microsoft.CodeSigning/codeSigningAccounts` | ARM wire type of the generated kind (`apis/arm`) |
 | `codesigning.azure.hfl.dev/CodeSigningAccountsCertificateProfile` | `Microsoft.CodeSigning/codeSigningAccounts/certificateProfiles` | ARM wire type of the generated kind (`apis/arm`) |
 | `cognitiveservices.azure.hfl.dev/AccountsCapabilityHost` | `Microsoft.CognitiveServices/accounts/capabilityHosts` | ARM wire type of the generated kind (`apis/arm`) |
@@ -772,6 +786,10 @@ Generated; these cannot drift from the data.
 | `dynatrace.azure.hfl.dev/MonitorsMonitoredSubscription` | `Dynatrace.Observability/monitors/monitoredSubscriptions` | ARM wire type of the generated kind (`apis/arm`) |
 | `dynatrace.azure.hfl.dev/MonitorsSingleSignOnConfiguration` | `Dynatrace.Observability/monitors/singleSignOnConfigurations` | ARM wire type of the generated kind (`apis/arm`) |
 | `dynatrace.azure.hfl.dev/MonitorsTagRule` | `Dynatrace.Observability/monitors/tagRules` | ARM wire type of the generated kind (`apis/arm`) |
+| `elastic.azure.hfl.dev/Monitor` | `Microsoft.Elastic/monitors` | ARM wire type of the generated kind (`apis/arm`) |
+| `elastic.azure.hfl.dev/MonitorsMonitoredSubscription` | `Microsoft.Elastic/monitors/monitoredSubscriptions` | ARM wire type of the generated kind (`apis/arm`) |
+| `elastic.azure.hfl.dev/MonitorsOpenAIIntegration` | `Microsoft.Elastic/monitors/openAIIntegrations` | ARM wire type of the generated kind (`apis/arm`) |
+| `elastic.azure.hfl.dev/MonitorsTagRule` | `Microsoft.Elastic/monitors/tagRules` | ARM wire type of the generated kind (`apis/arm`) |
 | `elasticsan.azure.hfl.dev/ElasticSan` | `Microsoft.ElasticSan/elasticSans` | ARM wire type of the generated kind (`apis/arm`) |
 | `elasticsan.azure.hfl.dev/ElasticSansPrivateEndpointConnection` | `Microsoft.ElasticSan/elasticSans/privateEndpointConnections` | ARM wire type of the generated kind (`apis/arm`) |
 | `elasticsan.azure.hfl.dev/ElasticSansVolumegroup` | `Microsoft.ElasticSan/elasticSans/volumegroups` | ARM wire type of the generated kind (`apis/arm`) |
@@ -1010,6 +1028,9 @@ Generated; these cannot drift from the data.
 | `network.azure.hfl.dev/VpnSite` | `Microsoft.Network/vpnSites` | ARM wire type of the generated kind (`apis/arm`) |
 | `networkfunction.azure.hfl.dev/AzureTrafficCollector` | `Microsoft.NetworkFunction/azureTrafficCollectors` | ARM wire type of the generated kind (`apis/arm`) |
 | `networkfunction.azure.hfl.dev/AzureTrafficCollectorsCollectorPolicy` | `Microsoft.NetworkFunction/azureTrafficCollectors/collectorPolicies` | ARM wire type of the generated kind (`apis/arm`) |
+| `newrelic.azure.hfl.dev/Monitor` | `NewRelic.Observability/monitors` | ARM wire type of the generated kind (`apis/arm`) |
+| `newrelic.azure.hfl.dev/MonitorsMonitoredSubscription` | `NewRelic.Observability/monitors/monitoredSubscriptions` | ARM wire type of the generated kind (`apis/arm`) |
+| `newrelic.azure.hfl.dev/MonitorsTagRule` | `NewRelic.Observability/monitors/tagRules` | ARM wire type of the generated kind (`apis/arm`) |
 | `nginx.azure.hfl.dev/NginxDeployment` | `Nginx.NginxPlus/nginxDeployments` | ARM wire type of the generated kind (`apis/arm`) |
 | `nginx.azure.hfl.dev/NginxDeploymentsApiKey` | `Nginx.NginxPlus/nginxDeployments/apiKeys` | ARM wire type of the generated kind (`apis/arm`) |
 | `nginx.azure.hfl.dev/NginxDeploymentsCertificate` | `Nginx.NginxPlus/nginxDeployments/certificates` | ARM wire type of the generated kind (`apis/arm`) |
@@ -1421,10 +1442,10 @@ checks found:
 <!-- upjet:start -->
 | What | Count |
 | --- | ---: |
-| Kinds of ours (in the denominator) | 991 |
+| Kinds of ours (in the denominator) | 1012 |
 | ... with an Upjet resource | 282 |
 | ... of which Upjet's maintainers have not tested (`externalnamenottested.go`) | 50 |
-| ... with none (`noUpjet` and unmatched) | 709 |
+| ... with none (`noUpjet` and unmatched) | 730 |
 | Upjet references on our kinds | 506 |
 | ... a Kubernetes reference here | 85 |
 | ... of which labelled from Upjet (`hack/coverage/upjet.yaml`) | 0 |

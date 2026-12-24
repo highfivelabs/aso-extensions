@@ -160,6 +160,20 @@ cdn.azure.hfl.dev/CdnWebApplicationFirewallPolicy,Microsoft.Cdn/cdnWebApplicatio
 chaos.azure.hfl.dev/Experiment,Microsoft.Chaos/experiments,conformance,,no Upjet resource,,,,,,,,
 chaos.azure.hfl.dev/Target,Microsoft.Chaos/targets,conformance,,no Upjet resource,,,,,,,,
 chaos.azure.hfl.dev/TargetsCapability,Microsoft.Chaos/targets/capabilities,conformance,,no Upjet resource,,,,,,,,
+cloudngfw.azure.hfl.dev/Firewall,PaloAltoNetworks.Cloudngfw/firewalls,conformance,,no Upjet resource,,,,,,,,
+cloudngfw.azure.hfl.dev/FirewallsCustomCaptureConfiguration,PaloAltoNetworks.Cloudngfw/firewalls/customCaptureConfigurations,conformance,,no Upjet resource,,,,,,,,
+cloudngfw.azure.hfl.dev/FirewallsMetric,PaloAltoNetworks.Cloudngfw/firewalls/metrics,conformance,,no Upjet resource,,,,,,,,
+cloudngfw.azure.hfl.dev/GlobalRulestack,PaloAltoNetworks.Cloudngfw/globalRulestacks,conformance,,no Upjet resource,,,,,,,,
+cloudngfw.azure.hfl.dev/GlobalRulestacksCertificate,PaloAltoNetworks.Cloudngfw/globalRulestacks/certificates,conformance,,no Upjet resource,,,,,,,,
+cloudngfw.azure.hfl.dev/GlobalRulestacksFqdnlist,PaloAltoNetworks.Cloudngfw/globalRulestacks/fqdnlists,conformance,,no Upjet resource,,,,,,,,
+cloudngfw.azure.hfl.dev/GlobalRulestacksPostRule,PaloAltoNetworks.Cloudngfw/globalRulestacks/postRules,conformance,,no Upjet resource,,,,,,,,
+cloudngfw.azure.hfl.dev/GlobalRulestacksPreRule,PaloAltoNetworks.Cloudngfw/globalRulestacks/preRules,conformance,,no Upjet resource,,,,,,,,
+cloudngfw.azure.hfl.dev/GlobalRulestacksPrefixlist,PaloAltoNetworks.Cloudngfw/globalRulestacks/prefixlists,conformance,,no Upjet resource,,,,,,,,
+cloudngfw.azure.hfl.dev/LocalRulestack,PaloAltoNetworks.Cloudngfw/localRulestacks,conformance,,no Upjet resource,,,,,,,,
+cloudngfw.azure.hfl.dev/LocalRulestacksCertificate,PaloAltoNetworks.Cloudngfw/localRulestacks/certificates,conformance,,no Upjet resource,,,,,,,,
+cloudngfw.azure.hfl.dev/LocalRulestacksFqdnlist,PaloAltoNetworks.Cloudngfw/localRulestacks/fqdnlists,conformance,,no Upjet resource,,,,,,,,
+cloudngfw.azure.hfl.dev/LocalRulestacksLocalRule,PaloAltoNetworks.Cloudngfw/localRulestacks/localRules,conformance,,no Upjet resource,,,,,,,,
+cloudngfw.azure.hfl.dev/LocalRulestacksPrefixlist,PaloAltoNetworks.Cloudngfw/localRulestacks/prefixlists,conformance,,no Upjet resource,,,,,,,,
 codesigning.azure.hfl.dev/CodeSigningAccount,Microsoft.CodeSigning/codeSigningAccounts,conformance,azurerm_trusted_signing_account,false,0,0,0,0,0,0,0,agrees
 codesigning.azure.hfl.dev/CodeSigningAccountsCertificateProfile,Microsoft.CodeSigning/codeSigningAccounts/certificateProfiles,conformance,,no Upjet resource,,,,,,,,
 cognitiveservices.azure.hfl.dev/AccountsCapabilityHost,Microsoft.CognitiveServices/accounts/capabilityHosts,conformance,,no Upjet resource,,,,,,,,
@@ -417,6 +431,10 @@ dynatrace.azure.hfl.dev/Monitor,Dynatrace.Observability/monitors,conformance,azu
 dynatrace.azure.hfl.dev/MonitorsMonitoredSubscription,Dynatrace.Observability/monitors/monitoredSubscriptions,conformance,,no Upjet resource,,,,,,,,
 dynatrace.azure.hfl.dev/MonitorsSingleSignOnConfiguration,Dynatrace.Observability/monitors/singleSignOnConfigurations,conformance,,no Upjet resource,,,,,,,,
 dynatrace.azure.hfl.dev/MonitorsTagRule,Dynatrace.Observability/monitors/tagRules,conformance,azurerm_dynatrace_tag_rules,false,0,0,0,0,0,0,0,n/a (no provider path)
+elastic.azure.hfl.dev/Monitor,Microsoft.Elastic/monitors,conformance,,no Upjet resource,,,,,,,,
+elastic.azure.hfl.dev/MonitorsMonitoredSubscription,Microsoft.Elastic/monitors/monitoredSubscriptions,conformance,,no Upjet resource,,,,,,,,
+elastic.azure.hfl.dev/MonitorsOpenAIIntegration,Microsoft.Elastic/monitors/openAIIntegrations,conformance,,no Upjet resource,,,,,,,,
+elastic.azure.hfl.dev/MonitorsTagRule,Microsoft.Elastic/monitors/tagRules,conformance,,no Upjet resource,,,,,,,,
 elasticsan.azure.hfl.dev/ElasticSan,Microsoft.ElasticSan/elasticSans,conformance,,no Upjet resource,,,,,,,,
 elasticsan.azure.hfl.dev/ElasticSansPrivateEndpointConnection,Microsoft.ElasticSan/elasticSans/privateEndpointConnections,conformance,,no Upjet resource,,,,,,,,
 elasticsan.azure.hfl.dev/ElasticSansVolumegroup,Microsoft.ElasticSan/elasticSans/volumegroups,conformance,,no Upjet resource,,,,,,,,
@@ -652,6 +670,9 @@ network.azure.hfl.dev/VpnServerConfiguration,Microsoft.Network/vpnServerConfigur
 network.azure.hfl.dev/VpnSite,Microsoft.Network/vpnSites,conformance,azurerm_vpn_site,true,1,1,0,0,0,1,0,agrees
 networkfunction.azure.hfl.dev/AzureTrafficCollector,Microsoft.NetworkFunction/azureTrafficCollectors,conformance,,no Upjet resource,,,,,,,,
 networkfunction.azure.hfl.dev/AzureTrafficCollectorsCollectorPolicy,Microsoft.NetworkFunction/azureTrafficCollectors/collectorPolicies,conformance,,no Upjet resource,,,,,,,,
+newrelic.azure.hfl.dev/Monitor,NewRelic.Observability/monitors,conformance,,no Upjet resource,,,,,,,,
+newrelic.azure.hfl.dev/MonitorsMonitoredSubscription,NewRelic.Observability/monitors/monitoredSubscriptions,conformance,,no Upjet resource,,,,,,,,
+newrelic.azure.hfl.dev/MonitorsTagRule,NewRelic.Observability/monitors/tagRules,conformance,,no Upjet resource,,,,,,,,
 nginx.azure.hfl.dev/NginxDeployment,Nginx.NginxPlus/nginxDeployments,conformance,azurerm_nginx_deployment,false,0,0,0,0,0,0,0,agrees
 nginx.azure.hfl.dev/NginxDeploymentsApiKey,Nginx.NginxPlus/nginxDeployments/apiKeys,conformance,azurerm_nginx_api_key,false,0,0,0,0,0,0,0,n/a (no provider path)
 nginx.azure.hfl.dev/NginxDeploymentsCertificate,Nginx.NginxPlus/nginxDeployments/certificates,conformance,azurerm_nginx_certificate,false,0,0,0,0,0,0,0,n/a (no provider path)
