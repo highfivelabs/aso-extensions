@@ -548,11 +548,18 @@ func upjet(root string, rows []*ResRow, ours []*Kind, prio Priority) (*upjetResu
 		}
 	}
 
-	// The ledger: every kind of ours.
+	// The ledger: every kind of ours, once. A kind that serves two resources
+	// (StaticSitesConfigAppSettings) is one row that names both.
+	row := map[string]int{}
 	for _, k := range ours {
 		if k.Outside != "" {
 			continue
 		}
+		if i, ok := row[k.name()]; ok {
+			res.ledger[i][1] += ";" + k.ARMType
+			continue
+		}
+		row[k.name()] = len(res.ledger)
 		p := kinds[k.name()]
 		fake := "conformance"
 		if k.Hand {

@@ -1776,6 +1776,7 @@ resources:
 - web.azure.hfl.dev_staticsitesbuildsdatabaseconnections.yaml
 - web.azure.hfl.dev_staticsitesbuildslinkedbackends.yaml
 - web.azure.hfl.dev_staticsitesbuildsuserprovidedfunctionapps.yaml
+- web.azure.hfl.dev_staticsitesconfigappsettings.yaml
 - web.azure.hfl.dev_staticsitescustomdomains.yaml
 - web.azure.hfl.dev_staticsitesdatabaseconnections.yaml
 - web.azure.hfl.dev_staticsiteslinkedbackends.yaml

@@ -916,8 +916,7 @@ impact.azure.hfl.dev/WorkloadImpact,Microsoft.Impact/workloadImpacts,conformance
 importexport.azure.hfl.dev/Job,Microsoft.ImportExport/jobs,conformance,,no Upjet resource,,,,,,,,
 informatica.azure.hfl.dev/Organization,Informatica.DataManagement/organizations,conformance,,no Upjet resource,,,,,,,,
 informatica.azure.hfl.dev/OrganizationsServerlessRuntime,Informatica.DataManagement/organizations/serverlessRuntimes,conformance,,no Upjet resource,,,,,,,,
-insights.azure.hfl.dev/ComponentsAnalyticsItem,Microsoft.Insights/components/analyticsItems,kind test,azurerm_application_insights_analytics_item,true,0,0,0,0,1,1,0,n/a (provider)
-insights.azure.hfl.dev/ComponentsAnalyticsItem,Microsoft.Insights/components/myanalyticsItems,kind test,azurerm_application_insights_analytics_item,true,0,0,0,0,1,1,0,n/a (provider)
+insights.azure.hfl.dev/ComponentsAnalyticsItem,Microsoft.Insights/components/analyticsItems;Microsoft.Insights/components/myanalyticsItems,kind test,azurerm_application_insights_analytics_item,true,0,0,0,0,1,1,0,n/a (provider)
 insights.azure.hfl.dev/ComponentsLinkedStorageAccount,Microsoft.Insights/components/linkedStorageAccounts,conformance,,no Upjet resource,,,,,,,,
 insights.azure.hfl.dev/ComponentsProactiveDetectionConfig,Microsoft.Insights/components/ProactiveDetectionConfigs,conformance,,no Upjet resource,,,,,,,,
 insights.azure.hfl.dev/GuestDiagnosticSetting,microsoft.insights/guestDiagnosticSettings,conformance,,no Upjet resource,,,,,,,,
@@ -1769,6 +1768,7 @@ web.azure.hfl.dev/StaticSitesBasicAuth,Microsoft.Web/staticSites/basicAuth,confo
 web.azure.hfl.dev/StaticSitesBuildsDatabaseConnection,Microsoft.Web/staticSites/builds/databaseConnections,conformance,,no Upjet resource,,,,,,,,
 web.azure.hfl.dev/StaticSitesBuildsLinkedBackend,Microsoft.Web/staticSites/builds/linkedBackends,conformance,,no Upjet resource,,,,,,,,
 web.azure.hfl.dev/StaticSitesBuildsUserProvidedFunctionApp,Microsoft.Web/staticSites/builds/userProvidedFunctionApps,conformance,,no Upjet resource,,,,,,,,
+web.azure.hfl.dev/StaticSitesConfigAppSettings,Microsoft.Web/staticSites/config;Microsoft.Web/staticSites/builds/config,kind test,,no Upjet resource,,,,,,,,
 web.azure.hfl.dev/StaticSitesCustomDomain,Microsoft.Web/staticSites/customDomains,conformance,,no Upjet resource,,,,,,,,
 web.azure.hfl.dev/StaticSitesDatabaseConnection,Microsoft.Web/staticSites/databaseConnections,conformance,,no Upjet resource,,,,,,,,
 web.azure.hfl.dev/StaticSitesLinkedBackend,Microsoft.Web/staticSites/linkedBackends,conformance,,no Upjet resource,,,,,,,,

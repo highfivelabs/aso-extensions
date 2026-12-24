@@ -42197,7 +42197,7 @@ Microsoft.Web,Microsoft.Web/staticSites/basicAuth,properties.environments[],stri
 Microsoft.Web,Microsoft.Web/staticSites/basicAuth,properties.password,string,false,ours,,password,web/Microsoft.Web/AppService/openapi.json:StaticSiteBasicAuthPropertiesARMResourceProperties.password,true
 Microsoft.Web,Microsoft.Web/staticSites/basicAuth,properties.secretUrl,string,false,ours,,secretUrl,web/Microsoft.Web/AppService/openapi.json:StaticSiteBasicAuthPropertiesARMResourceProperties.secretUrl,true
 Microsoft.Web,Microsoft.Web/staticSites/builds/config,kind,string,false,none,,,web/Microsoft.Web/AppService/openapi.json:StringDictionary.kind,false
-Microsoft.Web,Microsoft.Web/staticSites/builds/config,properties{},string,false,none,,,web/Microsoft.Web/AppService/openapi.json:StringDictionary.properties{},false
+Microsoft.Web,Microsoft.Web/staticSites/builds/config,properties{},string,false,ours,,spec.settings[].name,web/Microsoft.Web/AppService/openapi.json:StringDictionary.properties{},false
 Microsoft.Web,Microsoft.Web/staticSites/builds/databaseConnections,kind,string,false,ours,,kind,web/Microsoft.Web/AppService/openapi.json:DatabaseConnection.kind,true
 Microsoft.Web,Microsoft.Web/staticSites/builds/databaseConnections,properties.connectionIdentity,string,false,ours,,connectionIdentity,web/Microsoft.Web/AppService/openapi.json:DatabaseConnectionProperties.connectionIdentity,true
 Microsoft.Web,Microsoft.Web/staticSites/builds/databaseConnections,properties.connectionString,string,false,ours,,connectionString,web/Microsoft.Web/AppService/openapi.json:DatabaseConnectionProperties.connectionString,true
@@ -42210,7 +42210,7 @@ Microsoft.Web,Microsoft.Web/staticSites/builds/userProvidedFunctionApps,kind,str
 Microsoft.Web,Microsoft.Web/staticSites/builds/userProvidedFunctionApps,properties.functionAppRegion,string,false,ours,,functionAppRegion,web/Microsoft.Web/AppService/openapi.json:StaticSiteUserProvidedFunctionAppARMResource.properties.functionAppRegion,true
 Microsoft.Web,Microsoft.Web/staticSites/builds/userProvidedFunctionApps,properties.functionAppResourceId,string,false,ours,,functionAppResourceReference,web/Microsoft.Web/AppService/openapi.json:StaticSiteUserProvidedFunctionAppARMResource.properties.functionAppResourceId,true
 Microsoft.Web,Microsoft.Web/staticSites/config,kind,string,false,none,,,web/Microsoft.Web/AppService/openapi.json:StringDictionary.kind,false
-Microsoft.Web,Microsoft.Web/staticSites/config,properties{},string,false,none,,,web/Microsoft.Web/AppService/openapi.json:StringDictionary.properties{},false
+Microsoft.Web,Microsoft.Web/staticSites/config,properties{},string,false,ours,,spec.settings[].name,web/Microsoft.Web/AppService/openapi.json:StringDictionary.properties{},false
 Microsoft.Web,Microsoft.Web/staticSites/customDomains,kind,string,false,ours,,kind,web/Microsoft.Web/AppService/openapi.json:StaticSiteCustomDomainRequestPropertiesARMResource.kind,true
 Microsoft.Web,Microsoft.Web/staticSites/customDomains,properties.validationMethod,string,false,ours,,validationMethod,web/Microsoft.Web/AppService/openapi.json:StaticSiteCustomDomainRequestPropertiesARMResource.properties.validationMethod,true
 Microsoft.Web,Microsoft.Web/staticSites/databaseConnections,kind,string,false,ours,,kind,web/Microsoft.Web/AppService/openapi.json:DatabaseConnection.kind,false

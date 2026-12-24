@@ -2357,11 +2357,11 @@ Microsoft.Web,Microsoft.Web/sites/virtualNetworkConnections/gateways,3,,0,web.az
 Microsoft.Web,Microsoft.Web/sourcecontrols,5,,0,web.azure.hfl.dev/Sourcecontrol,5,0,false,spec_api=2026-07-15; ours_api=2026-07-15,5,0,5,0
 Microsoft.Web,Microsoft.Web/staticSites,40,,0,web.azure.hfl.dev/StaticSite,40,0,false,spec_api=2026-07-15; ours_api=2026-07-15,26,0,26,0
 Microsoft.Web,Microsoft.Web/staticSites/basicAuth,5,,0,web.azure.hfl.dev/StaticSitesBasicAuth,5,0,false,spec_api=2026-07-15; ours_api=2026-07-15,5,0,5,0
-Microsoft.Web,Microsoft.Web/staticSites/builds/config,2,,0,,0,2,false,"spec_api=2026-07-15; open: settings that may be secret, read back with a POST, a kind needs a reader of its own",0,0,0,0
+Microsoft.Web,Microsoft.Web/staticSites/builds/config,2,,0,web.azure.hfl.dev/StaticSitesConfigAppSettings,1,1,false,spec_api=2026-07-15; ours_api=2026-07-15,0,0,0,0
 Microsoft.Web,Microsoft.Web/staticSites/builds/databaseConnections,5,,0,web.azure.hfl.dev/StaticSitesBuildsDatabaseConnection,5,0,false,spec_api=2026-07-15; ours_api=2026-07-15,5,0,5,0
 Microsoft.Web,Microsoft.Web/staticSites/builds/linkedBackends,3,,0,web.azure.hfl.dev/StaticSitesBuildsLinkedBackend,3,0,false,spec_api=2026-07-15; ours_api=2026-07-15,3,0,3,0
 Microsoft.Web,Microsoft.Web/staticSites/builds/userProvidedFunctionApps,3,,0,web.azure.hfl.dev/StaticSitesBuildsUserProvidedFunctionApp,3,0,false,spec_api=2026-07-15; ours_api=2026-07-15,3,0,3,0
-Microsoft.Web,Microsoft.Web/staticSites/config,2,,0,,0,2,false,"spec_api=2026-07-15; open: settings that may be secret, read back with a POST, a kind needs a reader of its own",0,0,0,0
+Microsoft.Web,Microsoft.Web/staticSites/config,2,,0,web.azure.hfl.dev/StaticSitesConfigAppSettings,1,1,false,spec_api=2026-07-15; ours_api=2026-07-15,0,0,0,0
 Microsoft.Web,Microsoft.Web/staticSites/customDomains,2,,0,web.azure.hfl.dev/StaticSitesCustomDomain,2,0,false,spec_api=2026-07-15; ours_api=2026-07-15,2,0,2,0
 Microsoft.Web,Microsoft.Web/staticSites/databaseConnections,5,,0,web.azure.hfl.dev/StaticSitesDatabaseConnection,5,0,false,spec_api=2026-07-15; ours_api=2026-07-15,0,0,0,0
 Microsoft.Web,Microsoft.Web/staticSites/linkedBackends,3,,0,web.azure.hfl.dev/StaticSitesLinkedBackend,3,0,false,spec_api=2026-07-15; ours_api=2026-07-15,0,0,0,0
