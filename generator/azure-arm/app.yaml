@@ -1,4 +1,10 @@
 typeTransformers:
+  - group: app
+    version: v20250202preview
+    name: HttpGet_STATUS
+    property: Url;Headers
+    remove: true
+    because: may hold a credential
   # As ASO's app.yaml: 2026-01-01 (and 2026-03-02-preview, with its Builder) imports ManagedServiceIdentity from two
   # versions of common-types; take v6's.
   - name: ContainerApp_Spec;ManagedEnvironment_Spec;Job_Spec;SessionPool_Spec;ConnectedEnvironment_Spec;Builder_Spec
@@ -236,3 +242,6 @@ groupModelConfiguration:
     BuildProperties:
       TokenEndpoint:
         $importSecretMode: never # a URL, no token
+    HttpGet:
+      Url:
+        $importSecretMode: optional # a URL, or one with a SAS token from a Secret
