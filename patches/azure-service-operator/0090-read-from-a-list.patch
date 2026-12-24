@@ -130,19 +130,19 @@ index 0000000..95dd30b
 +	g.Expect(genericarmclient.IsNotFoundError(err)).To(BeFalse())
 +}
 diff --git a/v2/internal/reconcilers/arm/azure_generic_arm_reconciler_instance.go b/v2/internal/reconcilers/arm/azure_generic_arm_reconciler_instance.go
-index 0047f3f..a1ea32f 100644
+index 0636bd4..a1ea32f 100644
 --- a/v2/internal/reconcilers/arm/azure_generic_arm_reconciler_instance.go
 +++ b/v2/internal/reconcilers/arm/azure_generic_arm_reconciler_instance.go
-@@ -467,7 +467,7 @@ func (r *azureDeploymentReconcilerInstance) BeginCreateOrUpdateResource(
- 	// applied (AppliedHashAnnotation): a body that changed since is always
- 	// sent. With no body recorded (an adoption, an object older than this),
+@@ -469,7 +469,7 @@ func (r *azureDeploymentReconcilerInstance) BeginCreateOrUpdateResource(
  	// the read alone decides.
--	if r.Differ != nil && genruntime.ResourceOperationGet.IsSupportedBy(r.Obj) {
-+	if r.Differ != nil && canRead(r.Obj) {
+ 	// Not for a kind created once: it gets here only when Azure has none, or
+ 	// has one that ended without success, which matches and is not made.
+-	if r.Differ != nil && !createdOnce && genruntime.ResourceOperationGet.IsSupportedBy(r.Obj) {
++	if r.Differ != nil && !createdOnce && canRead(r.Obj) {
  		hash, hashErr := bodyHash(armResource)
  		if hashErr != nil {
  			return ctrl.Result{}, hashErr
-@@ -575,6 +575,28 @@ func endedWithoutSuccess(state string) bool {
+@@ -577,6 +577,28 @@ func endedWithoutSuccess(state string) bool {
  	}
  }
  
@@ -171,7 +171,7 @@ index 0047f3f..a1ea32f 100644
  // provisioningState is whether Azure has the resource, and the
  // provisioningState it shows ("" for a kind without one).
  // Modified by High Five Labs: new.
-@@ -584,7 +606,7 @@ func (r *azureDeploymentReconcilerInstance) provisioningState(ctx context.Contex
+@@ -586,7 +608,7 @@ func (r *azureDeploymentReconcilerInstance) provisioningState(ctx context.Contex
  			ProvisioningState string `json:"provisioningState"`
  		} `json:"properties"`
  	}{}
@@ -180,7 +180,7 @@ index 0047f3f..a1ea32f 100644
  		if genericarmclient.IsNotFoundError(err) {
  			return false, "", nil
  		}
-@@ -610,7 +632,7 @@ func (r *azureDeploymentReconcilerInstance) liveDiff(
+@@ -612,7 +634,7 @@ func (r *azureDeploymentReconcilerInstance) liveDiff(
  		return false, nil, eris.Wrapf(err, "reading the body of %q", armResource.GetID())
  	}
  	live := map[string]any{}
@@ -189,7 +189,7 @@ index 0047f3f..a1ea32f 100644
  		if genericarmclient.IsNotFoundError(err) {
  			return false, nil, nil
  		}
-@@ -627,7 +649,7 @@ func (r *azureDeploymentReconcilerInstance) observe(ctx context.Context) (Observ
+@@ -629,7 +651,7 @@ func (r *azureDeploymentReconcilerInstance) observe(ctx context.Context) (Observ
  	if r.Differ == nil {
  		return ObserveResult{}, eris.Errorf("%s has no Differ; it cannot be observed", r.Obj.GetType())
  	}
@@ -198,7 +198,7 @@ index 0047f3f..a1ea32f 100644
  		return ObserveResult{}, conditions.NewReadyConditionImpactingError(
  			eris.Errorf("%s has no GET in Azure; it cannot be observed", r.Obj.GetType()),
  			conditions.ConditionSeverityError, conditions.ReasonFailed)
-@@ -1071,9 +1093,9 @@ func (r *azureDeploymentReconcilerInstance) getStatus(
+@@ -1073,9 +1095,9 @@ func (r *azureDeploymentReconcilerInstance) getStatus(
  	}
  
  	// Get the resource
