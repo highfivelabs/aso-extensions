@@ -430,14 +430,12 @@ func SCCPowershellPrivateEndpointConnection_SpecGenerator() *rapid.Generator[SCC
 	azureName := rapid.String()
 	operatorSpec := rapid.Ptr(SCCPowershellPrivateEndpointConnectionOperatorSpecGenerator(), true)
 	privateLinkServiceConnectionState := rapid.Ptr(PrivateLinkServiceConnectionStateGenerator(), true)
-	provisioningState := rapid.Ptr(rapid.SampledFrom([]PrivateEndpointConnectionProvisioningState{PrivateEndpointConnectionProvisioningState_Creating, PrivateEndpointConnectionProvisioningState_Deleting, PrivateEndpointConnectionProvisioningState_Failed, PrivateEndpointConnectionProvisioningState_Succeeded}), true)
 
 	sccPowershellPrivateEndpointConnection_SpecGenerator = rapid.Custom(func(t *rapid.T) SCCPowershellPrivateEndpointConnection_Spec {
 		var result SCCPowershellPrivateEndpointConnection_Spec
 		result.AzureName = azureName.Draw(t, "AzureName")
 		result.OperatorSpec = operatorSpec.Draw(t, "OperatorSpec")
 		result.PrivateLinkServiceConnectionState = privateLinkServiceConnectionState.Draw(t, "PrivateLinkServiceConnectionState")
-		result.ProvisioningState = provisioningState.Draw(t, "ProvisioningState")
 		return result
 	})
 
