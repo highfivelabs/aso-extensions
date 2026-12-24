@@ -207,8 +207,8 @@ Microsoft.AppConfiguration,Microsoft.AppConfiguration/configurationStores/keyVal
 Microsoft.AppConfiguration,Microsoft.AppConfiguration/configurationStores/privateEndpointConnections,3,,0,appconfiguration.azure.hfl.dev/ConfigurationStoresPrivateEndpointConnection,3,0,false,spec_api=2024-06-01; ours_api=2024-06-01,3,0,3,0
 Microsoft.AppConfiguration,Microsoft.AppConfiguration/configurationStores/replicas,1,appconfiguration.azure.com/Replica,1,,0,0,false,spec_api=2024-06-01; official_api=2024-06-01,1,1,0,0
 Microsoft.AppConfiguration,Microsoft.AppConfiguration/configurationStores/snapshots,5,appconfiguration.azure.com/Snapshot,5,,0,0,false,spec_api=2024-06-01; official_api=2024-06-01,5,5,0,0
-Microsoft.AppLink,Microsoft.AppLink/appLinks,5,,0,,0,5,false,spec_api=2026-08-01-preview; spec-preview-only,5,0,0,5
-Microsoft.AppLink,Microsoft.AppLink/appLinks/appLinkMembers,11,,0,,0,11,false,spec_api=2026-08-01-preview; spec-preview-only,11,0,0,11
+Microsoft.AppLink,Microsoft.AppLink/appLinks,5,,0,applink.azure.hfl.dev/AppLink,4,1,false,spec_api=2026-08-01-preview; spec-preview-only; ours_api=2026-08-01-preview,5,0,4,1
+Microsoft.AppLink,Microsoft.AppLink/appLinks/appLinkMembers,11,,0,applink.azure.hfl.dev/AppLinksMember,10,1,false,spec_api=2026-08-01-preview; spec-preview-only; ours_api=2026-08-01-preview,11,0,10,1
 Microsoft.AppPlatform,Microsoft.AppPlatform/Spring,18,,0,appplatform.azure.hfl.dev/Spring,18,0,false,spec_api=2023-12-01; ours_api=2023-12-01,18,0,18,0
 Microsoft.AppPlatform,Microsoft.AppPlatform/Spring/apiPortals,12,,0,appplatform.azure.hfl.dev/SpringApiPortal,12,0,false,spec_api=2023-12-01; ours_api=2023-12-01,12,0,12,0
 Microsoft.AppPlatform,Microsoft.AppPlatform/Spring/apiPortals/domains,1,,0,appplatform.azure.hfl.dev/SpringApiPortalsDomain,1,0,false,spec_api=2023-12-01; ours_api=2023-12-01,1,0,1,0
@@ -735,9 +735,9 @@ Microsoft.ContainerService,Microsoft.ContainerService/nodeCustomizations,10,,0,c
 Microsoft.ContainerService,Microsoft.ContainerService/openShiftManagedClusters,28,,0,,0,28,false,spec_api=2019-04-30,28,0,0,28
 Microsoft.ContainerService,Microsoft.ContainerService/preparedImageSpecifications,10,,0,containerservice.azure.hfl.dev/PreparedImageSpecification,10,0,false,spec_api=2026-05-02-preview; spec-preview-only; ours_api=2026-05-02-preview,10,0,10,0
 Microsoft.ContainerService,Microsoft.ContainerService/snapshots,4,,0,containerservice.azure.hfl.dev/Snapshot,4,0,false,spec_api=2026-08-01; ours_api=2026-05-01; ours-api-differs-from-spec,4,0,4,0
-Microsoft.ContainerStorage,Microsoft.ContainerStorage/pools,21,,0,,0,21,false,spec_api=2023-07-01-preview; spec-preview-only,17,0,0,17
-Microsoft.ContainerStorage,Microsoft.ContainerStorage/pools/snapshots,1,,0,,0,1,false,spec_api=2023-07-01-preview; spec-preview-only,1,0,0,1
-Microsoft.ContainerStorage,Microsoft.ContainerStorage/pools/volumes,2,,0,,0,2,false,spec_api=2023-07-01-preview; spec-preview-only,2,0,0,2
+Microsoft.ContainerStorage,Microsoft.ContainerStorage/pools,21,,0,containerstorage.azure.hfl.dev/Pool,21,0,false,spec_api=2023-07-01-preview; spec-preview-only; ours_api=2023-07-01-preview,17,0,17,0
+Microsoft.ContainerStorage,Microsoft.ContainerStorage/pools/snapshots,1,,0,containerstorage.azure.hfl.dev/PoolsSnapshot,1,0,false,spec_api=2023-07-01-preview; spec-preview-only; ours_api=2023-07-01-preview,1,0,1,0
+Microsoft.ContainerStorage,Microsoft.ContainerStorage/pools/volumes,2,,0,containerstorage.azure.hfl.dev/PoolsVolume,2,0,false,spec_api=2023-07-01-preview; spec-preview-only; ours_api=2023-07-01-preview,2,0,2,0
 Microsoft.Contoso,Microsoft.Contoso/employees,5,,0,,0,5,false,spec_api=2021-11-01,5,0,0,5
 Microsoft.CostManagement,Microsoft.CostManagement/budgets,27,,0,costmanagement.azure.hfl.dev/Budget,27,0,false,spec_api=2026-06-01; ours_api=2026-06-01,27,0,27,0
 Microsoft.CostManagement,Microsoft.CostManagement/costAllocationRules,10,,0,costmanagement.azure.hfl.dev/CostAllocationRule,10,0,false,spec_api=2026-06-01; ours_api=2026-06-01,10,0,10,0
@@ -766,11 +766,11 @@ Microsoft.Dashboard,Microsoft.Dashboard/grafana,30,,0,dashboard.azure.hfl.dev/Gr
 Microsoft.Dashboard,Microsoft.Dashboard/grafana/integrationFabrics,5,,0,dashboard.azure.hfl.dev/GrafanaIntegrationFabric,5,0,false,spec_api=2025-08-01; ours_api=2025-08-01,5,0,5,0
 Microsoft.Dashboard,Microsoft.Dashboard/grafana/managedPrivateEndpoints,7,,0,dashboard.azure.hfl.dev/GrafanaManagedPrivateEndpoint,7,0,false,spec_api=2025-08-01; ours_api=2025-08-01,7,0,7,0
 Microsoft.Dashboard,Microsoft.Dashboard/grafana/privateEndpointConnections,5,,0,dashboard.azure.hfl.dev/GrafanaPrivateEndpointConnection,4,1,false,spec_api=2025-08-01; ours_api=2025-08-01,5,0,4,1
-Microsoft.DatabaseFleetManager,Microsoft.DatabaseFleetManager/fleets,3,,0,,0,3,false,spec_api=2025-02-01-preview; spec-preview-only,3,0,0,3
-Microsoft.DatabaseFleetManager,Microsoft.DatabaseFleetManager/fleets/fleetspaces,6,,0,,0,6,false,spec_api=2025-02-01-preview; spec-preview-only,6,0,0,6
-Microsoft.DatabaseFleetManager,Microsoft.DatabaseFleetManager/fleets/fleetspaces/databases,14,,0,,0,14,false,spec_api=2025-02-01-preview; spec-preview-only,14,0,0,14
-Microsoft.DatabaseFleetManager,Microsoft.DatabaseFleetManager/fleets/fleetspaces/firewallRules,2,,0,,0,2,false,spec_api=2025-02-01-preview; spec-preview-only,2,0,0,2
-Microsoft.DatabaseFleetManager,Microsoft.DatabaseFleetManager/fleets/tiers,11,,0,,0,11,false,spec_api=2025-02-01-preview; spec-preview-only,11,0,0,11
+Microsoft.DatabaseFleetManager,Microsoft.DatabaseFleetManager/fleets,3,,0,databasefleetmanager.azure.hfl.dev/Fleet,3,0,false,spec_api=2025-02-01-preview; spec-preview-only; ours_api=2025-02-01-preview,3,0,3,0
+Microsoft.DatabaseFleetManager,Microsoft.DatabaseFleetManager/fleets/fleetspaces,6,,0,databasefleetmanager.azure.hfl.dev/FleetsFleetspace,6,0,false,spec_api=2025-02-01-preview; spec-preview-only; ours_api=2025-02-01-preview,6,0,6,0
+Microsoft.DatabaseFleetManager,Microsoft.DatabaseFleetManager/fleets/fleetspaces/databases,14,,0,databasefleetmanager.azure.hfl.dev/FleetsFleetspacesDatabase,14,0,false,spec_api=2025-02-01-preview; spec-preview-only; ours_api=2025-02-01-preview,14,0,14,0
+Microsoft.DatabaseFleetManager,Microsoft.DatabaseFleetManager/fleets/fleetspaces/firewallRules,2,,0,databasefleetmanager.azure.hfl.dev/FleetsFleetspacesFirewallRule,2,0,false,spec_api=2025-02-01-preview; spec-preview-only; ours_api=2025-02-01-preview,2,0,2,0
+Microsoft.DatabaseFleetManager,Microsoft.DatabaseFleetManager/fleets/tiers,11,,0,databasefleetmanager.azure.hfl.dev/FleetsTier,11,0,false,spec_api=2025-02-01-preview; spec-preview-only; ours_api=2025-02-01-preview,11,0,11,0
 Microsoft.DatabaseWatcher,Microsoft.DatabaseWatcher/watchers,12,databasewatcher.azure.com/Watcher,12,,0,0,false,spec_api=2025-01-02; official_api=2024-10-01-preview; official-api-differs-from-spec,12,12,0,0
 Microsoft.DatabaseWatcher,Microsoft.DatabaseWatcher/watchers/alertRuleResources,5,,0,databasewatcher.azure.hfl.dev/WatchersAlertRuleResource,5,0,false,spec_api=2025-01-02; ours_api=2025-01-02,5,0,5,0
 Microsoft.DatabaseWatcher,Microsoft.DatabaseWatcher/watchers/sharedPrivateLinkResources,4,databasewatcher.azure.com/SharedPrivateLink,4,,0,0,false,spec_api=2025-01-02; official_api=2024-10-01-preview; official-api-differs-from-spec,4,4,0,0
@@ -1174,17 +1174,17 @@ Microsoft.HealthcareApis,Microsoft.HealthcareApis/workspaces/privateEndpointConn
 Microsoft.HealthDataAIServices,Microsoft.HealthDataAIServices/deidServices,5,,0,healthdataaiservices.azure.hfl.dev/DeidService,5,0,false,spec_api=2024-09-20; ours_api=2024-09-20,5,0,5,0
 Microsoft.HealthDataAIServices,Microsoft.HealthDataAIServices/deidServices/privateEndpointConnections,4,,0,healthdataaiservices.azure.hfl.dev/DeidServicesPrivateEndpointConnection,3,1,false,spec_api=2024-09-20; ours_api=2024-09-20,4,0,3,1
 Microsoft.Help,Microsoft.Help/diagnostics,3,,0,,0,3,false,spec_api=2023-06-01,3,0,0,3
-Microsoft.HorizonDb,Microsoft.HorizonDb/clusters,16,,0,,0,16,false,spec_api=2026-10-01-preview; spec-preview-only,16,0,0,16
+Microsoft.HorizonDb,Microsoft.HorizonDb/clusters,16,,0,horizondb.azure.hfl.dev/Cluster,16,0,false,spec_api=2026-10-01-preview; spec-preview-only; ours_api=2026-10-01-preview,16,0,16,0
 Microsoft.HorizonDb,Microsoft.HorizonDb/clusters/authentications,3,,0,,0,3,false,spec_api=2026-10-01-preview; spec-preview-only,3,0,0,3
 Microsoft.HorizonDb,Microsoft.HorizonDb/clusters/changeDataCapture,2,,0,,0,2,false,spec_api=2026-10-01-preview; spec-preview-only,2,0,0,2
-Microsoft.HorizonDb,Microsoft.HorizonDb/clusters/changeDataCaptureConfigurations,4,,0,,0,4,false,spec_api=2026-10-01-preview; spec-preview-only,4,0,0,4
-Microsoft.HorizonDb,Microsoft.HorizonDb/clusters/changeDataCaptureDestinations,4,,0,,0,4,false,spec_api=2026-10-01-preview; spec-preview-only,4,0,0,4
-Microsoft.HorizonDb,Microsoft.HorizonDb/clusters/changeDataCaptureDestinations/identityAssignments,1,,0,,0,1,false,spec_api=2026-10-01-preview; spec-preview-only,1,0,0,1
-Microsoft.HorizonDb,Microsoft.HorizonDb/clusters/microsoftEntraAdministrators,3,,0,,0,3,false,spec_api=2026-10-01-preview; spec-preview-only,3,0,0,3
-Microsoft.HorizonDb,Microsoft.HorizonDb/clusters/pools,10,,0,,0,10,false,spec_api=2026-10-01-preview; spec-preview-only,10,0,0,10
-Microsoft.HorizonDb,Microsoft.HorizonDb/clusters/pools/firewallRules,3,,0,,0,3,false,spec_api=2026-10-01-preview; spec-preview-only,3,0,0,3
-Microsoft.HorizonDb,Microsoft.HorizonDb/clusters/privateEndpointConnections,4,,0,,0,4,false,spec_api=2026-10-01-preview; spec-preview-only,4,0,0,4
-Microsoft.HorizonDb,Microsoft.HorizonDb/parameterGroups,6,,0,,0,6,false,spec_api=2026-10-01-preview; spec-preview-only,6,0,0,6
+Microsoft.HorizonDb,Microsoft.HorizonDb/clusters/changeDataCaptureConfigurations,4,,0,horizondb.azure.hfl.dev/ClustersChangeDataCaptureConfiguration,4,0,false,spec_api=2026-10-01-preview; spec-preview-only; ours_api=2026-10-01-preview,4,0,4,0
+Microsoft.HorizonDb,Microsoft.HorizonDb/clusters/changeDataCaptureDestinations,4,,0,horizondb.azure.hfl.dev/ClustersChangeDataCaptureDestination,4,0,false,spec_api=2026-10-01-preview; spec-preview-only; ours_api=2026-10-01-preview,4,0,4,0
+Microsoft.HorizonDb,Microsoft.HorizonDb/clusters/changeDataCaptureDestinations/identityAssignments,1,,0,horizondb.azure.hfl.dev/ClustersChangeDataCaptureDestinationsIdentityAssignment,1,0,false,spec_api=2026-10-01-preview; spec-preview-only; ours_api=2026-10-01-preview,1,0,1,0
+Microsoft.HorizonDb,Microsoft.HorizonDb/clusters/microsoftEntraAdministrators,3,,0,horizondb.azure.hfl.dev/ClustersMicrosoftEntraAdministrator,3,0,false,spec_api=2026-10-01-preview; spec-preview-only; ours_api=2026-10-01-preview,3,0,3,0
+Microsoft.HorizonDb,Microsoft.HorizonDb/clusters/pools,10,,0,horizondb.azure.hfl.dev/ClustersPool,10,0,false,spec_api=2026-10-01-preview; spec-preview-only; ours_api=2026-10-01-preview,10,0,10,0
+Microsoft.HorizonDb,Microsoft.HorizonDb/clusters/pools/firewallRules,3,,0,horizondb.azure.hfl.dev/ClustersPoolsFirewallRule,3,0,false,spec_api=2026-10-01-preview; spec-preview-only; ours_api=2026-10-01-preview,3,0,3,0
+Microsoft.HorizonDb,Microsoft.HorizonDb/clusters/privateEndpointConnections,4,,0,horizondb.azure.hfl.dev/ClustersPrivateEndpointConnection,3,1,false,spec_api=2026-10-01-preview; spec-preview-only; ours_api=2026-10-01-preview,4,0,3,1
+Microsoft.HorizonDb,Microsoft.HorizonDb/parameterGroups,6,,0,horizondb.azure.hfl.dev/ParameterGroup,6,0,false,spec_api=2026-10-01-preview; spec-preview-only; ours_api=2026-10-01-preview,6,0,6,0
 Microsoft.HybridCloud,Microsoft.HybridCloud/cloudConnections,6,,0,hybridcloud.azure.hfl.dev/CloudConnection,6,0,false,spec_api=2023-01-01-preview; spec-preview-only; ours_api=2023-01-01-preview,6,0,6,0
 Microsoft.HybridCloud,Microsoft.HybridCloud/cloudConnectors,4,,0,hybridcloud.azure.hfl.dev/CloudConnector,4,0,false,spec_api=2023-01-01-preview; spec-preview-only; ours_api=2023-01-01-preview,4,0,4,0
 Microsoft.HybridCompute,Microsoft.HybridCompute/gateways,5,,0,hybridcompute.azure.hfl.dev/Gateway,5,0,false,spec_api=2026-09-01; ours_api=2026-09-01,5,0,5,0

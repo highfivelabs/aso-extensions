@@ -141,6 +141,8 @@ resources:
 - appcomplianceautomation.azure.hfl.dev_reportsscopingconfigurations.yaml
 - appcomplianceautomation.azure.hfl.dev_reportswebhooks.yaml
 - appconfiguration.azure.hfl.dev_configurationstoresprivateendpointconnections.yaml
+- applink.azure.hfl.dev_applinks.yaml
+- applink.azure.hfl.dev_applinksmembers.yaml
 - appplatform.azure.hfl.dev_springapiportals.yaml
 - appplatform.azure.hfl.dev_springapiportalsdomains.yaml
 - appplatform.azure.hfl.dev_springapms.yaml
@@ -452,6 +454,9 @@ resources:
 - containerservice.azure.hfl.dev_nodecustomizations.yaml
 - containerservice.azure.hfl.dev_preparedimagespecifications.yaml
 - containerservice.azure.hfl.dev_snapshots.yaml
+- containerstorage.azure.hfl.dev_pools.yaml
+- containerstorage.azure.hfl.dev_poolssnapshots.yaml
+- containerstorage.azure.hfl.dev_poolsvolumes.yaml
 - costmanagement.azure.hfl.dev_budgets.yaml
 - costmanagement.azure.hfl.dev_costallocationrules.yaml
 - costmanagement.azure.hfl.dev_exports.yaml
@@ -466,6 +471,11 @@ resources:
 - dashboard.azure.hfl.dev_grafanamanagedprivateendpoints.yaml
 - dashboard.azure.hfl.dev_grafanaprivateendpointconnections.yaml
 - dashboard.azure.hfl.dev_grafanas.yaml
+- databasefleetmanager.azure.hfl.dev_fleets.yaml
+- databasefleetmanager.azure.hfl.dev_fleetsfleetspaces.yaml
+- databasefleetmanager.azure.hfl.dev_fleetsfleetspacesdatabases.yaml
+- databasefleetmanager.azure.hfl.dev_fleetsfleetspacesfirewallrules.yaml
+- databasefleetmanager.azure.hfl.dev_fleetstiers.yaml
 - databasewatcher.azure.hfl.dev_watchersalertruleresources.yaml
 - databox.azure.hfl.dev_jobs.yaml
 - databoxedge.azure.hfl.dev_databoxedgedevices.yaml
@@ -813,6 +823,15 @@ resources:
 - healthcareapis.azure.hfl.dev_workspacesprivateendpointconnections.yaml
 - healthdataaiservices.azure.hfl.dev_deidservices.yaml
 - healthdataaiservices.azure.hfl.dev_deidservicesprivateendpointconnections.yaml
+- horizondb.azure.hfl.dev_clusters.yaml
+- horizondb.azure.hfl.dev_clusterschangedatacaptureconfigurations.yaml
+- horizondb.azure.hfl.dev_clusterschangedatacapturedestinations.yaml
+- horizondb.azure.hfl.dev_clusterschangedatacapturedestinationsidentityassignments.yaml
+- horizondb.azure.hfl.dev_clustersmicrosoftentraadministrators.yaml
+- horizondb.azure.hfl.dev_clusterspools.yaml
+- horizondb.azure.hfl.dev_clusterspoolsfirewallrules.yaml
+- horizondb.azure.hfl.dev_clustersprivateendpointconnections.yaml
+- horizondb.azure.hfl.dev_parametergroups.yaml
 - hybridcloud.azure.hfl.dev_cloudconnections.yaml
 - hybridcloud.azure.hfl.dev_cloudconnectors.yaml
 - hybridcompute.azure.hfl.dev_gateways.yaml

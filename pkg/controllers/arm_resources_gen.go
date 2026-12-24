@@ -55,6 +55,9 @@ import (
 	appconfiguration_customizations "github.com/highfivelabs/aso-extensions/apis/arm/appconfiguration/customizations"
 	appconfiguration_v20240601 "github.com/highfivelabs/aso-extensions/apis/arm/appconfiguration/v20240601"
 	appconfiguration_v20240601s "github.com/highfivelabs/aso-extensions/apis/arm/appconfiguration/v20240601/storage"
+	applink_customizations "github.com/highfivelabs/aso-extensions/apis/arm/applink/customizations"
+	applink_v20260801p "github.com/highfivelabs/aso-extensions/apis/arm/applink/v20260801preview"
+	applink_v20260801ps "github.com/highfivelabs/aso-extensions/apis/arm/applink/v20260801preview/storage"
 	appplatform_customizations "github.com/highfivelabs/aso-extensions/apis/arm/appplatform/customizations"
 	appplatform_v20231201 "github.com/highfivelabs/aso-extensions/apis/arm/appplatform/v20231201"
 	appplatform_v20231201s "github.com/highfivelabs/aso-extensions/apis/arm/appplatform/v20231201/storage"
@@ -228,6 +231,9 @@ import (
 	containerservice_v20260601s "github.com/highfivelabs/aso-extensions/apis/arm/containerservice/v20260601/storage"
 	containerservice_v20260902p "github.com/highfivelabs/aso-extensions/apis/arm/containerservice/v20260902preview"
 	containerservice_v20260902ps "github.com/highfivelabs/aso-extensions/apis/arm/containerservice/v20260902preview/storage"
+	containerstorage_customizations "github.com/highfivelabs/aso-extensions/apis/arm/containerstorage/customizations"
+	containerstorage_v20230701p "github.com/highfivelabs/aso-extensions/apis/arm/containerstorage/v20230701preview"
+	containerstorage_v20230701ps "github.com/highfivelabs/aso-extensions/apis/arm/containerstorage/v20230701preview/storage"
 	costmanagement_customizations "github.com/highfivelabs/aso-extensions/apis/arm/costmanagement/customizations"
 	costmanagement_v20260601 "github.com/highfivelabs/aso-extensions/apis/arm/costmanagement/v20260601"
 	costmanagement_v20260601s "github.com/highfivelabs/aso-extensions/apis/arm/costmanagement/v20260601/storage"
@@ -237,6 +243,9 @@ import (
 	dashboard_customizations "github.com/highfivelabs/aso-extensions/apis/arm/dashboard/customizations"
 	dashboard_v20250801 "github.com/highfivelabs/aso-extensions/apis/arm/dashboard/v20250801"
 	dashboard_v20250801s "github.com/highfivelabs/aso-extensions/apis/arm/dashboard/v20250801/storage"
+	databasefleetmanager_customizations "github.com/highfivelabs/aso-extensions/apis/arm/databasefleetmanager/customizations"
+	databasefleetmanager_v20250201p "github.com/highfivelabs/aso-extensions/apis/arm/databasefleetmanager/v20250201preview"
+	databasefleetmanager_v20250201ps "github.com/highfivelabs/aso-extensions/apis/arm/databasefleetmanager/v20250201preview/storage"
 	databasewatcher_customizations "github.com/highfivelabs/aso-extensions/apis/arm/databasewatcher/customizations"
 	databasewatcher_v20250102 "github.com/highfivelabs/aso-extensions/apis/arm/databasewatcher/v20250102"
 	databasewatcher_v20250102s "github.com/highfivelabs/aso-extensions/apis/arm/databasewatcher/v20250102/storage"
@@ -399,6 +408,9 @@ import (
 	healthdataaiservices_customizations "github.com/highfivelabs/aso-extensions/apis/arm/healthdataaiservices/customizations"
 	healthdataaiservices_v20240920 "github.com/highfivelabs/aso-extensions/apis/arm/healthdataaiservices/v20240920"
 	healthdataaiservices_v20240920s "github.com/highfivelabs/aso-extensions/apis/arm/healthdataaiservices/v20240920/storage"
+	horizondb_customizations "github.com/highfivelabs/aso-extensions/apis/arm/horizondb/customizations"
+	horizondb_v20261001p "github.com/highfivelabs/aso-extensions/apis/arm/horizondb/v20261001preview"
+	horizondb_v20261001ps "github.com/highfivelabs/aso-extensions/apis/arm/horizondb/v20261001preview/storage"
 	hybridcloud_customizations "github.com/highfivelabs/aso-extensions/apis/arm/hybridcloud/customizations"
 	hybridcloud_v20230101p "github.com/highfivelabs/aso-extensions/apis/arm/hybridcloud/v20230101preview"
 	hybridcloud_v20230101ps "github.com/highfivelabs/aso-extensions/apis/arm/hybridcloud/v20230101preview/storage"
@@ -1750,6 +1762,8 @@ func getKnownStorageTypes() []*registration.StorageType {
 		},
 	})
 	result = append(result, &registration.StorageType{Obj: new(appconfiguration_v20240601.ConfigurationStoresPrivateEndpointConnection)})
+	result = append(result, &registration.StorageType{Obj: new(applink_v20260801p.AppLink)})
+	result = append(result, &registration.StorageType{Obj: new(applink_v20260801p.AppLinksMember)})
 	result = append(result, &registration.StorageType{Obj: new(appplatform_v20231201.Spring)})
 	result = append(result, &registration.StorageType{
 		Obj: new(appplatform_v20231201.SpringApiPortal),
@@ -4086,6 +4100,9 @@ func getKnownStorageTypes() []*registration.StorageType {
 	})
 	result = append(result, &registration.StorageType{Obj: new(containerservice_v20260902p.AiManagersNamespace)})
 	result = append(result, &registration.StorageType{Obj: new(containerservice_v20260902p.AiManagersNamespacesModelDeployment)})
+	result = append(result, &registration.StorageType{Obj: new(containerstorage_v20230701p.Pool)})
+	result = append(result, &registration.StorageType{Obj: new(containerstorage_v20230701p.PoolsSnapshot)})
+	result = append(result, &registration.StorageType{Obj: new(containerstorage_v20230701p.PoolsVolume)})
 	result = append(result, &registration.StorageType{Obj: new(costmanagement_v20260601.Budget)})
 	result = append(result, &registration.StorageType{Obj: new(costmanagement_v20260601.CostAllocationRule)})
 	result = append(result, &registration.StorageType{
@@ -4136,6 +4153,11 @@ func getKnownStorageTypes() []*registration.StorageType {
 	result = append(result, &registration.StorageType{Obj: new(dashboard_v20250801.GrafanaIntegrationFabric)})
 	result = append(result, &registration.StorageType{Obj: new(dashboard_v20250801.GrafanaManagedPrivateEndpoint)})
 	result = append(result, &registration.StorageType{Obj: new(dashboard_v20250801.GrafanaPrivateEndpointConnection)})
+	result = append(result, &registration.StorageType{Obj: new(databasefleetmanager_v20250201p.Fleet)})
+	result = append(result, &registration.StorageType{Obj: new(databasefleetmanager_v20250201p.FleetsFleetspace)})
+	result = append(result, &registration.StorageType{Obj: new(databasefleetmanager_v20250201p.FleetsFleetspacesDatabase)})
+	result = append(result, &registration.StorageType{Obj: new(databasefleetmanager_v20250201p.FleetsFleetspacesFirewallRule)})
+	result = append(result, &registration.StorageType{Obj: new(databasefleetmanager_v20250201p.FleetsTier)})
 	result = append(result, &registration.StorageType{Obj: new(databasewatcher_v20250102.WatchersAlertRuleResource)})
 	result = append(result, &registration.StorageType{
 		Obj: new(databox_v20250701.Job),
@@ -6345,6 +6367,15 @@ func getKnownStorageTypes() []*registration.StorageType {
 	result = append(result, &registration.StorageType{Obj: new(healthcareapis_v20240331.WorkspacesPrivateEndpointConnection)})
 	result = append(result, &registration.StorageType{Obj: new(healthdataaiservices_v20240920.DeidService)})
 	result = append(result, &registration.StorageType{Obj: new(healthdataaiservices_v20240920.DeidServicesPrivateEndpointConnection)})
+	result = append(result, &registration.StorageType{Obj: new(horizondb_v20261001p.Cluster)})
+	result = append(result, &registration.StorageType{Obj: new(horizondb_v20261001p.ClustersChangeDataCaptureConfiguration)})
+	result = append(result, &registration.StorageType{Obj: new(horizondb_v20261001p.ClustersChangeDataCaptureDestination)})
+	result = append(result, &registration.StorageType{Obj: new(horizondb_v20261001p.ClustersChangeDataCaptureDestinationsIdentityAssignment)})
+	result = append(result, &registration.StorageType{Obj: new(horizondb_v20261001p.ClustersMicrosoftEntraAdministrator)})
+	result = append(result, &registration.StorageType{Obj: new(horizondb_v20261001p.ClustersPool)})
+	result = append(result, &registration.StorageType{Obj: new(horizondb_v20261001p.ClustersPoolsFirewallRule)})
+	result = append(result, &registration.StorageType{Obj: new(horizondb_v20261001p.ClustersPrivateEndpointConnection)})
+	result = append(result, &registration.StorageType{Obj: new(horizondb_v20261001p.ParameterGroup)})
 	result = append(result, &registration.StorageType{
 		Obj: new(hybridcloud_v20230101p.CloudConnection),
 		Indexes: []registration.Index{
@@ -10841,6 +10872,8 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(appcomplianceautomation_v20240627s.ReportsWebhook)})
 	result = append(result, &registration.KnownType{Obj: new(appconfiguration_v20240601.ConfigurationStoresPrivateEndpointConnection)})
 	result = append(result, &registration.KnownType{Obj: new(appconfiguration_v20240601s.ConfigurationStoresPrivateEndpointConnection)})
+	result = append(result, &registration.KnownType{Obj: new(applink_v20260801p.AppLink)}, &registration.KnownType{Obj: new(applink_v20260801p.AppLinksMember)})
+	result = append(result, &registration.KnownType{Obj: new(applink_v20260801ps.AppLink)}, &registration.KnownType{Obj: new(applink_v20260801ps.AppLinksMember)})
 	result = append(
 		result,
 		&registration.KnownType{Obj: new(appplatform_v20231201.Spring)},
@@ -11599,6 +11632,16 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(containerservice_v20260902ps.AiManagersNamespacesModelDeployment)})
 	result = append(
 		result,
+		&registration.KnownType{Obj: new(containerstorage_v20230701p.Pool)},
+		&registration.KnownType{Obj: new(containerstorage_v20230701p.PoolsSnapshot)},
+		&registration.KnownType{Obj: new(containerstorage_v20230701p.PoolsVolume)})
+	result = append(
+		result,
+		&registration.KnownType{Obj: new(containerstorage_v20230701ps.Pool)},
+		&registration.KnownType{Obj: new(containerstorage_v20230701ps.PoolsSnapshot)},
+		&registration.KnownType{Obj: new(containerstorage_v20230701ps.PoolsVolume)})
+	result = append(
+		result,
 		&registration.KnownType{Obj: new(costmanagement_v20260601.Budget)},
 		&registration.KnownType{Obj: new(costmanagement_v20260601.CostAllocationRule)},
 		&registration.KnownType{Obj: new(costmanagement_v20260601.Export)},
@@ -11631,6 +11674,20 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(dashboard_v20250801s.GrafanaIntegrationFabric)},
 		&registration.KnownType{Obj: new(dashboard_v20250801s.GrafanaManagedPrivateEndpoint)},
 		&registration.KnownType{Obj: new(dashboard_v20250801s.GrafanaPrivateEndpointConnection)})
+	result = append(
+		result,
+		&registration.KnownType{Obj: new(databasefleetmanager_v20250201p.Fleet)},
+		&registration.KnownType{Obj: new(databasefleetmanager_v20250201p.FleetsFleetspace)},
+		&registration.KnownType{Obj: new(databasefleetmanager_v20250201p.FleetsFleetspacesDatabase)},
+		&registration.KnownType{Obj: new(databasefleetmanager_v20250201p.FleetsFleetspacesFirewallRule)},
+		&registration.KnownType{Obj: new(databasefleetmanager_v20250201p.FleetsTier)})
+	result = append(
+		result,
+		&registration.KnownType{Obj: new(databasefleetmanager_v20250201ps.Fleet)},
+		&registration.KnownType{Obj: new(databasefleetmanager_v20250201ps.FleetsFleetspace)},
+		&registration.KnownType{Obj: new(databasefleetmanager_v20250201ps.FleetsFleetspacesDatabase)},
+		&registration.KnownType{Obj: new(databasefleetmanager_v20250201ps.FleetsFleetspacesFirewallRule)},
+		&registration.KnownType{Obj: new(databasefleetmanager_v20250201ps.FleetsTier)})
 	result = append(result, &registration.KnownType{Obj: new(databasewatcher_v20250102.WatchersAlertRuleResource)})
 	result = append(result, &registration.KnownType{Obj: new(databasewatcher_v20250102s.WatchersAlertRuleResource)})
 	result = append(result, &registration.KnownType{Obj: new(databox_v20250701.Job)})
@@ -12439,6 +12496,28 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(healthcareapis_v20240331s.WorkspacesPrivateEndpointConnection)})
 	result = append(result, &registration.KnownType{Obj: new(healthdataaiservices_v20240920.DeidService)}, &registration.KnownType{Obj: new(healthdataaiservices_v20240920.DeidServicesPrivateEndpointConnection)})
 	result = append(result, &registration.KnownType{Obj: new(healthdataaiservices_v20240920s.DeidService)}, &registration.KnownType{Obj: new(healthdataaiservices_v20240920s.DeidServicesPrivateEndpointConnection)})
+	result = append(
+		result,
+		&registration.KnownType{Obj: new(horizondb_v20261001p.Cluster)},
+		&registration.KnownType{Obj: new(horizondb_v20261001p.ClustersChangeDataCaptureConfiguration)},
+		&registration.KnownType{Obj: new(horizondb_v20261001p.ClustersChangeDataCaptureDestination)},
+		&registration.KnownType{Obj: new(horizondb_v20261001p.ClustersChangeDataCaptureDestinationsIdentityAssignment)},
+		&registration.KnownType{Obj: new(horizondb_v20261001p.ClustersMicrosoftEntraAdministrator)},
+		&registration.KnownType{Obj: new(horizondb_v20261001p.ClustersPool)},
+		&registration.KnownType{Obj: new(horizondb_v20261001p.ClustersPoolsFirewallRule)},
+		&registration.KnownType{Obj: new(horizondb_v20261001p.ClustersPrivateEndpointConnection)},
+		&registration.KnownType{Obj: new(horizondb_v20261001p.ParameterGroup)})
+	result = append(
+		result,
+		&registration.KnownType{Obj: new(horizondb_v20261001ps.Cluster)},
+		&registration.KnownType{Obj: new(horizondb_v20261001ps.ClustersChangeDataCaptureConfiguration)},
+		&registration.KnownType{Obj: new(horizondb_v20261001ps.ClustersChangeDataCaptureDestination)},
+		&registration.KnownType{Obj: new(horizondb_v20261001ps.ClustersChangeDataCaptureDestinationsIdentityAssignment)},
+		&registration.KnownType{Obj: new(horizondb_v20261001ps.ClustersMicrosoftEntraAdministrator)},
+		&registration.KnownType{Obj: new(horizondb_v20261001ps.ClustersPool)},
+		&registration.KnownType{Obj: new(horizondb_v20261001ps.ClustersPoolsFirewallRule)},
+		&registration.KnownType{Obj: new(horizondb_v20261001ps.ClustersPrivateEndpointConnection)},
+		&registration.KnownType{Obj: new(horizondb_v20261001ps.ParameterGroup)})
 	result = append(result, &registration.KnownType{Obj: new(hybridcloud_v20230101p.CloudConnection)}, &registration.KnownType{Obj: new(hybridcloud_v20230101p.CloudConnector)})
 	result = append(result, &registration.KnownType{Obj: new(hybridcloud_v20230101ps.CloudConnection)}, &registration.KnownType{Obj: new(hybridcloud_v20230101ps.CloudConnector)})
 	result = append(
@@ -14356,6 +14435,8 @@ func createScheme() *runtime.Scheme {
 	_ = appcomplianceautomation_v20240627s.AddToScheme(scheme)
 	_ = appconfiguration_v20240601.AddToScheme(scheme)
 	_ = appconfiguration_v20240601s.AddToScheme(scheme)
+	_ = applink_v20260801p.AddToScheme(scheme)
+	_ = applink_v20260801ps.AddToScheme(scheme)
 	_ = appplatform_v20231201.AddToScheme(scheme)
 	_ = appplatform_v20231201s.AddToScheme(scheme)
 	_ = arize_v20241001.AddToScheme(scheme)
@@ -14486,12 +14567,16 @@ func createScheme() *runtime.Scheme {
 	_ = containerservice_v20260601s.AddToScheme(scheme)
 	_ = containerservice_v20260902p.AddToScheme(scheme)
 	_ = containerservice_v20260902ps.AddToScheme(scheme)
+	_ = containerstorage_v20230701p.AddToScheme(scheme)
+	_ = containerstorage_v20230701ps.AddToScheme(scheme)
 	_ = costmanagement_v20260601.AddToScheme(scheme)
 	_ = costmanagement_v20260601s.AddToScheme(scheme)
 	_ = customproviders_v20180901p.AddToScheme(scheme)
 	_ = customproviders_v20180901ps.AddToScheme(scheme)
 	_ = dashboard_v20250801.AddToScheme(scheme)
 	_ = dashboard_v20250801s.AddToScheme(scheme)
+	_ = databasefleetmanager_v20250201p.AddToScheme(scheme)
+	_ = databasefleetmanager_v20250201ps.AddToScheme(scheme)
 	_ = databasewatcher_v20250102.AddToScheme(scheme)
 	_ = databasewatcher_v20250102s.AddToScheme(scheme)
 	_ = databox_v20250701.AddToScheme(scheme)
@@ -14606,6 +14691,8 @@ func createScheme() *runtime.Scheme {
 	_ = healthcareapis_v20240331s.AddToScheme(scheme)
 	_ = healthdataaiservices_v20240920.AddToScheme(scheme)
 	_ = healthdataaiservices_v20240920s.AddToScheme(scheme)
+	_ = horizondb_v20261001p.AddToScheme(scheme)
+	_ = horizondb_v20261001ps.AddToScheme(scheme)
 	_ = hybridcloud_v20230101p.AddToScheme(scheme)
 	_ = hybridcloud_v20230101ps.AddToScheme(scheme)
 	_ = hybridcompute_v20260901.AddToScheme(scheme)
@@ -15045,6 +15132,8 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &appcomplianceautomation_customizations.ReportsScopingConfigurationExtension{})
 	result = append(result, &appcomplianceautomation_customizations.ReportsWebhookExtension{})
 	result = append(result, &appconfiguration_customizations.ConfigurationStoresPrivateEndpointConnectionExtension{})
+	result = append(result, &applink_customizations.AppLinkExtension{})
+	result = append(result, &applink_customizations.AppLinksMemberExtension{})
 	result = append(result, &appplatform_customizations.SpringApiPortalExtension{})
 	result = append(result, &appplatform_customizations.SpringApiPortalsDomainExtension{})
 	result = append(result, &appplatform_customizations.SpringApmExtension{})
@@ -15356,6 +15445,9 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &containerservice_customizations.NodeCustomizationExtension{})
 	result = append(result, &containerservice_customizations.PreparedImageSpecificationExtension{})
 	result = append(result, &containerservice_customizations.SnapshotExtension{})
+	result = append(result, &containerstorage_customizations.PoolExtension{})
+	result = append(result, &containerstorage_customizations.PoolsSnapshotExtension{})
+	result = append(result, &containerstorage_customizations.PoolsVolumeExtension{})
 	result = append(result, &costmanagement_customizations.BudgetExtension{})
 	result = append(result, &costmanagement_customizations.CostAllocationRuleExtension{})
 	result = append(result, &costmanagement_customizations.ExportExtension{})
@@ -15370,6 +15462,11 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &dashboard_customizations.GrafanaIntegrationFabricExtension{})
 	result = append(result, &dashboard_customizations.GrafanaManagedPrivateEndpointExtension{})
 	result = append(result, &dashboard_customizations.GrafanaPrivateEndpointConnectionExtension{})
+	result = append(result, &databasefleetmanager_customizations.FleetExtension{})
+	result = append(result, &databasefleetmanager_customizations.FleetsFleetspaceExtension{})
+	result = append(result, &databasefleetmanager_customizations.FleetsFleetspacesDatabaseExtension{})
+	result = append(result, &databasefleetmanager_customizations.FleetsFleetspacesFirewallRuleExtension{})
+	result = append(result, &databasefleetmanager_customizations.FleetsTierExtension{})
 	result = append(result, &databasewatcher_customizations.WatchersAlertRuleResourceExtension{})
 	result = append(result, &databox_customizations.JobExtension{})
 	result = append(result, &databoxedge_customizations.DataBoxEdgeDeviceExtension{})
@@ -15715,6 +15812,15 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &healthcareapis_customizations.WorkspacesPrivateEndpointConnectionExtension{})
 	result = append(result, &healthdataaiservices_customizations.DeidServiceExtension{})
 	result = append(result, &healthdataaiservices_customizations.DeidServicesPrivateEndpointConnectionExtension{})
+	result = append(result, &horizondb_customizations.ClusterExtension{})
+	result = append(result, &horizondb_customizations.ClustersChangeDataCaptureConfigurationExtension{})
+	result = append(result, &horizondb_customizations.ClustersChangeDataCaptureDestinationExtension{})
+	result = append(result, &horizondb_customizations.ClustersChangeDataCaptureDestinationsIdentityAssignmentExtension{})
+	result = append(result, &horizondb_customizations.ClustersMicrosoftEntraAdministratorExtension{})
+	result = append(result, &horizondb_customizations.ClustersPoolExtension{})
+	result = append(result, &horizondb_customizations.ClustersPoolsFirewallRuleExtension{})
+	result = append(result, &horizondb_customizations.ClustersPrivateEndpointConnectionExtension{})
+	result = append(result, &horizondb_customizations.ParameterGroupExtension{})
 	result = append(result, &hybridcloud_customizations.CloudConnectionExtension{})
 	result = append(result, &hybridcloud_customizations.CloudConnectorExtension{})
 	result = append(result, &hybridcompute_customizations.GatewayExtension{})

@@ -17,6 +17,7 @@ rules:
   - app.azure.hfl.dev
   - appcomplianceautomation.azure.hfl.dev
   - appconfiguration.azure.hfl.dev
+  - applink.azure.hfl.dev
   - appplatform.azure.hfl.dev
   - arize.azure.hfl.dev
   - attestation.azure.hfl.dev
@@ -60,9 +61,11 @@ rules:
   - containerinstance.azure.hfl.dev
   - containerregistry.azure.hfl.dev
   - containerservice.azure.hfl.dev
+  - containerstorage.azure.hfl.dev
   - costmanagement.azure.hfl.dev
   - customproviders.azure.hfl.dev
   - dashboard.azure.hfl.dev
+  - databasefleetmanager.azure.hfl.dev
   - databasewatcher.azure.hfl.dev
   - databox.azure.hfl.dev
   - databoxedge.azure.hfl.dev
@@ -111,6 +114,7 @@ rules:
   - healthbot.azure.hfl.dev
   - healthcareapis.azure.hfl.dev
   - healthdataaiservices.azure.hfl.dev
+  - horizondb.azure.hfl.dev
   - hybridcloud.azure.hfl.dev
   - hybridcompute.azure.hfl.dev
   - hybridconnectivity.azure.hfl.dev
@@ -219,6 +223,7 @@ rules:
   - app.azure.hfl.dev
   - appcomplianceautomation.azure.hfl.dev
   - appconfiguration.azure.hfl.dev
+  - applink.azure.hfl.dev
   - appplatform.azure.hfl.dev
   - arize.azure.hfl.dev
   - attestation.azure.hfl.dev
@@ -262,9 +267,11 @@ rules:
   - containerinstance.azure.hfl.dev
   - containerregistry.azure.hfl.dev
   - containerservice.azure.hfl.dev
+  - containerstorage.azure.hfl.dev
   - costmanagement.azure.hfl.dev
   - customproviders.azure.hfl.dev
   - dashboard.azure.hfl.dev
+  - databasefleetmanager.azure.hfl.dev
   - databasewatcher.azure.hfl.dev
   - databox.azure.hfl.dev
   - databoxedge.azure.hfl.dev
@@ -313,6 +320,7 @@ rules:
   - healthbot.azure.hfl.dev
   - healthcareapis.azure.hfl.dev
   - healthdataaiservices.azure.hfl.dev
+  - horizondb.azure.hfl.dev
   - hybridcloud.azure.hfl.dev
   - hybridcompute.azure.hfl.dev
   - hybridconnectivity.azure.hfl.dev
