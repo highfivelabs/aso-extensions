@@ -8,6 +8,7 @@ rules:
 - apiGroups:
   - aad.azure.hfl.dev
   - aadiam.azure.hfl.dev
+  - advisor.azure.hfl.dev
   - alertsmanagement.azure.hfl.dev
   - analysisservices.azure.hfl.dev
   - anyscale.azure.hfl.dev
@@ -29,6 +30,7 @@ rules:
   - azurefleet.azure.hfl.dev
   - azureresiliencemanagement.azure.hfl.dev
   - azuresphere.azure.hfl.dev
+  - azurestack.azure.hfl.dev
   - azurestackhci.azure.hfl.dev
   - azurestackhcivm.azure.hfl.dev
   - baremetalinfrastructure.azure.hfl.dev
@@ -133,6 +135,7 @@ rules:
   - manufacturingplatform.azure.hfl.dev
   - maps.azure.hfl.dev
   - marketplace.azure.hfl.dev
+  - marketplaceordering.azure.hfl.dev
   - migrate.azure.hfl.dev
   - mission.azure.hfl.dev
   - mongodb.azure.hfl.dev
@@ -155,6 +158,7 @@ rules:
   - purestorage.azure.hfl.dev
   - purview.azure.hfl.dev
   - qumulo.azure.hfl.dev
+  - quota.azure.hfl.dev
   - recommendationsservice.azure.hfl.dev
   - recoveryservices.azure.hfl.dev
   - relationships.azure.hfl.dev
@@ -172,6 +176,7 @@ rules:
   - servicelinker.azure.hfl.dev
   - servicenetworking.azure.hfl.dev
   - signalrservice.azure.hfl.dev
+  - softwareplan.azure.hfl.dev
   - solutions.azure.hfl.dev
   - sql.azure.hfl.dev
   - sqlvirtualmachine.azure.hfl.dev
@@ -195,6 +200,7 @@ rules:
 - apiGroups:
   - aad.azure.hfl.dev
   - aadiam.azure.hfl.dev
+  - advisor.azure.hfl.dev
   - alertsmanagement.azure.hfl.dev
   - analysisservices.azure.hfl.dev
   - anyscale.azure.hfl.dev
@@ -216,6 +222,7 @@ rules:
   - azurefleet.azure.hfl.dev
   - azureresiliencemanagement.azure.hfl.dev
   - azuresphere.azure.hfl.dev
+  - azurestack.azure.hfl.dev
   - azurestackhci.azure.hfl.dev
   - azurestackhcivm.azure.hfl.dev
   - baremetalinfrastructure.azure.hfl.dev
@@ -320,6 +327,7 @@ rules:
   - manufacturingplatform.azure.hfl.dev
   - maps.azure.hfl.dev
   - marketplace.azure.hfl.dev
+  - marketplaceordering.azure.hfl.dev
   - migrate.azure.hfl.dev
   - mission.azure.hfl.dev
   - mongodb.azure.hfl.dev
@@ -342,6 +350,7 @@ rules:
   - purestorage.azure.hfl.dev
   - purview.azure.hfl.dev
   - qumulo.azure.hfl.dev
+  - quota.azure.hfl.dev
   - recommendationsservice.azure.hfl.dev
   - recoveryservices.azure.hfl.dev
   - relationships.azure.hfl.dev
@@ -359,6 +368,7 @@ rules:
   - servicelinker.azure.hfl.dev
   - servicenetworking.azure.hfl.dev
   - signalrservice.azure.hfl.dev
+  - softwareplan.azure.hfl.dev
   - solutions.azure.hfl.dev
   - sql.azure.hfl.dev
   - sqlvirtualmachine.azure.hfl.dev

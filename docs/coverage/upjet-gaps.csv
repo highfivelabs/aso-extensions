@@ -28,7 +28,6 @@ rank,service,resource,tier,terraform,upjet_tested,referenced_by_served,upjet_ref
 27,Microsoft.StreamAnalytics,Microsoft.StreamAnalytics/streamingjobs/outputs,3,azurerm_stream_analytics_output_synapse,true,0,3,azurerm_resource_group;azurerm_stream_analytics_job;azurerm_synapse_workspace,1,template,,hack/upjet/provider-upjet-azure.json:50565
 28,Microsoft.StreamAnalytics,Microsoft.StreamAnalytics/streamingjobs/outputs,3,azurerm_stream_analytics_output_table,true,0,3,azurerm_resource_group;azurerm_storage_account;azurerm_storage_table,1,template,,hack/upjet/provider-upjet-azure.json:50668
 29,Microsoft.Cdn,Microsoft.Cdn/profiles/endpoints/customDomains,3,azurerm_cdn_endpoint_custom_domain,false,0,0,,0,template,,hack/upjet/provider-upjet-azure.json:8206
-30,Microsoft.Advisor,Microsoft.Advisor/recommendations/supressions,3,azurerm_advisor_suppression,false,0,0,,0,template,the catalog maps it to Microsoft.Advisor/recommendations/suppressions; Upjet's ID template is Microsoft.Advisor/recommendations/supressions,hack/upjet/provider-upjet-azure.json:89
-31,Microsoft.Blueprint,Microsoft.Blueprint/blueprintAssignments,3,azurerm_blueprint_assignment,false,0,0,,0,template,,hack/upjet/provider-upjet-azure.json:7014
-32,Microsoft.Portal,Microsoft.Portal/tenantConfigurations,3,azurerm_portal_tenant_configuration,false,0,0,,0,provider,,hack/upjet/provider-upjet-azure.json:40602
-33,Microsoft.StreamAnalytics,Microsoft.StreamAnalytics/streamingjobs/inputs,3,azurerm_stream_analytics_stream_input_eventhub_v2,false,0,1,azurerm_stream_analytics_job,0,template,,hack/upjet/provider-upjet-azure.json:49660
+30,Microsoft.Blueprint,Microsoft.Blueprint/blueprintAssignments,3,azurerm_blueprint_assignment,false,0,0,,0,template,,hack/upjet/provider-upjet-azure.json:7014
+31,Microsoft.Portal,Microsoft.Portal/tenantConfigurations,3,azurerm_portal_tenant_configuration,false,0,0,,0,provider,,hack/upjet/provider-upjet-azure.json:40602
+32,Microsoft.StreamAnalytics,Microsoft.StreamAnalytics/streamingjobs/inputs,3,azurerm_stream_analytics_stream_input_eventhub_v2,false,0,1,azurerm_stream_analytics_job,0,template,,hack/upjet/provider-upjet-azure.json:49660

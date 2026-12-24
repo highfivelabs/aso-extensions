@@ -7,6 +7,7 @@ resources:
 - aadiam.azure.hfl.dev_diagnosticsettings.yaml
 - aadiam.azure.hfl.dev_privatelinkforazureadprivateendpointconnections.yaml
 - aadiam.azure.hfl.dev_privatelinkforazureads.yaml
+- advisor.azure.hfl.dev_recommendationssuppressions.yaml
 - alertsmanagement.azure.hfl.dev_actionrules.yaml
 - analysisservices.azure.hfl.dev_servers.yaml
 - anyscale.azure.hfl.dev_clouds.yaml
@@ -245,6 +246,8 @@ resources:
 - azuresphere.azure.hfl.dev_catalogsproductsdevicegroups.yaml
 - azuresphere.azure.hfl.dev_catalogsproductsdevicegroupsdeployments.yaml
 - azuresphere.azure.hfl.dev_catalogsproductsdevicegroupsdevices.yaml
+- azurestack.azure.hfl.dev_registrations.yaml
+- azurestack.azure.hfl.dev_registrationscustomersubscriptions.yaml
 - azurestackhci.azure.hfl.dev_clusters.yaml
 - azurestackhci.azure.hfl.dev_clustersarcsettings.yaml
 - azurestackhci.azure.hfl.dev_clustersarcsettingsextensions.yaml
@@ -557,11 +560,13 @@ resources:
 - devcenter.azure.hfl.dev_devcentersattachednetworks.yaml
 - devcenter.azure.hfl.dev_devcenterscatalogs.yaml
 - devcenter.azure.hfl.dev_devcentersdevboxdefinitions.yaml
+- devcenter.azure.hfl.dev_devcentersenvironmenttypes.yaml
 - devcenter.azure.hfl.dev_devcentersgalleries.yaml
 - devcenter.azure.hfl.dev_devcentersprojectpolicies.yaml
 - devcenter.azure.hfl.dev_networkconnections.yaml
 - devcenter.azure.hfl.dev_projects.yaml
 - devcenter.azure.hfl.dev_projectscatalogs.yaml
+- devcenter.azure.hfl.dev_projectsenvironmenttypes.yaml
 - devcenter.azure.hfl.dev_projectspools.yaml
 - devcenter.azure.hfl.dev_projectspoolsschedules.yaml
 - devhub.azure.hfl.dev_workflows.yaml
@@ -912,6 +917,7 @@ resources:
 - marketplace.azure.hfl.dev_privatestores.yaml
 - marketplace.azure.hfl.dev_privatestorescollections.yaml
 - marketplace.azure.hfl.dev_privatestorescollectionsoffers.yaml
+- marketplaceordering.azure.hfl.dev_agreements.yaml
 - migrate.azure.hfl.dev_assessmentprojects.yaml
 - migrate.azure.hfl.dev_assessmentprojectsaksassessments.yaml
 - migrate.azure.hfl.dev_assessmentprojectsgroups.yaml
@@ -929,6 +935,8 @@ resources:
 - migrate.azure.hfl.dev_migrateprojects.yaml
 - migrate.azure.hfl.dev_migrateprojectsprivateendpointconnections.yaml
 - migrate.azure.hfl.dev_migrateprojectssolutions.yaml
+- migrate.azure.hfl.dev_movecollections.yaml
+- migrate.azure.hfl.dev_movecollectionsmoveresources.yaml
 - mission.azure.hfl.dev_approvals.yaml
 - mission.azure.hfl.dev_communities.yaml
 - mission.azure.hfl.dev_communitiescommunityendpoints.yaml
@@ -939,6 +947,8 @@ resources:
 - mission.azure.hfl.dev_virtualenclavesenclaveendpoints.yaml
 - mission.azure.hfl.dev_virtualenclavesworkloads.yaml
 - mongodb.azure.hfl.dev_organizations.yaml
+- monitor.azure.hfl.dev_accountsissues.yaml
+- monitor.azure.hfl.dev_accountsmetricscontainers.yaml
 - monitor.azure.hfl.dev_pipelinegroups.yaml
 - napster.azure.hfl.dev_organizations.yaml
 - netapp.azure.hfl.dev_netappaccounts.yaml
@@ -1131,6 +1141,9 @@ resources:
 - purview.azure.hfl.dev_accountskafkaconfigurations.yaml
 - purview.azure.hfl.dev_accountsprivateendpointconnections.yaml
 - qumulo.azure.hfl.dev_filesystems.yaml
+- quota.azure.hfl.dev_groupquotas.yaml
+- quota.azure.hfl.dev_groupquotaslocationsettings.yaml
+- quota.azure.hfl.dev_groupquotassubscriptions.yaml
 - recommendationsservice.azure.hfl.dev_accounts.yaml
 - recommendationsservice.azure.hfl.dev_accountsmodelings.yaml
 - recommendationsservice.azure.hfl.dev_accountsserviceendpoints.yaml
@@ -1299,6 +1312,7 @@ resources:
 - signalrservice.azure.hfl.dev_webpubsubreplicassharedprivatelinkresources.yaml
 - signalrservice.azure.hfl.dev_webpubsubs.yaml
 - signalrservice.azure.hfl.dev_webpubsubsharedprivatelinkresources.yaml
+- softwareplan.azure.hfl.dev_hybridusebenefits.yaml
 - solutions.azure.hfl.dev_applicationdefinitions.yaml
 - solutions.azure.hfl.dev_applications.yaml
 - solutions.azure.hfl.dev_jitrequests.yaml

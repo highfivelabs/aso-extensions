@@ -44,6 +44,9 @@
 | DevCentersDevBoxDefinition                                                | v20250201 |
 | DevCentersDevBoxDefinition_STATUS                                         | v20250201 |
 | DevCentersDevBoxDefinition_Spec                                           | v20250201 |
+| DevCentersEnvironmentType                                                 | v20250201 |
+| DevCentersEnvironmentType_STATUS                                          | v20250201 |
+| DevCentersEnvironmentType_Spec                                            | v20250201 |
 | DevCentersGallery                                                         | v20250201 |
 | DevCentersGallery_STATUS                                                  | v20250201 |
 | DevCentersGallery_Spec                                                    | v20250201 |
@@ -54,6 +57,11 @@
 | DomainJoinType_STATUS                                                     | v20250201 |
 | Encryption                                                                | v20250201 |
 | Encryption_STATUS                                                         | v20250201 |
+| EnvironmentRole_STATUS                                                    | v20250201 |
+| EnvironmentTypeEnableStatus                                               | v20250201 |
+| EnvironmentTypeEnableStatus_STATUS                                        | v20250201 |
+| EnvironmentTypeProperties                                                 | v20250201 |
+| EnvironmentTypeProperties_STATUS                                          | v20250201 |
 | GalleryProperties                                                         | v20250201 |
 | GalleryProperties_STATUS                                                  | v20250201 |
 | GitCatalog                                                                | v20250201 |
@@ -95,6 +103,9 @@
 | Project                                                                   | v20250201 |
 | ProjectCatalogSettings                                                    | v20250201 |
 | ProjectCatalogSettings_STATUS                                             | v20250201 |
+| ProjectEnvironmentTypeProperties                                          | v20250201 |
+| ProjectEnvironmentTypeProperties_CreatorRoleAssignment_STATUS             | v20250201 |
+| ProjectEnvironmentTypeProperties_STATUS                                   | v20250201 |
 | ProjectPolicyProperties                                                   | v20250201 |
 | ProjectPolicyProperties_STATUS                                            | v20250201 |
 | ProjectProperties                                                         | v20250201 |
@@ -104,6 +115,9 @@
 | ProjectsCatalog                                                           | v20250201 |
 | ProjectsCatalog_STATUS                                                    | v20250201 |
 | ProjectsCatalog_Spec                                                      | v20250201 |
+| ProjectsEnvironmentType                                                   | v20250201 |
+| ProjectsEnvironmentType_STATUS                                            | v20250201 |
+| ProjectsEnvironmentType_Spec                                              | v20250201 |
 | ProjectsPool                                                              | v20250201 |
 | ProjectsPool_STATUS                                                       | v20250201 |
 | ProjectsPool_Spec                                                         | v20250201 |
@@ -141,5 +155,6 @@
 | SystemData_STATUS                                                         | v20250201 |
 | UserAssignedIdentityDetails                                               | v20250201 |
 | UserAssignedIdentity_STATUS                                               | v20250201 |
+| UserRoleAssignment_STATUS                                                 | v20250201 |
 | VirtualNetworkType                                                        | v20250201 |
 | VirtualNetworkType_STATUS                                                 | v20250201 |

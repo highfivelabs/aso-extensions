@@ -35,3 +35,7 @@ MigrateProjectsPrivateEndpointConnectionExtension: Object (0 properties)
 
 MigrateProjectsSolutionExtension: Object (0 properties)
 
+MoveCollectionExtension: Object (0 properties)
+
+MoveCollectionsMoveResourceExtension: Object (0 properties)
+

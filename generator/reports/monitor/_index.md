@@ -8,7 +8,9 @@ no_list: true
 
 ### Released
 
-| Resource      | ARM Version | CRD Version | Supported From | Sample |
-|---------------|-------------|-------------|----------------|--------|
-| PipelineGroup | 2026-04-01  | v20260401   | v0.1.0         | -      |
+| Resource                 | ARM Version | CRD Version | Supported From | Sample |
+|--------------------------|-------------|-------------|----------------|--------|
+| AccountsIssue            | 2025-10-03  | v20251003   | v0.1.0         | -      |
+| AccountsMetricsContainer | 2025-10-03  | v20251003   | v0.1.0         | -      |
+| PipelineGroup            | 2026-04-01  | v20260401   | v0.1.0         | -      |
 

@@ -355,6 +355,52 @@ DevCentersDevBoxDefinition_Spec: Object (4 properties)
 │           └── "Standard"
 └── Tags: map[string]string
 
+DevCentersEnvironmentType_STATUS: Object (6 properties)
+├── Id: *string
+├── Name: *string
+├── Properties: *Object (2 properties)
+│   ├── DisplayName: *string
+│   └── ProvisioningState: *Enum (16 values)
+│       ├── "Accepted"
+│       ├── "Canceled"
+│       ├── "Created"
+│       ├── "Creating"
+│       ├── "Deleted"
+│       ├── "Deleting"
+│       ├── "Failed"
+│       ├── "MovingResources"
+│       ├── "NotSpecified"
+│       ├── "RolloutInProgress"
+│       ├── "Running"
+│       ├── "StorageProvisioningFailed"
+│       ├── "Succeeded"
+│       ├── "TransientFailure"
+│       ├── "Updated"
+│       └── "Updating"
+├── SystemData: *Object (6 properties)
+│   ├── CreatedAt: *string
+│   ├── CreatedBy: *string
+│   ├── CreatedByType: *Enum (4 values)
+│   │   ├── "Application"
+│   │   ├── "Key"
+│   │   ├── "ManagedIdentity"
+│   │   └── "User"
+│   ├── LastModifiedAt: *string
+│   ├── LastModifiedBy: *string
+│   └── LastModifiedByType: *Enum (4 values)
+│       ├── "Application"
+│       ├── "Key"
+│       ├── "ManagedIdentity"
+│       └── "User"
+├── Tags: map[string]string
+└── Type: *string
+
+DevCentersEnvironmentType_Spec: Object (3 properties)
+├── Name: string
+├── Properties: *Object (1 property)
+│   └── DisplayName: *string
+└── Tags: map[string]string
+
 DevCentersGallery_STATUS: Object (5 properties)
 ├── Id: *string
 ├── Name: *string
@@ -706,6 +752,89 @@ ProjectsCatalog_Spec: Object (2 properties)
     │   ├── "Manual"
     │   └── "Scheduled"
     └── Tags: map[string]string
+
+ProjectsEnvironmentType_STATUS: Object (8 properties)
+├── Id: *string
+├── Identity: *Object (4 properties)
+│   ├── PrincipalId: *string
+│   ├── TenantId: *string
+│   ├── Type: *Enum (4 values)
+│   │   ├── "None"
+│   │   ├── "SystemAssigned"
+│   │   ├── "SystemAssigned, UserAssigned"
+│   │   └── "UserAssigned"
+│   └── UserAssignedIdentities: map[string]Object (2 properties)
+│       ├── ClientId: *string
+│       └── PrincipalId: *string
+├── Location: *string
+├── Name: *string
+├── Properties: *Object (7 properties)
+│   ├── CreatorRoleAssignment: *Object (1 property)
+│   │   └── Roles: map[string]Object (2 properties)
+│   │       ├── Description: *string
+│   │       └── RoleName: *string
+│   ├── DeploymentTargetId: *string
+│   ├── DisplayName: *string
+│   ├── EnvironmentCount: *int
+│   ├── ProvisioningState: *Enum (16 values)
+│   │   ├── "Accepted"
+│   │   ├── "Canceled"
+│   │   ├── "Created"
+│   │   ├── "Creating"
+│   │   ├── "Deleted"
+│   │   ├── "Deleting"
+│   │   ├── "Failed"
+│   │   ├── "MovingResources"
+│   │   ├── "NotSpecified"
+│   │   ├── "RolloutInProgress"
+│   │   ├── "Running"
+│   │   ├── "StorageProvisioningFailed"
+│   │   ├── "Succeeded"
+│   │   ├── "TransientFailure"
+│   │   ├── "Updated"
+│   │   └── "Updating"
+│   ├── Status: *Enum (2 values)
+│   │   ├── "Disabled"
+│   │   └── "Enabled"
+│   └── UserRoleAssignments: map[string]Object (1 property)
+│       └── Roles: map[string]Object (2 properties)
+│           ├── Description: *string
+│           └── RoleName: *string
+├── SystemData: *Object (6 properties)
+│   ├── CreatedAt: *string
+│   ├── CreatedBy: *string
+│   ├── CreatedByType: *Enum (4 values)
+│   │   ├── "Application"
+│   │   ├── "Key"
+│   │   ├── "ManagedIdentity"
+│   │   └── "User"
+│   ├── LastModifiedAt: *string
+│   ├── LastModifiedBy: *string
+│   └── LastModifiedByType: *Enum (4 values)
+│       ├── "Application"
+│       ├── "Key"
+│       ├── "ManagedIdentity"
+│       └── "User"
+├── Tags: map[string]string
+└── Type: *string
+
+ProjectsEnvironmentType_Spec: Object (5 properties)
+├── Identity: *Object (2 properties)
+│   ├── Type: *Enum (4 values)
+│   │   ├── "None"
+│   │   ├── "SystemAssigned"
+│   │   ├── "SystemAssigned, UserAssigned"
+│   │   └── "UserAssigned"
+│   └── UserAssignedIdentities: map[string]Object (0 properties)
+├── Location: *string
+├── Name: string
+├── Properties: *Object (3 properties)
+│   ├── DeploymentTargetId: *string
+│   ├── DisplayName: *string
+│   └── Status: *Enum (2 values)
+│       ├── "Disabled"
+│       └── "Enabled"
+└── Tags: map[string]string
 
 ProjectsPool_STATUS: Object (7 properties)
 ├── Id: *string

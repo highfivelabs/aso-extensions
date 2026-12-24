@@ -205,12 +205,12 @@ Generated: every resource of the two categories, by the order of the services in
 
 | Category | Services | Resources | Attributes | Official | Ours beyond | Uncovered |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| platform-foundation | 18 | 246 | 3,147 | 47.3% | 43.5% | 9.2% |
+| platform-foundation | 18 | 246 | 3,147 | 47.3% | 43.9% | 8.8% |
 | security-adjacent | 7 | 93 | 999 | 9.0% | 83.8% | 7.2% |
 | application | 35 | 823 | 9,670 | 38.3% | 42.7% | 18.9% |
-| other | 230 | 1,262 | 18,773 | 0.6% | 45.6% | 53.8% |
+| other | 230 | 1,262 | 18,773 | 0.6% | 46.1% | 53.3% |
 
-### platform-foundation: 246 resources (18 with no kind, 81 partly covered, 147 covered)
+### platform-foundation: 246 resources (16 with no kind, 81 partly covered, 149 covered)
 
 | # | Resource | Status | ASO | Ours | Attributes: official / ours / uncovered | Scope | Route | Size | AVMs |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- | ---: |
@@ -423,11 +423,11 @@ Generated: every resource of the two categories, by the order of the services in
 | 207 | `Microsoft.OperationsManagement/solutions` | covered |  | `operationsmanagement/Solution` | 0 / 9 / 0 | resourceGroup | - | - | 1 |
 | 208 | `Microsoft.OperationsManagement/ManagementAssociations` | covered |  | `operationsmanagement/ManagementAssociation` | 0 / 2 / 0 | extension | - | - | 0 |
 | 209 | `Microsoft.OperationsManagement/ManagementConfigurations` | covered |  | `operationsmanagement/ManagementConfiguration` | 0 / 6 / 0 | resourceGroup | - | - | 0 |
-| 210 | `Microsoft.Monitor/accounts/metricsContainers` | no kind |  |  | 0 / 0 / 1 | resourceGroup | generator | S (1) | 0 |
-| 211 | `Microsoft.Monitor/observabilityAgents` | no kind |  |  | 0 / 0 / 9 | resourceGroup | generator | S (9) | 0 |
-| 212 | `Microsoft.Monitor/accounts/issues` | no kind |  |  | 0 / 0 / 12 | resourceGroup | generator | S (12) | 0 |
-| 213 | `Microsoft.Monitor/slis` | no kind |  |  | 0 / 0 / 58 | extension | generator, arbitrary owner (as ASO's DiagnosticSetting) | M (58) | 0 |
-| 214 | `Microsoft.Monitor/accounts` | partial, 3 of 6 missing | `monitor/Account` |  | 3 / 0 / 3 | resourceGroup | extend: ASO's API version is older than the spec's | S (3) | 0 |
+| 210 | `Microsoft.Monitor/observabilityAgents` | no kind |  |  | 0 / 0 / 9 | resourceGroup | generator | S (9) | 0 |
+| 211 | `Microsoft.Monitor/slis` | no kind |  |  | 0 / 0 / 58 | extension | generator, arbitrary owner (as ASO's DiagnosticSetting) | M (58) | 0 |
+| 212 | `Microsoft.Monitor/accounts` | partial, 3 of 6 missing | `monitor/Account` |  | 3 / 0 / 3 | resourceGroup | extend: ASO's API version is older than the spec's | S (3) | 0 |
+| 213 | `Microsoft.Monitor/accounts/metricsContainers` | covered |  | `monitor/AccountsMetricsContainer` | 0 / 1 / 0 | resourceGroup | - | - | 0 |
+| 214 | `Microsoft.Monitor/accounts/issues` | covered |  | `monitor/AccountsIssue` | 0 / 12 / 0 | resourceGroup | - | - | 0 |
 | 215 | `Microsoft.Monitor/pipelineGroups` | covered |  | `monitor/PipelineGroup` | 0 / 52 / 0 | resourceGroup | - | - | 0 |
 | 216 | `Microsoft.ContainerService/managedClusters/agentPools` | partial, 3 of 126 missing | `containerservice/ManagedClustersAgentPool` |  | 123 / 0 / 3 | resourceGroup | extend: ASO's API version is older than the spec's | S (3) | 1 |
 | 217 | `Microsoft.ContainerService/managedClusters` | partial, 21 of 330 missing | `containerservice/ManagedCluster` |  | 309 / 0 / 21 | resourceGroup | extend: ASO's API version is older than the spec's | S (21) | 1 |
@@ -602,5 +602,5 @@ built or not and why: `docs/plan.md` f90 and f91 (2026-11-28).
 | 24 | `Microsoft.StreamAnalytics/streamingjobs/outputs` | 3 | `azurerm_stream_analytics_output_powerbi` | 0 | true | 1 |
 | 25 | `Microsoft.StreamAnalytics/streamingjobs/outputs` | 3 | `azurerm_stream_analytics_output_servicebus_queue` | 0 | true | 1 |
 
-33 in all: [`upjet-gaps.csv`](upjet-gaps.csv).
+32 in all: [`upjet-gaps.csv`](upjet-gaps.csv).
 <!-- upjet-gaps:end -->

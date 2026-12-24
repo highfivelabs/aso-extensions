@@ -257,6 +257,37 @@ DevCentersDevBoxDefinition: Resource
     ├── Type: *string
     └── ValidationStatus: *string
 
+DevCentersEnvironmentType: Resource
+├── Owner: devcenter/v20250201.DevCenter
+├── Spec: Object (7 properties)
+│   ├── AzureName: string
+│   ├── DisplayName: *string
+│   ├── OperatorSpec: *Object (3 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── OriginalVersion: string
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── PropertyBag: genruntime.PropertyBag
+│   └── Tags: map[string]string
+└── Status: Object (9 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── DisplayName: *string
+    ├── Id: *string
+    ├── Name: *string
+    ├── PropertyBag: genruntime.PropertyBag
+    ├── ProvisioningState: *string
+    ├── SystemData: *Object (7 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *string
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   ├── LastModifiedByType: *string
+    │   └── PropertyBag: genruntime.PropertyBag
+    ├── Tags: map[string]string
+    └── Type: *string
+
 DevCentersGallery: Resource
 ├── Owner: devcenter/v20250201.DevCenter
 ├── Spec: Object (6 properties)
@@ -500,6 +531,71 @@ ProjectsCatalog: Resource
     │   └── PropertyBag: genruntime.PropertyBag
     ├── Tags: map[string]string
     └── Type: *string
+
+ProjectsEnvironmentType: Resource
+├── Owner: devcenter/v20250201.Project
+├── Spec: Object (11 properties)
+│   ├── AzureName: string
+│   ├── DeploymentTargetReference: *genruntime.ResourceReference
+│   ├── DisplayName: *string
+│   ├── Identity: *Object (3 properties)
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   ├── Type: *string
+│   │   └── UserAssignedIdentities: Object (2 properties)[]
+│   │       ├── PropertyBag: genruntime.PropertyBag
+│   │       └── Reference: genruntime.ResourceReference
+│   ├── Location: *string
+│   ├── OperatorSpec: *Object (3 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── OriginalVersion: string
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── PropertyBag: genruntime.PropertyBag
+│   ├── Status: *string
+│   └── Tags: map[string]string
+└── Status: Object (16 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── CreatorRoleAssignment: *Object (2 properties)
+    │   ├── PropertyBag: genruntime.PropertyBag
+    │   └── Roles: map[string]Object (3 properties)
+    │       ├── Description: *string
+    │       ├── PropertyBag: genruntime.PropertyBag
+    │       └── RoleName: *string
+    ├── DeploymentTargetId: *string
+    ├── DisplayName: *string
+    ├── EnvironmentCount: *int
+    ├── Id: *string
+    ├── Identity: *Object (5 properties)
+    │   ├── PrincipalId: *string
+    │   ├── PropertyBag: genruntime.PropertyBag
+    │   ├── TenantId: *string
+    │   ├── Type: *string
+    │   └── UserAssignedIdentities: map[string]Object (3 properties)
+    │       ├── ClientId: *string
+    │       ├── PrincipalId: *string
+    │       └── PropertyBag: genruntime.PropertyBag
+    ├── Location: *string
+    ├── Name: *string
+    ├── PropertyBag: genruntime.PropertyBag
+    ├── ProvisioningState: *string
+    ├── Status: *string
+    ├── SystemData: *Object (7 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *string
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   ├── LastModifiedByType: *string
+    │   └── PropertyBag: genruntime.PropertyBag
+    ├── Tags: map[string]string
+    ├── Type: *string
+    └── UserRoleAssignments: map[string]Object (2 properties)
+        ├── PropertyBag: genruntime.PropertyBag
+        └── Roles: map[string]Object (3 properties)
+            ├── Description: *string
+            ├── PropertyBag: genruntime.PropertyBag
+            └── RoleName: *string
 
 ProjectsPool: Resource
 ├── Owner: devcenter/v20250201.Project

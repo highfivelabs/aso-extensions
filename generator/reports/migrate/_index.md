@@ -27,4 +27,6 @@ no_list: true
 | MigrateProject                              | 2023-01-01  | v20230101   | v0.1.0         | -      |
 | MigrateProjectsPrivateEndpointConnection    | 2023-01-01  | v20230101   | v0.1.0         | -      |
 | MigrateProjectsSolution                     | 2023-01-01  | v20230101   | v0.1.0         | -      |
+| MoveCollection                              | 2023-08-01  | v20230801   | v0.1.0         | -      |
+| MoveCollectionsMoveResource                 | 2023-08-01  | v20230801   | v0.1.0         | -      |
 
