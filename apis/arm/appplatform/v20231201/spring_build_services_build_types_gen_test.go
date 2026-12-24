@@ -1196,119 +1196,16 @@ func SpringBuildServicesBuild_SpecGenerator() *rapid.Generator[SpringBuildServic
 	azureName := rapid.String()
 	operatorSpec := rapid.Ptr(SpringBuildServicesBuildOperatorSpecGenerator(), true)
 	properties := rapid.Ptr(BuildPropertiesGenerator(), true)
-	systemData := rapid.Ptr(SystemDataGenerator(), true)
 
 	springBuildServicesBuild_SpecGenerator = rapid.Custom(func(t *rapid.T) SpringBuildServicesBuild_Spec {
 		var result SpringBuildServicesBuild_Spec
 		result.AzureName = azureName.Draw(t, "AzureName")
 		result.OperatorSpec = operatorSpec.Draw(t, "OperatorSpec")
 		result.Properties = properties.Draw(t, "Properties")
-		result.SystemData = systemData.Draw(t, "SystemData")
 		return result
 	})
 
 	return springBuildServicesBuild_SpecGenerator
-}
-
-// Test_SystemData_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of SystemData can be assigned to storage and back losslessly
-func Test_SystemData_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
-	t.Parallel()
-
-	if testing.Short() {
-		return
-	}
-
-	rapid.Check(t, func(t *rapid.T) {
-		subject := SystemDataGenerator().Draw(t, "subject")
-		// Copy subject to make sure assignment doesn't modify it
-		copied := subject.DeepCopy()
-
-		// Use AssignPropertiesTo() for the first stage of conversion
-		var other storage.SystemData
-		err := copied.AssignProperties_To_SystemData(&other)
-		if err != nil {
-			t.Fatal("AssignPropertiesTo: " + err.Error())
-		}
-
-		// Use AssignPropertiesFrom() to convert back to our original type
-		var actual SystemData
-		err = actual.AssignProperties_From_SystemData(&other)
-		if err != nil {
-			t.Fatal("AssignPropertiesFrom: " + err.Error())
-		}
-
-		// Check for a match
-		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-		if !match {
-			actualFmt := pretty.Sprint(actual)
-			subjectFmt := pretty.Sprint(subject)
-			result := diff.Diff(subjectFmt, actualFmt)
-			t.Error(result)
-		}
-	})
-}
-
-func Test_SystemData_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
-	t.Parallel()
-
-	if testing.Short() {
-		return
-	}
-
-	rapid.Check(t, RunJSONSerializationTestForSystemData)
-}
-
-// RunJSONSerializationTestForSystemData runs a test to see if a specific instance of SystemData round trips to JSON and back losslessly
-func RunJSONSerializationTestForSystemData(t *rapid.T) {
-	subject := SystemDataGenerator().Draw(t, "subject")
-	// Serialize to JSON
-	bin, err := json.Marshal(subject)
-	if err != nil {
-		t.Fatal(err)
-	}
-
-	// Deserialize back into memory
-	var actual SystemData
-	err = json.Unmarshal(bin, &actual)
-	if err != nil {
-		t.Fatal(err)
-	}
-
-	// Check for outcome
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		t.Error(result)
-	}
-}
-
-// Generator of SystemData instances for property testing - lazily instantiated by SystemDataGenerator()
-var systemDataGenerator *rapid.Generator[SystemData]
-
-// SystemDataGenerator returns a generator of SystemData instances for property testing.
-func SystemDataGenerator() *rapid.Generator[SystemData] {
-	if systemDataGenerator != nil {
-		return systemDataGenerator
-	}
-
-	ptrString := rapid.Ptr(rapid.String(), true)
-	createdByType := rapid.Ptr(rapid.SampledFrom([]SystemData_CreatedByType{SystemData_CreatedByType_Application, SystemData_CreatedByType_Key, SystemData_CreatedByType_ManagedIdentity, SystemData_CreatedByType_User}), true)
-	lastModifiedByType := rapid.Ptr(rapid.SampledFrom([]SystemData_LastModifiedByType{SystemData_LastModifiedByType_Application, SystemData_LastModifiedByType_Key, SystemData_LastModifiedByType_ManagedIdentity, SystemData_LastModifiedByType_User}), true)
-
-	systemDataGenerator = rapid.Custom(func(t *rapid.T) SystemData {
-		var result SystemData
-		result.CreatedAt = ptrString.Draw(t, "CreatedAt")
-		result.CreatedBy = ptrString.Draw(t, "CreatedBy")
-		result.CreatedByType = createdByType.Draw(t, "CreatedByType")
-		result.LastModifiedAt = ptrString.Draw(t, "LastModifiedAt")
-		result.LastModifiedBy = ptrString.Draw(t, "LastModifiedBy")
-		result.LastModifiedByType = lastModifiedByType.Draw(t, "LastModifiedByType")
-		return result
-	})
-
-	return systemDataGenerator
 }
 
 // Test_TriggeredBuildResult_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of TriggeredBuildResult_STATUS can be assigned to storage and back losslessly

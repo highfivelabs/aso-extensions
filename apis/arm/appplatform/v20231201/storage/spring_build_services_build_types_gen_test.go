@@ -700,7 +700,6 @@ func SpringBuildServicesBuild_SpecGenerator() *rapid.Generator[SpringBuildServic
 	genString := rapid.String()
 	operatorSpec := rapid.Ptr(SpringBuildServicesBuildOperatorSpecGenerator(), true)
 	properties := rapid.Ptr(BuildPropertiesGenerator(), true)
-	systemData := rapid.Ptr(SystemDataGenerator(), true)
 
 	springBuildServicesBuild_SpecGenerator = rapid.Custom(func(t *rapid.T) SpringBuildServicesBuild_Spec {
 		var result SpringBuildServicesBuild_Spec
@@ -708,72 +707,10 @@ func SpringBuildServicesBuild_SpecGenerator() *rapid.Generator[SpringBuildServic
 		result.OperatorSpec = operatorSpec.Draw(t, "OperatorSpec")
 		result.OriginalVersion = genString.Draw(t, "OriginalVersion")
 		result.Properties = properties.Draw(t, "Properties")
-		result.SystemData = systemData.Draw(t, "SystemData")
 		return result
 	})
 
 	return springBuildServicesBuild_SpecGenerator
-}
-
-func Test_SystemData_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
-	t.Parallel()
-
-	if testing.Short() {
-		return
-	}
-
-	rapid.Check(t, RunJSONSerializationTestForSystemData)
-}
-
-// RunJSONSerializationTestForSystemData runs a test to see if a specific instance of SystemData round trips to JSON and back losslessly
-func RunJSONSerializationTestForSystemData(t *rapid.T) {
-	subject := SystemDataGenerator().Draw(t, "subject")
-	// Serialize to JSON
-	bin, err := json.Marshal(subject)
-	if err != nil {
-		t.Fatal(err)
-	}
-
-	// Deserialize back into memory
-	var actual SystemData
-	err = json.Unmarshal(bin, &actual)
-	if err != nil {
-		t.Fatal(err)
-	}
-
-	// Check for outcome
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		t.Error(result)
-	}
-}
-
-// Generator of SystemData instances for property testing - lazily instantiated by SystemDataGenerator()
-var systemDataGenerator *rapid.Generator[SystemData]
-
-// SystemDataGenerator returns a generator of SystemData instances for property testing.
-func SystemDataGenerator() *rapid.Generator[SystemData] {
-	if systemDataGenerator != nil {
-		return systemDataGenerator
-	}
-
-	ptrString := rapid.Ptr(rapid.String(), true)
-
-	systemDataGenerator = rapid.Custom(func(t *rapid.T) SystemData {
-		var result SystemData
-		result.CreatedAt = ptrString.Draw(t, "CreatedAt")
-		result.CreatedBy = ptrString.Draw(t, "CreatedBy")
-		result.CreatedByType = ptrString.Draw(t, "CreatedByType")
-		result.LastModifiedAt = ptrString.Draw(t, "LastModifiedAt")
-		result.LastModifiedBy = ptrString.Draw(t, "LastModifiedBy")
-		result.LastModifiedByType = ptrString.Draw(t, "LastModifiedByType")
-		return result
-	})
-
-	return systemDataGenerator
 }
 
 func Test_TriggeredBuildResult_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {

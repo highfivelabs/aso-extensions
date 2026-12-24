@@ -367,10 +367,7 @@
 | StorageAccount_StorageType_STATUS                           | v20231201 |
 | StorageProperties                                           | v20231201 |
 | StorageProperties_STATUS                                    | v20231201 |
-| SystemData                                                  | v20231201 |
-| SystemData_CreatedByType                                    | v20231201 |
 | SystemData_CreatedByType_STATUS                             | v20231201 |
-| SystemData_LastModifiedByType                               | v20231201 |
 | SystemData_LastModifiedByType_STATUS                        | v20231201 |
 | SystemData_STATUS                                           | v20231201 |
 | TCPSocketAction                                             | v20231201 |

@@ -1046,7 +1046,7 @@ SpringBuildServicesAgentPool: Resource
 
 SpringBuildServicesBuild: Resource
 ├── Owner: appplatform/v20231201.SpringBuildService
-├── Spec: Object (7 properties)
+├── Spec: Object (6 properties)
 │   ├── AzureName: string
 │   ├── OperatorSpec: *Object (3 properties)
 │   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
@@ -1071,15 +1071,7 @@ SpringBuildServicesBuild: Resource
 │   │       ├── Cpu: *string
 │   │       ├── Memory: *string
 │   │       └── PropertyBag: genruntime.PropertyBag
-│   ├── PropertyBag: genruntime.PropertyBag
-│   └── SystemData: *Object (7 properties)
-│       ├── CreatedAt: *string
-│       ├── CreatedBy: *string
-│       ├── CreatedByType: *string
-│       ├── LastModifiedAt: *string
-│       ├── LastModifiedBy: *string
-│       ├── LastModifiedByType: *string
-│       └── PropertyBag: genruntime.PropertyBag
+│   └── PropertyBag: genruntime.PropertyBag
 └── Status: Object (7 properties)
     ├── Conditions: conditions.Condition[]
     ├── Id: *string

@@ -944,35 +944,20 @@ SpringBuildServicesBuild_STATUS: Object (5 properties)
 │       └── "User"
 └── Type: *string
 
-SpringBuildServicesBuild_Spec: Object (3 properties)
+SpringBuildServicesBuild_Spec: Object (2 properties)
 ├── Name: string
-├── Properties: *Object (7 properties)
-│   ├── AgentPool: *string
-│   ├── Apms: Object (1 property)[]
-│   │   └── ResourceId: *string
-│   ├── Builder: *string
-│   ├── Certificates: Object (1 property)[]
-│   │   └── ResourceId: *string
-│   ├── Env: map[string]string
-│   ├── RelativePath: *string
-│   └── ResourceRequests: *Object (2 properties)
-│       ├── Cpu: *string
-│       └── Memory: *string
-└── SystemData: *Object (6 properties)
-    ├── CreatedAt: *string
-    ├── CreatedBy: *string
-    ├── CreatedByType: *Enum (4 values)
-    │   ├── "Application"
-    │   ├── "Key"
-    │   ├── "ManagedIdentity"
-    │   └── "User"
-    ├── LastModifiedAt: *string
-    ├── LastModifiedBy: *string
-    └── LastModifiedByType: *Enum (4 values)
-        ├── "Application"
-        ├── "Key"
-        ├── "ManagedIdentity"
-        └── "User"
+└── Properties: *Object (7 properties)
+    ├── AgentPool: *string
+    ├── Apms: Object (1 property)[]
+    │   └── ResourceId: *string
+    ├── Builder: *string
+    ├── Certificates: Object (1 property)[]
+    │   └── ResourceId: *string
+    ├── Env: map[string]string
+    ├── RelativePath: *string
+    └── ResourceRequests: *Object (2 properties)
+        ├── Cpu: *string
+        └── Memory: *string
 
 SpringBuildServicesBuilder_STATUS: Object (5 properties)
 ├── Id: *string
