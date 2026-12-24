@@ -205,12 +205,12 @@ Generated: every resource of the two categories, by the order of the services in
 
 | Category | Services | Resources | Attributes | Official | Ours beyond | Uncovered |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| platform-foundation | 18 | 246 | 3,147 | 47.3% | 43.9% | 8.8% |
+| platform-foundation | 18 | 246 | 3,147 | 47.3% | 44.4% | 8.3% |
 | security-adjacent | 7 | 93 | 999 | 9.0% | 83.8% | 7.2% |
-| application | 35 | 823 | 9,670 | 38.3% | 42.7% | 18.9% |
-| other | 230 | 1,262 | 18,773 | 0.6% | 46.1% | 53.3% |
+| application | 35 | 823 | 9,670 | 38.3% | 42.9% | 18.8% |
+| other | 230 | 1,262 | 18,773 | 0.6% | 46.4% | 52.9% |
 
-### platform-foundation: 246 resources (16 with no kind, 81 partly covered, 149 covered)
+### platform-foundation: 246 resources (15 with no kind, 82 partly covered, 149 covered)
 
 | # | Resource | Status | ASO | Ours | Attributes: official / ours / uncovered | Scope | Route | Size | AVMs |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- | ---: |
@@ -459,7 +459,7 @@ Generated: every resource of the two categories, by the order of the services in
 | 243 | `Microsoft.ContainerRegistry/registries/tokens` | covered |  | `containerregistry/RegistriesToken` | 0 / 9 / 0 | resourceGroup | - | - | 1 |
 | 244 | `Microsoft.ContainerRegistry/registries` | covered | `containerregistry/Registry` |  | 26 / 0 / 0 | resourceGroup | - | - | 1 |
 | 245 | `Microsoft.ContainerRegistry/registries/privateEndpointConnections` | covered |  | `containerregistry/RegistriesPrivateEndpointConnection` | 0 / 4 / 0 | resourceGroup | - | - | 0 |
-| 246 | `Microsoft.Billing/billingAccounts/billingSubscriptionAliases` | no kind |  |  | 0 / 0 / 17 | tenant | generator, tenant or subscription owner (as ASO's Alias) | S (17) | 0 |
+| 246 | `Microsoft.Billing/billingAccounts/billingSubscriptionAliases` | partial, 1 of 17 missing |  | `billing/BillingAccountsBillingSubscriptionAlias` | 0 / 16 / 1 | tenant | extend: newer API version or property config | S (1) | 0 |
 
 ### security-adjacent: 93 resources (0 with no kind, 29 partly covered, 64 covered)
 
@@ -589,18 +589,18 @@ built or not and why: `docs/plan.md` f90 and f91 (2026-11-28).
 | 11 | `Microsoft.StreamAnalytics/streamingjobs/functions` | 3 | `azurerm_stream_analytics_function_javascript_uda` | 0 | true | 2 |
 | 12 | `Microsoft.CustomProviders/resourceProviders` | 3 | `azurerm_custom_provider` | 0 | true | 1 |
 | 13 | `Microsoft.HealthcareApis/services` | 3 | `azurerm_healthcare_service` | 0 | true | 1 |
-| 14 | `Microsoft.Search/searchServices/sharedPrivateLinkResources` | 3 | `azurerm_search_shared_private_link_service` | 0 | true | 1 |
-| 15 | `Microsoft.StreamAnalytics/streamingjobs/inputs` | 3 | `azurerm_stream_analytics_reference_input_blob` | 0 | true | 1 |
-| 16 | `Microsoft.StreamAnalytics/streamingjobs/inputs` | 3 | `azurerm_stream_analytics_reference_input_mssql` | 0 | true | 1 |
-| 17 | `Microsoft.StreamAnalytics/streamingjobs/inputs` | 3 | `azurerm_stream_analytics_stream_input_blob` | 0 | true | 1 |
-| 18 | `Microsoft.StreamAnalytics/streamingjobs/inputs` | 3 | `azurerm_stream_analytics_stream_input_eventhub` | 0 | true | 1 |
-| 19 | `Microsoft.StreamAnalytics/streamingjobs/inputs` | 3 | `azurerm_stream_analytics_stream_input_iothub` | 0 | true | 1 |
-| 20 | `Microsoft.StreamAnalytics/streamingjobs/outputs` | 3 | `azurerm_stream_analytics_output_blob` | 0 | true | 1 |
-| 21 | `Microsoft.StreamAnalytics/streamingjobs/outputs` | 3 | `azurerm_stream_analytics_output_eventhub` | 0 | true | 1 |
-| 22 | `Microsoft.StreamAnalytics/streamingjobs/outputs` | 3 | `azurerm_stream_analytics_output_function` | 0 | true | 1 |
-| 23 | `Microsoft.StreamAnalytics/streamingjobs/outputs` | 3 | `azurerm_stream_analytics_output_mssql` | 0 | true | 1 |
-| 24 | `Microsoft.StreamAnalytics/streamingjobs/outputs` | 3 | `azurerm_stream_analytics_output_powerbi` | 0 | true | 1 |
-| 25 | `Microsoft.StreamAnalytics/streamingjobs/outputs` | 3 | `azurerm_stream_analytics_output_servicebus_queue` | 0 | true | 1 |
+| 14 | `Microsoft.StreamAnalytics/streamingjobs/inputs` | 3 | `azurerm_stream_analytics_reference_input_blob` | 0 | true | 1 |
+| 15 | `Microsoft.StreamAnalytics/streamingjobs/inputs` | 3 | `azurerm_stream_analytics_reference_input_mssql` | 0 | true | 1 |
+| 16 | `Microsoft.StreamAnalytics/streamingjobs/inputs` | 3 | `azurerm_stream_analytics_stream_input_blob` | 0 | true | 1 |
+| 17 | `Microsoft.StreamAnalytics/streamingjobs/inputs` | 3 | `azurerm_stream_analytics_stream_input_eventhub` | 0 | true | 1 |
+| 18 | `Microsoft.StreamAnalytics/streamingjobs/inputs` | 3 | `azurerm_stream_analytics_stream_input_iothub` | 0 | true | 1 |
+| 19 | `Microsoft.StreamAnalytics/streamingjobs/outputs` | 3 | `azurerm_stream_analytics_output_blob` | 0 | true | 1 |
+| 20 | `Microsoft.StreamAnalytics/streamingjobs/outputs` | 3 | `azurerm_stream_analytics_output_eventhub` | 0 | true | 1 |
+| 21 | `Microsoft.StreamAnalytics/streamingjobs/outputs` | 3 | `azurerm_stream_analytics_output_function` | 0 | true | 1 |
+| 22 | `Microsoft.StreamAnalytics/streamingjobs/outputs` | 3 | `azurerm_stream_analytics_output_mssql` | 0 | true | 1 |
+| 23 | `Microsoft.StreamAnalytics/streamingjobs/outputs` | 3 | `azurerm_stream_analytics_output_powerbi` | 0 | true | 1 |
+| 24 | `Microsoft.StreamAnalytics/streamingjobs/outputs` | 3 | `azurerm_stream_analytics_output_servicebus_queue` | 0 | true | 1 |
+| 25 | `Microsoft.StreamAnalytics/streamingjobs/outputs` | 3 | `azurerm_stream_analytics_output_servicebus_topic` | 0 | true | 1 |
 
-32 in all: [`upjet-gaps.csv`](upjet-gaps.csv).
+31 in all: [`upjet-gaps.csv`](upjet-gaps.csv).
 <!-- upjet-gaps:end -->

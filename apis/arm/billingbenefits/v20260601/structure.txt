@@ -1640,3 +1640,265 @@ Macc: Resource
     ├── Tags: map[string]string
     └── Type: *string
 
+ReservationOrderAlias: Resource
+├── Spec: Object (17 properties)
+│   ├── AppliedScopeProperties: *Object (6 properties)
+│   │   ├── BenefitFilter: *string
+│   │   ├── DisplayName: *string
+│   │   ├── ManagementGroupReference: *genruntime.ResourceReference
+│   │   ├── ResourceGroupReference: *genruntime.ResourceReference
+│   │   ├── SubscriptionReference: *genruntime.ResourceReference
+│   │   └── TenantId: *string
+│   ├── AppliedScopeType: *Enum (3 values)
+│   │   ├── "ManagementGroup"
+│   │   ├── "Shared"
+│   │   └── "Single"
+│   ├── AzureName: Validated<string> (1 rule)
+│   │   └── Rule 0: Pattern: "^[a-zA-Z0-9_\\-\\.]+$"
+│   ├── BenefitStartTime: *string
+│   ├── BillingPlan: *Enum (1 value)
+│   │   └── "P1M"
+│   ├── BillingScopeReference: *genruntime.ResourceReference
+│   ├── DisplayName: *string
+│   ├── Location: *string
+│   ├── OperatorSpec: *Object (2 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── Quantity: Validated<*int> (1 rule)
+│   │   └── Rule 0: Minimum: 1
+│   ├── Renew: *bool
+│   ├── RenewAction: *Enum (2 values)
+│   │   ├── "CreateNew"
+│   │   └── "RenewExisting"
+│   ├── ReservedResourceProperties: *Object (1 property)
+│   │   └── InstanceFlexibility: *Enum (2 values)
+│   │       ├── "Off"
+│   │       └── "On"
+│   ├── ReservedResourceType: *Enum (26 values)
+│   │   ├── "AVS"
+│   │   ├── "AppService"
+│   │   ├── "AzureDataExplorer"
+│   │   ├── "AzureFiles"
+│   │   ├── "BlockBlob"
+│   │   ├── "CosmosDb"
+│   │   ├── "DataFactory"
+│   │   ├── "Databricks"
+│   │   ├── "DedicatedHost"
+│   │   ├── "ManagedDisk"
+│   │   ├── "MariaDb"
+│   │   ├── "MySql"
+│   │   ├── "NetAppStorage"
+│   │   ├── "PostgreSql"
+│   │   ├── "RedHat"
+│   │   ├── "RedHatOsa"
+│   │   ├── "RedisCache"
+│   │   ├── "SapHana"
+│   │   ├── "SqlAzureHybridBenefit"
+│   │   ├── "SqlDataWarehouse"
+│   │   ├── "SqlDatabases"
+│   │   ├── "SqlEdge"
+│   │   ├── "SuseLinux"
+│   │   ├── "VMwareCloudSimple"
+│   │   ├── "VirtualMachineSoftware"
+│   │   └── "VirtualMachines"
+│   ├── ReviewDateTime: *string
+│   ├── Sku: *Object (1 property)
+│   │   └── Name: *string
+│   └── Term: *Enum (4 values)
+│       ├── "P1M"
+│       ├── "P1Y"
+│       ├── "P3Y"
+│       └── "P5Y"
+└── Status: Object (23 properties)
+    ├── AppliedScopeProperties: *Object (6 properties)
+    │   ├── BenefitFilter: *string
+    │   ├── DisplayName: *string
+    │   ├── ManagementGroupId: *string
+    │   ├── ResourceGroupId: *string
+    │   ├── SubscriptionId: *string
+    │   └── TenantId: *string
+    ├── AppliedScopeType: *Enum (3 values)
+    │   ├── "ManagementGroup"
+    │   ├── "Shared"
+    │   └── "Single"
+    ├── BenefitStartTime: *string
+    ├── BillingPlan: *Enum (1 value)
+    │   └── "P1M"
+    ├── BillingScopeId: *string
+    ├── Conditions: conditions.Condition[]
+    ├── DisplayName: *string
+    ├── Id: *string
+    ├── Location: *string
+    ├── Name: *string
+    ├── ProvisioningState: *Enum (8 values)
+    │   ├── "Cancelled"
+    │   ├── "ConfirmedBilling"
+    │   ├── "Created"
+    │   ├── "Creating"
+    │   ├── "Expired"
+    │   ├── "Failed"
+    │   ├── "PendingBilling"
+    │   └── "Succeeded"
+    ├── Quantity: *int
+    ├── Renew: *bool
+    ├── RenewAction: *Enum (2 values)
+    │   ├── "CreateNew"
+    │   └── "RenewExisting"
+    ├── RenewalPurchaseDateTime: *string
+    ├── ReservationOrderId: *string
+    ├── ReservedResourceProperties: *Object (1 property)
+    │   └── InstanceFlexibility: *Enum (2 values)
+    │       ├── "Off"
+    │       └── "On"
+    ├── ReservedResourceType: *Enum (26 values)
+    │   ├── "AVS"
+    │   ├── "AppService"
+    │   ├── "AzureDataExplorer"
+    │   ├── "AzureFiles"
+    │   ├── "BlockBlob"
+    │   ├── "CosmosDb"
+    │   ├── "DataFactory"
+    │   ├── "Databricks"
+    │   ├── "DedicatedHost"
+    │   ├── "ManagedDisk"
+    │   ├── "MariaDb"
+    │   ├── "MySql"
+    │   ├── "NetAppStorage"
+    │   ├── "PostgreSql"
+    │   ├── "RedHat"
+    │   ├── "RedHatOsa"
+    │   ├── "RedisCache"
+    │   ├── "SapHana"
+    │   ├── "SqlAzureHybridBenefit"
+    │   ├── "SqlDataWarehouse"
+    │   ├── "SqlDatabases"
+    │   ├── "SqlEdge"
+    │   ├── "SuseLinux"
+    │   ├── "VMwareCloudSimple"
+    │   ├── "VirtualMachineSoftware"
+    │   └── "VirtualMachines"
+    ├── ReviewDateTime: *string
+    ├── Sku: *Object (1 property)
+    │   └── Name: *string
+    ├── SystemData: *Object (6 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *Enum (4 values)
+    │   │   ├── "Application"
+    │   │   ├── "Key"
+    │   │   ├── "ManagedIdentity"
+    │   │   └── "User"
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   └── LastModifiedByType: *Enum (4 values)
+    │       ├── "Application"
+    │       ├── "Key"
+    │       ├── "ManagedIdentity"
+    │       └── "User"
+    ├── Term: *Enum (4 values)
+    │   ├── "P1M"
+    │   ├── "P1Y"
+    │   ├── "P3Y"
+    │   └── "P5Y"
+    └── Type: *string
+
+SavingsPlanOrderAlias: Resource
+├── Spec: Object (12 properties)
+│   ├── AppliedScopeProperties: *Object (6 properties)
+│   │   ├── BenefitFilter: *string
+│   │   ├── DisplayName: *string
+│   │   ├── ManagementGroupReference: *genruntime.ResourceReference
+│   │   ├── ResourceGroupReference: *genruntime.ResourceReference
+│   │   ├── SubscriptionReference: *genruntime.ResourceReference
+│   │   └── TenantId: *string
+│   ├── AppliedScopeType: *Enum (3 values)
+│   │   ├── "ManagementGroup"
+│   │   ├── "Shared"
+│   │   └── "Single"
+│   ├── AzureName: Validated<string> (1 rule)
+│   │   └── Rule 0: Pattern: "^[a-zA-Z0-9_\\-\\.]+$"
+│   ├── BillingPlan: *Enum (1 value)
+│   │   └── "P1M"
+│   ├── BillingScopeReference: *genruntime.ResourceReference
+│   ├── Commitment: *Object (3 properties)
+│   │   ├── Amount: *float64
+│   │   ├── CurrencyCode: *string
+│   │   └── Grain: *Enum (3 values)
+│   │       ├── "FullTerm"
+│   │       ├── "Hourly"
+│   │       └── "Unknown"
+│   ├── DisplayName: *string
+│   ├── Kind: *string
+│   ├── OperatorSpec: *Object (2 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── Renew: *bool
+│   ├── Sku: *Object (1 property)
+│   │   └── Name: *string
+│   └── Term: *Enum (4 values)
+│       ├── "P1M"
+│       ├── "P1Y"
+│       ├── "P3Y"
+│       └── "P5Y"
+└── Status: Object (17 properties)
+    ├── AppliedScopeProperties: *Object (6 properties)
+    │   ├── BenefitFilter: *string
+    │   ├── DisplayName: *string
+    │   ├── ManagementGroupId: *string
+    │   ├── ResourceGroupId: *string
+    │   ├── SubscriptionId: *string
+    │   └── TenantId: *string
+    ├── AppliedScopeType: *Enum (3 values)
+    │   ├── "ManagementGroup"
+    │   ├── "Shared"
+    │   └── "Single"
+    ├── BillingPlan: *Enum (1 value)
+    │   └── "P1M"
+    ├── BillingScopeId: *string
+    ├── Commitment: *Object (3 properties)
+    │   ├── Amount: *float64
+    │   ├── CurrencyCode: *string
+    │   └── Grain: *Enum (3 values)
+    │       ├── "FullTerm"
+    │       ├── "Hourly"
+    │       └── "Unknown"
+    ├── Conditions: conditions.Condition[]
+    ├── DisplayName: *string
+    ├── Id: *string
+    ├── Kind: *string
+    ├── Name: *string
+    ├── ProvisioningState: *Enum (8 values)
+    │   ├── "Cancelled"
+    │   ├── "ConfirmedBilling"
+    │   ├── "Created"
+    │   ├── "Creating"
+    │   ├── "Expired"
+    │   ├── "Failed"
+    │   ├── "PendingBilling"
+    │   └── "Succeeded"
+    ├── Renew: *bool
+    ├── SavingsPlanOrderId: *string
+    ├── Sku: *Object (1 property)
+    │   └── Name: *string
+    ├── SystemData: *Object (6 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *Enum (4 values)
+    │   │   ├── "Application"
+    │   │   ├── "Key"
+    │   │   ├── "ManagedIdentity"
+    │   │   └── "User"
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   └── LastModifiedByType: *Enum (4 values)
+    │       ├── "Application"
+    │       ├── "Key"
+    │       ├── "ManagedIdentity"
+    │       └── "User"
+    ├── Term: *Enum (4 values)
+    │   ├── "P1M"
+    │   ├── "P1Y"
+    │   ├── "P3Y"
+    │   └── "P5Y"
+    └── Type: *string
+

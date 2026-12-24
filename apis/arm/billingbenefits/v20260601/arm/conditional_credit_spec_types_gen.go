@@ -391,22 +391,3 @@ var milestoneStatus_Values = map[string]MilestoneStatus{
 	"scheduled":         MilestoneStatus_Scheduled,
 	"unknown":           MilestoneStatus_Unknown,
 }
-
-// Represent benefit term in ISO 8601 format.
-// +kubebuilder:validation:Enum={"P1M","P1Y","P3Y","P5Y"}
-type Term string
-
-const (
-	Term_P1M = Term("P1M")
-	Term_P1Y = Term("P1Y")
-	Term_P3Y = Term("P3Y")
-	Term_P5Y = Term("P5Y")
-)
-
-// Mapping from string to Term
-var term_Values = map[string]Term{
-	"p1m": Term_P1M,
-	"p1y": Term_P1Y,
-	"p3y": Term_P3Y,
-	"p5y": Term_P5Y,
-}

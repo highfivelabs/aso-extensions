@@ -36,6 +36,7 @@ no_list: true
 | SitesPrivateEndpointConnection                  | 2026-07-15  | v20260715   | v0.1.0         | -      |
 | SitesPublicCertificate                          | 2026-07-15  | v20260715   | v0.1.0         | -      |
 | SitesSitecontainer                              | 2026-07-15  | v20260715   | v0.1.0         | -      |
+| SitesSiteextension                              | 2026-07-15  | v20260715   | v0.1.0         | -      |
 | SitesSlot                                       | 2026-07-15  | v20260715   | v0.1.0         | -      |
 | SitesSlotsBasicPublishingCredentialsPolicyFtp   | 2026-07-15  | v20260715   | v0.1.0         | -      |
 | SitesSlotsBasicPublishingCredentialsPolicyScm   | 2026-07-15  | v20260715   | v0.1.0         | -      |
@@ -52,6 +53,7 @@ no_list: true
 | SitesSlotsPrivateEndpointConnection             | 2026-07-15  | v20260715   | v0.1.0         | -      |
 | SitesSlotsPublicCertificate                     | 2026-07-15  | v20260715   | v0.1.0         | -      |
 | SitesSlotsSitecontainer                         | 2026-07-15  | v20260715   | v0.1.0         | -      |
+| SitesSlotsSiteextension                         | 2026-07-15  | v20260715   | v0.1.0         | -      |
 | SitesSlotsSourcecontrol                         | 2026-07-15  | v20260715   | v0.1.0         | -      |
 | SitesSlotsVirtualNetworkConnection              | 2026-07-15  | v20260715   | v0.1.0         | -      |
 | SitesSlotsVirtualNetworkConnectionsGateway      | 2026-07-15  | v20260715   | v0.1.0         | -      |

@@ -470,6 +470,12 @@
 | ServiceContentTypesContentItem                                          | v20240501 |           |
 | ServiceContentTypesContentItem_STATUS                                   | v20240501 |           |
 | ServiceContentTypesContentItem_Spec                                     | v20240501 |           |
+| ServiceNotificationsRecipientEmail                                      | v20240501 |           |
+| ServiceNotificationsRecipientEmail_STATUS                               | v20240501 |           |
+| ServiceNotificationsRecipientEmail_Spec                                 | v20240501 |           |
+| ServiceNotificationsRecipientUser                                       | v20240501 |           |
+| ServiceNotificationsRecipientUser_STATUS                                | v20240501 |           |
+| ServiceNotificationsRecipientUser_Spec                                  | v20240501 |           |
 | ServicePortalconfig                                                     | v20240501 |           |
 | ServicePortalconfig_STATUS                                              | v20240501 |           |
 | ServicePortalconfig_Spec                                                | v20240501 |           |
@@ -488,6 +494,12 @@
 | ServiceTenant                                                           | v20240501 |           |
 | ServiceTenant_STATUS                                                    | v20240501 |           |
 | ServiceTenant_Spec                                                      | v20240501 |           |
+| ServiceWorkspacesNotificationsRecipientEmail                            | v20240501 |           |
+| ServiceWorkspacesNotificationsRecipientEmail_STATUS                     | v20240501 |           |
+| ServiceWorkspacesNotificationsRecipientEmail_Spec                       | v20240501 |           |
+| ServiceWorkspacesNotificationsRecipientUser                             | v20240501 |           |
+| ServiceWorkspacesNotificationsRecipientUser_STATUS                      | v20240501 |           |
+| ServiceWorkspacesNotificationsRecipientUser_Spec                        | v20240501 |           |
 | Service_Apis_Operations_Policy_Name_Spec                                | v20240501 |           |
 | Service_Apis_Resolvers_Policy_Name_Spec                                 | v20240501 |           |
 | Service_Apis_Wiki_Name_Spec                                             | v20240501 |           |

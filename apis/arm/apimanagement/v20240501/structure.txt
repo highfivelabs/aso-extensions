@@ -1061,6 +1061,32 @@ ServiceContentTypesContentItem: Resource
     ├── Properties: *v1.JSON
     └── Type: *string
 
+ServiceNotificationsRecipientEmail: Resource
+├── Owner: Service
+├── Spec: Object (3 properties)
+│   ├── AzureName: string
+│   ├── OperatorSpec: *Object (3 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   ├── NotificationName: *string
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   └── Owner: *genruntime.KnownResourceReference
+└── Status: Object (1 property)
+    └── Conditions: conditions.Condition[]
+
+ServiceNotificationsRecipientUser: Resource
+├── Owner: Service
+├── Spec: Object (3 properties)
+│   ├── AzureName: Validated<string> (2 rules)
+│   │   ├── Rule 0: MaxLength: 80
+│   │   └── Rule 1: MinLength: 1
+│   ├── OperatorSpec: *Object (3 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   ├── NotificationName: *string
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   └── Owner: *genruntime.KnownResourceReference
+└── Status: Object (1 property)
+    └── Conditions: conditions.Condition[]
+
 ServicePortalconfig: Resource
 ├── Owner: Service
 ├── Spec: Object (9 properties)
@@ -1242,6 +1268,32 @@ ServiceTenant: Resource
     ├── PrincipalId: *string
     ├── PropertiesId: *string
     └── Type: *string
+
+ServiceWorkspacesNotificationsRecipientEmail: Resource
+├── Owner: Workspace
+├── Spec: Object (3 properties)
+│   ├── AzureName: string
+│   ├── OperatorSpec: *Object (3 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   ├── NotificationName: *string
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   └── Owner: *genruntime.KnownResourceReference
+└── Status: Object (1 property)
+    └── Conditions: conditions.Condition[]
+
+ServiceWorkspacesNotificationsRecipientUser: Resource
+├── Owner: Workspace
+├── Spec: Object (3 properties)
+│   ├── AzureName: Validated<string> (2 rules)
+│   │   ├── Rule 0: MaxLength: 80
+│   │   └── Rule 1: MinLength: 1
+│   ├── OperatorSpec: *Object (3 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   ├── NotificationName: *string
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   └── Owner: *genruntime.KnownResourceReference
+└── Status: Object (1 property)
+    └── Conditions: conditions.Condition[]
 
 Tag: Resource
 ├── Owner: Service

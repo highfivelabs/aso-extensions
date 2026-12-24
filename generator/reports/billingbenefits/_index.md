@@ -8,12 +8,14 @@ no_list: true
 
 ### Released
 
-| Resource          | ARM Version | CRD Version | Supported From | Sample |
-|-------------------|-------------|-------------|----------------|--------|
-| ConditionalCredit | 2026-06-01  | v20260601   | v0.1.0         | -      |
-| Credit            | 2026-06-01  | v20260601   | v0.1.0         | -      |
-| CreditsSource     | 2026-06-01  | v20260601   | v0.1.0         | -      |
-| Discount          | 2026-06-01  | v20260601   | v0.1.0         | -      |
-| FreeService       | 2026-06-01  | v20260601   | v0.1.0         | -      |
-| Macc              | 2026-06-01  | v20260601   | v0.1.0         | -      |
+| Resource              | ARM Version | CRD Version | Supported From | Sample |
+|-----------------------|-------------|-------------|----------------|--------|
+| ConditionalCredit     | 2026-06-01  | v20260601   | v0.1.0         | -      |
+| Credit                | 2026-06-01  | v20260601   | v0.1.0         | -      |
+| CreditsSource         | 2026-06-01  | v20260601   | v0.1.0         | -      |
+| Discount              | 2026-06-01  | v20260601   | v0.1.0         | -      |
+| FreeService           | 2026-06-01  | v20260601   | v0.1.0         | -      |
+| Macc                  | 2026-06-01  | v20260601   | v0.1.0         | -      |
+| ReservationOrderAlias | 2026-06-01  | v20260601   | v0.1.0         | -      |
+| SavingsPlanOrderAlias | 2026-06-01  | v20260601   | v0.1.0         | -      |
 

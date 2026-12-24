@@ -381,6 +381,8 @@
 | SiteContainerProperties_STATUS                                            |           | v20260715 |
 | SiteDnsConfig                                                             |           | v20260715 |
 | SiteDnsConfig_STATUS                                                      |           | v20260715 |
+| SiteExtensionInfoProperties_STATUS                                        |           | v20260715 |
+| SiteExtensionType_STATUS                                                  |           | v20260715 |
 | SiteLimits                                                                |           | v20260715 |
 | SiteLimits_STATUS                                                         |           | v20260715 |
 | SiteLoadBalancing                                                         |           | v20260715 |
@@ -442,6 +444,9 @@
 | SitesSitecontainer                                                        |           | v20260715 |
 | SitesSitecontainer_STATUS                                                 |           | v20260715 |
 | SitesSitecontainer_Spec                                                   |           | v20260715 |
+| SitesSiteextension                                                        |           | v20260715 |
+| SitesSiteextension_STATUS                                                 |           | v20260715 |
+| SitesSiteextension_Spec                                                   |           | v20260715 |
 | SitesSlot                                                                 |           | v20260715 |
 | SitesSlot_STATUS                                                          |           | v20260715 |
 | SitesSlot_Spec                                                            |           | v20260715 |
@@ -490,6 +495,9 @@
 | SitesSlotsSitecontainer                                                   |           | v20260715 |
 | SitesSlotsSitecontainer_STATUS                                            |           | v20260715 |
 | SitesSlotsSitecontainer_Spec                                              |           | v20260715 |
+| SitesSlotsSiteextension                                                   |           | v20260715 |
+| SitesSlotsSiteextension_STATUS                                            |           | v20260715 |
+| SitesSlotsSiteextension_Spec                                              |           | v20260715 |
 | SitesSlotsSourcecontrol                                                   |           | v20260715 |
 | SitesSlotsSourcecontrol_STATUS                                            |           | v20260715 |
 | SitesSlotsSourcecontrol_Spec                                              |           | v20260715 |

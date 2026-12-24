@@ -406,6 +406,148 @@ BillingAccountsBillingProfilesInvoiceSection: Resource
     ├── Tags: map[string]string
     └── Type: *string
 
+BillingAccountsBillingProfilesPolicy: Resource
+├── Owner: BillingAccountsBillingProfile
+├── Spec: Object (4 properties)
+│   ├── OperatorSpec: *Object (2 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── Properties: *Object (7 properties)
+│   │   ├── EnterpriseAgreementPolicies: *Object (3 properties)
+│   │   │   ├── AccountOwnerViewCharges: *Enum (4 values)
+│   │   │   │   ├── "Allowed"
+│   │   │   │   ├── "Disabled"
+│   │   │   │   ├── "NotAllowed"
+│   │   │   │   └── "Other"
+│   │   │   ├── AuthenticationType: *Enum (5 values)
+│   │   │   │   ├── "MicrosoftAccountOnly"
+│   │   │   │   ├── "MixedAccount"
+│   │   │   │   ├── "OrganizationalAccountCrossTenant"
+│   │   │   │   ├── "OrganizationalAccountOnly"
+│   │   │   │   └── "Other"
+│   │   │   └── DepartmentAdminViewCharges: *Enum (4 values)
+│   │   │       ├── "Allowed"
+│   │   │       ├── "Disabled"
+│   │   │       ├── "NotAllowed"
+│   │   │       └── "Other"
+│   │   ├── InvoiceSectionLabelManagement: *Enum (3 values)
+│   │   │   ├── "Allowed"
+│   │   │   ├── "NotAllowed"
+│   │   │   └── "Other"
+│   │   ├── MarketplacePurchases: *Enum (5 values)
+│   │   │   ├── "AllAllowed"
+│   │   │   ├── "Disabled"
+│   │   │   ├── "NotAllowed"
+│   │   │   ├── "OnlyFreeAllowed"
+│   │   │   └── "Other"
+│   │   ├── Policies: Object (4 properties)[]
+│   │   │   ├── Name: *string
+│   │   │   ├── PolicyType: *Enum (3 values)
+│   │   │   │   ├── "Other"
+│   │   │   │   ├── "SystemControlled"
+│   │   │   │   └── "UserControlled"
+│   │   │   ├── Scope: *string
+│   │   │   └── Value: *string
+│   │   ├── ReservationPurchases: *Enum (4 values)
+│   │   │   ├── "Allowed"
+│   │   │   ├── "Disabled"
+│   │   │   ├── "NotAllowed"
+│   │   │   └── "Other"
+│   │   ├── SavingsPlanPurchases: *Enum (4 values)
+│   │   │   ├── "Allowed"
+│   │   │   ├── "Disabled"
+│   │   │   ├── "NotAllowed"
+│   │   │   └── "Other"
+│   │   └── ViewCharges: *Enum (3 values)
+│   │       ├── "Allowed"
+│   │       ├── "NotAllowed"
+│   │       └── "Other"
+│   └── Tags: map[string]string
+└── Status: Object (7 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── Id: *string
+    ├── Name: *string
+    ├── Properties: *Object (8 properties)
+    │   ├── EnterpriseAgreementPolicies: *Object (3 properties)
+    │   │   ├── AccountOwnerViewCharges: *Enum (4 values)
+    │   │   │   ├── "Allowed"
+    │   │   │   ├── "Disabled"
+    │   │   │   ├── "NotAllowed"
+    │   │   │   └── "Other"
+    │   │   ├── AuthenticationType: *Enum (5 values)
+    │   │   │   ├── "MicrosoftAccountOnly"
+    │   │   │   ├── "MixedAccount"
+    │   │   │   ├── "OrganizationalAccountCrossTenant"
+    │   │   │   ├── "OrganizationalAccountOnly"
+    │   │   │   └── "Other"
+    │   │   └── DepartmentAdminViewCharges: *Enum (4 values)
+    │   │       ├── "Allowed"
+    │   │       ├── "Disabled"
+    │   │       ├── "NotAllowed"
+    │   │       └── "Other"
+    │   ├── InvoiceSectionLabelManagement: *Enum (3 values)
+    │   │   ├── "Allowed"
+    │   │   ├── "NotAllowed"
+    │   │   └── "Other"
+    │   ├── MarketplacePurchases: *Enum (5 values)
+    │   │   ├── "AllAllowed"
+    │   │   ├── "Disabled"
+    │   │   ├── "NotAllowed"
+    │   │   ├── "OnlyFreeAllowed"
+    │   │   └── "Other"
+    │   ├── Policies: Object (4 properties)[]
+    │   │   ├── Name: *string
+    │   │   ├── PolicyType: *Enum (3 values)
+    │   │   │   ├── "Other"
+    │   │   │   ├── "SystemControlled"
+    │   │   │   └── "UserControlled"
+    │   │   ├── Scope: *string
+    │   │   └── Value: *string
+    │   ├── ProvisioningState: *Enum (11 values)
+    │   │   ├── "Canceled"
+    │   │   ├── "ConfirmedBilling"
+    │   │   ├── "Created"
+    │   │   ├── "Creating"
+    │   │   ├── "Expired"
+    │   │   ├── "Failed"
+    │   │   ├── "New"
+    │   │   ├── "Pending"
+    │   │   ├── "PendingBilling"
+    │   │   ├── "Provisioning"
+    │   │   └── "Succeeded"
+    │   ├── ReservationPurchases: *Enum (4 values)
+    │   │   ├── "Allowed"
+    │   │   ├── "Disabled"
+    │   │   ├── "NotAllowed"
+    │   │   └── "Other"
+    │   ├── SavingsPlanPurchases: *Enum (4 values)
+    │   │   ├── "Allowed"
+    │   │   ├── "Disabled"
+    │   │   ├── "NotAllowed"
+    │   │   └── "Other"
+    │   └── ViewCharges: *Enum (3 values)
+    │       ├── "Allowed"
+    │       ├── "NotAllowed"
+    │       └── "Other"
+    ├── SystemData: *Object (6 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *Enum (4 values)
+    │   │   ├── "Application"
+    │   │   ├── "Key"
+    │   │   ├── "ManagedIdentity"
+    │   │   └── "User"
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   └── LastModifiedByType: *Enum (4 values)
+    │       ├── "Application"
+    │       ├── "Key"
+    │       ├── "ManagedIdentity"
+    │       └── "User"
+    ├── Tags: map[string]string
+    └── Type: *string
+
 BillingAccountsBillingRoleAssignment: Resource
 ├── Owner: resources/vv20191001.ResourceGroup
 ├── Spec: Object (5 properties)
@@ -478,6 +620,236 @@ BillingAccountsBillingRoleAssignment: Resource
     │   ├── Scope: *string
     │   ├── UserAuthenticationType: *string
     │   └── UserEmailAddress: *string
+    ├── SystemData: *Object (6 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *Enum (4 values)
+    │   │   ├── "Application"
+    │   │   ├── "Key"
+    │   │   ├── "ManagedIdentity"
+    │   │   └── "User"
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   └── LastModifiedByType: *Enum (4 values)
+    │       ├── "Application"
+    │       ├── "Key"
+    │       ├── "ManagedIdentity"
+    │       └── "User"
+    ├── Tags: map[string]string
+    └── Type: *string
+
+BillingAccountsBillingSubscriptionAlias: Resource
+├── Owner: resources/vv20191001.ResourceGroup
+├── Spec: Object (18 properties)
+│   ├── AutoRenew: *Enum (2 values)
+│   │   ├── "Off"
+│   │   └── "On"
+│   ├── AzureName: string
+│   ├── Beneficiary: *Object (2 properties)
+│   │   ├── ObjectId: *string
+│   │   └── TenantId: *string
+│   ├── BeneficiaryTenantId: *string
+│   ├── BillingFrequency: *string
+│   ├── BillingProfileReference: *genruntime.ResourceReference
+│   ├── ConsumptionCostCenter: *string
+│   ├── CustomerReference: *genruntime.ResourceReference
+│   ├── DisplayName: *string
+│   ├── InvoiceSectionReference: *genruntime.ResourceReference
+│   ├── OperatorSpec: *Object (2 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── ProductTypeId: *string
+│   ├── ProvisioningTenantId: *string
+│   ├── Quantity: *int
+│   ├── SkuId: *string
+│   ├── Tags: map[string]string
+│   └── TermDuration: *string
+└── Status: Object (51 properties)
+    ├── AutoRenew: *Enum (2 values)
+    │   ├── "Off"
+    │   └── "On"
+    ├── Beneficiary: *Object (2 properties)
+    │   ├── ObjectId: *string
+    │   └── TenantId: *string
+    ├── BeneficiaryTenantId: *string
+    ├── BillingFrequency: *string
+    ├── BillingPolicies: map[string]string
+    ├── BillingProfileDisplayName: *string
+    ├── BillingProfileId: *string
+    ├── BillingProfileName: *string
+    ├── BillingSubscriptionId: *string
+    ├── Conditions: conditions.Condition[]
+    ├── ConsumptionCostCenter: *string
+    ├── CustomerDisplayName: *string
+    ├── CustomerId: *string
+    ├── CustomerName: *string
+    ├── DisplayName: *string
+    ├── EnrollmentAccountDisplayName: *string
+    ├── EnrollmentAccountId: *string
+    ├── EnrollmentAccountSubscriptionDetails: *Object (2 properties)
+    │   ├── EnrollmentAccountStartDate: *string
+    │   └── SubscriptionEnrollmentAccountStatus: *Enum (7 values)
+    │       ├── "Active"
+    │       ├── "Cancelled"
+    │       ├── "Deleted"
+    │       ├── "Expired"
+    │       ├── "Inactive"
+    │       ├── "TransferredOut"
+    │       └── "Transferring"
+    ├── Id: *string
+    ├── InvoiceSectionDisplayName: *string
+    ├── InvoiceSectionId: *string
+    ├── InvoiceSectionName: *string
+    ├── LastMonthCharges: *Object (2 properties)
+    │   ├── Currency: *string
+    │   └── Value: *float64
+    ├── MonthToDateCharges: *Object (2 properties)
+    │   ├── Currency: *string
+    │   └── Value: *float64
+    ├── Name: *string
+    ├── NextBillingCycleDetails: *Object (1 property)
+    │   └── BillingFrequency: *string
+    ├── OfferId: *string
+    ├── OperationStatus: *Enum (3 values)
+    │   ├── "LockedForUpdate"
+    │   ├── "None"
+    │   └── "Other"
+    ├── ProductCategory: *string
+    ├── ProductType: *string
+    ├── ProductTypeId: *string
+    ├── ProvisioningState: *Enum (11 values)
+    │   ├── "Canceled"
+    │   ├── "ConfirmedBilling"
+    │   ├── "Created"
+    │   ├── "Creating"
+    │   ├── "Expired"
+    │   ├── "Failed"
+    │   ├── "New"
+    │   ├── "Pending"
+    │   ├── "PendingBilling"
+    │   ├── "Provisioning"
+    │   └── "Succeeded"
+    ├── ProvisioningTenantId: *string
+    ├── PurchaseDate: *string
+    ├── Quantity: *int
+    ├── RenewalTermDetails: *Object (7 properties)
+    │   ├── BillingFrequency: *string
+    │   ├── ProductId: *string
+    │   ├── ProductTypeId: *string
+    │   ├── Quantity: *int
+    │   ├── SkuId: *string
+    │   ├── TermDuration: *string
+    │   └── TermEndDate: *string
+    ├── Reseller: *Object (2 properties)
+    │   ├── Description: *string
+    │   └── ResellerId: *string
+    ├── ResourceUri: *string
+    ├── SkuDescription: *string
+    ├── SkuId: *string
+    ├── Status: *Enum (12 values)
+    │   ├── "Active"
+    │   ├── "AutoRenew"
+    │   ├── "Cancelled"
+    │   ├── "Deleted"
+    │   ├── "Disabled"
+    │   ├── "Expired"
+    │   ├── "Expiring"
+    │   ├── "Failed"
+    │   ├── "Other"
+    │   ├── "Suspended"
+    │   ├── "Unknown"
+    │   └── "Warned"
+    ├── SubscriptionId: *string
+    ├── SuspensionReasonDetails: Object (2 properties)[]
+    │   ├── EffectiveDate: *string
+    │   └── Reason: *Enum (9 values)
+    │       ├── "Cancelled"
+    │       ├── "Expired"
+    │       ├── "None"
+    │       ├── "Other"
+    │       ├── "PastDue"
+    │       ├── "PolicyViolation"
+    │       ├── "SpendingLimitReached"
+    │       ├── "SuspiciousActivity"
+    │       └── "Transferred"
+    ├── SuspensionReasons: string[]
+    ├── SystemData: *Object (6 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *Enum (4 values)
+    │   │   ├── "Application"
+    │   │   ├── "Key"
+    │   │   ├── "ManagedIdentity"
+    │   │   └── "User"
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   └── LastModifiedByType: *Enum (4 values)
+    │       ├── "Application"
+    │       ├── "Key"
+    │       ├── "ManagedIdentity"
+    │       └── "User"
+    ├── SystemOverrides: *Object (2 properties)
+    │   ├── Cancellation: *Enum (2 values)
+    │   │   ├── "Allowed"
+    │   │   └── "NotAllowed"
+    │   └── CancellationAllowedEndDate: *string
+    ├── Tags: map[string]string
+    ├── TermDuration: *string
+    ├── TermEndDate: *string
+    ├── TermStartDate: *string
+    └── Type: *string
+
+BillingAccountsCustomersPolicy: Resource
+├── Owner: resources/vv20191001.ResourceGroup
+├── Spec: Object (4 properties)
+│   ├── OperatorSpec: *Object (2 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── Properties: *Object (2 properties)
+│   │   ├── Policies: Object (4 properties)[]
+│   │   │   ├── Name: *string
+│   │   │   ├── PolicyType: *Enum (3 values)
+│   │   │   │   ├── "Other"
+│   │   │   │   ├── "SystemControlled"
+│   │   │   │   └── "UserControlled"
+│   │   │   ├── Scope: *string
+│   │   │   └── Value: *string
+│   │   └── ViewCharges: *Enum (3 values)
+│   │       ├── "Allowed"
+│   │       ├── "NotAllowed"
+│   │       └── "Other"
+│   └── Tags: map[string]string
+└── Status: Object (7 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── Id: *string
+    ├── Name: *string
+    ├── Properties: *Object (3 properties)
+    │   ├── Policies: Object (4 properties)[]
+    │   │   ├── Name: *string
+    │   │   ├── PolicyType: *Enum (3 values)
+    │   │   │   ├── "Other"
+    │   │   │   ├── "SystemControlled"
+    │   │   │   └── "UserControlled"
+    │   │   ├── Scope: *string
+    │   │   └── Value: *string
+    │   ├── ProvisioningState: *Enum (11 values)
+    │   │   ├── "Canceled"
+    │   │   ├── "ConfirmedBilling"
+    │   │   ├── "Created"
+    │   │   ├── "Creating"
+    │   │   ├── "Expired"
+    │   │   ├── "Failed"
+    │   │   ├── "New"
+    │   │   ├── "Pending"
+    │   │   ├── "PendingBilling"
+    │   │   ├── "Provisioning"
+    │   │   └── "Succeeded"
+    │   └── ViewCharges: *Enum (3 values)
+    │       ├── "Allowed"
+    │       ├── "NotAllowed"
+    │       └── "Other"
     ├── SystemData: *Object (6 properties)
     │   ├── CreatedAt: *string
     │   ├── CreatedBy: *string
@@ -658,6 +1030,132 @@ BillingAccountsEnrollmentAccountsBillingRoleAssignment: Resource
     │   ├── Scope: *string
     │   ├── UserAuthenticationType: *string
     │   └── UserEmailAddress: *string
+    ├── SystemData: *Object (6 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *Enum (4 values)
+    │   │   ├── "Application"
+    │   │   ├── "Key"
+    │   │   ├── "ManagedIdentity"
+    │   │   └── "User"
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   └── LastModifiedByType: *Enum (4 values)
+    │       ├── "Application"
+    │       ├── "Key"
+    │       ├── "ManagedIdentity"
+    │       └── "User"
+    ├── Tags: map[string]string
+    └── Type: *string
+
+BillingAccountsPolicy: Resource
+├── Owner: resources/vv20191001.ResourceGroup
+├── Spec: Object (4 properties)
+│   ├── OperatorSpec: *Object (2 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── Properties: *Object (5 properties)
+│   │   ├── EnterpriseAgreementPolicies: *Object (3 properties)
+│   │   │   ├── AccountOwnerViewCharges: *Enum (4 values)
+│   │   │   │   ├── "Allowed"
+│   │   │   │   ├── "Disabled"
+│   │   │   │   ├── "NotAllowed"
+│   │   │   │   └── "Other"
+│   │   │   ├── AuthenticationType: *Enum (5 values)
+│   │   │   │   ├── "MicrosoftAccountOnly"
+│   │   │   │   ├── "MixedAccount"
+│   │   │   │   ├── "OrganizationalAccountCrossTenant"
+│   │   │   │   ├── "OrganizationalAccountOnly"
+│   │   │   │   └── "Other"
+│   │   │   └── DepartmentAdminViewCharges: *Enum (4 values)
+│   │   │       ├── "Allowed"
+│   │   │       ├── "Disabled"
+│   │   │       ├── "NotAllowed"
+│   │   │       └── "Other"
+│   │   ├── MarketplacePurchases: *Enum (5 values)
+│   │   │   ├── "AllAllowed"
+│   │   │   ├── "Disabled"
+│   │   │   ├── "NotAllowed"
+│   │   │   ├── "OnlyFreeAllowed"
+│   │   │   └── "Other"
+│   │   ├── Policies: Object (4 properties)[]
+│   │   │   ├── Name: *string
+│   │   │   ├── PolicyType: *Enum (3 values)
+│   │   │   │   ├── "Other"
+│   │   │   │   ├── "SystemControlled"
+│   │   │   │   └── "UserControlled"
+│   │   │   ├── Scope: *string
+│   │   │   └── Value: *string
+│   │   ├── ReservationPurchases: *Enum (4 values)
+│   │   │   ├── "Allowed"
+│   │   │   ├── "Disabled"
+│   │   │   ├── "NotAllowed"
+│   │   │   └── "Other"
+│   │   └── SavingsPlanPurchases: *Enum (4 values)
+│   │       ├── "Allowed"
+│   │       ├── "Disabled"
+│   │       ├── "NotAllowed"
+│   │       └── "Other"
+│   └── Tags: map[string]string
+└── Status: Object (7 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── Id: *string
+    ├── Name: *string
+    ├── Properties: *Object (6 properties)
+    │   ├── EnterpriseAgreementPolicies: *Object (3 properties)
+    │   │   ├── AccountOwnerViewCharges: *Enum (4 values)
+    │   │   │   ├── "Allowed"
+    │   │   │   ├── "Disabled"
+    │   │   │   ├── "NotAllowed"
+    │   │   │   └── "Other"
+    │   │   ├── AuthenticationType: *Enum (5 values)
+    │   │   │   ├── "MicrosoftAccountOnly"
+    │   │   │   ├── "MixedAccount"
+    │   │   │   ├── "OrganizationalAccountCrossTenant"
+    │   │   │   ├── "OrganizationalAccountOnly"
+    │   │   │   └── "Other"
+    │   │   └── DepartmentAdminViewCharges: *Enum (4 values)
+    │   │       ├── "Allowed"
+    │   │       ├── "Disabled"
+    │   │       ├── "NotAllowed"
+    │   │       └── "Other"
+    │   ├── MarketplacePurchases: *Enum (5 values)
+    │   │   ├── "AllAllowed"
+    │   │   ├── "Disabled"
+    │   │   ├── "NotAllowed"
+    │   │   ├── "OnlyFreeAllowed"
+    │   │   └── "Other"
+    │   ├── Policies: Object (4 properties)[]
+    │   │   ├── Name: *string
+    │   │   ├── PolicyType: *Enum (3 values)
+    │   │   │   ├── "Other"
+    │   │   │   ├── "SystemControlled"
+    │   │   │   └── "UserControlled"
+    │   │   ├── Scope: *string
+    │   │   └── Value: *string
+    │   ├── ProvisioningState: *Enum (11 values)
+    │   │   ├── "Canceled"
+    │   │   ├── "ConfirmedBilling"
+    │   │   ├── "Created"
+    │   │   ├── "Creating"
+    │   │   ├── "Expired"
+    │   │   ├── "Failed"
+    │   │   ├── "New"
+    │   │   ├── "Pending"
+    │   │   ├── "PendingBilling"
+    │   │   ├── "Provisioning"
+    │   │   └── "Succeeded"
+    │   ├── ReservationPurchases: *Enum (4 values)
+    │   │   ├── "Allowed"
+    │   │   ├── "Disabled"
+    │   │   ├── "NotAllowed"
+    │   │   └── "Other"
+    │   └── SavingsPlanPurchases: *Enum (4 values)
+    │       ├── "Allowed"
+    │       ├── "Disabled"
+    │       ├── "NotAllowed"
+    │       └── "Other"
     ├── SystemData: *Object (6 properties)
     │   ├── CreatedAt: *string
     │   ├── CreatedBy: *string

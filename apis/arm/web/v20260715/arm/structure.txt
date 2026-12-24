@@ -1443,6 +1443,53 @@ SitesSitecontainer_Spec: Object (3 properties)
         ├── ReadOnly: *bool
         └── VolumeSubPath: *string
 
+SitesSiteextension_STATUS: Object (6 properties)
+├── Id: *string
+├── Kind: *string
+├── Name: *string
+├── Properties: *Object (20 properties)
+│   ├── Authors: string[]
+│   ├── Comment: *string
+│   ├── Description: *string
+│   ├── Download_Count: *int
+│   ├── Extension_Id: *string
+│   ├── Extension_Type: *Enum (2 values)
+│   │   ├── "Gallery"
+│   │   └── "WebRoot"
+│   ├── Extension_Url: *string
+│   ├── Feed_Url: *string
+│   ├── Icon_Url: *string
+│   ├── Installed_Date_Time: *string
+│   ├── Installer_Command_Line_Params: *string
+│   ├── License_Url: *string
+│   ├── Local_Is_Latest_Version: *bool
+│   ├── Local_Path: *string
+│   ├── Project_Url: *string
+│   ├── ProvisioningState: *string
+│   ├── Published_Date_Time: *string
+│   ├── Summary: *string
+│   ├── Title: *string
+│   └── Version: *string
+├── SystemData: *Object (6 properties)
+│   ├── CreatedAt: *string
+│   ├── CreatedBy: *string
+│   ├── CreatedByType: *Enum (4 values)
+│   │   ├── "Application"
+│   │   ├── "Key"
+│   │   ├── "ManagedIdentity"
+│   │   └── "User"
+│   ├── LastModifiedAt: *string
+│   ├── LastModifiedBy: *string
+│   └── LastModifiedByType: *Enum (4 values)
+│       ├── "Application"
+│       ├── "Key"
+│       ├── "ManagedIdentity"
+│       └── "User"
+└── Type: *string
+
+SitesSiteextension_Spec: Object (1 property)
+└── Name: string
+
 SitesSlot_STATUS: Object (10 properties)
 ├── ExtendedLocation: *Object (2 properties)
 │   ├── Name: *string
@@ -3333,6 +3380,53 @@ SitesSlotsSitecontainer_Spec: Object (3 properties)
         ├── Data: *string
         ├── ReadOnly: *bool
         └── VolumeSubPath: *string
+
+SitesSlotsSiteextension_STATUS: Object (6 properties)
+├── Id: *string
+├── Kind: *string
+├── Name: *string
+├── Properties: *Object (20 properties)
+│   ├── Authors: string[]
+│   ├── Comment: *string
+│   ├── Description: *string
+│   ├── Download_Count: *int
+│   ├── Extension_Id: *string
+│   ├── Extension_Type: *Enum (2 values)
+│   │   ├── "Gallery"
+│   │   └── "WebRoot"
+│   ├── Extension_Url: *string
+│   ├── Feed_Url: *string
+│   ├── Icon_Url: *string
+│   ├── Installed_Date_Time: *string
+│   ├── Installer_Command_Line_Params: *string
+│   ├── License_Url: *string
+│   ├── Local_Is_Latest_Version: *bool
+│   ├── Local_Path: *string
+│   ├── Project_Url: *string
+│   ├── ProvisioningState: *string
+│   ├── Published_Date_Time: *string
+│   ├── Summary: *string
+│   ├── Title: *string
+│   └── Version: *string
+├── SystemData: *Object (6 properties)
+│   ├── CreatedAt: *string
+│   ├── CreatedBy: *string
+│   ├── CreatedByType: *Enum (4 values)
+│   │   ├── "Application"
+│   │   ├── "Key"
+│   │   ├── "ManagedIdentity"
+│   │   └── "User"
+│   ├── LastModifiedAt: *string
+│   ├── LastModifiedBy: *string
+│   └── LastModifiedByType: *Enum (4 values)
+│       ├── "Application"
+│       ├── "Key"
+│       ├── "ManagedIdentity"
+│       └── "User"
+└── Type: *string
+
+SitesSlotsSiteextension_Spec: Object (1 property)
+└── Name: string
 
 SitesSlotsSourcecontrol_STATUS: Object (6 properties)
 ├── Id: *string

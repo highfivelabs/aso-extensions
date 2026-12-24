@@ -1458,38 +1458,6 @@ var billingManagementTenantState_STATUS_Values = map[string]BillingManagementTen
 	"revoked":    BillingManagementTenantState_STATUS_Revoked,
 }
 
-// The provisioning state of the resource during a long-running operation.
-type ProvisioningState_STATUS string
-
-const (
-	ProvisioningState_STATUS_Canceled         = ProvisioningState_STATUS("Canceled")
-	ProvisioningState_STATUS_ConfirmedBilling = ProvisioningState_STATUS("ConfirmedBilling")
-	ProvisioningState_STATUS_Created          = ProvisioningState_STATUS("Created")
-	ProvisioningState_STATUS_Creating         = ProvisioningState_STATUS("Creating")
-	ProvisioningState_STATUS_Expired          = ProvisioningState_STATUS("Expired")
-	ProvisioningState_STATUS_Failed           = ProvisioningState_STATUS("Failed")
-	ProvisioningState_STATUS_New              = ProvisioningState_STATUS("New")
-	ProvisioningState_STATUS_Pending          = ProvisioningState_STATUS("Pending")
-	ProvisioningState_STATUS_PendingBilling   = ProvisioningState_STATUS("PendingBilling")
-	ProvisioningState_STATUS_Provisioning     = ProvisioningState_STATUS("Provisioning")
-	ProvisioningState_STATUS_Succeeded        = ProvisioningState_STATUS("Succeeded")
-)
-
-// Mapping from string to ProvisioningState_STATUS
-var provisioningState_STATUS_Values = map[string]ProvisioningState_STATUS{
-	"canceled":         ProvisioningState_STATUS_Canceled,
-	"confirmedbilling": ProvisioningState_STATUS_ConfirmedBilling,
-	"created":          ProvisioningState_STATUS_Created,
-	"creating":         ProvisioningState_STATUS_Creating,
-	"expired":          ProvisioningState_STATUS_Expired,
-	"failed":           ProvisioningState_STATUS_Failed,
-	"new":              ProvisioningState_STATUS_New,
-	"pending":          ProvisioningState_STATUS_Pending,
-	"pendingbilling":   ProvisioningState_STATUS_PendingBilling,
-	"provisioning":     ProvisioningState_STATUS_Provisioning,
-	"succeeded":        ProvisioningState_STATUS_Succeeded,
-}
-
 // The state determines whether subscriptions and licenses can be provisioned in the associated tenant. It can be set to
 // 'Pending' to initiate a billing request.
 // +kubebuilder:validation:Enum={"Active","BillingRequestDeclined","BillingRequestExpired","NotRequested","Other","Pending","Revoked"}

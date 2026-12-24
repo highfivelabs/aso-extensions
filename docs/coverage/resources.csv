@@ -109,8 +109,8 @@ Microsoft.ApiManagement,Microsoft.ApiManagement/service/identityProviders,11,,0,
 Microsoft.ApiManagement,Microsoft.ApiManagement/service/loggers,5,apimanagement.azure.com/Logger,4,,0,1,false,spec_api=2024-05-01; official_api=2024-05-01,5,4,0,1
 Microsoft.ApiManagement,Microsoft.ApiManagement/service/namedValues,6,apimanagement.azure.com/NamedValue,6,,0,0,false,spec_api=2024-05-01; official_api=2024-05-01,6,6,0,0
 Microsoft.ApiManagement,Microsoft.ApiManagement/service/notifications,0,,0,,0,0,false,spec_api=2024-05-01,0,0,0,0
-Microsoft.ApiManagement,Microsoft.ApiManagement/service/notifications/recipientEmails,0,,0,,0,0,false,spec_api=2024-05-01,0,0,0,0
-Microsoft.ApiManagement,Microsoft.ApiManagement/service/notifications/recipientUsers,0,,0,,0,0,false,spec_api=2024-05-01,0,0,0,0
+Microsoft.ApiManagement,Microsoft.ApiManagement/service/notifications/recipientEmails,0,,0,apimanagement.azure.hfl.dev/ServiceNotificationsRecipientEmail,0,0,false,spec_api=2024-05-01; ours_api=2024-05-01,0,0,0,0
+Microsoft.ApiManagement,Microsoft.ApiManagement/service/notifications/recipientUsers,0,,0,apimanagement.azure.hfl.dev/ServiceNotificationsRecipientUser,0,0,false,spec_api=2024-05-01; ours_api=2024-05-01,0,0,0,0
 Microsoft.ApiManagement,Microsoft.ApiManagement/service/openidConnectProviders,7,,0,apimanagement.azure.hfl.dev/OpenIdConnectProvider,7,0,false,spec_api=2024-05-01; ours_api=2024-05-01,7,0,7,0
 Microsoft.ApiManagement,Microsoft.ApiManagement/service/policies,2,apimanagement.azure.com/Policy,2,,0,0,false,spec_api=2024-05-01; official_api=2024-05-01,0,0,0,0
 Microsoft.ApiManagement,Microsoft.ApiManagement/service/policyFragments,3,apimanagement.azure.com/PolicyFragment,3,,0,0,false,spec_api=2024-05-01; official_api=2024-05-01,3,3,0,0
@@ -154,8 +154,8 @@ Microsoft.ApiManagement,Microsoft.ApiManagement/service/workspaces/groups/users,
 Microsoft.ApiManagement,Microsoft.ApiManagement/service/workspaces/loggers,5,,0,apimanagement.azure.hfl.dev/WorkspaceLogger,4,1,false,spec_api=2024-05-01; ours_api=2024-05-01,0,0,0,0
 Microsoft.ApiManagement,Microsoft.ApiManagement/service/workspaces/namedValues,6,,0,apimanagement.azure.hfl.dev/WorkspaceNamedValue,6,0,false,spec_api=2024-05-01; ours_api=2024-05-01,0,0,0,0
 Microsoft.ApiManagement,Microsoft.ApiManagement/service/workspaces/notifications,0,,0,,0,0,false,spec_api=2024-05-01,0,0,0,0
-Microsoft.ApiManagement,Microsoft.ApiManagement/service/workspaces/notifications/recipientEmails,0,,0,,0,0,false,spec_api=2024-05-01,0,0,0,0
-Microsoft.ApiManagement,Microsoft.ApiManagement/service/workspaces/notifications/recipientUsers,0,,0,,0,0,false,spec_api=2024-05-01,0,0,0,0
+Microsoft.ApiManagement,Microsoft.ApiManagement/service/workspaces/notifications/recipientEmails,0,,0,apimanagement.azure.hfl.dev/ServiceWorkspacesNotificationsRecipientEmail,0,0,false,spec_api=2024-05-01; ours_api=2024-05-01,0,0,0,0
+Microsoft.ApiManagement,Microsoft.ApiManagement/service/workspaces/notifications/recipientUsers,0,,0,apimanagement.azure.hfl.dev/ServiceWorkspacesNotificationsRecipientUser,0,0,false,spec_api=2024-05-01; ours_api=2024-05-01,0,0,0,0
 Microsoft.ApiManagement,Microsoft.ApiManagement/service/workspaces/policies,2,,0,apimanagement.azure.hfl.dev/WorkspacePolicy,2,0,false,spec_api=2024-05-01; ours_api=2024-05-01,0,0,0,0
 Microsoft.ApiManagement,Microsoft.ApiManagement/service/workspaces/policyFragments,3,,0,apimanagement.azure.hfl.dev/WorkspacePolicyFragment,3,0,false,spec_api=2024-05-01; ours_api=2024-05-01,0,0,0,0
 Microsoft.ApiManagement,Microsoft.ApiManagement/service/workspaces/products,7,,0,apimanagement.azure.hfl.dev/WorkspaceProduct,7,0,false,spec_api=2024-05-01; ours_api=2024-05-01,0,0,0,0
@@ -508,19 +508,19 @@ Microsoft.Batch,Microsoft.Batch/batchAccounts/certificates,5,,0,,0,5,false,spec_
 Microsoft.Batch,Microsoft.Batch/batchAccounts/pools,154,,0,batch.azure.hfl.dev/BatchAccountsPool,154,0,false,spec_api=2025-06-01; ours_api=2025-06-01,146,0,146,0
 Microsoft.Billing,Microsoft.Billing/billingAccounts/associatedTenants,5,,0,billing.azure.hfl.dev/BillingAccountsAssociatedTenant,5,0,false,spec_api=2024-04-01; ours_api=2024-04-01,5,0,5,0
 Microsoft.Billing,Microsoft.Billing/billingAccounts/billingProfiles,60,,0,billing.azure.hfl.dev/BillingAccountsBillingProfile,60,0,false,spec_api=2024-04-01; ours_api=2024-04-01,60,0,60,0
-Microsoft.Billing,Microsoft.Billing/billingAccounts/billingProfiles/customers/policies,6,,0,,0,6,false,spec_api=2024-04-01,6,0,0,6
+Microsoft.Billing,Microsoft.Billing/billingAccounts/billingProfiles/customers/policies,6,,0,,0,6,false,spec_api=2024-04-01,6,0,6,0
 Microsoft.Billing,Microsoft.Billing/billingAccounts/billingProfiles/customers/transfers,2,,0,,0,2,false,spec_api=2024-04-01,2,0,0,2
 Microsoft.Billing,Microsoft.Billing/billingAccounts/billingProfiles/instructions,4,,0,,0,4,false,spec_api=2020-05-01,4,0,0,4
 Microsoft.Billing,Microsoft.Billing/billingAccounts/billingProfiles/invoiceSections,6,,0,billing.azure.hfl.dev/BillingAccountsBillingProfilesInvoiceSection,6,0,false,spec_api=2024-04-01; ours_api=2024-04-01,6,0,6,0
 Microsoft.Billing,Microsoft.Billing/billingAccounts/billingProfiles/invoiceSections/transfers,1,,0,,0,1,false,spec_api=2024-04-01,1,0,0,1
-Microsoft.Billing,Microsoft.Billing/billingAccounts/billingProfiles/policies,13,,0,,0,13,false,spec_api=2024-04-01,9,0,0,9
+Microsoft.Billing,Microsoft.Billing/billingAccounts/billingProfiles/policies,13,,0,billing.azure.hfl.dev/BillingAccountsBillingProfilesPolicy,13,0,false,spec_api=2024-04-01; ours_api=2024-04-01,9,0,9,0
 Microsoft.Billing,Microsoft.Billing/billingAccounts/billingRoleAssignments,8,,0,billing.azure.hfl.dev/BillingAccountsBillingRoleAssignment,8,0,false,spec_api=2024-04-01; ours_api=2024-04-01,8,0,8,0
-Microsoft.Billing,Microsoft.Billing/billingAccounts/billingSubscriptionAliases,17,,0,,0,17,false,spec_api=2024-04-01,17,0,0,17
-Microsoft.Billing,Microsoft.Billing/billingAccounts/customers/policies,6,,0,,0,6,false,spec_api=2024-04-01,0,0,0,0
+Microsoft.Billing,Microsoft.Billing/billingAccounts/billingSubscriptionAliases,17,,0,billing.azure.hfl.dev/BillingAccountsBillingSubscriptionAlias,16,1,false,spec_api=2024-04-01; ours_api=2024-04-01,17,0,16,1
+Microsoft.Billing,Microsoft.Billing/billingAccounts/customers/policies,6,,0,billing.azure.hfl.dev/BillingAccountsCustomersPolicy,6,0,false,spec_api=2024-04-01; ours_api=2024-04-01,0,0,0,0
 Microsoft.Billing,Microsoft.Billing/billingAccounts/departments/billingRoleAssignments,8,,0,billing.azure.hfl.dev/BillingAccountsDepartmentsBillingRoleAssignment,8,0,false,spec_api=2024-04-01; ours_api=2024-04-01,0,0,0,0
 Microsoft.Billing,Microsoft.Billing/billingAccounts/enrollmentAccounts/billingRoleAssignments,8,,0,billing.azure.hfl.dev/BillingAccountsEnrollmentAccountsBillingRoleAssignment,8,0,false,spec_api=2024-04-01; ours_api=2024-04-01,0,0,0,0
 Microsoft.Billing,Microsoft.Billing/billingAccounts/migrations,3,,0,,0,3,false,spec_api=2024-08-01-preview; spec-preview-only,3,0,0,3
-Microsoft.Billing,Microsoft.Billing/billingAccounts/policies,11,,0,,0,11,false,spec_api=2024-04-01,7,0,0,7
+Microsoft.Billing,Microsoft.Billing/billingAccounts/policies,11,,0,billing.azure.hfl.dev/BillingAccountsPolicy,11,0,false,spec_api=2024-04-01; ours_api=2024-04-01,7,0,7,0
 Microsoft.Billing,Microsoft.Billing/billingRequests,19,,0,,0,19,false,spec_api=2024-04-01,19,0,0,19
 Microsoft.Billing,Microsoft.Billing/promotions,4,,0,,0,4,false,spec_api=2020-11-01-preview; spec-preview-only,4,0,0,4
 Microsoft.BillingBenefits,Microsoft.BillingBenefits/conditionalCredits,30,,0,billingbenefits.azure.hfl.dev/ConditionalCredit,30,0,false,spec_api=2026-06-01; ours_api=2026-06-01,30,0,30,0
@@ -529,8 +529,8 @@ Microsoft.BillingBenefits,Microsoft.BillingBenefits/credits/sources,21,,0,billin
 Microsoft.BillingBenefits,Microsoft.BillingBenefits/discounts,46,,0,billingbenefits.azure.hfl.dev/Discount,46,0,false,spec_api=2026-06-01; ours_api=2026-06-01,36,0,36,0
 Microsoft.BillingBenefits,Microsoft.BillingBenefits/freeServices,23,,0,billingbenefits.azure.hfl.dev/FreeService,23,0,false,spec_api=2026-06-01; ours_api=2026-06-01,13,0,13,0
 Microsoft.BillingBenefits,Microsoft.BillingBenefits/maccs,62,,0,billingbenefits.azure.hfl.dev/Macc,62,0,false,spec_api=2026-06-01; ours_api=2026-06-01,43,0,43,0
-Microsoft.BillingBenefits,Microsoft.BillingBenefits/reservationOrderAliases,20,,0,,0,20,false,spec_api=2026-06-01,20,0,0,20
-Microsoft.BillingBenefits,Microsoft.BillingBenefits/savingsPlanOrderAliases,17,,0,,0,17,false,spec_api=2026-06-01,11,0,0,11
+Microsoft.BillingBenefits,Microsoft.BillingBenefits/reservationOrderAliases,20,,0,billingbenefits.azure.hfl.dev/ReservationOrderAlias,20,0,false,spec_api=2026-06-01; ours_api=2026-06-01,20,0,20,0
+Microsoft.BillingBenefits,Microsoft.BillingBenefits/savingsPlanOrderAliases,17,,0,billingbenefits.azure.hfl.dev/SavingsPlanOrderAlias,17,0,false,spec_api=2026-06-01; ours_api=2026-06-01,11,0,11,0
 Microsoft.BillingTrust,Microsoft.BillingTrust/assessments,4,,0,,0,4,false,spec_api=2026-03-17-preview; spec-preview-only,4,0,0,4
 Microsoft.BillingTrust,Microsoft.BillingTrust/assessments/rules,5,,0,,0,5,false,spec_api=2026-03-17-preview; spec-preview-only,5,0,0,5
 Microsoft.Blueprint,Microsoft.Blueprint/blueprintAssignments,19,,0,,0,19,false,spec_api=2018-11-01-preview; spec-preview-only,19,0,0,19
@@ -614,12 +614,12 @@ Microsoft.CognitiveServices,Microsoft.CognitiveServices/quotaTiers,1,,0,,0,1,fal
 Microsoft.CognitiveServices,Microsoft.CognitiveServices/raiExternalSafetyProviders,7,,0,cognitiveservices.azure.hfl.dev/RaiExternalSafetyProvider,7,0,false,spec_api=2026-09-01; ours_api=2026-09-01,0,0,0,0
 Microsoft.CognitiveServices,Microsoft.CognitiveServices/raiPolicy,35,,0,cognitiveservices.azure.hfl.dev/RaiPolicy,35,0,false,spec_api=2026-09-01; ours_api=2026-09-01,0,0,0,0
 Microsoft.Communication,Microsoft.Communication/communicationServices,8,communication.azure.com/CommunicationService,6,,0,2,false,spec_api=2026-03-18; official_api=2023-04-01; official-api-differs-from-spec,8,6,0,2
-Microsoft.Communication,Microsoft.Communication/communicationServices/smtpUsernames,3,,0,,0,3,false,spec_api=2026-03-18,3,0,0,3
+Microsoft.Communication,Microsoft.Communication/communicationServices/smtpUsernames,3,,0,communication.azure.hfl.dev/CommunicationServicesSmtpUsername,3,0,false,spec_api=2026-03-18; ours_api=2026-03-18,3,0,3,0
 Microsoft.Communication,Microsoft.Communication/emailServices,3,communication.azure.com/EmailService,3,,0,0,false,spec_api=2026-03-18; official_api=2023-04-01; official-api-differs-from-spec,3,3,0,0
 Microsoft.Communication,Microsoft.Communication/emailServices/domains,4,communication.azure.com/Domain,4,,0,0,false,spec_api=2026-03-18; official_api=2023-04-01; official-api-differs-from-spec,4,4,0,0
 Microsoft.Communication,Microsoft.Communication/emailServices/domains/senderUsernames,2,communication.azure.com/SenderUsername,2,,0,0,false,spec_api=2026-03-18; official_api=2023-04-01; official-api-differs-from-spec,2,2,0,0
-Microsoft.Communication,Microsoft.Communication/emailServices/domains/suppressionLists,1,,0,,0,1,false,spec_api=2026-03-18,1,0,0,1
-Microsoft.Communication,Microsoft.Communication/emailServices/domains/suppressionLists/suppressionListAddresses,4,,0,,0,4,false,spec_api=2026-03-18,4,0,0,4
+Microsoft.Communication,Microsoft.Communication/emailServices/domains/suppressionLists,1,,0,communication.azure.hfl.dev/EmailServicesDomainsSuppressionList,1,0,false,spec_api=2026-03-18; ours_api=2026-03-18,1,0,1,0
+Microsoft.Communication,Microsoft.Communication/emailServices/domains/suppressionLists/suppressionListAddresses,4,,0,communication.azure.hfl.dev/EmailServicesDomainsSuppressionListsAddress,4,0,false,spec_api=2026-03-18; ours_api=2026-03-18,4,0,4,0
 Microsoft.Community,Microsoft.Community/communityTrainings,22,,0,community.azure.hfl.dev/CommunityTraining,22,0,false,spec_api=2023-11-01; ours_api=2023-11-01,22,0,22,0
 Microsoft.Compute,Microsoft.Compute/availabilitySets,14,compute.azure.com/AvailabilitySet,11,,0,3,false,spec_api=2026-04-01; official_api=2024-11-01; official-api-differs-from-spec,14,11,2,1
 Microsoft.Compute,Microsoft.Compute/capacityReservationGroups,5,compute.azure.com/CapacityReservationGroup,5,,0,0,false,spec_api=2026-04-01; official_api=2025-04-01; official-api-differs-from-spec,5,5,0,0
@@ -1837,7 +1837,7 @@ Microsoft.RecommendationsService,Microsoft.RecommendationsService/accounts/servi
 Microsoft.RecoveryServices,Microsoft.RecoveryServices/vaults,37,,0,recoveryservices.azure.hfl.dev/Vault,35,2,false,spec_api=2026-07-01; ours_api=2026-07-01,37,0,35,2
 Microsoft.RecoveryServices,Microsoft.RecoveryServices/vaults/backupconfig,11,,0,recoveryservices.azure.hfl.dev/VaultsBackupConfig,11,0,false,spec_api=2026-10-01; ours_api=2026-07-01; ours-api-differs-from-spec,11,0,11,0
 Microsoft.RecoveryServices,Microsoft.RecoveryServices/vaults/backupEncryptionConfigs,8,,0,recoveryservices.azure.hfl.dev/VaultsBackupEncryptionConfig,8,0,false,spec_api=2026-10-01; ours_api=2026-07-01; ours-api-differs-from-spec,8,0,8,0
-Microsoft.RecoveryServices,Microsoft.RecoveryServices/vaults/backupFabrics/backupProtectionIntent,11,,0,,0,11,false,spec_api=2026-10-01,11,0,0,11
+Microsoft.RecoveryServices,Microsoft.RecoveryServices/vaults/backupFabrics/backupProtectionIntent,11,,0,recoveryservices.azure.hfl.dev/VaultsBackupProtectionIntent,11,0,false,spec_api=2026-10-01; ours_api=2026-07-01; ours-api-differs-from-spec,11,0,11,0
 Microsoft.RecoveryServices,Microsoft.RecoveryServices/vaults/backupFabrics/protectionContainers,42,,0,recoveryservices.azure.hfl.dev/VaultsProtectionContainer,6,36,false,spec_api=2026-10-01; ours_api=2026-07-01; ours-api-differs-from-spec,42,0,6,36
 Microsoft.RecoveryServices,Microsoft.RecoveryServices/vaults/backupFabrics/protectionContainers/protectedItems,57,,0,recoveryservices.azure.hfl.dev/VaultsProtectedFileShare;recoveryservices.azure.hfl.dev/VaultsProtectedItem,5,52,false,spec_api=2026-10-01; ours_api=2026-07-01; ours-api-differs-from-spec,57,0,5,52
 Microsoft.RecoveryServices,Microsoft.RecoveryServices/vaults/backupPolicies,140,,0,recoveryservices.azure.hfl.dev/VaultsBackupPolicy,137,3,false,spec_api=2026-10-01; ours_api=2026-07-01; ours-api-differs-from-spec,74,0,71,3
@@ -1855,7 +1855,7 @@ Microsoft.RecoveryServices,Microsoft.RecoveryServices/vaults/replicationFabrics/
 Microsoft.RecoveryServices,Microsoft.RecoveryServices/vaults/replicationFabrics/replicationProtectionContainers/replicationProtectionClusters,163,,0,recoveryservices.azure.hfl.dev/VaultsReplicationProtectionCluster,162,1,false,spec_api=2026-07-01; ours_api=2026-07-01,135,0,134,1
 Microsoft.RecoveryServices,Microsoft.RecoveryServices/vaults/replicationFabrics/replicationProtectionContainers/replicationProtectionContainerMappings,12,,0,recoveryservices.azure.hfl.dev/VaultsReplicationProtectionContainerMapping,12,0,false,spec_api=2026-07-01; ours_api=2026-07-01,12,0,12,0
 Microsoft.RecoveryServices,Microsoft.RecoveryServices/vaults/replicationFabrics/replicationRecoveryServicesProviders,18,,0,recoveryservices.azure.hfl.dev/VaultsReplicationRecoveryServicesProvider,18,0,false,spec_api=2026-07-01; ours_api=2026-07-01,18,0,18,0
-Microsoft.RecoveryServices,Microsoft.RecoveryServices/vaults/replicationFabrics/replicationStorageClassifications/replicationStorageClassificationMappings,1,,0,,0,1,false,spec_api=2026-07-01,1,0,0,1
+Microsoft.RecoveryServices,Microsoft.RecoveryServices/vaults/replicationFabrics/replicationStorageClassifications/replicationStorageClassificationMappings,1,,0,recoveryservices.azure.hfl.dev/VaultsReplicationStorageClassificationMapping,1,0,false,spec_api=2026-07-01; ours_api=2026-07-01,1,0,1,0
 Microsoft.RecoveryServices,Microsoft.RecoveryServices/vaults/replicationFabrics/replicationvCenters,5,,0,recoveryservices.azure.hfl.dev/VaultsReplicationvCenter,5,0,false,spec_api=2026-07-01; ours_api=2026-07-01,5,0,5,0
 Microsoft.RecoveryServices,Microsoft.RecoveryServices/vaults/replicationPolicies,22,,0,recoveryservices.azure.hfl.dev/VaultsReplicationPolicy,22,0,false,spec_api=2026-07-01; ours_api=2026-07-01,22,0,22,0
 Microsoft.RecoveryServices,Microsoft.RecoveryServices/vaults/replicationProtectionIntents,55,,0,recoveryservices.azure.hfl.dev/VaultsReplicationProtectionIntent,55,0,false,spec_api=2026-07-01; ours_api=2026-07-01,47,0,47,0
@@ -1906,8 +1906,8 @@ Microsoft.ScVmm,Microsoft.ScVmm/virtualNetworks,7,,0,scvmm.azure.hfl.dev/Virtual
 Microsoft.ScVmm,Microsoft.ScVmm/vmmServers,8,,0,scvmm.azure.hfl.dev/VmmServer,8,0,false,spec_api=2025-03-13; ours_api=2025-03-13,8,0,8,0
 Microsoft.ScVmm,Microsoft.ScVmm/vmmServers/inventoryItems,5,,0,,0,5,false,spec_api=2025-03-13,5,0,0,5
 Microsoft.Search,Microsoft.Search/searchServices,21,search.azure.com/SearchService,13,,0,8,false,spec_api=2026-11-01; official_api=2023-11-01; official-api-differs-from-spec,21,13,0,8
-Microsoft.Search,Microsoft.Search/searchServices/privateEndpointConnections,6,,0,,0,6,false,spec_api=2026-11-01,6,0,0,6
-Microsoft.Search,Microsoft.Search/searchServices/sharedPrivateLinkResources,6,,0,,0,6,false,spec_api=2026-11-01,6,0,0,6
+Microsoft.Search,Microsoft.Search/searchServices/privateEndpointConnections,6,,0,search.azure.hfl.dev/SearchServicesPrivateEndpointConnection,5,1,false,spec_api=2026-11-01; ours_api=2026-11-01,6,0,5,1
+Microsoft.Search,Microsoft.Search/searchServices/sharedPrivateLinkResources,6,,0,search.azure.hfl.dev/SearchServicesSharedPrivateLinkResource,4,2,false,spec_api=2026-11-01; ours_api=2026-11-01,6,0,4,2
 Microsoft.SecretSyncController,Microsoft.SecretSyncController/azureKeyVaultSecretProviderClasses,9,,0,,0,9,false,spec_api=2026-09-25-preview; spec-preview-only,9,0,0,9
 Microsoft.SecretSyncController,Microsoft.SecretSyncController/secretSyncs,10,,0,,0,10,false,spec_api=2026-09-25-preview; spec-preview-only,10,0,0,10
 Microsoft.Security,Microsoft.Security/advancedThreatProtectionSettings,1,,0,security.azure.hfl.dev/AdvancedThreatProtectionSetting,1,0,false,spec_api=2019-01-01; ours_api=2019-01-01,1,0,1,0
@@ -2325,7 +2325,7 @@ Microsoft.Web,Microsoft.Web/sites/privateAccess,7,,0,web.azure.hfl.dev/SitesPriv
 Microsoft.Web,Microsoft.Web/sites/privateEndpointConnections,6,,0,web.azure.hfl.dev/SitesPrivateEndpointConnection,5,1,false,spec_api=2026-07-15; ours_api=2026-07-15,0,0,0,0
 Microsoft.Web,Microsoft.Web/sites/publicCertificates,3,,0,web.azure.hfl.dev/SitesPublicCertificate,3,0,false,spec_api=2026-07-15; ours_api=2026-07-15,3,0,3,0
 Microsoft.Web,Microsoft.Web/sites/sitecontainers,16,,0,web.azure.hfl.dev/SitesSitecontainer,16,0,false,spec_api=2026-07-15; ours_api=2026-07-15,16,0,16,0
-Microsoft.Web,Microsoft.Web/sites/siteextensions,0,,0,,0,0,false,spec_api=2026-07-15,0,0,0,0
+Microsoft.Web,Microsoft.Web/sites/siteextensions,0,,0,web.azure.hfl.dev/SitesSiteextension,0,0,false,spec_api=2026-07-15; ours_api=2026-07-15,0,0,0,0
 Microsoft.Web,Microsoft.Web/sites/slots,244,,0,web.azure.hfl.dev/SitesSlot,244,0,false,spec_api=2026-07-15; ours_api=2026-07-15,0,0,0,0
 Microsoft.Web,Microsoft.Web/sites/slots/backups,15,,0,,0,15,false,spec_api=2015-08-01,0,0,0,0
 Microsoft.Web,Microsoft.Web/sites/slots/basicPublishingCredentialsPolicies,2,,0,web.azure.hfl.dev/SitesSlotsBasicPublishingCredentialsPolicyFtp;web.azure.hfl.dev/SitesSlotsBasicPublishingCredentialsPolicyScm,2,0,false,spec_api=2026-07-15; ours_api=2026-07-15,0,0,0,0
@@ -2347,7 +2347,7 @@ Microsoft.Web,Microsoft.Web/sites/slots/privateAccess,7,,0,web.azure.hfl.dev/Sit
 Microsoft.Web,Microsoft.Web/sites/slots/privateEndpointConnections,6,,0,web.azure.hfl.dev/SitesSlotsPrivateEndpointConnection,5,1,false,spec_api=2026-07-15; ours_api=2026-07-15,0,0,0,0
 Microsoft.Web,Microsoft.Web/sites/slots/publicCertificates,3,,0,web.azure.hfl.dev/SitesSlotsPublicCertificate,3,0,false,spec_api=2026-07-15; ours_api=2026-07-15,0,0,0,0
 Microsoft.Web,Microsoft.Web/sites/slots/sitecontainers,16,,0,web.azure.hfl.dev/SitesSlotsSitecontainer,16,0,false,spec_api=2026-07-15; ours_api=2026-07-15,0,0,0,0
-Microsoft.Web,Microsoft.Web/sites/slots/siteextensions,0,,0,,0,0,false,spec_api=2026-07-15,0,0,0,0
+Microsoft.Web,Microsoft.Web/sites/slots/siteextensions,0,,0,web.azure.hfl.dev/SitesSlotsSiteextension,0,0,false,spec_api=2026-07-15; ours_api=2026-07-15,0,0,0,0
 Microsoft.Web,Microsoft.Web/sites/slots/sourcecontrols,15,,0,web.azure.hfl.dev/SitesSlotsSourcecontrol,15,0,false,spec_api=2026-07-15; ours_api=2026-07-15,15,15,0,0
 Microsoft.Web,Microsoft.Web/sites/slots/virtualNetworkConnections,5,,0,web.azure.hfl.dev/SitesSlotsVirtualNetworkConnection,5,0,false,spec_api=2026-07-15; ours_api=2026-07-15,5,0,5,0
 Microsoft.Web,Microsoft.Web/sites/slots/virtualNetworkConnections/gateways,3,,0,web.azure.hfl.dev/SitesSlotsVirtualNetworkConnectionsGateway,3,0,false,spec_api=2026-07-15; ours_api=2026-07-15,0,0,0,0

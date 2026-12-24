@@ -7,9 +7,17 @@ BillingAccountsBillingProfileExtension: Object (0 properties)
 
 BillingAccountsBillingProfilesInvoiceSectionExtension: Object (0 properties)
 
+BillingAccountsBillingProfilesPolicyExtension: Object (0 properties)
+
 BillingAccountsBillingRoleAssignmentExtension: Object (0 properties)
+
+BillingAccountsBillingSubscriptionAliasExtension: Object (0 properties)
+
+BillingAccountsCustomersPolicyExtension: Object (0 properties)
 
 BillingAccountsDepartmentsBillingRoleAssignmentExtension: Object (0 properties)
 
 BillingAccountsEnrollmentAccountsBillingRoleAssignmentExtension: Object (0 properties)
+
+BillingAccountsPolicyExtension: Object (0 properties)
 

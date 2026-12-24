@@ -13,7 +13,11 @@ no_list: true
 | BillingAccountsAssociatedTenant                        | 2024-04-01  | v20240401   | v0.1.0         | -      |
 | BillingAccountsBillingProfile                          | 2024-04-01  | v20240401   | v0.1.0         | -      |
 | BillingAccountsBillingProfilesInvoiceSection           | 2024-04-01  | v20240401   | v0.1.0         | -      |
+| BillingAccountsBillingProfilesPolicy                   | 2024-04-01  | v20240401   | v0.1.0         | -      |
 | BillingAccountsBillingRoleAssignment                   | 2024-04-01  | v20240401   | v0.1.0         | -      |
+| BillingAccountsBillingSubscriptionAlias                | 2024-04-01  | v20240401   | v0.1.0         | -      |
+| BillingAccountsCustomersPolicy                         | 2024-04-01  | v20240401   | v0.1.0         | -      |
 | BillingAccountsDepartmentsBillingRoleAssignment        | 2024-04-01  | v20240401   | v0.1.0         | -      |
 | BillingAccountsEnrollmentAccountsBillingRoleAssignment | 2024-04-01  | v20240401   | v0.1.0         | -      |
+| BillingAccountsPolicy                                  | 2024-04-01  | v20240401   | v0.1.0         | -      |
 

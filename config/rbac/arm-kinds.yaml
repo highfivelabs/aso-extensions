@@ -46,6 +46,7 @@ rules:
   - cloudngfw.azure.hfl.dev
   - codesigning.azure.hfl.dev
   - cognitiveservices.azure.hfl.dev
+  - communication.azure.hfl.dev
   - community.azure.hfl.dev
   - commvault.azure.hfl.dev
   - compute.azure.hfl.dev
@@ -167,6 +168,7 @@ rules:
   - resourcegraph.azure.hfl.dev
   - resources.azure.hfl.dev
   - scvmm.azure.hfl.dev
+  - search.azure.hfl.dev
   - security.azure.hfl.dev
   - securityandcompliance.azure.hfl.dev
   - securityinsights.azure.hfl.dev
@@ -238,6 +240,7 @@ rules:
   - cloudngfw.azure.hfl.dev
   - codesigning.azure.hfl.dev
   - cognitiveservices.azure.hfl.dev
+  - communication.azure.hfl.dev
   - community.azure.hfl.dev
   - commvault.azure.hfl.dev
   - compute.azure.hfl.dev
@@ -359,6 +362,7 @@ rules:
   - resourcegraph.azure.hfl.dev
   - resources.azure.hfl.dev
   - scvmm.azure.hfl.dev
+  - search.azure.hfl.dev
   - security.azure.hfl.dev
   - securityandcompliance.azure.hfl.dev
   - securityinsights.azure.hfl.dev

@@ -73,6 +73,10 @@ ServiceContentTypeExtension: Object (0 properties)
 
 ServiceContentTypesContentItemExtension: Object (0 properties)
 
+ServiceNotificationsRecipientEmailExtension: Object (0 properties)
+
+ServiceNotificationsRecipientUserExtension: Object (0 properties)
+
 ServicePortalconfigExtension: Object (0 properties)
 
 ServicePortalsettingsDelegationExtension: Object (0 properties)
@@ -84,6 +88,10 @@ ServicePortalsettingsSignupExtension: Object (0 properties)
 ServiceTemplateExtension: Object (0 properties)
 
 ServiceTenantExtension: Object (0 properties)
+
+ServiceWorkspacesNotificationsRecipientEmailExtension: Object (0 properties)
+
+ServiceWorkspacesNotificationsRecipientUserExtension: Object (0 properties)
 
 TagApiLinkExtension: Object (0 properties)
 

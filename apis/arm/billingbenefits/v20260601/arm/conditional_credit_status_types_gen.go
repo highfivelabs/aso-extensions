@@ -515,21 +515,3 @@ var milestoneStatus_STATUS_Values = map[string]MilestoneStatus_STATUS{
 	"scheduled":         MilestoneStatus_STATUS_Scheduled,
 	"unknown":           MilestoneStatus_STATUS_Unknown,
 }
-
-// Represent benefit term in ISO 8601 format.
-type Term_STATUS string
-
-const (
-	Term_STATUS_P1M = Term_STATUS("P1M")
-	Term_STATUS_P1Y = Term_STATUS("P1Y")
-	Term_STATUS_P3Y = Term_STATUS("P3Y")
-	Term_STATUS_P5Y = Term_STATUS("P5Y")
-)
-
-// Mapping from string to Term_STATUS
-var term_STATUS_Values = map[string]Term_STATUS{
-	"p1m": Term_STATUS_P1M,
-	"p1y": Term_STATUS_P1Y,
-	"p3y": Term_STATUS_P3Y,
-	"p5y": Term_STATUS_P5Y,
-}

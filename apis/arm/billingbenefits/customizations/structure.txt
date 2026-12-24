@@ -13,3 +13,7 @@ FreeServiceExtension: Object (0 properties)
 
 MaccExtension: Object (0 properties)
 
+ReservationOrderAliasExtension: Object (0 properties)
+
+SavingsPlanOrderAliasExtension: Object (0 properties)
+

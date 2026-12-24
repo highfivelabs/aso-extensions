@@ -95,82 +95,86 @@ title: Supported Resources
 
 ### Released
 
-| Resource                                | ARM Version | CRD Version | Supported From | Sample |
-|-----------------------------------------|-------------|-------------|----------------|--------|
-| AiGateway                               | 2026-11-01  | v20261101   | v0.1.0         | -      |
-| AiGatewaysApiKey                        | 2026-11-01  | v20261101   | v0.1.0         | -      |
-| AiGatewaysWorkspacesAlias               | 2026-11-01  | v20261101   | v0.1.0         | -      |
-| AiGatewaysWorkspacesModelProvider       | 2026-11-01  | v20261101   | v0.1.0         | -      |
-| AiGatewaysWorkspacesModelProvidersModel | 2026-11-01  | v20261101   | v0.1.0         | -      |
-| AiGatewaysWorkspacesTelemetryExporter   | 2026-11-01  | v20261101   | v0.1.0         | -      |
-| AiGatewaysWorkspacesToolServer          | 2026-11-01  | v20261101   | v0.1.0         | -      |
-| ApiOperation                            | 2024-05-01  | v20240501   | v0.1.0         | -      |
-| ApiOperationPolicy                      | 2024-05-01  | v20240501   | v0.1.0         | -      |
-| ApiOperationTag                         | 2024-05-01  | v20240501   | v0.1.0         | -      |
-| ApiRelease                              | 2024-05-01  | v20240501   | v0.1.0         | -      |
-| ApiResolver                             | 2024-05-01  | v20240501   | v0.1.0         | -      |
-| ApiResolverPolicy                       | 2024-05-01  | v20240501   | v0.1.0         | -      |
-| ApiSchema                               | 2024-05-01  | v20240501   | v0.1.0         | -      |
-| ApiTag                                  | 2024-05-01  | v20240501   | v0.1.0         | -      |
-| ApiTagDescription                       | 2024-05-01  | v20240501   | v0.1.0         | -      |
-| ApiWiki                                 | 2024-05-01  | v20240501   | v0.1.0         | -      |
-| AuthorizationServer                     | 2024-05-01  | v20240501   | v0.1.0         | -      |
-| Cache                                   | 2024-05-01  | v20240501   | v0.1.0         | -      |
-| Documentation                           | 2024-05-01  | v20240501   | v0.1.0         | -      |
-| Gateway                                 | 2024-05-01  | v20240501   | v0.1.0         | -      |
-| GatewayConfigConnection                 | 2024-05-01  | v20240501   | v0.1.0         | -      |
-| GlobalSchema                            | 2024-05-01  | v20240501   | v0.1.0         | -      |
-| IdentityProvider                        | 2024-05-01  | v20240501   | v0.1.0         | -      |
-| OpenIdConnectProvider                   | 2024-05-01  | v20240501   | v0.1.0         | -      |
-| PolicyRestriction                       | 2024-05-01  | v20240501   | v0.1.0         | -      |
-| PrivateEndpointConnection               | 2024-05-01  | v20240501   | v0.1.0         | -      |
-| ProductApiLink                          | 2024-05-01  | v20240501   | v0.1.0         | -      |
-| ProductGroupLink                        | 2024-05-01  | v20240501   | v0.1.0         | -      |
-| ProductTag                              | 2024-05-01  | v20240501   | v0.1.0         | -      |
-| ProductWiki                             | 2024-05-01  | v20240501   | v0.1.0         | -      |
-| ServiceApisIssue                        | 2024-05-01  | v20240501   | v0.1.0         | -      |
-| ServiceApisIssuesAttachment             | 2024-05-01  | v20240501   | v0.1.0         | -      |
-| ServiceApisIssuesComment                | 2024-05-01  | v20240501   | v0.1.0         | -      |
-| ServiceContentType                      | 2024-05-01  | v20240501   | v0.1.0         | -      |
-| ServiceContentTypesContentItem          | 2024-05-01  | v20240501   | v0.1.0         | -      |
-| ServicePortalconfig                     | 2024-05-01  | v20240501   | v0.1.0         | -      |
-| ServicePortalsettingsDelegation         | 2024-05-01  | v20240501   | v0.1.0         | -      |
-| ServicePortalsettingsSignin             | 2024-05-01  | v20240501   | v0.1.0         | -      |
-| ServicePortalsettingsSignup             | 2024-05-01  | v20240501   | v0.1.0         | -      |
-| ServiceTemplate                         | 2024-05-01  | v20240501   | v0.1.0         | -      |
-| ServiceTenant                           | 2024-05-01  | v20240501   | v0.1.0         | -      |
-| Tag                                     | 2024-05-01  | v20240501   | v0.1.0         | -      |
-| TagApiLink                              | 2024-05-01  | v20240501   | v0.1.0         | -      |
-| TagOperationLink                        | 2024-05-01  | v20240501   | v0.1.0         | -      |
-| TagProductLink                          | 2024-05-01  | v20240501   | v0.1.0         | -      |
-| Workspace                               | 2024-05-01  | v20240501   | v0.1.0         | -      |
-| WorkspaceApi                            | 2024-05-01  | v20240501   | v0.1.0         | -      |
-| WorkspaceApiDiagnostic                  | 2024-05-01  | v20240501   | v0.1.0         | -      |
-| WorkspaceApiOperation                   | 2024-05-01  | v20240501   | v0.1.0         | -      |
-| WorkspaceApiOperationPolicy             | 2024-05-01  | v20240501   | v0.1.0         | -      |
-| WorkspaceApiPolicy                      | 2024-05-01  | v20240501   | v0.1.0         | -      |
-| WorkspaceApiRelease                     | 2024-05-01  | v20240501   | v0.1.0         | -      |
-| WorkspaceApiSchema                      | 2024-05-01  | v20240501   | v0.1.0         | -      |
-| WorkspaceApiVersionSet                  | 2024-05-01  | v20240501   | v0.1.0         | -      |
-| WorkspaceBackend                        | 2024-05-01  | v20240501   | v0.1.0         | -      |
-| WorkspaceCertificate                    | 2024-05-01  | v20240501   | v0.1.0         | -      |
-| WorkspaceDiagnostic                     | 2024-05-01  | v20240501   | v0.1.0         | -      |
-| WorkspaceGroup                          | 2024-05-01  | v20240501   | v0.1.0         | -      |
-| WorkspaceGroupUser                      | 2024-05-01  | v20240501   | v0.1.0         | -      |
-| WorkspaceLogger                         | 2024-05-01  | v20240501   | v0.1.0         | -      |
-| WorkspaceNamedValue                     | 2024-05-01  | v20240501   | v0.1.0         | -      |
-| WorkspacePolicy                         | 2024-05-01  | v20240501   | v0.1.0         | -      |
-| WorkspacePolicyFragment                 | 2024-05-01  | v20240501   | v0.1.0         | -      |
-| WorkspaceProduct                        | 2024-05-01  | v20240501   | v0.1.0         | -      |
-| WorkspaceProductApiLink                 | 2024-05-01  | v20240501   | v0.1.0         | -      |
-| WorkspaceProductGroupLink               | 2024-05-01  | v20240501   | v0.1.0         | -      |
-| WorkspaceProductPolicy                  | 2024-05-01  | v20240501   | v0.1.0         | -      |
-| WorkspaceSchema                         | 2024-05-01  | v20240501   | v0.1.0         | -      |
-| WorkspaceSubscription                   | 2024-05-01  | v20240501   | v0.1.0         | -      |
-| WorkspaceTag                            | 2024-05-01  | v20240501   | v0.1.0         | -      |
-| WorkspaceTagApiLink                     | 2024-05-01  | v20240501   | v0.1.0         | -      |
-| WorkspaceTagOperationLink               | 2024-05-01  | v20240501   | v0.1.0         | -      |
-| WorkspaceTagProductLink                 | 2024-05-01  | v20240501   | v0.1.0         | -      |
+| Resource                                     | ARM Version | CRD Version | Supported From | Sample |
+|----------------------------------------------|-------------|-------------|----------------|--------|
+| AiGateway                                    | 2026-11-01  | v20261101   | v0.1.0         | -      |
+| AiGatewaysApiKey                             | 2026-11-01  | v20261101   | v0.1.0         | -      |
+| AiGatewaysWorkspacesAlias                    | 2026-11-01  | v20261101   | v0.1.0         | -      |
+| AiGatewaysWorkspacesModelProvider            | 2026-11-01  | v20261101   | v0.1.0         | -      |
+| AiGatewaysWorkspacesModelProvidersModel      | 2026-11-01  | v20261101   | v0.1.0         | -      |
+| AiGatewaysWorkspacesTelemetryExporter        | 2026-11-01  | v20261101   | v0.1.0         | -      |
+| AiGatewaysWorkspacesToolServer               | 2026-11-01  | v20261101   | v0.1.0         | -      |
+| ApiOperation                                 | 2024-05-01  | v20240501   | v0.1.0         | -      |
+| ApiOperationPolicy                           | 2024-05-01  | v20240501   | v0.1.0         | -      |
+| ApiOperationTag                              | 2024-05-01  | v20240501   | v0.1.0         | -      |
+| ApiRelease                                   | 2024-05-01  | v20240501   | v0.1.0         | -      |
+| ApiResolver                                  | 2024-05-01  | v20240501   | v0.1.0         | -      |
+| ApiResolverPolicy                            | 2024-05-01  | v20240501   | v0.1.0         | -      |
+| ApiSchema                                    | 2024-05-01  | v20240501   | v0.1.0         | -      |
+| ApiTag                                       | 2024-05-01  | v20240501   | v0.1.0         | -      |
+| ApiTagDescription                            | 2024-05-01  | v20240501   | v0.1.0         | -      |
+| ApiWiki                                      | 2024-05-01  | v20240501   | v0.1.0         | -      |
+| AuthorizationServer                          | 2024-05-01  | v20240501   | v0.1.0         | -      |
+| Cache                                        | 2024-05-01  | v20240501   | v0.1.0         | -      |
+| Documentation                                | 2024-05-01  | v20240501   | v0.1.0         | -      |
+| Gateway                                      | 2024-05-01  | v20240501   | v0.1.0         | -      |
+| GatewayConfigConnection                      | 2024-05-01  | v20240501   | v0.1.0         | -      |
+| GlobalSchema                                 | 2024-05-01  | v20240501   | v0.1.0         | -      |
+| IdentityProvider                             | 2024-05-01  | v20240501   | v0.1.0         | -      |
+| OpenIdConnectProvider                        | 2024-05-01  | v20240501   | v0.1.0         | -      |
+| PolicyRestriction                            | 2024-05-01  | v20240501   | v0.1.0         | -      |
+| PrivateEndpointConnection                    | 2024-05-01  | v20240501   | v0.1.0         | -      |
+| ProductApiLink                               | 2024-05-01  | v20240501   | v0.1.0         | -      |
+| ProductGroupLink                             | 2024-05-01  | v20240501   | v0.1.0         | -      |
+| ProductTag                                   | 2024-05-01  | v20240501   | v0.1.0         | -      |
+| ProductWiki                                  | 2024-05-01  | v20240501   | v0.1.0         | -      |
+| ServiceApisIssue                             | 2024-05-01  | v20240501   | v0.1.0         | -      |
+| ServiceApisIssuesAttachment                  | 2024-05-01  | v20240501   | v0.1.0         | -      |
+| ServiceApisIssuesComment                     | 2024-05-01  | v20240501   | v0.1.0         | -      |
+| ServiceContentType                           | 2024-05-01  | v20240501   | v0.1.0         | -      |
+| ServiceContentTypesContentItem               | 2024-05-01  | v20240501   | v0.1.0         | -      |
+| ServiceNotificationsRecipientEmail           | 2024-05-01  | v20240501   | v0.1.0         | -      |
+| ServiceNotificationsRecipientUser            | 2024-05-01  | v20240501   | v0.1.0         | -      |
+| ServicePortalconfig                          | 2024-05-01  | v20240501   | v0.1.0         | -      |
+| ServicePortalsettingsDelegation              | 2024-05-01  | v20240501   | v0.1.0         | -      |
+| ServicePortalsettingsSignin                  | 2024-05-01  | v20240501   | v0.1.0         | -      |
+| ServicePortalsettingsSignup                  | 2024-05-01  | v20240501   | v0.1.0         | -      |
+| ServiceTemplate                              | 2024-05-01  | v20240501   | v0.1.0         | -      |
+| ServiceTenant                                | 2024-05-01  | v20240501   | v0.1.0         | -      |
+| ServiceWorkspacesNotificationsRecipientEmail | 2024-05-01  | v20240501   | v0.1.0         | -      |
+| ServiceWorkspacesNotificationsRecipientUser  | 2024-05-01  | v20240501   | v0.1.0         | -      |
+| Tag                                          | 2024-05-01  | v20240501   | v0.1.0         | -      |
+| TagApiLink                                   | 2024-05-01  | v20240501   | v0.1.0         | -      |
+| TagOperationLink                             | 2024-05-01  | v20240501   | v0.1.0         | -      |
+| TagProductLink                               | 2024-05-01  | v20240501   | v0.1.0         | -      |
+| Workspace                                    | 2024-05-01  | v20240501   | v0.1.0         | -      |
+| WorkspaceApi                                 | 2024-05-01  | v20240501   | v0.1.0         | -      |
+| WorkspaceApiDiagnostic                       | 2024-05-01  | v20240501   | v0.1.0         | -      |
+| WorkspaceApiOperation                        | 2024-05-01  | v20240501   | v0.1.0         | -      |
+| WorkspaceApiOperationPolicy                  | 2024-05-01  | v20240501   | v0.1.0         | -      |
+| WorkspaceApiPolicy                           | 2024-05-01  | v20240501   | v0.1.0         | -      |
+| WorkspaceApiRelease                          | 2024-05-01  | v20240501   | v0.1.0         | -      |
+| WorkspaceApiSchema                           | 2024-05-01  | v20240501   | v0.1.0         | -      |
+| WorkspaceApiVersionSet                       | 2024-05-01  | v20240501   | v0.1.0         | -      |
+| WorkspaceBackend                             | 2024-05-01  | v20240501   | v0.1.0         | -      |
+| WorkspaceCertificate                         | 2024-05-01  | v20240501   | v0.1.0         | -      |
+| WorkspaceDiagnostic                          | 2024-05-01  | v20240501   | v0.1.0         | -      |
+| WorkspaceGroup                               | 2024-05-01  | v20240501   | v0.1.0         | -      |
+| WorkspaceGroupUser                           | 2024-05-01  | v20240501   | v0.1.0         | -      |
+| WorkspaceLogger                              | 2024-05-01  | v20240501   | v0.1.0         | -      |
+| WorkspaceNamedValue                          | 2024-05-01  | v20240501   | v0.1.0         | -      |
+| WorkspacePolicy                              | 2024-05-01  | v20240501   | v0.1.0         | -      |
+| WorkspacePolicyFragment                      | 2024-05-01  | v20240501   | v0.1.0         | -      |
+| WorkspaceProduct                             | 2024-05-01  | v20240501   | v0.1.0         | -      |
+| WorkspaceProductApiLink                      | 2024-05-01  | v20240501   | v0.1.0         | -      |
+| WorkspaceProductGroupLink                    | 2024-05-01  | v20240501   | v0.1.0         | -      |
+| WorkspaceProductPolicy                       | 2024-05-01  | v20240501   | v0.1.0         | -      |
+| WorkspaceSchema                              | 2024-05-01  | v20240501   | v0.1.0         | -      |
+| WorkspaceSubscription                        | 2024-05-01  | v20240501   | v0.1.0         | -      |
+| WorkspaceTag                                 | 2024-05-01  | v20240501   | v0.1.0         | -      |
+| WorkspaceTagApiLink                          | 2024-05-01  | v20240501   | v0.1.0         | -      |
+| WorkspaceTagOperationLink                    | 2024-05-01  | v20240501   | v0.1.0         | -      |
+| WorkspaceTagProductLink                      | 2024-05-01  | v20240501   | v0.1.0         | -      |
 
 ## App
 
@@ -541,9 +545,13 @@ title: Supported Resources
 | BillingAccountsAssociatedTenant                        | 2024-04-01  | v20240401   | v0.1.0         | -      |
 | BillingAccountsBillingProfile                          | 2024-04-01  | v20240401   | v0.1.0         | -      |
 | BillingAccountsBillingProfilesInvoiceSection           | 2024-04-01  | v20240401   | v0.1.0         | -      |
+| BillingAccountsBillingProfilesPolicy                   | 2024-04-01  | v20240401   | v0.1.0         | -      |
 | BillingAccountsBillingRoleAssignment                   | 2024-04-01  | v20240401   | v0.1.0         | -      |
+| BillingAccountsBillingSubscriptionAlias                | 2024-04-01  | v20240401   | v0.1.0         | -      |
+| BillingAccountsCustomersPolicy                         | 2024-04-01  | v20240401   | v0.1.0         | -      |
 | BillingAccountsDepartmentsBillingRoleAssignment        | 2024-04-01  | v20240401   | v0.1.0         | -      |
 | BillingAccountsEnrollmentAccountsBillingRoleAssignment | 2024-04-01  | v20240401   | v0.1.0         | -      |
+| BillingAccountsPolicy                                  | 2024-04-01  | v20240401   | v0.1.0         | -      |
 
 ## BillingBenefits
 
@@ -551,14 +559,16 @@ title: Supported Resources
 
 ### Released
 
-| Resource          | ARM Version | CRD Version | Supported From | Sample |
-|-------------------|-------------|-------------|----------------|--------|
-| ConditionalCredit | 2026-06-01  | v20260601   | v0.1.0         | -      |
-| Credit            | 2026-06-01  | v20260601   | v0.1.0         | -      |
-| CreditsSource     | 2026-06-01  | v20260601   | v0.1.0         | -      |
-| Discount          | 2026-06-01  | v20260601   | v0.1.0         | -      |
-| FreeService       | 2026-06-01  | v20260601   | v0.1.0         | -      |
-| Macc              | 2026-06-01  | v20260601   | v0.1.0         | -      |
+| Resource              | ARM Version | CRD Version | Supported From | Sample |
+|-----------------------|-------------|-------------|----------------|--------|
+| ConditionalCredit     | 2026-06-01  | v20260601   | v0.1.0         | -      |
+| Credit                | 2026-06-01  | v20260601   | v0.1.0         | -      |
+| CreditsSource         | 2026-06-01  | v20260601   | v0.1.0         | -      |
+| Discount              | 2026-06-01  | v20260601   | v0.1.0         | -      |
+| FreeService           | 2026-06-01  | v20260601   | v0.1.0         | -      |
+| Macc                  | 2026-06-01  | v20260601   | v0.1.0         | -      |
+| ReservationOrderAlias | 2026-06-01  | v20260601   | v0.1.0         | -      |
+| SavingsPlanOrderAlias | 2026-06-01  | v20260601   | v0.1.0         | -      |
 
 ## BotService
 
@@ -695,6 +705,18 @@ title: Supported Resources
 | CommitmentPlansAccountAssociation           | 2025-06-01  | v20250601   | v0.1.0         | -      |
 | RaiExternalSafetyProvider                   | 2026-09-01  | v20260901   | v0.1.0         | -      |
 | RaiPolicy                                   | 2026-09-01  | v20260901   | v0.1.0         | -      |
+
+## Communication
+
+<!-- Documentation generated by azure-service-operator-codegen. DO NOT EDIT. -->
+
+### Released
+
+| Resource                                    | ARM Version | CRD Version | Supported From | Sample |
+|---------------------------------------------|-------------|-------------|----------------|--------|
+| CommunicationServicesSmtpUsername           | 2026-03-18  | v20260318   | v0.1.0         | -      |
+| EmailServicesDomainsSuppressionList         | 2026-03-18  | v20260318   | v0.1.0         | -      |
+| EmailServicesDomainsSuppressionListsAddress | 2026-03-18  | v20260318   | v0.1.0         | -      |
 
 ## Community
 
@@ -2534,28 +2556,30 @@ title: Supported Resources
 
 ### Released
 
-| Resource                                    | ARM Version | CRD Version | Supported From | Sample |
-|---------------------------------------------|-------------|-------------|----------------|--------|
-| Vault                                       | 2026-07-01  | v20260701   | v0.1.0         | -      |
-| VaultsBackupConfig                          | 2026-07-01  | v20260701   | v0.1.0         | -      |
-| VaultsBackupEncryptionConfig                | 2026-07-01  | v20260701   | v0.1.0         | -      |
-| VaultsBackupPolicy                          | 2026-07-01  | v20260701   | v0.1.0         | -      |
-| VaultsBackupResourceGuardProxy              | 2026-07-01  | v20260701   | v0.1.0         | -      |
-| VaultsBackupStorageConfig                   | 2026-07-01  | v20260701   | v0.1.0         | -      |
-| VaultsPrivateEndpointConnection             | 2026-07-01  | v20260701   | v0.1.0         | -      |
-| VaultsReplicationAlertSetting               | 2026-07-01  | v20260701   | v0.1.0         | -      |
-| VaultsReplicationFabric                     | 2026-07-01  | v20260701   | v0.1.0         | -      |
-| VaultsReplicationMigrationItem              | 2026-07-01  | v20260701   | v0.1.0         | -      |
-| VaultsReplicationPolicy                     | 2026-07-01  | v20260701   | v0.1.0         | -      |
-| VaultsReplicationProtectedItem              | 2026-07-01  | v20260701   | v0.1.0         | -      |
-| VaultsReplicationProtectionCluster          | 2026-07-01  | v20260701   | v0.1.0         | -      |
-| VaultsReplicationProtectionContainer        | 2026-07-01  | v20260701   | v0.1.0         | -      |
-| VaultsReplicationProtectionContainerMapping | 2026-07-01  | v20260701   | v0.1.0         | -      |
-| VaultsReplicationProtectionIntent           | 2026-07-01  | v20260701   | v0.1.0         | -      |
-| VaultsReplicationRecoveryPlan               | 2026-07-01  | v20260701   | v0.1.0         | -      |
-| VaultsReplicationRecoveryServicesProvider   | 2026-07-01  | v20260701   | v0.1.0         | -      |
-| VaultsReplicationVaultSetting               | 2026-07-01  | v20260701   | v0.1.0         | -      |
-| VaultsReplicationvCenter                    | 2026-07-01  | v20260701   | v0.1.0         | -      |
+| Resource                                      | ARM Version | CRD Version | Supported From | Sample |
+|-----------------------------------------------|-------------|-------------|----------------|--------|
+| Vault                                         | 2026-07-01  | v20260701   | v0.1.0         | -      |
+| VaultsBackupConfig                            | 2026-07-01  | v20260701   | v0.1.0         | -      |
+| VaultsBackupEncryptionConfig                  | 2026-07-01  | v20260701   | v0.1.0         | -      |
+| VaultsBackupPolicy                            | 2026-07-01  | v20260701   | v0.1.0         | -      |
+| VaultsBackupProtectionIntent                  | 2026-07-01  | v20260701   | v0.1.0         | -      |
+| VaultsBackupResourceGuardProxy                | 2026-07-01  | v20260701   | v0.1.0         | -      |
+| VaultsBackupStorageConfig                     | 2026-07-01  | v20260701   | v0.1.0         | -      |
+| VaultsPrivateEndpointConnection               | 2026-07-01  | v20260701   | v0.1.0         | -      |
+| VaultsReplicationAlertSetting                 | 2026-07-01  | v20260701   | v0.1.0         | -      |
+| VaultsReplicationFabric                       | 2026-07-01  | v20260701   | v0.1.0         | -      |
+| VaultsReplicationMigrationItem                | 2026-07-01  | v20260701   | v0.1.0         | -      |
+| VaultsReplicationPolicy                       | 2026-07-01  | v20260701   | v0.1.0         | -      |
+| VaultsReplicationProtectedItem                | 2026-07-01  | v20260701   | v0.1.0         | -      |
+| VaultsReplicationProtectionCluster            | 2026-07-01  | v20260701   | v0.1.0         | -      |
+| VaultsReplicationProtectionContainer          | 2026-07-01  | v20260701   | v0.1.0         | -      |
+| VaultsReplicationProtectionContainerMapping   | 2026-07-01  | v20260701   | v0.1.0         | -      |
+| VaultsReplicationProtectionIntent             | 2026-07-01  | v20260701   | v0.1.0         | -      |
+| VaultsReplicationRecoveryPlan                 | 2026-07-01  | v20260701   | v0.1.0         | -      |
+| VaultsReplicationRecoveryServicesProvider     | 2026-07-01  | v20260701   | v0.1.0         | -      |
+| VaultsReplicationStorageClassificationMapping | 2026-07-01  | v20260701   | v0.1.0         | -      |
+| VaultsReplicationVaultSetting                 | 2026-07-01  | v20260701   | v0.1.0         | -      |
+| VaultsReplicationvCenter                      | 2026-07-01  | v20260701   | v0.1.0         | -      |
 
 ## Relationships
 
@@ -2635,6 +2659,17 @@ title: Supported Resources
 | VirtualMachineTemplate            | 2025-03-13  | v20250313   | v0.1.0         | -      |
 | VirtualNetwork                    | 2025-03-13  | v20250313   | v0.1.0         | -      |
 | VmmServer                         | 2025-03-13  | v20250313   | v0.1.0         | -      |
+
+## Search
+
+<!-- Documentation generated by azure-service-operator-codegen. DO NOT EDIT. -->
+
+### Released
+
+| Resource                                | ARM Version | CRD Version | Supported From | Sample |
+|-----------------------------------------|-------------|-------------|----------------|--------|
+| SearchServicesPrivateEndpointConnection | 2026-11-01  | v20261101   | v0.1.0         | -      |
+| SearchServicesSharedPrivateLinkResource | 2026-11-01  | v20261101   | v0.1.0         | -      |
 
 ## Security
 
@@ -3137,6 +3172,7 @@ title: Supported Resources
 | SitesPrivateEndpointConnection                  | 2026-07-15  | v20260715   | v0.1.0         | -      |
 | SitesPublicCertificate                          | 2026-07-15  | v20260715   | v0.1.0         | -      |
 | SitesSitecontainer                              | 2026-07-15  | v20260715   | v0.1.0         | -      |
+| SitesSiteextension                              | 2026-07-15  | v20260715   | v0.1.0         | -      |
 | SitesSlot                                       | 2026-07-15  | v20260715   | v0.1.0         | -      |
 | SitesSlotsBasicPublishingCredentialsPolicyFtp   | 2026-07-15  | v20260715   | v0.1.0         | -      |
 | SitesSlotsBasicPublishingCredentialsPolicyScm   | 2026-07-15  | v20260715   | v0.1.0         | -      |
@@ -3153,6 +3189,7 @@ title: Supported Resources
 | SitesSlotsPrivateEndpointConnection             | 2026-07-15  | v20260715   | v0.1.0         | -      |
 | SitesSlotsPublicCertificate                     | 2026-07-15  | v20260715   | v0.1.0         | -      |
 | SitesSlotsSitecontainer                         | 2026-07-15  | v20260715   | v0.1.0         | -      |
+| SitesSlotsSiteextension                         | 2026-07-15  | v20260715   | v0.1.0         | -      |
 | SitesSlotsSourcecontrol                         | 2026-07-15  | v20260715   | v0.1.0         | -      |
 | SitesSlotsVirtualNetworkConnection              | 2026-07-15  | v20260715   | v0.1.0         | -      |
 | SitesSlotsVirtualNetworkConnectionsGateway      | 2026-07-15  | v20260715   | v0.1.0         | -      |

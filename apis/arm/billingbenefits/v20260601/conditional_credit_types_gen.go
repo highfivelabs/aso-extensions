@@ -6116,43 +6116,6 @@ var milestoneStatus_STATUS_Values = map[string]MilestoneStatus_STATUS{
 	"unknown":           MilestoneStatus_STATUS_Unknown,
 }
 
-// Represent benefit term in ISO 8601 format.
-// +kubebuilder:validation:Enum={"P1M","P1Y","P3Y","P5Y"}
-type Term string
-
-const (
-	Term_P1M = Term("P1M")
-	Term_P1Y = Term("P1Y")
-	Term_P3Y = Term("P3Y")
-	Term_P5Y = Term("P5Y")
-)
-
-// Mapping from string to Term
-var term_Values = map[string]Term{
-	"p1m": Term_P1M,
-	"p1y": Term_P1Y,
-	"p3y": Term_P3Y,
-	"p5y": Term_P5Y,
-}
-
-// Represent benefit term in ISO 8601 format.
-type Term_STATUS string
-
-const (
-	Term_STATUS_P1M = Term_STATUS("P1M")
-	Term_STATUS_P1Y = Term_STATUS("P1Y")
-	Term_STATUS_P3Y = Term_STATUS("P3Y")
-	Term_STATUS_P5Y = Term_STATUS("P5Y")
-)
-
-// Mapping from string to Term_STATUS
-var term_STATUS_Values = map[string]Term_STATUS{
-	"p1m": Term_STATUS_P1M,
-	"p1y": Term_STATUS_P1Y,
-	"p3y": Term_STATUS_P3Y,
-	"p5y": Term_STATUS_P5Y,
-}
-
 func init() {
 	SchemeBuilder.Register(&ConditionalCredit{}, &ConditionalCreditList{})
 }

@@ -154,6 +154,9 @@ import (
 	cognitiveservices_v20250601s "github.com/highfivelabs/aso-extensions/apis/arm/cognitiveservices/v20250601/storage"
 	cognitiveservices_v20260901 "github.com/highfivelabs/aso-extensions/apis/arm/cognitiveservices/v20260901"
 	cognitiveservices_v20260901s "github.com/highfivelabs/aso-extensions/apis/arm/cognitiveservices/v20260901/storage"
+	communication_customizations "github.com/highfivelabs/aso-extensions/apis/arm/communication/customizations"
+	communication_v20260318 "github.com/highfivelabs/aso-extensions/apis/arm/communication/v20260318"
+	communication_v20260318s "github.com/highfivelabs/aso-extensions/apis/arm/communication/v20260318/storage"
 	community_customizations "github.com/highfivelabs/aso-extensions/apis/arm/community/customizations"
 	community_v20231101 "github.com/highfivelabs/aso-extensions/apis/arm/community/v20231101"
 	community_v20231101s "github.com/highfivelabs/aso-extensions/apis/arm/community/v20231101/storage"
@@ -583,6 +586,9 @@ import (
 	scvmm_customizations "github.com/highfivelabs/aso-extensions/apis/arm/scvmm/customizations"
 	scvmm_v20250313 "github.com/highfivelabs/aso-extensions/apis/arm/scvmm/v20250313"
 	scvmm_v20250313s "github.com/highfivelabs/aso-extensions/apis/arm/scvmm/v20250313/storage"
+	search_customizations "github.com/highfivelabs/aso-extensions/apis/arm/search/customizations"
+	search_v20261101 "github.com/highfivelabs/aso-extensions/apis/arm/search/v20261101"
+	search_v20261101s "github.com/highfivelabs/aso-extensions/apis/arm/search/v20261101/storage"
 	security_customizations "github.com/highfivelabs/aso-extensions/apis/arm/security/customizations"
 	security_v20170801p "github.com/highfivelabs/aso-extensions/apis/arm/security/v20170801preview"
 	security_v20170801ps "github.com/highfivelabs/aso-extensions/apis/arm/security/v20170801preview/storage"
@@ -967,6 +973,8 @@ func getKnownStorageTypes() []*registration.StorageType {
 	result = append(result, &registration.StorageType{Obj: new(apimanagement_v20240501.ServiceApisIssuesComment)})
 	result = append(result, &registration.StorageType{Obj: new(apimanagement_v20240501.ServiceContentType)})
 	result = append(result, &registration.StorageType{Obj: new(apimanagement_v20240501.ServiceContentTypesContentItem)})
+	result = append(result, &registration.StorageType{Obj: new(apimanagement_v20240501.ServiceNotificationsRecipientEmail)})
+	result = append(result, &registration.StorageType{Obj: new(apimanagement_v20240501.ServiceNotificationsRecipientUser)})
 	result = append(result, &registration.StorageType{
 		Obj: new(apimanagement_v20240501.ServicePortalconfig),
 		Indexes: []registration.Index{
@@ -1032,6 +1040,8 @@ func getKnownStorageTypes() []*registration.StorageType {
 			},
 		},
 	})
+	result = append(result, &registration.StorageType{Obj: new(apimanagement_v20240501.ServiceWorkspacesNotificationsRecipientEmail)})
+	result = append(result, &registration.StorageType{Obj: new(apimanagement_v20240501.ServiceWorkspacesNotificationsRecipientUser)})
 	result = append(result, &registration.StorageType{Obj: new(apimanagement_v20240501.Tag)})
 	result = append(result, &registration.StorageType{Obj: new(apimanagement_v20240501.TagApiLink)})
 	result = append(result, &registration.StorageType{Obj: new(apimanagement_v20240501.TagOperationLink)})
@@ -2804,15 +2814,21 @@ func getKnownStorageTypes() []*registration.StorageType {
 	result = append(result, &registration.StorageType{Obj: new(billing_v20240401.BillingAccountsAssociatedTenant)})
 	result = append(result, &registration.StorageType{Obj: new(billing_v20240401.BillingAccountsBillingProfile)})
 	result = append(result, &registration.StorageType{Obj: new(billing_v20240401.BillingAccountsBillingProfilesInvoiceSection)})
+	result = append(result, &registration.StorageType{Obj: new(billing_v20240401.BillingAccountsBillingProfilesPolicy)})
 	result = append(result, &registration.StorageType{Obj: new(billing_v20240401.BillingAccountsBillingRoleAssignment)})
+	result = append(result, &registration.StorageType{Obj: new(billing_v20240401.BillingAccountsBillingSubscriptionAlias)})
+	result = append(result, &registration.StorageType{Obj: new(billing_v20240401.BillingAccountsCustomersPolicy)})
 	result = append(result, &registration.StorageType{Obj: new(billing_v20240401.BillingAccountsDepartmentsBillingRoleAssignment)})
 	result = append(result, &registration.StorageType{Obj: new(billing_v20240401.BillingAccountsEnrollmentAccountsBillingRoleAssignment)})
+	result = append(result, &registration.StorageType{Obj: new(billing_v20240401.BillingAccountsPolicy)})
 	result = append(result, &registration.StorageType{Obj: new(billingbenefits_v20260601.ConditionalCredit)})
 	result = append(result, &registration.StorageType{Obj: new(billingbenefits_v20260601.Credit)})
 	result = append(result, &registration.StorageType{Obj: new(billingbenefits_v20260601.CreditsSource)})
 	result = append(result, &registration.StorageType{Obj: new(billingbenefits_v20260601.Discount)})
 	result = append(result, &registration.StorageType{Obj: new(billingbenefits_v20260601.FreeService)})
 	result = append(result, &registration.StorageType{Obj: new(billingbenefits_v20260601.Macc)})
+	result = append(result, &registration.StorageType{Obj: new(billingbenefits_v20260601.ReservationOrderAlias)})
+	result = append(result, &registration.StorageType{Obj: new(billingbenefits_v20260601.SavingsPlanOrderAlias)})
 	result = append(result, &registration.StorageType{
 		Obj: new(botservice_v20220915.BotService),
 		Indexes: []registration.Index{
@@ -3252,6 +3268,9 @@ func getKnownStorageTypes() []*registration.StorageType {
 			},
 		},
 	})
+	result = append(result, &registration.StorageType{Obj: new(communication_v20260318.CommunicationServicesSmtpUsername)})
+	result = append(result, &registration.StorageType{Obj: new(communication_v20260318.EmailServicesDomainsSuppressionList)})
+	result = append(result, &registration.StorageType{Obj: new(communication_v20260318.EmailServicesDomainsSuppressionListsAddress)})
 	result = append(result, &registration.StorageType{
 		Obj: new(community_v20231101.CommunityTraining),
 		Indexes: []registration.Index{
@@ -7665,6 +7684,7 @@ func getKnownStorageTypes() []*registration.StorageType {
 	result = append(result, &registration.StorageType{Obj: new(recoveryservices_v20260701.VaultsBackupConfig)})
 	result = append(result, &registration.StorageType{Obj: new(recoveryservices_v20260701.VaultsBackupEncryptionConfig)})
 	result = append(result, &registration.StorageType{Obj: new(recoveryservices_v20260701.VaultsBackupPolicy)})
+	result = append(result, &registration.StorageType{Obj: new(recoveryservices_v20260701.VaultsBackupProtectionIntent)})
 	result = append(result, &registration.StorageType{Obj: new(recoveryservices_v20260701.VaultsBackupResourceGuardProxy)})
 	result = append(result, &registration.StorageType{Obj: new(recoveryservices_v20260701.VaultsBackupStorageConfig)})
 	result = append(result, &registration.StorageType{Obj: new(recoveryservices_v20260701.VaultsPrivateEndpointConnection)})
@@ -7679,6 +7699,7 @@ func getKnownStorageTypes() []*registration.StorageType {
 	result = append(result, &registration.StorageType{Obj: new(recoveryservices_v20260701.VaultsReplicationProtectionIntent)})
 	result = append(result, &registration.StorageType{Obj: new(recoveryservices_v20260701.VaultsReplicationRecoveryPlan)})
 	result = append(result, &registration.StorageType{Obj: new(recoveryservices_v20260701.VaultsReplicationRecoveryServicesProvider)})
+	result = append(result, &registration.StorageType{Obj: new(recoveryservices_v20260701.VaultsReplicationStorageClassificationMapping)})
 	result = append(result, &registration.StorageType{Obj: new(recoveryservices_v20260701.VaultsReplicationVaultSetting)})
 	result = append(result, &registration.StorageType{Obj: new(recoveryservices_v20260701.VaultsReplicationvCenter)})
 	result = append(result, &registration.StorageType{Obj: new(relationships_v20260801.DependencyOf)})
@@ -7803,6 +7824,8 @@ func getKnownStorageTypes() []*registration.StorageType {
 			},
 		},
 	})
+	result = append(result, &registration.StorageType{Obj: new(search_v20261101.SearchServicesPrivateEndpointConnection)})
+	result = append(result, &registration.StorageType{Obj: new(search_v20261101.SearchServicesSharedPrivateLinkResource)})
 	result = append(result, &registration.StorageType{Obj: new(security_v20170801p.AutoProvisioningSetting)})
 	result = append(result, &registration.StorageType{Obj: new(security_v20170801p.DeviceSecurityGroup)})
 	result = append(result, &registration.StorageType{Obj: new(security_v20170801p.InformationProtectionPolicy)})
@@ -9365,6 +9388,7 @@ func getKnownStorageTypes() []*registration.StorageType {
 			},
 		},
 	})
+	result = append(result, &registration.StorageType{Obj: new(web_v20260715.SitesSiteextension)})
 	result = append(result, &registration.StorageType{
 		Obj: new(web_v20260715.SitesSlot),
 		Indexes: []registration.Index{
@@ -9509,6 +9533,7 @@ func getKnownStorageTypes() []*registration.StorageType {
 			},
 		},
 	})
+	result = append(result, &registration.StorageType{Obj: new(web_v20260715.SitesSlotsSiteextension)})
 	result = append(result, &registration.StorageType{
 		Obj: new(web_v20260715.SitesSlotsSourcecontrol),
 		Indexes: []registration.Index{
@@ -9873,12 +9898,16 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(apimanagement_v20240501.ServiceApisIssuesComment)},
 		&registration.KnownType{Obj: new(apimanagement_v20240501.ServiceContentType)},
 		&registration.KnownType{Obj: new(apimanagement_v20240501.ServiceContentTypesContentItem)},
+		&registration.KnownType{Obj: new(apimanagement_v20240501.ServiceNotificationsRecipientEmail)},
+		&registration.KnownType{Obj: new(apimanagement_v20240501.ServiceNotificationsRecipientUser)},
 		&registration.KnownType{Obj: new(apimanagement_v20240501.ServicePortalconfig)},
 		&registration.KnownType{Obj: new(apimanagement_v20240501.ServicePortalsettingsDelegation)},
 		&registration.KnownType{Obj: new(apimanagement_v20240501.ServicePortalsettingsSignin)},
 		&registration.KnownType{Obj: new(apimanagement_v20240501.ServicePortalsettingsSignup)},
 		&registration.KnownType{Obj: new(apimanagement_v20240501.ServiceTemplate)},
 		&registration.KnownType{Obj: new(apimanagement_v20240501.ServiceTenant)},
+		&registration.KnownType{Obj: new(apimanagement_v20240501.ServiceWorkspacesNotificationsRecipientEmail)},
+		&registration.KnownType{Obj: new(apimanagement_v20240501.ServiceWorkspacesNotificationsRecipientUser)},
 		&registration.KnownType{Obj: new(apimanagement_v20240501.Tag)},
 		&registration.KnownType{Obj: new(apimanagement_v20240501.TagApiLink)},
 		&registration.KnownType{Obj: new(apimanagement_v20240501.TagOperationLink)},
@@ -9942,12 +9971,16 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(apimanagement_v20240501s.ServiceApisIssuesComment)},
 		&registration.KnownType{Obj: new(apimanagement_v20240501s.ServiceContentType)},
 		&registration.KnownType{Obj: new(apimanagement_v20240501s.ServiceContentTypesContentItem)},
+		&registration.KnownType{Obj: new(apimanagement_v20240501s.ServiceNotificationsRecipientEmail)},
+		&registration.KnownType{Obj: new(apimanagement_v20240501s.ServiceNotificationsRecipientUser)},
 		&registration.KnownType{Obj: new(apimanagement_v20240501s.ServicePortalconfig)},
 		&registration.KnownType{Obj: new(apimanagement_v20240501s.ServicePortalsettingsDelegation)},
 		&registration.KnownType{Obj: new(apimanagement_v20240501s.ServicePortalsettingsSignin)},
 		&registration.KnownType{Obj: new(apimanagement_v20240501s.ServicePortalsettingsSignup)},
 		&registration.KnownType{Obj: new(apimanagement_v20240501s.ServiceTemplate)},
 		&registration.KnownType{Obj: new(apimanagement_v20240501s.ServiceTenant)},
+		&registration.KnownType{Obj: new(apimanagement_v20240501s.ServiceWorkspacesNotificationsRecipientEmail)},
+		&registration.KnownType{Obj: new(apimanagement_v20240501s.ServiceWorkspacesNotificationsRecipientUser)},
 		&registration.KnownType{Obj: new(apimanagement_v20240501s.Tag)},
 		&registration.KnownType{Obj: new(apimanagement_v20240501s.TagApiLink)},
 		&registration.KnownType{Obj: new(apimanagement_v20240501s.TagOperationLink)},
@@ -10403,17 +10436,25 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(billing_v20240401.BillingAccountsAssociatedTenant)},
 		&registration.KnownType{Obj: new(billing_v20240401.BillingAccountsBillingProfile)},
 		&registration.KnownType{Obj: new(billing_v20240401.BillingAccountsBillingProfilesInvoiceSection)},
+		&registration.KnownType{Obj: new(billing_v20240401.BillingAccountsBillingProfilesPolicy)},
 		&registration.KnownType{Obj: new(billing_v20240401.BillingAccountsBillingRoleAssignment)},
+		&registration.KnownType{Obj: new(billing_v20240401.BillingAccountsBillingSubscriptionAlias)},
+		&registration.KnownType{Obj: new(billing_v20240401.BillingAccountsCustomersPolicy)},
 		&registration.KnownType{Obj: new(billing_v20240401.BillingAccountsDepartmentsBillingRoleAssignment)},
-		&registration.KnownType{Obj: new(billing_v20240401.BillingAccountsEnrollmentAccountsBillingRoleAssignment)})
+		&registration.KnownType{Obj: new(billing_v20240401.BillingAccountsEnrollmentAccountsBillingRoleAssignment)},
+		&registration.KnownType{Obj: new(billing_v20240401.BillingAccountsPolicy)})
 	result = append(
 		result,
 		&registration.KnownType{Obj: new(billing_v20240401s.BillingAccountsAssociatedTenant)},
 		&registration.KnownType{Obj: new(billing_v20240401s.BillingAccountsBillingProfile)},
 		&registration.KnownType{Obj: new(billing_v20240401s.BillingAccountsBillingProfilesInvoiceSection)},
+		&registration.KnownType{Obj: new(billing_v20240401s.BillingAccountsBillingProfilesPolicy)},
 		&registration.KnownType{Obj: new(billing_v20240401s.BillingAccountsBillingRoleAssignment)},
+		&registration.KnownType{Obj: new(billing_v20240401s.BillingAccountsBillingSubscriptionAlias)},
+		&registration.KnownType{Obj: new(billing_v20240401s.BillingAccountsCustomersPolicy)},
 		&registration.KnownType{Obj: new(billing_v20240401s.BillingAccountsDepartmentsBillingRoleAssignment)},
-		&registration.KnownType{Obj: new(billing_v20240401s.BillingAccountsEnrollmentAccountsBillingRoleAssignment)})
+		&registration.KnownType{Obj: new(billing_v20240401s.BillingAccountsEnrollmentAccountsBillingRoleAssignment)},
+		&registration.KnownType{Obj: new(billing_v20240401s.BillingAccountsPolicy)})
 	result = append(
 		result,
 		&registration.KnownType{Obj: new(billingbenefits_v20260601.ConditionalCredit)},
@@ -10421,7 +10462,9 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(billingbenefits_v20260601.CreditsSource)},
 		&registration.KnownType{Obj: new(billingbenefits_v20260601.Discount)},
 		&registration.KnownType{Obj: new(billingbenefits_v20260601.FreeService)},
-		&registration.KnownType{Obj: new(billingbenefits_v20260601.Macc)})
+		&registration.KnownType{Obj: new(billingbenefits_v20260601.Macc)},
+		&registration.KnownType{Obj: new(billingbenefits_v20260601.ReservationOrderAlias)},
+		&registration.KnownType{Obj: new(billingbenefits_v20260601.SavingsPlanOrderAlias)})
 	result = append(
 		result,
 		&registration.KnownType{Obj: new(billingbenefits_v20260601s.ConditionalCredit)},
@@ -10429,7 +10472,9 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(billingbenefits_v20260601s.CreditsSource)},
 		&registration.KnownType{Obj: new(billingbenefits_v20260601s.Discount)},
 		&registration.KnownType{Obj: new(billingbenefits_v20260601s.FreeService)},
-		&registration.KnownType{Obj: new(billingbenefits_v20260601s.Macc)})
+		&registration.KnownType{Obj: new(billingbenefits_v20260601s.Macc)},
+		&registration.KnownType{Obj: new(billingbenefits_v20260601s.ReservationOrderAlias)},
+		&registration.KnownType{Obj: new(billingbenefits_v20260601s.SavingsPlanOrderAlias)})
 	result = append(
 		result,
 		&registration.KnownType{Obj: new(botservice_v20220915.BotService)},
@@ -10560,6 +10605,16 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(cognitiveservices_v20260901s.AccountsRaiTopic)},
 		&registration.KnownType{Obj: new(cognitiveservices_v20260901s.RaiExternalSafetyProvider)},
 		&registration.KnownType{Obj: new(cognitiveservices_v20260901s.RaiPolicy)})
+	result = append(
+		result,
+		&registration.KnownType{Obj: new(communication_v20260318.CommunicationServicesSmtpUsername)},
+		&registration.KnownType{Obj: new(communication_v20260318.EmailServicesDomainsSuppressionList)},
+		&registration.KnownType{Obj: new(communication_v20260318.EmailServicesDomainsSuppressionListsAddress)})
+	result = append(
+		result,
+		&registration.KnownType{Obj: new(communication_v20260318s.CommunicationServicesSmtpUsername)},
+		&registration.KnownType{Obj: new(communication_v20260318s.EmailServicesDomainsSuppressionList)},
+		&registration.KnownType{Obj: new(communication_v20260318s.EmailServicesDomainsSuppressionListsAddress)})
 	result = append(result, &registration.KnownType{Obj: new(community_v20231101.CommunityTraining)})
 	result = append(result, &registration.KnownType{Obj: new(community_v20231101s.CommunityTraining)})
 	result = append(
@@ -12444,6 +12499,7 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(recoveryservices_v20260701.VaultsBackupConfig)},
 		&registration.KnownType{Obj: new(recoveryservices_v20260701.VaultsBackupEncryptionConfig)},
 		&registration.KnownType{Obj: new(recoveryservices_v20260701.VaultsBackupPolicy)},
+		&registration.KnownType{Obj: new(recoveryservices_v20260701.VaultsBackupProtectionIntent)},
 		&registration.KnownType{Obj: new(recoveryservices_v20260701.VaultsBackupResourceGuardProxy)},
 		&registration.KnownType{Obj: new(recoveryservices_v20260701.VaultsBackupStorageConfig)},
 		&registration.KnownType{Obj: new(recoveryservices_v20260701.VaultsPrivateEndpointConnection)},
@@ -12458,6 +12514,7 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(recoveryservices_v20260701.VaultsReplicationProtectionIntent)},
 		&registration.KnownType{Obj: new(recoveryservices_v20260701.VaultsReplicationRecoveryPlan)},
 		&registration.KnownType{Obj: new(recoveryservices_v20260701.VaultsReplicationRecoveryServicesProvider)},
+		&registration.KnownType{Obj: new(recoveryservices_v20260701.VaultsReplicationStorageClassificationMapping)},
 		&registration.KnownType{Obj: new(recoveryservices_v20260701.VaultsReplicationVaultSetting)},
 		&registration.KnownType{Obj: new(recoveryservices_v20260701.VaultsReplicationvCenter)})
 	result = append(
@@ -12466,6 +12523,7 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(recoveryservices_v20260701s.VaultsBackupConfig)},
 		&registration.KnownType{Obj: new(recoveryservices_v20260701s.VaultsBackupEncryptionConfig)},
 		&registration.KnownType{Obj: new(recoveryservices_v20260701s.VaultsBackupPolicy)},
+		&registration.KnownType{Obj: new(recoveryservices_v20260701s.VaultsBackupProtectionIntent)},
 		&registration.KnownType{Obj: new(recoveryservices_v20260701s.VaultsBackupResourceGuardProxy)},
 		&registration.KnownType{Obj: new(recoveryservices_v20260701s.VaultsBackupStorageConfig)},
 		&registration.KnownType{Obj: new(recoveryservices_v20260701s.VaultsPrivateEndpointConnection)},
@@ -12480,6 +12538,7 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(recoveryservices_v20260701s.VaultsReplicationProtectionIntent)},
 		&registration.KnownType{Obj: new(recoveryservices_v20260701s.VaultsReplicationRecoveryPlan)},
 		&registration.KnownType{Obj: new(recoveryservices_v20260701s.VaultsReplicationRecoveryServicesProvider)},
+		&registration.KnownType{Obj: new(recoveryservices_v20260701s.VaultsReplicationStorageClassificationMapping)},
 		&registration.KnownType{Obj: new(recoveryservices_v20260701s.VaultsReplicationVaultSetting)},
 		&registration.KnownType{Obj: new(recoveryservices_v20260701s.VaultsReplicationvCenter)})
 	result = append(result, &registration.KnownType{Obj: new(relationships_v20260801.DependencyOf)}, &registration.KnownType{Obj: new(relationships_v20260801.ServiceGroupMember)})
@@ -12534,6 +12593,8 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(scvmm_v20250313s.VirtualMachineTemplate)},
 		&registration.KnownType{Obj: new(scvmm_v20250313s.VirtualNetwork)},
 		&registration.KnownType{Obj: new(scvmm_v20250313s.VmmServer)})
+	result = append(result, &registration.KnownType{Obj: new(search_v20261101.SearchServicesPrivateEndpointConnection)}, &registration.KnownType{Obj: new(search_v20261101.SearchServicesSharedPrivateLinkResource)})
+	result = append(result, &registration.KnownType{Obj: new(search_v20261101s.SearchServicesPrivateEndpointConnection)}, &registration.KnownType{Obj: new(search_v20261101s.SearchServicesSharedPrivateLinkResource)})
 	result = append(
 		result,
 		&registration.KnownType{Obj: new(security_v20170801p.AutoProvisioningSetting)},
@@ -13115,6 +13176,7 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(web_v20260715.SitesPrivateEndpointConnection)},
 		&registration.KnownType{Obj: new(web_v20260715.SitesPublicCertificate)},
 		&registration.KnownType{Obj: new(web_v20260715.SitesSitecontainer)},
+		&registration.KnownType{Obj: new(web_v20260715.SitesSiteextension)},
 		&registration.KnownType{Obj: new(web_v20260715.SitesSlot)},
 		&registration.KnownType{Obj: new(web_v20260715.SitesSlotsBasicPublishingCredentialsPolicyFtp)},
 		&registration.KnownType{Obj: new(web_v20260715.SitesSlotsBasicPublishingCredentialsPolicyScm)},
@@ -13131,6 +13193,7 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(web_v20260715.SitesSlotsPrivateEndpointConnection)},
 		&registration.KnownType{Obj: new(web_v20260715.SitesSlotsPublicCertificate)},
 		&registration.KnownType{Obj: new(web_v20260715.SitesSlotsSitecontainer)},
+		&registration.KnownType{Obj: new(web_v20260715.SitesSlotsSiteextension)},
 		&registration.KnownType{Obj: new(web_v20260715.SitesSlotsSourcecontrol)},
 		&registration.KnownType{Obj: new(web_v20260715.SitesSlotsVirtualNetworkConnection)},
 		&registration.KnownType{Obj: new(web_v20260715.SitesSlotsVirtualNetworkConnectionsGateway)},
@@ -13168,6 +13231,7 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(web_v20260715s.SitesPrivateEndpointConnection)},
 		&registration.KnownType{Obj: new(web_v20260715s.SitesPublicCertificate)},
 		&registration.KnownType{Obj: new(web_v20260715s.SitesSitecontainer)},
+		&registration.KnownType{Obj: new(web_v20260715s.SitesSiteextension)},
 		&registration.KnownType{Obj: new(web_v20260715s.SitesSlot)},
 		&registration.KnownType{Obj: new(web_v20260715s.SitesSlotsBasicPublishingCredentialsPolicyFtp)},
 		&registration.KnownType{Obj: new(web_v20260715s.SitesSlotsBasicPublishingCredentialsPolicyScm)},
@@ -13184,6 +13248,7 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(web_v20260715s.SitesSlotsPrivateEndpointConnection)},
 		&registration.KnownType{Obj: new(web_v20260715s.SitesSlotsPublicCertificate)},
 		&registration.KnownType{Obj: new(web_v20260715s.SitesSlotsSitecontainer)},
+		&registration.KnownType{Obj: new(web_v20260715s.SitesSlotsSiteextension)},
 		&registration.KnownType{Obj: new(web_v20260715s.SitesSlotsSourcecontrol)},
 		&registration.KnownType{Obj: new(web_v20260715s.SitesSlotsVirtualNetworkConnection)},
 		&registration.KnownType{Obj: new(web_v20260715s.SitesSlotsVirtualNetworkConnectionsGateway)},
@@ -13325,6 +13390,8 @@ func createScheme() *runtime.Scheme {
 	_ = cognitiveservices_v20250601s.AddToScheme(scheme)
 	_ = cognitiveservices_v20260901.AddToScheme(scheme)
 	_ = cognitiveservices_v20260901s.AddToScheme(scheme)
+	_ = communication_v20260318.AddToScheme(scheme)
+	_ = communication_v20260318s.AddToScheme(scheme)
 	_ = community_v20231101.AddToScheme(scheme)
 	_ = community_v20231101s.AddToScheme(scheme)
 	_ = commvault_v20260930.AddToScheme(scheme)
@@ -13633,6 +13700,8 @@ func createScheme() *runtime.Scheme {
 	_ = resources_v20250701s.AddToScheme(scheme)
 	_ = scvmm_v20250313.AddToScheme(scheme)
 	_ = scvmm_v20250313s.AddToScheme(scheme)
+	_ = search_v20261101.AddToScheme(scheme)
+	_ = search_v20261101s.AddToScheme(scheme)
 	_ = security_v20170801p.AddToScheme(scheme)
 	_ = security_v20170801ps.AddToScheme(scheme)
 	_ = security_v20190101.AddToScheme(scheme)
@@ -13811,12 +13880,16 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &apimanagement_customizations.ServiceApisIssuesCommentExtension{})
 	result = append(result, &apimanagement_customizations.ServiceContentTypeExtension{})
 	result = append(result, &apimanagement_customizations.ServiceContentTypesContentItemExtension{})
+	result = append(result, &apimanagement_customizations.ServiceNotificationsRecipientEmailExtension{})
+	result = append(result, &apimanagement_customizations.ServiceNotificationsRecipientUserExtension{})
 	result = append(result, &apimanagement_customizations.ServicePortalconfigExtension{})
 	result = append(result, &apimanagement_customizations.ServicePortalsettingsDelegationExtension{})
 	result = append(result, &apimanagement_customizations.ServicePortalsettingsSigninExtension{})
 	result = append(result, &apimanagement_customizations.ServicePortalsettingsSignupExtension{})
 	result = append(result, &apimanagement_customizations.ServiceTemplateExtension{})
 	result = append(result, &apimanagement_customizations.ServiceTenantExtension{})
+	result = append(result, &apimanagement_customizations.ServiceWorkspacesNotificationsRecipientEmailExtension{})
+	result = append(result, &apimanagement_customizations.ServiceWorkspacesNotificationsRecipientUserExtension{})
 	result = append(result, &apimanagement_customizations.TagApiLinkExtension{})
 	result = append(result, &apimanagement_customizations.TagExtension{})
 	result = append(result, &apimanagement_customizations.TagOperationLinkExtension{})
@@ -14021,15 +14094,21 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &billing_customizations.BillingAccountsAssociatedTenantExtension{})
 	result = append(result, &billing_customizations.BillingAccountsBillingProfileExtension{})
 	result = append(result, &billing_customizations.BillingAccountsBillingProfilesInvoiceSectionExtension{})
+	result = append(result, &billing_customizations.BillingAccountsBillingProfilesPolicyExtension{})
 	result = append(result, &billing_customizations.BillingAccountsBillingRoleAssignmentExtension{})
+	result = append(result, &billing_customizations.BillingAccountsBillingSubscriptionAliasExtension{})
+	result = append(result, &billing_customizations.BillingAccountsCustomersPolicyExtension{})
 	result = append(result, &billing_customizations.BillingAccountsDepartmentsBillingRoleAssignmentExtension{})
 	result = append(result, &billing_customizations.BillingAccountsEnrollmentAccountsBillingRoleAssignmentExtension{})
+	result = append(result, &billing_customizations.BillingAccountsPolicyExtension{})
 	result = append(result, &billingbenefits_customizations.ConditionalCreditExtension{})
 	result = append(result, &billingbenefits_customizations.CreditExtension{})
 	result = append(result, &billingbenefits_customizations.CreditsSourceExtension{})
 	result = append(result, &billingbenefits_customizations.DiscountExtension{})
 	result = append(result, &billingbenefits_customizations.FreeServiceExtension{})
 	result = append(result, &billingbenefits_customizations.MaccExtension{})
+	result = append(result, &billingbenefits_customizations.ReservationOrderAliasExtension{})
+	result = append(result, &billingbenefits_customizations.SavingsPlanOrderAliasExtension{})
 	result = append(result, &botservice_customizations.BotServiceExtension{})
 	result = append(result, &botservice_customizations.BotServicesChannelExtension{})
 	result = append(result, &botservice_customizations.BotServicesConnectionExtension{})
@@ -14085,6 +14164,9 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &cognitiveservices_customizations.CommitmentPlansAccountAssociationExtension{})
 	result = append(result, &cognitiveservices_customizations.RaiExternalSafetyProviderExtension{})
 	result = append(result, &cognitiveservices_customizations.RaiPolicyExtension{})
+	result = append(result, &communication_customizations.CommunicationServicesSmtpUsernameExtension{})
+	result = append(result, &communication_customizations.EmailServicesDomainsSuppressionListExtension{})
+	result = append(result, &communication_customizations.EmailServicesDomainsSuppressionListsAddressExtension{})
 	result = append(result, &community_customizations.CommunityTrainingExtension{})
 	result = append(result, &commvault_customizations.CloudAccountExtension{})
 	result = append(result, &commvault_customizations.CloudAccountsPlanExtension{})
@@ -14895,6 +14977,7 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &recoveryservices_customizations.VaultsBackupConfigExtension{})
 	result = append(result, &recoveryservices_customizations.VaultsBackupEncryptionConfigExtension{})
 	result = append(result, &recoveryservices_customizations.VaultsBackupPolicyExtension{})
+	result = append(result, &recoveryservices_customizations.VaultsBackupProtectionIntentExtension{})
 	result = append(result, &recoveryservices_customizations.VaultsBackupResourceGuardProxyExtension{})
 	result = append(result, &recoveryservices_customizations.VaultsBackupStorageConfigExtension{})
 	result = append(result, &recoveryservices_customizations.VaultsPrivateEndpointConnectionExtension{})
@@ -14909,6 +14992,7 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &recoveryservices_customizations.VaultsReplicationProtectionIntentExtension{})
 	result = append(result, &recoveryservices_customizations.VaultsReplicationRecoveryPlanExtension{})
 	result = append(result, &recoveryservices_customizations.VaultsReplicationRecoveryServicesProviderExtension{})
+	result = append(result, &recoveryservices_customizations.VaultsReplicationStorageClassificationMappingExtension{})
 	result = append(result, &recoveryservices_customizations.VaultsReplicationVaultSettingExtension{})
 	result = append(result, &recoveryservices_customizations.VaultsReplicationvCenterExtension{})
 	result = append(result, &relationships_customizations.DependencyOfExtension{})
@@ -14936,6 +15020,8 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &scvmm_customizations.VirtualMachineTemplateExtension{})
 	result = append(result, &scvmm_customizations.VirtualNetworkExtension{})
 	result = append(result, &scvmm_customizations.VmmServerExtension{})
+	result = append(result, &search_customizations.SearchServicesPrivateEndpointConnectionExtension{})
+	result = append(result, &search_customizations.SearchServicesSharedPrivateLinkResourceExtension{})
 	result = append(result, &security_customizations.AdvancedThreatProtectionSettingExtension{})
 	result = append(result, &security_customizations.AlertsSuppressionRuleExtension{})
 	result = append(result, &security_customizations.ApiCollectionExtension{})
@@ -15204,6 +15290,7 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &web_customizations.SitesPrivateEndpointConnectionExtension{})
 	result = append(result, &web_customizations.SitesPublicCertificateExtension{})
 	result = append(result, &web_customizations.SitesSitecontainerExtension{})
+	result = append(result, &web_customizations.SitesSiteextensionExtension{})
 	result = append(result, &web_customizations.SitesSlotExtension{})
 	result = append(result, &web_customizations.SitesSlotsBasicPublishingCredentialsPolicyFtpExtension{})
 	result = append(result, &web_customizations.SitesSlotsBasicPublishingCredentialsPolicyScmExtension{})
@@ -15220,6 +15307,7 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &web_customizations.SitesSlotsPrivateEndpointConnectionExtension{})
 	result = append(result, &web_customizations.SitesSlotsPublicCertificateExtension{})
 	result = append(result, &web_customizations.SitesSlotsSitecontainerExtension{})
+	result = append(result, &web_customizations.SitesSlotsSiteextensionExtension{})
 	result = append(result, &web_customizations.SitesSlotsSourcecontrolExtension{})
 	result = append(result, &web_customizations.SitesSlotsVirtualNetworkConnectionExtension{})
 	result = append(result, &web_customizations.SitesSlotsVirtualNetworkConnectionsGatewayExtension{})

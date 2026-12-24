@@ -289,6 +289,70 @@ BillingAccountsBillingProfilesInvoiceSection: Resource
     ├── Tags: map[string]string
     └── Type: *string
 
+BillingAccountsBillingProfilesPolicy: Resource
+├── Owner: billing/v20240401.BillingAccountsBillingProfile
+├── Spec: Object (6 properties)
+│   ├── OperatorSpec: *Object (3 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── OriginalVersion: string
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── Properties: *Object (8 properties)
+│   │   ├── EnterpriseAgreementPolicies: *Object (4 properties)
+│   │   │   ├── AccountOwnerViewCharges: *string
+│   │   │   ├── AuthenticationType: *string
+│   │   │   ├── DepartmentAdminViewCharges: *string
+│   │   │   └── PropertyBag: genruntime.PropertyBag
+│   │   ├── InvoiceSectionLabelManagement: *string
+│   │   ├── MarketplacePurchases: *string
+│   │   ├── Policies: Object (5 properties)[]
+│   │   │   ├── Name: *string
+│   │   │   ├── PolicyType: *string
+│   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   ├── Scope: *string
+│   │   │   └── Value: *string
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   ├── ReservationPurchases: *string
+│   │   ├── SavingsPlanPurchases: *string
+│   │   └── ViewCharges: *string
+│   ├── PropertyBag: genruntime.PropertyBag
+│   └── Tags: map[string]string
+└── Status: Object (8 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── Id: *string
+    ├── Name: *string
+    ├── Properties: *Object (9 properties)
+    │   ├── EnterpriseAgreementPolicies: *Object (4 properties)
+    │   │   ├── AccountOwnerViewCharges: *string
+    │   │   ├── AuthenticationType: *string
+    │   │   ├── DepartmentAdminViewCharges: *string
+    │   │   └── PropertyBag: genruntime.PropertyBag
+    │   ├── InvoiceSectionLabelManagement: *string
+    │   ├── MarketplacePurchases: *string
+    │   ├── Policies: Object (5 properties)[]
+    │   │   ├── Name: *string
+    │   │   ├── PolicyType: *string
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   ├── Scope: *string
+    │   │   └── Value: *string
+    │   ├── PropertyBag: genruntime.PropertyBag
+    │   ├── ProvisioningState: *string
+    │   ├── ReservationPurchases: *string
+    │   ├── SavingsPlanPurchases: *string
+    │   └── ViewCharges: *string
+    ├── PropertyBag: genruntime.PropertyBag
+    ├── SystemData: *Object (7 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *string
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   ├── LastModifiedByType: *string
+    │   └── PropertyBag: genruntime.PropertyBag
+    ├── Tags: map[string]string
+    └── Type: *string
+
 BillingAccountsBillingRoleAssignment: Resource
 ├── Owner: resources/vv20191001.ResourceGroup
 ├── Spec: Object (7 properties)
@@ -346,6 +410,173 @@ BillingAccountsBillingRoleAssignment: Resource
     │   ├── Scope: *string
     │   ├── UserAuthenticationType: *string
     │   └── UserEmailAddress: *string
+    ├── PropertyBag: genruntime.PropertyBag
+    ├── SystemData: *Object (7 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *string
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   ├── LastModifiedByType: *string
+    │   └── PropertyBag: genruntime.PropertyBag
+    ├── Tags: map[string]string
+    └── Type: *string
+
+BillingAccountsBillingSubscriptionAlias: Resource
+├── Owner: resources/vv20191001.ResourceGroup
+├── Spec: Object (20 properties)
+│   ├── AutoRenew: *string
+│   ├── AzureName: string
+│   ├── Beneficiary: *Object (3 properties)
+│   │   ├── ObjectId: *string
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── TenantId: *string
+│   ├── BeneficiaryTenantId: *string
+│   ├── BillingFrequency: *string
+│   ├── BillingProfileReference: *genruntime.ResourceReference
+│   ├── ConsumptionCostCenter: *string
+│   ├── CustomerReference: *genruntime.ResourceReference
+│   ├── DisplayName: *string
+│   ├── InvoiceSectionReference: *genruntime.ResourceReference
+│   ├── OperatorSpec: *Object (3 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── OriginalVersion: string
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── ProductTypeId: *string
+│   ├── PropertyBag: genruntime.PropertyBag
+│   ├── ProvisioningTenantId: *string
+│   ├── Quantity: *int
+│   ├── SkuId: *string
+│   ├── Tags: map[string]string
+│   └── TermDuration: *string
+└── Status: Object (52 properties)
+    ├── AutoRenew: *string
+    ├── Beneficiary: *Object (3 properties)
+    │   ├── ObjectId: *string
+    │   ├── PropertyBag: genruntime.PropertyBag
+    │   └── TenantId: *string
+    ├── BeneficiaryTenantId: *string
+    ├── BillingFrequency: *string
+    ├── BillingPolicies: map[string]string
+    ├── BillingProfileDisplayName: *string
+    ├── BillingProfileId: *string
+    ├── BillingProfileName: *string
+    ├── BillingSubscriptionId: *string
+    ├── Conditions: conditions.Condition[]
+    ├── ConsumptionCostCenter: *string
+    ├── CustomerDisplayName: *string
+    ├── CustomerId: *string
+    ├── CustomerName: *string
+    ├── DisplayName: *string
+    ├── EnrollmentAccountDisplayName: *string
+    ├── EnrollmentAccountId: *string
+    ├── EnrollmentAccountSubscriptionDetails: *Object (3 properties)
+    │   ├── EnrollmentAccountStartDate: *string
+    │   ├── PropertyBag: genruntime.PropertyBag
+    │   └── SubscriptionEnrollmentAccountStatus: *string
+    ├── Id: *string
+    ├── InvoiceSectionDisplayName: *string
+    ├── InvoiceSectionId: *string
+    ├── InvoiceSectionName: *string
+    ├── LastMonthCharges: *Object (3 properties)
+    │   ├── Currency: *string
+    │   ├── PropertyBag: genruntime.PropertyBag
+    │   └── Value: *float64
+    ├── MonthToDateCharges: *Object (3 properties)
+    │   ├── Currency: *string
+    │   ├── PropertyBag: genruntime.PropertyBag
+    │   └── Value: *float64
+    ├── Name: *string
+    ├── NextBillingCycleDetails: *Object (2 properties)
+    │   ├── BillingFrequency: *string
+    │   └── PropertyBag: genruntime.PropertyBag
+    ├── OfferId: *string
+    ├── OperationStatus: *string
+    ├── ProductCategory: *string
+    ├── ProductType: *string
+    ├── ProductTypeId: *string
+    ├── PropertyBag: genruntime.PropertyBag
+    ├── ProvisioningState: *string
+    ├── ProvisioningTenantId: *string
+    ├── PurchaseDate: *string
+    ├── Quantity: *int
+    ├── RenewalTermDetails: *Object (8 properties)
+    │   ├── BillingFrequency: *string
+    │   ├── ProductId: *string
+    │   ├── ProductTypeId: *string
+    │   ├── PropertyBag: genruntime.PropertyBag
+    │   ├── Quantity: *int
+    │   ├── SkuId: *string
+    │   ├── TermDuration: *string
+    │   └── TermEndDate: *string
+    ├── Reseller: *Object (3 properties)
+    │   ├── Description: *string
+    │   ├── PropertyBag: genruntime.PropertyBag
+    │   └── ResellerId: *string
+    ├── ResourceUri: *string
+    ├── SkuDescription: *string
+    ├── SkuId: *string
+    ├── Status: *string
+    ├── SubscriptionId: *string
+    ├── SuspensionReasonDetails: Object (3 properties)[]
+    │   ├── EffectiveDate: *string
+    │   ├── PropertyBag: genruntime.PropertyBag
+    │   └── Reason: *string
+    ├── SuspensionReasons: string[]
+    ├── SystemData: *Object (7 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *string
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   ├── LastModifiedByType: *string
+    │   └── PropertyBag: genruntime.PropertyBag
+    ├── SystemOverrides: *Object (3 properties)
+    │   ├── Cancellation: *string
+    │   ├── CancellationAllowedEndDate: *string
+    │   └── PropertyBag: genruntime.PropertyBag
+    ├── Tags: map[string]string
+    ├── TermDuration: *string
+    ├── TermEndDate: *string
+    ├── TermStartDate: *string
+    └── Type: *string
+
+BillingAccountsCustomersPolicy: Resource
+├── Owner: resources/vv20191001.ResourceGroup
+├── Spec: Object (6 properties)
+│   ├── OperatorSpec: *Object (3 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── OriginalVersion: string
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── Properties: *Object (3 properties)
+│   │   ├── Policies: Object (5 properties)[]
+│   │   │   ├── Name: *string
+│   │   │   ├── PolicyType: *string
+│   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   ├── Scope: *string
+│   │   │   └── Value: *string
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── ViewCharges: *string
+│   ├── PropertyBag: genruntime.PropertyBag
+│   └── Tags: map[string]string
+└── Status: Object (8 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── Id: *string
+    ├── Name: *string
+    ├── Properties: *Object (4 properties)
+    │   ├── Policies: Object (5 properties)[]
+    │   │   ├── Name: *string
+    │   │   ├── PolicyType: *string
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   ├── Scope: *string
+    │   │   └── Value: *string
+    │   ├── PropertyBag: genruntime.PropertyBag
+    │   ├── ProvisioningState: *string
+    │   └── ViewCharges: *string
     ├── PropertyBag: genruntime.PropertyBag
     ├── SystemData: *Object (7 properties)
     │   ├── CreatedAt: *string
@@ -484,6 +715,66 @@ BillingAccountsEnrollmentAccountsBillingRoleAssignment: Resource
     │   ├── Scope: *string
     │   ├── UserAuthenticationType: *string
     │   └── UserEmailAddress: *string
+    ├── PropertyBag: genruntime.PropertyBag
+    ├── SystemData: *Object (7 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *string
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   ├── LastModifiedByType: *string
+    │   └── PropertyBag: genruntime.PropertyBag
+    ├── Tags: map[string]string
+    └── Type: *string
+
+BillingAccountsPolicy: Resource
+├── Owner: resources/vv20191001.ResourceGroup
+├── Spec: Object (6 properties)
+│   ├── OperatorSpec: *Object (3 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── OriginalVersion: string
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── Properties: *Object (6 properties)
+│   │   ├── EnterpriseAgreementPolicies: *Object (4 properties)
+│   │   │   ├── AccountOwnerViewCharges: *string
+│   │   │   ├── AuthenticationType: *string
+│   │   │   ├── DepartmentAdminViewCharges: *string
+│   │   │   └── PropertyBag: genruntime.PropertyBag
+│   │   ├── MarketplacePurchases: *string
+│   │   ├── Policies: Object (5 properties)[]
+│   │   │   ├── Name: *string
+│   │   │   ├── PolicyType: *string
+│   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   ├── Scope: *string
+│   │   │   └── Value: *string
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   ├── ReservationPurchases: *string
+│   │   └── SavingsPlanPurchases: *string
+│   ├── PropertyBag: genruntime.PropertyBag
+│   └── Tags: map[string]string
+└── Status: Object (8 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── Id: *string
+    ├── Name: *string
+    ├── Properties: *Object (7 properties)
+    │   ├── EnterpriseAgreementPolicies: *Object (4 properties)
+    │   │   ├── AccountOwnerViewCharges: *string
+    │   │   ├── AuthenticationType: *string
+    │   │   ├── DepartmentAdminViewCharges: *string
+    │   │   └── PropertyBag: genruntime.PropertyBag
+    │   ├── MarketplacePurchases: *string
+    │   ├── Policies: Object (5 properties)[]
+    │   │   ├── Name: *string
+    │   │   ├── PolicyType: *string
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   ├── Scope: *string
+    │   │   └── Value: *string
+    │   ├── PropertyBag: genruntime.PropertyBag
+    │   ├── ProvisioningState: *string
+    │   ├── ReservationPurchases: *string
+    │   └── SavingsPlanPurchases: *string
     ├── PropertyBag: genruntime.PropertyBag
     ├── SystemData: *Object (7 properties)
     │   ├── CreatedAt: *string
