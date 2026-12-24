@@ -307,6 +307,12 @@ groupModelConfiguration:
     WebApplicationConfiguration:
       Value:
         $importSecretMode: optional # may hold a password or a connection string
-    WorkloadInstanceModelCustomProperties:
+    IISWorkloadInstanceModelCustomProperties:
       WebAppArmId:
         $referenceType: arm # the web app found
+    ApacheTomcatWorkloadInstanceModelCustomProperties:
+      WebAppArmId:
+        $referenceType: arm # the web app found
+    VMwareMigrateAgentModelCustomProperties:
+      VmwareSiteId:
+        $referenceType: arm # our VMwareSite
