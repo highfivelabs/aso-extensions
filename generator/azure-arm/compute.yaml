@@ -366,6 +366,9 @@ groupModelConfiguration:
     RestorePointCollectionSourceProperties:
       Id:
         $referenceType: arm # the source virtual machine: ASO's or our VirtualMachine, or an ARM ID (autolabel, reviewed)
+    AdditionalUnattendContent:
+      Content:
+        $importSecretMode: optional # may hold a password (the AutoLogon setting): from a Secret (contentFromSecret)
     OSProfile:
       CustomData:
         $importSecretMode: optional # cloud-init data, which may hold a credential: from a Secret (customDataFromSecret)
@@ -377,9 +380,6 @@ groupModelConfiguration:
     SubResource:
       Id:
         $referenceType: arm # a load balancer part, a subnet, a vault or another cloud service
-    AdditionalUnattendContent:
-      Content:
-        $importSecretMode: optional # may hold a password (the AutoLogon setting): from a Secret (contentFromSecret)
     CloudServiceProperties:
       PackageUrl:
         $importSecretMode: required # a link that may carry a SAS token
