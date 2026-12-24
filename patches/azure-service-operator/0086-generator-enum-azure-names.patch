@@ -1,0 +1,62 @@
+diff --git a/v2/tools/generator/internal/codegen/storage/property_converter.go b/v2/tools/generator/internal/codegen/storage/property_converter.go
+index 022c6b2..ae2fc00 100644
+--- a/v2/tools/generator/internal/codegen/storage/property_converter.go
++++ b/v2/tools/generator/internal/codegen/storage/property_converter.go
+@@ -148,6 +148,19 @@ func (p *PropertyConverter) preserveKubernetesResourceStorageProperties(
+ 			}
+ 			prop = prop.WithType(stripped)
+ 		}
++
++		// Modified by High Five Labs: an Azure name that is one of a few values has the type of an enum of the API
++		// package, which our storage package can't import (the API package imports it).
++		if tn, ok := astmodel.AsInternalTypeName(prop.PropertyType()); ok {
++			def, err := p.definitions.GetDefinition(tn)
++			if err != nil {
++				return nil, err
++			}
++
++			if enum, ok := astmodel.AsEnumType(def.Type()); ok {
++				prop = prop.WithType(enum.BaseType())
++			}
++		}
+ 		return prop, nil
+ 	}
+ 
+diff --git a/v2/tools/generator/internal/codegen/storage/property_converter_test.go b/v2/tools/generator/internal/codegen/storage/property_converter_test.go
+new file mode 100644
+index 0000000..c2c9a37
+--- /dev/null
++++ b/v2/tools/generator/internal/codegen/storage/property_converter_test.go
+@@ -0,0 +1,32 @@
++/*
++ * Copyright (c) Microsoft Corporation.
++ * Licensed under the MIT license.
++ */
++
++package storage
++
++import (
++	"testing"
++
++	. "github.com/onsi/gomega"
++
++	"github.com/Azure/azure-service-operator/v2/tools/generator/internal/astmodel"
++	"github.com/Azure/azure-service-operator/v2/tools/generator/internal/test"
++)
++
++func TestPropertyConverter_WhenAzureNameIsAnEnum_UsesItsBaseType(t *testing.T) {
++	t.Parallel()
++	g := NewGomegaWithT(t)
++
++	enum := astmodel.MakeTypeDefinition(
++		astmodel.MakeInternalTypeName(test.Pkg2020, "Plan_Name"),
++		astmodel.NewEnumType(astmodel.StringType, astmodel.MakeEnumValue("Advanced", "\"Advanced\"")))
++	defs := make(astmodel.TypeDefinitionSet)
++	defs.Add(enum)
++
++	name := astmodel.NewPropertyDefinition(astmodel.AzureNameProperty, "azureName", enum.Name())
++	converted, err := NewPropertyConverter(defs).ConvertProperty(name)
++
++	g.Expect(err).NotTo(HaveOccurred())
++	g.Expect(converted.PropertyType()).To(Equal(astmodel.StringType))
++}
