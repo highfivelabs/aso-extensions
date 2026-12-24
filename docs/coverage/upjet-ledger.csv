@@ -108,12 +108,15 @@ apimanagement.azure.hfl.dev/WorkspaceTagOperationLink,Microsoft.ApiManagement/se
 apimanagement.azure.hfl.dev/WorkspaceTagProductLink,Microsoft.ApiManagement/service/workspaces/tags/productLinks,conformance,,no Upjet resource,,,,,,,,
 app.azure.hfl.dev/Agent,Microsoft.App/agents,conformance,,no Upjet resource,,,,,,,,
 app.azure.hfl.dev/AgentsConnector,Microsoft.App/agents/connectors,conformance,,no Upjet resource,,,,,,,,
+app.azure.hfl.dev/Builder,Microsoft.App/builders,conformance,,no Upjet resource,,,,,,,,
+app.azure.hfl.dev/BuildersBuild,Microsoft.App/builders/builds,conformance,,no Upjet resource,,,,,,,,
 app.azure.hfl.dev/ConnectedEnvironment,Microsoft.App/connectedEnvironments,conformance,,no Upjet resource,,,,,,,,
 app.azure.hfl.dev/ConnectedEnvironmentsCertificate,Microsoft.App/connectedEnvironments/certificates,conformance,,no Upjet resource,,,,,,,,
 app.azure.hfl.dev/ConnectedEnvironmentsDaprComponent,Microsoft.App/connectedEnvironments/daprComponents,conformance,,no Upjet resource,,,,,,,,
 app.azure.hfl.dev/ConnectedEnvironmentsStorage,Microsoft.App/connectedEnvironments/storages,conformance,,no Upjet resource,,,,,,,,
 app.azure.hfl.dev/ContainerApp,Microsoft.App/containerApps,conformance,azurerm_container_app,true,1,1,0,0,0,4,1,agrees
 app.azure.hfl.dev/ContainerAppsPrivateEndpointConnection,Microsoft.App/containerApps/privateEndpointConnections,conformance,,no Upjet resource,,,,,,,,
+app.azure.hfl.dev/ContainerAppsResiliencyPolicy,Microsoft.App/containerApps/resiliencyPolicies,conformance,,no Upjet resource,,,,,,,,
 app.azure.hfl.dev/ContainerAppsSourceControl,Microsoft.App/containerApps/sourcecontrols,conformance,,no Upjet resource,,,,,,,,
 app.azure.hfl.dev/ManagedEnvironment,Microsoft.App/managedEnvironments,conformance,,no Upjet resource,,,,,,,,
 app.azure.hfl.dev/ManagedEnvironmentsCertificate,Microsoft.App/managedEnvironments/certificates,conformance,azurerm_container_app_environment_certificate,true,1,1,0,0,1,1,0,n/a (no provider path)
@@ -386,6 +389,10 @@ compute.azure.hfl.dev/VirtualMachineScaleSetsVirtualMachinesDiagnosticRunCommand
 compute.azure.hfl.dev/VirtualMachineScaleSetsVirtualMachinesRunCommand,Microsoft.Compute/virtualMachineScaleSets/virtualMachines/runCommands,conformance,,no Upjet resource,,,,,,,,
 compute.azure.hfl.dev/VirtualMachinesDiagnosticRunCommand,Microsoft.Compute/virtualMachines/diagnosticRunCommands,conformance,,no Upjet resource,,,,,,,,
 compute.azure.hfl.dev/VirtualMachinesRunCommand,Microsoft.Compute/virtualMachines/runCommands,conformance,azurerm_virtual_machine_run_command,true,0,1,0,0,3,1,1,n/a (no provider path)
+compute.azure.hfl.dev/WorkloadSpace,Microsoft.Compute/workloadSpaces,conformance,,no Upjet resource,,,,,,,,
+compute.azure.hfl.dev/WorkloadSpacesCapability,Microsoft.Compute/workloadSpaces/capabilities,conformance,,no Upjet resource,,,,,,,,
+compute.azure.hfl.dev/WorkloadSpacesRuntimeBinding,Microsoft.Compute/workloadSpaces/runtimeBindings,conformance,,no Upjet resource,,,,,,,,
+compute.azure.hfl.dev/WorkloadSpacesRuntimeLink,Microsoft.Compute/workloadSpaces/runtimeLinks,conformance,,no Upjet resource,,,,,,,,
 computelimit.azure.hfl.dev/GuestSubscription,Microsoft.ComputeLimit/locations/guestSubscriptions,conformance,,no Upjet resource,,,,,,,,
 computelimit.azure.hfl.dev/SharedLimit,Microsoft.ComputeLimit/locations/sharedLimits,conformance,,no Upjet resource,,,,,,,,
 computelimit.azure.hfl.dev/SharedLimitCap,Microsoft.ComputeLimit/locations/sharedLimitCaps,conformance,,no Upjet resource,,,,,,,,
@@ -440,6 +447,8 @@ costmanagement.azure.hfl.dev/MarkupRule,Microsoft.CostManagement/markupRules,con
 costmanagement.azure.hfl.dev/ScheduledAction,Microsoft.CostManagement/scheduledActions,conformance,,no Upjet resource,,,,,,,,
 costmanagement.azure.hfl.dev/Setting,Microsoft.CostManagement/settings,conformance,,no Upjet resource,,,,,,,,
 costmanagement.azure.hfl.dev/View,Microsoft.CostManagement/views,conformance,,no Upjet resource,,,,,,,,
+customproviders.azure.hfl.dev/Association,Microsoft.CustomProviders/associations,conformance,,no Upjet resource,,,,,,,,
+customproviders.azure.hfl.dev/ResourceProvider,Microsoft.CustomProviders/resourceProviders,conformance,azurerm_custom_provider,true,0,1,0,0,0,1,1,agrees
 dashboard.azure.hfl.dev/Dashboard,Microsoft.Dashboard/dashboards,conformance,,no Upjet resource,,,,,,,,
 dashboard.azure.hfl.dev/Grafana,Microsoft.Dashboard/grafana,conformance,azurerm_dashboard_grafana,true,2,1,0,0,0,1,1,agrees
 dashboard.azure.hfl.dev/GrafanaIntegrationFabric,Microsoft.Dashboard/grafana/integrationFabrics,conformance,,no Upjet resource,,,,,,,,
@@ -790,6 +799,8 @@ healthcareapis.azure.hfl.dev/WorkspacesIotconnectorsFhirdestination,Microsoft.He
 healthcareapis.azure.hfl.dev/WorkspacesPrivateEndpointConnection,Microsoft.HealthcareApis/workspaces/privateEndpointConnections,conformance,,no Upjet resource,,,,,,,,
 healthdataaiservices.azure.hfl.dev/DeidService,Microsoft.HealthDataAIServices/deidServices,conformance,,no Upjet resource,,,,,,,,
 healthdataaiservices.azure.hfl.dev/DeidServicesPrivateEndpointConnection,Microsoft.HealthDataAIServices/deidServices/privateEndpointConnections,conformance,,no Upjet resource,,,,,,,,
+hybridcloud.azure.hfl.dev/CloudConnection,Microsoft.HybridCloud/cloudConnections,conformance,,no Upjet resource,,,,,,,,
+hybridcloud.azure.hfl.dev/CloudConnector,Microsoft.HybridCloud/cloudConnectors,conformance,,no Upjet resource,,,,,,,,
 hybridcompute.azure.hfl.dev/Gateway,Microsoft.HybridCompute/gateways,conformance,,no Upjet resource,,,,,,,,
 hybridcompute.azure.hfl.dev/License,Microsoft.HybridCompute/licenses,conformance,,no Upjet resource,,,,,,,,
 hybridcompute.azure.hfl.dev/Machine,Microsoft.HybridCompute/machines,conformance,azurerm_arc_machine,false,0,0,0,0,0,0,0,agrees
@@ -926,6 +937,10 @@ machinelearningservices.azure.hfl.dev/WorkspacesServerlessEndpoint,Microsoft.Mac
 maintenance.azure.hfl.dev/ConfigurationAssignment,Microsoft.Maintenance/configurationAssignments,conformance,azurerm_maintenance_assignment_dedicated_host;azurerm_maintenance_assignment_virtual_machine;azurerm_maintenance_assignment_virtual_machine_scale_set,true;false,2,2,0,0,0,2,0,n/a (no provider path)
 maintenance.azure.hfl.dev/MaintenanceConfiguration,Microsoft.Maintenance/maintenanceConfigurations,conformance,azurerm_maintenance_configuration,true,0,1,0,0,0,1,0,agrees
 managedidentity.azure.hfl.dev/UserAssignedIdentity,Microsoft.ManagedIdentity/userAssignedIdentities,conformance,azurerm_user_assigned_identity,true,0,1,0,0,0,1,0,n/a (provider)
+managednetwork.azure.hfl.dev/ManagedNetwork,Microsoft.ManagedNetwork/managedNetworks,conformance,,no Upjet resource,,,,,,,,
+managednetwork.azure.hfl.dev/ManagedNetworksManagedNetworkGroup,Microsoft.ManagedNetwork/managedNetworks/managedNetworkGroups,conformance,,no Upjet resource,,,,,,,,
+managednetwork.azure.hfl.dev/ManagedNetworksManagedNetworkPeeringPolicy,Microsoft.ManagedNetwork/managedNetworks/managedNetworkPeeringPolicies,conformance,,no Upjet resource,,,,,,,,
+managednetwork.azure.hfl.dev/ScopeAssignment,Microsoft.ManagedNetwork/scopeAssignments,conformance,,no Upjet resource,,,,,,,,
 managednetworkfabric.azure.hfl.dev/AccessControlList,Microsoft.ManagedNetworkFabric/accessControlLists,conformance,,no Upjet resource,,,,,,,,
 managednetworkfabric.azure.hfl.dev/InternetGateway,Microsoft.ManagedNetworkFabric/internetGateways,conformance,,no Upjet resource,,,,,,,,
 managednetworkfabric.azure.hfl.dev/InternetGatewayRule,Microsoft.ManagedNetworkFabric/internetGatewayRules,conformance,,no Upjet resource,,,,,,,,

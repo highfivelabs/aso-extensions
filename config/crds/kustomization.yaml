@@ -111,12 +111,15 @@ resources:
 - apimanagement.azure.hfl.dev_workspacetags.yaml
 - app.azure.hfl.dev_agents.yaml
 - app.azure.hfl.dev_agentsconnectors.yaml
+- app.azure.hfl.dev_builders.yaml
+- app.azure.hfl.dev_buildersbuilds.yaml
 - app.azure.hfl.dev_connectedenvironments.yaml
 - app.azure.hfl.dev_connectedenvironmentscertificates.yaml
 - app.azure.hfl.dev_connectedenvironmentsdaprcomponents.yaml
 - app.azure.hfl.dev_connectedenvironmentsstorages.yaml
 - app.azure.hfl.dev_containerapps.yaml
 - app.azure.hfl.dev_containerappsprivateendpointconnections.yaml
+- app.azure.hfl.dev_containerappsresiliencypolicies.yaml
 - app.azure.hfl.dev_containerappssourcecontrols.yaml
 - app.azure.hfl.dev_managedenvironments.yaml
 - app.azure.hfl.dev_managedenvironmentscertificates.yaml
@@ -389,6 +392,10 @@ resources:
 - compute.azure.hfl.dev_virtualmachinescalesetsvirtualmachinesruncommands.yaml
 - compute.azure.hfl.dev_virtualmachinesdiagnosticruncommands.yaml
 - compute.azure.hfl.dev_virtualmachinesruncommands.yaml
+- compute.azure.hfl.dev_workloadspaces.yaml
+- compute.azure.hfl.dev_workloadspacescapabilities.yaml
+- compute.azure.hfl.dev_workloadspacesruntimebindings.yaml
+- compute.azure.hfl.dev_workloadspacesruntimelinks.yaml
 - computelimit.azure.hfl.dev_guestsubscriptions.yaml
 - computelimit.azure.hfl.dev_sharedlimitcaps.yaml
 - computelimit.azure.hfl.dev_sharedlimitcapsmembercapoverrides.yaml
@@ -443,6 +450,8 @@ resources:
 - costmanagement.azure.hfl.dev_scheduledactions.yaml
 - costmanagement.azure.hfl.dev_settings.yaml
 - costmanagement.azure.hfl.dev_views.yaml
+- customproviders.azure.hfl.dev_associations.yaml
+- customproviders.azure.hfl.dev_resourceproviders.yaml
 - dashboard.azure.hfl.dev_dashboards.yaml
 - dashboard.azure.hfl.dev_grafanaintegrationfabrics.yaml
 - dashboard.azure.hfl.dev_grafanamanagedprivateendpoints.yaml
@@ -795,6 +804,8 @@ resources:
 - healthcareapis.azure.hfl.dev_workspacesprivateendpointconnections.yaml
 - healthdataaiservices.azure.hfl.dev_deidservices.yaml
 - healthdataaiservices.azure.hfl.dev_deidservicesprivateendpointconnections.yaml
+- hybridcloud.azure.hfl.dev_cloudconnections.yaml
+- hybridcloud.azure.hfl.dev_cloudconnectors.yaml
 - hybridcompute.azure.hfl.dev_gateways.yaml
 - hybridcompute.azure.hfl.dev_licenses.yaml
 - hybridcompute.azure.hfl.dev_machines.yaml
@@ -932,6 +943,10 @@ resources:
 - maintenance.azure.hfl.dev_configurationassignments.yaml
 - maintenance.azure.hfl.dev_maintenanceconfigurations.yaml
 - managedidentity.azure.hfl.dev_userassignedidentities.yaml
+- managednetwork.azure.hfl.dev_managednetworks.yaml
+- managednetwork.azure.hfl.dev_managednetworksmanagednetworkgroups.yaml
+- managednetwork.azure.hfl.dev_managednetworksmanagednetworkpeeringpolicies.yaml
+- managednetwork.azure.hfl.dev_scopeassignments.yaml
 - managednetworkfabric.azure.hfl.dev_accesscontrollists.yaml
 - managednetworkfabric.azure.hfl.dev_internetgatewayrules.yaml
 - managednetworkfabric.azure.hfl.dev_internetgateways.yaml

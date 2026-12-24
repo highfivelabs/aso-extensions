@@ -207,8 +207,8 @@ Generated: every resource of the two categories, by the order of the services in
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | platform-foundation | 18 | 246 | 3,147 | 47.3% | 45.0% | 7.7% |
 | security-adjacent | 7 | 93 | 999 | 9.0% | 83.8% | 7.2% |
-| application | 35 | 823 | 9,670 | 38.3% | 45.0% | 16.7% |
-| other | 230 | 1,262 | 18,773 | 0.6% | 49.7% | 49.7% |
+| application | 35 | 823 | 9,670 | 38.3% | 45.6% | 16.1% |
+| other | 230 | 1,262 | 18,773 | 0.6% | 49.9% | 49.5% |
 
 ### platform-foundation: 246 resources (10 with no kind, 83 partly covered, 153 covered)
 
@@ -586,21 +586,21 @@ built or not and why: `docs/plan.md` f90 and f91 (2026-11-28).
 | 8 | `Microsoft.HDInsight/clusters` | 3 | `azurerm_hdinsight_kafka_cluster` | 0 | true | 2 |
 | 9 | `Microsoft.HDInsight/clusters` | 3 | `azurerm_hdinsight_spark_cluster` | 0 | true | 2 |
 | 10 | `Microsoft.StreamAnalytics/streamingjobs/functions` | 3 | `azurerm_stream_analytics_function_javascript_uda` | 0 | true | 2 |
-| 11 | `Microsoft.CustomProviders/resourceProviders` | 3 | `azurerm_custom_provider` | 0 | true | 1 |
-| 12 | `Microsoft.HealthcareApis/services` | 3 | `azurerm_healthcare_service` | 0 | true | 1 |
-| 13 | `Microsoft.StreamAnalytics/streamingjobs/inputs` | 3 | `azurerm_stream_analytics_reference_input_blob` | 0 | true | 1 |
-| 14 | `Microsoft.StreamAnalytics/streamingjobs/inputs` | 3 | `azurerm_stream_analytics_reference_input_mssql` | 0 | true | 1 |
-| 15 | `Microsoft.StreamAnalytics/streamingjobs/inputs` | 3 | `azurerm_stream_analytics_stream_input_blob` | 0 | true | 1 |
-| 16 | `Microsoft.StreamAnalytics/streamingjobs/inputs` | 3 | `azurerm_stream_analytics_stream_input_eventhub` | 0 | true | 1 |
-| 17 | `Microsoft.StreamAnalytics/streamingjobs/inputs` | 3 | `azurerm_stream_analytics_stream_input_iothub` | 0 | true | 1 |
-| 18 | `Microsoft.StreamAnalytics/streamingjobs/outputs` | 3 | `azurerm_stream_analytics_output_blob` | 0 | true | 1 |
-| 19 | `Microsoft.StreamAnalytics/streamingjobs/outputs` | 3 | `azurerm_stream_analytics_output_eventhub` | 0 | true | 1 |
-| 20 | `Microsoft.StreamAnalytics/streamingjobs/outputs` | 3 | `azurerm_stream_analytics_output_function` | 0 | true | 1 |
-| 21 | `Microsoft.StreamAnalytics/streamingjobs/outputs` | 3 | `azurerm_stream_analytics_output_mssql` | 0 | true | 1 |
-| 22 | `Microsoft.StreamAnalytics/streamingjobs/outputs` | 3 | `azurerm_stream_analytics_output_powerbi` | 0 | true | 1 |
-| 23 | `Microsoft.StreamAnalytics/streamingjobs/outputs` | 3 | `azurerm_stream_analytics_output_servicebus_queue` | 0 | true | 1 |
-| 24 | `Microsoft.StreamAnalytics/streamingjobs/outputs` | 3 | `azurerm_stream_analytics_output_servicebus_topic` | 0 | true | 1 |
-| 25 | `Microsoft.StreamAnalytics/streamingjobs/outputs` | 3 | `azurerm_stream_analytics_output_synapse` | 0 | true | 1 |
+| 11 | `Microsoft.HealthcareApis/services` | 3 | `azurerm_healthcare_service` | 0 | true | 1 |
+| 12 | `Microsoft.StreamAnalytics/streamingjobs/inputs` | 3 | `azurerm_stream_analytics_reference_input_blob` | 0 | true | 1 |
+| 13 | `Microsoft.StreamAnalytics/streamingjobs/inputs` | 3 | `azurerm_stream_analytics_reference_input_mssql` | 0 | true | 1 |
+| 14 | `Microsoft.StreamAnalytics/streamingjobs/inputs` | 3 | `azurerm_stream_analytics_stream_input_blob` | 0 | true | 1 |
+| 15 | `Microsoft.StreamAnalytics/streamingjobs/inputs` | 3 | `azurerm_stream_analytics_stream_input_eventhub` | 0 | true | 1 |
+| 16 | `Microsoft.StreamAnalytics/streamingjobs/inputs` | 3 | `azurerm_stream_analytics_stream_input_iothub` | 0 | true | 1 |
+| 17 | `Microsoft.StreamAnalytics/streamingjobs/outputs` | 3 | `azurerm_stream_analytics_output_blob` | 0 | true | 1 |
+| 18 | `Microsoft.StreamAnalytics/streamingjobs/outputs` | 3 | `azurerm_stream_analytics_output_eventhub` | 0 | true | 1 |
+| 19 | `Microsoft.StreamAnalytics/streamingjobs/outputs` | 3 | `azurerm_stream_analytics_output_function` | 0 | true | 1 |
+| 20 | `Microsoft.StreamAnalytics/streamingjobs/outputs` | 3 | `azurerm_stream_analytics_output_mssql` | 0 | true | 1 |
+| 21 | `Microsoft.StreamAnalytics/streamingjobs/outputs` | 3 | `azurerm_stream_analytics_output_powerbi` | 0 | true | 1 |
+| 22 | `Microsoft.StreamAnalytics/streamingjobs/outputs` | 3 | `azurerm_stream_analytics_output_servicebus_queue` | 0 | true | 1 |
+| 23 | `Microsoft.StreamAnalytics/streamingjobs/outputs` | 3 | `azurerm_stream_analytics_output_servicebus_topic` | 0 | true | 1 |
+| 24 | `Microsoft.StreamAnalytics/streamingjobs/outputs` | 3 | `azurerm_stream_analytics_output_synapse` | 0 | true | 1 |
+| 25 | `Microsoft.StreamAnalytics/streamingjobs/outputs` | 3 | `azurerm_stream_analytics_output_table` | 0 | true | 1 |
 
-30 in all: [`upjet-gaps.csv`](upjet-gaps.csv).
+29 in all: [`upjet-gaps.csv`](upjet-gaps.csv).
 <!-- upjet-gaps:end -->

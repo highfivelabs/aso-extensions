@@ -39,6 +39,8 @@ import (
 	app_customizations "github.com/highfivelabs/aso-extensions/apis/arm/app/customizations"
 	app_v20250101 "github.com/highfivelabs/aso-extensions/apis/arm/app/v20250101"
 	app_v20250101s "github.com/highfivelabs/aso-extensions/apis/arm/app/v20250101/storage"
+	app_v20250202p "github.com/highfivelabs/aso-extensions/apis/arm/app/v20250202preview"
+	app_v20250202ps "github.com/highfivelabs/aso-extensions/apis/arm/app/v20250202preview/storage"
 	app_v20251002p "github.com/highfivelabs/aso-extensions/apis/arm/app/v20251002preview"
 	app_v20251002ps "github.com/highfivelabs/aso-extensions/apis/arm/app/v20251002preview/storage"
 	app_v20260101 "github.com/highfivelabs/aso-extensions/apis/arm/app/v20260101"
@@ -183,6 +185,8 @@ import (
 	compute_v20260303s "github.com/highfivelabs/aso-extensions/apis/arm/compute/v20260303/storage"
 	compute_v20260401 "github.com/highfivelabs/aso-extensions/apis/arm/compute/v20260401"
 	compute_v20260401s "github.com/highfivelabs/aso-extensions/apis/arm/compute/v20260401/storage"
+	compute_v20261101p "github.com/highfivelabs/aso-extensions/apis/arm/compute/v20261101preview"
+	compute_v20261101ps "github.com/highfivelabs/aso-extensions/apis/arm/compute/v20261101preview/storage"
 	computelimit_customizations "github.com/highfivelabs/aso-extensions/apis/arm/computelimit/customizations"
 	computelimit_v20260731 "github.com/highfivelabs/aso-extensions/apis/arm/computelimit/v20260731"
 	computelimit_v20260731s "github.com/highfivelabs/aso-extensions/apis/arm/computelimit/v20260731/storage"
@@ -225,6 +229,9 @@ import (
 	costmanagement_customizations "github.com/highfivelabs/aso-extensions/apis/arm/costmanagement/customizations"
 	costmanagement_v20260601 "github.com/highfivelabs/aso-extensions/apis/arm/costmanagement/v20260601"
 	costmanagement_v20260601s "github.com/highfivelabs/aso-extensions/apis/arm/costmanagement/v20260601/storage"
+	customproviders_customizations "github.com/highfivelabs/aso-extensions/apis/arm/customproviders/customizations"
+	customproviders_v20180901p "github.com/highfivelabs/aso-extensions/apis/arm/customproviders/v20180901preview"
+	customproviders_v20180901ps "github.com/highfivelabs/aso-extensions/apis/arm/customproviders/v20180901preview/storage"
 	dashboard_customizations "github.com/highfivelabs/aso-extensions/apis/arm/dashboard/customizations"
 	dashboard_v20250801 "github.com/highfivelabs/aso-extensions/apis/arm/dashboard/v20250801"
 	dashboard_v20250801s "github.com/highfivelabs/aso-extensions/apis/arm/dashboard/v20250801/storage"
@@ -390,6 +397,9 @@ import (
 	healthdataaiservices_customizations "github.com/highfivelabs/aso-extensions/apis/arm/healthdataaiservices/customizations"
 	healthdataaiservices_v20240920 "github.com/highfivelabs/aso-extensions/apis/arm/healthdataaiservices/v20240920"
 	healthdataaiservices_v20240920s "github.com/highfivelabs/aso-extensions/apis/arm/healthdataaiservices/v20240920/storage"
+	hybridcloud_customizations "github.com/highfivelabs/aso-extensions/apis/arm/hybridcloud/customizations"
+	hybridcloud_v20230101p "github.com/highfivelabs/aso-extensions/apis/arm/hybridcloud/v20230101preview"
+	hybridcloud_v20230101ps "github.com/highfivelabs/aso-extensions/apis/arm/hybridcloud/v20230101preview/storage"
 	hybridcompute_customizations "github.com/highfivelabs/aso-extensions/apis/arm/hybridcompute/customizations"
 	hybridcompute_v20260901 "github.com/highfivelabs/aso-extensions/apis/arm/hybridcompute/v20260901"
 	hybridcompute_v20260901s "github.com/highfivelabs/aso-extensions/apis/arm/hybridcompute/v20260901/storage"
@@ -474,6 +484,9 @@ import (
 	managedidentity_customizations "github.com/highfivelabs/aso-extensions/apis/arm/managedidentity/customizations"
 	managedidentity_v20241130 "github.com/highfivelabs/aso-extensions/apis/arm/managedidentity/v20241130"
 	managedidentity_v20241130s "github.com/highfivelabs/aso-extensions/apis/arm/managedidentity/v20241130/storage"
+	managednetwork_customizations "github.com/highfivelabs/aso-extensions/apis/arm/managednetwork/customizations"
+	managednetwork_v20190601p "github.com/highfivelabs/aso-extensions/apis/arm/managednetwork/v20190601preview"
+	managednetwork_v20190601ps "github.com/highfivelabs/aso-extensions/apis/arm/managednetwork/v20190601preview/storage"
 	managednetworkfabric_customizations "github.com/highfivelabs/aso-extensions/apis/arm/managednetworkfabric/customizations"
 	managednetworkfabric_v20250715 "github.com/highfivelabs/aso-extensions/apis/arm/managednetworkfabric/v20250715"
 	managednetworkfabric_v20250715s "github.com/highfivelabs/aso-extensions/apis/arm/managednetworkfabric/v20250715/storage"
@@ -1406,6 +1419,9 @@ func getKnownStorageTypes() []*registration.StorageType {
 		},
 	})
 	result = append(result, &registration.StorageType{Obj: new(app_v20250101.ManagedEnvironmentsManagedCertificate)})
+	result = append(result, &registration.StorageType{Obj: new(app_v20250202p.Builder)})
+	result = append(result, &registration.StorageType{Obj: new(app_v20250202p.BuildersBuild)})
+	result = append(result, &registration.StorageType{Obj: new(app_v20250202p.ContainerAppsResiliencyPolicy)})
 	result = append(result, &registration.StorageType{
 		Obj: new(app_v20251002p.ManagedEnvironment),
 		Indexes: []registration.Index{
@@ -3597,6 +3613,10 @@ func getKnownStorageTypes() []*registration.StorageType {
 			},
 		},
 	})
+	result = append(result, &registration.StorageType{Obj: new(compute_v20261101p.WorkloadSpace)})
+	result = append(result, &registration.StorageType{Obj: new(compute_v20261101p.WorkloadSpacesCapability)})
+	result = append(result, &registration.StorageType{Obj: new(compute_v20261101p.WorkloadSpacesRuntimeBinding)})
+	result = append(result, &registration.StorageType{Obj: new(compute_v20261101p.WorkloadSpacesRuntimeLink)})
 	result = append(result, &registration.StorageType{Obj: new(computelimit_v20260731.GuestSubscription)})
 	result = append(result, &registration.StorageType{Obj: new(computelimit_v20260731.SharedLimit)})
 	result = append(result, &registration.StorageType{Obj: new(computelimit_v20260731.SharedLimitCap)})
@@ -4071,6 +4091,8 @@ func getKnownStorageTypes() []*registration.StorageType {
 	result = append(result, &registration.StorageType{Obj: new(costmanagement_v20260601.ScheduledAction)})
 	result = append(result, &registration.StorageType{Obj: new(costmanagement_v20260601.Setting)})
 	result = append(result, &registration.StorageType{Obj: new(costmanagement_v20260601.View)})
+	result = append(result, &registration.StorageType{Obj: new(customproviders_v20180901p.Association)})
+	result = append(result, &registration.StorageType{Obj: new(customproviders_v20180901p.ResourceProvider)})
 	result = append(result, &registration.StorageType{Obj: new(dashboard_v20250801.Dashboard)})
 	result = append(result, &registration.StorageType{
 		Obj: new(dashboard_v20250801.Grafana),
@@ -6303,6 +6325,26 @@ func getKnownStorageTypes() []*registration.StorageType {
 	result = append(result, &registration.StorageType{Obj: new(healthcareapis_v20240331.WorkspacesPrivateEndpointConnection)})
 	result = append(result, &registration.StorageType{Obj: new(healthdataaiservices_v20240920.DeidService)})
 	result = append(result, &registration.StorageType{Obj: new(healthdataaiservices_v20240920.DeidServicesPrivateEndpointConnection)})
+	result = append(result, &registration.StorageType{
+		Obj: new(hybridcloud_v20230101p.CloudConnection),
+		Indexes: []registration.Index{
+			{
+				Key:  ".spec.sharedKeyFromSecret",
+				Func: indexHybridcloudCloudConnectionSharedKeyFromSecret,
+			},
+		},
+		Watches: []registration.Watch{
+			{
+				Type: &v1.Secret{},
+				MakeEventHandler: watchSecretsFactory(
+					[]string{
+						".spec.sharedKeyFromSecret",
+					},
+					&hybridcloud_v20230101p.CloudConnectionList{}),
+			},
+		},
+	})
+	result = append(result, &registration.StorageType{Obj: new(hybridcloud_v20230101p.CloudConnector)})
 	result = append(result, &registration.StorageType{Obj: new(hybridcompute_v20260901.Gateway)})
 	result = append(result, &registration.StorageType{Obj: new(hybridcompute_v20260901.License)})
 	result = append(result, &registration.StorageType{Obj: new(hybridcompute_v20260901.Machine)})
@@ -6979,6 +7021,10 @@ func getKnownStorageTypes() []*registration.StorageType {
 	result = append(result, &registration.StorageType{Obj: new(maintenance_v20230401.ConfigurationAssignment)})
 	result = append(result, &registration.StorageType{Obj: new(maintenance_v20230401.MaintenanceConfiguration)})
 	result = append(result, &registration.StorageType{Obj: new(managedidentity_v20241130.UserAssignedIdentity)})
+	result = append(result, &registration.StorageType{Obj: new(managednetwork_v20190601p.ManagedNetwork)})
+	result = append(result, &registration.StorageType{Obj: new(managednetwork_v20190601p.ManagedNetworksManagedNetworkGroup)})
+	result = append(result, &registration.StorageType{Obj: new(managednetwork_v20190601p.ManagedNetworksManagedNetworkPeeringPolicy)})
+	result = append(result, &registration.StorageType{Obj: new(managednetwork_v20190601p.ScopeAssignment)})
 	result = append(result, &registration.StorageType{
 		Obj: new(managednetworkfabric_v20250715.AccessControlList),
 		Indexes: []registration.Index{
@@ -10675,6 +10721,16 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(app_v20250101s.ManagedEnvironmentsCertificate)},
 		&registration.KnownType{Obj: new(app_v20250101s.ManagedEnvironmentsDaprComponent)},
 		&registration.KnownType{Obj: new(app_v20250101s.ManagedEnvironmentsManagedCertificate)})
+	result = append(
+		result,
+		&registration.KnownType{Obj: new(app_v20250202p.Builder)},
+		&registration.KnownType{Obj: new(app_v20250202p.BuildersBuild)},
+		&registration.KnownType{Obj: new(app_v20250202p.ContainerAppsResiliencyPolicy)})
+	result = append(
+		result,
+		&registration.KnownType{Obj: new(app_v20250202ps.Builder)},
+		&registration.KnownType{Obj: new(app_v20250202ps.BuildersBuild)},
+		&registration.KnownType{Obj: new(app_v20250202ps.ContainerAppsResiliencyPolicy)})
 	result = append(result, &registration.KnownType{Obj: new(app_v20251002p.ManagedEnvironment)})
 	result = append(result, &registration.KnownType{Obj: new(app_v20251002ps.ManagedEnvironment)})
 	result = append(
@@ -11335,6 +11391,18 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(compute_v20260401s.VirtualMachinesDiagnosticRunCommand)})
 	result = append(
 		result,
+		&registration.KnownType{Obj: new(compute_v20261101p.WorkloadSpace)},
+		&registration.KnownType{Obj: new(compute_v20261101p.WorkloadSpacesCapability)},
+		&registration.KnownType{Obj: new(compute_v20261101p.WorkloadSpacesRuntimeBinding)},
+		&registration.KnownType{Obj: new(compute_v20261101p.WorkloadSpacesRuntimeLink)})
+	result = append(
+		result,
+		&registration.KnownType{Obj: new(compute_v20261101ps.WorkloadSpace)},
+		&registration.KnownType{Obj: new(compute_v20261101ps.WorkloadSpacesCapability)},
+		&registration.KnownType{Obj: new(compute_v20261101ps.WorkloadSpacesRuntimeBinding)},
+		&registration.KnownType{Obj: new(compute_v20261101ps.WorkloadSpacesRuntimeLink)})
+	result = append(
+		result,
 		&registration.KnownType{Obj: new(computelimit_v20260731.GuestSubscription)},
 		&registration.KnownType{Obj: new(computelimit_v20260731.SharedLimit)},
 		&registration.KnownType{Obj: new(computelimit_v20260731.SharedLimitCap)},
@@ -11477,6 +11545,8 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(costmanagement_v20260601s.ScheduledAction)},
 		&registration.KnownType{Obj: new(costmanagement_v20260601s.Setting)},
 		&registration.KnownType{Obj: new(costmanagement_v20260601s.View)})
+	result = append(result, &registration.KnownType{Obj: new(customproviders_v20180901p.Association)}, &registration.KnownType{Obj: new(customproviders_v20180901p.ResourceProvider)})
+	result = append(result, &registration.KnownType{Obj: new(customproviders_v20180901ps.Association)}, &registration.KnownType{Obj: new(customproviders_v20180901ps.ResourceProvider)})
 	result = append(
 		result,
 		&registration.KnownType{Obj: new(dashboard_v20250801.Dashboard)},
@@ -12299,6 +12369,8 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(healthcareapis_v20240331s.WorkspacesPrivateEndpointConnection)})
 	result = append(result, &registration.KnownType{Obj: new(healthdataaiservices_v20240920.DeidService)}, &registration.KnownType{Obj: new(healthdataaiservices_v20240920.DeidServicesPrivateEndpointConnection)})
 	result = append(result, &registration.KnownType{Obj: new(healthdataaiservices_v20240920s.DeidService)}, &registration.KnownType{Obj: new(healthdataaiservices_v20240920s.DeidServicesPrivateEndpointConnection)})
+	result = append(result, &registration.KnownType{Obj: new(hybridcloud_v20230101p.CloudConnection)}, &registration.KnownType{Obj: new(hybridcloud_v20230101p.CloudConnector)})
+	result = append(result, &registration.KnownType{Obj: new(hybridcloud_v20230101ps.CloudConnection)}, &registration.KnownType{Obj: new(hybridcloud_v20230101ps.CloudConnector)})
 	result = append(
 		result,
 		&registration.KnownType{Obj: new(hybridcompute_v20260901.Gateway)},
@@ -12605,6 +12677,18 @@ func getKnownTypes() []*registration.KnownType {
 	result = append(result, &registration.KnownType{Obj: new(maintenance_v20230401s.ConfigurationAssignment)}, &registration.KnownType{Obj: new(maintenance_v20230401s.MaintenanceConfiguration)})
 	result = append(result, &registration.KnownType{Obj: new(managedidentity_v20241130.UserAssignedIdentity)})
 	result = append(result, &registration.KnownType{Obj: new(managedidentity_v20241130s.UserAssignedIdentity)})
+	result = append(
+		result,
+		&registration.KnownType{Obj: new(managednetwork_v20190601p.ManagedNetwork)},
+		&registration.KnownType{Obj: new(managednetwork_v20190601p.ManagedNetworksManagedNetworkGroup)},
+		&registration.KnownType{Obj: new(managednetwork_v20190601p.ManagedNetworksManagedNetworkPeeringPolicy)},
+		&registration.KnownType{Obj: new(managednetwork_v20190601p.ScopeAssignment)})
+	result = append(
+		result,
+		&registration.KnownType{Obj: new(managednetwork_v20190601ps.ManagedNetwork)},
+		&registration.KnownType{Obj: new(managednetwork_v20190601ps.ManagedNetworksManagedNetworkGroup)},
+		&registration.KnownType{Obj: new(managednetwork_v20190601ps.ManagedNetworksManagedNetworkPeeringPolicy)},
+		&registration.KnownType{Obj: new(managednetwork_v20190601ps.ScopeAssignment)})
 	result = append(
 		result,
 		&registration.KnownType{Obj: new(managednetworkfabric_v20250715.AccessControlList)},
@@ -14116,6 +14200,8 @@ func createScheme() *runtime.Scheme {
 	_ = apimanagement_v20261101s.AddToScheme(scheme)
 	_ = app_v20250101.AddToScheme(scheme)
 	_ = app_v20250101s.AddToScheme(scheme)
+	_ = app_v20250202p.AddToScheme(scheme)
+	_ = app_v20250202ps.AddToScheme(scheme)
 	_ = app_v20251002p.AddToScheme(scheme)
 	_ = app_v20251002ps.AddToScheme(scheme)
 	_ = app_v20260101.AddToScheme(scheme)
@@ -14224,6 +14310,8 @@ func createScheme() *runtime.Scheme {
 	_ = compute_v20260303s.AddToScheme(scheme)
 	_ = compute_v20260401.AddToScheme(scheme)
 	_ = compute_v20260401s.AddToScheme(scheme)
+	_ = compute_v20261101p.AddToScheme(scheme)
+	_ = compute_v20261101ps.AddToScheme(scheme)
 	_ = computelimit_v20260731.AddToScheme(scheme)
 	_ = computelimit_v20260731s.AddToScheme(scheme)
 	_ = confidentialledger_v20260223.AddToScheme(scheme)
@@ -14256,6 +14344,8 @@ func createScheme() *runtime.Scheme {
 	_ = containerservice_v20260902ps.AddToScheme(scheme)
 	_ = costmanagement_v20260601.AddToScheme(scheme)
 	_ = costmanagement_v20260601s.AddToScheme(scheme)
+	_ = customproviders_v20180901p.AddToScheme(scheme)
+	_ = customproviders_v20180901ps.AddToScheme(scheme)
 	_ = dashboard_v20250801.AddToScheme(scheme)
 	_ = dashboard_v20250801s.AddToScheme(scheme)
 	_ = databasewatcher_v20250102.AddToScheme(scheme)
@@ -14372,6 +14462,8 @@ func createScheme() *runtime.Scheme {
 	_ = healthcareapis_v20240331s.AddToScheme(scheme)
 	_ = healthdataaiservices_v20240920.AddToScheme(scheme)
 	_ = healthdataaiservices_v20240920s.AddToScheme(scheme)
+	_ = hybridcloud_v20230101p.AddToScheme(scheme)
+	_ = hybridcloud_v20230101ps.AddToScheme(scheme)
 	_ = hybridcompute_v20260901.AddToScheme(scheme)
 	_ = hybridcompute_v20260901s.AddToScheme(scheme)
 	_ = hybridconnectivity_v20270101.AddToScheme(scheme)
@@ -14434,6 +14526,8 @@ func createScheme() *runtime.Scheme {
 	_ = maintenance_v20230401s.AddToScheme(scheme)
 	_ = managedidentity_v20241130.AddToScheme(scheme)
 	_ = managedidentity_v20241130s.AddToScheme(scheme)
+	_ = managednetwork_v20190601p.AddToScheme(scheme)
+	_ = managednetwork_v20190601ps.AddToScheme(scheme)
 	_ = managednetworkfabric_v20250715.AddToScheme(scheme)
 	_ = managednetworkfabric_v20250715s.AddToScheme(scheme)
 	_ = managedservices_v20221001.AddToScheme(scheme)
@@ -14769,12 +14863,15 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &apimanagement_customizations.WorkspaceTagProductLinkExtension{})
 	result = append(result, &app_customizations.AgentExtension{})
 	result = append(result, &app_customizations.AgentsConnectorExtension{})
+	result = append(result, &app_customizations.BuilderExtension{})
+	result = append(result, &app_customizations.BuildersBuildExtension{})
 	result = append(result, &app_customizations.ConnectedEnvironmentExtension{})
 	result = append(result, &app_customizations.ConnectedEnvironmentsCertificateExtension{})
 	result = append(result, &app_customizations.ConnectedEnvironmentsDaprComponentExtension{})
 	result = append(result, &app_customizations.ConnectedEnvironmentsStorageExtension{})
 	result = append(result, &app_customizations.ContainerAppExtension{})
 	result = append(result, &app_customizations.ContainerAppsPrivateEndpointConnectionExtension{})
+	result = append(result, &app_customizations.ContainerAppsResiliencyPolicyExtension{})
 	result = append(result, &app_customizations.ContainerAppsSourceControlExtension{})
 	result = append(result, &app_customizations.ManagedEnvironmentExtension{})
 	result = append(result, &app_customizations.ManagedEnvironmentsCertificateExtension{})
@@ -15047,6 +15144,10 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &compute_customizations.VirtualMachineScaleSetsVirtualMachinesRunCommandExtension{})
 	result = append(result, &compute_customizations.VirtualMachinesDiagnosticRunCommandExtension{})
 	result = append(result, &compute_customizations.VirtualMachinesRunCommandExtension{})
+	result = append(result, &compute_customizations.WorkloadSpaceExtension{})
+	result = append(result, &compute_customizations.WorkloadSpacesCapabilityExtension{})
+	result = append(result, &compute_customizations.WorkloadSpacesRuntimeBindingExtension{})
+	result = append(result, &compute_customizations.WorkloadSpacesRuntimeLinkExtension{})
 	result = append(result, &computelimit_customizations.GuestSubscriptionExtension{})
 	result = append(result, &computelimit_customizations.SharedLimitCapExtension{})
 	result = append(result, &computelimit_customizations.SharedLimitCapsMemberCapOverrideExtension{})
@@ -15101,6 +15202,8 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &costmanagement_customizations.ScheduledActionExtension{})
 	result = append(result, &costmanagement_customizations.SettingExtension{})
 	result = append(result, &costmanagement_customizations.ViewExtension{})
+	result = append(result, &customproviders_customizations.AssociationExtension{})
+	result = append(result, &customproviders_customizations.ResourceProviderExtension{})
 	result = append(result, &dashboard_customizations.DashboardExtension{})
 	result = append(result, &dashboard_customizations.GrafanaExtension{})
 	result = append(result, &dashboard_customizations.GrafanaIntegrationFabricExtension{})
@@ -15451,6 +15554,8 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &healthcareapis_customizations.WorkspacesPrivateEndpointConnectionExtension{})
 	result = append(result, &healthdataaiservices_customizations.DeidServiceExtension{})
 	result = append(result, &healthdataaiservices_customizations.DeidServicesPrivateEndpointConnectionExtension{})
+	result = append(result, &hybridcloud_customizations.CloudConnectionExtension{})
+	result = append(result, &hybridcloud_customizations.CloudConnectorExtension{})
 	result = append(result, &hybridcompute_customizations.GatewayExtension{})
 	result = append(result, &hybridcompute_customizations.LicenseExtension{})
 	result = append(result, &hybridcompute_customizations.MachineExtension{})
@@ -15585,6 +15690,10 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &maintenance_customizations.ConfigurationAssignmentExtension{})
 	result = append(result, &maintenance_customizations.MaintenanceConfigurationExtension{})
 	result = append(result, &managedidentity_customizations.UserAssignedIdentityExtension{})
+	result = append(result, &managednetwork_customizations.ManagedNetworkExtension{})
+	result = append(result, &managednetwork_customizations.ManagedNetworksManagedNetworkGroupExtension{})
+	result = append(result, &managednetwork_customizations.ManagedNetworksManagedNetworkPeeringPolicyExtension{})
+	result = append(result, &managednetwork_customizations.ScopeAssignmentExtension{})
 	result = append(result, &managednetworkfabric_customizations.AccessControlListExtension{})
 	result = append(result, &managednetworkfabric_customizations.InternetGatewayExtension{})
 	result = append(result, &managednetworkfabric_customizations.InternetGatewayRuleExtension{})
@@ -25398,6 +25507,18 @@ func indexGuestconfigurationGuestConfigurationAssignmentContentUriFromSecret(raw
 		return nil
 	}
 	return obj.Spec.Properties.GuestConfiguration.ContentUriFromSecret.Index()
+}
+
+// indexHybridcloudCloudConnectionSharedKeyFromSecret an index function for hybridcloud_v20230101p.CloudConnection .spec.sharedKeyFromSecret
+func indexHybridcloudCloudConnectionSharedKeyFromSecret(rawObj client.Object) []string {
+	obj, ok := rawObj.(*hybridcloud_v20230101p.CloudConnection)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.SharedKeyFromSecret == nil {
+		return nil
+	}
+	return obj.Spec.SharedKeyFromSecret.Index()
 }
 
 // indexHybridcomputeMachinesExtensionProtectedSettings an index function for hybridcompute_v20260901.MachinesExtension .spec.properties.protectedSettings

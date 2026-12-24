@@ -47,3 +47,11 @@ VirtualMachinesDiagnosticRunCommandExtension: Object (0 properties)
 
 VirtualMachinesRunCommandExtension: Object (0 properties)
 
+WorkloadSpaceExtension: Object (0 properties)
+
+WorkloadSpacesCapabilityExtension: Object (0 properties)
+
+WorkloadSpacesRuntimeBindingExtension: Object (0 properties)
+
+WorkloadSpacesRuntimeLinkExtension: Object (0 properties)
+

@@ -61,6 +61,7 @@ rules:
   - containerregistry.azure.hfl.dev
   - containerservice.azure.hfl.dev
   - costmanagement.azure.hfl.dev
+  - customproviders.azure.hfl.dev
   - dashboard.azure.hfl.dev
   - databasewatcher.azure.hfl.dev
   - databox.azure.hfl.dev
@@ -110,6 +111,7 @@ rules:
   - healthbot.azure.hfl.dev
   - healthcareapis.azure.hfl.dev
   - healthdataaiservices.azure.hfl.dev
+  - hybridcloud.azure.hfl.dev
   - hybridcompute.azure.hfl.dev
   - hybridconnectivity.azure.hfl.dev
   - hybridcontainerservice.azure.hfl.dev
@@ -132,6 +134,7 @@ rules:
   - machinelearningservices.azure.hfl.dev
   - maintenance.azure.hfl.dev
   - managedidentity.azure.hfl.dev
+  - managednetwork.azure.hfl.dev
   - managednetworkfabric.azure.hfl.dev
   - managedservices.azure.hfl.dev
   - management.azure.hfl.dev
@@ -259,6 +262,7 @@ rules:
   - containerregistry.azure.hfl.dev
   - containerservice.azure.hfl.dev
   - costmanagement.azure.hfl.dev
+  - customproviders.azure.hfl.dev
   - dashboard.azure.hfl.dev
   - databasewatcher.azure.hfl.dev
   - databox.azure.hfl.dev
@@ -308,6 +312,7 @@ rules:
   - healthbot.azure.hfl.dev
   - healthcareapis.azure.hfl.dev
   - healthdataaiservices.azure.hfl.dev
+  - hybridcloud.azure.hfl.dev
   - hybridcompute.azure.hfl.dev
   - hybridconnectivity.azure.hfl.dev
   - hybridcontainerservice.azure.hfl.dev
@@ -330,6 +335,7 @@ rules:
   - machinelearningservices.azure.hfl.dev
   - maintenance.azure.hfl.dev
   - managedidentity.azure.hfl.dev
+  - managednetwork.azure.hfl.dev
   - managednetworkfabric.azure.hfl.dev
   - managedservices.azure.hfl.dev
   - management.azure.hfl.dev

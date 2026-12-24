@@ -5,6 +5,10 @@ AgentExtension: Object (0 properties)
 
 AgentsConnectorExtension: Object (0 properties)
 
+BuilderExtension: Object (0 properties)
+
+BuildersBuildExtension: Object (0 properties)
+
 ConnectedEnvironmentExtension: Object (0 properties)
 
 ConnectedEnvironmentsCertificateExtension: Object (0 properties)
@@ -16,6 +20,8 @@ ConnectedEnvironmentsStorageExtension: Object (0 properties)
 ContainerAppExtension: Object (0 properties)
 
 ContainerAppsPrivateEndpointConnectionExtension: Object (0 properties)
+
+ContainerAppsResiliencyPolicyExtension: Object (0 properties)
 
 ContainerAppsSourceControlExtension: Object (0 properties)
 

@@ -191,12 +191,15 @@ title: Supported Resources
 |---------------------------------------------------|--------------------|------------------|----------------|--------|
 | Agent                                             | 2026-07-01         | v20260701        | v0.1.0         | -      |
 | AgentsConnector                                   | 2026-07-01         | v20260701        | v0.1.0         | -      |
+| Builder                                           | 2025-02-02-preview | v20250202preview | v0.1.0         | -      |
+| BuildersBuild                                     | 2025-02-02-preview | v20250202preview | v0.1.0         | -      |
 | ConnectedEnvironment                              | 2026-01-01         | v20260101        | v0.1.0         | -      |
 | ConnectedEnvironmentsCertificate                  | 2026-01-01         | v20260101        | v0.1.0         | -      |
 | ConnectedEnvironmentsDaprComponent                | 2026-01-01         | v20260101        | v0.1.0         | -      |
 | ConnectedEnvironmentsStorage                      | 2026-01-01         | v20260101        | v0.1.0         | -      |
 | ContainerApp                                      | 2026-07-01         | v20260701        | v0.1.0         | -      |
 | ContainerAppsPrivateEndpointConnection            | 2026-07-01         | v20260701        | v0.1.0         | -      |
+| ContainerAppsResiliencyPolicy                     | 2025-02-02-preview | v20250202preview | v0.1.0         | -      |
 | ContainerAppsSourceControl                        | 2026-01-01         | v20260101        | v0.1.0         | -      |
 | ManagedEnvironment                                | 2025-10-02-preview | v20251002preview | v0.1.0         | -      |
 | ManagedEnvironmentsCertificate                    | 2025-01-01         | v20250101        | v0.1.0         | -      |
@@ -768,31 +771,35 @@ title: Supported Resources
 
 ### Released
 
-| Resource                                                   | ARM Version | CRD Version | Supported From | Sample |
-|------------------------------------------------------------|-------------|-------------|----------------|--------|
-| CloudService                                               | 2024-11-04  | v20241104   | v0.1.0         | -      |
-| DiskAccessesPrivateEndpointConnection                      | 2026-03-02  | v20260302   | v0.1.0         | -      |
-| GalleriesApplication                                       | 2026-03-03  | v20260303   | v0.1.0         | -      |
-| GalleriesApplicationsVersion                               | 2026-03-03  | v20260303   | v0.1.0         | -      |
-| GalleriesImage                                             | 2026-03-03  | v20260303   | v0.1.0         | -      |
-| GalleriesImagesVersion                                     | 2026-03-03  | v20260303   | v0.1.0         | -      |
-| GalleriesInVMAccessControlProfile                          | 2026-03-03  | v20260303   | v0.1.0         | -      |
-| GalleriesInVMAccessControlProfilesVersion                  | 2026-03-03  | v20260303   | v0.1.0         | -      |
-| GalleriesScript                                            | 2026-03-03  | v20260303   | v0.1.0         | -      |
-| GalleriesScriptsVersion                                    | 2026-03-03  | v20260303   | v0.1.0         | -      |
-| Gallery                                                    | 2026-03-03  | v20260303   | v0.1.0         | -      |
-| HostGroup                                                  | 2025-04-01  | v20250401   | v0.1.0         | -      |
-| HostGroupsHost                                             | 2025-04-01  | v20250401   | v0.1.0         | -      |
-| InterconnectBlock                                          | 2026-04-01  | v20260401   | v0.1.0         | -      |
-| ProximityPlacementGroup                                    | 2025-04-01  | v20250401   | v0.1.0         | -      |
-| RestorePointCollection                                     | 2025-04-01  | v20250401   | v0.1.0         | -      |
-| RestorePointCollectionsRestorePoint                        | 2025-04-01  | v20250401   | v0.1.0         | -      |
-| SshPublicKey                                               | 2025-04-01  | v20250401   | v0.1.0         | -      |
-| VirtualMachine                                             | 2025-04-01  | v20250401   | v0.1.0         | -      |
-| VirtualMachineScaleSetsVirtualMachinesDiagnosticRunCommand | 2026-04-01  | v20260401   | v0.1.0         | -      |
-| VirtualMachineScaleSetsVirtualMachinesRunCommand           | 2026-04-01  | v20260401   | v0.1.0         | -      |
-| VirtualMachinesDiagnosticRunCommand                        | 2026-04-01  | v20260401   | v0.1.0         | -      |
-| VirtualMachinesRunCommand                                  | 2022-03-01  | v20220301   | v0.1.0         | -      |
+| Resource                                                   | ARM Version        | CRD Version      | Supported From | Sample |
+|------------------------------------------------------------|--------------------|------------------|----------------|--------|
+| CloudService                                               | 2024-11-04         | v20241104        | v0.1.0         | -      |
+| DiskAccessesPrivateEndpointConnection                      | 2026-03-02         | v20260302        | v0.1.0         | -      |
+| GalleriesApplication                                       | 2026-03-03         | v20260303        | v0.1.0         | -      |
+| GalleriesApplicationsVersion                               | 2026-03-03         | v20260303        | v0.1.0         | -      |
+| GalleriesImage                                             | 2026-03-03         | v20260303        | v0.1.0         | -      |
+| GalleriesImagesVersion                                     | 2026-03-03         | v20260303        | v0.1.0         | -      |
+| GalleriesInVMAccessControlProfile                          | 2026-03-03         | v20260303        | v0.1.0         | -      |
+| GalleriesInVMAccessControlProfilesVersion                  | 2026-03-03         | v20260303        | v0.1.0         | -      |
+| GalleriesScript                                            | 2026-03-03         | v20260303        | v0.1.0         | -      |
+| GalleriesScriptsVersion                                    | 2026-03-03         | v20260303        | v0.1.0         | -      |
+| Gallery                                                    | 2026-03-03         | v20260303        | v0.1.0         | -      |
+| HostGroup                                                  | 2025-04-01         | v20250401        | v0.1.0         | -      |
+| HostGroupsHost                                             | 2025-04-01         | v20250401        | v0.1.0         | -      |
+| InterconnectBlock                                          | 2026-04-01         | v20260401        | v0.1.0         | -      |
+| ProximityPlacementGroup                                    | 2025-04-01         | v20250401        | v0.1.0         | -      |
+| RestorePointCollection                                     | 2025-04-01         | v20250401        | v0.1.0         | -      |
+| RestorePointCollectionsRestorePoint                        | 2025-04-01         | v20250401        | v0.1.0         | -      |
+| SshPublicKey                                               | 2025-04-01         | v20250401        | v0.1.0         | -      |
+| VirtualMachine                                             | 2025-04-01         | v20250401        | v0.1.0         | -      |
+| VirtualMachineScaleSetsVirtualMachinesDiagnosticRunCommand | 2026-04-01         | v20260401        | v0.1.0         | -      |
+| VirtualMachineScaleSetsVirtualMachinesRunCommand           | 2026-04-01         | v20260401        | v0.1.0         | -      |
+| VirtualMachinesDiagnosticRunCommand                        | 2026-04-01         | v20260401        | v0.1.0         | -      |
+| VirtualMachinesRunCommand                                  | 2022-03-01         | v20220301        | v0.1.0         | -      |
+| WorkloadSpace                                              | 2026-11-01-preview | v20261101preview | v0.1.0         | -      |
+| WorkloadSpacesCapability                                   | 2026-11-01-preview | v20261101preview | v0.1.0         | -      |
+| WorkloadSpacesRuntimeBinding                               | 2026-11-01-preview | v20261101preview | v0.1.0         | -      |
+| WorkloadSpacesRuntimeLink                                  | 2026-11-01-preview | v20261101preview | v0.1.0         | -      |
 
 ## ComputeLimit
 
@@ -937,6 +944,17 @@ title: Supported Resources
 | ScheduledAction    | 2026-06-01  | v20260601   | v0.1.0         | -      |
 | Setting            | 2026-06-01  | v20260601   | v0.1.0         | -      |
 | View               | 2026-06-01  | v20260601   | v0.1.0         | -      |
+
+## CustomProviders
+
+<!-- Documentation generated by azure-service-operator-codegen. DO NOT EDIT. -->
+
+### Released
+
+| Resource         | ARM Version        | CRD Version      | Supported From | Sample |
+|------------------|--------------------|------------------|----------------|--------|
+| Association      | 2018-09-01-preview | v20180901preview | v0.1.0         | -      |
+| ResourceProvider | 2018-09-01-preview | v20180901preview | v0.1.0         | -      |
 
 ## Dashboard
 
@@ -1729,6 +1747,17 @@ title: Supported Resources
 | DeidService                           | 2024-09-20  | v20240920   | v0.1.0         | -      |
 | DeidServicesPrivateEndpointConnection | 2024-09-20  | v20240920   | v0.1.0         | -      |
 
+## HybridCloud
+
+<!-- Documentation generated by azure-service-operator-codegen. DO NOT EDIT. -->
+
+### Released
+
+| Resource        | ARM Version        | CRD Version      | Supported From | Sample |
+|-----------------|--------------------|------------------|----------------|--------|
+| CloudConnection | 2023-01-01-preview | v20230101preview | v0.1.0         | -      |
+| CloudConnector  | 2023-01-01-preview | v20230101preview | v0.1.0         | -      |
+
 ## HybridCompute
 
 <!-- Documentation generated by azure-service-operator-codegen. DO NOT EDIT. -->
@@ -2060,6 +2089,19 @@ title: Supported Resources
 | Resource             | ARM Version | CRD Version | Supported From | Sample |
 |----------------------|-------------|-------------|----------------|--------|
 | UserAssignedIdentity | 2024-11-30  | v20241130   | v0.1.0         | -      |
+
+## ManagedNetwork
+
+<!-- Documentation generated by azure-service-operator-codegen. DO NOT EDIT. -->
+
+### Released
+
+| Resource                                   | ARM Version        | CRD Version      | Supported From | Sample |
+|--------------------------------------------|--------------------|------------------|----------------|--------|
+| ManagedNetwork                             | 2019-06-01-preview | v20190601preview | v0.1.0         | -      |
+| ManagedNetworksManagedNetworkGroup         | 2019-06-01-preview | v20190601preview | v0.1.0         | -      |
+| ManagedNetworksManagedNetworkPeeringPolicy | 2019-06-01-preview | v20190601preview | v0.1.0         | -      |
+| ScopeAssignment                            | 2019-06-01-preview | v20190601preview | v0.1.0         | -      |
 
 ## ManagedNetworkFabric
 

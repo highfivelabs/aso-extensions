@@ -12,12 +12,15 @@ no_list: true
 |---------------------------------------------------|--------------------|------------------|----------------|--------|
 | Agent                                             | 2026-07-01         | v20260701        | v0.1.0         | -      |
 | AgentsConnector                                   | 2026-07-01         | v20260701        | v0.1.0         | -      |
+| Builder                                           | 2025-02-02-preview | v20250202preview | v0.1.0         | -      |
+| BuildersBuild                                     | 2025-02-02-preview | v20250202preview | v0.1.0         | -      |
 | ConnectedEnvironment                              | 2026-01-01         | v20260101        | v0.1.0         | -      |
 | ConnectedEnvironmentsCertificate                  | 2026-01-01         | v20260101        | v0.1.0         | -      |
 | ConnectedEnvironmentsDaprComponent                | 2026-01-01         | v20260101        | v0.1.0         | -      |
 | ConnectedEnvironmentsStorage                      | 2026-01-01         | v20260101        | v0.1.0         | -      |
 | ContainerApp                                      | 2026-07-01         | v20260701        | v0.1.0         | -      |
 | ContainerAppsPrivateEndpointConnection            | 2026-07-01         | v20260701        | v0.1.0         | -      |
+| ContainerAppsResiliencyPolicy                     | 2025-02-02-preview | v20250202preview | v0.1.0         | -      |
 | ContainerAppsSourceControl                        | 2026-01-01         | v20260101        | v0.1.0         | -      |
 | ManagedEnvironment                                | 2025-10-02-preview | v20251002preview | v0.1.0         | -      |
 | ManagedEnvironmentsCertificate                    | 2025-01-01         | v20250101        | v0.1.0         | -      |

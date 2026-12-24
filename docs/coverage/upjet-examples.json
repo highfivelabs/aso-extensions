@@ -414,6 +414,25 @@
   ]
  },
  {
+  "group": "customproviders.azure.hfl.dev",
+  "version": "v20180901preview",
+  "kind": "ResourceProvider",
+  "example": "customproviders/v1beta1/customprovider",
+  "at": "examples/customproviders/cluster/v1beta1/customprovider.yaml",
+  "slice": "hack/upjet/provider-upjet-azure.json:12413",
+  "spec": {
+   "resourceTypes": [
+    {
+     "endpoint": "https://testendpoint.com/",
+     "name": "dEf1"
+    }
+   ]
+  },
+  "dropped": [
+   "location"
+  ]
+ },
+ {
   "group": "dashboard.azure.hfl.dev",
   "version": "v20250801",
   "kind": "Grafana",
