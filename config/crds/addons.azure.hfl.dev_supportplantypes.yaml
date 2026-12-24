@@ -272,6 +272,11 @@ spec:
           rule: '!has(oldSelf.spec) || !has(oldSelf.spec.azureName) || size(oldSelf.spec.azureName)
             == 0 || (has(self.spec) && has(self.spec.azureName) && self.spec.azureName
             == oldSelf.spec.azureName)'
+        - fieldPath: .spec.azureName
+          message: 'azureName is required: it is the plan, Essential, Standard or
+            Advanced'
+          reason: FieldValueRequired
+          rule: has(self.spec.azureName)
         - fieldPath: .spec
           message: 'operatorSpec.providerName is required: it is part of the ARM ID'
           reason: FieldValueRequired
