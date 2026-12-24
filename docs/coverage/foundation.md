@@ -218,12 +218,12 @@ Generated: every resource of the two categories, by the order of the services in
 | 2 | `Microsoft.Management/managementGroups/subscriptions` | covered |  | `management/ManagementGroupsSubscription` | 0 / 0 / 0 | tenant | - | - | 1 |
 | 3 | `Microsoft.Management/managementGroups/settings` | covered |  | `management/ManagementGroupsSetting` | 0 / 2 / 0 | tenant | - | - | 0 |
 | 4 | `Microsoft.Management/serviceGroups` | covered |  | `management/ServiceGroup` | 0 / 5 / 0 | tenant | - | - | 0 |
-| 5 | `Microsoft.Subscription/subscriptionDefinitions` | no kind |  |  | 0 / 0 / 3 | tenant | generator, tenant or subscription owner (as ASO's Alias) | S (3) | 0 |
+| 5 | `Microsoft.Subscription/subscriptionDefinitions` | cannot be a kind |  |  | 0 / 0 / 3 | tenant | none: the reason is in README.md | - | 0 |
 | 6 | `Microsoft.Subscription/aliases` | covered | `subscription/Alias` |  | 9 / 0 / 0 | tenant | - | - | 1 |
 | 7 | `Microsoft.Subscription/policies` | covered |  | `subscription/SubscriptionTenantPolicy` | 0 / 3 / 0 | tenant | - | - | 0 |
-| 8 | `Microsoft.Authorization/privilegedResourceFavorites` | no kind |  |  | 0 / 0 / 1 | tenant | generator, tenant or subscription owner (as ASO's Alias) | S (1) | 0 |
-| 9 | `Microsoft.Authorization/roleAssignmentApprovals/stages` | no kind |  |  | 0 / 0 / 3 | extension,tenant | generator, arbitrary owner (several scopes, patch 0006) | S (3) | 0 |
-| 10 | `Microsoft.Authorization/accessReviewScheduleDefinitions/instances` | no kind |  |  | 0 / 0 / 4 | extension,subscription | generator, arbitrary owner (several scopes, patch 0006) | S (4) | 0 |
+| 8 | `Microsoft.Authorization/privilegedResourceFavorites` | cannot be a kind |  |  | 0 / 0 / 1 | tenant | none: the reason is in README.md | - | 0 |
+| 9 | `Microsoft.Authorization/roleAssignmentApprovals/stages` | cannot be a kind |  |  | 0 / 0 / 3 | extension,tenant | none: the reason is in README.md | - | 0 |
+| 10 | `Microsoft.Authorization/accessReviewScheduleDefinitions/instances` | cannot be a kind |  |  | 0 / 0 / 4 | extension,subscription | none: the reason is in README.md | - | 0 |
 | 11 | `Microsoft.Authorization/policydefinitions` | partial, 1 of 22 missing |  | `authorization/PolicyDefinition` | 0 / 21 / 1 | managementGroup,subscription | extend: newer API version or property config | S (1) | 1 |
 | 12 | `Microsoft.Authorization/policySetDefinitions` | partial, 1 of 25 missing |  | `authorization/PolicySetDefinition` | 0 / 24 / 1 | managementGroup,subscription | extend: newer API version or property config | S (1) | 1 |
 | 13 | `Microsoft.Authorization/accessReviewScheduleSettings` | partial, 6 of 15 missing |  | `authorization/AccessReviewScheduleSetting` | 0 / 9 / 6 | extension,subscription | extend: newer API version or property config | S (6) | 0 |
@@ -273,7 +273,7 @@ Generated: every resource of the two categories, by the order of the services in
 | 57 | `Microsoft.Insights/workbooktemplates` | covered |  | `insights/WorkbookTemplate` | 0 / 16 / 0 | resourceGroup | - | - | 0 |
 | 58 | `Microsoft.Insights/tenantActionGroups` | covered |  | `insights/TenantActionGroup` | 0 / 22 / 0 | managementGroup | - | - | 0 |
 | 59 | `Microsoft.Insights/autoscalesettings` | covered | `insights/AutoscaleSetting` |  | 44 / 0 / 0 | resourceGroup | - | - | 0 |
-| 60 | `Microsoft.Network/virtualNetworkGateways/natRules` | no kind |  |  | 0 / 0 / 7 | resourceGroup | generator | S (7) | 0 |
+| 60 | `Microsoft.Network/virtualNetworkGateways/natRules` | cannot be a kind |  |  | 0 / 0 / 7 | resourceGroup | none: the reason is in README.md | - | 0 |
 | 61 | `Microsoft.Network/privateEndpoints` | partial, 7 of 106 missing | `network/PrivateEndpoint` |  | 99 / 0 / 7 | resourceGroup | extend: ASO's API version is older than the spec's | S (7) | 12 |
 | 62 | `Microsoft.Network/publicIPAddresses` | partial, 3 of 39 missing | `network/PublicIPAddress` |  | 36 / 0 / 3 | resourceGroup | extend: ASO's API version is older than the spec's | S (3) | 4 |
 | 63 | `Microsoft.Network/privateDnsZones` | partial, 1 of 4 missing | `network/PrivateDnsZone` |  | 3 / 0 / 1 | resourceGroup | extend: newer API version or property config | S (1) | 2 |
@@ -397,8 +397,8 @@ Generated: every resource of the two categories, by the order of the services in
 | 181 | `Microsoft.Network/networkWatchers/connectionMonitors` | covered |  | `network/NetworkWatchersConnectionMonitor` | 0 / 46 / 0 | resourceGroup | - | - | 0 |
 | 182 | `Microsoft.Network/virtualHubs/ipConfigurations` | covered |  | `network/VirtualHubsIpConfiguration` | 0 / 113 / 0 | resourceGroup | - | - | 0 |
 | 183 | `Microsoft.Network/connections` | covered |  | `network/VirtualNetworkGatewayConnection` | 0 / 242 / 0 | resourceGroup | - | - | 0 |
-| 184 | `Microsoft.KeyVault/vaults/secrets` | no kind |  |  | 0 / 0 / 6 | resourceGroup | generator | S (6) | 0 |
-| 185 | `Microsoft.KeyVault/vaults/accessPolicies` | no kind |  |  | 0 / 0 / 7 | resourceGroup | generator | S (7) | 0 |
+| 184 | `Microsoft.KeyVault/vaults/secrets` | cannot be a kind |  |  | 0 / 0 / 6 | resourceGroup | none: the reason is in README.md | - | 0 |
+| 185 | `Microsoft.KeyVault/vaults/accessPolicies` | cannot be a kind |  |  | 0 / 0 / 7 | resourceGroup | none: the reason is in README.md | - | 0 |
 | 186 | `Microsoft.KeyVault/vaults/privateEndpointConnections` | partial, 1 of 5 missing |  | `keyvault/VaultsPrivateEndpointConnection` | 0 / 4 / 1 | resourceGroup | extend: newer API version or property config | S (1) | 0 |
 | 187 | `Microsoft.KeyVault/managedHSMs/privateEndpointConnections` | partial, 1 of 11 missing |  | `keyvault/ManagedHSMsPrivateEndpointConnection` | 0 / 10 / 1 | resourceGroup | extend: newer API version or property config | S (1) | 0 |
 | 188 | `Microsoft.KeyVault/vaults/keys` | covered | `keyvault/VaultKey` |  | 15 / 0 / 0 | resourceGroup | - | - | 5 |
