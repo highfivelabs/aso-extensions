@@ -25,6 +25,8 @@ var _ extensions.ARMResourceModifier = &VpnServerConfigurationExtension{}
 // (configurationPolicyGroups), which are their own kind, on its PUT, as a
 // circuit keeps its peerings. A configuration that lists groups in its spec
 // is sent as it is: that list is the whole of them.
+// Emptying the list therefore removes no group: one is removed by deleting
+// the object that declares it.
 func (extension *VpnServerConfigurationExtension) ModifyARMResource(
 	ctx context.Context,
 	armClient *outoftree.GenericClient,
