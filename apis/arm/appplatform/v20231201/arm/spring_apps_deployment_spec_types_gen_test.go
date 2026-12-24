@@ -1235,42 +1235,42 @@ func UserSourceInfoGenerator() *rapid.Generator[UserSourceInfo] {
 	}))
 	gens = append(gens, rapid.Custom(func(t *rapid.T) UserSourceInfo {
 		var result UserSourceInfo
-		result.Container = rapid.Map(CustomContainerUserSourceInfoGenerator(), func(it CustomContainerUserSourceInfo) *CustomContainerUserSourceInfo {
+		result.CustomContainer = rapid.Map(CustomContainerUserSourceInfoGenerator(), func(it CustomContainerUserSourceInfo) *CustomContainerUserSourceInfo {
 			return &it
 		}). // generate one case for OneOf type
-			Draw(t, "Container")
+			Draw(t, "CustomContainer")
 		return result
 	}))
 	gens = append(gens, rapid.Custom(func(t *rapid.T) UserSourceInfo {
 		var result UserSourceInfo
-		result.Jar = rapid.Map(JarUploadedUserSourceInfoGenerator(), func(it JarUploadedUserSourceInfo) *JarUploadedUserSourceInfo {
+		result.JarUploaded = rapid.Map(JarUploadedUserSourceInfoGenerator(), func(it JarUploadedUserSourceInfo) *JarUploadedUserSourceInfo {
 			return &it
 		}). // generate one case for OneOf type
-			Draw(t, "Jar")
+			Draw(t, "JarUploaded")
 		return result
 	}))
 	gens = append(gens, rapid.Custom(func(t *rapid.T) UserSourceInfo {
 		var result UserSourceInfo
-		result.NetCoreZip = rapid.Map(NetCoreZipUploadedUserSourceInfoGenerator(), func(it NetCoreZipUploadedUserSourceInfo) *NetCoreZipUploadedUserSourceInfo {
+		result.NetCoreZipUploaded = rapid.Map(NetCoreZipUploadedUserSourceInfoGenerator(), func(it NetCoreZipUploadedUserSourceInfo) *NetCoreZipUploadedUserSourceInfo {
 			return &it
 		}). // generate one case for OneOf type
-			Draw(t, "NetCoreZip")
+			Draw(t, "NetCoreZipUploaded")
 		return result
 	}))
 	gens = append(gens, rapid.Custom(func(t *rapid.T) UserSourceInfo {
 		var result UserSourceInfo
-		result.Source = rapid.Map(SourceUploadedUserSourceInfoGenerator(), func(it SourceUploadedUserSourceInfo) *SourceUploadedUserSourceInfo {
+		result.SourceUploaded = rapid.Map(SourceUploadedUserSourceInfoGenerator(), func(it SourceUploadedUserSourceInfo) *SourceUploadedUserSourceInfo {
 			return &it
 		}). // generate one case for OneOf type
-			Draw(t, "Source")
+			Draw(t, "SourceUploaded")
 		return result
 	}))
 	gens = append(gens, rapid.Custom(func(t *rapid.T) UserSourceInfo {
 		var result UserSourceInfo
-		result.War = rapid.Map(WarUploadedUserSourceInfoGenerator(), func(it WarUploadedUserSourceInfo) *WarUploadedUserSourceInfo {
+		result.WarUploaded = rapid.Map(WarUploadedUserSourceInfoGenerator(), func(it WarUploadedUserSourceInfo) *WarUploadedUserSourceInfo {
 			return &it
 		}). // generate one case for OneOf type
-			Draw(t, "War")
+			Draw(t, "WarUploaded")
 		return result
 	}))
 	userSourceInfoGenerator = rapid.OneOf(gens...)

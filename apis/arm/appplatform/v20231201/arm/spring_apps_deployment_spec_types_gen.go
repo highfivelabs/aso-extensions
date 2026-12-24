@@ -104,22 +104,22 @@ type DeploymentSettings struct {
 
 type UserSourceInfo struct {
 	// BuildResult: Mutually exclusive with all other properties
-	BuildResult *BuildResultUserSourceInfo `json:"buildResult,omitempty"`
+	BuildResult *BuildResultUserSourceInfo `json:"buildResultUserSourceInfo,omitempty"`
 
-	// Container: Mutually exclusive with all other properties
-	Container *CustomContainerUserSourceInfo `json:"container,omitempty"`
+	// CustomContainer: Mutually exclusive with all other properties
+	CustomContainer *CustomContainerUserSourceInfo `json:"customContainerUserSourceInfo,omitempty"`
 
-	// Jar: Mutually exclusive with all other properties
-	Jar *JarUploadedUserSourceInfo `json:"jar,omitempty"`
+	// JarUploaded: Mutually exclusive with all other properties
+	JarUploaded *JarUploadedUserSourceInfo `json:"jarUploadedUserSourceInfo,omitempty"`
 
-	// NetCoreZip: Mutually exclusive with all other properties
-	NetCoreZip *NetCoreZipUploadedUserSourceInfo `json:"netCoreZip,omitempty"`
+	// NetCoreZipUploaded: Mutually exclusive with all other properties
+	NetCoreZipUploaded *NetCoreZipUploadedUserSourceInfo `json:"netCoreZipUploadedUserSourceInfo,omitempty"`
 
-	// Source: Mutually exclusive with all other properties
-	Source *SourceUploadedUserSourceInfo `json:"source,omitempty"`
+	// SourceUploaded: Mutually exclusive with all other properties
+	SourceUploaded *SourceUploadedUserSourceInfo `json:"sourceUploadedUserSourceInfo,omitempty"`
 
-	// War: Mutually exclusive with all other properties
-	War *WarUploadedUserSourceInfo `json:"war,omitempty"`
+	// WarUploaded: Mutually exclusive with all other properties
+	WarUploaded *WarUploadedUserSourceInfo `json:"warUploadedUserSourceInfo,omitempty"`
 }
 
 // MarshalJSON defers JSON marshaling to the first non-nil property, because UserSourceInfo represents a discriminated union (JSON OneOf)
@@ -128,24 +128,24 @@ func (info UserSourceInfo) MarshalJSON() ([]byte, error) {
 		return json.Marshal(info.BuildResult)
 	}
 
-	if info.Container != nil {
-		return json.Marshal(info.Container)
+	if info.CustomContainer != nil {
+		return json.Marshal(info.CustomContainer)
 	}
 
-	if info.Jar != nil {
-		return json.Marshal(info.Jar)
+	if info.JarUploaded != nil {
+		return json.Marshal(info.JarUploaded)
 	}
 
-	if info.NetCoreZip != nil {
-		return json.Marshal(info.NetCoreZip)
+	if info.NetCoreZipUploaded != nil {
+		return json.Marshal(info.NetCoreZipUploaded)
 	}
 
-	if info.Source != nil {
-		return json.Marshal(info.Source)
+	if info.SourceUploaded != nil {
+		return json.Marshal(info.SourceUploaded)
 	}
 
-	if info.War != nil {
-		return json.Marshal(info.War)
+	if info.WarUploaded != nil {
+		return json.Marshal(info.WarUploaded)
 	}
 
 	return nil, nil
@@ -164,24 +164,24 @@ func (info *UserSourceInfo) UnmarshalJSON(data []byte) error {
 		return json.Unmarshal(data, info.BuildResult)
 	}
 	if discriminator == "Container" {
-		info.Container = &CustomContainerUserSourceInfo{}
-		return json.Unmarshal(data, info.Container)
+		info.CustomContainer = &CustomContainerUserSourceInfo{}
+		return json.Unmarshal(data, info.CustomContainer)
 	}
 	if discriminator == "Jar" {
-		info.Jar = &JarUploadedUserSourceInfo{}
-		return json.Unmarshal(data, info.Jar)
+		info.JarUploaded = &JarUploadedUserSourceInfo{}
+		return json.Unmarshal(data, info.JarUploaded)
 	}
 	if discriminator == "NetCoreZip" {
-		info.NetCoreZip = &NetCoreZipUploadedUserSourceInfo{}
-		return json.Unmarshal(data, info.NetCoreZip)
+		info.NetCoreZipUploaded = &NetCoreZipUploadedUserSourceInfo{}
+		return json.Unmarshal(data, info.NetCoreZipUploaded)
 	}
 	if discriminator == "Source" {
-		info.Source = &SourceUploadedUserSourceInfo{}
-		return json.Unmarshal(data, info.Source)
+		info.SourceUploaded = &SourceUploadedUserSourceInfo{}
+		return json.Unmarshal(data, info.SourceUploaded)
 	}
 	if discriminator == "War" {
-		info.War = &WarUploadedUserSourceInfo{}
-		return json.Unmarshal(data, info.War)
+		info.WarUploaded = &WarUploadedUserSourceInfo{}
+		return json.Unmarshal(data, info.WarUploaded)
 	}
 
 	// No error
