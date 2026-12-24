@@ -553,6 +553,9 @@ import (
 	powerbidedicated_customizations "github.com/highfivelabs/aso-extensions/apis/arm/powerbidedicated/customizations"
 	powerbidedicated_v20210101 "github.com/highfivelabs/aso-extensions/apis/arm/powerbidedicated/v20210101"
 	powerbidedicated_v20210101s "github.com/highfivelabs/aso-extensions/apis/arm/powerbidedicated/v20210101/storage"
+	providerhub_customizations "github.com/highfivelabs/aso-extensions/apis/arm/providerhub/customizations"
+	providerhub_v20261001 "github.com/highfivelabs/aso-extensions/apis/arm/providerhub/v20261001"
+	providerhub_v20261001s "github.com/highfivelabs/aso-extensions/apis/arm/providerhub/v20261001/storage"
 	purestorage_customizations "github.com/highfivelabs/aso-extensions/apis/arm/purestorage/customizations"
 	purestorage_v20241101 "github.com/highfivelabs/aso-extensions/apis/arm/purestorage/v20241101"
 	purestorage_v20241101s "github.com/highfivelabs/aso-extensions/apis/arm/purestorage/v20241101/storage"
@@ -7714,6 +7717,42 @@ func getKnownStorageTypes() []*registration.StorageType {
 	result = append(result, &registration.StorageType{Obj: new(policyinsights_v20241001.PolicyRemediation)})
 	result = append(result, &registration.StorageType{Obj: new(powerbidedicated_v20210101.AutoScaleVCore)})
 	result = append(result, &registration.StorageType{Obj: new(powerbidedicated_v20210101.Capacity)})
+	result = append(result, &registration.StorageType{Obj: new(providerhub_v20261001.ProviderMonitorSetting)})
+	result = append(result, &registration.StorageType{
+		Obj: new(providerhub_v20261001.ProviderRegistration),
+		Indexes: []registration.Index{
+			{
+				Key:  ".spec.properties.resourceHydrationAccounts.encryptedKey",
+				Func: indexProviderhubProviderRegistrationEncryptedKey,
+			},
+		},
+		Watches: []registration.Watch{
+			{
+				Type: &v1.Secret{},
+				MakeEventHandler: watchSecretsFactory(
+					[]string{
+						".spec.properties.resourceHydrationAccounts.encryptedKey",
+					},
+					&providerhub_v20261001.ProviderRegistrationList{}),
+			},
+		},
+	})
+	result = append(result, &registration.StorageType{Obj: new(providerhub_v20261001.ProviderRegistrationsAuthorizedApplication)})
+	result = append(result, &registration.StorageType{Obj: new(providerhub_v20261001.ProviderRegistrationsCustomRollout)})
+	result = append(result, &registration.StorageType{Obj: new(providerhub_v20261001.ProviderRegistrationsDefaultRollout)})
+	result = append(result, &registration.StorageType{Obj: new(providerhub_v20261001.ProviderRegistrationsManifest)})
+	result = append(result, &registration.StorageType{Obj: new(providerhub_v20261001.ProviderRegistrationsNestedResourcetypeRegistration)})
+	result = append(result, &registration.StorageType{Obj: new(providerhub_v20261001.ProviderRegistrationsNestedResourcetypesEndpoint)})
+	result = append(result, &registration.StorageType{Obj: new(providerhub_v20261001.ProviderRegistrationsNestedResourcetypesSecondEndpoint)})
+	result = append(result, &registration.StorageType{Obj: new(providerhub_v20261001.ProviderRegistrationsNestedResourcetypesSecondSku)})
+	result = append(result, &registration.StorageType{Obj: new(providerhub_v20261001.ProviderRegistrationsNestedResourcetypesSku)})
+	result = append(result, &registration.StorageType{Obj: new(providerhub_v20261001.ProviderRegistrationsNestedResourcetypesThirdEndpoint)})
+	result = append(result, &registration.StorageType{Obj: new(providerhub_v20261001.ProviderRegistrationsNestedResourcetypesThirdSku)})
+	result = append(result, &registration.StorageType{Obj: new(providerhub_v20261001.ProviderRegistrationsNotificationRegistration)})
+	result = append(result, &registration.StorageType{Obj: new(providerhub_v20261001.ProviderRegistrationsOperation)})
+	result = append(result, &registration.StorageType{Obj: new(providerhub_v20261001.ProviderRegistrationsResourcetypeRegistration)})
+	result = append(result, &registration.StorageType{Obj: new(providerhub_v20261001.ProviderRegistrationsResourcetypeRegistrationsEndpoint)})
+	result = append(result, &registration.StorageType{Obj: new(providerhub_v20261001.ProviderRegistrationsResourcetypeRegistrationsSku)})
 	result = append(result, &registration.StorageType{Obj: new(purestorage_v20241101.Reservation)})
 	result = append(result, &registration.StorageType{Obj: new(purestorage_v20241101.StoragePool)})
 	result = append(result, &registration.StorageType{Obj: new(purview_v20211201.Account)})
@@ -12623,6 +12662,46 @@ func getKnownTypes() []*registration.KnownType {
 	result = append(result, &registration.KnownType{Obj: new(policyinsights_v20241001s.PolicyAttestation)}, &registration.KnownType{Obj: new(policyinsights_v20241001s.PolicyRemediation)})
 	result = append(result, &registration.KnownType{Obj: new(powerbidedicated_v20210101.AutoScaleVCore)}, &registration.KnownType{Obj: new(powerbidedicated_v20210101.Capacity)})
 	result = append(result, &registration.KnownType{Obj: new(powerbidedicated_v20210101s.AutoScaleVCore)}, &registration.KnownType{Obj: new(powerbidedicated_v20210101s.Capacity)})
+	result = append(
+		result,
+		&registration.KnownType{Obj: new(providerhub_v20261001.ProviderMonitorSetting)},
+		&registration.KnownType{Obj: new(providerhub_v20261001.ProviderRegistration)},
+		&registration.KnownType{Obj: new(providerhub_v20261001.ProviderRegistrationsAuthorizedApplication)},
+		&registration.KnownType{Obj: new(providerhub_v20261001.ProviderRegistrationsCustomRollout)},
+		&registration.KnownType{Obj: new(providerhub_v20261001.ProviderRegistrationsDefaultRollout)},
+		&registration.KnownType{Obj: new(providerhub_v20261001.ProviderRegistrationsManifest)},
+		&registration.KnownType{Obj: new(providerhub_v20261001.ProviderRegistrationsNestedResourcetypeRegistration)},
+		&registration.KnownType{Obj: new(providerhub_v20261001.ProviderRegistrationsNestedResourcetypesEndpoint)},
+		&registration.KnownType{Obj: new(providerhub_v20261001.ProviderRegistrationsNestedResourcetypesSecondEndpoint)},
+		&registration.KnownType{Obj: new(providerhub_v20261001.ProviderRegistrationsNestedResourcetypesSecondSku)},
+		&registration.KnownType{Obj: new(providerhub_v20261001.ProviderRegistrationsNestedResourcetypesSku)},
+		&registration.KnownType{Obj: new(providerhub_v20261001.ProviderRegistrationsNestedResourcetypesThirdEndpoint)},
+		&registration.KnownType{Obj: new(providerhub_v20261001.ProviderRegistrationsNestedResourcetypesThirdSku)},
+		&registration.KnownType{Obj: new(providerhub_v20261001.ProviderRegistrationsNotificationRegistration)},
+		&registration.KnownType{Obj: new(providerhub_v20261001.ProviderRegistrationsOperation)},
+		&registration.KnownType{Obj: new(providerhub_v20261001.ProviderRegistrationsResourcetypeRegistration)},
+		&registration.KnownType{Obj: new(providerhub_v20261001.ProviderRegistrationsResourcetypeRegistrationsEndpoint)},
+		&registration.KnownType{Obj: new(providerhub_v20261001.ProviderRegistrationsResourcetypeRegistrationsSku)})
+	result = append(
+		result,
+		&registration.KnownType{Obj: new(providerhub_v20261001s.ProviderMonitorSetting)},
+		&registration.KnownType{Obj: new(providerhub_v20261001s.ProviderRegistration)},
+		&registration.KnownType{Obj: new(providerhub_v20261001s.ProviderRegistrationsAuthorizedApplication)},
+		&registration.KnownType{Obj: new(providerhub_v20261001s.ProviderRegistrationsCustomRollout)},
+		&registration.KnownType{Obj: new(providerhub_v20261001s.ProviderRegistrationsDefaultRollout)},
+		&registration.KnownType{Obj: new(providerhub_v20261001s.ProviderRegistrationsManifest)},
+		&registration.KnownType{Obj: new(providerhub_v20261001s.ProviderRegistrationsNestedResourcetypeRegistration)},
+		&registration.KnownType{Obj: new(providerhub_v20261001s.ProviderRegistrationsNestedResourcetypesEndpoint)},
+		&registration.KnownType{Obj: new(providerhub_v20261001s.ProviderRegistrationsNestedResourcetypesSecondEndpoint)},
+		&registration.KnownType{Obj: new(providerhub_v20261001s.ProviderRegistrationsNestedResourcetypesSecondSku)},
+		&registration.KnownType{Obj: new(providerhub_v20261001s.ProviderRegistrationsNestedResourcetypesSku)},
+		&registration.KnownType{Obj: new(providerhub_v20261001s.ProviderRegistrationsNestedResourcetypesThirdEndpoint)},
+		&registration.KnownType{Obj: new(providerhub_v20261001s.ProviderRegistrationsNestedResourcetypesThirdSku)},
+		&registration.KnownType{Obj: new(providerhub_v20261001s.ProviderRegistrationsNotificationRegistration)},
+		&registration.KnownType{Obj: new(providerhub_v20261001s.ProviderRegistrationsOperation)},
+		&registration.KnownType{Obj: new(providerhub_v20261001s.ProviderRegistrationsResourcetypeRegistration)},
+		&registration.KnownType{Obj: new(providerhub_v20261001s.ProviderRegistrationsResourcetypeRegistrationsEndpoint)},
+		&registration.KnownType{Obj: new(providerhub_v20261001s.ProviderRegistrationsResourcetypeRegistrationsSku)})
 	result = append(result, &registration.KnownType{Obj: new(purestorage_v20241101.Reservation)}, &registration.KnownType{Obj: new(purestorage_v20241101.StoragePool)})
 	result = append(result, &registration.KnownType{Obj: new(purestorage_v20241101s.Reservation)}, &registration.KnownType{Obj: new(purestorage_v20241101s.StoragePool)})
 	result = append(
@@ -13852,6 +13931,8 @@ func createScheme() *runtime.Scheme {
 	_ = policyinsights_v20241001s.AddToScheme(scheme)
 	_ = powerbidedicated_v20210101.AddToScheme(scheme)
 	_ = powerbidedicated_v20210101s.AddToScheme(scheme)
+	_ = providerhub_v20261001.AddToScheme(scheme)
+	_ = providerhub_v20261001s.AddToScheme(scheme)
 	_ = purestorage_v20241101.AddToScheme(scheme)
 	_ = purestorage_v20241101s.AddToScheme(scheme)
 	_ = purview_v20211201.AddToScheme(scheme)
@@ -15169,6 +15250,24 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &policyinsights_customizations.PolicyRemediationExtension{})
 	result = append(result, &powerbidedicated_customizations.AutoScaleVCoreExtension{})
 	result = append(result, &powerbidedicated_customizations.CapacityExtension{})
+	result = append(result, &providerhub_customizations.ProviderMonitorSettingExtension{})
+	result = append(result, &providerhub_customizations.ProviderRegistrationExtension{})
+	result = append(result, &providerhub_customizations.ProviderRegistrationsAuthorizedApplicationExtension{})
+	result = append(result, &providerhub_customizations.ProviderRegistrationsCustomRolloutExtension{})
+	result = append(result, &providerhub_customizations.ProviderRegistrationsDefaultRolloutExtension{})
+	result = append(result, &providerhub_customizations.ProviderRegistrationsManifestExtension{})
+	result = append(result, &providerhub_customizations.ProviderRegistrationsNestedResourcetypeRegistrationExtension{})
+	result = append(result, &providerhub_customizations.ProviderRegistrationsNestedResourcetypesEndpointExtension{})
+	result = append(result, &providerhub_customizations.ProviderRegistrationsNestedResourcetypesSecondEndpointExtension{})
+	result = append(result, &providerhub_customizations.ProviderRegistrationsNestedResourcetypesSecondSkuExtension{})
+	result = append(result, &providerhub_customizations.ProviderRegistrationsNestedResourcetypesSkuExtension{})
+	result = append(result, &providerhub_customizations.ProviderRegistrationsNestedResourcetypesThirdEndpointExtension{})
+	result = append(result, &providerhub_customizations.ProviderRegistrationsNestedResourcetypesThirdSkuExtension{})
+	result = append(result, &providerhub_customizations.ProviderRegistrationsNotificationRegistrationExtension{})
+	result = append(result, &providerhub_customizations.ProviderRegistrationsOperationExtension{})
+	result = append(result, &providerhub_customizations.ProviderRegistrationsResourcetypeRegistrationExtension{})
+	result = append(result, &providerhub_customizations.ProviderRegistrationsResourcetypeRegistrationsEndpointExtension{})
+	result = append(result, &providerhub_customizations.ProviderRegistrationsResourcetypeRegistrationsSkuExtension{})
 	result = append(result, &purestorage_customizations.ReservationExtension{})
 	result = append(result, &purestorage_customizations.StoragePoolExtension{})
 	result = append(result, &purview_customizations.AccountExtension{})
@@ -26364,6 +26463,25 @@ func indexPeeringPeeringServicesPrefixPeeringServicePrefixKey(rawObj client.Obje
 		return nil
 	}
 	return obj.Spec.PeeringServicePrefixKey.Index()
+}
+
+// indexProviderhubProviderRegistrationEncryptedKey an index function for providerhub_v20261001.ProviderRegistration .spec.properties.resourceHydrationAccounts.encryptedKey
+func indexProviderhubProviderRegistrationEncryptedKey(rawObj client.Object) []string {
+	obj, ok := rawObj.(*providerhub_v20261001.ProviderRegistration)
+	if !ok {
+		return nil
+	}
+	var result []string
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	for _, resourceHydrationAccountItem := range obj.Spec.Properties.ResourceHydrationAccounts {
+		if resourceHydrationAccountItem.EncryptedKey == nil {
+			continue
+		}
+		result = append(result, resourceHydrationAccountItem.EncryptedKey.Index()...)
+	}
+	return result
 }
 
 // indexQumuloFileSystemAdminPassword an index function for qumulo_v20260416.FileSystem .spec.adminPassword

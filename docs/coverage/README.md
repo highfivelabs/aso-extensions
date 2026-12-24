@@ -337,17 +337,17 @@ Generated; these cannot drift from the data.
 
 **Denominator.** 414 spec sets (303 with a stable version, 111 preview-only) were read through 1932 files: 2,424 resources in 280 services, 43,369 attributes. 330 of the resources are at a preview version only (no stable version of that file exists); 41 have no request body and so no attributes.
 
-**Result**, each field once ("Distinct attributes"): 32,589 attributes; official 5,400 (16.6%) in 299 resources; ours beyond official 15,261 (46.8%) in 1468 further resources; uncovered 11,928 (36.6%).
+**Result**, each field once ("Distinct attributes"): 32,589 attributes; official 5,400 (16.6%) in 299 resources; ours beyond official 15,738 (48.3%) in 1486 further resources; uncovered 11,451 (35.1%).
 
-**Per path** (one per row of `attributes.csv`): official 7,120 attributes (16.4%); ours beyond official 20,279 (46.8%); uncovered 15,970 (36.8%).
+**Per path** (one per row of `attributes.csv`): official 7,120 attributes (16.4%); ours beyond official 21,089 (48.6%); uncovered 15,160 (35.0%).
 
 **ASO.** 299 kinds in 47 API groups, read from their API types (the Go types the CRDs are generated from) and ARM wire types, one per ARM type, at the newest stable version ASO has. 299 are resources in the denominator; **unmapped: 0** (an ASO kind whose ARM type no spec read here has). In 166 of the 299 matched resources ASO's API version is not the version of the denominator (it lags, or in a few cases leads); for those the attributes are compared with the ASO version's own, so what only the newer version added counts as uncovered.
 
 **Older spec versions.** 0 resource types that ASO or we cover are not in the latest version of their spec file and were read from an older one (`not-in-latest-spec-version` in `notes`).
 
-**Tiers.** tier 1 has 17 services, 4,344 attributes, 45.4% covered by official and 41.3% more by ours; tier 2 has 18 services, 5,950 attributes, 32.6% covered by official and 53.3% more by ours; tier 3 has 245 services, 22,295 attributes, 6.7% covered by official and 46.2% more by ours.
+**Tiers.** tier 1 has 17 services, 4,344 attributes, 45.4% covered by official and 41.3% more by ours; tier 2 has 18 services, 5,950 attributes, 32.6% covered by official and 53.3% more by ours; tier 3 has 245 services, 22,295 attributes, 6.7% covered by official and 48.3% more by ours.
 
-**Categories.** platform-foundation has 18 services, 246 resources, 3,147 attributes, 47.3% covered by official and 44.9% more by ours; security-adjacent has 7 services, 93 resources, 999 attributes, 9.0% covered by official and 83.8% more by ours; application has 35 services, 823 resources, 9,670 attributes, 38.3% covered by official and 44.2% more by ours; other has 230 services, 1262 resources, 18,773 attributes, 0.6% covered by official and 46.5% more by ours.
+**Categories.** platform-foundation has 18 services, 246 resources, 3,147 attributes, 47.3% covered by official and 44.9% more by ours; security-adjacent has 7 services, 93 resources, 999 attributes, 9.0% covered by official and 83.8% more by ours; application has 35 services, 823 resources, 9,670 attributes, 38.3% covered by official and 44.2% more by ours; other has 230 services, 1262 resources, 18,773 attributes, 0.6% covered by official and 49.1% more by ours.
 
 **Ours.**
 
@@ -1522,6 +1522,24 @@ Generated; these cannot drift from the data.
 | `policyinsights.azure.hfl.dev/PolicyRemediation` | `Microsoft.PolicyInsights/remediations` | ARM wire type of the generated kind (`apis/arm`) |
 | `powerbidedicated.azure.hfl.dev/AutoScaleVCore` | `Microsoft.PowerBIDedicated/autoScaleVCores` | ARM wire type of the generated kind (`apis/arm`) |
 | `powerbidedicated.azure.hfl.dev/Capacity` | `Microsoft.PowerBIDedicated/capacities` | ARM wire type of the generated kind (`apis/arm`) |
+| `providerhub.azure.hfl.dev/ProviderMonitorSetting` | `Microsoft.ProviderHub/providerMonitorSettings` | ARM wire type of the generated kind (`apis/arm`) |
+| `providerhub.azure.hfl.dev/ProviderRegistration` | `Microsoft.ProviderHub/providerRegistrations` | ARM wire type of the generated kind (`apis/arm`) |
+| `providerhub.azure.hfl.dev/ProviderRegistrationsAuthorizedApplication` | `Microsoft.ProviderHub/providerRegistrations/authorizedApplications` | ARM wire type of the generated kind (`apis/arm`) |
+| `providerhub.azure.hfl.dev/ProviderRegistrationsCustomRollout` | `Microsoft.ProviderHub/providerRegistrations/customRollouts` | ARM wire type of the generated kind (`apis/arm`) |
+| `providerhub.azure.hfl.dev/ProviderRegistrationsDefaultRollout` | `Microsoft.ProviderHub/providerRegistrations/defaultRollouts` | ARM wire type of the generated kind (`apis/arm`) |
+| `providerhub.azure.hfl.dev/ProviderRegistrationsManifest` | `Microsoft.ProviderHub/providerRegistrations/manifests` | ARM wire type of the generated kind (`apis/arm`) |
+| `providerhub.azure.hfl.dev/ProviderRegistrationsNestedResourcetypeRegistration` | `Microsoft.ProviderHub/providerRegistrations/resourcetypeRegistrations/resourcetypeRegistrations` | ARM wire type of the generated kind (`apis/arm`) |
+| `providerhub.azure.hfl.dev/ProviderRegistrationsNestedResourcetypesEndpoint` | `Microsoft.ProviderHub/providerRegistrations/resourcetypeRegistrations/resourcetypeRegistrations/endpoints` | ARM wire type of the generated kind (`apis/arm`) |
+| `providerhub.azure.hfl.dev/ProviderRegistrationsNestedResourcetypesSecondEndpoint` | `Microsoft.ProviderHub/providerRegistrations/resourcetypeRegistrations/resourcetypeRegistrations/resourcetypeRegistrations/endpoints` | ARM wire type of the generated kind (`apis/arm`) |
+| `providerhub.azure.hfl.dev/ProviderRegistrationsNestedResourcetypesSecondSku` | `Microsoft.ProviderHub/providerRegistrations/resourcetypeRegistrations/resourcetypeRegistrations/resourcetypeRegistrations/skus` | ARM wire type of the generated kind (`apis/arm`) |
+| `providerhub.azure.hfl.dev/ProviderRegistrationsNestedResourcetypesSku` | `Microsoft.ProviderHub/providerRegistrations/resourcetypeRegistrations/resourcetypeRegistrations/skus` | ARM wire type of the generated kind (`apis/arm`) |
+| `providerhub.azure.hfl.dev/ProviderRegistrationsNestedResourcetypesThirdEndpoint` | `Microsoft.ProviderHub/providerRegistrations/resourcetypeRegistrations/resourcetypeRegistrations/resourcetypeRegistrations/resourcetypeRegistrations/endpoints` | ARM wire type of the generated kind (`apis/arm`) |
+| `providerhub.azure.hfl.dev/ProviderRegistrationsNestedResourcetypesThirdSku` | `Microsoft.ProviderHub/providerRegistrations/resourcetypeRegistrations/resourcetypeRegistrations/resourcetypeRegistrations/resourcetypeRegistrations/skus` | ARM wire type of the generated kind (`apis/arm`) |
+| `providerhub.azure.hfl.dev/ProviderRegistrationsNotificationRegistration` | `Microsoft.ProviderHub/providerRegistrations/notificationRegistrations` | ARM wire type of the generated kind (`apis/arm`) |
+| `providerhub.azure.hfl.dev/ProviderRegistrationsOperation` | `Microsoft.ProviderHub/providerRegistrations/operations` | ARM wire type of the generated kind (`apis/arm`) |
+| `providerhub.azure.hfl.dev/ProviderRegistrationsResourcetypeRegistration` | `Microsoft.ProviderHub/providerRegistrations/resourcetypeRegistrations` | ARM wire type of the generated kind (`apis/arm`) |
+| `providerhub.azure.hfl.dev/ProviderRegistrationsResourcetypeRegistrationsEndpoint` | `Microsoft.ProviderHub/providerRegistrations/resourcetypeRegistrations/endpoints` | ARM wire type of the generated kind (`apis/arm`) |
+| `providerhub.azure.hfl.dev/ProviderRegistrationsResourcetypeRegistrationsSku` | `Microsoft.ProviderHub/providerRegistrations/resourcetypeRegistrations/skus` | ARM wire type of the generated kind (`apis/arm`) |
 | `purestorage.azure.hfl.dev/Reservation` | `PureStorage.Block/reservations` | ARM wire type of the generated kind (`apis/arm`) |
 | `purestorage.azure.hfl.dev/StoragePool` | `PureStorage.Block/storagePools` | ARM wire type of the generated kind (`apis/arm`) |
 | `purview.azure.hfl.dev/Account` | `Microsoft.Purview/accounts` | ARM wire type of the generated kind (`apis/arm`) |
@@ -1971,10 +1989,10 @@ checks found:
 <!-- upjet:start -->
 | What | Count |
 | --- | ---: |
-| Kinds of ours (in the denominator) | 1541 |
+| Kinds of ours (in the denominator) | 1559 |
 | ... with an Upjet resource | 313 |
 | ... of which Upjet's maintainers have not tested (`externalnamenottested.go`) | 64 |
-| ... with none (`noUpjet` and unmatched) | 1228 |
+| ... with none (`noUpjet` and unmatched) | 1246 |
 | Upjet references on our kinds | 544 |
 | ... a Kubernetes reference here | 91 |
 | ... of which labelled from Upjet (`hack/coverage/upjet.yaml`) | 0 |

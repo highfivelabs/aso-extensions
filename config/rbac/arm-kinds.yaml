@@ -157,6 +157,7 @@ rules:
   - peering.azure.hfl.dev
   - policyinsights.azure.hfl.dev
   - powerbidedicated.azure.hfl.dev
+  - providerhub.azure.hfl.dev
   - purestorage.azure.hfl.dev
   - purview.azure.hfl.dev
   - qumulo.azure.hfl.dev
@@ -353,6 +354,7 @@ rules:
   - peering.azure.hfl.dev
   - policyinsights.azure.hfl.dev
   - powerbidedicated.azure.hfl.dev
+  - providerhub.azure.hfl.dev
   - purestorage.azure.hfl.dev
   - purview.azure.hfl.dev
   - qumulo.azure.hfl.dev
