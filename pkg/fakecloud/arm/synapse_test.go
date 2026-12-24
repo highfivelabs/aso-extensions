@@ -99,7 +99,7 @@ func TestSynapseSQLPool(t *testing.T) {
 	put("pool auditing", pool+"/auditingSettings/default", `{"properties":{"state":"Enabled","isAzureMonitorTargetEnabled":true}}`, http.StatusCreated)
 	put("a pool assessment with no container", pool+"/vulnerabilityAssessments/default", `{"properties":{}}`, http.StatusBadRequest)
 	put("a pool assessment", pool+"/vulnerabilityAssessments/default", `{"properties":{"storageContainerPath":"https://logs.blob.core.windows.net/scans"}}`, http.StatusCreated)
-	put("a maintenance window", pool+"/maintenancewindows/current", `{"properties":{"timeRanges":[{"dayOfWeek":"Saturday","startTime":"00:00","duration":"PT60M"}]}}`, http.StatusCreated)
+	put("a maintenance window", pool+"/maintenancewindows/current?maintenanceWindowName=current", `{"properties":{"timeRanges":[{"dayOfWeek":"Saturday","startTime":"00:00","duration":"PT60M"}]}}`, http.StatusCreated)
 	put("a masking policy", pool+"/dataMaskingPolicies/Default", `{"properties":{"dataMaskingState":"Enabled"}}`, http.StatusCreated)
 	rule := pool + "/dataMaskingPolicies/Default/rules/ssn"
 	put("a Number rule with no range", rule, `{"properties":{"schemaName":"dbo","tableName":"people","columnName":"ssn","maskingFunction":"Number"}}`, http.StatusBadRequest)

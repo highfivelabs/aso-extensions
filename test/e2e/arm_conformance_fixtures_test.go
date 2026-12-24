@@ -1286,6 +1286,10 @@ func init() {
 	f["apimanagement.azure.hfl.dev/ServiceGroupsUser"] = conformanceFixture{owner: func(c *conformanceContext) string {
 		return c.add(c.in("Microsoft.ApiManagement/service/api/groups/partners"))
 	}}
+	// Azure deletes a New Relic monitor with its user's address.
+	f["newrelic.azure.hfl.dev/Monitor"] = conformanceFixture{spec: func(*conformanceContext) map[string]any {
+		return map[string]any{"userInfo": map[string]any{"emailAddress": "someone@example.com"}}
+	}}
 	f["capacity.azure.hfl.dev/ServiceLimit"] = inPath(map[string]any{"resourceProviderName": "Microsoft.Compute", "location": "westeurope"})
 	relay := conformanceFixture{spec: func(*conformanceContext) map[string]any { return map[string]any{"serviceBusNamespace": "relay"} }}
 	f["web.azure.hfl.dev/SitesHybridConnectionNamespacesRelay"] = relay

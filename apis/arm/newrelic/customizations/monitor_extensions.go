@@ -26,8 +26,11 @@ func (extension *MonitorExtension) RequestParameters(obj genruntime.ARMMetaObjec
 	if !ok {
 		return nil, nil, eris.Errorf("cannot run on unknown resource type %T, expected *v20260601.Monitor", obj)
 	}
-	if method != http.MethodDelete || monitor.Spec.UserInfo == nil || monitor.Spec.UserInfo.EmailAddress == nil {
+	if method != http.MethodDelete {
 		return nil, nil, nil
+	}
+	if monitor.Spec.UserInfo == nil || monitor.Spec.UserInfo.EmailAddress == nil {
+		return nil, nil, eris.New("Azure deletes a New Relic monitor only with its user's email address: set spec.userInfo.emailAddress")
 	}
 	return map[string]string{"userEmail": *monitor.Spec.UserInfo.EmailAddress}, nil, nil
 }
