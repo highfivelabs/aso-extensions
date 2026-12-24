@@ -127,7 +127,7 @@ func ExecutionPlanRunProperties_STATUSGenerator() *rapid.Generator[ExecutionPlan
 	provisioningState := rapid.Ptr(rapid.SampledFrom([]ExecutionPlanRunProvisioningState_STATUS{ExecutionPlanRunProvisioningState_STATUS_Canceled, ExecutionPlanRunProvisioningState_STATUS_Creating, ExecutionPlanRunProvisioningState_STATUS_Failed, ExecutionPlanRunProvisioningState_STATUS_Processing, ExecutionPlanRunProvisioningState_STATUS_Running, ExecutionPlanRunProvisioningState_STATUS_Succeeded, ExecutionPlanRunProvisioningState_STATUS_Waiting}), true)
 	status := rapid.Ptr(rapid.SampledFrom([]ExecutionPlanRunStatus_STATUS{ExecutionPlanRunStatus_STATUS_Completed, ExecutionPlanRunStatus_STATUS_Failed, ExecutionPlanRunStatus_STATUS_Queued, ExecutionPlanRunStatus_STATUS_Running, ExecutionPlanRunStatus_STATUS_Succeeded, ExecutionPlanRunStatus_STATUS_TimedOut, ExecutionPlanRunStatus_STATUS_Unknown}), true)
 	testRunIds := rapid.SliceOf(rapid.String())
-	testRunSummary := rapid.Ptr(TestRunSummary_STATUSGenerator(), true)
+	testRunSummary := rapid.Ptr(GeneratorOfTestRunSummary_STATUS(), true)
 
 	executionPlanRunProperties_STATUSGenerator = rapid.Custom(func(t *rapid.T) ExecutionPlanRunProperties_STATUS {
 		var result ExecutionPlanRunProperties_STATUS
@@ -159,7 +159,7 @@ func TestRunSummary_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T
 
 // RunJSONSerializationTestForTestRunSummary_STATUS runs a test to see if a specific instance of TestRunSummary_STATUS round trips to JSON and back losslessly
 func RunJSONSerializationTestForTestRunSummary_STATUS(t *rapid.T) {
-	subject := TestRunSummary_STATUSGenerator().Draw(t, "subject")
+	subject := GeneratorOfTestRunSummary_STATUS().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
@@ -184,11 +184,11 @@ func RunJSONSerializationTestForTestRunSummary_STATUS(t *rapid.T) {
 }
 
 // Generator of TestRunSummary_STATUS instances for property testing - lazily instantiated by
-// TestRunSummary_STATUSGenerator()
+// GeneratorOfTestRunSummary_STATUS()
 var testRunSummary_STATUSGenerator *rapid.Generator[TestRunSummary_STATUS]
 
-// TestRunSummary_STATUSGenerator returns a generator of TestRunSummary_STATUS instances for property testing.
-func TestRunSummary_STATUSGenerator() *rapid.Generator[TestRunSummary_STATUS] {
+// GeneratorOfTestRunSummary_STATUS returns a generator of TestRunSummary_STATUS instances for property testing.
+func GeneratorOfTestRunSummary_STATUS() *rapid.Generator[TestRunSummary_STATUS] {
 	if testRunSummary_STATUSGenerator != nil {
 		return testRunSummary_STATUSGenerator
 	}
