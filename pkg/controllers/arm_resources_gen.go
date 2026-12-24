@@ -114,6 +114,9 @@ import (
 	databricks_customizations "github.com/highfivelabs/aso-extensions/apis/arm/databricks/customizations"
 	databricks_v20260101 "github.com/highfivelabs/aso-extensions/apis/arm/databricks/v20260101"
 	databricks_v20260101s "github.com/highfivelabs/aso-extensions/apis/arm/databricks/v20260101/storage"
+	datadog_customizations "github.com/highfivelabs/aso-extensions/apis/arm/datadog/customizations"
+	datadog_v20250611 "github.com/highfivelabs/aso-extensions/apis/arm/datadog/v20250611"
+	datadog_v20250611s "github.com/highfivelabs/aso-extensions/apis/arm/datadog/v20250611/storage"
 	datafactory_customizations "github.com/highfivelabs/aso-extensions/apis/arm/datafactory/customizations"
 	datafactory_v20180601 "github.com/highfivelabs/aso-extensions/apis/arm/datafactory/v20180601"
 	datafactory_v20180601s "github.com/highfivelabs/aso-extensions/apis/arm/datafactory/v20180601/storage"
@@ -163,6 +166,9 @@ import (
 	documentdb_v20260315s "github.com/highfivelabs/aso-extensions/apis/arm/documentdb/v20260315/storage"
 	documentdb_v20260601 "github.com/highfivelabs/aso-extensions/apis/arm/documentdb/v20260601"
 	documentdb_v20260601s "github.com/highfivelabs/aso-extensions/apis/arm/documentdb/v20260601/storage"
+	dynatrace_customizations "github.com/highfivelabs/aso-extensions/apis/arm/dynatrace/customizations"
+	dynatrace_v20240424 "github.com/highfivelabs/aso-extensions/apis/arm/dynatrace/v20240424"
+	dynatrace_v20240424s "github.com/highfivelabs/aso-extensions/apis/arm/dynatrace/v20240424/storage"
 	elasticsan_customizations "github.com/highfivelabs/aso-extensions/apis/arm/elasticsan/customizations"
 	elasticsan_v20250901 "github.com/highfivelabs/aso-extensions/apis/arm/elasticsan/v20250901"
 	elasticsan_v20250901s "github.com/highfivelabs/aso-extensions/apis/arm/elasticsan/v20250901/storage"
@@ -258,6 +264,9 @@ import (
 	networkfunction_customizations "github.com/highfivelabs/aso-extensions/apis/arm/networkfunction/customizations"
 	networkfunction_v20221101 "github.com/highfivelabs/aso-extensions/apis/arm/networkfunction/v20221101"
 	networkfunction_v20221101s "github.com/highfivelabs/aso-extensions/apis/arm/networkfunction/v20221101/storage"
+	nginx_customizations "github.com/highfivelabs/aso-extensions/apis/arm/nginx/customizations"
+	nginx_v20251101 "github.com/highfivelabs/aso-extensions/apis/arm/nginx/v20251101"
+	nginx_v20251101s "github.com/highfivelabs/aso-extensions/apis/arm/nginx/v20251101/storage"
 	notificationhubs_customizations "github.com/highfivelabs/aso-extensions/apis/arm/notificationhubs/customizations"
 	notificationhubs_v20230901 "github.com/highfivelabs/aso-extensions/apis/arm/notificationhubs/v20230901"
 	notificationhubs_v20230901s "github.com/highfivelabs/aso-extensions/apis/arm/notificationhubs/v20230901/storage"
@@ -276,6 +285,9 @@ import (
 	purview_customizations "github.com/highfivelabs/aso-extensions/apis/arm/purview/customizations"
 	purview_v20211201 "github.com/highfivelabs/aso-extensions/apis/arm/purview/v20211201"
 	purview_v20211201s "github.com/highfivelabs/aso-extensions/apis/arm/purview/v20211201/storage"
+	qumulo_customizations "github.com/highfivelabs/aso-extensions/apis/arm/qumulo/customizations"
+	qumulo_v20260416 "github.com/highfivelabs/aso-extensions/apis/arm/qumulo/v20260416"
+	qumulo_v20260416s "github.com/highfivelabs/aso-extensions/apis/arm/qumulo/v20260416/storage"
 	recoveryservices_customizations "github.com/highfivelabs/aso-extensions/apis/arm/recoveryservices/customizations"
 	recoveryservices_v20260701 "github.com/highfivelabs/aso-extensions/apis/arm/recoveryservices/v20260701"
 	recoveryservices_v20260701s "github.com/highfivelabs/aso-extensions/apis/arm/recoveryservices/v20260701/storage"
@@ -1867,6 +1879,43 @@ func getKnownStorageTypes() []*registration.StorageType {
 	result = append(result, &registration.StorageType{Obj: new(databricks_v20260101.Workspace)})
 	result = append(result, &registration.StorageType{Obj: new(databricks_v20260101.WorkspacesPrivateEndpointConnection)})
 	result = append(result, &registration.StorageType{Obj: new(databricks_v20260101.WorkspacesVirtualNetworkPeering)})
+	result = append(result, &registration.StorageType{
+		Obj: new(datadog_v20250611.Monitor),
+		Indexes: []registration.Index{
+			{
+				Key:  ".spec.properties.datadogOrganizationProperties.apiKey",
+				Func: indexDatadogMonitorApiKey,
+			},
+			{
+				Key:  ".spec.properties.datadogOrganizationProperties.applicationKey",
+				Func: indexDatadogMonitorApplicationKey,
+			},
+			{
+				Key:  ".spec.properties.datadogOrganizationProperties.linkingAuthCode",
+				Func: indexDatadogMonitorLinkingAuthCode,
+			},
+			{
+				Key:  ".spec.properties.datadogOrganizationProperties.linkingClientId",
+				Func: indexDatadogMonitorLinkingClientId,
+			},
+		},
+		Watches: []registration.Watch{
+			{
+				Type: &v1.Secret{},
+				MakeEventHandler: watchSecretsFactory(
+					[]string{
+						".spec.properties.datadogOrganizationProperties.apiKey",
+						".spec.properties.datadogOrganizationProperties.applicationKey",
+						".spec.properties.datadogOrganizationProperties.linkingAuthCode",
+						".spec.properties.datadogOrganizationProperties.linkingClientId",
+					},
+					&datadog_v20250611.MonitorList{}),
+			},
+		},
+	})
+	result = append(result, &registration.StorageType{Obj: new(datadog_v20250611.MonitorsMonitoredSubscription)})
+	result = append(result, &registration.StorageType{Obj: new(datadog_v20250611.MonitorsSingleSignOnConfiguration)})
+	result = append(result, &registration.StorageType{Obj: new(datadog_v20250611.MonitorsTagRule)})
 	result = append(result, &registration.StorageType{Obj: new(datafactory_v20180601.FactoriesAdfcdc)})
 	result = append(result, &registration.StorageType{Obj: new(datafactory_v20180601.FactoriesCredential)})
 	result = append(result, &registration.StorageType{Obj: new(datafactory_v20180601.FactoriesDataflow)})
@@ -3107,6 +3156,10 @@ func getKnownStorageTypes() []*registration.StorageType {
 	result = append(result, &registration.StorageType{Obj: new(documentdb_v20260315.FleetsFleetspace)})
 	result = append(result, &registration.StorageType{Obj: new(documentdb_v20260315.FleetsFleetspacesFleetspaceAccount)})
 	result = append(result, &registration.StorageType{Obj: new(documentdb_v20260601.MongoClustersUser)})
+	result = append(result, &registration.StorageType{Obj: new(dynatrace_v20240424.Monitor)})
+	result = append(result, &registration.StorageType{Obj: new(dynatrace_v20240424.MonitorsMonitoredSubscription)})
+	result = append(result, &registration.StorageType{Obj: new(dynatrace_v20240424.MonitorsSingleSignOnConfiguration)})
+	result = append(result, &registration.StorageType{Obj: new(dynatrace_v20240424.MonitorsTagRule)})
 	result = append(result, &registration.StorageType{Obj: new(elasticsan_v20250901.ElasticSan)})
 	result = append(result, &registration.StorageType{Obj: new(elasticsan_v20250901.ElasticSansPrivateEndpointConnection)})
 	result = append(result, &registration.StorageType{Obj: new(elasticsan_v20250901.ElasticSansVolumegroup)})
@@ -4013,6 +4066,47 @@ func getKnownStorageTypes() []*registration.StorageType {
 	})
 	result = append(result, &registration.StorageType{Obj: new(networkfunction_v20221101.AzureTrafficCollector)})
 	result = append(result, &registration.StorageType{Obj: new(networkfunction_v20221101.AzureTrafficCollectorsCollectorPolicy)})
+	result = append(result, &registration.StorageType{Obj: new(nginx_v20251101.NginxDeployment)})
+	result = append(result, &registration.StorageType{
+		Obj: new(nginx_v20251101.NginxDeploymentsApiKey),
+		Indexes: []registration.Index{
+			{
+				Key:  ".spec.properties.secretText",
+				Func: indexNginxNginxDeploymentsApiKeySecretText,
+			},
+		},
+		Watches: []registration.Watch{
+			{
+				Type: &v1.Secret{},
+				MakeEventHandler: watchSecretsFactory(
+					[]string{
+						".spec.properties.secretText",
+					},
+					&nginx_v20251101.NginxDeploymentsApiKeyList{}),
+			},
+		},
+	})
+	result = append(result, &registration.StorageType{Obj: new(nginx_v20251101.NginxDeploymentsCertificate)})
+	result = append(result, &registration.StorageType{
+		Obj: new(nginx_v20251101.NginxDeploymentsConfiguration),
+		Indexes: []registration.Index{
+			{
+				Key:  ".spec.properties.protectedFiles.content",
+				Func: indexNginxNginxDeploymentsConfigurationContent,
+			},
+		},
+		Watches: []registration.Watch{
+			{
+				Type: &v1.Secret{},
+				MakeEventHandler: watchSecretsFactory(
+					[]string{
+						".spec.properties.protectedFiles.content",
+					},
+					&nginx_v20251101.NginxDeploymentsConfigurationList{}),
+			},
+		},
+	})
+	result = append(result, &registration.StorageType{Obj: new(nginx_v20251101.NginxDeploymentsWafPolicy)})
 	result = append(result, &registration.StorageType{Obj: new(notificationhubs_v20230901.NamespacesPrivateEndpointConnection)})
 	result = append(result, &registration.StorageType{Obj: new(operationalinsights_v20250701.Cluster)})
 	result = append(result, &registration.StorageType{Obj: new(operationalinsights_v20250701.QueryPack)})
@@ -4053,6 +4147,30 @@ func getKnownStorageTypes() []*registration.StorageType {
 	result = append(result, &registration.StorageType{Obj: new(purview_v20211201.Account)})
 	result = append(result, &registration.StorageType{Obj: new(purview_v20211201.AccountsKafkaConfiguration)})
 	result = append(result, &registration.StorageType{Obj: new(purview_v20211201.AccountsPrivateEndpointConnection)})
+	result = append(result, &registration.StorageType{
+		Obj: new(qumulo_v20260416.FileSystem),
+		Indexes: []registration.Index{
+			{
+				Key:  ".spec.adminPassword",
+				Func: indexQumuloFileSystemAdminPassword,
+			},
+			{
+				Key:  ".spec.userDetails.email",
+				Func: indexQumuloFileSystemEmail,
+			},
+		},
+		Watches: []registration.Watch{
+			{
+				Type: &v1.Secret{},
+				MakeEventHandler: watchSecretsFactory(
+					[]string{
+						".spec.adminPassword",
+						".spec.userDetails.email",
+					},
+					&qumulo_v20260416.FileSystemList{}),
+			},
+		},
+	})
 	result = append(result, &registration.StorageType{Obj: new(recoveryservices_v20260701.Vault)})
 	result = append(result, &registration.StorageType{Obj: new(recoveryservices_v20260701.VaultsBackupConfig)})
 	result = append(result, &registration.StorageType{Obj: new(recoveryservices_v20260701.VaultsBackupEncryptionConfig)})
@@ -6215,6 +6333,18 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(databricks_v20260101s.WorkspacesVirtualNetworkPeering)})
 	result = append(
 		result,
+		&registration.KnownType{Obj: new(datadog_v20250611.Monitor)},
+		&registration.KnownType{Obj: new(datadog_v20250611.MonitorsMonitoredSubscription)},
+		&registration.KnownType{Obj: new(datadog_v20250611.MonitorsSingleSignOnConfiguration)},
+		&registration.KnownType{Obj: new(datadog_v20250611.MonitorsTagRule)})
+	result = append(
+		result,
+		&registration.KnownType{Obj: new(datadog_v20250611s.Monitor)},
+		&registration.KnownType{Obj: new(datadog_v20250611s.MonitorsMonitoredSubscription)},
+		&registration.KnownType{Obj: new(datadog_v20250611s.MonitorsSingleSignOnConfiguration)},
+		&registration.KnownType{Obj: new(datadog_v20250611s.MonitorsTagRule)})
+	result = append(
+		result,
 		&registration.KnownType{Obj: new(datafactory_v20180601.FactoriesAdfcdc)},
 		&registration.KnownType{Obj: new(datafactory_v20180601.FactoriesCredential)},
 		&registration.KnownType{Obj: new(datafactory_v20180601.FactoriesDataflow)},
@@ -6587,6 +6717,18 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(documentdb_v20260315s.FleetsFleetspacesFleetspaceAccount)})
 	result = append(result, &registration.KnownType{Obj: new(documentdb_v20260601.MongoClustersUser)})
 	result = append(result, &registration.KnownType{Obj: new(documentdb_v20260601s.MongoClustersUser)})
+	result = append(
+		result,
+		&registration.KnownType{Obj: new(dynatrace_v20240424.Monitor)},
+		&registration.KnownType{Obj: new(dynatrace_v20240424.MonitorsMonitoredSubscription)},
+		&registration.KnownType{Obj: new(dynatrace_v20240424.MonitorsSingleSignOnConfiguration)},
+		&registration.KnownType{Obj: new(dynatrace_v20240424.MonitorsTagRule)})
+	result = append(
+		result,
+		&registration.KnownType{Obj: new(dynatrace_v20240424s.Monitor)},
+		&registration.KnownType{Obj: new(dynatrace_v20240424s.MonitorsMonitoredSubscription)},
+		&registration.KnownType{Obj: new(dynatrace_v20240424s.MonitorsSingleSignOnConfiguration)},
+		&registration.KnownType{Obj: new(dynatrace_v20240424s.MonitorsTagRule)})
 	result = append(
 		result,
 		&registration.KnownType{Obj: new(elasticsan_v20250901.ElasticSan)},
@@ -7087,6 +7229,20 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(network_v20260301s.VpnSite)})
 	result = append(result, &registration.KnownType{Obj: new(networkfunction_v20221101.AzureTrafficCollector)}, &registration.KnownType{Obj: new(networkfunction_v20221101.AzureTrafficCollectorsCollectorPolicy)})
 	result = append(result, &registration.KnownType{Obj: new(networkfunction_v20221101s.AzureTrafficCollector)}, &registration.KnownType{Obj: new(networkfunction_v20221101s.AzureTrafficCollectorsCollectorPolicy)})
+	result = append(
+		result,
+		&registration.KnownType{Obj: new(nginx_v20251101.NginxDeployment)},
+		&registration.KnownType{Obj: new(nginx_v20251101.NginxDeploymentsApiKey)},
+		&registration.KnownType{Obj: new(nginx_v20251101.NginxDeploymentsCertificate)},
+		&registration.KnownType{Obj: new(nginx_v20251101.NginxDeploymentsConfiguration)},
+		&registration.KnownType{Obj: new(nginx_v20251101.NginxDeploymentsWafPolicy)})
+	result = append(
+		result,
+		&registration.KnownType{Obj: new(nginx_v20251101s.NginxDeployment)},
+		&registration.KnownType{Obj: new(nginx_v20251101s.NginxDeploymentsApiKey)},
+		&registration.KnownType{Obj: new(nginx_v20251101s.NginxDeploymentsCertificate)},
+		&registration.KnownType{Obj: new(nginx_v20251101s.NginxDeploymentsConfiguration)},
+		&registration.KnownType{Obj: new(nginx_v20251101s.NginxDeploymentsWafPolicy)})
 	result = append(result, &registration.KnownType{Obj: new(notificationhubs_v20230901.NamespacesPrivateEndpointConnection)})
 	result = append(result, &registration.KnownType{Obj: new(notificationhubs_v20230901s.NamespacesPrivateEndpointConnection)})
 	result = append(
@@ -7139,6 +7295,8 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(purview_v20211201s.Account)},
 		&registration.KnownType{Obj: new(purview_v20211201s.AccountsKafkaConfiguration)},
 		&registration.KnownType{Obj: new(purview_v20211201s.AccountsPrivateEndpointConnection)})
+	result = append(result, &registration.KnownType{Obj: new(qumulo_v20260416.FileSystem)})
+	result = append(result, &registration.KnownType{Obj: new(qumulo_v20260416s.FileSystem)})
 	result = append(
 		result,
 		&registration.KnownType{Obj: new(recoveryservices_v20260701.Vault)},
@@ -7886,6 +8044,8 @@ func createScheme() *runtime.Scheme {
 	_ = dashboard_v20250801s.AddToScheme(scheme)
 	_ = databricks_v20260101.AddToScheme(scheme)
 	_ = databricks_v20260101s.AddToScheme(scheme)
+	_ = datadog_v20250611.AddToScheme(scheme)
+	_ = datadog_v20250611s.AddToScheme(scheme)
 	_ = datafactory_v20180601.AddToScheme(scheme)
 	_ = datafactory_v20180601s.AddToScheme(scheme)
 	_ = dataprotection_v20260701.AddToScheme(scheme)
@@ -7922,6 +8082,8 @@ func createScheme() *runtime.Scheme {
 	_ = documentdb_v20260315s.AddToScheme(scheme)
 	_ = documentdb_v20260601.AddToScheme(scheme)
 	_ = documentdb_v20260601s.AddToScheme(scheme)
+	_ = dynatrace_v20240424.AddToScheme(scheme)
+	_ = dynatrace_v20240424s.AddToScheme(scheme)
 	_ = elasticsan_v20250901.AddToScheme(scheme)
 	_ = elasticsan_v20250901s.AddToScheme(scheme)
 	_ = eventgrid_v20250215.AddToScheme(scheme)
@@ -7994,6 +8156,8 @@ func createScheme() *runtime.Scheme {
 	_ = network_v20260301s.AddToScheme(scheme)
 	_ = networkfunction_v20221101.AddToScheme(scheme)
 	_ = networkfunction_v20221101s.AddToScheme(scheme)
+	_ = nginx_v20251101.AddToScheme(scheme)
+	_ = nginx_v20251101s.AddToScheme(scheme)
 	_ = notificationhubs_v20230901.AddToScheme(scheme)
 	_ = notificationhubs_v20230901s.AddToScheme(scheme)
 	_ = operationalinsights_v20250701.AddToScheme(scheme)
@@ -8006,6 +8170,8 @@ func createScheme() *runtime.Scheme {
 	_ = powerbidedicated_v20210101s.AddToScheme(scheme)
 	_ = purview_v20211201.AddToScheme(scheme)
 	_ = purview_v20211201s.AddToScheme(scheme)
+	_ = qumulo_v20260416.AddToScheme(scheme)
+	_ = qumulo_v20260416s.AddToScheme(scheme)
 	_ = recoveryservices_v20260701.AddToScheme(scheme)
 	_ = recoveryservices_v20260701s.AddToScheme(scheme)
 	_ = relay_v20260101.AddToScheme(scheme)
@@ -8342,6 +8508,10 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &databricks_customizations.WorkspaceExtension{})
 	result = append(result, &databricks_customizations.WorkspacesPrivateEndpointConnectionExtension{})
 	result = append(result, &databricks_customizations.WorkspacesVirtualNetworkPeeringExtension{})
+	result = append(result, &datadog_customizations.MonitorExtension{})
+	result = append(result, &datadog_customizations.MonitorsMonitoredSubscriptionExtension{})
+	result = append(result, &datadog_customizations.MonitorsSingleSignOnConfigurationExtension{})
+	result = append(result, &datadog_customizations.MonitorsTagRuleExtension{})
 	result = append(result, &datafactory_customizations.FactoriesAdfcdcExtension{})
 	result = append(result, &datafactory_customizations.FactoriesCredentialExtension{})
 	result = append(result, &datafactory_customizations.FactoriesDataflowExtension{})
@@ -8510,6 +8680,10 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &documentdb_customizations.FleetsFleetspacesFleetspaceAccountExtension{})
 	result = append(result, &documentdb_customizations.MongoClustersPrivateEndpointConnectionExtension{})
 	result = append(result, &documentdb_customizations.MongoClustersUserExtension{})
+	result = append(result, &dynatrace_customizations.MonitorExtension{})
+	result = append(result, &dynatrace_customizations.MonitorsMonitoredSubscriptionExtension{})
+	result = append(result, &dynatrace_customizations.MonitorsSingleSignOnConfigurationExtension{})
+	result = append(result, &dynatrace_customizations.MonitorsTagRuleExtension{})
 	result = append(result, &elasticsan_customizations.ElasticSanExtension{})
 	result = append(result, &elasticsan_customizations.ElasticSansPrivateEndpointConnectionExtension{})
 	result = append(result, &elasticsan_customizations.ElasticSansVolumegroupExtension{})
@@ -8734,6 +8908,11 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &network_customizations.VpnSiteExtension{})
 	result = append(result, &networkfunction_customizations.AzureTrafficCollectorExtension{})
 	result = append(result, &networkfunction_customizations.AzureTrafficCollectorsCollectorPolicyExtension{})
+	result = append(result, &nginx_customizations.NginxDeploymentExtension{})
+	result = append(result, &nginx_customizations.NginxDeploymentsApiKeyExtension{})
+	result = append(result, &nginx_customizations.NginxDeploymentsCertificateExtension{})
+	result = append(result, &nginx_customizations.NginxDeploymentsConfigurationExtension{})
+	result = append(result, &nginx_customizations.NginxDeploymentsWafPolicyExtension{})
 	result = append(result, &notificationhubs_customizations.NamespacesPrivateEndpointConnectionExtension{})
 	result = append(result, &operationalinsights_customizations.ClusterExtension{})
 	result = append(result, &operationalinsights_customizations.QueryPackExtension{})
@@ -8756,6 +8935,7 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &purview_customizations.AccountExtension{})
 	result = append(result, &purview_customizations.AccountsKafkaConfigurationExtension{})
 	result = append(result, &purview_customizations.AccountsPrivateEndpointConnectionExtension{})
+	result = append(result, &qumulo_customizations.FileSystemExtension{})
 	result = append(result, &recoveryservices_customizations.VaultExtension{})
 	result = append(result, &recoveryservices_customizations.VaultsBackupConfigExtension{})
 	result = append(result, &recoveryservices_customizations.VaultsBackupEncryptionConfigExtension{})
@@ -11084,6 +11264,78 @@ func indexDashboardGrafanaPassword(rawObj client.Object) []string {
 		return nil
 	}
 	return obj.Spec.Properties.GrafanaConfigurations.Smtp.Password.Index()
+}
+
+// indexDatadogMonitorApiKey an index function for datadog_v20250611.Monitor .spec.properties.datadogOrganizationProperties.apiKey
+func indexDatadogMonitorApiKey(rawObj client.Object) []string {
+	obj, ok := rawObj.(*datadog_v20250611.Monitor)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.DatadogOrganizationProperties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.DatadogOrganizationProperties.ApiKey == nil {
+		return nil
+	}
+	return obj.Spec.Properties.DatadogOrganizationProperties.ApiKey.Index()
+}
+
+// indexDatadogMonitorApplicationKey an index function for datadog_v20250611.Monitor .spec.properties.datadogOrganizationProperties.applicationKey
+func indexDatadogMonitorApplicationKey(rawObj client.Object) []string {
+	obj, ok := rawObj.(*datadog_v20250611.Monitor)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.DatadogOrganizationProperties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.DatadogOrganizationProperties.ApplicationKey == nil {
+		return nil
+	}
+	return obj.Spec.Properties.DatadogOrganizationProperties.ApplicationKey.Index()
+}
+
+// indexDatadogMonitorLinkingAuthCode an index function for datadog_v20250611.Monitor .spec.properties.datadogOrganizationProperties.linkingAuthCode
+func indexDatadogMonitorLinkingAuthCode(rawObj client.Object) []string {
+	obj, ok := rawObj.(*datadog_v20250611.Monitor)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.DatadogOrganizationProperties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.DatadogOrganizationProperties.LinkingAuthCode == nil {
+		return nil
+	}
+	return obj.Spec.Properties.DatadogOrganizationProperties.LinkingAuthCode.Index()
+}
+
+// indexDatadogMonitorLinkingClientId an index function for datadog_v20250611.Monitor .spec.properties.datadogOrganizationProperties.linkingClientId
+func indexDatadogMonitorLinkingClientId(rawObj client.Object) []string {
+	obj, ok := rawObj.(*datadog_v20250611.Monitor)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.DatadogOrganizationProperties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.DatadogOrganizationProperties.LinkingClientId == nil {
+		return nil
+	}
+	return obj.Spec.Properties.DatadogOrganizationProperties.LinkingClientId.Index()
 }
 
 // indexDatafactoryFactoriesIntegrationRuntimeCatalogAdminPasswordValue an index function for datafactory_v20180601.FactoriesIntegrationRuntime .spec.properties.managed.ssisProperties.catalogInfo.catalogAdminPassword.value
@@ -14683,6 +14935,40 @@ func indexNetworkVpnSiteSiteKey(rawObj client.Object) []string {
 	return obj.Spec.SiteKey.Index()
 }
 
+// indexNginxNginxDeploymentsApiKeySecretText an index function for nginx_v20251101.NginxDeploymentsApiKey .spec.properties.secretText
+func indexNginxNginxDeploymentsApiKeySecretText(rawObj client.Object) []string {
+	obj, ok := rawObj.(*nginx_v20251101.NginxDeploymentsApiKey)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.SecretText == nil {
+		return nil
+	}
+	return obj.Spec.Properties.SecretText.Index()
+}
+
+// indexNginxNginxDeploymentsConfigurationContent an index function for nginx_v20251101.NginxDeploymentsConfiguration .spec.properties.protectedFiles.content
+func indexNginxNginxDeploymentsConfigurationContent(rawObj client.Object) []string {
+	obj, ok := rawObj.(*nginx_v20251101.NginxDeploymentsConfiguration)
+	if !ok {
+		return nil
+	}
+	var result []string
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	for _, protectedFileItem := range obj.Spec.Properties.ProtectedFiles {
+		if protectedFileItem.Content == nil {
+			continue
+		}
+		result = append(result, protectedFileItem.Content.Index()...)
+	}
+	return result
+}
+
 // indexOperationalinsightsWorkspacesStorageInsightConfigKey an index function for operationalinsights_v20250701.WorkspacesStorageInsightConfig .spec.storageAccount.key
 func indexOperationalinsightsWorkspacesStorageInsightConfigKey(rawObj client.Object) []string {
 	obj, ok := rawObj.(*operationalinsights_v20250701.WorkspacesStorageInsightConfig)
@@ -14696,6 +14982,33 @@ func indexOperationalinsightsWorkspacesStorageInsightConfigKey(rawObj client.Obj
 		return nil
 	}
 	return obj.Spec.StorageAccount.Key.Index()
+}
+
+// indexQumuloFileSystemAdminPassword an index function for qumulo_v20260416.FileSystem .spec.adminPassword
+func indexQumuloFileSystemAdminPassword(rawObj client.Object) []string {
+	obj, ok := rawObj.(*qumulo_v20260416.FileSystem)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.AdminPassword == nil {
+		return nil
+	}
+	return obj.Spec.AdminPassword.Index()
+}
+
+// indexQumuloFileSystemEmail an index function for qumulo_v20260416.FileSystem .spec.userDetails.email
+func indexQumuloFileSystemEmail(rawObj client.Object) []string {
+	obj, ok := rawObj.(*qumulo_v20260416.FileSystem)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.UserDetails == nil {
+		return nil
+	}
+	if obj.Spec.UserDetails.Email == nil {
+		return nil
+	}
+	return obj.Spec.UserDetails.Email.Index()
 }
 
 // indexResourcesDeploymentScriptAzureCliSecureValue an index function for resources_v20230801.DeploymentScript .spec.azureCliScript.environmentVariables.secureValue

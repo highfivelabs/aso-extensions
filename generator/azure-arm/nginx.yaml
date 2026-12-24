@@ -1,0 +1,60 @@
+# NGINXaaS for Azure (Nginx.NginxPlus, 2025-11-01, the newest stable version):
+# a deployment, its configuration, certificates, data plane API keys and web
+# application firewall policies. Azure Service Operator has none of it
+# (docs/plan.md f113). Owned by a resource group and our NginxDeployment.
+# A partner's service: its provider namespace is not under Microsoft
+# (generator/provider-namespaces.txt, patch 0066), and creating one is a
+# marketplace purchase, whose terms are accepted once per subscription.
+typeFilters:
+  - action: include
+    group: nginx
+    version: v20251101
+    because: the newest stable version
+  - action: prune
+    group: nginx
+    because: every other version is left alone
+typeTransformers:
+  - group: nginx
+    version: v20251101
+    name: NginxCertificateProperties
+    property: CertificateError
+    remove: true
+    because: what Azure reports about the certificate; the spec does not mark it read-only
+groupModelConfiguration:
+  2025-11-01:
+    NginxDeployment:
+      $exportAs: NginxDeployment
+      $supportedFrom: v0.1.0
+    NginxDeployments_ApiKey:
+      $exportAs: NginxDeploymentsApiKey
+      $supportedFrom: v0.1.0
+    NginxDeployments_Certificate:
+      $exportAs: NginxDeploymentsCertificate
+      $supportedFrom: v0.1.0
+    NginxDeployments_Configuration:
+      $exportAs: NginxDeploymentsConfiguration
+      $supportedFrom: v0.1.0
+    NginxDeployments_WafPolicy:
+      $exportAs: NginxDeploymentsWafPolicy
+      $supportedFrom: v0.1.0
+    NginxCertificateProperties:
+      KeyVaultSecretId:
+        $importSecretMode: never # the URI of a Key Vault secret, not the secret
+    NginxCertificateProperties_STATUS:
+      KeyVaultSecretId:
+        $importSecretMode: never # the same
+    NginxConfigurationProtectedFileRequest:
+      Content:
+        $importSecretMode: required # a file such as a private key; marked a password in the spec
+    NginxDeploymentApiKeyRequestProperties:
+      SecretText:
+        $importSecretMode: required # the API key, which you choose; Azure never returns it
+    NginxNetworkInterfaceConfiguration:
+      SubnetId:
+        $referenceType: arm # the subnet the deployment is in
+    NginxPrivateIPAddress:
+      SubnetId:
+        $referenceType: arm # the subnet the address is from
+    NginxPublicIPAddress:
+      Id:
+        $referenceType: arm # a public IP address

@@ -1,0 +1,60 @@
+# Azure Native Dynatrace Service (Dynatrace.Observability, 2024-04-24, the
+# newest stable version): a monitor, its tag rules, the subscriptions it
+# monitors and its single sign-on. Azure Service Operator has none of it
+# (docs/plan.md f113). Owned by a resource group and our Monitor.
+# A partner's service: its provider namespace is not under Microsoft
+# (generator/provider-namespaces.txt, patch 0066), and creating one is a
+# marketplace purchase, whose terms are accepted once per subscription.
+typeFilters:
+  - action: include
+    group: dynatrace
+    version: v20240424
+    because: the newest stable version
+  - action: prune
+    group: dynatrace
+    because: every other version is left alone
+typeTransformers:
+  - group: dynatrace
+    version: v20240424
+    name: MonitoredSubscription
+    property: Error
+    remove: true
+    because: set by Azure; the specification does not mark it readOnly
+  - group: dynatrace
+    version: v20240424
+    name: MonitoredSubscription
+    property: Status
+    remove: true
+    because: set by Azure; the specification does not mark it readOnly
+  - group: dynatrace
+    version: v20240424
+    name: EnvironmentInfo
+    property: IngestionKey
+    remove: true
+    because: set by Azure; the specification marks it readOnly on the type it refers to
+  - group: dynatrace
+    version: v20240424
+    name: EnvironmentInfo_STATUS
+    property: IngestionKey
+    remove: true
+    because: a credential; not shown in the status
+groupModelConfiguration:
+  2024-04-24:
+    Monitor:
+      $exportAs: Monitor
+      $supportedFrom: v0.1.0
+    Monitors_MonitoredSubscription:
+      $exportAs: MonitorsMonitoredSubscription
+      $supportedFrom: v0.1.0
+    Monitors_SingleSignOnConfiguration:
+      $exportAs: MonitorsSingleSignOnConfiguration
+      $supportedFrom: v0.1.0
+    Monitors_TagRule:
+      $exportAs: MonitorsTagRule
+      $supportedFrom: v0.1.0
+    DynatraceSingleSignOnProperties:
+      EnterpriseAppId:
+        $referenceType: simple # an enterprise application's ID in Microsoft Entra
+    MonitoredSubscription:
+      SubscriptionId:
+        $referenceType: simple # a subscription ID

@@ -30,6 +30,7 @@ rules:
   - costmanagement.azure.hfl.dev
   - dashboard.azure.hfl.dev
   - databricks.azure.hfl.dev
+  - datadog.azure.hfl.dev
   - datafactory.azure.hfl.dev
   - dataprotection.azure.hfl.dev
   - datashare.azure.hfl.dev
@@ -43,6 +44,7 @@ rules:
   - devtestlab.azure.hfl.dev
   - digitaltwins.azure.hfl.dev
   - documentdb.azure.hfl.dev
+  - dynatrace.azure.hfl.dev
   - elasticsan.azure.hfl.dev
   - eventgrid.azure.hfl.dev
   - eventhub.azure.hfl.dev
@@ -66,12 +68,14 @@ rules:
   - netapp.azure.hfl.dev
   - network.azure.hfl.dev
   - networkfunction.azure.hfl.dev
+  - nginx.azure.hfl.dev
   - notificationhubs.azure.hfl.dev
   - operationalinsights.azure.hfl.dev
   - operationsmanagement.azure.hfl.dev
   - policyinsights.azure.hfl.dev
   - powerbidedicated.azure.hfl.dev
   - purview.azure.hfl.dev
+  - qumulo.azure.hfl.dev
   - recoveryservices.azure.hfl.dev
   - relay.azure.hfl.dev
   - resources.azure.hfl.dev
@@ -122,6 +126,7 @@ rules:
   - costmanagement.azure.hfl.dev
   - dashboard.azure.hfl.dev
   - databricks.azure.hfl.dev
+  - datadog.azure.hfl.dev
   - datafactory.azure.hfl.dev
   - dataprotection.azure.hfl.dev
   - datashare.azure.hfl.dev
@@ -135,6 +140,7 @@ rules:
   - devtestlab.azure.hfl.dev
   - digitaltwins.azure.hfl.dev
   - documentdb.azure.hfl.dev
+  - dynatrace.azure.hfl.dev
   - elasticsan.azure.hfl.dev
   - eventgrid.azure.hfl.dev
   - eventhub.azure.hfl.dev
@@ -158,12 +164,14 @@ rules:
   - netapp.azure.hfl.dev
   - network.azure.hfl.dev
   - networkfunction.azure.hfl.dev
+  - nginx.azure.hfl.dev
   - notificationhubs.azure.hfl.dev
   - operationalinsights.azure.hfl.dev
   - operationsmanagement.azure.hfl.dev
   - policyinsights.azure.hfl.dev
   - powerbidedicated.azure.hfl.dev
   - purview.azure.hfl.dev
+  - qumulo.azure.hfl.dev
   - recoveryservices.azure.hfl.dev
   - relay.azure.hfl.dev
   - resources.azure.hfl.dev
