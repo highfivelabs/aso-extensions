@@ -3,10 +3,11 @@
 #
 # aso-extensions' golangci-lint configuration: a copy of highfivelabs/krm-ci
 # ci/krm/golangci.yml at v1.3.0 (8225505d), which krm-ci's lint job reads
-# in place of the baseline. Only run.timeout differs (15m to 25m): ./...
+# in place of the baseline. Two things differ: misspell's ignore-rules
+# (hdinsight), and run.timeout (15m to 25m): ./...
 # with the generated apis/arm kinds outgrows 15m (lint takes about 13 minutes
 # on main and timed out on #153). Delete this file when krm-ci's baseline
-# timeout is raised (HFL-926). The baseline's own header follows.
+# has both (the timeout: HFL-926). The baseline's own header follows.
 #
 # The KRM CI baseline's golangci-lint configuration (docs/krm-ci.md). A
 # repository with its own .golangci.yml uses that instead; it should start
@@ -32,6 +33,9 @@ linters:
     - misspell
     - copyloopvar
   settings:
+    misspell:
+      ignore-rules:
+        - hdinsight # Azure's service name, read as "hindsight"
     gosec:
       excludes:
         - G101 # "hardcoded credentials": every test fixture's field names
