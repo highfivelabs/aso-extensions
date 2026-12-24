@@ -262,6 +262,9 @@ import (
 	costmanagement_customizations "github.com/highfivelabs/aso-extensions/apis/arm/costmanagement/customizations"
 	costmanagement_v20260601 "github.com/highfivelabs/aso-extensions/apis/arm/costmanagement/v20260601"
 	costmanagement_v20260601s "github.com/highfivelabs/aso-extensions/apis/arm/costmanagement/v20260601/storage"
+	customerinsights_customizations "github.com/highfivelabs/aso-extensions/apis/arm/customerinsights/customizations"
+	customerinsights_v20170426 "github.com/highfivelabs/aso-extensions/apis/arm/customerinsights/v20170426"
+	customerinsights_v20170426s "github.com/highfivelabs/aso-extensions/apis/arm/customerinsights/v20170426/storage"
 	customproviders_customizations "github.com/highfivelabs/aso-extensions/apis/arm/customproviders/customizations"
 	customproviders_v20180901p "github.com/highfivelabs/aso-extensions/apis/arm/customproviders/v20180901preview"
 	customproviders_v20180901ps "github.com/highfivelabs/aso-extensions/apis/arm/customproviders/v20180901preview/storage"
@@ -406,6 +409,9 @@ import (
 	elasticsan_customizations "github.com/highfivelabs/aso-extensions/apis/arm/elasticsan/customizations"
 	elasticsan_v20250901 "github.com/highfivelabs/aso-extensions/apis/arm/elasticsan/v20250901"
 	elasticsan_v20250901s "github.com/highfivelabs/aso-extensions/apis/arm/elasticsan/v20250901/storage"
+	engagementfabric_customizations "github.com/highfivelabs/aso-extensions/apis/arm/engagementfabric/customizations"
+	engagementfabric_v20180901 "github.com/highfivelabs/aso-extensions/apis/arm/engagementfabric/v20180901"
+	engagementfabric_v20180901s "github.com/highfivelabs/aso-extensions/apis/arm/engagementfabric/v20180901/storage"
 	enterpriseknowledgegraph_customizations "github.com/highfivelabs/aso-extensions/apis/arm/enterpriseknowledgegraph/customizations"
 	enterpriseknowledgegraph_v20181203 "github.com/highfivelabs/aso-extensions/apis/arm/enterpriseknowledgegraph/v20181203"
 	enterpriseknowledgegraph_v20181203s "github.com/highfivelabs/aso-extensions/apis/arm/enterpriseknowledgegraph/v20181203/storage"
@@ -504,6 +510,9 @@ import (
 	integrationspaces_customizations "github.com/highfivelabs/aso-extensions/apis/arm/integrationspaces/customizations"
 	integrationspaces_v20231114p "github.com/highfivelabs/aso-extensions/apis/arm/integrationspaces/v20231114preview"
 	integrationspaces_v20231114ps "github.com/highfivelabs/aso-extensions/apis/arm/integrationspaces/v20231114preview/storage"
+	intune_customizations "github.com/highfivelabs/aso-extensions/apis/arm/intune/customizations"
+	intune_v20150114p "github.com/highfivelabs/aso-extensions/apis/arm/intune/v20150114preview"
+	intune_v20150114ps "github.com/highfivelabs/aso-extensions/apis/arm/intune/v20150114preview/storage"
 	iotcentral_customizations "github.com/highfivelabs/aso-extensions/apis/arm/iotcentral/customizations"
 	iotcentral_v20210601 "github.com/highfivelabs/aso-extensions/apis/arm/iotcentral/v20210601"
 	iotcentral_v20210601s "github.com/highfivelabs/aso-extensions/apis/arm/iotcentral/v20210601/storage"
@@ -887,6 +896,9 @@ import (
 	storagemover_customizations "github.com/highfivelabs/aso-extensions/apis/arm/storagemover/customizations"
 	storagemover_v20260501 "github.com/highfivelabs/aso-extensions/apis/arm/storagemover/v20260501"
 	storagemover_v20260501s "github.com/highfivelabs/aso-extensions/apis/arm/storagemover/v20260501/storage"
+	storagepool_customizations "github.com/highfivelabs/aso-extensions/apis/arm/storagepool/customizations"
+	storagepool_v20210801 "github.com/highfivelabs/aso-extensions/apis/arm/storagepool/v20210801"
+	storagepool_v20210801s "github.com/highfivelabs/aso-extensions/apis/arm/storagepool/v20210801/storage"
 	storagesync_customizations "github.com/highfivelabs/aso-extensions/apis/arm/storagesync/customizations"
 	storagesync_v20251201 "github.com/highfivelabs/aso-extensions/apis/arm/storagesync/v20251201"
 	storagesync_v20251201s "github.com/highfivelabs/aso-extensions/apis/arm/storagesync/v20251201/storage"
@@ -913,6 +925,9 @@ import (
 	virtualmachineimages_customizations "github.com/highfivelabs/aso-extensions/apis/arm/virtualmachineimages/customizations"
 	virtualmachineimages_v20251001 "github.com/highfivelabs/aso-extensions/apis/arm/virtualmachineimages/v20251001"
 	virtualmachineimages_v20251001s "github.com/highfivelabs/aso-extensions/apis/arm/virtualmachineimages/v20251001/storage"
+	vmwarecloudsimple_customizations "github.com/highfivelabs/aso-extensions/apis/arm/vmwarecloudsimple/customizations"
+	vmwarecloudsimple_v20190401 "github.com/highfivelabs/aso-extensions/apis/arm/vmwarecloudsimple/v20190401"
+	vmwarecloudsimple_v20190401s "github.com/highfivelabs/aso-extensions/apis/arm/vmwarecloudsimple/v20190401/storage"
 	web_customizations "github.com/highfivelabs/aso-extensions/apis/arm/web/customizations"
 	web_v20160601 "github.com/highfivelabs/aso-extensions/apis/arm/web/v20160601"
 	web_v20160601s "github.com/highfivelabs/aso-extensions/apis/arm/web/v20160601/storage"
@@ -921,6 +936,9 @@ import (
 	weightsandbiases_customizations "github.com/highfivelabs/aso-extensions/apis/arm/weightsandbiases/customizations"
 	weightsandbiases_v20240918 "github.com/highfivelabs/aso-extensions/apis/arm/weightsandbiases/v20240918"
 	weightsandbiases_v20240918s "github.com/highfivelabs/aso-extensions/apis/arm/weightsandbiases/v20240918/storage"
+	windowsiot_customizations "github.com/highfivelabs/aso-extensions/apis/arm/windowsiot/customizations"
+	windowsiot_v20190601 "github.com/highfivelabs/aso-extensions/apis/arm/windowsiot/v20190601"
+	windowsiot_v20190601s "github.com/highfivelabs/aso-extensions/apis/arm/windowsiot/v20190601/storage"
 	workloads_customizations "github.com/highfivelabs/aso-extensions/apis/arm/workloads/customizations"
 	workloads_v20211201p "github.com/highfivelabs/aso-extensions/apis/arm/workloads/v20211201preview"
 	workloads_v20211201ps "github.com/highfivelabs/aso-extensions/apis/arm/workloads/v20211201preview/storage"
@@ -4306,6 +4324,60 @@ func getKnownStorageTypes() []*registration.StorageType {
 	result = append(result, &registration.StorageType{Obj: new(costmanagement_v20260601.ScheduledAction)})
 	result = append(result, &registration.StorageType{Obj: new(costmanagement_v20260601.Setting)})
 	result = append(result, &registration.StorageType{Obj: new(costmanagement_v20260601.View)})
+	result = append(result, &registration.StorageType{Obj: new(customerinsights_v20170426.Hub)})
+	result = append(result, &registration.StorageType{
+		Obj: new(customerinsights_v20170426.HubsAuthorizationPolicy),
+		Indexes: []registration.Index{
+			{
+				Key:  ".spec.primaryKey",
+				Func: indexCustomerinsightsHubsAuthorizationPolicyPrimaryKey,
+			},
+			{
+				Key:  ".spec.secondaryKey",
+				Func: indexCustomerinsightsHubsAuthorizationPolicySecondaryKey,
+			},
+		},
+		Watches: []registration.Watch{
+			{
+				Type: &v1.Secret{},
+				MakeEventHandler: watchSecretsFactory(
+					[]string{
+						".spec.primaryKey",
+						".spec.secondaryKey",
+					},
+					&customerinsights_v20170426.HubsAuthorizationPolicyList{}),
+			},
+		},
+	})
+	result = append(result, &registration.StorageType{
+		Obj: new(customerinsights_v20170426.HubsConnector),
+		Indexes: []registration.Index{
+			{
+				Key:  ".spec.connectorProperties",
+				Func: indexCustomerinsightsHubsConnectorConnectorProperties,
+			},
+		},
+		Watches: []registration.Watch{
+			{
+				Type: &v1.Secret{},
+				MakeEventHandler: watchSecretsFactory(
+					[]string{
+						".spec.connectorProperties",
+					},
+					&customerinsights_v20170426.HubsConnectorList{}),
+			},
+		},
+	})
+	result = append(result, &registration.StorageType{Obj: new(customerinsights_v20170426.HubsConnectorsMapping)})
+	result = append(result, &registration.StorageType{Obj: new(customerinsights_v20170426.HubsInteraction)})
+	result = append(result, &registration.StorageType{Obj: new(customerinsights_v20170426.HubsKpi)})
+	result = append(result, &registration.StorageType{Obj: new(customerinsights_v20170426.HubsLink)})
+	result = append(result, &registration.StorageType{Obj: new(customerinsights_v20170426.HubsPrediction)})
+	result = append(result, &registration.StorageType{Obj: new(customerinsights_v20170426.HubsProfile)})
+	result = append(result, &registration.StorageType{Obj: new(customerinsights_v20170426.HubsRelationship)})
+	result = append(result, &registration.StorageType{Obj: new(customerinsights_v20170426.HubsRelationshipLink)})
+	result = append(result, &registration.StorageType{Obj: new(customerinsights_v20170426.HubsRoleAssignment)})
+	result = append(result, &registration.StorageType{Obj: new(customerinsights_v20170426.HubsView)})
 	result = append(result, &registration.StorageType{Obj: new(customproviders_v20180901p.Association)})
 	result = append(result, &registration.StorageType{Obj: new(customproviders_v20180901p.ResourceProvider)})
 	result = append(result, &registration.StorageType{Obj: new(dashboard_v20250801.Dashboard)})
@@ -6309,6 +6381,26 @@ func getKnownStorageTypes() []*registration.StorageType {
 	result = append(result, &registration.StorageType{Obj: new(elasticsan_v20250901.ElasticSansVolumegroup)})
 	result = append(result, &registration.StorageType{Obj: new(elasticsan_v20250901.ElasticSansVolumegroupsSnapshot)})
 	result = append(result, &registration.StorageType{Obj: new(elasticsan_v20250901.ElasticSansVolumegroupsVolume)})
+	result = append(result, &registration.StorageType{Obj: new(engagementfabric_v20180901.Account)})
+	result = append(result, &registration.StorageType{
+		Obj: new(engagementfabric_v20180901.AccountsChannel),
+		Indexes: []registration.Index{
+			{
+				Key:  ".spec.credentials",
+				Func: indexEngagementfabricAccountsChannelCredentials,
+			},
+		},
+		Watches: []registration.Watch{
+			{
+				Type: &v1.Secret{},
+				MakeEventHandler: watchSecretsFactory(
+					[]string{
+						".spec.credentials",
+					},
+					&engagementfabric_v20180901.AccountsChannelList{}),
+			},
+		},
+	})
 	result = append(result, &registration.StorageType{Obj: new(enterpriseknowledgegraph_v20181203.Service)})
 	result = append(result, &registration.StorageType{Obj: new(eventgrid_v20250215.DomainsPrivateEndpointConnection)})
 	result = append(result, &registration.StorageType{Obj: new(eventgrid_v20250215.NamespacesCaCertificate)})
@@ -6951,6 +7043,8 @@ func getKnownStorageTypes() []*registration.StorageType {
 	result = append(result, &registration.StorageType{Obj: new(integrationspaces_v20231114p.SpacesApplicationsBusinessProcess)})
 	result = append(result, &registration.StorageType{Obj: new(integrationspaces_v20231114p.SpacesApplicationsResource)})
 	result = append(result, &registration.StorageType{Obj: new(integrationspaces_v20231114p.SpacesInfrastructureResource)})
+	result = append(result, &registration.StorageType{Obj: new(intune_v20150114p.AndroidPolicy)})
+	result = append(result, &registration.StorageType{Obj: new(intune_v20150114p.IosPolicy)})
 	result = append(result, &registration.StorageType{Obj: new(iotcentral_v20210601.IotApp)})
 	result = append(result, &registration.StorageType{Obj: new(iotfirmwaredefense_v20250802.Workspace)})
 	result = append(result, &registration.StorageType{Obj: new(iotfirmwaredefense_v20250802.WorkspacesFirmware)})
@@ -9745,6 +9839,8 @@ func getKnownStorageTypes() []*registration.StorageType {
 	result = append(result, &registration.StorageType{Obj: new(storagemover_v20260501.StorageMoversEndpoint)})
 	result = append(result, &registration.StorageType{Obj: new(storagemover_v20260501.StorageMoversProject)})
 	result = append(result, &registration.StorageType{Obj: new(storagemover_v20260501.StorageMoversProjectsJobDefinition)})
+	result = append(result, &registration.StorageType{Obj: new(storagepool_v20210801.DiskPool)})
+	result = append(result, &registration.StorageType{Obj: new(storagepool_v20210801.DiskPoolsIscsiTarget)})
 	result = append(result, &registration.StorageType{Obj: new(storagesync_v20251201.StorageSyncService)})
 	result = append(result, &registration.StorageType{Obj: new(storagesync_v20251201.StorageSyncServicesPrivateEndpointConnection)})
 	result = append(result, &registration.StorageType{Obj: new(storagesync_v20251201.StorageSyncServicesSyncGroup)})
@@ -10218,6 +10314,32 @@ func getKnownStorageTypes() []*registration.StorageType {
 		},
 	})
 	result = append(result, &registration.StorageType{Obj: new(virtualmachineimages_v20251001.ImageTemplatesTrigger)})
+	result = append(result, &registration.StorageType{Obj: new(vmwarecloudsimple_v20190401.DedicatedCloudNode)})
+	result = append(result, &registration.StorageType{Obj: new(vmwarecloudsimple_v20190401.DedicatedCloudService)})
+	result = append(result, &registration.StorageType{
+		Obj: new(vmwarecloudsimple_v20190401.VirtualMachine),
+		Indexes: []registration.Index{
+			{
+				Key:  ".spec.customization.password",
+				Func: indexVmwarecloudsimpleVirtualMachineCustomizationPassword,
+			},
+			{
+				Key:  ".spec.password",
+				Func: indexVmwarecloudsimpleVirtualMachinePassword,
+			},
+		},
+		Watches: []registration.Watch{
+			{
+				Type: &v1.Secret{},
+				MakeEventHandler: watchSecretsFactory(
+					[]string{
+						".spec.customization.password",
+						".spec.password",
+					},
+					&vmwarecloudsimple_v20190401.VirtualMachineList{}),
+			},
+		},
+	})
 	result = append(result, &registration.StorageType{
 		Obj: new(web_v20160601.ApiConnection),
 		Indexes: []registration.Index{
@@ -10729,6 +10851,7 @@ func getKnownStorageTypes() []*registration.StorageType {
 	result = append(result, &registration.StorageType{Obj: new(web_v20260715.StaticSitesPrivateEndpointConnection)})
 	result = append(result, &registration.StorageType{Obj: new(web_v20260715.StaticSitesUserProvidedFunctionApp)})
 	result = append(result, &registration.StorageType{Obj: new(weightsandbiases_v20240918.Instance)})
+	result = append(result, &registration.StorageType{Obj: new(windowsiot_v20190601.DeviceService)})
 	result = append(result, &registration.StorageType{Obj: new(workloads_v20211201p.PhpWorkload)})
 	result = append(result, &registration.StorageType{Obj: new(workloads_v20211201p.PhpWorkloadsWordpressInstance)})
 	result = append(result, &registration.StorageType{Obj: new(workloads_v20230401.Monitor)})
@@ -12051,6 +12174,36 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(costmanagement_v20260601s.ScheduledAction)},
 		&registration.KnownType{Obj: new(costmanagement_v20260601s.Setting)},
 		&registration.KnownType{Obj: new(costmanagement_v20260601s.View)})
+	result = append(
+		result,
+		&registration.KnownType{Obj: new(customerinsights_v20170426.Hub)},
+		&registration.KnownType{Obj: new(customerinsights_v20170426.HubsAuthorizationPolicy)},
+		&registration.KnownType{Obj: new(customerinsights_v20170426.HubsConnector)},
+		&registration.KnownType{Obj: new(customerinsights_v20170426.HubsConnectorsMapping)},
+		&registration.KnownType{Obj: new(customerinsights_v20170426.HubsInteraction)},
+		&registration.KnownType{Obj: new(customerinsights_v20170426.HubsKpi)},
+		&registration.KnownType{Obj: new(customerinsights_v20170426.HubsLink)},
+		&registration.KnownType{Obj: new(customerinsights_v20170426.HubsPrediction)},
+		&registration.KnownType{Obj: new(customerinsights_v20170426.HubsProfile)},
+		&registration.KnownType{Obj: new(customerinsights_v20170426.HubsRelationship)},
+		&registration.KnownType{Obj: new(customerinsights_v20170426.HubsRelationshipLink)},
+		&registration.KnownType{Obj: new(customerinsights_v20170426.HubsRoleAssignment)},
+		&registration.KnownType{Obj: new(customerinsights_v20170426.HubsView)})
+	result = append(
+		result,
+		&registration.KnownType{Obj: new(customerinsights_v20170426s.Hub)},
+		&registration.KnownType{Obj: new(customerinsights_v20170426s.HubsAuthorizationPolicy)},
+		&registration.KnownType{Obj: new(customerinsights_v20170426s.HubsConnector)},
+		&registration.KnownType{Obj: new(customerinsights_v20170426s.HubsConnectorsMapping)},
+		&registration.KnownType{Obj: new(customerinsights_v20170426s.HubsInteraction)},
+		&registration.KnownType{Obj: new(customerinsights_v20170426s.HubsKpi)},
+		&registration.KnownType{Obj: new(customerinsights_v20170426s.HubsLink)},
+		&registration.KnownType{Obj: new(customerinsights_v20170426s.HubsPrediction)},
+		&registration.KnownType{Obj: new(customerinsights_v20170426s.HubsProfile)},
+		&registration.KnownType{Obj: new(customerinsights_v20170426s.HubsRelationship)},
+		&registration.KnownType{Obj: new(customerinsights_v20170426s.HubsRelationshipLink)},
+		&registration.KnownType{Obj: new(customerinsights_v20170426s.HubsRoleAssignment)},
+		&registration.KnownType{Obj: new(customerinsights_v20170426s.HubsView)})
 	result = append(result, &registration.KnownType{Obj: new(customproviders_v20180901p.Association)}, &registration.KnownType{Obj: new(customproviders_v20180901p.ResourceProvider)})
 	result = append(result, &registration.KnownType{Obj: new(customproviders_v20180901ps.Association)}, &registration.KnownType{Obj: new(customproviders_v20180901ps.ResourceProvider)})
 	result = append(
@@ -12781,6 +12934,8 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(elasticsan_v20250901s.ElasticSansVolumegroup)},
 		&registration.KnownType{Obj: new(elasticsan_v20250901s.ElasticSansVolumegroupsSnapshot)},
 		&registration.KnownType{Obj: new(elasticsan_v20250901s.ElasticSansVolumegroupsVolume)})
+	result = append(result, &registration.KnownType{Obj: new(engagementfabric_v20180901.Account)}, &registration.KnownType{Obj: new(engagementfabric_v20180901.AccountsChannel)})
+	result = append(result, &registration.KnownType{Obj: new(engagementfabric_v20180901s.Account)}, &registration.KnownType{Obj: new(engagementfabric_v20180901s.AccountsChannel)})
 	result = append(result, &registration.KnownType{Obj: new(enterpriseknowledgegraph_v20181203.Service)})
 	result = append(result, &registration.KnownType{Obj: new(enterpriseknowledgegraph_v20181203s.Service)})
 	result = append(
@@ -13071,6 +13226,8 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(integrationspaces_v20231114ps.SpacesApplicationsBusinessProcess)},
 		&registration.KnownType{Obj: new(integrationspaces_v20231114ps.SpacesApplicationsResource)},
 		&registration.KnownType{Obj: new(integrationspaces_v20231114ps.SpacesInfrastructureResource)})
+	result = append(result, &registration.KnownType{Obj: new(intune_v20150114p.AndroidPolicy)}, &registration.KnownType{Obj: new(intune_v20150114p.IosPolicy)})
+	result = append(result, &registration.KnownType{Obj: new(intune_v20150114ps.AndroidPolicy)}, &registration.KnownType{Obj: new(intune_v20150114ps.IosPolicy)})
 	result = append(result, &registration.KnownType{Obj: new(iotcentral_v20210601.IotApp)})
 	result = append(result, &registration.KnownType{Obj: new(iotcentral_v20210601s.IotApp)})
 	result = append(result, &registration.KnownType{Obj: new(iotfirmwaredefense_v20250802.Workspace)}, &registration.KnownType{Obj: new(iotfirmwaredefense_v20250802.WorkspacesFirmware)})
@@ -14689,6 +14846,8 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(storagemover_v20260501s.StorageMoversEndpoint)},
 		&registration.KnownType{Obj: new(storagemover_v20260501s.StorageMoversProject)},
 		&registration.KnownType{Obj: new(storagemover_v20260501s.StorageMoversProjectsJobDefinition)})
+	result = append(result, &registration.KnownType{Obj: new(storagepool_v20210801.DiskPool)}, &registration.KnownType{Obj: new(storagepool_v20210801.DiskPoolsIscsiTarget)})
+	result = append(result, &registration.KnownType{Obj: new(storagepool_v20210801s.DiskPool)}, &registration.KnownType{Obj: new(storagepool_v20210801s.DiskPoolsIscsiTarget)})
 	result = append(
 		result,
 		&registration.KnownType{Obj: new(storagesync_v20251201.StorageSyncService)},
@@ -14787,6 +14946,16 @@ func getKnownTypes() []*registration.KnownType {
 	result = append(result, &registration.KnownType{Obj: new(videoindexer_v20250401s.Account)}, &registration.KnownType{Obj: new(videoindexer_v20250401s.AccountsPrivateEndpointConnection)})
 	result = append(result, &registration.KnownType{Obj: new(virtualmachineimages_v20251001.ImageTemplate)}, &registration.KnownType{Obj: new(virtualmachineimages_v20251001.ImageTemplatesTrigger)})
 	result = append(result, &registration.KnownType{Obj: new(virtualmachineimages_v20251001s.ImageTemplate)}, &registration.KnownType{Obj: new(virtualmachineimages_v20251001s.ImageTemplatesTrigger)})
+	result = append(
+		result,
+		&registration.KnownType{Obj: new(vmwarecloudsimple_v20190401.DedicatedCloudNode)},
+		&registration.KnownType{Obj: new(vmwarecloudsimple_v20190401.DedicatedCloudService)},
+		&registration.KnownType{Obj: new(vmwarecloudsimple_v20190401.VirtualMachine)})
+	result = append(
+		result,
+		&registration.KnownType{Obj: new(vmwarecloudsimple_v20190401s.DedicatedCloudNode)},
+		&registration.KnownType{Obj: new(vmwarecloudsimple_v20190401s.DedicatedCloudService)},
+		&registration.KnownType{Obj: new(vmwarecloudsimple_v20190401s.VirtualMachine)})
 	result = append(
 		result,
 		&registration.KnownType{Obj: new(web_v20160601.ApiConnection)},
@@ -14921,6 +15090,8 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(web_v20260715s.StaticSitesUserProvidedFunctionApp)})
 	result = append(result, &registration.KnownType{Obj: new(weightsandbiases_v20240918.Instance)})
 	result = append(result, &registration.KnownType{Obj: new(weightsandbiases_v20240918s.Instance)})
+	result = append(result, &registration.KnownType{Obj: new(windowsiot_v20190601.DeviceService)})
+	result = append(result, &registration.KnownType{Obj: new(windowsiot_v20190601s.DeviceService)})
 	result = append(result, &registration.KnownType{Obj: new(workloads_v20211201p.PhpWorkload)}, &registration.KnownType{Obj: new(workloads_v20211201p.PhpWorkloadsWordpressInstance)})
 	result = append(result, &registration.KnownType{Obj: new(workloads_v20211201ps.PhpWorkload)}, &registration.KnownType{Obj: new(workloads_v20211201ps.PhpWorkloadsWordpressInstance)})
 	result = append(
@@ -15148,6 +15319,8 @@ func createScheme() *runtime.Scheme {
 	_ = containerstorage_v20230701ps.AddToScheme(scheme)
 	_ = costmanagement_v20260601.AddToScheme(scheme)
 	_ = costmanagement_v20260601s.AddToScheme(scheme)
+	_ = customerinsights_v20170426.AddToScheme(scheme)
+	_ = customerinsights_v20170426s.AddToScheme(scheme)
 	_ = customproviders_v20180901p.AddToScheme(scheme)
 	_ = customproviders_v20180901ps.AddToScheme(scheme)
 	_ = dashboard_v20250801.AddToScheme(scheme)
@@ -15252,6 +15425,8 @@ func createScheme() *runtime.Scheme {
 	_ = elastic_v20250601s.AddToScheme(scheme)
 	_ = elasticsan_v20250901.AddToScheme(scheme)
 	_ = elasticsan_v20250901s.AddToScheme(scheme)
+	_ = engagementfabric_v20180901.AddToScheme(scheme)
+	_ = engagementfabric_v20180901s.AddToScheme(scheme)
 	_ = enterpriseknowledgegraph_v20181203.AddToScheme(scheme)
 	_ = enterpriseknowledgegraph_v20181203s.AddToScheme(scheme)
 	_ = eventgrid_v20250215.AddToScheme(scheme)
@@ -15322,6 +15497,8 @@ func createScheme() *runtime.Scheme {
 	_ = insights_v20230301ps.AddToScheme(scheme)
 	_ = integrationspaces_v20231114p.AddToScheme(scheme)
 	_ = integrationspaces_v20231114ps.AddToScheme(scheme)
+	_ = intune_v20150114p.AddToScheme(scheme)
+	_ = intune_v20150114ps.AddToScheme(scheme)
 	_ = iotcentral_v20210601.AddToScheme(scheme)
 	_ = iotcentral_v20210601s.AddToScheme(scheme)
 	_ = iotfirmwaredefense_v20250802.AddToScheme(scheme)
@@ -15610,6 +15787,8 @@ func createScheme() *runtime.Scheme {
 	_ = storagediscovery_v20250901s.AddToScheme(scheme)
 	_ = storagemover_v20260501.AddToScheme(scheme)
 	_ = storagemover_v20260501s.AddToScheme(scheme)
+	_ = storagepool_v20210801.AddToScheme(scheme)
+	_ = storagepool_v20210801s.AddToScheme(scheme)
 	_ = storagesync_v20251201.AddToScheme(scheme)
 	_ = storagesync_v20251201s.AddToScheme(scheme)
 	_ = streamanalytics_v20200301.AddToScheme(scheme)
@@ -15628,12 +15807,16 @@ func createScheme() *runtime.Scheme {
 	_ = videoindexer_v20250401s.AddToScheme(scheme)
 	_ = virtualmachineimages_v20251001.AddToScheme(scheme)
 	_ = virtualmachineimages_v20251001s.AddToScheme(scheme)
+	_ = vmwarecloudsimple_v20190401.AddToScheme(scheme)
+	_ = vmwarecloudsimple_v20190401s.AddToScheme(scheme)
 	_ = web_v20160601.AddToScheme(scheme)
 	_ = web_v20160601s.AddToScheme(scheme)
 	_ = web_v20260715.AddToScheme(scheme)
 	_ = web_v20260715s.AddToScheme(scheme)
 	_ = weightsandbiases_v20240918.AddToScheme(scheme)
 	_ = weightsandbiases_v20240918s.AddToScheme(scheme)
+	_ = windowsiot_v20190601.AddToScheme(scheme)
+	_ = windowsiot_v20190601s.AddToScheme(scheme)
 	_ = workloads_v20211201p.AddToScheme(scheme)
 	_ = workloads_v20211201ps.AddToScheme(scheme)
 	_ = workloads_v20230401.AddToScheme(scheme)
@@ -16124,6 +16307,19 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &costmanagement_customizations.ScheduledActionExtension{})
 	result = append(result, &costmanagement_customizations.SettingExtension{})
 	result = append(result, &costmanagement_customizations.ViewExtension{})
+	result = append(result, &customerinsights_customizations.HubExtension{})
+	result = append(result, &customerinsights_customizations.HubsAuthorizationPolicyExtension{})
+	result = append(result, &customerinsights_customizations.HubsConnectorExtension{})
+	result = append(result, &customerinsights_customizations.HubsConnectorsMappingExtension{})
+	result = append(result, &customerinsights_customizations.HubsInteractionExtension{})
+	result = append(result, &customerinsights_customizations.HubsKpiExtension{})
+	result = append(result, &customerinsights_customizations.HubsLinkExtension{})
+	result = append(result, &customerinsights_customizations.HubsPredictionExtension{})
+	result = append(result, &customerinsights_customizations.HubsProfileExtension{})
+	result = append(result, &customerinsights_customizations.HubsRelationshipExtension{})
+	result = append(result, &customerinsights_customizations.HubsRelationshipLinkExtension{})
+	result = append(result, &customerinsights_customizations.HubsRoleAssignmentExtension{})
+	result = append(result, &customerinsights_customizations.HubsViewExtension{})
 	result = append(result, &customproviders_customizations.AssociationExtension{})
 	result = append(result, &customproviders_customizations.ResourceProviderExtension{})
 	result = append(result, &dashboard_customizations.DashboardExtension{})
@@ -16441,6 +16637,8 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &elasticsan_customizations.ElasticSansVolumegroupExtension{})
 	result = append(result, &elasticsan_customizations.ElasticSansVolumegroupsSnapshotExtension{})
 	result = append(result, &elasticsan_customizations.ElasticSansVolumegroupsVolumeExtension{})
+	result = append(result, &engagementfabric_customizations.AccountExtension{})
+	result = append(result, &engagementfabric_customizations.AccountsChannelExtension{})
 	result = append(result, &enterpriseknowledgegraph_customizations.ServiceExtension{})
 	result = append(result, &eventgrid_customizations.DomainsPrivateEndpointConnectionExtension{})
 	result = append(result, &eventgrid_customizations.NamespacesCaCertificateExtension{})
@@ -16563,6 +16761,8 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &integrationspaces_customizations.SpacesApplicationsBusinessProcessExtension{})
 	result = append(result, &integrationspaces_customizations.SpacesApplicationsResourceExtension{})
 	result = append(result, &integrationspaces_customizations.SpacesInfrastructureResourceExtension{})
+	result = append(result, &intune_customizations.AndroidPolicyExtension{})
+	result = append(result, &intune_customizations.IosPolicyExtension{})
 	result = append(result, &iotcentral_customizations.IotAppExtension{})
 	result = append(result, &iotfirmwaredefense_customizations.WorkspaceExtension{})
 	result = append(result, &iotfirmwaredefense_customizations.WorkspacesFirmwareExtension{})
@@ -17280,6 +17480,8 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &storagemover_customizations.StorageMoversEndpointExtension{})
 	result = append(result, &storagemover_customizations.StorageMoversProjectExtension{})
 	result = append(result, &storagemover_customizations.StorageMoversProjectsJobDefinitionExtension{})
+	result = append(result, &storagepool_customizations.DiskPoolExtension{})
+	result = append(result, &storagepool_customizations.DiskPoolsIscsiTargetExtension{})
 	result = append(result, &storagesync_customizations.StorageSyncServiceExtension{})
 	result = append(result, &storagesync_customizations.StorageSyncServicesPrivateEndpointConnectionExtension{})
 	result = append(result, &storagesync_customizations.StorageSyncServicesSyncGroupExtension{})
@@ -17325,6 +17527,9 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &videoindexer_customizations.AccountsPrivateEndpointConnectionExtension{})
 	result = append(result, &virtualmachineimages_customizations.ImageTemplateExtension{})
 	result = append(result, &virtualmachineimages_customizations.ImageTemplatesTriggerExtension{})
+	result = append(result, &vmwarecloudsimple_customizations.DedicatedCloudNodeExtension{})
+	result = append(result, &vmwarecloudsimple_customizations.DedicatedCloudServiceExtension{})
+	result = append(result, &vmwarecloudsimple_customizations.VirtualMachineExtension{})
 	result = append(result, &web_customizations.AiGatewayExtension{})
 	result = append(result, &web_customizations.ApiConnectionExtension{})
 	result = append(result, &web_customizations.CertificateExtension{})
@@ -17388,6 +17593,7 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &web_customizations.StaticSitesPrivateEndpointConnectionExtension{})
 	result = append(result, &web_customizations.StaticSitesUserProvidedFunctionAppExtension{})
 	result = append(result, &weightsandbiases_customizations.InstanceExtension{})
+	result = append(result, &windowsiot_customizations.DeviceServiceExtension{})
 	result = append(result, &workloads_customizations.ConnectorExtension{})
 	result = append(result, &workloads_customizations.ConnectorsAcssBackupExtension{})
 	result = append(result, &workloads_customizations.MonitorExtension{})
@@ -22541,6 +22747,42 @@ func indexCostmanagementExportSasToken(rawObj client.Object) []string {
 	return obj.Spec.DeliveryInfo.Destination.SasToken.Index()
 }
 
+// indexCustomerinsightsHubsAuthorizationPolicyPrimaryKey an index function for customerinsights_v20170426.HubsAuthorizationPolicy .spec.primaryKey
+func indexCustomerinsightsHubsAuthorizationPolicyPrimaryKey(rawObj client.Object) []string {
+	obj, ok := rawObj.(*customerinsights_v20170426.HubsAuthorizationPolicy)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.PrimaryKey == nil {
+		return nil
+	}
+	return obj.Spec.PrimaryKey.Index()
+}
+
+// indexCustomerinsightsHubsAuthorizationPolicySecondaryKey an index function for customerinsights_v20170426.HubsAuthorizationPolicy .spec.secondaryKey
+func indexCustomerinsightsHubsAuthorizationPolicySecondaryKey(rawObj client.Object) []string {
+	obj, ok := rawObj.(*customerinsights_v20170426.HubsAuthorizationPolicy)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.SecondaryKey == nil {
+		return nil
+	}
+	return obj.Spec.SecondaryKey.Index()
+}
+
+// indexCustomerinsightsHubsConnectorConnectorProperties an index function for customerinsights_v20170426.HubsConnector .spec.connectorProperties
+func indexCustomerinsightsHubsConnectorConnectorProperties(rawObj client.Object) []string {
+	obj, ok := rawObj.(*customerinsights_v20170426.HubsConnector)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.ConnectorProperties == nil {
+		return nil
+	}
+	return obj.Spec.ConnectorProperties.Index()
+}
+
 // indexDashboardGrafanaPassword an index function for dashboard_v20250801.Grafana .spec.properties.grafanaConfigurations.smtp.password
 func indexDashboardGrafanaPassword(rawObj client.Object) []string {
 	obj, ok := rawObj.(*dashboard_v20250801.Grafana)
@@ -26187,6 +26429,18 @@ func indexElasticMonitorsOpenAIIntegrationKey(rawObj client.Object) []string {
 		return nil
 	}
 	return obj.Spec.Properties.Key.Index()
+}
+
+// indexEngagementfabricAccountsChannelCredentials an index function for engagementfabric_v20180901.AccountsChannel .spec.credentials
+func indexEngagementfabricAccountsChannelCredentials(rawObj client.Object) []string {
+	obj, ok := rawObj.(*engagementfabric_v20180901.AccountsChannel)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Credentials == nil {
+		return nil
+	}
+	return obj.Spec.Credentials.Index()
 }
 
 // indexEventgridNamespacesTopicsEventSubscriptionPushAzureActiveDirectoryApplicationIdOrUriFromConfig an index function for eventgrid_v20250215.NamespacesTopicsEventSubscription .spec.deliveryConfiguration.push.destination.webHook.azureActiveDirectoryApplicationIdOrUriFromConfig
@@ -31492,6 +31746,33 @@ func indexVirtualmachineimagesImageTemplateWorkloadScriptUriFromSecret(rawObj cl
 		return nil
 	}
 	return obj.Spec.Optimize.Workload.ScriptUriFromSecret.Index()
+}
+
+// indexVmwarecloudsimpleVirtualMachineCustomizationPassword an index function for vmwarecloudsimple_v20190401.VirtualMachine .spec.customization.password
+func indexVmwarecloudsimpleVirtualMachineCustomizationPassword(rawObj client.Object) []string {
+	obj, ok := rawObj.(*vmwarecloudsimple_v20190401.VirtualMachine)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Customization == nil {
+		return nil
+	}
+	if obj.Spec.Customization.Password == nil {
+		return nil
+	}
+	return obj.Spec.Customization.Password.Index()
+}
+
+// indexVmwarecloudsimpleVirtualMachinePassword an index function for vmwarecloudsimple_v20190401.VirtualMachine .spec.password
+func indexVmwarecloudsimpleVirtualMachinePassword(rawObj client.Object) []string {
+	obj, ok := rawObj.(*vmwarecloudsimple_v20190401.VirtualMachine)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Password == nil {
+		return nil
+	}
+	return obj.Spec.Password.Index()
 }
 
 // indexWebApiConnectionCustomParameterValues an index function for web_v20160601.ApiConnection .spec.properties.customParameterValues

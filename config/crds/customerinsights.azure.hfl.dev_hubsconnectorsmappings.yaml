@@ -1,0 +1,559 @@
+---
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  annotations:
+    controller-gen.kubebuilder.io/version: v0.19.0
+  name: hubsconnectorsmappings.customerinsights.azure.hfl.dev
+spec:
+  group: customerinsights.azure.hfl.dev
+  names:
+    categories:
+    - azure
+    - customerinsights
+    kind: HubsConnectorsMapping
+    listKind: HubsConnectorsMappingList
+    plural: hubsconnectorsmappings
+    singular: hubsconnectorsmapping
+  scope: Namespaced
+  versions:
+  - additionalPrinterColumns:
+    - jsonPath: .status.conditions[?(@.type=='Ready')].status
+      name: Ready
+      type: string
+    - jsonPath: .status.conditions[?(@.type=='Ready')].severity
+      name: Severity
+      type: string
+    - jsonPath: .status.conditions[?(@.type=='Ready')].reason
+      name: Reason
+      type: string
+    - jsonPath: .status.conditions[?(@.type=='Ready')].message
+      name: Message
+      type: string
+    name: v20170426
+    schema:
+      openAPIV3Schema:
+        description: |-
+          Generator information:
+          - Generated from: /customer-insights/resource-manager/Microsoft.CustomerInsights/CustomerInsights/stable/2017-04-26/customer-insights.json
+          - ARM URI: /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.CustomerInsights/hubs/{hubName}/connectors/{connectorName}/mappings/{mappingName}
+        properties:
+          apiVersion:
+            description: |-
+              APIVersion defines the versioned schema of this representation of an object.
+              Servers should convert recognized schemas to the latest internal value, and
+              may reject unrecognized values.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
+            type: string
+          kind:
+            description: |-
+              Kind is a string value representing the REST resource this object represents.
+              Servers may infer this from the endpoint the client submits requests to.
+              Cannot be updated.
+              In CamelCase.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
+            type: string
+          metadata:
+            type: object
+          spec:
+            properties:
+              azureName:
+                description: |-
+                  AzureName: The name of the resource in Azure. This is often the same as the name of the resource in Kubernetes but it
+                  doesn't have to be.
+                maxLength: 128
+                minLength: 1
+                pattern: ^[a-zA-Z][a-zA-Z0-9_]+$
+                type: string
+              connectorType:
+                description: 'ConnectorType: Type of connector.'
+                enum:
+                - AzureBlob
+                - CRM
+                - ExchangeOnline
+                - None
+                - Outbound
+                - Salesforce
+                type: string
+              description:
+                description: 'Description: The description of the connector mapping.'
+                type: string
+              displayName:
+                description: 'DisplayName: Display name for the connector mapping.'
+                type: string
+              entityType:
+                description: 'EntityType: Defines which entity type the file should
+                  map to.'
+                enum:
+                - Interaction
+                - None
+                - Profile
+                - Relationship
+                type: string
+              entityTypeName:
+                description: 'EntityTypeName: The mapping entity name.'
+                type: string
+              mappingProperties:
+                description: 'MappingProperties: The properties of the mapping.'
+                properties:
+                  availability:
+                    description: 'Availability: The availability of mapping property.'
+                    properties:
+                      frequency:
+                        description: 'Frequency: The frequency to update.'
+                        enum:
+                        - Day
+                        - Hour
+                        - Minute
+                        - Month
+                        - Week
+                        type: string
+                      interval:
+                        description: 'Interval: The interval of the given frequency
+                          to use.'
+                        type: integer
+                    required:
+                    - interval
+                    type: object
+                  completeOperation:
+                    description: 'CompleteOperation: The operation after import is
+                      done.'
+                    properties:
+                      completionOperationType:
+                        description: 'CompletionOperationType: The type of completion
+                          operation.'
+                        enum:
+                        - DeleteFile
+                        - DoNothing
+                        - MoveFile
+                        type: string
+                      destinationFolder:
+                        description: 'DestinationFolder: The destination folder where
+                          files will be moved to once the import is done.'
+                        type: string
+                    type: object
+                  errorManagement:
+                    description: 'ErrorManagement: The error management setting for
+                      the mapping.'
+                    properties:
+                      errorLimit:
+                        description: 'ErrorLimit: The error limit allowed while importing
+                          data.'
+                        type: integer
+                      errorManagementType:
+                        description: 'ErrorManagementType: The type of error management
+                          to use for the mapping.'
+                        enum:
+                        - RejectAndContinue
+                        - RejectUntilLimit
+                        - StopImport
+                        type: string
+                    required:
+                    - errorManagementType
+                    type: object
+                  fileFilter:
+                    description: 'FileFilter: The file filter for the mapping.'
+                    type: string
+                  folderPath:
+                    description: 'FolderPath: The folder path for the mapping.'
+                    type: string
+                  format:
+                    description: 'Format: The format of mapping property.'
+                    properties:
+                      acceptLanguage:
+                        description: 'AcceptLanguage: The oData language.'
+                        type: string
+                      arraySeparator:
+                        description: 'ArraySeparator: Character separating array elements.'
+                        type: string
+                      columnDelimiter:
+                        description: 'ColumnDelimiter: The character that signifies
+                          a break between columns.'
+                        type: string
+                      formatType:
+                        description: 'FormatType: The type mapping format.'
+                        enum:
+                        - TextFormat
+                        type: string
+                      quoteCharacter:
+                        description: 'QuoteCharacter: Quote character, used to indicate
+                          enquoted fields.'
+                        type: string
+                      quoteEscapeCharacter:
+                        description: 'QuoteEscapeCharacter: Escape character for quotes,
+                          can be the same as the quoteCharacter.'
+                        type: string
+                    required:
+                    - formatType
+                    type: object
+                  hasHeader:
+                    description: 'HasHeader: If the file contains a header or not.'
+                    type: boolean
+                  structure:
+                    description: 'Structure: Ingestion mapping information at property
+                      level.'
+                    items:
+                      description: Connector mapping property structure.
+                      properties:
+                        columnName:
+                          description: 'ColumnName: The column name of the import
+                            file.'
+                          type: string
+                        customFormatSpecifier:
+                          description: 'CustomFormatSpecifier: Custom format specifier
+                            for input parsing.'
+                          type: string
+                        isEncrypted:
+                          description: 'IsEncrypted: Indicates if the column is encrypted.'
+                          type: boolean
+                        propertyName:
+                          description: 'PropertyName: The property name of the mapping
+                            entity.'
+                          type: string
+                      required:
+                      - columnName
+                      - propertyName
+                      type: object
+                    type: array
+                required:
+                - availability
+                - completeOperation
+                - errorManagement
+                - format
+                - structure
+                type: object
+              operatorSpec:
+                description: |-
+                  OperatorSpec: The specification for configuring operator behavior. This field is interpreted by the operator and not
+                  passed directly to Azure
+                properties:
+                  configMapExpressions:
+                    description: 'ConfigMapExpressions: configures where to place
+                      operator written dynamic ConfigMaps (created with CEL expressions).'
+                    items:
+                      description: |-
+                        DestinationExpression is a CEL expression and a destination to store the result in. The destination may
+                        be a secret or a configmap. The value of the expression is stored at the specified location in
+                        the destination.
+                      properties:
+                        annotations:
+                          additionalProperties:
+                            type: string
+                          description: Annotations is an optional set of annotations
+                            to apply to the destination resource.
+                          type: object
+                        key:
+                          description: |-
+                            Key is the key in the ConfigMap or Secret being written to. If the CEL expression in Value returns a string
+                            this is required to identify what key to write to. If the CEL expression in Value returns a map[string]string
+                            Key must not be set, instead the keys written will be determined dynamically based on the keys of the resulting
+                            map[string]string.
+                          type: string
+                        labels:
+                          additionalProperties:
+                            type: string
+                          description: Labels is an optional set of labels to apply
+                            to the destination resource.
+                          type: object
+                        name:
+                          description: |-
+                            Name is the name of the Kubernetes configmap or secret to write to.
+                            The configmap or secret will be created in the same namespace as the resource.
+                          type: string
+                        value:
+                          description: |-
+                            Value is a CEL expression. The CEL expression may return a string or a map[string]string. For more information
+                            on CEL in ASO see https://azure.github.io/azure-service-operator/guide/expressions/
+                          type: string
+                      required:
+                      - name
+                      - value
+                      type: object
+                    type: array
+                  secretExpressions:
+                    description: 'SecretExpressions: configures where to place operator
+                      written dynamic secrets (created with CEL expressions).'
+                    items:
+                      description: |-
+                        DestinationExpression is a CEL expression and a destination to store the result in. The destination may
+                        be a secret or a configmap. The value of the expression is stored at the specified location in
+                        the destination.
+                      properties:
+                        annotations:
+                          additionalProperties:
+                            type: string
+                          description: Annotations is an optional set of annotations
+                            to apply to the destination resource.
+                          type: object
+                        key:
+                          description: |-
+                            Key is the key in the ConfigMap or Secret being written to. If the CEL expression in Value returns a string
+                            this is required to identify what key to write to. If the CEL expression in Value returns a map[string]string
+                            Key must not be set, instead the keys written will be determined dynamically based on the keys of the resulting
+                            map[string]string.
+                          type: string
+                        labels:
+                          additionalProperties:
+                            type: string
+                          description: Labels is an optional set of labels to apply
+                            to the destination resource.
+                          type: object
+                        name:
+                          description: |-
+                            Name is the name of the Kubernetes configmap or secret to write to.
+                            The configmap or secret will be created in the same namespace as the resource.
+                          type: string
+                        value:
+                          description: |-
+                            Value is a CEL expression. The CEL expression may return a string or a map[string]string. For more information
+                            on CEL in ASO see https://azure.github.io/azure-service-operator/guide/expressions/
+                          type: string
+                      required:
+                      - name
+                      - value
+                      type: object
+                    type: array
+                type: object
+              owner:
+                description: |-
+                  Owner: The owner of the resource. The owner controls where the resource goes when it is deployed. The owner also
+                  controls the resources lifecycle. When the owner is deleted the resource will also be deleted. Owner is expected to be a
+                  reference to a customerinsights.azure.hfl.dev/HubsConnector resource
+                properties:
+                  armId:
+                    pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                    type: string
+                  name:
+                    description: This is the name of the Kubernetes resource to reference.
+                    type: string
+                type: object
+                x-kubernetes-validations:
+                - message: set exactly one of name and armId
+                  rule: has(self.name) != has(self.armId)
+            required:
+            - entityType
+            - entityTypeName
+            - mappingProperties
+            - owner
+            type: object
+          status:
+            properties:
+              conditions:
+                description: 'Conditions: The observed state of the resource'
+                items:
+                  description: Condition defines an extension to status (an observation)
+                    of a resource
+                  properties:
+                    lastTransitionTime:
+                      description: LastTransitionTime is the last time the condition
+                        transitioned from one status to another.
+                      format: date-time
+                      type: string
+                    message:
+                      description: Message is a human readable message indicating
+                        details about the transition. This field may be empty.
+                      type: string
+                    observedGeneration:
+                      description: |-
+                        ObservedGeneration is the .metadata.generation that the condition was set based upon. For instance, if
+                        .metadata.generation is currently 12, but the .status.condition[x].observedGeneration is 9, the condition is out of date
+                        with respect to the current state of the instance.
+                      format: int64
+                      type: integer
+                    reason:
+                      description: |-
+                        Reason for the condition's last transition.
+                        Reasons are upper CamelCase (PascalCase) with no spaces. A reason is always provided, this field will not be empty.
+                      type: string
+                    severity:
+                      description: |-
+                        Severity with which to treat failures of this type of condition.
+                        For conditions which have positive polarity (Status == True is their normal/healthy state), this will be omitted when Status == True
+                        For conditions which have negative polarity (Status == False is their normal/healthy state), this will be omitted when Status == False.
+                        This is omitted in all cases when Status == Unknown
+                      type: string
+                    status:
+                      description: Status of the condition, one of True, False, or
+                        Unknown.
+                      type: string
+                    type:
+                      description: Type of condition.
+                      type: string
+                  required:
+                  - lastTransitionTime
+                  - reason
+                  - status
+                  - type
+                  type: object
+                type: array
+              connectorMappingName:
+                description: 'ConnectorMappingName: The connector mapping name'
+                type: string
+              connectorName:
+                description: 'ConnectorName: The connector name.'
+                type: string
+              connectorType:
+                description: 'ConnectorType: Type of connector.'
+                type: string
+              created:
+                description: 'Created: The created time.'
+                type: string
+              dataFormatId:
+                description: 'DataFormatId: The DataFormat ID.'
+                type: string
+              description:
+                description: 'Description: The description of the connector mapping.'
+                type: string
+              displayName:
+                description: 'DisplayName: Display name for the connector mapping.'
+                type: string
+              entityType:
+                description: 'EntityType: Defines which entity type the file should
+                  map to.'
+                type: string
+              entityTypeName:
+                description: 'EntityTypeName: The mapping entity name.'
+                type: string
+              id:
+                description: 'Id: Resource ID.'
+                type: string
+              lastModified:
+                description: 'LastModified: The last modified time.'
+                type: string
+              mappingProperties:
+                description: 'MappingProperties: The properties of the mapping.'
+                properties:
+                  availability:
+                    description: 'Availability: The availability of mapping property.'
+                    properties:
+                      frequency:
+                        description: 'Frequency: The frequency to update.'
+                        type: string
+                      interval:
+                        description: 'Interval: The interval of the given frequency
+                          to use.'
+                        type: integer
+                    type: object
+                  completeOperation:
+                    description: 'CompleteOperation: The operation after import is
+                      done.'
+                    properties:
+                      completionOperationType:
+                        description: 'CompletionOperationType: The type of completion
+                          operation.'
+                        type: string
+                      destinationFolder:
+                        description: 'DestinationFolder: The destination folder where
+                          files will be moved to once the import is done.'
+                        type: string
+                    type: object
+                  errorManagement:
+                    description: 'ErrorManagement: The error management setting for
+                      the mapping.'
+                    properties:
+                      errorLimit:
+                        description: 'ErrorLimit: The error limit allowed while importing
+                          data.'
+                        type: integer
+                      errorManagementType:
+                        description: 'ErrorManagementType: The type of error management
+                          to use for the mapping.'
+                        type: string
+                    type: object
+                  fileFilter:
+                    description: 'FileFilter: The file filter for the mapping.'
+                    type: string
+                  folderPath:
+                    description: 'FolderPath: The folder path for the mapping.'
+                    type: string
+                  format:
+                    description: 'Format: The format of mapping property.'
+                    properties:
+                      acceptLanguage:
+                        description: 'AcceptLanguage: The oData language.'
+                        type: string
+                      arraySeparator:
+                        description: 'ArraySeparator: Character separating array elements.'
+                        type: string
+                      columnDelimiter:
+                        description: 'ColumnDelimiter: The character that signifies
+                          a break between columns.'
+                        type: string
+                      formatType:
+                        description: 'FormatType: The type mapping format.'
+                        type: string
+                      quoteCharacter:
+                        description: 'QuoteCharacter: Quote character, used to indicate
+                          enquoted fields.'
+                        type: string
+                      quoteEscapeCharacter:
+                        description: 'QuoteEscapeCharacter: Escape character for quotes,
+                          can be the same as the quoteCharacter.'
+                        type: string
+                    type: object
+                  hasHeader:
+                    description: 'HasHeader: If the file contains a header or not.'
+                    type: boolean
+                  structure:
+                    description: 'Structure: Ingestion mapping information at property
+                      level.'
+                    items:
+                      description: Connector mapping property structure.
+                      properties:
+                        columnName:
+                          description: 'ColumnName: The column name of the import
+                            file.'
+                          type: string
+                        customFormatSpecifier:
+                          description: 'CustomFormatSpecifier: Custom format specifier
+                            for input parsing.'
+                          type: string
+                        isEncrypted:
+                          description: 'IsEncrypted: Indicates if the column is encrypted.'
+                          type: boolean
+                        propertyName:
+                          description: 'PropertyName: The property name of the mapping
+                            entity.'
+                          type: string
+                      type: object
+                    type: array
+                type: object
+              name:
+                description: 'Name: Resource name.'
+                type: string
+              nextRunTime:
+                description: 'NextRunTime: The next run time based on customer''s
+                  settings.'
+                type: string
+              runId:
+                description: 'RunId: The RunId.'
+                type: string
+              state:
+                description: 'State: State of connector mapping.'
+                type: string
+              tenantId:
+                description: 'TenantId: The hub name.'
+                type: string
+              type:
+                description: 'Type: Resource type.'
+                type: string
+            type: object
+        type: object
+        x-kubernetes-validations:
+        - fieldPath: .spec.owner
+          message: spec.owner cannot be changed or removed; delete the object and
+            create it again
+          reason: FieldValueForbidden
+          rule: '!has(oldSelf.spec) || !has(oldSelf.spec.owner) || (has(self.spec)
+            && has(self.spec.owner) && self.spec.owner == oldSelf.spec.owner)'
+        - fieldPath: .spec.azureName
+          message: spec.azureName cannot be changed or removed once set; delete the
+            object and create it again
+          reason: FieldValueForbidden
+          rule: '!has(oldSelf.spec) || !has(oldSelf.spec.azureName) || size(oldSelf.spec.azureName)
+            == 0 || (has(self.spec) && has(self.spec.azureName) && self.spec.azureName
+            == oldSelf.spec.azureName)'
+    served: true
+    storage: true
+    subresources:
+      status: {}

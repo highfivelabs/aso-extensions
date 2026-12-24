@@ -746,19 +746,19 @@ Microsoft.CostManagement,Microsoft.CostManagement/markupRules,6,,0,costmanagemen
 Microsoft.CostManagement,Microsoft.CostManagement/scheduledActions,20,,0,costmanagement.azure.hfl.dev/ScheduledAction,20,0,false,spec_api=2026-06-01; ours_api=2026-06-01,20,0,20,0
 Microsoft.CostManagement,Microsoft.CostManagement/settings,2,,0,costmanagement.azure.hfl.dev/Setting,2,0,false,spec_api=2026-06-01; ours_api=2026-06-01,2,0,2,0
 Microsoft.CostManagement,Microsoft.CostManagement/views,34,,0,costmanagement.azure.hfl.dev/View,34,0,false,spec_api=2026-06-01; ours_api=2026-06-01,34,0,34,0
-Microsoft.CustomerInsights,Microsoft.CustomerInsights/hubs,6,,0,,0,6,false,spec_api=2017-04-26,6,0,0,6
-Microsoft.CustomerInsights,Microsoft.CustomerInsights/hubs/authorizationPolicies,3,,0,,0,3,false,spec_api=2017-04-26,3,0,0,3
-Microsoft.CustomerInsights,Microsoft.CustomerInsights/hubs/connectors,6,,0,,0,6,false,spec_api=2017-04-26,6,0,0,6
-Microsoft.CustomerInsights,Microsoft.CustomerInsights/hubs/connectors/mappings,24,,0,,0,24,false,spec_api=2017-04-26,24,0,0,24
-Microsoft.CustomerInsights,Microsoft.CustomerInsights/hubs/interactions,40,,0,,0,40,false,spec_api=2017-04-26,40,0,0,40
-Microsoft.CustomerInsights,Microsoft.CustomerInsights/hubs/kpi,18,,0,,0,18,false,spec_api=2017-04-26,18,0,0,18
-Microsoft.CustomerInsights,Microsoft.CustomerInsights/hubs/links,13,,0,,0,13,false,spec_api=2017-04-26,13,0,0,13
-Microsoft.CustomerInsights,Microsoft.CustomerInsights/hubs/predictions,18,,0,,0,18,false,spec_api=2017-04-26,18,0,0,18
-Microsoft.CustomerInsights,Microsoft.CustomerInsights/hubs/profiles,33,,0,,0,33,false,spec_api=2017-04-26,17,0,0,17
-Microsoft.CustomerInsights,Microsoft.CustomerInsights/hubs/relationshipLinks,11,,0,,0,11,false,spec_api=2017-04-26,11,0,0,11
-Microsoft.CustomerInsights,Microsoft.CustomerInsights/hubs/relationships,24,,0,,0,24,false,spec_api=2017-04-26,8,0,0,8
-Microsoft.CustomerInsights,Microsoft.CustomerInsights/hubs/roleAssignments,32,,0,,0,32,false,spec_api=2017-04-26,32,0,0,32
-Microsoft.CustomerInsights,Microsoft.CustomerInsights/hubs/views,3,,0,,0,3,false,spec_api=2017-04-26,3,0,0,3
+Microsoft.CustomerInsights,Microsoft.CustomerInsights/hubs,6,,0,customerinsights.azure.hfl.dev/Hub,6,0,false,spec_api=2017-04-26; ours_api=2017-04-26,6,0,6,0
+Microsoft.CustomerInsights,Microsoft.CustomerInsights/hubs/authorizationPolicies,3,,0,customerinsights.azure.hfl.dev/HubsAuthorizationPolicy,3,0,false,spec_api=2017-04-26; ours_api=2017-04-26,3,0,3,0
+Microsoft.CustomerInsights,Microsoft.CustomerInsights/hubs/connectors,6,,0,customerinsights.azure.hfl.dev/HubsConnector,5,1,false,spec_api=2017-04-26; ours_api=2017-04-26,6,0,5,1
+Microsoft.CustomerInsights,Microsoft.CustomerInsights/hubs/connectors/mappings,24,,0,customerinsights.azure.hfl.dev/HubsConnectorsMapping,24,0,false,spec_api=2017-04-26; ours_api=2017-04-26,24,0,24,0
+Microsoft.CustomerInsights,Microsoft.CustomerInsights/hubs/interactions,40,,0,customerinsights.azure.hfl.dev/HubsInteraction,39,1,false,spec_api=2017-04-26; ours_api=2017-04-26,40,0,39,1
+Microsoft.CustomerInsights,Microsoft.CustomerInsights/hubs/kpi,18,,0,customerinsights.azure.hfl.dev/HubsKpi,18,0,false,spec_api=2017-04-26; ours_api=2017-04-26,18,0,18,0
+Microsoft.CustomerInsights,Microsoft.CustomerInsights/hubs/links,13,,0,customerinsights.azure.hfl.dev/HubsLink,13,0,false,spec_api=2017-04-26; ours_api=2017-04-26,13,0,13,0
+Microsoft.CustomerInsights,Microsoft.CustomerInsights/hubs/predictions,18,,0,customerinsights.azure.hfl.dev/HubsPrediction,18,0,false,spec_api=2017-04-26; ours_api=2017-04-26,18,0,18,0
+Microsoft.CustomerInsights,Microsoft.CustomerInsights/hubs/profiles,33,,0,customerinsights.azure.hfl.dev/HubsProfile,33,0,false,spec_api=2017-04-26; ours_api=2017-04-26,17,0,17,0
+Microsoft.CustomerInsights,Microsoft.CustomerInsights/hubs/relationshipLinks,11,,0,customerinsights.azure.hfl.dev/HubsRelationshipLink,11,0,false,spec_api=2017-04-26; ours_api=2017-04-26,11,0,11,0
+Microsoft.CustomerInsights,Microsoft.CustomerInsights/hubs/relationships,24,,0,customerinsights.azure.hfl.dev/HubsRelationship,24,0,false,spec_api=2017-04-26; ours_api=2017-04-26,8,0,8,0
+Microsoft.CustomerInsights,Microsoft.CustomerInsights/hubs/roleAssignments,32,,0,customerinsights.azure.hfl.dev/HubsRoleAssignment,32,0,false,spec_api=2017-04-26; ours_api=2017-04-26,32,0,32,0
+Microsoft.CustomerInsights,Microsoft.CustomerInsights/hubs/views,3,,0,customerinsights.azure.hfl.dev/HubsView,3,0,false,spec_api=2017-04-26; ours_api=2017-04-26,3,0,3,0
 Microsoft.CustomProviders,Microsoft.CustomProviders/associations,1,,0,customproviders.azure.hfl.dev/Association,1,0,false,spec_api=2018-09-01-preview; spec-preview-only; ours_api=2018-09-01-preview,1,0,1,0
 Microsoft.CustomProviders,Microsoft.CustomProviders/resourceProviders,10,,0,customproviders.azure.hfl.dev/ResourceProvider,10,0,false,spec_api=2018-09-01-preview; spec-preview-only; ours_api=2018-09-01-preview,10,0,10,0
 Microsoft.Dashboard,Microsoft.Dashboard/dashboards,3,,0,dashboard.azure.hfl.dev/Dashboard,2,1,false,spec_api=2025-08-01; ours_api=2025-08-01,3,0,2,1
@@ -1094,8 +1094,8 @@ Microsoft.ElasticSan,Microsoft.ElasticSan/elasticSans/privateEndpointConnections
 Microsoft.ElasticSan,Microsoft.ElasticSan/elasticSans/volumegroups,11,,0,elasticsan.azure.hfl.dev/ElasticSansVolumegroup,11,0,false,spec_api=2025-09-01; ours_api=2025-09-01,11,0,11,0
 Microsoft.ElasticSan,Microsoft.ElasticSan/elasticSans/volumegroups/snapshots,1,,0,elasticsan.azure.hfl.dev/ElasticSansVolumegroupsSnapshot,1,0,false,spec_api=2025-09-01; ours_api=2025-09-01,1,0,1,0
 Microsoft.ElasticSan,Microsoft.ElasticSan/elasticSans/volumegroups/volumes,4,,0,elasticsan.azure.hfl.dev/ElasticSansVolumegroupsVolume,4,0,false,spec_api=2025-09-01; ours_api=2025-09-01,4,0,4,0
-Microsoft.EngagementFabric,Microsoft.EngagementFabric/Accounts,4,,0,,0,4,false,spec_api=2018-09-01; spec-preview-only,4,0,0,4
-Microsoft.EngagementFabric,Microsoft.EngagementFabric/Accounts/Channels,3,,0,,0,3,false,spec_api=2018-09-01; spec-preview-only,3,0,0,3
+Microsoft.EngagementFabric,Microsoft.EngagementFabric/Accounts,4,,0,engagementfabric.azure.hfl.dev/Account,4,0,false,spec_api=2018-09-01; spec-preview-only; ours_api=2018-09-01,4,0,4,0
+Microsoft.EngagementFabric,Microsoft.EngagementFabric/Accounts/Channels,3,,0,engagementfabric.azure.hfl.dev/AccountsChannel,2,1,false,spec_api=2018-09-01; spec-preview-only; ours_api=2018-09-01,3,0,2,1
 Microsoft.EnterpriseKnowledgeGraph,Microsoft.EnterpriseKnowledgeGraph/services,6,,0,enterpriseknowledgegraph.azure.hfl.dev/Service,5,1,false,spec_api=2018-12-03; spec-preview-only; ours_api=2018-12-03,6,0,5,1
 Microsoft.EventGrid,Microsoft.EventGrid/domains,31,eventgrid.azure.com/Domain,27,,0,4,false,spec_api=2025-02-15; official_api=2025-02-15,31,27,0,4
 Microsoft.EventGrid,Microsoft.EventGrid/domains/eventSubscriptions,38,,0,,0,38,false,spec_api=2025-02-15,31,31,0,0
@@ -1263,10 +1263,10 @@ Microsoft.IntegrationSpaces,Microsoft.IntegrationSpaces/spaces/applications,7,,0
 Microsoft.IntegrationSpaces,Microsoft.IntegrationSpaces/spaces/applications/businessProcesses,12,,0,integrationspaces.azure.hfl.dev/SpacesApplicationsBusinessProcess,12,0,false,spec_api=2023-11-14-preview; spec-preview-only; ours_api=2023-11-14-preview,12,0,12,0
 Microsoft.IntegrationSpaces,Microsoft.IntegrationSpaces/spaces/applications/resources,3,,0,integrationspaces.azure.hfl.dev/SpacesApplicationsResource,3,0,false,spec_api=2023-11-14-preview; spec-preview-only; ours_api=2023-11-14-preview,3,0,3,0
 Microsoft.IntegrationSpaces,Microsoft.IntegrationSpaces/spaces/infrastructureResources,2,,0,integrationspaces.azure.hfl.dev/SpacesInfrastructureResource,2,0,false,spec_api=2023-11-14-preview; spec-preview-only; ours_api=2023-11-14-preview,2,0,2,0
-Microsoft.Intune,Microsoft.Intune/locations/androidPolicies,19,,0,,0,19,false,spec_api=2015-01-14-preview; spec-preview-only,19,0,0,19
+Microsoft.Intune,Microsoft.Intune/locations/androidPolicies,19,,0,intune.azure.hfl.dev/AndroidPolicy,19,0,false,spec_api=2015-01-14-preview; spec-preview-only; ours_api=2015-01-14-preview,19,0,19,0
 Microsoft.Intune,Microsoft.Intune/locations/androidPolicies/apps,1,,0,,0,1,false,spec_api=2015-01-14-preview; spec-preview-only,1,0,0,1
 Microsoft.Intune,Microsoft.Intune/locations/androidPolicies/groups,1,,0,,0,1,false,spec_api=2015-01-14-preview; spec-preview-only,0,0,0,0
-Microsoft.Intune,Microsoft.Intune/locations/iosPolicies,19,,0,,0,19,false,spec_api=2015-01-14-preview; spec-preview-only,19,0,0,19
+Microsoft.Intune,Microsoft.Intune/locations/iosPolicies,19,,0,intune.azure.hfl.dev/IosPolicy,19,0,false,spec_api=2015-01-14-preview; spec-preview-only; ours_api=2015-01-14-preview,19,0,19,0
 Microsoft.Intune,Microsoft.Intune/locations/iosPolicies/apps,1,,0,,0,1,false,spec_api=2015-01-14-preview; spec-preview-only,0,0,0,0
 Microsoft.Intune,Microsoft.Intune/locations/iosPolicies/groups,1,,0,,0,1,false,spec_api=2015-01-14-preview; spec-preview-only,0,0,0,0
 Microsoft.IoTCentral,Microsoft.IoTCentral/iotApps,7,,0,iotcentral.azure.hfl.dev/IotApp,7,0,false,spec_api=2021-06-01; ours_api=2021-06-01,7,0,7,0
@@ -2197,8 +2197,8 @@ Microsoft.StorageMover,Microsoft.StorageMover/storageMovers/connections,3,,0,sto
 Microsoft.StorageMover,Microsoft.StorageMover/storageMovers/endpoints,22,,0,storagemover.azure.hfl.dev/StorageMoversEndpoint,22,0,false,spec_api=2026-05-01; ours_api=2026-05-01,22,0,22,0
 Microsoft.StorageMover,Microsoft.StorageMover/storageMovers/projects,1,,0,storagemover.azure.hfl.dev/StorageMoversProject,1,0,false,spec_api=2026-05-01; ours_api=2026-05-01,1,0,1,0
 Microsoft.StorageMover,Microsoft.StorageMover/storageMovers/projects/jobDefinitions,27,,0,storagemover.azure.hfl.dev/StorageMoversProjectsJobDefinition,26,1,false,spec_api=2026-05-01; ours_api=2026-05-01,27,0,26,1
-Microsoft.StoragePool,Microsoft.StoragePool/diskPools,10,,0,,0,10,false,spec_api=2021-08-01,10,0,0,10
-Microsoft.StoragePool,Microsoft.StoragePool/diskPools/iscsiTargets,8,,0,,0,8,false,spec_api=2021-08-01,8,0,0,8
+Microsoft.StoragePool,Microsoft.StoragePool/diskPools,10,,0,storagepool.azure.hfl.dev/DiskPool,10,0,false,spec_api=2021-08-01; ours_api=2021-08-01,10,0,10,0
+Microsoft.StoragePool,Microsoft.StoragePool/diskPools/iscsiTargets,8,,0,storagepool.azure.hfl.dev/DiskPoolsIscsiTarget,8,0,false,spec_api=2021-08-01; ours_api=2021-08-01,8,0,8,0
 Microsoft.StorageSync,Microsoft.StorageSync/storageSyncServices,6,,0,storagesync.azure.hfl.dev/StorageSyncService,6,0,false,spec_api=2025-12-01; ours_api=2025-12-01,6,0,6,0
 Microsoft.StorageSync,Microsoft.StorageSync/storageSyncServices/privateEndpointConnections,4,,0,storagesync.azure.hfl.dev/StorageSyncServicesPrivateEndpointConnection,3,1,false,spec_api=2025-12-01; ours_api=2025-12-01,4,0,3,1
 Microsoft.StorageSync,Microsoft.StorageSync/storageSyncServices/registeredServers,11,,0,,0,11,false,spec_api=2025-12-01,11,0,0,11
@@ -2283,9 +2283,9 @@ Microsoft.VideoIndexer,Microsoft.VideoIndexer/accounts,14,,0,videoindexer.azure.
 Microsoft.VideoIndexer,Microsoft.VideoIndexer/accounts/privateEndpointConnections,4,,0,videoindexer.azure.hfl.dev/AccountsPrivateEndpointConnection,3,1,false,spec_api=2025-04-01; ours_api=2025-04-01,4,0,3,1
 Microsoft.VirtualMachineImages,Microsoft.VirtualMachineImages/imageTemplates,75,,0,virtualmachineimages.azure.hfl.dev/ImageTemplate,75,0,false,spec_api=2025-10-01; ours_api=2025-10-01,75,0,75,0
 Microsoft.VirtualMachineImages,Microsoft.VirtualMachineImages/imageTemplates/triggers,1,,0,virtualmachineimages.azure.hfl.dev/ImageTemplatesTrigger,1,0,false,spec_api=2025-10-01; ours_api=2025-10-01,1,0,1,0
-Microsoft.VMwareCloudSimple,Microsoft.VMwareCloudSimple/dedicatedCloudNodes,13,,0,,0,13,false,spec_api=2019-04-01,13,0,0,13
-Microsoft.VMwareCloudSimple,Microsoft.VMwareCloudSimple/dedicatedCloudServices,3,,0,,0,3,false,spec_api=2019-04-01,3,0,0,3
-Microsoft.VMwareCloudSimple,Microsoft.VMwareCloudSimple/virtualMachines,35,,0,,0,35,false,spec_api=2019-04-01,35,0,0,35
+Microsoft.VMwareCloudSimple,Microsoft.VMwareCloudSimple/dedicatedCloudNodes,13,,0,vmwarecloudsimple.azure.hfl.dev/DedicatedCloudNode,13,0,false,spec_api=2019-04-01; ours_api=2019-04-01,13,0,13,0
+Microsoft.VMwareCloudSimple,Microsoft.VMwareCloudSimple/dedicatedCloudServices,3,,0,vmwarecloudsimple.azure.hfl.dev/DedicatedCloudService,3,0,false,spec_api=2019-04-01; ours_api=2019-04-01,3,0,3,0
+Microsoft.VMwareCloudSimple,Microsoft.VMwareCloudSimple/virtualMachines,35,,0,vmwarecloudsimple.azure.hfl.dev/VirtualMachine,33,2,false,spec_api=2019-04-01; ours_api=2019-04-01,35,0,33,2
 Microsoft.Web,Microsoft.Web/aigateways,3,,0,web.azure.hfl.dev/AiGateway,2,1,false,spec_api=2026-07-15; ours_api=2026-07-15,3,0,2,1
 Microsoft.Web,Microsoft.Web/certificates,11,,0,web.azure.hfl.dev/Certificate,11,0,false,spec_api=2026-07-15; ours_api=2026-07-15,11,0,11,0
 Microsoft.Web,Microsoft.Web/connectionGateways,13,,0,web.azure.hfl.dev/ConnectionGateway,13,0,false,spec_api=2016-06-01; ours_api=2016-06-01,13,0,13,0
@@ -2370,7 +2370,7 @@ Microsoft.Web,Microsoft.Web/staticSites/userProvidedFunctionApps,3,,0,web.azure.
 Microsoft.WeightsAndBiases,Microsoft.WeightsAndBiases/instances,23,,0,weightsandbiases.azure.hfl.dev/Instance,23,0,false,spec_api=2024-09-18; ours_api=2024-09-18,23,0,23,0
 Microsoft.Widget,Microsoft.Widget/employees,5,,0,,0,5,false,spec_api=2021-11-01,5,0,0,5
 Microsoft.WindowsESU,Microsoft.WindowsESU/multipleActivationKeys,7,,0,,0,7,false,spec_api=2019-09-16-preview; spec-preview-only,7,0,0,7
-Microsoft.WindowsIoT,Microsoft.WindowsIoT/deviceServices,7,,0,,0,7,false,spec_api=2019-06-01,7,0,0,7
+Microsoft.WindowsIoT,Microsoft.WindowsIoT/deviceServices,7,,0,windowsiot.azure.hfl.dev/DeviceService,7,0,false,spec_api=2019-06-01; ours_api=2019-06-01,7,0,7,0
 Microsoft.Workloads,Microsoft.Workloads/connectors,6,,0,workloads.azure.hfl.dev/Connector,6,0,false,spec_api=2023-10-01-preview; spec-preview-only; ours_api=2023-10-01-preview,6,0,6,0
 Microsoft.Workloads,Microsoft.Workloads/connectors/acssBackups,131,,0,workloads.azure.hfl.dev/ConnectorsAcssBackup,131,0,false,spec_api=2023-10-01-preview; spec-preview-only; ours_api=2023-10-01-preview,74,0,74,0
 Microsoft.Workloads,Microsoft.Workloads/monitors,10,,0,workloads.azure.hfl.dev/Monitor,10,0,false,spec_api=2023-04-01; ours_api=2023-04-01,10,0,10,0

@@ -476,6 +476,19 @@ resources:
 - costmanagement.azure.hfl.dev_scheduledactions.yaml
 - costmanagement.azure.hfl.dev_settings.yaml
 - costmanagement.azure.hfl.dev_views.yaml
+- customerinsights.azure.hfl.dev_hubs.yaml
+- customerinsights.azure.hfl.dev_hubsauthorizationpolicies.yaml
+- customerinsights.azure.hfl.dev_hubsconnectors.yaml
+- customerinsights.azure.hfl.dev_hubsconnectorsmappings.yaml
+- customerinsights.azure.hfl.dev_hubsinteractions.yaml
+- customerinsights.azure.hfl.dev_hubskpis.yaml
+- customerinsights.azure.hfl.dev_hubslinks.yaml
+- customerinsights.azure.hfl.dev_hubspredictions.yaml
+- customerinsights.azure.hfl.dev_hubsprofiles.yaml
+- customerinsights.azure.hfl.dev_hubsrelationshiplinks.yaml
+- customerinsights.azure.hfl.dev_hubsrelationships.yaml
+- customerinsights.azure.hfl.dev_hubsroleassignments.yaml
+- customerinsights.azure.hfl.dev_hubsviews.yaml
 - customproviders.azure.hfl.dev_associations.yaml
 - customproviders.azure.hfl.dev_resourceproviders.yaml
 - dashboard.azure.hfl.dev_dashboards.yaml
@@ -794,6 +807,8 @@ resources:
 - elasticsan.azure.hfl.dev_elasticsansvolumegroups.yaml
 - elasticsan.azure.hfl.dev_elasticsansvolumegroupssnapshots.yaml
 - elasticsan.azure.hfl.dev_elasticsansvolumegroupsvolumes.yaml
+- engagementfabric.azure.hfl.dev_accounts.yaml
+- engagementfabric.azure.hfl.dev_accountschannels.yaml
 - enterpriseknowledgegraph.azure.hfl.dev_services.yaml
 - entra.azure.hfl.dev_directoryroleassignments.yaml
 - eventgrid.azure.hfl.dev_domainsprivateendpointconnections.yaml
@@ -918,6 +933,8 @@ resources:
 - integrationspaces.azure.hfl.dev_spacesapplicationsbusinessprocesses.yaml
 - integrationspaces.azure.hfl.dev_spacesapplicationsresources.yaml
 - integrationspaces.azure.hfl.dev_spacesinfrastructureresources.yaml
+- intune.azure.hfl.dev_androidpolicies.yaml
+- intune.azure.hfl.dev_iospolicies.yaml
 - iotcentral.azure.hfl.dev_iotapps.yaml
 - iotfirmwaredefense.azure.hfl.dev_workspaces.yaml
 - iotfirmwaredefense.azure.hfl.dev_workspacesfirmwares.yaml
@@ -1643,6 +1660,8 @@ resources:
 - storagemover.azure.hfl.dev_storagemoversendpoints.yaml
 - storagemover.azure.hfl.dev_storagemoversprojects.yaml
 - storagemover.azure.hfl.dev_storagemoversprojectsjobdefinitions.yaml
+- storagepool.azure.hfl.dev_diskpools.yaml
+- storagepool.azure.hfl.dev_diskpoolsiscsitargets.yaml
 - storagesync.azure.hfl.dev_storagesyncservices.yaml
 - storagesync.azure.hfl.dev_storagesyncservicesprivateendpointconnections.yaml
 - storagesync.azure.hfl.dev_storagesyncservicessyncgroups.yaml
@@ -1688,6 +1707,9 @@ resources:
 - videoindexer.azure.hfl.dev_accountsprivateendpointconnections.yaml
 - virtualmachineimages.azure.hfl.dev_imagetemplates.yaml
 - virtualmachineimages.azure.hfl.dev_imagetemplatestriggers.yaml
+- vmwarecloudsimple.azure.hfl.dev_dedicatedcloudnodes.yaml
+- vmwarecloudsimple.azure.hfl.dev_dedicatedcloudservices.yaml
+- vmwarecloudsimple.azure.hfl.dev_virtualmachines.yaml
 - web.azure.hfl.dev_aigateways.yaml
 - web.azure.hfl.dev_apiconnections.yaml
 - web.azure.hfl.dev_certificates.yaml
@@ -1753,6 +1775,7 @@ resources:
 - web.azure.hfl.dev_staticsitesprivateendpointconnections.yaml
 - web.azure.hfl.dev_staticsitesuserprovidedfunctionapps.yaml
 - weightsandbiases.azure.hfl.dev_instances.yaml
+- windowsiot.azure.hfl.dev_deviceservices.yaml
 - workloads.azure.hfl.dev_connectors.yaml
 - workloads.azure.hfl.dev_connectorsacssbackups.yaml
 - workloads.azure.hfl.dev_monitors.yaml

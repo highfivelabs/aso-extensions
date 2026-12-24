@@ -68,6 +68,7 @@ rules:
   - containerservice.azure.hfl.dev
   - containerstorage.azure.hfl.dev
   - costmanagement.azure.hfl.dev
+  - customerinsights.azure.hfl.dev
   - customproviders.azure.hfl.dev
   - dashboard.azure.hfl.dev
   - databasefleetmanager.azure.hfl.dev
@@ -108,6 +109,7 @@ rules:
   - education.azure.hfl.dev
   - elastic.azure.hfl.dev
   - elasticsan.azure.hfl.dev
+  - engagementfabric.azure.hfl.dev
   - enterpriseknowledgegraph.azure.hfl.dev
   - eventgrid.azure.hfl.dev
   - eventhub.azure.hfl.dev
@@ -136,6 +138,7 @@ rules:
   - informatica.azure.hfl.dev
   - insights.azure.hfl.dev
   - integrationspaces.azure.hfl.dev
+  - intune.azure.hfl.dev
   - iotcentral.azure.hfl.dev
   - iotfirmwaredefense.azure.hfl.dev
   - iotoperations.azure.hfl.dev
@@ -231,6 +234,7 @@ rules:
   - storagecache.azure.hfl.dev
   - storagediscovery.azure.hfl.dev
   - storagemover.azure.hfl.dev
+  - storagepool.azure.hfl.dev
   - storagesync.azure.hfl.dev
   - streamanalytics.azure.hfl.dev
   - subscription.azure.hfl.dev
@@ -239,8 +243,10 @@ rules:
   - verifiedid.azure.hfl.dev
   - videoindexer.azure.hfl.dev
   - virtualmachineimages.azure.hfl.dev
+  - vmwarecloudsimple.azure.hfl.dev
   - web.azure.hfl.dev
   - weightsandbiases.azure.hfl.dev
+  - windowsiot.azure.hfl.dev
   - workloads.azure.hfl.dev
   resources: ["*"]
   verbs: ["get", "list", "watch", "create", "update", "patch", "delete"]
@@ -307,6 +313,7 @@ rules:
   - containerservice.azure.hfl.dev
   - containerstorage.azure.hfl.dev
   - costmanagement.azure.hfl.dev
+  - customerinsights.azure.hfl.dev
   - customproviders.azure.hfl.dev
   - dashboard.azure.hfl.dev
   - databasefleetmanager.azure.hfl.dev
@@ -347,6 +354,7 @@ rules:
   - education.azure.hfl.dev
   - elastic.azure.hfl.dev
   - elasticsan.azure.hfl.dev
+  - engagementfabric.azure.hfl.dev
   - enterpriseknowledgegraph.azure.hfl.dev
   - eventgrid.azure.hfl.dev
   - eventhub.azure.hfl.dev
@@ -375,6 +383,7 @@ rules:
   - informatica.azure.hfl.dev
   - insights.azure.hfl.dev
   - integrationspaces.azure.hfl.dev
+  - intune.azure.hfl.dev
   - iotcentral.azure.hfl.dev
   - iotfirmwaredefense.azure.hfl.dev
   - iotoperations.azure.hfl.dev
@@ -470,6 +479,7 @@ rules:
   - storagecache.azure.hfl.dev
   - storagediscovery.azure.hfl.dev
   - storagemover.azure.hfl.dev
+  - storagepool.azure.hfl.dev
   - storagesync.azure.hfl.dev
   - streamanalytics.azure.hfl.dev
   - subscription.azure.hfl.dev
@@ -478,8 +488,10 @@ rules:
   - verifiedid.azure.hfl.dev
   - videoindexer.azure.hfl.dev
   - virtualmachineimages.azure.hfl.dev
+  - vmwarecloudsimple.azure.hfl.dev
   - web.azure.hfl.dev
   - weightsandbiases.azure.hfl.dev
+  - windowsiot.azure.hfl.dev
   - workloads.azure.hfl.dev
   resources: ["*/status", "*/finalizers"]
   verbs: ["get", "update", "patch"]

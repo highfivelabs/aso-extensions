@@ -1,0 +1,685 @@
+---
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  annotations:
+    controller-gen.kubebuilder.io/version: v0.19.0
+  name: virtualmachines.vmwarecloudsimple.azure.hfl.dev
+spec:
+  group: vmwarecloudsimple.azure.hfl.dev
+  names:
+    categories:
+    - azure
+    - vmwarecloudsimple
+    kind: VirtualMachine
+    listKind: VirtualMachineList
+    plural: virtualmachines
+    singular: virtualmachine
+  scope: Namespaced
+  versions:
+  - additionalPrinterColumns:
+    - jsonPath: .status.conditions[?(@.type=='Ready')].status
+      name: Ready
+      type: string
+    - jsonPath: .status.conditions[?(@.type=='Ready')].severity
+      name: Severity
+      type: string
+    - jsonPath: .status.conditions[?(@.type=='Ready')].reason
+      name: Reason
+      type: string
+    - jsonPath: .status.conditions[?(@.type=='Ready')].message
+      name: Message
+      type: string
+    name: v20190401
+    schema:
+      openAPIV3Schema:
+        description: |-
+          Generator information:
+          - Generated from: /vmwarecloudsimple/resource-manager/Microsoft.VMwareCloudSimple/VmwareCloudSimple/stable/2019-04-01/vmwarecloudsimple.json
+          - ARM URI: /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.VMwareCloudSimple/virtualMachines/{virtualMachineName}
+        properties:
+          apiVersion:
+            description: |-
+              APIVersion defines the versioned schema of this representation of an object.
+              Servers should convert recognized schemas to the latest internal value, and
+              may reject unrecognized values.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
+            type: string
+          kind:
+            description: |-
+              Kind is a string value representing the REST resource this object represents.
+              Servers may infer this from the endpoint the client submits requests to.
+              Cannot be updated.
+              In CamelCase.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
+            type: string
+          metadata:
+            type: object
+          spec:
+            properties:
+              amountOfRam:
+                description: 'AmountOfRam: The amount of memory'
+                type: integer
+              azureName:
+                description: |-
+                  AzureName: The name of the resource in Azure. This is often the same as the name of the resource in Kubernetes but it
+                  doesn't have to be.
+                pattern: ^[a-zA-Z0-9]([-_.a-zA-Z0-9]*[a-zA-Z0-9])?$
+                type: string
+              customization:
+                description: 'Customization: Virtual machine properties'
+                properties:
+                  dnsServers:
+                    description: 'DnsServers: List of dns servers to use'
+                    items:
+                      pattern: ^(([0-9]|[1-9][0-9]|1[0-9]{2}|2[0-4][0-9]|25[0-5])[.]){3}([0-9]|[1-9][0-9]|1[0-9]{2}|2[0-4][0-9]|25[0-5])$
+                      type: string
+                    type: array
+                  hostName:
+                    description: 'HostName: Virtual Machine hostname'
+                    type: string
+                  password:
+                    description: 'Password: Password for login'
+                    properties:
+                      key:
+                        description: Key is the key in the Kubernetes secret being
+                          referenced
+                        type: string
+                      name:
+                        description: |-
+                          Name is the name of the Kubernetes secret being referenced.
+                          The secret must be in the same namespace as the resource
+                        type: string
+                    required:
+                    - key
+                    - name
+                    type: object
+                  policyId:
+                    description: 'PolicyId: id of customization policy'
+                    type: string
+                  username:
+                    description: 'Username: Username for login'
+                    type: string
+                type: object
+              disks:
+                description: 'Disks: The list of Virtual Disks'
+                items:
+                  description: Virtual disk model
+                  properties:
+                    controllerId:
+                      description: 'ControllerId: Disk''s Controller id'
+                      type: string
+                    independenceMode:
+                      description: 'IndependenceMode: Disk''s independence mode type'
+                      enum:
+                      - independent_nonpersistent
+                      - independent_persistent
+                      - persistent
+                      type: string
+                    totalSize:
+                      description: 'TotalSize: Disk''s total size'
+                      type: integer
+                    virtualDiskId:
+                      description: 'VirtualDiskId: Disk''s id'
+                      type: string
+                  required:
+                  - controllerId
+                  - independenceMode
+                  - totalSize
+                  type: object
+                type: array
+              exposeToGuestVM:
+                description: 'ExposeToGuestVM: Expose Guest OS or not'
+                type: boolean
+              location:
+                description: 'Location: Azure region'
+                type: string
+              nics:
+                description: 'Nics: The list of Virtual NICs'
+                items:
+                  description: Virtual NIC model
+                  properties:
+                    customization:
+                      description: 'Customization: guest OS customization for nic'
+                      properties:
+                        allocation:
+                          description: 'Allocation: IP address allocation method'
+                          enum:
+                          - dynamic
+                          - static
+                          type: string
+                        dnsServers:
+                          description: 'DnsServers: List of dns servers to use'
+                          items:
+                            pattern: ^(([0-9]|[1-9][0-9]|1[0-9]{2}|2[0-4][0-9]|25[0-5])[.]){3}([0-9]|[1-9][0-9]|1[0-9]{2}|2[0-4][0-9]|25[0-5])$
+                            type: string
+                          type: array
+                        gateway:
+                          description: 'Gateway: Gateway addresses assigned to nic'
+                          items:
+                            pattern: ^(([0-9]|[1-9][0-9]|1[0-9]{2}|2[0-4][0-9]|25[0-5])[.]){3}([0-9]|[1-9][0-9]|1[0-9]{2}|2[0-4][0-9]|25[0-5])$
+                            type: string
+                          type: array
+                        ipAddress:
+                          description: 'IpAddress: Static ip address for nic'
+                          pattern: ^(([0-9]|[1-9][0-9]|1[0-9]{2}|2[0-4][0-9]|25[0-5])[.]){3}([0-9]|[1-9][0-9]|1[0-9]{2}|2[0-4][0-9]|25[0-5])$
+                          type: string
+                        mask:
+                          description: 'Mask: Network mask for nic'
+                          pattern: ^(([0-9]|[1-9][0-9]|1[0-9]{2}|2[0-4][0-9]|25[0-5])[.]){3}([0-9]|[1-9][0-9]|1[0-9]{2}|2[0-4][0-9]|25[0-5])$
+                          type: string
+                        primaryWinsServer:
+                          description: 'PrimaryWinsServer: primary WINS server for
+                            Windows'
+                          pattern: ^(([0-9]|[1-9][0-9]|1[0-9]{2}|2[0-4][0-9]|25[0-5])[.]){3}([0-9]|[1-9][0-9]|1[0-9]{2}|2[0-4][0-9]|25[0-5])$
+                          type: string
+                        secondaryWinsServer:
+                          description: 'SecondaryWinsServer: secondary WINS server
+                            for Windows'
+                          pattern: ^(([0-9]|[1-9][0-9]|1[0-9]{2}|2[0-4][0-9]|25[0-5])[.]){3}([0-9]|[1-9][0-9]|1[0-9]{2}|2[0-4][0-9]|25[0-5])$
+                          type: string
+                      type: object
+                    ipAddresses:
+                      description: 'IpAddresses: NIC ip address'
+                      items:
+                        type: string
+                      type: array
+                    macAddress:
+                      description: 'MacAddress: NIC MAC address'
+                      type: string
+                    network:
+                      description: 'Network: Virtual Network'
+                      properties:
+                        id:
+                          description: 'Id: virtual network id (privateCloudId:vsphereId)'
+                          type: string
+                      required:
+                      - id
+                      type: object
+                    nicType:
+                      description: 'NicType: NIC type'
+                      enum:
+                      - E1000
+                      - E1000E
+                      - PCNET32
+                      - VMXNET
+                      - VMXNET2
+                      - VMXNET3
+                      type: string
+                    powerOnBoot:
+                      description: 'PowerOnBoot: Is NIC powered on/off on boot'
+                      type: boolean
+                    virtualNicId:
+                      description: 'VirtualNicId: NIC id'
+                      type: string
+                  required:
+                  - network
+                  - nicType
+                  type: object
+                type: array
+              numberOfCores:
+                description: 'NumberOfCores: The number of CPU cores'
+                type: integer
+              operatorSpec:
+                description: |-
+                  OperatorSpec: The specification for configuring operator behavior. This field is interpreted by the operator and not
+                  passed directly to Azure
+                properties:
+                  configMapExpressions:
+                    description: 'ConfigMapExpressions: configures where to place
+                      operator written dynamic ConfigMaps (created with CEL expressions).'
+                    items:
+                      description: |-
+                        DestinationExpression is a CEL expression and a destination to store the result in. The destination may
+                        be a secret or a configmap. The value of the expression is stored at the specified location in
+                        the destination.
+                      properties:
+                        annotations:
+                          additionalProperties:
+                            type: string
+                          description: Annotations is an optional set of annotations
+                            to apply to the destination resource.
+                          type: object
+                        key:
+                          description: |-
+                            Key is the key in the ConfigMap or Secret being written to. If the CEL expression in Value returns a string
+                            this is required to identify what key to write to. If the CEL expression in Value returns a map[string]string
+                            Key must not be set, instead the keys written will be determined dynamically based on the keys of the resulting
+                            map[string]string.
+                          type: string
+                        labels:
+                          additionalProperties:
+                            type: string
+                          description: Labels is an optional set of labels to apply
+                            to the destination resource.
+                          type: object
+                        name:
+                          description: |-
+                            Name is the name of the Kubernetes configmap or secret to write to.
+                            The configmap or secret will be created in the same namespace as the resource.
+                          type: string
+                        value:
+                          description: |-
+                            Value is a CEL expression. The CEL expression may return a string or a map[string]string. For more information
+                            on CEL in ASO see https://azure.github.io/azure-service-operator/guide/expressions/
+                          type: string
+                      required:
+                      - name
+                      - value
+                      type: object
+                    type: array
+                  secretExpressions:
+                    description: 'SecretExpressions: configures where to place operator
+                      written dynamic secrets (created with CEL expressions).'
+                    items:
+                      description: |-
+                        DestinationExpression is a CEL expression and a destination to store the result in. The destination may
+                        be a secret or a configmap. The value of the expression is stored at the specified location in
+                        the destination.
+                      properties:
+                        annotations:
+                          additionalProperties:
+                            type: string
+                          description: Annotations is an optional set of annotations
+                            to apply to the destination resource.
+                          type: object
+                        key:
+                          description: |-
+                            Key is the key in the ConfigMap or Secret being written to. If the CEL expression in Value returns a string
+                            this is required to identify what key to write to. If the CEL expression in Value returns a map[string]string
+                            Key must not be set, instead the keys written will be determined dynamically based on the keys of the resulting
+                            map[string]string.
+                          type: string
+                        labels:
+                          additionalProperties:
+                            type: string
+                          description: Labels is an optional set of labels to apply
+                            to the destination resource.
+                          type: object
+                        name:
+                          description: |-
+                            Name is the name of the Kubernetes configmap or secret to write to.
+                            The configmap or secret will be created in the same namespace as the resource.
+                          type: string
+                        value:
+                          description: |-
+                            Value is a CEL expression. The CEL expression may return a string or a map[string]string. For more information
+                            on CEL in ASO see https://azure.github.io/azure-service-operator/guide/expressions/
+                          type: string
+                      required:
+                      - name
+                      - value
+                      type: object
+                    type: array
+                type: object
+              owner:
+                description: |-
+                  Owner: The owner of the resource. The owner controls where the resource goes when it is deployed. The owner also
+                  controls the resources lifecycle. When the owner is deleted the resource will also be deleted. Owner is expected to be a
+                  reference to a resources.azure.com/ResourceGroup resource
+                properties:
+                  armId:
+                    pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                    type: string
+                  name:
+                    description: This is the name of the Kubernetes resource to reference.
+                    type: string
+                type: object
+                x-kubernetes-validations:
+                - message: set exactly one of name and armId
+                  rule: has(self.name) != has(self.armId)
+              password:
+                description: 'Password: Password for login. Deprecated - use customization
+                  property'
+                properties:
+                  key:
+                    description: Key is the key in the Kubernetes secret being referenced
+                    type: string
+                  name:
+                    description: |-
+                      Name is the name of the Kubernetes secret being referenced.
+                      The secret must be in the same namespace as the resource
+                    type: string
+                required:
+                - key
+                - name
+                type: object
+              privateCloudId:
+                description: 'PrivateCloudId: Private Cloud Id'
+                type: string
+              resourcePool:
+                description: 'ResourcePool: Virtual Machines Resource Pool'
+                properties:
+                  id:
+                    description: 'Id: resource pool id (privateCloudId:vsphereId)'
+                    type: string
+                required:
+                - id
+                type: object
+              tags:
+                additionalProperties:
+                  type: string
+                description: 'Tags: The list of tags'
+                type: object
+              templateId:
+                description: 'TemplateId: Virtual Machine Template Id'
+                type: string
+              username:
+                description: 'Username: Username for login. Deprecated - use customization
+                  property'
+                type: string
+              vSphereNetworks:
+                description: 'VSphereNetworks: The list of Virtual VSphere Networks'
+                items:
+                  type: string
+                type: array
+            required:
+            - amountOfRam
+            - location
+            - numberOfCores
+            - owner
+            - privateCloudId
+            type: object
+          status:
+            description: Virtual machine model
+            properties:
+              amountOfRam:
+                description: 'AmountOfRam: The amount of memory'
+                type: integer
+              conditions:
+                description: 'Conditions: The observed state of the resource'
+                items:
+                  description: Condition defines an extension to status (an observation)
+                    of a resource
+                  properties:
+                    lastTransitionTime:
+                      description: LastTransitionTime is the last time the condition
+                        transitioned from one status to another.
+                      format: date-time
+                      type: string
+                    message:
+                      description: Message is a human readable message indicating
+                        details about the transition. This field may be empty.
+                      type: string
+                    observedGeneration:
+                      description: |-
+                        ObservedGeneration is the .metadata.generation that the condition was set based upon. For instance, if
+                        .metadata.generation is currently 12, but the .status.condition[x].observedGeneration is 9, the condition is out of date
+                        with respect to the current state of the instance.
+                      format: int64
+                      type: integer
+                    reason:
+                      description: |-
+                        Reason for the condition's last transition.
+                        Reasons are upper CamelCase (PascalCase) with no spaces. A reason is always provided, this field will not be empty.
+                      type: string
+                    severity:
+                      description: |-
+                        Severity with which to treat failures of this type of condition.
+                        For conditions which have positive polarity (Status == True is their normal/healthy state), this will be omitted when Status == True
+                        For conditions which have negative polarity (Status == False is their normal/healthy state), this will be omitted when Status == False.
+                        This is omitted in all cases when Status == Unknown
+                      type: string
+                    status:
+                      description: Status of the condition, one of True, False, or
+                        Unknown.
+                      type: string
+                    type:
+                      description: Type of condition.
+                      type: string
+                  required:
+                  - lastTransitionTime
+                  - reason
+                  - status
+                  - type
+                  type: object
+                type: array
+              controllers:
+                description: 'Controllers: The list of Virtual Disks'' Controllers'
+                items:
+                  description: Virtual disk controller model
+                  properties:
+                    id:
+                      description: 'Id: Controller''s id'
+                      type: string
+                    name:
+                      description: 'Name: The display name of Controller'
+                      type: string
+                    subType:
+                      description: 'SubType: dik controller subtype (VMWARE_PARAVIRTUAL,
+                        BUS_PARALLEL, LSI_PARALLEL, LSI_SAS)'
+                      type: string
+                    type:
+                      description: 'Type: disk controller type (SCSI)'
+                      type: string
+                  type: object
+                type: array
+              customization:
+                description: 'Customization: Virtual machine properties'
+                properties:
+                  dnsServers:
+                    description: 'DnsServers: List of dns servers to use'
+                    items:
+                      type: string
+                    type: array
+                  hostName:
+                    description: 'HostName: Virtual Machine hostname'
+                    type: string
+                  policyId:
+                    description: 'PolicyId: id of customization policy'
+                    type: string
+                  username:
+                    description: 'Username: Username for login'
+                    type: string
+                type: object
+              disks:
+                description: 'Disks: The list of Virtual Disks'
+                items:
+                  description: Virtual disk model
+                  properties:
+                    controllerId:
+                      description: 'ControllerId: Disk''s Controller id'
+                      type: string
+                    independenceMode:
+                      description: 'IndependenceMode: Disk''s independence mode type'
+                      type: string
+                    totalSize:
+                      description: 'TotalSize: Disk''s total size'
+                      type: integer
+                    virtualDiskId:
+                      description: 'VirtualDiskId: Disk''s id'
+                      type: string
+                    virtualDiskName:
+                      description: 'VirtualDiskName: Disk''s display name'
+                      type: string
+                  type: object
+                type: array
+              dnsname:
+                description: 'Dnsname: The DNS name of Virtual Machine in VCenter'
+                type: string
+              exposeToGuestVM:
+                description: 'ExposeToGuestVM: Expose Guest OS or not'
+                type: boolean
+              folder:
+                description: 'Folder: The path to virtual machine folder in VCenter'
+                type: string
+              guestOS:
+                description: 'GuestOS: The name of Guest OS'
+                type: string
+              guestOSType:
+                description: 'GuestOSType: The Guest OS type'
+                type: string
+              id:
+                description: |-
+                  Id:
+                  /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/virtualMachines/{virtualMachineName}
+                type: string
+              location:
+                description: 'Location: Azure region'
+                type: string
+              name:
+                description: 'Name: {virtualMachineName}'
+                type: string
+              nics:
+                description: 'Nics: The list of Virtual NICs'
+                items:
+                  description: Virtual NIC model
+                  properties:
+                    customization:
+                      description: 'Customization: guest OS customization for nic'
+                      properties:
+                        allocation:
+                          description: 'Allocation: IP address allocation method'
+                          type: string
+                        dnsServers:
+                          description: 'DnsServers: List of dns servers to use'
+                          items:
+                            type: string
+                          type: array
+                        gateway:
+                          description: 'Gateway: Gateway addresses assigned to nic'
+                          items:
+                            type: string
+                          type: array
+                        ipAddress:
+                          description: 'IpAddress: Static ip address for nic'
+                          type: string
+                        mask:
+                          description: 'Mask: Network mask for nic'
+                          type: string
+                        primaryWinsServer:
+                          description: 'PrimaryWinsServer: primary WINS server for
+                            Windows'
+                          type: string
+                        secondaryWinsServer:
+                          description: 'SecondaryWinsServer: secondary WINS server
+                            for Windows'
+                          type: string
+                      type: object
+                    ipAddresses:
+                      description: 'IpAddresses: NIC ip address'
+                      items:
+                        type: string
+                      type: array
+                    macAddress:
+                      description: 'MacAddress: NIC MAC address'
+                      type: string
+                    network:
+                      description: 'Network: Virtual Network'
+                      properties:
+                        assignable:
+                          description: 'Assignable: can be used in vm creation/deletion'
+                          type: boolean
+                        id:
+                          description: 'Id: virtual network id (privateCloudId:vsphereId)'
+                          type: string
+                        location:
+                          description: 'Location: Azure region'
+                          type: string
+                        name:
+                          description: 'Name: {VirtualNetworkName}'
+                          type: string
+                        privateCloudId:
+                          description: 'PrivateCloudId: The Private Cloud id'
+                          type: string
+                        type:
+                          description: 'Type: {resourceProviderNamespace}/{resourceType}'
+                          type: string
+                      type: object
+                    nicType:
+                      description: 'NicType: NIC type'
+                      type: string
+                    powerOnBoot:
+                      description: 'PowerOnBoot: Is NIC powered on/off on boot'
+                      type: boolean
+                    virtualNicId:
+                      description: 'VirtualNicId: NIC id'
+                      type: string
+                    virtualNicName:
+                      description: 'VirtualNicName: NIC name'
+                      type: string
+                  type: object
+                type: array
+              numberOfCores:
+                description: 'NumberOfCores: The number of CPU cores'
+                type: integer
+              privateCloudId:
+                description: 'PrivateCloudId: Private Cloud Id'
+                type: string
+              provisioningState:
+                description: 'ProvisioningState: The provisioning status of the resource'
+                type: string
+              publicIP:
+                description: 'PublicIP: The public ip of Virtual Machine'
+                type: string
+              resourcePool:
+                description: 'ResourcePool: Virtual Machines Resource Pool'
+                properties:
+                  fullName:
+                    description: 'FullName: Hierarchical resource pool name'
+                    type: string
+                  id:
+                    description: 'Id: resource pool id (privateCloudId:vsphereId)'
+                    type: string
+                  location:
+                    description: 'Location: Azure region'
+                    type: string
+                  name:
+                    description: 'Name: {ResourcePoolName}'
+                    type: string
+                  privateCloudId:
+                    description: 'PrivateCloudId: The Private Cloud Id'
+                    type: string
+                  type:
+                    description: 'Type: {resourceProviderNamespace}/{resourceType}'
+                    type: string
+                type: object
+              status:
+                description: 'Status: The status of Virtual machine'
+                type: string
+              tags:
+                additionalProperties:
+                  type: string
+                description: 'Tags: The list of tags'
+                type: object
+              templateId:
+                description: 'TemplateId: Virtual Machine Template Id'
+                type: string
+              type:
+                description: 'Type: {resourceProviderNamespace}/{resourceType}'
+                type: string
+              username:
+                description: 'Username: Username for login. Deprecated - use customization
+                  property'
+                type: string
+              vSphereNetworks:
+                description: 'VSphereNetworks: The list of Virtual VSphere Networks'
+                items:
+                  type: string
+                type: array
+              vmId:
+                description: 'VmId: The internal id of Virtual Machine in VCenter'
+                type: string
+              vmwaretools:
+                description: 'Vmwaretools: VMware tools version'
+                type: string
+            type: object
+        type: object
+        x-kubernetes-validations:
+        - fieldPath: .spec.owner
+          message: spec.owner cannot be changed or removed; delete the object and
+            create it again
+          reason: FieldValueForbidden
+          rule: '!has(oldSelf.spec) || !has(oldSelf.spec.owner) || (has(self.spec)
+            && has(self.spec.owner) && self.spec.owner == oldSelf.spec.owner)'
+        - fieldPath: .spec.azureName
+          message: spec.azureName cannot be changed or removed once set; delete the
+            object and create it again
+          reason: FieldValueForbidden
+          rule: '!has(oldSelf.spec) || !has(oldSelf.spec.azureName) || size(oldSelf.spec.azureName)
+            == 0 || (has(self.spec) && has(self.spec.azureName) && self.spec.azureName
+            == oldSelf.spec.azureName)'
+    served: true
+    storage: true
+    subresources:
+      status: {}

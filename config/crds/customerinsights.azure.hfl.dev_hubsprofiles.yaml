@@ -1,0 +1,630 @@
+---
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  annotations:
+    controller-gen.kubebuilder.io/version: v0.19.0
+  name: hubsprofiles.customerinsights.azure.hfl.dev
+spec:
+  group: customerinsights.azure.hfl.dev
+  names:
+    categories:
+    - azure
+    - customerinsights
+    kind: HubsProfile
+    listKind: HubsProfileList
+    plural: hubsprofiles
+    singular: hubsprofile
+  scope: Namespaced
+  versions:
+  - additionalPrinterColumns:
+    - jsonPath: .status.conditions[?(@.type=='Ready')].status
+      name: Ready
+      type: string
+    - jsonPath: .status.conditions[?(@.type=='Ready')].severity
+      name: Severity
+      type: string
+    - jsonPath: .status.conditions[?(@.type=='Ready')].reason
+      name: Reason
+      type: string
+    - jsonPath: .status.conditions[?(@.type=='Ready')].message
+      name: Message
+      type: string
+    name: v20170426
+    schema:
+      openAPIV3Schema:
+        description: |-
+          Generator information:
+          - Generated from: /customer-insights/resource-manager/Microsoft.CustomerInsights/CustomerInsights/stable/2017-04-26/customer-insights.json
+          - ARM URI: /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.CustomerInsights/hubs/{hubName}/profiles/{profileName}
+        properties:
+          apiVersion:
+            description: |-
+              APIVersion defines the versioned schema of this representation of an object.
+              Servers should convert recognized schemas to the latest internal value, and
+              may reject unrecognized values.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
+            type: string
+          kind:
+            description: |-
+              Kind is a string value representing the REST resource this object represents.
+              Servers may infer this from the endpoint the client submits requests to.
+              Cannot be updated.
+              In CamelCase.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
+            type: string
+          metadata:
+            type: object
+          spec:
+            properties:
+              apiEntitySetName:
+                description: |-
+                  ApiEntitySetName: The api entity set name. This becomes the odata entity set name for the entity Type being referred in
+                  this object.
+                type: string
+              attributes:
+                additionalProperties:
+                  items:
+                    type: string
+                  type: array
+                description: 'Attributes: The attributes for the Type.'
+                type: object
+              azureName:
+                description: |-
+                  AzureName: The name of the resource in Azure. This is often the same as the name of the resource in Kubernetes but it
+                  doesn't have to be.
+                maxLength: 128
+                minLength: 1
+                pattern: ^[a-zA-Z][a-zA-Z0-9_]+$
+                type: string
+              description:
+                additionalProperties:
+                  type: string
+                description: 'Description: Localized descriptions for the property.'
+                type: object
+              displayName:
+                additionalProperties:
+                  type: string
+                description: 'DisplayName: Localized display names for the property.'
+                type: object
+              entityType:
+                description: 'EntityType: Type of entity.'
+                enum:
+                - Interaction
+                - None
+                - Profile
+                - Relationship
+                type: string
+              fields:
+                description: 'Fields: The properties of the Profile.'
+                items:
+                  description: Property definition.
+                  properties:
+                    arrayValueSeparator:
+                      description: 'ArrayValueSeparator: Array value separator for
+                        properties with isArray set.'
+                      type: string
+                    enumValidValues:
+                      description: 'EnumValidValues: Describes valid values for an
+                        enum property.'
+                      items:
+                        description: Valid enum values in case of an enum property.
+                        properties:
+                          localizedValueNames:
+                            additionalProperties:
+                              type: string
+                            description: 'LocalizedValueNames: Localized names of
+                              the enum member.'
+                            type: object
+                          value:
+                            description: 'Value: The integer value of the enum member.'
+                            type: integer
+                        type: object
+                      type: array
+                    fieldName:
+                      description: 'FieldName: Name of the property.'
+                      type: string
+                    fieldType:
+                      description: 'FieldType: Type of the property.'
+                      type: string
+                    isArray:
+                      description: 'IsArray: Indicates if the property is actually
+                        an array of the fieldType above on the data api.'
+                      type: boolean
+                    isAvailableInGraph:
+                      description: 'IsAvailableInGraph: Whether property is available
+                        in graph or not.'
+                      type: boolean
+                    isEnum:
+                      description: 'IsEnum: Indicates if the property is an enum.'
+                      type: boolean
+                    isFlagEnum:
+                      description: 'IsFlagEnum: Indicates if the property is an flag
+                        enum.'
+                      type: boolean
+                    isImage:
+                      description: 'IsImage: Whether the property is an Image.'
+                      type: boolean
+                    isLocalizedString:
+                      description: 'IsLocalizedString: Whether the property is a localized
+                        string.'
+                      type: boolean
+                    isName:
+                      description: 'IsName: Whether the property is a name or a part
+                        of name.'
+                      type: boolean
+                    isRequired:
+                      description: |-
+                        IsRequired: Whether property value is required on instances, IsRequired field only for Interaction. Profile Instance
+                        will not check for required field.
+                      type: boolean
+                    maxLength:
+                      description: 'MaxLength: Max length of string. Used only if
+                        type is string.'
+                      type: integer
+                    propertyId:
+                      description: 'PropertyId: The ID associated with the property.'
+                      type: string
+                    schemaItemPropLink:
+                      description: 'SchemaItemPropLink: URL encoded schema.org item
+                        prop link for the property.'
+                      type: string
+                  required:
+                  - fieldName
+                  - fieldType
+                  type: object
+                type: array
+              instancesCount:
+                description: 'InstancesCount: The instance count.'
+                type: integer
+              largeImage:
+                description: 'LargeImage: Large Image associated with the Property
+                  or EntityType.'
+                type: string
+              localizedAttributes:
+                additionalProperties:
+                  additionalProperties:
+                    type: string
+                  type: object
+                description: 'LocalizedAttributes: Any custom localized attributes
+                  for the Type.'
+                type: object
+              mediumImage:
+                description: 'MediumImage: Medium Image associated with the Property
+                  or EntityType.'
+                type: string
+              operatorSpec:
+                description: |-
+                  OperatorSpec: The specification for configuring operator behavior. This field is interpreted by the operator and not
+                  passed directly to Azure
+                properties:
+                  configMapExpressions:
+                    description: 'ConfigMapExpressions: configures where to place
+                      operator written dynamic ConfigMaps (created with CEL expressions).'
+                    items:
+                      description: |-
+                        DestinationExpression is a CEL expression and a destination to store the result in. The destination may
+                        be a secret or a configmap. The value of the expression is stored at the specified location in
+                        the destination.
+                      properties:
+                        annotations:
+                          additionalProperties:
+                            type: string
+                          description: Annotations is an optional set of annotations
+                            to apply to the destination resource.
+                          type: object
+                        key:
+                          description: |-
+                            Key is the key in the ConfigMap or Secret being written to. If the CEL expression in Value returns a string
+                            this is required to identify what key to write to. If the CEL expression in Value returns a map[string]string
+                            Key must not be set, instead the keys written will be determined dynamically based on the keys of the resulting
+                            map[string]string.
+                          type: string
+                        labels:
+                          additionalProperties:
+                            type: string
+                          description: Labels is an optional set of labels to apply
+                            to the destination resource.
+                          type: object
+                        name:
+                          description: |-
+                            Name is the name of the Kubernetes configmap or secret to write to.
+                            The configmap or secret will be created in the same namespace as the resource.
+                          type: string
+                        value:
+                          description: |-
+                            Value is a CEL expression. The CEL expression may return a string or a map[string]string. For more information
+                            on CEL in ASO see https://azure.github.io/azure-service-operator/guide/expressions/
+                          type: string
+                      required:
+                      - name
+                      - value
+                      type: object
+                    type: array
+                  secretExpressions:
+                    description: 'SecretExpressions: configures where to place operator
+                      written dynamic secrets (created with CEL expressions).'
+                    items:
+                      description: |-
+                        DestinationExpression is a CEL expression and a destination to store the result in. The destination may
+                        be a secret or a configmap. The value of the expression is stored at the specified location in
+                        the destination.
+                      properties:
+                        annotations:
+                          additionalProperties:
+                            type: string
+                          description: Annotations is an optional set of annotations
+                            to apply to the destination resource.
+                          type: object
+                        key:
+                          description: |-
+                            Key is the key in the ConfigMap or Secret being written to. If the CEL expression in Value returns a string
+                            this is required to identify what key to write to. If the CEL expression in Value returns a map[string]string
+                            Key must not be set, instead the keys written will be determined dynamically based on the keys of the resulting
+                            map[string]string.
+                          type: string
+                        labels:
+                          additionalProperties:
+                            type: string
+                          description: Labels is an optional set of labels to apply
+                            to the destination resource.
+                          type: object
+                        name:
+                          description: |-
+                            Name is the name of the Kubernetes configmap or secret to write to.
+                            The configmap or secret will be created in the same namespace as the resource.
+                          type: string
+                        value:
+                          description: |-
+                            Value is a CEL expression. The CEL expression may return a string or a map[string]string. For more information
+                            on CEL in ASO see https://azure.github.io/azure-service-operator/guide/expressions/
+                          type: string
+                      required:
+                      - name
+                      - value
+                      type: object
+                    type: array
+                type: object
+              owner:
+                description: |-
+                  Owner: The owner of the resource. The owner controls where the resource goes when it is deployed. The owner also
+                  controls the resources lifecycle. When the owner is deleted the resource will also be deleted. Owner is expected to be a
+                  reference to a customerinsights.azure.hfl.dev/Hub resource
+                properties:
+                  armId:
+                    pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                    type: string
+                  name:
+                    description: This is the name of the Kubernetes resource to reference.
+                    type: string
+                type: object
+                x-kubernetes-validations:
+                - message: set exactly one of name and armId
+                  rule: has(self.name) != has(self.armId)
+              schemaItemTypeLink:
+                description: 'SchemaItemTypeLink: The schema org link. This helps
+                  ACI identify and suggest semantic models.'
+                type: string
+              smallImage:
+                description: 'SmallImage: Small Image associated with the Property
+                  or EntityType.'
+                type: string
+              strongIds:
+                description: 'StrongIds: The strong IDs.'
+                items:
+                  description: Property/Properties which represent a unique ID.
+                  properties:
+                    description:
+                      additionalProperties:
+                        type: string
+                      description: 'Description: Localized descriptions.'
+                      type: object
+                    displayName:
+                      additionalProperties:
+                        type: string
+                      description: 'DisplayName: Localized display name.'
+                      type: object
+                    keyPropertyNames:
+                      description: 'KeyPropertyNames: The properties which make up
+                        the unique ID.'
+                      items:
+                        type: string
+                      type: array
+                    strongIdName:
+                      description: 'StrongIdName: The Name identifying the strong
+                        ID.'
+                      type: string
+                  required:
+                  - keyPropertyNames
+                  - strongIdName
+                  type: object
+                type: array
+              timestampFieldName:
+                description: 'TimestampFieldName: The timestamp property name. Represents
+                  the time when the interaction or profile update happened.'
+                type: string
+              typeName:
+                description: 'TypeName: The name of the entity.'
+                type: string
+            required:
+            - owner
+            type: object
+          status:
+            properties:
+              apiEntitySetName:
+                description: |-
+                  ApiEntitySetName: The api entity set name. This becomes the odata entity set name for the entity Type being referred in
+                  this object.
+                type: string
+              attributes:
+                additionalProperties:
+                  items:
+                    type: string
+                  type: array
+                description: 'Attributes: The attributes for the Type.'
+                type: object
+              conditions:
+                description: 'Conditions: The observed state of the resource'
+                items:
+                  description: Condition defines an extension to status (an observation)
+                    of a resource
+                  properties:
+                    lastTransitionTime:
+                      description: LastTransitionTime is the last time the condition
+                        transitioned from one status to another.
+                      format: date-time
+                      type: string
+                    message:
+                      description: Message is a human readable message indicating
+                        details about the transition. This field may be empty.
+                      type: string
+                    observedGeneration:
+                      description: |-
+                        ObservedGeneration is the .metadata.generation that the condition was set based upon. For instance, if
+                        .metadata.generation is currently 12, but the .status.condition[x].observedGeneration is 9, the condition is out of date
+                        with respect to the current state of the instance.
+                      format: int64
+                      type: integer
+                    reason:
+                      description: |-
+                        Reason for the condition's last transition.
+                        Reasons are upper CamelCase (PascalCase) with no spaces. A reason is always provided, this field will not be empty.
+                      type: string
+                    severity:
+                      description: |-
+                        Severity with which to treat failures of this type of condition.
+                        For conditions which have positive polarity (Status == True is their normal/healthy state), this will be omitted when Status == True
+                        For conditions which have negative polarity (Status == False is their normal/healthy state), this will be omitted when Status == False.
+                        This is omitted in all cases when Status == Unknown
+                      type: string
+                    status:
+                      description: Status of the condition, one of True, False, or
+                        Unknown.
+                      type: string
+                    type:
+                      description: Type of condition.
+                      type: string
+                  required:
+                  - lastTransitionTime
+                  - reason
+                  - status
+                  - type
+                  type: object
+                type: array
+              description:
+                additionalProperties:
+                  type: string
+                description: 'Description: Localized descriptions for the property.'
+                type: object
+              displayName:
+                additionalProperties:
+                  type: string
+                description: 'DisplayName: Localized display names for the property.'
+                type: object
+              entityType:
+                description: 'EntityType: Type of entity.'
+                type: string
+              fields:
+                description: 'Fields: The properties of the Profile.'
+                items:
+                  description: Property definition.
+                  properties:
+                    arrayValueSeparator:
+                      description: 'ArrayValueSeparator: Array value separator for
+                        properties with isArray set.'
+                      type: string
+                    dataSourcePrecedenceRules:
+                      description: |-
+                        DataSourcePrecedenceRules: This is specific to interactions modeled as activities. Data sources are used to determine
+                        where data is stored and also in precedence rules.
+                      items:
+                        description: The data source precedence is a way to know the
+                          precedence of each data source.
+                        properties:
+                          dataSourceReferenceId:
+                            description: 'DataSourceReferenceId: The data source reference
+                              id.'
+                            type: string
+                          dataSourceType:
+                            description: 'DataSourceType: The data source type.'
+                            type: string
+                          id:
+                            description: 'Id: The data source ID.'
+                            type: integer
+                          name:
+                            description: 'Name: The data source name'
+                            type: string
+                          precedence:
+                            description: 'Precedence: the precedence value.'
+                            type: integer
+                          status:
+                            description: 'Status: The data source status.'
+                            type: string
+                        type: object
+                      type: array
+                    enumValidValues:
+                      description: 'EnumValidValues: Describes valid values for an
+                        enum property.'
+                      items:
+                        description: Valid enum values in case of an enum property.
+                        properties:
+                          localizedValueNames:
+                            additionalProperties:
+                              type: string
+                            description: 'LocalizedValueNames: Localized names of
+                              the enum member.'
+                            type: object
+                          value:
+                            description: 'Value: The integer value of the enum member.'
+                            type: integer
+                        type: object
+                      type: array
+                    fieldName:
+                      description: 'FieldName: Name of the property.'
+                      type: string
+                    fieldType:
+                      description: 'FieldType: Type of the property.'
+                      type: string
+                    isArray:
+                      description: 'IsArray: Indicates if the property is actually
+                        an array of the fieldType above on the data api.'
+                      type: boolean
+                    isAvailableInGraph:
+                      description: 'IsAvailableInGraph: Whether property is available
+                        in graph or not.'
+                      type: boolean
+                    isEnum:
+                      description: 'IsEnum: Indicates if the property is an enum.'
+                      type: boolean
+                    isFlagEnum:
+                      description: 'IsFlagEnum: Indicates if the property is an flag
+                        enum.'
+                      type: boolean
+                    isImage:
+                      description: 'IsImage: Whether the property is an Image.'
+                      type: boolean
+                    isLocalizedString:
+                      description: 'IsLocalizedString: Whether the property is a localized
+                        string.'
+                      type: boolean
+                    isName:
+                      description: 'IsName: Whether the property is a name or a part
+                        of name.'
+                      type: boolean
+                    isRequired:
+                      description: |-
+                        IsRequired: Whether property value is required on instances, IsRequired field only for Interaction. Profile Instance
+                        will not check for required field.
+                      type: boolean
+                    maxLength:
+                      description: 'MaxLength: Max length of string. Used only if
+                        type is string.'
+                      type: integer
+                    propertyId:
+                      description: 'PropertyId: The ID associated with the property.'
+                      type: string
+                    schemaItemPropLink:
+                      description: 'SchemaItemPropLink: URL encoded schema.org item
+                        prop link for the property.'
+                      type: string
+                  type: object
+                type: array
+              id:
+                description: 'Id: Resource ID.'
+                type: string
+              instancesCount:
+                description: 'InstancesCount: The instance count.'
+                type: integer
+              largeImage:
+                description: 'LargeImage: Large Image associated with the Property
+                  or EntityType.'
+                type: string
+              lastChangedUtc:
+                description: 'LastChangedUtc: The last changed time for the type definition.'
+                type: string
+              localizedAttributes:
+                additionalProperties:
+                  additionalProperties:
+                    type: string
+                  type: object
+                description: 'LocalizedAttributes: Any custom localized attributes
+                  for the Type.'
+                type: object
+              mediumImage:
+                description: 'MediumImage: Medium Image associated with the Property
+                  or EntityType.'
+                type: string
+              name:
+                description: 'Name: Resource name.'
+                type: string
+              provisioningState:
+                description: 'ProvisioningState: Provisioning state.'
+                type: string
+              schemaItemTypeLink:
+                description: 'SchemaItemTypeLink: The schema org link. This helps
+                  ACI identify and suggest semantic models.'
+                type: string
+              smallImage:
+                description: 'SmallImage: Small Image associated with the Property
+                  or EntityType.'
+                type: string
+              strongIds:
+                description: 'StrongIds: The strong IDs.'
+                items:
+                  description: Property/Properties which represent a unique ID.
+                  properties:
+                    description:
+                      additionalProperties:
+                        type: string
+                      description: 'Description: Localized descriptions.'
+                      type: object
+                    displayName:
+                      additionalProperties:
+                        type: string
+                      description: 'DisplayName: Localized display name.'
+                      type: object
+                    keyPropertyNames:
+                      description: 'KeyPropertyNames: The properties which make up
+                        the unique ID.'
+                      items:
+                        type: string
+                      type: array
+                    strongIdName:
+                      description: 'StrongIdName: The Name identifying the strong
+                        ID.'
+                      type: string
+                  type: object
+                type: array
+              tenantId:
+                description: 'TenantId: The hub name.'
+                type: string
+              timestampFieldName:
+                description: 'TimestampFieldName: The timestamp property name. Represents
+                  the time when the interaction or profile update happened.'
+                type: string
+              type:
+                description: 'Type: Resource type.'
+                type: string
+              typeName:
+                description: 'TypeName: The name of the entity.'
+                type: string
+            type: object
+        type: object
+        x-kubernetes-validations:
+        - fieldPath: .spec.owner
+          message: spec.owner cannot be changed or removed; delete the object and
+            create it again
+          reason: FieldValueForbidden
+          rule: '!has(oldSelf.spec) || !has(oldSelf.spec.owner) || (has(self.spec)
+            && has(self.spec.owner) && self.spec.owner == oldSelf.spec.owner)'
+        - fieldPath: .spec.azureName
+          message: spec.azureName cannot be changed or removed once set; delete the
+            object and create it again
+          reason: FieldValueForbidden
+          rule: '!has(oldSelf.spec) || !has(oldSelf.spec.azureName) || size(oldSelf.spec.azureName)
+            == 0 || (has(self.spec) && has(self.spec.azureName) && self.spec.azureName
+            == oldSelf.spec.azureName)'
+    served: true
+    storage: true
+    subresources:
+      status: {}
