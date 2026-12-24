@@ -599,6 +599,14 @@ spec:
           rule: '!has(oldSelf.spec) || !has(oldSelf.spec.azureName) || size(oldSelf.spec.azureName)
             == 0 || (has(self.spec) && has(self.spec.azureName) && self.spec.azureName
             == oldSelf.spec.azureName)'
+        - fieldPath: .spec.properties
+          message: 'spec.properties cannot be changed, added or removed after create:
+            Azure takes no change to this resource; delete the object and create it
+            again'
+          reason: FieldValueForbidden
+          rule: '!has(oldSelf.spec) || (has(self.spec) && has(self.spec.properties)
+            == has(oldSelf.spec.properties) && (!has(self.spec.properties) || self.spec.properties
+            == oldSelf.spec.properties))'
     served: true
     storage: true
     subresources:
