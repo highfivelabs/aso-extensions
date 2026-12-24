@@ -1230,7 +1230,7 @@ spec:
                   source:
                     description: 'Source: Uploaded source information of the deployment.'
                     properties:
-                      buildResult:
+                      buildResultUserSourceInfo_STATUS:
                         description: 'BuildResult: Mutually exclusive with all other
                           properties'
                         properties:
@@ -1249,9 +1249,9 @@ spec:
                             description: 'Version: Version of the source'
                             type: string
                         type: object
-                      container:
-                        description: 'Container: Mutually exclusive with all other
-                          properties'
+                      customContainerUserSourceInfo_STATUS:
+                        description: 'CustomContainer: Mutually exclusive with all
+                          other properties'
                         properties:
                           customContainer:
                             description: 'CustomContainer: Custom container payload'
@@ -1304,8 +1304,9 @@ spec:
                             description: 'Version: Version of the source'
                             type: string
                         type: object
-                      jar:
-                        description: 'Jar: Mutually exclusive with all other properties'
+                      jarUploadedUserSourceInfo_STATUS:
+                        description: 'JarUploaded: Mutually exclusive with all other
+                          properties'
                         properties:
                           jvmOptions:
                             description: 'JvmOptions: JVM parameter'
@@ -1325,9 +1326,9 @@ spec:
                             description: 'Version: Version of the source'
                             type: string
                         type: object
-                      netCoreZip:
-                        description: 'NetCoreZip: Mutually exclusive with all other
-                          properties'
+                      netCoreZipUploadedUserSourceInfo_STATUS:
+                        description: 'NetCoreZipUploaded: Mutually exclusive with
+                          all other properties'
                         properties:
                           netCoreMainEntryPath:
                             description: 'NetCoreMainEntryPath: The path to the .NET
@@ -1348,8 +1349,9 @@ spec:
                             description: 'Version: Version of the source'
                             type: string
                         type: object
-                      source:
-                        description: 'Source: Mutually exclusive with all other properties'
+                      sourceUploadedUserSourceInfo_STATUS:
+                        description: 'SourceUploaded: Mutually exclusive with all
+                          other properties'
                         properties:
                           artifactSelector:
                             description: |-
@@ -1371,8 +1373,9 @@ spec:
                             description: 'Version: Version of the source'
                             type: string
                         type: object
-                      war:
-                        description: 'War: Mutually exclusive with all other properties'
+                      warUploadedUserSourceInfo_STATUS:
+                        description: 'WarUploaded: Mutually exclusive with all other
+                          properties'
                         properties:
                           jvmOptions:
                             description: 'JvmOptions: JVM parameter'
