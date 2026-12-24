@@ -41,6 +41,8 @@ VirtualMachineExtension: Object (0 properties)
 
 VirtualMachineScaleSetsVirtualMachinesDiagnosticRunCommandExtension: Object (0 properties)
 
+VirtualMachineScaleSetsVirtualMachinesExtensionExtension: Object (0 properties)
+
 VirtualMachineScaleSetsVirtualMachinesRunCommandExtension: Object (0 properties)
 
 VirtualMachinesDiagnosticRunCommandExtension: Object (0 properties)

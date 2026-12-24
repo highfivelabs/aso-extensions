@@ -363,17 +363,6 @@ type VirtualMachineScaleSetsVirtualMachinesRunCommandOperatorSpec struct {
 	SecretExpressions    []*core.DestinationExpression `json:"secretExpressions,omitempty"`
 }
 
-// Storage version of v20260401.InstanceViewStatus_STATUS
-// Instance view status.
-type InstanceViewStatus_STATUS struct {
-	Code          *string                `json:"code,omitempty"`
-	DisplayStatus *string                `json:"displayStatus,omitempty"`
-	Level         *string                `json:"level,omitempty"`
-	Message       *string                `json:"message,omitempty"`
-	PropertyBag   genruntime.PropertyBag `json:"$propertyBag,omitempty"`
-	Time          *string                `json:"time,omitempty"`
-}
-
 func init() {
 	SchemeBuilder.Register(&VirtualMachineScaleSetsVirtualMachinesRunCommand{}, &VirtualMachineScaleSetsVirtualMachinesRunCommandList{})
 }

@@ -62,12 +62,6 @@ type GatewayProperties struct {
 	SsoProperties *SsoProperties `json:"ssoProperties,omitempty"`
 }
 
-// A reference to the APM
-type ApmReference struct {
-	// ResourceId: Resource Id of the APM
-	ResourceId *string `json:"resourceId,omitempty"`
-}
-
 // API metadata property for Spring Cloud Gateway
 type GatewayApiMetadataProperties struct {
 	// Description: Detailed description of the APIs available on the Gateway instance (default: `Generated OpenAPI 3 document

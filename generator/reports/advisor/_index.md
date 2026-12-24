@@ -8,7 +8,8 @@ no_list: true
 
 ### Released
 
-| Resource                   | ARM Version | CRD Version | Supported From | Sample |
-|----------------------------|-------------|-------------|----------------|--------|
-| RecommendationsSuppression | 2026-10-01  | v20261001   | v0.1.0         | -      |
+| Resource                   | ARM Version        | CRD Version      | Supported From | Sample |
+|----------------------------|--------------------|------------------|----------------|--------|
+| Assessment                 | 2024-11-18-preview | v20241118preview | v0.1.0         | -      |
+| RecommendationsSuppression | 2026-10-01         | v20261001        | v0.1.0         | -      |
 

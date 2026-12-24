@@ -30,6 +30,7 @@ no_list: true
 | SshPublicKey                                               | 2025-04-01         | v20250401        | v0.1.0         | -      |
 | VirtualMachine                                             | 2025-04-01         | v20250401        | v0.1.0         | -      |
 | VirtualMachineScaleSetsVirtualMachinesDiagnosticRunCommand | 2026-04-01         | v20260401        | v0.1.0         | -      |
+| VirtualMachineScaleSetsVirtualMachinesExtension            | 2026-04-01         | v20260401        | v0.1.0         | -      |
 | VirtualMachineScaleSetsVirtualMachinesRunCommand           | 2026-04-01         | v20260401        | v0.1.0         | -      |
 | VirtualMachinesDiagnosticRunCommand                        | 2026-04-01         | v20260401        | v0.1.0         | -      |
 | VirtualMachinesRunCommand                                  | 2022-03-01         | v20220301        | v0.1.0         | -      |

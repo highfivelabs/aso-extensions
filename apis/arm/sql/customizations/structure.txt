@@ -53,6 +53,8 @@ ManagedInstancesVulnerabilityAssessmentExtension: Object (0 properties)
 
 ServerTrustGroupExtension: Object (0 properties)
 
+ServersCommunicationLinkExtension: Object (0 properties)
+
 ServersDatabasesDataMaskingPolicyExtension: Object (0 properties)
 
 ServersDatabasesExtendedAuditingSettingExtension: Object (0 properties)

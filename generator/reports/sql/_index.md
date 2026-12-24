@@ -36,6 +36,7 @@ no_list: true
 | ManagedInstancesStartStopSchedule                         | 2025-01-01  | v20250101   | v0.1.0         | -      |
 | ManagedInstancesVulnerabilityAssessment                   | 2025-01-01  | v20250101   | v0.1.0         | -      |
 | ServerTrustGroup                                          | 2025-01-01  | v20250101   | v0.1.0         | -      |
+| ServersCommunicationLink                                  | 2014-04-01  | v20140401   | v0.1.0         | -      |
 | ServersDatabasesDataMaskingPolicy                         | 2025-01-01  | v20250101   | v0.1.0         | -      |
 | ServersDatabasesExtendedAuditingSetting                   | 2025-01-01  | v20250101   | v0.1.0         | -      |
 | ServersDatabasesGeoBackupPolicy                           | 2025-01-01  | v20250101   | v0.1.0         | -      |

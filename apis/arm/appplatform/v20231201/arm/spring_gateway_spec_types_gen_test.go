@@ -13,62 +13,6 @@ import (
 	"testing"
 )
 
-func Test_ApmReference_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
-	t.Parallel()
-
-	if testing.Short() {
-		return
-	}
-
-	rapid.Check(t, RunJSONSerializationTestForApmReference)
-}
-
-// RunJSONSerializationTestForApmReference runs a test to see if a specific instance of ApmReference round trips to JSON and back losslessly
-func RunJSONSerializationTestForApmReference(t *rapid.T) {
-	subject := ApmReferenceGenerator().Draw(t, "subject")
-	// Serialize to JSON
-	bin, err := json.Marshal(subject)
-	if err != nil {
-		t.Fatal(err)
-	}
-
-	// Deserialize back into memory
-	var actual ApmReference
-	err = json.Unmarshal(bin, &actual)
-	if err != nil {
-		t.Fatal(err)
-	}
-
-	// Check for outcome
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		t.Error(result)
-	}
-}
-
-// Generator of ApmReference instances for property testing - lazily instantiated by ApmReferenceGenerator()
-var apmReferenceGenerator *rapid.Generator[ApmReference]
-
-// ApmReferenceGenerator returns a generator of ApmReference instances for property testing.
-func ApmReferenceGenerator() *rapid.Generator[ApmReference] {
-	if apmReferenceGenerator != nil {
-		return apmReferenceGenerator
-	}
-
-	resourceId := rapid.Ptr(rapid.String(), true)
-
-	apmReferenceGenerator = rapid.Custom(func(t *rapid.T) ApmReference {
-		var result ApmReference
-		result.ResourceId = resourceId.Draw(t, "ResourceId")
-		return result
-	})
-
-	return apmReferenceGenerator
-}
-
 func Test_GatewayApiMetadataProperties_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
 	t.Parallel()
 

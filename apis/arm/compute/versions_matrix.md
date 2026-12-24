@@ -289,7 +289,7 @@
 | ImageVersionSecurityProfile                                       |           |           |           |           | v20260303 |           |                  |
 | ImageVersionSecurityProfile_STATUS                                |           |           |           |           | v20260303 |           |                  |
 | InnerError_STATUS                                                 |           |           | v20250401 |           |           |           |                  |
-| InstanceViewStatus                                                |           |           | v20250401 |           |           |           |                  |
+| InstanceViewStatus                                                |           |           | v20250401 |           |           | v20260401 |                  |
 | InstanceViewStatus_Level_STATUS                                   | v20220301 |           |           |           |           |           |                  |
 | InstanceViewStatus_STATUS                                         | v20220301 |           | v20250401 |           |           | v20260401 |                  |
 | InterconnectBlock                                                 |           |           |           |           |           | v20260401 |                  |
@@ -300,8 +300,8 @@
 | InterconnectBlock_Spec                                            |           |           |           |           |           | v20260401 |                  |
 | KeyVaultKeyReference                                              |           |           | v20250401 |           |           |           |                  |
 | KeyVaultKeyReference_STATUS                                       |           |           | v20250401 |           |           |           |                  |
-| KeyVaultSecretReference                                           |           |           | v20250401 |           |           |           |                  |
-| KeyVaultSecretReference_STATUS                                    |           |           | v20250401 |           |           |           |                  |
+| KeyVaultSecretReference                                           |           |           | v20250401 |           |           | v20260401 |                  |
+| KeyVaultSecretReference_STATUS                                    |           |           | v20250401 |           |           | v20260401 |                  |
 | LastPatchInstallationSummary_STATUS                               |           |           | v20250401 |           |           |           |                  |
 | LinuxConfiguration                                                |           |           | v20250401 |           |           |           |                  |
 | LinuxConfiguration_STATUS                                         |           |           | v20250401 |           |           |           |                  |
@@ -511,7 +511,7 @@
 | SshPublicKeySpec                                                  |           |           | v20250401 |           |           |           |                  |
 | SshPublicKey_STATUS                                               |           |           | v20250401 |           |           |           |                  |
 | SshPublicKey_Spec                                                 |           |           | v20250401 |           |           |           |                  |
-| StatusLevelTypes                                                  |           |           | v20250401 |           |           |           |                  |
+| StatusLevelTypes                                                  |           |           | v20250401 |           |           | v20260401 |                  |
 | StatusLevelTypes_STATUS                                           |           |           | v20250401 |           |           | v20260401 |                  |
 | StorageAccountStrategy                                            |           |           |           |           | v20260303 |           |                  |
 | StorageAccountStrategy_STATUS                                     |           |           |           |           | v20260303 |           |                  |
@@ -521,10 +521,10 @@
 | StorageAccountTypes_STATUS                                        |           |           | v20250401 |           |           |           |                  |
 | StorageProfile                                                    |           |           | v20250401 |           |           |           |                  |
 | StorageProfile_STATUS                                             |           |           | v20250401 |           |           |           |                  |
-| SubResource                                                       |           | v20241104 | v20250401 |           |           |           |                  |
+| SubResource                                                       |           | v20241104 | v20250401 |           |           | v20260401 |                  |
 | SubResourceReadOnly_STATUS                                        |           |           | v20250401 |           |           | v20260401 |                  |
 | SubResourceWithColocationStatus_STATUS                            |           |           | v20250401 |           |           |           |                  |
-| SubResource_STATUS                                                |           | v20241104 | v20250401 |           |           |           |                  |
+| SubResource_STATUS                                                |           | v20241104 | v20250401 |           |           | v20260401 |                  |
 | SystemData                                                        |           | v20241104 |           |           |           |           |                  |
 | SystemData_CreatedByType                                          |           | v20241104 |           |           |           |           |                  |
 | SystemData_CreatedByType_STATUS                                   |           | v20241104 | v20250401 | v20260302 | v20260303 | v20260401 | v20261101preview |
@@ -577,8 +577,10 @@
 | VirtualMachineEvictionPolicyTypes                                 |           |           | v20250401 |           |           |           |                  |
 | VirtualMachineEvictionPolicyTypes_STATUS                          |           |           | v20250401 |           |           |           |                  |
 | VirtualMachineExtensionHandlerInstanceView_STATUS                 |           |           | v20250401 |           |           |           |                  |
-| VirtualMachineExtensionInstanceView_STATUS                        |           |           | v20250401 |           |           |           |                  |
-| VirtualMachineExtensionProperties_STATUS                          |           |           | v20250401 |           |           |           |                  |
+| VirtualMachineExtensionInstanceView                               |           |           |           |           |           | v20260401 |                  |
+| VirtualMachineExtensionInstanceView_STATUS                        |           |           | v20250401 |           |           | v20260401 |                  |
+| VirtualMachineExtensionProperties                                 |           |           |           |           |           | v20260401 |                  |
+| VirtualMachineExtensionProperties_STATUS                          |           |           | v20250401 |           |           | v20260401 |                  |
 | VirtualMachineExtension_STATUS                                    |           |           | v20250401 |           |           |           |                  |
 | VirtualMachineHealthStatus_STATUS                                 |           |           | v20250401 |           |           |           |                  |
 | VirtualMachineIdentity                                            |           |           | v20250401 |           |           |           |                  |
@@ -616,6 +618,9 @@
 | VirtualMachineScaleSetsVirtualMachinesDiagnosticRunCommand        |           |           |           |           |           | v20260401 |                  |
 | VirtualMachineScaleSetsVirtualMachinesDiagnosticRunCommand_STATUS |           |           |           |           |           | v20260401 |                  |
 | VirtualMachineScaleSetsVirtualMachinesDiagnosticRunCommand_Spec   |           |           |           |           |           | v20260401 |                  |
+| VirtualMachineScaleSetsVirtualMachinesExtension                   |           |           |           |           |           | v20260401 |                  |
+| VirtualMachineScaleSetsVirtualMachinesExtension_STATUS            |           |           |           |           |           | v20260401 |                  |
+| VirtualMachineScaleSetsVirtualMachinesExtension_Spec              |           |           |           |           |           | v20260401 |                  |
 | VirtualMachineScaleSetsVirtualMachinesRunCommand                  |           |           |           |           |           | v20260401 |                  |
 | VirtualMachineScaleSetsVirtualMachinesRunCommand_STATUS           |           |           |           |           |           | v20260401 |                  |
 | VirtualMachineScaleSetsVirtualMachinesRunCommand_Spec             |           |           |           |           |           | v20260401 |                  |

@@ -20,6 +20,8 @@ import (
 	addons_v20180301 "github.com/highfivelabs/aso-extensions/apis/arm/addons/v20180301"
 	addons_v20180301s "github.com/highfivelabs/aso-extensions/apis/arm/addons/v20180301/storage"
 	advisor_customizations "github.com/highfivelabs/aso-extensions/apis/arm/advisor/customizations"
+	advisor_v20241118p "github.com/highfivelabs/aso-extensions/apis/arm/advisor/v20241118preview"
+	advisor_v20241118ps "github.com/highfivelabs/aso-extensions/apis/arm/advisor/v20241118preview/storage"
 	advisor_v20261001 "github.com/highfivelabs/aso-extensions/apis/arm/advisor/v20261001"
 	advisor_v20261001s "github.com/highfivelabs/aso-extensions/apis/arm/advisor/v20261001/storage"
 	agricultureplatform_customizations "github.com/highfivelabs/aso-extensions/apis/arm/agricultureplatform/customizations"
@@ -125,6 +127,8 @@ import (
 	azuresphere_v20240401 "github.com/highfivelabs/aso-extensions/apis/arm/azuresphere/v20240401"
 	azuresphere_v20240401s "github.com/highfivelabs/aso-extensions/apis/arm/azuresphere/v20240401/storage"
 	azurestack_customizations "github.com/highfivelabs/aso-extensions/apis/arm/azurestack/customizations"
+	azurestack_v20200601p "github.com/highfivelabs/aso-extensions/apis/arm/azurestack/v20200601preview"
+	azurestack_v20200601ps "github.com/highfivelabs/aso-extensions/apis/arm/azurestack/v20200601preview/storage"
 	azurestack_v20220601 "github.com/highfivelabs/aso-extensions/apis/arm/azurestack/v20220601"
 	azurestack_v20220601s "github.com/highfivelabs/aso-extensions/apis/arm/azurestack/v20220601/storage"
 	azurestackhci_customizations "github.com/highfivelabs/aso-extensions/apis/arm/azurestackhci/customizations"
@@ -470,6 +474,8 @@ import (
 	hybridcloud_v20230101p "github.com/highfivelabs/aso-extensions/apis/arm/hybridcloud/v20230101preview"
 	hybridcloud_v20230101ps "github.com/highfivelabs/aso-extensions/apis/arm/hybridcloud/v20230101preview/storage"
 	hybridcompute_customizations "github.com/highfivelabs/aso-extensions/apis/arm/hybridcompute/customizations"
+	hybridcompute_v20250113 "github.com/highfivelabs/aso-extensions/apis/arm/hybridcompute/v20250113"
+	hybridcompute_v20250113s "github.com/highfivelabs/aso-extensions/apis/arm/hybridcompute/v20250113/storage"
 	hybridcompute_v20260901 "github.com/highfivelabs/aso-extensions/apis/arm/hybridcompute/v20260901"
 	hybridcompute_v20260901s "github.com/highfivelabs/aso-extensions/apis/arm/hybridcompute/v20260901/storage"
 	hybridconnectivity_customizations "github.com/highfivelabs/aso-extensions/apis/arm/hybridconnectivity/customizations"
@@ -702,6 +708,9 @@ import (
 	portal_customizations "github.com/highfivelabs/aso-extensions/apis/arm/portal/customizations"
 	portal_v20250401p "github.com/highfivelabs/aso-extensions/apis/arm/portal/v20250401preview"
 	portal_v20250401ps "github.com/highfivelabs/aso-extensions/apis/arm/portal/v20250401preview/storage"
+	portalservices_customizations "github.com/highfivelabs/aso-extensions/apis/arm/portalservices/customizations"
+	portalservices_v20240401 "github.com/highfivelabs/aso-extensions/apis/arm/portalservices/v20240401"
+	portalservices_v20240401s "github.com/highfivelabs/aso-extensions/apis/arm/portalservices/v20240401/storage"
 	powerbidedicated_customizations "github.com/highfivelabs/aso-extensions/apis/arm/powerbidedicated/customizations"
 	powerbidedicated_v20210101 "github.com/highfivelabs/aso-extensions/apis/arm/powerbidedicated/v20210101"
 	powerbidedicated_v20210101s "github.com/highfivelabs/aso-extensions/apis/arm/powerbidedicated/v20210101/storage"
@@ -871,6 +880,8 @@ import (
 	splitio_v20240701p "github.com/highfivelabs/aso-extensions/apis/arm/splitio/v20240701preview"
 	splitio_v20240701ps "github.com/highfivelabs/aso-extensions/apis/arm/splitio/v20240701preview/storage"
 	sql_customizations "github.com/highfivelabs/aso-extensions/apis/arm/sql/customizations"
+	sql_v20140401 "github.com/highfivelabs/aso-extensions/apis/arm/sql/v20140401"
+	sql_v20140401s "github.com/highfivelabs/aso-extensions/apis/arm/sql/v20140401/storage"
 	sql_v20250101 "github.com/highfivelabs/aso-extensions/apis/arm/sql/v20250101"
 	sql_v20250101s "github.com/highfivelabs/aso-extensions/apis/arm/sql/v20250101/storage"
 	sqlvirtualmachine_customizations "github.com/highfivelabs/aso-extensions/apis/arm/sqlvirtualmachine/customizations"
@@ -1012,6 +1023,7 @@ func getKnownStorageTypes() []*registration.StorageType {
 	result = append(result, &registration.StorageType{Obj: new(aadiam_v20200301.PrivateLinkForAzureAdPrivateEndpointConnection)})
 	result = append(result, &registration.StorageType{Obj: new(aadiam_v20200701p.AzureADMetrics)})
 	result = append(result, &registration.StorageType{Obj: new(addons_v20180301.SupportPlanType)})
+	result = append(result, &registration.StorageType{Obj: new(advisor_v20241118p.Assessment)})
 	result = append(result, &registration.StorageType{Obj: new(advisor_v20261001.RecommendationsSuppression)})
 	result = append(result, &registration.StorageType{Obj: new(agricultureplatform_v20240601p.AgriService)})
 	result = append(result, &registration.StorageType{Obj: new(alertsmanagement_v20210808.ActionRule)})
@@ -2044,6 +2056,25 @@ func getKnownStorageTypes() []*registration.StorageType {
 	result = append(result, &registration.StorageType{Obj: new(appplatform_v20231201.SpringAppsDomain)})
 	result = append(result, &registration.StorageType{Obj: new(appplatform_v20231201.SpringBuildService)})
 	result = append(result, &registration.StorageType{Obj: new(appplatform_v20231201.SpringBuildServicesAgentPool)})
+	result = append(result, &registration.StorageType{
+		Obj: new(appplatform_v20231201.SpringBuildServicesBuild),
+		Indexes: []registration.Index{
+			{
+				Key:  ".spec.properties.envFromSecret",
+				Func: indexAppplatformSpringBuildServicesBuildEnvFromSecret,
+			},
+		},
+		Watches: []registration.Watch{
+			{
+				Type: &v1.Secret{},
+				MakeEventHandler: watchSecretsFactory(
+					[]string{
+						".spec.properties.envFromSecret",
+					},
+					&appplatform_v20231201.SpringBuildServicesBuildList{}),
+			},
+		},
+	})
 	result = append(result, &registration.StorageType{Obj: new(appplatform_v20231201.SpringBuildServicesBuilder)})
 	result = append(result, &registration.StorageType{
 		Obj: new(appplatform_v20231201.SpringBuildServicesBuildersBuildpackBinding),
@@ -2866,6 +2897,7 @@ func getKnownStorageTypes() []*registration.StorageType {
 	result = append(result, &registration.StorageType{Obj: new(azuresphere_v20240401.CatalogsProductsDeviceGroup)})
 	result = append(result, &registration.StorageType{Obj: new(azuresphere_v20240401.CatalogsProductsDeviceGroupsDeployment)})
 	result = append(result, &registration.StorageType{Obj: new(azuresphere_v20240401.CatalogsProductsDeviceGroupsDevice)})
+	result = append(result, &registration.StorageType{Obj: new(azurestack_v20200601p.LinkedSubscription)})
 	result = append(result, &registration.StorageType{
 		Obj: new(azurestack_v20220601.Registration),
 		Indexes: []registration.Index{
@@ -3738,6 +3770,25 @@ func getKnownStorageTypes() []*registration.StorageType {
 						".spec.properties.source.scriptUriFromSecret",
 					},
 					&compute_v20260401.VirtualMachineScaleSetsVirtualMachinesDiagnosticRunCommandList{}),
+			},
+		},
+	})
+	result = append(result, &registration.StorageType{
+		Obj: new(compute_v20260401.VirtualMachineScaleSetsVirtualMachinesExtension),
+		Indexes: []registration.Index{
+			{
+				Key:  ".spec.protectedSettings",
+				Func: indexComputeVirtualMachineScaleSetsVirtualMachinesExtensionProtectedSettings,
+			},
+		},
+		Watches: []registration.Watch{
+			{
+				Type: &v1.Secret{},
+				MakeEventHandler: watchSecretsFactory(
+					[]string{
+						".spec.protectedSettings",
+					},
+					&compute_v20260401.VirtualMachineScaleSetsVirtualMachinesExtensionList{}),
 			},
 		},
 	})
@@ -6801,6 +6852,7 @@ func getKnownStorageTypes() []*registration.StorageType {
 		},
 	})
 	result = append(result, &registration.StorageType{Obj: new(hybridcloud_v20230101p.CloudConnector)})
+	result = append(result, &registration.StorageType{Obj: new(hybridcompute_v20250113.MachinesNetworkConfiguration)})
 	result = append(result, &registration.StorageType{Obj: new(hybridcompute_v20260901.Gateway)})
 	result = append(result, &registration.StorageType{Obj: new(hybridcompute_v20260901.License)})
 	result = append(result, &registration.StorageType{Obj: new(hybridcompute_v20260901.Machine)})
@@ -8592,6 +8644,7 @@ func getKnownStorageTypes() []*registration.StorageType {
 	result = append(result, &registration.StorageType{Obj: new(policyinsights_v20241001.PolicyAttestation)})
 	result = append(result, &registration.StorageType{Obj: new(policyinsights_v20241001.PolicyRemediation)})
 	result = append(result, &registration.StorageType{Obj: new(portal_v20250401p.TenantConfiguration)})
+	result = append(result, &registration.StorageType{Obj: new(portalservices_v20240401.CopilotSetting)})
 	result = append(result, &registration.StorageType{Obj: new(powerbidedicated_v20210101.AutoScaleVCore)})
 	result = append(result, &registration.StorageType{Obj: new(powerbidedicated_v20210101.Capacity)})
 	result = append(result, &registration.StorageType{Obj: new(powerplatform_v20201030p.Account)})
@@ -9403,6 +9456,7 @@ func getKnownStorageTypes() []*registration.StorageType {
 	result = append(result, &registration.StorageType{Obj: new(sovereign_v20250227p.LandingZoneAccountsLandingZoneConfiguration)})
 	result = append(result, &registration.StorageType{Obj: new(sovereign_v20250227p.LandingZoneAccountsLandingZoneRegistration)})
 	result = append(result, &registration.StorageType{Obj: new(splitio_v20240701p.ExperimentationWorkspace)})
+	result = append(result, &registration.StorageType{Obj: new(sql_v20140401.ServersCommunicationLink)})
 	result = append(result, &registration.StorageType{Obj: new(sql_v20250101.InstancePool)})
 	result = append(result, &registration.StorageType{
 		Obj: new(sql_v20250101.ManagedInstancesAdministrator),
@@ -11064,6 +11118,8 @@ func getKnownTypes() []*registration.KnownType {
 	result = append(result, &registration.KnownType{Obj: new(aadiam_v20200701ps.AzureADMetrics)})
 	result = append(result, &registration.KnownType{Obj: new(addons_v20180301.SupportPlanType)})
 	result = append(result, &registration.KnownType{Obj: new(addons_v20180301s.SupportPlanType)})
+	result = append(result, &registration.KnownType{Obj: new(advisor_v20241118p.Assessment)})
+	result = append(result, &registration.KnownType{Obj: new(advisor_v20241118ps.Assessment)})
 	result = append(result, &registration.KnownType{Obj: new(advisor_v20261001.RecommendationsSuppression)})
 	result = append(result, &registration.KnownType{Obj: new(advisor_v20261001s.RecommendationsSuppression)})
 	result = append(result, &registration.KnownType{Obj: new(agricultureplatform_v20240601p.AgriService)})
@@ -11395,6 +11451,7 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(appplatform_v20231201.SpringAppsDomain)},
 		&registration.KnownType{Obj: new(appplatform_v20231201.SpringBuildService)},
 		&registration.KnownType{Obj: new(appplatform_v20231201.SpringBuildServicesAgentPool)},
+		&registration.KnownType{Obj: new(appplatform_v20231201.SpringBuildServicesBuild)},
 		&registration.KnownType{Obj: new(appplatform_v20231201.SpringBuildServicesBuilder)},
 		&registration.KnownType{Obj: new(appplatform_v20231201.SpringBuildServicesBuildersBuildpackBinding)},
 		&registration.KnownType{Obj: new(appplatform_v20231201.SpringCertificate)},
@@ -11423,6 +11480,7 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(appplatform_v20231201s.SpringAppsDomain)},
 		&registration.KnownType{Obj: new(appplatform_v20231201s.SpringBuildService)},
 		&registration.KnownType{Obj: new(appplatform_v20231201s.SpringBuildServicesAgentPool)},
+		&registration.KnownType{Obj: new(appplatform_v20231201s.SpringBuildServicesBuild)},
 		&registration.KnownType{Obj: new(appplatform_v20231201s.SpringBuildServicesBuilder)},
 		&registration.KnownType{Obj: new(appplatform_v20231201s.SpringBuildServicesBuildersBuildpackBinding)},
 		&registration.KnownType{Obj: new(appplatform_v20231201s.SpringCertificate)},
@@ -11662,6 +11720,8 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(azuresphere_v20240401s.CatalogsProductsDeviceGroup)},
 		&registration.KnownType{Obj: new(azuresphere_v20240401s.CatalogsProductsDeviceGroupsDeployment)},
 		&registration.KnownType{Obj: new(azuresphere_v20240401s.CatalogsProductsDeviceGroupsDevice)})
+	result = append(result, &registration.KnownType{Obj: new(azurestack_v20200601p.LinkedSubscription)})
+	result = append(result, &registration.KnownType{Obj: new(azurestack_v20200601ps.LinkedSubscription)})
 	result = append(result, &registration.KnownType{Obj: new(azurestack_v20220601.Registration)}, &registration.KnownType{Obj: new(azurestack_v20220601.RegistrationsCustomerSubscription)})
 	result = append(result, &registration.KnownType{Obj: new(azurestack_v20220601s.Registration)}, &registration.KnownType{Obj: new(azurestack_v20220601s.RegistrationsCustomerSubscription)})
 	result = append(
@@ -11998,12 +12058,14 @@ func getKnownTypes() []*registration.KnownType {
 		result,
 		&registration.KnownType{Obj: new(compute_v20260401.InterconnectBlock)},
 		&registration.KnownType{Obj: new(compute_v20260401.VirtualMachineScaleSetsVirtualMachinesDiagnosticRunCommand)},
+		&registration.KnownType{Obj: new(compute_v20260401.VirtualMachineScaleSetsVirtualMachinesExtension)},
 		&registration.KnownType{Obj: new(compute_v20260401.VirtualMachineScaleSetsVirtualMachinesRunCommand)},
 		&registration.KnownType{Obj: new(compute_v20260401.VirtualMachinesDiagnosticRunCommand)})
 	result = append(
 		result,
 		&registration.KnownType{Obj: new(compute_v20260401s.InterconnectBlock)},
 		&registration.KnownType{Obj: new(compute_v20260401s.VirtualMachineScaleSetsVirtualMachinesDiagnosticRunCommand)},
+		&registration.KnownType{Obj: new(compute_v20260401s.VirtualMachineScaleSetsVirtualMachinesExtension)},
 		&registration.KnownType{Obj: new(compute_v20260401s.VirtualMachineScaleSetsVirtualMachinesRunCommand)},
 		&registration.KnownType{Obj: new(compute_v20260401s.VirtualMachinesDiagnosticRunCommand)})
 	result = append(
@@ -13102,6 +13164,8 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(horizondb_v20261001ps.ParameterGroup)})
 	result = append(result, &registration.KnownType{Obj: new(hybridcloud_v20230101p.CloudConnection)}, &registration.KnownType{Obj: new(hybridcloud_v20230101p.CloudConnector)})
 	result = append(result, &registration.KnownType{Obj: new(hybridcloud_v20230101ps.CloudConnection)}, &registration.KnownType{Obj: new(hybridcloud_v20230101ps.CloudConnector)})
+	result = append(result, &registration.KnownType{Obj: new(hybridcompute_v20250113.MachinesNetworkConfiguration)})
+	result = append(result, &registration.KnownType{Obj: new(hybridcompute_v20250113s.MachinesNetworkConfiguration)})
 	result = append(
 		result,
 		&registration.KnownType{Obj: new(hybridcompute_v20260901.Gateway)},
@@ -14150,6 +14214,8 @@ func getKnownTypes() []*registration.KnownType {
 	result = append(result, &registration.KnownType{Obj: new(policyinsights_v20241001s.PolicyAttestation)}, &registration.KnownType{Obj: new(policyinsights_v20241001s.PolicyRemediation)})
 	result = append(result, &registration.KnownType{Obj: new(portal_v20250401p.TenantConfiguration)})
 	result = append(result, &registration.KnownType{Obj: new(portal_v20250401ps.TenantConfiguration)})
+	result = append(result, &registration.KnownType{Obj: new(portalservices_v20240401.CopilotSetting)})
+	result = append(result, &registration.KnownType{Obj: new(portalservices_v20240401s.CopilotSetting)})
 	result = append(result, &registration.KnownType{Obj: new(powerbidedicated_v20210101.AutoScaleVCore)}, &registration.KnownType{Obj: new(powerbidedicated_v20210101.Capacity)})
 	result = append(result, &registration.KnownType{Obj: new(powerbidedicated_v20210101s.AutoScaleVCore)}, &registration.KnownType{Obj: new(powerbidedicated_v20210101s.Capacity)})
 	result = append(
@@ -14658,6 +14724,8 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(sovereign_v20250227ps.LandingZoneAccountsLandingZoneRegistration)})
 	result = append(result, &registration.KnownType{Obj: new(splitio_v20240701p.ExperimentationWorkspace)})
 	result = append(result, &registration.KnownType{Obj: new(splitio_v20240701ps.ExperimentationWorkspace)})
+	result = append(result, &registration.KnownType{Obj: new(sql_v20140401.ServersCommunicationLink)})
+	result = append(result, &registration.KnownType{Obj: new(sql_v20140401s.ServersCommunicationLink)})
 	result = append(
 		result,
 		&registration.KnownType{Obj: new(sql_v20250101.InstancePool)},
@@ -15135,6 +15203,8 @@ func createScheme() *runtime.Scheme {
 	_ = aadiam_v20200701ps.AddToScheme(scheme)
 	_ = addons_v20180301.AddToScheme(scheme)
 	_ = addons_v20180301s.AddToScheme(scheme)
+	_ = advisor_v20241118p.AddToScheme(scheme)
+	_ = advisor_v20241118ps.AddToScheme(scheme)
 	_ = advisor_v20261001.AddToScheme(scheme)
 	_ = advisor_v20261001s.AddToScheme(scheme)
 	_ = agricultureplatform_v20240601p.AddToScheme(scheme)
@@ -15215,6 +15285,8 @@ func createScheme() *runtime.Scheme {
 	_ = azureresiliencemanagement_v20261001s.AddToScheme(scheme)
 	_ = azuresphere_v20240401.AddToScheme(scheme)
 	_ = azuresphere_v20240401s.AddToScheme(scheme)
+	_ = azurestack_v20200601p.AddToScheme(scheme)
+	_ = azurestack_v20200601ps.AddToScheme(scheme)
 	_ = azurestack_v20220601.AddToScheme(scheme)
 	_ = azurestack_v20220601s.AddToScheme(scheme)
 	_ = azurestackhci_v20261001.AddToScheme(scheme)
@@ -15465,6 +15537,8 @@ func createScheme() *runtime.Scheme {
 	_ = horizondb_v20261001ps.AddToScheme(scheme)
 	_ = hybridcloud_v20230101p.AddToScheme(scheme)
 	_ = hybridcloud_v20230101ps.AddToScheme(scheme)
+	_ = hybridcompute_v20250113.AddToScheme(scheme)
+	_ = hybridcompute_v20250113s.AddToScheme(scheme)
 	_ = hybridcompute_v20260901.AddToScheme(scheme)
 	_ = hybridcompute_v20260901s.AddToScheme(scheme)
 	_ = hybridconnectivity_v20270101.AddToScheme(scheme)
@@ -15637,6 +15711,8 @@ func createScheme() *runtime.Scheme {
 	_ = policyinsights_v20241001s.AddToScheme(scheme)
 	_ = portal_v20250401p.AddToScheme(scheme)
 	_ = portal_v20250401ps.AddToScheme(scheme)
+	_ = portalservices_v20240401.AddToScheme(scheme)
+	_ = portalservices_v20240401s.AddToScheme(scheme)
 	_ = powerbidedicated_v20210101.AddToScheme(scheme)
 	_ = powerbidedicated_v20210101s.AddToScheme(scheme)
 	_ = powerplatform_v20201030p.AddToScheme(scheme)
@@ -15769,6 +15845,8 @@ func createScheme() *runtime.Scheme {
 	_ = sovereign_v20250227ps.AddToScheme(scheme)
 	_ = splitio_v20240701p.AddToScheme(scheme)
 	_ = splitio_v20240701ps.AddToScheme(scheme)
+	_ = sql_v20140401.AddToScheme(scheme)
+	_ = sql_v20140401s.AddToScheme(scheme)
 	_ = sql_v20250101.AddToScheme(scheme)
 	_ = sql_v20250101s.AddToScheme(scheme)
 	_ = sqlvirtualmachine_v20231001.AddToScheme(scheme)
@@ -15840,6 +15918,7 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &aadiam_customizations.PrivateLinkForAzureAdExtension{})
 	result = append(result, &aadiam_customizations.PrivateLinkForAzureAdPrivateEndpointConnectionExtension{})
 	result = append(result, &addons_customizations.SupportPlanTypeExtension{})
+	result = append(result, &advisor_customizations.AssessmentExtension{})
 	result = append(result, &advisor_customizations.RecommendationsSuppressionExtension{})
 	result = append(result, &agricultureplatform_customizations.AgriServiceExtension{})
 	result = append(result, &alertsmanagement_customizations.ActionRuleExtension{})
@@ -15992,6 +16071,7 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &appplatform_customizations.SpringAppsDomainExtension{})
 	result = append(result, &appplatform_customizations.SpringBuildServiceExtension{})
 	result = append(result, &appplatform_customizations.SpringBuildServicesAgentPoolExtension{})
+	result = append(result, &appplatform_customizations.SpringBuildServicesBuildExtension{})
 	result = append(result, &appplatform_customizations.SpringBuildServicesBuilderExtension{})
 	result = append(result, &appplatform_customizations.SpringBuildServicesBuildersBuildpackBindingExtension{})
 	result = append(result, &appplatform_customizations.SpringCertificateExtension{})
@@ -16101,6 +16181,7 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &azuresphere_customizations.CatalogsProductsDeviceGroupExtension{})
 	result = append(result, &azuresphere_customizations.CatalogsProductsDeviceGroupsDeploymentExtension{})
 	result = append(result, &azuresphere_customizations.CatalogsProductsDeviceGroupsDeviceExtension{})
+	result = append(result, &azurestack_customizations.LinkedSubscriptionExtension{})
 	result = append(result, &azurestack_customizations.RegistrationExtension{})
 	result = append(result, &azurestack_customizations.RegistrationsCustomerSubscriptionExtension{})
 	result = append(result, &azurestackhci_customizations.ClusterExtension{})
@@ -16242,6 +16323,7 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &compute_customizations.SshPublicKeyExtension{})
 	result = append(result, &compute_customizations.VirtualMachineExtension{})
 	result = append(result, &compute_customizations.VirtualMachineScaleSetsVirtualMachinesDiagnosticRunCommandExtension{})
+	result = append(result, &compute_customizations.VirtualMachineScaleSetsVirtualMachinesExtensionExtension{})
 	result = append(result, &compute_customizations.VirtualMachineScaleSetsVirtualMachinesRunCommandExtension{})
 	result = append(result, &compute_customizations.VirtualMachinesDiagnosticRunCommandExtension{})
 	result = append(result, &compute_customizations.VirtualMachinesRunCommandExtension{})
@@ -16714,6 +16796,7 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &hybridcompute_customizations.MachinesApplicationExtension{})
 	result = append(result, &hybridcompute_customizations.MachinesExtensionExtension{})
 	result = append(result, &hybridcompute_customizations.MachinesLicenseProfileExtension{})
+	result = append(result, &hybridcompute_customizations.MachinesNetworkConfigurationExtension{})
 	result = append(result, &hybridcompute_customizations.MachinesRunCommandExtension{})
 	result = append(result, &hybridcompute_customizations.PrivateLinkScopeExtension{})
 	result = append(result, &hybridcompute_customizations.PrivateLinkScopesPrivateEndpointConnectionExtension{})
@@ -17171,6 +17254,7 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &policyinsights_customizations.PolicyAttestationExtension{})
 	result = append(result, &policyinsights_customizations.PolicyRemediationExtension{})
 	result = append(result, &portal_customizations.TenantConfigurationExtension{})
+	result = append(result, &portalservices_customizations.CopilotSettingExtension{})
 	result = append(result, &powerbidedicated_customizations.AutoScaleVCoreExtension{})
 	result = append(result, &powerbidedicated_customizations.CapacityExtension{})
 	result = append(result, &powerplatform_customizations.AccountExtension{})
@@ -17421,6 +17505,7 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &sql_customizations.ManagedInstancesStartStopScheduleExtension{})
 	result = append(result, &sql_customizations.ManagedInstancesVulnerabilityAssessmentExtension{})
 	result = append(result, &sql_customizations.ServerTrustGroupExtension{})
+	result = append(result, &sql_customizations.ServersCommunicationLinkExtension{})
 	result = append(result, &sql_customizations.ServersDatabasesDataMaskingPolicyExtension{})
 	result = append(result, &sql_customizations.ServersDatabasesExtendedAuditingSettingExtension{})
 	result = append(result, &sql_customizations.ServersDatabasesGeoBackupPolicyExtension{})
@@ -18892,6 +18977,21 @@ func indexAppplatformSpringAppsDeploymentPassword(rawObj client.Object) []string
 		return nil
 	}
 	return obj.Spec.Properties.Source.CustomContainer.CustomContainer.ImageRegistryCredential.Password.Index()
+}
+
+// indexAppplatformSpringBuildServicesBuildEnvFromSecret an index function for appplatform_v20231201.SpringBuildServicesBuild .spec.properties.envFromSecret
+func indexAppplatformSpringBuildServicesBuildEnvFromSecret(rawObj client.Object) []string {
+	obj, ok := rawObj.(*appplatform_v20231201.SpringBuildServicesBuild)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.EnvFromSecret == nil {
+		return nil
+	}
+	return obj.Spec.Properties.EnvFromSecret.Index()
 }
 
 // indexAppplatformSpringBuildServicesBuildersBuildpackBindingSecrets an index function for appplatform_v20231201.SpringBuildServicesBuildersBuildpackBinding .spec.properties.launchProperties.secrets
@@ -21662,6 +21762,18 @@ func indexComputeVirtualMachineScaleSetsVirtualMachinesDiagnosticRunCommandScrip
 		return nil
 	}
 	return obj.Spec.Properties.Source.ScriptUriFromSecret.Index()
+}
+
+// indexComputeVirtualMachineScaleSetsVirtualMachinesExtensionProtectedSettings an index function for compute_v20260401.VirtualMachineScaleSetsVirtualMachinesExtension .spec.protectedSettings
+func indexComputeVirtualMachineScaleSetsVirtualMachinesExtensionProtectedSettings(rawObj client.Object) []string {
+	obj, ok := rawObj.(*compute_v20260401.VirtualMachineScaleSetsVirtualMachinesExtension)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.ProtectedSettings == nil {
+		return nil
+	}
+	return obj.Spec.ProtectedSettings.Index()
 }
 
 // indexComputeVirtualMachineScaleSetsVirtualMachinesRunCommandErrorBlobUriFromSecret an index function for compute_v20260401.VirtualMachineScaleSetsVirtualMachinesRunCommand .spec.errorBlobUriFromSecret

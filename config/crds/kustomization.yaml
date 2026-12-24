@@ -9,6 +9,7 @@ resources:
 - aadiam.azure.hfl.dev_privatelinkforazureadprivateendpointconnections.yaml
 - aadiam.azure.hfl.dev_privatelinkforazureads.yaml
 - addons.azure.hfl.dev_supportplantypes.yaml
+- advisor.azure.hfl.dev_assessments.yaml
 - advisor.azure.hfl.dev_recommendationssuppressions.yaml
 - agricultureplatform.azure.hfl.dev_agriservices.yaml
 - alertsmanagement.azure.hfl.dev_actionrules.yaml
@@ -163,6 +164,7 @@ resources:
 - appplatform.azure.hfl.dev_springbuildservicesagentpools.yaml
 - appplatform.azure.hfl.dev_springbuildservicesbuilders.yaml
 - appplatform.azure.hfl.dev_springbuildservicesbuildersbuildpackbindings.yaml
+- appplatform.azure.hfl.dev_springbuildservicesbuilds.yaml
 - appplatform.azure.hfl.dev_springcertificates.yaml
 - appplatform.azure.hfl.dev_springconfigservers.yaml
 - appplatform.azure.hfl.dev_springconfigurationservices.yaml
@@ -270,6 +272,7 @@ resources:
 - azuresphere.azure.hfl.dev_catalogsproductsdevicegroups.yaml
 - azuresphere.azure.hfl.dev_catalogsproductsdevicegroupsdeployments.yaml
 - azuresphere.azure.hfl.dev_catalogsproductsdevicegroupsdevices.yaml
+- azurestack.azure.hfl.dev_linkedsubscriptions.yaml
 - azurestack.azure.hfl.dev_registrations.yaml
 - azurestack.azure.hfl.dev_registrationscustomersubscriptions.yaml
 - azurestackhci.azure.hfl.dev_clusters.yaml
@@ -411,6 +414,7 @@ resources:
 - compute.azure.hfl.dev_sshpublickeys.yaml
 - compute.azure.hfl.dev_virtualmachines.yaml
 - compute.azure.hfl.dev_virtualmachinescalesetsvirtualmachinesdiagnosticruncommands.yaml
+- compute.azure.hfl.dev_virtualmachinescalesetsvirtualmachinesextensions.yaml
 - compute.azure.hfl.dev_virtualmachinescalesetsvirtualmachinesruncommands.yaml
 - compute.azure.hfl.dev_virtualmachinesdiagnosticruncommands.yaml
 - compute.azure.hfl.dev_virtualmachinesruncommands.yaml
@@ -885,6 +889,7 @@ resources:
 - hybridcompute.azure.hfl.dev_machinesapplications.yaml
 - hybridcompute.azure.hfl.dev_machinesextensions.yaml
 - hybridcompute.azure.hfl.dev_machineslicenseprofiles.yaml
+- hybridcompute.azure.hfl.dev_machinesnetworkconfigurations.yaml
 - hybridcompute.azure.hfl.dev_machinesruncommands.yaml
 - hybridcompute.azure.hfl.dev_privatelinkscopes.yaml
 - hybridcompute.azure.hfl.dev_privatelinkscopesprivateendpointconnections.yaml
@@ -1345,6 +1350,7 @@ resources:
 - policyinsights.azure.hfl.dev_policyattestations.yaml
 - policyinsights.azure.hfl.dev_policyremediations.yaml
 - portal.azure.hfl.dev_tenantconfigurations.yaml
+- portalservices.azure.hfl.dev_copilotsettings.yaml
 - powerbidedicated.azure.hfl.dev_autoscalevcores.yaml
 - powerbidedicated.azure.hfl.dev_capacities.yaml
 - powerplatform.azure.hfl.dev_accounts.yaml
@@ -1598,6 +1604,7 @@ resources:
 - sql.azure.hfl.dev_managedinstancessqlagents.yaml
 - sql.azure.hfl.dev_managedinstancesstartstopschedules.yaml
 - sql.azure.hfl.dev_managedinstancesvulnerabilityassessments.yaml
+- sql.azure.hfl.dev_serverscommunicationlinks.yaml
 - sql.azure.hfl.dev_serversdatabasesdatamaskingpolicies.yaml
 - sql.azure.hfl.dev_serversdatabasesextendedauditingsettings.yaml
 - sql.azure.hfl.dev_serversdatabasesgeobackuppolicies.yaml

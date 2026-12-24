@@ -190,6 +190,7 @@ rules:
   - platformvalidation.azure.hfl.dev
   - policyinsights.azure.hfl.dev
   - portal.azure.hfl.dev
+  - portalservices.azure.hfl.dev
   - powerbidedicated.azure.hfl.dev
   - powerplatform.azure.hfl.dev
   - professionalservice.azure.hfl.dev
@@ -435,6 +436,7 @@ rules:
   - platformvalidation.azure.hfl.dev
   - policyinsights.azure.hfl.dev
   - portal.azure.hfl.dev
+  - portalservices.azure.hfl.dev
   - powerbidedicated.azure.hfl.dev
   - powerplatform.azure.hfl.dev
   - professionalservice.azure.hfl.dev

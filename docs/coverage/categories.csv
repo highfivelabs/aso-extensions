@@ -1,5 +1,5 @@
 category,services,resources_total,resources_official,resources_ours_beyond,attributes_total,attributes_official,attributes_ours_beyond,attributes_uncovered,pct_official,pct_ours_beyond,pct_uncovered,attributes_distinct_total,attributes_distinct_official,attributes_distinct_ours_beyond,attributes_distinct_uncovered,pct_distinct_official,pct_distinct_ours_beyond,pct_distinct_uncovered
 platform-foundation,18,246,80,158,4675,2019,2070,586,43.2,44.3,12.5,3147,1489,1454,204,47.3,46.2,6.5
 security-adjacent,7,93,4,89,1049,90,881,78,8.6,84.0,7.4,999,90,837,72,9.0,83.8,7.2
-application,35,823,203,536,14821,4900,6931,2990,33.1,46.8,20.2,9670,3705,4434,1531,38.3,45.9,15.8
-other,230,1262,12,920,22824,111,13742,8971,0.5,60.2,39.3,18773,116,11253,7404,0.6,59.9,39.4
+application,35,823,203,538,14821,4900,6958,2963,33.1,46.9,20.0,9670,3705,4437,1528,38.3,45.9,15.8
+other,230,1262,12,925,22824,111,13760,8953,0.5,60.3,39.2,18773,116,11271,7386,0.6,60.0,39.3

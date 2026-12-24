@@ -202,6 +202,96 @@ VirtualMachineScaleSetsVirtualMachinesDiagnosticRunCommand: Resource
     ├── Tags: map[string]string
     └── Type: *string
 
+VirtualMachineScaleSetsVirtualMachinesExtension: Resource
+├── Owner: compute/v20260401.VirtualMachineScaleSets_VirtualMachine
+├── Spec: Object (18 properties)
+│   ├── AutoUpgradeMinorVersion: *bool
+│   ├── AzureName: string
+│   ├── EnableAutomaticUpgrade: *bool
+│   ├── ForceUpdateTag: *string
+│   ├── InstanceView: *Object (6 properties)
+│   │   ├── Name: *string
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   ├── Statuses: Object (6 properties)[]
+│   │   │   ├── Code: *string
+│   │   │   ├── DisplayStatus: *string
+│   │   │   ├── Level: *string
+│   │   │   ├── Message: *string
+│   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   └── Time: *string
+│   │   ├── Substatuses: Object (6 properties)[]
+│   │   │   ├── Code: *string
+│   │   │   ├── DisplayStatus: *string
+│   │   │   ├── Level: *string
+│   │   │   ├── Message: *string
+│   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   └── Time: *string
+│   │   ├── Type: *string
+│   │   └── TypeHandlerVersion: *string
+│   ├── Location: *string
+│   ├── OperatorSpec: *Object (3 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── OriginalVersion: string
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── PropertyBag: genruntime.PropertyBag
+│   ├── ProtectedSettings: *genruntime.SecretMapReference
+│   ├── ProtectedSettingsFromKeyVault: *Object (3 properties)
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   ├── SecretUrl: *string
+│   │   └── SourceVault: *Object (2 properties)
+│   │       ├── PropertyBag: genruntime.PropertyBag
+│   │       └── Reference: *genruntime.ResourceReference
+│   ├── ProvisionAfterExtensions: string[]
+│   ├── Publisher: *string
+│   ├── Settings: *v1.JSON
+│   ├── SuppressFailures: *bool
+│   ├── Type: *string
+│   └── TypeHandlerVersion: *string
+└── Status: Object (18 properties)
+    ├── AutoUpgradeMinorVersion: *bool
+    ├── Conditions: conditions.Condition[]
+    ├── EnableAutomaticUpgrade: *bool
+    ├── ForceUpdateTag: *string
+    ├── Id: *string
+    ├── InstanceView: *Object (6 properties)
+    │   ├── Name: *string
+    │   ├── PropertyBag: genruntime.PropertyBag
+    │   ├── Statuses: Object (6 properties)[]
+    │   │   ├── Code: *string
+    │   │   ├── DisplayStatus: *string
+    │   │   ├── Level: *string
+    │   │   ├── Message: *string
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   └── Time: *string
+    │   ├── Substatuses: Object (6 properties)[]
+    │   │   ├── Code: *string
+    │   │   ├── DisplayStatus: *string
+    │   │   ├── Level: *string
+    │   │   ├── Message: *string
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   └── Time: *string
+    │   ├── Type: *string
+    │   └── TypeHandlerVersion: *string
+    ├── Location: *string
+    ├── Name: *string
+    ├── PropertiesType: *string
+    ├── PropertyBag: genruntime.PropertyBag
+    ├── ProtectedSettingsFromKeyVault: *Object (3 properties)
+    │   ├── PropertyBag: genruntime.PropertyBag
+    │   ├── SecretUrl: *string
+    │   └── SourceVault: *Object (2 properties)
+    │       ├── Id: *string
+    │       └── PropertyBag: genruntime.PropertyBag
+    ├── ProvisionAfterExtensions: string[]
+    ├── ProvisioningState: *string
+    ├── Publisher: *string
+    ├── Settings: *v1.JSON
+    ├── SuppressFailures: *bool
+    ├── Type: *string
+    └── TypeHandlerVersion: *string
+
 VirtualMachineScaleSetsVirtualMachinesRunCommand: Resource
 ├── Owner: compute/v20260401.VirtualMachineScaleSets_VirtualMachine
 ├── Spec: Object (22 properties)

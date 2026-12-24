@@ -33,7 +33,7 @@ microsoft.aadiam,microsoft.aadiam/diagnosticSettings,9,,0,aadiam.azure.hfl.dev/D
 microsoft.aadiam,microsoft.aadiam/privateLinkForAzureAd,7,,0,aadiam.azure.hfl.dev/PrivateLinkForAzureAd,7,0,false,spec_api=2020-03-01; ours_api=2020-03-01,7,0,7,0
 microsoft.aadiam,microsoft.aadiam/privateLinkForAzureAd/privateEndpointConnections,5,,0,aadiam.azure.hfl.dev/PrivateLinkForAzureAdPrivateEndpointConnection,5,0,false,spec_api=2020-03-01; ours_api=2020-03-01,5,0,5,0
 Microsoft.Addons,Microsoft.Addons/supportProviders/supportPlanTypes,0,,0,addons.azure.hfl.dev/SupportPlanType,0,0,false,spec_api=2018-03-01; spec-preview-only; ours_api=2018-03-01,0,0,0,0
-Microsoft.Advisor,Microsoft.Advisor/assessments,3,,0,,0,3,false,spec_api=2024-11-18-preview; spec-preview-only,3,0,0,3
+Microsoft.Advisor,Microsoft.Advisor/assessments,3,,0,advisor.azure.hfl.dev/Assessment,3,0,false,spec_api=2024-11-18-preview; spec-preview-only; ours_api=2024-11-18-preview,3,0,3,0
 Microsoft.Advisor,Microsoft.Advisor/configurations,9,,0,,0,9,false,spec_api=2026-10-01,9,0,0,9
 Microsoft.Advisor,Microsoft.Advisor/recommendations/suppressions,2,,0,advisor.azure.hfl.dev/RecommendationsSuppression,2,0,false,spec_api=2026-10-01; ours_api=2026-10-01,2,0,2,0
 Microsoft.AgFoodPlatform,Microsoft.AgFoodPlatform/farmBeats,6,,0,,0,6,false,spec_api=2023-06-01-preview; spec-preview-only,6,0,0,6
@@ -224,7 +224,7 @@ Microsoft.AppPlatform,Microsoft.AppPlatform/Spring/buildServices,2,,0,appplatfor
 Microsoft.AppPlatform,Microsoft.AppPlatform/Spring/buildServices/agentPools,1,,0,appplatform.azure.hfl.dev/SpringBuildServicesAgentPool,1,0,false,spec_api=2023-12-01; ours_api=2023-12-01,1,0,1,0
 Microsoft.AppPlatform,Microsoft.AppPlatform/Spring/buildServices/builders,4,,0,appplatform.azure.hfl.dev/SpringBuildServicesBuilder,4,0,false,spec_api=2023-12-01; ours_api=2023-12-01,4,0,4,0
 Microsoft.AppPlatform,Microsoft.AppPlatform/Spring/buildServices/builders/buildpackBindings,3,,0,appplatform.azure.hfl.dev/SpringBuildServicesBuildersBuildpackBinding,2,1,false,spec_api=2023-12-01; ours_api=2023-12-01,3,0,2,1
-Microsoft.AppPlatform,Microsoft.AppPlatform/Spring/buildServices/builds,8,,0,,0,8,false,spec_api=2023-12-01,8,0,0,8
+Microsoft.AppPlatform,Microsoft.AppPlatform/Spring/buildServices/builds,8,,0,appplatform.azure.hfl.dev/SpringBuildServicesBuild,8,0,false,spec_api=2023-12-01; ours_api=2023-12-01,8,0,8,0
 Microsoft.AppPlatform,Microsoft.AppPlatform/Spring/certificates,7,,0,appplatform.azure.hfl.dev/SpringCertificate,7,0,false,spec_api=2023-12-01; ours_api=2023-12-01,7,0,7,0
 Microsoft.AppPlatform,Microsoft.AppPlatform/Spring/configServers,22,,0,appplatform.azure.hfl.dev/SpringConfigServer,20,2,false,spec_api=2023-12-01; ours_api=2023-12-01,22,0,20,2
 Microsoft.AppPlatform,Microsoft.AppPlatform/Spring/configurationServices,14,,0,appplatform.azure.hfl.dev/SpringConfigurationService,14,0,false,spec_api=2023-12-01; ours_api=2023-12-01,14,0,14,0
@@ -455,7 +455,7 @@ Microsoft.AzureSphere,Microsoft.AzureSphere/catalogs/products,1,,0,azuresphere.a
 Microsoft.AzureSphere,Microsoft.AzureSphere/catalogs/products/deviceGroups,5,,0,azuresphere.azure.hfl.dev/CatalogsProductsDeviceGroup,5,0,false,spec_api=2024-04-01; ours_api=2024-04-01,5,0,5,0
 Microsoft.AzureSphere,Microsoft.AzureSphere/catalogs/products/deviceGroups/deployments,4,,0,azuresphere.azure.hfl.dev/CatalogsProductsDeviceGroupsDeployment,4,0,false,spec_api=2024-04-01; ours_api=2024-04-01; embedded-child=Microsoft.AzureSphere/catalogs/images:3,4,0,4,0
 Microsoft.AzureSphere,Microsoft.AzureSphere/catalogs/products/deviceGroups/devices,1,,0,azuresphere.azure.hfl.dev/CatalogsProductsDeviceGroupsDevice,1,0,false,spec_api=2024-04-01; ours_api=2024-04-01,1,0,1,0
-Microsoft.AzureStack,Microsoft.AzureStack/linkedSubscriptions,3,,0,,0,3,false,spec_api=2020-06-01-preview; spec-preview-only,3,0,0,3
+Microsoft.AzureStack,Microsoft.AzureStack/linkedSubscriptions,3,,0,azurestack.azure.hfl.dev/LinkedSubscription,3,0,false,spec_api=2020-06-01-preview; spec-preview-only; ours_api=2020-06-01-preview,3,0,3,0
 Microsoft.AzureStack,Microsoft.AzureStack/registrations,2,,0,azurestack.azure.hfl.dev/Registration,2,0,false,spec_api=2022-06-01; ours_api=2022-06-01,2,0,2,0
 Microsoft.AzureStack,Microsoft.AzureStack/registrations/customerSubscriptions,2,,0,azurestack.azure.hfl.dev/RegistrationsCustomerSubscription,2,0,false,spec_api=2022-06-01; ours_api=2022-06-01,2,0,2,0
 Microsoft.AzureStackHCI,Microsoft.AzureStackHCI/clusters,19,,0,azurestackhci.azure.hfl.dev/Cluster,15,4,false,spec_api=2026-10-01; ours_api=2026-10-01,19,0,15,4
@@ -650,13 +650,13 @@ Microsoft.Compute,Microsoft.Compute/snapshots,55,compute.azure.com/Snapshot,52,,
 Microsoft.Compute,Microsoft.Compute/sshPublicKeys,3,,0,compute.azure.hfl.dev/SshPublicKey,3,0,false,spec_api=2026-04-01; ours_api=2025-04-01; ours-api-differs-from-spec,3,0,3,0
 Microsoft.Compute,Microsoft.Compute/virtualMachines,218,compute.azure.com/VirtualMachine,169,compute.azure.hfl.dev/VirtualMachine,34,15,false,spec_api=2026-04-01; official_api=2022-03-01; official-api-differs-from-spec; ours_api=2025-04-01; ours-api-differs-from-spec,197,153,29,15
 Microsoft.Compute,Microsoft.Compute/virtualMachines/diagnosticRunCommands,24,,0,compute.azure.hfl.dev/VirtualMachinesDiagnosticRunCommand,24,0,false,spec_api=2026-04-01; ours_api=2026-04-01,24,0,24,0
-Microsoft.Compute,Microsoft.Compute/virtualMachines/extensions,27,compute.azure.com/VirtualMachinesExtension,26,,0,1,false,spec_api=2026-04-01; official_api=2022-03-01; official-api-differs-from-spec,27,26,0,1
+Microsoft.Compute,Microsoft.Compute/virtualMachines/extensions,27,compute.azure.com/VirtualMachinesExtension,26,,0,1,false,spec_api=2026-04-01; official_api=2022-03-01; official-api-differs-from-spec,27,26,1,0
 Microsoft.Compute,Microsoft.Compute/virtualMachines/runCommands,24,,0,compute.azure.hfl.dev/VirtualMachinesRunCommand,15,9,false,spec_api=2026-04-01; ours_api=2022-03-01; ours-api-differs-from-spec,2,0,2,0
 Microsoft.Compute,Microsoft.Compute/virtualMachineScaleSets,268,compute.azure.com/VirtualMachineScaleSet,176,,0,92,false,spec_api=2026-04-01; official_api=2022-03-01; official-api-differs-from-spec; embedded-child=Microsoft.Compute/virtualMachineScaleSets/extensions:13,132,83,0,49
 Microsoft.Compute,Microsoft.Compute/virtualMachineScaleSets/extensions,12,compute.azure.com/VirtualMachineScaleSetsExtension,12,,0,0,false,spec_api=2026-04-01; official_api=2022-03-01; official-api-differs-from-spec,12,12,0,0
 Microsoft.Compute,Microsoft.Compute/virtualMachineScaleSets/virtualMachines,225,,0,,0,225,false,spec_api=2026-04-01,54,34,0,20
 Microsoft.Compute,Microsoft.Compute/virtualMachineScaleSets/virtualMachines/diagnosticRunCommands,24,,0,compute.azure.hfl.dev/VirtualMachineScaleSetsVirtualMachinesDiagnosticRunCommand,24,0,false,spec_api=2026-04-01; ours_api=2026-04-01,0,0,0,0
-Microsoft.Compute,Microsoft.Compute/virtualMachineScaleSets/virtualMachines/extensions,26,,0,,0,26,false,spec_api=2026-04-01,1,0,0,1
+Microsoft.Compute,Microsoft.Compute/virtualMachineScaleSets/virtualMachines/extensions,26,,0,compute.azure.hfl.dev/VirtualMachineScaleSetsVirtualMachinesExtension,26,0,false,spec_api=2026-04-01; ours_api=2026-04-01,1,0,1,0
 Microsoft.Compute,Microsoft.Compute/virtualMachineScaleSets/virtualMachines/runCommands,24,,0,compute.azure.hfl.dev/VirtualMachineScaleSetsVirtualMachinesRunCommand,24,0,false,spec_api=2026-04-01; ours_api=2026-04-01,0,0,0,0
 Microsoft.Compute,Microsoft.Compute/workloadSpaces,3,,0,compute.azure.hfl.dev/WorkloadSpace,2,1,false,spec_api=2026-11-01-preview; spec-preview-only; ours_api=2026-11-01-preview,3,0,2,1
 Microsoft.Compute,Microsoft.Compute/workloadSpaces/capabilities,4,,0,compute.azure.hfl.dev/WorkloadSpacesCapability,4,0,false,spec_api=2026-11-01-preview; spec-preview-only; ours_api=2026-11-01-preview,4,0,4,0
@@ -1194,7 +1194,7 @@ Microsoft.HybridCompute,Microsoft.HybridCompute/machines/applications,8,,0,hybri
 Microsoft.HybridCompute,Microsoft.HybridCompute/machines/extensions,18,,0,hybridcompute.azure.hfl.dev/MachinesExtension,17,1,false,spec_api=2026-09-01; ours_api=2026-09-01,10,0,9,1
 Microsoft.HybridCompute,Microsoft.HybridCompute/machines/licenseProfiles,8,,0,hybridcompute.azure.hfl.dev/MachinesLicenseProfile,8,0,false,spec_api=2026-09-01; ours_api=2026-09-01,8,0,8,0
 Microsoft.HybridCompute,Microsoft.HybridCompute/machines/runCommands,21,,0,hybridcompute.azure.hfl.dev/MachinesRunCommand,21,0,false,spec_api=2026-09-01; ours_api=2026-09-01,21,0,21,0
-Microsoft.HybridCompute,Microsoft.HybridCompute/networkConfigurations,3,,0,,0,3,false,spec_api=2025-01-13,3,0,0,3
+Microsoft.HybridCompute,Microsoft.HybridCompute/networkConfigurations,3,,0,hybridcompute.azure.hfl.dev/MachinesNetworkConfiguration,3,0,false,spec_api=2025-01-13; ours_api=2025-01-13,3,0,3,0
 Microsoft.HybridCompute,Microsoft.HybridCompute/privateLinkScopes,5,,0,hybridcompute.azure.hfl.dev/PrivateLinkScope,5,0,false,spec_api=2026-09-01; ours_api=2026-09-01,5,0,5,0
 Microsoft.HybridCompute,Microsoft.HybridCompute/privateLinkScopes/privateEndpointConnections,3,,0,hybridcompute.azure.hfl.dev/PrivateLinkScopesPrivateEndpointConnection,3,0,false,spec_api=2026-09-01; ours_api=2026-09-01,3,0,3,0
 Microsoft.HybridCompute,Microsoft.HybridCompute/settings,1,,0,hybridcompute.azure.hfl.dev/Setting,1,0,false,spec_api=2026-09-01; ours_api=2026-09-01,1,0,1,0
@@ -1792,7 +1792,7 @@ Microsoft.Portal,Microsoft.Portal/locations/consoles,0,,0,,0,0,false,spec_api=20
 Microsoft.Portal,Microsoft.Portal/locations/userSettings,8,,0,,0,8,false,spec_api=2018-10-01,8,0,0,8
 Microsoft.Portal,Microsoft.Portal/tenantConfigurations,1,,0,portal.azure.hfl.dev/TenantConfiguration,1,0,false,spec_api=2025-04-01-preview; spec-preview-only; ours_api=2025-04-01-preview,1,0,1,0
 Microsoft.Portal,Microsoft.Portal/userSettings,8,,0,,0,8,false,spec_api=2018-10-01,0,0,0,0
-Microsoft.PortalServices,Microsoft.PortalServices/copilotSettings,1,,0,,0,1,false,spec_api=2024-04-01,1,0,0,1
+Microsoft.PortalServices,Microsoft.PortalServices/copilotSettings,1,,0,portalservices.azure.hfl.dev/CopilotSetting,1,0,false,spec_api=2024-04-01; ours_api=2024-04-01,1,0,1,0
 Microsoft.PowerBI,Microsoft.PowerBI/privateLinkServicesForPowerBI,8,,0,,0,8,false,spec_api=2020-06-01; embedded-child=Microsoft.PowerBI/privateLinkServicesForPowerBI/privateEndpointConnections:5,3,0,0,3
 Microsoft.PowerBI,Microsoft.PowerBI/privateLinkServicesForPowerBI/privateEndpointConnections,5,,0,,0,5,false,spec_api=2020-06-01,5,0,0,5
 Microsoft.PowerBI,Microsoft.PowerBI/workspaceCollections,4,,0,,0,4,false,spec_api=2016-01-29,4,0,0,4
@@ -2095,7 +2095,7 @@ Microsoft.Sql,Microsoft.Sql/servers/advisors,1,,0,,0,1,false,spec_api=2014-04-01
 Microsoft.Sql,Microsoft.Sql/servers/auditingPolicies,11,,0,,0,11,false,spec_api=2014-04-01,11,0,0,11
 Microsoft.Sql,Microsoft.Sql/servers/auditingSettings,11,sql.azure.com/ServersAuditingSetting,11,,0,0,false,spec_api=2025-01-01; official_api=2025-01-01,11,11,0,0
 Microsoft.Sql,Microsoft.Sql/servers/azureADOnlyAuthentications,1,sql.azure.com/ServersAzureADOnlyAuthentication,1,,0,0,false,spec_api=2025-01-01; official_api=2025-01-01,1,1,0,0
-Microsoft.Sql,Microsoft.Sql/servers/communicationLinks,1,,0,,0,1,false,spec_api=2014-04-01,1,0,0,1
+Microsoft.Sql,Microsoft.Sql/servers/communicationLinks,1,,0,sql.azure.hfl.dev/ServersCommunicationLink,1,0,false,spec_api=2014-04-01; ours_api=2014-04-01,1,0,1,0
 Microsoft.Sql,Microsoft.Sql/servers/connectionPolicies,1,sql.azure.com/ServersConnectionPolicy,1,,0,0,false,spec_api=2025-01-01; official_api=2025-01-01,1,1,0,0
 Microsoft.Sql,Microsoft.Sql/servers/databases,43,sql.azure.com/ServersDatabase,42,,0,1,false,spec_api=2025-01-01; official_api=2025-01-01,38,37,0,1
 Microsoft.Sql,Microsoft.Sql/servers/databases/advancedThreatProtectionSettings,1,sql.azure.com/ServersDatabasesAdvancedThreatProtectionSetting,1,,0,0,false,spec_api=2025-01-01; official_api=2025-01-01,1,1,0,0

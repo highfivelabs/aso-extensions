@@ -1589,7 +1589,13 @@ augmentConversionForApiEntityReference_STATUS: Interface
 
 augmentConversionForCommonUserAssignedIdentitiesValue_STATUS: Interface
 
+augmentConversionForInstanceViewStatus: Interface
+
 augmentConversionForInstanceViewStatus_STATUS: Interface
+
+augmentConversionForKeyVaultSecretReference: Interface
+
+augmentConversionForKeyVaultSecretReference_STATUS: Interface
 
 augmentConversionForPlacement: Interface
 
@@ -1599,9 +1605,15 @@ augmentConversionForSku: Interface
 
 augmentConversionForSku_STATUS: Interface
 
+augmentConversionForSubResource: Interface
+
 augmentConversionForSubResourceReadOnly_STATUS: Interface
+
+augmentConversionForSubResource_STATUS: Interface
 
 augmentConversionForSystemData_STATUS: Interface
 
 augmentConversionForUserAssignedIdentityDetails: Interface
+
+augmentConversionForVirtualMachineExtensionInstanceView_STATUS: Interface
 

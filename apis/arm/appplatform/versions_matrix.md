@@ -53,6 +53,11 @@
 | AzureFileVolume_Type_STATUS                                 | v20231201 |
 | BindingResourceProperties                                   | v20231201 |
 | BindingResourceProperties_STATUS                            | v20231201 |
+| BuildProperties                                             | v20231201 |
+| BuildProperties_ProvisioningState_STATUS                    | v20231201 |
+| BuildProperties_STATUS                                      | v20231201 |
+| BuildResourceRequests                                       | v20231201 |
+| BuildResourceRequests_STATUS                                | v20231201 |
 | BuildResultUserSourceInfo                                   | v20231201 |
 | BuildResultUserSourceInfo_STATUS                            | v20231201 |
 | BuildResultUserSourceInfo_Type                              | v20231201 |
@@ -81,6 +86,8 @@
 | BuildpacksGroupProperties_STATUS                            | v20231201 |
 | CertificateProperties                                       | v20231201 |
 | CertificateProperties_STATUS                                | v20231201 |
+| CertificateReference                                        | v20231201 |
+| CertificateReference_STATUS                                 | v20231201 |
 | ClusterResourceProperties                                   | v20231201 |
 | ClusterResourceProperties_PowerState_STATUS                 | v20231201 |
 | ClusterResourceProperties_ProvisioningState_STATUS          | v20231201 |
@@ -304,6 +311,9 @@
 | SpringBuildServicesAgentPool                                | v20231201 |
 | SpringBuildServicesAgentPool_STATUS                         | v20231201 |
 | SpringBuildServicesAgentPool_Spec                           | v20231201 |
+| SpringBuildServicesBuild                                    | v20231201 |
+| SpringBuildServicesBuild_STATUS                             | v20231201 |
+| SpringBuildServicesBuild_Spec                               | v20231201 |
 | SpringBuildServicesBuilder                                  | v20231201 |
 | SpringBuildServicesBuilder_STATUS                           | v20231201 |
 | SpringBuildServicesBuilder_Spec                             | v20231201 |
@@ -357,7 +367,10 @@
 | StorageAccount_StorageType_STATUS                           | v20231201 |
 | StorageProperties                                           | v20231201 |
 | StorageProperties_STATUS                                    | v20231201 |
+| SystemData                                                  | v20231201 |
+| SystemData_CreatedByType                                    | v20231201 |
 | SystemData_CreatedByType_STATUS                             | v20231201 |
+| SystemData_LastModifiedByType                               | v20231201 |
 | SystemData_LastModifiedByType_STATUS                        | v20231201 |
 | SystemData_STATUS                                           | v20231201 |
 | TCPSocketAction                                             | v20231201 |
@@ -366,6 +379,8 @@
 | TCPSocketAction_Type_STATUS                                 | v20231201 |
 | TemporaryDisk                                               | v20231201 |
 | TemporaryDisk_STATUS                                        | v20231201 |
+| TriggeredBuildResult_ProvisioningState_STATUS               | v20231201 |
+| TriggeredBuildResult_STATUS                                 | v20231201 |
 | UserAssignedIdentityDetails                                 | v20231201 |
 | UserAssignedManagedIdentity_STATUS                          | v20231201 |
 | UserSourceInfo                                              | v20231201 |

@@ -6,6 +6,7 @@ aadiam.azure.hfl.dev/DiagnosticSetting,microsoft.aadiam/diagnosticSettings,confo
 aadiam.azure.hfl.dev/PrivateLinkForAzureAd,microsoft.aadiam/privateLinkForAzureAd,conformance,,no Upjet resource,,,,,,,,
 aadiam.azure.hfl.dev/PrivateLinkForAzureAdPrivateEndpointConnection,microsoft.aadiam/privateLinkForAzureAd/privateEndpointConnections,conformance,,no Upjet resource,,,,,,,,
 addons.azure.hfl.dev/SupportPlanType,Microsoft.Addons/supportProviders/supportPlanTypes,conformance,,no Upjet resource,,,,,,,,
+advisor.azure.hfl.dev/Assessment,Microsoft.Advisor/assessments,conformance,,no Upjet resource,,,,,,,,
 advisor.azure.hfl.dev/RecommendationsSuppression,Microsoft.Advisor/recommendations/suppressions,conformance,azurerm_advisor_suppression,false,0,0,0,0,0,0,0,differs
 agricultureplatform.azure.hfl.dev/AgriService,Microsoft.AgriculturePlatform/agriServices,conformance,,no Upjet resource,,,,,,,,
 alertsmanagement.azure.hfl.dev/ActionRule,Microsoft.AlertsManagement/actionRules,conformance,,no Upjet resource,,,,,,,,
@@ -159,6 +160,7 @@ appplatform.azure.hfl.dev/SpringAppsDeployment,Microsoft.AppPlatform/Spring/apps
 appplatform.azure.hfl.dev/SpringAppsDomain,Microsoft.AppPlatform/Spring/apps/domains,conformance,,no Upjet resource,,,,,,,,
 appplatform.azure.hfl.dev/SpringBuildService,Microsoft.AppPlatform/Spring/buildServices,conformance,,no Upjet resource,,,,,,,,
 appplatform.azure.hfl.dev/SpringBuildServicesAgentPool,Microsoft.AppPlatform/Spring/buildServices/agentPools,conformance,,no Upjet resource,,,,,,,,
+appplatform.azure.hfl.dev/SpringBuildServicesBuild,Microsoft.AppPlatform/Spring/buildServices/builds,conformance,,no Upjet resource,,,,,,,,
 appplatform.azure.hfl.dev/SpringBuildServicesBuilder,Microsoft.AppPlatform/Spring/buildServices/builders,conformance,,no Upjet resource,,,,,,,,
 appplatform.azure.hfl.dev/SpringBuildServicesBuildersBuildpackBinding,Microsoft.AppPlatform/Spring/buildServices/builders/buildpackBindings,conformance,,no Upjet resource,,,,,,,,
 appplatform.azure.hfl.dev/SpringCertificate,Microsoft.AppPlatform/Spring/certificates,conformance,,no Upjet resource,,,,,,,,
@@ -267,6 +269,7 @@ azuresphere.azure.hfl.dev/CatalogsProduct,Microsoft.AzureSphere/catalogs/product
 azuresphere.azure.hfl.dev/CatalogsProductsDeviceGroup,Microsoft.AzureSphere/catalogs/products/deviceGroups,conformance,,no Upjet resource,,,,,,,,
 azuresphere.azure.hfl.dev/CatalogsProductsDeviceGroupsDeployment,Microsoft.AzureSphere/catalogs/products/deviceGroups/deployments,conformance,,no Upjet resource,,,,,,,,
 azuresphere.azure.hfl.dev/CatalogsProductsDeviceGroupsDevice,Microsoft.AzureSphere/catalogs/products/deviceGroups/devices,conformance,,no Upjet resource,,,,,,,,
+azurestack.azure.hfl.dev/LinkedSubscription,Microsoft.AzureStack/linkedSubscriptions,conformance,,no Upjet resource,,,,,,,,
 azurestack.azure.hfl.dev/Registration,Microsoft.AzureStack/registrations,conformance,,no Upjet resource,,,,,,,,
 azurestack.azure.hfl.dev/RegistrationsCustomerSubscription,Microsoft.AzureStack/registrations/customerSubscriptions,conformance,,no Upjet resource,,,,,,,,
 azurestackhci.azure.hfl.dev/Cluster,Microsoft.AzureStackHCI/clusters,conformance,azurerm_stack_hci_cluster,true,0,1,0,0,0,1,0,agrees
@@ -408,6 +411,7 @@ compute.azure.hfl.dev/RestorePointCollectionsRestorePoint,Microsoft.Compute/rest
 compute.azure.hfl.dev/SshPublicKey,Microsoft.Compute/sshPublicKeys,conformance,azurerm_ssh_public_key,true,0,1,0,0,0,1,1,agrees
 compute.azure.hfl.dev/VirtualMachine,Microsoft.Compute/virtualMachines,conformance,,no Upjet resource,,,,,,,,
 compute.azure.hfl.dev/VirtualMachineScaleSetsVirtualMachinesDiagnosticRunCommand,Microsoft.Compute/virtualMachineScaleSets/virtualMachines/diagnosticRunCommands,conformance,,no Upjet resource,,,,,,,,
+compute.azure.hfl.dev/VirtualMachineScaleSetsVirtualMachinesExtension,Microsoft.Compute/virtualMachineScaleSets/virtualMachines/extensions,conformance,,no Upjet resource,,,,,,,,
 compute.azure.hfl.dev/VirtualMachineScaleSetsVirtualMachinesRunCommand,Microsoft.Compute/virtualMachineScaleSets/virtualMachines/runCommands,conformance,,no Upjet resource,,,,,,,,
 compute.azure.hfl.dev/VirtualMachinesDiagnosticRunCommand,Microsoft.Compute/virtualMachines/diagnosticRunCommands,conformance,,no Upjet resource,,,,,,,,
 compute.azure.hfl.dev/VirtualMachinesRunCommand,Microsoft.Compute/virtualMachines/runCommands,conformance,azurerm_virtual_machine_run_command,true,0,1,0,0,3,1,1,n/a (no provider path)
@@ -880,6 +884,7 @@ hybridcompute.azure.hfl.dev/Machine,Microsoft.HybridCompute/machines,conformance
 hybridcompute.azure.hfl.dev/MachinesApplication,Microsoft.HybridCompute/machines/applications,conformance,,no Upjet resource,,,,,,,,
 hybridcompute.azure.hfl.dev/MachinesExtension,Microsoft.HybridCompute/machines/extensions,conformance,,no Upjet resource,,,,,,,,
 hybridcompute.azure.hfl.dev/MachinesLicenseProfile,Microsoft.HybridCompute/machines/licenseProfiles,conformance,,no Upjet resource,,,,,,,,
+hybridcompute.azure.hfl.dev/MachinesNetworkConfiguration,Microsoft.HybridCompute/networkConfigurations,conformance,,no Upjet resource,,,,,,,,
 hybridcompute.azure.hfl.dev/MachinesRunCommand,Microsoft.HybridCompute/machines/runCommands,conformance,,no Upjet resource,,,,,,,,
 hybridcompute.azure.hfl.dev/PrivateLinkScope,Microsoft.HybridCompute/privateLinkScopes,conformance,,no Upjet resource,,,,,,,,
 hybridcompute.azure.hfl.dev/PrivateLinkScopesPrivateEndpointConnection,Microsoft.HybridCompute/privateLinkScopes/privateEndpointConnections,conformance,,no Upjet resource,,,,,,,,
@@ -1339,6 +1344,7 @@ platformvalidation.azure.hfl.dev/CloudValidationsValidationExecutionPlansExecuti
 policyinsights.azure.hfl.dev/PolicyAttestation,Microsoft.PolicyInsights/attestations,kind test (TestPolicyRemediationAndAttestation),,no Upjet resource,,,,,,,,
 policyinsights.azure.hfl.dev/PolicyRemediation,Microsoft.PolicyInsights/remediations,kind test (TestPolicyRemediationAndAttestation),azurerm_management_group_policy_remediation;azurerm_resource_group_policy_remediation;azurerm_resource_policy_remediation;azurerm_subscription_policy_remediation,false;true,3,0,0,0,0,2,0,agrees
 portal.azure.hfl.dev/TenantConfiguration,Microsoft.Portal/tenantConfigurations,conformance,azurerm_portal_tenant_configuration,false,0,0,0,0,0,0,0,n/a (provider)
+portalservices.azure.hfl.dev/CopilotSetting,Microsoft.PortalServices/copilotSettings,conformance,,no Upjet resource,,,,,,,,
 powerbidedicated.azure.hfl.dev/AutoScaleVCore,Microsoft.PowerBIDedicated/autoScaleVCores,conformance,,no Upjet resource,,,,,,,,
 powerbidedicated.azure.hfl.dev/Capacity,Microsoft.PowerBIDedicated/capacities,conformance,azurerm_powerbi_embedded,true,0,1,0,0,0,1,1,agrees
 powerplatform.azure.hfl.dev/Account,Microsoft.PowerPlatform/accounts,conformance,,no Upjet resource,,,,,,,,
@@ -1593,6 +1599,7 @@ sql.azure.hfl.dev/ManagedInstancesSqlAgent,Microsoft.Sql/managedInstances/sqlAge
 sql.azure.hfl.dev/ManagedInstancesStartStopSchedule,Microsoft.Sql/managedInstances/startStopSchedules,conformance,,no Upjet resource,,,,,,,,
 sql.azure.hfl.dev/ManagedInstancesVulnerabilityAssessment,Microsoft.Sql/managedInstances/vulnerabilityAssessments,conformance,azurerm_mssql_managed_instance_vulnerability_assessment,true,0,1,0,0,0,1,1,n/a (no provider path)
 sql.azure.hfl.dev/ServerTrustGroup,Microsoft.Sql/locations/serverTrustGroups,conformance,,no Upjet resource,,,,,,,,
+sql.azure.hfl.dev/ServersCommunicationLink,Microsoft.Sql/servers/communicationLinks,conformance,,no Upjet resource,,,,,,,,
 sql.azure.hfl.dev/ServersDatabasesDataMaskingPolicy,Microsoft.Sql/servers/databases/dataMaskingPolicies,conformance,,no Upjet resource,,,,,,,,
 sql.azure.hfl.dev/ServersDatabasesExtendedAuditingSetting,Microsoft.Sql/servers/databases/extendedAuditingSettings,conformance,,no Upjet resource,,,,,,,,
 sql.azure.hfl.dev/ServersDatabasesGeoBackupPolicy,Microsoft.Sql/servers/databases/geoBackupPolicies,conformance,,no Upjet resource,,,,,,,,

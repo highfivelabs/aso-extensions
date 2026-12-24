@@ -283,23 +283,6 @@ type SpringGatewayOperatorSpec struct {
 	SecretExpressions    []*core.DestinationExpression `json:"secretExpressions,omitempty"`
 }
 
-// Storage version of v20231201.ApmReference
-// A reference to the APM
-type ApmReference struct {
-	PropertyBag genruntime.PropertyBag `json:"$propertyBag,omitempty"`
-
-	// +kubebuilder:validation:Required
-	// ResourceReference: Resource Id of the APM
-	ResourceReference *genruntime.ResourceReference `armReference:"ResourceId" json:"resourceReference,omitempty"`
-}
-
-// Storage version of v20231201.ApmReference_STATUS
-// A reference to the APM
-type ApmReference_STATUS struct {
-	PropertyBag genruntime.PropertyBag `json:"$propertyBag,omitempty"`
-	ResourceId  *string                `json:"resourceId,omitempty"`
-}
-
 // Storage version of v20231201.GatewayApiMetadataProperties
 // API metadata property for Spring Cloud Gateway
 type GatewayApiMetadataProperties struct {

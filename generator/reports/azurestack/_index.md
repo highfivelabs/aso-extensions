@@ -8,8 +8,9 @@ no_list: true
 
 ### Released
 
-| Resource                          | ARM Version | CRD Version | Supported From | Sample |
-|-----------------------------------|-------------|-------------|----------------|--------|
-| Registration                      | 2022-06-01  | v20220601   | v0.1.0         | -      |
-| RegistrationsCustomerSubscription | 2022-06-01  | v20220601   | v0.1.0         | -      |
+| Resource                          | ARM Version        | CRD Version      | Supported From | Sample |
+|-----------------------------------|--------------------|------------------|----------------|--------|
+| LinkedSubscription                | 2020-06-01-preview | v20200601preview | v0.1.0         | -      |
+| Registration                      | 2022-06-01         | v20220601        | v0.1.0         | -      |
+| RegistrationsCustomerSubscription | 2022-06-01         | v20220601        | v0.1.0         | -      |
 

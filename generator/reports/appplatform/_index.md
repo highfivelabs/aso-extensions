@@ -23,6 +23,7 @@ no_list: true
 | SpringAppsDomain                                   | 2023-12-01  | v20231201   | v0.1.0         | -      |
 | SpringBuildService                                 | 2023-12-01  | v20231201   | v0.1.0         | -      |
 | SpringBuildServicesAgentPool                       | 2023-12-01  | v20231201   | v0.1.0         | -      |
+| SpringBuildServicesBuild                           | 2023-12-01  | v20231201   | v0.1.0         | -      |
 | SpringBuildServicesBuilder                         | 2023-12-01  | v20231201   | v0.1.0         | -      |
 | SpringBuildServicesBuildersBuildpackBinding        | 2023-12-01  | v20231201   | v0.1.0         | -      |
 | SpringCertificate                                  | 2023-12-01  | v20231201   | v0.1.0         | -      |

@@ -25,6 +25,8 @@ SpringBuildServiceExtension: Object (0 properties)
 
 SpringBuildServicesAgentPoolExtension: Object (0 properties)
 
+SpringBuildServicesBuildExtension: Object (0 properties)
+
 SpringBuildServicesBuilderExtension: Object (0 properties)
 
 SpringBuildServicesBuildersBuildpackBindingExtension: Object (0 properties)
