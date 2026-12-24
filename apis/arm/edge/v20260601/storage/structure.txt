@@ -267,6 +267,311 @@ ConfigurationsDynamicConfigurationsVersion: Resource
     │   └── PropertyBag: genruntime.PropertyBag
     └── Type: *string
 
+Context: Resource
+├── Owner: resources/vv20191001.ResourceGroup
+├── Spec: Object (8 properties)
+│   ├── AzureName: string
+│   ├── Location: *string
+│   ├── OperatorSpec: *Object (3 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── OriginalVersion: string
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── Properties: *Object (3 properties)
+│   │   ├── Capabilities: Object (4 properties)[]
+│   │   │   ├── Description: *string
+│   │   │   ├── Name: *string
+│   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   └── State: *string
+│   │   ├── Hierarchies: Object (3 properties)[]
+│   │   │   ├── Description: *string
+│   │   │   ├── Name: *string
+│   │   │   └── PropertyBag: genruntime.PropertyBag
+│   │   └── PropertyBag: genruntime.PropertyBag
+│   ├── PropertyBag: genruntime.PropertyBag
+│   └── Tags: map[string]string
+└── Status: Object (9 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── Id: *string
+    ├── Location: *string
+    ├── Name: *string
+    ├── Properties: *Object (5 properties)
+    │   ├── Capabilities: Object (4 properties)[]
+    │   │   ├── Description: *string
+    │   │   ├── Name: *string
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   └── State: *string
+    │   ├── Hierarchies: Object (3 properties)[]
+    │   │   ├── Description: *string
+    │   │   ├── Name: *string
+    │   │   └── PropertyBag: genruntime.PropertyBag
+    │   ├── PropertyBag: genruntime.PropertyBag
+    │   ├── ProvisioningState: *string
+    │   └── UniqueIdentifier: *string
+    ├── PropertyBag: genruntime.PropertyBag
+    ├── SystemData: *Object (7 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *string
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   ├── LastModifiedByType: *string
+    │   └── PropertyBag: genruntime.PropertyBag
+    ├── Tags: map[string]string
+    └── Type: *string
+
+ContextsSiteReference: Resource
+├── Owner: edge/v20260601.Context
+├── Spec: Object (6 properties)
+│   ├── AzureName: string
+│   ├── OperatorSpec: *Object (3 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── OriginalVersion: string
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── Properties: *Object (2 properties)
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── SiteReference: *genruntime.ResourceReference
+│   └── PropertyBag: genruntime.PropertyBag
+└── Status: Object (7 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── Id: *string
+    ├── Name: *string
+    ├── Properties: *Object (3 properties)
+    │   ├── PropertyBag: genruntime.PropertyBag
+    │   ├── ProvisioningState: *string
+    │   └── SiteId: *string
+    ├── PropertyBag: genruntime.PropertyBag
+    ├── SystemData: *Object (7 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *string
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   ├── LastModifiedByType: *string
+    │   └── PropertyBag: genruntime.PropertyBag
+    └── Type: *string
+
+ContextsWorkflow: Resource
+├── Owner: edge/v20260601.Context
+├── Spec: Object (6 properties)
+│   ├── AzureName: string
+│   ├── ExtendedLocation: *Object (3 properties)
+│   │   ├── Name: *string
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── Type: *string
+│   ├── OperatorSpec: *Object (3 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── OriginalVersion: string
+│   ├── Owner: *genruntime.KnownResourceReference
+│   └── PropertyBag: genruntime.PropertyBag
+└── Status: Object (9 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── ETag: *string
+    ├── ExtendedLocation: *Object (3 properties)
+    │   ├── Name: *string
+    │   ├── PropertyBag: genruntime.PropertyBag
+    │   └── Type: *string
+    ├── Id: *string
+    ├── Name: *string
+    ├── Properties: *Object (3 properties)
+    │   ├── PropertyBag: genruntime.PropertyBag
+    │   ├── ProvisioningState: *string
+    │   └── WorkflowTemplateId: *string
+    ├── PropertyBag: genruntime.PropertyBag
+    ├── SystemData: *Object (7 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *string
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   ├── LastModifiedByType: *string
+    │   └── PropertyBag: genruntime.PropertyBag
+    └── Type: *string
+
+ContextsWorkflowsVersion: Resource
+├── Owner: edge/v20260601.ContextsWorkflow
+├── Spec: Object (7 properties)
+│   ├── AzureName: string
+│   ├── ExtendedLocation: *Object (3 properties)
+│   │   ├── Name: *string
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── Type: *string
+│   ├── OperatorSpec: *Object (3 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── OriginalVersion: string
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── Properties: *Object (3 properties)
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   ├── Specification: map[string]v1.JSON
+│   │   └── StageSpec: Object (5 properties)[]
+│   │       ├── Name: *string
+│   │       ├── PropertyBag: genruntime.PropertyBag
+│   │       ├── Specification: map[string]v1.JSON
+│   │       ├── TaskOption: *Object (3 properties)
+│   │       │   ├── Concurrency: *int
+│   │       │   ├── ErrorAction: *Object (3 properties)
+│   │       │   │   ├── MaxToleratedFailures: *int
+│   │       │   │   ├── Mode: *string
+│   │       │   │   └── PropertyBag: genruntime.PropertyBag
+│   │       │   └── PropertyBag: genruntime.PropertyBag
+│   │       └── Tasks: Object (4 properties)[]
+│   │           ├── Name: *string
+│   │           ├── PropertyBag: genruntime.PropertyBag
+│   │           ├── Specification: map[string]v1.JSON
+│   │           └── TargetReference: *genruntime.ResourceReference
+│   └── PropertyBag: genruntime.PropertyBag
+└── Status: Object (9 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── ETag: *string
+    ├── ExtendedLocation: *Object (3 properties)
+    │   ├── Name: *string
+    │   ├── PropertyBag: genruntime.PropertyBag
+    │   └── Type: *string
+    ├── Id: *string
+    ├── Name: *string
+    ├── Properties: *Object (8 properties)
+    │   ├── Configuration: *string
+    │   ├── PropertyBag: genruntime.PropertyBag
+    │   ├── ProvisioningState: *string
+    │   ├── ReviewId: *string
+    │   ├── Revision: *int
+    │   ├── Specification: map[string]v1.JSON
+    │   ├── StageSpec: Object (5 properties)[]
+    │   │   ├── Name: *string
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   ├── Specification: map[string]v1.JSON
+    │   │   ├── TaskOption: *Object (3 properties)
+    │   │   │   ├── Concurrency: *int
+    │   │   │   ├── ErrorAction: *Object (3 properties)
+    │   │   │   │   ├── MaxToleratedFailures: *int
+    │   │   │   │   ├── Mode: *string
+    │   │   │   │   └── PropertyBag: genruntime.PropertyBag
+    │   │   │   └── PropertyBag: genruntime.PropertyBag
+    │   │   └── Tasks: Object (4 properties)[]
+    │   │       ├── Name: *string
+    │   │       ├── PropertyBag: genruntime.PropertyBag
+    │   │       ├── Specification: map[string]v1.JSON
+    │   │       └── TargetId: *string
+    │   └── State: *string
+    ├── PropertyBag: genruntime.PropertyBag
+    ├── SystemData: *Object (7 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *string
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   ├── LastModifiedByType: *string
+    │   └── PropertyBag: genruntime.PropertyBag
+    └── Type: *string
+
+ContextsWorkflowsVersionsExecution: Resource
+├── Owner: edge/v20260601.ContextsWorkflowsVersion
+├── Spec: Object (7 properties)
+│   ├── AzureName: string
+│   ├── ExtendedLocation: *Object (3 properties)
+│   │   ├── Name: *string
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── Type: *string
+│   ├── OperatorSpec: *Object (3 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── OriginalVersion: string
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── Properties: *Object (3 properties)
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   ├── Specification: map[string]v1.JSON
+│   │   └── WorkflowVersionReference: *genruntime.ResourceReference
+│   └── PropertyBag: genruntime.PropertyBag
+└── Status: Object (9 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── ETag: *string
+    ├── ExtendedLocation: *Object (3 properties)
+    │   ├── Name: *string
+    │   ├── PropertyBag: genruntime.PropertyBag
+    │   └── Type: *string
+    ├── Id: *string
+    ├── Name: *string
+    ├── Properties: *Object (5 properties)
+    │   ├── PropertyBag: genruntime.PropertyBag
+    │   ├── ProvisioningState: *string
+    │   ├── Specification: map[string]v1.JSON
+    │   ├── Status: *Object (5 properties)
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   ├── StageHistory: Object (9 properties)[]
+    │   │   │   ├── ErrorMessage: *string
+    │   │   │   ├── Inputs: map[string]v1.JSON
+    │   │   │   ├── IsActive: *string
+    │   │   │   ├── Nextstage: *string
+    │   │   │   ├── Outputs: map[string]v1.JSON
+    │   │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   │   ├── Stage: *string
+    │   │   │   ├── Status: *int
+    │   │   │   └── StatusMessage: *string
+    │   │   ├── Status: *int
+    │   │   ├── StatusMessage: *string
+    │   │   └── UpdateTime: *string
+    │   └── WorkflowVersionId: *string
+    ├── PropertyBag: genruntime.PropertyBag
+    ├── SystemData: *Object (7 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *string
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   ├── LastModifiedByType: *string
+    │   └── PropertyBag: genruntime.PropertyBag
+    └── Type: *string
+
+Diagnostic: Resource
+├── Owner: resources/vv20191001.ResourceGroup
+├── Spec: Object (8 properties)
+│   ├── AzureName: string
+│   ├── ExtendedLocation: *Object (3 properties)
+│   │   ├── Name: *string
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── Type: *string
+│   ├── Location: *string
+│   ├── OperatorSpec: *Object (3 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── OriginalVersion: string
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── PropertyBag: genruntime.PropertyBag
+│   └── Tags: map[string]string
+└── Status: Object (11 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── ETag: *string
+    ├── ExtendedLocation: *Object (3 properties)
+    │   ├── Name: *string
+    │   ├── PropertyBag: genruntime.PropertyBag
+    │   └── Type: *string
+    ├── Id: *string
+    ├── Location: *string
+    ├── Name: *string
+    ├── Properties: *Object (2 properties)
+    │   ├── PropertyBag: genruntime.PropertyBag
+    │   └── ProvisioningState: *string
+    ├── PropertyBag: genruntime.PropertyBag
+    ├── SystemData: *Object (7 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *string
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   ├── LastModifiedByType: *string
+    │   └── PropertyBag: genruntime.PropertyBag
+    ├── Tags: map[string]string
+    └── Type: *string
+
 Schema: Resource
 ├── Owner: resources/vv20191001.ResourceGroup
 ├── Spec: Object (7 properties)
@@ -510,6 +815,296 @@ SolutionTemplatesVersion: Resource
     │   ├── PropertyBag: genruntime.PropertyBag
     │   ├── ProvisioningState: *string
     │   └── Specification: map[string]v1.JSON
+    ├── PropertyBag: genruntime.PropertyBag
+    ├── SystemData: *Object (7 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *string
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   ├── LastModifiedByType: *string
+    │   └── PropertyBag: genruntime.PropertyBag
+    └── Type: *string
+
+Target: Resource
+├── Owner: resources/vv20191001.ResourceGroup
+├── Spec: Object (9 properties)
+│   ├── AzureName: string
+│   ├── ExtendedLocation: *Object (3 properties)
+│   │   ├── Name: *string
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── Type: *string
+│   ├── Location: *string
+│   ├── OperatorSpec: *Object (3 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── OriginalVersion: string
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── Properties: *Object (9 properties)
+│   │   ├── Capabilities: string[]
+│   │   ├── ContextReference: *genruntime.ResourceReference
+│   │   ├── Description: *string
+│   │   ├── DisplayName: *string
+│   │   ├── HierarchyLevel: *string
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   ├── SolutionScope: *string
+│   │   ├── State: *string
+│   │   └── TargetSpecification: map[string]v1.JSON
+│   ├── PropertyBag: genruntime.PropertyBag
+│   └── Tags: map[string]string
+└── Status: Object (11 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── ETag: *string
+    ├── ExtendedLocation: *Object (3 properties)
+    │   ├── Name: *string
+    │   ├── PropertyBag: genruntime.PropertyBag
+    │   └── Type: *string
+    ├── Id: *string
+    ├── Location: *string
+    ├── Name: *string
+    ├── Properties: *Object (11 properties)
+    │   ├── Capabilities: string[]
+    │   ├── ContextId: *string
+    │   ├── Description: *string
+    │   ├── DisplayName: *string
+    │   ├── HierarchyLevel: *string
+    │   ├── PropertyBag: genruntime.PropertyBag
+    │   ├── ProvisioningState: *string
+    │   ├── SolutionScope: *string
+    │   ├── State: *string
+    │   ├── Status: *Object (9 properties)
+    │   │   ├── Deployed: *int
+    │   │   ├── ExpectedRunningJobId: *int
+    │   │   ├── Generation: *int
+    │   │   ├── LastModified: *string
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   ├── RunningJobId: *int
+    │   │   ├── Status: *string
+    │   │   ├── StatusDetails: *string
+    │   │   └── TargetStatuses: Object (4 properties)[]
+    │   │       ├── ComponentStatuses: Object (3 properties)[]
+    │   │       │   ├── Name: *string
+    │   │       │   ├── PropertyBag: genruntime.PropertyBag
+    │   │       │   └── Status: *string
+    │   │       ├── Name: *string
+    │   │       ├── PropertyBag: genruntime.PropertyBag
+    │   │       └── Status: *string
+    │   └── TargetSpecification: map[string]v1.JSON
+    ├── PropertyBag: genruntime.PropertyBag
+    ├── SystemData: *Object (7 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *string
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   ├── LastModifiedByType: *string
+    │   └── PropertyBag: genruntime.PropertyBag
+    ├── Tags: map[string]string
+    └── Type: *string
+
+TargetsSolution: Resource
+├── Owner: edge/v20260601.Target
+├── Spec: Object (6 properties)
+│   ├── AzureName: string
+│   ├── ExtendedLocation: *Object (3 properties)
+│   │   ├── Name: *string
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── Type: *string
+│   ├── OperatorSpec: *Object (3 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── OriginalVersion: string
+│   ├── Owner: *genruntime.KnownResourceReference
+│   └── PropertyBag: genruntime.PropertyBag
+└── Status: Object (9 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── ETag: *string
+    ├── ExtendedLocation: *Object (3 properties)
+    │   ├── Name: *string
+    │   ├── PropertyBag: genruntime.PropertyBag
+    │   └── Type: *string
+    ├── Id: *string
+    ├── Name: *string
+    ├── Properties: *Object (5 properties)
+    │   ├── AvailableSolutionTemplateVersions: Object (4 properties)[]
+    │   │   ├── IsConfigured: *bool
+    │   │   ├── LatestConfigRevision: *string
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   └── SolutionTemplateVersion: *string
+    │   ├── DisplayName: *string
+    │   ├── PropertyBag: genruntime.PropertyBag
+    │   ├── ProvisioningState: *string
+    │   └── SolutionTemplateId: *string
+    ├── PropertyBag: genruntime.PropertyBag
+    ├── SystemData: *Object (7 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *string
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   ├── LastModifiedByType: *string
+    │   └── PropertyBag: genruntime.PropertyBag
+    └── Type: *string
+
+TargetsSolutionsInstance: Resource
+├── Owner: edge/v20260601.TargetsSolution
+├── Spec: Object (7 properties)
+│   ├── AzureName: string
+│   ├── ExtendedLocation: *Object (3 properties)
+│   │   ├── Name: *string
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── Type: *string
+│   ├── OperatorSpec: *Object (3 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── OriginalVersion: string
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── Properties: *Object (6 properties)
+│   │   ├── ActiveState: *string
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   ├── ReconciliationPolicy: *Object (3 properties)
+│   │   │   ├── Interval: *string
+│   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   └── State: *string
+│   │   ├── SolutionScope: *string
+│   │   ├── SolutionVersionReference: *genruntime.ResourceReference
+│   │   └── TargetReference: *genruntime.ResourceReference
+│   └── PropertyBag: genruntime.PropertyBag
+└── Status: Object (9 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── ETag: *string
+    ├── ExtendedLocation: *Object (3 properties)
+    │   ├── Name: *string
+    │   ├── PropertyBag: genruntime.PropertyBag
+    │   └── Type: *string
+    ├── Id: *string
+    ├── Name: *string
+    ├── Properties: *Object (9 properties)
+    │   ├── ActiveState: *string
+    │   ├── DeploymentTimestampEpoch: *int
+    │   ├── PropertyBag: genruntime.PropertyBag
+    │   ├── ProvisioningState: *string
+    │   ├── ReconciliationPolicy: *Object (3 properties)
+    │   │   ├── Interval: *string
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   └── State: *string
+    │   ├── SolutionScope: *string
+    │   ├── SolutionVersionId: *string
+    │   ├── Status: *Object (9 properties)
+    │   │   ├── Deployed: *int
+    │   │   ├── ExpectedRunningJobId: *int
+    │   │   ├── Generation: *int
+    │   │   ├── LastModified: *string
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   ├── RunningJobId: *int
+    │   │   ├── Status: *string
+    │   │   ├── StatusDetails: *string
+    │   │   └── TargetStatuses: Object (4 properties)[]
+    │   │       ├── ComponentStatuses: Object (3 properties)[]
+    │   │       │   ├── Name: *string
+    │   │       │   ├── PropertyBag: genruntime.PropertyBag
+    │   │       │   └── Status: *string
+    │   │       ├── Name: *string
+    │   │       ├── PropertyBag: genruntime.PropertyBag
+    │   │       └── Status: *string
+    │   └── TargetId: *string
+    ├── PropertyBag: genruntime.PropertyBag
+    ├── SystemData: *Object (7 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *string
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   ├── LastModifiedByType: *string
+    │   └── PropertyBag: genruntime.PropertyBag
+    └── Type: *string
+
+TargetsSolutionsVersion: Resource
+├── Owner: edge/v20260601.TargetsSolution
+├── Spec: Object (7 properties)
+│   ├── AzureName: string
+│   ├── ExtendedLocation: *Object (3 properties)
+│   │   ├── Name: *string
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── Type: *string
+│   ├── OperatorSpec: *Object (3 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── OriginalVersion: string
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── Properties: *Object (4 properties)
+│   │   ├── Configuration: *v1.JSON
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   ├── Specification: map[string]v1.JSON
+│   │   └── TargetLevelConfiguration: *v1.JSON
+│   └── PropertyBag: genruntime.PropertyBag
+└── Status: Object (9 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── ETag: *string
+    ├── ExtendedLocation: *Object (3 properties)
+    │   ├── Name: *string
+    │   ├── PropertyBag: genruntime.PropertyBag
+    │   └── Type: *string
+    ├── Id: *string
+    ├── Name: *string
+    ├── Properties: *Object (19 properties)
+    │   ├── ActionType: *string
+    │   ├── Configuration: *v1.JSON
+    │   ├── CurrentStage: *Object (6 properties)
+    │   │   ├── DisplayState: *string
+    │   │   ├── EndTime: *string
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   ├── Stage: *string
+    │   │   ├── StartTime: *string
+    │   │   └── Status: *string
+    │   ├── ErrorDetails: *Object (6 properties)
+    │   │   ├── AdditionalInfo: Object (3 properties)[]
+    │   │   │   ├── Info: map[string]v1.JSON
+    │   │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   │   └── Type: *string
+    │   │   ├── Code: *string
+    │   │   ├── Details: Object (5 properties)[]
+    │   │   │   ├── AdditionalInfo: Object (3 properties)[]
+    │   │   │   │   ├── Info: map[string]v1.JSON
+    │   │   │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   │   │   └── Type: *string
+    │   │   │   ├── Code: *string
+    │   │   │   ├── Message: *string
+    │   │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   │   └── Target: *string
+    │   │   ├── Message: *string
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   └── Target: *string
+    │   ├── ExternalValidationId: *string
+    │   ├── LatestActionTrackingUri: *string
+    │   ├── LatestActionTriggeredBy: *string
+    │   ├── PropertyBag: genruntime.PropertyBag
+    │   ├── ProvisioningState: *string
+    │   ├── ReviewId: *string
+    │   ├── Revision: *int
+    │   ├── SolutionDependencies: Object (5 properties)[]
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   ├── SolutionInstanceName: *string
+    │   │   ├── SolutionTemplateVersionId: *string
+    │   │   ├── SolutionVersionId: *string
+    │   │   └── TargetId: *string
+    │   ├── SolutionInstanceName: *string
+    │   ├── SolutionTemplateVersionId: *string
+    │   ├── Specification: map[string]v1.JSON
+    │   ├── Stages: Object (6 properties)[]
+    │   │   ├── DisplayState: *string
+    │   │   ├── EndTime: *string
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   ├── Stage: *string
+    │   │   ├── StartTime: *string
+    │   │   └── Status: *string
+    │   ├── State: *string
+    │   ├── TargetDisplayName: *string
+    │   └── TargetLevelConfiguration: *v1.JSON
     ├── PropertyBag: genruntime.PropertyBag
     ├── SystemData: *Object (7 properties)
     │   ├── CreatedAt: *string

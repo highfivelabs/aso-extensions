@@ -560,6 +560,14 @@ resources:
 - edge.azure.hfl.dev_configurations.yaml
 - edge.azure.hfl.dev_configurationsdynamicconfigurations.yaml
 - edge.azure.hfl.dev_configurationsdynamicconfigurationsversions.yaml
+- edge.azure.hfl.dev_contexts.yaml
+- edge.azure.hfl.dev_contextssitereferences.yaml
+- edge.azure.hfl.dev_contextsworkflows.yaml
+- edge.azure.hfl.dev_contextsworkflowsversions.yaml
+- edge.azure.hfl.dev_contextsworkflowsversionsexecutions.yaml
+- edge.azure.hfl.dev_diagnostics.yaml
+- edge.azure.hfl.dev_disconnectedoperations.yaml
+- edge.azure.hfl.dev_disconnectedoperationshardwaresettings.yaml
 - edge.azure.hfl.dev_schemareferences.yaml
 - edge.azure.hfl.dev_schemas.yaml
 - edge.azure.hfl.dev_schemasdynamicschemas.yaml
@@ -568,6 +576,10 @@ resources:
 - edge.azure.hfl.dev_sites.yaml
 - edge.azure.hfl.dev_solutiontemplates.yaml
 - edge.azure.hfl.dev_solutiontemplatesversions.yaml
+- edge.azure.hfl.dev_targets.yaml
+- edge.azure.hfl.dev_targetssolutions.yaml
+- edge.azure.hfl.dev_targetssolutionsinstances.yaml
+- edge.azure.hfl.dev_targetssolutionsversions.yaml
 - elastic.azure.hfl.dev_monitors.yaml
 - elastic.azure.hfl.dev_monitorsmonitoredsubscriptions.yaml
 - elastic.azure.hfl.dev_monitorsopenaiintegrations.yaml

@@ -1060,14 +1060,14 @@ Microsoft.Edge,Microsoft.Edge/configurationReferences,1,,0,edge.azure.hfl.dev/Co
 Microsoft.Edge,Microsoft.Edge/configurations,3,,0,edge.azure.hfl.dev/Configuration,2,1,false,spec_api=2026-06-01; ours_api=2026-06-01,3,0,2,1
 Microsoft.Edge,Microsoft.Edge/configurations/dynamicConfigurations,1,,0,edge.azure.hfl.dev/ConfigurationsDynamicConfiguration,1,0,false,spec_api=2026-06-01; ours_api=2026-06-01,1,0,1,0
 Microsoft.Edge,Microsoft.Edge/configurations/dynamicConfigurations/versions,1,,0,edge.azure.hfl.dev/ConfigurationsDynamicConfigurationsVersion,1,0,false,spec_api=2026-06-01; ours_api=2026-06-01,1,0,1,0
-Microsoft.Edge,Microsoft.Edge/contexts,7,,0,,0,7,false,spec_api=2026-06-01,7,0,0,7
-Microsoft.Edge,Microsoft.Edge/contexts/siteReferences,1,,0,,0,1,false,spec_api=2026-06-01,1,0,0,1
-Microsoft.Edge,Microsoft.Edge/contexts/workflows,3,,0,,0,3,false,spec_api=2026-06-01,3,0,0,3
-Microsoft.Edge,Microsoft.Edge/contexts/workflows/versions,11,,0,,0,11,false,spec_api=2026-06-01,11,0,0,11
-Microsoft.Edge,Microsoft.Edge/contexts/workflows/versions/executions,4,,0,,0,4,false,spec_api=2026-06-01,4,0,0,4
-Microsoft.Edge,Microsoft.Edge/diagnostics,5,,0,,0,5,false,spec_api=2026-06-01,5,0,0,5
-Microsoft.Edge,Microsoft.Edge/disconnectedOperations,12,,0,,0,12,false,spec_api=2026-03-15,12,0,0,12
-Microsoft.Edge,Microsoft.Edge/disconnectedOperations/hardwareSettings,9,,0,,0,9,false,spec_api=2026-03-15,9,0,0,9
+Microsoft.Edge,Microsoft.Edge/contexts,7,,0,edge.azure.hfl.dev/Context,7,0,false,spec_api=2026-06-01; ours_api=2026-06-01,7,0,7,0
+Microsoft.Edge,Microsoft.Edge/contexts/siteReferences,1,,0,edge.azure.hfl.dev/ContextsSiteReference,1,0,false,spec_api=2026-06-01; ours_api=2026-06-01,1,0,1,0
+Microsoft.Edge,Microsoft.Edge/contexts/workflows,3,,0,edge.azure.hfl.dev/ContextsWorkflow,2,1,false,spec_api=2026-06-01; ours_api=2026-06-01,3,0,2,1
+Microsoft.Edge,Microsoft.Edge/contexts/workflows/versions,11,,0,edge.azure.hfl.dev/ContextsWorkflowsVersion,11,0,false,spec_api=2026-06-01; ours_api=2026-06-01,11,0,11,0
+Microsoft.Edge,Microsoft.Edge/contexts/workflows/versions/executions,4,,0,edge.azure.hfl.dev/ContextsWorkflowsVersionsExecution,4,0,false,spec_api=2026-06-01; ours_api=2026-06-01,4,0,4,0
+Microsoft.Edge,Microsoft.Edge/diagnostics,5,,0,edge.azure.hfl.dev/Diagnostic,4,1,false,spec_api=2026-06-01; ours_api=2026-06-01,5,0,4,1
+Microsoft.Edge,Microsoft.Edge/disconnectedOperations,12,,0,edge.azure.hfl.dev/DisconnectedOperation,12,0,false,spec_api=2026-03-15; ours_api=2026-03-15,12,0,12,0
+Microsoft.Edge,Microsoft.Edge/disconnectedOperations/hardwareSettings,9,,0,edge.azure.hfl.dev/DisconnectedOperationsHardwareSetting,9,0,false,spec_api=2026-03-15; ours_api=2026-03-15,9,0,9,0
 Microsoft.Edge,Microsoft.Edge/schemaReferences,1,,0,edge.azure.hfl.dev/SchemaReference,1,0,false,spec_api=2026-06-01; ours_api=2026-06-01,1,0,1,0
 Microsoft.Edge,Microsoft.Edge/schemas,3,,0,edge.azure.hfl.dev/Schema,2,1,false,spec_api=2026-06-01; ours_api=2026-06-01,3,0,2,1
 Microsoft.Edge,Microsoft.Edge/schemas/dynamicSchemas,1,,0,edge.azure.hfl.dev/SchemasDynamicSchema,0,1,false,spec_api=2026-06-01; ours_api=2026-06-01,1,0,0,1
@@ -1076,10 +1076,10 @@ Microsoft.Edge,Microsoft.Edge/schemas/versions,1,,0,edge.azure.hfl.dev/SchemasVe
 Microsoft.Edge,Microsoft.Edge/sites,9,,0,edge.azure.hfl.dev/Site,9,0,false,spec_api=2025-06-01; ours_api=2025-06-01,9,0,9,0
 Microsoft.Edge,Microsoft.Edge/solutionTemplates,6,,0,edge.azure.hfl.dev/SolutionTemplate,6,0,false,spec_api=2026-06-01; ours_api=2026-06-01,6,0,6,0
 Microsoft.Edge,Microsoft.Edge/solutionTemplates/versions,3,,0,edge.azure.hfl.dev/SolutionTemplatesVersion,3,0,false,spec_api=2026-06-01; ours_api=2026-06-01,3,0,3,0
-Microsoft.Edge,Microsoft.Edge/targets,12,,0,,0,12,false,spec_api=2026-06-01,12,0,0,12
-Microsoft.Edge,Microsoft.Edge/targets/solutions,3,,0,,0,3,false,spec_api=2026-06-01,3,0,0,3
-Microsoft.Edge,Microsoft.Edge/targets/solutions/instances,8,,0,,0,8,false,spec_api=2026-06-01,8,0,0,8
-Microsoft.Edge,Microsoft.Edge/targets/solutions/versions,3,,0,,0,3,false,spec_api=2026-06-01,3,0,0,3
+Microsoft.Edge,Microsoft.Edge/targets,12,,0,edge.azure.hfl.dev/Target,12,0,false,spec_api=2026-06-01; ours_api=2026-06-01,12,0,12,0
+Microsoft.Edge,Microsoft.Edge/targets/solutions,3,,0,edge.azure.hfl.dev/TargetsSolution,2,1,false,spec_api=2026-06-01; ours_api=2026-06-01,3,0,2,1
+Microsoft.Edge,Microsoft.Edge/targets/solutions/instances,8,,0,edge.azure.hfl.dev/TargetsSolutionsInstance,8,0,false,spec_api=2026-06-01; ours_api=2026-06-01,8,0,8,0
+Microsoft.Edge,Microsoft.Edge/targets/solutions/versions,3,,0,edge.azure.hfl.dev/TargetsSolutionsVersion,3,0,false,spec_api=2026-06-01; ours_api=2026-06-01,3,0,3,0
 Microsoft.EdgeOperator,Microsoft.EdgeOperator/systemConfiguration,4,,0,,0,4,false,spec_api=2026-06-01-preview; spec-preview-only,4,0,0,4
 Microsoft.EdgeOrder,Microsoft.EdgeOrder/addresses,18,,0,,0,18,false,spec_api=2024-02-01,18,0,0,18
 Microsoft.EdgeOrder,Microsoft.EdgeOrder/orderItems,62,,0,,0,62,false,spec_api=2024-02-01,32,0,0,32

@@ -337,17 +337,17 @@ Generated; these cannot drift from the data.
 
 **Denominator.** 414 spec sets (303 with a stable version, 111 preview-only) were read through 1932 files: 2,424 resources in 280 services, 43,369 attributes. 330 of the resources are at a preview version only (no stable version of that file exists); 41 have no request body and so no attributes.
 
-**Result**, each field once ("Distinct attributes"): 32,589 attributes; official 5,400 (16.6%) in 299 resources; ours beyond official 12,294 (37.7%) in 1167 further resources; uncovered 14,895 (45.7%).
+**Result**, each field once ("Distinct attributes"): 32,589 attributes; official 5,400 (16.6%) in 299 resources; ours beyond official 12,369 (38.0%) in 1179 further resources; uncovered 14,820 (45.5%).
 
-**Per path** (one per row of `attributes.csv`): official 7,120 attributes (16.4%); ours beyond official 16,672 (38.4%); uncovered 19,577 (45.1%).
+**Per path** (one per row of `attributes.csv`): official 7,120 attributes (16.4%); ours beyond official 16,747 (38.6%); uncovered 19,502 (45.0%).
 
 **ASO.** 299 kinds in 47 API groups, read from their API types (the Go types the CRDs are generated from) and ARM wire types, one per ARM type, at the newest stable version ASO has. 299 are resources in the denominator; **unmapped: 0** (an ASO kind whose ARM type no spec read here has). In 166 of the 299 matched resources ASO's API version is not the version of the denominator (it lags, or in a few cases leads); for those the attributes are compared with the ASO version's own, so what only the newer version added counts as uncovered.
 
 **Older spec versions.** 0 resource types that ASO or we cover are not in the latest version of their spec file and were read from an older one (`not-in-latest-spec-version` in `notes`).
 
-**Tiers.** tier 1 has 17 services, 4,344 attributes, 45.4% covered by official and 38.2% more by ours; tier 2 has 18 services, 5,950 attributes, 32.6% covered by official and 50.9% more by ours; tier 3 has 245 services, 22,295 attributes, 6.7% covered by official and 34.1% more by ours.
+**Tiers.** tier 1 has 17 services, 4,344 attributes, 45.4% covered by official and 38.2% more by ours; tier 2 has 18 services, 5,950 attributes, 32.6% covered by official and 50.9% more by ours; tier 3 has 245 services, 22,295 attributes, 6.7% covered by official and 34.5% more by ours.
 
-**Categories.** platform-foundation has 18 services, 246 resources, 3,147 attributes, 47.3% covered by official and 43.5% more by ours; security-adjacent has 7 services, 93 resources, 999 attributes, 9.0% covered by official and 83.8% more by ours; application has 35 services, 823 resources, 9,670 attributes, 38.3% covered by official and 39.7% more by ours; other has 230 services, 1262 resources, 18,773 attributes, 0.6% covered by official and 33.3% more by ours.
+**Categories.** platform-foundation has 18 services, 246 resources, 3,147 attributes, 47.3% covered by official and 43.5% more by ours; security-adjacent has 7 services, 93 resources, 999 attributes, 9.0% covered by official and 83.8% more by ours; application has 35 services, 823 resources, 9,670 attributes, 38.3% covered by official and 39.7% more by ours; other has 230 services, 1262 resources, 18,773 attributes, 0.6% covered by official and 33.7% more by ours.
 
 **Ours.**
 
@@ -911,6 +911,14 @@ Generated; these cannot drift from the data.
 | `edge.azure.hfl.dev/ConfigurationReference` | `Microsoft.Edge/configurationReferences` | ARM wire type of the generated kind (`apis/arm`) |
 | `edge.azure.hfl.dev/ConfigurationsDynamicConfiguration` | `Microsoft.Edge/configurations/dynamicConfigurations` | ARM wire type of the generated kind (`apis/arm`) |
 | `edge.azure.hfl.dev/ConfigurationsDynamicConfigurationsVersion` | `Microsoft.Edge/configurations/dynamicConfigurations/versions` | ARM wire type of the generated kind (`apis/arm`) |
+| `edge.azure.hfl.dev/Context` | `Microsoft.Edge/contexts` | ARM wire type of the generated kind (`apis/arm`) |
+| `edge.azure.hfl.dev/ContextsSiteReference` | `Microsoft.Edge/contexts/siteReferences` | ARM wire type of the generated kind (`apis/arm`) |
+| `edge.azure.hfl.dev/ContextsWorkflow` | `Microsoft.Edge/contexts/workflows` | ARM wire type of the generated kind (`apis/arm`) |
+| `edge.azure.hfl.dev/ContextsWorkflowsVersion` | `Microsoft.Edge/contexts/workflows/versions` | ARM wire type of the generated kind (`apis/arm`) |
+| `edge.azure.hfl.dev/ContextsWorkflowsVersionsExecution` | `Microsoft.Edge/contexts/workflows/versions/executions` | ARM wire type of the generated kind (`apis/arm`) |
+| `edge.azure.hfl.dev/Diagnostic` | `Microsoft.Edge/diagnostics` | ARM wire type of the generated kind (`apis/arm`) |
+| `edge.azure.hfl.dev/DisconnectedOperation` | `Microsoft.Edge/disconnectedOperations` | ARM wire type of the generated kind (`apis/arm`) |
+| `edge.azure.hfl.dev/DisconnectedOperationsHardwareSetting` | `Microsoft.Edge/disconnectedOperations/hardwareSettings` | ARM wire type of the generated kind (`apis/arm`) |
 | `edge.azure.hfl.dev/Schema` | `Microsoft.Edge/schemas` | ARM wire type of the generated kind (`apis/arm`) |
 | `edge.azure.hfl.dev/SchemaReference` | `Microsoft.Edge/schemaReferences` | ARM wire type of the generated kind (`apis/arm`) |
 | `edge.azure.hfl.dev/SchemasDynamicSchema` | `Microsoft.Edge/schemas/dynamicSchemas` | ARM wire type of the generated kind (`apis/arm`) |
@@ -919,6 +927,10 @@ Generated; these cannot drift from the data.
 | `edge.azure.hfl.dev/Site` | `Microsoft.Edge/sites` | ARM wire type of the generated kind (`apis/arm`) |
 | `edge.azure.hfl.dev/SolutionTemplate` | `Microsoft.Edge/solutionTemplates` | ARM wire type of the generated kind (`apis/arm`) |
 | `edge.azure.hfl.dev/SolutionTemplatesVersion` | `Microsoft.Edge/solutionTemplates/versions` | ARM wire type of the generated kind (`apis/arm`) |
+| `edge.azure.hfl.dev/Target` | `Microsoft.Edge/targets` | ARM wire type of the generated kind (`apis/arm`) |
+| `edge.azure.hfl.dev/TargetsSolution` | `Microsoft.Edge/targets/solutions` | ARM wire type of the generated kind (`apis/arm`) |
+| `edge.azure.hfl.dev/TargetsSolutionsInstance` | `Microsoft.Edge/targets/solutions/instances` | ARM wire type of the generated kind (`apis/arm`) |
+| `edge.azure.hfl.dev/TargetsSolutionsVersion` | `Microsoft.Edge/targets/solutions/versions` | ARM wire type of the generated kind (`apis/arm`) |
 | `elastic.azure.hfl.dev/Monitor` | `Microsoft.Elastic/monitors` | ARM wire type of the generated kind (`apis/arm`) |
 | `elastic.azure.hfl.dev/MonitorsMonitoredSubscription` | `Microsoft.Elastic/monitors/monitoredSubscriptions` | ARM wire type of the generated kind (`apis/arm`) |
 | `elastic.azure.hfl.dev/MonitorsOpenAIIntegration` | `Microsoft.Elastic/monitors/openAIIntegrations` | ARM wire type of the generated kind (`apis/arm`) |
@@ -1667,10 +1679,10 @@ checks found:
 <!-- upjet:start -->
 | What | Count |
 | --- | ---: |
-| Kinds of ours (in the denominator) | 1237 |
+| Kinds of ours (in the denominator) | 1249 |
 | ... with an Upjet resource | 300 |
 | ... of which Upjet's maintainers have not tested (`externalnamenottested.go`) | 62 |
-| ... with none (`noUpjet` and unmatched) | 937 |
+| ... with none (`noUpjet` and unmatched) | 949 |
 | Upjet references on our kinds | 522 |
 | ... a Kubernetes reference here | 89 |
 | ... of which labelled from Upjet (`hack/coverage/upjet.yaml`) | 0 |

@@ -1,9 +1,11 @@
 # Azure Arc sites and workload orchestration (Microsoft.Edge): sites
-# (2025-06-01), and the configurations, configuration templates, schemas and
-# solution templates a workload is made from (2026-06-01), each at its newest
-# stable version. Azure Service Operator has none of it (docs/plan.md f130).
-# Owned by a resource group and our Configuration, ConfigTemplate, Schema and
-# SolutionTemplate; a Site by a resource group, a subscription or a service
+# (2025-06-01); the configurations, configuration templates, schemas and
+# solution templates a workload is made from, and the contexts, workflows and
+# targets it runs in (2026-06-01); and disconnected operations (2026-03-15),
+# each at its newest stable version. Azure Service Operator has none of it
+# (docs/plan.md f130 and f131).
+# Owned by a resource group and our Configuration, ConfigTemplate, Schema,
+# SolutionTemplate, Context, Target and DisconnectedOperation; a Site by a resource group, a subscription or a service
 # group; references are extension resources.
 typeFilters:
   - action: include
@@ -13,6 +15,10 @@ typeFilters:
   - action: include
     group: edge
     version: v20250601
+    because: the newest stable version
+  - action: include
+    group: edge
+    version: v20260315
     because: the newest stable version
   - action: prune
     group: edge
@@ -83,7 +89,58 @@ groupModelConfiguration:
     SolutionTemplates_Version:
       $exportAs: SolutionTemplatesVersion
       $supportedFrom: v0.1.0
+    Context:
+      $exportAs: Context
+      $supportedFrom: v0.1.0
+    Contexts_SiteReference:
+      $exportAs: ContextsSiteReference
+      $supportedFrom: v0.1.0
+    Contexts_Workflow:
+      $exportAs: ContextsWorkflow
+      $supportedFrom: v0.1.0
+    Contexts_Workflows_Version:
+      $exportAs: ContextsWorkflowsVersion
+      $supportedFrom: v0.1.0
+    Contexts_Workflows_Versions_Execution:
+      $exportAs: ContextsWorkflowsVersionsExecution
+      $supportedFrom: v0.1.0
+    Target:
+      $exportAs: Target
+      $supportedFrom: v0.1.0
+    Targets_Solution:
+      $exportAs: TargetsSolution
+      $supportedFrom: v0.1.0
+    Targets_Solutions_Version:
+      $exportAs: TargetsSolutionsVersion
+      $supportedFrom: v0.1.0
+    Targets_Solutions_Instance:
+      $exportAs: TargetsSolutionsInstance
+      $supportedFrom: v0.1.0
+    Diagnostic:
+      $exportAs: Diagnostic
+      $supportedFrom: v0.1.0
+    SiteReferenceProperties:
+      SiteId:
+        $referenceType: arm # our Site
+    InstanceProperties:
+      SolutionVersionId:
+        $referenceType: arm # our TargetsSolutionsVersion
+      TargetId:
+        $referenceType: arm # our Target
+    ExecutionProperties:
+      WorkflowVersionId:
+        $referenceType: arm # our ContextsWorkflowsVersion
   2025-06-01:
     Site:
       $exportAs: Site
       $supportedFrom: v0.1.0
+  2026-03-15:
+    DisconnectedOperation:
+      $exportAs: DisconnectedOperation
+      $supportedFrom: v0.1.0
+    DisconnectedOperations_HardwareSetting:
+      $exportAs: DisconnectedOperationsHardwareSetting
+      $supportedFrom: v0.1.0
+    HardwareSettingProperties:
+      DeviceId:
+        $referenceType: simple # the device's own ID, not an ARM ID

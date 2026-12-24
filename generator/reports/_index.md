@@ -1161,6 +1161,14 @@ title: Supported Resources
 | ConfigurationReference                     | 2026-06-01  | v20260601   | v0.1.0         | -      |
 | ConfigurationsDynamicConfiguration         | 2026-06-01  | v20260601   | v0.1.0         | -      |
 | ConfigurationsDynamicConfigurationsVersion | 2026-06-01  | v20260601   | v0.1.0         | -      |
+| Context                                    | 2026-06-01  | v20260601   | v0.1.0         | -      |
+| ContextsSiteReference                      | 2026-06-01  | v20260601   | v0.1.0         | -      |
+| ContextsWorkflow                           | 2026-06-01  | v20260601   | v0.1.0         | -      |
+| ContextsWorkflowsVersion                   | 2026-06-01  | v20260601   | v0.1.0         | -      |
+| ContextsWorkflowsVersionsExecution         | 2026-06-01  | v20260601   | v0.1.0         | -      |
+| Diagnostic                                 | 2026-06-01  | v20260601   | v0.1.0         | -      |
+| DisconnectedOperation                      | 2026-03-15  | v20260315   | v0.1.0         | -      |
+| DisconnectedOperationsHardwareSetting      | 2026-03-15  | v20260315   | v0.1.0         | -      |
 | Schema                                     | 2026-06-01  | v20260601   | v0.1.0         | -      |
 | SchemaReference                            | 2026-06-01  | v20260601   | v0.1.0         | -      |
 | SchemasDynamicSchema                       | 2026-06-01  | v20260601   | v0.1.0         | -      |
@@ -1169,6 +1177,10 @@ title: Supported Resources
 | Site                                       | 2025-06-01  | v20250601   | v0.1.0         | -      |
 | SolutionTemplate                           | 2026-06-01  | v20260601   | v0.1.0         | -      |
 | SolutionTemplatesVersion                   | 2026-06-01  | v20260601   | v0.1.0         | -      |
+| Target                                     | 2026-06-01  | v20260601   | v0.1.0         | -      |
+| TargetsSolution                            | 2026-06-01  | v20260601   | v0.1.0         | -      |
+| TargetsSolutionsInstance                   | 2026-06-01  | v20260601   | v0.1.0         | -      |
+| TargetsSolutionsVersion                    | 2026-06-01  | v20260601   | v0.1.0         | -      |
 
 ## Elastic
 

@@ -15,6 +15,22 @@ ConfigurationsDynamicConfigurationExtension: Object (0 properties)
 
 ConfigurationsDynamicConfigurationsVersionExtension: Object (0 properties)
 
+ContextExtension: Object (0 properties)
+
+ContextsSiteReferenceExtension: Object (0 properties)
+
+ContextsWorkflowExtension: Object (0 properties)
+
+ContextsWorkflowsVersionExtension: Object (0 properties)
+
+ContextsWorkflowsVersionsExecutionExtension: Object (0 properties)
+
+DiagnosticExtension: Object (0 properties)
+
+DisconnectedOperationExtension: Object (0 properties)
+
+DisconnectedOperationsHardwareSettingExtension: Object (0 properties)
+
 SchemaExtension: Object (0 properties)
 
 SchemaReferenceExtension: Object (0 properties)
@@ -30,4 +46,12 @@ SiteExtension: Object (0 properties)
 SolutionTemplateExtension: Object (0 properties)
 
 SolutionTemplatesVersionExtension: Object (0 properties)
+
+TargetExtension: Object (0 properties)
+
+TargetsSolutionExtension: Object (0 properties)
+
+TargetsSolutionsInstanceExtension: Object (0 properties)
+
+TargetsSolutionsVersionExtension: Object (0 properties)
 
