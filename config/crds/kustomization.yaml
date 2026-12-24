@@ -186,6 +186,7 @@ resources:
 - costmanagement.azure.hfl.dev_exports.yaml
 - costmanagement.azure.hfl.dev_scheduledactions.yaml
 - costmanagement.azure.hfl.dev_settings.yaml
+- costmanagement.azure.hfl.dev_views.yaml
 - dashboard.azure.hfl.dev_dashboards.yaml
 - dashboard.azure.hfl.dev_grafanaintegrationfabrics.yaml
 - dashboard.azure.hfl.dev_grafanamanagedprivateendpoints.yaml
@@ -522,6 +523,7 @@ resources:
 - network.azure.hfl.dev_networkvirtualappliancesconnections.yaml
 - network.azure.hfl.dev_networkvirtualappliancesinboundsecurityrules.yaml
 - network.azure.hfl.dev_networkvirtualappliancesvirtualappliancesites.yaml
+- network.azure.hfl.dev_networkwatchersconnectionanalyzers.yaml
 - network.azure.hfl.dev_networkwatchersconnectionmonitors.yaml
 - network.azure.hfl.dev_networkwatcherspacketcaptures.yaml
 - network.azure.hfl.dev_p2svpngateways.yaml
@@ -736,6 +738,9 @@ resources:
 - sql.azure.hfl.dev_serverssqlvulnerabilityassessmentsbaselines.yaml
 - sql.azure.hfl.dev_serverssqlvulnerabilityassessmentsbaselinesrules.yaml
 - sql.azure.hfl.dev_users.yaml
+- sqlvirtualmachine.azure.hfl.dev_sqlvirtualmachinegroups.yaml
+- sqlvirtualmachine.azure.hfl.dev_sqlvirtualmachinegroupsavailabilitygrouplisteners.yaml
+- sqlvirtualmachine.azure.hfl.dev_sqlvirtualmachines.yaml
 - storage.azure.hfl.dev_contextcaches.yaml
 - storage.azure.hfl.dev_contextcachescontextcachecontainers.yaml
 - storage.azure.hfl.dev_storageaccountsadvancedplatformmetrics.yaml
@@ -749,6 +754,11 @@ resources:
 - storage.azure.hfl.dev_storageaccountsobjectreplicationpolicies.yaml
 - storage.azure.hfl.dev_storageaccountsprivateendpointconnections.yaml
 - storage.azure.hfl.dev_storageaccountsstoragetaskassignments.yaml
+- storagesync.azure.hfl.dev_storagesyncservices.yaml
+- storagesync.azure.hfl.dev_storagesyncservicesprivateendpointconnections.yaml
+- storagesync.azure.hfl.dev_storagesyncservicessyncgroups.yaml
+- storagesync.azure.hfl.dev_storagesyncservicessyncgroupscloudendpoints.yaml
+- storagesync.azure.hfl.dev_storagesyncservicessyncgroupsserverendpoints.yaml
 - subscription.azure.hfl.dev_subscriptiontenantpolicies.yaml
 - synapse.azure.hfl.dev_privatelinkhubs.yaml
 - synapse.azure.hfl.dev_workspacesadministrators.yaml

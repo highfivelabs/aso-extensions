@@ -155,3 +155,55 @@ func TestCostSettings(t *testing.T) {
 	code, resp := do(t, a, http.MethodDelete, settings+"taginheritance", ``)
 	expect(t, "deleted", code, resp, http.StatusOK)
 }
+
+// An update of an export or a view needs its latest eTag, a create none; and
+// what a view's query and filter may be.
+func TestCostViewsAndETags(t *testing.T) {
+	a := New(func(string) bool { return true })
+	sub := "/subscriptions/" + sub1
+	views := sub + "/providers/Microsoft.CostManagement/views/"
+	view := func(etag, dataSet string) string {
+		return `{` + etag + `"properties":{"displayName":"v","query":{"type":"Usage","timeframe":"MonthToDate","dataSet":` + dataSet + `}}}`
+	}
+	tag := `{"tags":{"name":"env","operator":"In","values":["prod"]}}`
+	etagOf := func(resp string) string {
+		t.Helper()
+		var r struct {
+			ETag string `json:"eTag"`
+		}
+		if err := json.Unmarshal([]byte(resp), &r); err != nil || r.ETag == "" {
+			t.Fatalf("no eTag (%v): %s", err, resp)
+		}
+		quoted, _ := json.Marshal(r.ETag)
+		return `"eTag":` + string(quoted) + `,`
+	}
+	code, resp := do(t, a, http.MethodPut, views+"v", view("", `{"filter":`+tag+`}`))
+	expect(t, "a new view", code, resp, http.StatusCreated)
+	first := etagOf(resp)
+	code, resp = do(t, a, http.MethodPut, views+"v", view("", `{}`))
+	expect(t, "an update without an eTag", code, resp, http.StatusPreconditionFailed)
+	code, resp = do(t, a, http.MethodPut, views+"v", view(first, `{"filter":{"and":[`+tag+`,{"or":[`+tag+`,`+tag+`]}]}}`))
+	expect(t, "an update with the latest eTag", code, resp, http.StatusOK)
+	code, resp = do(t, a, http.MethodPut, views+"v", view(first, `{}`))
+	expect(t, "an update with an older eTag", code, resp, http.StatusPreconditionFailed)
+	for what, body := range map[string]string{
+		"an and of one filter":           view("", `{"filter":{"and":[`+tag+`]}}`),
+		"a nested or of one filter":      view("", `{"filter":{"and":[`+tag+`,{"or":[`+tag+`]}]}}`),
+		"Custom without a time period":   `{"properties":{"query":{"type":"Usage","timeframe":"Custom"}}}`,
+		"a period ending before it runs": `{"properties":{"query":{"type":"Usage","timeframe":"Custom","timePeriod":{"from":"2026-02-01T00:00:00Z","to":"2026-01-01T00:00:00Z"}}}}`,
+	} {
+		code, resp := do(t, a, http.MethodPut, views+"bad", body)
+		expect(t, what, code, resp, http.StatusBadRequest)
+	}
+
+	account := sub + "/resourceGroups/app/providers/Microsoft.Storage/storageAccounts/s"
+	a.AddResource(account)
+	export := exportBody(`{"resourceId":"`+account+`","container":"exports"}`, "")
+	code, resp = do(t, a, http.MethodPut, sub+costExports+"e", export)
+	expect(t, "a new export", code, resp, http.StatusCreated)
+	tagged := etagOf(resp)
+	code, resp = do(t, a, http.MethodPut, sub+costExports+"e", export)
+	expect(t, "an export's update without an eTag", code, resp, http.StatusPreconditionFailed)
+	code, resp = do(t, a, http.MethodPut, sub+costExports+"e", `{`+tagged+export[1:])
+	expect(t, "an export's update with the latest eTag", code, resp, http.StatusOK)
+}

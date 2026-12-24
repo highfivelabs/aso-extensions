@@ -59,6 +59,8 @@ imports:
   dashboard: azure-arm/dashboard.yaml
   desktopvirtualization: azure-arm/desktopvirtualization.yaml
   devcenter: azure-arm/devcenter.yaml
+  sqlvirtualmachine: azure-arm/sqlvirtualmachine.yaml
+  storagesync: azure-arm/storagesync.yaml
   loadtestservice: azure-arm/loadtestservice.yaml
   notificationhubs: azure-arm/notificationhubs.yaml
   datafactory: azure-arm/datafactory.yaml

@@ -183,6 +183,7 @@ costmanagement.azure.hfl.dev/Budget,Microsoft.CostManagement/budgets,conformance
 costmanagement.azure.hfl.dev/Export,Microsoft.CostManagement/exports,conformance,,no Upjet resource,,,,,,,,
 costmanagement.azure.hfl.dev/ScheduledAction,Microsoft.CostManagement/scheduledActions,conformance,,no Upjet resource,,,,,,,,
 costmanagement.azure.hfl.dev/Setting,Microsoft.CostManagement/settings,conformance,,no Upjet resource,,,,,,,,
+costmanagement.azure.hfl.dev/View,Microsoft.CostManagement/views,conformance,,no Upjet resource,,,,,,,,
 dashboard.azure.hfl.dev/Dashboard,Microsoft.Dashboard/dashboards,conformance,,no Upjet resource,,,,,,,,
 dashboard.azure.hfl.dev/Grafana,Microsoft.Dashboard/grafana,conformance,azurerm_dashboard_grafana,true,2,1,0,0,0,1,1,agrees
 dashboard.azure.hfl.dev/GrafanaIntegrationFabric,Microsoft.Dashboard/grafana/integrationFabrics,conformance,,no Upjet resource,,,,,,,,
@@ -516,6 +517,7 @@ network.azure.hfl.dev/NetworkVirtualAppliance,Microsoft.Network/networkVirtualAp
 network.azure.hfl.dev/NetworkVirtualAppliancesConnection,Microsoft.Network/networkVirtualAppliances/networkVirtualApplianceConnections,conformance,,no Upjet resource,,,,,,,,
 network.azure.hfl.dev/NetworkVirtualAppliancesInboundSecurityRule,Microsoft.Network/networkVirtualAppliances/inboundSecurityRules,conformance,,no Upjet resource,,,,,,,,
 network.azure.hfl.dev/NetworkVirtualAppliancesVirtualApplianceSite,Microsoft.Network/networkVirtualAppliances/virtualApplianceSites,conformance,,no Upjet resource,,,,,,,,
+network.azure.hfl.dev/NetworkWatchersConnectionAnalyzer,Microsoft.Network/networkWatchers/connectionAnalyzers,conformance,,no Upjet resource,,,,,,,,
 network.azure.hfl.dev/NetworkWatchersConnectionMonitor,Microsoft.Network/networkWatchers/connectionMonitors,conformance,azurerm_network_connection_monitor,true,1,1,0,0,0,1,0,n/a (no provider path)
 network.azure.hfl.dev/NetworkWatchersPacketCapture,Microsoft.Network/networkWatchers/packetCaptures,kind test (TestNetworkWatcherPacketCapture),azurerm_virtual_machine_packet_capture;azurerm_virtual_machine_scale_set_packet_capture,false,0,0,0,0,0,0,0,n/a (no provider path)
 network.azure.hfl.dev/P2sVpnGateway,Microsoft.Network/p2svpnGateways,kind test (TestVPNGateway),azurerm_point_to_site_vpn_gateway,true,2,1,0,0,0,1,0,agrees (case)
@@ -729,6 +731,9 @@ sql.azure.hfl.dev/ServersPrivateEndpointConnection,Microsoft.Sql/servers/private
 sql.azure.hfl.dev/ServersSqlVulnerabilityAssessment,Microsoft.Sql/servers/sqlVulnerabilityAssessments,conformance,,no Upjet resource,,,,,,,,
 sql.azure.hfl.dev/ServersSqlVulnerabilityAssessmentsBaseline,Microsoft.Sql/servers/sqlVulnerabilityAssessments/baselines,conformance,,no Upjet resource,,,,,,,,
 sql.azure.hfl.dev/ServersSqlVulnerabilityAssessmentsBaselinesRule,Microsoft.Sql/servers/sqlVulnerabilityAssessments/baselines/rules,conformance,,no Upjet resource,,,,,,,,
+sqlvirtualmachine.azure.hfl.dev/SqlVirtualMachine,Microsoft.SqlVirtualMachine/sqlVirtualMachines,conformance,azurerm_mssql_virtual_machine,false,0,0,0,0,0,0,0,agrees
+sqlvirtualmachine.azure.hfl.dev/SqlVirtualMachineGroup,Microsoft.SqlVirtualMachine/sqlVirtualMachineGroups,conformance,,no Upjet resource,,,,,,,,
+sqlvirtualmachine.azure.hfl.dev/SqlVirtualMachineGroupsAvailabilityGroupListener,Microsoft.SqlVirtualMachine/sqlVirtualMachineGroups/availabilityGroupListeners,conformance,,no Upjet resource,,,,,,,,
 storage.azure.hfl.dev/ContextCache,Microsoft.Storage/contextCaches,conformance,,no Upjet resource,,,,,,,,
 storage.azure.hfl.dev/ContextCachesContextCacheContainer,Microsoft.Storage/contextCaches/contextCacheContainers,conformance,,no Upjet resource,,,,,,,,
 storage.azure.hfl.dev/StorageAccountsAdvancedPlatformMetric,Microsoft.Storage/storageAccounts/advancedPlatformMetrics,conformance,,no Upjet resource,,,,,,,,
@@ -742,6 +747,11 @@ storage.azure.hfl.dev/StorageAccountsLocalUser,Microsoft.Storage/storageAccounts
 storage.azure.hfl.dev/StorageAccountsObjectReplicationPolicy,Microsoft.Storage/storageAccounts/objectReplicationPolicies,conformance,,no Upjet resource,,,,,,,,
 storage.azure.hfl.dev/StorageAccountsPrivateEndpointConnection,Microsoft.Storage/storageAccounts/privateEndpointConnections,conformance,,no Upjet resource,,,,,,,,
 storage.azure.hfl.dev/StorageAccountsStorageTaskAssignment,Microsoft.Storage/storageAccounts/storageTaskAssignments,conformance,,no Upjet resource,,,,,,,,
+storagesync.azure.hfl.dev/StorageSyncService,Microsoft.StorageSync/storageSyncServices,conformance,azurerm_storage_sync,true,0,1,0,0,0,1,0,agrees
+storagesync.azure.hfl.dev/StorageSyncServicesPrivateEndpointConnection,Microsoft.StorageSync/storageSyncServices/privateEndpointConnections,conformance,,no Upjet resource,,,,,,,,
+storagesync.azure.hfl.dev/StorageSyncServicesSyncGroup,Microsoft.StorageSync/storageSyncServices/syncGroups,conformance,,no Upjet resource,,,,,,,,
+storagesync.azure.hfl.dev/StorageSyncServicesSyncGroupsCloudEndpoint,Microsoft.StorageSync/storageSyncServices/syncGroups/cloudEndpoints,conformance,,no Upjet resource,,,,,,,,
+storagesync.azure.hfl.dev/StorageSyncServicesSyncGroupsServerEndpoint,Microsoft.StorageSync/storageSyncServices/syncGroups/serverEndpoints,conformance,,no Upjet resource,,,,,,,,
 subscription.azure.hfl.dev/SubscriptionTenantPolicy,Microsoft.Subscription/policies,conformance,,no Upjet resource,,,,,,,,
 synapse.azure.hfl.dev/PrivateLinkHub,Microsoft.Synapse/privateLinkHubs,conformance,azurerm_synapse_private_link_hub,true,0,1,0,0,0,1,0,agrees
 synapse.azure.hfl.dev/WorkspacesAdministrator,Microsoft.Synapse/workspaces/administrators,conformance,azurerm_synapse_workspace_aad_admin,true,0,1,0,0,0,1,1,n/a (no provider path)

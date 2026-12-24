@@ -1,15 +1,12 @@
 typeFilters:
   # As ASO's azure-arm.yaml, which prunes the whole group for this: the query
-  # and view filters (QueryFilter, ReportConfigFilter) nest themselves (and, or,
-  # not) and cannot be unrolled. Neither budgets nor exports use them.
+  # filter (QueryFilter) nests itself (and, or, not) and cannot be unrolled.
+  # Only queries and forecasts use it. A view's filter (ReportConfigFilter)
+  # does the same: its nested "and" and "or" are free-form JSON, below.
   - action: prune
     group: costmanagement
     name: QueryFilter
     because: directly recursive; used only by queries and forecasts, which are not exported
-  - action: prune
-    group: costmanagement
-    name: ReportConfigFilter
-    because: directly recursive; used only by views, which are not exported
   - action: include
     group: costmanagement
     version: v20260601
@@ -32,6 +29,12 @@ groupModelConfiguration:
     ScheduledAction:
       $exportAs: ScheduledAction
       $supportedFrom: v0.1.0
+    # Saved views of cost analysis (docs/plan.md f104), shared at a scope: an
+    # extension resource, as Export. An update needs the view's latest eTag
+    # (etag_extensions.go, which serves Export too).
+    View:
+      $exportAs: View
+      $supportedFrom: v0.1.0
     # Cost Management settings at a scope (/{scope}/...: an extension
     # resource, owner a subscription or billing scope by ARM ID): tag
     # inheritance, polymorphic by kind.
@@ -51,8 +54,18 @@ groupModelConfiguration:
         $referenceType: simple # a storage account's name (with sasToken, for partners), not an ARM ID
       SasToken:
         $referenceType: simple # x-ms-secret: a SAS token, read from a Secret
-
+    KpiProperties:
+      Id:
+        $referenceType: arm # the budget the view measures against
 typeTransformers:
+  - group: costmanagement
+    version: v20260601
+    name: ReportConfigFilter;ReportConfigFilter_STATUS
+    property: And;Or
+    target:
+      name: any
+      optional: true # else an unset one goes to Azure as null
+    because: a filter nests itself, which a CRD's schema cannot say; a list of filters, as free-form JSON, checked by Azure
   - group: costmanagement
     name: ExportRunProperties_STATUS
     property: RunSettings

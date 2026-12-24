@@ -406,15 +406,6 @@ var hTTPConfigurationMethod_Values = map[string]HTTPConfigurationMethod{
 	"post": HTTPConfigurationMethod_Post,
 }
 
-// The HTTP header.
-type HTTPHeader struct {
-	// Name: The name in HTTP header.
-	Name *string `json:"name,omitempty"`
-
-	// Value: The value in HTTP header.
-	Value *string `json:"value,omitempty"`
-}
-
 // The type of item included in the filter. Currently only 'AgentAddress' is supported.
 // +kubebuilder:validation:Enum={"AgentAddress"}
 type ConnectionMonitorEndpointFilterItemType string

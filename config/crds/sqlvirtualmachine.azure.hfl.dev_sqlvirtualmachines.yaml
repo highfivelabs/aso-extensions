@@ -1,0 +1,1350 @@
+---
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  annotations:
+    controller-gen.kubebuilder.io/version: v0.19.0
+  name: sqlvirtualmachines.sqlvirtualmachine.azure.hfl.dev
+spec:
+  group: sqlvirtualmachine.azure.hfl.dev
+  names:
+    categories:
+    - azure
+    - sqlvirtualmachine
+    kind: SqlVirtualMachine
+    listKind: SqlVirtualMachineList
+    plural: sqlvirtualmachines
+    singular: sqlvirtualmachine
+  scope: Namespaced
+  versions:
+  - additionalPrinterColumns:
+    - jsonPath: .status.conditions[?(@.type=='Ready')].status
+      name: Ready
+      type: string
+    - jsonPath: .status.conditions[?(@.type=='Ready')].severity
+      name: Severity
+      type: string
+    - jsonPath: .status.conditions[?(@.type=='Ready')].reason
+      name: Reason
+      type: string
+    - jsonPath: .status.conditions[?(@.type=='Ready')].message
+      name: Message
+      type: string
+    name: v20231001
+    schema:
+      openAPIV3Schema:
+        description: |-
+          Generator information:
+          - Generated from: /sqlvirtualmachine/resource-manager/Microsoft.SqlVirtualMachine/SqlVirtualMachine/stable/2023-10-01/sqlvm.json
+          - ARM URI: /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.SqlVirtualMachine/sqlVirtualMachines/{sqlVirtualMachineName}
+        properties:
+          apiVersion:
+            description: |-
+              APIVersion defines the versioned schema of this representation of an object.
+              Servers should convert recognized schemas to the latest internal value, and
+              may reject unrecognized values.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
+            type: string
+          kind:
+            description: |-
+              Kind is a string value representing the REST resource this object represents.
+              Servers may infer this from the endpoint the client submits requests to.
+              Cannot be updated.
+              In CamelCase.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
+            type: string
+          metadata:
+            type: object
+          spec:
+            properties:
+              assessmentSettings:
+                description: 'AssessmentSettings: SQL best practices Assessment Settings.'
+                properties:
+                  enable:
+                    description: 'Enable: Enable or disable SQL best practices Assessment
+                      feature on SQL virtual machine.'
+                    type: boolean
+                  runImmediately:
+                    description: 'RunImmediately: Run SQL best practices Assessment
+                      immediately on SQL virtual machine.'
+                    type: boolean
+                  schedule:
+                    description: 'Schedule: Schedule for SQL best practices Assessment.'
+                    properties:
+                      dayOfWeek:
+                        description: 'DayOfWeek: Day of the week to run assessment.'
+                        enum:
+                        - Friday
+                        - Monday
+                        - Saturday
+                        - Sunday
+                        - Thursday
+                        - Tuesday
+                        - Wednesday
+                        type: string
+                      enable:
+                        description: 'Enable: Enable or disable assessment schedule
+                          on SQL virtual machine.'
+                        type: boolean
+                      monthlyOccurrence:
+                        description: |-
+                          MonthlyOccurrence: Occurrence of the DayOfWeek day within a month to schedule assessment. Takes values: 1,2,3,4 and -1.
+                          Use -1 for last DayOfWeek day of the month
+                        type: integer
+                      startTime:
+                        description: 'StartTime: Time of the day in HH:mm format.
+                          Eg. 17:30'
+                        type: string
+                      weeklyInterval:
+                        description: 'WeeklyInterval: Number of weeks to schedule
+                          between 2 assessment runs. Takes value from 1-6'
+                        type: integer
+                    type: object
+                type: object
+              autoBackupSettings:
+                description: 'AutoBackupSettings: Auto backup settings for SQL Server.'
+                properties:
+                  backupScheduleType:
+                    description: 'BackupScheduleType: Backup schedule type.'
+                    enum:
+                    - Automated
+                    - Manual
+                    type: string
+                  backupSystemDbs:
+                    description: 'BackupSystemDbs: Include or exclude system databases
+                      from auto backup.'
+                    type: boolean
+                  daysOfWeek:
+                    description: 'DaysOfWeek: Days of the week for the backups when
+                      FullBackupFrequency is set to Weekly.'
+                    items:
+                      enum:
+                      - Friday
+                      - Monday
+                      - Saturday
+                      - Sunday
+                      - Thursday
+                      - Tuesday
+                      - Wednesday
+                      type: string
+                    type: array
+                  enable:
+                    description: 'Enable: Enable or disable autobackup on SQL virtual
+                      machine.'
+                    type: boolean
+                  enableEncryption:
+                    description: 'EnableEncryption: Enable or disable encryption for
+                      backup on SQL virtual machine.'
+                    type: boolean
+                  fullBackupFrequency:
+                    description: 'FullBackupFrequency: Frequency of full backups.
+                      In both cases, full backups begin during the next scheduled
+                      time window.'
+                    enum:
+                    - Daily
+                    - Weekly
+                    type: string
+                  fullBackupStartTime:
+                    description: 'FullBackupStartTime: Start time of a given day during
+                      which full backups can take place. 0-23 hours.'
+                    type: integer
+                  fullBackupWindowHours:
+                    description: 'FullBackupWindowHours: Duration of the time window
+                      of a given day during which full backups can take place. 1-23
+                      hours.'
+                    type: integer
+                  logBackupFrequency:
+                    description: 'LogBackupFrequency: Frequency of log backups. 5-60
+                      minutes.'
+                    type: integer
+                  password:
+                    description: 'Password: Password for encryption on backup.'
+                    properties:
+                      key:
+                        description: Key is the key in the Kubernetes secret being
+                          referenced
+                        type: string
+                      name:
+                        description: |-
+                          Name is the name of the Kubernetes secret being referenced.
+                          The secret must be in the same namespace as the resource
+                        type: string
+                    required:
+                    - key
+                    - name
+                    type: object
+                  retentionPeriod:
+                    description: 'RetentionPeriod: Retention period of backup: 1-90
+                      days.'
+                    type: integer
+                  storageAccessKey:
+                    description: 'StorageAccessKey: Storage account key where backup
+                      will be taken to.'
+                    properties:
+                      key:
+                        description: Key is the key in the Kubernetes secret being
+                          referenced
+                        type: string
+                      name:
+                        description: |-
+                          Name is the name of the Kubernetes secret being referenced.
+                          The secret must be in the same namespace as the resource
+                        type: string
+                    required:
+                    - key
+                    - name
+                    type: object
+                  storageAccountUrl:
+                    description: 'StorageAccountUrl: Storage account url where backup
+                      will be taken to.'
+                    type: string
+                  storageContainerName:
+                    description: 'StorageContainerName: Storage container name where
+                      backup will be taken to.'
+                    type: string
+                type: object
+              autoPatchingSettings:
+                description: 'AutoPatchingSettings: Auto patching settings for applying
+                  critical security updates to SQL virtual machine.'
+                properties:
+                  additionalVmPatch:
+                    description: 'AdditionalVmPatch: Additional Patch to be enable
+                      or enabled on the SQL Virtual Machine.'
+                    enum:
+                    - MicrosoftUpdate
+                    - NotSet
+                    type: string
+                  dayOfWeek:
+                    description: 'DayOfWeek: Day of week to apply the patch on.'
+                    enum:
+                    - Everyday
+                    - Friday
+                    - Monday
+                    - Saturday
+                    - Sunday
+                    - Thursday
+                    - Tuesday
+                    - Wednesday
+                    type: string
+                  enable:
+                    description: 'Enable: Enable or disable autopatching on SQL virtual
+                      machine.'
+                    type: boolean
+                  maintenanceWindowDuration:
+                    description: 'MaintenanceWindowDuration: Duration of patching.'
+                    type: integer
+                  maintenanceWindowStartingHour:
+                    description: 'MaintenanceWindowStartingHour: Hour of the day when
+                      patching is initiated. Local VM time.'
+                    type: integer
+                type: object
+              azureName:
+                description: |-
+                  AzureName: The name of the resource in Azure. This is often the same as the name of the resource in Kubernetes but it
+                  doesn't have to be.
+                maxLength: 64
+                minLength: 1
+                type: string
+              enableAutomaticUpgrade:
+                description: 'EnableAutomaticUpgrade: Enable automatic upgrade of
+                  Sql IaaS extension Agent.'
+                type: boolean
+              identity:
+                description: 'Identity: DO NOT USE. This value will be deprecated.
+                  Azure Active Directory identity of the server.'
+                properties:
+                  type:
+                    description: |-
+                      Type: The identity type. Set this to 'SystemAssigned' in order to automatically create and assign an Azure Active
+                      Directory principal for the resource.
+                    enum:
+                    - None
+                    - SystemAssigned
+                    - SystemAssigned,UserAssigned
+                    - UserAssigned
+                    type: string
+                type: object
+              keyVaultCredentialSettings:
+                description: 'KeyVaultCredentialSettings: Key vault credential settings.'
+                properties:
+                  azureKeyVaultUrl:
+                    description: 'AzureKeyVaultUrl: Azure Key Vault url.'
+                    type: string
+                  credentialName:
+                    description: 'CredentialName: Credential name.'
+                    type: string
+                  enable:
+                    description: 'Enable: Enable or disable key vault credential setting.'
+                    type: boolean
+                  servicePrincipalName:
+                    description: 'ServicePrincipalName: Service principal name to
+                      access key vault.'
+                    type: string
+                  servicePrincipalSecret:
+                    description: 'ServicePrincipalSecret: Service principal name secret
+                      to access key vault.'
+                    properties:
+                      key:
+                        description: Key is the key in the Kubernetes secret being
+                          referenced
+                        type: string
+                      name:
+                        description: |-
+                          Name is the name of the Kubernetes secret being referenced.
+                          The secret must be in the same namespace as the resource
+                        type: string
+                    required:
+                    - key
+                    - name
+                    type: object
+                type: object
+              leastPrivilegeMode:
+                description: 'LeastPrivilegeMode: SQL IaaS Agent least privilege mode.'
+                enum:
+                - Enabled
+                - NotSet
+                type: string
+              location:
+                description: 'Location: The geo-location where the resource lives'
+                type: string
+              operatorSpec:
+                description: |-
+                  OperatorSpec: The specification for configuring operator behavior. This field is interpreted by the operator and not
+                  passed directly to Azure
+                properties:
+                  configMapExpressions:
+                    description: 'ConfigMapExpressions: configures where to place
+                      operator written dynamic ConfigMaps (created with CEL expressions).'
+                    items:
+                      description: |-
+                        DestinationExpression is a CEL expression and a destination to store the result in. The destination may
+                        be a secret or a configmap. The value of the expression is stored at the specified location in
+                        the destination.
+                      properties:
+                        annotations:
+                          additionalProperties:
+                            type: string
+                          description: Annotations is an optional set of annotations
+                            to apply to the destination resource.
+                          type: object
+                        key:
+                          description: |-
+                            Key is the key in the ConfigMap or Secret being written to. If the CEL expression in Value returns a string
+                            this is required to identify what key to write to. If the CEL expression in Value returns a map[string]string
+                            Key must not be set, instead the keys written will be determined dynamically based on the keys of the resulting
+                            map[string]string.
+                          type: string
+                        labels:
+                          additionalProperties:
+                            type: string
+                          description: Labels is an optional set of labels to apply
+                            to the destination resource.
+                          type: object
+                        name:
+                          description: |-
+                            Name is the name of the Kubernetes configmap or secret to write to.
+                            The configmap or secret will be created in the same namespace as the resource.
+                          type: string
+                        value:
+                          description: |-
+                            Value is a CEL expression. The CEL expression may return a string or a map[string]string. For more information
+                            on CEL in ASO see https://azure.github.io/azure-service-operator/guide/expressions/
+                          type: string
+                      required:
+                      - name
+                      - value
+                      type: object
+                    type: array
+                  secretExpressions:
+                    description: 'SecretExpressions: configures where to place operator
+                      written dynamic secrets (created with CEL expressions).'
+                    items:
+                      description: |-
+                        DestinationExpression is a CEL expression and a destination to store the result in. The destination may
+                        be a secret or a configmap. The value of the expression is stored at the specified location in
+                        the destination.
+                      properties:
+                        annotations:
+                          additionalProperties:
+                            type: string
+                          description: Annotations is an optional set of annotations
+                            to apply to the destination resource.
+                          type: object
+                        key:
+                          description: |-
+                            Key is the key in the ConfigMap or Secret being written to. If the CEL expression in Value returns a string
+                            this is required to identify what key to write to. If the CEL expression in Value returns a map[string]string
+                            Key must not be set, instead the keys written will be determined dynamically based on the keys of the resulting
+                            map[string]string.
+                          type: string
+                        labels:
+                          additionalProperties:
+                            type: string
+                          description: Labels is an optional set of labels to apply
+                            to the destination resource.
+                          type: object
+                        name:
+                          description: |-
+                            Name is the name of the Kubernetes configmap or secret to write to.
+                            The configmap or secret will be created in the same namespace as the resource.
+                          type: string
+                        value:
+                          description: |-
+                            Value is a CEL expression. The CEL expression may return a string or a map[string]string. For more information
+                            on CEL in ASO see https://azure.github.io/azure-service-operator/guide/expressions/
+                          type: string
+                      required:
+                      - name
+                      - value
+                      type: object
+                    type: array
+                type: object
+              owner:
+                description: |-
+                  Owner: The owner of the resource. The owner controls where the resource goes when it is deployed. The owner also
+                  controls the resources lifecycle. When the owner is deleted the resource will also be deleted. Owner is expected to be a
+                  reference to a resources.azure.com/ResourceGroup resource
+                properties:
+                  armId:
+                    pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                    type: string
+                  name:
+                    description: This is the name of the Kubernetes resource to reference.
+                    type: string
+                type: object
+                x-kubernetes-validations:
+                - message: set exactly one of name and armId
+                  rule: has(self.name) != has(self.armId)
+              serverConfigurationsManagementSettings:
+                description: 'ServerConfigurationsManagementSettings: SQL Server configuration
+                  management settings.'
+                properties:
+                  additionalFeaturesServerConfigurations:
+                    description: 'AdditionalFeaturesServerConfigurations: Additional
+                      SQL feature settings.'
+                    properties:
+                      isRServicesEnabled:
+                        description: 'IsRServicesEnabled: Enable or disable R services
+                          (SQL 2016 onwards).'
+                        type: boolean
+                    type: object
+                  azureAdAuthenticationSettings:
+                    description: 'AzureAdAuthenticationSettings: Azure AD authentication
+                      Settings.'
+                    properties:
+                      clientId:
+                        description: |-
+                          ClientId: The client Id of the Managed Identity to query Microsoft Graph API. An empty string must be used for the
+                          system assigned Managed Identity
+                        type: string
+                    type: object
+                  sqlConnectivityUpdateSettings:
+                    description: 'SqlConnectivityUpdateSettings: SQL connectivity
+                      type settings.'
+                    properties:
+                      connectivityType:
+                        description: 'ConnectivityType: SQL Server connectivity option.'
+                        enum:
+                        - LOCAL
+                        - PRIVATE
+                        - PUBLIC
+                        type: string
+                      port:
+                        description: 'Port: SQL Server port.'
+                        type: integer
+                      sqlAuthUpdatePassword:
+                        description: 'SqlAuthUpdatePassword: SQL Server sysadmin login
+                          password.'
+                        properties:
+                          key:
+                            description: Key is the key in the Kubernetes secret being
+                              referenced
+                            type: string
+                          name:
+                            description: |-
+                              Name is the name of the Kubernetes secret being referenced.
+                              The secret must be in the same namespace as the resource
+                            type: string
+                        required:
+                        - key
+                        - name
+                        type: object
+                      sqlAuthUpdateUserName:
+                        description: 'SqlAuthUpdateUserName: SQL Server sysadmin login
+                          to create.'
+                        type: string
+                    type: object
+                  sqlInstanceSettings:
+                    description: 'SqlInstanceSettings: SQL Instance settings.'
+                    properties:
+                      collation:
+                        description: 'Collation: SQL Server Collation.'
+                        type: string
+                      isIfiEnabled:
+                        description: 'IsIfiEnabled: SQL Server IFI.'
+                        type: boolean
+                      isLpimEnabled:
+                        description: 'IsLpimEnabled: SQL Server LPIM.'
+                        type: boolean
+                      isOptimizeForAdHocWorkloadsEnabled:
+                        description: 'IsOptimizeForAdHocWorkloadsEnabled: SQL Server
+                          Optimize for Adhoc workloads.'
+                        type: boolean
+                      maxDop:
+                        description: 'MaxDop: SQL Server MAXDOP.'
+                        type: integer
+                      maxServerMemoryMB:
+                        description: 'MaxServerMemoryMB: SQL Server maximum memory.'
+                        type: integer
+                      minServerMemoryMB:
+                        description: 'MinServerMemoryMB: SQL Server minimum memory.'
+                        type: integer
+                    type: object
+                  sqlStorageUpdateSettings:
+                    description: 'SqlStorageUpdateSettings: SQL storage update settings.'
+                    properties:
+                      diskConfigurationType:
+                        description: 'DiskConfigurationType: Disk configuration to
+                          apply to SQL Server.'
+                        enum:
+                        - ADD
+                        - EXTEND
+                        - NEW
+                        type: string
+                      diskCount:
+                        description: 'DiskCount: Virtual machine disk count.'
+                        type: integer
+                      startingDeviceId:
+                        description: 'StartingDeviceId: Device id of the first disk
+                          to be updated.'
+                        type: integer
+                    type: object
+                  sqlWorkloadTypeUpdateSettings:
+                    description: 'SqlWorkloadTypeUpdateSettings: SQL workload type
+                      settings.'
+                    properties:
+                      sqlWorkloadType:
+                        description: 'SqlWorkloadType: SQL Server workload type.'
+                        enum:
+                        - DW
+                        - GENERAL
+                        - OLTP
+                        type: string
+                    type: object
+                type: object
+              sqlImageOffer:
+                description: 'SqlImageOffer: SQL image offer. Examples include SQL2016-WS2016,
+                  SQL2017-WS2016.'
+                type: string
+              sqlImageSku:
+                description: 'SqlImageSku: SQL Server edition type.'
+                enum:
+                - Developer
+                - Enterprise
+                - Express
+                - Standard
+                - Web
+                type: string
+              sqlManagement:
+                description: |-
+                  SqlManagement: SQL Server Management type. NOTE: This parameter is not used anymore. API will automatically detect the
+                  Sql Management, refrain from using it.
+                enum:
+                - Full
+                - LightWeight
+                - NoAgent
+                type: string
+              sqlServerLicenseType:
+                description: 'SqlServerLicenseType: SQL Server license type.'
+                enum:
+                - AHUB
+                - DR
+                - PAYG
+                type: string
+              sqlVirtualMachineGroupResourceReference:
+                description: |-
+                  SqlVirtualMachineGroupResourceReference: ARM resource id of the SQL virtual machine group this SQL virtual machine is or
+                  will be part of.
+                properties:
+                  armId:
+                    description: |-
+                      ARMID is a string of the form /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}.
+                      The /resourcegroups/{resourceGroupName} bit is optional as some resources are scoped at the subscription level
+                      ARMID is mutually exclusive with Group, Kind, Namespace and Name.
+                    pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                    type: string
+                  group:
+                    description: Group is the Kubernetes group of the resource.
+                    type: string
+                  kind:
+                    description: Kind is the Kubernetes kind of the resource.
+                    type: string
+                  name:
+                    description: Name is the Kubernetes name of the resource.
+                    type: string
+                type: object
+              storageConfigurationSettings:
+                description: 'StorageConfigurationSettings: Storage Configuration
+                  Settings.'
+                properties:
+                  diskConfigurationType:
+                    description: 'DiskConfigurationType: Disk configuration to apply
+                      to SQL Server.'
+                    enum:
+                    - ADD
+                    - EXTEND
+                    - NEW
+                    type: string
+                  enableStorageConfigBlade:
+                    description: 'EnableStorageConfigBlade: Enable SQL IaaS Agent
+                      storage configuration blade in Azure Portal.'
+                    type: boolean
+                  sqlDataSettings:
+                    description: 'SqlDataSettings: SQL Server Data Storage Settings.'
+                    properties:
+                      defaultFilePath:
+                        description: 'DefaultFilePath: SQL Server default file path'
+                        type: string
+                      luns:
+                        description: 'Luns: Logical Unit Numbers for the disks.'
+                        items:
+                          type: integer
+                        type: array
+                      useStoragePool:
+                        description: 'UseStoragePool: Use storage pool to build a
+                          drive if true or not provided'
+                        type: boolean
+                    type: object
+                  sqlLogSettings:
+                    description: 'SqlLogSettings: SQL Server Log Storage Settings.'
+                    properties:
+                      defaultFilePath:
+                        description: 'DefaultFilePath: SQL Server default file path'
+                        type: string
+                      luns:
+                        description: 'Luns: Logical Unit Numbers for the disks.'
+                        items:
+                          type: integer
+                        type: array
+                      useStoragePool:
+                        description: 'UseStoragePool: Use storage pool to build a
+                          drive if true or not provided'
+                        type: boolean
+                    type: object
+                  sqlSystemDbOnDataDisk:
+                    description: 'SqlSystemDbOnDataDisk: SQL Server SystemDb Storage
+                      on DataPool if true.'
+                    type: boolean
+                  sqlTempDbSettings:
+                    description: 'SqlTempDbSettings: SQL Server TempDb Storage Settings.'
+                    properties:
+                      dataFileCount:
+                        description: 'DataFileCount: SQL Server tempdb data file count'
+                        type: integer
+                      dataFileSize:
+                        description: 'DataFileSize: SQL Server tempdb data file size'
+                        type: integer
+                      dataGrowth:
+                        description: 'DataGrowth: SQL Server tempdb data file autoGrowth
+                          size'
+                        type: integer
+                      defaultFilePath:
+                        description: 'DefaultFilePath: SQL Server default file path'
+                        type: string
+                      logFileSize:
+                        description: 'LogFileSize: SQL Server tempdb log file size'
+                        type: integer
+                      logGrowth:
+                        description: 'LogGrowth: SQL Server tempdb log file autoGrowth
+                          size'
+                        type: integer
+                      luns:
+                        description: 'Luns: Logical Unit Numbers for the disks.'
+                        items:
+                          type: integer
+                        type: array
+                      persistFolder:
+                        description: 'PersistFolder: SQL Server tempdb persist folder
+                          choice'
+                        type: boolean
+                      persistFolderPath:
+                        description: 'PersistFolderPath: SQL Server tempdb persist
+                          folder location'
+                        type: string
+                      useStoragePool:
+                        description: 'UseStoragePool: Use storage pool to build a
+                          drive if true or not provided'
+                        type: boolean
+                    type: object
+                  storageWorkloadType:
+                    description: 'StorageWorkloadType: Storage workload type.'
+                    enum:
+                    - DW
+                    - GENERAL
+                    - OLTP
+                    type: string
+                type: object
+              tags:
+                additionalProperties:
+                  type: string
+                description: 'Tags: Resource tags.'
+                type: object
+              virtualMachineIdentitySettings:
+                description: 'VirtualMachineIdentitySettings: Virtual Machine Identity
+                  details used for Sql IaaS extension configurations.'
+                properties:
+                  resourceReference:
+                    description: 'ResourceReference: ARM Resource Id of the identity.
+                      Only required when UserAssigned identity is selected.'
+                    properties:
+                      armId:
+                        description: |-
+                          ARMID is a string of the form /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}.
+                          The /resourcegroups/{resourceGroupName} bit is optional as some resources are scoped at the subscription level
+                          ARMID is mutually exclusive with Group, Kind, Namespace and Name.
+                        pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                        type: string
+                      group:
+                        description: Group is the Kubernetes group of the resource.
+                        type: string
+                      kind:
+                        description: Kind is the Kubernetes kind of the resource.
+                        type: string
+                      name:
+                        description: Name is the Kubernetes name of the resource.
+                        type: string
+                    type: object
+                  type:
+                    description: 'Type: Identity type of the virtual machine. Specify
+                      None to opt-out of Managed Identities.'
+                    enum:
+                    - None
+                    - SystemAssigned
+                    - UserAssigned
+                    type: string
+                type: object
+              virtualMachineResourceReference:
+                description: 'VirtualMachineResourceReference: ARM Resource id of
+                  underlying virtual machine created from SQL marketplace image.'
+                properties:
+                  armId:
+                    description: |-
+                      ARMID is a string of the form /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}.
+                      The /resourcegroups/{resourceGroupName} bit is optional as some resources are scoped at the subscription level
+                      ARMID is mutually exclusive with Group, Kind, Namespace and Name.
+                    pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                    type: string
+                  group:
+                    description: Group is the Kubernetes group of the resource.
+                    type: string
+                  kind:
+                    description: Kind is the Kubernetes kind of the resource.
+                    type: string
+                  name:
+                    description: Name is the Kubernetes name of the resource.
+                    type: string
+                type: object
+              wsfcDomainCredentials:
+                description: 'WsfcDomainCredentials: Domain credentials for setting
+                  up Windows Server Failover Cluster for SQL availability group.'
+                properties:
+                  clusterBootstrapAccountPassword:
+                    description: 'ClusterBootstrapAccountPassword: Cluster bootstrap
+                      account password.'
+                    properties:
+                      key:
+                        description: Key is the key in the Kubernetes secret being
+                          referenced
+                        type: string
+                      name:
+                        description: |-
+                          Name is the name of the Kubernetes secret being referenced.
+                          The secret must be in the same namespace as the resource
+                        type: string
+                    required:
+                    - key
+                    - name
+                    type: object
+                  clusterOperatorAccountPassword:
+                    description: 'ClusterOperatorAccountPassword: Cluster operator
+                      account password.'
+                    properties:
+                      key:
+                        description: Key is the key in the Kubernetes secret being
+                          referenced
+                        type: string
+                      name:
+                        description: |-
+                          Name is the name of the Kubernetes secret being referenced.
+                          The secret must be in the same namespace as the resource
+                        type: string
+                    required:
+                    - key
+                    - name
+                    type: object
+                  sqlServiceAccountPassword:
+                    description: 'SqlServiceAccountPassword: SQL service account password.'
+                    properties:
+                      key:
+                        description: Key is the key in the Kubernetes secret being
+                          referenced
+                        type: string
+                      name:
+                        description: |-
+                          Name is the name of the Kubernetes secret being referenced.
+                          The secret must be in the same namespace as the resource
+                        type: string
+                    required:
+                    - key
+                    - name
+                    type: object
+                type: object
+              wsfcStaticIp:
+                description: 'WsfcStaticIp: Domain credentials for setting up Windows
+                  Server Failover Cluster for SQL availability group.'
+                type: string
+            required:
+            - location
+            - owner
+            type: object
+          status:
+            description: A SQL virtual machine.
+            properties:
+              additionalVmPatch:
+                description: 'AdditionalVmPatch: Additional VM Patching solution enabled
+                  on the Virtual Machine'
+                type: string
+              assessmentSettings:
+                description: 'AssessmentSettings: SQL best practices Assessment Settings.'
+                properties:
+                  enable:
+                    description: 'Enable: Enable or disable SQL best practices Assessment
+                      feature on SQL virtual machine.'
+                    type: boolean
+                  runImmediately:
+                    description: 'RunImmediately: Run SQL best practices Assessment
+                      immediately on SQL virtual machine.'
+                    type: boolean
+                  schedule:
+                    description: 'Schedule: Schedule for SQL best practices Assessment.'
+                    properties:
+                      dayOfWeek:
+                        description: 'DayOfWeek: Day of the week to run assessment.'
+                        type: string
+                      enable:
+                        description: 'Enable: Enable or disable assessment schedule
+                          on SQL virtual machine.'
+                        type: boolean
+                      monthlyOccurrence:
+                        description: |-
+                          MonthlyOccurrence: Occurrence of the DayOfWeek day within a month to schedule assessment. Takes values: 1,2,3,4 and -1.
+                          Use -1 for last DayOfWeek day of the month
+                        type: integer
+                      startTime:
+                        description: 'StartTime: Time of the day in HH:mm format.
+                          Eg. 17:30'
+                        type: string
+                      weeklyInterval:
+                        description: 'WeeklyInterval: Number of weeks to schedule
+                          between 2 assessment runs. Takes value from 1-6'
+                        type: integer
+                    type: object
+                type: object
+              autoBackupSettings:
+                description: 'AutoBackupSettings: Auto backup settings for SQL Server.'
+                properties:
+                  backupScheduleType:
+                    description: 'BackupScheduleType: Backup schedule type.'
+                    type: string
+                  backupSystemDbs:
+                    description: 'BackupSystemDbs: Include or exclude system databases
+                      from auto backup.'
+                    type: boolean
+                  daysOfWeek:
+                    description: 'DaysOfWeek: Days of the week for the backups when
+                      FullBackupFrequency is set to Weekly.'
+                    items:
+                      type: string
+                    type: array
+                  enable:
+                    description: 'Enable: Enable or disable autobackup on SQL virtual
+                      machine.'
+                    type: boolean
+                  enableEncryption:
+                    description: 'EnableEncryption: Enable or disable encryption for
+                      backup on SQL virtual machine.'
+                    type: boolean
+                  fullBackupFrequency:
+                    description: 'FullBackupFrequency: Frequency of full backups.
+                      In both cases, full backups begin during the next scheduled
+                      time window.'
+                    type: string
+                  fullBackupStartTime:
+                    description: 'FullBackupStartTime: Start time of a given day during
+                      which full backups can take place. 0-23 hours.'
+                    type: integer
+                  fullBackupWindowHours:
+                    description: 'FullBackupWindowHours: Duration of the time window
+                      of a given day during which full backups can take place. 1-23
+                      hours.'
+                    type: integer
+                  logBackupFrequency:
+                    description: 'LogBackupFrequency: Frequency of log backups. 5-60
+                      minutes.'
+                    type: integer
+                  retentionPeriod:
+                    description: 'RetentionPeriod: Retention period of backup: 1-90
+                      days.'
+                    type: integer
+                  storageAccountUrl:
+                    description: 'StorageAccountUrl: Storage account url where backup
+                      will be taken to.'
+                    type: string
+                  storageContainerName:
+                    description: 'StorageContainerName: Storage container name where
+                      backup will be taken to.'
+                    type: string
+                type: object
+              autoPatchingSettings:
+                description: 'AutoPatchingSettings: Auto patching settings for applying
+                  critical security updates to SQL virtual machine.'
+                properties:
+                  additionalVmPatch:
+                    description: 'AdditionalVmPatch: Additional Patch to be enable
+                      or enabled on the SQL Virtual Machine.'
+                    type: string
+                  dayOfWeek:
+                    description: 'DayOfWeek: Day of week to apply the patch on.'
+                    type: string
+                  enable:
+                    description: 'Enable: Enable or disable autopatching on SQL virtual
+                      machine.'
+                    type: boolean
+                  maintenanceWindowDuration:
+                    description: 'MaintenanceWindowDuration: Duration of patching.'
+                    type: integer
+                  maintenanceWindowStartingHour:
+                    description: 'MaintenanceWindowStartingHour: Hour of the day when
+                      patching is initiated. Local VM time.'
+                    type: integer
+                type: object
+              conditions:
+                description: 'Conditions: The observed state of the resource'
+                items:
+                  description: Condition defines an extension to status (an observation)
+                    of a resource
+                  properties:
+                    lastTransitionTime:
+                      description: LastTransitionTime is the last time the condition
+                        transitioned from one status to another.
+                      format: date-time
+                      type: string
+                    message:
+                      description: Message is a human readable message indicating
+                        details about the transition. This field may be empty.
+                      type: string
+                    observedGeneration:
+                      description: |-
+                        ObservedGeneration is the .metadata.generation that the condition was set based upon. For instance, if
+                        .metadata.generation is currently 12, but the .status.condition[x].observedGeneration is 9, the condition is out of date
+                        with respect to the current state of the instance.
+                      format: int64
+                      type: integer
+                    reason:
+                      description: |-
+                        Reason for the condition's last transition.
+                        Reasons are upper CamelCase (PascalCase) with no spaces. A reason is always provided, this field will not be empty.
+                      type: string
+                    severity:
+                      description: |-
+                        Severity with which to treat failures of this type of condition.
+                        For conditions which have positive polarity (Status == True is their normal/healthy state), this will be omitted when Status == True
+                        For conditions which have negative polarity (Status == False is their normal/healthy state), this will be omitted when Status == False.
+                        This is omitted in all cases when Status == Unknown
+                      type: string
+                    status:
+                      description: Status of the condition, one of True, False, or
+                        Unknown.
+                      type: string
+                    type:
+                      description: Type of condition.
+                      type: string
+                  required:
+                  - lastTransitionTime
+                  - reason
+                  - status
+                  - type
+                  type: object
+                type: array
+              enableAutomaticUpgrade:
+                description: 'EnableAutomaticUpgrade: Enable automatic upgrade of
+                  Sql IaaS extension Agent.'
+                type: boolean
+              id:
+                description: |-
+                  Id: Fully qualified resource ID for the resource. Ex -
+                  /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}
+                type: string
+              identity:
+                description: 'Identity: DO NOT USE. This value will be deprecated.
+                  Azure Active Directory identity of the server.'
+                properties:
+                  principalId:
+                    description: 'PrincipalId: The Azure Active Directory principal
+                      id.'
+                    type: string
+                  tenantId:
+                    description: 'TenantId: The Azure Active Directory tenant id.'
+                    type: string
+                  type:
+                    description: |-
+                      Type: The identity type. Set this to 'SystemAssigned' in order to automatically create and assign an Azure Active
+                      Directory principal for the resource.
+                    type: string
+                type: object
+              keyVaultCredentialSettings:
+                description: 'KeyVaultCredentialSettings: Key vault credential settings.'
+                properties:
+                  azureKeyVaultUrl:
+                    description: 'AzureKeyVaultUrl: Azure Key Vault url.'
+                    type: string
+                  credentialName:
+                    description: 'CredentialName: Credential name.'
+                    type: string
+                  enable:
+                    description: 'Enable: Enable or disable key vault credential setting.'
+                    type: boolean
+                  servicePrincipalName:
+                    description: 'ServicePrincipalName: Service principal name to
+                      access key vault.'
+                    type: string
+                type: object
+              leastPrivilegeMode:
+                description: 'LeastPrivilegeMode: SQL IaaS Agent least privilege mode.'
+                type: string
+              location:
+                description: 'Location: The geo-location where the resource lives'
+                type: string
+              name:
+                description: 'Name: The name of the resource'
+                type: string
+              osType:
+                description: 'OsType: Operating System of the current SQL Virtual
+                  Machine.'
+                type: string
+              provisioningState:
+                description: 'ProvisioningState: Provisioning state to track the async
+                  operation status.'
+                type: string
+              serverConfigurationsManagementSettings:
+                description: 'ServerConfigurationsManagementSettings: SQL Server configuration
+                  management settings.'
+                properties:
+                  additionalFeaturesServerConfigurations:
+                    description: 'AdditionalFeaturesServerConfigurations: Additional
+                      SQL feature settings.'
+                    properties:
+                      isRServicesEnabled:
+                        description: 'IsRServicesEnabled: Enable or disable R services
+                          (SQL 2016 onwards).'
+                        type: boolean
+                    type: object
+                  azureAdAuthenticationSettings:
+                    description: 'AzureAdAuthenticationSettings: Azure AD authentication
+                      Settings.'
+                    properties:
+                      clientId:
+                        description: |-
+                          ClientId: The client Id of the Managed Identity to query Microsoft Graph API. An empty string must be used for the
+                          system assigned Managed Identity
+                        type: string
+                    type: object
+                  sqlConnectivityUpdateSettings:
+                    description: 'SqlConnectivityUpdateSettings: SQL connectivity
+                      type settings.'
+                    properties:
+                      connectivityType:
+                        description: 'ConnectivityType: SQL Server connectivity option.'
+                        type: string
+                      port:
+                        description: 'Port: SQL Server port.'
+                        type: integer
+                      sqlAuthUpdateUserName:
+                        description: 'SqlAuthUpdateUserName: SQL Server sysadmin login
+                          to create.'
+                        type: string
+                    type: object
+                  sqlInstanceSettings:
+                    description: 'SqlInstanceSettings: SQL Instance settings.'
+                    properties:
+                      collation:
+                        description: 'Collation: SQL Server Collation.'
+                        type: string
+                      isIfiEnabled:
+                        description: 'IsIfiEnabled: SQL Server IFI.'
+                        type: boolean
+                      isLpimEnabled:
+                        description: 'IsLpimEnabled: SQL Server LPIM.'
+                        type: boolean
+                      isOptimizeForAdHocWorkloadsEnabled:
+                        description: 'IsOptimizeForAdHocWorkloadsEnabled: SQL Server
+                          Optimize for Adhoc workloads.'
+                        type: boolean
+                      maxDop:
+                        description: 'MaxDop: SQL Server MAXDOP.'
+                        type: integer
+                      maxServerMemoryMB:
+                        description: 'MaxServerMemoryMB: SQL Server maximum memory.'
+                        type: integer
+                      minServerMemoryMB:
+                        description: 'MinServerMemoryMB: SQL Server minimum memory.'
+                        type: integer
+                    type: object
+                  sqlStorageUpdateSettings:
+                    description: 'SqlStorageUpdateSettings: SQL storage update settings.'
+                    properties:
+                      diskConfigurationType:
+                        description: 'DiskConfigurationType: Disk configuration to
+                          apply to SQL Server.'
+                        type: string
+                      diskCount:
+                        description: 'DiskCount: Virtual machine disk count.'
+                        type: integer
+                      startingDeviceId:
+                        description: 'StartingDeviceId: Device id of the first disk
+                          to be updated.'
+                        type: integer
+                    type: object
+                  sqlWorkloadTypeUpdateSettings:
+                    description: 'SqlWorkloadTypeUpdateSettings: SQL workload type
+                      settings.'
+                    properties:
+                      sqlWorkloadType:
+                        description: 'SqlWorkloadType: SQL Server workload type.'
+                        type: string
+                    type: object
+                type: object
+              sqlImageOffer:
+                description: 'SqlImageOffer: SQL image offer. Examples include SQL2016-WS2016,
+                  SQL2017-WS2016.'
+                type: string
+              sqlImageSku:
+                description: 'SqlImageSku: SQL Server edition type.'
+                type: string
+              sqlManagement:
+                description: |-
+                  SqlManagement: SQL Server Management type. NOTE: This parameter is not used anymore. API will automatically detect the
+                  Sql Management, refrain from using it.
+                type: string
+              sqlServerLicenseType:
+                description: 'SqlServerLicenseType: SQL Server license type.'
+                type: string
+              sqlVirtualMachineGroupResourceId:
+                description: |-
+                  SqlVirtualMachineGroupResourceId: ARM resource id of the SQL virtual machine group this SQL virtual machine is or will
+                  be part of.
+                type: string
+              storageConfigurationSettings:
+                description: 'StorageConfigurationSettings: Storage Configuration
+                  Settings.'
+                properties:
+                  diskConfigurationType:
+                    description: 'DiskConfigurationType: Disk configuration to apply
+                      to SQL Server.'
+                    type: string
+                  enableStorageConfigBlade:
+                    description: 'EnableStorageConfigBlade: Enable SQL IaaS Agent
+                      storage configuration blade in Azure Portal.'
+                    type: boolean
+                  sqlDataSettings:
+                    description: 'SqlDataSettings: SQL Server Data Storage Settings.'
+                    properties:
+                      defaultFilePath:
+                        description: 'DefaultFilePath: SQL Server default file path'
+                        type: string
+                      luns:
+                        description: 'Luns: Logical Unit Numbers for the disks.'
+                        items:
+                          type: integer
+                        type: array
+                      useStoragePool:
+                        description: 'UseStoragePool: Use storage pool to build a
+                          drive if true or not provided'
+                        type: boolean
+                    type: object
+                  sqlLogSettings:
+                    description: 'SqlLogSettings: SQL Server Log Storage Settings.'
+                    properties:
+                      defaultFilePath:
+                        description: 'DefaultFilePath: SQL Server default file path'
+                        type: string
+                      luns:
+                        description: 'Luns: Logical Unit Numbers for the disks.'
+                        items:
+                          type: integer
+                        type: array
+                      useStoragePool:
+                        description: 'UseStoragePool: Use storage pool to build a
+                          drive if true or not provided'
+                        type: boolean
+                    type: object
+                  sqlSystemDbOnDataDisk:
+                    description: 'SqlSystemDbOnDataDisk: SQL Server SystemDb Storage
+                      on DataPool if true.'
+                    type: boolean
+                  sqlTempDbSettings:
+                    description: 'SqlTempDbSettings: SQL Server TempDb Storage Settings.'
+                    properties:
+                      dataFileCount:
+                        description: 'DataFileCount: SQL Server tempdb data file count'
+                        type: integer
+                      dataFileSize:
+                        description: 'DataFileSize: SQL Server tempdb data file size'
+                        type: integer
+                      dataGrowth:
+                        description: 'DataGrowth: SQL Server tempdb data file autoGrowth
+                          size'
+                        type: integer
+                      defaultFilePath:
+                        description: 'DefaultFilePath: SQL Server default file path'
+                        type: string
+                      logFileSize:
+                        description: 'LogFileSize: SQL Server tempdb log file size'
+                        type: integer
+                      logGrowth:
+                        description: 'LogGrowth: SQL Server tempdb log file autoGrowth
+                          size'
+                        type: integer
+                      luns:
+                        description: 'Luns: Logical Unit Numbers for the disks.'
+                        items:
+                          type: integer
+                        type: array
+                      persistFolder:
+                        description: 'PersistFolder: SQL Server tempdb persist folder
+                          choice'
+                        type: boolean
+                      persistFolderPath:
+                        description: 'PersistFolderPath: SQL Server tempdb persist
+                          folder location'
+                        type: string
+                      useStoragePool:
+                        description: 'UseStoragePool: Use storage pool to build a
+                          drive if true or not provided'
+                        type: boolean
+                    type: object
+                  storageWorkloadType:
+                    description: 'StorageWorkloadType: Storage workload type.'
+                    type: string
+                type: object
+              systemData:
+                description: 'SystemData: Azure Resource Manager metadata containing
+                  createdBy and modifiedBy information.'
+                properties:
+                  createdAt:
+                    description: 'CreatedAt: The timestamp of resource creation (UTC).'
+                    type: string
+                  createdBy:
+                    description: 'CreatedBy: The identity that created the resource.'
+                    type: string
+                  createdByType:
+                    description: 'CreatedByType: The type of identity that created
+                      the resource.'
+                    type: string
+                  lastModifiedAt:
+                    description: 'LastModifiedAt: The timestamp of resource last modification
+                      (UTC)'
+                    type: string
+                  lastModifiedBy:
+                    description: 'LastModifiedBy: The identity that last modified
+                      the resource.'
+                    type: string
+                  lastModifiedByType:
+                    description: 'LastModifiedByType: The type of identity that last
+                      modified the resource.'
+                    type: string
+                type: object
+              tags:
+                additionalProperties:
+                  type: string
+                description: 'Tags: Resource tags.'
+                type: object
+              troubleshootingStatus:
+                description: 'TroubleshootingStatus: Troubleshooting status'
+                properties:
+                  endTimeUtc:
+                    description: 'EndTimeUtc: End time in UTC timezone.'
+                    type: string
+                  lastTriggerTimeUtc:
+                    description: 'LastTriggerTimeUtc: Last troubleshooting trigger
+                      time in UTC timezone'
+                    type: string
+                  properties:
+                    description: 'Properties: Troubleshooting properties'
+                    properties:
+                      unhealthyReplicaInfo:
+                        description: 'UnhealthyReplicaInfo: The unhealthy replica
+                          information'
+                        properties:
+                          availabilityGroupName:
+                            description: 'AvailabilityGroupName: The name of the availability
+                              group'
+                            type: string
+                        type: object
+                    type: object
+                  rootCause:
+                    description: 'RootCause: Root cause of the issue'
+                    type: string
+                  startTimeUtc:
+                    description: 'StartTimeUtc: Start time in UTC timezone.'
+                    type: string
+                  troubleshootingScenario:
+                    description: 'TroubleshootingScenario: SQL VM troubleshooting
+                      scenario.'
+                    type: string
+                type: object
+              type:
+                description: 'Type: The type of the resource. E.g. "Microsoft.Compute/virtualMachines"
+                  or "Microsoft.Storage/storageAccounts"'
+                type: string
+              virtualMachineIdentitySettings:
+                description: 'VirtualMachineIdentitySettings: Virtual Machine Identity
+                  details used for Sql IaaS extension configurations.'
+                properties:
+                  resourceId:
+                    description: 'ResourceId: ARM Resource Id of the identity. Only
+                      required when UserAssigned identity is selected.'
+                    type: string
+                  type:
+                    description: 'Type: Identity type of the virtual machine. Specify
+                      None to opt-out of Managed Identities.'
+                    type: string
+                type: object
+              virtualMachineResourceId:
+                description: 'VirtualMachineResourceId: ARM Resource id of underlying
+                  virtual machine created from SQL marketplace image.'
+                type: string
+              wsfcStaticIp:
+                description: 'WsfcStaticIp: Domain credentials for setting up Windows
+                  Server Failover Cluster for SQL availability group.'
+                type: string
+            type: object
+        type: object
+        x-kubernetes-validations:
+        - fieldPath: .spec.owner
+          message: spec.owner cannot be changed or removed; delete the object and
+            create it again
+          reason: FieldValueForbidden
+          rule: '!has(oldSelf.spec) || !has(oldSelf.spec.owner) || (has(self.spec)
+            && has(self.spec.owner) && self.spec.owner == oldSelf.spec.owner)'
+        - fieldPath: .spec.azureName
+          message: spec.azureName cannot be changed or removed once set; delete the
+            object and create it again
+          reason: FieldValueForbidden
+          rule: '!has(oldSelf.spec) || !has(oldSelf.spec.azureName) || size(oldSelf.spec.azureName)
+            == 0 || (has(self.spec) && has(self.spec.azureName) && self.spec.azureName
+            == oldSelf.spec.azureName)'
+    served: true
+    storage: true
+    subresources:
+      status: {}

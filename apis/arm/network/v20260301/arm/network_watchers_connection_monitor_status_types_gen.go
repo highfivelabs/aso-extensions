@@ -416,15 +416,6 @@ var hTTPConfigurationMethod_STATUS_Values = map[string]HTTPConfigurationMethod_S
 	"post": HTTPConfigurationMethod_STATUS_Post,
 }
 
-// The HTTP header.
-type HTTPHeader_STATUS struct {
-	// Name: The name in HTTP header.
-	Name *string `json:"name,omitempty"`
-
-	// Value: The value in HTTP header.
-	Value *string `json:"value,omitempty"`
-}
-
 // The type of item included in the filter. Currently only 'AgentAddress' is supported.
 type ConnectionMonitorEndpointFilterItemType_STATUS string
 

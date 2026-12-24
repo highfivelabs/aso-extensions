@@ -115,6 +115,8 @@ NetworkVirtualAppliancesInboundSecurityRuleExtension: Object (0 properties)
 
 NetworkVirtualAppliancesVirtualApplianceSiteExtension: Object (0 properties)
 
+NetworkWatchersConnectionAnalyzerExtension: Object (0 properties)
+
 NetworkWatchersConnectionMonitorExtension: Object (0 properties)
 
 NetworkWatchersPacketCaptureExtension: Object (0 properties)

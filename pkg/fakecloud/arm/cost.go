@@ -10,10 +10,12 @@ import (
 	"regexp"
 	"strings"
 	"time"
+
+	"github.com/google/uuid"
 )
 
-// Budgets (Microsoft.Consumption, API 2026-06-01), cost exports and
-// settings (Microsoft.CostManagement, API 2026-06-01), as far as the fake
+// Budgets (Microsoft.Consumption, API 2026-06-01), cost exports, saved views
+// and settings (Microsoft.CostManagement, API 2026-06-01), as far as the fake
 // models them.
 // Every rule is one the spec's descriptions state:
 //
@@ -36,6 +38,13 @@ import (
 //   - a Cost Management setting is named after its type, of which there is
 //     one, taginheritance (the path's enum), and its kind says the same
 //     (400 each);
+//   - an update of an export or a view needs its latest eTag in the body (a
+//     create does not): 412 without it or with another; every write gives a
+//     new one (the spec does not state the code; 412 is ARM's own for a
+//     failed precondition);
+//   - a view's Custom timeframe needs a timePeriod, which ends after it
+//     starts, and its filter's "and" and "or" have at least two items (400
+//     each);
 //   - an export's sasToken is never returned: what is kept, and read back,
 //     has it obfuscated, as Azure's has; a system-assigned identity is given
 //     a principal and tenant ID.
@@ -51,6 +60,7 @@ import (
 var (
 	budgetType   = regexp.MustCompile(`(?i)/providers/microsoft\.consumption/budgets/[^/]+$`)
 	exportType   = regexp.MustCompile(`(?i)/providers/microsoft\.costmanagement/exports/[^/]+$`)
+	viewType     = regexp.MustCompile(`(?i)/providers/microsoft\.costmanagement/views/[^/]+$`)
 	costSetting  = regexp.MustCompile(`(?i)/providers/microsoft\.costmanagement/settings/([^/]+)$`)
 	billingScope = regexp.MustCompile(`(?i)^/providers/microsoft\.billing/billingaccounts/[^/]+(/.*)?$`)
 )
@@ -66,18 +76,75 @@ func (a *ARM) checkCost(id string, body map[string]any) (status int, code, messa
 		return checkCostSetting(m[1], body)
 	}
 	budget := budgetType.MatchString(id)
-	if !budget && !exportType.MatchString(id) {
+	view := viewType.MatchString(id)
+	if !budget && !view && !exportType.MatchString(id) {
 		return 0, "", ""
 	}
 	scope := parentOf(id)
 	if !costScope(scope) {
-		return http.StatusBadRequest, "InvalidScope", "A budget or an export is kept at a subscription, a resource group, a management group or a billing scope, not at " + scope + "."
+		return http.StatusBadRequest, "InvalidScope", "A budget, an export or a view is kept at a subscription, a resource group, a management group or a billing scope, not at " + scope + "."
 	}
 	props, _ := body["properties"].(map[string]any)
 	if budget {
 		return a.checkBudget(scope, props)
 	}
-	return a.checkExport(id, body, props)
+	check := func() (int, string, string) { return a.checkExport(id, body, props) }
+	if view {
+		check = func() (int, string, string) { return checkView(props) }
+	}
+	if status, code, message = check(); code != "" {
+		return status, code, message
+	}
+	return a.checkCostETag(id, body)
+}
+
+// checkCostETag refuses an update of an export or a view that does not carry
+// its latest eTag, and gives what is written a new one.
+func (a *ARM) checkCostETag(id string, body map[string]any) (status int, code, message string) {
+	if old, ok := a.resources[strings.ToLower(id)]; ok {
+		if held, _ := (*old)["eTag"].(string); held != "" && body["eTag"] != held {
+			return http.StatusPreconditionFailed, "PreconditionFailed", "An update needs the latest eTag of " + id + "."
+		}
+	}
+	body["eTag"] = `"` + uuid.NewString() + `"`
+	return 0, "", ""
+}
+
+func checkView(props map[string]any) (status int, code, message string) {
+	bad := func(code, message string) (int, string, string) { return http.StatusBadRequest, code, message }
+	query := asMap(props["query"])
+	period, hasPeriod := query["timePeriod"].(map[string]any)
+	if query["timeframe"] == "Custom" && !hasPeriod {
+		return bad("InvalidTimePeriod", "A Custom timeframe needs a timePeriod.")
+	}
+	if msg := checkPeriod("timePeriod", period); msg != "" {
+		return bad("InvalidTimePeriod", msg)
+	}
+	if msg := checkViewFilter(asMap(asMap(query["dataSet"])["filter"])); msg != "" {
+		return bad("InvalidFilter", msg)
+	}
+	return 0, "", ""
+}
+
+// checkViewFilter is a message when an "and" or an "or" in filter, however
+// deep, is not a list of at least two filters.
+func checkViewFilter(filter map[string]any) string {
+	for _, op := range []string{"and", "or"} {
+		v, ok := filter[op]
+		if !ok {
+			continue
+		}
+		list, ok := v.([]any)
+		if !ok || len(list) < 2 {
+			return fmt.Sprintf("A filter's %q is a list of at least two filters.", op)
+		}
+		for _, f := range list {
+			if msg := checkViewFilter(asMap(f)); msg != "" {
+				return msg
+			}
+		}
+	}
+	return ""
 }
 
 func costScope(scope string) bool {

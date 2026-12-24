@@ -1,0 +1,50 @@
+# Azure File Sync (Microsoft.StorageSync, 2025-12-01, the newest stable
+# version): a storage sync service, its sync groups, each group's cloud and
+# server endpoints, and the service's private endpoint connections. Azure
+# Service Operator has none of it (docs/plan.md f104,
+# docs/coverage/foundation.md row t21i). Owned by a resource group, our
+# StorageSyncService and StorageSyncServicesSyncGroup.
+#
+# Not here: registeredServers. A server registers itself: the sync agent
+# installed on it makes the PUT, with the certificate and server ID it made.
+typeFilters:
+  - action: include
+    group: storagesync
+    version: v20251201
+    because: the newest stable version of Microsoft.StorageSync
+  - action: prune
+    group: storagesync
+    because: every other version is left alone
+typeTransformers:
+  - group: storagesync
+    version: v20251201
+    name: StorageSyncServices_SyncGroup_Spec
+    property: Properties
+    remove: true
+    because: the spec gives it no type and names nothing to set in it; a sync group is its name
+  # A connection's provisioningState stays in its spec: it comes from the
+  # common types, shared with other groups, and is removable only there
+  # (kubernetesconfiguration.yaml). Azure ignores it on a PUT.
+groupModelConfiguration:
+  2025-12-01:
+    StorageSyncService:
+      $exportAs: StorageSyncService
+      $supportedFrom: v0.1.0
+    StorageSyncServices_PrivateEndpointConnection:
+      $exportAs: StorageSyncServicesPrivateEndpointConnection
+      $supportedFrom: v0.1.0
+    StorageSyncServices_SyncGroup:
+      $exportAs: StorageSyncServicesSyncGroup
+      $supportedFrom: v0.1.0
+    StorageSyncServices_SyncGroups_CloudEndpoint:
+      $exportAs: StorageSyncServicesSyncGroupsCloudEndpoint
+      $supportedFrom: v0.1.0
+    StorageSyncServices_SyncGroups_ServerEndpoint:
+      $exportAs: StorageSyncServicesSyncGroupsServerEndpoint
+      $supportedFrom: v0.1.0
+    CloudEndpointCreateParametersProperties:
+      StorageAccountResourceId:
+        $referenceType: arm # the storage account whose file share is synced
+    ServerEndpointCreateParametersProperties:
+      ServerResourceId:
+        $referenceType: arm # the registered server, by ARM ID

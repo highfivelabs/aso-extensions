@@ -337,17 +337,17 @@ Generated; these cannot drift from the data.
 
 **Denominator.** 414 spec sets (303 with a stable version, 111 preview-only) were read through 1932 files: 2,424 resources in 280 services, 43,369 attributes. 330 of the resources are at a preview version only (no stable version of that file exists); 41 have no request body and so no attributes.
 
-**Result**, each field once ("Distinct attributes"): 32,589 attributes; official 5,400 (16.6%) in 299 resources; ours beyond official 6,828 (21.0%) in 755 further resources; uncovered 20,361 (62.5%).
+**Result**, each field once ("Distinct attributes"): 32,589 attributes; official 5,400 (16.6%) in 299 resources; ours beyond official 7,026 (21.6%) in 765 further resources; uncovered 20,163 (61.9%).
 
-**Per path** (one per row of `attributes.csv`): official 7,120 attributes (16.4%); ours beyond official 10,206 (23.5%); uncovered 26,043 (60.0%).
+**Per path** (one per row of `attributes.csv`): official 7,120 attributes (16.4%); ours beyond official 10,404 (24.0%); uncovered 25,845 (59.6%).
 
 **ASO.** 299 kinds in 47 API groups, read from their API types (the Go types the CRDs are generated from) and ARM wire types, one per ARM type, at the newest stable version ASO has. 299 are resources in the denominator; **unmapped: 0** (an ASO kind whose ARM type no spec read here has). In 166 of the 299 matched resources ASO's API version is not the version of the denominator (it lags, or in a few cases leads); for those the attributes are compared with the ASO version's own, so what only the newer version added counts as uncovered.
 
 **Older spec versions.** 0 resource types that ASO or we cover are not in the latest version of their spec file and were read from an older one (`not-in-latest-spec-version` in `notes`).
 
-**Tiers.** tier 1 has 17 services, 4,344 attributes, 45.4% covered by official and 34.9% more by ours; tier 2 has 18 services, 5,950 attributes, 32.6% covered by official and 50.9% more by ours; tier 3 has 245 services, 22,295 attributes, 6.7% covered by official and 10.2% more by ours.
+**Tiers.** tier 1 has 17 services, 4,344 attributes, 45.4% covered by official and 36.2% more by ours; tier 2 has 18 services, 5,950 attributes, 32.6% covered by official and 50.9% more by ours; tier 3 has 245 services, 22,295 attributes, 6.7% covered by official and 10.9% more by ours.
 
-**Categories.** platform-foundation has 18 services, 246 resources, 3,147 attributes, 47.3% covered by official and 41.0% more by ours; security-adjacent has 7 services, 93 resources, 999 attributes, 9.0% covered by official and 83.8% more by ours; application has 35 services, 823 resources, 9,670 attributes, 38.3% covered by official and 39.7% more by ours; other has 230 services, 1262 resources, 18,773 attributes, 0.6% covered by official and 4.6% more by ours.
+**Categories.** platform-foundation has 18 services, 246 resources, 3,147 attributes, 47.3% covered by official and 42.8% more by ours; security-adjacent has 7 services, 93 resources, 999 attributes, 9.0% covered by official and 83.8% more by ours; application has 35 services, 823 resources, 9,670 attributes, 38.3% covered by official and 39.7% more by ours; other has 230 services, 1262 resources, 18,773 attributes, 0.6% covered by official and 5.3% more by ours.
 
 **Ours.**
 
@@ -537,6 +537,7 @@ Generated; these cannot drift from the data.
 | `costmanagement.azure.hfl.dev/Export` | `Microsoft.CostManagement/exports` | ARM wire type of the generated kind (`apis/arm`) |
 | `costmanagement.azure.hfl.dev/ScheduledAction` | `Microsoft.CostManagement/scheduledActions` | ARM wire type of the generated kind (`apis/arm`) |
 | `costmanagement.azure.hfl.dev/Setting` | `Microsoft.CostManagement/settings` | ARM wire type of the generated kind (`apis/arm`) |
+| `costmanagement.azure.hfl.dev/View` | `Microsoft.CostManagement/views` | ARM wire type of the generated kind (`apis/arm`) |
 | `dashboard.azure.hfl.dev/Dashboard` | `Microsoft.Dashboard/dashboards` | ARM wire type of the generated kind (`apis/arm`) |
 | `dashboard.azure.hfl.dev/Grafana` | `Microsoft.Dashboard/grafana` | ARM wire type of the generated kind (`apis/arm`) |
 | `dashboard.azure.hfl.dev/GrafanaIntegrationFabric` | `Microsoft.Dashboard/grafana/integrationFabrics` | ARM wire type of the generated kind (`apis/arm`) |
@@ -874,6 +875,7 @@ Generated; these cannot drift from the data.
 | `network.azure.hfl.dev/NetworkVirtualAppliancesConnection` | `Microsoft.Network/networkVirtualAppliances/networkVirtualApplianceConnections` | ARM wire type of the generated kind (`apis/arm`) |
 | `network.azure.hfl.dev/NetworkVirtualAppliancesInboundSecurityRule` | `Microsoft.Network/networkVirtualAppliances/inboundSecurityRules` | ARM wire type of the generated kind (`apis/arm`) |
 | `network.azure.hfl.dev/NetworkVirtualAppliancesVirtualApplianceSite` | `Microsoft.Network/networkVirtualAppliances/virtualApplianceSites` | ARM wire type of the generated kind (`apis/arm`) |
+| `network.azure.hfl.dev/NetworkWatchersConnectionAnalyzer` | `Microsoft.Network/networkWatchers/connectionAnalyzers` | ARM wire type of the generated kind (`apis/arm`) |
 | `network.azure.hfl.dev/NetworkWatchersConnectionMonitor` | `Microsoft.Network/networkWatchers/connectionMonitors` | ARM wire type of the generated kind (`apis/arm`) |
 | `network.azure.hfl.dev/NetworkWatchersPacketCapture` | `Microsoft.Network/networkWatchers/packetCaptures` | ARM wire type of the generated kind (`apis/arm`) |
 | `network.azure.hfl.dev/P2sVpnGateway` | `Microsoft.Network/p2svpnGateways` | ARM wire type of the generated kind (`apis/arm`) |
@@ -1088,6 +1090,9 @@ Generated; these cannot drift from the data.
 | `sql.azure.hfl.dev/ServersSqlVulnerabilityAssessmentsBaseline` | `Microsoft.Sql/servers/sqlVulnerabilityAssessments/baselines` | ARM wire type of the generated kind (`apis/arm`) |
 | `sql.azure.hfl.dev/ServersSqlVulnerabilityAssessmentsBaselinesRule` | `Microsoft.Sql/servers/sqlVulnerabilityAssessments/baselines/rules` | ARM wire type of the generated kind (`apis/arm`) |
 | `sql.azure.hfl.dev/User` | `Microsoft.Sql/servers/databases/users` | outside the denominator, not in any percentage |
+| `sqlvirtualmachine.azure.hfl.dev/SqlVirtualMachine` | `Microsoft.SqlVirtualMachine/sqlVirtualMachines` | ARM wire type of the generated kind (`apis/arm`) |
+| `sqlvirtualmachine.azure.hfl.dev/SqlVirtualMachineGroup` | `Microsoft.SqlVirtualMachine/sqlVirtualMachineGroups` | ARM wire type of the generated kind (`apis/arm`) |
+| `sqlvirtualmachine.azure.hfl.dev/SqlVirtualMachineGroupsAvailabilityGroupListener` | `Microsoft.SqlVirtualMachine/sqlVirtualMachineGroups/availabilityGroupListeners` | ARM wire type of the generated kind (`apis/arm`) |
 | `storage.azure.hfl.dev/ContextCache` | `Microsoft.Storage/contextCaches` | ARM wire type of the generated kind (`apis/arm`) |
 | `storage.azure.hfl.dev/ContextCachesContextCacheContainer` | `Microsoft.Storage/contextCaches/contextCacheContainers` | ARM wire type of the generated kind (`apis/arm`) |
 | `storage.azure.hfl.dev/StorageAccountsAdvancedPlatformMetric` | `Microsoft.Storage/storageAccounts/advancedPlatformMetrics` | ARM wire type of the generated kind (`apis/arm`) |
@@ -1101,6 +1106,11 @@ Generated; these cannot drift from the data.
 | `storage.azure.hfl.dev/StorageAccountsObjectReplicationPolicy` | `Microsoft.Storage/storageAccounts/objectReplicationPolicies` | ARM wire type of the generated kind (`apis/arm`) |
 | `storage.azure.hfl.dev/StorageAccountsPrivateEndpointConnection` | `Microsoft.Storage/storageAccounts/privateEndpointConnections` | ARM wire type of the generated kind (`apis/arm`) |
 | `storage.azure.hfl.dev/StorageAccountsStorageTaskAssignment` | `Microsoft.Storage/storageAccounts/storageTaskAssignments` | ARM wire type of the generated kind (`apis/arm`) |
+| `storagesync.azure.hfl.dev/StorageSyncService` | `Microsoft.StorageSync/storageSyncServices` | ARM wire type of the generated kind (`apis/arm`) |
+| `storagesync.azure.hfl.dev/StorageSyncServicesPrivateEndpointConnection` | `Microsoft.StorageSync/storageSyncServices/privateEndpointConnections` | ARM wire type of the generated kind (`apis/arm`) |
+| `storagesync.azure.hfl.dev/StorageSyncServicesSyncGroup` | `Microsoft.StorageSync/storageSyncServices/syncGroups` | ARM wire type of the generated kind (`apis/arm`) |
+| `storagesync.azure.hfl.dev/StorageSyncServicesSyncGroupsCloudEndpoint` | `Microsoft.StorageSync/storageSyncServices/syncGroups/cloudEndpoints` | ARM wire type of the generated kind (`apis/arm`) |
+| `storagesync.azure.hfl.dev/StorageSyncServicesSyncGroupsServerEndpoint` | `Microsoft.StorageSync/storageSyncServices/syncGroups/serverEndpoints` | ARM wire type of the generated kind (`apis/arm`) |
 | `subscription.azure.hfl.dev/SubscriptionTenantPolicy` | `Microsoft.Subscription/policies` | ARM wire type of the generated kind (`apis/arm`) |
 | `synapse.azure.hfl.dev/PrivateLinkHub` | `Microsoft.Synapse/privateLinkHubs` | ARM wire type of the generated kind (`apis/arm`) |
 | `synapse.azure.hfl.dev/WorkspacesAdministrator` | `Microsoft.Synapse/workspaces/administrators` | ARM wire type of the generated kind (`apis/arm`) |
@@ -1255,14 +1265,14 @@ checks found:
 <!-- upjet:start -->
 | What | Count |
 | --- | ---: |
-| Kinds of ours (in the denominator) | 825 |
-| ... with an Upjet resource | 241 |
-| ... of which Upjet's maintainers have not tested (`externalnamenottested.go`) | 34 |
-| ... with none (`noUpjet` and unmatched) | 584 |
-| Upjet references on our kinds | 467 |
+| Kinds of ours (in the denominator) | 835 |
+| ... with an Upjet resource | 243 |
+| ... of which Upjet's maintainers have not tested (`externalnamenottested.go`) | 35 |
+| ... with none (`noUpjet` and unmatched) | 592 |
+| Upjet references on our kinds | 468 |
 | ... a Kubernetes reference here | 78 |
 | ... of which labelled from Upjet (`hack/coverage/upjet.yaml`) | 0 |
-| ... the owner (a parent or resource group) | 295 |
+| ... the owner (a parent or resource group) | 296 |
 | ... a string field here, undecided (a gap) | 0 |
 | ... a string here on purpose (`hack/coverage/upjet.yaml`, with the reason) | 0 |
 | ... by name, where ARM takes a name | 43 |
@@ -1270,11 +1280,11 @@ checks found:
 | ... no field of ours matches | 30 |
 | ... on an Upjet resource of another ARM type (its ID template differs; not applied) | 0 |
 | Kinds with at least one Upjet reference that is a reference here | 52 |
-| ID templates checked against our ARM type | 214 (agree 133, differ 0; 81 name no provider path) |
+| ID templates checked against our ARM type | 216 (agree 135, differ 0; 81 name no provider path) |
 | Sensitive overrides checked | 1 (we take in plain text, undecided: 0) |
 | Late-init ignores checked (hold: ASO never late-initializes) | 6 |
 | List map keys checked | 2 (differ 2) |
-| Hand examples of our kinds | 268 |
+| Hand examples of our kinds | 269 |
 | ... run on the fake cloud (`TestUpjetExamplesOnFake`) | 75, of 69 kinds |
-| Resources Upjet has and neither ASO nor we serve (`upjet-gaps.csv`) | 108 |
+| Resources Upjet has and neither ASO nor we serve (`upjet-gaps.csv`) | 106 |
 <!-- upjet:end -->

@@ -382,3 +382,146 @@ Setting: Resource
         │   └── PropertyBag: genruntime.PropertyBag
         └── Type: *string
 
+View: Resource
+├── Spec: Object (16 properties)
+│   ├── Accumulated: *string
+│   ├── AzureName: string
+│   ├── Chart: *string
+│   ├── DateRange: *string
+│   ├── DisplayName: *string
+│   ├── ETag: *string
+│   ├── Kpis: Object (4 properties)[]
+│   │   ├── Enabled: *bool
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   ├── Reference: *genruntime.ResourceReference
+│   │   └── Type: *string
+│   ├── Metric: *string
+│   ├── ModifiedOn: *string
+│   ├── OperatorSpec: *Object (3 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── OriginalVersion: string
+│   ├── Owner: *genruntime.ArbitraryOwnerReference
+│   ├── Pivots: Object (3 properties)[]
+│   │   ├── Name: *string
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── Type: *string
+│   ├── PropertyBag: genruntime.PropertyBag
+│   ├── Query: *Object (6 properties)
+│   │   ├── DataSet: *Object (7 properties)
+│   │   │   ├── Aggregation: map[string]Object (3 properties)
+│   │   │   │   ├── Function: *string
+│   │   │   │   ├── Name: *string
+│   │   │   │   └── PropertyBag: genruntime.PropertyBag
+│   │   │   ├── Configuration: *Object (2 properties)
+│   │   │   │   ├── Columns: string[]
+│   │   │   │   └── PropertyBag: genruntime.PropertyBag
+│   │   │   ├── Filter: *Object (5 properties)
+│   │   │   │   ├── And: *v1.JSON
+│   │   │   │   ├── Dimensions: *Object (4 properties)
+│   │   │   │   │   ├── Name: *string
+│   │   │   │   │   ├── Operator: *string
+│   │   │   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   │   │   └── Values: string[]
+│   │   │   │   ├── Or: *v1.JSON
+│   │   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   │   └── Tags: *Object (4 properties)
+│   │   │   │       ├── Name: *string
+│   │   │   │       ├── Operator: *string
+│   │   │   │       ├── PropertyBag: genruntime.PropertyBag
+│   │   │   │       └── Values: string[]
+│   │   │   ├── Granularity: *string
+│   │   │   ├── Grouping: Object (3 properties)[]
+│   │   │   │   ├── Name: *string
+│   │   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   │   └── Type: *string
+│   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   └── Sorting: Object (3 properties)[]
+│   │   │       ├── Direction: *string
+│   │   │       ├── Name: *string
+│   │   │       └── PropertyBag: genruntime.PropertyBag
+│   │   ├── IncludeMonetaryCommitment: *bool
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   ├── TimePeriod: *Object (3 properties)
+│   │   │   ├── From: *string
+│   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   └── To: *string
+│   │   ├── Timeframe: *string
+│   │   └── Type: *string
+│   └── Scope: *string
+└── Status: Object (19 properties)
+    ├── Accumulated: *string
+    ├── Chart: *string
+    ├── Conditions: conditions.Condition[]
+    ├── CreatedOn: *string
+    ├── Currency: *string
+    ├── DateRange: *string
+    ├── DisplayName: *string
+    ├── ETag: *string
+    ├── Id: *string
+    ├── Kpis: Object (4 properties)[]
+    │   ├── Enabled: *bool
+    │   ├── Id: *string
+    │   ├── PropertyBag: genruntime.PropertyBag
+    │   └── Type: *string
+    ├── Metric: *string
+    ├── ModifiedOn: *string
+    ├── Name: *string
+    ├── Pivots: Object (3 properties)[]
+    │   ├── Name: *string
+    │   ├── PropertyBag: genruntime.PropertyBag
+    │   └── Type: *string
+    ├── PropertyBag: genruntime.PropertyBag
+    ├── Query: *Object (6 properties)
+    │   ├── DataSet: *Object (7 properties)
+    │   │   ├── Aggregation: map[string]Object (3 properties)
+    │   │   │   ├── Function: *string
+    │   │   │   ├── Name: *string
+    │   │   │   └── PropertyBag: genruntime.PropertyBag
+    │   │   ├── Configuration: *Object (2 properties)
+    │   │   │   ├── Columns: string[]
+    │   │   │   └── PropertyBag: genruntime.PropertyBag
+    │   │   ├── Filter: *Object (5 properties)
+    │   │   │   ├── And: *v1.JSON
+    │   │   │   ├── Dimensions: *Object (4 properties)
+    │   │   │   │   ├── Name: *string
+    │   │   │   │   ├── Operator: *string
+    │   │   │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   │   │   └── Values: string[]
+    │   │   │   ├── Or: *v1.JSON
+    │   │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   │   └── Tags: *Object (4 properties)
+    │   │   │       ├── Name: *string
+    │   │   │       ├── Operator: *string
+    │   │   │       ├── PropertyBag: genruntime.PropertyBag
+    │   │   │       └── Values: string[]
+    │   │   ├── Granularity: *string
+    │   │   ├── Grouping: Object (3 properties)[]
+    │   │   │   ├── Name: *string
+    │   │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   │   └── Type: *string
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   └── Sorting: Object (3 properties)[]
+    │   │       ├── Direction: *string
+    │   │       ├── Name: *string
+    │   │       └── PropertyBag: genruntime.PropertyBag
+    │   ├── IncludeMonetaryCommitment: *bool
+    │   ├── PropertyBag: genruntime.PropertyBag
+    │   ├── TimePeriod: *Object (3 properties)
+    │   │   ├── From: *string
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   └── To: *string
+    │   ├── Timeframe: *string
+    │   └── Type: *string
+    ├── Scope: *string
+    ├── SystemData: *Object (7 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *string
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   ├── LastModifiedByType: *string
+    │   └── PropertyBag: genruntime.PropertyBag
+    └── Type: *string
+
