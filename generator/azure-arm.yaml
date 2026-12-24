@@ -83,6 +83,9 @@ imports:
   datashare: azure-arm/datashare.yaml
   deviceupdate: azure-arm/deviceupdate.yaml
   solutions: azure-arm/solutions.yaml
+  devopsinfrastructure: azure-arm/devopsinfrastructure.yaml
+  servicefabric: azure-arm/servicefabric.yaml
+  servicefabricmanagedclusters: azure-arm/servicefabricmanagedclusters.yaml
   loadtestservice: azure-arm/loadtestservice.yaml
   notificationhubs: azure-arm/notificationhubs.yaml
   datafactory: azure-arm/datafactory.yaml
@@ -154,5 +157,10 @@ status:
       # give the common types their own namespace (as ASO does)
       basePath: 'common-types/resource-management',
       namespace: 'Microsoft.Common'
+    },
+    {
+      # a group of its own (azure-arm/servicefabricmanagedclusters.yaml)
+      basePath: 'servicefabricmanagedclusters/resource-manager',
+      namespace: 'Microsoft.ServiceFabricManagedClusters'
     },
   ]

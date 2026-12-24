@@ -1058,6 +1058,17 @@ func init() {
 			return map[string]any{blob: body}
 		}}
 	}
+	// A Managed DevOps Pool's agents, machines and organization are one of
+	// two kinds, one kind and one of two (f110).
+	f["devopsinfrastructure.azure.hfl.dev/Pool"] = conformanceFixture{spec: func(*conformanceContext) map[string]any {
+		return map[string]any{
+			"agentProfile": map[string]any{"stateless": map[string]any{"kind": "Stateless"}},
+			"fabricProfile": map[string]any{"vmss": map[string]any{"kind": "Vmss", "sku": map[string]any{"name": "Standard_D2ads_v5"},
+				"images": []any{map[string]any{"wellKnownImageName": "ubuntu-24.04"}}}},
+			"organizationProfile": map[string]any{"azureDevOps": map[string]any{"kind": "AzureDevOps",
+				"organizations": []any{map[string]any{"url": "https://dev.azure.com/example"}}}},
+		}
+	}}
 	for k, v := range f {
 		conformanceFixtures[k] = v
 	}

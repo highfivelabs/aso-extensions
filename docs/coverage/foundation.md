@@ -192,7 +192,7 @@ adds a kind to these services but #5843 (`botservice` `BotService`,
 | t21m | Service Fabric: `ManagedCluster` and its node types, application types and versions, applications and services; classic `Cluster` and its applications | 11 types (424); 2026-02-01, 2021-06-01 | none | none | 2 | a cluster runs VMs (not live) | L |
 | t21n | Azure AI Search, beyond ASO's service: shared private link resources, private endpoint connections | 2 types (12); 2026-11-01 | `SearchService` (2023-11-01) | none | 1 | a Basic service (cents an hour) | S |
 | t21o | Communication Services, beyond ASO's: SMTP usernames, suppression lists and their addresses | 3 types (8); 2026-03-18 | `CommunicationService`, `EmailService`, `Domain`, `SenderUsername` (2023-04-01) | none | 0 | free | S |
-| t21p | One `azurerm` resource or none each, in this order (Digital Twins, Elastic SAN, Attestation, Trusted Signing, Confidential Ledger, Analysis Services, Azure Maps, Standby Pools, Storage Mover, File Shares, Managed Lustre, Data Share, Device Update and Managed Applications **built 2026-12-23**, `docs/plan.md` f106 to f109): Database Migration (`sqlMigrationServices`), then the rest by uncovered attributes | | none | Bot Service: `botServices` is on ASO `main` (#5843, merged after our pin): it arrives with the next pin move, so it is not generated here; its channels and connections (ASO has none) are built when the row comes, on ASO's `BotService` if the pin has moved by then, otherwise on a `BotService` of ours from #5843's configuration, retired when the pin passes it (never wait on upstream) | | | |
+| t21p | One `azurerm` resource or none each, in this order (Digital Twins, Elastic SAN, Attestation, Trusted Signing, Confidential Ledger, Analysis Services, Azure Maps, Standby Pools, Storage Mover, File Shares, Managed Lustre, Data Share, Device Update, Managed Applications, Service Fabric and Managed DevOps Pools **built 2026-12-23**, `docs/plan.md` f106 to f110): Database Migration (`sqlMigrationServices`), then the rest by uncovered attributes | | none | Bot Service: `botServices` is on ASO `main` (#5843, merged after our pin): it arrives with the next pin move, so it is not generated here; its channels and connections (ASO has none) are built when the row comes, on ASO's `BotService` if the pin has moved by then, otherwise on a `BotService` of ours from #5843's configuration, retired when the pin passes it (never wait on upstream) | | | |
 | t21q | Not proposed: hybrid and on-premises services (Azure Arc: `HybridCompute`, `ConnectedVMwarevSphere`, `AzureStackHCI`, `ManagedNetworkFabric` and the like): their resources stand for machines outside Azure, which a test cannot make | | | | | | |
 | t21r | Not proposed: retired or retiring products: Azure Spring Apps (`AppPlatform`, retiring 2028-03-31), Azure Database for MariaDB (retired 2025-09-19), Azure HPC Cache (`StorageCache/caches`, retired 2025-09-30), Machine Learning Studio (classic) (`Microsoft.MachineLearning`, retired 2024-08-31), Azure API for FHIR (above) | | | | | | |
 | t21s | Not proposed: third-party and partner services (the 20 namespaces outside `Microsoft.*`, such as `PaloAltoNetworks.*`, `Oracle.*`, `Nginx.*`, `Dynatrace.*`, and the partner services under `Microsoft.*` such as `Microsoft.Datadog`): each is a marketplace purchase from the partner; and the services with no stable API version | | | | | | |
@@ -208,7 +208,7 @@ Generated: every resource of the two categories, by the order of the services in
 | platform-foundation | 18 | 246 | 3,147 | 47.3% | 43.3% | 9.3% |
 | security-adjacent | 7 | 93 | 999 | 9.0% | 83.8% | 7.2% |
 | application | 35 | 823 | 9,670 | 38.3% | 39.7% | 21.9% |
-| other | 230 | 1,262 | 18,773 | 0.6% | 8.1% | 91.3% |
+| other | 230 | 1,262 | 18,773 | 0.6% | 10.5% | 88.8% |
 
 ### platform-foundation: 246 resources (18 with no kind, 81 partly covered, 147 covered)
 
@@ -602,5 +602,5 @@ built or not and why: `docs/plan.md` f90 and f91 (2026-11-28).
 | 24 | `Microsoft.CertificateRegistration/certificateOrders` | 3 | `azurerm_app_service_certificate_order` | 0 | true | 1 |
 | 25 | `Microsoft.CustomProviders/resourceProviders` | 3 | `azurerm_custom_provider` | 0 | true | 1 |
 
-86 in all: [`upjet-gaps.csv`](upjet-gaps.csv).
+83 in all: [`upjet-gaps.csv`](upjet-gaps.csv).
 <!-- upjet-gaps:end -->

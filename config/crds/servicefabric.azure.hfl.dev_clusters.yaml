@@ -1,0 +1,1684 @@
+---
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  annotations:
+    controller-gen.kubebuilder.io/version: v0.19.0
+  name: clusters.servicefabric.azure.hfl.dev
+spec:
+  group: servicefabric.azure.hfl.dev
+  names:
+    categories:
+    - azure
+    - servicefabric
+    kind: Cluster
+    listKind: ClusterList
+    plural: clusters
+    singular: cluster
+  scope: Namespaced
+  versions:
+  - additionalPrinterColumns:
+    - jsonPath: .status.conditions[?(@.type=='Ready')].status
+      name: Ready
+      type: string
+    - jsonPath: .status.conditions[?(@.type=='Ready')].severity
+      name: Severity
+      type: string
+    - jsonPath: .status.conditions[?(@.type=='Ready')].reason
+      name: Reason
+      type: string
+    - jsonPath: .status.conditions[?(@.type=='Ready')].message
+      name: Message
+      type: string
+    name: v20210601
+    schema:
+      openAPIV3Schema:
+        description: |-
+          Generator information:
+          - Generated from: /servicefabric/resource-manager/Microsoft.ServiceFabric/ServiceFabric/stable/2021-06-01/cluster.json
+          - ARM URI: /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ServiceFabric/clusters/{clusterName}
+        properties:
+          apiVersion:
+            description: |-
+              APIVersion defines the versioned schema of this representation of an object.
+              Servers should convert recognized schemas to the latest internal value, and
+              may reject unrecognized values.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
+            type: string
+          kind:
+            description: |-
+              Kind is a string value representing the REST resource this object represents.
+              Servers may infer this from the endpoint the client submits requests to.
+              Cannot be updated.
+              In CamelCase.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
+            type: string
+          metadata:
+            type: object
+          spec:
+            properties:
+              addOnFeatures:
+                description: 'AddOnFeatures: The list of add-on features to enable
+                  in the cluster.'
+                items:
+                  description: Available cluster add-on features
+                  enum:
+                  - BackupRestoreService
+                  - DnsService
+                  - RepairManager
+                  - ResourceMonitorService
+                  type: string
+                type: array
+              applicationTypeVersionsCleanupPolicy:
+                description: 'ApplicationTypeVersionsCleanupPolicy: The policy used
+                  to clean up unused versions.'
+                properties:
+                  maxUnusedVersionsToKeep:
+                    description: 'MaxUnusedVersionsToKeep: Number of unused versions
+                      per application type to keep.'
+                    minimum: 0
+                    type: integer
+                required:
+                - maxUnusedVersionsToKeep
+                type: object
+              azureActiveDirectory:
+                description: 'AzureActiveDirectory: The AAD authentication settings
+                  of the cluster.'
+                properties:
+                  clientApplication:
+                    description: 'ClientApplication: Azure active directory client
+                      application id.'
+                    type: string
+                  clusterApplication:
+                    description: 'ClusterApplication: Azure active directory cluster
+                      application id.'
+                    type: string
+                  tenantId:
+                    description: 'TenantId: Azure active directory tenant id.'
+                    type: string
+                type: object
+              azureName:
+                description: |-
+                  AzureName: The name of the resource in Azure. This is often the same as the name of the resource in Kubernetes but it
+                  doesn't have to be.
+                type: string
+              certificate:
+                description: |-
+                  Certificate: The certificate to use for securing the cluster. The certificate provided will be used for node to node
+                  security within the cluster, SSL certificate for cluster management endpoint and default admin client.
+                properties:
+                  thumbprint:
+                    description: 'Thumbprint: Thumbprint of the primary certificate.'
+                    type: string
+                  thumbprintSecondary:
+                    description: 'ThumbprintSecondary: Thumbprint of the secondary
+                      certificate.'
+                    type: string
+                  x509StoreName:
+                    description: 'X509StoreName: The local certificate store location.'
+                    enum:
+                    - AddressBook
+                    - AuthRoot
+                    - CertificateAuthority
+                    - Disallowed
+                    - My
+                    - Root
+                    - TrustedPeople
+                    - TrustedPublisher
+                    type: string
+                required:
+                - thumbprint
+                type: object
+              certificateCommonNames:
+                description: |-
+                  CertificateCommonNames: Describes a list of server certificates referenced by common name that are used to secure the
+                  cluster.
+                properties:
+                  commonNames:
+                    description: 'CommonNames: The list of server certificates referenced
+                      by common name that are used to secure the cluster.'
+                    items:
+                      description: Describes the server certificate details using
+                        common name.
+                      properties:
+                        certificateCommonName:
+                          description: 'CertificateCommonName: The common name of
+                            the server certificate.'
+                          type: string
+                        certificateIssuerThumbprint:
+                          description: 'CertificateIssuerThumbprint: The issuer thumbprint
+                            of the server certificate.'
+                          type: string
+                      required:
+                      - certificateCommonName
+                      - certificateIssuerThumbprint
+                      type: object
+                    type: array
+                  x509StoreName:
+                    description: 'X509StoreName: The local certificate store location.'
+                    enum:
+                    - AddressBook
+                    - AuthRoot
+                    - CertificateAuthority
+                    - Disallowed
+                    - My
+                    - Root
+                    - TrustedPeople
+                    - TrustedPublisher
+                    type: string
+                type: object
+              clientCertificateCommonNames:
+                description: |-
+                  ClientCertificateCommonNames: The list of client certificates referenced by common name that are allowed to manage the
+                  cluster.
+                items:
+                  description: Describes the client certificate details using common
+                    name.
+                  properties:
+                    certificateCommonName:
+                      description: 'CertificateCommonName: The common name of the
+                        client certificate.'
+                      type: string
+                    certificateIssuerThumbprint:
+                      description: 'CertificateIssuerThumbprint: The issuer thumbprint
+                        of the client certificate.'
+                      type: string
+                    isAdmin:
+                      description: |-
+                        IsAdmin: Indicates if the client certificate has admin access to the cluster. Non admin clients can perform only read
+                        only operations on the cluster.
+                      type: boolean
+                  required:
+                  - certificateCommonName
+                  - certificateIssuerThumbprint
+                  - isAdmin
+                  type: object
+                type: array
+              clientCertificateThumbprints:
+                description: |-
+                  ClientCertificateThumbprints: The list of client certificates referenced by thumbprint that are allowed to manage the
+                  cluster.
+                items:
+                  description: Describes the client certificate details using thumbprint.
+                  properties:
+                    certificateThumbprint:
+                      description: 'CertificateThumbprint: The thumbprint of the client
+                        certificate.'
+                      type: string
+                    isAdmin:
+                      description: |-
+                        IsAdmin: Indicates if the client certificate has admin access to the cluster. Non admin clients can perform only read
+                        only operations on the cluster.
+                      type: boolean
+                  required:
+                  - certificateThumbprint
+                  - isAdmin
+                  type: object
+                type: array
+              clusterCodeVersion:
+                description: |-
+                  ClusterCodeVersion: The Service Fabric runtime version of the cluster. This property can only by set the user when
+                  upgradeMode is set to 'Manual'. To get list of available Service Fabric versions for new clusters use [ClusterVersion
+                  API](https://learn.microsoft.com/rest/api/servicefabric/cluster-versions/list). To get the list of available version for
+                  existing clusters use availableClusterVersions.
+                type: string
+              diagnosticsStorageAccountConfig:
+                description: 'DiagnosticsStorageAccountConfig: The storage account
+                  information for storing Service Fabric diagnostic logs.'
+                properties:
+                  blobEndpoint:
+                    description: 'BlobEndpoint: The blob endpoint of the azure storage
+                      account.'
+                    type: string
+                  protectedAccountKeyName:
+                    description: 'ProtectedAccountKeyName: The protected diagnostics
+                      storage key name.'
+                    type: string
+                  protectedAccountKeyName2:
+                    description: |-
+                      ProtectedAccountKeyName2: The secondary protected diagnostics storage key name. If one of the storage account keys is
+                      rotated the cluster will fallback to using the other.
+                    type: string
+                  queueEndpoint:
+                    description: 'QueueEndpoint: The queue endpoint of the azure storage
+                      account.'
+                    type: string
+                  storageAccountName:
+                    description: 'StorageAccountName: The Azure storage account name.'
+                    type: string
+                  tableEndpoint:
+                    description: 'TableEndpoint: The table endpoint of the azure storage
+                      account.'
+                    type: string
+                required:
+                - blobEndpoint
+                - protectedAccountKeyName
+                - queueEndpoint
+                - storageAccountName
+                - tableEndpoint
+                type: object
+              eventStoreServiceEnabled:
+                description: 'EventStoreServiceEnabled: Indicates if the event store
+                  service is enabled.'
+                type: boolean
+              fabricSettings:
+                description: 'FabricSettings: The list of custom fabric settings to
+                  configure the cluster.'
+                items:
+                  description: Describes a section in the fabric settings of the cluster.
+                  properties:
+                    name:
+                      description: 'Name: The section name of the fabric settings.'
+                      type: string
+                    parameters:
+                      description: 'Parameters: The collection of parameters in the
+                        section.'
+                      items:
+                        description: Describes a parameter in fabric settings of the
+                          cluster.
+                        properties:
+                          name:
+                            description: 'Name: The parameter name of fabric setting.'
+                            type: string
+                          value:
+                            description: 'Value: The parameter value of fabric setting.'
+                            type: string
+                        required:
+                        - name
+                        - value
+                        type: object
+                      type: array
+                  required:
+                  - name
+                  - parameters
+                  type: object
+                type: array
+              infrastructureServiceManager:
+                description: 'InfrastructureServiceManager: Indicates if infrastructure
+                  service manager is enabled.'
+                type: boolean
+              location:
+                description: 'Location: Azure resource location.'
+                type: string
+              managementEndpoint:
+                description: 'ManagementEndpoint: The http management endpoint of
+                  the cluster.'
+                type: string
+              nodeTypes:
+                description: 'NodeTypes: The list of node types in the cluster.'
+                items:
+                  description: Describes a node type in the cluster, each node type
+                    represents sub set of nodes in the cluster.
+                  properties:
+                    applicationPorts:
+                      description: 'ApplicationPorts: The range of ports from which
+                        cluster assigned port to Service Fabric applications.'
+                      properties:
+                        endPort:
+                          description: 'EndPort: End port of a range of ports'
+                          type: integer
+                        startPort:
+                          description: 'StartPort: Starting port of a range of ports'
+                          type: integer
+                      required:
+                      - endPort
+                      - startPort
+                      type: object
+                    capacities:
+                      additionalProperties:
+                        type: string
+                      description: |-
+                        Capacities: The capacity tags applied to the nodes in the node type, the cluster resource manager uses these tags to
+                        understand how much resource a node has.
+                      type: object
+                    clientConnectionEndpointPort:
+                      description: 'ClientConnectionEndpointPort: The TCP cluster
+                        management endpoint port.'
+                      type: integer
+                    durabilityLevel:
+                      description: |-
+                        DurabilityLevel: The durability level of the node type. Learn about
+                        [DurabilityLevel](https://docs.microsoft.com/azure/service-fabric/service-fabric-cluster-capacity).
+                        - Bronze - No  privileges. This is the default.
+                        - Silver - The infrastructure jobs can be paused for a duration of 10 minutes per  UD.
+                        - Gold - The infrastructure jobs can be paused for a duration of 2 hours per UD. Gold durability can be enabled  only on
+                        full node VM skus like D15_V2, G5 etc.
+                      enum:
+                      - Bronze
+                      - Gold
+                      - Silver
+                      type: string
+                    ephemeralPorts:
+                      description: 'EphemeralPorts: The range of ephemeral ports that
+                        nodes in this node type should be configured with.'
+                      properties:
+                        endPort:
+                          description: 'EndPort: End port of a range of ports'
+                          type: integer
+                        startPort:
+                          description: 'StartPort: Starting port of a range of ports'
+                          type: integer
+                      required:
+                      - endPort
+                      - startPort
+                      type: object
+                    httpGatewayEndpointPort:
+                      description: 'HttpGatewayEndpointPort: The HTTP cluster management
+                        endpoint port.'
+                      type: integer
+                    isPrimary:
+                      description: |-
+                        IsPrimary: The node type on which system services will run. Only one node type should be marked as primary. Primary node
+                        type cannot be deleted or changed for existing clusters.
+                      type: boolean
+                    isStateless:
+                      description: 'IsStateless: Indicates if the node type can only
+                        host Stateless workloads.'
+                      type: boolean
+                    multipleAvailabilityZones:
+                      description: 'MultipleAvailabilityZones: Indicates if the node
+                        type is enabled to support multiple zones.'
+                      type: boolean
+                    name:
+                      description: 'Name: The name of the node type.'
+                      type: string
+                    placementProperties:
+                      additionalProperties:
+                        type: string
+                      description: |-
+                        PlacementProperties: The placement tags applied to nodes in the node type, which can be used to indicate where certain
+                        services (workload) should run.
+                      type: object
+                    reverseProxyEndpointPort:
+                      description: 'ReverseProxyEndpointPort: The endpoint used by
+                        reverse proxy.'
+                      type: integer
+                    vmInstanceCount:
+                      description: |-
+                        VmInstanceCount: VMInstanceCount should be 1 to n, where n indicates the number of VM instances corresponding to this
+                        nodeType. VMInstanceCount = 0 can be done only in these scenarios: NodeType is a secondary nodeType. Durability = Bronze
+                        or Durability >= Bronze and InfrastructureServiceManager = true. If VMInstanceCount = 0, implies the VMs for this
+                        nodeType will not be used for the initial cluster size computation.
+                      maximum: 2147483647
+                      minimum: 0
+                      type: integer
+                  required:
+                  - clientConnectionEndpointPort
+                  - httpGatewayEndpointPort
+                  - isPrimary
+                  - name
+                  - vmInstanceCount
+                  type: object
+                type: array
+              notifications:
+                description: 'Notifications: Indicates a list of notification channels
+                  for cluster events.'
+                items:
+                  description: Describes the notification channel for cluster events.
+                  properties:
+                    isEnabled:
+                      description: 'IsEnabled: Indicates if the notification is enabled.'
+                      type: boolean
+                    notificationCategory:
+                      description: 'NotificationCategory: The category of notification.'
+                      enum:
+                      - WaveProgress
+                      type: string
+                    notificationLevel:
+                      description: 'NotificationLevel: The level of notification.'
+                      enum:
+                      - All
+                      - Critical
+                      type: string
+                    notificationTargets:
+                      description: 'NotificationTargets: List of targets that subscribe
+                        to the notification.'
+                      items:
+                        description: Describes the notification target properties.
+                        properties:
+                          notificationChannel:
+                            description: |-
+                              NotificationChannel: The notification channel indicates the type of receivers subscribed to the notification, either
+                              user or subscription.
+                            enum:
+                            - EmailSubscription
+                            - EmailUser
+                            type: string
+                          receivers:
+                            description: 'Receivers: List of targets that subscribe
+                              to the notification.'
+                            items:
+                              type: string
+                            type: array
+                        required:
+                        - notificationChannel
+                        - receivers
+                        type: object
+                      type: array
+                  required:
+                  - isEnabled
+                  - notificationCategory
+                  - notificationLevel
+                  - notificationTargets
+                  type: object
+                type: array
+              operatorSpec:
+                description: |-
+                  OperatorSpec: The specification for configuring operator behavior. This field is interpreted by the operator and not
+                  passed directly to Azure
+                properties:
+                  configMapExpressions:
+                    description: 'ConfigMapExpressions: configures where to place
+                      operator written dynamic ConfigMaps (created with CEL expressions).'
+                    items:
+                      description: |-
+                        DestinationExpression is a CEL expression and a destination to store the result in. The destination may
+                        be a secret or a configmap. The value of the expression is stored at the specified location in
+                        the destination.
+                      properties:
+                        annotations:
+                          additionalProperties:
+                            type: string
+                          description: Annotations is an optional set of annotations
+                            to apply to the destination resource.
+                          type: object
+                        key:
+                          description: |-
+                            Key is the key in the ConfigMap or Secret being written to. If the CEL expression in Value returns a string
+                            this is required to identify what key to write to. If the CEL expression in Value returns a map[string]string
+                            Key must not be set, instead the keys written will be determined dynamically based on the keys of the resulting
+                            map[string]string.
+                          type: string
+                        labels:
+                          additionalProperties:
+                            type: string
+                          description: Labels is an optional set of labels to apply
+                            to the destination resource.
+                          type: object
+                        name:
+                          description: |-
+                            Name is the name of the Kubernetes configmap or secret to write to.
+                            The configmap or secret will be created in the same namespace as the resource.
+                          type: string
+                        value:
+                          description: |-
+                            Value is a CEL expression. The CEL expression may return a string or a map[string]string. For more information
+                            on CEL in ASO see https://azure.github.io/azure-service-operator/guide/expressions/
+                          type: string
+                      required:
+                      - name
+                      - value
+                      type: object
+                    type: array
+                  secretExpressions:
+                    description: 'SecretExpressions: configures where to place operator
+                      written dynamic secrets (created with CEL expressions).'
+                    items:
+                      description: |-
+                        DestinationExpression is a CEL expression and a destination to store the result in. The destination may
+                        be a secret or a configmap. The value of the expression is stored at the specified location in
+                        the destination.
+                      properties:
+                        annotations:
+                          additionalProperties:
+                            type: string
+                          description: Annotations is an optional set of annotations
+                            to apply to the destination resource.
+                          type: object
+                        key:
+                          description: |-
+                            Key is the key in the ConfigMap or Secret being written to. If the CEL expression in Value returns a string
+                            this is required to identify what key to write to. If the CEL expression in Value returns a map[string]string
+                            Key must not be set, instead the keys written will be determined dynamically based on the keys of the resulting
+                            map[string]string.
+                          type: string
+                        labels:
+                          additionalProperties:
+                            type: string
+                          description: Labels is an optional set of labels to apply
+                            to the destination resource.
+                          type: object
+                        name:
+                          description: |-
+                            Name is the name of the Kubernetes configmap or secret to write to.
+                            The configmap or secret will be created in the same namespace as the resource.
+                          type: string
+                        value:
+                          description: |-
+                            Value is a CEL expression. The CEL expression may return a string or a map[string]string. For more information
+                            on CEL in ASO see https://azure.github.io/azure-service-operator/guide/expressions/
+                          type: string
+                      required:
+                      - name
+                      - value
+                      type: object
+                    type: array
+                type: object
+              owner:
+                description: |-
+                  Owner: The owner of the resource. The owner controls where the resource goes when it is deployed. The owner also
+                  controls the resources lifecycle. When the owner is deleted the resource will also be deleted. Owner is expected to be a
+                  reference to a resources.azure.com/ResourceGroup resource
+                properties:
+                  armId:
+                    pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                    type: string
+                  name:
+                    description: This is the name of the Kubernetes resource to reference.
+                    type: string
+                type: object
+                x-kubernetes-validations:
+                - message: set exactly one of name and armId
+                  rule: has(self.name) != has(self.armId)
+              reliabilityLevel:
+                description: |-
+                  ReliabilityLevel: The reliability level sets the replica set size of system services. Learn about
+                  [ReliabilityLevel](https://docs.microsoft.com/azure/service-fabric/service-fabric-cluster-capacity).
+                  - None - Run the  System services with a target replica set count of 1. This should only be used for test clusters.
+                  - Bronze - Run the  System services with a target replica set count of 3. This should only be used for test clusters.
+                  - Silver - Run the  System services with a target replica set count of 5.
+                  - Gold - Run the System services with a target replica set count  of 7.
+                  - Platinum - Run the System services with a target replica set count of 9.
+                enum:
+                - Bronze
+                - Gold
+                - None
+                - Platinum
+                - Silver
+                type: string
+              reverseProxyCertificate:
+                description: 'ReverseProxyCertificate: The server certificate used
+                  by reverse proxy.'
+                properties:
+                  thumbprint:
+                    description: 'Thumbprint: Thumbprint of the primary certificate.'
+                    type: string
+                  thumbprintSecondary:
+                    description: 'ThumbprintSecondary: Thumbprint of the secondary
+                      certificate.'
+                    type: string
+                  x509StoreName:
+                    description: 'X509StoreName: The local certificate store location.'
+                    enum:
+                    - AddressBook
+                    - AuthRoot
+                    - CertificateAuthority
+                    - Disallowed
+                    - My
+                    - Root
+                    - TrustedPeople
+                    - TrustedPublisher
+                    type: string
+                required:
+                - thumbprint
+                type: object
+              reverseProxyCertificateCommonNames:
+                description: |-
+                  ReverseProxyCertificateCommonNames: Describes a list of server certificates referenced by common name that are used to
+                  secure the cluster.
+                properties:
+                  commonNames:
+                    description: 'CommonNames: The list of server certificates referenced
+                      by common name that are used to secure the cluster.'
+                    items:
+                      description: Describes the server certificate details using
+                        common name.
+                      properties:
+                        certificateCommonName:
+                          description: 'CertificateCommonName: The common name of
+                            the server certificate.'
+                          type: string
+                        certificateIssuerThumbprint:
+                          description: 'CertificateIssuerThumbprint: The issuer thumbprint
+                            of the server certificate.'
+                          type: string
+                      required:
+                      - certificateCommonName
+                      - certificateIssuerThumbprint
+                      type: object
+                    type: array
+                  x509StoreName:
+                    description: 'X509StoreName: The local certificate store location.'
+                    enum:
+                    - AddressBook
+                    - AuthRoot
+                    - CertificateAuthority
+                    - Disallowed
+                    - My
+                    - Root
+                    - TrustedPeople
+                    - TrustedPublisher
+                    type: string
+                type: object
+              sfZonalUpgradeMode:
+                description: |-
+                  SfZonalUpgradeMode: This property controls the logical grouping of VMs in upgrade domains (UDs). This property can't be
+                  modified if a node  type with multiple Availability Zones is already present in the cluster.
+                enum:
+                - Hierarchical
+                - Parallel
+                type: string
+              tags:
+                additionalProperties:
+                  type: string
+                description: 'Tags: Azure resource tags.'
+                type: object
+              upgradeDescription:
+                description: 'UpgradeDescription: The policy to use when upgrading
+                  the cluster.'
+                properties:
+                  deltaHealthPolicy:
+                    description: 'DeltaHealthPolicy: The cluster delta health policy
+                      used when upgrading the cluster.'
+                    properties:
+                      applicationDeltaHealthPolicies:
+                        additionalProperties:
+                          description: |-
+                            Defines a delta health policy used to evaluate the health of an application or one of its child entities when upgrading
+                            the cluster.
+                          properties:
+                            defaultServiceTypeDeltaHealthPolicy:
+                              description: |-
+                                DefaultServiceTypeDeltaHealthPolicy: The delta health policy used by default to evaluate the health of a service type
+                                when upgrading the cluster.
+                              properties:
+                                maxPercentDeltaUnhealthyServices:
+                                  description: |-
+                                    MaxPercentDeltaUnhealthyServices: The maximum allowed percentage of services health degradation allowed during cluster
+                                    upgrades.
+                                    The delta is measured between the state of the services at the beginning of upgrade and the state of the services at the
+                                    time of the health evaluation.
+                                    The check is performed after every upgrade domain upgrade completion to make sure the global state of the cluster is
+                                    within tolerated limits.
+                                  maximum: 100
+                                  minimum: 0
+                                  type: integer
+                              type: object
+                            serviceTypeDeltaHealthPolicies:
+                              additionalProperties:
+                                description: |-
+                                  Represents the delta health policy used to evaluate the health of services belonging to a service type when upgrading
+                                  the cluster.
+                                properties:
+                                  maxPercentDeltaUnhealthyServices:
+                                    description: |-
+                                      MaxPercentDeltaUnhealthyServices: The maximum allowed percentage of services health degradation allowed during cluster
+                                      upgrades.
+                                      The delta is measured between the state of the services at the beginning of upgrade and the state of the services at the
+                                      time of the health evaluation.
+                                      The check is performed after every upgrade domain upgrade completion to make sure the global state of the cluster is
+                                      within tolerated limits.
+                                    maximum: 100
+                                    minimum: 0
+                                    type: integer
+                                type: object
+                              description: |-
+                                ServiceTypeDeltaHealthPolicies: The map with service type delta health policy per service type name. The map is empty by
+                                default.
+                              type: object
+                          type: object
+                        description: |-
+                          ApplicationDeltaHealthPolicies: Defines the application delta health policy map used to evaluate the health of an
+                          application or one of its child entities when upgrading the cluster.
+                        type: object
+                      maxPercentDeltaUnhealthyApplications:
+                        description: |-
+                          MaxPercentDeltaUnhealthyApplications: The maximum allowed percentage of applications health degradation allowed during
+                          cluster upgrades.
+                          The delta is measured between the state of the applications at the beginning of upgrade and the state of the
+                          applications at the time of the health evaluation.
+                          The check is performed after every upgrade domain upgrade completion to make sure the global state of the cluster is
+                          within tolerated limits. System services are not included in this.
+                        maximum: 100
+                        minimum: 0
+                        type: integer
+                      maxPercentDeltaUnhealthyNodes:
+                        description: |-
+                          MaxPercentDeltaUnhealthyNodes: The maximum allowed percentage of nodes health degradation allowed during cluster
+                          upgrades.
+                          The delta is measured between the state of the nodes at the beginning of upgrade and the state of the nodes at the time
+                          of the health evaluation.
+                          The check is performed after every upgrade domain upgrade completion to make sure the global state of the cluster is
+                          within tolerated limits.
+                        maximum: 100
+                        minimum: 0
+                        type: integer
+                      maxPercentUpgradeDomainDeltaUnhealthyNodes:
+                        description: |-
+                          MaxPercentUpgradeDomainDeltaUnhealthyNodes: The maximum allowed percentage of upgrade domain nodes health degradation
+                          allowed during cluster upgrades.
+                          The delta is measured between the state of the upgrade domain nodes at the beginning of upgrade and the state of the
+                          upgrade domain nodes at the time of the health evaluation.
+                          The check is performed after every upgrade domain upgrade completion for all completed upgrade domains to make sure the
+                          state of the upgrade domains is within tolerated limits.
+                        maximum: 100
+                        minimum: 0
+                        type: integer
+                    required:
+                    - maxPercentDeltaUnhealthyApplications
+                    - maxPercentDeltaUnhealthyNodes
+                    - maxPercentUpgradeDomainDeltaUnhealthyNodes
+                    type: object
+                  forceRestart:
+                    description: |-
+                      ForceRestart: If true, then processes are forcefully restarted during upgrade even when the code version has not changed
+                      (the upgrade only changes configuration or data).
+                    type: boolean
+                  healthCheckRetryTimeout:
+                    description: |-
+                      HealthCheckRetryTimeout: The amount of time to retry health evaluation when the application or cluster is unhealthy
+                      before the upgrade rolls back. The timeout can be in either hh:mm:ss or in d.hh:mm:ss.ms format.
+                    type: string
+                  healthCheckStableDuration:
+                    description: |-
+                      HealthCheckStableDuration: The amount of time that the application or cluster must remain healthy before the upgrade
+                      proceeds to the next upgrade domain. The duration can be in either hh:mm:ss or in d.hh:mm:ss.ms format.
+                    type: string
+                  healthCheckWaitDuration:
+                    description: |-
+                      HealthCheckWaitDuration: The length of time to wait after completing an upgrade domain before performing health checks.
+                      The duration can be in either hh:mm:ss or in d.hh:mm:ss.ms format.
+                    type: string
+                  healthPolicy:
+                    description: 'HealthPolicy: The cluster health policy used when
+                      upgrading the cluster.'
+                    properties:
+                      applicationHealthPolicies:
+                        additionalProperties:
+                          description: Defines a health policy used to evaluate the
+                            health of an application or one of its children entities.
+                          properties:
+                            defaultServiceTypeHealthPolicy:
+                              description: 'DefaultServiceTypeHealthPolicy: The health
+                                policy used by default to evaluate the health of a
+                                service type.'
+                              properties:
+                                maxPercentUnhealthyServices:
+                                  description: |-
+                                    MaxPercentUnhealthyServices: The maximum percentage of services allowed to be unhealthy before your application is
+                                    considered in error.
+                                  maximum: 100
+                                  minimum: 0
+                                  type: integer
+                              type: object
+                            serviceTypeHealthPolicies:
+                              additionalProperties:
+                                description: Represents the health policy used to
+                                  evaluate the health of services belonging to a service
+                                  type.
+                                properties:
+                                  maxPercentUnhealthyServices:
+                                    description: |-
+                                      MaxPercentUnhealthyServices: The maximum percentage of services allowed to be unhealthy before your application is
+                                      considered in error.
+                                    maximum: 100
+                                    minimum: 0
+                                    type: integer
+                                type: object
+                              description: 'ServiceTypeHealthPolicies: The map with
+                                service type health policy per service type name.
+                                The map is empty by default.'
+                              type: object
+                          type: object
+                        description: |-
+                          ApplicationHealthPolicies: Defines the application health policy map used to evaluate the health of an application or
+                          one of its children entities.
+                        type: object
+                      maxPercentUnhealthyApplications:
+                        description: |-
+                          MaxPercentUnhealthyApplications: The maximum allowed percentage of unhealthy applications before reporting an error. For
+                          example, to allow 10% of applications to be unhealthy, this value would be 10.
+                          The percentage represents the maximum tolerated percentage of applications that can be unhealthy before the cluster is
+                          considered in error.
+                          If the percentage is respected but there is at least one unhealthy application, the health is evaluated as Warning.
+                          This is calculated by dividing the number of unhealthy applications over the total number of application instances in
+                          the cluster, excluding applications of application types that are included in the ApplicationTypeHealthPolicyMap.
+                          The computation rounds up to tolerate one failure on small numbers of applications. Default percentage is zero.
+                        maximum: 100
+                        minimum: 0
+                        type: integer
+                      maxPercentUnhealthyNodes:
+                        description: |-
+                          MaxPercentUnhealthyNodes: The maximum allowed percentage of unhealthy nodes before reporting an error. For example, to
+                          allow 10% of nodes to be unhealthy, this value would be 10.
+                          The percentage represents the maximum tolerated percentage of nodes that can be unhealthy before the cluster is
+                          considered in error.
+                          If the percentage is respected but there is at least one unhealthy node, the health is evaluated as Warning.
+                          The percentage is calculated by dividing the number of unhealthy nodes over the total number of nodes in the cluster.
+                          The computation rounds up to tolerate one failure on small numbers of nodes. Default percentage is zero.
+                          In large clusters, some nodes will always be down or out for repairs, so this percentage should be configured to
+                          tolerate that.
+                        maximum: 100
+                        minimum: 0
+                        type: integer
+                    type: object
+                  upgradeDomainTimeout:
+                    description: |-
+                      UpgradeDomainTimeout: The amount of time each upgrade domain has to complete before the upgrade rolls back. The timeout
+                      can be in either hh:mm:ss or in d.hh:mm:ss.ms format.
+                    type: string
+                  upgradeReplicaSetCheckTimeout:
+                    description: |-
+                      UpgradeReplicaSetCheckTimeout: The maximum amount of time to block processing of an upgrade domain and prevent loss of
+                      availability when there are unexpected issues. When this timeout expires, processing of the upgrade domain will proceed
+                      regardless of availability loss issues. The timeout is reset at the start of each upgrade domain. The timeout can be in
+                      either hh:mm:ss or in d.hh:mm:ss.ms format.
+                    type: string
+                  upgradeTimeout:
+                    description: |-
+                      UpgradeTimeout: The amount of time the overall upgrade has to complete before the upgrade rolls back. The timeout can be
+                      in either hh:mm:ss or in d.hh:mm:ss.ms format.
+                    type: string
+                required:
+                - healthCheckRetryTimeout
+                - healthCheckStableDuration
+                - healthCheckWaitDuration
+                - healthPolicy
+                - upgradeDomainTimeout
+                - upgradeReplicaSetCheckTimeout
+                - upgradeTimeout
+                type: object
+              upgradeMode:
+                description: 'UpgradeMode: The upgrade mode of the cluster when new
+                  Service Fabric runtime version is available.'
+                enum:
+                - Automatic
+                - Manual
+                type: string
+              upgradePauseEndTimestampUtc:
+                description: |-
+                  UpgradePauseEndTimestampUtc: Indicates the end date and time to pause automatic runtime version upgrades on the cluster
+                  for an specific period of time on the cluster (UTC).
+                type: string
+              upgradePauseStartTimestampUtc:
+                description: |-
+                  UpgradePauseStartTimestampUtc: Indicates the start date and time to pause automatic runtime version upgrades on the
+                  cluster for an specific period of time on the cluster (UTC).
+                type: string
+              upgradeWave:
+                description: |-
+                  UpgradeWave: Indicates when new cluster runtime version upgrades will be applied after they are released. By default is
+                  Wave0. Only applies when upgradeMode is set to 'Automatic'.
+                enum:
+                - Wave0
+                - Wave1
+                - Wave2
+                type: string
+              vmImage:
+                description: 'VmImage: The VM image VMSS has been configured with.
+                  Generic names such as Windows or Linux can be used.'
+                type: string
+              vmssZonalUpgradeMode:
+                description: |-
+                  VmssZonalUpgradeMode: This property defines the upgrade mode for the virtual machine scale set, it is mandatory if a
+                  node type with multiple  Availability Zones is added.
+                enum:
+                - Hierarchical
+                - Parallel
+                type: string
+              waveUpgradePaused:
+                description: 'WaveUpgradePaused: Boolean to pause automatic runtime
+                  version upgrades to the cluster.'
+                type: boolean
+            required:
+            - location
+            - managementEndpoint
+            - nodeTypes
+            - owner
+            type: object
+          status:
+            description: The cluster resource
+            properties:
+              addOnFeatures:
+                description: 'AddOnFeatures: The list of add-on features to enable
+                  in the cluster.'
+                items:
+                  description: Available cluster add-on features
+                  type: string
+                type: array
+              applicationTypeVersionsCleanupPolicy:
+                description: 'ApplicationTypeVersionsCleanupPolicy: The policy used
+                  to clean up unused versions.'
+                properties:
+                  maxUnusedVersionsToKeep:
+                    description: 'MaxUnusedVersionsToKeep: Number of unused versions
+                      per application type to keep.'
+                    type: integer
+                type: object
+              availableClusterVersions:
+                description: 'AvailableClusterVersions: The Service Fabric runtime
+                  versions available for this cluster.'
+                items:
+                  description: The detail of the Service Fabric runtime version result
+                  properties:
+                    codeVersion:
+                      description: 'CodeVersion: The Service Fabric runtime version
+                        of the cluster.'
+                      type: string
+                    environment:
+                      description: 'Environment: Indicates if this version is for
+                        Windows or Linux operating system.'
+                      type: string
+                    supportExpiryUtc:
+                      description: 'SupportExpiryUtc: The date of expiry of support
+                        of the version.'
+                      type: string
+                  type: object
+                type: array
+              azureActiveDirectory:
+                description: 'AzureActiveDirectory: The AAD authentication settings
+                  of the cluster.'
+                properties:
+                  clientApplication:
+                    description: 'ClientApplication: Azure active directory client
+                      application id.'
+                    type: string
+                  clusterApplication:
+                    description: 'ClusterApplication: Azure active directory cluster
+                      application id.'
+                    type: string
+                  tenantId:
+                    description: 'TenantId: Azure active directory tenant id.'
+                    type: string
+                type: object
+              certificate:
+                description: |-
+                  Certificate: The certificate to use for securing the cluster. The certificate provided will be used for node to node
+                  security within the cluster, SSL certificate for cluster management endpoint and default admin client.
+                properties:
+                  thumbprint:
+                    description: 'Thumbprint: Thumbprint of the primary certificate.'
+                    type: string
+                  thumbprintSecondary:
+                    description: 'ThumbprintSecondary: Thumbprint of the secondary
+                      certificate.'
+                    type: string
+                  x509StoreName:
+                    description: 'X509StoreName: The local certificate store location.'
+                    type: string
+                type: object
+              certificateCommonNames:
+                description: |-
+                  CertificateCommonNames: Describes a list of server certificates referenced by common name that are used to secure the
+                  cluster.
+                properties:
+                  commonNames:
+                    description: 'CommonNames: The list of server certificates referenced
+                      by common name that are used to secure the cluster.'
+                    items:
+                      description: Describes the server certificate details using
+                        common name.
+                      properties:
+                        certificateCommonName:
+                          description: 'CertificateCommonName: The common name of
+                            the server certificate.'
+                          type: string
+                        certificateIssuerThumbprint:
+                          description: 'CertificateIssuerThumbprint: The issuer thumbprint
+                            of the server certificate.'
+                          type: string
+                      type: object
+                    type: array
+                  x509StoreName:
+                    description: 'X509StoreName: The local certificate store location.'
+                    type: string
+                type: object
+              clientCertificateCommonNames:
+                description: |-
+                  ClientCertificateCommonNames: The list of client certificates referenced by common name that are allowed to manage the
+                  cluster.
+                items:
+                  description: Describes the client certificate details using common
+                    name.
+                  properties:
+                    certificateCommonName:
+                      description: 'CertificateCommonName: The common name of the
+                        client certificate.'
+                      type: string
+                    certificateIssuerThumbprint:
+                      description: 'CertificateIssuerThumbprint: The issuer thumbprint
+                        of the client certificate.'
+                      type: string
+                    isAdmin:
+                      description: |-
+                        IsAdmin: Indicates if the client certificate has admin access to the cluster. Non admin clients can perform only read
+                        only operations on the cluster.
+                      type: boolean
+                  type: object
+                type: array
+              clientCertificateThumbprints:
+                description: |-
+                  ClientCertificateThumbprints: The list of client certificates referenced by thumbprint that are allowed to manage the
+                  cluster.
+                items:
+                  description: Describes the client certificate details using thumbprint.
+                  properties:
+                    certificateThumbprint:
+                      description: 'CertificateThumbprint: The thumbprint of the client
+                        certificate.'
+                      type: string
+                    isAdmin:
+                      description: |-
+                        IsAdmin: Indicates if the client certificate has admin access to the cluster. Non admin clients can perform only read
+                        only operations on the cluster.
+                      type: boolean
+                  type: object
+                type: array
+              clusterCodeVersion:
+                description: |-
+                  ClusterCodeVersion: The Service Fabric runtime version of the cluster. This property can only by set the user when
+                  upgradeMode is set to 'Manual'. To get list of available Service Fabric versions for new clusters use [ClusterVersion
+                  API](https://learn.microsoft.com/rest/api/servicefabric/cluster-versions/list). To get the list of available version for
+                  existing clusters use availableClusterVersions.
+                type: string
+              clusterEndpoint:
+                description: 'ClusterEndpoint: The Azure Resource Provider endpoint.
+                  A system service in the cluster connects to this  endpoint.'
+                type: string
+              clusterId:
+                description: 'ClusterId: A service generated unique identifier for
+                  the cluster resource.'
+                type: string
+              clusterState:
+                description: |-
+                  ClusterState: The current state of the cluster.
+                  - WaitingForNodes - Indicates that the cluster resource is created and the resource  provider is waiting for Service
+                  Fabric VM extension to boot up and report to it.
+                  - Deploying - Indicates that the  Service Fabric runtime is being installed on the VMs. Cluster resource will be in this
+                  state until the cluster boots up  and system services are up.
+                  - BaselineUpgrade - Indicates that the cluster is upgrading to establishes the cluster  version. This upgrade is
+                  automatically initiated when the cluster boots up for the first time.
+                  -  UpdatingUserConfiguration - Indicates that the cluster is being upgraded with the user provided configuration.
+                  -  UpdatingUserCertificate - Indicates that the cluster is being upgraded with the user provided certificate.
+                  -  UpdatingInfrastructure - Indicates that the cluster is being upgraded with the latest Service Fabric runtime version.
+                   This happens only when the upgradeMode is set to 'Automatic'.
+                  - EnforcingClusterVersion - Indicates that cluster  is on a different version than expected and the cluster is being
+                  upgraded to the expected version.
+                  -  UpgradeServiceUnreachable - Indicates that the system service in the cluster is no longer polling the Resource
+                  Provider.  Clusters in this state cannot be managed by the Resource Provider.
+                  - AutoScale - Indicates that the ReliabilityLevel  of the cluster is being adjusted.
+                  - Ready - Indicates that the cluster is in a stable state.
+                type: string
+              conditions:
+                description: 'Conditions: The observed state of the resource'
+                items:
+                  description: Condition defines an extension to status (an observation)
+                    of a resource
+                  properties:
+                    lastTransitionTime:
+                      description: LastTransitionTime is the last time the condition
+                        transitioned from one status to another.
+                      format: date-time
+                      type: string
+                    message:
+                      description: Message is a human readable message indicating
+                        details about the transition. This field may be empty.
+                      type: string
+                    observedGeneration:
+                      description: |-
+                        ObservedGeneration is the .metadata.generation that the condition was set based upon. For instance, if
+                        .metadata.generation is currently 12, but the .status.condition[x].observedGeneration is 9, the condition is out of date
+                        with respect to the current state of the instance.
+                      format: int64
+                      type: integer
+                    reason:
+                      description: |-
+                        Reason for the condition's last transition.
+                        Reasons are upper CamelCase (PascalCase) with no spaces. A reason is always provided, this field will not be empty.
+                      type: string
+                    severity:
+                      description: |-
+                        Severity with which to treat failures of this type of condition.
+                        For conditions which have positive polarity (Status == True is their normal/healthy state), this will be omitted when Status == True
+                        For conditions which have negative polarity (Status == False is their normal/healthy state), this will be omitted when Status == False.
+                        This is omitted in all cases when Status == Unknown
+                      type: string
+                    status:
+                      description: Status of the condition, one of True, False, or
+                        Unknown.
+                      type: string
+                    type:
+                      description: Type of condition.
+                      type: string
+                  required:
+                  - lastTransitionTime
+                  - reason
+                  - status
+                  - type
+                  type: object
+                type: array
+              diagnosticsStorageAccountConfig:
+                description: 'DiagnosticsStorageAccountConfig: The storage account
+                  information for storing Service Fabric diagnostic logs.'
+                properties:
+                  blobEndpoint:
+                    description: 'BlobEndpoint: The blob endpoint of the azure storage
+                      account.'
+                    type: string
+                  protectedAccountKeyName:
+                    description: 'ProtectedAccountKeyName: The protected diagnostics
+                      storage key name.'
+                    type: string
+                  protectedAccountKeyName2:
+                    description: |-
+                      ProtectedAccountKeyName2: The secondary protected diagnostics storage key name. If one of the storage account keys is
+                      rotated the cluster will fallback to using the other.
+                    type: string
+                  queueEndpoint:
+                    description: 'QueueEndpoint: The queue endpoint of the azure storage
+                      account.'
+                    type: string
+                  storageAccountName:
+                    description: 'StorageAccountName: The Azure storage account name.'
+                    type: string
+                  tableEndpoint:
+                    description: 'TableEndpoint: The table endpoint of the azure storage
+                      account.'
+                    type: string
+                type: object
+              etag:
+                description: 'Etag: Azure resource etag.'
+                type: string
+              eventStoreServiceEnabled:
+                description: 'EventStoreServiceEnabled: Indicates if the event store
+                  service is enabled.'
+                type: boolean
+              fabricSettings:
+                description: 'FabricSettings: The list of custom fabric settings to
+                  configure the cluster.'
+                items:
+                  description: Describes a section in the fabric settings of the cluster.
+                  properties:
+                    name:
+                      description: 'Name: The section name of the fabric settings.'
+                      type: string
+                    parameters:
+                      description: 'Parameters: The collection of parameters in the
+                        section.'
+                      items:
+                        description: Describes a parameter in fabric settings of the
+                          cluster.
+                        properties:
+                          name:
+                            description: 'Name: The parameter name of fabric setting.'
+                            type: string
+                          value:
+                            description: 'Value: The parameter value of fabric setting.'
+                            type: string
+                        type: object
+                      type: array
+                  type: object
+                type: array
+              id:
+                description: 'Id: Azure resource identifier.'
+                type: string
+              infrastructureServiceManager:
+                description: 'InfrastructureServiceManager: Indicates if infrastructure
+                  service manager is enabled.'
+                type: boolean
+              location:
+                description: 'Location: Azure resource location.'
+                type: string
+              managementEndpoint:
+                description: 'ManagementEndpoint: The http management endpoint of
+                  the cluster.'
+                type: string
+              name:
+                description: 'Name: Azure resource name.'
+                type: string
+              nodeTypes:
+                description: 'NodeTypes: The list of node types in the cluster.'
+                items:
+                  description: Describes a node type in the cluster, each node type
+                    represents sub set of nodes in the cluster.
+                  properties:
+                    applicationPorts:
+                      description: 'ApplicationPorts: The range of ports from which
+                        cluster assigned port to Service Fabric applications.'
+                      properties:
+                        endPort:
+                          description: 'EndPort: End port of a range of ports'
+                          type: integer
+                        startPort:
+                          description: 'StartPort: Starting port of a range of ports'
+                          type: integer
+                      type: object
+                    capacities:
+                      additionalProperties:
+                        type: string
+                      description: |-
+                        Capacities: The capacity tags applied to the nodes in the node type, the cluster resource manager uses these tags to
+                        understand how much resource a node has.
+                      type: object
+                    clientConnectionEndpointPort:
+                      description: 'ClientConnectionEndpointPort: The TCP cluster
+                        management endpoint port.'
+                      type: integer
+                    durabilityLevel:
+                      description: |-
+                        DurabilityLevel: The durability level of the node type. Learn about
+                        [DurabilityLevel](https://docs.microsoft.com/azure/service-fabric/service-fabric-cluster-capacity).
+                        - Bronze - No  privileges. This is the default.
+                        - Silver - The infrastructure jobs can be paused for a duration of 10 minutes per  UD.
+                        - Gold - The infrastructure jobs can be paused for a duration of 2 hours per UD. Gold durability can be enabled  only on
+                        full node VM skus like D15_V2, G5 etc.
+                      type: string
+                    ephemeralPorts:
+                      description: 'EphemeralPorts: The range of ephemeral ports that
+                        nodes in this node type should be configured with.'
+                      properties:
+                        endPort:
+                          description: 'EndPort: End port of a range of ports'
+                          type: integer
+                        startPort:
+                          description: 'StartPort: Starting port of a range of ports'
+                          type: integer
+                      type: object
+                    httpGatewayEndpointPort:
+                      description: 'HttpGatewayEndpointPort: The HTTP cluster management
+                        endpoint port.'
+                      type: integer
+                    isPrimary:
+                      description: |-
+                        IsPrimary: The node type on which system services will run. Only one node type should be marked as primary. Primary node
+                        type cannot be deleted or changed for existing clusters.
+                      type: boolean
+                    isStateless:
+                      description: 'IsStateless: Indicates if the node type can only
+                        host Stateless workloads.'
+                      type: boolean
+                    multipleAvailabilityZones:
+                      description: 'MultipleAvailabilityZones: Indicates if the node
+                        type is enabled to support multiple zones.'
+                      type: boolean
+                    name:
+                      description: 'Name: The name of the node type.'
+                      type: string
+                    placementProperties:
+                      additionalProperties:
+                        type: string
+                      description: |-
+                        PlacementProperties: The placement tags applied to nodes in the node type, which can be used to indicate where certain
+                        services (workload) should run.
+                      type: object
+                    reverseProxyEndpointPort:
+                      description: 'ReverseProxyEndpointPort: The endpoint used by
+                        reverse proxy.'
+                      type: integer
+                    vmInstanceCount:
+                      description: |-
+                        VmInstanceCount: VMInstanceCount should be 1 to n, where n indicates the number of VM instances corresponding to this
+                        nodeType. VMInstanceCount = 0 can be done only in these scenarios: NodeType is a secondary nodeType. Durability = Bronze
+                        or Durability >= Bronze and InfrastructureServiceManager = true. If VMInstanceCount = 0, implies the VMs for this
+                        nodeType will not be used for the initial cluster size computation.
+                      type: integer
+                  type: object
+                type: array
+              notifications:
+                description: 'Notifications: Indicates a list of notification channels
+                  for cluster events.'
+                items:
+                  description: Describes the notification channel for cluster events.
+                  properties:
+                    isEnabled:
+                      description: 'IsEnabled: Indicates if the notification is enabled.'
+                      type: boolean
+                    notificationCategory:
+                      description: 'NotificationCategory: The category of notification.'
+                      type: string
+                    notificationLevel:
+                      description: 'NotificationLevel: The level of notification.'
+                      type: string
+                    notificationTargets:
+                      description: 'NotificationTargets: List of targets that subscribe
+                        to the notification.'
+                      items:
+                        description: Describes the notification target properties.
+                        properties:
+                          notificationChannel:
+                            description: |-
+                              NotificationChannel: The notification channel indicates the type of receivers subscribed to the notification, either
+                              user or subscription.
+                            type: string
+                          receivers:
+                            description: 'Receivers: List of targets that subscribe
+                              to the notification.'
+                            items:
+                              type: string
+                            type: array
+                        type: object
+                      type: array
+                  type: object
+                type: array
+              provisioningState:
+                description: 'ProvisioningState: The provisioning state of the cluster
+                  resource.'
+                type: string
+              reliabilityLevel:
+                description: |-
+                  ReliabilityLevel: The reliability level sets the replica set size of system services. Learn about
+                  [ReliabilityLevel](https://docs.microsoft.com/azure/service-fabric/service-fabric-cluster-capacity).
+                  - None - Run the  System services with a target replica set count of 1. This should only be used for test clusters.
+                  - Bronze - Run the  System services with a target replica set count of 3. This should only be used for test clusters.
+                  - Silver - Run the  System services with a target replica set count of 5.
+                  - Gold - Run the System services with a target replica set count  of 7.
+                  - Platinum - Run the System services with a target replica set count of 9.
+                type: string
+              reverseProxyCertificate:
+                description: 'ReverseProxyCertificate: The server certificate used
+                  by reverse proxy.'
+                properties:
+                  thumbprint:
+                    description: 'Thumbprint: Thumbprint of the primary certificate.'
+                    type: string
+                  thumbprintSecondary:
+                    description: 'ThumbprintSecondary: Thumbprint of the secondary
+                      certificate.'
+                    type: string
+                  x509StoreName:
+                    description: 'X509StoreName: The local certificate store location.'
+                    type: string
+                type: object
+              reverseProxyCertificateCommonNames:
+                description: |-
+                  ReverseProxyCertificateCommonNames: Describes a list of server certificates referenced by common name that are used to
+                  secure the cluster.
+                properties:
+                  commonNames:
+                    description: 'CommonNames: The list of server certificates referenced
+                      by common name that are used to secure the cluster.'
+                    items:
+                      description: Describes the server certificate details using
+                        common name.
+                      properties:
+                        certificateCommonName:
+                          description: 'CertificateCommonName: The common name of
+                            the server certificate.'
+                          type: string
+                        certificateIssuerThumbprint:
+                          description: 'CertificateIssuerThumbprint: The issuer thumbprint
+                            of the server certificate.'
+                          type: string
+                      type: object
+                    type: array
+                  x509StoreName:
+                    description: 'X509StoreName: The local certificate store location.'
+                    type: string
+                type: object
+              sfZonalUpgradeMode:
+                description: |-
+                  SfZonalUpgradeMode: This property controls the logical grouping of VMs in upgrade domains (UDs). This property can't be
+                  modified if a node  type with multiple Availability Zones is already present in the cluster.
+                type: string
+              systemData:
+                description: 'SystemData: Metadata pertaining to creation and last
+                  modification of the resource.'
+                properties:
+                  createdAt:
+                    description: 'CreatedAt: The timestamp of resource creation (UTC).'
+                    type: string
+                  createdBy:
+                    description: 'CreatedBy: The identity that created the resource.'
+                    type: string
+                  createdByType:
+                    description: 'CreatedByType: The type of identity that created
+                      the resource.'
+                    type: string
+                  lastModifiedAt:
+                    description: 'LastModifiedAt: The timestamp of resource last modification
+                      (UTC).'
+                    type: string
+                  lastModifiedBy:
+                    description: 'LastModifiedBy: The identity that last modified
+                      the resource.'
+                    type: string
+                  lastModifiedByType:
+                    description: 'LastModifiedByType: The type of identity that last
+                      modified the resource.'
+                    type: string
+                type: object
+              tags:
+                additionalProperties:
+                  type: string
+                description: 'Tags: Azure resource tags.'
+                type: object
+              type:
+                description: 'Type: Azure resource type.'
+                type: string
+              upgradeDescription:
+                description: 'UpgradeDescription: The policy to use when upgrading
+                  the cluster.'
+                properties:
+                  deltaHealthPolicy:
+                    description: 'DeltaHealthPolicy: The cluster delta health policy
+                      used when upgrading the cluster.'
+                    properties:
+                      applicationDeltaHealthPolicies:
+                        additionalProperties:
+                          description: |-
+                            Defines a delta health policy used to evaluate the health of an application or one of its child entities when upgrading
+                            the cluster.
+                          properties:
+                            defaultServiceTypeDeltaHealthPolicy:
+                              description: |-
+                                DefaultServiceTypeDeltaHealthPolicy: The delta health policy used by default to evaluate the health of a service type
+                                when upgrading the cluster.
+                              properties:
+                                maxPercentDeltaUnhealthyServices:
+                                  description: |-
+                                    MaxPercentDeltaUnhealthyServices: The maximum allowed percentage of services health degradation allowed during cluster
+                                    upgrades.
+                                    The delta is measured between the state of the services at the beginning of upgrade and the state of the services at the
+                                    time of the health evaluation.
+                                    The check is performed after every upgrade domain upgrade completion to make sure the global state of the cluster is
+                                    within tolerated limits.
+                                  type: integer
+                              type: object
+                            serviceTypeDeltaHealthPolicies:
+                              additionalProperties:
+                                description: |-
+                                  Represents the delta health policy used to evaluate the health of services belonging to a service type when upgrading
+                                  the cluster.
+                                properties:
+                                  maxPercentDeltaUnhealthyServices:
+                                    description: |-
+                                      MaxPercentDeltaUnhealthyServices: The maximum allowed percentage of services health degradation allowed during cluster
+                                      upgrades.
+                                      The delta is measured between the state of the services at the beginning of upgrade and the state of the services at the
+                                      time of the health evaluation.
+                                      The check is performed after every upgrade domain upgrade completion to make sure the global state of the cluster is
+                                      within tolerated limits.
+                                    type: integer
+                                type: object
+                              description: |-
+                                ServiceTypeDeltaHealthPolicies: The map with service type delta health policy per service type name. The map is empty by
+                                default.
+                              type: object
+                          type: object
+                        description: |-
+                          ApplicationDeltaHealthPolicies: Defines the application delta health policy map used to evaluate the health of an
+                          application or one of its child entities when upgrading the cluster.
+                        type: object
+                      maxPercentDeltaUnhealthyApplications:
+                        description: |-
+                          MaxPercentDeltaUnhealthyApplications: The maximum allowed percentage of applications health degradation allowed during
+                          cluster upgrades.
+                          The delta is measured between the state of the applications at the beginning of upgrade and the state of the
+                          applications at the time of the health evaluation.
+                          The check is performed after every upgrade domain upgrade completion to make sure the global state of the cluster is
+                          within tolerated limits. System services are not included in this.
+                        type: integer
+                      maxPercentDeltaUnhealthyNodes:
+                        description: |-
+                          MaxPercentDeltaUnhealthyNodes: The maximum allowed percentage of nodes health degradation allowed during cluster
+                          upgrades.
+                          The delta is measured between the state of the nodes at the beginning of upgrade and the state of the nodes at the time
+                          of the health evaluation.
+                          The check is performed after every upgrade domain upgrade completion to make sure the global state of the cluster is
+                          within tolerated limits.
+                        type: integer
+                      maxPercentUpgradeDomainDeltaUnhealthyNodes:
+                        description: |-
+                          MaxPercentUpgradeDomainDeltaUnhealthyNodes: The maximum allowed percentage of upgrade domain nodes health degradation
+                          allowed during cluster upgrades.
+                          The delta is measured between the state of the upgrade domain nodes at the beginning of upgrade and the state of the
+                          upgrade domain nodes at the time of the health evaluation.
+                          The check is performed after every upgrade domain upgrade completion for all completed upgrade domains to make sure the
+                          state of the upgrade domains is within tolerated limits.
+                        type: integer
+                    type: object
+                  forceRestart:
+                    description: |-
+                      ForceRestart: If true, then processes are forcefully restarted during upgrade even when the code version has not changed
+                      (the upgrade only changes configuration or data).
+                    type: boolean
+                  healthCheckRetryTimeout:
+                    description: |-
+                      HealthCheckRetryTimeout: The amount of time to retry health evaluation when the application or cluster is unhealthy
+                      before the upgrade rolls back. The timeout can be in either hh:mm:ss or in d.hh:mm:ss.ms format.
+                    type: string
+                  healthCheckStableDuration:
+                    description: |-
+                      HealthCheckStableDuration: The amount of time that the application or cluster must remain healthy before the upgrade
+                      proceeds to the next upgrade domain. The duration can be in either hh:mm:ss or in d.hh:mm:ss.ms format.
+                    type: string
+                  healthCheckWaitDuration:
+                    description: |-
+                      HealthCheckWaitDuration: The length of time to wait after completing an upgrade domain before performing health checks.
+                      The duration can be in either hh:mm:ss or in d.hh:mm:ss.ms format.
+                    type: string
+                  healthPolicy:
+                    description: 'HealthPolicy: The cluster health policy used when
+                      upgrading the cluster.'
+                    properties:
+                      applicationHealthPolicies:
+                        additionalProperties:
+                          description: Defines a health policy used to evaluate the
+                            health of an application or one of its children entities.
+                          properties:
+                            defaultServiceTypeHealthPolicy:
+                              description: 'DefaultServiceTypeHealthPolicy: The health
+                                policy used by default to evaluate the health of a
+                                service type.'
+                              properties:
+                                maxPercentUnhealthyServices:
+                                  description: |-
+                                    MaxPercentUnhealthyServices: The maximum percentage of services allowed to be unhealthy before your application is
+                                    considered in error.
+                                  type: integer
+                              type: object
+                            serviceTypeHealthPolicies:
+                              additionalProperties:
+                                description: Represents the health policy used to
+                                  evaluate the health of services belonging to a service
+                                  type.
+                                properties:
+                                  maxPercentUnhealthyServices:
+                                    description: |-
+                                      MaxPercentUnhealthyServices: The maximum percentage of services allowed to be unhealthy before your application is
+                                      considered in error.
+                                    type: integer
+                                type: object
+                              description: 'ServiceTypeHealthPolicies: The map with
+                                service type health policy per service type name.
+                                The map is empty by default.'
+                              type: object
+                          type: object
+                        description: |-
+                          ApplicationHealthPolicies: Defines the application health policy map used to evaluate the health of an application or
+                          one of its children entities.
+                        type: object
+                      maxPercentUnhealthyApplications:
+                        description: |-
+                          MaxPercentUnhealthyApplications: The maximum allowed percentage of unhealthy applications before reporting an error. For
+                          example, to allow 10% of applications to be unhealthy, this value would be 10.
+                          The percentage represents the maximum tolerated percentage of applications that can be unhealthy before the cluster is
+                          considered in error.
+                          If the percentage is respected but there is at least one unhealthy application, the health is evaluated as Warning.
+                          This is calculated by dividing the number of unhealthy applications over the total number of application instances in
+                          the cluster, excluding applications of application types that are included in the ApplicationTypeHealthPolicyMap.
+                          The computation rounds up to tolerate one failure on small numbers of applications. Default percentage is zero.
+                        type: integer
+                      maxPercentUnhealthyNodes:
+                        description: |-
+                          MaxPercentUnhealthyNodes: The maximum allowed percentage of unhealthy nodes before reporting an error. For example, to
+                          allow 10% of nodes to be unhealthy, this value would be 10.
+                          The percentage represents the maximum tolerated percentage of nodes that can be unhealthy before the cluster is
+                          considered in error.
+                          If the percentage is respected but there is at least one unhealthy node, the health is evaluated as Warning.
+                          The percentage is calculated by dividing the number of unhealthy nodes over the total number of nodes in the cluster.
+                          The computation rounds up to tolerate one failure on small numbers of nodes. Default percentage is zero.
+                          In large clusters, some nodes will always be down or out for repairs, so this percentage should be configured to
+                          tolerate that.
+                        type: integer
+                    type: object
+                  upgradeDomainTimeout:
+                    description: |-
+                      UpgradeDomainTimeout: The amount of time each upgrade domain has to complete before the upgrade rolls back. The timeout
+                      can be in either hh:mm:ss or in d.hh:mm:ss.ms format.
+                    type: string
+                  upgradeReplicaSetCheckTimeout:
+                    description: |-
+                      UpgradeReplicaSetCheckTimeout: The maximum amount of time to block processing of an upgrade domain and prevent loss of
+                      availability when there are unexpected issues. When this timeout expires, processing of the upgrade domain will proceed
+                      regardless of availability loss issues. The timeout is reset at the start of each upgrade domain. The timeout can be in
+                      either hh:mm:ss or in d.hh:mm:ss.ms format.
+                    type: string
+                  upgradeTimeout:
+                    description: |-
+                      UpgradeTimeout: The amount of time the overall upgrade has to complete before the upgrade rolls back. The timeout can be
+                      in either hh:mm:ss or in d.hh:mm:ss.ms format.
+                    type: string
+                type: object
+              upgradeMode:
+                description: 'UpgradeMode: The upgrade mode of the cluster when new
+                  Service Fabric runtime version is available.'
+                type: string
+              upgradePauseEndTimestampUtc:
+                description: |-
+                  UpgradePauseEndTimestampUtc: Indicates the end date and time to pause automatic runtime version upgrades on the cluster
+                  for an specific period of time on the cluster (UTC).
+                type: string
+              upgradePauseStartTimestampUtc:
+                description: |-
+                  UpgradePauseStartTimestampUtc: Indicates the start date and time to pause automatic runtime version upgrades on the
+                  cluster for an specific period of time on the cluster (UTC).
+                type: string
+              upgradeWave:
+                description: |-
+                  UpgradeWave: Indicates when new cluster runtime version upgrades will be applied after they are released. By default is
+                  Wave0. Only applies when upgradeMode is set to 'Automatic'.
+                type: string
+              vmImage:
+                description: 'VmImage: The VM image VMSS has been configured with.
+                  Generic names such as Windows or Linux can be used.'
+                type: string
+              vmssZonalUpgradeMode:
+                description: |-
+                  VmssZonalUpgradeMode: This property defines the upgrade mode for the virtual machine scale set, it is mandatory if a
+                  node type with multiple  Availability Zones is added.
+                type: string
+              waveUpgradePaused:
+                description: 'WaveUpgradePaused: Boolean to pause automatic runtime
+                  version upgrades to the cluster.'
+                type: boolean
+            type: object
+        type: object
+        x-kubernetes-validations:
+        - fieldPath: .spec.owner
+          message: spec.owner cannot be changed or removed; delete the object and
+            create it again
+          reason: FieldValueForbidden
+          rule: '!has(oldSelf.spec) || !has(oldSelf.spec.owner) || (has(self.spec)
+            && has(self.spec.owner) && self.spec.owner == oldSelf.spec.owner)'
+        - fieldPath: .spec.azureName
+          message: spec.azureName cannot be changed or removed once set; delete the
+            object and create it again
+          reason: FieldValueForbidden
+          rule: '!has(oldSelf.spec) || !has(oldSelf.spec.azureName) || size(oldSelf.spec.azureName)
+            == 0 || (has(self.spec) && has(self.spec.azureName) && self.spec.azureName
+            == oldSelf.spec.azureName)'
+    served: true
+    storage: true
+    subresources:
+      status: {}

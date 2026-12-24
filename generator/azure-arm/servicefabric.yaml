@@ -1,0 +1,59 @@
+# Service Fabric classic clusters (Microsoft.ServiceFabric/clusters,
+# 2021-06-01, the newest stable version): the cluster, its application types
+# and their versions, applications and services. Azure Service Operator has
+# none of it (docs/plan.md f110, docs/coverage/foundation.md row t21p). Owned
+# by a resource group and our Cluster, ClustersApplicationType and
+# ClustersApplication. Managed clusters are servicefabricmanagedclusters.yaml.
+typeFilters:
+  - action: include
+    group: servicefabric
+    version: v20210601
+    because: the newest stable version
+  - action: prune
+    group: servicefabric
+    because: every other version is left alone
+typeTransformers:
+  - group: servicefabric
+    version: v20210601
+    name: Cluster_Spec;Clusters_ApplicationType_Spec;Clusters_ApplicationTypes_Version_Spec;Clusters_Application_Spec;Clusters_Applications_Service_Spec
+    property: SystemData
+    remove: true
+    because: set by Azure; should be marked readOnly
+  - group: servicefabric
+    version: v20210601
+    name: ApplicationTypeVersionResourceProperties_STATUS
+    property: AppPackageUrl
+    remove: true
+    because: the URL may carry a token
+  - group: servicefabric
+    version: v20210601
+    name: Cluster_Spec;Cluster_STATUS
+    property: AdditionalProperties
+    remove: true
+    because: made from the spec's empty allOf members; Azure has no such property
+groupModelConfiguration:
+  2021-06-01:
+    Cluster:
+      $exportAs: Cluster
+      $supportedFrom: v0.1.0
+    Clusters_ApplicationType:
+      $exportAs: ClustersApplicationType
+      $supportedFrom: v0.1.0
+    Clusters_ApplicationTypes_Version:
+      $exportAs: ClustersApplicationTypesVersion
+      $supportedFrom: v0.1.0
+    Clusters_Application:
+      $exportAs: ClustersApplication
+      $supportedFrom: v0.1.0
+    Clusters_Applications_Service:
+      $exportAs: ClustersApplicationsService
+      $supportedFrom: v0.1.0
+    ApplicationTypeVersionResourceProperties:
+      AppPackageUrl:
+        $importSecretMode: optional # a public URL, or one with a SAS token from a Secret
+    AzureActiveDirectory:
+      TenantId:
+        $referenceType: simple # a Microsoft Entra tenant ID
+    ApplicationUserAssignedIdentity:
+      PrincipalId:
+        $referenceType: simple # the identity's principal ID

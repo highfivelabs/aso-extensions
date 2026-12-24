@@ -1,0 +1,1549 @@
+---
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  annotations:
+    controller-gen.kubebuilder.io/version: v0.19.0
+  name: managedclusters.servicefabricmanagedclusters.azure.hfl.dev
+spec:
+  group: servicefabricmanagedclusters.azure.hfl.dev
+  names:
+    categories:
+    - azure
+    - servicefabricmanagedclusters
+    kind: ManagedCluster
+    listKind: ManagedClusterList
+    plural: managedclusters
+    singular: managedcluster
+  scope: Namespaced
+  versions:
+  - additionalPrinterColumns:
+    - jsonPath: .status.conditions[?(@.type=='Ready')].status
+      name: Ready
+      type: string
+    - jsonPath: .status.conditions[?(@.type=='Ready')].severity
+      name: Severity
+      type: string
+    - jsonPath: .status.conditions[?(@.type=='Ready')].reason
+      name: Reason
+      type: string
+    - jsonPath: .status.conditions[?(@.type=='Ready')].message
+      name: Message
+      type: string
+    name: v20260201
+    schema:
+      openAPIV3Schema:
+        description: |-
+          Generator information:
+          - Generated from: /servicefabricmanagedclusters/resource-manager/Microsoft.ServiceFabric/ServiceFabricManagedClusters/stable/2026-02-01/servicefabricmanagedclusters.json
+          - ARM URI: /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ServiceFabric/managedClusters/{clusterName}
+        properties:
+          apiVersion:
+            description: |-
+              APIVersion defines the versioned schema of this representation of an object.
+              Servers should convert recognized schemas to the latest internal value, and
+              may reject unrecognized values.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
+            type: string
+          kind:
+            description: |-
+              Kind is a string value representing the REST resource this object represents.
+              Servers may infer this from the endpoint the client submits requests to.
+              Cannot be updated.
+              In CamelCase.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
+            type: string
+          metadata:
+            type: object
+          spec:
+            properties:
+              VMImage:
+                description: |-
+                  VMImage: The VM image the node types are configured with. This property controls the Service Fabric component packages
+                  to be used for the cluster. Allowed values are: 'Windows'. The default value is 'Windows'.
+                type: string
+              addonFeatures:
+                description: 'AddonFeatures: List of add-on features to enable on
+                  the cluster.'
+                items:
+                  description: Available cluster add-on features
+                  enum:
+                  - BackupRestoreService
+                  - DnsService
+                  - ResourceMonitorService
+                  type: string
+                type: array
+              adminPassword:
+                description: 'AdminPassword: VM admin user password.'
+                properties:
+                  key:
+                    description: Key is the key in the Kubernetes secret being referenced
+                    type: string
+                  name:
+                    description: |-
+                      Name is the name of the Kubernetes secret being referenced.
+                      The secret must be in the same namespace as the resource
+                    type: string
+                required:
+                - key
+                - name
+                type: object
+              adminUserName:
+                description: 'AdminUserName: VM admin user name.'
+                type: string
+              allocatedOutboundPorts:
+                description: |-
+                  AllocatedOutboundPorts: The number of outbound ports allocated for SNAT for each node in the backend pool of the default
+                  load balancer. The default value is 0 which provides dynamic port allocation based on pool size.
+                type: integer
+              allowRdpAccess:
+                description: |-
+                  AllowRdpAccess: Setting this to true enables RDP access to the VM. The default NSG rule opens RDP port to Internet which
+                  can be overridden with custom Network Security Rules. The default value for this setting is false.
+                type: boolean
+              applicationTypeVersionsCleanupPolicy:
+                description: 'ApplicationTypeVersionsCleanupPolicy: The policy used
+                  to clean up unused versions.'
+                properties:
+                  maxUnusedVersionsToKeep:
+                    description: 'MaxUnusedVersionsToKeep: Number of unused versions
+                      per application type to keep.'
+                    minimum: 0
+                    type: integer
+                required:
+                - maxUnusedVersionsToKeep
+                type: object
+              autoGeneratedDomainNameLabelScope:
+                description: |-
+                  AutoGeneratedDomainNameLabelScope: This property is the entry point to using a public CA cert for your cluster cert. It
+                  specifies the level of reuse allowed for the custom FQDN created, matching the subject of the public CA cert.
+                enum:
+                - NoReuse
+                - ResourceGroupReuse
+                - SubscriptionReuse
+                - TenantReuse
+                type: string
+              auxiliarySubnets:
+                description: 'AuxiliarySubnets: Auxiliary subnets for the cluster.'
+                items:
+                  description: Describes a Subnet.
+                  properties:
+                    enableIpv6:
+                      description: 'EnableIpv6: Indicates wether to enable Ipv6 or
+                        not. If not provided, it will take the same configuration
+                        as the cluster.'
+                      type: boolean
+                    name:
+                      description: 'Name: Subnet name.'
+                      type: string
+                    networkSecurityGroupReference:
+                      description: 'NetworkSecurityGroupReference: Full resource id
+                        for the network security group.'
+                      properties:
+                        armId:
+                          description: |-
+                            ARMID is a string of the form /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}.
+                            The /resourcegroups/{resourceGroupName} bit is optional as some resources are scoped at the subscription level
+                            ARMID is mutually exclusive with Group, Kind, Namespace and Name.
+                          pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                          type: string
+                        group:
+                          description: Group is the Kubernetes group of the resource.
+                          type: string
+                        kind:
+                          description: Kind is the Kubernetes kind of the resource.
+                          type: string
+                        name:
+                          description: Name is the Kubernetes name of the resource.
+                          type: string
+                      type: object
+                    privateEndpointNetworkPolicies:
+                      description: 'PrivateEndpointNetworkPolicies: Enable or Disable
+                        apply network policies on private end point in the subnet.'
+                      enum:
+                      - disabled
+                      - enabled
+                      type: string
+                    privateLinkServiceNetworkPolicies:
+                      description: 'PrivateLinkServiceNetworkPolicies: Enable or Disable
+                        apply network policies on private link service in the subnet.'
+                      enum:
+                      - disabled
+                      - enabled
+                      type: string
+                  required:
+                  - name
+                  type: object
+                type: array
+              azureActiveDirectory:
+                description: 'AzureActiveDirectory: The AAD authentication settings
+                  of the cluster.'
+                properties:
+                  clientApplication:
+                    description: 'ClientApplication: Azure active directory client
+                      application id.'
+                    type: string
+                  clusterApplication:
+                    description: 'ClusterApplication: Azure active directory cluster
+                      application id.'
+                    type: string
+                  tenantId:
+                    description: 'TenantId: Azure active directory tenant id.'
+                    type: string
+                type: object
+              azureName:
+                description: |-
+                  AzureName: The name of the resource in Azure. This is often the same as the name of the resource in Kubernetes but it
+                  doesn't have to be.
+                type: string
+              clientConnectionPort:
+                description: 'ClientConnectionPort: The port used for client connections
+                  to the cluster.'
+                type: integer
+              clients:
+                description: 'Clients: Client certificates that are allowed to manage
+                  the cluster.'
+                items:
+                  description: Client certificate definition.
+                  properties:
+                    commonName:
+                      description: 'CommonName: Certificate common name.'
+                      type: string
+                    isAdmin:
+                      description: |-
+                        IsAdmin: Indicates if the client certificate has admin access to the cluster. Non admin clients can perform only read
+                        only operations on the cluster.
+                      type: boolean
+                    issuerThumbprint:
+                      description: 'IssuerThumbprint: Issuer thumbprint for the certificate.
+                        Only used together with CommonName.'
+                      type: string
+                    thumbprint:
+                      description: 'Thumbprint: Certificate thumbprint.'
+                      type: string
+                  required:
+                  - isAdmin
+                  type: object
+                type: array
+              clusterCodeVersion:
+                description: |-
+                  ClusterCodeVersion: The Service Fabric runtime version of the cluster. This property is required when clusterUpgradeMode
+                  is set to 'Manual'. To get list of available Service Fabric versions for new clusters use [ClusterVersion
+                  API](./ClusterVersion.md). To get the list of available version for existing clusters use availableClusterVersions.
+                type: string
+              clusterUpgradeCadence:
+                description: |-
+                  ClusterUpgradeCadence: Indicates when new cluster runtime version upgrades will be applied after they are released. By
+                  default is Wave0. Only applies when clusterUpgradeMode is set to 'Automatic'.
+                enum:
+                - Wave0
+                - Wave1
+                - Wave2
+                type: string
+              clusterUpgradeMode:
+                description: 'ClusterUpgradeMode: The upgrade mode of the cluster
+                  when new Service Fabric runtime version is available.'
+                enum:
+                - Automatic
+                - Manual
+                type: string
+              ddosProtectionPlanReference:
+                description: |-
+                  DdosProtectionPlanReference: Specify the resource id of a DDoS network protection plan that will be associated with the
+                  virtual network of the cluster.
+                properties:
+                  armId:
+                    description: |-
+                      ARMID is a string of the form /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}.
+                      The /resourcegroups/{resourceGroupName} bit is optional as some resources are scoped at the subscription level
+                      ARMID is mutually exclusive with Group, Kind, Namespace and Name.
+                    pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                    type: string
+                  group:
+                    description: Group is the Kubernetes group of the resource.
+                    type: string
+                  kind:
+                    description: Kind is the Kubernetes kind of the resource.
+                    type: string
+                  name:
+                    description: Name is the Kubernetes name of the resource.
+                    type: string
+                type: object
+              dnsName:
+                description: 'DnsName: The cluster dns name.'
+                type: string
+              enableAutoOSUpgrade:
+                description: |-
+                  EnableAutoOSUpgrade: Enables automatic OS upgrade for node types created using OS images with version 'latest'. The
+                  default value for this setting is false.
+                type: boolean
+              enableHttpGatewayExclusiveAuthMode:
+                description: |-
+                  EnableHttpGatewayExclusiveAuthMode: If true, token-based authentication is not allowed on the HttpGatewayEndpoint. This
+                  is required to support TLS versions 1.3 and above. If token-based authentication is used,
+                  HttpGatewayTokenAuthConnectionPort must be defined.
+                type: boolean
+              enableIpv6:
+                description: |-
+                  EnableIpv6: Setting this to true creates IPv6 address space for the default VNet used by the cluster. This setting
+                  cannot be changed once the cluster is created. The default value for this setting is false.
+                type: boolean
+              enableOutboundOnlyNodeTypes:
+                description: |-
+                  EnableOutboundOnlyNodeTypes: Enable the creation of node types with only outbound traffic enabled. If set, a separate
+                  load balancer backend pool will be created for node types with inbound traffic enabled. Can only be set at the time of
+                  cluster creation.
+                type: boolean
+              enableServicePublicIP:
+                description: |-
+                  EnableServicePublicIP: Setting this to true will link the IPv4 address as the ServicePublicIP of the IPv6 address. It
+                  can only be set to True if IPv6 is enabled on the cluster.
+                type: boolean
+              fabricSettings:
+                description: 'FabricSettings: The list of custom fabric settings to
+                  configure the cluster.'
+                items:
+                  description: Describes a section in the fabric settings of the cluster.
+                  properties:
+                    name:
+                      description: 'Name: The section name of the fabric settings.'
+                      type: string
+                    parameters:
+                      description: 'Parameters: The collection of parameters in the
+                        section.'
+                      items:
+                        description: Describes a parameter in fabric settings of the
+                          cluster.
+                        properties:
+                          name:
+                            description: 'Name: The parameter name of fabric setting.'
+                            type: string
+                          value:
+                            description: 'Value: The parameter value of fabric setting.'
+                            type: string
+                        required:
+                        - name
+                        - value
+                        type: object
+                      type: array
+                  required:
+                  - name
+                  - parameters
+                  type: object
+                type: array
+              httpGatewayConnectionPort:
+                description: 'HttpGatewayConnectionPort: The port used for HTTP connections
+                  to the cluster.'
+                type: integer
+              httpGatewayTokenAuthConnectionPort:
+                description: |-
+                  HttpGatewayTokenAuthConnectionPort: The port used for token-auth based HTTPS connections to the cluster. Cannot be set
+                  to the same port as HttpGatewayEndpoint.
+                type: integer
+              ipTags:
+                description: 'IpTags: The list of IP tags associated with the default
+                  public IP address of the cluster.'
+                items:
+                  description: The IP tag associated with the public IP address.
+                  properties:
+                    ipTagType:
+                      description: 'IpTagType: IP tag type. Example: FirstPartyUsage.'
+                      type: string
+                    tag:
+                      description: 'Tag: IP tag associated with the public IP. Example:
+                        SQL, Storage etc.'
+                      type: string
+                  required:
+                  - ipTagType
+                  - tag
+                  type: object
+                type: array
+              loadBalancingRules:
+                description: 'LoadBalancingRules: Load balancing rules that are applied
+                  to the public load balancer of the cluster.'
+                items:
+                  description: Describes a load balancing rule.
+                  properties:
+                    backendPort:
+                      description: 'BackendPort: The port used for internal connections
+                        on the endpoint. Acceptable values are between 1 and 65535.'
+                      maximum: 65534
+                      minimum: 1
+                      type: integer
+                    frontendPort:
+                      description: |-
+                        FrontendPort: The port for the external endpoint. Port numbers for each rule must be unique within the Load Balancer.
+                        Acceptable values are between 1 and 65534.
+                      maximum: 65534
+                      minimum: 1
+                      type: integer
+                    loadDistribution:
+                      description: 'LoadDistribution: The load distribution policy
+                        for this rule.'
+                      type: string
+                    probePort:
+                      description: 'ProbePort: The prob port used by the load balancing
+                        rule. Acceptable values are between 1 and 65535.'
+                      maximum: 65534
+                      minimum: 1
+                      type: integer
+                    probeProtocol:
+                      description: 'ProbeProtocol: the reference to the load balancer
+                        probe used by the load balancing rule.'
+                      enum:
+                      - http
+                      - https
+                      - tcp
+                      type: string
+                    probeRequestPath:
+                      description: 'ProbeRequestPath: The probe request path. Only
+                        supported for HTTP/HTTPS probes.'
+                      type: string
+                    protocol:
+                      description: 'Protocol: The reference to the transport protocol
+                        used by the load balancing rule.'
+                      enum:
+                      - tcp
+                      - udp
+                      type: string
+                  required:
+                  - backendPort
+                  - frontendPort
+                  - probeProtocol
+                  - protocol
+                  type: object
+                type: array
+              location:
+                description: 'Location: The geo-location where the resource lives'
+                type: string
+              networkSecurityRules:
+                description: 'NetworkSecurityRules: Custom Network Security Rules
+                  that are applied to the Virtual Network of the cluster.'
+                items:
+                  description: Describes a network security rule.
+                  properties:
+                    access:
+                      description: 'Access: The network traffic is allowed or denied.'
+                      enum:
+                      - allow
+                      - deny
+                      type: string
+                    description:
+                      description: 'Description: Network security rule description.'
+                      type: string
+                    destinationAddressPrefix:
+                      description: |-
+                        DestinationAddressPrefix: The destination address prefix. CIDR or destination IP range. Asterisk '*' can also be used to
+                        match all source IPs. Default tags such as 'VirtualNetwork', 'AzureLoadBalancer' and 'Internet' can also be used.
+                      type: string
+                    destinationAddressPrefixes:
+                      description: 'DestinationAddressPrefixes: The destination address
+                        prefixes. CIDR or destination IP ranges.'
+                      items:
+                        type: string
+                      type: array
+                    destinationPortRange:
+                      description: |-
+                        DestinationPortRange: he destination port or range. Integer or range between 0 and 65535. Asterisk '*' can also be used
+                        to match all ports.
+                      type: string
+                    destinationPortRanges:
+                      description: 'DestinationPortRanges: The destination port ranges.'
+                      items:
+                        type: string
+                      type: array
+                    direction:
+                      description: 'Direction: Network security rule direction.'
+                      enum:
+                      - inbound
+                      - outbound
+                      type: string
+                    name:
+                      description: 'Name: Network security rule name.'
+                      type: string
+                    priority:
+                      description: |-
+                        Priority: The priority of the rule. The value can be in the range 1000 to 3000. Values outside this range are reserved
+                        for Service Fabric ManagerCluster Resource Provider. The priority number must be unique for each rule in the collection.
+                        The lower the priority number, the higher the priority of the rule.
+                      maximum: 3000
+                      minimum: 1000
+                      type: integer
+                    protocol:
+                      description: 'Protocol: Network protocol this rule applies to.'
+                      enum:
+                      - ah
+                      - esp
+                      - http
+                      - https
+                      - icmp
+                      - tcp
+                      - udp
+                      type: string
+                    sourceAddressPrefix:
+                      description: |-
+                        SourceAddressPrefix: The CIDR or source IP range. Asterisk '*' can also be used to match all source IPs. Default tags
+                        such as 'VirtualNetwork', 'AzureLoadBalancer' and 'Internet' can also be used. If this is an ingress rule, specifies
+                        where network traffic originates from.
+                      type: string
+                    sourceAddressPrefixes:
+                      description: 'SourceAddressPrefixes: The CIDR or source IP ranges.'
+                      items:
+                        type: string
+                      type: array
+                    sourcePortRange:
+                      description: |-
+                        SourcePortRange: The source port or range. Integer or range between 0 and 65535. Asterisk '*' can also be used to match
+                        all ports.
+                      type: string
+                    sourcePortRanges:
+                      description: 'SourcePortRanges: The source port ranges.'
+                      items:
+                        type: string
+                      type: array
+                  required:
+                  - access
+                  - direction
+                  - name
+                  - priority
+                  - protocol
+                  type: object
+                type: array
+              operatorSpec:
+                description: |-
+                  OperatorSpec: The specification for configuring operator behavior. This field is interpreted by the operator and not
+                  passed directly to Azure
+                properties:
+                  configMapExpressions:
+                    description: 'ConfigMapExpressions: configures where to place
+                      operator written dynamic ConfigMaps (created with CEL expressions).'
+                    items:
+                      description: |-
+                        DestinationExpression is a CEL expression and a destination to store the result in. The destination may
+                        be a secret or a configmap. The value of the expression is stored at the specified location in
+                        the destination.
+                      properties:
+                        annotations:
+                          additionalProperties:
+                            type: string
+                          description: Annotations is an optional set of annotations
+                            to apply to the destination resource.
+                          type: object
+                        key:
+                          description: |-
+                            Key is the key in the ConfigMap or Secret being written to. If the CEL expression in Value returns a string
+                            this is required to identify what key to write to. If the CEL expression in Value returns a map[string]string
+                            Key must not be set, instead the keys written will be determined dynamically based on the keys of the resulting
+                            map[string]string.
+                          type: string
+                        labels:
+                          additionalProperties:
+                            type: string
+                          description: Labels is an optional set of labels to apply
+                            to the destination resource.
+                          type: object
+                        name:
+                          description: |-
+                            Name is the name of the Kubernetes configmap or secret to write to.
+                            The configmap or secret will be created in the same namespace as the resource.
+                          type: string
+                        value:
+                          description: |-
+                            Value is a CEL expression. The CEL expression may return a string or a map[string]string. For more information
+                            on CEL in ASO see https://azure.github.io/azure-service-operator/guide/expressions/
+                          type: string
+                      required:
+                      - name
+                      - value
+                      type: object
+                    type: array
+                  secretExpressions:
+                    description: 'SecretExpressions: configures where to place operator
+                      written dynamic secrets (created with CEL expressions).'
+                    items:
+                      description: |-
+                        DestinationExpression is a CEL expression and a destination to store the result in. The destination may
+                        be a secret or a configmap. The value of the expression is stored at the specified location in
+                        the destination.
+                      properties:
+                        annotations:
+                          additionalProperties:
+                            type: string
+                          description: Annotations is an optional set of annotations
+                            to apply to the destination resource.
+                          type: object
+                        key:
+                          description: |-
+                            Key is the key in the ConfigMap or Secret being written to. If the CEL expression in Value returns a string
+                            this is required to identify what key to write to. If the CEL expression in Value returns a map[string]string
+                            Key must not be set, instead the keys written will be determined dynamically based on the keys of the resulting
+                            map[string]string.
+                          type: string
+                        labels:
+                          additionalProperties:
+                            type: string
+                          description: Labels is an optional set of labels to apply
+                            to the destination resource.
+                          type: object
+                        name:
+                          description: |-
+                            Name is the name of the Kubernetes configmap or secret to write to.
+                            The configmap or secret will be created in the same namespace as the resource.
+                          type: string
+                        value:
+                          description: |-
+                            Value is a CEL expression. The CEL expression may return a string or a map[string]string. For more information
+                            on CEL in ASO see https://azure.github.io/azure-service-operator/guide/expressions/
+                          type: string
+                      required:
+                      - name
+                      - value
+                      type: object
+                    type: array
+                type: object
+              owner:
+                description: |-
+                  Owner: The owner of the resource. The owner controls where the resource goes when it is deployed. The owner also
+                  controls the resources lifecycle. When the owner is deleted the resource will also be deleted. Owner is expected to be a
+                  reference to a resources.azure.com/ResourceGroup resource
+                properties:
+                  armId:
+                    pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                    type: string
+                  name:
+                    description: This is the name of the Kubernetes resource to reference.
+                    type: string
+                type: object
+                x-kubernetes-validations:
+                - message: set exactly one of name and armId
+                  rule: has(self.name) != has(self.armId)
+              publicIPPrefixReference:
+                description: |-
+                  PublicIPPrefixReference: Specify the resource id of a public IPv4 prefix that the load balancer will allocate a public
+                  IPv4 address from. This setting cannot be changed once the cluster is created.
+                properties:
+                  armId:
+                    description: |-
+                      ARMID is a string of the form /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}.
+                      The /resourcegroups/{resourceGroupName} bit is optional as some resources are scoped at the subscription level
+                      ARMID is mutually exclusive with Group, Kind, Namespace and Name.
+                    pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                    type: string
+                  group:
+                    description: Group is the Kubernetes group of the resource.
+                    type: string
+                  kind:
+                    description: Kind is the Kubernetes kind of the resource.
+                    type: string
+                  name:
+                    description: Name is the Kubernetes name of the resource.
+                    type: string
+                type: object
+              publicIPv6PrefixReference:
+                description: |-
+                  PublicIPv6PrefixReference: Specify the resource id of a public IPv6 prefix that the load balancer will allocate a public
+                  IPv6 address from. This setting cannot be changed once the cluster is created.
+                properties:
+                  armId:
+                    description: |-
+                      ARMID is a string of the form /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}.
+                      The /resourcegroups/{resourceGroupName} bit is optional as some resources are scoped at the subscription level
+                      ARMID is mutually exclusive with Group, Kind, Namespace and Name.
+                    pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                    type: string
+                  group:
+                    description: Group is the Kubernetes group of the resource.
+                    type: string
+                  kind:
+                    description: Kind is the Kubernetes kind of the resource.
+                    type: string
+                  name:
+                    description: Name is the Kubernetes name of the resource.
+                    type: string
+                type: object
+              serviceEndpoints:
+                description: 'ServiceEndpoints: Service endpoints for subnets in the
+                  cluster.'
+                items:
+                  description: The service endpoint properties.
+                  properties:
+                    locations:
+                      description: 'Locations: A list of locations.'
+                      items:
+                        type: string
+                      type: array
+                    networkIdentifierReference:
+                      description: 'NetworkIdentifierReference: Specifies the resource
+                        id of the service endpoint to be used in the cluster.'
+                      properties:
+                        armId:
+                          description: |-
+                            ARMID is a string of the form /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}.
+                            The /resourcegroups/{resourceGroupName} bit is optional as some resources are scoped at the subscription level
+                            ARMID is mutually exclusive with Group, Kind, Namespace and Name.
+                          pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                          type: string
+                        group:
+                          description: Group is the Kubernetes group of the resource.
+                          type: string
+                        kind:
+                          description: Kind is the Kubernetes kind of the resource.
+                          type: string
+                        name:
+                          description: Name is the Kubernetes name of the resource.
+                          type: string
+                      type: object
+                    service:
+                      description: 'Service: The type of the endpoint service.'
+                      type: string
+                  required:
+                  - service
+                  type: object
+                type: array
+              skipManagedNsgAssignment:
+                description: |-
+                  SkipManagedNsgAssignment: Determines whether to skip the assignment of the managed network security group (SF-NSG) to
+                  the cluster subnet when using a bring-your-own virtual network (BYOVNET) configuration. The default value is false.
+                type: boolean
+              sku:
+                description: 'Sku: The sku of the managed cluster'
+                properties:
+                  name:
+                    description: 'Name: Sku Name.'
+                    enum:
+                    - Basic
+                    - Standard
+                    type: string
+                required:
+                - name
+                type: object
+              subnetReference:
+                description: |-
+                  SubnetReference: If specified, the node types for the cluster are created in this subnet instead of the default VNet.
+                  The networkSecurityRules specified for the cluster are also applied to this subnet. This setting cannot be changed once
+                  the cluster is created.
+                properties:
+                  armId:
+                    description: |-
+                      ARMID is a string of the form /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}.
+                      The /resourcegroups/{resourceGroupName} bit is optional as some resources are scoped at the subscription level
+                      ARMID is mutually exclusive with Group, Kind, Namespace and Name.
+                    pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                    type: string
+                  group:
+                    description: Group is the Kubernetes group of the resource.
+                    type: string
+                  kind:
+                    description: Kind is the Kubernetes kind of the resource.
+                    type: string
+                  name:
+                    description: Name is the Kubernetes name of the resource.
+                    type: string
+                type: object
+              tags:
+                additionalProperties:
+                  type: string
+                description: 'Tags: Resource tags.'
+                type: object
+              upgradeDescription:
+                description: 'UpgradeDescription: The policy to use when upgrading
+                  the cluster.'
+                properties:
+                  deltaHealthPolicy:
+                    description: |-
+                      DeltaHealthPolicy: The cluster delta health policy defines a health policy used to evaluate the health of the cluster
+                      during a cluster upgrade.
+                    properties:
+                      maxPercentDeltaUnhealthyApplications:
+                        description: |-
+                          MaxPercentDeltaUnhealthyApplications: The maximum allowed percentage of applications health degradation allowed during
+                          cluster upgrades.
+                          The delta is measured between the state of the applications at the beginning of upgrade and the state of the
+                          applications at the time of the health evaluation.
+                          The check is performed after every upgrade domain upgrade completion to make sure the global state of the cluster is
+                          within tolerated limits. System services are not included in this.
+                          NOTE: This value will overwrite the value specified in
+                          properties.UpgradeDescription.HealthPolicy.MaxPercentUnhealthyApplications
+                        maximum: 100
+                        minimum: 0
+                        type: integer
+                      maxPercentDeltaUnhealthyNodes:
+                        description: |-
+                          MaxPercentDeltaUnhealthyNodes: The maximum allowed percentage of nodes health degradation allowed during cluster
+                          upgrades.
+                          The delta is measured between the state of the nodes at the beginning of upgrade and the state of the nodes at the time
+                          of the health evaluation.
+                          The check is performed after every upgrade domain upgrade completion to make sure the global state of the cluster is
+                          within tolerated limits.
+                        maximum: 100
+                        minimum: 0
+                        type: integer
+                      maxPercentUpgradeDomainDeltaUnhealthyNodes:
+                        description: |-
+                          MaxPercentUpgradeDomainDeltaUnhealthyNodes: The maximum allowed percentage of upgrade domain nodes health degradation
+                          allowed during cluster upgrades.
+                          The delta is measured between the state of the upgrade domain nodes at the beginning of upgrade and the state of the
+                          upgrade domain nodes at the time of the health evaluation.
+                          The check is performed after every upgrade domain upgrade completion for all completed upgrade domains to make sure the
+                          state of the upgrade domains is within tolerated limits.
+                        maximum: 100
+                        minimum: 0
+                        type: integer
+                    required:
+                    - maxPercentDeltaUnhealthyNodes
+                    type: object
+                  forceRestart:
+                    description: |-
+                      ForceRestart: If true, then processes are forcefully restarted during upgrade even when the code version has not changed
+                      (the upgrade only changes configuration or data).
+                    type: boolean
+                  healthPolicy:
+                    description: |-
+                      HealthPolicy: The cluster health policy defines a health policy used to evaluate the health of the cluster during a
+                      cluster upgrade.
+                    properties:
+                      maxPercentUnhealthyApplications:
+                        description: |-
+                          MaxPercentUnhealthyApplications: The maximum allowed percentage of unhealthy applications before reporting an error. For
+                          example, to allow 10% of applications to be unhealthy, this value would be 10.
+                          The percentage represents the maximum tolerated percentage of applications that can be unhealthy before the cluster is
+                          considered in error.
+                          If the percentage is respected but there is at least one unhealthy application, the health is evaluated as Warning.
+                          This is calculated by dividing the number of unhealthy applications over the total number of application instances in
+                          the cluster, excluding applications of application types that are included in the ApplicationTypeHealthPolicyMap.
+                          The computation rounds up to tolerate one failure on small numbers of applications. Default percentage is zero.
+                        maximum: 100
+                        minimum: 0
+                        type: integer
+                      maxPercentUnhealthyNodes:
+                        description: |-
+                          MaxPercentUnhealthyNodes: The maximum allowed percentage of unhealthy nodes before reporting an error. For example, to
+                          allow 10% of nodes to be unhealthy, this value would be 10.
+                          The percentage represents the maximum tolerated percentage of nodes that can be unhealthy before the cluster is
+                          considered in error.
+                          If the percentage is respected but there is at least one unhealthy node, the health is evaluated as Warning.
+                          The percentage is calculated by dividing the number of unhealthy nodes over the total number of nodes in the cluster.
+                          The computation rounds up to tolerate one failure on small numbers of nodes. Default percentage is zero.
+                          In large clusters, some nodes will always be down or out for repairs, so this percentage should be configured to
+                          tolerate that.
+                        maximum: 100
+                        minimum: 0
+                        type: integer
+                    required:
+                    - maxPercentUnhealthyApplications
+                    - maxPercentUnhealthyNodes
+                    type: object
+                  monitoringPolicy:
+                    description: 'MonitoringPolicy: The cluster monitoring policy
+                      describes the parameters for monitoring an upgrade in Monitored
+                      mode.'
+                    properties:
+                      healthCheckRetryTimeout:
+                        description: |-
+                          HealthCheckRetryTimeout: The amount of time to retry health evaluation when the application or cluster is unhealthy
+                          before the upgrade rolls back. The timeout can be in either hh:mm:ss or in d.hh:mm:ss.ms format.
+                        type: string
+                      healthCheckStableDuration:
+                        description: |-
+                          HealthCheckStableDuration: The amount of time that the application or cluster must remain healthy before the upgrade
+                          proceeds to the next upgrade domain. The duration can be in either hh:mm:ss or in d.hh:mm:ss.ms format.
+                        type: string
+                      healthCheckWaitDuration:
+                        description: |-
+                          HealthCheckWaitDuration: The length of time to wait after completing an upgrade domain before performing health checks.
+                          The duration can be in either hh:mm:ss or in d.hh:mm:ss.ms format.
+                        type: string
+                      upgradeDomainTimeout:
+                        description: |-
+                          UpgradeDomainTimeout: The amount of time each upgrade domain has to complete before the upgrade rolls back. The timeout
+                          can be in either hh:mm:ss or in d.hh:mm:ss.ms format.
+                        type: string
+                      upgradeTimeout:
+                        description: |-
+                          UpgradeTimeout: The amount of time the overall upgrade has to complete before the upgrade rolls back. The timeout can be
+                          in either hh:mm:ss or in d.hh:mm:ss.ms format.
+                        type: string
+                    required:
+                    - healthCheckRetryTimeout
+                    - healthCheckStableDuration
+                    - healthCheckWaitDuration
+                    - upgradeDomainTimeout
+                    - upgradeTimeout
+                    type: object
+                  upgradeReplicaSetCheckTimeout:
+                    description: |-
+                      UpgradeReplicaSetCheckTimeout: The maximum amount of time to block processing of an upgrade domain and prevent loss of
+                      availability when there are unexpected issues.
+                      When this timeout expires, processing of the upgrade domain will proceed regardless of availability loss issues.
+                      The timeout is reset at the start of each upgrade domain. The timeout can be in either hh:mm:ss or in d.hh:mm:ss.ms
+                      format.
+                      This value must be between 00:00:00 and 49710.06:28:15 (unsigned 32 bit integer for seconds)
+                    type: string
+                type: object
+              useCustomVnet:
+                description: |-
+                  UseCustomVnet: For new clusters, this parameter indicates that it uses Bring your own VNet, but the subnet is specified
+                  at node type level; and for such clusters, the subnetId property is required for node types.
+                type: boolean
+              zonalResiliency:
+                description: 'ZonalResiliency: Indicates if the cluster has zone resiliency.'
+                type: boolean
+              zonalUpdateMode:
+                description: 'ZonalUpdateMode: Indicates the update mode for Cross
+                  Az clusters.'
+                enum:
+                - Fast
+                - Standard
+                type: string
+            required:
+            - adminUserName
+            - dnsName
+            - location
+            - owner
+            - sku
+            type: object
+          status:
+            description: The managed cluster resource
+            properties:
+              VMImage:
+                description: |-
+                  VMImage: The VM image the node types are configured with. This property controls the Service Fabric component packages
+                  to be used for the cluster. Allowed values are: 'Windows'. The default value is 'Windows'.
+                type: string
+              addonFeatures:
+                description: 'AddonFeatures: List of add-on features to enable on
+                  the cluster.'
+                items:
+                  description: Available cluster add-on features
+                  type: string
+                type: array
+              adminUserName:
+                description: 'AdminUserName: VM admin user name.'
+                type: string
+              allocatedOutboundPorts:
+                description: |-
+                  AllocatedOutboundPorts: The number of outbound ports allocated for SNAT for each node in the backend pool of the default
+                  load balancer. The default value is 0 which provides dynamic port allocation based on pool size.
+                type: integer
+              allowRdpAccess:
+                description: |-
+                  AllowRdpAccess: Setting this to true enables RDP access to the VM. The default NSG rule opens RDP port to Internet which
+                  can be overridden with custom Network Security Rules. The default value for this setting is false.
+                type: boolean
+              applicationTypeVersionsCleanupPolicy:
+                description: 'ApplicationTypeVersionsCleanupPolicy: The policy used
+                  to clean up unused versions.'
+                properties:
+                  maxUnusedVersionsToKeep:
+                    description: 'MaxUnusedVersionsToKeep: Number of unused versions
+                      per application type to keep.'
+                    type: integer
+                type: object
+              autoGeneratedDomainNameLabelScope:
+                description: |-
+                  AutoGeneratedDomainNameLabelScope: This property is the entry point to using a public CA cert for your cluster cert. It
+                  specifies the level of reuse allowed for the custom FQDN created, matching the subject of the public CA cert.
+                type: string
+              auxiliarySubnets:
+                description: 'AuxiliarySubnets: Auxiliary subnets for the cluster.'
+                items:
+                  description: Describes a Subnet.
+                  properties:
+                    enableIpv6:
+                      description: 'EnableIpv6: Indicates wether to enable Ipv6 or
+                        not. If not provided, it will take the same configuration
+                        as the cluster.'
+                      type: boolean
+                    name:
+                      description: 'Name: Subnet name.'
+                      type: string
+                    networkSecurityGroupId:
+                      description: 'NetworkSecurityGroupId: Full resource id for the
+                        network security group.'
+                      type: string
+                    privateEndpointNetworkPolicies:
+                      description: 'PrivateEndpointNetworkPolicies: Enable or Disable
+                        apply network policies on private end point in the subnet.'
+                      type: string
+                    privateLinkServiceNetworkPolicies:
+                      description: 'PrivateLinkServiceNetworkPolicies: Enable or Disable
+                        apply network policies on private link service in the subnet.'
+                      type: string
+                  type: object
+                type: array
+              azureActiveDirectory:
+                description: 'AzureActiveDirectory: The AAD authentication settings
+                  of the cluster.'
+                properties:
+                  clientApplication:
+                    description: 'ClientApplication: Azure active directory client
+                      application id.'
+                    type: string
+                  clusterApplication:
+                    description: 'ClusterApplication: Azure active directory cluster
+                      application id.'
+                    type: string
+                  tenantId:
+                    description: 'TenantId: Azure active directory tenant id.'
+                    type: string
+                type: object
+              clientConnectionPort:
+                description: 'ClientConnectionPort: The port used for client connections
+                  to the cluster.'
+                type: integer
+              clients:
+                description: 'Clients: Client certificates that are allowed to manage
+                  the cluster.'
+                items:
+                  description: Client certificate definition.
+                  properties:
+                    commonName:
+                      description: 'CommonName: Certificate common name.'
+                      type: string
+                    isAdmin:
+                      description: |-
+                        IsAdmin: Indicates if the client certificate has admin access to the cluster. Non admin clients can perform only read
+                        only operations on the cluster.
+                      type: boolean
+                    issuerThumbprint:
+                      description: 'IssuerThumbprint: Issuer thumbprint for the certificate.
+                        Only used together with CommonName.'
+                      type: string
+                    thumbprint:
+                      description: 'Thumbprint: Certificate thumbprint.'
+                      type: string
+                  type: object
+                type: array
+              clusterCertificateThumbprints:
+                description: 'ClusterCertificateThumbprints: List of thumbprints of
+                  the cluster certificates.'
+                items:
+                  type: string
+                type: array
+              clusterCodeVersion:
+                description: |-
+                  ClusterCodeVersion: The Service Fabric runtime version of the cluster. This property is required when clusterUpgradeMode
+                  is set to 'Manual'. To get list of available Service Fabric versions for new clusters use [ClusterVersion
+                  API](./ClusterVersion.md). To get the list of available version for existing clusters use availableClusterVersions.
+                type: string
+              clusterId:
+                description: 'ClusterId: A service generated unique identifier for
+                  the cluster resource.'
+                type: string
+              clusterState:
+                description: 'ClusterState: The current state of the cluster.'
+                type: string
+              clusterUpgradeCadence:
+                description: |-
+                  ClusterUpgradeCadence: Indicates when new cluster runtime version upgrades will be applied after they are released. By
+                  default is Wave0. Only applies when clusterUpgradeMode is set to 'Automatic'.
+                type: string
+              clusterUpgradeMode:
+                description: 'ClusterUpgradeMode: The upgrade mode of the cluster
+                  when new Service Fabric runtime version is available.'
+                type: string
+              conditions:
+                description: 'Conditions: The observed state of the resource'
+                items:
+                  description: Condition defines an extension to status (an observation)
+                    of a resource
+                  properties:
+                    lastTransitionTime:
+                      description: LastTransitionTime is the last time the condition
+                        transitioned from one status to another.
+                      format: date-time
+                      type: string
+                    message:
+                      description: Message is a human readable message indicating
+                        details about the transition. This field may be empty.
+                      type: string
+                    observedGeneration:
+                      description: |-
+                        ObservedGeneration is the .metadata.generation that the condition was set based upon. For instance, if
+                        .metadata.generation is currently 12, but the .status.condition[x].observedGeneration is 9, the condition is out of date
+                        with respect to the current state of the instance.
+                      format: int64
+                      type: integer
+                    reason:
+                      description: |-
+                        Reason for the condition's last transition.
+                        Reasons are upper CamelCase (PascalCase) with no spaces. A reason is always provided, this field will not be empty.
+                      type: string
+                    severity:
+                      description: |-
+                        Severity with which to treat failures of this type of condition.
+                        For conditions which have positive polarity (Status == True is their normal/healthy state), this will be omitted when Status == True
+                        For conditions which have negative polarity (Status == False is their normal/healthy state), this will be omitted when Status == False.
+                        This is omitted in all cases when Status == Unknown
+                      type: string
+                    status:
+                      description: Status of the condition, one of True, False, or
+                        Unknown.
+                      type: string
+                    type:
+                      description: Type of condition.
+                      type: string
+                  required:
+                  - lastTransitionTime
+                  - reason
+                  - status
+                  - type
+                  type: object
+                type: array
+              ddosProtectionPlanId:
+                description: |-
+                  DdosProtectionPlanId: Specify the resource id of a DDoS network protection plan that will be associated with the virtual
+                  network of the cluster.
+                type: string
+              dnsName:
+                description: 'DnsName: The cluster dns name.'
+                type: string
+              enableAutoOSUpgrade:
+                description: |-
+                  EnableAutoOSUpgrade: Enables automatic OS upgrade for node types created using OS images with version 'latest'. The
+                  default value for this setting is false.
+                type: boolean
+              enableHttpGatewayExclusiveAuthMode:
+                description: |-
+                  EnableHttpGatewayExclusiveAuthMode: If true, token-based authentication is not allowed on the HttpGatewayEndpoint. This
+                  is required to support TLS versions 1.3 and above. If token-based authentication is used,
+                  HttpGatewayTokenAuthConnectionPort must be defined.
+                type: boolean
+              enableIpv6:
+                description: |-
+                  EnableIpv6: Setting this to true creates IPv6 address space for the default VNet used by the cluster. This setting
+                  cannot be changed once the cluster is created. The default value for this setting is false.
+                type: boolean
+              enableOutboundOnlyNodeTypes:
+                description: |-
+                  EnableOutboundOnlyNodeTypes: Enable the creation of node types with only outbound traffic enabled. If set, a separate
+                  load balancer backend pool will be created for node types with inbound traffic enabled. Can only be set at the time of
+                  cluster creation.
+                type: boolean
+              enableServicePublicIP:
+                description: |-
+                  EnableServicePublicIP: Setting this to true will link the IPv4 address as the ServicePublicIP of the IPv6 address. It
+                  can only be set to True if IPv6 is enabled on the cluster.
+                type: boolean
+              etag:
+                description: |-
+                  Etag: If eTag is provided in the response body, it may also be provided as a header per the normal etag convention.
+                  Entity tags are used for comparing two or more entities from the same requested resource. HTTP/1.1 uses entity tags in
+                  the etag (section 14.19), If-Match (section 14.24), If-None-Match (section 14.26), and If-Range (section 14.27) header
+                  fields.",
+                type: string
+              fabricSettings:
+                description: 'FabricSettings: The list of custom fabric settings to
+                  configure the cluster.'
+                items:
+                  description: Describes a section in the fabric settings of the cluster.
+                  properties:
+                    name:
+                      description: 'Name: The section name of the fabric settings.'
+                      type: string
+                    parameters:
+                      description: 'Parameters: The collection of parameters in the
+                        section.'
+                      items:
+                        description: Describes a parameter in fabric settings of the
+                          cluster.
+                        properties:
+                          name:
+                            description: 'Name: The parameter name of fabric setting.'
+                            type: string
+                          value:
+                            description: 'Value: The parameter value of fabric setting.'
+                            type: string
+                        type: object
+                      type: array
+                  type: object
+                type: array
+              fqdn:
+                description: 'Fqdn: The fully qualified domain name associated with
+                  the public load balancer of the cluster.'
+                type: string
+              httpGatewayConnectionPort:
+                description: 'HttpGatewayConnectionPort: The port used for HTTP connections
+                  to the cluster.'
+                type: integer
+              httpGatewayTokenAuthConnectionPort:
+                description: |-
+                  HttpGatewayTokenAuthConnectionPort: The port used for token-auth based HTTPS connections to the cluster. Cannot be set
+                  to the same port as HttpGatewayEndpoint.
+                type: integer
+              id:
+                description: |-
+                  Id: Fully qualified resource ID for the resource. Ex -
+                  /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}
+                type: string
+              ipTags:
+                description: 'IpTags: The list of IP tags associated with the default
+                  public IP address of the cluster.'
+                items:
+                  description: The IP tag associated with the public IP address.
+                  properties:
+                    ipTagType:
+                      description: 'IpTagType: IP tag type. Example: FirstPartyUsage.'
+                      type: string
+                    tag:
+                      description: 'Tag: IP tag associated with the public IP. Example:
+                        SQL, Storage etc.'
+                      type: string
+                  type: object
+                type: array
+              ipv4Address:
+                description: 'Ipv4Address: The IPv4 address associated with the public
+                  load balancer of the cluster.'
+                type: string
+              ipv6Address:
+                description: 'Ipv6Address: IPv6 address for the cluster if IPv6 is
+                  enabled.'
+                type: string
+              loadBalancingRules:
+                description: 'LoadBalancingRules: Load balancing rules that are applied
+                  to the public load balancer of the cluster.'
+                items:
+                  description: Describes a load balancing rule.
+                  properties:
+                    backendPort:
+                      description: 'BackendPort: The port used for internal connections
+                        on the endpoint. Acceptable values are between 1 and 65535.'
+                      type: integer
+                    frontendPort:
+                      description: |-
+                        FrontendPort: The port for the external endpoint. Port numbers for each rule must be unique within the Load Balancer.
+                        Acceptable values are between 1 and 65534.
+                      type: integer
+                    loadDistribution:
+                      description: 'LoadDistribution: The load distribution policy
+                        for this rule.'
+                      type: string
+                    probePort:
+                      description: 'ProbePort: The prob port used by the load balancing
+                        rule. Acceptable values are between 1 and 65535.'
+                      type: integer
+                    probeProtocol:
+                      description: 'ProbeProtocol: the reference to the load balancer
+                        probe used by the load balancing rule.'
+                      type: string
+                    probeRequestPath:
+                      description: 'ProbeRequestPath: The probe request path. Only
+                        supported for HTTP/HTTPS probes.'
+                      type: string
+                    protocol:
+                      description: 'Protocol: The reference to the transport protocol
+                        used by the load balancing rule.'
+                      type: string
+                  type: object
+                type: array
+              location:
+                description: 'Location: The geo-location where the resource lives'
+                type: string
+              name:
+                description: 'Name: The name of the resource'
+                type: string
+              networkSecurityRules:
+                description: 'NetworkSecurityRules: Custom Network Security Rules
+                  that are applied to the Virtual Network of the cluster.'
+                items:
+                  description: Describes a network security rule.
+                  properties:
+                    access:
+                      description: 'Access: The network traffic is allowed or denied.'
+                      type: string
+                    description:
+                      description: 'Description: Network security rule description.'
+                      type: string
+                    destinationAddressPrefix:
+                      description: |-
+                        DestinationAddressPrefix: The destination address prefix. CIDR or destination IP range. Asterisk '*' can also be used to
+                        match all source IPs. Default tags such as 'VirtualNetwork', 'AzureLoadBalancer' and 'Internet' can also be used.
+                      type: string
+                    destinationAddressPrefixes:
+                      description: 'DestinationAddressPrefixes: The destination address
+                        prefixes. CIDR or destination IP ranges.'
+                      items:
+                        type: string
+                      type: array
+                    destinationPortRange:
+                      description: |-
+                        DestinationPortRange: he destination port or range. Integer or range between 0 and 65535. Asterisk '*' can also be used
+                        to match all ports.
+                      type: string
+                    destinationPortRanges:
+                      description: 'DestinationPortRanges: The destination port ranges.'
+                      items:
+                        type: string
+                      type: array
+                    direction:
+                      description: 'Direction: Network security rule direction.'
+                      type: string
+                    name:
+                      description: 'Name: Network security rule name.'
+                      type: string
+                    priority:
+                      description: |-
+                        Priority: The priority of the rule. The value can be in the range 1000 to 3000. Values outside this range are reserved
+                        for Service Fabric ManagerCluster Resource Provider. The priority number must be unique for each rule in the collection.
+                        The lower the priority number, the higher the priority of the rule.
+                      type: integer
+                    protocol:
+                      description: 'Protocol: Network protocol this rule applies to.'
+                      type: string
+                    sourceAddressPrefix:
+                      description: |-
+                        SourceAddressPrefix: The CIDR or source IP range. Asterisk '*' can also be used to match all source IPs. Default tags
+                        such as 'VirtualNetwork', 'AzureLoadBalancer' and 'Internet' can also be used. If this is an ingress rule, specifies
+                        where network traffic originates from.
+                      type: string
+                    sourceAddressPrefixes:
+                      description: 'SourceAddressPrefixes: The CIDR or source IP ranges.'
+                      items:
+                        type: string
+                      type: array
+                    sourcePortRange:
+                      description: |-
+                        SourcePortRange: The source port or range. Integer or range between 0 and 65535. Asterisk '*' can also be used to match
+                        all ports.
+                      type: string
+                    sourcePortRanges:
+                      description: 'SourcePortRanges: The source port ranges.'
+                      items:
+                        type: string
+                      type: array
+                  type: object
+                type: array
+              provisioningState:
+                description: 'ProvisioningState: The provisioning state of the managed
+                  cluster resource.'
+                type: string
+              publicIPPrefixId:
+                description: |-
+                  PublicIPPrefixId: Specify the resource id of a public IPv4 prefix that the load balancer will allocate a public IPv4
+                  address from. This setting cannot be changed once the cluster is created.
+                type: string
+              publicIPv6PrefixId:
+                description: |-
+                  PublicIPv6PrefixId: Specify the resource id of a public IPv6 prefix that the load balancer will allocate a public IPv6
+                  address from. This setting cannot be changed once the cluster is created.
+                type: string
+              serviceEndpoints:
+                description: 'ServiceEndpoints: Service endpoints for subnets in the
+                  cluster.'
+                items:
+                  description: The service endpoint properties.
+                  properties:
+                    locations:
+                      description: 'Locations: A list of locations.'
+                      items:
+                        type: string
+                      type: array
+                    networkIdentifier:
+                      description: 'NetworkIdentifier: Specifies the resource id of
+                        the service endpoint to be used in the cluster.'
+                      type: string
+                    service:
+                      description: 'Service: The type of the endpoint service.'
+                      type: string
+                  type: object
+                type: array
+              skipManagedNsgAssignment:
+                description: |-
+                  SkipManagedNsgAssignment: Determines whether to skip the assignment of the managed network security group (SF-NSG) to
+                  the cluster subnet when using a bring-your-own virtual network (BYOVNET) configuration. The default value is false.
+                type: boolean
+              sku:
+                description: 'Sku: The sku of the managed cluster'
+                properties:
+                  name:
+                    description: 'Name: Sku Name.'
+                    type: string
+                type: object
+              subnetId:
+                description: |-
+                  SubnetId: If specified, the node types for the cluster are created in this subnet instead of the default VNet. The
+                  networkSecurityRules specified for the cluster are also applied to this subnet. This setting cannot be changed once the
+                  cluster is created.
+                type: string
+              systemData:
+                description: 'SystemData: Azure Resource Manager metadata containing
+                  createdBy and modifiedBy information.'
+                properties:
+                  createdAt:
+                    description: 'CreatedAt: The timestamp of resource creation (UTC).'
+                    type: string
+                  createdBy:
+                    description: 'CreatedBy: The identity that created the resource.'
+                    type: string
+                  createdByType:
+                    description: 'CreatedByType: The type of identity that created
+                      the resource.'
+                    type: string
+                  lastModifiedAt:
+                    description: 'LastModifiedAt: The timestamp of resource last modification
+                      (UTC)'
+                    type: string
+                  lastModifiedBy:
+                    description: 'LastModifiedBy: The identity that last modified
+                      the resource.'
+                    type: string
+                  lastModifiedByType:
+                    description: 'LastModifiedByType: The type of identity that last
+                      modified the resource.'
+                    type: string
+                type: object
+              tags:
+                additionalProperties:
+                  type: string
+                description: 'Tags: Resource tags.'
+                type: object
+              type:
+                description: 'Type: The type of the resource. E.g. "Microsoft.Compute/virtualMachines"
+                  or "Microsoft.Storage/storageAccounts"'
+                type: string
+              upgradeDescription:
+                description: 'UpgradeDescription: The policy to use when upgrading
+                  the cluster.'
+                properties:
+                  deltaHealthPolicy:
+                    description: |-
+                      DeltaHealthPolicy: The cluster delta health policy defines a health policy used to evaluate the health of the cluster
+                      during a cluster upgrade.
+                    properties:
+                      maxPercentDeltaUnhealthyApplications:
+                        description: |-
+                          MaxPercentDeltaUnhealthyApplications: The maximum allowed percentage of applications health degradation allowed during
+                          cluster upgrades.
+                          The delta is measured between the state of the applications at the beginning of upgrade and the state of the
+                          applications at the time of the health evaluation.
+                          The check is performed after every upgrade domain upgrade completion to make sure the global state of the cluster is
+                          within tolerated limits. System services are not included in this.
+                          NOTE: This value will overwrite the value specified in
+                          properties.UpgradeDescription.HealthPolicy.MaxPercentUnhealthyApplications
+                        type: integer
+                      maxPercentDeltaUnhealthyNodes:
+                        description: |-
+                          MaxPercentDeltaUnhealthyNodes: The maximum allowed percentage of nodes health degradation allowed during cluster
+                          upgrades.
+                          The delta is measured between the state of the nodes at the beginning of upgrade and the state of the nodes at the time
+                          of the health evaluation.
+                          The check is performed after every upgrade domain upgrade completion to make sure the global state of the cluster is
+                          within tolerated limits.
+                        type: integer
+                      maxPercentUpgradeDomainDeltaUnhealthyNodes:
+                        description: |-
+                          MaxPercentUpgradeDomainDeltaUnhealthyNodes: The maximum allowed percentage of upgrade domain nodes health degradation
+                          allowed during cluster upgrades.
+                          The delta is measured between the state of the upgrade domain nodes at the beginning of upgrade and the state of the
+                          upgrade domain nodes at the time of the health evaluation.
+                          The check is performed after every upgrade domain upgrade completion for all completed upgrade domains to make sure the
+                          state of the upgrade domains is within tolerated limits.
+                        type: integer
+                    type: object
+                  forceRestart:
+                    description: |-
+                      ForceRestart: If true, then processes are forcefully restarted during upgrade even when the code version has not changed
+                      (the upgrade only changes configuration or data).
+                    type: boolean
+                  healthPolicy:
+                    description: |-
+                      HealthPolicy: The cluster health policy defines a health policy used to evaluate the health of the cluster during a
+                      cluster upgrade.
+                    properties:
+                      maxPercentUnhealthyApplications:
+                        description: |-
+                          MaxPercentUnhealthyApplications: The maximum allowed percentage of unhealthy applications before reporting an error. For
+                          example, to allow 10% of applications to be unhealthy, this value would be 10.
+                          The percentage represents the maximum tolerated percentage of applications that can be unhealthy before the cluster is
+                          considered in error.
+                          If the percentage is respected but there is at least one unhealthy application, the health is evaluated as Warning.
+                          This is calculated by dividing the number of unhealthy applications over the total number of application instances in
+                          the cluster, excluding applications of application types that are included in the ApplicationTypeHealthPolicyMap.
+                          The computation rounds up to tolerate one failure on small numbers of applications. Default percentage is zero.
+                        type: integer
+                      maxPercentUnhealthyNodes:
+                        description: |-
+                          MaxPercentUnhealthyNodes: The maximum allowed percentage of unhealthy nodes before reporting an error. For example, to
+                          allow 10% of nodes to be unhealthy, this value would be 10.
+                          The percentage represents the maximum tolerated percentage of nodes that can be unhealthy before the cluster is
+                          considered in error.
+                          If the percentage is respected but there is at least one unhealthy node, the health is evaluated as Warning.
+                          The percentage is calculated by dividing the number of unhealthy nodes over the total number of nodes in the cluster.
+                          The computation rounds up to tolerate one failure on small numbers of nodes. Default percentage is zero.
+                          In large clusters, some nodes will always be down or out for repairs, so this percentage should be configured to
+                          tolerate that.
+                        type: integer
+                    type: object
+                  monitoringPolicy:
+                    description: 'MonitoringPolicy: The cluster monitoring policy
+                      describes the parameters for monitoring an upgrade in Monitored
+                      mode.'
+                    properties:
+                      healthCheckRetryTimeout:
+                        description: |-
+                          HealthCheckRetryTimeout: The amount of time to retry health evaluation when the application or cluster is unhealthy
+                          before the upgrade rolls back. The timeout can be in either hh:mm:ss or in d.hh:mm:ss.ms format.
+                        type: string
+                      healthCheckStableDuration:
+                        description: |-
+                          HealthCheckStableDuration: The amount of time that the application or cluster must remain healthy before the upgrade
+                          proceeds to the next upgrade domain. The duration can be in either hh:mm:ss or in d.hh:mm:ss.ms format.
+                        type: string
+                      healthCheckWaitDuration:
+                        description: |-
+                          HealthCheckWaitDuration: The length of time to wait after completing an upgrade domain before performing health checks.
+                          The duration can be in either hh:mm:ss or in d.hh:mm:ss.ms format.
+                        type: string
+                      upgradeDomainTimeout:
+                        description: |-
+                          UpgradeDomainTimeout: The amount of time each upgrade domain has to complete before the upgrade rolls back. The timeout
+                          can be in either hh:mm:ss or in d.hh:mm:ss.ms format.
+                        type: string
+                      upgradeTimeout:
+                        description: |-
+                          UpgradeTimeout: The amount of time the overall upgrade has to complete before the upgrade rolls back. The timeout can be
+                          in either hh:mm:ss or in d.hh:mm:ss.ms format.
+                        type: string
+                    type: object
+                  upgradeReplicaSetCheckTimeout:
+                    description: |-
+                      UpgradeReplicaSetCheckTimeout: The maximum amount of time to block processing of an upgrade domain and prevent loss of
+                      availability when there are unexpected issues.
+                      When this timeout expires, processing of the upgrade domain will proceed regardless of availability loss issues.
+                      The timeout is reset at the start of each upgrade domain. The timeout can be in either hh:mm:ss or in d.hh:mm:ss.ms
+                      format.
+                      This value must be between 00:00:00 and 49710.06:28:15 (unsigned 32 bit integer for seconds)
+                    type: string
+                type: object
+              useCustomVnet:
+                description: |-
+                  UseCustomVnet: For new clusters, this parameter indicates that it uses Bring your own VNet, but the subnet is specified
+                  at node type level; and for such clusters, the subnetId property is required for node types.
+                type: boolean
+              zonalResiliency:
+                description: 'ZonalResiliency: Indicates if the cluster has zone resiliency.'
+                type: boolean
+              zonalUpdateMode:
+                description: 'ZonalUpdateMode: Indicates the update mode for Cross
+                  Az clusters.'
+                type: string
+            type: object
+        type: object
+        x-kubernetes-validations:
+        - fieldPath: .spec.owner
+          message: spec.owner cannot be changed or removed; delete the object and
+            create it again
+          reason: FieldValueForbidden
+          rule: '!has(oldSelf.spec) || !has(oldSelf.spec.owner) || (has(self.spec)
+            && has(self.spec.owner) && self.spec.owner == oldSelf.spec.owner)'
+        - fieldPath: .spec.azureName
+          message: spec.azureName cannot be changed or removed once set; delete the
+            object and create it again
+          reason: FieldValueForbidden
+          rule: '!has(oldSelf.spec) || !has(oldSelf.spec.azureName) || size(oldSelf.spec.azureName)
+            == 0 || (has(self.spec) && has(self.spec.azureName) && self.spec.azureName
+            == oldSelf.spec.azureName)'
+    served: true
+    storage: true
+    subresources:
+      status: {}
