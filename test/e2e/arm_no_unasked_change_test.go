@@ -169,16 +169,20 @@ func TestWorkStartsWhenTheObjectChanges(t *testing.T) {
 			readAgain(t, "read again after a change of operatorSpec", c.id, before)
 			sent("Azure leaves out "+c.leftOut, 1)
 
-			before = requests("GET", c.id)
-			work := &corev1.Secret{ObjectMeta: metav1.ObjectMeta{Namespace: ns, Name: "work"}}
-			if err := k8s.Get(ctx, client.ObjectKeyFromObject(work), work); err != nil {
-				t.Fatal(err)
+			rotate := func(value string) {
+				t.Helper()
+				before := requests("GET", c.id)
+				work := &corev1.Secret{ObjectMeta: metav1.ObjectMeta{Namespace: ns, Name: "work"}}
+				if err := k8s.Get(ctx, client.ObjectKeyFromObject(work), work); err != nil {
+					t.Fatal(err)
+				}
+				work.StringData = map[string]string{"password": value + "-Pass-2-" + c.obj.GetName(), "TOKEN": value + "-" + c.obj.GetName()}
+				if err := k8s.Update(ctx, work); err != nil {
+					t.Fatal(err)
+				}
+				readAgain(t, "read again after a new value in the Secret", c.id, before)
 			}
-			work.StringData = map[string]string{"password": "second-Pass-2-" + c.obj.GetName(), "TOKEN": "second-" + c.obj.GetName()}
-			if err := k8s.Update(ctx, work); err != nil {
-				t.Fatal(err)
-			}
-			readAgain(t, "read again after a new value in the Secret", c.id, before)
+			rotate("second")
 			sent("a new value in the Secret", 1)
 			eventually(t, timeout, "still Ready", ready(c.obj))
 
@@ -189,6 +193,11 @@ func TestWorkStartsWhenTheObjectChanges(t *testing.T) {
 			eventually(t, timeout, "failed, and not sent again", readyReason(c.obj, metav1.ConditionFalse, "Failed", "is sent again when the object changes"))
 			time.Sleep(2 * time.Second)
 			sent("the object changed and the work failed", 2)
+			// What Azure keeps is what it had before the work: still failed.
+			armFake.SetState(c.id, "Succeeded")
+			rotate("third")
+			eventually(t, timeout, "still failed", readyReason(c.obj, metav1.ConditionFalse, "Failed", "is sent again when the object changes"))
+			sent("a new value in the Secret after a failure", 2)
 
 			if err := c.work(200); err != nil {
 				t.Fatal(err)
@@ -202,6 +211,22 @@ func TestWorkStartsWhenTheObjectChanges(t *testing.T) {
 			}
 			eventually(t, timeout, "made again", ready(c.obj))
 			sent("the object changed once more", 4)
+
+			// Azure started the work, and its answer was lost.
+			armFake.LoseNextAnswer(c.id, true)
+			if err := c.work(400); err != nil {
+				t.Fatal(err)
+			}
+			eventually(t, timeout, "Ready after a lost answer", ready(c.obj))
+			sent("the answer was lost", 5)
+
+			// Azure did nothing.
+			armFake.LoseNextAnswer(c.id, false)
+			if err := c.work(500); err != nil {
+				t.Fatal(err)
+			}
+			eventually(t, timeout, "Ready after a PUT that did nothing", ready(c.obj))
+			sent("the PUT did nothing", 7)
 		})
 	}
 }

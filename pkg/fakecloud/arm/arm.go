@@ -236,11 +236,13 @@ type ARM struct {
 	// deploymentRuns counts each template deployment's runs, by lower-case
 	// deployment ID (deployments.go).
 	deploymentRuns map[string]int
-	// leftOut names what a GET of a resource leaves out of its properties, and
-	// failing holds the resources whose next PUT Azure accepts and then fails,
-	// both by lower-case ID, for tests (tagsapi.go).
-	leftOut map[string][]string
-	failing map[string]bool
+	// For tests, by lower-case ID (tagsapi.go): leftOut names what a GET of a
+	// resource leaves out of its properties, failing holds the resources whose
+	// next PUT Azure accepts and then fails, and unanswered those whose next
+	// PUT ends without an answer, true when Azure did as it says.
+	leftOut    map[string][]string
+	failing    map[string]bool
+	unanswered map[string]bool
 }
 
 // New returns an empty fake Resource Manager.
@@ -489,6 +491,14 @@ func (a *ARM) serveResource(w http.ResponseWriter, r *http.Request, id string) {
 			w.WriteHeader(http.StatusNotFound)
 		}
 	case http.MethodPut:
+		if taken, ok := a.unanswered[key]; ok {
+			delete(a.unanswered, key)
+			if taken {
+				a.serveResource(&recorder{ResponseWriter: noAnswer{http.Header{}}}, r, id)
+			}
+			writeError(w, http.StatusGatewayTimeout, "GatewayTimeout", "The gateway did not receive a response in time.")
+			return
+		}
 		if l := a.lockOver(id, "ReadOnly"); l != nil {
 			writeScopeLocked(w, r.Method, id, l)
 			return

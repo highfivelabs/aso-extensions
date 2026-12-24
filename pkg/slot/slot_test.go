@@ -348,19 +348,18 @@ func TestTakeoverChanged(t *testing.T) {
 	}
 }
 
-// A change of a resource's tags through Azure's tag API is guarded by the slot
-// tag the resource has, takes none in its own body, and leaves it there.
+// A change of a resource's tags through Azure's tag API is a write like any
+// other: another slot's is refused, and one that goes ahead gives the resource
+// this slot's tag, so a takeover moves it.
 func TestTagsAPI(t *testing.T) {
 	a, blue := fakeARM(t, "blue")
-	ctx, _ := WithWrite(context.Background(), true, "")
-	send(t, ctx, blue, http.MethodPut, `{"location":"westus","tags":{"team":"a"},"properties":{}}`)
 	green := &http.Client{Transport: New("green").RoundTripper(blue.Transport.(*roundTripper).next)}
-
-	patch := func(c *http.Client) (int, *Write) {
-		ctx, w := WithWrite(context.Background(), true, "")
+	patch := func(c *http.Client, takeover, operation, team string) (int, *Write) {
+		t.Helper()
+		ctx, w := WithWrite(context.Background(), true, takeover)
 		req, err := http.NewRequestWithContext(ctx, http.MethodPatch,
 			"https://management.test"+id+"/providers/Microsoft.Resources/tags/default?api-version=2021-04-01",
-			strings.NewReader(`{"operation":"Merge","properties":{"tags":{"team":"b"}}}`))
+			strings.NewReader(`{"operation":"`+operation+`","properties":{"tags":{"team":"`+team+`"}}}`))
 		if err != nil {
 			t.Fatal(err)
 		}
@@ -372,14 +371,40 @@ func TestTagsAPI(t *testing.T) {
 		defer resp.Body.Close()
 		return resp.StatusCode, w
 	}
-	if code, w := patch(green); code != http.StatusConflict || w.Holder != "blue" {
-		t.Fatalf("from green: %d, holder %q; want 409 and blue", code, w.Holder)
+	holds := func(what, slot string, team any) {
+		t.Helper()
+		r, _ := a.Resource(id)
+		if tags, _ := r["tags"].(map[string]any); tags["team"] != team || storedTag(a) != slot {
+			t.Fatalf("%s: tags %v; want team %v and slot %s", what, tags, team, slot)
+		}
 	}
-	if code, _ := patch(blue); code != http.StatusOK {
+
+	ctx, _ := WithWrite(context.Background(), true, "")
+	send(t, ctx, blue, http.MethodPut, `{"location":"westus","tags":{"team":"a"},"properties":{}}`)
+	for _, operation := range []string{"Merge", "Delete"} {
+		if code, w := patch(green, "", operation, "a"); code != http.StatusConflict || w.Holder != "blue" {
+			t.Fatalf("%s from green: %d, holder %q; want 409 and blue", operation, code, w.Holder)
+		}
+	}
+	holds("refused", "blue", "a")
+	if code, _ := patch(blue, "", "Merge", "b"); code != http.StatusOK {
 		t.Fatalf("from blue: %d, want 200", code)
 	}
-	r, _ := a.Resource(id)
-	if tags, _ := r["tags"].(map[string]any); tags["team"] != "b" || storedTag(a) != "blue" {
-		t.Fatalf("tags %v; want team b and slot blue", tags)
+	holds("changed by blue", "blue", "b")
+
+	// Merging and taking off a tag both take the resource over.
+	if code, _ := patch(green, "blue", "Merge", "c"); code != http.StatusOK {
+		t.Fatalf("green's takeover: %d, want 200", code)
 	}
+	holds("taken over by green", "green", "c")
+	if code, _ := patch(green, "", "Merge", "d"); code != http.StatusOK {
+		t.Fatalf("green, without the annotation: %d, want 200", code)
+	}
+	if code, w := patch(blue, "", "Merge", "e"); code != http.StatusConflict || w.Holder != "green" {
+		t.Fatalf("from blue after the takeover: %d, holder %q; want 409 and green", code, w.Holder)
+	}
+	if code, _ := patch(blue, "green", "Delete", "d"); code != http.StatusOK {
+		t.Fatalf("blue takes it back by taking a tag off: %d, want 200", code)
+	}
+	holds("taken back by blue", "blue", nil)
 }

@@ -28,6 +28,12 @@ func init() {
 			return map[string]any{"properties": map[string]any{"mode": "Incremental", "template": map[string]any{"resources": []any{}}}}
 		}},
 
+		// Azure shows every scope's tags, so an empty set is there already and
+		// is not sent.
+		"TagSet": {spec: func(c *conformanceContext) map[string]any {
+			return map[string]any{"properties": map[string]any{"tags": map[string]any{"conformance": "1"}}}
+		}},
+
 		// Log Analytics.
 		"Cluster": {spec: func(c *conformanceContext) map[string]any {
 			return map[string]any{"sku": map[string]any{"name": "CapacityReservation", "capacity": int64(100)}}

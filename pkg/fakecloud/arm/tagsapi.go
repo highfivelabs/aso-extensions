@@ -120,6 +120,33 @@ func (a *ARM) FailNextPut(id string) {
 	a.failing[strings.ToLower(id)] = true
 }
 
+// LoseNextAnswer makes the resource's next PUT end with a gateway timeout,
+// for tests; taken is whether Azure did what it says all the same.
+func (a *ARM) LoseNextAnswer(id string, taken bool) {
+	a.mu.Lock()
+	defer a.mu.Unlock()
+	if a.unanswered == nil {
+		a.unanswered = map[string]bool{}
+	}
+	a.unanswered[strings.ToLower(id)] = taken
+}
+
+// noAnswer is a response that nobody gets.
+type noAnswer struct{ header http.Header }
+
+func (n noAnswer) Header() http.Header         { return n.header }
+func (n noAnswer) Write(b []byte) (int, error) { return len(b), nil }
+func (n noAnswer) WriteHeader(int)             {}
+
+// SetState sets a stored resource's provisioningState, for tests.
+func (a *ARM) SetState(id, state string) {
+	a.mu.Lock()
+	defer a.mu.Unlock()
+	if res, ok := a.resources[strings.ToLower(id)]; ok {
+		*res = withState(*res, state)
+	}
+}
+
 // shown is a rendered resource without what LeaveOut leaves out.
 func (a *ARM) shown(id string, res resource) resource {
 	names := a.leftOut[strings.ToLower(id)]
