@@ -129,7 +129,6 @@ func LabProperties_STATUSGenerator() *rapid.Generator[LabProperties_STATUS] {
 		result.DisplayName = ptrString.Draw(t, "DisplayName")
 		result.EffectiveDate = ptrString.Draw(t, "EffectiveDate")
 		result.ExpirationDate = ptrString.Draw(t, "ExpirationDate")
-		result.InvitationCode = ptrString.Draw(t, "InvitationCode")
 		result.MaxStudentCount = maxStudentCount.Draw(t, "MaxStudentCount")
 		result.Status = status.Draw(t, "Status")
 		result.TotalAllocatedBudget = ptrAmountSTATUS.Draw(t, "TotalAllocatedBudget")

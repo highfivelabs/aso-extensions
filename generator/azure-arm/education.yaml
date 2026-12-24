@@ -11,6 +11,13 @@ typeFilters:
   - action: prune
     group: education
     because: every other version is left alone
+typeTransformers:
+  - group: education
+    version: v20211201preview
+    name: LabProperties_STATUS
+    property: InvitationCode
+    remove: true
+    because: the code that lets a person into the lab; not shown in the status
 groupModelConfiguration:
   2021-12-01-preview:
     Lab:
