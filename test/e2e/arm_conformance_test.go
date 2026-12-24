@@ -413,7 +413,8 @@ func hasTagMap(s apiextensionsv1.JSONSchemaProps) bool {
 
 // onceChange is a change of the spec the schema accepts, so that only a
 // write-once rule refuses it: other tags, or else a field the object does not
-// set, or else another value of a free string it does.
+// set, at the top or within one it does, or else another value of a free
+// string it does.
 func onceChange(c *conformanceContext, s apiextensionsv1.JSONSchemaProps, spec map[string]any) ([]string, any) {
 	if hasTagMap(s) {
 		return []string{"tags"}, map[string]any{"conformance": "2"}
@@ -422,6 +423,11 @@ func onceChange(c *conformanceContext, s apiextensionsv1.JSONSchemaProps, spec m
 	for _, name := range names {
 		if _, set := spec[name]; !set {
 			return []string{name}, conformanceValue(c, name, s.Properties[name])
+		}
+	}
+	for _, name := range names {
+		if path, value := unsetField(c, s.Properties[name], spec[name]); path != nil {
+			return append([]string{name}, path...), value
 		}
 	}
 	for _, name := range names {
@@ -442,6 +448,24 @@ func azureFields(s apiextensionsv1.JSONSchemaProps) []string {
 		}
 	}
 	return names
+}
+
+// unsetField is the path below s of a field that value, which the object has
+// at s, does not set, and a value for it; or nil.
+func unsetField(c *conformanceContext, s apiextensionsv1.JSONSchemaProps, value any) ([]string, any) {
+	object, ok := value.(map[string]any)
+	if !ok {
+		return nil, nil
+	}
+	for _, name := range sortedNames(s.Properties) {
+		if _, set := object[name]; !set {
+			return []string{name}, conformanceValue(c, name, s.Properties[name])
+		}
+		if path, unset := unsetField(c, s.Properties[name], object[name]); path != nil {
+			return append([]string{name}, path...), unset
+		}
+	}
+	return nil, nil
 }
 
 // freeString is the path below s of a string that takes any value and that
