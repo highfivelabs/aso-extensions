@@ -1226,26 +1226,26 @@ checks found:
 <!-- upjet:start -->
 | What | Count |
 | --- | ---: |
-| Kinds of ours (in the denominator) | 784 |
-| ... with an Upjet resource | 230 |
-| ... of which Upjet's maintainers have not tested (`externalnamenottested.go`) | 40 |
-| ... with none (`noUpjet` and unmatched) | 554 |
-| Upjet references on our kinds | 545 |
-| ... a Kubernetes reference here | 59 |
+| Kinds of ours (in the denominator) | 796 |
+| ... with an Upjet resource | 233 |
+| ... of which Upjet's maintainers have not tested (`externalnamenottested.go`) | 33 |
+| ... with none (`noUpjet` and unmatched) | 563 |
+| Upjet references on our kinds | 454 |
+| ... a Kubernetes reference here | 74 |
 | ... of which labelled from Upjet (`hack/coverage/upjet.yaml`) | 0 |
-| ... the owner (a parent or resource group) | 269 |
+| ... the owner (a parent or resource group) | 287 |
 | ... a string field here, undecided (a gap) | 0 |
-| ... a string here on purpose (`hack/coverage/upjet.yaml`, with the reason) | 2 |
-| ... by name, where ARM takes a name | 42 |
-| ... another value of the target (a URI, an endpoint), which no ARM reference holds | 31 |
-| ... no field of ours matches | 51 |
-| ... on an Upjet resource of another ARM type (its ID template differs; not applied) | 91 |
-| Kinds with at least one Upjet reference that is a reference here | 40 |
-| ID templates checked against our ARM type | 243 (agree 107, differ 39; 97 name no provider path) |
+| ... a string here on purpose (`hack/coverage/upjet.yaml`, with the reason) | 0 |
+| ... by name, where ARM takes a name | 43 |
+| ... another value of the target (a URI, an endpoint), which no ARM reference holds | 21 |
+| ... no field of ours matches | 29 |
+| ... on an Upjet resource of another ARM type (its ID template differs; not applied) | 0 |
+| Kinds with at least one Upjet reference that is a reference here | 49 |
+| ID templates checked against our ARM type | 206 (agree 127, differ 0; 79 name no provider path) |
 | Sensitive overrides checked | 1 (we take in plain text, undecided: 0) |
-| Late-init ignores checked (hold: ASO never late-initializes) | 10 |
+| Late-init ignores checked (hold: ASO never late-initializes) | 6 |
 | List map keys checked | 2 (differ 2) |
-| Hand examples of our kinds | 378 |
-| ... run on the fake cloud (`TestUpjetExamplesOnFake`) | 73, of 61 kinds |
-| Resources Upjet has and neither ASO nor we serve (`upjet-gaps.csv`) | 142 |
+| Hand examples of our kinds | 261 |
+| ... run on the fake cloud (`TestUpjetExamplesOnFake`) | 70, of 64 kinds |
+| Resources Upjet has and neither ASO nor we serve (`upjet-gaps.csv`) | 116 |
 <!-- upjet:end -->
