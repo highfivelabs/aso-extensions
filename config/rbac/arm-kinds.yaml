@@ -131,6 +131,7 @@ rules:
   - lambdatest.azure.hfl.dev
   - loadtestservice.azure.hfl.dev
   - logic.azure.hfl.dev
+  - m365securityandcompliance.azure.hfl.dev
   - machinelearningservices.azure.hfl.dev
   - maintenance.azure.hfl.dev
   - managedidentity.azure.hfl.dev
@@ -332,6 +333,7 @@ rules:
   - lambdatest.azure.hfl.dev
   - loadtestservice.azure.hfl.dev
   - logic.azure.hfl.dev
+  - m365securityandcompliance.azure.hfl.dev
   - machinelearningservices.azure.hfl.dev
   - maintenance.azure.hfl.dev
   - managedidentity.azure.hfl.dev

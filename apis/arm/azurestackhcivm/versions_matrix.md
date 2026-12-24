@@ -1,192 +1,328 @@
-| Type Definitions in package "azurestackhcivm"                               | v20240101 |
-|-----------------------------------------------------------------------------|-----------|
-| APIVersion                                                                  | v20240101 |
-| ErrorAdditionalInfo_STATUS                                                  | v20240101 |
-| ErrorDetail_STATUS                                                          | v20240101 |
-| ErrorDetail_STATUS_Unrolled                                                 | v20240101 |
-| ExtendedLocation                                                            | v20240101 |
-| ExtendedLocationType                                                        | v20240101 |
-| ExtendedLocationType_STATUS                                                 | v20240101 |
-| ExtendedLocation_STATUS                                                     | v20240101 |
-| GalleryDiskImage_STATUS                                                     | v20240101 |
-| GalleryImage                                                                | v20240101 |
-| GalleryImageIdentifier                                                      | v20240101 |
-| GalleryImageIdentifier_STATUS                                               | v20240101 |
-| GalleryImageProperties                                                      | v20240101 |
-| GalleryImageProperties_CloudInitDataSource                                  | v20240101 |
-| GalleryImageProperties_CloudInitDataSource_STATUS                           | v20240101 |
-| GalleryImageProperties_HyperVGeneration                                     | v20240101 |
-| GalleryImageProperties_HyperVGeneration_STATUS                              | v20240101 |
-| GalleryImageProperties_OsType                                               | v20240101 |
-| GalleryImageProperties_OsType_STATUS                                        | v20240101 |
-| GalleryImageProperties_ProvisioningState_STATUS                             | v20240101 |
-| GalleryImageProperties_STATUS                                               | v20240101 |
-| GalleryImageStatus_DownloadStatus_STATUS                                    | v20240101 |
-| GalleryImageStatus_ProvisioningStatus_STATUS                                | v20240101 |
-| GalleryImageStatus_ProvisioningStatus_Status_STATUS                         | v20240101 |
-| GalleryImageStatus_STATUS                                                   | v20240101 |
-| GalleryImageVersion                                                         | v20240101 |
-| GalleryImageVersionProperties_STATUS                                        | v20240101 |
-| GalleryImageVersionStorageProfile_STATUS                                    | v20240101 |
-| GalleryImageVersion_STATUS                                                  | v20240101 |
-| GalleryImage_STATUS                                                         | v20240101 |
-| GalleryImage_Spec                                                           | v20240101 |
-| GuestAgentInstallStatus_STATUS                                              | v20240101 |
-| GuestAgentInstallStatus_Status_STATUS                                       | v20240101 |
-| GuestAgentProperties                                                        | v20240101 |
-| GuestAgentProperties_STATUS                                                 | v20240101 |
-| GuestCredential                                                             | v20240101 |
-| GuestCredential_STATUS                                                      | v20240101 |
-| HttpProxyConfiguration                                                      | v20240101 |
-| HttpProxyConfiguration_STATUS                                               | v20240101 |
-| IPConfiguration                                                             | v20240101 |
-| IPConfiguration_Properties                                                  | v20240101 |
-| IPConfiguration_Properties_STATUS                                           | v20240101 |
-| IPConfiguration_Properties_Subnet                                           | v20240101 |
-| IPConfiguration_Properties_Subnet_STATUS                                    | v20240101 |
-| IPConfiguration_STATUS                                                      | v20240101 |
-| IPPool                                                                      | v20240101 |
-| IPPoolInfo_STATUS                                                           | v20240101 |
-| IPPool_IpPoolType                                                           | v20240101 |
-| IPPool_IpPoolType_STATUS                                                    | v20240101 |
-| IPPool_STATUS                                                               | v20240101 |
-| Identity                                                                    | v20240101 |
-| Identity_STATUS                                                             | v20240101 |
-| Identity_Type                                                               | v20240101 |
-| Identity_Type_STATUS                                                        | v20240101 |
-| InstanceViewStatus_Level_STATUS                                             | v20240101 |
-| InstanceViewStatus_STATUS                                                   | v20240101 |
-| InterfaceDNSSettings                                                        | v20240101 |
-| InterfaceDNSSettings_STATUS                                                 | v20240101 |
-| LogicalNetwork                                                              | v20240101 |
-| LogicalNetworkProperties                                                    | v20240101 |
-| LogicalNetworkProperties_DhcpOptions                                        | v20240101 |
-| LogicalNetworkProperties_DhcpOptions_STATUS                                 | v20240101 |
-| LogicalNetworkProperties_ProvisioningState_STATUS                           | v20240101 |
-| LogicalNetworkProperties_STATUS                                             | v20240101 |
-| LogicalNetworkStatus_ProvisioningStatus_STATUS                              | v20240101 |
-| LogicalNetworkStatus_ProvisioningStatus_Status_STATUS                       | v20240101 |
-| LogicalNetworkStatus_STATUS                                                 | v20240101 |
-| LogicalNetwork_STATUS                                                       | v20240101 |
-| LogicalNetwork_Spec                                                         | v20240101 |
-| MarketplaceGalleryImage                                                     | v20240101 |
-| MarketplaceGalleryImageProperties                                           | v20240101 |
-| MarketplaceGalleryImageProperties_CloudInitDataSource                       | v20240101 |
-| MarketplaceGalleryImageProperties_CloudInitDataSource_STATUS                | v20240101 |
-| MarketplaceGalleryImageProperties_HyperVGeneration                          | v20240101 |
-| MarketplaceGalleryImageProperties_HyperVGeneration_STATUS                   | v20240101 |
-| MarketplaceGalleryImageProperties_OsType                                    | v20240101 |
-| MarketplaceGalleryImageProperties_OsType_STATUS                             | v20240101 |
-| MarketplaceGalleryImageProperties_ProvisioningState_STATUS                  | v20240101 |
-| MarketplaceGalleryImageProperties_STATUS                                    | v20240101 |
-| MarketplaceGalleryImageStatus_DownloadStatus_STATUS                         | v20240101 |
-| MarketplaceGalleryImageStatus_ProvisioningStatus_STATUS                     | v20240101 |
-| MarketplaceGalleryImageStatus_ProvisioningStatus_Status_STATUS              | v20240101 |
-| MarketplaceGalleryImageStatus_STATUS                                        | v20240101 |
-| MarketplaceGalleryImage_STATUS                                              | v20240101 |
-| MarketplaceGalleryImage_Spec                                                | v20240101 |
-| NetworkInterface                                                            | v20240101 |
-| NetworkInterfaceProperties                                                  | v20240101 |
-| NetworkInterfaceProperties_ProvisioningState_STATUS                         | v20240101 |
-| NetworkInterfaceProperties_STATUS                                           | v20240101 |
-| NetworkInterfaceStatus_ProvisioningStatus_STATUS                            | v20240101 |
-| NetworkInterfaceStatus_ProvisioningStatus_Status_STATUS                     | v20240101 |
-| NetworkInterfaceStatus_STATUS                                               | v20240101 |
-| NetworkInterface_STATUS                                                     | v20240101 |
-| NetworkInterface_Spec                                                       | v20240101 |
-| ProvisioningAction                                                          | v20240101 |
-| ProvisioningAction_STATUS                                                   | v20240101 |
-| Route                                                                       | v20240101 |
-| RoutePropertiesFormat                                                       | v20240101 |
-| RoutePropertiesFormat_STATUS                                                | v20240101 |
-| RouteTable                                                                  | v20240101 |
-| RouteTablePropertiesFormat                                                  | v20240101 |
-| RouteTablePropertiesFormat_STATUS                                           | v20240101 |
-| RouteTable_STATUS                                                           | v20240101 |
-| Route_STATUS                                                                | v20240101 |
-| SshConfiguration                                                            | v20240101 |
-| SshConfiguration_STATUS                                                     | v20240101 |
-| SshPublicKey                                                                | v20240101 |
-| SshPublicKey_STATUS                                                         | v20240101 |
-| StorageContainer                                                            | v20240101 |
-| StorageContainerProperties                                                  | v20240101 |
-| StorageContainerProperties_ProvisioningState_STATUS                         | v20240101 |
-| StorageContainerProperties_STATUS                                           | v20240101 |
-| StorageContainerStatus_ProvisioningStatus_STATUS                            | v20240101 |
-| StorageContainerStatus_ProvisioningStatus_Status_STATUS                     | v20240101 |
-| StorageContainerStatus_STATUS                                               | v20240101 |
-| StorageContainer_STATUS                                                     | v20240101 |
-| StorageContainer_Spec                                                       | v20240101 |
-| Subnet                                                                      | v20240101 |
-| SubnetPropertiesFormat                                                      | v20240101 |
-| SubnetPropertiesFormat_IpAllocationMethod                                   | v20240101 |
-| SubnetPropertiesFormat_IpAllocationMethod_STATUS                            | v20240101 |
-| SubnetPropertiesFormat_IpConfigurationReferences                            | v20240101 |
-| SubnetPropertiesFormat_IpConfigurationReferences_STATUS                     | v20240101 |
-| SubnetPropertiesFormat_STATUS                                               | v20240101 |
-| Subnet_STATUS                                                               | v20240101 |
-| SystemData_CreatedByType_STATUS                                             | v20240101 |
-| SystemData_LastModifiedByType_STATUS                                        | v20240101 |
-| SystemData_STATUS                                                           | v20240101 |
-| VirtualHardDisk                                                             | v20240101 |
-| VirtualHardDiskProperties                                                   | v20240101 |
-| VirtualHardDiskProperties_DiskFileFormat                                    | v20240101 |
-| VirtualHardDiskProperties_DiskFileFormat_STATUS                             | v20240101 |
-| VirtualHardDiskProperties_HyperVGeneration                                  | v20240101 |
-| VirtualHardDiskProperties_HyperVGeneration_STATUS                           | v20240101 |
-| VirtualHardDiskProperties_ProvisioningState_STATUS                          | v20240101 |
-| VirtualHardDiskProperties_STATUS                                            | v20240101 |
-| VirtualHardDiskStatus_ProvisioningStatus_STATUS                             | v20240101 |
-| VirtualHardDiskStatus_ProvisioningStatus_Status_STATUS                      | v20240101 |
-| VirtualHardDiskStatus_STATUS                                                | v20240101 |
-| VirtualHardDisk_STATUS                                                      | v20240101 |
-| VirtualHardDisk_Spec                                                        | v20240101 |
-| VirtualMachineConfigAgentInstanceView_STATUS                                | v20240101 |
-| VirtualMachineInstance                                                      | v20240101 |
-| VirtualMachineInstanceProperties                                            | v20240101 |
-| VirtualMachineInstanceProperties_HardwareProfile                            | v20240101 |
-| VirtualMachineInstanceProperties_HardwareProfile_DynamicMemoryConfig        | v20240101 |
-| VirtualMachineInstanceProperties_HardwareProfile_DynamicMemoryConfig_STATUS | v20240101 |
-| VirtualMachineInstanceProperties_HardwareProfile_STATUS                     | v20240101 |
-| VirtualMachineInstanceProperties_HardwareProfile_VmSize                     | v20240101 |
-| VirtualMachineInstanceProperties_HardwareProfile_VmSize_STATUS              | v20240101 |
-| VirtualMachineInstanceProperties_NetworkProfile                             | v20240101 |
-| VirtualMachineInstanceProperties_NetworkProfile_NetworkInterfaces           | v20240101 |
-| VirtualMachineInstanceProperties_NetworkProfile_NetworkInterfaces_STATUS    | v20240101 |
-| VirtualMachineInstanceProperties_NetworkProfile_STATUS                      | v20240101 |
-| VirtualMachineInstanceProperties_OsProfile                                  | v20240101 |
-| VirtualMachineInstanceProperties_OsProfile_LinuxConfiguration               | v20240101 |
-| VirtualMachineInstanceProperties_OsProfile_LinuxConfiguration_STATUS        | v20240101 |
-| VirtualMachineInstanceProperties_OsProfile_STATUS                           | v20240101 |
-| VirtualMachineInstanceProperties_OsProfile_WindowsConfiguration             | v20240101 |
-| VirtualMachineInstanceProperties_OsProfile_WindowsConfiguration_STATUS      | v20240101 |
-| VirtualMachineInstanceProperties_ProvisioningState_STATUS                   | v20240101 |
-| VirtualMachineInstanceProperties_STATUS                                     | v20240101 |
-| VirtualMachineInstanceProperties_SecurityProfile                            | v20240101 |
-| VirtualMachineInstanceProperties_SecurityProfile_STATUS                     | v20240101 |
-| VirtualMachineInstanceProperties_SecurityProfile_SecurityType               | v20240101 |
-| VirtualMachineInstanceProperties_SecurityProfile_SecurityType_STATUS        | v20240101 |
-| VirtualMachineInstanceProperties_SecurityProfile_UefiSettings               | v20240101 |
-| VirtualMachineInstanceProperties_SecurityProfile_UefiSettings_STATUS        | v20240101 |
-| VirtualMachineInstanceProperties_StorageProfile                             | v20240101 |
-| VirtualMachineInstanceProperties_StorageProfile_DataDisks                   | v20240101 |
-| VirtualMachineInstanceProperties_StorageProfile_DataDisks_STATUS            | v20240101 |
-| VirtualMachineInstanceProperties_StorageProfile_ImageReference              | v20240101 |
-| VirtualMachineInstanceProperties_StorageProfile_ImageReference_STATUS       | v20240101 |
-| VirtualMachineInstanceProperties_StorageProfile_OsDisk                      | v20240101 |
-| VirtualMachineInstanceProperties_StorageProfile_OsDisk_OsType               | v20240101 |
-| VirtualMachineInstanceProperties_StorageProfile_OsDisk_OsType_STATUS        | v20240101 |
-| VirtualMachineInstanceProperties_StorageProfile_OsDisk_STATUS               | v20240101 |
-| VirtualMachineInstanceProperties_StorageProfile_STATUS                      | v20240101 |
-| VirtualMachineInstanceStatus_PowerState_STATUS                              | v20240101 |
-| VirtualMachineInstanceStatus_ProvisioningStatus_STATUS                      | v20240101 |
-| VirtualMachineInstanceStatus_ProvisioningStatus_Status_STATUS               | v20240101 |
-| VirtualMachineInstanceStatus_STATUS                                         | v20240101 |
-| VirtualMachineInstanceView_STATUS                                           | v20240101 |
-| VirtualMachineInstance_Name_Spec                                            | v20240101 |
-| VirtualMachineInstance_STATUS                                               | v20240101 |
-| VirtualMachineInstance_Spec                                                 | v20240101 |
-| VirtualMachineInstancesGuestAgent                                           | v20240101 |
-| VirtualMachineInstancesGuestAgent_STATUS                                    | v20240101 |
-| VirtualMachineInstancesGuestAgent_Spec                                      | v20240101 |
-| VirtualMachineInstances_GuestAgent_Name_Spec                                | v20240101 |
+| Type Definitions in package "azurestackhcivm"                               | v20240101 | v20260701preview |
+|-----------------------------------------------------------------------------|-----------|------------------|
+| APIVersion                                                                  | v20240101 | v20260701preview |
+| BackendAddressPool                                                          |           | v20260701preview |
+| BackendAddressPoolProperties                                                |           | v20260701preview |
+| BackendAddressPoolProperties_STATUS                                         |           | v20260701preview |
+| BackendAddressPool_STATUS                                                   |           | v20260701preview |
+| CreationData                                                                |           | v20260701preview |
+| CreationData_STATUS                                                         |           | v20260701preview |
+| DiskCreateOption                                                            |           | v20260701preview |
+| DiskCreateOption_STATUS                                                     |           | v20260701preview |
+| ErrorAdditionalInfo_STATUS                                                  | v20240101 |                  |
+| ErrorDetail_STATUS                                                          | v20240101 |                  |
+| ErrorDetail_STATUS_Unrolled                                                 | v20240101 |                  |
+| ExtendedLocation                                                            | v20240101 | v20260701preview |
+| ExtendedLocationType                                                        | v20240101 |                  |
+| ExtendedLocationType_STATUS                                                 | v20240101 |                  |
+| ExtendedLocationTypes                                                       |           | v20260701preview |
+| ExtendedLocationTypes_STATUS                                                |           | v20260701preview |
+| ExtendedLocation_STATUS                                                     | v20240101 | v20260701preview |
+| FrontendIPConfiguration                                                     |           | v20260701preview |
+| FrontendIPConfigurationProperties                                           |           | v20260701preview |
+| FrontendIPConfigurationProperties_STATUS                                    |           | v20260701preview |
+| FrontendIPConfiguration_STATUS                                              |           | v20260701preview |
+| GalleryDiskImage_STATUS                                                     | v20240101 |                  |
+| GalleryImage                                                                | v20240101 |                  |
+| GalleryImageIdentifier                                                      | v20240101 |                  |
+| GalleryImageIdentifier_STATUS                                               | v20240101 |                  |
+| GalleryImageProperties                                                      | v20240101 |                  |
+| GalleryImageProperties_CloudInitDataSource                                  | v20240101 |                  |
+| GalleryImageProperties_CloudInitDataSource_STATUS                           | v20240101 |                  |
+| GalleryImageProperties_HyperVGeneration                                     | v20240101 |                  |
+| GalleryImageProperties_HyperVGeneration_STATUS                              | v20240101 |                  |
+| GalleryImageProperties_OsType                                               | v20240101 |                  |
+| GalleryImageProperties_OsType_STATUS                                        | v20240101 |                  |
+| GalleryImageProperties_ProvisioningState_STATUS                             | v20240101 |                  |
+| GalleryImageProperties_STATUS                                               | v20240101 |                  |
+| GalleryImageStatus_DownloadStatus_STATUS                                    | v20240101 |                  |
+| GalleryImageStatus_ProvisioningStatus_STATUS                                | v20240101 |                  |
+| GalleryImageStatus_ProvisioningStatus_Status_STATUS                         | v20240101 |                  |
+| GalleryImageStatus_STATUS                                                   | v20240101 |                  |
+| GalleryImageVersion                                                         | v20240101 |                  |
+| GalleryImageVersionProperties_STATUS                                        | v20240101 |                  |
+| GalleryImageVersionStorageProfile_STATUS                                    | v20240101 |                  |
+| GalleryImageVersion_STATUS                                                  | v20240101 |                  |
+| GalleryImage_STATUS                                                         | v20240101 |                  |
+| GalleryImage_Spec                                                           | v20240101 |                  |
+| GuestAgentInstallStatus_STATUS                                              | v20240101 |                  |
+| GuestAgentInstallStatus_Status_STATUS                                       | v20240101 |                  |
+| GuestAgentProperties                                                        | v20240101 |                  |
+| GuestAgentProperties_STATUS                                                 | v20240101 |                  |
+| GuestCredential                                                             | v20240101 |                  |
+| GuestCredential_STATUS                                                      | v20240101 |                  |
+| HttpProxyConfiguration                                                      | v20240101 |                  |
+| HttpProxyConfiguration_STATUS                                               | v20240101 |                  |
+| IPConfiguration                                                             | v20240101 |                  |
+| IPConfigurationArmReference                                                 |           | v20260701preview |
+| IPConfigurationArmReference_STATUS                                          |           | v20260701preview |
+| IPConfiguration_Properties                                                  | v20240101 |                  |
+| IPConfiguration_Properties_STATUS                                           | v20240101 |                  |
+| IPConfiguration_Properties_Subnet                                           | v20240101 |                  |
+| IPConfiguration_Properties_Subnet_STATUS                                    | v20240101 |                  |
+| IPConfiguration_STATUS                                                      | v20240101 |                  |
+| IPPool                                                                      | v20240101 |                  |
+| IPPoolInfo_STATUS                                                           | v20240101 |                  |
+| IPPool_IpPoolType                                                           | v20240101 |                  |
+| IPPool_IpPoolType_STATUS                                                    | v20240101 |                  |
+| IPPool_STATUS                                                               | v20240101 |                  |
+| Identity                                                                    | v20240101 |                  |
+| Identity_STATUS                                                             | v20240101 |                  |
+| Identity_Type                                                               | v20240101 |                  |
+| Identity_Type_STATUS                                                        | v20240101 |                  |
+| InboundNATRuleProtocol                                                      |           | v20260701preview |
+| InboundNATRuleProtocol_STATUS                                               |           | v20260701preview |
+| InboundRuleProperties                                                       |           | v20260701preview |
+| InboundRuleProperties_STATUS                                                |           | v20260701preview |
+| InboundRuleStatusProvisioningStatus_STATUS                                  |           | v20260701preview |
+| InboundRuleStatus_STATUS                                                    |           | v20260701preview |
+| InstanceViewStatus_Level_STATUS                                             | v20240101 |                  |
+| InstanceViewStatus_STATUS                                                   | v20240101 |                  |
+| InterfaceDNSSettings                                                        | v20240101 |                  |
+| InterfaceDNSSettings_STATUS                                                 | v20240101 |                  |
+| IpAllocationMethodEnum                                                      |           | v20260701preview |
+| IpAllocationMethodEnum_STATUS                                               |           | v20260701preview |
+| LoadBalancer                                                                |           | v20260701preview |
+| LoadBalancerBackendAddress                                                  |           | v20260701preview |
+| LoadBalancerBackendAddressAdminState                                        |           | v20260701preview |
+| LoadBalancerBackendAddressAdminState_STATUS                                 |           | v20260701preview |
+| LoadBalancerBackendAddressPoolReference                                     |           | v20260701preview |
+| LoadBalancerBackendAddressPoolReference_STATUS                              |           | v20260701preview |
+| LoadBalancerBackendAddressProperties                                        |           | v20260701preview |
+| LoadBalancerBackendAddressProperties_STATUS                                 |           | v20260701preview |
+| LoadBalancerBackendAddress_STATUS                                           |           | v20260701preview |
+| LoadBalancerFrontendIPConfigurationReference                                |           | v20260701preview |
+| LoadBalancerFrontendIPConfigurationReference_STATUS                         |           | v20260701preview |
+| LoadBalancerProbeProtocol                                                   |           | v20260701preview |
+| LoadBalancerProbeProtocol_STATUS                                            |           | v20260701preview |
+| LoadBalancerProbeReference                                                  |           | v20260701preview |
+| LoadBalancerProbeReference_STATUS                                           |           | v20260701preview |
+| LoadBalancerProperties                                                      |           | v20260701preview |
+| LoadBalancerProperties_STATUS                                               |           | v20260701preview |
+| LoadBalancerRule                                                            |           | v20260701preview |
+| LoadBalancerRuleProperties                                                  |           | v20260701preview |
+| LoadBalancerRuleProperties_LoadDistribution                                 |           | v20260701preview |
+| LoadBalancerRuleProperties_LoadDistribution_STATUS                          |           | v20260701preview |
+| LoadBalancerRuleProperties_STATUS                                           |           | v20260701preview |
+| LoadBalancerRuleTransportProtocol                                           |           | v20260701preview |
+| LoadBalancerRuleTransportProtocol_STATUS                                    |           | v20260701preview |
+| LoadBalancerRule_STATUS                                                     |           | v20260701preview |
+| LoadBalancerStatusProvisioningStatus_STATUS                                 |           | v20260701preview |
+| LoadBalancerStatus_STATUS                                                   |           | v20260701preview |
+| LoadBalancer_STATUS                                                         |           | v20260701preview |
+| LoadBalancer_Spec                                                           |           | v20260701preview |
+| LogicalNetwork                                                              | v20240101 |                  |
+| LogicalNetworkArmReference                                                  |           | v20260701preview |
+| LogicalNetworkArmReference_STATUS                                           |           | v20260701preview |
+| LogicalNetworkProperties                                                    | v20240101 |                  |
+| LogicalNetworkProperties_DhcpOptions                                        | v20240101 |                  |
+| LogicalNetworkProperties_DhcpOptions_STATUS                                 | v20240101 |                  |
+| LogicalNetworkProperties_ProvisioningState_STATUS                           | v20240101 |                  |
+| LogicalNetworkProperties_STATUS                                             | v20240101 |                  |
+| LogicalNetworkStatus_ProvisioningStatus_STATUS                              | v20240101 |                  |
+| LogicalNetworkStatus_ProvisioningStatus_Status_STATUS                       | v20240101 |                  |
+| LogicalNetworkStatus_STATUS                                                 | v20240101 |                  |
+| LogicalNetwork_STATUS                                                       | v20240101 |                  |
+| LogicalNetwork_Spec                                                         | v20240101 |                  |
+| MarketplaceGalleryImage                                                     | v20240101 |                  |
+| MarketplaceGalleryImageProperties                                           | v20240101 |                  |
+| MarketplaceGalleryImageProperties_CloudInitDataSource                       | v20240101 |                  |
+| MarketplaceGalleryImageProperties_CloudInitDataSource_STATUS                | v20240101 |                  |
+| MarketplaceGalleryImageProperties_HyperVGeneration                          | v20240101 |                  |
+| MarketplaceGalleryImageProperties_HyperVGeneration_STATUS                   | v20240101 |                  |
+| MarketplaceGalleryImageProperties_OsType                                    | v20240101 |                  |
+| MarketplaceGalleryImageProperties_OsType_STATUS                             | v20240101 |                  |
+| MarketplaceGalleryImageProperties_ProvisioningState_STATUS                  | v20240101 |                  |
+| MarketplaceGalleryImageProperties_STATUS                                    | v20240101 |                  |
+| MarketplaceGalleryImageStatus_DownloadStatus_STATUS                         | v20240101 |                  |
+| MarketplaceGalleryImageStatus_ProvisioningStatus_STATUS                     | v20240101 |                  |
+| MarketplaceGalleryImageStatus_ProvisioningStatus_Status_STATUS              | v20240101 |                  |
+| MarketplaceGalleryImageStatus_STATUS                                        | v20240101 |                  |
+| MarketplaceGalleryImage_STATUS                                              | v20240101 |                  |
+| MarketplaceGalleryImage_Spec                                                | v20240101 |                  |
+| NatGateway                                                                  |           | v20260701preview |
+| NatGatewayArmReference                                                      |           | v20260701preview |
+| NatGatewayArmReference_STATUS                                               |           | v20260701preview |
+| NatGatewayProperties                                                        |           | v20260701preview |
+| NatGatewayProperties_STATUS                                                 |           | v20260701preview |
+| NatGatewayStatusProvisioningStatus_STATUS                                   |           | v20260701preview |
+| NatGatewayStatus_STATUS                                                     |           | v20260701preview |
+| NatGateway_STATUS                                                           |           | v20260701preview |
+| NatGateway_Spec                                                             |           | v20260701preview |
+| NatGatewaysInboundRule                                                      |           | v20260701preview |
+| NatGatewaysInboundRule_STATUS                                               |           | v20260701preview |
+| NatGatewaysInboundRule_Spec                                                 |           | v20260701preview |
+| NetworkInterface                                                            | v20240101 |                  |
+| NetworkInterfaceArmReference_STATUS                                         |           | v20260701preview |
+| NetworkInterfaceProperties                                                  | v20240101 |                  |
+| NetworkInterfaceProperties_ProvisioningState_STATUS                         | v20240101 |                  |
+| NetworkInterfaceProperties_STATUS                                           | v20240101 |                  |
+| NetworkInterfaceStatus_ProvisioningStatus_STATUS                            | v20240101 |                  |
+| NetworkInterfaceStatus_ProvisioningStatus_Status_STATUS                     | v20240101 |                  |
+| NetworkInterfaceStatus_STATUS                                               | v20240101 |                  |
+| NetworkInterface_STATUS                                                     | v20240101 |                  |
+| NetworkInterface_Spec                                                       | v20240101 |                  |
+| NetworkSecurityGroup                                                        |           | v20260701preview |
+| NetworkSecurityGroupArmReference                                            |           | v20260701preview |
+| NetworkSecurityGroupArmReference_STATUS                                     |           | v20260701preview |
+| NetworkSecurityGroupProperties_STATUS                                       |           | v20260701preview |
+| NetworkSecurityGroupStatusProvisioningStatus_STATUS                         |           | v20260701preview |
+| NetworkSecurityGroupStatus_STATUS                                           |           | v20260701preview |
+| NetworkSecurityGroup_STATUS                                                 |           | v20260701preview |
+| NetworkSecurityGroup_Spec                                                   |           | v20260701preview |
+| NetworkSecurityGroupsSecurityRule                                           |           | v20260701preview |
+| NetworkSecurityGroupsSecurityRule_STATUS                                    |           | v20260701preview |
+| NetworkSecurityGroupsSecurityRule_Spec                                      |           | v20260701preview |
+| Probe                                                                       |           | v20260701preview |
+| ProbeProperties                                                             |           | v20260701preview |
+| ProbeProperties_STATUS                                                      |           | v20260701preview |
+| Probe_STATUS                                                                |           | v20260701preview |
+| ProvisioningAction                                                          | v20240101 |                  |
+| ProvisioningAction_STATUS                                                   | v20240101 |                  |
+| ProvisioningStateEnum_STATUS                                                |           | v20260701preview |
+| PublicIPAddress                                                             |           | v20260701preview |
+| PublicIPAddressArmReference                                                 |           | v20260701preview |
+| PublicIPAddressArmReference_STATUS                                          |           | v20260701preview |
+| PublicIPAddressProperties                                                   |           | v20260701preview |
+| PublicIPAddressProperties_STATUS                                            |           | v20260701preview |
+| PublicIPAddressType                                                         |           | v20260701preview |
+| PublicIPAddressType_STATUS                                                  |           | v20260701preview |
+| PublicIPAddress_STATUS                                                      |           | v20260701preview |
+| PublicIPAddress_Spec                                                        |           | v20260701preview |
+| Route                                                                       | v20240101 | v20260701preview |
+| RouteProperties                                                             |           | v20260701preview |
+| RoutePropertiesFormat                                                       | v20240101 |                  |
+| RoutePropertiesFormat_STATUS                                                | v20240101 |                  |
+| RouteProperties_STATUS                                                      |           | v20260701preview |
+| RouteTable                                                                  | v20240101 | v20260701preview |
+| RouteTableProperties                                                        |           | v20260701preview |
+| RouteTablePropertiesFormat                                                  | v20240101 |                  |
+| RouteTablePropertiesFormat_STATUS                                           | v20240101 |                  |
+| RouteTableProperties_STATUS                                                 |           | v20260701preview |
+| RouteTable_STATUS                                                           | v20240101 | v20260701preview |
+| Route_STATUS                                                                | v20240101 | v20260701preview |
+| SecurityRuleAccess                                                          |           | v20260701preview |
+| SecurityRuleAccess_STATUS                                                   |           | v20260701preview |
+| SecurityRuleDirection                                                       |           | v20260701preview |
+| SecurityRuleDirection_STATUS                                                |           | v20260701preview |
+| SecurityRuleProperties                                                      |           | v20260701preview |
+| SecurityRuleProperties_STATUS                                               |           | v20260701preview |
+| SecurityRuleProtocol                                                        |           | v20260701preview |
+| SecurityRuleProtocol_STATUS                                                 |           | v20260701preview |
+| Snapshot                                                                    |           | v20260701preview |
+| SnapshotProperties                                                          |           | v20260701preview |
+| SnapshotProperties_STATUS                                                   |           | v20260701preview |
+| SnapshotStatusProvisioningStatus_STATUS                                     |           | v20260701preview |
+| SnapshotStatus_STATUS                                                       |           | v20260701preview |
+| Snapshot_STATUS                                                             |           | v20260701preview |
+| Snapshot_Spec                                                               |           | v20260701preview |
+| SshConfiguration                                                            | v20240101 |                  |
+| SshConfiguration_STATUS                                                     | v20240101 |                  |
+| SshPublicKey                                                                | v20240101 |                  |
+| SshPublicKey_STATUS                                                         | v20240101 |                  |
+| Status_STATUS                                                               |           | v20260701preview |
+| StorageContainer                                                            | v20240101 |                  |
+| StorageContainerProperties                                                  | v20240101 |                  |
+| StorageContainerProperties_ProvisioningState_STATUS                         | v20240101 |                  |
+| StorageContainerProperties_STATUS                                           | v20240101 |                  |
+| StorageContainerStatus_ProvisioningStatus_STATUS                            | v20240101 |                  |
+| StorageContainerStatus_ProvisioningStatus_Status_STATUS                     | v20240101 |                  |
+| StorageContainerStatus_STATUS                                               | v20240101 |                  |
+| StorageContainer_STATUS                                                     | v20240101 |                  |
+| StorageContainer_Spec                                                       | v20240101 |                  |
+| Subnet                                                                      | v20240101 |                  |
+| SubnetPropertiesFormat                                                      | v20240101 |                  |
+| SubnetPropertiesFormat_IpAllocationMethod                                   | v20240101 |                  |
+| SubnetPropertiesFormat_IpAllocationMethod_STATUS                            | v20240101 |                  |
+| SubnetPropertiesFormat_IpConfigurationReferences                            | v20240101 |                  |
+| SubnetPropertiesFormat_IpConfigurationReferences_STATUS                     | v20240101 |                  |
+| SubnetPropertiesFormat_STATUS                                               | v20240101 |                  |
+| Subnet_STATUS                                                               | v20240101 |                  |
+| SystemData_CreatedByType_STATUS                                             | v20240101 | v20260701preview |
+| SystemData_LastModifiedByType_STATUS                                        | v20240101 | v20260701preview |
+| SystemData_STATUS                                                           | v20240101 | v20260701preview |
+| VirtualHardDisk                                                             | v20240101 |                  |
+| VirtualHardDiskProperties                                                   | v20240101 |                  |
+| VirtualHardDiskProperties_DiskFileFormat                                    | v20240101 |                  |
+| VirtualHardDiskProperties_DiskFileFormat_STATUS                             | v20240101 |                  |
+| VirtualHardDiskProperties_HyperVGeneration                                  | v20240101 |                  |
+| VirtualHardDiskProperties_HyperVGeneration_STATUS                           | v20240101 |                  |
+| VirtualHardDiskProperties_ProvisioningState_STATUS                          | v20240101 |                  |
+| VirtualHardDiskProperties_STATUS                                            | v20240101 |                  |
+| VirtualHardDiskStatus_ProvisioningStatus_STATUS                             | v20240101 |                  |
+| VirtualHardDiskStatus_ProvisioningStatus_Status_STATUS                      | v20240101 |                  |
+| VirtualHardDiskStatus_STATUS                                                | v20240101 |                  |
+| VirtualHardDisk_STATUS                                                      | v20240101 |                  |
+| VirtualHardDisk_Spec                                                        | v20240101 |                  |
+| VirtualMachineConfigAgentInstanceView_STATUS                                | v20240101 |                  |
+| VirtualMachineInstance                                                      | v20240101 |                  |
+| VirtualMachineInstanceProperties                                            | v20240101 |                  |
+| VirtualMachineInstanceProperties_HardwareProfile                            | v20240101 |                  |
+| VirtualMachineInstanceProperties_HardwareProfile_DynamicMemoryConfig        | v20240101 |                  |
+| VirtualMachineInstanceProperties_HardwareProfile_DynamicMemoryConfig_STATUS | v20240101 |                  |
+| VirtualMachineInstanceProperties_HardwareProfile_STATUS                     | v20240101 |                  |
+| VirtualMachineInstanceProperties_HardwareProfile_VmSize                     | v20240101 |                  |
+| VirtualMachineInstanceProperties_HardwareProfile_VmSize_STATUS              | v20240101 |                  |
+| VirtualMachineInstanceProperties_NetworkProfile                             | v20240101 |                  |
+| VirtualMachineInstanceProperties_NetworkProfile_NetworkInterfaces           | v20240101 |                  |
+| VirtualMachineInstanceProperties_NetworkProfile_NetworkInterfaces_STATUS    | v20240101 |                  |
+| VirtualMachineInstanceProperties_NetworkProfile_STATUS                      | v20240101 |                  |
+| VirtualMachineInstanceProperties_OsProfile                                  | v20240101 |                  |
+| VirtualMachineInstanceProperties_OsProfile_LinuxConfiguration               | v20240101 |                  |
+| VirtualMachineInstanceProperties_OsProfile_LinuxConfiguration_STATUS        | v20240101 |                  |
+| VirtualMachineInstanceProperties_OsProfile_STATUS                           | v20240101 |                  |
+| VirtualMachineInstanceProperties_OsProfile_WindowsConfiguration             | v20240101 |                  |
+| VirtualMachineInstanceProperties_OsProfile_WindowsConfiguration_STATUS      | v20240101 |                  |
+| VirtualMachineInstanceProperties_ProvisioningState_STATUS                   | v20240101 |                  |
+| VirtualMachineInstanceProperties_STATUS                                     | v20240101 |                  |
+| VirtualMachineInstanceProperties_SecurityProfile                            | v20240101 |                  |
+| VirtualMachineInstanceProperties_SecurityProfile_STATUS                     | v20240101 |                  |
+| VirtualMachineInstanceProperties_SecurityProfile_SecurityType               | v20240101 |                  |
+| VirtualMachineInstanceProperties_SecurityProfile_SecurityType_STATUS        | v20240101 |                  |
+| VirtualMachineInstanceProperties_SecurityProfile_UefiSettings               | v20240101 |                  |
+| VirtualMachineInstanceProperties_SecurityProfile_UefiSettings_STATUS        | v20240101 |                  |
+| VirtualMachineInstanceProperties_StorageProfile                             | v20240101 |                  |
+| VirtualMachineInstanceProperties_StorageProfile_DataDisks                   | v20240101 |                  |
+| VirtualMachineInstanceProperties_StorageProfile_DataDisks_STATUS            | v20240101 |                  |
+| VirtualMachineInstanceProperties_StorageProfile_ImageReference              | v20240101 |                  |
+| VirtualMachineInstanceProperties_StorageProfile_ImageReference_STATUS       | v20240101 |                  |
+| VirtualMachineInstanceProperties_StorageProfile_OsDisk                      | v20240101 |                  |
+| VirtualMachineInstanceProperties_StorageProfile_OsDisk_OsType               | v20240101 |                  |
+| VirtualMachineInstanceProperties_StorageProfile_OsDisk_OsType_STATUS        | v20240101 |                  |
+| VirtualMachineInstanceProperties_StorageProfile_OsDisk_STATUS               | v20240101 |                  |
+| VirtualMachineInstanceProperties_StorageProfile_STATUS                      | v20240101 |                  |
+| VirtualMachineInstanceStatus_PowerState_STATUS                              | v20240101 |                  |
+| VirtualMachineInstanceStatus_ProvisioningStatus_STATUS                      | v20240101 |                  |
+| VirtualMachineInstanceStatus_ProvisioningStatus_Status_STATUS               | v20240101 |                  |
+| VirtualMachineInstanceStatus_STATUS                                         | v20240101 |                  |
+| VirtualMachineInstanceView_STATUS                                           | v20240101 |                  |
+| VirtualMachineInstance_Name_Spec                                            | v20240101 |                  |
+| VirtualMachineInstance_STATUS                                               | v20240101 |                  |
+| VirtualMachineInstance_Spec                                                 | v20240101 |                  |
+| VirtualMachineInstancesGuestAgent                                           | v20240101 |                  |
+| VirtualMachineInstancesGuestAgent_STATUS                                    | v20240101 |                  |
+| VirtualMachineInstancesGuestAgent_Spec                                      | v20240101 |                  |
+| VirtualMachineInstances_GuestAgent_Name_Spec                                | v20240101 |                  |
+| VirtualNetwork                                                              |           | v20260701preview |
+| VirtualNetworkAddressSpace                                                  |           | v20260701preview |
+| VirtualNetworkAddressSpace_STATUS                                           |           | v20260701preview |
+| VirtualNetworkArmReference                                                  |           | v20260701preview |
+| VirtualNetworkArmReference_STATUS                                           |           | v20260701preview |
+| VirtualNetworkDhcpOptions                                                   |           | v20260701preview |
+| VirtualNetworkDhcpOptions_STATUS                                            |           | v20260701preview |
+| VirtualNetworkProperties                                                    |           | v20260701preview |
+| VirtualNetworkProperties_STATUS                                             |           | v20260701preview |
+| VirtualNetworkStatusProvisioningStatus_STATUS                               |           | v20260701preview |
+| VirtualNetworkStatus_STATUS                                                 |           | v20260701preview |
+| VirtualNetworkSubnetArmReference                                            |           | v20260701preview |
+| VirtualNetworkSubnetArmReference_STATUS                                     |           | v20260701preview |
+| VirtualNetworkSubnetIpConfigurationReference_STATUS                         |           | v20260701preview |
+| VirtualNetworkSubnetProperties                                              |           | v20260701preview |
+| VirtualNetworkSubnetProperties_STATUS                                       |           | v20260701preview |
+| VirtualNetworkSubnetStatusProvisioningStatus_STATUS                         |           | v20260701preview |
+| VirtualNetworkSubnetStatus_STATUS                                           |           | v20260701preview |
+| VirtualNetwork_STATUS                                                       |           | v20260701preview |
+| VirtualNetwork_Spec                                                         |           | v20260701preview |
+| VirtualNetworksSubnet                                                       |           | v20260701preview |
+| VirtualNetworksSubnet_STATUS                                                |           | v20260701preview |
+| VirtualNetworksSubnet_Spec                                                  |           | v20260701preview |

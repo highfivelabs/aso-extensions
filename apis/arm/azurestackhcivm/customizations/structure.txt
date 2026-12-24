@@ -3,11 +3,25 @@ github.com/highfivelabs/aso-extensions/apis/arm/azurestackhcivm/customizations
 ------------------------------------------------------------------------------
 GalleryImageExtension: Object (0 properties)
 
+LoadBalancerExtension: Object (0 properties)
+
 LogicalNetworkExtension: Object (0 properties)
 
 MarketplaceGalleryImageExtension: Object (0 properties)
 
+NatGatewayExtension: Object (0 properties)
+
+NatGatewaysInboundRuleExtension: Object (0 properties)
+
 NetworkInterfaceExtension: Object (0 properties)
+
+NetworkSecurityGroupExtension: Object (0 properties)
+
+NetworkSecurityGroupsSecurityRuleExtension: Object (0 properties)
+
+PublicIPAddressExtension: Object (0 properties)
+
+SnapshotExtension: Object (0 properties)
 
 StorageContainerExtension: Object (0 properties)
 
@@ -16,4 +30,8 @@ VirtualHardDiskExtension: Object (0 properties)
 VirtualMachineInstanceExtension: Object (0 properties)
 
 VirtualMachineInstancesGuestAgentExtension: Object (0 properties)
+
+VirtualNetworkExtension: Object (0 properties)
+
+VirtualNetworksSubnetExtension: Object (0 properties)
 

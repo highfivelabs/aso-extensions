@@ -270,13 +270,22 @@ azurestackhci.azure.hfl.dev/EdgeMachinesDeploymentSetting,Microsoft.AzureStackHC
 azurestackhci.azure.hfl.dev/EdgeMachinesDisk,Microsoft.AzureStackHCI/edgeMachines/disks,conformance,,no Upjet resource,,,,,,,,
 azurestackhci.azure.hfl.dev/EdgeMachinesSecuritySetting,Microsoft.AzureStackHCI/edgeMachines/securitySettings,conformance,,no Upjet resource,,,,,,,,
 azurestackhcivm.azure.hfl.dev/GalleryImage,Microsoft.AzureStackHCI/galleryImages,conformance,,no Upjet resource,,,,,,,,
+azurestackhcivm.azure.hfl.dev/LoadBalancer,Microsoft.AzureStackHCI/loadBalancers,conformance,,no Upjet resource,,,,,,,,
 azurestackhcivm.azure.hfl.dev/LogicalNetwork,Microsoft.AzureStackHCI/logicalNetworks,conformance,,no Upjet resource,,,,,,,,
 azurestackhcivm.azure.hfl.dev/MarketplaceGalleryImage,Microsoft.AzureStackHCI/marketplaceGalleryImages,conformance,azurerm_stack_hci_marketplace_gallery_image,false,0,0,0,0,0,0,0,agrees
+azurestackhcivm.azure.hfl.dev/NatGateway,Microsoft.AzureStackHCI/natGateways,conformance,,no Upjet resource,,,,,,,,
+azurestackhcivm.azure.hfl.dev/NatGatewaysInboundRule,Microsoft.AzureStackHCI/natGateways/inboundRules,conformance,,no Upjet resource,,,,,,,,
 azurestackhcivm.azure.hfl.dev/NetworkInterface,Microsoft.AzureStackHCI/networkInterfaces,conformance,azurerm_stack_hci_network_interface,false,0,0,0,0,0,0,0,agrees
+azurestackhcivm.azure.hfl.dev/NetworkSecurityGroup,Microsoft.AzureStackHCI/networkSecurityGroups,conformance,,no Upjet resource,,,,,,,,
+azurestackhcivm.azure.hfl.dev/NetworkSecurityGroupsSecurityRule,Microsoft.AzureStackHCI/networkSecurityGroups/securityRules,conformance,,no Upjet resource,,,,,,,,
+azurestackhcivm.azure.hfl.dev/PublicIPAddress,Microsoft.AzureStackHCI/publicIPAddresses,conformance,,no Upjet resource,,,,,,,,
+azurestackhcivm.azure.hfl.dev/Snapshot,Microsoft.AzureStackHCI/snapshots,conformance,,no Upjet resource,,,,,,,,
 azurestackhcivm.azure.hfl.dev/StorageContainer,Microsoft.AzureStackHCI/storageContainers,conformance,azurerm_stack_hci_storage_path,false,0,0,0,0,0,0,0,agrees
 azurestackhcivm.azure.hfl.dev/VirtualHardDisk,Microsoft.AzureStackHCI/virtualHardDisks,conformance,azurerm_stack_hci_virtual_hard_disk,false,0,0,0,0,0,0,0,agrees
 azurestackhcivm.azure.hfl.dev/VirtualMachineInstance,Microsoft.AzureStackHCI/virtualMachineInstances,conformance,,no Upjet resource,,,,,,,,
 azurestackhcivm.azure.hfl.dev/VirtualMachineInstancesGuestAgent,Microsoft.AzureStackHCI/virtualMachineInstances/guestAgents,conformance,,no Upjet resource,,,,,,,,
+azurestackhcivm.azure.hfl.dev/VirtualNetwork,Microsoft.AzureStackHCI/virtualNetworks,conformance,,no Upjet resource,,,,,,,,
+azurestackhcivm.azure.hfl.dev/VirtualNetworksSubnet,Microsoft.AzureStackHCI/virtualNetworks/subnets,conformance,,no Upjet resource,,,,,,,,
 baremetalinfrastructure.azure.hfl.dev/BareMetalStorageInstance,Microsoft.BareMetalInfrastructure/bareMetalStorageInstances,conformance,,no Upjet resource,,,,,,,,
 batch.azure.hfl.dev/BatchAccountsApplication,Microsoft.Batch/batchAccounts/applications,conformance,azurerm_batch_application,false,0,0,0,0,0,0,0,agrees
 batch.azure.hfl.dev/BatchAccountsPool,Microsoft.Batch/batchAccounts/pools,conformance,azurerm_batch_pool,false,0,0,0,0,0,0,0,agrees
@@ -898,6 +907,18 @@ logic.azure.hfl.dev/IntegrationAccountsPartner,Microsoft.Logic/integrationAccoun
 logic.azure.hfl.dev/IntegrationAccountsSchema,Microsoft.Logic/integrationAccounts/schemas,conformance,azurerm_logic_app_integration_account_schema,true,0,2,0,0,0,1,1,agrees
 logic.azure.hfl.dev/IntegrationAccountsSession,Microsoft.Logic/integrationAccounts/sessions,conformance,azurerm_logic_app_integration_account_session,true,0,2,0,0,0,1,0,agrees
 logic.azure.hfl.dev/Workflow,Microsoft.Logic/workflows,conformance,azurerm_logic_app_workflow,true,0,1,0,0,0,1,0,agrees
+m365securityandcompliance.azure.hfl.dev/EDMUploadPrivateEndpointConnection,Microsoft.M365SecurityAndCompliance/privateLinkServicesForEDMUpload/privateEndpointConnections,conformance,,no Upjet resource,,,,,,,,
+m365securityandcompliance.azure.hfl.dev/M365ComplianceCenterPrivateEndpointConnection,Microsoft.M365SecurityAndCompliance/privateLinkServicesForM365ComplianceCenter/privateEndpointConnections,conformance,,no Upjet resource,,,,,,,,
+m365securityandcompliance.azure.hfl.dev/M365SecurityCenterPrivateEndpointConnection,Microsoft.M365SecurityAndCompliance/privateLinkServicesForM365SecurityCenter/privateEndpointConnections,conformance,,no Upjet resource,,,,,,,,
+m365securityandcompliance.azure.hfl.dev/MIPPolicySyncPrivateEndpointConnection,Microsoft.M365SecurityAndCompliance/privateLinkServicesForMIPPolicySync/privateEndpointConnections,conformance,,no Upjet resource,,,,,,,,
+m365securityandcompliance.azure.hfl.dev/O365ManagementActivityAPIPrivateEndpointConnection,Microsoft.M365SecurityAndCompliance/privateLinkServicesForO365ManagementActivityAPI/privateEndpointConnections,conformance,,no Upjet resource,,,,,,,,
+m365securityandcompliance.azure.hfl.dev/PrivateLinkServicesForEDMUpload,Microsoft.M365SecurityAndCompliance/privateLinkServicesForEDMUpload,conformance,,no Upjet resource,,,,,,,,
+m365securityandcompliance.azure.hfl.dev/PrivateLinkServicesForM365ComplianceCenter,Microsoft.M365SecurityAndCompliance/privateLinkServicesForM365ComplianceCenter,conformance,,no Upjet resource,,,,,,,,
+m365securityandcompliance.azure.hfl.dev/PrivateLinkServicesForM365SecurityCenter,Microsoft.M365SecurityAndCompliance/privateLinkServicesForM365SecurityCenter,conformance,,no Upjet resource,,,,,,,,
+m365securityandcompliance.azure.hfl.dev/PrivateLinkServicesForMIPPolicySync,Microsoft.M365SecurityAndCompliance/privateLinkServicesForMIPPolicySync,conformance,,no Upjet resource,,,,,,,,
+m365securityandcompliance.azure.hfl.dev/PrivateLinkServicesForO365ManagementActivityAPI,Microsoft.M365SecurityAndCompliance/privateLinkServicesForO365ManagementActivityAPI,conformance,,no Upjet resource,,,,,,,,
+m365securityandcompliance.azure.hfl.dev/PrivateLinkServicesForSCCPowershell,Microsoft.M365SecurityAndCompliance/privateLinkServicesForSCCPowershell,conformance,,no Upjet resource,,,,,,,,
+m365securityandcompliance.azure.hfl.dev/SCCPowershellPrivateEndpointConnection,Microsoft.M365SecurityAndCompliance/privateLinkServicesForSCCPowershell/privateEndpointConnections,conformance,,no Upjet resource,,,,,,,,
 machinelearningservices.azure.hfl.dev/RegistriesCode,Microsoft.MachineLearningServices/registries/codes,conformance,,no Upjet resource,,,,,,,,
 machinelearningservices.azure.hfl.dev/RegistriesCodesVersion,Microsoft.MachineLearningServices/registries/codes/versions,conformance,,no Upjet resource,,,,,,,,
 machinelearningservices.azure.hfl.dev/RegistriesComponent,Microsoft.MachineLearningServices/registries/components,conformance,,no Upjet resource,,,,,,,,

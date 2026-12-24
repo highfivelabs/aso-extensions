@@ -115,6 +115,8 @@ import (
 	azurestackhcivm_customizations "github.com/highfivelabs/aso-extensions/apis/arm/azurestackhcivm/customizations"
 	azurestackhcivm_v20240101 "github.com/highfivelabs/aso-extensions/apis/arm/azurestackhcivm/v20240101"
 	azurestackhcivm_v20240101s "github.com/highfivelabs/aso-extensions/apis/arm/azurestackhcivm/v20240101/storage"
+	azurestackhcivm_v20260701p "github.com/highfivelabs/aso-extensions/apis/arm/azurestackhcivm/v20260701preview"
+	azurestackhcivm_v20260701ps "github.com/highfivelabs/aso-extensions/apis/arm/azurestackhcivm/v20260701preview/storage"
 	baremetalinfrastructure_customizations "github.com/highfivelabs/aso-extensions/apis/arm/baremetalinfrastructure/customizations"
 	baremetalinfrastructure_v20230406 "github.com/highfivelabs/aso-extensions/apis/arm/baremetalinfrastructure/v20230406"
 	baremetalinfrastructure_v20230406s "github.com/highfivelabs/aso-extensions/apis/arm/baremetalinfrastructure/v20230406/storage"
@@ -475,6 +477,9 @@ import (
 	logic_customizations "github.com/highfivelabs/aso-extensions/apis/arm/logic/customizations"
 	logic_v20190501 "github.com/highfivelabs/aso-extensions/apis/arm/logic/v20190501"
 	logic_v20190501s "github.com/highfivelabs/aso-extensions/apis/arm/logic/v20190501/storage"
+	m365securityandcompliance_customizations "github.com/highfivelabs/aso-extensions/apis/arm/m365securityandcompliance/customizations"
+	m365securityandcompliance_v20210325p "github.com/highfivelabs/aso-extensions/apis/arm/m365securityandcompliance/v20210325preview"
+	m365securityandcompliance_v20210325ps "github.com/highfivelabs/aso-extensions/apis/arm/m365securityandcompliance/v20210325preview/storage"
 	machinelearningservices_customizations "github.com/highfivelabs/aso-extensions/apis/arm/machinelearningservices/customizations"
 	machinelearningservices_v20260901 "github.com/highfivelabs/aso-extensions/apis/arm/machinelearningservices/v20260901"
 	machinelearningservices_v20260901s "github.com/highfivelabs/aso-extensions/apis/arm/machinelearningservices/v20260901/storage"
@@ -2825,6 +2830,15 @@ func getKnownStorageTypes() []*registration.StorageType {
 			},
 		},
 	})
+	result = append(result, &registration.StorageType{Obj: new(azurestackhcivm_v20260701p.LoadBalancer)})
+	result = append(result, &registration.StorageType{Obj: new(azurestackhcivm_v20260701p.NatGateway)})
+	result = append(result, &registration.StorageType{Obj: new(azurestackhcivm_v20260701p.NatGatewaysInboundRule)})
+	result = append(result, &registration.StorageType{Obj: new(azurestackhcivm_v20260701p.NetworkSecurityGroup)})
+	result = append(result, &registration.StorageType{Obj: new(azurestackhcivm_v20260701p.NetworkSecurityGroupsSecurityRule)})
+	result = append(result, &registration.StorageType{Obj: new(azurestackhcivm_v20260701p.PublicIPAddress)})
+	result = append(result, &registration.StorageType{Obj: new(azurestackhcivm_v20260701p.Snapshot)})
+	result = append(result, &registration.StorageType{Obj: new(azurestackhcivm_v20260701p.VirtualNetwork)})
+	result = append(result, &registration.StorageType{Obj: new(azurestackhcivm_v20260701p.VirtualNetworksSubnet)})
 	result = append(result, &registration.StorageType{Obj: new(baremetalinfrastructure_v20230406.BareMetalStorageInstance)})
 	result = append(result, &registration.StorageType{Obj: new(batch_v20250601.BatchAccountsApplication)})
 	result = append(result, &registration.StorageType{
@@ -6823,6 +6837,18 @@ func getKnownStorageTypes() []*registration.StorageType {
 	result = append(result, &registration.StorageType{Obj: new(logic_v20190501.IntegrationAccountsSchema)})
 	result = append(result, &registration.StorageType{Obj: new(logic_v20190501.IntegrationAccountsSession)})
 	result = append(result, &registration.StorageType{Obj: new(logic_v20190501.Workflow)})
+	result = append(result, &registration.StorageType{Obj: new(m365securityandcompliance_v20210325p.EDMUploadPrivateEndpointConnection)})
+	result = append(result, &registration.StorageType{Obj: new(m365securityandcompliance_v20210325p.M365ComplianceCenterPrivateEndpointConnection)})
+	result = append(result, &registration.StorageType{Obj: new(m365securityandcompliance_v20210325p.M365SecurityCenterPrivateEndpointConnection)})
+	result = append(result, &registration.StorageType{Obj: new(m365securityandcompliance_v20210325p.MIPPolicySyncPrivateEndpointConnection)})
+	result = append(result, &registration.StorageType{Obj: new(m365securityandcompliance_v20210325p.O365ManagementActivityAPIPrivateEndpointConnection)})
+	result = append(result, &registration.StorageType{Obj: new(m365securityandcompliance_v20210325p.PrivateLinkServicesForEDMUpload)})
+	result = append(result, &registration.StorageType{Obj: new(m365securityandcompliance_v20210325p.PrivateLinkServicesForM365ComplianceCenter)})
+	result = append(result, &registration.StorageType{Obj: new(m365securityandcompliance_v20210325p.PrivateLinkServicesForM365SecurityCenter)})
+	result = append(result, &registration.StorageType{Obj: new(m365securityandcompliance_v20210325p.PrivateLinkServicesForMIPPolicySync)})
+	result = append(result, &registration.StorageType{Obj: new(m365securityandcompliance_v20210325p.PrivateLinkServicesForO365ManagementActivityAPI)})
+	result = append(result, &registration.StorageType{Obj: new(m365securityandcompliance_v20210325p.PrivateLinkServicesForSCCPowershell)})
+	result = append(result, &registration.StorageType{Obj: new(m365securityandcompliance_v20210325p.SCCPowershellPrivateEndpointConnection)})
 	result = append(result, &registration.StorageType{Obj: new(machinelearningservices_v20260901.RegistriesCode)})
 	result = append(result, &registration.StorageType{Obj: new(machinelearningservices_v20260901.RegistriesCodesVersion)})
 	result = append(result, &registration.StorageType{Obj: new(machinelearningservices_v20260901.RegistriesComponent)})
@@ -11119,6 +11145,28 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(azurestackhcivm_v20240101s.VirtualHardDisk)},
 		&registration.KnownType{Obj: new(azurestackhcivm_v20240101s.VirtualMachineInstance)},
 		&registration.KnownType{Obj: new(azurestackhcivm_v20240101s.VirtualMachineInstancesGuestAgent)})
+	result = append(
+		result,
+		&registration.KnownType{Obj: new(azurestackhcivm_v20260701p.LoadBalancer)},
+		&registration.KnownType{Obj: new(azurestackhcivm_v20260701p.NatGateway)},
+		&registration.KnownType{Obj: new(azurestackhcivm_v20260701p.NatGatewaysInboundRule)},
+		&registration.KnownType{Obj: new(azurestackhcivm_v20260701p.NetworkSecurityGroup)},
+		&registration.KnownType{Obj: new(azurestackhcivm_v20260701p.NetworkSecurityGroupsSecurityRule)},
+		&registration.KnownType{Obj: new(azurestackhcivm_v20260701p.PublicIPAddress)},
+		&registration.KnownType{Obj: new(azurestackhcivm_v20260701p.Snapshot)},
+		&registration.KnownType{Obj: new(azurestackhcivm_v20260701p.VirtualNetwork)},
+		&registration.KnownType{Obj: new(azurestackhcivm_v20260701p.VirtualNetworksSubnet)})
+	result = append(
+		result,
+		&registration.KnownType{Obj: new(azurestackhcivm_v20260701ps.LoadBalancer)},
+		&registration.KnownType{Obj: new(azurestackhcivm_v20260701ps.NatGateway)},
+		&registration.KnownType{Obj: new(azurestackhcivm_v20260701ps.NatGatewaysInboundRule)},
+		&registration.KnownType{Obj: new(azurestackhcivm_v20260701ps.NetworkSecurityGroup)},
+		&registration.KnownType{Obj: new(azurestackhcivm_v20260701ps.NetworkSecurityGroupsSecurityRule)},
+		&registration.KnownType{Obj: new(azurestackhcivm_v20260701ps.PublicIPAddress)},
+		&registration.KnownType{Obj: new(azurestackhcivm_v20260701ps.Snapshot)},
+		&registration.KnownType{Obj: new(azurestackhcivm_v20260701ps.VirtualNetwork)},
+		&registration.KnownType{Obj: new(azurestackhcivm_v20260701ps.VirtualNetworksSubnet)})
 	result = append(result, &registration.KnownType{Obj: new(baremetalinfrastructure_v20230406.BareMetalStorageInstance)})
 	result = append(result, &registration.KnownType{Obj: new(baremetalinfrastructure_v20230406s.BareMetalStorageInstance)})
 	result = append(result, &registration.KnownType{Obj: new(batch_v20250601.BatchAccountsApplication)}, &registration.KnownType{Obj: new(batch_v20250601.BatchAccountsPool)})
@@ -12597,6 +12645,34 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(logic_v20190501s.IntegrationAccountsSchema)},
 		&registration.KnownType{Obj: new(logic_v20190501s.IntegrationAccountsSession)},
 		&registration.KnownType{Obj: new(logic_v20190501s.Workflow)})
+	result = append(
+		result,
+		&registration.KnownType{Obj: new(m365securityandcompliance_v20210325p.EDMUploadPrivateEndpointConnection)},
+		&registration.KnownType{Obj: new(m365securityandcompliance_v20210325p.M365ComplianceCenterPrivateEndpointConnection)},
+		&registration.KnownType{Obj: new(m365securityandcompliance_v20210325p.M365SecurityCenterPrivateEndpointConnection)},
+		&registration.KnownType{Obj: new(m365securityandcompliance_v20210325p.MIPPolicySyncPrivateEndpointConnection)},
+		&registration.KnownType{Obj: new(m365securityandcompliance_v20210325p.O365ManagementActivityAPIPrivateEndpointConnection)},
+		&registration.KnownType{Obj: new(m365securityandcompliance_v20210325p.PrivateLinkServicesForEDMUpload)},
+		&registration.KnownType{Obj: new(m365securityandcompliance_v20210325p.PrivateLinkServicesForM365ComplianceCenter)},
+		&registration.KnownType{Obj: new(m365securityandcompliance_v20210325p.PrivateLinkServicesForM365SecurityCenter)},
+		&registration.KnownType{Obj: new(m365securityandcompliance_v20210325p.PrivateLinkServicesForMIPPolicySync)},
+		&registration.KnownType{Obj: new(m365securityandcompliance_v20210325p.PrivateLinkServicesForO365ManagementActivityAPI)},
+		&registration.KnownType{Obj: new(m365securityandcompliance_v20210325p.PrivateLinkServicesForSCCPowershell)},
+		&registration.KnownType{Obj: new(m365securityandcompliance_v20210325p.SCCPowershellPrivateEndpointConnection)})
+	result = append(
+		result,
+		&registration.KnownType{Obj: new(m365securityandcompliance_v20210325ps.EDMUploadPrivateEndpointConnection)},
+		&registration.KnownType{Obj: new(m365securityandcompliance_v20210325ps.M365ComplianceCenterPrivateEndpointConnection)},
+		&registration.KnownType{Obj: new(m365securityandcompliance_v20210325ps.M365SecurityCenterPrivateEndpointConnection)},
+		&registration.KnownType{Obj: new(m365securityandcompliance_v20210325ps.MIPPolicySyncPrivateEndpointConnection)},
+		&registration.KnownType{Obj: new(m365securityandcompliance_v20210325ps.O365ManagementActivityAPIPrivateEndpointConnection)},
+		&registration.KnownType{Obj: new(m365securityandcompliance_v20210325ps.PrivateLinkServicesForEDMUpload)},
+		&registration.KnownType{Obj: new(m365securityandcompliance_v20210325ps.PrivateLinkServicesForM365ComplianceCenter)},
+		&registration.KnownType{Obj: new(m365securityandcompliance_v20210325ps.PrivateLinkServicesForM365SecurityCenter)},
+		&registration.KnownType{Obj: new(m365securityandcompliance_v20210325ps.PrivateLinkServicesForMIPPolicySync)},
+		&registration.KnownType{Obj: new(m365securityandcompliance_v20210325ps.PrivateLinkServicesForO365ManagementActivityAPI)},
+		&registration.KnownType{Obj: new(m365securityandcompliance_v20210325ps.PrivateLinkServicesForSCCPowershell)},
+		&registration.KnownType{Obj: new(m365securityandcompliance_v20210325ps.SCCPowershellPrivateEndpointConnection)})
 	result = append(
 		result,
 		&registration.KnownType{Obj: new(machinelearningservices_v20260901.RegistriesCode)},
@@ -14258,6 +14334,8 @@ func createScheme() *runtime.Scheme {
 	_ = azurestackhci_v20261001s.AddToScheme(scheme)
 	_ = azurestackhcivm_v20240101.AddToScheme(scheme)
 	_ = azurestackhcivm_v20240101s.AddToScheme(scheme)
+	_ = azurestackhcivm_v20260701p.AddToScheme(scheme)
+	_ = azurestackhcivm_v20260701ps.AddToScheme(scheme)
 	_ = baremetalinfrastructure_v20230406.AddToScheme(scheme)
 	_ = baremetalinfrastructure_v20230406s.AddToScheme(scheme)
 	_ = batch_v20250601.AddToScheme(scheme)
@@ -14520,6 +14598,8 @@ func createScheme() *runtime.Scheme {
 	_ = loadtestservice_v20250901s.AddToScheme(scheme)
 	_ = logic_v20190501.AddToScheme(scheme)
 	_ = logic_v20190501s.AddToScheme(scheme)
+	_ = m365securityandcompliance_v20210325p.AddToScheme(scheme)
+	_ = m365securityandcompliance_v20210325ps.AddToScheme(scheme)
 	_ = machinelearningservices_v20260901.AddToScheme(scheme)
 	_ = machinelearningservices_v20260901s.AddToScheme(scheme)
 	_ = maintenance_v20230401.AddToScheme(scheme)
@@ -15025,13 +15105,22 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &azurestackhci_customizations.EdgeMachinesDiskExtension{})
 	result = append(result, &azurestackhci_customizations.EdgeMachinesSecuritySettingExtension{})
 	result = append(result, &azurestackhcivm_customizations.GalleryImageExtension{})
+	result = append(result, &azurestackhcivm_customizations.LoadBalancerExtension{})
 	result = append(result, &azurestackhcivm_customizations.LogicalNetworkExtension{})
 	result = append(result, &azurestackhcivm_customizations.MarketplaceGalleryImageExtension{})
+	result = append(result, &azurestackhcivm_customizations.NatGatewayExtension{})
+	result = append(result, &azurestackhcivm_customizations.NatGatewaysInboundRuleExtension{})
 	result = append(result, &azurestackhcivm_customizations.NetworkInterfaceExtension{})
+	result = append(result, &azurestackhcivm_customizations.NetworkSecurityGroupExtension{})
+	result = append(result, &azurestackhcivm_customizations.NetworkSecurityGroupsSecurityRuleExtension{})
+	result = append(result, &azurestackhcivm_customizations.PublicIPAddressExtension{})
+	result = append(result, &azurestackhcivm_customizations.SnapshotExtension{})
 	result = append(result, &azurestackhcivm_customizations.StorageContainerExtension{})
 	result = append(result, &azurestackhcivm_customizations.VirtualHardDiskExtension{})
 	result = append(result, &azurestackhcivm_customizations.VirtualMachineInstanceExtension{})
 	result = append(result, &azurestackhcivm_customizations.VirtualMachineInstancesGuestAgentExtension{})
+	result = append(result, &azurestackhcivm_customizations.VirtualNetworkExtension{})
+	result = append(result, &azurestackhcivm_customizations.VirtualNetworksSubnetExtension{})
 	result = append(result, &baremetalinfrastructure_customizations.BareMetalStorageInstanceExtension{})
 	result = append(result, &batch_customizations.BatchAccountsApplicationExtension{})
 	result = append(result, &batch_customizations.BatchAccountsPoolExtension{})
@@ -15651,6 +15740,18 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &logic_customizations.IntegrationAccountsSchemaExtension{})
 	result = append(result, &logic_customizations.IntegrationAccountsSessionExtension{})
 	result = append(result, &logic_customizations.WorkflowExtension{})
+	result = append(result, &m365securityandcompliance_customizations.EDMUploadPrivateEndpointConnectionExtension{})
+	result = append(result, &m365securityandcompliance_customizations.M365ComplianceCenterPrivateEndpointConnectionExtension{})
+	result = append(result, &m365securityandcompliance_customizations.M365SecurityCenterPrivateEndpointConnectionExtension{})
+	result = append(result, &m365securityandcompliance_customizations.MIPPolicySyncPrivateEndpointConnectionExtension{})
+	result = append(result, &m365securityandcompliance_customizations.O365ManagementActivityAPIPrivateEndpointConnectionExtension{})
+	result = append(result, &m365securityandcompliance_customizations.PrivateLinkServicesForEDMUploadExtension{})
+	result = append(result, &m365securityandcompliance_customizations.PrivateLinkServicesForM365ComplianceCenterExtension{})
+	result = append(result, &m365securityandcompliance_customizations.PrivateLinkServicesForM365SecurityCenterExtension{})
+	result = append(result, &m365securityandcompliance_customizations.PrivateLinkServicesForMIPPolicySyncExtension{})
+	result = append(result, &m365securityandcompliance_customizations.PrivateLinkServicesForO365ManagementActivityAPIExtension{})
+	result = append(result, &m365securityandcompliance_customizations.PrivateLinkServicesForSCCPowershellExtension{})
+	result = append(result, &m365securityandcompliance_customizations.SCCPowershellPrivateEndpointConnectionExtension{})
 	result = append(result, &machinelearningservices_customizations.RegistriesCodeExtension{})
 	result = append(result, &machinelearningservices_customizations.RegistriesCodesVersionExtension{})
 	result = append(result, &machinelearningservices_customizations.RegistriesComponentExtension{})
