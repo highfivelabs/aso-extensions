@@ -22,6 +22,11 @@
 #   back into every pkg/ pull request and exceeds the 30-minute lint job limit.
 # - Full-module compilation and vetting (task build, go vet ./...) catch
 #   cross-package breaks in importers; lint-weekly.yml lints ./... in full.
+#
+# Why not packages with generated files only: .golangci.yml drops every
+# finding in a generated file (exclusions.generated), so such a package can
+# report none, and loading them takes the time: 828 changed packages outran the
+# 25-minute limit, and 39 of them have a hand-written file.
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
@@ -53,6 +58,23 @@ has_go_files() {
     fi
   done
   return 1
+}
+
+# has_handwritten_go DIR: succeeds unless every .go file in DIR, tests too, has
+# Go's standard line for generated code before its package clause. That is
+# narrower than what golangci-lint leaves out with generated: lax ("code
+# generated" or "do not edit" in any comment there), so a file it would report
+# on always counts as hand-written here, and so does any other wording. If awk
+# fails, the package is linted.
+has_handwritten_go() {
+  local open
+  open="$(awk '
+    FNR == 1 { if (open != "") exit; open = FILENAME }
+    /^\/\/ Code generated .* DO NOT EDIT\.\r?$/ { open = ""; nextfile }
+    /^package / { exit }
+    END { if (open != "") print open }
+  ' "$1"/*.go)" || return 0
+  [[ -n "${open}" ]]
 }
 
 select_packages() {
@@ -89,9 +111,13 @@ select_packages() {
   done
 
   if [[ -n "${raw}" ]]; then
-    pkgs="$(printf '%s' "${raw}" | sort -u | paste -sd' ' -)"
-  elif [[ "${config_changed}" == 1 ]] && has_go_files "pkg/util/set"; then
-    # A PR that only edits .golangci.yml still validates the config parses.
+    pkgs="$(printf '%s' "${raw}" | sort -u | while IFS= read -r p; do
+      if has_handwritten_go "${p}"; then printf '%s\n' "${p}"; fi
+    done | paste -sd' ' -)"
+  fi
+  if [[ -z "${pkgs}" && "${config_changed}" == 1 ]] && has_go_files "pkg/util/set"; then
+    # A PR that edits .golangci.yml and nothing to lint still validates that
+    # the config parses.
     pkgs="./pkg/util/set"
   fi
 

@@ -98,7 +98,7 @@ tasks:
         if [[ -n "{{.BASE}}" ]]; then
           pkgs="$(hack/ci/lint-packages.sh "{{.BASE}}" HEAD)"
           if [[ -z "${pkgs}" ]]; then
-            echo "lint: no Go packages changed since {{.BASE}}"
+            echo "lint: no Go package changed since {{.BASE}} needs linting"
             exit 0
           fi
           args+=(--new-from-merge-base "$(git merge-base "{{.BASE}}" HEAD)")
