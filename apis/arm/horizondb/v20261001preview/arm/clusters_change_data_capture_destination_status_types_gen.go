@@ -75,8 +75,8 @@ func (details *ChangeDataCaptureDestinationDetails_STATUS) UnmarshalJSON(data []
 	if err != nil {
 		return err
 	}
-	discriminator := rawJson["protocol"]
-	if discriminator == "Native" {
+	discriminator := rawJson["destinationType"]
+	if discriminator == "Fabric" {
 		details.Fabric = &FabricDestinationDetails_STATUS{}
 		return json.Unmarshal(data, details.Fabric)
 	}
@@ -111,10 +111,10 @@ var changeDataCaptureDestinationEffectiveState_STATUS_Values = map[string]Change
 
 type FabricDestinationDetails_STATUS struct {
 	// DestinationType: The destination family.
-	DestinationType *ChangeDataCaptureDestinationType_STATUS `json:"destinationType,omitempty"`
+	DestinationType ChangeDataCaptureDestinationType_STATUS `json:"destinationType,omitempty"`
 
 	// Protocol: Specifies the Microsoft Fabric native destination protocol.
-	Protocol ChangeDataCaptureProtocol_STATUS `json:"protocol,omitempty"`
+	Protocol *ChangeDataCaptureProtocol_STATUS `json:"protocol,omitempty"`
 
 	// WorkspaceId: The opaque identifier of the Microsoft Fabric workspace that owns the destination artifact.
 	WorkspaceId *string `json:"workspaceId,omitempty"`

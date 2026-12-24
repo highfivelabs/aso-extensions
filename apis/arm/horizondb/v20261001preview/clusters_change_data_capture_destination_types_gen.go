@@ -1501,19 +1501,19 @@ func (details *FabricDestinationDetails) ConvertToARM(resolved genruntime.Conver
 
 	// Set property "DestinationType":
 	if details.DestinationType != nil {
-		var temp string
-		temp = string(*details.DestinationType)
-		destinationType := arm.ChangeDataCaptureDestinationType(temp)
-		result.DestinationType = &destinationType
+		var temp arm.ChangeDataCaptureDestinationType
+		var temp1 string
+		temp1 = string(*details.DestinationType)
+		temp = arm.ChangeDataCaptureDestinationType(temp1)
+		result.DestinationType = temp
 	}
 
 	// Set property "Protocol":
 	if details.Protocol != nil {
-		var temp arm.ChangeDataCaptureProtocol
-		var temp1 string
-		temp1 = string(*details.Protocol)
-		temp = arm.ChangeDataCaptureProtocol(temp1)
-		result.Protocol = temp
+		var temp string
+		temp = string(*details.Protocol)
+		protocol := arm.ChangeDataCaptureProtocol(temp)
+		result.Protocol = &protocol
 	}
 
 	// Set property "WorkspaceId":
@@ -1537,19 +1537,19 @@ func (details *FabricDestinationDetails) PopulateFromARM(owner genruntime.Arbitr
 	}
 
 	// Set property "DestinationType":
-	if typedInput.DestinationType != nil {
-		var temp string
-		temp = string(*typedInput.DestinationType)
-		destinationType := ChangeDataCaptureDestinationType(temp)
-		details.DestinationType = &destinationType
-	}
+	var temp ChangeDataCaptureDestinationType
+	var temp1 string
+	temp1 = string(typedInput.DestinationType)
+	temp = ChangeDataCaptureDestinationType(temp1)
+	details.DestinationType = &temp
 
 	// Set property "Protocol":
-	var temp ChangeDataCaptureProtocol
-	var temp1 string
-	temp1 = string(typedInput.Protocol)
-	temp = ChangeDataCaptureProtocol(temp1)
-	details.Protocol = &temp
+	if typedInput.Protocol != nil {
+		var protocolTemp string
+		protocolTemp = string(*typedInput.Protocol)
+		protocol := ChangeDataCaptureProtocol(protocolTemp)
+		details.Protocol = &protocol
+	}
 
 	// Set property "WorkspaceId":
 	if typedInput.WorkspaceId != nil {
@@ -1676,19 +1676,19 @@ func (details *FabricDestinationDetails_STATUS) PopulateFromARM(owner genruntime
 	}
 
 	// Set property "DestinationType":
-	if typedInput.DestinationType != nil {
-		var temp string
-		temp = string(*typedInput.DestinationType)
-		destinationType := ChangeDataCaptureDestinationType_STATUS(temp)
-		details.DestinationType = &destinationType
-	}
+	var temp ChangeDataCaptureDestinationType_STATUS
+	var temp1 string
+	temp1 = string(typedInput.DestinationType)
+	temp = ChangeDataCaptureDestinationType_STATUS(temp1)
+	details.DestinationType = &temp
 
 	// Set property "Protocol":
-	var temp ChangeDataCaptureProtocol_STATUS
-	var temp1 string
-	temp1 = string(typedInput.Protocol)
-	temp = ChangeDataCaptureProtocol_STATUS(temp1)
-	details.Protocol = &temp
+	if typedInput.Protocol != nil {
+		var protocolTemp string
+		protocolTemp = string(*typedInput.Protocol)
+		protocol := ChangeDataCaptureProtocol_STATUS(protocolTemp)
+		details.Protocol = &protocol
+	}
 
 	// Set property "WorkspaceId":
 	if typedInput.WorkspaceId != nil {

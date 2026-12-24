@@ -217,9 +217,9 @@ ClustersChangeDataCaptureDestination_STATUS: Object (6 properties)
 │   │   └── "Enabled"
 │   ├── Destination: *Object (1 property)
 │   │   └── Fabric: *Object (3 properties)
-│   │       ├── DestinationType: *Enum (1 value)
+│   │       ├── DestinationType: Enum (1 value)
 │   │       │   └── "Fabric"
-│   │       ├── Protocol: Enum (1 value)
+│   │       ├── Protocol: *Enum (1 value)
 │   │       │   └── "Native"
 │   │       └── WorkspaceId: *string
 │   ├── EffectiveState: *Enum (7 values)
@@ -264,9 +264,9 @@ ClustersChangeDataCaptureDestination_Spec: Object (2 properties)
     │   └── "Enabled"
     └── Destination: *Object (1 property)
         └── Fabric: *Object (3 properties)
-            ├── DestinationType: *Enum (1 value)
+            ├── DestinationType: Enum (1 value)
             │   └── "Fabric"
-            ├── Protocol: Enum (1 value)
+            ├── Protocol: *Enum (1 value)
             │   └── "Native"
             └── WorkspaceId: *string
 

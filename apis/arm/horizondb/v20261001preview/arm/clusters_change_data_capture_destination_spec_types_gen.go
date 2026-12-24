@@ -75,10 +75,10 @@ func (details *ChangeDataCaptureDestinationDetails) UnmarshalJSON(data []byte) e
 
 type FabricDestinationDetails struct {
 	// DestinationType: The destination family.
-	DestinationType *ChangeDataCaptureDestinationType `json:"destinationType,omitempty"`
+	DestinationType ChangeDataCaptureDestinationType `json:"destinationType,omitempty"`
 
 	// Protocol: Specifies the Microsoft Fabric native destination protocol.
-	Protocol ChangeDataCaptureProtocol `json:"protocol,omitempty"`
+	Protocol *ChangeDataCaptureProtocol `json:"protocol,omitempty"`
 
 	// WorkspaceId: The opaque identifier of the Microsoft Fabric workspace that owns the destination artifact.
 	WorkspaceId *string `json:"workspaceId,omitempty"`

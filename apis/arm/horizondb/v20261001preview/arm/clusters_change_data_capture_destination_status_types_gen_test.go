@@ -253,8 +253,8 @@ func FabricDestinationDetails_STATUSGenerator() *rapid.Generator[FabricDestinati
 		return fabricDestinationDetails_STATUSGenerator
 	}
 
-	destinationType := rapid.Ptr(rapid.SampledFrom([]ChangeDataCaptureDestinationType_STATUS{ChangeDataCaptureDestinationType_STATUS_Fabric}), true)
-	protocol := rapid.SampledFrom([]ChangeDataCaptureProtocol_STATUS{ChangeDataCaptureProtocol_STATUS_Native})
+	destinationType := rapid.SampledFrom([]ChangeDataCaptureDestinationType_STATUS{ChangeDataCaptureDestinationType_STATUS_Fabric})
+	protocol := rapid.Ptr(rapid.SampledFrom([]ChangeDataCaptureProtocol_STATUS{ChangeDataCaptureProtocol_STATUS_Native}), true)
 	workspaceId := rapid.Ptr(rapid.String(), true)
 
 	fabricDestinationDetails_STATUSGenerator = rapid.Custom(func(t *rapid.T) FabricDestinationDetails_STATUS {
