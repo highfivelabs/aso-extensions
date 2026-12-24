@@ -285,6 +285,11 @@ spec:
           rule: '!has(oldSelf.spec) || !has(oldSelf.spec.azureName) || size(oldSelf.spec.azureName)
             == 0 || (has(self.spec) && has(self.spec.azureName) && self.spec.azureName
             == oldSelf.spec.azureName)'
+        - fieldPath: .spec.userId
+          message: 'userId cannot be changed: it is whose view this is'
+          reason: FieldValueForbidden
+          rule: has(self.spec.userId) == has(oldSelf.spec.userId) && (!has(self.spec.userId)
+            || self.spec.userId == oldSelf.spec.userId)
     served: true
     storage: true
     subresources:
