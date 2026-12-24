@@ -19,7 +19,8 @@ import (
 // resource is in Azure already, with no poller to follow it, as after a
 // restart of the manager while Azure was making it: nothing is sent and the
 // object is not Ready until Azure has made it. A new object whose resource
-// Azure failed to make before sends it. Once an object has made its resource,
+// Azure failed to make before sends it, also when that resource holds what the
+// object would send. Once an object has made its resource,
 // no PUT follows, whatever Azure says of the resource later: failed,
 // cancelled, or gone, which the Ready condition reports.
 func TestCreatedOnceWaitsForAzure(t *testing.T) {
@@ -90,5 +91,33 @@ func TestCreatedOnceWaitsForAzure(t *testing.T) {
 	time.Sleep(time.Second)
 	if n := requests("PUT", id); n != 1 {
 		t.Fatalf("%d PUTs of an address made once, want 1", n)
+	}
+
+	// The object deleted, and its failed resource left in Azure with all it was
+	// sent: a new object like it sends it again rather than finding it there.
+	kept, id := address("kept", "Failed")
+	eventually(t, timeout, "an address to make twice", ready(kept))
+	if err := change(t, kept, func(a *edgeorder.Address) {
+		a.Annotations = map[string]string{"serviceoperator.azure.com/reconcile-policy": "detach-on-delete"}
+	}); err != nil {
+		t.Fatal(err)
+	}
+	spec := *kept.Spec.DeepCopy()
+	if err := k8s.Delete(ctx, kept); err != nil {
+		t.Fatal(err)
+	}
+	eventually(t, timeout, "the address's object gone", gone(kept))
+	if !armFake.HasResource(id) {
+		t.Fatal("the detached address is gone from Azure")
+	}
+	armFake.SetProvisioningState(id, "Failed")
+	sent := requests("PUT", id)
+	recreated := &edgeorder.Address{ObjectMeta: metav1.ObjectMeta{Namespace: ns, Name: "kept"}, Spec: spec}
+	if err := k8s.Create(ctx, recreated); err != nil {
+		t.Fatal(err)
+	}
+	eventually(t, timeout, "the new object Ready", ready(recreated))
+	if n := requests("PUT", id); n != sent+1 {
+		t.Fatalf("%d PUTs for a new object whose resource had failed, want 1", n-sent)
 	}
 }
