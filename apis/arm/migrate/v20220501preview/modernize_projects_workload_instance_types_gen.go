@@ -1519,15 +1519,11 @@ func (properties *WorkloadInstanceModelProperties_STATUS) AssignProperties_To_Wo
 }
 
 type WorkloadInstanceModelCustomProperties struct {
-	// +kubebuilder:validation:Required
-	// InstanceType: Gets or sets the instance type.
-	InstanceType *WorkloadInstanceModelCustomProperties_InstanceType `json:"instanceType,omitempty"`
+	// ApacheTomcat: Mutually exclusive with all other properties
+	ApacheTomcat *ApacheTomcatWorkloadInstanceModelCustomProperties `json:"apacheTomcatWorkload,omitempty"`
 
-	// WebAppArmReference: Gets or sets the Web application ARM id.
-	WebAppArmReference *genruntime.ResourceReference `armReference:"WebAppArmId" json:"webAppArmReference,omitempty"`
-
-	// WebAppSiteName: Gets or sets the Web application site name.
-	WebAppSiteName *string `json:"webAppSiteName,omitempty"`
+	// IIS: Mutually exclusive with all other properties
+	IIS *IISWorkloadInstanceModelCustomProperties `json:"iisWorkload,omitempty"`
 }
 
 var _ genruntime.ARMTransformer = &WorkloadInstanceModelCustomProperties{}
@@ -1539,28 +1535,24 @@ func (properties *WorkloadInstanceModelCustomProperties) ConvertToARM(resolved g
 	}
 	result := &arm.WorkloadInstanceModelCustomProperties{}
 
-	// Set property "InstanceType":
-	if properties.InstanceType != nil {
-		var temp string
-		temp = string(*properties.InstanceType)
-		instanceType := arm.WorkloadInstanceModelCustomProperties_InstanceType(temp)
-		result.InstanceType = &instanceType
-	}
-
-	// Set property "WebAppArmId":
-	if properties.WebAppArmReference != nil {
-		webAppArmReferenceARMID, err := resolved.ResolvedReferences.Lookup(*properties.WebAppArmReference)
+	// Set property "ApacheTomcat":
+	if properties.ApacheTomcat != nil {
+		apacheTomcat_ARM, err := properties.ApacheTomcat.ConvertToARM(resolved)
 		if err != nil {
 			return nil, err
 		}
-		webAppArmReference := webAppArmReferenceARMID
-		result.WebAppArmId = &webAppArmReference
+		apacheTomcat := *apacheTomcat_ARM.(*arm.ApacheTomcatWorkloadInstanceModelCustomProperties)
+		result.ApacheTomcat = &apacheTomcat
 	}
 
-	// Set property "WebAppSiteName":
-	if properties.WebAppSiteName != nil {
-		webAppSiteName := *properties.WebAppSiteName
-		result.WebAppSiteName = &webAppSiteName
+	// Set property "IIS":
+	if properties.IIS != nil {
+		iis_ARM, err := properties.IIS.ConvertToARM(resolved)
+		if err != nil {
+			return nil, err
+		}
+		iis := *iis_ARM.(*arm.IISWorkloadInstanceModelCustomProperties)
+		result.IIS = &iis
 	}
 	return result, nil
 }
@@ -1577,20 +1569,26 @@ func (properties *WorkloadInstanceModelCustomProperties) PopulateFromARM(owner g
 		return fmt.Errorf("unexpected type supplied for PopulateFromARM() function. Expected arm.WorkloadInstanceModelCustomProperties, got %T", armInput)
 	}
 
-	// Set property "InstanceType":
-	if typedInput.InstanceType != nil {
-		var temp string
-		temp = string(*typedInput.InstanceType)
-		instanceType := WorkloadInstanceModelCustomProperties_InstanceType(temp)
-		properties.InstanceType = &instanceType
+	// Set property "ApacheTomcat":
+	if typedInput.ApacheTomcat != nil {
+		var apacheTomcat1 ApacheTomcatWorkloadInstanceModelCustomProperties
+		err := apacheTomcat1.PopulateFromARM(owner, *typedInput.ApacheTomcat)
+		if err != nil {
+			return err
+		}
+		apacheTomcat := apacheTomcat1
+		properties.ApacheTomcat = &apacheTomcat
 	}
 
-	// no assignment for property "WebAppArmReference"
-
-	// Set property "WebAppSiteName":
-	if typedInput.WebAppSiteName != nil {
-		webAppSiteName := *typedInput.WebAppSiteName
-		properties.WebAppSiteName = &webAppSiteName
+	// Set property "IIS":
+	if typedInput.IIS != nil {
+		var iis1 IISWorkloadInstanceModelCustomProperties
+		err := iis1.PopulateFromARM(owner, *typedInput.IIS)
+		if err != nil {
+			return err
+		}
+		iis := iis1
+		properties.IIS = &iis
 	}
 
 	// No error
@@ -1600,25 +1598,29 @@ func (properties *WorkloadInstanceModelCustomProperties) PopulateFromARM(owner g
 // AssignProperties_From_WorkloadInstanceModelCustomProperties populates our WorkloadInstanceModelCustomProperties from the provided source WorkloadInstanceModelCustomProperties
 func (properties *WorkloadInstanceModelCustomProperties) AssignProperties_From_WorkloadInstanceModelCustomProperties(source *storage.WorkloadInstanceModelCustomProperties) error {
 
-	// InstanceType
-	if source.InstanceType != nil {
-		instanceType := *source.InstanceType
-		instanceTypeTemp := genruntime.ToEnum(instanceType, workloadInstanceModelCustomProperties_InstanceType_Values)
-		properties.InstanceType = &instanceTypeTemp
+	// ApacheTomcat
+	if source.ApacheTomcat != nil {
+		var apacheTomcat ApacheTomcatWorkloadInstanceModelCustomProperties
+		err := apacheTomcat.AssignProperties_From_ApacheTomcatWorkloadInstanceModelCustomProperties(source.ApacheTomcat)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_From_ApacheTomcatWorkloadInstanceModelCustomProperties() to populate field ApacheTomcat")
+		}
+		properties.ApacheTomcat = &apacheTomcat
 	} else {
-		properties.InstanceType = nil
+		properties.ApacheTomcat = nil
 	}
 
-	// WebAppArmReference
-	if source.WebAppArmReference != nil {
-		webAppArmReference := source.WebAppArmReference.Copy()
-		properties.WebAppArmReference = &webAppArmReference
+	// IIS
+	if source.IIS != nil {
+		var iis IISWorkloadInstanceModelCustomProperties
+		err := iis.AssignProperties_From_IISWorkloadInstanceModelCustomProperties(source.IIS)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_From_IISWorkloadInstanceModelCustomProperties() to populate field IIS")
+		}
+		properties.IIS = &iis
 	} else {
-		properties.WebAppArmReference = nil
+		properties.IIS = nil
 	}
-
-	// WebAppSiteName
-	properties.WebAppSiteName = genruntime.ClonePointerToString(source.WebAppSiteName)
 
 	// No error
 	return nil
@@ -1629,24 +1631,29 @@ func (properties *WorkloadInstanceModelCustomProperties) AssignProperties_To_Wor
 	// Create a new property bag
 	propertyBag := genruntime.NewPropertyBag()
 
-	// InstanceType
-	if properties.InstanceType != nil {
-		instanceType := string(*properties.InstanceType)
-		destination.InstanceType = &instanceType
+	// ApacheTomcat
+	if properties.ApacheTomcat != nil {
+		var apacheTomcat storage.ApacheTomcatWorkloadInstanceModelCustomProperties
+		err := properties.ApacheTomcat.AssignProperties_To_ApacheTomcatWorkloadInstanceModelCustomProperties(&apacheTomcat)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_To_ApacheTomcatWorkloadInstanceModelCustomProperties() to populate field ApacheTomcat")
+		}
+		destination.ApacheTomcat = &apacheTomcat
 	} else {
-		destination.InstanceType = nil
+		destination.ApacheTomcat = nil
 	}
 
-	// WebAppArmReference
-	if properties.WebAppArmReference != nil {
-		webAppArmReference := properties.WebAppArmReference.Copy()
-		destination.WebAppArmReference = &webAppArmReference
+	// IIS
+	if properties.IIS != nil {
+		var iis storage.IISWorkloadInstanceModelCustomProperties
+		err := properties.IIS.AssignProperties_To_IISWorkloadInstanceModelCustomProperties(&iis)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_To_IISWorkloadInstanceModelCustomProperties() to populate field IIS")
+		}
+		destination.IIS = &iis
 	} else {
-		destination.WebAppArmReference = nil
+		destination.IIS = nil
 	}
-
-	// WebAppSiteName
-	destination.WebAppSiteName = genruntime.ClonePointerToString(properties.WebAppSiteName)
 
 	// Update the property bag
 	if len(propertyBag) > 0 {
@@ -1662,38 +1669,40 @@ func (properties *WorkloadInstanceModelCustomProperties) AssignProperties_To_Wor
 // Initialize_From_WorkloadInstanceModelCustomProperties_STATUS populates our WorkloadInstanceModelCustomProperties from the provided source WorkloadInstanceModelCustomProperties_STATUS
 func (properties *WorkloadInstanceModelCustomProperties) Initialize_From_WorkloadInstanceModelCustomProperties_STATUS(source *WorkloadInstanceModelCustomProperties_STATUS) error {
 
-	// InstanceType
-	if source.InstanceType != nil {
-		instanceType := genruntime.ToEnum(string(*source.InstanceType), workloadInstanceModelCustomProperties_InstanceType_Values)
-		properties.InstanceType = &instanceType
+	// ApacheTomcat
+	if source.ApacheTomcat != nil {
+		var apacheTomcat ApacheTomcatWorkloadInstanceModelCustomProperties
+		err := apacheTomcat.Initialize_From_ApacheTomcatWorkloadInstanceModelCustomProperties_STATUS(source.ApacheTomcat)
+		if err != nil {
+			return eris.Wrap(err, "calling Initialize_From_ApacheTomcatWorkloadInstanceModelCustomProperties_STATUS() to populate field ApacheTomcat")
+		}
+		properties.ApacheTomcat = &apacheTomcat
 	} else {
-		properties.InstanceType = nil
+		properties.ApacheTomcat = nil
 	}
 
-	// WebAppArmReference
-	if source.WebAppArmId != nil {
-		webAppArmReference := genruntime.CreateResourceReferenceFromARMID(*source.WebAppArmId)
-		properties.WebAppArmReference = &webAppArmReference
+	// IIS
+	if source.IIS != nil {
+		var iis IISWorkloadInstanceModelCustomProperties
+		err := iis.Initialize_From_IISWorkloadInstanceModelCustomProperties_STATUS(source.IIS)
+		if err != nil {
+			return eris.Wrap(err, "calling Initialize_From_IISWorkloadInstanceModelCustomProperties_STATUS() to populate field IIS")
+		}
+		properties.IIS = &iis
 	} else {
-		properties.WebAppArmReference = nil
+		properties.IIS = nil
 	}
-
-	// WebAppSiteName
-	properties.WebAppSiteName = genruntime.ClonePointerToString(source.WebAppSiteName)
 
 	// No error
 	return nil
 }
 
 type WorkloadInstanceModelCustomProperties_STATUS struct {
-	// InstanceType: Gets or sets the instance type.
-	InstanceType *WorkloadInstanceModelCustomProperties_InstanceType_STATUS `json:"instanceType,omitempty"`
+	// ApacheTomcat: Mutually exclusive with all other properties
+	ApacheTomcat *ApacheTomcatWorkloadInstanceModelCustomProperties_STATUS `json:"apacheTomcatWorkload,omitempty"`
 
-	// WebAppArmId: Gets or sets the Web application ARM id.
-	WebAppArmId *string `json:"webAppArmId,omitempty"`
-
-	// WebAppSiteName: Gets or sets the Web application site name.
-	WebAppSiteName *string `json:"webAppSiteName,omitempty"`
+	// IIS: Mutually exclusive with all other properties
+	IIS *IISWorkloadInstanceModelCustomProperties_STATUS `json:"iisWorkload,omitempty"`
 }
 
 var _ genruntime.FromARMConverter = &WorkloadInstanceModelCustomProperties_STATUS{}
@@ -1710,24 +1719,26 @@ func (properties *WorkloadInstanceModelCustomProperties_STATUS) PopulateFromARM(
 		return fmt.Errorf("unexpected type supplied for PopulateFromARM() function. Expected arm.WorkloadInstanceModelCustomProperties_STATUS, got %T", armInput)
 	}
 
-	// Set property "InstanceType":
-	if typedInput.InstanceType != nil {
-		var temp string
-		temp = string(*typedInput.InstanceType)
-		instanceType := WorkloadInstanceModelCustomProperties_InstanceType_STATUS(temp)
-		properties.InstanceType = &instanceType
+	// Set property "ApacheTomcat":
+	if typedInput.ApacheTomcat != nil {
+		var apacheTomcat1 ApacheTomcatWorkloadInstanceModelCustomProperties_STATUS
+		err := apacheTomcat1.PopulateFromARM(owner, *typedInput.ApacheTomcat)
+		if err != nil {
+			return err
+		}
+		apacheTomcat := apacheTomcat1
+		properties.ApacheTomcat = &apacheTomcat
 	}
 
-	// Set property "WebAppArmId":
-	if typedInput.WebAppArmId != nil {
-		webAppArmId := *typedInput.WebAppArmId
-		properties.WebAppArmId = &webAppArmId
-	}
-
-	// Set property "WebAppSiteName":
-	if typedInput.WebAppSiteName != nil {
-		webAppSiteName := *typedInput.WebAppSiteName
-		properties.WebAppSiteName = &webAppSiteName
+	// Set property "IIS":
+	if typedInput.IIS != nil {
+		var iis1 IISWorkloadInstanceModelCustomProperties_STATUS
+		err := iis1.PopulateFromARM(owner, *typedInput.IIS)
+		if err != nil {
+			return err
+		}
+		iis := iis1
+		properties.IIS = &iis
 	}
 
 	// No error
@@ -1737,20 +1748,29 @@ func (properties *WorkloadInstanceModelCustomProperties_STATUS) PopulateFromARM(
 // AssignProperties_From_WorkloadInstanceModelCustomProperties_STATUS populates our WorkloadInstanceModelCustomProperties_STATUS from the provided source WorkloadInstanceModelCustomProperties_STATUS
 func (properties *WorkloadInstanceModelCustomProperties_STATUS) AssignProperties_From_WorkloadInstanceModelCustomProperties_STATUS(source *storage.WorkloadInstanceModelCustomProperties_STATUS) error {
 
-	// InstanceType
-	if source.InstanceType != nil {
-		instanceType := *source.InstanceType
-		instanceTypeTemp := genruntime.ToEnum(instanceType, workloadInstanceModelCustomProperties_InstanceType_STATUS_Values)
-		properties.InstanceType = &instanceTypeTemp
+	// ApacheTomcat
+	if source.ApacheTomcat != nil {
+		var apacheTomcat ApacheTomcatWorkloadInstanceModelCustomProperties_STATUS
+		err := apacheTomcat.AssignProperties_From_ApacheTomcatWorkloadInstanceModelCustomProperties_STATUS(source.ApacheTomcat)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_From_ApacheTomcatWorkloadInstanceModelCustomProperties_STATUS() to populate field ApacheTomcat")
+		}
+		properties.ApacheTomcat = &apacheTomcat
 	} else {
-		properties.InstanceType = nil
+		properties.ApacheTomcat = nil
 	}
 
-	// WebAppArmId
-	properties.WebAppArmId = genruntime.ClonePointerToString(source.WebAppArmId)
-
-	// WebAppSiteName
-	properties.WebAppSiteName = genruntime.ClonePointerToString(source.WebAppSiteName)
+	// IIS
+	if source.IIS != nil {
+		var iis IISWorkloadInstanceModelCustomProperties_STATUS
+		err := iis.AssignProperties_From_IISWorkloadInstanceModelCustomProperties_STATUS(source.IIS)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_From_IISWorkloadInstanceModelCustomProperties_STATUS() to populate field IIS")
+		}
+		properties.IIS = &iis
+	} else {
+		properties.IIS = nil
+	}
 
 	// No error
 	return nil
@@ -1761,19 +1781,29 @@ func (properties *WorkloadInstanceModelCustomProperties_STATUS) AssignProperties
 	// Create a new property bag
 	propertyBag := genruntime.NewPropertyBag()
 
-	// InstanceType
-	if properties.InstanceType != nil {
-		instanceType := string(*properties.InstanceType)
-		destination.InstanceType = &instanceType
+	// ApacheTomcat
+	if properties.ApacheTomcat != nil {
+		var apacheTomcat storage.ApacheTomcatWorkloadInstanceModelCustomProperties_STATUS
+		err := properties.ApacheTomcat.AssignProperties_To_ApacheTomcatWorkloadInstanceModelCustomProperties_STATUS(&apacheTomcat)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_To_ApacheTomcatWorkloadInstanceModelCustomProperties_STATUS() to populate field ApacheTomcat")
+		}
+		destination.ApacheTomcat = &apacheTomcat
 	} else {
-		destination.InstanceType = nil
+		destination.ApacheTomcat = nil
 	}
 
-	// WebAppArmId
-	destination.WebAppArmId = genruntime.ClonePointerToString(properties.WebAppArmId)
-
-	// WebAppSiteName
-	destination.WebAppSiteName = genruntime.ClonePointerToString(properties.WebAppSiteName)
+	// IIS
+	if properties.IIS != nil {
+		var iis storage.IISWorkloadInstanceModelCustomProperties_STATUS
+		err := properties.IIS.AssignProperties_To_IISWorkloadInstanceModelCustomProperties_STATUS(&iis)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_To_IISWorkloadInstanceModelCustomProperties_STATUS() to populate field IIS")
+		}
+		destination.IIS = &iis
+	} else {
+		destination.IIS = nil
+	}
 
 	// Update the property bag
 	if len(propertyBag) > 0 {
@@ -1843,31 +1873,5705 @@ var workloadInstanceModelProperties_ReplicationStatus_STATUS_Values = map[string
 	"scheduled":   WorkloadInstanceModelProperties_ReplicationStatus_STATUS_Scheduled,
 }
 
-// +kubebuilder:validation:Enum={"ApacheTomcatWorkload","IISWorkload"}
-type WorkloadInstanceModelCustomProperties_InstanceType string
+type ApacheTomcatWorkloadInstanceModelCustomProperties struct {
+	// ApacheTomcatWebApplication: ApacheTomcat web application.
+	ApacheTomcatWebApplication *ApacheTomcatWebApplication `json:"apacheTomcatWebApplication,omitempty"`
 
-const (
-	WorkloadInstanceModelCustomProperties_InstanceType_ApacheTomcatWorkload = WorkloadInstanceModelCustomProperties_InstanceType("ApacheTomcatWorkload")
-	WorkloadInstanceModelCustomProperties_InstanceType_IISWorkload          = WorkloadInstanceModelCustomProperties_InstanceType("IISWorkload")
-)
+	// +kubebuilder:validation:Required
+	// InstanceType: Gets or sets the instance type.
+	InstanceType *ApacheTomcatWorkloadInstanceModelCustomProperties_InstanceType `json:"instanceType,omitempty"`
 
-// Mapping from string to WorkloadInstanceModelCustomProperties_InstanceType
-var workloadInstanceModelCustomProperties_InstanceType_Values = map[string]WorkloadInstanceModelCustomProperties_InstanceType{
-	"apachetomcatworkload": WorkloadInstanceModelCustomProperties_InstanceType_ApacheTomcatWorkload,
-	"iisworkload":          WorkloadInstanceModelCustomProperties_InstanceType_IISWorkload,
+	// WebAppArmReference: Gets or sets the Web application ARM id.
+	WebAppArmReference *genruntime.ResourceReference `armReference:"WebAppArmId" json:"webAppArmReference,omitempty"`
+
+	// WebAppSiteName: Gets or sets the Web application site name.
+	WebAppSiteName *string `json:"webAppSiteName,omitempty"`
 }
 
-type WorkloadInstanceModelCustomProperties_InstanceType_STATUS string
+var _ genruntime.ARMTransformer = &ApacheTomcatWorkloadInstanceModelCustomProperties{}
+
+// ConvertToARM converts from a Kubernetes CRD object to an ARM object
+func (properties *ApacheTomcatWorkloadInstanceModelCustomProperties) ConvertToARM(resolved genruntime.ConvertToARMResolvedDetails) (interface{}, error) {
+	if properties == nil {
+		return nil, nil
+	}
+	result := &arm.ApacheTomcatWorkloadInstanceModelCustomProperties{}
+
+	// Set property "ApacheTomcatWebApplication":
+	if properties.ApacheTomcatWebApplication != nil {
+		apacheTomcatWebApplication_ARM, err := properties.ApacheTomcatWebApplication.ConvertToARM(resolved)
+		if err != nil {
+			return nil, err
+		}
+		apacheTomcatWebApplication := *apacheTomcatWebApplication_ARM.(*arm.ApacheTomcatWebApplication)
+		result.ApacheTomcatWebApplication = &apacheTomcatWebApplication
+	}
+
+	// Set property "InstanceType":
+	if properties.InstanceType != nil {
+		var temp arm.ApacheTomcatWorkloadInstanceModelCustomProperties_InstanceType
+		var temp1 string
+		temp1 = string(*properties.InstanceType)
+		temp = arm.ApacheTomcatWorkloadInstanceModelCustomProperties_InstanceType(temp1)
+		result.InstanceType = temp
+	}
+
+	// Set property "WebAppArmId":
+	if properties.WebAppArmReference != nil {
+		webAppArmReferenceARMID, err := resolved.ResolvedReferences.Lookup(*properties.WebAppArmReference)
+		if err != nil {
+			return nil, err
+		}
+		webAppArmReference := webAppArmReferenceARMID
+		result.WebAppArmId = &webAppArmReference
+	}
+
+	// Set property "WebAppSiteName":
+	if properties.WebAppSiteName != nil {
+		webAppSiteName := *properties.WebAppSiteName
+		result.WebAppSiteName = &webAppSiteName
+	}
+	return result, nil
+}
+
+// NewEmptyARMValue returns an empty ARM value suitable for deserializing into
+func (properties *ApacheTomcatWorkloadInstanceModelCustomProperties) NewEmptyARMValue() genruntime.ARMResourceStatus {
+	return &arm.ApacheTomcatWorkloadInstanceModelCustomProperties{}
+}
+
+// PopulateFromARM populates a Kubernetes CRD object from an Azure ARM object
+func (properties *ApacheTomcatWorkloadInstanceModelCustomProperties) PopulateFromARM(owner genruntime.ArbitraryOwnerReference, armInput interface{}) error {
+	typedInput, ok := armInput.(arm.ApacheTomcatWorkloadInstanceModelCustomProperties)
+	if !ok {
+		return fmt.Errorf("unexpected type supplied for PopulateFromARM() function. Expected arm.ApacheTomcatWorkloadInstanceModelCustomProperties, got %T", armInput)
+	}
+
+	// Set property "ApacheTomcatWebApplication":
+	if typedInput.ApacheTomcatWebApplication != nil {
+		var apacheTomcatWebApplication1 ApacheTomcatWebApplication
+		err := apacheTomcatWebApplication1.PopulateFromARM(owner, *typedInput.ApacheTomcatWebApplication)
+		if err != nil {
+			return err
+		}
+		apacheTomcatWebApplication := apacheTomcatWebApplication1
+		properties.ApacheTomcatWebApplication = &apacheTomcatWebApplication
+	}
+
+	// Set property "InstanceType":
+	var temp ApacheTomcatWorkloadInstanceModelCustomProperties_InstanceType
+	var temp1 string
+	temp1 = string(typedInput.InstanceType)
+	temp = ApacheTomcatWorkloadInstanceModelCustomProperties_InstanceType(temp1)
+	properties.InstanceType = &temp
+
+	// no assignment for property "WebAppArmReference"
+
+	// Set property "WebAppSiteName":
+	if typedInput.WebAppSiteName != nil {
+		webAppSiteName := *typedInput.WebAppSiteName
+		properties.WebAppSiteName = &webAppSiteName
+	}
+
+	// No error
+	return nil
+}
+
+// AssignProperties_From_ApacheTomcatWorkloadInstanceModelCustomProperties populates our ApacheTomcatWorkloadInstanceModelCustomProperties from the provided source ApacheTomcatWorkloadInstanceModelCustomProperties
+func (properties *ApacheTomcatWorkloadInstanceModelCustomProperties) AssignProperties_From_ApacheTomcatWorkloadInstanceModelCustomProperties(source *storage.ApacheTomcatWorkloadInstanceModelCustomProperties) error {
+
+	// ApacheTomcatWebApplication
+	if source.ApacheTomcatWebApplication != nil {
+		var apacheTomcatWebApplication ApacheTomcatWebApplication
+		err := apacheTomcatWebApplication.AssignProperties_From_ApacheTomcatWebApplication(source.ApacheTomcatWebApplication)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_From_ApacheTomcatWebApplication() to populate field ApacheTomcatWebApplication")
+		}
+		properties.ApacheTomcatWebApplication = &apacheTomcatWebApplication
+	} else {
+		properties.ApacheTomcatWebApplication = nil
+	}
+
+	// InstanceType
+	if source.InstanceType != nil {
+		instanceType := *source.InstanceType
+		instanceTypeTemp := genruntime.ToEnum(instanceType, apacheTomcatWorkloadInstanceModelCustomProperties_InstanceType_Values)
+		properties.InstanceType = &instanceTypeTemp
+	} else {
+		properties.InstanceType = nil
+	}
+
+	// WebAppArmReference
+	if source.WebAppArmReference != nil {
+		webAppArmReference := source.WebAppArmReference.Copy()
+		properties.WebAppArmReference = &webAppArmReference
+	} else {
+		properties.WebAppArmReference = nil
+	}
+
+	// WebAppSiteName
+	properties.WebAppSiteName = genruntime.ClonePointerToString(source.WebAppSiteName)
+
+	// No error
+	return nil
+}
+
+// AssignProperties_To_ApacheTomcatWorkloadInstanceModelCustomProperties populates the provided destination ApacheTomcatWorkloadInstanceModelCustomProperties from our ApacheTomcatWorkloadInstanceModelCustomProperties
+func (properties *ApacheTomcatWorkloadInstanceModelCustomProperties) AssignProperties_To_ApacheTomcatWorkloadInstanceModelCustomProperties(destination *storage.ApacheTomcatWorkloadInstanceModelCustomProperties) error {
+	// Create a new property bag
+	propertyBag := genruntime.NewPropertyBag()
+
+	// ApacheTomcatWebApplication
+	if properties.ApacheTomcatWebApplication != nil {
+		var apacheTomcatWebApplication storage.ApacheTomcatWebApplication
+		err := properties.ApacheTomcatWebApplication.AssignProperties_To_ApacheTomcatWebApplication(&apacheTomcatWebApplication)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_To_ApacheTomcatWebApplication() to populate field ApacheTomcatWebApplication")
+		}
+		destination.ApacheTomcatWebApplication = &apacheTomcatWebApplication
+	} else {
+		destination.ApacheTomcatWebApplication = nil
+	}
+
+	// InstanceType
+	if properties.InstanceType != nil {
+		instanceType := string(*properties.InstanceType)
+		destination.InstanceType = &instanceType
+	} else {
+		destination.InstanceType = nil
+	}
+
+	// WebAppArmReference
+	if properties.WebAppArmReference != nil {
+		webAppArmReference := properties.WebAppArmReference.Copy()
+		destination.WebAppArmReference = &webAppArmReference
+	} else {
+		destination.WebAppArmReference = nil
+	}
+
+	// WebAppSiteName
+	destination.WebAppSiteName = genruntime.ClonePointerToString(properties.WebAppSiteName)
+
+	// Update the property bag
+	if len(propertyBag) > 0 {
+		destination.PropertyBag = propertyBag
+	} else {
+		destination.PropertyBag = nil
+	}
+
+	// No error
+	return nil
+}
+
+// Initialize_From_ApacheTomcatWorkloadInstanceModelCustomProperties_STATUS populates our ApacheTomcatWorkloadInstanceModelCustomProperties from the provided source ApacheTomcatWorkloadInstanceModelCustomProperties_STATUS
+func (properties *ApacheTomcatWorkloadInstanceModelCustomProperties) Initialize_From_ApacheTomcatWorkloadInstanceModelCustomProperties_STATUS(source *ApacheTomcatWorkloadInstanceModelCustomProperties_STATUS) error {
+
+	// ApacheTomcatWebApplication
+	if source.ApacheTomcatWebApplication != nil {
+		var apacheTomcatWebApplication ApacheTomcatWebApplication
+		err := apacheTomcatWebApplication.Initialize_From_ApacheTomcatWebApplication_STATUS(source.ApacheTomcatWebApplication)
+		if err != nil {
+			return eris.Wrap(err, "calling Initialize_From_ApacheTomcatWebApplication_STATUS() to populate field ApacheTomcatWebApplication")
+		}
+		properties.ApacheTomcatWebApplication = &apacheTomcatWebApplication
+	} else {
+		properties.ApacheTomcatWebApplication = nil
+	}
+
+	// InstanceType
+	if source.InstanceType != nil {
+		instanceType := genruntime.ToEnum(string(*source.InstanceType), apacheTomcatWorkloadInstanceModelCustomProperties_InstanceType_Values)
+		properties.InstanceType = &instanceType
+	} else {
+		properties.InstanceType = nil
+	}
+
+	// WebAppArmReference
+	if source.WebAppArmId != nil {
+		webAppArmReference := genruntime.CreateResourceReferenceFromARMID(*source.WebAppArmId)
+		properties.WebAppArmReference = &webAppArmReference
+	} else {
+		properties.WebAppArmReference = nil
+	}
+
+	// WebAppSiteName
+	properties.WebAppSiteName = genruntime.ClonePointerToString(source.WebAppSiteName)
+
+	// No error
+	return nil
+}
+
+type ApacheTomcatWorkloadInstanceModelCustomProperties_STATUS struct {
+	// ApacheTomcatWebApplication: ApacheTomcat web application.
+	ApacheTomcatWebApplication *ApacheTomcatWebApplication_STATUS `json:"apacheTomcatWebApplication,omitempty"`
+
+	// InstanceType: Gets or sets the instance type.
+	InstanceType *ApacheTomcatWorkloadInstanceModelCustomProperties_InstanceType_STATUS `json:"instanceType,omitempty"`
+
+	// WebAppArmId: Gets or sets the Web application ARM id.
+	WebAppArmId *string `json:"webAppArmId,omitempty"`
+
+	// WebAppSiteName: Gets or sets the Web application site name.
+	WebAppSiteName *string `json:"webAppSiteName,omitempty"`
+}
+
+var _ genruntime.FromARMConverter = &ApacheTomcatWorkloadInstanceModelCustomProperties_STATUS{}
+
+// NewEmptyARMValue returns an empty ARM value suitable for deserializing into
+func (properties *ApacheTomcatWorkloadInstanceModelCustomProperties_STATUS) NewEmptyARMValue() genruntime.ARMResourceStatus {
+	return &arm.ApacheTomcatWorkloadInstanceModelCustomProperties_STATUS{}
+}
+
+// PopulateFromARM populates a Kubernetes CRD object from an Azure ARM object
+func (properties *ApacheTomcatWorkloadInstanceModelCustomProperties_STATUS) PopulateFromARM(owner genruntime.ArbitraryOwnerReference, armInput interface{}) error {
+	typedInput, ok := armInput.(arm.ApacheTomcatWorkloadInstanceModelCustomProperties_STATUS)
+	if !ok {
+		return fmt.Errorf("unexpected type supplied for PopulateFromARM() function. Expected arm.ApacheTomcatWorkloadInstanceModelCustomProperties_STATUS, got %T", armInput)
+	}
+
+	// Set property "ApacheTomcatWebApplication":
+	if typedInput.ApacheTomcatWebApplication != nil {
+		var apacheTomcatWebApplication1 ApacheTomcatWebApplication_STATUS
+		err := apacheTomcatWebApplication1.PopulateFromARM(owner, *typedInput.ApacheTomcatWebApplication)
+		if err != nil {
+			return err
+		}
+		apacheTomcatWebApplication := apacheTomcatWebApplication1
+		properties.ApacheTomcatWebApplication = &apacheTomcatWebApplication
+	}
+
+	// Set property "InstanceType":
+	var temp ApacheTomcatWorkloadInstanceModelCustomProperties_InstanceType_STATUS
+	var temp1 string
+	temp1 = string(typedInput.InstanceType)
+	temp = ApacheTomcatWorkloadInstanceModelCustomProperties_InstanceType_STATUS(temp1)
+	properties.InstanceType = &temp
+
+	// Set property "WebAppArmId":
+	if typedInput.WebAppArmId != nil {
+		webAppArmId := *typedInput.WebAppArmId
+		properties.WebAppArmId = &webAppArmId
+	}
+
+	// Set property "WebAppSiteName":
+	if typedInput.WebAppSiteName != nil {
+		webAppSiteName := *typedInput.WebAppSiteName
+		properties.WebAppSiteName = &webAppSiteName
+	}
+
+	// No error
+	return nil
+}
+
+// AssignProperties_From_ApacheTomcatWorkloadInstanceModelCustomProperties_STATUS populates our ApacheTomcatWorkloadInstanceModelCustomProperties_STATUS from the provided source ApacheTomcatWorkloadInstanceModelCustomProperties_STATUS
+func (properties *ApacheTomcatWorkloadInstanceModelCustomProperties_STATUS) AssignProperties_From_ApacheTomcatWorkloadInstanceModelCustomProperties_STATUS(source *storage.ApacheTomcatWorkloadInstanceModelCustomProperties_STATUS) error {
+
+	// ApacheTomcatWebApplication
+	if source.ApacheTomcatWebApplication != nil {
+		var apacheTomcatWebApplication ApacheTomcatWebApplication_STATUS
+		err := apacheTomcatWebApplication.AssignProperties_From_ApacheTomcatWebApplication_STATUS(source.ApacheTomcatWebApplication)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_From_ApacheTomcatWebApplication_STATUS() to populate field ApacheTomcatWebApplication")
+		}
+		properties.ApacheTomcatWebApplication = &apacheTomcatWebApplication
+	} else {
+		properties.ApacheTomcatWebApplication = nil
+	}
+
+	// InstanceType
+	if source.InstanceType != nil {
+		instanceType := *source.InstanceType
+		instanceTypeTemp := genruntime.ToEnum(instanceType, apacheTomcatWorkloadInstanceModelCustomProperties_InstanceType_STATUS_Values)
+		properties.InstanceType = &instanceTypeTemp
+	} else {
+		properties.InstanceType = nil
+	}
+
+	// WebAppArmId
+	properties.WebAppArmId = genruntime.ClonePointerToString(source.WebAppArmId)
+
+	// WebAppSiteName
+	properties.WebAppSiteName = genruntime.ClonePointerToString(source.WebAppSiteName)
+
+	// No error
+	return nil
+}
+
+// AssignProperties_To_ApacheTomcatWorkloadInstanceModelCustomProperties_STATUS populates the provided destination ApacheTomcatWorkloadInstanceModelCustomProperties_STATUS from our ApacheTomcatWorkloadInstanceModelCustomProperties_STATUS
+func (properties *ApacheTomcatWorkloadInstanceModelCustomProperties_STATUS) AssignProperties_To_ApacheTomcatWorkloadInstanceModelCustomProperties_STATUS(destination *storage.ApacheTomcatWorkloadInstanceModelCustomProperties_STATUS) error {
+	// Create a new property bag
+	propertyBag := genruntime.NewPropertyBag()
+
+	// ApacheTomcatWebApplication
+	if properties.ApacheTomcatWebApplication != nil {
+		var apacheTomcatWebApplication storage.ApacheTomcatWebApplication_STATUS
+		err := properties.ApacheTomcatWebApplication.AssignProperties_To_ApacheTomcatWebApplication_STATUS(&apacheTomcatWebApplication)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_To_ApacheTomcatWebApplication_STATUS() to populate field ApacheTomcatWebApplication")
+		}
+		destination.ApacheTomcatWebApplication = &apacheTomcatWebApplication
+	} else {
+		destination.ApacheTomcatWebApplication = nil
+	}
+
+	// InstanceType
+	if properties.InstanceType != nil {
+		instanceType := string(*properties.InstanceType)
+		destination.InstanceType = &instanceType
+	} else {
+		destination.InstanceType = nil
+	}
+
+	// WebAppArmId
+	destination.WebAppArmId = genruntime.ClonePointerToString(properties.WebAppArmId)
+
+	// WebAppSiteName
+	destination.WebAppSiteName = genruntime.ClonePointerToString(properties.WebAppSiteName)
+
+	// Update the property bag
+	if len(propertyBag) > 0 {
+		destination.PropertyBag = propertyBag
+	} else {
+		destination.PropertyBag = nil
+	}
+
+	// No error
+	return nil
+}
+
+type IISWorkloadInstanceModelCustomProperties struct {
+	// ContainerName: Gets or sets the container Id.
+	ContainerName *string `json:"containerName,omitempty"`
+
+	// FileshareName: Gets or sets the fileshare name.
+	FileshareName *string `json:"fileshareName,omitempty"`
+
+	// IisWebApplication: IISWeb application.
+	IisWebApplication *IISWebApplication `json:"iisWebApplication,omitempty"`
+
+	// +kubebuilder:validation:Required
+	// InstanceType: Gets or sets the instance type.
+	InstanceType *IISWorkloadInstanceModelCustomProperties_InstanceType `json:"instanceType,omitempty"`
+
+	// WebAppArmReference: Gets or sets the Web application ARM id.
+	WebAppArmReference *genruntime.ResourceReference `armReference:"WebAppArmId" json:"webAppArmReference,omitempty"`
+
+	// WebAppSiteName: Gets or sets the Web application site name.
+	WebAppSiteName *string `json:"webAppSiteName,omitempty"`
+}
+
+var _ genruntime.ARMTransformer = &IISWorkloadInstanceModelCustomProperties{}
+
+// ConvertToARM converts from a Kubernetes CRD object to an ARM object
+func (properties *IISWorkloadInstanceModelCustomProperties) ConvertToARM(resolved genruntime.ConvertToARMResolvedDetails) (interface{}, error) {
+	if properties == nil {
+		return nil, nil
+	}
+	result := &arm.IISWorkloadInstanceModelCustomProperties{}
+
+	// Set property "ContainerName":
+	if properties.ContainerName != nil {
+		containerName := *properties.ContainerName
+		result.ContainerName = &containerName
+	}
+
+	// Set property "FileshareName":
+	if properties.FileshareName != nil {
+		fileshareName := *properties.FileshareName
+		result.FileshareName = &fileshareName
+	}
+
+	// Set property "IisWebApplication":
+	if properties.IisWebApplication != nil {
+		iisWebApplication_ARM, err := properties.IisWebApplication.ConvertToARM(resolved)
+		if err != nil {
+			return nil, err
+		}
+		iisWebApplication := *iisWebApplication_ARM.(*arm.IISWebApplication)
+		result.IisWebApplication = &iisWebApplication
+	}
+
+	// Set property "InstanceType":
+	if properties.InstanceType != nil {
+		var temp arm.IISWorkloadInstanceModelCustomProperties_InstanceType
+		var temp1 string
+		temp1 = string(*properties.InstanceType)
+		temp = arm.IISWorkloadInstanceModelCustomProperties_InstanceType(temp1)
+		result.InstanceType = temp
+	}
+
+	// Set property "WebAppArmId":
+	if properties.WebAppArmReference != nil {
+		webAppArmReferenceARMID, err := resolved.ResolvedReferences.Lookup(*properties.WebAppArmReference)
+		if err != nil {
+			return nil, err
+		}
+		webAppArmReference := webAppArmReferenceARMID
+		result.WebAppArmId = &webAppArmReference
+	}
+
+	// Set property "WebAppSiteName":
+	if properties.WebAppSiteName != nil {
+		webAppSiteName := *properties.WebAppSiteName
+		result.WebAppSiteName = &webAppSiteName
+	}
+	return result, nil
+}
+
+// NewEmptyARMValue returns an empty ARM value suitable for deserializing into
+func (properties *IISWorkloadInstanceModelCustomProperties) NewEmptyARMValue() genruntime.ARMResourceStatus {
+	return &arm.IISWorkloadInstanceModelCustomProperties{}
+}
+
+// PopulateFromARM populates a Kubernetes CRD object from an Azure ARM object
+func (properties *IISWorkloadInstanceModelCustomProperties) PopulateFromARM(owner genruntime.ArbitraryOwnerReference, armInput interface{}) error {
+	typedInput, ok := armInput.(arm.IISWorkloadInstanceModelCustomProperties)
+	if !ok {
+		return fmt.Errorf("unexpected type supplied for PopulateFromARM() function. Expected arm.IISWorkloadInstanceModelCustomProperties, got %T", armInput)
+	}
+
+	// Set property "ContainerName":
+	if typedInput.ContainerName != nil {
+		containerName := *typedInput.ContainerName
+		properties.ContainerName = &containerName
+	}
+
+	// Set property "FileshareName":
+	if typedInput.FileshareName != nil {
+		fileshareName := *typedInput.FileshareName
+		properties.FileshareName = &fileshareName
+	}
+
+	// Set property "IisWebApplication":
+	if typedInput.IisWebApplication != nil {
+		var iisWebApplication1 IISWebApplication
+		err := iisWebApplication1.PopulateFromARM(owner, *typedInput.IisWebApplication)
+		if err != nil {
+			return err
+		}
+		iisWebApplication := iisWebApplication1
+		properties.IisWebApplication = &iisWebApplication
+	}
+
+	// Set property "InstanceType":
+	var temp IISWorkloadInstanceModelCustomProperties_InstanceType
+	var temp1 string
+	temp1 = string(typedInput.InstanceType)
+	temp = IISWorkloadInstanceModelCustomProperties_InstanceType(temp1)
+	properties.InstanceType = &temp
+
+	// no assignment for property "WebAppArmReference"
+
+	// Set property "WebAppSiteName":
+	if typedInput.WebAppSiteName != nil {
+		webAppSiteName := *typedInput.WebAppSiteName
+		properties.WebAppSiteName = &webAppSiteName
+	}
+
+	// No error
+	return nil
+}
+
+// AssignProperties_From_IISWorkloadInstanceModelCustomProperties populates our IISWorkloadInstanceModelCustomProperties from the provided source IISWorkloadInstanceModelCustomProperties
+func (properties *IISWorkloadInstanceModelCustomProperties) AssignProperties_From_IISWorkloadInstanceModelCustomProperties(source *storage.IISWorkloadInstanceModelCustomProperties) error {
+
+	// ContainerName
+	properties.ContainerName = genruntime.ClonePointerToString(source.ContainerName)
+
+	// FileshareName
+	properties.FileshareName = genruntime.ClonePointerToString(source.FileshareName)
+
+	// IisWebApplication
+	if source.IisWebApplication != nil {
+		var iisWebApplication IISWebApplication
+		err := iisWebApplication.AssignProperties_From_IISWebApplication(source.IisWebApplication)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_From_IISWebApplication() to populate field IisWebApplication")
+		}
+		properties.IisWebApplication = &iisWebApplication
+	} else {
+		properties.IisWebApplication = nil
+	}
+
+	// InstanceType
+	if source.InstanceType != nil {
+		instanceType := *source.InstanceType
+		instanceTypeTemp := genruntime.ToEnum(instanceType, iISWorkloadInstanceModelCustomProperties_InstanceType_Values)
+		properties.InstanceType = &instanceTypeTemp
+	} else {
+		properties.InstanceType = nil
+	}
+
+	// WebAppArmReference
+	if source.WebAppArmReference != nil {
+		webAppArmReference := source.WebAppArmReference.Copy()
+		properties.WebAppArmReference = &webAppArmReference
+	} else {
+		properties.WebAppArmReference = nil
+	}
+
+	// WebAppSiteName
+	properties.WebAppSiteName = genruntime.ClonePointerToString(source.WebAppSiteName)
+
+	// No error
+	return nil
+}
+
+// AssignProperties_To_IISWorkloadInstanceModelCustomProperties populates the provided destination IISWorkloadInstanceModelCustomProperties from our IISWorkloadInstanceModelCustomProperties
+func (properties *IISWorkloadInstanceModelCustomProperties) AssignProperties_To_IISWorkloadInstanceModelCustomProperties(destination *storage.IISWorkloadInstanceModelCustomProperties) error {
+	// Create a new property bag
+	propertyBag := genruntime.NewPropertyBag()
+
+	// ContainerName
+	destination.ContainerName = genruntime.ClonePointerToString(properties.ContainerName)
+
+	// FileshareName
+	destination.FileshareName = genruntime.ClonePointerToString(properties.FileshareName)
+
+	// IisWebApplication
+	if properties.IisWebApplication != nil {
+		var iisWebApplication storage.IISWebApplication
+		err := properties.IisWebApplication.AssignProperties_To_IISWebApplication(&iisWebApplication)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_To_IISWebApplication() to populate field IisWebApplication")
+		}
+		destination.IisWebApplication = &iisWebApplication
+	} else {
+		destination.IisWebApplication = nil
+	}
+
+	// InstanceType
+	if properties.InstanceType != nil {
+		instanceType := string(*properties.InstanceType)
+		destination.InstanceType = &instanceType
+	} else {
+		destination.InstanceType = nil
+	}
+
+	// WebAppArmReference
+	if properties.WebAppArmReference != nil {
+		webAppArmReference := properties.WebAppArmReference.Copy()
+		destination.WebAppArmReference = &webAppArmReference
+	} else {
+		destination.WebAppArmReference = nil
+	}
+
+	// WebAppSiteName
+	destination.WebAppSiteName = genruntime.ClonePointerToString(properties.WebAppSiteName)
+
+	// Update the property bag
+	if len(propertyBag) > 0 {
+		destination.PropertyBag = propertyBag
+	} else {
+		destination.PropertyBag = nil
+	}
+
+	// No error
+	return nil
+}
+
+// Initialize_From_IISWorkloadInstanceModelCustomProperties_STATUS populates our IISWorkloadInstanceModelCustomProperties from the provided source IISWorkloadInstanceModelCustomProperties_STATUS
+func (properties *IISWorkloadInstanceModelCustomProperties) Initialize_From_IISWorkloadInstanceModelCustomProperties_STATUS(source *IISWorkloadInstanceModelCustomProperties_STATUS) error {
+
+	// ContainerName
+	properties.ContainerName = genruntime.ClonePointerToString(source.ContainerName)
+
+	// FileshareName
+	properties.FileshareName = genruntime.ClonePointerToString(source.FileshareName)
+
+	// IisWebApplication
+	if source.IisWebApplication != nil {
+		var iisWebApplication IISWebApplication
+		err := iisWebApplication.Initialize_From_IISWebApplication_STATUS(source.IisWebApplication)
+		if err != nil {
+			return eris.Wrap(err, "calling Initialize_From_IISWebApplication_STATUS() to populate field IisWebApplication")
+		}
+		properties.IisWebApplication = &iisWebApplication
+	} else {
+		properties.IisWebApplication = nil
+	}
+
+	// InstanceType
+	if source.InstanceType != nil {
+		instanceType := genruntime.ToEnum(string(*source.InstanceType), iISWorkloadInstanceModelCustomProperties_InstanceType_Values)
+		properties.InstanceType = &instanceType
+	} else {
+		properties.InstanceType = nil
+	}
+
+	// WebAppArmReference
+	if source.WebAppArmId != nil {
+		webAppArmReference := genruntime.CreateResourceReferenceFromARMID(*source.WebAppArmId)
+		properties.WebAppArmReference = &webAppArmReference
+	} else {
+		properties.WebAppArmReference = nil
+	}
+
+	// WebAppSiteName
+	properties.WebAppSiteName = genruntime.ClonePointerToString(source.WebAppSiteName)
+
+	// No error
+	return nil
+}
+
+type IISWorkloadInstanceModelCustomProperties_STATUS struct {
+	// ContainerName: Gets or sets the container Id.
+	ContainerName *string `json:"containerName,omitempty"`
+
+	// FileshareName: Gets or sets the fileshare name.
+	FileshareName *string `json:"fileshareName,omitempty"`
+
+	// IisWebApplication: IISWeb application.
+	IisWebApplication *IISWebApplication_STATUS `json:"iisWebApplication,omitempty"`
+
+	// InstanceType: Gets or sets the instance type.
+	InstanceType *IISWorkloadInstanceModelCustomProperties_InstanceType_STATUS `json:"instanceType,omitempty"`
+
+	// WebAppArmId: Gets or sets the Web application ARM id.
+	WebAppArmId *string `json:"webAppArmId,omitempty"`
+
+	// WebAppSiteName: Gets or sets the Web application site name.
+	WebAppSiteName *string `json:"webAppSiteName,omitempty"`
+}
+
+var _ genruntime.FromARMConverter = &IISWorkloadInstanceModelCustomProperties_STATUS{}
+
+// NewEmptyARMValue returns an empty ARM value suitable for deserializing into
+func (properties *IISWorkloadInstanceModelCustomProperties_STATUS) NewEmptyARMValue() genruntime.ARMResourceStatus {
+	return &arm.IISWorkloadInstanceModelCustomProperties_STATUS{}
+}
+
+// PopulateFromARM populates a Kubernetes CRD object from an Azure ARM object
+func (properties *IISWorkloadInstanceModelCustomProperties_STATUS) PopulateFromARM(owner genruntime.ArbitraryOwnerReference, armInput interface{}) error {
+	typedInput, ok := armInput.(arm.IISWorkloadInstanceModelCustomProperties_STATUS)
+	if !ok {
+		return fmt.Errorf("unexpected type supplied for PopulateFromARM() function. Expected arm.IISWorkloadInstanceModelCustomProperties_STATUS, got %T", armInput)
+	}
+
+	// Set property "ContainerName":
+	if typedInput.ContainerName != nil {
+		containerName := *typedInput.ContainerName
+		properties.ContainerName = &containerName
+	}
+
+	// Set property "FileshareName":
+	if typedInput.FileshareName != nil {
+		fileshareName := *typedInput.FileshareName
+		properties.FileshareName = &fileshareName
+	}
+
+	// Set property "IisWebApplication":
+	if typedInput.IisWebApplication != nil {
+		var iisWebApplication1 IISWebApplication_STATUS
+		err := iisWebApplication1.PopulateFromARM(owner, *typedInput.IisWebApplication)
+		if err != nil {
+			return err
+		}
+		iisWebApplication := iisWebApplication1
+		properties.IisWebApplication = &iisWebApplication
+	}
+
+	// Set property "InstanceType":
+	var temp IISWorkloadInstanceModelCustomProperties_InstanceType_STATUS
+	var temp1 string
+	temp1 = string(typedInput.InstanceType)
+	temp = IISWorkloadInstanceModelCustomProperties_InstanceType_STATUS(temp1)
+	properties.InstanceType = &temp
+
+	// Set property "WebAppArmId":
+	if typedInput.WebAppArmId != nil {
+		webAppArmId := *typedInput.WebAppArmId
+		properties.WebAppArmId = &webAppArmId
+	}
+
+	// Set property "WebAppSiteName":
+	if typedInput.WebAppSiteName != nil {
+		webAppSiteName := *typedInput.WebAppSiteName
+		properties.WebAppSiteName = &webAppSiteName
+	}
+
+	// No error
+	return nil
+}
+
+// AssignProperties_From_IISWorkloadInstanceModelCustomProperties_STATUS populates our IISWorkloadInstanceModelCustomProperties_STATUS from the provided source IISWorkloadInstanceModelCustomProperties_STATUS
+func (properties *IISWorkloadInstanceModelCustomProperties_STATUS) AssignProperties_From_IISWorkloadInstanceModelCustomProperties_STATUS(source *storage.IISWorkloadInstanceModelCustomProperties_STATUS) error {
+
+	// ContainerName
+	properties.ContainerName = genruntime.ClonePointerToString(source.ContainerName)
+
+	// FileshareName
+	properties.FileshareName = genruntime.ClonePointerToString(source.FileshareName)
+
+	// IisWebApplication
+	if source.IisWebApplication != nil {
+		var iisWebApplication IISWebApplication_STATUS
+		err := iisWebApplication.AssignProperties_From_IISWebApplication_STATUS(source.IisWebApplication)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_From_IISWebApplication_STATUS() to populate field IisWebApplication")
+		}
+		properties.IisWebApplication = &iisWebApplication
+	} else {
+		properties.IisWebApplication = nil
+	}
+
+	// InstanceType
+	if source.InstanceType != nil {
+		instanceType := *source.InstanceType
+		instanceTypeTemp := genruntime.ToEnum(instanceType, iISWorkloadInstanceModelCustomProperties_InstanceType_STATUS_Values)
+		properties.InstanceType = &instanceTypeTemp
+	} else {
+		properties.InstanceType = nil
+	}
+
+	// WebAppArmId
+	properties.WebAppArmId = genruntime.ClonePointerToString(source.WebAppArmId)
+
+	// WebAppSiteName
+	properties.WebAppSiteName = genruntime.ClonePointerToString(source.WebAppSiteName)
+
+	// No error
+	return nil
+}
+
+// AssignProperties_To_IISWorkloadInstanceModelCustomProperties_STATUS populates the provided destination IISWorkloadInstanceModelCustomProperties_STATUS from our IISWorkloadInstanceModelCustomProperties_STATUS
+func (properties *IISWorkloadInstanceModelCustomProperties_STATUS) AssignProperties_To_IISWorkloadInstanceModelCustomProperties_STATUS(destination *storage.IISWorkloadInstanceModelCustomProperties_STATUS) error {
+	// Create a new property bag
+	propertyBag := genruntime.NewPropertyBag()
+
+	// ContainerName
+	destination.ContainerName = genruntime.ClonePointerToString(properties.ContainerName)
+
+	// FileshareName
+	destination.FileshareName = genruntime.ClonePointerToString(properties.FileshareName)
+
+	// IisWebApplication
+	if properties.IisWebApplication != nil {
+		var iisWebApplication storage.IISWebApplication_STATUS
+		err := properties.IisWebApplication.AssignProperties_To_IISWebApplication_STATUS(&iisWebApplication)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_To_IISWebApplication_STATUS() to populate field IisWebApplication")
+		}
+		destination.IisWebApplication = &iisWebApplication
+	} else {
+		destination.IisWebApplication = nil
+	}
+
+	// InstanceType
+	if properties.InstanceType != nil {
+		instanceType := string(*properties.InstanceType)
+		destination.InstanceType = &instanceType
+	} else {
+		destination.InstanceType = nil
+	}
+
+	// WebAppArmId
+	destination.WebAppArmId = genruntime.ClonePointerToString(properties.WebAppArmId)
+
+	// WebAppSiteName
+	destination.WebAppSiteName = genruntime.ClonePointerToString(properties.WebAppSiteName)
+
+	// Update the property bag
+	if len(propertyBag) > 0 {
+		destination.PropertyBag = propertyBag
+	} else {
+		destination.PropertyBag = nil
+	}
+
+	// No error
+	return nil
+}
+
+// ApacheTomcat web application.
+type ApacheTomcatWebApplication struct {
+	// ApplicationId: Gets or sets the web application id.
+	ApplicationId *string `json:"applicationId,omitempty"`
+
+	// ApplicationName: Gets or sets the web application name.
+	ApplicationName *string `json:"applicationName,omitempty"`
+
+	// ApplicationScratchPath: Gets or sets application scratch path.
+	ApplicationScratchPath *string `json:"applicationScratchPath,omitempty"`
+
+	// Bindings: Gets or sets the bindings for the application.
+	Bindings []Binding `json:"bindings,omitempty"`
+
+	// Configurations: Gets or sets application configuration.
+	Configurations []WebApplicationConfiguration `json:"configurations,omitempty"`
+
+	// Directories: Gets or sets application directories.
+	Directories []WebApplicationDirectory `json:"directories,omitempty"`
+
+	// DiscoveredFrameworks: Gets or sets the discovered frameworks of application.
+	DiscoveredFrameworks []WebApplicationFramework `json:"discoveredFrameworks,omitempty"`
+
+	// DisplayName: Gets or sets the display name.
+	DisplayName *string `json:"displayName,omitempty"`
+
+	// Limits: Resource Requirements.
+	Limits *ResourceRequirements `json:"limits,omitempty"`
+
+	// Path: Second level entity for virtual directories.
+	Path *DirectoryPath `json:"path,omitempty"`
+
+	// PrimaryFramework: Framework specific data for a web application.
+	PrimaryFramework *WebApplicationFramework `json:"primaryFramework,omitempty"`
+
+	// Requests: Resource Requirements.
+	Requests *ResourceRequirements `json:"requests,omitempty"`
+
+	// WebServerId: Gets or sets the web server id.
+	WebServerId *string `json:"webServerId,omitempty"`
+
+	// WebServerName: Gets or sets the web server name.
+	WebServerName *string `json:"webServerName,omitempty"`
+}
+
+var _ genruntime.ARMTransformer = &ApacheTomcatWebApplication{}
+
+// ConvertToARM converts from a Kubernetes CRD object to an ARM object
+func (application *ApacheTomcatWebApplication) ConvertToARM(resolved genruntime.ConvertToARMResolvedDetails) (interface{}, error) {
+	if application == nil {
+		return nil, nil
+	}
+	result := &arm.ApacheTomcatWebApplication{}
+
+	// Set property "ApplicationId":
+	if application.ApplicationId != nil {
+		applicationId := *application.ApplicationId
+		result.ApplicationId = &applicationId
+	}
+
+	// Set property "ApplicationName":
+	if application.ApplicationName != nil {
+		applicationName := *application.ApplicationName
+		result.ApplicationName = &applicationName
+	}
+
+	// Set property "ApplicationScratchPath":
+	if application.ApplicationScratchPath != nil {
+		applicationScratchPath := *application.ApplicationScratchPath
+		result.ApplicationScratchPath = &applicationScratchPath
+	}
+
+	// Set property "Bindings":
+	for _, item := range application.Bindings {
+		item_ARM, err := item.ConvertToARM(resolved)
+		if err != nil {
+			return nil, err
+		}
+		result.Bindings = append(result.Bindings, *item_ARM.(*arm.Binding))
+	}
+
+	// Set property "Configurations":
+	for _, item := range application.Configurations {
+		item_ARM, err := item.ConvertToARM(resolved)
+		if err != nil {
+			return nil, err
+		}
+		result.Configurations = append(result.Configurations, *item_ARM.(*arm.WebApplicationConfiguration))
+	}
+
+	// Set property "Directories":
+	for _, item := range application.Directories {
+		item_ARM, err := item.ConvertToARM(resolved)
+		if err != nil {
+			return nil, err
+		}
+		result.Directories = append(result.Directories, *item_ARM.(*arm.WebApplicationDirectory))
+	}
+
+	// Set property "DiscoveredFrameworks":
+	for _, item := range application.DiscoveredFrameworks {
+		item_ARM, err := item.ConvertToARM(resolved)
+		if err != nil {
+			return nil, err
+		}
+		result.DiscoveredFrameworks = append(result.DiscoveredFrameworks, *item_ARM.(*arm.WebApplicationFramework))
+	}
+
+	// Set property "DisplayName":
+	if application.DisplayName != nil {
+		displayName := *application.DisplayName
+		result.DisplayName = &displayName
+	}
+
+	// Set property "Limits":
+	if application.Limits != nil {
+		limits_ARM, err := application.Limits.ConvertToARM(resolved)
+		if err != nil {
+			return nil, err
+		}
+		limits := *limits_ARM.(*arm.ResourceRequirements)
+		result.Limits = &limits
+	}
+
+	// Set property "Path":
+	if application.Path != nil {
+		path_ARM, err := application.Path.ConvertToARM(resolved)
+		if err != nil {
+			return nil, err
+		}
+		path := *path_ARM.(*arm.DirectoryPath)
+		result.Path = &path
+	}
+
+	// Set property "PrimaryFramework":
+	if application.PrimaryFramework != nil {
+		primaryFramework_ARM, err := application.PrimaryFramework.ConvertToARM(resolved)
+		if err != nil {
+			return nil, err
+		}
+		primaryFramework := *primaryFramework_ARM.(*arm.WebApplicationFramework)
+		result.PrimaryFramework = &primaryFramework
+	}
+
+	// Set property "Requests":
+	if application.Requests != nil {
+		requests_ARM, err := application.Requests.ConvertToARM(resolved)
+		if err != nil {
+			return nil, err
+		}
+		requests := *requests_ARM.(*arm.ResourceRequirements)
+		result.Requests = &requests
+	}
+
+	// Set property "WebServerId":
+	if application.WebServerId != nil {
+		webServerId := *application.WebServerId
+		result.WebServerId = &webServerId
+	}
+
+	// Set property "WebServerName":
+	if application.WebServerName != nil {
+		webServerName := *application.WebServerName
+		result.WebServerName = &webServerName
+	}
+	return result, nil
+}
+
+// NewEmptyARMValue returns an empty ARM value suitable for deserializing into
+func (application *ApacheTomcatWebApplication) NewEmptyARMValue() genruntime.ARMResourceStatus {
+	return &arm.ApacheTomcatWebApplication{}
+}
+
+// PopulateFromARM populates a Kubernetes CRD object from an Azure ARM object
+func (application *ApacheTomcatWebApplication) PopulateFromARM(owner genruntime.ArbitraryOwnerReference, armInput interface{}) error {
+	typedInput, ok := armInput.(arm.ApacheTomcatWebApplication)
+	if !ok {
+		return fmt.Errorf("unexpected type supplied for PopulateFromARM() function. Expected arm.ApacheTomcatWebApplication, got %T", armInput)
+	}
+
+	// Set property "ApplicationId":
+	if typedInput.ApplicationId != nil {
+		applicationId := *typedInput.ApplicationId
+		application.ApplicationId = &applicationId
+	}
+
+	// Set property "ApplicationName":
+	if typedInput.ApplicationName != nil {
+		applicationName := *typedInput.ApplicationName
+		application.ApplicationName = &applicationName
+	}
+
+	// Set property "ApplicationScratchPath":
+	if typedInput.ApplicationScratchPath != nil {
+		applicationScratchPath := *typedInput.ApplicationScratchPath
+		application.ApplicationScratchPath = &applicationScratchPath
+	}
+
+	// Set property "Bindings":
+	for _, item := range typedInput.Bindings {
+		var item1 Binding
+		err := item1.PopulateFromARM(owner, item)
+		if err != nil {
+			return err
+		}
+		application.Bindings = append(application.Bindings, item1)
+	}
+
+	// Set property "Configurations":
+	for _, item := range typedInput.Configurations {
+		var item1 WebApplicationConfiguration
+		err := item1.PopulateFromARM(owner, item)
+		if err != nil {
+			return err
+		}
+		application.Configurations = append(application.Configurations, item1)
+	}
+
+	// Set property "Directories":
+	for _, item := range typedInput.Directories {
+		var item1 WebApplicationDirectory
+		err := item1.PopulateFromARM(owner, item)
+		if err != nil {
+			return err
+		}
+		application.Directories = append(application.Directories, item1)
+	}
+
+	// Set property "DiscoveredFrameworks":
+	for _, item := range typedInput.DiscoveredFrameworks {
+		var item1 WebApplicationFramework
+		err := item1.PopulateFromARM(owner, item)
+		if err != nil {
+			return err
+		}
+		application.DiscoveredFrameworks = append(application.DiscoveredFrameworks, item1)
+	}
+
+	// Set property "DisplayName":
+	if typedInput.DisplayName != nil {
+		displayName := *typedInput.DisplayName
+		application.DisplayName = &displayName
+	}
+
+	// Set property "Limits":
+	if typedInput.Limits != nil {
+		var limits1 ResourceRequirements
+		err := limits1.PopulateFromARM(owner, *typedInput.Limits)
+		if err != nil {
+			return err
+		}
+		limits := limits1
+		application.Limits = &limits
+	}
+
+	// Set property "Path":
+	if typedInput.Path != nil {
+		var path1 DirectoryPath
+		err := path1.PopulateFromARM(owner, *typedInput.Path)
+		if err != nil {
+			return err
+		}
+		path := path1
+		application.Path = &path
+	}
+
+	// Set property "PrimaryFramework":
+	if typedInput.PrimaryFramework != nil {
+		var primaryFramework1 WebApplicationFramework
+		err := primaryFramework1.PopulateFromARM(owner, *typedInput.PrimaryFramework)
+		if err != nil {
+			return err
+		}
+		primaryFramework := primaryFramework1
+		application.PrimaryFramework = &primaryFramework
+	}
+
+	// Set property "Requests":
+	if typedInput.Requests != nil {
+		var requests1 ResourceRequirements
+		err := requests1.PopulateFromARM(owner, *typedInput.Requests)
+		if err != nil {
+			return err
+		}
+		requests := requests1
+		application.Requests = &requests
+	}
+
+	// Set property "WebServerId":
+	if typedInput.WebServerId != nil {
+		webServerId := *typedInput.WebServerId
+		application.WebServerId = &webServerId
+	}
+
+	// Set property "WebServerName":
+	if typedInput.WebServerName != nil {
+		webServerName := *typedInput.WebServerName
+		application.WebServerName = &webServerName
+	}
+
+	// No error
+	return nil
+}
+
+// AssignProperties_From_ApacheTomcatWebApplication populates our ApacheTomcatWebApplication from the provided source ApacheTomcatWebApplication
+func (application *ApacheTomcatWebApplication) AssignProperties_From_ApacheTomcatWebApplication(source *storage.ApacheTomcatWebApplication) error {
+
+	// ApplicationId
+	application.ApplicationId = genruntime.ClonePointerToString(source.ApplicationId)
+
+	// ApplicationName
+	application.ApplicationName = genruntime.ClonePointerToString(source.ApplicationName)
+
+	// ApplicationScratchPath
+	application.ApplicationScratchPath = genruntime.ClonePointerToString(source.ApplicationScratchPath)
+
+	// Bindings
+	if source.Bindings != nil {
+		bindingList := make([]Binding, len(source.Bindings))
+		for bindingIndex, bindingItem := range source.Bindings {
+			var binding Binding
+			err := binding.AssignProperties_From_Binding(&bindingItem)
+			if err != nil {
+				return eris.Wrap(err, "calling AssignProperties_From_Binding() to populate field Bindings")
+			}
+			bindingList[bindingIndex] = binding
+		}
+		application.Bindings = bindingList
+	} else {
+		application.Bindings = nil
+	}
+
+	// Configurations
+	if source.Configurations != nil {
+		configurationList := make([]WebApplicationConfiguration, len(source.Configurations))
+		for configurationIndex, configurationItem := range source.Configurations {
+			var configuration WebApplicationConfiguration
+			err := configuration.AssignProperties_From_WebApplicationConfiguration(&configurationItem)
+			if err != nil {
+				return eris.Wrap(err, "calling AssignProperties_From_WebApplicationConfiguration() to populate field Configurations")
+			}
+			configurationList[configurationIndex] = configuration
+		}
+		application.Configurations = configurationList
+	} else {
+		application.Configurations = nil
+	}
+
+	// Directories
+	if source.Directories != nil {
+		directoryList := make([]WebApplicationDirectory, len(source.Directories))
+		for directoryIndex, directoryItem := range source.Directories {
+			var directory WebApplicationDirectory
+			err := directory.AssignProperties_From_WebApplicationDirectory(&directoryItem)
+			if err != nil {
+				return eris.Wrap(err, "calling AssignProperties_From_WebApplicationDirectory() to populate field Directories")
+			}
+			directoryList[directoryIndex] = directory
+		}
+		application.Directories = directoryList
+	} else {
+		application.Directories = nil
+	}
+
+	// DiscoveredFrameworks
+	if source.DiscoveredFrameworks != nil {
+		discoveredFrameworkList := make([]WebApplicationFramework, len(source.DiscoveredFrameworks))
+		for discoveredFrameworkIndex, discoveredFrameworkItem := range source.DiscoveredFrameworks {
+			var discoveredFramework WebApplicationFramework
+			err := discoveredFramework.AssignProperties_From_WebApplicationFramework(&discoveredFrameworkItem)
+			if err != nil {
+				return eris.Wrap(err, "calling AssignProperties_From_WebApplicationFramework() to populate field DiscoveredFrameworks")
+			}
+			discoveredFrameworkList[discoveredFrameworkIndex] = discoveredFramework
+		}
+		application.DiscoveredFrameworks = discoveredFrameworkList
+	} else {
+		application.DiscoveredFrameworks = nil
+	}
+
+	// DisplayName
+	application.DisplayName = genruntime.ClonePointerToString(source.DisplayName)
+
+	// Limits
+	if source.Limits != nil {
+		var limit ResourceRequirements
+		err := limit.AssignProperties_From_ResourceRequirements(source.Limits)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_From_ResourceRequirements() to populate field Limits")
+		}
+		application.Limits = &limit
+	} else {
+		application.Limits = nil
+	}
+
+	// Path
+	if source.Path != nil {
+		var path DirectoryPath
+		err := path.AssignProperties_From_DirectoryPath(source.Path)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_From_DirectoryPath() to populate field Path")
+		}
+		application.Path = &path
+	} else {
+		application.Path = nil
+	}
+
+	// PrimaryFramework
+	if source.PrimaryFramework != nil {
+		var primaryFramework WebApplicationFramework
+		err := primaryFramework.AssignProperties_From_WebApplicationFramework(source.PrimaryFramework)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_From_WebApplicationFramework() to populate field PrimaryFramework")
+		}
+		application.PrimaryFramework = &primaryFramework
+	} else {
+		application.PrimaryFramework = nil
+	}
+
+	// Requests
+	if source.Requests != nil {
+		var request ResourceRequirements
+		err := request.AssignProperties_From_ResourceRequirements(source.Requests)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_From_ResourceRequirements() to populate field Requests")
+		}
+		application.Requests = &request
+	} else {
+		application.Requests = nil
+	}
+
+	// WebServerId
+	application.WebServerId = genruntime.ClonePointerToString(source.WebServerId)
+
+	// WebServerName
+	application.WebServerName = genruntime.ClonePointerToString(source.WebServerName)
+
+	// No error
+	return nil
+}
+
+// AssignProperties_To_ApacheTomcatWebApplication populates the provided destination ApacheTomcatWebApplication from our ApacheTomcatWebApplication
+func (application *ApacheTomcatWebApplication) AssignProperties_To_ApacheTomcatWebApplication(destination *storage.ApacheTomcatWebApplication) error {
+	// Create a new property bag
+	propertyBag := genruntime.NewPropertyBag()
+
+	// ApplicationId
+	destination.ApplicationId = genruntime.ClonePointerToString(application.ApplicationId)
+
+	// ApplicationName
+	destination.ApplicationName = genruntime.ClonePointerToString(application.ApplicationName)
+
+	// ApplicationScratchPath
+	destination.ApplicationScratchPath = genruntime.ClonePointerToString(application.ApplicationScratchPath)
+
+	// Bindings
+	if application.Bindings != nil {
+		bindingList := make([]storage.Binding, len(application.Bindings))
+		for bindingIndex, bindingItem := range application.Bindings {
+			var binding storage.Binding
+			err := bindingItem.AssignProperties_To_Binding(&binding)
+			if err != nil {
+				return eris.Wrap(err, "calling AssignProperties_To_Binding() to populate field Bindings")
+			}
+			bindingList[bindingIndex] = binding
+		}
+		destination.Bindings = bindingList
+	} else {
+		destination.Bindings = nil
+	}
+
+	// Configurations
+	if application.Configurations != nil {
+		configurationList := make([]storage.WebApplicationConfiguration, len(application.Configurations))
+		for configurationIndex, configurationItem := range application.Configurations {
+			var configuration storage.WebApplicationConfiguration
+			err := configurationItem.AssignProperties_To_WebApplicationConfiguration(&configuration)
+			if err != nil {
+				return eris.Wrap(err, "calling AssignProperties_To_WebApplicationConfiguration() to populate field Configurations")
+			}
+			configurationList[configurationIndex] = configuration
+		}
+		destination.Configurations = configurationList
+	} else {
+		destination.Configurations = nil
+	}
+
+	// Directories
+	if application.Directories != nil {
+		directoryList := make([]storage.WebApplicationDirectory, len(application.Directories))
+		for directoryIndex, directoryItem := range application.Directories {
+			var directory storage.WebApplicationDirectory
+			err := directoryItem.AssignProperties_To_WebApplicationDirectory(&directory)
+			if err != nil {
+				return eris.Wrap(err, "calling AssignProperties_To_WebApplicationDirectory() to populate field Directories")
+			}
+			directoryList[directoryIndex] = directory
+		}
+		destination.Directories = directoryList
+	} else {
+		destination.Directories = nil
+	}
+
+	// DiscoveredFrameworks
+	if application.DiscoveredFrameworks != nil {
+		discoveredFrameworkList := make([]storage.WebApplicationFramework, len(application.DiscoveredFrameworks))
+		for discoveredFrameworkIndex, discoveredFrameworkItem := range application.DiscoveredFrameworks {
+			var discoveredFramework storage.WebApplicationFramework
+			err := discoveredFrameworkItem.AssignProperties_To_WebApplicationFramework(&discoveredFramework)
+			if err != nil {
+				return eris.Wrap(err, "calling AssignProperties_To_WebApplicationFramework() to populate field DiscoveredFrameworks")
+			}
+			discoveredFrameworkList[discoveredFrameworkIndex] = discoveredFramework
+		}
+		destination.DiscoveredFrameworks = discoveredFrameworkList
+	} else {
+		destination.DiscoveredFrameworks = nil
+	}
+
+	// DisplayName
+	destination.DisplayName = genruntime.ClonePointerToString(application.DisplayName)
+
+	// Limits
+	if application.Limits != nil {
+		var limit storage.ResourceRequirements
+		err := application.Limits.AssignProperties_To_ResourceRequirements(&limit)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_To_ResourceRequirements() to populate field Limits")
+		}
+		destination.Limits = &limit
+	} else {
+		destination.Limits = nil
+	}
+
+	// Path
+	if application.Path != nil {
+		var path storage.DirectoryPath
+		err := application.Path.AssignProperties_To_DirectoryPath(&path)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_To_DirectoryPath() to populate field Path")
+		}
+		destination.Path = &path
+	} else {
+		destination.Path = nil
+	}
+
+	// PrimaryFramework
+	if application.PrimaryFramework != nil {
+		var primaryFramework storage.WebApplicationFramework
+		err := application.PrimaryFramework.AssignProperties_To_WebApplicationFramework(&primaryFramework)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_To_WebApplicationFramework() to populate field PrimaryFramework")
+		}
+		destination.PrimaryFramework = &primaryFramework
+	} else {
+		destination.PrimaryFramework = nil
+	}
+
+	// Requests
+	if application.Requests != nil {
+		var request storage.ResourceRequirements
+		err := application.Requests.AssignProperties_To_ResourceRequirements(&request)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_To_ResourceRequirements() to populate field Requests")
+		}
+		destination.Requests = &request
+	} else {
+		destination.Requests = nil
+	}
+
+	// WebServerId
+	destination.WebServerId = genruntime.ClonePointerToString(application.WebServerId)
+
+	// WebServerName
+	destination.WebServerName = genruntime.ClonePointerToString(application.WebServerName)
+
+	// Update the property bag
+	if len(propertyBag) > 0 {
+		destination.PropertyBag = propertyBag
+	} else {
+		destination.PropertyBag = nil
+	}
+
+	// No error
+	return nil
+}
+
+// Initialize_From_ApacheTomcatWebApplication_STATUS populates our ApacheTomcatWebApplication from the provided source ApacheTomcatWebApplication_STATUS
+func (application *ApacheTomcatWebApplication) Initialize_From_ApacheTomcatWebApplication_STATUS(source *ApacheTomcatWebApplication_STATUS) error {
+
+	// ApplicationId
+	application.ApplicationId = genruntime.ClonePointerToString(source.ApplicationId)
+
+	// ApplicationName
+	application.ApplicationName = genruntime.ClonePointerToString(source.ApplicationName)
+
+	// ApplicationScratchPath
+	application.ApplicationScratchPath = genruntime.ClonePointerToString(source.ApplicationScratchPath)
+
+	// Bindings
+	if source.Bindings != nil {
+		bindingList := make([]Binding, len(source.Bindings))
+		for bindingIndex, bindingItem := range source.Bindings {
+			var binding Binding
+			err := binding.Initialize_From_Binding_STATUS(&bindingItem)
+			if err != nil {
+				return eris.Wrap(err, "calling Initialize_From_Binding_STATUS() to populate field Bindings")
+			}
+			bindingList[bindingIndex] = binding
+		}
+		application.Bindings = bindingList
+	} else {
+		application.Bindings = nil
+	}
+
+	// Configurations
+	if source.Configurations != nil {
+		configurationList := make([]WebApplicationConfiguration, len(source.Configurations))
+		for configurationIndex, configurationItem := range source.Configurations {
+			var configuration WebApplicationConfiguration
+			err := configuration.Initialize_From_WebApplicationConfiguration_STATUS(&configurationItem)
+			if err != nil {
+				return eris.Wrap(err, "calling Initialize_From_WebApplicationConfiguration_STATUS() to populate field Configurations")
+			}
+			configurationList[configurationIndex] = configuration
+		}
+		application.Configurations = configurationList
+	} else {
+		application.Configurations = nil
+	}
+
+	// Directories
+	if source.Directories != nil {
+		directoryList := make([]WebApplicationDirectory, len(source.Directories))
+		for directoryIndex, directoryItem := range source.Directories {
+			var directory WebApplicationDirectory
+			err := directory.Initialize_From_WebApplicationDirectory_STATUS(&directoryItem)
+			if err != nil {
+				return eris.Wrap(err, "calling Initialize_From_WebApplicationDirectory_STATUS() to populate field Directories")
+			}
+			directoryList[directoryIndex] = directory
+		}
+		application.Directories = directoryList
+	} else {
+		application.Directories = nil
+	}
+
+	// DiscoveredFrameworks
+	if source.DiscoveredFrameworks != nil {
+		discoveredFrameworkList := make([]WebApplicationFramework, len(source.DiscoveredFrameworks))
+		for discoveredFrameworkIndex, discoveredFrameworkItem := range source.DiscoveredFrameworks {
+			var discoveredFramework WebApplicationFramework
+			err := discoveredFramework.Initialize_From_WebApplicationFramework_STATUS(&discoveredFrameworkItem)
+			if err != nil {
+				return eris.Wrap(err, "calling Initialize_From_WebApplicationFramework_STATUS() to populate field DiscoveredFrameworks")
+			}
+			discoveredFrameworkList[discoveredFrameworkIndex] = discoveredFramework
+		}
+		application.DiscoveredFrameworks = discoveredFrameworkList
+	} else {
+		application.DiscoveredFrameworks = nil
+	}
+
+	// DisplayName
+	application.DisplayName = genruntime.ClonePointerToString(source.DisplayName)
+
+	// Limits
+	if source.Limits != nil {
+		var limit ResourceRequirements
+		err := limit.Initialize_From_ResourceRequirements_STATUS(source.Limits)
+		if err != nil {
+			return eris.Wrap(err, "calling Initialize_From_ResourceRequirements_STATUS() to populate field Limits")
+		}
+		application.Limits = &limit
+	} else {
+		application.Limits = nil
+	}
+
+	// Path
+	if source.Path != nil {
+		var path DirectoryPath
+		err := path.Initialize_From_DirectoryPath_STATUS(source.Path)
+		if err != nil {
+			return eris.Wrap(err, "calling Initialize_From_DirectoryPath_STATUS() to populate field Path")
+		}
+		application.Path = &path
+	} else {
+		application.Path = nil
+	}
+
+	// PrimaryFramework
+	if source.PrimaryFramework != nil {
+		var primaryFramework WebApplicationFramework
+		err := primaryFramework.Initialize_From_WebApplicationFramework_STATUS(source.PrimaryFramework)
+		if err != nil {
+			return eris.Wrap(err, "calling Initialize_From_WebApplicationFramework_STATUS() to populate field PrimaryFramework")
+		}
+		application.PrimaryFramework = &primaryFramework
+	} else {
+		application.PrimaryFramework = nil
+	}
+
+	// Requests
+	if source.Requests != nil {
+		var request ResourceRequirements
+		err := request.Initialize_From_ResourceRequirements_STATUS(source.Requests)
+		if err != nil {
+			return eris.Wrap(err, "calling Initialize_From_ResourceRequirements_STATUS() to populate field Requests")
+		}
+		application.Requests = &request
+	} else {
+		application.Requests = nil
+	}
+
+	// WebServerId
+	application.WebServerId = genruntime.ClonePointerToString(source.WebServerId)
+
+	// WebServerName
+	application.WebServerName = genruntime.ClonePointerToString(source.WebServerName)
+
+	// No error
+	return nil
+}
+
+// ApacheTomcat web application.
+type ApacheTomcatWebApplication_STATUS struct {
+	// ApplicationId: Gets or sets the web application id.
+	ApplicationId *string `json:"applicationId,omitempty"`
+
+	// ApplicationName: Gets or sets the web application name.
+	ApplicationName *string `json:"applicationName,omitempty"`
+
+	// ApplicationScratchPath: Gets or sets application scratch path.
+	ApplicationScratchPath *string `json:"applicationScratchPath,omitempty"`
+
+	// Bindings: Gets or sets the bindings for the application.
+	Bindings []Binding_STATUS `json:"bindings,omitempty"`
+
+	// Configurations: Gets or sets application configuration.
+	Configurations []WebApplicationConfiguration_STATUS `json:"configurations,omitempty"`
+
+	// Directories: Gets or sets application directories.
+	Directories []WebApplicationDirectory_STATUS `json:"directories,omitempty"`
+
+	// DiscoveredFrameworks: Gets or sets the discovered frameworks of application.
+	DiscoveredFrameworks []WebApplicationFramework_STATUS `json:"discoveredFrameworks,omitempty"`
+
+	// DisplayName: Gets or sets the display name.
+	DisplayName *string `json:"displayName,omitempty"`
+
+	// Limits: Resource Requirements.
+	Limits *ResourceRequirements_STATUS `json:"limits,omitempty"`
+
+	// Path: Second level entity for virtual directories.
+	Path *DirectoryPath_STATUS `json:"path,omitempty"`
+
+	// PrimaryFramework: Framework specific data for a web application.
+	PrimaryFramework *WebApplicationFramework_STATUS `json:"primaryFramework,omitempty"`
+
+	// Requests: Resource Requirements.
+	Requests *ResourceRequirements_STATUS `json:"requests,omitempty"`
+
+	// WebServerId: Gets or sets the web server id.
+	WebServerId *string `json:"webServerId,omitempty"`
+
+	// WebServerName: Gets or sets the web server name.
+	WebServerName *string `json:"webServerName,omitempty"`
+}
+
+var _ genruntime.FromARMConverter = &ApacheTomcatWebApplication_STATUS{}
+
+// NewEmptyARMValue returns an empty ARM value suitable for deserializing into
+func (application *ApacheTomcatWebApplication_STATUS) NewEmptyARMValue() genruntime.ARMResourceStatus {
+	return &arm.ApacheTomcatWebApplication_STATUS{}
+}
+
+// PopulateFromARM populates a Kubernetes CRD object from an Azure ARM object
+func (application *ApacheTomcatWebApplication_STATUS) PopulateFromARM(owner genruntime.ArbitraryOwnerReference, armInput interface{}) error {
+	typedInput, ok := armInput.(arm.ApacheTomcatWebApplication_STATUS)
+	if !ok {
+		return fmt.Errorf("unexpected type supplied for PopulateFromARM() function. Expected arm.ApacheTomcatWebApplication_STATUS, got %T", armInput)
+	}
+
+	// Set property "ApplicationId":
+	if typedInput.ApplicationId != nil {
+		applicationId := *typedInput.ApplicationId
+		application.ApplicationId = &applicationId
+	}
+
+	// Set property "ApplicationName":
+	if typedInput.ApplicationName != nil {
+		applicationName := *typedInput.ApplicationName
+		application.ApplicationName = &applicationName
+	}
+
+	// Set property "ApplicationScratchPath":
+	if typedInput.ApplicationScratchPath != nil {
+		applicationScratchPath := *typedInput.ApplicationScratchPath
+		application.ApplicationScratchPath = &applicationScratchPath
+	}
+
+	// Set property "Bindings":
+	for _, item := range typedInput.Bindings {
+		var item1 Binding_STATUS
+		err := item1.PopulateFromARM(owner, item)
+		if err != nil {
+			return err
+		}
+		application.Bindings = append(application.Bindings, item1)
+	}
+
+	// Set property "Configurations":
+	for _, item := range typedInput.Configurations {
+		var item1 WebApplicationConfiguration_STATUS
+		err := item1.PopulateFromARM(owner, item)
+		if err != nil {
+			return err
+		}
+		application.Configurations = append(application.Configurations, item1)
+	}
+
+	// Set property "Directories":
+	for _, item := range typedInput.Directories {
+		var item1 WebApplicationDirectory_STATUS
+		err := item1.PopulateFromARM(owner, item)
+		if err != nil {
+			return err
+		}
+		application.Directories = append(application.Directories, item1)
+	}
+
+	// Set property "DiscoveredFrameworks":
+	for _, item := range typedInput.DiscoveredFrameworks {
+		var item1 WebApplicationFramework_STATUS
+		err := item1.PopulateFromARM(owner, item)
+		if err != nil {
+			return err
+		}
+		application.DiscoveredFrameworks = append(application.DiscoveredFrameworks, item1)
+	}
+
+	// Set property "DisplayName":
+	if typedInput.DisplayName != nil {
+		displayName := *typedInput.DisplayName
+		application.DisplayName = &displayName
+	}
+
+	// Set property "Limits":
+	if typedInput.Limits != nil {
+		var limits1 ResourceRequirements_STATUS
+		err := limits1.PopulateFromARM(owner, *typedInput.Limits)
+		if err != nil {
+			return err
+		}
+		limits := limits1
+		application.Limits = &limits
+	}
+
+	// Set property "Path":
+	if typedInput.Path != nil {
+		var path1 DirectoryPath_STATUS
+		err := path1.PopulateFromARM(owner, *typedInput.Path)
+		if err != nil {
+			return err
+		}
+		path := path1
+		application.Path = &path
+	}
+
+	// Set property "PrimaryFramework":
+	if typedInput.PrimaryFramework != nil {
+		var primaryFramework1 WebApplicationFramework_STATUS
+		err := primaryFramework1.PopulateFromARM(owner, *typedInput.PrimaryFramework)
+		if err != nil {
+			return err
+		}
+		primaryFramework := primaryFramework1
+		application.PrimaryFramework = &primaryFramework
+	}
+
+	// Set property "Requests":
+	if typedInput.Requests != nil {
+		var requests1 ResourceRequirements_STATUS
+		err := requests1.PopulateFromARM(owner, *typedInput.Requests)
+		if err != nil {
+			return err
+		}
+		requests := requests1
+		application.Requests = &requests
+	}
+
+	// Set property "WebServerId":
+	if typedInput.WebServerId != nil {
+		webServerId := *typedInput.WebServerId
+		application.WebServerId = &webServerId
+	}
+
+	// Set property "WebServerName":
+	if typedInput.WebServerName != nil {
+		webServerName := *typedInput.WebServerName
+		application.WebServerName = &webServerName
+	}
+
+	// No error
+	return nil
+}
+
+// AssignProperties_From_ApacheTomcatWebApplication_STATUS populates our ApacheTomcatWebApplication_STATUS from the provided source ApacheTomcatWebApplication_STATUS
+func (application *ApacheTomcatWebApplication_STATUS) AssignProperties_From_ApacheTomcatWebApplication_STATUS(source *storage.ApacheTomcatWebApplication_STATUS) error {
+
+	// ApplicationId
+	application.ApplicationId = genruntime.ClonePointerToString(source.ApplicationId)
+
+	// ApplicationName
+	application.ApplicationName = genruntime.ClonePointerToString(source.ApplicationName)
+
+	// ApplicationScratchPath
+	application.ApplicationScratchPath = genruntime.ClonePointerToString(source.ApplicationScratchPath)
+
+	// Bindings
+	if source.Bindings != nil {
+		bindingList := make([]Binding_STATUS, len(source.Bindings))
+		for bindingIndex, bindingItem := range source.Bindings {
+			var binding Binding_STATUS
+			err := binding.AssignProperties_From_Binding_STATUS(&bindingItem)
+			if err != nil {
+				return eris.Wrap(err, "calling AssignProperties_From_Binding_STATUS() to populate field Bindings")
+			}
+			bindingList[bindingIndex] = binding
+		}
+		application.Bindings = bindingList
+	} else {
+		application.Bindings = nil
+	}
+
+	// Configurations
+	if source.Configurations != nil {
+		configurationList := make([]WebApplicationConfiguration_STATUS, len(source.Configurations))
+		for configurationIndex, configurationItem := range source.Configurations {
+			var configuration WebApplicationConfiguration_STATUS
+			err := configuration.AssignProperties_From_WebApplicationConfiguration_STATUS(&configurationItem)
+			if err != nil {
+				return eris.Wrap(err, "calling AssignProperties_From_WebApplicationConfiguration_STATUS() to populate field Configurations")
+			}
+			configurationList[configurationIndex] = configuration
+		}
+		application.Configurations = configurationList
+	} else {
+		application.Configurations = nil
+	}
+
+	// Directories
+	if source.Directories != nil {
+		directoryList := make([]WebApplicationDirectory_STATUS, len(source.Directories))
+		for directoryIndex, directoryItem := range source.Directories {
+			var directory WebApplicationDirectory_STATUS
+			err := directory.AssignProperties_From_WebApplicationDirectory_STATUS(&directoryItem)
+			if err != nil {
+				return eris.Wrap(err, "calling AssignProperties_From_WebApplicationDirectory_STATUS() to populate field Directories")
+			}
+			directoryList[directoryIndex] = directory
+		}
+		application.Directories = directoryList
+	} else {
+		application.Directories = nil
+	}
+
+	// DiscoveredFrameworks
+	if source.DiscoveredFrameworks != nil {
+		discoveredFrameworkList := make([]WebApplicationFramework_STATUS, len(source.DiscoveredFrameworks))
+		for discoveredFrameworkIndex, discoveredFrameworkItem := range source.DiscoveredFrameworks {
+			var discoveredFramework WebApplicationFramework_STATUS
+			err := discoveredFramework.AssignProperties_From_WebApplicationFramework_STATUS(&discoveredFrameworkItem)
+			if err != nil {
+				return eris.Wrap(err, "calling AssignProperties_From_WebApplicationFramework_STATUS() to populate field DiscoveredFrameworks")
+			}
+			discoveredFrameworkList[discoveredFrameworkIndex] = discoveredFramework
+		}
+		application.DiscoveredFrameworks = discoveredFrameworkList
+	} else {
+		application.DiscoveredFrameworks = nil
+	}
+
+	// DisplayName
+	application.DisplayName = genruntime.ClonePointerToString(source.DisplayName)
+
+	// Limits
+	if source.Limits != nil {
+		var limit ResourceRequirements_STATUS
+		err := limit.AssignProperties_From_ResourceRequirements_STATUS(source.Limits)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_From_ResourceRequirements_STATUS() to populate field Limits")
+		}
+		application.Limits = &limit
+	} else {
+		application.Limits = nil
+	}
+
+	// Path
+	if source.Path != nil {
+		var path DirectoryPath_STATUS
+		err := path.AssignProperties_From_DirectoryPath_STATUS(source.Path)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_From_DirectoryPath_STATUS() to populate field Path")
+		}
+		application.Path = &path
+	} else {
+		application.Path = nil
+	}
+
+	// PrimaryFramework
+	if source.PrimaryFramework != nil {
+		var primaryFramework WebApplicationFramework_STATUS
+		err := primaryFramework.AssignProperties_From_WebApplicationFramework_STATUS(source.PrimaryFramework)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_From_WebApplicationFramework_STATUS() to populate field PrimaryFramework")
+		}
+		application.PrimaryFramework = &primaryFramework
+	} else {
+		application.PrimaryFramework = nil
+	}
+
+	// Requests
+	if source.Requests != nil {
+		var request ResourceRequirements_STATUS
+		err := request.AssignProperties_From_ResourceRequirements_STATUS(source.Requests)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_From_ResourceRequirements_STATUS() to populate field Requests")
+		}
+		application.Requests = &request
+	} else {
+		application.Requests = nil
+	}
+
+	// WebServerId
+	application.WebServerId = genruntime.ClonePointerToString(source.WebServerId)
+
+	// WebServerName
+	application.WebServerName = genruntime.ClonePointerToString(source.WebServerName)
+
+	// No error
+	return nil
+}
+
+// AssignProperties_To_ApacheTomcatWebApplication_STATUS populates the provided destination ApacheTomcatWebApplication_STATUS from our ApacheTomcatWebApplication_STATUS
+func (application *ApacheTomcatWebApplication_STATUS) AssignProperties_To_ApacheTomcatWebApplication_STATUS(destination *storage.ApacheTomcatWebApplication_STATUS) error {
+	// Create a new property bag
+	propertyBag := genruntime.NewPropertyBag()
+
+	// ApplicationId
+	destination.ApplicationId = genruntime.ClonePointerToString(application.ApplicationId)
+
+	// ApplicationName
+	destination.ApplicationName = genruntime.ClonePointerToString(application.ApplicationName)
+
+	// ApplicationScratchPath
+	destination.ApplicationScratchPath = genruntime.ClonePointerToString(application.ApplicationScratchPath)
+
+	// Bindings
+	if application.Bindings != nil {
+		bindingList := make([]storage.Binding_STATUS, len(application.Bindings))
+		for bindingIndex, bindingItem := range application.Bindings {
+			var binding storage.Binding_STATUS
+			err := bindingItem.AssignProperties_To_Binding_STATUS(&binding)
+			if err != nil {
+				return eris.Wrap(err, "calling AssignProperties_To_Binding_STATUS() to populate field Bindings")
+			}
+			bindingList[bindingIndex] = binding
+		}
+		destination.Bindings = bindingList
+	} else {
+		destination.Bindings = nil
+	}
+
+	// Configurations
+	if application.Configurations != nil {
+		configurationList := make([]storage.WebApplicationConfiguration_STATUS, len(application.Configurations))
+		for configurationIndex, configurationItem := range application.Configurations {
+			var configuration storage.WebApplicationConfiguration_STATUS
+			err := configurationItem.AssignProperties_To_WebApplicationConfiguration_STATUS(&configuration)
+			if err != nil {
+				return eris.Wrap(err, "calling AssignProperties_To_WebApplicationConfiguration_STATUS() to populate field Configurations")
+			}
+			configurationList[configurationIndex] = configuration
+		}
+		destination.Configurations = configurationList
+	} else {
+		destination.Configurations = nil
+	}
+
+	// Directories
+	if application.Directories != nil {
+		directoryList := make([]storage.WebApplicationDirectory_STATUS, len(application.Directories))
+		for directoryIndex, directoryItem := range application.Directories {
+			var directory storage.WebApplicationDirectory_STATUS
+			err := directoryItem.AssignProperties_To_WebApplicationDirectory_STATUS(&directory)
+			if err != nil {
+				return eris.Wrap(err, "calling AssignProperties_To_WebApplicationDirectory_STATUS() to populate field Directories")
+			}
+			directoryList[directoryIndex] = directory
+		}
+		destination.Directories = directoryList
+	} else {
+		destination.Directories = nil
+	}
+
+	// DiscoveredFrameworks
+	if application.DiscoveredFrameworks != nil {
+		discoveredFrameworkList := make([]storage.WebApplicationFramework_STATUS, len(application.DiscoveredFrameworks))
+		for discoveredFrameworkIndex, discoveredFrameworkItem := range application.DiscoveredFrameworks {
+			var discoveredFramework storage.WebApplicationFramework_STATUS
+			err := discoveredFrameworkItem.AssignProperties_To_WebApplicationFramework_STATUS(&discoveredFramework)
+			if err != nil {
+				return eris.Wrap(err, "calling AssignProperties_To_WebApplicationFramework_STATUS() to populate field DiscoveredFrameworks")
+			}
+			discoveredFrameworkList[discoveredFrameworkIndex] = discoveredFramework
+		}
+		destination.DiscoveredFrameworks = discoveredFrameworkList
+	} else {
+		destination.DiscoveredFrameworks = nil
+	}
+
+	// DisplayName
+	destination.DisplayName = genruntime.ClonePointerToString(application.DisplayName)
+
+	// Limits
+	if application.Limits != nil {
+		var limit storage.ResourceRequirements_STATUS
+		err := application.Limits.AssignProperties_To_ResourceRequirements_STATUS(&limit)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_To_ResourceRequirements_STATUS() to populate field Limits")
+		}
+		destination.Limits = &limit
+	} else {
+		destination.Limits = nil
+	}
+
+	// Path
+	if application.Path != nil {
+		var path storage.DirectoryPath_STATUS
+		err := application.Path.AssignProperties_To_DirectoryPath_STATUS(&path)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_To_DirectoryPath_STATUS() to populate field Path")
+		}
+		destination.Path = &path
+	} else {
+		destination.Path = nil
+	}
+
+	// PrimaryFramework
+	if application.PrimaryFramework != nil {
+		var primaryFramework storage.WebApplicationFramework_STATUS
+		err := application.PrimaryFramework.AssignProperties_To_WebApplicationFramework_STATUS(&primaryFramework)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_To_WebApplicationFramework_STATUS() to populate field PrimaryFramework")
+		}
+		destination.PrimaryFramework = &primaryFramework
+	} else {
+		destination.PrimaryFramework = nil
+	}
+
+	// Requests
+	if application.Requests != nil {
+		var request storage.ResourceRequirements_STATUS
+		err := application.Requests.AssignProperties_To_ResourceRequirements_STATUS(&request)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_To_ResourceRequirements_STATUS() to populate field Requests")
+		}
+		destination.Requests = &request
+	} else {
+		destination.Requests = nil
+	}
+
+	// WebServerId
+	destination.WebServerId = genruntime.ClonePointerToString(application.WebServerId)
+
+	// WebServerName
+	destination.WebServerName = genruntime.ClonePointerToString(application.WebServerName)
+
+	// Update the property bag
+	if len(propertyBag) > 0 {
+		destination.PropertyBag = propertyBag
+	} else {
+		destination.PropertyBag = nil
+	}
+
+	// No error
+	return nil
+}
+
+// +kubebuilder:validation:Enum={"ApacheTomcatWorkload"}
+type ApacheTomcatWorkloadInstanceModelCustomProperties_InstanceType string
+
+const ApacheTomcatWorkloadInstanceModelCustomProperties_InstanceType_ApacheTomcatWorkload = ApacheTomcatWorkloadInstanceModelCustomProperties_InstanceType("ApacheTomcatWorkload")
+
+// Mapping from string to ApacheTomcatWorkloadInstanceModelCustomProperties_InstanceType
+var apacheTomcatWorkloadInstanceModelCustomProperties_InstanceType_Values = map[string]ApacheTomcatWorkloadInstanceModelCustomProperties_InstanceType{
+	"apachetomcatworkload": ApacheTomcatWorkloadInstanceModelCustomProperties_InstanceType_ApacheTomcatWorkload,
+}
+
+type ApacheTomcatWorkloadInstanceModelCustomProperties_InstanceType_STATUS string
+
+const ApacheTomcatWorkloadInstanceModelCustomProperties_InstanceType_STATUS_ApacheTomcatWorkload = ApacheTomcatWorkloadInstanceModelCustomProperties_InstanceType_STATUS("ApacheTomcatWorkload")
+
+// Mapping from string to ApacheTomcatWorkloadInstanceModelCustomProperties_InstanceType_STATUS
+var apacheTomcatWorkloadInstanceModelCustomProperties_InstanceType_STATUS_Values = map[string]ApacheTomcatWorkloadInstanceModelCustomProperties_InstanceType_STATUS{
+	"apachetomcatworkload": ApacheTomcatWorkloadInstanceModelCustomProperties_InstanceType_STATUS_ApacheTomcatWorkload,
+}
+
+// IISWeb application.
+type IISWebApplication struct {
+	// ApplicationId: Gets or sets the web application id.
+	ApplicationId *string `json:"applicationId,omitempty"`
+
+	// ApplicationName: Gets or sets the web application name.
+	ApplicationName *string `json:"applicationName,omitempty"`
+
+	// ApplicationScratchPath: Gets or sets application scratch path.
+	ApplicationScratchPath *string `json:"applicationScratchPath,omitempty"`
+
+	// Applications: Gets or sets the list of applications for the IIS web site.
+	Applications []IISApplicationDetails `json:"applications,omitempty"`
+
+	// Bindings: Gets or sets the bindings for the application.
+	Bindings []Binding `json:"bindings,omitempty"`
+
+	// Configurations: Gets or sets application configuration.
+	Configurations []WebApplicationConfiguration `json:"configurations,omitempty"`
+
+	// Directories: Gets or sets application directories.
+	Directories []WebApplicationDirectory `json:"directories,omitempty"`
+
+	// DiscoveredFrameworks: Gets or sets the discovered frameworks of application.
+	DiscoveredFrameworks []WebApplicationFramework `json:"discoveredFrameworks,omitempty"`
+
+	// DisplayName: Gets or sets the display name.
+	DisplayName *string `json:"displayName,omitempty"`
+
+	// IisWebServer: IISWeb server.
+	IisWebServer *IISWebServer `json:"iisWebServer,omitempty"`
+
+	// Limits: Resource Requirements.
+	Limits *ResourceRequirements `json:"limits,omitempty"`
+
+	// Path: Second level entity for virtual directories.
+	Path *DirectoryPath `json:"path,omitempty"`
+
+	// PrimaryFramework: Framework specific data for a web application.
+	PrimaryFramework *WebApplicationFramework `json:"primaryFramework,omitempty"`
+
+	// Requests: Resource Requirements.
+	Requests *ResourceRequirements `json:"requests,omitempty"`
+
+	// VirtualApplications: Gets or sets the list of application units for the web site.
+	VirtualApplications []IISVirtualApplicationDetails `json:"virtualApplications,omitempty"`
+
+	// WebServerId: Gets or sets the web server id.
+	WebServerId *string `json:"webServerId,omitempty"`
+
+	// WebServerName: Gets or sets the web server name.
+	WebServerName *string `json:"webServerName,omitempty"`
+}
+
+var _ genruntime.ARMTransformer = &IISWebApplication{}
+
+// ConvertToARM converts from a Kubernetes CRD object to an ARM object
+func (application *IISWebApplication) ConvertToARM(resolved genruntime.ConvertToARMResolvedDetails) (interface{}, error) {
+	if application == nil {
+		return nil, nil
+	}
+	result := &arm.IISWebApplication{}
+
+	// Set property "ApplicationId":
+	if application.ApplicationId != nil {
+		applicationId := *application.ApplicationId
+		result.ApplicationId = &applicationId
+	}
+
+	// Set property "ApplicationName":
+	if application.ApplicationName != nil {
+		applicationName := *application.ApplicationName
+		result.ApplicationName = &applicationName
+	}
+
+	// Set property "ApplicationScratchPath":
+	if application.ApplicationScratchPath != nil {
+		applicationScratchPath := *application.ApplicationScratchPath
+		result.ApplicationScratchPath = &applicationScratchPath
+	}
+
+	// Set property "Applications":
+	for _, item := range application.Applications {
+		item_ARM, err := item.ConvertToARM(resolved)
+		if err != nil {
+			return nil, err
+		}
+		result.Applications = append(result.Applications, *item_ARM.(*arm.IISApplicationDetails))
+	}
+
+	// Set property "Bindings":
+	for _, item := range application.Bindings {
+		item_ARM, err := item.ConvertToARM(resolved)
+		if err != nil {
+			return nil, err
+		}
+		result.Bindings = append(result.Bindings, *item_ARM.(*arm.Binding))
+	}
+
+	// Set property "Configurations":
+	for _, item := range application.Configurations {
+		item_ARM, err := item.ConvertToARM(resolved)
+		if err != nil {
+			return nil, err
+		}
+		result.Configurations = append(result.Configurations, *item_ARM.(*arm.WebApplicationConfiguration))
+	}
+
+	// Set property "Directories":
+	for _, item := range application.Directories {
+		item_ARM, err := item.ConvertToARM(resolved)
+		if err != nil {
+			return nil, err
+		}
+		result.Directories = append(result.Directories, *item_ARM.(*arm.WebApplicationDirectory))
+	}
+
+	// Set property "DiscoveredFrameworks":
+	for _, item := range application.DiscoveredFrameworks {
+		item_ARM, err := item.ConvertToARM(resolved)
+		if err != nil {
+			return nil, err
+		}
+		result.DiscoveredFrameworks = append(result.DiscoveredFrameworks, *item_ARM.(*arm.WebApplicationFramework))
+	}
+
+	// Set property "DisplayName":
+	if application.DisplayName != nil {
+		displayName := *application.DisplayName
+		result.DisplayName = &displayName
+	}
+
+	// Set property "IisWebServer":
+	if application.IisWebServer != nil {
+		iisWebServer_ARM, err := application.IisWebServer.ConvertToARM(resolved)
+		if err != nil {
+			return nil, err
+		}
+		iisWebServer := *iisWebServer_ARM.(*arm.IISWebServer)
+		result.IisWebServer = &iisWebServer
+	}
+
+	// Set property "Limits":
+	if application.Limits != nil {
+		limits_ARM, err := application.Limits.ConvertToARM(resolved)
+		if err != nil {
+			return nil, err
+		}
+		limits := *limits_ARM.(*arm.ResourceRequirements)
+		result.Limits = &limits
+	}
+
+	// Set property "Path":
+	if application.Path != nil {
+		path_ARM, err := application.Path.ConvertToARM(resolved)
+		if err != nil {
+			return nil, err
+		}
+		path := *path_ARM.(*arm.DirectoryPath)
+		result.Path = &path
+	}
+
+	// Set property "PrimaryFramework":
+	if application.PrimaryFramework != nil {
+		primaryFramework_ARM, err := application.PrimaryFramework.ConvertToARM(resolved)
+		if err != nil {
+			return nil, err
+		}
+		primaryFramework := *primaryFramework_ARM.(*arm.WebApplicationFramework)
+		result.PrimaryFramework = &primaryFramework
+	}
+
+	// Set property "Requests":
+	if application.Requests != nil {
+		requests_ARM, err := application.Requests.ConvertToARM(resolved)
+		if err != nil {
+			return nil, err
+		}
+		requests := *requests_ARM.(*arm.ResourceRequirements)
+		result.Requests = &requests
+	}
+
+	// Set property "VirtualApplications":
+	for _, item := range application.VirtualApplications {
+		item_ARM, err := item.ConvertToARM(resolved)
+		if err != nil {
+			return nil, err
+		}
+		result.VirtualApplications = append(result.VirtualApplications, *item_ARM.(*arm.IISVirtualApplicationDetails))
+	}
+
+	// Set property "WebServerId":
+	if application.WebServerId != nil {
+		webServerId := *application.WebServerId
+		result.WebServerId = &webServerId
+	}
+
+	// Set property "WebServerName":
+	if application.WebServerName != nil {
+		webServerName := *application.WebServerName
+		result.WebServerName = &webServerName
+	}
+	return result, nil
+}
+
+// NewEmptyARMValue returns an empty ARM value suitable for deserializing into
+func (application *IISWebApplication) NewEmptyARMValue() genruntime.ARMResourceStatus {
+	return &arm.IISWebApplication{}
+}
+
+// PopulateFromARM populates a Kubernetes CRD object from an Azure ARM object
+func (application *IISWebApplication) PopulateFromARM(owner genruntime.ArbitraryOwnerReference, armInput interface{}) error {
+	typedInput, ok := armInput.(arm.IISWebApplication)
+	if !ok {
+		return fmt.Errorf("unexpected type supplied for PopulateFromARM() function. Expected arm.IISWebApplication, got %T", armInput)
+	}
+
+	// Set property "ApplicationId":
+	if typedInput.ApplicationId != nil {
+		applicationId := *typedInput.ApplicationId
+		application.ApplicationId = &applicationId
+	}
+
+	// Set property "ApplicationName":
+	if typedInput.ApplicationName != nil {
+		applicationName := *typedInput.ApplicationName
+		application.ApplicationName = &applicationName
+	}
+
+	// Set property "ApplicationScratchPath":
+	if typedInput.ApplicationScratchPath != nil {
+		applicationScratchPath := *typedInput.ApplicationScratchPath
+		application.ApplicationScratchPath = &applicationScratchPath
+	}
+
+	// Set property "Applications":
+	for _, item := range typedInput.Applications {
+		var item1 IISApplicationDetails
+		err := item1.PopulateFromARM(owner, item)
+		if err != nil {
+			return err
+		}
+		application.Applications = append(application.Applications, item1)
+	}
+
+	// Set property "Bindings":
+	for _, item := range typedInput.Bindings {
+		var item1 Binding
+		err := item1.PopulateFromARM(owner, item)
+		if err != nil {
+			return err
+		}
+		application.Bindings = append(application.Bindings, item1)
+	}
+
+	// Set property "Configurations":
+	for _, item := range typedInput.Configurations {
+		var item1 WebApplicationConfiguration
+		err := item1.PopulateFromARM(owner, item)
+		if err != nil {
+			return err
+		}
+		application.Configurations = append(application.Configurations, item1)
+	}
+
+	// Set property "Directories":
+	for _, item := range typedInput.Directories {
+		var item1 WebApplicationDirectory
+		err := item1.PopulateFromARM(owner, item)
+		if err != nil {
+			return err
+		}
+		application.Directories = append(application.Directories, item1)
+	}
+
+	// Set property "DiscoveredFrameworks":
+	for _, item := range typedInput.DiscoveredFrameworks {
+		var item1 WebApplicationFramework
+		err := item1.PopulateFromARM(owner, item)
+		if err != nil {
+			return err
+		}
+		application.DiscoveredFrameworks = append(application.DiscoveredFrameworks, item1)
+	}
+
+	// Set property "DisplayName":
+	if typedInput.DisplayName != nil {
+		displayName := *typedInput.DisplayName
+		application.DisplayName = &displayName
+	}
+
+	// Set property "IisWebServer":
+	if typedInput.IisWebServer != nil {
+		var iisWebServer1 IISWebServer
+		err := iisWebServer1.PopulateFromARM(owner, *typedInput.IisWebServer)
+		if err != nil {
+			return err
+		}
+		iisWebServer := iisWebServer1
+		application.IisWebServer = &iisWebServer
+	}
+
+	// Set property "Limits":
+	if typedInput.Limits != nil {
+		var limits1 ResourceRequirements
+		err := limits1.PopulateFromARM(owner, *typedInput.Limits)
+		if err != nil {
+			return err
+		}
+		limits := limits1
+		application.Limits = &limits
+	}
+
+	// Set property "Path":
+	if typedInput.Path != nil {
+		var path1 DirectoryPath
+		err := path1.PopulateFromARM(owner, *typedInput.Path)
+		if err != nil {
+			return err
+		}
+		path := path1
+		application.Path = &path
+	}
+
+	// Set property "PrimaryFramework":
+	if typedInput.PrimaryFramework != nil {
+		var primaryFramework1 WebApplicationFramework
+		err := primaryFramework1.PopulateFromARM(owner, *typedInput.PrimaryFramework)
+		if err != nil {
+			return err
+		}
+		primaryFramework := primaryFramework1
+		application.PrimaryFramework = &primaryFramework
+	}
+
+	// Set property "Requests":
+	if typedInput.Requests != nil {
+		var requests1 ResourceRequirements
+		err := requests1.PopulateFromARM(owner, *typedInput.Requests)
+		if err != nil {
+			return err
+		}
+		requests := requests1
+		application.Requests = &requests
+	}
+
+	// Set property "VirtualApplications":
+	for _, item := range typedInput.VirtualApplications {
+		var item1 IISVirtualApplicationDetails
+		err := item1.PopulateFromARM(owner, item)
+		if err != nil {
+			return err
+		}
+		application.VirtualApplications = append(application.VirtualApplications, item1)
+	}
+
+	// Set property "WebServerId":
+	if typedInput.WebServerId != nil {
+		webServerId := *typedInput.WebServerId
+		application.WebServerId = &webServerId
+	}
+
+	// Set property "WebServerName":
+	if typedInput.WebServerName != nil {
+		webServerName := *typedInput.WebServerName
+		application.WebServerName = &webServerName
+	}
+
+	// No error
+	return nil
+}
+
+// AssignProperties_From_IISWebApplication populates our IISWebApplication from the provided source IISWebApplication
+func (application *IISWebApplication) AssignProperties_From_IISWebApplication(source *storage.IISWebApplication) error {
+
+	// ApplicationId
+	application.ApplicationId = genruntime.ClonePointerToString(source.ApplicationId)
+
+	// ApplicationName
+	application.ApplicationName = genruntime.ClonePointerToString(source.ApplicationName)
+
+	// ApplicationScratchPath
+	application.ApplicationScratchPath = genruntime.ClonePointerToString(source.ApplicationScratchPath)
+
+	// Applications
+	if source.Applications != nil {
+		applicationList := make([]IISApplicationDetails, len(source.Applications))
+		for applicationIndex, applicationItem := range source.Applications {
+			var applicationLocal IISApplicationDetails
+			err := applicationLocal.AssignProperties_From_IISApplicationDetails(&applicationItem)
+			if err != nil {
+				return eris.Wrap(err, "calling AssignProperties_From_IISApplicationDetails() to populate field Applications")
+			}
+			applicationList[applicationIndex] = applicationLocal
+		}
+		application.Applications = applicationList
+	} else {
+		application.Applications = nil
+	}
+
+	// Bindings
+	if source.Bindings != nil {
+		bindingList := make([]Binding, len(source.Bindings))
+		for bindingIndex, bindingItem := range source.Bindings {
+			var binding Binding
+			err := binding.AssignProperties_From_Binding(&bindingItem)
+			if err != nil {
+				return eris.Wrap(err, "calling AssignProperties_From_Binding() to populate field Bindings")
+			}
+			bindingList[bindingIndex] = binding
+		}
+		application.Bindings = bindingList
+	} else {
+		application.Bindings = nil
+	}
+
+	// Configurations
+	if source.Configurations != nil {
+		configurationList := make([]WebApplicationConfiguration, len(source.Configurations))
+		for configurationIndex, configurationItem := range source.Configurations {
+			var configuration WebApplicationConfiguration
+			err := configuration.AssignProperties_From_WebApplicationConfiguration(&configurationItem)
+			if err != nil {
+				return eris.Wrap(err, "calling AssignProperties_From_WebApplicationConfiguration() to populate field Configurations")
+			}
+			configurationList[configurationIndex] = configuration
+		}
+		application.Configurations = configurationList
+	} else {
+		application.Configurations = nil
+	}
+
+	// Directories
+	if source.Directories != nil {
+		directoryList := make([]WebApplicationDirectory, len(source.Directories))
+		for directoryIndex, directoryItem := range source.Directories {
+			var directory WebApplicationDirectory
+			err := directory.AssignProperties_From_WebApplicationDirectory(&directoryItem)
+			if err != nil {
+				return eris.Wrap(err, "calling AssignProperties_From_WebApplicationDirectory() to populate field Directories")
+			}
+			directoryList[directoryIndex] = directory
+		}
+		application.Directories = directoryList
+	} else {
+		application.Directories = nil
+	}
+
+	// DiscoveredFrameworks
+	if source.DiscoveredFrameworks != nil {
+		discoveredFrameworkList := make([]WebApplicationFramework, len(source.DiscoveredFrameworks))
+		for discoveredFrameworkIndex, discoveredFrameworkItem := range source.DiscoveredFrameworks {
+			var discoveredFramework WebApplicationFramework
+			err := discoveredFramework.AssignProperties_From_WebApplicationFramework(&discoveredFrameworkItem)
+			if err != nil {
+				return eris.Wrap(err, "calling AssignProperties_From_WebApplicationFramework() to populate field DiscoveredFrameworks")
+			}
+			discoveredFrameworkList[discoveredFrameworkIndex] = discoveredFramework
+		}
+		application.DiscoveredFrameworks = discoveredFrameworkList
+	} else {
+		application.DiscoveredFrameworks = nil
+	}
+
+	// DisplayName
+	application.DisplayName = genruntime.ClonePointerToString(source.DisplayName)
+
+	// IisWebServer
+	if source.IisWebServer != nil {
+		var iisWebServer IISWebServer
+		err := iisWebServer.AssignProperties_From_IISWebServer(source.IisWebServer)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_From_IISWebServer() to populate field IisWebServer")
+		}
+		application.IisWebServer = &iisWebServer
+	} else {
+		application.IisWebServer = nil
+	}
+
+	// Limits
+	if source.Limits != nil {
+		var limit ResourceRequirements
+		err := limit.AssignProperties_From_ResourceRequirements(source.Limits)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_From_ResourceRequirements() to populate field Limits")
+		}
+		application.Limits = &limit
+	} else {
+		application.Limits = nil
+	}
+
+	// Path
+	if source.Path != nil {
+		var path DirectoryPath
+		err := path.AssignProperties_From_DirectoryPath(source.Path)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_From_DirectoryPath() to populate field Path")
+		}
+		application.Path = &path
+	} else {
+		application.Path = nil
+	}
+
+	// PrimaryFramework
+	if source.PrimaryFramework != nil {
+		var primaryFramework WebApplicationFramework
+		err := primaryFramework.AssignProperties_From_WebApplicationFramework(source.PrimaryFramework)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_From_WebApplicationFramework() to populate field PrimaryFramework")
+		}
+		application.PrimaryFramework = &primaryFramework
+	} else {
+		application.PrimaryFramework = nil
+	}
+
+	// Requests
+	if source.Requests != nil {
+		var request ResourceRequirements
+		err := request.AssignProperties_From_ResourceRequirements(source.Requests)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_From_ResourceRequirements() to populate field Requests")
+		}
+		application.Requests = &request
+	} else {
+		application.Requests = nil
+	}
+
+	// VirtualApplications
+	if source.VirtualApplications != nil {
+		virtualApplicationList := make([]IISVirtualApplicationDetails, len(source.VirtualApplications))
+		for virtualApplicationIndex, virtualApplicationItem := range source.VirtualApplications {
+			var virtualApplication IISVirtualApplicationDetails
+			err := virtualApplication.AssignProperties_From_IISVirtualApplicationDetails(&virtualApplicationItem)
+			if err != nil {
+				return eris.Wrap(err, "calling AssignProperties_From_IISVirtualApplicationDetails() to populate field VirtualApplications")
+			}
+			virtualApplicationList[virtualApplicationIndex] = virtualApplication
+		}
+		application.VirtualApplications = virtualApplicationList
+	} else {
+		application.VirtualApplications = nil
+	}
+
+	// WebServerId
+	application.WebServerId = genruntime.ClonePointerToString(source.WebServerId)
+
+	// WebServerName
+	application.WebServerName = genruntime.ClonePointerToString(source.WebServerName)
+
+	// No error
+	return nil
+}
+
+// AssignProperties_To_IISWebApplication populates the provided destination IISWebApplication from our IISWebApplication
+func (application *IISWebApplication) AssignProperties_To_IISWebApplication(destination *storage.IISWebApplication) error {
+	// Create a new property bag
+	propertyBag := genruntime.NewPropertyBag()
+
+	// ApplicationId
+	destination.ApplicationId = genruntime.ClonePointerToString(application.ApplicationId)
+
+	// ApplicationName
+	destination.ApplicationName = genruntime.ClonePointerToString(application.ApplicationName)
+
+	// ApplicationScratchPath
+	destination.ApplicationScratchPath = genruntime.ClonePointerToString(application.ApplicationScratchPath)
+
+	// Applications
+	if application.Applications != nil {
+		applicationList := make([]storage.IISApplicationDetails, len(application.Applications))
+		for applicationIndex, applicationItem := range application.Applications {
+			var applicationLocal storage.IISApplicationDetails
+			err := applicationItem.AssignProperties_To_IISApplicationDetails(&applicationLocal)
+			if err != nil {
+				return eris.Wrap(err, "calling AssignProperties_To_IISApplicationDetails() to populate field Applications")
+			}
+			applicationList[applicationIndex] = applicationLocal
+		}
+		destination.Applications = applicationList
+	} else {
+		destination.Applications = nil
+	}
+
+	// Bindings
+	if application.Bindings != nil {
+		bindingList := make([]storage.Binding, len(application.Bindings))
+		for bindingIndex, bindingItem := range application.Bindings {
+			var binding storage.Binding
+			err := bindingItem.AssignProperties_To_Binding(&binding)
+			if err != nil {
+				return eris.Wrap(err, "calling AssignProperties_To_Binding() to populate field Bindings")
+			}
+			bindingList[bindingIndex] = binding
+		}
+		destination.Bindings = bindingList
+	} else {
+		destination.Bindings = nil
+	}
+
+	// Configurations
+	if application.Configurations != nil {
+		configurationList := make([]storage.WebApplicationConfiguration, len(application.Configurations))
+		for configurationIndex, configurationItem := range application.Configurations {
+			var configuration storage.WebApplicationConfiguration
+			err := configurationItem.AssignProperties_To_WebApplicationConfiguration(&configuration)
+			if err != nil {
+				return eris.Wrap(err, "calling AssignProperties_To_WebApplicationConfiguration() to populate field Configurations")
+			}
+			configurationList[configurationIndex] = configuration
+		}
+		destination.Configurations = configurationList
+	} else {
+		destination.Configurations = nil
+	}
+
+	// Directories
+	if application.Directories != nil {
+		directoryList := make([]storage.WebApplicationDirectory, len(application.Directories))
+		for directoryIndex, directoryItem := range application.Directories {
+			var directory storage.WebApplicationDirectory
+			err := directoryItem.AssignProperties_To_WebApplicationDirectory(&directory)
+			if err != nil {
+				return eris.Wrap(err, "calling AssignProperties_To_WebApplicationDirectory() to populate field Directories")
+			}
+			directoryList[directoryIndex] = directory
+		}
+		destination.Directories = directoryList
+	} else {
+		destination.Directories = nil
+	}
+
+	// DiscoveredFrameworks
+	if application.DiscoveredFrameworks != nil {
+		discoveredFrameworkList := make([]storage.WebApplicationFramework, len(application.DiscoveredFrameworks))
+		for discoveredFrameworkIndex, discoveredFrameworkItem := range application.DiscoveredFrameworks {
+			var discoveredFramework storage.WebApplicationFramework
+			err := discoveredFrameworkItem.AssignProperties_To_WebApplicationFramework(&discoveredFramework)
+			if err != nil {
+				return eris.Wrap(err, "calling AssignProperties_To_WebApplicationFramework() to populate field DiscoveredFrameworks")
+			}
+			discoveredFrameworkList[discoveredFrameworkIndex] = discoveredFramework
+		}
+		destination.DiscoveredFrameworks = discoveredFrameworkList
+	} else {
+		destination.DiscoveredFrameworks = nil
+	}
+
+	// DisplayName
+	destination.DisplayName = genruntime.ClonePointerToString(application.DisplayName)
+
+	// IisWebServer
+	if application.IisWebServer != nil {
+		var iisWebServer storage.IISWebServer
+		err := application.IisWebServer.AssignProperties_To_IISWebServer(&iisWebServer)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_To_IISWebServer() to populate field IisWebServer")
+		}
+		destination.IisWebServer = &iisWebServer
+	} else {
+		destination.IisWebServer = nil
+	}
+
+	// Limits
+	if application.Limits != nil {
+		var limit storage.ResourceRequirements
+		err := application.Limits.AssignProperties_To_ResourceRequirements(&limit)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_To_ResourceRequirements() to populate field Limits")
+		}
+		destination.Limits = &limit
+	} else {
+		destination.Limits = nil
+	}
+
+	// Path
+	if application.Path != nil {
+		var path storage.DirectoryPath
+		err := application.Path.AssignProperties_To_DirectoryPath(&path)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_To_DirectoryPath() to populate field Path")
+		}
+		destination.Path = &path
+	} else {
+		destination.Path = nil
+	}
+
+	// PrimaryFramework
+	if application.PrimaryFramework != nil {
+		var primaryFramework storage.WebApplicationFramework
+		err := application.PrimaryFramework.AssignProperties_To_WebApplicationFramework(&primaryFramework)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_To_WebApplicationFramework() to populate field PrimaryFramework")
+		}
+		destination.PrimaryFramework = &primaryFramework
+	} else {
+		destination.PrimaryFramework = nil
+	}
+
+	// Requests
+	if application.Requests != nil {
+		var request storage.ResourceRequirements
+		err := application.Requests.AssignProperties_To_ResourceRequirements(&request)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_To_ResourceRequirements() to populate field Requests")
+		}
+		destination.Requests = &request
+	} else {
+		destination.Requests = nil
+	}
+
+	// VirtualApplications
+	if application.VirtualApplications != nil {
+		virtualApplicationList := make([]storage.IISVirtualApplicationDetails, len(application.VirtualApplications))
+		for virtualApplicationIndex, virtualApplicationItem := range application.VirtualApplications {
+			var virtualApplication storage.IISVirtualApplicationDetails
+			err := virtualApplicationItem.AssignProperties_To_IISVirtualApplicationDetails(&virtualApplication)
+			if err != nil {
+				return eris.Wrap(err, "calling AssignProperties_To_IISVirtualApplicationDetails() to populate field VirtualApplications")
+			}
+			virtualApplicationList[virtualApplicationIndex] = virtualApplication
+		}
+		destination.VirtualApplications = virtualApplicationList
+	} else {
+		destination.VirtualApplications = nil
+	}
+
+	// WebServerId
+	destination.WebServerId = genruntime.ClonePointerToString(application.WebServerId)
+
+	// WebServerName
+	destination.WebServerName = genruntime.ClonePointerToString(application.WebServerName)
+
+	// Update the property bag
+	if len(propertyBag) > 0 {
+		destination.PropertyBag = propertyBag
+	} else {
+		destination.PropertyBag = nil
+	}
+
+	// No error
+	return nil
+}
+
+// Initialize_From_IISWebApplication_STATUS populates our IISWebApplication from the provided source IISWebApplication_STATUS
+func (application *IISWebApplication) Initialize_From_IISWebApplication_STATUS(source *IISWebApplication_STATUS) error {
+
+	// ApplicationId
+	application.ApplicationId = genruntime.ClonePointerToString(source.ApplicationId)
+
+	// ApplicationName
+	application.ApplicationName = genruntime.ClonePointerToString(source.ApplicationName)
+
+	// ApplicationScratchPath
+	application.ApplicationScratchPath = genruntime.ClonePointerToString(source.ApplicationScratchPath)
+
+	// Applications
+	if source.Applications != nil {
+		applicationList := make([]IISApplicationDetails, len(source.Applications))
+		for applicationIndex, applicationItem := range source.Applications {
+			var applicationLocal IISApplicationDetails
+			err := applicationLocal.Initialize_From_IISApplicationDetails_STATUS(&applicationItem)
+			if err != nil {
+				return eris.Wrap(err, "calling Initialize_From_IISApplicationDetails_STATUS() to populate field Applications")
+			}
+			applicationList[applicationIndex] = applicationLocal
+		}
+		application.Applications = applicationList
+	} else {
+		application.Applications = nil
+	}
+
+	// Bindings
+	if source.Bindings != nil {
+		bindingList := make([]Binding, len(source.Bindings))
+		for bindingIndex, bindingItem := range source.Bindings {
+			var binding Binding
+			err := binding.Initialize_From_Binding_STATUS(&bindingItem)
+			if err != nil {
+				return eris.Wrap(err, "calling Initialize_From_Binding_STATUS() to populate field Bindings")
+			}
+			bindingList[bindingIndex] = binding
+		}
+		application.Bindings = bindingList
+	} else {
+		application.Bindings = nil
+	}
+
+	// Configurations
+	if source.Configurations != nil {
+		configurationList := make([]WebApplicationConfiguration, len(source.Configurations))
+		for configurationIndex, configurationItem := range source.Configurations {
+			var configuration WebApplicationConfiguration
+			err := configuration.Initialize_From_WebApplicationConfiguration_STATUS(&configurationItem)
+			if err != nil {
+				return eris.Wrap(err, "calling Initialize_From_WebApplicationConfiguration_STATUS() to populate field Configurations")
+			}
+			configurationList[configurationIndex] = configuration
+		}
+		application.Configurations = configurationList
+	} else {
+		application.Configurations = nil
+	}
+
+	// Directories
+	if source.Directories != nil {
+		directoryList := make([]WebApplicationDirectory, len(source.Directories))
+		for directoryIndex, directoryItem := range source.Directories {
+			var directory WebApplicationDirectory
+			err := directory.Initialize_From_WebApplicationDirectory_STATUS(&directoryItem)
+			if err != nil {
+				return eris.Wrap(err, "calling Initialize_From_WebApplicationDirectory_STATUS() to populate field Directories")
+			}
+			directoryList[directoryIndex] = directory
+		}
+		application.Directories = directoryList
+	} else {
+		application.Directories = nil
+	}
+
+	// DiscoveredFrameworks
+	if source.DiscoveredFrameworks != nil {
+		discoveredFrameworkList := make([]WebApplicationFramework, len(source.DiscoveredFrameworks))
+		for discoveredFrameworkIndex, discoveredFrameworkItem := range source.DiscoveredFrameworks {
+			var discoveredFramework WebApplicationFramework
+			err := discoveredFramework.Initialize_From_WebApplicationFramework_STATUS(&discoveredFrameworkItem)
+			if err != nil {
+				return eris.Wrap(err, "calling Initialize_From_WebApplicationFramework_STATUS() to populate field DiscoveredFrameworks")
+			}
+			discoveredFrameworkList[discoveredFrameworkIndex] = discoveredFramework
+		}
+		application.DiscoveredFrameworks = discoveredFrameworkList
+	} else {
+		application.DiscoveredFrameworks = nil
+	}
+
+	// DisplayName
+	application.DisplayName = genruntime.ClonePointerToString(source.DisplayName)
+
+	// IisWebServer
+	if source.IisWebServer != nil {
+		var iisWebServer IISWebServer
+		err := iisWebServer.Initialize_From_IISWebServer_STATUS(source.IisWebServer)
+		if err != nil {
+			return eris.Wrap(err, "calling Initialize_From_IISWebServer_STATUS() to populate field IisWebServer")
+		}
+		application.IisWebServer = &iisWebServer
+	} else {
+		application.IisWebServer = nil
+	}
+
+	// Limits
+	if source.Limits != nil {
+		var limit ResourceRequirements
+		err := limit.Initialize_From_ResourceRequirements_STATUS(source.Limits)
+		if err != nil {
+			return eris.Wrap(err, "calling Initialize_From_ResourceRequirements_STATUS() to populate field Limits")
+		}
+		application.Limits = &limit
+	} else {
+		application.Limits = nil
+	}
+
+	// Path
+	if source.Path != nil {
+		var path DirectoryPath
+		err := path.Initialize_From_DirectoryPath_STATUS(source.Path)
+		if err != nil {
+			return eris.Wrap(err, "calling Initialize_From_DirectoryPath_STATUS() to populate field Path")
+		}
+		application.Path = &path
+	} else {
+		application.Path = nil
+	}
+
+	// PrimaryFramework
+	if source.PrimaryFramework != nil {
+		var primaryFramework WebApplicationFramework
+		err := primaryFramework.Initialize_From_WebApplicationFramework_STATUS(source.PrimaryFramework)
+		if err != nil {
+			return eris.Wrap(err, "calling Initialize_From_WebApplicationFramework_STATUS() to populate field PrimaryFramework")
+		}
+		application.PrimaryFramework = &primaryFramework
+	} else {
+		application.PrimaryFramework = nil
+	}
+
+	// Requests
+	if source.Requests != nil {
+		var request ResourceRequirements
+		err := request.Initialize_From_ResourceRequirements_STATUS(source.Requests)
+		if err != nil {
+			return eris.Wrap(err, "calling Initialize_From_ResourceRequirements_STATUS() to populate field Requests")
+		}
+		application.Requests = &request
+	} else {
+		application.Requests = nil
+	}
+
+	// VirtualApplications
+	if source.VirtualApplications != nil {
+		virtualApplicationList := make([]IISVirtualApplicationDetails, len(source.VirtualApplications))
+		for virtualApplicationIndex, virtualApplicationItem := range source.VirtualApplications {
+			var virtualApplication IISVirtualApplicationDetails
+			err := virtualApplication.Initialize_From_IISVirtualApplicationDetails_STATUS(&virtualApplicationItem)
+			if err != nil {
+				return eris.Wrap(err, "calling Initialize_From_IISVirtualApplicationDetails_STATUS() to populate field VirtualApplications")
+			}
+			virtualApplicationList[virtualApplicationIndex] = virtualApplication
+		}
+		application.VirtualApplications = virtualApplicationList
+	} else {
+		application.VirtualApplications = nil
+	}
+
+	// WebServerId
+	application.WebServerId = genruntime.ClonePointerToString(source.WebServerId)
+
+	// WebServerName
+	application.WebServerName = genruntime.ClonePointerToString(source.WebServerName)
+
+	// No error
+	return nil
+}
+
+// IISWeb application.
+type IISWebApplication_STATUS struct {
+	// ApplicationId: Gets or sets the web application id.
+	ApplicationId *string `json:"applicationId,omitempty"`
+
+	// ApplicationName: Gets or sets the web application name.
+	ApplicationName *string `json:"applicationName,omitempty"`
+
+	// ApplicationScratchPath: Gets or sets application scratch path.
+	ApplicationScratchPath *string `json:"applicationScratchPath,omitempty"`
+
+	// Applications: Gets or sets the list of applications for the IIS web site.
+	Applications []IISApplicationDetails_STATUS `json:"applications,omitempty"`
+
+	// Bindings: Gets or sets the bindings for the application.
+	Bindings []Binding_STATUS `json:"bindings,omitempty"`
+
+	// Configurations: Gets or sets application configuration.
+	Configurations []WebApplicationConfiguration_STATUS `json:"configurations,omitempty"`
+
+	// Directories: Gets or sets application directories.
+	Directories []WebApplicationDirectory_STATUS `json:"directories,omitempty"`
+
+	// DiscoveredFrameworks: Gets or sets the discovered frameworks of application.
+	DiscoveredFrameworks []WebApplicationFramework_STATUS `json:"discoveredFrameworks,omitempty"`
+
+	// DisplayName: Gets or sets the display name.
+	DisplayName *string `json:"displayName,omitempty"`
+
+	// IisWebServer: IISWeb server.
+	IisWebServer *IISWebServer_STATUS `json:"iisWebServer,omitempty"`
+
+	// Limits: Resource Requirements.
+	Limits *ResourceRequirements_STATUS `json:"limits,omitempty"`
+
+	// Path: Second level entity for virtual directories.
+	Path *DirectoryPath_STATUS `json:"path,omitempty"`
+
+	// PrimaryFramework: Framework specific data for a web application.
+	PrimaryFramework *WebApplicationFramework_STATUS `json:"primaryFramework,omitempty"`
+
+	// Requests: Resource Requirements.
+	Requests *ResourceRequirements_STATUS `json:"requests,omitempty"`
+
+	// VirtualApplications: Gets or sets the list of application units for the web site.
+	VirtualApplications []IISVirtualApplicationDetails_STATUS `json:"virtualApplications,omitempty"`
+
+	// WebServerId: Gets or sets the web server id.
+	WebServerId *string `json:"webServerId,omitempty"`
+
+	// WebServerName: Gets or sets the web server name.
+	WebServerName *string `json:"webServerName,omitempty"`
+}
+
+var _ genruntime.FromARMConverter = &IISWebApplication_STATUS{}
+
+// NewEmptyARMValue returns an empty ARM value suitable for deserializing into
+func (application *IISWebApplication_STATUS) NewEmptyARMValue() genruntime.ARMResourceStatus {
+	return &arm.IISWebApplication_STATUS{}
+}
+
+// PopulateFromARM populates a Kubernetes CRD object from an Azure ARM object
+func (application *IISWebApplication_STATUS) PopulateFromARM(owner genruntime.ArbitraryOwnerReference, armInput interface{}) error {
+	typedInput, ok := armInput.(arm.IISWebApplication_STATUS)
+	if !ok {
+		return fmt.Errorf("unexpected type supplied for PopulateFromARM() function. Expected arm.IISWebApplication_STATUS, got %T", armInput)
+	}
+
+	// Set property "ApplicationId":
+	if typedInput.ApplicationId != nil {
+		applicationId := *typedInput.ApplicationId
+		application.ApplicationId = &applicationId
+	}
+
+	// Set property "ApplicationName":
+	if typedInput.ApplicationName != nil {
+		applicationName := *typedInput.ApplicationName
+		application.ApplicationName = &applicationName
+	}
+
+	// Set property "ApplicationScratchPath":
+	if typedInput.ApplicationScratchPath != nil {
+		applicationScratchPath := *typedInput.ApplicationScratchPath
+		application.ApplicationScratchPath = &applicationScratchPath
+	}
+
+	// Set property "Applications":
+	for _, item := range typedInput.Applications {
+		var item1 IISApplicationDetails_STATUS
+		err := item1.PopulateFromARM(owner, item)
+		if err != nil {
+			return err
+		}
+		application.Applications = append(application.Applications, item1)
+	}
+
+	// Set property "Bindings":
+	for _, item := range typedInput.Bindings {
+		var item1 Binding_STATUS
+		err := item1.PopulateFromARM(owner, item)
+		if err != nil {
+			return err
+		}
+		application.Bindings = append(application.Bindings, item1)
+	}
+
+	// Set property "Configurations":
+	for _, item := range typedInput.Configurations {
+		var item1 WebApplicationConfiguration_STATUS
+		err := item1.PopulateFromARM(owner, item)
+		if err != nil {
+			return err
+		}
+		application.Configurations = append(application.Configurations, item1)
+	}
+
+	// Set property "Directories":
+	for _, item := range typedInput.Directories {
+		var item1 WebApplicationDirectory_STATUS
+		err := item1.PopulateFromARM(owner, item)
+		if err != nil {
+			return err
+		}
+		application.Directories = append(application.Directories, item1)
+	}
+
+	// Set property "DiscoveredFrameworks":
+	for _, item := range typedInput.DiscoveredFrameworks {
+		var item1 WebApplicationFramework_STATUS
+		err := item1.PopulateFromARM(owner, item)
+		if err != nil {
+			return err
+		}
+		application.DiscoveredFrameworks = append(application.DiscoveredFrameworks, item1)
+	}
+
+	// Set property "DisplayName":
+	if typedInput.DisplayName != nil {
+		displayName := *typedInput.DisplayName
+		application.DisplayName = &displayName
+	}
+
+	// Set property "IisWebServer":
+	if typedInput.IisWebServer != nil {
+		var iisWebServer1 IISWebServer_STATUS
+		err := iisWebServer1.PopulateFromARM(owner, *typedInput.IisWebServer)
+		if err != nil {
+			return err
+		}
+		iisWebServer := iisWebServer1
+		application.IisWebServer = &iisWebServer
+	}
+
+	// Set property "Limits":
+	if typedInput.Limits != nil {
+		var limits1 ResourceRequirements_STATUS
+		err := limits1.PopulateFromARM(owner, *typedInput.Limits)
+		if err != nil {
+			return err
+		}
+		limits := limits1
+		application.Limits = &limits
+	}
+
+	// Set property "Path":
+	if typedInput.Path != nil {
+		var path1 DirectoryPath_STATUS
+		err := path1.PopulateFromARM(owner, *typedInput.Path)
+		if err != nil {
+			return err
+		}
+		path := path1
+		application.Path = &path
+	}
+
+	// Set property "PrimaryFramework":
+	if typedInput.PrimaryFramework != nil {
+		var primaryFramework1 WebApplicationFramework_STATUS
+		err := primaryFramework1.PopulateFromARM(owner, *typedInput.PrimaryFramework)
+		if err != nil {
+			return err
+		}
+		primaryFramework := primaryFramework1
+		application.PrimaryFramework = &primaryFramework
+	}
+
+	// Set property "Requests":
+	if typedInput.Requests != nil {
+		var requests1 ResourceRequirements_STATUS
+		err := requests1.PopulateFromARM(owner, *typedInput.Requests)
+		if err != nil {
+			return err
+		}
+		requests := requests1
+		application.Requests = &requests
+	}
+
+	// Set property "VirtualApplications":
+	for _, item := range typedInput.VirtualApplications {
+		var item1 IISVirtualApplicationDetails_STATUS
+		err := item1.PopulateFromARM(owner, item)
+		if err != nil {
+			return err
+		}
+		application.VirtualApplications = append(application.VirtualApplications, item1)
+	}
+
+	// Set property "WebServerId":
+	if typedInput.WebServerId != nil {
+		webServerId := *typedInput.WebServerId
+		application.WebServerId = &webServerId
+	}
+
+	// Set property "WebServerName":
+	if typedInput.WebServerName != nil {
+		webServerName := *typedInput.WebServerName
+		application.WebServerName = &webServerName
+	}
+
+	// No error
+	return nil
+}
+
+// AssignProperties_From_IISWebApplication_STATUS populates our IISWebApplication_STATUS from the provided source IISWebApplication_STATUS
+func (application *IISWebApplication_STATUS) AssignProperties_From_IISWebApplication_STATUS(source *storage.IISWebApplication_STATUS) error {
+
+	// ApplicationId
+	application.ApplicationId = genruntime.ClonePointerToString(source.ApplicationId)
+
+	// ApplicationName
+	application.ApplicationName = genruntime.ClonePointerToString(source.ApplicationName)
+
+	// ApplicationScratchPath
+	application.ApplicationScratchPath = genruntime.ClonePointerToString(source.ApplicationScratchPath)
+
+	// Applications
+	if source.Applications != nil {
+		applicationList := make([]IISApplicationDetails_STATUS, len(source.Applications))
+		for applicationIndex, applicationItem := range source.Applications {
+			var applicationLocal IISApplicationDetails_STATUS
+			err := applicationLocal.AssignProperties_From_IISApplicationDetails_STATUS(&applicationItem)
+			if err != nil {
+				return eris.Wrap(err, "calling AssignProperties_From_IISApplicationDetails_STATUS() to populate field Applications")
+			}
+			applicationList[applicationIndex] = applicationLocal
+		}
+		application.Applications = applicationList
+	} else {
+		application.Applications = nil
+	}
+
+	// Bindings
+	if source.Bindings != nil {
+		bindingList := make([]Binding_STATUS, len(source.Bindings))
+		for bindingIndex, bindingItem := range source.Bindings {
+			var binding Binding_STATUS
+			err := binding.AssignProperties_From_Binding_STATUS(&bindingItem)
+			if err != nil {
+				return eris.Wrap(err, "calling AssignProperties_From_Binding_STATUS() to populate field Bindings")
+			}
+			bindingList[bindingIndex] = binding
+		}
+		application.Bindings = bindingList
+	} else {
+		application.Bindings = nil
+	}
+
+	// Configurations
+	if source.Configurations != nil {
+		configurationList := make([]WebApplicationConfiguration_STATUS, len(source.Configurations))
+		for configurationIndex, configurationItem := range source.Configurations {
+			var configuration WebApplicationConfiguration_STATUS
+			err := configuration.AssignProperties_From_WebApplicationConfiguration_STATUS(&configurationItem)
+			if err != nil {
+				return eris.Wrap(err, "calling AssignProperties_From_WebApplicationConfiguration_STATUS() to populate field Configurations")
+			}
+			configurationList[configurationIndex] = configuration
+		}
+		application.Configurations = configurationList
+	} else {
+		application.Configurations = nil
+	}
+
+	// Directories
+	if source.Directories != nil {
+		directoryList := make([]WebApplicationDirectory_STATUS, len(source.Directories))
+		for directoryIndex, directoryItem := range source.Directories {
+			var directory WebApplicationDirectory_STATUS
+			err := directory.AssignProperties_From_WebApplicationDirectory_STATUS(&directoryItem)
+			if err != nil {
+				return eris.Wrap(err, "calling AssignProperties_From_WebApplicationDirectory_STATUS() to populate field Directories")
+			}
+			directoryList[directoryIndex] = directory
+		}
+		application.Directories = directoryList
+	} else {
+		application.Directories = nil
+	}
+
+	// DiscoveredFrameworks
+	if source.DiscoveredFrameworks != nil {
+		discoveredFrameworkList := make([]WebApplicationFramework_STATUS, len(source.DiscoveredFrameworks))
+		for discoveredFrameworkIndex, discoveredFrameworkItem := range source.DiscoveredFrameworks {
+			var discoveredFramework WebApplicationFramework_STATUS
+			err := discoveredFramework.AssignProperties_From_WebApplicationFramework_STATUS(&discoveredFrameworkItem)
+			if err != nil {
+				return eris.Wrap(err, "calling AssignProperties_From_WebApplicationFramework_STATUS() to populate field DiscoveredFrameworks")
+			}
+			discoveredFrameworkList[discoveredFrameworkIndex] = discoveredFramework
+		}
+		application.DiscoveredFrameworks = discoveredFrameworkList
+	} else {
+		application.DiscoveredFrameworks = nil
+	}
+
+	// DisplayName
+	application.DisplayName = genruntime.ClonePointerToString(source.DisplayName)
+
+	// IisWebServer
+	if source.IisWebServer != nil {
+		var iisWebServer IISWebServer_STATUS
+		err := iisWebServer.AssignProperties_From_IISWebServer_STATUS(source.IisWebServer)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_From_IISWebServer_STATUS() to populate field IisWebServer")
+		}
+		application.IisWebServer = &iisWebServer
+	} else {
+		application.IisWebServer = nil
+	}
+
+	// Limits
+	if source.Limits != nil {
+		var limit ResourceRequirements_STATUS
+		err := limit.AssignProperties_From_ResourceRequirements_STATUS(source.Limits)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_From_ResourceRequirements_STATUS() to populate field Limits")
+		}
+		application.Limits = &limit
+	} else {
+		application.Limits = nil
+	}
+
+	// Path
+	if source.Path != nil {
+		var path DirectoryPath_STATUS
+		err := path.AssignProperties_From_DirectoryPath_STATUS(source.Path)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_From_DirectoryPath_STATUS() to populate field Path")
+		}
+		application.Path = &path
+	} else {
+		application.Path = nil
+	}
+
+	// PrimaryFramework
+	if source.PrimaryFramework != nil {
+		var primaryFramework WebApplicationFramework_STATUS
+		err := primaryFramework.AssignProperties_From_WebApplicationFramework_STATUS(source.PrimaryFramework)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_From_WebApplicationFramework_STATUS() to populate field PrimaryFramework")
+		}
+		application.PrimaryFramework = &primaryFramework
+	} else {
+		application.PrimaryFramework = nil
+	}
+
+	// Requests
+	if source.Requests != nil {
+		var request ResourceRequirements_STATUS
+		err := request.AssignProperties_From_ResourceRequirements_STATUS(source.Requests)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_From_ResourceRequirements_STATUS() to populate field Requests")
+		}
+		application.Requests = &request
+	} else {
+		application.Requests = nil
+	}
+
+	// VirtualApplications
+	if source.VirtualApplications != nil {
+		virtualApplicationList := make([]IISVirtualApplicationDetails_STATUS, len(source.VirtualApplications))
+		for virtualApplicationIndex, virtualApplicationItem := range source.VirtualApplications {
+			var virtualApplication IISVirtualApplicationDetails_STATUS
+			err := virtualApplication.AssignProperties_From_IISVirtualApplicationDetails_STATUS(&virtualApplicationItem)
+			if err != nil {
+				return eris.Wrap(err, "calling AssignProperties_From_IISVirtualApplicationDetails_STATUS() to populate field VirtualApplications")
+			}
+			virtualApplicationList[virtualApplicationIndex] = virtualApplication
+		}
+		application.VirtualApplications = virtualApplicationList
+	} else {
+		application.VirtualApplications = nil
+	}
+
+	// WebServerId
+	application.WebServerId = genruntime.ClonePointerToString(source.WebServerId)
+
+	// WebServerName
+	application.WebServerName = genruntime.ClonePointerToString(source.WebServerName)
+
+	// No error
+	return nil
+}
+
+// AssignProperties_To_IISWebApplication_STATUS populates the provided destination IISWebApplication_STATUS from our IISWebApplication_STATUS
+func (application *IISWebApplication_STATUS) AssignProperties_To_IISWebApplication_STATUS(destination *storage.IISWebApplication_STATUS) error {
+	// Create a new property bag
+	propertyBag := genruntime.NewPropertyBag()
+
+	// ApplicationId
+	destination.ApplicationId = genruntime.ClonePointerToString(application.ApplicationId)
+
+	// ApplicationName
+	destination.ApplicationName = genruntime.ClonePointerToString(application.ApplicationName)
+
+	// ApplicationScratchPath
+	destination.ApplicationScratchPath = genruntime.ClonePointerToString(application.ApplicationScratchPath)
+
+	// Applications
+	if application.Applications != nil {
+		applicationList := make([]storage.IISApplicationDetails_STATUS, len(application.Applications))
+		for applicationIndex, applicationItem := range application.Applications {
+			var applicationLocal storage.IISApplicationDetails_STATUS
+			err := applicationItem.AssignProperties_To_IISApplicationDetails_STATUS(&applicationLocal)
+			if err != nil {
+				return eris.Wrap(err, "calling AssignProperties_To_IISApplicationDetails_STATUS() to populate field Applications")
+			}
+			applicationList[applicationIndex] = applicationLocal
+		}
+		destination.Applications = applicationList
+	} else {
+		destination.Applications = nil
+	}
+
+	// Bindings
+	if application.Bindings != nil {
+		bindingList := make([]storage.Binding_STATUS, len(application.Bindings))
+		for bindingIndex, bindingItem := range application.Bindings {
+			var binding storage.Binding_STATUS
+			err := bindingItem.AssignProperties_To_Binding_STATUS(&binding)
+			if err != nil {
+				return eris.Wrap(err, "calling AssignProperties_To_Binding_STATUS() to populate field Bindings")
+			}
+			bindingList[bindingIndex] = binding
+		}
+		destination.Bindings = bindingList
+	} else {
+		destination.Bindings = nil
+	}
+
+	// Configurations
+	if application.Configurations != nil {
+		configurationList := make([]storage.WebApplicationConfiguration_STATUS, len(application.Configurations))
+		for configurationIndex, configurationItem := range application.Configurations {
+			var configuration storage.WebApplicationConfiguration_STATUS
+			err := configurationItem.AssignProperties_To_WebApplicationConfiguration_STATUS(&configuration)
+			if err != nil {
+				return eris.Wrap(err, "calling AssignProperties_To_WebApplicationConfiguration_STATUS() to populate field Configurations")
+			}
+			configurationList[configurationIndex] = configuration
+		}
+		destination.Configurations = configurationList
+	} else {
+		destination.Configurations = nil
+	}
+
+	// Directories
+	if application.Directories != nil {
+		directoryList := make([]storage.WebApplicationDirectory_STATUS, len(application.Directories))
+		for directoryIndex, directoryItem := range application.Directories {
+			var directory storage.WebApplicationDirectory_STATUS
+			err := directoryItem.AssignProperties_To_WebApplicationDirectory_STATUS(&directory)
+			if err != nil {
+				return eris.Wrap(err, "calling AssignProperties_To_WebApplicationDirectory_STATUS() to populate field Directories")
+			}
+			directoryList[directoryIndex] = directory
+		}
+		destination.Directories = directoryList
+	} else {
+		destination.Directories = nil
+	}
+
+	// DiscoveredFrameworks
+	if application.DiscoveredFrameworks != nil {
+		discoveredFrameworkList := make([]storage.WebApplicationFramework_STATUS, len(application.DiscoveredFrameworks))
+		for discoveredFrameworkIndex, discoveredFrameworkItem := range application.DiscoveredFrameworks {
+			var discoveredFramework storage.WebApplicationFramework_STATUS
+			err := discoveredFrameworkItem.AssignProperties_To_WebApplicationFramework_STATUS(&discoveredFramework)
+			if err != nil {
+				return eris.Wrap(err, "calling AssignProperties_To_WebApplicationFramework_STATUS() to populate field DiscoveredFrameworks")
+			}
+			discoveredFrameworkList[discoveredFrameworkIndex] = discoveredFramework
+		}
+		destination.DiscoveredFrameworks = discoveredFrameworkList
+	} else {
+		destination.DiscoveredFrameworks = nil
+	}
+
+	// DisplayName
+	destination.DisplayName = genruntime.ClonePointerToString(application.DisplayName)
+
+	// IisWebServer
+	if application.IisWebServer != nil {
+		var iisWebServer storage.IISWebServer_STATUS
+		err := application.IisWebServer.AssignProperties_To_IISWebServer_STATUS(&iisWebServer)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_To_IISWebServer_STATUS() to populate field IisWebServer")
+		}
+		destination.IisWebServer = &iisWebServer
+	} else {
+		destination.IisWebServer = nil
+	}
+
+	// Limits
+	if application.Limits != nil {
+		var limit storage.ResourceRequirements_STATUS
+		err := application.Limits.AssignProperties_To_ResourceRequirements_STATUS(&limit)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_To_ResourceRequirements_STATUS() to populate field Limits")
+		}
+		destination.Limits = &limit
+	} else {
+		destination.Limits = nil
+	}
+
+	// Path
+	if application.Path != nil {
+		var path storage.DirectoryPath_STATUS
+		err := application.Path.AssignProperties_To_DirectoryPath_STATUS(&path)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_To_DirectoryPath_STATUS() to populate field Path")
+		}
+		destination.Path = &path
+	} else {
+		destination.Path = nil
+	}
+
+	// PrimaryFramework
+	if application.PrimaryFramework != nil {
+		var primaryFramework storage.WebApplicationFramework_STATUS
+		err := application.PrimaryFramework.AssignProperties_To_WebApplicationFramework_STATUS(&primaryFramework)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_To_WebApplicationFramework_STATUS() to populate field PrimaryFramework")
+		}
+		destination.PrimaryFramework = &primaryFramework
+	} else {
+		destination.PrimaryFramework = nil
+	}
+
+	// Requests
+	if application.Requests != nil {
+		var request storage.ResourceRequirements_STATUS
+		err := application.Requests.AssignProperties_To_ResourceRequirements_STATUS(&request)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_To_ResourceRequirements_STATUS() to populate field Requests")
+		}
+		destination.Requests = &request
+	} else {
+		destination.Requests = nil
+	}
+
+	// VirtualApplications
+	if application.VirtualApplications != nil {
+		virtualApplicationList := make([]storage.IISVirtualApplicationDetails_STATUS, len(application.VirtualApplications))
+		for virtualApplicationIndex, virtualApplicationItem := range application.VirtualApplications {
+			var virtualApplication storage.IISVirtualApplicationDetails_STATUS
+			err := virtualApplicationItem.AssignProperties_To_IISVirtualApplicationDetails_STATUS(&virtualApplication)
+			if err != nil {
+				return eris.Wrap(err, "calling AssignProperties_To_IISVirtualApplicationDetails_STATUS() to populate field VirtualApplications")
+			}
+			virtualApplicationList[virtualApplicationIndex] = virtualApplication
+		}
+		destination.VirtualApplications = virtualApplicationList
+	} else {
+		destination.VirtualApplications = nil
+	}
+
+	// WebServerId
+	destination.WebServerId = genruntime.ClonePointerToString(application.WebServerId)
+
+	// WebServerName
+	destination.WebServerName = genruntime.ClonePointerToString(application.WebServerName)
+
+	// Update the property bag
+	if len(propertyBag) > 0 {
+		destination.PropertyBag = propertyBag
+	} else {
+		destination.PropertyBag = nil
+	}
+
+	// No error
+	return nil
+}
+
+// +kubebuilder:validation:Enum={"IISWorkload"}
+type IISWorkloadInstanceModelCustomProperties_InstanceType string
+
+const IISWorkloadInstanceModelCustomProperties_InstanceType_IISWorkload = IISWorkloadInstanceModelCustomProperties_InstanceType("IISWorkload")
+
+// Mapping from string to IISWorkloadInstanceModelCustomProperties_InstanceType
+var iISWorkloadInstanceModelCustomProperties_InstanceType_Values = map[string]IISWorkloadInstanceModelCustomProperties_InstanceType{
+	"iisworkload": IISWorkloadInstanceModelCustomProperties_InstanceType_IISWorkload,
+}
+
+type IISWorkloadInstanceModelCustomProperties_InstanceType_STATUS string
+
+const IISWorkloadInstanceModelCustomProperties_InstanceType_STATUS_IISWorkload = IISWorkloadInstanceModelCustomProperties_InstanceType_STATUS("IISWorkload")
+
+// Mapping from string to IISWorkloadInstanceModelCustomProperties_InstanceType_STATUS
+var iISWorkloadInstanceModelCustomProperties_InstanceType_STATUS_Values = map[string]IISWorkloadInstanceModelCustomProperties_InstanceType_STATUS{
+	"iisworkload": IISWorkloadInstanceModelCustomProperties_InstanceType_STATUS_IISWorkload,
+}
+
+// Second level entity for virtual directories.
+type DirectoryPath struct {
+	// Physical: Gets or sets the physical path of the directory on the web server.
+	Physical *string `json:"physical,omitempty"`
+
+	// Virtual: Gets or sets the virtual path for the directory.
+	Virtual *string `json:"virtual,omitempty"`
+}
+
+var _ genruntime.ARMTransformer = &DirectoryPath{}
+
+// ConvertToARM converts from a Kubernetes CRD object to an ARM object
+func (path *DirectoryPath) ConvertToARM(resolved genruntime.ConvertToARMResolvedDetails) (interface{}, error) {
+	if path == nil {
+		return nil, nil
+	}
+	result := &arm.DirectoryPath{}
+
+	// Set property "Physical":
+	if path.Physical != nil {
+		physical := *path.Physical
+		result.Physical = &physical
+	}
+
+	// Set property "Virtual":
+	if path.Virtual != nil {
+		virtual := *path.Virtual
+		result.Virtual = &virtual
+	}
+	return result, nil
+}
+
+// NewEmptyARMValue returns an empty ARM value suitable for deserializing into
+func (path *DirectoryPath) NewEmptyARMValue() genruntime.ARMResourceStatus {
+	return &arm.DirectoryPath{}
+}
+
+// PopulateFromARM populates a Kubernetes CRD object from an Azure ARM object
+func (path *DirectoryPath) PopulateFromARM(owner genruntime.ArbitraryOwnerReference, armInput interface{}) error {
+	typedInput, ok := armInput.(arm.DirectoryPath)
+	if !ok {
+		return fmt.Errorf("unexpected type supplied for PopulateFromARM() function. Expected arm.DirectoryPath, got %T", armInput)
+	}
+
+	// Set property "Physical":
+	if typedInput.Physical != nil {
+		physical := *typedInput.Physical
+		path.Physical = &physical
+	}
+
+	// Set property "Virtual":
+	if typedInput.Virtual != nil {
+		virtual := *typedInput.Virtual
+		path.Virtual = &virtual
+	}
+
+	// No error
+	return nil
+}
+
+// AssignProperties_From_DirectoryPath populates our DirectoryPath from the provided source DirectoryPath
+func (path *DirectoryPath) AssignProperties_From_DirectoryPath(source *storage.DirectoryPath) error {
+
+	// Physical
+	path.Physical = genruntime.ClonePointerToString(source.Physical)
+
+	// Virtual
+	path.Virtual = genruntime.ClonePointerToString(source.Virtual)
+
+	// No error
+	return nil
+}
+
+// AssignProperties_To_DirectoryPath populates the provided destination DirectoryPath from our DirectoryPath
+func (path *DirectoryPath) AssignProperties_To_DirectoryPath(destination *storage.DirectoryPath) error {
+	// Create a new property bag
+	propertyBag := genruntime.NewPropertyBag()
+
+	// Physical
+	destination.Physical = genruntime.ClonePointerToString(path.Physical)
+
+	// Virtual
+	destination.Virtual = genruntime.ClonePointerToString(path.Virtual)
+
+	// Update the property bag
+	if len(propertyBag) > 0 {
+		destination.PropertyBag = propertyBag
+	} else {
+		destination.PropertyBag = nil
+	}
+
+	// No error
+	return nil
+}
+
+// Initialize_From_DirectoryPath_STATUS populates our DirectoryPath from the provided source DirectoryPath_STATUS
+func (path *DirectoryPath) Initialize_From_DirectoryPath_STATUS(source *DirectoryPath_STATUS) error {
+
+	// Physical
+	path.Physical = genruntime.ClonePointerToString(source.Physical)
+
+	// Virtual
+	path.Virtual = genruntime.ClonePointerToString(source.Virtual)
+
+	// No error
+	return nil
+}
+
+// Second level entity for virtual directories.
+type DirectoryPath_STATUS struct {
+	// Id: Gets the ID.
+	Id *string `json:"id,omitempty"`
+
+	// Physical: Gets or sets the physical path of the directory on the web server.
+	Physical *string `json:"physical,omitempty"`
+
+	// Virtual: Gets or sets the virtual path for the directory.
+	Virtual *string `json:"virtual,omitempty"`
+}
+
+var _ genruntime.FromARMConverter = &DirectoryPath_STATUS{}
+
+// NewEmptyARMValue returns an empty ARM value suitable for deserializing into
+func (path *DirectoryPath_STATUS) NewEmptyARMValue() genruntime.ARMResourceStatus {
+	return &arm.DirectoryPath_STATUS{}
+}
+
+// PopulateFromARM populates a Kubernetes CRD object from an Azure ARM object
+func (path *DirectoryPath_STATUS) PopulateFromARM(owner genruntime.ArbitraryOwnerReference, armInput interface{}) error {
+	typedInput, ok := armInput.(arm.DirectoryPath_STATUS)
+	if !ok {
+		return fmt.Errorf("unexpected type supplied for PopulateFromARM() function. Expected arm.DirectoryPath_STATUS, got %T", armInput)
+	}
+
+	// Set property "Id":
+	if typedInput.Id != nil {
+		id := *typedInput.Id
+		path.Id = &id
+	}
+
+	// Set property "Physical":
+	if typedInput.Physical != nil {
+		physical := *typedInput.Physical
+		path.Physical = &physical
+	}
+
+	// Set property "Virtual":
+	if typedInput.Virtual != nil {
+		virtual := *typedInput.Virtual
+		path.Virtual = &virtual
+	}
+
+	// No error
+	return nil
+}
+
+// AssignProperties_From_DirectoryPath_STATUS populates our DirectoryPath_STATUS from the provided source DirectoryPath_STATUS
+func (path *DirectoryPath_STATUS) AssignProperties_From_DirectoryPath_STATUS(source *storage.DirectoryPath_STATUS) error {
+
+	// Id
+	path.Id = genruntime.ClonePointerToString(source.Id)
+
+	// Physical
+	path.Physical = genruntime.ClonePointerToString(source.Physical)
+
+	// Virtual
+	path.Virtual = genruntime.ClonePointerToString(source.Virtual)
+
+	// No error
+	return nil
+}
+
+// AssignProperties_To_DirectoryPath_STATUS populates the provided destination DirectoryPath_STATUS from our DirectoryPath_STATUS
+func (path *DirectoryPath_STATUS) AssignProperties_To_DirectoryPath_STATUS(destination *storage.DirectoryPath_STATUS) error {
+	// Create a new property bag
+	propertyBag := genruntime.NewPropertyBag()
+
+	// Id
+	destination.Id = genruntime.ClonePointerToString(path.Id)
+
+	// Physical
+	destination.Physical = genruntime.ClonePointerToString(path.Physical)
+
+	// Virtual
+	destination.Virtual = genruntime.ClonePointerToString(path.Virtual)
+
+	// Update the property bag
+	if len(propertyBag) > 0 {
+		destination.PropertyBag = propertyBag
+	} else {
+		destination.PropertyBag = nil
+	}
+
+	// No error
+	return nil
+}
+
+// IISApplication details.
+type IISApplicationDetails struct {
+	// ApplicationPoolName: Gets or sets the application pool name.
+	ApplicationPoolName *string `json:"applicationPoolName,omitempty"`
+
+	// Directories: Gets or sets the list of directories.
+	Directories []DirectoryPath `json:"directories,omitempty"`
+
+	// Enable32BitApiOnWin64: Gets or sets a value indicating whether 32 bit applications are allowed to run on 64 bit.
+	Enable32BitApiOnWin64 *bool `json:"enable32BitApiOnWin64,omitempty"`
+
+	// ManagedPipelineMode: Gets or sets the managed pipeline mode.
+	ManagedPipelineMode *string `json:"managedPipelineMode,omitempty"`
+
+	// Path: Second level entity for virtual directories.
+	Path *DirectoryPath `json:"path,omitempty"`
+
+	// RuntimeVersion: Gets or sets the runtime version.
+	RuntimeVersion *string `json:"runtimeVersion,omitempty"`
+}
+
+var _ genruntime.ARMTransformer = &IISApplicationDetails{}
+
+// ConvertToARM converts from a Kubernetes CRD object to an ARM object
+func (details *IISApplicationDetails) ConvertToARM(resolved genruntime.ConvertToARMResolvedDetails) (interface{}, error) {
+	if details == nil {
+		return nil, nil
+	}
+	result := &arm.IISApplicationDetails{}
+
+	// Set property "ApplicationPoolName":
+	if details.ApplicationPoolName != nil {
+		applicationPoolName := *details.ApplicationPoolName
+		result.ApplicationPoolName = &applicationPoolName
+	}
+
+	// Set property "Directories":
+	for _, item := range details.Directories {
+		item_ARM, err := item.ConvertToARM(resolved)
+		if err != nil {
+			return nil, err
+		}
+		result.Directories = append(result.Directories, *item_ARM.(*arm.DirectoryPath))
+	}
+
+	// Set property "Enable32BitApiOnWin64":
+	if details.Enable32BitApiOnWin64 != nil {
+		enable32BitApiOnWin64 := *details.Enable32BitApiOnWin64
+		result.Enable32BitApiOnWin64 = &enable32BitApiOnWin64
+	}
+
+	// Set property "ManagedPipelineMode":
+	if details.ManagedPipelineMode != nil {
+		managedPipelineMode := *details.ManagedPipelineMode
+		result.ManagedPipelineMode = &managedPipelineMode
+	}
+
+	// Set property "Path":
+	if details.Path != nil {
+		path_ARM, err := details.Path.ConvertToARM(resolved)
+		if err != nil {
+			return nil, err
+		}
+		path := *path_ARM.(*arm.DirectoryPath)
+		result.Path = &path
+	}
+
+	// Set property "RuntimeVersion":
+	if details.RuntimeVersion != nil {
+		runtimeVersion := *details.RuntimeVersion
+		result.RuntimeVersion = &runtimeVersion
+	}
+	return result, nil
+}
+
+// NewEmptyARMValue returns an empty ARM value suitable for deserializing into
+func (details *IISApplicationDetails) NewEmptyARMValue() genruntime.ARMResourceStatus {
+	return &arm.IISApplicationDetails{}
+}
+
+// PopulateFromARM populates a Kubernetes CRD object from an Azure ARM object
+func (details *IISApplicationDetails) PopulateFromARM(owner genruntime.ArbitraryOwnerReference, armInput interface{}) error {
+	typedInput, ok := armInput.(arm.IISApplicationDetails)
+	if !ok {
+		return fmt.Errorf("unexpected type supplied for PopulateFromARM() function. Expected arm.IISApplicationDetails, got %T", armInput)
+	}
+
+	// Set property "ApplicationPoolName":
+	if typedInput.ApplicationPoolName != nil {
+		applicationPoolName := *typedInput.ApplicationPoolName
+		details.ApplicationPoolName = &applicationPoolName
+	}
+
+	// Set property "Directories":
+	for _, item := range typedInput.Directories {
+		var item1 DirectoryPath
+		err := item1.PopulateFromARM(owner, item)
+		if err != nil {
+			return err
+		}
+		details.Directories = append(details.Directories, item1)
+	}
+
+	// Set property "Enable32BitApiOnWin64":
+	if typedInput.Enable32BitApiOnWin64 != nil {
+		enable32BitApiOnWin64 := *typedInput.Enable32BitApiOnWin64
+		details.Enable32BitApiOnWin64 = &enable32BitApiOnWin64
+	}
+
+	// Set property "ManagedPipelineMode":
+	if typedInput.ManagedPipelineMode != nil {
+		managedPipelineMode := *typedInput.ManagedPipelineMode
+		details.ManagedPipelineMode = &managedPipelineMode
+	}
+
+	// Set property "Path":
+	if typedInput.Path != nil {
+		var path1 DirectoryPath
+		err := path1.PopulateFromARM(owner, *typedInput.Path)
+		if err != nil {
+			return err
+		}
+		path := path1
+		details.Path = &path
+	}
+
+	// Set property "RuntimeVersion":
+	if typedInput.RuntimeVersion != nil {
+		runtimeVersion := *typedInput.RuntimeVersion
+		details.RuntimeVersion = &runtimeVersion
+	}
+
+	// No error
+	return nil
+}
+
+// AssignProperties_From_IISApplicationDetails populates our IISApplicationDetails from the provided source IISApplicationDetails
+func (details *IISApplicationDetails) AssignProperties_From_IISApplicationDetails(source *storage.IISApplicationDetails) error {
+
+	// ApplicationPoolName
+	details.ApplicationPoolName = genruntime.ClonePointerToString(source.ApplicationPoolName)
+
+	// Directories
+	if source.Directories != nil {
+		directoryList := make([]DirectoryPath, len(source.Directories))
+		for directoryIndex, directoryItem := range source.Directories {
+			var directory DirectoryPath
+			err := directory.AssignProperties_From_DirectoryPath(&directoryItem)
+			if err != nil {
+				return eris.Wrap(err, "calling AssignProperties_From_DirectoryPath() to populate field Directories")
+			}
+			directoryList[directoryIndex] = directory
+		}
+		details.Directories = directoryList
+	} else {
+		details.Directories = nil
+	}
+
+	// Enable32BitApiOnWin64
+	if source.Enable32BitApiOnWin64 != nil {
+		enable32BitApiOnWin64 := *source.Enable32BitApiOnWin64
+		details.Enable32BitApiOnWin64 = &enable32BitApiOnWin64
+	} else {
+		details.Enable32BitApiOnWin64 = nil
+	}
+
+	// ManagedPipelineMode
+	details.ManagedPipelineMode = genruntime.ClonePointerToString(source.ManagedPipelineMode)
+
+	// Path
+	if source.Path != nil {
+		var path DirectoryPath
+		err := path.AssignProperties_From_DirectoryPath(source.Path)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_From_DirectoryPath() to populate field Path")
+		}
+		details.Path = &path
+	} else {
+		details.Path = nil
+	}
+
+	// RuntimeVersion
+	details.RuntimeVersion = genruntime.ClonePointerToString(source.RuntimeVersion)
+
+	// No error
+	return nil
+}
+
+// AssignProperties_To_IISApplicationDetails populates the provided destination IISApplicationDetails from our IISApplicationDetails
+func (details *IISApplicationDetails) AssignProperties_To_IISApplicationDetails(destination *storage.IISApplicationDetails) error {
+	// Create a new property bag
+	propertyBag := genruntime.NewPropertyBag()
+
+	// ApplicationPoolName
+	destination.ApplicationPoolName = genruntime.ClonePointerToString(details.ApplicationPoolName)
+
+	// Directories
+	if details.Directories != nil {
+		directoryList := make([]storage.DirectoryPath, len(details.Directories))
+		for directoryIndex, directoryItem := range details.Directories {
+			var directory storage.DirectoryPath
+			err := directoryItem.AssignProperties_To_DirectoryPath(&directory)
+			if err != nil {
+				return eris.Wrap(err, "calling AssignProperties_To_DirectoryPath() to populate field Directories")
+			}
+			directoryList[directoryIndex] = directory
+		}
+		destination.Directories = directoryList
+	} else {
+		destination.Directories = nil
+	}
+
+	// Enable32BitApiOnWin64
+	if details.Enable32BitApiOnWin64 != nil {
+		enable32BitApiOnWin64 := *details.Enable32BitApiOnWin64
+		destination.Enable32BitApiOnWin64 = &enable32BitApiOnWin64
+	} else {
+		destination.Enable32BitApiOnWin64 = nil
+	}
+
+	// ManagedPipelineMode
+	destination.ManagedPipelineMode = genruntime.ClonePointerToString(details.ManagedPipelineMode)
+
+	// Path
+	if details.Path != nil {
+		var path storage.DirectoryPath
+		err := details.Path.AssignProperties_To_DirectoryPath(&path)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_To_DirectoryPath() to populate field Path")
+		}
+		destination.Path = &path
+	} else {
+		destination.Path = nil
+	}
+
+	// RuntimeVersion
+	destination.RuntimeVersion = genruntime.ClonePointerToString(details.RuntimeVersion)
+
+	// Update the property bag
+	if len(propertyBag) > 0 {
+		destination.PropertyBag = propertyBag
+	} else {
+		destination.PropertyBag = nil
+	}
+
+	// No error
+	return nil
+}
+
+// Initialize_From_IISApplicationDetails_STATUS populates our IISApplicationDetails from the provided source IISApplicationDetails_STATUS
+func (details *IISApplicationDetails) Initialize_From_IISApplicationDetails_STATUS(source *IISApplicationDetails_STATUS) error {
+
+	// ApplicationPoolName
+	details.ApplicationPoolName = genruntime.ClonePointerToString(source.ApplicationPoolName)
+
+	// Directories
+	if source.Directories != nil {
+		directoryList := make([]DirectoryPath, len(source.Directories))
+		for directoryIndex, directoryItem := range source.Directories {
+			var directory DirectoryPath
+			err := directory.Initialize_From_DirectoryPath_STATUS(&directoryItem)
+			if err != nil {
+				return eris.Wrap(err, "calling Initialize_From_DirectoryPath_STATUS() to populate field Directories")
+			}
+			directoryList[directoryIndex] = directory
+		}
+		details.Directories = directoryList
+	} else {
+		details.Directories = nil
+	}
+
+	// Enable32BitApiOnWin64
+	if source.Enable32BitApiOnWin64 != nil {
+		enable32BitApiOnWin64 := *source.Enable32BitApiOnWin64
+		details.Enable32BitApiOnWin64 = &enable32BitApiOnWin64
+	} else {
+		details.Enable32BitApiOnWin64 = nil
+	}
+
+	// ManagedPipelineMode
+	details.ManagedPipelineMode = genruntime.ClonePointerToString(source.ManagedPipelineMode)
+
+	// Path
+	if source.Path != nil {
+		var path DirectoryPath
+		err := path.Initialize_From_DirectoryPath_STATUS(source.Path)
+		if err != nil {
+			return eris.Wrap(err, "calling Initialize_From_DirectoryPath_STATUS() to populate field Path")
+		}
+		details.Path = &path
+	} else {
+		details.Path = nil
+	}
+
+	// RuntimeVersion
+	details.RuntimeVersion = genruntime.ClonePointerToString(source.RuntimeVersion)
+
+	// No error
+	return nil
+}
+
+// IISApplication details.
+type IISApplicationDetails_STATUS struct {
+	// ApplicationPoolName: Gets or sets the application pool name.
+	ApplicationPoolName *string `json:"applicationPoolName,omitempty"`
+
+	// Directories: Gets or sets the list of directories.
+	Directories []DirectoryPath_STATUS `json:"directories,omitempty"`
+
+	// Enable32BitApiOnWin64: Gets or sets a value indicating whether 32 bit applications are allowed to run on 64 bit.
+	Enable32BitApiOnWin64 *bool `json:"enable32BitApiOnWin64,omitempty"`
+
+	// Id: Gets the ID.
+	Id *string `json:"id,omitempty"`
+
+	// ManagedPipelineMode: Gets or sets the managed pipeline mode.
+	ManagedPipelineMode *string `json:"managedPipelineMode,omitempty"`
+
+	// Path: Second level entity for virtual directories.
+	Path *DirectoryPath_STATUS `json:"path,omitempty"`
+
+	// RuntimeVersion: Gets or sets the runtime version.
+	RuntimeVersion *string `json:"runtimeVersion,omitempty"`
+}
+
+var _ genruntime.FromARMConverter = &IISApplicationDetails_STATUS{}
+
+// NewEmptyARMValue returns an empty ARM value suitable for deserializing into
+func (details *IISApplicationDetails_STATUS) NewEmptyARMValue() genruntime.ARMResourceStatus {
+	return &arm.IISApplicationDetails_STATUS{}
+}
+
+// PopulateFromARM populates a Kubernetes CRD object from an Azure ARM object
+func (details *IISApplicationDetails_STATUS) PopulateFromARM(owner genruntime.ArbitraryOwnerReference, armInput interface{}) error {
+	typedInput, ok := armInput.(arm.IISApplicationDetails_STATUS)
+	if !ok {
+		return fmt.Errorf("unexpected type supplied for PopulateFromARM() function. Expected arm.IISApplicationDetails_STATUS, got %T", armInput)
+	}
+
+	// Set property "ApplicationPoolName":
+	if typedInput.ApplicationPoolName != nil {
+		applicationPoolName := *typedInput.ApplicationPoolName
+		details.ApplicationPoolName = &applicationPoolName
+	}
+
+	// Set property "Directories":
+	for _, item := range typedInput.Directories {
+		var item1 DirectoryPath_STATUS
+		err := item1.PopulateFromARM(owner, item)
+		if err != nil {
+			return err
+		}
+		details.Directories = append(details.Directories, item1)
+	}
+
+	// Set property "Enable32BitApiOnWin64":
+	if typedInput.Enable32BitApiOnWin64 != nil {
+		enable32BitApiOnWin64 := *typedInput.Enable32BitApiOnWin64
+		details.Enable32BitApiOnWin64 = &enable32BitApiOnWin64
+	}
+
+	// Set property "Id":
+	if typedInput.Id != nil {
+		id := *typedInput.Id
+		details.Id = &id
+	}
+
+	// Set property "ManagedPipelineMode":
+	if typedInput.ManagedPipelineMode != nil {
+		managedPipelineMode := *typedInput.ManagedPipelineMode
+		details.ManagedPipelineMode = &managedPipelineMode
+	}
+
+	// Set property "Path":
+	if typedInput.Path != nil {
+		var path1 DirectoryPath_STATUS
+		err := path1.PopulateFromARM(owner, *typedInput.Path)
+		if err != nil {
+			return err
+		}
+		path := path1
+		details.Path = &path
+	}
+
+	// Set property "RuntimeVersion":
+	if typedInput.RuntimeVersion != nil {
+		runtimeVersion := *typedInput.RuntimeVersion
+		details.RuntimeVersion = &runtimeVersion
+	}
+
+	// No error
+	return nil
+}
+
+// AssignProperties_From_IISApplicationDetails_STATUS populates our IISApplicationDetails_STATUS from the provided source IISApplicationDetails_STATUS
+func (details *IISApplicationDetails_STATUS) AssignProperties_From_IISApplicationDetails_STATUS(source *storage.IISApplicationDetails_STATUS) error {
+
+	// ApplicationPoolName
+	details.ApplicationPoolName = genruntime.ClonePointerToString(source.ApplicationPoolName)
+
+	// Directories
+	if source.Directories != nil {
+		directoryList := make([]DirectoryPath_STATUS, len(source.Directories))
+		for directoryIndex, directoryItem := range source.Directories {
+			var directory DirectoryPath_STATUS
+			err := directory.AssignProperties_From_DirectoryPath_STATUS(&directoryItem)
+			if err != nil {
+				return eris.Wrap(err, "calling AssignProperties_From_DirectoryPath_STATUS() to populate field Directories")
+			}
+			directoryList[directoryIndex] = directory
+		}
+		details.Directories = directoryList
+	} else {
+		details.Directories = nil
+	}
+
+	// Enable32BitApiOnWin64
+	if source.Enable32BitApiOnWin64 != nil {
+		enable32BitApiOnWin64 := *source.Enable32BitApiOnWin64
+		details.Enable32BitApiOnWin64 = &enable32BitApiOnWin64
+	} else {
+		details.Enable32BitApiOnWin64 = nil
+	}
+
+	// Id
+	details.Id = genruntime.ClonePointerToString(source.Id)
+
+	// ManagedPipelineMode
+	details.ManagedPipelineMode = genruntime.ClonePointerToString(source.ManagedPipelineMode)
+
+	// Path
+	if source.Path != nil {
+		var path DirectoryPath_STATUS
+		err := path.AssignProperties_From_DirectoryPath_STATUS(source.Path)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_From_DirectoryPath_STATUS() to populate field Path")
+		}
+		details.Path = &path
+	} else {
+		details.Path = nil
+	}
+
+	// RuntimeVersion
+	details.RuntimeVersion = genruntime.ClonePointerToString(source.RuntimeVersion)
+
+	// No error
+	return nil
+}
+
+// AssignProperties_To_IISApplicationDetails_STATUS populates the provided destination IISApplicationDetails_STATUS from our IISApplicationDetails_STATUS
+func (details *IISApplicationDetails_STATUS) AssignProperties_To_IISApplicationDetails_STATUS(destination *storage.IISApplicationDetails_STATUS) error {
+	// Create a new property bag
+	propertyBag := genruntime.NewPropertyBag()
+
+	// ApplicationPoolName
+	destination.ApplicationPoolName = genruntime.ClonePointerToString(details.ApplicationPoolName)
+
+	// Directories
+	if details.Directories != nil {
+		directoryList := make([]storage.DirectoryPath_STATUS, len(details.Directories))
+		for directoryIndex, directoryItem := range details.Directories {
+			var directory storage.DirectoryPath_STATUS
+			err := directoryItem.AssignProperties_To_DirectoryPath_STATUS(&directory)
+			if err != nil {
+				return eris.Wrap(err, "calling AssignProperties_To_DirectoryPath_STATUS() to populate field Directories")
+			}
+			directoryList[directoryIndex] = directory
+		}
+		destination.Directories = directoryList
+	} else {
+		destination.Directories = nil
+	}
+
+	// Enable32BitApiOnWin64
+	if details.Enable32BitApiOnWin64 != nil {
+		enable32BitApiOnWin64 := *details.Enable32BitApiOnWin64
+		destination.Enable32BitApiOnWin64 = &enable32BitApiOnWin64
+	} else {
+		destination.Enable32BitApiOnWin64 = nil
+	}
+
+	// Id
+	destination.Id = genruntime.ClonePointerToString(details.Id)
+
+	// ManagedPipelineMode
+	destination.ManagedPipelineMode = genruntime.ClonePointerToString(details.ManagedPipelineMode)
+
+	// Path
+	if details.Path != nil {
+		var path storage.DirectoryPath_STATUS
+		err := details.Path.AssignProperties_To_DirectoryPath_STATUS(&path)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_To_DirectoryPath_STATUS() to populate field Path")
+		}
+		destination.Path = &path
+	} else {
+		destination.Path = nil
+	}
+
+	// RuntimeVersion
+	destination.RuntimeVersion = genruntime.ClonePointerToString(details.RuntimeVersion)
+
+	// Update the property bag
+	if len(propertyBag) > 0 {
+		destination.PropertyBag = propertyBag
+	} else {
+		destination.PropertyBag = nil
+	}
+
+	// No error
+	return nil
+}
+
+// IIS virtual application details.
+type IISVirtualApplicationDetails struct {
+	// Directories: Gets or sets the list of directories.
+	Directories []DirectoryPath `json:"directories,omitempty"`
+
+	// Path: Second level entity for virtual directories.
+	Path *DirectoryPath `json:"path,omitempty"`
+}
+
+var _ genruntime.ARMTransformer = &IISVirtualApplicationDetails{}
+
+// ConvertToARM converts from a Kubernetes CRD object to an ARM object
+func (details *IISVirtualApplicationDetails) ConvertToARM(resolved genruntime.ConvertToARMResolvedDetails) (interface{}, error) {
+	if details == nil {
+		return nil, nil
+	}
+	result := &arm.IISVirtualApplicationDetails{}
+
+	// Set property "Directories":
+	for _, item := range details.Directories {
+		item_ARM, err := item.ConvertToARM(resolved)
+		if err != nil {
+			return nil, err
+		}
+		result.Directories = append(result.Directories, *item_ARM.(*arm.DirectoryPath))
+	}
+
+	// Set property "Path":
+	if details.Path != nil {
+		path_ARM, err := details.Path.ConvertToARM(resolved)
+		if err != nil {
+			return nil, err
+		}
+		path := *path_ARM.(*arm.DirectoryPath)
+		result.Path = &path
+	}
+	return result, nil
+}
+
+// NewEmptyARMValue returns an empty ARM value suitable for deserializing into
+func (details *IISVirtualApplicationDetails) NewEmptyARMValue() genruntime.ARMResourceStatus {
+	return &arm.IISVirtualApplicationDetails{}
+}
+
+// PopulateFromARM populates a Kubernetes CRD object from an Azure ARM object
+func (details *IISVirtualApplicationDetails) PopulateFromARM(owner genruntime.ArbitraryOwnerReference, armInput interface{}) error {
+	typedInput, ok := armInput.(arm.IISVirtualApplicationDetails)
+	if !ok {
+		return fmt.Errorf("unexpected type supplied for PopulateFromARM() function. Expected arm.IISVirtualApplicationDetails, got %T", armInput)
+	}
+
+	// Set property "Directories":
+	for _, item := range typedInput.Directories {
+		var item1 DirectoryPath
+		err := item1.PopulateFromARM(owner, item)
+		if err != nil {
+			return err
+		}
+		details.Directories = append(details.Directories, item1)
+	}
+
+	// Set property "Path":
+	if typedInput.Path != nil {
+		var path1 DirectoryPath
+		err := path1.PopulateFromARM(owner, *typedInput.Path)
+		if err != nil {
+			return err
+		}
+		path := path1
+		details.Path = &path
+	}
+
+	// No error
+	return nil
+}
+
+// AssignProperties_From_IISVirtualApplicationDetails populates our IISVirtualApplicationDetails from the provided source IISVirtualApplicationDetails
+func (details *IISVirtualApplicationDetails) AssignProperties_From_IISVirtualApplicationDetails(source *storage.IISVirtualApplicationDetails) error {
+
+	// Directories
+	if source.Directories != nil {
+		directoryList := make([]DirectoryPath, len(source.Directories))
+		for directoryIndex, directoryItem := range source.Directories {
+			var directory DirectoryPath
+			err := directory.AssignProperties_From_DirectoryPath(&directoryItem)
+			if err != nil {
+				return eris.Wrap(err, "calling AssignProperties_From_DirectoryPath() to populate field Directories")
+			}
+			directoryList[directoryIndex] = directory
+		}
+		details.Directories = directoryList
+	} else {
+		details.Directories = nil
+	}
+
+	// Path
+	if source.Path != nil {
+		var path DirectoryPath
+		err := path.AssignProperties_From_DirectoryPath(source.Path)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_From_DirectoryPath() to populate field Path")
+		}
+		details.Path = &path
+	} else {
+		details.Path = nil
+	}
+
+	// No error
+	return nil
+}
+
+// AssignProperties_To_IISVirtualApplicationDetails populates the provided destination IISVirtualApplicationDetails from our IISVirtualApplicationDetails
+func (details *IISVirtualApplicationDetails) AssignProperties_To_IISVirtualApplicationDetails(destination *storage.IISVirtualApplicationDetails) error {
+	// Create a new property bag
+	propertyBag := genruntime.NewPropertyBag()
+
+	// Directories
+	if details.Directories != nil {
+		directoryList := make([]storage.DirectoryPath, len(details.Directories))
+		for directoryIndex, directoryItem := range details.Directories {
+			var directory storage.DirectoryPath
+			err := directoryItem.AssignProperties_To_DirectoryPath(&directory)
+			if err != nil {
+				return eris.Wrap(err, "calling AssignProperties_To_DirectoryPath() to populate field Directories")
+			}
+			directoryList[directoryIndex] = directory
+		}
+		destination.Directories = directoryList
+	} else {
+		destination.Directories = nil
+	}
+
+	// Path
+	if details.Path != nil {
+		var path storage.DirectoryPath
+		err := details.Path.AssignProperties_To_DirectoryPath(&path)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_To_DirectoryPath() to populate field Path")
+		}
+		destination.Path = &path
+	} else {
+		destination.Path = nil
+	}
+
+	// Update the property bag
+	if len(propertyBag) > 0 {
+		destination.PropertyBag = propertyBag
+	} else {
+		destination.PropertyBag = nil
+	}
+
+	// No error
+	return nil
+}
+
+// Initialize_From_IISVirtualApplicationDetails_STATUS populates our IISVirtualApplicationDetails from the provided source IISVirtualApplicationDetails_STATUS
+func (details *IISVirtualApplicationDetails) Initialize_From_IISVirtualApplicationDetails_STATUS(source *IISVirtualApplicationDetails_STATUS) error {
+
+	// Directories
+	if source.Directories != nil {
+		directoryList := make([]DirectoryPath, len(source.Directories))
+		for directoryIndex, directoryItem := range source.Directories {
+			var directory DirectoryPath
+			err := directory.Initialize_From_DirectoryPath_STATUS(&directoryItem)
+			if err != nil {
+				return eris.Wrap(err, "calling Initialize_From_DirectoryPath_STATUS() to populate field Directories")
+			}
+			directoryList[directoryIndex] = directory
+		}
+		details.Directories = directoryList
+	} else {
+		details.Directories = nil
+	}
+
+	// Path
+	if source.Path != nil {
+		var path DirectoryPath
+		err := path.Initialize_From_DirectoryPath_STATUS(source.Path)
+		if err != nil {
+			return eris.Wrap(err, "calling Initialize_From_DirectoryPath_STATUS() to populate field Path")
+		}
+		details.Path = &path
+	} else {
+		details.Path = nil
+	}
+
+	// No error
+	return nil
+}
+
+// IIS virtual application details.
+type IISVirtualApplicationDetails_STATUS struct {
+	// Directories: Gets or sets the list of directories.
+	Directories []DirectoryPath_STATUS `json:"directories,omitempty"`
+
+	// Id: Gets the ID.
+	Id *string `json:"id,omitempty"`
+
+	// IsVirtualDirectory: Gets a value indicating whether the application corresponds to a directory.
+	IsVirtualDirectory *bool `json:"isVirtualDirectory,omitempty"`
+
+	// Path: Second level entity for virtual directories.
+	Path *DirectoryPath_STATUS `json:"path,omitempty"`
+}
+
+var _ genruntime.FromARMConverter = &IISVirtualApplicationDetails_STATUS{}
+
+// NewEmptyARMValue returns an empty ARM value suitable for deserializing into
+func (details *IISVirtualApplicationDetails_STATUS) NewEmptyARMValue() genruntime.ARMResourceStatus {
+	return &arm.IISVirtualApplicationDetails_STATUS{}
+}
+
+// PopulateFromARM populates a Kubernetes CRD object from an Azure ARM object
+func (details *IISVirtualApplicationDetails_STATUS) PopulateFromARM(owner genruntime.ArbitraryOwnerReference, armInput interface{}) error {
+	typedInput, ok := armInput.(arm.IISVirtualApplicationDetails_STATUS)
+	if !ok {
+		return fmt.Errorf("unexpected type supplied for PopulateFromARM() function. Expected arm.IISVirtualApplicationDetails_STATUS, got %T", armInput)
+	}
+
+	// Set property "Directories":
+	for _, item := range typedInput.Directories {
+		var item1 DirectoryPath_STATUS
+		err := item1.PopulateFromARM(owner, item)
+		if err != nil {
+			return err
+		}
+		details.Directories = append(details.Directories, item1)
+	}
+
+	// Set property "Id":
+	if typedInput.Id != nil {
+		id := *typedInput.Id
+		details.Id = &id
+	}
+
+	// Set property "IsVirtualDirectory":
+	if typedInput.IsVirtualDirectory != nil {
+		isVirtualDirectory := *typedInput.IsVirtualDirectory
+		details.IsVirtualDirectory = &isVirtualDirectory
+	}
+
+	// Set property "Path":
+	if typedInput.Path != nil {
+		var path1 DirectoryPath_STATUS
+		err := path1.PopulateFromARM(owner, *typedInput.Path)
+		if err != nil {
+			return err
+		}
+		path := path1
+		details.Path = &path
+	}
+
+	// No error
+	return nil
+}
+
+// AssignProperties_From_IISVirtualApplicationDetails_STATUS populates our IISVirtualApplicationDetails_STATUS from the provided source IISVirtualApplicationDetails_STATUS
+func (details *IISVirtualApplicationDetails_STATUS) AssignProperties_From_IISVirtualApplicationDetails_STATUS(source *storage.IISVirtualApplicationDetails_STATUS) error {
+
+	// Directories
+	if source.Directories != nil {
+		directoryList := make([]DirectoryPath_STATUS, len(source.Directories))
+		for directoryIndex, directoryItem := range source.Directories {
+			var directory DirectoryPath_STATUS
+			err := directory.AssignProperties_From_DirectoryPath_STATUS(&directoryItem)
+			if err != nil {
+				return eris.Wrap(err, "calling AssignProperties_From_DirectoryPath_STATUS() to populate field Directories")
+			}
+			directoryList[directoryIndex] = directory
+		}
+		details.Directories = directoryList
+	} else {
+		details.Directories = nil
+	}
+
+	// Id
+	details.Id = genruntime.ClonePointerToString(source.Id)
+
+	// IsVirtualDirectory
+	if source.IsVirtualDirectory != nil {
+		isVirtualDirectory := *source.IsVirtualDirectory
+		details.IsVirtualDirectory = &isVirtualDirectory
+	} else {
+		details.IsVirtualDirectory = nil
+	}
+
+	// Path
+	if source.Path != nil {
+		var path DirectoryPath_STATUS
+		err := path.AssignProperties_From_DirectoryPath_STATUS(source.Path)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_From_DirectoryPath_STATUS() to populate field Path")
+		}
+		details.Path = &path
+	} else {
+		details.Path = nil
+	}
+
+	// No error
+	return nil
+}
+
+// AssignProperties_To_IISVirtualApplicationDetails_STATUS populates the provided destination IISVirtualApplicationDetails_STATUS from our IISVirtualApplicationDetails_STATUS
+func (details *IISVirtualApplicationDetails_STATUS) AssignProperties_To_IISVirtualApplicationDetails_STATUS(destination *storage.IISVirtualApplicationDetails_STATUS) error {
+	// Create a new property bag
+	propertyBag := genruntime.NewPropertyBag()
+
+	// Directories
+	if details.Directories != nil {
+		directoryList := make([]storage.DirectoryPath_STATUS, len(details.Directories))
+		for directoryIndex, directoryItem := range details.Directories {
+			var directory storage.DirectoryPath_STATUS
+			err := directoryItem.AssignProperties_To_DirectoryPath_STATUS(&directory)
+			if err != nil {
+				return eris.Wrap(err, "calling AssignProperties_To_DirectoryPath_STATUS() to populate field Directories")
+			}
+			directoryList[directoryIndex] = directory
+		}
+		destination.Directories = directoryList
+	} else {
+		destination.Directories = nil
+	}
+
+	// Id
+	destination.Id = genruntime.ClonePointerToString(details.Id)
+
+	// IsVirtualDirectory
+	if details.IsVirtualDirectory != nil {
+		isVirtualDirectory := *details.IsVirtualDirectory
+		destination.IsVirtualDirectory = &isVirtualDirectory
+	} else {
+		destination.IsVirtualDirectory = nil
+	}
+
+	// Path
+	if details.Path != nil {
+		var path storage.DirectoryPath_STATUS
+		err := details.Path.AssignProperties_To_DirectoryPath_STATUS(&path)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_To_DirectoryPath_STATUS() to populate field Path")
+		}
+		destination.Path = &path
+	} else {
+		destination.Path = nil
+	}
+
+	// Update the property bag
+	if len(propertyBag) > 0 {
+		destination.PropertyBag = propertyBag
+	} else {
+		destination.PropertyBag = nil
+	}
+
+	// No error
+	return nil
+}
+
+// IISWeb server.
+type IISWebServer struct {
+	// DisplayName: Gets or sets the display name.
+	DisplayName *string `json:"displayName,omitempty"`
+
+	// IpAddresses: Gets or sets list of ip addresses.
+	IpAddresses []string `json:"ipAddresses,omitempty"`
+
+	// Machines: Gets or sets the list of machines.
+	Machines               []string                `json:"machines,omitempty"`
+	OperatingSystemDetails *OperatingSystemDetails `json:"operatingSystemDetails,omitempty"`
+
+	// RootConfigurationLocation: Gets or sets the server root configuration location.
+	RootConfigurationLocation *string `json:"rootConfigurationLocation,omitempty"`
+
+	// RunAsAccountId: Gets or sets the run as account id.
+	RunAsAccountId *string `json:"runAsAccountId,omitempty"`
+
+	// ServerFqdn: Gets or sets the server FQDN.
+	ServerFqdn *string `json:"serverFqdn,omitempty"`
+
+	// ServerId: Gets or sets the web server id.
+	ServerId *string `json:"serverId,omitempty"`
+
+	// ServerName: Gets or sets the web server name.
+	ServerName *string `json:"serverName,omitempty"`
+
+	// Version: Gets or sets the server version.
+	Version *string `json:"version,omitempty"`
+
+	// WebApplications: Gets or sets the list of web applications.
+	WebApplications []string `json:"webApplications,omitempty"`
+}
+
+var _ genruntime.ARMTransformer = &IISWebServer{}
+
+// ConvertToARM converts from a Kubernetes CRD object to an ARM object
+func (server *IISWebServer) ConvertToARM(resolved genruntime.ConvertToARMResolvedDetails) (interface{}, error) {
+	if server == nil {
+		return nil, nil
+	}
+	result := &arm.IISWebServer{}
+
+	// Set property "DisplayName":
+	if server.DisplayName != nil {
+		displayName := *server.DisplayName
+		result.DisplayName = &displayName
+	}
+
+	// Set property "IpAddresses":
+	for _, item := range server.IpAddresses {
+		result.IpAddresses = append(result.IpAddresses, item)
+	}
+
+	// Set property "Machines":
+	for _, item := range server.Machines {
+		result.Machines = append(result.Machines, item)
+	}
+
+	// Set property "OperatingSystemDetails":
+	if server.OperatingSystemDetails != nil {
+		operatingSystemDetails_ARM, err := server.OperatingSystemDetails.ConvertToARM(resolved)
+		if err != nil {
+			return nil, err
+		}
+		operatingSystemDetails := *operatingSystemDetails_ARM.(*arm.OperatingSystemDetails)
+		result.OperatingSystemDetails = &operatingSystemDetails
+	}
+
+	// Set property "RootConfigurationLocation":
+	if server.RootConfigurationLocation != nil {
+		rootConfigurationLocation := *server.RootConfigurationLocation
+		result.RootConfigurationLocation = &rootConfigurationLocation
+	}
+
+	// Set property "RunAsAccountId":
+	if server.RunAsAccountId != nil {
+		runAsAccountId := *server.RunAsAccountId
+		result.RunAsAccountId = &runAsAccountId
+	}
+
+	// Set property "ServerFqdn":
+	if server.ServerFqdn != nil {
+		serverFqdn := *server.ServerFqdn
+		result.ServerFqdn = &serverFqdn
+	}
+
+	// Set property "ServerId":
+	if server.ServerId != nil {
+		serverId := *server.ServerId
+		result.ServerId = &serverId
+	}
+
+	// Set property "ServerName":
+	if server.ServerName != nil {
+		serverName := *server.ServerName
+		result.ServerName = &serverName
+	}
+
+	// Set property "Version":
+	if server.Version != nil {
+		version := *server.Version
+		result.Version = &version
+	}
+
+	// Set property "WebApplications":
+	for _, item := range server.WebApplications {
+		result.WebApplications = append(result.WebApplications, item)
+	}
+	return result, nil
+}
+
+// NewEmptyARMValue returns an empty ARM value suitable for deserializing into
+func (server *IISWebServer) NewEmptyARMValue() genruntime.ARMResourceStatus {
+	return &arm.IISWebServer{}
+}
+
+// PopulateFromARM populates a Kubernetes CRD object from an Azure ARM object
+func (server *IISWebServer) PopulateFromARM(owner genruntime.ArbitraryOwnerReference, armInput interface{}) error {
+	typedInput, ok := armInput.(arm.IISWebServer)
+	if !ok {
+		return fmt.Errorf("unexpected type supplied for PopulateFromARM() function. Expected arm.IISWebServer, got %T", armInput)
+	}
+
+	// Set property "DisplayName":
+	if typedInput.DisplayName != nil {
+		displayName := *typedInput.DisplayName
+		server.DisplayName = &displayName
+	}
+
+	// Set property "IpAddresses":
+	for _, item := range typedInput.IpAddresses {
+		server.IpAddresses = append(server.IpAddresses, item)
+	}
+
+	// Set property "Machines":
+	for _, item := range typedInput.Machines {
+		server.Machines = append(server.Machines, item)
+	}
+
+	// Set property "OperatingSystemDetails":
+	if typedInput.OperatingSystemDetails != nil {
+		var operatingSystemDetails1 OperatingSystemDetails
+		err := operatingSystemDetails1.PopulateFromARM(owner, *typedInput.OperatingSystemDetails)
+		if err != nil {
+			return err
+		}
+		operatingSystemDetails := operatingSystemDetails1
+		server.OperatingSystemDetails = &operatingSystemDetails
+	}
+
+	// Set property "RootConfigurationLocation":
+	if typedInput.RootConfigurationLocation != nil {
+		rootConfigurationLocation := *typedInput.RootConfigurationLocation
+		server.RootConfigurationLocation = &rootConfigurationLocation
+	}
+
+	// Set property "RunAsAccountId":
+	if typedInput.RunAsAccountId != nil {
+		runAsAccountId := *typedInput.RunAsAccountId
+		server.RunAsAccountId = &runAsAccountId
+	}
+
+	// Set property "ServerFqdn":
+	if typedInput.ServerFqdn != nil {
+		serverFqdn := *typedInput.ServerFqdn
+		server.ServerFqdn = &serverFqdn
+	}
+
+	// Set property "ServerId":
+	if typedInput.ServerId != nil {
+		serverId := *typedInput.ServerId
+		server.ServerId = &serverId
+	}
+
+	// Set property "ServerName":
+	if typedInput.ServerName != nil {
+		serverName := *typedInput.ServerName
+		server.ServerName = &serverName
+	}
+
+	// Set property "Version":
+	if typedInput.Version != nil {
+		version := *typedInput.Version
+		server.Version = &version
+	}
+
+	// Set property "WebApplications":
+	for _, item := range typedInput.WebApplications {
+		server.WebApplications = append(server.WebApplications, item)
+	}
+
+	// No error
+	return nil
+}
+
+// AssignProperties_From_IISWebServer populates our IISWebServer from the provided source IISWebServer
+func (server *IISWebServer) AssignProperties_From_IISWebServer(source *storage.IISWebServer) error {
+
+	// DisplayName
+	server.DisplayName = genruntime.ClonePointerToString(source.DisplayName)
+
+	// IpAddresses
+	server.IpAddresses = genruntime.CloneSliceOfString(source.IpAddresses)
+
+	// Machines
+	server.Machines = genruntime.CloneSliceOfString(source.Machines)
+
+	// OperatingSystemDetails
+	if source.OperatingSystemDetails != nil {
+		var operatingSystemDetail OperatingSystemDetails
+		err := operatingSystemDetail.AssignProperties_From_OperatingSystemDetails(source.OperatingSystemDetails)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_From_OperatingSystemDetails() to populate field OperatingSystemDetails")
+		}
+		server.OperatingSystemDetails = &operatingSystemDetail
+	} else {
+		server.OperatingSystemDetails = nil
+	}
+
+	// RootConfigurationLocation
+	server.RootConfigurationLocation = genruntime.ClonePointerToString(source.RootConfigurationLocation)
+
+	// RunAsAccountId
+	server.RunAsAccountId = genruntime.ClonePointerToString(source.RunAsAccountId)
+
+	// ServerFqdn
+	server.ServerFqdn = genruntime.ClonePointerToString(source.ServerFqdn)
+
+	// ServerId
+	server.ServerId = genruntime.ClonePointerToString(source.ServerId)
+
+	// ServerName
+	server.ServerName = genruntime.ClonePointerToString(source.ServerName)
+
+	// Version
+	server.Version = genruntime.ClonePointerToString(source.Version)
+
+	// WebApplications
+	server.WebApplications = genruntime.CloneSliceOfString(source.WebApplications)
+
+	// No error
+	return nil
+}
+
+// AssignProperties_To_IISWebServer populates the provided destination IISWebServer from our IISWebServer
+func (server *IISWebServer) AssignProperties_To_IISWebServer(destination *storage.IISWebServer) error {
+	// Create a new property bag
+	propertyBag := genruntime.NewPropertyBag()
+
+	// DisplayName
+	destination.DisplayName = genruntime.ClonePointerToString(server.DisplayName)
+
+	// IpAddresses
+	destination.IpAddresses = genruntime.CloneSliceOfString(server.IpAddresses)
+
+	// Machines
+	destination.Machines = genruntime.CloneSliceOfString(server.Machines)
+
+	// OperatingSystemDetails
+	if server.OperatingSystemDetails != nil {
+		var operatingSystemDetail storage.OperatingSystemDetails
+		err := server.OperatingSystemDetails.AssignProperties_To_OperatingSystemDetails(&operatingSystemDetail)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_To_OperatingSystemDetails() to populate field OperatingSystemDetails")
+		}
+		destination.OperatingSystemDetails = &operatingSystemDetail
+	} else {
+		destination.OperatingSystemDetails = nil
+	}
+
+	// RootConfigurationLocation
+	destination.RootConfigurationLocation = genruntime.ClonePointerToString(server.RootConfigurationLocation)
+
+	// RunAsAccountId
+	destination.RunAsAccountId = genruntime.ClonePointerToString(server.RunAsAccountId)
+
+	// ServerFqdn
+	destination.ServerFqdn = genruntime.ClonePointerToString(server.ServerFqdn)
+
+	// ServerId
+	destination.ServerId = genruntime.ClonePointerToString(server.ServerId)
+
+	// ServerName
+	destination.ServerName = genruntime.ClonePointerToString(server.ServerName)
+
+	// Version
+	destination.Version = genruntime.ClonePointerToString(server.Version)
+
+	// WebApplications
+	destination.WebApplications = genruntime.CloneSliceOfString(server.WebApplications)
+
+	// Update the property bag
+	if len(propertyBag) > 0 {
+		destination.PropertyBag = propertyBag
+	} else {
+		destination.PropertyBag = nil
+	}
+
+	// No error
+	return nil
+}
+
+// Initialize_From_IISWebServer_STATUS populates our IISWebServer from the provided source IISWebServer_STATUS
+func (server *IISWebServer) Initialize_From_IISWebServer_STATUS(source *IISWebServer_STATUS) error {
+
+	// DisplayName
+	server.DisplayName = genruntime.ClonePointerToString(source.DisplayName)
+
+	// IpAddresses
+	server.IpAddresses = genruntime.CloneSliceOfString(source.IpAddresses)
+
+	// Machines
+	server.Machines = genruntime.CloneSliceOfString(source.Machines)
+
+	// OperatingSystemDetails
+	if source.OperatingSystemDetails != nil {
+		var operatingSystemDetail OperatingSystemDetails
+		err := operatingSystemDetail.Initialize_From_OperatingSystemDetails_STATUS(source.OperatingSystemDetails)
+		if err != nil {
+			return eris.Wrap(err, "calling Initialize_From_OperatingSystemDetails_STATUS() to populate field OperatingSystemDetails")
+		}
+		server.OperatingSystemDetails = &operatingSystemDetail
+	} else {
+		server.OperatingSystemDetails = nil
+	}
+
+	// RootConfigurationLocation
+	server.RootConfigurationLocation = genruntime.ClonePointerToString(source.RootConfigurationLocation)
+
+	// RunAsAccountId
+	server.RunAsAccountId = genruntime.ClonePointerToString(source.RunAsAccountId)
+
+	// ServerFqdn
+	server.ServerFqdn = genruntime.ClonePointerToString(source.ServerFqdn)
+
+	// ServerId
+	server.ServerId = genruntime.ClonePointerToString(source.ServerId)
+
+	// ServerName
+	server.ServerName = genruntime.ClonePointerToString(source.ServerName)
+
+	// Version
+	server.Version = genruntime.ClonePointerToString(source.Version)
+
+	// WebApplications
+	server.WebApplications = genruntime.CloneSliceOfString(source.WebApplications)
+
+	// No error
+	return nil
+}
+
+// IISWeb server.
+type IISWebServer_STATUS struct {
+	// DisplayName: Gets or sets the display name.
+	DisplayName *string `json:"displayName,omitempty"`
+
+	// IpAddresses: Gets or sets list of ip addresses.
+	IpAddresses []string `json:"ipAddresses,omitempty"`
+
+	// Machines: Gets or sets the list of machines.
+	Machines               []string                       `json:"machines,omitempty"`
+	OperatingSystemDetails *OperatingSystemDetails_STATUS `json:"operatingSystemDetails,omitempty"`
+
+	// RootConfigurationLocation: Gets or sets the server root configuration location.
+	RootConfigurationLocation *string `json:"rootConfigurationLocation,omitempty"`
+
+	// RunAsAccountId: Gets or sets the run as account id.
+	RunAsAccountId *string `json:"runAsAccountId,omitempty"`
+
+	// ServerFqdn: Gets or sets the server FQDN.
+	ServerFqdn *string `json:"serverFqdn,omitempty"`
+
+	// ServerId: Gets or sets the web server id.
+	ServerId *string `json:"serverId,omitempty"`
+
+	// ServerName: Gets or sets the web server name.
+	ServerName *string `json:"serverName,omitempty"`
+
+	// Version: Gets or sets the server version.
+	Version *string `json:"version,omitempty"`
+
+	// WebApplications: Gets or sets the list of web applications.
+	WebApplications []string `json:"webApplications,omitempty"`
+}
+
+var _ genruntime.FromARMConverter = &IISWebServer_STATUS{}
+
+// NewEmptyARMValue returns an empty ARM value suitable for deserializing into
+func (server *IISWebServer_STATUS) NewEmptyARMValue() genruntime.ARMResourceStatus {
+	return &arm.IISWebServer_STATUS{}
+}
+
+// PopulateFromARM populates a Kubernetes CRD object from an Azure ARM object
+func (server *IISWebServer_STATUS) PopulateFromARM(owner genruntime.ArbitraryOwnerReference, armInput interface{}) error {
+	typedInput, ok := armInput.(arm.IISWebServer_STATUS)
+	if !ok {
+		return fmt.Errorf("unexpected type supplied for PopulateFromARM() function. Expected arm.IISWebServer_STATUS, got %T", armInput)
+	}
+
+	// Set property "DisplayName":
+	if typedInput.DisplayName != nil {
+		displayName := *typedInput.DisplayName
+		server.DisplayName = &displayName
+	}
+
+	// Set property "IpAddresses":
+	for _, item := range typedInput.IpAddresses {
+		server.IpAddresses = append(server.IpAddresses, item)
+	}
+
+	// Set property "Machines":
+	for _, item := range typedInput.Machines {
+		server.Machines = append(server.Machines, item)
+	}
+
+	// Set property "OperatingSystemDetails":
+	if typedInput.OperatingSystemDetails != nil {
+		var operatingSystemDetails1 OperatingSystemDetails_STATUS
+		err := operatingSystemDetails1.PopulateFromARM(owner, *typedInput.OperatingSystemDetails)
+		if err != nil {
+			return err
+		}
+		operatingSystemDetails := operatingSystemDetails1
+		server.OperatingSystemDetails = &operatingSystemDetails
+	}
+
+	// Set property "RootConfigurationLocation":
+	if typedInput.RootConfigurationLocation != nil {
+		rootConfigurationLocation := *typedInput.RootConfigurationLocation
+		server.RootConfigurationLocation = &rootConfigurationLocation
+	}
+
+	// Set property "RunAsAccountId":
+	if typedInput.RunAsAccountId != nil {
+		runAsAccountId := *typedInput.RunAsAccountId
+		server.RunAsAccountId = &runAsAccountId
+	}
+
+	// Set property "ServerFqdn":
+	if typedInput.ServerFqdn != nil {
+		serverFqdn := *typedInput.ServerFqdn
+		server.ServerFqdn = &serverFqdn
+	}
+
+	// Set property "ServerId":
+	if typedInput.ServerId != nil {
+		serverId := *typedInput.ServerId
+		server.ServerId = &serverId
+	}
+
+	// Set property "ServerName":
+	if typedInput.ServerName != nil {
+		serverName := *typedInput.ServerName
+		server.ServerName = &serverName
+	}
+
+	// Set property "Version":
+	if typedInput.Version != nil {
+		version := *typedInput.Version
+		server.Version = &version
+	}
+
+	// Set property "WebApplications":
+	for _, item := range typedInput.WebApplications {
+		server.WebApplications = append(server.WebApplications, item)
+	}
+
+	// No error
+	return nil
+}
+
+// AssignProperties_From_IISWebServer_STATUS populates our IISWebServer_STATUS from the provided source IISWebServer_STATUS
+func (server *IISWebServer_STATUS) AssignProperties_From_IISWebServer_STATUS(source *storage.IISWebServer_STATUS) error {
+
+	// DisplayName
+	server.DisplayName = genruntime.ClonePointerToString(source.DisplayName)
+
+	// IpAddresses
+	server.IpAddresses = genruntime.CloneSliceOfString(source.IpAddresses)
+
+	// Machines
+	server.Machines = genruntime.CloneSliceOfString(source.Machines)
+
+	// OperatingSystemDetails
+	if source.OperatingSystemDetails != nil {
+		var operatingSystemDetail OperatingSystemDetails_STATUS
+		err := operatingSystemDetail.AssignProperties_From_OperatingSystemDetails_STATUS(source.OperatingSystemDetails)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_From_OperatingSystemDetails_STATUS() to populate field OperatingSystemDetails")
+		}
+		server.OperatingSystemDetails = &operatingSystemDetail
+	} else {
+		server.OperatingSystemDetails = nil
+	}
+
+	// RootConfigurationLocation
+	server.RootConfigurationLocation = genruntime.ClonePointerToString(source.RootConfigurationLocation)
+
+	// RunAsAccountId
+	server.RunAsAccountId = genruntime.ClonePointerToString(source.RunAsAccountId)
+
+	// ServerFqdn
+	server.ServerFqdn = genruntime.ClonePointerToString(source.ServerFqdn)
+
+	// ServerId
+	server.ServerId = genruntime.ClonePointerToString(source.ServerId)
+
+	// ServerName
+	server.ServerName = genruntime.ClonePointerToString(source.ServerName)
+
+	// Version
+	server.Version = genruntime.ClonePointerToString(source.Version)
+
+	// WebApplications
+	server.WebApplications = genruntime.CloneSliceOfString(source.WebApplications)
+
+	// No error
+	return nil
+}
+
+// AssignProperties_To_IISWebServer_STATUS populates the provided destination IISWebServer_STATUS from our IISWebServer_STATUS
+func (server *IISWebServer_STATUS) AssignProperties_To_IISWebServer_STATUS(destination *storage.IISWebServer_STATUS) error {
+	// Create a new property bag
+	propertyBag := genruntime.NewPropertyBag()
+
+	// DisplayName
+	destination.DisplayName = genruntime.ClonePointerToString(server.DisplayName)
+
+	// IpAddresses
+	destination.IpAddresses = genruntime.CloneSliceOfString(server.IpAddresses)
+
+	// Machines
+	destination.Machines = genruntime.CloneSliceOfString(server.Machines)
+
+	// OperatingSystemDetails
+	if server.OperatingSystemDetails != nil {
+		var operatingSystemDetail storage.OperatingSystemDetails_STATUS
+		err := server.OperatingSystemDetails.AssignProperties_To_OperatingSystemDetails_STATUS(&operatingSystemDetail)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_To_OperatingSystemDetails_STATUS() to populate field OperatingSystemDetails")
+		}
+		destination.OperatingSystemDetails = &operatingSystemDetail
+	} else {
+		destination.OperatingSystemDetails = nil
+	}
+
+	// RootConfigurationLocation
+	destination.RootConfigurationLocation = genruntime.ClonePointerToString(server.RootConfigurationLocation)
+
+	// RunAsAccountId
+	destination.RunAsAccountId = genruntime.ClonePointerToString(server.RunAsAccountId)
+
+	// ServerFqdn
+	destination.ServerFqdn = genruntime.ClonePointerToString(server.ServerFqdn)
+
+	// ServerId
+	destination.ServerId = genruntime.ClonePointerToString(server.ServerId)
+
+	// ServerName
+	destination.ServerName = genruntime.ClonePointerToString(server.ServerName)
+
+	// Version
+	destination.Version = genruntime.ClonePointerToString(server.Version)
+
+	// WebApplications
+	destination.WebApplications = genruntime.CloneSliceOfString(server.WebApplications)
+
+	// Update the property bag
+	if len(propertyBag) > 0 {
+		destination.PropertyBag = propertyBag
+	} else {
+		destination.PropertyBag = nil
+	}
+
+	// No error
+	return nil
+}
+
+// Framework specific data for a web application.
+type WebApplicationFramework struct {
+	// Name: Gets or sets Name of the framework.
+	Name *string `json:"name,omitempty"`
+
+	// Version: Gets or sets Version of the framework.
+	Version *string `json:"version,omitempty"`
+}
+
+var _ genruntime.ARMTransformer = &WebApplicationFramework{}
+
+// ConvertToARM converts from a Kubernetes CRD object to an ARM object
+func (framework *WebApplicationFramework) ConvertToARM(resolved genruntime.ConvertToARMResolvedDetails) (interface{}, error) {
+	if framework == nil {
+		return nil, nil
+	}
+	result := &arm.WebApplicationFramework{}
+
+	// Set property "Name":
+	if framework.Name != nil {
+		name := *framework.Name
+		result.Name = &name
+	}
+
+	// Set property "Version":
+	if framework.Version != nil {
+		version := *framework.Version
+		result.Version = &version
+	}
+	return result, nil
+}
+
+// NewEmptyARMValue returns an empty ARM value suitable for deserializing into
+func (framework *WebApplicationFramework) NewEmptyARMValue() genruntime.ARMResourceStatus {
+	return &arm.WebApplicationFramework{}
+}
+
+// PopulateFromARM populates a Kubernetes CRD object from an Azure ARM object
+func (framework *WebApplicationFramework) PopulateFromARM(owner genruntime.ArbitraryOwnerReference, armInput interface{}) error {
+	typedInput, ok := armInput.(arm.WebApplicationFramework)
+	if !ok {
+		return fmt.Errorf("unexpected type supplied for PopulateFromARM() function. Expected arm.WebApplicationFramework, got %T", armInput)
+	}
+
+	// Set property "Name":
+	if typedInput.Name != nil {
+		name := *typedInput.Name
+		framework.Name = &name
+	}
+
+	// Set property "Version":
+	if typedInput.Version != nil {
+		version := *typedInput.Version
+		framework.Version = &version
+	}
+
+	// No error
+	return nil
+}
+
+// AssignProperties_From_WebApplicationFramework populates our WebApplicationFramework from the provided source WebApplicationFramework
+func (framework *WebApplicationFramework) AssignProperties_From_WebApplicationFramework(source *storage.WebApplicationFramework) error {
+
+	// Name
+	framework.Name = genruntime.ClonePointerToString(source.Name)
+
+	// Version
+	framework.Version = genruntime.ClonePointerToString(source.Version)
+
+	// No error
+	return nil
+}
+
+// AssignProperties_To_WebApplicationFramework populates the provided destination WebApplicationFramework from our WebApplicationFramework
+func (framework *WebApplicationFramework) AssignProperties_To_WebApplicationFramework(destination *storage.WebApplicationFramework) error {
+	// Create a new property bag
+	propertyBag := genruntime.NewPropertyBag()
+
+	// Name
+	destination.Name = genruntime.ClonePointerToString(framework.Name)
+
+	// Version
+	destination.Version = genruntime.ClonePointerToString(framework.Version)
+
+	// Update the property bag
+	if len(propertyBag) > 0 {
+		destination.PropertyBag = propertyBag
+	} else {
+		destination.PropertyBag = nil
+	}
+
+	// No error
+	return nil
+}
+
+// Initialize_From_WebApplicationFramework_STATUS populates our WebApplicationFramework from the provided source WebApplicationFramework_STATUS
+func (framework *WebApplicationFramework) Initialize_From_WebApplicationFramework_STATUS(source *WebApplicationFramework_STATUS) error {
+
+	// Name
+	framework.Name = genruntime.ClonePointerToString(source.Name)
+
+	// Version
+	framework.Version = genruntime.ClonePointerToString(source.Version)
+
+	// No error
+	return nil
+}
+
+// Framework specific data for a web application.
+type WebApplicationFramework_STATUS struct {
+	// Id: Gets the ID.
+	Id *string `json:"id,omitempty"`
+
+	// Name: Gets or sets Name of the framework.
+	Name *string `json:"name,omitempty"`
+
+	// Version: Gets or sets Version of the framework.
+	Version *string `json:"version,omitempty"`
+}
+
+var _ genruntime.FromARMConverter = &WebApplicationFramework_STATUS{}
+
+// NewEmptyARMValue returns an empty ARM value suitable for deserializing into
+func (framework *WebApplicationFramework_STATUS) NewEmptyARMValue() genruntime.ARMResourceStatus {
+	return &arm.WebApplicationFramework_STATUS{}
+}
+
+// PopulateFromARM populates a Kubernetes CRD object from an Azure ARM object
+func (framework *WebApplicationFramework_STATUS) PopulateFromARM(owner genruntime.ArbitraryOwnerReference, armInput interface{}) error {
+	typedInput, ok := armInput.(arm.WebApplicationFramework_STATUS)
+	if !ok {
+		return fmt.Errorf("unexpected type supplied for PopulateFromARM() function. Expected arm.WebApplicationFramework_STATUS, got %T", armInput)
+	}
+
+	// Set property "Id":
+	if typedInput.Id != nil {
+		id := *typedInput.Id
+		framework.Id = &id
+	}
+
+	// Set property "Name":
+	if typedInput.Name != nil {
+		name := *typedInput.Name
+		framework.Name = &name
+	}
+
+	// Set property "Version":
+	if typedInput.Version != nil {
+		version := *typedInput.Version
+		framework.Version = &version
+	}
+
+	// No error
+	return nil
+}
+
+// AssignProperties_From_WebApplicationFramework_STATUS populates our WebApplicationFramework_STATUS from the provided source WebApplicationFramework_STATUS
+func (framework *WebApplicationFramework_STATUS) AssignProperties_From_WebApplicationFramework_STATUS(source *storage.WebApplicationFramework_STATUS) error {
+
+	// Id
+	framework.Id = genruntime.ClonePointerToString(source.Id)
+
+	// Name
+	framework.Name = genruntime.ClonePointerToString(source.Name)
+
+	// Version
+	framework.Version = genruntime.ClonePointerToString(source.Version)
+
+	// No error
+	return nil
+}
+
+// AssignProperties_To_WebApplicationFramework_STATUS populates the provided destination WebApplicationFramework_STATUS from our WebApplicationFramework_STATUS
+func (framework *WebApplicationFramework_STATUS) AssignProperties_To_WebApplicationFramework_STATUS(destination *storage.WebApplicationFramework_STATUS) error {
+	// Create a new property bag
+	propertyBag := genruntime.NewPropertyBag()
+
+	// Id
+	destination.Id = genruntime.ClonePointerToString(framework.Id)
+
+	// Name
+	destination.Name = genruntime.ClonePointerToString(framework.Name)
+
+	// Version
+	destination.Version = genruntime.ClonePointerToString(framework.Version)
+
+	// Update the property bag
+	if len(propertyBag) > 0 {
+		destination.PropertyBag = propertyBag
+	} else {
+		destination.PropertyBag = nil
+	}
+
+	// No error
+	return nil
+}
+
+type OperatingSystemDetails struct {
+	Os             *OperatingSystemDetails_Os `json:"os,omitempty"`
+	OsArchitecture *string                    `json:"osArchitecture,omitempty"`
+	OsName         *string                    `json:"osName,omitempty"`
+	OsVersion      *string                    `json:"osVersion,omitempty"`
+}
+
+var _ genruntime.ARMTransformer = &OperatingSystemDetails{}
+
+// ConvertToARM converts from a Kubernetes CRD object to an ARM object
+func (details *OperatingSystemDetails) ConvertToARM(resolved genruntime.ConvertToARMResolvedDetails) (interface{}, error) {
+	if details == nil {
+		return nil, nil
+	}
+	result := &arm.OperatingSystemDetails{}
+
+	// Set property "Os":
+	if details.Os != nil {
+		var temp string
+		temp = string(*details.Os)
+		os := arm.OperatingSystemDetails_Os(temp)
+		result.Os = &os
+	}
+
+	// Set property "OsArchitecture":
+	if details.OsArchitecture != nil {
+		osArchitecture := *details.OsArchitecture
+		result.OsArchitecture = &osArchitecture
+	}
+
+	// Set property "OsName":
+	if details.OsName != nil {
+		osName := *details.OsName
+		result.OsName = &osName
+	}
+
+	// Set property "OsVersion":
+	if details.OsVersion != nil {
+		osVersion := *details.OsVersion
+		result.OsVersion = &osVersion
+	}
+	return result, nil
+}
+
+// NewEmptyARMValue returns an empty ARM value suitable for deserializing into
+func (details *OperatingSystemDetails) NewEmptyARMValue() genruntime.ARMResourceStatus {
+	return &arm.OperatingSystemDetails{}
+}
+
+// PopulateFromARM populates a Kubernetes CRD object from an Azure ARM object
+func (details *OperatingSystemDetails) PopulateFromARM(owner genruntime.ArbitraryOwnerReference, armInput interface{}) error {
+	typedInput, ok := armInput.(arm.OperatingSystemDetails)
+	if !ok {
+		return fmt.Errorf("unexpected type supplied for PopulateFromARM() function. Expected arm.OperatingSystemDetails, got %T", armInput)
+	}
+
+	// Set property "Os":
+	if typedInput.Os != nil {
+		var temp string
+		temp = string(*typedInput.Os)
+		os := OperatingSystemDetails_Os(temp)
+		details.Os = &os
+	}
+
+	// Set property "OsArchitecture":
+	if typedInput.OsArchitecture != nil {
+		osArchitecture := *typedInput.OsArchitecture
+		details.OsArchitecture = &osArchitecture
+	}
+
+	// Set property "OsName":
+	if typedInput.OsName != nil {
+		osName := *typedInput.OsName
+		details.OsName = &osName
+	}
+
+	// Set property "OsVersion":
+	if typedInput.OsVersion != nil {
+		osVersion := *typedInput.OsVersion
+		details.OsVersion = &osVersion
+	}
+
+	// No error
+	return nil
+}
+
+// AssignProperties_From_OperatingSystemDetails populates our OperatingSystemDetails from the provided source OperatingSystemDetails
+func (details *OperatingSystemDetails) AssignProperties_From_OperatingSystemDetails(source *storage.OperatingSystemDetails) error {
+
+	// Os
+	if source.Os != nil {
+		o := *source.Os
+		oTemp := genruntime.ToEnum(o, operatingSystemDetails_Os_Values)
+		details.Os = &oTemp
+	} else {
+		details.Os = nil
+	}
+
+	// OsArchitecture
+	details.OsArchitecture = genruntime.ClonePointerToString(source.OsArchitecture)
+
+	// OsName
+	details.OsName = genruntime.ClonePointerToString(source.OsName)
+
+	// OsVersion
+	details.OsVersion = genruntime.ClonePointerToString(source.OsVersion)
+
+	// No error
+	return nil
+}
+
+// AssignProperties_To_OperatingSystemDetails populates the provided destination OperatingSystemDetails from our OperatingSystemDetails
+func (details *OperatingSystemDetails) AssignProperties_To_OperatingSystemDetails(destination *storage.OperatingSystemDetails) error {
+	// Create a new property bag
+	propertyBag := genruntime.NewPropertyBag()
+
+	// Os
+	if details.Os != nil {
+		o := string(*details.Os)
+		destination.Os = &o
+	} else {
+		destination.Os = nil
+	}
+
+	// OsArchitecture
+	destination.OsArchitecture = genruntime.ClonePointerToString(details.OsArchitecture)
+
+	// OsName
+	destination.OsName = genruntime.ClonePointerToString(details.OsName)
+
+	// OsVersion
+	destination.OsVersion = genruntime.ClonePointerToString(details.OsVersion)
+
+	// Update the property bag
+	if len(propertyBag) > 0 {
+		destination.PropertyBag = propertyBag
+	} else {
+		destination.PropertyBag = nil
+	}
+
+	// No error
+	return nil
+}
+
+// Initialize_From_OperatingSystemDetails_STATUS populates our OperatingSystemDetails from the provided source OperatingSystemDetails_STATUS
+func (details *OperatingSystemDetails) Initialize_From_OperatingSystemDetails_STATUS(source *OperatingSystemDetails_STATUS) error {
+
+	// Os
+	if source.Os != nil {
+		o := genruntime.ToEnum(string(*source.Os), operatingSystemDetails_Os_Values)
+		details.Os = &o
+	} else {
+		details.Os = nil
+	}
+
+	// OsArchitecture
+	details.OsArchitecture = genruntime.ClonePointerToString(source.OsArchitecture)
+
+	// OsName
+	details.OsName = genruntime.ClonePointerToString(source.OsName)
+
+	// OsVersion
+	details.OsVersion = genruntime.ClonePointerToString(source.OsVersion)
+
+	// No error
+	return nil
+}
+
+type OperatingSystemDetails_STATUS struct {
+	Os             *OperatingSystemDetails_Os_STATUS `json:"os,omitempty"`
+	OsArchitecture *string                           `json:"osArchitecture,omitempty"`
+	OsName         *string                           `json:"osName,omitempty"`
+	OsVersion      *string                           `json:"osVersion,omitempty"`
+}
+
+var _ genruntime.FromARMConverter = &OperatingSystemDetails_STATUS{}
+
+// NewEmptyARMValue returns an empty ARM value suitable for deserializing into
+func (details *OperatingSystemDetails_STATUS) NewEmptyARMValue() genruntime.ARMResourceStatus {
+	return &arm.OperatingSystemDetails_STATUS{}
+}
+
+// PopulateFromARM populates a Kubernetes CRD object from an Azure ARM object
+func (details *OperatingSystemDetails_STATUS) PopulateFromARM(owner genruntime.ArbitraryOwnerReference, armInput interface{}) error {
+	typedInput, ok := armInput.(arm.OperatingSystemDetails_STATUS)
+	if !ok {
+		return fmt.Errorf("unexpected type supplied for PopulateFromARM() function. Expected arm.OperatingSystemDetails_STATUS, got %T", armInput)
+	}
+
+	// Set property "Os":
+	if typedInput.Os != nil {
+		var temp string
+		temp = string(*typedInput.Os)
+		os := OperatingSystemDetails_Os_STATUS(temp)
+		details.Os = &os
+	}
+
+	// Set property "OsArchitecture":
+	if typedInput.OsArchitecture != nil {
+		osArchitecture := *typedInput.OsArchitecture
+		details.OsArchitecture = &osArchitecture
+	}
+
+	// Set property "OsName":
+	if typedInput.OsName != nil {
+		osName := *typedInput.OsName
+		details.OsName = &osName
+	}
+
+	// Set property "OsVersion":
+	if typedInput.OsVersion != nil {
+		osVersion := *typedInput.OsVersion
+		details.OsVersion = &osVersion
+	}
+
+	// No error
+	return nil
+}
+
+// AssignProperties_From_OperatingSystemDetails_STATUS populates our OperatingSystemDetails_STATUS from the provided source OperatingSystemDetails_STATUS
+func (details *OperatingSystemDetails_STATUS) AssignProperties_From_OperatingSystemDetails_STATUS(source *storage.OperatingSystemDetails_STATUS) error {
+
+	// Os
+	if source.Os != nil {
+		o := *source.Os
+		oTemp := genruntime.ToEnum(o, operatingSystemDetails_Os_STATUS_Values)
+		details.Os = &oTemp
+	} else {
+		details.Os = nil
+	}
+
+	// OsArchitecture
+	details.OsArchitecture = genruntime.ClonePointerToString(source.OsArchitecture)
+
+	// OsName
+	details.OsName = genruntime.ClonePointerToString(source.OsName)
+
+	// OsVersion
+	details.OsVersion = genruntime.ClonePointerToString(source.OsVersion)
+
+	// No error
+	return nil
+}
+
+// AssignProperties_To_OperatingSystemDetails_STATUS populates the provided destination OperatingSystemDetails_STATUS from our OperatingSystemDetails_STATUS
+func (details *OperatingSystemDetails_STATUS) AssignProperties_To_OperatingSystemDetails_STATUS(destination *storage.OperatingSystemDetails_STATUS) error {
+	// Create a new property bag
+	propertyBag := genruntime.NewPropertyBag()
+
+	// Os
+	if details.Os != nil {
+		o := string(*details.Os)
+		destination.Os = &o
+	} else {
+		destination.Os = nil
+	}
+
+	// OsArchitecture
+	destination.OsArchitecture = genruntime.ClonePointerToString(details.OsArchitecture)
+
+	// OsName
+	destination.OsName = genruntime.ClonePointerToString(details.OsName)
+
+	// OsVersion
+	destination.OsVersion = genruntime.ClonePointerToString(details.OsVersion)
+
+	// Update the property bag
+	if len(propertyBag) > 0 {
+		destination.PropertyBag = propertyBag
+	} else {
+		destination.PropertyBag = nil
+	}
+
+	// No error
+	return nil
+}
+
+// +kubebuilder:validation:Enum={"Linux","Windows"}
+type OperatingSystemDetails_Os string
 
 const (
-	WorkloadInstanceModelCustomProperties_InstanceType_STATUS_ApacheTomcatWorkload = WorkloadInstanceModelCustomProperties_InstanceType_STATUS("ApacheTomcatWorkload")
-	WorkloadInstanceModelCustomProperties_InstanceType_STATUS_IISWorkload          = WorkloadInstanceModelCustomProperties_InstanceType_STATUS("IISWorkload")
+	OperatingSystemDetails_Os_Linux   = OperatingSystemDetails_Os("Linux")
+	OperatingSystemDetails_Os_Windows = OperatingSystemDetails_Os("Windows")
 )
 
-// Mapping from string to WorkloadInstanceModelCustomProperties_InstanceType_STATUS
-var workloadInstanceModelCustomProperties_InstanceType_STATUS_Values = map[string]WorkloadInstanceModelCustomProperties_InstanceType_STATUS{
-	"apachetomcatworkload": WorkloadInstanceModelCustomProperties_InstanceType_STATUS_ApacheTomcatWorkload,
-	"iisworkload":          WorkloadInstanceModelCustomProperties_InstanceType_STATUS_IISWorkload,
+// Mapping from string to OperatingSystemDetails_Os
+var operatingSystemDetails_Os_Values = map[string]OperatingSystemDetails_Os{
+	"linux":   OperatingSystemDetails_Os_Linux,
+	"windows": OperatingSystemDetails_Os_Windows,
+}
+
+type OperatingSystemDetails_Os_STATUS string
+
+const (
+	OperatingSystemDetails_Os_STATUS_Linux   = OperatingSystemDetails_Os_STATUS("Linux")
+	OperatingSystemDetails_Os_STATUS_Windows = OperatingSystemDetails_Os_STATUS("Windows")
+)
+
+// Mapping from string to OperatingSystemDetails_Os_STATUS
+var operatingSystemDetails_Os_STATUS_Values = map[string]OperatingSystemDetails_Os_STATUS{
+	"linux":   OperatingSystemDetails_Os_STATUS_Linux,
+	"windows": OperatingSystemDetails_Os_STATUS_Windows,
 }
 
 func init() {

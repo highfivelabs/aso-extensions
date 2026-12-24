@@ -141,10 +141,4 @@ type PreBuildStep_STATUS struct {
 type HttpGet_STATUS struct {
 	// FileName: Name of the file that the request should be saved to.
 	FileName *string `json:"fileName,omitempty"`
-
-	// Headers: List of headers to send with the request.
-	Headers []string `json:"headers,omitempty"`
-
-	// Url: URL to make HTTP GET request against.
-	Url *string `json:"url,omitempty"`
 }

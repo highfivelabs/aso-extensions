@@ -276,10 +276,12 @@ type SpringBootSiteOperatorSpec struct {
 // Storage version of v20240401preview.SpringbootsitesProperties
 // The springbootsites resource definition.
 type SpringbootsitesProperties struct {
-	MasterSiteId      *string                `json:"masterSiteId,omitempty"`
-	MigrateProjectId  *string                `json:"migrateProjectId,omitempty"`
-	PropertyBag       genruntime.PropertyBag `json:"$propertyBag,omitempty"`
-	ProvisioningState *string                `json:"provisioningState,omitempty"`
+	// MasterSiteReference: The master site ID from Azure Migrate.
+	MasterSiteReference *genruntime.ResourceReference `armReference:"MasterSiteId" json:"masterSiteReference,omitempty"`
+
+	// MigrateProjectReference: The migrate project ID from Azure Migrate.
+	MigrateProjectReference *genruntime.ResourceReference `armReference:"MigrateProjectId" json:"migrateProjectReference,omitempty"`
+	PropertyBag             genruntime.PropertyBag        `json:"$propertyBag,omitempty"`
 }
 
 // Storage version of v20240401preview.SpringbootsitesProperties_STATUS

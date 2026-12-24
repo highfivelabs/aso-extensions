@@ -13,6 +13,1103 @@ import (
 	"testing"
 )
 
+func Test_ACRProperties_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
+	t.Parallel()
+
+	if testing.Short() {
+		return
+	}
+
+	rapid.Check(t, RunJSONSerializationTestForACRProperties_STATUS)
+}
+
+// RunJSONSerializationTestForACRProperties_STATUS runs a test to see if a specific instance of ACRProperties_STATUS round trips to JSON and back losslessly
+func RunJSONSerializationTestForACRProperties_STATUS(t *rapid.T) {
+	subject := ACRProperties_STATUSGenerator().Draw(t, "subject")
+	// Serialize to JSON
+	bin, err := json.Marshal(subject)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	// Deserialize back into memory
+	var actual ACRProperties_STATUS
+	err = json.Unmarshal(bin, &actual)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	// Check for outcome
+	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+	if !match {
+		actualFmt := pretty.Sprint(actual)
+		subjectFmt := pretty.Sprint(subject)
+		result := diff.Diff(subjectFmt, actualFmt)
+		t.Error(result)
+	}
+}
+
+// Generator of ACRProperties_STATUS instances for property testing - lazily instantiated by
+// ACRProperties_STATUSGenerator()
+var acrProperties_STATUSGenerator *rapid.Generator[ACRProperties_STATUS]
+
+// ACRProperties_STATUSGenerator returns a generator of ACRProperties_STATUS instances for property testing.
+func ACRProperties_STATUSGenerator() *rapid.Generator[ACRProperties_STATUS] {
+	if acrProperties_STATUSGenerator != nil {
+		return acrProperties_STATUSGenerator
+	}
+
+	ptrString := rapid.Ptr(rapid.String(), true)
+
+	acrProperties_STATUSGenerator = rapid.Custom(func(t *rapid.T) ACRProperties_STATUS {
+		var result ACRProperties_STATUS
+		result.RegistryName = ptrString.Draw(t, "RegistryName")
+		result.ResourceGroup = ptrString.Draw(t, "ResourceGroup")
+		result.SubscriptionId = ptrString.Draw(t, "SubscriptionId")
+		result.TenantId = ptrString.Draw(t, "TenantId")
+		return result
+	})
+
+	return acrProperties_STATUSGenerator
+}
+
+func Test_AKSDeploymentProperties_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
+	t.Parallel()
+
+	if testing.Short() {
+		return
+	}
+
+	rapid.Check(t, RunJSONSerializationTestForAKSDeploymentProperties_STATUS)
+}
+
+// RunJSONSerializationTestForAKSDeploymentProperties_STATUS runs a test to see if a specific instance of AKSDeploymentProperties_STATUS round trips to JSON and back losslessly
+func RunJSONSerializationTestForAKSDeploymentProperties_STATUS(t *rapid.T) {
+	subject := AKSDeploymentProperties_STATUSGenerator().Draw(t, "subject")
+	// Serialize to JSON
+	bin, err := json.Marshal(subject)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	// Deserialize back into memory
+	var actual AKSDeploymentProperties_STATUS
+	err = json.Unmarshal(bin, &actual)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	// Check for outcome
+	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+	if !match {
+		actualFmt := pretty.Sprint(actual)
+		subjectFmt := pretty.Sprint(subject)
+		result := diff.Diff(subjectFmt, actualFmt)
+		t.Error(result)
+	}
+}
+
+// Generator of AKSDeploymentProperties_STATUS instances for property testing - lazily instantiated by
+// AKSDeploymentProperties_STATUSGenerator()
+var aksDeploymentProperties_STATUSGenerator *rapid.Generator[AKSDeploymentProperties_STATUS]
+
+// AKSDeploymentProperties_STATUSGenerator returns a generator of AKSDeploymentProperties_STATUS instances for property testing.
+func AKSDeploymentProperties_STATUSGenerator() *rapid.Generator[AKSDeploymentProperties_STATUS] {
+	if aksDeploymentProperties_STATUSGenerator != nil {
+		return aksDeploymentProperties_STATUSGenerator
+	}
+
+	ptrString := rapid.Ptr(rapid.String(), true)
+
+	aksDeploymentProperties_STATUSGenerator = rapid.Custom(func(t *rapid.T) AKSDeploymentProperties_STATUS {
+		var result AKSDeploymentProperties_STATUS
+		result.AksClusterName = ptrString.Draw(t, "AksClusterName")
+		result.ResourceGroup = ptrString.Draw(t, "ResourceGroup")
+		result.SubscriptionId = ptrString.Draw(t, "SubscriptionId")
+		result.TenantId = ptrString.Draw(t, "TenantId")
+		return result
+	})
+
+	return aksDeploymentProperties_STATUSGenerator
+}
+
+func Test_AKSDeploymentSpecification_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
+	t.Parallel()
+
+	if testing.Short() {
+		return
+	}
+
+	rapid.Check(t, RunJSONSerializationTestForAKSDeploymentSpecification_STATUS)
+}
+
+// RunJSONSerializationTestForAKSDeploymentSpecification_STATUS runs a test to see if a specific instance of AKSDeploymentSpecification_STATUS round trips to JSON and back losslessly
+func RunJSONSerializationTestForAKSDeploymentSpecification_STATUS(t *rapid.T) {
+	subject := AKSDeploymentSpecification_STATUSGenerator().Draw(t, "subject")
+	// Serialize to JSON
+	bin, err := json.Marshal(subject)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	// Deserialize back into memory
+	var actual AKSDeploymentSpecification_STATUS
+	err = json.Unmarshal(bin, &actual)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	// Check for outcome
+	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+	if !match {
+		actualFmt := pretty.Sprint(actual)
+		subjectFmt := pretty.Sprint(subject)
+		result := diff.Diff(subjectFmt, actualFmt)
+		t.Error(result)
+	}
+}
+
+// Generator of AKSDeploymentSpecification_STATUS instances for property testing - lazily instantiated by
+// AKSDeploymentSpecification_STATUSGenerator()
+var aksDeploymentSpecification_STATUSGenerator *rapid.Generator[AKSDeploymentSpecification_STATUS]
+
+// AKSDeploymentSpecification_STATUSGenerator returns a generator of AKSDeploymentSpecification_STATUS instances for property testing.
+func AKSDeploymentSpecification_STATUSGenerator() *rapid.Generator[AKSDeploymentSpecification_STATUS] {
+	if aksDeploymentSpecification_STATUSGenerator != nil {
+		return aksDeploymentSpecification_STATUSGenerator
+	}
+
+	ptrString := rapid.Ptr(rapid.String(), true)
+	loadBalancerType := rapid.Ptr(rapid.SampledFrom([]AKSDeploymentSpecification_LoadBalancerType_STATUS{AKSDeploymentSpecification_LoadBalancerType_STATUS_Private, AKSDeploymentSpecification_LoadBalancerType_STATUS_Public}), true)
+
+	aksDeploymentSpecification_STATUSGenerator = rapid.Custom(func(t *rapid.T) AKSDeploymentSpecification_STATUS {
+		var result AKSDeploymentSpecification_STATUS
+		result.KubernetesObjectsYaml = ptrString.Draw(t, "KubernetesObjectsYaml")
+		result.LoadBalancerType = loadBalancerType.Draw(t, "LoadBalancerType")
+		result.ReplicaCount = ptrString.Draw(t, "ReplicaCount")
+		return result
+	})
+
+	return aksDeploymentSpecification_STATUSGenerator
+}
+
+func Test_ApacheTomcatAKSWorkloadDeploymentModelCustomProperties_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
+	t.Parallel()
+
+	if testing.Short() {
+		return
+	}
+
+	rapid.Check(t, RunJSONSerializationTestForApacheTomcatAKSWorkloadDeploymentModelCustomProperties_STATUS)
+}
+
+// RunJSONSerializationTestForApacheTomcatAKSWorkloadDeploymentModelCustomProperties_STATUS runs a test to see if a specific instance of ApacheTomcatAKSWorkloadDeploymentModelCustomProperties_STATUS round trips to JSON and back losslessly
+func RunJSONSerializationTestForApacheTomcatAKSWorkloadDeploymentModelCustomProperties_STATUS(t *rapid.T) {
+	subject := ApacheTomcatAKSWorkloadDeploymentModelCustomProperties_STATUSGenerator().Draw(t, "subject")
+	// Serialize to JSON
+	bin, err := json.Marshal(subject)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	// Deserialize back into memory
+	var actual ApacheTomcatAKSWorkloadDeploymentModelCustomProperties_STATUS
+	err = json.Unmarshal(bin, &actual)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	// Check for outcome
+	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+	if !match {
+		actualFmt := pretty.Sprint(actual)
+		subjectFmt := pretty.Sprint(subject)
+		result := diff.Diff(subjectFmt, actualFmt)
+		t.Error(result)
+	}
+}
+
+// Generator of ApacheTomcatAKSWorkloadDeploymentModelCustomProperties_STATUS instances for property testing - lazily
+// instantiated by ApacheTomcatAKSWorkloadDeploymentModelCustomProperties_STATUSGenerator()
+var apacheTomcatAKSWorkloadDeploymentModelCustomProperties_STATUSGenerator *rapid.Generator[ApacheTomcatAKSWorkloadDeploymentModelCustomProperties_STATUS]
+
+// ApacheTomcatAKSWorkloadDeploymentModelCustomProperties_STATUSGenerator returns a generator of ApacheTomcatAKSWorkloadDeploymentModelCustomProperties_STATUS instances for property testing.
+func ApacheTomcatAKSWorkloadDeploymentModelCustomProperties_STATUSGenerator() *rapid.Generator[ApacheTomcatAKSWorkloadDeploymentModelCustomProperties_STATUS] {
+	if apacheTomcatAKSWorkloadDeploymentModelCustomProperties_STATUSGenerator != nil {
+		return apacheTomcatAKSWorkloadDeploymentModelCustomProperties_STATUSGenerator
+	}
+
+	apacheTomcatAksWorkloadDeploymentProperties := rapid.Ptr(ApacheTomcatAKSWorkloadDeployment_STATUSGenerator(), true)
+	instanceType := rapid.SampledFrom([]ApacheTomcatAKSWorkloadDeploymentModelCustomProperties_InstanceType_STATUS{ApacheTomcatAKSWorkloadDeploymentModelCustomProperties_InstanceType_STATUS_ApacheTomcatAKSWorkloadDeployment})
+
+	apacheTomcatAKSWorkloadDeploymentModelCustomProperties_STATUSGenerator = rapid.Custom(func(t *rapid.T) ApacheTomcatAKSWorkloadDeploymentModelCustomProperties_STATUS {
+		var result ApacheTomcatAKSWorkloadDeploymentModelCustomProperties_STATUS
+		result.ApacheTomcatAksWorkloadDeploymentProperties = apacheTomcatAksWorkloadDeploymentProperties.Draw(t, "ApacheTomcatAksWorkloadDeploymentProperties")
+		result.InstanceType = instanceType.Draw(t, "InstanceType")
+		return result
+	})
+
+	return apacheTomcatAKSWorkloadDeploymentModelCustomProperties_STATUSGenerator
+}
+
+func Test_ApacheTomcatAKSWorkloadDeployment_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
+	t.Parallel()
+
+	if testing.Short() {
+		return
+	}
+
+	rapid.Check(t, RunJSONSerializationTestForApacheTomcatAKSWorkloadDeployment_STATUS)
+}
+
+// RunJSONSerializationTestForApacheTomcatAKSWorkloadDeployment_STATUS runs a test to see if a specific instance of ApacheTomcatAKSWorkloadDeployment_STATUS round trips to JSON and back losslessly
+func RunJSONSerializationTestForApacheTomcatAKSWorkloadDeployment_STATUS(t *rapid.T) {
+	subject := ApacheTomcatAKSWorkloadDeployment_STATUSGenerator().Draw(t, "subject")
+	// Serialize to JSON
+	bin, err := json.Marshal(subject)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	// Deserialize back into memory
+	var actual ApacheTomcatAKSWorkloadDeployment_STATUS
+	err = json.Unmarshal(bin, &actual)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	// Check for outcome
+	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+	if !match {
+		actualFmt := pretty.Sprint(actual)
+		subjectFmt := pretty.Sprint(subject)
+		result := diff.Diff(subjectFmt, actualFmt)
+		t.Error(result)
+	}
+}
+
+// Generator of ApacheTomcatAKSWorkloadDeployment_STATUS instances for property testing - lazily instantiated by
+// ApacheTomcatAKSWorkloadDeployment_STATUSGenerator()
+var apacheTomcatAKSWorkloadDeployment_STATUSGenerator *rapid.Generator[ApacheTomcatAKSWorkloadDeployment_STATUS]
+
+// ApacheTomcatAKSWorkloadDeployment_STATUSGenerator returns a generator of ApacheTomcatAKSWorkloadDeployment_STATUS instances for property testing.
+func ApacheTomcatAKSWorkloadDeployment_STATUSGenerator() *rapid.Generator[ApacheTomcatAKSWorkloadDeployment_STATUS] {
+	if apacheTomcatAKSWorkloadDeployment_STATUSGenerator != nil {
+		return apacheTomcatAKSWorkloadDeployment_STATUSGenerator
+	}
+
+	ptrString := rapid.Ptr(rapid.String(), true)
+	ptrResourceRequirementsSTATUS := rapid.Ptr(ResourceRequirements_STATUSGenerator(), true)
+	automationArtifactProperties := rapid.Ptr(AutomationArtifact_STATUSGenerator(), true)
+	bindings := rapid.SliceOf(Binding_STATUSGenerator())
+	buildContainerImages := rapid.SliceOf(ContainerImageProperties_STATUSGenerator())
+	clusterProperties := rapid.Ptr(AKSDeploymentProperties_STATUSGenerator(), true)
+	configurations := rapid.SliceOf(WebApplicationConfiguration_STATUSGenerator())
+	containerImageProperties := rapid.Ptr(ContainerImageProperties_STATUSGenerator(), true)
+	deploymentHistory := rapid.SliceOf(DeployedResourcesProperties_STATUSGenerator())
+	deploymentSpec := rapid.Ptr(AKSDeploymentSpecification_STATUSGenerator(), true)
+	directories := rapid.SliceOf(WebApplicationDirectory_STATUSGenerator())
+	monitoringProperties := rapid.Ptr(AppInsightMonitoringProperties_STATUSGenerator(), true)
+
+	apacheTomcatAKSWorkloadDeployment_STATUSGenerator = rapid.Custom(func(t *rapid.T) ApacheTomcatAKSWorkloadDeployment_STATUS {
+		var result ApacheTomcatAKSWorkloadDeployment_STATUS
+		result.AutomationArtifactProperties = automationArtifactProperties.Draw(t, "AutomationArtifactProperties")
+		result.Bindings = bindings.Draw(t, "Bindings")
+		result.BuildContainerImages = buildContainerImages.Draw(t, "BuildContainerImages")
+		result.ClusterProperties = clusterProperties.Draw(t, "ClusterProperties")
+		result.Configurations = configurations.Draw(t, "Configurations")
+		result.ContainerImageProperties = containerImageProperties.Draw(t, "ContainerImageProperties")
+		result.DeploymentHistory = deploymentHistory.Draw(t, "DeploymentHistory")
+		result.DeploymentNamePrefix = ptrString.Draw(t, "DeploymentNamePrefix")
+		result.DeploymentSpec = deploymentSpec.Draw(t, "DeploymentSpec")
+		result.Directories = directories.Draw(t, "Directories")
+		result.Limits = ptrResourceRequirementsSTATUS.Draw(t, "Limits")
+		result.MonitoringProperties = monitoringProperties.Draw(t, "MonitoringProperties")
+		result.Requests = ptrResourceRequirementsSTATUS.Draw(t, "Requests")
+		result.TargetPlatformIdentity = ptrString.Draw(t, "TargetPlatformIdentity")
+		return result
+	})
+
+	return apacheTomcatAKSWorkloadDeployment_STATUSGenerator
+}
+
+func Test_AppInsightMonitoringProperties_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
+	t.Parallel()
+
+	if testing.Short() {
+		return
+	}
+
+	rapid.Check(t, RunJSONSerializationTestForAppInsightMonitoringProperties_STATUS)
+}
+
+// RunJSONSerializationTestForAppInsightMonitoringProperties_STATUS runs a test to see if a specific instance of AppInsightMonitoringProperties_STATUS round trips to JSON and back losslessly
+func RunJSONSerializationTestForAppInsightMonitoringProperties_STATUS(t *rapid.T) {
+	subject := AppInsightMonitoringProperties_STATUSGenerator().Draw(t, "subject")
+	// Serialize to JSON
+	bin, err := json.Marshal(subject)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	// Deserialize back into memory
+	var actual AppInsightMonitoringProperties_STATUS
+	err = json.Unmarshal(bin, &actual)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	// Check for outcome
+	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+	if !match {
+		actualFmt := pretty.Sprint(actual)
+		subjectFmt := pretty.Sprint(subject)
+		result := diff.Diff(subjectFmt, actualFmt)
+		t.Error(result)
+	}
+}
+
+// Generator of AppInsightMonitoringProperties_STATUS instances for property testing - lazily instantiated by
+// AppInsightMonitoringProperties_STATUSGenerator()
+var appInsightMonitoringProperties_STATUSGenerator *rapid.Generator[AppInsightMonitoringProperties_STATUS]
+
+// AppInsightMonitoringProperties_STATUSGenerator returns a generator of AppInsightMonitoringProperties_STATUS instances for property testing.
+func AppInsightMonitoringProperties_STATUSGenerator() *rapid.Generator[AppInsightMonitoringProperties_STATUS] {
+	if appInsightMonitoringProperties_STATUSGenerator != nil {
+		return appInsightMonitoringProperties_STATUSGenerator
+	}
+
+	ptrString := rapid.Ptr(rapid.String(), true)
+	isEnabled := rapid.Ptr(rapid.Bool(), true)
+	secretStoreDetails := rapid.Ptr(SecretStoreDetails_STATUSGenerator(), true)
+
+	appInsightMonitoringProperties_STATUSGenerator = rapid.Custom(func(t *rapid.T) AppInsightMonitoringProperties_STATUS {
+		var result AppInsightMonitoringProperties_STATUS
+		result.AppInsightsName = ptrString.Draw(t, "AppInsightsName")
+		result.IsEnabled = isEnabled.Draw(t, "IsEnabled")
+		result.Region = ptrString.Draw(t, "Region")
+		result.ResourceGroup = ptrString.Draw(t, "ResourceGroup")
+		result.SecretStoreDetails = secretStoreDetails.Draw(t, "SecretStoreDetails")
+		result.SubscriptionId = ptrString.Draw(t, "SubscriptionId")
+		return result
+	})
+
+	return appInsightMonitoringProperties_STATUSGenerator
+}
+
+func Test_AutomationArtifact_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
+	t.Parallel()
+
+	if testing.Short() {
+		return
+	}
+
+	rapid.Check(t, RunJSONSerializationTestForAutomationArtifact_STATUS)
+}
+
+// RunJSONSerializationTestForAutomationArtifact_STATUS runs a test to see if a specific instance of AutomationArtifact_STATUS round trips to JSON and back losslessly
+func RunJSONSerializationTestForAutomationArtifact_STATUS(t *rapid.T) {
+	subject := AutomationArtifact_STATUSGenerator().Draw(t, "subject")
+	// Serialize to JSON
+	bin, err := json.Marshal(subject)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	// Deserialize back into memory
+	var actual AutomationArtifact_STATUS
+	err = json.Unmarshal(bin, &actual)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	// Check for outcome
+	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+	if !match {
+		actualFmt := pretty.Sprint(actual)
+		subjectFmt := pretty.Sprint(subject)
+		result := diff.Diff(subjectFmt, actualFmt)
+		t.Error(result)
+	}
+}
+
+// Generator of AutomationArtifact_STATUS instances for property testing - lazily instantiated by
+// AutomationArtifact_STATUSGenerator()
+var automationArtifact_STATUSGenerator *rapid.Generator[AutomationArtifact_STATUS]
+
+// AutomationArtifact_STATUSGenerator returns a generator of AutomationArtifact_STATUS instances for property testing.
+func AutomationArtifact_STATUSGenerator() *rapid.Generator[AutomationArtifact_STATUS] {
+	if automationArtifact_STATUSGenerator != nil {
+		return automationArtifact_STATUSGenerator
+	}
+
+	artifacts := rapid.MapOf(
+		rapid.String(),
+		rapid.String())
+	azureFileShareProfile := rapid.Ptr(AzureFileShareHydrationProfile_STATUSGenerator(), true)
+	status := rapid.Ptr(rapid.SampledFrom([]AutomationArtifact_Status_STATUS{AutomationArtifact_Status_STATUS_Generated, AutomationArtifact_Status_STATUS_NotGenerated}), true)
+
+	automationArtifact_STATUSGenerator = rapid.Custom(func(t *rapid.T) AutomationArtifact_STATUS {
+		var result AutomationArtifact_STATUS
+		result.Artifacts = artifacts.Draw(t, "Artifacts")
+		result.AzureFileShareProfile = azureFileShareProfile.Draw(t, "AzureFileShareProfile")
+		result.Status = status.Draw(t, "Status")
+		return result
+	})
+
+	return automationArtifact_STATUSGenerator
+}
+
+func Test_AzureFileShareHydrationProfile_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
+	t.Parallel()
+
+	if testing.Short() {
+		return
+	}
+
+	rapid.Check(t, RunJSONSerializationTestForAzureFileShareHydrationProfile_STATUS)
+}
+
+// RunJSONSerializationTestForAzureFileShareHydrationProfile_STATUS runs a test to see if a specific instance of AzureFileShareHydrationProfile_STATUS round trips to JSON and back losslessly
+func RunJSONSerializationTestForAzureFileShareHydrationProfile_STATUS(t *rapid.T) {
+	subject := AzureFileShareHydrationProfile_STATUSGenerator().Draw(t, "subject")
+	// Serialize to JSON
+	bin, err := json.Marshal(subject)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	// Deserialize back into memory
+	var actual AzureFileShareHydrationProfile_STATUS
+	err = json.Unmarshal(bin, &actual)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	// Check for outcome
+	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+	if !match {
+		actualFmt := pretty.Sprint(actual)
+		subjectFmt := pretty.Sprint(subject)
+		result := diff.Diff(subjectFmt, actualFmt)
+		t.Error(result)
+	}
+}
+
+// Generator of AzureFileShareHydrationProfile_STATUS instances for property testing - lazily instantiated by
+// AzureFileShareHydrationProfile_STATUSGenerator()
+var azureFileShareHydrationProfile_STATUSGenerator *rapid.Generator[AzureFileShareHydrationProfile_STATUS]
+
+// AzureFileShareHydrationProfile_STATUSGenerator returns a generator of AzureFileShareHydrationProfile_STATUS instances for property testing.
+func AzureFileShareHydrationProfile_STATUSGenerator() *rapid.Generator[AzureFileShareHydrationProfile_STATUS] {
+	if azureFileShareHydrationProfile_STATUSGenerator != nil {
+		return azureFileShareHydrationProfile_STATUSGenerator
+	}
+
+	ptrString := rapid.Ptr(rapid.String(), true)
+
+	azureFileShareHydrationProfile_STATUSGenerator = rapid.Custom(func(t *rapid.T) AzureFileShareHydrationProfile_STATUS {
+		var result AzureFileShareHydrationProfile_STATUS
+		result.AzureFileShareDirPath = ptrString.Draw(t, "AzureFileShareDirPath")
+		result.AzureFileShareName = ptrString.Draw(t, "AzureFileShareName")
+		result.AzureFileShareResourceGroup = ptrString.Draw(t, "AzureFileShareResourceGroup")
+		result.AzureFileShareStorageAccount = ptrString.Draw(t, "AzureFileShareStorageAccount")
+		result.AzureFileShareSubscriptionId = ptrString.Draw(t, "AzureFileShareSubscriptionId")
+		return result
+	})
+
+	return azureFileShareHydrationProfile_STATUSGenerator
+}
+
+func Test_Binding_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
+	t.Parallel()
+
+	if testing.Short() {
+		return
+	}
+
+	rapid.Check(t, RunJSONSerializationTestForBinding_STATUS)
+}
+
+// RunJSONSerializationTestForBinding_STATUS runs a test to see if a specific instance of Binding_STATUS round trips to JSON and back losslessly
+func RunJSONSerializationTestForBinding_STATUS(t *rapid.T) {
+	subject := Binding_STATUSGenerator().Draw(t, "subject")
+	// Serialize to JSON
+	bin, err := json.Marshal(subject)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	// Deserialize back into memory
+	var actual Binding_STATUS
+	err = json.Unmarshal(bin, &actual)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	// Check for outcome
+	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+	if !match {
+		actualFmt := pretty.Sprint(actual)
+		subjectFmt := pretty.Sprint(subject)
+		result := diff.Diff(subjectFmt, actualFmt)
+		t.Error(result)
+	}
+}
+
+// Generator of Binding_STATUS instances for property testing - lazily instantiated by Binding_STATUSGenerator()
+var binding_STATUSGenerator *rapid.Generator[Binding_STATUS]
+
+// Binding_STATUSGenerator returns a generator of Binding_STATUS instances for property testing.
+func Binding_STATUSGenerator() *rapid.Generator[Binding_STATUS] {
+	if binding_STATUSGenerator != nil {
+		return binding_STATUSGenerator
+	}
+
+	ptrString := rapid.Ptr(rapid.String(), true)
+	cert := rapid.Ptr(Cert_STATUSGenerator(), true)
+	portMapping := rapid.Ptr(PortMapping_STATUSGenerator(), true)
+
+	binding_STATUSGenerator = rapid.Custom(func(t *rapid.T) Binding_STATUS {
+		var result Binding_STATUS
+		result.Cert = cert.Draw(t, "Cert")
+		result.HostName = ptrString.Draw(t, "HostName")
+		result.Id = ptrString.Draw(t, "Id")
+		result.IpAddress = ptrString.Draw(t, "IpAddress")
+		result.Port = ptrString.Draw(t, "Port")
+		result.PortMapping = portMapping.Draw(t, "PortMapping")
+		result.Protocol = ptrString.Draw(t, "Protocol")
+		return result
+	})
+
+	return binding_STATUSGenerator
+}
+
+func Test_Cert_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
+	t.Parallel()
+
+	if testing.Short() {
+		return
+	}
+
+	rapid.Check(t, RunJSONSerializationTestForCert_STATUS)
+}
+
+// RunJSONSerializationTestForCert_STATUS runs a test to see if a specific instance of Cert_STATUS round trips to JSON and back losslessly
+func RunJSONSerializationTestForCert_STATUS(t *rapid.T) {
+	subject := Cert_STATUSGenerator().Draw(t, "subject")
+	// Serialize to JSON
+	bin, err := json.Marshal(subject)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	// Deserialize back into memory
+	var actual Cert_STATUS
+	err = json.Unmarshal(bin, &actual)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	// Check for outcome
+	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+	if !match {
+		actualFmt := pretty.Sprint(actual)
+		subjectFmt := pretty.Sprint(subject)
+		result := diff.Diff(subjectFmt, actualFmt)
+		t.Error(result)
+	}
+}
+
+// Generator of Cert_STATUS instances for property testing - lazily instantiated by Cert_STATUSGenerator()
+var cert_STATUSGenerator *rapid.Generator[Cert_STATUS]
+
+// Cert_STATUSGenerator returns a generator of Cert_STATUS instances for property testing.
+func Cert_STATUSGenerator() *rapid.Generator[Cert_STATUS] {
+	if cert_STATUSGenerator != nil {
+		return cert_STATUSGenerator
+	}
+
+	ptrBool := rapid.Ptr(rapid.Bool(), true)
+	secretStore := rapid.Ptr(rapid.SampledFrom([]Cert_SecretStore_STATUS{Cert_SecretStore_STATUS_AppServiceAppSettings, Cert_SecretStore_STATUS_KeyVaultSecret, Cert_SecretStore_STATUS_KubeSecret, Cert_SecretStore_STATUS_None}), true)
+
+	cert_STATUSGenerator = rapid.Custom(func(t *rapid.T) Cert_STATUS {
+		var result Cert_STATUS
+		result.CertNeeded = ptrBool.Draw(t, "CertNeeded")
+		result.CertProvided = ptrBool.Draw(t, "CertProvided")
+		result.SecretStore = secretStore.Draw(t, "SecretStore")
+		return result
+	})
+
+	return cert_STATUSGenerator
+}
+
+func Test_ContainerImageProperties_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
+	t.Parallel()
+
+	if testing.Short() {
+		return
+	}
+
+	rapid.Check(t, RunJSONSerializationTestForContainerImageProperties_STATUS)
+}
+
+// RunJSONSerializationTestForContainerImageProperties_STATUS runs a test to see if a specific instance of ContainerImageProperties_STATUS round trips to JSON and back losslessly
+func RunJSONSerializationTestForContainerImageProperties_STATUS(t *rapid.T) {
+	subject := ContainerImageProperties_STATUSGenerator().Draw(t, "subject")
+	// Serialize to JSON
+	bin, err := json.Marshal(subject)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	// Deserialize back into memory
+	var actual ContainerImageProperties_STATUS
+	err = json.Unmarshal(bin, &actual)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	// Check for outcome
+	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+	if !match {
+		actualFmt := pretty.Sprint(actual)
+		subjectFmt := pretty.Sprint(subject)
+		result := diff.Diff(subjectFmt, actualFmt)
+		t.Error(result)
+	}
+}
+
+// Generator of ContainerImageProperties_STATUS instances for property testing - lazily instantiated by
+// ContainerImageProperties_STATUSGenerator()
+var containerImageProperties_STATUSGenerator *rapid.Generator[ContainerImageProperties_STATUS]
+
+// ContainerImageProperties_STATUSGenerator returns a generator of ContainerImageProperties_STATUS instances for property testing.
+func ContainerImageProperties_STATUSGenerator() *rapid.Generator[ContainerImageProperties_STATUS] {
+	if containerImageProperties_STATUSGenerator != nil {
+		return containerImageProperties_STATUSGenerator
+	}
+
+	ptrString := rapid.Ptr(rapid.String(), true)
+	registryProperties := rapid.Ptr(ACRProperties_STATUSGenerator(), true)
+
+	containerImageProperties_STATUSGenerator = rapid.Custom(func(t *rapid.T) ContainerImageProperties_STATUS {
+		var result ContainerImageProperties_STATUS
+		result.Dockerfile = ptrString.Draw(t, "Dockerfile")
+		result.Id = ptrString.Draw(t, "Id")
+		result.ImageName = ptrString.Draw(t, "ImageName")
+		result.ImageTag = ptrString.Draw(t, "ImageTag")
+		result.RegistryProperties = registryProperties.Draw(t, "RegistryProperties")
+		result.RunId = ptrString.Draw(t, "RunId")
+		result.RunStatus = ptrString.Draw(t, "RunStatus")
+		return result
+	})
+
+	return containerImageProperties_STATUSGenerator
+}
+
+func Test_DeployedResourcesProperties_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
+	t.Parallel()
+
+	if testing.Short() {
+		return
+	}
+
+	rapid.Check(t, RunJSONSerializationTestForDeployedResourcesProperties_STATUS)
+}
+
+// RunJSONSerializationTestForDeployedResourcesProperties_STATUS runs a test to see if a specific instance of DeployedResourcesProperties_STATUS round trips to JSON and back losslessly
+func RunJSONSerializationTestForDeployedResourcesProperties_STATUS(t *rapid.T) {
+	subject := DeployedResourcesProperties_STATUSGenerator().Draw(t, "subject")
+	// Serialize to JSON
+	bin, err := json.Marshal(subject)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	// Deserialize back into memory
+	var actual DeployedResourcesProperties_STATUS
+	err = json.Unmarshal(bin, &actual)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	// Check for outcome
+	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+	if !match {
+		actualFmt := pretty.Sprint(actual)
+		subjectFmt := pretty.Sprint(subject)
+		result := diff.Diff(subjectFmt, actualFmt)
+		t.Error(result)
+	}
+}
+
+// Generator of DeployedResourcesProperties_STATUS instances for property testing - lazily instantiated by
+// DeployedResourcesProperties_STATUSGenerator()
+var deployedResourcesProperties_STATUSGenerator *rapid.Generator[DeployedResourcesProperties_STATUS]
+
+// DeployedResourcesProperties_STATUSGenerator returns a generator of DeployedResourcesProperties_STATUS instances for property testing.
+func DeployedResourcesProperties_STATUSGenerator() *rapid.Generator[DeployedResourcesProperties_STATUS] {
+	if deployedResourcesProperties_STATUSGenerator != nil {
+		return deployedResourcesProperties_STATUSGenerator
+	}
+
+	ptrString := rapid.Ptr(rapid.String(), true)
+	ptrBool := rapid.Ptr(rapid.Bool(), true)
+
+	deployedResourcesProperties_STATUSGenerator = rapid.Custom(func(t *rapid.T) DeployedResourcesProperties_STATUS {
+		var result DeployedResourcesProperties_STATUS
+		result.Context = ptrString.Draw(t, "Context")
+		result.DeployedResourceId = ptrString.Draw(t, "DeployedResourceId")
+		result.DeploymentTimestamp = ptrString.Draw(t, "DeploymentTimestamp")
+		result.DisplayName = ptrString.Draw(t, "DisplayName")
+		result.Id = ptrString.Draw(t, "Id")
+		result.IsCleanUpDone = ptrBool.Draw(t, "IsCleanUpDone")
+		result.IsTestMigration = ptrBool.Draw(t, "IsTestMigration")
+		result.Status = ptrString.Draw(t, "Status")
+		result.Type = ptrString.Draw(t, "Type")
+		return result
+	})
+
+	return deployedResourcesProperties_STATUSGenerator
+}
+
+func Test_GmsaAuthenticationProperties_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
+	t.Parallel()
+
+	if testing.Short() {
+		return
+	}
+
+	rapid.Check(t, RunJSONSerializationTestForGmsaAuthenticationProperties_STATUS)
+}
+
+// RunJSONSerializationTestForGmsaAuthenticationProperties_STATUS runs a test to see if a specific instance of GmsaAuthenticationProperties_STATUS round trips to JSON and back losslessly
+func RunJSONSerializationTestForGmsaAuthenticationProperties_STATUS(t *rapid.T) {
+	subject := GmsaAuthenticationProperties_STATUSGenerator().Draw(t, "subject")
+	// Serialize to JSON
+	bin, err := json.Marshal(subject)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	// Deserialize back into memory
+	var actual GmsaAuthenticationProperties_STATUS
+	err = json.Unmarshal(bin, &actual)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	// Check for outcome
+	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+	if !match {
+		actualFmt := pretty.Sprint(actual)
+		subjectFmt := pretty.Sprint(subject)
+		result := diff.Diff(subjectFmt, actualFmt)
+		t.Error(result)
+	}
+}
+
+// Generator of GmsaAuthenticationProperties_STATUS instances for property testing - lazily instantiated by
+// GmsaAuthenticationProperties_STATUSGenerator()
+var gmsaAuthenticationProperties_STATUSGenerator *rapid.Generator[GmsaAuthenticationProperties_STATUS]
+
+// GmsaAuthenticationProperties_STATUSGenerator returns a generator of GmsaAuthenticationProperties_STATUS instances for property testing.
+func GmsaAuthenticationProperties_STATUSGenerator() *rapid.Generator[GmsaAuthenticationProperties_STATUS] {
+	if gmsaAuthenticationProperties_STATUSGenerator != nil {
+		return gmsaAuthenticationProperties_STATUSGenerator
+	}
+
+	ptrString := rapid.Ptr(rapid.String(), true)
+	akvProperties := rapid.Ptr(KeyVaultSecretStoreProperties_STATUSGenerator(), true)
+	configurationState := rapid.Ptr(rapid.SampledFrom([]GmsaAuthenticationProperties_ConfigurationState_STATUS{GmsaAuthenticationProperties_ConfigurationState_STATUS_Completed, GmsaAuthenticationProperties_ConfigurationState_STATUS_Failed, GmsaAuthenticationProperties_ConfigurationState_STATUS_InProgress, GmsaAuthenticationProperties_ConfigurationState_STATUS_NotApplicable, GmsaAuthenticationProperties_ConfigurationState_STATUS_Pending}), true)
+
+	gmsaAuthenticationProperties_STATUSGenerator = rapid.Custom(func(t *rapid.T) GmsaAuthenticationProperties_STATUS {
+		var result GmsaAuthenticationProperties_STATUS
+		result.AdDomainControllerDns = ptrString.Draw(t, "AdDomainControllerDns")
+		result.AdDomainFqdn = ptrString.Draw(t, "AdDomainFqdn")
+		result.AkvProperties = akvProperties.Draw(t, "AkvProperties")
+		result.ConfigurationState = configurationState.Draw(t, "ConfigurationState")
+		result.DomainAdminUsername = ptrString.Draw(t, "DomainAdminUsername")
+		result.DomainControllerAddress = ptrString.Draw(t, "DomainControllerAddress")
+		result.GmsaAccountName = ptrString.Draw(t, "GmsaAccountName")
+		result.GmsaCredSpecName = ptrString.Draw(t, "GmsaCredSpecName")
+		result.GmsaSecretName = ptrString.Draw(t, "GmsaSecretName")
+		result.GmsaUsername = ptrString.Draw(t, "GmsaUsername")
+		return result
+	})
+
+	return gmsaAuthenticationProperties_STATUSGenerator
+}
+
+func Test_IISAKSWorkloadDeploymentModelCustomProperties_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
+	t.Parallel()
+
+	if testing.Short() {
+		return
+	}
+
+	rapid.Check(t, RunJSONSerializationTestForIISAKSWorkloadDeploymentModelCustomProperties_STATUS)
+}
+
+// RunJSONSerializationTestForIISAKSWorkloadDeploymentModelCustomProperties_STATUS runs a test to see if a specific instance of IISAKSWorkloadDeploymentModelCustomProperties_STATUS round trips to JSON and back losslessly
+func RunJSONSerializationTestForIISAKSWorkloadDeploymentModelCustomProperties_STATUS(t *rapid.T) {
+	subject := IISAKSWorkloadDeploymentModelCustomProperties_STATUSGenerator().Draw(t, "subject")
+	// Serialize to JSON
+	bin, err := json.Marshal(subject)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	// Deserialize back into memory
+	var actual IISAKSWorkloadDeploymentModelCustomProperties_STATUS
+	err = json.Unmarshal(bin, &actual)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	// Check for outcome
+	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+	if !match {
+		actualFmt := pretty.Sprint(actual)
+		subjectFmt := pretty.Sprint(subject)
+		result := diff.Diff(subjectFmt, actualFmt)
+		t.Error(result)
+	}
+}
+
+// Generator of IISAKSWorkloadDeploymentModelCustomProperties_STATUS instances for property testing - lazily
+// instantiated by IISAKSWorkloadDeploymentModelCustomProperties_STATUSGenerator()
+var iisaksWorkloadDeploymentModelCustomProperties_STATUSGenerator *rapid.Generator[IISAKSWorkloadDeploymentModelCustomProperties_STATUS]
+
+// IISAKSWorkloadDeploymentModelCustomProperties_STATUSGenerator returns a generator of IISAKSWorkloadDeploymentModelCustomProperties_STATUS instances for property testing.
+func IISAKSWorkloadDeploymentModelCustomProperties_STATUSGenerator() *rapid.Generator[IISAKSWorkloadDeploymentModelCustomProperties_STATUS] {
+	if iisaksWorkloadDeploymentModelCustomProperties_STATUSGenerator != nil {
+		return iisaksWorkloadDeploymentModelCustomProperties_STATUSGenerator
+	}
+
+	iisAksWorkloadDeploymentProperties := rapid.Ptr(IISAKSWorkloadDeployment_STATUSGenerator(), true)
+	instanceType := rapid.SampledFrom([]IISAKSWorkloadDeploymentModelCustomProperties_InstanceType_STATUS{IISAKSWorkloadDeploymentModelCustomProperties_InstanceType_STATUS_IISAKSWorkloadDeployment})
+
+	iisaksWorkloadDeploymentModelCustomProperties_STATUSGenerator = rapid.Custom(func(t *rapid.T) IISAKSWorkloadDeploymentModelCustomProperties_STATUS {
+		var result IISAKSWorkloadDeploymentModelCustomProperties_STATUS
+		result.IisAksWorkloadDeploymentProperties = iisAksWorkloadDeploymentProperties.Draw(t, "IisAksWorkloadDeploymentProperties")
+		result.InstanceType = instanceType.Draw(t, "InstanceType")
+		return result
+	})
+
+	return iisaksWorkloadDeploymentModelCustomProperties_STATUSGenerator
+}
+
+func Test_IISAKSWorkloadDeployment_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
+	t.Parallel()
+
+	if testing.Short() {
+		return
+	}
+
+	rapid.Check(t, RunJSONSerializationTestForIISAKSWorkloadDeployment_STATUS)
+}
+
+// RunJSONSerializationTestForIISAKSWorkloadDeployment_STATUS runs a test to see if a specific instance of IISAKSWorkloadDeployment_STATUS round trips to JSON and back losslessly
+func RunJSONSerializationTestForIISAKSWorkloadDeployment_STATUS(t *rapid.T) {
+	subject := IISAKSWorkloadDeployment_STATUSGenerator().Draw(t, "subject")
+	// Serialize to JSON
+	bin, err := json.Marshal(subject)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	// Deserialize back into memory
+	var actual IISAKSWorkloadDeployment_STATUS
+	err = json.Unmarshal(bin, &actual)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	// Check for outcome
+	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+	if !match {
+		actualFmt := pretty.Sprint(actual)
+		subjectFmt := pretty.Sprint(subject)
+		result := diff.Diff(subjectFmt, actualFmt)
+		t.Error(result)
+	}
+}
+
+// Generator of IISAKSWorkloadDeployment_STATUS instances for property testing - lazily instantiated by
+// IISAKSWorkloadDeployment_STATUSGenerator()
+var iisaksWorkloadDeployment_STATUSGenerator *rapid.Generator[IISAKSWorkloadDeployment_STATUS]
+
+// IISAKSWorkloadDeployment_STATUSGenerator returns a generator of IISAKSWorkloadDeployment_STATUS instances for property testing.
+func IISAKSWorkloadDeployment_STATUSGenerator() *rapid.Generator[IISAKSWorkloadDeployment_STATUS] {
+	if iisaksWorkloadDeployment_STATUSGenerator != nil {
+		return iisaksWorkloadDeployment_STATUSGenerator
+	}
+
+	ptrString := rapid.Ptr(rapid.String(), true)
+	ptrResourceRequirementsSTATUS := rapid.Ptr(ResourceRequirements_STATUSGenerator(), true)
+	authenticationProperties := rapid.Ptr(GmsaAuthenticationProperties_STATUSGenerator(), true)
+	automationArtifactProperties := rapid.Ptr(AutomationArtifact_STATUSGenerator(), true)
+	bindings := rapid.SliceOf(Binding_STATUSGenerator())
+	buildContainerImages := rapid.SliceOf(ContainerImageProperties_STATUSGenerator())
+	clusterProperties := rapid.Ptr(AKSDeploymentProperties_STATUSGenerator(), true)
+	configurations := rapid.SliceOf(WebApplicationConfiguration_STATUSGenerator())
+	containerImageProperties := rapid.Ptr(ContainerImageProperties_STATUSGenerator(), true)
+	deploymentHistory := rapid.SliceOf(DeployedResourcesProperties_STATUSGenerator())
+	deploymentSpec := rapid.Ptr(AKSDeploymentSpecification_STATUSGenerator(), true)
+	directories := rapid.SliceOf(WebApplicationDirectory_STATUSGenerator())
+	monitoringProperties := rapid.Ptr(AppInsightMonitoringProperties_STATUSGenerator(), true)
+
+	iisaksWorkloadDeployment_STATUSGenerator = rapid.Custom(func(t *rapid.T) IISAKSWorkloadDeployment_STATUS {
+		var result IISAKSWorkloadDeployment_STATUS
+		result.AuthenticationProperties = authenticationProperties.Draw(t, "AuthenticationProperties")
+		result.AutomationArtifactProperties = automationArtifactProperties.Draw(t, "AutomationArtifactProperties")
+		result.Bindings = bindings.Draw(t, "Bindings")
+		result.BuildContainerImages = buildContainerImages.Draw(t, "BuildContainerImages")
+		result.ClusterProperties = clusterProperties.Draw(t, "ClusterProperties")
+		result.Configurations = configurations.Draw(t, "Configurations")
+		result.ContainerImageProperties = containerImageProperties.Draw(t, "ContainerImageProperties")
+		result.DeploymentHistory = deploymentHistory.Draw(t, "DeploymentHistory")
+		result.DeploymentNamePrefix = ptrString.Draw(t, "DeploymentNamePrefix")
+		result.DeploymentSpec = deploymentSpec.Draw(t, "DeploymentSpec")
+		result.Directories = directories.Draw(t, "Directories")
+		result.Limits = ptrResourceRequirementsSTATUS.Draw(t, "Limits")
+		result.MonitoringProperties = monitoringProperties.Draw(t, "MonitoringProperties")
+		result.Requests = ptrResourceRequirementsSTATUS.Draw(t, "Requests")
+		result.TargetPlatformIdentity = ptrString.Draw(t, "TargetPlatformIdentity")
+		return result
+	})
+
+	return iisaksWorkloadDeployment_STATUSGenerator
+}
+
+func Test_KeyVaultSecretStoreProperties_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
+	t.Parallel()
+
+	if testing.Short() {
+		return
+	}
+
+	rapid.Check(t, RunJSONSerializationTestForKeyVaultSecretStoreProperties_STATUS)
+}
+
+// RunJSONSerializationTestForKeyVaultSecretStoreProperties_STATUS runs a test to see if a specific instance of KeyVaultSecretStoreProperties_STATUS round trips to JSON and back losslessly
+func RunJSONSerializationTestForKeyVaultSecretStoreProperties_STATUS(t *rapid.T) {
+	subject := KeyVaultSecretStoreProperties_STATUSGenerator().Draw(t, "subject")
+	// Serialize to JSON
+	bin, err := json.Marshal(subject)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	// Deserialize back into memory
+	var actual KeyVaultSecretStoreProperties_STATUS
+	err = json.Unmarshal(bin, &actual)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	// Check for outcome
+	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+	if !match {
+		actualFmt := pretty.Sprint(actual)
+		subjectFmt := pretty.Sprint(subject)
+		result := diff.Diff(subjectFmt, actualFmt)
+		t.Error(result)
+	}
+}
+
+// Generator of KeyVaultSecretStoreProperties_STATUS instances for property testing - lazily instantiated by
+// KeyVaultSecretStoreProperties_STATUSGenerator()
+var keyVaultSecretStoreProperties_STATUSGenerator *rapid.Generator[KeyVaultSecretStoreProperties_STATUS]
+
+// KeyVaultSecretStoreProperties_STATUSGenerator returns a generator of KeyVaultSecretStoreProperties_STATUS instances for property testing.
+func KeyVaultSecretStoreProperties_STATUSGenerator() *rapid.Generator[KeyVaultSecretStoreProperties_STATUS] {
+	if keyVaultSecretStoreProperties_STATUSGenerator != nil {
+		return keyVaultSecretStoreProperties_STATUSGenerator
+	}
+
+	ptrString := rapid.Ptr(rapid.String(), true)
+	managedIdentityProperties := rapid.Ptr(ManagedIdentityProperties_STATUSGenerator(), true)
+
+	keyVaultSecretStoreProperties_STATUSGenerator = rapid.Custom(func(t *rapid.T) KeyVaultSecretStoreProperties_STATUS {
+		var result KeyVaultSecretStoreProperties_STATUS
+		result.InputType = ptrString.Draw(t, "InputType")
+		result.KeyvaultName = ptrString.Draw(t, "KeyvaultName")
+		result.ManagedIdentityProperties = managedIdentityProperties.Draw(t, "ManagedIdentityProperties")
+		result.ResourceGroup = ptrString.Draw(t, "ResourceGroup")
+		result.SecretStoreId = ptrString.Draw(t, "SecretStoreId")
+		result.SubscriptionId = ptrString.Draw(t, "SubscriptionId")
+		result.TenantId = ptrString.Draw(t, "TenantId")
+		return result
+	})
+
+	return keyVaultSecretStoreProperties_STATUSGenerator
+}
+
+func Test_ManagedIdentityProperties_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
+	t.Parallel()
+
+	if testing.Short() {
+		return
+	}
+
+	rapid.Check(t, RunJSONSerializationTestForManagedIdentityProperties_STATUS)
+}
+
+// RunJSONSerializationTestForManagedIdentityProperties_STATUS runs a test to see if a specific instance of ManagedIdentityProperties_STATUS round trips to JSON and back losslessly
+func RunJSONSerializationTestForManagedIdentityProperties_STATUS(t *rapid.T) {
+	subject := ManagedIdentityProperties_STATUSGenerator().Draw(t, "subject")
+	// Serialize to JSON
+	bin, err := json.Marshal(subject)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	// Deserialize back into memory
+	var actual ManagedIdentityProperties_STATUS
+	err = json.Unmarshal(bin, &actual)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	// Check for outcome
+	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+	if !match {
+		actualFmt := pretty.Sprint(actual)
+		subjectFmt := pretty.Sprint(subject)
+		result := diff.Diff(subjectFmt, actualFmt)
+		t.Error(result)
+	}
+}
+
+// Generator of ManagedIdentityProperties_STATUS instances for property testing - lazily instantiated by
+// ManagedIdentityProperties_STATUSGenerator()
+var managedIdentityProperties_STATUSGenerator *rapid.Generator[ManagedIdentityProperties_STATUS]
+
+// ManagedIdentityProperties_STATUSGenerator returns a generator of ManagedIdentityProperties_STATUS instances for property testing.
+func ManagedIdentityProperties_STATUSGenerator() *rapid.Generator[ManagedIdentityProperties_STATUS] {
+	if managedIdentityProperties_STATUSGenerator != nil {
+		return managedIdentityProperties_STATUSGenerator
+	}
+
+	ptrString := rapid.Ptr(rapid.String(), true)
+
+	managedIdentityProperties_STATUSGenerator = rapid.Custom(func(t *rapid.T) ManagedIdentityProperties_STATUS {
+		var result ManagedIdentityProperties_STATUS
+		result.ClientId = ptrString.Draw(t, "ClientId")
+		result.ManagedIdentityName = ptrString.Draw(t, "ManagedIdentityName")
+		result.PrincipalId = ptrString.Draw(t, "PrincipalId")
+		result.ResourceGroup = ptrString.Draw(t, "ResourceGroup")
+		result.SubscriptionId = ptrString.Draw(t, "SubscriptionId")
+		result.TenantId = ptrString.Draw(t, "TenantId")
+		return result
+	})
+
+	return managedIdentityProperties_STATUSGenerator
+}
+
 func Test_ModernizeProjectsWorkloadDeployment_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
 	t.Parallel()
 
@@ -80,6 +1177,438 @@ func ModernizeProjectsWorkloadDeployment_STATUSGenerator() *rapid.Generator[Mode
 	return modernizeProjectsWorkloadDeployment_STATUSGenerator
 }
 
+func Test_PortMapping_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
+	t.Parallel()
+
+	if testing.Short() {
+		return
+	}
+
+	rapid.Check(t, RunJSONSerializationTestForPortMapping_STATUS)
+}
+
+// RunJSONSerializationTestForPortMapping_STATUS runs a test to see if a specific instance of PortMapping_STATUS round trips to JSON and back losslessly
+func RunJSONSerializationTestForPortMapping_STATUS(t *rapid.T) {
+	subject := PortMapping_STATUSGenerator().Draw(t, "subject")
+	// Serialize to JSON
+	bin, err := json.Marshal(subject)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	// Deserialize back into memory
+	var actual PortMapping_STATUS
+	err = json.Unmarshal(bin, &actual)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	// Check for outcome
+	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+	if !match {
+		actualFmt := pretty.Sprint(actual)
+		subjectFmt := pretty.Sprint(subject)
+		result := diff.Diff(subjectFmt, actualFmt)
+		t.Error(result)
+	}
+}
+
+// Generator of PortMapping_STATUS instances for property testing - lazily instantiated by PortMapping_STATUSGenerator()
+var portMapping_STATUSGenerator *rapid.Generator[PortMapping_STATUS]
+
+// PortMapping_STATUSGenerator returns a generator of PortMapping_STATUS instances for property testing.
+func PortMapping_STATUSGenerator() *rapid.Generator[PortMapping_STATUS] {
+	if portMapping_STATUSGenerator != nil {
+		return portMapping_STATUSGenerator
+	}
+
+	ptrInt := rapid.Ptr(rapid.Int(), true)
+
+	portMapping_STATUSGenerator = rapid.Custom(func(t *rapid.T) PortMapping_STATUS {
+		var result PortMapping_STATUS
+		result.ExternalPort = ptrInt.Draw(t, "ExternalPort")
+		result.InternalPort = ptrInt.Draw(t, "InternalPort")
+		return result
+	})
+
+	return portMapping_STATUSGenerator
+}
+
+func Test_ResourceRequirements_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
+	t.Parallel()
+
+	if testing.Short() {
+		return
+	}
+
+	rapid.Check(t, RunJSONSerializationTestForResourceRequirements_STATUS)
+}
+
+// RunJSONSerializationTestForResourceRequirements_STATUS runs a test to see if a specific instance of ResourceRequirements_STATUS round trips to JSON and back losslessly
+func RunJSONSerializationTestForResourceRequirements_STATUS(t *rapid.T) {
+	subject := ResourceRequirements_STATUSGenerator().Draw(t, "subject")
+	// Serialize to JSON
+	bin, err := json.Marshal(subject)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	// Deserialize back into memory
+	var actual ResourceRequirements_STATUS
+	err = json.Unmarshal(bin, &actual)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	// Check for outcome
+	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+	if !match {
+		actualFmt := pretty.Sprint(actual)
+		subjectFmt := pretty.Sprint(subject)
+		result := diff.Diff(subjectFmt, actualFmt)
+		t.Error(result)
+	}
+}
+
+// Generator of ResourceRequirements_STATUS instances for property testing - lazily instantiated by
+// ResourceRequirements_STATUSGenerator()
+var resourceRequirements_STATUSGenerator *rapid.Generator[ResourceRequirements_STATUS]
+
+// ResourceRequirements_STATUSGenerator returns a generator of ResourceRequirements_STATUS instances for property testing.
+func ResourceRequirements_STATUSGenerator() *rapid.Generator[ResourceRequirements_STATUS] {
+	if resourceRequirements_STATUSGenerator != nil {
+		return resourceRequirements_STATUSGenerator
+	}
+
+	ptrString := rapid.Ptr(rapid.String(), true)
+
+	resourceRequirements_STATUSGenerator = rapid.Custom(func(t *rapid.T) ResourceRequirements_STATUS {
+		var result ResourceRequirements_STATUS
+		result.Cpu = ptrString.Draw(t, "Cpu")
+		result.Memory = ptrString.Draw(t, "Memory")
+		return result
+	})
+
+	return resourceRequirements_STATUSGenerator
+}
+
+func Test_SecretStoreDetails_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
+	t.Parallel()
+
+	if testing.Short() {
+		return
+	}
+
+	rapid.Check(t, RunJSONSerializationTestForSecretStoreDetails_STATUS)
+}
+
+// RunJSONSerializationTestForSecretStoreDetails_STATUS runs a test to see if a specific instance of SecretStoreDetails_STATUS round trips to JSON and back losslessly
+func RunJSONSerializationTestForSecretStoreDetails_STATUS(t *rapid.T) {
+	subject := SecretStoreDetails_STATUSGenerator().Draw(t, "subject")
+	// Serialize to JSON
+	bin, err := json.Marshal(subject)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	// Deserialize back into memory
+	var actual SecretStoreDetails_STATUS
+	err = json.Unmarshal(bin, &actual)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	// Check for outcome
+	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+	if !match {
+		actualFmt := pretty.Sprint(actual)
+		subjectFmt := pretty.Sprint(subject)
+		result := diff.Diff(subjectFmt, actualFmt)
+		t.Error(result)
+	}
+}
+
+// Generator of SecretStoreDetails_STATUS instances for property testing - lazily instantiated by
+// SecretStoreDetails_STATUSGenerator()
+var secretStoreDetails_STATUSGenerator *rapid.Generator[SecretStoreDetails_STATUS]
+
+// SecretStoreDetails_STATUSGenerator returns a generator of SecretStoreDetails_STATUS instances for property testing.
+func SecretStoreDetails_STATUSGenerator() *rapid.Generator[SecretStoreDetails_STATUS] {
+	if secretStoreDetails_STATUSGenerator != nil {
+		return secretStoreDetails_STATUSGenerator
+	}
+
+	secretStore := rapid.Ptr(rapid.SampledFrom([]SecretStoreDetails_SecretStore_STATUS{SecretStoreDetails_SecretStore_STATUS_AppServiceAppSettings, SecretStoreDetails_SecretStore_STATUS_KeyVaultSecret, SecretStoreDetails_SecretStore_STATUS_KubeSecret, SecretStoreDetails_SecretStore_STATUS_None}), true)
+	secretStoreProperties := rapid.Ptr(SecretStoreProperties_STATUSGenerator(), true)
+
+	secretStoreDetails_STATUSGenerator = rapid.Custom(func(t *rapid.T) SecretStoreDetails_STATUS {
+		var result SecretStoreDetails_STATUS
+		result.SecretStore = secretStore.Draw(t, "SecretStore")
+		result.SecretStoreProperties = secretStoreProperties.Draw(t, "SecretStoreProperties")
+		return result
+	})
+
+	return secretStoreDetails_STATUSGenerator
+}
+
+func Test_SecretStoreProperties_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
+	t.Parallel()
+
+	if testing.Short() {
+		return
+	}
+
+	rapid.Check(t, RunJSONSerializationTestForSecretStoreProperties_STATUS)
+}
+
+// RunJSONSerializationTestForSecretStoreProperties_STATUS runs a test to see if a specific instance of SecretStoreProperties_STATUS round trips to JSON and back losslessly
+func RunJSONSerializationTestForSecretStoreProperties_STATUS(t *rapid.T) {
+	subject := SecretStoreProperties_STATUSGenerator().Draw(t, "subject")
+	// Serialize to JSON
+	bin, err := json.Marshal(subject)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	// Deserialize back into memory
+	var actual SecretStoreProperties_STATUS
+	err = json.Unmarshal(bin, &actual)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	// Check for outcome
+	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+	if !match {
+		actualFmt := pretty.Sprint(actual)
+		subjectFmt := pretty.Sprint(subject)
+		result := diff.Diff(subjectFmt, actualFmt)
+		t.Error(result)
+	}
+}
+
+// Generator of SecretStoreProperties_STATUS instances for property testing - lazily instantiated by
+// SecretStoreProperties_STATUSGenerator()
+var secretStoreProperties_STATUSGenerator *rapid.Generator[SecretStoreProperties_STATUS]
+
+// SecretStoreProperties_STATUSGenerator returns a generator of SecretStoreProperties_STATUS instances for property testing.
+func SecretStoreProperties_STATUSGenerator() *rapid.Generator[SecretStoreProperties_STATUS] {
+	if secretStoreProperties_STATUSGenerator != nil {
+		return secretStoreProperties_STATUSGenerator
+	}
+
+	ptrString := rapid.Ptr(rapid.String(), true)
+
+	secretStoreProperties_STATUSGenerator = rapid.Custom(func(t *rapid.T) SecretStoreProperties_STATUS {
+		var result SecretStoreProperties_STATUS
+		result.InputType = ptrString.Draw(t, "InputType")
+		result.SecretStoreId = ptrString.Draw(t, "SecretStoreId")
+		return result
+	})
+
+	return secretStoreProperties_STATUSGenerator
+}
+
+func Test_TargetStorageProfile_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
+	t.Parallel()
+
+	if testing.Short() {
+		return
+	}
+
+	rapid.Check(t, RunJSONSerializationTestForTargetStorageProfile_STATUS)
+}
+
+// RunJSONSerializationTestForTargetStorageProfile_STATUS runs a test to see if a specific instance of TargetStorageProfile_STATUS round trips to JSON and back losslessly
+func RunJSONSerializationTestForTargetStorageProfile_STATUS(t *rapid.T) {
+	subject := TargetStorageProfile_STATUSGenerator().Draw(t, "subject")
+	// Serialize to JSON
+	bin, err := json.Marshal(subject)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	// Deserialize back into memory
+	var actual TargetStorageProfile_STATUS
+	err = json.Unmarshal(bin, &actual)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	// Check for outcome
+	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+	if !match {
+		actualFmt := pretty.Sprint(actual)
+		subjectFmt := pretty.Sprint(subject)
+		result := diff.Diff(subjectFmt, actualFmt)
+		t.Error(result)
+	}
+}
+
+// Generator of TargetStorageProfile_STATUS instances for property testing - lazily instantiated by
+// TargetStorageProfile_STATUSGenerator()
+var targetStorageProfile_STATUSGenerator *rapid.Generator[TargetStorageProfile_STATUS]
+
+// TargetStorageProfile_STATUSGenerator returns a generator of TargetStorageProfile_STATUS instances for property testing.
+func TargetStorageProfile_STATUSGenerator() *rapid.Generator[TargetStorageProfile_STATUS] {
+	if targetStorageProfile_STATUSGenerator != nil {
+		return targetStorageProfile_STATUSGenerator
+	}
+
+	ptrString := rapid.Ptr(rapid.String(), true)
+	azureFileShareProfile := rapid.Ptr(AzureFileShareHydrationProfile_STATUSGenerator(), true)
+	hydrationStorageProviderType := rapid.Ptr(rapid.SampledFrom([]TargetStorageProfile_HydrationStorageProviderType_STATUS{TargetStorageProfile_HydrationStorageProviderType_STATUS_AzureFileShare}), true)
+	storageAccessType := rapid.Ptr(rapid.SampledFrom([]TargetStorageProfile_StorageAccessType_STATUS{TargetStorageProfile_StorageAccessType_STATUS_Exclusive, TargetStorageProfile_StorageAccessType_STATUS_Shared}), true)
+	storageProjectionType := rapid.Ptr(rapid.SampledFrom([]TargetStorageProfile_StorageProjectionType_STATUS{TargetStorageProfile_StorageProjectionType_STATUS_ContainerFileSystem, TargetStorageProfile_StorageProjectionType_STATUS_PersistentVolume}), true)
+
+	targetStorageProfile_STATUSGenerator = rapid.Custom(func(t *rapid.T) TargetStorageProfile_STATUS {
+		var result TargetStorageProfile_STATUS
+		result.AzureFileShareProfile = azureFileShareProfile.Draw(t, "AzureFileShareProfile")
+		result.HydrationStorageProviderType = hydrationStorageProviderType.Draw(t, "HydrationStorageProviderType")
+		result.PersistentVolumeId = ptrString.Draw(t, "PersistentVolumeId")
+		result.StorageAccessType = storageAccessType.Draw(t, "StorageAccessType")
+		result.StorageProjectionType = storageProjectionType.Draw(t, "StorageProjectionType")
+		result.TargetName = ptrString.Draw(t, "TargetName")
+		result.TargetSize = ptrString.Draw(t, "TargetSize")
+		return result
+	})
+
+	return targetStorageProfile_STATUSGenerator
+}
+
+func Test_WebApplicationConfiguration_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
+	t.Parallel()
+
+	if testing.Short() {
+		return
+	}
+
+	rapid.Check(t, RunJSONSerializationTestForWebApplicationConfiguration_STATUS)
+}
+
+// RunJSONSerializationTestForWebApplicationConfiguration_STATUS runs a test to see if a specific instance of WebApplicationConfiguration_STATUS round trips to JSON and back losslessly
+func RunJSONSerializationTestForWebApplicationConfiguration_STATUS(t *rapid.T) {
+	subject := WebApplicationConfiguration_STATUSGenerator().Draw(t, "subject")
+	// Serialize to JSON
+	bin, err := json.Marshal(subject)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	// Deserialize back into memory
+	var actual WebApplicationConfiguration_STATUS
+	err = json.Unmarshal(bin, &actual)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	// Check for outcome
+	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+	if !match {
+		actualFmt := pretty.Sprint(actual)
+		subjectFmt := pretty.Sprint(subject)
+		result := diff.Diff(subjectFmt, actualFmt)
+		t.Error(result)
+	}
+}
+
+// Generator of WebApplicationConfiguration_STATUS instances for property testing - lazily instantiated by
+// WebApplicationConfiguration_STATUSGenerator()
+var webApplicationConfiguration_STATUSGenerator *rapid.Generator[WebApplicationConfiguration_STATUS]
+
+// WebApplicationConfiguration_STATUSGenerator returns a generator of WebApplicationConfiguration_STATUS instances for property testing.
+func WebApplicationConfiguration_STATUSGenerator() *rapid.Generator[WebApplicationConfiguration_STATUS] {
+	if webApplicationConfiguration_STATUSGenerator != nil {
+		return webApplicationConfiguration_STATUSGenerator
+	}
+
+	ptrString := rapid.Ptr(rapid.String(), true)
+	isDeploymentTimeEditable := rapid.Ptr(rapid.Bool(), true)
+	secretStoreDetails := rapid.Ptr(SecretStoreDetails_STATUSGenerator(), true)
+	typeVar := rapid.Ptr(rapid.SampledFrom([]WebApplicationConfiguration_Type_STATUS{WebApplicationConfiguration_Type_STATUS_ApacheTomcatContextResource, WebApplicationConfiguration_Type_STATUS_IISAuthentication, WebApplicationConfiguration_Type_STATUS_IISConnectionString}), true)
+
+	webApplicationConfiguration_STATUSGenerator = rapid.Custom(func(t *rapid.T) WebApplicationConfiguration_STATUS {
+		var result WebApplicationConfiguration_STATUS
+		result.FilePath = ptrString.Draw(t, "FilePath")
+		result.Id = ptrString.Draw(t, "Id")
+		result.Identifier = ptrString.Draw(t, "Identifier")
+		result.IsDeploymentTimeEditable = isDeploymentTimeEditable.Draw(t, "IsDeploymentTimeEditable")
+		result.LocalFilePath = ptrString.Draw(t, "LocalFilePath")
+		result.Name = ptrString.Draw(t, "Name")
+		result.SecretStoreDetails = secretStoreDetails.Draw(t, "SecretStoreDetails")
+		result.Section = ptrString.Draw(t, "Section")
+		result.TargetFilePath = ptrString.Draw(t, "TargetFilePath")
+		result.Type = typeVar.Draw(t, "Type")
+		return result
+	})
+
+	return webApplicationConfiguration_STATUSGenerator
+}
+
+func Test_WebApplicationDirectory_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
+	t.Parallel()
+
+	if testing.Short() {
+		return
+	}
+
+	rapid.Check(t, RunJSONSerializationTestForWebApplicationDirectory_STATUS)
+}
+
+// RunJSONSerializationTestForWebApplicationDirectory_STATUS runs a test to see if a specific instance of WebApplicationDirectory_STATUS round trips to JSON and back losslessly
+func RunJSONSerializationTestForWebApplicationDirectory_STATUS(t *rapid.T) {
+	subject := WebApplicationDirectory_STATUSGenerator().Draw(t, "subject")
+	// Serialize to JSON
+	bin, err := json.Marshal(subject)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	// Deserialize back into memory
+	var actual WebApplicationDirectory_STATUS
+	err = json.Unmarshal(bin, &actual)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	// Check for outcome
+	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+	if !match {
+		actualFmt := pretty.Sprint(actual)
+		subjectFmt := pretty.Sprint(subject)
+		result := diff.Diff(subjectFmt, actualFmt)
+		t.Error(result)
+	}
+}
+
+// Generator of WebApplicationDirectory_STATUS instances for property testing - lazily instantiated by
+// WebApplicationDirectory_STATUSGenerator()
+var webApplicationDirectory_STATUSGenerator *rapid.Generator[WebApplicationDirectory_STATUS]
+
+// WebApplicationDirectory_STATUSGenerator returns a generator of WebApplicationDirectory_STATUS instances for property testing.
+func WebApplicationDirectory_STATUSGenerator() *rapid.Generator[WebApplicationDirectory_STATUS] {
+	if webApplicationDirectory_STATUSGenerator != nil {
+		return webApplicationDirectory_STATUSGenerator
+	}
+
+	ptrString := rapid.Ptr(rapid.String(), true)
+	isEditable := rapid.Ptr(rapid.Bool(), true)
+	sourcePaths := rapid.SliceOf(rapid.String())
+	storageProfile := rapid.Ptr(TargetStorageProfile_STATUSGenerator(), true)
+
+	webApplicationDirectory_STATUSGenerator = rapid.Custom(func(t *rapid.T) WebApplicationDirectory_STATUS {
+		var result WebApplicationDirectory_STATUS
+		result.Id = ptrString.Draw(t, "Id")
+		result.IsEditable = isEditable.Draw(t, "IsEditable")
+		result.SourcePaths = sourcePaths.Draw(t, "SourcePaths")
+		result.SourceSize = ptrString.Draw(t, "SourceSize")
+		result.StorageProfile = storageProfile.Draw(t, "StorageProfile")
+		return result
+	})
+
+	return webApplicationDirectory_STATUSGenerator
+}
+
 func Test_WorkloadDeploymentModelCustomProperties_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
 	t.Parallel()
 
@@ -126,13 +1655,25 @@ func WorkloadDeploymentModelCustomProperties_STATUSGenerator() *rapid.Generator[
 		return workloadDeploymentModelCustomProperties_STATUSGenerator
 	}
 
-	instanceType := rapid.Ptr(rapid.SampledFrom([]WorkloadDeploymentModelCustomProperties_InstanceType_STATUS{WorkloadDeploymentModelCustomProperties_InstanceType_STATUS_ApacheTomcatAKSWorkloadDeployment, WorkloadDeploymentModelCustomProperties_InstanceType_STATUS_IISAKSWorkloadDeployment}), true)
-
-	workloadDeploymentModelCustomProperties_STATUSGenerator = rapid.Custom(func(t *rapid.T) WorkloadDeploymentModelCustomProperties_STATUS {
+	// handle OneOf by choosing only one field to instantiate
+	var gens []*rapid.Generator[WorkloadDeploymentModelCustomProperties_STATUS]
+	gens = append(gens, rapid.Custom(func(t *rapid.T) WorkloadDeploymentModelCustomProperties_STATUS {
 		var result WorkloadDeploymentModelCustomProperties_STATUS
-		result.InstanceType = instanceType.Draw(t, "InstanceType")
+		result.ApacheTomcat = rapid.Map(ApacheTomcatAKSWorkloadDeploymentModelCustomProperties_STATUSGenerator(), func(it ApacheTomcatAKSWorkloadDeploymentModelCustomProperties_STATUS) *ApacheTomcatAKSWorkloadDeploymentModelCustomProperties_STATUS {
+			return &it
+		}). // generate one case for OneOf type
+			Draw(t, "ApacheTomcat")
 		return result
-	})
+	}))
+	gens = append(gens, rapid.Custom(func(t *rapid.T) WorkloadDeploymentModelCustomProperties_STATUS {
+		var result WorkloadDeploymentModelCustomProperties_STATUS
+		result.IIS = rapid.Map(IISAKSWorkloadDeploymentModelCustomProperties_STATUSGenerator(), func(it IISAKSWorkloadDeploymentModelCustomProperties_STATUS) *IISAKSWorkloadDeploymentModelCustomProperties_STATUS {
+			return &it
+		}). // generate one case for OneOf type
+			Draw(t, "IIS")
+		return result
+	}))
+	workloadDeploymentModelCustomProperties_STATUSGenerator = rapid.OneOf(gens...)
 
 	return workloadDeploymentModelCustomProperties_STATUSGenerator
 }

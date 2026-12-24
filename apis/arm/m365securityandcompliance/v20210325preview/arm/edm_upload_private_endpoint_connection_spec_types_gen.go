@@ -34,28 +34,6 @@ type PrivateEndpointConnectionProperties struct {
 	// PrivateLinkServiceConnectionState: A collection of information about the state of the connection between service
 	// consumer and provider.
 	PrivateLinkServiceConnectionState *PrivateLinkServiceConnectionState `json:"privateLinkServiceConnectionState,omitempty"`
-
-	// ProvisioningState: The provisioning state of the private endpoint connection resource.
-	ProvisioningState *PrivateEndpointConnectionProvisioningState `json:"provisioningState,omitempty"`
-}
-
-// The current provisioning state.
-// +kubebuilder:validation:Enum={"Creating","Deleting","Failed","Succeeded"}
-type PrivateEndpointConnectionProvisioningState string
-
-const (
-	PrivateEndpointConnectionProvisioningState_Creating  = PrivateEndpointConnectionProvisioningState("Creating")
-	PrivateEndpointConnectionProvisioningState_Deleting  = PrivateEndpointConnectionProvisioningState("Deleting")
-	PrivateEndpointConnectionProvisioningState_Failed    = PrivateEndpointConnectionProvisioningState("Failed")
-	PrivateEndpointConnectionProvisioningState_Succeeded = PrivateEndpointConnectionProvisioningState("Succeeded")
-)
-
-// Mapping from string to PrivateEndpointConnectionProvisioningState
-var privateEndpointConnectionProvisioningState_Values = map[string]PrivateEndpointConnectionProvisioningState{
-	"creating":  PrivateEndpointConnectionProvisioningState_Creating,
-	"deleting":  PrivateEndpointConnectionProvisioningState_Deleting,
-	"failed":    PrivateEndpointConnectionProvisioningState_Failed,
-	"succeeded": PrivateEndpointConnectionProvisioningState_Succeeded,
 }
 
 // A collection of information about the state of the connection between service consumer and provider.

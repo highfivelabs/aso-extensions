@@ -331,19 +331,18 @@ type PreBuildStep_STATUS struct {
 // Storage version of v20250202preview.HttpGet
 // Model representing a http get request.
 type HttpGet struct {
-	FileName    *string                `json:"fileName,omitempty"`
-	Headers     []string               `json:"headers,omitempty"`
-	PropertyBag genruntime.PropertyBag `json:"$propertyBag,omitempty"`
-	Url         *string                `json:"url,omitempty"`
+	FileName      *string                     `json:"fileName,omitempty"`
+	Headers       []string                    `json:"headers,omitempty"`
+	PropertyBag   genruntime.PropertyBag      `json:"$propertyBag,omitempty"`
+	Url           *string                     `json:"url,omitempty" optionalSecretPair:"Url"`
+	UrlFromSecret *genruntime.SecretReference `json:"urlFromSecret,omitempty" optionalSecretPair:"Url"`
 }
 
 // Storage version of v20250202preview.HttpGet_STATUS
 // Model representing a http get request.
 type HttpGet_STATUS struct {
 	FileName    *string                `json:"fileName,omitempty"`
-	Headers     []string               `json:"headers,omitempty"`
 	PropertyBag genruntime.PropertyBag `json:"$propertyBag,omitempty"`
-	Url         *string                `json:"url,omitempty"`
 }
 
 func init() {

@@ -43,7 +43,7 @@ type CloudConnectionProperties struct {
 	RemoteResourceId *string `json:"remoteResourceId,omitempty"`
 
 	// SharedKey: Shared key of the cloud connection.
-	SharedKey *string `json:"sharedKey,omitempty" optionalSecretPair:"SharedKey"`
+	SharedKey *string `json:"sharedKey,omitempty"`
 
 	// VirtualHub: The virtualHub to which the cloud connection belongs.
 	VirtualHub *ResourceReference `json:"virtualHub,omitempty"`

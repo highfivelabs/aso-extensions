@@ -124,8 +124,23 @@ spec:
                             url:
                               description: 'Url: URL to make HTTP GET request against.'
                               type: string
-                          required:
-                          - url
+                            urlFromSecret:
+                              description: 'UrlFromSecret: URL to make HTTP GET request
+                                against.'
+                              properties:
+                                key:
+                                  description: Key is the key in the Kubernetes secret
+                                    being referenced
+                                  type: string
+                                name:
+                                  description: |-
+                                    Name is the name of the Kubernetes secret being referenced.
+                                    The secret must be in the same namespace as the resource
+                                  type: string
+                              required:
+                              - key
+                              - name
+                              type: object
                           type: object
                         scripts:
                           description: 'Scripts: List of custom commands to run.'
@@ -361,15 +376,6 @@ spec:
                             fileName:
                               description: 'FileName: Name of the file that the request
                                 should be saved to.'
-                              type: string
-                            headers:
-                              description: 'Headers: List of headers to send with
-                                the request.'
-                              items:
-                                type: string
-                              type: array
-                            url:
-                              description: 'Url: URL to make HTTP GET request against.'
                               type: string
                           type: object
                         scripts:

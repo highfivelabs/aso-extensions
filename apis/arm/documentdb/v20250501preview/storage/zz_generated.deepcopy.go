@@ -270,11 +270,6 @@ func (in *ThroughputPool_Spec) DeepCopyInto(out *ThroughputPool_Spec) {
 			(*out)[key] = val
 		}
 	}
-	if in.ProvisioningState != nil {
-		in, out := &in.ProvisioningState, &out.ProvisioningState
-		*out = new(string)
-		**out = **in
-	}
 	if in.Tags != nil {
 		in, out := &in.Tags, &out.Tags
 		*out = make(map[string]string, len(*in))
@@ -495,11 +490,6 @@ func (in *ThroughputPoolsThroughputPoolAccount_Spec) DeepCopyInto(out *Throughpu
 		for key, val := range *in {
 			(*out)[key] = val
 		}
-	}
-	if in.ProvisioningState != nil {
-		in, out := &in.ProvisioningState, &out.ProvisioningState
-		*out = new(string)
-		**out = **in
 	}
 }
 
