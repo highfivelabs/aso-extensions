@@ -37,24 +37,6 @@ typeFilters:
     because: every other version is left alone
 typeTransformers:
   - group: migrate
-    version: v20220501preview
-    name: Cert_STATUS
-    property: CertData
-    remove: true
-    because: may hold a private key
-  - group: migrate
-    version: v20220501preview
-    name: GmsaAuthenticationProperties_STATUS
-    property: DomainAdminPassword
-    remove: true
-    because: a password
-  - group: migrate
-    version: v20220501preview
-    name: WebApplicationConfiguration_STATUS
-    property: Value
-    remove: true
-    because: may hold a password or a connection string
-  - group: migrate
     version: v20230801
     name: MoveCollectionProperties
     property: ProvisioningState
