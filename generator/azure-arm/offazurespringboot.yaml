@@ -14,6 +14,12 @@ typeFilters:
 typeTransformers:
   - group: offazurespringboot
     version: v20240401preview
+    name: SpringbootsitesProperties;SpringbootserversProperties
+    property: ProvisioningState
+    remove: true
+    because: set by Azure; should be marked readOnly
+  - group: offazurespringboot
+    version: v20240401preview
     name: SpringbootappsProperties;SpringbootappsProperties_STATUS
     property: ConnectionStrings
     remove: true
@@ -29,6 +35,11 @@ groupModelConfiguration:
     Springbootsites_Springbootserver:
       $exportAs: SpringBootSitesServer
       $supportedFrom: v0.1.0
+    SpringbootsitesProperties:
+      MasterSiteId:
+        $referenceType: arm # our MasterSite
+      MigrateProjectId:
+        $referenceType: arm # our MigrateProject
     SpringbootappsProperties:
       MachineArmIds:
         $referenceType: arm # the machines found

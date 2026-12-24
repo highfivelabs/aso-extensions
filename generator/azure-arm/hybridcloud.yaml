@@ -29,6 +29,6 @@ groupModelConfiguration:
         $referenceType: arm # the connector or virtual hub
     CloudConnectionProperties:
       SharedKey:
-        $importSecretMode: optional # a pre-shared key
+        $importSecretMode: required # a pre-shared key
       RemoteResourceId:
         $referenceType: simple # an identifier in the other cloud

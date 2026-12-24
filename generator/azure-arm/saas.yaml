@@ -1,7 +1,9 @@
 # Marketplace SaaS subscriptions (Microsoft.SaaS, 2018-03-01-beta, the only
 # version). Azure Service Operator has none of it
 # (docs/plan.md f164). Owned by a resource
-# group. Making one buys the subscription.
+# group. Making one buys the subscription, and one cancelled in Azure while the
+# object exists is bought again: its term, quantity and renewal can change, so it
+# is not in write-once.txt.
 typeFilters:
   - action: include
     group: saas
