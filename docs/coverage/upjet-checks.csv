@@ -1,4 +1,6 @@
 check,kind,terraform,upjet_field,upjet_says,ours_path,result,upjet_at,slice
+id,avs.azure.hfl.dev/PrivateCloudsCluster,azurerm_vmware_cluster,,,Microsoft.AVS/privateClouds/clusters,n/a (no provider path),config/externalnamenottested.go:73,hack/upjet/provider-upjet-azure.json:55
+id,avs.azure.hfl.dev/PrivateCloudsClustersDatastore,azurerm_vmware_netapp_volume_attachment,,,Microsoft.AVS/privateClouds/clusters/datastores,n/a (no provider path),config/externalnamenottested.go:432,hack/upjet/provider-upjet-azure.json:72
 id,apimanagement.azure.hfl.dev/ApiOperation,azurerm_api_management_api_operation,,Microsoft.ApiManagement/service/apis/operations,Microsoft.ApiManagement/service/apis/operations,agrees,config/externalname.go:36,hack/upjet/provider-upjet-azure.json:852
 id,apimanagement.azure.hfl.dev/ApiOperationTag,azurerm_api_management_api_operation_tag,,,Microsoft.ApiManagement/service/apis/operations/tags,n/a (no provider path),config/externalname.go:42,hack/upjet/provider-upjet-azure.json:964
 id,apimanagement.azure.hfl.dev/ApiSchema,azurerm_api_management_api_schema,,Microsoft.ApiManagement/service/apis/schemas,Microsoft.ApiManagement/service/apis/schemas,agrees,config/externalname.go:51,hack/upjet/provider-upjet-azure.json:1038

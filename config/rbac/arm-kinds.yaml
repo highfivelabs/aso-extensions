@@ -14,6 +14,7 @@ rules:
   - attestation.azure.hfl.dev
   - authorization.azure.hfl.dev
   - automation.azure.hfl.dev
+  - avs.azure.hfl.dev
   - batch.azure.hfl.dev
   - cache.azure.hfl.dev
   - cdn.azure.hfl.dev
@@ -105,6 +106,7 @@ rules:
   - attestation.azure.hfl.dev
   - authorization.azure.hfl.dev
   - automation.azure.hfl.dev
+  - avs.azure.hfl.dev
   - batch.azure.hfl.dev
   - cache.azure.hfl.dev
   - cdn.azure.hfl.dev

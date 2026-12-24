@@ -474,6 +474,7 @@ func (a *ARM) serveResource(w http.ResponseWriter, r *http.Request, id string) {
 				return
 			}
 		}
+		a.makeAVSKeys(id, body)
 		if status, code, msg := a.checkPolicy(id, body); code != "" {
 			writeError(w, status, code, msg)
 			return
@@ -871,6 +872,9 @@ var fixedParents = regexp.MustCompile(`(?i)^(.+)/providers/(Microsoft\.SecurityI
 // isFixedParent is whether scope is a fixed pair under a scope that exists.
 func (a *ARM) isFixedParent(scope string) bool {
 	m := fixedParents.FindStringSubmatch(scope)
+	if m == nil {
+		m = avsWorkloadNetwork.FindStringSubmatch(scope)
+	}
 	return m != nil && a.exists(m[1])
 }
 

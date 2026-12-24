@@ -11,3 +11,10 @@
 labs/policysets=default/policies
 threatIntelligence=main/indicators
 locations={operatorSpec.location}/jitNetworkAccessPolicies
+privateClouds/workloadNetworks=default/dhcpConfigurations
+privateClouds/workloadNetworks=default/dnsServices
+privateClouds/workloadNetworks=default/dnsZones
+privateClouds/workloadNetworks=default/portMirroringProfiles
+privateClouds/workloadNetworks=default/publicIPs
+privateClouds/workloadNetworks=default/segments
+privateClouds/workloadNetworks=default/vmGroups

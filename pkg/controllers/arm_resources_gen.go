@@ -48,6 +48,9 @@ import (
 	automation_customizations "github.com/highfivelabs/aso-extensions/apis/arm/automation/customizations"
 	automation_v20241023 "github.com/highfivelabs/aso-extensions/apis/arm/automation/v20241023"
 	automation_v20241023s "github.com/highfivelabs/aso-extensions/apis/arm/automation/v20241023/storage"
+	avs_customizations "github.com/highfivelabs/aso-extensions/apis/arm/avs/customizations"
+	avs_v20260301 "github.com/highfivelabs/aso-extensions/apis/arm/avs/v20260301"
+	avs_v20260301s "github.com/highfivelabs/aso-extensions/apis/arm/avs/v20260301/storage"
 	batch_customizations "github.com/highfivelabs/aso-extensions/apis/arm/batch/customizations"
 	batch_v20250601 "github.com/highfivelabs/aso-extensions/apis/arm/batch/v20250601"
 	batch_v20250601s "github.com/highfivelabs/aso-extensions/apis/arm/batch/v20250601/storage"
@@ -1178,6 +1181,112 @@ func getKnownStorageTypes() []*registration.StorageType {
 			},
 		},
 	})
+	result = append(result, &registration.StorageType{
+		Obj: new(avs_v20260301.PrivateCloud),
+		Indexes: []registration.Index{
+			{
+				Key:  ".spec.vcfLicense.vcf5.licenseKey",
+				Func: indexAvsPrivateCloudLicenseKey,
+			},
+			{
+				Key:  ".spec.nsxtPassword",
+				Func: indexAvsPrivateCloudNsxtPassword,
+			},
+			{
+				Key:  ".spec.identitySources.password",
+				Func: indexAvsPrivateCloudPassword,
+			},
+			{
+				Key:  ".spec.vcenterPassword",
+				Func: indexAvsPrivateCloudVcenterPassword,
+			},
+		},
+		Watches: []registration.Watch{
+			{
+				Type: &v1.Secret{},
+				MakeEventHandler: watchSecretsFactory(
+					[]string{
+						".spec.identitySources.password",
+						".spec.nsxtPassword",
+						".spec.vcenterPassword",
+						".spec.vcfLicense.vcf5.licenseKey",
+					},
+					&avs_v20260301.PrivateCloudList{}),
+			},
+		},
+	})
+	result = append(result, &registration.StorageType{
+		Obj: new(avs_v20260301.PrivateCloudsAddon),
+		Indexes: []registration.Index{
+			{
+				Key:  ".spec.properties.srm.licenseKey",
+				Func: indexAvsPrivateCloudsAddonLicenseKey,
+			},
+		},
+		Watches: []registration.Watch{
+			{
+				Type: &v1.Secret{},
+				MakeEventHandler: watchSecretsFactory(
+					[]string{
+						".spec.properties.srm.licenseKey",
+					},
+					&avs_v20260301.PrivateCloudsAddonList{}),
+			},
+		},
+	})
+	result = append(result, &registration.StorageType{Obj: new(avs_v20260301.PrivateCloudsAuthorization)})
+	result = append(result, &registration.StorageType{Obj: new(avs_v20260301.PrivateCloudsCloudLink)})
+	result = append(result, &registration.StorageType{Obj: new(avs_v20260301.PrivateCloudsCluster)})
+	result = append(result, &registration.StorageType{Obj: new(avs_v20260301.PrivateCloudsClustersDatastore)})
+	result = append(result, &registration.StorageType{Obj: new(avs_v20260301.PrivateCloudsClustersPlacementPolicy)})
+	result = append(result, &registration.StorageType{
+		Obj: new(avs_v20260301.PrivateCloudsGlobalReachConnection),
+		Indexes: []registration.Index{
+			{
+				Key:  ".spec.authorizationKey",
+				Func: indexAvsPrivateCloudsGlobalReachConnectionAuthorizationKey,
+			},
+		},
+		Watches: []registration.Watch{
+			{
+				Type: &v1.Secret{},
+				MakeEventHandler: watchSecretsFactory(
+					[]string{
+						".spec.authorizationKey",
+					},
+					&avs_v20260301.PrivateCloudsGlobalReachConnectionList{}),
+			},
+		},
+	})
+	result = append(result, &registration.StorageType{Obj: new(avs_v20260301.PrivateCloudsHcxEnterpriseSite)})
+	result = append(result, &registration.StorageType{Obj: new(avs_v20260301.PrivateCloudsIscsiPath)})
+	result = append(result, &registration.StorageType{
+		Obj: new(avs_v20260301.PrivateCloudsLicense),
+		Indexes: []registration.Index{
+			{
+				Key:  ".spec.properties.vmwareFirewall.licenseKey",
+				Func: indexAvsPrivateCloudsLicenseLicenseKey,
+			},
+		},
+		Watches: []registration.Watch{
+			{
+				Type: &v1.Secret{},
+				MakeEventHandler: watchSecretsFactory(
+					[]string{
+						".spec.properties.vmwareFirewall.licenseKey",
+					},
+					&avs_v20260301.PrivateCloudsLicenseList{}),
+			},
+		},
+	})
+	result = append(result, &registration.StorageType{Obj: new(avs_v20260301.PrivateCloudsPureStoragePolicy)})
+	result = append(result, &registration.StorageType{Obj: new(avs_v20260301.PrivateCloudsWorkloadNetworksDhcpConfiguration)})
+	result = append(result, &registration.StorageType{Obj: new(avs_v20260301.PrivateCloudsWorkloadNetworksDnsService)})
+	result = append(result, &registration.StorageType{Obj: new(avs_v20260301.PrivateCloudsWorkloadNetworksDnsZone)})
+	result = append(result, &registration.StorageType{Obj: new(avs_v20260301.PrivateCloudsWorkloadNetworksPortMirroringProfile)})
+	result = append(result, &registration.StorageType{Obj: new(avs_v20260301.PrivateCloudsWorkloadNetworksPublicIP)})
+	result = append(result, &registration.StorageType{Obj: new(avs_v20260301.PrivateCloudsWorkloadNetworksSegment)})
+	result = append(result, &registration.StorageType{Obj: new(avs_v20260301.PrivateCloudsWorkloadNetworksVmGroup)})
 	result = append(result, &registration.StorageType{Obj: new(batch_v20250601.BatchAccountsApplication)})
 	result = append(result, &registration.StorageType{
 		Obj: new(batch_v20250601.BatchAccountsPool),
@@ -5848,6 +5957,48 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(automation_v20241023s.AutomationAccountsVariable)},
 		&registration.KnownType{Obj: new(automation_v20241023s.AutomationAccountsWatcher)},
 		&registration.KnownType{Obj: new(automation_v20241023s.AutomationAccountsWebhook)})
+	result = append(
+		result,
+		&registration.KnownType{Obj: new(avs_v20260301.PrivateCloud)},
+		&registration.KnownType{Obj: new(avs_v20260301.PrivateCloudsAddon)},
+		&registration.KnownType{Obj: new(avs_v20260301.PrivateCloudsAuthorization)},
+		&registration.KnownType{Obj: new(avs_v20260301.PrivateCloudsCloudLink)},
+		&registration.KnownType{Obj: new(avs_v20260301.PrivateCloudsCluster)},
+		&registration.KnownType{Obj: new(avs_v20260301.PrivateCloudsClustersDatastore)},
+		&registration.KnownType{Obj: new(avs_v20260301.PrivateCloudsClustersPlacementPolicy)},
+		&registration.KnownType{Obj: new(avs_v20260301.PrivateCloudsGlobalReachConnection)},
+		&registration.KnownType{Obj: new(avs_v20260301.PrivateCloudsHcxEnterpriseSite)},
+		&registration.KnownType{Obj: new(avs_v20260301.PrivateCloudsIscsiPath)},
+		&registration.KnownType{Obj: new(avs_v20260301.PrivateCloudsLicense)},
+		&registration.KnownType{Obj: new(avs_v20260301.PrivateCloudsPureStoragePolicy)},
+		&registration.KnownType{Obj: new(avs_v20260301.PrivateCloudsWorkloadNetworksDhcpConfiguration)},
+		&registration.KnownType{Obj: new(avs_v20260301.PrivateCloudsWorkloadNetworksDnsService)},
+		&registration.KnownType{Obj: new(avs_v20260301.PrivateCloudsWorkloadNetworksDnsZone)},
+		&registration.KnownType{Obj: new(avs_v20260301.PrivateCloudsWorkloadNetworksPortMirroringProfile)},
+		&registration.KnownType{Obj: new(avs_v20260301.PrivateCloudsWorkloadNetworksPublicIP)},
+		&registration.KnownType{Obj: new(avs_v20260301.PrivateCloudsWorkloadNetworksSegment)},
+		&registration.KnownType{Obj: new(avs_v20260301.PrivateCloudsWorkloadNetworksVmGroup)})
+	result = append(
+		result,
+		&registration.KnownType{Obj: new(avs_v20260301s.PrivateCloud)},
+		&registration.KnownType{Obj: new(avs_v20260301s.PrivateCloudsAddon)},
+		&registration.KnownType{Obj: new(avs_v20260301s.PrivateCloudsAuthorization)},
+		&registration.KnownType{Obj: new(avs_v20260301s.PrivateCloudsCloudLink)},
+		&registration.KnownType{Obj: new(avs_v20260301s.PrivateCloudsCluster)},
+		&registration.KnownType{Obj: new(avs_v20260301s.PrivateCloudsClustersDatastore)},
+		&registration.KnownType{Obj: new(avs_v20260301s.PrivateCloudsClustersPlacementPolicy)},
+		&registration.KnownType{Obj: new(avs_v20260301s.PrivateCloudsGlobalReachConnection)},
+		&registration.KnownType{Obj: new(avs_v20260301s.PrivateCloudsHcxEnterpriseSite)},
+		&registration.KnownType{Obj: new(avs_v20260301s.PrivateCloudsIscsiPath)},
+		&registration.KnownType{Obj: new(avs_v20260301s.PrivateCloudsLicense)},
+		&registration.KnownType{Obj: new(avs_v20260301s.PrivateCloudsPureStoragePolicy)},
+		&registration.KnownType{Obj: new(avs_v20260301s.PrivateCloudsWorkloadNetworksDhcpConfiguration)},
+		&registration.KnownType{Obj: new(avs_v20260301s.PrivateCloudsWorkloadNetworksDnsService)},
+		&registration.KnownType{Obj: new(avs_v20260301s.PrivateCloudsWorkloadNetworksDnsZone)},
+		&registration.KnownType{Obj: new(avs_v20260301s.PrivateCloudsWorkloadNetworksPortMirroringProfile)},
+		&registration.KnownType{Obj: new(avs_v20260301s.PrivateCloudsWorkloadNetworksPublicIP)},
+		&registration.KnownType{Obj: new(avs_v20260301s.PrivateCloudsWorkloadNetworksSegment)},
+		&registration.KnownType{Obj: new(avs_v20260301s.PrivateCloudsWorkloadNetworksVmGroup)})
 	result = append(result, &registration.KnownType{Obj: new(batch_v20250601.BatchAccountsApplication)}, &registration.KnownType{Obj: new(batch_v20250601.BatchAccountsPool)})
 	result = append(result, &registration.KnownType{Obj: new(batch_v20250601s.BatchAccountsApplication)}, &registration.KnownType{Obj: new(batch_v20250601s.BatchAccountsPool)})
 	result = append(result, &registration.KnownType{Obj: new(cache_v20241101.RedisPrivateEndpointConnection)})
@@ -7685,6 +7836,8 @@ func createScheme() *runtime.Scheme {
 	_ = authorization_v20260701s.AddToScheme(scheme)
 	_ = automation_v20241023.AddToScheme(scheme)
 	_ = automation_v20241023s.AddToScheme(scheme)
+	_ = avs_v20260301.AddToScheme(scheme)
+	_ = avs_v20260301s.AddToScheme(scheme)
 	_ = batch_v20250601.AddToScheme(scheme)
 	_ = batch_v20250601s.AddToScheme(scheme)
 	_ = cache_v20241101.AddToScheme(scheme)
@@ -8085,6 +8238,25 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &automation_customizations.AutomationAccountsVariableExtension{})
 	result = append(result, &automation_customizations.AutomationAccountsWatcherExtension{})
 	result = append(result, &automation_customizations.AutomationAccountsWebhookExtension{})
+	result = append(result, &avs_customizations.PrivateCloudExtension{})
+	result = append(result, &avs_customizations.PrivateCloudsAddonExtension{})
+	result = append(result, &avs_customizations.PrivateCloudsAuthorizationExtension{})
+	result = append(result, &avs_customizations.PrivateCloudsCloudLinkExtension{})
+	result = append(result, &avs_customizations.PrivateCloudsClusterExtension{})
+	result = append(result, &avs_customizations.PrivateCloudsClustersDatastoreExtension{})
+	result = append(result, &avs_customizations.PrivateCloudsClustersPlacementPolicyExtension{})
+	result = append(result, &avs_customizations.PrivateCloudsGlobalReachConnectionExtension{})
+	result = append(result, &avs_customizations.PrivateCloudsHcxEnterpriseSiteExtension{})
+	result = append(result, &avs_customizations.PrivateCloudsIscsiPathExtension{})
+	result = append(result, &avs_customizations.PrivateCloudsLicenseExtension{})
+	result = append(result, &avs_customizations.PrivateCloudsPureStoragePolicyExtension{})
+	result = append(result, &avs_customizations.PrivateCloudsWorkloadNetworksDhcpConfigurationExtension{})
+	result = append(result, &avs_customizations.PrivateCloudsWorkloadNetworksDnsServiceExtension{})
+	result = append(result, &avs_customizations.PrivateCloudsWorkloadNetworksDnsZoneExtension{})
+	result = append(result, &avs_customizations.PrivateCloudsWorkloadNetworksPortMirroringProfileExtension{})
+	result = append(result, &avs_customizations.PrivateCloudsWorkloadNetworksPublicIPExtension{})
+	result = append(result, &avs_customizations.PrivateCloudsWorkloadNetworksSegmentExtension{})
+	result = append(result, &avs_customizations.PrivateCloudsWorkloadNetworksVmGroupExtension{})
 	result = append(result, &batch_customizations.BatchAccountsApplicationExtension{})
 	result = append(result, &batch_customizations.BatchAccountsPoolExtension{})
 	result = append(result, &cache_customizations.RedisEnterprisePrivateEndpointConnectionExtension{})
@@ -9612,6 +9784,112 @@ func indexAutomationAutomationAccountsWebhookUri(rawObj client.Object) []string 
 		return nil
 	}
 	return obj.Spec.Uri.Index()
+}
+
+// indexAvsPrivateCloudLicenseKey an index function for avs_v20260301.PrivateCloud .spec.vcfLicense.vcf5.licenseKey
+func indexAvsPrivateCloudLicenseKey(rawObj client.Object) []string {
+	obj, ok := rawObj.(*avs_v20260301.PrivateCloud)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.VcfLicense == nil {
+		return nil
+	}
+	if obj.Spec.VcfLicense.Vcf5 == nil {
+		return nil
+	}
+	if obj.Spec.VcfLicense.Vcf5.LicenseKey == nil {
+		return nil
+	}
+	return obj.Spec.VcfLicense.Vcf5.LicenseKey.Index()
+}
+
+// indexAvsPrivateCloudNsxtPassword an index function for avs_v20260301.PrivateCloud .spec.nsxtPassword
+func indexAvsPrivateCloudNsxtPassword(rawObj client.Object) []string {
+	obj, ok := rawObj.(*avs_v20260301.PrivateCloud)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.NsxtPassword == nil {
+		return nil
+	}
+	return obj.Spec.NsxtPassword.Index()
+}
+
+// indexAvsPrivateCloudPassword an index function for avs_v20260301.PrivateCloud .spec.identitySources.password
+func indexAvsPrivateCloudPassword(rawObj client.Object) []string {
+	obj, ok := rawObj.(*avs_v20260301.PrivateCloud)
+	if !ok {
+		return nil
+	}
+	var result []string
+	for _, identitySourceItem := range obj.Spec.IdentitySources {
+		if identitySourceItem.Password == nil {
+			continue
+		}
+		result = append(result, identitySourceItem.Password.Index()...)
+	}
+	return result
+}
+
+// indexAvsPrivateCloudVcenterPassword an index function for avs_v20260301.PrivateCloud .spec.vcenterPassword
+func indexAvsPrivateCloudVcenterPassword(rawObj client.Object) []string {
+	obj, ok := rawObj.(*avs_v20260301.PrivateCloud)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.VcenterPassword == nil {
+		return nil
+	}
+	return obj.Spec.VcenterPassword.Index()
+}
+
+// indexAvsPrivateCloudsAddonLicenseKey an index function for avs_v20260301.PrivateCloudsAddon .spec.properties.srm.licenseKey
+func indexAvsPrivateCloudsAddonLicenseKey(rawObj client.Object) []string {
+	obj, ok := rawObj.(*avs_v20260301.PrivateCloudsAddon)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.SRM == nil {
+		return nil
+	}
+	if obj.Spec.Properties.SRM.LicenseKey == nil {
+		return nil
+	}
+	return obj.Spec.Properties.SRM.LicenseKey.Index()
+}
+
+// indexAvsPrivateCloudsGlobalReachConnectionAuthorizationKey an index function for avs_v20260301.PrivateCloudsGlobalReachConnection .spec.authorizationKey
+func indexAvsPrivateCloudsGlobalReachConnectionAuthorizationKey(rawObj client.Object) []string {
+	obj, ok := rawObj.(*avs_v20260301.PrivateCloudsGlobalReachConnection)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.AuthorizationKey == nil {
+		return nil
+	}
+	return obj.Spec.AuthorizationKey.Index()
+}
+
+// indexAvsPrivateCloudsLicenseLicenseKey an index function for avs_v20260301.PrivateCloudsLicense .spec.properties.vmwareFirewall.licenseKey
+func indexAvsPrivateCloudsLicenseLicenseKey(rawObj client.Object) []string {
+	obj, ok := rawObj.(*avs_v20260301.PrivateCloudsLicense)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.VmwareFirewall == nil {
+		return nil
+	}
+	if obj.Spec.Properties.VmwareFirewall.LicenseKey == nil {
+		return nil
+	}
+	return obj.Spec.Properties.VmwareFirewall.LicenseKey.Index()
 }
 
 // indexBatchBatchAccountsPoolAzureBlobFileSystemConfigurationAccountKey an index function for batch_v20250601.BatchAccountsPool .spec.mountConfiguration.azureBlobFileSystemConfiguration.accountKey

@@ -1,0 +1,191 @@
+# Azure VMware Solution (Microsoft.AVS, 2026-03-01, the newest stable version):
+# a private cloud, its clusters with their datastores and placement policies,
+# add-ons, ExpressRoute authorizations, Global Reach connections, cloud links,
+# HCX sites, iSCSI paths, licenses and Pure Storage policies, and its workload
+# network's DHCP, DNS, segments, port mirroring, VM groups and public IPs. Azure
+# Service Operator has none of it (docs/plan.md f112). Owned by a resource
+# group, our PrivateCloud and PrivateCloudsCluster.
+#
+# A workload network (workloadNetworks/default) comes with the private cloud
+# and has no PUT, so what is in it is owned by the private cloud, the pair put
+# back into the ARM ID (fixed-segments.txt).
+#
+# Not here: scriptExecutions, each the record of one run of a script.
+typeFilters:
+  - action: include
+    group: avs
+    version: v20260301
+    because: the newest stable version
+  - action: prune
+    group: avs
+    because: every other version is left alone
+typeTransformers:
+  - group: avs
+    version: v20260301
+    name: PrivateCloudProperties_STATUS
+    property: VcenterPassword
+    remove: true
+    because: a password; not shown in the status
+  - group: avs
+    version: v20260301
+    name: PrivateCloudProperties_STATUS
+    property: NsxtPassword
+    remove: true
+    because: a password; not shown in the status
+  - group: avs
+    version: v20260301
+    name: IdentitySource_STATUS
+    property: Password
+    remove: true
+    because: a password; not shown in the status
+  - group: avs
+    version: v20260301
+    name: AddonSrmProperties_STATUS
+    property: LicenseKey
+    remove: true
+    because: a license key; not shown in the status
+  - group: avs
+    version: v20260301
+    name: GlobalReachConnectionProperties_STATUS
+    property: AuthorizationKey
+    remove: true
+    because: a key; not shown in the status
+  - group: avs
+    version: v20260301
+    name: Vcf5License_STATUS
+    property: LicenseKey
+    remove: true
+    because: a license key; not shown in the status
+  - group: avs
+    version: v20260301
+    name: VmwareFirewallLicenseProperties_STATUS
+    property: LicenseKey
+    remove: true
+    because: a license key; not shown in the status
+  - group: avs
+    version: v20260301
+    name: ExpressRouteAuthorizationProperties_STATUS
+    property: ExpressRouteAuthorizationKey
+    remove: true
+    because: a key Azure makes, exported to a Secret; not shown in the status
+  - group: avs
+    version: v20260301
+    name: HcxEnterpriseSiteProperties_STATUS
+    property: ActivationKey
+    remove: true
+    because: a key Azure makes, exported to a Secret; not shown in the status
+groupModelConfiguration:
+  2026-03-01:
+    PrivateCloud:
+      $exportAs: PrivateCloud
+      $supportedFrom: v0.1.0
+    PrivateClouds_Addon:
+      $exportAs: PrivateCloudsAddon
+      $supportedFrom: v0.1.0
+    PrivateClouds_Authorization:
+      $exportAs: PrivateCloudsAuthorization
+      $supportedFrom: v0.1.0
+      $azureGeneratedSecrets:
+        - ExpressRouteAuthorizationKey # made by Azure; a circuit elsewhere redeems it to reach the private cloud
+    PrivateClouds_CloudLink:
+      $exportAs: PrivateCloudsCloudLink
+      $supportedFrom: v0.1.0
+    PrivateClouds_Cluster:
+      $exportAs: PrivateCloudsCluster
+      $supportedFrom: v0.1.0
+    PrivateClouds_Clusters_Datastore:
+      $exportAs: PrivateCloudsClustersDatastore
+      $supportedFrom: v0.1.0
+    PrivateClouds_Clusters_PlacementPolicy:
+      $exportAs: PrivateCloudsClustersPlacementPolicy
+      $supportedFrom: v0.1.0
+    PrivateClouds_GlobalReachConnection:
+      $exportAs: PrivateCloudsGlobalReachConnection
+      $supportedFrom: v0.1.0
+    PrivateClouds_HcxEnterpriseSite:
+      $exportAs: PrivateCloudsHcxEnterpriseSite
+      $supportedFrom: v0.1.0
+      $azureGeneratedSecrets:
+        - ActivationKey # made by Azure; the HCX appliance on premises is activated with it
+    PrivateClouds_IscsiPath:
+      $exportAs: PrivateCloudsIscsiPath
+      $supportedFrom: v0.1.0
+    PrivateClouds_License:
+      $exportAs: PrivateCloudsLicense
+      $supportedFrom: v0.1.0
+    PrivateClouds_PureStoragePolicy:
+      $exportAs: PrivateCloudsPureStoragePolicy
+      $supportedFrom: v0.1.0
+    PrivateClouds_WorkloadNetworks_DhcpConfiguration:
+      $exportAs: PrivateCloudsWorkloadNetworksDhcpConfiguration
+      $supportedFrom: v0.1.0
+    PrivateClouds_WorkloadNetworks_DnsService:
+      $exportAs: PrivateCloudsWorkloadNetworksDnsService
+      $supportedFrom: v0.1.0
+    PrivateClouds_WorkloadNetworks_DnsZone:
+      $exportAs: PrivateCloudsWorkloadNetworksDnsZone
+      $supportedFrom: v0.1.0
+    PrivateClouds_WorkloadNetworks_PortMirroringProfile:
+      $exportAs: PrivateCloudsWorkloadNetworksPortMirroringProfile
+      $supportedFrom: v0.1.0
+    PrivateClouds_WorkloadNetworks_PublicIP:
+      $exportAs: PrivateCloudsWorkloadNetworksPublicIP
+      $supportedFrom: v0.1.0
+    PrivateClouds_WorkloadNetworks_Segment:
+      $exportAs: PrivateCloudsWorkloadNetworksSegment
+      $supportedFrom: v0.1.0
+    PrivateClouds_WorkloadNetworks_VmGroup:
+      $exportAs: PrivateCloudsWorkloadNetworksVmGroup
+      $supportedFrom: v0.1.0
+    CloudLinkProperties:
+      LinkedCloud:
+        $referenceType: arm # the other private cloud
+    DiskPoolVolume:
+      TargetId:
+        $referenceType: arm # the disk pool's iSCSI target
+    NetAppVolume:
+      Id:
+        $referenceType: arm # the Azure NetApp Files volume (ASO's NetAppAccountsCapacityPoolsVolume)
+    ExpressRouteAuthorizationProperties:
+      ExpressRouteId:
+        $referenceType: arm # the circuit the authorization is for
+    GlobalReachConnectionProperties:
+      PeerExpressRouteCircuit:
+        $referenceType: arm # the circuit to connect to
+      ExpressRouteId:
+        $referenceType: arm # the private cloud's own circuit
+      AuthorizationKey:
+        $importSecretMode: required # the peer circuit's authorization key, when it is in another subscription
+    PureStoragePolicyProperties:
+      StoragePoolId:
+        $referenceType: arm # the Pure Storage pool
+    VmHostPlacementPolicyProperties:
+      VmMembers:
+        $referenceType: arm # virtual machines of the cluster
+    VmVmPlacementPolicyProperties:
+      VmMembers:
+        $referenceType: arm # virtual machines of the cluster
+    PrivateCloudProperties:
+      VcenterPassword:
+        $importSecretMode: required # the vCenter administrator's password; Azure makes one when there is none
+      NsxtPassword:
+        $importSecretMode: required # the NSX administrator's password, the same
+    IdentitySource:
+      Password:
+        $importSecretMode: required # the directory account's password
+    AddonSrmProperties:
+      LicenseKey:
+        $importSecretMode: required # the Site Recovery Manager license
+    Vcf5License:
+      LicenseKey:
+        $importSecretMode: required # the VMware Cloud Foundation license
+      BroadcomSiteId:
+        $referenceType: simple # a Broadcom site number
+    AddonArcProperties:
+      VCenter:
+        $referenceType: arm # the vCenter server as connected to Azure Arc
+    VmwareFirewallLicenseProperties:
+      LicenseKey:
+        $importSecretMode: required # the firewall license
+      BroadcomSiteId:
+        $referenceType: simple # a Broadcom site number

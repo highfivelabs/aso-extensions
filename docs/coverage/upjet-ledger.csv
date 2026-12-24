@@ -119,6 +119,25 @@ automation.azure.hfl.dev/AutomationAccountsSourceControl,Microsoft.Automation/au
 automation.azure.hfl.dev/AutomationAccountsVariable,Microsoft.Automation/automationAccounts/variables,conformance,azurerm_automation_variable_bool;azurerm_automation_variable_datetime;azurerm_automation_variable_int;azurerm_automation_variable_string,true,0,8,0,0,0,4,2,agrees
 automation.azure.hfl.dev/AutomationAccountsWatcher,Microsoft.Automation/automationAccounts/watchers,conformance,azurerm_automation_watcher,false,0,0,0,0,0,0,0,n/a (no provider path)
 automation.azure.hfl.dev/AutomationAccountsWebhook,Microsoft.Automation/automationAccounts/webhooks,conformance,azurerm_automation_webhook,true,0,2,0,0,1,1,1,n/a (provider)
+avs.azure.hfl.dev/PrivateCloud,Microsoft.AVS/privateClouds,conformance,,no Upjet resource,,,,,,,,
+avs.azure.hfl.dev/PrivateCloudsAddon,Microsoft.AVS/privateClouds/addons,conformance,,no Upjet resource,,,,,,,,
+avs.azure.hfl.dev/PrivateCloudsAuthorization,Microsoft.AVS/privateClouds/authorizations,conformance,,no Upjet resource,,,,,,,,
+avs.azure.hfl.dev/PrivateCloudsCloudLink,Microsoft.AVS/privateClouds/cloudLinks,conformance,,no Upjet resource,,,,,,,,
+avs.azure.hfl.dev/PrivateCloudsCluster,Microsoft.AVS/privateClouds/clusters,conformance,azurerm_vmware_cluster,false,0,0,0,0,0,0,0,n/a (no provider path)
+avs.azure.hfl.dev/PrivateCloudsClustersDatastore,Microsoft.AVS/privateClouds/clusters/datastores,conformance,azurerm_vmware_netapp_volume_attachment,false,0,0,0,0,0,0,0,n/a (no provider path)
+avs.azure.hfl.dev/PrivateCloudsClustersPlacementPolicy,Microsoft.AVS/privateClouds/clusters/placementPolicies,conformance,,no Upjet resource,,,,,,,,
+avs.azure.hfl.dev/PrivateCloudsGlobalReachConnection,Microsoft.AVS/privateClouds/globalReachConnections,conformance,,no Upjet resource,,,,,,,,
+avs.azure.hfl.dev/PrivateCloudsHcxEnterpriseSite,Microsoft.AVS/privateClouds/hcxEnterpriseSites,conformance,,no Upjet resource,,,,,,,,
+avs.azure.hfl.dev/PrivateCloudsIscsiPath,Microsoft.AVS/privateClouds/iscsiPaths,conformance,,no Upjet resource,,,,,,,,
+avs.azure.hfl.dev/PrivateCloudsLicense,Microsoft.AVS/privateClouds/licenses,conformance,,no Upjet resource,,,,,,,,
+avs.azure.hfl.dev/PrivateCloudsPureStoragePolicy,Microsoft.AVS/privateClouds/pureStoragePolicies,conformance,,no Upjet resource,,,,,,,,
+avs.azure.hfl.dev/PrivateCloudsWorkloadNetworksDhcpConfiguration,Microsoft.AVS/privateClouds/workloadNetworks/dhcpConfigurations,conformance,,no Upjet resource,,,,,,,,
+avs.azure.hfl.dev/PrivateCloudsWorkloadNetworksDnsService,Microsoft.AVS/privateClouds/workloadNetworks/dnsServices,conformance,,no Upjet resource,,,,,,,,
+avs.azure.hfl.dev/PrivateCloudsWorkloadNetworksDnsZone,Microsoft.AVS/privateClouds/workloadNetworks/dnsZones,conformance,,no Upjet resource,,,,,,,,
+avs.azure.hfl.dev/PrivateCloudsWorkloadNetworksPortMirroringProfile,Microsoft.AVS/privateClouds/workloadNetworks/portMirroringProfiles,conformance,,no Upjet resource,,,,,,,,
+avs.azure.hfl.dev/PrivateCloudsWorkloadNetworksPublicIP,Microsoft.AVS/privateClouds/workloadNetworks/publicIPs,conformance,,no Upjet resource,,,,,,,,
+avs.azure.hfl.dev/PrivateCloudsWorkloadNetworksSegment,Microsoft.AVS/privateClouds/workloadNetworks/segments,conformance,,no Upjet resource,,,,,,,,
+avs.azure.hfl.dev/PrivateCloudsWorkloadNetworksVmGroup,Microsoft.AVS/privateClouds/workloadNetworks/vmGroups,conformance,,no Upjet resource,,,,,,,,
 batch.azure.hfl.dev/BatchAccountsApplication,Microsoft.Batch/batchAccounts/applications,conformance,azurerm_batch_application,false,0,0,0,0,0,0,0,agrees
 batch.azure.hfl.dev/BatchAccountsPool,Microsoft.Batch/batchAccounts/pools,conformance,azurerm_batch_pool,false,0,0,0,0,0,0,0,agrees
 cache.azure.hfl.dev/RedisEnterprisePrivateEndpointConnection,Microsoft.Cache/redisEnterprise/privateEndpointConnections,conformance,,no Upjet resource,,,,,,,,
