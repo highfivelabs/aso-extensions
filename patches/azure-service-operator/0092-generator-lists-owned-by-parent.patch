@@ -1,0 +1,77 @@
+diff --git a/v2/tools/generator/internal/codegen/pipeline/prune_resources_with_lifecycle_owned_by_parent.go b/v2/tools/generator/internal/codegen/pipeline/prune_resources_with_lifecycle_owned_by_parent.go
+index 49933b8..e28b46e 100644
+--- a/v2/tools/generator/internal/codegen/pipeline/prune_resources_with_lifecycle_owned_by_parent.go
++++ b/v2/tools/generator/internal/codegen/pipeline/prune_resources_with_lifecycle_owned_by_parent.go
+@@ -76,6 +76,12 @@ func PruneResourcesWithLifecycleOwnedByParent(configuration *config.Configuratio
+ 				return nil, err
+ 			}
+ 
++			// Modified by High Five Labs: and the properties pruned from an object that keeps others.
++			err = flagPrunedProperties(prunedDefs, pruner.prunedProperties)
++			if err != nil {
++				return nil, err
++			}
++
+ 			err = configuration.ObjectModelConfiguration.ResourceLifecycleOwnedByParent.VerifyConsumed()
+ 			if err != nil {
+ 				return nil, err
+@@ -116,9 +122,43 @@ func flagPrunedEmptyProperties(
+ 	return result, nil
+ }
+ 
++// flagPrunedProperties marks each property pruned from an object as one that ConvertToARM leaves out, on the object's
++// ARM type: without that the conversion of an object that is no resource (network's TopologyMapProperties) fails, for the
++// ARM type has a property that the object has not. An extension sets it (Modified by High Five Labs).
++func flagPrunedProperties(
++	defs astmodel.TypeDefinitionSet,
++	pruned map[astmodel.InternalTypeName][]astmodel.PropertyName,
++) error {
++	for name, properties := range pruned {
++		armDef, ok := LookupARMTypeDefinition(name, defs)
++		if !ok {
++			return eris.Errorf("couldn't find ARM definition for %s", name)
++		}
++
++		object, ok := astmodel.AsObjectType(armDef.Type())
++		if !ok {
++			return eris.Errorf("%s is not an object", armDef.Name())
++		}
++
++		for _, property := range properties {
++			prop, ok := object.Property(property)
++			if !ok {
++				continue
++			}
++
++			object = object.WithProperty(prop.WithTag(armconversion.ConversionTag, armconversion.NoARMConversionValue))
++		}
++
++		defs[armDef.Name()] = armDef.WithType(object)
++	}
++
++	return nil
++}
++
+ type misbehavingEmbeddedTypePruner struct {
+ 	configuration         *config.Configuration
+ 	emptyPrunedProperties astmodel.InternalTypeNameSet
++	prunedProperties      map[astmodel.InternalTypeName][]astmodel.PropertyName // Modified by High Five Labs
+ 	visitor               astmodel.TypeVisitor[astmodel.InternalTypeName]
+ }
+ 
+@@ -128,6 +168,7 @@ func newMisbehavingEmbeddedTypeVisitor(
+ 	pruner := &misbehavingEmbeddedTypePruner{
+ 		configuration:         configuration,
+ 		emptyPrunedProperties: astmodel.NewInternalTypeNameSet(),
++		prunedProperties:      make(map[astmodel.InternalTypeName][]astmodel.PropertyName),
+ 	}
+ 
+ 	visitor := astmodel.TypeVisitorBuilder[astmodel.InternalTypeName]{
+@@ -175,6 +216,7 @@ func (m *misbehavingEmbeddedTypePruner) pruneMisbehavingEmbeddedResourceProperti
+ 		if it.Properties().Len() == 0 {
+ 			m.emptyPrunedProperties.Add(ctx)
+ 		}
++		m.prunedProperties[ctx] = append(m.prunedProperties[ctx], prop.PropertyName())
+ 	}
+ 
+ 	return astmodel.IdentityVisitOfObjectType(this, it, ctx)
