@@ -307,7 +307,7 @@ func conformance(t *testing.T, gvk schema.GroupVersionKind, meta genruntime.ARMM
 		if err != nil {
 			t.Fatal(err)
 		}
-		path, value := onceChange(specSchema, spec)
+		path, value := onceChange(c, specSchema, spec)
 		if len(path) == 0 {
 			t.Fatalf("%s: no field of the spec to change", gvk.Kind)
 		}
@@ -412,17 +412,26 @@ func hasTagMap(s apiextensionsv1.JSONSchemaProps) bool {
 }
 
 // onceChange is a change of the spec the schema accepts, so that only a
-// write-once rule refuses it: the tags, or else the first free string outside
-// the fields that have rules of their own (the owner, the name) or are not
-// Azure's (operatorSpec).
-func onceChange(s apiextensionsv1.JSONSchemaProps, spec map[string]any) ([]string, any) {
+// write-once rule refuses it: other tags, or else a field the object does not
+// set, or else another value of a free string it does. The fields that have
+// rules of their own (the owner, the name) or are not Azure's (operatorSpec)
+// do not count.
+func onceChange(c *conformanceContext, s apiextensionsv1.JSONSchemaProps, spec map[string]any) ([]string, any) {
 	if hasTagMap(s) {
 		return []string{"tags"}, map[string]any{"conformance": "2"}
 	}
+	var names []string
 	for _, name := range sortedNames(s.Properties) {
-		if name == "owner" || name == "azureName" || name == "operatorSpec" {
-			continue
+		if name != "owner" && name != "azureName" && name != "operatorSpec" {
+			names = append(names, name)
 		}
+	}
+	for _, name := range names {
+		if _, set := spec[name]; !set {
+			return []string{name}, conformanceValue(c, name, s.Properties[name])
+		}
+	}
+	for _, name := range names {
 		if path := freeString(s.Properties[name], spec[name]); path != nil {
 			return append([]string{name}, path...), "conformance-changed"
 		}
@@ -430,23 +439,19 @@ func onceChange(s apiextensionsv1.JSONSchemaProps, spec map[string]any) ([]strin
 	return nil, nil
 }
 
-// freeString is the path below s of a string that takes any value, or nil.
-// value is what the object has at s. An object it lacks counts only when the
-// string alone makes a valid one.
+// freeString is the path below s of a string that takes any value and that
+// value, which the object has at s, sets; or nil.
 func freeString(s apiextensionsv1.JSONSchemaProps, value any) []string {
-	if s.Type == "string" {
-		if len(s.Enum) > 0 || s.Pattern != "" || s.Format != "" || s.MaxLength != nil {
-			return nil
+	switch v := value.(type) {
+	case string:
+		if s.Type == "string" && len(s.Enum) == 0 && s.Pattern == "" && s.Format == "" && s.MaxLength == nil {
+			return []string{}
 		}
-		return []string{}
-	}
-	set, _ := value.(map[string]any)
-	for _, name := range sortedNames(s.Properties) {
-		if set == nil && (len(s.Required) > 1 || len(s.Required) == 1 && s.Required[0] != name) {
-			continue
-		}
-		if path := freeString(s.Properties[name], set[name]); path != nil {
-			return append([]string{name}, path...)
+	case map[string]any:
+		for _, name := range sortedNames(s.Properties) {
+			if path := freeString(s.Properties[name], v[name]); path != nil {
+				return append([]string{name}, path...)
+			}
 		}
 	}
 	return nil
