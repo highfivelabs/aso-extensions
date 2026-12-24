@@ -176,39 +176,945 @@ spec:
                 properties:
                   customProperties:
                     properties:
-                      instanceType:
-                        description: 'InstanceType: Gets or sets the instance type.'
-                        enum:
-                        - ApacheTomcatWorkload
-                        - IISWorkload
-                        type: string
-                      webAppArmReference:
-                        description: 'WebAppArmReference: Gets or sets the Web application
-                          ARM id.'
+                      apacheTomcatWorkload:
+                        description: 'ApacheTomcat: Mutually exclusive with all other
+                          properties'
                         properties:
-                          armId:
-                            description: |-
-                              ARMID is a string of the form /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}.
-                              The /resourcegroups/{resourceGroupName} bit is optional as some resources are scoped at the subscription level
-                              ARMID is mutually exclusive with Group, Kind, Namespace and Name.
-                            pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                          apacheTomcatWebApplication:
+                            description: 'ApacheTomcatWebApplication: ApacheTomcat
+                              web application.'
+                            properties:
+                              applicationId:
+                                description: 'ApplicationId: Gets or sets the web
+                                  application id.'
+                                type: string
+                              applicationName:
+                                description: 'ApplicationName: Gets or sets the web
+                                  application name.'
+                                type: string
+                              applicationScratchPath:
+                                description: 'ApplicationScratchPath: Gets or sets
+                                  application scratch path.'
+                                type: string
+                              bindings:
+                                description: 'Bindings: Gets or sets the bindings
+                                  for the application.'
+                                items:
+                                  description: Binding for a web application.
+                                  properties:
+                                    cert:
+                                      description: 'Cert: WebApplication certificate.'
+                                      properties:
+                                        certData:
+                                          description: 'CertData: Gets or sets the
+                                            Certificate data.'
+                                          properties:
+                                            key:
+                                              description: Key is the key in the Kubernetes
+                                                secret being referenced
+                                              type: string
+                                            name:
+                                              description: |-
+                                                Name is the name of the Kubernetes secret being referenced.
+                                                The secret must be in the same namespace as the resource
+                                              type: string
+                                          required:
+                                          - key
+                                          - name
+                                          type: object
+                                        certNeeded:
+                                          description: 'CertNeeded: Gets or sets a
+                                            value indicating whether certificate is
+                                            needed or not.'
+                                          type: boolean
+                                        certProvided:
+                                          description: 'CertProvided: Gets or sets
+                                            a value indicating whether certificate
+                                            is provided or not.'
+                                          type: boolean
+                                        secretStore:
+                                          description: 'SecretStore: Gets or sets
+                                            the type of secret store for the certificate.'
+                                          enum:
+                                          - AppServiceAppSettings
+                                          - KeyVaultSecret
+                                          - KubeSecret
+                                          - None
+                                          type: string
+                                      type: object
+                                    hostName:
+                                      description: 'HostName: Gets or sets the binding
+                                        host name.'
+                                      type: string
+                                    ipAddress:
+                                      description: 'IpAddress: Gets or sets the IP
+                                        Address.'
+                                      type: string
+                                    port:
+                                      description: 'Port: Gets or sets the application
+                                        port.'
+                                      type: string
+                                    portMapping:
+                                      description: 'PortMapping: WebApplication port
+                                        mapping.'
+                                      properties:
+                                        externalPort:
+                                          description: 'ExternalPort: Gets or sets
+                                            the External Port.'
+                                          type: integer
+                                        internalPort:
+                                          description: 'InternalPort: Gets or sets
+                                            the Internal Port.'
+                                          type: integer
+                                      type: object
+                                    protocol:
+                                      description: 'Protocol: Gets or sets the protocol.'
+                                      type: string
+                                  type: object
+                                type: array
+                              configurations:
+                                description: 'Configurations: Gets or sets application
+                                  configuration.'
+                                items:
+                                  description: Class for web application configurations.
+                                  properties:
+                                    filePath:
+                                      description: 'FilePath: Gets or sets the configuration
+                                        file path.'
+                                      type: string
+                                    identifier:
+                                      description: 'Identifier: Gets or sets the identifier
+                                        for the configuration.'
+                                      type: string
+                                    isDeploymentTimeEditable:
+                                      description: 'IsDeploymentTimeEditable: Gets
+                                        or sets a value indicating whether the configuration
+                                        is edited or not by the user.'
+                                      type: boolean
+                                    localFilePath:
+                                      description: 'LocalFilePath: Gets or sets the
+                                        configuration local file path.'
+                                      type: string
+                                    name:
+                                      description: 'Name: Gets or sets the configuration
+                                        name.'
+                                      type: string
+                                    secretStoreDetails:
+                                      properties:
+                                        secretStore:
+                                          enum:
+                                          - AppServiceAppSettings
+                                          - KeyVaultSecret
+                                          - KubeSecret
+                                          - None
+                                          type: string
+                                        secretStoreProperties:
+                                          properties:
+                                            secretStoreId:
+                                              type: string
+                                          type: object
+                                      type: object
+                                    section:
+                                      description: 'Section: Gets or sets the configuration
+                                        section in the file.'
+                                      type: string
+                                    targetFilePath:
+                                      description: 'TargetFilePath: Gets or sets the
+                                        configuration target file path.'
+                                      type: string
+                                    type:
+                                      description: 'Type: Gets or sets the configuration
+                                        type.'
+                                      enum:
+                                      - ApacheTomcatContextResource
+                                      - IISAuthentication
+                                      - IISConnectionString
+                                      type: string
+                                    value:
+                                      description: 'Value: Gets or sets the configuration
+                                        value.'
+                                      type: string
+                                    valueFromSecret:
+                                      description: 'ValueFromSecret: Gets or sets
+                                        the configuration value.'
+                                      properties:
+                                        key:
+                                          description: Key is the key in the Kubernetes
+                                            secret being referenced
+                                          type: string
+                                        name:
+                                          description: |-
+                                            Name is the name of the Kubernetes secret being referenced.
+                                            The secret must be in the same namespace as the resource
+                                          type: string
+                                      required:
+                                      - key
+                                      - name
+                                      type: object
+                                  type: object
+                                type: array
+                              directories:
+                                description: 'Directories: Gets or sets application
+                                  directories.'
+                                items:
+                                  description: WebApplication directory structure.
+                                  properties:
+                                    isEditable:
+                                      description: |-
+                                        IsEditable: Gets or sets a value indicating whether the directory object is editable.
+                                        True when the directory is added as an optional directory, false when discovery is done
+                                        manually.
+                                      type: boolean
+                                    sourcePaths:
+                                      description: 'SourcePaths: Gets or sets the
+                                        paths of the directory on the source machine.'
+                                      items:
+                                        type: string
+                                      type: array
+                                    sourceSize:
+                                      description: 'SourceSize: Gets or sets the size
+                                        of the directory on the source machine.'
+                                      type: string
+                                    storageProfile:
+                                      description: 'StorageProfile: Storage profile
+                                        for the directory on the target container.'
+                                      properties:
+                                        azureFileShareProfile:
+                                          description: |-
+                                            AzureFileShareProfile: Azure file share profile for hydration of application folders not mounted on
+                                            the container file system.
+                                          properties:
+                                            azureFileShareDirPath:
+                                              description: 'AzureFileShareDirPath:
+                                                Gets or sets the cloud directory path
+                                                of the directory on azure file share.'
+                                              type: string
+                                            azureFileShareName:
+                                              description: 'AzureFileShareName: Gets
+                                                or sets the name of the azure file
+                                                share.'
+                                              type: string
+                                            azureFileShareResourceGroup:
+                                              description: 'AzureFileShareResourceGroup:
+                                                Gets or sets the name of the azure
+                                                file share resource group.'
+                                              type: string
+                                            azureFileShareStorageAccount:
+                                              description: 'AzureFileShareStorageAccount:
+                                                Gets or sets the name of the azure
+                                                file share storage account.'
+                                              type: string
+                                            azureFileShareSubscriptionId:
+                                              description: 'AzureFileShareSubscriptionId:
+                                                Gets or sets the subscription id of
+                                                the azure file share.'
+                                              type: string
+                                          type: object
+                                        hydrationStorageProviderType:
+                                          description: |-
+                                            HydrationStorageProviderType: Gets or sets the storage provider type on the target.
+                                            Applicable when StorageProjectionType is not ContainerFileSystem.
+                                          enum:
+                                          - AzureFileShare
+                                          type: string
+                                        persistentVolumeId:
+                                          description: |-
+                                            PersistentVolumeId: Gets or sets the target persistent volume id.
+                                            Applicable when StorageProjectionType is PersistentVolume and on using an
+                                            existing PersistentVolume.
+                                          type: string
+                                        storageAccessType:
+                                          description: 'StorageAccessType: Gets or
+                                            sets the target storage access type.'
+                                          enum:
+                                          - Exclusive
+                                          - Shared
+                                          type: string
+                                        storageProjectionType:
+                                          description: 'StorageProjectionType: Gets
+                                            or sets the target projection type.'
+                                          enum:
+                                          - ContainerFileSystem
+                                          - PersistentVolume
+                                          type: string
+                                        targetName:
+                                          description: 'TargetName: Gets or sets the
+                                            name of the projected volume on the target
+                                            environment.'
+                                          type: string
+                                        targetSize:
+                                          description: |-
+                                            TargetSize: Gets or sets the storage size on the target.
+                                            Applicable when StorageProjectionType is PersistentVolume and on creating a new
+                                            PersistentVolume.
+                                          type: string
+                                      type: object
+                                  type: object
+                                type: array
+                              discoveredFrameworks:
+                                description: 'DiscoveredFrameworks: Gets or sets the
+                                  discovered frameworks of application.'
+                                items:
+                                  description: Framework specific data for a web application.
+                                  properties:
+                                    name:
+                                      description: 'Name: Gets or sets Name of the
+                                        framework.'
+                                      type: string
+                                    version:
+                                      description: 'Version: Gets or sets Version
+                                        of the framework.'
+                                      type: string
+                                  type: object
+                                type: array
+                              displayName:
+                                description: 'DisplayName: Gets or sets the display
+                                  name.'
+                                type: string
+                              limits:
+                                description: 'Limits: Resource Requirements.'
+                                properties:
+                                  cpu:
+                                    description: 'Cpu: Gets or sets the Cpu requirement.'
+                                    type: string
+                                  memory:
+                                    description: 'Memory: Gets or sets the Memory
+                                      requirement.'
+                                    type: string
+                                type: object
+                              path:
+                                description: 'Path: Second level entity for virtual
+                                  directories.'
+                                properties:
+                                  physical:
+                                    description: 'Physical: Gets or sets the physical
+                                      path of the directory on the web server.'
+                                    type: string
+                                  virtual:
+                                    description: 'Virtual: Gets or sets the virtual
+                                      path for the directory.'
+                                    type: string
+                                type: object
+                              primaryFramework:
+                                description: 'PrimaryFramework: Framework specific
+                                  data for a web application.'
+                                properties:
+                                  name:
+                                    description: 'Name: Gets or sets Name of the framework.'
+                                    type: string
+                                  version:
+                                    description: 'Version: Gets or sets Version of
+                                      the framework.'
+                                    type: string
+                                type: object
+                              requests:
+                                description: 'Requests: Resource Requirements.'
+                                properties:
+                                  cpu:
+                                    description: 'Cpu: Gets or sets the Cpu requirement.'
+                                    type: string
+                                  memory:
+                                    description: 'Memory: Gets or sets the Memory
+                                      requirement.'
+                                    type: string
+                                type: object
+                              webServerId:
+                                description: 'WebServerId: Gets or sets the web server
+                                  id.'
+                                type: string
+                              webServerName:
+                                description: 'WebServerName: Gets or sets the web
+                                  server name.'
+                                type: string
+                            type: object
+                          instanceType:
+                            description: 'InstanceType: Gets or sets the instance
+                              type.'
+                            enum:
+                            - ApacheTomcatWorkload
                             type: string
-                          group:
-                            description: Group is the Kubernetes group of the resource.
+                          webAppArmReference:
+                            description: 'WebAppArmReference: Gets or sets the Web
+                              application ARM id.'
+                            properties:
+                              armId:
+                                description: |-
+                                  ARMID is a string of the form /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}.
+                                  The /resourcegroups/{resourceGroupName} bit is optional as some resources are scoped at the subscription level
+                                  ARMID is mutually exclusive with Group, Kind, Namespace and Name.
+                                pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                                type: string
+                              group:
+                                description: Group is the Kubernetes group of the
+                                  resource.
+                                type: string
+                              kind:
+                                description: Kind is the Kubernetes kind of the resource.
+                                type: string
+                              name:
+                                description: Name is the Kubernetes name of the resource.
+                                type: string
+                            type: object
+                          webAppSiteName:
+                            description: 'WebAppSiteName: Gets or sets the Web application
+                              site name.'
                             type: string
-                          kind:
-                            description: Kind is the Kubernetes kind of the resource.
-                            type: string
-                          name:
-                            description: Name is the Kubernetes name of the resource.
-                            type: string
+                        required:
+                        - instanceType
                         type: object
-                      webAppSiteName:
-                        description: 'WebAppSiteName: Gets or sets the Web application
-                          site name.'
-                        type: string
-                    required:
-                    - instanceType
+                      iisWorkload:
+                        description: 'IIS: Mutually exclusive with all other properties'
+                        properties:
+                          containerName:
+                            description: 'ContainerName: Gets or sets the container
+                              Id.'
+                            type: string
+                          fileshareName:
+                            description: 'FileshareName: Gets or sets the fileshare
+                              name.'
+                            type: string
+                          iisWebApplication:
+                            description: 'IisWebApplication: IISWeb application.'
+                            properties:
+                              applicationId:
+                                description: 'ApplicationId: Gets or sets the web
+                                  application id.'
+                                type: string
+                              applicationName:
+                                description: 'ApplicationName: Gets or sets the web
+                                  application name.'
+                                type: string
+                              applicationScratchPath:
+                                description: 'ApplicationScratchPath: Gets or sets
+                                  application scratch path.'
+                                type: string
+                              applications:
+                                description: 'Applications: Gets or sets the list
+                                  of applications for the IIS web site.'
+                                items:
+                                  description: IISApplication details.
+                                  properties:
+                                    applicationPoolName:
+                                      description: 'ApplicationPoolName: Gets or sets
+                                        the application pool name.'
+                                      type: string
+                                    directories:
+                                      description: 'Directories: Gets or sets the
+                                        list of directories.'
+                                      items:
+                                        description: Second level entity for virtual
+                                          directories.
+                                        properties:
+                                          physical:
+                                            description: 'Physical: Gets or sets the
+                                              physical path of the directory on the
+                                              web server.'
+                                            type: string
+                                          virtual:
+                                            description: 'Virtual: Gets or sets the
+                                              virtual path for the directory.'
+                                            type: string
+                                        type: object
+                                      type: array
+                                    enable32BitApiOnWin64:
+                                      description: 'Enable32BitApiOnWin64: Gets or
+                                        sets a value indicating whether 32 bit applications
+                                        are allowed to run on 64 bit.'
+                                      type: boolean
+                                    managedPipelineMode:
+                                      description: 'ManagedPipelineMode: Gets or sets
+                                        the managed pipeline mode.'
+                                      type: string
+                                    path:
+                                      description: 'Path: Second level entity for
+                                        virtual directories.'
+                                      properties:
+                                        physical:
+                                          description: 'Physical: Gets or sets the
+                                            physical path of the directory on the
+                                            web server.'
+                                          type: string
+                                        virtual:
+                                          description: 'Virtual: Gets or sets the
+                                            virtual path for the directory.'
+                                          type: string
+                                      type: object
+                                    runtimeVersion:
+                                      description: 'RuntimeVersion: Gets or sets the
+                                        runtime version.'
+                                      type: string
+                                  type: object
+                                type: array
+                              bindings:
+                                description: 'Bindings: Gets or sets the bindings
+                                  for the application.'
+                                items:
+                                  description: Binding for a web application.
+                                  properties:
+                                    cert:
+                                      description: 'Cert: WebApplication certificate.'
+                                      properties:
+                                        certData:
+                                          description: 'CertData: Gets or sets the
+                                            Certificate data.'
+                                          properties:
+                                            key:
+                                              description: Key is the key in the Kubernetes
+                                                secret being referenced
+                                              type: string
+                                            name:
+                                              description: |-
+                                                Name is the name of the Kubernetes secret being referenced.
+                                                The secret must be in the same namespace as the resource
+                                              type: string
+                                          required:
+                                          - key
+                                          - name
+                                          type: object
+                                        certNeeded:
+                                          description: 'CertNeeded: Gets or sets a
+                                            value indicating whether certificate is
+                                            needed or not.'
+                                          type: boolean
+                                        certProvided:
+                                          description: 'CertProvided: Gets or sets
+                                            a value indicating whether certificate
+                                            is provided or not.'
+                                          type: boolean
+                                        secretStore:
+                                          description: 'SecretStore: Gets or sets
+                                            the type of secret store for the certificate.'
+                                          enum:
+                                          - AppServiceAppSettings
+                                          - KeyVaultSecret
+                                          - KubeSecret
+                                          - None
+                                          type: string
+                                      type: object
+                                    hostName:
+                                      description: 'HostName: Gets or sets the binding
+                                        host name.'
+                                      type: string
+                                    ipAddress:
+                                      description: 'IpAddress: Gets or sets the IP
+                                        Address.'
+                                      type: string
+                                    port:
+                                      description: 'Port: Gets or sets the application
+                                        port.'
+                                      type: string
+                                    portMapping:
+                                      description: 'PortMapping: WebApplication port
+                                        mapping.'
+                                      properties:
+                                        externalPort:
+                                          description: 'ExternalPort: Gets or sets
+                                            the External Port.'
+                                          type: integer
+                                        internalPort:
+                                          description: 'InternalPort: Gets or sets
+                                            the Internal Port.'
+                                          type: integer
+                                      type: object
+                                    protocol:
+                                      description: 'Protocol: Gets or sets the protocol.'
+                                      type: string
+                                  type: object
+                                type: array
+                              configurations:
+                                description: 'Configurations: Gets or sets application
+                                  configuration.'
+                                items:
+                                  description: Class for web application configurations.
+                                  properties:
+                                    filePath:
+                                      description: 'FilePath: Gets or sets the configuration
+                                        file path.'
+                                      type: string
+                                    identifier:
+                                      description: 'Identifier: Gets or sets the identifier
+                                        for the configuration.'
+                                      type: string
+                                    isDeploymentTimeEditable:
+                                      description: 'IsDeploymentTimeEditable: Gets
+                                        or sets a value indicating whether the configuration
+                                        is edited or not by the user.'
+                                      type: boolean
+                                    localFilePath:
+                                      description: 'LocalFilePath: Gets or sets the
+                                        configuration local file path.'
+                                      type: string
+                                    name:
+                                      description: 'Name: Gets or sets the configuration
+                                        name.'
+                                      type: string
+                                    secretStoreDetails:
+                                      properties:
+                                        secretStore:
+                                          enum:
+                                          - AppServiceAppSettings
+                                          - KeyVaultSecret
+                                          - KubeSecret
+                                          - None
+                                          type: string
+                                        secretStoreProperties:
+                                          properties:
+                                            secretStoreId:
+                                              type: string
+                                          type: object
+                                      type: object
+                                    section:
+                                      description: 'Section: Gets or sets the configuration
+                                        section in the file.'
+                                      type: string
+                                    targetFilePath:
+                                      description: 'TargetFilePath: Gets or sets the
+                                        configuration target file path.'
+                                      type: string
+                                    type:
+                                      description: 'Type: Gets or sets the configuration
+                                        type.'
+                                      enum:
+                                      - ApacheTomcatContextResource
+                                      - IISAuthentication
+                                      - IISConnectionString
+                                      type: string
+                                    value:
+                                      description: 'Value: Gets or sets the configuration
+                                        value.'
+                                      type: string
+                                    valueFromSecret:
+                                      description: 'ValueFromSecret: Gets or sets
+                                        the configuration value.'
+                                      properties:
+                                        key:
+                                          description: Key is the key in the Kubernetes
+                                            secret being referenced
+                                          type: string
+                                        name:
+                                          description: |-
+                                            Name is the name of the Kubernetes secret being referenced.
+                                            The secret must be in the same namespace as the resource
+                                          type: string
+                                      required:
+                                      - key
+                                      - name
+                                      type: object
+                                  type: object
+                                type: array
+                              directories:
+                                description: 'Directories: Gets or sets application
+                                  directories.'
+                                items:
+                                  description: WebApplication directory structure.
+                                  properties:
+                                    isEditable:
+                                      description: |-
+                                        IsEditable: Gets or sets a value indicating whether the directory object is editable.
+                                        True when the directory is added as an optional directory, false when discovery is done
+                                        manually.
+                                      type: boolean
+                                    sourcePaths:
+                                      description: 'SourcePaths: Gets or sets the
+                                        paths of the directory on the source machine.'
+                                      items:
+                                        type: string
+                                      type: array
+                                    sourceSize:
+                                      description: 'SourceSize: Gets or sets the size
+                                        of the directory on the source machine.'
+                                      type: string
+                                    storageProfile:
+                                      description: 'StorageProfile: Storage profile
+                                        for the directory on the target container.'
+                                      properties:
+                                        azureFileShareProfile:
+                                          description: |-
+                                            AzureFileShareProfile: Azure file share profile for hydration of application folders not mounted on
+                                            the container file system.
+                                          properties:
+                                            azureFileShareDirPath:
+                                              description: 'AzureFileShareDirPath:
+                                                Gets or sets the cloud directory path
+                                                of the directory on azure file share.'
+                                              type: string
+                                            azureFileShareName:
+                                              description: 'AzureFileShareName: Gets
+                                                or sets the name of the azure file
+                                                share.'
+                                              type: string
+                                            azureFileShareResourceGroup:
+                                              description: 'AzureFileShareResourceGroup:
+                                                Gets or sets the name of the azure
+                                                file share resource group.'
+                                              type: string
+                                            azureFileShareStorageAccount:
+                                              description: 'AzureFileShareStorageAccount:
+                                                Gets or sets the name of the azure
+                                                file share storage account.'
+                                              type: string
+                                            azureFileShareSubscriptionId:
+                                              description: 'AzureFileShareSubscriptionId:
+                                                Gets or sets the subscription id of
+                                                the azure file share.'
+                                              type: string
+                                          type: object
+                                        hydrationStorageProviderType:
+                                          description: |-
+                                            HydrationStorageProviderType: Gets or sets the storage provider type on the target.
+                                            Applicable when StorageProjectionType is not ContainerFileSystem.
+                                          enum:
+                                          - AzureFileShare
+                                          type: string
+                                        persistentVolumeId:
+                                          description: |-
+                                            PersistentVolumeId: Gets or sets the target persistent volume id.
+                                            Applicable when StorageProjectionType is PersistentVolume and on using an
+                                            existing PersistentVolume.
+                                          type: string
+                                        storageAccessType:
+                                          description: 'StorageAccessType: Gets or
+                                            sets the target storage access type.'
+                                          enum:
+                                          - Exclusive
+                                          - Shared
+                                          type: string
+                                        storageProjectionType:
+                                          description: 'StorageProjectionType: Gets
+                                            or sets the target projection type.'
+                                          enum:
+                                          - ContainerFileSystem
+                                          - PersistentVolume
+                                          type: string
+                                        targetName:
+                                          description: 'TargetName: Gets or sets the
+                                            name of the projected volume on the target
+                                            environment.'
+                                          type: string
+                                        targetSize:
+                                          description: |-
+                                            TargetSize: Gets or sets the storage size on the target.
+                                            Applicable when StorageProjectionType is PersistentVolume and on creating a new
+                                            PersistentVolume.
+                                          type: string
+                                      type: object
+                                  type: object
+                                type: array
+                              discoveredFrameworks:
+                                description: 'DiscoveredFrameworks: Gets or sets the
+                                  discovered frameworks of application.'
+                                items:
+                                  description: Framework specific data for a web application.
+                                  properties:
+                                    name:
+                                      description: 'Name: Gets or sets Name of the
+                                        framework.'
+                                      type: string
+                                    version:
+                                      description: 'Version: Gets or sets Version
+                                        of the framework.'
+                                      type: string
+                                  type: object
+                                type: array
+                              displayName:
+                                description: 'DisplayName: Gets or sets the display
+                                  name.'
+                                type: string
+                              iisWebServer:
+                                description: 'IisWebServer: IISWeb server.'
+                                properties:
+                                  displayName:
+                                    description: 'DisplayName: Gets or sets the display
+                                      name.'
+                                    type: string
+                                  ipAddresses:
+                                    description: 'IpAddresses: Gets or sets list of
+                                      ip addresses.'
+                                    items:
+                                      type: string
+                                    type: array
+                                  machines:
+                                    description: 'Machines: Gets or sets the list
+                                      of machines.'
+                                    items:
+                                      type: string
+                                    type: array
+                                  operatingSystemDetails:
+                                    properties:
+                                      os:
+                                        enum:
+                                        - Linux
+                                        - Windows
+                                        type: string
+                                      osArchitecture:
+                                        type: string
+                                      osName:
+                                        type: string
+                                      osVersion:
+                                        type: string
+                                    type: object
+                                  rootConfigurationLocation:
+                                    description: 'RootConfigurationLocation: Gets
+                                      or sets the server root configuration location.'
+                                    type: string
+                                  runAsAccountId:
+                                    description: 'RunAsAccountId: Gets or sets the
+                                      run as account id.'
+                                    type: string
+                                  serverFqdn:
+                                    description: 'ServerFqdn: Gets or sets the server
+                                      FQDN.'
+                                    type: string
+                                  serverId:
+                                    description: 'ServerId: Gets or sets the web server
+                                      id.'
+                                    type: string
+                                  serverName:
+                                    description: 'ServerName: Gets or sets the web
+                                      server name.'
+                                    type: string
+                                  version:
+                                    description: 'Version: Gets or sets the server
+                                      version.'
+                                    type: string
+                                  webApplications:
+                                    description: 'WebApplications: Gets or sets the
+                                      list of web applications.'
+                                    items:
+                                      type: string
+                                    type: array
+                                type: object
+                              limits:
+                                description: 'Limits: Resource Requirements.'
+                                properties:
+                                  cpu:
+                                    description: 'Cpu: Gets or sets the Cpu requirement.'
+                                    type: string
+                                  memory:
+                                    description: 'Memory: Gets or sets the Memory
+                                      requirement.'
+                                    type: string
+                                type: object
+                              path:
+                                description: 'Path: Second level entity for virtual
+                                  directories.'
+                                properties:
+                                  physical:
+                                    description: 'Physical: Gets or sets the physical
+                                      path of the directory on the web server.'
+                                    type: string
+                                  virtual:
+                                    description: 'Virtual: Gets or sets the virtual
+                                      path for the directory.'
+                                    type: string
+                                type: object
+                              primaryFramework:
+                                description: 'PrimaryFramework: Framework specific
+                                  data for a web application.'
+                                properties:
+                                  name:
+                                    description: 'Name: Gets or sets Name of the framework.'
+                                    type: string
+                                  version:
+                                    description: 'Version: Gets or sets Version of
+                                      the framework.'
+                                    type: string
+                                type: object
+                              requests:
+                                description: 'Requests: Resource Requirements.'
+                                properties:
+                                  cpu:
+                                    description: 'Cpu: Gets or sets the Cpu requirement.'
+                                    type: string
+                                  memory:
+                                    description: 'Memory: Gets or sets the Memory
+                                      requirement.'
+                                    type: string
+                                type: object
+                              virtualApplications:
+                                description: 'VirtualApplications: Gets or sets the
+                                  list of application units for the web site.'
+                                items:
+                                  description: IIS virtual application details.
+                                  properties:
+                                    directories:
+                                      description: 'Directories: Gets or sets the
+                                        list of directories.'
+                                      items:
+                                        description: Second level entity for virtual
+                                          directories.
+                                        properties:
+                                          physical:
+                                            description: 'Physical: Gets or sets the
+                                              physical path of the directory on the
+                                              web server.'
+                                            type: string
+                                          virtual:
+                                            description: 'Virtual: Gets or sets the
+                                              virtual path for the directory.'
+                                            type: string
+                                        type: object
+                                      type: array
+                                    path:
+                                      description: 'Path: Second level entity for
+                                        virtual directories.'
+                                      properties:
+                                        physical:
+                                          description: 'Physical: Gets or sets the
+                                            physical path of the directory on the
+                                            web server.'
+                                          type: string
+                                        virtual:
+                                          description: 'Virtual: Gets or sets the
+                                            virtual path for the directory.'
+                                          type: string
+                                      type: object
+                                  type: object
+                                type: array
+                              webServerId:
+                                description: 'WebServerId: Gets or sets the web server
+                                  id.'
+                                type: string
+                              webServerName:
+                                description: 'WebServerName: Gets or sets the web
+                                  server name.'
+                                type: string
+                            type: object
+                          instanceType:
+                            description: 'InstanceType: Gets or sets the instance
+                              type.'
+                            enum:
+                            - IISWorkload
+                            type: string
+                          webAppArmReference:
+                            description: 'WebAppArmReference: Gets or sets the Web
+                              application ARM id.'
+                            properties:
+                              armId:
+                                description: |-
+                                  ARMID is a string of the form /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}.
+                                  The /resourcegroups/{resourceGroupName} bit is optional as some resources are scoped at the subscription level
+                                  ARMID is mutually exclusive with Group, Kind, Namespace and Name.
+                                pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                                type: string
+                              group:
+                                description: Group is the Kubernetes group of the
+                                  resource.
+                                type: string
+                              kind:
+                                description: Kind is the Kubernetes kind of the resource.
+                                type: string
+                              name:
+                                description: Name is the Kubernetes name of the resource.
+                                type: string
+                            type: object
+                          webAppSiteName:
+                            description: 'WebAppSiteName: Gets or sets the Web application
+                              site name.'
+                            type: string
+                        required:
+                        - instanceType
+                        type: object
                     type: object
                   displayName:
                     description: 'DisplayName: Gets or sets the display name.'
@@ -332,17 +1238,843 @@ spec:
                     type: object
                   customProperties:
                     properties:
-                      instanceType:
-                        description: 'InstanceType: Gets or sets the instance type.'
-                        type: string
-                      webAppArmId:
-                        description: 'WebAppArmId: Gets or sets the Web application
-                          ARM id.'
-                        type: string
-                      webAppSiteName:
-                        description: 'WebAppSiteName: Gets or sets the Web application
-                          site name.'
-                        type: string
+                      apacheTomcatWorkload:
+                        description: 'ApacheTomcat: Mutually exclusive with all other
+                          properties'
+                        properties:
+                          apacheTomcatWebApplication:
+                            description: 'ApacheTomcatWebApplication: ApacheTomcat
+                              web application.'
+                            properties:
+                              applicationId:
+                                description: 'ApplicationId: Gets or sets the web
+                                  application id.'
+                                type: string
+                              applicationName:
+                                description: 'ApplicationName: Gets or sets the web
+                                  application name.'
+                                type: string
+                              applicationScratchPath:
+                                description: 'ApplicationScratchPath: Gets or sets
+                                  application scratch path.'
+                                type: string
+                              bindings:
+                                description: 'Bindings: Gets or sets the bindings
+                                  for the application.'
+                                items:
+                                  description: Binding for a web application.
+                                  properties:
+                                    cert:
+                                      description: 'Cert: WebApplication certificate.'
+                                      properties:
+                                        certNeeded:
+                                          description: 'CertNeeded: Gets or sets a
+                                            value indicating whether certificate is
+                                            needed or not.'
+                                          type: boolean
+                                        certProvided:
+                                          description: 'CertProvided: Gets or sets
+                                            a value indicating whether certificate
+                                            is provided or not.'
+                                          type: boolean
+                                        secretStore:
+                                          description: 'SecretStore: Gets or sets
+                                            the type of secret store for the certificate.'
+                                          type: string
+                                      type: object
+                                    hostName:
+                                      description: 'HostName: Gets or sets the binding
+                                        host name.'
+                                      type: string
+                                    id:
+                                      description: 'Id: Gets the ID.'
+                                      type: string
+                                    ipAddress:
+                                      description: 'IpAddress: Gets or sets the IP
+                                        Address.'
+                                      type: string
+                                    port:
+                                      description: 'Port: Gets or sets the application
+                                        port.'
+                                      type: string
+                                    portMapping:
+                                      description: 'PortMapping: WebApplication port
+                                        mapping.'
+                                      properties:
+                                        externalPort:
+                                          description: 'ExternalPort: Gets or sets
+                                            the External Port.'
+                                          type: integer
+                                        internalPort:
+                                          description: 'InternalPort: Gets or sets
+                                            the Internal Port.'
+                                          type: integer
+                                      type: object
+                                    protocol:
+                                      description: 'Protocol: Gets or sets the protocol.'
+                                      type: string
+                                  type: object
+                                type: array
+                              configurations:
+                                description: 'Configurations: Gets or sets application
+                                  configuration.'
+                                items:
+                                  description: Class for web application configurations.
+                                  properties:
+                                    filePath:
+                                      description: 'FilePath: Gets or sets the configuration
+                                        file path.'
+                                      type: string
+                                    id:
+                                      description: 'Id: Gets the ID.'
+                                      type: string
+                                    identifier:
+                                      description: 'Identifier: Gets or sets the identifier
+                                        for the configuration.'
+                                      type: string
+                                    isDeploymentTimeEditable:
+                                      description: 'IsDeploymentTimeEditable: Gets
+                                        or sets a value indicating whether the configuration
+                                        is edited or not by the user.'
+                                      type: boolean
+                                    localFilePath:
+                                      description: 'LocalFilePath: Gets or sets the
+                                        configuration local file path.'
+                                      type: string
+                                    name:
+                                      description: 'Name: Gets or sets the configuration
+                                        name.'
+                                      type: string
+                                    secretStoreDetails:
+                                      properties:
+                                        secretStore:
+                                          type: string
+                                        secretStoreProperties:
+                                          properties:
+                                            inputType:
+                                              type: string
+                                            secretStoreId:
+                                              type: string
+                                          type: object
+                                      type: object
+                                    section:
+                                      description: 'Section: Gets or sets the configuration
+                                        section in the file.'
+                                      type: string
+                                    targetFilePath:
+                                      description: 'TargetFilePath: Gets or sets the
+                                        configuration target file path.'
+                                      type: string
+                                    type:
+                                      description: 'Type: Gets or sets the configuration
+                                        type.'
+                                      type: string
+                                  type: object
+                                type: array
+                              directories:
+                                description: 'Directories: Gets or sets application
+                                  directories.'
+                                items:
+                                  description: WebApplication directory structure.
+                                  properties:
+                                    id:
+                                      description: 'Id: Gets the unique id corresponding
+                                        to the application directory.'
+                                      type: string
+                                    isEditable:
+                                      description: |-
+                                        IsEditable: Gets or sets a value indicating whether the directory object is editable.
+                                        True when the directory is added as an optional directory, false when discovery is done
+                                        manually.
+                                      type: boolean
+                                    sourcePaths:
+                                      description: 'SourcePaths: Gets or sets the
+                                        paths of the directory on the source machine.'
+                                      items:
+                                        type: string
+                                      type: array
+                                    sourceSize:
+                                      description: 'SourceSize: Gets or sets the size
+                                        of the directory on the source machine.'
+                                      type: string
+                                    storageProfile:
+                                      description: 'StorageProfile: Storage profile
+                                        for the directory on the target container.'
+                                      properties:
+                                        azureFileShareProfile:
+                                          description: |-
+                                            AzureFileShareProfile: Azure file share profile for hydration of application folders not mounted on
+                                            the container file system.
+                                          properties:
+                                            azureFileShareDirPath:
+                                              description: 'AzureFileShareDirPath:
+                                                Gets or sets the cloud directory path
+                                                of the directory on azure file share.'
+                                              type: string
+                                            azureFileShareName:
+                                              description: 'AzureFileShareName: Gets
+                                                or sets the name of the azure file
+                                                share.'
+                                              type: string
+                                            azureFileShareResourceGroup:
+                                              description: 'AzureFileShareResourceGroup:
+                                                Gets or sets the name of the azure
+                                                file share resource group.'
+                                              type: string
+                                            azureFileShareStorageAccount:
+                                              description: 'AzureFileShareStorageAccount:
+                                                Gets or sets the name of the azure
+                                                file share storage account.'
+                                              type: string
+                                            azureFileShareSubscriptionId:
+                                              description: 'AzureFileShareSubscriptionId:
+                                                Gets or sets the subscription id of
+                                                the azure file share.'
+                                              type: string
+                                          type: object
+                                        hydrationStorageProviderType:
+                                          description: |-
+                                            HydrationStorageProviderType: Gets or sets the storage provider type on the target.
+                                            Applicable when StorageProjectionType is not ContainerFileSystem.
+                                          type: string
+                                        persistentVolumeId:
+                                          description: |-
+                                            PersistentVolumeId: Gets or sets the target persistent volume id.
+                                            Applicable when StorageProjectionType is PersistentVolume and on using an
+                                            existing PersistentVolume.
+                                          type: string
+                                        storageAccessType:
+                                          description: 'StorageAccessType: Gets or
+                                            sets the target storage access type.'
+                                          type: string
+                                        storageProjectionType:
+                                          description: 'StorageProjectionType: Gets
+                                            or sets the target projection type.'
+                                          type: string
+                                        targetName:
+                                          description: 'TargetName: Gets or sets the
+                                            name of the projected volume on the target
+                                            environment.'
+                                          type: string
+                                        targetSize:
+                                          description: |-
+                                            TargetSize: Gets or sets the storage size on the target.
+                                            Applicable when StorageProjectionType is PersistentVolume and on creating a new
+                                            PersistentVolume.
+                                          type: string
+                                      type: object
+                                  type: object
+                                type: array
+                              discoveredFrameworks:
+                                description: 'DiscoveredFrameworks: Gets or sets the
+                                  discovered frameworks of application.'
+                                items:
+                                  description: Framework specific data for a web application.
+                                  properties:
+                                    id:
+                                      description: 'Id: Gets the ID.'
+                                      type: string
+                                    name:
+                                      description: 'Name: Gets or sets Name of the
+                                        framework.'
+                                      type: string
+                                    version:
+                                      description: 'Version: Gets or sets Version
+                                        of the framework.'
+                                      type: string
+                                  type: object
+                                type: array
+                              displayName:
+                                description: 'DisplayName: Gets or sets the display
+                                  name.'
+                                type: string
+                              limits:
+                                description: 'Limits: Resource Requirements.'
+                                properties:
+                                  cpu:
+                                    description: 'Cpu: Gets or sets the Cpu requirement.'
+                                    type: string
+                                  memory:
+                                    description: 'Memory: Gets or sets the Memory
+                                      requirement.'
+                                    type: string
+                                type: object
+                              path:
+                                description: 'Path: Second level entity for virtual
+                                  directories.'
+                                properties:
+                                  id:
+                                    description: 'Id: Gets the ID.'
+                                    type: string
+                                  physical:
+                                    description: 'Physical: Gets or sets the physical
+                                      path of the directory on the web server.'
+                                    type: string
+                                  virtual:
+                                    description: 'Virtual: Gets or sets the virtual
+                                      path for the directory.'
+                                    type: string
+                                type: object
+                              primaryFramework:
+                                description: 'PrimaryFramework: Framework specific
+                                  data for a web application.'
+                                properties:
+                                  id:
+                                    description: 'Id: Gets the ID.'
+                                    type: string
+                                  name:
+                                    description: 'Name: Gets or sets Name of the framework.'
+                                    type: string
+                                  version:
+                                    description: 'Version: Gets or sets Version of
+                                      the framework.'
+                                    type: string
+                                type: object
+                              requests:
+                                description: 'Requests: Resource Requirements.'
+                                properties:
+                                  cpu:
+                                    description: 'Cpu: Gets or sets the Cpu requirement.'
+                                    type: string
+                                  memory:
+                                    description: 'Memory: Gets or sets the Memory
+                                      requirement.'
+                                    type: string
+                                type: object
+                              webServerId:
+                                description: 'WebServerId: Gets or sets the web server
+                                  id.'
+                                type: string
+                              webServerName:
+                                description: 'WebServerName: Gets or sets the web
+                                  server name.'
+                                type: string
+                            type: object
+                          instanceType:
+                            description: 'InstanceType: Gets or sets the instance
+                              type.'
+                            type: string
+                          webAppArmId:
+                            description: 'WebAppArmId: Gets or sets the Web application
+                              ARM id.'
+                            type: string
+                          webAppSiteName:
+                            description: 'WebAppSiteName: Gets or sets the Web application
+                              site name.'
+                            type: string
+                        type: object
+                      iisWorkload:
+                        description: 'IIS: Mutually exclusive with all other properties'
+                        properties:
+                          containerName:
+                            description: 'ContainerName: Gets or sets the container
+                              Id.'
+                            type: string
+                          fileshareName:
+                            description: 'FileshareName: Gets or sets the fileshare
+                              name.'
+                            type: string
+                          iisWebApplication:
+                            description: 'IisWebApplication: IISWeb application.'
+                            properties:
+                              applicationId:
+                                description: 'ApplicationId: Gets or sets the web
+                                  application id.'
+                                type: string
+                              applicationName:
+                                description: 'ApplicationName: Gets or sets the web
+                                  application name.'
+                                type: string
+                              applicationScratchPath:
+                                description: 'ApplicationScratchPath: Gets or sets
+                                  application scratch path.'
+                                type: string
+                              applications:
+                                description: 'Applications: Gets or sets the list
+                                  of applications for the IIS web site.'
+                                items:
+                                  description: IISApplication details.
+                                  properties:
+                                    applicationPoolName:
+                                      description: 'ApplicationPoolName: Gets or sets
+                                        the application pool name.'
+                                      type: string
+                                    directories:
+                                      description: 'Directories: Gets or sets the
+                                        list of directories.'
+                                      items:
+                                        description: Second level entity for virtual
+                                          directories.
+                                        properties:
+                                          id:
+                                            description: 'Id: Gets the ID.'
+                                            type: string
+                                          physical:
+                                            description: 'Physical: Gets or sets the
+                                              physical path of the directory on the
+                                              web server.'
+                                            type: string
+                                          virtual:
+                                            description: 'Virtual: Gets or sets the
+                                              virtual path for the directory.'
+                                            type: string
+                                        type: object
+                                      type: array
+                                    enable32BitApiOnWin64:
+                                      description: 'Enable32BitApiOnWin64: Gets or
+                                        sets a value indicating whether 32 bit applications
+                                        are allowed to run on 64 bit.'
+                                      type: boolean
+                                    id:
+                                      description: 'Id: Gets the ID.'
+                                      type: string
+                                    managedPipelineMode:
+                                      description: 'ManagedPipelineMode: Gets or sets
+                                        the managed pipeline mode.'
+                                      type: string
+                                    path:
+                                      description: 'Path: Second level entity for
+                                        virtual directories.'
+                                      properties:
+                                        id:
+                                          description: 'Id: Gets the ID.'
+                                          type: string
+                                        physical:
+                                          description: 'Physical: Gets or sets the
+                                            physical path of the directory on the
+                                            web server.'
+                                          type: string
+                                        virtual:
+                                          description: 'Virtual: Gets or sets the
+                                            virtual path for the directory.'
+                                          type: string
+                                      type: object
+                                    runtimeVersion:
+                                      description: 'RuntimeVersion: Gets or sets the
+                                        runtime version.'
+                                      type: string
+                                  type: object
+                                type: array
+                              bindings:
+                                description: 'Bindings: Gets or sets the bindings
+                                  for the application.'
+                                items:
+                                  description: Binding for a web application.
+                                  properties:
+                                    cert:
+                                      description: 'Cert: WebApplication certificate.'
+                                      properties:
+                                        certNeeded:
+                                          description: 'CertNeeded: Gets or sets a
+                                            value indicating whether certificate is
+                                            needed or not.'
+                                          type: boolean
+                                        certProvided:
+                                          description: 'CertProvided: Gets or sets
+                                            a value indicating whether certificate
+                                            is provided or not.'
+                                          type: boolean
+                                        secretStore:
+                                          description: 'SecretStore: Gets or sets
+                                            the type of secret store for the certificate.'
+                                          type: string
+                                      type: object
+                                    hostName:
+                                      description: 'HostName: Gets or sets the binding
+                                        host name.'
+                                      type: string
+                                    id:
+                                      description: 'Id: Gets the ID.'
+                                      type: string
+                                    ipAddress:
+                                      description: 'IpAddress: Gets or sets the IP
+                                        Address.'
+                                      type: string
+                                    port:
+                                      description: 'Port: Gets or sets the application
+                                        port.'
+                                      type: string
+                                    portMapping:
+                                      description: 'PortMapping: WebApplication port
+                                        mapping.'
+                                      properties:
+                                        externalPort:
+                                          description: 'ExternalPort: Gets or sets
+                                            the External Port.'
+                                          type: integer
+                                        internalPort:
+                                          description: 'InternalPort: Gets or sets
+                                            the Internal Port.'
+                                          type: integer
+                                      type: object
+                                    protocol:
+                                      description: 'Protocol: Gets or sets the protocol.'
+                                      type: string
+                                  type: object
+                                type: array
+                              configurations:
+                                description: 'Configurations: Gets or sets application
+                                  configuration.'
+                                items:
+                                  description: Class for web application configurations.
+                                  properties:
+                                    filePath:
+                                      description: 'FilePath: Gets or sets the configuration
+                                        file path.'
+                                      type: string
+                                    id:
+                                      description: 'Id: Gets the ID.'
+                                      type: string
+                                    identifier:
+                                      description: 'Identifier: Gets or sets the identifier
+                                        for the configuration.'
+                                      type: string
+                                    isDeploymentTimeEditable:
+                                      description: 'IsDeploymentTimeEditable: Gets
+                                        or sets a value indicating whether the configuration
+                                        is edited or not by the user.'
+                                      type: boolean
+                                    localFilePath:
+                                      description: 'LocalFilePath: Gets or sets the
+                                        configuration local file path.'
+                                      type: string
+                                    name:
+                                      description: 'Name: Gets or sets the configuration
+                                        name.'
+                                      type: string
+                                    secretStoreDetails:
+                                      properties:
+                                        secretStore:
+                                          type: string
+                                        secretStoreProperties:
+                                          properties:
+                                            inputType:
+                                              type: string
+                                            secretStoreId:
+                                              type: string
+                                          type: object
+                                      type: object
+                                    section:
+                                      description: 'Section: Gets or sets the configuration
+                                        section in the file.'
+                                      type: string
+                                    targetFilePath:
+                                      description: 'TargetFilePath: Gets or sets the
+                                        configuration target file path.'
+                                      type: string
+                                    type:
+                                      description: 'Type: Gets or sets the configuration
+                                        type.'
+                                      type: string
+                                  type: object
+                                type: array
+                              directories:
+                                description: 'Directories: Gets or sets application
+                                  directories.'
+                                items:
+                                  description: WebApplication directory structure.
+                                  properties:
+                                    id:
+                                      description: 'Id: Gets the unique id corresponding
+                                        to the application directory.'
+                                      type: string
+                                    isEditable:
+                                      description: |-
+                                        IsEditable: Gets or sets a value indicating whether the directory object is editable.
+                                        True when the directory is added as an optional directory, false when discovery is done
+                                        manually.
+                                      type: boolean
+                                    sourcePaths:
+                                      description: 'SourcePaths: Gets or sets the
+                                        paths of the directory on the source machine.'
+                                      items:
+                                        type: string
+                                      type: array
+                                    sourceSize:
+                                      description: 'SourceSize: Gets or sets the size
+                                        of the directory on the source machine.'
+                                      type: string
+                                    storageProfile:
+                                      description: 'StorageProfile: Storage profile
+                                        for the directory on the target container.'
+                                      properties:
+                                        azureFileShareProfile:
+                                          description: |-
+                                            AzureFileShareProfile: Azure file share profile for hydration of application folders not mounted on
+                                            the container file system.
+                                          properties:
+                                            azureFileShareDirPath:
+                                              description: 'AzureFileShareDirPath:
+                                                Gets or sets the cloud directory path
+                                                of the directory on azure file share.'
+                                              type: string
+                                            azureFileShareName:
+                                              description: 'AzureFileShareName: Gets
+                                                or sets the name of the azure file
+                                                share.'
+                                              type: string
+                                            azureFileShareResourceGroup:
+                                              description: 'AzureFileShareResourceGroup:
+                                                Gets or sets the name of the azure
+                                                file share resource group.'
+                                              type: string
+                                            azureFileShareStorageAccount:
+                                              description: 'AzureFileShareStorageAccount:
+                                                Gets or sets the name of the azure
+                                                file share storage account.'
+                                              type: string
+                                            azureFileShareSubscriptionId:
+                                              description: 'AzureFileShareSubscriptionId:
+                                                Gets or sets the subscription id of
+                                                the azure file share.'
+                                              type: string
+                                          type: object
+                                        hydrationStorageProviderType:
+                                          description: |-
+                                            HydrationStorageProviderType: Gets or sets the storage provider type on the target.
+                                            Applicable when StorageProjectionType is not ContainerFileSystem.
+                                          type: string
+                                        persistentVolumeId:
+                                          description: |-
+                                            PersistentVolumeId: Gets or sets the target persistent volume id.
+                                            Applicable when StorageProjectionType is PersistentVolume and on using an
+                                            existing PersistentVolume.
+                                          type: string
+                                        storageAccessType:
+                                          description: 'StorageAccessType: Gets or
+                                            sets the target storage access type.'
+                                          type: string
+                                        storageProjectionType:
+                                          description: 'StorageProjectionType: Gets
+                                            or sets the target projection type.'
+                                          type: string
+                                        targetName:
+                                          description: 'TargetName: Gets or sets the
+                                            name of the projected volume on the target
+                                            environment.'
+                                          type: string
+                                        targetSize:
+                                          description: |-
+                                            TargetSize: Gets or sets the storage size on the target.
+                                            Applicable when StorageProjectionType is PersistentVolume and on creating a new
+                                            PersistentVolume.
+                                          type: string
+                                      type: object
+                                  type: object
+                                type: array
+                              discoveredFrameworks:
+                                description: 'DiscoveredFrameworks: Gets or sets the
+                                  discovered frameworks of application.'
+                                items:
+                                  description: Framework specific data for a web application.
+                                  properties:
+                                    id:
+                                      description: 'Id: Gets the ID.'
+                                      type: string
+                                    name:
+                                      description: 'Name: Gets or sets Name of the
+                                        framework.'
+                                      type: string
+                                    version:
+                                      description: 'Version: Gets or sets Version
+                                        of the framework.'
+                                      type: string
+                                  type: object
+                                type: array
+                              displayName:
+                                description: 'DisplayName: Gets or sets the display
+                                  name.'
+                                type: string
+                              iisWebServer:
+                                description: 'IisWebServer: IISWeb server.'
+                                properties:
+                                  displayName:
+                                    description: 'DisplayName: Gets or sets the display
+                                      name.'
+                                    type: string
+                                  ipAddresses:
+                                    description: 'IpAddresses: Gets or sets list of
+                                      ip addresses.'
+                                    items:
+                                      type: string
+                                    type: array
+                                  machines:
+                                    description: 'Machines: Gets or sets the list
+                                      of machines.'
+                                    items:
+                                      type: string
+                                    type: array
+                                  operatingSystemDetails:
+                                    properties:
+                                      os:
+                                        type: string
+                                      osArchitecture:
+                                        type: string
+                                      osName:
+                                        type: string
+                                      osVersion:
+                                        type: string
+                                    type: object
+                                  rootConfigurationLocation:
+                                    description: 'RootConfigurationLocation: Gets
+                                      or sets the server root configuration location.'
+                                    type: string
+                                  runAsAccountId:
+                                    description: 'RunAsAccountId: Gets or sets the
+                                      run as account id.'
+                                    type: string
+                                  serverFqdn:
+                                    description: 'ServerFqdn: Gets or sets the server
+                                      FQDN.'
+                                    type: string
+                                  serverId:
+                                    description: 'ServerId: Gets or sets the web server
+                                      id.'
+                                    type: string
+                                  serverName:
+                                    description: 'ServerName: Gets or sets the web
+                                      server name.'
+                                    type: string
+                                  version:
+                                    description: 'Version: Gets or sets the server
+                                      version.'
+                                    type: string
+                                  webApplications:
+                                    description: 'WebApplications: Gets or sets the
+                                      list of web applications.'
+                                    items:
+                                      type: string
+                                    type: array
+                                type: object
+                              limits:
+                                description: 'Limits: Resource Requirements.'
+                                properties:
+                                  cpu:
+                                    description: 'Cpu: Gets or sets the Cpu requirement.'
+                                    type: string
+                                  memory:
+                                    description: 'Memory: Gets or sets the Memory
+                                      requirement.'
+                                    type: string
+                                type: object
+                              path:
+                                description: 'Path: Second level entity for virtual
+                                  directories.'
+                                properties:
+                                  id:
+                                    description: 'Id: Gets the ID.'
+                                    type: string
+                                  physical:
+                                    description: 'Physical: Gets or sets the physical
+                                      path of the directory on the web server.'
+                                    type: string
+                                  virtual:
+                                    description: 'Virtual: Gets or sets the virtual
+                                      path for the directory.'
+                                    type: string
+                                type: object
+                              primaryFramework:
+                                description: 'PrimaryFramework: Framework specific
+                                  data for a web application.'
+                                properties:
+                                  id:
+                                    description: 'Id: Gets the ID.'
+                                    type: string
+                                  name:
+                                    description: 'Name: Gets or sets Name of the framework.'
+                                    type: string
+                                  version:
+                                    description: 'Version: Gets or sets Version of
+                                      the framework.'
+                                    type: string
+                                type: object
+                              requests:
+                                description: 'Requests: Resource Requirements.'
+                                properties:
+                                  cpu:
+                                    description: 'Cpu: Gets or sets the Cpu requirement.'
+                                    type: string
+                                  memory:
+                                    description: 'Memory: Gets or sets the Memory
+                                      requirement.'
+                                    type: string
+                                type: object
+                              virtualApplications:
+                                description: 'VirtualApplications: Gets or sets the
+                                  list of application units for the web site.'
+                                items:
+                                  description: IIS virtual application details.
+                                  properties:
+                                    directories:
+                                      description: 'Directories: Gets or sets the
+                                        list of directories.'
+                                      items:
+                                        description: Second level entity for virtual
+                                          directories.
+                                        properties:
+                                          id:
+                                            description: 'Id: Gets the ID.'
+                                            type: string
+                                          physical:
+                                            description: 'Physical: Gets or sets the
+                                              physical path of the directory on the
+                                              web server.'
+                                            type: string
+                                          virtual:
+                                            description: 'Virtual: Gets or sets the
+                                              virtual path for the directory.'
+                                            type: string
+                                        type: object
+                                      type: array
+                                    id:
+                                      description: 'Id: Gets the ID.'
+                                      type: string
+                                    isVirtualDirectory:
+                                      description: 'IsVirtualDirectory: Gets a value
+                                        indicating whether the application corresponds
+                                        to a directory.'
+                                      type: boolean
+                                    path:
+                                      description: 'Path: Second level entity for
+                                        virtual directories.'
+                                      properties:
+                                        id:
+                                          description: 'Id: Gets the ID.'
+                                          type: string
+                                        physical:
+                                          description: 'Physical: Gets or sets the
+                                            physical path of the directory on the
+                                            web server.'
+                                          type: string
+                                        virtual:
+                                          description: 'Virtual: Gets or sets the
+                                            virtual path for the directory.'
+                                          type: string
+                                      type: object
+                                  type: object
+                                type: array
+                              webServerId:
+                                description: 'WebServerId: Gets or sets the web server
+                                  id.'
+                                type: string
+                              webServerName:
+                                description: 'WebServerName: Gets or sets the web
+                                  server name.'
+                                type: string
+                            type: object
+                          instanceType:
+                            description: 'InstanceType: Gets or sets the instance
+                              type.'
+                            type: string
+                          webAppArmId:
+                            description: 'WebAppArmId: Gets or sets the Web application
+                              ARM id.'
+                            type: string
+                          webAppSiteName:
+                            description: 'WebAppSiteName: Gets or sets the Web application
+                              site name.'
+                            type: string
+                        type: object
                     type: object
                   displayName:
                     description: 'DisplayName: Gets or sets the display name.'
