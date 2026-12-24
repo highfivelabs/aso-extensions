@@ -1289,12 +1289,12 @@ func init() {
 	}}
 	// Intune's policies are the tenant's, and so are their apps and groups.
 	const intuneHost = "fef.msua01.manage.microsoft.com"
-	for _, platform := range []string{"Android", "Ios"} {
+	for platform, policies := range map[string]string{"Android": "androidPolicies", "Ios": "iosPolicies"} {
 		policy := inPath(map[string]any{"hostName": intuneHost})
 		f["intune.azure.hfl.dev/"+platform+"Policy"] = policy
 		child := policy
 		child.owner = func(c *conformanceContext) string {
-			return c.add("/providers/Microsoft.Intune/locations/" + intuneHost + "/" + strings.ToLower(platform) + "Policies/protected")
+			return c.add("/providers/Microsoft.Intune/locations/" + intuneHost + "/" + policies + "/protected")
 		}
 		f["intune.azure.hfl.dev/"+platform+"PoliciesApp"] = child
 		f["intune.azure.hfl.dev/"+platform+"PoliciesGroup"] = child
