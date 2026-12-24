@@ -4777,12 +4777,12 @@ func VMAttributeMinMaxDoubleGenerator() *rapid.Generator[VMAttributeMinMaxDouble
 		return vmAttributeMinMaxDoubleGenerator
 	}
 
-	ptrInt := rapid.Ptr(rapid.Int(), true)
+	ptrFloat64 := rapid.Ptr(rapid.Float64(), true)
 
 	vmAttributeMinMaxDoubleGenerator = rapid.Custom(func(t *rapid.T) VMAttributeMinMaxDouble {
 		var result VMAttributeMinMaxDouble
-		result.Max = ptrInt.Draw(t, "Max")
-		result.Min = ptrInt.Draw(t, "Min")
+		result.Max = ptrFloat64.Draw(t, "Max")
+		result.Min = ptrFloat64.Draw(t, "Min")
 		return result
 	})
 

@@ -10,6 +10,7 @@ rules:
   - aadiam.azure.hfl.dev
   - alertsmanagement.azure.hfl.dev
   - analysisservices.azure.hfl.dev
+  - anyscale.azure.hfl.dev
   - apicenter.azure.hfl.dev
   - apimanagement.azure.hfl.dev
   - app.azure.hfl.dev
@@ -27,6 +28,7 @@ rules:
   - batch.azure.hfl.dev
   - cache.azure.hfl.dev
   - cdn.azure.hfl.dev
+  - certificateregistration.azure.hfl.dev
   - chaos.azure.hfl.dev
   - cloudngfw.azure.hfl.dev
   - codesigning.azure.hfl.dev
@@ -58,6 +60,7 @@ rules:
   - devtestlab.azure.hfl.dev
   - digitaltwins.azure.hfl.dev
   - documentdb.azure.hfl.dev
+  - domainregistration.azure.hfl.dev
   - durabletask.azure.hfl.dev
   - dynatrace.azure.hfl.dev
   - elastic.azure.hfl.dev
@@ -106,6 +109,7 @@ rules:
   - operationalinsights.azure.hfl.dev
   - operationsmanagement.azure.hfl.dev
   - oracle.azure.hfl.dev
+  - peering.azure.hfl.dev
   - policyinsights.azure.hfl.dev
   - powerbidedicated.azure.hfl.dev
   - purestorage.azure.hfl.dev
@@ -147,6 +151,7 @@ rules:
   - aadiam.azure.hfl.dev
   - alertsmanagement.azure.hfl.dev
   - analysisservices.azure.hfl.dev
+  - anyscale.azure.hfl.dev
   - apicenter.azure.hfl.dev
   - apimanagement.azure.hfl.dev
   - app.azure.hfl.dev
@@ -164,6 +169,7 @@ rules:
   - batch.azure.hfl.dev
   - cache.azure.hfl.dev
   - cdn.azure.hfl.dev
+  - certificateregistration.azure.hfl.dev
   - chaos.azure.hfl.dev
   - cloudngfw.azure.hfl.dev
   - codesigning.azure.hfl.dev
@@ -195,6 +201,7 @@ rules:
   - devtestlab.azure.hfl.dev
   - digitaltwins.azure.hfl.dev
   - documentdb.azure.hfl.dev
+  - domainregistration.azure.hfl.dev
   - durabletask.azure.hfl.dev
   - dynatrace.azure.hfl.dev
   - elastic.azure.hfl.dev
@@ -243,6 +250,7 @@ rules:
   - operationalinsights.azure.hfl.dev
   - operationsmanagement.azure.hfl.dev
   - oracle.azure.hfl.dev
+  - peering.azure.hfl.dev
   - policyinsights.azure.hfl.dev
   - powerbidedicated.azure.hfl.dev
   - purestorage.azure.hfl.dev

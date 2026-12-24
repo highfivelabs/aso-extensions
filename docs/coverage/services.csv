@@ -1,5 +1,5 @@
 service,resources_total,resources_official,resources_ours_beyond,attributes_total,attributes_official,attributes_ours_beyond,attributes_uncovered,pct_official,pct_ours_beyond,pct_uncovered,attributes_distinct_total,attributes_distinct_official,attributes_distinct_ours_beyond,attributes_distinct_uncovered,pct_distinct_official,pct_distinct_ours_beyond,pct_distinct_uncovered
-Anyscale.Platform,9,0,0,212,0,0,212,0.0,0.0,100.0,76,0,0,76,0.0,0.0,100.0
+Anyscale.Platform,9,0,8,212,0,210,2,0.0,99.1,0.9,76,0,74,2,0.0,97.4,2.6
 ArizeAi.ObservabilityEval,1,0,1,22,0,22,0,0.0,100.0,0.0,22,0,22,0,0.0,100.0,0.0
 Commvault.ContentStore,5,0,5,66,0,66,0,0.0,100.0,0.0,62,0,62,0,0.0,100.0,0.0
 Dell.Storage,1,0,1,27,0,27,0,0.0,100.0,0.0,27,0,27,0,0.0,100.0,0.0
@@ -51,7 +51,7 @@ Microsoft.BotService,4,0,0,62,0,0,62,0.0,0.0,100.0,62,0,0,62,0.0,0.0,100.0
 Microsoft.Cache,12,9,2,97,78,6,13,80.4,6.2,13.4,97,78,6,13,80.4,6.2,13.4
 Microsoft.Capacity,2,0,0,23,0,0,23,0.0,0.0,100.0,23,0,0,23,0.0,0.0,100.0
 Microsoft.Cdn,18,11,1,250,131,39,80,52.4,15.6,32.0,210,122,33,55,58.1,15.7,26.2
-Microsoft.CertificateRegistration,2,0,0,16,0,0,16,0.0,0.0,100.0,16,0,0,16,0.0,0.0,100.0
+Microsoft.CertificateRegistration,2,0,2,16,0,16,0,0.0,100.0,0.0,16,0,16,0,0.0,100.0,0.0
 Microsoft.Chaos,4,0,3,26,0,22,4,0.0,84.6,15.4,26,0,22,4,0.0,84.6,15.4
 Microsoft.CloudHealth,6,0,0,119,0,0,119,0.0,0.0,100.0,101,0,0,101,0.0,0.0,100.0
 Microsoft.CodeSigning,2,0,2,10,0,10,0,0.0,100.0,0.0,10,0,10,0,0.0,100.0,0.0
@@ -110,7 +110,7 @@ Microsoft.DevTestLab,19,0,19,321,0,321,0,0.0,100.0,0.0,227,0,227,0,0.0,100.0,0.0
 Microsoft.DigitalTwins,4,0,4,44,0,38,6,0.0,86.4,13.6,39,0,38,1,0.0,97.4,2.6
 Microsoft.Discovery,11,0,0,82,0,0,82,0.0,0.0,100.0,78,0,0,78,0.0,0.0,100.0
 Microsoft.DocumentDB,52,19,27,554,250,173,131,45.1,31.2,23.6,469,232,132,105,49.5,28.1,22.4
-Microsoft.DomainRegistration,2,0,0,70,0,0,70,0.0,0.0,100.0,52,0,0,52,0.0,0.0,100.0
+Microsoft.DomainRegistration,2,0,2,70,0,70,0,0.0,100.0,0.0,52,0,52,0,0.0,100.0,0.0
 Microsoft.DurableTask,4,0,4,13,0,11,2,0.0,84.6,15.4,13,0,11,2,0.0,84.6,15.4
 Microsoft.Dynamics365FraudProtection,1,0,0,3,0,0,3,0.0,0.0,100.0,3,0,0,3,0.0,0.0,100.0
 Microsoft.Easm,2,0,0,5,0,0,5,0.0,0.0,100.0,5,0,0,5,0.0,0.0,100.0
@@ -198,7 +198,7 @@ Microsoft.OpenEnergyPlatform,1,0,0,4,0,0,4,0.0,0.0,100.0,4,0,0,4,0.0,0.0,100.0
 Microsoft.OperationalInsights,13,1,11,122,20,84,18,16.4,68.9,14.8,122,20,84,18,16.4,68.9,14.8
 Microsoft.OperationsManagement,3,0,3,17,0,17,0,0.0,100.0,0.0,17,0,17,0,0.0,100.0,0.0
 Microsoft.Orbital,7,0,0,68,0,0,68,0.0,0.0,100.0,68,0,0,68,0.0,0.0,100.0
-Microsoft.Peering,7,0,0,57,0,0,57,0.0,0.0,100.0,48,0,0,48,0.0,0.0,100.0
+Microsoft.Peering,7,0,7,57,0,56,1,0.0,98.2,1.8,48,0,47,1,0.0,97.9,2.1
 Microsoft.PlatformValidation,3,0,0,9,0,0,9,0.0,0.0,100.0,9,0,0,9,0.0,0.0,100.0
 Microsoft.PolicyInsights,2,0,2,18,0,17,1,0.0,94.4,5.6,18,0,17,1,0.0,94.4,5.6
 Microsoft.Portal,6,1,0,37,17,0,20,45.9,0.0,54.1,29,17,0,12,58.6,0.0,41.4

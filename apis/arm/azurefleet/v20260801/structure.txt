@@ -744,29 +744,21 @@ Fleet: Resource
 │   │   │   ├── "HDD"
 │   │   │   └── "SSD"
 │   │   ├── LocalStorageInGiB: *Object (2 properties)
-│   │   │   ├── Max: Validated<*int> (1 rule)
-│   │   │   │   └── Rule 0: Minimum: 0
-│   │   │   └── Min: Validated<*int> (1 rule)
-│   │   │       └── Rule 0: Minimum: 0
+│   │   │   ├── Max: *float64
+│   │   │   └── Min: *float64
 │   │   ├── LocalStorageSupport: *Enum (3 values)
 │   │   │   ├── "Excluded"
 │   │   │   ├── "Included"
 │   │   │   └── "Required"
 │   │   ├── MemoryInGiB: *Object (2 properties)
-│   │   │   ├── Max: Validated<*int> (1 rule)
-│   │   │   │   └── Rule 0: Minimum: 0
-│   │   │   └── Min: Validated<*int> (1 rule)
-│   │   │       └── Rule 0: Minimum: 0
+│   │   │   ├── Max: *float64
+│   │   │   └── Min: *float64
 │   │   ├── MemoryInGiBPerVCpu: *Object (2 properties)
-│   │   │   ├── Max: Validated<*int> (1 rule)
-│   │   │   │   └── Rule 0: Minimum: 0
-│   │   │   └── Min: Validated<*int> (1 rule)
-│   │   │       └── Rule 0: Minimum: 0
+│   │   │   ├── Max: *float64
+│   │   │   └── Min: *float64
 │   │   ├── NetworkBandwidthInMbps: *Object (2 properties)
-│   │   │   ├── Max: Validated<*int> (1 rule)
-│   │   │   │   └── Rule 0: Minimum: 0
-│   │   │   └── Min: Validated<*int> (1 rule)
-│   │   │       └── Rule 0: Minimum: 0
+│   │   │   ├── Max: *float64
+│   │   │   └── Min: *float64
 │   │   ├── NetworkInterfaceCount: *Object (2 properties)
 │   │   │   ├── Max: Validated<*int> (1 rule)
 │   │   │   │   └── Rule 0: Minimum: 0

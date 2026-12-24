@@ -551,10 +551,10 @@ var spotAllocationStrategy_Values = map[string]SpotAllocationStrategy{
 // VMAttributes using double values.
 type VMAttributeMinMaxDouble struct {
 	// Max: Maximum value. Double.MaxValue(1.7976931348623157E+308)
-	Max *int `json:"max,omitempty"`
+	Max *float64 `json:"max,omitempty"`
 
 	// Min: Minimum value. default 0. Double.MinValue()
-	Min *int `json:"min,omitempty"`
+	Min *float64 `json:"min,omitempty"`
 }
 
 // While retrieving VMSizes from CRS, Min = 0 (uint.MinValue) if not specified, Max = 4294967295 (uint.MaxValue) if not

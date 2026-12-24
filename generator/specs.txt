@@ -144,3 +144,7 @@ specification/liftrweightsandbiases
 specification/napster
 specification/liftrcommvault
 specification/github-network
+specification/anyscale
+specification/domainregistration
+specification/certificateregistration
+specification/peering

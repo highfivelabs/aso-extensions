@@ -573,8 +573,8 @@ type UserAssignedIdentityDetails struct {
 // Storage version of v20260801.VMAttributeMinMaxDouble
 // VMAttributes using double values.
 type VMAttributeMinMaxDouble struct {
-	Max         *int                   `json:"max,omitempty"`
-	Min         *int                   `json:"min,omitempty"`
+	Max         *float64               `json:"max,omitempty"`
+	Min         *float64               `json:"min,omitempty"`
 	PropertyBag genruntime.PropertyBag `json:"$propertyBag,omitempty"`
 }
 

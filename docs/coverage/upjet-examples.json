@@ -232,6 +232,21 @@
   ]
  },
  {
+  "group": "certificateregistration.azure.hfl.dev",
+  "version": "v20241101",
+  "kind": "CertificateOrder",
+  "example": "certificateregistration/v1beta1/appservicecertificateorder",
+  "at": "examples/certificateregistration/cluster/v1beta1/appservicecertificateorder.yaml",
+  "slice": "hack/upjet/provider-upjet-azure.json:8275",
+  "spec": {
+   "distinguishedName": "CN=example.com"
+  },
+  "dropped": [
+   "location",
+   "product_type"
+  ]
+ },
+ {
   "group": "compute.azure.hfl.dev",
   "version": "v20260303",
   "kind": "GalleriesApplication",

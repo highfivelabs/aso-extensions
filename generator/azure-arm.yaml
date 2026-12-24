@@ -132,6 +132,10 @@ imports:
   napster: azure-arm/napster.yaml
   commvault: azure-arm/commvault.yaml
   github: azure-arm/github.yaml
+  anyscale: azure-arm/anyscale.yaml
+  domainregistration: azure-arm/domainregistration.yaml
+  certificateregistration: azure-arm/certificateregistration.yaml
+  peering: azure-arm/peering.yaml
   scvmm: azure-arm/scvmm.yaml
   loadtestservice: azure-arm/loadtestservice.yaml
   notificationhubs: azure-arm/notificationhubs.yaml
@@ -289,5 +293,10 @@ status:
       # a partner's provider namespace (provider-namespaces.txt)
       basePath: 'github-network/resource-manager',
       namespace: 'GitHub'
+    },
+    {
+      # a partner's provider namespace (provider-namespaces.txt)
+      basePath: 'anyscale/resource-manager',
+      namespace: 'Anyscale'
     },
   ]
