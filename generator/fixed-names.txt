@@ -29,3 +29,5 @@ service/portalsettings/signin
 service/portalsettings/signup
 sites/networkConfig/virtualNetwork
 sites/slots/networkConfig/virtualNetwork
+clusters/authentications/microsoftEntra
+clusters/authentications/passwordMethod

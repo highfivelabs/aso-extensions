@@ -21,3 +21,5 @@
 # of its own at each fixed name.
 /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HorizonDb/clusters/{clusterName}/authentications/microsoftEntra=Clusters_MicrosoftEntraAuthentication
 /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HorizonDb/clusters/{clusterName}/authentications/passwordMethod=Clusters_PasswordAuthentication
+# A container app's Logic App is an extension of it, in the same provider (docs/plan.md f166).
+/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.App/containerApps/{containerAppName}/providers/Microsoft.App/logicApps/{logicAppName}=ContainerApps_LogicApp
