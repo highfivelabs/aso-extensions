@@ -176,6 +176,7 @@ groups).
 | `0086-generator-enum-azure-names.patch` | ASO's generator, `codegen/storage/property_converter.go`, and a new test beside it: a name in Azure that is one of a few values (a support plan of `Microsoft.Addons`) is a string in the storage version, as any other enum is. It kept the enum type of the API package, which imports the storage package: an import cycle. |
 | `0087-generator-discriminator-order.patch` | ASO's generator, `astmodel/oneof_helpers.go`, and a new test beside it: of two properties that could each tell the variants of a union apart, the discriminator is always the first by name. It took them in the order of a Go map, so HorizonDB's change data capture destination was read by `destinationType` in one run and by `protocol` in the next. |
 | `0088-generator-receiver-hub.patch` | ASO's generator, `astmodel/identifier_factory.go` and its test: a type called `Hub` (Customer Insights) does not name its methods' receiver `hub`, which is what they call the hub version they convert to and from. The generated code did not compile. |
+| `0089-generator-tenant-fixed-segments.patch` | ASO's generator, `jsonast/swagger_type_extractor.go`, and a new test beside it: a resource below a fixed pair of a tenant's path (Intune's `/providers/Microsoft.Intune/locations/{hostName}/iosPolicies/{policyName}`) is the tenant's, as patch 0040 has it for a resource group's. It was taken for a child of the pair, given a resource group for its owner, and sent to an ARM ID that Azure does not have. |
 
 
 ## Moving the pin

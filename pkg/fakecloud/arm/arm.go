@@ -908,6 +908,10 @@ var fixedParents = regexp.MustCompile(`(?i)^(.+)/providers/(Microsoft\.SecurityI
 // dropped database and the location of a Resource Graph offering's activation.
 var fixedChildParents = regexp.MustCompile(`(?i)^(.+/(?:iothubs|groupquotas|vaults|replicationfabrics|service|workspaces|vpnconnections|managedinstances)/[^/]+|.+/providers/microsoft\.web/sites/[^/]+(?:/slots/[^/]+)?|.+/(?:databases|sqlpools)/[^/]+(?:/vulnerabilityassessments/[^/]+)?|.+/providers/microsoft\.resourcegraph/offerings/[^/]+/(?:ontologies|queryendpoints)/[^/]+)/(?:locations/[^/]+|eventhubendpoints/events|resourceproviders/[^/]+|backupfabrics/azure|replicationstorageclassifications/[^/]+|notifications/[^/]+|vpnlinkconnections/[^/]+|restorabledroppeddatabases/[^/]+|hybridconnectionnamespaces/[^/]+|schemas/[^/]+/tables/[^/]+/columns/[^/]+|sqlvulnerabilityassessments/default|rules/[^/]+)$`)
 
+// tenantFixedParent is such a pair of the tenant, which always exists: the host
+// name of its Intune service.
+var tenantFixedParent = regexp.MustCompile(`(?i)^/providers/Microsoft\.Intune/locations/[^/]+$`)
+
 // staticSiteBuild is such a pair too: a static web app's build.
 var staticSiteBuild = regexp.MustCompile(`(?i)^(.+/providers/microsoft\.web/staticsites/[^/]+)/builds/[^/]+$`)
 
@@ -926,7 +930,7 @@ func (a *ARM) isFixedParent(scope string) bool {
 	if m == nil {
 		m = staticSiteBuild.FindStringSubmatch(scope)
 	}
-	return m != nil && a.exists(m[1])
+	return m != nil && a.exists(m[1]) || tenantFixedParent.MatchString(scope)
 }
 
 // tenantRootGroup is the ID of the tenant root management group, whose name
