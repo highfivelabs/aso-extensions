@@ -516,12 +516,18 @@ import (
 	marketplaceordering_v20210101 "github.com/highfivelabs/aso-extensions/apis/arm/marketplaceordering/v20210101"
 	marketplaceordering_v20210101s "github.com/highfivelabs/aso-extensions/apis/arm/marketplaceordering/v20210101/storage"
 	migrate_customizations "github.com/highfivelabs/aso-extensions/apis/arm/migrate/customizations"
+	migrate_v20220501p "github.com/highfivelabs/aso-extensions/apis/arm/migrate/v20220501preview"
+	migrate_v20220501ps "github.com/highfivelabs/aso-extensions/apis/arm/migrate/v20220501preview/storage"
 	migrate_v20230101 "github.com/highfivelabs/aso-extensions/apis/arm/migrate/v20230101"
 	migrate_v20230101s "github.com/highfivelabs/aso-extensions/apis/arm/migrate/v20230101/storage"
 	migrate_v20230801 "github.com/highfivelabs/aso-extensions/apis/arm/migrate/v20230801"
 	migrate_v20230801s "github.com/highfivelabs/aso-extensions/apis/arm/migrate/v20230801/storage"
 	migrate_v20240115 "github.com/highfivelabs/aso-extensions/apis/arm/migrate/v20240115"
 	migrate_v20240115s "github.com/highfivelabs/aso-extensions/apis/arm/migrate/v20240115/storage"
+	migrate_v20240303p "github.com/highfivelabs/aso-extensions/apis/arm/migrate/v20240303preview"
+	migrate_v20240303ps "github.com/highfivelabs/aso-extensions/apis/arm/migrate/v20240303preview/storage"
+	migrate_v20260601p "github.com/highfivelabs/aso-extensions/apis/arm/migrate/v20260601preview"
+	migrate_v20260601ps "github.com/highfivelabs/aso-extensions/apis/arm/migrate/v20260601preview/storage"
 	mission_customizations "github.com/highfivelabs/aso-extensions/apis/arm/mission/customizations"
 	mission_v20260401 "github.com/highfivelabs/aso-extensions/apis/arm/mission/v20260401"
 	mission_v20260401s "github.com/highfivelabs/aso-extensions/apis/arm/mission/v20260401/storage"
@@ -7169,6 +7175,10 @@ func getKnownStorageTypes() []*registration.StorageType {
 	result = append(result, &registration.StorageType{Obj: new(marketplace_v20250101.PrivateStoresCollection)})
 	result = append(result, &registration.StorageType{Obj: new(marketplace_v20250101.PrivateStoresCollectionsOffer)})
 	result = append(result, &registration.StorageType{Obj: new(marketplaceordering_v20210101.Agreement)})
+	result = append(result, &registration.StorageType{Obj: new(migrate_v20220501p.ModernizeProject)})
+	result = append(result, &registration.StorageType{Obj: new(migrate_v20220501p.ModernizeProjectsMigrateAgent)})
+	result = append(result, &registration.StorageType{Obj: new(migrate_v20220501p.ModernizeProjectsWorkloadDeployment)})
+	result = append(result, &registration.StorageType{Obj: new(migrate_v20220501p.ModernizeProjectsWorkloadInstance)})
 	result = append(result, &registration.StorageType{Obj: new(migrate_v20230101.MigrateProject)})
 	result = append(result, &registration.StorageType{Obj: new(migrate_v20230101.MigrateProjectsPrivateEndpointConnection)})
 	result = append(result, &registration.StorageType{Obj: new(migrate_v20230101.MigrateProjectsSolution)})
@@ -7188,6 +7198,18 @@ func getKnownStorageTypes() []*registration.StorageType {
 	result = append(result, &registration.StorageType{Obj: new(migrate_v20240115.AssessmentProjectsSqlcollector)})
 	result = append(result, &registration.StorageType{Obj: new(migrate_v20240115.AssessmentProjectsVmwarecollector)})
 	result = append(result, &registration.StorageType{Obj: new(migrate_v20240115.AssessmentProjectsWebAppCollector)})
+	result = append(result, &registration.StorageType{Obj: new(migrate_v20240303p.AssessmentProjectsAssessment)})
+	result = append(result, &registration.StorageType{Obj: new(migrate_v20240303p.AssessmentProjectsAvsAssessment)})
+	result = append(result, &registration.StorageType{Obj: new(migrate_v20240303p.AssessmentProjectsBusinessCase)})
+	result = append(result, &registration.StorageType{Obj: new(migrate_v20240303p.AssessmentProjectsHeterogeneousAssessment)})
+	result = append(result, &registration.StorageType{Obj: new(migrate_v20240303p.AssessmentProjectsImportSqlCollector)})
+	result = append(result, &registration.StorageType{Obj: new(migrate_v20240303p.AssessmentProjectsSqlAssessment)})
+	result = append(result, &registration.StorageType{Obj: new(migrate_v20240303p.AssessmentProjectsWebAppAssessment)})
+	result = append(result, &registration.StorageType{Obj: new(migrate_v20240303p.AssessmentProjectsWebAppCompoundAssessment)})
+	result = append(result, &registration.StorageType{Obj: new(migrate_v20260601p.MigrateProjectsMigrationEntity)})
+	result = append(result, &registration.StorageType{Obj: new(migrate_v20260601p.MigrateProjectsMigrationEntityGroup)})
+	result = append(result, &registration.StorageType{Obj: new(migrate_v20260601p.MigrateProjectsTask)})
+	result = append(result, &registration.StorageType{Obj: new(migrate_v20260601p.MigrateProjectsWave)})
 	result = append(result, &registration.StorageType{Obj: new(mission_v20260401.Approval)})
 	result = append(result, &registration.StorageType{Obj: new(mission_v20260401.CommunitiesCommunityEndpoint)})
 	result = append(result, &registration.StorageType{Obj: new(mission_v20260401.CommunitiesDedicatedHub)})
@@ -12849,6 +12871,18 @@ func getKnownTypes() []*registration.KnownType {
 	result = append(result, &registration.KnownType{Obj: new(marketplaceordering_v20210101s.Agreement)})
 	result = append(
 		result,
+		&registration.KnownType{Obj: new(migrate_v20220501p.ModernizeProject)},
+		&registration.KnownType{Obj: new(migrate_v20220501p.ModernizeProjectsMigrateAgent)},
+		&registration.KnownType{Obj: new(migrate_v20220501p.ModernizeProjectsWorkloadDeployment)},
+		&registration.KnownType{Obj: new(migrate_v20220501p.ModernizeProjectsWorkloadInstance)})
+	result = append(
+		result,
+		&registration.KnownType{Obj: new(migrate_v20220501ps.ModernizeProject)},
+		&registration.KnownType{Obj: new(migrate_v20220501ps.ModernizeProjectsMigrateAgent)},
+		&registration.KnownType{Obj: new(migrate_v20220501ps.ModernizeProjectsWorkloadDeployment)},
+		&registration.KnownType{Obj: new(migrate_v20220501ps.ModernizeProjectsWorkloadInstance)})
+	result = append(
+		result,
 		&registration.KnownType{Obj: new(migrate_v20230101.MigrateProject)},
 		&registration.KnownType{Obj: new(migrate_v20230101.MigrateProjectsPrivateEndpointConnection)},
 		&registration.KnownType{Obj: new(migrate_v20230101.MigrateProjectsSolution)})
@@ -12891,6 +12925,38 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(migrate_v20240115s.AssessmentProjectsSqlcollector)},
 		&registration.KnownType{Obj: new(migrate_v20240115s.AssessmentProjectsVmwarecollector)},
 		&registration.KnownType{Obj: new(migrate_v20240115s.AssessmentProjectsWebAppCollector)})
+	result = append(
+		result,
+		&registration.KnownType{Obj: new(migrate_v20240303p.AssessmentProjectsAssessment)},
+		&registration.KnownType{Obj: new(migrate_v20240303p.AssessmentProjectsAvsAssessment)},
+		&registration.KnownType{Obj: new(migrate_v20240303p.AssessmentProjectsBusinessCase)},
+		&registration.KnownType{Obj: new(migrate_v20240303p.AssessmentProjectsHeterogeneousAssessment)},
+		&registration.KnownType{Obj: new(migrate_v20240303p.AssessmentProjectsImportSqlCollector)},
+		&registration.KnownType{Obj: new(migrate_v20240303p.AssessmentProjectsSqlAssessment)},
+		&registration.KnownType{Obj: new(migrate_v20240303p.AssessmentProjectsWebAppAssessment)},
+		&registration.KnownType{Obj: new(migrate_v20240303p.AssessmentProjectsWebAppCompoundAssessment)})
+	result = append(
+		result,
+		&registration.KnownType{Obj: new(migrate_v20240303ps.AssessmentProjectsAssessment)},
+		&registration.KnownType{Obj: new(migrate_v20240303ps.AssessmentProjectsAvsAssessment)},
+		&registration.KnownType{Obj: new(migrate_v20240303ps.AssessmentProjectsBusinessCase)},
+		&registration.KnownType{Obj: new(migrate_v20240303ps.AssessmentProjectsHeterogeneousAssessment)},
+		&registration.KnownType{Obj: new(migrate_v20240303ps.AssessmentProjectsImportSqlCollector)},
+		&registration.KnownType{Obj: new(migrate_v20240303ps.AssessmentProjectsSqlAssessment)},
+		&registration.KnownType{Obj: new(migrate_v20240303ps.AssessmentProjectsWebAppAssessment)},
+		&registration.KnownType{Obj: new(migrate_v20240303ps.AssessmentProjectsWebAppCompoundAssessment)})
+	result = append(
+		result,
+		&registration.KnownType{Obj: new(migrate_v20260601p.MigrateProjectsMigrationEntity)},
+		&registration.KnownType{Obj: new(migrate_v20260601p.MigrateProjectsMigrationEntityGroup)},
+		&registration.KnownType{Obj: new(migrate_v20260601p.MigrateProjectsTask)},
+		&registration.KnownType{Obj: new(migrate_v20260601p.MigrateProjectsWave)})
+	result = append(
+		result,
+		&registration.KnownType{Obj: new(migrate_v20260601ps.MigrateProjectsMigrationEntity)},
+		&registration.KnownType{Obj: new(migrate_v20260601ps.MigrateProjectsMigrationEntityGroup)},
+		&registration.KnownType{Obj: new(migrate_v20260601ps.MigrateProjectsTask)},
+		&registration.KnownType{Obj: new(migrate_v20260601ps.MigrateProjectsWave)})
 	result = append(
 		result,
 		&registration.KnownType{Obj: new(mission_v20260401.Approval)},
@@ -14624,12 +14690,18 @@ func createScheme() *runtime.Scheme {
 	_ = marketplace_v20250101s.AddToScheme(scheme)
 	_ = marketplaceordering_v20210101.AddToScheme(scheme)
 	_ = marketplaceordering_v20210101s.AddToScheme(scheme)
+	_ = migrate_v20220501p.AddToScheme(scheme)
+	_ = migrate_v20220501ps.AddToScheme(scheme)
 	_ = migrate_v20230101.AddToScheme(scheme)
 	_ = migrate_v20230101s.AddToScheme(scheme)
 	_ = migrate_v20230801.AddToScheme(scheme)
 	_ = migrate_v20230801s.AddToScheme(scheme)
 	_ = migrate_v20240115.AddToScheme(scheme)
 	_ = migrate_v20240115s.AddToScheme(scheme)
+	_ = migrate_v20240303p.AddToScheme(scheme)
+	_ = migrate_v20240303ps.AddToScheme(scheme)
+	_ = migrate_v20260601p.AddToScheme(scheme)
+	_ = migrate_v20260601ps.AddToScheme(scheme)
 	_ = mission_v20260401.AddToScheme(scheme)
 	_ = mission_v20260401s.AddToScheme(scheme)
 	_ = mongodb_v20250601.AddToScheme(scheme)
@@ -15833,21 +15905,37 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &marketplaceordering_customizations.AgreementExtension{})
 	result = append(result, &migrate_customizations.AssessmentProjectExtension{})
 	result = append(result, &migrate_customizations.AssessmentProjectsAksAssessmentExtension{})
+	result = append(result, &migrate_customizations.AssessmentProjectsAssessmentExtension{})
+	result = append(result, &migrate_customizations.AssessmentProjectsAvsAssessmentExtension{})
+	result = append(result, &migrate_customizations.AssessmentProjectsBusinessCaseExtension{})
 	result = append(result, &migrate_customizations.AssessmentProjectsGroupExtension{})
 	result = append(result, &migrate_customizations.AssessmentProjectsGroupsAssessmentExtension{})
 	result = append(result, &migrate_customizations.AssessmentProjectsGroupsAvsAssessmentExtension{})
 	result = append(result, &migrate_customizations.AssessmentProjectsGroupsSqlAssessmentExtension{})
 	result = append(result, &migrate_customizations.AssessmentProjectsGroupsWebAppAssessmentExtension{})
+	result = append(result, &migrate_customizations.AssessmentProjectsHeterogeneousAssessmentExtension{})
 	result = append(result, &migrate_customizations.AssessmentProjectsHypervcollectorExtension{})
+	result = append(result, &migrate_customizations.AssessmentProjectsImportSqlCollectorExtension{})
 	result = append(result, &migrate_customizations.AssessmentProjectsImportcollectorExtension{})
 	result = append(result, &migrate_customizations.AssessmentProjectsPrivateEndpointConnectionExtension{})
 	result = append(result, &migrate_customizations.AssessmentProjectsServercollectorExtension{})
+	result = append(result, &migrate_customizations.AssessmentProjectsSqlAssessmentExtension{})
 	result = append(result, &migrate_customizations.AssessmentProjectsSqlcollectorExtension{})
 	result = append(result, &migrate_customizations.AssessmentProjectsVmwarecollectorExtension{})
+	result = append(result, &migrate_customizations.AssessmentProjectsWebAppAssessmentExtension{})
 	result = append(result, &migrate_customizations.AssessmentProjectsWebAppCollectorExtension{})
+	result = append(result, &migrate_customizations.AssessmentProjectsWebAppCompoundAssessmentExtension{})
 	result = append(result, &migrate_customizations.MigrateProjectExtension{})
+	result = append(result, &migrate_customizations.MigrateProjectsMigrationEntityExtension{})
+	result = append(result, &migrate_customizations.MigrateProjectsMigrationEntityGroupExtension{})
 	result = append(result, &migrate_customizations.MigrateProjectsPrivateEndpointConnectionExtension{})
 	result = append(result, &migrate_customizations.MigrateProjectsSolutionExtension{})
+	result = append(result, &migrate_customizations.MigrateProjectsTaskExtension{})
+	result = append(result, &migrate_customizations.MigrateProjectsWaveExtension{})
+	result = append(result, &migrate_customizations.ModernizeProjectExtension{})
+	result = append(result, &migrate_customizations.ModernizeProjectsMigrateAgentExtension{})
+	result = append(result, &migrate_customizations.ModernizeProjectsWorkloadDeploymentExtension{})
+	result = append(result, &migrate_customizations.ModernizeProjectsWorkloadInstanceExtension{})
 	result = append(result, &migrate_customizations.MoveCollectionExtension{})
 	result = append(result, &migrate_customizations.MoveCollectionsMoveResourceExtension{})
 	result = append(result, &mission_customizations.ApprovalExtension{})

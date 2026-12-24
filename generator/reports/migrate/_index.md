@@ -8,25 +8,41 @@ no_list: true
 
 ### Released
 
-| Resource                                    | ARM Version | CRD Version | Supported From | Sample |
-|---------------------------------------------|-------------|-------------|----------------|--------|
-| AssessmentProject                           | 2024-01-15  | v20240115   | v0.1.0         | -      |
-| AssessmentProjectsAksAssessment             | 2024-01-15  | v20240115   | v0.1.0         | -      |
-| AssessmentProjectsGroup                     | 2024-01-15  | v20240115   | v0.1.0         | -      |
-| AssessmentProjectsGroupsAssessment          | 2024-01-15  | v20240115   | v0.1.0         | -      |
-| AssessmentProjectsGroupsAvsAssessment       | 2024-01-15  | v20240115   | v0.1.0         | -      |
-| AssessmentProjectsGroupsSqlAssessment       | 2024-01-15  | v20240115   | v0.1.0         | -      |
-| AssessmentProjectsGroupsWebAppAssessment    | 2024-01-15  | v20240115   | v0.1.0         | -      |
-| AssessmentProjectsHypervcollector           | 2024-01-15  | v20240115   | v0.1.0         | -      |
-| AssessmentProjectsImportcollector           | 2024-01-15  | v20240115   | v0.1.0         | -      |
-| AssessmentProjectsPrivateEndpointConnection | 2024-01-15  | v20240115   | v0.1.0         | -      |
-| AssessmentProjectsServercollector           | 2024-01-15  | v20240115   | v0.1.0         | -      |
-| AssessmentProjectsSqlcollector              | 2024-01-15  | v20240115   | v0.1.0         | -      |
-| AssessmentProjectsVmwarecollector           | 2024-01-15  | v20240115   | v0.1.0         | -      |
-| AssessmentProjectsWebAppCollector           | 2024-01-15  | v20240115   | v0.1.0         | -      |
-| MigrateProject                              | 2023-01-01  | v20230101   | v0.1.0         | -      |
-| MigrateProjectsPrivateEndpointConnection    | 2023-01-01  | v20230101   | v0.1.0         | -      |
-| MigrateProjectsSolution                     | 2023-01-01  | v20230101   | v0.1.0         | -      |
-| MoveCollection                              | 2023-08-01  | v20230801   | v0.1.0         | -      |
-| MoveCollectionsMoveResource                 | 2023-08-01  | v20230801   | v0.1.0         | -      |
+| Resource                                    | ARM Version        | CRD Version      | Supported From | Sample |
+|---------------------------------------------|--------------------|------------------|----------------|--------|
+| AssessmentProject                           | 2024-01-15         | v20240115        | v0.1.0         | -      |
+| AssessmentProjectsAksAssessment             | 2024-01-15         | v20240115        | v0.1.0         | -      |
+| AssessmentProjectsAssessment                | 2024-03-03-preview | v20240303preview | v0.1.0         | -      |
+| AssessmentProjectsAvsAssessment             | 2024-03-03-preview | v20240303preview | v0.1.0         | -      |
+| AssessmentProjectsBusinessCase              | 2024-03-03-preview | v20240303preview | v0.1.0         | -      |
+| AssessmentProjectsGroup                     | 2024-01-15         | v20240115        | v0.1.0         | -      |
+| AssessmentProjectsGroupsAssessment          | 2024-01-15         | v20240115        | v0.1.0         | -      |
+| AssessmentProjectsGroupsAvsAssessment       | 2024-01-15         | v20240115        | v0.1.0         | -      |
+| AssessmentProjectsGroupsSqlAssessment       | 2024-01-15         | v20240115        | v0.1.0         | -      |
+| AssessmentProjectsGroupsWebAppAssessment    | 2024-01-15         | v20240115        | v0.1.0         | -      |
+| AssessmentProjectsHeterogeneousAssessment   | 2024-03-03-preview | v20240303preview | v0.1.0         | -      |
+| AssessmentProjectsHypervcollector           | 2024-01-15         | v20240115        | v0.1.0         | -      |
+| AssessmentProjectsImportSqlCollector        | 2024-03-03-preview | v20240303preview | v0.1.0         | -      |
+| AssessmentProjectsImportcollector           | 2024-01-15         | v20240115        | v0.1.0         | -      |
+| AssessmentProjectsPrivateEndpointConnection | 2024-01-15         | v20240115        | v0.1.0         | -      |
+| AssessmentProjectsServercollector           | 2024-01-15         | v20240115        | v0.1.0         | -      |
+| AssessmentProjectsSqlAssessment             | 2024-03-03-preview | v20240303preview | v0.1.0         | -      |
+| AssessmentProjectsSqlcollector              | 2024-01-15         | v20240115        | v0.1.0         | -      |
+| AssessmentProjectsVmwarecollector           | 2024-01-15         | v20240115        | v0.1.0         | -      |
+| AssessmentProjectsWebAppAssessment          | 2024-03-03-preview | v20240303preview | v0.1.0         | -      |
+| AssessmentProjectsWebAppCollector           | 2024-01-15         | v20240115        | v0.1.0         | -      |
+| AssessmentProjectsWebAppCompoundAssessment  | 2024-03-03-preview | v20240303preview | v0.1.0         | -      |
+| MigrateProject                              | 2023-01-01         | v20230101        | v0.1.0         | -      |
+| MigrateProjectsMigrationEntity              | 2026-06-01-preview | v20260601preview | v0.1.0         | -      |
+| MigrateProjectsMigrationEntityGroup         | 2026-06-01-preview | v20260601preview | v0.1.0         | -      |
+| MigrateProjectsPrivateEndpointConnection    | 2023-01-01         | v20230101        | v0.1.0         | -      |
+| MigrateProjectsSolution                     | 2023-01-01         | v20230101        | v0.1.0         | -      |
+| MigrateProjectsTask                         | 2026-06-01-preview | v20260601preview | v0.1.0         | -      |
+| MigrateProjectsWave                         | 2026-06-01-preview | v20260601preview | v0.1.0         | -      |
+| ModernizeProject                            | 2022-05-01-preview | v20220501preview | v0.1.0         | -      |
+| ModernizeProjectsMigrateAgent               | 2022-05-01-preview | v20220501preview | v0.1.0         | -      |
+| ModernizeProjectsWorkloadDeployment         | 2022-05-01-preview | v20220501preview | v0.1.0         | -      |
+| ModernizeProjectsWorkloadInstance           | 2022-05-01-preview | v20220501preview | v0.1.0         | -      |
+| MoveCollection                              | 2023-08-01         | v20230801        | v0.1.0         | -      |
+| MoveCollectionsMoveResource                 | 2023-08-01         | v20230801        | v0.1.0         | -      |
 

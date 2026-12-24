@@ -1468,38 +1468,38 @@ Microsoft.Marketplace,Microsoft.Marketplace/privateStores/requestApprovals,7,,0,
 Microsoft.MarketplaceOrdering,Microsoft.MarketplaceOrdering/offerTypes/publishers/offers/plans/agreements,9,,0,marketplaceordering.azure.hfl.dev/Agreement,9,0,false,spec_api=2021-01-01; ours_api=2021-01-01,9,0,9,0
 Microsoft.Migrate,Microsoft.Migrate/assessmentProjects,9,,0,migrate.azure.hfl.dev/AssessmentProject,8,1,false,spec_api=2024-01-15; ours_api=2024-01-15,9,0,8,1
 Microsoft.Migrate,Microsoft.Migrate/assessmentProjects/aksAssessments,16,,0,migrate.azure.hfl.dev/AssessmentProjectsAksAssessment,16,0,false,spec_api=2024-01-15; ours_api=2024-01-15,16,0,16,0
-Microsoft.Migrate,Microsoft.Migrate/assessmentProjects/assessments,28,,0,,0,28,false,spec_api=2024-03-03-preview; spec-preview-only,28,0,0,28
-Microsoft.Migrate,Microsoft.Migrate/assessmentProjects/avsAssessments,29,,0,,0,29,false,spec_api=2024-03-03-preview; spec-preview-only,29,0,0,29
-Microsoft.Migrate,Microsoft.Migrate/assessmentProjects/businessCases,57,,0,,0,57,false,spec_api=2024-03-03-preview; spec-preview-only,57,0,0,57
+Microsoft.Migrate,Microsoft.Migrate/assessmentProjects/assessments,28,,0,migrate.azure.hfl.dev/AssessmentProjectsAssessment,27,1,false,spec_api=2024-03-03-preview; spec-preview-only; ours_api=2024-03-03-preview,28,0,27,1
+Microsoft.Migrate,Microsoft.Migrate/assessmentProjects/avsAssessments,29,,0,migrate.azure.hfl.dev/AssessmentProjectsAvsAssessment,28,1,false,spec_api=2024-03-03-preview; spec-preview-only; ours_api=2024-03-03-preview,29,0,28,1
+Microsoft.Migrate,Microsoft.Migrate/assessmentProjects/businessCases,57,,0,migrate.azure.hfl.dev/AssessmentProjectsBusinessCase,57,0,false,spec_api=2024-03-03-preview; spec-preview-only; ours_api=2024-03-03-preview,57,0,57,0
 Microsoft.Migrate,Microsoft.Migrate/assessmentProjects/groups,3,,0,migrate.azure.hfl.dev/AssessmentProjectsGroup,2,1,false,spec_api=2024-01-15; ours_api=2024-01-15,3,0,2,1
 Microsoft.Migrate,Microsoft.Migrate/assessmentProjects/groups/assessments,21,,0,migrate.azure.hfl.dev/AssessmentProjectsGroupsAssessment,20,1,false,spec_api=2024-01-15; ours_api=2024-01-15,21,0,20,1
 Microsoft.Migrate,Microsoft.Migrate/assessmentProjects/groups/avsAssessments,24,,0,migrate.azure.hfl.dev/AssessmentProjectsGroupsAvsAssessment,23,1,false,spec_api=2024-01-15; ours_api=2024-01-15,24,0,23,1
 Microsoft.Migrate,Microsoft.Migrate/assessmentProjects/groups/sqlAssessments,37,,0,migrate.azure.hfl.dev/AssessmentProjectsGroupsSqlAssessment,36,1,false,spec_api=2024-01-15; ours_api=2024-01-15,37,0,36,1
 Microsoft.Migrate,Microsoft.Migrate/assessmentProjects/groups/webAppAssessments,24,,0,migrate.azure.hfl.dev/AssessmentProjectsGroupsWebAppAssessment,24,0,false,spec_api=2024-01-15; ours_api=2024-01-15,24,0,24,0
-Microsoft.Migrate,Microsoft.Migrate/assessmentProjects/heterogeneousAssessments,1,,0,,0,1,false,spec_api=2024-03-03-preview; spec-preview-only,1,0,0,1
+Microsoft.Migrate,Microsoft.Migrate/assessmentProjects/heterogeneousAssessments,1,,0,migrate.azure.hfl.dev/AssessmentProjectsHeterogeneousAssessment,1,0,false,spec_api=2024-03-03-preview; spec-preview-only; ours_api=2024-03-03-preview,1,0,1,0
 Microsoft.Migrate,Microsoft.Migrate/assessmentProjects/hypervcollectors,10,,0,migrate.azure.hfl.dev/AssessmentProjectsHypervcollector,9,1,false,spec_api=2024-01-15; ours_api=2024-01-15,10,0,9,1
 Microsoft.Migrate,Microsoft.Migrate/assessmentProjects/importcollectors,2,,0,migrate.azure.hfl.dev/AssessmentProjectsImportcollector,1,1,false,spec_api=2024-01-15; ours_api=2024-01-15,2,0,1,1
-Microsoft.Migrate,Microsoft.Migrate/assessmentProjects/importSqlCollectors,1,,0,,0,1,false,spec_api=2024-03-03-preview; spec-preview-only,1,0,0,1
+Microsoft.Migrate,Microsoft.Migrate/assessmentProjects/importSqlCollectors,1,,0,migrate.azure.hfl.dev/AssessmentProjectsImportSqlCollector,1,0,false,spec_api=2024-03-03-preview; spec-preview-only; ours_api=2024-03-03-preview,1,0,1,0
 Microsoft.Migrate,Microsoft.Migrate/assessmentProjects/privateEndpointConnections,4,,0,migrate.azure.hfl.dev/AssessmentProjectsPrivateEndpointConnection,3,1,false,spec_api=2024-01-15; ours_api=2024-01-15,4,0,3,1
 Microsoft.Migrate,Microsoft.Migrate/assessmentProjects/servercollectors,10,,0,migrate.azure.hfl.dev/AssessmentProjectsServercollector,9,1,false,spec_api=2024-01-15; ours_api=2024-01-15,0,0,0,0
-Microsoft.Migrate,Microsoft.Migrate/assessmentProjects/sqlAssessments,37,,0,,0,37,false,spec_api=2024-03-03-preview; spec-preview-only,37,0,0,37
+Microsoft.Migrate,Microsoft.Migrate/assessmentProjects/sqlAssessments,37,,0,migrate.azure.hfl.dev/AssessmentProjectsSqlAssessment,36,1,false,spec_api=2024-03-03-preview; spec-preview-only; ours_api=2024-03-03-preview,37,0,36,1
 Microsoft.Migrate,Microsoft.Migrate/assessmentProjects/sqlcollectors,10,,0,migrate.azure.hfl.dev/AssessmentProjectsSqlcollector,9,1,false,spec_api=2024-01-15; ours_api=2024-01-15,0,0,0,0
 Microsoft.Migrate,Microsoft.Migrate/assessmentProjects/vmwarecollectors,10,,0,migrate.azure.hfl.dev/AssessmentProjectsVmwarecollector,9,1,false,spec_api=2024-01-15; ours_api=2024-01-15,0,0,0,0
-Microsoft.Migrate,Microsoft.Migrate/assessmentProjects/webAppAssessments,22,,0,,0,22,false,spec_api=2024-03-03-preview; spec-preview-only,22,0,0,22
+Microsoft.Migrate,Microsoft.Migrate/assessmentProjects/webAppAssessments,22,,0,migrate.azure.hfl.dev/AssessmentProjectsWebAppAssessment,21,1,false,spec_api=2024-03-03-preview; spec-preview-only; ours_api=2024-03-03-preview,22,0,21,1
 Microsoft.Migrate,Microsoft.Migrate/assessmentProjects/webAppCollectors,9,,0,migrate.azure.hfl.dev/AssessmentProjectsWebAppCollector,9,0,false,spec_api=2024-01-15; ours_api=2024-01-15,1,0,1,0
-Microsoft.Migrate,Microsoft.Migrate/assessmentProjects/webAppCompoundAssessments,4,,0,,0,4,false,spec_api=2024-03-03-preview; spec-preview-only,4,0,0,4
+Microsoft.Migrate,Microsoft.Migrate/assessmentProjects/webAppCompoundAssessments,4,,0,migrate.azure.hfl.dev/AssessmentProjectsWebAppCompoundAssessment,4,0,false,spec_api=2024-03-03-preview; spec-preview-only; ours_api=2024-03-03-preview,4,0,4,0
 Microsoft.Migrate,Microsoft.Migrate/migrateProjects,5,,0,migrate.azure.hfl.dev/MigrateProject,5,0,false,spec_api=2023-01-01; ours_api=2023-01-01,5,0,5,0
-Microsoft.Migrate,Microsoft.Migrate/migrateProjects/migrationEntities,14,,0,,0,14,false,spec_api=2026-06-01-preview; spec-preview-only,14,0,0,14
-Microsoft.Migrate,Microsoft.Migrate/migrateProjects/migrationEntityGroups,5,,0,,0,5,false,spec_api=2026-06-01-preview; spec-preview-only,5,0,0,5
+Microsoft.Migrate,Microsoft.Migrate/migrateProjects/migrationEntities,14,,0,migrate.azure.hfl.dev/MigrateProjectsMigrationEntity,14,0,false,spec_api=2026-06-01-preview; spec-preview-only; ours_api=2026-06-01-preview,14,0,14,0
+Microsoft.Migrate,Microsoft.Migrate/migrateProjects/migrationEntityGroups,5,,0,migrate.azure.hfl.dev/MigrateProjectsMigrationEntityGroup,5,0,false,spec_api=2026-06-01-preview; spec-preview-only; ours_api=2026-06-01-preview,5,0,5,0
 Microsoft.Migrate,Microsoft.Migrate/migrateProjects/privateEndpointConnectionProxies,2,,0,,0,2,false,spec_api=2023-01-01,2,0,0,2
 Microsoft.Migrate,Microsoft.Migrate/migrateProjects/privateEndpointConnections,3,,0,migrate.azure.hfl.dev/MigrateProjectsPrivateEndpointConnection,3,0,false,spec_api=2023-01-01; ours_api=2023-01-01,3,0,3,0
 Microsoft.Migrate,Microsoft.Migrate/migrateProjects/solutions,10,,0,migrate.azure.hfl.dev/MigrateProjectsSolution,9,1,false,spec_api=2023-01-01; ours_api=2023-01-01,10,0,9,1
-Microsoft.Migrate,Microsoft.Migrate/migrateProjects/tasks,6,,0,,0,6,false,spec_api=2026-06-01-preview; spec-preview-only,6,0,0,6
-Microsoft.Migrate,Microsoft.Migrate/migrateProjects/waves,5,,0,,0,5,false,spec_api=2026-06-01-preview; spec-preview-only,5,0,0,5
-Microsoft.Migrate,Microsoft.Migrate/modernizeProjects,10,,0,,0,10,false,spec_api=2022-05-01-preview; spec-preview-only,10,0,0,10
-Microsoft.Migrate,Microsoft.Migrate/modernizeProjects/migrateAgents,11,,0,,0,11,false,spec_api=2022-05-01-preview; spec-preview-only,11,0,0,11
-Microsoft.Migrate,Microsoft.Migrate/modernizeProjects/workloadDeployments,322,,0,,0,322,false,spec_api=2022-05-01-preview; spec-preview-only,113,0,0,113
-Microsoft.Migrate,Microsoft.Migrate/modernizeProjects/workloadInstances,140,,0,,0,140,false,spec_api=2022-05-01-preview; spec-preview-only,70,0,0,70
+Microsoft.Migrate,Microsoft.Migrate/migrateProjects/tasks,6,,0,migrate.azure.hfl.dev/MigrateProjectsTask,6,0,false,spec_api=2026-06-01-preview; spec-preview-only; ours_api=2026-06-01-preview,6,0,6,0
+Microsoft.Migrate,Microsoft.Migrate/migrateProjects/waves,5,,0,migrate.azure.hfl.dev/MigrateProjectsWave,5,0,false,spec_api=2026-06-01-preview; spec-preview-only; ours_api=2026-06-01-preview,5,0,5,0
+Microsoft.Migrate,Microsoft.Migrate/modernizeProjects,10,,0,migrate.azure.hfl.dev/ModernizeProject,8,2,false,spec_api=2022-05-01-preview; spec-preview-only; ours_api=2022-05-01-preview,10,0,8,2
+Microsoft.Migrate,Microsoft.Migrate/modernizeProjects/migrateAgents,11,,0,migrate.azure.hfl.dev/ModernizeProjectsMigrateAgent,9,2,false,spec_api=2022-05-01-preview; spec-preview-only; ours_api=2022-05-01-preview,11,0,9,2
+Microsoft.Migrate,Microsoft.Migrate/modernizeProjects/workloadDeployments,322,,0,migrate.azure.hfl.dev/ModernizeProjectsWorkloadDeployment,13,309,false,spec_api=2022-05-01-preview; spec-preview-only; ours_api=2022-05-01-preview,113,0,4,109
+Microsoft.Migrate,Microsoft.Migrate/modernizeProjects/workloadInstances,140,,0,migrate.azure.hfl.dev/ModernizeProjectsWorkloadInstance,10,130,false,spec_api=2022-05-01-preview; spec-preview-only; ours_api=2022-05-01-preview,70,0,10,60
 Microsoft.Migrate,Microsoft.Migrate/moveCollections,10,,0,migrate.azure.hfl.dev/MoveCollection,10,0,false,spec_api=2023-08-01; ours_api=2023-08-01,10,0,10,0
 Microsoft.Migrate,Microsoft.Migrate/moveCollections/moveResources,55,,0,migrate.azure.hfl.dev/MoveCollectionsMoveResource,55,0,false,spec_api=2023-08-01; ours_api=2023-08-01,55,0,55,0
 Microsoft.Mission,Microsoft.Mission/approvals,12,,0,mission.azure.hfl.dev/Approval,10,2,false,spec_api=2026-04-01; ours_api=2026-04-01,12,0,10,2
