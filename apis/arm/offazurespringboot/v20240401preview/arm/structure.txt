@@ -43,17 +43,9 @@ SpringBootSite_Spec: Object (5 properties)
 │   └── Type: *string
 ├── Location: *string
 ├── Name: string
-├── Properties: *Object (3 properties)
+├── Properties: *Object (2 properties)
 │   ├── MasterSiteId: *string
-│   ├── MigrateProjectId: *string
-│   └── ProvisioningState: *Enum (7 values)
-│       ├── "Accepted"
-│       ├── "Canceled"
-│       ├── "Deleting"
-│       ├── "Failed"
-│       ├── "Provisioning"
-│       ├── "Succeeded"
-│       └── "Unknown"
+│   └── MigrateProjectId: *string
 └── Tags: map[string]string
 
 SpringBootSitesApp_STATUS: Object (5 properties)
@@ -221,7 +213,7 @@ SpringBootSitesServer_STATUS: Object (5 properties)
 
 SpringBootSitesServer_Spec: Object (2 properties)
 ├── Name: string
-└── Properties: *Object (9 properties)
+└── Properties: *Object (8 properties)
     ├── Errors: Object (9 properties)[]
     │   ├── Code: *string
     │   ├── Id: *int
@@ -236,14 +228,6 @@ SpringBootSitesServer_Spec: Object (2 properties)
     ├── Labels: map[string]string
     ├── MachineArmId: *string
     ├── Port: *int
-    ├── ProvisioningState: *Enum (7 values)
-    │   ├── "Accepted"
-    │   ├── "Canceled"
-    │   ├── "Deleting"
-    │   ├── "Failed"
-    │   ├── "Provisioning"
-    │   ├── "Succeeded"
-    │   └── "Unknown"
     ├── Server: *string
     ├── SpringBootApps: *int
     └── TotalApps: *int
