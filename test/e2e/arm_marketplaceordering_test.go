@@ -6,8 +6,10 @@ package e2e
 import (
 	"context"
 	"fmt"
+	"strings"
 	"testing"
 
+	"k8s.io/apimachinery/pkg/api/errors"
 	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 	"sigs.k8s.io/controller-runtime/pkg/client"
@@ -31,6 +33,11 @@ func TestMarketplaceAgreement(t *testing.T) {
 	obj.SetNamespace(ns)
 	obj.SetName("firewall")
 	obj.SetAnnotations(map[string]string{"serviceoperator.azure.com/reconcile-policy": "detach-on-delete"})
+	silent := obj.DeepCopy()
+	unstructured.RemoveNestedField(silent.Object, "spec", "accepted")
+	if err := k8s.Create(ctx, silent); !errors.IsInvalid(err) || !strings.Contains(err.Error(), "accepted is required") {
+		t.Fatalf("without accepted: %v", err)
+	}
 	if err := k8s.Create(ctx, obj); err != nil {
 		t.Fatal(err)
 	}

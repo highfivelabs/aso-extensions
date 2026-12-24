@@ -387,6 +387,10 @@ spec:
           rule: '!(has(oldSelf.spec.operatorSpec) && has(oldSelf.spec.operatorSpec.planId))
             || (has(self.spec.operatorSpec) && has(self.spec.operatorSpec.planId)
             && self.spec.operatorSpec.planId == oldSelf.spec.operatorSpec.planId)'
+        - fieldPath: .spec.accepted
+          message: 'accepted is required: true accepts the terms of the plan'
+          reason: FieldValueRequired
+          rule: has(self.spec.accepted)
     served: true
     storage: true
     subresources:
