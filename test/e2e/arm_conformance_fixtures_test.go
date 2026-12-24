@@ -1166,9 +1166,15 @@ func init() {
 	f["providerhub.azure.hfl.dev/ProviderRegistrationsCustomRollout"] = conformanceFixture{once: true}
 	f["providerhub.azure.hfl.dev/ProviderRegistrationsDefaultRollout"] = conformanceFixture{once: true}
 	// A database migration starts when it is made (f155).
-	f["datamigration.azure.hfl.dev/ServersDatabaseMigration"] = conformanceFixture{once: true}
-	f["datamigration.azure.hfl.dev/ManagedInstancesDatabaseMigration"] = conformanceFixture{once: true}
-	f["datamigration.azure.hfl.dev/SqlVirtualMachinesDatabaseMigration"] = conformanceFixture{once: true}
+	f["datamigration.azure.hfl.dev/ServersDatabaseMigration"] = conformanceFixture{once: true, spec: func(*conformanceContext) map[string]any {
+		return map[string]any{"properties": map[string]any{"kind": "SqlDb"}}
+	}}
+	f["datamigration.azure.hfl.dev/ManagedInstancesDatabaseMigration"] = conformanceFixture{once: true, spec: func(*conformanceContext) map[string]any {
+		return map[string]any{"properties": map[string]any{"kind": "SqlMi"}}
+	}}
+	f["datamigration.azure.hfl.dev/SqlVirtualMachinesDatabaseMigration"] = conformanceFixture{once: true, spec: func(*conformanceContext) map[string]any {
+		return map[string]any{"properties": map[string]any{"kind": "SqlVm"}}
+	}}
 	f["datamigration.azure.hfl.dev/MongoDatabaseMigration"] = conformanceFixture{once: true}
 	// A build runs when it is made (f157).
 	f["app.azure.hfl.dev/BuildersBuild"] = conformanceFixture{once: true}

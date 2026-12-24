@@ -285,20 +285,275 @@ type WorkloadInstanceModelProperties_STATUS struct {
 
 // Storage version of v20220501preview.WorkloadInstanceModelCustomProperties
 type WorkloadInstanceModelCustomProperties struct {
-	InstanceType *string                `json:"instanceType,omitempty"`
-	PropertyBag  genruntime.PropertyBag `json:"$propertyBag,omitempty"`
+	ApacheTomcat *ApacheTomcatWorkloadInstanceModelCustomProperties `json:"apacheTomcatWorkload,omitempty"`
+	IIS          *IISWorkloadInstanceModelCustomProperties          `json:"iisWorkload,omitempty"`
+	PropertyBag  genruntime.PropertyBag                             `json:"$propertyBag,omitempty"`
+}
+
+// Storage version of v20220501preview.WorkloadInstanceModelCustomProperties_STATUS
+type WorkloadInstanceModelCustomProperties_STATUS struct {
+	ApacheTomcat *ApacheTomcatWorkloadInstanceModelCustomProperties_STATUS `json:"apacheTomcatWorkload,omitempty"`
+	IIS          *IISWorkloadInstanceModelCustomProperties_STATUS          `json:"iisWorkload,omitempty"`
+	PropertyBag  genruntime.PropertyBag                                    `json:"$propertyBag,omitempty"`
+}
+
+// Storage version of v20220501preview.ApacheTomcatWorkloadInstanceModelCustomProperties
+type ApacheTomcatWorkloadInstanceModelCustomProperties struct {
+	ApacheTomcatWebApplication *ApacheTomcatWebApplication `json:"apacheTomcatWebApplication,omitempty"`
+	InstanceType               *string                     `json:"instanceType,omitempty"`
+	PropertyBag                genruntime.PropertyBag      `json:"$propertyBag,omitempty"`
 
 	// WebAppArmReference: Gets or sets the Web application ARM id.
 	WebAppArmReference *genruntime.ResourceReference `armReference:"WebAppArmId" json:"webAppArmReference,omitempty"`
 	WebAppSiteName     *string                       `json:"webAppSiteName,omitempty"`
 }
 
-// Storage version of v20220501preview.WorkloadInstanceModelCustomProperties_STATUS
-type WorkloadInstanceModelCustomProperties_STATUS struct {
-	InstanceType   *string                `json:"instanceType,omitempty"`
+// Storage version of v20220501preview.ApacheTomcatWorkloadInstanceModelCustomProperties_STATUS
+type ApacheTomcatWorkloadInstanceModelCustomProperties_STATUS struct {
+	ApacheTomcatWebApplication *ApacheTomcatWebApplication_STATUS `json:"apacheTomcatWebApplication,omitempty"`
+	InstanceType               *string                            `json:"instanceType,omitempty"`
+	PropertyBag                genruntime.PropertyBag             `json:"$propertyBag,omitempty"`
+	WebAppArmId                *string                            `json:"webAppArmId,omitempty"`
+	WebAppSiteName             *string                            `json:"webAppSiteName,omitempty"`
+}
+
+// Storage version of v20220501preview.IISWorkloadInstanceModelCustomProperties
+type IISWorkloadInstanceModelCustomProperties struct {
+	ContainerName     *string                `json:"containerName,omitempty"`
+	FileshareName     *string                `json:"fileshareName,omitempty"`
+	IisWebApplication *IISWebApplication     `json:"iisWebApplication,omitempty"`
+	InstanceType      *string                `json:"instanceType,omitempty"`
+	PropertyBag       genruntime.PropertyBag `json:"$propertyBag,omitempty"`
+
+	// WebAppArmReference: Gets or sets the Web application ARM id.
+	WebAppArmReference *genruntime.ResourceReference `armReference:"WebAppArmId" json:"webAppArmReference,omitempty"`
+	WebAppSiteName     *string                       `json:"webAppSiteName,omitempty"`
+}
+
+// Storage version of v20220501preview.IISWorkloadInstanceModelCustomProperties_STATUS
+type IISWorkloadInstanceModelCustomProperties_STATUS struct {
+	ContainerName     *string                   `json:"containerName,omitempty"`
+	FileshareName     *string                   `json:"fileshareName,omitempty"`
+	IisWebApplication *IISWebApplication_STATUS `json:"iisWebApplication,omitempty"`
+	InstanceType      *string                   `json:"instanceType,omitempty"`
+	PropertyBag       genruntime.PropertyBag    `json:"$propertyBag,omitempty"`
+	WebAppArmId       *string                   `json:"webAppArmId,omitempty"`
+	WebAppSiteName    *string                   `json:"webAppSiteName,omitempty"`
+}
+
+// Storage version of v20220501preview.ApacheTomcatWebApplication
+// ApacheTomcat web application.
+type ApacheTomcatWebApplication struct {
+	ApplicationId          *string                       `json:"applicationId,omitempty"`
+	ApplicationName        *string                       `json:"applicationName,omitempty"`
+	ApplicationScratchPath *string                       `json:"applicationScratchPath,omitempty"`
+	Bindings               []Binding                     `json:"bindings,omitempty"`
+	Configurations         []WebApplicationConfiguration `json:"configurations,omitempty"`
+	Directories            []WebApplicationDirectory     `json:"directories,omitempty"`
+	DiscoveredFrameworks   []WebApplicationFramework     `json:"discoveredFrameworks,omitempty"`
+	DisplayName            *string                       `json:"displayName,omitempty"`
+	Limits                 *ResourceRequirements         `json:"limits,omitempty"`
+	Path                   *DirectoryPath                `json:"path,omitempty"`
+	PrimaryFramework       *WebApplicationFramework      `json:"primaryFramework,omitempty"`
+	PropertyBag            genruntime.PropertyBag        `json:"$propertyBag,omitempty"`
+	Requests               *ResourceRequirements         `json:"requests,omitempty"`
+	WebServerId            *string                       `json:"webServerId,omitempty"`
+	WebServerName          *string                       `json:"webServerName,omitempty"`
+}
+
+// Storage version of v20220501preview.ApacheTomcatWebApplication_STATUS
+// ApacheTomcat web application.
+type ApacheTomcatWebApplication_STATUS struct {
+	ApplicationId          *string                              `json:"applicationId,omitempty"`
+	ApplicationName        *string                              `json:"applicationName,omitempty"`
+	ApplicationScratchPath *string                              `json:"applicationScratchPath,omitempty"`
+	Bindings               []Binding_STATUS                     `json:"bindings,omitempty"`
+	Configurations         []WebApplicationConfiguration_STATUS `json:"configurations,omitempty"`
+	Directories            []WebApplicationDirectory_STATUS     `json:"directories,omitempty"`
+	DiscoveredFrameworks   []WebApplicationFramework_STATUS     `json:"discoveredFrameworks,omitempty"`
+	DisplayName            *string                              `json:"displayName,omitempty"`
+	Limits                 *ResourceRequirements_STATUS         `json:"limits,omitempty"`
+	Path                   *DirectoryPath_STATUS                `json:"path,omitempty"`
+	PrimaryFramework       *WebApplicationFramework_STATUS      `json:"primaryFramework,omitempty"`
+	PropertyBag            genruntime.PropertyBag               `json:"$propertyBag,omitempty"`
+	Requests               *ResourceRequirements_STATUS         `json:"requests,omitempty"`
+	WebServerId            *string                              `json:"webServerId,omitempty"`
+	WebServerName          *string                              `json:"webServerName,omitempty"`
+}
+
+// Storage version of v20220501preview.IISWebApplication
+// IISWeb application.
+type IISWebApplication struct {
+	ApplicationId          *string                        `json:"applicationId,omitempty"`
+	ApplicationName        *string                        `json:"applicationName,omitempty"`
+	ApplicationScratchPath *string                        `json:"applicationScratchPath,omitempty"`
+	Applications           []IISApplicationDetails        `json:"applications,omitempty"`
+	Bindings               []Binding                      `json:"bindings,omitempty"`
+	Configurations         []WebApplicationConfiguration  `json:"configurations,omitempty"`
+	Directories            []WebApplicationDirectory      `json:"directories,omitempty"`
+	DiscoveredFrameworks   []WebApplicationFramework      `json:"discoveredFrameworks,omitempty"`
+	DisplayName            *string                        `json:"displayName,omitempty"`
+	IisWebServer           *IISWebServer                  `json:"iisWebServer,omitempty"`
+	Limits                 *ResourceRequirements          `json:"limits,omitempty"`
+	Path                   *DirectoryPath                 `json:"path,omitempty"`
+	PrimaryFramework       *WebApplicationFramework       `json:"primaryFramework,omitempty"`
+	PropertyBag            genruntime.PropertyBag         `json:"$propertyBag,omitempty"`
+	Requests               *ResourceRequirements          `json:"requests,omitempty"`
+	VirtualApplications    []IISVirtualApplicationDetails `json:"virtualApplications,omitempty"`
+	WebServerId            *string                        `json:"webServerId,omitempty"`
+	WebServerName          *string                        `json:"webServerName,omitempty"`
+}
+
+// Storage version of v20220501preview.IISWebApplication_STATUS
+// IISWeb application.
+type IISWebApplication_STATUS struct {
+	ApplicationId          *string                               `json:"applicationId,omitempty"`
+	ApplicationName        *string                               `json:"applicationName,omitempty"`
+	ApplicationScratchPath *string                               `json:"applicationScratchPath,omitempty"`
+	Applications           []IISApplicationDetails_STATUS        `json:"applications,omitempty"`
+	Bindings               []Binding_STATUS                      `json:"bindings,omitempty"`
+	Configurations         []WebApplicationConfiguration_STATUS  `json:"configurations,omitempty"`
+	Directories            []WebApplicationDirectory_STATUS      `json:"directories,omitempty"`
+	DiscoveredFrameworks   []WebApplicationFramework_STATUS      `json:"discoveredFrameworks,omitempty"`
+	DisplayName            *string                               `json:"displayName,omitempty"`
+	IisWebServer           *IISWebServer_STATUS                  `json:"iisWebServer,omitempty"`
+	Limits                 *ResourceRequirements_STATUS          `json:"limits,omitempty"`
+	Path                   *DirectoryPath_STATUS                 `json:"path,omitempty"`
+	PrimaryFramework       *WebApplicationFramework_STATUS       `json:"primaryFramework,omitempty"`
+	PropertyBag            genruntime.PropertyBag                `json:"$propertyBag,omitempty"`
+	Requests               *ResourceRequirements_STATUS          `json:"requests,omitempty"`
+	VirtualApplications    []IISVirtualApplicationDetails_STATUS `json:"virtualApplications,omitempty"`
+	WebServerId            *string                               `json:"webServerId,omitempty"`
+	WebServerName          *string                               `json:"webServerName,omitempty"`
+}
+
+// Storage version of v20220501preview.DirectoryPath
+// Second level entity for virtual directories.
+type DirectoryPath struct {
+	Physical    *string                `json:"physical,omitempty"`
+	PropertyBag genruntime.PropertyBag `json:"$propertyBag,omitempty"`
+	Virtual     *string                `json:"virtual,omitempty"`
+}
+
+// Storage version of v20220501preview.DirectoryPath_STATUS
+// Second level entity for virtual directories.
+type DirectoryPath_STATUS struct {
+	Id          *string                `json:"id,omitempty"`
+	Physical    *string                `json:"physical,omitempty"`
+	PropertyBag genruntime.PropertyBag `json:"$propertyBag,omitempty"`
+	Virtual     *string                `json:"virtual,omitempty"`
+}
+
+// Storage version of v20220501preview.IISApplicationDetails
+// IISApplication details.
+type IISApplicationDetails struct {
+	ApplicationPoolName   *string                `json:"applicationPoolName,omitempty"`
+	Directories           []DirectoryPath        `json:"directories,omitempty"`
+	Enable32BitApiOnWin64 *bool                  `json:"enable32BitApiOnWin64,omitempty"`
+	ManagedPipelineMode   *string                `json:"managedPipelineMode,omitempty"`
+	Path                  *DirectoryPath         `json:"path,omitempty"`
+	PropertyBag           genruntime.PropertyBag `json:"$propertyBag,omitempty"`
+	RuntimeVersion        *string                `json:"runtimeVersion,omitempty"`
+}
+
+// Storage version of v20220501preview.IISApplicationDetails_STATUS
+// IISApplication details.
+type IISApplicationDetails_STATUS struct {
+	ApplicationPoolName   *string                `json:"applicationPoolName,omitempty"`
+	Directories           []DirectoryPath_STATUS `json:"directories,omitempty"`
+	Enable32BitApiOnWin64 *bool                  `json:"enable32BitApiOnWin64,omitempty"`
+	Id                    *string                `json:"id,omitempty"`
+	ManagedPipelineMode   *string                `json:"managedPipelineMode,omitempty"`
+	Path                  *DirectoryPath_STATUS  `json:"path,omitempty"`
+	PropertyBag           genruntime.PropertyBag `json:"$propertyBag,omitempty"`
+	RuntimeVersion        *string                `json:"runtimeVersion,omitempty"`
+}
+
+// Storage version of v20220501preview.IISVirtualApplicationDetails
+// IIS virtual application details.
+type IISVirtualApplicationDetails struct {
+	Directories []DirectoryPath        `json:"directories,omitempty"`
+	Path        *DirectoryPath         `json:"path,omitempty"`
+	PropertyBag genruntime.PropertyBag `json:"$propertyBag,omitempty"`
+}
+
+// Storage version of v20220501preview.IISVirtualApplicationDetails_STATUS
+// IIS virtual application details.
+type IISVirtualApplicationDetails_STATUS struct {
+	Directories        []DirectoryPath_STATUS `json:"directories,omitempty"`
+	Id                 *string                `json:"id,omitempty"`
+	IsVirtualDirectory *bool                  `json:"isVirtualDirectory,omitempty"`
+	Path               *DirectoryPath_STATUS  `json:"path,omitempty"`
+	PropertyBag        genruntime.PropertyBag `json:"$propertyBag,omitempty"`
+}
+
+// Storage version of v20220501preview.IISWebServer
+// IISWeb server.
+type IISWebServer struct {
+	DisplayName               *string                 `json:"displayName,omitempty"`
+	IpAddresses               []string                `json:"ipAddresses,omitempty"`
+	Machines                  []string                `json:"machines,omitempty"`
+	OperatingSystemDetails    *OperatingSystemDetails `json:"operatingSystemDetails,omitempty"`
+	PropertyBag               genruntime.PropertyBag  `json:"$propertyBag,omitempty"`
+	RootConfigurationLocation *string                 `json:"rootConfigurationLocation,omitempty"`
+	RunAsAccountId            *string                 `json:"runAsAccountId,omitempty"`
+	ServerFqdn                *string                 `json:"serverFqdn,omitempty"`
+	ServerId                  *string                 `json:"serverId,omitempty"`
+	ServerName                *string                 `json:"serverName,omitempty"`
+	Version                   *string                 `json:"version,omitempty"`
+	WebApplications           []string                `json:"webApplications,omitempty"`
+}
+
+// Storage version of v20220501preview.IISWebServer_STATUS
+// IISWeb server.
+type IISWebServer_STATUS struct {
+	DisplayName               *string                        `json:"displayName,omitempty"`
+	IpAddresses               []string                       `json:"ipAddresses,omitempty"`
+	Machines                  []string                       `json:"machines,omitempty"`
+	OperatingSystemDetails    *OperatingSystemDetails_STATUS `json:"operatingSystemDetails,omitempty"`
+	PropertyBag               genruntime.PropertyBag         `json:"$propertyBag,omitempty"`
+	RootConfigurationLocation *string                        `json:"rootConfigurationLocation,omitempty"`
+	RunAsAccountId            *string                        `json:"runAsAccountId,omitempty"`
+	ServerFqdn                *string                        `json:"serverFqdn,omitempty"`
+	ServerId                  *string                        `json:"serverId,omitempty"`
+	ServerName                *string                        `json:"serverName,omitempty"`
+	Version                   *string                        `json:"version,omitempty"`
+	WebApplications           []string                       `json:"webApplications,omitempty"`
+}
+
+// Storage version of v20220501preview.WebApplicationFramework
+// Framework specific data for a web application.
+type WebApplicationFramework struct {
+	Name        *string                `json:"name,omitempty"`
+	PropertyBag genruntime.PropertyBag `json:"$propertyBag,omitempty"`
+	Version     *string                `json:"version,omitempty"`
+}
+
+// Storage version of v20220501preview.WebApplicationFramework_STATUS
+// Framework specific data for a web application.
+type WebApplicationFramework_STATUS struct {
+	Id          *string                `json:"id,omitempty"`
+	Name        *string                `json:"name,omitempty"`
+	PropertyBag genruntime.PropertyBag `json:"$propertyBag,omitempty"`
+	Version     *string                `json:"version,omitempty"`
+}
+
+// Storage version of v20220501preview.OperatingSystemDetails
+type OperatingSystemDetails struct {
+	Os             *string                `json:"os,omitempty"`
+	OsArchitecture *string                `json:"osArchitecture,omitempty"`
+	OsName         *string                `json:"osName,omitempty"`
+	OsVersion      *string                `json:"osVersion,omitempty"`
 	PropertyBag    genruntime.PropertyBag `json:"$propertyBag,omitempty"`
-	WebAppArmId    *string                `json:"webAppArmId,omitempty"`
-	WebAppSiteName *string                `json:"webAppSiteName,omitempty"`
+}
+
+// Storage version of v20220501preview.OperatingSystemDetails_STATUS
+type OperatingSystemDetails_STATUS struct {
+	Os             *string                `json:"os,omitempty"`
+	OsArchitecture *string                `json:"osArchitecture,omitempty"`
+	OsName         *string                `json:"osName,omitempty"`
+	OsVersion      *string                `json:"osVersion,omitempty"`
+	PropertyBag    genruntime.PropertyBag `json:"$propertyBag,omitempty"`
 }
 
 func init() {

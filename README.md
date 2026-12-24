@@ -286,7 +286,7 @@ Not affiliated with or endorsed by Microsoft.
 | `network.azure.hfl.dev/v20260901` `TrafficManagerUserMetricsKey` | The key a web page reports Real User Measurements to Traffic Manager with, written to a Secret (`operatorSpec.secrets.key`); generated | ASO has none: not released, on `main` or in an open pull request (2026-12-23); not live-tested |
 | `appplatform.azure.hfl.dev/v20231201` `SpringServiceRegistry` | The Enterprise tier's service registry. Owned by our `Spring`; generated | ASO has none: not released, on `main` or in an open pull request (2026-12-23); not live-tested |
 | `capacity.azure.hfl.dev/v20201025` `ServiceLimit` | The limit of a resource in a region of a subscription; generated. A PUT asks Azure for a new limit, which it may refuse | ASO has none: not released, on `main` or in an open pull request (2026-12-23); not live-tested |
-| `datamigration.azure.hfl.dev/v20250630` `ServersDatabaseMigration`, `ManagedInstancesDatabaseMigration`, `SqlVirtualMachinesDatabaseMigration`, `MongoDatabaseMigration` | The migration of a database into Azure SQL Database, a managed instance, SQL Server on a virtual machine, or Azure Cosmos DB or DocumentDB for MongoDB. Owned by what it moves to; generated. Making one starts it; it is sent once and takes no change, since another PUT could start it again | ASO has none: not released, on `main` or in an open pull request (2026-12-23); not live-tested |
+| `datamigration.azure.hfl.dev/v20250630` `ServersDatabaseMigration`, `ManagedInstancesDatabaseMigration`, `SqlVirtualMachinesDatabaseMigration`, `MongoDatabaseMigration` | The migration of a database into Azure SQL Database, a managed instance, SQL Server on a virtual machine, or Azure Cosmos DB or DocumentDB for MongoDB. Owned by what it moves to; generated. Making one starts it, and `Ready` says that Azure has it, not that the data has moved (`status.migrationStatus` does); cancel a running one in Azure before deleting it; it is sent once and takes no change, since another PUT could start it again | ASO has none: not released, on `main` or in an open pull request (2026-12-23); not live-tested |
 | `billing.azure.hfl.dev/v20240401` `BillingAccountsBillingProfilesCustomersPolicy` | What a customer of a billing profile sees and may do. Named by the customer's ARM ID (`owner.armId`); generated | ASO has none: not released, on `main` or in an open pull request (2026-12-23); not live-tested |
 | `containerservice.azure.hfl.dev/v20260902preview` `AiManager`, `AiManagersCustomAIModel`, `AiManagersModelSource`, `AiManagersNamespace`, `AiManagersNamespacesModelDeployment` | Models served on AKS: the manager, where models come from, a custom model, a namespace and a deployment; generated, preview API only. A model source's token comes from a Secret | ASO has none: not released, on `main` or in an open pull request (2026-12-23); not live-tested |
 | `containerservice.azure.hfl.dev/v20250902preview` `NodeCustomization` | Scripts and images put into AKS nodes; generated, preview API only | ASO has none: not released, on `main` or in an open pull request (2026-12-23); not live-tested |
@@ -329,7 +329,7 @@ Not affiliated with or endorsed by Microsoft.
 <!-- coverage:start -->
 ![Azure coverage by attributes and by resources: official, ours beyond official, uncovered](docs/coverage/bars/_total.svg)
 
-Of the 32,589 writable attributes of the 2,424 ARM resources in the Azure REST API specs, ASO v2 covers 16.6% and our kinds cover a further 51.6%; 31.8% are in neither. Blue is ASO, green is what only we cover, grey is what neither does. Each field counts once: a definition used in several places (a subnet is in its virtual network's body and is its own resource) is counted by the definition and field, 32,589 attributes in all, where counting every path gives 43,369 ([how](docs/coverage/README.md#distinct-attributes)). The total hides what matters, so the resources are in four categories, by how much a platform team needs them (foundation: management groups, subscriptions, policy, RBAC, networking, Key Vault, identities, Log Analytics, up to a managed AKS cluster; security-adjacent: Defender, Sentinel, WAF, DDoS; application; other), and the services in three tiers ([`priority.csv`](docs/coverage/priority.csv)). The gaps in the first two, ranked, are the work queue: [`foundation.md`](docs/coverage/foundation.md).
+Of the 32,589 writable attributes of the 2,424 ARM resources in the Azure REST API specs, ASO v2 covers 16.6% and our kinds cover a further 52.1%; 31.3% are in neither. Blue is ASO, green is what only we cover, grey is what neither does. Each field counts once: a definition used in several places (a subnet is in its virtual network's body and is its own resource) is counted by the definition and field, 32,589 attributes in all, where counting every path gives 43,369 ([how](docs/coverage/README.md#distinct-attributes)). The total hides what matters, so the resources are in four categories, by how much a platform team needs them (foundation: management groups, subscriptions, policy, RBAC, networking, Key Vault, identities, Log Analytics, up to a managed AKS cluster; security-adjacent: Defender, Sentinel, WAF, DDoS; application; other), and the services in three tiers ([`priority.csv`](docs/coverage/priority.csv)). The gaps in the first two, ranked, are the work queue: [`foundation.md`](docs/coverage/foundation.md).
 
 The purple bar is Terraform's `azurerm` provider beside them, an estimate: the share of the same attributes that a writable attribute of a mapped Terraform resource matches by the lenient rule (L2, 8.2% overall), with the strict rule (L1, 7.2%) as its tick; the method and its error are in the catalog's ["Method and error"](https://github.com/highfivelabs/krm-packages/blob/13064af34996c47f1a5498bb17aca16194c4574e/docs/terraform-leverage.md#method-and-error), the data in [`inputs/terraform/`](docs/coverage/inputs/terraform/), pinned at krm-packages `13064af34996`. `azapi` is not a bar: it takes any ARM type with a free-form body, so it covers everything by construction and no attribute as a typed schema.
 
@@ -340,7 +340,7 @@ The purple bar is Terraform's `azurerm` provider beside them, an estimate: the s
 | platform-foundation | 18 | 246 | 47.3% | 45.0% | 7.7% | ~18.7% |
 | security-adjacent | 7 | 93 | 9.0% | 83.8% | 7.2% | ~11.1% |
 | application | 35 | 823 | 38.3% | 45.6% | 16.1% | ~11.3% |
-| other | 230 | 1,262 | 0.6% | 54.1% | 45.3% | ~3.9% |
+| other | 230 | 1,262 | 0.6% | 55.0% | 44.4% | ~3.9% |
 
 ![Coverage by tier](docs/coverage/bars/_tiers.svg)
 
@@ -348,7 +348,7 @@ The purple bar is Terraform's `azurerm` provider beside them, an estimate: the s
 | --- | ---: | ---: | ---: | ---: | ---: |
 | 1 | 17 | 45.4% | 43.5% | 11.1% | ~13.8% |
 | 2 | 18 | 32.6% | 54.9% | 12.5% | ~8.2% |
-| 3 | 245 | 6.7% | 52.3% | 41.0% | ~6.6% |
+| 3 | 245 | 6.7% | 53.1% | 40.3% | ~6.6% |
 
 By service, tier first and then attributes covered (every tier 1 and 2 service, and any other with coverage; the category is the service's default, some resources differ); method, caveats and the data (service, resource and attribute level) are in [`docs/coverage/`](docs/coverage/README.md), all services in [`services.csv`](docs/coverage/services.csv).
 
@@ -421,8 +421,8 @@ By service, tier first and then attributes covered (every tier 1 and 2 service, 
 | 3 | `Microsoft.ServiceLinker` | application | ![Microsoft.ServiceLinker](docs/coverage/bars/Microsoft.ServiceLinker.svg) | 87.0% | 0.0% | 13.0% | 54 | 190 | ~0.0% |
 | 3 | `Microsoft.RedHatOpenShift` | application | ![Microsoft.RedHatOpenShift](docs/coverage/bars/Microsoft.RedHatOpenShift.svg) | 94.7% | 0.0% | 5.3% | 114 | 114 | ~14.9% |
 | 3 | `Microsoft.Billing` | other | ![Microsoft.Billing](docs/coverage/bars/Microsoft.Billing.svg) | 0.0% | 77.5% | 22.5% | 151 | 181 | ~0.0% |
+| 3 | `Microsoft.Migrate` | other | ![Microsoft.Migrate](docs/coverage/bars/Microsoft.Migrate.svg) | 0.0% | 97.4% | 2.6% | 649 | 966 | ~0.0% |
 | 3 | `Microsoft.ProviderHub` | other | ![Microsoft.ProviderHub](docs/coverage/bars/Microsoft.ProviderHub.svg) | 0.0% | 95.0% | 5.0% | 502 | 1470 | ~0.0% |
-| 3 | `Microsoft.Migrate` | other | ![Microsoft.Migrate](docs/coverage/bars/Microsoft.Migrate.svg) | 0.0% | 71.0% | 29.0% | 649 | 966 | ~0.0% |
 | 3 | `Microsoft.ManagedNetworkFabric` | other | ![Microsoft.ManagedNetworkFabric](docs/coverage/bars/Microsoft.ManagedNetworkFabric.svg) | 0.0% | 99.8% | 0.2% | 435 | 465 | ~0.2% |
 | 3 | `Microsoft.ServiceFabric` | other | ![Microsoft.ServiceFabric](docs/coverage/bars/Microsoft.ServiceFabric.svg) | 0.0% | 99.3% | 0.7% | 410 | 424 | ~9.9% |
 | 3 | `Microsoft.AzureStackHCI` | other | ![Microsoft.AzureStackHCI](docs/coverage/bars/Microsoft.AzureStackHCI.svg) | 0.0% | 65.9% | 34.1% | 596 | 642 | ~10.3% |

@@ -7251,8 +7251,104 @@ func getKnownStorageTypes() []*registration.StorageType {
 	result = append(result, &registration.StorageType{Obj: new(marketplaceordering_v20210101.Agreement)})
 	result = append(result, &registration.StorageType{Obj: new(migrate_v20220501p.ModernizeProject)})
 	result = append(result, &registration.StorageType{Obj: new(migrate_v20220501p.ModernizeProjectsMigrateAgent)})
-	result = append(result, &registration.StorageType{Obj: new(migrate_v20220501p.ModernizeProjectsWorkloadDeployment)})
-	result = append(result, &registration.StorageType{Obj: new(migrate_v20220501p.ModernizeProjectsWorkloadInstance)})
+	result = append(result, &registration.StorageType{
+		Obj: new(migrate_v20220501p.ModernizeProjectsWorkloadDeployment),
+		Indexes: []registration.Index{
+			{
+				Key:  ".spec.properties.customProperties.apacheTomcatAKSWorkloadDeployment.apacheTomcatAksWorkloadDeploymentProperties.bindings.cert.certData",
+				Func: indexMigrateModernizeProjectsWorkloadDeploymentApacheTomcatAksWorkloadDeploymentPropertiesCertData,
+			},
+			{
+				Key:  ".spec.properties.customProperties.apacheTomcatAKSWorkloadDeployment.apacheTomcatAksWorkloadDeploymentProperties.configurations.valueFromSecret",
+				Func: indexMigrateModernizeProjectsWorkloadDeploymentApacheTomcatAksWorkloadDeploymentPropertiesValueFromSecret,
+			},
+			{
+				Key:  ".spec.properties.workloadInstanceProperties.customProperties.apacheTomcatWorkload.apacheTomcatWebApplication.bindings.cert.certData",
+				Func: indexMigrateModernizeProjectsWorkloadDeploymentApacheTomcatWebApplicationCertData,
+			},
+			{
+				Key:  ".spec.properties.workloadInstanceProperties.customProperties.apacheTomcatWorkload.apacheTomcatWebApplication.configurations.valueFromSecret",
+				Func: indexMigrateModernizeProjectsWorkloadDeploymentApacheTomcatWebApplicationValueFromSecret,
+			},
+			{
+				Key:  ".spec.properties.customProperties.iisaksWorkloadDeployment.iisAksWorkloadDeploymentProperties.bindings.cert.certData",
+				Func: indexMigrateModernizeProjectsWorkloadDeploymentIisAksWorkloadDeploymentPropertiesCertData,
+			},
+			{
+				Key:  ".spec.properties.customProperties.iisaksWorkloadDeployment.iisAksWorkloadDeploymentProperties.authenticationProperties.domainAdminPassword",
+				Func: indexMigrateModernizeProjectsWorkloadDeploymentIisAksWorkloadDeploymentPropertiesDomainAdminPassword,
+			},
+			{
+				Key:  ".spec.properties.customProperties.iisaksWorkloadDeployment.iisAksWorkloadDeploymentProperties.authenticationProperties.gmsaUserPassword",
+				Func: indexMigrateModernizeProjectsWorkloadDeploymentIisAksWorkloadDeploymentPropertiesGmsaUserPassword,
+			},
+			{
+				Key:  ".spec.properties.customProperties.iisaksWorkloadDeployment.iisAksWorkloadDeploymentProperties.configurations.valueFromSecret",
+				Func: indexMigrateModernizeProjectsWorkloadDeploymentIisAksWorkloadDeploymentPropertiesValueFromSecret,
+			},
+			{
+				Key:  ".spec.properties.workloadInstanceProperties.customProperties.iisWorkload.iisWebApplication.bindings.cert.certData",
+				Func: indexMigrateModernizeProjectsWorkloadDeploymentIisWebApplicationCertData,
+			},
+			{
+				Key:  ".spec.properties.workloadInstanceProperties.customProperties.iisWorkload.iisWebApplication.configurations.valueFromSecret",
+				Func: indexMigrateModernizeProjectsWorkloadDeploymentIisWebApplicationValueFromSecret,
+			},
+		},
+		Watches: []registration.Watch{
+			{
+				Type: &v1.Secret{},
+				MakeEventHandler: watchSecretsFactory(
+					[]string{
+						".spec.properties.customProperties.apacheTomcatAKSWorkloadDeployment.apacheTomcatAksWorkloadDeploymentProperties.bindings.cert.certData",
+						".spec.properties.customProperties.apacheTomcatAKSWorkloadDeployment.apacheTomcatAksWorkloadDeploymentProperties.configurations.valueFromSecret",
+						".spec.properties.customProperties.iisaksWorkloadDeployment.iisAksWorkloadDeploymentProperties.authenticationProperties.domainAdminPassword",
+						".spec.properties.customProperties.iisaksWorkloadDeployment.iisAksWorkloadDeploymentProperties.authenticationProperties.gmsaUserPassword",
+						".spec.properties.customProperties.iisaksWorkloadDeployment.iisAksWorkloadDeploymentProperties.bindings.cert.certData",
+						".spec.properties.customProperties.iisaksWorkloadDeployment.iisAksWorkloadDeploymentProperties.configurations.valueFromSecret",
+						".spec.properties.workloadInstanceProperties.customProperties.apacheTomcatWorkload.apacheTomcatWebApplication.bindings.cert.certData",
+						".spec.properties.workloadInstanceProperties.customProperties.apacheTomcatWorkload.apacheTomcatWebApplication.configurations.valueFromSecret",
+						".spec.properties.workloadInstanceProperties.customProperties.iisWorkload.iisWebApplication.bindings.cert.certData",
+						".spec.properties.workloadInstanceProperties.customProperties.iisWorkload.iisWebApplication.configurations.valueFromSecret",
+					},
+					&migrate_v20220501p.ModernizeProjectsWorkloadDeploymentList{}),
+			},
+		},
+	})
+	result = append(result, &registration.StorageType{
+		Obj: new(migrate_v20220501p.ModernizeProjectsWorkloadInstance),
+		Indexes: []registration.Index{
+			{
+				Key:  ".spec.properties.customProperties.apacheTomcatWorkload.apacheTomcatWebApplication.bindings.cert.certData",
+				Func: indexMigrateModernizeProjectsWorkloadInstanceApacheTomcatWebApplicationCertData,
+			},
+			{
+				Key:  ".spec.properties.customProperties.apacheTomcatWorkload.apacheTomcatWebApplication.configurations.valueFromSecret",
+				Func: indexMigrateModernizeProjectsWorkloadInstanceApacheTomcatWebApplicationValueFromSecret,
+			},
+			{
+				Key:  ".spec.properties.customProperties.iisWorkload.iisWebApplication.bindings.cert.certData",
+				Func: indexMigrateModernizeProjectsWorkloadInstanceIisWebApplicationCertData,
+			},
+			{
+				Key:  ".spec.properties.customProperties.iisWorkload.iisWebApplication.configurations.valueFromSecret",
+				Func: indexMigrateModernizeProjectsWorkloadInstanceIisWebApplicationValueFromSecret,
+			},
+		},
+		Watches: []registration.Watch{
+			{
+				Type: &v1.Secret{},
+				MakeEventHandler: watchSecretsFactory(
+					[]string{
+						".spec.properties.customProperties.apacheTomcatWorkload.apacheTomcatWebApplication.bindings.cert.certData",
+						".spec.properties.customProperties.apacheTomcatWorkload.apacheTomcatWebApplication.configurations.valueFromSecret",
+						".spec.properties.customProperties.iisWorkload.iisWebApplication.bindings.cert.certData",
+						".spec.properties.customProperties.iisWorkload.iisWebApplication.configurations.valueFromSecret",
+					},
+					&migrate_v20220501p.ModernizeProjectsWorkloadInstanceList{}),
+			},
+		},
+	})
 	result = append(result, &registration.StorageType{Obj: new(migrate_v20230101.MigrateProject)})
 	result = append(result, &registration.StorageType{Obj: new(migrate_v20230101.MigrateProjectsPrivateEndpointConnection)})
 	result = append(result, &registration.StorageType{Obj: new(migrate_v20230101.MigrateProjectsSolution)})
@@ -27332,6 +27428,426 @@ func indexManagednetworkfabricNetworkTapRuleTapRulesUrlFromSecret(rawObj client.
 		return nil
 	}
 	return obj.Spec.TapRulesUrlFromSecret.Index()
+}
+
+// indexMigrateModernizeProjectsWorkloadDeploymentApacheTomcatAksWorkloadDeploymentPropertiesCertData an index function for migrate_v20220501p.ModernizeProjectsWorkloadDeployment .spec.properties.customProperties.apacheTomcatAKSWorkloadDeployment.apacheTomcatAksWorkloadDeploymentProperties.bindings.cert.certData
+func indexMigrateModernizeProjectsWorkloadDeploymentApacheTomcatAksWorkloadDeploymentPropertiesCertData(rawObj client.Object) []string {
+	obj, ok := rawObj.(*migrate_v20220501p.ModernizeProjectsWorkloadDeployment)
+	if !ok {
+		return nil
+	}
+	var result []string
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.CustomProperties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.CustomProperties.ApacheTomcat == nil {
+		return nil
+	}
+	if obj.Spec.Properties.CustomProperties.ApacheTomcat.ApacheTomcatAksWorkloadDeploymentProperties == nil {
+		return nil
+	}
+	for _, bindingItem := range obj.Spec.Properties.CustomProperties.ApacheTomcat.ApacheTomcatAksWorkloadDeploymentProperties.Bindings {
+		if bindingItem.Cert == nil {
+			continue
+		}
+		if bindingItem.Cert.CertData == nil {
+			continue
+		}
+		result = append(result, bindingItem.Cert.CertData.Index()...)
+	}
+	return result
+}
+
+// indexMigrateModernizeProjectsWorkloadDeploymentApacheTomcatAksWorkloadDeploymentPropertiesValueFromSecret an index function for migrate_v20220501p.ModernizeProjectsWorkloadDeployment .spec.properties.customProperties.apacheTomcatAKSWorkloadDeployment.apacheTomcatAksWorkloadDeploymentProperties.configurations.valueFromSecret
+func indexMigrateModernizeProjectsWorkloadDeploymentApacheTomcatAksWorkloadDeploymentPropertiesValueFromSecret(rawObj client.Object) []string {
+	obj, ok := rawObj.(*migrate_v20220501p.ModernizeProjectsWorkloadDeployment)
+	if !ok {
+		return nil
+	}
+	var result []string
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.CustomProperties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.CustomProperties.ApacheTomcat == nil {
+		return nil
+	}
+	if obj.Spec.Properties.CustomProperties.ApacheTomcat.ApacheTomcatAksWorkloadDeploymentProperties == nil {
+		return nil
+	}
+	for _, configurationItem := range obj.Spec.Properties.CustomProperties.ApacheTomcat.ApacheTomcatAksWorkloadDeploymentProperties.Configurations {
+		if configurationItem.ValueFromSecret == nil {
+			continue
+		}
+		result = append(result, configurationItem.ValueFromSecret.Index()...)
+	}
+	return result
+}
+
+// indexMigrateModernizeProjectsWorkloadDeploymentApacheTomcatWebApplicationCertData an index function for migrate_v20220501p.ModernizeProjectsWorkloadDeployment .spec.properties.workloadInstanceProperties.customProperties.apacheTomcatWorkload.apacheTomcatWebApplication.bindings.cert.certData
+func indexMigrateModernizeProjectsWorkloadDeploymentApacheTomcatWebApplicationCertData(rawObj client.Object) []string {
+	obj, ok := rawObj.(*migrate_v20220501p.ModernizeProjectsWorkloadDeployment)
+	if !ok {
+		return nil
+	}
+	var result []string
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.WorkloadInstanceProperties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.WorkloadInstanceProperties.CustomProperties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.WorkloadInstanceProperties.CustomProperties.ApacheTomcat == nil {
+		return nil
+	}
+	if obj.Spec.Properties.WorkloadInstanceProperties.CustomProperties.ApacheTomcat.ApacheTomcatWebApplication == nil {
+		return nil
+	}
+	for _, bindingItem := range obj.Spec.Properties.WorkloadInstanceProperties.CustomProperties.ApacheTomcat.ApacheTomcatWebApplication.Bindings {
+		if bindingItem.Cert == nil {
+			continue
+		}
+		if bindingItem.Cert.CertData == nil {
+			continue
+		}
+		result = append(result, bindingItem.Cert.CertData.Index()...)
+	}
+	return result
+}
+
+// indexMigrateModernizeProjectsWorkloadDeploymentApacheTomcatWebApplicationValueFromSecret an index function for migrate_v20220501p.ModernizeProjectsWorkloadDeployment .spec.properties.workloadInstanceProperties.customProperties.apacheTomcatWorkload.apacheTomcatWebApplication.configurations.valueFromSecret
+func indexMigrateModernizeProjectsWorkloadDeploymentApacheTomcatWebApplicationValueFromSecret(rawObj client.Object) []string {
+	obj, ok := rawObj.(*migrate_v20220501p.ModernizeProjectsWorkloadDeployment)
+	if !ok {
+		return nil
+	}
+	var result []string
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.WorkloadInstanceProperties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.WorkloadInstanceProperties.CustomProperties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.WorkloadInstanceProperties.CustomProperties.ApacheTomcat == nil {
+		return nil
+	}
+	if obj.Spec.Properties.WorkloadInstanceProperties.CustomProperties.ApacheTomcat.ApacheTomcatWebApplication == nil {
+		return nil
+	}
+	for _, configurationItem := range obj.Spec.Properties.WorkloadInstanceProperties.CustomProperties.ApacheTomcat.ApacheTomcatWebApplication.Configurations {
+		if configurationItem.ValueFromSecret == nil {
+			continue
+		}
+		result = append(result, configurationItem.ValueFromSecret.Index()...)
+	}
+	return result
+}
+
+// indexMigrateModernizeProjectsWorkloadDeploymentIisAksWorkloadDeploymentPropertiesCertData an index function for migrate_v20220501p.ModernizeProjectsWorkloadDeployment .spec.properties.customProperties.iisaksWorkloadDeployment.iisAksWorkloadDeploymentProperties.bindings.cert.certData
+func indexMigrateModernizeProjectsWorkloadDeploymentIisAksWorkloadDeploymentPropertiesCertData(rawObj client.Object) []string {
+	obj, ok := rawObj.(*migrate_v20220501p.ModernizeProjectsWorkloadDeployment)
+	if !ok {
+		return nil
+	}
+	var result []string
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.CustomProperties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.CustomProperties.IIS == nil {
+		return nil
+	}
+	if obj.Spec.Properties.CustomProperties.IIS.IisAksWorkloadDeploymentProperties == nil {
+		return nil
+	}
+	for _, bindingItem := range obj.Spec.Properties.CustomProperties.IIS.IisAksWorkloadDeploymentProperties.Bindings {
+		if bindingItem.Cert == nil {
+			continue
+		}
+		if bindingItem.Cert.CertData == nil {
+			continue
+		}
+		result = append(result, bindingItem.Cert.CertData.Index()...)
+	}
+	return result
+}
+
+// indexMigrateModernizeProjectsWorkloadDeploymentIisAksWorkloadDeploymentPropertiesDomainAdminPassword an index function for migrate_v20220501p.ModernizeProjectsWorkloadDeployment .spec.properties.customProperties.iisaksWorkloadDeployment.iisAksWorkloadDeploymentProperties.authenticationProperties.domainAdminPassword
+func indexMigrateModernizeProjectsWorkloadDeploymentIisAksWorkloadDeploymentPropertiesDomainAdminPassword(rawObj client.Object) []string {
+	obj, ok := rawObj.(*migrate_v20220501p.ModernizeProjectsWorkloadDeployment)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.CustomProperties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.CustomProperties.IIS == nil {
+		return nil
+	}
+	if obj.Spec.Properties.CustomProperties.IIS.IisAksWorkloadDeploymentProperties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.CustomProperties.IIS.IisAksWorkloadDeploymentProperties.AuthenticationProperties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.CustomProperties.IIS.IisAksWorkloadDeploymentProperties.AuthenticationProperties.DomainAdminPassword == nil {
+		return nil
+	}
+	return obj.Spec.Properties.CustomProperties.IIS.IisAksWorkloadDeploymentProperties.AuthenticationProperties.DomainAdminPassword.Index()
+}
+
+// indexMigrateModernizeProjectsWorkloadDeploymentIisAksWorkloadDeploymentPropertiesGmsaUserPassword an index function for migrate_v20220501p.ModernizeProjectsWorkloadDeployment .spec.properties.customProperties.iisaksWorkloadDeployment.iisAksWorkloadDeploymentProperties.authenticationProperties.gmsaUserPassword
+func indexMigrateModernizeProjectsWorkloadDeploymentIisAksWorkloadDeploymentPropertiesGmsaUserPassword(rawObj client.Object) []string {
+	obj, ok := rawObj.(*migrate_v20220501p.ModernizeProjectsWorkloadDeployment)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.CustomProperties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.CustomProperties.IIS == nil {
+		return nil
+	}
+	if obj.Spec.Properties.CustomProperties.IIS.IisAksWorkloadDeploymentProperties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.CustomProperties.IIS.IisAksWorkloadDeploymentProperties.AuthenticationProperties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.CustomProperties.IIS.IisAksWorkloadDeploymentProperties.AuthenticationProperties.GmsaUserPassword == nil {
+		return nil
+	}
+	return obj.Spec.Properties.CustomProperties.IIS.IisAksWorkloadDeploymentProperties.AuthenticationProperties.GmsaUserPassword.Index()
+}
+
+// indexMigrateModernizeProjectsWorkloadDeploymentIisAksWorkloadDeploymentPropertiesValueFromSecret an index function for migrate_v20220501p.ModernizeProjectsWorkloadDeployment .spec.properties.customProperties.iisaksWorkloadDeployment.iisAksWorkloadDeploymentProperties.configurations.valueFromSecret
+func indexMigrateModernizeProjectsWorkloadDeploymentIisAksWorkloadDeploymentPropertiesValueFromSecret(rawObj client.Object) []string {
+	obj, ok := rawObj.(*migrate_v20220501p.ModernizeProjectsWorkloadDeployment)
+	if !ok {
+		return nil
+	}
+	var result []string
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.CustomProperties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.CustomProperties.IIS == nil {
+		return nil
+	}
+	if obj.Spec.Properties.CustomProperties.IIS.IisAksWorkloadDeploymentProperties == nil {
+		return nil
+	}
+	for _, configurationItem := range obj.Spec.Properties.CustomProperties.IIS.IisAksWorkloadDeploymentProperties.Configurations {
+		if configurationItem.ValueFromSecret == nil {
+			continue
+		}
+		result = append(result, configurationItem.ValueFromSecret.Index()...)
+	}
+	return result
+}
+
+// indexMigrateModernizeProjectsWorkloadDeploymentIisWebApplicationCertData an index function for migrate_v20220501p.ModernizeProjectsWorkloadDeployment .spec.properties.workloadInstanceProperties.customProperties.iisWorkload.iisWebApplication.bindings.cert.certData
+func indexMigrateModernizeProjectsWorkloadDeploymentIisWebApplicationCertData(rawObj client.Object) []string {
+	obj, ok := rawObj.(*migrate_v20220501p.ModernizeProjectsWorkloadDeployment)
+	if !ok {
+		return nil
+	}
+	var result []string
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.WorkloadInstanceProperties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.WorkloadInstanceProperties.CustomProperties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.WorkloadInstanceProperties.CustomProperties.IIS == nil {
+		return nil
+	}
+	if obj.Spec.Properties.WorkloadInstanceProperties.CustomProperties.IIS.IisWebApplication == nil {
+		return nil
+	}
+	for _, bindingItem := range obj.Spec.Properties.WorkloadInstanceProperties.CustomProperties.IIS.IisWebApplication.Bindings {
+		if bindingItem.Cert == nil {
+			continue
+		}
+		if bindingItem.Cert.CertData == nil {
+			continue
+		}
+		result = append(result, bindingItem.Cert.CertData.Index()...)
+	}
+	return result
+}
+
+// indexMigrateModernizeProjectsWorkloadDeploymentIisWebApplicationValueFromSecret an index function for migrate_v20220501p.ModernizeProjectsWorkloadDeployment .spec.properties.workloadInstanceProperties.customProperties.iisWorkload.iisWebApplication.configurations.valueFromSecret
+func indexMigrateModernizeProjectsWorkloadDeploymentIisWebApplicationValueFromSecret(rawObj client.Object) []string {
+	obj, ok := rawObj.(*migrate_v20220501p.ModernizeProjectsWorkloadDeployment)
+	if !ok {
+		return nil
+	}
+	var result []string
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.WorkloadInstanceProperties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.WorkloadInstanceProperties.CustomProperties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.WorkloadInstanceProperties.CustomProperties.IIS == nil {
+		return nil
+	}
+	if obj.Spec.Properties.WorkloadInstanceProperties.CustomProperties.IIS.IisWebApplication == nil {
+		return nil
+	}
+	for _, configurationItem := range obj.Spec.Properties.WorkloadInstanceProperties.CustomProperties.IIS.IisWebApplication.Configurations {
+		if configurationItem.ValueFromSecret == nil {
+			continue
+		}
+		result = append(result, configurationItem.ValueFromSecret.Index()...)
+	}
+	return result
+}
+
+// indexMigrateModernizeProjectsWorkloadInstanceApacheTomcatWebApplicationCertData an index function for migrate_v20220501p.ModernizeProjectsWorkloadInstance .spec.properties.customProperties.apacheTomcatWorkload.apacheTomcatWebApplication.bindings.cert.certData
+func indexMigrateModernizeProjectsWorkloadInstanceApacheTomcatWebApplicationCertData(rawObj client.Object) []string {
+	obj, ok := rawObj.(*migrate_v20220501p.ModernizeProjectsWorkloadInstance)
+	if !ok {
+		return nil
+	}
+	var result []string
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.CustomProperties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.CustomProperties.ApacheTomcat == nil {
+		return nil
+	}
+	if obj.Spec.Properties.CustomProperties.ApacheTomcat.ApacheTomcatWebApplication == nil {
+		return nil
+	}
+	for _, bindingItem := range obj.Spec.Properties.CustomProperties.ApacheTomcat.ApacheTomcatWebApplication.Bindings {
+		if bindingItem.Cert == nil {
+			continue
+		}
+		if bindingItem.Cert.CertData == nil {
+			continue
+		}
+		result = append(result, bindingItem.Cert.CertData.Index()...)
+	}
+	return result
+}
+
+// indexMigrateModernizeProjectsWorkloadInstanceApacheTomcatWebApplicationValueFromSecret an index function for migrate_v20220501p.ModernizeProjectsWorkloadInstance .spec.properties.customProperties.apacheTomcatWorkload.apacheTomcatWebApplication.configurations.valueFromSecret
+func indexMigrateModernizeProjectsWorkloadInstanceApacheTomcatWebApplicationValueFromSecret(rawObj client.Object) []string {
+	obj, ok := rawObj.(*migrate_v20220501p.ModernizeProjectsWorkloadInstance)
+	if !ok {
+		return nil
+	}
+	var result []string
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.CustomProperties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.CustomProperties.ApacheTomcat == nil {
+		return nil
+	}
+	if obj.Spec.Properties.CustomProperties.ApacheTomcat.ApacheTomcatWebApplication == nil {
+		return nil
+	}
+	for _, configurationItem := range obj.Spec.Properties.CustomProperties.ApacheTomcat.ApacheTomcatWebApplication.Configurations {
+		if configurationItem.ValueFromSecret == nil {
+			continue
+		}
+		result = append(result, configurationItem.ValueFromSecret.Index()...)
+	}
+	return result
+}
+
+// indexMigrateModernizeProjectsWorkloadInstanceIisWebApplicationCertData an index function for migrate_v20220501p.ModernizeProjectsWorkloadInstance .spec.properties.customProperties.iisWorkload.iisWebApplication.bindings.cert.certData
+func indexMigrateModernizeProjectsWorkloadInstanceIisWebApplicationCertData(rawObj client.Object) []string {
+	obj, ok := rawObj.(*migrate_v20220501p.ModernizeProjectsWorkloadInstance)
+	if !ok {
+		return nil
+	}
+	var result []string
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.CustomProperties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.CustomProperties.IIS == nil {
+		return nil
+	}
+	if obj.Spec.Properties.CustomProperties.IIS.IisWebApplication == nil {
+		return nil
+	}
+	for _, bindingItem := range obj.Spec.Properties.CustomProperties.IIS.IisWebApplication.Bindings {
+		if bindingItem.Cert == nil {
+			continue
+		}
+		if bindingItem.Cert.CertData == nil {
+			continue
+		}
+		result = append(result, bindingItem.Cert.CertData.Index()...)
+	}
+	return result
+}
+
+// indexMigrateModernizeProjectsWorkloadInstanceIisWebApplicationValueFromSecret an index function for migrate_v20220501p.ModernizeProjectsWorkloadInstance .spec.properties.customProperties.iisWorkload.iisWebApplication.configurations.valueFromSecret
+func indexMigrateModernizeProjectsWorkloadInstanceIisWebApplicationValueFromSecret(rawObj client.Object) []string {
+	obj, ok := rawObj.(*migrate_v20220501p.ModernizeProjectsWorkloadInstance)
+	if !ok {
+		return nil
+	}
+	var result []string
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.CustomProperties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.CustomProperties.IIS == nil {
+		return nil
+	}
+	if obj.Spec.Properties.CustomProperties.IIS.IisWebApplication == nil {
+		return nil
+	}
+	for _, configurationItem := range obj.Spec.Properties.CustomProperties.IIS.IisWebApplication.Configurations {
+		if configurationItem.ValueFromSecret == nil {
+			continue
+		}
+		result = append(result, configurationItem.ValueFromSecret.Index()...)
+	}
+	return result
 }
 
 // indexNetappNetAppAccountPassword an index function for netapp_v20260801.NetAppAccount .spec.activeDirectories.password
