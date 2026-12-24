@@ -216,7 +216,6 @@ type Lab_STATUS struct {
 	EffectiveDate        *string                `json:"effectiveDate,omitempty"`
 	ExpirationDate       *string                `json:"expirationDate,omitempty"`
 	Id                   *string                `json:"id,omitempty"`
-	InvitationCode       *string                `json:"invitationCode,omitempty"`
 	MaxStudentCount      *float64               `json:"maxStudentCount,omitempty"`
 	Name                 *string                `json:"name,omitempty"`
 	PropertyBag          genruntime.PropertyBag `json:"$propertyBag,omitempty"`

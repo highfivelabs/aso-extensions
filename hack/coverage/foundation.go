@@ -8,6 +8,7 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
+	"slices"
 	"sort"
 	"strconv"
 	"strings"
@@ -113,6 +114,11 @@ func shortKinds(ks []string) string {
 	return strings.Join(out, ", ")
 }
 
+// cannotBeAKind is whether no-kind.yaml gives a reason that r has none.
+func cannotBeAKind(r *ResRow) bool {
+	return slices.ContainsFunc(r.Notes, func(n string) bool { return strings.HasPrefix(n, "no kind: ") })
+}
+
 // foundationTable lists every resource of the platform-foundation and
 // security-adjacent categories, most important first: the order of the
 // services in priority.csv, then what is missing before what is covered, then
@@ -178,6 +184,10 @@ func foundationTable(rows []*ResRow, res map[string]*Resource, prio Priority, av
 			switch status(r) {
 			case 0:
 				st = "no kind"
+				if cannotBeAKind(r) {
+					st, route = "cannot be a kind", "none: the reason is in README.md"
+					break
+				}
 				route = buildRoute(rr)
 				size = sizeOf(r.Total)
 			case 1:

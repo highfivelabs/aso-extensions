@@ -4,6 +4,8 @@
 package main
 
 import (
+	"os"
+	"path/filepath"
 	"strings"
 	"testing"
 )
@@ -56,6 +58,42 @@ func TestNoKindRefuses(t *testing.T) {
 	} {
 		if _, err := parseNoKind([]byte(text), noKindRows()); err == nil || !strings.Contains(err.Error(), want) {
 			t.Errorf("%q: %v, want an error with %q", text, err, want)
+		}
+	}
+}
+
+// Two blocks of one file that change in one run are both written, and a file
+// none of whose blocks change is not among the edits.
+func TestEditBlocks(t *testing.T) {
+	root := t.TempDir()
+	for f, text := range map[string]string{"a.md": "<1>\nold\n</1>\nby hand\n<2>\nold\n</2>\n", "b.md": "<1>\nsame\n</1>\n"} {
+		if err := os.WriteFile(filepath.Join(root, f), []byte(text), 0o600); err != nil {
+			t.Fatal(err)
+		}
+	}
+	same, err := replaceBetween([]byte("<1>\nsame\n</1>\n"), "<1>", "</1>", "same\n")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(filepath.Join(root, "b.md"), same, 0o600); err != nil {
+		t.Fatal(err)
+	}
+	edits, err := editBlocks(root, []block{
+		{"a.md", "<1>", "</1>", "first\n"}, {"b.md", "<1>", "</1>", "same\n"}, {"a.md", "<2>", "</2>", "second\n"},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	got := string(edits["a.md"])
+	if len(edits) != 1 || !strings.Contains(got, "first") || !strings.Contains(got, "second") || !strings.Contains(got, "by hand") || strings.Contains(got, "old") {
+		t.Errorf("edits %q", edits)
+	}
+}
+
+func TestCannotBeAKind(t *testing.T) {
+	for note, want := range map[string]bool{"no kind: retired": true, "open: a fix": false} {
+		if got := cannotBeAKind(&ResRow{Notes: []string{"spec_api=1", note}}); got != want {
+			t.Errorf("%s: %v", note, got)
 		}
 	}
 }

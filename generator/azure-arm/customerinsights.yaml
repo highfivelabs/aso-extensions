@@ -23,7 +23,7 @@ typeTransformers:
           name: string
         value:
           name: string
-    because: settings by name, from a Secret; the specification gives their values no type
+    because: settings by name, from a Secret; a key that holds a JSON object is sent as one (HubsConnectorExtension)
   - group: customerinsights
     version: v20170426
     name: Connector_STATUS

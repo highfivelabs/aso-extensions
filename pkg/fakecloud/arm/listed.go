@@ -25,7 +25,9 @@ import (
 var (
 	maskingRules  = regexp.MustCompile(`(?i)^.+/providers/Microsoft\.Sql/servers/[^/]+/databases/[^/]+/dataMaskingPolicies/[^/]+/rules$`)
 	advisorConfig = regexp.MustCompile(`(?i)^.+/providers/Microsoft\.Advisor/configurations$`)
-	intuneItems   = regexp.MustCompile(`(?i)^/providers/Microsoft\.Intune/locations/[^/]+/(?:android|ios)Policies/[^/]+/(?:apps|groups)$`)
+	// subscriptionConfigs is the list of a subscription, with its slash, in lower case.
+	subscriptionConfigs = regexp.MustCompile(`^(/subscriptions/[^/]+)/providers/microsoft\.advisor/configurations/$`)
+	intuneItems         = regexp.MustCompile(`(?i)^/providers/Microsoft\.Intune/locations/[^/]+/(?:android|ios)Policies/[^/]+/(?:apps|groups)$`)
 )
 
 // listedPage is how many resources a page of a list holds.
@@ -75,8 +77,13 @@ func cutLast(path string) (string, string, bool) {
 func (a *ARM) writeList(w http.ResponseWriter, r *http.Request, list string) {
 	prefix := strings.ToLower(list) + "/"
 	var keys []string
+	// Advisor lists a subscription's configuration with those of its resource
+	// groups, all called default.
+	subscription := subscriptionConfigs.FindStringSubmatch(prefix)
 	for key := range a.resources {
 		if strings.HasPrefix(key, prefix) && !strings.Contains(key[len(prefix):], "/") {
+			keys = append(keys, key)
+		} else if subscription != nil && strings.HasPrefix(key, subscription[1]+"/resourcegroups/") && advisorConfig.MatchString(key[:strings.LastIndex(key, "/")]) {
 			keys = append(keys, key)
 		}
 	}

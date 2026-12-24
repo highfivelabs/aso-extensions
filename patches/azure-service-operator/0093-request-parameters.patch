@@ -1,0 +1,298 @@
+diff --git a/v2/internal/genericarmclient/generic_client.go b/v2/internal/genericarmclient/generic_client.go
+index 3d312c2..59a8108 100644
+--- a/v2/internal/genericarmclient/generic_client.go
++++ b/v2/internal/genericarmclient/generic_client.go
+@@ -90,6 +90,7 @@ func NewGenericClient(
+ 			PerCallPolicies: []policy.Policy{
+ 				newDestinationPolicy(allowed),
+ 				NewUserAgentPolicy(ua),
++				requestParametersPolicy{}, // Modified by High Five Labs
+ 			},
+ 		},
+ 		AuxiliaryTenants: options.AdditionalTenants,
+diff --git a/v2/internal/genericarmclient/request_parameters_policy.go b/v2/internal/genericarmclient/request_parameters_policy.go
+new file mode 100644
+index 0000000..fd1288c
+--- /dev/null
++++ b/v2/internal/genericarmclient/request_parameters_policy.go
+@@ -0,0 +1,35 @@
++/*
++ * Copyright (c) Microsoft Corporation.
++ * Licensed under the MIT license.
++ */
++
++// Modified by High Five Labs: new.
++
++package genericarmclient
++
++import (
++	"context"
++	"net/http"
++
++	"github.com/Azure/azure-sdk-for-go/sdk/azcore/policy"
++)
++
++type requestParametersKey struct{}
++
++// WithRequestParameters returns a context whose requests set is called on before they are sent. It may add query
++// parameters and headers, and may see a request twice.
++func WithRequestParameters(ctx context.Context, set func(*http.Request) error) context.Context {
++	return context.WithValue(ctx, requestParametersKey{}, set)
++}
++
++type requestParametersPolicy struct{}
++
++func (requestParametersPolicy) Do(req *policy.Request) (*http.Response, error) {
++	if set, ok := req.Raw().Context().Value(requestParametersKey{}).(func(*http.Request) error); ok {
++		if err := set(req.Raw()); err != nil {
++			return nil, err
++		}
++	}
++
++	return req.Next()
++}
+diff --git a/v2/internal/reconcilers/arm/azure_generic_arm_reconciler.go b/v2/internal/reconcilers/arm/azure_generic_arm_reconciler.go
+index 513c795..4430458 100644
+--- a/v2/internal/reconcilers/arm/azure_generic_arm_reconciler.go
++++ b/v2/internal/reconcilers/arm/azure_generic_arm_reconciler.go
+@@ -7,6 +7,8 @@ package arm
+ 
+ import (
+ 	"context"
++	"net/http"
++	"strings"
+ 
+ 	"github.com/go-logr/logr"
+ 	"github.com/rotisserie/eris"
+@@ -15,6 +17,7 @@ import (
+ 	ctrl "sigs.k8s.io/controller-runtime"
+ 
+ 	"github.com/Azure/azure-service-operator/v2/internal/config"
++	"github.com/Azure/azure-service-operator/v2/internal/genericarmclient"
+ 	"github.com/Azure/azure-service-operator/v2/internal/reconcilers"
+ 	"github.com/Azure/azure-service-operator/v2/internal/resolver"
+ 	asocel "github.com/Azure/azure-service-operator/v2/internal/util/cel"
+@@ -140,6 +143,49 @@ func (r *AzureDeploymentReconciler) makeInstance(
+ 	return newAzureDeploymentReconcilerInstance(typedObj, log, eventRecorder, clientDetails, *r), nil
+ }
+ 
++// withRequestParameters makes the generic client add what the extension's RequestParameters gives to each request for the
++// object's own resource; the object's own, because reads of its owner and children use the same context.
++// Modified by High Five Labs: new.
++func (r *AzureDeploymentReconciler) withRequestParameters(ctx context.Context, obj genruntime.ARMMetaObject) context.Context {
++	extension, ok := r.Extension.(extensions.RequestParameters)
++	if !ok {
++		return ctx
++	}
++
++	resourceType := obj.GetType()
++	resourceType = resourceType[strings.LastIndex(resourceType, "/")+1:]
++
++	return genericarmclient.WithRequestParameters(ctx, func(request *http.Request) error {
++		name := obj.AzureName()
++		if fromConfig := obj.GetAnnotations()[annotations.AzureNameFromConfig]; fromConfig != "" {
++			name = fromConfig
++		}
++
++		own := "/" + resourceType + "/" + name
++		if len(request.URL.Path) < len(own) || !strings.EqualFold(request.URL.Path[len(request.URL.Path)-len(own):], own) {
++			return nil
++		}
++
++		query, header, err := extension.RequestParameters(obj, request.Method)
++		if err != nil {
++			return err
++		}
++
++		if len(query) > 0 {
++			values := request.URL.Query()
++			for key, value := range query {
++				values.Set(key, value)
++			}
++			request.URL.RawQuery = values.Encode()
++		}
++		for key, value := range header {
++			request.Header.Set(key, value)
++		}
++
++		return nil
++	})
++}
++
+ func (r *AzureDeploymentReconciler) CreateOrUpdate(
+ 	ctx context.Context,
+ 	log logr.Logger,
+@@ -152,7 +198,7 @@ func (r *AzureDeploymentReconciler) CreateOrUpdate(
+ 		return ctrl.Result{}, err
+ 	}
+ 
+-	return instance.CreateOrUpdate(ctx, reconcilePolicies)
++	return instance.CreateOrUpdate(r.withRequestParameters(ctx, instance.Obj), reconcilePolicies)
+ }
+ 
+ func (r *AzureDeploymentReconciler) Delete(
+@@ -165,7 +211,7 @@ func (r *AzureDeploymentReconciler) Delete(
+ 	if err != nil {
+ 		return ctrl.Result{}, err
+ 	}
+-	return instance.Delete(ctx)
++	return instance.Delete(r.withRequestParameters(ctx, instance.Obj))
+ }
+ 
+ func (r *AzureDeploymentReconciler) Claim(
+@@ -212,7 +258,7 @@ func (r *AzureDeploymentReconciler) Observe(
+ 	if err != nil {
+ 		return ObserveResult{}, err
+ 	}
+-	return instance.observe(ctx)
++	return instance.observe(r.withRequestParameters(ctx, instance.Obj))
+ }
+ 
+ func (r *AzureDeploymentReconciler) UpdateStatus(
+@@ -227,5 +273,5 @@ func (r *AzureDeploymentReconciler) UpdateStatus(
+ 		return err
+ 	}
+ 
+-	return instance.handleCreateOrUpdateSuccess(ctx, WatchResource, reconcilePolicies)
++	return instance.handleCreateOrUpdateSuccess(r.withRequestParameters(ctx, instance.Obj), WatchResource, reconcilePolicies)
+ }
+diff --git a/v2/internal/reconcilers/arm/request_parameters_test.go b/v2/internal/reconcilers/arm/request_parameters_test.go
+new file mode 100644
+index 0000000..f3a7a34
+--- /dev/null
++++ b/v2/internal/reconcilers/arm/request_parameters_test.go
+@@ -0,0 +1,110 @@
++/*
++ * Copyright (c) Microsoft Corporation.
++ * Licensed under the MIT license.
++ */
++
++// Modified by High Five Labs: new.
++
++package arm
++
++import (
++	"context"
++	"net/http"
++	"net/http/httptest"
++	"testing"
++
++	. "github.com/onsi/gomega"
++
++	"github.com/Azure/azure-sdk-for-go/sdk/azcore/cloud"
++	"github.com/rotisserie/eris"
++
++	resources "github.com/Azure/azure-service-operator/v2/api/resources/v1api20200601"
++	"github.com/Azure/azure-service-operator/v2/internal/genericarmclient"
++	"github.com/Azure/azure-service-operator/v2/internal/metrics"
++	"github.com/Azure/azure-service-operator/v2/internal/testcommon/creds"
++	"github.com/Azure/azure-service-operator/v2/pkg/common/annotations"
++	"github.com/Azure/azure-service-operator/v2/pkg/genruntime"
++)
++
++type parameterizedExtension struct{ err error }
++
++func (parameterizedExtension) GetExtendedResources() []genruntime.KubernetesResource { return nil }
++
++func (e parameterizedExtension) RequestParameters(
++	obj genruntime.ARMMetaObject,
++	method string,
++) (map[string]string, map[string]string, error) {
++	if method == http.MethodDelete {
++		return nil, map[string]string{"If-Match": "*"}, e.err
++	}
++
++	return map[string]string{"userId": obj.GetNamespace()}, nil, e.err
++}
++
++// The parameters go to the requests for the object's own resource, by the name it has in Azure, and to no other.
++func TestAzureDeploymentReconciler_RequestParameters_AreSentForTheResourceItself(t *testing.T) {
++	t.Parallel()
++	g := NewGomegaWithT(t)
++
++	var got *http.Request
++	server := httptest.NewTLSServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
++		got = r
++		w.WriteHeader(http.StatusOK)
++		_, _ = w.Write([]byte("{}"))
++	}))
++	defer server.Close()
++	client, err := genericarmclient.NewGenericClient(
++		cloud.Configuration{Services: map[cloud.ServiceName]cloud.ServiceConfiguration{
++			cloud.ResourceManager: {Endpoint: server.URL, Audience: "https://management.core.windows.net/"},
++		}},
++		creds.MockTokenCredential{},
++		&genericarmclient.GenericClientOptions{HTTPClient: server.Client(), Metrics: metrics.NewARMClientMetrics()})
++	g.Expect(err).NotTo(HaveOccurred())
++
++	obj := &resources.ResourceGroup{}
++	obj.Namespace = "ns"
++	obj.Spec.AzureName = "Mine"
++
++	const (
++		own    = "/subscriptions/12345/resourceGroups/mine"
++		apiVer = "2020-06-01"
++	)
++	var ignored map[string]any
++	r := &AzureDeploymentReconciler{Extension: parameterizedExtension{}}
++	ctx := r.withRequestParameters(context.Background(), obj)
++
++	_, err = client.GetByID(ctx, own, apiVer, &ignored)
++	g.Expect(err).NotTo(HaveOccurred())
++	g.Expect(got.URL.Query().Get("userId")).To(Equal("ns"))
++	g.Expect(got.URL.Query().Get("api-version")).To(Equal(apiVer))
++	g.Expect(got.Header.Get("If-Match")).To(BeEmpty())
++
++	_, err = client.BeginDeleteByID(ctx, own, apiVer)
++	g.Expect(err).NotTo(HaveOccurred())
++	g.Expect(got.Header.Get("If-Match")).To(Equal("*"))
++	g.Expect(got.URL.Query().Has("userId")).To(BeFalse())
++
++	for _, other := range []string{own + "/providers/Microsoft.Fake/children/one", "/subscriptions/12345", own + "2"} {
++		_, err = client.GetByID(ctx, other, apiVer, &ignored)
++		g.Expect(err).NotTo(HaveOccurred())
++		g.Expect(got.URL.Query().Has("userId")).To(BeFalse(), other)
++	}
++
++	// The name from a ConfigMap is the one in Azure.
++	obj.Annotations = map[string]string{annotations.AzureNameFromConfig: "other"}
++	_, err = client.GetByID(ctx, "/subscriptions/12345/resourceGroups/other", apiVer, &ignored)
++	g.Expect(err).NotTo(HaveOccurred())
++	g.Expect(got.URL.Query().Get("userId")).To(Equal("ns"))
++	obj.Annotations = nil
++
++	// Without the extension nothing is added; its error stops the request.
++	_, err = client.GetByID((&AzureDeploymentReconciler{}).withRequestParameters(context.Background(), obj), own, apiVer, &ignored)
++	g.Expect(err).NotTo(HaveOccurred())
++	g.Expect(got.URL.Query().Has("userId")).To(BeFalse())
++
++	got = nil
++	r.Extension = parameterizedExtension{err: eris.New("no user")}
++	_, err = client.GetByID(r.withRequestParameters(context.Background(), obj), own, apiVer, &ignored)
++	g.Expect(err).To(MatchError(ContainSubstring("no user")))
++	g.Expect(got).To(BeNil())
++}
+diff --git a/v2/pkg/genruntime/extensions/request_parameters.go b/v2/pkg/genruntime/extensions/request_parameters.go
+new file mode 100644
+index 0000000..968e8c7
+--- /dev/null
++++ b/v2/pkg/genruntime/extensions/request_parameters.go
+@@ -0,0 +1,18 @@
++/*
++ * Copyright (c) Microsoft Corporation.
++ * Licensed under the MIT license.
++ */
++
++// Modified by High Five Labs: a new extension interface.
++
++package extensions
++
++import "github.com/Azure/azure-service-operator/v2/pkg/genruntime"
++
++// RequestParameters is implemented by resources whose operations need a query parameter or a header besides api-version.
++// The generated controller sends api-version and the body only, and Azure refuses such an operation without them.
++type RequestParameters interface {
++	// RequestParameters gives what a request for the resource itself needs, by name. method is the request's: GET, HEAD, PUT
++	// or DELETE. An error stops the request.
++	RequestParameters(obj genruntime.ARMMetaObject, method string) (query map[string]string, header map[string]string, err error)
++}

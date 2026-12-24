@@ -388,6 +388,9 @@ func (a *ARM) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	if a.serveAgentRegistration(rec, r, path) {
 		return
 	}
+	if a.serveRequired(rec, r, path) {
+		return
+	}
 	if a.serveUnlockDelete(rec, r, path) {
 		return
 	}

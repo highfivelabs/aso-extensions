@@ -525,7 +525,6 @@ func Lab_STATUSGenerator() *rapid.Generator[Lab_STATUS] {
 		result.EffectiveDate = ptrString.Draw(t, "EffectiveDate")
 		result.ExpirationDate = ptrString.Draw(t, "ExpirationDate")
 		result.Id = ptrString.Draw(t, "Id")
-		result.InvitationCode = ptrString.Draw(t, "InvitationCode")
 		result.MaxStudentCount = maxStudentCount.Draw(t, "MaxStudentCount")
 		result.Name = ptrString.Draw(t, "Name")
 		result.Status = status.Draw(t, "Status")
