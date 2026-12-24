@@ -284,14 +284,16 @@ type WorkloadDeploymentModelProperties_STATUS struct {
 
 // Storage version of v20220501preview.WorkloadDeploymentModelCustomProperties
 type WorkloadDeploymentModelCustomProperties struct {
-	InstanceType *string                `json:"instanceType,omitempty"`
-	PropertyBag  genruntime.PropertyBag `json:"$propertyBag,omitempty"`
+	ApacheTomcat *ApacheTomcatAKSWorkloadDeploymentModelCustomProperties `json:"apacheTomcatAKSWorkloadDeployment,omitempty"`
+	IIS          *IISAKSWorkloadDeploymentModelCustomProperties          `json:"iisaksWorkloadDeployment,omitempty"`
+	PropertyBag  genruntime.PropertyBag                                  `json:"$propertyBag,omitempty"`
 }
 
 // Storage version of v20220501preview.WorkloadDeploymentModelCustomProperties_STATUS
 type WorkloadDeploymentModelCustomProperties_STATUS struct {
-	InstanceType *string                `json:"instanceType,omitempty"`
-	PropertyBag  genruntime.PropertyBag `json:"$propertyBag,omitempty"`
+	ApacheTomcat *ApacheTomcatAKSWorkloadDeploymentModelCustomProperties_STATUS `json:"apacheTomcatAKSWorkloadDeployment,omitempty"`
+	IIS          *IISAKSWorkloadDeploymentModelCustomProperties_STATUS          `json:"iisaksWorkloadDeployment,omitempty"`
+	PropertyBag  genruntime.PropertyBag                                         `json:"$propertyBag,omitempty"`
 }
 
 // Storage version of v20220501preview.WorkloadJobProperties_STATUS
@@ -305,6 +307,537 @@ type WorkloadJobProperties_STATUS struct {
 	ScenarioName *string                `json:"scenarioName,omitempty"`
 	StartTime    *string                `json:"startTime,omitempty"`
 	State        *string                `json:"state,omitempty"`
+}
+
+// Storage version of v20220501preview.ApacheTomcatAKSWorkloadDeploymentModelCustomProperties
+type ApacheTomcatAKSWorkloadDeploymentModelCustomProperties struct {
+	ApacheTomcatAksWorkloadDeploymentProperties *ApacheTomcatAKSWorkloadDeployment `json:"apacheTomcatAksWorkloadDeploymentProperties,omitempty"`
+	InstanceType                                *string                            `json:"instanceType,omitempty"`
+	PropertyBag                                 genruntime.PropertyBag             `json:"$propertyBag,omitempty"`
+}
+
+// Storage version of v20220501preview.ApacheTomcatAKSWorkloadDeploymentModelCustomProperties_STATUS
+type ApacheTomcatAKSWorkloadDeploymentModelCustomProperties_STATUS struct {
+	ApacheTomcatAksWorkloadDeploymentProperties *ApacheTomcatAKSWorkloadDeployment_STATUS `json:"apacheTomcatAksWorkloadDeploymentProperties,omitempty"`
+	InstanceType                                *string                                   `json:"instanceType,omitempty"`
+	PropertyBag                                 genruntime.PropertyBag                    `json:"$propertyBag,omitempty"`
+}
+
+// Storage version of v20220501preview.IISAKSWorkloadDeploymentModelCustomProperties
+type IISAKSWorkloadDeploymentModelCustomProperties struct {
+	IisAksWorkloadDeploymentProperties *IISAKSWorkloadDeployment `json:"iisAksWorkloadDeploymentProperties,omitempty"`
+	InstanceType                       *string                   `json:"instanceType,omitempty"`
+	PropertyBag                        genruntime.PropertyBag    `json:"$propertyBag,omitempty"`
+}
+
+// Storage version of v20220501preview.IISAKSWorkloadDeploymentModelCustomProperties_STATUS
+type IISAKSWorkloadDeploymentModelCustomProperties_STATUS struct {
+	IisAksWorkloadDeploymentProperties *IISAKSWorkloadDeployment_STATUS `json:"iisAksWorkloadDeploymentProperties,omitempty"`
+	InstanceType                       *string                          `json:"instanceType,omitempty"`
+	PropertyBag                        genruntime.PropertyBag           `json:"$propertyBag,omitempty"`
+}
+
+// Storage version of v20220501preview.ApacheTomcatAKSWorkloadDeployment
+// ApacheTomcat web application.
+type ApacheTomcatAKSWorkloadDeployment struct {
+	AutomationArtifactProperties *AutomationArtifact             `json:"automationArtifactProperties,omitempty"`
+	Bindings                     []Binding                       `json:"bindings,omitempty"`
+	BuildContainerImages         []ContainerImageProperties      `json:"buildContainerImages,omitempty"`
+	ClusterProperties            *AKSDeploymentProperties        `json:"clusterProperties,omitempty"`
+	Configurations               []WebApplicationConfiguration   `json:"configurations,omitempty"`
+	ContainerImageProperties     *ContainerImageProperties       `json:"containerImageProperties,omitempty"`
+	DeploymentNamePrefix         *string                         `json:"deploymentNamePrefix,omitempty"`
+	DeploymentSpec               *AKSDeploymentSpecification     `json:"deploymentSpec,omitempty"`
+	Directories                  []WebApplicationDirectory       `json:"directories,omitempty"`
+	Limits                       *ResourceRequirements           `json:"limits,omitempty"`
+	MonitoringProperties         *AppInsightMonitoringProperties `json:"monitoringProperties,omitempty"`
+	PropertyBag                  genruntime.PropertyBag          `json:"$propertyBag,omitempty"`
+	Requests                     *ResourceRequirements           `json:"requests,omitempty"`
+	TargetPlatformIdentity       *string                         `json:"targetPlatformIdentity,omitempty"`
+}
+
+// Storage version of v20220501preview.ApacheTomcatAKSWorkloadDeployment_STATUS
+// ApacheTomcat web application.
+type ApacheTomcatAKSWorkloadDeployment_STATUS struct {
+	AutomationArtifactProperties *AutomationArtifact_STATUS             `json:"automationArtifactProperties,omitempty"`
+	Bindings                     []Binding_STATUS                       `json:"bindings,omitempty"`
+	BuildContainerImages         []ContainerImageProperties_STATUS      `json:"buildContainerImages,omitempty"`
+	ClusterProperties            *AKSDeploymentProperties_STATUS        `json:"clusterProperties,omitempty"`
+	Configurations               []WebApplicationConfiguration_STATUS   `json:"configurations,omitempty"`
+	ContainerImageProperties     *ContainerImageProperties_STATUS       `json:"containerImageProperties,omitempty"`
+	DeploymentHistory            []DeployedResourcesProperties_STATUS   `json:"deploymentHistory,omitempty"`
+	DeploymentNamePrefix         *string                                `json:"deploymentNamePrefix,omitempty"`
+	DeploymentSpec               *AKSDeploymentSpecification_STATUS     `json:"deploymentSpec,omitempty"`
+	Directories                  []WebApplicationDirectory_STATUS       `json:"directories,omitempty"`
+	Limits                       *ResourceRequirements_STATUS           `json:"limits,omitempty"`
+	MonitoringProperties         *AppInsightMonitoringProperties_STATUS `json:"monitoringProperties,omitempty"`
+	PropertyBag                  genruntime.PropertyBag                 `json:"$propertyBag,omitempty"`
+	Requests                     *ResourceRequirements_STATUS           `json:"requests,omitempty"`
+	TargetPlatformIdentity       *string                                `json:"targetPlatformIdentity,omitempty"`
+}
+
+// Storage version of v20220501preview.IISAKSWorkloadDeployment
+// IIS AKS workload deployment.
+type IISAKSWorkloadDeployment struct {
+	AuthenticationProperties     *GmsaAuthenticationProperties   `json:"authenticationProperties,omitempty"`
+	AutomationArtifactProperties *AutomationArtifact             `json:"automationArtifactProperties,omitempty"`
+	Bindings                     []Binding                       `json:"bindings,omitempty"`
+	BuildContainerImages         []ContainerImageProperties      `json:"buildContainerImages,omitempty"`
+	ClusterProperties            *AKSDeploymentProperties        `json:"clusterProperties,omitempty"`
+	Configurations               []WebApplicationConfiguration   `json:"configurations,omitempty"`
+	ContainerImageProperties     *ContainerImageProperties       `json:"containerImageProperties,omitempty"`
+	DeploymentNamePrefix         *string                         `json:"deploymentNamePrefix,omitempty"`
+	DeploymentSpec               *AKSDeploymentSpecification     `json:"deploymentSpec,omitempty"`
+	Directories                  []WebApplicationDirectory       `json:"directories,omitempty"`
+	Limits                       *ResourceRequirements           `json:"limits,omitempty"`
+	MonitoringProperties         *AppInsightMonitoringProperties `json:"monitoringProperties,omitempty"`
+	PropertyBag                  genruntime.PropertyBag          `json:"$propertyBag,omitempty"`
+	Requests                     *ResourceRequirements           `json:"requests,omitempty"`
+	TargetPlatformIdentity       *string                         `json:"targetPlatformIdentity,omitempty"`
+}
+
+// Storage version of v20220501preview.IISAKSWorkloadDeployment_STATUS
+// IIS AKS workload deployment.
+type IISAKSWorkloadDeployment_STATUS struct {
+	AuthenticationProperties     *GmsaAuthenticationProperties_STATUS   `json:"authenticationProperties,omitempty"`
+	AutomationArtifactProperties *AutomationArtifact_STATUS             `json:"automationArtifactProperties,omitempty"`
+	Bindings                     []Binding_STATUS                       `json:"bindings,omitempty"`
+	BuildContainerImages         []ContainerImageProperties_STATUS      `json:"buildContainerImages,omitempty"`
+	ClusterProperties            *AKSDeploymentProperties_STATUS        `json:"clusterProperties,omitempty"`
+	Configurations               []WebApplicationConfiguration_STATUS   `json:"configurations,omitempty"`
+	ContainerImageProperties     *ContainerImageProperties_STATUS       `json:"containerImageProperties,omitempty"`
+	DeploymentHistory            []DeployedResourcesProperties_STATUS   `json:"deploymentHistory,omitempty"`
+	DeploymentNamePrefix         *string                                `json:"deploymentNamePrefix,omitempty"`
+	DeploymentSpec               *AKSDeploymentSpecification_STATUS     `json:"deploymentSpec,omitempty"`
+	Directories                  []WebApplicationDirectory_STATUS       `json:"directories,omitempty"`
+	Limits                       *ResourceRequirements_STATUS           `json:"limits,omitempty"`
+	MonitoringProperties         *AppInsightMonitoringProperties_STATUS `json:"monitoringProperties,omitempty"`
+	PropertyBag                  genruntime.PropertyBag                 `json:"$propertyBag,omitempty"`
+	Requests                     *ResourceRequirements_STATUS           `json:"requests,omitempty"`
+	TargetPlatformIdentity       *string                                `json:"targetPlatformIdentity,omitempty"`
+}
+
+// Storage version of v20220501preview.AKSDeploymentProperties
+// Class for AKSDeployment Properties.
+type AKSDeploymentProperties struct {
+	AksClusterName *string                `json:"aksClusterName,omitempty"`
+	PropertyBag    genruntime.PropertyBag `json:"$propertyBag,omitempty"`
+	ResourceGroup  *string                `json:"resourceGroup,omitempty"`
+	SubscriptionId *string                `json:"subscriptionId,omitempty"`
+	TenantId       *string                `json:"tenantId,omitempty"`
+}
+
+// Storage version of v20220501preview.AKSDeploymentProperties_STATUS
+// Class for AKSDeployment Properties.
+type AKSDeploymentProperties_STATUS struct {
+	AksClusterName *string                `json:"aksClusterName,omitempty"`
+	PropertyBag    genruntime.PropertyBag `json:"$propertyBag,omitempty"`
+	ResourceGroup  *string                `json:"resourceGroup,omitempty"`
+	SubscriptionId *string                `json:"subscriptionId,omitempty"`
+	TenantId       *string                `json:"tenantId,omitempty"`
+}
+
+// Storage version of v20220501preview.AKSDeploymentSpecification
+// AKS Deployment Specification.
+type AKSDeploymentSpecification struct {
+	KubernetesObjectsYaml *string                `json:"kubernetesObjectsYaml,omitempty"`
+	LoadBalancerType      *string                `json:"loadBalancerType,omitempty"`
+	PropertyBag           genruntime.PropertyBag `json:"$propertyBag,omitempty"`
+	ReplicaCount          *string                `json:"replicaCount,omitempty"`
+}
+
+// Storage version of v20220501preview.AKSDeploymentSpecification_STATUS
+// AKS Deployment Specification.
+type AKSDeploymentSpecification_STATUS struct {
+	KubernetesObjectsYaml *string                `json:"kubernetesObjectsYaml,omitempty"`
+	LoadBalancerType      *string                `json:"loadBalancerType,omitempty"`
+	PropertyBag           genruntime.PropertyBag `json:"$propertyBag,omitempty"`
+	ReplicaCount          *string                `json:"replicaCount,omitempty"`
+}
+
+// Storage version of v20220501preview.AppInsightMonitoringProperties
+// Class for app insight monitoring properties.
+type AppInsightMonitoringProperties struct {
+	AppInsightsName    *string                `json:"appInsightsName,omitempty"`
+	IsEnabled          *bool                  `json:"isEnabled,omitempty"`
+	PropertyBag        genruntime.PropertyBag `json:"$propertyBag,omitempty"`
+	Region             *string                `json:"region,omitempty"`
+	ResourceGroup      *string                `json:"resourceGroup,omitempty"`
+	SecretStoreDetails *SecretStoreDetails    `json:"secretStoreDetails,omitempty"`
+	SubscriptionId     *string                `json:"subscriptionId,omitempty"`
+}
+
+// Storage version of v20220501preview.AppInsightMonitoringProperties_STATUS
+// Class for app insight monitoring properties.
+type AppInsightMonitoringProperties_STATUS struct {
+	AppInsightsName    *string                    `json:"appInsightsName,omitempty"`
+	IsEnabled          *bool                      `json:"isEnabled,omitempty"`
+	PropertyBag        genruntime.PropertyBag     `json:"$propertyBag,omitempty"`
+	Region             *string                    `json:"region,omitempty"`
+	ResourceGroup      *string                    `json:"resourceGroup,omitempty"`
+	SecretStoreDetails *SecretStoreDetails_STATUS `json:"secretStoreDetails,omitempty"`
+	SubscriptionId     *string                    `json:"subscriptionId,omitempty"`
+}
+
+// Storage version of v20220501preview.AutomationArtifact
+// Class for automation artifact.
+type AutomationArtifact struct {
+	Artifacts             map[string]string               `json:"artifacts,omitempty"`
+	AzureFileShareProfile *AzureFileShareHydrationProfile `json:"azureFileShareProfile,omitempty"`
+	PropertyBag           genruntime.PropertyBag          `json:"$propertyBag,omitempty"`
+	Status                *string                         `json:"status,omitempty"`
+}
+
+// Storage version of v20220501preview.AutomationArtifact_STATUS
+// Class for automation artifact.
+type AutomationArtifact_STATUS struct {
+	Artifacts             map[string]string                      `json:"artifacts,omitempty"`
+	AzureFileShareProfile *AzureFileShareHydrationProfile_STATUS `json:"azureFileShareProfile,omitempty"`
+	PropertyBag           genruntime.PropertyBag                 `json:"$propertyBag,omitempty"`
+	Status                *string                                `json:"status,omitempty"`
+}
+
+// Storage version of v20220501preview.Binding
+// Binding for a web application.
+type Binding struct {
+	Cert        *Cert                  `json:"cert,omitempty"`
+	HostName    *string                `json:"hostName,omitempty"`
+	IpAddress   *string                `json:"ipAddress,omitempty"`
+	Port        *string                `json:"port,omitempty"`
+	PortMapping *PortMapping           `json:"portMapping,omitempty"`
+	PropertyBag genruntime.PropertyBag `json:"$propertyBag,omitempty"`
+	Protocol    *string                `json:"protocol,omitempty"`
+}
+
+// Storage version of v20220501preview.Binding_STATUS
+// Binding for a web application.
+type Binding_STATUS struct {
+	Cert        *Cert_STATUS           `json:"cert,omitempty"`
+	HostName    *string                `json:"hostName,omitempty"`
+	Id          *string                `json:"id,omitempty"`
+	IpAddress   *string                `json:"ipAddress,omitempty"`
+	Port        *string                `json:"port,omitempty"`
+	PortMapping *PortMapping_STATUS    `json:"portMapping,omitempty"`
+	PropertyBag genruntime.PropertyBag `json:"$propertyBag,omitempty"`
+	Protocol    *string                `json:"protocol,omitempty"`
+}
+
+// Storage version of v20220501preview.ContainerImageProperties
+// Class for container image properties.
+type ContainerImageProperties struct {
+	Dockerfile         *string                `json:"dockerfile,omitempty"`
+	ImageName          *string                `json:"imageName,omitempty"`
+	ImageTag           *string                `json:"imageTag,omitempty"`
+	PropertyBag        genruntime.PropertyBag `json:"$propertyBag,omitempty"`
+	RegistryProperties *ACRProperties         `json:"registryProperties,omitempty"`
+	RunId              *string                `json:"runId,omitempty"`
+	RunStatus          *string                `json:"runStatus,omitempty"`
+}
+
+// Storage version of v20220501preview.ContainerImageProperties_STATUS
+// Class for container image properties.
+type ContainerImageProperties_STATUS struct {
+	Dockerfile         *string                `json:"dockerfile,omitempty"`
+	Id                 *string                `json:"id,omitempty"`
+	ImageName          *string                `json:"imageName,omitempty"`
+	ImageTag           *string                `json:"imageTag,omitempty"`
+	PropertyBag        genruntime.PropertyBag `json:"$propertyBag,omitempty"`
+	RegistryProperties *ACRProperties_STATUS  `json:"registryProperties,omitempty"`
+	RunId              *string                `json:"runId,omitempty"`
+	RunStatus          *string                `json:"runStatus,omitempty"`
+}
+
+// Storage version of v20220501preview.DeployedResourcesProperties_STATUS
+// Class for deployed resource properties.
+type DeployedResourcesProperties_STATUS struct {
+	Context             *string                `json:"context,omitempty"`
+	DeployedResourceId  *string                `json:"deployedResourceId,omitempty"`
+	DeploymentTimestamp *string                `json:"deploymentTimestamp,omitempty"`
+	DisplayName         *string                `json:"displayName,omitempty"`
+	Id                  *string                `json:"id,omitempty"`
+	IsCleanUpDone       *bool                  `json:"isCleanUpDone,omitempty"`
+	IsTestMigration     *bool                  `json:"isTestMigration,omitempty"`
+	PropertyBag         genruntime.PropertyBag `json:"$propertyBag,omitempty"`
+	Status              *string                `json:"status,omitempty"`
+	Type                *string                `json:"type,omitempty"`
+}
+
+// Storage version of v20220501preview.GmsaAuthenticationProperties
+// Class for GMSA authentication details to configure Active Directory connectivity.
+type GmsaAuthenticationProperties struct {
+	AdDomainControllerDns   *string                        `json:"adDomainControllerDns,omitempty"`
+	AdDomainFqdn            *string                        `json:"adDomainFqdn,omitempty"`
+	AkvProperties           *KeyVaultSecretStoreProperties `json:"akvProperties,omitempty"`
+	DomainAdminPassword     *genruntime.SecretReference    `json:"domainAdminPassword,omitempty"`
+	DomainAdminUsername     *string                        `json:"domainAdminUsername,omitempty"`
+	DomainControllerAddress *string                        `json:"domainControllerAddress,omitempty"`
+	GmsaAccountName         *string                        `json:"gmsaAccountName,omitempty"`
+	GmsaUserPassword        *genruntime.SecretReference    `json:"gmsaUserPassword,omitempty"`
+	GmsaUsername            *string                        `json:"gmsaUsername,omitempty"`
+	PropertyBag             genruntime.PropertyBag         `json:"$propertyBag,omitempty"`
+}
+
+// Storage version of v20220501preview.GmsaAuthenticationProperties_STATUS
+// Class for GMSA authentication details to configure Active Directory connectivity.
+type GmsaAuthenticationProperties_STATUS struct {
+	AdDomainControllerDns   *string                               `json:"adDomainControllerDns,omitempty"`
+	AdDomainFqdn            *string                               `json:"adDomainFqdn,omitempty"`
+	AkvProperties           *KeyVaultSecretStoreProperties_STATUS `json:"akvProperties,omitempty"`
+	ConfigurationState      *string                               `json:"configurationState,omitempty"`
+	DomainAdminUsername     *string                               `json:"domainAdminUsername,omitempty"`
+	DomainControllerAddress *string                               `json:"domainControllerAddress,omitempty"`
+	GmsaAccountName         *string                               `json:"gmsaAccountName,omitempty"`
+	GmsaCredSpecName        *string                               `json:"gmsaCredSpecName,omitempty"`
+	GmsaSecretName          *string                               `json:"gmsaSecretName,omitempty"`
+	GmsaUsername            *string                               `json:"gmsaUsername,omitempty"`
+	PropertyBag             genruntime.PropertyBag                `json:"$propertyBag,omitempty"`
+}
+
+// Storage version of v20220501preview.ResourceRequirements
+// Resource Requirements.
+type ResourceRequirements struct {
+	Cpu         *string                `json:"cpu,omitempty"`
+	Memory      *string                `json:"memory,omitempty"`
+	PropertyBag genruntime.PropertyBag `json:"$propertyBag,omitempty"`
+}
+
+// Storage version of v20220501preview.ResourceRequirements_STATUS
+// Resource Requirements.
+type ResourceRequirements_STATUS struct {
+	Cpu         *string                `json:"cpu,omitempty"`
+	Memory      *string                `json:"memory,omitempty"`
+	PropertyBag genruntime.PropertyBag `json:"$propertyBag,omitempty"`
+}
+
+// Storage version of v20220501preview.WebApplicationConfiguration
+// Class for web application configurations.
+type WebApplicationConfiguration struct {
+	FilePath                 *string                     `json:"filePath,omitempty"`
+	Identifier               *string                     `json:"identifier,omitempty"`
+	IsDeploymentTimeEditable *bool                       `json:"isDeploymentTimeEditable,omitempty"`
+	LocalFilePath            *string                     `json:"localFilePath,omitempty"`
+	Name                     *string                     `json:"name,omitempty"`
+	PropertyBag              genruntime.PropertyBag      `json:"$propertyBag,omitempty"`
+	SecretStoreDetails       *SecretStoreDetails         `json:"secretStoreDetails,omitempty"`
+	Section                  *string                     `json:"section,omitempty"`
+	TargetFilePath           *string                     `json:"targetFilePath,omitempty"`
+	Type                     *string                     `json:"type,omitempty"`
+	Value                    *string                     `json:"value,omitempty" optionalSecretPair:"Value"`
+	ValueFromSecret          *genruntime.SecretReference `json:"valueFromSecret,omitempty" optionalSecretPair:"Value"`
+}
+
+// Storage version of v20220501preview.WebApplicationConfiguration_STATUS
+// Class for web application configurations.
+type WebApplicationConfiguration_STATUS struct {
+	FilePath                 *string                    `json:"filePath,omitempty"`
+	Id                       *string                    `json:"id,omitempty"`
+	Identifier               *string                    `json:"identifier,omitempty"`
+	IsDeploymentTimeEditable *bool                      `json:"isDeploymentTimeEditable,omitempty"`
+	LocalFilePath            *string                    `json:"localFilePath,omitempty"`
+	Name                     *string                    `json:"name,omitempty"`
+	PropertyBag              genruntime.PropertyBag     `json:"$propertyBag,omitempty"`
+	SecretStoreDetails       *SecretStoreDetails_STATUS `json:"secretStoreDetails,omitempty"`
+	Section                  *string                    `json:"section,omitempty"`
+	TargetFilePath           *string                    `json:"targetFilePath,omitempty"`
+	Type                     *string                    `json:"type,omitempty"`
+}
+
+// Storage version of v20220501preview.WebApplicationDirectory
+// WebApplication directory structure.
+type WebApplicationDirectory struct {
+	IsEditable     *bool                  `json:"isEditable,omitempty"`
+	PropertyBag    genruntime.PropertyBag `json:"$propertyBag,omitempty"`
+	SourcePaths    []string               `json:"sourcePaths,omitempty"`
+	SourceSize     *string                `json:"sourceSize,omitempty"`
+	StorageProfile *TargetStorageProfile  `json:"storageProfile,omitempty"`
+}
+
+// Storage version of v20220501preview.WebApplicationDirectory_STATUS
+// WebApplication directory structure.
+type WebApplicationDirectory_STATUS struct {
+	Id             *string                      `json:"id,omitempty"`
+	IsEditable     *bool                        `json:"isEditable,omitempty"`
+	PropertyBag    genruntime.PropertyBag       `json:"$propertyBag,omitempty"`
+	SourcePaths    []string                     `json:"sourcePaths,omitempty"`
+	SourceSize     *string                      `json:"sourceSize,omitempty"`
+	StorageProfile *TargetStorageProfile_STATUS `json:"storageProfile,omitempty"`
+}
+
+// Storage version of v20220501preview.ACRProperties
+// Class for ACR Properties.
+type ACRProperties struct {
+	PropertyBag    genruntime.PropertyBag `json:"$propertyBag,omitempty"`
+	RegistryName   *string                `json:"registryName,omitempty"`
+	ResourceGroup  *string                `json:"resourceGroup,omitempty"`
+	SubscriptionId *string                `json:"subscriptionId,omitempty"`
+	TenantId       *string                `json:"tenantId,omitempty"`
+}
+
+// Storage version of v20220501preview.ACRProperties_STATUS
+// Class for ACR Properties.
+type ACRProperties_STATUS struct {
+	PropertyBag    genruntime.PropertyBag `json:"$propertyBag,omitempty"`
+	RegistryName   *string                `json:"registryName,omitempty"`
+	ResourceGroup  *string                `json:"resourceGroup,omitempty"`
+	SubscriptionId *string                `json:"subscriptionId,omitempty"`
+	TenantId       *string                `json:"tenantId,omitempty"`
+}
+
+// Storage version of v20220501preview.AzureFileShareHydrationProfile
+// Azure file share profile for hydration of application folders not mounted on
+// the container file system.
+type AzureFileShareHydrationProfile struct {
+	AzureFileShareDirPath        *string                `json:"azureFileShareDirPath,omitempty"`
+	AzureFileShareName           *string                `json:"azureFileShareName,omitempty"`
+	AzureFileShareResourceGroup  *string                `json:"azureFileShareResourceGroup,omitempty"`
+	AzureFileShareStorageAccount *string                `json:"azureFileShareStorageAccount,omitempty"`
+	AzureFileShareSubscriptionId *string                `json:"azureFileShareSubscriptionId,omitempty"`
+	PropertyBag                  genruntime.PropertyBag `json:"$propertyBag,omitempty"`
+}
+
+// Storage version of v20220501preview.AzureFileShareHydrationProfile_STATUS
+// Azure file share profile for hydration of application folders not mounted on
+// the container file system.
+type AzureFileShareHydrationProfile_STATUS struct {
+	AzureFileShareDirPath        *string                `json:"azureFileShareDirPath,omitempty"`
+	AzureFileShareName           *string                `json:"azureFileShareName,omitempty"`
+	AzureFileShareResourceGroup  *string                `json:"azureFileShareResourceGroup,omitempty"`
+	AzureFileShareStorageAccount *string                `json:"azureFileShareStorageAccount,omitempty"`
+	AzureFileShareSubscriptionId *string                `json:"azureFileShareSubscriptionId,omitempty"`
+	PropertyBag                  genruntime.PropertyBag `json:"$propertyBag,omitempty"`
+}
+
+// Storage version of v20220501preview.Cert
+// WebApplication certificate.
+type Cert struct {
+	CertData     *genruntime.SecretReference `json:"certData,omitempty"`
+	CertNeeded   *bool                       `json:"certNeeded,omitempty"`
+	CertProvided *bool                       `json:"certProvided,omitempty"`
+	PropertyBag  genruntime.PropertyBag      `json:"$propertyBag,omitempty"`
+	SecretStore  *string                     `json:"secretStore,omitempty"`
+}
+
+// Storage version of v20220501preview.Cert_STATUS
+// WebApplication certificate.
+type Cert_STATUS struct {
+	CertNeeded   *bool                  `json:"certNeeded,omitempty"`
+	CertProvided *bool                  `json:"certProvided,omitempty"`
+	PropertyBag  genruntime.PropertyBag `json:"$propertyBag,omitempty"`
+	SecretStore  *string                `json:"secretStore,omitempty"`
+}
+
+// Storage version of v20220501preview.KeyVaultSecretStoreProperties
+type KeyVaultSecretStoreProperties struct {
+	KeyvaultName              *string                    `json:"keyvaultName,omitempty"`
+	ManagedIdentityProperties *ManagedIdentityProperties `json:"managedIdentityProperties,omitempty"`
+	PropertyBag               genruntime.PropertyBag     `json:"$propertyBag,omitempty"`
+	ResourceGroup             *string                    `json:"resourceGroup,omitempty"`
+	SecretStoreId             *string                    `json:"secretStoreId,omitempty"`
+	SubscriptionId            *string                    `json:"subscriptionId,omitempty"`
+	TenantId                  *string                    `json:"tenantId,omitempty"`
+}
+
+// Storage version of v20220501preview.KeyVaultSecretStoreProperties_STATUS
+type KeyVaultSecretStoreProperties_STATUS struct {
+	InputType                 *string                           `json:"inputType,omitempty"`
+	KeyvaultName              *string                           `json:"keyvaultName,omitempty"`
+	ManagedIdentityProperties *ManagedIdentityProperties_STATUS `json:"managedIdentityProperties,omitempty"`
+	PropertyBag               genruntime.PropertyBag            `json:"$propertyBag,omitempty"`
+	ResourceGroup             *string                           `json:"resourceGroup,omitempty"`
+	SecretStoreId             *string                           `json:"secretStoreId,omitempty"`
+	SubscriptionId            *string                           `json:"subscriptionId,omitempty"`
+	TenantId                  *string                           `json:"tenantId,omitempty"`
+}
+
+// Storage version of v20220501preview.PortMapping
+// WebApplication port mapping.
+type PortMapping struct {
+	ExternalPort *int                   `json:"externalPort,omitempty"`
+	InternalPort *int                   `json:"internalPort,omitempty"`
+	PropertyBag  genruntime.PropertyBag `json:"$propertyBag,omitempty"`
+}
+
+// Storage version of v20220501preview.PortMapping_STATUS
+// WebApplication port mapping.
+type PortMapping_STATUS struct {
+	ExternalPort *int                   `json:"externalPort,omitempty"`
+	InternalPort *int                   `json:"internalPort,omitempty"`
+	PropertyBag  genruntime.PropertyBag `json:"$propertyBag,omitempty"`
+}
+
+// Storage version of v20220501preview.SecretStoreDetails
+type SecretStoreDetails struct {
+	PropertyBag           genruntime.PropertyBag `json:"$propertyBag,omitempty"`
+	SecretStore           *string                `json:"secretStore,omitempty"`
+	SecretStoreProperties *SecretStoreProperties `json:"secretStoreProperties,omitempty"`
+}
+
+// Storage version of v20220501preview.SecretStoreDetails_STATUS
+type SecretStoreDetails_STATUS struct {
+	PropertyBag           genruntime.PropertyBag        `json:"$propertyBag,omitempty"`
+	SecretStore           *string                       `json:"secretStore,omitempty"`
+	SecretStoreProperties *SecretStoreProperties_STATUS `json:"secretStoreProperties,omitempty"`
+}
+
+// Storage version of v20220501preview.TargetStorageProfile
+// Storage profile for the directory on the target container.
+type TargetStorageProfile struct {
+	AzureFileShareProfile        *AzureFileShareHydrationProfile `json:"azureFileShareProfile,omitempty"`
+	HydrationStorageProviderType *string                         `json:"hydrationStorageProviderType,omitempty"`
+	PersistentVolumeId           *string                         `json:"persistentVolumeId,omitempty"`
+	PropertyBag                  genruntime.PropertyBag          `json:"$propertyBag,omitempty"`
+	StorageAccessType            *string                         `json:"storageAccessType,omitempty"`
+	StorageProjectionType        *string                         `json:"storageProjectionType,omitempty"`
+	TargetName                   *string                         `json:"targetName,omitempty"`
+	TargetSize                   *string                         `json:"targetSize,omitempty"`
+}
+
+// Storage version of v20220501preview.TargetStorageProfile_STATUS
+// Storage profile for the directory on the target container.
+type TargetStorageProfile_STATUS struct {
+	AzureFileShareProfile        *AzureFileShareHydrationProfile_STATUS `json:"azureFileShareProfile,omitempty"`
+	HydrationStorageProviderType *string                                `json:"hydrationStorageProviderType,omitempty"`
+	PersistentVolumeId           *string                                `json:"persistentVolumeId,omitempty"`
+	PropertyBag                  genruntime.PropertyBag                 `json:"$propertyBag,omitempty"`
+	StorageAccessType            *string                                `json:"storageAccessType,omitempty"`
+	StorageProjectionType        *string                                `json:"storageProjectionType,omitempty"`
+	TargetName                   *string                                `json:"targetName,omitempty"`
+	TargetSize                   *string                                `json:"targetSize,omitempty"`
+}
+
+// Storage version of v20220501preview.ManagedIdentityProperties
+type ManagedIdentityProperties struct {
+	ClientId            *string                `json:"clientId,omitempty"`
+	ManagedIdentityName *string                `json:"managedIdentityName,omitempty"`
+	PrincipalId         *string                `json:"principalId,omitempty"`
+	PropertyBag         genruntime.PropertyBag `json:"$propertyBag,omitempty"`
+	ResourceGroup       *string                `json:"resourceGroup,omitempty"`
+	SubscriptionId      *string                `json:"subscriptionId,omitempty"`
+	TenantId            *string                `json:"tenantId,omitempty"`
+}
+
+// Storage version of v20220501preview.ManagedIdentityProperties_STATUS
+type ManagedIdentityProperties_STATUS struct {
+	ClientId            *string                `json:"clientId,omitempty"`
+	ManagedIdentityName *string                `json:"managedIdentityName,omitempty"`
+	PrincipalId         *string                `json:"principalId,omitempty"`
+	PropertyBag         genruntime.PropertyBag `json:"$propertyBag,omitempty"`
+	ResourceGroup       *string                `json:"resourceGroup,omitempty"`
+	SubscriptionId      *string                `json:"subscriptionId,omitempty"`
+	TenantId            *string                `json:"tenantId,omitempty"`
+}
+
+// Storage version of v20220501preview.SecretStoreProperties
+type SecretStoreProperties struct {
+	PropertyBag   genruntime.PropertyBag `json:"$propertyBag,omitempty"`
+	SecretStoreId *string                `json:"secretStoreId,omitempty"`
+}
+
+// Storage version of v20220501preview.SecretStoreProperties_STATUS
+type SecretStoreProperties_STATUS struct {
+	InputType     *string                `json:"inputType,omitempty"`
+	PropertyBag   genruntime.PropertyBag `json:"$propertyBag,omitempty"`
+	SecretStoreId *string                `json:"secretStoreId,omitempty"`
 }
 
 func init() {

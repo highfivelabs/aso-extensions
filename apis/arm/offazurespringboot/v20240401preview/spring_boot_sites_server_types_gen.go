@@ -753,9 +753,6 @@ type SpringbootserversProperties struct {
 	// Port: Target server port for remote login
 	Port *int `json:"port,omitempty"`
 
-	// ProvisioningState: The resource provisioning state.
-	ProvisioningState *SpringbootserversProperties_ProvisioningState `json:"provisioningState,omitempty"`
-
 	// +kubebuilder:validation:Required
 	// Server: Server is the target server name or ip address to discover of SpringBootServer.
 	Server *string `json:"server,omitempty"`
@@ -812,14 +809,6 @@ func (properties *SpringbootserversProperties) ConvertToARM(resolved genruntime.
 	if properties.Port != nil {
 		port := *properties.Port
 		result.Port = &port
-	}
-
-	// Set property "ProvisioningState":
-	if properties.ProvisioningState != nil {
-		var temp string
-		temp = string(*properties.ProvisioningState)
-		provisioningState := arm.SpringbootserversProperties_ProvisioningState(temp)
-		result.ProvisioningState = &provisioningState
 	}
 
 	// Set property "Server":
@@ -885,14 +874,6 @@ func (properties *SpringbootserversProperties) PopulateFromARM(owner genruntime.
 		properties.Port = &port
 	}
 
-	// Set property "ProvisioningState":
-	if typedInput.ProvisioningState != nil {
-		var temp string
-		temp = string(*typedInput.ProvisioningState)
-		provisioningState := SpringbootserversProperties_ProvisioningState(temp)
-		properties.ProvisioningState = &provisioningState
-	}
-
 	// Set property "Server":
 	if typedInput.Server != nil {
 		server := *typedInput.Server
@@ -951,15 +932,6 @@ func (properties *SpringbootserversProperties) AssignProperties_From_Springboots
 	// Port
 	properties.Port = genruntime.ClonePointerToInt(source.Port)
 
-	// ProvisioningState
-	if source.ProvisioningState != nil {
-		provisioningState := *source.ProvisioningState
-		provisioningStateTemp := genruntime.ToEnum(provisioningState, springbootserversProperties_ProvisioningState_Values)
-		properties.ProvisioningState = &provisioningStateTemp
-	} else {
-		properties.ProvisioningState = nil
-	}
-
 	// Server
 	properties.Server = genruntime.ClonePointerToString(source.Server)
 
@@ -1010,14 +982,6 @@ func (properties *SpringbootserversProperties) AssignProperties_To_Springbootser
 
 	// Port
 	destination.Port = genruntime.ClonePointerToInt(properties.Port)
-
-	// ProvisioningState
-	if properties.ProvisioningState != nil {
-		provisioningState := string(*properties.ProvisioningState)
-		destination.ProvisioningState = &provisioningState
-	} else {
-		destination.ProvisioningState = nil
-	}
 
 	// Server
 	destination.Server = genruntime.ClonePointerToString(properties.Server)
@@ -1074,14 +1038,6 @@ func (properties *SpringbootserversProperties) Initialize_From_Springbootservers
 
 	// Port
 	properties.Port = genruntime.ClonePointerToInt(source.Port)
-
-	// ProvisioningState
-	if source.ProvisioningState != nil {
-		provisioningState := genruntime.ToEnum(string(*source.ProvisioningState), springbootserversProperties_ProvisioningState_Values)
-		properties.ProvisioningState = &provisioningState
-	} else {
-		properties.ProvisioningState = nil
-	}
 
 	// Server
 	properties.Server = genruntime.ClonePointerToString(source.Server)
@@ -1413,30 +1369,6 @@ func (operator *SpringBootSitesServerOperatorSpec) AssignProperties_To_SpringBoo
 
 	// No error
 	return nil
-}
-
-// +kubebuilder:validation:Enum={"Accepted","Canceled","Deleting","Failed","Provisioning","Succeeded","Unknown"}
-type SpringbootserversProperties_ProvisioningState string
-
-const (
-	SpringbootserversProperties_ProvisioningState_Accepted     = SpringbootserversProperties_ProvisioningState("Accepted")
-	SpringbootserversProperties_ProvisioningState_Canceled     = SpringbootserversProperties_ProvisioningState("Canceled")
-	SpringbootserversProperties_ProvisioningState_Deleting     = SpringbootserversProperties_ProvisioningState("Deleting")
-	SpringbootserversProperties_ProvisioningState_Failed       = SpringbootserversProperties_ProvisioningState("Failed")
-	SpringbootserversProperties_ProvisioningState_Provisioning = SpringbootserversProperties_ProvisioningState("Provisioning")
-	SpringbootserversProperties_ProvisioningState_Succeeded    = SpringbootserversProperties_ProvisioningState("Succeeded")
-	SpringbootserversProperties_ProvisioningState_Unknown      = SpringbootserversProperties_ProvisioningState("Unknown")
-)
-
-// Mapping from string to SpringbootserversProperties_ProvisioningState
-var springbootserversProperties_ProvisioningState_Values = map[string]SpringbootserversProperties_ProvisioningState{
-	"accepted":     SpringbootserversProperties_ProvisioningState_Accepted,
-	"canceled":     SpringbootserversProperties_ProvisioningState_Canceled,
-	"deleting":     SpringbootserversProperties_ProvisioningState_Deleting,
-	"failed":       SpringbootserversProperties_ProvisioningState_Failed,
-	"provisioning": SpringbootserversProperties_ProvisioningState_Provisioning,
-	"succeeded":    SpringbootserversProperties_ProvisioningState_Succeeded,
-	"unknown":      SpringbootserversProperties_ProvisioningState_Unknown,
 }
 
 type SpringbootserversProperties_ProvisioningState_STATUS string

@@ -46,9 +46,6 @@ type SpringbootserversProperties struct {
 	// Port: Target server port for remote login
 	Port *int `json:"port,omitempty"`
 
-	// ProvisioningState: The resource provisioning state.
-	ProvisioningState *SpringbootserversProperties_ProvisioningState `json:"provisioningState,omitempty"`
-
 	// Server: Server is the target server name or ip address to discover of SpringBootServer.
 	Server *string `json:"server,omitempty"`
 
@@ -57,28 +54,4 @@ type SpringbootserversProperties struct {
 
 	// TotalApps: The total number of apps been discovered
 	TotalApps *int `json:"totalApps,omitempty"`
-}
-
-// +kubebuilder:validation:Enum={"Accepted","Canceled","Deleting","Failed","Provisioning","Succeeded","Unknown"}
-type SpringbootserversProperties_ProvisioningState string
-
-const (
-	SpringbootserversProperties_ProvisioningState_Accepted     = SpringbootserversProperties_ProvisioningState("Accepted")
-	SpringbootserversProperties_ProvisioningState_Canceled     = SpringbootserversProperties_ProvisioningState("Canceled")
-	SpringbootserversProperties_ProvisioningState_Deleting     = SpringbootserversProperties_ProvisioningState("Deleting")
-	SpringbootserversProperties_ProvisioningState_Failed       = SpringbootserversProperties_ProvisioningState("Failed")
-	SpringbootserversProperties_ProvisioningState_Provisioning = SpringbootserversProperties_ProvisioningState("Provisioning")
-	SpringbootserversProperties_ProvisioningState_Succeeded    = SpringbootserversProperties_ProvisioningState("Succeeded")
-	SpringbootserversProperties_ProvisioningState_Unknown      = SpringbootserversProperties_ProvisioningState("Unknown")
-)
-
-// Mapping from string to SpringbootserversProperties_ProvisioningState
-var springbootserversProperties_ProvisioningState_Values = map[string]SpringbootserversProperties_ProvisioningState{
-	"accepted":     SpringbootserversProperties_ProvisioningState_Accepted,
-	"canceled":     SpringbootserversProperties_ProvisioningState_Canceled,
-	"deleting":     SpringbootserversProperties_ProvisioningState_Deleting,
-	"failed":       SpringbootserversProperties_ProvisioningState_Failed,
-	"provisioning": SpringbootserversProperties_ProvisioningState_Provisioning,
-	"succeeded":    SpringbootserversProperties_ProvisioningState_Succeeded,
-	"unknown":      SpringbootserversProperties_ProvisioningState_Unknown,
 }
