@@ -300,7 +300,8 @@ func (a *ARM) setChildren(parent string, lists []string, wanted map[string]map[s
 	}
 	for k, child := range wanted {
 		if existing, ok := a.resources[k]; ok {
-			if scalingPlanType.MatchString(parent) {
+			// The list of these is the children, settings and all.
+			if flatItems(parent) || topologyMap.MatchString(parent) {
 				(*existing)["properties"] = childResource(parent, child)["properties"]
 			}
 			continue

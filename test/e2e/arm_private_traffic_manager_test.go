@@ -6,6 +6,7 @@ package e2e
 import (
 	"context"
 	"fmt"
+	"reflect"
 	"testing"
 
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
@@ -35,7 +36,10 @@ func TestPrivateTrafficManagerKeepsChildren(t *testing.T) {
 	}
 	site := &network.TopologyMapsSite{
 		ObjectMeta: metav1.ObjectMeta{Namespace: ns, Name: "oslo"},
-		Spec:       network.TopologyMapsSite_Spec{Owner: &genruntime.KnownResourceReference{Name: "offices"}},
+		Spec: network.TopologyMapsSite_Spec{
+			Owner:      &genruntime.KnownResourceReference{Name: "offices"},
+			Properties: &network.SiteProperties{VirtualNetworkReferences: []genruntime.ResourceReference{{ARMID: nw + "virtualNetworks/oslo"}}},
+		},
 	}
 	profile := &network.PrivateTrafficManagerProfile{
 		ObjectMeta: metav1.ObjectMeta{Namespace: ns, Name: "orders"},
@@ -43,7 +47,10 @@ func TestPrivateTrafficManagerKeepsChildren(t *testing.T) {
 	}
 	endpoint := &network.PrivateTrafficManagerProfilesEndpoint{
 		ObjectMeta: metav1.ObjectMeta{Namespace: ns, Name: "primary"},
-		Spec:       network.PrivateTrafficManagerProfilesEndpoint_Spec{Owner: &genruntime.KnownResourceReference{Name: "orders"}},
+		Spec: network.PrivateTrafficManagerProfilesEndpoint_Spec{
+			Owner:      &genruntime.KnownResourceReference{Name: "orders"},
+			Properties: &network.EndpointProperties{Target: ptr("10.1.2.3"), Weight: ptr(7), Priority: ptr(2)},
+		},
 	}
 	objs := []conditioned{topology, site, profile, endpoint}
 	for _, o := range objs {
@@ -55,14 +62,22 @@ func TestPrivateTrafficManagerKeepsChildren(t *testing.T) {
 		eventually(t, timeout, o.GetName()+" Ready", ready(o))
 	}
 
+	mapID, profileID := nw+"topologyMaps/offices", nw+"privateTrafficManagerProfiles/orders"
+	children := map[string]string{mapID: mapID + "/sites/oslo", profileID: profileID + "/endpoints/primary"}
+	before := map[string]map[string]any{}
+	for _, child := range children {
+		r, _ := armFake.Resource(child)
+		if before[child] = properties(r); len(before[child]) == 0 {
+			t.Fatalf("%s has no settings: %v", child, r)
+		}
+	}
 	if err := change(t, topology, func(o *network.TopologyMap) { o.Spec.Tags = map[string]string{"team": "network"} }); err != nil {
 		t.Fatal(err)
 	}
 	if err := change(t, profile, func(o *network.PrivateTrafficManagerProfile) { o.Spec.Tags = map[string]string{"team": "network"} }); err != nil {
 		t.Fatal(err)
 	}
-	mapID, profileID := nw+"topologyMaps/offices", nw+"privateTrafficManagerProfiles/orders"
-	for parent, child := range map[string]string{mapID: mapID + "/sites/oslo", profileID: profileID + "/endpoints/primary"} {
+	for parent, child := range children {
 		expectResource(t, parent, func(r map[string]any) error {
 			if tags, _ := r["tags"].(map[string]any); tags["team"] != "network" {
 				return fmt.Errorf("resource: %v", r)
@@ -71,6 +86,9 @@ func TestPrivateTrafficManagerKeepsChildren(t *testing.T) {
 		})
 		if !armFake.HasResource(child) {
 			t.Fatalf("a PUT of %s removed %s", parent, child)
+		}
+		if r, _ := armFake.Resource(child); !reflect.DeepEqual(properties(r), before[child]) {
+			t.Errorf("a PUT of %s changed %s: %v, was %v", parent, child, properties(r), before[child])
 		}
 	}
 
