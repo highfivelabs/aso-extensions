@@ -33,6 +33,13 @@ typeFilters:
   - action: prune
     group: documentdb
     because: every other version is left alone
+typeTransformers:
+  - group: documentdb
+    version: v20250501preview
+    name: ThroughputPoolProperties;ThroughputPoolAccountProperties
+    property: ProvisioningState
+    remove: true
+    because: set by Azure; should be marked readOnly
 groupModelConfiguration:
   2024-07-01:
     MongoClusters_PrivateEndpointConnection:
