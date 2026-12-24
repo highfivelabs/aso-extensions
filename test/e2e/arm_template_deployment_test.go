@@ -209,10 +209,11 @@ func TestTemplateDeployment(t *testing.T) {
 	eventually(t, timeout, "still Ready", readyUnstructured(run))
 
 	// A change of tag is a change of spec: the template runs once more.
-	if err := unstructured.SetNestedField(run.Object, "2", "spec", "tags", "rerun"); err != nil {
-		t.Fatal(err)
-	}
-	if err := k8s.Update(ctx, run); err != nil {
+	if err := change(t, run, func(u *unstructured.Unstructured) {
+		if err := unstructured.SetNestedField(u.Object, "2", "spec", "tags", "rerun"); err != nil {
+			t.Fatal(err)
+		}
+	}); err != nil {
 		t.Fatal(err)
 	}
 	eventually(t, timeout, "Ready after the tag", readyUnstructured(run))
@@ -345,16 +346,14 @@ func resync(t *testing.T, u *unstructured.Unstructured, id string) {
 
 func setAnnotation(t *testing.T, u *unstructured.Unstructured, key, value string) {
 	t.Helper()
-	if err := k8s.Get(context.Background(), client.ObjectKeyFromObject(u), u); err != nil {
-		t.Fatal(err)
-	}
-	a := u.GetAnnotations()
-	if a == nil {
-		a = map[string]string{}
-	}
-	a[key] = value
-	u.SetAnnotations(a)
-	if err := k8s.Update(context.Background(), u); err != nil {
+	if err := change(t, u, func(u *unstructured.Unstructured) {
+		a := u.GetAnnotations()
+		if a == nil {
+			a = map[string]string{}
+		}
+		a[key] = value
+		u.SetAnnotations(a)
+	}); err != nil {
 		t.Fatal(err)
 	}
 }
