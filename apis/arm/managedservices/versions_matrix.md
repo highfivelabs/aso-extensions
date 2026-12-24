@@ -1,0 +1,34 @@
+| Type Definitions in package "managedservices"                                               | v20221001 |
+|---------------------------------------------------------------------------------------------|-----------|
+| APIVersion                                                                                  | v20221001 |
+| Authorization                                                                               | v20221001 |
+| Authorization_DelegatedRoleDefinitionIds                                                    | v20221001 |
+| Authorization_STATUS                                                                        | v20221001 |
+| EligibleApprover                                                                            | v20221001 |
+| EligibleApprover_STATUS                                                                     | v20221001 |
+| EligibleAuthorization                                                                       | v20221001 |
+| EligibleAuthorization_STATUS                                                                | v20221001 |
+| JustInTimeAccessPolicy                                                                      | v20221001 |
+| JustInTimeAccessPolicy_MultiFactorAuthProvider                                              | v20221001 |
+| JustInTimeAccessPolicy_MultiFactorAuthProvider_STATUS                                       | v20221001 |
+| JustInTimeAccessPolicy_STATUS                                                               | v20221001 |
+| Plan                                                                                        | v20221001 |
+| Plan_STATUS                                                                                 | v20221001 |
+| RegistrationAssignment                                                                      | v20221001 |
+| RegistrationAssignmentProperties                                                            | v20221001 |
+| RegistrationAssignmentProperties_ProvisioningState_STATUS                                   | v20221001 |
+| RegistrationAssignmentProperties_RegistrationDefinition_Properties_ProvisioningState_STATUS | v20221001 |
+| RegistrationAssignmentProperties_RegistrationDefinition_Properties_STATUS                   | v20221001 |
+| RegistrationAssignmentProperties_RegistrationDefinition_STATUS                              | v20221001 |
+| RegistrationAssignmentProperties_STATUS                                                     | v20221001 |
+| RegistrationAssignment_STATUS                                                               | v20221001 |
+| RegistrationAssignment_Spec                                                                 | v20221001 |
+| RegistrationDefinition                                                                      | v20221001 |
+| RegistrationDefinitionProperties                                                            | v20221001 |
+| RegistrationDefinitionProperties_ProvisioningState_STATUS                                   | v20221001 |
+| RegistrationDefinitionProperties_STATUS                                                     | v20221001 |
+| RegistrationDefinition_STATUS                                                               | v20221001 |
+| RegistrationDefinition_Spec                                                                 | v20221001 |
+| SystemData_CreatedByType_STATUS                                                             | v20221001 |
+| SystemData_LastModifiedByType_STATUS                                                        | v20221001 |
+| SystemData_STATUS                                                                           | v20221001 |

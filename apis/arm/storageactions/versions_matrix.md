@@ -1,0 +1,32 @@
+| Type Definitions in package "storageactions" | v20260301 |
+|----------------------------------------------|-----------|
+| APIVersion                                   | v20260301 |
+| ElseCondition                                | v20260301 |
+| ElseCondition_STATUS                         | v20260301 |
+| IfCondition                                  | v20260301 |
+| IfCondition_STATUS                           | v20260301 |
+| ManagedServiceIdentity                       | v20260301 |
+| ManagedServiceIdentityType                   | v20260301 |
+| ManagedServiceIdentityType_STATUS            | v20260301 |
+| ManagedServiceIdentity_STATUS                | v20260301 |
+| OnFailure                                    | v20260301 |
+| OnFailure_STATUS                             | v20260301 |
+| OnSuccess                                    | v20260301 |
+| OnSuccess_STATUS                             | v20260301 |
+| ProvisioningState_STATUS                     | v20260301 |
+| StorageTask                                  | v20260301 |
+| StorageTaskAction                            | v20260301 |
+| StorageTaskAction_STATUS                     | v20260301 |
+| StorageTaskOperation                         | v20260301 |
+| StorageTaskOperationName                     | v20260301 |
+| StorageTaskOperationName_STATUS              | v20260301 |
+| StorageTaskOperation_STATUS                  | v20260301 |
+| StorageTaskProperties                        | v20260301 |
+| StorageTaskProperties_STATUS                 | v20260301 |
+| StorageTask_STATUS                           | v20260301 |
+| StorageTask_Spec                             | v20260301 |
+| SystemData_CreatedByType_STATUS              | v20260301 |
+| SystemData_LastModifiedByType_STATUS         | v20260301 |
+| SystemData_STATUS                            | v20260301 |
+| UserAssignedIdentityDetails                  | v20260301 |
+| UserAssignedIdentity_STATUS                  | v20260301 |

@@ -1,0 +1,20 @@
+# Azure Health Data Services de-identification (Microsoft.HealthDataAIServices,
+# 2024-09-20, the newest stable version). Azure Service
+# Operator has none of it (docs/plan.md f115). 
+# Owned by a resource group and our DeidService.
+typeFilters:
+  - action: include
+    group: healthdataaiservices
+    version: v20240920
+    because: the newest stable version
+  - action: prune
+    group: healthdataaiservices
+    because: every other version is left alone
+groupModelConfiguration:
+  2024-09-20:
+    DeidService:
+      $exportAs: DeidService
+      $supportedFrom: v0.1.0
+    DeidServices_PrivateEndpointConnection:
+      $exportAs: DeidServicesPrivateEndpointConnection
+      $supportedFrom: v0.1.0

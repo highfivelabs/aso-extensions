@@ -1,0 +1,33 @@
+| Type Definitions in package "healthdataaiservices" | v20240920 |
+|----------------------------------------------------|-----------|
+| APIVersion                                         | v20240920 |
+| DeidService                                        | v20240920 |
+| DeidServiceProperties                              | v20240920 |
+| DeidServiceProperties_STATUS                       | v20240920 |
+| DeidService_STATUS                                 | v20240920 |
+| DeidService_Spec                                   | v20240920 |
+| DeidServicesPrivateEndpointConnection              | v20240920 |
+| DeidServicesPrivateEndpointConnection_STATUS       | v20240920 |
+| DeidServicesPrivateEndpointConnection_Spec         | v20240920 |
+| ManagedServiceIdentity                             | v20240920 |
+| ManagedServiceIdentityType                         | v20240920 |
+| ManagedServiceIdentityType_STATUS                  | v20240920 |
+| ManagedServiceIdentity_STATUS                      | v20240920 |
+| PrivateEndpointConnectionProperties                | v20240920 |
+| PrivateEndpointConnectionProperties_STATUS         | v20240920 |
+| PrivateEndpointConnectionProvisioningState         | v20240920 |
+| PrivateEndpointConnectionProvisioningState_STATUS  | v20240920 |
+| PrivateEndpointConnection_STATUS                   | v20240920 |
+| PrivateEndpointServiceConnectionStatus             | v20240920 |
+| PrivateEndpointServiceConnectionStatus_STATUS      | v20240920 |
+| PrivateEndpoint_STATUS                             | v20240920 |
+| PrivateLinkServiceConnectionState                  | v20240920 |
+| PrivateLinkServiceConnectionState_STATUS           | v20240920 |
+| ProvisioningState_STATUS                           | v20240920 |
+| PublicNetworkAccess                                | v20240920 |
+| PublicNetworkAccess_STATUS                         | v20240920 |
+| SystemData_CreatedByType_STATUS                    | v20240920 |
+| SystemData_LastModifiedByType_STATUS               | v20240920 |
+| SystemData_STATUS                                  | v20240920 |
+| UserAssignedIdentityDetails                        | v20240920 |
+| UserAssignedIdentity_STATUS                        | v20240920 |

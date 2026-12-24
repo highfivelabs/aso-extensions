@@ -2,5 +2,7 @@
 # generator does not take for one (it wants x-ms-azure-resource, or string
 # id, name and type): patches/azure-service-operator/0042,
 # ASO_GENERATOR_RESOURCES. A packet capture's result has an id and a name
-# but no type (docs/plan.md f98).
+# but no type (docs/plan.md f98); a machine configuration assignment's type is
+# a $ref to a string (f115).
+Microsoft.GuestConfiguration/guestConfigurationAssignments
 Microsoft.Network/networkWatchers/packetCaptures

@@ -1,0 +1,642 @@
+---
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  annotations:
+    controller-gen.kubebuilder.io/version: v0.19.0
+  name: monitors.elastic.azure.hfl.dev
+spec:
+  group: elastic.azure.hfl.dev
+  names:
+    categories:
+    - azure
+    - elastic
+    kind: Monitor
+    listKind: MonitorList
+    plural: monitors
+    singular: monitor
+  scope: Namespaced
+  versions:
+  - additionalPrinterColumns:
+    - jsonPath: .status.conditions[?(@.type=='Ready')].status
+      name: Ready
+      type: string
+    - jsonPath: .status.conditions[?(@.type=='Ready')].severity
+      name: Severity
+      type: string
+    - jsonPath: .status.conditions[?(@.type=='Ready')].reason
+      name: Reason
+      type: string
+    - jsonPath: .status.conditions[?(@.type=='Ready')].message
+      name: Message
+      type: string
+    name: v20250601
+    schema:
+      openAPIV3Schema:
+        description: |-
+          Generator information:
+          - Generated from: /elastic/resource-manager/Microsoft.Elastic/Elastic/stable/2025-06-01/elastic.json
+          - ARM URI: /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Elastic/monitors/{monitorName}
+        properties:
+          apiVersion:
+            description: |-
+              APIVersion defines the versioned schema of this representation of an object.
+              Servers should convert recognized schemas to the latest internal value, and
+              may reject unrecognized values.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
+            type: string
+          kind:
+            description: |-
+              Kind is a string value representing the REST resource this object represents.
+              Servers may infer this from the endpoint the client submits requests to.
+              Cannot be updated.
+              In CamelCase.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
+            type: string
+          metadata:
+            type: object
+          spec:
+            properties:
+              azureName:
+                description: |-
+                  AzureName: The name of the resource in Azure. This is often the same as the name of the resource in Kubernetes but it
+                  doesn't have to be.
+                pattern: ^.*$
+                type: string
+              identity:
+                description: 'Identity: Identity properties of the monitor resource.'
+                properties:
+                  type:
+                    description: 'Type: Managed identity type.'
+                    enum:
+                    - SystemAssigned
+                    type: string
+                type: object
+              kind:
+                description: 'Kind: The kind of the Elastic resource - observability,
+                  security, search etc.'
+                type: string
+              location:
+                description: 'Location: The geo-location where the resource lives'
+                type: string
+              operatorSpec:
+                description: |-
+                  OperatorSpec: The specification for configuring operator behavior. This field is interpreted by the operator and not
+                  passed directly to Azure
+                properties:
+                  configMapExpressions:
+                    description: 'ConfigMapExpressions: configures where to place
+                      operator written dynamic ConfigMaps (created with CEL expressions).'
+                    items:
+                      description: |-
+                        DestinationExpression is a CEL expression and a destination to store the result in. The destination may
+                        be a secret or a configmap. The value of the expression is stored at the specified location in
+                        the destination.
+                      properties:
+                        annotations:
+                          additionalProperties:
+                            type: string
+                          description: Annotations is an optional set of annotations
+                            to apply to the destination resource.
+                          type: object
+                        key:
+                          description: |-
+                            Key is the key in the ConfigMap or Secret being written to. If the CEL expression in Value returns a string
+                            this is required to identify what key to write to. If the CEL expression in Value returns a map[string]string
+                            Key must not be set, instead the keys written will be determined dynamically based on the keys of the resulting
+                            map[string]string.
+                          type: string
+                        labels:
+                          additionalProperties:
+                            type: string
+                          description: Labels is an optional set of labels to apply
+                            to the destination resource.
+                          type: object
+                        name:
+                          description: |-
+                            Name is the name of the Kubernetes configmap or secret to write to.
+                            The configmap or secret will be created in the same namespace as the resource.
+                          type: string
+                        value:
+                          description: |-
+                            Value is a CEL expression. The CEL expression may return a string or a map[string]string. For more information
+                            on CEL in ASO see https://azure.github.io/azure-service-operator/guide/expressions/
+                          type: string
+                      required:
+                      - name
+                      - value
+                      type: object
+                    type: array
+                  secretExpressions:
+                    description: 'SecretExpressions: configures where to place operator
+                      written dynamic secrets (created with CEL expressions).'
+                    items:
+                      description: |-
+                        DestinationExpression is a CEL expression and a destination to store the result in. The destination may
+                        be a secret or a configmap. The value of the expression is stored at the specified location in
+                        the destination.
+                      properties:
+                        annotations:
+                          additionalProperties:
+                            type: string
+                          description: Annotations is an optional set of annotations
+                            to apply to the destination resource.
+                          type: object
+                        key:
+                          description: |-
+                            Key is the key in the ConfigMap or Secret being written to. If the CEL expression in Value returns a string
+                            this is required to identify what key to write to. If the CEL expression in Value returns a map[string]string
+                            Key must not be set, instead the keys written will be determined dynamically based on the keys of the resulting
+                            map[string]string.
+                          type: string
+                        labels:
+                          additionalProperties:
+                            type: string
+                          description: Labels is an optional set of labels to apply
+                            to the destination resource.
+                          type: object
+                        name:
+                          description: |-
+                            Name is the name of the Kubernetes configmap or secret to write to.
+                            The configmap or secret will be created in the same namespace as the resource.
+                          type: string
+                        value:
+                          description: |-
+                            Value is a CEL expression. The CEL expression may return a string or a map[string]string. For more information
+                            on CEL in ASO see https://azure.github.io/azure-service-operator/guide/expressions/
+                          type: string
+                      required:
+                      - name
+                      - value
+                      type: object
+                    type: array
+                type: object
+              owner:
+                description: |-
+                  Owner: The owner of the resource. The owner controls where the resource goes when it is deployed. The owner also
+                  controls the resources lifecycle. When the owner is deleted the resource will also be deleted. Owner is expected to be a
+                  reference to a resources.azure.com/ResourceGroup resource
+                properties:
+                  armId:
+                    pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                    type: string
+                  name:
+                    description: This is the name of the Kubernetes resource to reference.
+                    type: string
+                type: object
+                x-kubernetes-validations:
+                - message: set exactly one of name and armId
+                  rule: has(self.name) != has(self.armId)
+              properties:
+                description: 'Properties: Properties of the monitor resource.'
+                properties:
+                  generateApiKey:
+                    description: 'GenerateApiKey: Flag to determine if User API Key
+                      has to be generated and shared.'
+                    type: boolean
+                  hostingType:
+                    description: 'HostingType: Hosting type of the monitor resource
+                      - either Hosted deployments OR Serverless Projects.'
+                    enum:
+                    - Hosted
+                    - Serverless
+                    type: string
+                  monitoringStatus:
+                    description: 'MonitoringStatus: Flag specifying if the resource
+                      monitoring is enabled or disabled.'
+                    enum:
+                    - Disabled
+                    - Enabled
+                    type: string
+                  planDetails:
+                    description: 'PlanDetails: Plan details of the monitor resource.'
+                    properties:
+                      offerID:
+                        description: 'OfferID: Offer ID of the plan'
+                        type: string
+                      planID:
+                        description: 'PlanID: Plan ID'
+                        type: string
+                      planName:
+                        description: 'PlanName: Plan Name'
+                        type: string
+                      publisherID:
+                        description: 'PublisherID: Publisher ID of the plan'
+                        type: string
+                      termID:
+                        description: 'TermID: Term ID of the plan'
+                        type: string
+                    type: object
+                  projectDetails:
+                    description: 'ProjectDetails: Project details of the monitor resource
+                      IF it belongs to Serverless offer kind.'
+                    properties:
+                      configurationType:
+                        description: 'ConfigurationType: Configuration type of the
+                          Elasticsearch project'
+                        enum:
+                        - GeneralPurpose
+                        - NotApplicable
+                        - TimeSeries
+                        - Vector
+                        type: string
+                      projectType:
+                        description: 'ProjectType: Project type; ex: Elasticsearch
+                          / Observability / Security'
+                        enum:
+                        - Elasticsearch
+                        - NotApplicable
+                        - Observability
+                        - Security
+                        type: string
+                    type: object
+                  saaSAzureSubscriptionStatus:
+                    description: 'SaaSAzureSubscriptionStatus: Status of Azure Subscription
+                      where Marketplace SaaS is located.'
+                    type: string
+                  sourceCampaignId:
+                    description: 'SourceCampaignId: A unique identifier associated
+                      with the campaign.'
+                    type: string
+                  sourceCampaignName:
+                    description: 'SourceCampaignName: Name of the marketing campaign.'
+                    type: string
+                  subscriptionState:
+                    description: 'SubscriptionState: State of the Azure Subscription
+                      containing the monitor resource'
+                    type: string
+                  userInfo:
+                    description: 'UserInfo: User information.'
+                    properties:
+                      companyInfo:
+                        description: 'CompanyInfo: Company information of the user
+                          to be passed to partners.'
+                        properties:
+                          business:
+                            description: 'Business: Business of the company'
+                            maxLength: 128
+                            type: string
+                          country:
+                            description: 'Country: Country of the company location.'
+                            maxLength: 128
+                            type: string
+                          domain:
+                            description: 'Domain: Domain of the company'
+                            maxLength: 256
+                            type: string
+                          employeesNumber:
+                            description: 'EmployeesNumber: Number of employees in
+                              the company'
+                            maxLength: 20
+                            type: string
+                          state:
+                            description: 'State: State of the company location.'
+                            maxLength: 128
+                            type: string
+                        type: object
+                      companyName:
+                        description: 'CompanyName: Company name of the user'
+                        maxLength: 128
+                        type: string
+                      emailAddress:
+                        description: 'EmailAddress: Email of the user used by Elastic
+                          for contacting them if needed'
+                        pattern: ^([^<>()\[\]\.,;:\s@"]+(\.[^<>()\[\]\.,;:\s@"]+)*)@(([a-zA-Z-_0-9]+\.)+[a-zA-Z]{2,})$
+                        type: string
+                      firstName:
+                        description: 'FirstName: First name of the user'
+                        maxLength: 128
+                        type: string
+                      lastName:
+                        description: 'LastName: Last name of the user'
+                        maxLength: 128
+                        type: string
+                    type: object
+                  version:
+                    description: 'Version: Version of elastic of the monitor resource'
+                    type: string
+                type: object
+              sku:
+                description: 'Sku: SKU of the monitor resource.'
+                properties:
+                  name:
+                    description: 'Name: The name of the SKU.'
+                    type: string
+                required:
+                - name
+                type: object
+              tags:
+                additionalProperties:
+                  type: string
+                description: 'Tags: Resource tags.'
+                type: object
+            required:
+            - location
+            - owner
+            type: object
+          status:
+            properties:
+              conditions:
+                description: 'Conditions: The observed state of the resource'
+                items:
+                  description: Condition defines an extension to status (an observation)
+                    of a resource
+                  properties:
+                    lastTransitionTime:
+                      description: LastTransitionTime is the last time the condition
+                        transitioned from one status to another.
+                      format: date-time
+                      type: string
+                    message:
+                      description: Message is a human readable message indicating
+                        details about the transition. This field may be empty.
+                      type: string
+                    observedGeneration:
+                      description: |-
+                        ObservedGeneration is the .metadata.generation that the condition was set based upon. For instance, if
+                        .metadata.generation is currently 12, but the .status.condition[x].observedGeneration is 9, the condition is out of date
+                        with respect to the current state of the instance.
+                      format: int64
+                      type: integer
+                    reason:
+                      description: |-
+                        Reason for the condition's last transition.
+                        Reasons are upper CamelCase (PascalCase) with no spaces. A reason is always provided, this field will not be empty.
+                      type: string
+                    severity:
+                      description: |-
+                        Severity with which to treat failures of this type of condition.
+                        For conditions which have positive polarity (Status == True is their normal/healthy state), this will be omitted when Status == True
+                        For conditions which have negative polarity (Status == False is their normal/healthy state), this will be omitted when Status == False.
+                        This is omitted in all cases when Status == Unknown
+                      type: string
+                    status:
+                      description: Status of the condition, one of True, False, or
+                        Unknown.
+                      type: string
+                    type:
+                      description: Type of condition.
+                      type: string
+                  required:
+                  - lastTransitionTime
+                  - reason
+                  - status
+                  - type
+                  type: object
+                type: array
+              id:
+                description: |-
+                  Id: Fully qualified resource ID for the resource. E.g.
+                  "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}"
+                type: string
+              identity:
+                description: 'Identity: Identity properties of the monitor resource.'
+                properties:
+                  principalId:
+                    description: 'PrincipalId: The identity ID.'
+                    type: string
+                  tenantId:
+                    description: 'TenantId: The tenant ID of resource.'
+                    type: string
+                  type:
+                    description: 'Type: Managed identity type.'
+                    type: string
+                type: object
+              kind:
+                description: 'Kind: The kind of the Elastic resource - observability,
+                  security, search etc.'
+                type: string
+              location:
+                description: 'Location: The geo-location where the resource lives'
+                type: string
+              name:
+                description: 'Name: The name of the resource'
+                type: string
+              properties:
+                description: 'Properties: Properties of the monitor resource.'
+                properties:
+                  elasticProperties:
+                    description: 'ElasticProperties: Elastic cloud properties.'
+                    properties:
+                      elasticCloudDeployment:
+                        description: 'ElasticCloudDeployment: Details of the elastic
+                          cloud deployment.'
+                        properties:
+                          azureSubscriptionId:
+                            description: 'AzureSubscriptionId: Associated Azure subscription
+                              Id for the elastic deployment.'
+                            type: string
+                          deploymentId:
+                            description: 'DeploymentId: Elastic deployment Id'
+                            type: string
+                          elasticsearchRegion:
+                            description: 'ElasticsearchRegion: Region where Deployment
+                              at Elastic side took place.'
+                            type: string
+                          elasticsearchServiceUrl:
+                            description: 'ElasticsearchServiceUrl: Elasticsearch ingestion
+                              endpoint of the Elastic deployment.'
+                            type: string
+                          kibanaServiceUrl:
+                            description: 'KibanaServiceUrl: Kibana endpoint of the
+                              Elastic deployment.'
+                            type: string
+                          kibanaSsoUrl:
+                            description: 'KibanaSsoUrl: Kibana dashboard sso URL of
+                              the Elastic deployment.'
+                            type: string
+                          name:
+                            description: 'Name: Elastic deployment name'
+                            type: string
+                        type: object
+                      elasticCloudUser:
+                        description: 'ElasticCloudUser: Details of the user''s elastic
+                          account.'
+                        properties:
+                          elasticCloudSsoDefaultUrl:
+                            description: 'ElasticCloudSsoDefaultUrl: Elastic cloud
+                              default dashboard sso URL of the Elastic user account.'
+                            type: string
+                          emailAddress:
+                            description: 'EmailAddress: Email of the Elastic User
+                              Account.'
+                            type: string
+                          id:
+                            description: 'Id: User Id of the elastic account of the
+                              User.'
+                            type: string
+                        type: object
+                    type: object
+                  generateApiKey:
+                    description: 'GenerateApiKey: Flag to determine if User API Key
+                      has to be generated and shared.'
+                    type: boolean
+                  hostingType:
+                    description: 'HostingType: Hosting type of the monitor resource
+                      - either Hosted deployments OR Serverless Projects.'
+                    type: string
+                  liftrResourceCategory:
+                    type: string
+                  liftrResourcePreference:
+                    description: 'LiftrResourcePreference: The priority of the resource.'
+                    type: integer
+                  monitoringStatus:
+                    description: 'MonitoringStatus: Flag specifying if the resource
+                      monitoring is enabled or disabled.'
+                    type: string
+                  planDetails:
+                    description: 'PlanDetails: Plan details of the monitor resource.'
+                    properties:
+                      offerID:
+                        description: 'OfferID: Offer ID of the plan'
+                        type: string
+                      planID:
+                        description: 'PlanID: Plan ID'
+                        type: string
+                      planName:
+                        description: 'PlanName: Plan Name'
+                        type: string
+                      publisherID:
+                        description: 'PublisherID: Publisher ID of the plan'
+                        type: string
+                      termID:
+                        description: 'TermID: Term ID of the plan'
+                        type: string
+                    type: object
+                  projectDetails:
+                    description: 'ProjectDetails: Project details of the monitor resource
+                      IF it belongs to Serverless offer kind.'
+                    properties:
+                      configurationType:
+                        description: 'ConfigurationType: Configuration type of the
+                          Elasticsearch project'
+                        type: string
+                      projectType:
+                        description: 'ProjectType: Project type; ex: Elasticsearch
+                          / Observability / Security'
+                        type: string
+                    type: object
+                  provisioningState:
+                    description: 'ProvisioningState: Provisioning state of the monitor
+                      resource.'
+                    type: string
+                  saaSAzureSubscriptionStatus:
+                    description: 'SaaSAzureSubscriptionStatus: Status of Azure Subscription
+                      where Marketplace SaaS is located.'
+                    type: string
+                  sourceCampaignId:
+                    description: 'SourceCampaignId: A unique identifier associated
+                      with the campaign.'
+                    type: string
+                  sourceCampaignName:
+                    description: 'SourceCampaignName: Name of the marketing campaign.'
+                    type: string
+                  subscriptionState:
+                    description: 'SubscriptionState: State of the Azure Subscription
+                      containing the monitor resource'
+                    type: string
+                  userInfo:
+                    description: 'UserInfo: User information.'
+                    properties:
+                      companyInfo:
+                        description: 'CompanyInfo: Company information of the user
+                          to be passed to partners.'
+                        properties:
+                          business:
+                            description: 'Business: Business of the company'
+                            type: string
+                          country:
+                            description: 'Country: Country of the company location.'
+                            type: string
+                          domain:
+                            description: 'Domain: Domain of the company'
+                            type: string
+                          employeesNumber:
+                            description: 'EmployeesNumber: Number of employees in
+                              the company'
+                            type: string
+                          state:
+                            description: 'State: State of the company location.'
+                            type: string
+                        type: object
+                      companyName:
+                        description: 'CompanyName: Company name of the user'
+                        type: string
+                      emailAddress:
+                        description: 'EmailAddress: Email of the user used by Elastic
+                          for contacting them if needed'
+                        type: string
+                      firstName:
+                        description: 'FirstName: First name of the user'
+                        type: string
+                      lastName:
+                        description: 'LastName: Last name of the user'
+                        type: string
+                    type: object
+                  version:
+                    description: 'Version: Version of elastic of the monitor resource'
+                    type: string
+                type: object
+              sku:
+                description: 'Sku: SKU of the monitor resource.'
+                properties:
+                  name:
+                    description: 'Name: The name of the SKU.'
+                    type: string
+                type: object
+              systemData:
+                description: 'SystemData: Azure Resource Manager metadata containing
+                  createdBy and modifiedBy information.'
+                properties:
+                  createdAt:
+                    description: 'CreatedAt: The timestamp of resource creation (UTC).'
+                    type: string
+                  createdBy:
+                    description: 'CreatedBy: The identity that created the resource.'
+                    type: string
+                  createdByType:
+                    description: 'CreatedByType: The type of identity that created
+                      the resource.'
+                    type: string
+                  lastModifiedAt:
+                    description: 'LastModifiedAt: The timestamp of resource last modification
+                      (UTC)'
+                    type: string
+                  lastModifiedBy:
+                    description: 'LastModifiedBy: The identity that last modified
+                      the resource.'
+                    type: string
+                  lastModifiedByType:
+                    description: 'LastModifiedByType: The type of identity that last
+                      modified the resource.'
+                    type: string
+                type: object
+              tags:
+                additionalProperties:
+                  type: string
+                description: 'Tags: Resource tags.'
+                type: object
+              type:
+                description: 'Type: The type of the resource. E.g. "Microsoft.Compute/virtualMachines"
+                  or "Microsoft.Storage/storageAccounts"'
+                type: string
+            type: object
+        type: object
+        x-kubernetes-validations:
+        - fieldPath: .spec.owner
+          message: spec.owner cannot be changed or removed; delete the object and
+            create it again
+          reason: FieldValueForbidden
+          rule: '!has(oldSelf.spec) || !has(oldSelf.spec.owner) || (has(self.spec)
+            && has(self.spec.owner) && self.spec.owner == oldSelf.spec.owner)'
+        - fieldPath: .spec.azureName
+          message: spec.azureName cannot be changed or removed once set; delete the
+            object and create it again
+          reason: FieldValueForbidden
+          rule: '!has(oldSelf.spec) || !has(oldSelf.spec.azureName) || size(oldSelf.spec.azureName)
+            == 0 || (has(self.spec) && has(self.spec.azureName) && self.spec.azureName
+            == oldSelf.spec.azureName)'
+    served: true
+    storage: true
+    subresources:
+      status: {}

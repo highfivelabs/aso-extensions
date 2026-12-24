@@ -1,0 +1,43 @@
+# Azure Lighthouse (Microsoft.ManagedServices, 2022-10-01, the newest stable
+# version): what a service provider's tenant may do in a customer's subscription
+# or resource group, and its assignment. Azure Service
+# Operator has none of it (docs/plan.md f115). 
+# Extension resources, owned by a subscription or a resource group. azureName
+# is a GUID.
+typeFilters:
+  - action: include
+    group: managedservices
+    version: v20221001
+    because: the newest stable version
+  - action: prune
+    group: managedservices
+    because: every other version is left alone
+groupModelConfiguration:
+  2022-10-01:
+    RegistrationDefinition:
+      $exportAs: RegistrationDefinition
+      $supportedFrom: v0.1.0
+    RegistrationAssignment:
+      $exportAs: RegistrationAssignment
+      $supportedFrom: v0.1.0
+    Authorization:
+      PrincipalId:
+        $referenceType: simple # a principal's object ID in the provider's tenant
+      RoleDefinitionId:
+        $referenceType: simple # a built-in role's GUID
+      DelegatedRoleDefinitionIds:
+        $referenceType: simple # the same
+    EligibleAuthorization:
+      PrincipalId:
+        $referenceType: simple # a principal's object ID in the provider's tenant
+      RoleDefinitionId:
+        $referenceType: simple # a built-in role's GUID
+    EligibleApprover:
+      PrincipalId:
+        $referenceType: simple # an approver's object ID
+    RegistrationDefinitionProperties:
+      ManagedByTenantId:
+        $referenceType: simple # the provider's Microsoft Entra tenant ID
+    RegistrationAssignmentProperties:
+      RegistrationDefinitionId:
+        $referenceType: arm # our RegistrationDefinition

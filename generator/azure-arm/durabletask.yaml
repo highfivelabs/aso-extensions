@@ -1,0 +1,27 @@
+# Durable Task Scheduler (Microsoft.DurableTask, 2026-02-01, the newest stable
+# version): a scheduler, its task hubs, retention policy and private endpoint
+# connections. Azure Service
+# Operator has none of it (docs/plan.md f115). 
+# Owned by a resource group and our Scheduler.
+typeFilters:
+  - action: include
+    group: durabletask
+    version: v20260201
+    because: the newest stable version
+  - action: prune
+    group: durabletask
+    because: every other version is left alone
+groupModelConfiguration:
+  2026-02-01:
+    Scheduler:
+      $exportAs: Scheduler
+      $supportedFrom: v0.1.0
+    Schedulers_PrivateEndpointConnection:
+      $exportAs: SchedulersPrivateEndpointConnection
+      $supportedFrom: v0.1.0
+    Schedulers_RetentionPolicy:
+      $exportAs: SchedulersRetentionPolicy
+      $supportedFrom: v0.1.0
+    Schedulers_TaskHub:
+      $exportAs: SchedulersTaskHub
+      $supportedFrom: v0.1.0

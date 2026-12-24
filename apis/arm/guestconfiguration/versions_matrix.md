@@ -1,0 +1,34 @@
+| Type Definitions in package "guestconfiguration" | v20240405 |
+|--------------------------------------------------|-----------|
+| APIVersion                                       | v20240405 |
+| ActionAfterReboot_STATUS                         | v20240405 |
+| AssignmentInfo_STATUS                            | v20240405 |
+| AssignmentReport                                 | v20240405 |
+| AssignmentReportResource                         | v20240405 |
+| AssignmentReportResourceComplianceReason_STATUS  | v20240405 |
+| AssignmentReportResource_STATUS                  | v20240405 |
+| AssignmentReport_STATUS                          | v20240405 |
+| AssignmentType                                   | v20240405 |
+| AssignmentType_STATUS                            | v20240405 |
+| ComplianceStatus_STATUS                          | v20240405 |
+| ConfigurationInfo_STATUS                         | v20240405 |
+| ConfigurationMode_STATUS                         | v20240405 |
+| ConfigurationParameter                           | v20240405 |
+| ConfigurationParameter_STATUS                    | v20240405 |
+| ConfigurationSetting_STATUS                      | v20240405 |
+| GuestConfigurationAssignment                     | v20240405 |
+| GuestConfigurationAssignmentProperties           | v20240405 |
+| GuestConfigurationAssignmentProperties_STATUS    | v20240405 |
+| GuestConfigurationAssignment_STATUS              | v20240405 |
+| GuestConfigurationAssignment_Spec                | v20240405 |
+| GuestConfigurationNavigation                     | v20240405 |
+| GuestConfigurationNavigation_STATUS              | v20240405 |
+| Kind                                             | v20240405 |
+| Kind_STATUS                                      | v20240405 |
+| ProvisioningState_STATUS                         | v20240405 |
+| SystemData_CreatedByType_STATUS                  | v20240405 |
+| SystemData_LastModifiedByType_STATUS             | v20240405 |
+| SystemData_STATUS                                | v20240405 |
+| Type_STATUS                                      | v20240405 |
+| VMInfo_STATUS                                    | v20240405 |
+| VMSSVMInfo_STATUS                                | v20240405 |

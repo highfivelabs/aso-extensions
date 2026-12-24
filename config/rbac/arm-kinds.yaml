@@ -7,6 +7,7 @@ metadata:
 rules:
 - apiGroups:
   - aad.azure.hfl.dev
+  - aadiam.azure.hfl.dev
   - alertsmanagement.azure.hfl.dev
   - analysisservices.azure.hfl.dev
   - apicenter.azure.hfl.dev
@@ -22,6 +23,7 @@ rules:
   - cache.azure.hfl.dev
   - cdn.azure.hfl.dev
   - chaos.azure.hfl.dev
+  - cloudngfw.azure.hfl.dev
   - codesigning.azure.hfl.dev
   - cognitiveservices.azure.hfl.dev
   - compute.azure.hfl.dev
@@ -47,16 +49,23 @@ rules:
   - devtestlab.azure.hfl.dev
   - digitaltwins.azure.hfl.dev
   - documentdb.azure.hfl.dev
+  - durabletask.azure.hfl.dev
   - dynatrace.azure.hfl.dev
+  - elastic.azure.hfl.dev
   - elasticsan.azure.hfl.dev
   - eventgrid.azure.hfl.dev
   - eventhub.azure.hfl.dev
+  - extendedlocation.azure.hfl.dev
   - fabric.azure.hfl.dev
   - fileshares.azure.hfl.dev
   - graphservices.azure.hfl.dev
+  - guestconfiguration.azure.hfl.dev
   - hardwaresecuritymodules.azure.hfl.dev
+  - healthbot.azure.hfl.dev
   - healthcareapis.azure.hfl.dev
+  - healthdataaiservices.azure.hfl.dev
   - insights.azure.hfl.dev
+  - iotcentral.azure.hfl.dev
   - keyvault.azure.hfl.dev
   - kubernetes.azure.hfl.dev
   - kubernetesconfiguration.azure.hfl.dev
@@ -66,12 +75,14 @@ rules:
   - machinelearningservices.azure.hfl.dev
   - maintenance.azure.hfl.dev
   - managedidentity.azure.hfl.dev
+  - managedservices.azure.hfl.dev
   - management.azure.hfl.dev
   - maps.azure.hfl.dev
   - monitor.azure.hfl.dev
   - netapp.azure.hfl.dev
   - network.azure.hfl.dev
   - networkfunction.azure.hfl.dev
+  - newrelic.azure.hfl.dev
   - nginx.azure.hfl.dev
   - notificationhubs.azure.hfl.dev
   - operationalinsights.azure.hfl.dev
@@ -82,6 +93,7 @@ rules:
   - qumulo.azure.hfl.dev
   - recoveryservices.azure.hfl.dev
   - relay.azure.hfl.dev
+  - resourceconnector.azure.hfl.dev
   - resources.azure.hfl.dev
   - security.azure.hfl.dev
   - securityinsights.azure.hfl.dev
@@ -95,6 +107,7 @@ rules:
   - sqlvirtualmachine.azure.hfl.dev
   - standbypool.azure.hfl.dev
   - storage.azure.hfl.dev
+  - storageactions.azure.hfl.dev
   - storagecache.azure.hfl.dev
   - storagediscovery.azure.hfl.dev
   - storagemover.azure.hfl.dev
@@ -109,6 +122,7 @@ rules:
   verbs: ["get", "list", "watch", "create", "update", "patch", "delete"]
 - apiGroups:
   - aad.azure.hfl.dev
+  - aadiam.azure.hfl.dev
   - alertsmanagement.azure.hfl.dev
   - analysisservices.azure.hfl.dev
   - apicenter.azure.hfl.dev
@@ -124,6 +138,7 @@ rules:
   - cache.azure.hfl.dev
   - cdn.azure.hfl.dev
   - chaos.azure.hfl.dev
+  - cloudngfw.azure.hfl.dev
   - codesigning.azure.hfl.dev
   - cognitiveservices.azure.hfl.dev
   - compute.azure.hfl.dev
@@ -149,16 +164,23 @@ rules:
   - devtestlab.azure.hfl.dev
   - digitaltwins.azure.hfl.dev
   - documentdb.azure.hfl.dev
+  - durabletask.azure.hfl.dev
   - dynatrace.azure.hfl.dev
+  - elastic.azure.hfl.dev
   - elasticsan.azure.hfl.dev
   - eventgrid.azure.hfl.dev
   - eventhub.azure.hfl.dev
+  - extendedlocation.azure.hfl.dev
   - fabric.azure.hfl.dev
   - fileshares.azure.hfl.dev
   - graphservices.azure.hfl.dev
+  - guestconfiguration.azure.hfl.dev
   - hardwaresecuritymodules.azure.hfl.dev
+  - healthbot.azure.hfl.dev
   - healthcareapis.azure.hfl.dev
+  - healthdataaiservices.azure.hfl.dev
   - insights.azure.hfl.dev
+  - iotcentral.azure.hfl.dev
   - keyvault.azure.hfl.dev
   - kubernetes.azure.hfl.dev
   - kubernetesconfiguration.azure.hfl.dev
@@ -168,12 +190,14 @@ rules:
   - machinelearningservices.azure.hfl.dev
   - maintenance.azure.hfl.dev
   - managedidentity.azure.hfl.dev
+  - managedservices.azure.hfl.dev
   - management.azure.hfl.dev
   - maps.azure.hfl.dev
   - monitor.azure.hfl.dev
   - netapp.azure.hfl.dev
   - network.azure.hfl.dev
   - networkfunction.azure.hfl.dev
+  - newrelic.azure.hfl.dev
   - nginx.azure.hfl.dev
   - notificationhubs.azure.hfl.dev
   - operationalinsights.azure.hfl.dev
@@ -184,6 +208,7 @@ rules:
   - qumulo.azure.hfl.dev
   - recoveryservices.azure.hfl.dev
   - relay.azure.hfl.dev
+  - resourceconnector.azure.hfl.dev
   - resources.azure.hfl.dev
   - security.azure.hfl.dev
   - securityinsights.azure.hfl.dev
@@ -197,6 +222,7 @@ rules:
   - sqlvirtualmachine.azure.hfl.dev
   - standbypool.azure.hfl.dev
   - storage.azure.hfl.dev
+  - storageactions.azure.hfl.dev
   - storagecache.azure.hfl.dev
   - storagediscovery.azure.hfl.dev
   - storagemover.azure.hfl.dev

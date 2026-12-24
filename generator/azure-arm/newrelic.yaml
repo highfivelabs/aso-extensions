@@ -1,0 +1,64 @@
+# Azure Native New Relic Service (NewRelic.Observability, 2026-06-01, the newest
+# stable version): a monitor, its tag rules and the subscriptions it monitors.
+# Azure Service
+# Operator has none of it (docs/plan.md f116). Owned by a
+# resource group and our Monitor.
+# A partner's service: its provider namespace is not under Microsoft
+# (generator/provider-namespaces.txt, patch 0066), and creating one is a
+# marketplace purchase, whose terms are accepted once per subscription.
+typeFilters:
+  - action: include
+    group: newrelic
+    version: v20260601
+    because: the newest stable version
+  - action: prune
+    group: newrelic
+    because: every other version is left alone
+typeTransformers:
+  - group: newrelic
+    version: v20260601
+    name: AccountInfo_STATUS
+    property: IngestionKey
+    remove: true
+    because: a credential; not shown in the status
+  - group: newrelic
+    version: v20260601
+    name: NewRelicSingleSignOnProperties
+    property: ProvisioningState
+    remove: true
+    because: set by Azure; should be marked readOnly
+  - group: newrelic
+    version: v20260601
+    name: MonitoredSubscription
+    property: Error
+    remove: true
+    because: set by Azure; the specification does not mark it readOnly
+  - group: newrelic
+    version: v20260601
+    name: MonitoredSubscription
+    property: Status
+    remove: true
+    because: set by Azure; the specification does not mark it readOnly
+groupModelConfiguration:
+  2026-06-01:
+    Monitor:
+      $exportAs: Monitor
+      $supportedFrom: v0.1.0
+    Monitors_MonitoredSubscription:
+      $exportAs: MonitorsMonitoredSubscription
+      $supportedFrom: v0.1.0
+    Monitors_TagRule:
+      $exportAs: MonitorsTagRule
+      $supportedFrom: v0.1.0
+    AccountInfo:
+      IngestionKey:
+        $importSecretMode: required # the key data is sent to New Relic with
+    NewRelicSingleSignOnProperties:
+      EnterpriseAppId:
+        $referenceType: simple # an enterprise application's ID in Microsoft Entra
+    SaaSData:
+      SaaSResourceId:
+        $referenceType: arm # the marketplace SaaS resource the monitor is billed through
+    MonitoredSubscription:
+      SubscriptionId:
+        $referenceType: simple # a subscription ID
