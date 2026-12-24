@@ -1600,9 +1600,11 @@ func (properties *WorkloadDeploymentModelProperties_STATUS) AssignProperties_To_
 }
 
 type WorkloadDeploymentModelCustomProperties struct {
-	// +kubebuilder:validation:Required
-	// InstanceType: Gets or sets the instance type.
-	InstanceType *WorkloadDeploymentModelCustomProperties_InstanceType `json:"instanceType,omitempty"`
+	// ApacheTomcat: Mutually exclusive with all other properties
+	ApacheTomcat *ApacheTomcatAKSWorkloadDeploymentModelCustomProperties `json:"apacheTomcatAKSWorkloadDeployment,omitempty"`
+
+	// IIS: Mutually exclusive with all other properties
+	IIS *IISAKSWorkloadDeploymentModelCustomProperties `json:"iisaksWorkloadDeployment,omitempty"`
 }
 
 var _ genruntime.ARMTransformer = &WorkloadDeploymentModelCustomProperties{}
@@ -1614,12 +1616,24 @@ func (properties *WorkloadDeploymentModelCustomProperties) ConvertToARM(resolved
 	}
 	result := &arm.WorkloadDeploymentModelCustomProperties{}
 
-	// Set property "InstanceType":
-	if properties.InstanceType != nil {
-		var temp string
-		temp = string(*properties.InstanceType)
-		instanceType := arm.WorkloadDeploymentModelCustomProperties_InstanceType(temp)
-		result.InstanceType = &instanceType
+	// Set property "ApacheTomcat":
+	if properties.ApacheTomcat != nil {
+		apacheTomcat_ARM, err := properties.ApacheTomcat.ConvertToARM(resolved)
+		if err != nil {
+			return nil, err
+		}
+		apacheTomcat := *apacheTomcat_ARM.(*arm.ApacheTomcatAKSWorkloadDeploymentModelCustomProperties)
+		result.ApacheTomcat = &apacheTomcat
+	}
+
+	// Set property "IIS":
+	if properties.IIS != nil {
+		iis_ARM, err := properties.IIS.ConvertToARM(resolved)
+		if err != nil {
+			return nil, err
+		}
+		iis := *iis_ARM.(*arm.IISAKSWorkloadDeploymentModelCustomProperties)
+		result.IIS = &iis
 	}
 	return result, nil
 }
@@ -1636,12 +1650,26 @@ func (properties *WorkloadDeploymentModelCustomProperties) PopulateFromARM(owner
 		return fmt.Errorf("unexpected type supplied for PopulateFromARM() function. Expected arm.WorkloadDeploymentModelCustomProperties, got %T", armInput)
 	}
 
-	// Set property "InstanceType":
-	if typedInput.InstanceType != nil {
-		var temp string
-		temp = string(*typedInput.InstanceType)
-		instanceType := WorkloadDeploymentModelCustomProperties_InstanceType(temp)
-		properties.InstanceType = &instanceType
+	// Set property "ApacheTomcat":
+	if typedInput.ApacheTomcat != nil {
+		var apacheTomcat1 ApacheTomcatAKSWorkloadDeploymentModelCustomProperties
+		err := apacheTomcat1.PopulateFromARM(owner, *typedInput.ApacheTomcat)
+		if err != nil {
+			return err
+		}
+		apacheTomcat := apacheTomcat1
+		properties.ApacheTomcat = &apacheTomcat
+	}
+
+	// Set property "IIS":
+	if typedInput.IIS != nil {
+		var iis1 IISAKSWorkloadDeploymentModelCustomProperties
+		err := iis1.PopulateFromARM(owner, *typedInput.IIS)
+		if err != nil {
+			return err
+		}
+		iis := iis1
+		properties.IIS = &iis
 	}
 
 	// No error
@@ -1651,13 +1679,28 @@ func (properties *WorkloadDeploymentModelCustomProperties) PopulateFromARM(owner
 // AssignProperties_From_WorkloadDeploymentModelCustomProperties populates our WorkloadDeploymentModelCustomProperties from the provided source WorkloadDeploymentModelCustomProperties
 func (properties *WorkloadDeploymentModelCustomProperties) AssignProperties_From_WorkloadDeploymentModelCustomProperties(source *storage.WorkloadDeploymentModelCustomProperties) error {
 
-	// InstanceType
-	if source.InstanceType != nil {
-		instanceType := *source.InstanceType
-		instanceTypeTemp := genruntime.ToEnum(instanceType, workloadDeploymentModelCustomProperties_InstanceType_Values)
-		properties.InstanceType = &instanceTypeTemp
+	// ApacheTomcat
+	if source.ApacheTomcat != nil {
+		var apacheTomcat ApacheTomcatAKSWorkloadDeploymentModelCustomProperties
+		err := apacheTomcat.AssignProperties_From_ApacheTomcatAKSWorkloadDeploymentModelCustomProperties(source.ApacheTomcat)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_From_ApacheTomcatAKSWorkloadDeploymentModelCustomProperties() to populate field ApacheTomcat")
+		}
+		properties.ApacheTomcat = &apacheTomcat
 	} else {
-		properties.InstanceType = nil
+		properties.ApacheTomcat = nil
+	}
+
+	// IIS
+	if source.IIS != nil {
+		var iis IISAKSWorkloadDeploymentModelCustomProperties
+		err := iis.AssignProperties_From_IISAKSWorkloadDeploymentModelCustomProperties(source.IIS)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_From_IISAKSWorkloadDeploymentModelCustomProperties() to populate field IIS")
+		}
+		properties.IIS = &iis
+	} else {
+		properties.IIS = nil
 	}
 
 	// No error
@@ -1669,12 +1712,28 @@ func (properties *WorkloadDeploymentModelCustomProperties) AssignProperties_To_W
 	// Create a new property bag
 	propertyBag := genruntime.NewPropertyBag()
 
-	// InstanceType
-	if properties.InstanceType != nil {
-		instanceType := string(*properties.InstanceType)
-		destination.InstanceType = &instanceType
+	// ApacheTomcat
+	if properties.ApacheTomcat != nil {
+		var apacheTomcat storage.ApacheTomcatAKSWorkloadDeploymentModelCustomProperties
+		err := properties.ApacheTomcat.AssignProperties_To_ApacheTomcatAKSWorkloadDeploymentModelCustomProperties(&apacheTomcat)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_To_ApacheTomcatAKSWorkloadDeploymentModelCustomProperties() to populate field ApacheTomcat")
+		}
+		destination.ApacheTomcat = &apacheTomcat
 	} else {
-		destination.InstanceType = nil
+		destination.ApacheTomcat = nil
+	}
+
+	// IIS
+	if properties.IIS != nil {
+		var iis storage.IISAKSWorkloadDeploymentModelCustomProperties
+		err := properties.IIS.AssignProperties_To_IISAKSWorkloadDeploymentModelCustomProperties(&iis)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_To_IISAKSWorkloadDeploymentModelCustomProperties() to populate field IIS")
+		}
+		destination.IIS = &iis
+	} else {
+		destination.IIS = nil
 	}
 
 	// Update the property bag
@@ -1691,12 +1750,28 @@ func (properties *WorkloadDeploymentModelCustomProperties) AssignProperties_To_W
 // Initialize_From_WorkloadDeploymentModelCustomProperties_STATUS populates our WorkloadDeploymentModelCustomProperties from the provided source WorkloadDeploymentModelCustomProperties_STATUS
 func (properties *WorkloadDeploymentModelCustomProperties) Initialize_From_WorkloadDeploymentModelCustomProperties_STATUS(source *WorkloadDeploymentModelCustomProperties_STATUS) error {
 
-	// InstanceType
-	if source.InstanceType != nil {
-		instanceType := genruntime.ToEnum(string(*source.InstanceType), workloadDeploymentModelCustomProperties_InstanceType_Values)
-		properties.InstanceType = &instanceType
+	// ApacheTomcat
+	if source.ApacheTomcat != nil {
+		var apacheTomcat ApacheTomcatAKSWorkloadDeploymentModelCustomProperties
+		err := apacheTomcat.Initialize_From_ApacheTomcatAKSWorkloadDeploymentModelCustomProperties_STATUS(source.ApacheTomcat)
+		if err != nil {
+			return eris.Wrap(err, "calling Initialize_From_ApacheTomcatAKSWorkloadDeploymentModelCustomProperties_STATUS() to populate field ApacheTomcat")
+		}
+		properties.ApacheTomcat = &apacheTomcat
 	} else {
-		properties.InstanceType = nil
+		properties.ApacheTomcat = nil
+	}
+
+	// IIS
+	if source.IIS != nil {
+		var iis IISAKSWorkloadDeploymentModelCustomProperties
+		err := iis.Initialize_From_IISAKSWorkloadDeploymentModelCustomProperties_STATUS(source.IIS)
+		if err != nil {
+			return eris.Wrap(err, "calling Initialize_From_IISAKSWorkloadDeploymentModelCustomProperties_STATUS() to populate field IIS")
+		}
+		properties.IIS = &iis
+	} else {
+		properties.IIS = nil
 	}
 
 	// No error
@@ -1704,8 +1779,11 @@ func (properties *WorkloadDeploymentModelCustomProperties) Initialize_From_Workl
 }
 
 type WorkloadDeploymentModelCustomProperties_STATUS struct {
-	// InstanceType: Gets or sets the instance type.
-	InstanceType *WorkloadDeploymentModelCustomProperties_InstanceType_STATUS `json:"instanceType,omitempty"`
+	// ApacheTomcat: Mutually exclusive with all other properties
+	ApacheTomcat *ApacheTomcatAKSWorkloadDeploymentModelCustomProperties_STATUS `json:"apacheTomcatAKSWorkloadDeployment,omitempty"`
+
+	// IIS: Mutually exclusive with all other properties
+	IIS *IISAKSWorkloadDeploymentModelCustomProperties_STATUS `json:"iisaksWorkloadDeployment,omitempty"`
 }
 
 var _ genruntime.FromARMConverter = &WorkloadDeploymentModelCustomProperties_STATUS{}
@@ -1722,12 +1800,26 @@ func (properties *WorkloadDeploymentModelCustomProperties_STATUS) PopulateFromAR
 		return fmt.Errorf("unexpected type supplied for PopulateFromARM() function. Expected arm.WorkloadDeploymentModelCustomProperties_STATUS, got %T", armInput)
 	}
 
-	// Set property "InstanceType":
-	if typedInput.InstanceType != nil {
-		var temp string
-		temp = string(*typedInput.InstanceType)
-		instanceType := WorkloadDeploymentModelCustomProperties_InstanceType_STATUS(temp)
-		properties.InstanceType = &instanceType
+	// Set property "ApacheTomcat":
+	if typedInput.ApacheTomcat != nil {
+		var apacheTomcat1 ApacheTomcatAKSWorkloadDeploymentModelCustomProperties_STATUS
+		err := apacheTomcat1.PopulateFromARM(owner, *typedInput.ApacheTomcat)
+		if err != nil {
+			return err
+		}
+		apacheTomcat := apacheTomcat1
+		properties.ApacheTomcat = &apacheTomcat
+	}
+
+	// Set property "IIS":
+	if typedInput.IIS != nil {
+		var iis1 IISAKSWorkloadDeploymentModelCustomProperties_STATUS
+		err := iis1.PopulateFromARM(owner, *typedInput.IIS)
+		if err != nil {
+			return err
+		}
+		iis := iis1
+		properties.IIS = &iis
 	}
 
 	// No error
@@ -1737,13 +1829,28 @@ func (properties *WorkloadDeploymentModelCustomProperties_STATUS) PopulateFromAR
 // AssignProperties_From_WorkloadDeploymentModelCustomProperties_STATUS populates our WorkloadDeploymentModelCustomProperties_STATUS from the provided source WorkloadDeploymentModelCustomProperties_STATUS
 func (properties *WorkloadDeploymentModelCustomProperties_STATUS) AssignProperties_From_WorkloadDeploymentModelCustomProperties_STATUS(source *storage.WorkloadDeploymentModelCustomProperties_STATUS) error {
 
-	// InstanceType
-	if source.InstanceType != nil {
-		instanceType := *source.InstanceType
-		instanceTypeTemp := genruntime.ToEnum(instanceType, workloadDeploymentModelCustomProperties_InstanceType_STATUS_Values)
-		properties.InstanceType = &instanceTypeTemp
+	// ApacheTomcat
+	if source.ApacheTomcat != nil {
+		var apacheTomcat ApacheTomcatAKSWorkloadDeploymentModelCustomProperties_STATUS
+		err := apacheTomcat.AssignProperties_From_ApacheTomcatAKSWorkloadDeploymentModelCustomProperties_STATUS(source.ApacheTomcat)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_From_ApacheTomcatAKSWorkloadDeploymentModelCustomProperties_STATUS() to populate field ApacheTomcat")
+		}
+		properties.ApacheTomcat = &apacheTomcat
 	} else {
-		properties.InstanceType = nil
+		properties.ApacheTomcat = nil
+	}
+
+	// IIS
+	if source.IIS != nil {
+		var iis IISAKSWorkloadDeploymentModelCustomProperties_STATUS
+		err := iis.AssignProperties_From_IISAKSWorkloadDeploymentModelCustomProperties_STATUS(source.IIS)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_From_IISAKSWorkloadDeploymentModelCustomProperties_STATUS() to populate field IIS")
+		}
+		properties.IIS = &iis
+	} else {
+		properties.IIS = nil
 	}
 
 	// No error
@@ -1755,12 +1862,28 @@ func (properties *WorkloadDeploymentModelCustomProperties_STATUS) AssignProperti
 	// Create a new property bag
 	propertyBag := genruntime.NewPropertyBag()
 
-	// InstanceType
-	if properties.InstanceType != nil {
-		instanceType := string(*properties.InstanceType)
-		destination.InstanceType = &instanceType
+	// ApacheTomcat
+	if properties.ApacheTomcat != nil {
+		var apacheTomcat storage.ApacheTomcatAKSWorkloadDeploymentModelCustomProperties_STATUS
+		err := properties.ApacheTomcat.AssignProperties_To_ApacheTomcatAKSWorkloadDeploymentModelCustomProperties_STATUS(&apacheTomcat)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_To_ApacheTomcatAKSWorkloadDeploymentModelCustomProperties_STATUS() to populate field ApacheTomcat")
+		}
+		destination.ApacheTomcat = &apacheTomcat
 	} else {
-		destination.InstanceType = nil
+		destination.ApacheTomcat = nil
+	}
+
+	// IIS
+	if properties.IIS != nil {
+		var iis storage.IISAKSWorkloadDeploymentModelCustomProperties_STATUS
+		err := properties.IIS.AssignProperties_To_IISAKSWorkloadDeploymentModelCustomProperties_STATUS(&iis)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_To_IISAKSWorkloadDeploymentModelCustomProperties_STATUS() to populate field IIS")
+		}
+		destination.IIS = &iis
+	} else {
+		destination.IIS = nil
 	}
 
 	// Update the property bag
@@ -2099,31 +2222,10486 @@ func (properties *WorkloadJobProperties_STATUS) AssignProperties_To_WorkloadJobP
 	return nil
 }
 
-// +kubebuilder:validation:Enum={"ApacheTomcatAKSWorkloadDeployment","IISAKSWorkloadDeployment"}
-type WorkloadDeploymentModelCustomProperties_InstanceType string
+type ApacheTomcatAKSWorkloadDeploymentModelCustomProperties struct {
+	// ApacheTomcatAksWorkloadDeploymentProperties: ApacheTomcat web application.
+	ApacheTomcatAksWorkloadDeploymentProperties *ApacheTomcatAKSWorkloadDeployment `json:"apacheTomcatAksWorkloadDeploymentProperties,omitempty"`
 
-const (
-	WorkloadDeploymentModelCustomProperties_InstanceType_ApacheTomcatAKSWorkloadDeployment = WorkloadDeploymentModelCustomProperties_InstanceType("ApacheTomcatAKSWorkloadDeployment")
-	WorkloadDeploymentModelCustomProperties_InstanceType_IISAKSWorkloadDeployment          = WorkloadDeploymentModelCustomProperties_InstanceType("IISAKSWorkloadDeployment")
-)
-
-// Mapping from string to WorkloadDeploymentModelCustomProperties_InstanceType
-var workloadDeploymentModelCustomProperties_InstanceType_Values = map[string]WorkloadDeploymentModelCustomProperties_InstanceType{
-	"apachetomcataksworkloaddeployment": WorkloadDeploymentModelCustomProperties_InstanceType_ApacheTomcatAKSWorkloadDeployment,
-	"iisaksworkloaddeployment":          WorkloadDeploymentModelCustomProperties_InstanceType_IISAKSWorkloadDeployment,
+	// +kubebuilder:validation:Required
+	// InstanceType: Gets or sets the instance type.
+	InstanceType *ApacheTomcatAKSWorkloadDeploymentModelCustomProperties_InstanceType `json:"instanceType,omitempty"`
 }
 
-type WorkloadDeploymentModelCustomProperties_InstanceType_STATUS string
+var _ genruntime.ARMTransformer = &ApacheTomcatAKSWorkloadDeploymentModelCustomProperties{}
+
+// ConvertToARM converts from a Kubernetes CRD object to an ARM object
+func (properties *ApacheTomcatAKSWorkloadDeploymentModelCustomProperties) ConvertToARM(resolved genruntime.ConvertToARMResolvedDetails) (interface{}, error) {
+	if properties == nil {
+		return nil, nil
+	}
+	result := &arm.ApacheTomcatAKSWorkloadDeploymentModelCustomProperties{}
+
+	// Set property "ApacheTomcatAksWorkloadDeploymentProperties":
+	if properties.ApacheTomcatAksWorkloadDeploymentProperties != nil {
+		apacheTomcatAksWorkloadDeploymentProperties_ARM, err := properties.ApacheTomcatAksWorkloadDeploymentProperties.ConvertToARM(resolved)
+		if err != nil {
+			return nil, err
+		}
+		apacheTomcatAksWorkloadDeploymentProperties := *apacheTomcatAksWorkloadDeploymentProperties_ARM.(*arm.ApacheTomcatAKSWorkloadDeployment)
+		result.ApacheTomcatAksWorkloadDeploymentProperties = &apacheTomcatAksWorkloadDeploymentProperties
+	}
+
+	// Set property "InstanceType":
+	if properties.InstanceType != nil {
+		var temp arm.ApacheTomcatAKSWorkloadDeploymentModelCustomProperties_InstanceType
+		var temp1 string
+		temp1 = string(*properties.InstanceType)
+		temp = arm.ApacheTomcatAKSWorkloadDeploymentModelCustomProperties_InstanceType(temp1)
+		result.InstanceType = temp
+	}
+	return result, nil
+}
+
+// NewEmptyARMValue returns an empty ARM value suitable for deserializing into
+func (properties *ApacheTomcatAKSWorkloadDeploymentModelCustomProperties) NewEmptyARMValue() genruntime.ARMResourceStatus {
+	return &arm.ApacheTomcatAKSWorkloadDeploymentModelCustomProperties{}
+}
+
+// PopulateFromARM populates a Kubernetes CRD object from an Azure ARM object
+func (properties *ApacheTomcatAKSWorkloadDeploymentModelCustomProperties) PopulateFromARM(owner genruntime.ArbitraryOwnerReference, armInput interface{}) error {
+	typedInput, ok := armInput.(arm.ApacheTomcatAKSWorkloadDeploymentModelCustomProperties)
+	if !ok {
+		return fmt.Errorf("unexpected type supplied for PopulateFromARM() function. Expected arm.ApacheTomcatAKSWorkloadDeploymentModelCustomProperties, got %T", armInput)
+	}
+
+	// Set property "ApacheTomcatAksWorkloadDeploymentProperties":
+	if typedInput.ApacheTomcatAksWorkloadDeploymentProperties != nil {
+		var apacheTomcatAksWorkloadDeploymentProperties1 ApacheTomcatAKSWorkloadDeployment
+		err := apacheTomcatAksWorkloadDeploymentProperties1.PopulateFromARM(owner, *typedInput.ApacheTomcatAksWorkloadDeploymentProperties)
+		if err != nil {
+			return err
+		}
+		apacheTomcatAksWorkloadDeploymentProperties := apacheTomcatAksWorkloadDeploymentProperties1
+		properties.ApacheTomcatAksWorkloadDeploymentProperties = &apacheTomcatAksWorkloadDeploymentProperties
+	}
+
+	// Set property "InstanceType":
+	var temp ApacheTomcatAKSWorkloadDeploymentModelCustomProperties_InstanceType
+	var temp1 string
+	temp1 = string(typedInput.InstanceType)
+	temp = ApacheTomcatAKSWorkloadDeploymentModelCustomProperties_InstanceType(temp1)
+	properties.InstanceType = &temp
+
+	// No error
+	return nil
+}
+
+// AssignProperties_From_ApacheTomcatAKSWorkloadDeploymentModelCustomProperties populates our ApacheTomcatAKSWorkloadDeploymentModelCustomProperties from the provided source ApacheTomcatAKSWorkloadDeploymentModelCustomProperties
+func (properties *ApacheTomcatAKSWorkloadDeploymentModelCustomProperties) AssignProperties_From_ApacheTomcatAKSWorkloadDeploymentModelCustomProperties(source *storage.ApacheTomcatAKSWorkloadDeploymentModelCustomProperties) error {
+
+	// ApacheTomcatAksWorkloadDeploymentProperties
+	if source.ApacheTomcatAksWorkloadDeploymentProperties != nil {
+		var apacheTomcatAksWorkloadDeploymentProperty ApacheTomcatAKSWorkloadDeployment
+		err := apacheTomcatAksWorkloadDeploymentProperty.AssignProperties_From_ApacheTomcatAKSWorkloadDeployment(source.ApacheTomcatAksWorkloadDeploymentProperties)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_From_ApacheTomcatAKSWorkloadDeployment() to populate field ApacheTomcatAksWorkloadDeploymentProperties")
+		}
+		properties.ApacheTomcatAksWorkloadDeploymentProperties = &apacheTomcatAksWorkloadDeploymentProperty
+	} else {
+		properties.ApacheTomcatAksWorkloadDeploymentProperties = nil
+	}
+
+	// InstanceType
+	if source.InstanceType != nil {
+		instanceType := *source.InstanceType
+		instanceTypeTemp := genruntime.ToEnum(instanceType, apacheTomcatAKSWorkloadDeploymentModelCustomProperties_InstanceType_Values)
+		properties.InstanceType = &instanceTypeTemp
+	} else {
+		properties.InstanceType = nil
+	}
+
+	// No error
+	return nil
+}
+
+// AssignProperties_To_ApacheTomcatAKSWorkloadDeploymentModelCustomProperties populates the provided destination ApacheTomcatAKSWorkloadDeploymentModelCustomProperties from our ApacheTomcatAKSWorkloadDeploymentModelCustomProperties
+func (properties *ApacheTomcatAKSWorkloadDeploymentModelCustomProperties) AssignProperties_To_ApacheTomcatAKSWorkloadDeploymentModelCustomProperties(destination *storage.ApacheTomcatAKSWorkloadDeploymentModelCustomProperties) error {
+	// Create a new property bag
+	propertyBag := genruntime.NewPropertyBag()
+
+	// ApacheTomcatAksWorkloadDeploymentProperties
+	if properties.ApacheTomcatAksWorkloadDeploymentProperties != nil {
+		var apacheTomcatAksWorkloadDeploymentProperty storage.ApacheTomcatAKSWorkloadDeployment
+		err := properties.ApacheTomcatAksWorkloadDeploymentProperties.AssignProperties_To_ApacheTomcatAKSWorkloadDeployment(&apacheTomcatAksWorkloadDeploymentProperty)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_To_ApacheTomcatAKSWorkloadDeployment() to populate field ApacheTomcatAksWorkloadDeploymentProperties")
+		}
+		destination.ApacheTomcatAksWorkloadDeploymentProperties = &apacheTomcatAksWorkloadDeploymentProperty
+	} else {
+		destination.ApacheTomcatAksWorkloadDeploymentProperties = nil
+	}
+
+	// InstanceType
+	if properties.InstanceType != nil {
+		instanceType := string(*properties.InstanceType)
+		destination.InstanceType = &instanceType
+	} else {
+		destination.InstanceType = nil
+	}
+
+	// Update the property bag
+	if len(propertyBag) > 0 {
+		destination.PropertyBag = propertyBag
+	} else {
+		destination.PropertyBag = nil
+	}
+
+	// No error
+	return nil
+}
+
+// Initialize_From_ApacheTomcatAKSWorkloadDeploymentModelCustomProperties_STATUS populates our ApacheTomcatAKSWorkloadDeploymentModelCustomProperties from the provided source ApacheTomcatAKSWorkloadDeploymentModelCustomProperties_STATUS
+func (properties *ApacheTomcatAKSWorkloadDeploymentModelCustomProperties) Initialize_From_ApacheTomcatAKSWorkloadDeploymentModelCustomProperties_STATUS(source *ApacheTomcatAKSWorkloadDeploymentModelCustomProperties_STATUS) error {
+
+	// ApacheTomcatAksWorkloadDeploymentProperties
+	if source.ApacheTomcatAksWorkloadDeploymentProperties != nil {
+		var apacheTomcatAksWorkloadDeploymentProperty ApacheTomcatAKSWorkloadDeployment
+		err := apacheTomcatAksWorkloadDeploymentProperty.Initialize_From_ApacheTomcatAKSWorkloadDeployment_STATUS(source.ApacheTomcatAksWorkloadDeploymentProperties)
+		if err != nil {
+			return eris.Wrap(err, "calling Initialize_From_ApacheTomcatAKSWorkloadDeployment_STATUS() to populate field ApacheTomcatAksWorkloadDeploymentProperties")
+		}
+		properties.ApacheTomcatAksWorkloadDeploymentProperties = &apacheTomcatAksWorkloadDeploymentProperty
+	} else {
+		properties.ApacheTomcatAksWorkloadDeploymentProperties = nil
+	}
+
+	// InstanceType
+	if source.InstanceType != nil {
+		instanceType := genruntime.ToEnum(string(*source.InstanceType), apacheTomcatAKSWorkloadDeploymentModelCustomProperties_InstanceType_Values)
+		properties.InstanceType = &instanceType
+	} else {
+		properties.InstanceType = nil
+	}
+
+	// No error
+	return nil
+}
+
+type ApacheTomcatAKSWorkloadDeploymentModelCustomProperties_STATUS struct {
+	// ApacheTomcatAksWorkloadDeploymentProperties: ApacheTomcat web application.
+	ApacheTomcatAksWorkloadDeploymentProperties *ApacheTomcatAKSWorkloadDeployment_STATUS `json:"apacheTomcatAksWorkloadDeploymentProperties,omitempty"`
+
+	// InstanceType: Gets or sets the instance type.
+	InstanceType *ApacheTomcatAKSWorkloadDeploymentModelCustomProperties_InstanceType_STATUS `json:"instanceType,omitempty"`
+}
+
+var _ genruntime.FromARMConverter = &ApacheTomcatAKSWorkloadDeploymentModelCustomProperties_STATUS{}
+
+// NewEmptyARMValue returns an empty ARM value suitable for deserializing into
+func (properties *ApacheTomcatAKSWorkloadDeploymentModelCustomProperties_STATUS) NewEmptyARMValue() genruntime.ARMResourceStatus {
+	return &arm.ApacheTomcatAKSWorkloadDeploymentModelCustomProperties_STATUS{}
+}
+
+// PopulateFromARM populates a Kubernetes CRD object from an Azure ARM object
+func (properties *ApacheTomcatAKSWorkloadDeploymentModelCustomProperties_STATUS) PopulateFromARM(owner genruntime.ArbitraryOwnerReference, armInput interface{}) error {
+	typedInput, ok := armInput.(arm.ApacheTomcatAKSWorkloadDeploymentModelCustomProperties_STATUS)
+	if !ok {
+		return fmt.Errorf("unexpected type supplied for PopulateFromARM() function. Expected arm.ApacheTomcatAKSWorkloadDeploymentModelCustomProperties_STATUS, got %T", armInput)
+	}
+
+	// Set property "ApacheTomcatAksWorkloadDeploymentProperties":
+	if typedInput.ApacheTomcatAksWorkloadDeploymentProperties != nil {
+		var apacheTomcatAksWorkloadDeploymentProperties1 ApacheTomcatAKSWorkloadDeployment_STATUS
+		err := apacheTomcatAksWorkloadDeploymentProperties1.PopulateFromARM(owner, *typedInput.ApacheTomcatAksWorkloadDeploymentProperties)
+		if err != nil {
+			return err
+		}
+		apacheTomcatAksWorkloadDeploymentProperties := apacheTomcatAksWorkloadDeploymentProperties1
+		properties.ApacheTomcatAksWorkloadDeploymentProperties = &apacheTomcatAksWorkloadDeploymentProperties
+	}
+
+	// Set property "InstanceType":
+	var temp ApacheTomcatAKSWorkloadDeploymentModelCustomProperties_InstanceType_STATUS
+	var temp1 string
+	temp1 = string(typedInput.InstanceType)
+	temp = ApacheTomcatAKSWorkloadDeploymentModelCustomProperties_InstanceType_STATUS(temp1)
+	properties.InstanceType = &temp
+
+	// No error
+	return nil
+}
+
+// AssignProperties_From_ApacheTomcatAKSWorkloadDeploymentModelCustomProperties_STATUS populates our ApacheTomcatAKSWorkloadDeploymentModelCustomProperties_STATUS from the provided source ApacheTomcatAKSWorkloadDeploymentModelCustomProperties_STATUS
+func (properties *ApacheTomcatAKSWorkloadDeploymentModelCustomProperties_STATUS) AssignProperties_From_ApacheTomcatAKSWorkloadDeploymentModelCustomProperties_STATUS(source *storage.ApacheTomcatAKSWorkloadDeploymentModelCustomProperties_STATUS) error {
+
+	// ApacheTomcatAksWorkloadDeploymentProperties
+	if source.ApacheTomcatAksWorkloadDeploymentProperties != nil {
+		var apacheTomcatAksWorkloadDeploymentProperty ApacheTomcatAKSWorkloadDeployment_STATUS
+		err := apacheTomcatAksWorkloadDeploymentProperty.AssignProperties_From_ApacheTomcatAKSWorkloadDeployment_STATUS(source.ApacheTomcatAksWorkloadDeploymentProperties)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_From_ApacheTomcatAKSWorkloadDeployment_STATUS() to populate field ApacheTomcatAksWorkloadDeploymentProperties")
+		}
+		properties.ApacheTomcatAksWorkloadDeploymentProperties = &apacheTomcatAksWorkloadDeploymentProperty
+	} else {
+		properties.ApacheTomcatAksWorkloadDeploymentProperties = nil
+	}
+
+	// InstanceType
+	if source.InstanceType != nil {
+		instanceType := *source.InstanceType
+		instanceTypeTemp := genruntime.ToEnum(instanceType, apacheTomcatAKSWorkloadDeploymentModelCustomProperties_InstanceType_STATUS_Values)
+		properties.InstanceType = &instanceTypeTemp
+	} else {
+		properties.InstanceType = nil
+	}
+
+	// No error
+	return nil
+}
+
+// AssignProperties_To_ApacheTomcatAKSWorkloadDeploymentModelCustomProperties_STATUS populates the provided destination ApacheTomcatAKSWorkloadDeploymentModelCustomProperties_STATUS from our ApacheTomcatAKSWorkloadDeploymentModelCustomProperties_STATUS
+func (properties *ApacheTomcatAKSWorkloadDeploymentModelCustomProperties_STATUS) AssignProperties_To_ApacheTomcatAKSWorkloadDeploymentModelCustomProperties_STATUS(destination *storage.ApacheTomcatAKSWorkloadDeploymentModelCustomProperties_STATUS) error {
+	// Create a new property bag
+	propertyBag := genruntime.NewPropertyBag()
+
+	// ApacheTomcatAksWorkloadDeploymentProperties
+	if properties.ApacheTomcatAksWorkloadDeploymentProperties != nil {
+		var apacheTomcatAksWorkloadDeploymentProperty storage.ApacheTomcatAKSWorkloadDeployment_STATUS
+		err := properties.ApacheTomcatAksWorkloadDeploymentProperties.AssignProperties_To_ApacheTomcatAKSWorkloadDeployment_STATUS(&apacheTomcatAksWorkloadDeploymentProperty)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_To_ApacheTomcatAKSWorkloadDeployment_STATUS() to populate field ApacheTomcatAksWorkloadDeploymentProperties")
+		}
+		destination.ApacheTomcatAksWorkloadDeploymentProperties = &apacheTomcatAksWorkloadDeploymentProperty
+	} else {
+		destination.ApacheTomcatAksWorkloadDeploymentProperties = nil
+	}
+
+	// InstanceType
+	if properties.InstanceType != nil {
+		instanceType := string(*properties.InstanceType)
+		destination.InstanceType = &instanceType
+	} else {
+		destination.InstanceType = nil
+	}
+
+	// Update the property bag
+	if len(propertyBag) > 0 {
+		destination.PropertyBag = propertyBag
+	} else {
+		destination.PropertyBag = nil
+	}
+
+	// No error
+	return nil
+}
+
+type IISAKSWorkloadDeploymentModelCustomProperties struct {
+	// IisAksWorkloadDeploymentProperties: IIS AKS workload deployment.
+	IisAksWorkloadDeploymentProperties *IISAKSWorkloadDeployment `json:"iisAksWorkloadDeploymentProperties,omitempty"`
+
+	// +kubebuilder:validation:Required
+	// InstanceType: Gets or sets the instance type.
+	InstanceType *IISAKSWorkloadDeploymentModelCustomProperties_InstanceType `json:"instanceType,omitempty"`
+}
+
+var _ genruntime.ARMTransformer = &IISAKSWorkloadDeploymentModelCustomProperties{}
+
+// ConvertToARM converts from a Kubernetes CRD object to an ARM object
+func (properties *IISAKSWorkloadDeploymentModelCustomProperties) ConvertToARM(resolved genruntime.ConvertToARMResolvedDetails) (interface{}, error) {
+	if properties == nil {
+		return nil, nil
+	}
+	result := &arm.IISAKSWorkloadDeploymentModelCustomProperties{}
+
+	// Set property "IisAksWorkloadDeploymentProperties":
+	if properties.IisAksWorkloadDeploymentProperties != nil {
+		iisAksWorkloadDeploymentProperties_ARM, err := properties.IisAksWorkloadDeploymentProperties.ConvertToARM(resolved)
+		if err != nil {
+			return nil, err
+		}
+		iisAksWorkloadDeploymentProperties := *iisAksWorkloadDeploymentProperties_ARM.(*arm.IISAKSWorkloadDeployment)
+		result.IisAksWorkloadDeploymentProperties = &iisAksWorkloadDeploymentProperties
+	}
+
+	// Set property "InstanceType":
+	if properties.InstanceType != nil {
+		var temp arm.IISAKSWorkloadDeploymentModelCustomProperties_InstanceType
+		var temp1 string
+		temp1 = string(*properties.InstanceType)
+		temp = arm.IISAKSWorkloadDeploymentModelCustomProperties_InstanceType(temp1)
+		result.InstanceType = temp
+	}
+	return result, nil
+}
+
+// NewEmptyARMValue returns an empty ARM value suitable for deserializing into
+func (properties *IISAKSWorkloadDeploymentModelCustomProperties) NewEmptyARMValue() genruntime.ARMResourceStatus {
+	return &arm.IISAKSWorkloadDeploymentModelCustomProperties{}
+}
+
+// PopulateFromARM populates a Kubernetes CRD object from an Azure ARM object
+func (properties *IISAKSWorkloadDeploymentModelCustomProperties) PopulateFromARM(owner genruntime.ArbitraryOwnerReference, armInput interface{}) error {
+	typedInput, ok := armInput.(arm.IISAKSWorkloadDeploymentModelCustomProperties)
+	if !ok {
+		return fmt.Errorf("unexpected type supplied for PopulateFromARM() function. Expected arm.IISAKSWorkloadDeploymentModelCustomProperties, got %T", armInput)
+	}
+
+	// Set property "IisAksWorkloadDeploymentProperties":
+	if typedInput.IisAksWorkloadDeploymentProperties != nil {
+		var iisAksWorkloadDeploymentProperties1 IISAKSWorkloadDeployment
+		err := iisAksWorkloadDeploymentProperties1.PopulateFromARM(owner, *typedInput.IisAksWorkloadDeploymentProperties)
+		if err != nil {
+			return err
+		}
+		iisAksWorkloadDeploymentProperties := iisAksWorkloadDeploymentProperties1
+		properties.IisAksWorkloadDeploymentProperties = &iisAksWorkloadDeploymentProperties
+	}
+
+	// Set property "InstanceType":
+	var temp IISAKSWorkloadDeploymentModelCustomProperties_InstanceType
+	var temp1 string
+	temp1 = string(typedInput.InstanceType)
+	temp = IISAKSWorkloadDeploymentModelCustomProperties_InstanceType(temp1)
+	properties.InstanceType = &temp
+
+	// No error
+	return nil
+}
+
+// AssignProperties_From_IISAKSWorkloadDeploymentModelCustomProperties populates our IISAKSWorkloadDeploymentModelCustomProperties from the provided source IISAKSWorkloadDeploymentModelCustomProperties
+func (properties *IISAKSWorkloadDeploymentModelCustomProperties) AssignProperties_From_IISAKSWorkloadDeploymentModelCustomProperties(source *storage.IISAKSWorkloadDeploymentModelCustomProperties) error {
+
+	// IisAksWorkloadDeploymentProperties
+	if source.IisAksWorkloadDeploymentProperties != nil {
+		var iisAksWorkloadDeploymentProperty IISAKSWorkloadDeployment
+		err := iisAksWorkloadDeploymentProperty.AssignProperties_From_IISAKSWorkloadDeployment(source.IisAksWorkloadDeploymentProperties)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_From_IISAKSWorkloadDeployment() to populate field IisAksWorkloadDeploymentProperties")
+		}
+		properties.IisAksWorkloadDeploymentProperties = &iisAksWorkloadDeploymentProperty
+	} else {
+		properties.IisAksWorkloadDeploymentProperties = nil
+	}
+
+	// InstanceType
+	if source.InstanceType != nil {
+		instanceType := *source.InstanceType
+		instanceTypeTemp := genruntime.ToEnum(instanceType, iISAKSWorkloadDeploymentModelCustomProperties_InstanceType_Values)
+		properties.InstanceType = &instanceTypeTemp
+	} else {
+		properties.InstanceType = nil
+	}
+
+	// No error
+	return nil
+}
+
+// AssignProperties_To_IISAKSWorkloadDeploymentModelCustomProperties populates the provided destination IISAKSWorkloadDeploymentModelCustomProperties from our IISAKSWorkloadDeploymentModelCustomProperties
+func (properties *IISAKSWorkloadDeploymentModelCustomProperties) AssignProperties_To_IISAKSWorkloadDeploymentModelCustomProperties(destination *storage.IISAKSWorkloadDeploymentModelCustomProperties) error {
+	// Create a new property bag
+	propertyBag := genruntime.NewPropertyBag()
+
+	// IisAksWorkloadDeploymentProperties
+	if properties.IisAksWorkloadDeploymentProperties != nil {
+		var iisAksWorkloadDeploymentProperty storage.IISAKSWorkloadDeployment
+		err := properties.IisAksWorkloadDeploymentProperties.AssignProperties_To_IISAKSWorkloadDeployment(&iisAksWorkloadDeploymentProperty)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_To_IISAKSWorkloadDeployment() to populate field IisAksWorkloadDeploymentProperties")
+		}
+		destination.IisAksWorkloadDeploymentProperties = &iisAksWorkloadDeploymentProperty
+	} else {
+		destination.IisAksWorkloadDeploymentProperties = nil
+	}
+
+	// InstanceType
+	if properties.InstanceType != nil {
+		instanceType := string(*properties.InstanceType)
+		destination.InstanceType = &instanceType
+	} else {
+		destination.InstanceType = nil
+	}
+
+	// Update the property bag
+	if len(propertyBag) > 0 {
+		destination.PropertyBag = propertyBag
+	} else {
+		destination.PropertyBag = nil
+	}
+
+	// No error
+	return nil
+}
+
+// Initialize_From_IISAKSWorkloadDeploymentModelCustomProperties_STATUS populates our IISAKSWorkloadDeploymentModelCustomProperties from the provided source IISAKSWorkloadDeploymentModelCustomProperties_STATUS
+func (properties *IISAKSWorkloadDeploymentModelCustomProperties) Initialize_From_IISAKSWorkloadDeploymentModelCustomProperties_STATUS(source *IISAKSWorkloadDeploymentModelCustomProperties_STATUS) error {
+
+	// IisAksWorkloadDeploymentProperties
+	if source.IisAksWorkloadDeploymentProperties != nil {
+		var iisAksWorkloadDeploymentProperty IISAKSWorkloadDeployment
+		err := iisAksWorkloadDeploymentProperty.Initialize_From_IISAKSWorkloadDeployment_STATUS(source.IisAksWorkloadDeploymentProperties)
+		if err != nil {
+			return eris.Wrap(err, "calling Initialize_From_IISAKSWorkloadDeployment_STATUS() to populate field IisAksWorkloadDeploymentProperties")
+		}
+		properties.IisAksWorkloadDeploymentProperties = &iisAksWorkloadDeploymentProperty
+	} else {
+		properties.IisAksWorkloadDeploymentProperties = nil
+	}
+
+	// InstanceType
+	if source.InstanceType != nil {
+		instanceType := genruntime.ToEnum(string(*source.InstanceType), iISAKSWorkloadDeploymentModelCustomProperties_InstanceType_Values)
+		properties.InstanceType = &instanceType
+	} else {
+		properties.InstanceType = nil
+	}
+
+	// No error
+	return nil
+}
+
+type IISAKSWorkloadDeploymentModelCustomProperties_STATUS struct {
+	// IisAksWorkloadDeploymentProperties: IIS AKS workload deployment.
+	IisAksWorkloadDeploymentProperties *IISAKSWorkloadDeployment_STATUS `json:"iisAksWorkloadDeploymentProperties,omitempty"`
+
+	// InstanceType: Gets or sets the instance type.
+	InstanceType *IISAKSWorkloadDeploymentModelCustomProperties_InstanceType_STATUS `json:"instanceType,omitempty"`
+}
+
+var _ genruntime.FromARMConverter = &IISAKSWorkloadDeploymentModelCustomProperties_STATUS{}
+
+// NewEmptyARMValue returns an empty ARM value suitable for deserializing into
+func (properties *IISAKSWorkloadDeploymentModelCustomProperties_STATUS) NewEmptyARMValue() genruntime.ARMResourceStatus {
+	return &arm.IISAKSWorkloadDeploymentModelCustomProperties_STATUS{}
+}
+
+// PopulateFromARM populates a Kubernetes CRD object from an Azure ARM object
+func (properties *IISAKSWorkloadDeploymentModelCustomProperties_STATUS) PopulateFromARM(owner genruntime.ArbitraryOwnerReference, armInput interface{}) error {
+	typedInput, ok := armInput.(arm.IISAKSWorkloadDeploymentModelCustomProperties_STATUS)
+	if !ok {
+		return fmt.Errorf("unexpected type supplied for PopulateFromARM() function. Expected arm.IISAKSWorkloadDeploymentModelCustomProperties_STATUS, got %T", armInput)
+	}
+
+	// Set property "IisAksWorkloadDeploymentProperties":
+	if typedInput.IisAksWorkloadDeploymentProperties != nil {
+		var iisAksWorkloadDeploymentProperties1 IISAKSWorkloadDeployment_STATUS
+		err := iisAksWorkloadDeploymentProperties1.PopulateFromARM(owner, *typedInput.IisAksWorkloadDeploymentProperties)
+		if err != nil {
+			return err
+		}
+		iisAksWorkloadDeploymentProperties := iisAksWorkloadDeploymentProperties1
+		properties.IisAksWorkloadDeploymentProperties = &iisAksWorkloadDeploymentProperties
+	}
+
+	// Set property "InstanceType":
+	var temp IISAKSWorkloadDeploymentModelCustomProperties_InstanceType_STATUS
+	var temp1 string
+	temp1 = string(typedInput.InstanceType)
+	temp = IISAKSWorkloadDeploymentModelCustomProperties_InstanceType_STATUS(temp1)
+	properties.InstanceType = &temp
+
+	// No error
+	return nil
+}
+
+// AssignProperties_From_IISAKSWorkloadDeploymentModelCustomProperties_STATUS populates our IISAKSWorkloadDeploymentModelCustomProperties_STATUS from the provided source IISAKSWorkloadDeploymentModelCustomProperties_STATUS
+func (properties *IISAKSWorkloadDeploymentModelCustomProperties_STATUS) AssignProperties_From_IISAKSWorkloadDeploymentModelCustomProperties_STATUS(source *storage.IISAKSWorkloadDeploymentModelCustomProperties_STATUS) error {
+
+	// IisAksWorkloadDeploymentProperties
+	if source.IisAksWorkloadDeploymentProperties != nil {
+		var iisAksWorkloadDeploymentProperty IISAKSWorkloadDeployment_STATUS
+		err := iisAksWorkloadDeploymentProperty.AssignProperties_From_IISAKSWorkloadDeployment_STATUS(source.IisAksWorkloadDeploymentProperties)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_From_IISAKSWorkloadDeployment_STATUS() to populate field IisAksWorkloadDeploymentProperties")
+		}
+		properties.IisAksWorkloadDeploymentProperties = &iisAksWorkloadDeploymentProperty
+	} else {
+		properties.IisAksWorkloadDeploymentProperties = nil
+	}
+
+	// InstanceType
+	if source.InstanceType != nil {
+		instanceType := *source.InstanceType
+		instanceTypeTemp := genruntime.ToEnum(instanceType, iISAKSWorkloadDeploymentModelCustomProperties_InstanceType_STATUS_Values)
+		properties.InstanceType = &instanceTypeTemp
+	} else {
+		properties.InstanceType = nil
+	}
+
+	// No error
+	return nil
+}
+
+// AssignProperties_To_IISAKSWorkloadDeploymentModelCustomProperties_STATUS populates the provided destination IISAKSWorkloadDeploymentModelCustomProperties_STATUS from our IISAKSWorkloadDeploymentModelCustomProperties_STATUS
+func (properties *IISAKSWorkloadDeploymentModelCustomProperties_STATUS) AssignProperties_To_IISAKSWorkloadDeploymentModelCustomProperties_STATUS(destination *storage.IISAKSWorkloadDeploymentModelCustomProperties_STATUS) error {
+	// Create a new property bag
+	propertyBag := genruntime.NewPropertyBag()
+
+	// IisAksWorkloadDeploymentProperties
+	if properties.IisAksWorkloadDeploymentProperties != nil {
+		var iisAksWorkloadDeploymentProperty storage.IISAKSWorkloadDeployment_STATUS
+		err := properties.IisAksWorkloadDeploymentProperties.AssignProperties_To_IISAKSWorkloadDeployment_STATUS(&iisAksWorkloadDeploymentProperty)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_To_IISAKSWorkloadDeployment_STATUS() to populate field IisAksWorkloadDeploymentProperties")
+		}
+		destination.IisAksWorkloadDeploymentProperties = &iisAksWorkloadDeploymentProperty
+	} else {
+		destination.IisAksWorkloadDeploymentProperties = nil
+	}
+
+	// InstanceType
+	if properties.InstanceType != nil {
+		instanceType := string(*properties.InstanceType)
+		destination.InstanceType = &instanceType
+	} else {
+		destination.InstanceType = nil
+	}
+
+	// Update the property bag
+	if len(propertyBag) > 0 {
+		destination.PropertyBag = propertyBag
+	} else {
+		destination.PropertyBag = nil
+	}
+
+	// No error
+	return nil
+}
+
+// ApacheTomcat web application.
+type ApacheTomcatAKSWorkloadDeployment struct {
+	// AutomationArtifactProperties: Class for automation artifact.
+	AutomationArtifactProperties *AutomationArtifact `json:"automationArtifactProperties,omitempty"`
+
+	// Bindings: Gets or sets the bindings for the application.
+	Bindings []Binding `json:"bindings,omitempty"`
+
+	// BuildContainerImages: Gets or sets the build container images.
+	BuildContainerImages []ContainerImageProperties `json:"buildContainerImages,omitempty"`
+
+	// ClusterProperties: Class for AKSDeployment Properties.
+	ClusterProperties *AKSDeploymentProperties `json:"clusterProperties,omitempty"`
+
+	// Configurations: Gets or sets application configuration.
+	Configurations []WebApplicationConfiguration `json:"configurations,omitempty"`
+
+	// ContainerImageProperties: Class for container image properties.
+	ContainerImageProperties *ContainerImageProperties `json:"containerImageProperties,omitempty"`
+
+	// DeploymentNamePrefix: Gets or sets the deployment name prefix.
+	DeploymentNamePrefix *string `json:"deploymentNamePrefix,omitempty"`
+
+	// DeploymentSpec: AKS Deployment Specification.
+	DeploymentSpec *AKSDeploymentSpecification `json:"deploymentSpec,omitempty"`
+
+	// Directories: Gets or sets application directories.
+	Directories []WebApplicationDirectory `json:"directories,omitempty"`
+
+	// Limits: Resource Requirements.
+	Limits *ResourceRequirements `json:"limits,omitempty"`
+
+	// MonitoringProperties: Class for app insight monitoring properties.
+	MonitoringProperties *AppInsightMonitoringProperties `json:"monitoringProperties,omitempty"`
+
+	// Requests: Resource Requirements.
+	Requests *ResourceRequirements `json:"requests,omitempty"`
+
+	// TargetPlatformIdentity: Gets or sets the target platform managed identity.
+	TargetPlatformIdentity *string `json:"targetPlatformIdentity,omitempty"`
+}
+
+var _ genruntime.ARMTransformer = &ApacheTomcatAKSWorkloadDeployment{}
+
+// ConvertToARM converts from a Kubernetes CRD object to an ARM object
+func (deployment *ApacheTomcatAKSWorkloadDeployment) ConvertToARM(resolved genruntime.ConvertToARMResolvedDetails) (interface{}, error) {
+	if deployment == nil {
+		return nil, nil
+	}
+	result := &arm.ApacheTomcatAKSWorkloadDeployment{}
+
+	// Set property "AutomationArtifactProperties":
+	if deployment.AutomationArtifactProperties != nil {
+		automationArtifactProperties_ARM, err := deployment.AutomationArtifactProperties.ConvertToARM(resolved)
+		if err != nil {
+			return nil, err
+		}
+		automationArtifactProperties := *automationArtifactProperties_ARM.(*arm.AutomationArtifact)
+		result.AutomationArtifactProperties = &automationArtifactProperties
+	}
+
+	// Set property "Bindings":
+	for _, item := range deployment.Bindings {
+		item_ARM, err := item.ConvertToARM(resolved)
+		if err != nil {
+			return nil, err
+		}
+		result.Bindings = append(result.Bindings, *item_ARM.(*arm.Binding))
+	}
+
+	// Set property "BuildContainerImages":
+	for _, item := range deployment.BuildContainerImages {
+		item_ARM, err := item.ConvertToARM(resolved)
+		if err != nil {
+			return nil, err
+		}
+		result.BuildContainerImages = append(result.BuildContainerImages, *item_ARM.(*arm.ContainerImageProperties))
+	}
+
+	// Set property "ClusterProperties":
+	if deployment.ClusterProperties != nil {
+		clusterProperties_ARM, err := deployment.ClusterProperties.ConvertToARM(resolved)
+		if err != nil {
+			return nil, err
+		}
+		clusterProperties := *clusterProperties_ARM.(*arm.AKSDeploymentProperties)
+		result.ClusterProperties = &clusterProperties
+	}
+
+	// Set property "Configurations":
+	for _, item := range deployment.Configurations {
+		item_ARM, err := item.ConvertToARM(resolved)
+		if err != nil {
+			return nil, err
+		}
+		result.Configurations = append(result.Configurations, *item_ARM.(*arm.WebApplicationConfiguration))
+	}
+
+	// Set property "ContainerImageProperties":
+	if deployment.ContainerImageProperties != nil {
+		containerImageProperties_ARM, err := deployment.ContainerImageProperties.ConvertToARM(resolved)
+		if err != nil {
+			return nil, err
+		}
+		containerImageProperties := *containerImageProperties_ARM.(*arm.ContainerImageProperties)
+		result.ContainerImageProperties = &containerImageProperties
+	}
+
+	// Set property "DeploymentNamePrefix":
+	if deployment.DeploymentNamePrefix != nil {
+		deploymentNamePrefix := *deployment.DeploymentNamePrefix
+		result.DeploymentNamePrefix = &deploymentNamePrefix
+	}
+
+	// Set property "DeploymentSpec":
+	if deployment.DeploymentSpec != nil {
+		deploymentSpec_ARM, err := deployment.DeploymentSpec.ConvertToARM(resolved)
+		if err != nil {
+			return nil, err
+		}
+		deploymentSpec := *deploymentSpec_ARM.(*arm.AKSDeploymentSpecification)
+		result.DeploymentSpec = &deploymentSpec
+	}
+
+	// Set property "Directories":
+	for _, item := range deployment.Directories {
+		item_ARM, err := item.ConvertToARM(resolved)
+		if err != nil {
+			return nil, err
+		}
+		result.Directories = append(result.Directories, *item_ARM.(*arm.WebApplicationDirectory))
+	}
+
+	// Set property "Limits":
+	if deployment.Limits != nil {
+		limits_ARM, err := deployment.Limits.ConvertToARM(resolved)
+		if err != nil {
+			return nil, err
+		}
+		limits := *limits_ARM.(*arm.ResourceRequirements)
+		result.Limits = &limits
+	}
+
+	// Set property "MonitoringProperties":
+	if deployment.MonitoringProperties != nil {
+		monitoringProperties_ARM, err := deployment.MonitoringProperties.ConvertToARM(resolved)
+		if err != nil {
+			return nil, err
+		}
+		monitoringProperties := *monitoringProperties_ARM.(*arm.AppInsightMonitoringProperties)
+		result.MonitoringProperties = &monitoringProperties
+	}
+
+	// Set property "Requests":
+	if deployment.Requests != nil {
+		requests_ARM, err := deployment.Requests.ConvertToARM(resolved)
+		if err != nil {
+			return nil, err
+		}
+		requests := *requests_ARM.(*arm.ResourceRequirements)
+		result.Requests = &requests
+	}
+
+	// Set property "TargetPlatformIdentity":
+	if deployment.TargetPlatformIdentity != nil {
+		targetPlatformIdentity := *deployment.TargetPlatformIdentity
+		result.TargetPlatformIdentity = &targetPlatformIdentity
+	}
+	return result, nil
+}
+
+// NewEmptyARMValue returns an empty ARM value suitable for deserializing into
+func (deployment *ApacheTomcatAKSWorkloadDeployment) NewEmptyARMValue() genruntime.ARMResourceStatus {
+	return &arm.ApacheTomcatAKSWorkloadDeployment{}
+}
+
+// PopulateFromARM populates a Kubernetes CRD object from an Azure ARM object
+func (deployment *ApacheTomcatAKSWorkloadDeployment) PopulateFromARM(owner genruntime.ArbitraryOwnerReference, armInput interface{}) error {
+	typedInput, ok := armInput.(arm.ApacheTomcatAKSWorkloadDeployment)
+	if !ok {
+		return fmt.Errorf("unexpected type supplied for PopulateFromARM() function. Expected arm.ApacheTomcatAKSWorkloadDeployment, got %T", armInput)
+	}
+
+	// Set property "AutomationArtifactProperties":
+	if typedInput.AutomationArtifactProperties != nil {
+		var automationArtifactProperties1 AutomationArtifact
+		err := automationArtifactProperties1.PopulateFromARM(owner, *typedInput.AutomationArtifactProperties)
+		if err != nil {
+			return err
+		}
+		automationArtifactProperties := automationArtifactProperties1
+		deployment.AutomationArtifactProperties = &automationArtifactProperties
+	}
+
+	// Set property "Bindings":
+	for _, item := range typedInput.Bindings {
+		var item1 Binding
+		err := item1.PopulateFromARM(owner, item)
+		if err != nil {
+			return err
+		}
+		deployment.Bindings = append(deployment.Bindings, item1)
+	}
+
+	// Set property "BuildContainerImages":
+	for _, item := range typedInput.BuildContainerImages {
+		var item1 ContainerImageProperties
+		err := item1.PopulateFromARM(owner, item)
+		if err != nil {
+			return err
+		}
+		deployment.BuildContainerImages = append(deployment.BuildContainerImages, item1)
+	}
+
+	// Set property "ClusterProperties":
+	if typedInput.ClusterProperties != nil {
+		var clusterProperties1 AKSDeploymentProperties
+		err := clusterProperties1.PopulateFromARM(owner, *typedInput.ClusterProperties)
+		if err != nil {
+			return err
+		}
+		clusterProperties := clusterProperties1
+		deployment.ClusterProperties = &clusterProperties
+	}
+
+	// Set property "Configurations":
+	for _, item := range typedInput.Configurations {
+		var item1 WebApplicationConfiguration
+		err := item1.PopulateFromARM(owner, item)
+		if err != nil {
+			return err
+		}
+		deployment.Configurations = append(deployment.Configurations, item1)
+	}
+
+	// Set property "ContainerImageProperties":
+	if typedInput.ContainerImageProperties != nil {
+		var containerImageProperties1 ContainerImageProperties
+		err := containerImageProperties1.PopulateFromARM(owner, *typedInput.ContainerImageProperties)
+		if err != nil {
+			return err
+		}
+		containerImageProperties := containerImageProperties1
+		deployment.ContainerImageProperties = &containerImageProperties
+	}
+
+	// Set property "DeploymentNamePrefix":
+	if typedInput.DeploymentNamePrefix != nil {
+		deploymentNamePrefix := *typedInput.DeploymentNamePrefix
+		deployment.DeploymentNamePrefix = &deploymentNamePrefix
+	}
+
+	// Set property "DeploymentSpec":
+	if typedInput.DeploymentSpec != nil {
+		var deploymentSpec1 AKSDeploymentSpecification
+		err := deploymentSpec1.PopulateFromARM(owner, *typedInput.DeploymentSpec)
+		if err != nil {
+			return err
+		}
+		deploymentSpec := deploymentSpec1
+		deployment.DeploymentSpec = &deploymentSpec
+	}
+
+	// Set property "Directories":
+	for _, item := range typedInput.Directories {
+		var item1 WebApplicationDirectory
+		err := item1.PopulateFromARM(owner, item)
+		if err != nil {
+			return err
+		}
+		deployment.Directories = append(deployment.Directories, item1)
+	}
+
+	// Set property "Limits":
+	if typedInput.Limits != nil {
+		var limits1 ResourceRequirements
+		err := limits1.PopulateFromARM(owner, *typedInput.Limits)
+		if err != nil {
+			return err
+		}
+		limits := limits1
+		deployment.Limits = &limits
+	}
+
+	// Set property "MonitoringProperties":
+	if typedInput.MonitoringProperties != nil {
+		var monitoringProperties1 AppInsightMonitoringProperties
+		err := monitoringProperties1.PopulateFromARM(owner, *typedInput.MonitoringProperties)
+		if err != nil {
+			return err
+		}
+		monitoringProperties := monitoringProperties1
+		deployment.MonitoringProperties = &monitoringProperties
+	}
+
+	// Set property "Requests":
+	if typedInput.Requests != nil {
+		var requests1 ResourceRequirements
+		err := requests1.PopulateFromARM(owner, *typedInput.Requests)
+		if err != nil {
+			return err
+		}
+		requests := requests1
+		deployment.Requests = &requests
+	}
+
+	// Set property "TargetPlatformIdentity":
+	if typedInput.TargetPlatformIdentity != nil {
+		targetPlatformIdentity := *typedInput.TargetPlatformIdentity
+		deployment.TargetPlatformIdentity = &targetPlatformIdentity
+	}
+
+	// No error
+	return nil
+}
+
+// AssignProperties_From_ApacheTomcatAKSWorkloadDeployment populates our ApacheTomcatAKSWorkloadDeployment from the provided source ApacheTomcatAKSWorkloadDeployment
+func (deployment *ApacheTomcatAKSWorkloadDeployment) AssignProperties_From_ApacheTomcatAKSWorkloadDeployment(source *storage.ApacheTomcatAKSWorkloadDeployment) error {
+
+	// AutomationArtifactProperties
+	if source.AutomationArtifactProperties != nil {
+		var automationArtifactProperty AutomationArtifact
+		err := automationArtifactProperty.AssignProperties_From_AutomationArtifact(source.AutomationArtifactProperties)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_From_AutomationArtifact() to populate field AutomationArtifactProperties")
+		}
+		deployment.AutomationArtifactProperties = &automationArtifactProperty
+	} else {
+		deployment.AutomationArtifactProperties = nil
+	}
+
+	// Bindings
+	if source.Bindings != nil {
+		bindingList := make([]Binding, len(source.Bindings))
+		for bindingIndex, bindingItem := range source.Bindings {
+			var binding Binding
+			err := binding.AssignProperties_From_Binding(&bindingItem)
+			if err != nil {
+				return eris.Wrap(err, "calling AssignProperties_From_Binding() to populate field Bindings")
+			}
+			bindingList[bindingIndex] = binding
+		}
+		deployment.Bindings = bindingList
+	} else {
+		deployment.Bindings = nil
+	}
+
+	// BuildContainerImages
+	if source.BuildContainerImages != nil {
+		buildContainerImageList := make([]ContainerImageProperties, len(source.BuildContainerImages))
+		for buildContainerImageIndex, buildContainerImageItem := range source.BuildContainerImages {
+			var buildContainerImage ContainerImageProperties
+			err := buildContainerImage.AssignProperties_From_ContainerImageProperties(&buildContainerImageItem)
+			if err != nil {
+				return eris.Wrap(err, "calling AssignProperties_From_ContainerImageProperties() to populate field BuildContainerImages")
+			}
+			buildContainerImageList[buildContainerImageIndex] = buildContainerImage
+		}
+		deployment.BuildContainerImages = buildContainerImageList
+	} else {
+		deployment.BuildContainerImages = nil
+	}
+
+	// ClusterProperties
+	if source.ClusterProperties != nil {
+		var clusterProperty AKSDeploymentProperties
+		err := clusterProperty.AssignProperties_From_AKSDeploymentProperties(source.ClusterProperties)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_From_AKSDeploymentProperties() to populate field ClusterProperties")
+		}
+		deployment.ClusterProperties = &clusterProperty
+	} else {
+		deployment.ClusterProperties = nil
+	}
+
+	// Configurations
+	if source.Configurations != nil {
+		configurationList := make([]WebApplicationConfiguration, len(source.Configurations))
+		for configurationIndex, configurationItem := range source.Configurations {
+			var configuration WebApplicationConfiguration
+			err := configuration.AssignProperties_From_WebApplicationConfiguration(&configurationItem)
+			if err != nil {
+				return eris.Wrap(err, "calling AssignProperties_From_WebApplicationConfiguration() to populate field Configurations")
+			}
+			configurationList[configurationIndex] = configuration
+		}
+		deployment.Configurations = configurationList
+	} else {
+		deployment.Configurations = nil
+	}
+
+	// ContainerImageProperties
+	if source.ContainerImageProperties != nil {
+		var containerImageProperty ContainerImageProperties
+		err := containerImageProperty.AssignProperties_From_ContainerImageProperties(source.ContainerImageProperties)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_From_ContainerImageProperties() to populate field ContainerImageProperties")
+		}
+		deployment.ContainerImageProperties = &containerImageProperty
+	} else {
+		deployment.ContainerImageProperties = nil
+	}
+
+	// DeploymentNamePrefix
+	deployment.DeploymentNamePrefix = genruntime.ClonePointerToString(source.DeploymentNamePrefix)
+
+	// DeploymentSpec
+	if source.DeploymentSpec != nil {
+		var deploymentSpec AKSDeploymentSpecification
+		err := deploymentSpec.AssignProperties_From_AKSDeploymentSpecification(source.DeploymentSpec)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_From_AKSDeploymentSpecification() to populate field DeploymentSpec")
+		}
+		deployment.DeploymentSpec = &deploymentSpec
+	} else {
+		deployment.DeploymentSpec = nil
+	}
+
+	// Directories
+	if source.Directories != nil {
+		directoryList := make([]WebApplicationDirectory, len(source.Directories))
+		for directoryIndex, directoryItem := range source.Directories {
+			var directory WebApplicationDirectory
+			err := directory.AssignProperties_From_WebApplicationDirectory(&directoryItem)
+			if err != nil {
+				return eris.Wrap(err, "calling AssignProperties_From_WebApplicationDirectory() to populate field Directories")
+			}
+			directoryList[directoryIndex] = directory
+		}
+		deployment.Directories = directoryList
+	} else {
+		deployment.Directories = nil
+	}
+
+	// Limits
+	if source.Limits != nil {
+		var limit ResourceRequirements
+		err := limit.AssignProperties_From_ResourceRequirements(source.Limits)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_From_ResourceRequirements() to populate field Limits")
+		}
+		deployment.Limits = &limit
+	} else {
+		deployment.Limits = nil
+	}
+
+	// MonitoringProperties
+	if source.MonitoringProperties != nil {
+		var monitoringProperty AppInsightMonitoringProperties
+		err := monitoringProperty.AssignProperties_From_AppInsightMonitoringProperties(source.MonitoringProperties)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_From_AppInsightMonitoringProperties() to populate field MonitoringProperties")
+		}
+		deployment.MonitoringProperties = &monitoringProperty
+	} else {
+		deployment.MonitoringProperties = nil
+	}
+
+	// Requests
+	if source.Requests != nil {
+		var request ResourceRequirements
+		err := request.AssignProperties_From_ResourceRequirements(source.Requests)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_From_ResourceRequirements() to populate field Requests")
+		}
+		deployment.Requests = &request
+	} else {
+		deployment.Requests = nil
+	}
+
+	// TargetPlatformIdentity
+	deployment.TargetPlatformIdentity = genruntime.ClonePointerToString(source.TargetPlatformIdentity)
+
+	// No error
+	return nil
+}
+
+// AssignProperties_To_ApacheTomcatAKSWorkloadDeployment populates the provided destination ApacheTomcatAKSWorkloadDeployment from our ApacheTomcatAKSWorkloadDeployment
+func (deployment *ApacheTomcatAKSWorkloadDeployment) AssignProperties_To_ApacheTomcatAKSWorkloadDeployment(destination *storage.ApacheTomcatAKSWorkloadDeployment) error {
+	// Create a new property bag
+	propertyBag := genruntime.NewPropertyBag()
+
+	// AutomationArtifactProperties
+	if deployment.AutomationArtifactProperties != nil {
+		var automationArtifactProperty storage.AutomationArtifact
+		err := deployment.AutomationArtifactProperties.AssignProperties_To_AutomationArtifact(&automationArtifactProperty)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_To_AutomationArtifact() to populate field AutomationArtifactProperties")
+		}
+		destination.AutomationArtifactProperties = &automationArtifactProperty
+	} else {
+		destination.AutomationArtifactProperties = nil
+	}
+
+	// Bindings
+	if deployment.Bindings != nil {
+		bindingList := make([]storage.Binding, len(deployment.Bindings))
+		for bindingIndex, bindingItem := range deployment.Bindings {
+			var binding storage.Binding
+			err := bindingItem.AssignProperties_To_Binding(&binding)
+			if err != nil {
+				return eris.Wrap(err, "calling AssignProperties_To_Binding() to populate field Bindings")
+			}
+			bindingList[bindingIndex] = binding
+		}
+		destination.Bindings = bindingList
+	} else {
+		destination.Bindings = nil
+	}
+
+	// BuildContainerImages
+	if deployment.BuildContainerImages != nil {
+		buildContainerImageList := make([]storage.ContainerImageProperties, len(deployment.BuildContainerImages))
+		for buildContainerImageIndex, buildContainerImageItem := range deployment.BuildContainerImages {
+			var buildContainerImage storage.ContainerImageProperties
+			err := buildContainerImageItem.AssignProperties_To_ContainerImageProperties(&buildContainerImage)
+			if err != nil {
+				return eris.Wrap(err, "calling AssignProperties_To_ContainerImageProperties() to populate field BuildContainerImages")
+			}
+			buildContainerImageList[buildContainerImageIndex] = buildContainerImage
+		}
+		destination.BuildContainerImages = buildContainerImageList
+	} else {
+		destination.BuildContainerImages = nil
+	}
+
+	// ClusterProperties
+	if deployment.ClusterProperties != nil {
+		var clusterProperty storage.AKSDeploymentProperties
+		err := deployment.ClusterProperties.AssignProperties_To_AKSDeploymentProperties(&clusterProperty)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_To_AKSDeploymentProperties() to populate field ClusterProperties")
+		}
+		destination.ClusterProperties = &clusterProperty
+	} else {
+		destination.ClusterProperties = nil
+	}
+
+	// Configurations
+	if deployment.Configurations != nil {
+		configurationList := make([]storage.WebApplicationConfiguration, len(deployment.Configurations))
+		for configurationIndex, configurationItem := range deployment.Configurations {
+			var configuration storage.WebApplicationConfiguration
+			err := configurationItem.AssignProperties_To_WebApplicationConfiguration(&configuration)
+			if err != nil {
+				return eris.Wrap(err, "calling AssignProperties_To_WebApplicationConfiguration() to populate field Configurations")
+			}
+			configurationList[configurationIndex] = configuration
+		}
+		destination.Configurations = configurationList
+	} else {
+		destination.Configurations = nil
+	}
+
+	// ContainerImageProperties
+	if deployment.ContainerImageProperties != nil {
+		var containerImageProperty storage.ContainerImageProperties
+		err := deployment.ContainerImageProperties.AssignProperties_To_ContainerImageProperties(&containerImageProperty)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_To_ContainerImageProperties() to populate field ContainerImageProperties")
+		}
+		destination.ContainerImageProperties = &containerImageProperty
+	} else {
+		destination.ContainerImageProperties = nil
+	}
+
+	// DeploymentNamePrefix
+	destination.DeploymentNamePrefix = genruntime.ClonePointerToString(deployment.DeploymentNamePrefix)
+
+	// DeploymentSpec
+	if deployment.DeploymentSpec != nil {
+		var deploymentSpec storage.AKSDeploymentSpecification
+		err := deployment.DeploymentSpec.AssignProperties_To_AKSDeploymentSpecification(&deploymentSpec)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_To_AKSDeploymentSpecification() to populate field DeploymentSpec")
+		}
+		destination.DeploymentSpec = &deploymentSpec
+	} else {
+		destination.DeploymentSpec = nil
+	}
+
+	// Directories
+	if deployment.Directories != nil {
+		directoryList := make([]storage.WebApplicationDirectory, len(deployment.Directories))
+		for directoryIndex, directoryItem := range deployment.Directories {
+			var directory storage.WebApplicationDirectory
+			err := directoryItem.AssignProperties_To_WebApplicationDirectory(&directory)
+			if err != nil {
+				return eris.Wrap(err, "calling AssignProperties_To_WebApplicationDirectory() to populate field Directories")
+			}
+			directoryList[directoryIndex] = directory
+		}
+		destination.Directories = directoryList
+	} else {
+		destination.Directories = nil
+	}
+
+	// Limits
+	if deployment.Limits != nil {
+		var limit storage.ResourceRequirements
+		err := deployment.Limits.AssignProperties_To_ResourceRequirements(&limit)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_To_ResourceRequirements() to populate field Limits")
+		}
+		destination.Limits = &limit
+	} else {
+		destination.Limits = nil
+	}
+
+	// MonitoringProperties
+	if deployment.MonitoringProperties != nil {
+		var monitoringProperty storage.AppInsightMonitoringProperties
+		err := deployment.MonitoringProperties.AssignProperties_To_AppInsightMonitoringProperties(&monitoringProperty)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_To_AppInsightMonitoringProperties() to populate field MonitoringProperties")
+		}
+		destination.MonitoringProperties = &monitoringProperty
+	} else {
+		destination.MonitoringProperties = nil
+	}
+
+	// Requests
+	if deployment.Requests != nil {
+		var request storage.ResourceRequirements
+		err := deployment.Requests.AssignProperties_To_ResourceRequirements(&request)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_To_ResourceRequirements() to populate field Requests")
+		}
+		destination.Requests = &request
+	} else {
+		destination.Requests = nil
+	}
+
+	// TargetPlatformIdentity
+	destination.TargetPlatformIdentity = genruntime.ClonePointerToString(deployment.TargetPlatformIdentity)
+
+	// Update the property bag
+	if len(propertyBag) > 0 {
+		destination.PropertyBag = propertyBag
+	} else {
+		destination.PropertyBag = nil
+	}
+
+	// No error
+	return nil
+}
+
+// Initialize_From_ApacheTomcatAKSWorkloadDeployment_STATUS populates our ApacheTomcatAKSWorkloadDeployment from the provided source ApacheTomcatAKSWorkloadDeployment_STATUS
+func (deployment *ApacheTomcatAKSWorkloadDeployment) Initialize_From_ApacheTomcatAKSWorkloadDeployment_STATUS(source *ApacheTomcatAKSWorkloadDeployment_STATUS) error {
+
+	// AutomationArtifactProperties
+	if source.AutomationArtifactProperties != nil {
+		var automationArtifactProperty AutomationArtifact
+		err := automationArtifactProperty.Initialize_From_AutomationArtifact_STATUS(source.AutomationArtifactProperties)
+		if err != nil {
+			return eris.Wrap(err, "calling Initialize_From_AutomationArtifact_STATUS() to populate field AutomationArtifactProperties")
+		}
+		deployment.AutomationArtifactProperties = &automationArtifactProperty
+	} else {
+		deployment.AutomationArtifactProperties = nil
+	}
+
+	// Bindings
+	if source.Bindings != nil {
+		bindingList := make([]Binding, len(source.Bindings))
+		for bindingIndex, bindingItem := range source.Bindings {
+			var binding Binding
+			err := binding.Initialize_From_Binding_STATUS(&bindingItem)
+			if err != nil {
+				return eris.Wrap(err, "calling Initialize_From_Binding_STATUS() to populate field Bindings")
+			}
+			bindingList[bindingIndex] = binding
+		}
+		deployment.Bindings = bindingList
+	} else {
+		deployment.Bindings = nil
+	}
+
+	// BuildContainerImages
+	if source.BuildContainerImages != nil {
+		buildContainerImageList := make([]ContainerImageProperties, len(source.BuildContainerImages))
+		for buildContainerImageIndex, buildContainerImageItem := range source.BuildContainerImages {
+			var buildContainerImage ContainerImageProperties
+			err := buildContainerImage.Initialize_From_ContainerImageProperties_STATUS(&buildContainerImageItem)
+			if err != nil {
+				return eris.Wrap(err, "calling Initialize_From_ContainerImageProperties_STATUS() to populate field BuildContainerImages")
+			}
+			buildContainerImageList[buildContainerImageIndex] = buildContainerImage
+		}
+		deployment.BuildContainerImages = buildContainerImageList
+	} else {
+		deployment.BuildContainerImages = nil
+	}
+
+	// ClusterProperties
+	if source.ClusterProperties != nil {
+		var clusterProperty AKSDeploymentProperties
+		err := clusterProperty.Initialize_From_AKSDeploymentProperties_STATUS(source.ClusterProperties)
+		if err != nil {
+			return eris.Wrap(err, "calling Initialize_From_AKSDeploymentProperties_STATUS() to populate field ClusterProperties")
+		}
+		deployment.ClusterProperties = &clusterProperty
+	} else {
+		deployment.ClusterProperties = nil
+	}
+
+	// Configurations
+	if source.Configurations != nil {
+		configurationList := make([]WebApplicationConfiguration, len(source.Configurations))
+		for configurationIndex, configurationItem := range source.Configurations {
+			var configuration WebApplicationConfiguration
+			err := configuration.Initialize_From_WebApplicationConfiguration_STATUS(&configurationItem)
+			if err != nil {
+				return eris.Wrap(err, "calling Initialize_From_WebApplicationConfiguration_STATUS() to populate field Configurations")
+			}
+			configurationList[configurationIndex] = configuration
+		}
+		deployment.Configurations = configurationList
+	} else {
+		deployment.Configurations = nil
+	}
+
+	// ContainerImageProperties
+	if source.ContainerImageProperties != nil {
+		var containerImageProperty ContainerImageProperties
+		err := containerImageProperty.Initialize_From_ContainerImageProperties_STATUS(source.ContainerImageProperties)
+		if err != nil {
+			return eris.Wrap(err, "calling Initialize_From_ContainerImageProperties_STATUS() to populate field ContainerImageProperties")
+		}
+		deployment.ContainerImageProperties = &containerImageProperty
+	} else {
+		deployment.ContainerImageProperties = nil
+	}
+
+	// DeploymentNamePrefix
+	deployment.DeploymentNamePrefix = genruntime.ClonePointerToString(source.DeploymentNamePrefix)
+
+	// DeploymentSpec
+	if source.DeploymentSpec != nil {
+		var deploymentSpec AKSDeploymentSpecification
+		err := deploymentSpec.Initialize_From_AKSDeploymentSpecification_STATUS(source.DeploymentSpec)
+		if err != nil {
+			return eris.Wrap(err, "calling Initialize_From_AKSDeploymentSpecification_STATUS() to populate field DeploymentSpec")
+		}
+		deployment.DeploymentSpec = &deploymentSpec
+	} else {
+		deployment.DeploymentSpec = nil
+	}
+
+	// Directories
+	if source.Directories != nil {
+		directoryList := make([]WebApplicationDirectory, len(source.Directories))
+		for directoryIndex, directoryItem := range source.Directories {
+			var directory WebApplicationDirectory
+			err := directory.Initialize_From_WebApplicationDirectory_STATUS(&directoryItem)
+			if err != nil {
+				return eris.Wrap(err, "calling Initialize_From_WebApplicationDirectory_STATUS() to populate field Directories")
+			}
+			directoryList[directoryIndex] = directory
+		}
+		deployment.Directories = directoryList
+	} else {
+		deployment.Directories = nil
+	}
+
+	// Limits
+	if source.Limits != nil {
+		var limit ResourceRequirements
+		err := limit.Initialize_From_ResourceRequirements_STATUS(source.Limits)
+		if err != nil {
+			return eris.Wrap(err, "calling Initialize_From_ResourceRequirements_STATUS() to populate field Limits")
+		}
+		deployment.Limits = &limit
+	} else {
+		deployment.Limits = nil
+	}
+
+	// MonitoringProperties
+	if source.MonitoringProperties != nil {
+		var monitoringProperty AppInsightMonitoringProperties
+		err := monitoringProperty.Initialize_From_AppInsightMonitoringProperties_STATUS(source.MonitoringProperties)
+		if err != nil {
+			return eris.Wrap(err, "calling Initialize_From_AppInsightMonitoringProperties_STATUS() to populate field MonitoringProperties")
+		}
+		deployment.MonitoringProperties = &monitoringProperty
+	} else {
+		deployment.MonitoringProperties = nil
+	}
+
+	// Requests
+	if source.Requests != nil {
+		var request ResourceRequirements
+		err := request.Initialize_From_ResourceRequirements_STATUS(source.Requests)
+		if err != nil {
+			return eris.Wrap(err, "calling Initialize_From_ResourceRequirements_STATUS() to populate field Requests")
+		}
+		deployment.Requests = &request
+	} else {
+		deployment.Requests = nil
+	}
+
+	// TargetPlatformIdentity
+	deployment.TargetPlatformIdentity = genruntime.ClonePointerToString(source.TargetPlatformIdentity)
+
+	// No error
+	return nil
+}
+
+// ApacheTomcat web application.
+type ApacheTomcatAKSWorkloadDeployment_STATUS struct {
+	// AutomationArtifactProperties: Class for automation artifact.
+	AutomationArtifactProperties *AutomationArtifact_STATUS `json:"automationArtifactProperties,omitempty"`
+
+	// Bindings: Gets or sets the bindings for the application.
+	Bindings []Binding_STATUS `json:"bindings,omitempty"`
+
+	// BuildContainerImages: Gets or sets the build container images.
+	BuildContainerImages []ContainerImageProperties_STATUS `json:"buildContainerImages,omitempty"`
+
+	// ClusterProperties: Class for AKSDeployment Properties.
+	ClusterProperties *AKSDeploymentProperties_STATUS `json:"clusterProperties,omitempty"`
+
+	// Configurations: Gets or sets application configuration.
+	Configurations []WebApplicationConfiguration_STATUS `json:"configurations,omitempty"`
+
+	// ContainerImageProperties: Class for container image properties.
+	ContainerImageProperties *ContainerImageProperties_STATUS `json:"containerImageProperties,omitempty"`
+
+	// DeploymentHistory: Gets or sets the deployment history.
+	DeploymentHistory []DeployedResourcesProperties_STATUS `json:"deploymentHistory,omitempty"`
+
+	// DeploymentNamePrefix: Gets or sets the deployment name prefix.
+	DeploymentNamePrefix *string `json:"deploymentNamePrefix,omitempty"`
+
+	// DeploymentSpec: AKS Deployment Specification.
+	DeploymentSpec *AKSDeploymentSpecification_STATUS `json:"deploymentSpec,omitempty"`
+
+	// Directories: Gets or sets application directories.
+	Directories []WebApplicationDirectory_STATUS `json:"directories,omitempty"`
+
+	// Limits: Resource Requirements.
+	Limits *ResourceRequirements_STATUS `json:"limits,omitempty"`
+
+	// MonitoringProperties: Class for app insight monitoring properties.
+	MonitoringProperties *AppInsightMonitoringProperties_STATUS `json:"monitoringProperties,omitempty"`
+
+	// Requests: Resource Requirements.
+	Requests *ResourceRequirements_STATUS `json:"requests,omitempty"`
+
+	// TargetPlatformIdentity: Gets or sets the target platform managed identity.
+	TargetPlatformIdentity *string `json:"targetPlatformIdentity,omitempty"`
+}
+
+var _ genruntime.FromARMConverter = &ApacheTomcatAKSWorkloadDeployment_STATUS{}
+
+// NewEmptyARMValue returns an empty ARM value suitable for deserializing into
+func (deployment *ApacheTomcatAKSWorkloadDeployment_STATUS) NewEmptyARMValue() genruntime.ARMResourceStatus {
+	return &arm.ApacheTomcatAKSWorkloadDeployment_STATUS{}
+}
+
+// PopulateFromARM populates a Kubernetes CRD object from an Azure ARM object
+func (deployment *ApacheTomcatAKSWorkloadDeployment_STATUS) PopulateFromARM(owner genruntime.ArbitraryOwnerReference, armInput interface{}) error {
+	typedInput, ok := armInput.(arm.ApacheTomcatAKSWorkloadDeployment_STATUS)
+	if !ok {
+		return fmt.Errorf("unexpected type supplied for PopulateFromARM() function. Expected arm.ApacheTomcatAKSWorkloadDeployment_STATUS, got %T", armInput)
+	}
+
+	// Set property "AutomationArtifactProperties":
+	if typedInput.AutomationArtifactProperties != nil {
+		var automationArtifactProperties1 AutomationArtifact_STATUS
+		err := automationArtifactProperties1.PopulateFromARM(owner, *typedInput.AutomationArtifactProperties)
+		if err != nil {
+			return err
+		}
+		automationArtifactProperties := automationArtifactProperties1
+		deployment.AutomationArtifactProperties = &automationArtifactProperties
+	}
+
+	// Set property "Bindings":
+	for _, item := range typedInput.Bindings {
+		var item1 Binding_STATUS
+		err := item1.PopulateFromARM(owner, item)
+		if err != nil {
+			return err
+		}
+		deployment.Bindings = append(deployment.Bindings, item1)
+	}
+
+	// Set property "BuildContainerImages":
+	for _, item := range typedInput.BuildContainerImages {
+		var item1 ContainerImageProperties_STATUS
+		err := item1.PopulateFromARM(owner, item)
+		if err != nil {
+			return err
+		}
+		deployment.BuildContainerImages = append(deployment.BuildContainerImages, item1)
+	}
+
+	// Set property "ClusterProperties":
+	if typedInput.ClusterProperties != nil {
+		var clusterProperties1 AKSDeploymentProperties_STATUS
+		err := clusterProperties1.PopulateFromARM(owner, *typedInput.ClusterProperties)
+		if err != nil {
+			return err
+		}
+		clusterProperties := clusterProperties1
+		deployment.ClusterProperties = &clusterProperties
+	}
+
+	// Set property "Configurations":
+	for _, item := range typedInput.Configurations {
+		var item1 WebApplicationConfiguration_STATUS
+		err := item1.PopulateFromARM(owner, item)
+		if err != nil {
+			return err
+		}
+		deployment.Configurations = append(deployment.Configurations, item1)
+	}
+
+	// Set property "ContainerImageProperties":
+	if typedInput.ContainerImageProperties != nil {
+		var containerImageProperties1 ContainerImageProperties_STATUS
+		err := containerImageProperties1.PopulateFromARM(owner, *typedInput.ContainerImageProperties)
+		if err != nil {
+			return err
+		}
+		containerImageProperties := containerImageProperties1
+		deployment.ContainerImageProperties = &containerImageProperties
+	}
+
+	// Set property "DeploymentHistory":
+	for _, item := range typedInput.DeploymentHistory {
+		var item1 DeployedResourcesProperties_STATUS
+		err := item1.PopulateFromARM(owner, item)
+		if err != nil {
+			return err
+		}
+		deployment.DeploymentHistory = append(deployment.DeploymentHistory, item1)
+	}
+
+	// Set property "DeploymentNamePrefix":
+	if typedInput.DeploymentNamePrefix != nil {
+		deploymentNamePrefix := *typedInput.DeploymentNamePrefix
+		deployment.DeploymentNamePrefix = &deploymentNamePrefix
+	}
+
+	// Set property "DeploymentSpec":
+	if typedInput.DeploymentSpec != nil {
+		var deploymentSpec1 AKSDeploymentSpecification_STATUS
+		err := deploymentSpec1.PopulateFromARM(owner, *typedInput.DeploymentSpec)
+		if err != nil {
+			return err
+		}
+		deploymentSpec := deploymentSpec1
+		deployment.DeploymentSpec = &deploymentSpec
+	}
+
+	// Set property "Directories":
+	for _, item := range typedInput.Directories {
+		var item1 WebApplicationDirectory_STATUS
+		err := item1.PopulateFromARM(owner, item)
+		if err != nil {
+			return err
+		}
+		deployment.Directories = append(deployment.Directories, item1)
+	}
+
+	// Set property "Limits":
+	if typedInput.Limits != nil {
+		var limits1 ResourceRequirements_STATUS
+		err := limits1.PopulateFromARM(owner, *typedInput.Limits)
+		if err != nil {
+			return err
+		}
+		limits := limits1
+		deployment.Limits = &limits
+	}
+
+	// Set property "MonitoringProperties":
+	if typedInput.MonitoringProperties != nil {
+		var monitoringProperties1 AppInsightMonitoringProperties_STATUS
+		err := monitoringProperties1.PopulateFromARM(owner, *typedInput.MonitoringProperties)
+		if err != nil {
+			return err
+		}
+		monitoringProperties := monitoringProperties1
+		deployment.MonitoringProperties = &monitoringProperties
+	}
+
+	// Set property "Requests":
+	if typedInput.Requests != nil {
+		var requests1 ResourceRequirements_STATUS
+		err := requests1.PopulateFromARM(owner, *typedInput.Requests)
+		if err != nil {
+			return err
+		}
+		requests := requests1
+		deployment.Requests = &requests
+	}
+
+	// Set property "TargetPlatformIdentity":
+	if typedInput.TargetPlatformIdentity != nil {
+		targetPlatformIdentity := *typedInput.TargetPlatformIdentity
+		deployment.TargetPlatformIdentity = &targetPlatformIdentity
+	}
+
+	// No error
+	return nil
+}
+
+// AssignProperties_From_ApacheTomcatAKSWorkloadDeployment_STATUS populates our ApacheTomcatAKSWorkloadDeployment_STATUS from the provided source ApacheTomcatAKSWorkloadDeployment_STATUS
+func (deployment *ApacheTomcatAKSWorkloadDeployment_STATUS) AssignProperties_From_ApacheTomcatAKSWorkloadDeployment_STATUS(source *storage.ApacheTomcatAKSWorkloadDeployment_STATUS) error {
+
+	// AutomationArtifactProperties
+	if source.AutomationArtifactProperties != nil {
+		var automationArtifactProperty AutomationArtifact_STATUS
+		err := automationArtifactProperty.AssignProperties_From_AutomationArtifact_STATUS(source.AutomationArtifactProperties)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_From_AutomationArtifact_STATUS() to populate field AutomationArtifactProperties")
+		}
+		deployment.AutomationArtifactProperties = &automationArtifactProperty
+	} else {
+		deployment.AutomationArtifactProperties = nil
+	}
+
+	// Bindings
+	if source.Bindings != nil {
+		bindingList := make([]Binding_STATUS, len(source.Bindings))
+		for bindingIndex, bindingItem := range source.Bindings {
+			var binding Binding_STATUS
+			err := binding.AssignProperties_From_Binding_STATUS(&bindingItem)
+			if err != nil {
+				return eris.Wrap(err, "calling AssignProperties_From_Binding_STATUS() to populate field Bindings")
+			}
+			bindingList[bindingIndex] = binding
+		}
+		deployment.Bindings = bindingList
+	} else {
+		deployment.Bindings = nil
+	}
+
+	// BuildContainerImages
+	if source.BuildContainerImages != nil {
+		buildContainerImageList := make([]ContainerImageProperties_STATUS, len(source.BuildContainerImages))
+		for buildContainerImageIndex, buildContainerImageItem := range source.BuildContainerImages {
+			var buildContainerImage ContainerImageProperties_STATUS
+			err := buildContainerImage.AssignProperties_From_ContainerImageProperties_STATUS(&buildContainerImageItem)
+			if err != nil {
+				return eris.Wrap(err, "calling AssignProperties_From_ContainerImageProperties_STATUS() to populate field BuildContainerImages")
+			}
+			buildContainerImageList[buildContainerImageIndex] = buildContainerImage
+		}
+		deployment.BuildContainerImages = buildContainerImageList
+	} else {
+		deployment.BuildContainerImages = nil
+	}
+
+	// ClusterProperties
+	if source.ClusterProperties != nil {
+		var clusterProperty AKSDeploymentProperties_STATUS
+		err := clusterProperty.AssignProperties_From_AKSDeploymentProperties_STATUS(source.ClusterProperties)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_From_AKSDeploymentProperties_STATUS() to populate field ClusterProperties")
+		}
+		deployment.ClusterProperties = &clusterProperty
+	} else {
+		deployment.ClusterProperties = nil
+	}
+
+	// Configurations
+	if source.Configurations != nil {
+		configurationList := make([]WebApplicationConfiguration_STATUS, len(source.Configurations))
+		for configurationIndex, configurationItem := range source.Configurations {
+			var configuration WebApplicationConfiguration_STATUS
+			err := configuration.AssignProperties_From_WebApplicationConfiguration_STATUS(&configurationItem)
+			if err != nil {
+				return eris.Wrap(err, "calling AssignProperties_From_WebApplicationConfiguration_STATUS() to populate field Configurations")
+			}
+			configurationList[configurationIndex] = configuration
+		}
+		deployment.Configurations = configurationList
+	} else {
+		deployment.Configurations = nil
+	}
+
+	// ContainerImageProperties
+	if source.ContainerImageProperties != nil {
+		var containerImageProperty ContainerImageProperties_STATUS
+		err := containerImageProperty.AssignProperties_From_ContainerImageProperties_STATUS(source.ContainerImageProperties)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_From_ContainerImageProperties_STATUS() to populate field ContainerImageProperties")
+		}
+		deployment.ContainerImageProperties = &containerImageProperty
+	} else {
+		deployment.ContainerImageProperties = nil
+	}
+
+	// DeploymentHistory
+	if source.DeploymentHistory != nil {
+		deploymentHistoryList := make([]DeployedResourcesProperties_STATUS, len(source.DeploymentHistory))
+		for deploymentHistoryIndex, deploymentHistoryItem := range source.DeploymentHistory {
+			var deploymentHistory DeployedResourcesProperties_STATUS
+			err := deploymentHistory.AssignProperties_From_DeployedResourcesProperties_STATUS(&deploymentHistoryItem)
+			if err != nil {
+				return eris.Wrap(err, "calling AssignProperties_From_DeployedResourcesProperties_STATUS() to populate field DeploymentHistory")
+			}
+			deploymentHistoryList[deploymentHistoryIndex] = deploymentHistory
+		}
+		deployment.DeploymentHistory = deploymentHistoryList
+	} else {
+		deployment.DeploymentHistory = nil
+	}
+
+	// DeploymentNamePrefix
+	deployment.DeploymentNamePrefix = genruntime.ClonePointerToString(source.DeploymentNamePrefix)
+
+	// DeploymentSpec
+	if source.DeploymentSpec != nil {
+		var deploymentSpec AKSDeploymentSpecification_STATUS
+		err := deploymentSpec.AssignProperties_From_AKSDeploymentSpecification_STATUS(source.DeploymentSpec)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_From_AKSDeploymentSpecification_STATUS() to populate field DeploymentSpec")
+		}
+		deployment.DeploymentSpec = &deploymentSpec
+	} else {
+		deployment.DeploymentSpec = nil
+	}
+
+	// Directories
+	if source.Directories != nil {
+		directoryList := make([]WebApplicationDirectory_STATUS, len(source.Directories))
+		for directoryIndex, directoryItem := range source.Directories {
+			var directory WebApplicationDirectory_STATUS
+			err := directory.AssignProperties_From_WebApplicationDirectory_STATUS(&directoryItem)
+			if err != nil {
+				return eris.Wrap(err, "calling AssignProperties_From_WebApplicationDirectory_STATUS() to populate field Directories")
+			}
+			directoryList[directoryIndex] = directory
+		}
+		deployment.Directories = directoryList
+	} else {
+		deployment.Directories = nil
+	}
+
+	// Limits
+	if source.Limits != nil {
+		var limit ResourceRequirements_STATUS
+		err := limit.AssignProperties_From_ResourceRequirements_STATUS(source.Limits)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_From_ResourceRequirements_STATUS() to populate field Limits")
+		}
+		deployment.Limits = &limit
+	} else {
+		deployment.Limits = nil
+	}
+
+	// MonitoringProperties
+	if source.MonitoringProperties != nil {
+		var monitoringProperty AppInsightMonitoringProperties_STATUS
+		err := monitoringProperty.AssignProperties_From_AppInsightMonitoringProperties_STATUS(source.MonitoringProperties)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_From_AppInsightMonitoringProperties_STATUS() to populate field MonitoringProperties")
+		}
+		deployment.MonitoringProperties = &monitoringProperty
+	} else {
+		deployment.MonitoringProperties = nil
+	}
+
+	// Requests
+	if source.Requests != nil {
+		var request ResourceRequirements_STATUS
+		err := request.AssignProperties_From_ResourceRequirements_STATUS(source.Requests)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_From_ResourceRequirements_STATUS() to populate field Requests")
+		}
+		deployment.Requests = &request
+	} else {
+		deployment.Requests = nil
+	}
+
+	// TargetPlatformIdentity
+	deployment.TargetPlatformIdentity = genruntime.ClonePointerToString(source.TargetPlatformIdentity)
+
+	// No error
+	return nil
+}
+
+// AssignProperties_To_ApacheTomcatAKSWorkloadDeployment_STATUS populates the provided destination ApacheTomcatAKSWorkloadDeployment_STATUS from our ApacheTomcatAKSWorkloadDeployment_STATUS
+func (deployment *ApacheTomcatAKSWorkloadDeployment_STATUS) AssignProperties_To_ApacheTomcatAKSWorkloadDeployment_STATUS(destination *storage.ApacheTomcatAKSWorkloadDeployment_STATUS) error {
+	// Create a new property bag
+	propertyBag := genruntime.NewPropertyBag()
+
+	// AutomationArtifactProperties
+	if deployment.AutomationArtifactProperties != nil {
+		var automationArtifactProperty storage.AutomationArtifact_STATUS
+		err := deployment.AutomationArtifactProperties.AssignProperties_To_AutomationArtifact_STATUS(&automationArtifactProperty)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_To_AutomationArtifact_STATUS() to populate field AutomationArtifactProperties")
+		}
+		destination.AutomationArtifactProperties = &automationArtifactProperty
+	} else {
+		destination.AutomationArtifactProperties = nil
+	}
+
+	// Bindings
+	if deployment.Bindings != nil {
+		bindingList := make([]storage.Binding_STATUS, len(deployment.Bindings))
+		for bindingIndex, bindingItem := range deployment.Bindings {
+			var binding storage.Binding_STATUS
+			err := bindingItem.AssignProperties_To_Binding_STATUS(&binding)
+			if err != nil {
+				return eris.Wrap(err, "calling AssignProperties_To_Binding_STATUS() to populate field Bindings")
+			}
+			bindingList[bindingIndex] = binding
+		}
+		destination.Bindings = bindingList
+	} else {
+		destination.Bindings = nil
+	}
+
+	// BuildContainerImages
+	if deployment.BuildContainerImages != nil {
+		buildContainerImageList := make([]storage.ContainerImageProperties_STATUS, len(deployment.BuildContainerImages))
+		for buildContainerImageIndex, buildContainerImageItem := range deployment.BuildContainerImages {
+			var buildContainerImage storage.ContainerImageProperties_STATUS
+			err := buildContainerImageItem.AssignProperties_To_ContainerImageProperties_STATUS(&buildContainerImage)
+			if err != nil {
+				return eris.Wrap(err, "calling AssignProperties_To_ContainerImageProperties_STATUS() to populate field BuildContainerImages")
+			}
+			buildContainerImageList[buildContainerImageIndex] = buildContainerImage
+		}
+		destination.BuildContainerImages = buildContainerImageList
+	} else {
+		destination.BuildContainerImages = nil
+	}
+
+	// ClusterProperties
+	if deployment.ClusterProperties != nil {
+		var clusterProperty storage.AKSDeploymentProperties_STATUS
+		err := deployment.ClusterProperties.AssignProperties_To_AKSDeploymentProperties_STATUS(&clusterProperty)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_To_AKSDeploymentProperties_STATUS() to populate field ClusterProperties")
+		}
+		destination.ClusterProperties = &clusterProperty
+	} else {
+		destination.ClusterProperties = nil
+	}
+
+	// Configurations
+	if deployment.Configurations != nil {
+		configurationList := make([]storage.WebApplicationConfiguration_STATUS, len(deployment.Configurations))
+		for configurationIndex, configurationItem := range deployment.Configurations {
+			var configuration storage.WebApplicationConfiguration_STATUS
+			err := configurationItem.AssignProperties_To_WebApplicationConfiguration_STATUS(&configuration)
+			if err != nil {
+				return eris.Wrap(err, "calling AssignProperties_To_WebApplicationConfiguration_STATUS() to populate field Configurations")
+			}
+			configurationList[configurationIndex] = configuration
+		}
+		destination.Configurations = configurationList
+	} else {
+		destination.Configurations = nil
+	}
+
+	// ContainerImageProperties
+	if deployment.ContainerImageProperties != nil {
+		var containerImageProperty storage.ContainerImageProperties_STATUS
+		err := deployment.ContainerImageProperties.AssignProperties_To_ContainerImageProperties_STATUS(&containerImageProperty)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_To_ContainerImageProperties_STATUS() to populate field ContainerImageProperties")
+		}
+		destination.ContainerImageProperties = &containerImageProperty
+	} else {
+		destination.ContainerImageProperties = nil
+	}
+
+	// DeploymentHistory
+	if deployment.DeploymentHistory != nil {
+		deploymentHistoryList := make([]storage.DeployedResourcesProperties_STATUS, len(deployment.DeploymentHistory))
+		for deploymentHistoryIndex, deploymentHistoryItem := range deployment.DeploymentHistory {
+			var deploymentHistory storage.DeployedResourcesProperties_STATUS
+			err := deploymentHistoryItem.AssignProperties_To_DeployedResourcesProperties_STATUS(&deploymentHistory)
+			if err != nil {
+				return eris.Wrap(err, "calling AssignProperties_To_DeployedResourcesProperties_STATUS() to populate field DeploymentHistory")
+			}
+			deploymentHistoryList[deploymentHistoryIndex] = deploymentHistory
+		}
+		destination.DeploymentHistory = deploymentHistoryList
+	} else {
+		destination.DeploymentHistory = nil
+	}
+
+	// DeploymentNamePrefix
+	destination.DeploymentNamePrefix = genruntime.ClonePointerToString(deployment.DeploymentNamePrefix)
+
+	// DeploymentSpec
+	if deployment.DeploymentSpec != nil {
+		var deploymentSpec storage.AKSDeploymentSpecification_STATUS
+		err := deployment.DeploymentSpec.AssignProperties_To_AKSDeploymentSpecification_STATUS(&deploymentSpec)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_To_AKSDeploymentSpecification_STATUS() to populate field DeploymentSpec")
+		}
+		destination.DeploymentSpec = &deploymentSpec
+	} else {
+		destination.DeploymentSpec = nil
+	}
+
+	// Directories
+	if deployment.Directories != nil {
+		directoryList := make([]storage.WebApplicationDirectory_STATUS, len(deployment.Directories))
+		for directoryIndex, directoryItem := range deployment.Directories {
+			var directory storage.WebApplicationDirectory_STATUS
+			err := directoryItem.AssignProperties_To_WebApplicationDirectory_STATUS(&directory)
+			if err != nil {
+				return eris.Wrap(err, "calling AssignProperties_To_WebApplicationDirectory_STATUS() to populate field Directories")
+			}
+			directoryList[directoryIndex] = directory
+		}
+		destination.Directories = directoryList
+	} else {
+		destination.Directories = nil
+	}
+
+	// Limits
+	if deployment.Limits != nil {
+		var limit storage.ResourceRequirements_STATUS
+		err := deployment.Limits.AssignProperties_To_ResourceRequirements_STATUS(&limit)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_To_ResourceRequirements_STATUS() to populate field Limits")
+		}
+		destination.Limits = &limit
+	} else {
+		destination.Limits = nil
+	}
+
+	// MonitoringProperties
+	if deployment.MonitoringProperties != nil {
+		var monitoringProperty storage.AppInsightMonitoringProperties_STATUS
+		err := deployment.MonitoringProperties.AssignProperties_To_AppInsightMonitoringProperties_STATUS(&monitoringProperty)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_To_AppInsightMonitoringProperties_STATUS() to populate field MonitoringProperties")
+		}
+		destination.MonitoringProperties = &monitoringProperty
+	} else {
+		destination.MonitoringProperties = nil
+	}
+
+	// Requests
+	if deployment.Requests != nil {
+		var request storage.ResourceRequirements_STATUS
+		err := deployment.Requests.AssignProperties_To_ResourceRequirements_STATUS(&request)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_To_ResourceRequirements_STATUS() to populate field Requests")
+		}
+		destination.Requests = &request
+	} else {
+		destination.Requests = nil
+	}
+
+	// TargetPlatformIdentity
+	destination.TargetPlatformIdentity = genruntime.ClonePointerToString(deployment.TargetPlatformIdentity)
+
+	// Update the property bag
+	if len(propertyBag) > 0 {
+		destination.PropertyBag = propertyBag
+	} else {
+		destination.PropertyBag = nil
+	}
+
+	// No error
+	return nil
+}
+
+// +kubebuilder:validation:Enum={"ApacheTomcatAKSWorkloadDeployment"}
+type ApacheTomcatAKSWorkloadDeploymentModelCustomProperties_InstanceType string
+
+const ApacheTomcatAKSWorkloadDeploymentModelCustomProperties_InstanceType_ApacheTomcatAKSWorkloadDeployment = ApacheTomcatAKSWorkloadDeploymentModelCustomProperties_InstanceType("ApacheTomcatAKSWorkloadDeployment")
+
+// Mapping from string to ApacheTomcatAKSWorkloadDeploymentModelCustomProperties_InstanceType
+var apacheTomcatAKSWorkloadDeploymentModelCustomProperties_InstanceType_Values = map[string]ApacheTomcatAKSWorkloadDeploymentModelCustomProperties_InstanceType{
+	"apachetomcataksworkloaddeployment": ApacheTomcatAKSWorkloadDeploymentModelCustomProperties_InstanceType_ApacheTomcatAKSWorkloadDeployment,
+}
+
+type ApacheTomcatAKSWorkloadDeploymentModelCustomProperties_InstanceType_STATUS string
+
+const ApacheTomcatAKSWorkloadDeploymentModelCustomProperties_InstanceType_STATUS_ApacheTomcatAKSWorkloadDeployment = ApacheTomcatAKSWorkloadDeploymentModelCustomProperties_InstanceType_STATUS("ApacheTomcatAKSWorkloadDeployment")
+
+// Mapping from string to ApacheTomcatAKSWorkloadDeploymentModelCustomProperties_InstanceType_STATUS
+var apacheTomcatAKSWorkloadDeploymentModelCustomProperties_InstanceType_STATUS_Values = map[string]ApacheTomcatAKSWorkloadDeploymentModelCustomProperties_InstanceType_STATUS{
+	"apachetomcataksworkloaddeployment": ApacheTomcatAKSWorkloadDeploymentModelCustomProperties_InstanceType_STATUS_ApacheTomcatAKSWorkloadDeployment,
+}
+
+// IIS AKS workload deployment.
+type IISAKSWorkloadDeployment struct {
+	// AuthenticationProperties: Class for GMSA authentication details to configure Active Directory connectivity.
+	AuthenticationProperties *GmsaAuthenticationProperties `json:"authenticationProperties,omitempty"`
+
+	// AutomationArtifactProperties: Class for automation artifact.
+	AutomationArtifactProperties *AutomationArtifact `json:"automationArtifactProperties,omitempty"`
+
+	// Bindings: Gets or sets the bindings for the application.
+	Bindings []Binding `json:"bindings,omitempty"`
+
+	// BuildContainerImages: Gets or sets the build container images.
+	BuildContainerImages []ContainerImageProperties `json:"buildContainerImages,omitempty"`
+
+	// ClusterProperties: Class for AKSDeployment Properties.
+	ClusterProperties *AKSDeploymentProperties `json:"clusterProperties,omitempty"`
+
+	// Configurations: Gets or sets application configuration.
+	Configurations []WebApplicationConfiguration `json:"configurations,omitempty"`
+
+	// ContainerImageProperties: Class for container image properties.
+	ContainerImageProperties *ContainerImageProperties `json:"containerImageProperties,omitempty"`
+
+	// DeploymentNamePrefix: Gets or sets the deployment name prefix.
+	DeploymentNamePrefix *string `json:"deploymentNamePrefix,omitempty"`
+
+	// DeploymentSpec: AKS Deployment Specification.
+	DeploymentSpec *AKSDeploymentSpecification `json:"deploymentSpec,omitempty"`
+
+	// Directories: Gets or sets application directories.
+	Directories []WebApplicationDirectory `json:"directories,omitempty"`
+
+	// Limits: Resource Requirements.
+	Limits *ResourceRequirements `json:"limits,omitempty"`
+
+	// MonitoringProperties: Class for app insight monitoring properties.
+	MonitoringProperties *AppInsightMonitoringProperties `json:"monitoringProperties,omitempty"`
+
+	// Requests: Resource Requirements.
+	Requests *ResourceRequirements `json:"requests,omitempty"`
+
+	// TargetPlatformIdentity: Gets or sets the target platform managed identity.
+	TargetPlatformIdentity *string `json:"targetPlatformIdentity,omitempty"`
+}
+
+var _ genruntime.ARMTransformer = &IISAKSWorkloadDeployment{}
+
+// ConvertToARM converts from a Kubernetes CRD object to an ARM object
+func (deployment *IISAKSWorkloadDeployment) ConvertToARM(resolved genruntime.ConvertToARMResolvedDetails) (interface{}, error) {
+	if deployment == nil {
+		return nil, nil
+	}
+	result := &arm.IISAKSWorkloadDeployment{}
+
+	// Set property "AuthenticationProperties":
+	if deployment.AuthenticationProperties != nil {
+		authenticationProperties_ARM, err := deployment.AuthenticationProperties.ConvertToARM(resolved)
+		if err != nil {
+			return nil, err
+		}
+		authenticationProperties := *authenticationProperties_ARM.(*arm.GmsaAuthenticationProperties)
+		result.AuthenticationProperties = &authenticationProperties
+	}
+
+	// Set property "AutomationArtifactProperties":
+	if deployment.AutomationArtifactProperties != nil {
+		automationArtifactProperties_ARM, err := deployment.AutomationArtifactProperties.ConvertToARM(resolved)
+		if err != nil {
+			return nil, err
+		}
+		automationArtifactProperties := *automationArtifactProperties_ARM.(*arm.AutomationArtifact)
+		result.AutomationArtifactProperties = &automationArtifactProperties
+	}
+
+	// Set property "Bindings":
+	for _, item := range deployment.Bindings {
+		item_ARM, err := item.ConvertToARM(resolved)
+		if err != nil {
+			return nil, err
+		}
+		result.Bindings = append(result.Bindings, *item_ARM.(*arm.Binding))
+	}
+
+	// Set property "BuildContainerImages":
+	for _, item := range deployment.BuildContainerImages {
+		item_ARM, err := item.ConvertToARM(resolved)
+		if err != nil {
+			return nil, err
+		}
+		result.BuildContainerImages = append(result.BuildContainerImages, *item_ARM.(*arm.ContainerImageProperties))
+	}
+
+	// Set property "ClusterProperties":
+	if deployment.ClusterProperties != nil {
+		clusterProperties_ARM, err := deployment.ClusterProperties.ConvertToARM(resolved)
+		if err != nil {
+			return nil, err
+		}
+		clusterProperties := *clusterProperties_ARM.(*arm.AKSDeploymentProperties)
+		result.ClusterProperties = &clusterProperties
+	}
+
+	// Set property "Configurations":
+	for _, item := range deployment.Configurations {
+		item_ARM, err := item.ConvertToARM(resolved)
+		if err != nil {
+			return nil, err
+		}
+		result.Configurations = append(result.Configurations, *item_ARM.(*arm.WebApplicationConfiguration))
+	}
+
+	// Set property "ContainerImageProperties":
+	if deployment.ContainerImageProperties != nil {
+		containerImageProperties_ARM, err := deployment.ContainerImageProperties.ConvertToARM(resolved)
+		if err != nil {
+			return nil, err
+		}
+		containerImageProperties := *containerImageProperties_ARM.(*arm.ContainerImageProperties)
+		result.ContainerImageProperties = &containerImageProperties
+	}
+
+	// Set property "DeploymentNamePrefix":
+	if deployment.DeploymentNamePrefix != nil {
+		deploymentNamePrefix := *deployment.DeploymentNamePrefix
+		result.DeploymentNamePrefix = &deploymentNamePrefix
+	}
+
+	// Set property "DeploymentSpec":
+	if deployment.DeploymentSpec != nil {
+		deploymentSpec_ARM, err := deployment.DeploymentSpec.ConvertToARM(resolved)
+		if err != nil {
+			return nil, err
+		}
+		deploymentSpec := *deploymentSpec_ARM.(*arm.AKSDeploymentSpecification)
+		result.DeploymentSpec = &deploymentSpec
+	}
+
+	// Set property "Directories":
+	for _, item := range deployment.Directories {
+		item_ARM, err := item.ConvertToARM(resolved)
+		if err != nil {
+			return nil, err
+		}
+		result.Directories = append(result.Directories, *item_ARM.(*arm.WebApplicationDirectory))
+	}
+
+	// Set property "Limits":
+	if deployment.Limits != nil {
+		limits_ARM, err := deployment.Limits.ConvertToARM(resolved)
+		if err != nil {
+			return nil, err
+		}
+		limits := *limits_ARM.(*arm.ResourceRequirements)
+		result.Limits = &limits
+	}
+
+	// Set property "MonitoringProperties":
+	if deployment.MonitoringProperties != nil {
+		monitoringProperties_ARM, err := deployment.MonitoringProperties.ConvertToARM(resolved)
+		if err != nil {
+			return nil, err
+		}
+		monitoringProperties := *monitoringProperties_ARM.(*arm.AppInsightMonitoringProperties)
+		result.MonitoringProperties = &monitoringProperties
+	}
+
+	// Set property "Requests":
+	if deployment.Requests != nil {
+		requests_ARM, err := deployment.Requests.ConvertToARM(resolved)
+		if err != nil {
+			return nil, err
+		}
+		requests := *requests_ARM.(*arm.ResourceRequirements)
+		result.Requests = &requests
+	}
+
+	// Set property "TargetPlatformIdentity":
+	if deployment.TargetPlatformIdentity != nil {
+		targetPlatformIdentity := *deployment.TargetPlatformIdentity
+		result.TargetPlatformIdentity = &targetPlatformIdentity
+	}
+	return result, nil
+}
+
+// NewEmptyARMValue returns an empty ARM value suitable for deserializing into
+func (deployment *IISAKSWorkloadDeployment) NewEmptyARMValue() genruntime.ARMResourceStatus {
+	return &arm.IISAKSWorkloadDeployment{}
+}
+
+// PopulateFromARM populates a Kubernetes CRD object from an Azure ARM object
+func (deployment *IISAKSWorkloadDeployment) PopulateFromARM(owner genruntime.ArbitraryOwnerReference, armInput interface{}) error {
+	typedInput, ok := armInput.(arm.IISAKSWorkloadDeployment)
+	if !ok {
+		return fmt.Errorf("unexpected type supplied for PopulateFromARM() function. Expected arm.IISAKSWorkloadDeployment, got %T", armInput)
+	}
+
+	// Set property "AuthenticationProperties":
+	if typedInput.AuthenticationProperties != nil {
+		var authenticationProperties1 GmsaAuthenticationProperties
+		err := authenticationProperties1.PopulateFromARM(owner, *typedInput.AuthenticationProperties)
+		if err != nil {
+			return err
+		}
+		authenticationProperties := authenticationProperties1
+		deployment.AuthenticationProperties = &authenticationProperties
+	}
+
+	// Set property "AutomationArtifactProperties":
+	if typedInput.AutomationArtifactProperties != nil {
+		var automationArtifactProperties1 AutomationArtifact
+		err := automationArtifactProperties1.PopulateFromARM(owner, *typedInput.AutomationArtifactProperties)
+		if err != nil {
+			return err
+		}
+		automationArtifactProperties := automationArtifactProperties1
+		deployment.AutomationArtifactProperties = &automationArtifactProperties
+	}
+
+	// Set property "Bindings":
+	for _, item := range typedInput.Bindings {
+		var item1 Binding
+		err := item1.PopulateFromARM(owner, item)
+		if err != nil {
+			return err
+		}
+		deployment.Bindings = append(deployment.Bindings, item1)
+	}
+
+	// Set property "BuildContainerImages":
+	for _, item := range typedInput.BuildContainerImages {
+		var item1 ContainerImageProperties
+		err := item1.PopulateFromARM(owner, item)
+		if err != nil {
+			return err
+		}
+		deployment.BuildContainerImages = append(deployment.BuildContainerImages, item1)
+	}
+
+	// Set property "ClusterProperties":
+	if typedInput.ClusterProperties != nil {
+		var clusterProperties1 AKSDeploymentProperties
+		err := clusterProperties1.PopulateFromARM(owner, *typedInput.ClusterProperties)
+		if err != nil {
+			return err
+		}
+		clusterProperties := clusterProperties1
+		deployment.ClusterProperties = &clusterProperties
+	}
+
+	// Set property "Configurations":
+	for _, item := range typedInput.Configurations {
+		var item1 WebApplicationConfiguration
+		err := item1.PopulateFromARM(owner, item)
+		if err != nil {
+			return err
+		}
+		deployment.Configurations = append(deployment.Configurations, item1)
+	}
+
+	// Set property "ContainerImageProperties":
+	if typedInput.ContainerImageProperties != nil {
+		var containerImageProperties1 ContainerImageProperties
+		err := containerImageProperties1.PopulateFromARM(owner, *typedInput.ContainerImageProperties)
+		if err != nil {
+			return err
+		}
+		containerImageProperties := containerImageProperties1
+		deployment.ContainerImageProperties = &containerImageProperties
+	}
+
+	// Set property "DeploymentNamePrefix":
+	if typedInput.DeploymentNamePrefix != nil {
+		deploymentNamePrefix := *typedInput.DeploymentNamePrefix
+		deployment.DeploymentNamePrefix = &deploymentNamePrefix
+	}
+
+	// Set property "DeploymentSpec":
+	if typedInput.DeploymentSpec != nil {
+		var deploymentSpec1 AKSDeploymentSpecification
+		err := deploymentSpec1.PopulateFromARM(owner, *typedInput.DeploymentSpec)
+		if err != nil {
+			return err
+		}
+		deploymentSpec := deploymentSpec1
+		deployment.DeploymentSpec = &deploymentSpec
+	}
+
+	// Set property "Directories":
+	for _, item := range typedInput.Directories {
+		var item1 WebApplicationDirectory
+		err := item1.PopulateFromARM(owner, item)
+		if err != nil {
+			return err
+		}
+		deployment.Directories = append(deployment.Directories, item1)
+	}
+
+	// Set property "Limits":
+	if typedInput.Limits != nil {
+		var limits1 ResourceRequirements
+		err := limits1.PopulateFromARM(owner, *typedInput.Limits)
+		if err != nil {
+			return err
+		}
+		limits := limits1
+		deployment.Limits = &limits
+	}
+
+	// Set property "MonitoringProperties":
+	if typedInput.MonitoringProperties != nil {
+		var monitoringProperties1 AppInsightMonitoringProperties
+		err := monitoringProperties1.PopulateFromARM(owner, *typedInput.MonitoringProperties)
+		if err != nil {
+			return err
+		}
+		monitoringProperties := monitoringProperties1
+		deployment.MonitoringProperties = &monitoringProperties
+	}
+
+	// Set property "Requests":
+	if typedInput.Requests != nil {
+		var requests1 ResourceRequirements
+		err := requests1.PopulateFromARM(owner, *typedInput.Requests)
+		if err != nil {
+			return err
+		}
+		requests := requests1
+		deployment.Requests = &requests
+	}
+
+	// Set property "TargetPlatformIdentity":
+	if typedInput.TargetPlatformIdentity != nil {
+		targetPlatformIdentity := *typedInput.TargetPlatformIdentity
+		deployment.TargetPlatformIdentity = &targetPlatformIdentity
+	}
+
+	// No error
+	return nil
+}
+
+// AssignProperties_From_IISAKSWorkloadDeployment populates our IISAKSWorkloadDeployment from the provided source IISAKSWorkloadDeployment
+func (deployment *IISAKSWorkloadDeployment) AssignProperties_From_IISAKSWorkloadDeployment(source *storage.IISAKSWorkloadDeployment) error {
+
+	// AuthenticationProperties
+	if source.AuthenticationProperties != nil {
+		var authenticationProperty GmsaAuthenticationProperties
+		err := authenticationProperty.AssignProperties_From_GmsaAuthenticationProperties(source.AuthenticationProperties)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_From_GmsaAuthenticationProperties() to populate field AuthenticationProperties")
+		}
+		deployment.AuthenticationProperties = &authenticationProperty
+	} else {
+		deployment.AuthenticationProperties = nil
+	}
+
+	// AutomationArtifactProperties
+	if source.AutomationArtifactProperties != nil {
+		var automationArtifactProperty AutomationArtifact
+		err := automationArtifactProperty.AssignProperties_From_AutomationArtifact(source.AutomationArtifactProperties)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_From_AutomationArtifact() to populate field AutomationArtifactProperties")
+		}
+		deployment.AutomationArtifactProperties = &automationArtifactProperty
+	} else {
+		deployment.AutomationArtifactProperties = nil
+	}
+
+	// Bindings
+	if source.Bindings != nil {
+		bindingList := make([]Binding, len(source.Bindings))
+		for bindingIndex, bindingItem := range source.Bindings {
+			var binding Binding
+			err := binding.AssignProperties_From_Binding(&bindingItem)
+			if err != nil {
+				return eris.Wrap(err, "calling AssignProperties_From_Binding() to populate field Bindings")
+			}
+			bindingList[bindingIndex] = binding
+		}
+		deployment.Bindings = bindingList
+	} else {
+		deployment.Bindings = nil
+	}
+
+	// BuildContainerImages
+	if source.BuildContainerImages != nil {
+		buildContainerImageList := make([]ContainerImageProperties, len(source.BuildContainerImages))
+		for buildContainerImageIndex, buildContainerImageItem := range source.BuildContainerImages {
+			var buildContainerImage ContainerImageProperties
+			err := buildContainerImage.AssignProperties_From_ContainerImageProperties(&buildContainerImageItem)
+			if err != nil {
+				return eris.Wrap(err, "calling AssignProperties_From_ContainerImageProperties() to populate field BuildContainerImages")
+			}
+			buildContainerImageList[buildContainerImageIndex] = buildContainerImage
+		}
+		deployment.BuildContainerImages = buildContainerImageList
+	} else {
+		deployment.BuildContainerImages = nil
+	}
+
+	// ClusterProperties
+	if source.ClusterProperties != nil {
+		var clusterProperty AKSDeploymentProperties
+		err := clusterProperty.AssignProperties_From_AKSDeploymentProperties(source.ClusterProperties)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_From_AKSDeploymentProperties() to populate field ClusterProperties")
+		}
+		deployment.ClusterProperties = &clusterProperty
+	} else {
+		deployment.ClusterProperties = nil
+	}
+
+	// Configurations
+	if source.Configurations != nil {
+		configurationList := make([]WebApplicationConfiguration, len(source.Configurations))
+		for configurationIndex, configurationItem := range source.Configurations {
+			var configuration WebApplicationConfiguration
+			err := configuration.AssignProperties_From_WebApplicationConfiguration(&configurationItem)
+			if err != nil {
+				return eris.Wrap(err, "calling AssignProperties_From_WebApplicationConfiguration() to populate field Configurations")
+			}
+			configurationList[configurationIndex] = configuration
+		}
+		deployment.Configurations = configurationList
+	} else {
+		deployment.Configurations = nil
+	}
+
+	// ContainerImageProperties
+	if source.ContainerImageProperties != nil {
+		var containerImageProperty ContainerImageProperties
+		err := containerImageProperty.AssignProperties_From_ContainerImageProperties(source.ContainerImageProperties)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_From_ContainerImageProperties() to populate field ContainerImageProperties")
+		}
+		deployment.ContainerImageProperties = &containerImageProperty
+	} else {
+		deployment.ContainerImageProperties = nil
+	}
+
+	// DeploymentNamePrefix
+	deployment.DeploymentNamePrefix = genruntime.ClonePointerToString(source.DeploymentNamePrefix)
+
+	// DeploymentSpec
+	if source.DeploymentSpec != nil {
+		var deploymentSpec AKSDeploymentSpecification
+		err := deploymentSpec.AssignProperties_From_AKSDeploymentSpecification(source.DeploymentSpec)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_From_AKSDeploymentSpecification() to populate field DeploymentSpec")
+		}
+		deployment.DeploymentSpec = &deploymentSpec
+	} else {
+		deployment.DeploymentSpec = nil
+	}
+
+	// Directories
+	if source.Directories != nil {
+		directoryList := make([]WebApplicationDirectory, len(source.Directories))
+		for directoryIndex, directoryItem := range source.Directories {
+			var directory WebApplicationDirectory
+			err := directory.AssignProperties_From_WebApplicationDirectory(&directoryItem)
+			if err != nil {
+				return eris.Wrap(err, "calling AssignProperties_From_WebApplicationDirectory() to populate field Directories")
+			}
+			directoryList[directoryIndex] = directory
+		}
+		deployment.Directories = directoryList
+	} else {
+		deployment.Directories = nil
+	}
+
+	// Limits
+	if source.Limits != nil {
+		var limit ResourceRequirements
+		err := limit.AssignProperties_From_ResourceRequirements(source.Limits)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_From_ResourceRequirements() to populate field Limits")
+		}
+		deployment.Limits = &limit
+	} else {
+		deployment.Limits = nil
+	}
+
+	// MonitoringProperties
+	if source.MonitoringProperties != nil {
+		var monitoringProperty AppInsightMonitoringProperties
+		err := monitoringProperty.AssignProperties_From_AppInsightMonitoringProperties(source.MonitoringProperties)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_From_AppInsightMonitoringProperties() to populate field MonitoringProperties")
+		}
+		deployment.MonitoringProperties = &monitoringProperty
+	} else {
+		deployment.MonitoringProperties = nil
+	}
+
+	// Requests
+	if source.Requests != nil {
+		var request ResourceRequirements
+		err := request.AssignProperties_From_ResourceRequirements(source.Requests)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_From_ResourceRequirements() to populate field Requests")
+		}
+		deployment.Requests = &request
+	} else {
+		deployment.Requests = nil
+	}
+
+	// TargetPlatformIdentity
+	deployment.TargetPlatformIdentity = genruntime.ClonePointerToString(source.TargetPlatformIdentity)
+
+	// No error
+	return nil
+}
+
+// AssignProperties_To_IISAKSWorkloadDeployment populates the provided destination IISAKSWorkloadDeployment from our IISAKSWorkloadDeployment
+func (deployment *IISAKSWorkloadDeployment) AssignProperties_To_IISAKSWorkloadDeployment(destination *storage.IISAKSWorkloadDeployment) error {
+	// Create a new property bag
+	propertyBag := genruntime.NewPropertyBag()
+
+	// AuthenticationProperties
+	if deployment.AuthenticationProperties != nil {
+		var authenticationProperty storage.GmsaAuthenticationProperties
+		err := deployment.AuthenticationProperties.AssignProperties_To_GmsaAuthenticationProperties(&authenticationProperty)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_To_GmsaAuthenticationProperties() to populate field AuthenticationProperties")
+		}
+		destination.AuthenticationProperties = &authenticationProperty
+	} else {
+		destination.AuthenticationProperties = nil
+	}
+
+	// AutomationArtifactProperties
+	if deployment.AutomationArtifactProperties != nil {
+		var automationArtifactProperty storage.AutomationArtifact
+		err := deployment.AutomationArtifactProperties.AssignProperties_To_AutomationArtifact(&automationArtifactProperty)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_To_AutomationArtifact() to populate field AutomationArtifactProperties")
+		}
+		destination.AutomationArtifactProperties = &automationArtifactProperty
+	} else {
+		destination.AutomationArtifactProperties = nil
+	}
+
+	// Bindings
+	if deployment.Bindings != nil {
+		bindingList := make([]storage.Binding, len(deployment.Bindings))
+		for bindingIndex, bindingItem := range deployment.Bindings {
+			var binding storage.Binding
+			err := bindingItem.AssignProperties_To_Binding(&binding)
+			if err != nil {
+				return eris.Wrap(err, "calling AssignProperties_To_Binding() to populate field Bindings")
+			}
+			bindingList[bindingIndex] = binding
+		}
+		destination.Bindings = bindingList
+	} else {
+		destination.Bindings = nil
+	}
+
+	// BuildContainerImages
+	if deployment.BuildContainerImages != nil {
+		buildContainerImageList := make([]storage.ContainerImageProperties, len(deployment.BuildContainerImages))
+		for buildContainerImageIndex, buildContainerImageItem := range deployment.BuildContainerImages {
+			var buildContainerImage storage.ContainerImageProperties
+			err := buildContainerImageItem.AssignProperties_To_ContainerImageProperties(&buildContainerImage)
+			if err != nil {
+				return eris.Wrap(err, "calling AssignProperties_To_ContainerImageProperties() to populate field BuildContainerImages")
+			}
+			buildContainerImageList[buildContainerImageIndex] = buildContainerImage
+		}
+		destination.BuildContainerImages = buildContainerImageList
+	} else {
+		destination.BuildContainerImages = nil
+	}
+
+	// ClusterProperties
+	if deployment.ClusterProperties != nil {
+		var clusterProperty storage.AKSDeploymentProperties
+		err := deployment.ClusterProperties.AssignProperties_To_AKSDeploymentProperties(&clusterProperty)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_To_AKSDeploymentProperties() to populate field ClusterProperties")
+		}
+		destination.ClusterProperties = &clusterProperty
+	} else {
+		destination.ClusterProperties = nil
+	}
+
+	// Configurations
+	if deployment.Configurations != nil {
+		configurationList := make([]storage.WebApplicationConfiguration, len(deployment.Configurations))
+		for configurationIndex, configurationItem := range deployment.Configurations {
+			var configuration storage.WebApplicationConfiguration
+			err := configurationItem.AssignProperties_To_WebApplicationConfiguration(&configuration)
+			if err != nil {
+				return eris.Wrap(err, "calling AssignProperties_To_WebApplicationConfiguration() to populate field Configurations")
+			}
+			configurationList[configurationIndex] = configuration
+		}
+		destination.Configurations = configurationList
+	} else {
+		destination.Configurations = nil
+	}
+
+	// ContainerImageProperties
+	if deployment.ContainerImageProperties != nil {
+		var containerImageProperty storage.ContainerImageProperties
+		err := deployment.ContainerImageProperties.AssignProperties_To_ContainerImageProperties(&containerImageProperty)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_To_ContainerImageProperties() to populate field ContainerImageProperties")
+		}
+		destination.ContainerImageProperties = &containerImageProperty
+	} else {
+		destination.ContainerImageProperties = nil
+	}
+
+	// DeploymentNamePrefix
+	destination.DeploymentNamePrefix = genruntime.ClonePointerToString(deployment.DeploymentNamePrefix)
+
+	// DeploymentSpec
+	if deployment.DeploymentSpec != nil {
+		var deploymentSpec storage.AKSDeploymentSpecification
+		err := deployment.DeploymentSpec.AssignProperties_To_AKSDeploymentSpecification(&deploymentSpec)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_To_AKSDeploymentSpecification() to populate field DeploymentSpec")
+		}
+		destination.DeploymentSpec = &deploymentSpec
+	} else {
+		destination.DeploymentSpec = nil
+	}
+
+	// Directories
+	if deployment.Directories != nil {
+		directoryList := make([]storage.WebApplicationDirectory, len(deployment.Directories))
+		for directoryIndex, directoryItem := range deployment.Directories {
+			var directory storage.WebApplicationDirectory
+			err := directoryItem.AssignProperties_To_WebApplicationDirectory(&directory)
+			if err != nil {
+				return eris.Wrap(err, "calling AssignProperties_To_WebApplicationDirectory() to populate field Directories")
+			}
+			directoryList[directoryIndex] = directory
+		}
+		destination.Directories = directoryList
+	} else {
+		destination.Directories = nil
+	}
+
+	// Limits
+	if deployment.Limits != nil {
+		var limit storage.ResourceRequirements
+		err := deployment.Limits.AssignProperties_To_ResourceRequirements(&limit)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_To_ResourceRequirements() to populate field Limits")
+		}
+		destination.Limits = &limit
+	} else {
+		destination.Limits = nil
+	}
+
+	// MonitoringProperties
+	if deployment.MonitoringProperties != nil {
+		var monitoringProperty storage.AppInsightMonitoringProperties
+		err := deployment.MonitoringProperties.AssignProperties_To_AppInsightMonitoringProperties(&monitoringProperty)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_To_AppInsightMonitoringProperties() to populate field MonitoringProperties")
+		}
+		destination.MonitoringProperties = &monitoringProperty
+	} else {
+		destination.MonitoringProperties = nil
+	}
+
+	// Requests
+	if deployment.Requests != nil {
+		var request storage.ResourceRequirements
+		err := deployment.Requests.AssignProperties_To_ResourceRequirements(&request)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_To_ResourceRequirements() to populate field Requests")
+		}
+		destination.Requests = &request
+	} else {
+		destination.Requests = nil
+	}
+
+	// TargetPlatformIdentity
+	destination.TargetPlatformIdentity = genruntime.ClonePointerToString(deployment.TargetPlatformIdentity)
+
+	// Update the property bag
+	if len(propertyBag) > 0 {
+		destination.PropertyBag = propertyBag
+	} else {
+		destination.PropertyBag = nil
+	}
+
+	// No error
+	return nil
+}
+
+// Initialize_From_IISAKSWorkloadDeployment_STATUS populates our IISAKSWorkloadDeployment from the provided source IISAKSWorkloadDeployment_STATUS
+func (deployment *IISAKSWorkloadDeployment) Initialize_From_IISAKSWorkloadDeployment_STATUS(source *IISAKSWorkloadDeployment_STATUS) error {
+
+	// AuthenticationProperties
+	if source.AuthenticationProperties != nil {
+		var authenticationProperty GmsaAuthenticationProperties
+		err := authenticationProperty.Initialize_From_GmsaAuthenticationProperties_STATUS(source.AuthenticationProperties)
+		if err != nil {
+			return eris.Wrap(err, "calling Initialize_From_GmsaAuthenticationProperties_STATUS() to populate field AuthenticationProperties")
+		}
+		deployment.AuthenticationProperties = &authenticationProperty
+	} else {
+		deployment.AuthenticationProperties = nil
+	}
+
+	// AutomationArtifactProperties
+	if source.AutomationArtifactProperties != nil {
+		var automationArtifactProperty AutomationArtifact
+		err := automationArtifactProperty.Initialize_From_AutomationArtifact_STATUS(source.AutomationArtifactProperties)
+		if err != nil {
+			return eris.Wrap(err, "calling Initialize_From_AutomationArtifact_STATUS() to populate field AutomationArtifactProperties")
+		}
+		deployment.AutomationArtifactProperties = &automationArtifactProperty
+	} else {
+		deployment.AutomationArtifactProperties = nil
+	}
+
+	// Bindings
+	if source.Bindings != nil {
+		bindingList := make([]Binding, len(source.Bindings))
+		for bindingIndex, bindingItem := range source.Bindings {
+			var binding Binding
+			err := binding.Initialize_From_Binding_STATUS(&bindingItem)
+			if err != nil {
+				return eris.Wrap(err, "calling Initialize_From_Binding_STATUS() to populate field Bindings")
+			}
+			bindingList[bindingIndex] = binding
+		}
+		deployment.Bindings = bindingList
+	} else {
+		deployment.Bindings = nil
+	}
+
+	// BuildContainerImages
+	if source.BuildContainerImages != nil {
+		buildContainerImageList := make([]ContainerImageProperties, len(source.BuildContainerImages))
+		for buildContainerImageIndex, buildContainerImageItem := range source.BuildContainerImages {
+			var buildContainerImage ContainerImageProperties
+			err := buildContainerImage.Initialize_From_ContainerImageProperties_STATUS(&buildContainerImageItem)
+			if err != nil {
+				return eris.Wrap(err, "calling Initialize_From_ContainerImageProperties_STATUS() to populate field BuildContainerImages")
+			}
+			buildContainerImageList[buildContainerImageIndex] = buildContainerImage
+		}
+		deployment.BuildContainerImages = buildContainerImageList
+	} else {
+		deployment.BuildContainerImages = nil
+	}
+
+	// ClusterProperties
+	if source.ClusterProperties != nil {
+		var clusterProperty AKSDeploymentProperties
+		err := clusterProperty.Initialize_From_AKSDeploymentProperties_STATUS(source.ClusterProperties)
+		if err != nil {
+			return eris.Wrap(err, "calling Initialize_From_AKSDeploymentProperties_STATUS() to populate field ClusterProperties")
+		}
+		deployment.ClusterProperties = &clusterProperty
+	} else {
+		deployment.ClusterProperties = nil
+	}
+
+	// Configurations
+	if source.Configurations != nil {
+		configurationList := make([]WebApplicationConfiguration, len(source.Configurations))
+		for configurationIndex, configurationItem := range source.Configurations {
+			var configuration WebApplicationConfiguration
+			err := configuration.Initialize_From_WebApplicationConfiguration_STATUS(&configurationItem)
+			if err != nil {
+				return eris.Wrap(err, "calling Initialize_From_WebApplicationConfiguration_STATUS() to populate field Configurations")
+			}
+			configurationList[configurationIndex] = configuration
+		}
+		deployment.Configurations = configurationList
+	} else {
+		deployment.Configurations = nil
+	}
+
+	// ContainerImageProperties
+	if source.ContainerImageProperties != nil {
+		var containerImageProperty ContainerImageProperties
+		err := containerImageProperty.Initialize_From_ContainerImageProperties_STATUS(source.ContainerImageProperties)
+		if err != nil {
+			return eris.Wrap(err, "calling Initialize_From_ContainerImageProperties_STATUS() to populate field ContainerImageProperties")
+		}
+		deployment.ContainerImageProperties = &containerImageProperty
+	} else {
+		deployment.ContainerImageProperties = nil
+	}
+
+	// DeploymentNamePrefix
+	deployment.DeploymentNamePrefix = genruntime.ClonePointerToString(source.DeploymentNamePrefix)
+
+	// DeploymentSpec
+	if source.DeploymentSpec != nil {
+		var deploymentSpec AKSDeploymentSpecification
+		err := deploymentSpec.Initialize_From_AKSDeploymentSpecification_STATUS(source.DeploymentSpec)
+		if err != nil {
+			return eris.Wrap(err, "calling Initialize_From_AKSDeploymentSpecification_STATUS() to populate field DeploymentSpec")
+		}
+		deployment.DeploymentSpec = &deploymentSpec
+	} else {
+		deployment.DeploymentSpec = nil
+	}
+
+	// Directories
+	if source.Directories != nil {
+		directoryList := make([]WebApplicationDirectory, len(source.Directories))
+		for directoryIndex, directoryItem := range source.Directories {
+			var directory WebApplicationDirectory
+			err := directory.Initialize_From_WebApplicationDirectory_STATUS(&directoryItem)
+			if err != nil {
+				return eris.Wrap(err, "calling Initialize_From_WebApplicationDirectory_STATUS() to populate field Directories")
+			}
+			directoryList[directoryIndex] = directory
+		}
+		deployment.Directories = directoryList
+	} else {
+		deployment.Directories = nil
+	}
+
+	// Limits
+	if source.Limits != nil {
+		var limit ResourceRequirements
+		err := limit.Initialize_From_ResourceRequirements_STATUS(source.Limits)
+		if err != nil {
+			return eris.Wrap(err, "calling Initialize_From_ResourceRequirements_STATUS() to populate field Limits")
+		}
+		deployment.Limits = &limit
+	} else {
+		deployment.Limits = nil
+	}
+
+	// MonitoringProperties
+	if source.MonitoringProperties != nil {
+		var monitoringProperty AppInsightMonitoringProperties
+		err := monitoringProperty.Initialize_From_AppInsightMonitoringProperties_STATUS(source.MonitoringProperties)
+		if err != nil {
+			return eris.Wrap(err, "calling Initialize_From_AppInsightMonitoringProperties_STATUS() to populate field MonitoringProperties")
+		}
+		deployment.MonitoringProperties = &monitoringProperty
+	} else {
+		deployment.MonitoringProperties = nil
+	}
+
+	// Requests
+	if source.Requests != nil {
+		var request ResourceRequirements
+		err := request.Initialize_From_ResourceRequirements_STATUS(source.Requests)
+		if err != nil {
+			return eris.Wrap(err, "calling Initialize_From_ResourceRequirements_STATUS() to populate field Requests")
+		}
+		deployment.Requests = &request
+	} else {
+		deployment.Requests = nil
+	}
+
+	// TargetPlatformIdentity
+	deployment.TargetPlatformIdentity = genruntime.ClonePointerToString(source.TargetPlatformIdentity)
+
+	// No error
+	return nil
+}
+
+// IIS AKS workload deployment.
+type IISAKSWorkloadDeployment_STATUS struct {
+	// AuthenticationProperties: Class for GMSA authentication details to configure Active Directory connectivity.
+	AuthenticationProperties *GmsaAuthenticationProperties_STATUS `json:"authenticationProperties,omitempty"`
+
+	// AutomationArtifactProperties: Class for automation artifact.
+	AutomationArtifactProperties *AutomationArtifact_STATUS `json:"automationArtifactProperties,omitempty"`
+
+	// Bindings: Gets or sets the bindings for the application.
+	Bindings []Binding_STATUS `json:"bindings,omitempty"`
+
+	// BuildContainerImages: Gets or sets the build container images.
+	BuildContainerImages []ContainerImageProperties_STATUS `json:"buildContainerImages,omitempty"`
+
+	// ClusterProperties: Class for AKSDeployment Properties.
+	ClusterProperties *AKSDeploymentProperties_STATUS `json:"clusterProperties,omitempty"`
+
+	// Configurations: Gets or sets application configuration.
+	Configurations []WebApplicationConfiguration_STATUS `json:"configurations,omitempty"`
+
+	// ContainerImageProperties: Class for container image properties.
+	ContainerImageProperties *ContainerImageProperties_STATUS `json:"containerImageProperties,omitempty"`
+
+	// DeploymentHistory: Gets or sets the deployment history.
+	DeploymentHistory []DeployedResourcesProperties_STATUS `json:"deploymentHistory,omitempty"`
+
+	// DeploymentNamePrefix: Gets or sets the deployment name prefix.
+	DeploymentNamePrefix *string `json:"deploymentNamePrefix,omitempty"`
+
+	// DeploymentSpec: AKS Deployment Specification.
+	DeploymentSpec *AKSDeploymentSpecification_STATUS `json:"deploymentSpec,omitempty"`
+
+	// Directories: Gets or sets application directories.
+	Directories []WebApplicationDirectory_STATUS `json:"directories,omitempty"`
+
+	// Limits: Resource Requirements.
+	Limits *ResourceRequirements_STATUS `json:"limits,omitempty"`
+
+	// MonitoringProperties: Class for app insight monitoring properties.
+	MonitoringProperties *AppInsightMonitoringProperties_STATUS `json:"monitoringProperties,omitempty"`
+
+	// Requests: Resource Requirements.
+	Requests *ResourceRequirements_STATUS `json:"requests,omitempty"`
+
+	// TargetPlatformIdentity: Gets or sets the target platform managed identity.
+	TargetPlatformIdentity *string `json:"targetPlatformIdentity,omitempty"`
+}
+
+var _ genruntime.FromARMConverter = &IISAKSWorkloadDeployment_STATUS{}
+
+// NewEmptyARMValue returns an empty ARM value suitable for deserializing into
+func (deployment *IISAKSWorkloadDeployment_STATUS) NewEmptyARMValue() genruntime.ARMResourceStatus {
+	return &arm.IISAKSWorkloadDeployment_STATUS{}
+}
+
+// PopulateFromARM populates a Kubernetes CRD object from an Azure ARM object
+func (deployment *IISAKSWorkloadDeployment_STATUS) PopulateFromARM(owner genruntime.ArbitraryOwnerReference, armInput interface{}) error {
+	typedInput, ok := armInput.(arm.IISAKSWorkloadDeployment_STATUS)
+	if !ok {
+		return fmt.Errorf("unexpected type supplied for PopulateFromARM() function. Expected arm.IISAKSWorkloadDeployment_STATUS, got %T", armInput)
+	}
+
+	// Set property "AuthenticationProperties":
+	if typedInput.AuthenticationProperties != nil {
+		var authenticationProperties1 GmsaAuthenticationProperties_STATUS
+		err := authenticationProperties1.PopulateFromARM(owner, *typedInput.AuthenticationProperties)
+		if err != nil {
+			return err
+		}
+		authenticationProperties := authenticationProperties1
+		deployment.AuthenticationProperties = &authenticationProperties
+	}
+
+	// Set property "AutomationArtifactProperties":
+	if typedInput.AutomationArtifactProperties != nil {
+		var automationArtifactProperties1 AutomationArtifact_STATUS
+		err := automationArtifactProperties1.PopulateFromARM(owner, *typedInput.AutomationArtifactProperties)
+		if err != nil {
+			return err
+		}
+		automationArtifactProperties := automationArtifactProperties1
+		deployment.AutomationArtifactProperties = &automationArtifactProperties
+	}
+
+	// Set property "Bindings":
+	for _, item := range typedInput.Bindings {
+		var item1 Binding_STATUS
+		err := item1.PopulateFromARM(owner, item)
+		if err != nil {
+			return err
+		}
+		deployment.Bindings = append(deployment.Bindings, item1)
+	}
+
+	// Set property "BuildContainerImages":
+	for _, item := range typedInput.BuildContainerImages {
+		var item1 ContainerImageProperties_STATUS
+		err := item1.PopulateFromARM(owner, item)
+		if err != nil {
+			return err
+		}
+		deployment.BuildContainerImages = append(deployment.BuildContainerImages, item1)
+	}
+
+	// Set property "ClusterProperties":
+	if typedInput.ClusterProperties != nil {
+		var clusterProperties1 AKSDeploymentProperties_STATUS
+		err := clusterProperties1.PopulateFromARM(owner, *typedInput.ClusterProperties)
+		if err != nil {
+			return err
+		}
+		clusterProperties := clusterProperties1
+		deployment.ClusterProperties = &clusterProperties
+	}
+
+	// Set property "Configurations":
+	for _, item := range typedInput.Configurations {
+		var item1 WebApplicationConfiguration_STATUS
+		err := item1.PopulateFromARM(owner, item)
+		if err != nil {
+			return err
+		}
+		deployment.Configurations = append(deployment.Configurations, item1)
+	}
+
+	// Set property "ContainerImageProperties":
+	if typedInput.ContainerImageProperties != nil {
+		var containerImageProperties1 ContainerImageProperties_STATUS
+		err := containerImageProperties1.PopulateFromARM(owner, *typedInput.ContainerImageProperties)
+		if err != nil {
+			return err
+		}
+		containerImageProperties := containerImageProperties1
+		deployment.ContainerImageProperties = &containerImageProperties
+	}
+
+	// Set property "DeploymentHistory":
+	for _, item := range typedInput.DeploymentHistory {
+		var item1 DeployedResourcesProperties_STATUS
+		err := item1.PopulateFromARM(owner, item)
+		if err != nil {
+			return err
+		}
+		deployment.DeploymentHistory = append(deployment.DeploymentHistory, item1)
+	}
+
+	// Set property "DeploymentNamePrefix":
+	if typedInput.DeploymentNamePrefix != nil {
+		deploymentNamePrefix := *typedInput.DeploymentNamePrefix
+		deployment.DeploymentNamePrefix = &deploymentNamePrefix
+	}
+
+	// Set property "DeploymentSpec":
+	if typedInput.DeploymentSpec != nil {
+		var deploymentSpec1 AKSDeploymentSpecification_STATUS
+		err := deploymentSpec1.PopulateFromARM(owner, *typedInput.DeploymentSpec)
+		if err != nil {
+			return err
+		}
+		deploymentSpec := deploymentSpec1
+		deployment.DeploymentSpec = &deploymentSpec
+	}
+
+	// Set property "Directories":
+	for _, item := range typedInput.Directories {
+		var item1 WebApplicationDirectory_STATUS
+		err := item1.PopulateFromARM(owner, item)
+		if err != nil {
+			return err
+		}
+		deployment.Directories = append(deployment.Directories, item1)
+	}
+
+	// Set property "Limits":
+	if typedInput.Limits != nil {
+		var limits1 ResourceRequirements_STATUS
+		err := limits1.PopulateFromARM(owner, *typedInput.Limits)
+		if err != nil {
+			return err
+		}
+		limits := limits1
+		deployment.Limits = &limits
+	}
+
+	// Set property "MonitoringProperties":
+	if typedInput.MonitoringProperties != nil {
+		var monitoringProperties1 AppInsightMonitoringProperties_STATUS
+		err := monitoringProperties1.PopulateFromARM(owner, *typedInput.MonitoringProperties)
+		if err != nil {
+			return err
+		}
+		monitoringProperties := monitoringProperties1
+		deployment.MonitoringProperties = &monitoringProperties
+	}
+
+	// Set property "Requests":
+	if typedInput.Requests != nil {
+		var requests1 ResourceRequirements_STATUS
+		err := requests1.PopulateFromARM(owner, *typedInput.Requests)
+		if err != nil {
+			return err
+		}
+		requests := requests1
+		deployment.Requests = &requests
+	}
+
+	// Set property "TargetPlatformIdentity":
+	if typedInput.TargetPlatformIdentity != nil {
+		targetPlatformIdentity := *typedInput.TargetPlatformIdentity
+		deployment.TargetPlatformIdentity = &targetPlatformIdentity
+	}
+
+	// No error
+	return nil
+}
+
+// AssignProperties_From_IISAKSWorkloadDeployment_STATUS populates our IISAKSWorkloadDeployment_STATUS from the provided source IISAKSWorkloadDeployment_STATUS
+func (deployment *IISAKSWorkloadDeployment_STATUS) AssignProperties_From_IISAKSWorkloadDeployment_STATUS(source *storage.IISAKSWorkloadDeployment_STATUS) error {
+
+	// AuthenticationProperties
+	if source.AuthenticationProperties != nil {
+		var authenticationProperty GmsaAuthenticationProperties_STATUS
+		err := authenticationProperty.AssignProperties_From_GmsaAuthenticationProperties_STATUS(source.AuthenticationProperties)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_From_GmsaAuthenticationProperties_STATUS() to populate field AuthenticationProperties")
+		}
+		deployment.AuthenticationProperties = &authenticationProperty
+	} else {
+		deployment.AuthenticationProperties = nil
+	}
+
+	// AutomationArtifactProperties
+	if source.AutomationArtifactProperties != nil {
+		var automationArtifactProperty AutomationArtifact_STATUS
+		err := automationArtifactProperty.AssignProperties_From_AutomationArtifact_STATUS(source.AutomationArtifactProperties)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_From_AutomationArtifact_STATUS() to populate field AutomationArtifactProperties")
+		}
+		deployment.AutomationArtifactProperties = &automationArtifactProperty
+	} else {
+		deployment.AutomationArtifactProperties = nil
+	}
+
+	// Bindings
+	if source.Bindings != nil {
+		bindingList := make([]Binding_STATUS, len(source.Bindings))
+		for bindingIndex, bindingItem := range source.Bindings {
+			var binding Binding_STATUS
+			err := binding.AssignProperties_From_Binding_STATUS(&bindingItem)
+			if err != nil {
+				return eris.Wrap(err, "calling AssignProperties_From_Binding_STATUS() to populate field Bindings")
+			}
+			bindingList[bindingIndex] = binding
+		}
+		deployment.Bindings = bindingList
+	} else {
+		deployment.Bindings = nil
+	}
+
+	// BuildContainerImages
+	if source.BuildContainerImages != nil {
+		buildContainerImageList := make([]ContainerImageProperties_STATUS, len(source.BuildContainerImages))
+		for buildContainerImageIndex, buildContainerImageItem := range source.BuildContainerImages {
+			var buildContainerImage ContainerImageProperties_STATUS
+			err := buildContainerImage.AssignProperties_From_ContainerImageProperties_STATUS(&buildContainerImageItem)
+			if err != nil {
+				return eris.Wrap(err, "calling AssignProperties_From_ContainerImageProperties_STATUS() to populate field BuildContainerImages")
+			}
+			buildContainerImageList[buildContainerImageIndex] = buildContainerImage
+		}
+		deployment.BuildContainerImages = buildContainerImageList
+	} else {
+		deployment.BuildContainerImages = nil
+	}
+
+	// ClusterProperties
+	if source.ClusterProperties != nil {
+		var clusterProperty AKSDeploymentProperties_STATUS
+		err := clusterProperty.AssignProperties_From_AKSDeploymentProperties_STATUS(source.ClusterProperties)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_From_AKSDeploymentProperties_STATUS() to populate field ClusterProperties")
+		}
+		deployment.ClusterProperties = &clusterProperty
+	} else {
+		deployment.ClusterProperties = nil
+	}
+
+	// Configurations
+	if source.Configurations != nil {
+		configurationList := make([]WebApplicationConfiguration_STATUS, len(source.Configurations))
+		for configurationIndex, configurationItem := range source.Configurations {
+			var configuration WebApplicationConfiguration_STATUS
+			err := configuration.AssignProperties_From_WebApplicationConfiguration_STATUS(&configurationItem)
+			if err != nil {
+				return eris.Wrap(err, "calling AssignProperties_From_WebApplicationConfiguration_STATUS() to populate field Configurations")
+			}
+			configurationList[configurationIndex] = configuration
+		}
+		deployment.Configurations = configurationList
+	} else {
+		deployment.Configurations = nil
+	}
+
+	// ContainerImageProperties
+	if source.ContainerImageProperties != nil {
+		var containerImageProperty ContainerImageProperties_STATUS
+		err := containerImageProperty.AssignProperties_From_ContainerImageProperties_STATUS(source.ContainerImageProperties)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_From_ContainerImageProperties_STATUS() to populate field ContainerImageProperties")
+		}
+		deployment.ContainerImageProperties = &containerImageProperty
+	} else {
+		deployment.ContainerImageProperties = nil
+	}
+
+	// DeploymentHistory
+	if source.DeploymentHistory != nil {
+		deploymentHistoryList := make([]DeployedResourcesProperties_STATUS, len(source.DeploymentHistory))
+		for deploymentHistoryIndex, deploymentHistoryItem := range source.DeploymentHistory {
+			var deploymentHistory DeployedResourcesProperties_STATUS
+			err := deploymentHistory.AssignProperties_From_DeployedResourcesProperties_STATUS(&deploymentHistoryItem)
+			if err != nil {
+				return eris.Wrap(err, "calling AssignProperties_From_DeployedResourcesProperties_STATUS() to populate field DeploymentHistory")
+			}
+			deploymentHistoryList[deploymentHistoryIndex] = deploymentHistory
+		}
+		deployment.DeploymentHistory = deploymentHistoryList
+	} else {
+		deployment.DeploymentHistory = nil
+	}
+
+	// DeploymentNamePrefix
+	deployment.DeploymentNamePrefix = genruntime.ClonePointerToString(source.DeploymentNamePrefix)
+
+	// DeploymentSpec
+	if source.DeploymentSpec != nil {
+		var deploymentSpec AKSDeploymentSpecification_STATUS
+		err := deploymentSpec.AssignProperties_From_AKSDeploymentSpecification_STATUS(source.DeploymentSpec)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_From_AKSDeploymentSpecification_STATUS() to populate field DeploymentSpec")
+		}
+		deployment.DeploymentSpec = &deploymentSpec
+	} else {
+		deployment.DeploymentSpec = nil
+	}
+
+	// Directories
+	if source.Directories != nil {
+		directoryList := make([]WebApplicationDirectory_STATUS, len(source.Directories))
+		for directoryIndex, directoryItem := range source.Directories {
+			var directory WebApplicationDirectory_STATUS
+			err := directory.AssignProperties_From_WebApplicationDirectory_STATUS(&directoryItem)
+			if err != nil {
+				return eris.Wrap(err, "calling AssignProperties_From_WebApplicationDirectory_STATUS() to populate field Directories")
+			}
+			directoryList[directoryIndex] = directory
+		}
+		deployment.Directories = directoryList
+	} else {
+		deployment.Directories = nil
+	}
+
+	// Limits
+	if source.Limits != nil {
+		var limit ResourceRequirements_STATUS
+		err := limit.AssignProperties_From_ResourceRequirements_STATUS(source.Limits)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_From_ResourceRequirements_STATUS() to populate field Limits")
+		}
+		deployment.Limits = &limit
+	} else {
+		deployment.Limits = nil
+	}
+
+	// MonitoringProperties
+	if source.MonitoringProperties != nil {
+		var monitoringProperty AppInsightMonitoringProperties_STATUS
+		err := monitoringProperty.AssignProperties_From_AppInsightMonitoringProperties_STATUS(source.MonitoringProperties)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_From_AppInsightMonitoringProperties_STATUS() to populate field MonitoringProperties")
+		}
+		deployment.MonitoringProperties = &monitoringProperty
+	} else {
+		deployment.MonitoringProperties = nil
+	}
+
+	// Requests
+	if source.Requests != nil {
+		var request ResourceRequirements_STATUS
+		err := request.AssignProperties_From_ResourceRequirements_STATUS(source.Requests)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_From_ResourceRequirements_STATUS() to populate field Requests")
+		}
+		deployment.Requests = &request
+	} else {
+		deployment.Requests = nil
+	}
+
+	// TargetPlatformIdentity
+	deployment.TargetPlatformIdentity = genruntime.ClonePointerToString(source.TargetPlatformIdentity)
+
+	// No error
+	return nil
+}
+
+// AssignProperties_To_IISAKSWorkloadDeployment_STATUS populates the provided destination IISAKSWorkloadDeployment_STATUS from our IISAKSWorkloadDeployment_STATUS
+func (deployment *IISAKSWorkloadDeployment_STATUS) AssignProperties_To_IISAKSWorkloadDeployment_STATUS(destination *storage.IISAKSWorkloadDeployment_STATUS) error {
+	// Create a new property bag
+	propertyBag := genruntime.NewPropertyBag()
+
+	// AuthenticationProperties
+	if deployment.AuthenticationProperties != nil {
+		var authenticationProperty storage.GmsaAuthenticationProperties_STATUS
+		err := deployment.AuthenticationProperties.AssignProperties_To_GmsaAuthenticationProperties_STATUS(&authenticationProperty)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_To_GmsaAuthenticationProperties_STATUS() to populate field AuthenticationProperties")
+		}
+		destination.AuthenticationProperties = &authenticationProperty
+	} else {
+		destination.AuthenticationProperties = nil
+	}
+
+	// AutomationArtifactProperties
+	if deployment.AutomationArtifactProperties != nil {
+		var automationArtifactProperty storage.AutomationArtifact_STATUS
+		err := deployment.AutomationArtifactProperties.AssignProperties_To_AutomationArtifact_STATUS(&automationArtifactProperty)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_To_AutomationArtifact_STATUS() to populate field AutomationArtifactProperties")
+		}
+		destination.AutomationArtifactProperties = &automationArtifactProperty
+	} else {
+		destination.AutomationArtifactProperties = nil
+	}
+
+	// Bindings
+	if deployment.Bindings != nil {
+		bindingList := make([]storage.Binding_STATUS, len(deployment.Bindings))
+		for bindingIndex, bindingItem := range deployment.Bindings {
+			var binding storage.Binding_STATUS
+			err := bindingItem.AssignProperties_To_Binding_STATUS(&binding)
+			if err != nil {
+				return eris.Wrap(err, "calling AssignProperties_To_Binding_STATUS() to populate field Bindings")
+			}
+			bindingList[bindingIndex] = binding
+		}
+		destination.Bindings = bindingList
+	} else {
+		destination.Bindings = nil
+	}
+
+	// BuildContainerImages
+	if deployment.BuildContainerImages != nil {
+		buildContainerImageList := make([]storage.ContainerImageProperties_STATUS, len(deployment.BuildContainerImages))
+		for buildContainerImageIndex, buildContainerImageItem := range deployment.BuildContainerImages {
+			var buildContainerImage storage.ContainerImageProperties_STATUS
+			err := buildContainerImageItem.AssignProperties_To_ContainerImageProperties_STATUS(&buildContainerImage)
+			if err != nil {
+				return eris.Wrap(err, "calling AssignProperties_To_ContainerImageProperties_STATUS() to populate field BuildContainerImages")
+			}
+			buildContainerImageList[buildContainerImageIndex] = buildContainerImage
+		}
+		destination.BuildContainerImages = buildContainerImageList
+	} else {
+		destination.BuildContainerImages = nil
+	}
+
+	// ClusterProperties
+	if deployment.ClusterProperties != nil {
+		var clusterProperty storage.AKSDeploymentProperties_STATUS
+		err := deployment.ClusterProperties.AssignProperties_To_AKSDeploymentProperties_STATUS(&clusterProperty)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_To_AKSDeploymentProperties_STATUS() to populate field ClusterProperties")
+		}
+		destination.ClusterProperties = &clusterProperty
+	} else {
+		destination.ClusterProperties = nil
+	}
+
+	// Configurations
+	if deployment.Configurations != nil {
+		configurationList := make([]storage.WebApplicationConfiguration_STATUS, len(deployment.Configurations))
+		for configurationIndex, configurationItem := range deployment.Configurations {
+			var configuration storage.WebApplicationConfiguration_STATUS
+			err := configurationItem.AssignProperties_To_WebApplicationConfiguration_STATUS(&configuration)
+			if err != nil {
+				return eris.Wrap(err, "calling AssignProperties_To_WebApplicationConfiguration_STATUS() to populate field Configurations")
+			}
+			configurationList[configurationIndex] = configuration
+		}
+		destination.Configurations = configurationList
+	} else {
+		destination.Configurations = nil
+	}
+
+	// ContainerImageProperties
+	if deployment.ContainerImageProperties != nil {
+		var containerImageProperty storage.ContainerImageProperties_STATUS
+		err := deployment.ContainerImageProperties.AssignProperties_To_ContainerImageProperties_STATUS(&containerImageProperty)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_To_ContainerImageProperties_STATUS() to populate field ContainerImageProperties")
+		}
+		destination.ContainerImageProperties = &containerImageProperty
+	} else {
+		destination.ContainerImageProperties = nil
+	}
+
+	// DeploymentHistory
+	if deployment.DeploymentHistory != nil {
+		deploymentHistoryList := make([]storage.DeployedResourcesProperties_STATUS, len(deployment.DeploymentHistory))
+		for deploymentHistoryIndex, deploymentHistoryItem := range deployment.DeploymentHistory {
+			var deploymentHistory storage.DeployedResourcesProperties_STATUS
+			err := deploymentHistoryItem.AssignProperties_To_DeployedResourcesProperties_STATUS(&deploymentHistory)
+			if err != nil {
+				return eris.Wrap(err, "calling AssignProperties_To_DeployedResourcesProperties_STATUS() to populate field DeploymentHistory")
+			}
+			deploymentHistoryList[deploymentHistoryIndex] = deploymentHistory
+		}
+		destination.DeploymentHistory = deploymentHistoryList
+	} else {
+		destination.DeploymentHistory = nil
+	}
+
+	// DeploymentNamePrefix
+	destination.DeploymentNamePrefix = genruntime.ClonePointerToString(deployment.DeploymentNamePrefix)
+
+	// DeploymentSpec
+	if deployment.DeploymentSpec != nil {
+		var deploymentSpec storage.AKSDeploymentSpecification_STATUS
+		err := deployment.DeploymentSpec.AssignProperties_To_AKSDeploymentSpecification_STATUS(&deploymentSpec)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_To_AKSDeploymentSpecification_STATUS() to populate field DeploymentSpec")
+		}
+		destination.DeploymentSpec = &deploymentSpec
+	} else {
+		destination.DeploymentSpec = nil
+	}
+
+	// Directories
+	if deployment.Directories != nil {
+		directoryList := make([]storage.WebApplicationDirectory_STATUS, len(deployment.Directories))
+		for directoryIndex, directoryItem := range deployment.Directories {
+			var directory storage.WebApplicationDirectory_STATUS
+			err := directoryItem.AssignProperties_To_WebApplicationDirectory_STATUS(&directory)
+			if err != nil {
+				return eris.Wrap(err, "calling AssignProperties_To_WebApplicationDirectory_STATUS() to populate field Directories")
+			}
+			directoryList[directoryIndex] = directory
+		}
+		destination.Directories = directoryList
+	} else {
+		destination.Directories = nil
+	}
+
+	// Limits
+	if deployment.Limits != nil {
+		var limit storage.ResourceRequirements_STATUS
+		err := deployment.Limits.AssignProperties_To_ResourceRequirements_STATUS(&limit)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_To_ResourceRequirements_STATUS() to populate field Limits")
+		}
+		destination.Limits = &limit
+	} else {
+		destination.Limits = nil
+	}
+
+	// MonitoringProperties
+	if deployment.MonitoringProperties != nil {
+		var monitoringProperty storage.AppInsightMonitoringProperties_STATUS
+		err := deployment.MonitoringProperties.AssignProperties_To_AppInsightMonitoringProperties_STATUS(&monitoringProperty)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_To_AppInsightMonitoringProperties_STATUS() to populate field MonitoringProperties")
+		}
+		destination.MonitoringProperties = &monitoringProperty
+	} else {
+		destination.MonitoringProperties = nil
+	}
+
+	// Requests
+	if deployment.Requests != nil {
+		var request storage.ResourceRequirements_STATUS
+		err := deployment.Requests.AssignProperties_To_ResourceRequirements_STATUS(&request)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_To_ResourceRequirements_STATUS() to populate field Requests")
+		}
+		destination.Requests = &request
+	} else {
+		destination.Requests = nil
+	}
+
+	// TargetPlatformIdentity
+	destination.TargetPlatformIdentity = genruntime.ClonePointerToString(deployment.TargetPlatformIdentity)
+
+	// Update the property bag
+	if len(propertyBag) > 0 {
+		destination.PropertyBag = propertyBag
+	} else {
+		destination.PropertyBag = nil
+	}
+
+	// No error
+	return nil
+}
+
+// +kubebuilder:validation:Enum={"IISAKSWorkloadDeployment"}
+type IISAKSWorkloadDeploymentModelCustomProperties_InstanceType string
+
+const IISAKSWorkloadDeploymentModelCustomProperties_InstanceType_IISAKSWorkloadDeployment = IISAKSWorkloadDeploymentModelCustomProperties_InstanceType("IISAKSWorkloadDeployment")
+
+// Mapping from string to IISAKSWorkloadDeploymentModelCustomProperties_InstanceType
+var iISAKSWorkloadDeploymentModelCustomProperties_InstanceType_Values = map[string]IISAKSWorkloadDeploymentModelCustomProperties_InstanceType{
+	"iisaksworkloaddeployment": IISAKSWorkloadDeploymentModelCustomProperties_InstanceType_IISAKSWorkloadDeployment,
+}
+
+type IISAKSWorkloadDeploymentModelCustomProperties_InstanceType_STATUS string
+
+const IISAKSWorkloadDeploymentModelCustomProperties_InstanceType_STATUS_IISAKSWorkloadDeployment = IISAKSWorkloadDeploymentModelCustomProperties_InstanceType_STATUS("IISAKSWorkloadDeployment")
+
+// Mapping from string to IISAKSWorkloadDeploymentModelCustomProperties_InstanceType_STATUS
+var iISAKSWorkloadDeploymentModelCustomProperties_InstanceType_STATUS_Values = map[string]IISAKSWorkloadDeploymentModelCustomProperties_InstanceType_STATUS{
+	"iisaksworkloaddeployment": IISAKSWorkloadDeploymentModelCustomProperties_InstanceType_STATUS_IISAKSWorkloadDeployment,
+}
+
+// Class for AKSDeployment Properties.
+type AKSDeploymentProperties struct {
+	// AksClusterName: Gets or sets the AKS cluster name.
+	AksClusterName *string `json:"aksClusterName,omitempty"`
+
+	// ResourceGroup: Gets or sets the resource group of the resource.
+	ResourceGroup *string `json:"resourceGroup,omitempty"`
+
+	// SubscriptionId: Gets or sets the subscription id of the resource.
+	SubscriptionId *string `json:"subscriptionId,omitempty"`
+
+	// TenantId: Gets or sets the tenant id.
+	TenantId *string `json:"tenantId,omitempty"`
+}
+
+var _ genruntime.ARMTransformer = &AKSDeploymentProperties{}
+
+// ConvertToARM converts from a Kubernetes CRD object to an ARM object
+func (properties *AKSDeploymentProperties) ConvertToARM(resolved genruntime.ConvertToARMResolvedDetails) (interface{}, error) {
+	if properties == nil {
+		return nil, nil
+	}
+	result := &arm.AKSDeploymentProperties{}
+
+	// Set property "AksClusterName":
+	if properties.AksClusterName != nil {
+		aksClusterName := *properties.AksClusterName
+		result.AksClusterName = &aksClusterName
+	}
+
+	// Set property "ResourceGroup":
+	if properties.ResourceGroup != nil {
+		resourceGroup := *properties.ResourceGroup
+		result.ResourceGroup = &resourceGroup
+	}
+
+	// Set property "SubscriptionId":
+	if properties.SubscriptionId != nil {
+		subscriptionId := *properties.SubscriptionId
+		result.SubscriptionId = &subscriptionId
+	}
+
+	// Set property "TenantId":
+	if properties.TenantId != nil {
+		tenantId := *properties.TenantId
+		result.TenantId = &tenantId
+	}
+	return result, nil
+}
+
+// NewEmptyARMValue returns an empty ARM value suitable for deserializing into
+func (properties *AKSDeploymentProperties) NewEmptyARMValue() genruntime.ARMResourceStatus {
+	return &arm.AKSDeploymentProperties{}
+}
+
+// PopulateFromARM populates a Kubernetes CRD object from an Azure ARM object
+func (properties *AKSDeploymentProperties) PopulateFromARM(owner genruntime.ArbitraryOwnerReference, armInput interface{}) error {
+	typedInput, ok := armInput.(arm.AKSDeploymentProperties)
+	if !ok {
+		return fmt.Errorf("unexpected type supplied for PopulateFromARM() function. Expected arm.AKSDeploymentProperties, got %T", armInput)
+	}
+
+	// Set property "AksClusterName":
+	if typedInput.AksClusterName != nil {
+		aksClusterName := *typedInput.AksClusterName
+		properties.AksClusterName = &aksClusterName
+	}
+
+	// Set property "ResourceGroup":
+	if typedInput.ResourceGroup != nil {
+		resourceGroup := *typedInput.ResourceGroup
+		properties.ResourceGroup = &resourceGroup
+	}
+
+	// Set property "SubscriptionId":
+	if typedInput.SubscriptionId != nil {
+		subscriptionId := *typedInput.SubscriptionId
+		properties.SubscriptionId = &subscriptionId
+	}
+
+	// Set property "TenantId":
+	if typedInput.TenantId != nil {
+		tenantId := *typedInput.TenantId
+		properties.TenantId = &tenantId
+	}
+
+	// No error
+	return nil
+}
+
+// AssignProperties_From_AKSDeploymentProperties populates our AKSDeploymentProperties from the provided source AKSDeploymentProperties
+func (properties *AKSDeploymentProperties) AssignProperties_From_AKSDeploymentProperties(source *storage.AKSDeploymentProperties) error {
+
+	// AksClusterName
+	properties.AksClusterName = genruntime.ClonePointerToString(source.AksClusterName)
+
+	// ResourceGroup
+	properties.ResourceGroup = genruntime.ClonePointerToString(source.ResourceGroup)
+
+	// SubscriptionId
+	properties.SubscriptionId = genruntime.ClonePointerToString(source.SubscriptionId)
+
+	// TenantId
+	properties.TenantId = genruntime.ClonePointerToString(source.TenantId)
+
+	// No error
+	return nil
+}
+
+// AssignProperties_To_AKSDeploymentProperties populates the provided destination AKSDeploymentProperties from our AKSDeploymentProperties
+func (properties *AKSDeploymentProperties) AssignProperties_To_AKSDeploymentProperties(destination *storage.AKSDeploymentProperties) error {
+	// Create a new property bag
+	propertyBag := genruntime.NewPropertyBag()
+
+	// AksClusterName
+	destination.AksClusterName = genruntime.ClonePointerToString(properties.AksClusterName)
+
+	// ResourceGroup
+	destination.ResourceGroup = genruntime.ClonePointerToString(properties.ResourceGroup)
+
+	// SubscriptionId
+	destination.SubscriptionId = genruntime.ClonePointerToString(properties.SubscriptionId)
+
+	// TenantId
+	destination.TenantId = genruntime.ClonePointerToString(properties.TenantId)
+
+	// Update the property bag
+	if len(propertyBag) > 0 {
+		destination.PropertyBag = propertyBag
+	} else {
+		destination.PropertyBag = nil
+	}
+
+	// No error
+	return nil
+}
+
+// Initialize_From_AKSDeploymentProperties_STATUS populates our AKSDeploymentProperties from the provided source AKSDeploymentProperties_STATUS
+func (properties *AKSDeploymentProperties) Initialize_From_AKSDeploymentProperties_STATUS(source *AKSDeploymentProperties_STATUS) error {
+
+	// AksClusterName
+	properties.AksClusterName = genruntime.ClonePointerToString(source.AksClusterName)
+
+	// ResourceGroup
+	properties.ResourceGroup = genruntime.ClonePointerToString(source.ResourceGroup)
+
+	// SubscriptionId
+	properties.SubscriptionId = genruntime.ClonePointerToString(source.SubscriptionId)
+
+	// TenantId
+	properties.TenantId = genruntime.ClonePointerToString(source.TenantId)
+
+	// No error
+	return nil
+}
+
+// Class for AKSDeployment Properties.
+type AKSDeploymentProperties_STATUS struct {
+	// AksClusterName: Gets or sets the AKS cluster name.
+	AksClusterName *string `json:"aksClusterName,omitempty"`
+
+	// ResourceGroup: Gets or sets the resource group of the resource.
+	ResourceGroup *string `json:"resourceGroup,omitempty"`
+
+	// SubscriptionId: Gets or sets the subscription id of the resource.
+	SubscriptionId *string `json:"subscriptionId,omitempty"`
+
+	// TenantId: Gets or sets the tenant id.
+	TenantId *string `json:"tenantId,omitempty"`
+}
+
+var _ genruntime.FromARMConverter = &AKSDeploymentProperties_STATUS{}
+
+// NewEmptyARMValue returns an empty ARM value suitable for deserializing into
+func (properties *AKSDeploymentProperties_STATUS) NewEmptyARMValue() genruntime.ARMResourceStatus {
+	return &arm.AKSDeploymentProperties_STATUS{}
+}
+
+// PopulateFromARM populates a Kubernetes CRD object from an Azure ARM object
+func (properties *AKSDeploymentProperties_STATUS) PopulateFromARM(owner genruntime.ArbitraryOwnerReference, armInput interface{}) error {
+	typedInput, ok := armInput.(arm.AKSDeploymentProperties_STATUS)
+	if !ok {
+		return fmt.Errorf("unexpected type supplied for PopulateFromARM() function. Expected arm.AKSDeploymentProperties_STATUS, got %T", armInput)
+	}
+
+	// Set property "AksClusterName":
+	if typedInput.AksClusterName != nil {
+		aksClusterName := *typedInput.AksClusterName
+		properties.AksClusterName = &aksClusterName
+	}
+
+	// Set property "ResourceGroup":
+	if typedInput.ResourceGroup != nil {
+		resourceGroup := *typedInput.ResourceGroup
+		properties.ResourceGroup = &resourceGroup
+	}
+
+	// Set property "SubscriptionId":
+	if typedInput.SubscriptionId != nil {
+		subscriptionId := *typedInput.SubscriptionId
+		properties.SubscriptionId = &subscriptionId
+	}
+
+	// Set property "TenantId":
+	if typedInput.TenantId != nil {
+		tenantId := *typedInput.TenantId
+		properties.TenantId = &tenantId
+	}
+
+	// No error
+	return nil
+}
+
+// AssignProperties_From_AKSDeploymentProperties_STATUS populates our AKSDeploymentProperties_STATUS from the provided source AKSDeploymentProperties_STATUS
+func (properties *AKSDeploymentProperties_STATUS) AssignProperties_From_AKSDeploymentProperties_STATUS(source *storage.AKSDeploymentProperties_STATUS) error {
+
+	// AksClusterName
+	properties.AksClusterName = genruntime.ClonePointerToString(source.AksClusterName)
+
+	// ResourceGroup
+	properties.ResourceGroup = genruntime.ClonePointerToString(source.ResourceGroup)
+
+	// SubscriptionId
+	properties.SubscriptionId = genruntime.ClonePointerToString(source.SubscriptionId)
+
+	// TenantId
+	properties.TenantId = genruntime.ClonePointerToString(source.TenantId)
+
+	// No error
+	return nil
+}
+
+// AssignProperties_To_AKSDeploymentProperties_STATUS populates the provided destination AKSDeploymentProperties_STATUS from our AKSDeploymentProperties_STATUS
+func (properties *AKSDeploymentProperties_STATUS) AssignProperties_To_AKSDeploymentProperties_STATUS(destination *storage.AKSDeploymentProperties_STATUS) error {
+	// Create a new property bag
+	propertyBag := genruntime.NewPropertyBag()
+
+	// AksClusterName
+	destination.AksClusterName = genruntime.ClonePointerToString(properties.AksClusterName)
+
+	// ResourceGroup
+	destination.ResourceGroup = genruntime.ClonePointerToString(properties.ResourceGroup)
+
+	// SubscriptionId
+	destination.SubscriptionId = genruntime.ClonePointerToString(properties.SubscriptionId)
+
+	// TenantId
+	destination.TenantId = genruntime.ClonePointerToString(properties.TenantId)
+
+	// Update the property bag
+	if len(propertyBag) > 0 {
+		destination.PropertyBag = propertyBag
+	} else {
+		destination.PropertyBag = nil
+	}
+
+	// No error
+	return nil
+}
+
+// AKS Deployment Specification.
+type AKSDeploymentSpecification struct {
+	// KubernetesObjectsYaml: Gets or sets the Merged Deployment and service Yaml.
+	KubernetesObjectsYaml *string `json:"kubernetesObjectsYaml,omitempty"`
+
+	// LoadBalancerType: Gets or sets the load balancer type.
+	LoadBalancerType *AKSDeploymentSpecification_LoadBalancerType `json:"loadBalancerType,omitempty"`
+
+	// ReplicaCount: Gets or sets the replica count to be created in AKS.
+	ReplicaCount *string `json:"replicaCount,omitempty"`
+}
+
+var _ genruntime.ARMTransformer = &AKSDeploymentSpecification{}
+
+// ConvertToARM converts from a Kubernetes CRD object to an ARM object
+func (specification *AKSDeploymentSpecification) ConvertToARM(resolved genruntime.ConvertToARMResolvedDetails) (interface{}, error) {
+	if specification == nil {
+		return nil, nil
+	}
+	result := &arm.AKSDeploymentSpecification{}
+
+	// Set property "KubernetesObjectsYaml":
+	if specification.KubernetesObjectsYaml != nil {
+		kubernetesObjectsYaml := *specification.KubernetesObjectsYaml
+		result.KubernetesObjectsYaml = &kubernetesObjectsYaml
+	}
+
+	// Set property "LoadBalancerType":
+	if specification.LoadBalancerType != nil {
+		var temp string
+		temp = string(*specification.LoadBalancerType)
+		loadBalancerType := arm.AKSDeploymentSpecification_LoadBalancerType(temp)
+		result.LoadBalancerType = &loadBalancerType
+	}
+
+	// Set property "ReplicaCount":
+	if specification.ReplicaCount != nil {
+		replicaCount := *specification.ReplicaCount
+		result.ReplicaCount = &replicaCount
+	}
+	return result, nil
+}
+
+// NewEmptyARMValue returns an empty ARM value suitable for deserializing into
+func (specification *AKSDeploymentSpecification) NewEmptyARMValue() genruntime.ARMResourceStatus {
+	return &arm.AKSDeploymentSpecification{}
+}
+
+// PopulateFromARM populates a Kubernetes CRD object from an Azure ARM object
+func (specification *AKSDeploymentSpecification) PopulateFromARM(owner genruntime.ArbitraryOwnerReference, armInput interface{}) error {
+	typedInput, ok := armInput.(arm.AKSDeploymentSpecification)
+	if !ok {
+		return fmt.Errorf("unexpected type supplied for PopulateFromARM() function. Expected arm.AKSDeploymentSpecification, got %T", armInput)
+	}
+
+	// Set property "KubernetesObjectsYaml":
+	if typedInput.KubernetesObjectsYaml != nil {
+		kubernetesObjectsYaml := *typedInput.KubernetesObjectsYaml
+		specification.KubernetesObjectsYaml = &kubernetesObjectsYaml
+	}
+
+	// Set property "LoadBalancerType":
+	if typedInput.LoadBalancerType != nil {
+		var temp string
+		temp = string(*typedInput.LoadBalancerType)
+		loadBalancerType := AKSDeploymentSpecification_LoadBalancerType(temp)
+		specification.LoadBalancerType = &loadBalancerType
+	}
+
+	// Set property "ReplicaCount":
+	if typedInput.ReplicaCount != nil {
+		replicaCount := *typedInput.ReplicaCount
+		specification.ReplicaCount = &replicaCount
+	}
+
+	// No error
+	return nil
+}
+
+// AssignProperties_From_AKSDeploymentSpecification populates our AKSDeploymentSpecification from the provided source AKSDeploymentSpecification
+func (specification *AKSDeploymentSpecification) AssignProperties_From_AKSDeploymentSpecification(source *storage.AKSDeploymentSpecification) error {
+
+	// KubernetesObjectsYaml
+	specification.KubernetesObjectsYaml = genruntime.ClonePointerToString(source.KubernetesObjectsYaml)
+
+	// LoadBalancerType
+	if source.LoadBalancerType != nil {
+		loadBalancerType := *source.LoadBalancerType
+		loadBalancerTypeTemp := genruntime.ToEnum(loadBalancerType, aKSDeploymentSpecification_LoadBalancerType_Values)
+		specification.LoadBalancerType = &loadBalancerTypeTemp
+	} else {
+		specification.LoadBalancerType = nil
+	}
+
+	// ReplicaCount
+	specification.ReplicaCount = genruntime.ClonePointerToString(source.ReplicaCount)
+
+	// No error
+	return nil
+}
+
+// AssignProperties_To_AKSDeploymentSpecification populates the provided destination AKSDeploymentSpecification from our AKSDeploymentSpecification
+func (specification *AKSDeploymentSpecification) AssignProperties_To_AKSDeploymentSpecification(destination *storage.AKSDeploymentSpecification) error {
+	// Create a new property bag
+	propertyBag := genruntime.NewPropertyBag()
+
+	// KubernetesObjectsYaml
+	destination.KubernetesObjectsYaml = genruntime.ClonePointerToString(specification.KubernetesObjectsYaml)
+
+	// LoadBalancerType
+	if specification.LoadBalancerType != nil {
+		loadBalancerType := string(*specification.LoadBalancerType)
+		destination.LoadBalancerType = &loadBalancerType
+	} else {
+		destination.LoadBalancerType = nil
+	}
+
+	// ReplicaCount
+	destination.ReplicaCount = genruntime.ClonePointerToString(specification.ReplicaCount)
+
+	// Update the property bag
+	if len(propertyBag) > 0 {
+		destination.PropertyBag = propertyBag
+	} else {
+		destination.PropertyBag = nil
+	}
+
+	// No error
+	return nil
+}
+
+// Initialize_From_AKSDeploymentSpecification_STATUS populates our AKSDeploymentSpecification from the provided source AKSDeploymentSpecification_STATUS
+func (specification *AKSDeploymentSpecification) Initialize_From_AKSDeploymentSpecification_STATUS(source *AKSDeploymentSpecification_STATUS) error {
+
+	// KubernetesObjectsYaml
+	specification.KubernetesObjectsYaml = genruntime.ClonePointerToString(source.KubernetesObjectsYaml)
+
+	// LoadBalancerType
+	if source.LoadBalancerType != nil {
+		loadBalancerType := genruntime.ToEnum(string(*source.LoadBalancerType), aKSDeploymentSpecification_LoadBalancerType_Values)
+		specification.LoadBalancerType = &loadBalancerType
+	} else {
+		specification.LoadBalancerType = nil
+	}
+
+	// ReplicaCount
+	specification.ReplicaCount = genruntime.ClonePointerToString(source.ReplicaCount)
+
+	// No error
+	return nil
+}
+
+// AKS Deployment Specification.
+type AKSDeploymentSpecification_STATUS struct {
+	// KubernetesObjectsYaml: Gets or sets the Merged Deployment and service Yaml.
+	KubernetesObjectsYaml *string `json:"kubernetesObjectsYaml,omitempty"`
+
+	// LoadBalancerType: Gets or sets the load balancer type.
+	LoadBalancerType *AKSDeploymentSpecification_LoadBalancerType_STATUS `json:"loadBalancerType,omitempty"`
+
+	// ReplicaCount: Gets or sets the replica count to be created in AKS.
+	ReplicaCount *string `json:"replicaCount,omitempty"`
+}
+
+var _ genruntime.FromARMConverter = &AKSDeploymentSpecification_STATUS{}
+
+// NewEmptyARMValue returns an empty ARM value suitable for deserializing into
+func (specification *AKSDeploymentSpecification_STATUS) NewEmptyARMValue() genruntime.ARMResourceStatus {
+	return &arm.AKSDeploymentSpecification_STATUS{}
+}
+
+// PopulateFromARM populates a Kubernetes CRD object from an Azure ARM object
+func (specification *AKSDeploymentSpecification_STATUS) PopulateFromARM(owner genruntime.ArbitraryOwnerReference, armInput interface{}) error {
+	typedInput, ok := armInput.(arm.AKSDeploymentSpecification_STATUS)
+	if !ok {
+		return fmt.Errorf("unexpected type supplied for PopulateFromARM() function. Expected arm.AKSDeploymentSpecification_STATUS, got %T", armInput)
+	}
+
+	// Set property "KubernetesObjectsYaml":
+	if typedInput.KubernetesObjectsYaml != nil {
+		kubernetesObjectsYaml := *typedInput.KubernetesObjectsYaml
+		specification.KubernetesObjectsYaml = &kubernetesObjectsYaml
+	}
+
+	// Set property "LoadBalancerType":
+	if typedInput.LoadBalancerType != nil {
+		var temp string
+		temp = string(*typedInput.LoadBalancerType)
+		loadBalancerType := AKSDeploymentSpecification_LoadBalancerType_STATUS(temp)
+		specification.LoadBalancerType = &loadBalancerType
+	}
+
+	// Set property "ReplicaCount":
+	if typedInput.ReplicaCount != nil {
+		replicaCount := *typedInput.ReplicaCount
+		specification.ReplicaCount = &replicaCount
+	}
+
+	// No error
+	return nil
+}
+
+// AssignProperties_From_AKSDeploymentSpecification_STATUS populates our AKSDeploymentSpecification_STATUS from the provided source AKSDeploymentSpecification_STATUS
+func (specification *AKSDeploymentSpecification_STATUS) AssignProperties_From_AKSDeploymentSpecification_STATUS(source *storage.AKSDeploymentSpecification_STATUS) error {
+
+	// KubernetesObjectsYaml
+	specification.KubernetesObjectsYaml = genruntime.ClonePointerToString(source.KubernetesObjectsYaml)
+
+	// LoadBalancerType
+	if source.LoadBalancerType != nil {
+		loadBalancerType := *source.LoadBalancerType
+		loadBalancerTypeTemp := genruntime.ToEnum(loadBalancerType, aKSDeploymentSpecification_LoadBalancerType_STATUS_Values)
+		specification.LoadBalancerType = &loadBalancerTypeTemp
+	} else {
+		specification.LoadBalancerType = nil
+	}
+
+	// ReplicaCount
+	specification.ReplicaCount = genruntime.ClonePointerToString(source.ReplicaCount)
+
+	// No error
+	return nil
+}
+
+// AssignProperties_To_AKSDeploymentSpecification_STATUS populates the provided destination AKSDeploymentSpecification_STATUS from our AKSDeploymentSpecification_STATUS
+func (specification *AKSDeploymentSpecification_STATUS) AssignProperties_To_AKSDeploymentSpecification_STATUS(destination *storage.AKSDeploymentSpecification_STATUS) error {
+	// Create a new property bag
+	propertyBag := genruntime.NewPropertyBag()
+
+	// KubernetesObjectsYaml
+	destination.KubernetesObjectsYaml = genruntime.ClonePointerToString(specification.KubernetesObjectsYaml)
+
+	// LoadBalancerType
+	if specification.LoadBalancerType != nil {
+		loadBalancerType := string(*specification.LoadBalancerType)
+		destination.LoadBalancerType = &loadBalancerType
+	} else {
+		destination.LoadBalancerType = nil
+	}
+
+	// ReplicaCount
+	destination.ReplicaCount = genruntime.ClonePointerToString(specification.ReplicaCount)
+
+	// Update the property bag
+	if len(propertyBag) > 0 {
+		destination.PropertyBag = propertyBag
+	} else {
+		destination.PropertyBag = nil
+	}
+
+	// No error
+	return nil
+}
+
+// Class for app insight monitoring properties.
+type AppInsightMonitoringProperties struct {
+	// AppInsightsName: Gets or sets the app insights name.
+	AppInsightsName *string `json:"appInsightsName,omitempty"`
+
+	// IsEnabled: Gets or sets a value indicating whether monitoring is enabled.
+	IsEnabled *bool `json:"isEnabled,omitempty"`
+
+	// Region: Gets or sets the region.
+	Region *string `json:"region,omitempty"`
+
+	// ResourceGroup: Gets or sets the resource group of the resource.
+	ResourceGroup      *string             `json:"resourceGroup,omitempty"`
+	SecretStoreDetails *SecretStoreDetails `json:"secretStoreDetails,omitempty"`
+
+	// SubscriptionId: Gets or sets the subscription id of the resource.
+	SubscriptionId *string `json:"subscriptionId,omitempty"`
+}
+
+var _ genruntime.ARMTransformer = &AppInsightMonitoringProperties{}
+
+// ConvertToARM converts from a Kubernetes CRD object to an ARM object
+func (properties *AppInsightMonitoringProperties) ConvertToARM(resolved genruntime.ConvertToARMResolvedDetails) (interface{}, error) {
+	if properties == nil {
+		return nil, nil
+	}
+	result := &arm.AppInsightMonitoringProperties{}
+
+	// Set property "AppInsightsName":
+	if properties.AppInsightsName != nil {
+		appInsightsName := *properties.AppInsightsName
+		result.AppInsightsName = &appInsightsName
+	}
+
+	// Set property "IsEnabled":
+	if properties.IsEnabled != nil {
+		isEnabled := *properties.IsEnabled
+		result.IsEnabled = &isEnabled
+	}
+
+	// Set property "Region":
+	if properties.Region != nil {
+		region := *properties.Region
+		result.Region = &region
+	}
+
+	// Set property "ResourceGroup":
+	if properties.ResourceGroup != nil {
+		resourceGroup := *properties.ResourceGroup
+		result.ResourceGroup = &resourceGroup
+	}
+
+	// Set property "SecretStoreDetails":
+	if properties.SecretStoreDetails != nil {
+		secretStoreDetails_ARM, err := properties.SecretStoreDetails.ConvertToARM(resolved)
+		if err != nil {
+			return nil, err
+		}
+		secretStoreDetails := *secretStoreDetails_ARM.(*arm.SecretStoreDetails)
+		result.SecretStoreDetails = &secretStoreDetails
+	}
+
+	// Set property "SubscriptionId":
+	if properties.SubscriptionId != nil {
+		subscriptionId := *properties.SubscriptionId
+		result.SubscriptionId = &subscriptionId
+	}
+	return result, nil
+}
+
+// NewEmptyARMValue returns an empty ARM value suitable for deserializing into
+func (properties *AppInsightMonitoringProperties) NewEmptyARMValue() genruntime.ARMResourceStatus {
+	return &arm.AppInsightMonitoringProperties{}
+}
+
+// PopulateFromARM populates a Kubernetes CRD object from an Azure ARM object
+func (properties *AppInsightMonitoringProperties) PopulateFromARM(owner genruntime.ArbitraryOwnerReference, armInput interface{}) error {
+	typedInput, ok := armInput.(arm.AppInsightMonitoringProperties)
+	if !ok {
+		return fmt.Errorf("unexpected type supplied for PopulateFromARM() function. Expected arm.AppInsightMonitoringProperties, got %T", armInput)
+	}
+
+	// Set property "AppInsightsName":
+	if typedInput.AppInsightsName != nil {
+		appInsightsName := *typedInput.AppInsightsName
+		properties.AppInsightsName = &appInsightsName
+	}
+
+	// Set property "IsEnabled":
+	if typedInput.IsEnabled != nil {
+		isEnabled := *typedInput.IsEnabled
+		properties.IsEnabled = &isEnabled
+	}
+
+	// Set property "Region":
+	if typedInput.Region != nil {
+		region := *typedInput.Region
+		properties.Region = &region
+	}
+
+	// Set property "ResourceGroup":
+	if typedInput.ResourceGroup != nil {
+		resourceGroup := *typedInput.ResourceGroup
+		properties.ResourceGroup = &resourceGroup
+	}
+
+	// Set property "SecretStoreDetails":
+	if typedInput.SecretStoreDetails != nil {
+		var secretStoreDetails1 SecretStoreDetails
+		err := secretStoreDetails1.PopulateFromARM(owner, *typedInput.SecretStoreDetails)
+		if err != nil {
+			return err
+		}
+		secretStoreDetails := secretStoreDetails1
+		properties.SecretStoreDetails = &secretStoreDetails
+	}
+
+	// Set property "SubscriptionId":
+	if typedInput.SubscriptionId != nil {
+		subscriptionId := *typedInput.SubscriptionId
+		properties.SubscriptionId = &subscriptionId
+	}
+
+	// No error
+	return nil
+}
+
+// AssignProperties_From_AppInsightMonitoringProperties populates our AppInsightMonitoringProperties from the provided source AppInsightMonitoringProperties
+func (properties *AppInsightMonitoringProperties) AssignProperties_From_AppInsightMonitoringProperties(source *storage.AppInsightMonitoringProperties) error {
+
+	// AppInsightsName
+	properties.AppInsightsName = genruntime.ClonePointerToString(source.AppInsightsName)
+
+	// IsEnabled
+	if source.IsEnabled != nil {
+		isEnabled := *source.IsEnabled
+		properties.IsEnabled = &isEnabled
+	} else {
+		properties.IsEnabled = nil
+	}
+
+	// Region
+	properties.Region = genruntime.ClonePointerToString(source.Region)
+
+	// ResourceGroup
+	properties.ResourceGroup = genruntime.ClonePointerToString(source.ResourceGroup)
+
+	// SecretStoreDetails
+	if source.SecretStoreDetails != nil {
+		var secretStoreDetail SecretStoreDetails
+		err := secretStoreDetail.AssignProperties_From_SecretStoreDetails(source.SecretStoreDetails)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_From_SecretStoreDetails() to populate field SecretStoreDetails")
+		}
+		properties.SecretStoreDetails = &secretStoreDetail
+	} else {
+		properties.SecretStoreDetails = nil
+	}
+
+	// SubscriptionId
+	properties.SubscriptionId = genruntime.ClonePointerToString(source.SubscriptionId)
+
+	// No error
+	return nil
+}
+
+// AssignProperties_To_AppInsightMonitoringProperties populates the provided destination AppInsightMonitoringProperties from our AppInsightMonitoringProperties
+func (properties *AppInsightMonitoringProperties) AssignProperties_To_AppInsightMonitoringProperties(destination *storage.AppInsightMonitoringProperties) error {
+	// Create a new property bag
+	propertyBag := genruntime.NewPropertyBag()
+
+	// AppInsightsName
+	destination.AppInsightsName = genruntime.ClonePointerToString(properties.AppInsightsName)
+
+	// IsEnabled
+	if properties.IsEnabled != nil {
+		isEnabled := *properties.IsEnabled
+		destination.IsEnabled = &isEnabled
+	} else {
+		destination.IsEnabled = nil
+	}
+
+	// Region
+	destination.Region = genruntime.ClonePointerToString(properties.Region)
+
+	// ResourceGroup
+	destination.ResourceGroup = genruntime.ClonePointerToString(properties.ResourceGroup)
+
+	// SecretStoreDetails
+	if properties.SecretStoreDetails != nil {
+		var secretStoreDetail storage.SecretStoreDetails
+		err := properties.SecretStoreDetails.AssignProperties_To_SecretStoreDetails(&secretStoreDetail)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_To_SecretStoreDetails() to populate field SecretStoreDetails")
+		}
+		destination.SecretStoreDetails = &secretStoreDetail
+	} else {
+		destination.SecretStoreDetails = nil
+	}
+
+	// SubscriptionId
+	destination.SubscriptionId = genruntime.ClonePointerToString(properties.SubscriptionId)
+
+	// Update the property bag
+	if len(propertyBag) > 0 {
+		destination.PropertyBag = propertyBag
+	} else {
+		destination.PropertyBag = nil
+	}
+
+	// No error
+	return nil
+}
+
+// Initialize_From_AppInsightMonitoringProperties_STATUS populates our AppInsightMonitoringProperties from the provided source AppInsightMonitoringProperties_STATUS
+func (properties *AppInsightMonitoringProperties) Initialize_From_AppInsightMonitoringProperties_STATUS(source *AppInsightMonitoringProperties_STATUS) error {
+
+	// AppInsightsName
+	properties.AppInsightsName = genruntime.ClonePointerToString(source.AppInsightsName)
+
+	// IsEnabled
+	if source.IsEnabled != nil {
+		isEnabled := *source.IsEnabled
+		properties.IsEnabled = &isEnabled
+	} else {
+		properties.IsEnabled = nil
+	}
+
+	// Region
+	properties.Region = genruntime.ClonePointerToString(source.Region)
+
+	// ResourceGroup
+	properties.ResourceGroup = genruntime.ClonePointerToString(source.ResourceGroup)
+
+	// SecretStoreDetails
+	if source.SecretStoreDetails != nil {
+		var secretStoreDetail SecretStoreDetails
+		err := secretStoreDetail.Initialize_From_SecretStoreDetails_STATUS(source.SecretStoreDetails)
+		if err != nil {
+			return eris.Wrap(err, "calling Initialize_From_SecretStoreDetails_STATUS() to populate field SecretStoreDetails")
+		}
+		properties.SecretStoreDetails = &secretStoreDetail
+	} else {
+		properties.SecretStoreDetails = nil
+	}
+
+	// SubscriptionId
+	properties.SubscriptionId = genruntime.ClonePointerToString(source.SubscriptionId)
+
+	// No error
+	return nil
+}
+
+// Class for app insight monitoring properties.
+type AppInsightMonitoringProperties_STATUS struct {
+	// AppInsightsName: Gets or sets the app insights name.
+	AppInsightsName *string `json:"appInsightsName,omitempty"`
+
+	// IsEnabled: Gets or sets a value indicating whether monitoring is enabled.
+	IsEnabled *bool `json:"isEnabled,omitempty"`
+
+	// Region: Gets or sets the region.
+	Region *string `json:"region,omitempty"`
+
+	// ResourceGroup: Gets or sets the resource group of the resource.
+	ResourceGroup      *string                    `json:"resourceGroup,omitempty"`
+	SecretStoreDetails *SecretStoreDetails_STATUS `json:"secretStoreDetails,omitempty"`
+
+	// SubscriptionId: Gets or sets the subscription id of the resource.
+	SubscriptionId *string `json:"subscriptionId,omitempty"`
+}
+
+var _ genruntime.FromARMConverter = &AppInsightMonitoringProperties_STATUS{}
+
+// NewEmptyARMValue returns an empty ARM value suitable for deserializing into
+func (properties *AppInsightMonitoringProperties_STATUS) NewEmptyARMValue() genruntime.ARMResourceStatus {
+	return &arm.AppInsightMonitoringProperties_STATUS{}
+}
+
+// PopulateFromARM populates a Kubernetes CRD object from an Azure ARM object
+func (properties *AppInsightMonitoringProperties_STATUS) PopulateFromARM(owner genruntime.ArbitraryOwnerReference, armInput interface{}) error {
+	typedInput, ok := armInput.(arm.AppInsightMonitoringProperties_STATUS)
+	if !ok {
+		return fmt.Errorf("unexpected type supplied for PopulateFromARM() function. Expected arm.AppInsightMonitoringProperties_STATUS, got %T", armInput)
+	}
+
+	// Set property "AppInsightsName":
+	if typedInput.AppInsightsName != nil {
+		appInsightsName := *typedInput.AppInsightsName
+		properties.AppInsightsName = &appInsightsName
+	}
+
+	// Set property "IsEnabled":
+	if typedInput.IsEnabled != nil {
+		isEnabled := *typedInput.IsEnabled
+		properties.IsEnabled = &isEnabled
+	}
+
+	// Set property "Region":
+	if typedInput.Region != nil {
+		region := *typedInput.Region
+		properties.Region = &region
+	}
+
+	// Set property "ResourceGroup":
+	if typedInput.ResourceGroup != nil {
+		resourceGroup := *typedInput.ResourceGroup
+		properties.ResourceGroup = &resourceGroup
+	}
+
+	// Set property "SecretStoreDetails":
+	if typedInput.SecretStoreDetails != nil {
+		var secretStoreDetails1 SecretStoreDetails_STATUS
+		err := secretStoreDetails1.PopulateFromARM(owner, *typedInput.SecretStoreDetails)
+		if err != nil {
+			return err
+		}
+		secretStoreDetails := secretStoreDetails1
+		properties.SecretStoreDetails = &secretStoreDetails
+	}
+
+	// Set property "SubscriptionId":
+	if typedInput.SubscriptionId != nil {
+		subscriptionId := *typedInput.SubscriptionId
+		properties.SubscriptionId = &subscriptionId
+	}
+
+	// No error
+	return nil
+}
+
+// AssignProperties_From_AppInsightMonitoringProperties_STATUS populates our AppInsightMonitoringProperties_STATUS from the provided source AppInsightMonitoringProperties_STATUS
+func (properties *AppInsightMonitoringProperties_STATUS) AssignProperties_From_AppInsightMonitoringProperties_STATUS(source *storage.AppInsightMonitoringProperties_STATUS) error {
+
+	// AppInsightsName
+	properties.AppInsightsName = genruntime.ClonePointerToString(source.AppInsightsName)
+
+	// IsEnabled
+	if source.IsEnabled != nil {
+		isEnabled := *source.IsEnabled
+		properties.IsEnabled = &isEnabled
+	} else {
+		properties.IsEnabled = nil
+	}
+
+	// Region
+	properties.Region = genruntime.ClonePointerToString(source.Region)
+
+	// ResourceGroup
+	properties.ResourceGroup = genruntime.ClonePointerToString(source.ResourceGroup)
+
+	// SecretStoreDetails
+	if source.SecretStoreDetails != nil {
+		var secretStoreDetail SecretStoreDetails_STATUS
+		err := secretStoreDetail.AssignProperties_From_SecretStoreDetails_STATUS(source.SecretStoreDetails)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_From_SecretStoreDetails_STATUS() to populate field SecretStoreDetails")
+		}
+		properties.SecretStoreDetails = &secretStoreDetail
+	} else {
+		properties.SecretStoreDetails = nil
+	}
+
+	// SubscriptionId
+	properties.SubscriptionId = genruntime.ClonePointerToString(source.SubscriptionId)
+
+	// No error
+	return nil
+}
+
+// AssignProperties_To_AppInsightMonitoringProperties_STATUS populates the provided destination AppInsightMonitoringProperties_STATUS from our AppInsightMonitoringProperties_STATUS
+func (properties *AppInsightMonitoringProperties_STATUS) AssignProperties_To_AppInsightMonitoringProperties_STATUS(destination *storage.AppInsightMonitoringProperties_STATUS) error {
+	// Create a new property bag
+	propertyBag := genruntime.NewPropertyBag()
+
+	// AppInsightsName
+	destination.AppInsightsName = genruntime.ClonePointerToString(properties.AppInsightsName)
+
+	// IsEnabled
+	if properties.IsEnabled != nil {
+		isEnabled := *properties.IsEnabled
+		destination.IsEnabled = &isEnabled
+	} else {
+		destination.IsEnabled = nil
+	}
+
+	// Region
+	destination.Region = genruntime.ClonePointerToString(properties.Region)
+
+	// ResourceGroup
+	destination.ResourceGroup = genruntime.ClonePointerToString(properties.ResourceGroup)
+
+	// SecretStoreDetails
+	if properties.SecretStoreDetails != nil {
+		var secretStoreDetail storage.SecretStoreDetails_STATUS
+		err := properties.SecretStoreDetails.AssignProperties_To_SecretStoreDetails_STATUS(&secretStoreDetail)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_To_SecretStoreDetails_STATUS() to populate field SecretStoreDetails")
+		}
+		destination.SecretStoreDetails = &secretStoreDetail
+	} else {
+		destination.SecretStoreDetails = nil
+	}
+
+	// SubscriptionId
+	destination.SubscriptionId = genruntime.ClonePointerToString(properties.SubscriptionId)
+
+	// Update the property bag
+	if len(propertyBag) > 0 {
+		destination.PropertyBag = propertyBag
+	} else {
+		destination.PropertyBag = nil
+	}
+
+	// No error
+	return nil
+}
+
+// Class for automation artifact.
+type AutomationArtifact struct {
+	// Artifacts: Gets or sets the artifacts.
+	Artifacts map[string]string `json:"artifacts,omitempty"`
+
+	// AzureFileShareProfile: Azure file share profile for hydration of application folders not mounted on
+	// the container file system.
+	AzureFileShareProfile *AzureFileShareHydrationProfile `json:"azureFileShareProfile,omitempty"`
+
+	// Status: Gets or sets the status of automation artifacts.
+	Status *AutomationArtifact_Status `json:"status,omitempty"`
+}
+
+var _ genruntime.ARMTransformer = &AutomationArtifact{}
+
+// ConvertToARM converts from a Kubernetes CRD object to an ARM object
+func (artifact *AutomationArtifact) ConvertToARM(resolved genruntime.ConvertToARMResolvedDetails) (interface{}, error) {
+	if artifact == nil {
+		return nil, nil
+	}
+	result := &arm.AutomationArtifact{}
+
+	// Set property "Artifacts":
+	if artifact.Artifacts != nil {
+		result.Artifacts = make(map[string]string, len(artifact.Artifacts))
+		for key, value := range artifact.Artifacts {
+			result.Artifacts[key] = value
+		}
+	}
+
+	// Set property "AzureFileShareProfile":
+	if artifact.AzureFileShareProfile != nil {
+		azureFileShareProfile_ARM, err := artifact.AzureFileShareProfile.ConvertToARM(resolved)
+		if err != nil {
+			return nil, err
+		}
+		azureFileShareProfile := *azureFileShareProfile_ARM.(*arm.AzureFileShareHydrationProfile)
+		result.AzureFileShareProfile = &azureFileShareProfile
+	}
+
+	// Set property "Status":
+	if artifact.Status != nil {
+		var temp string
+		temp = string(*artifact.Status)
+		status := arm.AutomationArtifact_Status(temp)
+		result.Status = &status
+	}
+	return result, nil
+}
+
+// NewEmptyARMValue returns an empty ARM value suitable for deserializing into
+func (artifact *AutomationArtifact) NewEmptyARMValue() genruntime.ARMResourceStatus {
+	return &arm.AutomationArtifact{}
+}
+
+// PopulateFromARM populates a Kubernetes CRD object from an Azure ARM object
+func (artifact *AutomationArtifact) PopulateFromARM(owner genruntime.ArbitraryOwnerReference, armInput interface{}) error {
+	typedInput, ok := armInput.(arm.AutomationArtifact)
+	if !ok {
+		return fmt.Errorf("unexpected type supplied for PopulateFromARM() function. Expected arm.AutomationArtifact, got %T", armInput)
+	}
+
+	// Set property "Artifacts":
+	if typedInput.Artifacts != nil {
+		artifact.Artifacts = make(map[string]string, len(typedInput.Artifacts))
+		for key, value := range typedInput.Artifacts {
+			artifact.Artifacts[key] = value
+		}
+	}
+
+	// Set property "AzureFileShareProfile":
+	if typedInput.AzureFileShareProfile != nil {
+		var azureFileShareProfile1 AzureFileShareHydrationProfile
+		err := azureFileShareProfile1.PopulateFromARM(owner, *typedInput.AzureFileShareProfile)
+		if err != nil {
+			return err
+		}
+		azureFileShareProfile := azureFileShareProfile1
+		artifact.AzureFileShareProfile = &azureFileShareProfile
+	}
+
+	// Set property "Status":
+	if typedInput.Status != nil {
+		var temp string
+		temp = string(*typedInput.Status)
+		status := AutomationArtifact_Status(temp)
+		artifact.Status = &status
+	}
+
+	// No error
+	return nil
+}
+
+// AssignProperties_From_AutomationArtifact populates our AutomationArtifact from the provided source AutomationArtifact
+func (artifact *AutomationArtifact) AssignProperties_From_AutomationArtifact(source *storage.AutomationArtifact) error {
+
+	// Artifacts
+	artifact.Artifacts = genruntime.CloneMapOfStringToString(source.Artifacts)
+
+	// AzureFileShareProfile
+	if source.AzureFileShareProfile != nil {
+		var azureFileShareProfile AzureFileShareHydrationProfile
+		err := azureFileShareProfile.AssignProperties_From_AzureFileShareHydrationProfile(source.AzureFileShareProfile)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_From_AzureFileShareHydrationProfile() to populate field AzureFileShareProfile")
+		}
+		artifact.AzureFileShareProfile = &azureFileShareProfile
+	} else {
+		artifact.AzureFileShareProfile = nil
+	}
+
+	// Status
+	if source.Status != nil {
+		status := *source.Status
+		statusTemp := genruntime.ToEnum(status, automationArtifact_Status_Values)
+		artifact.Status = &statusTemp
+	} else {
+		artifact.Status = nil
+	}
+
+	// No error
+	return nil
+}
+
+// AssignProperties_To_AutomationArtifact populates the provided destination AutomationArtifact from our AutomationArtifact
+func (artifact *AutomationArtifact) AssignProperties_To_AutomationArtifact(destination *storage.AutomationArtifact) error {
+	// Create a new property bag
+	propertyBag := genruntime.NewPropertyBag()
+
+	// Artifacts
+	destination.Artifacts = genruntime.CloneMapOfStringToString(artifact.Artifacts)
+
+	// AzureFileShareProfile
+	if artifact.AzureFileShareProfile != nil {
+		var azureFileShareProfile storage.AzureFileShareHydrationProfile
+		err := artifact.AzureFileShareProfile.AssignProperties_To_AzureFileShareHydrationProfile(&azureFileShareProfile)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_To_AzureFileShareHydrationProfile() to populate field AzureFileShareProfile")
+		}
+		destination.AzureFileShareProfile = &azureFileShareProfile
+	} else {
+		destination.AzureFileShareProfile = nil
+	}
+
+	// Status
+	if artifact.Status != nil {
+		status := string(*artifact.Status)
+		destination.Status = &status
+	} else {
+		destination.Status = nil
+	}
+
+	// Update the property bag
+	if len(propertyBag) > 0 {
+		destination.PropertyBag = propertyBag
+	} else {
+		destination.PropertyBag = nil
+	}
+
+	// No error
+	return nil
+}
+
+// Initialize_From_AutomationArtifact_STATUS populates our AutomationArtifact from the provided source AutomationArtifact_STATUS
+func (artifact *AutomationArtifact) Initialize_From_AutomationArtifact_STATUS(source *AutomationArtifact_STATUS) error {
+
+	// Artifacts
+	artifact.Artifacts = genruntime.CloneMapOfStringToString(source.Artifacts)
+
+	// AzureFileShareProfile
+	if source.AzureFileShareProfile != nil {
+		var azureFileShareProfile AzureFileShareHydrationProfile
+		err := azureFileShareProfile.Initialize_From_AzureFileShareHydrationProfile_STATUS(source.AzureFileShareProfile)
+		if err != nil {
+			return eris.Wrap(err, "calling Initialize_From_AzureFileShareHydrationProfile_STATUS() to populate field AzureFileShareProfile")
+		}
+		artifact.AzureFileShareProfile = &azureFileShareProfile
+	} else {
+		artifact.AzureFileShareProfile = nil
+	}
+
+	// Status
+	if source.Status != nil {
+		status := genruntime.ToEnum(string(*source.Status), automationArtifact_Status_Values)
+		artifact.Status = &status
+	} else {
+		artifact.Status = nil
+	}
+
+	// No error
+	return nil
+}
+
+// Class for automation artifact.
+type AutomationArtifact_STATUS struct {
+	// Artifacts: Gets or sets the artifacts.
+	Artifacts map[string]string `json:"artifacts,omitempty"`
+
+	// AzureFileShareProfile: Azure file share profile for hydration of application folders not mounted on
+	// the container file system.
+	AzureFileShareProfile *AzureFileShareHydrationProfile_STATUS `json:"azureFileShareProfile,omitempty"`
+
+	// Status: Gets or sets the status of automation artifacts.
+	Status *AutomationArtifact_Status_STATUS `json:"status,omitempty"`
+}
+
+var _ genruntime.FromARMConverter = &AutomationArtifact_STATUS{}
+
+// NewEmptyARMValue returns an empty ARM value suitable for deserializing into
+func (artifact *AutomationArtifact_STATUS) NewEmptyARMValue() genruntime.ARMResourceStatus {
+	return &arm.AutomationArtifact_STATUS{}
+}
+
+// PopulateFromARM populates a Kubernetes CRD object from an Azure ARM object
+func (artifact *AutomationArtifact_STATUS) PopulateFromARM(owner genruntime.ArbitraryOwnerReference, armInput interface{}) error {
+	typedInput, ok := armInput.(arm.AutomationArtifact_STATUS)
+	if !ok {
+		return fmt.Errorf("unexpected type supplied for PopulateFromARM() function. Expected arm.AutomationArtifact_STATUS, got %T", armInput)
+	}
+
+	// Set property "Artifacts":
+	if typedInput.Artifacts != nil {
+		artifact.Artifacts = make(map[string]string, len(typedInput.Artifacts))
+		for key, value := range typedInput.Artifacts {
+			artifact.Artifacts[key] = value
+		}
+	}
+
+	// Set property "AzureFileShareProfile":
+	if typedInput.AzureFileShareProfile != nil {
+		var azureFileShareProfile1 AzureFileShareHydrationProfile_STATUS
+		err := azureFileShareProfile1.PopulateFromARM(owner, *typedInput.AzureFileShareProfile)
+		if err != nil {
+			return err
+		}
+		azureFileShareProfile := azureFileShareProfile1
+		artifact.AzureFileShareProfile = &azureFileShareProfile
+	}
+
+	// Set property "Status":
+	if typedInput.Status != nil {
+		var temp string
+		temp = string(*typedInput.Status)
+		status := AutomationArtifact_Status_STATUS(temp)
+		artifact.Status = &status
+	}
+
+	// No error
+	return nil
+}
+
+// AssignProperties_From_AutomationArtifact_STATUS populates our AutomationArtifact_STATUS from the provided source AutomationArtifact_STATUS
+func (artifact *AutomationArtifact_STATUS) AssignProperties_From_AutomationArtifact_STATUS(source *storage.AutomationArtifact_STATUS) error {
+
+	// Artifacts
+	artifact.Artifacts = genruntime.CloneMapOfStringToString(source.Artifacts)
+
+	// AzureFileShareProfile
+	if source.AzureFileShareProfile != nil {
+		var azureFileShareProfile AzureFileShareHydrationProfile_STATUS
+		err := azureFileShareProfile.AssignProperties_From_AzureFileShareHydrationProfile_STATUS(source.AzureFileShareProfile)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_From_AzureFileShareHydrationProfile_STATUS() to populate field AzureFileShareProfile")
+		}
+		artifact.AzureFileShareProfile = &azureFileShareProfile
+	} else {
+		artifact.AzureFileShareProfile = nil
+	}
+
+	// Status
+	if source.Status != nil {
+		status := *source.Status
+		statusTemp := genruntime.ToEnum(status, automationArtifact_Status_STATUS_Values)
+		artifact.Status = &statusTemp
+	} else {
+		artifact.Status = nil
+	}
+
+	// No error
+	return nil
+}
+
+// AssignProperties_To_AutomationArtifact_STATUS populates the provided destination AutomationArtifact_STATUS from our AutomationArtifact_STATUS
+func (artifact *AutomationArtifact_STATUS) AssignProperties_To_AutomationArtifact_STATUS(destination *storage.AutomationArtifact_STATUS) error {
+	// Create a new property bag
+	propertyBag := genruntime.NewPropertyBag()
+
+	// Artifacts
+	destination.Artifacts = genruntime.CloneMapOfStringToString(artifact.Artifacts)
+
+	// AzureFileShareProfile
+	if artifact.AzureFileShareProfile != nil {
+		var azureFileShareProfile storage.AzureFileShareHydrationProfile_STATUS
+		err := artifact.AzureFileShareProfile.AssignProperties_To_AzureFileShareHydrationProfile_STATUS(&azureFileShareProfile)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_To_AzureFileShareHydrationProfile_STATUS() to populate field AzureFileShareProfile")
+		}
+		destination.AzureFileShareProfile = &azureFileShareProfile
+	} else {
+		destination.AzureFileShareProfile = nil
+	}
+
+	// Status
+	if artifact.Status != nil {
+		status := string(*artifact.Status)
+		destination.Status = &status
+	} else {
+		destination.Status = nil
+	}
+
+	// Update the property bag
+	if len(propertyBag) > 0 {
+		destination.PropertyBag = propertyBag
+	} else {
+		destination.PropertyBag = nil
+	}
+
+	// No error
+	return nil
+}
+
+// Binding for a web application.
+type Binding struct {
+	// Cert: WebApplication certificate.
+	Cert *Cert `json:"cert,omitempty"`
+
+	// HostName: Gets or sets the binding host name.
+	HostName *string `json:"hostName,omitempty"`
+
+	// IpAddress: Gets or sets the IP Address.
+	IpAddress *string `json:"ipAddress,omitempty"`
+
+	// Port: Gets or sets the application port.
+	Port *string `json:"port,omitempty"`
+
+	// PortMapping: WebApplication port mapping.
+	PortMapping *PortMapping `json:"portMapping,omitempty"`
+
+	// Protocol: Gets or sets the protocol.
+	Protocol *string `json:"protocol,omitempty"`
+}
+
+var _ genruntime.ARMTransformer = &Binding{}
+
+// ConvertToARM converts from a Kubernetes CRD object to an ARM object
+func (binding *Binding) ConvertToARM(resolved genruntime.ConvertToARMResolvedDetails) (interface{}, error) {
+	if binding == nil {
+		return nil, nil
+	}
+	result := &arm.Binding{}
+
+	// Set property "Cert":
+	if binding.Cert != nil {
+		cert_ARM, err := binding.Cert.ConvertToARM(resolved)
+		if err != nil {
+			return nil, err
+		}
+		cert := *cert_ARM.(*arm.Cert)
+		result.Cert = &cert
+	}
+
+	// Set property "HostName":
+	if binding.HostName != nil {
+		hostName := *binding.HostName
+		result.HostName = &hostName
+	}
+
+	// Set property "IpAddress":
+	if binding.IpAddress != nil {
+		ipAddress := *binding.IpAddress
+		result.IpAddress = &ipAddress
+	}
+
+	// Set property "Port":
+	if binding.Port != nil {
+		port := *binding.Port
+		result.Port = &port
+	}
+
+	// Set property "PortMapping":
+	if binding.PortMapping != nil {
+		portMapping_ARM, err := binding.PortMapping.ConvertToARM(resolved)
+		if err != nil {
+			return nil, err
+		}
+		portMapping := *portMapping_ARM.(*arm.PortMapping)
+		result.PortMapping = &portMapping
+	}
+
+	// Set property "Protocol":
+	if binding.Protocol != nil {
+		protocol := *binding.Protocol
+		result.Protocol = &protocol
+	}
+	return result, nil
+}
+
+// NewEmptyARMValue returns an empty ARM value suitable for deserializing into
+func (binding *Binding) NewEmptyARMValue() genruntime.ARMResourceStatus {
+	return &arm.Binding{}
+}
+
+// PopulateFromARM populates a Kubernetes CRD object from an Azure ARM object
+func (binding *Binding) PopulateFromARM(owner genruntime.ArbitraryOwnerReference, armInput interface{}) error {
+	typedInput, ok := armInput.(arm.Binding)
+	if !ok {
+		return fmt.Errorf("unexpected type supplied for PopulateFromARM() function. Expected arm.Binding, got %T", armInput)
+	}
+
+	// Set property "Cert":
+	if typedInput.Cert != nil {
+		var cert1 Cert
+		err := cert1.PopulateFromARM(owner, *typedInput.Cert)
+		if err != nil {
+			return err
+		}
+		cert := cert1
+		binding.Cert = &cert
+	}
+
+	// Set property "HostName":
+	if typedInput.HostName != nil {
+		hostName := *typedInput.HostName
+		binding.HostName = &hostName
+	}
+
+	// Set property "IpAddress":
+	if typedInput.IpAddress != nil {
+		ipAddress := *typedInput.IpAddress
+		binding.IpAddress = &ipAddress
+	}
+
+	// Set property "Port":
+	if typedInput.Port != nil {
+		port := *typedInput.Port
+		binding.Port = &port
+	}
+
+	// Set property "PortMapping":
+	if typedInput.PortMapping != nil {
+		var portMapping1 PortMapping
+		err := portMapping1.PopulateFromARM(owner, *typedInput.PortMapping)
+		if err != nil {
+			return err
+		}
+		portMapping := portMapping1
+		binding.PortMapping = &portMapping
+	}
+
+	// Set property "Protocol":
+	if typedInput.Protocol != nil {
+		protocol := *typedInput.Protocol
+		binding.Protocol = &protocol
+	}
+
+	// No error
+	return nil
+}
+
+// AssignProperties_From_Binding populates our Binding from the provided source Binding
+func (binding *Binding) AssignProperties_From_Binding(source *storage.Binding) error {
+
+	// Cert
+	if source.Cert != nil {
+		var cert Cert
+		err := cert.AssignProperties_From_Cert(source.Cert)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_From_Cert() to populate field Cert")
+		}
+		binding.Cert = &cert
+	} else {
+		binding.Cert = nil
+	}
+
+	// HostName
+	binding.HostName = genruntime.ClonePointerToString(source.HostName)
+
+	// IpAddress
+	binding.IpAddress = genruntime.ClonePointerToString(source.IpAddress)
+
+	// Port
+	binding.Port = genruntime.ClonePointerToString(source.Port)
+
+	// PortMapping
+	if source.PortMapping != nil {
+		var portMapping PortMapping
+		err := portMapping.AssignProperties_From_PortMapping(source.PortMapping)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_From_PortMapping() to populate field PortMapping")
+		}
+		binding.PortMapping = &portMapping
+	} else {
+		binding.PortMapping = nil
+	}
+
+	// Protocol
+	binding.Protocol = genruntime.ClonePointerToString(source.Protocol)
+
+	// No error
+	return nil
+}
+
+// AssignProperties_To_Binding populates the provided destination Binding from our Binding
+func (binding *Binding) AssignProperties_To_Binding(destination *storage.Binding) error {
+	// Create a new property bag
+	propertyBag := genruntime.NewPropertyBag()
+
+	// Cert
+	if binding.Cert != nil {
+		var cert storage.Cert
+		err := binding.Cert.AssignProperties_To_Cert(&cert)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_To_Cert() to populate field Cert")
+		}
+		destination.Cert = &cert
+	} else {
+		destination.Cert = nil
+	}
+
+	// HostName
+	destination.HostName = genruntime.ClonePointerToString(binding.HostName)
+
+	// IpAddress
+	destination.IpAddress = genruntime.ClonePointerToString(binding.IpAddress)
+
+	// Port
+	destination.Port = genruntime.ClonePointerToString(binding.Port)
+
+	// PortMapping
+	if binding.PortMapping != nil {
+		var portMapping storage.PortMapping
+		err := binding.PortMapping.AssignProperties_To_PortMapping(&portMapping)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_To_PortMapping() to populate field PortMapping")
+		}
+		destination.PortMapping = &portMapping
+	} else {
+		destination.PortMapping = nil
+	}
+
+	// Protocol
+	destination.Protocol = genruntime.ClonePointerToString(binding.Protocol)
+
+	// Update the property bag
+	if len(propertyBag) > 0 {
+		destination.PropertyBag = propertyBag
+	} else {
+		destination.PropertyBag = nil
+	}
+
+	// No error
+	return nil
+}
+
+// Initialize_From_Binding_STATUS populates our Binding from the provided source Binding_STATUS
+func (binding *Binding) Initialize_From_Binding_STATUS(source *Binding_STATUS) error {
+
+	// Cert
+	if source.Cert != nil {
+		var cert Cert
+		err := cert.Initialize_From_Cert_STATUS(source.Cert)
+		if err != nil {
+			return eris.Wrap(err, "calling Initialize_From_Cert_STATUS() to populate field Cert")
+		}
+		binding.Cert = &cert
+	} else {
+		binding.Cert = nil
+	}
+
+	// HostName
+	binding.HostName = genruntime.ClonePointerToString(source.HostName)
+
+	// IpAddress
+	binding.IpAddress = genruntime.ClonePointerToString(source.IpAddress)
+
+	// Port
+	binding.Port = genruntime.ClonePointerToString(source.Port)
+
+	// PortMapping
+	if source.PortMapping != nil {
+		var portMapping PortMapping
+		err := portMapping.Initialize_From_PortMapping_STATUS(source.PortMapping)
+		if err != nil {
+			return eris.Wrap(err, "calling Initialize_From_PortMapping_STATUS() to populate field PortMapping")
+		}
+		binding.PortMapping = &portMapping
+	} else {
+		binding.PortMapping = nil
+	}
+
+	// Protocol
+	binding.Protocol = genruntime.ClonePointerToString(source.Protocol)
+
+	// No error
+	return nil
+}
+
+// Binding for a web application.
+type Binding_STATUS struct {
+	// Cert: WebApplication certificate.
+	Cert *Cert_STATUS `json:"cert,omitempty"`
+
+	// HostName: Gets or sets the binding host name.
+	HostName *string `json:"hostName,omitempty"`
+
+	// Id: Gets the ID.
+	Id *string `json:"id,omitempty"`
+
+	// IpAddress: Gets or sets the IP Address.
+	IpAddress *string `json:"ipAddress,omitempty"`
+
+	// Port: Gets or sets the application port.
+	Port *string `json:"port,omitempty"`
+
+	// PortMapping: WebApplication port mapping.
+	PortMapping *PortMapping_STATUS `json:"portMapping,omitempty"`
+
+	// Protocol: Gets or sets the protocol.
+	Protocol *string `json:"protocol,omitempty"`
+}
+
+var _ genruntime.FromARMConverter = &Binding_STATUS{}
+
+// NewEmptyARMValue returns an empty ARM value suitable for deserializing into
+func (binding *Binding_STATUS) NewEmptyARMValue() genruntime.ARMResourceStatus {
+	return &arm.Binding_STATUS{}
+}
+
+// PopulateFromARM populates a Kubernetes CRD object from an Azure ARM object
+func (binding *Binding_STATUS) PopulateFromARM(owner genruntime.ArbitraryOwnerReference, armInput interface{}) error {
+	typedInput, ok := armInput.(arm.Binding_STATUS)
+	if !ok {
+		return fmt.Errorf("unexpected type supplied for PopulateFromARM() function. Expected arm.Binding_STATUS, got %T", armInput)
+	}
+
+	// Set property "Cert":
+	if typedInput.Cert != nil {
+		var cert1 Cert_STATUS
+		err := cert1.PopulateFromARM(owner, *typedInput.Cert)
+		if err != nil {
+			return err
+		}
+		cert := cert1
+		binding.Cert = &cert
+	}
+
+	// Set property "HostName":
+	if typedInput.HostName != nil {
+		hostName := *typedInput.HostName
+		binding.HostName = &hostName
+	}
+
+	// Set property "Id":
+	if typedInput.Id != nil {
+		id := *typedInput.Id
+		binding.Id = &id
+	}
+
+	// Set property "IpAddress":
+	if typedInput.IpAddress != nil {
+		ipAddress := *typedInput.IpAddress
+		binding.IpAddress = &ipAddress
+	}
+
+	// Set property "Port":
+	if typedInput.Port != nil {
+		port := *typedInput.Port
+		binding.Port = &port
+	}
+
+	// Set property "PortMapping":
+	if typedInput.PortMapping != nil {
+		var portMapping1 PortMapping_STATUS
+		err := portMapping1.PopulateFromARM(owner, *typedInput.PortMapping)
+		if err != nil {
+			return err
+		}
+		portMapping := portMapping1
+		binding.PortMapping = &portMapping
+	}
+
+	// Set property "Protocol":
+	if typedInput.Protocol != nil {
+		protocol := *typedInput.Protocol
+		binding.Protocol = &protocol
+	}
+
+	// No error
+	return nil
+}
+
+// AssignProperties_From_Binding_STATUS populates our Binding_STATUS from the provided source Binding_STATUS
+func (binding *Binding_STATUS) AssignProperties_From_Binding_STATUS(source *storage.Binding_STATUS) error {
+
+	// Cert
+	if source.Cert != nil {
+		var cert Cert_STATUS
+		err := cert.AssignProperties_From_Cert_STATUS(source.Cert)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_From_Cert_STATUS() to populate field Cert")
+		}
+		binding.Cert = &cert
+	} else {
+		binding.Cert = nil
+	}
+
+	// HostName
+	binding.HostName = genruntime.ClonePointerToString(source.HostName)
+
+	// Id
+	binding.Id = genruntime.ClonePointerToString(source.Id)
+
+	// IpAddress
+	binding.IpAddress = genruntime.ClonePointerToString(source.IpAddress)
+
+	// Port
+	binding.Port = genruntime.ClonePointerToString(source.Port)
+
+	// PortMapping
+	if source.PortMapping != nil {
+		var portMapping PortMapping_STATUS
+		err := portMapping.AssignProperties_From_PortMapping_STATUS(source.PortMapping)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_From_PortMapping_STATUS() to populate field PortMapping")
+		}
+		binding.PortMapping = &portMapping
+	} else {
+		binding.PortMapping = nil
+	}
+
+	// Protocol
+	binding.Protocol = genruntime.ClonePointerToString(source.Protocol)
+
+	// No error
+	return nil
+}
+
+// AssignProperties_To_Binding_STATUS populates the provided destination Binding_STATUS from our Binding_STATUS
+func (binding *Binding_STATUS) AssignProperties_To_Binding_STATUS(destination *storage.Binding_STATUS) error {
+	// Create a new property bag
+	propertyBag := genruntime.NewPropertyBag()
+
+	// Cert
+	if binding.Cert != nil {
+		var cert storage.Cert_STATUS
+		err := binding.Cert.AssignProperties_To_Cert_STATUS(&cert)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_To_Cert_STATUS() to populate field Cert")
+		}
+		destination.Cert = &cert
+	} else {
+		destination.Cert = nil
+	}
+
+	// HostName
+	destination.HostName = genruntime.ClonePointerToString(binding.HostName)
+
+	// Id
+	destination.Id = genruntime.ClonePointerToString(binding.Id)
+
+	// IpAddress
+	destination.IpAddress = genruntime.ClonePointerToString(binding.IpAddress)
+
+	// Port
+	destination.Port = genruntime.ClonePointerToString(binding.Port)
+
+	// PortMapping
+	if binding.PortMapping != nil {
+		var portMapping storage.PortMapping_STATUS
+		err := binding.PortMapping.AssignProperties_To_PortMapping_STATUS(&portMapping)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_To_PortMapping_STATUS() to populate field PortMapping")
+		}
+		destination.PortMapping = &portMapping
+	} else {
+		destination.PortMapping = nil
+	}
+
+	// Protocol
+	destination.Protocol = genruntime.ClonePointerToString(binding.Protocol)
+
+	// Update the property bag
+	if len(propertyBag) > 0 {
+		destination.PropertyBag = propertyBag
+	} else {
+		destination.PropertyBag = nil
+	}
+
+	// No error
+	return nil
+}
+
+// Class for container image properties.
+type ContainerImageProperties struct {
+	// Dockerfile: Gets or sets the dockerfile for the container image.
+	Dockerfile *string `json:"dockerfile,omitempty"`
+
+	// ImageName: Gets or sets the container image name.
+	ImageName *string `json:"imageName,omitempty"`
+
+	// ImageTag: Gets or sets the container image tag.
+	ImageTag *string `json:"imageTag,omitempty"`
+
+	// RegistryProperties: Class for ACR Properties.
+	RegistryProperties *ACRProperties `json:"registryProperties,omitempty"`
+
+	// RunId: Gets or sets the RunId.
+	RunId *string `json:"runId,omitempty"`
+
+	// RunStatus: Gets or sets the RunStatus.
+	RunStatus *string `json:"runStatus,omitempty"`
+}
+
+var _ genruntime.ARMTransformer = &ContainerImageProperties{}
+
+// ConvertToARM converts from a Kubernetes CRD object to an ARM object
+func (properties *ContainerImageProperties) ConvertToARM(resolved genruntime.ConvertToARMResolvedDetails) (interface{}, error) {
+	if properties == nil {
+		return nil, nil
+	}
+	result := &arm.ContainerImageProperties{}
+
+	// Set property "Dockerfile":
+	if properties.Dockerfile != nil {
+		dockerfile := *properties.Dockerfile
+		result.Dockerfile = &dockerfile
+	}
+
+	// Set property "ImageName":
+	if properties.ImageName != nil {
+		imageName := *properties.ImageName
+		result.ImageName = &imageName
+	}
+
+	// Set property "ImageTag":
+	if properties.ImageTag != nil {
+		imageTag := *properties.ImageTag
+		result.ImageTag = &imageTag
+	}
+
+	// Set property "RegistryProperties":
+	if properties.RegistryProperties != nil {
+		registryProperties_ARM, err := properties.RegistryProperties.ConvertToARM(resolved)
+		if err != nil {
+			return nil, err
+		}
+		registryProperties := *registryProperties_ARM.(*arm.ACRProperties)
+		result.RegistryProperties = &registryProperties
+	}
+
+	// Set property "RunId":
+	if properties.RunId != nil {
+		runId := *properties.RunId
+		result.RunId = &runId
+	}
+
+	// Set property "RunStatus":
+	if properties.RunStatus != nil {
+		runStatus := *properties.RunStatus
+		result.RunStatus = &runStatus
+	}
+	return result, nil
+}
+
+// NewEmptyARMValue returns an empty ARM value suitable for deserializing into
+func (properties *ContainerImageProperties) NewEmptyARMValue() genruntime.ARMResourceStatus {
+	return &arm.ContainerImageProperties{}
+}
+
+// PopulateFromARM populates a Kubernetes CRD object from an Azure ARM object
+func (properties *ContainerImageProperties) PopulateFromARM(owner genruntime.ArbitraryOwnerReference, armInput interface{}) error {
+	typedInput, ok := armInput.(arm.ContainerImageProperties)
+	if !ok {
+		return fmt.Errorf("unexpected type supplied for PopulateFromARM() function. Expected arm.ContainerImageProperties, got %T", armInput)
+	}
+
+	// Set property "Dockerfile":
+	if typedInput.Dockerfile != nil {
+		dockerfile := *typedInput.Dockerfile
+		properties.Dockerfile = &dockerfile
+	}
+
+	// Set property "ImageName":
+	if typedInput.ImageName != nil {
+		imageName := *typedInput.ImageName
+		properties.ImageName = &imageName
+	}
+
+	// Set property "ImageTag":
+	if typedInput.ImageTag != nil {
+		imageTag := *typedInput.ImageTag
+		properties.ImageTag = &imageTag
+	}
+
+	// Set property "RegistryProperties":
+	if typedInput.RegistryProperties != nil {
+		var registryProperties1 ACRProperties
+		err := registryProperties1.PopulateFromARM(owner, *typedInput.RegistryProperties)
+		if err != nil {
+			return err
+		}
+		registryProperties := registryProperties1
+		properties.RegistryProperties = &registryProperties
+	}
+
+	// Set property "RunId":
+	if typedInput.RunId != nil {
+		runId := *typedInput.RunId
+		properties.RunId = &runId
+	}
+
+	// Set property "RunStatus":
+	if typedInput.RunStatus != nil {
+		runStatus := *typedInput.RunStatus
+		properties.RunStatus = &runStatus
+	}
+
+	// No error
+	return nil
+}
+
+// AssignProperties_From_ContainerImageProperties populates our ContainerImageProperties from the provided source ContainerImageProperties
+func (properties *ContainerImageProperties) AssignProperties_From_ContainerImageProperties(source *storage.ContainerImageProperties) error {
+
+	// Dockerfile
+	properties.Dockerfile = genruntime.ClonePointerToString(source.Dockerfile)
+
+	// ImageName
+	properties.ImageName = genruntime.ClonePointerToString(source.ImageName)
+
+	// ImageTag
+	properties.ImageTag = genruntime.ClonePointerToString(source.ImageTag)
+
+	// RegistryProperties
+	if source.RegistryProperties != nil {
+		var registryProperty ACRProperties
+		err := registryProperty.AssignProperties_From_ACRProperties(source.RegistryProperties)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_From_ACRProperties() to populate field RegistryProperties")
+		}
+		properties.RegistryProperties = &registryProperty
+	} else {
+		properties.RegistryProperties = nil
+	}
+
+	// RunId
+	properties.RunId = genruntime.ClonePointerToString(source.RunId)
+
+	// RunStatus
+	properties.RunStatus = genruntime.ClonePointerToString(source.RunStatus)
+
+	// No error
+	return nil
+}
+
+// AssignProperties_To_ContainerImageProperties populates the provided destination ContainerImageProperties from our ContainerImageProperties
+func (properties *ContainerImageProperties) AssignProperties_To_ContainerImageProperties(destination *storage.ContainerImageProperties) error {
+	// Create a new property bag
+	propertyBag := genruntime.NewPropertyBag()
+
+	// Dockerfile
+	destination.Dockerfile = genruntime.ClonePointerToString(properties.Dockerfile)
+
+	// ImageName
+	destination.ImageName = genruntime.ClonePointerToString(properties.ImageName)
+
+	// ImageTag
+	destination.ImageTag = genruntime.ClonePointerToString(properties.ImageTag)
+
+	// RegistryProperties
+	if properties.RegistryProperties != nil {
+		var registryProperty storage.ACRProperties
+		err := properties.RegistryProperties.AssignProperties_To_ACRProperties(&registryProperty)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_To_ACRProperties() to populate field RegistryProperties")
+		}
+		destination.RegistryProperties = &registryProperty
+	} else {
+		destination.RegistryProperties = nil
+	}
+
+	// RunId
+	destination.RunId = genruntime.ClonePointerToString(properties.RunId)
+
+	// RunStatus
+	destination.RunStatus = genruntime.ClonePointerToString(properties.RunStatus)
+
+	// Update the property bag
+	if len(propertyBag) > 0 {
+		destination.PropertyBag = propertyBag
+	} else {
+		destination.PropertyBag = nil
+	}
+
+	// No error
+	return nil
+}
+
+// Initialize_From_ContainerImageProperties_STATUS populates our ContainerImageProperties from the provided source ContainerImageProperties_STATUS
+func (properties *ContainerImageProperties) Initialize_From_ContainerImageProperties_STATUS(source *ContainerImageProperties_STATUS) error {
+
+	// Dockerfile
+	properties.Dockerfile = genruntime.ClonePointerToString(source.Dockerfile)
+
+	// ImageName
+	properties.ImageName = genruntime.ClonePointerToString(source.ImageName)
+
+	// ImageTag
+	properties.ImageTag = genruntime.ClonePointerToString(source.ImageTag)
+
+	// RegistryProperties
+	if source.RegistryProperties != nil {
+		var registryProperty ACRProperties
+		err := registryProperty.Initialize_From_ACRProperties_STATUS(source.RegistryProperties)
+		if err != nil {
+			return eris.Wrap(err, "calling Initialize_From_ACRProperties_STATUS() to populate field RegistryProperties")
+		}
+		properties.RegistryProperties = &registryProperty
+	} else {
+		properties.RegistryProperties = nil
+	}
+
+	// RunId
+	properties.RunId = genruntime.ClonePointerToString(source.RunId)
+
+	// RunStatus
+	properties.RunStatus = genruntime.ClonePointerToString(source.RunStatus)
+
+	// No error
+	return nil
+}
+
+// Class for container image properties.
+type ContainerImageProperties_STATUS struct {
+	// Dockerfile: Gets or sets the dockerfile for the container image.
+	Dockerfile *string `json:"dockerfile,omitempty"`
+
+	// Id: Gets the ID.
+	Id *string `json:"id,omitempty"`
+
+	// ImageName: Gets or sets the container image name.
+	ImageName *string `json:"imageName,omitempty"`
+
+	// ImageTag: Gets or sets the container image tag.
+	ImageTag *string `json:"imageTag,omitempty"`
+
+	// RegistryProperties: Class for ACR Properties.
+	RegistryProperties *ACRProperties_STATUS `json:"registryProperties,omitempty"`
+
+	// RunId: Gets or sets the RunId.
+	RunId *string `json:"runId,omitempty"`
+
+	// RunStatus: Gets or sets the RunStatus.
+	RunStatus *string `json:"runStatus,omitempty"`
+}
+
+var _ genruntime.FromARMConverter = &ContainerImageProperties_STATUS{}
+
+// NewEmptyARMValue returns an empty ARM value suitable for deserializing into
+func (properties *ContainerImageProperties_STATUS) NewEmptyARMValue() genruntime.ARMResourceStatus {
+	return &arm.ContainerImageProperties_STATUS{}
+}
+
+// PopulateFromARM populates a Kubernetes CRD object from an Azure ARM object
+func (properties *ContainerImageProperties_STATUS) PopulateFromARM(owner genruntime.ArbitraryOwnerReference, armInput interface{}) error {
+	typedInput, ok := armInput.(arm.ContainerImageProperties_STATUS)
+	if !ok {
+		return fmt.Errorf("unexpected type supplied for PopulateFromARM() function. Expected arm.ContainerImageProperties_STATUS, got %T", armInput)
+	}
+
+	// Set property "Dockerfile":
+	if typedInput.Dockerfile != nil {
+		dockerfile := *typedInput.Dockerfile
+		properties.Dockerfile = &dockerfile
+	}
+
+	// Set property "Id":
+	if typedInput.Id != nil {
+		id := *typedInput.Id
+		properties.Id = &id
+	}
+
+	// Set property "ImageName":
+	if typedInput.ImageName != nil {
+		imageName := *typedInput.ImageName
+		properties.ImageName = &imageName
+	}
+
+	// Set property "ImageTag":
+	if typedInput.ImageTag != nil {
+		imageTag := *typedInput.ImageTag
+		properties.ImageTag = &imageTag
+	}
+
+	// Set property "RegistryProperties":
+	if typedInput.RegistryProperties != nil {
+		var registryProperties1 ACRProperties_STATUS
+		err := registryProperties1.PopulateFromARM(owner, *typedInput.RegistryProperties)
+		if err != nil {
+			return err
+		}
+		registryProperties := registryProperties1
+		properties.RegistryProperties = &registryProperties
+	}
+
+	// Set property "RunId":
+	if typedInput.RunId != nil {
+		runId := *typedInput.RunId
+		properties.RunId = &runId
+	}
+
+	// Set property "RunStatus":
+	if typedInput.RunStatus != nil {
+		runStatus := *typedInput.RunStatus
+		properties.RunStatus = &runStatus
+	}
+
+	// No error
+	return nil
+}
+
+// AssignProperties_From_ContainerImageProperties_STATUS populates our ContainerImageProperties_STATUS from the provided source ContainerImageProperties_STATUS
+func (properties *ContainerImageProperties_STATUS) AssignProperties_From_ContainerImageProperties_STATUS(source *storage.ContainerImageProperties_STATUS) error {
+
+	// Dockerfile
+	properties.Dockerfile = genruntime.ClonePointerToString(source.Dockerfile)
+
+	// Id
+	properties.Id = genruntime.ClonePointerToString(source.Id)
+
+	// ImageName
+	properties.ImageName = genruntime.ClonePointerToString(source.ImageName)
+
+	// ImageTag
+	properties.ImageTag = genruntime.ClonePointerToString(source.ImageTag)
+
+	// RegistryProperties
+	if source.RegistryProperties != nil {
+		var registryProperty ACRProperties_STATUS
+		err := registryProperty.AssignProperties_From_ACRProperties_STATUS(source.RegistryProperties)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_From_ACRProperties_STATUS() to populate field RegistryProperties")
+		}
+		properties.RegistryProperties = &registryProperty
+	} else {
+		properties.RegistryProperties = nil
+	}
+
+	// RunId
+	properties.RunId = genruntime.ClonePointerToString(source.RunId)
+
+	// RunStatus
+	properties.RunStatus = genruntime.ClonePointerToString(source.RunStatus)
+
+	// No error
+	return nil
+}
+
+// AssignProperties_To_ContainerImageProperties_STATUS populates the provided destination ContainerImageProperties_STATUS from our ContainerImageProperties_STATUS
+func (properties *ContainerImageProperties_STATUS) AssignProperties_To_ContainerImageProperties_STATUS(destination *storage.ContainerImageProperties_STATUS) error {
+	// Create a new property bag
+	propertyBag := genruntime.NewPropertyBag()
+
+	// Dockerfile
+	destination.Dockerfile = genruntime.ClonePointerToString(properties.Dockerfile)
+
+	// Id
+	destination.Id = genruntime.ClonePointerToString(properties.Id)
+
+	// ImageName
+	destination.ImageName = genruntime.ClonePointerToString(properties.ImageName)
+
+	// ImageTag
+	destination.ImageTag = genruntime.ClonePointerToString(properties.ImageTag)
+
+	// RegistryProperties
+	if properties.RegistryProperties != nil {
+		var registryProperty storage.ACRProperties_STATUS
+		err := properties.RegistryProperties.AssignProperties_To_ACRProperties_STATUS(&registryProperty)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_To_ACRProperties_STATUS() to populate field RegistryProperties")
+		}
+		destination.RegistryProperties = &registryProperty
+	} else {
+		destination.RegistryProperties = nil
+	}
+
+	// RunId
+	destination.RunId = genruntime.ClonePointerToString(properties.RunId)
+
+	// RunStatus
+	destination.RunStatus = genruntime.ClonePointerToString(properties.RunStatus)
+
+	// Update the property bag
+	if len(propertyBag) > 0 {
+		destination.PropertyBag = propertyBag
+	} else {
+		destination.PropertyBag = nil
+	}
+
+	// No error
+	return nil
+}
+
+// Class for deployed resource properties.
+type DeployedResourcesProperties_STATUS struct {
+	// Context: Gets or sets the context of deployed resources.
+	Context *string `json:"context,omitempty"`
+
+	// DeployedResourceId: Gets or sets the deployed resource id.
+	DeployedResourceId *string `json:"deployedResourceId,omitempty"`
+
+	// DeploymentTimestamp: Gets or sets the deployment timestamp.
+	DeploymentTimestamp *string `json:"deploymentTimestamp,omitempty"`
+
+	// DisplayName: Gets or sets the name of deployed resources.
+	DisplayName *string `json:"displayName,omitempty"`
+
+	// Id: Gets or sets the ID.
+	Id *string `json:"id,omitempty"`
+
+	// IsCleanUpDone: Gets or sets a value indicating whether resources are cleaned up from target.
+	IsCleanUpDone *bool `json:"isCleanUpDone,omitempty"`
+
+	// IsTestMigration: Gets or sets a value indicating whether scenario is test migration.
+	IsTestMigration *bool `json:"isTestMigration,omitempty"`
+
+	// Status: Gets or sets the status of deployed resources.
+	Status *string `json:"status,omitempty"`
+
+	// Type: Gets or sets the type of deployed resources.
+	Type *string `json:"type,omitempty"`
+}
+
+var _ genruntime.FromARMConverter = &DeployedResourcesProperties_STATUS{}
+
+// NewEmptyARMValue returns an empty ARM value suitable for deserializing into
+func (properties *DeployedResourcesProperties_STATUS) NewEmptyARMValue() genruntime.ARMResourceStatus {
+	return &arm.DeployedResourcesProperties_STATUS{}
+}
+
+// PopulateFromARM populates a Kubernetes CRD object from an Azure ARM object
+func (properties *DeployedResourcesProperties_STATUS) PopulateFromARM(owner genruntime.ArbitraryOwnerReference, armInput interface{}) error {
+	typedInput, ok := armInput.(arm.DeployedResourcesProperties_STATUS)
+	if !ok {
+		return fmt.Errorf("unexpected type supplied for PopulateFromARM() function. Expected arm.DeployedResourcesProperties_STATUS, got %T", armInput)
+	}
+
+	// Set property "Context":
+	if typedInput.Context != nil {
+		context := *typedInput.Context
+		properties.Context = &context
+	}
+
+	// Set property "DeployedResourceId":
+	if typedInput.DeployedResourceId != nil {
+		deployedResourceId := *typedInput.DeployedResourceId
+		properties.DeployedResourceId = &deployedResourceId
+	}
+
+	// Set property "DeploymentTimestamp":
+	if typedInput.DeploymentTimestamp != nil {
+		deploymentTimestamp := *typedInput.DeploymentTimestamp
+		properties.DeploymentTimestamp = &deploymentTimestamp
+	}
+
+	// Set property "DisplayName":
+	if typedInput.DisplayName != nil {
+		displayName := *typedInput.DisplayName
+		properties.DisplayName = &displayName
+	}
+
+	// Set property "Id":
+	if typedInput.Id != nil {
+		id := *typedInput.Id
+		properties.Id = &id
+	}
+
+	// Set property "IsCleanUpDone":
+	if typedInput.IsCleanUpDone != nil {
+		isCleanUpDone := *typedInput.IsCleanUpDone
+		properties.IsCleanUpDone = &isCleanUpDone
+	}
+
+	// Set property "IsTestMigration":
+	if typedInput.IsTestMigration != nil {
+		isTestMigration := *typedInput.IsTestMigration
+		properties.IsTestMigration = &isTestMigration
+	}
+
+	// Set property "Status":
+	if typedInput.Status != nil {
+		status := *typedInput.Status
+		properties.Status = &status
+	}
+
+	// Set property "Type":
+	if typedInput.Type != nil {
+		typeVar := *typedInput.Type
+		properties.Type = &typeVar
+	}
+
+	// No error
+	return nil
+}
+
+// AssignProperties_From_DeployedResourcesProperties_STATUS populates our DeployedResourcesProperties_STATUS from the provided source DeployedResourcesProperties_STATUS
+func (properties *DeployedResourcesProperties_STATUS) AssignProperties_From_DeployedResourcesProperties_STATUS(source *storage.DeployedResourcesProperties_STATUS) error {
+
+	// Context
+	properties.Context = genruntime.ClonePointerToString(source.Context)
+
+	// DeployedResourceId
+	properties.DeployedResourceId = genruntime.ClonePointerToString(source.DeployedResourceId)
+
+	// DeploymentTimestamp
+	properties.DeploymentTimestamp = genruntime.ClonePointerToString(source.DeploymentTimestamp)
+
+	// DisplayName
+	properties.DisplayName = genruntime.ClonePointerToString(source.DisplayName)
+
+	// Id
+	properties.Id = genruntime.ClonePointerToString(source.Id)
+
+	// IsCleanUpDone
+	if source.IsCleanUpDone != nil {
+		isCleanUpDone := *source.IsCleanUpDone
+		properties.IsCleanUpDone = &isCleanUpDone
+	} else {
+		properties.IsCleanUpDone = nil
+	}
+
+	// IsTestMigration
+	if source.IsTestMigration != nil {
+		isTestMigration := *source.IsTestMigration
+		properties.IsTestMigration = &isTestMigration
+	} else {
+		properties.IsTestMigration = nil
+	}
+
+	// Status
+	properties.Status = genruntime.ClonePointerToString(source.Status)
+
+	// Type
+	properties.Type = genruntime.ClonePointerToString(source.Type)
+
+	// No error
+	return nil
+}
+
+// AssignProperties_To_DeployedResourcesProperties_STATUS populates the provided destination DeployedResourcesProperties_STATUS from our DeployedResourcesProperties_STATUS
+func (properties *DeployedResourcesProperties_STATUS) AssignProperties_To_DeployedResourcesProperties_STATUS(destination *storage.DeployedResourcesProperties_STATUS) error {
+	// Create a new property bag
+	propertyBag := genruntime.NewPropertyBag()
+
+	// Context
+	destination.Context = genruntime.ClonePointerToString(properties.Context)
+
+	// DeployedResourceId
+	destination.DeployedResourceId = genruntime.ClonePointerToString(properties.DeployedResourceId)
+
+	// DeploymentTimestamp
+	destination.DeploymentTimestamp = genruntime.ClonePointerToString(properties.DeploymentTimestamp)
+
+	// DisplayName
+	destination.DisplayName = genruntime.ClonePointerToString(properties.DisplayName)
+
+	// Id
+	destination.Id = genruntime.ClonePointerToString(properties.Id)
+
+	// IsCleanUpDone
+	if properties.IsCleanUpDone != nil {
+		isCleanUpDone := *properties.IsCleanUpDone
+		destination.IsCleanUpDone = &isCleanUpDone
+	} else {
+		destination.IsCleanUpDone = nil
+	}
+
+	// IsTestMigration
+	if properties.IsTestMigration != nil {
+		isTestMigration := *properties.IsTestMigration
+		destination.IsTestMigration = &isTestMigration
+	} else {
+		destination.IsTestMigration = nil
+	}
+
+	// Status
+	destination.Status = genruntime.ClonePointerToString(properties.Status)
+
+	// Type
+	destination.Type = genruntime.ClonePointerToString(properties.Type)
+
+	// Update the property bag
+	if len(propertyBag) > 0 {
+		destination.PropertyBag = propertyBag
+	} else {
+		destination.PropertyBag = nil
+	}
+
+	// No error
+	return nil
+}
+
+// Class for GMSA authentication details to configure Active Directory connectivity.
+type GmsaAuthenticationProperties struct {
+	// AdDomainControllerDns: Gets or sets the list of dns server that can resolve the Active Directory Domain Name/Address.
+	AdDomainControllerDns *string `json:"adDomainControllerDns,omitempty"`
+
+	// AdDomainFqdn: Gets or sets the FQDN of the Active Directory Domain. For e.g. 'contoso.local',
+	// 'fareast.corp.microsoft.com' etc.
+	AdDomainFqdn  *string                        `json:"adDomainFqdn,omitempty"`
+	AkvProperties *KeyVaultSecretStoreProperties `json:"akvProperties,omitempty"`
+
+	// DomainAdminPassword: Gets or sets the password of the user specified by
+	// RestApi.Controllers.V2022_05_01_preview.Models.WorkloadDeployment.Gmsa.GmsaAuthenticationProperties.DomainAdminUsername.
+	DomainAdminPassword *genruntime.SecretReference `json:"domainAdminPassword,omitempty"`
+
+	// DomainAdminUsername: Gets or sets the name of the user having admin rights on the Active Directory Domain Controller.
+	DomainAdminUsername *string `json:"domainAdminUsername,omitempty"`
+
+	// DomainControllerAddress: Gets or sets the address of the Active Directory Domain Controller running Domain Services.
+	DomainControllerAddress *string `json:"domainControllerAddress,omitempty"`
+
+	// GmsaAccountName: Gets or sets the name to be used for GMSA.
+	GmsaAccountName *string `json:"gmsaAccountName,omitempty"`
+
+	// GmsaUserPassword: Gets or sets the password of the user specified by
+	// RestApi.Controllers.V2022_05_01_preview.Models.WorkloadDeployment.Gmsa.GmsaAuthenticationProperties.GmsaUsername.
+	GmsaUserPassword *genruntime.SecretReference `json:"gmsaUserPassword,omitempty"`
+
+	// GmsaUsername: Gets or sets username of the user having authorization to access GMSA on Active Directory.
+	GmsaUsername *string `json:"gmsaUsername,omitempty"`
+}
+
+var _ genruntime.ARMTransformer = &GmsaAuthenticationProperties{}
+
+// ConvertToARM converts from a Kubernetes CRD object to an ARM object
+func (properties *GmsaAuthenticationProperties) ConvertToARM(resolved genruntime.ConvertToARMResolvedDetails) (interface{}, error) {
+	if properties == nil {
+		return nil, nil
+	}
+	result := &arm.GmsaAuthenticationProperties{}
+
+	// Set property "AdDomainControllerDns":
+	if properties.AdDomainControllerDns != nil {
+		adDomainControllerDns := *properties.AdDomainControllerDns
+		result.AdDomainControllerDns = &adDomainControllerDns
+	}
+
+	// Set property "AdDomainFqdn":
+	if properties.AdDomainFqdn != nil {
+		adDomainFqdn := *properties.AdDomainFqdn
+		result.AdDomainFqdn = &adDomainFqdn
+	}
+
+	// Set property "AkvProperties":
+	if properties.AkvProperties != nil {
+		akvProperties_ARM, err := properties.AkvProperties.ConvertToARM(resolved)
+		if err != nil {
+			return nil, err
+		}
+		akvProperties := *akvProperties_ARM.(*arm.KeyVaultSecretStoreProperties)
+		result.AkvProperties = &akvProperties
+	}
+
+	// Set property "DomainAdminPassword":
+	if properties.DomainAdminPassword != nil {
+		domainAdminPasswordSecret, err := resolved.ResolvedSecrets.Lookup(*properties.DomainAdminPassword)
+		if err != nil {
+			return nil, eris.Wrap(err, "looking up secret for property DomainAdminPassword")
+		}
+		domainAdminPassword := domainAdminPasswordSecret
+		result.DomainAdminPassword = &domainAdminPassword
+	}
+
+	// Set property "DomainAdminUsername":
+	if properties.DomainAdminUsername != nil {
+		domainAdminUsername := *properties.DomainAdminUsername
+		result.DomainAdminUsername = &domainAdminUsername
+	}
+
+	// Set property "DomainControllerAddress":
+	if properties.DomainControllerAddress != nil {
+		domainControllerAddress := *properties.DomainControllerAddress
+		result.DomainControllerAddress = &domainControllerAddress
+	}
+
+	// Set property "GmsaAccountName":
+	if properties.GmsaAccountName != nil {
+		gmsaAccountName := *properties.GmsaAccountName
+		result.GmsaAccountName = &gmsaAccountName
+	}
+
+	// Set property "GmsaUserPassword":
+	if properties.GmsaUserPassword != nil {
+		gmsaUserPasswordSecret, err := resolved.ResolvedSecrets.Lookup(*properties.GmsaUserPassword)
+		if err != nil {
+			return nil, eris.Wrap(err, "looking up secret for property GmsaUserPassword")
+		}
+		gmsaUserPassword := gmsaUserPasswordSecret
+		result.GmsaUserPassword = &gmsaUserPassword
+	}
+
+	// Set property "GmsaUsername":
+	if properties.GmsaUsername != nil {
+		gmsaUsername := *properties.GmsaUsername
+		result.GmsaUsername = &gmsaUsername
+	}
+	return result, nil
+}
+
+// NewEmptyARMValue returns an empty ARM value suitable for deserializing into
+func (properties *GmsaAuthenticationProperties) NewEmptyARMValue() genruntime.ARMResourceStatus {
+	return &arm.GmsaAuthenticationProperties{}
+}
+
+// PopulateFromARM populates a Kubernetes CRD object from an Azure ARM object
+func (properties *GmsaAuthenticationProperties) PopulateFromARM(owner genruntime.ArbitraryOwnerReference, armInput interface{}) error {
+	typedInput, ok := armInput.(arm.GmsaAuthenticationProperties)
+	if !ok {
+		return fmt.Errorf("unexpected type supplied for PopulateFromARM() function. Expected arm.GmsaAuthenticationProperties, got %T", armInput)
+	}
+
+	// Set property "AdDomainControllerDns":
+	if typedInput.AdDomainControllerDns != nil {
+		adDomainControllerDns := *typedInput.AdDomainControllerDns
+		properties.AdDomainControllerDns = &adDomainControllerDns
+	}
+
+	// Set property "AdDomainFqdn":
+	if typedInput.AdDomainFqdn != nil {
+		adDomainFqdn := *typedInput.AdDomainFqdn
+		properties.AdDomainFqdn = &adDomainFqdn
+	}
+
+	// Set property "AkvProperties":
+	if typedInput.AkvProperties != nil {
+		var akvProperties1 KeyVaultSecretStoreProperties
+		err := akvProperties1.PopulateFromARM(owner, *typedInput.AkvProperties)
+		if err != nil {
+			return err
+		}
+		akvProperties := akvProperties1
+		properties.AkvProperties = &akvProperties
+	}
+
+	// no assignment for property "DomainAdminPassword"
+
+	// Set property "DomainAdminUsername":
+	if typedInput.DomainAdminUsername != nil {
+		domainAdminUsername := *typedInput.DomainAdminUsername
+		properties.DomainAdminUsername = &domainAdminUsername
+	}
+
+	// Set property "DomainControllerAddress":
+	if typedInput.DomainControllerAddress != nil {
+		domainControllerAddress := *typedInput.DomainControllerAddress
+		properties.DomainControllerAddress = &domainControllerAddress
+	}
+
+	// Set property "GmsaAccountName":
+	if typedInput.GmsaAccountName != nil {
+		gmsaAccountName := *typedInput.GmsaAccountName
+		properties.GmsaAccountName = &gmsaAccountName
+	}
+
+	// no assignment for property "GmsaUserPassword"
+
+	// Set property "GmsaUsername":
+	if typedInput.GmsaUsername != nil {
+		gmsaUsername := *typedInput.GmsaUsername
+		properties.GmsaUsername = &gmsaUsername
+	}
+
+	// No error
+	return nil
+}
+
+// AssignProperties_From_GmsaAuthenticationProperties populates our GmsaAuthenticationProperties from the provided source GmsaAuthenticationProperties
+func (properties *GmsaAuthenticationProperties) AssignProperties_From_GmsaAuthenticationProperties(source *storage.GmsaAuthenticationProperties) error {
+
+	// AdDomainControllerDns
+	properties.AdDomainControllerDns = genruntime.ClonePointerToString(source.AdDomainControllerDns)
+
+	// AdDomainFqdn
+	properties.AdDomainFqdn = genruntime.ClonePointerToString(source.AdDomainFqdn)
+
+	// AkvProperties
+	if source.AkvProperties != nil {
+		var akvProperty KeyVaultSecretStoreProperties
+		err := akvProperty.AssignProperties_From_KeyVaultSecretStoreProperties(source.AkvProperties)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_From_KeyVaultSecretStoreProperties() to populate field AkvProperties")
+		}
+		properties.AkvProperties = &akvProperty
+	} else {
+		properties.AkvProperties = nil
+	}
+
+	// DomainAdminPassword
+	if source.DomainAdminPassword != nil {
+		domainAdminPassword := source.DomainAdminPassword.Copy()
+		properties.DomainAdminPassword = &domainAdminPassword
+	} else {
+		properties.DomainAdminPassword = nil
+	}
+
+	// DomainAdminUsername
+	properties.DomainAdminUsername = genruntime.ClonePointerToString(source.DomainAdminUsername)
+
+	// DomainControllerAddress
+	properties.DomainControllerAddress = genruntime.ClonePointerToString(source.DomainControllerAddress)
+
+	// GmsaAccountName
+	properties.GmsaAccountName = genruntime.ClonePointerToString(source.GmsaAccountName)
+
+	// GmsaUserPassword
+	if source.GmsaUserPassword != nil {
+		gmsaUserPassword := source.GmsaUserPassword.Copy()
+		properties.GmsaUserPassword = &gmsaUserPassword
+	} else {
+		properties.GmsaUserPassword = nil
+	}
+
+	// GmsaUsername
+	properties.GmsaUsername = genruntime.ClonePointerToString(source.GmsaUsername)
+
+	// No error
+	return nil
+}
+
+// AssignProperties_To_GmsaAuthenticationProperties populates the provided destination GmsaAuthenticationProperties from our GmsaAuthenticationProperties
+func (properties *GmsaAuthenticationProperties) AssignProperties_To_GmsaAuthenticationProperties(destination *storage.GmsaAuthenticationProperties) error {
+	// Create a new property bag
+	propertyBag := genruntime.NewPropertyBag()
+
+	// AdDomainControllerDns
+	destination.AdDomainControllerDns = genruntime.ClonePointerToString(properties.AdDomainControllerDns)
+
+	// AdDomainFqdn
+	destination.AdDomainFqdn = genruntime.ClonePointerToString(properties.AdDomainFqdn)
+
+	// AkvProperties
+	if properties.AkvProperties != nil {
+		var akvProperty storage.KeyVaultSecretStoreProperties
+		err := properties.AkvProperties.AssignProperties_To_KeyVaultSecretStoreProperties(&akvProperty)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_To_KeyVaultSecretStoreProperties() to populate field AkvProperties")
+		}
+		destination.AkvProperties = &akvProperty
+	} else {
+		destination.AkvProperties = nil
+	}
+
+	// DomainAdminPassword
+	if properties.DomainAdminPassword != nil {
+		domainAdminPassword := properties.DomainAdminPassword.Copy()
+		destination.DomainAdminPassword = &domainAdminPassword
+	} else {
+		destination.DomainAdminPassword = nil
+	}
+
+	// DomainAdminUsername
+	destination.DomainAdminUsername = genruntime.ClonePointerToString(properties.DomainAdminUsername)
+
+	// DomainControllerAddress
+	destination.DomainControllerAddress = genruntime.ClonePointerToString(properties.DomainControllerAddress)
+
+	// GmsaAccountName
+	destination.GmsaAccountName = genruntime.ClonePointerToString(properties.GmsaAccountName)
+
+	// GmsaUserPassword
+	if properties.GmsaUserPassword != nil {
+		gmsaUserPassword := properties.GmsaUserPassword.Copy()
+		destination.GmsaUserPassword = &gmsaUserPassword
+	} else {
+		destination.GmsaUserPassword = nil
+	}
+
+	// GmsaUsername
+	destination.GmsaUsername = genruntime.ClonePointerToString(properties.GmsaUsername)
+
+	// Update the property bag
+	if len(propertyBag) > 0 {
+		destination.PropertyBag = propertyBag
+	} else {
+		destination.PropertyBag = nil
+	}
+
+	// No error
+	return nil
+}
+
+// Initialize_From_GmsaAuthenticationProperties_STATUS populates our GmsaAuthenticationProperties from the provided source GmsaAuthenticationProperties_STATUS
+func (properties *GmsaAuthenticationProperties) Initialize_From_GmsaAuthenticationProperties_STATUS(source *GmsaAuthenticationProperties_STATUS) error {
+
+	// AdDomainControllerDns
+	properties.AdDomainControllerDns = genruntime.ClonePointerToString(source.AdDomainControllerDns)
+
+	// AdDomainFqdn
+	properties.AdDomainFqdn = genruntime.ClonePointerToString(source.AdDomainFqdn)
+
+	// AkvProperties
+	if source.AkvProperties != nil {
+		var akvProperty KeyVaultSecretStoreProperties
+		err := akvProperty.Initialize_From_KeyVaultSecretStoreProperties_STATUS(source.AkvProperties)
+		if err != nil {
+			return eris.Wrap(err, "calling Initialize_From_KeyVaultSecretStoreProperties_STATUS() to populate field AkvProperties")
+		}
+		properties.AkvProperties = &akvProperty
+	} else {
+		properties.AkvProperties = nil
+	}
+
+	// DomainAdminUsername
+	properties.DomainAdminUsername = genruntime.ClonePointerToString(source.DomainAdminUsername)
+
+	// DomainControllerAddress
+	properties.DomainControllerAddress = genruntime.ClonePointerToString(source.DomainControllerAddress)
+
+	// GmsaAccountName
+	properties.GmsaAccountName = genruntime.ClonePointerToString(source.GmsaAccountName)
+
+	// GmsaUsername
+	properties.GmsaUsername = genruntime.ClonePointerToString(source.GmsaUsername)
+
+	// No error
+	return nil
+}
+
+// Class for GMSA authentication details to configure Active Directory connectivity.
+type GmsaAuthenticationProperties_STATUS struct {
+	// AdDomainControllerDns: Gets or sets the list of dns server that can resolve the Active Directory Domain Name/Address.
+	AdDomainControllerDns *string `json:"adDomainControllerDns,omitempty"`
+
+	// AdDomainFqdn: Gets or sets the FQDN of the Active Directory Domain. For e.g. 'contoso.local',
+	// 'fareast.corp.microsoft.com' etc.
+	AdDomainFqdn  *string                               `json:"adDomainFqdn,omitempty"`
+	AkvProperties *KeyVaultSecretStoreProperties_STATUS `json:"akvProperties,omitempty"`
+
+	// ConfigurationState: Gets or sets the current state of GMSA configuration.
+	ConfigurationState *GmsaAuthenticationProperties_ConfigurationState_STATUS `json:"configurationState,omitempty"`
+
+	// DomainAdminUsername: Gets or sets the name of the user having admin rights on the Active Directory Domain Controller.
+	DomainAdminUsername *string `json:"domainAdminUsername,omitempty"`
+
+	// DomainControllerAddress: Gets or sets the address of the Active Directory Domain Controller running Domain Services.
+	DomainControllerAddress *string `json:"domainControllerAddress,omitempty"`
+
+	// GmsaAccountName: Gets or sets the name to be used for GMSA.
+	GmsaAccountName *string `json:"gmsaAccountName,omitempty"`
+
+	// GmsaCredSpecName: Gets Cred Spec Name to be used.
+	GmsaCredSpecName *string `json:"gmsaCredSpecName,omitempty"`
+
+	// GmsaSecretName: Gets name of the secret where GMSA secret is stored in the KeyVault.
+	GmsaSecretName *string `json:"gmsaSecretName,omitempty"`
+
+	// GmsaUsername: Gets or sets username of the user having authorization to access GMSA on Active Directory.
+	GmsaUsername *string `json:"gmsaUsername,omitempty"`
+}
+
+var _ genruntime.FromARMConverter = &GmsaAuthenticationProperties_STATUS{}
+
+// NewEmptyARMValue returns an empty ARM value suitable for deserializing into
+func (properties *GmsaAuthenticationProperties_STATUS) NewEmptyARMValue() genruntime.ARMResourceStatus {
+	return &arm.GmsaAuthenticationProperties_STATUS{}
+}
+
+// PopulateFromARM populates a Kubernetes CRD object from an Azure ARM object
+func (properties *GmsaAuthenticationProperties_STATUS) PopulateFromARM(owner genruntime.ArbitraryOwnerReference, armInput interface{}) error {
+	typedInput, ok := armInput.(arm.GmsaAuthenticationProperties_STATUS)
+	if !ok {
+		return fmt.Errorf("unexpected type supplied for PopulateFromARM() function. Expected arm.GmsaAuthenticationProperties_STATUS, got %T", armInput)
+	}
+
+	// Set property "AdDomainControllerDns":
+	if typedInput.AdDomainControllerDns != nil {
+		adDomainControllerDns := *typedInput.AdDomainControllerDns
+		properties.AdDomainControllerDns = &adDomainControllerDns
+	}
+
+	// Set property "AdDomainFqdn":
+	if typedInput.AdDomainFqdn != nil {
+		adDomainFqdn := *typedInput.AdDomainFqdn
+		properties.AdDomainFqdn = &adDomainFqdn
+	}
+
+	// Set property "AkvProperties":
+	if typedInput.AkvProperties != nil {
+		var akvProperties1 KeyVaultSecretStoreProperties_STATUS
+		err := akvProperties1.PopulateFromARM(owner, *typedInput.AkvProperties)
+		if err != nil {
+			return err
+		}
+		akvProperties := akvProperties1
+		properties.AkvProperties = &akvProperties
+	}
+
+	// Set property "ConfigurationState":
+	if typedInput.ConfigurationState != nil {
+		var temp string
+		temp = string(*typedInput.ConfigurationState)
+		configurationState := GmsaAuthenticationProperties_ConfigurationState_STATUS(temp)
+		properties.ConfigurationState = &configurationState
+	}
+
+	// Set property "DomainAdminUsername":
+	if typedInput.DomainAdminUsername != nil {
+		domainAdminUsername := *typedInput.DomainAdminUsername
+		properties.DomainAdminUsername = &domainAdminUsername
+	}
+
+	// Set property "DomainControllerAddress":
+	if typedInput.DomainControllerAddress != nil {
+		domainControllerAddress := *typedInput.DomainControllerAddress
+		properties.DomainControllerAddress = &domainControllerAddress
+	}
+
+	// Set property "GmsaAccountName":
+	if typedInput.GmsaAccountName != nil {
+		gmsaAccountName := *typedInput.GmsaAccountName
+		properties.GmsaAccountName = &gmsaAccountName
+	}
+
+	// Set property "GmsaCredSpecName":
+	if typedInput.GmsaCredSpecName != nil {
+		gmsaCredSpecName := *typedInput.GmsaCredSpecName
+		properties.GmsaCredSpecName = &gmsaCredSpecName
+	}
+
+	// Set property "GmsaSecretName":
+	if typedInput.GmsaSecretName != nil {
+		gmsaSecretName := *typedInput.GmsaSecretName
+		properties.GmsaSecretName = &gmsaSecretName
+	}
+
+	// Set property "GmsaUsername":
+	if typedInput.GmsaUsername != nil {
+		gmsaUsername := *typedInput.GmsaUsername
+		properties.GmsaUsername = &gmsaUsername
+	}
+
+	// No error
+	return nil
+}
+
+// AssignProperties_From_GmsaAuthenticationProperties_STATUS populates our GmsaAuthenticationProperties_STATUS from the provided source GmsaAuthenticationProperties_STATUS
+func (properties *GmsaAuthenticationProperties_STATUS) AssignProperties_From_GmsaAuthenticationProperties_STATUS(source *storage.GmsaAuthenticationProperties_STATUS) error {
+
+	// AdDomainControllerDns
+	properties.AdDomainControllerDns = genruntime.ClonePointerToString(source.AdDomainControllerDns)
+
+	// AdDomainFqdn
+	properties.AdDomainFqdn = genruntime.ClonePointerToString(source.AdDomainFqdn)
+
+	// AkvProperties
+	if source.AkvProperties != nil {
+		var akvProperty KeyVaultSecretStoreProperties_STATUS
+		err := akvProperty.AssignProperties_From_KeyVaultSecretStoreProperties_STATUS(source.AkvProperties)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_From_KeyVaultSecretStoreProperties_STATUS() to populate field AkvProperties")
+		}
+		properties.AkvProperties = &akvProperty
+	} else {
+		properties.AkvProperties = nil
+	}
+
+	// ConfigurationState
+	if source.ConfigurationState != nil {
+		configurationState := *source.ConfigurationState
+		configurationStateTemp := genruntime.ToEnum(configurationState, gmsaAuthenticationProperties_ConfigurationState_STATUS_Values)
+		properties.ConfigurationState = &configurationStateTemp
+	} else {
+		properties.ConfigurationState = nil
+	}
+
+	// DomainAdminUsername
+	properties.DomainAdminUsername = genruntime.ClonePointerToString(source.DomainAdminUsername)
+
+	// DomainControllerAddress
+	properties.DomainControllerAddress = genruntime.ClonePointerToString(source.DomainControllerAddress)
+
+	// GmsaAccountName
+	properties.GmsaAccountName = genruntime.ClonePointerToString(source.GmsaAccountName)
+
+	// GmsaCredSpecName
+	properties.GmsaCredSpecName = genruntime.ClonePointerToString(source.GmsaCredSpecName)
+
+	// GmsaSecretName
+	properties.GmsaSecretName = genruntime.ClonePointerToString(source.GmsaSecretName)
+
+	// GmsaUsername
+	properties.GmsaUsername = genruntime.ClonePointerToString(source.GmsaUsername)
+
+	// No error
+	return nil
+}
+
+// AssignProperties_To_GmsaAuthenticationProperties_STATUS populates the provided destination GmsaAuthenticationProperties_STATUS from our GmsaAuthenticationProperties_STATUS
+func (properties *GmsaAuthenticationProperties_STATUS) AssignProperties_To_GmsaAuthenticationProperties_STATUS(destination *storage.GmsaAuthenticationProperties_STATUS) error {
+	// Create a new property bag
+	propertyBag := genruntime.NewPropertyBag()
+
+	// AdDomainControllerDns
+	destination.AdDomainControllerDns = genruntime.ClonePointerToString(properties.AdDomainControllerDns)
+
+	// AdDomainFqdn
+	destination.AdDomainFqdn = genruntime.ClonePointerToString(properties.AdDomainFqdn)
+
+	// AkvProperties
+	if properties.AkvProperties != nil {
+		var akvProperty storage.KeyVaultSecretStoreProperties_STATUS
+		err := properties.AkvProperties.AssignProperties_To_KeyVaultSecretStoreProperties_STATUS(&akvProperty)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_To_KeyVaultSecretStoreProperties_STATUS() to populate field AkvProperties")
+		}
+		destination.AkvProperties = &akvProperty
+	} else {
+		destination.AkvProperties = nil
+	}
+
+	// ConfigurationState
+	if properties.ConfigurationState != nil {
+		configurationState := string(*properties.ConfigurationState)
+		destination.ConfigurationState = &configurationState
+	} else {
+		destination.ConfigurationState = nil
+	}
+
+	// DomainAdminUsername
+	destination.DomainAdminUsername = genruntime.ClonePointerToString(properties.DomainAdminUsername)
+
+	// DomainControllerAddress
+	destination.DomainControllerAddress = genruntime.ClonePointerToString(properties.DomainControllerAddress)
+
+	// GmsaAccountName
+	destination.GmsaAccountName = genruntime.ClonePointerToString(properties.GmsaAccountName)
+
+	// GmsaCredSpecName
+	destination.GmsaCredSpecName = genruntime.ClonePointerToString(properties.GmsaCredSpecName)
+
+	// GmsaSecretName
+	destination.GmsaSecretName = genruntime.ClonePointerToString(properties.GmsaSecretName)
+
+	// GmsaUsername
+	destination.GmsaUsername = genruntime.ClonePointerToString(properties.GmsaUsername)
+
+	// Update the property bag
+	if len(propertyBag) > 0 {
+		destination.PropertyBag = propertyBag
+	} else {
+		destination.PropertyBag = nil
+	}
+
+	// No error
+	return nil
+}
+
+// Resource Requirements.
+type ResourceRequirements struct {
+	// Cpu: Gets or sets the Cpu requirement.
+	Cpu *string `json:"cpu,omitempty"`
+
+	// Memory: Gets or sets the Memory requirement.
+	Memory *string `json:"memory,omitempty"`
+}
+
+var _ genruntime.ARMTransformer = &ResourceRequirements{}
+
+// ConvertToARM converts from a Kubernetes CRD object to an ARM object
+func (requirements *ResourceRequirements) ConvertToARM(resolved genruntime.ConvertToARMResolvedDetails) (interface{}, error) {
+	if requirements == nil {
+		return nil, nil
+	}
+	result := &arm.ResourceRequirements{}
+
+	// Set property "Cpu":
+	if requirements.Cpu != nil {
+		cpu := *requirements.Cpu
+		result.Cpu = &cpu
+	}
+
+	// Set property "Memory":
+	if requirements.Memory != nil {
+		memory := *requirements.Memory
+		result.Memory = &memory
+	}
+	return result, nil
+}
+
+// NewEmptyARMValue returns an empty ARM value suitable for deserializing into
+func (requirements *ResourceRequirements) NewEmptyARMValue() genruntime.ARMResourceStatus {
+	return &arm.ResourceRequirements{}
+}
+
+// PopulateFromARM populates a Kubernetes CRD object from an Azure ARM object
+func (requirements *ResourceRequirements) PopulateFromARM(owner genruntime.ArbitraryOwnerReference, armInput interface{}) error {
+	typedInput, ok := armInput.(arm.ResourceRequirements)
+	if !ok {
+		return fmt.Errorf("unexpected type supplied for PopulateFromARM() function. Expected arm.ResourceRequirements, got %T", armInput)
+	}
+
+	// Set property "Cpu":
+	if typedInput.Cpu != nil {
+		cpu := *typedInput.Cpu
+		requirements.Cpu = &cpu
+	}
+
+	// Set property "Memory":
+	if typedInput.Memory != nil {
+		memory := *typedInput.Memory
+		requirements.Memory = &memory
+	}
+
+	// No error
+	return nil
+}
+
+// AssignProperties_From_ResourceRequirements populates our ResourceRequirements from the provided source ResourceRequirements
+func (requirements *ResourceRequirements) AssignProperties_From_ResourceRequirements(source *storage.ResourceRequirements) error {
+
+	// Cpu
+	requirements.Cpu = genruntime.ClonePointerToString(source.Cpu)
+
+	// Memory
+	requirements.Memory = genruntime.ClonePointerToString(source.Memory)
+
+	// No error
+	return nil
+}
+
+// AssignProperties_To_ResourceRequirements populates the provided destination ResourceRequirements from our ResourceRequirements
+func (requirements *ResourceRequirements) AssignProperties_To_ResourceRequirements(destination *storage.ResourceRequirements) error {
+	// Create a new property bag
+	propertyBag := genruntime.NewPropertyBag()
+
+	// Cpu
+	destination.Cpu = genruntime.ClonePointerToString(requirements.Cpu)
+
+	// Memory
+	destination.Memory = genruntime.ClonePointerToString(requirements.Memory)
+
+	// Update the property bag
+	if len(propertyBag) > 0 {
+		destination.PropertyBag = propertyBag
+	} else {
+		destination.PropertyBag = nil
+	}
+
+	// No error
+	return nil
+}
+
+// Initialize_From_ResourceRequirements_STATUS populates our ResourceRequirements from the provided source ResourceRequirements_STATUS
+func (requirements *ResourceRequirements) Initialize_From_ResourceRequirements_STATUS(source *ResourceRequirements_STATUS) error {
+
+	// Cpu
+	requirements.Cpu = genruntime.ClonePointerToString(source.Cpu)
+
+	// Memory
+	requirements.Memory = genruntime.ClonePointerToString(source.Memory)
+
+	// No error
+	return nil
+}
+
+// Resource Requirements.
+type ResourceRequirements_STATUS struct {
+	// Cpu: Gets or sets the Cpu requirement.
+	Cpu *string `json:"cpu,omitempty"`
+
+	// Memory: Gets or sets the Memory requirement.
+	Memory *string `json:"memory,omitempty"`
+}
+
+var _ genruntime.FromARMConverter = &ResourceRequirements_STATUS{}
+
+// NewEmptyARMValue returns an empty ARM value suitable for deserializing into
+func (requirements *ResourceRequirements_STATUS) NewEmptyARMValue() genruntime.ARMResourceStatus {
+	return &arm.ResourceRequirements_STATUS{}
+}
+
+// PopulateFromARM populates a Kubernetes CRD object from an Azure ARM object
+func (requirements *ResourceRequirements_STATUS) PopulateFromARM(owner genruntime.ArbitraryOwnerReference, armInput interface{}) error {
+	typedInput, ok := armInput.(arm.ResourceRequirements_STATUS)
+	if !ok {
+		return fmt.Errorf("unexpected type supplied for PopulateFromARM() function. Expected arm.ResourceRequirements_STATUS, got %T", armInput)
+	}
+
+	// Set property "Cpu":
+	if typedInput.Cpu != nil {
+		cpu := *typedInput.Cpu
+		requirements.Cpu = &cpu
+	}
+
+	// Set property "Memory":
+	if typedInput.Memory != nil {
+		memory := *typedInput.Memory
+		requirements.Memory = &memory
+	}
+
+	// No error
+	return nil
+}
+
+// AssignProperties_From_ResourceRequirements_STATUS populates our ResourceRequirements_STATUS from the provided source ResourceRequirements_STATUS
+func (requirements *ResourceRequirements_STATUS) AssignProperties_From_ResourceRequirements_STATUS(source *storage.ResourceRequirements_STATUS) error {
+
+	// Cpu
+	requirements.Cpu = genruntime.ClonePointerToString(source.Cpu)
+
+	// Memory
+	requirements.Memory = genruntime.ClonePointerToString(source.Memory)
+
+	// No error
+	return nil
+}
+
+// AssignProperties_To_ResourceRequirements_STATUS populates the provided destination ResourceRequirements_STATUS from our ResourceRequirements_STATUS
+func (requirements *ResourceRequirements_STATUS) AssignProperties_To_ResourceRequirements_STATUS(destination *storage.ResourceRequirements_STATUS) error {
+	// Create a new property bag
+	propertyBag := genruntime.NewPropertyBag()
+
+	// Cpu
+	destination.Cpu = genruntime.ClonePointerToString(requirements.Cpu)
+
+	// Memory
+	destination.Memory = genruntime.ClonePointerToString(requirements.Memory)
+
+	// Update the property bag
+	if len(propertyBag) > 0 {
+		destination.PropertyBag = propertyBag
+	} else {
+		destination.PropertyBag = nil
+	}
+
+	// No error
+	return nil
+}
+
+// Class for web application configurations.
+type WebApplicationConfiguration struct {
+	// FilePath: Gets or sets the configuration file path.
+	FilePath *string `json:"filePath,omitempty"`
+
+	// Identifier: Gets or sets the identifier for the configuration.
+	Identifier *string `json:"identifier,omitempty"`
+
+	// IsDeploymentTimeEditable: Gets or sets a value indicating whether the configuration is edited or not by the user.
+	IsDeploymentTimeEditable *bool `json:"isDeploymentTimeEditable,omitempty"`
+
+	// LocalFilePath: Gets or sets the configuration local file path.
+	LocalFilePath *string `json:"localFilePath,omitempty"`
+
+	// Name: Gets or sets the configuration name.
+	Name               *string             `json:"name,omitempty"`
+	SecretStoreDetails *SecretStoreDetails `json:"secretStoreDetails,omitempty"`
+
+	// Section: Gets or sets the configuration section in the file.
+	Section *string `json:"section,omitempty"`
+
+	// TargetFilePath: Gets or sets the configuration target file path.
+	TargetFilePath *string `json:"targetFilePath,omitempty"`
+
+	// Type: Gets or sets the configuration type.
+	Type *WebApplicationConfiguration_Type `json:"type,omitempty"`
+
+	// Value: Gets or sets the configuration value.
+	Value *string `json:"value,omitempty" optionalSecretPair:"Value"`
+
+	// ValueFromSecret: Gets or sets the configuration value.
+	ValueFromSecret *genruntime.SecretReference `json:"valueFromSecret,omitempty" optionalSecretPair:"Value"`
+}
+
+var _ genruntime.ARMTransformer = &WebApplicationConfiguration{}
+
+// ConvertToARM converts from a Kubernetes CRD object to an ARM object
+func (configuration *WebApplicationConfiguration) ConvertToARM(resolved genruntime.ConvertToARMResolvedDetails) (interface{}, error) {
+	if configuration == nil {
+		return nil, nil
+	}
+	result := &arm.WebApplicationConfiguration{}
+
+	// Set property "FilePath":
+	if configuration.FilePath != nil {
+		filePath := *configuration.FilePath
+		result.FilePath = &filePath
+	}
+
+	// Set property "Identifier":
+	if configuration.Identifier != nil {
+		identifier := *configuration.Identifier
+		result.Identifier = &identifier
+	}
+
+	// Set property "IsDeploymentTimeEditable":
+	if configuration.IsDeploymentTimeEditable != nil {
+		isDeploymentTimeEditable := *configuration.IsDeploymentTimeEditable
+		result.IsDeploymentTimeEditable = &isDeploymentTimeEditable
+	}
+
+	// Set property "LocalFilePath":
+	if configuration.LocalFilePath != nil {
+		localFilePath := *configuration.LocalFilePath
+		result.LocalFilePath = &localFilePath
+	}
+
+	// Set property "Name":
+	if configuration.Name != nil {
+		name := *configuration.Name
+		result.Name = &name
+	}
+
+	// Set property "SecretStoreDetails":
+	if configuration.SecretStoreDetails != nil {
+		secretStoreDetails_ARM, err := configuration.SecretStoreDetails.ConvertToARM(resolved)
+		if err != nil {
+			return nil, err
+		}
+		secretStoreDetails := *secretStoreDetails_ARM.(*arm.SecretStoreDetails)
+		result.SecretStoreDetails = &secretStoreDetails
+	}
+
+	// Set property "Section":
+	if configuration.Section != nil {
+		section := *configuration.Section
+		result.Section = &section
+	}
+
+	// Set property "TargetFilePath":
+	if configuration.TargetFilePath != nil {
+		targetFilePath := *configuration.TargetFilePath
+		result.TargetFilePath = &targetFilePath
+	}
+
+	// Set property "Type":
+	if configuration.Type != nil {
+		var temp string
+		temp = string(*configuration.Type)
+		typeVar := arm.WebApplicationConfiguration_Type(temp)
+		result.Type = &typeVar
+	}
+
+	// Set property "Value":
+	if configuration.Value != nil {
+		value := *configuration.Value
+		result.Value = &value
+	}
+	if configuration.ValueFromSecret != nil {
+		valueSecret, err := resolved.ResolvedSecrets.Lookup(*configuration.ValueFromSecret)
+		if err != nil {
+			return nil, eris.Wrap(err, "looking up secret for property Value")
+		}
+		value := valueSecret
+		result.Value = &value
+	}
+	return result, nil
+}
+
+// NewEmptyARMValue returns an empty ARM value suitable for deserializing into
+func (configuration *WebApplicationConfiguration) NewEmptyARMValue() genruntime.ARMResourceStatus {
+	return &arm.WebApplicationConfiguration{}
+}
+
+// PopulateFromARM populates a Kubernetes CRD object from an Azure ARM object
+func (configuration *WebApplicationConfiguration) PopulateFromARM(owner genruntime.ArbitraryOwnerReference, armInput interface{}) error {
+	typedInput, ok := armInput.(arm.WebApplicationConfiguration)
+	if !ok {
+		return fmt.Errorf("unexpected type supplied for PopulateFromARM() function. Expected arm.WebApplicationConfiguration, got %T", armInput)
+	}
+
+	// Set property "FilePath":
+	if typedInput.FilePath != nil {
+		filePath := *typedInput.FilePath
+		configuration.FilePath = &filePath
+	}
+
+	// Set property "Identifier":
+	if typedInput.Identifier != nil {
+		identifier := *typedInput.Identifier
+		configuration.Identifier = &identifier
+	}
+
+	// Set property "IsDeploymentTimeEditable":
+	if typedInput.IsDeploymentTimeEditable != nil {
+		isDeploymentTimeEditable := *typedInput.IsDeploymentTimeEditable
+		configuration.IsDeploymentTimeEditable = &isDeploymentTimeEditable
+	}
+
+	// Set property "LocalFilePath":
+	if typedInput.LocalFilePath != nil {
+		localFilePath := *typedInput.LocalFilePath
+		configuration.LocalFilePath = &localFilePath
+	}
+
+	// Set property "Name":
+	if typedInput.Name != nil {
+		name := *typedInput.Name
+		configuration.Name = &name
+	}
+
+	// Set property "SecretStoreDetails":
+	if typedInput.SecretStoreDetails != nil {
+		var secretStoreDetails1 SecretStoreDetails
+		err := secretStoreDetails1.PopulateFromARM(owner, *typedInput.SecretStoreDetails)
+		if err != nil {
+			return err
+		}
+		secretStoreDetails := secretStoreDetails1
+		configuration.SecretStoreDetails = &secretStoreDetails
+	}
+
+	// Set property "Section":
+	if typedInput.Section != nil {
+		section := *typedInput.Section
+		configuration.Section = &section
+	}
+
+	// Set property "TargetFilePath":
+	if typedInput.TargetFilePath != nil {
+		targetFilePath := *typedInput.TargetFilePath
+		configuration.TargetFilePath = &targetFilePath
+	}
+
+	// Set property "Type":
+	if typedInput.Type != nil {
+		var temp string
+		temp = string(*typedInput.Type)
+		typeVar := WebApplicationConfiguration_Type(temp)
+		configuration.Type = &typeVar
+	}
+
+	// Set property "Value":
+	if typedInput.Value != nil {
+		value := *typedInput.Value
+		configuration.Value = &value
+	}
+
+	// no assignment for property "ValueFromSecret"
+
+	// No error
+	return nil
+}
+
+// AssignProperties_From_WebApplicationConfiguration populates our WebApplicationConfiguration from the provided source WebApplicationConfiguration
+func (configuration *WebApplicationConfiguration) AssignProperties_From_WebApplicationConfiguration(source *storage.WebApplicationConfiguration) error {
+
+	// FilePath
+	configuration.FilePath = genruntime.ClonePointerToString(source.FilePath)
+
+	// Identifier
+	configuration.Identifier = genruntime.ClonePointerToString(source.Identifier)
+
+	// IsDeploymentTimeEditable
+	if source.IsDeploymentTimeEditable != nil {
+		isDeploymentTimeEditable := *source.IsDeploymentTimeEditable
+		configuration.IsDeploymentTimeEditable = &isDeploymentTimeEditable
+	} else {
+		configuration.IsDeploymentTimeEditable = nil
+	}
+
+	// LocalFilePath
+	configuration.LocalFilePath = genruntime.ClonePointerToString(source.LocalFilePath)
+
+	// Name
+	configuration.Name = genruntime.ClonePointerToString(source.Name)
+
+	// SecretStoreDetails
+	if source.SecretStoreDetails != nil {
+		var secretStoreDetail SecretStoreDetails
+		err := secretStoreDetail.AssignProperties_From_SecretStoreDetails(source.SecretStoreDetails)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_From_SecretStoreDetails() to populate field SecretStoreDetails")
+		}
+		configuration.SecretStoreDetails = &secretStoreDetail
+	} else {
+		configuration.SecretStoreDetails = nil
+	}
+
+	// Section
+	configuration.Section = genruntime.ClonePointerToString(source.Section)
+
+	// TargetFilePath
+	configuration.TargetFilePath = genruntime.ClonePointerToString(source.TargetFilePath)
+
+	// Type
+	if source.Type != nil {
+		typeVar := *source.Type
+		typeTemp := genruntime.ToEnum(typeVar, webApplicationConfiguration_Type_Values)
+		configuration.Type = &typeTemp
+	} else {
+		configuration.Type = nil
+	}
+
+	// Value
+	configuration.Value = genruntime.ClonePointerToString(source.Value)
+
+	// ValueFromSecret
+	if source.ValueFromSecret != nil {
+		valueFromSecret := source.ValueFromSecret.Copy()
+		configuration.ValueFromSecret = &valueFromSecret
+	} else {
+		configuration.ValueFromSecret = nil
+	}
+
+	// No error
+	return nil
+}
+
+// AssignProperties_To_WebApplicationConfiguration populates the provided destination WebApplicationConfiguration from our WebApplicationConfiguration
+func (configuration *WebApplicationConfiguration) AssignProperties_To_WebApplicationConfiguration(destination *storage.WebApplicationConfiguration) error {
+	// Create a new property bag
+	propertyBag := genruntime.NewPropertyBag()
+
+	// FilePath
+	destination.FilePath = genruntime.ClonePointerToString(configuration.FilePath)
+
+	// Identifier
+	destination.Identifier = genruntime.ClonePointerToString(configuration.Identifier)
+
+	// IsDeploymentTimeEditable
+	if configuration.IsDeploymentTimeEditable != nil {
+		isDeploymentTimeEditable := *configuration.IsDeploymentTimeEditable
+		destination.IsDeploymentTimeEditable = &isDeploymentTimeEditable
+	} else {
+		destination.IsDeploymentTimeEditable = nil
+	}
+
+	// LocalFilePath
+	destination.LocalFilePath = genruntime.ClonePointerToString(configuration.LocalFilePath)
+
+	// Name
+	destination.Name = genruntime.ClonePointerToString(configuration.Name)
+
+	// SecretStoreDetails
+	if configuration.SecretStoreDetails != nil {
+		var secretStoreDetail storage.SecretStoreDetails
+		err := configuration.SecretStoreDetails.AssignProperties_To_SecretStoreDetails(&secretStoreDetail)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_To_SecretStoreDetails() to populate field SecretStoreDetails")
+		}
+		destination.SecretStoreDetails = &secretStoreDetail
+	} else {
+		destination.SecretStoreDetails = nil
+	}
+
+	// Section
+	destination.Section = genruntime.ClonePointerToString(configuration.Section)
+
+	// TargetFilePath
+	destination.TargetFilePath = genruntime.ClonePointerToString(configuration.TargetFilePath)
+
+	// Type
+	if configuration.Type != nil {
+		typeVar := string(*configuration.Type)
+		destination.Type = &typeVar
+	} else {
+		destination.Type = nil
+	}
+
+	// Value
+	destination.Value = genruntime.ClonePointerToString(configuration.Value)
+
+	// ValueFromSecret
+	if configuration.ValueFromSecret != nil {
+		valueFromSecret := configuration.ValueFromSecret.Copy()
+		destination.ValueFromSecret = &valueFromSecret
+	} else {
+		destination.ValueFromSecret = nil
+	}
+
+	// Update the property bag
+	if len(propertyBag) > 0 {
+		destination.PropertyBag = propertyBag
+	} else {
+		destination.PropertyBag = nil
+	}
+
+	// No error
+	return nil
+}
+
+// Initialize_From_WebApplicationConfiguration_STATUS populates our WebApplicationConfiguration from the provided source WebApplicationConfiguration_STATUS
+func (configuration *WebApplicationConfiguration) Initialize_From_WebApplicationConfiguration_STATUS(source *WebApplicationConfiguration_STATUS) error {
+
+	// FilePath
+	configuration.FilePath = genruntime.ClonePointerToString(source.FilePath)
+
+	// Identifier
+	configuration.Identifier = genruntime.ClonePointerToString(source.Identifier)
+
+	// IsDeploymentTimeEditable
+	if source.IsDeploymentTimeEditable != nil {
+		isDeploymentTimeEditable := *source.IsDeploymentTimeEditable
+		configuration.IsDeploymentTimeEditable = &isDeploymentTimeEditable
+	} else {
+		configuration.IsDeploymentTimeEditable = nil
+	}
+
+	// LocalFilePath
+	configuration.LocalFilePath = genruntime.ClonePointerToString(source.LocalFilePath)
+
+	// Name
+	configuration.Name = genruntime.ClonePointerToString(source.Name)
+
+	// SecretStoreDetails
+	if source.SecretStoreDetails != nil {
+		var secretStoreDetail SecretStoreDetails
+		err := secretStoreDetail.Initialize_From_SecretStoreDetails_STATUS(source.SecretStoreDetails)
+		if err != nil {
+			return eris.Wrap(err, "calling Initialize_From_SecretStoreDetails_STATUS() to populate field SecretStoreDetails")
+		}
+		configuration.SecretStoreDetails = &secretStoreDetail
+	} else {
+		configuration.SecretStoreDetails = nil
+	}
+
+	// Section
+	configuration.Section = genruntime.ClonePointerToString(source.Section)
+
+	// TargetFilePath
+	configuration.TargetFilePath = genruntime.ClonePointerToString(source.TargetFilePath)
+
+	// Type
+	if source.Type != nil {
+		typeVar := genruntime.ToEnum(string(*source.Type), webApplicationConfiguration_Type_Values)
+		configuration.Type = &typeVar
+	} else {
+		configuration.Type = nil
+	}
+
+	// No error
+	return nil
+}
+
+// Class for web application configurations.
+type WebApplicationConfiguration_STATUS struct {
+	// FilePath: Gets or sets the configuration file path.
+	FilePath *string `json:"filePath,omitempty"`
+
+	// Id: Gets the ID.
+	Id *string `json:"id,omitempty"`
+
+	// Identifier: Gets or sets the identifier for the configuration.
+	Identifier *string `json:"identifier,omitempty"`
+
+	// IsDeploymentTimeEditable: Gets or sets a value indicating whether the configuration is edited or not by the user.
+	IsDeploymentTimeEditable *bool `json:"isDeploymentTimeEditable,omitempty"`
+
+	// LocalFilePath: Gets or sets the configuration local file path.
+	LocalFilePath *string `json:"localFilePath,omitempty"`
+
+	// Name: Gets or sets the configuration name.
+	Name               *string                    `json:"name,omitempty"`
+	SecretStoreDetails *SecretStoreDetails_STATUS `json:"secretStoreDetails,omitempty"`
+
+	// Section: Gets or sets the configuration section in the file.
+	Section *string `json:"section,omitempty"`
+
+	// TargetFilePath: Gets or sets the configuration target file path.
+	TargetFilePath *string `json:"targetFilePath,omitempty"`
+
+	// Type: Gets or sets the configuration type.
+	Type *WebApplicationConfiguration_Type_STATUS `json:"type,omitempty"`
+}
+
+var _ genruntime.FromARMConverter = &WebApplicationConfiguration_STATUS{}
+
+// NewEmptyARMValue returns an empty ARM value suitable for deserializing into
+func (configuration *WebApplicationConfiguration_STATUS) NewEmptyARMValue() genruntime.ARMResourceStatus {
+	return &arm.WebApplicationConfiguration_STATUS{}
+}
+
+// PopulateFromARM populates a Kubernetes CRD object from an Azure ARM object
+func (configuration *WebApplicationConfiguration_STATUS) PopulateFromARM(owner genruntime.ArbitraryOwnerReference, armInput interface{}) error {
+	typedInput, ok := armInput.(arm.WebApplicationConfiguration_STATUS)
+	if !ok {
+		return fmt.Errorf("unexpected type supplied for PopulateFromARM() function. Expected arm.WebApplicationConfiguration_STATUS, got %T", armInput)
+	}
+
+	// Set property "FilePath":
+	if typedInput.FilePath != nil {
+		filePath := *typedInput.FilePath
+		configuration.FilePath = &filePath
+	}
+
+	// Set property "Id":
+	if typedInput.Id != nil {
+		id := *typedInput.Id
+		configuration.Id = &id
+	}
+
+	// Set property "Identifier":
+	if typedInput.Identifier != nil {
+		identifier := *typedInput.Identifier
+		configuration.Identifier = &identifier
+	}
+
+	// Set property "IsDeploymentTimeEditable":
+	if typedInput.IsDeploymentTimeEditable != nil {
+		isDeploymentTimeEditable := *typedInput.IsDeploymentTimeEditable
+		configuration.IsDeploymentTimeEditable = &isDeploymentTimeEditable
+	}
+
+	// Set property "LocalFilePath":
+	if typedInput.LocalFilePath != nil {
+		localFilePath := *typedInput.LocalFilePath
+		configuration.LocalFilePath = &localFilePath
+	}
+
+	// Set property "Name":
+	if typedInput.Name != nil {
+		name := *typedInput.Name
+		configuration.Name = &name
+	}
+
+	// Set property "SecretStoreDetails":
+	if typedInput.SecretStoreDetails != nil {
+		var secretStoreDetails1 SecretStoreDetails_STATUS
+		err := secretStoreDetails1.PopulateFromARM(owner, *typedInput.SecretStoreDetails)
+		if err != nil {
+			return err
+		}
+		secretStoreDetails := secretStoreDetails1
+		configuration.SecretStoreDetails = &secretStoreDetails
+	}
+
+	// Set property "Section":
+	if typedInput.Section != nil {
+		section := *typedInput.Section
+		configuration.Section = &section
+	}
+
+	// Set property "TargetFilePath":
+	if typedInput.TargetFilePath != nil {
+		targetFilePath := *typedInput.TargetFilePath
+		configuration.TargetFilePath = &targetFilePath
+	}
+
+	// Set property "Type":
+	if typedInput.Type != nil {
+		var temp string
+		temp = string(*typedInput.Type)
+		typeVar := WebApplicationConfiguration_Type_STATUS(temp)
+		configuration.Type = &typeVar
+	}
+
+	// No error
+	return nil
+}
+
+// AssignProperties_From_WebApplicationConfiguration_STATUS populates our WebApplicationConfiguration_STATUS from the provided source WebApplicationConfiguration_STATUS
+func (configuration *WebApplicationConfiguration_STATUS) AssignProperties_From_WebApplicationConfiguration_STATUS(source *storage.WebApplicationConfiguration_STATUS) error {
+
+	// FilePath
+	configuration.FilePath = genruntime.ClonePointerToString(source.FilePath)
+
+	// Id
+	configuration.Id = genruntime.ClonePointerToString(source.Id)
+
+	// Identifier
+	configuration.Identifier = genruntime.ClonePointerToString(source.Identifier)
+
+	// IsDeploymentTimeEditable
+	if source.IsDeploymentTimeEditable != nil {
+		isDeploymentTimeEditable := *source.IsDeploymentTimeEditable
+		configuration.IsDeploymentTimeEditable = &isDeploymentTimeEditable
+	} else {
+		configuration.IsDeploymentTimeEditable = nil
+	}
+
+	// LocalFilePath
+	configuration.LocalFilePath = genruntime.ClonePointerToString(source.LocalFilePath)
+
+	// Name
+	configuration.Name = genruntime.ClonePointerToString(source.Name)
+
+	// SecretStoreDetails
+	if source.SecretStoreDetails != nil {
+		var secretStoreDetail SecretStoreDetails_STATUS
+		err := secretStoreDetail.AssignProperties_From_SecretStoreDetails_STATUS(source.SecretStoreDetails)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_From_SecretStoreDetails_STATUS() to populate field SecretStoreDetails")
+		}
+		configuration.SecretStoreDetails = &secretStoreDetail
+	} else {
+		configuration.SecretStoreDetails = nil
+	}
+
+	// Section
+	configuration.Section = genruntime.ClonePointerToString(source.Section)
+
+	// TargetFilePath
+	configuration.TargetFilePath = genruntime.ClonePointerToString(source.TargetFilePath)
+
+	// Type
+	if source.Type != nil {
+		typeVar := *source.Type
+		typeTemp := genruntime.ToEnum(typeVar, webApplicationConfiguration_Type_STATUS_Values)
+		configuration.Type = &typeTemp
+	} else {
+		configuration.Type = nil
+	}
+
+	// No error
+	return nil
+}
+
+// AssignProperties_To_WebApplicationConfiguration_STATUS populates the provided destination WebApplicationConfiguration_STATUS from our WebApplicationConfiguration_STATUS
+func (configuration *WebApplicationConfiguration_STATUS) AssignProperties_To_WebApplicationConfiguration_STATUS(destination *storage.WebApplicationConfiguration_STATUS) error {
+	// Create a new property bag
+	propertyBag := genruntime.NewPropertyBag()
+
+	// FilePath
+	destination.FilePath = genruntime.ClonePointerToString(configuration.FilePath)
+
+	// Id
+	destination.Id = genruntime.ClonePointerToString(configuration.Id)
+
+	// Identifier
+	destination.Identifier = genruntime.ClonePointerToString(configuration.Identifier)
+
+	// IsDeploymentTimeEditable
+	if configuration.IsDeploymentTimeEditable != nil {
+		isDeploymentTimeEditable := *configuration.IsDeploymentTimeEditable
+		destination.IsDeploymentTimeEditable = &isDeploymentTimeEditable
+	} else {
+		destination.IsDeploymentTimeEditable = nil
+	}
+
+	// LocalFilePath
+	destination.LocalFilePath = genruntime.ClonePointerToString(configuration.LocalFilePath)
+
+	// Name
+	destination.Name = genruntime.ClonePointerToString(configuration.Name)
+
+	// SecretStoreDetails
+	if configuration.SecretStoreDetails != nil {
+		var secretStoreDetail storage.SecretStoreDetails_STATUS
+		err := configuration.SecretStoreDetails.AssignProperties_To_SecretStoreDetails_STATUS(&secretStoreDetail)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_To_SecretStoreDetails_STATUS() to populate field SecretStoreDetails")
+		}
+		destination.SecretStoreDetails = &secretStoreDetail
+	} else {
+		destination.SecretStoreDetails = nil
+	}
+
+	// Section
+	destination.Section = genruntime.ClonePointerToString(configuration.Section)
+
+	// TargetFilePath
+	destination.TargetFilePath = genruntime.ClonePointerToString(configuration.TargetFilePath)
+
+	// Type
+	if configuration.Type != nil {
+		typeVar := string(*configuration.Type)
+		destination.Type = &typeVar
+	} else {
+		destination.Type = nil
+	}
+
+	// Update the property bag
+	if len(propertyBag) > 0 {
+		destination.PropertyBag = propertyBag
+	} else {
+		destination.PropertyBag = nil
+	}
+
+	// No error
+	return nil
+}
+
+// WebApplication directory structure.
+type WebApplicationDirectory struct {
+	// IsEditable: Gets or sets a value indicating whether the directory object is editable.
+	// True when the directory is added as an optional directory, false when discovery is done
+	// manually.
+	IsEditable *bool `json:"isEditable,omitempty"`
+
+	// SourcePaths: Gets or sets the paths of the directory on the source machine.
+	SourcePaths []string `json:"sourcePaths,omitempty"`
+
+	// SourceSize: Gets or sets the size of the directory on the source machine.
+	SourceSize *string `json:"sourceSize,omitempty"`
+
+	// StorageProfile: Storage profile for the directory on the target container.
+	StorageProfile *TargetStorageProfile `json:"storageProfile,omitempty"`
+}
+
+var _ genruntime.ARMTransformer = &WebApplicationDirectory{}
+
+// ConvertToARM converts from a Kubernetes CRD object to an ARM object
+func (directory *WebApplicationDirectory) ConvertToARM(resolved genruntime.ConvertToARMResolvedDetails) (interface{}, error) {
+	if directory == nil {
+		return nil, nil
+	}
+	result := &arm.WebApplicationDirectory{}
+
+	// Set property "IsEditable":
+	if directory.IsEditable != nil {
+		isEditable := *directory.IsEditable
+		result.IsEditable = &isEditable
+	}
+
+	// Set property "SourcePaths":
+	for _, item := range directory.SourcePaths {
+		result.SourcePaths = append(result.SourcePaths, item)
+	}
+
+	// Set property "SourceSize":
+	if directory.SourceSize != nil {
+		sourceSize := *directory.SourceSize
+		result.SourceSize = &sourceSize
+	}
+
+	// Set property "StorageProfile":
+	if directory.StorageProfile != nil {
+		storageProfile_ARM, err := directory.StorageProfile.ConvertToARM(resolved)
+		if err != nil {
+			return nil, err
+		}
+		storageProfile := *storageProfile_ARM.(*arm.TargetStorageProfile)
+		result.StorageProfile = &storageProfile
+	}
+	return result, nil
+}
+
+// NewEmptyARMValue returns an empty ARM value suitable for deserializing into
+func (directory *WebApplicationDirectory) NewEmptyARMValue() genruntime.ARMResourceStatus {
+	return &arm.WebApplicationDirectory{}
+}
+
+// PopulateFromARM populates a Kubernetes CRD object from an Azure ARM object
+func (directory *WebApplicationDirectory) PopulateFromARM(owner genruntime.ArbitraryOwnerReference, armInput interface{}) error {
+	typedInput, ok := armInput.(arm.WebApplicationDirectory)
+	if !ok {
+		return fmt.Errorf("unexpected type supplied for PopulateFromARM() function. Expected arm.WebApplicationDirectory, got %T", armInput)
+	}
+
+	// Set property "IsEditable":
+	if typedInput.IsEditable != nil {
+		isEditable := *typedInput.IsEditable
+		directory.IsEditable = &isEditable
+	}
+
+	// Set property "SourcePaths":
+	for _, item := range typedInput.SourcePaths {
+		directory.SourcePaths = append(directory.SourcePaths, item)
+	}
+
+	// Set property "SourceSize":
+	if typedInput.SourceSize != nil {
+		sourceSize := *typedInput.SourceSize
+		directory.SourceSize = &sourceSize
+	}
+
+	// Set property "StorageProfile":
+	if typedInput.StorageProfile != nil {
+		var storageProfile1 TargetStorageProfile
+		err := storageProfile1.PopulateFromARM(owner, *typedInput.StorageProfile)
+		if err != nil {
+			return err
+		}
+		storageProfile := storageProfile1
+		directory.StorageProfile = &storageProfile
+	}
+
+	// No error
+	return nil
+}
+
+// AssignProperties_From_WebApplicationDirectory populates our WebApplicationDirectory from the provided source WebApplicationDirectory
+func (directory *WebApplicationDirectory) AssignProperties_From_WebApplicationDirectory(source *storage.WebApplicationDirectory) error {
+
+	// IsEditable
+	if source.IsEditable != nil {
+		isEditable := *source.IsEditable
+		directory.IsEditable = &isEditable
+	} else {
+		directory.IsEditable = nil
+	}
+
+	// SourcePaths
+	directory.SourcePaths = genruntime.CloneSliceOfString(source.SourcePaths)
+
+	// SourceSize
+	directory.SourceSize = genruntime.ClonePointerToString(source.SourceSize)
+
+	// StorageProfile
+	if source.StorageProfile != nil {
+		var storageProfile TargetStorageProfile
+		err := storageProfile.AssignProperties_From_TargetStorageProfile(source.StorageProfile)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_From_TargetStorageProfile() to populate field StorageProfile")
+		}
+		directory.StorageProfile = &storageProfile
+	} else {
+		directory.StorageProfile = nil
+	}
+
+	// No error
+	return nil
+}
+
+// AssignProperties_To_WebApplicationDirectory populates the provided destination WebApplicationDirectory from our WebApplicationDirectory
+func (directory *WebApplicationDirectory) AssignProperties_To_WebApplicationDirectory(destination *storage.WebApplicationDirectory) error {
+	// Create a new property bag
+	propertyBag := genruntime.NewPropertyBag()
+
+	// IsEditable
+	if directory.IsEditable != nil {
+		isEditable := *directory.IsEditable
+		destination.IsEditable = &isEditable
+	} else {
+		destination.IsEditable = nil
+	}
+
+	// SourcePaths
+	destination.SourcePaths = genruntime.CloneSliceOfString(directory.SourcePaths)
+
+	// SourceSize
+	destination.SourceSize = genruntime.ClonePointerToString(directory.SourceSize)
+
+	// StorageProfile
+	if directory.StorageProfile != nil {
+		var storageProfile storage.TargetStorageProfile
+		err := directory.StorageProfile.AssignProperties_To_TargetStorageProfile(&storageProfile)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_To_TargetStorageProfile() to populate field StorageProfile")
+		}
+		destination.StorageProfile = &storageProfile
+	} else {
+		destination.StorageProfile = nil
+	}
+
+	// Update the property bag
+	if len(propertyBag) > 0 {
+		destination.PropertyBag = propertyBag
+	} else {
+		destination.PropertyBag = nil
+	}
+
+	// No error
+	return nil
+}
+
+// Initialize_From_WebApplicationDirectory_STATUS populates our WebApplicationDirectory from the provided source WebApplicationDirectory_STATUS
+func (directory *WebApplicationDirectory) Initialize_From_WebApplicationDirectory_STATUS(source *WebApplicationDirectory_STATUS) error {
+
+	// IsEditable
+	if source.IsEditable != nil {
+		isEditable := *source.IsEditable
+		directory.IsEditable = &isEditable
+	} else {
+		directory.IsEditable = nil
+	}
+
+	// SourcePaths
+	directory.SourcePaths = genruntime.CloneSliceOfString(source.SourcePaths)
+
+	// SourceSize
+	directory.SourceSize = genruntime.ClonePointerToString(source.SourceSize)
+
+	// StorageProfile
+	if source.StorageProfile != nil {
+		var storageProfile TargetStorageProfile
+		err := storageProfile.Initialize_From_TargetStorageProfile_STATUS(source.StorageProfile)
+		if err != nil {
+			return eris.Wrap(err, "calling Initialize_From_TargetStorageProfile_STATUS() to populate field StorageProfile")
+		}
+		directory.StorageProfile = &storageProfile
+	} else {
+		directory.StorageProfile = nil
+	}
+
+	// No error
+	return nil
+}
+
+// WebApplication directory structure.
+type WebApplicationDirectory_STATUS struct {
+	// Id: Gets the unique id corresponding to the application directory.
+	Id *string `json:"id,omitempty"`
+
+	// IsEditable: Gets or sets a value indicating whether the directory object is editable.
+	// True when the directory is added as an optional directory, false when discovery is done
+	// manually.
+	IsEditable *bool `json:"isEditable,omitempty"`
+
+	// SourcePaths: Gets or sets the paths of the directory on the source machine.
+	SourcePaths []string `json:"sourcePaths,omitempty"`
+
+	// SourceSize: Gets or sets the size of the directory on the source machine.
+	SourceSize *string `json:"sourceSize,omitempty"`
+
+	// StorageProfile: Storage profile for the directory on the target container.
+	StorageProfile *TargetStorageProfile_STATUS `json:"storageProfile,omitempty"`
+}
+
+var _ genruntime.FromARMConverter = &WebApplicationDirectory_STATUS{}
+
+// NewEmptyARMValue returns an empty ARM value suitable for deserializing into
+func (directory *WebApplicationDirectory_STATUS) NewEmptyARMValue() genruntime.ARMResourceStatus {
+	return &arm.WebApplicationDirectory_STATUS{}
+}
+
+// PopulateFromARM populates a Kubernetes CRD object from an Azure ARM object
+func (directory *WebApplicationDirectory_STATUS) PopulateFromARM(owner genruntime.ArbitraryOwnerReference, armInput interface{}) error {
+	typedInput, ok := armInput.(arm.WebApplicationDirectory_STATUS)
+	if !ok {
+		return fmt.Errorf("unexpected type supplied for PopulateFromARM() function. Expected arm.WebApplicationDirectory_STATUS, got %T", armInput)
+	}
+
+	// Set property "Id":
+	if typedInput.Id != nil {
+		id := *typedInput.Id
+		directory.Id = &id
+	}
+
+	// Set property "IsEditable":
+	if typedInput.IsEditable != nil {
+		isEditable := *typedInput.IsEditable
+		directory.IsEditable = &isEditable
+	}
+
+	// Set property "SourcePaths":
+	for _, item := range typedInput.SourcePaths {
+		directory.SourcePaths = append(directory.SourcePaths, item)
+	}
+
+	// Set property "SourceSize":
+	if typedInput.SourceSize != nil {
+		sourceSize := *typedInput.SourceSize
+		directory.SourceSize = &sourceSize
+	}
+
+	// Set property "StorageProfile":
+	if typedInput.StorageProfile != nil {
+		var storageProfile1 TargetStorageProfile_STATUS
+		err := storageProfile1.PopulateFromARM(owner, *typedInput.StorageProfile)
+		if err != nil {
+			return err
+		}
+		storageProfile := storageProfile1
+		directory.StorageProfile = &storageProfile
+	}
+
+	// No error
+	return nil
+}
+
+// AssignProperties_From_WebApplicationDirectory_STATUS populates our WebApplicationDirectory_STATUS from the provided source WebApplicationDirectory_STATUS
+func (directory *WebApplicationDirectory_STATUS) AssignProperties_From_WebApplicationDirectory_STATUS(source *storage.WebApplicationDirectory_STATUS) error {
+
+	// Id
+	directory.Id = genruntime.ClonePointerToString(source.Id)
+
+	// IsEditable
+	if source.IsEditable != nil {
+		isEditable := *source.IsEditable
+		directory.IsEditable = &isEditable
+	} else {
+		directory.IsEditable = nil
+	}
+
+	// SourcePaths
+	directory.SourcePaths = genruntime.CloneSliceOfString(source.SourcePaths)
+
+	// SourceSize
+	directory.SourceSize = genruntime.ClonePointerToString(source.SourceSize)
+
+	// StorageProfile
+	if source.StorageProfile != nil {
+		var storageProfile TargetStorageProfile_STATUS
+		err := storageProfile.AssignProperties_From_TargetStorageProfile_STATUS(source.StorageProfile)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_From_TargetStorageProfile_STATUS() to populate field StorageProfile")
+		}
+		directory.StorageProfile = &storageProfile
+	} else {
+		directory.StorageProfile = nil
+	}
+
+	// No error
+	return nil
+}
+
+// AssignProperties_To_WebApplicationDirectory_STATUS populates the provided destination WebApplicationDirectory_STATUS from our WebApplicationDirectory_STATUS
+func (directory *WebApplicationDirectory_STATUS) AssignProperties_To_WebApplicationDirectory_STATUS(destination *storage.WebApplicationDirectory_STATUS) error {
+	// Create a new property bag
+	propertyBag := genruntime.NewPropertyBag()
+
+	// Id
+	destination.Id = genruntime.ClonePointerToString(directory.Id)
+
+	// IsEditable
+	if directory.IsEditable != nil {
+		isEditable := *directory.IsEditable
+		destination.IsEditable = &isEditable
+	} else {
+		destination.IsEditable = nil
+	}
+
+	// SourcePaths
+	destination.SourcePaths = genruntime.CloneSliceOfString(directory.SourcePaths)
+
+	// SourceSize
+	destination.SourceSize = genruntime.ClonePointerToString(directory.SourceSize)
+
+	// StorageProfile
+	if directory.StorageProfile != nil {
+		var storageProfile storage.TargetStorageProfile_STATUS
+		err := directory.StorageProfile.AssignProperties_To_TargetStorageProfile_STATUS(&storageProfile)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_To_TargetStorageProfile_STATUS() to populate field StorageProfile")
+		}
+		destination.StorageProfile = &storageProfile
+	} else {
+		destination.StorageProfile = nil
+	}
+
+	// Update the property bag
+	if len(propertyBag) > 0 {
+		destination.PropertyBag = propertyBag
+	} else {
+		destination.PropertyBag = nil
+	}
+
+	// No error
+	return nil
+}
+
+// Class for ACR Properties.
+type ACRProperties struct {
+	// RegistryName: Gets or sets the azure container registry name.
+	RegistryName *string `json:"registryName,omitempty"`
+
+	// ResourceGroup: Gets or sets the resource group of the resource.
+	ResourceGroup *string `json:"resourceGroup,omitempty"`
+
+	// SubscriptionId: Gets or sets the subscription id of the resource.
+	SubscriptionId *string `json:"subscriptionId,omitempty"`
+
+	// TenantId: Gets or sets the tenant id.
+	TenantId *string `json:"tenantId,omitempty"`
+}
+
+var _ genruntime.ARMTransformer = &ACRProperties{}
+
+// ConvertToARM converts from a Kubernetes CRD object to an ARM object
+func (properties *ACRProperties) ConvertToARM(resolved genruntime.ConvertToARMResolvedDetails) (interface{}, error) {
+	if properties == nil {
+		return nil, nil
+	}
+	result := &arm.ACRProperties{}
+
+	// Set property "RegistryName":
+	if properties.RegistryName != nil {
+		registryName := *properties.RegistryName
+		result.RegistryName = &registryName
+	}
+
+	// Set property "ResourceGroup":
+	if properties.ResourceGroup != nil {
+		resourceGroup := *properties.ResourceGroup
+		result.ResourceGroup = &resourceGroup
+	}
+
+	// Set property "SubscriptionId":
+	if properties.SubscriptionId != nil {
+		subscriptionId := *properties.SubscriptionId
+		result.SubscriptionId = &subscriptionId
+	}
+
+	// Set property "TenantId":
+	if properties.TenantId != nil {
+		tenantId := *properties.TenantId
+		result.TenantId = &tenantId
+	}
+	return result, nil
+}
+
+// NewEmptyARMValue returns an empty ARM value suitable for deserializing into
+func (properties *ACRProperties) NewEmptyARMValue() genruntime.ARMResourceStatus {
+	return &arm.ACRProperties{}
+}
+
+// PopulateFromARM populates a Kubernetes CRD object from an Azure ARM object
+func (properties *ACRProperties) PopulateFromARM(owner genruntime.ArbitraryOwnerReference, armInput interface{}) error {
+	typedInput, ok := armInput.(arm.ACRProperties)
+	if !ok {
+		return fmt.Errorf("unexpected type supplied for PopulateFromARM() function. Expected arm.ACRProperties, got %T", armInput)
+	}
+
+	// Set property "RegistryName":
+	if typedInput.RegistryName != nil {
+		registryName := *typedInput.RegistryName
+		properties.RegistryName = &registryName
+	}
+
+	// Set property "ResourceGroup":
+	if typedInput.ResourceGroup != nil {
+		resourceGroup := *typedInput.ResourceGroup
+		properties.ResourceGroup = &resourceGroup
+	}
+
+	// Set property "SubscriptionId":
+	if typedInput.SubscriptionId != nil {
+		subscriptionId := *typedInput.SubscriptionId
+		properties.SubscriptionId = &subscriptionId
+	}
+
+	// Set property "TenantId":
+	if typedInput.TenantId != nil {
+		tenantId := *typedInput.TenantId
+		properties.TenantId = &tenantId
+	}
+
+	// No error
+	return nil
+}
+
+// AssignProperties_From_ACRProperties populates our ACRProperties from the provided source ACRProperties
+func (properties *ACRProperties) AssignProperties_From_ACRProperties(source *storage.ACRProperties) error {
+
+	// RegistryName
+	properties.RegistryName = genruntime.ClonePointerToString(source.RegistryName)
+
+	// ResourceGroup
+	properties.ResourceGroup = genruntime.ClonePointerToString(source.ResourceGroup)
+
+	// SubscriptionId
+	properties.SubscriptionId = genruntime.ClonePointerToString(source.SubscriptionId)
+
+	// TenantId
+	properties.TenantId = genruntime.ClonePointerToString(source.TenantId)
+
+	// No error
+	return nil
+}
+
+// AssignProperties_To_ACRProperties populates the provided destination ACRProperties from our ACRProperties
+func (properties *ACRProperties) AssignProperties_To_ACRProperties(destination *storage.ACRProperties) error {
+	// Create a new property bag
+	propertyBag := genruntime.NewPropertyBag()
+
+	// RegistryName
+	destination.RegistryName = genruntime.ClonePointerToString(properties.RegistryName)
+
+	// ResourceGroup
+	destination.ResourceGroup = genruntime.ClonePointerToString(properties.ResourceGroup)
+
+	// SubscriptionId
+	destination.SubscriptionId = genruntime.ClonePointerToString(properties.SubscriptionId)
+
+	// TenantId
+	destination.TenantId = genruntime.ClonePointerToString(properties.TenantId)
+
+	// Update the property bag
+	if len(propertyBag) > 0 {
+		destination.PropertyBag = propertyBag
+	} else {
+		destination.PropertyBag = nil
+	}
+
+	// No error
+	return nil
+}
+
+// Initialize_From_ACRProperties_STATUS populates our ACRProperties from the provided source ACRProperties_STATUS
+func (properties *ACRProperties) Initialize_From_ACRProperties_STATUS(source *ACRProperties_STATUS) error {
+
+	// RegistryName
+	properties.RegistryName = genruntime.ClonePointerToString(source.RegistryName)
+
+	// ResourceGroup
+	properties.ResourceGroup = genruntime.ClonePointerToString(source.ResourceGroup)
+
+	// SubscriptionId
+	properties.SubscriptionId = genruntime.ClonePointerToString(source.SubscriptionId)
+
+	// TenantId
+	properties.TenantId = genruntime.ClonePointerToString(source.TenantId)
+
+	// No error
+	return nil
+}
+
+// Class for ACR Properties.
+type ACRProperties_STATUS struct {
+	// RegistryName: Gets or sets the azure container registry name.
+	RegistryName *string `json:"registryName,omitempty"`
+
+	// ResourceGroup: Gets or sets the resource group of the resource.
+	ResourceGroup *string `json:"resourceGroup,omitempty"`
+
+	// SubscriptionId: Gets or sets the subscription id of the resource.
+	SubscriptionId *string `json:"subscriptionId,omitempty"`
+
+	// TenantId: Gets or sets the tenant id.
+	TenantId *string `json:"tenantId,omitempty"`
+}
+
+var _ genruntime.FromARMConverter = &ACRProperties_STATUS{}
+
+// NewEmptyARMValue returns an empty ARM value suitable for deserializing into
+func (properties *ACRProperties_STATUS) NewEmptyARMValue() genruntime.ARMResourceStatus {
+	return &arm.ACRProperties_STATUS{}
+}
+
+// PopulateFromARM populates a Kubernetes CRD object from an Azure ARM object
+func (properties *ACRProperties_STATUS) PopulateFromARM(owner genruntime.ArbitraryOwnerReference, armInput interface{}) error {
+	typedInput, ok := armInput.(arm.ACRProperties_STATUS)
+	if !ok {
+		return fmt.Errorf("unexpected type supplied for PopulateFromARM() function. Expected arm.ACRProperties_STATUS, got %T", armInput)
+	}
+
+	// Set property "RegistryName":
+	if typedInput.RegistryName != nil {
+		registryName := *typedInput.RegistryName
+		properties.RegistryName = &registryName
+	}
+
+	// Set property "ResourceGroup":
+	if typedInput.ResourceGroup != nil {
+		resourceGroup := *typedInput.ResourceGroup
+		properties.ResourceGroup = &resourceGroup
+	}
+
+	// Set property "SubscriptionId":
+	if typedInput.SubscriptionId != nil {
+		subscriptionId := *typedInput.SubscriptionId
+		properties.SubscriptionId = &subscriptionId
+	}
+
+	// Set property "TenantId":
+	if typedInput.TenantId != nil {
+		tenantId := *typedInput.TenantId
+		properties.TenantId = &tenantId
+	}
+
+	// No error
+	return nil
+}
+
+// AssignProperties_From_ACRProperties_STATUS populates our ACRProperties_STATUS from the provided source ACRProperties_STATUS
+func (properties *ACRProperties_STATUS) AssignProperties_From_ACRProperties_STATUS(source *storage.ACRProperties_STATUS) error {
+
+	// RegistryName
+	properties.RegistryName = genruntime.ClonePointerToString(source.RegistryName)
+
+	// ResourceGroup
+	properties.ResourceGroup = genruntime.ClonePointerToString(source.ResourceGroup)
+
+	// SubscriptionId
+	properties.SubscriptionId = genruntime.ClonePointerToString(source.SubscriptionId)
+
+	// TenantId
+	properties.TenantId = genruntime.ClonePointerToString(source.TenantId)
+
+	// No error
+	return nil
+}
+
+// AssignProperties_To_ACRProperties_STATUS populates the provided destination ACRProperties_STATUS from our ACRProperties_STATUS
+func (properties *ACRProperties_STATUS) AssignProperties_To_ACRProperties_STATUS(destination *storage.ACRProperties_STATUS) error {
+	// Create a new property bag
+	propertyBag := genruntime.NewPropertyBag()
+
+	// RegistryName
+	destination.RegistryName = genruntime.ClonePointerToString(properties.RegistryName)
+
+	// ResourceGroup
+	destination.ResourceGroup = genruntime.ClonePointerToString(properties.ResourceGroup)
+
+	// SubscriptionId
+	destination.SubscriptionId = genruntime.ClonePointerToString(properties.SubscriptionId)
+
+	// TenantId
+	destination.TenantId = genruntime.ClonePointerToString(properties.TenantId)
+
+	// Update the property bag
+	if len(propertyBag) > 0 {
+		destination.PropertyBag = propertyBag
+	} else {
+		destination.PropertyBag = nil
+	}
+
+	// No error
+	return nil
+}
+
+// +kubebuilder:validation:Enum={"Private","Public"}
+type AKSDeploymentSpecification_LoadBalancerType string
 
 const (
-	WorkloadDeploymentModelCustomProperties_InstanceType_STATUS_ApacheTomcatAKSWorkloadDeployment = WorkloadDeploymentModelCustomProperties_InstanceType_STATUS("ApacheTomcatAKSWorkloadDeployment")
-	WorkloadDeploymentModelCustomProperties_InstanceType_STATUS_IISAKSWorkloadDeployment          = WorkloadDeploymentModelCustomProperties_InstanceType_STATUS("IISAKSWorkloadDeployment")
+	AKSDeploymentSpecification_LoadBalancerType_Private = AKSDeploymentSpecification_LoadBalancerType("Private")
+	AKSDeploymentSpecification_LoadBalancerType_Public  = AKSDeploymentSpecification_LoadBalancerType("Public")
 )
 
-// Mapping from string to WorkloadDeploymentModelCustomProperties_InstanceType_STATUS
-var workloadDeploymentModelCustomProperties_InstanceType_STATUS_Values = map[string]WorkloadDeploymentModelCustomProperties_InstanceType_STATUS{
-	"apachetomcataksworkloaddeployment": WorkloadDeploymentModelCustomProperties_InstanceType_STATUS_ApacheTomcatAKSWorkloadDeployment,
-	"iisaksworkloaddeployment":          WorkloadDeploymentModelCustomProperties_InstanceType_STATUS_IISAKSWorkloadDeployment,
+// Mapping from string to AKSDeploymentSpecification_LoadBalancerType
+var aKSDeploymentSpecification_LoadBalancerType_Values = map[string]AKSDeploymentSpecification_LoadBalancerType{
+	"private": AKSDeploymentSpecification_LoadBalancerType_Private,
+	"public":  AKSDeploymentSpecification_LoadBalancerType_Public,
+}
+
+type AKSDeploymentSpecification_LoadBalancerType_STATUS string
+
+const (
+	AKSDeploymentSpecification_LoadBalancerType_STATUS_Private = AKSDeploymentSpecification_LoadBalancerType_STATUS("Private")
+	AKSDeploymentSpecification_LoadBalancerType_STATUS_Public  = AKSDeploymentSpecification_LoadBalancerType_STATUS("Public")
+)
+
+// Mapping from string to AKSDeploymentSpecification_LoadBalancerType_STATUS
+var aKSDeploymentSpecification_LoadBalancerType_STATUS_Values = map[string]AKSDeploymentSpecification_LoadBalancerType_STATUS{
+	"private": AKSDeploymentSpecification_LoadBalancerType_STATUS_Private,
+	"public":  AKSDeploymentSpecification_LoadBalancerType_STATUS_Public,
+}
+
+// +kubebuilder:validation:Enum={"Generated","NotGenerated"}
+type AutomationArtifact_Status string
+
+const (
+	AutomationArtifact_Status_Generated    = AutomationArtifact_Status("Generated")
+	AutomationArtifact_Status_NotGenerated = AutomationArtifact_Status("NotGenerated")
+)
+
+// Mapping from string to AutomationArtifact_Status
+var automationArtifact_Status_Values = map[string]AutomationArtifact_Status{
+	"generated":    AutomationArtifact_Status_Generated,
+	"notgenerated": AutomationArtifact_Status_NotGenerated,
+}
+
+type AutomationArtifact_Status_STATUS string
+
+const (
+	AutomationArtifact_Status_STATUS_Generated    = AutomationArtifact_Status_STATUS("Generated")
+	AutomationArtifact_Status_STATUS_NotGenerated = AutomationArtifact_Status_STATUS("NotGenerated")
+)
+
+// Mapping from string to AutomationArtifact_Status_STATUS
+var automationArtifact_Status_STATUS_Values = map[string]AutomationArtifact_Status_STATUS{
+	"generated":    AutomationArtifact_Status_STATUS_Generated,
+	"notgenerated": AutomationArtifact_Status_STATUS_NotGenerated,
+}
+
+// Azure file share profile for hydration of application folders not mounted on
+// the container file system.
+type AzureFileShareHydrationProfile struct {
+	// AzureFileShareDirPath: Gets or sets the cloud directory path of the directory on azure file share.
+	AzureFileShareDirPath *string `json:"azureFileShareDirPath,omitempty"`
+
+	// AzureFileShareName: Gets or sets the name of the azure file share.
+	AzureFileShareName *string `json:"azureFileShareName,omitempty"`
+
+	// AzureFileShareResourceGroup: Gets or sets the name of the azure file share resource group.
+	AzureFileShareResourceGroup *string `json:"azureFileShareResourceGroup,omitempty"`
+
+	// AzureFileShareStorageAccount: Gets or sets the name of the azure file share storage account.
+	AzureFileShareStorageAccount *string `json:"azureFileShareStorageAccount,omitempty"`
+
+	// AzureFileShareSubscriptionId: Gets or sets the subscription id of the azure file share.
+	AzureFileShareSubscriptionId *string `json:"azureFileShareSubscriptionId,omitempty"`
+}
+
+var _ genruntime.ARMTransformer = &AzureFileShareHydrationProfile{}
+
+// ConvertToARM converts from a Kubernetes CRD object to an ARM object
+func (profile *AzureFileShareHydrationProfile) ConvertToARM(resolved genruntime.ConvertToARMResolvedDetails) (interface{}, error) {
+	if profile == nil {
+		return nil, nil
+	}
+	result := &arm.AzureFileShareHydrationProfile{}
+
+	// Set property "AzureFileShareDirPath":
+	if profile.AzureFileShareDirPath != nil {
+		azureFileShareDirPath := *profile.AzureFileShareDirPath
+		result.AzureFileShareDirPath = &azureFileShareDirPath
+	}
+
+	// Set property "AzureFileShareName":
+	if profile.AzureFileShareName != nil {
+		azureFileShareName := *profile.AzureFileShareName
+		result.AzureFileShareName = &azureFileShareName
+	}
+
+	// Set property "AzureFileShareResourceGroup":
+	if profile.AzureFileShareResourceGroup != nil {
+		azureFileShareResourceGroup := *profile.AzureFileShareResourceGroup
+		result.AzureFileShareResourceGroup = &azureFileShareResourceGroup
+	}
+
+	// Set property "AzureFileShareStorageAccount":
+	if profile.AzureFileShareStorageAccount != nil {
+		azureFileShareStorageAccount := *profile.AzureFileShareStorageAccount
+		result.AzureFileShareStorageAccount = &azureFileShareStorageAccount
+	}
+
+	// Set property "AzureFileShareSubscriptionId":
+	if profile.AzureFileShareSubscriptionId != nil {
+		azureFileShareSubscriptionId := *profile.AzureFileShareSubscriptionId
+		result.AzureFileShareSubscriptionId = &azureFileShareSubscriptionId
+	}
+	return result, nil
+}
+
+// NewEmptyARMValue returns an empty ARM value suitable for deserializing into
+func (profile *AzureFileShareHydrationProfile) NewEmptyARMValue() genruntime.ARMResourceStatus {
+	return &arm.AzureFileShareHydrationProfile{}
+}
+
+// PopulateFromARM populates a Kubernetes CRD object from an Azure ARM object
+func (profile *AzureFileShareHydrationProfile) PopulateFromARM(owner genruntime.ArbitraryOwnerReference, armInput interface{}) error {
+	typedInput, ok := armInput.(arm.AzureFileShareHydrationProfile)
+	if !ok {
+		return fmt.Errorf("unexpected type supplied for PopulateFromARM() function. Expected arm.AzureFileShareHydrationProfile, got %T", armInput)
+	}
+
+	// Set property "AzureFileShareDirPath":
+	if typedInput.AzureFileShareDirPath != nil {
+		azureFileShareDirPath := *typedInput.AzureFileShareDirPath
+		profile.AzureFileShareDirPath = &azureFileShareDirPath
+	}
+
+	// Set property "AzureFileShareName":
+	if typedInput.AzureFileShareName != nil {
+		azureFileShareName := *typedInput.AzureFileShareName
+		profile.AzureFileShareName = &azureFileShareName
+	}
+
+	// Set property "AzureFileShareResourceGroup":
+	if typedInput.AzureFileShareResourceGroup != nil {
+		azureFileShareResourceGroup := *typedInput.AzureFileShareResourceGroup
+		profile.AzureFileShareResourceGroup = &azureFileShareResourceGroup
+	}
+
+	// Set property "AzureFileShareStorageAccount":
+	if typedInput.AzureFileShareStorageAccount != nil {
+		azureFileShareStorageAccount := *typedInput.AzureFileShareStorageAccount
+		profile.AzureFileShareStorageAccount = &azureFileShareStorageAccount
+	}
+
+	// Set property "AzureFileShareSubscriptionId":
+	if typedInput.AzureFileShareSubscriptionId != nil {
+		azureFileShareSubscriptionId := *typedInput.AzureFileShareSubscriptionId
+		profile.AzureFileShareSubscriptionId = &azureFileShareSubscriptionId
+	}
+
+	// No error
+	return nil
+}
+
+// AssignProperties_From_AzureFileShareHydrationProfile populates our AzureFileShareHydrationProfile from the provided source AzureFileShareHydrationProfile
+func (profile *AzureFileShareHydrationProfile) AssignProperties_From_AzureFileShareHydrationProfile(source *storage.AzureFileShareHydrationProfile) error {
+
+	// AzureFileShareDirPath
+	profile.AzureFileShareDirPath = genruntime.ClonePointerToString(source.AzureFileShareDirPath)
+
+	// AzureFileShareName
+	profile.AzureFileShareName = genruntime.ClonePointerToString(source.AzureFileShareName)
+
+	// AzureFileShareResourceGroup
+	profile.AzureFileShareResourceGroup = genruntime.ClonePointerToString(source.AzureFileShareResourceGroup)
+
+	// AzureFileShareStorageAccount
+	profile.AzureFileShareStorageAccount = genruntime.ClonePointerToString(source.AzureFileShareStorageAccount)
+
+	// AzureFileShareSubscriptionId
+	profile.AzureFileShareSubscriptionId = genruntime.ClonePointerToString(source.AzureFileShareSubscriptionId)
+
+	// No error
+	return nil
+}
+
+// AssignProperties_To_AzureFileShareHydrationProfile populates the provided destination AzureFileShareHydrationProfile from our AzureFileShareHydrationProfile
+func (profile *AzureFileShareHydrationProfile) AssignProperties_To_AzureFileShareHydrationProfile(destination *storage.AzureFileShareHydrationProfile) error {
+	// Create a new property bag
+	propertyBag := genruntime.NewPropertyBag()
+
+	// AzureFileShareDirPath
+	destination.AzureFileShareDirPath = genruntime.ClonePointerToString(profile.AzureFileShareDirPath)
+
+	// AzureFileShareName
+	destination.AzureFileShareName = genruntime.ClonePointerToString(profile.AzureFileShareName)
+
+	// AzureFileShareResourceGroup
+	destination.AzureFileShareResourceGroup = genruntime.ClonePointerToString(profile.AzureFileShareResourceGroup)
+
+	// AzureFileShareStorageAccount
+	destination.AzureFileShareStorageAccount = genruntime.ClonePointerToString(profile.AzureFileShareStorageAccount)
+
+	// AzureFileShareSubscriptionId
+	destination.AzureFileShareSubscriptionId = genruntime.ClonePointerToString(profile.AzureFileShareSubscriptionId)
+
+	// Update the property bag
+	if len(propertyBag) > 0 {
+		destination.PropertyBag = propertyBag
+	} else {
+		destination.PropertyBag = nil
+	}
+
+	// No error
+	return nil
+}
+
+// Initialize_From_AzureFileShareHydrationProfile_STATUS populates our AzureFileShareHydrationProfile from the provided source AzureFileShareHydrationProfile_STATUS
+func (profile *AzureFileShareHydrationProfile) Initialize_From_AzureFileShareHydrationProfile_STATUS(source *AzureFileShareHydrationProfile_STATUS) error {
+
+	// AzureFileShareDirPath
+	profile.AzureFileShareDirPath = genruntime.ClonePointerToString(source.AzureFileShareDirPath)
+
+	// AzureFileShareName
+	profile.AzureFileShareName = genruntime.ClonePointerToString(source.AzureFileShareName)
+
+	// AzureFileShareResourceGroup
+	profile.AzureFileShareResourceGroup = genruntime.ClonePointerToString(source.AzureFileShareResourceGroup)
+
+	// AzureFileShareStorageAccount
+	profile.AzureFileShareStorageAccount = genruntime.ClonePointerToString(source.AzureFileShareStorageAccount)
+
+	// AzureFileShareSubscriptionId
+	profile.AzureFileShareSubscriptionId = genruntime.ClonePointerToString(source.AzureFileShareSubscriptionId)
+
+	// No error
+	return nil
+}
+
+// Azure file share profile for hydration of application folders not mounted on
+// the container file system.
+type AzureFileShareHydrationProfile_STATUS struct {
+	// AzureFileShareDirPath: Gets or sets the cloud directory path of the directory on azure file share.
+	AzureFileShareDirPath *string `json:"azureFileShareDirPath,omitempty"`
+
+	// AzureFileShareName: Gets or sets the name of the azure file share.
+	AzureFileShareName *string `json:"azureFileShareName,omitempty"`
+
+	// AzureFileShareResourceGroup: Gets or sets the name of the azure file share resource group.
+	AzureFileShareResourceGroup *string `json:"azureFileShareResourceGroup,omitempty"`
+
+	// AzureFileShareStorageAccount: Gets or sets the name of the azure file share storage account.
+	AzureFileShareStorageAccount *string `json:"azureFileShareStorageAccount,omitempty"`
+
+	// AzureFileShareSubscriptionId: Gets or sets the subscription id of the azure file share.
+	AzureFileShareSubscriptionId *string `json:"azureFileShareSubscriptionId,omitempty"`
+}
+
+var _ genruntime.FromARMConverter = &AzureFileShareHydrationProfile_STATUS{}
+
+// NewEmptyARMValue returns an empty ARM value suitable for deserializing into
+func (profile *AzureFileShareHydrationProfile_STATUS) NewEmptyARMValue() genruntime.ARMResourceStatus {
+	return &arm.AzureFileShareHydrationProfile_STATUS{}
+}
+
+// PopulateFromARM populates a Kubernetes CRD object from an Azure ARM object
+func (profile *AzureFileShareHydrationProfile_STATUS) PopulateFromARM(owner genruntime.ArbitraryOwnerReference, armInput interface{}) error {
+	typedInput, ok := armInput.(arm.AzureFileShareHydrationProfile_STATUS)
+	if !ok {
+		return fmt.Errorf("unexpected type supplied for PopulateFromARM() function. Expected arm.AzureFileShareHydrationProfile_STATUS, got %T", armInput)
+	}
+
+	// Set property "AzureFileShareDirPath":
+	if typedInput.AzureFileShareDirPath != nil {
+		azureFileShareDirPath := *typedInput.AzureFileShareDirPath
+		profile.AzureFileShareDirPath = &azureFileShareDirPath
+	}
+
+	// Set property "AzureFileShareName":
+	if typedInput.AzureFileShareName != nil {
+		azureFileShareName := *typedInput.AzureFileShareName
+		profile.AzureFileShareName = &azureFileShareName
+	}
+
+	// Set property "AzureFileShareResourceGroup":
+	if typedInput.AzureFileShareResourceGroup != nil {
+		azureFileShareResourceGroup := *typedInput.AzureFileShareResourceGroup
+		profile.AzureFileShareResourceGroup = &azureFileShareResourceGroup
+	}
+
+	// Set property "AzureFileShareStorageAccount":
+	if typedInput.AzureFileShareStorageAccount != nil {
+		azureFileShareStorageAccount := *typedInput.AzureFileShareStorageAccount
+		profile.AzureFileShareStorageAccount = &azureFileShareStorageAccount
+	}
+
+	// Set property "AzureFileShareSubscriptionId":
+	if typedInput.AzureFileShareSubscriptionId != nil {
+		azureFileShareSubscriptionId := *typedInput.AzureFileShareSubscriptionId
+		profile.AzureFileShareSubscriptionId = &azureFileShareSubscriptionId
+	}
+
+	// No error
+	return nil
+}
+
+// AssignProperties_From_AzureFileShareHydrationProfile_STATUS populates our AzureFileShareHydrationProfile_STATUS from the provided source AzureFileShareHydrationProfile_STATUS
+func (profile *AzureFileShareHydrationProfile_STATUS) AssignProperties_From_AzureFileShareHydrationProfile_STATUS(source *storage.AzureFileShareHydrationProfile_STATUS) error {
+
+	// AzureFileShareDirPath
+	profile.AzureFileShareDirPath = genruntime.ClonePointerToString(source.AzureFileShareDirPath)
+
+	// AzureFileShareName
+	profile.AzureFileShareName = genruntime.ClonePointerToString(source.AzureFileShareName)
+
+	// AzureFileShareResourceGroup
+	profile.AzureFileShareResourceGroup = genruntime.ClonePointerToString(source.AzureFileShareResourceGroup)
+
+	// AzureFileShareStorageAccount
+	profile.AzureFileShareStorageAccount = genruntime.ClonePointerToString(source.AzureFileShareStorageAccount)
+
+	// AzureFileShareSubscriptionId
+	profile.AzureFileShareSubscriptionId = genruntime.ClonePointerToString(source.AzureFileShareSubscriptionId)
+
+	// No error
+	return nil
+}
+
+// AssignProperties_To_AzureFileShareHydrationProfile_STATUS populates the provided destination AzureFileShareHydrationProfile_STATUS from our AzureFileShareHydrationProfile_STATUS
+func (profile *AzureFileShareHydrationProfile_STATUS) AssignProperties_To_AzureFileShareHydrationProfile_STATUS(destination *storage.AzureFileShareHydrationProfile_STATUS) error {
+	// Create a new property bag
+	propertyBag := genruntime.NewPropertyBag()
+
+	// AzureFileShareDirPath
+	destination.AzureFileShareDirPath = genruntime.ClonePointerToString(profile.AzureFileShareDirPath)
+
+	// AzureFileShareName
+	destination.AzureFileShareName = genruntime.ClonePointerToString(profile.AzureFileShareName)
+
+	// AzureFileShareResourceGroup
+	destination.AzureFileShareResourceGroup = genruntime.ClonePointerToString(profile.AzureFileShareResourceGroup)
+
+	// AzureFileShareStorageAccount
+	destination.AzureFileShareStorageAccount = genruntime.ClonePointerToString(profile.AzureFileShareStorageAccount)
+
+	// AzureFileShareSubscriptionId
+	destination.AzureFileShareSubscriptionId = genruntime.ClonePointerToString(profile.AzureFileShareSubscriptionId)
+
+	// Update the property bag
+	if len(propertyBag) > 0 {
+		destination.PropertyBag = propertyBag
+	} else {
+		destination.PropertyBag = nil
+	}
+
+	// No error
+	return nil
+}
+
+// WebApplication certificate.
+type Cert struct {
+	// CertData: Gets or sets the Certificate data.
+	CertData *genruntime.SecretReference `json:"certData,omitempty"`
+
+	// CertNeeded: Gets or sets a value indicating whether certificate is needed or not.
+	CertNeeded *bool `json:"certNeeded,omitempty"`
+
+	// CertProvided: Gets or sets a value indicating whether certificate is provided or not.
+	CertProvided *bool `json:"certProvided,omitempty"`
+
+	// SecretStore: Gets or sets the type of secret store for the certificate.
+	SecretStore *Cert_SecretStore `json:"secretStore,omitempty"`
+}
+
+var _ genruntime.ARMTransformer = &Cert{}
+
+// ConvertToARM converts from a Kubernetes CRD object to an ARM object
+func (cert *Cert) ConvertToARM(resolved genruntime.ConvertToARMResolvedDetails) (interface{}, error) {
+	if cert == nil {
+		return nil, nil
+	}
+	result := &arm.Cert{}
+
+	// Set property "CertData":
+	if cert.CertData != nil {
+		certDataSecret, err := resolved.ResolvedSecrets.Lookup(*cert.CertData)
+		if err != nil {
+			return nil, eris.Wrap(err, "looking up secret for property CertData")
+		}
+		certData := certDataSecret
+		result.CertData = &certData
+	}
+
+	// Set property "CertNeeded":
+	if cert.CertNeeded != nil {
+		certNeeded := *cert.CertNeeded
+		result.CertNeeded = &certNeeded
+	}
+
+	// Set property "CertProvided":
+	if cert.CertProvided != nil {
+		certProvided := *cert.CertProvided
+		result.CertProvided = &certProvided
+	}
+
+	// Set property "SecretStore":
+	if cert.SecretStore != nil {
+		var temp string
+		temp = string(*cert.SecretStore)
+		secretStore := arm.Cert_SecretStore(temp)
+		result.SecretStore = &secretStore
+	}
+	return result, nil
+}
+
+// NewEmptyARMValue returns an empty ARM value suitable for deserializing into
+func (cert *Cert) NewEmptyARMValue() genruntime.ARMResourceStatus {
+	return &arm.Cert{}
+}
+
+// PopulateFromARM populates a Kubernetes CRD object from an Azure ARM object
+func (cert *Cert) PopulateFromARM(owner genruntime.ArbitraryOwnerReference, armInput interface{}) error {
+	typedInput, ok := armInput.(arm.Cert)
+	if !ok {
+		return fmt.Errorf("unexpected type supplied for PopulateFromARM() function. Expected arm.Cert, got %T", armInput)
+	}
+
+	// no assignment for property "CertData"
+
+	// Set property "CertNeeded":
+	if typedInput.CertNeeded != nil {
+		certNeeded := *typedInput.CertNeeded
+		cert.CertNeeded = &certNeeded
+	}
+
+	// Set property "CertProvided":
+	if typedInput.CertProvided != nil {
+		certProvided := *typedInput.CertProvided
+		cert.CertProvided = &certProvided
+	}
+
+	// Set property "SecretStore":
+	if typedInput.SecretStore != nil {
+		var temp string
+		temp = string(*typedInput.SecretStore)
+		secretStore := Cert_SecretStore(temp)
+		cert.SecretStore = &secretStore
+	}
+
+	// No error
+	return nil
+}
+
+// AssignProperties_From_Cert populates our Cert from the provided source Cert
+func (cert *Cert) AssignProperties_From_Cert(source *storage.Cert) error {
+
+	// CertData
+	if source.CertData != nil {
+		certDatum := source.CertData.Copy()
+		cert.CertData = &certDatum
+	} else {
+		cert.CertData = nil
+	}
+
+	// CertNeeded
+	if source.CertNeeded != nil {
+		certNeeded := *source.CertNeeded
+		cert.CertNeeded = &certNeeded
+	} else {
+		cert.CertNeeded = nil
+	}
+
+	// CertProvided
+	if source.CertProvided != nil {
+		certProvided := *source.CertProvided
+		cert.CertProvided = &certProvided
+	} else {
+		cert.CertProvided = nil
+	}
+
+	// SecretStore
+	if source.SecretStore != nil {
+		secretStore := *source.SecretStore
+		secretStoreTemp := genruntime.ToEnum(secretStore, cert_SecretStore_Values)
+		cert.SecretStore = &secretStoreTemp
+	} else {
+		cert.SecretStore = nil
+	}
+
+	// No error
+	return nil
+}
+
+// AssignProperties_To_Cert populates the provided destination Cert from our Cert
+func (cert *Cert) AssignProperties_To_Cert(destination *storage.Cert) error {
+	// Create a new property bag
+	propertyBag := genruntime.NewPropertyBag()
+
+	// CertData
+	if cert.CertData != nil {
+		certDatum := cert.CertData.Copy()
+		destination.CertData = &certDatum
+	} else {
+		destination.CertData = nil
+	}
+
+	// CertNeeded
+	if cert.CertNeeded != nil {
+		certNeeded := *cert.CertNeeded
+		destination.CertNeeded = &certNeeded
+	} else {
+		destination.CertNeeded = nil
+	}
+
+	// CertProvided
+	if cert.CertProvided != nil {
+		certProvided := *cert.CertProvided
+		destination.CertProvided = &certProvided
+	} else {
+		destination.CertProvided = nil
+	}
+
+	// SecretStore
+	if cert.SecretStore != nil {
+		secretStore := string(*cert.SecretStore)
+		destination.SecretStore = &secretStore
+	} else {
+		destination.SecretStore = nil
+	}
+
+	// Update the property bag
+	if len(propertyBag) > 0 {
+		destination.PropertyBag = propertyBag
+	} else {
+		destination.PropertyBag = nil
+	}
+
+	// No error
+	return nil
+}
+
+// Initialize_From_Cert_STATUS populates our Cert from the provided source Cert_STATUS
+func (cert *Cert) Initialize_From_Cert_STATUS(source *Cert_STATUS) error {
+
+	// CertNeeded
+	if source.CertNeeded != nil {
+		certNeeded := *source.CertNeeded
+		cert.CertNeeded = &certNeeded
+	} else {
+		cert.CertNeeded = nil
+	}
+
+	// CertProvided
+	if source.CertProvided != nil {
+		certProvided := *source.CertProvided
+		cert.CertProvided = &certProvided
+	} else {
+		cert.CertProvided = nil
+	}
+
+	// SecretStore
+	if source.SecretStore != nil {
+		secretStore := genruntime.ToEnum(string(*source.SecretStore), cert_SecretStore_Values)
+		cert.SecretStore = &secretStore
+	} else {
+		cert.SecretStore = nil
+	}
+
+	// No error
+	return nil
+}
+
+// WebApplication certificate.
+type Cert_STATUS struct {
+	// CertNeeded: Gets or sets a value indicating whether certificate is needed or not.
+	CertNeeded *bool `json:"certNeeded,omitempty"`
+
+	// CertProvided: Gets or sets a value indicating whether certificate is provided or not.
+	CertProvided *bool `json:"certProvided,omitempty"`
+
+	// SecretStore: Gets or sets the type of secret store for the certificate.
+	SecretStore *Cert_SecretStore_STATUS `json:"secretStore,omitempty"`
+}
+
+var _ genruntime.FromARMConverter = &Cert_STATUS{}
+
+// NewEmptyARMValue returns an empty ARM value suitable for deserializing into
+func (cert *Cert_STATUS) NewEmptyARMValue() genruntime.ARMResourceStatus {
+	return &arm.Cert_STATUS{}
+}
+
+// PopulateFromARM populates a Kubernetes CRD object from an Azure ARM object
+func (cert *Cert_STATUS) PopulateFromARM(owner genruntime.ArbitraryOwnerReference, armInput interface{}) error {
+	typedInput, ok := armInput.(arm.Cert_STATUS)
+	if !ok {
+		return fmt.Errorf("unexpected type supplied for PopulateFromARM() function. Expected arm.Cert_STATUS, got %T", armInput)
+	}
+
+	// Set property "CertNeeded":
+	if typedInput.CertNeeded != nil {
+		certNeeded := *typedInput.CertNeeded
+		cert.CertNeeded = &certNeeded
+	}
+
+	// Set property "CertProvided":
+	if typedInput.CertProvided != nil {
+		certProvided := *typedInput.CertProvided
+		cert.CertProvided = &certProvided
+	}
+
+	// Set property "SecretStore":
+	if typedInput.SecretStore != nil {
+		var temp string
+		temp = string(*typedInput.SecretStore)
+		secretStore := Cert_SecretStore_STATUS(temp)
+		cert.SecretStore = &secretStore
+	}
+
+	// No error
+	return nil
+}
+
+// AssignProperties_From_Cert_STATUS populates our Cert_STATUS from the provided source Cert_STATUS
+func (cert *Cert_STATUS) AssignProperties_From_Cert_STATUS(source *storage.Cert_STATUS) error {
+
+	// CertNeeded
+	if source.CertNeeded != nil {
+		certNeeded := *source.CertNeeded
+		cert.CertNeeded = &certNeeded
+	} else {
+		cert.CertNeeded = nil
+	}
+
+	// CertProvided
+	if source.CertProvided != nil {
+		certProvided := *source.CertProvided
+		cert.CertProvided = &certProvided
+	} else {
+		cert.CertProvided = nil
+	}
+
+	// SecretStore
+	if source.SecretStore != nil {
+		secretStore := *source.SecretStore
+		secretStoreTemp := genruntime.ToEnum(secretStore, cert_SecretStore_STATUS_Values)
+		cert.SecretStore = &secretStoreTemp
+	} else {
+		cert.SecretStore = nil
+	}
+
+	// No error
+	return nil
+}
+
+// AssignProperties_To_Cert_STATUS populates the provided destination Cert_STATUS from our Cert_STATUS
+func (cert *Cert_STATUS) AssignProperties_To_Cert_STATUS(destination *storage.Cert_STATUS) error {
+	// Create a new property bag
+	propertyBag := genruntime.NewPropertyBag()
+
+	// CertNeeded
+	if cert.CertNeeded != nil {
+		certNeeded := *cert.CertNeeded
+		destination.CertNeeded = &certNeeded
+	} else {
+		destination.CertNeeded = nil
+	}
+
+	// CertProvided
+	if cert.CertProvided != nil {
+		certProvided := *cert.CertProvided
+		destination.CertProvided = &certProvided
+	} else {
+		destination.CertProvided = nil
+	}
+
+	// SecretStore
+	if cert.SecretStore != nil {
+		secretStore := string(*cert.SecretStore)
+		destination.SecretStore = &secretStore
+	} else {
+		destination.SecretStore = nil
+	}
+
+	// Update the property bag
+	if len(propertyBag) > 0 {
+		destination.PropertyBag = propertyBag
+	} else {
+		destination.PropertyBag = nil
+	}
+
+	// No error
+	return nil
+}
+
+type GmsaAuthenticationProperties_ConfigurationState_STATUS string
+
+const (
+	GmsaAuthenticationProperties_ConfigurationState_STATUS_Completed     = GmsaAuthenticationProperties_ConfigurationState_STATUS("Completed")
+	GmsaAuthenticationProperties_ConfigurationState_STATUS_Failed        = GmsaAuthenticationProperties_ConfigurationState_STATUS("Failed")
+	GmsaAuthenticationProperties_ConfigurationState_STATUS_InProgress    = GmsaAuthenticationProperties_ConfigurationState_STATUS("InProgress")
+	GmsaAuthenticationProperties_ConfigurationState_STATUS_NotApplicable = GmsaAuthenticationProperties_ConfigurationState_STATUS("NotApplicable")
+	GmsaAuthenticationProperties_ConfigurationState_STATUS_Pending       = GmsaAuthenticationProperties_ConfigurationState_STATUS("Pending")
+)
+
+// Mapping from string to GmsaAuthenticationProperties_ConfigurationState_STATUS
+var gmsaAuthenticationProperties_ConfigurationState_STATUS_Values = map[string]GmsaAuthenticationProperties_ConfigurationState_STATUS{
+	"completed":     GmsaAuthenticationProperties_ConfigurationState_STATUS_Completed,
+	"failed":        GmsaAuthenticationProperties_ConfigurationState_STATUS_Failed,
+	"inprogress":    GmsaAuthenticationProperties_ConfigurationState_STATUS_InProgress,
+	"notapplicable": GmsaAuthenticationProperties_ConfigurationState_STATUS_NotApplicable,
+	"pending":       GmsaAuthenticationProperties_ConfigurationState_STATUS_Pending,
+}
+
+type KeyVaultSecretStoreProperties struct {
+	KeyvaultName              *string                    `json:"keyvaultName,omitempty"`
+	ManagedIdentityProperties *ManagedIdentityProperties `json:"managedIdentityProperties,omitempty"`
+	ResourceGroup             *string                    `json:"resourceGroup,omitempty"`
+	SecretStoreId             *string                    `json:"secretStoreId,omitempty"`
+	SubscriptionId            *string                    `json:"subscriptionId,omitempty"`
+	TenantId                  *string                    `json:"tenantId,omitempty"`
+}
+
+var _ genruntime.ARMTransformer = &KeyVaultSecretStoreProperties{}
+
+// ConvertToARM converts from a Kubernetes CRD object to an ARM object
+func (properties *KeyVaultSecretStoreProperties) ConvertToARM(resolved genruntime.ConvertToARMResolvedDetails) (interface{}, error) {
+	if properties == nil {
+		return nil, nil
+	}
+	result := &arm.KeyVaultSecretStoreProperties{}
+
+	// Set property "KeyvaultName":
+	if properties.KeyvaultName != nil {
+		keyvaultName := *properties.KeyvaultName
+		result.KeyvaultName = &keyvaultName
+	}
+
+	// Set property "ManagedIdentityProperties":
+	if properties.ManagedIdentityProperties != nil {
+		managedIdentityProperties_ARM, err := properties.ManagedIdentityProperties.ConvertToARM(resolved)
+		if err != nil {
+			return nil, err
+		}
+		managedIdentityProperties := *managedIdentityProperties_ARM.(*arm.ManagedIdentityProperties)
+		result.ManagedIdentityProperties = &managedIdentityProperties
+	}
+
+	// Set property "ResourceGroup":
+	if properties.ResourceGroup != nil {
+		resourceGroup := *properties.ResourceGroup
+		result.ResourceGroup = &resourceGroup
+	}
+
+	// Set property "SecretStoreId":
+	if properties.SecretStoreId != nil {
+		secretStoreId := *properties.SecretStoreId
+		result.SecretStoreId = &secretStoreId
+	}
+
+	// Set property "SubscriptionId":
+	if properties.SubscriptionId != nil {
+		subscriptionId := *properties.SubscriptionId
+		result.SubscriptionId = &subscriptionId
+	}
+
+	// Set property "TenantId":
+	if properties.TenantId != nil {
+		tenantId := *properties.TenantId
+		result.TenantId = &tenantId
+	}
+	return result, nil
+}
+
+// NewEmptyARMValue returns an empty ARM value suitable for deserializing into
+func (properties *KeyVaultSecretStoreProperties) NewEmptyARMValue() genruntime.ARMResourceStatus {
+	return &arm.KeyVaultSecretStoreProperties{}
+}
+
+// PopulateFromARM populates a Kubernetes CRD object from an Azure ARM object
+func (properties *KeyVaultSecretStoreProperties) PopulateFromARM(owner genruntime.ArbitraryOwnerReference, armInput interface{}) error {
+	typedInput, ok := armInput.(arm.KeyVaultSecretStoreProperties)
+	if !ok {
+		return fmt.Errorf("unexpected type supplied for PopulateFromARM() function. Expected arm.KeyVaultSecretStoreProperties, got %T", armInput)
+	}
+
+	// Set property "KeyvaultName":
+	if typedInput.KeyvaultName != nil {
+		keyvaultName := *typedInput.KeyvaultName
+		properties.KeyvaultName = &keyvaultName
+	}
+
+	// Set property "ManagedIdentityProperties":
+	if typedInput.ManagedIdentityProperties != nil {
+		var managedIdentityProperties1 ManagedIdentityProperties
+		err := managedIdentityProperties1.PopulateFromARM(owner, *typedInput.ManagedIdentityProperties)
+		if err != nil {
+			return err
+		}
+		managedIdentityProperties := managedIdentityProperties1
+		properties.ManagedIdentityProperties = &managedIdentityProperties
+	}
+
+	// Set property "ResourceGroup":
+	if typedInput.ResourceGroup != nil {
+		resourceGroup := *typedInput.ResourceGroup
+		properties.ResourceGroup = &resourceGroup
+	}
+
+	// Set property "SecretStoreId":
+	if typedInput.SecretStoreId != nil {
+		secretStoreId := *typedInput.SecretStoreId
+		properties.SecretStoreId = &secretStoreId
+	}
+
+	// Set property "SubscriptionId":
+	if typedInput.SubscriptionId != nil {
+		subscriptionId := *typedInput.SubscriptionId
+		properties.SubscriptionId = &subscriptionId
+	}
+
+	// Set property "TenantId":
+	if typedInput.TenantId != nil {
+		tenantId := *typedInput.TenantId
+		properties.TenantId = &tenantId
+	}
+
+	// No error
+	return nil
+}
+
+// AssignProperties_From_KeyVaultSecretStoreProperties populates our KeyVaultSecretStoreProperties from the provided source KeyVaultSecretStoreProperties
+func (properties *KeyVaultSecretStoreProperties) AssignProperties_From_KeyVaultSecretStoreProperties(source *storage.KeyVaultSecretStoreProperties) error {
+
+	// KeyvaultName
+	properties.KeyvaultName = genruntime.ClonePointerToString(source.KeyvaultName)
+
+	// ManagedIdentityProperties
+	if source.ManagedIdentityProperties != nil {
+		var managedIdentityProperty ManagedIdentityProperties
+		err := managedIdentityProperty.AssignProperties_From_ManagedIdentityProperties(source.ManagedIdentityProperties)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_From_ManagedIdentityProperties() to populate field ManagedIdentityProperties")
+		}
+		properties.ManagedIdentityProperties = &managedIdentityProperty
+	} else {
+		properties.ManagedIdentityProperties = nil
+	}
+
+	// ResourceGroup
+	properties.ResourceGroup = genruntime.ClonePointerToString(source.ResourceGroup)
+
+	// SecretStoreId
+	properties.SecretStoreId = genruntime.ClonePointerToString(source.SecretStoreId)
+
+	// SubscriptionId
+	properties.SubscriptionId = genruntime.ClonePointerToString(source.SubscriptionId)
+
+	// TenantId
+	properties.TenantId = genruntime.ClonePointerToString(source.TenantId)
+
+	// No error
+	return nil
+}
+
+// AssignProperties_To_KeyVaultSecretStoreProperties populates the provided destination KeyVaultSecretStoreProperties from our KeyVaultSecretStoreProperties
+func (properties *KeyVaultSecretStoreProperties) AssignProperties_To_KeyVaultSecretStoreProperties(destination *storage.KeyVaultSecretStoreProperties) error {
+	// Create a new property bag
+	propertyBag := genruntime.NewPropertyBag()
+
+	// KeyvaultName
+	destination.KeyvaultName = genruntime.ClonePointerToString(properties.KeyvaultName)
+
+	// ManagedIdentityProperties
+	if properties.ManagedIdentityProperties != nil {
+		var managedIdentityProperty storage.ManagedIdentityProperties
+		err := properties.ManagedIdentityProperties.AssignProperties_To_ManagedIdentityProperties(&managedIdentityProperty)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_To_ManagedIdentityProperties() to populate field ManagedIdentityProperties")
+		}
+		destination.ManagedIdentityProperties = &managedIdentityProperty
+	} else {
+		destination.ManagedIdentityProperties = nil
+	}
+
+	// ResourceGroup
+	destination.ResourceGroup = genruntime.ClonePointerToString(properties.ResourceGroup)
+
+	// SecretStoreId
+	destination.SecretStoreId = genruntime.ClonePointerToString(properties.SecretStoreId)
+
+	// SubscriptionId
+	destination.SubscriptionId = genruntime.ClonePointerToString(properties.SubscriptionId)
+
+	// TenantId
+	destination.TenantId = genruntime.ClonePointerToString(properties.TenantId)
+
+	// Update the property bag
+	if len(propertyBag) > 0 {
+		destination.PropertyBag = propertyBag
+	} else {
+		destination.PropertyBag = nil
+	}
+
+	// No error
+	return nil
+}
+
+// Initialize_From_KeyVaultSecretStoreProperties_STATUS populates our KeyVaultSecretStoreProperties from the provided source KeyVaultSecretStoreProperties_STATUS
+func (properties *KeyVaultSecretStoreProperties) Initialize_From_KeyVaultSecretStoreProperties_STATUS(source *KeyVaultSecretStoreProperties_STATUS) error {
+
+	// KeyvaultName
+	properties.KeyvaultName = genruntime.ClonePointerToString(source.KeyvaultName)
+
+	// ManagedIdentityProperties
+	if source.ManagedIdentityProperties != nil {
+		var managedIdentityProperty ManagedIdentityProperties
+		err := managedIdentityProperty.Initialize_From_ManagedIdentityProperties_STATUS(source.ManagedIdentityProperties)
+		if err != nil {
+			return eris.Wrap(err, "calling Initialize_From_ManagedIdentityProperties_STATUS() to populate field ManagedIdentityProperties")
+		}
+		properties.ManagedIdentityProperties = &managedIdentityProperty
+	} else {
+		properties.ManagedIdentityProperties = nil
+	}
+
+	// ResourceGroup
+	properties.ResourceGroup = genruntime.ClonePointerToString(source.ResourceGroup)
+
+	// SecretStoreId
+	properties.SecretStoreId = genruntime.ClonePointerToString(source.SecretStoreId)
+
+	// SubscriptionId
+	properties.SubscriptionId = genruntime.ClonePointerToString(source.SubscriptionId)
+
+	// TenantId
+	properties.TenantId = genruntime.ClonePointerToString(source.TenantId)
+
+	// No error
+	return nil
+}
+
+type KeyVaultSecretStoreProperties_STATUS struct {
+	InputType                 *string                           `json:"inputType,omitempty"`
+	KeyvaultName              *string                           `json:"keyvaultName,omitempty"`
+	ManagedIdentityProperties *ManagedIdentityProperties_STATUS `json:"managedIdentityProperties,omitempty"`
+	ResourceGroup             *string                           `json:"resourceGroup,omitempty"`
+	SecretStoreId             *string                           `json:"secretStoreId,omitempty"`
+	SubscriptionId            *string                           `json:"subscriptionId,omitempty"`
+	TenantId                  *string                           `json:"tenantId,omitempty"`
+}
+
+var _ genruntime.FromARMConverter = &KeyVaultSecretStoreProperties_STATUS{}
+
+// NewEmptyARMValue returns an empty ARM value suitable for deserializing into
+func (properties *KeyVaultSecretStoreProperties_STATUS) NewEmptyARMValue() genruntime.ARMResourceStatus {
+	return &arm.KeyVaultSecretStoreProperties_STATUS{}
+}
+
+// PopulateFromARM populates a Kubernetes CRD object from an Azure ARM object
+func (properties *KeyVaultSecretStoreProperties_STATUS) PopulateFromARM(owner genruntime.ArbitraryOwnerReference, armInput interface{}) error {
+	typedInput, ok := armInput.(arm.KeyVaultSecretStoreProperties_STATUS)
+	if !ok {
+		return fmt.Errorf("unexpected type supplied for PopulateFromARM() function. Expected arm.KeyVaultSecretStoreProperties_STATUS, got %T", armInput)
+	}
+
+	// Set property "InputType":
+	if typedInput.InputType != nil {
+		inputType := *typedInput.InputType
+		properties.InputType = &inputType
+	}
+
+	// Set property "KeyvaultName":
+	if typedInput.KeyvaultName != nil {
+		keyvaultName := *typedInput.KeyvaultName
+		properties.KeyvaultName = &keyvaultName
+	}
+
+	// Set property "ManagedIdentityProperties":
+	if typedInput.ManagedIdentityProperties != nil {
+		var managedIdentityProperties1 ManagedIdentityProperties_STATUS
+		err := managedIdentityProperties1.PopulateFromARM(owner, *typedInput.ManagedIdentityProperties)
+		if err != nil {
+			return err
+		}
+		managedIdentityProperties := managedIdentityProperties1
+		properties.ManagedIdentityProperties = &managedIdentityProperties
+	}
+
+	// Set property "ResourceGroup":
+	if typedInput.ResourceGroup != nil {
+		resourceGroup := *typedInput.ResourceGroup
+		properties.ResourceGroup = &resourceGroup
+	}
+
+	// Set property "SecretStoreId":
+	if typedInput.SecretStoreId != nil {
+		secretStoreId := *typedInput.SecretStoreId
+		properties.SecretStoreId = &secretStoreId
+	}
+
+	// Set property "SubscriptionId":
+	if typedInput.SubscriptionId != nil {
+		subscriptionId := *typedInput.SubscriptionId
+		properties.SubscriptionId = &subscriptionId
+	}
+
+	// Set property "TenantId":
+	if typedInput.TenantId != nil {
+		tenantId := *typedInput.TenantId
+		properties.TenantId = &tenantId
+	}
+
+	// No error
+	return nil
+}
+
+// AssignProperties_From_KeyVaultSecretStoreProperties_STATUS populates our KeyVaultSecretStoreProperties_STATUS from the provided source KeyVaultSecretStoreProperties_STATUS
+func (properties *KeyVaultSecretStoreProperties_STATUS) AssignProperties_From_KeyVaultSecretStoreProperties_STATUS(source *storage.KeyVaultSecretStoreProperties_STATUS) error {
+
+	// InputType
+	properties.InputType = genruntime.ClonePointerToString(source.InputType)
+
+	// KeyvaultName
+	properties.KeyvaultName = genruntime.ClonePointerToString(source.KeyvaultName)
+
+	// ManagedIdentityProperties
+	if source.ManagedIdentityProperties != nil {
+		var managedIdentityProperty ManagedIdentityProperties_STATUS
+		err := managedIdentityProperty.AssignProperties_From_ManagedIdentityProperties_STATUS(source.ManagedIdentityProperties)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_From_ManagedIdentityProperties_STATUS() to populate field ManagedIdentityProperties")
+		}
+		properties.ManagedIdentityProperties = &managedIdentityProperty
+	} else {
+		properties.ManagedIdentityProperties = nil
+	}
+
+	// ResourceGroup
+	properties.ResourceGroup = genruntime.ClonePointerToString(source.ResourceGroup)
+
+	// SecretStoreId
+	properties.SecretStoreId = genruntime.ClonePointerToString(source.SecretStoreId)
+
+	// SubscriptionId
+	properties.SubscriptionId = genruntime.ClonePointerToString(source.SubscriptionId)
+
+	// TenantId
+	properties.TenantId = genruntime.ClonePointerToString(source.TenantId)
+
+	// No error
+	return nil
+}
+
+// AssignProperties_To_KeyVaultSecretStoreProperties_STATUS populates the provided destination KeyVaultSecretStoreProperties_STATUS from our KeyVaultSecretStoreProperties_STATUS
+func (properties *KeyVaultSecretStoreProperties_STATUS) AssignProperties_To_KeyVaultSecretStoreProperties_STATUS(destination *storage.KeyVaultSecretStoreProperties_STATUS) error {
+	// Create a new property bag
+	propertyBag := genruntime.NewPropertyBag()
+
+	// InputType
+	destination.InputType = genruntime.ClonePointerToString(properties.InputType)
+
+	// KeyvaultName
+	destination.KeyvaultName = genruntime.ClonePointerToString(properties.KeyvaultName)
+
+	// ManagedIdentityProperties
+	if properties.ManagedIdentityProperties != nil {
+		var managedIdentityProperty storage.ManagedIdentityProperties_STATUS
+		err := properties.ManagedIdentityProperties.AssignProperties_To_ManagedIdentityProperties_STATUS(&managedIdentityProperty)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_To_ManagedIdentityProperties_STATUS() to populate field ManagedIdentityProperties")
+		}
+		destination.ManagedIdentityProperties = &managedIdentityProperty
+	} else {
+		destination.ManagedIdentityProperties = nil
+	}
+
+	// ResourceGroup
+	destination.ResourceGroup = genruntime.ClonePointerToString(properties.ResourceGroup)
+
+	// SecretStoreId
+	destination.SecretStoreId = genruntime.ClonePointerToString(properties.SecretStoreId)
+
+	// SubscriptionId
+	destination.SubscriptionId = genruntime.ClonePointerToString(properties.SubscriptionId)
+
+	// TenantId
+	destination.TenantId = genruntime.ClonePointerToString(properties.TenantId)
+
+	// Update the property bag
+	if len(propertyBag) > 0 {
+		destination.PropertyBag = propertyBag
+	} else {
+		destination.PropertyBag = nil
+	}
+
+	// No error
+	return nil
+}
+
+// WebApplication port mapping.
+type PortMapping struct {
+	// ExternalPort: Gets or sets the External Port.
+	ExternalPort *int `json:"externalPort,omitempty"`
+
+	// InternalPort: Gets or sets the Internal Port.
+	InternalPort *int `json:"internalPort,omitempty"`
+}
+
+var _ genruntime.ARMTransformer = &PortMapping{}
+
+// ConvertToARM converts from a Kubernetes CRD object to an ARM object
+func (mapping *PortMapping) ConvertToARM(resolved genruntime.ConvertToARMResolvedDetails) (interface{}, error) {
+	if mapping == nil {
+		return nil, nil
+	}
+	result := &arm.PortMapping{}
+
+	// Set property "ExternalPort":
+	if mapping.ExternalPort != nil {
+		externalPort := *mapping.ExternalPort
+		result.ExternalPort = &externalPort
+	}
+
+	// Set property "InternalPort":
+	if mapping.InternalPort != nil {
+		internalPort := *mapping.InternalPort
+		result.InternalPort = &internalPort
+	}
+	return result, nil
+}
+
+// NewEmptyARMValue returns an empty ARM value suitable for deserializing into
+func (mapping *PortMapping) NewEmptyARMValue() genruntime.ARMResourceStatus {
+	return &arm.PortMapping{}
+}
+
+// PopulateFromARM populates a Kubernetes CRD object from an Azure ARM object
+func (mapping *PortMapping) PopulateFromARM(owner genruntime.ArbitraryOwnerReference, armInput interface{}) error {
+	typedInput, ok := armInput.(arm.PortMapping)
+	if !ok {
+		return fmt.Errorf("unexpected type supplied for PopulateFromARM() function. Expected arm.PortMapping, got %T", armInput)
+	}
+
+	// Set property "ExternalPort":
+	if typedInput.ExternalPort != nil {
+		externalPort := *typedInput.ExternalPort
+		mapping.ExternalPort = &externalPort
+	}
+
+	// Set property "InternalPort":
+	if typedInput.InternalPort != nil {
+		internalPort := *typedInput.InternalPort
+		mapping.InternalPort = &internalPort
+	}
+
+	// No error
+	return nil
+}
+
+// AssignProperties_From_PortMapping populates our PortMapping from the provided source PortMapping
+func (mapping *PortMapping) AssignProperties_From_PortMapping(source *storage.PortMapping) error {
+
+	// ExternalPort
+	mapping.ExternalPort = genruntime.ClonePointerToInt(source.ExternalPort)
+
+	// InternalPort
+	mapping.InternalPort = genruntime.ClonePointerToInt(source.InternalPort)
+
+	// No error
+	return nil
+}
+
+// AssignProperties_To_PortMapping populates the provided destination PortMapping from our PortMapping
+func (mapping *PortMapping) AssignProperties_To_PortMapping(destination *storage.PortMapping) error {
+	// Create a new property bag
+	propertyBag := genruntime.NewPropertyBag()
+
+	// ExternalPort
+	destination.ExternalPort = genruntime.ClonePointerToInt(mapping.ExternalPort)
+
+	// InternalPort
+	destination.InternalPort = genruntime.ClonePointerToInt(mapping.InternalPort)
+
+	// Update the property bag
+	if len(propertyBag) > 0 {
+		destination.PropertyBag = propertyBag
+	} else {
+		destination.PropertyBag = nil
+	}
+
+	// No error
+	return nil
+}
+
+// Initialize_From_PortMapping_STATUS populates our PortMapping from the provided source PortMapping_STATUS
+func (mapping *PortMapping) Initialize_From_PortMapping_STATUS(source *PortMapping_STATUS) error {
+
+	// ExternalPort
+	mapping.ExternalPort = genruntime.ClonePointerToInt(source.ExternalPort)
+
+	// InternalPort
+	mapping.InternalPort = genruntime.ClonePointerToInt(source.InternalPort)
+
+	// No error
+	return nil
+}
+
+// WebApplication port mapping.
+type PortMapping_STATUS struct {
+	// ExternalPort: Gets or sets the External Port.
+	ExternalPort *int `json:"externalPort,omitempty"`
+
+	// InternalPort: Gets or sets the Internal Port.
+	InternalPort *int `json:"internalPort,omitempty"`
+}
+
+var _ genruntime.FromARMConverter = &PortMapping_STATUS{}
+
+// NewEmptyARMValue returns an empty ARM value suitable for deserializing into
+func (mapping *PortMapping_STATUS) NewEmptyARMValue() genruntime.ARMResourceStatus {
+	return &arm.PortMapping_STATUS{}
+}
+
+// PopulateFromARM populates a Kubernetes CRD object from an Azure ARM object
+func (mapping *PortMapping_STATUS) PopulateFromARM(owner genruntime.ArbitraryOwnerReference, armInput interface{}) error {
+	typedInput, ok := armInput.(arm.PortMapping_STATUS)
+	if !ok {
+		return fmt.Errorf("unexpected type supplied for PopulateFromARM() function. Expected arm.PortMapping_STATUS, got %T", armInput)
+	}
+
+	// Set property "ExternalPort":
+	if typedInput.ExternalPort != nil {
+		externalPort := *typedInput.ExternalPort
+		mapping.ExternalPort = &externalPort
+	}
+
+	// Set property "InternalPort":
+	if typedInput.InternalPort != nil {
+		internalPort := *typedInput.InternalPort
+		mapping.InternalPort = &internalPort
+	}
+
+	// No error
+	return nil
+}
+
+// AssignProperties_From_PortMapping_STATUS populates our PortMapping_STATUS from the provided source PortMapping_STATUS
+func (mapping *PortMapping_STATUS) AssignProperties_From_PortMapping_STATUS(source *storage.PortMapping_STATUS) error {
+
+	// ExternalPort
+	mapping.ExternalPort = genruntime.ClonePointerToInt(source.ExternalPort)
+
+	// InternalPort
+	mapping.InternalPort = genruntime.ClonePointerToInt(source.InternalPort)
+
+	// No error
+	return nil
+}
+
+// AssignProperties_To_PortMapping_STATUS populates the provided destination PortMapping_STATUS from our PortMapping_STATUS
+func (mapping *PortMapping_STATUS) AssignProperties_To_PortMapping_STATUS(destination *storage.PortMapping_STATUS) error {
+	// Create a new property bag
+	propertyBag := genruntime.NewPropertyBag()
+
+	// ExternalPort
+	destination.ExternalPort = genruntime.ClonePointerToInt(mapping.ExternalPort)
+
+	// InternalPort
+	destination.InternalPort = genruntime.ClonePointerToInt(mapping.InternalPort)
+
+	// Update the property bag
+	if len(propertyBag) > 0 {
+		destination.PropertyBag = propertyBag
+	} else {
+		destination.PropertyBag = nil
+	}
+
+	// No error
+	return nil
+}
+
+type SecretStoreDetails struct {
+	SecretStore           *SecretStoreDetails_SecretStore `json:"secretStore,omitempty"`
+	SecretStoreProperties *SecretStoreProperties          `json:"secretStoreProperties,omitempty"`
+}
+
+var _ genruntime.ARMTransformer = &SecretStoreDetails{}
+
+// ConvertToARM converts from a Kubernetes CRD object to an ARM object
+func (details *SecretStoreDetails) ConvertToARM(resolved genruntime.ConvertToARMResolvedDetails) (interface{}, error) {
+	if details == nil {
+		return nil, nil
+	}
+	result := &arm.SecretStoreDetails{}
+
+	// Set property "SecretStore":
+	if details.SecretStore != nil {
+		var temp string
+		temp = string(*details.SecretStore)
+		secretStore := arm.SecretStoreDetails_SecretStore(temp)
+		result.SecretStore = &secretStore
+	}
+
+	// Set property "SecretStoreProperties":
+	if details.SecretStoreProperties != nil {
+		secretStoreProperties_ARM, err := details.SecretStoreProperties.ConvertToARM(resolved)
+		if err != nil {
+			return nil, err
+		}
+		secretStoreProperties := *secretStoreProperties_ARM.(*arm.SecretStoreProperties)
+		result.SecretStoreProperties = &secretStoreProperties
+	}
+	return result, nil
+}
+
+// NewEmptyARMValue returns an empty ARM value suitable for deserializing into
+func (details *SecretStoreDetails) NewEmptyARMValue() genruntime.ARMResourceStatus {
+	return &arm.SecretStoreDetails{}
+}
+
+// PopulateFromARM populates a Kubernetes CRD object from an Azure ARM object
+func (details *SecretStoreDetails) PopulateFromARM(owner genruntime.ArbitraryOwnerReference, armInput interface{}) error {
+	typedInput, ok := armInput.(arm.SecretStoreDetails)
+	if !ok {
+		return fmt.Errorf("unexpected type supplied for PopulateFromARM() function. Expected arm.SecretStoreDetails, got %T", armInput)
+	}
+
+	// Set property "SecretStore":
+	if typedInput.SecretStore != nil {
+		var temp string
+		temp = string(*typedInput.SecretStore)
+		secretStore := SecretStoreDetails_SecretStore(temp)
+		details.SecretStore = &secretStore
+	}
+
+	// Set property "SecretStoreProperties":
+	if typedInput.SecretStoreProperties != nil {
+		var secretStoreProperties1 SecretStoreProperties
+		err := secretStoreProperties1.PopulateFromARM(owner, *typedInput.SecretStoreProperties)
+		if err != nil {
+			return err
+		}
+		secretStoreProperties := secretStoreProperties1
+		details.SecretStoreProperties = &secretStoreProperties
+	}
+
+	// No error
+	return nil
+}
+
+// AssignProperties_From_SecretStoreDetails populates our SecretStoreDetails from the provided source SecretStoreDetails
+func (details *SecretStoreDetails) AssignProperties_From_SecretStoreDetails(source *storage.SecretStoreDetails) error {
+
+	// SecretStore
+	if source.SecretStore != nil {
+		secretStore := *source.SecretStore
+		secretStoreTemp := genruntime.ToEnum(secretStore, secretStoreDetails_SecretStore_Values)
+		details.SecretStore = &secretStoreTemp
+	} else {
+		details.SecretStore = nil
+	}
+
+	// SecretStoreProperties
+	if source.SecretStoreProperties != nil {
+		var secretStoreProperty SecretStoreProperties
+		err := secretStoreProperty.AssignProperties_From_SecretStoreProperties(source.SecretStoreProperties)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_From_SecretStoreProperties() to populate field SecretStoreProperties")
+		}
+		details.SecretStoreProperties = &secretStoreProperty
+	} else {
+		details.SecretStoreProperties = nil
+	}
+
+	// No error
+	return nil
+}
+
+// AssignProperties_To_SecretStoreDetails populates the provided destination SecretStoreDetails from our SecretStoreDetails
+func (details *SecretStoreDetails) AssignProperties_To_SecretStoreDetails(destination *storage.SecretStoreDetails) error {
+	// Create a new property bag
+	propertyBag := genruntime.NewPropertyBag()
+
+	// SecretStore
+	if details.SecretStore != nil {
+		secretStore := string(*details.SecretStore)
+		destination.SecretStore = &secretStore
+	} else {
+		destination.SecretStore = nil
+	}
+
+	// SecretStoreProperties
+	if details.SecretStoreProperties != nil {
+		var secretStoreProperty storage.SecretStoreProperties
+		err := details.SecretStoreProperties.AssignProperties_To_SecretStoreProperties(&secretStoreProperty)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_To_SecretStoreProperties() to populate field SecretStoreProperties")
+		}
+		destination.SecretStoreProperties = &secretStoreProperty
+	} else {
+		destination.SecretStoreProperties = nil
+	}
+
+	// Update the property bag
+	if len(propertyBag) > 0 {
+		destination.PropertyBag = propertyBag
+	} else {
+		destination.PropertyBag = nil
+	}
+
+	// No error
+	return nil
+}
+
+// Initialize_From_SecretStoreDetails_STATUS populates our SecretStoreDetails from the provided source SecretStoreDetails_STATUS
+func (details *SecretStoreDetails) Initialize_From_SecretStoreDetails_STATUS(source *SecretStoreDetails_STATUS) error {
+
+	// SecretStore
+	if source.SecretStore != nil {
+		secretStore := genruntime.ToEnum(string(*source.SecretStore), secretStoreDetails_SecretStore_Values)
+		details.SecretStore = &secretStore
+	} else {
+		details.SecretStore = nil
+	}
+
+	// SecretStoreProperties
+	if source.SecretStoreProperties != nil {
+		var secretStoreProperty SecretStoreProperties
+		err := secretStoreProperty.Initialize_From_SecretStoreProperties_STATUS(source.SecretStoreProperties)
+		if err != nil {
+			return eris.Wrap(err, "calling Initialize_From_SecretStoreProperties_STATUS() to populate field SecretStoreProperties")
+		}
+		details.SecretStoreProperties = &secretStoreProperty
+	} else {
+		details.SecretStoreProperties = nil
+	}
+
+	// No error
+	return nil
+}
+
+type SecretStoreDetails_STATUS struct {
+	SecretStore           *SecretStoreDetails_SecretStore_STATUS `json:"secretStore,omitempty"`
+	SecretStoreProperties *SecretStoreProperties_STATUS          `json:"secretStoreProperties,omitempty"`
+}
+
+var _ genruntime.FromARMConverter = &SecretStoreDetails_STATUS{}
+
+// NewEmptyARMValue returns an empty ARM value suitable for deserializing into
+func (details *SecretStoreDetails_STATUS) NewEmptyARMValue() genruntime.ARMResourceStatus {
+	return &arm.SecretStoreDetails_STATUS{}
+}
+
+// PopulateFromARM populates a Kubernetes CRD object from an Azure ARM object
+func (details *SecretStoreDetails_STATUS) PopulateFromARM(owner genruntime.ArbitraryOwnerReference, armInput interface{}) error {
+	typedInput, ok := armInput.(arm.SecretStoreDetails_STATUS)
+	if !ok {
+		return fmt.Errorf("unexpected type supplied for PopulateFromARM() function. Expected arm.SecretStoreDetails_STATUS, got %T", armInput)
+	}
+
+	// Set property "SecretStore":
+	if typedInput.SecretStore != nil {
+		var temp string
+		temp = string(*typedInput.SecretStore)
+		secretStore := SecretStoreDetails_SecretStore_STATUS(temp)
+		details.SecretStore = &secretStore
+	}
+
+	// Set property "SecretStoreProperties":
+	if typedInput.SecretStoreProperties != nil {
+		var secretStoreProperties1 SecretStoreProperties_STATUS
+		err := secretStoreProperties1.PopulateFromARM(owner, *typedInput.SecretStoreProperties)
+		if err != nil {
+			return err
+		}
+		secretStoreProperties := secretStoreProperties1
+		details.SecretStoreProperties = &secretStoreProperties
+	}
+
+	// No error
+	return nil
+}
+
+// AssignProperties_From_SecretStoreDetails_STATUS populates our SecretStoreDetails_STATUS from the provided source SecretStoreDetails_STATUS
+func (details *SecretStoreDetails_STATUS) AssignProperties_From_SecretStoreDetails_STATUS(source *storage.SecretStoreDetails_STATUS) error {
+
+	// SecretStore
+	if source.SecretStore != nil {
+		secretStore := *source.SecretStore
+		secretStoreTemp := genruntime.ToEnum(secretStore, secretStoreDetails_SecretStore_STATUS_Values)
+		details.SecretStore = &secretStoreTemp
+	} else {
+		details.SecretStore = nil
+	}
+
+	// SecretStoreProperties
+	if source.SecretStoreProperties != nil {
+		var secretStoreProperty SecretStoreProperties_STATUS
+		err := secretStoreProperty.AssignProperties_From_SecretStoreProperties_STATUS(source.SecretStoreProperties)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_From_SecretStoreProperties_STATUS() to populate field SecretStoreProperties")
+		}
+		details.SecretStoreProperties = &secretStoreProperty
+	} else {
+		details.SecretStoreProperties = nil
+	}
+
+	// No error
+	return nil
+}
+
+// AssignProperties_To_SecretStoreDetails_STATUS populates the provided destination SecretStoreDetails_STATUS from our SecretStoreDetails_STATUS
+func (details *SecretStoreDetails_STATUS) AssignProperties_To_SecretStoreDetails_STATUS(destination *storage.SecretStoreDetails_STATUS) error {
+	// Create a new property bag
+	propertyBag := genruntime.NewPropertyBag()
+
+	// SecretStore
+	if details.SecretStore != nil {
+		secretStore := string(*details.SecretStore)
+		destination.SecretStore = &secretStore
+	} else {
+		destination.SecretStore = nil
+	}
+
+	// SecretStoreProperties
+	if details.SecretStoreProperties != nil {
+		var secretStoreProperty storage.SecretStoreProperties_STATUS
+		err := details.SecretStoreProperties.AssignProperties_To_SecretStoreProperties_STATUS(&secretStoreProperty)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_To_SecretStoreProperties_STATUS() to populate field SecretStoreProperties")
+		}
+		destination.SecretStoreProperties = &secretStoreProperty
+	} else {
+		destination.SecretStoreProperties = nil
+	}
+
+	// Update the property bag
+	if len(propertyBag) > 0 {
+		destination.PropertyBag = propertyBag
+	} else {
+		destination.PropertyBag = nil
+	}
+
+	// No error
+	return nil
+}
+
+// Storage profile for the directory on the target container.
+type TargetStorageProfile struct {
+	// AzureFileShareProfile: Azure file share profile for hydration of application folders not mounted on
+	// the container file system.
+	AzureFileShareProfile *AzureFileShareHydrationProfile `json:"azureFileShareProfile,omitempty"`
+
+	// HydrationStorageProviderType: Gets or sets the storage provider type on the target.
+	// Applicable when StorageProjectionType is not ContainerFileSystem.
+	HydrationStorageProviderType *TargetStorageProfile_HydrationStorageProviderType `json:"hydrationStorageProviderType,omitempty"`
+
+	// PersistentVolumeId: Gets or sets the target persistent volume id.
+	// Applicable when StorageProjectionType is PersistentVolume and on using an
+	// existing PersistentVolume.
+	PersistentVolumeId *string `json:"persistentVolumeId,omitempty"`
+
+	// StorageAccessType: Gets or sets the target storage access type.
+	StorageAccessType *TargetStorageProfile_StorageAccessType `json:"storageAccessType,omitempty"`
+
+	// StorageProjectionType: Gets or sets the target projection type.
+	StorageProjectionType *TargetStorageProfile_StorageProjectionType `json:"storageProjectionType,omitempty"`
+
+	// TargetName: Gets or sets the name of the projected volume on the target environment.
+	TargetName *string `json:"targetName,omitempty"`
+
+	// TargetSize: Gets or sets the storage size on the target.
+	// Applicable when StorageProjectionType is PersistentVolume and on creating a new
+	// PersistentVolume.
+	TargetSize *string `json:"targetSize,omitempty"`
+}
+
+var _ genruntime.ARMTransformer = &TargetStorageProfile{}
+
+// ConvertToARM converts from a Kubernetes CRD object to an ARM object
+func (profile *TargetStorageProfile) ConvertToARM(resolved genruntime.ConvertToARMResolvedDetails) (interface{}, error) {
+	if profile == nil {
+		return nil, nil
+	}
+	result := &arm.TargetStorageProfile{}
+
+	// Set property "AzureFileShareProfile":
+	if profile.AzureFileShareProfile != nil {
+		azureFileShareProfile_ARM, err := profile.AzureFileShareProfile.ConvertToARM(resolved)
+		if err != nil {
+			return nil, err
+		}
+		azureFileShareProfile := *azureFileShareProfile_ARM.(*arm.AzureFileShareHydrationProfile)
+		result.AzureFileShareProfile = &azureFileShareProfile
+	}
+
+	// Set property "HydrationStorageProviderType":
+	if profile.HydrationStorageProviderType != nil {
+		var temp string
+		temp = string(*profile.HydrationStorageProviderType)
+		hydrationStorageProviderType := arm.TargetStorageProfile_HydrationStorageProviderType(temp)
+		result.HydrationStorageProviderType = &hydrationStorageProviderType
+	}
+
+	// Set property "PersistentVolumeId":
+	if profile.PersistentVolumeId != nil {
+		persistentVolumeId := *profile.PersistentVolumeId
+		result.PersistentVolumeId = &persistentVolumeId
+	}
+
+	// Set property "StorageAccessType":
+	if profile.StorageAccessType != nil {
+		var temp string
+		temp = string(*profile.StorageAccessType)
+		storageAccessType := arm.TargetStorageProfile_StorageAccessType(temp)
+		result.StorageAccessType = &storageAccessType
+	}
+
+	// Set property "StorageProjectionType":
+	if profile.StorageProjectionType != nil {
+		var temp string
+		temp = string(*profile.StorageProjectionType)
+		storageProjectionType := arm.TargetStorageProfile_StorageProjectionType(temp)
+		result.StorageProjectionType = &storageProjectionType
+	}
+
+	// Set property "TargetName":
+	if profile.TargetName != nil {
+		targetName := *profile.TargetName
+		result.TargetName = &targetName
+	}
+
+	// Set property "TargetSize":
+	if profile.TargetSize != nil {
+		targetSize := *profile.TargetSize
+		result.TargetSize = &targetSize
+	}
+	return result, nil
+}
+
+// NewEmptyARMValue returns an empty ARM value suitable for deserializing into
+func (profile *TargetStorageProfile) NewEmptyARMValue() genruntime.ARMResourceStatus {
+	return &arm.TargetStorageProfile{}
+}
+
+// PopulateFromARM populates a Kubernetes CRD object from an Azure ARM object
+func (profile *TargetStorageProfile) PopulateFromARM(owner genruntime.ArbitraryOwnerReference, armInput interface{}) error {
+	typedInput, ok := armInput.(arm.TargetStorageProfile)
+	if !ok {
+		return fmt.Errorf("unexpected type supplied for PopulateFromARM() function. Expected arm.TargetStorageProfile, got %T", armInput)
+	}
+
+	// Set property "AzureFileShareProfile":
+	if typedInput.AzureFileShareProfile != nil {
+		var azureFileShareProfile1 AzureFileShareHydrationProfile
+		err := azureFileShareProfile1.PopulateFromARM(owner, *typedInput.AzureFileShareProfile)
+		if err != nil {
+			return err
+		}
+		azureFileShareProfile := azureFileShareProfile1
+		profile.AzureFileShareProfile = &azureFileShareProfile
+	}
+
+	// Set property "HydrationStorageProviderType":
+	if typedInput.HydrationStorageProviderType != nil {
+		var temp string
+		temp = string(*typedInput.HydrationStorageProviderType)
+		hydrationStorageProviderType := TargetStorageProfile_HydrationStorageProviderType(temp)
+		profile.HydrationStorageProviderType = &hydrationStorageProviderType
+	}
+
+	// Set property "PersistentVolumeId":
+	if typedInput.PersistentVolumeId != nil {
+		persistentVolumeId := *typedInput.PersistentVolumeId
+		profile.PersistentVolumeId = &persistentVolumeId
+	}
+
+	// Set property "StorageAccessType":
+	if typedInput.StorageAccessType != nil {
+		var temp string
+		temp = string(*typedInput.StorageAccessType)
+		storageAccessType := TargetStorageProfile_StorageAccessType(temp)
+		profile.StorageAccessType = &storageAccessType
+	}
+
+	// Set property "StorageProjectionType":
+	if typedInput.StorageProjectionType != nil {
+		var temp string
+		temp = string(*typedInput.StorageProjectionType)
+		storageProjectionType := TargetStorageProfile_StorageProjectionType(temp)
+		profile.StorageProjectionType = &storageProjectionType
+	}
+
+	// Set property "TargetName":
+	if typedInput.TargetName != nil {
+		targetName := *typedInput.TargetName
+		profile.TargetName = &targetName
+	}
+
+	// Set property "TargetSize":
+	if typedInput.TargetSize != nil {
+		targetSize := *typedInput.TargetSize
+		profile.TargetSize = &targetSize
+	}
+
+	// No error
+	return nil
+}
+
+// AssignProperties_From_TargetStorageProfile populates our TargetStorageProfile from the provided source TargetStorageProfile
+func (profile *TargetStorageProfile) AssignProperties_From_TargetStorageProfile(source *storage.TargetStorageProfile) error {
+
+	// AzureFileShareProfile
+	if source.AzureFileShareProfile != nil {
+		var azureFileShareProfile AzureFileShareHydrationProfile
+		err := azureFileShareProfile.AssignProperties_From_AzureFileShareHydrationProfile(source.AzureFileShareProfile)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_From_AzureFileShareHydrationProfile() to populate field AzureFileShareProfile")
+		}
+		profile.AzureFileShareProfile = &azureFileShareProfile
+	} else {
+		profile.AzureFileShareProfile = nil
+	}
+
+	// HydrationStorageProviderType
+	if source.HydrationStorageProviderType != nil {
+		hydrationStorageProviderType := *source.HydrationStorageProviderType
+		hydrationStorageProviderTypeTemp := genruntime.ToEnum(hydrationStorageProviderType, targetStorageProfile_HydrationStorageProviderType_Values)
+		profile.HydrationStorageProviderType = &hydrationStorageProviderTypeTemp
+	} else {
+		profile.HydrationStorageProviderType = nil
+	}
+
+	// PersistentVolumeId
+	profile.PersistentVolumeId = genruntime.ClonePointerToString(source.PersistentVolumeId)
+
+	// StorageAccessType
+	if source.StorageAccessType != nil {
+		storageAccessType := *source.StorageAccessType
+		storageAccessTypeTemp := genruntime.ToEnum(storageAccessType, targetStorageProfile_StorageAccessType_Values)
+		profile.StorageAccessType = &storageAccessTypeTemp
+	} else {
+		profile.StorageAccessType = nil
+	}
+
+	// StorageProjectionType
+	if source.StorageProjectionType != nil {
+		storageProjectionType := *source.StorageProjectionType
+		storageProjectionTypeTemp := genruntime.ToEnum(storageProjectionType, targetStorageProfile_StorageProjectionType_Values)
+		profile.StorageProjectionType = &storageProjectionTypeTemp
+	} else {
+		profile.StorageProjectionType = nil
+	}
+
+	// TargetName
+	profile.TargetName = genruntime.ClonePointerToString(source.TargetName)
+
+	// TargetSize
+	profile.TargetSize = genruntime.ClonePointerToString(source.TargetSize)
+
+	// No error
+	return nil
+}
+
+// AssignProperties_To_TargetStorageProfile populates the provided destination TargetStorageProfile from our TargetStorageProfile
+func (profile *TargetStorageProfile) AssignProperties_To_TargetStorageProfile(destination *storage.TargetStorageProfile) error {
+	// Create a new property bag
+	propertyBag := genruntime.NewPropertyBag()
+
+	// AzureFileShareProfile
+	if profile.AzureFileShareProfile != nil {
+		var azureFileShareProfile storage.AzureFileShareHydrationProfile
+		err := profile.AzureFileShareProfile.AssignProperties_To_AzureFileShareHydrationProfile(&azureFileShareProfile)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_To_AzureFileShareHydrationProfile() to populate field AzureFileShareProfile")
+		}
+		destination.AzureFileShareProfile = &azureFileShareProfile
+	} else {
+		destination.AzureFileShareProfile = nil
+	}
+
+	// HydrationStorageProviderType
+	if profile.HydrationStorageProviderType != nil {
+		hydrationStorageProviderType := string(*profile.HydrationStorageProviderType)
+		destination.HydrationStorageProviderType = &hydrationStorageProviderType
+	} else {
+		destination.HydrationStorageProviderType = nil
+	}
+
+	// PersistentVolumeId
+	destination.PersistentVolumeId = genruntime.ClonePointerToString(profile.PersistentVolumeId)
+
+	// StorageAccessType
+	if profile.StorageAccessType != nil {
+		storageAccessType := string(*profile.StorageAccessType)
+		destination.StorageAccessType = &storageAccessType
+	} else {
+		destination.StorageAccessType = nil
+	}
+
+	// StorageProjectionType
+	if profile.StorageProjectionType != nil {
+		storageProjectionType := string(*profile.StorageProjectionType)
+		destination.StorageProjectionType = &storageProjectionType
+	} else {
+		destination.StorageProjectionType = nil
+	}
+
+	// TargetName
+	destination.TargetName = genruntime.ClonePointerToString(profile.TargetName)
+
+	// TargetSize
+	destination.TargetSize = genruntime.ClonePointerToString(profile.TargetSize)
+
+	// Update the property bag
+	if len(propertyBag) > 0 {
+		destination.PropertyBag = propertyBag
+	} else {
+		destination.PropertyBag = nil
+	}
+
+	// No error
+	return nil
+}
+
+// Initialize_From_TargetStorageProfile_STATUS populates our TargetStorageProfile from the provided source TargetStorageProfile_STATUS
+func (profile *TargetStorageProfile) Initialize_From_TargetStorageProfile_STATUS(source *TargetStorageProfile_STATUS) error {
+
+	// AzureFileShareProfile
+	if source.AzureFileShareProfile != nil {
+		var azureFileShareProfile AzureFileShareHydrationProfile
+		err := azureFileShareProfile.Initialize_From_AzureFileShareHydrationProfile_STATUS(source.AzureFileShareProfile)
+		if err != nil {
+			return eris.Wrap(err, "calling Initialize_From_AzureFileShareHydrationProfile_STATUS() to populate field AzureFileShareProfile")
+		}
+		profile.AzureFileShareProfile = &azureFileShareProfile
+	} else {
+		profile.AzureFileShareProfile = nil
+	}
+
+	// HydrationStorageProviderType
+	if source.HydrationStorageProviderType != nil {
+		hydrationStorageProviderType := genruntime.ToEnum(string(*source.HydrationStorageProviderType), targetStorageProfile_HydrationStorageProviderType_Values)
+		profile.HydrationStorageProviderType = &hydrationStorageProviderType
+	} else {
+		profile.HydrationStorageProviderType = nil
+	}
+
+	// PersistentVolumeId
+	profile.PersistentVolumeId = genruntime.ClonePointerToString(source.PersistentVolumeId)
+
+	// StorageAccessType
+	if source.StorageAccessType != nil {
+		storageAccessType := genruntime.ToEnum(string(*source.StorageAccessType), targetStorageProfile_StorageAccessType_Values)
+		profile.StorageAccessType = &storageAccessType
+	} else {
+		profile.StorageAccessType = nil
+	}
+
+	// StorageProjectionType
+	if source.StorageProjectionType != nil {
+		storageProjectionType := genruntime.ToEnum(string(*source.StorageProjectionType), targetStorageProfile_StorageProjectionType_Values)
+		profile.StorageProjectionType = &storageProjectionType
+	} else {
+		profile.StorageProjectionType = nil
+	}
+
+	// TargetName
+	profile.TargetName = genruntime.ClonePointerToString(source.TargetName)
+
+	// TargetSize
+	profile.TargetSize = genruntime.ClonePointerToString(source.TargetSize)
+
+	// No error
+	return nil
+}
+
+// Storage profile for the directory on the target container.
+type TargetStorageProfile_STATUS struct {
+	// AzureFileShareProfile: Azure file share profile for hydration of application folders not mounted on
+	// the container file system.
+	AzureFileShareProfile *AzureFileShareHydrationProfile_STATUS `json:"azureFileShareProfile,omitempty"`
+
+	// HydrationStorageProviderType: Gets or sets the storage provider type on the target.
+	// Applicable when StorageProjectionType is not ContainerFileSystem.
+	HydrationStorageProviderType *TargetStorageProfile_HydrationStorageProviderType_STATUS `json:"hydrationStorageProviderType,omitempty"`
+
+	// PersistentVolumeId: Gets or sets the target persistent volume id.
+	// Applicable when StorageProjectionType is PersistentVolume and on using an
+	// existing PersistentVolume.
+	PersistentVolumeId *string `json:"persistentVolumeId,omitempty"`
+
+	// StorageAccessType: Gets or sets the target storage access type.
+	StorageAccessType *TargetStorageProfile_StorageAccessType_STATUS `json:"storageAccessType,omitempty"`
+
+	// StorageProjectionType: Gets or sets the target projection type.
+	StorageProjectionType *TargetStorageProfile_StorageProjectionType_STATUS `json:"storageProjectionType,omitempty"`
+
+	// TargetName: Gets or sets the name of the projected volume on the target environment.
+	TargetName *string `json:"targetName,omitempty"`
+
+	// TargetSize: Gets or sets the storage size on the target.
+	// Applicable when StorageProjectionType is PersistentVolume and on creating a new
+	// PersistentVolume.
+	TargetSize *string `json:"targetSize,omitempty"`
+}
+
+var _ genruntime.FromARMConverter = &TargetStorageProfile_STATUS{}
+
+// NewEmptyARMValue returns an empty ARM value suitable for deserializing into
+func (profile *TargetStorageProfile_STATUS) NewEmptyARMValue() genruntime.ARMResourceStatus {
+	return &arm.TargetStorageProfile_STATUS{}
+}
+
+// PopulateFromARM populates a Kubernetes CRD object from an Azure ARM object
+func (profile *TargetStorageProfile_STATUS) PopulateFromARM(owner genruntime.ArbitraryOwnerReference, armInput interface{}) error {
+	typedInput, ok := armInput.(arm.TargetStorageProfile_STATUS)
+	if !ok {
+		return fmt.Errorf("unexpected type supplied for PopulateFromARM() function. Expected arm.TargetStorageProfile_STATUS, got %T", armInput)
+	}
+
+	// Set property "AzureFileShareProfile":
+	if typedInput.AzureFileShareProfile != nil {
+		var azureFileShareProfile1 AzureFileShareHydrationProfile_STATUS
+		err := azureFileShareProfile1.PopulateFromARM(owner, *typedInput.AzureFileShareProfile)
+		if err != nil {
+			return err
+		}
+		azureFileShareProfile := azureFileShareProfile1
+		profile.AzureFileShareProfile = &azureFileShareProfile
+	}
+
+	// Set property "HydrationStorageProviderType":
+	if typedInput.HydrationStorageProviderType != nil {
+		var temp string
+		temp = string(*typedInput.HydrationStorageProviderType)
+		hydrationStorageProviderType := TargetStorageProfile_HydrationStorageProviderType_STATUS(temp)
+		profile.HydrationStorageProviderType = &hydrationStorageProviderType
+	}
+
+	// Set property "PersistentVolumeId":
+	if typedInput.PersistentVolumeId != nil {
+		persistentVolumeId := *typedInput.PersistentVolumeId
+		profile.PersistentVolumeId = &persistentVolumeId
+	}
+
+	// Set property "StorageAccessType":
+	if typedInput.StorageAccessType != nil {
+		var temp string
+		temp = string(*typedInput.StorageAccessType)
+		storageAccessType := TargetStorageProfile_StorageAccessType_STATUS(temp)
+		profile.StorageAccessType = &storageAccessType
+	}
+
+	// Set property "StorageProjectionType":
+	if typedInput.StorageProjectionType != nil {
+		var temp string
+		temp = string(*typedInput.StorageProjectionType)
+		storageProjectionType := TargetStorageProfile_StorageProjectionType_STATUS(temp)
+		profile.StorageProjectionType = &storageProjectionType
+	}
+
+	// Set property "TargetName":
+	if typedInput.TargetName != nil {
+		targetName := *typedInput.TargetName
+		profile.TargetName = &targetName
+	}
+
+	// Set property "TargetSize":
+	if typedInput.TargetSize != nil {
+		targetSize := *typedInput.TargetSize
+		profile.TargetSize = &targetSize
+	}
+
+	// No error
+	return nil
+}
+
+// AssignProperties_From_TargetStorageProfile_STATUS populates our TargetStorageProfile_STATUS from the provided source TargetStorageProfile_STATUS
+func (profile *TargetStorageProfile_STATUS) AssignProperties_From_TargetStorageProfile_STATUS(source *storage.TargetStorageProfile_STATUS) error {
+
+	// AzureFileShareProfile
+	if source.AzureFileShareProfile != nil {
+		var azureFileShareProfile AzureFileShareHydrationProfile_STATUS
+		err := azureFileShareProfile.AssignProperties_From_AzureFileShareHydrationProfile_STATUS(source.AzureFileShareProfile)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_From_AzureFileShareHydrationProfile_STATUS() to populate field AzureFileShareProfile")
+		}
+		profile.AzureFileShareProfile = &azureFileShareProfile
+	} else {
+		profile.AzureFileShareProfile = nil
+	}
+
+	// HydrationStorageProviderType
+	if source.HydrationStorageProviderType != nil {
+		hydrationStorageProviderType := *source.HydrationStorageProviderType
+		hydrationStorageProviderTypeTemp := genruntime.ToEnum(hydrationStorageProviderType, targetStorageProfile_HydrationStorageProviderType_STATUS_Values)
+		profile.HydrationStorageProviderType = &hydrationStorageProviderTypeTemp
+	} else {
+		profile.HydrationStorageProviderType = nil
+	}
+
+	// PersistentVolumeId
+	profile.PersistentVolumeId = genruntime.ClonePointerToString(source.PersistentVolumeId)
+
+	// StorageAccessType
+	if source.StorageAccessType != nil {
+		storageAccessType := *source.StorageAccessType
+		storageAccessTypeTemp := genruntime.ToEnum(storageAccessType, targetStorageProfile_StorageAccessType_STATUS_Values)
+		profile.StorageAccessType = &storageAccessTypeTemp
+	} else {
+		profile.StorageAccessType = nil
+	}
+
+	// StorageProjectionType
+	if source.StorageProjectionType != nil {
+		storageProjectionType := *source.StorageProjectionType
+		storageProjectionTypeTemp := genruntime.ToEnum(storageProjectionType, targetStorageProfile_StorageProjectionType_STATUS_Values)
+		profile.StorageProjectionType = &storageProjectionTypeTemp
+	} else {
+		profile.StorageProjectionType = nil
+	}
+
+	// TargetName
+	profile.TargetName = genruntime.ClonePointerToString(source.TargetName)
+
+	// TargetSize
+	profile.TargetSize = genruntime.ClonePointerToString(source.TargetSize)
+
+	// No error
+	return nil
+}
+
+// AssignProperties_To_TargetStorageProfile_STATUS populates the provided destination TargetStorageProfile_STATUS from our TargetStorageProfile_STATUS
+func (profile *TargetStorageProfile_STATUS) AssignProperties_To_TargetStorageProfile_STATUS(destination *storage.TargetStorageProfile_STATUS) error {
+	// Create a new property bag
+	propertyBag := genruntime.NewPropertyBag()
+
+	// AzureFileShareProfile
+	if profile.AzureFileShareProfile != nil {
+		var azureFileShareProfile storage.AzureFileShareHydrationProfile_STATUS
+		err := profile.AzureFileShareProfile.AssignProperties_To_AzureFileShareHydrationProfile_STATUS(&azureFileShareProfile)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_To_AzureFileShareHydrationProfile_STATUS() to populate field AzureFileShareProfile")
+		}
+		destination.AzureFileShareProfile = &azureFileShareProfile
+	} else {
+		destination.AzureFileShareProfile = nil
+	}
+
+	// HydrationStorageProviderType
+	if profile.HydrationStorageProviderType != nil {
+		hydrationStorageProviderType := string(*profile.HydrationStorageProviderType)
+		destination.HydrationStorageProviderType = &hydrationStorageProviderType
+	} else {
+		destination.HydrationStorageProviderType = nil
+	}
+
+	// PersistentVolumeId
+	destination.PersistentVolumeId = genruntime.ClonePointerToString(profile.PersistentVolumeId)
+
+	// StorageAccessType
+	if profile.StorageAccessType != nil {
+		storageAccessType := string(*profile.StorageAccessType)
+		destination.StorageAccessType = &storageAccessType
+	} else {
+		destination.StorageAccessType = nil
+	}
+
+	// StorageProjectionType
+	if profile.StorageProjectionType != nil {
+		storageProjectionType := string(*profile.StorageProjectionType)
+		destination.StorageProjectionType = &storageProjectionType
+	} else {
+		destination.StorageProjectionType = nil
+	}
+
+	// TargetName
+	destination.TargetName = genruntime.ClonePointerToString(profile.TargetName)
+
+	// TargetSize
+	destination.TargetSize = genruntime.ClonePointerToString(profile.TargetSize)
+
+	// Update the property bag
+	if len(propertyBag) > 0 {
+		destination.PropertyBag = propertyBag
+	} else {
+		destination.PropertyBag = nil
+	}
+
+	// No error
+	return nil
+}
+
+// +kubebuilder:validation:Enum={"ApacheTomcatContextResource","IISAuthentication","IISConnectionString"}
+type WebApplicationConfiguration_Type string
+
+const (
+	WebApplicationConfiguration_Type_ApacheTomcatContextResource = WebApplicationConfiguration_Type("ApacheTomcatContextResource")
+	WebApplicationConfiguration_Type_IISAuthentication           = WebApplicationConfiguration_Type("IISAuthentication")
+	WebApplicationConfiguration_Type_IISConnectionString         = WebApplicationConfiguration_Type("IISConnectionString")
+)
+
+// Mapping from string to WebApplicationConfiguration_Type
+var webApplicationConfiguration_Type_Values = map[string]WebApplicationConfiguration_Type{
+	"apachetomcatcontextresource": WebApplicationConfiguration_Type_ApacheTomcatContextResource,
+	"iisauthentication":           WebApplicationConfiguration_Type_IISAuthentication,
+	"iisconnectionstring":         WebApplicationConfiguration_Type_IISConnectionString,
+}
+
+type WebApplicationConfiguration_Type_STATUS string
+
+const (
+	WebApplicationConfiguration_Type_STATUS_ApacheTomcatContextResource = WebApplicationConfiguration_Type_STATUS("ApacheTomcatContextResource")
+	WebApplicationConfiguration_Type_STATUS_IISAuthentication           = WebApplicationConfiguration_Type_STATUS("IISAuthentication")
+	WebApplicationConfiguration_Type_STATUS_IISConnectionString         = WebApplicationConfiguration_Type_STATUS("IISConnectionString")
+)
+
+// Mapping from string to WebApplicationConfiguration_Type_STATUS
+var webApplicationConfiguration_Type_STATUS_Values = map[string]WebApplicationConfiguration_Type_STATUS{
+	"apachetomcatcontextresource": WebApplicationConfiguration_Type_STATUS_ApacheTomcatContextResource,
+	"iisauthentication":           WebApplicationConfiguration_Type_STATUS_IISAuthentication,
+	"iisconnectionstring":         WebApplicationConfiguration_Type_STATUS_IISConnectionString,
+}
+
+// +kubebuilder:validation:Enum={"AppServiceAppSettings","KeyVaultSecret","KubeSecret","None"}
+type Cert_SecretStore string
+
+const (
+	Cert_SecretStore_AppServiceAppSettings = Cert_SecretStore("AppServiceAppSettings")
+	Cert_SecretStore_KeyVaultSecret        = Cert_SecretStore("KeyVaultSecret")
+	Cert_SecretStore_KubeSecret            = Cert_SecretStore("KubeSecret")
+	Cert_SecretStore_None                  = Cert_SecretStore("None")
+)
+
+// Mapping from string to Cert_SecretStore
+var cert_SecretStore_Values = map[string]Cert_SecretStore{
+	"appserviceappsettings": Cert_SecretStore_AppServiceAppSettings,
+	"keyvaultsecret":        Cert_SecretStore_KeyVaultSecret,
+	"kubesecret":            Cert_SecretStore_KubeSecret,
+	"none":                  Cert_SecretStore_None,
+}
+
+type Cert_SecretStore_STATUS string
+
+const (
+	Cert_SecretStore_STATUS_AppServiceAppSettings = Cert_SecretStore_STATUS("AppServiceAppSettings")
+	Cert_SecretStore_STATUS_KeyVaultSecret        = Cert_SecretStore_STATUS("KeyVaultSecret")
+	Cert_SecretStore_STATUS_KubeSecret            = Cert_SecretStore_STATUS("KubeSecret")
+	Cert_SecretStore_STATUS_None                  = Cert_SecretStore_STATUS("None")
+)
+
+// Mapping from string to Cert_SecretStore_STATUS
+var cert_SecretStore_STATUS_Values = map[string]Cert_SecretStore_STATUS{
+	"appserviceappsettings": Cert_SecretStore_STATUS_AppServiceAppSettings,
+	"keyvaultsecret":        Cert_SecretStore_STATUS_KeyVaultSecret,
+	"kubesecret":            Cert_SecretStore_STATUS_KubeSecret,
+	"none":                  Cert_SecretStore_STATUS_None,
+}
+
+type ManagedIdentityProperties struct {
+	ClientId            *string `json:"clientId,omitempty"`
+	ManagedIdentityName *string `json:"managedIdentityName,omitempty"`
+	PrincipalId         *string `json:"principalId,omitempty"`
+	ResourceGroup       *string `json:"resourceGroup,omitempty"`
+	SubscriptionId      *string `json:"subscriptionId,omitempty"`
+	TenantId            *string `json:"tenantId,omitempty"`
+}
+
+var _ genruntime.ARMTransformer = &ManagedIdentityProperties{}
+
+// ConvertToARM converts from a Kubernetes CRD object to an ARM object
+func (properties *ManagedIdentityProperties) ConvertToARM(resolved genruntime.ConvertToARMResolvedDetails) (interface{}, error) {
+	if properties == nil {
+		return nil, nil
+	}
+	result := &arm.ManagedIdentityProperties{}
+
+	// Set property "ClientId":
+	if properties.ClientId != nil {
+		clientId := *properties.ClientId
+		result.ClientId = &clientId
+	}
+
+	// Set property "ManagedIdentityName":
+	if properties.ManagedIdentityName != nil {
+		managedIdentityName := *properties.ManagedIdentityName
+		result.ManagedIdentityName = &managedIdentityName
+	}
+
+	// Set property "PrincipalId":
+	if properties.PrincipalId != nil {
+		principalId := *properties.PrincipalId
+		result.PrincipalId = &principalId
+	}
+
+	// Set property "ResourceGroup":
+	if properties.ResourceGroup != nil {
+		resourceGroup := *properties.ResourceGroup
+		result.ResourceGroup = &resourceGroup
+	}
+
+	// Set property "SubscriptionId":
+	if properties.SubscriptionId != nil {
+		subscriptionId := *properties.SubscriptionId
+		result.SubscriptionId = &subscriptionId
+	}
+
+	// Set property "TenantId":
+	if properties.TenantId != nil {
+		tenantId := *properties.TenantId
+		result.TenantId = &tenantId
+	}
+	return result, nil
+}
+
+// NewEmptyARMValue returns an empty ARM value suitable for deserializing into
+func (properties *ManagedIdentityProperties) NewEmptyARMValue() genruntime.ARMResourceStatus {
+	return &arm.ManagedIdentityProperties{}
+}
+
+// PopulateFromARM populates a Kubernetes CRD object from an Azure ARM object
+func (properties *ManagedIdentityProperties) PopulateFromARM(owner genruntime.ArbitraryOwnerReference, armInput interface{}) error {
+	typedInput, ok := armInput.(arm.ManagedIdentityProperties)
+	if !ok {
+		return fmt.Errorf("unexpected type supplied for PopulateFromARM() function. Expected arm.ManagedIdentityProperties, got %T", armInput)
+	}
+
+	// Set property "ClientId":
+	if typedInput.ClientId != nil {
+		clientId := *typedInput.ClientId
+		properties.ClientId = &clientId
+	}
+
+	// Set property "ManagedIdentityName":
+	if typedInput.ManagedIdentityName != nil {
+		managedIdentityName := *typedInput.ManagedIdentityName
+		properties.ManagedIdentityName = &managedIdentityName
+	}
+
+	// Set property "PrincipalId":
+	if typedInput.PrincipalId != nil {
+		principalId := *typedInput.PrincipalId
+		properties.PrincipalId = &principalId
+	}
+
+	// Set property "ResourceGroup":
+	if typedInput.ResourceGroup != nil {
+		resourceGroup := *typedInput.ResourceGroup
+		properties.ResourceGroup = &resourceGroup
+	}
+
+	// Set property "SubscriptionId":
+	if typedInput.SubscriptionId != nil {
+		subscriptionId := *typedInput.SubscriptionId
+		properties.SubscriptionId = &subscriptionId
+	}
+
+	// Set property "TenantId":
+	if typedInput.TenantId != nil {
+		tenantId := *typedInput.TenantId
+		properties.TenantId = &tenantId
+	}
+
+	// No error
+	return nil
+}
+
+// AssignProperties_From_ManagedIdentityProperties populates our ManagedIdentityProperties from the provided source ManagedIdentityProperties
+func (properties *ManagedIdentityProperties) AssignProperties_From_ManagedIdentityProperties(source *storage.ManagedIdentityProperties) error {
+
+	// ClientId
+	properties.ClientId = genruntime.ClonePointerToString(source.ClientId)
+
+	// ManagedIdentityName
+	properties.ManagedIdentityName = genruntime.ClonePointerToString(source.ManagedIdentityName)
+
+	// PrincipalId
+	properties.PrincipalId = genruntime.ClonePointerToString(source.PrincipalId)
+
+	// ResourceGroup
+	properties.ResourceGroup = genruntime.ClonePointerToString(source.ResourceGroup)
+
+	// SubscriptionId
+	properties.SubscriptionId = genruntime.ClonePointerToString(source.SubscriptionId)
+
+	// TenantId
+	properties.TenantId = genruntime.ClonePointerToString(source.TenantId)
+
+	// No error
+	return nil
+}
+
+// AssignProperties_To_ManagedIdentityProperties populates the provided destination ManagedIdentityProperties from our ManagedIdentityProperties
+func (properties *ManagedIdentityProperties) AssignProperties_To_ManagedIdentityProperties(destination *storage.ManagedIdentityProperties) error {
+	// Create a new property bag
+	propertyBag := genruntime.NewPropertyBag()
+
+	// ClientId
+	destination.ClientId = genruntime.ClonePointerToString(properties.ClientId)
+
+	// ManagedIdentityName
+	destination.ManagedIdentityName = genruntime.ClonePointerToString(properties.ManagedIdentityName)
+
+	// PrincipalId
+	destination.PrincipalId = genruntime.ClonePointerToString(properties.PrincipalId)
+
+	// ResourceGroup
+	destination.ResourceGroup = genruntime.ClonePointerToString(properties.ResourceGroup)
+
+	// SubscriptionId
+	destination.SubscriptionId = genruntime.ClonePointerToString(properties.SubscriptionId)
+
+	// TenantId
+	destination.TenantId = genruntime.ClonePointerToString(properties.TenantId)
+
+	// Update the property bag
+	if len(propertyBag) > 0 {
+		destination.PropertyBag = propertyBag
+	} else {
+		destination.PropertyBag = nil
+	}
+
+	// No error
+	return nil
+}
+
+// Initialize_From_ManagedIdentityProperties_STATUS populates our ManagedIdentityProperties from the provided source ManagedIdentityProperties_STATUS
+func (properties *ManagedIdentityProperties) Initialize_From_ManagedIdentityProperties_STATUS(source *ManagedIdentityProperties_STATUS) error {
+
+	// ClientId
+	properties.ClientId = genruntime.ClonePointerToString(source.ClientId)
+
+	// ManagedIdentityName
+	properties.ManagedIdentityName = genruntime.ClonePointerToString(source.ManagedIdentityName)
+
+	// PrincipalId
+	properties.PrincipalId = genruntime.ClonePointerToString(source.PrincipalId)
+
+	// ResourceGroup
+	properties.ResourceGroup = genruntime.ClonePointerToString(source.ResourceGroup)
+
+	// SubscriptionId
+	properties.SubscriptionId = genruntime.ClonePointerToString(source.SubscriptionId)
+
+	// TenantId
+	properties.TenantId = genruntime.ClonePointerToString(source.TenantId)
+
+	// No error
+	return nil
+}
+
+type ManagedIdentityProperties_STATUS struct {
+	ClientId            *string `json:"clientId,omitempty"`
+	ManagedIdentityName *string `json:"managedIdentityName,omitempty"`
+	PrincipalId         *string `json:"principalId,omitempty"`
+	ResourceGroup       *string `json:"resourceGroup,omitempty"`
+	SubscriptionId      *string `json:"subscriptionId,omitempty"`
+	TenantId            *string `json:"tenantId,omitempty"`
+}
+
+var _ genruntime.FromARMConverter = &ManagedIdentityProperties_STATUS{}
+
+// NewEmptyARMValue returns an empty ARM value suitable for deserializing into
+func (properties *ManagedIdentityProperties_STATUS) NewEmptyARMValue() genruntime.ARMResourceStatus {
+	return &arm.ManagedIdentityProperties_STATUS{}
+}
+
+// PopulateFromARM populates a Kubernetes CRD object from an Azure ARM object
+func (properties *ManagedIdentityProperties_STATUS) PopulateFromARM(owner genruntime.ArbitraryOwnerReference, armInput interface{}) error {
+	typedInput, ok := armInput.(arm.ManagedIdentityProperties_STATUS)
+	if !ok {
+		return fmt.Errorf("unexpected type supplied for PopulateFromARM() function. Expected arm.ManagedIdentityProperties_STATUS, got %T", armInput)
+	}
+
+	// Set property "ClientId":
+	if typedInput.ClientId != nil {
+		clientId := *typedInput.ClientId
+		properties.ClientId = &clientId
+	}
+
+	// Set property "ManagedIdentityName":
+	if typedInput.ManagedIdentityName != nil {
+		managedIdentityName := *typedInput.ManagedIdentityName
+		properties.ManagedIdentityName = &managedIdentityName
+	}
+
+	// Set property "PrincipalId":
+	if typedInput.PrincipalId != nil {
+		principalId := *typedInput.PrincipalId
+		properties.PrincipalId = &principalId
+	}
+
+	// Set property "ResourceGroup":
+	if typedInput.ResourceGroup != nil {
+		resourceGroup := *typedInput.ResourceGroup
+		properties.ResourceGroup = &resourceGroup
+	}
+
+	// Set property "SubscriptionId":
+	if typedInput.SubscriptionId != nil {
+		subscriptionId := *typedInput.SubscriptionId
+		properties.SubscriptionId = &subscriptionId
+	}
+
+	// Set property "TenantId":
+	if typedInput.TenantId != nil {
+		tenantId := *typedInput.TenantId
+		properties.TenantId = &tenantId
+	}
+
+	// No error
+	return nil
+}
+
+// AssignProperties_From_ManagedIdentityProperties_STATUS populates our ManagedIdentityProperties_STATUS from the provided source ManagedIdentityProperties_STATUS
+func (properties *ManagedIdentityProperties_STATUS) AssignProperties_From_ManagedIdentityProperties_STATUS(source *storage.ManagedIdentityProperties_STATUS) error {
+
+	// ClientId
+	properties.ClientId = genruntime.ClonePointerToString(source.ClientId)
+
+	// ManagedIdentityName
+	properties.ManagedIdentityName = genruntime.ClonePointerToString(source.ManagedIdentityName)
+
+	// PrincipalId
+	properties.PrincipalId = genruntime.ClonePointerToString(source.PrincipalId)
+
+	// ResourceGroup
+	properties.ResourceGroup = genruntime.ClonePointerToString(source.ResourceGroup)
+
+	// SubscriptionId
+	properties.SubscriptionId = genruntime.ClonePointerToString(source.SubscriptionId)
+
+	// TenantId
+	properties.TenantId = genruntime.ClonePointerToString(source.TenantId)
+
+	// No error
+	return nil
+}
+
+// AssignProperties_To_ManagedIdentityProperties_STATUS populates the provided destination ManagedIdentityProperties_STATUS from our ManagedIdentityProperties_STATUS
+func (properties *ManagedIdentityProperties_STATUS) AssignProperties_To_ManagedIdentityProperties_STATUS(destination *storage.ManagedIdentityProperties_STATUS) error {
+	// Create a new property bag
+	propertyBag := genruntime.NewPropertyBag()
+
+	// ClientId
+	destination.ClientId = genruntime.ClonePointerToString(properties.ClientId)
+
+	// ManagedIdentityName
+	destination.ManagedIdentityName = genruntime.ClonePointerToString(properties.ManagedIdentityName)
+
+	// PrincipalId
+	destination.PrincipalId = genruntime.ClonePointerToString(properties.PrincipalId)
+
+	// ResourceGroup
+	destination.ResourceGroup = genruntime.ClonePointerToString(properties.ResourceGroup)
+
+	// SubscriptionId
+	destination.SubscriptionId = genruntime.ClonePointerToString(properties.SubscriptionId)
+
+	// TenantId
+	destination.TenantId = genruntime.ClonePointerToString(properties.TenantId)
+
+	// Update the property bag
+	if len(propertyBag) > 0 {
+		destination.PropertyBag = propertyBag
+	} else {
+		destination.PropertyBag = nil
+	}
+
+	// No error
+	return nil
+}
+
+// +kubebuilder:validation:Enum={"AppServiceAppSettings","KeyVaultSecret","KubeSecret","None"}
+type SecretStoreDetails_SecretStore string
+
+const (
+	SecretStoreDetails_SecretStore_AppServiceAppSettings = SecretStoreDetails_SecretStore("AppServiceAppSettings")
+	SecretStoreDetails_SecretStore_KeyVaultSecret        = SecretStoreDetails_SecretStore("KeyVaultSecret")
+	SecretStoreDetails_SecretStore_KubeSecret            = SecretStoreDetails_SecretStore("KubeSecret")
+	SecretStoreDetails_SecretStore_None                  = SecretStoreDetails_SecretStore("None")
+)
+
+// Mapping from string to SecretStoreDetails_SecretStore
+var secretStoreDetails_SecretStore_Values = map[string]SecretStoreDetails_SecretStore{
+	"appserviceappsettings": SecretStoreDetails_SecretStore_AppServiceAppSettings,
+	"keyvaultsecret":        SecretStoreDetails_SecretStore_KeyVaultSecret,
+	"kubesecret":            SecretStoreDetails_SecretStore_KubeSecret,
+	"none":                  SecretStoreDetails_SecretStore_None,
+}
+
+type SecretStoreDetails_SecretStore_STATUS string
+
+const (
+	SecretStoreDetails_SecretStore_STATUS_AppServiceAppSettings = SecretStoreDetails_SecretStore_STATUS("AppServiceAppSettings")
+	SecretStoreDetails_SecretStore_STATUS_KeyVaultSecret        = SecretStoreDetails_SecretStore_STATUS("KeyVaultSecret")
+	SecretStoreDetails_SecretStore_STATUS_KubeSecret            = SecretStoreDetails_SecretStore_STATUS("KubeSecret")
+	SecretStoreDetails_SecretStore_STATUS_None                  = SecretStoreDetails_SecretStore_STATUS("None")
+)
+
+// Mapping from string to SecretStoreDetails_SecretStore_STATUS
+var secretStoreDetails_SecretStore_STATUS_Values = map[string]SecretStoreDetails_SecretStore_STATUS{
+	"appserviceappsettings": SecretStoreDetails_SecretStore_STATUS_AppServiceAppSettings,
+	"keyvaultsecret":        SecretStoreDetails_SecretStore_STATUS_KeyVaultSecret,
+	"kubesecret":            SecretStoreDetails_SecretStore_STATUS_KubeSecret,
+	"none":                  SecretStoreDetails_SecretStore_STATUS_None,
+}
+
+type SecretStoreProperties struct {
+	SecretStoreId *string `json:"secretStoreId,omitempty"`
+}
+
+var _ genruntime.ARMTransformer = &SecretStoreProperties{}
+
+// ConvertToARM converts from a Kubernetes CRD object to an ARM object
+func (properties *SecretStoreProperties) ConvertToARM(resolved genruntime.ConvertToARMResolvedDetails) (interface{}, error) {
+	if properties == nil {
+		return nil, nil
+	}
+	result := &arm.SecretStoreProperties{}
+
+	// Set property "SecretStoreId":
+	if properties.SecretStoreId != nil {
+		secretStoreId := *properties.SecretStoreId
+		result.SecretStoreId = &secretStoreId
+	}
+	return result, nil
+}
+
+// NewEmptyARMValue returns an empty ARM value suitable for deserializing into
+func (properties *SecretStoreProperties) NewEmptyARMValue() genruntime.ARMResourceStatus {
+	return &arm.SecretStoreProperties{}
+}
+
+// PopulateFromARM populates a Kubernetes CRD object from an Azure ARM object
+func (properties *SecretStoreProperties) PopulateFromARM(owner genruntime.ArbitraryOwnerReference, armInput interface{}) error {
+	typedInput, ok := armInput.(arm.SecretStoreProperties)
+	if !ok {
+		return fmt.Errorf("unexpected type supplied for PopulateFromARM() function. Expected arm.SecretStoreProperties, got %T", armInput)
+	}
+
+	// Set property "SecretStoreId":
+	if typedInput.SecretStoreId != nil {
+		secretStoreId := *typedInput.SecretStoreId
+		properties.SecretStoreId = &secretStoreId
+	}
+
+	// No error
+	return nil
+}
+
+// AssignProperties_From_SecretStoreProperties populates our SecretStoreProperties from the provided source SecretStoreProperties
+func (properties *SecretStoreProperties) AssignProperties_From_SecretStoreProperties(source *storage.SecretStoreProperties) error {
+
+	// SecretStoreId
+	properties.SecretStoreId = genruntime.ClonePointerToString(source.SecretStoreId)
+
+	// No error
+	return nil
+}
+
+// AssignProperties_To_SecretStoreProperties populates the provided destination SecretStoreProperties from our SecretStoreProperties
+func (properties *SecretStoreProperties) AssignProperties_To_SecretStoreProperties(destination *storage.SecretStoreProperties) error {
+	// Create a new property bag
+	propertyBag := genruntime.NewPropertyBag()
+
+	// SecretStoreId
+	destination.SecretStoreId = genruntime.ClonePointerToString(properties.SecretStoreId)
+
+	// Update the property bag
+	if len(propertyBag) > 0 {
+		destination.PropertyBag = propertyBag
+	} else {
+		destination.PropertyBag = nil
+	}
+
+	// No error
+	return nil
+}
+
+// Initialize_From_SecretStoreProperties_STATUS populates our SecretStoreProperties from the provided source SecretStoreProperties_STATUS
+func (properties *SecretStoreProperties) Initialize_From_SecretStoreProperties_STATUS(source *SecretStoreProperties_STATUS) error {
+
+	// SecretStoreId
+	properties.SecretStoreId = genruntime.ClonePointerToString(source.SecretStoreId)
+
+	// No error
+	return nil
+}
+
+type SecretStoreProperties_STATUS struct {
+	InputType     *string `json:"inputType,omitempty"`
+	SecretStoreId *string `json:"secretStoreId,omitempty"`
+}
+
+var _ genruntime.FromARMConverter = &SecretStoreProperties_STATUS{}
+
+// NewEmptyARMValue returns an empty ARM value suitable for deserializing into
+func (properties *SecretStoreProperties_STATUS) NewEmptyARMValue() genruntime.ARMResourceStatus {
+	return &arm.SecretStoreProperties_STATUS{}
+}
+
+// PopulateFromARM populates a Kubernetes CRD object from an Azure ARM object
+func (properties *SecretStoreProperties_STATUS) PopulateFromARM(owner genruntime.ArbitraryOwnerReference, armInput interface{}) error {
+	typedInput, ok := armInput.(arm.SecretStoreProperties_STATUS)
+	if !ok {
+		return fmt.Errorf("unexpected type supplied for PopulateFromARM() function. Expected arm.SecretStoreProperties_STATUS, got %T", armInput)
+	}
+
+	// Set property "InputType":
+	if typedInput.InputType != nil {
+		inputType := *typedInput.InputType
+		properties.InputType = &inputType
+	}
+
+	// Set property "SecretStoreId":
+	if typedInput.SecretStoreId != nil {
+		secretStoreId := *typedInput.SecretStoreId
+		properties.SecretStoreId = &secretStoreId
+	}
+
+	// No error
+	return nil
+}
+
+// AssignProperties_From_SecretStoreProperties_STATUS populates our SecretStoreProperties_STATUS from the provided source SecretStoreProperties_STATUS
+func (properties *SecretStoreProperties_STATUS) AssignProperties_From_SecretStoreProperties_STATUS(source *storage.SecretStoreProperties_STATUS) error {
+
+	// InputType
+	properties.InputType = genruntime.ClonePointerToString(source.InputType)
+
+	// SecretStoreId
+	properties.SecretStoreId = genruntime.ClonePointerToString(source.SecretStoreId)
+
+	// No error
+	return nil
+}
+
+// AssignProperties_To_SecretStoreProperties_STATUS populates the provided destination SecretStoreProperties_STATUS from our SecretStoreProperties_STATUS
+func (properties *SecretStoreProperties_STATUS) AssignProperties_To_SecretStoreProperties_STATUS(destination *storage.SecretStoreProperties_STATUS) error {
+	// Create a new property bag
+	propertyBag := genruntime.NewPropertyBag()
+
+	// InputType
+	destination.InputType = genruntime.ClonePointerToString(properties.InputType)
+
+	// SecretStoreId
+	destination.SecretStoreId = genruntime.ClonePointerToString(properties.SecretStoreId)
+
+	// Update the property bag
+	if len(propertyBag) > 0 {
+		destination.PropertyBag = propertyBag
+	} else {
+		destination.PropertyBag = nil
+	}
+
+	// No error
+	return nil
+}
+
+// +kubebuilder:validation:Enum={"AzureFileShare"}
+type TargetStorageProfile_HydrationStorageProviderType string
+
+const TargetStorageProfile_HydrationStorageProviderType_AzureFileShare = TargetStorageProfile_HydrationStorageProviderType("AzureFileShare")
+
+// Mapping from string to TargetStorageProfile_HydrationStorageProviderType
+var targetStorageProfile_HydrationStorageProviderType_Values = map[string]TargetStorageProfile_HydrationStorageProviderType{
+	"azurefileshare": TargetStorageProfile_HydrationStorageProviderType_AzureFileShare,
+}
+
+type TargetStorageProfile_HydrationStorageProviderType_STATUS string
+
+const TargetStorageProfile_HydrationStorageProviderType_STATUS_AzureFileShare = TargetStorageProfile_HydrationStorageProviderType_STATUS("AzureFileShare")
+
+// Mapping from string to TargetStorageProfile_HydrationStorageProviderType_STATUS
+var targetStorageProfile_HydrationStorageProviderType_STATUS_Values = map[string]TargetStorageProfile_HydrationStorageProviderType_STATUS{
+	"azurefileshare": TargetStorageProfile_HydrationStorageProviderType_STATUS_AzureFileShare,
+}
+
+// +kubebuilder:validation:Enum={"Exclusive","Shared"}
+type TargetStorageProfile_StorageAccessType string
+
+const (
+	TargetStorageProfile_StorageAccessType_Exclusive = TargetStorageProfile_StorageAccessType("Exclusive")
+	TargetStorageProfile_StorageAccessType_Shared    = TargetStorageProfile_StorageAccessType("Shared")
+)
+
+// Mapping from string to TargetStorageProfile_StorageAccessType
+var targetStorageProfile_StorageAccessType_Values = map[string]TargetStorageProfile_StorageAccessType{
+	"exclusive": TargetStorageProfile_StorageAccessType_Exclusive,
+	"shared":    TargetStorageProfile_StorageAccessType_Shared,
+}
+
+type TargetStorageProfile_StorageAccessType_STATUS string
+
+const (
+	TargetStorageProfile_StorageAccessType_STATUS_Exclusive = TargetStorageProfile_StorageAccessType_STATUS("Exclusive")
+	TargetStorageProfile_StorageAccessType_STATUS_Shared    = TargetStorageProfile_StorageAccessType_STATUS("Shared")
+)
+
+// Mapping from string to TargetStorageProfile_StorageAccessType_STATUS
+var targetStorageProfile_StorageAccessType_STATUS_Values = map[string]TargetStorageProfile_StorageAccessType_STATUS{
+	"exclusive": TargetStorageProfile_StorageAccessType_STATUS_Exclusive,
+	"shared":    TargetStorageProfile_StorageAccessType_STATUS_Shared,
+}
+
+// +kubebuilder:validation:Enum={"ContainerFileSystem","PersistentVolume"}
+type TargetStorageProfile_StorageProjectionType string
+
+const (
+	TargetStorageProfile_StorageProjectionType_ContainerFileSystem = TargetStorageProfile_StorageProjectionType("ContainerFileSystem")
+	TargetStorageProfile_StorageProjectionType_PersistentVolume    = TargetStorageProfile_StorageProjectionType("PersistentVolume")
+)
+
+// Mapping from string to TargetStorageProfile_StorageProjectionType
+var targetStorageProfile_StorageProjectionType_Values = map[string]TargetStorageProfile_StorageProjectionType{
+	"containerfilesystem": TargetStorageProfile_StorageProjectionType_ContainerFileSystem,
+	"persistentvolume":    TargetStorageProfile_StorageProjectionType_PersistentVolume,
+}
+
+type TargetStorageProfile_StorageProjectionType_STATUS string
+
+const (
+	TargetStorageProfile_StorageProjectionType_STATUS_ContainerFileSystem = TargetStorageProfile_StorageProjectionType_STATUS("ContainerFileSystem")
+	TargetStorageProfile_StorageProjectionType_STATUS_PersistentVolume    = TargetStorageProfile_StorageProjectionType_STATUS("PersistentVolume")
+)
+
+// Mapping from string to TargetStorageProfile_StorageProjectionType_STATUS
+var targetStorageProfile_StorageProjectionType_STATUS_Values = map[string]TargetStorageProfile_StorageProjectionType_STATUS{
+	"containerfilesystem": TargetStorageProfile_StorageProjectionType_STATUS_ContainerFileSystem,
+	"persistentvolume":    TargetStorageProfile_StorageProjectionType_STATUS_PersistentVolume,
 }
 
 func init() {

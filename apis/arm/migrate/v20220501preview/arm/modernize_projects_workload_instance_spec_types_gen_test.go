@@ -13,6 +13,540 @@ import (
 	"testing"
 )
 
+func Test_ApacheTomcatWebApplication_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
+	t.Parallel()
+
+	if testing.Short() {
+		return
+	}
+
+	rapid.Check(t, RunJSONSerializationTestForApacheTomcatWebApplication)
+}
+
+// RunJSONSerializationTestForApacheTomcatWebApplication runs a test to see if a specific instance of ApacheTomcatWebApplication round trips to JSON and back losslessly
+func RunJSONSerializationTestForApacheTomcatWebApplication(t *rapid.T) {
+	subject := ApacheTomcatWebApplicationGenerator().Draw(t, "subject")
+	// Serialize to JSON
+	bin, err := json.Marshal(subject)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	// Deserialize back into memory
+	var actual ApacheTomcatWebApplication
+	err = json.Unmarshal(bin, &actual)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	// Check for outcome
+	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+	if !match {
+		actualFmt := pretty.Sprint(actual)
+		subjectFmt := pretty.Sprint(subject)
+		result := diff.Diff(subjectFmt, actualFmt)
+		t.Error(result)
+	}
+}
+
+// Generator of ApacheTomcatWebApplication instances for property testing - lazily instantiated by
+// ApacheTomcatWebApplicationGenerator()
+var apacheTomcatWebApplicationGenerator *rapid.Generator[ApacheTomcatWebApplication]
+
+// ApacheTomcatWebApplicationGenerator returns a generator of ApacheTomcatWebApplication instances for property testing.
+func ApacheTomcatWebApplicationGenerator() *rapid.Generator[ApacheTomcatWebApplication] {
+	if apacheTomcatWebApplicationGenerator != nil {
+		return apacheTomcatWebApplicationGenerator
+	}
+
+	ptrString := rapid.Ptr(rapid.String(), true)
+	ptrResourceRequirements := rapid.Ptr(ResourceRequirementsGenerator(), true)
+	bindings := rapid.SliceOf(BindingGenerator())
+	configurations := rapid.SliceOf(WebApplicationConfigurationGenerator())
+	directories := rapid.SliceOf(WebApplicationDirectoryGenerator())
+	discoveredFrameworks := rapid.SliceOf(WebApplicationFrameworkGenerator())
+	path := rapid.Ptr(DirectoryPathGenerator(), true)
+	primaryFramework := rapid.Ptr(WebApplicationFrameworkGenerator(), true)
+
+	apacheTomcatWebApplicationGenerator = rapid.Custom(func(t *rapid.T) ApacheTomcatWebApplication {
+		var result ApacheTomcatWebApplication
+		result.ApplicationId = ptrString.Draw(t, "ApplicationId")
+		result.ApplicationName = ptrString.Draw(t, "ApplicationName")
+		result.ApplicationScratchPath = ptrString.Draw(t, "ApplicationScratchPath")
+		result.Bindings = bindings.Draw(t, "Bindings")
+		result.Configurations = configurations.Draw(t, "Configurations")
+		result.Directories = directories.Draw(t, "Directories")
+		result.DiscoveredFrameworks = discoveredFrameworks.Draw(t, "DiscoveredFrameworks")
+		result.DisplayName = ptrString.Draw(t, "DisplayName")
+		result.Limits = ptrResourceRequirements.Draw(t, "Limits")
+		result.Path = path.Draw(t, "Path")
+		result.PrimaryFramework = primaryFramework.Draw(t, "PrimaryFramework")
+		result.Requests = ptrResourceRequirements.Draw(t, "Requests")
+		result.WebServerId = ptrString.Draw(t, "WebServerId")
+		result.WebServerName = ptrString.Draw(t, "WebServerName")
+		return result
+	})
+
+	return apacheTomcatWebApplicationGenerator
+}
+
+func Test_ApacheTomcatWorkloadInstanceModelCustomProperties_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
+	t.Parallel()
+
+	if testing.Short() {
+		return
+	}
+
+	rapid.Check(t, RunJSONSerializationTestForApacheTomcatWorkloadInstanceModelCustomProperties)
+}
+
+// RunJSONSerializationTestForApacheTomcatWorkloadInstanceModelCustomProperties runs a test to see if a specific instance of ApacheTomcatWorkloadInstanceModelCustomProperties round trips to JSON and back losslessly
+func RunJSONSerializationTestForApacheTomcatWorkloadInstanceModelCustomProperties(t *rapid.T) {
+	subject := ApacheTomcatWorkloadInstanceModelCustomPropertiesGenerator().Draw(t, "subject")
+	// Serialize to JSON
+	bin, err := json.Marshal(subject)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	// Deserialize back into memory
+	var actual ApacheTomcatWorkloadInstanceModelCustomProperties
+	err = json.Unmarshal(bin, &actual)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	// Check for outcome
+	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+	if !match {
+		actualFmt := pretty.Sprint(actual)
+		subjectFmt := pretty.Sprint(subject)
+		result := diff.Diff(subjectFmt, actualFmt)
+		t.Error(result)
+	}
+}
+
+// Generator of ApacheTomcatWorkloadInstanceModelCustomProperties instances for property testing - lazily instantiated
+// by ApacheTomcatWorkloadInstanceModelCustomPropertiesGenerator()
+var apacheTomcatWorkloadInstanceModelCustomPropertiesGenerator *rapid.Generator[ApacheTomcatWorkloadInstanceModelCustomProperties]
+
+// ApacheTomcatWorkloadInstanceModelCustomPropertiesGenerator returns a generator of ApacheTomcatWorkloadInstanceModelCustomProperties instances for property testing.
+func ApacheTomcatWorkloadInstanceModelCustomPropertiesGenerator() *rapid.Generator[ApacheTomcatWorkloadInstanceModelCustomProperties] {
+	if apacheTomcatWorkloadInstanceModelCustomPropertiesGenerator != nil {
+		return apacheTomcatWorkloadInstanceModelCustomPropertiesGenerator
+	}
+
+	ptrString := rapid.Ptr(rapid.String(), true)
+	apacheTomcatWebApplication := rapid.Ptr(ApacheTomcatWebApplicationGenerator(), true)
+	instanceType := rapid.SampledFrom([]ApacheTomcatWorkloadInstanceModelCustomProperties_InstanceType{ApacheTomcatWorkloadInstanceModelCustomProperties_InstanceType_ApacheTomcatWorkload})
+
+	apacheTomcatWorkloadInstanceModelCustomPropertiesGenerator = rapid.Custom(func(t *rapid.T) ApacheTomcatWorkloadInstanceModelCustomProperties {
+		var result ApacheTomcatWorkloadInstanceModelCustomProperties
+		result.ApacheTomcatWebApplication = apacheTomcatWebApplication.Draw(t, "ApacheTomcatWebApplication")
+		result.InstanceType = instanceType.Draw(t, "InstanceType")
+		result.WebAppArmId = ptrString.Draw(t, "WebAppArmId")
+		result.WebAppSiteName = ptrString.Draw(t, "WebAppSiteName")
+		return result
+	})
+
+	return apacheTomcatWorkloadInstanceModelCustomPropertiesGenerator
+}
+
+func Test_DirectoryPath_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
+	t.Parallel()
+
+	if testing.Short() {
+		return
+	}
+
+	rapid.Check(t, RunJSONSerializationTestForDirectoryPath)
+}
+
+// RunJSONSerializationTestForDirectoryPath runs a test to see if a specific instance of DirectoryPath round trips to JSON and back losslessly
+func RunJSONSerializationTestForDirectoryPath(t *rapid.T) {
+	subject := DirectoryPathGenerator().Draw(t, "subject")
+	// Serialize to JSON
+	bin, err := json.Marshal(subject)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	// Deserialize back into memory
+	var actual DirectoryPath
+	err = json.Unmarshal(bin, &actual)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	// Check for outcome
+	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+	if !match {
+		actualFmt := pretty.Sprint(actual)
+		subjectFmt := pretty.Sprint(subject)
+		result := diff.Diff(subjectFmt, actualFmt)
+		t.Error(result)
+	}
+}
+
+// Generator of DirectoryPath instances for property testing - lazily instantiated by DirectoryPathGenerator()
+var directoryPathGenerator *rapid.Generator[DirectoryPath]
+
+// DirectoryPathGenerator returns a generator of DirectoryPath instances for property testing.
+func DirectoryPathGenerator() *rapid.Generator[DirectoryPath] {
+	if directoryPathGenerator != nil {
+		return directoryPathGenerator
+	}
+
+	ptrString := rapid.Ptr(rapid.String(), true)
+
+	directoryPathGenerator = rapid.Custom(func(t *rapid.T) DirectoryPath {
+		var result DirectoryPath
+		result.Physical = ptrString.Draw(t, "Physical")
+		result.Virtual = ptrString.Draw(t, "Virtual")
+		return result
+	})
+
+	return directoryPathGenerator
+}
+
+func Test_IISApplicationDetails_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
+	t.Parallel()
+
+	if testing.Short() {
+		return
+	}
+
+	rapid.Check(t, RunJSONSerializationTestForIISApplicationDetails)
+}
+
+// RunJSONSerializationTestForIISApplicationDetails runs a test to see if a specific instance of IISApplicationDetails round trips to JSON and back losslessly
+func RunJSONSerializationTestForIISApplicationDetails(t *rapid.T) {
+	subject := IISApplicationDetailsGenerator().Draw(t, "subject")
+	// Serialize to JSON
+	bin, err := json.Marshal(subject)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	// Deserialize back into memory
+	var actual IISApplicationDetails
+	err = json.Unmarshal(bin, &actual)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	// Check for outcome
+	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+	if !match {
+		actualFmt := pretty.Sprint(actual)
+		subjectFmt := pretty.Sprint(subject)
+		result := diff.Diff(subjectFmt, actualFmt)
+		t.Error(result)
+	}
+}
+
+// Generator of IISApplicationDetails instances for property testing - lazily instantiated by
+// IISApplicationDetailsGenerator()
+var iisApplicationDetailsGenerator *rapid.Generator[IISApplicationDetails]
+
+// IISApplicationDetailsGenerator returns a generator of IISApplicationDetails instances for property testing.
+func IISApplicationDetailsGenerator() *rapid.Generator[IISApplicationDetails] {
+	if iisApplicationDetailsGenerator != nil {
+		return iisApplicationDetailsGenerator
+	}
+
+	ptrString := rapid.Ptr(rapid.String(), true)
+	directories := rapid.SliceOf(DirectoryPathGenerator())
+	enable32BitApiOnWin64 := rapid.Ptr(rapid.Bool(), true)
+	path := rapid.Ptr(DirectoryPathGenerator(), true)
+
+	iisApplicationDetailsGenerator = rapid.Custom(func(t *rapid.T) IISApplicationDetails {
+		var result IISApplicationDetails
+		result.ApplicationPoolName = ptrString.Draw(t, "ApplicationPoolName")
+		result.Directories = directories.Draw(t, "Directories")
+		result.Enable32BitApiOnWin64 = enable32BitApiOnWin64.Draw(t, "Enable32BitApiOnWin64")
+		result.ManagedPipelineMode = ptrString.Draw(t, "ManagedPipelineMode")
+		result.Path = path.Draw(t, "Path")
+		result.RuntimeVersion = ptrString.Draw(t, "RuntimeVersion")
+		return result
+	})
+
+	return iisApplicationDetailsGenerator
+}
+
+func Test_IISVirtualApplicationDetails_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
+	t.Parallel()
+
+	if testing.Short() {
+		return
+	}
+
+	rapid.Check(t, RunJSONSerializationTestForIISVirtualApplicationDetails)
+}
+
+// RunJSONSerializationTestForIISVirtualApplicationDetails runs a test to see if a specific instance of IISVirtualApplicationDetails round trips to JSON and back losslessly
+func RunJSONSerializationTestForIISVirtualApplicationDetails(t *rapid.T) {
+	subject := IISVirtualApplicationDetailsGenerator().Draw(t, "subject")
+	// Serialize to JSON
+	bin, err := json.Marshal(subject)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	// Deserialize back into memory
+	var actual IISVirtualApplicationDetails
+	err = json.Unmarshal(bin, &actual)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	// Check for outcome
+	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+	if !match {
+		actualFmt := pretty.Sprint(actual)
+		subjectFmt := pretty.Sprint(subject)
+		result := diff.Diff(subjectFmt, actualFmt)
+		t.Error(result)
+	}
+}
+
+// Generator of IISVirtualApplicationDetails instances for property testing - lazily instantiated by
+// IISVirtualApplicationDetailsGenerator()
+var iisVirtualApplicationDetailsGenerator *rapid.Generator[IISVirtualApplicationDetails]
+
+// IISVirtualApplicationDetailsGenerator returns a generator of IISVirtualApplicationDetails instances for property testing.
+func IISVirtualApplicationDetailsGenerator() *rapid.Generator[IISVirtualApplicationDetails] {
+	if iisVirtualApplicationDetailsGenerator != nil {
+		return iisVirtualApplicationDetailsGenerator
+	}
+
+	directories := rapid.SliceOf(DirectoryPathGenerator())
+	path := rapid.Ptr(DirectoryPathGenerator(), true)
+
+	iisVirtualApplicationDetailsGenerator = rapid.Custom(func(t *rapid.T) IISVirtualApplicationDetails {
+		var result IISVirtualApplicationDetails
+		result.Directories = directories.Draw(t, "Directories")
+		result.Path = path.Draw(t, "Path")
+		return result
+	})
+
+	return iisVirtualApplicationDetailsGenerator
+}
+
+func Test_IISWebApplication_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
+	t.Parallel()
+
+	if testing.Short() {
+		return
+	}
+
+	rapid.Check(t, RunJSONSerializationTestForIISWebApplication)
+}
+
+// RunJSONSerializationTestForIISWebApplication runs a test to see if a specific instance of IISWebApplication round trips to JSON and back losslessly
+func RunJSONSerializationTestForIISWebApplication(t *rapid.T) {
+	subject := IISWebApplicationGenerator().Draw(t, "subject")
+	// Serialize to JSON
+	bin, err := json.Marshal(subject)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	// Deserialize back into memory
+	var actual IISWebApplication
+	err = json.Unmarshal(bin, &actual)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	// Check for outcome
+	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+	if !match {
+		actualFmt := pretty.Sprint(actual)
+		subjectFmt := pretty.Sprint(subject)
+		result := diff.Diff(subjectFmt, actualFmt)
+		t.Error(result)
+	}
+}
+
+// Generator of IISWebApplication instances for property testing - lazily instantiated by IISWebApplicationGenerator()
+var iisWebApplicationGenerator *rapid.Generator[IISWebApplication]
+
+// IISWebApplicationGenerator returns a generator of IISWebApplication instances for property testing.
+func IISWebApplicationGenerator() *rapid.Generator[IISWebApplication] {
+	if iisWebApplicationGenerator != nil {
+		return iisWebApplicationGenerator
+	}
+
+	ptrString := rapid.Ptr(rapid.String(), true)
+	ptrResourceRequirements := rapid.Ptr(ResourceRequirementsGenerator(), true)
+	applications := rapid.SliceOf(IISApplicationDetailsGenerator())
+	bindings := rapid.SliceOf(BindingGenerator())
+	configurations := rapid.SliceOf(WebApplicationConfigurationGenerator())
+	directories := rapid.SliceOf(WebApplicationDirectoryGenerator())
+	discoveredFrameworks := rapid.SliceOf(WebApplicationFrameworkGenerator())
+	iisWebServer := rapid.Ptr(IISWebServerGenerator(), true)
+	path := rapid.Ptr(DirectoryPathGenerator(), true)
+	primaryFramework := rapid.Ptr(WebApplicationFrameworkGenerator(), true)
+	virtualApplications := rapid.SliceOf(IISVirtualApplicationDetailsGenerator())
+
+	iisWebApplicationGenerator = rapid.Custom(func(t *rapid.T) IISWebApplication {
+		var result IISWebApplication
+		result.ApplicationId = ptrString.Draw(t, "ApplicationId")
+		result.ApplicationName = ptrString.Draw(t, "ApplicationName")
+		result.ApplicationScratchPath = ptrString.Draw(t, "ApplicationScratchPath")
+		result.Applications = applications.Draw(t, "Applications")
+		result.Bindings = bindings.Draw(t, "Bindings")
+		result.Configurations = configurations.Draw(t, "Configurations")
+		result.Directories = directories.Draw(t, "Directories")
+		result.DiscoveredFrameworks = discoveredFrameworks.Draw(t, "DiscoveredFrameworks")
+		result.DisplayName = ptrString.Draw(t, "DisplayName")
+		result.IisWebServer = iisWebServer.Draw(t, "IisWebServer")
+		result.Limits = ptrResourceRequirements.Draw(t, "Limits")
+		result.Path = path.Draw(t, "Path")
+		result.PrimaryFramework = primaryFramework.Draw(t, "PrimaryFramework")
+		result.Requests = ptrResourceRequirements.Draw(t, "Requests")
+		result.VirtualApplications = virtualApplications.Draw(t, "VirtualApplications")
+		result.WebServerId = ptrString.Draw(t, "WebServerId")
+		result.WebServerName = ptrString.Draw(t, "WebServerName")
+		return result
+	})
+
+	return iisWebApplicationGenerator
+}
+
+func Test_IISWebServer_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
+	t.Parallel()
+
+	if testing.Short() {
+		return
+	}
+
+	rapid.Check(t, RunJSONSerializationTestForIISWebServer)
+}
+
+// RunJSONSerializationTestForIISWebServer runs a test to see if a specific instance of IISWebServer round trips to JSON and back losslessly
+func RunJSONSerializationTestForIISWebServer(t *rapid.T) {
+	subject := IISWebServerGenerator().Draw(t, "subject")
+	// Serialize to JSON
+	bin, err := json.Marshal(subject)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	// Deserialize back into memory
+	var actual IISWebServer
+	err = json.Unmarshal(bin, &actual)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	// Check for outcome
+	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+	if !match {
+		actualFmt := pretty.Sprint(actual)
+		subjectFmt := pretty.Sprint(subject)
+		result := diff.Diff(subjectFmt, actualFmt)
+		t.Error(result)
+	}
+}
+
+// Generator of IISWebServer instances for property testing - lazily instantiated by IISWebServerGenerator()
+var iisWebServerGenerator *rapid.Generator[IISWebServer]
+
+// IISWebServerGenerator returns a generator of IISWebServer instances for property testing.
+func IISWebServerGenerator() *rapid.Generator[IISWebServer] {
+	if iisWebServerGenerator != nil {
+		return iisWebServerGenerator
+	}
+
+	ptrString := rapid.Ptr(rapid.String(), true)
+	sliceOfString := rapid.SliceOf(rapid.String())
+	operatingSystemDetails := rapid.Ptr(OperatingSystemDetailsGenerator(), true)
+
+	iisWebServerGenerator = rapid.Custom(func(t *rapid.T) IISWebServer {
+		var result IISWebServer
+		result.DisplayName = ptrString.Draw(t, "DisplayName")
+		result.IpAddresses = sliceOfString.Draw(t, "IpAddresses")
+		result.Machines = sliceOfString.Draw(t, "Machines")
+		result.OperatingSystemDetails = operatingSystemDetails.Draw(t, "OperatingSystemDetails")
+		result.RootConfigurationLocation = ptrString.Draw(t, "RootConfigurationLocation")
+		result.RunAsAccountId = ptrString.Draw(t, "RunAsAccountId")
+		result.ServerFqdn = ptrString.Draw(t, "ServerFqdn")
+		result.ServerId = ptrString.Draw(t, "ServerId")
+		result.ServerName = ptrString.Draw(t, "ServerName")
+		result.Version = ptrString.Draw(t, "Version")
+		result.WebApplications = sliceOfString.Draw(t, "WebApplications")
+		return result
+	})
+
+	return iisWebServerGenerator
+}
+
+func Test_IISWorkloadInstanceModelCustomProperties_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
+	t.Parallel()
+
+	if testing.Short() {
+		return
+	}
+
+	rapid.Check(t, RunJSONSerializationTestForIISWorkloadInstanceModelCustomProperties)
+}
+
+// RunJSONSerializationTestForIISWorkloadInstanceModelCustomProperties runs a test to see if a specific instance of IISWorkloadInstanceModelCustomProperties round trips to JSON and back losslessly
+func RunJSONSerializationTestForIISWorkloadInstanceModelCustomProperties(t *rapid.T) {
+	subject := IISWorkloadInstanceModelCustomPropertiesGenerator().Draw(t, "subject")
+	// Serialize to JSON
+	bin, err := json.Marshal(subject)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	// Deserialize back into memory
+	var actual IISWorkloadInstanceModelCustomProperties
+	err = json.Unmarshal(bin, &actual)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	// Check for outcome
+	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+	if !match {
+		actualFmt := pretty.Sprint(actual)
+		subjectFmt := pretty.Sprint(subject)
+		result := diff.Diff(subjectFmt, actualFmt)
+		t.Error(result)
+	}
+}
+
+// Generator of IISWorkloadInstanceModelCustomProperties instances for property testing - lazily instantiated by
+// IISWorkloadInstanceModelCustomPropertiesGenerator()
+var iisWorkloadInstanceModelCustomPropertiesGenerator *rapid.Generator[IISWorkloadInstanceModelCustomProperties]
+
+// IISWorkloadInstanceModelCustomPropertiesGenerator returns a generator of IISWorkloadInstanceModelCustomProperties instances for property testing.
+func IISWorkloadInstanceModelCustomPropertiesGenerator() *rapid.Generator[IISWorkloadInstanceModelCustomProperties] {
+	if iisWorkloadInstanceModelCustomPropertiesGenerator != nil {
+		return iisWorkloadInstanceModelCustomPropertiesGenerator
+	}
+
+	ptrString := rapid.Ptr(rapid.String(), true)
+	iisWebApplication := rapid.Ptr(IISWebApplicationGenerator(), true)
+	instanceType := rapid.SampledFrom([]IISWorkloadInstanceModelCustomProperties_InstanceType{IISWorkloadInstanceModelCustomProperties_InstanceType_IISWorkload})
+
+	iisWorkloadInstanceModelCustomPropertiesGenerator = rapid.Custom(func(t *rapid.T) IISWorkloadInstanceModelCustomProperties {
+		var result IISWorkloadInstanceModelCustomProperties
+		result.ContainerName = ptrString.Draw(t, "ContainerName")
+		result.FileshareName = ptrString.Draw(t, "FileshareName")
+		result.IisWebApplication = iisWebApplication.Draw(t, "IisWebApplication")
+		result.InstanceType = instanceType.Draw(t, "InstanceType")
+		result.WebAppArmId = ptrString.Draw(t, "WebAppArmId")
+		result.WebAppSiteName = ptrString.Draw(t, "WebAppSiteName")
+		return result
+	})
+
+	return iisWorkloadInstanceModelCustomPropertiesGenerator
+}
+
 func Test_ModernizeProjectsWorkloadInstance_Spec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
 	t.Parallel()
 
@@ -76,6 +610,125 @@ func ModernizeProjectsWorkloadInstance_SpecGenerator() *rapid.Generator[Moderniz
 	return modernizeProjectsWorkloadInstance_SpecGenerator
 }
 
+func Test_OperatingSystemDetails_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
+	t.Parallel()
+
+	if testing.Short() {
+		return
+	}
+
+	rapid.Check(t, RunJSONSerializationTestForOperatingSystemDetails)
+}
+
+// RunJSONSerializationTestForOperatingSystemDetails runs a test to see if a specific instance of OperatingSystemDetails round trips to JSON and back losslessly
+func RunJSONSerializationTestForOperatingSystemDetails(t *rapid.T) {
+	subject := OperatingSystemDetailsGenerator().Draw(t, "subject")
+	// Serialize to JSON
+	bin, err := json.Marshal(subject)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	// Deserialize back into memory
+	var actual OperatingSystemDetails
+	err = json.Unmarshal(bin, &actual)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	// Check for outcome
+	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+	if !match {
+		actualFmt := pretty.Sprint(actual)
+		subjectFmt := pretty.Sprint(subject)
+		result := diff.Diff(subjectFmt, actualFmt)
+		t.Error(result)
+	}
+}
+
+// Generator of OperatingSystemDetails instances for property testing - lazily instantiated by
+// OperatingSystemDetailsGenerator()
+var operatingSystemDetailsGenerator *rapid.Generator[OperatingSystemDetails]
+
+// OperatingSystemDetailsGenerator returns a generator of OperatingSystemDetails instances for property testing.
+func OperatingSystemDetailsGenerator() *rapid.Generator[OperatingSystemDetails] {
+	if operatingSystemDetailsGenerator != nil {
+		return operatingSystemDetailsGenerator
+	}
+
+	ptrString := rapid.Ptr(rapid.String(), true)
+	os := rapid.Ptr(rapid.SampledFrom([]OperatingSystemDetails_Os{OperatingSystemDetails_Os_Linux, OperatingSystemDetails_Os_Windows}), true)
+
+	operatingSystemDetailsGenerator = rapid.Custom(func(t *rapid.T) OperatingSystemDetails {
+		var result OperatingSystemDetails
+		result.Os = os.Draw(t, "Os")
+		result.OsArchitecture = ptrString.Draw(t, "OsArchitecture")
+		result.OsName = ptrString.Draw(t, "OsName")
+		result.OsVersion = ptrString.Draw(t, "OsVersion")
+		return result
+	})
+
+	return operatingSystemDetailsGenerator
+}
+
+func Test_WebApplicationFramework_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
+	t.Parallel()
+
+	if testing.Short() {
+		return
+	}
+
+	rapid.Check(t, RunJSONSerializationTestForWebApplicationFramework)
+}
+
+// RunJSONSerializationTestForWebApplicationFramework runs a test to see if a specific instance of WebApplicationFramework round trips to JSON and back losslessly
+func RunJSONSerializationTestForWebApplicationFramework(t *rapid.T) {
+	subject := WebApplicationFrameworkGenerator().Draw(t, "subject")
+	// Serialize to JSON
+	bin, err := json.Marshal(subject)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	// Deserialize back into memory
+	var actual WebApplicationFramework
+	err = json.Unmarshal(bin, &actual)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	// Check for outcome
+	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+	if !match {
+		actualFmt := pretty.Sprint(actual)
+		subjectFmt := pretty.Sprint(subject)
+		result := diff.Diff(subjectFmt, actualFmt)
+		t.Error(result)
+	}
+}
+
+// Generator of WebApplicationFramework instances for property testing - lazily instantiated by
+// WebApplicationFrameworkGenerator()
+var webApplicationFrameworkGenerator *rapid.Generator[WebApplicationFramework]
+
+// WebApplicationFrameworkGenerator returns a generator of WebApplicationFramework instances for property testing.
+func WebApplicationFrameworkGenerator() *rapid.Generator[WebApplicationFramework] {
+	if webApplicationFrameworkGenerator != nil {
+		return webApplicationFrameworkGenerator
+	}
+
+	ptrString := rapid.Ptr(rapid.String(), true)
+
+	webApplicationFrameworkGenerator = rapid.Custom(func(t *rapid.T) WebApplicationFramework {
+		var result WebApplicationFramework
+		result.Name = ptrString.Draw(t, "Name")
+		result.Version = ptrString.Draw(t, "Version")
+		return result
+	})
+
+	return webApplicationFrameworkGenerator
+}
+
 func Test_WorkloadInstanceModelCustomProperties_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
 	t.Parallel()
 
@@ -122,16 +775,25 @@ func WorkloadInstanceModelCustomPropertiesGenerator() *rapid.Generator[WorkloadI
 		return workloadInstanceModelCustomPropertiesGenerator
 	}
 
-	ptrString := rapid.Ptr(rapid.String(), true)
-	instanceType := rapid.Ptr(rapid.SampledFrom([]WorkloadInstanceModelCustomProperties_InstanceType{WorkloadInstanceModelCustomProperties_InstanceType_ApacheTomcatWorkload, WorkloadInstanceModelCustomProperties_InstanceType_IISWorkload}), true)
-
-	workloadInstanceModelCustomPropertiesGenerator = rapid.Custom(func(t *rapid.T) WorkloadInstanceModelCustomProperties {
+	// handle OneOf by choosing only one field to instantiate
+	var gens []*rapid.Generator[WorkloadInstanceModelCustomProperties]
+	gens = append(gens, rapid.Custom(func(t *rapid.T) WorkloadInstanceModelCustomProperties {
 		var result WorkloadInstanceModelCustomProperties
-		result.InstanceType = instanceType.Draw(t, "InstanceType")
-		result.WebAppArmId = ptrString.Draw(t, "WebAppArmId")
-		result.WebAppSiteName = ptrString.Draw(t, "WebAppSiteName")
+		result.ApacheTomcat = rapid.Map(ApacheTomcatWorkloadInstanceModelCustomPropertiesGenerator(), func(it ApacheTomcatWorkloadInstanceModelCustomProperties) *ApacheTomcatWorkloadInstanceModelCustomProperties {
+			return &it
+		}). // generate one case for OneOf type
+			Draw(t, "ApacheTomcat")
 		return result
-	})
+	}))
+	gens = append(gens, rapid.Custom(func(t *rapid.T) WorkloadInstanceModelCustomProperties {
+		var result WorkloadInstanceModelCustomProperties
+		result.IIS = rapid.Map(IISWorkloadInstanceModelCustomPropertiesGenerator(), func(it IISWorkloadInstanceModelCustomProperties) *IISWorkloadInstanceModelCustomProperties {
+			return &it
+		}). // generate one case for OneOf type
+			Draw(t, "IIS")
+		return result
+	}))
+	workloadInstanceModelCustomPropertiesGenerator = rapid.OneOf(gens...)
 
 	return workloadInstanceModelCustomPropertiesGenerator
 }

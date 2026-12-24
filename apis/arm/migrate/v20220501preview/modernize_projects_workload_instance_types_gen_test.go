@@ -14,6 +14,1689 @@ import (
 	"testing"
 )
 
+// Test_ApacheTomcatWebApplication_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of ApacheTomcatWebApplication can be assigned to storage and back losslessly
+func Test_ApacheTomcatWebApplication_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
+	t.Parallel()
+
+	if testing.Short() {
+		return
+	}
+
+	rapid.Check(t, func(t *rapid.T) {
+		subject := ApacheTomcatWebApplicationGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
+
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.ApacheTomcatWebApplication
+		err := copied.AssignProperties_To_ApacheTomcatWebApplication(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
+
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual ApacheTomcatWebApplication
+		err = actual.AssignProperties_From_ApacheTomcatWebApplication(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
+
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
+}
+
+func Test_ApacheTomcatWebApplication_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
+	t.Parallel()
+
+	if testing.Short() {
+		return
+	}
+
+	rapid.Check(t, RunJSONSerializationTestForApacheTomcatWebApplication)
+}
+
+// RunJSONSerializationTestForApacheTomcatWebApplication runs a test to see if a specific instance of ApacheTomcatWebApplication round trips to JSON and back losslessly
+func RunJSONSerializationTestForApacheTomcatWebApplication(t *rapid.T) {
+	subject := ApacheTomcatWebApplicationGenerator().Draw(t, "subject")
+	// Serialize to JSON
+	bin, err := json.Marshal(subject)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	// Deserialize back into memory
+	var actual ApacheTomcatWebApplication
+	err = json.Unmarshal(bin, &actual)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	// Check for outcome
+	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+	if !match {
+		actualFmt := pretty.Sprint(actual)
+		subjectFmt := pretty.Sprint(subject)
+		result := diff.Diff(subjectFmt, actualFmt)
+		t.Error(result)
+	}
+}
+
+// Generator of ApacheTomcatWebApplication instances for property testing - lazily instantiated by
+// ApacheTomcatWebApplicationGenerator()
+var apacheTomcatWebApplicationGenerator *rapid.Generator[ApacheTomcatWebApplication]
+
+// ApacheTomcatWebApplicationGenerator returns a generator of ApacheTomcatWebApplication instances for property testing.
+func ApacheTomcatWebApplicationGenerator() *rapid.Generator[ApacheTomcatWebApplication] {
+	if apacheTomcatWebApplicationGenerator != nil {
+		return apacheTomcatWebApplicationGenerator
+	}
+
+	ptrString := rapid.Ptr(rapid.String(), true)
+	ptrResourceRequirements := rapid.Ptr(ResourceRequirementsGenerator(), true)
+	bindings := rapid.SliceOf(BindingGenerator())
+	configurations := rapid.SliceOf(WebApplicationConfigurationGenerator())
+	directories := rapid.SliceOf(WebApplicationDirectoryGenerator())
+	discoveredFrameworks := rapid.SliceOf(WebApplicationFrameworkGenerator())
+	path := rapid.Ptr(DirectoryPathGenerator(), true)
+	primaryFramework := rapid.Ptr(WebApplicationFrameworkGenerator(), true)
+
+	apacheTomcatWebApplicationGenerator = rapid.Custom(func(t *rapid.T) ApacheTomcatWebApplication {
+		var result ApacheTomcatWebApplication
+		result.ApplicationId = ptrString.Draw(t, "ApplicationId")
+		result.ApplicationName = ptrString.Draw(t, "ApplicationName")
+		result.ApplicationScratchPath = ptrString.Draw(t, "ApplicationScratchPath")
+		result.Bindings = bindings.Draw(t, "Bindings")
+		result.Configurations = configurations.Draw(t, "Configurations")
+		result.Directories = directories.Draw(t, "Directories")
+		result.DiscoveredFrameworks = discoveredFrameworks.Draw(t, "DiscoveredFrameworks")
+		result.DisplayName = ptrString.Draw(t, "DisplayName")
+		result.Limits = ptrResourceRequirements.Draw(t, "Limits")
+		result.Path = path.Draw(t, "Path")
+		result.PrimaryFramework = primaryFramework.Draw(t, "PrimaryFramework")
+		result.Requests = ptrResourceRequirements.Draw(t, "Requests")
+		result.WebServerId = ptrString.Draw(t, "WebServerId")
+		result.WebServerName = ptrString.Draw(t, "WebServerName")
+		return result
+	})
+
+	return apacheTomcatWebApplicationGenerator
+}
+
+// Test_ApacheTomcatWebApplication_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of ApacheTomcatWebApplication_STATUS can be assigned to storage and back losslessly
+func Test_ApacheTomcatWebApplication_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
+	t.Parallel()
+
+	if testing.Short() {
+		return
+	}
+
+	rapid.Check(t, func(t *rapid.T) {
+		subject := ApacheTomcatWebApplication_STATUSGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
+
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.ApacheTomcatWebApplication_STATUS
+		err := copied.AssignProperties_To_ApacheTomcatWebApplication_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
+
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual ApacheTomcatWebApplication_STATUS
+		err = actual.AssignProperties_From_ApacheTomcatWebApplication_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
+
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
+}
+
+func Test_ApacheTomcatWebApplication_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
+	t.Parallel()
+
+	if testing.Short() {
+		return
+	}
+
+	rapid.Check(t, RunJSONSerializationTestForApacheTomcatWebApplication_STATUS)
+}
+
+// RunJSONSerializationTestForApacheTomcatWebApplication_STATUS runs a test to see if a specific instance of ApacheTomcatWebApplication_STATUS round trips to JSON and back losslessly
+func RunJSONSerializationTestForApacheTomcatWebApplication_STATUS(t *rapid.T) {
+	subject := ApacheTomcatWebApplication_STATUSGenerator().Draw(t, "subject")
+	// Serialize to JSON
+	bin, err := json.Marshal(subject)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	// Deserialize back into memory
+	var actual ApacheTomcatWebApplication_STATUS
+	err = json.Unmarshal(bin, &actual)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	// Check for outcome
+	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+	if !match {
+		actualFmt := pretty.Sprint(actual)
+		subjectFmt := pretty.Sprint(subject)
+		result := diff.Diff(subjectFmt, actualFmt)
+		t.Error(result)
+	}
+}
+
+// Generator of ApacheTomcatWebApplication_STATUS instances for property testing - lazily instantiated by
+// ApacheTomcatWebApplication_STATUSGenerator()
+var apacheTomcatWebApplication_STATUSGenerator *rapid.Generator[ApacheTomcatWebApplication_STATUS]
+
+// ApacheTomcatWebApplication_STATUSGenerator returns a generator of ApacheTomcatWebApplication_STATUS instances for property testing.
+func ApacheTomcatWebApplication_STATUSGenerator() *rapid.Generator[ApacheTomcatWebApplication_STATUS] {
+	if apacheTomcatWebApplication_STATUSGenerator != nil {
+		return apacheTomcatWebApplication_STATUSGenerator
+	}
+
+	ptrString := rapid.Ptr(rapid.String(), true)
+	ptrResourceRequirementsSTATUS := rapid.Ptr(ResourceRequirements_STATUSGenerator(), true)
+	bindings := rapid.SliceOf(Binding_STATUSGenerator())
+	configurations := rapid.SliceOf(WebApplicationConfiguration_STATUSGenerator())
+	directories := rapid.SliceOf(WebApplicationDirectory_STATUSGenerator())
+	discoveredFrameworks := rapid.SliceOf(WebApplicationFramework_STATUSGenerator())
+	path := rapid.Ptr(DirectoryPath_STATUSGenerator(), true)
+	primaryFramework := rapid.Ptr(WebApplicationFramework_STATUSGenerator(), true)
+
+	apacheTomcatWebApplication_STATUSGenerator = rapid.Custom(func(t *rapid.T) ApacheTomcatWebApplication_STATUS {
+		var result ApacheTomcatWebApplication_STATUS
+		result.ApplicationId = ptrString.Draw(t, "ApplicationId")
+		result.ApplicationName = ptrString.Draw(t, "ApplicationName")
+		result.ApplicationScratchPath = ptrString.Draw(t, "ApplicationScratchPath")
+		result.Bindings = bindings.Draw(t, "Bindings")
+		result.Configurations = configurations.Draw(t, "Configurations")
+		result.Directories = directories.Draw(t, "Directories")
+		result.DiscoveredFrameworks = discoveredFrameworks.Draw(t, "DiscoveredFrameworks")
+		result.DisplayName = ptrString.Draw(t, "DisplayName")
+		result.Limits = ptrResourceRequirementsSTATUS.Draw(t, "Limits")
+		result.Path = path.Draw(t, "Path")
+		result.PrimaryFramework = primaryFramework.Draw(t, "PrimaryFramework")
+		result.Requests = ptrResourceRequirementsSTATUS.Draw(t, "Requests")
+		result.WebServerId = ptrString.Draw(t, "WebServerId")
+		result.WebServerName = ptrString.Draw(t, "WebServerName")
+		return result
+	})
+
+	return apacheTomcatWebApplication_STATUSGenerator
+}
+
+// Test_ApacheTomcatWorkloadInstanceModelCustomProperties_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of ApacheTomcatWorkloadInstanceModelCustomProperties can be assigned to storage and back losslessly
+func Test_ApacheTomcatWorkloadInstanceModelCustomProperties_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
+	t.Parallel()
+
+	if testing.Short() {
+		return
+	}
+
+	rapid.Check(t, func(t *rapid.T) {
+		subject := ApacheTomcatWorkloadInstanceModelCustomPropertiesGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
+
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.ApacheTomcatWorkloadInstanceModelCustomProperties
+		err := copied.AssignProperties_To_ApacheTomcatWorkloadInstanceModelCustomProperties(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
+
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual ApacheTomcatWorkloadInstanceModelCustomProperties
+		err = actual.AssignProperties_From_ApacheTomcatWorkloadInstanceModelCustomProperties(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
+
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
+}
+
+func Test_ApacheTomcatWorkloadInstanceModelCustomProperties_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
+	t.Parallel()
+
+	if testing.Short() {
+		return
+	}
+
+	rapid.Check(t, RunJSONSerializationTestForApacheTomcatWorkloadInstanceModelCustomProperties)
+}
+
+// RunJSONSerializationTestForApacheTomcatWorkloadInstanceModelCustomProperties runs a test to see if a specific instance of ApacheTomcatWorkloadInstanceModelCustomProperties round trips to JSON and back losslessly
+func RunJSONSerializationTestForApacheTomcatWorkloadInstanceModelCustomProperties(t *rapid.T) {
+	subject := ApacheTomcatWorkloadInstanceModelCustomPropertiesGenerator().Draw(t, "subject")
+	// Serialize to JSON
+	bin, err := json.Marshal(subject)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	// Deserialize back into memory
+	var actual ApacheTomcatWorkloadInstanceModelCustomProperties
+	err = json.Unmarshal(bin, &actual)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	// Check for outcome
+	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+	if !match {
+		actualFmt := pretty.Sprint(actual)
+		subjectFmt := pretty.Sprint(subject)
+		result := diff.Diff(subjectFmt, actualFmt)
+		t.Error(result)
+	}
+}
+
+// Generator of ApacheTomcatWorkloadInstanceModelCustomProperties instances for property testing - lazily instantiated
+// by ApacheTomcatWorkloadInstanceModelCustomPropertiesGenerator()
+var apacheTomcatWorkloadInstanceModelCustomPropertiesGenerator *rapid.Generator[ApacheTomcatWorkloadInstanceModelCustomProperties]
+
+// ApacheTomcatWorkloadInstanceModelCustomPropertiesGenerator returns a generator of ApacheTomcatWorkloadInstanceModelCustomProperties instances for property testing.
+func ApacheTomcatWorkloadInstanceModelCustomPropertiesGenerator() *rapid.Generator[ApacheTomcatWorkloadInstanceModelCustomProperties] {
+	if apacheTomcatWorkloadInstanceModelCustomPropertiesGenerator != nil {
+		return apacheTomcatWorkloadInstanceModelCustomPropertiesGenerator
+	}
+
+	apacheTomcatWebApplication := rapid.Ptr(ApacheTomcatWebApplicationGenerator(), true)
+	instanceType := rapid.Ptr(rapid.SampledFrom([]ApacheTomcatWorkloadInstanceModelCustomProperties_InstanceType{ApacheTomcatWorkloadInstanceModelCustomProperties_InstanceType_ApacheTomcatWorkload}), true)
+	webAppSiteName := rapid.Ptr(rapid.String(), true)
+
+	apacheTomcatWorkloadInstanceModelCustomPropertiesGenerator = rapid.Custom(func(t *rapid.T) ApacheTomcatWorkloadInstanceModelCustomProperties {
+		var result ApacheTomcatWorkloadInstanceModelCustomProperties
+		result.ApacheTomcatWebApplication = apacheTomcatWebApplication.Draw(t, "ApacheTomcatWebApplication")
+		result.InstanceType = instanceType.Draw(t, "InstanceType")
+		result.WebAppSiteName = webAppSiteName.Draw(t, "WebAppSiteName")
+		return result
+	})
+
+	return apacheTomcatWorkloadInstanceModelCustomPropertiesGenerator
+}
+
+// Test_ApacheTomcatWorkloadInstanceModelCustomProperties_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of ApacheTomcatWorkloadInstanceModelCustomProperties_STATUS can be assigned to storage and back losslessly
+func Test_ApacheTomcatWorkloadInstanceModelCustomProperties_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
+	t.Parallel()
+
+	if testing.Short() {
+		return
+	}
+
+	rapid.Check(t, func(t *rapid.T) {
+		subject := ApacheTomcatWorkloadInstanceModelCustomProperties_STATUSGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
+
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.ApacheTomcatWorkloadInstanceModelCustomProperties_STATUS
+		err := copied.AssignProperties_To_ApacheTomcatWorkloadInstanceModelCustomProperties_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
+
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual ApacheTomcatWorkloadInstanceModelCustomProperties_STATUS
+		err = actual.AssignProperties_From_ApacheTomcatWorkloadInstanceModelCustomProperties_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
+
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
+}
+
+func Test_ApacheTomcatWorkloadInstanceModelCustomProperties_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
+	t.Parallel()
+
+	if testing.Short() {
+		return
+	}
+
+	rapid.Check(t, RunJSONSerializationTestForApacheTomcatWorkloadInstanceModelCustomProperties_STATUS)
+}
+
+// RunJSONSerializationTestForApacheTomcatWorkloadInstanceModelCustomProperties_STATUS runs a test to see if a specific instance of ApacheTomcatWorkloadInstanceModelCustomProperties_STATUS round trips to JSON and back losslessly
+func RunJSONSerializationTestForApacheTomcatWorkloadInstanceModelCustomProperties_STATUS(t *rapid.T) {
+	subject := ApacheTomcatWorkloadInstanceModelCustomProperties_STATUSGenerator().Draw(t, "subject")
+	// Serialize to JSON
+	bin, err := json.Marshal(subject)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	// Deserialize back into memory
+	var actual ApacheTomcatWorkloadInstanceModelCustomProperties_STATUS
+	err = json.Unmarshal(bin, &actual)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	// Check for outcome
+	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+	if !match {
+		actualFmt := pretty.Sprint(actual)
+		subjectFmt := pretty.Sprint(subject)
+		result := diff.Diff(subjectFmt, actualFmt)
+		t.Error(result)
+	}
+}
+
+// Generator of ApacheTomcatWorkloadInstanceModelCustomProperties_STATUS instances for property testing - lazily
+// instantiated by ApacheTomcatWorkloadInstanceModelCustomProperties_STATUSGenerator()
+var apacheTomcatWorkloadInstanceModelCustomProperties_STATUSGenerator *rapid.Generator[ApacheTomcatWorkloadInstanceModelCustomProperties_STATUS]
+
+// ApacheTomcatWorkloadInstanceModelCustomProperties_STATUSGenerator returns a generator of ApacheTomcatWorkloadInstanceModelCustomProperties_STATUS instances for property testing.
+func ApacheTomcatWorkloadInstanceModelCustomProperties_STATUSGenerator() *rapid.Generator[ApacheTomcatWorkloadInstanceModelCustomProperties_STATUS] {
+	if apacheTomcatWorkloadInstanceModelCustomProperties_STATUSGenerator != nil {
+		return apacheTomcatWorkloadInstanceModelCustomProperties_STATUSGenerator
+	}
+
+	ptrString := rapid.Ptr(rapid.String(), true)
+	apacheTomcatWebApplication := rapid.Ptr(ApacheTomcatWebApplication_STATUSGenerator(), true)
+	instanceType := rapid.Ptr(rapid.SampledFrom([]ApacheTomcatWorkloadInstanceModelCustomProperties_InstanceType_STATUS{ApacheTomcatWorkloadInstanceModelCustomProperties_InstanceType_STATUS_ApacheTomcatWorkload}), true)
+
+	apacheTomcatWorkloadInstanceModelCustomProperties_STATUSGenerator = rapid.Custom(func(t *rapid.T) ApacheTomcatWorkloadInstanceModelCustomProperties_STATUS {
+		var result ApacheTomcatWorkloadInstanceModelCustomProperties_STATUS
+		result.ApacheTomcatWebApplication = apacheTomcatWebApplication.Draw(t, "ApacheTomcatWebApplication")
+		result.InstanceType = instanceType.Draw(t, "InstanceType")
+		result.WebAppArmId = ptrString.Draw(t, "WebAppArmId")
+		result.WebAppSiteName = ptrString.Draw(t, "WebAppSiteName")
+		return result
+	})
+
+	return apacheTomcatWorkloadInstanceModelCustomProperties_STATUSGenerator
+}
+
+// Test_DirectoryPath_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of DirectoryPath can be assigned to storage and back losslessly
+func Test_DirectoryPath_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
+	t.Parallel()
+
+	if testing.Short() {
+		return
+	}
+
+	rapid.Check(t, func(t *rapid.T) {
+		subject := DirectoryPathGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
+
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.DirectoryPath
+		err := copied.AssignProperties_To_DirectoryPath(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
+
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual DirectoryPath
+		err = actual.AssignProperties_From_DirectoryPath(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
+
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
+}
+
+func Test_DirectoryPath_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
+	t.Parallel()
+
+	if testing.Short() {
+		return
+	}
+
+	rapid.Check(t, RunJSONSerializationTestForDirectoryPath)
+}
+
+// RunJSONSerializationTestForDirectoryPath runs a test to see if a specific instance of DirectoryPath round trips to JSON and back losslessly
+func RunJSONSerializationTestForDirectoryPath(t *rapid.T) {
+	subject := DirectoryPathGenerator().Draw(t, "subject")
+	// Serialize to JSON
+	bin, err := json.Marshal(subject)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	// Deserialize back into memory
+	var actual DirectoryPath
+	err = json.Unmarshal(bin, &actual)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	// Check for outcome
+	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+	if !match {
+		actualFmt := pretty.Sprint(actual)
+		subjectFmt := pretty.Sprint(subject)
+		result := diff.Diff(subjectFmt, actualFmt)
+		t.Error(result)
+	}
+}
+
+// Generator of DirectoryPath instances for property testing - lazily instantiated by DirectoryPathGenerator()
+var directoryPathGenerator *rapid.Generator[DirectoryPath]
+
+// DirectoryPathGenerator returns a generator of DirectoryPath instances for property testing.
+func DirectoryPathGenerator() *rapid.Generator[DirectoryPath] {
+	if directoryPathGenerator != nil {
+		return directoryPathGenerator
+	}
+
+	ptrString := rapid.Ptr(rapid.String(), true)
+
+	directoryPathGenerator = rapid.Custom(func(t *rapid.T) DirectoryPath {
+		var result DirectoryPath
+		result.Physical = ptrString.Draw(t, "Physical")
+		result.Virtual = ptrString.Draw(t, "Virtual")
+		return result
+	})
+
+	return directoryPathGenerator
+}
+
+// Test_DirectoryPath_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of DirectoryPath_STATUS can be assigned to storage and back losslessly
+func Test_DirectoryPath_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
+	t.Parallel()
+
+	if testing.Short() {
+		return
+	}
+
+	rapid.Check(t, func(t *rapid.T) {
+		subject := DirectoryPath_STATUSGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
+
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.DirectoryPath_STATUS
+		err := copied.AssignProperties_To_DirectoryPath_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
+
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual DirectoryPath_STATUS
+		err = actual.AssignProperties_From_DirectoryPath_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
+
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
+}
+
+func Test_DirectoryPath_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
+	t.Parallel()
+
+	if testing.Short() {
+		return
+	}
+
+	rapid.Check(t, RunJSONSerializationTestForDirectoryPath_STATUS)
+}
+
+// RunJSONSerializationTestForDirectoryPath_STATUS runs a test to see if a specific instance of DirectoryPath_STATUS round trips to JSON and back losslessly
+func RunJSONSerializationTestForDirectoryPath_STATUS(t *rapid.T) {
+	subject := DirectoryPath_STATUSGenerator().Draw(t, "subject")
+	// Serialize to JSON
+	bin, err := json.Marshal(subject)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	// Deserialize back into memory
+	var actual DirectoryPath_STATUS
+	err = json.Unmarshal(bin, &actual)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	// Check for outcome
+	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+	if !match {
+		actualFmt := pretty.Sprint(actual)
+		subjectFmt := pretty.Sprint(subject)
+		result := diff.Diff(subjectFmt, actualFmt)
+		t.Error(result)
+	}
+}
+
+// Generator of DirectoryPath_STATUS instances for property testing - lazily instantiated by
+// DirectoryPath_STATUSGenerator()
+var directoryPath_STATUSGenerator *rapid.Generator[DirectoryPath_STATUS]
+
+// DirectoryPath_STATUSGenerator returns a generator of DirectoryPath_STATUS instances for property testing.
+func DirectoryPath_STATUSGenerator() *rapid.Generator[DirectoryPath_STATUS] {
+	if directoryPath_STATUSGenerator != nil {
+		return directoryPath_STATUSGenerator
+	}
+
+	ptrString := rapid.Ptr(rapid.String(), true)
+
+	directoryPath_STATUSGenerator = rapid.Custom(func(t *rapid.T) DirectoryPath_STATUS {
+		var result DirectoryPath_STATUS
+		result.Id = ptrString.Draw(t, "Id")
+		result.Physical = ptrString.Draw(t, "Physical")
+		result.Virtual = ptrString.Draw(t, "Virtual")
+		return result
+	})
+
+	return directoryPath_STATUSGenerator
+}
+
+// Test_IISApplicationDetails_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of IISApplicationDetails can be assigned to storage and back losslessly
+func Test_IISApplicationDetails_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
+	t.Parallel()
+
+	if testing.Short() {
+		return
+	}
+
+	rapid.Check(t, func(t *rapid.T) {
+		subject := IISApplicationDetailsGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
+
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.IISApplicationDetails
+		err := copied.AssignProperties_To_IISApplicationDetails(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
+
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual IISApplicationDetails
+		err = actual.AssignProperties_From_IISApplicationDetails(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
+
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
+}
+
+func Test_IISApplicationDetails_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
+	t.Parallel()
+
+	if testing.Short() {
+		return
+	}
+
+	rapid.Check(t, RunJSONSerializationTestForIISApplicationDetails)
+}
+
+// RunJSONSerializationTestForIISApplicationDetails runs a test to see if a specific instance of IISApplicationDetails round trips to JSON and back losslessly
+func RunJSONSerializationTestForIISApplicationDetails(t *rapid.T) {
+	subject := IISApplicationDetailsGenerator().Draw(t, "subject")
+	// Serialize to JSON
+	bin, err := json.Marshal(subject)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	// Deserialize back into memory
+	var actual IISApplicationDetails
+	err = json.Unmarshal(bin, &actual)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	// Check for outcome
+	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+	if !match {
+		actualFmt := pretty.Sprint(actual)
+		subjectFmt := pretty.Sprint(subject)
+		result := diff.Diff(subjectFmt, actualFmt)
+		t.Error(result)
+	}
+}
+
+// Generator of IISApplicationDetails instances for property testing - lazily instantiated by
+// IISApplicationDetailsGenerator()
+var iisApplicationDetailsGenerator *rapid.Generator[IISApplicationDetails]
+
+// IISApplicationDetailsGenerator returns a generator of IISApplicationDetails instances for property testing.
+func IISApplicationDetailsGenerator() *rapid.Generator[IISApplicationDetails] {
+	if iisApplicationDetailsGenerator != nil {
+		return iisApplicationDetailsGenerator
+	}
+
+	ptrString := rapid.Ptr(rapid.String(), true)
+	directories := rapid.SliceOf(DirectoryPathGenerator())
+	enable32BitApiOnWin64 := rapid.Ptr(rapid.Bool(), true)
+	path := rapid.Ptr(DirectoryPathGenerator(), true)
+
+	iisApplicationDetailsGenerator = rapid.Custom(func(t *rapid.T) IISApplicationDetails {
+		var result IISApplicationDetails
+		result.ApplicationPoolName = ptrString.Draw(t, "ApplicationPoolName")
+		result.Directories = directories.Draw(t, "Directories")
+		result.Enable32BitApiOnWin64 = enable32BitApiOnWin64.Draw(t, "Enable32BitApiOnWin64")
+		result.ManagedPipelineMode = ptrString.Draw(t, "ManagedPipelineMode")
+		result.Path = path.Draw(t, "Path")
+		result.RuntimeVersion = ptrString.Draw(t, "RuntimeVersion")
+		return result
+	})
+
+	return iisApplicationDetailsGenerator
+}
+
+// Test_IISApplicationDetails_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of IISApplicationDetails_STATUS can be assigned to storage and back losslessly
+func Test_IISApplicationDetails_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
+	t.Parallel()
+
+	if testing.Short() {
+		return
+	}
+
+	rapid.Check(t, func(t *rapid.T) {
+		subject := IISApplicationDetails_STATUSGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
+
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.IISApplicationDetails_STATUS
+		err := copied.AssignProperties_To_IISApplicationDetails_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
+
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual IISApplicationDetails_STATUS
+		err = actual.AssignProperties_From_IISApplicationDetails_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
+
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
+}
+
+func Test_IISApplicationDetails_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
+	t.Parallel()
+
+	if testing.Short() {
+		return
+	}
+
+	rapid.Check(t, RunJSONSerializationTestForIISApplicationDetails_STATUS)
+}
+
+// RunJSONSerializationTestForIISApplicationDetails_STATUS runs a test to see if a specific instance of IISApplicationDetails_STATUS round trips to JSON and back losslessly
+func RunJSONSerializationTestForIISApplicationDetails_STATUS(t *rapid.T) {
+	subject := IISApplicationDetails_STATUSGenerator().Draw(t, "subject")
+	// Serialize to JSON
+	bin, err := json.Marshal(subject)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	// Deserialize back into memory
+	var actual IISApplicationDetails_STATUS
+	err = json.Unmarshal(bin, &actual)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	// Check for outcome
+	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+	if !match {
+		actualFmt := pretty.Sprint(actual)
+		subjectFmt := pretty.Sprint(subject)
+		result := diff.Diff(subjectFmt, actualFmt)
+		t.Error(result)
+	}
+}
+
+// Generator of IISApplicationDetails_STATUS instances for property testing - lazily instantiated by
+// IISApplicationDetails_STATUSGenerator()
+var iisApplicationDetails_STATUSGenerator *rapid.Generator[IISApplicationDetails_STATUS]
+
+// IISApplicationDetails_STATUSGenerator returns a generator of IISApplicationDetails_STATUS instances for property testing.
+func IISApplicationDetails_STATUSGenerator() *rapid.Generator[IISApplicationDetails_STATUS] {
+	if iisApplicationDetails_STATUSGenerator != nil {
+		return iisApplicationDetails_STATUSGenerator
+	}
+
+	ptrString := rapid.Ptr(rapid.String(), true)
+	directories := rapid.SliceOf(DirectoryPath_STATUSGenerator())
+	enable32BitApiOnWin64 := rapid.Ptr(rapid.Bool(), true)
+	path := rapid.Ptr(DirectoryPath_STATUSGenerator(), true)
+
+	iisApplicationDetails_STATUSGenerator = rapid.Custom(func(t *rapid.T) IISApplicationDetails_STATUS {
+		var result IISApplicationDetails_STATUS
+		result.ApplicationPoolName = ptrString.Draw(t, "ApplicationPoolName")
+		result.Directories = directories.Draw(t, "Directories")
+		result.Enable32BitApiOnWin64 = enable32BitApiOnWin64.Draw(t, "Enable32BitApiOnWin64")
+		result.Id = ptrString.Draw(t, "Id")
+		result.ManagedPipelineMode = ptrString.Draw(t, "ManagedPipelineMode")
+		result.Path = path.Draw(t, "Path")
+		result.RuntimeVersion = ptrString.Draw(t, "RuntimeVersion")
+		return result
+	})
+
+	return iisApplicationDetails_STATUSGenerator
+}
+
+// Test_IISVirtualApplicationDetails_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of IISVirtualApplicationDetails can be assigned to storage and back losslessly
+func Test_IISVirtualApplicationDetails_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
+	t.Parallel()
+
+	if testing.Short() {
+		return
+	}
+
+	rapid.Check(t, func(t *rapid.T) {
+		subject := IISVirtualApplicationDetailsGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
+
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.IISVirtualApplicationDetails
+		err := copied.AssignProperties_To_IISVirtualApplicationDetails(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
+
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual IISVirtualApplicationDetails
+		err = actual.AssignProperties_From_IISVirtualApplicationDetails(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
+
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
+}
+
+func Test_IISVirtualApplicationDetails_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
+	t.Parallel()
+
+	if testing.Short() {
+		return
+	}
+
+	rapid.Check(t, RunJSONSerializationTestForIISVirtualApplicationDetails)
+}
+
+// RunJSONSerializationTestForIISVirtualApplicationDetails runs a test to see if a specific instance of IISVirtualApplicationDetails round trips to JSON and back losslessly
+func RunJSONSerializationTestForIISVirtualApplicationDetails(t *rapid.T) {
+	subject := IISVirtualApplicationDetailsGenerator().Draw(t, "subject")
+	// Serialize to JSON
+	bin, err := json.Marshal(subject)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	// Deserialize back into memory
+	var actual IISVirtualApplicationDetails
+	err = json.Unmarshal(bin, &actual)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	// Check for outcome
+	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+	if !match {
+		actualFmt := pretty.Sprint(actual)
+		subjectFmt := pretty.Sprint(subject)
+		result := diff.Diff(subjectFmt, actualFmt)
+		t.Error(result)
+	}
+}
+
+// Generator of IISVirtualApplicationDetails instances for property testing - lazily instantiated by
+// IISVirtualApplicationDetailsGenerator()
+var iisVirtualApplicationDetailsGenerator *rapid.Generator[IISVirtualApplicationDetails]
+
+// IISVirtualApplicationDetailsGenerator returns a generator of IISVirtualApplicationDetails instances for property testing.
+func IISVirtualApplicationDetailsGenerator() *rapid.Generator[IISVirtualApplicationDetails] {
+	if iisVirtualApplicationDetailsGenerator != nil {
+		return iisVirtualApplicationDetailsGenerator
+	}
+
+	directories := rapid.SliceOf(DirectoryPathGenerator())
+	path := rapid.Ptr(DirectoryPathGenerator(), true)
+
+	iisVirtualApplicationDetailsGenerator = rapid.Custom(func(t *rapid.T) IISVirtualApplicationDetails {
+		var result IISVirtualApplicationDetails
+		result.Directories = directories.Draw(t, "Directories")
+		result.Path = path.Draw(t, "Path")
+		return result
+	})
+
+	return iisVirtualApplicationDetailsGenerator
+}
+
+// Test_IISVirtualApplicationDetails_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of IISVirtualApplicationDetails_STATUS can be assigned to storage and back losslessly
+func Test_IISVirtualApplicationDetails_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
+	t.Parallel()
+
+	if testing.Short() {
+		return
+	}
+
+	rapid.Check(t, func(t *rapid.T) {
+		subject := IISVirtualApplicationDetails_STATUSGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
+
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.IISVirtualApplicationDetails_STATUS
+		err := copied.AssignProperties_To_IISVirtualApplicationDetails_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
+
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual IISVirtualApplicationDetails_STATUS
+		err = actual.AssignProperties_From_IISVirtualApplicationDetails_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
+
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
+}
+
+func Test_IISVirtualApplicationDetails_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
+	t.Parallel()
+
+	if testing.Short() {
+		return
+	}
+
+	rapid.Check(t, RunJSONSerializationTestForIISVirtualApplicationDetails_STATUS)
+}
+
+// RunJSONSerializationTestForIISVirtualApplicationDetails_STATUS runs a test to see if a specific instance of IISVirtualApplicationDetails_STATUS round trips to JSON and back losslessly
+func RunJSONSerializationTestForIISVirtualApplicationDetails_STATUS(t *rapid.T) {
+	subject := IISVirtualApplicationDetails_STATUSGenerator().Draw(t, "subject")
+	// Serialize to JSON
+	bin, err := json.Marshal(subject)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	// Deserialize back into memory
+	var actual IISVirtualApplicationDetails_STATUS
+	err = json.Unmarshal(bin, &actual)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	// Check for outcome
+	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+	if !match {
+		actualFmt := pretty.Sprint(actual)
+		subjectFmt := pretty.Sprint(subject)
+		result := diff.Diff(subjectFmt, actualFmt)
+		t.Error(result)
+	}
+}
+
+// Generator of IISVirtualApplicationDetails_STATUS instances for property testing - lazily instantiated by
+// IISVirtualApplicationDetails_STATUSGenerator()
+var iisVirtualApplicationDetails_STATUSGenerator *rapid.Generator[IISVirtualApplicationDetails_STATUS]
+
+// IISVirtualApplicationDetails_STATUSGenerator returns a generator of IISVirtualApplicationDetails_STATUS instances for property testing.
+func IISVirtualApplicationDetails_STATUSGenerator() *rapid.Generator[IISVirtualApplicationDetails_STATUS] {
+	if iisVirtualApplicationDetails_STATUSGenerator != nil {
+		return iisVirtualApplicationDetails_STATUSGenerator
+	}
+
+	directories := rapid.SliceOf(DirectoryPath_STATUSGenerator())
+	id := rapid.Ptr(rapid.String(), true)
+	isVirtualDirectory := rapid.Ptr(rapid.Bool(), true)
+	path := rapid.Ptr(DirectoryPath_STATUSGenerator(), true)
+
+	iisVirtualApplicationDetails_STATUSGenerator = rapid.Custom(func(t *rapid.T) IISVirtualApplicationDetails_STATUS {
+		var result IISVirtualApplicationDetails_STATUS
+		result.Directories = directories.Draw(t, "Directories")
+		result.Id = id.Draw(t, "Id")
+		result.IsVirtualDirectory = isVirtualDirectory.Draw(t, "IsVirtualDirectory")
+		result.Path = path.Draw(t, "Path")
+		return result
+	})
+
+	return iisVirtualApplicationDetails_STATUSGenerator
+}
+
+// Test_IISWebApplication_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of IISWebApplication can be assigned to storage and back losslessly
+func Test_IISWebApplication_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
+	t.Parallel()
+
+	if testing.Short() {
+		return
+	}
+
+	rapid.Check(t, func(t *rapid.T) {
+		subject := IISWebApplicationGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
+
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.IISWebApplication
+		err := copied.AssignProperties_To_IISWebApplication(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
+
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual IISWebApplication
+		err = actual.AssignProperties_From_IISWebApplication(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
+
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
+}
+
+func Test_IISWebApplication_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
+	t.Parallel()
+
+	if testing.Short() {
+		return
+	}
+
+	rapid.Check(t, RunJSONSerializationTestForIISWebApplication)
+}
+
+// RunJSONSerializationTestForIISWebApplication runs a test to see if a specific instance of IISWebApplication round trips to JSON and back losslessly
+func RunJSONSerializationTestForIISWebApplication(t *rapid.T) {
+	subject := IISWebApplicationGenerator().Draw(t, "subject")
+	// Serialize to JSON
+	bin, err := json.Marshal(subject)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	// Deserialize back into memory
+	var actual IISWebApplication
+	err = json.Unmarshal(bin, &actual)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	// Check for outcome
+	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+	if !match {
+		actualFmt := pretty.Sprint(actual)
+		subjectFmt := pretty.Sprint(subject)
+		result := diff.Diff(subjectFmt, actualFmt)
+		t.Error(result)
+	}
+}
+
+// Generator of IISWebApplication instances for property testing - lazily instantiated by IISWebApplicationGenerator()
+var iisWebApplicationGenerator *rapid.Generator[IISWebApplication]
+
+// IISWebApplicationGenerator returns a generator of IISWebApplication instances for property testing.
+func IISWebApplicationGenerator() *rapid.Generator[IISWebApplication] {
+	if iisWebApplicationGenerator != nil {
+		return iisWebApplicationGenerator
+	}
+
+	ptrString := rapid.Ptr(rapid.String(), true)
+	ptrResourceRequirements := rapid.Ptr(ResourceRequirementsGenerator(), true)
+	applications := rapid.SliceOf(IISApplicationDetailsGenerator())
+	bindings := rapid.SliceOf(BindingGenerator())
+	configurations := rapid.SliceOf(WebApplicationConfigurationGenerator())
+	directories := rapid.SliceOf(WebApplicationDirectoryGenerator())
+	discoveredFrameworks := rapid.SliceOf(WebApplicationFrameworkGenerator())
+	iisWebServer := rapid.Ptr(IISWebServerGenerator(), true)
+	path := rapid.Ptr(DirectoryPathGenerator(), true)
+	primaryFramework := rapid.Ptr(WebApplicationFrameworkGenerator(), true)
+	virtualApplications := rapid.SliceOf(IISVirtualApplicationDetailsGenerator())
+
+	iisWebApplicationGenerator = rapid.Custom(func(t *rapid.T) IISWebApplication {
+		var result IISWebApplication
+		result.ApplicationId = ptrString.Draw(t, "ApplicationId")
+		result.ApplicationName = ptrString.Draw(t, "ApplicationName")
+		result.ApplicationScratchPath = ptrString.Draw(t, "ApplicationScratchPath")
+		result.Applications = applications.Draw(t, "Applications")
+		result.Bindings = bindings.Draw(t, "Bindings")
+		result.Configurations = configurations.Draw(t, "Configurations")
+		result.Directories = directories.Draw(t, "Directories")
+		result.DiscoveredFrameworks = discoveredFrameworks.Draw(t, "DiscoveredFrameworks")
+		result.DisplayName = ptrString.Draw(t, "DisplayName")
+		result.IisWebServer = iisWebServer.Draw(t, "IisWebServer")
+		result.Limits = ptrResourceRequirements.Draw(t, "Limits")
+		result.Path = path.Draw(t, "Path")
+		result.PrimaryFramework = primaryFramework.Draw(t, "PrimaryFramework")
+		result.Requests = ptrResourceRequirements.Draw(t, "Requests")
+		result.VirtualApplications = virtualApplications.Draw(t, "VirtualApplications")
+		result.WebServerId = ptrString.Draw(t, "WebServerId")
+		result.WebServerName = ptrString.Draw(t, "WebServerName")
+		return result
+	})
+
+	return iisWebApplicationGenerator
+}
+
+// Test_IISWebApplication_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of IISWebApplication_STATUS can be assigned to storage and back losslessly
+func Test_IISWebApplication_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
+	t.Parallel()
+
+	if testing.Short() {
+		return
+	}
+
+	rapid.Check(t, func(t *rapid.T) {
+		subject := IISWebApplication_STATUSGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
+
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.IISWebApplication_STATUS
+		err := copied.AssignProperties_To_IISWebApplication_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
+
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual IISWebApplication_STATUS
+		err = actual.AssignProperties_From_IISWebApplication_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
+
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
+}
+
+func Test_IISWebApplication_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
+	t.Parallel()
+
+	if testing.Short() {
+		return
+	}
+
+	rapid.Check(t, RunJSONSerializationTestForIISWebApplication_STATUS)
+}
+
+// RunJSONSerializationTestForIISWebApplication_STATUS runs a test to see if a specific instance of IISWebApplication_STATUS round trips to JSON and back losslessly
+func RunJSONSerializationTestForIISWebApplication_STATUS(t *rapid.T) {
+	subject := IISWebApplication_STATUSGenerator().Draw(t, "subject")
+	// Serialize to JSON
+	bin, err := json.Marshal(subject)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	// Deserialize back into memory
+	var actual IISWebApplication_STATUS
+	err = json.Unmarshal(bin, &actual)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	// Check for outcome
+	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+	if !match {
+		actualFmt := pretty.Sprint(actual)
+		subjectFmt := pretty.Sprint(subject)
+		result := diff.Diff(subjectFmt, actualFmt)
+		t.Error(result)
+	}
+}
+
+// Generator of IISWebApplication_STATUS instances for property testing - lazily instantiated by
+// IISWebApplication_STATUSGenerator()
+var iisWebApplication_STATUSGenerator *rapid.Generator[IISWebApplication_STATUS]
+
+// IISWebApplication_STATUSGenerator returns a generator of IISWebApplication_STATUS instances for property testing.
+func IISWebApplication_STATUSGenerator() *rapid.Generator[IISWebApplication_STATUS] {
+	if iisWebApplication_STATUSGenerator != nil {
+		return iisWebApplication_STATUSGenerator
+	}
+
+	ptrString := rapid.Ptr(rapid.String(), true)
+	ptrResourceRequirementsSTATUS := rapid.Ptr(ResourceRequirements_STATUSGenerator(), true)
+	applications := rapid.SliceOf(IISApplicationDetails_STATUSGenerator())
+	bindings := rapid.SliceOf(Binding_STATUSGenerator())
+	configurations := rapid.SliceOf(WebApplicationConfiguration_STATUSGenerator())
+	directories := rapid.SliceOf(WebApplicationDirectory_STATUSGenerator())
+	discoveredFrameworks := rapid.SliceOf(WebApplicationFramework_STATUSGenerator())
+	iisWebServer := rapid.Ptr(IISWebServer_STATUSGenerator(), true)
+	path := rapid.Ptr(DirectoryPath_STATUSGenerator(), true)
+	primaryFramework := rapid.Ptr(WebApplicationFramework_STATUSGenerator(), true)
+	virtualApplications := rapid.SliceOf(IISVirtualApplicationDetails_STATUSGenerator())
+
+	iisWebApplication_STATUSGenerator = rapid.Custom(func(t *rapid.T) IISWebApplication_STATUS {
+		var result IISWebApplication_STATUS
+		result.ApplicationId = ptrString.Draw(t, "ApplicationId")
+		result.ApplicationName = ptrString.Draw(t, "ApplicationName")
+		result.ApplicationScratchPath = ptrString.Draw(t, "ApplicationScratchPath")
+		result.Applications = applications.Draw(t, "Applications")
+		result.Bindings = bindings.Draw(t, "Bindings")
+		result.Configurations = configurations.Draw(t, "Configurations")
+		result.Directories = directories.Draw(t, "Directories")
+		result.DiscoveredFrameworks = discoveredFrameworks.Draw(t, "DiscoveredFrameworks")
+		result.DisplayName = ptrString.Draw(t, "DisplayName")
+		result.IisWebServer = iisWebServer.Draw(t, "IisWebServer")
+		result.Limits = ptrResourceRequirementsSTATUS.Draw(t, "Limits")
+		result.Path = path.Draw(t, "Path")
+		result.PrimaryFramework = primaryFramework.Draw(t, "PrimaryFramework")
+		result.Requests = ptrResourceRequirementsSTATUS.Draw(t, "Requests")
+		result.VirtualApplications = virtualApplications.Draw(t, "VirtualApplications")
+		result.WebServerId = ptrString.Draw(t, "WebServerId")
+		result.WebServerName = ptrString.Draw(t, "WebServerName")
+		return result
+	})
+
+	return iisWebApplication_STATUSGenerator
+}
+
+// Test_IISWebServer_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of IISWebServer can be assigned to storage and back losslessly
+func Test_IISWebServer_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
+	t.Parallel()
+
+	if testing.Short() {
+		return
+	}
+
+	rapid.Check(t, func(t *rapid.T) {
+		subject := IISWebServerGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
+
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.IISWebServer
+		err := copied.AssignProperties_To_IISWebServer(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
+
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual IISWebServer
+		err = actual.AssignProperties_From_IISWebServer(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
+
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
+}
+
+func Test_IISWebServer_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
+	t.Parallel()
+
+	if testing.Short() {
+		return
+	}
+
+	rapid.Check(t, RunJSONSerializationTestForIISWebServer)
+}
+
+// RunJSONSerializationTestForIISWebServer runs a test to see if a specific instance of IISWebServer round trips to JSON and back losslessly
+func RunJSONSerializationTestForIISWebServer(t *rapid.T) {
+	subject := IISWebServerGenerator().Draw(t, "subject")
+	// Serialize to JSON
+	bin, err := json.Marshal(subject)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	// Deserialize back into memory
+	var actual IISWebServer
+	err = json.Unmarshal(bin, &actual)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	// Check for outcome
+	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+	if !match {
+		actualFmt := pretty.Sprint(actual)
+		subjectFmt := pretty.Sprint(subject)
+		result := diff.Diff(subjectFmt, actualFmt)
+		t.Error(result)
+	}
+}
+
+// Generator of IISWebServer instances for property testing - lazily instantiated by IISWebServerGenerator()
+var iisWebServerGenerator *rapid.Generator[IISWebServer]
+
+// IISWebServerGenerator returns a generator of IISWebServer instances for property testing.
+func IISWebServerGenerator() *rapid.Generator[IISWebServer] {
+	if iisWebServerGenerator != nil {
+		return iisWebServerGenerator
+	}
+
+	ptrString := rapid.Ptr(rapid.String(), true)
+	sliceOfString := rapid.SliceOf(rapid.String())
+	operatingSystemDetails := rapid.Ptr(OperatingSystemDetailsGenerator(), true)
+
+	iisWebServerGenerator = rapid.Custom(func(t *rapid.T) IISWebServer {
+		var result IISWebServer
+		result.DisplayName = ptrString.Draw(t, "DisplayName")
+		result.IpAddresses = sliceOfString.Draw(t, "IpAddresses")
+		result.Machines = sliceOfString.Draw(t, "Machines")
+		result.OperatingSystemDetails = operatingSystemDetails.Draw(t, "OperatingSystemDetails")
+		result.RootConfigurationLocation = ptrString.Draw(t, "RootConfigurationLocation")
+		result.RunAsAccountId = ptrString.Draw(t, "RunAsAccountId")
+		result.ServerFqdn = ptrString.Draw(t, "ServerFqdn")
+		result.ServerId = ptrString.Draw(t, "ServerId")
+		result.ServerName = ptrString.Draw(t, "ServerName")
+		result.Version = ptrString.Draw(t, "Version")
+		result.WebApplications = sliceOfString.Draw(t, "WebApplications")
+		return result
+	})
+
+	return iisWebServerGenerator
+}
+
+// Test_IISWebServer_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of IISWebServer_STATUS can be assigned to storage and back losslessly
+func Test_IISWebServer_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
+	t.Parallel()
+
+	if testing.Short() {
+		return
+	}
+
+	rapid.Check(t, func(t *rapid.T) {
+		subject := IISWebServer_STATUSGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
+
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.IISWebServer_STATUS
+		err := copied.AssignProperties_To_IISWebServer_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
+
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual IISWebServer_STATUS
+		err = actual.AssignProperties_From_IISWebServer_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
+
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
+}
+
+func Test_IISWebServer_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
+	t.Parallel()
+
+	if testing.Short() {
+		return
+	}
+
+	rapid.Check(t, RunJSONSerializationTestForIISWebServer_STATUS)
+}
+
+// RunJSONSerializationTestForIISWebServer_STATUS runs a test to see if a specific instance of IISWebServer_STATUS round trips to JSON and back losslessly
+func RunJSONSerializationTestForIISWebServer_STATUS(t *rapid.T) {
+	subject := IISWebServer_STATUSGenerator().Draw(t, "subject")
+	// Serialize to JSON
+	bin, err := json.Marshal(subject)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	// Deserialize back into memory
+	var actual IISWebServer_STATUS
+	err = json.Unmarshal(bin, &actual)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	// Check for outcome
+	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+	if !match {
+		actualFmt := pretty.Sprint(actual)
+		subjectFmt := pretty.Sprint(subject)
+		result := diff.Diff(subjectFmt, actualFmt)
+		t.Error(result)
+	}
+}
+
+// Generator of IISWebServer_STATUS instances for property testing - lazily instantiated by
+// IISWebServer_STATUSGenerator()
+var iisWebServer_STATUSGenerator *rapid.Generator[IISWebServer_STATUS]
+
+// IISWebServer_STATUSGenerator returns a generator of IISWebServer_STATUS instances for property testing.
+func IISWebServer_STATUSGenerator() *rapid.Generator[IISWebServer_STATUS] {
+	if iisWebServer_STATUSGenerator != nil {
+		return iisWebServer_STATUSGenerator
+	}
+
+	ptrString := rapid.Ptr(rapid.String(), true)
+	sliceOfString := rapid.SliceOf(rapid.String())
+	operatingSystemDetails := rapid.Ptr(OperatingSystemDetails_STATUSGenerator(), true)
+
+	iisWebServer_STATUSGenerator = rapid.Custom(func(t *rapid.T) IISWebServer_STATUS {
+		var result IISWebServer_STATUS
+		result.DisplayName = ptrString.Draw(t, "DisplayName")
+		result.IpAddresses = sliceOfString.Draw(t, "IpAddresses")
+		result.Machines = sliceOfString.Draw(t, "Machines")
+		result.OperatingSystemDetails = operatingSystemDetails.Draw(t, "OperatingSystemDetails")
+		result.RootConfigurationLocation = ptrString.Draw(t, "RootConfigurationLocation")
+		result.RunAsAccountId = ptrString.Draw(t, "RunAsAccountId")
+		result.ServerFqdn = ptrString.Draw(t, "ServerFqdn")
+		result.ServerId = ptrString.Draw(t, "ServerId")
+		result.ServerName = ptrString.Draw(t, "ServerName")
+		result.Version = ptrString.Draw(t, "Version")
+		result.WebApplications = sliceOfString.Draw(t, "WebApplications")
+		return result
+	})
+
+	return iisWebServer_STATUSGenerator
+}
+
+// Test_IISWorkloadInstanceModelCustomProperties_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of IISWorkloadInstanceModelCustomProperties can be assigned to storage and back losslessly
+func Test_IISWorkloadInstanceModelCustomProperties_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
+	t.Parallel()
+
+	if testing.Short() {
+		return
+	}
+
+	rapid.Check(t, func(t *rapid.T) {
+		subject := IISWorkloadInstanceModelCustomPropertiesGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
+
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.IISWorkloadInstanceModelCustomProperties
+		err := copied.AssignProperties_To_IISWorkloadInstanceModelCustomProperties(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
+
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual IISWorkloadInstanceModelCustomProperties
+		err = actual.AssignProperties_From_IISWorkloadInstanceModelCustomProperties(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
+
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
+}
+
+func Test_IISWorkloadInstanceModelCustomProperties_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
+	t.Parallel()
+
+	if testing.Short() {
+		return
+	}
+
+	rapid.Check(t, RunJSONSerializationTestForIISWorkloadInstanceModelCustomProperties)
+}
+
+// RunJSONSerializationTestForIISWorkloadInstanceModelCustomProperties runs a test to see if a specific instance of IISWorkloadInstanceModelCustomProperties round trips to JSON and back losslessly
+func RunJSONSerializationTestForIISWorkloadInstanceModelCustomProperties(t *rapid.T) {
+	subject := IISWorkloadInstanceModelCustomPropertiesGenerator().Draw(t, "subject")
+	// Serialize to JSON
+	bin, err := json.Marshal(subject)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	// Deserialize back into memory
+	var actual IISWorkloadInstanceModelCustomProperties
+	err = json.Unmarshal(bin, &actual)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	// Check for outcome
+	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+	if !match {
+		actualFmt := pretty.Sprint(actual)
+		subjectFmt := pretty.Sprint(subject)
+		result := diff.Diff(subjectFmt, actualFmt)
+		t.Error(result)
+	}
+}
+
+// Generator of IISWorkloadInstanceModelCustomProperties instances for property testing - lazily instantiated by
+// IISWorkloadInstanceModelCustomPropertiesGenerator()
+var iisWorkloadInstanceModelCustomPropertiesGenerator *rapid.Generator[IISWorkloadInstanceModelCustomProperties]
+
+// IISWorkloadInstanceModelCustomPropertiesGenerator returns a generator of IISWorkloadInstanceModelCustomProperties instances for property testing.
+func IISWorkloadInstanceModelCustomPropertiesGenerator() *rapid.Generator[IISWorkloadInstanceModelCustomProperties] {
+	if iisWorkloadInstanceModelCustomPropertiesGenerator != nil {
+		return iisWorkloadInstanceModelCustomPropertiesGenerator
+	}
+
+	ptrString := rapid.Ptr(rapid.String(), true)
+	iisWebApplication := rapid.Ptr(IISWebApplicationGenerator(), true)
+	instanceType := rapid.Ptr(rapid.SampledFrom([]IISWorkloadInstanceModelCustomProperties_InstanceType{IISWorkloadInstanceModelCustomProperties_InstanceType_IISWorkload}), true)
+
+	iisWorkloadInstanceModelCustomPropertiesGenerator = rapid.Custom(func(t *rapid.T) IISWorkloadInstanceModelCustomProperties {
+		var result IISWorkloadInstanceModelCustomProperties
+		result.ContainerName = ptrString.Draw(t, "ContainerName")
+		result.FileshareName = ptrString.Draw(t, "FileshareName")
+		result.IisWebApplication = iisWebApplication.Draw(t, "IisWebApplication")
+		result.InstanceType = instanceType.Draw(t, "InstanceType")
+		result.WebAppSiteName = ptrString.Draw(t, "WebAppSiteName")
+		return result
+	})
+
+	return iisWorkloadInstanceModelCustomPropertiesGenerator
+}
+
+// Test_IISWorkloadInstanceModelCustomProperties_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of IISWorkloadInstanceModelCustomProperties_STATUS can be assigned to storage and back losslessly
+func Test_IISWorkloadInstanceModelCustomProperties_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
+	t.Parallel()
+
+	if testing.Short() {
+		return
+	}
+
+	rapid.Check(t, func(t *rapid.T) {
+		subject := IISWorkloadInstanceModelCustomProperties_STATUSGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
+
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.IISWorkloadInstanceModelCustomProperties_STATUS
+		err := copied.AssignProperties_To_IISWorkloadInstanceModelCustomProperties_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
+
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual IISWorkloadInstanceModelCustomProperties_STATUS
+		err = actual.AssignProperties_From_IISWorkloadInstanceModelCustomProperties_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
+
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
+}
+
+func Test_IISWorkloadInstanceModelCustomProperties_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
+	t.Parallel()
+
+	if testing.Short() {
+		return
+	}
+
+	rapid.Check(t, RunJSONSerializationTestForIISWorkloadInstanceModelCustomProperties_STATUS)
+}
+
+// RunJSONSerializationTestForIISWorkloadInstanceModelCustomProperties_STATUS runs a test to see if a specific instance of IISWorkloadInstanceModelCustomProperties_STATUS round trips to JSON and back losslessly
+func RunJSONSerializationTestForIISWorkloadInstanceModelCustomProperties_STATUS(t *rapid.T) {
+	subject := IISWorkloadInstanceModelCustomProperties_STATUSGenerator().Draw(t, "subject")
+	// Serialize to JSON
+	bin, err := json.Marshal(subject)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	// Deserialize back into memory
+	var actual IISWorkloadInstanceModelCustomProperties_STATUS
+	err = json.Unmarshal(bin, &actual)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	// Check for outcome
+	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+	if !match {
+		actualFmt := pretty.Sprint(actual)
+		subjectFmt := pretty.Sprint(subject)
+		result := diff.Diff(subjectFmt, actualFmt)
+		t.Error(result)
+	}
+}
+
+// Generator of IISWorkloadInstanceModelCustomProperties_STATUS instances for property testing - lazily instantiated by
+// IISWorkloadInstanceModelCustomProperties_STATUSGenerator()
+var iisWorkloadInstanceModelCustomProperties_STATUSGenerator *rapid.Generator[IISWorkloadInstanceModelCustomProperties_STATUS]
+
+// IISWorkloadInstanceModelCustomProperties_STATUSGenerator returns a generator of IISWorkloadInstanceModelCustomProperties_STATUS instances for property testing.
+func IISWorkloadInstanceModelCustomProperties_STATUSGenerator() *rapid.Generator[IISWorkloadInstanceModelCustomProperties_STATUS] {
+	if iisWorkloadInstanceModelCustomProperties_STATUSGenerator != nil {
+		return iisWorkloadInstanceModelCustomProperties_STATUSGenerator
+	}
+
+	ptrString := rapid.Ptr(rapid.String(), true)
+	iisWebApplication := rapid.Ptr(IISWebApplication_STATUSGenerator(), true)
+	instanceType := rapid.Ptr(rapid.SampledFrom([]IISWorkloadInstanceModelCustomProperties_InstanceType_STATUS{IISWorkloadInstanceModelCustomProperties_InstanceType_STATUS_IISWorkload}), true)
+
+	iisWorkloadInstanceModelCustomProperties_STATUSGenerator = rapid.Custom(func(t *rapid.T) IISWorkloadInstanceModelCustomProperties_STATUS {
+		var result IISWorkloadInstanceModelCustomProperties_STATUS
+		result.ContainerName = ptrString.Draw(t, "ContainerName")
+		result.FileshareName = ptrString.Draw(t, "FileshareName")
+		result.IisWebApplication = iisWebApplication.Draw(t, "IisWebApplication")
+		result.InstanceType = instanceType.Draw(t, "InstanceType")
+		result.WebAppArmId = ptrString.Draw(t, "WebAppArmId")
+		result.WebAppSiteName = ptrString.Draw(t, "WebAppSiteName")
+		return result
+	})
+
+	return iisWorkloadInstanceModelCustomProperties_STATUSGenerator
+}
+
 // Test_ModernizeProjectsWorkloadInstance_WhenConvertedToHub_RoundTripsWithoutLoss tests if a specific instance of ModernizeProjectsWorkloadInstance round trips to the hub storage version and back losslessly
 func Test_ModernizeProjectsWorkloadInstance_WhenConvertedToHub_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
@@ -446,6 +2129,397 @@ func ModernizeProjectsWorkloadInstance_SpecGenerator() *rapid.Generator[Moderniz
 	return modernizeProjectsWorkloadInstance_SpecGenerator
 }
 
+// Test_OperatingSystemDetails_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of OperatingSystemDetails can be assigned to storage and back losslessly
+func Test_OperatingSystemDetails_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
+	t.Parallel()
+
+	if testing.Short() {
+		return
+	}
+
+	rapid.Check(t, func(t *rapid.T) {
+		subject := OperatingSystemDetailsGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
+
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.OperatingSystemDetails
+		err := copied.AssignProperties_To_OperatingSystemDetails(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
+
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual OperatingSystemDetails
+		err = actual.AssignProperties_From_OperatingSystemDetails(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
+
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
+}
+
+func Test_OperatingSystemDetails_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
+	t.Parallel()
+
+	if testing.Short() {
+		return
+	}
+
+	rapid.Check(t, RunJSONSerializationTestForOperatingSystemDetails)
+}
+
+// RunJSONSerializationTestForOperatingSystemDetails runs a test to see if a specific instance of OperatingSystemDetails round trips to JSON and back losslessly
+func RunJSONSerializationTestForOperatingSystemDetails(t *rapid.T) {
+	subject := OperatingSystemDetailsGenerator().Draw(t, "subject")
+	// Serialize to JSON
+	bin, err := json.Marshal(subject)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	// Deserialize back into memory
+	var actual OperatingSystemDetails
+	err = json.Unmarshal(bin, &actual)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	// Check for outcome
+	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+	if !match {
+		actualFmt := pretty.Sprint(actual)
+		subjectFmt := pretty.Sprint(subject)
+		result := diff.Diff(subjectFmt, actualFmt)
+		t.Error(result)
+	}
+}
+
+// Generator of OperatingSystemDetails instances for property testing - lazily instantiated by
+// OperatingSystemDetailsGenerator()
+var operatingSystemDetailsGenerator *rapid.Generator[OperatingSystemDetails]
+
+// OperatingSystemDetailsGenerator returns a generator of OperatingSystemDetails instances for property testing.
+func OperatingSystemDetailsGenerator() *rapid.Generator[OperatingSystemDetails] {
+	if operatingSystemDetailsGenerator != nil {
+		return operatingSystemDetailsGenerator
+	}
+
+	ptrString := rapid.Ptr(rapid.String(), true)
+	os := rapid.Ptr(rapid.SampledFrom([]OperatingSystemDetails_Os{OperatingSystemDetails_Os_Linux, OperatingSystemDetails_Os_Windows}), true)
+
+	operatingSystemDetailsGenerator = rapid.Custom(func(t *rapid.T) OperatingSystemDetails {
+		var result OperatingSystemDetails
+		result.Os = os.Draw(t, "Os")
+		result.OsArchitecture = ptrString.Draw(t, "OsArchitecture")
+		result.OsName = ptrString.Draw(t, "OsName")
+		result.OsVersion = ptrString.Draw(t, "OsVersion")
+		return result
+	})
+
+	return operatingSystemDetailsGenerator
+}
+
+// Test_OperatingSystemDetails_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of OperatingSystemDetails_STATUS can be assigned to storage and back losslessly
+func Test_OperatingSystemDetails_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
+	t.Parallel()
+
+	if testing.Short() {
+		return
+	}
+
+	rapid.Check(t, func(t *rapid.T) {
+		subject := OperatingSystemDetails_STATUSGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
+
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.OperatingSystemDetails_STATUS
+		err := copied.AssignProperties_To_OperatingSystemDetails_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
+
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual OperatingSystemDetails_STATUS
+		err = actual.AssignProperties_From_OperatingSystemDetails_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
+
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
+}
+
+func Test_OperatingSystemDetails_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
+	t.Parallel()
+
+	if testing.Short() {
+		return
+	}
+
+	rapid.Check(t, RunJSONSerializationTestForOperatingSystemDetails_STATUS)
+}
+
+// RunJSONSerializationTestForOperatingSystemDetails_STATUS runs a test to see if a specific instance of OperatingSystemDetails_STATUS round trips to JSON and back losslessly
+func RunJSONSerializationTestForOperatingSystemDetails_STATUS(t *rapid.T) {
+	subject := OperatingSystemDetails_STATUSGenerator().Draw(t, "subject")
+	// Serialize to JSON
+	bin, err := json.Marshal(subject)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	// Deserialize back into memory
+	var actual OperatingSystemDetails_STATUS
+	err = json.Unmarshal(bin, &actual)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	// Check for outcome
+	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+	if !match {
+		actualFmt := pretty.Sprint(actual)
+		subjectFmt := pretty.Sprint(subject)
+		result := diff.Diff(subjectFmt, actualFmt)
+		t.Error(result)
+	}
+}
+
+// Generator of OperatingSystemDetails_STATUS instances for property testing - lazily instantiated by
+// OperatingSystemDetails_STATUSGenerator()
+var operatingSystemDetails_STATUSGenerator *rapid.Generator[OperatingSystemDetails_STATUS]
+
+// OperatingSystemDetails_STATUSGenerator returns a generator of OperatingSystemDetails_STATUS instances for property testing.
+func OperatingSystemDetails_STATUSGenerator() *rapid.Generator[OperatingSystemDetails_STATUS] {
+	if operatingSystemDetails_STATUSGenerator != nil {
+		return operatingSystemDetails_STATUSGenerator
+	}
+
+	ptrString := rapid.Ptr(rapid.String(), true)
+	os := rapid.Ptr(rapid.SampledFrom([]OperatingSystemDetails_Os_STATUS{OperatingSystemDetails_Os_STATUS_Linux, OperatingSystemDetails_Os_STATUS_Windows}), true)
+
+	operatingSystemDetails_STATUSGenerator = rapid.Custom(func(t *rapid.T) OperatingSystemDetails_STATUS {
+		var result OperatingSystemDetails_STATUS
+		result.Os = os.Draw(t, "Os")
+		result.OsArchitecture = ptrString.Draw(t, "OsArchitecture")
+		result.OsName = ptrString.Draw(t, "OsName")
+		result.OsVersion = ptrString.Draw(t, "OsVersion")
+		return result
+	})
+
+	return operatingSystemDetails_STATUSGenerator
+}
+
+// Test_WebApplicationFramework_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of WebApplicationFramework can be assigned to storage and back losslessly
+func Test_WebApplicationFramework_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
+	t.Parallel()
+
+	if testing.Short() {
+		return
+	}
+
+	rapid.Check(t, func(t *rapid.T) {
+		subject := WebApplicationFrameworkGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
+
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.WebApplicationFramework
+		err := copied.AssignProperties_To_WebApplicationFramework(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
+
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual WebApplicationFramework
+		err = actual.AssignProperties_From_WebApplicationFramework(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
+
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
+}
+
+func Test_WebApplicationFramework_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
+	t.Parallel()
+
+	if testing.Short() {
+		return
+	}
+
+	rapid.Check(t, RunJSONSerializationTestForWebApplicationFramework)
+}
+
+// RunJSONSerializationTestForWebApplicationFramework runs a test to see if a specific instance of WebApplicationFramework round trips to JSON and back losslessly
+func RunJSONSerializationTestForWebApplicationFramework(t *rapid.T) {
+	subject := WebApplicationFrameworkGenerator().Draw(t, "subject")
+	// Serialize to JSON
+	bin, err := json.Marshal(subject)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	// Deserialize back into memory
+	var actual WebApplicationFramework
+	err = json.Unmarshal(bin, &actual)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	// Check for outcome
+	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+	if !match {
+		actualFmt := pretty.Sprint(actual)
+		subjectFmt := pretty.Sprint(subject)
+		result := diff.Diff(subjectFmt, actualFmt)
+		t.Error(result)
+	}
+}
+
+// Generator of WebApplicationFramework instances for property testing - lazily instantiated by
+// WebApplicationFrameworkGenerator()
+var webApplicationFrameworkGenerator *rapid.Generator[WebApplicationFramework]
+
+// WebApplicationFrameworkGenerator returns a generator of WebApplicationFramework instances for property testing.
+func WebApplicationFrameworkGenerator() *rapid.Generator[WebApplicationFramework] {
+	if webApplicationFrameworkGenerator != nil {
+		return webApplicationFrameworkGenerator
+	}
+
+	ptrString := rapid.Ptr(rapid.String(), true)
+
+	webApplicationFrameworkGenerator = rapid.Custom(func(t *rapid.T) WebApplicationFramework {
+		var result WebApplicationFramework
+		result.Name = ptrString.Draw(t, "Name")
+		result.Version = ptrString.Draw(t, "Version")
+		return result
+	})
+
+	return webApplicationFrameworkGenerator
+}
+
+// Test_WebApplicationFramework_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of WebApplicationFramework_STATUS can be assigned to storage and back losslessly
+func Test_WebApplicationFramework_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
+	t.Parallel()
+
+	if testing.Short() {
+		return
+	}
+
+	rapid.Check(t, func(t *rapid.T) {
+		subject := WebApplicationFramework_STATUSGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
+
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.WebApplicationFramework_STATUS
+		err := copied.AssignProperties_To_WebApplicationFramework_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
+
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual WebApplicationFramework_STATUS
+		err = actual.AssignProperties_From_WebApplicationFramework_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
+
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
+}
+
+func Test_WebApplicationFramework_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
+	t.Parallel()
+
+	if testing.Short() {
+		return
+	}
+
+	rapid.Check(t, RunJSONSerializationTestForWebApplicationFramework_STATUS)
+}
+
+// RunJSONSerializationTestForWebApplicationFramework_STATUS runs a test to see if a specific instance of WebApplicationFramework_STATUS round trips to JSON and back losslessly
+func RunJSONSerializationTestForWebApplicationFramework_STATUS(t *rapid.T) {
+	subject := WebApplicationFramework_STATUSGenerator().Draw(t, "subject")
+	// Serialize to JSON
+	bin, err := json.Marshal(subject)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	// Deserialize back into memory
+	var actual WebApplicationFramework_STATUS
+	err = json.Unmarshal(bin, &actual)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	// Check for outcome
+	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+	if !match {
+		actualFmt := pretty.Sprint(actual)
+		subjectFmt := pretty.Sprint(subject)
+		result := diff.Diff(subjectFmt, actualFmt)
+		t.Error(result)
+	}
+}
+
+// Generator of WebApplicationFramework_STATUS instances for property testing - lazily instantiated by
+// WebApplicationFramework_STATUSGenerator()
+var webApplicationFramework_STATUSGenerator *rapid.Generator[WebApplicationFramework_STATUS]
+
+// WebApplicationFramework_STATUSGenerator returns a generator of WebApplicationFramework_STATUS instances for property testing.
+func WebApplicationFramework_STATUSGenerator() *rapid.Generator[WebApplicationFramework_STATUS] {
+	if webApplicationFramework_STATUSGenerator != nil {
+		return webApplicationFramework_STATUSGenerator
+	}
+
+	ptrString := rapid.Ptr(rapid.String(), true)
+
+	webApplicationFramework_STATUSGenerator = rapid.Custom(func(t *rapid.T) WebApplicationFramework_STATUS {
+		var result WebApplicationFramework_STATUS
+		result.Id = ptrString.Draw(t, "Id")
+		result.Name = ptrString.Draw(t, "Name")
+		result.Version = ptrString.Draw(t, "Version")
+		return result
+	})
+
+	return webApplicationFramework_STATUSGenerator
+}
+
 // Test_WorkloadInstanceModelCustomProperties_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of WorkloadInstanceModelCustomProperties can be assigned to storage and back losslessly
 func Test_WorkloadInstanceModelCustomProperties_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
@@ -530,15 +2604,25 @@ func WorkloadInstanceModelCustomPropertiesGenerator() *rapid.Generator[WorkloadI
 		return workloadInstanceModelCustomPropertiesGenerator
 	}
 
-	instanceType := rapid.Ptr(rapid.SampledFrom([]WorkloadInstanceModelCustomProperties_InstanceType{WorkloadInstanceModelCustomProperties_InstanceType_ApacheTomcatWorkload, WorkloadInstanceModelCustomProperties_InstanceType_IISWorkload}), true)
-	webAppSiteName := rapid.Ptr(rapid.String(), true)
-
-	workloadInstanceModelCustomPropertiesGenerator = rapid.Custom(func(t *rapid.T) WorkloadInstanceModelCustomProperties {
+	// handle OneOf by choosing only one field to instantiate
+	var gens []*rapid.Generator[WorkloadInstanceModelCustomProperties]
+	gens = append(gens, rapid.Custom(func(t *rapid.T) WorkloadInstanceModelCustomProperties {
 		var result WorkloadInstanceModelCustomProperties
-		result.InstanceType = instanceType.Draw(t, "InstanceType")
-		result.WebAppSiteName = webAppSiteName.Draw(t, "WebAppSiteName")
+		result.ApacheTomcat = rapid.Map(ApacheTomcatWorkloadInstanceModelCustomPropertiesGenerator(), func(it ApacheTomcatWorkloadInstanceModelCustomProperties) *ApacheTomcatWorkloadInstanceModelCustomProperties {
+			return &it
+		}). // generate one case for OneOf type
+			Draw(t, "ApacheTomcat")
 		return result
-	})
+	}))
+	gens = append(gens, rapid.Custom(func(t *rapid.T) WorkloadInstanceModelCustomProperties {
+		var result WorkloadInstanceModelCustomProperties
+		result.IIS = rapid.Map(IISWorkloadInstanceModelCustomPropertiesGenerator(), func(it IISWorkloadInstanceModelCustomProperties) *IISWorkloadInstanceModelCustomProperties {
+			return &it
+		}). // generate one case for OneOf type
+			Draw(t, "IIS")
+		return result
+	}))
+	workloadInstanceModelCustomPropertiesGenerator = rapid.OneOf(gens...)
 
 	return workloadInstanceModelCustomPropertiesGenerator
 }
@@ -627,16 +2711,25 @@ func WorkloadInstanceModelCustomProperties_STATUSGenerator() *rapid.Generator[Wo
 		return workloadInstanceModelCustomProperties_STATUSGenerator
 	}
 
-	ptrString := rapid.Ptr(rapid.String(), true)
-	instanceType := rapid.Ptr(rapid.SampledFrom([]WorkloadInstanceModelCustomProperties_InstanceType_STATUS{WorkloadInstanceModelCustomProperties_InstanceType_STATUS_ApacheTomcatWorkload, WorkloadInstanceModelCustomProperties_InstanceType_STATUS_IISWorkload}), true)
-
-	workloadInstanceModelCustomProperties_STATUSGenerator = rapid.Custom(func(t *rapid.T) WorkloadInstanceModelCustomProperties_STATUS {
+	// handle OneOf by choosing only one field to instantiate
+	var gens []*rapid.Generator[WorkloadInstanceModelCustomProperties_STATUS]
+	gens = append(gens, rapid.Custom(func(t *rapid.T) WorkloadInstanceModelCustomProperties_STATUS {
 		var result WorkloadInstanceModelCustomProperties_STATUS
-		result.InstanceType = instanceType.Draw(t, "InstanceType")
-		result.WebAppArmId = ptrString.Draw(t, "WebAppArmId")
-		result.WebAppSiteName = ptrString.Draw(t, "WebAppSiteName")
+		result.ApacheTomcat = rapid.Map(ApacheTomcatWorkloadInstanceModelCustomProperties_STATUSGenerator(), func(it ApacheTomcatWorkloadInstanceModelCustomProperties_STATUS) *ApacheTomcatWorkloadInstanceModelCustomProperties_STATUS {
+			return &it
+		}). // generate one case for OneOf type
+			Draw(t, "ApacheTomcat")
 		return result
-	})
+	}))
+	gens = append(gens, rapid.Custom(func(t *rapid.T) WorkloadInstanceModelCustomProperties_STATUS {
+		var result WorkloadInstanceModelCustomProperties_STATUS
+		result.IIS = rapid.Map(IISWorkloadInstanceModelCustomProperties_STATUSGenerator(), func(it IISWorkloadInstanceModelCustomProperties_STATUS) *IISWorkloadInstanceModelCustomProperties_STATUS {
+			return &it
+		}). // generate one case for OneOf type
+			Draw(t, "IIS")
+		return result
+	}))
+	workloadInstanceModelCustomProperties_STATUSGenerator = rapid.OneOf(gens...)
 
 	return workloadInstanceModelCustomProperties_STATUSGenerator
 }

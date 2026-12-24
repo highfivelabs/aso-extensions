@@ -70,7 +70,11 @@ ModernizeProjectsMigrateAgent_STATUS: Object (6 properties)
 │   │   └── TenantId: *string
 │   ├── CorrelationId: *string
 │   ├── CustomProperties: *Object (1 property)
-│   │   └── InstanceType: *string
+│   │   └── VMwareMigrateAgentModelCustomProperties: *Object (3 properties)
+│   │       ├── FabricFriendlyName: *string
+│   │       ├── InstanceType: Enum (1 value)
+│   │       │   └── "VMwareMigrateAgentModelCustomProperties"
+│   │       └── VmwareSiteId: *string
 │   ├── HealthErrors: Object (15 properties)[]
 │   │   ├── AffectedResourceCorrelationIds: string[]
 │   │   ├── AffectedResourceType: *string
@@ -132,7 +136,11 @@ ModernizeProjectsMigrateAgent_Spec: Object (3 properties)
 │   │   ├── ObjectId: *string
 │   │   └── TenantId: *string
 │   ├── CustomProperties: *Object (1 property)
-│   │   └── InstanceType: *string
+│   │   └── VMwareMigrateAgentModelCustomProperties: *Object (3 properties)
+│   │       ├── FabricFriendlyName: *string
+│   │       ├── InstanceType: Enum (1 value)
+│   │       │   └── "VMwareMigrateAgentModelCustomProperties"
+│   │       └── VmwareSiteId: *string
 │   ├── MachineId: *string
 │   └── MachineName: *string
 └── Tags: map[string]string
@@ -159,10 +167,326 @@ ModernizeProjectsWorkloadDeployment_STATUS: Object (6 properties)
 │   │   ├── ScenarioName: *string
 │   │   ├── StartTime: *string
 │   │   └── State: *string
-│   ├── CustomProperties: *Object (1 property)
-│   │   └── InstanceType: *Enum (2 values)
-│   │       ├── "ApacheTomcatAKSWorkloadDeployment"
-│   │       └── "IISAKSWorkloadDeployment"
+│   ├── CustomProperties: *Object (2 properties)
+│   │   ├── ApacheTomcat: *Object (2 properties)
+│   │   │   ├── ApacheTomcatAksWorkloadDeploymentProperties: *Object (14 properties)
+│   │   │   │   ├── AutomationArtifactProperties: *Object (3 properties)
+│   │   │   │   │   ├── Artifacts: map[string]string
+│   │   │   │   │   ├── AzureFileShareProfile: *Object (5 properties)
+│   │   │   │   │   │   ├── AzureFileShareDirPath: *string
+│   │   │   │   │   │   ├── AzureFileShareName: *string
+│   │   │   │   │   │   ├── AzureFileShareResourceGroup: *string
+│   │   │   │   │   │   ├── AzureFileShareStorageAccount: *string
+│   │   │   │   │   │   └── AzureFileShareSubscriptionId: *string
+│   │   │   │   │   └── Status: *Enum (2 values)
+│   │   │   │   │       ├── "Generated"
+│   │   │   │   │       └── "NotGenerated"
+│   │   │   │   ├── Bindings: Object (7 properties)[]
+│   │   │   │   │   ├── Cert: *Object (3 properties)
+│   │   │   │   │   │   ├── CertNeeded: *bool
+│   │   │   │   │   │   ├── CertProvided: *bool
+│   │   │   │   │   │   └── SecretStore: *Enum (4 values)
+│   │   │   │   │   │       ├── "AppServiceAppSettings"
+│   │   │   │   │   │       ├── "KeyVaultSecret"
+│   │   │   │   │   │       ├── "KubeSecret"
+│   │   │   │   │   │       └── "None"
+│   │   │   │   │   ├── HostName: *string
+│   │   │   │   │   ├── Id: *string
+│   │   │   │   │   ├── IpAddress: *string
+│   │   │   │   │   ├── Port: *string
+│   │   │   │   │   ├── PortMapping: *Object (2 properties)
+│   │   │   │   │   │   ├── ExternalPort: *int
+│   │   │   │   │   │   └── InternalPort: *int
+│   │   │   │   │   └── Protocol: *string
+│   │   │   │   ├── BuildContainerImages: Object (7 properties)[]
+│   │   │   │   │   ├── Dockerfile: *string
+│   │   │   │   │   ├── Id: *string
+│   │   │   │   │   ├── ImageName: *string
+│   │   │   │   │   ├── ImageTag: *string
+│   │   │   │   │   ├── RegistryProperties: *Object (4 properties)
+│   │   │   │   │   │   ├── RegistryName: *string
+│   │   │   │   │   │   ├── ResourceGroup: *string
+│   │   │   │   │   │   ├── SubscriptionId: *string
+│   │   │   │   │   │   └── TenantId: *string
+│   │   │   │   │   ├── RunId: *string
+│   │   │   │   │   └── RunStatus: *string
+│   │   │   │   ├── ClusterProperties: *Object (4 properties)
+│   │   │   │   │   ├── AksClusterName: *string
+│   │   │   │   │   ├── ResourceGroup: *string
+│   │   │   │   │   ├── SubscriptionId: *string
+│   │   │   │   │   └── TenantId: *string
+│   │   │   │   ├── Configurations: Object (10 properties)[]
+│   │   │   │   │   ├── FilePath: *string
+│   │   │   │   │   ├── Id: *string
+│   │   │   │   │   ├── Identifier: *string
+│   │   │   │   │   ├── IsDeploymentTimeEditable: *bool
+│   │   │   │   │   ├── LocalFilePath: *string
+│   │   │   │   │   ├── Name: *string
+│   │   │   │   │   ├── SecretStoreDetails: *Object (2 properties)
+│   │   │   │   │   │   ├── SecretStore: *Enum (4 values)
+│   │   │   │   │   │   │   ├── "AppServiceAppSettings"
+│   │   │   │   │   │   │   ├── "KeyVaultSecret"
+│   │   │   │   │   │   │   ├── "KubeSecret"
+│   │   │   │   │   │   │   └── "None"
+│   │   │   │   │   │   └── SecretStoreProperties: *Object (2 properties)
+│   │   │   │   │   │       ├── InputType: *string
+│   │   │   │   │   │       └── SecretStoreId: *string
+│   │   │   │   │   ├── Section: *string
+│   │   │   │   │   ├── TargetFilePath: *string
+│   │   │   │   │   └── Type: *Enum (3 values)
+│   │   │   │   │       ├── "ApacheTomcatContextResource"
+│   │   │   │   │       ├── "IISAuthentication"
+│   │   │   │   │       └── "IISConnectionString"
+│   │   │   │   ├── ContainerImageProperties: *Object (7 properties)
+│   │   │   │   │   ├── Dockerfile: *string
+│   │   │   │   │   ├── Id: *string
+│   │   │   │   │   ├── ImageName: *string
+│   │   │   │   │   ├── ImageTag: *string
+│   │   │   │   │   ├── RegistryProperties: *Object (4 properties)
+│   │   │   │   │   │   ├── RegistryName: *string
+│   │   │   │   │   │   ├── ResourceGroup: *string
+│   │   │   │   │   │   ├── SubscriptionId: *string
+│   │   │   │   │   │   └── TenantId: *string
+│   │   │   │   │   ├── RunId: *string
+│   │   │   │   │   └── RunStatus: *string
+│   │   │   │   ├── DeploymentHistory: Object (9 properties)[]
+│   │   │   │   │   ├── Context: *string
+│   │   │   │   │   ├── DeployedResourceId: *string
+│   │   │   │   │   ├── DeploymentTimestamp: *string
+│   │   │   │   │   ├── DisplayName: *string
+│   │   │   │   │   ├── Id: *string
+│   │   │   │   │   ├── IsCleanUpDone: *bool
+│   │   │   │   │   ├── IsTestMigration: *bool
+│   │   │   │   │   ├── Status: *string
+│   │   │   │   │   └── Type: *string
+│   │   │   │   ├── DeploymentNamePrefix: *string
+│   │   │   │   ├── DeploymentSpec: *Object (3 properties)
+│   │   │   │   │   ├── KubernetesObjectsYaml: *string
+│   │   │   │   │   ├── LoadBalancerType: *Enum (2 values)
+│   │   │   │   │   │   ├── "Private"
+│   │   │   │   │   │   └── "Public"
+│   │   │   │   │   └── ReplicaCount: *string
+│   │   │   │   ├── Directories: Object (5 properties)[]
+│   │   │   │   │   ├── Id: *string
+│   │   │   │   │   ├── IsEditable: *bool
+│   │   │   │   │   ├── SourcePaths: string[]
+│   │   │   │   │   ├── SourceSize: *string
+│   │   │   │   │   └── StorageProfile: *Object (7 properties)
+│   │   │   │   │       ├── AzureFileShareProfile: *Object (5 properties)
+│   │   │   │   │       │   ├── AzureFileShareDirPath: *string
+│   │   │   │   │       │   ├── AzureFileShareName: *string
+│   │   │   │   │       │   ├── AzureFileShareResourceGroup: *string
+│   │   │   │   │       │   ├── AzureFileShareStorageAccount: *string
+│   │   │   │   │       │   └── AzureFileShareSubscriptionId: *string
+│   │   │   │   │       ├── HydrationStorageProviderType: *Enum (1 value)
+│   │   │   │   │       │   └── "AzureFileShare"
+│   │   │   │   │       ├── PersistentVolumeId: *string
+│   │   │   │   │       ├── StorageAccessType: *Enum (2 values)
+│   │   │   │   │       │   ├── "Exclusive"
+│   │   │   │   │       │   └── "Shared"
+│   │   │   │   │       ├── StorageProjectionType: *Enum (2 values)
+│   │   │   │   │       │   ├── "ContainerFileSystem"
+│   │   │   │   │       │   └── "PersistentVolume"
+│   │   │   │   │       ├── TargetName: *string
+│   │   │   │   │       └── TargetSize: *string
+│   │   │   │   ├── Limits: *Object (2 properties)
+│   │   │   │   │   ├── Cpu: *string
+│   │   │   │   │   └── Memory: *string
+│   │   │   │   ├── MonitoringProperties: *Object (6 properties)
+│   │   │   │   │   ├── AppInsightsName: *string
+│   │   │   │   │   ├── IsEnabled: *bool
+│   │   │   │   │   ├── Region: *string
+│   │   │   │   │   ├── ResourceGroup: *string
+│   │   │   │   │   ├── SecretStoreDetails: *Object (2 properties)
+│   │   │   │   │   │   ├── SecretStore: *Enum (4 values)
+│   │   │   │   │   │   │   ├── "AppServiceAppSettings"
+│   │   │   │   │   │   │   ├── "KeyVaultSecret"
+│   │   │   │   │   │   │   ├── "KubeSecret"
+│   │   │   │   │   │   │   └── "None"
+│   │   │   │   │   │   └── SecretStoreProperties: *Object (2 properties)
+│   │   │   │   │   │       ├── InputType: *string
+│   │   │   │   │   │       └── SecretStoreId: *string
+│   │   │   │   │   └── SubscriptionId: *string
+│   │   │   │   ├── Requests: *Object (2 properties)
+│   │   │   │   │   ├── Cpu: *string
+│   │   │   │   │   └── Memory: *string
+│   │   │   │   └── TargetPlatformIdentity: *string
+│   │   │   └── InstanceType: Enum (1 value)
+│   │   │       └── "ApacheTomcatAKSWorkloadDeployment"
+│   │   └── IIS: *Object (2 properties)
+│   │       ├── IisAksWorkloadDeploymentProperties: *Object (15 properties)
+│   │       │   ├── AuthenticationProperties: *Object (10 properties)
+│   │       │   │   ├── AdDomainControllerDns: *string
+│   │       │   │   ├── AdDomainFqdn: *string
+│   │       │   │   ├── AkvProperties: *Object (7 properties)
+│   │       │   │   │   ├── InputType: *string
+│   │       │   │   │   ├── KeyvaultName: *string
+│   │       │   │   │   ├── ManagedIdentityProperties: *Object (6 properties)
+│   │       │   │   │   │   ├── ClientId: *string
+│   │       │   │   │   │   ├── ManagedIdentityName: *string
+│   │       │   │   │   │   ├── PrincipalId: *string
+│   │       │   │   │   │   ├── ResourceGroup: *string
+│   │       │   │   │   │   ├── SubscriptionId: *string
+│   │       │   │   │   │   └── TenantId: *string
+│   │       │   │   │   ├── ResourceGroup: *string
+│   │       │   │   │   ├── SecretStoreId: *string
+│   │       │   │   │   ├── SubscriptionId: *string
+│   │       │   │   │   └── TenantId: *string
+│   │       │   │   ├── ConfigurationState: *Enum (5 values)
+│   │       │   │   │   ├── "Completed"
+│   │       │   │   │   ├── "Failed"
+│   │       │   │   │   ├── "InProgress"
+│   │       │   │   │   ├── "NotApplicable"
+│   │       │   │   │   └── "Pending"
+│   │       │   │   ├── DomainAdminUsername: *string
+│   │       │   │   ├── DomainControllerAddress: *string
+│   │       │   │   ├── GmsaAccountName: *string
+│   │       │   │   ├── GmsaCredSpecName: *string
+│   │       │   │   ├── GmsaSecretName: *string
+│   │       │   │   └── GmsaUsername: *string
+│   │       │   ├── AutomationArtifactProperties: *Object (3 properties)
+│   │       │   │   ├── Artifacts: map[string]string
+│   │       │   │   ├── AzureFileShareProfile: *Object (5 properties)
+│   │       │   │   │   ├── AzureFileShareDirPath: *string
+│   │       │   │   │   ├── AzureFileShareName: *string
+│   │       │   │   │   ├── AzureFileShareResourceGroup: *string
+│   │       │   │   │   ├── AzureFileShareStorageAccount: *string
+│   │       │   │   │   └── AzureFileShareSubscriptionId: *string
+│   │       │   │   └── Status: *Enum (2 values)
+│   │       │   │       ├── "Generated"
+│   │       │   │       └── "NotGenerated"
+│   │       │   ├── Bindings: Object (7 properties)[]
+│   │       │   │   ├── Cert: *Object (3 properties)
+│   │       │   │   │   ├── CertNeeded: *bool
+│   │       │   │   │   ├── CertProvided: *bool
+│   │       │   │   │   └── SecretStore: *Enum (4 values)
+│   │       │   │   │       ├── "AppServiceAppSettings"
+│   │       │   │   │       ├── "KeyVaultSecret"
+│   │       │   │   │       ├── "KubeSecret"
+│   │       │   │   │       └── "None"
+│   │       │   │   ├── HostName: *string
+│   │       │   │   ├── Id: *string
+│   │       │   │   ├── IpAddress: *string
+│   │       │   │   ├── Port: *string
+│   │       │   │   ├── PortMapping: *Object (2 properties)
+│   │       │   │   │   ├── ExternalPort: *int
+│   │       │   │   │   └── InternalPort: *int
+│   │       │   │   └── Protocol: *string
+│   │       │   ├── BuildContainerImages: Object (7 properties)[]
+│   │       │   │   ├── Dockerfile: *string
+│   │       │   │   ├── Id: *string
+│   │       │   │   ├── ImageName: *string
+│   │       │   │   ├── ImageTag: *string
+│   │       │   │   ├── RegistryProperties: *Object (4 properties)
+│   │       │   │   │   ├── RegistryName: *string
+│   │       │   │   │   ├── ResourceGroup: *string
+│   │       │   │   │   ├── SubscriptionId: *string
+│   │       │   │   │   └── TenantId: *string
+│   │       │   │   ├── RunId: *string
+│   │       │   │   └── RunStatus: *string
+│   │       │   ├── ClusterProperties: *Object (4 properties)
+│   │       │   │   ├── AksClusterName: *string
+│   │       │   │   ├── ResourceGroup: *string
+│   │       │   │   ├── SubscriptionId: *string
+│   │       │   │   └── TenantId: *string
+│   │       │   ├── Configurations: Object (10 properties)[]
+│   │       │   │   ├── FilePath: *string
+│   │       │   │   ├── Id: *string
+│   │       │   │   ├── Identifier: *string
+│   │       │   │   ├── IsDeploymentTimeEditable: *bool
+│   │       │   │   ├── LocalFilePath: *string
+│   │       │   │   ├── Name: *string
+│   │       │   │   ├── SecretStoreDetails: *Object (2 properties)
+│   │       │   │   │   ├── SecretStore: *Enum (4 values)
+│   │       │   │   │   │   ├── "AppServiceAppSettings"
+│   │       │   │   │   │   ├── "KeyVaultSecret"
+│   │       │   │   │   │   ├── "KubeSecret"
+│   │       │   │   │   │   └── "None"
+│   │       │   │   │   └── SecretStoreProperties: *Object (2 properties)
+│   │       │   │   │       ├── InputType: *string
+│   │       │   │   │       └── SecretStoreId: *string
+│   │       │   │   ├── Section: *string
+│   │       │   │   ├── TargetFilePath: *string
+│   │       │   │   └── Type: *Enum (3 values)
+│   │       │   │       ├── "ApacheTomcatContextResource"
+│   │       │   │       ├── "IISAuthentication"
+│   │       │   │       └── "IISConnectionString"
+│   │       │   ├── ContainerImageProperties: *Object (7 properties)
+│   │       │   │   ├── Dockerfile: *string
+│   │       │   │   ├── Id: *string
+│   │       │   │   ├── ImageName: *string
+│   │       │   │   ├── ImageTag: *string
+│   │       │   │   ├── RegistryProperties: *Object (4 properties)
+│   │       │   │   │   ├── RegistryName: *string
+│   │       │   │   │   ├── ResourceGroup: *string
+│   │       │   │   │   ├── SubscriptionId: *string
+│   │       │   │   │   └── TenantId: *string
+│   │       │   │   ├── RunId: *string
+│   │       │   │   └── RunStatus: *string
+│   │       │   ├── DeploymentHistory: Object (9 properties)[]
+│   │       │   │   ├── Context: *string
+│   │       │   │   ├── DeployedResourceId: *string
+│   │       │   │   ├── DeploymentTimestamp: *string
+│   │       │   │   ├── DisplayName: *string
+│   │       │   │   ├── Id: *string
+│   │       │   │   ├── IsCleanUpDone: *bool
+│   │       │   │   ├── IsTestMigration: *bool
+│   │       │   │   ├── Status: *string
+│   │       │   │   └── Type: *string
+│   │       │   ├── DeploymentNamePrefix: *string
+│   │       │   ├── DeploymentSpec: *Object (3 properties)
+│   │       │   │   ├── KubernetesObjectsYaml: *string
+│   │       │   │   ├── LoadBalancerType: *Enum (2 values)
+│   │       │   │   │   ├── "Private"
+│   │       │   │   │   └── "Public"
+│   │       │   │   └── ReplicaCount: *string
+│   │       │   ├── Directories: Object (5 properties)[]
+│   │       │   │   ├── Id: *string
+│   │       │   │   ├── IsEditable: *bool
+│   │       │   │   ├── SourcePaths: string[]
+│   │       │   │   ├── SourceSize: *string
+│   │       │   │   └── StorageProfile: *Object (7 properties)
+│   │       │   │       ├── AzureFileShareProfile: *Object (5 properties)
+│   │       │   │       │   ├── AzureFileShareDirPath: *string
+│   │       │   │       │   ├── AzureFileShareName: *string
+│   │       │   │       │   ├── AzureFileShareResourceGroup: *string
+│   │       │   │       │   ├── AzureFileShareStorageAccount: *string
+│   │       │   │       │   └── AzureFileShareSubscriptionId: *string
+│   │       │   │       ├── HydrationStorageProviderType: *Enum (1 value)
+│   │       │   │       │   └── "AzureFileShare"
+│   │       │   │       ├── PersistentVolumeId: *string
+│   │       │   │       ├── StorageAccessType: *Enum (2 values)
+│   │       │   │       │   ├── "Exclusive"
+│   │       │   │       │   └── "Shared"
+│   │       │   │       ├── StorageProjectionType: *Enum (2 values)
+│   │       │   │       │   ├── "ContainerFileSystem"
+│   │       │   │       │   └── "PersistentVolume"
+│   │       │   │       ├── TargetName: *string
+│   │       │   │       └── TargetSize: *string
+│   │       │   ├── Limits: *Object (2 properties)
+│   │       │   │   ├── Cpu: *string
+│   │       │   │   └── Memory: *string
+│   │       │   ├── MonitoringProperties: *Object (6 properties)
+│   │       │   │   ├── AppInsightsName: *string
+│   │       │   │   ├── IsEnabled: *bool
+│   │       │   │   ├── Region: *string
+│   │       │   │   ├── ResourceGroup: *string
+│   │       │   │   ├── SecretStoreDetails: *Object (2 properties)
+│   │       │   │   │   ├── SecretStore: *Enum (4 values)
+│   │       │   │   │   │   ├── "AppServiceAppSettings"
+│   │       │   │   │   │   ├── "KeyVaultSecret"
+│   │       │   │   │   │   ├── "KubeSecret"
+│   │       │   │   │   │   └── "None"
+│   │       │   │   │   └── SecretStoreProperties: *Object (2 properties)
+│   │       │   │   │       ├── InputType: *string
+│   │       │   │   │       └── SecretStoreId: *string
+│   │       │   │   └── SubscriptionId: *string
+│   │       │   ├── Requests: *Object (2 properties)
+│   │       │   │   ├── Cpu: *string
+│   │       │   │   └── Memory: *string
+│   │       │   └── TargetPlatformIdentity: *string
+│   │       └── InstanceType: Enum (1 value)
+│   │           └── "IISAKSWorkloadDeployment"
 │   ├── DisplayName: *string
 │   ├── HealthErrors: Object (15 properties)[]
 │   │   ├── AffectedResourceCorrelationIds: string[]
@@ -257,12 +581,236 @@ ModernizeProjectsWorkloadDeployment_STATUS: Object (6 properties)
 │       │   ├── ScenarioName: *string
 │       │   ├── StartTime: *string
 │       │   └── State: *string
-│       ├── CustomProperties: *Object (3 properties)
-│       │   ├── InstanceType: *Enum (2 values)
-│       │   │   ├── "ApacheTomcatWorkload"
-│       │   │   └── "IISWorkload"
-│       │   ├── WebAppArmId: *string
-│       │   └── WebAppSiteName: *string
+│       ├── CustomProperties: *Object (2 properties)
+│       │   ├── ApacheTomcat: *Object (4 properties)
+│       │   │   ├── ApacheTomcatWebApplication: *Object (14 properties)
+│       │   │   │   ├── ApplicationId: *string
+│       │   │   │   ├── ApplicationName: *string
+│       │   │   │   ├── ApplicationScratchPath: *string
+│       │   │   │   ├── Bindings: Object (7 properties)[]
+│       │   │   │   │   ├── Cert: *Object (3 properties)
+│       │   │   │   │   │   ├── CertNeeded: *bool
+│       │   │   │   │   │   ├── CertProvided: *bool
+│       │   │   │   │   │   └── SecretStore: *Enum (4 values)
+│       │   │   │   │   │       ├── "AppServiceAppSettings"
+│       │   │   │   │   │       ├── "KeyVaultSecret"
+│       │   │   │   │   │       ├── "KubeSecret"
+│       │   │   │   │   │       └── "None"
+│       │   │   │   │   ├── HostName: *string
+│       │   │   │   │   ├── Id: *string
+│       │   │   │   │   ├── IpAddress: *string
+│       │   │   │   │   ├── Port: *string
+│       │   │   │   │   ├── PortMapping: *Object (2 properties)
+│       │   │   │   │   │   ├── ExternalPort: *int
+│       │   │   │   │   │   └── InternalPort: *int
+│       │   │   │   │   └── Protocol: *string
+│       │   │   │   ├── Configurations: Object (10 properties)[]
+│       │   │   │   │   ├── FilePath: *string
+│       │   │   │   │   ├── Id: *string
+│       │   │   │   │   ├── Identifier: *string
+│       │   │   │   │   ├── IsDeploymentTimeEditable: *bool
+│       │   │   │   │   ├── LocalFilePath: *string
+│       │   │   │   │   ├── Name: *string
+│       │   │   │   │   ├── SecretStoreDetails: *Object (2 properties)
+│       │   │   │   │   │   ├── SecretStore: *Enum (4 values)
+│       │   │   │   │   │   │   ├── "AppServiceAppSettings"
+│       │   │   │   │   │   │   ├── "KeyVaultSecret"
+│       │   │   │   │   │   │   ├── "KubeSecret"
+│       │   │   │   │   │   │   └── "None"
+│       │   │   │   │   │   └── SecretStoreProperties: *Object (2 properties)
+│       │   │   │   │   │       ├── InputType: *string
+│       │   │   │   │   │       └── SecretStoreId: *string
+│       │   │   │   │   ├── Section: *string
+│       │   │   │   │   ├── TargetFilePath: *string
+│       │   │   │   │   └── Type: *Enum (3 values)
+│       │   │   │   │       ├── "ApacheTomcatContextResource"
+│       │   │   │   │       ├── "IISAuthentication"
+│       │   │   │   │       └── "IISConnectionString"
+│       │   │   │   ├── Directories: Object (5 properties)[]
+│       │   │   │   │   ├── Id: *string
+│       │   │   │   │   ├── IsEditable: *bool
+│       │   │   │   │   ├── SourcePaths: string[]
+│       │   │   │   │   ├── SourceSize: *string
+│       │   │   │   │   └── StorageProfile: *Object (7 properties)
+│       │   │   │   │       ├── AzureFileShareProfile: *Object (5 properties)
+│       │   │   │   │       │   ├── AzureFileShareDirPath: *string
+│       │   │   │   │       │   ├── AzureFileShareName: *string
+│       │   │   │   │       │   ├── AzureFileShareResourceGroup: *string
+│       │   │   │   │       │   ├── AzureFileShareStorageAccount: *string
+│       │   │   │   │       │   └── AzureFileShareSubscriptionId: *string
+│       │   │   │   │       ├── HydrationStorageProviderType: *Enum (1 value)
+│       │   │   │   │       │   └── "AzureFileShare"
+│       │   │   │   │       ├── PersistentVolumeId: *string
+│       │   │   │   │       ├── StorageAccessType: *Enum (2 values)
+│       │   │   │   │       │   ├── "Exclusive"
+│       │   │   │   │       │   └── "Shared"
+│       │   │   │   │       ├── StorageProjectionType: *Enum (2 values)
+│       │   │   │   │       │   ├── "ContainerFileSystem"
+│       │   │   │   │       │   └── "PersistentVolume"
+│       │   │   │   │       ├── TargetName: *string
+│       │   │   │   │       └── TargetSize: *string
+│       │   │   │   ├── DiscoveredFrameworks: Object (3 properties)[]
+│       │   │   │   │   ├── Id: *string
+│       │   │   │   │   ├── Name: *string
+│       │   │   │   │   └── Version: *string
+│       │   │   │   ├── DisplayName: *string
+│       │   │   │   ├── Limits: *Object (2 properties)
+│       │   │   │   │   ├── Cpu: *string
+│       │   │   │   │   └── Memory: *string
+│       │   │   │   ├── Path: *Object (3 properties)
+│       │   │   │   │   ├── Id: *string
+│       │   │   │   │   ├── Physical: *string
+│       │   │   │   │   └── Virtual: *string
+│       │   │   │   ├── PrimaryFramework: *Object (3 properties)
+│       │   │   │   │   ├── Id: *string
+│       │   │   │   │   ├── Name: *string
+│       │   │   │   │   └── Version: *string
+│       │   │   │   ├── Requests: *Object (2 properties)
+│       │   │   │   │   ├── Cpu: *string
+│       │   │   │   │   └── Memory: *string
+│       │   │   │   ├── WebServerId: *string
+│       │   │   │   └── WebServerName: *string
+│       │   │   ├── InstanceType: Enum (1 value)
+│       │   │   │   └── "ApacheTomcatWorkload"
+│       │   │   ├── WebAppArmId: *string
+│       │   │   └── WebAppSiteName: *string
+│       │   └── IIS: *Object (6 properties)
+│       │       ├── ContainerName: *string
+│       │       ├── FileshareName: *string
+│       │       ├── IisWebApplication: *Object (17 properties)
+│       │       │   ├── ApplicationId: *string
+│       │       │   ├── ApplicationName: *string
+│       │       │   ├── ApplicationScratchPath: *string
+│       │       │   ├── Applications: Object (7 properties)[]
+│       │       │   │   ├── ApplicationPoolName: *string
+│       │       │   │   ├── Directories: Object (3 properties)[]
+│       │       │   │   │   ├── Id: *string
+│       │       │   │   │   ├── Physical: *string
+│       │       │   │   │   └── Virtual: *string
+│       │       │   │   ├── Enable32BitApiOnWin64: *bool
+│       │       │   │   ├── Id: *string
+│       │       │   │   ├── ManagedPipelineMode: *string
+│       │       │   │   ├── Path: *Object (3 properties)
+│       │       │   │   │   ├── Id: *string
+│       │       │   │   │   ├── Physical: *string
+│       │       │   │   │   └── Virtual: *string
+│       │       │   │   └── RuntimeVersion: *string
+│       │       │   ├── Bindings: Object (7 properties)[]
+│       │       │   │   ├── Cert: *Object (3 properties)
+│       │       │   │   │   ├── CertNeeded: *bool
+│       │       │   │   │   ├── CertProvided: *bool
+│       │       │   │   │   └── SecretStore: *Enum (4 values)
+│       │       │   │   │       ├── "AppServiceAppSettings"
+│       │       │   │   │       ├── "KeyVaultSecret"
+│       │       │   │   │       ├── "KubeSecret"
+│       │       │   │   │       └── "None"
+│       │       │   │   ├── HostName: *string
+│       │       │   │   ├── Id: *string
+│       │       │   │   ├── IpAddress: *string
+│       │       │   │   ├── Port: *string
+│       │       │   │   ├── PortMapping: *Object (2 properties)
+│       │       │   │   │   ├── ExternalPort: *int
+│       │       │   │   │   └── InternalPort: *int
+│       │       │   │   └── Protocol: *string
+│       │       │   ├── Configurations: Object (10 properties)[]
+│       │       │   │   ├── FilePath: *string
+│       │       │   │   ├── Id: *string
+│       │       │   │   ├── Identifier: *string
+│       │       │   │   ├── IsDeploymentTimeEditable: *bool
+│       │       │   │   ├── LocalFilePath: *string
+│       │       │   │   ├── Name: *string
+│       │       │   │   ├── SecretStoreDetails: *Object (2 properties)
+│       │       │   │   │   ├── SecretStore: *Enum (4 values)
+│       │       │   │   │   │   ├── "AppServiceAppSettings"
+│       │       │   │   │   │   ├── "KeyVaultSecret"
+│       │       │   │   │   │   ├── "KubeSecret"
+│       │       │   │   │   │   └── "None"
+│       │       │   │   │   └── SecretStoreProperties: *Object (2 properties)
+│       │       │   │   │       ├── InputType: *string
+│       │       │   │   │       └── SecretStoreId: *string
+│       │       │   │   ├── Section: *string
+│       │       │   │   ├── TargetFilePath: *string
+│       │       │   │   └── Type: *Enum (3 values)
+│       │       │   │       ├── "ApacheTomcatContextResource"
+│       │       │   │       ├── "IISAuthentication"
+│       │       │   │       └── "IISConnectionString"
+│       │       │   ├── Directories: Object (5 properties)[]
+│       │       │   │   ├── Id: *string
+│       │       │   │   ├── IsEditable: *bool
+│       │       │   │   ├── SourcePaths: string[]
+│       │       │   │   ├── SourceSize: *string
+│       │       │   │   └── StorageProfile: *Object (7 properties)
+│       │       │   │       ├── AzureFileShareProfile: *Object (5 properties)
+│       │       │   │       │   ├── AzureFileShareDirPath: *string
+│       │       │   │       │   ├── AzureFileShareName: *string
+│       │       │   │       │   ├── AzureFileShareResourceGroup: *string
+│       │       │   │       │   ├── AzureFileShareStorageAccount: *string
+│       │       │   │       │   └── AzureFileShareSubscriptionId: *string
+│       │       │   │       ├── HydrationStorageProviderType: *Enum (1 value)
+│       │       │   │       │   └── "AzureFileShare"
+│       │       │   │       ├── PersistentVolumeId: *string
+│       │       │   │       ├── StorageAccessType: *Enum (2 values)
+│       │       │   │       │   ├── "Exclusive"
+│       │       │   │       │   └── "Shared"
+│       │       │   │       ├── StorageProjectionType: *Enum (2 values)
+│       │       │   │       │   ├── "ContainerFileSystem"
+│       │       │   │       │   └── "PersistentVolume"
+│       │       │   │       ├── TargetName: *string
+│       │       │   │       └── TargetSize: *string
+│       │       │   ├── DiscoveredFrameworks: Object (3 properties)[]
+│       │       │   │   ├── Id: *string
+│       │       │   │   ├── Name: *string
+│       │       │   │   └── Version: *string
+│       │       │   ├── DisplayName: *string
+│       │       │   ├── IisWebServer: *Object (11 properties)
+│       │       │   │   ├── DisplayName: *string
+│       │       │   │   ├── IpAddresses: string[]
+│       │       │   │   ├── Machines: string[]
+│       │       │   │   ├── OperatingSystemDetails: *Object (4 properties)
+│       │       │   │   │   ├── Os: *Enum (2 values)
+│       │       │   │   │   │   ├── "Linux"
+│       │       │   │   │   │   └── "Windows"
+│       │       │   │   │   ├── OsArchitecture: *string
+│       │       │   │   │   ├── OsName: *string
+│       │       │   │   │   └── OsVersion: *string
+│       │       │   │   ├── RootConfigurationLocation: *string
+│       │       │   │   ├── RunAsAccountId: *string
+│       │       │   │   ├── ServerFqdn: *string
+│       │       │   │   ├── ServerId: *string
+│       │       │   │   ├── ServerName: *string
+│       │       │   │   ├── Version: *string
+│       │       │   │   └── WebApplications: string[]
+│       │       │   ├── Limits: *Object (2 properties)
+│       │       │   │   ├── Cpu: *string
+│       │       │   │   └── Memory: *string
+│       │       │   ├── Path: *Object (3 properties)
+│       │       │   │   ├── Id: *string
+│       │       │   │   ├── Physical: *string
+│       │       │   │   └── Virtual: *string
+│       │       │   ├── PrimaryFramework: *Object (3 properties)
+│       │       │   │   ├── Id: *string
+│       │       │   │   ├── Name: *string
+│       │       │   │   └── Version: *string
+│       │       │   ├── Requests: *Object (2 properties)
+│       │       │   │   ├── Cpu: *string
+│       │       │   │   └── Memory: *string
+│       │       │   ├── VirtualApplications: Object (4 properties)[]
+│       │       │   │   ├── Directories: Object (3 properties)[]
+│       │       │   │   │   ├── Id: *string
+│       │       │   │   │   ├── Physical: *string
+│       │       │   │   │   └── Virtual: *string
+│       │       │   │   ├── Id: *string
+│       │       │   │   ├── IsVirtualDirectory: *bool
+│       │       │   │   └── Path: *Object (3 properties)
+│       │       │   │       ├── Id: *string
+│       │       │   │       ├── Physical: *string
+│       │       │   │       └── Virtual: *string
+│       │       │   ├── WebServerId: *string
+│       │       │   └── WebServerName: *string
+│       │       ├── InstanceType: Enum (1 value)
+│       │       │   └── "IISWorkload"
+│       │       ├── WebAppArmId: *string
+│       │       └── WebAppSiteName: *string
 │       ├── DisplayName: *string
 │       ├── HealthErrors: Object (15 properties)[]
 │       │   ├── AffectedResourceCorrelationIds: string[]
@@ -330,22 +878,508 @@ ModernizeProjectsWorkloadDeployment_STATUS: Object (6 properties)
 ModernizeProjectsWorkloadDeployment_Spec: Object (3 properties)
 ├── Name: string
 ├── Properties: *Object (4 properties)
-│   ├── CustomProperties: *Object (1 property)
-│   │   └── InstanceType: *Enum (2 values)
-│   │       ├── "ApacheTomcatAKSWorkloadDeployment"
-│   │       └── "IISAKSWorkloadDeployment"
+│   ├── CustomProperties: *Object (2 properties)
+│   │   ├── ApacheTomcat: *Object (2 properties)
+│   │   │   ├── ApacheTomcatAksWorkloadDeploymentProperties: *Object (13 properties)
+│   │   │   │   ├── AutomationArtifactProperties: *Object (3 properties)
+│   │   │   │   │   ├── Artifacts: map[string]string
+│   │   │   │   │   ├── AzureFileShareProfile: *Object (5 properties)
+│   │   │   │   │   │   ├── AzureFileShareDirPath: *string
+│   │   │   │   │   │   ├── AzureFileShareName: *string
+│   │   │   │   │   │   ├── AzureFileShareResourceGroup: *string
+│   │   │   │   │   │   ├── AzureFileShareStorageAccount: *string
+│   │   │   │   │   │   └── AzureFileShareSubscriptionId: *string
+│   │   │   │   │   └── Status: *Enum (2 values)
+│   │   │   │   │       ├── "Generated"
+│   │   │   │   │       └── "NotGenerated"
+│   │   │   │   ├── Bindings: Object (6 properties)[]
+│   │   │   │   │   ├── Cert: *Object (4 properties)
+│   │   │   │   │   │   ├── CertData: *string
+│   │   │   │   │   │   ├── CertNeeded: *bool
+│   │   │   │   │   │   ├── CertProvided: *bool
+│   │   │   │   │   │   └── SecretStore: *Enum (4 values)
+│   │   │   │   │   │       ├── "AppServiceAppSettings"
+│   │   │   │   │   │       ├── "KeyVaultSecret"
+│   │   │   │   │   │       ├── "KubeSecret"
+│   │   │   │   │   │       └── "None"
+│   │   │   │   │   ├── HostName: *string
+│   │   │   │   │   ├── IpAddress: *string
+│   │   │   │   │   ├── Port: *string
+│   │   │   │   │   ├── PortMapping: *Object (2 properties)
+│   │   │   │   │   │   ├── ExternalPort: *int
+│   │   │   │   │   │   └── InternalPort: *int
+│   │   │   │   │   └── Protocol: *string
+│   │   │   │   ├── BuildContainerImages: Object (6 properties)[]
+│   │   │   │   │   ├── Dockerfile: *string
+│   │   │   │   │   ├── ImageName: *string
+│   │   │   │   │   ├── ImageTag: *string
+│   │   │   │   │   ├── RegistryProperties: *Object (4 properties)
+│   │   │   │   │   │   ├── RegistryName: *string
+│   │   │   │   │   │   ├── ResourceGroup: *string
+│   │   │   │   │   │   ├── SubscriptionId: *string
+│   │   │   │   │   │   └── TenantId: *string
+│   │   │   │   │   ├── RunId: *string
+│   │   │   │   │   └── RunStatus: *string
+│   │   │   │   ├── ClusterProperties: *Object (4 properties)
+│   │   │   │   │   ├── AksClusterName: *string
+│   │   │   │   │   ├── ResourceGroup: *string
+│   │   │   │   │   ├── SubscriptionId: *string
+│   │   │   │   │   └── TenantId: *string
+│   │   │   │   ├── Configurations: Object (10 properties)[]
+│   │   │   │   │   ├── FilePath: *string
+│   │   │   │   │   ├── Identifier: *string
+│   │   │   │   │   ├── IsDeploymentTimeEditable: *bool
+│   │   │   │   │   ├── LocalFilePath: *string
+│   │   │   │   │   ├── Name: *string
+│   │   │   │   │   ├── SecretStoreDetails: *Object (2 properties)
+│   │   │   │   │   │   ├── SecretStore: *Enum (4 values)
+│   │   │   │   │   │   │   ├── "AppServiceAppSettings"
+│   │   │   │   │   │   │   ├── "KeyVaultSecret"
+│   │   │   │   │   │   │   ├── "KubeSecret"
+│   │   │   │   │   │   │   └── "None"
+│   │   │   │   │   │   └── SecretStoreProperties: *Object (1 property)
+│   │   │   │   │   │       └── SecretStoreId: *string
+│   │   │   │   │   ├── Section: *string
+│   │   │   │   │   ├── TargetFilePath: *string
+│   │   │   │   │   ├── Type: *Enum (3 values)
+│   │   │   │   │   │   ├── "ApacheTomcatContextResource"
+│   │   │   │   │   │   ├── "IISAuthentication"
+│   │   │   │   │   │   └── "IISConnectionString"
+│   │   │   │   │   └── Value: *string
+│   │   │   │   ├── ContainerImageProperties: *Object (6 properties)
+│   │   │   │   │   ├── Dockerfile: *string
+│   │   │   │   │   ├── ImageName: *string
+│   │   │   │   │   ├── ImageTag: *string
+│   │   │   │   │   ├── RegistryProperties: *Object (4 properties)
+│   │   │   │   │   │   ├── RegistryName: *string
+│   │   │   │   │   │   ├── ResourceGroup: *string
+│   │   │   │   │   │   ├── SubscriptionId: *string
+│   │   │   │   │   │   └── TenantId: *string
+│   │   │   │   │   ├── RunId: *string
+│   │   │   │   │   └── RunStatus: *string
+│   │   │   │   ├── DeploymentNamePrefix: *string
+│   │   │   │   ├── DeploymentSpec: *Object (3 properties)
+│   │   │   │   │   ├── KubernetesObjectsYaml: *string
+│   │   │   │   │   ├── LoadBalancerType: *Enum (2 values)
+│   │   │   │   │   │   ├── "Private"
+│   │   │   │   │   │   └── "Public"
+│   │   │   │   │   └── ReplicaCount: *string
+│   │   │   │   ├── Directories: Object (4 properties)[]
+│   │   │   │   │   ├── IsEditable: *bool
+│   │   │   │   │   ├── SourcePaths: string[]
+│   │   │   │   │   ├── SourceSize: *string
+│   │   │   │   │   └── StorageProfile: *Object (7 properties)
+│   │   │   │   │       ├── AzureFileShareProfile: *Object (5 properties)
+│   │   │   │   │       │   ├── AzureFileShareDirPath: *string
+│   │   │   │   │       │   ├── AzureFileShareName: *string
+│   │   │   │   │       │   ├── AzureFileShareResourceGroup: *string
+│   │   │   │   │       │   ├── AzureFileShareStorageAccount: *string
+│   │   │   │   │       │   └── AzureFileShareSubscriptionId: *string
+│   │   │   │   │       ├── HydrationStorageProviderType: *Enum (1 value)
+│   │   │   │   │       │   └── "AzureFileShare"
+│   │   │   │   │       ├── PersistentVolumeId: *string
+│   │   │   │   │       ├── StorageAccessType: *Enum (2 values)
+│   │   │   │   │       │   ├── "Exclusive"
+│   │   │   │   │       │   └── "Shared"
+│   │   │   │   │       ├── StorageProjectionType: *Enum (2 values)
+│   │   │   │   │       │   ├── "ContainerFileSystem"
+│   │   │   │   │       │   └── "PersistentVolume"
+│   │   │   │   │       ├── TargetName: *string
+│   │   │   │   │       └── TargetSize: *string
+│   │   │   │   ├── Limits: *Object (2 properties)
+│   │   │   │   │   ├── Cpu: *string
+│   │   │   │   │   └── Memory: *string
+│   │   │   │   ├── MonitoringProperties: *Object (6 properties)
+│   │   │   │   │   ├── AppInsightsName: *string
+│   │   │   │   │   ├── IsEnabled: *bool
+│   │   │   │   │   ├── Region: *string
+│   │   │   │   │   ├── ResourceGroup: *string
+│   │   │   │   │   ├── SecretStoreDetails: *Object (2 properties)
+│   │   │   │   │   │   ├── SecretStore: *Enum (4 values)
+│   │   │   │   │   │   │   ├── "AppServiceAppSettings"
+│   │   │   │   │   │   │   ├── "KeyVaultSecret"
+│   │   │   │   │   │   │   ├── "KubeSecret"
+│   │   │   │   │   │   │   └── "None"
+│   │   │   │   │   │   └── SecretStoreProperties: *Object (1 property)
+│   │   │   │   │   │       └── SecretStoreId: *string
+│   │   │   │   │   └── SubscriptionId: *string
+│   │   │   │   ├── Requests: *Object (2 properties)
+│   │   │   │   │   ├── Cpu: *string
+│   │   │   │   │   └── Memory: *string
+│   │   │   │   └── TargetPlatformIdentity: *string
+│   │   │   └── InstanceType: Enum (1 value)
+│   │   │       └── "ApacheTomcatAKSWorkloadDeployment"
+│   │   └── IIS: *Object (2 properties)
+│   │       ├── IisAksWorkloadDeploymentProperties: *Object (14 properties)
+│   │       │   ├── AuthenticationProperties: *Object (9 properties)
+│   │       │   │   ├── AdDomainControllerDns: *string
+│   │       │   │   ├── AdDomainFqdn: *string
+│   │       │   │   ├── AkvProperties: *Object (6 properties)
+│   │       │   │   │   ├── KeyvaultName: *string
+│   │       │   │   │   ├── ManagedIdentityProperties: *Object (6 properties)
+│   │       │   │   │   │   ├── ClientId: *string
+│   │       │   │   │   │   ├── ManagedIdentityName: *string
+│   │       │   │   │   │   ├── PrincipalId: *string
+│   │       │   │   │   │   ├── ResourceGroup: *string
+│   │       │   │   │   │   ├── SubscriptionId: *string
+│   │       │   │   │   │   └── TenantId: *string
+│   │       │   │   │   ├── ResourceGroup: *string
+│   │       │   │   │   ├── SecretStoreId: *string
+│   │       │   │   │   ├── SubscriptionId: *string
+│   │       │   │   │   └── TenantId: *string
+│   │       │   │   ├── DomainAdminPassword: *string
+│   │       │   │   ├── DomainAdminUsername: *string
+│   │       │   │   ├── DomainControllerAddress: *string
+│   │       │   │   ├── GmsaAccountName: *string
+│   │       │   │   ├── GmsaUserPassword: *string
+│   │       │   │   └── GmsaUsername: *string
+│   │       │   ├── AutomationArtifactProperties: *Object (3 properties)
+│   │       │   │   ├── Artifacts: map[string]string
+│   │       │   │   ├── AzureFileShareProfile: *Object (5 properties)
+│   │       │   │   │   ├── AzureFileShareDirPath: *string
+│   │       │   │   │   ├── AzureFileShareName: *string
+│   │       │   │   │   ├── AzureFileShareResourceGroup: *string
+│   │       │   │   │   ├── AzureFileShareStorageAccount: *string
+│   │       │   │   │   └── AzureFileShareSubscriptionId: *string
+│   │       │   │   └── Status: *Enum (2 values)
+│   │       │   │       ├── "Generated"
+│   │       │   │       └── "NotGenerated"
+│   │       │   ├── Bindings: Object (6 properties)[]
+│   │       │   │   ├── Cert: *Object (4 properties)
+│   │       │   │   │   ├── CertData: *string
+│   │       │   │   │   ├── CertNeeded: *bool
+│   │       │   │   │   ├── CertProvided: *bool
+│   │       │   │   │   └── SecretStore: *Enum (4 values)
+│   │       │   │   │       ├── "AppServiceAppSettings"
+│   │       │   │   │       ├── "KeyVaultSecret"
+│   │       │   │   │       ├── "KubeSecret"
+│   │       │   │   │       └── "None"
+│   │       │   │   ├── HostName: *string
+│   │       │   │   ├── IpAddress: *string
+│   │       │   │   ├── Port: *string
+│   │       │   │   ├── PortMapping: *Object (2 properties)
+│   │       │   │   │   ├── ExternalPort: *int
+│   │       │   │   │   └── InternalPort: *int
+│   │       │   │   └── Protocol: *string
+│   │       │   ├── BuildContainerImages: Object (6 properties)[]
+│   │       │   │   ├── Dockerfile: *string
+│   │       │   │   ├── ImageName: *string
+│   │       │   │   ├── ImageTag: *string
+│   │       │   │   ├── RegistryProperties: *Object (4 properties)
+│   │       │   │   │   ├── RegistryName: *string
+│   │       │   │   │   ├── ResourceGroup: *string
+│   │       │   │   │   ├── SubscriptionId: *string
+│   │       │   │   │   └── TenantId: *string
+│   │       │   │   ├── RunId: *string
+│   │       │   │   └── RunStatus: *string
+│   │       │   ├── ClusterProperties: *Object (4 properties)
+│   │       │   │   ├── AksClusterName: *string
+│   │       │   │   ├── ResourceGroup: *string
+│   │       │   │   ├── SubscriptionId: *string
+│   │       │   │   └── TenantId: *string
+│   │       │   ├── Configurations: Object (10 properties)[]
+│   │       │   │   ├── FilePath: *string
+│   │       │   │   ├── Identifier: *string
+│   │       │   │   ├── IsDeploymentTimeEditable: *bool
+│   │       │   │   ├── LocalFilePath: *string
+│   │       │   │   ├── Name: *string
+│   │       │   │   ├── SecretStoreDetails: *Object (2 properties)
+│   │       │   │   │   ├── SecretStore: *Enum (4 values)
+│   │       │   │   │   │   ├── "AppServiceAppSettings"
+│   │       │   │   │   │   ├── "KeyVaultSecret"
+│   │       │   │   │   │   ├── "KubeSecret"
+│   │       │   │   │   │   └── "None"
+│   │       │   │   │   └── SecretStoreProperties: *Object (1 property)
+│   │       │   │   │       └── SecretStoreId: *string
+│   │       │   │   ├── Section: *string
+│   │       │   │   ├── TargetFilePath: *string
+│   │       │   │   ├── Type: *Enum (3 values)
+│   │       │   │   │   ├── "ApacheTomcatContextResource"
+│   │       │   │   │   ├── "IISAuthentication"
+│   │       │   │   │   └── "IISConnectionString"
+│   │       │   │   └── Value: *string
+│   │       │   ├── ContainerImageProperties: *Object (6 properties)
+│   │       │   │   ├── Dockerfile: *string
+│   │       │   │   ├── ImageName: *string
+│   │       │   │   ├── ImageTag: *string
+│   │       │   │   ├── RegistryProperties: *Object (4 properties)
+│   │       │   │   │   ├── RegistryName: *string
+│   │       │   │   │   ├── ResourceGroup: *string
+│   │       │   │   │   ├── SubscriptionId: *string
+│   │       │   │   │   └── TenantId: *string
+│   │       │   │   ├── RunId: *string
+│   │       │   │   └── RunStatus: *string
+│   │       │   ├── DeploymentNamePrefix: *string
+│   │       │   ├── DeploymentSpec: *Object (3 properties)
+│   │       │   │   ├── KubernetesObjectsYaml: *string
+│   │       │   │   ├── LoadBalancerType: *Enum (2 values)
+│   │       │   │   │   ├── "Private"
+│   │       │   │   │   └── "Public"
+│   │       │   │   └── ReplicaCount: *string
+│   │       │   ├── Directories: Object (4 properties)[]
+│   │       │   │   ├── IsEditable: *bool
+│   │       │   │   ├── SourcePaths: string[]
+│   │       │   │   ├── SourceSize: *string
+│   │       │   │   └── StorageProfile: *Object (7 properties)
+│   │       │   │       ├── AzureFileShareProfile: *Object (5 properties)
+│   │       │   │       │   ├── AzureFileShareDirPath: *string
+│   │       │   │       │   ├── AzureFileShareName: *string
+│   │       │   │       │   ├── AzureFileShareResourceGroup: *string
+│   │       │   │       │   ├── AzureFileShareStorageAccount: *string
+│   │       │   │       │   └── AzureFileShareSubscriptionId: *string
+│   │       │   │       ├── HydrationStorageProviderType: *Enum (1 value)
+│   │       │   │       │   └── "AzureFileShare"
+│   │       │   │       ├── PersistentVolumeId: *string
+│   │       │   │       ├── StorageAccessType: *Enum (2 values)
+│   │       │   │       │   ├── "Exclusive"
+│   │       │   │       │   └── "Shared"
+│   │       │   │       ├── StorageProjectionType: *Enum (2 values)
+│   │       │   │       │   ├── "ContainerFileSystem"
+│   │       │   │       │   └── "PersistentVolume"
+│   │       │   │       ├── TargetName: *string
+│   │       │   │       └── TargetSize: *string
+│   │       │   ├── Limits: *Object (2 properties)
+│   │       │   │   ├── Cpu: *string
+│   │       │   │   └── Memory: *string
+│   │       │   ├── MonitoringProperties: *Object (6 properties)
+│   │       │   │   ├── AppInsightsName: *string
+│   │       │   │   ├── IsEnabled: *bool
+│   │       │   │   ├── Region: *string
+│   │       │   │   ├── ResourceGroup: *string
+│   │       │   │   ├── SecretStoreDetails: *Object (2 properties)
+│   │       │   │   │   ├── SecretStore: *Enum (4 values)
+│   │       │   │   │   │   ├── "AppServiceAppSettings"
+│   │       │   │   │   │   ├── "KeyVaultSecret"
+│   │       │   │   │   │   ├── "KubeSecret"
+│   │       │   │   │   │   └── "None"
+│   │       │   │   │   └── SecretStoreProperties: *Object (1 property)
+│   │       │   │   │       └── SecretStoreId: *string
+│   │       │   │   └── SubscriptionId: *string
+│   │       │   ├── Requests: *Object (2 properties)
+│   │       │   │   ├── Cpu: *string
+│   │       │   │   └── Memory: *string
+│   │       │   └── TargetPlatformIdentity: *string
+│   │       └── InstanceType: Enum (1 value)
+│   │           └── "IISAKSWorkloadDeployment"
 │   ├── DisplayName: *string
 │   ├── TargetPlatform: *Enum (3 values)
 │   │   ├── "AzureAppServiceContainer"
 │   │   ├── "AzureAppServiceNative"
 │   │   └── "AzureKubernetesService"
 │   └── WorkloadInstanceProperties: *Object (7 properties)
-│       ├── CustomProperties: *Object (3 properties)
-│       │   ├── InstanceType: *Enum (2 values)
-│       │   │   ├── "ApacheTomcatWorkload"
-│       │   │   └── "IISWorkload"
-│       │   ├── WebAppArmId: *string
-│       │   └── WebAppSiteName: *string
+│       ├── CustomProperties: *Object (2 properties)
+│       │   ├── ApacheTomcat: *Object (4 properties)
+│       │   │   ├── ApacheTomcatWebApplication: *Object (14 properties)
+│       │   │   │   ├── ApplicationId: *string
+│       │   │   │   ├── ApplicationName: *string
+│       │   │   │   ├── ApplicationScratchPath: *string
+│       │   │   │   ├── Bindings: Object (6 properties)[]
+│       │   │   │   │   ├── Cert: *Object (4 properties)
+│       │   │   │   │   │   ├── CertData: *string
+│       │   │   │   │   │   ├── CertNeeded: *bool
+│       │   │   │   │   │   ├── CertProvided: *bool
+│       │   │   │   │   │   └── SecretStore: *Enum (4 values)
+│       │   │   │   │   │       ├── "AppServiceAppSettings"
+│       │   │   │   │   │       ├── "KeyVaultSecret"
+│       │   │   │   │   │       ├── "KubeSecret"
+│       │   │   │   │   │       └── "None"
+│       │   │   │   │   ├── HostName: *string
+│       │   │   │   │   ├── IpAddress: *string
+│       │   │   │   │   ├── Port: *string
+│       │   │   │   │   ├── PortMapping: *Object (2 properties)
+│       │   │   │   │   │   ├── ExternalPort: *int
+│       │   │   │   │   │   └── InternalPort: *int
+│       │   │   │   │   └── Protocol: *string
+│       │   │   │   ├── Configurations: Object (10 properties)[]
+│       │   │   │   │   ├── FilePath: *string
+│       │   │   │   │   ├── Identifier: *string
+│       │   │   │   │   ├── IsDeploymentTimeEditable: *bool
+│       │   │   │   │   ├── LocalFilePath: *string
+│       │   │   │   │   ├── Name: *string
+│       │   │   │   │   ├── SecretStoreDetails: *Object (2 properties)
+│       │   │   │   │   │   ├── SecretStore: *Enum (4 values)
+│       │   │   │   │   │   │   ├── "AppServiceAppSettings"
+│       │   │   │   │   │   │   ├── "KeyVaultSecret"
+│       │   │   │   │   │   │   ├── "KubeSecret"
+│       │   │   │   │   │   │   └── "None"
+│       │   │   │   │   │   └── SecretStoreProperties: *Object (1 property)
+│       │   │   │   │   │       └── SecretStoreId: *string
+│       │   │   │   │   ├── Section: *string
+│       │   │   │   │   ├── TargetFilePath: *string
+│       │   │   │   │   ├── Type: *Enum (3 values)
+│       │   │   │   │   │   ├── "ApacheTomcatContextResource"
+│       │   │   │   │   │   ├── "IISAuthentication"
+│       │   │   │   │   │   └── "IISConnectionString"
+│       │   │   │   │   └── Value: *string
+│       │   │   │   ├── Directories: Object (4 properties)[]
+│       │   │   │   │   ├── IsEditable: *bool
+│       │   │   │   │   ├── SourcePaths: string[]
+│       │   │   │   │   ├── SourceSize: *string
+│       │   │   │   │   └── StorageProfile: *Object (7 properties)
+│       │   │   │   │       ├── AzureFileShareProfile: *Object (5 properties)
+│       │   │   │   │       │   ├── AzureFileShareDirPath: *string
+│       │   │   │   │       │   ├── AzureFileShareName: *string
+│       │   │   │   │       │   ├── AzureFileShareResourceGroup: *string
+│       │   │   │   │       │   ├── AzureFileShareStorageAccount: *string
+│       │   │   │   │       │   └── AzureFileShareSubscriptionId: *string
+│       │   │   │   │       ├── HydrationStorageProviderType: *Enum (1 value)
+│       │   │   │   │       │   └── "AzureFileShare"
+│       │   │   │   │       ├── PersistentVolumeId: *string
+│       │   │   │   │       ├── StorageAccessType: *Enum (2 values)
+│       │   │   │   │       │   ├── "Exclusive"
+│       │   │   │   │       │   └── "Shared"
+│       │   │   │   │       ├── StorageProjectionType: *Enum (2 values)
+│       │   │   │   │       │   ├── "ContainerFileSystem"
+│       │   │   │   │       │   └── "PersistentVolume"
+│       │   │   │   │       ├── TargetName: *string
+│       │   │   │   │       └── TargetSize: *string
+│       │   │   │   ├── DiscoveredFrameworks: Object (2 properties)[]
+│       │   │   │   │   ├── Name: *string
+│       │   │   │   │   └── Version: *string
+│       │   │   │   ├── DisplayName: *string
+│       │   │   │   ├── Limits: *Object (2 properties)
+│       │   │   │   │   ├── Cpu: *string
+│       │   │   │   │   └── Memory: *string
+│       │   │   │   ├── Path: *Object (2 properties)
+│       │   │   │   │   ├── Physical: *string
+│       │   │   │   │   └── Virtual: *string
+│       │   │   │   ├── PrimaryFramework: *Object (2 properties)
+│       │   │   │   │   ├── Name: *string
+│       │   │   │   │   └── Version: *string
+│       │   │   │   ├── Requests: *Object (2 properties)
+│       │   │   │   │   ├── Cpu: *string
+│       │   │   │   │   └── Memory: *string
+│       │   │   │   ├── WebServerId: *string
+│       │   │   │   └── WebServerName: *string
+│       │   │   ├── InstanceType: Enum (1 value)
+│       │   │   │   └── "ApacheTomcatWorkload"
+│       │   │   ├── WebAppArmId: *string
+│       │   │   └── WebAppSiteName: *string
+│       │   └── IIS: *Object (6 properties)
+│       │       ├── ContainerName: *string
+│       │       ├── FileshareName: *string
+│       │       ├── IisWebApplication: *Object (17 properties)
+│       │       │   ├── ApplicationId: *string
+│       │       │   ├── ApplicationName: *string
+│       │       │   ├── ApplicationScratchPath: *string
+│       │       │   ├── Applications: Object (6 properties)[]
+│       │       │   │   ├── ApplicationPoolName: *string
+│       │       │   │   ├── Directories: Object (2 properties)[]
+│       │       │   │   │   ├── Physical: *string
+│       │       │   │   │   └── Virtual: *string
+│       │       │   │   ├── Enable32BitApiOnWin64: *bool
+│       │       │   │   ├── ManagedPipelineMode: *string
+│       │       │   │   ├── Path: *Object (2 properties)
+│       │       │   │   │   ├── Physical: *string
+│       │       │   │   │   └── Virtual: *string
+│       │       │   │   └── RuntimeVersion: *string
+│       │       │   ├── Bindings: Object (6 properties)[]
+│       │       │   │   ├── Cert: *Object (4 properties)
+│       │       │   │   │   ├── CertData: *string
+│       │       │   │   │   ├── CertNeeded: *bool
+│       │       │   │   │   ├── CertProvided: *bool
+│       │       │   │   │   └── SecretStore: *Enum (4 values)
+│       │       │   │   │       ├── "AppServiceAppSettings"
+│       │       │   │   │       ├── "KeyVaultSecret"
+│       │       │   │   │       ├── "KubeSecret"
+│       │       │   │   │       └── "None"
+│       │       │   │   ├── HostName: *string
+│       │       │   │   ├── IpAddress: *string
+│       │       │   │   ├── Port: *string
+│       │       │   │   ├── PortMapping: *Object (2 properties)
+│       │       │   │   │   ├── ExternalPort: *int
+│       │       │   │   │   └── InternalPort: *int
+│       │       │   │   └── Protocol: *string
+│       │       │   ├── Configurations: Object (10 properties)[]
+│       │       │   │   ├── FilePath: *string
+│       │       │   │   ├── Identifier: *string
+│       │       │   │   ├── IsDeploymentTimeEditable: *bool
+│       │       │   │   ├── LocalFilePath: *string
+│       │       │   │   ├── Name: *string
+│       │       │   │   ├── SecretStoreDetails: *Object (2 properties)
+│       │       │   │   │   ├── SecretStore: *Enum (4 values)
+│       │       │   │   │   │   ├── "AppServiceAppSettings"
+│       │       │   │   │   │   ├── "KeyVaultSecret"
+│       │       │   │   │   │   ├── "KubeSecret"
+│       │       │   │   │   │   └── "None"
+│       │       │   │   │   └── SecretStoreProperties: *Object (1 property)
+│       │       │   │   │       └── SecretStoreId: *string
+│       │       │   │   ├── Section: *string
+│       │       │   │   ├── TargetFilePath: *string
+│       │       │   │   ├── Type: *Enum (3 values)
+│       │       │   │   │   ├── "ApacheTomcatContextResource"
+│       │       │   │   │   ├── "IISAuthentication"
+│       │       │   │   │   └── "IISConnectionString"
+│       │       │   │   └── Value: *string
+│       │       │   ├── Directories: Object (4 properties)[]
+│       │       │   │   ├── IsEditable: *bool
+│       │       │   │   ├── SourcePaths: string[]
+│       │       │   │   ├── SourceSize: *string
+│       │       │   │   └── StorageProfile: *Object (7 properties)
+│       │       │   │       ├── AzureFileShareProfile: *Object (5 properties)
+│       │       │   │       │   ├── AzureFileShareDirPath: *string
+│       │       │   │       │   ├── AzureFileShareName: *string
+│       │       │   │       │   ├── AzureFileShareResourceGroup: *string
+│       │       │   │       │   ├── AzureFileShareStorageAccount: *string
+│       │       │   │       │   └── AzureFileShareSubscriptionId: *string
+│       │       │   │       ├── HydrationStorageProviderType: *Enum (1 value)
+│       │       │   │       │   └── "AzureFileShare"
+│       │       │   │       ├── PersistentVolumeId: *string
+│       │       │   │       ├── StorageAccessType: *Enum (2 values)
+│       │       │   │       │   ├── "Exclusive"
+│       │       │   │       │   └── "Shared"
+│       │       │   │       ├── StorageProjectionType: *Enum (2 values)
+│       │       │   │       │   ├── "ContainerFileSystem"
+│       │       │   │       │   └── "PersistentVolume"
+│       │       │   │       ├── TargetName: *string
+│       │       │   │       └── TargetSize: *string
+│       │       │   ├── DiscoveredFrameworks: Object (2 properties)[]
+│       │       │   │   ├── Name: *string
+│       │       │   │   └── Version: *string
+│       │       │   ├── DisplayName: *string
+│       │       │   ├── IisWebServer: *Object (11 properties)
+│       │       │   │   ├── DisplayName: *string
+│       │       │   │   ├── IpAddresses: string[]
+│       │       │   │   ├── Machines: string[]
+│       │       │   │   ├── OperatingSystemDetails: *Object (4 properties)
+│       │       │   │   │   ├── Os: *Enum (2 values)
+│       │       │   │   │   │   ├── "Linux"
+│       │       │   │   │   │   └── "Windows"
+│       │       │   │   │   ├── OsArchitecture: *string
+│       │       │   │   │   ├── OsName: *string
+│       │       │   │   │   └── OsVersion: *string
+│       │       │   │   ├── RootConfigurationLocation: *string
+│       │       │   │   ├── RunAsAccountId: *string
+│       │       │   │   ├── ServerFqdn: *string
+│       │       │   │   ├── ServerId: *string
+│       │       │   │   ├── ServerName: *string
+│       │       │   │   ├── Version: *string
+│       │       │   │   └── WebApplications: string[]
+│       │       │   ├── Limits: *Object (2 properties)
+│       │       │   │   ├── Cpu: *string
+│       │       │   │   └── Memory: *string
+│       │       │   ├── Path: *Object (2 properties)
+│       │       │   │   ├── Physical: *string
+│       │       │   │   └── Virtual: *string
+│       │       │   ├── PrimaryFramework: *Object (2 properties)
+│       │       │   │   ├── Name: *string
+│       │       │   │   └── Version: *string
+│       │       │   ├── Requests: *Object (2 properties)
+│       │       │   │   ├── Cpu: *string
+│       │       │   │   └── Memory: *string
+│       │       │   ├── VirtualApplications: Object (2 properties)[]
+│       │       │   │   ├── Directories: Object (2 properties)[]
+│       │       │   │   │   ├── Physical: *string
+│       │       │   │   │   └── Virtual: *string
+│       │       │   │   └── Path: *Object (2 properties)
+│       │       │   │       ├── Physical: *string
+│       │       │   │       └── Virtual: *string
+│       │       │   ├── WebServerId: *string
+│       │       │   └── WebServerName: *string
+│       │       ├── InstanceType: Enum (1 value)
+│       │       │   └── "IISWorkload"
+│       │       ├── WebAppArmId: *string
+│       │       └── WebAppSiteName: *string
 │       ├── DisplayName: *string
 │       ├── MasterSiteName: *string
 │       ├── MigrateAgentId: *string
@@ -367,12 +1401,236 @@ ModernizeProjectsWorkloadInstance_STATUS: Object (6 properties)
 │   │   ├── ScenarioName: *string
 │   │   ├── StartTime: *string
 │   │   └── State: *string
-│   ├── CustomProperties: *Object (3 properties)
-│   │   ├── InstanceType: *Enum (2 values)
-│   │   │   ├── "ApacheTomcatWorkload"
-│   │   │   └── "IISWorkload"
-│   │   ├── WebAppArmId: *string
-│   │   └── WebAppSiteName: *string
+│   ├── CustomProperties: *Object (2 properties)
+│   │   ├── ApacheTomcat: *Object (4 properties)
+│   │   │   ├── ApacheTomcatWebApplication: *Object (14 properties)
+│   │   │   │   ├── ApplicationId: *string
+│   │   │   │   ├── ApplicationName: *string
+│   │   │   │   ├── ApplicationScratchPath: *string
+│   │   │   │   ├── Bindings: Object (7 properties)[]
+│   │   │   │   │   ├── Cert: *Object (3 properties)
+│   │   │   │   │   │   ├── CertNeeded: *bool
+│   │   │   │   │   │   ├── CertProvided: *bool
+│   │   │   │   │   │   └── SecretStore: *Enum (4 values)
+│   │   │   │   │   │       ├── "AppServiceAppSettings"
+│   │   │   │   │   │       ├── "KeyVaultSecret"
+│   │   │   │   │   │       ├── "KubeSecret"
+│   │   │   │   │   │       └── "None"
+│   │   │   │   │   ├── HostName: *string
+│   │   │   │   │   ├── Id: *string
+│   │   │   │   │   ├── IpAddress: *string
+│   │   │   │   │   ├── Port: *string
+│   │   │   │   │   ├── PortMapping: *Object (2 properties)
+│   │   │   │   │   │   ├── ExternalPort: *int
+│   │   │   │   │   │   └── InternalPort: *int
+│   │   │   │   │   └── Protocol: *string
+│   │   │   │   ├── Configurations: Object (10 properties)[]
+│   │   │   │   │   ├── FilePath: *string
+│   │   │   │   │   ├── Id: *string
+│   │   │   │   │   ├── Identifier: *string
+│   │   │   │   │   ├── IsDeploymentTimeEditable: *bool
+│   │   │   │   │   ├── LocalFilePath: *string
+│   │   │   │   │   ├── Name: *string
+│   │   │   │   │   ├── SecretStoreDetails: *Object (2 properties)
+│   │   │   │   │   │   ├── SecretStore: *Enum (4 values)
+│   │   │   │   │   │   │   ├── "AppServiceAppSettings"
+│   │   │   │   │   │   │   ├── "KeyVaultSecret"
+│   │   │   │   │   │   │   ├── "KubeSecret"
+│   │   │   │   │   │   │   └── "None"
+│   │   │   │   │   │   └── SecretStoreProperties: *Object (2 properties)
+│   │   │   │   │   │       ├── InputType: *string
+│   │   │   │   │   │       └── SecretStoreId: *string
+│   │   │   │   │   ├── Section: *string
+│   │   │   │   │   ├── TargetFilePath: *string
+│   │   │   │   │   └── Type: *Enum (3 values)
+│   │   │   │   │       ├── "ApacheTomcatContextResource"
+│   │   │   │   │       ├── "IISAuthentication"
+│   │   │   │   │       └── "IISConnectionString"
+│   │   │   │   ├── Directories: Object (5 properties)[]
+│   │   │   │   │   ├── Id: *string
+│   │   │   │   │   ├── IsEditable: *bool
+│   │   │   │   │   ├── SourcePaths: string[]
+│   │   │   │   │   ├── SourceSize: *string
+│   │   │   │   │   └── StorageProfile: *Object (7 properties)
+│   │   │   │   │       ├── AzureFileShareProfile: *Object (5 properties)
+│   │   │   │   │       │   ├── AzureFileShareDirPath: *string
+│   │   │   │   │       │   ├── AzureFileShareName: *string
+│   │   │   │   │       │   ├── AzureFileShareResourceGroup: *string
+│   │   │   │   │       │   ├── AzureFileShareStorageAccount: *string
+│   │   │   │   │       │   └── AzureFileShareSubscriptionId: *string
+│   │   │   │   │       ├── HydrationStorageProviderType: *Enum (1 value)
+│   │   │   │   │       │   └── "AzureFileShare"
+│   │   │   │   │       ├── PersistentVolumeId: *string
+│   │   │   │   │       ├── StorageAccessType: *Enum (2 values)
+│   │   │   │   │       │   ├── "Exclusive"
+│   │   │   │   │       │   └── "Shared"
+│   │   │   │   │       ├── StorageProjectionType: *Enum (2 values)
+│   │   │   │   │       │   ├── "ContainerFileSystem"
+│   │   │   │   │       │   └── "PersistentVolume"
+│   │   │   │   │       ├── TargetName: *string
+│   │   │   │   │       └── TargetSize: *string
+│   │   │   │   ├── DiscoveredFrameworks: Object (3 properties)[]
+│   │   │   │   │   ├── Id: *string
+│   │   │   │   │   ├── Name: *string
+│   │   │   │   │   └── Version: *string
+│   │   │   │   ├── DisplayName: *string
+│   │   │   │   ├── Limits: *Object (2 properties)
+│   │   │   │   │   ├── Cpu: *string
+│   │   │   │   │   └── Memory: *string
+│   │   │   │   ├── Path: *Object (3 properties)
+│   │   │   │   │   ├── Id: *string
+│   │   │   │   │   ├── Physical: *string
+│   │   │   │   │   └── Virtual: *string
+│   │   │   │   ├── PrimaryFramework: *Object (3 properties)
+│   │   │   │   │   ├── Id: *string
+│   │   │   │   │   ├── Name: *string
+│   │   │   │   │   └── Version: *string
+│   │   │   │   ├── Requests: *Object (2 properties)
+│   │   │   │   │   ├── Cpu: *string
+│   │   │   │   │   └── Memory: *string
+│   │   │   │   ├── WebServerId: *string
+│   │   │   │   └── WebServerName: *string
+│   │   │   ├── InstanceType: Enum (1 value)
+│   │   │   │   └── "ApacheTomcatWorkload"
+│   │   │   ├── WebAppArmId: *string
+│   │   │   └── WebAppSiteName: *string
+│   │   └── IIS: *Object (6 properties)
+│   │       ├── ContainerName: *string
+│   │       ├── FileshareName: *string
+│   │       ├── IisWebApplication: *Object (17 properties)
+│   │       │   ├── ApplicationId: *string
+│   │       │   ├── ApplicationName: *string
+│   │       │   ├── ApplicationScratchPath: *string
+│   │       │   ├── Applications: Object (7 properties)[]
+│   │       │   │   ├── ApplicationPoolName: *string
+│   │       │   │   ├── Directories: Object (3 properties)[]
+│   │       │   │   │   ├── Id: *string
+│   │       │   │   │   ├── Physical: *string
+│   │       │   │   │   └── Virtual: *string
+│   │       │   │   ├── Enable32BitApiOnWin64: *bool
+│   │       │   │   ├── Id: *string
+│   │       │   │   ├── ManagedPipelineMode: *string
+│   │       │   │   ├── Path: *Object (3 properties)
+│   │       │   │   │   ├── Id: *string
+│   │       │   │   │   ├── Physical: *string
+│   │       │   │   │   └── Virtual: *string
+│   │       │   │   └── RuntimeVersion: *string
+│   │       │   ├── Bindings: Object (7 properties)[]
+│   │       │   │   ├── Cert: *Object (3 properties)
+│   │       │   │   │   ├── CertNeeded: *bool
+│   │       │   │   │   ├── CertProvided: *bool
+│   │       │   │   │   └── SecretStore: *Enum (4 values)
+│   │       │   │   │       ├── "AppServiceAppSettings"
+│   │       │   │   │       ├── "KeyVaultSecret"
+│   │       │   │   │       ├── "KubeSecret"
+│   │       │   │   │       └── "None"
+│   │       │   │   ├── HostName: *string
+│   │       │   │   ├── Id: *string
+│   │       │   │   ├── IpAddress: *string
+│   │       │   │   ├── Port: *string
+│   │       │   │   ├── PortMapping: *Object (2 properties)
+│   │       │   │   │   ├── ExternalPort: *int
+│   │       │   │   │   └── InternalPort: *int
+│   │       │   │   └── Protocol: *string
+│   │       │   ├── Configurations: Object (10 properties)[]
+│   │       │   │   ├── FilePath: *string
+│   │       │   │   ├── Id: *string
+│   │       │   │   ├── Identifier: *string
+│   │       │   │   ├── IsDeploymentTimeEditable: *bool
+│   │       │   │   ├── LocalFilePath: *string
+│   │       │   │   ├── Name: *string
+│   │       │   │   ├── SecretStoreDetails: *Object (2 properties)
+│   │       │   │   │   ├── SecretStore: *Enum (4 values)
+│   │       │   │   │   │   ├── "AppServiceAppSettings"
+│   │       │   │   │   │   ├── "KeyVaultSecret"
+│   │       │   │   │   │   ├── "KubeSecret"
+│   │       │   │   │   │   └── "None"
+│   │       │   │   │   └── SecretStoreProperties: *Object (2 properties)
+│   │       │   │   │       ├── InputType: *string
+│   │       │   │   │       └── SecretStoreId: *string
+│   │       │   │   ├── Section: *string
+│   │       │   │   ├── TargetFilePath: *string
+│   │       │   │   └── Type: *Enum (3 values)
+│   │       │   │       ├── "ApacheTomcatContextResource"
+│   │       │   │       ├── "IISAuthentication"
+│   │       │   │       └── "IISConnectionString"
+│   │       │   ├── Directories: Object (5 properties)[]
+│   │       │   │   ├── Id: *string
+│   │       │   │   ├── IsEditable: *bool
+│   │       │   │   ├── SourcePaths: string[]
+│   │       │   │   ├── SourceSize: *string
+│   │       │   │   └── StorageProfile: *Object (7 properties)
+│   │       │   │       ├── AzureFileShareProfile: *Object (5 properties)
+│   │       │   │       │   ├── AzureFileShareDirPath: *string
+│   │       │   │       │   ├── AzureFileShareName: *string
+│   │       │   │       │   ├── AzureFileShareResourceGroup: *string
+│   │       │   │       │   ├── AzureFileShareStorageAccount: *string
+│   │       │   │       │   └── AzureFileShareSubscriptionId: *string
+│   │       │   │       ├── HydrationStorageProviderType: *Enum (1 value)
+│   │       │   │       │   └── "AzureFileShare"
+│   │       │   │       ├── PersistentVolumeId: *string
+│   │       │   │       ├── StorageAccessType: *Enum (2 values)
+│   │       │   │       │   ├── "Exclusive"
+│   │       │   │       │   └── "Shared"
+│   │       │   │       ├── StorageProjectionType: *Enum (2 values)
+│   │       │   │       │   ├── "ContainerFileSystem"
+│   │       │   │       │   └── "PersistentVolume"
+│   │       │   │       ├── TargetName: *string
+│   │       │   │       └── TargetSize: *string
+│   │       │   ├── DiscoveredFrameworks: Object (3 properties)[]
+│   │       │   │   ├── Id: *string
+│   │       │   │   ├── Name: *string
+│   │       │   │   └── Version: *string
+│   │       │   ├── DisplayName: *string
+│   │       │   ├── IisWebServer: *Object (11 properties)
+│   │       │   │   ├── DisplayName: *string
+│   │       │   │   ├── IpAddresses: string[]
+│   │       │   │   ├── Machines: string[]
+│   │       │   │   ├── OperatingSystemDetails: *Object (4 properties)
+│   │       │   │   │   ├── Os: *Enum (2 values)
+│   │       │   │   │   │   ├── "Linux"
+│   │       │   │   │   │   └── "Windows"
+│   │       │   │   │   ├── OsArchitecture: *string
+│   │       │   │   │   ├── OsName: *string
+│   │       │   │   │   └── OsVersion: *string
+│   │       │   │   ├── RootConfigurationLocation: *string
+│   │       │   │   ├── RunAsAccountId: *string
+│   │       │   │   ├── ServerFqdn: *string
+│   │       │   │   ├── ServerId: *string
+│   │       │   │   ├── ServerName: *string
+│   │       │   │   ├── Version: *string
+│   │       │   │   └── WebApplications: string[]
+│   │       │   ├── Limits: *Object (2 properties)
+│   │       │   │   ├── Cpu: *string
+│   │       │   │   └── Memory: *string
+│   │       │   ├── Path: *Object (3 properties)
+│   │       │   │   ├── Id: *string
+│   │       │   │   ├── Physical: *string
+│   │       │   │   └── Virtual: *string
+│   │       │   ├── PrimaryFramework: *Object (3 properties)
+│   │       │   │   ├── Id: *string
+│   │       │   │   ├── Name: *string
+│   │       │   │   └── Version: *string
+│   │       │   ├── Requests: *Object (2 properties)
+│   │       │   │   ├── Cpu: *string
+│   │       │   │   └── Memory: *string
+│   │       │   ├── VirtualApplications: Object (4 properties)[]
+│   │       │   │   ├── Directories: Object (3 properties)[]
+│   │       │   │   │   ├── Id: *string
+│   │       │   │   │   ├── Physical: *string
+│   │       │   │   │   └── Virtual: *string
+│   │       │   │   ├── Id: *string
+│   │       │   │   ├── IsVirtualDirectory: *bool
+│   │       │   │   └── Path: *Object (3 properties)
+│   │       │   │       ├── Id: *string
+│   │       │   │       ├── Physical: *string
+│   │       │   │       └── Virtual: *string
+│   │       │   ├── WebServerId: *string
+│   │       │   └── WebServerName: *string
+│   │       ├── InstanceType: Enum (1 value)
+│   │       │   └── "IISWorkload"
+│   │       ├── WebAppArmId: *string
+│   │       └── WebAppSiteName: *string
 │   ├── DisplayName: *string
 │   ├── HealthErrors: Object (15 properties)[]
 │   │   ├── AffectedResourceCorrelationIds: string[]
@@ -440,12 +1698,219 @@ ModernizeProjectsWorkloadInstance_STATUS: Object (6 properties)
 ModernizeProjectsWorkloadInstance_Spec: Object (3 properties)
 ├── Name: string
 ├── Properties: *Object (7 properties)
-│   ├── CustomProperties: *Object (3 properties)
-│   │   ├── InstanceType: *Enum (2 values)
-│   │   │   ├── "ApacheTomcatWorkload"
-│   │   │   └── "IISWorkload"
-│   │   ├── WebAppArmId: *string
-│   │   └── WebAppSiteName: *string
+│   ├── CustomProperties: *Object (2 properties)
+│   │   ├── ApacheTomcat: *Object (4 properties)
+│   │   │   ├── ApacheTomcatWebApplication: *Object (14 properties)
+│   │   │   │   ├── ApplicationId: *string
+│   │   │   │   ├── ApplicationName: *string
+│   │   │   │   ├── ApplicationScratchPath: *string
+│   │   │   │   ├── Bindings: Object (6 properties)[]
+│   │   │   │   │   ├── Cert: *Object (4 properties)
+│   │   │   │   │   │   ├── CertData: *string
+│   │   │   │   │   │   ├── CertNeeded: *bool
+│   │   │   │   │   │   ├── CertProvided: *bool
+│   │   │   │   │   │   └── SecretStore: *Enum (4 values)
+│   │   │   │   │   │       ├── "AppServiceAppSettings"
+│   │   │   │   │   │       ├── "KeyVaultSecret"
+│   │   │   │   │   │       ├── "KubeSecret"
+│   │   │   │   │   │       └── "None"
+│   │   │   │   │   ├── HostName: *string
+│   │   │   │   │   ├── IpAddress: *string
+│   │   │   │   │   ├── Port: *string
+│   │   │   │   │   ├── PortMapping: *Object (2 properties)
+│   │   │   │   │   │   ├── ExternalPort: *int
+│   │   │   │   │   │   └── InternalPort: *int
+│   │   │   │   │   └── Protocol: *string
+│   │   │   │   ├── Configurations: Object (10 properties)[]
+│   │   │   │   │   ├── FilePath: *string
+│   │   │   │   │   ├── Identifier: *string
+│   │   │   │   │   ├── IsDeploymentTimeEditable: *bool
+│   │   │   │   │   ├── LocalFilePath: *string
+│   │   │   │   │   ├── Name: *string
+│   │   │   │   │   ├── SecretStoreDetails: *Object (2 properties)
+│   │   │   │   │   │   ├── SecretStore: *Enum (4 values)
+│   │   │   │   │   │   │   ├── "AppServiceAppSettings"
+│   │   │   │   │   │   │   ├── "KeyVaultSecret"
+│   │   │   │   │   │   │   ├── "KubeSecret"
+│   │   │   │   │   │   │   └── "None"
+│   │   │   │   │   │   └── SecretStoreProperties: *Object (1 property)
+│   │   │   │   │   │       └── SecretStoreId: *string
+│   │   │   │   │   ├── Section: *string
+│   │   │   │   │   ├── TargetFilePath: *string
+│   │   │   │   │   ├── Type: *Enum (3 values)
+│   │   │   │   │   │   ├── "ApacheTomcatContextResource"
+│   │   │   │   │   │   ├── "IISAuthentication"
+│   │   │   │   │   │   └── "IISConnectionString"
+│   │   │   │   │   └── Value: *string
+│   │   │   │   ├── Directories: Object (4 properties)[]
+│   │   │   │   │   ├── IsEditable: *bool
+│   │   │   │   │   ├── SourcePaths: string[]
+│   │   │   │   │   ├── SourceSize: *string
+│   │   │   │   │   └── StorageProfile: *Object (7 properties)
+│   │   │   │   │       ├── AzureFileShareProfile: *Object (5 properties)
+│   │   │   │   │       │   ├── AzureFileShareDirPath: *string
+│   │   │   │   │       │   ├── AzureFileShareName: *string
+│   │   │   │   │       │   ├── AzureFileShareResourceGroup: *string
+│   │   │   │   │       │   ├── AzureFileShareStorageAccount: *string
+│   │   │   │   │       │   └── AzureFileShareSubscriptionId: *string
+│   │   │   │   │       ├── HydrationStorageProviderType: *Enum (1 value)
+│   │   │   │   │       │   └── "AzureFileShare"
+│   │   │   │   │       ├── PersistentVolumeId: *string
+│   │   │   │   │       ├── StorageAccessType: *Enum (2 values)
+│   │   │   │   │       │   ├── "Exclusive"
+│   │   │   │   │       │   └── "Shared"
+│   │   │   │   │       ├── StorageProjectionType: *Enum (2 values)
+│   │   │   │   │       │   ├── "ContainerFileSystem"
+│   │   │   │   │       │   └── "PersistentVolume"
+│   │   │   │   │       ├── TargetName: *string
+│   │   │   │   │       └── TargetSize: *string
+│   │   │   │   ├── DiscoveredFrameworks: Object (2 properties)[]
+│   │   │   │   │   ├── Name: *string
+│   │   │   │   │   └── Version: *string
+│   │   │   │   ├── DisplayName: *string
+│   │   │   │   ├── Limits: *Object (2 properties)
+│   │   │   │   │   ├── Cpu: *string
+│   │   │   │   │   └── Memory: *string
+│   │   │   │   ├── Path: *Object (2 properties)
+│   │   │   │   │   ├── Physical: *string
+│   │   │   │   │   └── Virtual: *string
+│   │   │   │   ├── PrimaryFramework: *Object (2 properties)
+│   │   │   │   │   ├── Name: *string
+│   │   │   │   │   └── Version: *string
+│   │   │   │   ├── Requests: *Object (2 properties)
+│   │   │   │   │   ├── Cpu: *string
+│   │   │   │   │   └── Memory: *string
+│   │   │   │   ├── WebServerId: *string
+│   │   │   │   └── WebServerName: *string
+│   │   │   ├── InstanceType: Enum (1 value)
+│   │   │   │   └── "ApacheTomcatWorkload"
+│   │   │   ├── WebAppArmId: *string
+│   │   │   └── WebAppSiteName: *string
+│   │   └── IIS: *Object (6 properties)
+│   │       ├── ContainerName: *string
+│   │       ├── FileshareName: *string
+│   │       ├── IisWebApplication: *Object (17 properties)
+│   │       │   ├── ApplicationId: *string
+│   │       │   ├── ApplicationName: *string
+│   │       │   ├── ApplicationScratchPath: *string
+│   │       │   ├── Applications: Object (6 properties)[]
+│   │       │   │   ├── ApplicationPoolName: *string
+│   │       │   │   ├── Directories: Object (2 properties)[]
+│   │       │   │   │   ├── Physical: *string
+│   │       │   │   │   └── Virtual: *string
+│   │       │   │   ├── Enable32BitApiOnWin64: *bool
+│   │       │   │   ├── ManagedPipelineMode: *string
+│   │       │   │   ├── Path: *Object (2 properties)
+│   │       │   │   │   ├── Physical: *string
+│   │       │   │   │   └── Virtual: *string
+│   │       │   │   └── RuntimeVersion: *string
+│   │       │   ├── Bindings: Object (6 properties)[]
+│   │       │   │   ├── Cert: *Object (4 properties)
+│   │       │   │   │   ├── CertData: *string
+│   │       │   │   │   ├── CertNeeded: *bool
+│   │       │   │   │   ├── CertProvided: *bool
+│   │       │   │   │   └── SecretStore: *Enum (4 values)
+│   │       │   │   │       ├── "AppServiceAppSettings"
+│   │       │   │   │       ├── "KeyVaultSecret"
+│   │       │   │   │       ├── "KubeSecret"
+│   │       │   │   │       └── "None"
+│   │       │   │   ├── HostName: *string
+│   │       │   │   ├── IpAddress: *string
+│   │       │   │   ├── Port: *string
+│   │       │   │   ├── PortMapping: *Object (2 properties)
+│   │       │   │   │   ├── ExternalPort: *int
+│   │       │   │   │   └── InternalPort: *int
+│   │       │   │   └── Protocol: *string
+│   │       │   ├── Configurations: Object (10 properties)[]
+│   │       │   │   ├── FilePath: *string
+│   │       │   │   ├── Identifier: *string
+│   │       │   │   ├── IsDeploymentTimeEditable: *bool
+│   │       │   │   ├── LocalFilePath: *string
+│   │       │   │   ├── Name: *string
+│   │       │   │   ├── SecretStoreDetails: *Object (2 properties)
+│   │       │   │   │   ├── SecretStore: *Enum (4 values)
+│   │       │   │   │   │   ├── "AppServiceAppSettings"
+│   │       │   │   │   │   ├── "KeyVaultSecret"
+│   │       │   │   │   │   ├── "KubeSecret"
+│   │       │   │   │   │   └── "None"
+│   │       │   │   │   └── SecretStoreProperties: *Object (1 property)
+│   │       │   │   │       └── SecretStoreId: *string
+│   │       │   │   ├── Section: *string
+│   │       │   │   ├── TargetFilePath: *string
+│   │       │   │   ├── Type: *Enum (3 values)
+│   │       │   │   │   ├── "ApacheTomcatContextResource"
+│   │       │   │   │   ├── "IISAuthentication"
+│   │       │   │   │   └── "IISConnectionString"
+│   │       │   │   └── Value: *string
+│   │       │   ├── Directories: Object (4 properties)[]
+│   │       │   │   ├── IsEditable: *bool
+│   │       │   │   ├── SourcePaths: string[]
+│   │       │   │   ├── SourceSize: *string
+│   │       │   │   └── StorageProfile: *Object (7 properties)
+│   │       │   │       ├── AzureFileShareProfile: *Object (5 properties)
+│   │       │   │       │   ├── AzureFileShareDirPath: *string
+│   │       │   │       │   ├── AzureFileShareName: *string
+│   │       │   │       │   ├── AzureFileShareResourceGroup: *string
+│   │       │   │       │   ├── AzureFileShareStorageAccount: *string
+│   │       │   │       │   └── AzureFileShareSubscriptionId: *string
+│   │       │   │       ├── HydrationStorageProviderType: *Enum (1 value)
+│   │       │   │       │   └── "AzureFileShare"
+│   │       │   │       ├── PersistentVolumeId: *string
+│   │       │   │       ├── StorageAccessType: *Enum (2 values)
+│   │       │   │       │   ├── "Exclusive"
+│   │       │   │       │   └── "Shared"
+│   │       │   │       ├── StorageProjectionType: *Enum (2 values)
+│   │       │   │       │   ├── "ContainerFileSystem"
+│   │       │   │       │   └── "PersistentVolume"
+│   │       │   │       ├── TargetName: *string
+│   │       │   │       └── TargetSize: *string
+│   │       │   ├── DiscoveredFrameworks: Object (2 properties)[]
+│   │       │   │   ├── Name: *string
+│   │       │   │   └── Version: *string
+│   │       │   ├── DisplayName: *string
+│   │       │   ├── IisWebServer: *Object (11 properties)
+│   │       │   │   ├── DisplayName: *string
+│   │       │   │   ├── IpAddresses: string[]
+│   │       │   │   ├── Machines: string[]
+│   │       │   │   ├── OperatingSystemDetails: *Object (4 properties)
+│   │       │   │   │   ├── Os: *Enum (2 values)
+│   │       │   │   │   │   ├── "Linux"
+│   │       │   │   │   │   └── "Windows"
+│   │       │   │   │   ├── OsArchitecture: *string
+│   │       │   │   │   ├── OsName: *string
+│   │       │   │   │   └── OsVersion: *string
+│   │       │   │   ├── RootConfigurationLocation: *string
+│   │       │   │   ├── RunAsAccountId: *string
+│   │       │   │   ├── ServerFqdn: *string
+│   │       │   │   ├── ServerId: *string
+│   │       │   │   ├── ServerName: *string
+│   │       │   │   ├── Version: *string
+│   │       │   │   └── WebApplications: string[]
+│   │       │   ├── Limits: *Object (2 properties)
+│   │       │   │   ├── Cpu: *string
+│   │       │   │   └── Memory: *string
+│   │       │   ├── Path: *Object (2 properties)
+│   │       │   │   ├── Physical: *string
+│   │       │   │   └── Virtual: *string
+│   │       │   ├── PrimaryFramework: *Object (2 properties)
+│   │       │   │   ├── Name: *string
+│   │       │   │   └── Version: *string
+│   │       │   ├── Requests: *Object (2 properties)
+│   │       │   │   ├── Cpu: *string
+│   │       │   │   └── Memory: *string
+│   │       │   ├── VirtualApplications: Object (2 properties)[]
+│   │       │   │   ├── Directories: Object (2 properties)[]
+│   │       │   │   │   ├── Physical: *string
+│   │       │   │   │   └── Virtual: *string
+│   │       │   │   └── Path: *Object (2 properties)
+│   │       │   │       ├── Physical: *string
+│   │       │   │       └── Virtual: *string
+│   │       │   ├── WebServerId: *string
+│   │       │   └── WebServerName: *string
+│   │       ├── InstanceType: Enum (1 value)
+│   │       │   └── "IISWorkload"
+│   │       ├── WebAppArmId: *string
+│   │       └── WebAppSiteName: *string
 │   ├── DisplayName: *string
 │   ├── MasterSiteName: *string
 │   ├── MigrateAgentId: *string

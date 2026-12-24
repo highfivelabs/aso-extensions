@@ -305,7 +305,6 @@ func AddIndependentPropertyGeneratorsForThroughputPoolsThroughputPoolAccount_Spe
 	gens["AccountLocation"] = gen.PtrOf(gen.AlphaString())
 	gens["AzureName"] = gen.AlphaString()
 	gens["OriginalVersion"] = gen.AlphaString()
-	gens["ProvisioningState"] = gen.PtrOf(gen.AlphaString())
 }
 
 // AddRelatedPropertyGeneratorsForThroughputPoolsThroughputPoolAccount_Spec is a factory method for creating gopter generators

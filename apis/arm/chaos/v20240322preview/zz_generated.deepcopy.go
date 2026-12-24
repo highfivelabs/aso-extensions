@@ -199,11 +199,6 @@ func (in *PrivateAccess_Spec) DeepCopyInto(out *PrivateAccess_Spec) {
 		*out = new(genruntime.KnownResourceReference)
 		**out = **in
 	}
-	if in.ProvisioningState != nil {
-		in, out := &in.ProvisioningState, &out.ProvisioningState
-		*out = new(ProvisioningState)
-		**out = **in
-	}
 	if in.PublicNetworkAccess != nil {
 		in, out := &in.PublicNetworkAccess, &out.PublicNetworkAccess
 		*out = new(PrivateAccessProperties_PublicNetworkAccess)

@@ -18,7 +18,6 @@
 | O365ManagementActivityAPIPrivateEndpointConnection_Spec                                              | v20210325preview |
 | PrivateEndpointConnectionProperties                                                                  | v20210325preview |
 | PrivateEndpointConnectionProperties_STATUS                                                           | v20210325preview |
-| PrivateEndpointConnectionProvisioningState                                                           | v20210325preview |
 | PrivateEndpointConnectionProvisioningState_STATUS                                                    | v20210325preview |
 | PrivateEndpointConnection_STATUS_PrivateLinkServicesForEDMUpload_SubResourceEmbedded                 | v20210325preview |
 | PrivateEndpointConnection_STATUS_PrivateLinkServicesForM365ComplianceCenter_SubResourceEmbedded      | v20210325preview |

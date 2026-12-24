@@ -97,5 +97,5 @@ type HttpGet struct {
 	Headers []string `json:"headers,omitempty"`
 
 	// Url: URL to make HTTP GET request against.
-	Url *string `json:"url,omitempty"`
+	Url *string `json:"url,omitempty" optionalSecretPair:"Url"`
 }

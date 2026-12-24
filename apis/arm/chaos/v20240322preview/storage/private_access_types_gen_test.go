@@ -251,7 +251,6 @@ func PrivateAccess_SpecGenerator() *rapid.Generator[PrivateAccess_Spec] {
 		result.Location = ptrString.Draw(t, "Location")
 		result.OperatorSpec = operatorSpec.Draw(t, "OperatorSpec")
 		result.OriginalVersion = genString.Draw(t, "OriginalVersion")
-		result.ProvisioningState = ptrString.Draw(t, "ProvisioningState")
 		result.PublicNetworkAccess = ptrString.Draw(t, "PublicNetworkAccess")
 		result.Tags = tags.Draw(t, "Tags")
 		return result

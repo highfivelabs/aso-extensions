@@ -198,15 +198,6 @@ spec:
                 x-kubernetes-validations:
                 - message: set exactly one of name and armId
                   rule: has(self.name) != has(self.armId)
-              provisioningState:
-                description: 'ProvisioningState: A provisioning state of the ThroughputPool
-                  Account.'
-                enum:
-                - Canceled
-                - Failed
-                - Succeeded
-                - Updating
-                type: string
             required:
             - owner
             type: object
