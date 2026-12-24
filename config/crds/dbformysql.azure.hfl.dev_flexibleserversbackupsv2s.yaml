@@ -306,24 +306,24 @@ spec:
             == oldSelf.spec.azureName)'
         - fieldPath: .spec.backupNameV2
           message: 'spec.backupNameV2 cannot be changed, added or removed after create:
-            Azure takes no change to this resource; delete the object and create it
-            again'
+            this kind is sent to Azure once, and deleting the object deletes what
+            it made'
           reason: FieldValueForbidden
           rule: '!has(oldSelf.spec) || (has(self.spec) && has(self.spec.backupNameV2)
             == has(oldSelf.spec.backupNameV2) && (!has(self.spec.backupNameV2) ||
             self.spec.backupNameV2 == oldSelf.spec.backupNameV2))'
         - fieldPath: .spec.backupType
           message: 'spec.backupType cannot be changed, added or removed after create:
-            Azure takes no change to this resource; delete the object and create it
-            again'
+            this kind is sent to Azure once, and deleting the object deletes what
+            it made'
           reason: FieldValueForbidden
           rule: '!has(oldSelf.spec) || (has(self.spec) && has(self.spec.backupType)
             == has(oldSelf.spec.backupType) && (!has(self.spec.backupType) || self.spec.backupType
             == oldSelf.spec.backupType))'
         - fieldPath: .spec.source
           message: 'spec.source cannot be changed, added or removed after create:
-            Azure takes no change to this resource; delete the object and create it
-            again'
+            this kind is sent to Azure once, and deleting the object deletes what
+            it made'
           reason: FieldValueForbidden
           rule: '!has(oldSelf.spec) || (has(self.spec) && has(self.spec.source) ==
             has(oldSelf.spec.source) && (!has(self.spec.source) || self.spec.source

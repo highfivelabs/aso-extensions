@@ -1,0 +1,451 @@
+diff --git a/v2/internal/reconcilers/arm/azure_generic_arm_reconciler_instance.go b/v2/internal/reconcilers/arm/azure_generic_arm_reconciler_instance.go
+index 4dcd701..5fbeaa6 100644
+--- a/v2/internal/reconcilers/arm/azure_generic_arm_reconciler_instance.go
++++ b/v2/internal/reconcilers/arm/azure_generic_arm_reconciler_instance.go
+@@ -477,6 +477,13 @@ func (r *azureDeploymentReconcilerInstance) BeginCreateOrUpdateResource(
+ 		if hashErr != nil {
+ 			return ctrl.Result{}, hashErr
+ 		}
++		// A kind whose PUT starts work is sent once for each change of its object.
++		if r.isSentAlready(hash) {
++			done, result, sentErr := r.followSent(ctx, armResource, reconcilePolicies)
++			if done || sentErr != nil {
++				return result, sentErr
++			}
++		}
+ 		applied, hasApplied := r.Obj.GetAnnotations()[AppliedHashAnnotation]
+ 		if !hasApplied || applied == hash {
+ 			found, diff, diffErr := r.liveDiff(ctx, armResource)
+@@ -485,7 +492,7 @@ func (r *azureDeploymentReconcilerInstance) BeginCreateOrUpdateResource(
+ 			}
+ 			if found && len(diff) == 0 {
+ 				r.Log.V(Status).Info("Azure holds the spec already; not sending it", "id", armResource.GetID())
+-				genruntime.AddAnnotation(r.Obj, AppliedHashAnnotation, hash)
++				r.recordSent(hash)
+ 				return ctrl.Result{}, r.handleCreateOrUpdateSuccess(ctx, ManageResource, reconcilePolicies)
+ 			}
+ 			if found {
+@@ -493,7 +500,15 @@ func (r *azureDeploymentReconcilerInstance) BeginCreateOrUpdateResource(
+ 			}
+ 		}
+ 		// Recorded as it is sent; a failure marks it NotApplied (handleCreateOrUpdateFailed).
+-		genruntime.AddAnnotation(r.Obj, AppliedHashAnnotation, hash)
++		if isSentWhenChanged(r.Extension) {
++			// Stored first: the work must not start again because the answer,
++			// or the manager, was lost.
++			if err = r.recordSending(ctx, armResource, hash); err != nil {
++				return ctrl.Result{}, err
++			}
++		} else {
++			r.recordSent(hash)
++		}
+ 	}
+ 
+ 	// Use conditions.SetConditionReasonAware here to override any Warning conditions set earlier in the reconciliation process.
+@@ -506,10 +521,18 @@ func (r *azureDeploymentReconcilerInstance) BeginCreateOrUpdateResource(
+ 	spec := armResource.Spec()
+ 	pollerResp, err := r.ARMConnection.Client().BeginCreateOrUpdateByID(ctx, armResource.GetID(), spec.GetAPIVersion(), spec)
+ 	if err != nil {
+-		return ctrl.Result{}, r.handleCreateOrUpdateFailed(err)
++		sending := r.Obj.GetAnnotations()[AppliedHashAnnotation]
++		failed := r.handleCreateOrUpdateFailed(err)
++		if isSentWhenChanged(r.Extension) && sending != "" && isOutcomeUnknown(err) {
++			genruntime.AddAnnotation(r.Obj, AppliedHashAnnotation, sending)
++		}
++		return ctrl.Result{}, failed
+ 	}
+ 
+ 	// Modified by High Five Labs: Azure has accepted it, whatever comes of it.
++	if isSentWhenChanged(r.Extension) {
++		r.recordAccepted()
++	}
+ 	if createdOnce {
+ 		genruntime.AddAnnotation(r.Obj, CreatedOnceAnnotation, "true")
+ 		if err := r.recordTags(armResource); err != nil {
+@@ -1053,7 +1076,17 @@ func (r *azureDeploymentReconcilerInstance) MonitorResourceCreation(
+ 	poller := r.ARMConnection.Client().ResumeCreatePoller(pollerID)
+ 	err := poller.Resume(ctx, r.ARMConnection.Client(), pollerResumeToken)
+ 	if err != nil {
+-		return r.resultBasedOnGenerationCount(), r.handleCreateOrUpdateFailed(err)
++		// Modified by High Five Labs: Azure had accepted it, so a kind whose PUT
++		// starts work keeps it as sent: the next reconcile looks what came of it.
++		if isSentWhenChanged(r.Extension) {
++			r.recordWorkFailed(err)
++		}
++		sent := r.Obj.GetAnnotations()[AppliedHashAnnotation]
++		err = r.handleCreateOrUpdateFailed(err)
++		if isSentWhenChanged(r.Extension) && sent != "" {
++			genruntime.AddAnnotation(r.Obj, AppliedHashAnnotation, sent)
++		}
++		return r.resultBasedOnGenerationCount(), err
+ 	}
+ 
+ 	if poller.Poller.Done() {
+diff --git a/v2/internal/reconcilers/arm/sent_when_changed.go b/v2/internal/reconcilers/arm/sent_when_changed.go
+new file mode 100644
+index 0000000..80355e3
+--- /dev/null
++++ b/v2/internal/reconcilers/arm/sent_when_changed.go
+@@ -0,0 +1,249 @@
++/*
++Copyright (c) Microsoft Corporation.
++Licensed under the MIT license.
++*/
++
++// Modified by High Five Labs: this file is new.
++
++package arm
++
++import (
++	"context"
++	"encoding/json"
++	"net"
++	"net/http"
++	"strconv"
++	"strings"
++
++	"github.com/Azure/azure-sdk-for-go/sdk/azcore"
++	"github.com/Azure/azure-sdk-for-go/sdk/azidentity"
++	"github.com/rotisserie/eris"
++	ctrl "sigs.k8s.io/controller-runtime"
++
++	. "github.com/Azure/azure-service-operator/v2/internal/logging"
++
++	"github.com/Azure/azure-service-operator/v2/internal/genericarmclient"
++	"github.com/Azure/azure-service-operator/v2/internal/util/kubeclient"
++	"github.com/Azure/azure-service-operator/v2/pkg/common/annotations"
++	"github.com/Azure/azure-service-operator/v2/pkg/genruntime"
++	"github.com/Azure/azure-service-operator/v2/pkg/genruntime/conditions"
++	"github.com/Azure/azure-service-operator/v2/pkg/genruntime/extensions"
++)
++
++// AppliedGenerationAnnotation is on an object of a kind that is sent only when
++// its object changed: the metadata.generation whose body was sent last. With
++// the same generation, another body comes from a Secret or a ConfigMap.
++const AppliedGenerationAnnotation = "krm.hfl.dev/applied-generation"
++
++// WorkFailedAnnotation is on an object of such a kind whose work Azure
++// accepted and then failed: what Azure said, which no later read shows.
++const WorkFailedAnnotation = "krm.hfl.dev/work-failed"
++
++// OutcomeUnknown is before the hash in AppliedHashAnnotation from just before
++// a PUT of such a kind until Azure answers it. It stays there when no answer
++// came or the manager stopped: Azure may have started the work. It is
++// OutcomeUnread when Azure had no such resource just before, or showed another
++// value, so that a read tells whether Azure took it.
++const (
++	OutcomeUnknown = "outcome-unknown:"
++	OutcomeUnread  = "outcome-unread:"
++)
++
++// isSentWhenChanged is whether a kind's extension says that its PUT starts
++// work, and is sent only when the object changed.
++func isSentWhenChanged(extension any) bool {
++	kind, ok := extension.(extensions.SentWhenChanged)
++	return ok && kind.SentWhenChanged()
++}
++
++// recordSent notes that Azure was sent the body with this hash, or has it.
++func (r *azureDeploymentReconcilerInstance) recordSent(hash string) {
++	genruntime.AddAnnotation(r.Obj, AppliedHashAnnotation, hash)
++	if isSentWhenChanged(r.Extension) {
++		r.recordGeneration()
++	}
++}
++
++func (r *azureDeploymentReconcilerInstance) recordGeneration() {
++	genruntime.AddAnnotation(r.Obj, AppliedGenerationAnnotation, strconv.FormatInt(r.Obj.GetGeneration(), 10))
++}
++
++// recordSending notes, on the stored object, that the body with this hash is
++// about to be sent.
++func (r *azureDeploymentReconcilerInstance) recordSending(ctx context.Context, armResource genruntime.ARMResource, hash string) error {
++	differs, err := r.showsAnother(ctx, armResource)
++	if err != nil {
++		return r.MakeReadyConditionImpactingErrorFromError(err)
++	}
++	outcome := OutcomeUnknown
++	if differs {
++		outcome = OutcomeUnread
++	}
++	genruntime.AddAnnotation(r.Obj, AppliedHashAnnotation, outcome+hash)
++	genruntime.RemoveAnnotation(r.Obj, WorkFailedAnnotation)
++	r.recordGeneration()
++	return eris.Wrapf(r.KubeClient.CommitObject(ctx, r.Obj, kubeclient.SpecOnly), "noting that %q is about to be sent", r.Obj.AzureName())
++}
++
++// recordAccepted notes that Azure accepted the body recordSending noted.
++func (r *azureDeploymentReconcilerInstance) recordAccepted() {
++	genruntime.AddAnnotation(r.Obj, AppliedHashAnnotation, sentHash(r.Obj.GetAnnotations()[AppliedHashAnnotation]))
++}
++
++// sentHash is the hash in a value of AppliedHashAnnotation.
++func sentHash(applied string) string {
++	return strings.TrimPrefix(strings.TrimPrefix(applied, OutcomeUnread), OutcomeUnknown)
++}
++
++// recordWorkFailed keeps what Azure said when the work it accepted failed. An
++// error of the read that asked for it is not that.
++func (r *azureDeploymentReconcilerInstance) recordWorkFailed(err error) {
++	var response *azcore.ResponseError
++	if !eris.As(err, &response) || response.StatusCode >= http.StatusMultipleChoices {
++		return
++	}
++	message := []rune(err.Error())
++	genruntime.AddAnnotation(r.Obj, WorkFailedAnnotation, string(message[:min(len(message), 1000)]))
++}
++
++// isOutcomeUnknown is whether Azure may have accepted a PUT that ended with
++// err: it did not refuse it, and the request may have reached it.
++func isOutcomeUnknown(err error) bool {
++	var (
++		response *azcore.ResponseError
++		signIn   *azidentity.AuthenticationFailedError
++		lookup   *net.DNSError
++		network  *net.OpError
++	)
++	if eris.As(err, &signIn) || eris.As(err, &lookup) || eris.As(err, &network) && network.Op == "dial" {
++		return false // It was never sent.
++	}
++	return !eris.As(err, &response) ||
++		response.StatusCode == http.StatusRequestTimeout ||
++		response.StatusCode >= http.StatusInternalServerError
++}
++
++// isSentAlready is whether the object, of a kind that is sent only when its
++// object changed, is as it was when it was last sent: the body is the same, or
++// the object is. A PUT that Azure refused started nothing and is not one.
++func (r *azureDeploymentReconcilerInstance) isSentAlready(hash string) bool {
++	if !isSentWhenChanged(r.Extension) {
++		return false
++	}
++	applied, ok := r.Obj.GetAnnotations()[AppliedHashAnnotation]
++	if !ok || applied == NotApplied {
++		return false
++	}
++	generation := strconv.FormatInt(r.Obj.GetGeneration(), 10)
++	return sentHash(applied) == hash ||
++		r.Obj.GetAnnotations()[AppliedGenerationAnnotation] == generation
++}
++
++// followSent ends the reconcile of an object that was sent already with what
++// Azure says came of it. It is not done when Azure has no such resource, or
++// shows another value than a PUT without an answer would have set: it is then
++// sent.
++func (r *azureDeploymentReconcilerInstance) followSent(
++	ctx context.Context,
++	armResource genruntime.ARMResource,
++	reconcilePolicies annotations.ResolvedReconcilePolicies,
++) (bool, ctrl.Result, error) {
++	found, state, _, err := r.provisioningState(ctx, armResource)
++	switch {
++	case err != nil:
++		return true, ctrl.Result{}, r.MakeReadyConditionImpactingErrorFromError(err)
++	case !found:
++		return false, ctrl.Result{}, nil
++	case state != "" && !strings.EqualFold(state, "Succeeded") && !endedWithoutSuccess(state):
++		// Azure is still at it, and the poller that followed that is gone (a
++		// restart, a failed poll): look again later.
++		r.Log.V(Status).Info("Azure is working on the resource; waiting", "id", armResource.GetID(), "state", state)
++		conditions.SetConditionReasonAware(r.Obj, r.PositiveConditions.Ready.Reconciling(r.Obj.GetGeneration()))
++		return true, ctrl.Result{Requeue: true}, nil
++	}
++
++	if applied := r.Obj.GetAnnotations()[AppliedHashAnnotation]; applied != sentHash(applied) {
++		differs, readErr := r.showsAnother(ctx, armResource)
++		switch {
++		case readErr != nil:
++			return true, ctrl.Result{}, r.MakeReadyConditionImpactingErrorFromError(readErr)
++		case differs:
++			return false, ctrl.Result{}, nil // Azure did not take it.
++		case strings.HasPrefix(applied, OutcomeUnknown):
++			// Neither is safe: to send it, which may start the work twice, or
++			// to call it done, which may lose the change.
++			return true, ctrl.Result{}, conditions.NewReadyConditionImpactingError(
++				eris.Errorf("Azure's answer to the last PUT of %q was lost, and it changed nothing that Azure shows, so whether Azure took it is not known. "+
++					"Sending it may start the work twice, so it is sent again when the object changes", armResource.GetID()),
++				conditions.ConditionSeverityError, conditions.ReasonFailed)
++		}
++	}
++	r.recordAccepted()
++	r.recordGeneration()
++
++	failure := r.Obj.GetAnnotations()[WorkFailedAnnotation]
++	if failure == "" && endedWithoutSuccess(state) {
++		failure = "the provisioningState is " + state
++	}
++	if failure != "" {
++		return true, ctrl.Result{}, conditions.NewReadyConditionImpactingError(
++			eris.Errorf("the work of %q failed. Sending it starts the work again, so it is sent again when the object changes: %s",
++				armResource.GetID(), failure),
++			conditions.ConditionSeverityError, conditions.ReasonFailed)
++	}
++	r.Log.V(Status).Info("The object is as it was when it was sent; not sending it", "id", armResource.GetID())
++	return true, ctrl.Result{}, r.handleCreateOrUpdateSuccess(ctx, ManageResource, reconcilePolicies)
++}
++
++// showsAnother is whether Azure has no resource with the ID of armResource, or
++// shows another value than its body sets. What Azure leaves out, such as a
++// password, is no difference here.
++func (r *azureDeploymentReconcilerInstance) showsAnother(ctx context.Context, armResource genruntime.ARMResource) (bool, error) {
++	spec := armResource.Spec()
++	raw, err := json.Marshal(spec)
++	if err != nil {
++		return false, eris.Wrapf(err, "serializing the body of %q", armResource.GetID())
++	}
++	body, live := map[string]any{}, map[string]any{}
++	if err = json.Unmarshal(raw, &body); err != nil {
++		return false, eris.Wrapf(err, "reading the body of %q", armResource.GetID())
++	}
++	if _, err = r.read(ctx, r.Obj, armResource.GetID(), spec.GetAPIVersion(), &live); err != nil {
++		if genericarmclient.IsNotFoundError(err) {
++			return true, nil
++		}
++		return false, eris.Wrapf(err, "reading %q", armResource.GetID())
++	}
++	shown, _ := shownPart(body, live).(map[string]any)
++	return len(r.Differ(shown, live)) > 0, nil
++}
++
++// shownPart is body without the values that live leaves out.
++func shownPart(body any, live any) any {
++	switch b := body.(type) {
++	case map[string]any:
++		l, ok := live.(map[string]any)
++		if !ok {
++			return body
++		}
++		part := make(map[string]any, len(b))
++		for key, value := range b {
++			if l[key] != nil {
++				part[key] = shownPart(value, l[key])
++			}
++		}
++		return part
++	case []any:
++		l, ok := live.([]any)
++		if !ok || len(l) != len(b) {
++			return body
++		}
++		part := make([]any, len(b))
++		for i := range b {
++			part[i] = shownPart(b[i], l[i])
++		}
++		return part
++	default:
++		return body
++	}
++}
+diff --git a/v2/internal/reconcilers/arm/sent_when_changed_test.go b/v2/internal/reconcilers/arm/sent_when_changed_test.go
+new file mode 100644
+index 0000000..b975f25
+--- /dev/null
++++ b/v2/internal/reconcilers/arm/sent_when_changed_test.go
+@@ -0,0 +1,84 @@
++/*
++Copyright (c) Microsoft Corporation.
++Licensed under the MIT license.
++*/
++
++// Modified by High Five Labs: this file is new.
++
++package arm
++
++import (
++	"context"
++	"net"
++	"net/url"
++	"testing"
++
++	"github.com/Azure/azure-sdk-for-go/sdk/azcore"
++	. "github.com/onsi/gomega"
++	"github.com/rotisserie/eris"
++
++	"github.com/Azure/azure-service-operator/v2/internal/genericarmclient"
++)
++
++func Test_IsOutcomeUnknown(t *testing.T) {
++	t.Parallel()
++
++	refused := func(status int) error {
++		return eris.Wrap(genericarmclient.NewCloudError(&azcore.ResponseError{StatusCode: status}), "sending")
++	}
++	cases := map[string]struct {
++		err  error
++		want bool
++	}{
++		"bad request":  {refused(400), false},
++		"conflict":     {refused(409), false},
++		"throttled":    {refused(429), false},
++		"timeout":      {refused(408), true},
++		"server error": {refused(500), true},
++		"no answer":    {refused(504), true},
++		"cancelled":    {context.Canceled, true},
++		"not reached":  {&url.Error{Op: "Put", Err: &net.OpError{Op: "dial", Err: eris.New("connection refused")}}, false},
++		"no such host": {&url.Error{Op: "Put", Err: &net.OpError{Op: "dial", Err: &net.DNSError{Name: "x"}}}, false},
++		"cut off":      {&url.Error{Op: "Put", Err: &net.OpError{Op: "read", Err: eris.New("connection reset by peer")}}, true},
++		"no response":  {eris.New("EOF"), true},
++	}
++	for name, c := range cases {
++		t.Run(name, func(t *testing.T) {
++			t.Parallel()
++			g := NewGomegaWithT(t)
++			g.Expect(isOutcomeUnknown(c.err)).To(Equal(c.want))
++		})
++	}
++}
++
++func Test_ShownPart(t *testing.T) {
++	t.Parallel()
++	g := NewGomegaWithT(t)
++
++	body := map[string]any{
++		"location": "westus",
++		"properties": map[string]any{
++			"password": "p",
++			"script":   "new",
++			"params":   []any{map[string]any{"name": "a", "value": "v"}},
++			"list":     []any{"a", "b"},
++		},
++	}
++	live := map[string]any{
++		"location": "westus",
++		"properties": map[string]any{
++			"password": nil,
++			"script":   "old",
++			"params":   []any{map[string]any{"name": "a"}},
++			"list":     []any{"a"},
++		},
++	}
++	g.Expect(shownPart(body, live)).To(Equal(map[string]any{
++		"location": "westus",
++		"properties": map[string]any{
++			"script": "new",
++			"params": []any{map[string]any{"name": "a"}},
++			"list":   []any{"a", "b"},
++		},
++	}))
++}
+diff --git a/v2/pkg/genruntime/extensions/sent_when_changed.go b/v2/pkg/genruntime/extensions/sent_when_changed.go
+new file mode 100644
+index 0000000..de93e58
+--- /dev/null
++++ b/v2/pkg/genruntime/extensions/sent_when_changed.go
+@@ -0,0 +1,17 @@
++/*
++ * Copyright (c) Microsoft Corporation.
++ * Licensed under the MIT license.
++ */
++
++// Modified by High Five Labs: a new extension interface.
++
++package extensions
++
++// SentWhenChanged is implemented by resources whose PUT starts work each time, such as a build or a script on a virtual
++// machine. The reconciler sends one PUT for each change of the Kubernetes object's spec, and another when Azure has the
++// resource no longer. None follows because Azure's GET leaves out something the spec sets, because a Secret or ConfigMap
++// has a new value, or because the work failed, which the Ready condition reports.
++type SentWhenChanged interface {
++	// SentWhenChanged is whether a PUT is sent only when the object changed.
++	SentWhenChanged() bool
++}

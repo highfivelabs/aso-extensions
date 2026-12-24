@@ -437,42 +437,36 @@ spec:
             == oldSelf.spec.azureName)'
         - fieldPath: .spec.addressClassification
           message: 'spec.addressClassification cannot be changed, added or removed
-            after create: Azure takes no change to this resource; delete the object
-            and create it again'
+            after create: this kind is sent to Azure once, and deleting the object
+            deletes what it made'
           reason: FieldValueForbidden
           rule: '!has(oldSelf.spec) || (has(self.spec) && has(self.spec.addressClassification)
             == has(oldSelf.spec.addressClassification) && (!has(self.spec.addressClassification)
             || self.spec.addressClassification == oldSelf.spec.addressClassification))'
         - fieldPath: .spec.contactDetails
           message: 'spec.contactDetails cannot be changed, added or removed after
-            create: Azure takes no change to this resource; delete the object and
-            create it again'
+            create: this kind is sent to Azure once, and deleting the object deletes
+            what it made'
           reason: FieldValueForbidden
           rule: '!has(oldSelf.spec) || (has(self.spec) && has(self.spec.contactDetails)
             == has(oldSelf.spec.contactDetails) && (!has(self.spec.contactDetails)
             || self.spec.contactDetails == oldSelf.spec.contactDetails))'
         - fieldPath: .spec.location
           message: 'spec.location cannot be changed, added or removed after create:
-            Azure takes no change to this resource; delete the object and create it
-            again'
+            this kind is sent to Azure once, and deleting the object deletes what
+            it made'
           reason: FieldValueForbidden
           rule: '!has(oldSelf.spec) || (has(self.spec) && has(self.spec.location)
             == has(oldSelf.spec.location) && (!has(self.spec.location) || self.spec.location
             == oldSelf.spec.location))'
         - fieldPath: .spec.shippingAddress
           message: 'spec.shippingAddress cannot be changed, added or removed after
-            create: Azure takes no change to this resource; delete the object and
-            create it again'
+            create: this kind is sent to Azure once, and deleting the object deletes
+            what it made'
           reason: FieldValueForbidden
           rule: '!has(oldSelf.spec) || (has(self.spec) && has(self.spec.shippingAddress)
             == has(oldSelf.spec.shippingAddress) && (!has(self.spec.shippingAddress)
             || self.spec.shippingAddress == oldSelf.spec.shippingAddress))'
-        - fieldPath: .spec.tags
-          message: 'spec.tags cannot be changed, added or removed after create: Azure
-            takes no change to this resource; delete the object and create it again'
-          reason: FieldValueForbidden
-          rule: '!has(oldSelf.spec) || (has(self.spec) && has(self.spec.tags) == has(oldSelf.spec.tags)
-            && (!has(self.spec.tags) || self.spec.tags == oldSelf.spec.tags))'
     served: true
     storage: true
     subresources:

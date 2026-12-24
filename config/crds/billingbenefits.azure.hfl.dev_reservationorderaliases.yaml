@@ -561,116 +561,116 @@ spec:
             == oldSelf.spec.azureName)'
         - fieldPath: .spec.appliedScopeProperties
           message: 'spec.appliedScopeProperties cannot be changed, added or removed
-            after create: Azure takes no change to this resource; delete the object
-            and create it again'
+            after create: this kind is sent to Azure once, and deleting the object
+            deletes what it made'
           reason: FieldValueForbidden
           rule: '!has(oldSelf.spec) || (has(self.spec) && has(self.spec.appliedScopeProperties)
             == has(oldSelf.spec.appliedScopeProperties) && (!has(self.spec.appliedScopeProperties)
             || self.spec.appliedScopeProperties == oldSelf.spec.appliedScopeProperties))'
         - fieldPath: .spec.appliedScopeType
           message: 'spec.appliedScopeType cannot be changed, added or removed after
-            create: Azure takes no change to this resource; delete the object and
-            create it again'
+            create: this kind is sent to Azure once, and deleting the object deletes
+            what it made'
           reason: FieldValueForbidden
           rule: '!has(oldSelf.spec) || (has(self.spec) && has(self.spec.appliedScopeType)
             == has(oldSelf.spec.appliedScopeType) && (!has(self.spec.appliedScopeType)
             || self.spec.appliedScopeType == oldSelf.spec.appliedScopeType))'
         - fieldPath: .spec.benefitStartTime
           message: 'spec.benefitStartTime cannot be changed, added or removed after
-            create: Azure takes no change to this resource; delete the object and
-            create it again'
+            create: this kind is sent to Azure once, and deleting the object deletes
+            what it made'
           reason: FieldValueForbidden
           rule: '!has(oldSelf.spec) || (has(self.spec) && has(self.spec.benefitStartTime)
             == has(oldSelf.spec.benefitStartTime) && (!has(self.spec.benefitStartTime)
             || self.spec.benefitStartTime == oldSelf.spec.benefitStartTime))'
         - fieldPath: .spec.billingPlan
           message: 'spec.billingPlan cannot be changed, added or removed after create:
-            Azure takes no change to this resource; delete the object and create it
-            again'
+            this kind is sent to Azure once, and deleting the object deletes what
+            it made'
           reason: FieldValueForbidden
           rule: '!has(oldSelf.spec) || (has(self.spec) && has(self.spec.billingPlan)
             == has(oldSelf.spec.billingPlan) && (!has(self.spec.billingPlan) || self.spec.billingPlan
             == oldSelf.spec.billingPlan))'
         - fieldPath: .spec.billingScopeReference
           message: 'spec.billingScopeReference cannot be changed, added or removed
-            after create: Azure takes no change to this resource; delete the object
-            and create it again'
+            after create: this kind is sent to Azure once, and deleting the object
+            deletes what it made'
           reason: FieldValueForbidden
           rule: '!has(oldSelf.spec) || (has(self.spec) && has(self.spec.billingScopeReference)
             == has(oldSelf.spec.billingScopeReference) && (!has(self.spec.billingScopeReference)
             || self.spec.billingScopeReference == oldSelf.spec.billingScopeReference))'
         - fieldPath: .spec.displayName
           message: 'spec.displayName cannot be changed, added or removed after create:
-            Azure takes no change to this resource; delete the object and create it
-            again'
+            this kind is sent to Azure once, and deleting the object deletes what
+            it made'
           reason: FieldValueForbidden
           rule: '!has(oldSelf.spec) || (has(self.spec) && has(self.spec.displayName)
             == has(oldSelf.spec.displayName) && (!has(self.spec.displayName) || self.spec.displayName
             == oldSelf.spec.displayName))'
         - fieldPath: .spec.location
           message: 'spec.location cannot be changed, added or removed after create:
-            Azure takes no change to this resource; delete the object and create it
-            again'
+            this kind is sent to Azure once, and deleting the object deletes what
+            it made'
           reason: FieldValueForbidden
           rule: '!has(oldSelf.spec) || (has(self.spec) && has(self.spec.location)
             == has(oldSelf.spec.location) && (!has(self.spec.location) || self.spec.location
             == oldSelf.spec.location))'
         - fieldPath: .spec.quantity
           message: 'spec.quantity cannot be changed, added or removed after create:
-            Azure takes no change to this resource; delete the object and create it
-            again'
+            this kind is sent to Azure once, and deleting the object deletes what
+            it made'
           reason: FieldValueForbidden
           rule: '!has(oldSelf.spec) || (has(self.spec) && has(self.spec.quantity)
             == has(oldSelf.spec.quantity) && (!has(self.spec.quantity) || self.spec.quantity
             == oldSelf.spec.quantity))'
         - fieldPath: .spec.renew
-          message: 'spec.renew cannot be changed, added or removed after create: Azure
-            takes no change to this resource; delete the object and create it again'
+          message: 'spec.renew cannot be changed, added or removed after create: this
+            kind is sent to Azure once, and deleting the object deletes what it made'
           reason: FieldValueForbidden
           rule: '!has(oldSelf.spec) || (has(self.spec) && has(self.spec.renew) ==
             has(oldSelf.spec.renew) && (!has(self.spec.renew) || self.spec.renew ==
             oldSelf.spec.renew))'
         - fieldPath: .spec.renewAction
           message: 'spec.renewAction cannot be changed, added or removed after create:
-            Azure takes no change to this resource; delete the object and create it
-            again'
+            this kind is sent to Azure once, and deleting the object deletes what
+            it made'
           reason: FieldValueForbidden
           rule: '!has(oldSelf.spec) || (has(self.spec) && has(self.spec.renewAction)
             == has(oldSelf.spec.renewAction) && (!has(self.spec.renewAction) || self.spec.renewAction
             == oldSelf.spec.renewAction))'
         - fieldPath: .spec.reservedResourceProperties
           message: 'spec.reservedResourceProperties cannot be changed, added or removed
-            after create: Azure takes no change to this resource; delete the object
-            and create it again'
+            after create: this kind is sent to Azure once, and deleting the object
+            deletes what it made'
           reason: FieldValueForbidden
           rule: '!has(oldSelf.spec) || (has(self.spec) && has(self.spec.reservedResourceProperties)
             == has(oldSelf.spec.reservedResourceProperties) && (!has(self.spec.reservedResourceProperties)
             || self.spec.reservedResourceProperties == oldSelf.spec.reservedResourceProperties))'
         - fieldPath: .spec.reservedResourceType
           message: 'spec.reservedResourceType cannot be changed, added or removed
-            after create: Azure takes no change to this resource; delete the object
-            and create it again'
+            after create: this kind is sent to Azure once, and deleting the object
+            deletes what it made'
           reason: FieldValueForbidden
           rule: '!has(oldSelf.spec) || (has(self.spec) && has(self.spec.reservedResourceType)
             == has(oldSelf.spec.reservedResourceType) && (!has(self.spec.reservedResourceType)
             || self.spec.reservedResourceType == oldSelf.spec.reservedResourceType))'
         - fieldPath: .spec.reviewDateTime
           message: 'spec.reviewDateTime cannot be changed, added or removed after
-            create: Azure takes no change to this resource; delete the object and
-            create it again'
+            create: this kind is sent to Azure once, and deleting the object deletes
+            what it made'
           reason: FieldValueForbidden
           rule: '!has(oldSelf.spec) || (has(self.spec) && has(self.spec.reviewDateTime)
             == has(oldSelf.spec.reviewDateTime) && (!has(self.spec.reviewDateTime)
             || self.spec.reviewDateTime == oldSelf.spec.reviewDateTime))'
         - fieldPath: .spec.sku
-          message: 'spec.sku cannot be changed, added or removed after create: Azure
-            takes no change to this resource; delete the object and create it again'
+          message: 'spec.sku cannot be changed, added or removed after create: this
+            kind is sent to Azure once, and deleting the object deletes what it made'
           reason: FieldValueForbidden
           rule: '!has(oldSelf.spec) || (has(self.spec) && has(self.spec.sku) == has(oldSelf.spec.sku)
             && (!has(self.spec.sku) || self.spec.sku == oldSelf.spec.sku))'
         - fieldPath: .spec.term
-          message: 'spec.term cannot be changed, added or removed after create: Azure
-            takes no change to this resource; delete the object and create it again'
+          message: 'spec.term cannot be changed, added or removed after create: this
+            kind is sent to Azure once, and deleting the object deletes what it made'
           reason: FieldValueForbidden
           rule: '!has(oldSelf.spec) || (has(self.spec) && has(self.spec.term) == has(oldSelf.spec.term)
             && (!has(self.spec.term) || self.spec.term == oldSelf.spec.term))'

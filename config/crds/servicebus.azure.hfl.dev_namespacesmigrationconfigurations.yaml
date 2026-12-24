@@ -319,16 +319,16 @@ spec:
             && has(self.spec.owner) && self.spec.owner == oldSelf.spec.owner)'
         - fieldPath: .spec.postMigrationName
           message: 'spec.postMigrationName cannot be changed, added or removed after
-            create: Azure takes no change to this resource; delete the object and
-            create it again'
+            create: this kind is sent to Azure once, and deleting the object deletes
+            what it made'
           reason: FieldValueForbidden
           rule: '!has(oldSelf.spec) || (has(self.spec) && has(self.spec.postMigrationName)
             == has(oldSelf.spec.postMigrationName) && (!has(self.spec.postMigrationName)
             || self.spec.postMigrationName == oldSelf.spec.postMigrationName))'
         - fieldPath: .spec.targetNamespaceReference
           message: 'spec.targetNamespaceReference cannot be changed, added or removed
-            after create: Azure takes no change to this resource; delete the object
-            and create it again'
+            after create: this kind is sent to Azure once, and deleting the object
+            deletes what it made'
           reason: FieldValueForbidden
           rule: '!has(oldSelf.spec) || (has(self.spec) && has(self.spec.targetNamespaceReference)
             == has(oldSelf.spec.targetNamespaceReference) && (!has(self.spec.targetNamespaceReference)

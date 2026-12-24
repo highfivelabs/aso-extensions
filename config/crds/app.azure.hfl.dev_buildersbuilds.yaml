@@ -506,16 +506,16 @@ spec:
             == oldSelf.spec.azureName)'
         - fieldPath: .spec.configuration
           message: 'spec.configuration cannot be changed, added or removed after create:
-            Azure takes no change to this resource; delete the object and create it
-            again'
+            this kind is sent to Azure once, and deleting the object deletes what
+            it made'
           reason: FieldValueForbidden
           rule: '!has(oldSelf.spec) || (has(self.spec) && has(self.spec.configuration)
             == has(oldSelf.spec.configuration) && (!has(self.spec.configuration) ||
             self.spec.configuration == oldSelf.spec.configuration))'
         - fieldPath: .spec.destinationContainerRegistry
           message: 'spec.destinationContainerRegistry cannot be changed, added or
-            removed after create: Azure takes no change to this resource; delete the
-            object and create it again'
+            removed after create: this kind is sent to Azure once, and deleting the
+            object deletes what it made'
           reason: FieldValueForbidden
           rule: '!has(oldSelf.spec) || (has(self.spec) && has(self.spec.destinationContainerRegistry)
             == has(oldSelf.spec.destinationContainerRegistry) && (!has(self.spec.destinationContainerRegistry)

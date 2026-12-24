@@ -1680,50 +1680,44 @@ spec:
             == oldSelf.spec.azureName)'
         - fieldPath: .spec.addressDetails
           message: 'spec.addressDetails cannot be changed, added or removed after
-            create: Azure takes no change to this resource; delete the object and
-            create it again'
+            create: this kind is sent to Azure once, and deleting the object deletes
+            what it made'
           reason: FieldValueForbidden
           rule: '!has(oldSelf.spec) || (has(self.spec) && has(self.spec.addressDetails)
             == has(oldSelf.spec.addressDetails) && (!has(self.spec.addressDetails)
             || self.spec.addressDetails == oldSelf.spec.addressDetails))'
         - fieldPath: .spec.identity
           message: 'spec.identity cannot be changed, added or removed after create:
-            Azure takes no change to this resource; delete the object and create it
-            again'
+            this kind is sent to Azure once, and deleting the object deletes what
+            it made'
           reason: FieldValueForbidden
           rule: '!has(oldSelf.spec) || (has(self.spec) && has(self.spec.identity)
             == has(oldSelf.spec.identity) && (!has(self.spec.identity) || self.spec.identity
             == oldSelf.spec.identity))'
         - fieldPath: .spec.location
           message: 'spec.location cannot be changed, added or removed after create:
-            Azure takes no change to this resource; delete the object and create it
-            again'
+            this kind is sent to Azure once, and deleting the object deletes what
+            it made'
           reason: FieldValueForbidden
           rule: '!has(oldSelf.spec) || (has(self.spec) && has(self.spec.location)
             == has(oldSelf.spec.location) && (!has(self.spec.location) || self.spec.location
             == oldSelf.spec.location))'
         - fieldPath: .spec.orderId
           message: 'spec.orderId cannot be changed, added or removed after create:
-            Azure takes no change to this resource; delete the object and create it
-            again'
+            this kind is sent to Azure once, and deleting the object deletes what
+            it made'
           reason: FieldValueForbidden
           rule: '!has(oldSelf.spec) || (has(self.spec) && has(self.spec.orderId) ==
             has(oldSelf.spec.orderId) && (!has(self.spec.orderId) || self.spec.orderId
             == oldSelf.spec.orderId))'
         - fieldPath: .spec.orderItemDetails
           message: 'spec.orderItemDetails cannot be changed, added or removed after
-            create: Azure takes no change to this resource; delete the object and
-            create it again'
+            create: this kind is sent to Azure once, and deleting the object deletes
+            what it made'
           reason: FieldValueForbidden
           rule: '!has(oldSelf.spec) || (has(self.spec) && has(self.spec.orderItemDetails)
             == has(oldSelf.spec.orderItemDetails) && (!has(self.spec.orderItemDetails)
             || self.spec.orderItemDetails == oldSelf.spec.orderItemDetails))'
-        - fieldPath: .spec.tags
-          message: 'spec.tags cannot be changed, added or removed after create: Azure
-            takes no change to this resource; delete the object and create it again'
-          reason: FieldValueForbidden
-          rule: '!has(oldSelf.spec) || (has(self.spec) && has(self.spec.tags) == has(oldSelf.spec.tags)
-            && (!has(self.spec.tags) || self.spec.tags == oldSelf.spec.tags))'
     served: true
     storage: true
     subresources:

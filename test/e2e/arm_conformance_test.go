@@ -145,7 +145,8 @@ type conformanceFixture struct {
 	// so), so the change of tags is not checked.
 	keeps bool
 	// once: a PUT creates the resource and cannot update it, so a change
-	// of the spec is refused and no reconcile sends a second PUT.
+	// of the spec is refused, but for the tags, and no reconcile sends a
+	// second PUT.
 	once bool
 	// propertyTags: the kind's tags are in the resource's properties, not
 	// beside them (Dev Center's catalogs and schedules, Device
@@ -338,7 +339,7 @@ func conformance(t *testing.T, gvk schema.GroupVersionKind, meta genruntime.ARMM
 			t.Fatalf("%s: %d PUTs, want 1", gvk.Kind, n)
 		}
 	}
-	if hasTagMap(specSchema) && !fix.keeps && !fix.once {
+	if hasTagMap(specSchema) && !fix.keeps {
 		if err := change(t, obj, func(obj *unstructured.Unstructured) {
 			if err := unstructured.SetNestedField(obj.Object, map[string]any{"conformance": "2"}, "spec", "tags"); err != nil {
 				t.Fatal(err)
@@ -356,6 +357,9 @@ func conformance(t *testing.T, gvk schema.GroupVersionKind, meta genruntime.ARMM
 			return nil
 		})
 		eventually(t, timeout, gvk.Kind+" Ready after the change", readyUnstructured(obj))
+		if n := requests("PUT", id); fix.once && n != 1 {
+			t.Fatalf("%s: %d PUTs after a change of the tags, want 1", gvk.Kind, n)
+		}
 	}
 
 	if err := k8s.Delete(ctx, obj); err != nil {
@@ -422,13 +426,9 @@ func hasTagMap(s apiextensionsv1.JSONSchemaProps) bool {
 }
 
 // onceChange is a change of the spec the schema accepts, so that only a
-// write-once rule refuses it: other tags, or else a field the object does not
-// set, at the top or within one it does, or else another value of a free
-// string it does.
+// write-once rule refuses it: a field the object does not set, at the top or
+// within one it does, or else another value of a free string it does.
 func onceChange(c *conformanceContext, s apiextensionsv1.JSONSchemaProps, spec map[string]any) ([]string, any) {
-	if hasTagMap(s) {
-		return []string{"tags"}, map[string]any{"conformance": "2"}
-	}
 	names := azureFields(s)
 	for _, name := range names {
 		if _, set := spec[name]; !set {
@@ -449,11 +449,12 @@ func onceChange(c *conformanceContext, s apiextensionsv1.JSONSchemaProps, spec m
 }
 
 // azureFields are the spec's fields without those that have rules of their own
-// (the owner, the name) or are not Azure's (operatorSpec).
+// (the owner, the name), may always change (the tags) or are not Azure's
+// (operatorSpec).
 func azureFields(s apiextensionsv1.JSONSchemaProps) []string {
 	var names []string
 	for _, name := range sortedNames(s.Properties) {
-		if name != "owner" && name != "azureName" && name != "operatorSpec" {
+		if name != "owner" && name != "azureName" && name != "operatorSpec" && name != "tags" {
 			names = append(names, name)
 		}
 	}

@@ -236,6 +236,13 @@ type ARM struct {
 	// deploymentRuns counts each template deployment's runs, by lower-case
 	// deployment ID (deployments.go).
 	deploymentRuns map[string]int
+	// For tests, by lower-case ID (tagsapi.go): leftOut names what a GET of a
+	// resource leaves out of its properties, failing holds the resources whose
+	// next PUT Azure accepts and then fails, and unanswered those whose next
+	// PUT ends without an answer, true when Azure did as it says.
+	leftOut    map[string][]string
+	failing    map[string]bool
+	unanswered map[string]bool
 }
 
 // New returns an empty fake Resource Manager.
@@ -394,6 +401,9 @@ func (a *ARM) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	if a.serveUnlockDelete(rec, r, path) {
 		return
 	}
+	if a.serveTags(rec, r, path) {
+		return
+	}
 	if a.serveListed(rec, r, path) {
 		return
 	}
@@ -471,7 +481,7 @@ func (a *ARM) serveResource(w http.ResponseWriter, r *http.Request, id string) {
 			writeError(w, http.StatusNotFound, "ResourceNotFound", "The resource "+id+" was not found.")
 			return
 		}
-		writeJSON(w, http.StatusOK, a.render(id, *res))
+		writeJSON(w, http.StatusOK, a.shown(id, a.render(id, *res)))
 	case http.MethodHead:
 		// CheckExistence, which ASO's reconciler uses for a resource with
 		// no GET (an API Management workspace group's users): 204 or 404.
@@ -481,6 +491,14 @@ func (a *ARM) serveResource(w http.ResponseWriter, r *http.Request, id string) {
 			w.WriteHeader(http.StatusNotFound)
 		}
 	case http.MethodPut:
+		if taken, ok := a.unanswered[key]; ok {
+			delete(a.unanswered, key)
+			if taken {
+				a.serveResource(&recorder{ResponseWriter: noAnswer{http.Header{}}}, r, id)
+			}
+			writeError(w, http.StatusGatewayTimeout, "GatewayTimeout", "The gateway did not receive a response in time.")
+			return
+		}
 		if l := a.lockOver(id, "ReadOnly"); l != nil {
 			writeScopeLocked(w, r.Method, id, l)
 			return
@@ -805,7 +823,13 @@ func (a *ARM) serveResource(w http.ResponseWriter, r *http.Request, id string) {
 		if erAfter != nil {
 			erAfter()
 		}
-		writeJSON(w, status, a.render(id, res))
+		if a.failing[key] {
+			delete(a.failing, key)
+			props["provisioningState"] = "Failed"
+			writeJSON(w, http.StatusCreated, withState(a.shown(id, a.render(id, res)), "Creating"))
+			return
+		}
+		writeJSON(w, status, a.shown(id, a.render(id, res)))
 	case http.MethodDelete:
 		if isScheduleRequest(id) {
 			writeError(w, http.StatusMethodNotAllowed, "MethodNotAllowed", "A schedule request cannot be deleted; undo it with another request (AdminRemove, SelfDeactivate).")

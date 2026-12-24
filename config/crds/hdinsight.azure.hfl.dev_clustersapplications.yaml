@@ -1156,25 +1156,19 @@ spec:
             == 0 || (has(self.spec) && has(self.spec.azureName) && self.spec.azureName
             == oldSelf.spec.azureName)'
         - fieldPath: .spec.etag
-          message: 'spec.etag cannot be changed, added or removed after create: Azure
-            takes no change to this resource; delete the object and create it again'
+          message: 'spec.etag cannot be changed, added or removed after create: this
+            kind is sent to Azure once, and deleting the object deletes what it made'
           reason: FieldValueForbidden
           rule: '!has(oldSelf.spec) || (has(self.spec) && has(self.spec.etag) == has(oldSelf.spec.etag)
             && (!has(self.spec.etag) || self.spec.etag == oldSelf.spec.etag))'
         - fieldPath: .spec.properties
           message: 'spec.properties cannot be changed, added or removed after create:
-            Azure takes no change to this resource; delete the object and create it
-            again'
+            this kind is sent to Azure once, and deleting the object deletes what
+            it made'
           reason: FieldValueForbidden
           rule: '!has(oldSelf.spec) || (has(self.spec) && has(self.spec.properties)
             == has(oldSelf.spec.properties) && (!has(self.spec.properties) || self.spec.properties
             == oldSelf.spec.properties))'
-        - fieldPath: .spec.tags
-          message: 'spec.tags cannot be changed, added or removed after create: Azure
-            takes no change to this resource; delete the object and create it again'
-          reason: FieldValueForbidden
-          rule: '!has(oldSelf.spec) || (has(self.spec) && has(self.spec.tags) == has(oldSelf.spec.tags)
-            && (!has(self.spec.tags) || self.spec.tags == oldSelf.spec.tags))'
     served: true
     storage: true
     subresources:
