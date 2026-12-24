@@ -1116,6 +1116,19 @@ func init() {
 			"configuration": map[string]any{"discovery": map[string]any{"configurationType": "Discovery",
 				"centralServerVmReference": armRef(c.in("Microsoft.Compute/virtualMachines/ascs"))}}}
 	}}
+	// A device's role, add-on and trigger are each one of several kinds (f127).
+	f["databoxedge.azure.hfl.dev/DataBoxEdgeDevicesRole"] = conformanceFixture{spec: func(*conformanceContext) map[string]any {
+		return map[string]any{"cloudEdgeManagementRole": map[string]any{"kind": "CloudEdgeManagement", "roleStatus": "Enabled"}}
+	}}
+	f["databoxedge.azure.hfl.dev/DataBoxEdgeDevicesRolesAddon"] = conformanceFixture{spec: func(*conformanceContext) map[string]any {
+		return map[string]any{"arcAddon": map[string]any{"kind": "ArcForKubernetes", "subscriptionId": "00000000-0000-0000-0000-0000000000a2",
+			"resourceGroupName": "edge", "resourceName": "edge-cluster", "resourceLocation": "westus"}}
+	}}
+	f["databoxedge.azure.hfl.dev/DataBoxEdgeDevicesTrigger"] = conformanceFixture{spec: func(c *conformanceContext) map[string]any {
+		return map[string]any{"periodicTimerEventTrigger": map[string]any{"kind": "PeriodicTimerEvent",
+			"sourceInfo": map[string]any{"startTime": "2027-01-01T00:00:00Z", "schedule": "0.1:0:0"},
+			"sinkInfo":   map[string]any{"roleReference": armRef(c.in("Microsoft.DataBoxEdge/dataBoxEdgeDevices/edge/roles/compute"))}}}
+	}}
 	for k, v := range f {
 		conformanceFixtures[k] = v
 	}

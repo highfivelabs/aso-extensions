@@ -121,6 +121,9 @@ authorization.azure.hfl.dev/ResourceManagementPrivateLink,Microsoft.Authorizatio
 authorization.azure.hfl.dev/RoleAssignmentScheduleRequest,Microsoft.Authorization/roleAssignmentScheduleRequests,conformance,,no Upjet resource,,,,,,,,
 authorization.azure.hfl.dev/RoleEligibilityScheduleRequest,Microsoft.Authorization/roleEligibilityScheduleRequests,conformance,,no Upjet resource,,,,,,,,
 authorization.azure.hfl.dev/RoleManagementPolicyAssignment,Microsoft.Authorization/roleManagementPolicyAssignments,kind test (TestPrivilegedIdentityManagement),azurerm_role_management_policy,true,1,1,0,0,0,1,0,n/a (provider)
+automanage.azure.hfl.dev/ConfigurationProfile,Microsoft.Automanage/configurationProfiles,conformance,,no Upjet resource,,,,,,,,
+automanage.azure.hfl.dev/ConfigurationProfileAssignment,Microsoft.Automanage/configurationProfileAssignments,conformance,,no Upjet resource,,,,,,,,
+automanage.azure.hfl.dev/ConfigurationProfilesVersion,Microsoft.Automanage/configurationProfiles/versions,conformance,,no Upjet resource,,,,,,,,
 automation.azure.hfl.dev/AutomationAccount,Microsoft.Automation/automationAccounts,conformance,azurerm_automation_account,true,0,1,0,0,0,2,1,agrees
 automation.azure.hfl.dev/AutomationAccountsCertificate,Microsoft.Automation/automationAccounts/certificates,conformance,azurerm_automation_certificate,false,0,0,0,0,0,0,0,agrees
 automation.azure.hfl.dev/AutomationAccountsConfiguration,Microsoft.Automation/automationAccounts/configurations,conformance,,no Upjet resource,,,,,,,,
@@ -317,6 +320,20 @@ dashboard.azure.hfl.dev/Grafana,Microsoft.Dashboard/grafana,conformance,azurerm_
 dashboard.azure.hfl.dev/GrafanaIntegrationFabric,Microsoft.Dashboard/grafana/integrationFabrics,conformance,,no Upjet resource,,,,,,,,
 dashboard.azure.hfl.dev/GrafanaManagedPrivateEndpoint,Microsoft.Dashboard/grafana/managedPrivateEndpoints,conformance,azurerm_dashboard_grafana_managed_private_endpoint,true,1,2,0,0,0,1,1,n/a (no provider path)
 dashboard.azure.hfl.dev/GrafanaPrivateEndpointConnection,Microsoft.Dashboard/grafana/privateEndpointConnections,conformance,,no Upjet resource,,,,,,,,
+databoxedge.azure.hfl.dev/DataBoxEdgeDevice,Microsoft.DataBoxEdge/dataBoxEdgeDevices,conformance,,no Upjet resource,,,,,,,,
+databoxedge.azure.hfl.dev/DataBoxEdgeDevicesBandwidthSchedule,Microsoft.DataBoxEdge/dataBoxEdgeDevices/bandwidthSchedules,conformance,,no Upjet resource,,,,,,,,
+databoxedge.azure.hfl.dev/DataBoxEdgeDevicesDiagnosticProactiveLogCollectionSetting,Microsoft.DataBoxEdge/dataBoxEdgeDevices/diagnosticProactiveLogCollectionSettings,conformance,,no Upjet resource,,,,,,,,
+databoxedge.azure.hfl.dev/DataBoxEdgeDevicesDiagnosticRemoteSupportSetting,Microsoft.DataBoxEdge/dataBoxEdgeDevices/diagnosticRemoteSupportSettings,conformance,,no Upjet resource,,,,,,,,
+databoxedge.azure.hfl.dev/DataBoxEdgeDevicesOrder,Microsoft.DataBoxEdge/dataBoxEdgeDevices/orders,conformance,,no Upjet resource,,,,,,,,
+databoxedge.azure.hfl.dev/DataBoxEdgeDevicesRole,Microsoft.DataBoxEdge/dataBoxEdgeDevices/roles,conformance,,no Upjet resource,,,,,,,,
+databoxedge.azure.hfl.dev/DataBoxEdgeDevicesRolesAddon,Microsoft.DataBoxEdge/dataBoxEdgeDevices/roles/addons,conformance,,no Upjet resource,,,,,,,,
+databoxedge.azure.hfl.dev/DataBoxEdgeDevicesRolesMonitoringConfig,Microsoft.DataBoxEdge/dataBoxEdgeDevices/roles/monitoringConfig,conformance,,no Upjet resource,,,,,,,,
+databoxedge.azure.hfl.dev/DataBoxEdgeDevicesShare,Microsoft.DataBoxEdge/dataBoxEdgeDevices/shares,conformance,,no Upjet resource,,,,,,,,
+databoxedge.azure.hfl.dev/DataBoxEdgeDevicesStorageAccount,Microsoft.DataBoxEdge/dataBoxEdgeDevices/storageAccounts,conformance,,no Upjet resource,,,,,,,,
+databoxedge.azure.hfl.dev/DataBoxEdgeDevicesStorageAccountCredential,Microsoft.DataBoxEdge/dataBoxEdgeDevices/storageAccountCredentials,conformance,,no Upjet resource,,,,,,,,
+databoxedge.azure.hfl.dev/DataBoxEdgeDevicesStorageAccountsContainer,Microsoft.DataBoxEdge/dataBoxEdgeDevices/storageAccounts/containers,conformance,,no Upjet resource,,,,,,,,
+databoxedge.azure.hfl.dev/DataBoxEdgeDevicesTrigger,Microsoft.DataBoxEdge/dataBoxEdgeDevices/triggers,conformance,,no Upjet resource,,,,,,,,
+databoxedge.azure.hfl.dev/DataBoxEdgeDevicesUser,Microsoft.DataBoxEdge/dataBoxEdgeDevices/users,conformance,,no Upjet resource,,,,,,,,
 databricks.azure.hfl.dev/AccessConnector,Microsoft.Databricks/accessConnectors,conformance,azurerm_databricks_access_connector,true,0,1,0,0,0,1,1,agrees
 databricks.azure.hfl.dev/Workspace,Microsoft.Databricks/workspaces,conformance,azurerm_databricks_workspace,true,0,2,0,0,2,1,0,agrees
 databricks.azure.hfl.dev/WorkspacesPrivateEndpointConnection,Microsoft.Databricks/workspaces/privateEndpointConnections,conformance,,no Upjet resource,,,,,,,,
@@ -885,6 +902,7 @@ relay.azure.hfl.dev/NamespacesPrivateEndpointConnection,Microsoft.Relay/namespac
 relay.azure.hfl.dev/NamespacesWcfRelay,Microsoft.Relay/namespaces/wcfRelays,conformance,,no Upjet resource,,,,,,,,
 relay.azure.hfl.dev/NamespacesWcfRelaysAuthorizationRule,Microsoft.Relay/namespaces/wcfRelays/authorizationRules,conformance,,no Upjet resource,,,,,,,,
 resourceconnector.azure.hfl.dev/Appliance,Microsoft.ResourceConnector/appliances,conformance,,no Upjet resource,,,,,,,,
+resourcegraph.azure.hfl.dev/Query,Microsoft.ResourceGraph/queries,conformance,,no Upjet resource,,,,,,,,
 resources.azure.hfl.dev/DeploymentScript,Microsoft.Resources/deploymentScripts,conformance,azurerm_resource_deployment_script_azure_cli;azurerm_resource_deployment_script_azure_power_shell,true,2,2,0,0,0,2,0,n/a (provider)
 resources.azure.hfl.dev/DeploymentStack,Microsoft.Resources/deploymentStacks,conformance,,no Upjet resource,,,,,,,,
 resources.azure.hfl.dev/TagSet,Microsoft.Resources/tags,conformance,,no Upjet resource,,,,,,,,
