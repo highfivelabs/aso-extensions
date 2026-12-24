@@ -2208,9 +2208,11 @@ type HttpGet struct {
 	// Headers: List of headers to send with the request.
 	Headers []string `json:"headers,omitempty"`
 
-	// +kubebuilder:validation:Required
 	// Url: URL to make HTTP GET request against.
-	Url *string `json:"url,omitempty"`
+	Url *string `json:"url,omitempty" optionalSecretPair:"Url"`
+
+	// UrlFromSecret: URL to make HTTP GET request against.
+	UrlFromSecret *genruntime.SecretReference `json:"urlFromSecret,omitempty" optionalSecretPair:"Url"`
 }
 
 var _ genruntime.ARMTransformer = &HttpGet{}
@@ -2236,6 +2238,14 @@ func (httpGet *HttpGet) ConvertToARM(resolved genruntime.ConvertToARMResolvedDet
 	// Set property "Url":
 	if httpGet.Url != nil {
 		url := *httpGet.Url
+		result.Url = &url
+	}
+	if httpGet.UrlFromSecret != nil {
+		urlSecret, err := resolved.ResolvedSecrets.Lookup(*httpGet.UrlFromSecret)
+		if err != nil {
+			return nil, eris.Wrap(err, "looking up secret for property Url")
+		}
+		url := urlSecret
 		result.Url = &url
 	}
 	return result, nil
@@ -2270,6 +2280,8 @@ func (httpGet *HttpGet) PopulateFromARM(owner genruntime.ArbitraryOwnerReference
 		httpGet.Url = &url
 	}
 
+	// no assignment for property "UrlFromSecret"
+
 	// No error
 	return nil
 }
@@ -2285,6 +2297,14 @@ func (httpGet *HttpGet) AssignProperties_From_HttpGet(source *storage.HttpGet) e
 
 	// Url
 	httpGet.Url = genruntime.ClonePointerToString(source.Url)
+
+	// UrlFromSecret
+	if source.UrlFromSecret != nil {
+		urlFromSecret := source.UrlFromSecret.Copy()
+		httpGet.UrlFromSecret = &urlFromSecret
+	} else {
+		httpGet.UrlFromSecret = nil
+	}
 
 	// No error
 	return nil
@@ -2304,6 +2324,14 @@ func (httpGet *HttpGet) AssignProperties_To_HttpGet(destination *storage.HttpGet
 	// Url
 	destination.Url = genruntime.ClonePointerToString(httpGet.Url)
 
+	// UrlFromSecret
+	if httpGet.UrlFromSecret != nil {
+		urlFromSecret := httpGet.UrlFromSecret.Copy()
+		destination.UrlFromSecret = &urlFromSecret
+	} else {
+		destination.UrlFromSecret = nil
+	}
+
 	// Update the property bag
 	if len(propertyBag) > 0 {
 		destination.PropertyBag = propertyBag
@@ -2321,12 +2349,6 @@ func (httpGet *HttpGet) Initialize_From_HttpGet_STATUS(source *HttpGet_STATUS) e
 	// FileName
 	httpGet.FileName = genruntime.ClonePointerToString(source.FileName)
 
-	// Headers
-	httpGet.Headers = genruntime.CloneSliceOfString(source.Headers)
-
-	// Url
-	httpGet.Url = genruntime.ClonePointerToString(source.Url)
-
 	// No error
 	return nil
 }
@@ -2335,12 +2357,6 @@ func (httpGet *HttpGet) Initialize_From_HttpGet_STATUS(source *HttpGet_STATUS) e
 type HttpGet_STATUS struct {
 	// FileName: Name of the file that the request should be saved to.
 	FileName *string `json:"fileName,omitempty"`
-
-	// Headers: List of headers to send with the request.
-	Headers []string `json:"headers,omitempty"`
-
-	// Url: URL to make HTTP GET request against.
-	Url *string `json:"url,omitempty"`
 }
 
 var _ genruntime.FromARMConverter = &HttpGet_STATUS{}
@@ -2363,17 +2379,6 @@ func (httpGet *HttpGet_STATUS) PopulateFromARM(owner genruntime.ArbitraryOwnerRe
 		httpGet.FileName = &fileName
 	}
 
-	// Set property "Headers":
-	for _, item := range typedInput.Headers {
-		httpGet.Headers = append(httpGet.Headers, item)
-	}
-
-	// Set property "Url":
-	if typedInput.Url != nil {
-		url := *typedInput.Url
-		httpGet.Url = &url
-	}
-
 	// No error
 	return nil
 }
@@ -2383,12 +2388,6 @@ func (httpGet *HttpGet_STATUS) AssignProperties_From_HttpGet_STATUS(source *stor
 
 	// FileName
 	httpGet.FileName = genruntime.ClonePointerToString(source.FileName)
-
-	// Headers
-	httpGet.Headers = genruntime.CloneSliceOfString(source.Headers)
-
-	// Url
-	httpGet.Url = genruntime.ClonePointerToString(source.Url)
 
 	// No error
 	return nil
@@ -2401,12 +2400,6 @@ func (httpGet *HttpGet_STATUS) AssignProperties_To_HttpGet_STATUS(destination *s
 
 	// FileName
 	destination.FileName = genruntime.ClonePointerToString(httpGet.FileName)
-
-	// Headers
-	destination.Headers = genruntime.CloneSliceOfString(httpGet.Headers)
-
-	// Url
-	destination.Url = genruntime.ClonePointerToString(httpGet.Url)
 
 	// Update the property bag
 	if len(propertyBag) > 0 {
