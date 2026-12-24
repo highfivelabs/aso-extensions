@@ -1,0 +1,32 @@
+| Type Definitions in package "platformvalidation"                | v20260801preview |
+|-----------------------------------------------------------------|------------------|
+| APIVersion                                                      | v20260801preview |
+| CloudValidation                                                 | v20260801preview |
+| CloudValidationProperties                                       | v20260801preview |
+| CloudValidationProperties_STATUS                                | v20260801preview |
+| CloudValidation_STATUS                                          | v20260801preview |
+| CloudValidation_Spec                                            | v20260801preview |
+| CloudValidationsValidationExecutionPlan                         | v20260801preview |
+| CloudValidationsValidationExecutionPlan_STATUS                  | v20260801preview |
+| CloudValidationsValidationExecutionPlan_Spec                    | v20260801preview |
+| CloudValidationsValidationExecutionPlansExecutionPlanRun        | v20260801preview |
+| CloudValidationsValidationExecutionPlansExecutionPlanRun_STATUS | v20260801preview |
+| CloudValidationsValidationExecutionPlansExecutionPlanRun_Spec   | v20260801preview |
+| ErrorAdditionalInfo_STATUS                                      | v20260801preview |
+| ErrorDetail_STATUS                                              | v20260801preview |
+| ErrorDetail_STATUS_Unrolled                                     | v20260801preview |
+| ExecutionPlanRunProperties                                      | v20260801preview |
+| ExecutionPlanRunProperties_STATUS                               | v20260801preview |
+| ExecutionPlanRunProvisioningState_STATUS                        | v20260801preview |
+| ExecutionPlanRunStatus_STATUS                                   | v20260801preview |
+| ManagedOnBehalfOfConfiguration_STATUS                           | v20260801preview |
+| MoboBrokerResource_STATUS                                       | v20260801preview |
+| ProvisioningState_STATUS                                        | v20260801preview |
+| SystemData_CreatedByType_STATUS                                 | v20260801preview |
+| SystemData_LastModifiedByType_STATUS                            | v20260801preview |
+| SystemData_STATUS                                               | v20260801preview |
+| TestRunOverallResult_STATUS                                     | v20260801preview |
+| TestRunSummary_STATUS                                           | v20260801preview |
+| ValidationExecutionPlanProperties                               | v20260801preview |
+| ValidationExecutionPlanProperties_STATUS                        | v20260801preview |
+| ValidationExecutionPlanProvisioningState_STATUS                 | v20260801preview |

@@ -28,7 +28,7 @@ LambdaTest.HyperExecute,LambdaTest.HyperExecute/organizations,22,,0,lambdatest.a
 Microsoft Graph roleManagement,Microsoft Graph roleManagement/directory/roleAssignments,0,,0,entra.azure.hfl.dev/DirectoryRoleAssignment,0,0,false,"outside-denominator; a Microsoft Entra directory role assignment (Microsoft Graph), not an ARM resource; c15",0,0,0,0
 Microsoft.AAD,Microsoft.AAD/domainServices,38,,0,aad.azure.hfl.dev/DomainService,31,7,false,spec_api=2022-12-01; ours_api=2022-12-01,38,0,31,7
 Microsoft.AAD,Microsoft.AAD/domainServices/ouContainer,3,,0,aad.azure.hfl.dev/DomainServicesOuContainer,3,0,false,spec_api=2022-12-01; ours_api=2022-12-01,3,0,3,0
-microsoft.aadiam,microsoft.aadiam/azureADMetrics,3,,0,,0,3,false,spec_api=2020-07-01-preview; spec-preview-only,3,0,0,3
+microsoft.aadiam,microsoft.aadiam/azureADMetrics,3,,0,aadiam.azure.hfl.dev/AzureADMetrics,2,1,false,spec_api=2020-07-01-preview; spec-preview-only; ours_api=2020-07-01-preview,3,0,2,1
 microsoft.aadiam,microsoft.aadiam/diagnosticSettings,9,,0,aadiam.azure.hfl.dev/DiagnosticSetting,9,0,false,spec_api=2017-04-01; ours_api=2017-04-01,9,0,9,0
 microsoft.aadiam,microsoft.aadiam/privateLinkForAzureAd,7,,0,aadiam.azure.hfl.dev/PrivateLinkForAzureAd,7,0,false,spec_api=2020-03-01; ours_api=2020-03-01,7,0,7,0
 microsoft.aadiam,microsoft.aadiam/privateLinkForAzureAd/privateEndpointConnections,5,,0,aadiam.azure.hfl.dev/PrivateLinkForAzureAdPrivateEndpointConnection,5,0,false,spec_api=2020-03-01; ours_api=2020-03-01,5,0,5,0
@@ -41,7 +41,7 @@ Microsoft.AgFoodPlatform,Microsoft.AgFoodPlatform/farmBeats/dataConnectors,8,,0,
 Microsoft.AgFoodPlatform,Microsoft.AgFoodPlatform/farmBeats/extensions,2,,0,,0,2,false,spec_api=2023-06-01-preview; spec-preview-only,2,0,0,2
 Microsoft.AgFoodPlatform,Microsoft.AgFoodPlatform/farmBeats/privateEndpointConnections,4,,0,,0,4,false,spec_api=2023-06-01-preview; spec-preview-only,4,0,0,4
 Microsoft.AgFoodPlatform,Microsoft.AgFoodPlatform/farmBeats/solutions,8,,0,,0,8,false,spec_api=2023-06-01-preview; spec-preview-only,8,0,0,8
-Microsoft.AgriculturePlatform,Microsoft.AgriculturePlatform/agriServices,23,,0,,0,23,false,spec_api=2024-06-01-preview; spec-preview-only,23,0,0,23
+Microsoft.AgriculturePlatform,Microsoft.AgriculturePlatform/agriServices,23,,0,agricultureplatform.azure.hfl.dev/AgriService,22,1,false,spec_api=2024-06-01-preview; spec-preview-only; ours_api=2024-06-01-preview,23,0,22,1
 Microsoft.AlertsManagement,Microsoft.AlertsManagement/actionRules,18,,0,alertsmanagement.azure.hfl.dev/ActionRule,18,0,false,spec_api=2021-08-08; ours_api=2021-08-08,18,0,18,0
 Microsoft.AlertsManagement,Microsoft.AlertsManagement/issues,4,,0,alertsmanagement.azure.hfl.dev/Issue,4,0,false,spec_api=2025-03-01-preview; spec-preview-only; ours_api=2025-03-01-preview,4,0,4,0
 Microsoft.AlertsManagement,Microsoft.AlertsManagement/prometheusRuleGroups,19,alertsmanagement.azure.com/PrometheusRuleGroup,19,,0,0,false,spec_api=2023-03-01; official_api=2023-03-01,19,19,0,0
@@ -1258,11 +1258,11 @@ Microsoft.Insights,Microsoft.Insights/tenantActionGroups,22,,0,insights.azure.hf
 Microsoft.Insights,Microsoft.Insights/webtests,27,insights.azure.com/Webtest,27,,0,0,false,spec_api=2022-06-15; official_api=2022-06-15,27,27,0,0
 Microsoft.Insights,Microsoft.Insights/workbooks,14,insights.azure.com/Workbook,12,,0,2,false,spec_api=2023-06-01; official_api=2023-06-01,14,12,0,2
 Microsoft.Insights,Microsoft.Insights/workbooktemplates,16,,0,insights.azure.hfl.dev/WorkbookTemplate,16,0,false,spec_api=2020-11-20; ours_api=2020-11-20,11,0,11,0
-Microsoft.IntegrationSpaces,Microsoft.IntegrationSpaces/spaces,3,,0,,0,3,false,spec_api=2023-11-14-preview; spec-preview-only,3,0,0,3
-Microsoft.IntegrationSpaces,Microsoft.IntegrationSpaces/spaces/applications,7,,0,,0,7,false,spec_api=2023-11-14-preview; spec-preview-only,7,0,0,7
-Microsoft.IntegrationSpaces,Microsoft.IntegrationSpaces/spaces/applications/businessProcesses,12,,0,,0,12,false,spec_api=2023-11-14-preview; spec-preview-only,12,0,0,12
-Microsoft.IntegrationSpaces,Microsoft.IntegrationSpaces/spaces/applications/resources,3,,0,,0,3,false,spec_api=2023-11-14-preview; spec-preview-only,3,0,0,3
-Microsoft.IntegrationSpaces,Microsoft.IntegrationSpaces/spaces/infrastructureResources,2,,0,,0,2,false,spec_api=2023-11-14-preview; spec-preview-only,2,0,0,2
+Microsoft.IntegrationSpaces,Microsoft.IntegrationSpaces/spaces,3,,0,integrationspaces.azure.hfl.dev/Space,3,0,false,spec_api=2023-11-14-preview; spec-preview-only; ours_api=2023-11-14-preview,3,0,3,0
+Microsoft.IntegrationSpaces,Microsoft.IntegrationSpaces/spaces/applications,7,,0,integrationspaces.azure.hfl.dev/SpacesApplication,7,0,false,spec_api=2023-11-14-preview; spec-preview-only; ours_api=2023-11-14-preview,7,0,7,0
+Microsoft.IntegrationSpaces,Microsoft.IntegrationSpaces/spaces/applications/businessProcesses,12,,0,integrationspaces.azure.hfl.dev/SpacesApplicationsBusinessProcess,12,0,false,spec_api=2023-11-14-preview; spec-preview-only; ours_api=2023-11-14-preview,12,0,12,0
+Microsoft.IntegrationSpaces,Microsoft.IntegrationSpaces/spaces/applications/resources,3,,0,integrationspaces.azure.hfl.dev/SpacesApplicationsResource,3,0,false,spec_api=2023-11-14-preview; spec-preview-only; ours_api=2023-11-14-preview,3,0,3,0
+Microsoft.IntegrationSpaces,Microsoft.IntegrationSpaces/spaces/infrastructureResources,2,,0,integrationspaces.azure.hfl.dev/SpacesInfrastructureResource,2,0,false,spec_api=2023-11-14-preview; spec-preview-only; ours_api=2023-11-14-preview,2,0,2,0
 Microsoft.Intune,Microsoft.Intune/locations/androidPolicies,19,,0,,0,19,false,spec_api=2015-01-14-preview; spec-preview-only,19,0,0,19
 Microsoft.Intune,Microsoft.Intune/locations/androidPolicies/apps,1,,0,,0,1,false,spec_api=2015-01-14-preview; spec-preview-only,1,0,0,1
 Microsoft.Intune,Microsoft.Intune/locations/androidPolicies/groups,1,,0,,0,1,false,spec_api=2015-01-14-preview; spec-preview-only,0,0,0,0
@@ -1750,7 +1750,7 @@ Microsoft.OffAzureSpringBoot,Microsoft.OffAzureSpringBoot/springbootsites/spring
 Microsoft.OffAzureSpringBoot,Microsoft.OffAzureSpringBoot/springbootsites/springbootservers,17,,0,offazurespringboot.azure.hfl.dev/SpringBootSitesServer,17,0,false,spec_api=2024-04-01-preview; spec-preview-only; ours_api=2024-04-01-preview,8,0,8,0
 Microsoft.OnlineExperimentation,Microsoft.OnlineExperimentation/workspaces,13,,0,onlineexperimentation.azure.hfl.dev/Workspace,13,0,false,spec_api=2025-08-01-preview; spec-preview-only; ours_api=2025-08-01-preview,13,0,13,0
 Microsoft.OnlineExperimentation,Microsoft.OnlineExperimentation/workspaces/privateEndpointConnections,4,,0,onlineexperimentation.azure.hfl.dev/WorkspacesPrivateEndpointConnection,3,1,false,spec_api=2025-08-01-preview; spec-preview-only; ours_api=2025-08-01-preview,4,0,3,1
-Microsoft.OpenEnergyPlatform,Microsoft.OpenEnergyPlatform/energyServices,4,,0,,0,4,false,spec_api=2022-04-04-preview; spec-preview-only,4,0,0,4
+Microsoft.OpenEnergyPlatform,Microsoft.OpenEnergyPlatform/energyServices,4,,0,openenergyplatform.azure.hfl.dev/EnergyService,4,0,false,spec_api=2022-04-04-preview; spec-preview-only; ours_api=2022-04-04-preview,4,0,4,0
 Microsoft.OperationalInsights,Microsoft.OperationalInsights/clusters,18,,0,operationalinsights.azure.hfl.dev/Cluster,16,2,false,spec_api=2026-03-01; ours_api=2025-07-01; ours-api-differs-from-spec,18,0,16,2
 Microsoft.OperationalInsights,Microsoft.OperationalInsights/queryPacks,3,,0,operationalinsights.azure.hfl.dev/QueryPack,2,1,false,spec_api=2026-03-01; ours_api=2025-07-01; ours-api-differs-from-spec,3,0,2,1
 Microsoft.OperationalInsights,Microsoft.OperationalInsights/queryPacks/queries,8,,0,operationalinsights.azure.hfl.dev/QueryPacksQuery,8,0,false,spec_api=2026-03-01; ours_api=2025-07-01; ours-api-differs-from-spec,8,0,8,0
@@ -1781,9 +1781,9 @@ Microsoft.Peering,Microsoft.Peering/peerings/registeredPrefixes,1,,0,peering.azu
 Microsoft.Peering,Microsoft.Peering/peeringServices,8,,0,peering.azure.hfl.dev/PeeringService,7,1,false,spec_api=2025-05-01; ours_api=2025-05-01,8,0,7,1
 Microsoft.Peering,Microsoft.Peering/peeringServices/connectionMonitorTests,4,,0,peering.azure.hfl.dev/PeeringServicesConnectionMonitorTest,4,0,false,spec_api=2025-05-01; ours_api=2025-05-01,4,0,4,0
 Microsoft.Peering,Microsoft.Peering/peeringServices/prefixes,2,,0,peering.azure.hfl.dev/PeeringServicesPrefix,2,0,false,spec_api=2025-05-01; ours_api=2025-05-01,2,0,2,0
-Microsoft.PlatformValidation,Microsoft.PlatformValidation/cloudValidations,3,,0,,0,3,false,spec_api=2026-08-01-preview; spec-preview-only,3,0,0,3
-Microsoft.PlatformValidation,Microsoft.PlatformValidation/cloudValidations/validationExecutionPlans,5,,0,,0,5,false,spec_api=2026-08-01-preview; spec-preview-only,5,0,0,5
-Microsoft.PlatformValidation,Microsoft.PlatformValidation/cloudValidations/validationExecutionPlans/executionPlanRuns,1,,0,,0,1,false,spec_api=2026-08-01-preview; spec-preview-only,1,0,0,1
+Microsoft.PlatformValidation,Microsoft.PlatformValidation/cloudValidations,3,,0,platformvalidation.azure.hfl.dev/CloudValidation,3,0,false,spec_api=2026-08-01-preview; spec-preview-only; ours_api=2026-08-01-preview,3,0,3,0
+Microsoft.PlatformValidation,Microsoft.PlatformValidation/cloudValidations/validationExecutionPlans,5,,0,platformvalidation.azure.hfl.dev/CloudValidationsValidationExecutionPlan,5,0,false,spec_api=2026-08-01-preview; spec-preview-only; ours_api=2026-08-01-preview,5,0,5,0
+Microsoft.PlatformValidation,Microsoft.PlatformValidation/cloudValidations/validationExecutionPlans/executionPlanRuns,1,,0,platformvalidation.azure.hfl.dev/CloudValidationsValidationExecutionPlansExecutionPlanRun,1,0,false,spec_api=2026-08-01-preview; spec-preview-only; ours_api=2026-08-01-preview,1,0,1,0
 Microsoft.PolicyInsights,Microsoft.PolicyInsights/attestations,10,,0,policyinsights.azure.hfl.dev/PolicyAttestation,9,1,false,spec_api=2024-10-01; ours_api=2024-10-01,10,0,9,1
 Microsoft.PolicyInsights,Microsoft.PolicyInsights/remediations,8,,0,policyinsights.azure.hfl.dev/PolicyRemediation,8,0,false,spec_api=2024-10-01; ours_api=2024-10-01,8,0,8,0
 Microsoft.Portal,Microsoft.Portal/consoles,3,,0,,0,3,false,spec_api=2018-10-01,3,0,0,3
@@ -2423,8 +2423,8 @@ PaloAltoNetworks.Cloudngfw,PaloAltoNetworks.Cloudngfw/localRulestacks/certificat
 PaloAltoNetworks.Cloudngfw,PaloAltoNetworks.Cloudngfw/localRulestacks/fqdnlists,4,,0,cloudngfw.azure.hfl.dev/LocalRulestacksFqdnlist,3,1,false,spec_api=2026-06-01; ours_api=2026-06-01,0,0,0,0
 PaloAltoNetworks.Cloudngfw,PaloAltoNetworks.Cloudngfw/localRulestacks/localRules,27,,0,cloudngfw.azure.hfl.dev/LocalRulestacksLocalRule,26,1,false,spec_api=2026-06-01; ours_api=2026-06-01,0,0,0,0
 PaloAltoNetworks.Cloudngfw,PaloAltoNetworks.Cloudngfw/localRulestacks/prefixlists,4,,0,cloudngfw.azure.hfl.dev/LocalRulestacksPrefixlist,3,1,false,spec_api=2026-06-01; ours_api=2026-06-01,0,0,0,0
-Pinecone.VectorDb,Pinecone.VectorDb/organizations,22,,0,,0,22,false,spec_api=2024-10-22-preview; spec-preview-only,22,0,0,22
+Pinecone.VectorDb,Pinecone.VectorDb/organizations,22,,0,pinecone.azure.hfl.dev/Organization,22,0,false,spec_api=2024-10-22-preview; spec-preview-only; ours_api=2024-10-22-preview,22,0,22,0
 PureStorage.Block,PureStorage.Block/reservations,21,,0,purestorage.azure.hfl.dev/Reservation,21,0,false,spec_api=2024-11-01; ours_api=2024-11-01,21,0,21,0
 PureStorage.Block,PureStorage.Block/storagePools,9,,0,purestorage.azure.hfl.dev/StoragePool,9,0,false,spec_api=2024-11-01; ours_api=2024-11-01,9,0,9,0
 Qumulo.Storage,Qumulo.Storage/fileSystems,17,,0,qumulo.azure.hfl.dev/FileSystem,17,0,false,spec_api=2026-04-16; ours_api=2026-04-16,17,0,17,0
-SplitIO.Experimentation,SplitIO.Experimentation/experimentationWorkspaces,14,,0,,0,14,false,spec_api=2024-07-01-preview; spec-preview-only,14,0,0,14
+SplitIO.Experimentation,SplitIO.Experimentation/experimentationWorkspaces,14,,0,splitio.azure.hfl.dev/ExperimentationWorkspace,14,0,false,spec_api=2024-07-01-preview; spec-preview-only; ours_api=2024-07-01-preview,14,0,14,0

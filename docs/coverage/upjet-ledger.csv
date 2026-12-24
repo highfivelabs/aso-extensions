@@ -1,10 +1,12 @@
 kind,arm_type,tested_here,upjet_terraform,upjet_tested,refs_reference,refs_owner,refs_string,refs_kept,refs_other,upjet_hand_examples,upjet_examples_on_fake,upjet_id_check
 aad.azure.hfl.dev/DomainService,Microsoft.AAD/domainServices,conformance,,no Upjet resource,,,,,,,,
 aad.azure.hfl.dev/DomainServicesOuContainer,Microsoft.Aad/domainServices/ouContainer,conformance,,no Upjet resource,,,,,,,,
+aadiam.azure.hfl.dev/AzureADMetrics,microsoft.aadiam/azureADMetrics,conformance,,no Upjet resource,,,,,,,,
 aadiam.azure.hfl.dev/DiagnosticSetting,microsoft.aadiam/diagnosticSettings,conformance,azurerm_monitor_aad_diagnostic_setting,false,0,0,0,0,0,0,0,agrees (case)
 aadiam.azure.hfl.dev/PrivateLinkForAzureAd,microsoft.aadiam/privateLinkForAzureAd,conformance,,no Upjet resource,,,,,,,,
 aadiam.azure.hfl.dev/PrivateLinkForAzureAdPrivateEndpointConnection,microsoft.aadiam/privateLinkForAzureAd/privateEndpointConnections,conformance,,no Upjet resource,,,,,,,,
 advisor.azure.hfl.dev/RecommendationsSuppression,Microsoft.Advisor/recommendations/suppressions,conformance,azurerm_advisor_suppression,false,0,0,0,0,0,0,0,differs
+agricultureplatform.azure.hfl.dev/AgriService,Microsoft.AgriculturePlatform/agriServices,conformance,,no Upjet resource,,,,,,,,
 alertsmanagement.azure.hfl.dev/ActionRule,Microsoft.AlertsManagement/actionRules,conformance,,no Upjet resource,,,,,,,,
 alertsmanagement.azure.hfl.dev/Issue,Microsoft.AlertsManagement/issues,conformance,,no Upjet resource,,,,,,,,
 alertsmanagement.azure.hfl.dev/TenantActivityLogAlert,Microsoft.AlertsManagement/tenantActivityLogAlerts,conformance,,no Upjet resource,,,,,,,,
@@ -883,6 +885,11 @@ insights.azure.hfl.dev/PrivateLinkScopesPrivateEndpointConnection,Microsoft.Insi
 insights.azure.hfl.dev/PrivateLinkScopesScopedResource,Microsoft.Insights/privateLinkScopes/scopedResources,conformance,azurerm_monitor_private_link_scoped_service,true,1,1,0,0,1,1,0,agrees
 insights.azure.hfl.dev/TenantActionGroup,Microsoft.Insights/tenantActionGroups,conformance,,no Upjet resource,,,,,,,,
 insights.azure.hfl.dev/WorkbookTemplate,Microsoft.Insights/workbooktemplates,conformance,,no Upjet resource,,,,,,,,
+integrationspaces.azure.hfl.dev/Space,Microsoft.IntegrationSpaces/spaces,conformance,,no Upjet resource,,,,,,,,
+integrationspaces.azure.hfl.dev/SpacesApplication,Microsoft.IntegrationSpaces/spaces/applications,conformance,,no Upjet resource,,,,,,,,
+integrationspaces.azure.hfl.dev/SpacesApplicationsBusinessProcess,Microsoft.IntegrationSpaces/spaces/applications/businessProcesses,conformance,,no Upjet resource,,,,,,,,
+integrationspaces.azure.hfl.dev/SpacesApplicationsResource,Microsoft.IntegrationSpaces/spaces/applications/resources,conformance,,no Upjet resource,,,,,,,,
+integrationspaces.azure.hfl.dev/SpacesInfrastructureResource,Microsoft.IntegrationSpaces/spaces/infrastructureResources,conformance,,no Upjet resource,,,,,,,,
 iotcentral.azure.hfl.dev/IotApp,Microsoft.IoTCentral/iotApps,conformance,,no Upjet resource,,,,,,,,
 iotfirmwaredefense.azure.hfl.dev/Workspace,Microsoft.IoTFirmwareDefense/workspaces,conformance,,no Upjet resource,,,,,,,,
 iotfirmwaredefense.azure.hfl.dev/WorkspacesFirmware,Microsoft.IoTFirmwareDefense/workspaces/firmwares,conformance,,no Upjet resource,,,,,,,,
@@ -1246,6 +1253,7 @@ offazurespringboot.azure.hfl.dev/SpringBootSitesApp,Microsoft.OffAzureSpringBoot
 offazurespringboot.azure.hfl.dev/SpringBootSitesServer,Microsoft.OffAzureSpringBoot/springbootsites/springbootservers,conformance,,no Upjet resource,,,,,,,,
 onlineexperimentation.azure.hfl.dev/Workspace,Microsoft.OnlineExperimentation/workspaces,conformance,,no Upjet resource,,,,,,,,
 onlineexperimentation.azure.hfl.dev/WorkspacesPrivateEndpointConnection,Microsoft.OnlineExperimentation/workspaces/privateEndpointConnections,conformance,,no Upjet resource,,,,,,,,
+openenergyplatform.azure.hfl.dev/EnergyService,Microsoft.OpenEnergyPlatform/energyServices,conformance,,no Upjet resource,,,,,,,,
 operationalinsights.azure.hfl.dev/Cluster,Microsoft.OperationalInsights/clusters,conformance,azurerm_log_analytics_cluster,false,0,0,0,0,0,0,0,agrees
 operationalinsights.azure.hfl.dev/QueryPack,Microsoft.OperationalInsights/queryPacks,conformance,azurerm_log_analytics_query_pack,true,0,1,0,0,0,1,0,agrees
 operationalinsights.azure.hfl.dev/QueryPacksQuery,Microsoft.OperationalInsights/queryPacks/queries,conformance,azurerm_log_analytics_query_pack_query,true,0,1,0,0,0,1,1,n/a (provider)
@@ -1280,6 +1288,10 @@ peering.azure.hfl.dev/PeeringServicesConnectionMonitorTest,Microsoft.Peering/pee
 peering.azure.hfl.dev/PeeringServicesPrefix,Microsoft.Peering/peeringServices/prefixes,conformance,,no Upjet resource,,,,,,,,
 peering.azure.hfl.dev/PeeringsRegisteredAsn,Microsoft.Peering/peerings/registeredAsns,conformance,,no Upjet resource,,,,,,,,
 peering.azure.hfl.dev/PeeringsRegisteredPrefix,Microsoft.Peering/peerings/registeredPrefixes,conformance,,no Upjet resource,,,,,,,,
+pinecone.azure.hfl.dev/Organization,Pinecone.VectorDb/organizations,conformance,,no Upjet resource,,,,,,,,
+platformvalidation.azure.hfl.dev/CloudValidation,Microsoft.PlatformValidation/cloudValidations,conformance,,no Upjet resource,,,,,,,,
+platformvalidation.azure.hfl.dev/CloudValidationsValidationExecutionPlan,Microsoft.PlatformValidation/cloudValidations/validationExecutionPlans,conformance,,no Upjet resource,,,,,,,,
+platformvalidation.azure.hfl.dev/CloudValidationsValidationExecutionPlansExecutionPlanRun,Microsoft.PlatformValidation/cloudValidations/validationExecutionPlans/executionPlanRuns,conformance,,no Upjet resource,,,,,,,,
 policyinsights.azure.hfl.dev/PolicyAttestation,Microsoft.PolicyInsights/attestations,kind test (TestPolicyRemediationAndAttestation),,no Upjet resource,,,,,,,,
 policyinsights.azure.hfl.dev/PolicyRemediation,Microsoft.PolicyInsights/remediations,kind test (TestPolicyRemediationAndAttestation),azurerm_management_group_policy_remediation;azurerm_resource_group_policy_remediation;azurerm_resource_policy_remediation;azurerm_subscription_policy_remediation,false;true,3,0,0,0,0,2,0,agrees
 powerbidedicated.azure.hfl.dev/AutoScaleVCore,Microsoft.PowerBIDedicated/autoScaleVCores,conformance,,no Upjet resource,,,,,,,,
@@ -1500,6 +1512,7 @@ solutions.azure.hfl.dev/JitRequest,Microsoft.Solutions/jitRequests,conformance,,
 sovereign.azure.hfl.dev/LandingZoneAccount,Microsoft.Sovereign/landingZoneAccounts,conformance,,no Upjet resource,,,,,,,,
 sovereign.azure.hfl.dev/LandingZoneAccountsLandingZoneConfiguration,Microsoft.Sovereign/landingZoneAccounts/landingZoneConfigurations,conformance,,no Upjet resource,,,,,,,,
 sovereign.azure.hfl.dev/LandingZoneAccountsLandingZoneRegistration,Microsoft.Sovereign/landingZoneAccounts/landingZoneRegistrations,conformance,,no Upjet resource,,,,,,,,
+splitio.azure.hfl.dev/ExperimentationWorkspace,SplitIO.Experimentation/experimentationWorkspaces,conformance,,no Upjet resource,,,,,,,,
 sql.azure.hfl.dev/InstancePool,Microsoft.Sql/instancePools,conformance,,no Upjet resource,,,,,,,,
 sql.azure.hfl.dev/ManagedInstancesAdministrator,Microsoft.Sql/managedInstances/administrators,conformance,,no Upjet resource,,,,,,,,
 sql.azure.hfl.dev/ManagedInstancesAdvancedThreatProtectionSetting,Microsoft.Sql/managedInstances/advancedThreatProtectionSettings,conformance,,no Upjet resource,,,,,,,,

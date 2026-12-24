@@ -4,10 +4,12 @@ kind: Kustomization
 resources:
 - aad.azure.hfl.dev_domainservices.yaml
 - aad.azure.hfl.dev_domainservicesoucontainers.yaml
+- aadiam.azure.hfl.dev_azureadmetrics.yaml
 - aadiam.azure.hfl.dev_diagnosticsettings.yaml
 - aadiam.azure.hfl.dev_privatelinkforazureadprivateendpointconnections.yaml
 - aadiam.azure.hfl.dev_privatelinkforazureads.yaml
 - advisor.azure.hfl.dev_recommendationssuppressions.yaml
+- agricultureplatform.azure.hfl.dev_agriservices.yaml
 - alertsmanagement.azure.hfl.dev_actionrules.yaml
 - alertsmanagement.azure.hfl.dev_issues.yaml
 - alertsmanagement.azure.hfl.dev_tenantactivitylogalerts.yaml
@@ -887,6 +889,11 @@ resources:
 - insights.azure.hfl.dev_privatelinkscopesscopedresources.yaml
 - insights.azure.hfl.dev_tenantactiongroups.yaml
 - insights.azure.hfl.dev_workbooktemplates.yaml
+- integrationspaces.azure.hfl.dev_spaces.yaml
+- integrationspaces.azure.hfl.dev_spacesapplications.yaml
+- integrationspaces.azure.hfl.dev_spacesapplicationsbusinessprocesses.yaml
+- integrationspaces.azure.hfl.dev_spacesapplicationsresources.yaml
+- integrationspaces.azure.hfl.dev_spacesinfrastructureresources.yaml
 - iotcentral.azure.hfl.dev_iotapps.yaml
 - iotfirmwaredefense.azure.hfl.dev_workspaces.yaml
 - iotfirmwaredefense.azure.hfl.dev_workspacesfirmwares.yaml
@@ -1252,6 +1259,7 @@ resources:
 - offazurespringboot.azure.hfl.dev_springbootsitesservers.yaml
 - onlineexperimentation.azure.hfl.dev_workspaces.yaml
 - onlineexperimentation.azure.hfl.dev_workspacesprivateendpointconnections.yaml
+- openenergyplatform.azure.hfl.dev_energyservices.yaml
 - operationalinsights.azure.hfl.dev_clusters.yaml
 - operationalinsights.azure.hfl.dev_querypacks.yaml
 - operationalinsights.azure.hfl.dev_querypacksqueries.yaml
@@ -1286,6 +1294,10 @@ resources:
 - peering.azure.hfl.dev_peeringservicesprefixes.yaml
 - peering.azure.hfl.dev_peeringsregisteredasns.yaml
 - peering.azure.hfl.dev_peeringsregisteredprefixes.yaml
+- pinecone.azure.hfl.dev_organizations.yaml
+- platformvalidation.azure.hfl.dev_cloudvalidations.yaml
+- platformvalidation.azure.hfl.dev_cloudvalidationsvalidationexecutionplans.yaml
+- platformvalidation.azure.hfl.dev_cloudvalidationsvalidationexecutionplansexecutionplanruns.yaml
 - policyinsights.azure.hfl.dev_policyattestations.yaml
 - policyinsights.azure.hfl.dev_policyremediations.yaml
 - powerbidedicated.azure.hfl.dev_autoscalevcores.yaml
@@ -1506,6 +1518,7 @@ resources:
 - sovereign.azure.hfl.dev_landingzoneaccounts.yaml
 - sovereign.azure.hfl.dev_landingzoneaccountslandingzoneconfigurations.yaml
 - sovereign.azure.hfl.dev_landingzoneaccountslandingzoneregistrations.yaml
+- splitio.azure.hfl.dev_experimentationworkspaces.yaml
 - sql.azure.hfl.dev_instancepools.yaml
 - sql.azure.hfl.dev_managedinstancesadministrators.yaml
 - sql.azure.hfl.dev_managedinstancesadvancedthreatprotectionsettings.yaml

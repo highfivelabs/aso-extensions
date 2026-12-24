@@ -14,9 +14,14 @@ import (
 	aadiam_v20170401s "github.com/highfivelabs/aso-extensions/apis/arm/aadiam/v20170401/storage"
 	aadiam_v20200301 "github.com/highfivelabs/aso-extensions/apis/arm/aadiam/v20200301"
 	aadiam_v20200301s "github.com/highfivelabs/aso-extensions/apis/arm/aadiam/v20200301/storage"
+	aadiam_v20200701p "github.com/highfivelabs/aso-extensions/apis/arm/aadiam/v20200701preview"
+	aadiam_v20200701ps "github.com/highfivelabs/aso-extensions/apis/arm/aadiam/v20200701preview/storage"
 	advisor_customizations "github.com/highfivelabs/aso-extensions/apis/arm/advisor/customizations"
 	advisor_v20261001 "github.com/highfivelabs/aso-extensions/apis/arm/advisor/v20261001"
 	advisor_v20261001s "github.com/highfivelabs/aso-extensions/apis/arm/advisor/v20261001/storage"
+	agricultureplatform_customizations "github.com/highfivelabs/aso-extensions/apis/arm/agricultureplatform/customizations"
+	agricultureplatform_v20240601p "github.com/highfivelabs/aso-extensions/apis/arm/agricultureplatform/v20240601preview"
+	agricultureplatform_v20240601ps "github.com/highfivelabs/aso-extensions/apis/arm/agricultureplatform/v20240601preview/storage"
 	alertsmanagement_customizations "github.com/highfivelabs/aso-extensions/apis/arm/alertsmanagement/customizations"
 	alertsmanagement_v20210808 "github.com/highfivelabs/aso-extensions/apis/arm/alertsmanagement/v20210808"
 	alertsmanagement_v20210808s "github.com/highfivelabs/aso-extensions/apis/arm/alertsmanagement/v20210808/storage"
@@ -462,6 +467,9 @@ import (
 	insights_v20210901s "github.com/highfivelabs/aso-extensions/apis/arm/insights/v20210901/storage"
 	insights_v20230301p "github.com/highfivelabs/aso-extensions/apis/arm/insights/v20230301preview"
 	insights_v20230301ps "github.com/highfivelabs/aso-extensions/apis/arm/insights/v20230301preview/storage"
+	integrationspaces_customizations "github.com/highfivelabs/aso-extensions/apis/arm/integrationspaces/customizations"
+	integrationspaces_v20231114p "github.com/highfivelabs/aso-extensions/apis/arm/integrationspaces/v20231114preview"
+	integrationspaces_v20231114ps "github.com/highfivelabs/aso-extensions/apis/arm/integrationspaces/v20231114preview/storage"
 	iotcentral_customizations "github.com/highfivelabs/aso-extensions/apis/arm/iotcentral/customizations"
 	iotcentral_v20210601 "github.com/highfivelabs/aso-extensions/apis/arm/iotcentral/v20210601"
 	iotcentral_v20210601s "github.com/highfivelabs/aso-extensions/apis/arm/iotcentral/v20210601/storage"
@@ -617,6 +625,9 @@ import (
 	onlineexperimentation_customizations "github.com/highfivelabs/aso-extensions/apis/arm/onlineexperimentation/customizations"
 	onlineexperimentation_v20250801p "github.com/highfivelabs/aso-extensions/apis/arm/onlineexperimentation/v20250801preview"
 	onlineexperimentation_v20250801ps "github.com/highfivelabs/aso-extensions/apis/arm/onlineexperimentation/v20250801preview/storage"
+	openenergyplatform_customizations "github.com/highfivelabs/aso-extensions/apis/arm/openenergyplatform/customizations"
+	openenergyplatform_v20220404p "github.com/highfivelabs/aso-extensions/apis/arm/openenergyplatform/v20220404preview"
+	openenergyplatform_v20220404ps "github.com/highfivelabs/aso-extensions/apis/arm/openenergyplatform/v20220404preview/storage"
 	operationalinsights_customizations "github.com/highfivelabs/aso-extensions/apis/arm/operationalinsights/customizations"
 	operationalinsights_v20250701 "github.com/highfivelabs/aso-extensions/apis/arm/operationalinsights/v20250701"
 	operationalinsights_v20250701s "github.com/highfivelabs/aso-extensions/apis/arm/operationalinsights/v20250701/storage"
@@ -629,6 +640,12 @@ import (
 	peering_customizations "github.com/highfivelabs/aso-extensions/apis/arm/peering/customizations"
 	peering_v20250501 "github.com/highfivelabs/aso-extensions/apis/arm/peering/v20250501"
 	peering_v20250501s "github.com/highfivelabs/aso-extensions/apis/arm/peering/v20250501/storage"
+	pinecone_customizations "github.com/highfivelabs/aso-extensions/apis/arm/pinecone/customizations"
+	pinecone_v20241022p "github.com/highfivelabs/aso-extensions/apis/arm/pinecone/v20241022preview"
+	pinecone_v20241022ps "github.com/highfivelabs/aso-extensions/apis/arm/pinecone/v20241022preview/storage"
+	platformvalidation_customizations "github.com/highfivelabs/aso-extensions/apis/arm/platformvalidation/customizations"
+	platformvalidation_v20260801p "github.com/highfivelabs/aso-extensions/apis/arm/platformvalidation/v20260801preview"
+	platformvalidation_v20260801ps "github.com/highfivelabs/aso-extensions/apis/arm/platformvalidation/v20260801preview/storage"
 	policyinsights_customizations "github.com/highfivelabs/aso-extensions/apis/arm/policyinsights/customizations"
 	policyinsights_v20241001 "github.com/highfivelabs/aso-extensions/apis/arm/policyinsights/v20241001"
 	policyinsights_v20241001s "github.com/highfivelabs/aso-extensions/apis/arm/policyinsights/v20241001/storage"
@@ -783,6 +800,9 @@ import (
 	sovereign_customizations "github.com/highfivelabs/aso-extensions/apis/arm/sovereign/customizations"
 	sovereign_v20250227p "github.com/highfivelabs/aso-extensions/apis/arm/sovereign/v20250227preview"
 	sovereign_v20250227ps "github.com/highfivelabs/aso-extensions/apis/arm/sovereign/v20250227preview/storage"
+	splitio_customizations "github.com/highfivelabs/aso-extensions/apis/arm/splitio/customizations"
+	splitio_v20240701p "github.com/highfivelabs/aso-extensions/apis/arm/splitio/v20240701preview"
+	splitio_v20240701ps "github.com/highfivelabs/aso-extensions/apis/arm/splitio/v20240701preview/storage"
 	sql_customizations "github.com/highfivelabs/aso-extensions/apis/arm/sql/customizations"
 	sql_v20250101 "github.com/highfivelabs/aso-extensions/apis/arm/sql/v20250101"
 	sql_v20250101s "github.com/highfivelabs/aso-extensions/apis/arm/sql/v20250101/storage"
@@ -906,7 +926,9 @@ func getKnownStorageTypes() []*registration.StorageType {
 	result = append(result, &registration.StorageType{Obj: new(aadiam_v20170401.DiagnosticSetting)})
 	result = append(result, &registration.StorageType{Obj: new(aadiam_v20200301.PrivateLinkForAzureAd)})
 	result = append(result, &registration.StorageType{Obj: new(aadiam_v20200301.PrivateLinkForAzureAdPrivateEndpointConnection)})
+	result = append(result, &registration.StorageType{Obj: new(aadiam_v20200701p.AzureADMetrics)})
 	result = append(result, &registration.StorageType{Obj: new(advisor_v20261001.RecommendationsSuppression)})
+	result = append(result, &registration.StorageType{Obj: new(agricultureplatform_v20240601p.AgriService)})
 	result = append(result, &registration.StorageType{Obj: new(alertsmanagement_v20210808.ActionRule)})
 	result = append(result, &registration.StorageType{Obj: new(alertsmanagement_v20230401p.TenantActivityLogAlert)})
 	result = append(result, &registration.StorageType{Obj: new(alertsmanagement_v20250301p.Issue)})
@@ -6684,6 +6706,11 @@ func getKnownStorageTypes() []*registration.StorageType {
 	result = append(result, &registration.StorageType{Obj: new(insights_v20210901.PrivateLinkScopesPrivateEndpointConnection)})
 	result = append(result, &registration.StorageType{Obj: new(insights_v20210901.PrivateLinkScopesScopedResource)})
 	result = append(result, &registration.StorageType{Obj: new(insights_v20230301p.TenantActionGroup)})
+	result = append(result, &registration.StorageType{Obj: new(integrationspaces_v20231114p.Space)})
+	result = append(result, &registration.StorageType{Obj: new(integrationspaces_v20231114p.SpacesApplication)})
+	result = append(result, &registration.StorageType{Obj: new(integrationspaces_v20231114p.SpacesApplicationsBusinessProcess)})
+	result = append(result, &registration.StorageType{Obj: new(integrationspaces_v20231114p.SpacesApplicationsResource)})
+	result = append(result, &registration.StorageType{Obj: new(integrationspaces_v20231114p.SpacesInfrastructureResource)})
 	result = append(result, &registration.StorageType{Obj: new(iotcentral_v20210601.IotApp)})
 	result = append(result, &registration.StorageType{Obj: new(iotfirmwaredefense_v20250802.Workspace)})
 	result = append(result, &registration.StorageType{Obj: new(iotfirmwaredefense_v20250802.WorkspacesFirmware)})
@@ -8035,6 +8062,7 @@ func getKnownStorageTypes() []*registration.StorageType {
 	result = append(result, &registration.StorageType{Obj: new(offazurespringboot_v20240401p.SpringBootSitesServer)})
 	result = append(result, &registration.StorageType{Obj: new(onlineexperimentation_v20250801p.Workspace)})
 	result = append(result, &registration.StorageType{Obj: new(onlineexperimentation_v20250801p.WorkspacesPrivateEndpointConnection)})
+	result = append(result, &registration.StorageType{Obj: new(openenergyplatform_v20220404p.EnergyService)})
 	result = append(result, &registration.StorageType{Obj: new(operationalinsights_v20250701.Cluster)})
 	result = append(result, &registration.StorageType{Obj: new(operationalinsights_v20250701.QueryPack)})
 	result = append(result, &registration.StorageType{Obj: new(operationalinsights_v20250701.QueryPacksQuery)})
@@ -8220,6 +8248,10 @@ func getKnownStorageTypes() []*registration.StorageType {
 	})
 	result = append(result, &registration.StorageType{Obj: new(peering_v20250501.PeeringsRegisteredAsn)})
 	result = append(result, &registration.StorageType{Obj: new(peering_v20250501.PeeringsRegisteredPrefix)})
+	result = append(result, &registration.StorageType{Obj: new(pinecone_v20241022p.Organization)})
+	result = append(result, &registration.StorageType{Obj: new(platformvalidation_v20260801p.CloudValidation)})
+	result = append(result, &registration.StorageType{Obj: new(platformvalidation_v20260801p.CloudValidationsValidationExecutionPlan)})
+	result = append(result, &registration.StorageType{Obj: new(platformvalidation_v20260801p.CloudValidationsValidationExecutionPlansExecutionPlanRun)})
 	result = append(result, &registration.StorageType{Obj: new(policyinsights_v20241001.PolicyAttestation)})
 	result = append(result, &registration.StorageType{Obj: new(policyinsights_v20241001.PolicyRemediation)})
 	result = append(result, &registration.StorageType{Obj: new(powerbidedicated_v20210101.AutoScaleVCore)})
@@ -9023,6 +9055,7 @@ func getKnownStorageTypes() []*registration.StorageType {
 	result = append(result, &registration.StorageType{Obj: new(sovereign_v20250227p.LandingZoneAccount)})
 	result = append(result, &registration.StorageType{Obj: new(sovereign_v20250227p.LandingZoneAccountsLandingZoneConfiguration)})
 	result = append(result, &registration.StorageType{Obj: new(sovereign_v20250227p.LandingZoneAccountsLandingZoneRegistration)})
+	result = append(result, &registration.StorageType{Obj: new(splitio_v20240701p.ExperimentationWorkspace)})
 	result = append(result, &registration.StorageType{Obj: new(sql_v20250101.InstancePool)})
 	result = append(result, &registration.StorageType{
 		Obj: new(sql_v20250101.ManagedInstancesAdministrator),
@@ -10647,8 +10680,12 @@ func getKnownTypes() []*registration.KnownType {
 	result = append(result, &registration.KnownType{Obj: new(aadiam_v20170401s.DiagnosticSetting)})
 	result = append(result, &registration.KnownType{Obj: new(aadiam_v20200301.PrivateLinkForAzureAd)}, &registration.KnownType{Obj: new(aadiam_v20200301.PrivateLinkForAzureAdPrivateEndpointConnection)})
 	result = append(result, &registration.KnownType{Obj: new(aadiam_v20200301s.PrivateLinkForAzureAd)}, &registration.KnownType{Obj: new(aadiam_v20200301s.PrivateLinkForAzureAdPrivateEndpointConnection)})
+	result = append(result, &registration.KnownType{Obj: new(aadiam_v20200701p.AzureADMetrics)})
+	result = append(result, &registration.KnownType{Obj: new(aadiam_v20200701ps.AzureADMetrics)})
 	result = append(result, &registration.KnownType{Obj: new(advisor_v20261001.RecommendationsSuppression)})
 	result = append(result, &registration.KnownType{Obj: new(advisor_v20261001s.RecommendationsSuppression)})
+	result = append(result, &registration.KnownType{Obj: new(agricultureplatform_v20240601p.AgriService)})
+	result = append(result, &registration.KnownType{Obj: new(agricultureplatform_v20240601ps.AgriService)})
 	result = append(result, &registration.KnownType{Obj: new(alertsmanagement_v20210808.ActionRule)})
 	result = append(result, &registration.KnownType{Obj: new(alertsmanagement_v20210808s.ActionRule)})
 	result = append(result, &registration.KnownType{Obj: new(alertsmanagement_v20230401p.TenantActivityLogAlert)})
@@ -12715,6 +12752,20 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(insights_v20210901s.PrivateLinkScopesScopedResource)})
 	result = append(result, &registration.KnownType{Obj: new(insights_v20230301p.TenantActionGroup)})
 	result = append(result, &registration.KnownType{Obj: new(insights_v20230301ps.TenantActionGroup)})
+	result = append(
+		result,
+		&registration.KnownType{Obj: new(integrationspaces_v20231114p.Space)},
+		&registration.KnownType{Obj: new(integrationspaces_v20231114p.SpacesApplication)},
+		&registration.KnownType{Obj: new(integrationspaces_v20231114p.SpacesApplicationsBusinessProcess)},
+		&registration.KnownType{Obj: new(integrationspaces_v20231114p.SpacesApplicationsResource)},
+		&registration.KnownType{Obj: new(integrationspaces_v20231114p.SpacesInfrastructureResource)})
+	result = append(
+		result,
+		&registration.KnownType{Obj: new(integrationspaces_v20231114ps.Space)},
+		&registration.KnownType{Obj: new(integrationspaces_v20231114ps.SpacesApplication)},
+		&registration.KnownType{Obj: new(integrationspaces_v20231114ps.SpacesApplicationsBusinessProcess)},
+		&registration.KnownType{Obj: new(integrationspaces_v20231114ps.SpacesApplicationsResource)},
+		&registration.KnownType{Obj: new(integrationspaces_v20231114ps.SpacesInfrastructureResource)})
 	result = append(result, &registration.KnownType{Obj: new(iotcentral_v20210601.IotApp)})
 	result = append(result, &registration.KnownType{Obj: new(iotcentral_v20210601s.IotApp)})
 	result = append(result, &registration.KnownType{Obj: new(iotfirmwaredefense_v20250802.Workspace)}, &registration.KnownType{Obj: new(iotfirmwaredefense_v20250802.WorkspacesFirmware)})
@@ -13529,6 +13580,8 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(offazurespringboot_v20240401ps.SpringBootSitesServer)})
 	result = append(result, &registration.KnownType{Obj: new(onlineexperimentation_v20250801p.Workspace)}, &registration.KnownType{Obj: new(onlineexperimentation_v20250801p.WorkspacesPrivateEndpointConnection)})
 	result = append(result, &registration.KnownType{Obj: new(onlineexperimentation_v20250801ps.Workspace)}, &registration.KnownType{Obj: new(onlineexperimentation_v20250801ps.WorkspacesPrivateEndpointConnection)})
+	result = append(result, &registration.KnownType{Obj: new(openenergyplatform_v20220404p.EnergyService)})
+	result = append(result, &registration.KnownType{Obj: new(openenergyplatform_v20220404ps.EnergyService)})
 	result = append(
 		result,
 		&registration.KnownType{Obj: new(operationalinsights_v20250701.Cluster)},
@@ -13613,6 +13666,18 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(peering_v20250501s.PeeringServicesPrefix)},
 		&registration.KnownType{Obj: new(peering_v20250501s.PeeringsRegisteredAsn)},
 		&registration.KnownType{Obj: new(peering_v20250501s.PeeringsRegisteredPrefix)})
+	result = append(result, &registration.KnownType{Obj: new(pinecone_v20241022p.Organization)})
+	result = append(result, &registration.KnownType{Obj: new(pinecone_v20241022ps.Organization)})
+	result = append(
+		result,
+		&registration.KnownType{Obj: new(platformvalidation_v20260801p.CloudValidation)},
+		&registration.KnownType{Obj: new(platformvalidation_v20260801p.CloudValidationsValidationExecutionPlan)},
+		&registration.KnownType{Obj: new(platformvalidation_v20260801p.CloudValidationsValidationExecutionPlansExecutionPlanRun)})
+	result = append(
+		result,
+		&registration.KnownType{Obj: new(platformvalidation_v20260801ps.CloudValidation)},
+		&registration.KnownType{Obj: new(platformvalidation_v20260801ps.CloudValidationsValidationExecutionPlan)},
+		&registration.KnownType{Obj: new(platformvalidation_v20260801ps.CloudValidationsValidationExecutionPlansExecutionPlanRun)})
 	result = append(result, &registration.KnownType{Obj: new(policyinsights_v20241001.PolicyAttestation)}, &registration.KnownType{Obj: new(policyinsights_v20241001.PolicyRemediation)})
 	result = append(result, &registration.KnownType{Obj: new(policyinsights_v20241001s.PolicyAttestation)}, &registration.KnownType{Obj: new(policyinsights_v20241001s.PolicyRemediation)})
 	result = append(result, &registration.KnownType{Obj: new(powerbidedicated_v20210101.AutoScaleVCore)}, &registration.KnownType{Obj: new(powerbidedicated_v20210101.Capacity)})
@@ -14099,6 +14164,8 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(sovereign_v20250227ps.LandingZoneAccount)},
 		&registration.KnownType{Obj: new(sovereign_v20250227ps.LandingZoneAccountsLandingZoneConfiguration)},
 		&registration.KnownType{Obj: new(sovereign_v20250227ps.LandingZoneAccountsLandingZoneRegistration)})
+	result = append(result, &registration.KnownType{Obj: new(splitio_v20240701p.ExperimentationWorkspace)})
+	result = append(result, &registration.KnownType{Obj: new(splitio_v20240701ps.ExperimentationWorkspace)})
 	result = append(
 		result,
 		&registration.KnownType{Obj: new(sql_v20250101.InstancePool)},
@@ -14552,8 +14619,12 @@ func createScheme() *runtime.Scheme {
 	_ = aadiam_v20170401s.AddToScheme(scheme)
 	_ = aadiam_v20200301.AddToScheme(scheme)
 	_ = aadiam_v20200301s.AddToScheme(scheme)
+	_ = aadiam_v20200701p.AddToScheme(scheme)
+	_ = aadiam_v20200701ps.AddToScheme(scheme)
 	_ = advisor_v20261001.AddToScheme(scheme)
 	_ = advisor_v20261001s.AddToScheme(scheme)
+	_ = agricultureplatform_v20240601p.AddToScheme(scheme)
+	_ = agricultureplatform_v20240601ps.AddToScheme(scheme)
 	_ = alertsmanagement_v20210808.AddToScheme(scheme)
 	_ = alertsmanagement_v20210808s.AddToScheme(scheme)
 	_ = alertsmanagement_v20230401p.AddToScheme(scheme)
@@ -14882,6 +14953,8 @@ func createScheme() *runtime.Scheme {
 	_ = insights_v20210901s.AddToScheme(scheme)
 	_ = insights_v20230301p.AddToScheme(scheme)
 	_ = insights_v20230301ps.AddToScheme(scheme)
+	_ = integrationspaces_v20231114p.AddToScheme(scheme)
+	_ = integrationspaces_v20231114ps.AddToScheme(scheme)
 	_ = iotcentral_v20210601.AddToScheme(scheme)
 	_ = iotcentral_v20210601s.AddToScheme(scheme)
 	_ = iotfirmwaredefense_v20250802.AddToScheme(scheme)
@@ -14996,6 +15069,8 @@ func createScheme() *runtime.Scheme {
 	_ = offazurespringboot_v20240401ps.AddToScheme(scheme)
 	_ = onlineexperimentation_v20250801p.AddToScheme(scheme)
 	_ = onlineexperimentation_v20250801ps.AddToScheme(scheme)
+	_ = openenergyplatform_v20220404p.AddToScheme(scheme)
+	_ = openenergyplatform_v20220404ps.AddToScheme(scheme)
 	_ = operationalinsights_v20250701.AddToScheme(scheme)
 	_ = operationalinsights_v20250701s.AddToScheme(scheme)
 	_ = operationsmanagement_v20151101p.AddToScheme(scheme)
@@ -15004,6 +15079,10 @@ func createScheme() *runtime.Scheme {
 	_ = oracle_v20260601s.AddToScheme(scheme)
 	_ = peering_v20250501.AddToScheme(scheme)
 	_ = peering_v20250501s.AddToScheme(scheme)
+	_ = pinecone_v20241022p.AddToScheme(scheme)
+	_ = pinecone_v20241022ps.AddToScheme(scheme)
+	_ = platformvalidation_v20260801p.AddToScheme(scheme)
+	_ = platformvalidation_v20260801ps.AddToScheme(scheme)
 	_ = policyinsights_v20241001.AddToScheme(scheme)
 	_ = policyinsights_v20241001s.AddToScheme(scheme)
 	_ = powerbidedicated_v20210101.AddToScheme(scheme)
@@ -15126,6 +15205,8 @@ func createScheme() *runtime.Scheme {
 	_ = solutions_v20210701s.AddToScheme(scheme)
 	_ = sovereign_v20250227p.AddToScheme(scheme)
 	_ = sovereign_v20250227ps.AddToScheme(scheme)
+	_ = splitio_v20240701p.AddToScheme(scheme)
+	_ = splitio_v20240701ps.AddToScheme(scheme)
 	_ = sql_v20250101.AddToScheme(scheme)
 	_ = sql_v20250101s.AddToScheme(scheme)
 	_ = sqlvirtualmachine_v20231001.AddToScheme(scheme)
@@ -15180,10 +15261,12 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	var result []genruntime.ResourceExtension
 	result = append(result, &aad_customizations.DomainServiceExtension{})
 	result = append(result, &aad_customizations.DomainServicesOuContainerExtension{})
+	result = append(result, &aadiam_customizations.AzureADMetricsExtension{})
 	result = append(result, &aadiam_customizations.DiagnosticSettingExtension{})
 	result = append(result, &aadiam_customizations.PrivateLinkForAzureAdExtension{})
 	result = append(result, &aadiam_customizations.PrivateLinkForAzureAdPrivateEndpointConnectionExtension{})
 	result = append(result, &advisor_customizations.RecommendationsSuppressionExtension{})
+	result = append(result, &agricultureplatform_customizations.AgriServiceExtension{})
 	result = append(result, &alertsmanagement_customizations.ActionRuleExtension{})
 	result = append(result, &alertsmanagement_customizations.IssueExtension{})
 	result = append(result, &alertsmanagement_customizations.TenantActivityLogAlertExtension{})
@@ -16060,6 +16143,11 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &insights_customizations.PrivateLinkScopesScopedResourceExtension{})
 	result = append(result, &insights_customizations.TenantActionGroupExtension{})
 	result = append(result, &insights_customizations.WorkbookTemplateExtension{})
+	result = append(result, &integrationspaces_customizations.SpaceExtension{})
+	result = append(result, &integrationspaces_customizations.SpacesApplicationExtension{})
+	result = append(result, &integrationspaces_customizations.SpacesApplicationsBusinessProcessExtension{})
+	result = append(result, &integrationspaces_customizations.SpacesApplicationsResourceExtension{})
+	result = append(result, &integrationspaces_customizations.SpacesInfrastructureResourceExtension{})
 	result = append(result, &iotcentral_customizations.IotAppExtension{})
 	result = append(result, &iotfirmwaredefense_customizations.WorkspaceExtension{})
 	result = append(result, &iotfirmwaredefense_customizations.WorkspacesFirmwareExtension{})
@@ -16423,6 +16511,7 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &offazurespringboot_customizations.SpringBootSitesServerExtension{})
 	result = append(result, &onlineexperimentation_customizations.WorkspaceExtension{})
 	result = append(result, &onlineexperimentation_customizations.WorkspacesPrivateEndpointConnectionExtension{})
+	result = append(result, &openenergyplatform_customizations.EnergyServiceExtension{})
 	result = append(result, &operationalinsights_customizations.ClusterExtension{})
 	result = append(result, &operationalinsights_customizations.QueryPackExtension{})
 	result = append(result, &operationalinsights_customizations.QueryPacksQueryExtension{})
@@ -16457,6 +16546,10 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &peering_customizations.PeeringServicesPrefixExtension{})
 	result = append(result, &peering_customizations.PeeringsRegisteredAsnExtension{})
 	result = append(result, &peering_customizations.PeeringsRegisteredPrefixExtension{})
+	result = append(result, &pinecone_customizations.OrganizationExtension{})
+	result = append(result, &platformvalidation_customizations.CloudValidationExtension{})
+	result = append(result, &platformvalidation_customizations.CloudValidationsValidationExecutionPlanExtension{})
+	result = append(result, &platformvalidation_customizations.CloudValidationsValidationExecutionPlansExecutionPlanRunExtension{})
 	result = append(result, &policyinsights_customizations.PolicyAttestationExtension{})
 	result = append(result, &policyinsights_customizations.PolicyRemediationExtension{})
 	result = append(result, &powerbidedicated_customizations.AutoScaleVCoreExtension{})
@@ -16673,6 +16766,7 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &sovereign_customizations.LandingZoneAccountExtension{})
 	result = append(result, &sovereign_customizations.LandingZoneAccountsLandingZoneConfigurationExtension{})
 	result = append(result, &sovereign_customizations.LandingZoneAccountsLandingZoneRegistrationExtension{})
+	result = append(result, &splitio_customizations.ExperimentationWorkspaceExtension{})
 	result = append(result, &sql_customizations.InstancePoolExtension{})
 	result = append(result, &sql_customizations.ManagedInstancesAdministratorExtension{})
 	result = append(result, &sql_customizations.ManagedInstancesAdvancedThreatProtectionSettingExtension{})
