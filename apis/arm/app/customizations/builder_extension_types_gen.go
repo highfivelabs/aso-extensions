@@ -5,8 +5,8 @@ package customizations
 
 import (
 	"github.com/Azure/azure-service-operator/v2/pkg/genruntime"
-	v20250202p "github.com/highfivelabs/aso-extensions/apis/arm/app/v20250202preview"
-	storage "github.com/highfivelabs/aso-extensions/apis/arm/app/v20250202preview/storage"
+	v20260302p "github.com/highfivelabs/aso-extensions/apis/arm/app/v20260302preview"
+	storage "github.com/highfivelabs/aso-extensions/apis/arm/app/v20260302preview/storage"
 )
 
 type BuilderExtension struct {
@@ -15,6 +15,6 @@ type BuilderExtension struct {
 // GetExtendedResources Returns the KubernetesResource slice for Resource versions
 func (extension *BuilderExtension) GetExtendedResources() []genruntime.KubernetesResource {
 	return []genruntime.KubernetesResource{
-		&v20250202p.Builder{},
+		&v20260302p.Builder{},
 		&storage.Builder{}}
 }

@@ -30,12 +30,12 @@ spec:
     - jsonPath: .status.conditions[?(@.type=='Ready')].message
       name: Message
       type: string
-    name: v20250202preview
+    name: v20260302preview
     schema:
       openAPIV3Schema:
         description: |-
           Generator information:
-          - Generated from: /app/resource-manager/Microsoft.App/ContainerApps/preview/2025-02-02-preview/Builds.json
+          - Generated from: /app/resource-manager/Microsoft.App/ContainerApps/preview/2026-03-02-preview/openapi.json
           - ARM URI: /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.App/builders/{builderName}/builds/{buildName}
         properties:
           apiVersion:
@@ -84,9 +84,24 @@ spec:
                         value:
                           description: 'Value: Environment variable value.'
                           type: string
+                        valueFromSecret:
+                          description: 'ValueFromSecret: Environment variable value.'
+                          properties:
+                            key:
+                              description: Key is the key in the Kubernetes secret
+                                being referenced
+                              type: string
+                            name:
+                              description: |-
+                                Name is the name of the Kubernetes secret being referenced.
+                                The secret must be in the same namespace as the resource
+                              type: string
+                          required:
+                          - key
+                          - name
+                          type: object
                       required:
                       - name
-                      - value
                       type: object
                     type: array
                   platform:
@@ -120,6 +135,28 @@ spec:
                                 the request.'
                               items:
                                 type: string
+                              type: array
+                            headersFromSecret:
+                              description: 'HeadersFromSecret: List of headers to
+                                send with the request.'
+                              items:
+                                description: |-
+                                  SecretReference is a reference to a Kubernetes secret and key in the same namespace as
+                                  the resource it is on.
+                                properties:
+                                  key:
+                                    description: Key is the key in the Kubernetes
+                                      secret being referenced
+                                    type: string
+                                  name:
+                                    description: |-
+                                      Name is the name of the Kubernetes secret being referenced.
+                                      The secret must be in the same namespace as the resource
+                                    type: string
+                                required:
+                                - key
+                                - name
+                                type: object
                               type: array
                             url:
                               description: 'Url: URL to make HTTP GET request against.'
@@ -345,9 +382,6 @@ spec:
                       properties:
                         name:
                           description: 'Name: Environment variable name.'
-                          type: string
-                        value:
-                          description: 'Value: Environment variable value.'
                           type: string
                       type: object
                     type: array

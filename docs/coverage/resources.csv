@@ -170,8 +170,8 @@ Microsoft.ApiManagement,Microsoft.ApiManagement/service/workspaces/tags/operatio
 Microsoft.ApiManagement,Microsoft.ApiManagement/service/workspaces/tags/productLinks,1,,0,apimanagement.azure.hfl.dev/WorkspaceTagProductLink,1,0,false,spec_api=2024-05-01; ours_api=2024-05-01,0,0,0,0
 Microsoft.App,Microsoft.App/agents,32,,0,app.azure.hfl.dev/Agent,32,0,false,spec_api=2026-07-01; ours_api=2026-07-01,32,0,32,0
 Microsoft.App,Microsoft.App/agents/connectors,5,,0,app.azure.hfl.dev/AgentsConnector,5,0,false,spec_api=2026-07-01; ours_api=2026-07-01,5,0,5,0
-Microsoft.App,Microsoft.App/builders,7,,0,app.azure.hfl.dev/Builder,7,0,false,spec_api=2025-02-02-preview; spec-preview-only; ours_api=2025-02-02-preview,7,0,7,0
-Microsoft.App,Microsoft.App/builders/builds,12,,0,app.azure.hfl.dev/BuildersBuild,12,0,false,spec_api=2025-02-02-preview; spec-preview-only; ours_api=2025-02-02-preview,12,0,12,0
+Microsoft.App,Microsoft.App/builders,7,,0,app.azure.hfl.dev/Builder,7,0,false,spec_api=2025-02-02-preview; spec-preview-only; ours_api=2026-03-02-preview; ours-api-differs-from-spec,7,0,7,0
+Microsoft.App,Microsoft.App/builders/builds,12,,0,app.azure.hfl.dev/BuildersBuild,12,0,false,spec_api=2025-02-02-preview; spec-preview-only; ours_api=2026-03-02-preview; ours-api-differs-from-spec,12,0,12,0
 Microsoft.App,Microsoft.App/connectedEnvironments,11,,0,app.azure.hfl.dev/ConnectedEnvironment,11,0,false,spec_api=2026-07-01; ours_api=2026-01-01; ours-api-differs-from-spec,11,5,6,0
 Microsoft.App,Microsoft.App/connectedEnvironments/certificates,6,,0,app.azure.hfl.dev/ConnectedEnvironmentsCertificate,6,0,false,spec_api=2026-07-01; ours_api=2026-01-01; ours-api-differs-from-spec,6,0,6,0
 Microsoft.App,Microsoft.App/connectedEnvironments/daprComponents,13,,0,app.azure.hfl.dev/ConnectedEnvironmentsDaprComponent,13,0,false,spec_api=2026-07-01; ours_api=2026-01-01; ours-api-differs-from-spec,13,4,9,0
@@ -179,7 +179,7 @@ Microsoft.App,Microsoft.App/connectedEnvironments/storages,6,,0,app.azure.hfl.de
 Microsoft.App,Microsoft.App/containerApps,141,app.azure.com/ContainerApp,132,app.azure.hfl.dev/ContainerApp,9,0,false,spec_api=2026-07-01; official_api=2025-01-01; official-api-differs-from-spec; ours_api=2026-07-01,137,128,9,0
 Microsoft.App,Microsoft.App/containerApps/authConfigs,75,app.azure.com/AuthConfig,72,,0,3,false,spec_api=2026-07-01; official_api=2025-01-01; official-api-differs-from-spec,75,72,0,3
 Microsoft.App,Microsoft.App/containerApps/privateEndpointConnections,4,,0,app.azure.hfl.dev/ContainerAppsPrivateEndpointConnection,3,1,false,spec_api=2026-07-01; ours_api=2026-07-01,4,0,3,1
-Microsoft.App,Microsoft.App/containerApps/resiliencyPolicies,19,,0,app.azure.hfl.dev/ContainerAppsResiliencyPolicy,10,9,false,spec_api=2025-02-02-preview; spec-preview-only; ours_api=2025-02-02-preview,19,0,10,9
+Microsoft.App,Microsoft.App/containerApps/resiliencyPolicies,19,,0,app.azure.hfl.dev/ContainerAppsResiliencyPolicy,10,9,false,spec_api=2025-02-02-preview; spec-preview-only; ours_api=2026-03-02-preview; ours-api-differs-from-spec,19,0,10,9
 Microsoft.App,Microsoft.App/containerApps/sourcecontrols,17,,0,app.azure.hfl.dev/ContainerAppsSourceControl,17,0,false,spec_api=2026-07-01; ours_api=2026-01-01; ours-api-differs-from-spec,17,0,17,0
 Microsoft.App,Microsoft.App/jobs,80,app.azure.com/Job,80,,0,0,false,spec_api=2026-07-01; official_api=2025-01-01; official-api-differs-from-spec,27,27,0,0
 Microsoft.App,Microsoft.App/logicApps,0,,0,app.azure.hfl.dev/ContainerAppsLogicApp,0,0,false,spec_api=2026-07-01; ours_api=2026-07-01,0,0,0,0
@@ -1746,7 +1746,7 @@ Microsoft.OffAzure,Microsoft.OffAzure/serverSites,12,,0,offazure.azure.hfl.dev/S
 Microsoft.OffAzure,Microsoft.OffAzure/vmwareSites,12,,0,offazure.azure.hfl.dev/VmwareSite,12,0,false,spec_api=2023-06-06; ours_api=2023-06-06,2,0,2,0
 Microsoft.OffAzure,Microsoft.OffAzure/vmwareSites/vcenters,5,,0,offazure.azure.hfl.dev/VmwareSitesVcenter,4,1,false,spec_api=2023-06-06; ours_api=2023-06-06,5,0,4,1
 Microsoft.OffAzureSpringBoot,Microsoft.OffAzureSpringBoot/springbootsites,7,,0,offazurespringboot.azure.hfl.dev/SpringBootSite,6,1,false,spec_api=2024-04-01-preview; spec-preview-only; ours_api=2024-04-01-preview,7,0,6,1
-Microsoft.OffAzureSpringBoot,Microsoft.OffAzureSpringBoot/springbootsites/springbootapps,39,,0,offazurespringboot.azure.hfl.dev/SpringBootSitesApp,38,1,false,spec_api=2024-04-01-preview; spec-preview-only; ours_api=2024-04-01-preview,39,0,38,1
+Microsoft.OffAzureSpringBoot,Microsoft.OffAzureSpringBoot/springbootsites/springbootapps,39,,0,offazurespringboot.azure.hfl.dev/SpringBootSitesApp,39,0,false,spec_api=2024-04-01-preview; spec-preview-only; ours_api=2024-04-01-preview,39,0,39,0
 Microsoft.OffAzureSpringBoot,Microsoft.OffAzureSpringBoot/springbootsites/springbootservers,17,,0,offazurespringboot.azure.hfl.dev/SpringBootSitesServer,16,1,false,spec_api=2024-04-01-preview; spec-preview-only; ours_api=2024-04-01-preview,8,0,7,1
 Microsoft.OnlineExperimentation,Microsoft.OnlineExperimentation/workspaces,13,,0,onlineexperimentation.azure.hfl.dev/Workspace,13,0,false,spec_api=2025-08-01-preview; spec-preview-only; ours_api=2025-08-01-preview,13,0,13,0
 Microsoft.OnlineExperimentation,Microsoft.OnlineExperimentation/workspaces/privateEndpointConnections,4,,0,onlineexperimentation.azure.hfl.dev/WorkspacesPrivateEndpointConnection,3,1,false,spec_api=2025-08-01-preview; spec-preview-only; ours_api=2025-08-01-preview,4,0,3,1

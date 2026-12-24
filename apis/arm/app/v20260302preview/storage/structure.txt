@@ -4,6 +4,229 @@ github.com/highfivelabs/aso-extensions/apis/arm/app/v20260302preview/storage
 APIVersion: Enum (1 value)
 └── "2026-03-02-preview"
 
+Builder: Resource
+├── Owner: resources/vv20191001.ResourceGroup
+├── Spec: Object (10 properties)
+│   ├── AzureName: string
+│   ├── ContainerRegistries: Object (3 properties)[]
+│   │   ├── ContainerRegistryServer: *string
+│   │   ├── IdentityResourceReference: *genruntime.ResourceReference
+│   │   └── PropertyBag: genruntime.PropertyBag
+│   ├── EnvironmentReference: *genruntime.ResourceReference
+│   ├── Identity: *Object (3 properties)
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   ├── Type: *string
+│   │   └── UserAssignedIdentities: Object (2 properties)[]
+│   │       ├── PropertyBag: genruntime.PropertyBag
+│   │       └── Reference: genruntime.ResourceReference
+│   ├── Location: *string
+│   ├── OperatorSpec: *Object (3 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── OriginalVersion: string
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── PropertyBag: genruntime.PropertyBag
+│   └── Tags: map[string]string
+└── Status: Object (12 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── ContainerRegistries: Object (3 properties)[]
+    │   ├── ContainerRegistryServer: *string
+    │   ├── IdentityResourceId: *string
+    │   └── PropertyBag: genruntime.PropertyBag
+    ├── EnvironmentId: *string
+    ├── Id: *string
+    ├── Identity: *Object (5 properties)
+    │   ├── PrincipalId: *string
+    │   ├── PropertyBag: genruntime.PropertyBag
+    │   ├── TenantId: *string
+    │   ├── Type: *string
+    │   └── UserAssignedIdentities: map[string]Object (3 properties)
+    │       ├── ClientId: *string
+    │       ├── PrincipalId: *string
+    │       └── PropertyBag: genruntime.PropertyBag
+    ├── Location: *string
+    ├── Name: *string
+    ├── PropertyBag: genruntime.PropertyBag
+    ├── ProvisioningState: *string
+    ├── SystemData: *Object (7 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *string
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   ├── LastModifiedByType: *string
+    │   └── PropertyBag: genruntime.PropertyBag
+    ├── Tags: map[string]string
+    └── Type: *string
+
+BuildersBuild: Resource
+├── Owner: app/v20260302preview.Builder
+├── Spec: Object (7 properties)
+│   ├── AzureName: string
+│   ├── Configuration: *Object (6 properties)
+│   │   ├── BaseOs: *string
+│   │   ├── EnvironmentVariables: Object (4 properties)[]
+│   │   │   ├── Name: *string
+│   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   ├── Value: *string
+│   │   │   └── ValueFromSecret: *genruntime.SecretReference
+│   │   ├── Platform: *string
+│   │   ├── PlatformVersion: *string
+│   │   ├── PreBuildSteps: Object (4 properties)[]
+│   │   │   ├── Description: *string
+│   │   │   ├── HttpGet: *Object (6 properties)
+│   │   │   │   ├── FileName: *string
+│   │   │   │   ├── Headers: string[]
+│   │   │   │   ├── HeadersFromSecret: genruntime.SecretReference[]
+│   │   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   │   ├── Url: *string
+│   │   │   │   └── UrlFromSecret: *genruntime.SecretReference
+│   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   └── Scripts: string[]
+│   │   └── PropertyBag: genruntime.PropertyBag
+│   ├── DestinationContainerRegistry: *Object (3 properties)
+│   │   ├── Image: *string
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── Server: *string
+│   ├── OperatorSpec: *Object (3 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── OriginalVersion: string
+│   ├── Owner: *genruntime.KnownResourceReference
+│   └── PropertyBag: genruntime.PropertyBag
+└── Status: Object (13 properties)
+    ├── BuildStatus: *string
+    ├── Conditions: conditions.Condition[]
+    ├── Configuration: *Object (6 properties)
+    │   ├── BaseOs: *string
+    │   ├── EnvironmentVariables: Object (2 properties)[]
+    │   │   ├── Name: *string
+    │   │   └── PropertyBag: genruntime.PropertyBag
+    │   ├── Platform: *string
+    │   ├── PlatformVersion: *string
+    │   ├── PreBuildSteps: Object (4 properties)[]
+    │   │   ├── Description: *string
+    │   │   ├── HttpGet: *Object (2 properties)
+    │   │   │   ├── FileName: *string
+    │   │   │   └── PropertyBag: genruntime.PropertyBag
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   └── Scripts: string[]
+    │   └── PropertyBag: genruntime.PropertyBag
+    ├── DestinationContainerRegistry: *Object (3 properties)
+    │   ├── Image: *string
+    │   ├── PropertyBag: genruntime.PropertyBag
+    │   └── Server: *string
+    ├── Id: *string
+    ├── LogStreamEndpoint: *string
+    ├── Name: *string
+    ├── PropertyBag: genruntime.PropertyBag
+    ├── ProvisioningState: *string
+    ├── SystemData: *Object (7 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *string
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   ├── LastModifiedByType: *string
+    │   └── PropertyBag: genruntime.PropertyBag
+    ├── TokenEndpoint: *string
+    ├── Type: *string
+    └── UploadEndpoint: *string
+
+ContainerAppsResiliencyPolicy: Resource
+├── Owner: app/v20260302preview.ContainerApp
+├── Spec: Object (11 properties)
+│   ├── AzureName: string
+│   ├── CircuitBreakerPolicy: *Object (4 properties)
+│   │   ├── ConsecutiveErrors: *int
+│   │   ├── IntervalInSeconds: *int
+│   │   ├── MaxEjectionPercent: *int
+│   │   └── PropertyBag: genruntime.PropertyBag
+│   ├── HttpConnectionPool: *Object (3 properties)
+│   │   ├── Http1MaxPendingRequests: *int
+│   │   ├── Http2MaxRequests: *int
+│   │   └── PropertyBag: genruntime.PropertyBag
+│   ├── HttpRetryPolicy: *Object (7 properties)
+│   │   ├── Errors: string[]
+│   │   ├── Headers: Object (6 properties)[]
+│   │   │   ├── ExactMatch: *string
+│   │   │   ├── Header: *string
+│   │   │   ├── PrefixMatch: *string
+│   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   ├── RegexMatch: *string
+│   │   │   └── SuffixMatch: *string
+│   │   ├── HttpStatusCodes: int[]
+│   │   ├── InitialDelayInMilliseconds: *int
+│   │   ├── MaxIntervalInMilliseconds: *int
+│   │   ├── MaxRetries: *int
+│   │   └── PropertyBag: genruntime.PropertyBag
+│   ├── OperatorSpec: *Object (3 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── OriginalVersion: string
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── PropertyBag: genruntime.PropertyBag
+│   ├── TcpConnectionPool: *Object (2 properties)
+│   │   ├── MaxConnections: *int
+│   │   └── PropertyBag: genruntime.PropertyBag
+│   ├── TcpRetryPolicy: *Object (2 properties)
+│   │   ├── MaxConnectAttempts: *int
+│   │   └── PropertyBag: genruntime.PropertyBag
+│   └── TimeoutPolicy: *Object (3 properties)
+│       ├── ConnectionTimeoutInSeconds: *int
+│       ├── PropertyBag: genruntime.PropertyBag
+│       └── ResponseTimeoutInSeconds: *int
+└── Status: Object (12 properties)
+    ├── CircuitBreakerPolicy: *Object (4 properties)
+    │   ├── ConsecutiveErrors: *int
+    │   ├── IntervalInSeconds: *int
+    │   ├── MaxEjectionPercent: *int
+    │   └── PropertyBag: genruntime.PropertyBag
+    ├── Conditions: conditions.Condition[]
+    ├── HttpConnectionPool: *Object (3 properties)
+    │   ├── Http1MaxPendingRequests: *int
+    │   ├── Http2MaxRequests: *int
+    │   └── PropertyBag: genruntime.PropertyBag
+    ├── HttpRetryPolicy: *Object (7 properties)
+    │   ├── Errors: string[]
+    │   ├── Headers: Object (6 properties)[]
+    │   │   ├── ExactMatch: *string
+    │   │   ├── Header: *string
+    │   │   ├── PrefixMatch: *string
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   ├── RegexMatch: *string
+    │   │   └── SuffixMatch: *string
+    │   ├── HttpStatusCodes: int[]
+    │   ├── InitialDelayInMilliseconds: *int
+    │   ├── MaxIntervalInMilliseconds: *int
+    │   ├── MaxRetries: *int
+    │   └── PropertyBag: genruntime.PropertyBag
+    ├── Id: *string
+    ├── Name: *string
+    ├── PropertyBag: genruntime.PropertyBag
+    ├── SystemData: *Object (7 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *string
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   ├── LastModifiedByType: *string
+    │   └── PropertyBag: genruntime.PropertyBag
+    ├── TcpConnectionPool: *Object (2 properties)
+    │   ├── MaxConnections: *int
+    │   └── PropertyBag: genruntime.PropertyBag
+    ├── TcpRetryPolicy: *Object (2 properties)
+    │   ├── MaxConnectAttempts: *int
+    │   └── PropertyBag: genruntime.PropertyBag
+    ├── TimeoutPolicy: *Object (3 properties)
+    │   ├── ConnectionTimeoutInSeconds: *int
+    │   ├── PropertyBag: genruntime.PropertyBag
+    │   └── ResponseTimeoutInSeconds: *int
+    └── Type: *string
+
 ManagedEnvironmentsDaprSubscription: Resource
 ├── Owner: app/v20260302preview.ManagedEnvironment
 ├── Spec: Object (12 properties)
@@ -275,5 +498,13 @@ ManagedEnvironmentsJavaComponent: Resource
     │   └── PropertyBag: genruntime.PropertyBag
     └── Type: *string
 
+augmentConversionForManagedServiceIdentity: Interface
+
+augmentConversionForManagedServiceIdentity_STATUS: Interface
+
 augmentConversionForSystemData_STATUS: Interface
+
+augmentConversionForUserAssignedIdentityDetails: Interface
+
+augmentConversionForUserAssignedIdentity_STATUS: Interface
 

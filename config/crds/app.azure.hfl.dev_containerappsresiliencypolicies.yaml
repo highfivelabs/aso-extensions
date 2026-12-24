@@ -30,12 +30,12 @@ spec:
     - jsonPath: .status.conditions[?(@.type=='Ready')].message
       name: Message
       type: string
-    name: v20250202preview
+    name: v20260302preview
     schema:
       openAPIV3Schema:
         description: |-
           Generator information:
-          - Generated from: /app/resource-manager/Microsoft.App/ContainerApps/preview/2025-02-02-preview/AppResiliency.json
+          - Generated from: /app/resource-manager/Microsoft.App/ContainerApps/preview/2026-03-02-preview/openapi.json
           - ARM URI: /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.App/containerApps/{appName}/resiliencyPolicies/{name}
         properties:
           apiVersion:

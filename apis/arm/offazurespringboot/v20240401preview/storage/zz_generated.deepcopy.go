@@ -814,6 +814,11 @@ func (in *SpringbootappsProperties) DeepCopyInto(out *SpringbootappsProperties) 
 		*out = new(string)
 		**out = **in
 	}
+	if in.ConnectionStrings != nil {
+		in, out := &in.ConnectionStrings, &out.ConnectionStrings
+		*out = make([]genruntime.SecretReference, len(*in))
+		copy(*out, *in)
+	}
 	if in.Dependencies != nil {
 		in, out := &in.Dependencies, &out.Dependencies
 		*out = make([]string, len(*in))
@@ -822,6 +827,11 @@ func (in *SpringbootappsProperties) DeepCopyInto(out *SpringbootappsProperties) 
 	if in.Environments != nil {
 		in, out := &in.Environments, &out.Environments
 		*out = make([]string, len(*in))
+		copy(*out, *in)
+	}
+	if in.EnvironmentsFromSecret != nil {
+		in, out := &in.EnvironmentsFromSecret, &out.EnvironmentsFromSecret
+		*out = make([]genruntime.SecretReference, len(*in))
 		copy(*out, *in)
 	}
 	if in.Errors != nil {
@@ -856,6 +866,11 @@ func (in *SpringbootappsProperties) DeepCopyInto(out *SpringbootappsProperties) 
 	if in.JvmOptions != nil {
 		in, out := &in.JvmOptions, &out.JvmOptions
 		*out = make([]string, len(*in))
+		copy(*out, *in)
+	}
+	if in.JvmOptionsFromSecret != nil {
+		in, out := &in.JvmOptionsFromSecret, &out.JvmOptionsFromSecret
+		*out = make([]genruntime.SecretReference, len(*in))
 		copy(*out, *in)
 	}
 	if in.Labels != nil {
@@ -1183,11 +1198,6 @@ func (in *SpringbootappsProperties_STATUS) DeepCopyInto(out *SpringbootappsPrope
 		*out = make([]string, len(*in))
 		copy(*out, *in)
 	}
-	if in.Environments != nil {
-		in, out := &in.Environments, &out.Environments
-		*out = make([]string, len(*in))
-		copy(*out, *in)
-	}
 	if in.Errors != nil {
 		in, out := &in.Errors, &out.Errors
 		*out = make([]Error_STATUS, len(*in))
@@ -1216,11 +1226,6 @@ func (in *SpringbootappsProperties_STATUS) DeepCopyInto(out *SpringbootappsPrope
 		in, out := &in.JvmMemoryInMB, &out.JvmMemoryInMB
 		*out = new(int)
 		**out = **in
-	}
-	if in.JvmOptions != nil {
-		in, out := &in.JvmOptions, &out.JvmOptions
-		*out = make([]string, len(*in))
-		copy(*out, *in)
 	}
 	if in.Labels != nil {
 		in, out := &in.Labels, &out.Labels

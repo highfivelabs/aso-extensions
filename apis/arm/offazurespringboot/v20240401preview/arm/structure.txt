@@ -51,7 +51,7 @@ SpringBootSite_Spec: Object (5 properties)
 SpringBootSitesApp_STATUS: Object (5 properties)
 ├── Id: *string
 ├── Name: *string
-├── Properties: *Object (27 properties)
+├── Properties: *Object (25 properties)
 │   ├── AppName: *string
 │   ├── AppPort: *int
 │   ├── AppType: *string
@@ -64,7 +64,6 @@ SpringBootSitesApp_STATUS: Object (5 properties)
 │   ├── Certificates: string[]
 │   ├── Checksum: *string
 │   ├── Dependencies: string[]
-│   ├── Environments: string[]
 │   ├── Errors: Object (9 properties)[]
 │   │   ├── Code: *string
 │   │   ├── Id: *int
@@ -82,7 +81,6 @@ SpringBootSitesApp_STATUS: Object (5 properties)
 │   │   └── MachineArmId: *string
 │   ├── JarFileLocation: *string
 │   ├── JvmMemoryInMB: *int
-│   ├── JvmOptions: string[]
 │   ├── Labels: map[string]string
 │   ├── LastModifiedTime: *string
 │   ├── LastUpdatedTime: *string
@@ -121,7 +119,7 @@ SpringBootSitesApp_STATUS: Object (5 properties)
 
 SpringBootSitesApp_Spec: Object (2 properties)
 ├── Name: string
-└── Properties: *Object (26 properties)
+└── Properties: *Object (27 properties)
     ├── AppName: *string
     ├── AppPort: *int
     ├── AppType: *string
@@ -133,6 +131,7 @@ SpringBootSitesApp_Spec: Object (2 properties)
     ├── BuildJdkVersion: *string
     ├── Certificates: string[]
     ├── Checksum: *string
+    ├── ConnectionStrings: string[]
     ├── Dependencies: string[]
     ├── Environments: string[]
     ├── Errors: Object (9 properties)[]

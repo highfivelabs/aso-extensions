@@ -58,11 +58,14 @@ type SpringbootappsProperties struct {
 	// Checksum: The checksum of jar file.
 	Checksum *string `json:"checksum,omitempty"`
 
+	// ConnectionStrings: The connection string list.
+	ConnectionStrings []string `json:"connectionStrings,omitempty"`
+
 	// Dependencies: The dependency list.
 	Dependencies []string `json:"dependencies,omitempty"`
 
 	// Environments: The environment variable list.
-	Environments []string `json:"environments,omitempty"`
+	Environments []string `json:"environments,omitempty" optionalSecretPair:"Environments"`
 
 	// Errors: The list of errors.
 	Errors []Error `json:"errors,omitempty"`
@@ -80,7 +83,7 @@ type SpringbootappsProperties struct {
 	JvmMemoryInMB *int `json:"jvmMemoryInMB,omitempty"`
 
 	// JvmOptions: The jvm options.
-	JvmOptions []string `json:"jvmOptions,omitempty"`
+	JvmOptions []string `json:"jvmOptions,omitempty" optionalSecretPair:"JvmOptions"`
 
 	// Labels: Resource labels
 	Labels map[string]string `json:"labels,omitempty"`

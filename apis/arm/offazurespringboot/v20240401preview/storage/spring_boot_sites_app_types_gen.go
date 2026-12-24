@@ -251,14 +251,17 @@ type SpringbootappsProperties struct {
 	BuildJdkVersion           *string                                              `json:"buildJdkVersion,omitempty"`
 	Certificates              []string                                             `json:"certificates,omitempty"`
 	Checksum                  *string                                              `json:"checksum,omitempty"`
+	ConnectionStrings         []genruntime.SecretReference                         `json:"connectionStrings,omitempty"`
 	Dependencies              []string                                             `json:"dependencies,omitempty"`
-	Environments              []string                                             `json:"environments,omitempty"`
+	Environments              []string                                             `json:"environments,omitempty" optionalSecretPair:"Environments"`
+	EnvironmentsFromSecret    []genruntime.SecretReference                         `json:"environmentsFromSecret,omitempty" optionalSecretPair:"Environments"`
 	Errors                    []Error                                              `json:"errors,omitempty"`
 	InstanceCount             *int                                                 `json:"instanceCount,omitempty"`
 	Instances                 []SpringbootappsProperties_Instances                 `json:"instances,omitempty"`
 	JarFileLocation           *string                                              `json:"jarFileLocation,omitempty"`
 	JvmMemoryInMB             *int                                                 `json:"jvmMemoryInMB,omitempty"`
-	JvmOptions                []string                                             `json:"jvmOptions,omitempty"`
+	JvmOptions                []string                                             `json:"jvmOptions,omitempty" optionalSecretPair:"JvmOptions"`
+	JvmOptionsFromSecret      []genruntime.SecretReference                         `json:"jvmOptionsFromSecret,omitempty" optionalSecretPair:"JvmOptions"`
 	Labels                    map[string]string                                    `json:"labels,omitempty"`
 	LastModifiedTime          *string                                              `json:"lastModifiedTime,omitempty"`
 	LastUpdatedTime           *string                                              `json:"lastUpdatedTime,omitempty"`
@@ -284,13 +287,11 @@ type SpringbootappsProperties_STATUS struct {
 	Certificates              []string                                                    `json:"certificates,omitempty"`
 	Checksum                  *string                                                     `json:"checksum,omitempty"`
 	Dependencies              []string                                                    `json:"dependencies,omitempty"`
-	Environments              []string                                                    `json:"environments,omitempty"`
 	Errors                    []Error_STATUS                                              `json:"errors,omitempty"`
 	InstanceCount             *int                                                        `json:"instanceCount,omitempty"`
 	Instances                 []SpringbootappsProperties_Instances_STATUS                 `json:"instances,omitempty"`
 	JarFileLocation           *string                                                     `json:"jarFileLocation,omitempty"`
 	JvmMemoryInMB             *int                                                        `json:"jvmMemoryInMB,omitempty"`
-	JvmOptions                []string                                                    `json:"jvmOptions,omitempty"`
 	Labels                    map[string]string                                           `json:"labels,omitempty"`
 	LastModifiedTime          *string                                                     `json:"lastModifiedTime,omitempty"`
 	LastUpdatedTime           *string                                                     `json:"lastUpdatedTime,omitempty"`

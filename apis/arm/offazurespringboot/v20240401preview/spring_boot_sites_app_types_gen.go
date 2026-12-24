@@ -765,11 +765,17 @@ type SpringbootappsProperties struct {
 	// Checksum: The checksum of jar file.
 	Checksum *string `json:"checksum,omitempty"`
 
+	// ConnectionStrings: The connection string list.
+	ConnectionStrings []genruntime.SecretReference `json:"connectionStrings,omitempty"`
+
 	// Dependencies: The dependency list.
 	Dependencies []string `json:"dependencies,omitempty"`
 
 	// Environments: The environment variable list.
-	Environments []string `json:"environments,omitempty"`
+	Environments []string `json:"environments,omitempty" optionalSecretPair:"Environments"`
+
+	// EnvironmentsFromSecret: The environment variable list.
+	EnvironmentsFromSecret []genruntime.SecretReference `json:"environmentsFromSecret,omitempty" optionalSecretPair:"Environments"`
 
 	// Errors: The list of errors.
 	Errors []Error `json:"errors,omitempty"`
@@ -787,7 +793,10 @@ type SpringbootappsProperties struct {
 	JvmMemoryInMB *int `json:"jvmMemoryInMB,omitempty"`
 
 	// JvmOptions: The jvm options.
-	JvmOptions []string `json:"jvmOptions,omitempty"`
+	JvmOptions []string `json:"jvmOptions,omitempty" optionalSecretPair:"JvmOptions"`
+
+	// JvmOptionsFromSecret: The jvm options.
+	JvmOptionsFromSecret []genruntime.SecretReference `json:"jvmOptionsFromSecret,omitempty" optionalSecretPair:"JvmOptions"`
 
 	// Labels: Resource labels
 	Labels map[string]string `json:"labels,omitempty"`
@@ -879,6 +888,15 @@ func (properties *SpringbootappsProperties) ConvertToARM(resolved genruntime.Con
 	if properties.Checksum != nil {
 		checksum := *properties.Checksum
 		result.Checksum = &checksum
+	}
+
+	// Set property "ConnectionStrings":
+	for _, item := range properties.ConnectionStrings {
+		itemSecret, err := resolved.ResolvedSecrets.Lookup(item)
+		if err != nil {
+			return nil, eris.Wrap(err, "looking up secret for property item")
+		}
+		result.ConnectionStrings = append(result.ConnectionStrings, itemSecret)
 	}
 
 	// Set property "Dependencies":
@@ -1062,6 +1080,8 @@ func (properties *SpringbootappsProperties) PopulateFromARM(owner genruntime.Arb
 		properties.Checksum = &checksum
 	}
 
+	// no assignment for property "ConnectionStrings"
+
 	// Set property "Dependencies":
 	for _, item := range typedInput.Dependencies {
 		properties.Dependencies = append(properties.Dependencies, item)
@@ -1071,6 +1091,8 @@ func (properties *SpringbootappsProperties) PopulateFromARM(owner genruntime.Arb
 	for _, item := range typedInput.Environments {
 		properties.Environments = append(properties.Environments, item)
 	}
+
+	// no assignment for property "EnvironmentsFromSecret"
 
 	// Set property "Errors":
 	for _, item := range typedInput.Errors {
@@ -1114,6 +1136,8 @@ func (properties *SpringbootappsProperties) PopulateFromARM(owner genruntime.Arb
 	for _, item := range typedInput.JvmOptions {
 		properties.JvmOptions = append(properties.JvmOptions, item)
 	}
+
+	// no assignment for property "JvmOptionsFromSecret"
 
 	// Set property "Labels":
 	if typedInput.Labels != nil {
@@ -1224,11 +1248,33 @@ func (properties *SpringbootappsProperties) AssignProperties_From_Springbootapps
 	// Checksum
 	properties.Checksum = genruntime.ClonePointerToString(source.Checksum)
 
+	// ConnectionStrings
+	if source.ConnectionStrings != nil {
+		connectionStringList := make([]genruntime.SecretReference, len(source.ConnectionStrings))
+		for connectionStringIndex, connectionStringItem := range source.ConnectionStrings {
+			connectionStringList[connectionStringIndex] = connectionStringItem.Copy()
+		}
+		properties.ConnectionStrings = connectionStringList
+	} else {
+		properties.ConnectionStrings = nil
+	}
+
 	// Dependencies
 	properties.Dependencies = genruntime.CloneSliceOfString(source.Dependencies)
 
 	// Environments
 	properties.Environments = genruntime.CloneSliceOfString(source.Environments)
+
+	// EnvironmentsFromSecret
+	if source.EnvironmentsFromSecret != nil {
+		environmentsFromSecretList := make([]genruntime.SecretReference, len(source.EnvironmentsFromSecret))
+		for environmentsFromSecretIndex, environmentsFromSecretItem := range source.EnvironmentsFromSecret {
+			environmentsFromSecretList[environmentsFromSecretIndex] = environmentsFromSecretItem.Copy()
+		}
+		properties.EnvironmentsFromSecret = environmentsFromSecretList
+	} else {
+		properties.EnvironmentsFromSecret = nil
+	}
 
 	// Errors
 	if source.Errors != nil {
@@ -1273,6 +1319,17 @@ func (properties *SpringbootappsProperties) AssignProperties_From_Springbootapps
 
 	// JvmOptions
 	properties.JvmOptions = genruntime.CloneSliceOfString(source.JvmOptions)
+
+	// JvmOptionsFromSecret
+	if source.JvmOptionsFromSecret != nil {
+		jvmOptionsFromSecretList := make([]genruntime.SecretReference, len(source.JvmOptionsFromSecret))
+		for jvmOptionsFromSecretIndex, jvmOptionsFromSecretItem := range source.JvmOptionsFromSecret {
+			jvmOptionsFromSecretList[jvmOptionsFromSecretIndex] = jvmOptionsFromSecretItem.Copy()
+		}
+		properties.JvmOptionsFromSecret = jvmOptionsFromSecretList
+	} else {
+		properties.JvmOptionsFromSecret = nil
+	}
 
 	// Labels
 	properties.Labels = genruntime.CloneMapOfStringToString(source.Labels)
@@ -1379,11 +1436,33 @@ func (properties *SpringbootappsProperties) AssignProperties_To_SpringbootappsPr
 	// Checksum
 	destination.Checksum = genruntime.ClonePointerToString(properties.Checksum)
 
+	// ConnectionStrings
+	if properties.ConnectionStrings != nil {
+		connectionStringList := make([]genruntime.SecretReference, len(properties.ConnectionStrings))
+		for connectionStringIndex, connectionStringItem := range properties.ConnectionStrings {
+			connectionStringList[connectionStringIndex] = connectionStringItem.Copy()
+		}
+		destination.ConnectionStrings = connectionStringList
+	} else {
+		destination.ConnectionStrings = nil
+	}
+
 	// Dependencies
 	destination.Dependencies = genruntime.CloneSliceOfString(properties.Dependencies)
 
 	// Environments
 	destination.Environments = genruntime.CloneSliceOfString(properties.Environments)
+
+	// EnvironmentsFromSecret
+	if properties.EnvironmentsFromSecret != nil {
+		environmentsFromSecretList := make([]genruntime.SecretReference, len(properties.EnvironmentsFromSecret))
+		for environmentsFromSecretIndex, environmentsFromSecretItem := range properties.EnvironmentsFromSecret {
+			environmentsFromSecretList[environmentsFromSecretIndex] = environmentsFromSecretItem.Copy()
+		}
+		destination.EnvironmentsFromSecret = environmentsFromSecretList
+	} else {
+		destination.EnvironmentsFromSecret = nil
+	}
 
 	// Errors
 	if properties.Errors != nil {
@@ -1428,6 +1507,17 @@ func (properties *SpringbootappsProperties) AssignProperties_To_SpringbootappsPr
 
 	// JvmOptions
 	destination.JvmOptions = genruntime.CloneSliceOfString(properties.JvmOptions)
+
+	// JvmOptionsFromSecret
+	if properties.JvmOptionsFromSecret != nil {
+		jvmOptionsFromSecretList := make([]genruntime.SecretReference, len(properties.JvmOptionsFromSecret))
+		for jvmOptionsFromSecretIndex, jvmOptionsFromSecretItem := range properties.JvmOptionsFromSecret {
+			jvmOptionsFromSecretList[jvmOptionsFromSecretIndex] = jvmOptionsFromSecretItem.Copy()
+		}
+		destination.JvmOptionsFromSecret = jvmOptionsFromSecretList
+	} else {
+		destination.JvmOptionsFromSecret = nil
+	}
 
 	// Labels
 	destination.Labels = genruntime.CloneMapOfStringToString(properties.Labels)
@@ -1542,9 +1632,6 @@ func (properties *SpringbootappsProperties) Initialize_From_SpringbootappsProper
 	// Dependencies
 	properties.Dependencies = genruntime.CloneSliceOfString(source.Dependencies)
 
-	// Environments
-	properties.Environments = genruntime.CloneSliceOfString(source.Environments)
-
 	// Errors
 	if source.Errors != nil {
 		errorList := make([]Error, len(source.Errors))
@@ -1585,9 +1672,6 @@ func (properties *SpringbootappsProperties) Initialize_From_SpringbootappsProper
 
 	// JvmMemoryInMB
 	properties.JvmMemoryInMB = genruntime.ClonePointerToInt(source.JvmMemoryInMB)
-
-	// JvmOptions
-	properties.JvmOptions = genruntime.CloneSliceOfString(source.JvmOptions)
 
 	// Labels
 	properties.Labels = genruntime.CloneMapOfStringToString(source.Labels)
@@ -1662,9 +1746,6 @@ type SpringbootappsProperties_STATUS struct {
 	// Dependencies: The dependency list.
 	Dependencies []string `json:"dependencies,omitempty"`
 
-	// Environments: The environment variable list.
-	Environments []string `json:"environments,omitempty"`
-
 	// Errors: The list of errors.
 	Errors []Error_STATUS `json:"errors,omitempty"`
 
@@ -1679,9 +1760,6 @@ type SpringbootappsProperties_STATUS struct {
 
 	// JvmMemoryInMB: The jvm heap memory allocated.
 	JvmMemoryInMB *int `json:"jvmMemoryInMB,omitempty"`
-
-	// JvmOptions: The jvm options.
-	JvmOptions []string `json:"jvmOptions,omitempty"`
 
 	// Labels: Resource labels
 	Labels map[string]string `json:"labels,omitempty"`
@@ -1789,11 +1867,6 @@ func (properties *SpringbootappsProperties_STATUS) PopulateFromARM(owner genrunt
 		properties.Dependencies = append(properties.Dependencies, item)
 	}
 
-	// Set property "Environments":
-	for _, item := range typedInput.Environments {
-		properties.Environments = append(properties.Environments, item)
-	}
-
 	// Set property "Errors":
 	for _, item := range typedInput.Errors {
 		var item1 Error_STATUS
@@ -1830,11 +1903,6 @@ func (properties *SpringbootappsProperties_STATUS) PopulateFromARM(owner genrunt
 	if typedInput.JvmMemoryInMB != nil {
 		jvmMemoryInMB := *typedInput.JvmMemoryInMB
 		properties.JvmMemoryInMB = &jvmMemoryInMB
-	}
-
-	// Set property "JvmOptions":
-	for _, item := range typedInput.JvmOptions {
-		properties.JvmOptions = append(properties.JvmOptions, item)
 	}
 
 	// Set property "Labels":
@@ -1960,9 +2028,6 @@ func (properties *SpringbootappsProperties_STATUS) AssignProperties_From_Springb
 	// Dependencies
 	properties.Dependencies = genruntime.CloneSliceOfString(source.Dependencies)
 
-	// Environments
-	properties.Environments = genruntime.CloneSliceOfString(source.Environments)
-
 	// Errors
 	if source.Errors != nil {
 		errorList := make([]Error_STATUS, len(source.Errors))
@@ -2003,9 +2068,6 @@ func (properties *SpringbootappsProperties_STATUS) AssignProperties_From_Springb
 
 	// JvmMemoryInMB
 	properties.JvmMemoryInMB = genruntime.ClonePointerToInt(source.JvmMemoryInMB)
-
-	// JvmOptions
-	properties.JvmOptions = genruntime.CloneSliceOfString(source.JvmOptions)
 
 	// Labels
 	properties.Labels = genruntime.CloneMapOfStringToString(source.Labels)
@@ -2116,9 +2178,6 @@ func (properties *SpringbootappsProperties_STATUS) AssignProperties_To_Springboo
 	// Dependencies
 	destination.Dependencies = genruntime.CloneSliceOfString(properties.Dependencies)
 
-	// Environments
-	destination.Environments = genruntime.CloneSliceOfString(properties.Environments)
-
 	// Errors
 	if properties.Errors != nil {
 		errorList := make([]storage.Error_STATUS, len(properties.Errors))
@@ -2159,9 +2218,6 @@ func (properties *SpringbootappsProperties_STATUS) AssignProperties_To_Springboo
 
 	// JvmMemoryInMB
 	destination.JvmMemoryInMB = genruntime.ClonePointerToInt(properties.JvmMemoryInMB)
-
-	// JvmOptions
-	destination.JvmOptions = genruntime.CloneSliceOfString(properties.JvmOptions)
 
 	// Labels
 	destination.Labels = genruntime.CloneMapOfStringToString(properties.Labels)

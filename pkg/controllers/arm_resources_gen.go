@@ -53,8 +53,6 @@ import (
 	app_customizations "github.com/highfivelabs/aso-extensions/apis/arm/app/customizations"
 	app_v20250101 "github.com/highfivelabs/aso-extensions/apis/arm/app/v20250101"
 	app_v20250101s "github.com/highfivelabs/aso-extensions/apis/arm/app/v20250101/storage"
-	app_v20250202p "github.com/highfivelabs/aso-extensions/apis/arm/app/v20250202preview"
-	app_v20250202ps "github.com/highfivelabs/aso-extensions/apis/arm/app/v20250202preview/storage"
 	app_v20251002p "github.com/highfivelabs/aso-extensions/apis/arm/app/v20251002preview"
 	app_v20251002ps "github.com/highfivelabs/aso-extensions/apis/arm/app/v20251002preview/storage"
 	app_v20260101 "github.com/highfivelabs/aso-extensions/apis/arm/app/v20260101"
@@ -1611,27 +1609,6 @@ func getKnownStorageTypes() []*registration.StorageType {
 		},
 	})
 	result = append(result, &registration.StorageType{Obj: new(app_v20250101.ManagedEnvironmentsManagedCertificate)})
-	result = append(result, &registration.StorageType{Obj: new(app_v20250202p.Builder)})
-	result = append(result, &registration.StorageType{
-		Obj: new(app_v20250202p.BuildersBuild),
-		Indexes: []registration.Index{
-			{
-				Key:  ".spec.configuration.preBuildSteps.httpGet.urlFromSecret",
-				Func: indexAppBuildersBuildUrlFromSecret,
-			},
-		},
-		Watches: []registration.Watch{
-			{
-				Type: &v1.Secret{},
-				MakeEventHandler: watchSecretsFactory(
-					[]string{
-						".spec.configuration.preBuildSteps.httpGet.urlFromSecret",
-					},
-					&app_v20250202p.BuildersBuildList{}),
-			},
-		},
-	})
-	result = append(result, &registration.StorageType{Obj: new(app_v20250202p.ContainerAppsResiliencyPolicy)})
 	result = append(result, &registration.StorageType{
 		Obj: new(app_v20251002p.ManagedEnvironment),
 		Indexes: []registration.Index{
@@ -1852,6 +1829,37 @@ func getKnownStorageTypes() []*registration.StorageType {
 			},
 		},
 	})
+	result = append(result, &registration.StorageType{Obj: new(app_v20260302p.Builder)})
+	result = append(result, &registration.StorageType{
+		Obj: new(app_v20260302p.BuildersBuild),
+		Indexes: []registration.Index{
+			{
+				Key:  ".spec.configuration.preBuildSteps.httpGet.headersFromSecret",
+				Func: indexAppBuildersBuildHeadersFromSecret,
+			},
+			{
+				Key:  ".spec.configuration.preBuildSteps.httpGet.urlFromSecret",
+				Func: indexAppBuildersBuildUrlFromSecret,
+			},
+			{
+				Key:  ".spec.configuration.environmentVariables.valueFromSecret",
+				Func: indexAppBuildersBuildValueFromSecret,
+			},
+		},
+		Watches: []registration.Watch{
+			{
+				Type: &v1.Secret{},
+				MakeEventHandler: watchSecretsFactory(
+					[]string{
+						".spec.configuration.environmentVariables.valueFromSecret",
+						".spec.configuration.preBuildSteps.httpGet.headersFromSecret",
+						".spec.configuration.preBuildSteps.httpGet.urlFromSecret",
+					},
+					&app_v20260302p.BuildersBuildList{}),
+			},
+		},
+	})
+	result = append(result, &registration.StorageType{Obj: new(app_v20260302p.ContainerAppsResiliencyPolicy)})
 	result = append(result, &registration.StorageType{Obj: new(app_v20260302p.ManagedEnvironmentsDaprSubscription)})
 	result = append(result, &registration.StorageType{Obj: new(app_v20260302p.ManagedEnvironmentsJavaComponent)})
 	result = append(result, &registration.StorageType{
@@ -8616,7 +8624,35 @@ func getKnownStorageTypes() []*registration.StorageType {
 	})
 	result = append(result, &registration.StorageType{Obj: new(offazure_v20230606.VmwareSitesVcenter)})
 	result = append(result, &registration.StorageType{Obj: new(offazurespringboot_v20240401p.SpringBootSite)})
-	result = append(result, &registration.StorageType{Obj: new(offazurespringboot_v20240401p.SpringBootSitesApp)})
+	result = append(result, &registration.StorageType{
+		Obj: new(offazurespringboot_v20240401p.SpringBootSitesApp),
+		Indexes: []registration.Index{
+			{
+				Key:  ".spec.properties.connectionStrings",
+				Func: indexOffazurespringbootSpringBootSitesAppConnectionStrings,
+			},
+			{
+				Key:  ".spec.properties.environmentsFromSecret",
+				Func: indexOffazurespringbootSpringBootSitesAppEnvironmentsFromSecret,
+			},
+			{
+				Key:  ".spec.properties.jvmOptionsFromSecret",
+				Func: indexOffazurespringbootSpringBootSitesAppJvmOptionsFromSecret,
+			},
+		},
+		Watches: []registration.Watch{
+			{
+				Type: &v1.Secret{},
+				MakeEventHandler: watchSecretsFactory(
+					[]string{
+						".spec.properties.connectionStrings",
+						".spec.properties.environmentsFromSecret",
+						".spec.properties.jvmOptionsFromSecret",
+					},
+					&offazurespringboot_v20240401p.SpringBootSitesAppList{}),
+			},
+		},
+	})
 	result = append(result, &registration.StorageType{Obj: new(offazurespringboot_v20240401p.SpringBootSitesServer)})
 	result = append(result, &registration.StorageType{Obj: new(onlineexperimentation_v20250801p.Workspace)})
 	result = append(result, &registration.StorageType{Obj: new(onlineexperimentation_v20250801p.WorkspacesPrivateEndpointConnection)})
@@ -11535,16 +11571,6 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(app_v20250101s.ManagedEnvironmentsCertificate)},
 		&registration.KnownType{Obj: new(app_v20250101s.ManagedEnvironmentsDaprComponent)},
 		&registration.KnownType{Obj: new(app_v20250101s.ManagedEnvironmentsManagedCertificate)})
-	result = append(
-		result,
-		&registration.KnownType{Obj: new(app_v20250202p.Builder)},
-		&registration.KnownType{Obj: new(app_v20250202p.BuildersBuild)},
-		&registration.KnownType{Obj: new(app_v20250202p.ContainerAppsResiliencyPolicy)})
-	result = append(
-		result,
-		&registration.KnownType{Obj: new(app_v20250202ps.Builder)},
-		&registration.KnownType{Obj: new(app_v20250202ps.BuildersBuild)},
-		&registration.KnownType{Obj: new(app_v20250202ps.ContainerAppsResiliencyPolicy)})
 	result = append(result, &registration.KnownType{Obj: new(app_v20251002p.ManagedEnvironment)})
 	result = append(result, &registration.KnownType{Obj: new(app_v20251002ps.ManagedEnvironment)})
 	result = append(
@@ -11571,8 +11597,20 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(app_v20260101s.ManagedEnvironmentsPrivateEndpointConnection)},
 		&registration.KnownType{Obj: new(app_v20260101s.ManagedEnvironmentsStorage)},
 		&registration.KnownType{Obj: new(app_v20260101s.SessionPool)})
-	result = append(result, &registration.KnownType{Obj: new(app_v20260302p.ManagedEnvironmentsDaprSubscription)}, &registration.KnownType{Obj: new(app_v20260302p.ManagedEnvironmentsJavaComponent)})
-	result = append(result, &registration.KnownType{Obj: new(app_v20260302ps.ManagedEnvironmentsDaprSubscription)}, &registration.KnownType{Obj: new(app_v20260302ps.ManagedEnvironmentsJavaComponent)})
+	result = append(
+		result,
+		&registration.KnownType{Obj: new(app_v20260302p.Builder)},
+		&registration.KnownType{Obj: new(app_v20260302p.BuildersBuild)},
+		&registration.KnownType{Obj: new(app_v20260302p.ContainerAppsResiliencyPolicy)},
+		&registration.KnownType{Obj: new(app_v20260302p.ManagedEnvironmentsDaprSubscription)},
+		&registration.KnownType{Obj: new(app_v20260302p.ManagedEnvironmentsJavaComponent)})
+	result = append(
+		result,
+		&registration.KnownType{Obj: new(app_v20260302ps.Builder)},
+		&registration.KnownType{Obj: new(app_v20260302ps.BuildersBuild)},
+		&registration.KnownType{Obj: new(app_v20260302ps.ContainerAppsResiliencyPolicy)},
+		&registration.KnownType{Obj: new(app_v20260302ps.ManagedEnvironmentsDaprSubscription)},
+		&registration.KnownType{Obj: new(app_v20260302ps.ManagedEnvironmentsJavaComponent)})
 	result = append(
 		result,
 		&registration.KnownType{Obj: new(app_v20260701.Agent)},
@@ -15420,8 +15458,6 @@ func createScheme() *runtime.Scheme {
 	_ = apimanagement_v20261101s.AddToScheme(scheme)
 	_ = app_v20250101.AddToScheme(scheme)
 	_ = app_v20250101s.AddToScheme(scheme)
-	_ = app_v20250202p.AddToScheme(scheme)
-	_ = app_v20250202ps.AddToScheme(scheme)
 	_ = app_v20251002p.AddToScheme(scheme)
 	_ = app_v20251002ps.AddToScheme(scheme)
 	_ = app_v20260101.AddToScheme(scheme)
@@ -18563,9 +18599,30 @@ func indexAppAgentsConnectorDataSource(rawObj client.Object) []string {
 	return obj.Spec.Properties.DataSource.Index()
 }
 
-// indexAppBuildersBuildUrlFromSecret an index function for app_v20250202p.BuildersBuild .spec.configuration.preBuildSteps.httpGet.urlFromSecret
+// indexAppBuildersBuildHeadersFromSecret an index function for app_v20260302p.BuildersBuild .spec.configuration.preBuildSteps.httpGet.headersFromSecret
+func indexAppBuildersBuildHeadersFromSecret(rawObj client.Object) []string {
+	obj, ok := rawObj.(*app_v20260302p.BuildersBuild)
+	if !ok {
+		return nil
+	}
+	var result []string
+	if obj.Spec.Configuration == nil {
+		return nil
+	}
+	for _, preBuildStepItem := range obj.Spec.Configuration.PreBuildSteps {
+		if preBuildStepItem.HttpGet == nil {
+			continue
+		}
+		for _, headersFromSecretItem := range preBuildStepItem.HttpGet.HeadersFromSecret {
+			result = append(result, headersFromSecretItem.Index()...)
+		}
+	}
+	return result
+}
+
+// indexAppBuildersBuildUrlFromSecret an index function for app_v20260302p.BuildersBuild .spec.configuration.preBuildSteps.httpGet.urlFromSecret
 func indexAppBuildersBuildUrlFromSecret(rawObj client.Object) []string {
-	obj, ok := rawObj.(*app_v20250202p.BuildersBuild)
+	obj, ok := rawObj.(*app_v20260302p.BuildersBuild)
 	if !ok {
 		return nil
 	}
@@ -18581,6 +18638,25 @@ func indexAppBuildersBuildUrlFromSecret(rawObj client.Object) []string {
 			continue
 		}
 		result = append(result, preBuildStepItem.HttpGet.UrlFromSecret.Index()...)
+	}
+	return result
+}
+
+// indexAppBuildersBuildValueFromSecret an index function for app_v20260302p.BuildersBuild .spec.configuration.environmentVariables.valueFromSecret
+func indexAppBuildersBuildValueFromSecret(rawObj client.Object) []string {
+	obj, ok := rawObj.(*app_v20260302p.BuildersBuild)
+	if !ok {
+		return nil
+	}
+	var result []string
+	if obj.Spec.Configuration == nil {
+		return nil
+	}
+	for _, environmentVariableItem := range obj.Spec.Configuration.EnvironmentVariables {
+		if environmentVariableItem.ValueFromSecret == nil {
+			continue
+		}
+		result = append(result, environmentVariableItem.ValueFromSecret.Index()...)
 	}
 	return result
 }
@@ -30144,6 +30220,54 @@ func indexOffazureVmwareSiteRawCertDataFromSecret(rawObj client.Object) []string
 		return nil
 	}
 	return obj.Spec.ServicePrincipalIdentityDetails.RawCertDataFromSecret.Index()
+}
+
+// indexOffazurespringbootSpringBootSitesAppConnectionStrings an index function for offazurespringboot_v20240401p.SpringBootSitesApp .spec.properties.connectionStrings
+func indexOffazurespringbootSpringBootSitesAppConnectionStrings(rawObj client.Object) []string {
+	obj, ok := rawObj.(*offazurespringboot_v20240401p.SpringBootSitesApp)
+	if !ok {
+		return nil
+	}
+	var result []string
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	for _, connectionStringItem := range obj.Spec.Properties.ConnectionStrings {
+		result = append(result, connectionStringItem.Index()...)
+	}
+	return result
+}
+
+// indexOffazurespringbootSpringBootSitesAppEnvironmentsFromSecret an index function for offazurespringboot_v20240401p.SpringBootSitesApp .spec.properties.environmentsFromSecret
+func indexOffazurespringbootSpringBootSitesAppEnvironmentsFromSecret(rawObj client.Object) []string {
+	obj, ok := rawObj.(*offazurespringboot_v20240401p.SpringBootSitesApp)
+	if !ok {
+		return nil
+	}
+	var result []string
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	for _, environmentsFromSecretItem := range obj.Spec.Properties.EnvironmentsFromSecret {
+		result = append(result, environmentsFromSecretItem.Index()...)
+	}
+	return result
+}
+
+// indexOffazurespringbootSpringBootSitesAppJvmOptionsFromSecret an index function for offazurespringboot_v20240401p.SpringBootSitesApp .spec.properties.jvmOptionsFromSecret
+func indexOffazurespringbootSpringBootSitesAppJvmOptionsFromSecret(rawObj client.Object) []string {
+	obj, ok := rawObj.(*offazurespringboot_v20240401p.SpringBootSitesApp)
+	if !ok {
+		return nil
+	}
+	var result []string
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	for _, jvmOptionsFromSecretItem := range obj.Spec.Properties.JvmOptionsFromSecret {
+		result = append(result, jvmOptionsFromSecretItem.Index()...)
+	}
+	return result
 }
 
 // indexOperationalinsightsWorkspacesStorageInsightConfigKey an index function for operationalinsights_v20250701.WorkspacesStorageInsightConfig .spec.storageAccount.key

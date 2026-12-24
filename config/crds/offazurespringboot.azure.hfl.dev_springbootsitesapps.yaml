@@ -221,6 +221,27 @@ spec:
                   checksum:
                     description: 'Checksum: The checksum of jar file.'
                     type: string
+                  connectionStrings:
+                    description: 'ConnectionStrings: The connection string list.'
+                    items:
+                      description: |-
+                        SecretReference is a reference to a Kubernetes secret and key in the same namespace as
+                        the resource it is on.
+                      properties:
+                        key:
+                          description: Key is the key in the Kubernetes secret being
+                            referenced
+                          type: string
+                        name:
+                          description: |-
+                            Name is the name of the Kubernetes secret being referenced.
+                            The secret must be in the same namespace as the resource
+                          type: string
+                      required:
+                      - key
+                      - name
+                      type: object
+                    type: array
                   dependencies:
                     description: 'Dependencies: The dependency list.'
                     items:
@@ -230,6 +251,28 @@ spec:
                     description: 'Environments: The environment variable list.'
                     items:
                       type: string
+                    type: array
+                  environmentsFromSecret:
+                    description: 'EnvironmentsFromSecret: The environment variable
+                      list.'
+                    items:
+                      description: |-
+                        SecretReference is a reference to a Kubernetes secret and key in the same namespace as
+                        the resource it is on.
+                      properties:
+                        key:
+                          description: Key is the key in the Kubernetes secret being
+                            referenced
+                          type: string
+                        name:
+                          description: |-
+                            Name is the name of the Kubernetes secret being referenced.
+                            The secret must be in the same namespace as the resource
+                          type: string
+                      required:
+                      - key
+                      - name
+                      type: object
                     type: array
                   errors:
                     description: 'Errors: The list of errors.'
@@ -318,6 +361,27 @@ spec:
                     description: 'JvmOptions: The jvm options.'
                     items:
                       type: string
+                    type: array
+                  jvmOptionsFromSecret:
+                    description: 'JvmOptionsFromSecret: The jvm options.'
+                    items:
+                      description: |-
+                        SecretReference is a reference to a Kubernetes secret and key in the same namespace as
+                        the resource it is on.
+                      properties:
+                        key:
+                          description: Key is the key in the Kubernetes secret being
+                            referenced
+                          type: string
+                        name:
+                          description: |-
+                            Name is the name of the Kubernetes secret being referenced.
+                            The secret must be in the same namespace as the resource
+                          type: string
+                      required:
+                      - key
+                      - name
+                      type: object
                     type: array
                   labels:
                     additionalProperties:
@@ -503,11 +567,6 @@ spec:
                     items:
                       type: string
                     type: array
-                  environments:
-                    description: 'Environments: The environment variable list.'
-                    items:
-                      type: string
-                    type: array
                   errors:
                     description: 'Errors: The list of errors.'
                     items:
@@ -572,11 +631,6 @@ spec:
                   jvmMemoryInMB:
                     description: 'JvmMemoryInMB: The jvm heap memory allocated.'
                     type: integer
-                  jvmOptions:
-                    description: 'JvmOptions: The jvm options.'
-                    items:
-                      type: string
-                    type: array
                   labels:
                     additionalProperties:
                       type: string

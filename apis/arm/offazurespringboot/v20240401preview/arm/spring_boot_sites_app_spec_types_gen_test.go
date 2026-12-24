@@ -206,6 +206,7 @@ func SpringbootappsPropertiesGenerator() *rapid.Generator[SpringbootappsProperti
 		result.BuildJdkVersion = ptrString.Draw(t, "BuildJdkVersion")
 		result.Certificates = sliceOfString.Draw(t, "Certificates")
 		result.Checksum = ptrString.Draw(t, "Checksum")
+		result.ConnectionStrings = sliceOfString.Draw(t, "ConnectionStrings")
 		result.Dependencies = sliceOfString.Draw(t, "Dependencies")
 		result.Environments = sliceOfString.Draw(t, "Environments")
 		result.Errors = errors.Draw(t, "Errors")

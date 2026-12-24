@@ -53,9 +53,6 @@ type SpringbootappsProperties_STATUS struct {
 	// Dependencies: The dependency list.
 	Dependencies []string `json:"dependencies,omitempty"`
 
-	// Environments: The environment variable list.
-	Environments []string `json:"environments,omitempty"`
-
 	// Errors: The list of errors.
 	Errors []Error_STATUS `json:"errors,omitempty"`
 
@@ -70,9 +67,6 @@ type SpringbootappsProperties_STATUS struct {
 
 	// JvmMemoryInMB: The jvm heap memory allocated.
 	JvmMemoryInMB *int `json:"jvmMemoryInMB,omitempty"`
-
-	// JvmOptions: The jvm options.
-	JvmOptions []string `json:"jvmOptions,omitempty"`
 
 	// Labels: Resource labels
 	Labels map[string]string `json:"labels,omitempty"`
