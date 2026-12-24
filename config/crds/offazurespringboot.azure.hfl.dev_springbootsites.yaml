@@ -189,24 +189,48 @@ spec:
               properties:
                 description: 'Properties: The springbootsites resource definition.'
                 properties:
-                  masterSiteId:
-                    description: 'MasterSiteId: The master site ID from Azure Migrate.'
-                    type: string
-                  migrateProjectId:
-                    description: 'MigrateProjectId: The migrate project ID from Azure
+                  masterSiteReference:
+                    description: 'MasterSiteReference: The master site ID from Azure
                       Migrate.'
-                    type: string
-                  provisioningState:
-                    description: 'ProvisioningState: The resource provisioning state.'
-                    enum:
-                    - Accepted
-                    - Canceled
-                    - Deleting
-                    - Failed
-                    - Provisioning
-                    - Succeeded
-                    - Unknown
-                    type: string
+                    properties:
+                      armId:
+                        description: |-
+                          ARMID is a string of the form /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}.
+                          The /resourcegroups/{resourceGroupName} bit is optional as some resources are scoped at the subscription level
+                          ARMID is mutually exclusive with Group, Kind, Namespace and Name.
+                        pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                        type: string
+                      group:
+                        description: Group is the Kubernetes group of the resource.
+                        type: string
+                      kind:
+                        description: Kind is the Kubernetes kind of the resource.
+                        type: string
+                      name:
+                        description: Name is the Kubernetes name of the resource.
+                        type: string
+                    type: object
+                  migrateProjectReference:
+                    description: 'MigrateProjectReference: The migrate project ID
+                      from Azure Migrate.'
+                    properties:
+                      armId:
+                        description: |-
+                          ARMID is a string of the form /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}.
+                          The /resourcegroups/{resourceGroupName} bit is optional as some resources are scoped at the subscription level
+                          ARMID is mutually exclusive with Group, Kind, Namespace and Name.
+                        pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                        type: string
+                      group:
+                        description: Group is the Kubernetes group of the resource.
+                        type: string
+                      kind:
+                        description: Kind is the Kubernetes kind of the resource.
+                        type: string
+                      name:
+                        description: Name is the Kubernetes name of the resource.
+                        type: string
+                    type: object
                 type: object
               tags:
                 additionalProperties:

@@ -6,7 +6,7 @@ APIVersion: Enum (1 value)
 
 PrivateAccess: Resource
 ├── Owner: resources/vv20191001.ResourceGroup
-├── Spec: Object (9 properties)
+├── Spec: Object (8 properties)
 │   ├── AzureName: string
 │   ├── Location: *string
 │   ├── OperatorSpec: *Object (3 properties)
@@ -16,7 +16,6 @@ PrivateAccess: Resource
 │   ├── OriginalVersion: string
 │   ├── Owner: *genruntime.KnownResourceReference
 │   ├── PropertyBag: genruntime.PropertyBag
-│   ├── ProvisioningState: *string
 │   ├── PublicNetworkAccess: *string
 │   └── Tags: map[string]string
 └── Status: Object (11 properties)

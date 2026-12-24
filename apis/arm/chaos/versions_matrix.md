@@ -57,7 +57,6 @@
 | PrivateAccess_STATUS                               | v20240322preview |           |
 | PrivateAccess_Spec                                 | v20240322preview |           |
 | PrivateEndpointConnection_STATUS                   | v20240322preview |           |
-| ProvisioningState                                  | v20240322preview |           |
 | ProvisioningState_STATUS                           | v20240322preview | v20250101 |
 | SystemData_CreatedByType_STATUS                    | v20240322preview | v20250101 |
 | SystemData_LastModifiedByType_STATUS               | v20240322preview | v20250101 |

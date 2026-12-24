@@ -672,11 +672,6 @@ func AddIndependentPropertyGeneratorsForThroughputPool_Spec(gens map[string]gopt
 	gens["AzureName"] = gen.AlphaString()
 	gens["Location"] = gen.PtrOf(gen.AlphaString())
 	gens["MaxThroughput"] = gen.PtrOf(gen.Int())
-	gens["ProvisioningState"] = gen.PtrOf(gen.OneConstOf(
-		ThroughputpoolProvisioningState_Canceled,
-		ThroughputpoolProvisioningState_Failed,
-		ThroughputpoolProvisioningState_Succeeded,
-		ThroughputpoolProvisioningState_Updating))
 	gens["Tags"] = gen.MapOf(
 		gen.AlphaString(),
 		gen.AlphaString())

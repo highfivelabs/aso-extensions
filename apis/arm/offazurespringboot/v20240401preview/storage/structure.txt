@@ -19,11 +19,10 @@ SpringBootSite: Resource
 │   │   └── SecretExpressions: *core.DestinationExpression[]
 │   ├── OriginalVersion: string
 │   ├── Owner: *genruntime.KnownResourceReference
-│   ├── Properties: *Object (4 properties)
-│   │   ├── MasterSiteId: *string
-│   │   ├── MigrateProjectId: *string
-│   │   ├── PropertyBag: genruntime.PropertyBag
-│   │   └── ProvisioningState: *string
+│   ├── Properties: *Object (3 properties)
+│   │   ├── MasterSiteReference: *genruntime.ResourceReference
+│   │   ├── MigrateProjectReference: *genruntime.ResourceReference
+│   │   └── PropertyBag: genruntime.PropertyBag
 │   ├── PropertyBag: genruntime.PropertyBag
 │   └── Tags: map[string]string
 └── Status: Object (10 properties)
@@ -185,7 +184,7 @@ SpringBootSitesServer: Resource
 │   │   └── SecretExpressions: *core.DestinationExpression[]
 │   ├── OriginalVersion: string
 │   ├── Owner: *genruntime.KnownResourceReference
-│   ├── Properties: *Object (10 properties)
+│   ├── Properties: *Object (9 properties)
 │   │   ├── Errors: Object (10 properties)[]
 │   │   │   ├── Code: *string
 │   │   │   ├── Id: *int
@@ -202,7 +201,6 @@ SpringBootSitesServer: Resource
 │   │   ├── MachineArmReference: *genruntime.ResourceReference
 │   │   ├── Port: *int
 │   │   ├── PropertyBag: genruntime.PropertyBag
-│   │   ├── ProvisioningState: *string
 │   │   ├── Server: *string
 │   │   ├── SpringBootApps: *int
 │   │   └── TotalApps: *int

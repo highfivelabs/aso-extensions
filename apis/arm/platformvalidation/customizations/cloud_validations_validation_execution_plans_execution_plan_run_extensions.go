@@ -12,4 +12,6 @@ var _ extensions.CreatedOnce = &CloudValidationsValidationExecutionPlansExecutio
 
 // CreatedOnce is true: a validation run starts when it is made,
 // and another PUT could start it again (docs/plan.md f163).
-func (extension *CloudValidationsValidationExecutionPlansExecutionPlanRunExtension) CreatedOnce() bool { return true }
+func (extension *CloudValidationsValidationExecutionPlansExecutionPlanRunExtension) CreatedOnce() bool {
+	return true
+}

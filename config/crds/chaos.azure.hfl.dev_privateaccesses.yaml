@@ -175,17 +175,6 @@ spec:
                 x-kubernetes-validations:
                 - message: set exactly one of name and armId
                   rule: has(self.name) != has(self.armId)
-              provisioningState:
-                description: 'ProvisioningState: Most recent provisioning state for
-                  the given privateAccess resource.'
-                enum:
-                - Canceled
-                - Creating
-                - Deleting
-                - Failed
-                - Succeeded
-                - Updating
-                type: string
               publicNetworkAccess:
                 description: 'PublicNetworkAccess: Public Network Access Control for
                   PrivateAccess resource.'

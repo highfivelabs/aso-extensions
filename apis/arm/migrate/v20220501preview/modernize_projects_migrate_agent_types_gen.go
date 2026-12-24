@@ -2003,9 +2003,8 @@ func (model *IdentityModel_STATUS) AssignProperties_To_IdentityModel_STATUS(dest
 }
 
 type MigrateAgentModelCustomProperties struct {
-	// +kubebuilder:validation:Required
-	// InstanceType: Gets or sets the instance type.
-	InstanceType *string `json:"instanceType,omitempty"`
+	// VMwareMigrateAgentModelCustomProperties: Mutually exclusive with all other properties
+	VMwareMigrateAgentModelCustomProperties *VMwareMigrateAgentModelCustomProperties `json:"vMwareMigrateAgentModelCustomProperties,omitempty"`
 }
 
 var _ genruntime.ARMTransformer = &MigrateAgentModelCustomProperties{}
@@ -2017,10 +2016,14 @@ func (properties *MigrateAgentModelCustomProperties) ConvertToARM(resolved genru
 	}
 	result := &arm.MigrateAgentModelCustomProperties{}
 
-	// Set property "InstanceType":
-	if properties.InstanceType != nil {
-		instanceType := *properties.InstanceType
-		result.InstanceType = &instanceType
+	// Set property "VMwareMigrateAgentModelCustomProperties":
+	if properties.VMwareMigrateAgentModelCustomProperties != nil {
+		vMwareMigrateAgentModelCustomProperties_ARM, err := properties.VMwareMigrateAgentModelCustomProperties.ConvertToARM(resolved)
+		if err != nil {
+			return nil, err
+		}
+		vMwareMigrateAgentModelCustomProperties := *vMwareMigrateAgentModelCustomProperties_ARM.(*arm.VMwareMigrateAgentModelCustomProperties)
+		result.VMwareMigrateAgentModelCustomProperties = &vMwareMigrateAgentModelCustomProperties
 	}
 	return result, nil
 }
@@ -2037,10 +2040,15 @@ func (properties *MigrateAgentModelCustomProperties) PopulateFromARM(owner genru
 		return fmt.Errorf("unexpected type supplied for PopulateFromARM() function. Expected arm.MigrateAgentModelCustomProperties, got %T", armInput)
 	}
 
-	// Set property "InstanceType":
-	if typedInput.InstanceType != nil {
-		instanceType := *typedInput.InstanceType
-		properties.InstanceType = &instanceType
+	// Set property "VMwareMigrateAgentModelCustomProperties":
+	if typedInput.VMwareMigrateAgentModelCustomProperties != nil {
+		var vMwareMigrateAgentModelCustomProperties1 VMwareMigrateAgentModelCustomProperties
+		err := vMwareMigrateAgentModelCustomProperties1.PopulateFromARM(owner, *typedInput.VMwareMigrateAgentModelCustomProperties)
+		if err != nil {
+			return err
+		}
+		vMwareMigrateAgentModelCustomProperties := vMwareMigrateAgentModelCustomProperties1
+		properties.VMwareMigrateAgentModelCustomProperties = &vMwareMigrateAgentModelCustomProperties
 	}
 
 	// No error
@@ -2050,8 +2058,17 @@ func (properties *MigrateAgentModelCustomProperties) PopulateFromARM(owner genru
 // AssignProperties_From_MigrateAgentModelCustomProperties populates our MigrateAgentModelCustomProperties from the provided source MigrateAgentModelCustomProperties
 func (properties *MigrateAgentModelCustomProperties) AssignProperties_From_MigrateAgentModelCustomProperties(source *storage.MigrateAgentModelCustomProperties) error {
 
-	// InstanceType
-	properties.InstanceType = genruntime.ClonePointerToString(source.InstanceType)
+	// VMwareMigrateAgentModelCustomProperties
+	if source.VMwareMigrateAgentModelCustomProperties != nil {
+		var vMwareMigrateAgentModelCustomProperty VMwareMigrateAgentModelCustomProperties
+		err := vMwareMigrateAgentModelCustomProperty.AssignProperties_From_VMwareMigrateAgentModelCustomProperties(source.VMwareMigrateAgentModelCustomProperties)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_From_VMwareMigrateAgentModelCustomProperties() to populate field VMwareMigrateAgentModelCustomProperties")
+		}
+		properties.VMwareMigrateAgentModelCustomProperties = &vMwareMigrateAgentModelCustomProperty
+	} else {
+		properties.VMwareMigrateAgentModelCustomProperties = nil
+	}
 
 	// No error
 	return nil
@@ -2062,8 +2079,17 @@ func (properties *MigrateAgentModelCustomProperties) AssignProperties_To_Migrate
 	// Create a new property bag
 	propertyBag := genruntime.NewPropertyBag()
 
-	// InstanceType
-	destination.InstanceType = genruntime.ClonePointerToString(properties.InstanceType)
+	// VMwareMigrateAgentModelCustomProperties
+	if properties.VMwareMigrateAgentModelCustomProperties != nil {
+		var vMwareMigrateAgentModelCustomProperty storage.VMwareMigrateAgentModelCustomProperties
+		err := properties.VMwareMigrateAgentModelCustomProperties.AssignProperties_To_VMwareMigrateAgentModelCustomProperties(&vMwareMigrateAgentModelCustomProperty)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_To_VMwareMigrateAgentModelCustomProperties() to populate field VMwareMigrateAgentModelCustomProperties")
+		}
+		destination.VMwareMigrateAgentModelCustomProperties = &vMwareMigrateAgentModelCustomProperty
+	} else {
+		destination.VMwareMigrateAgentModelCustomProperties = nil
+	}
 
 	// Update the property bag
 	if len(propertyBag) > 0 {
@@ -2079,16 +2105,25 @@ func (properties *MigrateAgentModelCustomProperties) AssignProperties_To_Migrate
 // Initialize_From_MigrateAgentModelCustomProperties_STATUS populates our MigrateAgentModelCustomProperties from the provided source MigrateAgentModelCustomProperties_STATUS
 func (properties *MigrateAgentModelCustomProperties) Initialize_From_MigrateAgentModelCustomProperties_STATUS(source *MigrateAgentModelCustomProperties_STATUS) error {
 
-	// InstanceType
-	properties.InstanceType = genruntime.ClonePointerToString(source.InstanceType)
+	// VMwareMigrateAgentModelCustomProperties
+	if source.VMwareMigrateAgentModelCustomProperties != nil {
+		var vMwareMigrateAgentModelCustomProperty VMwareMigrateAgentModelCustomProperties
+		err := vMwareMigrateAgentModelCustomProperty.Initialize_From_VMwareMigrateAgentModelCustomProperties_STATUS(source.VMwareMigrateAgentModelCustomProperties)
+		if err != nil {
+			return eris.Wrap(err, "calling Initialize_From_VMwareMigrateAgentModelCustomProperties_STATUS() to populate field VMwareMigrateAgentModelCustomProperties")
+		}
+		properties.VMwareMigrateAgentModelCustomProperties = &vMwareMigrateAgentModelCustomProperty
+	} else {
+		properties.VMwareMigrateAgentModelCustomProperties = nil
+	}
 
 	// No error
 	return nil
 }
 
 type MigrateAgentModelCustomProperties_STATUS struct {
-	// InstanceType: Gets or sets the instance type.
-	InstanceType *string `json:"instanceType,omitempty"`
+	// VMwareMigrateAgentModelCustomProperties: Mutually exclusive with all other properties
+	VMwareMigrateAgentModelCustomProperties *VMwareMigrateAgentModelCustomProperties_STATUS `json:"vMwareMigrateAgentModelCustomProperties,omitempty"`
 }
 
 var _ genruntime.FromARMConverter = &MigrateAgentModelCustomProperties_STATUS{}
@@ -2105,10 +2140,15 @@ func (properties *MigrateAgentModelCustomProperties_STATUS) PopulateFromARM(owne
 		return fmt.Errorf("unexpected type supplied for PopulateFromARM() function. Expected arm.MigrateAgentModelCustomProperties_STATUS, got %T", armInput)
 	}
 
-	// Set property "InstanceType":
-	if typedInput.InstanceType != nil {
-		instanceType := *typedInput.InstanceType
-		properties.InstanceType = &instanceType
+	// Set property "VMwareMigrateAgentModelCustomProperties":
+	if typedInput.VMwareMigrateAgentModelCustomProperties != nil {
+		var vMwareMigrateAgentModelCustomProperties1 VMwareMigrateAgentModelCustomProperties_STATUS
+		err := vMwareMigrateAgentModelCustomProperties1.PopulateFromARM(owner, *typedInput.VMwareMigrateAgentModelCustomProperties)
+		if err != nil {
+			return err
+		}
+		vMwareMigrateAgentModelCustomProperties := vMwareMigrateAgentModelCustomProperties1
+		properties.VMwareMigrateAgentModelCustomProperties = &vMwareMigrateAgentModelCustomProperties
 	}
 
 	// No error
@@ -2118,8 +2158,17 @@ func (properties *MigrateAgentModelCustomProperties_STATUS) PopulateFromARM(owne
 // AssignProperties_From_MigrateAgentModelCustomProperties_STATUS populates our MigrateAgentModelCustomProperties_STATUS from the provided source MigrateAgentModelCustomProperties_STATUS
 func (properties *MigrateAgentModelCustomProperties_STATUS) AssignProperties_From_MigrateAgentModelCustomProperties_STATUS(source *storage.MigrateAgentModelCustomProperties_STATUS) error {
 
-	// InstanceType
-	properties.InstanceType = genruntime.ClonePointerToString(source.InstanceType)
+	// VMwareMigrateAgentModelCustomProperties
+	if source.VMwareMigrateAgentModelCustomProperties != nil {
+		var vMwareMigrateAgentModelCustomProperty VMwareMigrateAgentModelCustomProperties_STATUS
+		err := vMwareMigrateAgentModelCustomProperty.AssignProperties_From_VMwareMigrateAgentModelCustomProperties_STATUS(source.VMwareMigrateAgentModelCustomProperties)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_From_VMwareMigrateAgentModelCustomProperties_STATUS() to populate field VMwareMigrateAgentModelCustomProperties")
+		}
+		properties.VMwareMigrateAgentModelCustomProperties = &vMwareMigrateAgentModelCustomProperty
+	} else {
+		properties.VMwareMigrateAgentModelCustomProperties = nil
+	}
 
 	// No error
 	return nil
@@ -2130,8 +2179,17 @@ func (properties *MigrateAgentModelCustomProperties_STATUS) AssignProperties_To_
 	// Create a new property bag
 	propertyBag := genruntime.NewPropertyBag()
 
-	// InstanceType
-	destination.InstanceType = genruntime.ClonePointerToString(properties.InstanceType)
+	// VMwareMigrateAgentModelCustomProperties
+	if properties.VMwareMigrateAgentModelCustomProperties != nil {
+		var vMwareMigrateAgentModelCustomProperty storage.VMwareMigrateAgentModelCustomProperties_STATUS
+		err := properties.VMwareMigrateAgentModelCustomProperties.AssignProperties_To_VMwareMigrateAgentModelCustomProperties_STATUS(&vMwareMigrateAgentModelCustomProperty)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_To_VMwareMigrateAgentModelCustomProperties_STATUS() to populate field VMwareMigrateAgentModelCustomProperties")
+		}
+		destination.VMwareMigrateAgentModelCustomProperties = &vMwareMigrateAgentModelCustomProperty
+	} else {
+		destination.VMwareMigrateAgentModelCustomProperties = nil
+	}
 
 	// Update the property bag
 	if len(propertyBag) > 0 {
@@ -2399,6 +2457,292 @@ func (model *InnerHealthErrorModel_STATUS) AssignProperties_To_InnerHealthErrorM
 
 	// No error
 	return nil
+}
+
+type VMwareMigrateAgentModelCustomProperties struct {
+	// FabricFriendlyName: Gets or sets the friendly name of the,of the MigrateAgent fabric.
+	FabricFriendlyName *string `json:"fabricFriendlyName,omitempty"`
+
+	// +kubebuilder:validation:Required
+	// InstanceType: Gets or sets the instance type.
+	InstanceType *VMwareMigrateAgentModelCustomProperties_InstanceType `json:"instanceType,omitempty"`
+
+	// VmwareSiteReference: Gets or sets the master Site Id of the Migrate Agent.
+	VmwareSiteReference *genruntime.ResourceReference `armReference:"VmwareSiteId" json:"vmwareSiteReference,omitempty"`
+}
+
+var _ genruntime.ARMTransformer = &VMwareMigrateAgentModelCustomProperties{}
+
+// ConvertToARM converts from a Kubernetes CRD object to an ARM object
+func (properties *VMwareMigrateAgentModelCustomProperties) ConvertToARM(resolved genruntime.ConvertToARMResolvedDetails) (interface{}, error) {
+	if properties == nil {
+		return nil, nil
+	}
+	result := &arm.VMwareMigrateAgentModelCustomProperties{}
+
+	// Set property "FabricFriendlyName":
+	if properties.FabricFriendlyName != nil {
+		fabricFriendlyName := *properties.FabricFriendlyName
+		result.FabricFriendlyName = &fabricFriendlyName
+	}
+
+	// Set property "InstanceType":
+	if properties.InstanceType != nil {
+		var temp arm.VMwareMigrateAgentModelCustomProperties_InstanceType
+		var temp1 string
+		temp1 = string(*properties.InstanceType)
+		temp = arm.VMwareMigrateAgentModelCustomProperties_InstanceType(temp1)
+		result.InstanceType = temp
+	}
+
+	// Set property "VmwareSiteId":
+	if properties.VmwareSiteReference != nil {
+		vmwareSiteReferenceARMID, err := resolved.ResolvedReferences.Lookup(*properties.VmwareSiteReference)
+		if err != nil {
+			return nil, err
+		}
+		vmwareSiteReference := vmwareSiteReferenceARMID
+		result.VmwareSiteId = &vmwareSiteReference
+	}
+	return result, nil
+}
+
+// NewEmptyARMValue returns an empty ARM value suitable for deserializing into
+func (properties *VMwareMigrateAgentModelCustomProperties) NewEmptyARMValue() genruntime.ARMResourceStatus {
+	return &arm.VMwareMigrateAgentModelCustomProperties{}
+}
+
+// PopulateFromARM populates a Kubernetes CRD object from an Azure ARM object
+func (properties *VMwareMigrateAgentModelCustomProperties) PopulateFromARM(owner genruntime.ArbitraryOwnerReference, armInput interface{}) error {
+	typedInput, ok := armInput.(arm.VMwareMigrateAgentModelCustomProperties)
+	if !ok {
+		return fmt.Errorf("unexpected type supplied for PopulateFromARM() function. Expected arm.VMwareMigrateAgentModelCustomProperties, got %T", armInput)
+	}
+
+	// Set property "FabricFriendlyName":
+	if typedInput.FabricFriendlyName != nil {
+		fabricFriendlyName := *typedInput.FabricFriendlyName
+		properties.FabricFriendlyName = &fabricFriendlyName
+	}
+
+	// Set property "InstanceType":
+	var temp VMwareMigrateAgentModelCustomProperties_InstanceType
+	var temp1 string
+	temp1 = string(typedInput.InstanceType)
+	temp = VMwareMigrateAgentModelCustomProperties_InstanceType(temp1)
+	properties.InstanceType = &temp
+
+	// no assignment for property "VmwareSiteReference"
+
+	// No error
+	return nil
+}
+
+// AssignProperties_From_VMwareMigrateAgentModelCustomProperties populates our VMwareMigrateAgentModelCustomProperties from the provided source VMwareMigrateAgentModelCustomProperties
+func (properties *VMwareMigrateAgentModelCustomProperties) AssignProperties_From_VMwareMigrateAgentModelCustomProperties(source *storage.VMwareMigrateAgentModelCustomProperties) error {
+
+	// FabricFriendlyName
+	properties.FabricFriendlyName = genruntime.ClonePointerToString(source.FabricFriendlyName)
+
+	// InstanceType
+	if source.InstanceType != nil {
+		instanceType := *source.InstanceType
+		instanceTypeTemp := genruntime.ToEnum(instanceType, vMwareMigrateAgentModelCustomProperties_InstanceType_Values)
+		properties.InstanceType = &instanceTypeTemp
+	} else {
+		properties.InstanceType = nil
+	}
+
+	// VmwareSiteReference
+	if source.VmwareSiteReference != nil {
+		vmwareSiteReference := source.VmwareSiteReference.Copy()
+		properties.VmwareSiteReference = &vmwareSiteReference
+	} else {
+		properties.VmwareSiteReference = nil
+	}
+
+	// No error
+	return nil
+}
+
+// AssignProperties_To_VMwareMigrateAgentModelCustomProperties populates the provided destination VMwareMigrateAgentModelCustomProperties from our VMwareMigrateAgentModelCustomProperties
+func (properties *VMwareMigrateAgentModelCustomProperties) AssignProperties_To_VMwareMigrateAgentModelCustomProperties(destination *storage.VMwareMigrateAgentModelCustomProperties) error {
+	// Create a new property bag
+	propertyBag := genruntime.NewPropertyBag()
+
+	// FabricFriendlyName
+	destination.FabricFriendlyName = genruntime.ClonePointerToString(properties.FabricFriendlyName)
+
+	// InstanceType
+	if properties.InstanceType != nil {
+		instanceType := string(*properties.InstanceType)
+		destination.InstanceType = &instanceType
+	} else {
+		destination.InstanceType = nil
+	}
+
+	// VmwareSiteReference
+	if properties.VmwareSiteReference != nil {
+		vmwareSiteReference := properties.VmwareSiteReference.Copy()
+		destination.VmwareSiteReference = &vmwareSiteReference
+	} else {
+		destination.VmwareSiteReference = nil
+	}
+
+	// Update the property bag
+	if len(propertyBag) > 0 {
+		destination.PropertyBag = propertyBag
+	} else {
+		destination.PropertyBag = nil
+	}
+
+	// No error
+	return nil
+}
+
+// Initialize_From_VMwareMigrateAgentModelCustomProperties_STATUS populates our VMwareMigrateAgentModelCustomProperties from the provided source VMwareMigrateAgentModelCustomProperties_STATUS
+func (properties *VMwareMigrateAgentModelCustomProperties) Initialize_From_VMwareMigrateAgentModelCustomProperties_STATUS(source *VMwareMigrateAgentModelCustomProperties_STATUS) error {
+
+	// FabricFriendlyName
+	properties.FabricFriendlyName = genruntime.ClonePointerToString(source.FabricFriendlyName)
+
+	// InstanceType
+	if source.InstanceType != nil {
+		instanceType := genruntime.ToEnum(string(*source.InstanceType), vMwareMigrateAgentModelCustomProperties_InstanceType_Values)
+		properties.InstanceType = &instanceType
+	} else {
+		properties.InstanceType = nil
+	}
+
+	// VmwareSiteReference
+	if source.VmwareSiteId != nil {
+		vmwareSiteReference := genruntime.CreateResourceReferenceFromARMID(*source.VmwareSiteId)
+		properties.VmwareSiteReference = &vmwareSiteReference
+	} else {
+		properties.VmwareSiteReference = nil
+	}
+
+	// No error
+	return nil
+}
+
+type VMwareMigrateAgentModelCustomProperties_STATUS struct {
+	// FabricFriendlyName: Gets or sets the friendly name of the,of the MigrateAgent fabric.
+	FabricFriendlyName *string `json:"fabricFriendlyName,omitempty"`
+
+	// InstanceType: Gets or sets the instance type.
+	InstanceType *VMwareMigrateAgentModelCustomProperties_InstanceType_STATUS `json:"instanceType,omitempty"`
+
+	// VmwareSiteId: Gets or sets the master Site Id of the Migrate Agent.
+	VmwareSiteId *string `json:"vmwareSiteId,omitempty"`
+}
+
+var _ genruntime.FromARMConverter = &VMwareMigrateAgentModelCustomProperties_STATUS{}
+
+// NewEmptyARMValue returns an empty ARM value suitable for deserializing into
+func (properties *VMwareMigrateAgentModelCustomProperties_STATUS) NewEmptyARMValue() genruntime.ARMResourceStatus {
+	return &arm.VMwareMigrateAgentModelCustomProperties_STATUS{}
+}
+
+// PopulateFromARM populates a Kubernetes CRD object from an Azure ARM object
+func (properties *VMwareMigrateAgentModelCustomProperties_STATUS) PopulateFromARM(owner genruntime.ArbitraryOwnerReference, armInput interface{}) error {
+	typedInput, ok := armInput.(arm.VMwareMigrateAgentModelCustomProperties_STATUS)
+	if !ok {
+		return fmt.Errorf("unexpected type supplied for PopulateFromARM() function. Expected arm.VMwareMigrateAgentModelCustomProperties_STATUS, got %T", armInput)
+	}
+
+	// Set property "FabricFriendlyName":
+	if typedInput.FabricFriendlyName != nil {
+		fabricFriendlyName := *typedInput.FabricFriendlyName
+		properties.FabricFriendlyName = &fabricFriendlyName
+	}
+
+	// Set property "InstanceType":
+	var temp VMwareMigrateAgentModelCustomProperties_InstanceType_STATUS
+	var temp1 string
+	temp1 = string(typedInput.InstanceType)
+	temp = VMwareMigrateAgentModelCustomProperties_InstanceType_STATUS(temp1)
+	properties.InstanceType = &temp
+
+	// Set property "VmwareSiteId":
+	if typedInput.VmwareSiteId != nil {
+		vmwareSiteId := *typedInput.VmwareSiteId
+		properties.VmwareSiteId = &vmwareSiteId
+	}
+
+	// No error
+	return nil
+}
+
+// AssignProperties_From_VMwareMigrateAgentModelCustomProperties_STATUS populates our VMwareMigrateAgentModelCustomProperties_STATUS from the provided source VMwareMigrateAgentModelCustomProperties_STATUS
+func (properties *VMwareMigrateAgentModelCustomProperties_STATUS) AssignProperties_From_VMwareMigrateAgentModelCustomProperties_STATUS(source *storage.VMwareMigrateAgentModelCustomProperties_STATUS) error {
+
+	// FabricFriendlyName
+	properties.FabricFriendlyName = genruntime.ClonePointerToString(source.FabricFriendlyName)
+
+	// InstanceType
+	if source.InstanceType != nil {
+		instanceType := *source.InstanceType
+		instanceTypeTemp := genruntime.ToEnum(instanceType, vMwareMigrateAgentModelCustomProperties_InstanceType_STATUS_Values)
+		properties.InstanceType = &instanceTypeTemp
+	} else {
+		properties.InstanceType = nil
+	}
+
+	// VmwareSiteId
+	properties.VmwareSiteId = genruntime.ClonePointerToString(source.VmwareSiteId)
+
+	// No error
+	return nil
+}
+
+// AssignProperties_To_VMwareMigrateAgentModelCustomProperties_STATUS populates the provided destination VMwareMigrateAgentModelCustomProperties_STATUS from our VMwareMigrateAgentModelCustomProperties_STATUS
+func (properties *VMwareMigrateAgentModelCustomProperties_STATUS) AssignProperties_To_VMwareMigrateAgentModelCustomProperties_STATUS(destination *storage.VMwareMigrateAgentModelCustomProperties_STATUS) error {
+	// Create a new property bag
+	propertyBag := genruntime.NewPropertyBag()
+
+	// FabricFriendlyName
+	destination.FabricFriendlyName = genruntime.ClonePointerToString(properties.FabricFriendlyName)
+
+	// InstanceType
+	if properties.InstanceType != nil {
+		instanceType := string(*properties.InstanceType)
+		destination.InstanceType = &instanceType
+	} else {
+		destination.InstanceType = nil
+	}
+
+	// VmwareSiteId
+	destination.VmwareSiteId = genruntime.ClonePointerToString(properties.VmwareSiteId)
+
+	// Update the property bag
+	if len(propertyBag) > 0 {
+		destination.PropertyBag = propertyBag
+	} else {
+		destination.PropertyBag = nil
+	}
+
+	// No error
+	return nil
+}
+
+// +kubebuilder:validation:Enum={"VMwareMigrateAgentModelCustomProperties"}
+type VMwareMigrateAgentModelCustomProperties_InstanceType string
+
+const VMwareMigrateAgentModelCustomProperties_InstanceType_VMwareMigrateAgentModelCustomProperties = VMwareMigrateAgentModelCustomProperties_InstanceType("VMwareMigrateAgentModelCustomProperties")
+
+// Mapping from string to VMwareMigrateAgentModelCustomProperties_InstanceType
+var vMwareMigrateAgentModelCustomProperties_InstanceType_Values = map[string]VMwareMigrateAgentModelCustomProperties_InstanceType{
+	"vmwaremigrateagentmodelcustomproperties": VMwareMigrateAgentModelCustomProperties_InstanceType_VMwareMigrateAgentModelCustomProperties,
+}
+
+type VMwareMigrateAgentModelCustomProperties_InstanceType_STATUS string
+
+const VMwareMigrateAgentModelCustomProperties_InstanceType_STATUS_VMwareMigrateAgentModelCustomProperties = VMwareMigrateAgentModelCustomProperties_InstanceType_STATUS("VMwareMigrateAgentModelCustomProperties")
+
+// Mapping from string to VMwareMigrateAgentModelCustomProperties_InstanceType_STATUS
+var vMwareMigrateAgentModelCustomProperties_InstanceType_STATUS_Values = map[string]VMwareMigrateAgentModelCustomProperties_InstanceType_STATUS{
+	"vmwaremigrateagentmodelcustomproperties": VMwareMigrateAgentModelCustomProperties_InstanceType_STATUS_VMwareMigrateAgentModelCustomProperties,
 }
 
 func init() {

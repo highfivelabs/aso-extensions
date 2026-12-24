@@ -220,11 +220,6 @@ func (in *PrivateAccess_Spec) DeepCopyInto(out *PrivateAccess_Spec) {
 			(*out)[key] = val
 		}
 	}
-	if in.ProvisioningState != nil {
-		in, out := &in.ProvisioningState, &out.ProvisioningState
-		*out = new(string)
-		**out = **in
-	}
 	if in.PublicNetworkAccess != nil {
 		in, out := &in.PublicNetworkAccess, &out.PublicNetworkAccess
 		*out = new(string)

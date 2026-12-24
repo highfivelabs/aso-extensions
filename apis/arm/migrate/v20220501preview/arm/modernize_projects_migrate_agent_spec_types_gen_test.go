@@ -119,13 +119,17 @@ func MigrateAgentModelCustomPropertiesGenerator() *rapid.Generator[MigrateAgentM
 		return migrateAgentModelCustomPropertiesGenerator
 	}
 
-	instanceType := rapid.Ptr(rapid.String(), true)
-
-	migrateAgentModelCustomPropertiesGenerator = rapid.Custom(func(t *rapid.T) MigrateAgentModelCustomProperties {
+	// handle OneOf by choosing only one field to instantiate
+	var gens []*rapid.Generator[MigrateAgentModelCustomProperties]
+	gens = append(gens, rapid.Custom(func(t *rapid.T) MigrateAgentModelCustomProperties {
 		var result MigrateAgentModelCustomProperties
-		result.InstanceType = instanceType.Draw(t, "InstanceType")
+		result.VMwareMigrateAgentModelCustomProperties = rapid.Map(VMwareMigrateAgentModelCustomPropertiesGenerator(), func(it VMwareMigrateAgentModelCustomProperties) *VMwareMigrateAgentModelCustomProperties {
+			return &it
+		}). // generate one case for OneOf type
+			Draw(t, "VMwareMigrateAgentModelCustomProperties")
 		return result
-	})
+	}))
+	migrateAgentModelCustomPropertiesGenerator = rapid.OneOf(gens...)
 
 	return migrateAgentModelCustomPropertiesGenerator
 }
@@ -253,4 +257,64 @@ func ModernizeProjectsMigrateAgent_SpecGenerator() *rapid.Generator[ModernizePro
 	})
 
 	return modernizeProjectsMigrateAgent_SpecGenerator
+}
+
+func Test_VMwareMigrateAgentModelCustomProperties_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
+	t.Parallel()
+
+	if testing.Short() {
+		return
+	}
+
+	rapid.Check(t, RunJSONSerializationTestForVMwareMigrateAgentModelCustomProperties)
+}
+
+// RunJSONSerializationTestForVMwareMigrateAgentModelCustomProperties runs a test to see if a specific instance of VMwareMigrateAgentModelCustomProperties round trips to JSON and back losslessly
+func RunJSONSerializationTestForVMwareMigrateAgentModelCustomProperties(t *rapid.T) {
+	subject := VMwareMigrateAgentModelCustomPropertiesGenerator().Draw(t, "subject")
+	// Serialize to JSON
+	bin, err := json.Marshal(subject)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	// Deserialize back into memory
+	var actual VMwareMigrateAgentModelCustomProperties
+	err = json.Unmarshal(bin, &actual)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	// Check for outcome
+	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+	if !match {
+		actualFmt := pretty.Sprint(actual)
+		subjectFmt := pretty.Sprint(subject)
+		result := diff.Diff(subjectFmt, actualFmt)
+		t.Error(result)
+	}
+}
+
+// Generator of VMwareMigrateAgentModelCustomProperties instances for property testing - lazily instantiated by
+// VMwareMigrateAgentModelCustomPropertiesGenerator()
+var vMwareMigrateAgentModelCustomPropertiesGenerator *rapid.Generator[VMwareMigrateAgentModelCustomProperties]
+
+// VMwareMigrateAgentModelCustomPropertiesGenerator returns a generator of VMwareMigrateAgentModelCustomProperties instances for property testing.
+func VMwareMigrateAgentModelCustomPropertiesGenerator() *rapid.Generator[VMwareMigrateAgentModelCustomProperties] {
+	if vMwareMigrateAgentModelCustomPropertiesGenerator != nil {
+		return vMwareMigrateAgentModelCustomPropertiesGenerator
+	}
+
+	ptrString := rapid.Ptr(rapid.String(), true)
+	instanceType := rapid.SampledFrom([]VMwareMigrateAgentModelCustomProperties_InstanceType{VMwareMigrateAgentModelCustomProperties_InstanceType_VMwareMigrateAgentModelCustomProperties})
+
+	vMwareMigrateAgentModelCustomPropertiesGenerator = rapid.Custom(func(t *rapid.T) VMwareMigrateAgentModelCustomProperties {
+		var result VMwareMigrateAgentModelCustomProperties
+		result.FabricFriendlyName = ptrString.Draw(t, "FabricFriendlyName")
+		result.InstanceType = instanceType.Draw(t, "InstanceType")
+		result.VmwareSiteId = ptrString.Draw(t, "VmwareSiteId")
+		return result
+	})
+
+	return vMwareMigrateAgentModelCustomPropertiesGenerator
 }
