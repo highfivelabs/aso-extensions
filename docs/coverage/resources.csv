@@ -1187,21 +1187,21 @@ Microsoft.HorizonDb,Microsoft.HorizonDb/clusters/privateEndpointConnections,4,,0
 Microsoft.HorizonDb,Microsoft.HorizonDb/parameterGroups,6,,0,,0,6,false,spec_api=2026-10-01-preview; spec-preview-only,6,0,0,6
 Microsoft.HybridCloud,Microsoft.HybridCloud/cloudConnections,6,,0,,0,6,false,spec_api=2023-01-01-preview; spec-preview-only,6,0,0,6
 Microsoft.HybridCloud,Microsoft.HybridCloud/cloudConnectors,4,,0,,0,4,false,spec_api=2023-01-01-preview; spec-preview-only,4,0,0,4
-Microsoft.HybridCompute,Microsoft.HybridCompute/gateways,5,,0,,0,5,false,spec_api=2026-09-01,5,0,0,5
-Microsoft.HybridCompute,Microsoft.HybridCompute/licenses,11,,0,,0,11,false,spec_api=2026-09-01,11,0,0,11
-Microsoft.HybridCompute,Microsoft.HybridCompute/machines,52,,0,,0,52,false,spec_api=2026-09-01,41,0,0,41
-Microsoft.HybridCompute,Microsoft.HybridCompute/machines/applications,8,,0,,0,8,false,spec_api=2026-09-01,8,0,0,8
-Microsoft.HybridCompute,Microsoft.HybridCompute/machines/extensions,18,,0,,0,18,false,spec_api=2026-09-01,10,0,0,10
-Microsoft.HybridCompute,Microsoft.HybridCompute/machines/licenseProfiles,8,,0,,0,8,false,spec_api=2026-09-01,8,0,0,8
-Microsoft.HybridCompute,Microsoft.HybridCompute/machines/runCommands,21,,0,,0,21,false,spec_api=2026-09-01,21,0,0,21
+Microsoft.HybridCompute,Microsoft.HybridCompute/gateways,5,,0,hybridcompute.azure.hfl.dev/Gateway,5,0,false,spec_api=2026-09-01; ours_api=2026-09-01,5,0,5,0
+Microsoft.HybridCompute,Microsoft.HybridCompute/licenses,11,,0,hybridcompute.azure.hfl.dev/License,11,0,false,spec_api=2026-09-01; ours_api=2026-09-01,11,0,11,0
+Microsoft.HybridCompute,Microsoft.HybridCompute/machines,52,,0,hybridcompute.azure.hfl.dev/Machine,34,18,false,spec_api=2026-09-01; ours_api=2026-09-01,41,0,34,7
+Microsoft.HybridCompute,Microsoft.HybridCompute/machines/applications,8,,0,hybridcompute.azure.hfl.dev/MachinesApplication,8,0,false,spec_api=2026-09-01; ours_api=2026-09-01,8,0,8,0
+Microsoft.HybridCompute,Microsoft.HybridCompute/machines/extensions,18,,0,hybridcompute.azure.hfl.dev/MachinesExtension,17,1,false,spec_api=2026-09-01; ours_api=2026-09-01,10,0,9,1
+Microsoft.HybridCompute,Microsoft.HybridCompute/machines/licenseProfiles,8,,0,hybridcompute.azure.hfl.dev/MachinesLicenseProfile,8,0,false,spec_api=2026-09-01; ours_api=2026-09-01,8,0,8,0
+Microsoft.HybridCompute,Microsoft.HybridCompute/machines/runCommands,21,,0,hybridcompute.azure.hfl.dev/MachinesRunCommand,21,0,false,spec_api=2026-09-01; ours_api=2026-09-01,21,0,21,0
 Microsoft.HybridCompute,Microsoft.HybridCompute/networkConfigurations,3,,0,,0,3,false,spec_api=2025-01-13,3,0,0,3
-Microsoft.HybridCompute,Microsoft.HybridCompute/privateLinkScopes,5,,0,,0,5,false,spec_api=2026-09-01,5,0,0,5
-Microsoft.HybridCompute,Microsoft.HybridCompute/privateLinkScopes/privateEndpointConnections,3,,0,,0,3,false,spec_api=2026-09-01,3,0,0,3
-Microsoft.HybridCompute,Microsoft.HybridCompute/settings,1,,0,,0,1,false,spec_api=2026-09-01,1,0,0,1
-Microsoft.HybridConnectivity,Microsoft.HybridConnectivity/endpoints,2,,0,,0,2,false,spec_api=2027-01-01,2,0,0,2
-Microsoft.HybridConnectivity,Microsoft.HybridConnectivity/endpoints/serviceConfigurations,3,,0,,0,3,false,spec_api=2027-01-01,3,0,0,3
-Microsoft.HybridConnectivity,Microsoft.HybridConnectivity/publicCloudConnectors,13,,0,,0,13,false,spec_api=2027-01-01,13,0,0,13
-Microsoft.HybridConnectivity,Microsoft.HybridConnectivity/solutionConfigurations,2,,0,,0,2,false,spec_api=2027-01-01,2,0,0,2
+Microsoft.HybridCompute,Microsoft.HybridCompute/privateLinkScopes,5,,0,hybridcompute.azure.hfl.dev/PrivateLinkScope,5,0,false,spec_api=2026-09-01; ours_api=2026-09-01,5,0,5,0
+Microsoft.HybridCompute,Microsoft.HybridCompute/privateLinkScopes/privateEndpointConnections,3,,0,hybridcompute.azure.hfl.dev/PrivateLinkScopesPrivateEndpointConnection,3,0,false,spec_api=2026-09-01; ours_api=2026-09-01,3,0,3,0
+Microsoft.HybridCompute,Microsoft.HybridCompute/settings,1,,0,hybridcompute.azure.hfl.dev/Setting,1,0,false,spec_api=2026-09-01; ours_api=2026-09-01,1,0,1,0
+Microsoft.HybridConnectivity,Microsoft.HybridConnectivity/endpoints,2,,0,hybridconnectivity.azure.hfl.dev/Endpoint,2,0,false,spec_api=2027-01-01; ours_api=2027-01-01,2,0,2,0
+Microsoft.HybridConnectivity,Microsoft.HybridConnectivity/endpoints/serviceConfigurations,3,,0,hybridconnectivity.azure.hfl.dev/EndpointsServiceConfiguration,3,0,false,spec_api=2027-01-01; ours_api=2027-01-01,3,0,3,0
+Microsoft.HybridConnectivity,Microsoft.HybridConnectivity/publicCloudConnectors,13,,0,hybridconnectivity.azure.hfl.dev/PublicCloudConnector,13,0,false,spec_api=2027-01-01; ours_api=2027-01-01,13,0,13,0
+Microsoft.HybridConnectivity,Microsoft.HybridConnectivity/solutionConfigurations,2,,0,hybridconnectivity.azure.hfl.dev/SolutionConfiguration,2,0,false,spec_api=2027-01-01; ours_api=2027-01-01,2,0,2,0
 Microsoft.HybridContainerService,Microsoft.HybridContainerService/kubernetesVersions,2,,0,,0,2,false,spec_api=2024-01-01,2,0,0,2
 Microsoft.HybridContainerService,Microsoft.HybridContainerService/provisionedClusterInstances,43,,0,,0,43,false,spec_api=2024-01-01,43,0,0,43
 Microsoft.HybridContainerService,Microsoft.HybridContainerService/provisionedClusterInstances/agentPools,16,,0,,0,16,false,spec_api=2024-01-01,16,0,0,16
@@ -1897,13 +1897,13 @@ Microsoft.Scheduler,Microsoft.Scheduler/jobCollections/jobs,142,,0,,0,142,false,
 Microsoft.Scom,Microsoft.Scom/managedInstances,19,,0,,0,19,false,spec_api=2023-07-07-preview; spec-preview-only,19,0,0,19
 Microsoft.Scom,Microsoft.Scom/managedInstances/managedGateways,0,,0,,0,0,false,spec_api=2023-07-07-preview; spec-preview-only,0,0,0,0
 Microsoft.Scom,Microsoft.Scom/managedInstances/monitoredResources,0,,0,,0,0,false,spec_api=2023-07-07-preview; spec-preview-only,0,0,0,0
-Microsoft.ScVmm,Microsoft.ScVmm/availabilitySets,6,,0,,0,6,false,spec_api=2025-03-13,6,0,0,6
-Microsoft.ScVmm,Microsoft.ScVmm/clouds,7,,0,,0,7,false,spec_api=2025-03-13,7,0,0,7
-Microsoft.ScVmm,Microsoft.ScVmm/virtualMachineInstances,47,,0,,0,47,false,spec_api=2025-03-13,47,0,0,47
-Microsoft.ScVmm,Microsoft.ScVmm/virtualMachineInstances/guestAgents,5,,0,,0,5,false,spec_api=2025-03-13,5,0,0,5
-Microsoft.ScVmm,Microsoft.ScVmm/virtualMachineTemplates,7,,0,,0,7,false,spec_api=2025-03-13,7,0,0,7
-Microsoft.ScVmm,Microsoft.ScVmm/virtualNetworks,7,,0,,0,7,false,spec_api=2025-03-13,7,0,0,7
-Microsoft.ScVmm,Microsoft.ScVmm/vmmServers,8,,0,,0,8,false,spec_api=2025-03-13,8,0,0,8
+Microsoft.ScVmm,Microsoft.ScVmm/availabilitySets,6,,0,scvmm.azure.hfl.dev/AvailabilitySet,6,0,false,spec_api=2025-03-13; ours_api=2025-03-13,6,0,6,0
+Microsoft.ScVmm,Microsoft.ScVmm/clouds,7,,0,scvmm.azure.hfl.dev/Cloud,7,0,false,spec_api=2025-03-13; ours_api=2025-03-13,7,0,7,0
+Microsoft.ScVmm,Microsoft.ScVmm/virtualMachineInstances,47,,0,scvmm.azure.hfl.dev/VirtualMachineInstance,47,0,false,spec_api=2025-03-13; ours_api=2025-03-13,47,0,47,0
+Microsoft.ScVmm,Microsoft.ScVmm/virtualMachineInstances/guestAgents,5,,0,scvmm.azure.hfl.dev/VirtualMachineInstancesGuestAgent,5,0,false,spec_api=2025-03-13; ours_api=2025-03-13,5,0,5,0
+Microsoft.ScVmm,Microsoft.ScVmm/virtualMachineTemplates,7,,0,scvmm.azure.hfl.dev/VirtualMachineTemplate,7,0,false,spec_api=2025-03-13; ours_api=2025-03-13,7,0,7,0
+Microsoft.ScVmm,Microsoft.ScVmm/virtualNetworks,7,,0,scvmm.azure.hfl.dev/VirtualNetwork,7,0,false,spec_api=2025-03-13; ours_api=2025-03-13,7,0,7,0
+Microsoft.ScVmm,Microsoft.ScVmm/vmmServers,8,,0,scvmm.azure.hfl.dev/VmmServer,8,0,false,spec_api=2025-03-13; ours_api=2025-03-13,8,0,8,0
 Microsoft.ScVmm,Microsoft.ScVmm/vmmServers/inventoryItems,5,,0,,0,5,false,spec_api=2025-03-13,5,0,0,5
 Microsoft.Search,Microsoft.Search/searchServices,21,search.azure.com/SearchService,13,,0,8,false,spec_api=2026-11-01; official_api=2023-11-01; official-api-differs-from-spec,21,13,0,8
 Microsoft.Search,Microsoft.Search/searchServices/privateEndpointConnections,6,,0,,0,6,false,spec_api=2026-11-01,6,0,0,6
@@ -2396,19 +2396,19 @@ Nginx.NginxPlus,Nginx.NginxPlus/nginxDeployments/apiKeys,2,,0,nginx.azure.hfl.de
 Nginx.NginxPlus,Nginx.NginxPlus/nginxDeployments/certificates,6,,0,nginx.azure.hfl.dev/NginxDeploymentsCertificate,4,2,false,spec_api=2025-11-01; ours_api=2025-11-01,6,0,4,2
 Nginx.NginxPlus,Nginx.NginxPlus/nginxDeployments/configurations,8,,0,nginx.azure.hfl.dev/NginxDeploymentsConfiguration,8,0,false,spec_api=2025-11-01; ours_api=2025-11-01,8,0,8,0
 Nginx.NginxPlus,Nginx.NginxPlus/nginxDeployments/wafPolicies,2,,0,nginx.azure.hfl.dev/NginxDeploymentsWafPolicy,2,0,false,spec_api=2025-11-01; ours_api=2025-11-01,2,0,2,0
-Oracle.Database,Oracle.Database/autonomousDatabases,59,,0,,0,59,false,spec_api=2026-06-01,59,0,0,59
-Oracle.Database,Oracle.Database/autonomousDatabases/autonomousDatabaseBackups,2,,0,,0,2,false,spec_api=2026-06-01,2,0,0,2
-Oracle.Database,Oracle.Database/cloudExadataInfrastructures,24,,0,,0,24,false,spec_api=2026-06-01,24,0,0,24
-Oracle.Database,Oracle.Database/cloudVmClusters,46,,0,,0,46,false,spec_api=2026-06-01,46,0,0,46
-Oracle.Database,Oracle.Database/cloudVmClusters/virtualNetworkAddresses,2,,0,,0,2,false,spec_api=2026-06-01,2,0,0,2
-Oracle.Database,Oracle.Database/dbSystems,30,,0,,0,30,false,spec_api=2026-06-01,30,0,0,30
-Oracle.Database,Oracle.Database/exadbVmClusters,31,,0,,0,31,false,spec_api=2026-06-01,31,0,0,31
-Oracle.Database,Oracle.Database/exascaleDbStorageVaults,11,,0,,0,11,false,spec_api=2026-06-01,11,0,0,11
-Oracle.Database,Oracle.Database/goldenGateConnections,37,,0,,0,37,false,spec_api=2026-06-01,37,0,0,37
-Oracle.Database,Oracle.Database/goldenGateDeployments,41,,0,,0,41,false,spec_api=2026-06-01,41,0,0,41
-Oracle.Database,Oracle.Database/networkAnchors,16,,0,,0,16,false,spec_api=2026-06-01,16,0,0,16
-Oracle.Database,Oracle.Database/oracleSubscriptions,8,,0,,0,8,false,spec_api=2026-06-01,8,0,0,8
-Oracle.Database,Oracle.Database/resourceAnchors,3,,0,,0,3,false,spec_api=2026-06-01,3,0,0,3
+Oracle.Database,Oracle.Database/autonomousDatabases,59,,0,oracle.azure.hfl.dev/AutonomousDatabase,59,0,false,spec_api=2026-06-01; ours_api=2026-06-01,59,0,59,0
+Oracle.Database,Oracle.Database/autonomousDatabases/autonomousDatabaseBackups,2,,0,oracle.azure.hfl.dev/AutonomousDatabasesAutonomousDatabaseBackup,2,0,false,spec_api=2026-06-01; ours_api=2026-06-01,2,0,2,0
+Oracle.Database,Oracle.Database/cloudExadataInfrastructures,24,,0,oracle.azure.hfl.dev/CloudExadataInfrastructure,24,0,false,spec_api=2026-06-01; ours_api=2026-06-01,24,0,24,0
+Oracle.Database,Oracle.Database/cloudVmClusters,46,,0,oracle.azure.hfl.dev/CloudVmCluster,46,0,false,spec_api=2026-06-01; ours_api=2026-06-01,46,0,46,0
+Oracle.Database,Oracle.Database/cloudVmClusters/virtualNetworkAddresses,2,,0,oracle.azure.hfl.dev/CloudVmClustersVirtualNetworkAddress,2,0,false,spec_api=2026-06-01; ours_api=2026-06-01,2,0,2,0
+Oracle.Database,Oracle.Database/dbSystems,30,,0,oracle.azure.hfl.dev/DbSystem,30,0,false,spec_api=2026-06-01; ours_api=2026-06-01,30,0,30,0
+Oracle.Database,Oracle.Database/exadbVmClusters,31,,0,oracle.azure.hfl.dev/ExadbVmCluster,31,0,false,spec_api=2026-06-01; ours_api=2026-06-01,31,0,31,0
+Oracle.Database,Oracle.Database/exascaleDbStorageVaults,11,,0,oracle.azure.hfl.dev/ExascaleDbStorageVault,11,0,false,spec_api=2026-06-01; ours_api=2026-06-01,11,0,11,0
+Oracle.Database,Oracle.Database/goldenGateConnections,37,,0,oracle.azure.hfl.dev/GoldenGateConnection,37,0,false,spec_api=2026-06-01; ours_api=2026-06-01,37,0,37,0
+Oracle.Database,Oracle.Database/goldenGateDeployments,41,,0,oracle.azure.hfl.dev/GoldenGateDeployment,41,0,false,spec_api=2026-06-01; ours_api=2026-06-01,41,0,41,0
+Oracle.Database,Oracle.Database/networkAnchors,16,,0,oracle.azure.hfl.dev/NetworkAnchor,16,0,false,spec_api=2026-06-01; ours_api=2026-06-01,16,0,16,0
+Oracle.Database,Oracle.Database/oracleSubscriptions,8,,0,oracle.azure.hfl.dev/OracleSubscription,8,0,false,spec_api=2026-06-01; ours_api=2026-06-01,8,0,8,0
+Oracle.Database,Oracle.Database/resourceAnchors,3,,0,oracle.azure.hfl.dev/ResourceAnchor,2,1,false,spec_api=2026-06-01; ours_api=2026-06-01,3,0,2,1
 PaloAltoNetworks.Cloudngfw,PaloAltoNetworks.Cloudngfw/firewalls,57,,0,cloudngfw.azure.hfl.dev/Firewall,54,3,false,spec_api=2026-06-01; ours_api=2026-06-01,57,0,54,3
 PaloAltoNetworks.Cloudngfw,PaloAltoNetworks.Cloudngfw/firewalls/customCaptureConfigurations,8,,0,cloudngfw.azure.hfl.dev/FirewallsCustomCaptureConfiguration,8,0,false,spec_api=2026-06-01; ours_api=2026-06-01,8,0,8,0
 PaloAltoNetworks.Cloudngfw,PaloAltoNetworks.Cloudngfw/firewalls/metrics,3,,0,cloudngfw.azure.hfl.dev/FirewallsMetric,2,1,false,spec_api=2026-06-01; ours_api=2026-06-01,3,0,2,1

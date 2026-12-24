@@ -5,5 +5,6 @@
 Dynatrace.Observability
 NewRelic.Observability
 Nginx.NginxPlus
+Oracle.Database
 PaloAltoNetworks.Cloudngfw
 Qumulo.Storage

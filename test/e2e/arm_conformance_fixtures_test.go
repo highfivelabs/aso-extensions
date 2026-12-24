@@ -13,6 +13,10 @@ const conformancePrincipal = "00000000-0000-0000-0000-0000000000a1"
 func init() {
 	detach := map[string]string{"serviceoperator.azure.com/reconcile-policy": "detach-on-delete"}
 	f := map[string]conformanceFixture{
+		// These share a kind's name with another service's entry below, and need
+		// nothing of their own.
+		"hybridcompute.azure.hfl.dev/Setting": {},
+
 		// Template deployments: the CRD refuses mode Complete (the
 		// smallest object's enum value), and a run needs a template. Its
 		// guardrails are TestTemplateDeployment's.

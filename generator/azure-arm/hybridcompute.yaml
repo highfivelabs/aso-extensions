@@ -1,0 +1,127 @@
+# Azure Arc-enabled servers (Microsoft.HybridCompute, 2026-09-01, the newest
+# stable version): machines outside Azure with their extensions, applications,
+# license profiles and run commands, and the licenses, gateways and private link
+# scopes they share. Azure Service
+# Operator has none of it (docs/plan.md f118). 
+# Owned by a resource group, our Machine and PrivateLinkScope; a Setting is an
+# extension resource of a machine. The agent on a machine connects it: making a
+# Machine installs no agent. Not here: networkConfigurations (in
+# 2025-01-13, gone from the versions since).
+typeFilters:
+  - action: include
+    group: hybridcompute
+    version: v20260901
+    because: the newest stable version
+  - action: prune
+    group: hybridcompute
+    because: every other version is left alone
+typeTransformers:
+  - group: hybridcompute
+    version: v20260901
+    name: MachineExtensionProperties
+    property: ProtectedSettings
+    target:
+      map:
+        key:
+          name: string
+        value:
+          name: string
+    because: a credential, read from a Secret, as ASO has a scale set extension's
+  - group: hybridcompute
+    version: v20260901
+    name: MachineExtensionProperties_STATUS
+    property: ProtectedSettings
+    remove: true
+    because: a credential; not shown in the status
+  - group: hybridcompute
+    version: v20260901
+    name: MachineRunCommandProperties_STATUS
+    property: RunAsPassword
+    remove: true
+    because: a credential; not shown in the status
+  - group: hybridcompute
+    version: v20260901
+    name: MachineRunCommandProperties_STATUS
+    property: ProtectedParameters
+    remove: true
+    because: their values are credentials
+  - group: hybridcompute
+    version: v20260901
+    name: MachineRunCommandProperties_STATUS
+    property: OutputBlobUri
+    remove: true
+    because: the URL may carry a token
+  - group: hybridcompute
+    version: v20260901
+    name: MachineRunCommandProperties_STATUS
+    property: ErrorBlobUri
+    remove: true
+    because: the URL may carry a token
+  - group: hybridcompute
+    version: v20260901
+    name: MachineRunCommandScriptSource_STATUS
+    property: ScriptUri
+    remove: true
+    because: the URL may carry a token
+groupModelConfiguration:
+  2026-09-01:
+    Gateway:
+      $exportAs: Gateway
+      $supportedFrom: v0.1.0
+    License:
+      $exportAs: License
+      $supportedFrom: v0.1.0
+    Machine:
+      $exportAs: Machine
+      $supportedFrom: v0.1.0
+    Machines_Application:
+      $exportAs: MachinesApplication
+      $supportedFrom: v0.1.0
+    Machines_Extension:
+      $exportAs: MachinesExtension
+      $supportedFrom: v0.1.0
+    Machines_LicenseProfile:
+      $exportAs: MachinesLicenseProfile
+      $supportedFrom: v0.1.0
+    Machines_RunCommand:
+      $exportAs: MachinesRunCommand
+      $supportedFrom: v0.1.0
+    PrivateLinkScope:
+      $exportAs: PrivateLinkScope
+      $supportedFrom: v0.1.0
+    PrivateLinkScopes_PrivateEndpointConnection:
+      $exportAs: PrivateLinkScopesPrivateEndpointConnection
+      $supportedFrom: v0.1.0
+    Setting:
+      $exportAs: Setting
+      $supportedFrom: v0.1.0
+    LicenseProperties:
+      TenantId:
+        $referenceType: simple # a Microsoft Entra tenant ID
+    MachineExtensionProperties:
+      ProtectedSettings:
+        $importSecretMode: required # an extension's credentials
+    MachineRunCommandProperties:
+      RunAsPassword:
+        $importSecretMode: required # the password of the account the script runs as
+      OutputBlobUri:
+        $importSecretMode: optional # a blob URL, or one with a SAS token from a Secret
+      ErrorBlobUri:
+        $importSecretMode: optional # the same
+    RunCommandInputParameter:
+      Value:
+        $importSecretMode: optional # a parameter's value; a protected one's from a Secret (both lists have this type)
+    MachineRunCommandScriptSource:
+      ScriptUri:
+        $importSecretMode: optional # a public URL, or one with a SAS token from a Secret
+      CommandId:
+        $referenceType: simple # a built-in script's name
+    MachineProperties:
+      HardwareResourceId:
+        $referenceType: arm # the hardware the machine is on
+    LicenseProfileArmEsuProperties:
+      AssignedLicense:
+        $referenceType: arm # our License
+    PrivateEndpointProperty:
+      Id:
+        $referenceType: arm # the private endpoint's ARM ID

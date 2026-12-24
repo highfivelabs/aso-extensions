@@ -1,0 +1,719 @@
+---
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  annotations:
+    controller-gen.kubebuilder.io/version: v0.19.0
+  name: dbsystems.oracle.azure.hfl.dev
+spec:
+  group: oracle.azure.hfl.dev
+  names:
+    categories:
+    - azure
+    - oracle
+    kind: DbSystem
+    listKind: DbSystemList
+    plural: dbsystems
+    singular: dbsystem
+  scope: Namespaced
+  versions:
+  - additionalPrinterColumns:
+    - jsonPath: .status.conditions[?(@.type=='Ready')].status
+      name: Ready
+      type: string
+    - jsonPath: .status.conditions[?(@.type=='Ready')].severity
+      name: Severity
+      type: string
+    - jsonPath: .status.conditions[?(@.type=='Ready')].reason
+      name: Reason
+      type: string
+    - jsonPath: .status.conditions[?(@.type=='Ready')].message
+      name: Message
+      type: string
+    name: v20260601
+    schema:
+      openAPIV3Schema:
+        description: |-
+          Generator information:
+          - Generated from: /oracle/resource-manager/Oracle.Database/OracleDatabase/stable/2026-06-01/openapi.json
+          - ARM URI: /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Oracle.Database/dbSystems/{dbSystemName}
+        properties:
+          apiVersion:
+            description: |-
+              APIVersion defines the versioned schema of this representation of an object.
+              Servers should convert recognized schemas to the latest internal value, and
+              may reject unrecognized values.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
+            type: string
+          kind:
+            description: |-
+              Kind is a string value representing the REST resource this object represents.
+              Servers may infer this from the endpoint the client submits requests to.
+              Cannot be updated.
+              In CamelCase.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
+            type: string
+          metadata:
+            type: object
+          spec:
+            properties:
+              adminPassword:
+                description: |-
+                  AdminPassword: A strong password for SYS, SYSTEM, and PDB Admin. The password must be at least nine characters and
+                  contain at least two uppercase, two lowercase, two numbers, and two special characters. The special characters must be
+                  _, #, or -.
+                properties:
+                  key:
+                    description: Key is the key in the Kubernetes secret being referenced
+                    type: string
+                  name:
+                    description: |-
+                      Name is the name of the Kubernetes secret being referenced.
+                      The secret must be in the same namespace as the resource
+                    type: string
+                required:
+                - key
+                - name
+                type: object
+              azureName:
+                description: |-
+                  AzureName: The name of the resource in Azure. This is often the same as the name of the resource in Kubernetes but it
+                  doesn't have to be.
+                pattern: .*
+                type: string
+              characterSet:
+                description: 'CharacterSet: The character set for the DB system. The
+                  default is AL32UTF8'
+                maxLength: 255
+                minLength: 1
+                type: string
+              clusterName:
+                description: |-
+                  ClusterName: The cluster name for Exadata and 2-node RAC virtual machine DB systems. The cluster name must begin with an
+                  alphabetic character, and may contain hyphens (-). Underscores (_) are not permitted. The cluster name can be no longer
+                  than 11 characters and is not case sensitive.
+                maxLength: 11
+                minLength: 1
+                type: string
+              computeCount:
+                description: 'ComputeCount: The number of compute servers for the
+                  DB system.'
+                type: integer
+              computeModel:
+                description: |-
+                  ComputeModel: The compute model for Base Database Service. This is required if using the `computeCount` parameter. If
+                  using `cpuCoreCount` then it is an error to specify `computeModel` to a non-null value. The ECPU compute model is the
+                  recommended model, and the OCPU compute model is legacy.
+                enum:
+                - ECPU
+                - OCPU
+                type: string
+              dataCollectionOptions:
+                description: 'DataCollectionOptions: Indicates user preferences for
+                  the various diagnostic collection options for the Base DB.'
+                properties:
+                  isDiagnosticsEventsEnabled:
+                    description: |-
+                      IsDiagnosticsEventsEnabled: Indicates whether diagnostic collection is enabled for the VM cluster/Cloud VM cluster/VMBM
+                      DBCS.
+                    type: boolean
+                  isHealthMonitoringEnabled:
+                    description: |-
+                      IsHealthMonitoringEnabled: Indicates whether health monitoring is enabled for the VM cluster / Cloud VM cluster / VMBM
+                      DBCS.
+                    type: boolean
+                  isIncidentLogsEnabled:
+                    description: |-
+                      IsIncidentLogsEnabled: Indicates whether incident logs and trace collection are enabled for the VM cluster / Cloud VM
+                      cluster / VMBM DBCS.
+                    type: boolean
+                type: object
+              databaseEdition:
+                description: |-
+                  DatabaseEdition: The Oracle Database Edition that applies to all the databases on the DB system. Exadata DB systems and
+                  2-node RAC DB systems require EnterpriseEditionExtremePerformance.
+                enum:
+                - EnterpriseEdition
+                - EnterpriseEditionDeveloper
+                - EnterpriseEditionExtreme
+                - EnterpriseEditionHighPerformance
+                - StandardEdition
+                type: string
+              dbSystemOptions:
+                description: 'DbSystemOptions: The DB system options.'
+                properties:
+                  storageManagement:
+                    description: |-
+                      StorageManagement: The storage option used in DB system. ASM - Automatic storage management, LVM - Logical Volume
+                      management.
+                    enum:
+                    - LVM
+                    type: string
+                type: object
+              dbVersion:
+                description: 'DbVersion: A valid Oracle Database version. For a list
+                  of supported versions, use the ListDbVersions operation.'
+                type: string
+              diskRedundancy:
+                description: |-
+                  DiskRedundancy: The type of redundancy configured for the DB system. NORMAL is 2-way redundancy. HIGH is 3-way
+                  redundancy.
+                enum:
+                - High
+                - Normal
+                type: string
+              displayName:
+                description: 'DisplayName: The user-friendly name for the DB system.
+                  The name does not have to be unique.'
+                maxLength: 255
+                minLength: 1
+                type: string
+              domain:
+                description: 'Domain: The domain name for the DB system.'
+                type: string
+              hostname:
+                description: 'Hostname: The hostname for the DB system.'
+                type: string
+              initialDataStorageSizeInGb:
+                description: |-
+                  InitialDataStorageSizeInGb: Size in GB of the initial data volume that will be created and attached to a virtual machine
+                  DB system. You can scale up storage after provisioning, as needed. Note that the total storage size attached will be
+                  more than the amount you specify to allow for REDO/RECO space and software volume.
+                minimum: 2
+                type: integer
+              licenseModel:
+                description: |-
+                  LicenseModel: The Oracle license model that applies to all the databases on the DB system. The default is
+                  LicenseIncluded.
+                enum:
+                - BringYourOwnLicense
+                - LicenseIncluded
+                type: string
+              location:
+                description: 'Location: The geo-location where the resource lives'
+                type: string
+              ncharacterSet:
+                description: 'NcharacterSet: The national character set for the DB
+                  system. The default is AL16UTF16'
+                maxLength: 255
+                minLength: 1
+                type: string
+              networkAnchorReference:
+                description: 'NetworkAnchorReference: Azure Network Anchor ID'
+                properties:
+                  armId:
+                    description: |-
+                      ARMID is a string of the form /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}.
+                      The /resourcegroups/{resourceGroupName} bit is optional as some resources are scoped at the subscription level
+                      ARMID is mutually exclusive with Group, Kind, Namespace and Name.
+                    pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                    type: string
+                  group:
+                    description: Group is the Kubernetes group of the resource.
+                    type: string
+                  kind:
+                    description: Kind is the Kubernetes kind of the resource.
+                    type: string
+                  name:
+                    description: Name is the Kubernetes name of the resource.
+                    type: string
+                type: object
+              nodeCount:
+                description: 'NodeCount: The number of nodes in the DB system. For
+                  RAC DB systems, the value is greater than 1.'
+                minimum: 1
+                type: integer
+              operatorSpec:
+                description: |-
+                  OperatorSpec: The specification for configuring operator behavior. This field is interpreted by the operator and not
+                  passed directly to Azure
+                properties:
+                  configMapExpressions:
+                    description: 'ConfigMapExpressions: configures where to place
+                      operator written dynamic ConfigMaps (created with CEL expressions).'
+                    items:
+                      description: |-
+                        DestinationExpression is a CEL expression and a destination to store the result in. The destination may
+                        be a secret or a configmap. The value of the expression is stored at the specified location in
+                        the destination.
+                      properties:
+                        annotations:
+                          additionalProperties:
+                            type: string
+                          description: Annotations is an optional set of annotations
+                            to apply to the destination resource.
+                          type: object
+                        key:
+                          description: |-
+                            Key is the key in the ConfigMap or Secret being written to. If the CEL expression in Value returns a string
+                            this is required to identify what key to write to. If the CEL expression in Value returns a map[string]string
+                            Key must not be set, instead the keys written will be determined dynamically based on the keys of the resulting
+                            map[string]string.
+                          type: string
+                        labels:
+                          additionalProperties:
+                            type: string
+                          description: Labels is an optional set of labels to apply
+                            to the destination resource.
+                          type: object
+                        name:
+                          description: |-
+                            Name is the name of the Kubernetes configmap or secret to write to.
+                            The configmap or secret will be created in the same namespace as the resource.
+                          type: string
+                        value:
+                          description: |-
+                            Value is a CEL expression. The CEL expression may return a string or a map[string]string. For more information
+                            on CEL in ASO see https://azure.github.io/azure-service-operator/guide/expressions/
+                          type: string
+                      required:
+                      - name
+                      - value
+                      type: object
+                    type: array
+                  secretExpressions:
+                    description: 'SecretExpressions: configures where to place operator
+                      written dynamic secrets (created with CEL expressions).'
+                    items:
+                      description: |-
+                        DestinationExpression is a CEL expression and a destination to store the result in. The destination may
+                        be a secret or a configmap. The value of the expression is stored at the specified location in
+                        the destination.
+                      properties:
+                        annotations:
+                          additionalProperties:
+                            type: string
+                          description: Annotations is an optional set of annotations
+                            to apply to the destination resource.
+                          type: object
+                        key:
+                          description: |-
+                            Key is the key in the ConfigMap or Secret being written to. If the CEL expression in Value returns a string
+                            this is required to identify what key to write to. If the CEL expression in Value returns a map[string]string
+                            Key must not be set, instead the keys written will be determined dynamically based on the keys of the resulting
+                            map[string]string.
+                          type: string
+                        labels:
+                          additionalProperties:
+                            type: string
+                          description: Labels is an optional set of labels to apply
+                            to the destination resource.
+                          type: object
+                        name:
+                          description: |-
+                            Name is the name of the Kubernetes configmap or secret to write to.
+                            The configmap or secret will be created in the same namespace as the resource.
+                          type: string
+                        value:
+                          description: |-
+                            Value is a CEL expression. The CEL expression may return a string or a map[string]string. For more information
+                            on CEL in ASO see https://azure.github.io/azure-service-operator/guide/expressions/
+                          type: string
+                      required:
+                      - name
+                      - value
+                      type: object
+                    type: array
+                type: object
+              owner:
+                description: |-
+                  Owner: The owner of the resource. The owner controls where the resource goes when it is deployed. The owner also
+                  controls the resources lifecycle. When the owner is deleted the resource will also be deleted. Owner is expected to be a
+                  reference to a resources.azure.com/ResourceGroup resource
+                properties:
+                  armId:
+                    pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                    type: string
+                  name:
+                    description: This is the name of the Kubernetes resource to reference.
+                    type: string
+                type: object
+                x-kubernetes-validations:
+                - message: set exactly one of name and armId
+                  rule: has(self.name) != has(self.armId)
+              pdbName:
+                description: |-
+                  PdbName: The name of the pluggable database. The name must begin with an alphabetic character and can contain a maximum
+                  of thirty alphanumeric characters. Special characters are not permitted. Pluggable database should not be same as
+                  database name.
+                type: string
+              resourceAnchorReference:
+                description: 'ResourceAnchorReference: Azure Resource Anchor ID'
+                properties:
+                  armId:
+                    description: |-
+                      ARMID is a string of the form /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}.
+                      The /resourcegroups/{resourceGroupName} bit is optional as some resources are scoped at the subscription level
+                      ARMID is mutually exclusive with Group, Kind, Namespace and Name.
+                    pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                    type: string
+                  group:
+                    description: Group is the Kubernetes group of the resource.
+                    type: string
+                  kind:
+                    description: Kind is the Kubernetes kind of the resource.
+                    type: string
+                  name:
+                    description: Name is the Kubernetes name of the resource.
+                    type: string
+                type: object
+              shape:
+                description: |-
+                  Shape: The shape of the DB system. The shape determines resources to allocate to the DB system. For virtual machine
+                  shapes, the number of CPU cores and memory. For bare metal and Exadata shapes, the number of CPU cores, storage, and
+                  memory.
+                maxLength: 255
+                minLength: 1
+                type: string
+              source:
+                description: 'Source: The source of the database: Use `None` for creating
+                  a new database. The default is `None`.'
+                enum:
+                - None
+                type: string
+              sshPublicKeys:
+                description: 'SshPublicKeys: The public key portion of one or more
+                  key pairs used for SSH access to the DB system.'
+                items:
+                  maxLength: 1024
+                  minLength: 1
+                  type: string
+                type: array
+              storageVolumePerformanceMode:
+                description: |-
+                  StorageVolumePerformanceMode: The block storage volume performance level. Valid values are Balanced and HighPerformance.
+                  See [Block Volume Performance](/Content/Block/Concepts/blockvolumeperformance.htm) for more information.
+                enum:
+                - Balanced
+                - HighPerformance
+                type: string
+              tags:
+                additionalProperties:
+                  type: string
+                description: 'Tags: Resource tags.'
+                type: object
+              timeZone:
+                description: 'TimeZone: The time zone of the DB system, e.g., UTC,
+                  to set the timeZone as UTC.'
+                maxLength: 255
+                minLength: 1
+                type: string
+              zones:
+                description: 'Zones: The availability zones.'
+                items:
+                  type: string
+                type: array
+            required:
+            - databaseEdition
+            - dbVersion
+            - hostname
+            - location
+            - networkAnchorReference
+            - owner
+            - resourceAnchorReference
+            - shape
+            - source
+            - sshPublicKeys
+            type: object
+          status:
+            description: DbSystem resource definition
+            properties:
+              characterSet:
+                description: 'CharacterSet: The character set for the DB system. The
+                  default is AL32UTF8'
+                type: string
+              clusterName:
+                description: |-
+                  ClusterName: The cluster name for Exadata and 2-node RAC virtual machine DB systems. The cluster name must begin with an
+                  alphabetic character, and may contain hyphens (-). Underscores (_) are not permitted. The cluster name can be no longer
+                  than 11 characters and is not case sensitive.
+                type: string
+              computeCount:
+                description: 'ComputeCount: The number of compute servers for the
+                  DB system.'
+                type: integer
+              computeModel:
+                description: |-
+                  ComputeModel: The compute model for Base Database Service. This is required if using the `computeCount` parameter. If
+                  using `cpuCoreCount` then it is an error to specify `computeModel` to a non-null value. The ECPU compute model is the
+                  recommended model, and the OCPU compute model is legacy.
+                type: string
+              conditions:
+                description: 'Conditions: The observed state of the resource'
+                items:
+                  description: Condition defines an extension to status (an observation)
+                    of a resource
+                  properties:
+                    lastTransitionTime:
+                      description: LastTransitionTime is the last time the condition
+                        transitioned from one status to another.
+                      format: date-time
+                      type: string
+                    message:
+                      description: Message is a human readable message indicating
+                        details about the transition. This field may be empty.
+                      type: string
+                    observedGeneration:
+                      description: |-
+                        ObservedGeneration is the .metadata.generation that the condition was set based upon. For instance, if
+                        .metadata.generation is currently 12, but the .status.condition[x].observedGeneration is 9, the condition is out of date
+                        with respect to the current state of the instance.
+                      format: int64
+                      type: integer
+                    reason:
+                      description: |-
+                        Reason for the condition's last transition.
+                        Reasons are upper CamelCase (PascalCase) with no spaces. A reason is always provided, this field will not be empty.
+                      type: string
+                    severity:
+                      description: |-
+                        Severity with which to treat failures of this type of condition.
+                        For conditions which have positive polarity (Status == True is their normal/healthy state), this will be omitted when Status == True
+                        For conditions which have negative polarity (Status == False is their normal/healthy state), this will be omitted when Status == False.
+                        This is omitted in all cases when Status == Unknown
+                      type: string
+                    status:
+                      description: Status of the condition, one of True, False, or
+                        Unknown.
+                      type: string
+                    type:
+                      description: Type of condition.
+                      type: string
+                  required:
+                  - lastTransitionTime
+                  - reason
+                  - status
+                  - type
+                  type: object
+                type: array
+              dataCollectionOptions:
+                description: 'DataCollectionOptions: Indicates user preferences for
+                  the various diagnostic collection options for the Base DB.'
+                properties:
+                  isDiagnosticsEventsEnabled:
+                    description: |-
+                      IsDiagnosticsEventsEnabled: Indicates whether diagnostic collection is enabled for the VM cluster/Cloud VM cluster/VMBM
+                      DBCS.
+                    type: boolean
+                  isHealthMonitoringEnabled:
+                    description: |-
+                      IsHealthMonitoringEnabled: Indicates whether health monitoring is enabled for the VM cluster / Cloud VM cluster / VMBM
+                      DBCS.
+                    type: boolean
+                  isIncidentLogsEnabled:
+                    description: |-
+                      IsIncidentLogsEnabled: Indicates whether incident logs and trace collection are enabled for the VM cluster / Cloud VM
+                      cluster / VMBM DBCS.
+                    type: boolean
+                type: object
+              dataStorageSizeInGbs:
+                description: |-
+                  DataStorageSizeInGbs: The data storage size, in gigabytes, that is currently available to the DB system. Applies only
+                  for virtual machine DB systems.
+                type: integer
+              databaseEdition:
+                description: |-
+                  DatabaseEdition: The Oracle Database Edition that applies to all the databases on the DB system. Exadata DB systems and
+                  2-node RAC DB systems require EnterpriseEditionExtremePerformance.
+                type: string
+              dbSystemOptions:
+                description: 'DbSystemOptions: The DB system options.'
+                properties:
+                  storageManagement:
+                    description: |-
+                      StorageManagement: The storage option used in DB system. ASM - Automatic storage management, LVM - Logical Volume
+                      management.
+                    type: string
+                type: object
+              dbVersion:
+                description: 'DbVersion: A valid Oracle Database version. For a list
+                  of supported versions, use the ListDbVersions operation.'
+                type: string
+              diskRedundancy:
+                description: |-
+                  DiskRedundancy: The type of redundancy configured for the DB system. NORMAL is 2-way redundancy. HIGH is 3-way
+                  redundancy.
+                type: string
+              displayName:
+                description: 'DisplayName: The user-friendly name for the DB system.
+                  The name does not have to be unique.'
+                type: string
+              domain:
+                description: 'Domain: The domain name for the DB system.'
+                type: string
+              gridImageOcid:
+                description: |-
+                  GridImageOcid: The OCID of a grid infrastructure software image. This is a database software image of the type
+                  GRID_IMAGE.
+                type: string
+              hostname:
+                description: 'Hostname: The hostname for the DB system.'
+                type: string
+              id:
+                description: |-
+                  Id: Fully qualified resource ID for the resource. E.g.
+                  "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}"
+                type: string
+              initialDataStorageSizeInGb:
+                description: |-
+                  InitialDataStorageSizeInGb: Size in GB of the initial data volume that will be created and attached to a virtual machine
+                  DB system. You can scale up storage after provisioning, as needed. Note that the total storage size attached will be
+                  more than the amount you specify to allow for REDO/RECO space and software volume.
+                type: integer
+              licenseModel:
+                description: |-
+                  LicenseModel: The Oracle license model that applies to all the databases on the DB system. The default is
+                  LicenseIncluded.
+                type: string
+              lifecycleDetails:
+                description: 'LifecycleDetails: Additional information about the current
+                  lifecycle state.'
+                type: string
+              lifecycleState:
+                description: 'LifecycleState: The current state of the DB system.'
+                type: string
+              listenerPort:
+                description: 'ListenerPort: The port number configured for the listener
+                  on the DB system.'
+                type: integer
+              location:
+                description: 'Location: The geo-location where the resource lives'
+                type: string
+              memorySizeInGbs:
+                description: 'MemorySizeInGbs: Memory allocated to the DB system,
+                  in gigabytes.'
+                type: integer
+              name:
+                description: 'Name: The name of the resource'
+                type: string
+              ncharacterSet:
+                description: 'NcharacterSet: The national character set for the DB
+                  system. The default is AL16UTF16'
+                type: string
+              networkAnchorId:
+                description: 'NetworkAnchorId: Azure Network Anchor ID'
+                type: string
+              nodeCount:
+                description: 'NodeCount: The number of nodes in the DB system. For
+                  RAC DB systems, the value is greater than 1.'
+                type: integer
+              ociUrl:
+                description: 'OciUrl: HTTPS link to OCI resources exposed to Azure
+                  Customer via Azure Interface.'
+                type: string
+              ocid:
+                description: 'Ocid: The OCID of the DB system.'
+                type: string
+              pdbName:
+                description: |-
+                  PdbName: The name of the pluggable database. The name must begin with an alphabetic character and can contain a maximum
+                  of thirty alphanumeric characters. Special characters are not permitted. Pluggable database should not be same as
+                  database name.
+                type: string
+              provisioningState:
+                description: 'ProvisioningState: dbSystem provisioning state'
+                type: string
+              resourceAnchorId:
+                description: 'ResourceAnchorId: Azure Resource Anchor ID'
+                type: string
+              scanDnsName:
+                description: 'ScanDnsName: The FQDN of the DNS record for the SCAN
+                  IP addresses that are associated with the DB system.'
+                type: string
+              scanIps:
+                description: |-
+                  ScanIps: The list of Single Client Access Name (SCAN) IP addresses associated with the DB system. SCAN IP addresses are
+                  typically used for load balancing and are not assigned to any interface. Oracle Clusterware directs the requests to the
+                  appropriate nodes in the cluster. Note: For a single-node DB system, this list is empty.
+                items:
+                  type: string
+                type: array
+              shape:
+                description: |-
+                  Shape: The shape of the DB system. The shape determines resources to allocate to the DB system. For virtual machine
+                  shapes, the number of CPU cores and memory. For bare metal and Exadata shapes, the number of CPU cores, storage, and
+                  memory.
+                type: string
+              source:
+                description: 'Source: The source of the database: Use `None` for creating
+                  a new database. The default is `None`.'
+                type: string
+              sshPublicKeys:
+                description: 'SshPublicKeys: The public key portion of one or more
+                  key pairs used for SSH access to the DB system.'
+                items:
+                  type: string
+                type: array
+              storageVolumePerformanceMode:
+                description: |-
+                  StorageVolumePerformanceMode: The block storage volume performance level. Valid values are Balanced and HighPerformance.
+                  See [Block Volume Performance](/Content/Block/Concepts/blockvolumeperformance.htm) for more information.
+                type: string
+              systemData:
+                description: 'SystemData: Azure Resource Manager metadata containing
+                  createdBy and modifiedBy information.'
+                properties:
+                  createdAt:
+                    description: 'CreatedAt: The timestamp of resource creation (UTC).'
+                    type: string
+                  createdBy:
+                    description: 'CreatedBy: The identity that created the resource.'
+                    type: string
+                  createdByType:
+                    description: 'CreatedByType: The type of identity that created
+                      the resource.'
+                    type: string
+                  lastModifiedAt:
+                    description: 'LastModifiedAt: The timestamp of resource last modification
+                      (UTC)'
+                    type: string
+                  lastModifiedBy:
+                    description: 'LastModifiedBy: The identity that last modified
+                      the resource.'
+                    type: string
+                  lastModifiedByType:
+                    description: 'LastModifiedByType: The type of identity that last
+                      modified the resource.'
+                    type: string
+                type: object
+              tags:
+                additionalProperties:
+                  type: string
+                description: 'Tags: Resource tags.'
+                type: object
+              timeZone:
+                description: 'TimeZone: The time zone of the DB system, e.g., UTC,
+                  to set the timeZone as UTC.'
+                type: string
+              type:
+                description: 'Type: The type of the resource. E.g. "Microsoft.Compute/virtualMachines"
+                  or "Microsoft.Storage/storageAccounts"'
+                type: string
+              version:
+                description: 'Version: The Oracle Database version of the DB system.'
+                type: string
+              zones:
+                description: 'Zones: The availability zones.'
+                items:
+                  type: string
+                type: array
+            type: object
+        type: object
+        x-kubernetes-validations:
+        - fieldPath: .spec.owner
+          message: spec.owner cannot be changed or removed; delete the object and
+            create it again
+          reason: FieldValueForbidden
+          rule: '!has(oldSelf.spec) || !has(oldSelf.spec.owner) || (has(self.spec)
+            && has(self.spec.owner) && self.spec.owner == oldSelf.spec.owner)'
+        - fieldPath: .spec.azureName
+          message: spec.azureName cannot be changed or removed once set; delete the
+            object and create it again
+          reason: FieldValueForbidden
+          rule: '!has(oldSelf.spec) || !has(oldSelf.spec.azureName) || size(oldSelf.spec.azureName)
+            == 0 || (has(self.spec) && has(self.spec.azureName) && self.spec.azureName
+            == oldSelf.spec.azureName)'
+    served: true
+    storage: true
+    subresources:
+      status: {}

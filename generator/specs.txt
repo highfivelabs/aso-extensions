@@ -123,3 +123,7 @@ specification/storageactions
 specification/elastic
 specification/newrelic
 specification/paloaltonetworks
+specification/oracle
+specification/hybridcompute
+specification/hybridconnectivity
+specification/scvmm

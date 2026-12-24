@@ -1,0 +1,72 @@
+diff --git a/v2/tools/generator/internal/codegen/pipeline/prune_resources_with_lifecycle_owned_by_parent.go b/v2/tools/generator/internal/codegen/pipeline/prune_resources_with_lifecycle_owned_by_parent.go
+index 7dcaf7c..49933b8 100644
+--- a/v2/tools/generator/internal/codegen/pipeline/prune_resources_with_lifecycle_owned_by_parent.go
++++ b/v2/tools/generator/internal/codegen/pipeline/prune_resources_with_lifecycle_owned_by_parent.go
+@@ -38,7 +38,9 @@ func PruneResourcesWithLifecycleOwnedByParent(configuration *config.Configuratio
+ 			// TODO: It's likely that failure to function would be caught by tests, but blocking it here
+ 			// TODO: as an extra precaution.
+ 			for _, def := range state.Definitions() {
+-				if def.Name().Name() == "VirtualNetwork" {
++				// Modified by High Five Labs: only Microsoft.Network's VirtualNetwork has the subnets this is about. Other
++				// services (Microsoft.ScVmm, Microsoft.HybridContainerService) have a VirtualNetwork of their own.
++				if def.Name().Name() == "VirtualNetwork" && def.Name().InternalPackageReference().Group() == "network" {
+ 					subnetName := def.Name().WithName("VirtualNetworksSubnet")
+ 					if !state.Definitions().Contains(subnetName) {
+ 						return nil, eris.Errorf("Couldn't find subnet type matching %s. VirtualNetwork and VirtualNetworksSubnet must always be exported together", def.Name())
+diff --git a/v2/tools/generator/internal/codegen/pipeline/virtual_network_subnet_check_test.go b/v2/tools/generator/internal/codegen/pipeline/virtual_network_subnet_check_test.go
+new file mode 100644
+index 0000000..b704212
+--- /dev/null
++++ b/v2/tools/generator/internal/codegen/pipeline/virtual_network_subnet_check_test.go
+@@ -0,0 +1,51 @@
++/*
++ * Copyright (c) Microsoft Corporation.
++ * Licensed under the MIT license.
++ */
++
++package pipeline
++
++import (
++	"testing"
++
++	. "github.com/onsi/gomega"
++
++	"github.com/Azure/azure-service-operator/v2/tools/generator/internal/astmodel"
++	"github.com/Azure/azure-service-operator/v2/tools/generator/internal/config"
++	"github.com/Azure/azure-service-operator/v2/tools/generator/internal/test"
++)
++
++// Modified by High Five Labs: a VirtualNetwork needs a VirtualNetworksSubnet
++// beside it in the network group, and only there.
++func Test_PruneResourcesWithLifecycleOwnedByParent_ChecksSubnetsInNetworkGroupOnly(t *testing.T) {
++	t.Parallel()
++
++	cases := map[string]struct {
++		group   string
++		wantErr bool
++	}{
++		"network":       {group: "network", wantErr: true},
++		"another group": {group: "scvmm", wantErr: false},
++	}
++
++	for name, c := range cases {
++		t.Run(name, func(t *testing.T) {
++			t.Parallel()
++			g := NewGomegaWithT(t)
++
++			pkg := test.MakeLocalPackageReference(c.group, "2020-06-01")
++			defs := make(astmodel.TypeDefinitionSet)
++			defs.Add(astmodel.MakeTypeDefinition(
++				astmodel.MakeInternalTypeName(pkg, "VirtualNetwork"),
++				astmodel.NewObjectType()))
++
++			stage := PruneResourcesWithLifecycleOwnedByParent(config.NewConfiguration())
++			_, err := stage.action(t.Context(), NewState(defs))
++			if c.wantErr {
++				g.Expect(err).To(MatchError(ContainSubstring("VirtualNetworksSubnet")))
++			} else {
++				g.Expect(err).NotTo(HaveOccurred())
++			}
++		})
++	}
++}

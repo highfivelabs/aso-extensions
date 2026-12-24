@@ -1493,5 +1493,19 @@
    "recurring_scans.enabled",
    "storage_container_path"
   ]
+ },
+ {
+  "group": "oracle.azure.hfl.dev",
+  "version": "v20260601",
+  "kind": "AutonomousDatabasesAutonomousDatabaseBackup",
+  "example": "oracle/v1beta1/autonomousdatabasebackup",
+  "at": "examples/oracle/cluster/v1beta1/autonomousdatabasebackup.yaml",
+  "slice": "hack/upjet/provider-upjet-azure.json:53489",
+  "spec": {
+   "retentionPeriodInDays": 120
+  },
+  "dropped": [
+   "type"
+  ]
  }
 ]
