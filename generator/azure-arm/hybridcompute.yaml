@@ -137,5 +137,3 @@ groupModelConfiguration:
     NetworkConfigurationProperties:
       NetworkConfigurationScopeId:
         $referenceType: simple # the scope's own GUID
-      NetworkConfigurationScopeResourceId:
-        $referenceType: arm # our PrivateLinkScope
