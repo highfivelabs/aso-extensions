@@ -6,7 +6,7 @@ APIVersion: Enum (1 value)
 
 PrivateAccess: Resource
 ├── Owner: resources/vv20191001.ResourceGroup
-├── Spec: Object (7 properties)
+├── Spec: Object (6 properties)
 │   ├── AzureName: Validated<string> (2 rules)
 │   │   ├── Rule 0: MinLength: 1
 │   │   └── Rule 1: Pattern: "^[^<>%&:?#/\\\\]+$"
@@ -15,13 +15,6 @@ PrivateAccess: Resource
 │   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
 │   │   └── SecretExpressions: *core.DestinationExpression[]
 │   ├── Owner: *genruntime.KnownResourceReference
-│   ├── ProvisioningState: *Enum (6 values)
-│   │   ├── "Canceled"
-│   │   ├── "Creating"
-│   │   ├── "Deleting"
-│   │   ├── "Failed"
-│   │   ├── "Succeeded"
-│   │   └── "Updating"
 │   ├── PublicNetworkAccess: *Enum (2 values)
 │   │   ├── "Disabled"
 │   │   └── "Enabled"

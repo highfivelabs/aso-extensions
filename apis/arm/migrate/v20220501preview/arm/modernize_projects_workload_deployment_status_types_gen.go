@@ -3,6 +3,8 @@
 // Licensed under the MIT license.
 package arm
 
+import "encoding/json"
+
 type ModernizeProjectsWorkloadDeployment_STATUS struct {
 	// Id: Gets or sets the Id of the resource.
 	Id *string `json:"id,omitempty"`
@@ -76,8 +78,45 @@ type WorkloadDeploymentModelProperties_STATUS struct {
 }
 
 type WorkloadDeploymentModelCustomProperties_STATUS struct {
-	// InstanceType: Gets or sets the instance type.
-	InstanceType *WorkloadDeploymentModelCustomProperties_InstanceType_STATUS `json:"instanceType,omitempty"`
+	// ApacheTomcat: Mutually exclusive with all other properties
+	ApacheTomcat *ApacheTomcatAKSWorkloadDeploymentModelCustomProperties_STATUS `json:"apacheTomcatAKSWorkloadDeployment,omitempty"`
+
+	// IIS: Mutually exclusive with all other properties
+	IIS *IISAKSWorkloadDeploymentModelCustomProperties_STATUS `json:"iisaksWorkloadDeployment,omitempty"`
+}
+
+// MarshalJSON defers JSON marshaling to the first non-nil property, because WorkloadDeploymentModelCustomProperties_STATUS represents a discriminated union (JSON OneOf)
+func (properties WorkloadDeploymentModelCustomProperties_STATUS) MarshalJSON() ([]byte, error) {
+	if properties.ApacheTomcat != nil {
+		return json.Marshal(properties.ApacheTomcat)
+	}
+
+	if properties.IIS != nil {
+		return json.Marshal(properties.IIS)
+	}
+
+	return nil, nil
+}
+
+// UnmarshalJSON unmarshals the WorkloadDeploymentModelCustomProperties_STATUS
+func (properties *WorkloadDeploymentModelCustomProperties_STATUS) UnmarshalJSON(data []byte) error {
+	var rawJson map[string]interface{}
+	err := json.Unmarshal(data, &rawJson)
+	if err != nil {
+		return err
+	}
+	discriminator := rawJson["instanceType"]
+	if discriminator == "ApacheTomcatAKSWorkloadDeployment" {
+		properties.ApacheTomcat = &ApacheTomcatAKSWorkloadDeploymentModelCustomProperties_STATUS{}
+		return json.Unmarshal(data, properties.ApacheTomcat)
+	}
+	if discriminator == "IISAKSWorkloadDeployment" {
+		properties.IIS = &IISAKSWorkloadDeploymentModelCustomProperties_STATUS{}
+		return json.Unmarshal(data, properties.IIS)
+	}
+
+	// No error
+	return nil
 }
 
 type WorkloadDeploymentModelProperties_AllowedOperations_STATUS string
@@ -264,15 +303,601 @@ type WorkloadJobProperties_STATUS struct {
 	State *string `json:"state,omitempty"`
 }
 
-type WorkloadDeploymentModelCustomProperties_InstanceType_STATUS string
+type ApacheTomcatAKSWorkloadDeploymentModelCustomProperties_STATUS struct {
+	// ApacheTomcatAksWorkloadDeploymentProperties: ApacheTomcat web application.
+	ApacheTomcatAksWorkloadDeploymentProperties *ApacheTomcatAKSWorkloadDeployment_STATUS `json:"apacheTomcatAksWorkloadDeploymentProperties,omitempty"`
+
+	// InstanceType: Gets or sets the instance type.
+	InstanceType ApacheTomcatAKSWorkloadDeploymentModelCustomProperties_InstanceType_STATUS `json:"instanceType,omitempty"`
+}
+
+type IISAKSWorkloadDeploymentModelCustomProperties_STATUS struct {
+	// IisAksWorkloadDeploymentProperties: IIS AKS workload deployment.
+	IisAksWorkloadDeploymentProperties *IISAKSWorkloadDeployment_STATUS `json:"iisAksWorkloadDeploymentProperties,omitempty"`
+
+	// InstanceType: Gets or sets the instance type.
+	InstanceType IISAKSWorkloadDeploymentModelCustomProperties_InstanceType_STATUS `json:"instanceType,omitempty"`
+}
+
+// ApacheTomcat web application.
+type ApacheTomcatAKSWorkloadDeployment_STATUS struct {
+	// AutomationArtifactProperties: Class for automation artifact.
+	AutomationArtifactProperties *AutomationArtifact_STATUS `json:"automationArtifactProperties,omitempty"`
+
+	// Bindings: Gets or sets the bindings for the application.
+	Bindings []Binding_STATUS `json:"bindings,omitempty"`
+
+	// BuildContainerImages: Gets or sets the build container images.
+	BuildContainerImages []ContainerImageProperties_STATUS `json:"buildContainerImages,omitempty"`
+
+	// ClusterProperties: Class for AKSDeployment Properties.
+	ClusterProperties *AKSDeploymentProperties_STATUS `json:"clusterProperties,omitempty"`
+
+	// Configurations: Gets or sets application configuration.
+	Configurations []WebApplicationConfiguration_STATUS `json:"configurations,omitempty"`
+
+	// ContainerImageProperties: Class for container image properties.
+	ContainerImageProperties *ContainerImageProperties_STATUS `json:"containerImageProperties,omitempty"`
+
+	// DeploymentHistory: Gets or sets the deployment history.
+	DeploymentHistory []DeployedResourcesProperties_STATUS `json:"deploymentHistory,omitempty"`
+
+	// DeploymentNamePrefix: Gets or sets the deployment name prefix.
+	DeploymentNamePrefix *string `json:"deploymentNamePrefix,omitempty"`
+
+	// DeploymentSpec: AKS Deployment Specification.
+	DeploymentSpec *AKSDeploymentSpecification_STATUS `json:"deploymentSpec,omitempty"`
+
+	// Directories: Gets or sets application directories.
+	Directories []WebApplicationDirectory_STATUS `json:"directories,omitempty"`
+
+	// Limits: Resource Requirements.
+	Limits *ResourceRequirements_STATUS `json:"limits,omitempty"`
+
+	// MonitoringProperties: Class for app insight monitoring properties.
+	MonitoringProperties *AppInsightMonitoringProperties_STATUS `json:"monitoringProperties,omitempty"`
+
+	// Requests: Resource Requirements.
+	Requests *ResourceRequirements_STATUS `json:"requests,omitempty"`
+
+	// TargetPlatformIdentity: Gets or sets the target platform managed identity.
+	TargetPlatformIdentity *string `json:"targetPlatformIdentity,omitempty"`
+}
+
+type ApacheTomcatAKSWorkloadDeploymentModelCustomProperties_InstanceType_STATUS string
+
+const ApacheTomcatAKSWorkloadDeploymentModelCustomProperties_InstanceType_STATUS_ApacheTomcatAKSWorkloadDeployment = ApacheTomcatAKSWorkloadDeploymentModelCustomProperties_InstanceType_STATUS("ApacheTomcatAKSWorkloadDeployment")
+
+// Mapping from string to ApacheTomcatAKSWorkloadDeploymentModelCustomProperties_InstanceType_STATUS
+var apacheTomcatAKSWorkloadDeploymentModelCustomProperties_InstanceType_STATUS_Values = map[string]ApacheTomcatAKSWorkloadDeploymentModelCustomProperties_InstanceType_STATUS{
+	"apachetomcataksworkloaddeployment": ApacheTomcatAKSWorkloadDeploymentModelCustomProperties_InstanceType_STATUS_ApacheTomcatAKSWorkloadDeployment,
+}
+
+// IIS AKS workload deployment.
+type IISAKSWorkloadDeployment_STATUS struct {
+	// AuthenticationProperties: Class for GMSA authentication details to configure Active Directory connectivity.
+	AuthenticationProperties *GmsaAuthenticationProperties_STATUS `json:"authenticationProperties,omitempty"`
+
+	// AutomationArtifactProperties: Class for automation artifact.
+	AutomationArtifactProperties *AutomationArtifact_STATUS `json:"automationArtifactProperties,omitempty"`
+
+	// Bindings: Gets or sets the bindings for the application.
+	Bindings []Binding_STATUS `json:"bindings,omitempty"`
+
+	// BuildContainerImages: Gets or sets the build container images.
+	BuildContainerImages []ContainerImageProperties_STATUS `json:"buildContainerImages,omitempty"`
+
+	// ClusterProperties: Class for AKSDeployment Properties.
+	ClusterProperties *AKSDeploymentProperties_STATUS `json:"clusterProperties,omitempty"`
+
+	// Configurations: Gets or sets application configuration.
+	Configurations []WebApplicationConfiguration_STATUS `json:"configurations,omitempty"`
+
+	// ContainerImageProperties: Class for container image properties.
+	ContainerImageProperties *ContainerImageProperties_STATUS `json:"containerImageProperties,omitempty"`
+
+	// DeploymentHistory: Gets or sets the deployment history.
+	DeploymentHistory []DeployedResourcesProperties_STATUS `json:"deploymentHistory,omitempty"`
+
+	// DeploymentNamePrefix: Gets or sets the deployment name prefix.
+	DeploymentNamePrefix *string `json:"deploymentNamePrefix,omitempty"`
+
+	// DeploymentSpec: AKS Deployment Specification.
+	DeploymentSpec *AKSDeploymentSpecification_STATUS `json:"deploymentSpec,omitempty"`
+
+	// Directories: Gets or sets application directories.
+	Directories []WebApplicationDirectory_STATUS `json:"directories,omitempty"`
+
+	// Limits: Resource Requirements.
+	Limits *ResourceRequirements_STATUS `json:"limits,omitempty"`
+
+	// MonitoringProperties: Class for app insight monitoring properties.
+	MonitoringProperties *AppInsightMonitoringProperties_STATUS `json:"monitoringProperties,omitempty"`
+
+	// Requests: Resource Requirements.
+	Requests *ResourceRequirements_STATUS `json:"requests,omitempty"`
+
+	// TargetPlatformIdentity: Gets or sets the target platform managed identity.
+	TargetPlatformIdentity *string `json:"targetPlatformIdentity,omitempty"`
+}
+
+type IISAKSWorkloadDeploymentModelCustomProperties_InstanceType_STATUS string
+
+const IISAKSWorkloadDeploymentModelCustomProperties_InstanceType_STATUS_IISAKSWorkloadDeployment = IISAKSWorkloadDeploymentModelCustomProperties_InstanceType_STATUS("IISAKSWorkloadDeployment")
+
+// Mapping from string to IISAKSWorkloadDeploymentModelCustomProperties_InstanceType_STATUS
+var iISAKSWorkloadDeploymentModelCustomProperties_InstanceType_STATUS_Values = map[string]IISAKSWorkloadDeploymentModelCustomProperties_InstanceType_STATUS{
+	"iisaksworkloaddeployment": IISAKSWorkloadDeploymentModelCustomProperties_InstanceType_STATUS_IISAKSWorkloadDeployment,
+}
+
+// Class for AKSDeployment Properties.
+type AKSDeploymentProperties_STATUS struct {
+	// AksClusterName: Gets or sets the AKS cluster name.
+	AksClusterName *string `json:"aksClusterName,omitempty"`
+
+	// ResourceGroup: Gets or sets the resource group of the resource.
+	ResourceGroup *string `json:"resourceGroup,omitempty"`
+
+	// SubscriptionId: Gets or sets the subscription id of the resource.
+	SubscriptionId *string `json:"subscriptionId,omitempty"`
+
+	// TenantId: Gets or sets the tenant id.
+	TenantId *string `json:"tenantId,omitempty"`
+}
+
+// AKS Deployment Specification.
+type AKSDeploymentSpecification_STATUS struct {
+	// KubernetesObjectsYaml: Gets or sets the Merged Deployment and service Yaml.
+	KubernetesObjectsYaml *string `json:"kubernetesObjectsYaml,omitempty"`
+
+	// LoadBalancerType: Gets or sets the load balancer type.
+	LoadBalancerType *AKSDeploymentSpecification_LoadBalancerType_STATUS `json:"loadBalancerType,omitempty"`
+
+	// ReplicaCount: Gets or sets the replica count to be created in AKS.
+	ReplicaCount *string `json:"replicaCount,omitempty"`
+}
+
+// Class for app insight monitoring properties.
+type AppInsightMonitoringProperties_STATUS struct {
+	// AppInsightsName: Gets or sets the app insights name.
+	AppInsightsName *string `json:"appInsightsName,omitempty"`
+
+	// IsEnabled: Gets or sets a value indicating whether monitoring is enabled.
+	IsEnabled *bool `json:"isEnabled,omitempty"`
+
+	// Region: Gets or sets the region.
+	Region *string `json:"region,omitempty"`
+
+	// ResourceGroup: Gets or sets the resource group of the resource.
+	ResourceGroup      *string                    `json:"resourceGroup,omitempty"`
+	SecretStoreDetails *SecretStoreDetails_STATUS `json:"secretStoreDetails,omitempty"`
+
+	// SubscriptionId: Gets or sets the subscription id of the resource.
+	SubscriptionId *string `json:"subscriptionId,omitempty"`
+}
+
+// Class for automation artifact.
+type AutomationArtifact_STATUS struct {
+	// Artifacts: Gets or sets the artifacts.
+	Artifacts map[string]string `json:"artifacts,omitempty"`
+
+	// AzureFileShareProfile: Azure file share profile for hydration of application folders not mounted on
+	// the container file system.
+	AzureFileShareProfile *AzureFileShareHydrationProfile_STATUS `json:"azureFileShareProfile,omitempty"`
+
+	// Status: Gets or sets the status of automation artifacts.
+	Status *AutomationArtifact_Status_STATUS `json:"status,omitempty"`
+}
+
+// Binding for a web application.
+type Binding_STATUS struct {
+	// Cert: WebApplication certificate.
+	Cert *Cert_STATUS `json:"cert,omitempty"`
+
+	// HostName: Gets or sets the binding host name.
+	HostName *string `json:"hostName,omitempty"`
+
+	// Id: Gets the ID.
+	Id *string `json:"id,omitempty"`
+
+	// IpAddress: Gets or sets the IP Address.
+	IpAddress *string `json:"ipAddress,omitempty"`
+
+	// Port: Gets or sets the application port.
+	Port *string `json:"port,omitempty"`
+
+	// PortMapping: WebApplication port mapping.
+	PortMapping *PortMapping_STATUS `json:"portMapping,omitempty"`
+
+	// Protocol: Gets or sets the protocol.
+	Protocol *string `json:"protocol,omitempty"`
+}
+
+// Class for container image properties.
+type ContainerImageProperties_STATUS struct {
+	// Dockerfile: Gets or sets the dockerfile for the container image.
+	Dockerfile *string `json:"dockerfile,omitempty"`
+
+	// Id: Gets the ID.
+	Id *string `json:"id,omitempty"`
+
+	// ImageName: Gets or sets the container image name.
+	ImageName *string `json:"imageName,omitempty"`
+
+	// ImageTag: Gets or sets the container image tag.
+	ImageTag *string `json:"imageTag,omitempty"`
+
+	// RegistryProperties: Class for ACR Properties.
+	RegistryProperties *ACRProperties_STATUS `json:"registryProperties,omitempty"`
+
+	// RunId: Gets or sets the RunId.
+	RunId *string `json:"runId,omitempty"`
+
+	// RunStatus: Gets or sets the RunStatus.
+	RunStatus *string `json:"runStatus,omitempty"`
+}
+
+// Class for deployed resource properties.
+type DeployedResourcesProperties_STATUS struct {
+	// Context: Gets or sets the context of deployed resources.
+	Context *string `json:"context,omitempty"`
+
+	// DeployedResourceId: Gets or sets the deployed resource id.
+	DeployedResourceId *string `json:"deployedResourceId,omitempty"`
+
+	// DeploymentTimestamp: Gets or sets the deployment timestamp.
+	DeploymentTimestamp *string `json:"deploymentTimestamp,omitempty"`
+
+	// DisplayName: Gets or sets the name of deployed resources.
+	DisplayName *string `json:"displayName,omitempty"`
+
+	// Id: Gets or sets the ID.
+	Id *string `json:"id,omitempty"`
+
+	// IsCleanUpDone: Gets or sets a value indicating whether resources are cleaned up from target.
+	IsCleanUpDone *bool `json:"isCleanUpDone,omitempty"`
+
+	// IsTestMigration: Gets or sets a value indicating whether scenario is test migration.
+	IsTestMigration *bool `json:"isTestMigration,omitempty"`
+
+	// Status: Gets or sets the status of deployed resources.
+	Status *string `json:"status,omitempty"`
+
+	// Type: Gets or sets the type of deployed resources.
+	Type *string `json:"type,omitempty"`
+}
+
+// Class for GMSA authentication details to configure Active Directory connectivity.
+type GmsaAuthenticationProperties_STATUS struct {
+	// AdDomainControllerDns: Gets or sets the list of dns server that can resolve the Active Directory Domain Name/Address.
+	AdDomainControllerDns *string `json:"adDomainControllerDns,omitempty"`
+
+	// AdDomainFqdn: Gets or sets the FQDN of the Active Directory Domain. For e.g. 'contoso.local',
+	// 'fareast.corp.microsoft.com' etc.
+	AdDomainFqdn  *string                               `json:"adDomainFqdn,omitempty"`
+	AkvProperties *KeyVaultSecretStoreProperties_STATUS `json:"akvProperties,omitempty"`
+
+	// ConfigurationState: Gets or sets the current state of GMSA configuration.
+	ConfigurationState *GmsaAuthenticationProperties_ConfigurationState_STATUS `json:"configurationState,omitempty"`
+
+	// DomainAdminUsername: Gets or sets the name of the user having admin rights on the Active Directory Domain Controller.
+	DomainAdminUsername *string `json:"domainAdminUsername,omitempty"`
+
+	// DomainControllerAddress: Gets or sets the address of the Active Directory Domain Controller running Domain Services.
+	DomainControllerAddress *string `json:"domainControllerAddress,omitempty"`
+
+	// GmsaAccountName: Gets or sets the name to be used for GMSA.
+	GmsaAccountName *string `json:"gmsaAccountName,omitempty"`
+
+	// GmsaCredSpecName: Gets Cred Spec Name to be used.
+	GmsaCredSpecName *string `json:"gmsaCredSpecName,omitempty"`
+
+	// GmsaSecretName: Gets name of the secret where GMSA secret is stored in the KeyVault.
+	GmsaSecretName *string `json:"gmsaSecretName,omitempty"`
+
+	// GmsaUsername: Gets or sets username of the user having authorization to access GMSA on Active Directory.
+	GmsaUsername *string `json:"gmsaUsername,omitempty"`
+}
+
+// Resource Requirements.
+type ResourceRequirements_STATUS struct {
+	// Cpu: Gets or sets the Cpu requirement.
+	Cpu *string `json:"cpu,omitempty"`
+
+	// Memory: Gets or sets the Memory requirement.
+	Memory *string `json:"memory,omitempty"`
+}
+
+// Class for web application configurations.
+type WebApplicationConfiguration_STATUS struct {
+	// FilePath: Gets or sets the configuration file path.
+	FilePath *string `json:"filePath,omitempty"`
+
+	// Id: Gets the ID.
+	Id *string `json:"id,omitempty"`
+
+	// Identifier: Gets or sets the identifier for the configuration.
+	Identifier *string `json:"identifier,omitempty"`
+
+	// IsDeploymentTimeEditable: Gets or sets a value indicating whether the configuration is edited or not by the user.
+	IsDeploymentTimeEditable *bool `json:"isDeploymentTimeEditable,omitempty"`
+
+	// LocalFilePath: Gets or sets the configuration local file path.
+	LocalFilePath *string `json:"localFilePath,omitempty"`
+
+	// Name: Gets or sets the configuration name.
+	Name               *string                    `json:"name,omitempty"`
+	SecretStoreDetails *SecretStoreDetails_STATUS `json:"secretStoreDetails,omitempty"`
+
+	// Section: Gets or sets the configuration section in the file.
+	Section *string `json:"section,omitempty"`
+
+	// TargetFilePath: Gets or sets the configuration target file path.
+	TargetFilePath *string `json:"targetFilePath,omitempty"`
+
+	// Type: Gets or sets the configuration type.
+	Type *WebApplicationConfiguration_Type_STATUS `json:"type,omitempty"`
+}
+
+// WebApplication directory structure.
+type WebApplicationDirectory_STATUS struct {
+	// Id: Gets the unique id corresponding to the application directory.
+	Id *string `json:"id,omitempty"`
+
+	// IsEditable: Gets or sets a value indicating whether the directory object is editable.
+	// True when the directory is added as an optional directory, false when discovery is done
+	// manually.
+	IsEditable *bool `json:"isEditable,omitempty"`
+
+	// SourcePaths: Gets or sets the paths of the directory on the source machine.
+	SourcePaths []string `json:"sourcePaths,omitempty"`
+
+	// SourceSize: Gets or sets the size of the directory on the source machine.
+	SourceSize *string `json:"sourceSize,omitempty"`
+
+	// StorageProfile: Storage profile for the directory on the target container.
+	StorageProfile *TargetStorageProfile_STATUS `json:"storageProfile,omitempty"`
+}
+
+// Class for ACR Properties.
+type ACRProperties_STATUS struct {
+	// RegistryName: Gets or sets the azure container registry name.
+	RegistryName *string `json:"registryName,omitempty"`
+
+	// ResourceGroup: Gets or sets the resource group of the resource.
+	ResourceGroup *string `json:"resourceGroup,omitempty"`
+
+	// SubscriptionId: Gets or sets the subscription id of the resource.
+	SubscriptionId *string `json:"subscriptionId,omitempty"`
+
+	// TenantId: Gets or sets the tenant id.
+	TenantId *string `json:"tenantId,omitempty"`
+}
+
+type AKSDeploymentSpecification_LoadBalancerType_STATUS string
 
 const (
-	WorkloadDeploymentModelCustomProperties_InstanceType_STATUS_ApacheTomcatAKSWorkloadDeployment = WorkloadDeploymentModelCustomProperties_InstanceType_STATUS("ApacheTomcatAKSWorkloadDeployment")
-	WorkloadDeploymentModelCustomProperties_InstanceType_STATUS_IISAKSWorkloadDeployment          = WorkloadDeploymentModelCustomProperties_InstanceType_STATUS("IISAKSWorkloadDeployment")
+	AKSDeploymentSpecification_LoadBalancerType_STATUS_Private = AKSDeploymentSpecification_LoadBalancerType_STATUS("Private")
+	AKSDeploymentSpecification_LoadBalancerType_STATUS_Public  = AKSDeploymentSpecification_LoadBalancerType_STATUS("Public")
 )
 
-// Mapping from string to WorkloadDeploymentModelCustomProperties_InstanceType_STATUS
-var workloadDeploymentModelCustomProperties_InstanceType_STATUS_Values = map[string]WorkloadDeploymentModelCustomProperties_InstanceType_STATUS{
-	"apachetomcataksworkloaddeployment": WorkloadDeploymentModelCustomProperties_InstanceType_STATUS_ApacheTomcatAKSWorkloadDeployment,
-	"iisaksworkloaddeployment":          WorkloadDeploymentModelCustomProperties_InstanceType_STATUS_IISAKSWorkloadDeployment,
+// Mapping from string to AKSDeploymentSpecification_LoadBalancerType_STATUS
+var aKSDeploymentSpecification_LoadBalancerType_STATUS_Values = map[string]AKSDeploymentSpecification_LoadBalancerType_STATUS{
+	"private": AKSDeploymentSpecification_LoadBalancerType_STATUS_Private,
+	"public":  AKSDeploymentSpecification_LoadBalancerType_STATUS_Public,
+}
+
+type AutomationArtifact_Status_STATUS string
+
+const (
+	AutomationArtifact_Status_STATUS_Generated    = AutomationArtifact_Status_STATUS("Generated")
+	AutomationArtifact_Status_STATUS_NotGenerated = AutomationArtifact_Status_STATUS("NotGenerated")
+)
+
+// Mapping from string to AutomationArtifact_Status_STATUS
+var automationArtifact_Status_STATUS_Values = map[string]AutomationArtifact_Status_STATUS{
+	"generated":    AutomationArtifact_Status_STATUS_Generated,
+	"notgenerated": AutomationArtifact_Status_STATUS_NotGenerated,
+}
+
+// Azure file share profile for hydration of application folders not mounted on
+// the container file system.
+type AzureFileShareHydrationProfile_STATUS struct {
+	// AzureFileShareDirPath: Gets or sets the cloud directory path of the directory on azure file share.
+	AzureFileShareDirPath *string `json:"azureFileShareDirPath,omitempty"`
+
+	// AzureFileShareName: Gets or sets the name of the azure file share.
+	AzureFileShareName *string `json:"azureFileShareName,omitempty"`
+
+	// AzureFileShareResourceGroup: Gets or sets the name of the azure file share resource group.
+	AzureFileShareResourceGroup *string `json:"azureFileShareResourceGroup,omitempty"`
+
+	// AzureFileShareStorageAccount: Gets or sets the name of the azure file share storage account.
+	AzureFileShareStorageAccount *string `json:"azureFileShareStorageAccount,omitempty"`
+
+	// AzureFileShareSubscriptionId: Gets or sets the subscription id of the azure file share.
+	AzureFileShareSubscriptionId *string `json:"azureFileShareSubscriptionId,omitempty"`
+}
+
+// WebApplication certificate.
+type Cert_STATUS struct {
+	// CertNeeded: Gets or sets a value indicating whether certificate is needed or not.
+	CertNeeded *bool `json:"certNeeded,omitempty"`
+
+	// CertProvided: Gets or sets a value indicating whether certificate is provided or not.
+	CertProvided *bool `json:"certProvided,omitempty"`
+
+	// SecretStore: Gets or sets the type of secret store for the certificate.
+	SecretStore *Cert_SecretStore_STATUS `json:"secretStore,omitempty"`
+}
+
+type GmsaAuthenticationProperties_ConfigurationState_STATUS string
+
+const (
+	GmsaAuthenticationProperties_ConfigurationState_STATUS_Completed     = GmsaAuthenticationProperties_ConfigurationState_STATUS("Completed")
+	GmsaAuthenticationProperties_ConfigurationState_STATUS_Failed        = GmsaAuthenticationProperties_ConfigurationState_STATUS("Failed")
+	GmsaAuthenticationProperties_ConfigurationState_STATUS_InProgress    = GmsaAuthenticationProperties_ConfigurationState_STATUS("InProgress")
+	GmsaAuthenticationProperties_ConfigurationState_STATUS_NotApplicable = GmsaAuthenticationProperties_ConfigurationState_STATUS("NotApplicable")
+	GmsaAuthenticationProperties_ConfigurationState_STATUS_Pending       = GmsaAuthenticationProperties_ConfigurationState_STATUS("Pending")
+)
+
+// Mapping from string to GmsaAuthenticationProperties_ConfigurationState_STATUS
+var gmsaAuthenticationProperties_ConfigurationState_STATUS_Values = map[string]GmsaAuthenticationProperties_ConfigurationState_STATUS{
+	"completed":     GmsaAuthenticationProperties_ConfigurationState_STATUS_Completed,
+	"failed":        GmsaAuthenticationProperties_ConfigurationState_STATUS_Failed,
+	"inprogress":    GmsaAuthenticationProperties_ConfigurationState_STATUS_InProgress,
+	"notapplicable": GmsaAuthenticationProperties_ConfigurationState_STATUS_NotApplicable,
+	"pending":       GmsaAuthenticationProperties_ConfigurationState_STATUS_Pending,
+}
+
+type KeyVaultSecretStoreProperties_STATUS struct {
+	InputType                 *string                           `json:"inputType,omitempty"`
+	KeyvaultName              *string                           `json:"keyvaultName,omitempty"`
+	ManagedIdentityProperties *ManagedIdentityProperties_STATUS `json:"managedIdentityProperties,omitempty"`
+	ResourceGroup             *string                           `json:"resourceGroup,omitempty"`
+	SecretStoreId             *string                           `json:"secretStoreId,omitempty"`
+	SubscriptionId            *string                           `json:"subscriptionId,omitempty"`
+	TenantId                  *string                           `json:"tenantId,omitempty"`
+}
+
+// WebApplication port mapping.
+type PortMapping_STATUS struct {
+	// ExternalPort: Gets or sets the External Port.
+	ExternalPort *int `json:"externalPort,omitempty"`
+
+	// InternalPort: Gets or sets the Internal Port.
+	InternalPort *int `json:"internalPort,omitempty"`
+}
+
+type SecretStoreDetails_STATUS struct {
+	SecretStore           *SecretStoreDetails_SecretStore_STATUS `json:"secretStore,omitempty"`
+	SecretStoreProperties *SecretStoreProperties_STATUS          `json:"secretStoreProperties,omitempty"`
+}
+
+// Storage profile for the directory on the target container.
+type TargetStorageProfile_STATUS struct {
+	// AzureFileShareProfile: Azure file share profile for hydration of application folders not mounted on
+	// the container file system.
+	AzureFileShareProfile *AzureFileShareHydrationProfile_STATUS `json:"azureFileShareProfile,omitempty"`
+
+	// HydrationStorageProviderType: Gets or sets the storage provider type on the target.
+	// Applicable when StorageProjectionType is not ContainerFileSystem.
+	HydrationStorageProviderType *TargetStorageProfile_HydrationStorageProviderType_STATUS `json:"hydrationStorageProviderType,omitempty"`
+
+	// PersistentVolumeId: Gets or sets the target persistent volume id.
+	// Applicable when StorageProjectionType is PersistentVolume and on using an
+	// existing PersistentVolume.
+	PersistentVolumeId *string `json:"persistentVolumeId,omitempty"`
+
+	// StorageAccessType: Gets or sets the target storage access type.
+	StorageAccessType *TargetStorageProfile_StorageAccessType_STATUS `json:"storageAccessType,omitempty"`
+
+	// StorageProjectionType: Gets or sets the target projection type.
+	StorageProjectionType *TargetStorageProfile_StorageProjectionType_STATUS `json:"storageProjectionType,omitempty"`
+
+	// TargetName: Gets or sets the name of the projected volume on the target environment.
+	TargetName *string `json:"targetName,omitempty"`
+
+	// TargetSize: Gets or sets the storage size on the target.
+	// Applicable when StorageProjectionType is PersistentVolume and on creating a new
+	// PersistentVolume.
+	TargetSize *string `json:"targetSize,omitempty"`
+}
+
+type WebApplicationConfiguration_Type_STATUS string
+
+const (
+	WebApplicationConfiguration_Type_STATUS_ApacheTomcatContextResource = WebApplicationConfiguration_Type_STATUS("ApacheTomcatContextResource")
+	WebApplicationConfiguration_Type_STATUS_IISAuthentication           = WebApplicationConfiguration_Type_STATUS("IISAuthentication")
+	WebApplicationConfiguration_Type_STATUS_IISConnectionString         = WebApplicationConfiguration_Type_STATUS("IISConnectionString")
+)
+
+// Mapping from string to WebApplicationConfiguration_Type_STATUS
+var webApplicationConfiguration_Type_STATUS_Values = map[string]WebApplicationConfiguration_Type_STATUS{
+	"apachetomcatcontextresource": WebApplicationConfiguration_Type_STATUS_ApacheTomcatContextResource,
+	"iisauthentication":           WebApplicationConfiguration_Type_STATUS_IISAuthentication,
+	"iisconnectionstring":         WebApplicationConfiguration_Type_STATUS_IISConnectionString,
+}
+
+type Cert_SecretStore_STATUS string
+
+const (
+	Cert_SecretStore_STATUS_AppServiceAppSettings = Cert_SecretStore_STATUS("AppServiceAppSettings")
+	Cert_SecretStore_STATUS_KeyVaultSecret        = Cert_SecretStore_STATUS("KeyVaultSecret")
+	Cert_SecretStore_STATUS_KubeSecret            = Cert_SecretStore_STATUS("KubeSecret")
+	Cert_SecretStore_STATUS_None                  = Cert_SecretStore_STATUS("None")
+)
+
+// Mapping from string to Cert_SecretStore_STATUS
+var cert_SecretStore_STATUS_Values = map[string]Cert_SecretStore_STATUS{
+	"appserviceappsettings": Cert_SecretStore_STATUS_AppServiceAppSettings,
+	"keyvaultsecret":        Cert_SecretStore_STATUS_KeyVaultSecret,
+	"kubesecret":            Cert_SecretStore_STATUS_KubeSecret,
+	"none":                  Cert_SecretStore_STATUS_None,
+}
+
+type ManagedIdentityProperties_STATUS struct {
+	ClientId            *string `json:"clientId,omitempty"`
+	ManagedIdentityName *string `json:"managedIdentityName,omitempty"`
+	PrincipalId         *string `json:"principalId,omitempty"`
+	ResourceGroup       *string `json:"resourceGroup,omitempty"`
+	SubscriptionId      *string `json:"subscriptionId,omitempty"`
+	TenantId            *string `json:"tenantId,omitempty"`
+}
+
+type SecretStoreDetails_SecretStore_STATUS string
+
+const (
+	SecretStoreDetails_SecretStore_STATUS_AppServiceAppSettings = SecretStoreDetails_SecretStore_STATUS("AppServiceAppSettings")
+	SecretStoreDetails_SecretStore_STATUS_KeyVaultSecret        = SecretStoreDetails_SecretStore_STATUS("KeyVaultSecret")
+	SecretStoreDetails_SecretStore_STATUS_KubeSecret            = SecretStoreDetails_SecretStore_STATUS("KubeSecret")
+	SecretStoreDetails_SecretStore_STATUS_None                  = SecretStoreDetails_SecretStore_STATUS("None")
+)
+
+// Mapping from string to SecretStoreDetails_SecretStore_STATUS
+var secretStoreDetails_SecretStore_STATUS_Values = map[string]SecretStoreDetails_SecretStore_STATUS{
+	"appserviceappsettings": SecretStoreDetails_SecretStore_STATUS_AppServiceAppSettings,
+	"keyvaultsecret":        SecretStoreDetails_SecretStore_STATUS_KeyVaultSecret,
+	"kubesecret":            SecretStoreDetails_SecretStore_STATUS_KubeSecret,
+	"none":                  SecretStoreDetails_SecretStore_STATUS_None,
+}
+
+type SecretStoreProperties_STATUS struct {
+	InputType     *string `json:"inputType,omitempty"`
+	SecretStoreId *string `json:"secretStoreId,omitempty"`
+}
+
+type TargetStorageProfile_HydrationStorageProviderType_STATUS string
+
+const TargetStorageProfile_HydrationStorageProviderType_STATUS_AzureFileShare = TargetStorageProfile_HydrationStorageProviderType_STATUS("AzureFileShare")
+
+// Mapping from string to TargetStorageProfile_HydrationStorageProviderType_STATUS
+var targetStorageProfile_HydrationStorageProviderType_STATUS_Values = map[string]TargetStorageProfile_HydrationStorageProviderType_STATUS{
+	"azurefileshare": TargetStorageProfile_HydrationStorageProviderType_STATUS_AzureFileShare,
+}
+
+type TargetStorageProfile_StorageAccessType_STATUS string
+
+const (
+	TargetStorageProfile_StorageAccessType_STATUS_Exclusive = TargetStorageProfile_StorageAccessType_STATUS("Exclusive")
+	TargetStorageProfile_StorageAccessType_STATUS_Shared    = TargetStorageProfile_StorageAccessType_STATUS("Shared")
+)
+
+// Mapping from string to TargetStorageProfile_StorageAccessType_STATUS
+var targetStorageProfile_StorageAccessType_STATUS_Values = map[string]TargetStorageProfile_StorageAccessType_STATUS{
+	"exclusive": TargetStorageProfile_StorageAccessType_STATUS_Exclusive,
+	"shared":    TargetStorageProfile_StorageAccessType_STATUS_Shared,
+}
+
+type TargetStorageProfile_StorageProjectionType_STATUS string
+
+const (
+	TargetStorageProfile_StorageProjectionType_STATUS_ContainerFileSystem = TargetStorageProfile_StorageProjectionType_STATUS("ContainerFileSystem")
+	TargetStorageProfile_StorageProjectionType_STATUS_PersistentVolume    = TargetStorageProfile_StorageProjectionType_STATUS("PersistentVolume")
+)
+
+// Mapping from string to TargetStorageProfile_StorageProjectionType_STATUS
+var targetStorageProfile_StorageProjectionType_STATUS_Values = map[string]TargetStorageProfile_StorageProjectionType_STATUS{
+	"containerfilesystem": TargetStorageProfile_StorageProjectionType_STATUS_ContainerFileSystem,
+	"persistentvolume":    TargetStorageProfile_StorageProjectionType_STATUS_PersistentVolume,
 }

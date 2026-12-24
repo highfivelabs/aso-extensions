@@ -3,7 +3,10 @@
 // Licensed under the MIT license.
 package arm
 
-import "github.com/Azure/azure-service-operator/v2/pkg/genruntime"
+import (
+	"encoding/json"
+	"github.com/Azure/azure-service-operator/v2/pkg/genruntime"
+)
 
 type ModernizeProjectsMigrateAgent_Spec struct {
 	Name string `json:"name,omitempty"`
@@ -65,6 +68,53 @@ type IdentityModel struct {
 }
 
 type MigrateAgentModelCustomProperties struct {
+	// VMwareMigrateAgentModelCustomProperties: Mutually exclusive with all other properties
+	VMwareMigrateAgentModelCustomProperties *VMwareMigrateAgentModelCustomProperties `json:"vMwareMigrateAgentModelCustomProperties,omitempty"`
+}
+
+// MarshalJSON defers JSON marshaling to the first non-nil property, because MigrateAgentModelCustomProperties represents a discriminated union (JSON OneOf)
+func (properties MigrateAgentModelCustomProperties) MarshalJSON() ([]byte, error) {
+	if properties.VMwareMigrateAgentModelCustomProperties != nil {
+		return json.Marshal(properties.VMwareMigrateAgentModelCustomProperties)
+	}
+
+	return nil, nil
+}
+
+// UnmarshalJSON unmarshals the MigrateAgentModelCustomProperties
+func (properties *MigrateAgentModelCustomProperties) UnmarshalJSON(data []byte) error {
+	var rawJson map[string]interface{}
+	err := json.Unmarshal(data, &rawJson)
+	if err != nil {
+		return err
+	}
+	discriminator := rawJson["instanceType"]
+	if discriminator == "VMwareMigrateAgentModelCustomProperties" {
+		properties.VMwareMigrateAgentModelCustomProperties = &VMwareMigrateAgentModelCustomProperties{}
+		return json.Unmarshal(data, properties.VMwareMigrateAgentModelCustomProperties)
+	}
+
+	// No error
+	return nil
+}
+
+type VMwareMigrateAgentModelCustomProperties struct {
+	// FabricFriendlyName: Gets or sets the friendly name of the,of the MigrateAgent fabric.
+	FabricFriendlyName *string `json:"fabricFriendlyName,omitempty"`
+
 	// InstanceType: Gets or sets the instance type.
-	InstanceType *string `json:"instanceType,omitempty"`
+	InstanceType VMwareMigrateAgentModelCustomProperties_InstanceType `json:"instanceType,omitempty"`
+
+	// VmwareSiteId: Gets or sets the master Site Id of the Migrate Agent.
+	VmwareSiteId *string `json:"vmwareSiteId,omitempty"`
+}
+
+// +kubebuilder:validation:Enum={"VMwareMigrateAgentModelCustomProperties"}
+type VMwareMigrateAgentModelCustomProperties_InstanceType string
+
+const VMwareMigrateAgentModelCustomProperties_InstanceType_VMwareMigrateAgentModelCustomProperties = VMwareMigrateAgentModelCustomProperties_InstanceType("VMwareMigrateAgentModelCustomProperties")
+
+// Mapping from string to VMwareMigrateAgentModelCustomProperties_InstanceType
+var vMwareMigrateAgentModelCustomProperties_InstanceType_Values = map[string]VMwareMigrateAgentModelCustomProperties_InstanceType{
+	"vmwaremigrateagentmodelcustomproperties": VMwareMigrateAgentModelCustomProperties_InstanceType_VMwareMigrateAgentModelCustomProperties,
 }

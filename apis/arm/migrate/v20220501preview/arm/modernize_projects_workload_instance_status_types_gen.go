@@ -3,6 +3,8 @@
 // Licensed under the MIT license.
 package arm
 
+import "encoding/json"
+
 type ModernizeProjectsWorkloadInstance_STATUS struct {
 	// Id: Gets or sets the Id of the resource.
 	Id *string `json:"id,omitempty"`
@@ -70,14 +72,45 @@ type WorkloadInstanceModelProperties_STATUS struct {
 }
 
 type WorkloadInstanceModelCustomProperties_STATUS struct {
-	// InstanceType: Gets or sets the instance type.
-	InstanceType *WorkloadInstanceModelCustomProperties_InstanceType_STATUS `json:"instanceType,omitempty"`
+	// ApacheTomcat: Mutually exclusive with all other properties
+	ApacheTomcat *ApacheTomcatWorkloadInstanceModelCustomProperties_STATUS `json:"apacheTomcatWorkload,omitempty"`
 
-	// WebAppArmId: Gets or sets the Web application ARM id.
-	WebAppArmId *string `json:"webAppArmId,omitempty"`
+	// IIS: Mutually exclusive with all other properties
+	IIS *IISWorkloadInstanceModelCustomProperties_STATUS `json:"iisWorkload,omitempty"`
+}
 
-	// WebAppSiteName: Gets or sets the Web application site name.
-	WebAppSiteName *string `json:"webAppSiteName,omitempty"`
+// MarshalJSON defers JSON marshaling to the first non-nil property, because WorkloadInstanceModelCustomProperties_STATUS represents a discriminated union (JSON OneOf)
+func (properties WorkloadInstanceModelCustomProperties_STATUS) MarshalJSON() ([]byte, error) {
+	if properties.ApacheTomcat != nil {
+		return json.Marshal(properties.ApacheTomcat)
+	}
+
+	if properties.IIS != nil {
+		return json.Marshal(properties.IIS)
+	}
+
+	return nil, nil
+}
+
+// UnmarshalJSON unmarshals the WorkloadInstanceModelCustomProperties_STATUS
+func (properties *WorkloadInstanceModelCustomProperties_STATUS) UnmarshalJSON(data []byte) error {
+	var rawJson map[string]interface{}
+	err := json.Unmarshal(data, &rawJson)
+	if err != nil {
+		return err
+	}
+	discriminator := rawJson["instanceType"]
+	if discriminator == "ApacheTomcatWorkload" {
+		properties.ApacheTomcat = &ApacheTomcatWorkloadInstanceModelCustomProperties_STATUS{}
+		return json.Unmarshal(data, properties.ApacheTomcat)
+	}
+	if discriminator == "IISWorkload" {
+		properties.IIS = &IISWorkloadInstanceModelCustomProperties_STATUS{}
+		return json.Unmarshal(data, properties.IIS)
+	}
+
+	// No error
+	return nil
 }
 
 type WorkloadInstanceModelProperties_ProvisioningState_STATUS string
@@ -137,15 +170,270 @@ var workloadInstanceModelProperties_ReplicationStatus_STATUS_Values = map[string
 	"scheduled":   WorkloadInstanceModelProperties_ReplicationStatus_STATUS_Scheduled,
 }
 
-type WorkloadInstanceModelCustomProperties_InstanceType_STATUS string
+type ApacheTomcatWorkloadInstanceModelCustomProperties_STATUS struct {
+	// ApacheTomcatWebApplication: ApacheTomcat web application.
+	ApacheTomcatWebApplication *ApacheTomcatWebApplication_STATUS `json:"apacheTomcatWebApplication,omitempty"`
+
+	// InstanceType: Gets or sets the instance type.
+	InstanceType ApacheTomcatWorkloadInstanceModelCustomProperties_InstanceType_STATUS `json:"instanceType,omitempty"`
+
+	// WebAppArmId: Gets or sets the Web application ARM id.
+	WebAppArmId *string `json:"webAppArmId,omitempty"`
+
+	// WebAppSiteName: Gets or sets the Web application site name.
+	WebAppSiteName *string `json:"webAppSiteName,omitempty"`
+}
+
+type IISWorkloadInstanceModelCustomProperties_STATUS struct {
+	// ContainerName: Gets or sets the container Id.
+	ContainerName *string `json:"containerName,omitempty"`
+
+	// FileshareName: Gets or sets the fileshare name.
+	FileshareName *string `json:"fileshareName,omitempty"`
+
+	// IisWebApplication: IISWeb application.
+	IisWebApplication *IISWebApplication_STATUS `json:"iisWebApplication,omitempty"`
+
+	// InstanceType: Gets or sets the instance type.
+	InstanceType IISWorkloadInstanceModelCustomProperties_InstanceType_STATUS `json:"instanceType,omitempty"`
+
+	// WebAppArmId: Gets or sets the Web application ARM id.
+	WebAppArmId *string `json:"webAppArmId,omitempty"`
+
+	// WebAppSiteName: Gets or sets the Web application site name.
+	WebAppSiteName *string `json:"webAppSiteName,omitempty"`
+}
+
+// ApacheTomcat web application.
+type ApacheTomcatWebApplication_STATUS struct {
+	// ApplicationId: Gets or sets the web application id.
+	ApplicationId *string `json:"applicationId,omitempty"`
+
+	// ApplicationName: Gets or sets the web application name.
+	ApplicationName *string `json:"applicationName,omitempty"`
+
+	// ApplicationScratchPath: Gets or sets application scratch path.
+	ApplicationScratchPath *string `json:"applicationScratchPath,omitempty"`
+
+	// Bindings: Gets or sets the bindings for the application.
+	Bindings []Binding_STATUS `json:"bindings,omitempty"`
+
+	// Configurations: Gets or sets application configuration.
+	Configurations []WebApplicationConfiguration_STATUS `json:"configurations,omitempty"`
+
+	// Directories: Gets or sets application directories.
+	Directories []WebApplicationDirectory_STATUS `json:"directories,omitempty"`
+
+	// DiscoveredFrameworks: Gets or sets the discovered frameworks of application.
+	DiscoveredFrameworks []WebApplicationFramework_STATUS `json:"discoveredFrameworks,omitempty"`
+
+	// DisplayName: Gets or sets the display name.
+	DisplayName *string `json:"displayName,omitempty"`
+
+	// Limits: Resource Requirements.
+	Limits *ResourceRequirements_STATUS `json:"limits,omitempty"`
+
+	// Path: Second level entity for virtual directories.
+	Path *DirectoryPath_STATUS `json:"path,omitempty"`
+
+	// PrimaryFramework: Framework specific data for a web application.
+	PrimaryFramework *WebApplicationFramework_STATUS `json:"primaryFramework,omitempty"`
+
+	// Requests: Resource Requirements.
+	Requests *ResourceRequirements_STATUS `json:"requests,omitempty"`
+
+	// WebServerId: Gets or sets the web server id.
+	WebServerId *string `json:"webServerId,omitempty"`
+
+	// WebServerName: Gets or sets the web server name.
+	WebServerName *string `json:"webServerName,omitempty"`
+}
+
+type ApacheTomcatWorkloadInstanceModelCustomProperties_InstanceType_STATUS string
+
+const ApacheTomcatWorkloadInstanceModelCustomProperties_InstanceType_STATUS_ApacheTomcatWorkload = ApacheTomcatWorkloadInstanceModelCustomProperties_InstanceType_STATUS("ApacheTomcatWorkload")
+
+// Mapping from string to ApacheTomcatWorkloadInstanceModelCustomProperties_InstanceType_STATUS
+var apacheTomcatWorkloadInstanceModelCustomProperties_InstanceType_STATUS_Values = map[string]ApacheTomcatWorkloadInstanceModelCustomProperties_InstanceType_STATUS{
+	"apachetomcatworkload": ApacheTomcatWorkloadInstanceModelCustomProperties_InstanceType_STATUS_ApacheTomcatWorkload,
+}
+
+// IISWeb application.
+type IISWebApplication_STATUS struct {
+	// ApplicationId: Gets or sets the web application id.
+	ApplicationId *string `json:"applicationId,omitempty"`
+
+	// ApplicationName: Gets or sets the web application name.
+	ApplicationName *string `json:"applicationName,omitempty"`
+
+	// ApplicationScratchPath: Gets or sets application scratch path.
+	ApplicationScratchPath *string `json:"applicationScratchPath,omitempty"`
+
+	// Applications: Gets or sets the list of applications for the IIS web site.
+	Applications []IISApplicationDetails_STATUS `json:"applications,omitempty"`
+
+	// Bindings: Gets or sets the bindings for the application.
+	Bindings []Binding_STATUS `json:"bindings,omitempty"`
+
+	// Configurations: Gets or sets application configuration.
+	Configurations []WebApplicationConfiguration_STATUS `json:"configurations,omitempty"`
+
+	// Directories: Gets or sets application directories.
+	Directories []WebApplicationDirectory_STATUS `json:"directories,omitempty"`
+
+	// DiscoveredFrameworks: Gets or sets the discovered frameworks of application.
+	DiscoveredFrameworks []WebApplicationFramework_STATUS `json:"discoveredFrameworks,omitempty"`
+
+	// DisplayName: Gets or sets the display name.
+	DisplayName *string `json:"displayName,omitempty"`
+
+	// IisWebServer: IISWeb server.
+	IisWebServer *IISWebServer_STATUS `json:"iisWebServer,omitempty"`
+
+	// Limits: Resource Requirements.
+	Limits *ResourceRequirements_STATUS `json:"limits,omitempty"`
+
+	// Path: Second level entity for virtual directories.
+	Path *DirectoryPath_STATUS `json:"path,omitempty"`
+
+	// PrimaryFramework: Framework specific data for a web application.
+	PrimaryFramework *WebApplicationFramework_STATUS `json:"primaryFramework,omitempty"`
+
+	// Requests: Resource Requirements.
+	Requests *ResourceRequirements_STATUS `json:"requests,omitempty"`
+
+	// VirtualApplications: Gets or sets the list of application units for the web site.
+	VirtualApplications []IISVirtualApplicationDetails_STATUS `json:"virtualApplications,omitempty"`
+
+	// WebServerId: Gets or sets the web server id.
+	WebServerId *string `json:"webServerId,omitempty"`
+
+	// WebServerName: Gets or sets the web server name.
+	WebServerName *string `json:"webServerName,omitempty"`
+}
+
+type IISWorkloadInstanceModelCustomProperties_InstanceType_STATUS string
+
+const IISWorkloadInstanceModelCustomProperties_InstanceType_STATUS_IISWorkload = IISWorkloadInstanceModelCustomProperties_InstanceType_STATUS("IISWorkload")
+
+// Mapping from string to IISWorkloadInstanceModelCustomProperties_InstanceType_STATUS
+var iISWorkloadInstanceModelCustomProperties_InstanceType_STATUS_Values = map[string]IISWorkloadInstanceModelCustomProperties_InstanceType_STATUS{
+	"iisworkload": IISWorkloadInstanceModelCustomProperties_InstanceType_STATUS_IISWorkload,
+}
+
+// Second level entity for virtual directories.
+type DirectoryPath_STATUS struct {
+	// Id: Gets the ID.
+	Id *string `json:"id,omitempty"`
+
+	// Physical: Gets or sets the physical path of the directory on the web server.
+	Physical *string `json:"physical,omitempty"`
+
+	// Virtual: Gets or sets the virtual path for the directory.
+	Virtual *string `json:"virtual,omitempty"`
+}
+
+// IISApplication details.
+type IISApplicationDetails_STATUS struct {
+	// ApplicationPoolName: Gets or sets the application pool name.
+	ApplicationPoolName *string `json:"applicationPoolName,omitempty"`
+
+	// Directories: Gets or sets the list of directories.
+	Directories []DirectoryPath_STATUS `json:"directories,omitempty"`
+
+	// Enable32BitApiOnWin64: Gets or sets a value indicating whether 32 bit applications are allowed to run on 64 bit.
+	Enable32BitApiOnWin64 *bool `json:"enable32BitApiOnWin64,omitempty"`
+
+	// Id: Gets the ID.
+	Id *string `json:"id,omitempty"`
+
+	// ManagedPipelineMode: Gets or sets the managed pipeline mode.
+	ManagedPipelineMode *string `json:"managedPipelineMode,omitempty"`
+
+	// Path: Second level entity for virtual directories.
+	Path *DirectoryPath_STATUS `json:"path,omitempty"`
+
+	// RuntimeVersion: Gets or sets the runtime version.
+	RuntimeVersion *string `json:"runtimeVersion,omitempty"`
+}
+
+// IIS virtual application details.
+type IISVirtualApplicationDetails_STATUS struct {
+	// Directories: Gets or sets the list of directories.
+	Directories []DirectoryPath_STATUS `json:"directories,omitempty"`
+
+	// Id: Gets the ID.
+	Id *string `json:"id,omitempty"`
+
+	// IsVirtualDirectory: Gets a value indicating whether the application corresponds to a directory.
+	IsVirtualDirectory *bool `json:"isVirtualDirectory,omitempty"`
+
+	// Path: Second level entity for virtual directories.
+	Path *DirectoryPath_STATUS `json:"path,omitempty"`
+}
+
+// IISWeb server.
+type IISWebServer_STATUS struct {
+	// DisplayName: Gets or sets the display name.
+	DisplayName *string `json:"displayName,omitempty"`
+
+	// IpAddresses: Gets or sets list of ip addresses.
+	IpAddresses []string `json:"ipAddresses,omitempty"`
+
+	// Machines: Gets or sets the list of machines.
+	Machines               []string                       `json:"machines,omitempty"`
+	OperatingSystemDetails *OperatingSystemDetails_STATUS `json:"operatingSystemDetails,omitempty"`
+
+	// RootConfigurationLocation: Gets or sets the server root configuration location.
+	RootConfigurationLocation *string `json:"rootConfigurationLocation,omitempty"`
+
+	// RunAsAccountId: Gets or sets the run as account id.
+	RunAsAccountId *string `json:"runAsAccountId,omitempty"`
+
+	// ServerFqdn: Gets or sets the server FQDN.
+	ServerFqdn *string `json:"serverFqdn,omitempty"`
+
+	// ServerId: Gets or sets the web server id.
+	ServerId *string `json:"serverId,omitempty"`
+
+	// ServerName: Gets or sets the web server name.
+	ServerName *string `json:"serverName,omitempty"`
+
+	// Version: Gets or sets the server version.
+	Version *string `json:"version,omitempty"`
+
+	// WebApplications: Gets or sets the list of web applications.
+	WebApplications []string `json:"webApplications,omitempty"`
+}
+
+// Framework specific data for a web application.
+type WebApplicationFramework_STATUS struct {
+	// Id: Gets the ID.
+	Id *string `json:"id,omitempty"`
+
+	// Name: Gets or sets Name of the framework.
+	Name *string `json:"name,omitempty"`
+
+	// Version: Gets or sets Version of the framework.
+	Version *string `json:"version,omitempty"`
+}
+
+type OperatingSystemDetails_STATUS struct {
+	Os             *OperatingSystemDetails_Os_STATUS `json:"os,omitempty"`
+	OsArchitecture *string                           `json:"osArchitecture,omitempty"`
+	OsName         *string                           `json:"osName,omitempty"`
+	OsVersion      *string                           `json:"osVersion,omitempty"`
+}
+
+type OperatingSystemDetails_Os_STATUS string
 
 const (
-	WorkloadInstanceModelCustomProperties_InstanceType_STATUS_ApacheTomcatWorkload = WorkloadInstanceModelCustomProperties_InstanceType_STATUS("ApacheTomcatWorkload")
-	WorkloadInstanceModelCustomProperties_InstanceType_STATUS_IISWorkload          = WorkloadInstanceModelCustomProperties_InstanceType_STATUS("IISWorkload")
+	OperatingSystemDetails_Os_STATUS_Linux   = OperatingSystemDetails_Os_STATUS("Linux")
+	OperatingSystemDetails_Os_STATUS_Windows = OperatingSystemDetails_Os_STATUS("Windows")
 )
 
-// Mapping from string to WorkloadInstanceModelCustomProperties_InstanceType_STATUS
-var workloadInstanceModelCustomProperties_InstanceType_STATUS_Values = map[string]WorkloadInstanceModelCustomProperties_InstanceType_STATUS{
-	"apachetomcatworkload": WorkloadInstanceModelCustomProperties_InstanceType_STATUS_ApacheTomcatWorkload,
-	"iisworkload":          WorkloadInstanceModelCustomProperties_InstanceType_STATUS_IISWorkload,
+// Mapping from string to OperatingSystemDetails_Os_STATUS
+var operatingSystemDetails_Os_STATUS_Values = map[string]OperatingSystemDetails_Os_STATUS{
+	"linux":   OperatingSystemDetails_Os_STATUS_Linux,
+	"windows": OperatingSystemDetails_Os_STATUS_Windows,
 }

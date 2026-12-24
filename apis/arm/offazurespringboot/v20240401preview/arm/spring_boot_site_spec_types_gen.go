@@ -52,31 +52,4 @@ type SpringbootsitesProperties struct {
 
 	// MigrateProjectId: The migrate project ID from Azure Migrate.
 	MigrateProjectId *string `json:"migrateProjectId,omitempty"`
-
-	// ProvisioningState: The resource provisioning state.
-	ProvisioningState *SpringbootsitesProperties_ProvisioningState `json:"provisioningState,omitempty"`
-}
-
-// +kubebuilder:validation:Enum={"Accepted","Canceled","Deleting","Failed","Provisioning","Succeeded","Unknown"}
-type SpringbootsitesProperties_ProvisioningState string
-
-const (
-	SpringbootsitesProperties_ProvisioningState_Accepted     = SpringbootsitesProperties_ProvisioningState("Accepted")
-	SpringbootsitesProperties_ProvisioningState_Canceled     = SpringbootsitesProperties_ProvisioningState("Canceled")
-	SpringbootsitesProperties_ProvisioningState_Deleting     = SpringbootsitesProperties_ProvisioningState("Deleting")
-	SpringbootsitesProperties_ProvisioningState_Failed       = SpringbootsitesProperties_ProvisioningState("Failed")
-	SpringbootsitesProperties_ProvisioningState_Provisioning = SpringbootsitesProperties_ProvisioningState("Provisioning")
-	SpringbootsitesProperties_ProvisioningState_Succeeded    = SpringbootsitesProperties_ProvisioningState("Succeeded")
-	SpringbootsitesProperties_ProvisioningState_Unknown      = SpringbootsitesProperties_ProvisioningState("Unknown")
-)
-
-// Mapping from string to SpringbootsitesProperties_ProvisioningState
-var springbootsitesProperties_ProvisioningState_Values = map[string]SpringbootsitesProperties_ProvisioningState{
-	"accepted":     SpringbootsitesProperties_ProvisioningState_Accepted,
-	"canceled":     SpringbootsitesProperties_ProvisioningState_Canceled,
-	"deleting":     SpringbootsitesProperties_ProvisioningState_Deleting,
-	"failed":       SpringbootsitesProperties_ProvisioningState_Failed,
-	"provisioning": SpringbootsitesProperties_ProvisioningState_Provisioning,
-	"succeeded":    SpringbootsitesProperties_ProvisioningState_Succeeded,
-	"unknown":      SpringbootsitesProperties_ProvisioningState_Unknown,
 }
