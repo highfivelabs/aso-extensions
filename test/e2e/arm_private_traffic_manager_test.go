@@ -6,6 +6,7 @@ package e2e
 import (
 	"context"
 	"fmt"
+	"maps"
 	"reflect"
 	"testing"
 
@@ -65,9 +66,15 @@ func TestPrivateTrafficManagerKeepsChildren(t *testing.T) {
 	mapID, profileID := nw+"topologyMaps/offices", nw+"privateTrafficManagerProfiles/orders"
 	children := map[string]string{mapID: mapID + "/sites/oslo", profileID: profileID + "/endpoints/primary"}
 	before := map[string]map[string]any{}
+	// All but the state, which is Azure's own and in no PUT.
+	settings := func(r map[string]any) map[string]any {
+		props := maps.Clone(properties(r))
+		delete(props, "provisioningState")
+		return props
+	}
 	for _, child := range children {
 		r, _ := armFake.Resource(child)
-		if before[child] = properties(r); len(before[child]) == 0 {
+		if before[child] = settings(r); len(before[child]) == 0 {
 			t.Fatalf("%s has no settings: %v", child, r)
 		}
 	}
@@ -87,8 +94,8 @@ func TestPrivateTrafficManagerKeepsChildren(t *testing.T) {
 		if !armFake.HasResource(child) {
 			t.Fatalf("a PUT of %s removed %s", parent, child)
 		}
-		if r, _ := armFake.Resource(child); !reflect.DeepEqual(properties(r), before[child]) {
-			t.Errorf("a PUT of %s changed %s: %v, was %v", parent, child, properties(r), before[child])
+		if r, _ := armFake.Resource(child); !reflect.DeepEqual(settings(r), before[child]) {
+			t.Errorf("a PUT of %s changed %s: %v, was %v", parent, child, settings(r), before[child])
 		}
 	}
 
