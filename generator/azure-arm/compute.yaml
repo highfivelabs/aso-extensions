@@ -240,6 +240,9 @@ groupModelConfiguration:
     VirtualMachineExtensionProperties:
       ProtectedSettings:
         $importSecretMode: required # an extension's credentials
+    SubResource:
+      Id:
+        $referenceType: arm # the Key Vault of protected settings
   2022-03-01:
     VirtualMachines_RunCommand:
       $exportAs: VirtualMachinesRunCommand
