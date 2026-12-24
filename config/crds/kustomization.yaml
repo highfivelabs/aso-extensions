@@ -612,6 +612,8 @@ resources:
 - delegatednetwork.azure.hfl.dev_delegatedsubnets.yaml
 - delegatednetwork.azure.hfl.dev_orchestrators.yaml
 - dell.azure.hfl.dev_filesystems.yaml
+- dependencymap.azure.hfl.dev_dependencymaps.yaml
+- dependencymap.azure.hfl.dev_dependencymapsdiscoverysources.yaml
 - desktopvirtualization.azure.hfl.dev_appattachpackages.yaml
 - desktopvirtualization.azure.hfl.dev_applicationgroups.yaml
 - desktopvirtualization.azure.hfl.dev_applicationgroupsapplications.yaml
@@ -864,6 +866,8 @@ resources:
 - hybridnetwork.azure.hfl.dev_publishersnetworkservicedesignversions.yaml
 - hybridnetwork.azure.hfl.dev_sitenetworkservices.yaml
 - hybridnetwork.azure.hfl.dev_sites.yaml
+- impact.azure.hfl.dev_connectors.yaml
+- impact.azure.hfl.dev_workloadimpacts.yaml
 - importexport.azure.hfl.dev_jobs.yaml
 - informatica.azure.hfl.dev_organizations.yaml
 - informatica.azure.hfl.dev_organizationsserverlessruntimes.yaml
@@ -1071,6 +1075,8 @@ resources:
 - monitor.azure.hfl.dev_accountsissues.yaml
 - monitor.azure.hfl.dev_accountsmetricscontainers.yaml
 - monitor.azure.hfl.dev_pipelinegroups.yaml
+- mysqldiscovery.azure.hfl.dev_mysqlsites.yaml
+- mysqldiscovery.azure.hfl.dev_mysqlsitesmysqlservers.yaml
 - napster.azure.hfl.dev_organizations.yaml
 - netapp.azure.hfl.dev_netappaccounts.yaml
 - netapp.azure.hfl.dev_netappaccountsbackuppolicies.yaml
@@ -1233,6 +1239,9 @@ resources:
 - offazure.azure.hfl.dev_serversites.yaml
 - offazure.azure.hfl.dev_vmwaresites.yaml
 - offazure.azure.hfl.dev_vmwaresitesvcenters.yaml
+- offazurespringboot.azure.hfl.dev_springbootsites.yaml
+- offazurespringboot.azure.hfl.dev_springbootsitesapps.yaml
+- offazurespringboot.azure.hfl.dev_springbootsitesservers.yaml
 - operationalinsights.azure.hfl.dev_clusters.yaml
 - operationalinsights.azure.hfl.dev_querypacks.yaml
 - operationalinsights.azure.hfl.dev_querypacksqueries.yaml
@@ -1355,6 +1364,8 @@ resources:
 - scvmm.azure.hfl.dev_vmmservers.yaml
 - search.azure.hfl.dev_searchservicesprivateendpointconnections.yaml
 - search.azure.hfl.dev_searchservicessharedprivatelinkresources.yaml
+- secretsynccontroller.azure.hfl.dev_azurekeyvaultsecretproviderclasses.yaml
+- secretsynccontroller.azure.hfl.dev_secretsyncs.yaml
 - security.azure.hfl.dev_advancedthreatprotectionsettings.yaml
 - security.azure.hfl.dev_alertssuppressionrules.yaml
 - security.azure.hfl.dev_apicollections.yaml
@@ -1671,7 +1682,12 @@ resources:
 - web.azure.hfl.dev_staticsitesprivateendpointconnections.yaml
 - web.azure.hfl.dev_staticsitesuserprovidedfunctionapps.yaml
 - weightsandbiases.azure.hfl.dev_instances.yaml
+- workloads.azure.hfl.dev_connectors.yaml
+- workloads.azure.hfl.dev_connectorsacssbackups.yaml
 - workloads.azure.hfl.dev_monitors.yaml
+- workloads.azure.hfl.dev_monitorsalerts.yaml
 - workloads.azure.hfl.dev_monitorsproviderinstances.yaml
 - workloads.azure.hfl.dev_monitorssaplandscapemonitors.yaml
+- workloads.azure.hfl.dev_phpworkloads.yaml
+- workloads.azure.hfl.dev_sapdiscoverysites.yaml
 - workloads.azure.hfl.dev_sapvirtualinstances.yaml

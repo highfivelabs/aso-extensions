@@ -899,8 +899,8 @@ Microsoft.DBforPostgreSQL,Microsoft.DBforPostgreSQL/servers/securityAlertPolicie
 Microsoft.DelegatedNetwork,Microsoft.DelegatedNetwork/controller,2,,0,delegatednetwork.azure.hfl.dev/Controller,2,0,false,spec_api=2021-03-15; ours_api=2021-03-15,2,0,2,0
 Microsoft.DelegatedNetwork,Microsoft.DelegatedNetwork/delegatedSubnets,4,,0,delegatednetwork.azure.hfl.dev/DelegatedSubnet,4,0,false,spec_api=2021-03-15; ours_api=2021-03-15,4,0,4,0
 Microsoft.DelegatedNetwork,Microsoft.DelegatedNetwork/orchestrators,10,,0,delegatednetwork.azure.hfl.dev/Orchestrator,10,0,false,spec_api=2021-03-15; ours_api=2021-03-15,10,0,10,0
-Microsoft.DependencyMap,Microsoft.DependencyMap/maps,3,,0,,0,3,false,spec_api=2025-07-01-preview; spec-preview-only,3,0,0,3
-Microsoft.DependencyMap,Microsoft.DependencyMap/maps/discoverySources,4,,0,,0,4,false,spec_api=2025-07-01-preview; spec-preview-only,4,0,0,4
+Microsoft.DependencyMap,Microsoft.DependencyMap/maps,3,,0,dependencymap.azure.hfl.dev/DependencyMap,2,1,false,spec_api=2025-07-01-preview; spec-preview-only; ours_api=2025-07-01-preview,3,0,2,1
+Microsoft.DependencyMap,Microsoft.DependencyMap/maps/discoverySources,4,,0,dependencymap.azure.hfl.dev/DependencyMapsDiscoverySource,4,0,false,spec_api=2025-07-01-preview; spec-preview-only; ours_api=2025-07-01-preview,4,0,4,0
 Microsoft.Deployment.Admin,Microsoft.Deployment.Admin/locations/fileContainers,2,,0,,0,2,false,spec_api=2019-01-01; spec-preview-only,2,0,0,2
 Microsoft.Deployment.Admin,Microsoft.Deployment.Admin/locations/productPackages,1,,0,,0,1,false,spec_api=2019-01-01; spec-preview-only,1,0,0,1
 Microsoft.DesktopVirtualization,Microsoft.DesktopVirtualization/appAttachPackages,29,,0,desktopvirtualization.azure.hfl.dev/AppAttachPackage,29,0,false,spec_api=2025-10-10; ours_api=2025-10-10,22,0,22,0
@@ -1225,8 +1225,8 @@ Microsoft.HybridNetwork,Microsoft.HybridNetwork/sites,6,,0,hybridnetwork.azure.h
 Microsoft.HybridNetwork,Microsoft.HybridNetwork/vendors,1,,0,,0,1,false,spec_api=2021-05-01,1,0,0,1
 Microsoft.HybridNetwork,Microsoft.HybridNetwork/vendors/vendorSkus,38,,0,,0,38,false,spec_api=2021-05-01,24,0,0,24
 Microsoft.HybridNetwork,Microsoft.HybridNetwork/vendors/vendorSkus/previewSubscriptions,1,,0,,0,1,false,spec_api=2021-05-01,1,0,0,1
-Microsoft.Impact,Microsoft.Impact/connectors,3,,0,,0,3,false,spec_api=2026-01-01-preview; spec-preview-only,3,0,0,3
-Microsoft.Impact,Microsoft.Impact/workloadImpacts,31,,0,,0,31,false,spec_api=2026-01-01-preview; spec-preview-only,31,0,0,31
+Microsoft.Impact,Microsoft.Impact/connectors,3,,0,impact.azure.hfl.dev/Connector,3,0,false,spec_api=2026-01-01-preview; spec-preview-only; ours_api=2026-01-01-preview,3,0,3,0
+Microsoft.Impact,Microsoft.Impact/workloadImpacts,31,,0,impact.azure.hfl.dev/WorkloadImpact,31,0,false,spec_api=2026-01-01-preview; spec-preview-only; ours_api=2026-01-01-preview,31,0,31,0
 Microsoft.Impact,Microsoft.Impact/workloadImpacts/insights,13,,0,,0,13,false,spec_api=2026-01-01-preview; spec-preview-only,13,0,0,13
 Microsoft.ImportExport,Microsoft.ImportExport/jobs,57,,0,importexport.azure.hfl.dev/Job,44,13,false,spec_api=2020-08-01; ours_api=2020-08-01,57,0,44,13
 Microsoft.InfrastructureInsights.Admin,Microsoft.InfrastructureInsights.Admin/regionHealths/alerts,20,,0,,0,20,false,spec_api=2016-05-01; spec-preview-only,20,0,0,20
@@ -1517,8 +1517,8 @@ Microsoft.Monitor,Microsoft.Monitor/accounts/metricsContainers,1,,0,monitor.azur
 Microsoft.Monitor,Microsoft.Monitor/observabilityAgents,9,,0,,0,9,false,spec_api=2026-05-01-preview; spec-preview-only,9,0,0,9
 Microsoft.Monitor,Microsoft.Monitor/pipelineGroups,52,,0,monitor.azure.hfl.dev/PipelineGroup,52,0,false,spec_api=2026-04-01; ours_api=2026-04-01,52,0,52,0
 Microsoft.Monitor,Microsoft.Monitor/slis,58,,0,,0,58,false,spec_api=2025-03-01-preview; spec-preview-only,30,0,0,30
-Microsoft.MySQLDiscovery,Microsoft.MySQLDiscovery/MySQLSites,7,,0,,0,7,false,spec_api=2024-09-30-preview; spec-preview-only,7,0,0,7
-Microsoft.MySQLDiscovery,Microsoft.MySQLDiscovery/MySQLSites/MySQLServers,21,,0,,0,21,false,spec_api=2024-09-30-preview; spec-preview-only,21,0,0,21
+Microsoft.MySQLDiscovery,Microsoft.MySQLDiscovery/MySQLSites,7,,0,mysqldiscovery.azure.hfl.dev/MySQLSite,6,1,false,spec_api=2024-09-30-preview; spec-preview-only; ours_api=2024-09-30-preview,7,0,6,1
+Microsoft.MySQLDiscovery,Microsoft.MySQLDiscovery/MySQLSites/MySQLServers,21,,0,mysqldiscovery.azure.hfl.dev/MySQLSitesMySQLServer,20,1,false,spec_api=2024-09-30-preview; spec-preview-only; ours_api=2024-09-30-preview,21,0,20,1
 Microsoft.NetApp,Microsoft.NetApp/netAppAccounts,49,,0,netapp.azure.hfl.dev/NetAppAccount,49,0,false,spec_api=2026-08-01; ours_api=2026-08-01,49,0,49,0
 Microsoft.NetApp,Microsoft.NetApp/netAppAccounts/backupPolicies,6,,0,netapp.azure.hfl.dev/NetAppAccountsBackupPolicy,6,0,false,spec_api=2026-08-01; ours_api=2026-08-01,6,0,6,0
 Microsoft.NetApp,Microsoft.NetApp/netAppAccounts/backupVaults,3,,0,netapp.azure.hfl.dev/NetAppAccountsBackupVault,2,1,false,spec_api=2026-08-01; ours_api=2026-08-01,3,0,2,1
@@ -1745,9 +1745,9 @@ Microsoft.OffAzure,Microsoft.OffAzure/masterSites/webAppSites/discoverySiteDataS
 Microsoft.OffAzure,Microsoft.OffAzure/serverSites,12,,0,offazure.azure.hfl.dev/ServerSite,12,0,false,spec_api=2023-06-06; ours_api=2023-06-06,6,0,6,0
 Microsoft.OffAzure,Microsoft.OffAzure/vmwareSites,12,,0,offazure.azure.hfl.dev/VmwareSite,12,0,false,spec_api=2023-06-06; ours_api=2023-06-06,2,0,2,0
 Microsoft.OffAzure,Microsoft.OffAzure/vmwareSites/vcenters,5,,0,offazure.azure.hfl.dev/VmwareSitesVcenter,4,1,false,spec_api=2023-06-06; ours_api=2023-06-06,5,0,4,1
-Microsoft.OffAzureSpringBoot,Microsoft.OffAzureSpringBoot/springbootsites,7,,0,,0,7,false,spec_api=2024-04-01-preview; spec-preview-only,7,0,0,7
-Microsoft.OffAzureSpringBoot,Microsoft.OffAzureSpringBoot/springbootsites/springbootapps,39,,0,,0,39,false,spec_api=2024-04-01-preview; spec-preview-only,39,0,0,39
-Microsoft.OffAzureSpringBoot,Microsoft.OffAzureSpringBoot/springbootsites/springbootservers,17,,0,,0,17,false,spec_api=2024-04-01-preview; spec-preview-only,8,0,0,8
+Microsoft.OffAzureSpringBoot,Microsoft.OffAzureSpringBoot/springbootsites,7,,0,offazurespringboot.azure.hfl.dev/SpringBootSite,7,0,false,spec_api=2024-04-01-preview; spec-preview-only; ours_api=2024-04-01-preview,7,0,7,0
+Microsoft.OffAzureSpringBoot,Microsoft.OffAzureSpringBoot/springbootsites/springbootapps,39,,0,offazurespringboot.azure.hfl.dev/SpringBootSitesApp,38,1,false,spec_api=2024-04-01-preview; spec-preview-only; ours_api=2024-04-01-preview,39,0,38,1
+Microsoft.OffAzureSpringBoot,Microsoft.OffAzureSpringBoot/springbootsites/springbootservers,17,,0,offazurespringboot.azure.hfl.dev/SpringBootSitesServer,17,0,false,spec_api=2024-04-01-preview; spec-preview-only; ours_api=2024-04-01-preview,8,0,8,0
 Microsoft.OnlineExperimentation,Microsoft.OnlineExperimentation/workspaces,13,,0,,0,13,false,spec_api=2025-08-01-preview; spec-preview-only,13,0,0,13
 Microsoft.OnlineExperimentation,Microsoft.OnlineExperimentation/workspaces/privateEndpointConnections,4,,0,,0,4,false,spec_api=2025-08-01-preview; spec-preview-only,4,0,0,4
 Microsoft.OpenEnergyPlatform,Microsoft.OpenEnergyPlatform/energyServices,4,,0,,0,4,false,spec_api=2022-04-04-preview; spec-preview-only,4,0,0,4
@@ -1908,8 +1908,8 @@ Microsoft.ScVmm,Microsoft.ScVmm/vmmServers/inventoryItems,5,,0,,0,5,false,spec_a
 Microsoft.Search,Microsoft.Search/searchServices,21,search.azure.com/SearchService,13,,0,8,false,spec_api=2026-11-01; official_api=2023-11-01; official-api-differs-from-spec,21,13,0,8
 Microsoft.Search,Microsoft.Search/searchServices/privateEndpointConnections,6,,0,search.azure.hfl.dev/SearchServicesPrivateEndpointConnection,5,1,false,spec_api=2026-11-01; ours_api=2026-11-01,6,0,5,1
 Microsoft.Search,Microsoft.Search/searchServices/sharedPrivateLinkResources,6,,0,search.azure.hfl.dev/SearchServicesSharedPrivateLinkResource,4,2,false,spec_api=2026-11-01; ours_api=2026-11-01,6,0,4,2
-Microsoft.SecretSyncController,Microsoft.SecretSyncController/azureKeyVaultSecretProviderClasses,9,,0,,0,9,false,spec_api=2026-09-25-preview; spec-preview-only,9,0,0,9
-Microsoft.SecretSyncController,Microsoft.SecretSyncController/secretSyncs,10,,0,,0,10,false,spec_api=2026-09-25-preview; spec-preview-only,10,0,0,10
+Microsoft.SecretSyncController,Microsoft.SecretSyncController/azureKeyVaultSecretProviderClasses,9,,0,secretsynccontroller.azure.hfl.dev/AzureKeyVaultSecretProviderClass,9,0,false,spec_api=2026-09-25-preview; spec-preview-only; ours_api=2026-09-25-preview,9,0,9,0
+Microsoft.SecretSyncController,Microsoft.SecretSyncController/secretSyncs,10,,0,secretsynccontroller.azure.hfl.dev/SecretSync,10,0,false,spec_api=2026-09-25-preview; spec-preview-only; ours_api=2026-09-25-preview,10,0,10,0
 Microsoft.Security,Microsoft.Security/advancedThreatProtectionSettings,1,,0,security.azure.hfl.dev/AdvancedThreatProtectionSetting,1,0,false,spec_api=2019-01-01; ours_api=2019-01-01,1,0,1,0
 Microsoft.Security,Microsoft.Security/alertsSuppressionRules,7,,0,security.azure.hfl.dev/AlertsSuppressionRule,6,1,false,spec_api=2019-01-01-preview; spec-preview-only; ours_api=2019-01-01-preview,7,0,6,1
 Microsoft.Security,Microsoft.Security/apiCollections,0,,0,security.azure.hfl.dev/ApiCollection,0,0,false,spec_api=2023-11-15; ours_api=2023-11-15,0,0,0,0
@@ -2371,15 +2371,15 @@ Microsoft.WeightsAndBiases,Microsoft.WeightsAndBiases/instances,23,,0,weightsand
 Microsoft.Widget,Microsoft.Widget/employees,5,,0,,0,5,false,spec_api=2021-11-01,5,0,0,5
 Microsoft.WindowsESU,Microsoft.WindowsESU/multipleActivationKeys,7,,0,,0,7,false,spec_api=2019-09-16-preview; spec-preview-only,7,0,0,7
 Microsoft.WindowsIoT,Microsoft.WindowsIoT/deviceServices,7,,0,,0,7,false,spec_api=2019-06-01,7,0,0,7
-Microsoft.Workloads,Microsoft.Workloads/connectors,6,,0,,0,6,false,spec_api=2023-10-01-preview; spec-preview-only,6,0,0,6
-Microsoft.Workloads,Microsoft.Workloads/connectors/acssBackups,131,,0,,0,131,false,spec_api=2023-10-01-preview; spec-preview-only,74,0,0,74
+Microsoft.Workloads,Microsoft.Workloads/connectors,6,,0,workloads.azure.hfl.dev/Connector,6,0,false,spec_api=2023-10-01-preview; spec-preview-only; ours_api=2023-10-01-preview,6,0,6,0
+Microsoft.Workloads,Microsoft.Workloads/connectors/acssBackups,131,,0,workloads.azure.hfl.dev/ConnectorsAcssBackup,131,0,false,spec_api=2023-10-01-preview; spec-preview-only; ours_api=2023-10-01-preview,74,0,74,0
 Microsoft.Workloads,Microsoft.Workloads/monitors,10,,0,workloads.azure.hfl.dev/Monitor,10,0,false,spec_api=2023-04-01; ours_api=2023-04-01,10,0,10,0
-Microsoft.Workloads,Microsoft.Workloads/monitors/alerts,17,,0,,0,17,false,spec_api=2024-02-01-preview; spec-preview-only,17,0,0,17
+Microsoft.Workloads,Microsoft.Workloads/monitors/alerts,17,,0,workloads.azure.hfl.dev/MonitorsAlert,17,0,false,spec_api=2024-02-01-preview; spec-preview-only; ours_api=2024-02-01-preview,17,0,17,0
 Microsoft.Workloads,Microsoft.Workloads/monitors/providerInstances,26,,0,workloads.azure.hfl.dev/MonitorsProviderInstance,26,0,false,spec_api=2023-04-01; ours_api=2023-04-01,26,0,26,0
 Microsoft.Workloads,Microsoft.Workloads/monitors/sapLandscapeMonitor,8,,0,workloads.azure.hfl.dev/MonitorsSapLandscapeMonitor,8,0,false,spec_api=2023-04-01; ours_api=2023-04-01,8,0,8,0
-Microsoft.Workloads,Microsoft.Workloads/phpWorkloads,73,,0,,0,73,false,spec_api=2021-12-01-preview; spec-preview-only,65,0,0,65
+Microsoft.Workloads,Microsoft.Workloads/phpWorkloads,73,,0,workloads.azure.hfl.dev/PhpWorkload,73,0,false,spec_api=2021-12-01-preview; spec-preview-only; ours_api=2021-12-01-preview,65,0,65,0
 Microsoft.Workloads,Microsoft.Workloads/phpWorkloads/wordpressInstances,3,,0,,0,3,false,spec_api=2021-12-01-preview; spec-preview-only,3,0,0,3
-Microsoft.Workloads,Microsoft.Workloads/sapDiscoverySites,6,,0,,0,6,false,spec_api=2023-10-01-preview; spec-preview-only,6,0,0,6
+Microsoft.Workloads,Microsoft.Workloads/sapDiscoverySites,6,,0,workloads.azure.hfl.dev/SapDiscoverySite,6,0,false,spec_api=2023-10-01-preview; spec-preview-only; ours_api=2023-10-01-preview,6,0,6,0
 Microsoft.Workloads,Microsoft.Workloads/sapDiscoverySites/sapInstances,3,,0,,0,3,false,spec_api=2023-10-01-preview; spec-preview-only,3,0,0,3
 Microsoft.Workloads,Microsoft.Workloads/sapDiscoverySites/sapInstances/serverInstances,1,,0,,0,1,false,spec_api=2023-10-01-preview; spec-preview-only,1,0,0,1
 Microsoft.Workloads,Microsoft.Workloads/sapVirtualInstances,106,,0,workloads.azure.hfl.dev/SapVirtualInstance,106,0,false,spec_api=2024-09-01; ours_api=2024-09-01,67,0,67,0

@@ -80,6 +80,7 @@ rules:
   - dbforpostgresql.azure.hfl.dev
   - delegatednetwork.azure.hfl.dev
   - dell.azure.hfl.dev
+  - dependencymap.azure.hfl.dev
   - desktopvirtualization.azure.hfl.dev
   - devcenter.azure.hfl.dev
   - devhub.azure.hfl.dev
@@ -120,6 +121,7 @@ rules:
   - hybridconnectivity.azure.hfl.dev
   - hybridcontainerservice.azure.hfl.dev
   - hybridnetwork.azure.hfl.dev
+  - impact.azure.hfl.dev
   - importexport.azure.hfl.dev
   - informatica.azure.hfl.dev
   - insights.azure.hfl.dev
@@ -151,6 +153,7 @@ rules:
   - mission.azure.hfl.dev
   - mongodb.azure.hfl.dev
   - monitor.azure.hfl.dev
+  - mysqldiscovery.azure.hfl.dev
   - napster.azure.hfl.dev
   - netapp.azure.hfl.dev
   - network.azure.hfl.dev
@@ -160,6 +163,7 @@ rules:
   - nginx.azure.hfl.dev
   - notificationhubs.azure.hfl.dev
   - offazure.azure.hfl.dev
+  - offazurespringboot.azure.hfl.dev
   - operationalinsights.azure.hfl.dev
   - operationsmanagement.azure.hfl.dev
   - oracle.azure.hfl.dev
@@ -180,6 +184,7 @@ rules:
   - resources.azure.hfl.dev
   - scvmm.azure.hfl.dev
   - search.azure.hfl.dev
+  - secretsynccontroller.azure.hfl.dev
   - security.azure.hfl.dev
   - securityandcompliance.azure.hfl.dev
   - securityinsights.azure.hfl.dev
@@ -286,6 +291,7 @@ rules:
   - dbforpostgresql.azure.hfl.dev
   - delegatednetwork.azure.hfl.dev
   - dell.azure.hfl.dev
+  - dependencymap.azure.hfl.dev
   - desktopvirtualization.azure.hfl.dev
   - devcenter.azure.hfl.dev
   - devhub.azure.hfl.dev
@@ -326,6 +332,7 @@ rules:
   - hybridconnectivity.azure.hfl.dev
   - hybridcontainerservice.azure.hfl.dev
   - hybridnetwork.azure.hfl.dev
+  - impact.azure.hfl.dev
   - importexport.azure.hfl.dev
   - informatica.azure.hfl.dev
   - insights.azure.hfl.dev
@@ -357,6 +364,7 @@ rules:
   - mission.azure.hfl.dev
   - mongodb.azure.hfl.dev
   - monitor.azure.hfl.dev
+  - mysqldiscovery.azure.hfl.dev
   - napster.azure.hfl.dev
   - netapp.azure.hfl.dev
   - network.azure.hfl.dev
@@ -366,6 +374,7 @@ rules:
   - nginx.azure.hfl.dev
   - notificationhubs.azure.hfl.dev
   - offazure.azure.hfl.dev
+  - offazurespringboot.azure.hfl.dev
   - operationalinsights.azure.hfl.dev
   - operationsmanagement.azure.hfl.dev
   - oracle.azure.hfl.dev
@@ -386,6 +395,7 @@ rules:
   - resources.azure.hfl.dev
   - scvmm.azure.hfl.dev
   - search.azure.hfl.dev
+  - secretsynccontroller.azure.hfl.dev
   - security.azure.hfl.dev
   - securityandcompliance.azure.hfl.dev
   - securityinsights.azure.hfl.dev

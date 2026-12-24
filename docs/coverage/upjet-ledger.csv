@@ -608,6 +608,8 @@ delegatednetwork.azure.hfl.dev/Controller,Microsoft.DelegatedNetwork/controller,
 delegatednetwork.azure.hfl.dev/DelegatedSubnet,Microsoft.DelegatedNetwork/delegatedSubnets,conformance,,no Upjet resource,,,,,,,,
 delegatednetwork.azure.hfl.dev/Orchestrator,Microsoft.DelegatedNetwork/orchestrators,conformance,,no Upjet resource,,,,,,,,
 dell.azure.hfl.dev/Filesystem,Dell.Storage/filesystems,conformance,,no Upjet resource,,,,,,,,
+dependencymap.azure.hfl.dev/DependencyMap,Microsoft.DependencyMap/maps,conformance,,no Upjet resource,,,,,,,,
+dependencymap.azure.hfl.dev/DependencyMapsDiscoverySource,Microsoft.DependencyMap/maps/discoverySources,conformance,,no Upjet resource,,,,,,,,
 desktopvirtualization.azure.hfl.dev/AppAttachPackage,Microsoft.DesktopVirtualization/appAttachPackages,conformance,,no Upjet resource,,,,,,,,
 desktopvirtualization.azure.hfl.dev/ApplicationGroup,Microsoft.DesktopVirtualization/applicationGroups,conformance,azurerm_virtual_desktop_application_group,true,0,1,0,0,1,1,1,agrees
 desktopvirtualization.azure.hfl.dev/ApplicationGroupsApplication,Microsoft.DesktopVirtualization/applicationGroups/applications,conformance,,no Upjet resource,,,,,,,,
@@ -859,6 +861,8 @@ hybridnetwork.azure.hfl.dev/PublishersNetworkServiceDesignGroup,Microsoft.Hybrid
 hybridnetwork.azure.hfl.dev/PublishersNetworkServiceDesignVersion,Microsoft.HybridNetwork/publishers/networkServiceDesignGroups/networkServiceDesignVersions,conformance,,no Upjet resource,,,,,,,,
 hybridnetwork.azure.hfl.dev/Site,Microsoft.HybridNetwork/sites,conformance,,no Upjet resource,,,,,,,,
 hybridnetwork.azure.hfl.dev/SiteNetworkService,Microsoft.HybridNetwork/siteNetworkServices,conformance,,no Upjet resource,,,,,,,,
+impact.azure.hfl.dev/Connector,Microsoft.Impact/connectors,conformance,,no Upjet resource,,,,,,,,
+impact.azure.hfl.dev/WorkloadImpact,Microsoft.Impact/workloadImpacts,conformance,,no Upjet resource,,,,,,,,
 importexport.azure.hfl.dev/Job,Microsoft.ImportExport/jobs,conformance,,no Upjet resource,,,,,,,,
 informatica.azure.hfl.dev/Organization,Informatica.DataManagement/organizations,conformance,,no Upjet resource,,,,,,,,
 informatica.azure.hfl.dev/OrganizationsServerlessRuntime,Informatica.DataManagement/organizations/serverlessRuntimes,conformance,,no Upjet resource,,,,,,,,
@@ -1065,6 +1069,8 @@ mongodb.azure.hfl.dev/Organization,MongoDB.Atlas/organizations,conformance,,no U
 monitor.azure.hfl.dev/AccountsIssue,Microsoft.Monitor/accounts/issues,conformance,,no Upjet resource,,,,,,,,
 monitor.azure.hfl.dev/AccountsMetricsContainer,Microsoft.Monitor/accounts/metricsContainers,conformance,,no Upjet resource,,,,,,,,
 monitor.azure.hfl.dev/PipelineGroup,Microsoft.Monitor/pipelineGroups,kind test (TestMonitorPipelineGroup),,no Upjet resource,,,,,,,,
+mysqldiscovery.azure.hfl.dev/MySQLSite,Microsoft.MySQLDiscovery/MySQLSites,conformance,,no Upjet resource,,,,,,,,
+mysqldiscovery.azure.hfl.dev/MySQLSitesMySQLServer,Microsoft.MySQLDiscovery/MySQLSites/MySQLServers,conformance,,no Upjet resource,,,,,,,,
 napster.azure.hfl.dev/Organization,Napster.CompanionAPI/organizations,conformance,,no Upjet resource,,,,,,,,
 netapp.azure.hfl.dev/NetAppAccount,Microsoft.NetApp/netAppAccounts,conformance,azurerm_netapp_account,true,1,1,0,0,0,1,0,agrees
 netapp.azure.hfl.dev/NetAppAccountsBackupPolicy,Microsoft.NetApp/netAppAccounts/backupPolicies,conformance,azurerm_netapp_backup_policy,false,0,0,0,0,0,0,0,agrees
@@ -1227,6 +1233,9 @@ offazure.azure.hfl.dev/MasterSitesWebAppSitesDiscoverySiteDataSource,Microsoft.O
 offazure.azure.hfl.dev/ServerSite,Microsoft.OffAzure/serverSites,conformance,,no Upjet resource,,,,,,,,
 offazure.azure.hfl.dev/VmwareSite,Microsoft.OffAzure/vmwareSites,conformance,,no Upjet resource,,,,,,,,
 offazure.azure.hfl.dev/VmwareSitesVcenter,Microsoft.OffAzure/vmwareSites/vcenters,conformance,,no Upjet resource,,,,,,,,
+offazurespringboot.azure.hfl.dev/SpringBootSite,Microsoft.OffAzureSpringBoot/springbootsites,conformance,,no Upjet resource,,,,,,,,
+offazurespringboot.azure.hfl.dev/SpringBootSitesApp,Microsoft.OffAzureSpringBoot/springbootsites/springbootapps,conformance,,no Upjet resource,,,,,,,,
+offazurespringboot.azure.hfl.dev/SpringBootSitesServer,Microsoft.OffAzureSpringBoot/springbootsites/springbootservers,conformance,,no Upjet resource,,,,,,,,
 operationalinsights.azure.hfl.dev/Cluster,Microsoft.OperationalInsights/clusters,conformance,azurerm_log_analytics_cluster,false,0,0,0,0,0,0,0,agrees
 operationalinsights.azure.hfl.dev/QueryPack,Microsoft.OperationalInsights/queryPacks,conformance,azurerm_log_analytics_query_pack,true,0,1,0,0,0,1,0,agrees
 operationalinsights.azure.hfl.dev/QueryPacksQuery,Microsoft.OperationalInsights/queryPacks/queries,conformance,azurerm_log_analytics_query_pack_query,true,0,1,0,0,0,1,1,n/a (provider)
@@ -1349,6 +1358,8 @@ scvmm.azure.hfl.dev/VirtualNetwork,Microsoft.ScVmm/virtualNetworks,conformance,,
 scvmm.azure.hfl.dev/VmmServer,Microsoft.ScVmm/vmmServers,conformance,,no Upjet resource,,,,,,,,
 search.azure.hfl.dev/SearchServicesPrivateEndpointConnection,Microsoft.Search/searchServices/privateEndpointConnections,conformance,,no Upjet resource,,,,,,,,
 search.azure.hfl.dev/SearchServicesSharedPrivateLinkResource,Microsoft.Search/searchServices/sharedPrivateLinkResources,conformance,azurerm_search_shared_private_link_service,true,0,1,0,0,1,1,0,n/a (no provider path)
+secretsynccontroller.azure.hfl.dev/AzureKeyVaultSecretProviderClass,Microsoft.SecretSyncController/azureKeyVaultSecretProviderClasses,conformance,,no Upjet resource,,,,,,,,
+secretsynccontroller.azure.hfl.dev/SecretSync,Microsoft.SecretSyncController/secretSyncs,conformance,,no Upjet resource,,,,,,,,
 security.azure.hfl.dev/AdvancedThreatProtectionSetting,Microsoft.Security/advancedThreatProtectionSettings,conformance,,no Upjet resource,,,,,,,,
 security.azure.hfl.dev/AlertsSuppressionRule,Microsoft.Security/alertsSuppressionRules,conformance,,no Upjet resource,,,,,,,,
 security.azure.hfl.dev/ApiCollection,Microsoft.Security/apiCollections,conformance,,no Upjet resource,,,,,,,,
@@ -1664,7 +1675,12 @@ web.azure.hfl.dev/StaticSitesLinkedBackend,Microsoft.Web/staticSites/linkedBacke
 web.azure.hfl.dev/StaticSitesPrivateEndpointConnection,Microsoft.Web/staticSites/privateEndpointConnections,conformance,,no Upjet resource,,,,,,,,
 web.azure.hfl.dev/StaticSitesUserProvidedFunctionApp,Microsoft.Web/staticSites/userProvidedFunctionApps,conformance,,no Upjet resource,,,,,,,,
 weightsandbiases.azure.hfl.dev/Instance,Microsoft.WeightsAndBiases/instances,conformance,,no Upjet resource,,,,,,,,
+workloads.azure.hfl.dev/Connector,Microsoft.Workloads/connectors,conformance,,no Upjet resource,,,,,,,,
+workloads.azure.hfl.dev/ConnectorsAcssBackup,Microsoft.Workloads/connectors/acssBackups,conformance,,no Upjet resource,,,,,,,,
 workloads.azure.hfl.dev/Monitor,Microsoft.Workloads/monitors,conformance,,no Upjet resource,,,,,,,,
+workloads.azure.hfl.dev/MonitorsAlert,Microsoft.Workloads/monitors/alerts,conformance,,no Upjet resource,,,,,,,,
 workloads.azure.hfl.dev/MonitorsProviderInstance,Microsoft.Workloads/monitors/providerInstances,conformance,,no Upjet resource,,,,,,,,
 workloads.azure.hfl.dev/MonitorsSapLandscapeMonitor,Microsoft.Workloads/monitors/sapLandscapeMonitor,conformance,,no Upjet resource,,,,,,,,
+workloads.azure.hfl.dev/PhpWorkload,Microsoft.Workloads/phpWorkloads,conformance,,no Upjet resource,,,,,,,,
+workloads.azure.hfl.dev/SapDiscoverySite,Microsoft.Workloads/sapDiscoverySites,conformance,,no Upjet resource,,,,,,,,
 workloads.azure.hfl.dev/SapVirtualInstance,Microsoft.Workloads/sapVirtualInstances,conformance,,no Upjet resource,,,,,,,,
