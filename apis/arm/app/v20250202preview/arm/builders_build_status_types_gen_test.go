@@ -476,8 +476,6 @@ func HttpGet_STATUSGenerator() gopter.Gen {
 // AddIndependentPropertyGeneratorsForHttpGet_STATUS is a factory method for creating gopter generators
 func AddIndependentPropertyGeneratorsForHttpGet_STATUS(gens map[string]gopter.Gen) {
 	gens["FileName"] = gen.PtrOf(gen.AlphaString())
-	gens["Headers"] = gen.SliceOf(gen.AlphaString())
-	gens["Url"] = gen.PtrOf(gen.AlphaString())
 }
 
 func Test_PreBuildStep_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {

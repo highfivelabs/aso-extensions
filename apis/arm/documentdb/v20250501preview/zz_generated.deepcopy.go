@@ -242,11 +242,6 @@ func (in *ThroughputPool_Spec) DeepCopyInto(out *ThroughputPool_Spec) {
 		*out = new(genruntime.KnownResourceReference)
 		**out = **in
 	}
-	if in.ProvisioningState != nil {
-		in, out := &in.ProvisioningState, &out.ProvisioningState
-		*out = new(ThroughputpoolProvisioningState)
-		**out = **in
-	}
 	if in.Tags != nil {
 		in, out := &in.Tags, &out.Tags
 		*out = make(map[string]string, len(*in))
@@ -445,11 +440,6 @@ func (in *ThroughputPoolsThroughputPoolAccount_Spec) DeepCopyInto(out *Throughpu
 	if in.Owner != nil {
 		in, out := &in.Owner, &out.Owner
 		*out = new(genruntime.KnownResourceReference)
-		**out = **in
-	}
-	if in.ProvisioningState != nil {
-		in, out := &in.ProvisioningState, &out.ProvisioningState
-		*out = new(ThroughputpoolProvisioningState)
 		**out = **in
 	}
 }

@@ -447,7 +447,6 @@ func CloudConnection_SpecGenerator() *rapid.Generator[CloudConnection_Spec] {
 		result.Location = ptrString.Draw(t, "Location")
 		result.OperatorSpec = operatorSpec.Draw(t, "OperatorSpec")
 		result.RemoteResourceId = ptrString.Draw(t, "RemoteResourceId")
-		result.SharedKey = ptrString.Draw(t, "SharedKey")
 		result.Tags = tags.Draw(t, "Tags")
 		result.VirtualHub = ptrResourceReference.Draw(t, "VirtualHub")
 		return result
