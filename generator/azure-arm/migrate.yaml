@@ -304,6 +304,8 @@ groupModelConfiguration:
     GmsaAuthenticationProperties:
       DomainAdminPassword:
         $importSecretMode: required
+      GmsaUserPassword:
+        $importSecretMode: required
     WebApplicationConfiguration:
       Value:
         $importSecretMode: optional # may hold a password or a connection string
