@@ -2247,6 +2247,13 @@ func (httpGet *HttpGet) ConvertToARM(resolved genruntime.ConvertToARMResolvedDet
 	for _, item := range httpGet.Headers {
 		result.Headers = append(result.Headers, item)
 	}
+	for _, item := range httpGet.HeadersFromSecret {
+		itemSecret, err := resolved.ResolvedSecrets.Lookup(item)
+		if err != nil {
+			return nil, eris.Wrap(err, "looking up secret for property item")
+		}
+		result.Headers = append(result.Headers, itemSecret)
+	}
 
 	// Set property "Url":
 	if httpGet.Url != nil {

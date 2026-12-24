@@ -908,6 +908,13 @@ func (properties *SpringbootappsProperties) ConvertToARM(resolved genruntime.Con
 	for _, item := range properties.Environments {
 		result.Environments = append(result.Environments, item)
 	}
+	for _, item := range properties.EnvironmentsFromSecret {
+		itemSecret, err := resolved.ResolvedSecrets.Lookup(item)
+		if err != nil {
+			return nil, eris.Wrap(err, "looking up secret for property item")
+		}
+		result.Environments = append(result.Environments, itemSecret)
+	}
 
 	// Set property "Errors":
 	for _, item := range properties.Errors {
@@ -948,6 +955,13 @@ func (properties *SpringbootappsProperties) ConvertToARM(resolved genruntime.Con
 	// Set property "JvmOptions":
 	for _, item := range properties.JvmOptions {
 		result.JvmOptions = append(result.JvmOptions, item)
+	}
+	for _, item := range properties.JvmOptionsFromSecret {
+		itemSecret, err := resolved.ResolvedSecrets.Lookup(item)
+		if err != nil {
+			return nil, eris.Wrap(err, "looking up secret for property item")
+		}
+		result.JvmOptions = append(result.JvmOptions, itemSecret)
 	}
 
 	// Set property "Labels":
