@@ -27,6 +27,12 @@ typeFilters:
     because: every other version is left alone
 typeTransformers:
   - group: chaos
+    version: v20240322preview
+    name: PrivateAccessProperties
+    property: ProvisioningState
+    remove: true
+    because: set by Azure; should be marked readOnly
+  - group: chaos
     version: v20250101
     name: Target_Spec
     property: Properties
