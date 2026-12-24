@@ -54,6 +54,3 @@ groupModelConfiguration:
         - name: HostName
           type: string
           description: 'The location in the ARM ID (the host name of its policy); required, and fixed once set. <br> +kubebuilder:validation:MinLength=1 <br> +kubebuilder:validation:Pattern="^[^/?#%]+$"'
-    ApplicationProperties:
-      AppId:
-        $referenceType: simple # an app store's ID

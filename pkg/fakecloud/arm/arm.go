@@ -391,6 +391,9 @@ func (a *ARM) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	if a.serveUnlockDelete(rec, r, path) {
 		return
 	}
+	if a.serveListed(rec, r, path) {
+		return
+	}
 	if a.serveWebConfig(rec, r, path) {
 		return
 	}

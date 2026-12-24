@@ -8,7 +8,9 @@ package customizations
 
 import (
 	"context"
+	"net/http"
 
+	"github.com/Azure/azure-sdk-for-go/sdk/azcore"
 	"github.com/go-logr/logr"
 	"github.com/rotisserie/eris"
 
@@ -50,7 +52,8 @@ func (extension *ServersDatabasesDataMaskingPolicyRuleExtension) Delete(
 	}
 	apiVersion := rule.GetAPIVersion()
 	if _, err := armClient.GetFromListByID(ctx, id, apiVersion, &body); err != nil {
-		if outoftree.IsNotFoundError(err) {
+		var responseError *azcore.ResponseError
+		if eris.As(err, &responseError) && responseError.StatusCode == http.StatusNotFound {
 			return extensions.DeleteCompleted(), nil
 		}
 		return extensions.DeleteResult{}, eris.Wrapf(err, "reading the masking rule %s to delete it", id)

@@ -312,7 +312,6 @@ noKind:
 # open: resources that could be a kind and are not one yet, with what each waits on.
 open:
   Anyscale.Platform/agreements: "its PUT takes no field and signs the terms, so a kind needs a field that says so and a hook"
-  Microsoft.Advisor/configurations: "nothing reads one back, only a list; a kind needs a reader of its own"
   Microsoft.Billing/billingAccounts/billingProfiles/instructions: "only the API version 2020-05-01 has it, which the newer billing versions replaced without it"
   Microsoft.Blueprint/blueprintAssignments: "Microsoft retires Azure Blueprints on 2027-01-31; deployment stacks, which replace it, have a kind"
   Microsoft.Blueprint/blueprints: "Microsoft retires Azure Blueprints on 2027-01-31; deployment stacks, which replace it, have a kind"
@@ -321,14 +320,9 @@ open:
   Microsoft.Capacity/reservationOrders: "its name is an ID that a price calculation, an action, returns first; `ReservationOrderAlias` buys without one"
   Microsoft.Confluent/agreements: "its PUT signs the terms and nothing reads one back; the kind `Agreement` of `marketplaceordering` may do the same"
   Microsoft.Datadog/agreements: "its PUT signs the terms and nothing reads one back; the kind `Agreement` of `marketplaceordering` may do the same"
-  Microsoft.Intune/locations/androidPolicies/apps: "nothing reads one back, only a list; a kind needs a reader of its own"
-  Microsoft.Intune/locations/androidPolicies/groups: "nothing reads one back, only a list; a kind needs a reader of its own"
-  Microsoft.Intune/locations/iosPolicies/apps: "nothing reads one back, only a list; a kind needs a reader of its own"
-  Microsoft.Intune/locations/iosPolicies/groups: "nothing reads one back, only a list; a kind needs a reader of its own"
   Microsoft.OperationalInsights/workspaces/features/machineGroups: "only an API version of 2015 has it, for Service Map"
   Microsoft.PowerBI/privateLinkServicesForPowerBI: "the specification says its GET answers a list; a live read has to say whether that is so"
   Microsoft.PowerBI/privateLinkServicesForPowerBI/privateEndpointConnections: "the specification says its GET answers a list; a live read has to say whether that is so"
-  Microsoft.Sql/servers/databases/dataMaskingPolicies/rules: "nothing reads one back, only a list; a kind needs a reader of its own"
   Microsoft.Web/csrs: "only the API version 2015-08-01 has it"
   Microsoft.Web/serverfarms/virtualNetworkConnections/gateways: "the specification says its GET answers a list; a live read has to say whether that is so"
   Microsoft.Web/serverfarms/virtualNetworkConnections/routes: "the specification says its GET answers a list; a live read has to say whether that is so"
