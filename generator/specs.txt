@@ -73,3 +73,5 @@ specification/devcenter
 specification/loadtestservice
 specification/sqlvirtualmachine
 specification/storagesync
+specification/chaos
+specification/healthcareapis

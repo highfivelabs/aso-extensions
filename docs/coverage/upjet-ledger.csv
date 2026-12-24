@@ -121,6 +121,9 @@ batch.azure.hfl.dev/BatchAccountsPool,Microsoft.Batch/batchAccounts/pools,confor
 cache.azure.hfl.dev/RedisEnterprisePrivateEndpointConnection,Microsoft.Cache/redisEnterprise/privateEndpointConnections,conformance,,no Upjet resource,,,,,,,,
 cache.azure.hfl.dev/RedisPrivateEndpointConnection,Microsoft.Cache/redis/privateEndpointConnections,conformance,,no Upjet resource,,,,,,,,
 cdn.azure.hfl.dev/CdnWebApplicationFirewallPolicy,Microsoft.Cdn/cdnWebApplicationFirewallPolicies,conformance,,no Upjet resource,,,,,,,,
+chaos.azure.hfl.dev/Experiment,Microsoft.Chaos/experiments,conformance,,no Upjet resource,,,,,,,,
+chaos.azure.hfl.dev/Target,Microsoft.Chaos/targets,conformance,,no Upjet resource,,,,,,,,
+chaos.azure.hfl.dev/TargetsCapability,Microsoft.Chaos/targets/capabilities,conformance,,no Upjet resource,,,,,,,,
 cognitiveservices.azure.hfl.dev/AccountsCapabilityHost,Microsoft.CognitiveServices/accounts/capabilityHosts,conformance,,no Upjet resource,,,,,,,,
 cognitiveservices.azure.hfl.dev/AccountsCommitmentPlan,Microsoft.CognitiveServices/accounts/commitmentPlans,conformance,,no Upjet resource,,,,,,,,
 cognitiveservices.azure.hfl.dev/AccountsConnection,Microsoft.CognitiveServices/accounts/connections,conformance,azurerm_cognitive_account_connection_account_key;azurerm_cognitive_account_connection_account_managed_identity;azurerm_cognitive_account_connection_api_key;azurerm_cognitive_account_connection_custom_keys;azurerm_cognitive_account_connection_entra_id,true,0,8,0,0,2,5,0,n/a (no provider path)
@@ -180,7 +183,9 @@ containerservice.azure.hfl.dev/ManagedClustersManagedNamespace,Microsoft.Contain
 containerservice.azure.hfl.dev/ManagedClustersPrivateEndpointConnection,Microsoft.ContainerService/managedClusters/privateEndpointConnections,conformance,,no Upjet resource,,,,,,,,
 containerservice.azure.hfl.dev/Snapshot,Microsoft.ContainerService/snapshots,conformance,,no Upjet resource,,,,,,,,
 costmanagement.azure.hfl.dev/Budget,Microsoft.CostManagement/budgets,conformance,,no Upjet resource,,,,,,,,
+costmanagement.azure.hfl.dev/CostAllocationRule,Microsoft.CostManagement/costAllocationRules,conformance,,no Upjet resource,,,,,,,,
 costmanagement.azure.hfl.dev/Export,Microsoft.CostManagement/exports,conformance,,no Upjet resource,,,,,,,,
+costmanagement.azure.hfl.dev/MarkupRule,Microsoft.CostManagement/markupRules,conformance,,no Upjet resource,,,,,,,,
 costmanagement.azure.hfl.dev/ScheduledAction,Microsoft.CostManagement/scheduledActions,conformance,,no Upjet resource,,,,,,,,
 costmanagement.azure.hfl.dev/Setting,Microsoft.CostManagement/settings,conformance,,no Upjet resource,,,,,,,,
 costmanagement.azure.hfl.dev/View,Microsoft.CostManagement/views,conformance,,no Upjet resource,,,,,,,,
@@ -368,6 +373,12 @@ eventhub.azure.hfl.dev/NamespacesSchemaGroup,Microsoft.EventHub/namespaces/schem
 hardwaresecuritymodules.azure.hfl.dev/CloudHsmCluster,Microsoft.HardwareSecurityModules/cloudHsmClusters,conformance,,no Upjet resource,,,,,,,,
 hardwaresecuritymodules.azure.hfl.dev/CloudHsmClustersPrivateEndpointConnection,Microsoft.HardwareSecurityModules/cloudHsmClusters/privateEndpointConnections,conformance,,no Upjet resource,,,,,,,,
 hardwaresecuritymodules.azure.hfl.dev/DedicatedHsm,Microsoft.HardwareSecurityModules/dedicatedHSMs,conformance,azurerm_dedicated_hardware_security_module,false,0,0,0,0,0,0,0,agrees
+healthcareapis.azure.hfl.dev/Workspace,Microsoft.HealthcareApis/workspaces,conformance,azurerm_healthcare_workspace,true,0,1,0,0,0,1,0,agrees
+healthcareapis.azure.hfl.dev/WorkspacesDicomservice,Microsoft.HealthcareApis/workspaces/dicomservices,conformance,azurerm_healthcare_dicom_service,true,0,1,0,0,0,1,1,n/a (no provider path)
+healthcareapis.azure.hfl.dev/WorkspacesFhirservice,Microsoft.HealthcareApis/workspaces/fhirservices,conformance,azurerm_healthcare_fhir_service,true,0,2,0,0,0,1,1,n/a (no provider path)
+healthcareapis.azure.hfl.dev/WorkspacesIotconnector,Microsoft.HealthcareApis/workspaces/iotconnectors,conformance,azurerm_healthcare_medtech_service,true,0,1,0,0,3,1,1,n/a (no provider path)
+healthcareapis.azure.hfl.dev/WorkspacesIotconnectorsFhirdestination,Microsoft.HealthcareApis/workspaces/iotconnectors/fhirdestinations,conformance,azurerm_healthcare_medtech_service_fhir_destination,true,1,1,0,0,0,1,0,n/a (no provider path)
+healthcareapis.azure.hfl.dev/WorkspacesPrivateEndpointConnection,Microsoft.HealthcareApis/workspaces/privateEndpointConnections,conformance,,no Upjet resource,,,,,,,,
 insights.azure.hfl.dev/ComponentsAnalyticsItem,Microsoft.Insights/components/analyticsItems,kind test,azurerm_application_insights_analytics_item,true,0,0,0,0,1,1,0,n/a (provider)
 insights.azure.hfl.dev/ComponentsAnalyticsItem,Microsoft.Insights/components/myanalyticsItems,kind test,azurerm_application_insights_analytics_item,true,0,0,0,0,1,1,0,n/a (provider)
 insights.azure.hfl.dev/ComponentsLinkedStorageAccount,Microsoft.Insights/components/linkedStorageAccounts,conformance,,no Upjet resource,,,,,,,,

@@ -1,0 +1,67 @@
+# Azure Health Data Services (Microsoft.HealthcareApis workspaces,
+# 2024-03-31, the newest stable version): workspaces, their DICOM, FHIR and
+# MedTech (iotconnectors) services, a MedTech service's FHIR destinations,
+# and a workspace's private endpoint connections. Azure Service Operator has
+# none of it (docs/plan.md f105, docs/coverage/foundation.md row t21f).
+# Owned by a resource group and our Workspace and WorkspacesIotconnector.
+#
+# Not here: services and their private endpoint connections, the older Azure
+# API for FHIR, which Azure is retiring in favour of these.
+typeFilters:
+  - action: include
+    group: healthcareapis
+    version: v20240331
+    because: the newest stable version of Microsoft.HealthcareApis
+  - action: prune
+    group: healthcareapis
+    because: every other version is left alone
+typeTransformers:
+  - group: healthcareapis
+    version: v20240331
+    name: Workspace_Spec;Workspaces_Dicomservice_Spec;Workspaces_Fhirservice_Spec;Workspaces_Iotconnector_Spec;Workspaces_Iotconnectors_Fhirdestination_Spec;Workspaces_PrivateEndpointConnection_Spec
+    property: SystemData
+    remove: true
+    because: set by Azure; should be marked readOnly
+  - group: healthcareapis
+    version: v20240331
+    name: Workspace_Spec;Workspaces_Dicomservice_Spec;Workspaces_Fhirservice_Spec;Workspaces_Iotconnector_Spec;Workspaces_Iotconnectors_Fhirdestination_Spec
+    property: Etag
+    remove: true
+    because: >-
+      it changes with every write, so one in a spec would fail the next PUT;
+      the status has it
+  - group: healthcareapis
+    version: v20240331
+    name: Workspace_Properties_Spec;DicomServiceProperties;FhirServiceProperties;IotConnectorProperties;IotFhirDestinationProperties
+    property: ProvisioningState
+    remove: true
+    because: set by Azure; should be marked readOnly
+  # A connection's provisioningState stays in its spec: it comes from the
+  # common types, shared with other groups, and is removable only there
+  # (kubernetesconfiguration.yaml). Azure ignores it on a PUT.
+groupModelConfiguration:
+  2024-03-31:
+    Workspace:
+      $exportAs: Workspace
+      $supportedFrom: v0.1.0
+    Workspaces_Dicomservice:
+      $exportAs: WorkspacesDicomservice
+      $supportedFrom: v0.1.0
+    Workspaces_Fhirservice:
+      $exportAs: WorkspacesFhirservice
+      $supportedFrom: v0.1.0
+    Workspaces_Iotconnector:
+      $exportAs: WorkspacesIotconnector
+      $supportedFrom: v0.1.0
+    Workspaces_Iotconnectors_Fhirdestination:
+      $exportAs: WorkspacesIotconnectorsFhirdestination
+      $supportedFrom: v0.1.0
+    Workspaces_PrivateEndpointConnection:
+      $exportAs: WorkspacesPrivateEndpointConnection
+      $supportedFrom: v0.1.0
+    IotFhirDestinationProperties:
+      FhirServiceResourceId:
+        $referenceType: arm # the FHIR service device data is written to: our WorkspacesFhirservice
+    StorageConfiguration:
+      StorageResourceId:
+        $referenceType: arm # the storage account the DICOM service keeps its data in

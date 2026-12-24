@@ -53,6 +53,9 @@ import (
 	cdn_customizations "github.com/highfivelabs/aso-extensions/apis/arm/cdn/customizations"
 	cdn_v20261001 "github.com/highfivelabs/aso-extensions/apis/arm/cdn/v20261001"
 	cdn_v20261001s "github.com/highfivelabs/aso-extensions/apis/arm/cdn/v20261001/storage"
+	chaos_customizations "github.com/highfivelabs/aso-extensions/apis/arm/chaos/customizations"
+	chaos_v20250101 "github.com/highfivelabs/aso-extensions/apis/arm/chaos/v20250101"
+	chaos_v20250101s "github.com/highfivelabs/aso-extensions/apis/arm/chaos/v20250101/storage"
 	cognitiveservices_customizations "github.com/highfivelabs/aso-extensions/apis/arm/cognitiveservices/customizations"
 	cognitiveservices_v20250601 "github.com/highfivelabs/aso-extensions/apis/arm/cognitiveservices/v20250601"
 	cognitiveservices_v20250601s "github.com/highfivelabs/aso-extensions/apis/arm/cognitiveservices/v20250601/storage"
@@ -142,6 +145,9 @@ import (
 	hardwaresecuritymodules_customizations "github.com/highfivelabs/aso-extensions/apis/arm/hardwaresecuritymodules/customizations"
 	hardwaresecuritymodules_v20250331 "github.com/highfivelabs/aso-extensions/apis/arm/hardwaresecuritymodules/v20250331"
 	hardwaresecuritymodules_v20250331s "github.com/highfivelabs/aso-extensions/apis/arm/hardwaresecuritymodules/v20250331/storage"
+	healthcareapis_customizations "github.com/highfivelabs/aso-extensions/apis/arm/healthcareapis/customizations"
+	healthcareapis_v20240331 "github.com/highfivelabs/aso-extensions/apis/arm/healthcareapis/v20240331"
+	healthcareapis_v20240331s "github.com/highfivelabs/aso-extensions/apis/arm/healthcareapis/v20240331/storage"
 	insights_customizations "github.com/highfivelabs/aso-extensions/apis/arm/insights/customizations"
 	insights_v20160301 "github.com/highfivelabs/aso-extensions/apis/arm/insights/v20160301"
 	insights_v20160301s "github.com/highfivelabs/aso-extensions/apis/arm/insights/v20160301/storage"
@@ -1142,6 +1148,9 @@ func getKnownStorageTypes() []*registration.StorageType {
 	result = append(result, &registration.StorageType{Obj: new(cache_v20241101.RedisPrivateEndpointConnection)})
 	result = append(result, &registration.StorageType{Obj: new(cache_v20250401.RedisEnterprisePrivateEndpointConnection)})
 	result = append(result, &registration.StorageType{Obj: new(cdn_v20261001.CdnWebApplicationFirewallPolicy)})
+	result = append(result, &registration.StorageType{Obj: new(chaos_v20250101.Experiment)})
+	result = append(result, &registration.StorageType{Obj: new(chaos_v20250101.Target)})
+	result = append(result, &registration.StorageType{Obj: new(chaos_v20250101.TargetsCapability)})
 	result = append(result, &registration.StorageType{Obj: new(cognitiveservices_v20250601.AccountsCapabilityHost)})
 	result = append(result, &registration.StorageType{Obj: new(cognitiveservices_v20250601.AccountsCommitmentPlan)})
 	result = append(result, &registration.StorageType{
@@ -1530,6 +1539,7 @@ func getKnownStorageTypes() []*registration.StorageType {
 	result = append(result, &registration.StorageType{Obj: new(containerservice_v20260501.Snapshot)})
 	result = append(result, &registration.StorageType{Obj: new(containerservice_v20260601.FleetsManagedNamespace)})
 	result = append(result, &registration.StorageType{Obj: new(costmanagement_v20260601.Budget)})
+	result = append(result, &registration.StorageType{Obj: new(costmanagement_v20260601.CostAllocationRule)})
 	result = append(result, &registration.StorageType{
 		Obj: new(costmanagement_v20260601.Export),
 		Indexes: []registration.Index{
@@ -1549,6 +1559,7 @@ func getKnownStorageTypes() []*registration.StorageType {
 			},
 		},
 	})
+	result = append(result, &registration.StorageType{Obj: new(costmanagement_v20260601.MarkupRule)})
 	result = append(result, &registration.StorageType{Obj: new(costmanagement_v20260601.ScheduledAction)})
 	result = append(result, &registration.StorageType{Obj: new(costmanagement_v20260601.Setting)})
 	result = append(result, &registration.StorageType{Obj: new(costmanagement_v20260601.View)})
@@ -2900,6 +2911,12 @@ func getKnownStorageTypes() []*registration.StorageType {
 	result = append(result, &registration.StorageType{Obj: new(hardwaresecuritymodules_v20250331.CloudHsmCluster)})
 	result = append(result, &registration.StorageType{Obj: new(hardwaresecuritymodules_v20250331.CloudHsmClustersPrivateEndpointConnection)})
 	result = append(result, &registration.StorageType{Obj: new(hardwaresecuritymodules_v20250331.DedicatedHsm)})
+	result = append(result, &registration.StorageType{Obj: new(healthcareapis_v20240331.Workspace)})
+	result = append(result, &registration.StorageType{Obj: new(healthcareapis_v20240331.WorkspacesDicomservice)})
+	result = append(result, &registration.StorageType{Obj: new(healthcareapis_v20240331.WorkspacesFhirservice)})
+	result = append(result, &registration.StorageType{Obj: new(healthcareapis_v20240331.WorkspacesIotconnector)})
+	result = append(result, &registration.StorageType{Obj: new(healthcareapis_v20240331.WorkspacesIotconnectorsFhirdestination)})
+	result = append(result, &registration.StorageType{Obj: new(healthcareapis_v20240331.WorkspacesPrivateEndpointConnection)})
 	result = append(result, &registration.StorageType{Obj: new(insights_v20160301.LogProfile)})
 	result = append(result, &registration.StorageType{Obj: new(insights_v20180501p.ComponentsProactiveDetectionConfig)})
 	result = append(result, &registration.StorageType{Obj: new(insights_v20180601p.GuestDiagnosticSetting)})
@@ -5305,6 +5322,16 @@ func getKnownTypes() []*registration.KnownType {
 	result = append(result, &registration.KnownType{Obj: new(cdn_v20261001s.CdnWebApplicationFirewallPolicy)})
 	result = append(
 		result,
+		&registration.KnownType{Obj: new(chaos_v20250101.Experiment)},
+		&registration.KnownType{Obj: new(chaos_v20250101.Target)},
+		&registration.KnownType{Obj: new(chaos_v20250101.TargetsCapability)})
+	result = append(
+		result,
+		&registration.KnownType{Obj: new(chaos_v20250101s.Experiment)},
+		&registration.KnownType{Obj: new(chaos_v20250101s.Target)},
+		&registration.KnownType{Obj: new(chaos_v20250101s.TargetsCapability)})
+	result = append(
+		result,
 		&registration.KnownType{Obj: new(cognitiveservices_v20250601.AccountsCapabilityHost)},
 		&registration.KnownType{Obj: new(cognitiveservices_v20250601.AccountsCommitmentPlan)},
 		&registration.KnownType{Obj: new(cognitiveservices_v20250601.AccountsConnection)},
@@ -5454,14 +5481,18 @@ func getKnownTypes() []*registration.KnownType {
 	result = append(
 		result,
 		&registration.KnownType{Obj: new(costmanagement_v20260601.Budget)},
+		&registration.KnownType{Obj: new(costmanagement_v20260601.CostAllocationRule)},
 		&registration.KnownType{Obj: new(costmanagement_v20260601.Export)},
+		&registration.KnownType{Obj: new(costmanagement_v20260601.MarkupRule)},
 		&registration.KnownType{Obj: new(costmanagement_v20260601.ScheduledAction)},
 		&registration.KnownType{Obj: new(costmanagement_v20260601.Setting)},
 		&registration.KnownType{Obj: new(costmanagement_v20260601.View)})
 	result = append(
 		result,
 		&registration.KnownType{Obj: new(costmanagement_v20260601s.Budget)},
+		&registration.KnownType{Obj: new(costmanagement_v20260601s.CostAllocationRule)},
 		&registration.KnownType{Obj: new(costmanagement_v20260601s.Export)},
+		&registration.KnownType{Obj: new(costmanagement_v20260601s.MarkupRule)},
 		&registration.KnownType{Obj: new(costmanagement_v20260601s.ScheduledAction)},
 		&registration.KnownType{Obj: new(costmanagement_v20260601s.Setting)},
 		&registration.KnownType{Obj: new(costmanagement_v20260601s.View)})
@@ -5879,6 +5910,22 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(hardwaresecuritymodules_v20250331s.CloudHsmCluster)},
 		&registration.KnownType{Obj: new(hardwaresecuritymodules_v20250331s.CloudHsmClustersPrivateEndpointConnection)},
 		&registration.KnownType{Obj: new(hardwaresecuritymodules_v20250331s.DedicatedHsm)})
+	result = append(
+		result,
+		&registration.KnownType{Obj: new(healthcareapis_v20240331.Workspace)},
+		&registration.KnownType{Obj: new(healthcareapis_v20240331.WorkspacesDicomservice)},
+		&registration.KnownType{Obj: new(healthcareapis_v20240331.WorkspacesFhirservice)},
+		&registration.KnownType{Obj: new(healthcareapis_v20240331.WorkspacesIotconnector)},
+		&registration.KnownType{Obj: new(healthcareapis_v20240331.WorkspacesIotconnectorsFhirdestination)},
+		&registration.KnownType{Obj: new(healthcareapis_v20240331.WorkspacesPrivateEndpointConnection)})
+	result = append(
+		result,
+		&registration.KnownType{Obj: new(healthcareapis_v20240331s.Workspace)},
+		&registration.KnownType{Obj: new(healthcareapis_v20240331s.WorkspacesDicomservice)},
+		&registration.KnownType{Obj: new(healthcareapis_v20240331s.WorkspacesFhirservice)},
+		&registration.KnownType{Obj: new(healthcareapis_v20240331s.WorkspacesIotconnector)},
+		&registration.KnownType{Obj: new(healthcareapis_v20240331s.WorkspacesIotconnectorsFhirdestination)},
+		&registration.KnownType{Obj: new(healthcareapis_v20240331s.WorkspacesPrivateEndpointConnection)})
 	result = append(result, &registration.KnownType{Obj: new(insights_v20160301.LogProfile)})
 	result = append(result, &registration.KnownType{Obj: new(insights_v20160301s.LogProfile)})
 	result = append(result, &registration.KnownType{Obj: new(insights_v20180501p.ComponentsProactiveDetectionConfig)})
@@ -6926,6 +6973,8 @@ func createScheme() *runtime.Scheme {
 	_ = cache_v20250401s.AddToScheme(scheme)
 	_ = cdn_v20261001.AddToScheme(scheme)
 	_ = cdn_v20261001s.AddToScheme(scheme)
+	_ = chaos_v20250101.AddToScheme(scheme)
+	_ = chaos_v20250101s.AddToScheme(scheme)
 	_ = cognitiveservices_v20250601.AddToScheme(scheme)
 	_ = cognitiveservices_v20250601s.AddToScheme(scheme)
 	_ = cognitiveservices_v20260901.AddToScheme(scheme)
@@ -6994,6 +7043,8 @@ func createScheme() *runtime.Scheme {
 	_ = eventhub_v20260101s.AddToScheme(scheme)
 	_ = hardwaresecuritymodules_v20250331.AddToScheme(scheme)
 	_ = hardwaresecuritymodules_v20250331s.AddToScheme(scheme)
+	_ = healthcareapis_v20240331.AddToScheme(scheme)
+	_ = healthcareapis_v20240331s.AddToScheme(scheme)
 	_ = insights_v20160301.AddToScheme(scheme)
 	_ = insights_v20160301s.AddToScheme(scheme)
 	_ = insights_v20180501p.AddToScheme(scheme)
@@ -7272,6 +7323,9 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &cache_customizations.RedisEnterprisePrivateEndpointConnectionExtension{})
 	result = append(result, &cache_customizations.RedisPrivateEndpointConnectionExtension{})
 	result = append(result, &cdn_customizations.CdnWebApplicationFirewallPolicyExtension{})
+	result = append(result, &chaos_customizations.ExperimentExtension{})
+	result = append(result, &chaos_customizations.TargetExtension{})
+	result = append(result, &chaos_customizations.TargetsCapabilityExtension{})
 	result = append(result, &cognitiveservices_customizations.AccountsCapabilityHostExtension{})
 	result = append(result, &cognitiveservices_customizations.AccountsCommitmentPlanExtension{})
 	result = append(result, &cognitiveservices_customizations.AccountsConnectionExtension{})
@@ -7331,7 +7385,9 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &containerservice_customizations.ManagedClustersPrivateEndpointConnectionExtension{})
 	result = append(result, &containerservice_customizations.SnapshotExtension{})
 	result = append(result, &costmanagement_customizations.BudgetExtension{})
+	result = append(result, &costmanagement_customizations.CostAllocationRuleExtension{})
 	result = append(result, &costmanagement_customizations.ExportExtension{})
+	result = append(result, &costmanagement_customizations.MarkupRuleExtension{})
 	result = append(result, &costmanagement_customizations.ScheduledActionExtension{})
 	result = append(result, &costmanagement_customizations.SettingExtension{})
 	result = append(result, &costmanagement_customizations.ViewExtension{})
@@ -7519,6 +7575,12 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &hardwaresecuritymodules_customizations.CloudHsmClusterExtension{})
 	result = append(result, &hardwaresecuritymodules_customizations.CloudHsmClustersPrivateEndpointConnectionExtension{})
 	result = append(result, &hardwaresecuritymodules_customizations.DedicatedHsmExtension{})
+	result = append(result, &healthcareapis_customizations.WorkspaceExtension{})
+	result = append(result, &healthcareapis_customizations.WorkspacesDicomserviceExtension{})
+	result = append(result, &healthcareapis_customizations.WorkspacesFhirserviceExtension{})
+	result = append(result, &healthcareapis_customizations.WorkspacesIotconnectorExtension{})
+	result = append(result, &healthcareapis_customizations.WorkspacesIotconnectorsFhirdestinationExtension{})
+	result = append(result, &healthcareapis_customizations.WorkspacesPrivateEndpointConnectionExtension{})
 	result = append(result, &insights_customizations.ComponentsLinkedStorageAccountExtension{})
 	result = append(result, &insights_customizations.ComponentsProactiveDetectionConfigExtension{})
 	result = append(result, &insights_customizations.GuestDiagnosticSettingExtension{})

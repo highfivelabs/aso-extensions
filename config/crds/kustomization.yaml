@@ -124,6 +124,9 @@ resources:
 - cache.azure.hfl.dev_redisenterpriseprivateendpointconnections.yaml
 - cache.azure.hfl.dev_redisprivateendpointconnections.yaml
 - cdn.azure.hfl.dev_cdnwebapplicationfirewallpolicies.yaml
+- chaos.azure.hfl.dev_experiments.yaml
+- chaos.azure.hfl.dev_targets.yaml
+- chaos.azure.hfl.dev_targetscapabilities.yaml
 - cognitiveservices.azure.hfl.dev_accountscapabilityhosts.yaml
 - cognitiveservices.azure.hfl.dev_accountscommitmentplans.yaml
 - cognitiveservices.azure.hfl.dev_accountsconnections.yaml
@@ -183,7 +186,9 @@ resources:
 - containerservice.azure.hfl.dev_managedclustersprivateendpointconnections.yaml
 - containerservice.azure.hfl.dev_snapshots.yaml
 - costmanagement.azure.hfl.dev_budgets.yaml
+- costmanagement.azure.hfl.dev_costallocationrules.yaml
 - costmanagement.azure.hfl.dev_exports.yaml
+- costmanagement.azure.hfl.dev_markuprules.yaml
 - costmanagement.azure.hfl.dev_scheduledactions.yaml
 - costmanagement.azure.hfl.dev_settings.yaml
 - costmanagement.azure.hfl.dev_views.yaml
@@ -373,6 +378,12 @@ resources:
 - hardwaresecuritymodules.azure.hfl.dev_cloudhsmclusters.yaml
 - hardwaresecuritymodules.azure.hfl.dev_cloudhsmclustersprivateendpointconnections.yaml
 - hardwaresecuritymodules.azure.hfl.dev_dedicatedhsms.yaml
+- healthcareapis.azure.hfl.dev_workspaces.yaml
+- healthcareapis.azure.hfl.dev_workspacesdicomservices.yaml
+- healthcareapis.azure.hfl.dev_workspacesfhirservices.yaml
+- healthcareapis.azure.hfl.dev_workspacesiotconnectors.yaml
+- healthcareapis.azure.hfl.dev_workspacesiotconnectorsfhirdestinations.yaml
+- healthcareapis.azure.hfl.dev_workspacesprivateendpointconnections.yaml
 - insights.azure.hfl.dev_componentsanalyticsitems.yaml
 - insights.azure.hfl.dev_componentslinkedstorageaccounts.yaml
 - insights.azure.hfl.dev_componentsproactivedetectionconfigs.yaml

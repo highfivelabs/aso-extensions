@@ -1,0 +1,42 @@
+# Azure Chaos Studio (Microsoft.Chaos, 2025-01-01, the newest stable
+# version): experiments, and the targets and capabilities that let one act
+# on a resource. Azure Service Operator has none of it (docs/plan.md f105,
+# docs/coverage/foundation.md row t21h). An experiment is owned by a
+# resource group; a target is an extension resource of the resource it is
+# for (a virtual machine, a cluster), its owner; a capability is owned by
+# our Target. Making an experiment does not run it: running is an action.
+#
+# Not here: privateAccesses (a preview version only).
+typeFilters:
+  - action: include
+    group: chaos
+    version: v20250101
+    because: the newest stable version of Microsoft.Chaos
+  - action: prune
+    group: chaos
+    because: every other version is left alone
+typeTransformers:
+  - group: chaos
+    version: v20250101
+    name: Target_Spec
+    property: Properties
+    target:
+      optional: true
+    because: a service-direct target has none, and an empty map is dropped when the object is written; target_extensions.go sends it
+groupModelConfiguration:
+  2025-01-01:
+    Experiment:
+      $exportAs: Experiment
+      $supportedFrom: v0.1.0
+    Target:
+      $exportAs: Target
+      $supportedFrom: v0.1.0
+    Targets_Capability:
+      $exportAs: TargetsCapability
+      $supportedFrom: v0.1.0
+    ChaosTargetListSelector:
+      Id:
+        $referenceType: simple # the selector's name in the experiment, which its actions give
+    ChaosTargetQuerySelector:
+      Id:
+        $referenceType: simple # the selector's name in the experiment, which its actions give

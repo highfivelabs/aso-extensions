@@ -575,10 +575,10 @@ Microsoft.Cdn,Microsoft.Cdn/profiles/secrets,6,cdn.azure.com/Secret,6,,0,0,false
 Microsoft.Cdn,Microsoft.Cdn/profiles/securityPolicies,6,cdn.azure.com/SecurityPolicy,4,,0,2,false,spec_api=2026-10-01; official_api=2023-05-01; official-api-differs-from-spec,6,4,0,2
 Microsoft.CertificateRegistration,Microsoft.CertificateRegistration/certificateOrders,11,,0,,0,11,false,spec_api=2024-11-01,11,0,0,11
 Microsoft.CertificateRegistration,Microsoft.CertificateRegistration/certificateOrders/certificates,5,,0,,0,5,false,spec_api=2024-11-01,5,0,0,5
-Microsoft.Chaos,Microsoft.Chaos/experiments,20,,0,,0,20,false,spec_api=2025-01-01,20,0,0,20
+Microsoft.Chaos,Microsoft.Chaos/experiments,20,,0,chaos.azure.hfl.dev/Experiment,20,0,false,spec_api=2025-01-01; ours_api=2025-01-01,20,0,20,0
 Microsoft.Chaos,Microsoft.Chaos/privateAccesses,3,,0,,0,3,false,spec_api=2024-03-22-preview; spec-preview-only,3,0,0,3
-Microsoft.Chaos,Microsoft.Chaos/targets,2,,0,,0,2,false,spec_api=2025-01-01,2,0,0,2
-Microsoft.Chaos,Microsoft.Chaos/targets/capabilities,1,,0,,0,1,false,spec_api=2025-01-01,1,0,0,1
+Microsoft.Chaos,Microsoft.Chaos/targets,2,,0,chaos.azure.hfl.dev/Target,2,0,false,spec_api=2025-01-01; ours_api=2025-01-01,2,0,2,0
+Microsoft.Chaos,Microsoft.Chaos/targets/capabilities,1,,0,chaos.azure.hfl.dev/TargetsCapability,0,1,false,spec_api=2025-01-01; ours_api=2025-01-01,1,0,0,1
 Microsoft.CloudHealth,Microsoft.CloudHealth/healthmodels,5,,0,,0,5,false,spec_api=2026-11-01,5,0,0,5
 Microsoft.CloudHealth,Microsoft.CloudHealth/healthmodels/authenticationsettings,3,,0,,0,3,false,spec_api=2026-11-01,3,0,0,3
 Microsoft.CloudHealth,Microsoft.CloudHealth/healthmodels/discoveryrules,8,,0,,0,8,false,spec_api=2026-11-01,8,0,0,8
@@ -740,9 +740,9 @@ Microsoft.ContainerStorage,Microsoft.ContainerStorage/pools/snapshots,1,,0,,0,1,
 Microsoft.ContainerStorage,Microsoft.ContainerStorage/pools/volumes,2,,0,,0,2,false,spec_api=2023-07-01-preview; spec-preview-only,2,0,0,2
 Microsoft.Contoso,Microsoft.Contoso/employees,5,,0,,0,5,false,spec_api=2021-11-01,5,0,0,5
 Microsoft.CostManagement,Microsoft.CostManagement/budgets,27,,0,costmanagement.azure.hfl.dev/Budget,27,0,false,spec_api=2026-06-01; ours_api=2026-06-01,27,0,27,0
-Microsoft.CostManagement,Microsoft.CostManagement/costAllocationRules,10,,0,,0,10,false,spec_api=2026-06-01,10,0,0,10
+Microsoft.CostManagement,Microsoft.CostManagement/costAllocationRules,10,,0,costmanagement.azure.hfl.dev/CostAllocationRule,10,0,false,spec_api=2026-06-01; ours_api=2026-06-01,10,0,10,0
 Microsoft.CostManagement,Microsoft.CostManagement/exports,28,,0,costmanagement.azure.hfl.dev/Export,27,1,false,spec_api=2026-06-01; ours_api=2026-06-01,28,0,27,1
-Microsoft.CostManagement,Microsoft.CostManagement/markupRules,6,,0,,0,6,false,spec_api=2026-06-01,6,0,0,6
+Microsoft.CostManagement,Microsoft.CostManagement/markupRules,6,,0,costmanagement.azure.hfl.dev/MarkupRule,6,0,false,spec_api=2026-06-01; ours_api=2026-06-01,6,0,6,0
 Microsoft.CostManagement,Microsoft.CostManagement/scheduledActions,20,,0,costmanagement.azure.hfl.dev/ScheduledAction,20,0,false,spec_api=2026-06-01; ours_api=2026-06-01,20,0,20,0
 Microsoft.CostManagement,Microsoft.CostManagement/settings,2,,0,costmanagement.azure.hfl.dev/Setting,2,0,false,spec_api=2026-06-01; ours_api=2026-06-01,2,0,2,0
 Microsoft.CostManagement,Microsoft.CostManagement/views,34,,0,costmanagement.azure.hfl.dev/View,34,0,false,spec_api=2026-06-01; ours_api=2026-06-01,34,0,34,0
@@ -1164,13 +1164,13 @@ Microsoft.HDInsight,Microsoft.HDInsight/clusters/extensions,5,,0,,0,5,false,spec
 Microsoft.HDInsight,Microsoft.HDInsight/clusters/privateEndpointConnections,3,,0,,0,3,false,spec_api=2021-06-01,3,0,0,3
 Microsoft.HealthBot,Microsoft.HealthBot/healthBots,9,,0,,0,9,false,spec_api=2025-11-01,9,0,0,9
 Microsoft.HealthcareApis,Microsoft.HealthcareApis/services,30,,0,,0,30,false,spec_api=2024-03-31; embedded-child=Microsoft.HealthcareApis/services/privateEndpointConnections:4,26,0,0,26
-Microsoft.HealthcareApis,Microsoft.HealthcareApis/services/privateEndpointConnections,4,,0,,0,4,false,spec_api=2024-03-31,4,0,0,4
-Microsoft.HealthcareApis,Microsoft.HealthcareApis/workspaces,4,,0,,0,4,false,spec_api=2024-03-31,4,0,0,4
-Microsoft.HealthcareApis,Microsoft.HealthcareApis/workspaces/dicomservices,15,,0,,0,15,false,spec_api=2024-03-31,15,0,0,15
-Microsoft.HealthcareApis,Microsoft.HealthcareApis/workspaces/fhirservices,30,,0,,0,30,false,spec_api=2024-03-31,30,0,0,30
-Microsoft.HealthcareApis,Microsoft.HealthcareApis/workspaces/iotconnectors,9,,0,,0,9,false,spec_api=2024-03-31,9,0,0,9
-Microsoft.HealthcareApis,Microsoft.HealthcareApis/workspaces/iotconnectors/fhirdestinations,5,,0,,0,5,false,spec_api=2024-03-31,5,0,0,5
-Microsoft.HealthcareApis,Microsoft.HealthcareApis/workspaces/privateEndpointConnections,4,,0,,0,4,false,spec_api=2024-03-31,0,0,0,0
+Microsoft.HealthcareApis,Microsoft.HealthcareApis/services/privateEndpointConnections,4,,0,,0,4,false,spec_api=2024-03-31,4,0,3,1
+Microsoft.HealthcareApis,Microsoft.HealthcareApis/workspaces,4,,0,healthcareapis.azure.hfl.dev/Workspace,3,1,false,spec_api=2024-03-31; ours_api=2024-03-31,4,0,3,1
+Microsoft.HealthcareApis,Microsoft.HealthcareApis/workspaces/dicomservices,15,,0,healthcareapis.azure.hfl.dev/WorkspacesDicomservice,13,2,false,spec_api=2024-03-31; ours_api=2024-03-31,15,0,13,2
+Microsoft.HealthcareApis,Microsoft.HealthcareApis/workspaces/fhirservices,30,,0,healthcareapis.azure.hfl.dev/WorkspacesFhirservice,29,1,false,spec_api=2024-03-31; ours_api=2024-03-31,30,0,29,1
+Microsoft.HealthcareApis,Microsoft.HealthcareApis/workspaces/iotconnectors,9,,0,healthcareapis.azure.hfl.dev/WorkspacesIotconnector,8,1,false,spec_api=2024-03-31; ours_api=2024-03-31,9,0,8,1
+Microsoft.HealthcareApis,Microsoft.HealthcareApis/workspaces/iotconnectors/fhirdestinations,5,,0,healthcareapis.azure.hfl.dev/WorkspacesIotconnectorsFhirdestination,4,1,false,spec_api=2024-03-31; ours_api=2024-03-31,5,0,4,1
+Microsoft.HealthcareApis,Microsoft.HealthcareApis/workspaces/privateEndpointConnections,4,,0,healthcareapis.azure.hfl.dev/WorkspacesPrivateEndpointConnection,3,1,false,spec_api=2024-03-31; ours_api=2024-03-31,0,0,0,0
 Microsoft.HealthDataAIServices,Microsoft.HealthDataAIServices/deidServices,5,,0,,0,5,false,spec_api=2024-09-20,5,0,0,5
 Microsoft.HealthDataAIServices,Microsoft.HealthDataAIServices/deidServices/privateEndpointConnections,4,,0,,0,4,false,spec_api=2024-09-20,4,0,0,4
 Microsoft.Help,Microsoft.Help/diagnostics,3,,0,,0,3,false,spec_api=2023-06-01,3,0,0,3

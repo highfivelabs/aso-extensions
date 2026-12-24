@@ -190,6 +190,77 @@ Budget_Spec: Object (3 properties)
         ├── EndDate: *string
         └── StartDate: *string
 
+CostAllocationRule_STATUS: Object (5 properties)
+├── Id: *string
+├── Name: *string
+├── Properties: *Object (5 properties)
+│   ├── CreatedDate: *string
+│   ├── Description: *string
+│   ├── Details: *Object (2 properties)
+│   │   ├── SourceResources: Object (3 properties)[]
+│   │   │   ├── Name: *string
+│   │   │   ├── ResourceType: *Enum (2 values)
+│   │   │   │   ├── "Dimension"
+│   │   │   │   └── "Tag"
+│   │   │   └── Values: string[]
+│   │   └── TargetResources: Object (4 properties)[]
+│   │       ├── Name: *string
+│   │       ├── PolicyType: *Enum (1 value)
+│   │       │   └── "FixedProportion"
+│   │       ├── ResourceType: *Enum (2 values)
+│   │       │   ├── "Dimension"
+│   │       │   └── "Tag"
+│   │       └── Values: Object (2 properties)[]
+│   │           ├── Name: *string
+│   │           └── Percentage: *float64
+│   ├── Status: *Enum (3 values)
+│   │   ├── "Active"
+│   │   ├── "NotActive"
+│   │   └── "Processing"
+│   └── UpdatedDate: *string
+├── SystemData: *Object (6 properties)
+│   ├── CreatedAt: *string
+│   ├── CreatedBy: *string
+│   ├── CreatedByType: *Enum (4 values)
+│   │   ├── "Application"
+│   │   ├── "Key"
+│   │   ├── "ManagedIdentity"
+│   │   └── "User"
+│   ├── LastModifiedAt: *string
+│   ├── LastModifiedBy: *string
+│   └── LastModifiedByType: *Enum (4 values)
+│       ├── "Application"
+│       ├── "Key"
+│       ├── "ManagedIdentity"
+│       └── "User"
+└── Type: *string
+
+CostAllocationRule_Spec: Object (2 properties)
+├── Name: string
+└── Properties: *Object (3 properties)
+    ├── Description: *string
+    ├── Details: *Object (2 properties)
+    │   ├── SourceResources: Object (3 properties)[]
+    │   │   ├── Name: *string
+    │   │   ├── ResourceType: *Enum (2 values)
+    │   │   │   ├── "Dimension"
+    │   │   │   └── "Tag"
+    │   │   └── Values: string[]
+    │   └── TargetResources: Object (4 properties)[]
+    │       ├── Name: *string
+    │       ├── PolicyType: *Enum (1 value)
+    │       │   └── "FixedProportion"
+    │       ├── ResourceType: *Enum (2 values)
+    │       │   ├── "Dimension"
+    │       │   └── "Tag"
+    │       └── Values: Object (2 properties)[]
+    │           ├── Name: *string
+    │           └── Percentage: *float64
+    └── Status: *Enum (3 values)
+        ├── "Active"
+        ├── "NotActive"
+        └── "Processing"
+
 Export_STATUS: Object (8 properties)
 ├── ETag: *string
 ├── Id: *string
@@ -395,6 +466,45 @@ Export_Spec: Object (5 properties)
         └── Status: *Enum (2 values)
             ├── "Active"
             └── "Inactive"
+
+MarkupRule_STATUS: Object (5 properties)
+├── Id: *string
+├── Name: *string
+├── Properties: *Object (5 properties)
+│   ├── CustomerDetails: *Object (2 properties)
+│   │   ├── BillingAccountId: *string
+│   │   └── BillingProfileId: *string
+│   ├── Description: *string
+│   ├── EndDate: *string
+│   ├── Percentage: *float64
+│   └── StartDate: *string
+├── SystemData: *Object (6 properties)
+│   ├── CreatedAt: *string
+│   ├── CreatedBy: *string
+│   ├── CreatedByType: *Enum (4 values)
+│   │   ├── "Application"
+│   │   ├── "Key"
+│   │   ├── "ManagedIdentity"
+│   │   └── "User"
+│   ├── LastModifiedAt: *string
+│   ├── LastModifiedBy: *string
+│   └── LastModifiedByType: *Enum (4 values)
+│       ├── "Application"
+│       ├── "Key"
+│       ├── "ManagedIdentity"
+│       └── "User"
+└── Type: *string
+
+MarkupRule_Spec: Object (2 properties)
+├── Name: string
+└── Properties: *Object (5 properties)
+    ├── CustomerDetails: *Object (2 properties)
+    │   ├── BillingAccountId: *string
+    │   └── BillingProfileId: *string
+    ├── Description: *string
+    ├── EndDate: *string
+    ├── Percentage: *float64
+    └── StartDate: *string
 
 ScheduledAction_STATUS: Object (7 properties)
 ├── ETag: *string

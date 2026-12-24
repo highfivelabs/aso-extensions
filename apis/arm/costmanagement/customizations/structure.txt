@@ -3,7 +3,11 @@ github.com/highfivelabs/aso-extensions/apis/arm/costmanagement/customizations
 -----------------------------------------------------------------------------
 BudgetExtension: Object (0 properties)
 
+CostAllocationRuleExtension: Object (0 properties)
+
 ExportExtension: Object (0 properties)
+
+MarkupRuleExtension: Object (0 properties)
 
 ScheduledActionExtension: Object (0 properties)
 

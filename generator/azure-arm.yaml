@@ -61,6 +61,8 @@ imports:
   devcenter: azure-arm/devcenter.yaml
   sqlvirtualmachine: azure-arm/sqlvirtualmachine.yaml
   storagesync: azure-arm/storagesync.yaml
+  chaos: azure-arm/chaos.yaml
+  healthcareapis: azure-arm/healthcareapis.yaml
   loadtestservice: azure-arm/loadtestservice.yaml
   notificationhubs: azure-arm/notificationhubs.yaml
   datafactory: azure-arm/datafactory.yaml
