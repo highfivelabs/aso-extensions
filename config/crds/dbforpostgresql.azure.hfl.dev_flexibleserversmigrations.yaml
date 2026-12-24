@@ -867,174 +867,168 @@ spec:
             == oldSelf.spec.azureName)'
         - fieldPath: .spec.cancel
           message: 'spec.cancel cannot be changed, added or removed after create:
-            Azure takes no change to this resource; delete the object and create it
-            again'
+            this kind is sent to Azure once, and deleting the object deletes what
+            it made'
           reason: FieldValueForbidden
           rule: '!has(oldSelf.spec) || (has(self.spec) && has(self.spec.cancel) ==
             has(oldSelf.spec.cancel) && (!has(self.spec.cancel) || self.spec.cancel
             == oldSelf.spec.cancel))'
         - fieldPath: .spec.dbsToCancelMigrationOn
           message: 'spec.dbsToCancelMigrationOn cannot be changed, added or removed
-            after create: Azure takes no change to this resource; delete the object
-            and create it again'
+            after create: this kind is sent to Azure once, and deleting the object
+            deletes what it made'
           reason: FieldValueForbidden
           rule: '!has(oldSelf.spec) || (has(self.spec) && has(self.spec.dbsToCancelMigrationOn)
             == has(oldSelf.spec.dbsToCancelMigrationOn) && (!has(self.spec.dbsToCancelMigrationOn)
             || self.spec.dbsToCancelMigrationOn == oldSelf.spec.dbsToCancelMigrationOn))'
         - fieldPath: .spec.dbsToMigrate
           message: 'spec.dbsToMigrate cannot be changed, added or removed after create:
-            Azure takes no change to this resource; delete the object and create it
-            again'
+            this kind is sent to Azure once, and deleting the object deletes what
+            it made'
           reason: FieldValueForbidden
           rule: '!has(oldSelf.spec) || (has(self.spec) && has(self.spec.dbsToMigrate)
             == has(oldSelf.spec.dbsToMigrate) && (!has(self.spec.dbsToMigrate) ||
             self.spec.dbsToMigrate == oldSelf.spec.dbsToMigrate))'
         - fieldPath: .spec.dbsToTriggerCutoverOn
           message: 'spec.dbsToTriggerCutoverOn cannot be changed, added or removed
-            after create: Azure takes no change to this resource; delete the object
-            and create it again'
+            after create: this kind is sent to Azure once, and deleting the object
+            deletes what it made'
           reason: FieldValueForbidden
           rule: '!has(oldSelf.spec) || (has(self.spec) && has(self.spec.dbsToTriggerCutoverOn)
             == has(oldSelf.spec.dbsToTriggerCutoverOn) && (!has(self.spec.dbsToTriggerCutoverOn)
             || self.spec.dbsToTriggerCutoverOn == oldSelf.spec.dbsToTriggerCutoverOn))'
         - fieldPath: .spec.location
           message: 'spec.location cannot be changed, added or removed after create:
-            Azure takes no change to this resource; delete the object and create it
-            again'
+            this kind is sent to Azure once, and deleting the object deletes what
+            it made'
           reason: FieldValueForbidden
           rule: '!has(oldSelf.spec) || (has(self.spec) && has(self.spec.location)
             == has(oldSelf.spec.location) && (!has(self.spec.location) || self.spec.location
             == oldSelf.spec.location))'
         - fieldPath: .spec.migrateRoles
           message: 'spec.migrateRoles cannot be changed, added or removed after create:
-            Azure takes no change to this resource; delete the object and create it
-            again'
+            this kind is sent to Azure once, and deleting the object deletes what
+            it made'
           reason: FieldValueForbidden
           rule: '!has(oldSelf.spec) || (has(self.spec) && has(self.spec.migrateRoles)
             == has(oldSelf.spec.migrateRoles) && (!has(self.spec.migrateRoles) ||
             self.spec.migrateRoles == oldSelf.spec.migrateRoles))'
         - fieldPath: .spec.migrationInstanceResourceReference
           message: 'spec.migrationInstanceResourceReference cannot be changed, added
-            or removed after create: Azure takes no change to this resource; delete
-            the object and create it again'
+            or removed after create: this kind is sent to Azure once, and deleting
+            the object deletes what it made'
           reason: FieldValueForbidden
           rule: '!has(oldSelf.spec) || (has(self.spec) && has(self.spec.migrationInstanceResourceReference)
             == has(oldSelf.spec.migrationInstanceResourceReference) && (!has(self.spec.migrationInstanceResourceReference)
             || self.spec.migrationInstanceResourceReference == oldSelf.spec.migrationInstanceResourceReference))'
         - fieldPath: .spec.migrationMode
           message: 'spec.migrationMode cannot be changed, added or removed after create:
-            Azure takes no change to this resource; delete the object and create it
-            again'
+            this kind is sent to Azure once, and deleting the object deletes what
+            it made'
           reason: FieldValueForbidden
           rule: '!has(oldSelf.spec) || (has(self.spec) && has(self.spec.migrationMode)
             == has(oldSelf.spec.migrationMode) && (!has(self.spec.migrationMode) ||
             self.spec.migrationMode == oldSelf.spec.migrationMode))'
         - fieldPath: .spec.migrationOption
           message: 'spec.migrationOption cannot be changed, added or removed after
-            create: Azure takes no change to this resource; delete the object and
-            create it again'
+            create: this kind is sent to Azure once, and deleting the object deletes
+            what it made'
           reason: FieldValueForbidden
           rule: '!has(oldSelf.spec) || (has(self.spec) && has(self.spec.migrationOption)
             == has(oldSelf.spec.migrationOption) && (!has(self.spec.migrationOption)
             || self.spec.migrationOption == oldSelf.spec.migrationOption))'
         - fieldPath: .spec.migrationWindowEndTimeInUtc
           message: 'spec.migrationWindowEndTimeInUtc cannot be changed, added or removed
-            after create: Azure takes no change to this resource; delete the object
-            and create it again'
+            after create: this kind is sent to Azure once, and deleting the object
+            deletes what it made'
           reason: FieldValueForbidden
           rule: '!has(oldSelf.spec) || (has(self.spec) && has(self.spec.migrationWindowEndTimeInUtc)
             == has(oldSelf.spec.migrationWindowEndTimeInUtc) && (!has(self.spec.migrationWindowEndTimeInUtc)
             || self.spec.migrationWindowEndTimeInUtc == oldSelf.spec.migrationWindowEndTimeInUtc))'
         - fieldPath: .spec.migrationWindowStartTimeInUtc
           message: 'spec.migrationWindowStartTimeInUtc cannot be changed, added or
-            removed after create: Azure takes no change to this resource; delete the
-            object and create it again'
+            removed after create: this kind is sent to Azure once, and deleting the
+            object deletes what it made'
           reason: FieldValueForbidden
           rule: '!has(oldSelf.spec) || (has(self.spec) && has(self.spec.migrationWindowStartTimeInUtc)
             == has(oldSelf.spec.migrationWindowStartTimeInUtc) && (!has(self.spec.migrationWindowStartTimeInUtc)
             || self.spec.migrationWindowStartTimeInUtc == oldSelf.spec.migrationWindowStartTimeInUtc))'
         - fieldPath: .spec.overwriteDbsInTarget
           message: 'spec.overwriteDbsInTarget cannot be changed, added or removed
-            after create: Azure takes no change to this resource; delete the object
-            and create it again'
+            after create: this kind is sent to Azure once, and deleting the object
+            deletes what it made'
           reason: FieldValueForbidden
           rule: '!has(oldSelf.spec) || (has(self.spec) && has(self.spec.overwriteDbsInTarget)
             == has(oldSelf.spec.overwriteDbsInTarget) && (!has(self.spec.overwriteDbsInTarget)
             || self.spec.overwriteDbsInTarget == oldSelf.spec.overwriteDbsInTarget))'
         - fieldPath: .spec.secretParameters
           message: 'spec.secretParameters cannot be changed, added or removed after
-            create: Azure takes no change to this resource; delete the object and
-            create it again'
+            create: this kind is sent to Azure once, and deleting the object deletes
+            what it made'
           reason: FieldValueForbidden
           rule: '!has(oldSelf.spec) || (has(self.spec) && has(self.spec.secretParameters)
             == has(oldSelf.spec.secretParameters) && (!has(self.spec.secretParameters)
             || self.spec.secretParameters == oldSelf.spec.secretParameters))'
         - fieldPath: .spec.setupLogicalReplicationOnSourceDbIfNeeded
           message: 'spec.setupLogicalReplicationOnSourceDbIfNeeded cannot be changed,
-            added or removed after create: Azure takes no change to this resource;
-            delete the object and create it again'
+            added or removed after create: this kind is sent to Azure once, and deleting
+            the object deletes what it made'
           reason: FieldValueForbidden
           rule: '!has(oldSelf.spec) || (has(self.spec) && has(self.spec.setupLogicalReplicationOnSourceDbIfNeeded)
             == has(oldSelf.spec.setupLogicalReplicationOnSourceDbIfNeeded) && (!has(self.spec.setupLogicalReplicationOnSourceDbIfNeeded)
             || self.spec.setupLogicalReplicationOnSourceDbIfNeeded == oldSelf.spec.setupLogicalReplicationOnSourceDbIfNeeded))'
         - fieldPath: .spec.sourceDbServerFullyQualifiedDomainName
           message: 'spec.sourceDbServerFullyQualifiedDomainName cannot be changed,
-            added or removed after create: Azure takes no change to this resource;
-            delete the object and create it again'
+            added or removed after create: this kind is sent to Azure once, and deleting
+            the object deletes what it made'
           reason: FieldValueForbidden
           rule: '!has(oldSelf.spec) || (has(self.spec) && has(self.spec.sourceDbServerFullyQualifiedDomainName)
             == has(oldSelf.spec.sourceDbServerFullyQualifiedDomainName) && (!has(self.spec.sourceDbServerFullyQualifiedDomainName)
             || self.spec.sourceDbServerFullyQualifiedDomainName == oldSelf.spec.sourceDbServerFullyQualifiedDomainName))'
         - fieldPath: .spec.sourceDbServerResourceId
           message: 'spec.sourceDbServerResourceId cannot be changed, added or removed
-            after create: Azure takes no change to this resource; delete the object
-            and create it again'
+            after create: this kind is sent to Azure once, and deleting the object
+            deletes what it made'
           reason: FieldValueForbidden
           rule: '!has(oldSelf.spec) || (has(self.spec) && has(self.spec.sourceDbServerResourceId)
             == has(oldSelf.spec.sourceDbServerResourceId) && (!has(self.spec.sourceDbServerResourceId)
             || self.spec.sourceDbServerResourceId == oldSelf.spec.sourceDbServerResourceId))'
         - fieldPath: .spec.sourceType
           message: 'spec.sourceType cannot be changed, added or removed after create:
-            Azure takes no change to this resource; delete the object and create it
-            again'
+            this kind is sent to Azure once, and deleting the object deletes what
+            it made'
           reason: FieldValueForbidden
           rule: '!has(oldSelf.spec) || (has(self.spec) && has(self.spec.sourceType)
             == has(oldSelf.spec.sourceType) && (!has(self.spec.sourceType) || self.spec.sourceType
             == oldSelf.spec.sourceType))'
         - fieldPath: .spec.sslMode
           message: 'spec.sslMode cannot be changed, added or removed after create:
-            Azure takes no change to this resource; delete the object and create it
-            again'
+            this kind is sent to Azure once, and deleting the object deletes what
+            it made'
           reason: FieldValueForbidden
           rule: '!has(oldSelf.spec) || (has(self.spec) && has(self.spec.sslMode) ==
             has(oldSelf.spec.sslMode) && (!has(self.spec.sslMode) || self.spec.sslMode
             == oldSelf.spec.sslMode))'
         - fieldPath: .spec.startDataMigration
           message: 'spec.startDataMigration cannot be changed, added or removed after
-            create: Azure takes no change to this resource; delete the object and
-            create it again'
+            create: this kind is sent to Azure once, and deleting the object deletes
+            what it made'
           reason: FieldValueForbidden
           rule: '!has(oldSelf.spec) || (has(self.spec) && has(self.spec.startDataMigration)
             == has(oldSelf.spec.startDataMigration) && (!has(self.spec.startDataMigration)
             || self.spec.startDataMigration == oldSelf.spec.startDataMigration))'
-        - fieldPath: .spec.tags
-          message: 'spec.tags cannot be changed, added or removed after create: Azure
-            takes no change to this resource; delete the object and create it again'
-          reason: FieldValueForbidden
-          rule: '!has(oldSelf.spec) || (has(self.spec) && has(self.spec.tags) == has(oldSelf.spec.tags)
-            && (!has(self.spec.tags) || self.spec.tags == oldSelf.spec.tags))'
         - fieldPath: .spec.targetDbServerFullyQualifiedDomainName
           message: 'spec.targetDbServerFullyQualifiedDomainName cannot be changed,
-            added or removed after create: Azure takes no change to this resource;
-            delete the object and create it again'
+            added or removed after create: this kind is sent to Azure once, and deleting
+            the object deletes what it made'
           reason: FieldValueForbidden
           rule: '!has(oldSelf.spec) || (has(self.spec) && has(self.spec.targetDbServerFullyQualifiedDomainName)
             == has(oldSelf.spec.targetDbServerFullyQualifiedDomainName) && (!has(self.spec.targetDbServerFullyQualifiedDomainName)
             || self.spec.targetDbServerFullyQualifiedDomainName == oldSelf.spec.targetDbServerFullyQualifiedDomainName))'
         - fieldPath: .spec.triggerCutover
           message: 'spec.triggerCutover cannot be changed, added or removed after
-            create: Azure takes no change to this resource; delete the object and
-            create it again'
+            create: this kind is sent to Azure once, and deleting the object deletes
+            what it made'
           reason: FieldValueForbidden
           rule: '!has(oldSelf.spec) || (has(self.spec) && has(self.spec.triggerCutover)
             == has(oldSelf.spec.triggerCutover) && (!has(self.spec.triggerCutover)

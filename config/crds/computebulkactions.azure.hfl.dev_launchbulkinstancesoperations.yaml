@@ -4791,35 +4791,29 @@ spec:
             && self.spec.operatorSpec.location == oldSelf.spec.operatorSpec.location)'
         - fieldPath: .spec.identity
           message: 'spec.identity cannot be changed, added or removed after create:
-            Azure takes no change to this resource; delete the object and create it
-            again'
+            this kind is sent to Azure once, and deleting the object deletes what
+            it made'
           reason: FieldValueForbidden
           rule: '!has(oldSelf.spec) || (has(self.spec) && has(self.spec.identity)
             == has(oldSelf.spec.identity) && (!has(self.spec.identity) || self.spec.identity
             == oldSelf.spec.identity))'
         - fieldPath: .spec.plan
-          message: 'spec.plan cannot be changed, added or removed after create: Azure
-            takes no change to this resource; delete the object and create it again'
+          message: 'spec.plan cannot be changed, added or removed after create: this
+            kind is sent to Azure once, and deleting the object deletes what it made'
           reason: FieldValueForbidden
           rule: '!has(oldSelf.spec) || (has(self.spec) && has(self.spec.plan) == has(oldSelf.spec.plan)
             && (!has(self.spec.plan) || self.spec.plan == oldSelf.spec.plan))'
         - fieldPath: .spec.properties
           message: 'spec.properties cannot be changed, added or removed after create:
-            Azure takes no change to this resource; delete the object and create it
-            again'
+            this kind is sent to Azure once, and deleting the object deletes what
+            it made'
           reason: FieldValueForbidden
           rule: '!has(oldSelf.spec) || (has(self.spec) && has(self.spec.properties)
             == has(oldSelf.spec.properties) && (!has(self.spec.properties) || self.spec.properties
             == oldSelf.spec.properties))'
-        - fieldPath: .spec.tags
-          message: 'spec.tags cannot be changed, added or removed after create: Azure
-            takes no change to this resource; delete the object and create it again'
-          reason: FieldValueForbidden
-          rule: '!has(oldSelf.spec) || (has(self.spec) && has(self.spec.tags) == has(oldSelf.spec.tags)
-            && (!has(self.spec.tags) || self.spec.tags == oldSelf.spec.tags))'
         - fieldPath: .spec.zones
-          message: 'spec.zones cannot be changed, added or removed after create: Azure
-            takes no change to this resource; delete the object and create it again'
+          message: 'spec.zones cannot be changed, added or removed after create: this
+            kind is sent to Azure once, and deleting the object deletes what it made'
           reason: FieldValueForbidden
           rule: '!has(oldSelf.spec) || (has(self.spec) && has(self.spec.zones) ==
             has(oldSelf.spec.zones) && (!has(self.spec.zones) || self.spec.zones ==

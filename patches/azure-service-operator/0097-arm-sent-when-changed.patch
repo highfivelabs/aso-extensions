@@ -1,0 +1,178 @@
+diff --git a/v2/internal/reconcilers/arm/azure_generic_arm_reconciler_instance.go b/v2/internal/reconcilers/arm/azure_generic_arm_reconciler_instance.go
+index 4dcd701..f2da642 100644
+--- a/v2/internal/reconcilers/arm/azure_generic_arm_reconciler_instance.go
++++ b/v2/internal/reconcilers/arm/azure_generic_arm_reconciler_instance.go
+@@ -477,6 +477,13 @@ func (r *azureDeploymentReconcilerInstance) BeginCreateOrUpdateResource(
+ 		if hashErr != nil {
+ 			return ctrl.Result{}, hashErr
+ 		}
++		// A kind whose PUT starts work is sent once for each change of its object.
++		if r.isSentAlready(hash) {
++			done, result, sentErr := r.followSent(ctx, armResource, reconcilePolicies)
++			if done || sentErr != nil {
++				return result, sentErr
++			}
++		}
+ 		applied, hasApplied := r.Obj.GetAnnotations()[AppliedHashAnnotation]
+ 		if !hasApplied || applied == hash {
+ 			found, diff, diffErr := r.liveDiff(ctx, armResource)
+@@ -485,7 +492,7 @@ func (r *azureDeploymentReconcilerInstance) BeginCreateOrUpdateResource(
+ 			}
+ 			if found && len(diff) == 0 {
+ 				r.Log.V(Status).Info("Azure holds the spec already; not sending it", "id", armResource.GetID())
+-				genruntime.AddAnnotation(r.Obj, AppliedHashAnnotation, hash)
++				r.recordSent(hash)
+ 				return ctrl.Result{}, r.handleCreateOrUpdateSuccess(ctx, ManageResource, reconcilePolicies)
+ 			}
+ 			if found {
+@@ -493,7 +500,7 @@ func (r *azureDeploymentReconcilerInstance) BeginCreateOrUpdateResource(
+ 			}
+ 		}
+ 		// Recorded as it is sent; a failure marks it NotApplied (handleCreateOrUpdateFailed).
+-		genruntime.AddAnnotation(r.Obj, AppliedHashAnnotation, hash)
++		r.recordSent(hash)
+ 	}
+ 
+ 	// Use conditions.SetConditionReasonAware here to override any Warning conditions set earlier in the reconciliation process.
+@@ -1053,7 +1060,14 @@ func (r *azureDeploymentReconcilerInstance) MonitorResourceCreation(
+ 	poller := r.ARMConnection.Client().ResumeCreatePoller(pollerID)
+ 	err := poller.Resume(ctx, r.ARMConnection.Client(), pollerResumeToken)
+ 	if err != nil {
+-		return r.resultBasedOnGenerationCount(), r.handleCreateOrUpdateFailed(err)
++		// Modified by High Five Labs: Azure had accepted it, so a kind whose PUT
++		// starts work keeps it as sent: the next reconcile looks what came of it.
++		sent := r.Obj.GetAnnotations()[AppliedHashAnnotation]
++		err = r.handleCreateOrUpdateFailed(err)
++		if isSentWhenChanged(r.Extension) && sent != "" {
++			genruntime.AddAnnotation(r.Obj, AppliedHashAnnotation, sent)
++		}
++		return r.resultBasedOnGenerationCount(), err
+ 	}
+ 
+ 	if poller.Poller.Done() {
+diff --git a/v2/internal/reconcilers/arm/sent_when_changed.go b/v2/internal/reconcilers/arm/sent_when_changed.go
+new file mode 100644
+index 0000000..7f5fbfd
+--- /dev/null
++++ b/v2/internal/reconcilers/arm/sent_when_changed.go
+@@ -0,0 +1,97 @@
++/*
++Copyright (c) Microsoft Corporation.
++Licensed under the MIT license.
++*/
++
++// Modified by High Five Labs: this file is new.
++
++package arm
++
++import (
++	"context"
++	"strconv"
++	"strings"
++
++	"github.com/rotisserie/eris"
++	ctrl "sigs.k8s.io/controller-runtime"
++
++	. "github.com/Azure/azure-service-operator/v2/internal/logging"
++
++	"github.com/Azure/azure-service-operator/v2/pkg/common/annotations"
++	"github.com/Azure/azure-service-operator/v2/pkg/genruntime"
++	"github.com/Azure/azure-service-operator/v2/pkg/genruntime/conditions"
++	"github.com/Azure/azure-service-operator/v2/pkg/genruntime/extensions"
++)
++
++// AppliedGenerationAnnotation is on an object of a kind that is sent only when
++// its object changed: the metadata.generation whose body was sent last. With
++// the same generation, another body comes from a Secret or a ConfigMap.
++const AppliedGenerationAnnotation = "krm.hfl.dev/applied-generation"
++
++// isSentWhenChanged is whether a kind's extension says that its PUT starts
++// work, and is sent only when the object changed.
++func isSentWhenChanged(extension any) bool {
++	kind, ok := extension.(extensions.SentWhenChanged)
++	return ok && kind.SentWhenChanged()
++}
++
++// recordSent notes that Azure was sent the body with this hash, or has it.
++func (r *azureDeploymentReconcilerInstance) recordSent(hash string) {
++	genruntime.AddAnnotation(r.Obj, AppliedHashAnnotation, hash)
++	if isSentWhenChanged(r.Extension) {
++		r.recordGeneration()
++	}
++}
++
++func (r *azureDeploymentReconcilerInstance) recordGeneration() {
++	genruntime.AddAnnotation(r.Obj, AppliedGenerationAnnotation, strconv.FormatInt(r.Obj.GetGeneration(), 10))
++}
++
++// isSentAlready is whether the object, of a kind that is sent only when its
++// object changed, is as it was when Azure accepted its last PUT: the body is
++// the same, or the object is. A PUT that Azure refused started nothing and is
++// not one.
++func (r *azureDeploymentReconcilerInstance) isSentAlready(hash string) bool {
++	if !isSentWhenChanged(r.Extension) {
++		return false
++	}
++	applied, ok := r.Obj.GetAnnotations()[AppliedHashAnnotation]
++	if !ok || applied == NotApplied {
++		return false
++	}
++	generation := strconv.FormatInt(r.Obj.GetGeneration(), 10)
++	return applied == hash || r.Obj.GetAnnotations()[AppliedGenerationAnnotation] == generation
++}
++
++// followSent ends the reconcile of an object that was sent already with what
++// Azure says came of it. It is not done when Azure has no such resource, which
++// is then made again.
++func (r *azureDeploymentReconcilerInstance) followSent(
++	ctx context.Context,
++	armResource genruntime.ARMResource,
++	reconcilePolicies annotations.ResolvedReconcilePolicies,
++) (bool, ctrl.Result, error) {
++	found, state, _, err := r.provisioningState(ctx, armResource)
++	switch {
++	case err != nil:
++		return true, ctrl.Result{}, r.MakeReadyConditionImpactingErrorFromError(err)
++	case !found:
++		return false, ctrl.Result{}, nil
++	case endedWithoutSuccess(state):
++		r.recordGeneration()
++		return true, ctrl.Result{}, conditions.NewReadyConditionImpactingError(
++			eris.Errorf("the provisioningState of %q is %s. Sending it starts the work again, so it is sent again when the object changes",
++				armResource.GetID(), state),
++			conditions.ConditionSeverityError, conditions.ReasonFailed)
++	case state == "", strings.EqualFold(state, "Succeeded"):
++		r.Log.V(Status).Info("The object is as it was when it was sent; not sending it", "id", armResource.GetID())
++		r.recordGeneration()
++		return true, ctrl.Result{}, r.handleCreateOrUpdateSuccess(ctx, ManageResource, reconcilePolicies)
++	default:
++		// Azure is still at it, and the poller that followed that is gone (a
++		// restart, a failed poll): look again later.
++		r.Log.V(Status).Info("Azure is working on the resource; waiting", "id", armResource.GetID(), "state", state)
++		conditions.SetConditionReasonAware(r.Obj, r.PositiveConditions.Ready.Reconciling(r.Obj.GetGeneration()))
++		return true, ctrl.Result{Requeue: true}, nil
++	}
++}
+diff --git a/v2/pkg/genruntime/extensions/sent_when_changed.go b/v2/pkg/genruntime/extensions/sent_when_changed.go
+new file mode 100644
+index 0000000..de93e58
+--- /dev/null
++++ b/v2/pkg/genruntime/extensions/sent_when_changed.go
+@@ -0,0 +1,17 @@
++/*
++ * Copyright (c) Microsoft Corporation.
++ * Licensed under the MIT license.
++ */
++
++// Modified by High Five Labs: a new extension interface.
++
++package extensions
++
++// SentWhenChanged is implemented by resources whose PUT starts work each time, such as a build or a script on a virtual
++// machine. The reconciler sends one PUT for each change of the Kubernetes object's spec, and another when Azure has the
++// resource no longer. None follows because Azure's GET leaves out something the spec sets, because a Secret or ConfigMap
++// has a new value, or because the work failed, which the Ready condition reports.
++type SentWhenChanged interface {
++	// SentWhenChanged is whether a PUT is sent only when the object changed.
++	SentWhenChanged() bool
++}

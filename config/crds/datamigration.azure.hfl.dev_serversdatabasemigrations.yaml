@@ -596,8 +596,8 @@ spec:
           rule: has(self.spec.properties) && has(self.spec.properties.kind)
         - fieldPath: .spec.properties
           message: 'spec.properties cannot be changed, added or removed after create:
-            Azure takes no change to this resource; delete the object and create it
-            again'
+            this kind is sent to Azure once, and deleting the object deletes what
+            it made'
           reason: FieldValueForbidden
           rule: '!has(oldSelf.spec) || (has(self.spec) && has(self.spec.properties)
             == has(oldSelf.spec.properties) && (!has(self.spec.properties) || self.spec.properties

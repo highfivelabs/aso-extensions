@@ -167,7 +167,7 @@ func (rt *roundTripper) RoundTrip(req *http.Request) (*http.Response, error) {
 			w.Holder = holder
 			return refusal(req, rt.guard.Message(holder)), nil
 		}
-		if req.Method != http.MethodDelete && req.Body != nil {
+		if req.Method != http.MethodDelete && req.Body != nil && !changesTags(req) {
 			if req, err = rt.tagBody(req); err != nil {
 				return nil, err
 			}
@@ -198,6 +198,14 @@ func guardedTarget(req *http.Request) (string, bool) {
 		}
 	}
 	return "", false
+}
+
+// changesTags is whether the request changes a resource's tags through
+// Azure's tag API. Its body is no resource and takes no slot tag, and the
+// resource keeps the one it has.
+func changesTags(req *http.Request) bool {
+	return req.Method == http.MethodPatch &&
+		strings.HasSuffix(strings.ToLower(req.URL.Path), "/providers/microsoft.resources/tags/default")
 }
 
 // holder reads the slot tag of the resource at target. A response is
@@ -232,10 +240,21 @@ func (rt *roundTripper) holder(req *http.Request, target string) (string, *http.
 		return "", resp, nil
 	}
 	var body struct {
-		Tags map[string]string `json:"tags"`
+		Tags       map[string]string `json:"tags"`
+		Properties json.RawMessage   `json:"properties"`
 	}
 	if err := json.Unmarshal(raw, &body); err != nil {
 		return "", nil, eris.Wrapf(err, "reading the slot tag of %s", target)
+	}
+	if changesTags(req) {
+		// The tag API shows the resource's tags under properties.
+		var set struct {
+			Tags map[string]string `json:"tags"`
+		}
+		if err := json.Unmarshal(body.Properties, &set); err != nil {
+			return "", nil, eris.Wrapf(err, "reading the slot tag of %s", target)
+		}
+		return set.Tags[Tag], nil, nil
 	}
 	return body.Tags[Tag], nil, nil
 }

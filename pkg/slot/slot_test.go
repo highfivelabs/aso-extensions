@@ -347,3 +347,39 @@ func TestTakeoverChanged(t *testing.T) {
 		t.Error("a create passes; the standard predicate already does")
 	}
 }
+
+// A change of a resource's tags through Azure's tag API is guarded by the slot
+// tag the resource has, takes none in its own body, and leaves it there.
+func TestTagsAPI(t *testing.T) {
+	a, blue := fakeARM(t, "blue")
+	ctx, _ := WithWrite(context.Background(), true, "")
+	send(t, ctx, blue, http.MethodPut, `{"location":"westus","tags":{"team":"a"},"properties":{}}`)
+	green := &http.Client{Transport: New("green").RoundTripper(blue.Transport.(*roundTripper).next)}
+
+	patch := func(c *http.Client) (int, *Write) {
+		ctx, w := WithWrite(context.Background(), true, "")
+		req, err := http.NewRequestWithContext(ctx, http.MethodPatch,
+			"https://management.test"+id+"/providers/Microsoft.Resources/tags/default?api-version=2021-04-01",
+			strings.NewReader(`{"operation":"Merge","properties":{"tags":{"team":"b"}}}`))
+		if err != nil {
+			t.Fatal(err)
+		}
+		req.Header.Set("Authorization", "Bearer x")
+		resp, err := c.Do(req)
+		if err != nil {
+			t.Fatal(err)
+		}
+		defer resp.Body.Close()
+		return resp.StatusCode, w
+	}
+	if code, w := patch(green); code != http.StatusConflict || w.Holder != "blue" {
+		t.Fatalf("from green: %d, holder %q; want 409 and blue", code, w.Holder)
+	}
+	if code, _ := patch(blue); code != http.StatusOK {
+		t.Fatalf("from blue: %d, want 200", code)
+	}
+	r, _ := a.Resource(id)
+	if tags, _ := r["tags"].(map[string]any); tags["team"] != "b" || storedTag(a) != "blue" {
+		t.Fatalf("tags %v; want team b and slot blue", tags)
+	}
+}
