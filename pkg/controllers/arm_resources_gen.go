@@ -228,6 +228,12 @@ import (
 	healthdataaiservices_customizations "github.com/highfivelabs/aso-extensions/apis/arm/healthdataaiservices/customizations"
 	healthdataaiservices_v20240920 "github.com/highfivelabs/aso-extensions/apis/arm/healthdataaiservices/v20240920"
 	healthdataaiservices_v20240920s "github.com/highfivelabs/aso-extensions/apis/arm/healthdataaiservices/v20240920/storage"
+	hybridcompute_customizations "github.com/highfivelabs/aso-extensions/apis/arm/hybridcompute/customizations"
+	hybridcompute_v20260901 "github.com/highfivelabs/aso-extensions/apis/arm/hybridcompute/v20260901"
+	hybridcompute_v20260901s "github.com/highfivelabs/aso-extensions/apis/arm/hybridcompute/v20260901/storage"
+	hybridconnectivity_customizations "github.com/highfivelabs/aso-extensions/apis/arm/hybridconnectivity/customizations"
+	hybridconnectivity_v20270101 "github.com/highfivelabs/aso-extensions/apis/arm/hybridconnectivity/v20270101"
+	hybridconnectivity_v20270101s "github.com/highfivelabs/aso-extensions/apis/arm/hybridconnectivity/v20270101/storage"
 	insights_customizations "github.com/highfivelabs/aso-extensions/apis/arm/insights/customizations"
 	insights_v20160301 "github.com/highfivelabs/aso-extensions/apis/arm/insights/v20160301"
 	insights_v20160301s "github.com/highfivelabs/aso-extensions/apis/arm/insights/v20160301/storage"
@@ -356,6 +362,9 @@ import (
 	resources_v20250401s "github.com/highfivelabs/aso-extensions/apis/arm/resources/v20250401/storage"
 	resources_v20250701 "github.com/highfivelabs/aso-extensions/apis/arm/resources/v20250701"
 	resources_v20250701s "github.com/highfivelabs/aso-extensions/apis/arm/resources/v20250701/storage"
+	scvmm_customizations "github.com/highfivelabs/aso-extensions/apis/arm/scvmm/customizations"
+	scvmm_v20250313 "github.com/highfivelabs/aso-extensions/apis/arm/scvmm/v20250313"
+	scvmm_v20250313s "github.com/highfivelabs/aso-extensions/apis/arm/scvmm/v20250313/storage"
 	security_customizations "github.com/highfivelabs/aso-extensions/apis/arm/security/customizations"
 	security_v20170801p "github.com/highfivelabs/aso-extensions/apis/arm/security/v20170801preview"
 	security_v20170801ps "github.com/highfivelabs/aso-extensions/apis/arm/security/v20170801preview/storage"
@@ -3651,6 +3660,81 @@ func getKnownStorageTypes() []*registration.StorageType {
 	result = append(result, &registration.StorageType{Obj: new(healthcareapis_v20240331.WorkspacesPrivateEndpointConnection)})
 	result = append(result, &registration.StorageType{Obj: new(healthdataaiservices_v20240920.DeidService)})
 	result = append(result, &registration.StorageType{Obj: new(healthdataaiservices_v20240920.DeidServicesPrivateEndpointConnection)})
+	result = append(result, &registration.StorageType{Obj: new(hybridcompute_v20260901.Gateway)})
+	result = append(result, &registration.StorageType{Obj: new(hybridcompute_v20260901.License)})
+	result = append(result, &registration.StorageType{Obj: new(hybridcompute_v20260901.Machine)})
+	result = append(result, &registration.StorageType{Obj: new(hybridcompute_v20260901.MachinesApplication)})
+	result = append(result, &registration.StorageType{
+		Obj: new(hybridcompute_v20260901.MachinesExtension),
+		Indexes: []registration.Index{
+			{
+				Key:  ".spec.properties.protectedSettings",
+				Func: indexHybridcomputeMachinesExtensionProtectedSettings,
+			},
+		},
+		Watches: []registration.Watch{
+			{
+				Type: &v1.Secret{},
+				MakeEventHandler: watchSecretsFactory(
+					[]string{
+						".spec.properties.protectedSettings",
+					},
+					&hybridcompute_v20260901.MachinesExtensionList{}),
+			},
+		},
+	})
+	result = append(result, &registration.StorageType{Obj: new(hybridcompute_v20260901.MachinesLicenseProfile)})
+	result = append(result, &registration.StorageType{
+		Obj: new(hybridcompute_v20260901.MachinesRunCommand),
+		Indexes: []registration.Index{
+			{
+				Key:  ".spec.errorBlobUriFromSecret",
+				Func: indexHybridcomputeMachinesRunCommandErrorBlobUriFromSecret,
+			},
+			{
+				Key:  ".spec.outputBlobUriFromSecret",
+				Func: indexHybridcomputeMachinesRunCommandOutputBlobUriFromSecret,
+			},
+			{
+				Key:  ".spec.parameters.valueFromSecret",
+				Func: indexHybridcomputeMachinesRunCommandParametersValueFromSecret,
+			},
+			{
+				Key:  ".spec.protectedParameters.valueFromSecret",
+				Func: indexHybridcomputeMachinesRunCommandProtectedParametersValueFromSecret,
+			},
+			{
+				Key:  ".spec.runAsPassword",
+				Func: indexHybridcomputeMachinesRunCommandRunAsPassword,
+			},
+			{
+				Key:  ".spec.source.scriptUriFromSecret",
+				Func: indexHybridcomputeMachinesRunCommandScriptUriFromSecret,
+			},
+		},
+		Watches: []registration.Watch{
+			{
+				Type: &v1.Secret{},
+				MakeEventHandler: watchSecretsFactory(
+					[]string{
+						".spec.errorBlobUriFromSecret",
+						".spec.outputBlobUriFromSecret",
+						".spec.parameters.valueFromSecret",
+						".spec.protectedParameters.valueFromSecret",
+						".spec.runAsPassword",
+						".spec.source.scriptUriFromSecret",
+					},
+					&hybridcompute_v20260901.MachinesRunCommandList{}),
+			},
+		},
+	})
+	result = append(result, &registration.StorageType{Obj: new(hybridcompute_v20260901.PrivateLinkScope)})
+	result = append(result, &registration.StorageType{Obj: new(hybridcompute_v20260901.PrivateLinkScopesPrivateEndpointConnection)})
+	result = append(result, &registration.StorageType{Obj: new(hybridcompute_v20260901.Setting)})
+	result = append(result, &registration.StorageType{Obj: new(hybridconnectivity_v20270101.Endpoint)})
+	result = append(result, &registration.StorageType{Obj: new(hybridconnectivity_v20270101.EndpointsServiceConfiguration)})
+	result = append(result, &registration.StorageType{Obj: new(hybridconnectivity_v20270101.PublicCloudConnector)})
+	result = append(result, &registration.StorageType{Obj: new(hybridconnectivity_v20270101.SolutionConfiguration)})
 	result = append(result, &registration.StorageType{Obj: new(insights_v20160301.LogProfile)})
 	result = append(result, &registration.StorageType{Obj: new(insights_v20180501p.ComponentsProactiveDetectionConfig)})
 	result = append(result, &registration.StorageType{Obj: new(insights_v20180601p.GuestDiagnosticSetting)})
@@ -4689,6 +4773,77 @@ func getKnownStorageTypes() []*registration.StorageType {
 	result = append(result, &registration.StorageType{Obj: new(resources_v20250401.TagSet)})
 	result = append(result, &registration.StorageType{Obj: new(resources_v20250401.TemplateDeployment)})
 	result = append(result, &registration.StorageType{Obj: new(resources_v20250701.DeploymentStack)})
+	result = append(result, &registration.StorageType{Obj: new(scvmm_v20250313.AvailabilitySet)})
+	result = append(result, &registration.StorageType{Obj: new(scvmm_v20250313.Cloud)})
+	result = append(result, &registration.StorageType{
+		Obj: new(scvmm_v20250313.VirtualMachineInstance),
+		Indexes: []registration.Index{
+			{
+				Key:  ".spec.osProfile.adminPassword",
+				Func: indexScvmmVirtualMachineInstanceAdminPassword,
+			},
+			{
+				Key:  ".spec.osProfile.domainPassword",
+				Func: indexScvmmVirtualMachineInstanceDomainPassword,
+			},
+			{
+				Key:  ".spec.osProfile.productKey",
+				Func: indexScvmmVirtualMachineInstanceProductKey,
+			},
+		},
+		Watches: []registration.Watch{
+			{
+				Type: &v1.Secret{},
+				MakeEventHandler: watchSecretsFactory(
+					[]string{
+						".spec.osProfile.adminPassword",
+						".spec.osProfile.domainPassword",
+						".spec.osProfile.productKey",
+					},
+					&scvmm_v20250313.VirtualMachineInstanceList{}),
+			},
+		},
+	})
+	result = append(result, &registration.StorageType{
+		Obj: new(scvmm_v20250313.VirtualMachineInstancesGuestAgent),
+		Indexes: []registration.Index{
+			{
+				Key:  ".spec.credentials.password",
+				Func: indexScvmmVirtualMachineInstancesGuestAgentPassword,
+			},
+		},
+		Watches: []registration.Watch{
+			{
+				Type: &v1.Secret{},
+				MakeEventHandler: watchSecretsFactory(
+					[]string{
+						".spec.credentials.password",
+					},
+					&scvmm_v20250313.VirtualMachineInstancesGuestAgentList{}),
+			},
+		},
+	})
+	result = append(result, &registration.StorageType{Obj: new(scvmm_v20250313.VirtualMachineTemplate)})
+	result = append(result, &registration.StorageType{Obj: new(scvmm_v20250313.VirtualNetwork)})
+	result = append(result, &registration.StorageType{
+		Obj: new(scvmm_v20250313.VmmServer),
+		Indexes: []registration.Index{
+			{
+				Key:  ".spec.credentials.password",
+				Func: indexScvmmVmmServerPassword,
+			},
+		},
+		Watches: []registration.Watch{
+			{
+				Type: &v1.Secret{},
+				MakeEventHandler: watchSecretsFactory(
+					[]string{
+						".spec.credentials.password",
+					},
+					&scvmm_v20250313.VmmServerList{}),
+			},
+		},
+	})
 	result = append(result, &registration.StorageType{Obj: new(security_v20170801p.AutoProvisioningSetting)})
 	result = append(result, &registration.StorageType{Obj: new(security_v20170801p.DeviceSecurityGroup)})
 	result = append(result, &registration.StorageType{Obj: new(security_v20170801p.InformationProtectionPolicy)})
@@ -7430,6 +7585,42 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(healthcareapis_v20240331s.WorkspacesPrivateEndpointConnection)})
 	result = append(result, &registration.KnownType{Obj: new(healthdataaiservices_v20240920.DeidService)}, &registration.KnownType{Obj: new(healthdataaiservices_v20240920.DeidServicesPrivateEndpointConnection)})
 	result = append(result, &registration.KnownType{Obj: new(healthdataaiservices_v20240920s.DeidService)}, &registration.KnownType{Obj: new(healthdataaiservices_v20240920s.DeidServicesPrivateEndpointConnection)})
+	result = append(
+		result,
+		&registration.KnownType{Obj: new(hybridcompute_v20260901.Gateway)},
+		&registration.KnownType{Obj: new(hybridcompute_v20260901.License)},
+		&registration.KnownType{Obj: new(hybridcompute_v20260901.Machine)},
+		&registration.KnownType{Obj: new(hybridcompute_v20260901.MachinesApplication)},
+		&registration.KnownType{Obj: new(hybridcompute_v20260901.MachinesExtension)},
+		&registration.KnownType{Obj: new(hybridcompute_v20260901.MachinesLicenseProfile)},
+		&registration.KnownType{Obj: new(hybridcompute_v20260901.MachinesRunCommand)},
+		&registration.KnownType{Obj: new(hybridcompute_v20260901.PrivateLinkScope)},
+		&registration.KnownType{Obj: new(hybridcompute_v20260901.PrivateLinkScopesPrivateEndpointConnection)},
+		&registration.KnownType{Obj: new(hybridcompute_v20260901.Setting)})
+	result = append(
+		result,
+		&registration.KnownType{Obj: new(hybridcompute_v20260901s.Gateway)},
+		&registration.KnownType{Obj: new(hybridcompute_v20260901s.License)},
+		&registration.KnownType{Obj: new(hybridcompute_v20260901s.Machine)},
+		&registration.KnownType{Obj: new(hybridcompute_v20260901s.MachinesApplication)},
+		&registration.KnownType{Obj: new(hybridcompute_v20260901s.MachinesExtension)},
+		&registration.KnownType{Obj: new(hybridcompute_v20260901s.MachinesLicenseProfile)},
+		&registration.KnownType{Obj: new(hybridcompute_v20260901s.MachinesRunCommand)},
+		&registration.KnownType{Obj: new(hybridcompute_v20260901s.PrivateLinkScope)},
+		&registration.KnownType{Obj: new(hybridcompute_v20260901s.PrivateLinkScopesPrivateEndpointConnection)},
+		&registration.KnownType{Obj: new(hybridcompute_v20260901s.Setting)})
+	result = append(
+		result,
+		&registration.KnownType{Obj: new(hybridconnectivity_v20270101.Endpoint)},
+		&registration.KnownType{Obj: new(hybridconnectivity_v20270101.EndpointsServiceConfiguration)},
+		&registration.KnownType{Obj: new(hybridconnectivity_v20270101.PublicCloudConnector)},
+		&registration.KnownType{Obj: new(hybridconnectivity_v20270101.SolutionConfiguration)})
+	result = append(
+		result,
+		&registration.KnownType{Obj: new(hybridconnectivity_v20270101s.Endpoint)},
+		&registration.KnownType{Obj: new(hybridconnectivity_v20270101s.EndpointsServiceConfiguration)},
+		&registration.KnownType{Obj: new(hybridconnectivity_v20270101s.PublicCloudConnector)},
+		&registration.KnownType{Obj: new(hybridconnectivity_v20270101s.SolutionConfiguration)})
 	result = append(result, &registration.KnownType{Obj: new(insights_v20160301.LogProfile)})
 	result = append(result, &registration.KnownType{Obj: new(insights_v20160301s.LogProfile)})
 	result = append(result, &registration.KnownType{Obj: new(insights_v20180501p.ComponentsProactiveDetectionConfig)})
@@ -8016,6 +8207,24 @@ func getKnownTypes() []*registration.KnownType {
 	result = append(result, &registration.KnownType{Obj: new(resources_v20250401s.TagSet)}, &registration.KnownType{Obj: new(resources_v20250401s.TemplateDeployment)})
 	result = append(result, &registration.KnownType{Obj: new(resources_v20250701.DeploymentStack)})
 	result = append(result, &registration.KnownType{Obj: new(resources_v20250701s.DeploymentStack)})
+	result = append(
+		result,
+		&registration.KnownType{Obj: new(scvmm_v20250313.AvailabilitySet)},
+		&registration.KnownType{Obj: new(scvmm_v20250313.Cloud)},
+		&registration.KnownType{Obj: new(scvmm_v20250313.VirtualMachineInstance)},
+		&registration.KnownType{Obj: new(scvmm_v20250313.VirtualMachineInstancesGuestAgent)},
+		&registration.KnownType{Obj: new(scvmm_v20250313.VirtualMachineTemplate)},
+		&registration.KnownType{Obj: new(scvmm_v20250313.VirtualNetwork)},
+		&registration.KnownType{Obj: new(scvmm_v20250313.VmmServer)})
+	result = append(
+		result,
+		&registration.KnownType{Obj: new(scvmm_v20250313s.AvailabilitySet)},
+		&registration.KnownType{Obj: new(scvmm_v20250313s.Cloud)},
+		&registration.KnownType{Obj: new(scvmm_v20250313s.VirtualMachineInstance)},
+		&registration.KnownType{Obj: new(scvmm_v20250313s.VirtualMachineInstancesGuestAgent)},
+		&registration.KnownType{Obj: new(scvmm_v20250313s.VirtualMachineTemplate)},
+		&registration.KnownType{Obj: new(scvmm_v20250313s.VirtualNetwork)},
+		&registration.KnownType{Obj: new(scvmm_v20250313s.VmmServer)})
 	result = append(
 		result,
 		&registration.KnownType{Obj: new(security_v20170801p.AutoProvisioningSetting)},
@@ -8789,6 +8998,10 @@ func createScheme() *runtime.Scheme {
 	_ = healthcareapis_v20240331s.AddToScheme(scheme)
 	_ = healthdataaiservices_v20240920.AddToScheme(scheme)
 	_ = healthdataaiservices_v20240920s.AddToScheme(scheme)
+	_ = hybridcompute_v20260901.AddToScheme(scheme)
+	_ = hybridcompute_v20260901s.AddToScheme(scheme)
+	_ = hybridconnectivity_v20270101.AddToScheme(scheme)
+	_ = hybridconnectivity_v20270101s.AddToScheme(scheme)
 	_ = insights_v20160301.AddToScheme(scheme)
 	_ = insights_v20160301s.AddToScheme(scheme)
 	_ = insights_v20180501p.AddToScheme(scheme)
@@ -8885,6 +9098,8 @@ func createScheme() *runtime.Scheme {
 	_ = resources_v20250401s.AddToScheme(scheme)
 	_ = resources_v20250701.AddToScheme(scheme)
 	_ = resources_v20250701s.AddToScheme(scheme)
+	_ = scvmm_v20250313.AddToScheme(scheme)
+	_ = scvmm_v20250313s.AddToScheme(scheme)
 	_ = security_v20170801p.AddToScheme(scheme)
 	_ = security_v20170801ps.AddToScheme(scheme)
 	_ = security_v20190101.AddToScheme(scheme)
@@ -9471,6 +9686,20 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &healthcareapis_customizations.WorkspacesPrivateEndpointConnectionExtension{})
 	result = append(result, &healthdataaiservices_customizations.DeidServiceExtension{})
 	result = append(result, &healthdataaiservices_customizations.DeidServicesPrivateEndpointConnectionExtension{})
+	result = append(result, &hybridcompute_customizations.GatewayExtension{})
+	result = append(result, &hybridcompute_customizations.LicenseExtension{})
+	result = append(result, &hybridcompute_customizations.MachineExtension{})
+	result = append(result, &hybridcompute_customizations.MachinesApplicationExtension{})
+	result = append(result, &hybridcompute_customizations.MachinesExtensionExtension{})
+	result = append(result, &hybridcompute_customizations.MachinesLicenseProfileExtension{})
+	result = append(result, &hybridcompute_customizations.MachinesRunCommandExtension{})
+	result = append(result, &hybridcompute_customizations.PrivateLinkScopeExtension{})
+	result = append(result, &hybridcompute_customizations.PrivateLinkScopesPrivateEndpointConnectionExtension{})
+	result = append(result, &hybridcompute_customizations.SettingExtension{})
+	result = append(result, &hybridconnectivity_customizations.EndpointExtension{})
+	result = append(result, &hybridconnectivity_customizations.EndpointsServiceConfigurationExtension{})
+	result = append(result, &hybridconnectivity_customizations.PublicCloudConnectorExtension{})
+	result = append(result, &hybridconnectivity_customizations.SolutionConfigurationExtension{})
 	result = append(result, &insights_customizations.ComponentsLinkedStorageAccountExtension{})
 	result = append(result, &insights_customizations.ComponentsProactiveDetectionConfigExtension{})
 	result = append(result, &insights_customizations.GuestDiagnosticSettingExtension{})
@@ -9739,6 +9968,13 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &resources_customizations.TemplateDeploymentExtension{})
 	result = append(result, &resources_customizations.TemplateSpecExtension{})
 	result = append(result, &resources_customizations.TemplateSpecsVersionExtension{})
+	result = append(result, &scvmm_customizations.AvailabilitySetExtension{})
+	result = append(result, &scvmm_customizations.CloudExtension{})
+	result = append(result, &scvmm_customizations.VirtualMachineInstanceExtension{})
+	result = append(result, &scvmm_customizations.VirtualMachineInstancesGuestAgentExtension{})
+	result = append(result, &scvmm_customizations.VirtualMachineTemplateExtension{})
+	result = append(result, &scvmm_customizations.VirtualNetworkExtension{})
+	result = append(result, &scvmm_customizations.VmmServerExtension{})
 	result = append(result, &security_customizations.AdvancedThreatProtectionSettingExtension{})
 	result = append(result, &security_customizations.AlertsSuppressionRuleExtension{})
 	result = append(result, &security_customizations.ApiCollectionExtension{})
@@ -14925,6 +15161,104 @@ func indexGuestconfigurationGuestConfigurationAssignmentContentUriFromSecret(raw
 	return obj.Spec.Properties.GuestConfiguration.ContentUriFromSecret.Index()
 }
 
+// indexHybridcomputeMachinesExtensionProtectedSettings an index function for hybridcompute_v20260901.MachinesExtension .spec.properties.protectedSettings
+func indexHybridcomputeMachinesExtensionProtectedSettings(rawObj client.Object) []string {
+	obj, ok := rawObj.(*hybridcompute_v20260901.MachinesExtension)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.ProtectedSettings == nil {
+		return nil
+	}
+	return obj.Spec.Properties.ProtectedSettings.Index()
+}
+
+// indexHybridcomputeMachinesRunCommandErrorBlobUriFromSecret an index function for hybridcompute_v20260901.MachinesRunCommand .spec.errorBlobUriFromSecret
+func indexHybridcomputeMachinesRunCommandErrorBlobUriFromSecret(rawObj client.Object) []string {
+	obj, ok := rawObj.(*hybridcompute_v20260901.MachinesRunCommand)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.ErrorBlobUriFromSecret == nil {
+		return nil
+	}
+	return obj.Spec.ErrorBlobUriFromSecret.Index()
+}
+
+// indexHybridcomputeMachinesRunCommandOutputBlobUriFromSecret an index function for hybridcompute_v20260901.MachinesRunCommand .spec.outputBlobUriFromSecret
+func indexHybridcomputeMachinesRunCommandOutputBlobUriFromSecret(rawObj client.Object) []string {
+	obj, ok := rawObj.(*hybridcompute_v20260901.MachinesRunCommand)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.OutputBlobUriFromSecret == nil {
+		return nil
+	}
+	return obj.Spec.OutputBlobUriFromSecret.Index()
+}
+
+// indexHybridcomputeMachinesRunCommandParametersValueFromSecret an index function for hybridcompute_v20260901.MachinesRunCommand .spec.parameters.valueFromSecret
+func indexHybridcomputeMachinesRunCommandParametersValueFromSecret(rawObj client.Object) []string {
+	obj, ok := rawObj.(*hybridcompute_v20260901.MachinesRunCommand)
+	if !ok {
+		return nil
+	}
+	var result []string
+	for _, parameterItem := range obj.Spec.Parameters {
+		if parameterItem.ValueFromSecret == nil {
+			continue
+		}
+		result = append(result, parameterItem.ValueFromSecret.Index()...)
+	}
+	return result
+}
+
+// indexHybridcomputeMachinesRunCommandProtectedParametersValueFromSecret an index function for hybridcompute_v20260901.MachinesRunCommand .spec.protectedParameters.valueFromSecret
+func indexHybridcomputeMachinesRunCommandProtectedParametersValueFromSecret(rawObj client.Object) []string {
+	obj, ok := rawObj.(*hybridcompute_v20260901.MachinesRunCommand)
+	if !ok {
+		return nil
+	}
+	var result []string
+	for _, protectedParameterItem := range obj.Spec.ProtectedParameters {
+		if protectedParameterItem.ValueFromSecret == nil {
+			continue
+		}
+		result = append(result, protectedParameterItem.ValueFromSecret.Index()...)
+	}
+	return result
+}
+
+// indexHybridcomputeMachinesRunCommandRunAsPassword an index function for hybridcompute_v20260901.MachinesRunCommand .spec.runAsPassword
+func indexHybridcomputeMachinesRunCommandRunAsPassword(rawObj client.Object) []string {
+	obj, ok := rawObj.(*hybridcompute_v20260901.MachinesRunCommand)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.RunAsPassword == nil {
+		return nil
+	}
+	return obj.Spec.RunAsPassword.Index()
+}
+
+// indexHybridcomputeMachinesRunCommandScriptUriFromSecret an index function for hybridcompute_v20260901.MachinesRunCommand .spec.source.scriptUriFromSecret
+func indexHybridcomputeMachinesRunCommandScriptUriFromSecret(rawObj client.Object) []string {
+	obj, ok := rawObj.(*hybridcompute_v20260901.MachinesRunCommand)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Source == nil {
+		return nil
+	}
+	if obj.Spec.Source.ScriptUriFromSecret == nil {
+		return nil
+	}
+	return obj.Spec.Source.ScriptUriFromSecret.Index()
+}
+
 // indexKeyvaultManagedHSMTenantIdFromConfig an index function for keyvault_v20260515.ManagedHSM .spec.properties.tenantIdFromConfig
 func indexKeyvaultManagedHSMTenantIdFromConfig(rawObj client.Object) []string {
 	obj, ok := rawObj.(*keyvault_v20260515.ManagedHSM)
@@ -16423,6 +16757,81 @@ func indexResourcesDeploymentScriptAzurePowerShellStorageAccountKey(rawObj clien
 		return nil
 	}
 	return obj.Spec.AzurePowerShell.StorageAccountSettings.StorageAccountKey.Index()
+}
+
+// indexScvmmVirtualMachineInstanceAdminPassword an index function for scvmm_v20250313.VirtualMachineInstance .spec.osProfile.adminPassword
+func indexScvmmVirtualMachineInstanceAdminPassword(rawObj client.Object) []string {
+	obj, ok := rawObj.(*scvmm_v20250313.VirtualMachineInstance)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.OsProfile == nil {
+		return nil
+	}
+	if obj.Spec.OsProfile.AdminPassword == nil {
+		return nil
+	}
+	return obj.Spec.OsProfile.AdminPassword.Index()
+}
+
+// indexScvmmVirtualMachineInstanceDomainPassword an index function for scvmm_v20250313.VirtualMachineInstance .spec.osProfile.domainPassword
+func indexScvmmVirtualMachineInstanceDomainPassword(rawObj client.Object) []string {
+	obj, ok := rawObj.(*scvmm_v20250313.VirtualMachineInstance)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.OsProfile == nil {
+		return nil
+	}
+	if obj.Spec.OsProfile.DomainPassword == nil {
+		return nil
+	}
+	return obj.Spec.OsProfile.DomainPassword.Index()
+}
+
+// indexScvmmVirtualMachineInstanceProductKey an index function for scvmm_v20250313.VirtualMachineInstance .spec.osProfile.productKey
+func indexScvmmVirtualMachineInstanceProductKey(rawObj client.Object) []string {
+	obj, ok := rawObj.(*scvmm_v20250313.VirtualMachineInstance)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.OsProfile == nil {
+		return nil
+	}
+	if obj.Spec.OsProfile.ProductKey == nil {
+		return nil
+	}
+	return obj.Spec.OsProfile.ProductKey.Index()
+}
+
+// indexScvmmVirtualMachineInstancesGuestAgentPassword an index function for scvmm_v20250313.VirtualMachineInstancesGuestAgent .spec.credentials.password
+func indexScvmmVirtualMachineInstancesGuestAgentPassword(rawObj client.Object) []string {
+	obj, ok := rawObj.(*scvmm_v20250313.VirtualMachineInstancesGuestAgent)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Credentials == nil {
+		return nil
+	}
+	if obj.Spec.Credentials.Password == nil {
+		return nil
+	}
+	return obj.Spec.Credentials.Password.Index()
+}
+
+// indexScvmmVmmServerPassword an index function for scvmm_v20250313.VmmServer .spec.credentials.password
+func indexScvmmVmmServerPassword(rawObj client.Object) []string {
+	obj, ok := rawObj.(*scvmm_v20250313.VmmServer)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Credentials == nil {
+		return nil
+	}
+	if obj.Spec.Credentials.Password == nil {
+		return nil
+	}
+	return obj.Spec.Credentials.Password.Index()
 }
 
 // indexSecurityAssessmentMetadataSecret an index function for security_v20250504.AssessmentMetadata .spec.partnerData.secret

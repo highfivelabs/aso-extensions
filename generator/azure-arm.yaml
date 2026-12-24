@@ -112,6 +112,9 @@ imports:
   elastic: azure-arm/elastic.yaml
   newrelic: azure-arm/newrelic.yaml
   oracle: azure-arm/oracle.yaml
+  hybridcompute: azure-arm/hybridcompute.yaml
+  hybridconnectivity: azure-arm/hybridconnectivity.yaml
+  scvmm: azure-arm/scvmm.yaml
   loadtestservice: azure-arm/loadtestservice.yaml
   notificationhubs: azure-arm/notificationhubs.yaml
   datafactory: azure-arm/datafactory.yaml

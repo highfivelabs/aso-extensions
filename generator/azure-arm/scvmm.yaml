@@ -1,0 +1,88 @@
+# Azure Arc-enabled System Center Virtual Machine Manager (Microsoft.ScVmm,
+# 2025-03-13, the newest stable version): servers, clouds, templates, networks,
+# availability sets, and virtual machine instances with their guest agents.
+# Azure Service
+# Operator has none of it (docs/plan.md f118). Owned by a
+# resource group; an instance is an extension resource of an Azure Arc machine
+# (our Machine) and owns its guest agent.
+#
+# Not here: vmmServers/inventoryItems, the record of what a server holds, which
+# the connection to it writes.
+typeFilters:
+  - action: include
+    group: scvmm
+    version: v20250313
+    because: the newest stable version
+  - action: prune
+    group: scvmm
+    because: every other version is left alone
+typeTransformers:
+  - group: scvmm
+    version: v20250313
+    name: GuestCredential_STATUS
+    property: Password
+    remove: true
+    because: a credential; not shown in the status
+  - group: scvmm
+    version: v20250313
+    name: OsProfileForVmInstance_STATUS
+    property: AdminPassword
+    remove: true
+    because: a credential; not shown in the status
+  - group: scvmm
+    version: v20250313
+    name: OsProfileForVmInstance_STATUS
+    property: DomainPassword
+    remove: true
+    because: a credential; not shown in the status
+  - group: scvmm
+    version: v20250313
+    name: OsProfileForVmInstance_STATUS
+    property: ProductKey
+    remove: true
+    because: a credential; not shown in the status
+  - group: scvmm
+    version: v20250313
+    name: VmmCredential_STATUS
+    property: Password
+    remove: true
+    because: a credential; not shown in the status
+groupModelConfiguration:
+  2025-03-13:
+    AvailabilitySet:
+      $exportAs: AvailabilitySet
+      $supportedFrom: v0.1.0
+    Cloud:
+      $exportAs: Cloud
+      $supportedFrom: v0.1.0
+    VirtualMachineInstance:
+      $exportAs: VirtualMachineInstance
+      $supportedFrom: v0.1.0
+    VirtualMachineInstances_GuestAgent:
+      $exportAs: VirtualMachineInstancesGuestAgent
+      $supportedFrom: v0.1.0
+    VirtualMachineTemplate:
+      $exportAs: VirtualMachineTemplate
+      $supportedFrom: v0.1.0
+    VirtualNetwork:
+      $exportAs: VirtualNetwork
+      $supportedFrom: v0.1.0
+    VmmServer:
+      $exportAs: VmmServer
+      $supportedFrom: v0.1.0
+    GuestCredential:
+      Password:
+        $importSecretMode: required # the guest administrator's password
+    OsProfileForVmInstance:
+      AdminPassword:
+        $importSecretMode: required # the administrator's password
+      DomainPassword:
+        $importSecretMode: required # the domain account's password
+      ProductKey:
+        $importSecretMode: required # a license key
+    VmmCredential:
+      Password:
+        $importSecretMode: required # the password Azure connects to the server with
+    StorageQosPolicyDetails:
+      Id:
+        $referenceType: simple # a policy's ID in System Center, not an ARM ID

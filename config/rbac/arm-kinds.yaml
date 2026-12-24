@@ -64,6 +64,8 @@ rules:
   - healthbot.azure.hfl.dev
   - healthcareapis.azure.hfl.dev
   - healthdataaiservices.azure.hfl.dev
+  - hybridcompute.azure.hfl.dev
+  - hybridconnectivity.azure.hfl.dev
   - insights.azure.hfl.dev
   - iotcentral.azure.hfl.dev
   - keyvault.azure.hfl.dev
@@ -96,6 +98,7 @@ rules:
   - relay.azure.hfl.dev
   - resourceconnector.azure.hfl.dev
   - resources.azure.hfl.dev
+  - scvmm.azure.hfl.dev
   - security.azure.hfl.dev
   - securityinsights.azure.hfl.dev
   - servicebus.azure.hfl.dev
@@ -180,6 +183,8 @@ rules:
   - healthbot.azure.hfl.dev
   - healthcareapis.azure.hfl.dev
   - healthdataaiservices.azure.hfl.dev
+  - hybridcompute.azure.hfl.dev
+  - hybridconnectivity.azure.hfl.dev
   - insights.azure.hfl.dev
   - iotcentral.azure.hfl.dev
   - keyvault.azure.hfl.dev
@@ -212,6 +217,7 @@ rules:
   - relay.azure.hfl.dev
   - resourceconnector.azure.hfl.dev
   - resources.azure.hfl.dev
+  - scvmm.azure.hfl.dev
   - security.azure.hfl.dev
   - securityinsights.azure.hfl.dev
   - servicebus.azure.hfl.dev

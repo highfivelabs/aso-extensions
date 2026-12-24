@@ -1,0 +1,28 @@
+# Azure Arc connectivity (Microsoft.HybridConnectivity, 2027-01-01, the newest
+# stable version): endpoints that reach a machine through Azure and what each
+# allows, and connectors to AWS and Google Cloud with their solutions. Azure Service
+# Operator has none of it (docs/plan.md f118). 
+# An endpoint and a solution configuration are extension resources; a connector
+# is owned by a resource group.
+typeFilters:
+  - action: include
+    group: hybridconnectivity
+    version: v20270101
+    because: the newest stable version
+  - action: prune
+    group: hybridconnectivity
+    because: every other version is left alone
+groupModelConfiguration:
+  2027-01-01:
+    Endpoint:
+      $exportAs: Endpoint
+      $supportedFrom: v0.1.0
+    Endpoints_ServiceConfiguration:
+      $exportAs: EndpointsServiceConfiguration
+      $supportedFrom: v0.1.0
+    PublicCloudConnector:
+      $exportAs: PublicCloudConnector
+      $supportedFrom: v0.1.0
+    SolutionConfiguration:
+      $exportAs: SolutionConfiguration
+      $supportedFrom: v0.1.0
